@@ -2,6 +2,7 @@
 #include "engine/radar_init.h"
 #include "global.h"
 #include "game/radar_api.h"
+#include "game/setbg.h"
 
 // Functions in this file (plain names from the debug build, C linkage):
 //   draw_radar_stage (0x020a6480), draw_radar_area (0x020a64c8), draw_radar_time (0x020a650c)
@@ -45,7 +46,6 @@ void draw_radar_time(s32 time, void *buf) {
 // Functions in this file (plain names from the debug build, C linkage):
 //   draw_radar_power (0x020a6658), draw_radar_defense (0x020a66f0), draw_radar_speed (0x020a6788)
 
-extern "C" void set_bg_NULL_16_16_pal_chr(u8 *buf, s32 x, s32 y, u16 palette, u16 charSize);
 void set_bg_char_16_16(u8 *buf, s32 x, s32 y, u16 palette, u16 charSize);
 
 // draw_radar_power(long, void*) (0x020a6658): power gauge cells (mode 1 draws the left cell only, mode 2 both)

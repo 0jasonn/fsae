@@ -5156,6 +5156,10 @@ src/game/set_bg.cpp:
     complete
     .text       start:0x0209b394 end:0x0209b3d8
 
+src/game/bg_char_16.cpp:
+    complete
+    .text       start:0x0209b3d8 end:0x0209b4c0
+
 src/game/set_bg_2.cpp:
     complete
     .text       start:0x0209b4c0 end:0x0209b508
@@ -5167,6 +5171,10 @@ src/game/bg_palette_region.cpp:
 src/game/bg_clear_16.cpp:
     complete
     .text       start:0x0209b570 end:0x0209b5a4
+
+src/game/bg_clear_char_16.cpp:
+    complete
+    .text       start:0x0209b5a4 end:0x0209b680
 
 src/game/bg_char_8_16.cpp:
     complete
@@ -7102,3 +7110,7 @@ src/knife/message/init_render_tables.cpp:
 src/knife/message/init_text_renderers.cpp:
     complete
     .init       start:0x020df3e0 end:0x020df458
+
+src/knife/message/init_staffroll.cpp:
+    complete
+    .init       start:0x020df470 end:0x020df510
