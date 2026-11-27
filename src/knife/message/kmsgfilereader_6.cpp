@@ -6,12 +6,11 @@
 // Knife::Message::KMsgFileReader::findLocalizedTextByTextID (0x0208e2a8): finds the header of a text id and converts it
 // to the localized text. Returns FALSE when the header is missing or the output is NULL.
 extern "C" BOOL Knife_Message_KMsgFileReader_findLocalizedTextByTextID(Knife::Message::KMsgFileReader *self, u32 textId, void *out);
-extern "C" void *Knife_Message_KMsgFileReader_findTextHeaderByTextID(Knife::Message::KMsgFileReader *self, u32 textId);
-extern "C" void Knife_Message_KMsgFileReader_convertTextHeaderToLocalizedText(Knife::Message::KMsgFileReader *self, void *out, void *header);
+extern "C" void Knife_Message_KMsgFileReader_convertTextHeaderToLocalizedText(Knife::Message::KMsgFileReader *self, void *out, const void *header);
 BOOL Knife_Message_KMsgFileReader_findLocalizedTextByTextID(Knife::Message::KMsgFileReader *self, u32 textId, void *out) {
-    void *header;
+    const Knife::Message::TextHeader *header;
 
-    header = Knife_Message_KMsgFileReader_findTextHeaderByTextID(self, textId);
+    header = self->findTextHeaderByTextID(textId);
     if (header == NULL || out == NULL) {
         return FALSE;
     }
