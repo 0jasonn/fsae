@@ -6057,6 +6057,10 @@ src/ui/lobby_3.cpp:
     complete
     .text       start:0x020b4d68 end:0x020b4db0
 
+src/ui/lobby_displink.cpp:
+    complete
+    .text       start:0x020b4db0 end:0x020b4e60
+
 src/ui/lobby_5.cpp:
     complete
     .text       start:0x020b4e60 end:0x020b4f00

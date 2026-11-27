@@ -6,6 +6,7 @@
 // are named here.
 
 #include "types.h"
+#include "ui/widget/uiobject.h"
 
 // Four 32-bit entries in rodata (also copied to the stack by the functions that index them)
 typedef struct U32Table4 {
@@ -59,7 +60,7 @@ extern u8 data_0212c514[];   // key state of the machine (u16)
 extern u8 data_0217a258[];   // OBJInfo block freed by subTask_lobby_end
 extern u8 data_02126a48[];   // vtable of the lobby message object (lobby_msgObj_init)
 
-extern const s32 data_020ded8c[2]; // start position of the link object (x, y in pixels)
+extern const UIPos2 data_020ded8c; // start position of the link object (x, y in pixels)
 
 extern const U32Table4 data_020ded94; // shift per player index: 0 0 4 8
 extern const U32Table4 data_020deda4; // shift per player index: 0 0 4 8
