@@ -7065,6 +7065,14 @@ src/knife/subtask/subtask_ending.cpp:
     complete
     .text       start:0x020c8c60 end:0x020c8cfc
 
+src/knife/app/init_file_queue.cpp:
+    complete
+    .init       start:0x020df2f4 end:0x020df334
+
+src/knife/sound/init_sound_objects.cpp:
+    complete
+    .init       start:0x020df334 end:0x020df398
+
 src/knife/message/init_render_tables.cpp:
     complete
     .init       start:0x020df398 end:0x020df3e0
