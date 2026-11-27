@@ -5489,6 +5489,10 @@ src/knife/message/msg_setuprt.cpp:
     complete
     .text       start:0x020a2b14 end:0x020a2d30
 
+src/knife/message/cleanup_text_renderer.cpp:
+    complete
+    .text       start:0x020a2d30 end:0x020a2dd4
+
 src/knife/message/rendertarget.cpp:
     complete
     .text       start:0x020a2dd4 end:0x020a2df4
