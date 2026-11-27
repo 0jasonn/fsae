@@ -7060,3 +7060,7 @@ src/knife/app/terminateinfo_2.cpp:
 src/knife/subtask/subtask_ending.cpp:
     complete
     .text       start:0x020c8c60 end:0x020c8cfc
+
+src/knife/message/init_render_tables.cpp:
+    complete
+    .init       start:0x020df398 end:0x020df3e0
