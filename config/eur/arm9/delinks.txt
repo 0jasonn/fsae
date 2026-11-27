@@ -6585,6 +6585,10 @@ src/engine/sound/sndslot.cpp:
     complete
     .text       start:0x020bf89c end:0x020bf8fc
 
+src/engine/sound/sndpool_pause.cpp:
+    complete
+    .text       start:0x020bf8fc end:0x020bf954
+
 src/ui/widget/menu_32.cpp:
     complete
     .text       start:0x020bf954 end:0x020bf9bc
@@ -6608,6 +6612,10 @@ src/engine/sound/sndvoice_4.cpp:
 src/ui/widget/menu_17.cpp:
     complete
     .text       start:0x020bfd1c end:0x020bfd28
+
+src/engine/sound/sndvoice_prepare.cpp:
+    complete
+    .text       start:0x020bfd28 end:0x020bfd78
 
 src/engine/sound/sndvoice.cpp:
     complete
