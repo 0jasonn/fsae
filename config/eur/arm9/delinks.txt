@@ -5305,6 +5305,10 @@ src/knife/message/msgtextrender_2.cpp:
     complete
     .text       start:0x020a0640 end:0x020a0788
 
+src/knife/message/msgtextrender_newline.cpp:
+    complete
+    .text       start:0x020a0788 end:0x020a0814
+
 src/knife/message/knife_message_4.cpp:
     complete
     .text       start:0x020a0814 end:0x020a0844

@@ -48,6 +48,7 @@ typedef struct MsgButtonTable {
 extern const MsgButtonTable data_020de570;
 
 extern "C" {
+void Knife_Message_MessageTextRender_onReadNewLine(Knife::Message::MessageTextRender *self);
 void Knife_Message_MessageTextRender_onReadPlainText(Knife::Message::MessageTextRender *self, const Knife::Message::Text *text);
 void Knife_Message_MessageTextRender_onReadPictTag(Knife::Message::MessageTextRender *self, s32 pictogram);
 void Knife_Message_MessageTextRender_onReadButtonTag(Knife::Message::MessageTextRender *self, s32 button);
