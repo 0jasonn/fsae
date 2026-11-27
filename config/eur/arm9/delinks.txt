@@ -7084,3 +7084,7 @@ src/knife/sound/init_sound_objects.cpp:
 src/knife/message/init_render_tables.cpp:
     complete
     .init       start:0x020df398 end:0x020df3e0
+
+src/knife/message/init_text_renderers.cpp:
+    complete
+    .init       start:0x020df3e0 end:0x020df458
