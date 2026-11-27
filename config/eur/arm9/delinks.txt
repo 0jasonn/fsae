@@ -125,6 +125,10 @@ src/engine/strchr.cpp:
     complete
     .text       start:0x02008398 end:0x020083d0
 
+src/engine/stream_orientation.cpp:
+    complete
+    .text       start:0x020083d0 end:0x02008440
+
 src/engine/halfword.cpp:
     complete
     .text       start:0x02008440 end:0x02008478
@@ -7064,6 +7068,10 @@ src/knife/app/terminateinfo_2.cpp:
 src/knife/subtask/subtask_ending.cpp:
     complete
     .text       start:0x020c8c60 end:0x020c8cfc
+
+src/knife/sound/init_handle_factory.cpp:
+    complete
+    .init       start:0x020df27c end:0x020df2f4
 
 src/knife/app/init_file_queue.cpp:
     complete
