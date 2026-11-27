@@ -6,7 +6,7 @@
 // Functions in this file (plain names from the debug build, C linkage):
 //   draw_radar_stage (0x020a6480), draw_radar_area (0x020a64c8), draw_radar_time (0x020a650c)
 
-extern "C" void set_bg_char_xywh(u8 *buf, s32 x, s32 y, s32 w, s32 h, u16 palette, u16 charSize);
+void set_bg_char_xywh(u8 *buf, s32 x, s32 y, s32 w, s32 h, u16 palette, u16 charSize);
 extern "C" u16 data_02124ac8[];
 extern "C" u16 data_02124ad6[];
 void set_bg_char_8_16(u8 *buf, s32 x, s32 y, u16 palette, u16 charSize);

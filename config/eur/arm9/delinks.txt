@@ -5128,6 +5128,10 @@ src/knife/subtask/subtask_char_tile.cpp:
     complete
     .text       start:0x0209aeb8 end:0x0209b078
 
+src/game/bg_char_region.cpp:
+    complete
+    .text       start:0x0209b2f4 end:0x0209b394
+
 src/game/set_bg.cpp:
     complete
     .text       start:0x0209b394 end:0x0209b3d8
