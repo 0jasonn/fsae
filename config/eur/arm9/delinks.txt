@@ -6173,6 +6173,10 @@ src/ui/widget/tilebuf.cpp:
     complete
     .text       start:0x020b73b8 end:0x020b7488
 
+src/ui/widget/tile_clip.cpp:
+    complete
+    .text       start:0x020b7488 end:0x020b7508
+
 src/ui/widget/tile_row.cpp:
     complete
     .text       start:0x020b7508 end:0x020b7570
