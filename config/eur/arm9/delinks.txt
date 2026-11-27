@@ -5585,6 +5585,10 @@ src/knife/message/textrender_width.cpp:
     complete
     .text       start:0x020a54bc end:0x020a5570
 
+src/knife/message/textrenderer_pictogram.cpp:
+    complete
+    .text       start:0x020a5570 end:0x020a55d0
+
 src/knife/message/textrender_7.cpp:
     complete
     .text       start:0x020a58ac end:0x020a58b4
@@ -5864,6 +5868,10 @@ src/ui/staffroll_2.cpp:
 src/knife/comm/knifecomm.cpp:
     complete
     .text       start:0x020ae318 end:0x020ae4a4
+
+src/knife/comm/aid_conversion.cpp:
+    complete
+    .text       start:0x020ae4a4 end:0x020ae540
 
 src/knife/comm/knifecomm_2.cpp:
     complete
