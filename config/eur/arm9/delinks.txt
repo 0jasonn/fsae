@@ -69,6 +69,10 @@ src/engine/codec_2.cpp:
     complete
     .text       start:0x02005ca4 end:0x02005cc0
 
+src/engine/codec_convert_string.cpp:
+    complete
+    .text       start:0x02005cc0 end:0x02005d48
+
 src/engine/codec_3.cpp:
     complete
     .text       start:0x02005d48 end:0x02005dc0
