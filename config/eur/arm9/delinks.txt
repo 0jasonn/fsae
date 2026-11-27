@@ -6377,6 +6377,10 @@ src/ui/widget/ctrl_bits.cpp:
     complete
     .text       start:0x020bb1bc end:0x020bb208
 
+src/ui/widget/ctrl_slot_flags.cpp:
+    complete
+    .text       start:0x020bb208 end:0x020bb290
+
 src/ui/widget/ctrl_select_2.cpp:
     complete
     .text       start:0x020bb56c end:0x020bb660
