@@ -1,15 +1,15 @@
 {
  "decompiled": {
-  "functions": 4154,
-  "bytes": 467104
+  "functions": 4155,
+  "bytes": 467216
  },
  "library": {
   "functions": 520,
   "bytes": 59924
  },
  "remaining": {
-  "functions": 785,
-  "bytes": 273784
+  "functions": 784,
+  "bytes": 273672
  },
  "game": {
   "functions": 4939,

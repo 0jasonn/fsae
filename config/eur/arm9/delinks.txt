@@ -2706,6 +2706,10 @@ src/actor/object/set_4.cpp:
     complete
     .text       start:0x02057fcc end:0x02058008
 
+src/actor/object/set0c_initialize.cpp:
+    complete
+    .text       start:0x02058008 end:0x02058078
+
 src/actor/object/set0c.cpp:
     complete
     .text       start:0x02058078 end:0x020580a4
