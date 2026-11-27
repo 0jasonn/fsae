@@ -8448,7 +8448,7 @@ data_020df1d8 kind:data(any) addr:0x020df1d8
 data_020df1e0 kind:data(any) addr:0x020df1e0
 data_020df1e8 kind:data(any) addr:0x020df1e8
 data_020df200 kind:data(any) addr:0x020df200
-__sinit_020df208 kind:function(arm,size=0x74) addr:0x020df208
+__sinit_bg_table.cpp kind:function(arm,size=0x74) addr:0x020df208 local
 __sinit_020df27c kind:function(arm,size=0x78) addr:0x020df27c
 __sinit_020df2f4 kind:function(arm,size=0x40) addr:0x020df2f4
 __sinit_020df334 kind:function(arm,size=0x64) addr:0x020df334
@@ -8460,7 +8460,7 @@ EXT_TestResetCounter kind:function(arm,size=0x14) addr:0x020df510
 __sinit_020df524 kind:function(arm,size=0x18) addr:0x020df524
 __sinit_020df53c kind:function(arm,size=0x18) addr:0x020df53c
 __sinit_020df554 kind:function(arm,size=0x18) addr:0x020df554
-.p__sinit_020df208 kind:data(word) addr:0x020df56c
+.p__sinit_bg_table.cpp kind:data(word) addr:0x020df56c local
 .p__sinit_020df27c kind:data(word) addr:0x020df570
 .p__sinit_020df2f4 kind:data(word) addr:0x020df574
 .p__sinit_020df334 kind:data(word) addr:0x020df578
