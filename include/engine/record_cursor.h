@@ -18,7 +18,7 @@ void PackedRec_Parse(void *self, void *src);
 void Node_Write(void *self, u32 offset, u32 extra);
 u32 func_0200bf48(RecordCursor *self, RangeLookup *lookup);
 const u8 *func_0200c17c(RecordCursor *self, RangeLookup *lookup, u32 *out);
-void func_0200b1c8(const u8 *src, u32 *out);
+const u8 *func_0200b1c8(const u8 *src, u32 *out);
 void func_0200b714(RecordCursor *self, RangeLookup *lookup, const u8 *src);
 }
 

@@ -185,6 +185,10 @@ src/engine/stub_ret0.cpp:
     complete
     .text       start:0x0200b1c0 end:0x0200b1c8
 
+src/engine/packed_integer.cpp:
+    complete
+    .text       start:0x0200b1c8 end:0x0200b2d0
+
 src/engine/range_table.cpp:
     complete
     .text       start:0x0200b2d0 end:0x0200b334
