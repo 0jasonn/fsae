@@ -6349,6 +6349,10 @@ src/ui/widget/ctrl_refresh.cpp:
     complete
     .text       start:0x020bafb4 end:0x020bb080
 
+src/ui/widget/ctrl_sync_slider.cpp:
+    complete
+    .text       start:0x020bb148 end:0x020bb1bc
+
 src/ui/widget/ctrl_bits.cpp:
     complete
     .text       start:0x020bb1bc end:0x020bb208
