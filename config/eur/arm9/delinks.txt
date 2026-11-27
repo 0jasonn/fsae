@@ -7130,3 +7130,7 @@ src/knife/message/init_text_renderers.cpp:
 src/knife/message/init_staffroll.cpp:
     complete
     .init       start:0x020df470 end:0x020df510
+
+src/ui/widget/init_pane_classes.cpp:
+    complete
+    .init       start:0x020df524 end:0x020df56c
