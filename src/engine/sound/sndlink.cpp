@@ -6,12 +6,12 @@
 // link words. Kept under its plain name because the sound entry code calls it by that name.
 extern "C" void LinkList_Remove(void *list, void *node);
 void LinkList_Remove(void *list, void *node) {
-    SndList *owner;
+    SndListLinks *owner;
     SndLink *link;
     u8 *prev;
     u8 *next;
 
-    owner = (SndList *)list;
+    owner = (SndListLinks *)list;
     link = (SndLink *)((u8 *)node + owner->stride);
     prev = link->prev;
     if (prev == 0) {
@@ -31,7 +31,7 @@ void LinkList_Remove(void *list, void *node) {
 }
 
 // LinkList_Next: the node after node, or the first node when node is null.
-u8 *LinkList_Next(SndList *list, u8 *node) {
+u8 *LinkList_Next(SndListLinks *list, u8 *node) {
     if (node == 0) {
         return list->first;
     }
@@ -39,7 +39,7 @@ u8 *LinkList_Next(SndList *list, u8 *node) {
 }
 
 // SndList_GetPrev: the node before node, or the last node when node is null.
-u8 *SndList_GetPrev(SndList *list, u8 *node) {
+u8 *SndList_GetPrev(SndListLinks *list, u8 *node) {
     if (node == 0) {
         return list->last;
     }

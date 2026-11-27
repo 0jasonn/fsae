@@ -6681,6 +6681,10 @@ src/ui/widget/menu_33.cpp:
     complete
     .text       start:0x020bfa1c end:0x020bfa68
 
+src/engine/sound/sndsystem_lists_init.cpp:
+    complete
+    .text       start:0x020bfa68 end:0x020bfb1c
+
 src/engine/sound/sndvoice_4.cpp:
     complete
     .text       start:0x020bfb1c end:0x020bfd1c

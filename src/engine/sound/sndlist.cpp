@@ -83,7 +83,7 @@ s32 SndList_IsFull(SndList *list) {
 }
 
 // SndList_Init: empties the list and sets its node stride.
-void SndList_Init(SndList *list, s32 stride) {
+void SndList_Init(SndListLinks *list, s32 stride) {
     list->first = 0;
     list->last = 0;
     list->count = 0;
@@ -91,7 +91,7 @@ void SndList_Init(SndList *list, s32 stride) {
 }
 
 // SndList_AddFirst: adds the first node. Its link words (at the stride) are cleared.
-void SndList_AddFirst(SndList *list, u8 *node) {
+void SndList_AddFirst(SndListLinks *list, u8 *node) {
     u16 stride;
     u16 count;
 
@@ -105,7 +105,7 @@ void SndList_AddFirst(SndList *list, u8 *node) {
 }
 
 // SndList_Append: appends a node after the last one (the first node when the list is empty).
-void SndList_Append(SndList *list, u8 *node) {
+void SndList_Append(SndListLinks *list, u8 *node) {
     u16 stride;
     u8 *last;
     u16 count;
@@ -125,7 +125,7 @@ void SndList_Append(SndList *list, u8 *node) {
 }
 
 // SndList_Prepend: puts a node before the first one (the first node when the list is empty).
-void SndList_Prepend(SndList *list, u8 *node) {
+void SndList_Prepend(SndListLinks *list, u8 *node) {
     u16 stride;
     u16 count;
 
