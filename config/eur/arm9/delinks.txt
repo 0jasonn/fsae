@@ -6577,6 +6577,10 @@ src/ui/widget/menu_11.cpp:
     complete
     .text       start:0x020bec6c end:0x020bed14
 
+src/ui/widget/menu_pool_shutdown.cpp:
+    complete
+    .text       start:0x020bed14 end:0x020beda0
+
 src/ui/widget/menu_29.cpp:
     complete
     .text       start:0x020beda0 end:0x020bf09c
