@@ -5581,6 +5581,10 @@ src/knife/message/pictogram.cpp:
     complete
     .text       start:0x020a48d0 end:0x020a49c4
 
+src/knife/message/pictogram_render.cpp:
+    complete
+    .text       start:0x020a49c4 end:0x020a4a80
+
 src/knife/message/pictogram_find.cpp:
     complete
     .text       start:0x020a4a80 end:0x020a4ad8
