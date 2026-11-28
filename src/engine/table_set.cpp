@@ -2,6 +2,7 @@
 #include "global.h"
 #include "types.h"
 #include "engine/table_entry.h"
+#include "engine/table_set_api.h"
 
 // TODO(headers): this declaration of ResPlayer_AdvanceAndRefresh differs from the shared one;
 // see the header restructure report.
@@ -15,7 +16,6 @@ extern "C" void ResPlayer_SeekAndRefresh(void *entry, s32 value);
 
 // Table_setValueA(self, index, value) (0x020bc280, provisional name): 0 when there is no entry, otherwise sets the
 // entry through ResPlayer_AdvanceAndRefresh and returns 1
-extern "C" s32 Table_setValueA(u8 *self, s32 index, s32 value);
 s32 Table_setValueA(u8 *self, s32 index, s32 value) {
     void *entry;
 
@@ -28,7 +28,6 @@ s32 Table_setValueA(u8 *self, s32 index, s32 value) {
 }
 
 // Table_setValueB(self, index, value) (0x020bc2a8, provisional name): the same with ResPlayer_SeekAndRefresh
-extern "C" s32 Table_setValueB(u8 *self, s32 index, s32 value);
 s32 Table_setValueB(u8 *self, s32 index, s32 value) {
     void *entry;
 
@@ -39,3 +38,4 @@ s32 Table_setValueB(u8 *self, s32 index, s32 value) {
     ResPlayer_SeekAndRefresh(entry, value);
     return 1;
 }
+

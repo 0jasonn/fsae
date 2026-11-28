@@ -14,7 +14,6 @@ extern u8 data_02126d48[];
 extern "C" void RectObj_init(RectObjF *self);
 extern "C" BOOL RectObj_hitTest(RectObjF *self, s16 *pos);
 extern "C" void RectObj_calcTopLeft(s16 *out, RectObjF *self);
-extern "C" BOOL RectObj_updateBoundsCheck(RectObjF *self, s16 *pos);
 extern "C" void RectBufTable_setup(void *owner, s32 value, s32 x, s32 y);
 
 // RectObj_setOffset(self, pos) (0x020b7e48, provisional name): the offset is the position

@@ -42,7 +42,6 @@ BOOL RectObj_isOnScreen(RectObjF *self) {
 
 // RectObj_updateBoundsCheck(self, pos) (0x020b7d74, provisional name): RectObj_updateBounds, then returns whether the
 // rectangle is on the screen (nothing is done and FALSE returned while the bounds are frozen)
-extern "C" BOOL RectObj_updateBoundsCheck(RectObjF *self, const s16 *pos);
 BOOL RectObj_updateBoundsCheck(RectObjF *self, const s16 *pos) {
     if (((RectFlagBits *)&self->flags)->frozen) {
         return FALSE;
@@ -51,3 +50,4 @@ BOOL RectObj_updateBoundsCheck(RectObjF *self, const s16 *pos) {
     self->boundX = pos[0] + self->offsetX;
     return RectObj_isOnScreen(self);
 }
+
