@@ -2,6 +2,7 @@
 #define KNIFE_MESSAGE_GAMESTART_H
 
 #include "engine/functions.h"
+#include "ui/session_flags.h"
 #include "knife/subtask/subtask.h"
 #include "knife/subtask/game_start.h"
 #include "ui/widget/uiobject.h"
@@ -14,7 +15,6 @@ typedef struct StartCellIds {
     u8 ids[4];
 } StartCellIds;
 
-extern u8 data_0217d30c;     // start screen request state
 extern s8 data_0217d30d;     // start screen mode (0 none, 1 title, 2 first run)
 extern s32 data_0217d188;
 extern u8 data_0217d23c[];
@@ -33,3 +33,4 @@ void subTask_game_start_init(void);
 }
 
 #endif
+

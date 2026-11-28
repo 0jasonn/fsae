@@ -3,6 +3,7 @@
 
 #include "engine/functions.h"
 #include "ui/widget/rect_obj_view.h"
+#include "ui/widget/ctrl_select.h"
 
 // Touch state handed to the Ctrl input handler
 typedef struct CtrlTouchState {
@@ -41,7 +42,6 @@ void RectObj_updateHitFlag(void *self, s16 *pos);
 u8 Ctrl_updateAc(void *self);
 void Ctrl_setCounterA(void *self);
 u8 Ctrl_updateAd(void *self);
-void func_020bb788(void *self, u16 mode);
 }
 
 #endif

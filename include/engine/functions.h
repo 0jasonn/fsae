@@ -6,6 +6,7 @@
 // (config/eur/original_names.tsv); extern "C" functions were unmangled in the original or are TwlSDK.
 
 #include "engine/entity.h"
+#include "engine/tilemap_fill.h"
 #include "sdk/os/os_interrupts.h"
 #include "sdk/os/dc_cache.h"
 #include "sdk/os/os_irq.h"
@@ -183,7 +184,6 @@ void TP_RequestAutoSamplingStopAsync(void);
 void GX_SetDefaultDMA(s32 dma);
 s32 OS_TryLockMutex(void *mutex);
 s32 Knife_Message_TextRenderer_getBgMode(s32 isBg);                  // 0x020a58d0
-s32 func_020c60b8(void *screen, s32 a, s32 b, s32 c, s32 d);
 void func_020c6198(u16 *dst, s32 width, s32 height, s32 pitch, s32 tile, s32 palette);
 s32 func_020c6250(void *cell, s32 a, s32 b, s32 c, s32 d, s32 flag, s32 e, s32 sel);
 void Knife_Message_TextRenderer_finalize(void *self);  // 0x020a507c

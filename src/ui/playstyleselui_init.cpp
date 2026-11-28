@@ -2,18 +2,18 @@
 #include "global.h"
 #include "ui/widget/baseduiview.h"
 #include "ui/playstyleselui.h"
+#include "ui/session_flags.h"
 
 // Functions in this file (plain names from the debug build, C linkage):
 //   playStyleSelUIView_viewWillApper (0x020aac30)
 
 extern u8 data_0217d23c[];
-extern u8 data_0217d30c[];
 extern u8 data_0217e6f0[];
 
 // playStyleSelUIView viewWillApper (0x020aac30): a pending selection with code 3 or 4 pushes the second view and returns;
 // otherwise the pending flag clears, the saved entry is popped (or unk_5e cleared), and the title dialog is shown
 void playStyleSelUIView_viewWillApper(PlayStyleSelUIView *self) {
-    u8 *pending = data_0217d30c;
+    u8 *pending = &data_0217d30c;
     s32 isEmpty;
 
     if (*pending != 0) {
@@ -41,3 +41,4 @@ void playStyleSelUIView_viewWillApper(PlayStyleSelUIView *self) {
     }
     knife_title_dialogDisp(0x83b);
 }
+

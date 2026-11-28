@@ -54,7 +54,8 @@ typedef struct CtrlSelectObj {
     /* 88 */ void *cursor;
     /* 8c */ void *unk_8c;
     /* 90 */ void *unk_90;
-    /* 94 */ u8 unk_94[0x9c - 0x94];
+    /* 94 */ u8 unk_94[0x9a - 0x94];
+    /* 9a */ s16 sideTargetX;
     /* 9c */ u16 mode;
     /* 9e */ u8 unk_9e[0xa2 - 0x9e];
     /* a2 */ s16 unkA2;

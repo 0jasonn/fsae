@@ -2762,6 +2762,10 @@ src/actor/object/coin_2.cpp:
     complete
     .text       start:0x02058948 end:0x02058aa0
 
+src/actor/object/rank_plate.cpp:
+    complete
+    .text       start:0x02058aa0 end:0x02058b60
+
 src/actor/object/kirakira.cpp:
     complete
     .text       start:0x02058b60 end:0x02058c04
@@ -5813,6 +5817,10 @@ src/ui/playstyleselui_2.cpp:
     complete
     .text       start:0x020ab520 end:0x020ab524
 
+src/ui/groupcreate_appear.cpp:
+    complete
+    .text       start:0x020ab5f8 end:0x020ab6cc
+
 src/ui/groupcreateui.cpp:
     complete
     .text       start:0x020ab6cc end:0x020ab6d0
@@ -6133,6 +6141,10 @@ src/ui/widget/pane_f.cpp:
     complete
     .text       start:0x020b5c58 end:0x020b5d48
 
+src/ui/widget/rectangle_query.cpp:
+    complete
+    .text       start:0x020b6430 end:0x020b64f0
+
 src/ui/widget/window_info.cpp:
     complete
     .text       start:0x020b64f0 end:0x020b64fc
@@ -6420,6 +6432,10 @@ src/ui/widget/ctrl_select_2.cpp:
 src/ui/widget/ctrl_flags.cpp:
     complete
     .text       start:0x020bb660 end:0x020bb788
+
+src/ui/widget/ctrl_mode.cpp:
+    complete
+    .text       start:0x020bb788 end:0x020bb85c
 
 src/ui/widget/ctrl_state.cpp:
     complete
@@ -7016,6 +7032,10 @@ src/engine/record_init_shape.cpp:
 src/engine/record_init_sized.cpp:
     complete
     .text       start:0x020c5fcc end:0x020c6008
+
+src/engine/tilemap_fill.cpp:
+    complete
+    .text       start:0x020c60b8 end:0x020c6198
 
 src/knife/message/fill_tile_grid.cpp:
     complete
