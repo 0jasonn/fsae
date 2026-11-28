@@ -7131,6 +7131,10 @@ src/knife/message/init_text_renderers.cpp:
     complete
     .init       start:0x020df3e0 end:0x020df458
 
+src/ui/file_ctrl_static_init.cpp:
+    complete
+    .init       start:0x020df458 end:0x020df470
+
 src/knife/message/init_staffroll.cpp:
     complete
     .init       start:0x020df470 end:0x020df510

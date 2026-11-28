@@ -13284,6 +13284,7 @@ data_02124b88 kind:data(any) addr:0x02124b88
 data_02124bb0 kind:data(any) addr:0x02124bb0
 data_02124bb4 kind:data(any) addr:0x02124bb4
 data_02124c50 kind:data(any) addr:0x02124c50
+_ZTV17fileSelUIViewCtrl kind:data(any) addr:0x021250a4
 data_021250ac kind:data(any) addr:0x021250ac
 data_021250c8 kind:data(any) addr:0x021250c8
 data_021250d0 kind:data(any) addr:0x021250d0
