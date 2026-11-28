@@ -36,4 +36,3 @@ extern "C" void func_020c60b8(void *buffer, s32 width, s32 height, s32 stride, u
         row += halfStride;
     }
 }
-

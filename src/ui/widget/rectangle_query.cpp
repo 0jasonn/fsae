@@ -21,4 +21,3 @@ extern "C" WindowExtents func_020b6430(Pane *self, u8 count, PaneItem *parts) {
     }
     return result;
 }
-

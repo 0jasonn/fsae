@@ -50,4 +50,3 @@ BOOL RectObj_updateBoundsCheck(RectObjF *self, const s16 *pos) {
     self->boundX = pos[0] + self->offsetX;
     return RectObj_isOnScreen(self);
 }
-

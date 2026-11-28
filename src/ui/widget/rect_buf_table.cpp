@@ -50,4 +50,3 @@ BOOL RectBufTable_setup(RectBufTable *self, s32 index, s32 arg2, s32 arg3) {
     }
     return FALSE;
 }
-

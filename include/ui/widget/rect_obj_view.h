@@ -31,6 +31,3 @@ typedef struct RectObjF {
 extern "C" BOOL RectObj_updateBoundsCheck(RectObjF *self, const s16 *pos);
 
 #endif
-
-
-

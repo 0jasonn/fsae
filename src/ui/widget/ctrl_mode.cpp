@@ -27,4 +27,3 @@ extern "C" void func_020bb788(void *ptr, u16 mode) {
     else
         Ctrl_setStateValue(self);
 }
-

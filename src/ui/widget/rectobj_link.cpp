@@ -13,4 +13,3 @@ void RectObjLink_callA(void *selfv, void *ctx, s32 arg) {
 
     Table_setValueB((u8 *)ctx, self->value14, arg);
 }
-

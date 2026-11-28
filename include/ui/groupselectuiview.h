@@ -134,4 +134,3 @@ s8 linkPalToPanePal(s8 index);
 }
 
 #endif
-

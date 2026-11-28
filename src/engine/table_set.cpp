@@ -38,4 +38,3 @@ s32 Table_setValueB(u8 *self, s32 index, s32 value) {
     ResPlayer_SeekAndRefresh(entry, value);
     return 1;
 }
-

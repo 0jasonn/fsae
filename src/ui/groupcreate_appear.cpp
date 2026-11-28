@@ -30,7 +30,3 @@ void groupCreateUIView_viewWillApper(GroupCreateUIView *self) {
     else self->unk_5f = 0;
     knife_title_dialogDisp(0x83c);
 }
-
-
-
-

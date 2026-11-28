@@ -10,4 +10,3 @@ void RectObjLink_callA(void *self, void *ctx, s32 arg);
 }
 
 #endif
-
