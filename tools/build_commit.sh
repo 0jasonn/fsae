@@ -11,6 +11,7 @@ python tools/cxx_symbols.py | grep -v "^MISSING plain data_" || true
 PATH=/c/tools/bin:$PATH ninja > scratch/ninja.log 2>&1 || { grep -iE "error|undefined|FAILED" scratch/ninja.log | head -20; exit 1; }
 grep -q "fsae_eur.nds: OK" scratch/ninja.log || { echo "ROM does not match"; exit 1; }
 python tools/progress_map.py
+python tools/check_header_declarations.py --report scratch/duplicate_declarations.txt
 python tools/stage_integrated.py
 git -c user.name="Jason" -c user.email="matjas432@gmail.com" commit -q -m "$1
 
