@@ -6397,6 +6397,10 @@ src/ui/widget/ctrl_release.cpp:
     complete
     .text       start:0x020ba80c end:0x020ba84c
 
+src/ui/widget/ctrl_move_parts.cpp:
+    complete
+    .text       start:0x020ba84c end:0x020ba948
+
 src/ui/widget/ctrl_setlist.cpp:
     complete
     .text       start:0x020ba948 end:0x020ba9a4

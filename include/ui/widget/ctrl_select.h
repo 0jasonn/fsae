@@ -77,6 +77,7 @@ void Ctrl_setSliderIndexB(void *self, s32 value);
 void RectFlagPair_setFlag(void *self, s32 flag);
 s32 Ctrl_advanceSelection(void *self);
 void Ctrl_updatePosition(void *self, const s16 *delta);
+void func_020ba84c(CtrlSelectObj *self, s32 arg, const s16 *pos);
 s32 Ctrl_retreatSelection(void *self);
 s32 RectSlot_status(void *self);
 }
