@@ -7,6 +7,7 @@
 #include "ui/widget/uiobject.h"
 #include "ui/widget/baseduiview.h"
 #include "knife/subtask/subtask.h"
+#include "ui/oam_entry.h"
 
 // One of the two slot tables of fileSelUIViewCtrl: four pointers to buffers, freed by finalize
 typedef struct FileSelSlot {
@@ -42,7 +43,6 @@ typedef struct FileSelUIViewCtrl {
 } FileSelUIViewCtrl;
 
 extern "C" {
-u32 addOamUiObj(u32 oamBuffer, u32 size, UIObject *obj);
 void fileSelUIViewCtrl_initUIObject(FileSelUIViewCtrl *self);
 void fileSelUIViewCtrl_clearOamCount(FileSelUIViewCtrl *self);
 void fileSelUIViewCtrl_addOamEntry_0ad964(FileSelUIViewCtrl *self, u8 index);

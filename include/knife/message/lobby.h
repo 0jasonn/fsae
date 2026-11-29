@@ -20,7 +20,6 @@ void dialog_msg_check(s32 kind, s32 player);
 BOOL isFinishedColorConfirmAllPlayers(void);
 void subtask_dialogDelete(void);
 void SoundReq(u32 a);
-u32 addOamUiObj(void *oamBuffer, u32 size, void *obj);
 }
 
 #endif

@@ -10,6 +10,7 @@
 // merges these into include/game/groupselectuiview.h.
 
 #include "types.h"
+#include "ui/view_motion.h"
 #include "ui/session_flags.h"
 #include "ui/widget/baseduiview.h"
 #include "ui/widget/uiobject.h"
@@ -78,7 +79,6 @@ public:
 // overlap data_0217f6f0, which the move_in stores address directly). data_0217f314 is the list panel object.
 extern u8 data_0217f6dc[];
 extern u8 data_0217f6f0[];
-extern u8 data_0217f314[];
 extern UIObject data_0217eb2c[]; // one UIObject per room, stride 0x58
 extern u8 data_0217e6f0[];       // shared UI block, the list panel start is at 0xc4c, 0xc54 and 0xc58
 extern u8 data_021806f0[];       // message and UI globals, the pointer at 0x554 leads to the text renderer buffer
@@ -89,13 +89,6 @@ extern u8 data_02181660[];       // message resource used by data_021265e0
 extern u8 data_0217d23c[];       // lobby state (see exchange_savedata.cpp), signed byte at +0xd2 read by viewWillApper
 
 // Layout constants (rodata)
-extern const s32 data_020de834;   // -32: y offset of the slide start
-extern const s32 data_020de83c;   // 12: frames of move_in and move_out
-extern const s32 data_020de840;   // 24: y offset of the list panel start
-extern const s32 data_020de844;   // 12: frames of the move of move_out and move_return
-extern const s32 data_020de848;   // 20: frames of the room move
-extern const s32 data_020de84c[2]; // list panel position (x, y) in pixels
-extern const s32 data_020de864[2]; // slide position (x, y) in pixels
 
 // Eight u32 entries, the first four are the UIObject index of each room slot (addRoomPane copies the table to the stack)
 typedef struct RoomUiIndexTable {

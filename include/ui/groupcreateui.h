@@ -24,6 +24,10 @@ extern "C" {
 void groupCreateUIView_initialize(GroupCreateUIView *self);
 void groupCreateUIView_viewWillApper(GroupCreateUIView *self);
 void groupCreateUIView_leave(void *self);
+void groupCreateUIView_move_in(GroupCreateUIView *self);
+void groupCreateUIView_move_in_return(GroupCreateUIView *self);
+void groupCreateUIView_move_out_return(GroupCreateUIView *self);
+void groupCreateUIView_move_out(GroupCreateUIView *self);
 }
 
 #endif

@@ -6053,6 +6053,10 @@ src/ui/exchange_savedata.cpp:
     complete
     .text       start:0x020b2a5c end:0x020b2b54
 
+src/ui/lobby_color_request.cpp:
+    complete
+    .text       start:0x020b3998 end:0x020b3a84
+
 src/ui/lobby_colcancel.cpp:
     complete
     .text       start:0x020b3a84 end:0x020b3b28

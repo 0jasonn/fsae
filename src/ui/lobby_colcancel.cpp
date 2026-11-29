@@ -8,10 +8,8 @@ s32 update_colcancel_req_wait(void) {
     }
     u8 *lobby = data_02181860;
     u8 **oam = (u8 **)data_0217d348;
-    addOamUiObj(*oam + 0x3e0, 0x10, (*(LobbyState **)(lobby + 4))->objects + 0x58);
-    addOamUiObj(*oam + 0x3e0, 0x10, (*(LobbyState **)(lobby + 4))->objects + 0x160);
-    addOamUiObj(*oam + 0x3e0, 0x10, (*(LobbyState **)(lobby + 4))->objects + 0x108);
+    addOamUiObj((GXOamAttr *)(*oam + 0x3e0), 0x10, (UIObject *)((*(LobbyState **)(lobby + 4))->objects + 0x58));
+    addOamUiObj((GXOamAttr *)(*oam + 0x3e0), 0x10, (UIObject *)((*(LobbyState **)(lobby + 4))->objects + 0x160));
+    addOamUiObj((GXOamAttr *)(*oam + 0x3e0), 0x10, (UIObject *)((*(LobbyState **)(lobby + 4))->objects + 0x108));
     return 0;
 }
-
-

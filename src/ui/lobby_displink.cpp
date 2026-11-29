@@ -9,7 +9,5 @@ void displink(s32 value) {
     OBJECTS[index].pos.x = (u32)pos.x << 12;
     OBJECTS[index].pos.y = (u32)pos.y << 12;
     OBJECTS[index].active = 0;
-    addOamUiObj(*(u8 **)(data_0217d23c + 0x10c) + 0x3e0, 0x10, &OBJECTS[index]);
+    addOamUiObj((GXOamAttr *)(*(u8 **)(data_0217d23c + 0x10c) + 0x3e0), 0x10, (UIObject *)(&OBJECTS[index]));
 }
-
-

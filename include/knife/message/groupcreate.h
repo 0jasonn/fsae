@@ -3,6 +3,7 @@
 
 #include "engine/functions.h"
 #include "ui/groupcreateui.h"
+#include "knife/message/groupcreateui_move.h"
 #include "ui/fileselui.h"
 #include "ui/widget/uiobject.h"
 #include "knife/subtask/subtask_dialog.h"
@@ -29,18 +30,12 @@ extern u16 data_0212c510;
 extern u8 data_021806f0[];
 
 void MachiukeStart(void);
-extern UIObject data_0217f41c;
 
 extern "C" {
 void groupCreateUIView_update(GroupCreateUIView *self);
 s32 Knife_Comm_WirelessManager_getConnectResult(void *manager);
 void func_020ac038(s32 a, s32 b, s32 c, s32 d);
 void subtask_dialogDelete(void);
-// the move functions get the view as argument (the ROM passes it in r0; groupcreateui_move.h declares them without)
-void groupCreateUIView_move_in(GroupCreateUIView *self);
-void groupCreateUIView_move_in_return(GroupCreateUIView *self);
-void groupCreateUIView_move_out_return(GroupCreateUIView *self);
-void groupCreateUIView_move_out(GroupCreateUIView *self);
 }
 
 #endif
