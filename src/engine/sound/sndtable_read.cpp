@@ -1,8 +1,8 @@
+#include "engine/sound/sndarchive_api.h"
 #include "engine/functions.h"
 #include "global.h"
 
 extern "C" {
-extern u8 *data_021848b0; // sound state pointer
 s32 FS_SeekFile(void *file, s32 pos, s32 origin);
 s32 FS_ReadFile(void *file, void *dst, s32 size);
 }
@@ -21,7 +21,7 @@ s32 SndTable_ReadBlock(s32 index, void *payload, s32 size, s32 offset) {
     s32 read;
     u8 *dst;
 
-    state = data_021848b0;
+    state = data_021848b0.current;
     table = *(u8 **)(state + 0x90);
     if ((u32)index >= *(u32 *)(table + 0x8)) {
         return -1;

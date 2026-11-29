@@ -3,6 +3,7 @@
 
 #include "engine/functions.h"
 #include "engine/sound/sndrecord.h"
+#include "engine/sound/sndarchive_api.h"
 #include "sdk/os/os_interrupts.h"
 #include "sdk/os/dc_cache.h"
 #include "sdk/os/os_irq.h"
@@ -16,14 +17,11 @@ typedef struct SndWaveArc {
 } SndWaveArc;
 
 extern s32 data_021848b4[]; // header of the archive being read (0x3c bytes)
-typedef struct SndWaveHdrBuf { s32 pad; s32 hdr[0xf]; } SndWaveHdrBuf;
-extern SndWaveHdrBuf data_021848b0;
 
 extern "C" {
 s32 SndTable_ReadBlock(s32 index, void *payload, s32 size, s32 offset);
 u32 SndTable_GetWord14(s32 index);
 void SndTable_SetWord14(s32 index, u32 value);
-void *func_020c05dc(void);
 void *SndBank_AcquireWaveArc(s32 index, void *record, s32 flag);
 }
 

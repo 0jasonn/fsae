@@ -29,8 +29,13 @@ void CARDi_WaitAsync(void);
 s32 CARDi_WaitForTask(void *work, u32 flag, void (*callback)(void *), void *arg);
 s32 CARDi_IsNormalMode(void);
 void CARDi_SetRomOp(u32 command, u32 address);
+void CARDi_ICInvalidateSmart(void *address, u32 size, u32 threshold);
+void CARDi_DCInvalidateSmart(void *address, u32 size, u32 threshold);
+void CARDi_DmaReadPageCallback(void);
+void CARDi_ReadRomWithDMA(void *task);
 void CARDi_StartRomPageTransfer(u32 page);
 u32 CARDi_ReadRomIDCore(void);
+u32 CARDi_ReadRomStatusCore(void);
 void Engine_Relay0201a070(void);
 void PXI_SetFifoRecvCallback(u32 fifo, void (*callback)(u32, u32, s32));
 void CARDi_NotifyEvent(u32 event, u32 arg);
@@ -42,6 +47,10 @@ void CARD_InitPulledOutCallback(void);
 void CARDi_PulledOutCallback(u32 arg0, u32 arg1, s32 arg2);
 s32 CARD_GetPulledOutFlag(void);
 }
+
+typedef struct CardDmaInterface {
+    void (*start)(u32 channel, const void *source, void *destination, u32 size);
+} CardDmaInterface;
 
 typedef struct CardLock {
     void *commandArea; // 0x00; first word is the command result
@@ -59,7 +68,9 @@ typedef struct CardLock {
     u32 romAddress;             // 0x4fc
     void *destination;          // 0x500
     u32 transferSize;           // 0x504
-    u8 unknown_508[0x14];
+    u32 dmaChannel;          // 0x508
+    CardDmaInterface *dma;   // 0x50c
+    u8 unknown_510[0x0c];
     void *waitingThread;        // 0x51c
 } CardLock;
 
