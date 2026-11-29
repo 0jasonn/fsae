@@ -29,6 +29,16 @@
     func_0218b0e4 = 0x0218b0e4;
     data_021bfb04 = 0x021bfb04;
     data_021bfb08 = 0x021bfb08;
+    /* Targets of the thumb wrappers at 0x0200de08-0x0200dedc (outside the linked image). */
+    func_021876f4 = 0x021876f4;
+    func_021876fc = 0x021876fc;
+    func_02187708 = 0x02187708;
+    func_0218770c = 0x0218770c;
+    func_02187718 = 0x02187718;
+    func_0218771c = 0x0218771c;
+    func_02187720 = 0x02187720;
+    /* Second (remainder) entry point inside the asm function _ll_udiv. */
+    func_0200d90c = 0x0200d90c;
     /* Provisional names for the empty range table's coincident boundaries. */
     RangeTableStart = 0x020c8cfc;
     RangeTableEnd = 0x020c8cfc;

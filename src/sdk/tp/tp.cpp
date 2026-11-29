@@ -46,7 +46,7 @@ void TP_Init(void) {
     data_0212b8e4.errorFlags = 0;
     while (!PXI_IsCallbackReady(6, 1)) {
     }
-    PXI_SetFifoRecvCallback(6, func_0201be6c);
+    PXI_SetFifoRecvCallback(6, TPi_TpCallback);
 }
 
 // TP_GetUserInfo(calibrate) (0x0201c154): builds the calibration from the firmware user data; if there is none or it is

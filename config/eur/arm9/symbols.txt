@@ -170,6 +170,7 @@ Fp_DoubleEqual kind:function(arm,size=0x8c) addr:0x0200d5e0
 Fp_DoubleNotEqual kind:function(arm,size=0x8c) addr:0x0200d66c
 Fp_PackU32ToFloat kind:function(arm,size=0x48) addr:0x0200d6f8
 func_0200d740 kind:function(arm,size=0x1c0) addr:0x0200d740
+func_0200d7c4 kind:label(arm) addr:0x0200d7c4
 _ll_udiv kind:function(arm,size=0x48) addr:0x0200d900
 func_0200d90c kind:label(arm) addr:0x0200d90c
 _s32_div_f kind:function(arm,size=0x20c) addr:0x0200d948
@@ -776,7 +777,7 @@ SND_GetNextInstData kind:function(arm,size=0x1ac) addr:0x0201bc48
 Obj_GetField38 kind:function(arm,size=0x8) addr:0x0201bdf4
 SND_SetWaveDataAddress kind:function(arm,size=0x34) addr:0x0201bdfc
 SND_GetWaveDataAddress kind:function(arm,size=0x3c) addr:0x0201be30
-func_0201be6c kind:function(arm,size=0x274) addr:0x0201be6c
+TPi_TpCallback kind:function(arm,size=0x274) addr:0x0201be6c
 TP_Init kind:function(arm,size=0x74) addr:0x0201c0e0
 TP_GetUserInfo kind:function(arm,size=0x94) addr:0x0201c154
 TP_SetCalibrateParam kind:function(arm,size=0xf0) addr:0x0201c1e8

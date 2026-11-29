@@ -96,15 +96,20 @@ typedef struct FsPathResolved {
 
 // Result of the ROM FAT ReadDirectory command (FSDirEntry).
 typedef struct FsDirEntry {
-    u32 unk_00;                         // 0x00
     union {
-        u32 word;
+        FSDirPos pos;                   // 0x00: archive, directory / file id and name table position
         struct {
-            u16 lo;
-            u16 hi;
-        } half;
-    } id;                               // 0x04
-    u32 unk_08;                         // 0x08
+            u32 unk_00;                 // 0x00
+            union {
+                u32 word;
+                struct {
+                    u16 lo;
+                    u16 hi;
+                } half;
+            } id;                       // 0x04
+            u32 unk_08;                 // 0x08
+        };
+    };
     u32 isDirectory;                    // 0x0c
     u32 nameLength;                     // 0x10
     char name[0x80];                    // 0x14
@@ -112,6 +117,7 @@ typedef struct FsDirEntry {
 
 extern char data_020dfb70[]; // "rom": the ROM archive name
 extern char data_020dfb74[]; // "rom:": its root directory
+extern char data_020dfb6c[]; // ":/": appended to the archive name by FSi_GetPathDefault
 extern const FSArchiveVtbl data_020c90fc; // interface table of the ROM FAT archive (FSArchive.vtbl)
 
 extern "C" {

@@ -38,7 +38,9 @@ typedef struct FSFileCommand {
             u16 hi;
         } half;
     } c;                                // 0x38
-    u32 unk_3c[3];
+    const char *path;                   // 0x3c: FindPath command: path to resolve
+    s32 wantDirectory;                  // 0x40: FindPath: the path has to name a directory
+    struct FSDirPos *result;            // 0x44: FindPath: receives the position found
 } FSFileCommand;
 
 // FSFile.stat
@@ -50,16 +52,26 @@ typedef struct FSFileCommand {
 #define FS_FILE_STAT_COMMAND_SHIFT 8    // bits 8..15: running command
 
 // Position inside a directory (the argument of the SeekDirectory command and the state of an open directory).
+typedef struct FSDirPosHead {
+    u32 words[2];                       // archive and id
+} FSDirPosHead;
+
 typedef struct FSDirPos {
-    struct FSArchive *arc;              // 0x00
     union {
-        u32 word;
         struct {
-            u16 ownId;                  // 0x04: id of the directory being read
-            u16 index;                  // 0x06: id handed out for the next file entry
-        } half;
-    } id;                               // 0x04
-    u32 position;                       // 0x08: offset of the next entry in the file name table
+            struct FSArchive *arc;      // 0x00
+            union {
+                u32 word;
+                struct {
+                    u16 ownId;          // 0x04: id of the directory being read
+                    u16 index;          // 0x06: id handed out for the next file entry
+                } half;
+            } id;                       // 0x04
+            u32 position;               // 0x08: offset of the next entry in the file name table
+        };
+        u32 words[3];                   // whole-struct copies are ldm/stm blocks (ROM)
+        FSDirPosHead head;              // the archive and id words copied on their own
+    };
 } FSDirPos;
 
 // View of FSFile +0x20 while the file is a directory being read.
@@ -125,9 +137,12 @@ s32 FS_OpenDirectory(FSFile *dir, const char *path, u32 mode);
 s32 FS_ReadDirectory(FSFile *dir, struct FsDirectoryEntryInfo *entry);
 s32 FS_SetSeekCache(FSFile *file, void *buffer, u32 length);
 s32 FS_SetFileLength(FSFile *file, u32 length);
-s32 FSi_SeekDirDirect(FSFile *file, u16 entryId);
+s32 FSi_SeekDirDirect(FSFile *file, u32 entryId); // the ROM callers pass 32-bit values untruncated
 s32 FSi_SeekAndReadSRL(FSFile *file, void *buffer, s32 offset, s32 length);
 s32 FSi_OpenFileDirectDefault(FSFile *file);
+s32 FSi_ReadDirDefault(FSFile *file);
+s32 FSi_FindPathDefault(FSFile *file);
+s32 FSi_GetPathDefault(FSFile *file);
 
 // Not decompiled yet.
 u32 FS_GetFileLength(FSFile *file);
