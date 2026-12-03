@@ -5,9 +5,69 @@
     .data       start:0x020df5a0 end:0x02127280 kind:data align:32
     .bss        start:0x02127280 end:0x021870c0 kind:bss align:32
 
+src/sdk/bios/bios_huffuncompreadbycallback.cpp:
+    complete
+    .text       start:0x02004080 end:0x02004084
+
+src/sdk/bios/bios_rluncompreadnormalwrite8bit.cpp:
+    complete
+    .text       start:0x02004100 end:0x02004104
+
+src/sdk/bios/bios_div.cpp:
+    complete
+    .text       start:0x02004150 end:0x02004154
+
+src/sdk/bios/bios_lz77uncompreadnormalwrite8bit.cpp:
+    complete
+    .text       start:0x020041c8 end:0x020041cc
+
+src/sdk/bios/bios_halt.cpp:
+    complete
+    .text       start:0x02004234 end:0x02004238
+
+src/sdk/bios/bios_isdebugger.cpp:
+    complete
+    .text       start:0x020042b0 end:0x020042b4
+
+src/sdk/bios/bios_lz77uncompreadbycallbackwrite16bit.cpp:
+    complete
+    .text       start:0x0200430c end:0x02004310
+
+src/sdk/bios/bios_cpuset.cpp:
+    complete
+    .text       start:0x020045e8 end:0x020045ec
+
+src/sdk/bios/bios_cpufastset.cpp:
+    complete
+    .text       start:0x02004654 end:0x02004658
+
+src/sdk/bios/bios_waitbyloop.cpp:
+    complete
+    .text       start:0x020046b8 end:0x020046bc
+
+src/sdk/bios/bios_rluncompreadbycallbackwrite16bit.cpp:
+    complete
+    .text       start:0x0200478c end:0x02004790
+
+src/sdk/init/init_startup.cpp:
+    complete
+    .text       start:0x02004a28 end:0x02004acc
+
+src/sdk/init/init_startup_2.cpp:
+    complete
+    .text       start:0x02004d84 end:0x02004edc
+
 src/sdk/init/stub_init.cpp:
     complete
     .text       start:0x02004edc end:0x02004ee8
+
+src/sdk/init/init_startup_3.cpp:
+    complete
+    .text       start:0x02004ee8 end:0x02004fb0
+
+src/sdk/init/init_halt.cpp:
+    complete
+    .text       start:0x02005470 end:0x02005488
 
 src/engine/task_state.cpp:
     complete
@@ -44,6 +104,10 @@ src/engine/timer.cpp:
 src/engine/timer_advance.cpp:
     complete
     .text       start:0x02005714 end:0x02005798
+
+src/sdk/msl/msl_fwrite.cpp:
+    complete
+    .text       start:0x02005798 end:0x02005a38
 
 src/engine/entry_update.cpp:
     complete
@@ -93,6 +157,14 @@ src/engine/mem.cpp:
     complete
     .text       start:0x02005e4c end:0x02005f38
 
+src/sdk/msl/msl_printf_long.cpp:
+    complete
+    .text       start:0x02006444 end:0x02006694
+
+src/sdk/msl/msl_printf_longlong.cpp:
+    complete
+    .text       start:0x02006694 end:0x02006968
+
 src/engine/decnum_round.cpp:
     complete
     .text       start:0x02006e14 end:0x02006f28
@@ -136,6 +208,14 @@ src/engine/stream_orientation.cpp:
 src/engine/halfword.cpp:
     complete
     .text       start:0x02008440 end:0x02008478
+
+src/sdk/msl/msl_wprintf_long.cpp:
+    complete
+    .text       start:0x02008990 end:0x02008bdc
+
+src/sdk/msl/msl_wprintf_longlong.cpp:
+    complete
+    .text       start:0x02008bdc end:0x02008eb4
 
 src/engine/decnum_round_2.cpp:
     complete
@@ -293,6 +373,14 @@ src/engine/ctx_asm.cpp:
     complete
     .text       start:0x0200ca80 end:0x0200cafc
 
+src/sdk/runtime/runtime_dadd.cpp:
+    complete
+    .text       start:0x0200cafc end:0x0200ce14
+
+src/sdk/runtime/runtime_dsub.cpp:
+    complete
+    .text       start:0x0200ce2c end:0x0200d1e0
+
 src/engine/fp_compare.cpp:
     complete
     .text       start:0x0200d544 end:0x0200d6f8
@@ -300,6 +388,10 @@ src/engine/fp_compare.cpp:
 src/engine/fp_pack.cpp:
     complete
     .text       start:0x0200d6f8 end:0x0200d740
+
+src/sdk/runtime/runtime_ll_sdiv.cpp:
+    complete
+    .text       start:0x0200d740 end:0x0200d900
 
 src/sdk/runtime/runtime_ll_udiv.cpp:
     complete
@@ -6669,13 +6761,25 @@ src/knife/message/textrender_tags.cpp:
     complete
     .text       start:0x020a5f14 end:0x020a5f8c
 
+src/knife/message/textrender_tags_unused.cpp:
+    complete
+    .text       start:0x020a5f8c end:0x020a5fd4
+
 src/knife/message/textrender_tags_2.cpp:
     complete
     .text       start:0x020a5fd4 end:0x020a6110
 
+src/knife/message/textrender_tags_unused_2.cpp:
+    complete
+    .text       start:0x020a6110 end:0x020a611c
+
 src/knife/message/textrender_tags_3.cpp:
     complete
     .text       start:0x020a611c end:0x020a6134
+
+src/knife/message/textrender_tags_unused_3.cpp:
+    complete
+    .text       start:0x020a6134 end:0x020a6158
 
 src/knife/message/textrenderer_thunks.cpp:
     complete
@@ -6696,6 +6800,10 @@ src/game/radar_2.cpp:
 src/knife/subtask/subtask_radar.cpp:
     complete
     .text       start:0x020a6f98 end:0x020a6ff0
+
+src/knife/subtask/subtask_radar_main.cpp:
+    complete
+    .text       start:0x020a6ff0 end:0x020a723c
 
 src/game/fs.cpp:
     complete
@@ -6976,6 +7084,10 @@ src/ui/groupselectuiview_2.cpp:
 src/ui/groupselectuiview_7.cpp:
     complete
     .text       start:0x020b0a6c end:0x020b0c38
+
+src/ui/groupselectuiview_roomsort.cpp:
+    complete
+    .text       start:0x020b0c38 end:0x020b0d58
 
 src/ui/groupselectuiview_3.cpp:
     complete
@@ -8153,4 +8265,4 @@ src/knife/message/init_staffroll.cpp:
 
 src/ui/widget/init_pane_classes.cpp:
     complete
-    .init       start:0x020df524 end:0x020df56c
+    .init       start:0x020df510 end:0x020df56c

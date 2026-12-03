@@ -19,6 +19,13 @@ typedef struct ModeSelPoint {
     s32 y;
 } ModeSelPoint;
 
+// Two pairs (highlighted, normal) of UIObject / OAM indices of the remove screen's yes and no rows
+typedef struct ModeSelPairs {
+    u8 pair[2][2];
+} ModeSelPairs;
+
+extern const ModeSelPairs data_020de784;      // yes and no rows of the remove screen
+extern const ModeSelIndexTable data_020de7b0; // label UIObject pairs of the remove screen (three pairs)
 extern const ModeSelIndexTable data_020de788; // oam entry pairs: {highlighted, normal}
 extern const ModeSelIndexTable data_020de7c0; // label UIObject pairs
 extern const ModeSelPoint data_020de85c;      // off screen position of the two title objects
@@ -26,6 +33,9 @@ extern const s32 data_020de848;               // frames of a move (20)
 extern const ModeSelPoint data_020de8fc[3];   // targets of the first three label objects
 extern const ModeSelPoint data_020de92c[3];   // targets of the other label objects
 extern UIObject data_0217eb2c[];              // UIObjects of the file select controller
+extern const ModeSelPoint data_020de86c[2];   // cursor position of the yes and no choices of the remove screen
+extern const ModeSelPoint data_020de8bc[2];   // target of the yes and no rows of the remove screen
+extern UIObject data_0217f5d4;
 extern UIObject data_0217fe14;
 extern UIObject data_0217fe6c;
 extern UIObject data_0217eef4;

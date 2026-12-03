@@ -13,6 +13,14 @@ void func_0200d7c4(void);
 void func_0200db5c(void);
 // Double (r1:r0) to unsigned 64-bit integer (r1:r0), saturating: negative values give 0, too large or NaN give ~0.
 void func_0200dd78(void);
+// Signed 64-bit division: r1:r0 / r3:r2, remainder at the symbol address, quotient from the second entry (+0x10).
+void _ll_sdiv(void);
+// Double-precision add and subtract (r1:r0 op r3:r2 -> r1:r0); each branches into the second instruction of the other
+// (func_0200cb0c, func_0200ce3c: labels, no function of their own).
+void _dadd(void);
+void _dsub(void);
+void func_0200cb0c(void);
+void func_0200ce3c(void);
 }
 
 #endif

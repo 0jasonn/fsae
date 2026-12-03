@@ -52,10 +52,11 @@ public:
     void redrawText(RoomInfo *room, s32 index);
     void removeRoomPane(RoomInfo *room);
     void roomSort(void);
+    void update(void);
     void updateScan(void);
     BOOL wirelessStartAsChild(void);
     void clearRoom(void);
-    void stopScan(void);
+    BOOL stopScan(void);
     BOOL getText(KnifeMsgText *text, u32 textId, s32 language);
     RoomInfo *getRoomInfoFromTextID(u32 textId);
     void noop(void);
@@ -63,15 +64,16 @@ public:
 
     u8 unk_30[0x34 - 0x30];
     RoomInfo slots[4];    // 0x34: the room slots, see RoomInfo
-    RoomInfo *rooms[5];   // 0xb4: room list, roomCount entries
+    RoomInfo *rooms[4];   // 0xb4: room list, roomCount entries
+    const void *connectTarget; // 0xc4: scan result of the room wirelessStartAsChild picked, compared by update
     u32 roomCount;        // 0xc8
-    s32 unk_cc;           // 0xcc: set to -1 by viewWillApper
+    s32 dialogId;         // 0xcc: title dialog shown for the list (0x83d empty, 0x83e otherwise), set to -1 by viewWillApper
     u8 unk_d0[0x100 - 0xd0];
-    u16 unk_100;          // 0x100: cleared by viewWillApper
-    u16 moveFrames;       // 0x102: frames of the room move, set by move_out and move_return
+    s16 waitFrames;       // 0x100: frames waited in the dialog states 8 and 9, cleared by viewWillApper
+    s16 moveFrames;       // 0x102: frames of the room move, set by move_out and move_return
     s8 selectedRoom;      // 0x104: index of the room the wireless start works on (wirelessStartAsChild)
     u8 unk_105;
-    u8 unk_106;           // 0x106: set to 8 by viewWillApper when the flag at 0x107 is set, else cleared
+    u8 state;             // 0x106: state of update (0 move in, 1 wait, 2 list, 3 join, 4 wait for the link, 5 connect, 6 move out, 7 move back, 8 and 9 dialogs); viewWillApper sets 8 when the flag at 0x107 is set, else 0
     u8 scanFlag;          // 0x107: set by viewWillApper when the lobby reports the scan state
     u8 unk_108[0x110 - 0x108];
 };
@@ -91,6 +93,13 @@ extern u8 data_0217d23c[];       // lobby state (see exchange_savedata.cpp), sig
 
 // Layout constants (rodata)
 
+// Position in pixels of the cursor of each room row (data_020de944; the pool word of the y values is data_020de948)
+typedef struct RoomRowPos {
+    s32 x;
+    s32 y;
+} RoomRowPos;
+extern const RoomRowPos data_020de944[4];
+
 // Eight u32 entries, the first four are the UIObject index of each room slot (addRoomPane copies the table to the stack)
 typedef struct RoomUiIndexTable {
     u32 uiIndex[8];
@@ -98,7 +107,7 @@ typedef struct RoomUiIndexTable {
 extern const RoomUiIndexTable data_020ded24;
 
 extern "C" u32 Knife_Message_getCESObject_021770b4(const void *a);
-extern "C" void Knife_Comm_WirelessManager_requestEndScan(void *manager);
+extern "C" BOOL Knife_Comm_WirelessManager_requestEndScan(void *manager);
 extern "C" s32 Knife_Comm_WirelessManager_getState(void *manager);
 
 // Text render target of a pane (Knife::Message render target, only the fields the room drawing reads)

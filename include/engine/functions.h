@@ -63,7 +63,6 @@ void SndRef_setPan(void * volatile *ref, u32 trackMask, s32 pan);
 void Task_Dispatch(s32 flag);
 void WaitByLoop(u32 count);
 void bgTrans(void *bg);
-s32 func_02005798(u32 a, u32 b, u32 c, u32 d);
 s32 RingBuf_Printf(const char *fmt, ...);
 const u8 *func_0200b24c(const u8 *src, u32 *value);
 s32 func_0200c594(void *self, u32 value, u32 *out);

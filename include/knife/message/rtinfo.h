@@ -5,11 +5,10 @@
 #include "knife/message/text_tokenizer.h"
 #include "knife/subtask/subtask.h"
 #include "knife/message/pictogram.h"
+#include "knife/message/rendertarget.h"
 
 namespace Knife {
 namespace Message {
-
-struct PaletteSetting;
 
 // Descriptor of one render target of a scene (0x34 bytes, rodata of the scene): text id, kind, the VRAM/area pointer
 // and the sizes handed to RenderTarget::initialize_forBG / initialize_forOBJ
@@ -54,16 +53,6 @@ typedef struct TextRenderSceneInfo {
     s32 targetCount;              // 0x44c
     RenderTargetDesc *targets;    // 0x450
 } TextRenderSceneInfo;
-
-class RenderTarget {
-public:
-    s32 initialize_forBG(void *area, bool main, int a, int b, int c, int d, int e, int f, int g, const PaletteSetting *palette);
-    s32 initialize_forOBJ(void *area, GXOamAttr *oam, bool main, int a, int b, int c, int d, int e, int f, int g, bool flag, int h, const PaletteSetting *palette);
-
-    u8 unk_00[0x5c];
-    s16 unk_5c;
-    s16 unk_5e;
-};
 
 class IExTextGetter {
 public:

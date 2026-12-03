@@ -2,15 +2,16 @@
 #include "global.h"
 #include "types.h"
 #include "engine/stream_api.h"
+#include "sdk/msl/msl_file.h"
 
 extern "C" void *CopyBytes(void *dst, const void *src, u32 count);
 
-// Calls func_02005798 with (b, 1, c, a) and returns a when the result equals c, otherwise 0.
+// fwrite(b, 1, c, a) (MSL __fwrite); returns a when all c bytes were written, otherwise 0.
 
 s32 Sub_CallChecked(s32 a, s32 b, s32 c) {
     s32 result;
 
-    result = func_02005798(b, 1, c, a);
+    result = __fwrite((const void *)b, 1, c, (MslFile *)a);
     if (c != result) {
         a = 0;
     }

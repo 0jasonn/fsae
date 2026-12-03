@@ -4,11 +4,11 @@
 #include "types.h"
 
 struct NNSG2dCharCanvas;
-struct TclTextSource;
+struct NNSG2dFont;
 struct NNSG2dGlyph;
 
 struct NNSG2dCharCanvasOps {
-    void (*draw)(const NNSG2dCharCanvas *canvas, const TclTextSource *font,
+    void (*draw)(const NNSG2dCharCanvas *canvas, const NNSG2dFont *font,
                  s32 x, s32 y, s32 color, const NNSG2dGlyph *glyph);
     void (*clear)(NNSG2dCharCanvas *canvas, u32 color);
 };
@@ -33,6 +33,6 @@ typedef struct NNSiG2dBitReader {
 s32 Knife_CharBytes(const NNSG2dCharCanvas *canvas);
 u32 SpreadColor32(const NNSG2dCharCanvas *canvas, int color);
 void Knife_ClearContinuous(const NNSG2dCharCanvas *canvas, s32 color);
-u32 NNSi_G2dBitReaderRead(NNSiG2dBitReader *reader, s32 bits);
+u32 NNSi_G2dBitReaderRead(NNSiG2dBitReader *reader, int bits);
 
 #endif

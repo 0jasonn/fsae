@@ -21,7 +21,10 @@ for i, name in defs.def_starts(lines):
     k = len(names)
     names.append(name)
     j = i
-    while j > 0 and owner[j - 1] is None and (lines[j - 1].startswith("//") or lines[j - 1].startswith('extern "C"')):
+    # an `extern "C" {` block opener belongs to every piece (kept as a free line), only a one-line extern "C" prefix
+    # moves with its function
+    while j > 0 and owner[j - 1] is None and (lines[j - 1].startswith("//") or (
+            lines[j - 1].startswith('extern "C"') and not lines[j - 1].rstrip().endswith("{"))):
         j -= 1
     depth, e, seen = 0, i, False
     while e < len(lines):

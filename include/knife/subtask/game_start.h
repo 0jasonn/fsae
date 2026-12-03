@@ -44,10 +44,18 @@ void *func_0208e148(u32 size);
 // Function tables of the boot and terminate error screens (indexed by the byte at data_0212c500)
 extern u8 data_0217a258[];
 extern VoidFunc data_021271cc[];
+extern u8 data_021271d4[]; // message screen block of the save data error screen (its first word is the screen buffer)
 extern VoidFunc data_0212720c[];
 
 extern "C" {
 void Knife_Message_setPendingPtr(u32 a);
+void func_021870e0(s32 a); // thumb function outside the ARM9 image (needs a linker symbol)
 }
+
+// Draws the A button prompt at (x, y) (C++ signature in original_names.tsv)
+void disp_A_button(s32 x, s32 y);
+
+// Save data error screen handler (C++ signature in original_names.tsv)
+void savefile_error_move(void);
 
 #endif

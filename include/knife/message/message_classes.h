@@ -7,6 +7,7 @@
 
 #include "engine/functions.h"
 #include "knife/message/text_tokenizer.h"
+#include "knife/message/rendertarget.h"
 
 namespace Knife {
 namespace Message {
@@ -16,29 +17,6 @@ class PictogramRenderer;
 class IAppInfoGetter {
 public:
     virtual s32 getVariable(s32 id) const;
-};
-
-// Knife::Message::RenderTarget (only the fields the text drawing reads). The vtable pointer is at 0x00.
-class RenderTarget {
-public:
-    void *vtbl;             // 0x00
-    u8 unk_04[0x24 - 0x04];
-    u8 *cellBase;           // 0x24
-    s32 mode;               // 0x28: 4 and 0x0e draw OBJ text, 5 and 0x0f draw nothing, the others draw BG text
-    u8 unk_2c[0x30 - 0x2c];
-    s32 unk_30;             // 0x30: passed to the screen queries
-    s32 unk_34;             // 0x34
-    s32 unk_38;             // 0x38: first argument of the OBJ count query
-    s32 unk_3c;             // 0x3c: second argument of the OBJ count query
-    u8 unk_40[0x4c - 0x40];
-    s32 unk_4c;             // 0x4c
-    s32 unk_50;             // 0x50
-    s32 unk_54;             // 0x54
-    s32 unk_58;             // 0x58
-    s16 unk_5c;             // 0x5c
-    s16 unk_5e;             // 0x5e
-
-    s32 getNumberOfUsingOBJ(void) const;    // 0x020a4ee0
 };
 
 // Knife::Message::TextRenderer. Two interface bases: IAppInfoGetter at +0 and ITokenAnalyzer at +4 (the tokens analyze
@@ -87,6 +65,16 @@ public:
 
 // Plain functions of the text renderer unit (no original C++ name in the debug build)
 extern "C" s32 Knife_Message_TextRenderer_setTokenListAndAnalyze(Knife::Message::TextRenderer *self, const Knife::Message::RenderTarget *target, void **list, s32 count);
+extern "C" void Knife_Message_TextRenderer_onReadWaitTag(Knife::Message::TextRenderer *self);
+extern "C" void Knife_Message_TextRenderer_onReadAutoTag(Knife::Message::TextRenderer *self);
+extern "C" void Knife_Message_TextRenderer_onReadSyncTag(Knife::Message::TextRenderer *self);
+extern "C" void Knife_Message_TextRenderer_onReadNextTag(Knife::Message::TextRenderer *self);
+extern "C" void Knife_Message_TextRenderer_onReadSelectTag(Knife::Message::TextRenderer *self);
+extern "C" void Knife_Message_TextRenderer_onReadTextSETag(Knife::Message::TextRenderer *self);
+extern "C" void Knife_Message_TextRenderer_onReadSizeTag(Knife::Message::TextRenderer *self);
+extern "C" void Knife_Message_TextRenderer_onReadRubyBeginTag(Knife::Message::TextRenderer *self);
+extern "C" void Knife_Message_TextRenderer_onReadRubyEndTag(Knife::Message::TextRenderer *self);
+extern "C" void Knife_Message_TextRenderer_onReadTerminate(Knife::Message::TextRenderer *self);
 extern "C" s32 Knife_Message_TextRenderer_returnZero(void *self, const void *target);
 
 #endif
