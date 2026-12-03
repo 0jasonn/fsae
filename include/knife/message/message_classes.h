@@ -10,6 +10,7 @@
 
 namespace Knife {
 namespace Message {
+class PictogramRenderer;
 
 // Interface of the tokenizer's app info (vptr only; no method is called or defined here, so the slot is not known)
 class IAppInfoGetter {
@@ -64,8 +65,7 @@ public:
     u32 poolSize;              // 0x4c
     u8 unk_50[0x10];           // 0x50
     const RenderTarget *target; // 0x60: target of the current analyze
-    u32 unk_64;                // 0x64
-    u32 unk_68;                // 0x68
+    PictogramRenderer *pictogramRenderers[2]; // 0x64
     void *screenBuffer[8];     // 0x6c
     void **tokenList;          // 0x8c: token list when set, otherwise the tokenizer's list
     s32 tokenListCount;        // 0x90

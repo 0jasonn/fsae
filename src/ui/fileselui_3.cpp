@@ -13,5 +13,5 @@ void fileSelUIViewCtrl_clearOamCount(FileSelUIViewCtrl *self) {
 
 // fileSelUIViewCtrl::addOamEntry(unsigned char) (0x020ad964): adds the OAM entries of one list entry
 void fileSelUIViewCtrl_addOamEntry_0ad964(FileSelUIViewCtrl *self, u8 index) {
-    self->oamCount += (u16)addOamUiObj((u32)self->oamBuffer, 0x40, &self->uiObjects[index]);
+    self->oamCount += (u16)addOamUiObj((GXOamAttr *)self->oamBuffer, 0x40, &self->uiObjects[index]);
 }

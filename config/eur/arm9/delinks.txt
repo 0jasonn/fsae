@@ -21,6 +21,10 @@ src/engine/free_wrap.cpp:
     complete
     .text       start:0x02005628 end:0x0200563c
 
+src/engine/entries_processall.cpp:
+    complete
+    .text       start:0x0200563c end:0x020056a0
+
 src/engine/engine_abs.cpp:
     complete
     .text       start:0x020056a0 end:0x020056ac
@@ -64,6 +68,10 @@ src/engine/store_byte.cpp:
 src/engine/codec_2.cpp:
     complete
     .text       start:0x02005ca4 end:0x02005cc0
+
+src/engine/codec_convert_string.cpp:
+    complete
+    .text       start:0x02005cc0 end:0x02005d48
 
 src/engine/codec_3.cpp:
     complete
@@ -121,6 +129,10 @@ src/engine/strchr.cpp:
     complete
     .text       start:0x02008398 end:0x020083d0
 
+src/engine/stream_orientation.cpp:
+    complete
+    .text       start:0x020083d0 end:0x02008440
+
 src/engine/halfword.cpp:
     complete
     .text       start:0x02008440 end:0x02008478
@@ -149,9 +161,9 @@ src/engine/decnum.cpp:
     complete
     .text       start:0x0200a41c end:0x0200a488
 
-src/engine/stub_3.cpp:
+src/engine/decnum_increment.cpp:
     complete
-    .text       start:0x0200a4d4 end:0x0200a4d8
+    .text       start:0x0200a488 end:0x0200a4d8
 
 src/engine/decnum_arith.cpp:
     complete
@@ -177,9 +189,17 @@ src/engine/console_read.cpp:
     complete
     .text       start:0x0200b12c end:0x0200b17c
 
+src/engine/console_write.cpp:
+    complete
+    .text       start:0x0200b17c end:0x0200b1c0
+
 src/engine/stub_ret0.cpp:
     complete
     .text       start:0x0200b1c0 end:0x0200b1c8
+
+src/engine/packed_integer.cpp:
+    complete
+    .text       start:0x0200b1c8 end:0x0200b2d0
 
 src/engine/range_table.cpp:
     complete
@@ -3686,6 +3706,10 @@ src/actor/object/set_4.cpp:
     complete
     .text       start:0x02057fcc end:0x02058008
 
+src/actor/object/set0c_initialize.cpp:
+    complete
+    .text       start:0x02058008 end:0x02058078
+
 src/actor/object/set0c.cpp:
     complete
     .text       start:0x02058078 end:0x020580a4
@@ -3721,6 +3745,10 @@ src/actor/object/coin.cpp:
 src/actor/object/coin_2.cpp:
     complete
     .text       start:0x02058948 end:0x02058aa0
+
+src/actor/object/rank_plate.cpp:
+    complete
+    .text       start:0x02058aa0 end:0x02058b60
 
 src/actor/object/kirakira.cpp:
     complete
@@ -5596,23 +5624,11 @@ src/engine/gz_memory.cpp:
 
 src/knife/message/kmsgfilereader.cpp:
     complete
-    .text       start:0x0208e1a4 end:0x0208e20c
+    .text       start:0x0208e1a4 end:0x0208e33c
 
-src/knife/message/kmsgfilereader_8.cpp:
+src/knife/message/kmsg_find_header.cpp:
     complete
-    .text       start:0x0208e20c end:0x0208e294
-
-src/knife/message/kmsgfilereader_2.cpp:
-    complete
-    .text       start:0x0208e294 end:0x0208e2a8
-
-src/knife/message/kmsgfilereader_6.cpp:
-    complete
-    .text       start:0x0208e2a8 end:0x0208e2dc
-
-src/knife/message/kmsgfilereader_7.cpp:
-    complete
-    .text       start:0x0208e2dc end:0x0208e33c
+    .text       start:0x0208e33c end:0x0208e3a0
 
 src/knife/message/texttokenizer_2.cpp:
     complete
@@ -6104,13 +6120,37 @@ src/knife/subtask/subtask_char_tile.cpp:
     complete
     .text       start:0x0209aeb8 end:0x0209b078
 
+src/game/bg_char_region.cpp:
+    complete
+    .text       start:0x0209b2f4 end:0x0209b394
+
 src/game/set_bg.cpp:
     complete
     .text       start:0x0209b394 end:0x0209b3d8
 
+src/game/bg_char_16.cpp:
+    complete
+    .text       start:0x0209b3d8 end:0x0209b4c0
+
 src/game/set_bg_2.cpp:
     complete
     .text       start:0x0209b4c0 end:0x0209b508
+
+src/game/bg_palette_region.cpp:
+    complete
+    .text       start:0x0209b508 end:0x0209b570
+
+src/game/bg_clear_16.cpp:
+    complete
+    .text       start:0x0209b570 end:0x0209b5a4
+
+src/game/bg_clear_char_16.cpp:
+    complete
+    .text       start:0x0209b5a4 end:0x0209b680
+
+src/game/bg_char_8_16.cpp:
+    complete
+    .text       start:0x0209b680 end:0x0209b700
 
 src/knife/subtask/subtask_data.cpp:
     complete
@@ -6273,6 +6313,10 @@ src/knife/message/msgtextrender_2.cpp:
     complete
     .text       start:0x020a0640 end:0x020a0788
 
+src/knife/message/msgtextrender_newline.cpp:
+    complete
+    .text       start:0x020a0788 end:0x020a0814
+
 src/knife/message/knife_message_4.cpp:
     complete
     .text       start:0x020a0814 end:0x020a0844
@@ -6312,6 +6356,10 @@ src/knife/message/textrender_setup.cpp:
 src/knife/message/knife_message_11.cpp:
     complete
     .text       start:0x020a1100 end:0x020a1110
+
+src/knife/message/textrender_draw_text.cpp:
+    complete
+    .text       start:0x020a1110 end:0x020a11fc
 
 src/knife/message/textrender.cpp:
     complete
@@ -6417,6 +6465,10 @@ src/knife/message/msg_setuprt.cpp:
     complete
     .text       start:0x020a2b14 end:0x020a2d30
 
+src/knife/message/cleanup_text_renderer.cpp:
+    complete
+    .text       start:0x020a2d30 end:0x020a2dd4
+
 src/knife/message/rendertarget.cpp:
     complete
     .text       start:0x020a2dd4 end:0x020a2df4
@@ -6469,6 +6521,14 @@ src/sdk/card/card_dma_interface.cpp:
     complete
     .text       start:0x020a3ddc end:0x020a3e14
 
+src/sdk/card/card_cache_ic.cpp:
+    complete
+    .text       start:0x020a3e14 end:0x020a3e30
+
+src/sdk/card/card_cache_dc.cpp:
+    complete
+    .text       start:0x020a3e30 end:0x020a3e8c
+
 src/sdk/card/card_fifo_callback.cpp:
     complete
     .text       start:0x020a3e8c end:0x020a3ec0
@@ -6477,9 +6537,17 @@ src/sdk/card/card_rom_core.cpp:
     complete
     .text       start:0x020a3f40 end:0x020a4030
 
+src/sdk/card/card_status_core.cpp:
+    complete
+    .text       start:0x020a4030 end:0x020a4098
+
 src/sdk/card/card_refresh_rom_core.cpp:
     complete
     .text       start:0x020a40f8 end:0x020a4144
+
+src/sdk/card/card_read_dma.cpp:
+    complete
+    .text       start:0x020a4300 end:0x020a437c
 
 src/sdk/card/card_dma_read_done.cpp:
     complete
@@ -6504,6 +6572,10 @@ src/knife/message/pictogram_noop.cpp:
 src/knife/message/pictogram.cpp:
     complete
     .text       start:0x020a48d0 end:0x020a49c4
+
+src/knife/message/pictogram_render.cpp:
+    complete
+    .text       start:0x020a49c4 end:0x020a4a80
 
 src/knife/message/pictogram_find.cpp:
     complete
@@ -6548,6 +6620,10 @@ src/knife/message/textrender_count.cpp:
 src/knife/message/textrender_width.cpp:
     complete
     .text       start:0x020a54bc end:0x020a5570
+
+src/knife/message/textrenderer_pictogram.cpp:
+    complete
+    .text       start:0x020a5570 end:0x020a55d0
 
 src/knife/message/textrender_7.cpp:
     complete
@@ -6725,6 +6801,10 @@ src/ui/playstyleselui_2.cpp:
     complete
     .text       start:0x020ab520 end:0x020ab524
 
+src/ui/groupcreate_appear.cpp:
+    complete
+    .text       start:0x020ab5f8 end:0x020ab6cc
+
 src/ui/groupcreateui.cpp:
     complete
     .text       start:0x020ab6cc end:0x020ab6d0
@@ -6820,6 +6900,10 @@ src/ui/staffroll_2.cpp:
 src/knife/comm/knifecomm.cpp:
     complete
     .text       start:0x020ae318 end:0x020ae4a4
+
+src/knife/comm/aid_conversion.cpp:
+    complete
+    .text       start:0x020ae4a4 end:0x020ae540
 
 src/knife/comm/knifecomm_2.cpp:
     complete
@@ -6945,6 +7029,14 @@ src/ui/exchange_savedata.cpp:
     complete
     .text       start:0x020b2a5c end:0x020b2b54
 
+src/ui/lobby_color_request.cpp:
+    complete
+    .text       start:0x020b3998 end:0x020b3a84
+
+src/ui/lobby_colcancel.cpp:
+    complete
+    .text       start:0x020b3a84 end:0x020b3b28
+
 src/ui/lobby_12.cpp:
     complete
     .text       start:0x020b3b28 end:0x020b3d70
@@ -6964,6 +7056,10 @@ src/ui/lobby_4.cpp:
 src/ui/lobby_3.cpp:
     complete
     .text       start:0x020b4d68 end:0x020b4db0
+
+src/ui/lobby_displink.cpp:
+    complete
+    .text       start:0x020b4db0 end:0x020b4e60
 
 src/ui/lobby_5.cpp:
     complete
@@ -7025,6 +7121,10 @@ src/ui/widget/pane_f.cpp:
     complete
     .text       start:0x020b5c58 end:0x020b5d48
 
+src/ui/widget/rectangle_query.cpp:
+    complete
+    .text       start:0x020b6430 end:0x020b64f0
+
 src/ui/widget/window_info.cpp:
     complete
     .text       start:0x020b64f0 end:0x020b64fc
@@ -7048,6 +7148,10 @@ src/knife/message/tcl_text.cpp:
 src/game/item_row.cpp:
     complete
     .text       start:0x020b6cc4 end:0x020b6d74
+
+src/engine/tween_setup.cpp:
+    complete
+    .text       start:0x020b6f4c end:0x020b6fb8
 
 src/ui/widget/text_box_align.cpp:
     complete
@@ -7108,6 +7212,10 @@ src/ui/widget/tile_file_header.cpp:
 src/ui/widget/tilebuf.cpp:
     complete
     .text       start:0x020b73b8 end:0x020b7488
+
+src/ui/widget/tile_clip.cpp:
+    complete
+    .text       start:0x020b7488 end:0x020b7508
 
 src/ui/widget/tile_row.cpp:
     complete
@@ -7265,6 +7373,10 @@ src/ui/widget/ctrl_release.cpp:
     complete
     .text       start:0x020ba80c end:0x020ba84c
 
+src/ui/widget/ctrl_move_parts.cpp:
+    complete
+    .text       start:0x020ba84c end:0x020ba948
+
 src/ui/widget/ctrl_setlist.cpp:
     complete
     .text       start:0x020ba948 end:0x020ba9a4
@@ -7285,9 +7397,17 @@ src/ui/widget/ctrl_refresh.cpp:
     complete
     .text       start:0x020bafb4 end:0x020bb080
 
+src/ui/widget/ctrl_sync_slider.cpp:
+    complete
+    .text       start:0x020bb148 end:0x020bb1bc
+
 src/ui/widget/ctrl_bits.cpp:
     complete
     .text       start:0x020bb1bc end:0x020bb208
+
+src/ui/widget/ctrl_slot_flags.cpp:
+    complete
+    .text       start:0x020bb208 end:0x020bb290
 
 src/ui/widget/ctrl_select_2.cpp:
     complete
@@ -7296,6 +7416,10 @@ src/ui/widget/ctrl_select_2.cpp:
 src/ui/widget/ctrl_flags.cpp:
     complete
     .text       start:0x020bb660 end:0x020bb788
+
+src/ui/widget/ctrl_mode.cpp:
+    complete
+    .text       start:0x020bb788 end:0x020bb85c
 
 src/ui/widget/ctrl_state.cpp:
     complete
@@ -7493,6 +7617,10 @@ src/ui/widget/menu_11.cpp:
     complete
     .text       start:0x020bec6c end:0x020bed14
 
+src/ui/widget/menu_pool_shutdown.cpp:
+    complete
+    .text       start:0x020bed14 end:0x020beda0
+
 src/ui/widget/menu_29.cpp:
     complete
     .text       start:0x020beda0 end:0x020bf09c
@@ -7541,6 +7669,10 @@ src/engine/sound/sndslot.cpp:
     complete
     .text       start:0x020bf89c end:0x020bf8fc
 
+src/engine/sound/sndpool_pause.cpp:
+    complete
+    .text       start:0x020bf8fc end:0x020bf954
+
 src/ui/widget/menu_32.cpp:
     complete
     .text       start:0x020bf954 end:0x020bf9bc
@@ -7557,6 +7689,10 @@ src/ui/widget/menu_33.cpp:
     complete
     .text       start:0x020bfa1c end:0x020bfa68
 
+src/engine/sound/sndsystem_lists_init.cpp:
+    complete
+    .text       start:0x020bfa68 end:0x020bfb1c
+
 src/engine/sound/sndvoice_4.cpp:
     complete
     .text       start:0x020bfb1c end:0x020bfd1c
@@ -7564,6 +7700,10 @@ src/engine/sound/sndvoice_4.cpp:
 src/ui/widget/menu_17.cpp:
     complete
     .text       start:0x020bfd1c end:0x020bfd28
+
+src/engine/sound/sndvoice_prepare.cpp:
+    complete
+    .text       start:0x020bfd28 end:0x020bfd78
 
 src/engine/sound/sndvoice.cpp:
     complete
@@ -7580,6 +7720,10 @@ src/engine/sound/sndstop.cpp:
 src/engine/sound/sndsys_6.cpp:
     complete
     .text       start:0x020c0434 end:0x020c050c
+
+src/engine/sound/sndarchive_exchange.cpp:
+    complete
+    .text       start:0x020c05c4 end:0x020c05dc
 
 src/engine/sound/sndstate_get.cpp:
     complete
@@ -7877,6 +8021,10 @@ src/engine/record_init_sized.cpp:
     complete
     .text       start:0x020c5fcc end:0x020c6008
 
+src/engine/tilemap_fill.cpp:
+    complete
+    .text       start:0x020c60b8 end:0x020c6198
+
 src/knife/message/fill_tile_grid.cpp:
     complete
     .text       start:0x020c6198 end:0x020c61f4
@@ -7968,3 +8116,41 @@ src/knife/app/terminateinfo_2.cpp:
 src/knife/subtask/subtask_ending.cpp:
     complete
     .text       start:0x020c8c60 end:0x020c8cfc
+
+src/game/bg_table.cpp:
+    complete
+    .init       start:0x020df208 end:0x020df27c
+    .ctor       start:0x020df56c end:0x020df570
+    .data       start:0x02103abc end:0x02103be8
+
+src/knife/sound/init_handle_factory.cpp:
+    complete
+    .init       start:0x020df27c end:0x020df2f4
+
+src/knife/app/init_file_queue.cpp:
+    complete
+    .init       start:0x020df2f4 end:0x020df334
+
+src/knife/sound/init_sound_objects.cpp:
+    complete
+    .init       start:0x020df334 end:0x020df398
+
+src/knife/message/init_render_tables.cpp:
+    complete
+    .init       start:0x020df398 end:0x020df3e0
+
+src/knife/message/init_text_renderers.cpp:
+    complete
+    .init       start:0x020df3e0 end:0x020df458
+
+src/ui/file_ctrl_static_init.cpp:
+    complete
+    .init       start:0x020df458 end:0x020df470
+
+src/knife/message/init_staffroll.cpp:
+    complete
+    .init       start:0x020df470 end:0x020df510
+
+src/ui/widget/init_pane_classes.cpp:
+    complete
+    .init       start:0x020df524 end:0x020df56c

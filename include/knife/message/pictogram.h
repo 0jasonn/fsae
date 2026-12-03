@@ -30,7 +30,7 @@ public:
     void setCharInfo(const PictCharInfo *info);
     void clearAllPictogram(void);
     void clearPictogram(s32 index);
-    s32 renderPictogram(PictogramID id, s32 x, s32 y, s32 priority);
+    s32 renderPictogram(PictogramID id, int x, int y, int priority);
     s32 findEmptyIndex(void) const;
 
     u8 unk_00[0x04];

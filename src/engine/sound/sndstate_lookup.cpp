@@ -1,9 +1,9 @@
+#include "engine/sound/sndarchive_api.h"
 #include "engine/functions.h"
 #include "global.h"
 #include "engine/sound/sndstate_lookup_api.h"
 
 extern "C" {
-extern u8 *data_021848b0; // sound state pointer
 }
 
 // Each SndState_LookupAt<N> takes the entry index and reads the block at state+0x98. Its table is the block word at
@@ -17,7 +17,7 @@ u8 *SndState_LookupAt08(s32 index) {
     u8 *table;
     u32 offset;
 
-    state = data_021848b0;
+    state = data_021848b0.current;
     block = *(u8 **)(state + 0x98);
     offset = *(u32 *)(block + 8);
     if (offset == 0) {
@@ -52,7 +52,7 @@ u8 *func_020c0650(s32 index) {
     u8 *block;
     u32 offset;
 
-    state = data_021848b0;
+    state = data_021848b0.current;
     table = *(u8 **)(state + 0x98);
     offset = *(u32 *)(table + 0xc);
     if (offset == 0) {
@@ -86,7 +86,7 @@ u8 *SndState_LookupAt10(s32 index) {
     u8 *block;
     u32 offset;
 
-    state = data_021848b0;
+    state = data_021848b0.current;
     table = *(u8 **)(state + 0x98);
     offset = *(u32 *)(table + 0x10);
     if (offset == 0) {
@@ -120,7 +120,7 @@ u8 *SndState_LookupAt14(s32 index) {
     u8 *block;
     u32 offset;
 
-    state = data_021848b0;
+    state = data_021848b0.current;
     table = *(u8 **)(state + 0x98);
     offset = *(u32 *)(table + 0x14);
     if (offset == 0) {
@@ -154,7 +154,7 @@ u8 *SndState_LookupAt18(s32 index) {
     u8 *block;
     u32 offset;
 
-    state = data_021848b0;
+    state = data_021848b0.current;
     table = *(u8 **)(state + 0x98);
     offset = *(u32 *)(table + 0x18);
     if (offset == 0) {
@@ -189,7 +189,7 @@ u8 *SndState_LookupAt1c(s32 index) {
     u8 *block;
     u32 offset;
 
-    state = data_021848b0;
+    state = data_021848b0.current;
     table = *(u8 **)(state + 0x98);
     offset = *(u32 *)(table + 0x1c);
     if (offset == 0) {

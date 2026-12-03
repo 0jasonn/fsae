@@ -1,9 +1,9 @@
+#include "engine/sound/sndarchive_api.h"
 #include "engine/sound/sndstate_lookup_api.h"
 #include "engine/sound/sndsys_api.h"
 #include "engine/sound/sndtable_api.h"
 
 extern "C" {
-u8 *func_020c05dc(void);
 void SndTable_SetWord4(s32 index, s32 value);
 }
 

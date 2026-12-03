@@ -1,31 +1,5 @@
 #include "knife/message/tcl_text.h"
 
-struct NNSG2dGlyphWidth {
-    s8 bearing;
-    u8 width;
-    s8 advance;
-};
-
-struct NNSG2dFontBitmap {
-    u8 cellWidth;
-    u8 cellHeight;
-    u16 cellSize;
-    u8 format[3];
-    u8 orientation;
-};
-
-struct NNSG2dFontResource {
-    u16 unknown;
-    u16 defaultGlyph;
-    NNSG2dGlyphWidth defaultEntry;
-    NNSG2dFontBitmap *bitmap;
-};
-
-struct NNSG2dGlyph {
-    const NNSG2dGlyphWidth *width;
-    const u8 *bitmap;
-};
-
 // The text-box range helpers accept a view of the font as raw bytes.
 extern "C" u32 TextBox_FindRange(u8 *self, u32 value);
 extern "C" u8 *TextBox_FindRangeEntry(u8 *self, u32 value);

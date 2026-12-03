@@ -1,7 +1,7 @@
 #include "engine/sound/snd_seq.h"
 
 // Inserts node immediately before before, or appends it when before is null.
-extern "C" void func_020c1fa0(SndList *list, u8 *before, void *nodeArg) {
+extern "C" void func_020c1fa0(SndListLinks *list, u8 *before, void *nodeArg) {
     typedef struct Link {
         u8 *previous;
         u8 *next;

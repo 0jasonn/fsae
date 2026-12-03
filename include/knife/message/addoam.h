@@ -4,6 +4,7 @@
 #include "engine/functions.h"
 #include "knife/subtask/subtask.h"
 #include "ui/widget/uiobject.h"
+#include "ui/oam_entry.h"
 
 // Size in pixels of an OAM object for each shape and size (12 entries, the rodata table data_020de998)
 typedef struct UiOamSize {
@@ -29,7 +30,6 @@ extern const UiOamSizeTable data_020de998;
 extern u8 data_0217a23c[];
 
 extern "C" {
-u32 addOamUiObj(GXOamAttr *oam, u32 size, UIObject *obj);
 void OamRing_Push(void *obj, const void *attrs, s32 count);
 }
 

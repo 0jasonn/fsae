@@ -3,6 +3,7 @@
 #include "types.h"
 #include "ui/widget/rect_links.h"
 #include "engine/table_entry.h"
+#include "ui/widget/rectobj_link.h"
 
 // rect_buf_table: function RectBufTable_setup (0x020bc2d0), provisional name.
 
@@ -28,7 +29,6 @@ extern "C" void OamRing_Push(void *dst, void *src, s32 count);
 // RectBufTable_setup(self, index, arg2, arg3) (0x020bc2d0, provisional name): looks up the table entry for index, and if
 // it has a limit fills the pair (arg2, arg3) with func_020c40a4 into the second block, then copies count bytes from
 // the second block to the first when count is below the capacity Cursor_GetSpan returns. Returns TRUE when it copied
-extern "C" BOOL RectBufTable_setup(RectBufTable *self, s32 index, s32 arg2, s32 arg3);
 BOOL RectBufTable_setup(RectBufTable *self, s32 index, s32 arg2, s32 arg3) {
     RectBufTableEntry *entry;
     s32 pair[2];

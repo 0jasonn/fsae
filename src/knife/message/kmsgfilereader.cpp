@@ -30,3 +30,88 @@ void *gz_Knife_Message_KMsgFileReader_dtor_KMsgFileReader_08e1e4(void *self) {
     operator delete(self);
     return self;
 }
+
+// Knife::Message::KMsgFileReader::initialize (0x0208e20c): accepts a KMSG header with version 1.
+BOOL Knife_Message_KMsgFileReader_initialize(void *self, const void *data, u32 size) {
+    Knife::Message::KMsgFileReader *reader;
+    u8 *fileData;
+
+    reader = (Knife::Message::KMsgFileReader *)self;
+    fileData = (u8 *)data;
+    reader->finalize();
+    if (fileData == NULL || size < 0x10) {
+        return FALSE;
+    }
+    reader->data = fileData;
+    reader->body = fileData + 0x10;
+    reader->size = size;
+    if (*(u32 *)reader->data != 0x47534d4b) { // "KMSG"
+        reader->finalize();
+        return FALSE;
+    }
+    if (*(u16 *)(reader->data + 4) != 1 || *(u16 *)(reader->data + 6) != 0) {
+        reader->finalize();
+        return FALSE;
+    }
+    return TRUE;
+}
+
+// Knife::Message::KMsgFileReader::finalize, 0x0208e294
+
+namespace Knife {
+namespace Message {
+
+// KMsgFileReader::finalize (0x0208e294): clears the data pointer, the body pointer and the size
+void KMsgFileReader::finalize(void) {
+    data = NULL;
+    body = NULL;
+    size = 0;
+}
+
+}
+}
+
+// Knife::Message::KMsgFileReader::findLocalizedTextByTextID (0x0208e2a8): finds the header of a text id and converts it
+// to the localized text. Returns FALSE when the header is missing or the output is NULL.
+extern "C" BOOL Knife_Message_KMsgFileReader_findLocalizedTextByTextID(Knife::Message::KMsgFileReader *self, u32 textId, void *out);
+extern "C" void Knife_Message_KMsgFileReader_convertTextHeaderToLocalizedText(Knife::Message::KMsgFileReader *self, void *out, const void *header);
+BOOL Knife_Message_KMsgFileReader_findLocalizedTextByTextID(Knife::Message::KMsgFileReader *self, u32 textId, void *out) {
+    const Knife::Message::TextHeader *header;
+
+    header = self->findTextHeaderByTextID(textId);
+    if (header == NULL || out == NULL) {
+        return FALSE;
+    }
+    Knife_Message_KMsgFileReader_convertTextHeaderToLocalizedText(self, out, header);
+    return TRUE;
+}
+
+// Knife::Message::KMsgFileReader::convertTextHeaderToLocalizedText (0x0208e2dc): copies the id of a text header and, for
+// each of its ten language entries, the default character encoding, the data address and the size.
+// getDefaultCES is a C++ function (src/engine/ces.cpp); declared here without engine/text_tokenizer.h, whose
+// TextTokenizer clashes with engine/kmsgreader.h.
+namespace Knife {
+namespace Message {
+enum Language { LANGUAGE_COUNT_ = 10 };
+class ICharacterEncodingScheme;
+const ICharacterEncodingScheme *getDefaultCES(Language language);
+}
+}
+extern "C" void *Knife_Message_KMsgFileReader_offsetToAddress(Knife::Message::KMsgFileReader *self, u32 offset);
+extern "C" void Knife_Message_KMsgFileReader_convertTextHeaderToLocalizedText(Knife::Message::KMsgFileReader *self, void *dst, const void *header);
+void Knife_Message_KMsgFileReader_convertTextHeaderToLocalizedText(Knife::Message::KMsgFileReader *self, void *dst, const void *header) {
+    s32 i;
+    u8 *out;
+    const u8 *in;
+    u8 *entry;
+
+    out = (u8 *)dst;
+    in = (const u8 *)header;
+    *(u32 *)out = *(const u32 *)in;
+    for (i = 0; i < 10; i++) {
+        entry = out + i * 12;
+        *(void **)(entry + 0x4) = (void *)Knife::Message::getDefaultCES((Knife::Message::Language)i);
+        *(void **)(entry + 0x8) = Knife_Message_KMsgFileReader_offsetToAddress(self, ((const u32 *)in)[i * 2 + 1]);
+        *(u32 *)(entry + 0xc) = ((const u32 *)in)[i * 2 + 2];
+    }
+}

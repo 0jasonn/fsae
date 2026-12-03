@@ -10,9 +10,12 @@
 extern "C" {
 s32 Knife_Comm_GetPlayerNoByAID(s32 aid, const void *groupInfo);
 s32 Knife_Comm_GetAIDByPlayerNo(s32 playerNo, const void *groupInfo);
-s32 Knife_Comm_GetAIDConvMap(s32 count, const s32 *aids);
 u32 MATH_CountPopulation(u32 bits);
 void Knife_Comm_removePlayerFromGroup(s32 playerNo, u32 *groupWord);
 }
+
+namespace Knife { namespace Comm {
+int GetAIDConvMap(int count, const int *aids);
+} }
 
 #endif

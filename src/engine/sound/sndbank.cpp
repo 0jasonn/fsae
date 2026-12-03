@@ -1,10 +1,10 @@
+#include "engine/sound/sndarchive_api.h"
 #include "engine/functions.h"
 #include "global.h"
 #include "engine/sound/sndbank_api.h"
 #include "sdk/snd/snd_bank.h"
 
 extern "C" {
-u32 CRYPTOi__r_rand_set_default_init_flag(u32 value);
 void SND_InvalidateSeqData(void *obj, void *end);
 void SND_InvalidateBankData(void *obj, void *end);
 void SND_InvalidateWaveData(void *obj, void *end);
@@ -13,17 +13,17 @@ void SND_InvalidateWaveData(void *obj, void *end);
 extern "C" u32 SndTable_GetWord14(s32 index);
 extern "C" void SndTable_SetWord14(s32 index, u32 value);
 
-// SndBank_Detach: when data is not null, disables interrupts, exchanges the default flag with data, and clears the table
-// entry at index when it belongs to obj. Then the flag is restored and the interrupts too.
+// SndBank_Detach: when data is not null, disables interrupts, exchanges the current archive pointer with data, and clears the table
+// entry at index when it belongs to obj. Then the pointer is restored and the interrupts too.
 void SndBank_Detach(void *obj, void *data, s32 index) {
-    u32 saved;
+    u8 *saved;
     u32 irq;
 
     if (data == 0) {
         return;
     }
     irq = OS_DisableInterrupts();
-    saved = CRYPTOi__r_rand_set_default_init_flag((u32)data);
+    saved = CRYPTOi__r_rand_set_default_init_flag((u8 *)data);
     if ((u32)obj == SndTable_GetWord14(index)) {
         SndTable_SetWord14(index, 0);
     }

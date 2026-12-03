@@ -3,6 +3,7 @@
 
 #include "engine/functions.h"
 #include "ui/modeselui_view.h"
+#include "ui/view_motion.h"
 #include "ui/fileselui_view.h"
 #include "ui/fileselui.h"
 #include "ui/widget/uiobject.h"
@@ -29,15 +30,9 @@ extern const ModeSelRows data_020de798; // oam entry pairs {highlighted, normal}
 extern const ModeSelRows data_020de7a0; // UIObject pairs (visibility flag of the item and its label)
 extern const ModeSelNeighbors data_020de7d8;
 extern const ModeSelCursorPos data_020de8e4[];
-extern s32 data_020de834;    // y offset of the slide start (rodata)
-extern s32 data_020de840;
-extern s32 data_020de844;    // frames of the slides (12)
-extern s32 data_020de84c[2]; // list panel position (x, y)
-extern s32 data_020de864[2]; // slide position (x, y)
 extern UIObject data_0217eb2c[];   // UIObjects of the file select controller
 extern UIObject data_0217ec8c;
 extern UIObject data_0217eef4;
-extern UIObject data_0217f314;
 extern u8 data_02180c2d;           // the focused file slot
 extern u16 data_0212c510;
 

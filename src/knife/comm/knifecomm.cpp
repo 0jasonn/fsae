@@ -104,5 +104,5 @@ void Knife_Comm_removePlayerFromGroup(s32 playerNo, u32 *groupWord) {
         arr[slot + 1] = tmp;
         slot++;
     }
-    g->groupType = Knife_Comm_GetAIDConvMap(count - 1, (s32 *)arr);
+    g->groupType = Knife::Comm::GetAIDConvMap(count - 1, (const int *)arr);
 }

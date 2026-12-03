@@ -8,9 +8,18 @@
 namespace Knife {
 namespace Message {
 
+struct TextHeader {
+    u32 id;
+    struct LanguageEntry {
+        u32 offset;
+        u32 size;
+    } languages[10];
+};
+
 class KMsgFileReader {
 public:
     void finalize(void);
+    const TextHeader *findTextHeaderByTextID(u32 id) const;
 
     void *vtbl;         // 0x00
     u8 *data;           // 0x04: the file data, NULL when not open

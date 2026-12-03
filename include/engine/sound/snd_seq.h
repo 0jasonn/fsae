@@ -47,9 +47,9 @@ void SndVoice_InsertSorted(SndList *list, SndVoice *voice);
 void Menu_ReleaseRef(void * volatile *ref);
 void SndVoice_Stop(SndVoice *voice);
 SndVoice *SndVoice_Allocate(s32 priority);
-extern SndList data_02183eac;
+extern SndListLinks data_02183eac;
 extern s16 data_020cd280[];
-void func_020c1fa0(SndList *list, u8 *before, void *node);
+void func_020c1fa0(SndListLinks *list, u8 *before, void *node);
 void SndVoice_SetPriority(SndVoice *voice, u8 priority);
 }
 

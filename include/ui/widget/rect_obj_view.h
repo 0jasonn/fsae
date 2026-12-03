@@ -4,6 +4,7 @@
 // RectObj record of rect_obj.cpp, with the field at +0x14 used by the RectObjLink classes (vtable data_02126d48, data_02126d84)
 
 #include "types.h"
+#include "ui/widget/tilebuf.h"
 
 // The flag byte as bits: bit 0 freezes the bounds
 typedef struct RectFlagBits {
@@ -26,5 +27,7 @@ typedef struct RectObjF {
     s32 unk_14;        // 0x14
     u16 unk_18;        // 0x18: RectObjLink2 only
 } RectObjF;
+
+extern "C" BOOL RectObj_updateBoundsCheck(RectObjF *self, const s16 *pos);
 
 #endif

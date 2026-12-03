@@ -5,11 +5,11 @@
 
 typedef struct RectObjLink {
     u8 unk_00[0x14];
-    void *value14;     // 0x14
+    s32 value14;     // 0x14
 } RectObjLink;
 
 void RectObjLink_callA(void *selfv, void *ctx, s32 arg) {
     RectObjLink *self = (RectObjLink *)selfv;
 
-    Table_setValueB(ctx, self->value14, arg);
+    Table_setValueB((u8 *)ctx, self->value14, arg);
 }

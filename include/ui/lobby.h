@@ -6,6 +6,8 @@
 // are named here.
 
 #include "types.h"
+#include "ui/widget/uiobject.h"
+#include "ui/oam_entry.h"
 
 // Four 32-bit entries in rodata (also copied to the stack by the functions that index them)
 typedef struct U32Table4 {
@@ -19,7 +21,9 @@ typedef struct S32Table4 {
 
 // Lobby state block (the pointer at +4 of data_02181860). Only the fields the F round 16 files use are named.
 typedef struct LobbyState {
-    u8 unk_00[0x28];
+    u8 unk_00[8];
+    u8 playerFlags[4];          // 0x08: set on a successful colour request
+    u8 unk_0c[0x28 - 0x0c];
     s8 phase;                 // 0x28: lobby phase (8 when the connection is done)
     u8 unk_29;
     s16 timer;                // 0x2a: counts down in update_change_filesel, set to 2 by connectCheck
@@ -59,16 +63,13 @@ extern u8 playerKeysPrev[];   // previous key state of the four players (u16 eac
 extern u8 data_0217a258[];   // OBJInfo block freed by subTask_lobby_end
 extern u8 data_02126a48[];   // vtable of the lobby message object (lobby_msgObj_init)
 
-extern const s32 data_020ded8c[2]; // start position of the link object (x, y in pixels)
+extern const UIPos2 data_020ded8c; // start position of the link object (x, y in pixels)
 
 extern const U32Table4 data_020ded94; // shift per player index: 0 0 4 8
 extern const U32Table4 data_020deda4; // shift per player index: 0 0 4 8
 extern const S32Table4 data_020dedb4; // 0 0 2 4
 extern const U32Table4 data_020dedc4; // 6 7 8 9
 
-// Sends a block of the screen data to the VBlank transfer queue (original subTaskSendScr(short, void*, unsigned long,
-// unsigned long))
-extern "C" u32 addOamUiObj(void *oamBuffer, u32 size, void *obj);
 extern "C" void subTask_init_bg3(int a, int b, int c);
 void OpeningTaskPrepareFinalize(void);
 
@@ -84,6 +85,7 @@ void lobby_stepAndCall(void *self, void *arg);
 s32 lobby_updateNone(void);
 void subTask_lobby_end(void);
 s32 update_change_filesel(void);
+s32 update_colno_req_wait(void);
 }
 
 #endif

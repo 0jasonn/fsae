@@ -1,0 +1,10 @@
+# Decompilation coordination
+
+- The orchestrator reviews and integrates the team's work. Keep existing address claims and check local and upstream coverage before assigning functions. Header ownership does not change implementation address ownership or authorize reviewing another team's code.
+- Implementers may edit the real owner headers for their assigned SDK libraries under `include/sdk/<lib>/`. Include those headers directly in implementations. Do not create private copies of owner headers under `include/wip/`.
+- Assign exclusive header ownership with each SDK task. The default library split is FATFS/FS, GX/MI/OS, and SND/PM/WM. Assign other libraries explicitly. Coordinate dependencies with the other owner or the orchestrator instead of editing another owner's headers concurrently.
+- Declare each public function, global, and shared type in its owner header. Other headers and source files should include that header rather than repeat declarations. Keep implementation-local helpers local to their source file. Reconcile type and linkage changes with callers as part of the same change.
+- Prioritize fresh functions. Preserve evidence for large near-misses and defer dedicated near-miss work until the fresh-code pass is finished. Do not reserve an Opus slot for near-misses. Retain the user's current implementer model and effort selection unless they change it.
+- The reviewer checks owner-header changes alongside implementations. Coordinate a stable header snapshot for full builds. Require exact bytes, complete sizes, function order, correct APIs and relocations, and full original-ROM reproduction before integration.
+- Run `python tools/check_header_declarations.py --report scratch/duplicate_declarations.txt` before committing. Review the report for new duplicates and move declarations to their owner headers. The report includes existing duplicates and intentional overloads for review; it does not automatically rewrite or delete declarations.
+- Preserve existing work in progress. Follow the user's current commit and publishing instructions. Do not push without authorization.

@@ -1,0 +1,19 @@
+#include "sdk/card/card.h"
+#include "sdk/os/dc_cache.h"
+
+extern "C" void CARDi_DCInvalidateSmart(void *address, u32 size, u32 threshold) {
+    u32 offset;
+    if (size >= threshold) {
+        DC_FlushAll();
+        return;
+    }
+    offset = (u32)address & 0x1f;
+    if (offset != 0) {
+        address = (void *)((u32)address - offset);
+        DC_StoreRange(address, 0x20);
+        DC_StoreRange((void *)((u32)address + size), 0x20);
+        size += 0x20;
+    }
+    DC_InvalidateRange(address, size);
+    DC_WaitWriteBufferEmpty();
+}

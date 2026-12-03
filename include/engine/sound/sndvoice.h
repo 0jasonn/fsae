@@ -28,7 +28,7 @@ typedef struct SndVoice {
 
 extern "C" {
 extern u8 data_02184304[];
-extern SndList data_02183eb8;
+extern SndListLinks data_02183eb8;
 void SndRecord_Free(SndRecord *record);
 void SndChannel_Unlock(u32 mask);
 void LinkList_Remove(void *list, void *node);

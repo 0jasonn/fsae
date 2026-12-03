@@ -10,6 +10,7 @@
 #include "knife/comm/wirelessmanager.h"
 
 void MachiukeStop(void);
+void displink(s32 value);
 
 extern "C" {
 void connectCheck(void);
@@ -19,8 +20,6 @@ void dialog_msg_check(s32 kind, s32 player);
 BOOL isFinishedColorConfirmAllPlayers(void);
 void subtask_dialogDelete(void);
 void SoundReq(u32 a);
-void displink(s32 value);
-u32 addOamUiObj(void *oamBuffer, u32 size, void *obj);
 }
 
 #endif

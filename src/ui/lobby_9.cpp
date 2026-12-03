@@ -42,7 +42,7 @@ s32 update_confirm_wait(void) {
     }
     if (confirmed != 0) {
         subtask_dialogDelete();
-        addOamUiObj(*(u8 **)(data_0217d23c + 0x10c) + 0x3e0, 0x10, (*(LobbyState **)(data_02181860 + 4))->objects + 0x1b8);
+        addOamUiObj((GXOamAttr *)(*(u8 **)(data_0217d23c + 0x10c) + 0x3e0), 0x10, (UIObject *)((*(LobbyState **)(data_02181860 + 4))->objects + 0x1b8));
     } else {
         displink((*(u32 *)(*(u8 **)(data_0217d23c + 0x10c) + lobby->isParent * 0x14 + 0x464) << 0x1c) >> 0x1e);
     }

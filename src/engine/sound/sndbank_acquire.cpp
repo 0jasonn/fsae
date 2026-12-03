@@ -1,3 +1,4 @@
+#include "engine/sound/sndarchive_api.h"
 #include "engine/functions.h"
 #include "global.h"
 #include "engine/sound/sndbank_acquire_api.h"
@@ -5,7 +6,6 @@
 extern "C" {
 u32 SndTable_GetWord14(s32 index);
 void SndTable_SetWord14(s32 index, u32 value);
-void *func_020c05dc(void);
 void *func_020c1014(s32 index, void *callback, void *data, s32 index2, void *record);
 void SndBank_ReleaseSeqData(void *obj, u32 size, void *data, s32 index);
 void SndBank_ReleaseBank(void *obj, u32 size, void *data, s32 index);

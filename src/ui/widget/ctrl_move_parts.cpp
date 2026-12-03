@@ -1,0 +1,35 @@
+#include "ui/widget/ctrl_select.h"
+#include "ui/widget/tilebuf.h"
+
+// These two embedded parts have their move callback in the second vtable slot.
+class CtrlMovePart {
+public:
+    virtual void release(s32 arg);
+    virtual void move(s32 arg, Point *pos);
+};
+
+void func_020ba84c(CtrlSelectObj *self, s32 arg, const s16 *pos) {
+    if (self->flags10.disabled) return;
+    s16 px = pos[0];
+    s16 ox = self->baseX;
+    s16 py = pos[1];
+    s16 oy = self->baseY;
+    self->posX = px + ox;
+    self->posY = py + oy;
+    Point p1 = {self->posX, self->posY};
+    ((CtrlMovePart *)self->subA)->move(arg, &p1);
+    Point p2 = {self->posX, self->posY};
+    ((CtrlMovePart *)self->subB)->move(arg, &p2);
+    s16 y = self->unk_2e - self->posY;
+    self->unkA2 = y;
+    self->unkAA = y;
+    s16 sy = self->sliderA->posY - self->posY;
+    s16 sx = self->sliderA->posX - self->posX;
+    if (self->mode == 2) {
+        self->unkA4 = 0x40;
+        self->unkA6 = sy + 0x24;
+    } else {
+        self->unkA4 = sx;
+        self->unkA6 = sy + 0x24;
+    }
+}

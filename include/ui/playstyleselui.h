@@ -20,6 +20,14 @@ typedef struct PlayStyleSelUIView {
 } PlayStyleSelUIView;
 
 extern "C" {
+void playStyleSelUIView_leave(void *self);
+void playStyleSelUIView_vfunc2(void *self);
+void playStyleSelUIView_move_in(PlayStyleSelUIView *self);
+void playStyleSelUIView_move_out(PlayStyleSelUIView *self);
+void playStyleSelUIView_move_in_return(PlayStyleSelUIView *self);
+void playStyleSelUIView_move_out_return(PlayStyleSelUIView *self);
+void playStyleSelUIView_update(PlayStyleSelUIView *self);
+void playStyleSelUIView_clearScreen(PlayStyleSelUIView *self);
 void playStyleSelUIView_initialize(PlayStyleSelUIView *self);
 void playStyleSelUIView_viewWillApper(PlayStyleSelUIView *self);
 s32 func_02019968(void);

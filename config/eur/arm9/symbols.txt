@@ -101,8 +101,7 @@ Wstr_Length kind:function(arm,size=0x1c) addr:0x0200a3ac
 func_0200a3c8 kind:function(arm,size=0x20) addr:0x0200a3c8
 Wstr_FindChar kind:function(arm,size=0x34) addr:0x0200a3e8
 DecNum_RoundDir kind:function(arm,size=0x6c) addr:0x0200a41c
-DecNum_Increment kind:function(arm,size=0x4c) addr:0x0200a488
-_Z13Stub_0200a4d4v kind:function(arm,size=0x4) addr:0x0200a4d4
+DecNum_Increment kind:function(arm,size=0x50) addr:0x0200a488
 DecNum_Truncate kind:function(arm,size=0x40) addr:0x0200a4d8
 func_0200a518 kind:function(arm,size=0xc4) addr:0x0200a518
 func_0200a5dc kind:function(arm,size=0x180) addr:0x0200a5dc
@@ -115,8 +114,8 @@ Fp_Abs kind:function(arm,size=0x20) addr:0x0200adcc
 func_0200adec kind:function(arm,size=0xc0) addr:0x0200adec
 func_0200aeac kind:function(arm,size=0x260) addr:0x0200aeac
 _Z16Forward_0200b10cv kind:function(arm,size=0xc) addr:0x0200b10c
-_Z13Stub_0200b118v kind:function(arm,size=0x4) addr:0x0200b118
-_Z13Stub_0200b11cv kind:function(arm,size=0x4) addr:0x0200b11c
+_Z13Stub_0200b118PKh kind:function(arm,size=0x4) addr:0x0200b118
+_Z13Stub_0200b11cPKh kind:function(arm,size=0x4) addr:0x0200b11c
 _Z13Stub_0200b120v kind:function(arm,size=0x8) addr:0x0200b120
 _Z13Stub_0200b128v kind:function(arm,size=0x4) addr:0x0200b128
 func_0200b12c kind:function(arm,size=0x50) addr:0x0200b12c
@@ -2323,7 +2322,7 @@ _Z13set0b_itemAddP9OBJ_WORK_ kind:function(arm,size=0x10) addr:0x02057f30
 _Z10set0b_moveP9OBJ_WORK_ kind:function(arm,size=0x8c) addr:0x02057f40
 _Z10set0b_liftP9OBJ_WORK_ kind:function(arm,size=0x20) addr:0x02057fcc
 _Z5Set0cP9OBJ_WORK_ kind:function(arm,size=0x1c) addr:0x02057fec
-set0c_init kind:function(arm,size=0x70) addr:0x02058008
+_Z10set0c_initP9OBJ_WORK_ kind:function(arm,size=0x70) addr:0x02058008
 _Z10set0c_waitP9OBJ_WORK_ kind:function(arm,size=0x2c) addr:0x02058078
 _Z12set0c_appearP9OBJ_WORK_ kind:function(arm,size=0x78) addr:0x020580a4
 _Z12set0c_vanishP9OBJ_WORK_ kind:function(arm,size=0x80) addr:0x0205811c
@@ -2351,7 +2350,7 @@ coin_init kind:function(arm,size=0x9c) addr:0x020588ac
 _Z12kirakira_setP9OBJ_WORK_ kind:function(arm,size=0x68) addr:0x02058948
 _Z9coin_moveP9OBJ_WORK_ kind:function(arm,size=0xb4) addr:0x020589b0
 _Z9coin_waitP9OBJ_WORK_ kind:function(arm,size=0x3c) addr:0x02058a64
-rank_plate kind:function(arm,size=0xc0) addr:0x02058aa0
+_Z10rank_plateP9OBJ_WORK_ kind:function(arm,size=0xc0) addr:0x02058aa0
 _Z8kirakiraP9OBJ_WORK_ kind:function(arm,size=0xa4) addr:0x02058b60
 _Z6centerP9OBJ_WORK_ kind:function(arm,size=0x50) addr:0x02058c04
 _Z5Set0eP9OBJ_WORK_ kind:function(arm,size=0xfc) addr:0x02058c54
@@ -3958,7 +3957,7 @@ Knife_Message_KMsgFileReader_initialize kind:function(arm,size=0x88) addr:0x0208
 _ZN5Knife7Message14KMsgFileReader8finalizeEv kind:function(arm,size=0x14) addr:0x0208e294
 Knife_Message_KMsgFileReader_findLocalizedTextByTextID kind:function(arm,size=0x34) addr:0x0208e2a8
 Knife_Message_KMsgFileReader_convertTextHeaderToLocalizedText kind:function(arm,size=0x60) addr:0x0208e2dc
-Knife_Message_KMsgFileReader_findTextHeaderByTextID kind:function(arm,size=0x64) addr:0x0208e33c
+_ZNK5Knife7Message14KMsgFileReader22findTextHeaderByTextIDEm kind:function(arm,size=0x64) addr:0x0208e33c
 Knife_Message_KMsgFileReader_offsetToAddress kind:function(arm,size=0x14) addr:0x0208e3a0
 Knife_Message_TextTokenizer_ctor_08e3b4 kind:function(arm,size=0x44) addr:0x0208e3b4
 Knife_Message_TextTokenizer_dtor_TextTokenizer_08e3f8 kind:function(arm,size=0x28) addr:0x0208e3f8
@@ -4312,13 +4311,13 @@ subtask_char_tile_num kind:function(arm,size=0xe0) addr:0x0209aeb8
 subtask_char_tile_num_alt kind:function(arm,size=0xe0) addr:0x0209af98
 _Z15set_bg_num_8_16Phlllmli kind:function(arm,size=0x168) addr:0x0209b078
 _Z14set_bg_num_8_8Phlllmli kind:function(arm,size=0x114) addr:0x0209b1e0
-set_bg_char_xywh kind:function(arm,size=0xa0) addr:0x0209b2f4
+_Z16set_bg_char_xywhPhlllltt kind:function(arm,size=0xa0) addr:0x0209b2f4
 _Z15set_bg_char_8_8Phlltt kind:function(arm,size=0x44) addr:0x0209b394
 _Z17set_bg_char_16_16Phlltt kind:function(arm,size=0xe8) addr:0x0209b3d8
 _Z16set_bg_NULL_xywhPhllll kind:function(arm,size=0x48) addr:0x0209b4c0
-set_bg_pal_xywh kind:function(arm,size=0x68) addr:0x0209b508
+_Z15set_bg_pal_xywhPhllllt kind:function(arm,size=0x68) addr:0x0209b508
 _Z17set_bg_NULL_16_16Phll kind:function(arm,size=0x34) addr:0x0209b570
-set_bg_NULL_16_16_pal_chr kind:function(arm,size=0xdc) addr:0x0209b5a4
+_Z25set_bg_NULL_16_16_pal_chrPhlltt kind:function(arm,size=0xdc) addr:0x0209b5a4
 _Z16set_bg_char_8_16Phlltt kind:function(arm,size=0x80) addr:0x0209b680
 _Z17_get_subtask_datal kind:function(arm,size=0x14) addr:0x0209b700
 _Z22_get_subtask_data_sizel kind:function(arm,size=0x20) addr:0x0209b714
@@ -4622,7 +4621,7 @@ _ZN5Knife7Message17PictogramRenderer9assignOamEP9GXOamAttrl kind:function(arm,si
 _ZN5Knife7Message17PictogramRenderer11setCharInfoEPKNS0_12PictCharInfoE kind:function(arm,size=0x24) addr:0x020a4904
 _ZN5Knife7Message17PictogramRenderer17clearAllPictogramEv kind:function(arm,size=0x40) addr:0x020a4928
 _ZN5Knife7Message17PictogramRenderer14clearPictogramEl kind:function(arm,size=0x5c) addr:0x020a4968
-Knife_Message_PictogramRenderer_renderPictogram kind:function(arm,size=0xbc) addr:0x020a49c4
+_ZN5Knife7Message17PictogramRenderer15renderPictogramENS0_11PictogramIDEiii kind:function(arm,size=0xbc) addr:0x020a49c4
 _ZNK5Knife7Message17PictogramRenderer14findEmptyIndexEv kind:function(arm,size=0x58) addr:0x020a4a80
 Knife_Message_PictogramRenderer_PictogramRenderer kind:function(arm,size=0x18) addr:0x020a4ad8
 _ZN5Knife7Message12RenderTarget16initialize_forBGEPvbiiiiiiiPKNS0_14PaletteSettingE kind:function(arm,size=0x1d4) addr:0x020a4af0
@@ -4847,7 +4846,7 @@ Knife_Comm_GetPlayerNoByAID kind:function(arm,size=0x20) addr:0x020ae318
 Knife_Comm_GetAIDByPlayerNo kind:function(arm,size=0x20) addr:0x020ae338
 Knife_Comm_setPlayerBit kind:function(arm,size=0x58) addr:0x020ae358
 Knife_Comm_removePlayerFromGroup kind:function(arm,size=0xf4) addr:0x020ae3b0
-Knife_Comm_GetAIDConvMap kind:function(arm,size=0x9c) addr:0x020ae4a4
+_ZN5Knife4Comm13GetAIDConvMapEiPKi kind:function(arm,size=0x9c) addr:0x020ae4a4
 Knife_Comm_selectDataTable kind:function(arm,size=0x18) addr:0x020ae540
 nameEntryUIView_getText kind:function(arm,size=0x64) addr:0x020ae558
 nameEntryUIView_initialize kind:function(arm,size=0x78) addr:0x020ae5bc
@@ -4930,7 +4929,7 @@ leaveLobby kind:function(arm,size=0xa4) addr:0x020b2ab0
 update_recruits_friends kind:function(arm,size=0x778) addr:0x020b2b54
 update_color_choice kind:function(arm,size=0x6cc) addr:0x020b32cc
 update_colno_req_wait kind:function(arm,size=0xec) addr:0x020b3998
-update_colcancel_req_wait kind:function(arm,size=0xa4) addr:0x020b3a84
+_Z25update_colcancel_req_waitv kind:function(arm,size=0xa4) addr:0x020b3a84
 _Z14update_confirmv kind:function(arm,size=0x248) addr:0x020b3b28
 update_confirm_wait kind:function(arm,size=0x130) addr:0x020b3d70
 lobby_updateNone kind:function(arm,size=0x8) addr:0x020b3ea0
@@ -4940,7 +4939,7 @@ subtask_draw_status_clear kind:function(arm,size=0x10c) addr:0x020b4044
 subtask_draw_status kind:function(arm,size=0xaa0) addr:0x020b4150
 lobby_selection_dialogDisp kind:function(arm,size=0x178) addr:0x020b4bf0
 lobby_selection_dialogUpdate kind:function(arm,size=0x48) addr:0x020b4d68
-displink kind:function(arm,size=0xb0) addr:0x020b4db0
+_Z8displinkl kind:function(arm,size=0xb0) addr:0x020b4db0
 lobby_msgObj_init kind:function(arm,size=0x2c) addr:0x020b4e60
 lobby_msgObj_release kind:function(arm,size=0x28) addr:0x020b4e8c
 lobby_freeBlock kind:function(arm,size=0x18) addr:0x020b4eb4
@@ -8449,7 +8448,7 @@ data_020df1d8 kind:data(any) addr:0x020df1d8
 data_020df1e0 kind:data(any) addr:0x020df1e0
 data_020df1e8 kind:data(any) addr:0x020df1e8
 data_020df200 kind:data(any) addr:0x020df200
-__sinit_020df208 kind:function(arm,size=0x74) addr:0x020df208
+__sinit_bg_table.cpp kind:function(arm,size=0x74) addr:0x020df208 local
 __sinit_020df27c kind:function(arm,size=0x78) addr:0x020df27c
 __sinit_020df2f4 kind:function(arm,size=0x40) addr:0x020df2f4
 __sinit_020df334 kind:function(arm,size=0x64) addr:0x020df334
@@ -8461,7 +8460,7 @@ EXT_TestResetCounter kind:function(arm,size=0x14) addr:0x020df510
 __sinit_020df524 kind:function(arm,size=0x18) addr:0x020df524
 __sinit_020df53c kind:function(arm,size=0x18) addr:0x020df53c
 __sinit_020df554 kind:function(arm,size=0x18) addr:0x020df554
-.p__sinit_020df208 kind:data(word) addr:0x020df56c
+.p__sinit_bg_table.cpp kind:data(word) addr:0x020df56c local
 .p__sinit_020df27c kind:data(word) addr:0x020df570
 .p__sinit_020df2f4 kind:data(word) addr:0x020df574
 .p__sinit_020df334 kind:data(word) addr:0x020df578
@@ -13285,6 +13284,7 @@ data_02124b88 kind:data(any) addr:0x02124b88
 data_02124bb0 kind:data(any) addr:0x02124bb0
 data_02124bb4 kind:data(any) addr:0x02124bb4
 data_02124c50 kind:data(any) addr:0x02124c50
+_ZTV17fileSelUIViewCtrl kind:data(any) addr:0x021250a4
 data_021250ac kind:data(any) addr:0x021250ac
 data_021250c8 kind:data(any) addr:0x021250c8
 data_021250d0 kind:data(any) addr:0x021250d0

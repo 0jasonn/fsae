@@ -8,9 +8,19 @@ typedef CardLock CardTaskWork;
 
 typedef void (*CardRomReadFunction)(u32 mode, void *destination, u32 romAddress, u32 size);
 
+typedef struct CardRomDmaTask {
+    u32 unk_00;               // 0x00
+    void (*completion)(void); // 0x04
+    u32 status;               // 0x08
+    u32 page;                 // 0x0c: current ROM address
+    void *destination;        // 0x10
+} CardRomDmaTask;
+
 typedef struct CardRomTransferCore {
     u32 romBase;
     CardRomReadFunction readFunction;
+    u32 useICache;
+    CardRomDmaTask *activeDmaTask;
 } CardRomTransferCore;
 
 extern u8 data_0217da80[];

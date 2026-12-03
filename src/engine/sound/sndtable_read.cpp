@@ -1,10 +1,7 @@
+#include "engine/sound/sndarchive_api.h"
 #include "engine/functions.h"
 #include "global.h"
 #include "sdk/fs/fs_file.h"
-
-extern "C" {
-extern u8 *data_021848b0; // sound state pointer
-}
 
 // SndTable_ReadBlock: reads up to size bytes of the file block of table entry index into payload, starting offset bytes
 // into the block. Each read is capped by the state's limit word (size when that is zero) and by what is left of the
@@ -20,7 +17,7 @@ s32 SndTable_ReadBlock(s32 index, void *payload, s32 size, s32 offset) {
     s32 read;
     u8 *dst;
 
-    state = data_021848b0;
+    state = data_021848b0.current;
     table = *(u8 **)(state + 0x90);
     if ((u32)index >= *(u32 *)(table + 0x8)) {
         return -1;

@@ -1,8 +1,8 @@
+#include "engine/sound/sndarchive_api.h"
 #include "engine/functions.h"
 #include "global.h"
 
 extern "C" {
-extern u8 *data_021848b0; // sound state pointer (shared with the crypto flag at the same address)
 void *func_020c0650(void);
 }
 
@@ -16,7 +16,7 @@ u32 SndState_GetBlockWord(void) {
     u8 *word;
     u32 offset;
 
-    block = *(u8 **)(data_021848b0 + 0x98);
+    block = *(u8 **)(data_021848b0.current + 0x98);
     offset = *(u32 *)(block + 8);
     if (offset == 0) {
         word = 0;
@@ -52,7 +52,7 @@ extern "C" u32 SndTable_GetWord10(u32 index);
 u32 SndTable_GetWord10(u32 index) {
     u8 *table;
 
-    table = *(u8 **)(data_021848b0 + 0x90);
+    table = *(u8 **)(data_021848b0.current + 0x90);
     if (index >= *(u32 *)(table + 8)) {
         return 0;
     }

@@ -30,7 +30,7 @@ s32 SndState_StartEntry2(void * volatile *ref, s32 pool, s32 id, s32 priority, M
         ((void (*)(s32))Menu_ForwardBfd1c)((s32)voice);
         return zero;
     }
-    func_020bfd28(voice, (u8 *)data + data->dataOffset, zero, (s32)seq);
+    func_020bfd28((SndVoice *)voice, (u8 *)data + data->dataOffset, zero, seq);
     Menu_SetRefByte40(ref, entry->byte6);
     SndRef_setPriority(ref, entry->byte7);
     MenuSound_SetFade(ref, index);
@@ -55,7 +55,7 @@ s32 SndState_StartEntryOwned(void * volatile *ref, s32 pool, s32 id, s32 priorit
         ((void (*)(s32))Menu_ForwardBfd1c)((s32)voice);
         return zero;
     }
-    func_020bfd28(voice, (u8 *)data + data->dataOffset, *(s32 *)entry, (s32)seq);
+    func_020bfd28((SndVoice *)voice, (u8 *)data + data->dataOffset, *(s32 *)entry, seq);
     Menu_SetRefByte40(ref, entry->byte6);
     SndRef_setPriority(ref, entry->byte7);
     MenuSound_SetFadeTimes(ref, fadeIn, fadeOut);

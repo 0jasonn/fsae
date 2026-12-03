@@ -72,9 +72,9 @@ s32 update_confirm(void) {
         if (!isFinishedColorChoiceAllPlayers()) {
             LOBBY->objects[0x10b] = zero;
         }
-        addOamUiObj(*(u8 **)(data_0217d23c + 0x10c) + 0x3e0, 0x10, LOBBY->objects + 0x108);
+        addOamUiObj((GXOamAttr *)(*(u8 **)(data_0217d23c + 0x10c) + 0x3e0), 0x10, (UIObject *)(LOBBY->objects + 0x108));
     } else {
-        addOamUiObj(*(u8 **)(data_0217d23c + 0x10c) + 0x3e0, 0x10, LOBBY->objects + 0x1b8);
+        addOamUiObj((GXOamAttr *)(*(u8 **)(data_0217d23c + 0x10c) + 0x3e0), 0x10, (UIObject *)(LOBBY->objects + 0x1b8));
     }
     return 0;
 }

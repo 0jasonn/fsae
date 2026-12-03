@@ -3,7 +3,6 @@
 #include "engine/sound/sndrecord.h"
 
 extern "C" {
-extern u8 *data_021848b0; // sound state pointer
 void *SndHeap_InitLinear(void *base, u32 size, s32 flags);
 void Menu_ForwardC28b0(void *heap);
 }

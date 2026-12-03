@@ -1,9 +1,9 @@
+#include "engine/sound/sndarchive_api.h"
 #include "engine/functions.h"
 #include "global.h"
 #include "engine/sound/sndrecord.h"
 
 extern "C" {
-extern u8 *data_021848b0; // sound state pointer
 void *SndHeap_InitLinear(void *base, u32 size, s32 flags);
 void Menu_ForwardC28b0(void *heap);
 }
@@ -13,7 +13,7 @@ extern "C" u32 SndTable_GetWord14(s32 index);
 u32 SndTable_GetWord14(s32 index) {
     u8 *table;
 
-    table = *(u8 **)(data_021848b0 + 0x90);
+    table = *(u8 **)(data_021848b0.current + 0x90);
     if ((u32)index >= *(u32 *)(table + 8)) {
         return 0;
     }
@@ -25,6 +25,6 @@ extern "C" void SndTable_SetWord14(s32 index, u32 value);
 void SndTable_SetWord14(s32 index, u32 value) {
     u8 *table;
 
-    table = *(u8 **)(data_021848b0 + 0x90);
+    table = *(u8 **)(data_021848b0.current + 0x90);
     *(u32 *)(table + index * 16 + 0x14) = value;
 }
