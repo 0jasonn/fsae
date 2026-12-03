@@ -10,10 +10,11 @@ typedef u32 (*CardRomReadFunction)(u32 mode, void *destination, u32 romAddress, 
 
 typedef struct CardRomDmaTask {
     u32 unk_00;               // 0x00
-    void (*completion)(void); // 0x04
-    u32 status;               // 0x08
+    void (*completion)(u32);  // 0x04
+    u32 completionValue;      // 0x08: opaque word passed to completion
     u32 page;                 // 0x0c: current ROM address
     void *destination;        // 0x10
+    u32 remaining;            // 0x14
 } CardRomDmaTask;
 
 typedef struct CardRomTransferCore {

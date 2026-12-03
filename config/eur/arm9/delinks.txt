@@ -6501,6 +6501,10 @@ src/sdk/card/card_event_listener.cpp:
     complete
     .text       start:0x020a3798 end:0x020a37f0
 
+src/sdk/card/card_lock_condition.cpp:
+    complete
+    .text       start:0x020a37f0 end:0x020a380c
+
 src/sdk/card/card.cpp:
     complete
     .text       start:0x020a3900 end:0x020a39e8
@@ -6516,6 +6520,10 @@ src/sdk/card/card_wait_async.cpp:
 src/sdk/card/card_init_command.cpp:
     complete
     .text       start:0x020a3b9c end:0x020a3be8
+
+src/sdk/card/card_execute_old_task.cpp:
+    complete
+    .text       start:0x020a3c58 end:0x020a3ccc
 
 src/sdk/card/card_old_thread.cpp:
     complete
@@ -6561,6 +6569,10 @@ src/sdk/card/card_refresh_rom_core.cpp:
     complete
     .text       start:0x020a40f8 end:0x020a4144
 
+src/sdk/card/card_dma_callback.cpp:
+    complete
+    .text       start:0x020a4260 end:0x020a4300
+
 src/sdk/card/card_read_dma.cpp:
     complete
     .text       start:0x020a4300 end:0x020a437c
@@ -6580,6 +6592,14 @@ src/sdk/card/card_read_rom_sync_core.cpp:
 src/sdk/card/card_pullout.cpp:
     complete
     .text       start:0x020a46b0 end:0x020a47a8
+
+src/sdk/card/card_terminate_pulled.cpp:
+    complete
+    .text       start:0x020a47a8 end:0x020a47e8
+
+src/sdk/card/card_pxi_send.cpp:
+    complete
+    .text       start:0x020a4838 end:0x020a4888
 
 src/knife/message/pictogram_init.cpp:
     complete

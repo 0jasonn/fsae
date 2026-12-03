@@ -42,3 +42,5 @@
     /* Provisional names for the empty range table's coincident boundaries. */
     RangeTableStart = 0x020c8cfc;
     RangeTableEnd = 0x020c8cfc;
+    /* PM callback-list helper in the original relocated ARM9i payload. */
+    func_0218a848 = 0x0218a848;

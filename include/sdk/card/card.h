@@ -13,7 +13,6 @@
 extern "C" {
 void CARDi_PeekEventListener(void *event);
 s32 CARDi_LockBusCondition(u16 *value);
-s32 CardBus_Release(u32 owner);
 
 void *CARDi_GetWorkPtr(void);
 void CARDi_GetWork(void);
@@ -21,6 +20,8 @@ void CARDi_SetWorkPtr(void *work);
 void *CARD_GetRomHeader(void);
 void *CARD_GetOwnRomHeader(void);
 void *CARD_GetOwnRomHeaderTWL(void);
+void CARDi_InitResourceLock(void);
+void CARDi_SendtoPxi(u32 message, u32 delay);
 void CARDi_AcquireLock(u32 owner, u32 level);
 void CARDi_ReleaseLock(u32 owner, u32 level);
 s32 CARDi_GetAccessLevel(void);
@@ -54,6 +55,7 @@ s32 CARD_GetPulledOutFlag(void);
 
 typedef struct CardDmaInterface {
     void (*start)(u32 channel, const void *source, void *destination, u32 size);
+    void (*stop)(u32 channel);
 } CardDmaInterface;
 
 typedef struct CardLock {
@@ -65,7 +67,8 @@ typedef struct CardLock {
     s32 count;      // 0x18
     OsThreadQueue queue; // 0x1c
     s32 level;      // 0x24
-    u8 thread[0x4c0]; // 0x28
+    OsThread thread;             // 0x28
+    u8 unknown_0e8[0x400];     // 0xe8
     void (*currentTask)(void *); // 0x4e8
     void (*completion)(void *);  // 0x4ec
     void *completionArg;        // 0x4f0

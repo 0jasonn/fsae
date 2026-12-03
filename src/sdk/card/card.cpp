@@ -1,5 +1,6 @@
 #include "engine/functions.h"
 #include "sdk/card/card.h"
+#include "sdk/os/cardbus_lock_api.h"
 
 // NitroSDK CARD unit (plain names from the ROM). Functions in this file:
 //   CARDi_GetWorkPtr (0x020a3900), CARDi_GetWork (0x020a3910), CARDi_SetWorkPtr (0x020a3928),
