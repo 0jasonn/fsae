@@ -1,13 +1,14 @@
 #pragma define_section init ".init" RX
 #pragma section init begin
 #include "engine/chain.h"
+#include "knife/message/textrender_lifecycle.h"
+#include "knife/message/rendertarget_api.h"
 #include "knife/message/pictogram_ctor_api.h"
 #include "knife/message/staffroll.h"
+using Knife::Message::Knife_Message_TextRenderer_TextRenderer;
+using Knife::Message::Knife_Message_TextRenderer_dtor_TextRenderer_0a4f80;
 void Frame_LoopC7b8(void *, s32, u32, void *, void *);
 void subTask_staffroll_setupObj(void);
-extern "C" void *Knife_Message_RenderTarget_dtor_RenderTarget_0a2dd4(void *);
-extern "C" void *Knife_Message_TextRenderer_TextRenderer(void *);
-extern "C" void *Knife_Message_TextRenderer_dtor_TextRenderer_0a4f80(void *);
 extern "C" void *Knife_Message_TextTokenizer_ctor_08e3b4(void *);
 extern "C" void *Knife_Message_TextTokenizer_dtor_TextTokenizer_08e3f8(void *);
 extern u8 data_02180de8[];

@@ -44,6 +44,10 @@ typedef struct KnifeSoundMemoryArchive {
 
 extern "C" {
 // Knife::Sound::HandleFactory (defined in knife_sound.cpp)
+KnifeSoundHandleFactory *Knife_Sound_HandleFactory_HandleFactory(KnifeSoundHandleFactory *self);
+KnifeSoundHandleFactory *Knife_Sound_HandleFactory_dtor_HandleFactory(KnifeSoundHandleFactory *self);
+KnifeSoundMemoryArchive *Knife_Sound_MemoryArchive_ctor(KnifeSoundMemoryArchive *self);
+KnifeSoundMemoryArchive *Knife_Sound_MemoryArchive_dtor_MemoryArchive_08c3f8(KnifeSoundMemoryArchive *self);
 void Knife_Sound_HandleFactory_update(KnifeSoundHandleFactory *self);
 KnifeSoundSequenceHandle *Knife_Sound_HandleFactory_create(KnifeSoundHandleFactory *self);
 void Knife_Sound_HandleFactory_release(KnifeSoundHandleFactory *self, KnifeSoundSequenceHandle *handle);
@@ -77,6 +81,9 @@ void SndSys_ReadChannelInfoCurrent(s32 index, void *entry);
 }
 
 extern "C" {
+extern u8 data_02176240[];
+extern u8 data_02176244[];
+extern u8 data_02176338[];
 extern KnifeSoundHandleFactory data_02171f74; // sound system's sequence handle factory
 extern KnifeSoundWaveHandle data_02171e74[2];
 extern u8 data_02171eb4[];

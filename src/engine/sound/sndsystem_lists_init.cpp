@@ -1,5 +1,4 @@
 #include "engine/sound/snd_seq.h"
-extern "C" u8 data_02183ec4[];
 struct SoundGroup {
     SndListLinks list0;
     SndListLinks list1;

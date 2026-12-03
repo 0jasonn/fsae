@@ -41,7 +41,6 @@ void Tween_init(TweenEntry *self, u32 a, u32 b, u32 c, u32 flag, void *ptr14, vo
 }
 
 // Tween_initWithTable(self, a, b, c, flag, ptr10) (0x020b6898, provisional name): Tween_init with the table data_020deed4
-extern "C" void Tween_initWithTable(TweenEntry *self, u32 a, u32 b, u32 c, u32 flag, void *ptr10);
 void Tween_initWithTable(TweenEntry *self, u32 a, u32 b, u32 c, u32 flag, void *ptr10) {
     Tween_init(self, a, b, c, flag, data_020deed4, ptr10);
 }

@@ -2,17 +2,15 @@
 #include "global.h"
 #include "ui/widget/menu.h"
 #include "engine/sound/sndslot.h"
+#include "engine/sound/sndvoice.h"
 
 // Functions in this file (provisional names; the sound slots are 0x44-byte records at data_02183ec4, the lists are
 // 0x24-byte heads at data_02184304):
 //   SndSlot_ReleaseFirst (SndSlot_ReleaseFirst), SndSlot_ReleaseAll (SndSlot_ReleaseAll), SndSlot_ResetFirst (SndSlot_ResetFirst)
 
-extern u8 data_02183ec4[];
-extern u8 data_02184304[];
 
 extern "C" {
 void SndVoice_Setup(void *obj, s32 arg);
-void SndVoice_SetPaused(void *obj, s32 arg);
 void *LinkList_Next(void *head, void *node);
 }
 
@@ -38,5 +36,5 @@ void SndSlot_ReleaseAll(s32 arg) {
 // SndSlot_ResetFirst (0x020bf8ec): resets the object held in the first word of the slot.
 extern "C" void SndSlot_ResetFirst(void **slot, s32 arg);
 void SndSlot_ResetFirst(void **slot, s32 arg) {
-    SndVoice_SetPaused(*slot, arg);
+    SndVoice_SetPaused((SndVoice *)*slot, arg);
 }

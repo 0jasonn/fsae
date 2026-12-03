@@ -22,7 +22,6 @@ void SndVoice_Setup(SndVoice *voice, s32 flag) {
 }
 
 // SndVoice_SetPaused: pauses or resumes the voice's sequence when the flag differs from the stored one.
-extern "C" void SndVoice_SetPaused(SndVoice *voice, s32 paused);
 void SndVoice_SetPaused(SndVoice *voice, s32 paused) {
     SndVoiceFull *v = (SndVoiceFull *)voice;
 

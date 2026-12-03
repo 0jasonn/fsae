@@ -1,8 +1,8 @@
 #include "types.h"
+#include "engine/tween_api.h"
 #include "engine/level_table_api.h"
 #include "engine/tcli_accessor_api.h"
 
-struct TweenEntry;
 struct TweenOwnerView {
     u8 unknown[0x2c];
     u16 level;
@@ -22,7 +22,6 @@ struct TweenInfoView {
     u32 unknown1c;
     u8 unknown20;
 };
-extern "C" void Tween_initWithTable(TweenEntry *, u32, u32, u32, u32, void *);
 
 extern "C" void func_020b6f4c(TweenOwnerView *owner, void *accessor, TweenEntry *tween, const TweenInfoView *info) {
     Tween_initWithTable(tween, (u32)info->pixels, info->width, info->height, 0x10, (void *)&info->clip);

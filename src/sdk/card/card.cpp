@@ -42,7 +42,7 @@ void CARD_LockRom(u16 value) {
     CARDi_AcquireLock(value, 1);
     OS_InitEvent(&ev.event);
     OS_CreateVAlarm(&ev.alarm);
-    ev.fn = (void *)CARDi_LockBusCondition;
+    ev.fn = (s32 (*)(void *))CARDi_LockBusCondition;
     ev.arg = &value;
     CARDi_PeekEventListener(&ev);
     OS_WaitEventEx(&ev.event, 1, 0, 1);

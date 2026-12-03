@@ -6497,6 +6497,10 @@ src/game/pending_ptr.cpp:
     complete
     .text       start:0x020a3778 end:0x020a3798
 
+src/sdk/card/card_event_listener.cpp:
+    complete
+    .text       start:0x020a3798 end:0x020a37f0
+
 src/sdk/card/card.cpp:
     complete
     .text       start:0x020a3900 end:0x020a39e8
@@ -6512,6 +6516,14 @@ src/sdk/card/card_wait_async.cpp:
 src/sdk/card/card_init_command.cpp:
     complete
     .text       start:0x020a3b9c end:0x020a3be8
+
+src/sdk/card/card_old_thread.cpp:
+    complete
+    .text       start:0x020a3ccc end:0x020a3d18
+
+src/sdk/card/card_wait_task.cpp:
+    complete
+    .text       start:0x020a3d18 end:0x020a3d90
 
 src/sdk/card/card_end_task.cpp:
     complete
@@ -6541,6 +6553,10 @@ src/sdk/card/card_status_core.cpp:
     complete
     .text       start:0x020a4030 end:0x020a4098
 
+src/sdk/card/card_refresh.cpp:
+    complete
+    .text       start:0x020a4098 end:0x020a40f8
+
 src/sdk/card/card_refresh_rom_core.cpp:
     complete
     .text       start:0x020a40f8 end:0x020a4144
@@ -6552,6 +6568,10 @@ src/sdk/card/card_read_dma.cpp:
 src/sdk/card/card_dma_read_done.cpp:
     complete
     .text       start:0x020a437c end:0x020a43ac
+
+src/sdk/card/card_dma_available.cpp:
+    complete
+    .text       start:0x020a43ac end:0x020a4460
 
 src/sdk/card/card_read_rom_sync_core.cpp:
     complete

@@ -82,6 +82,7 @@ public:
 }
 
 extern "C" {
+void Knife_File_List_dtor_List_08c868(Knife::File::List *self);
 // TwlSDK and engine calls used by the Knife file loader (dsd names where the library name is not known)
 void *func_0208e148(u32 size);
 // OS_CreateThread, OS_WakeupThreadDirect, OS_ExitThread, OS_YieldThread: sdk/os/os_thread.h.

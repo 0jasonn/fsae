@@ -72,7 +72,6 @@ void m4aReleaseWaveData(s32 index, s32 which);
 extern char data_0211abd4[]; // name of the file the sound init opens first
 extern char data_0211abe8[]; // name of the file the sound init opens second
 extern u8 data_02176239[];   // the sound object placed one byte past data_02176238
-extern u8 data_02176240[];   // the Knife::Sound::Heap
 extern char data_0211ad1c[];
 void KnifeApp_loadField20(void *self);
 void KnifeApp_TextTokenizer_initWithData(void *self, void *data, u32 size);
@@ -83,8 +82,6 @@ void TextBox_SetDefaultHandler(void *obj, void *buffer);
 void Knife_Message_TextTokenizer_initialize(void *self, const void *data, u32 size, void *pool, u32 poolSize);
 void *loadFile(u32 *size, const char *path, s32 align);
 u8 *KnifeApp_getZeldaResource_08ddcc(void *a, s32 id);
-extern u8 data_02176244[];   // the Knife::Sound::DataManager
-extern u8 data_02176338[];   // the Knife::Sound::MemoryArchive
 }
 
 // Calls and data of the KnifeApp singleton code

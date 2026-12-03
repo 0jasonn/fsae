@@ -1,19 +1,19 @@
 {
  "decompiled": {
-  "functions": 4680,
-  "bytes": 537148
+  "functions": 4685,
+  "bytes": 537708
  },
  "library": {
-  "functions": 93,
-  "bytes": 19608
+  "functions": 88,
+  "bytes": 19048
  },
  "remaining": {
   "functions": 685,
   "bytes": 245244
  },
  "game": {
-  "functions": 5365,
-  "bytes": 782392
+  "functions": 5370,
+  "bytes": 782952
  },
  "total": {
   "functions": 5458,

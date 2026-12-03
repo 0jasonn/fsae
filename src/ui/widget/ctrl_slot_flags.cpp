@@ -1,5 +1,5 @@
 #include "ui/widget/ctrl_select.h"
-extern "C" void Ctrl_setFlagBits1(void *self, s32 flagA, s32 flagB);
+#include "ui/widget/ctrl_flags.h"
 void func_020bb208(void *ptr) {
     CtrlSelectObj *self = (CtrlSelectObj *)ptr;
     s32 flag = 0, flagFirst = 0;
@@ -18,5 +18,5 @@ void func_020bb208(void *ptr) {
             flag = 0;
         }
     }
-    Ctrl_setFlagBits1(self, flag, flagFirst);
+    Ctrl_setFlagBits1((CtrlBits *)self, flag, flagFirst);
 }

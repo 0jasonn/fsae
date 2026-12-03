@@ -1,6 +1,7 @@
 #include "engine/functions.h"
 #include "global.h"
 #include "types.h"
+#include "knife/message/rendertarget_api.h"
 
 // Functions in this file (original names from the debug build, or provisional names for func_ addresses):
 //   subTask_staffroll_start_finale (0x020ae2b8), PM_GetExitFactor (0x020ae2e4),
@@ -9,7 +10,6 @@
 extern "C" {
 s32 PM_GetExitFactor(void);
 void Frame_LoopC868(void *obj, u32 a, u32 b, void *fn);
-void Knife_Message_RenderTarget_dtor_RenderTarget_0a2dd4(void *self);
 }
 
 extern u8 data_02180da8[];

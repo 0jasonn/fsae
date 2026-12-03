@@ -6,7 +6,7 @@
 // The CARD task and resource-lock operations share the same work area.
 typedef CardLock CardTaskWork;
 
-typedef void (*CardRomReadFunction)(u32 mode, void *destination, u32 romAddress, u32 size);
+typedef u32 (*CardRomReadFunction)(u32 mode, void *destination, u32 romAddress, u32 size);
 
 typedef struct CardRomDmaTask {
     u32 unk_00;               // 0x00

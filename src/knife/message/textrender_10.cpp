@@ -20,7 +20,6 @@ extern "C" void MI_CpuFill8(void *dst, u8 value, u32 size);
 extern "C" void *EL_GetGlobalAdr(u32 offset, u32 size);
 
 // TextRenderer::TextRenderer() (0x020a4f44): sets the vtables, constructs the tokenizer and clears the pool
-extern "C" void *Knife_Message_TextRenderer_TextRenderer(void *self);
 void *Knife_Message_TextRenderer_TextRenderer(void *self) {
     TextRenderer *renderer = (TextRenderer *)self;
 
@@ -33,7 +32,6 @@ void *Knife_Message_TextRenderer_TextRenderer(void *self) {
 }
 
 // TextRenderer::~TextRenderer() (0x020a4f80): the base destructor, finalizes and destroys the tokenizer
-extern "C" void *Knife_Message_TextRenderer_dtor_TextRenderer_0a4f80(void *self);
 void *Knife_Message_TextRenderer_dtor_TextRenderer_0a4f80(void *self) {
     TextRenderer *renderer = (TextRenderer *)self;
 

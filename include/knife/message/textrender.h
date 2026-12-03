@@ -2,6 +2,7 @@
 #define KNIFE_MESSAGE_TEXTRENDER_H
 
 #include "engine/functions.h"
+#include "knife/message/textrender_lifecycle.h"
 
 namespace Knife {
 namespace Message {
