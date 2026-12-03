@@ -5,6 +5,7 @@
 #include "knife/subtask/subtask_init.h"
 extern s32 OamRing_dmaNo; // DMA channel of the OAM fill (engine/oam_ring.h)
 #include "game/radar_api.h"
+#include "knife/subtask/subtask_work.h"
 
 // Radar status block (SUBTASK_RADAR_WORK, 0x68 bytes) as GetSubtaskRadarStatus fills it: the values the radar
 // screen draws, then four slots that start at -1
@@ -41,7 +42,6 @@ typedef struct SubtaskRadarBlock {
     SubtaskRadarStatus status; // 0x400 (work + 0x4b4)
 } SubtaskRadarBlock;
 
-extern SubtaskRadarWork *data_0217d348;
 // Slot block of the subtask background loader (data_0217a2f8): base and chunk object of slot c at 0x10 and 0x14
 typedef struct RadarBgBlock {
     u8 unk_00[0x10];

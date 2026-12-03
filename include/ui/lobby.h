@@ -51,7 +51,6 @@ typedef struct LobbyState {
 
 extern u8 data_02181860[];   // lobby block pointer at +4 (LobbyState *)
 extern u8 data_0217d23c[];   // lobby flags at +0xd0 and +0xd1
-extern u8 data_0217d348[];   // pointer to the table of the received data blocks (stride 0x14)
 
 extern u8 pauseDialogWindow[];   // pauseDialogWindow, the selection dialog of the lobby
 extern u8 pauseDialogBuffer[];   // pauseDialogBuffer, screen block of the selection dialog (0x600 bytes)
@@ -60,6 +59,7 @@ extern u8 playerKeysPrev[];   // previous key state of the four players (u16 eac
 
 #include "engine/blend_request.h" // update_change_stage sets blendRequest.resetValue to -1
 #include "game/keyread.h"
+#include "knife/subtask/subtask_work.h"
 extern u8 data_0217a258[];   // OBJInfo block freed by subTask_lobby_end
 extern u8 data_02126a48[];   // vtable of the lobby message object (lobby_msgObj_init)
 

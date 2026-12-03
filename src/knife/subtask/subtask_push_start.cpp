@@ -8,7 +8,6 @@
 
 extern u8 data_0212c4e4;
 extern u16 data_0212c510;
-extern u8 *data_0217d348;
 
 // Display control word (REG_DISPCNT). Bits 8 to 12 are the layer enables toggled by the blink.
 #define SUBTASK_DISPCNT (*(volatile u32 *)0x04001000)

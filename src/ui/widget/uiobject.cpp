@@ -69,10 +69,10 @@ void UIObject_update(UIObject *self) {
     if (self->frameCounter > 0x77) {
         self->frameCounter = 0;
     }
-    if (self->unk_54 == NULL) {
+    if (self->cellPlayer == NULL) {
         return;
     }
-    ResPlayer_AdvanceAndRefresh(self->unk_54, self->unk_50);
+    ResPlayer_AdvanceAndRefresh(self->cellPlayer, self->scale);
 }
 
 // UIObject::updateTime(long) (0x020acc7c): adds step to the elapsed time, returns TRUE once the duration is reached

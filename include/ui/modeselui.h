@@ -7,6 +7,7 @@
 #include "ui/file_selection_buffers.h"
 #include "game/setbg.h"
 #include "ui/widget/uiobject.h"
+#include "knife/subtask/subtask_work.h"
 
 // Six UIObject / OAM indices of the mode select screen (three pairs)
 typedef struct ModeSelIndexTable {
@@ -46,7 +47,6 @@ typedef struct ModeSelWork {
     u8 *bgBuffer; // 0x934
 } ModeSelWork;
 
-extern ModeSelWork *data_0217d348;
 extern u8 data_0217a23c[];  // screen resources: palette sources at 0xb0 and 0xd0
 
 extern "C" {

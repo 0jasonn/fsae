@@ -21,14 +21,14 @@ void subTask_radar(void) {
     s32 first;
 
     GetSubtaskRadarStatus(status);
-    data_0217d348->nrcsData = bg->cObj + 0xc;
-    draw_radar_time(status->time, data_0217d348->nrcsData);
-    draw_radar_power(status->power, data_0217d348->nrcsData);
-    draw_radar_defense(status->defense, data_0217d348->nrcsData);
-    draw_radar_speed(status->speed, data_0217d348->nrcsData);
-    draw_radar_kakera(status->kakera, data_0217d348->nrcsData);
-    DC_FlushRange(data_0217d348->nrcsData, *(s32 *)(bg->cObj + 8));
-    BgScr_CopyBG2(data_0217d348->nrcsData, 0, *(s32 *)(bg->cObj + 8));
+    ((SubtaskRadarWork *)data_0217d348)->nrcsData = bg->cObj + 0xc;
+    draw_radar_time(status->time, ((SubtaskRadarWork *)data_0217d348)->nrcsData);
+    draw_radar_power(status->power, ((SubtaskRadarWork *)data_0217d348)->nrcsData);
+    draw_radar_defense(status->defense, ((SubtaskRadarWork *)data_0217d348)->nrcsData);
+    draw_radar_speed(status->speed, ((SubtaskRadarWork *)data_0217d348)->nrcsData);
+    draw_radar_kakera(status->kakera, ((SubtaskRadarWork *)data_0217d348)->nrcsData);
+    DC_FlushRange(((SubtaskRadarWork *)data_0217d348)->nrcsData, *(s32 *)(bg->cObj + 8));
+    BgScr_CopyBG2(((SubtaskRadarWork *)data_0217d348)->nrcsData, 0, *(s32 *)(bg->cObj + 8));
     MI_WaitDma(OamRing_dmaNo);
     if (data_0212c4e4 != 2) {
         return;

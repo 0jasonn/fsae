@@ -11,7 +11,7 @@ void subtask_make_lobby_raster(void) {
     SubtaskRasterWork **work;
     s32 line0, line1, line2, line3;
     s32 *offset0 = &data_0217d178;
-    work = &data_0217d348;
+    work = (SubtaskRasterWork **)&data_0217d348;
     for (line0 = 0x1f; line0 < 0x3f; line0++) (*work)->rasterOffset[line0] = -*offset0;
     s32 *offset1 = &data_0217d17c;
     for (line1 = 0x3f; line1 < 0x5f; line1++) (*work)->rasterOffset[line1] = -*offset1;
@@ -38,7 +38,7 @@ void subtask_init_hblank_raster(s32 mode) {
         SUBTASK_REG_IME = 1;
     } else {
         s32 *group = &data_0217d178;
-        SubtaskRasterWork **work = &data_0217d348;
+        SubtaskRasterWork **work = (SubtaskRasterWork **)&data_0217d348;
         for (line = 0; line < 0x100; line++) {
             (*work)->rasterOffset[line] = *group;
         }

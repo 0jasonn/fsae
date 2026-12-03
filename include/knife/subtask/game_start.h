@@ -8,6 +8,7 @@
 #include "engine/entity.h"
 #include "engine/functions.h"
 #include "knife/subtask/subtask.h"
+#include "knife/subtask/subtask_work.h"
 
 // Work block of the game start subtask. The first 0x24 bytes are an OBJInfo (freed by subTask_free_objinfo).
 typedef struct GameStartWork {
@@ -26,7 +27,6 @@ extern GameStartWork *data_02186fdc;
 
 // Object at the pointer data_0217d348 (the OAM work block of the game over screen): the frame counter at +0x52c
 // and a second counter at +0x530 are cleared on entry to the start subtask.
-extern u8 *data_0217d348;
 
 // BG offset resets (C++ signatures in original_names.tsv)
 void subTaskSetBG0Offset_reset(void);

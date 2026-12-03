@@ -5,6 +5,10 @@
 
 // Functions and work blocks the implementer A subtask files share (original C names where the symbols are plain).
 
+// Work block of the current subtask screen. Its type depends on the subtask (radar, raster, push start, lobby, mode
+// select, ...): users cast it to their own work struct.
+extern u8 *data_0217d348;
+
 // Work block of the subtask screens (pointer at data_0217d348); only the fields used by these files are named.
 typedef struct SubtaskPushStartWork {
     u8 unk_00[0x51c];

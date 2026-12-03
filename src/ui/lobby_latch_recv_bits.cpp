@@ -20,7 +20,7 @@ void func_020b2614(void *self, u8 *out) {
         latched = lobby->recvBits | ((u32)lobby->recvBits2 << 16);
         *(u32 *)(out + 0x2c) = latched;
     } else {
-        u8 **outputSlots = (u8 **)data_0217d348;
+        u8 **outputSlots = (u8 **)&data_0217d348;
         lobby = *(LobbyState **)(data_02181860 + 4);
         *(u32 *)(*outputSlots + 0x474) = lobby->recvBits | ((u32)lobby->recvBits2 << 16);
         lobby = *(LobbyState **)(data_02181860 + 4);
