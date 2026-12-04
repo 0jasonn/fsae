@@ -2,6 +2,7 @@
 #define KNIFE_SUBTASK_SUBTASK_H
 
 #include "types.h"
+#include "engine/subtask_status.h"
 
 // OAM attribute entry as written by the subtask draw functions (8 bytes, stride 8 in an OAM buffer).
 typedef struct GXOamAttr {
@@ -20,13 +21,30 @@ typedef struct NNSG2dCellAnimation {
 typedef enum GXOamShape { GXOamShape_DUMMY } GXOamShape; // values not known yet, passed as raw bits
 typedef enum GXOamEffect { GXOamEffect_DUMMY } GXOamEffect; // values not known yet, ORed into attr0/attr1
 
-// Subtask player status block (SUBTASK_PLAYER_WORK, passed to subtask_draw_player_status). Only the used fields are named.
-typedef struct SUBTASK_PLAYER_WORK {
-    u32 itemFlags;  // 0x00: item and key bits, read as (flags << n) >> 31 or >> 30
+// SUBTASK_PLAYER_WORK (the per-player status block filled by GetSubtaskPlayerStatus) is declared in engine/subtask_status.h.
+
+// One of the four player panels of the status screen (data_0217d0ec, 0x18 bytes each).
+typedef struct SubtaskStatusSlot {
+    s32 x;            // 0x00: 20.12 fixed point
+    s32 y;            // 0x04: 20.12 fixed point
+    s32 unk_08;
+    s32 spriteIndex;  // 0x0c: index into data_0217a41c, the colour of the player (flag bits of the status block)
+    u32 frameCount;   // 0x10: counts frames, wraps its effect every 30
+    u32 blinkStep;    // 0x14: advances every 30 frames; the pointer arrow shows on even steps
+} SubtaskStatusSlot;
+
+// Sprite resources of one player colour (data_0217a41c, 0x10 bytes each).
+typedef struct SubtaskStatusSprite {
+    u16 baseChar;     // 0x00: first character number of the colour
+    u16 unk_02;
     u32 unk_04;
-    u32 medalValue; // 0x08
-    u32 ruppyValue; // 0x0c
-} SUBTASK_PLAYER_WORK;
+    s32 animStep;     // 0x08: step passed to ResPlayer_AdvanceAndRefresh
+    NNSG2dCellAnimation *anim; // 0x0c: cell animation of the link marker
+} SubtaskStatusSprite;
+
+extern SubtaskStatusSlot data_0217d0ec[];
+extern SubtaskStatusSlot data_0217d104; // data_0217d0ec[1], reached through its own pool word
+extern SubtaskStatusSprite data_0217a41c[];
 
 // Object info block (OBJInfo, passed to subTask_free_objinfo). Only the pointer slots are named.
 typedef struct OBJInfo {
@@ -66,7 +84,10 @@ void subtask_draw_kazenosinden(s32 a, s32 b, u32 mode, u8 *buf);
 void subtask_draw_tokinoshinden(s32 a, s32 b, u32 mode, u8 *buf);
 void subtask_draw_shuurenjo(s32 a, s32 b, u32 mode, u8 *buf);
 void subtask_draw_mori_key(s32 a, s32 b, u32 mode, u8 *buf);
-void subtask_draw_status_wallpaper(s32 a, s32 b);
+s32 subtask_draw_status_wallpaper(s32 layoutMode, s32 drawMode);
+void subtask_draw_player_status(u8 *bgBuffer, u8 *paletteBuffer, SUBTASK_PLAYER_WORK *status, s32 offset, u16 mode);
+BOOL subtask_draw_oam_you(s32 x, s32 y, s32 palette, GXOamAttr *attr);
+s32 subtask_draw_oam_link(s32 x, s32 y, NNSG2dCellAnimation *anim, GXOamAttr *attr, s32 step);
 extern "C" void Knife_Message_RedrawText(s32 index, const s32 *args);
 void subTask_free_objinfo(OBJInfo *info);
 void subTask_free_slot(s32 index);

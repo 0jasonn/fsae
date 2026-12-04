@@ -19,7 +19,9 @@ typedef struct FileSelUIView {
     /* 41 */ u8 flag41;
     /* 42 */ u8 flag42;
     /* 43 */ u8 flag43;
-    /* 44 */ u8 unk_44[0x48 - 0x44];
+    /* 44 */ u8 unk_44;
+    /* 45 */ u8 timer; // frame counter of the error and wait states of update
+    /* 46 */ u8 unk_46[0x48 - 0x46];
     /* 48 */ u32 value48;
     /* 4c */ u8 block4c[0x20];
 } FileSelUIView;
@@ -31,6 +33,9 @@ void fileSelUIView_deserialize(FileSelUIView *self, u8 **buf);
 }
 
 extern "C" {
+void fileSelUIView_update(FileSelUIView *self);
+void fileSelUIView_resetFileTagPos(FileSelUIView *self, s32 a, s32 b);
+void fileSelUIView_resetLinkPos(FileSelUIView *self, s32 a, s32 b);
 void fileSelUIView_viewWillApper(FileSelUIView *self);
 void fileSelUIView_setupTextRender(FileSelUIView *self);
 }
