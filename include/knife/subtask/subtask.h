@@ -3,14 +3,7 @@
 
 #include "types.h"
 #include "engine/subtask_status.h"
-
-// OAM attribute entry as written by the subtask draw functions (8 bytes, stride 8 in an OAM buffer).
-typedef struct GXOamAttr {
-    u16 attr0;
-    u16 attr1;
-    u16 attr2;
-    s16 affine;
-} GXOamAttr;
+#include "sdk/gx/gx_oam.h"
 
 // Cell animation object (NNSG2dCellAnimation); only the field read by the OAM link code is named.
 typedef struct NNSG2dCellAnimation {

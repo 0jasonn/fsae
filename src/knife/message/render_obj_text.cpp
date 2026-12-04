@@ -37,7 +37,7 @@ s32 TextRenderer::renderOBJText(const RenderTarget *target) {
             sel = 0;
             break;
         }
-        count = func_020c6250(cell + t->unk_44 * 8, t->unk_38, t->unk_3c, t->cellX, t->cellY, flag, t->charOffset, sel);
+        count = func_020c6250((GXOamAttr *)(cell + t->unk_44 * 8), t->unk_38, t->unk_3c, t->cellX, t->cellY, flag, t->charOffset, sel);
     }
     for (i = 0; i < count; i++) {
         u8 *entry = cell + (t->unk_44 + i) * 8;
