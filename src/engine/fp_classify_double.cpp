@@ -1,8 +1,7 @@
-#include "types.h"
+#include "sdk/msl/msl_math.h"
 
 // Classify IEEE-754 bits: NaN=1, infinity=2, zero=3, normal=4, subnormal=5.
-extern "C" s32 func_02005bcc(f64 value);
-s32 func_02005bcc(f64 value) {
+extern "C" s32 func_02005bcc(f64 value) {
     u32 high = ((const u32 *)&value)[1];
     u32 exponent = high & 0x7ff00000;
 

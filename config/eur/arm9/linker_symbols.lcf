@@ -50,6 +50,9 @@
     /* Second entry points inside the asm functions _dadd and _dsub (they branch into each other). */
     func_0200cb0c = 0x0200cb0c;
     func_0200ce3c = 0x0200ce3c;
+    /* Compiler-generated double multiply and equality helpers. */
+    _dmul = 0x0200d1e0;
+    _deq = 0x0200d5e0;
     /* Provisional names for the empty range table's coincident boundaries. */
     RangeTableStart = 0x020c8cfc;
     RangeTableEnd = 0x020c8cfc;

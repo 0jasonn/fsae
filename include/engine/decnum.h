@@ -17,8 +17,33 @@ typedef struct DecNumFormat {
     s16 precision;
 } DecNumFormat;
 
+// Decimal digit strings for powers of two.
+extern const u8 data_020df9cc[];
+extern const u8 data_020df9fc[];
+extern const u8 data_020dfa24[];
+extern const u8 data_020dfa3c[];
+extern const u8 data_020dfa4c[];
+extern const u8 data_020dfa54[];
+extern const u8 data_020dfa5c[];
+extern const u8 data_020dfa64[];
+extern const u8 data_020dfa6c[];
+extern const u8 data_020dfa70[];
+extern const u8 data_020dfa74[];
+extern const u8 data_020dfa78[];
+extern const u8 data_020dfa7c[];
+extern const u8 data_020dfa80[];
+extern const u8 data_020dfa84[];
+extern const u8 data_020dfa88[];
+extern const u8 data_020dfa8c[];
+extern const u8 data_020dfa90[];
+extern const u8 data_020dfa94[];
+extern const u8 data_020dfa98[];
+extern const u8 data_020dfa9c[];
+
 extern "C" {
 void func_0200a75c(DecNum *self, const u8 *text, s32 exponent);
+void func_0200a5dc(DecNum *out, const DecNum *left, const DecNum *right);
+void func_0200a7f8(DecNum *out, s32 exponent);
 void func_0200acf8(const DecNumFormat *format, f64 value, DecNum *out);
 s32 DecNum_RoundDir(DecNum *self, s32 keep);
 void DecNum_Increment(DecNum *self, s32 keep);
