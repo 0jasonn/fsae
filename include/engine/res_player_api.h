@@ -4,8 +4,23 @@
 // Functions defined in src/engine/res_player*.cpp.
 
 #include "engine/entity.h"
+#include "sdk/gx/gx_types.h"
+
+typedef struct NNSG2dPaletteData {
+    GXTexFmt fmt;
+    BOOL bExtendedPlt;
+    u32 szByte;
+    void *pRawData;
+} NNSG2dPaletteData;
+
+typedef struct NNSG2dImagePaletteProxy {
+    GXTexFmt fmt;
+    BOOL bExtendedPlt;
+    u32 baseAddrOfVram[3];
+} NNSG2dImagePaletteProxy;
 
 extern "C" {
+void func_020c3dac(const NNSG2dPaletteData *res, u32 offset, u32 target, NNSG2dImagePaletteProxy *slot);
 void ResDraw_Reset(u8 *draw);
 void ResDraw_SetModeAndReset(u8 *draw, u32 mode);
 void ResDraw_SetPos(u8 *draw, u32 x, u32 y);

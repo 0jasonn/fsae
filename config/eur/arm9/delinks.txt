@@ -6897,6 +6897,10 @@ src/ui/fileselui_move.cpp:
     complete
     .text       start:0x020a8138 end:0x020a8158
 
+src/ui/fileselui_move_return.cpp:
+    complete
+    .text       start:0x020a8158 end:0x020a8168
+
 src/ui/fileselui_move_2.cpp:
     complete
     .text       start:0x020a8168 end:0x020a8178
@@ -8128,6 +8132,10 @@ src/engine/oam_ring.cpp:
 src/engine/slots.cpp:
     complete
     .text       start:0x020c3b04 end:0x020c3b94
+
+src/engine/res_palette.cpp:
+    complete
+    .text       start:0x020c3dac end:0x020c3ea4
 
 src/engine/res_player.cpp:
     complete

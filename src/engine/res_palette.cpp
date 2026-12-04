@@ -1,0 +1,38 @@
+#include "engine/res_player_api.h"
+#include "engine/slots_api.h"
+#include "sdk/gx/gx_load.h"
+#include "sdk/os/dc_cache.h"
+
+extern "C" void func_020c3dac(const NNSG2dPaletteData *res, u32 offset, u32 target, NNSG2dImagePaletteProxy *slot) {
+    void *data = res->pRawData;
+    u32 size = res->szByte;
+    DC_FlushRange(data, size);
+    switch (target) {
+    case 1:
+        if (res->bExtendedPlt) {
+            GX_BeginLoadOBJExtPltt();
+            GX_LoadOBJExtPltt(data, offset, size);
+            GX_EndLoadOBJExtPltt();
+        } else {
+            GX_LoadOBJPltt(data, offset, size);
+        }
+        break;
+    case 2:
+        if (res->bExtendedPlt) {
+            GXS_BeginLoadOBJExtPltt();
+            GXS_LoadOBJExtPltt(data, offset, size);
+            GXS_EndLoadOBJExtPltt();
+        } else {
+            GXS_LoadOBJPltt(data, offset, size);
+        }
+        break;
+    case 0:
+        GX_BeginLoadTexPltt();
+        GX_LoadTexPltt(data, offset, size);
+        GX_EndLoadTexPltt();
+        break;
+    }
+    slot->fmt = res->fmt;
+    slot->bExtendedPlt = res->bExtendedPlt;
+    Slots_SetAt8((u8 *)slot, target, offset);
+}
