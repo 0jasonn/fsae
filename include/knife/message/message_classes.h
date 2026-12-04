@@ -8,6 +8,7 @@
 #include "engine/functions.h"
 #include "knife/message/text_tokenizer.h"
 #include "knife/message/rendertarget.h"
+#include "knife/message/textrender_screen.h"
 
 namespace Knife {
 namespace Message {

@@ -2,6 +2,7 @@
 #define KNIFE_MESSAGE_TEXTRENDER_H
 
 #include "engine/functions.h"
+#include "knife/message/textrender_screen.h"
 #include "knife/message/textrender_lifecycle.h"
 
 namespace Knife {
@@ -78,8 +79,6 @@ typedef struct KnifeTextRender {
 } KnifeTextRender;
 
 extern "C" {
-s32 Knife_Message_TextRenderer_getScreenWidth(s32 isBg, s32 index);  // 0x020a5a58
-u32 Knife_Message_TextRenderer_getTableValue(s32 table, s32 index);
 void Knife_Message_TextRender_clearCanvas(void *a, s32 mode);
 void Knife_Message_TextRender_onReadBlankTag(void *a, s32 value);
 void Knife_Message_TextRender_onReadNewLine(void *a);
