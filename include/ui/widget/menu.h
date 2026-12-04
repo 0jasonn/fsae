@@ -193,7 +193,6 @@ void SndVoice_Release(s32 a, s32 b, s32 c, s32 d);
 void SndRangeTree_Remove(s32 a, s32 b, s32 c, s32 d);
 void ResChunk_OpenKNBA(s32 a, s32 b, s32 c, s32 d);
 
-void G2x_SetBlendBrightness_(u32 reg, s32 plane, s32 value);
 void RectObjPair_setOffsets(MenuView *view, s32 value);
 void Menu_SyncScroll(MenuList *list);
 void Menu_SyncListRect(MenuList *list);

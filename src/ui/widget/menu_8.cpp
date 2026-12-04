@@ -1,5 +1,6 @@
 #include "engine/functions.h"
 #include "global.h"
+#include "sdk/gx/g2.h"
 #include "ui/widget/menu.h"
 
 // Clears the three slot values and the extra value at 0x61c.

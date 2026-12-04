@@ -1,4 +1,5 @@
 #include "engine/functions.h"
+#include "sdk/gx/gx.h"
 #include "game/scene.h"
 #include "global.h"
 

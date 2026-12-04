@@ -1,4 +1,5 @@
 #include "engine/functions.h"
+#include "sdk/gx/gx.h"
 #include "knife/comm/com_sio.h"
 #include "global.h"
 #include "engine/blend_request.h"

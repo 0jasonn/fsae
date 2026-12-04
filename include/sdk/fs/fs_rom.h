@@ -5,6 +5,7 @@
 #include "types.h"
 #include "sdk/fs/fs_file.h"
 #include "sdk/fs/fs_archive.h"
+#include "sdk/fs/fs_resource.h"
 
 // data_021297b8: the DMA channel handed to the card ROM read and the ROM bank value passed (as u16) to the CARD and
 // G3C lock calls.
@@ -51,17 +52,6 @@ typedef struct FsPathInfo {
     u32 fileSize;                       // 0x4c
     u32 id;                             // 0x50
 } FsPathInfo; // 0x54 bytes
-
-// Output of FSi_ROMFAT_GetArchiveResource (the FSArchiveResource of the SDK, 0x30 bytes).
-typedef struct FsArchiveResource {
-    u32 totalSize;                      // 0x00: the ROM size from the card header (offset 0x80)
-    u32 unk_04[3];                      // 0x04
-    u32 maxSize;                        // 0x10: 0x7fffffff
-    u32 unk_14;                         // 0x14
-    u32 maxEntries;                     // 0x18: 0x7fffffff
-    u32 unk_1c;                         // 0x1c
-    u32 unk_20[4];                      // 0x20
-} FsArchiveResource;
 
 // Header block of an SRL image: the first 0x378 bytes (data_02129440). Byte 0x1c bit 0 is checked before loading.
 typedef struct FsSrlHeader {
@@ -148,7 +138,7 @@ void func_0218b0e4(u32 base, FsSrlHeader *header, u32 memory, u32 memorySize, vo
 // 0x0218b768: reads from the archive base.
 void func_0218b768(u32 base, void *dst, u32 src, u32 length);
 s32 FSi_ROMFAT_GetPathInfo(FSArchive *arc, u32 baseId, const char *path, FsPathInfo *info);
-s32 FSi_ROMFAT_GetArchiveResource(FSArchive *arc, FsArchiveResource *resource);
+s32 FSi_ROMFAT_GetArchiveResource(FSArchive *arc, FSArchiveResource *resource);
 s32 FSi_ReadSRLCallback(FSArchive *arc, void *dst, u32 src, u32 length);
 s32 FSi_ROMFAT_ReadDirectory(FSArchive *arc, FSFile *file, FsDirectoryEntryInfo *info);
 s32 FSi_ROMFAT_FindPath(FSArchive *arc, u32 baseId, const char *path, u32 *resultId, s32 wantDirectory);

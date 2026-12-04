@@ -401,6 +401,10 @@ src/sdk/runtime/runtime_ll_udiv.cpp:
     complete
     .text       start:0x0200d900 end:0x0200d948
 
+src/sdk/runtime/runtime_float_to_u32.cpp:
+    complete
+    .text       start:0x0200dd38 end:0x0200dd78
+
 src/sdk/runtime/runtime_double_to_u64.cpp:
     complete
     .text       start:0x0200dd78 end:0x0200de04
@@ -436,6 +440,10 @@ src/sdk/fatfs/fatfs_pxi.cpp:
 src/sdk/fatfs/fatfs_buffer.cpp:
     complete
     .text       start:0x0200e060 end:0x0200e0c8
+
+src/sdk/fatfs/fatfs_allocate_command_buffer.cpp:
+    complete
+    .text       start:0x0200e0c8 end:0x0200e1a4
 
 src/sdk/fatfs/fatfs_buffer_release.cpp:
     complete
@@ -509,13 +517,25 @@ src/sdk/fs/fs_sjis_decrement.cpp:
     complete
     .text       start:0x020101c8 end:0x02010208
 
+src/sdk/fs/fs_sjis_increment_slash.cpp:
+    complete
+    .text       start:0x02010208 end:0x0201025c
+
 src/sdk/fs/fs_sjis_slash.cpp:
     complete
     .text       start:0x0201025c end:0x020102d4
 
+src/sdk/fs/fs_init_file.cpp:
+    complete
+    .text       start:0x020102d4 end:0x02010300
+
 src/sdk/fs/fs_path_ops.cpp:
     complete
     .text       start:0x02010300 end:0x02010534
+
+src/sdk/fs/fs_get_full_path.cpp:
+    complete
+    .text       start:0x02010534 end:0x020105b4
 
 src/sdk/fs/fs_complement_directory.cpp:
     complete
@@ -589,6 +609,10 @@ src/sdk/fs/stdconv_wrap.cpp:
     complete
     .text       start:0x02010ffc end:0x02011024
 
+src/sdk/fs/fs_init_overlay.cpp:
+    complete
+    .text       start:0x02011024 end:0x02011094
+
 src/sdk/fs/fs_srl_read.cpp:
     complete
     .text       start:0x02011094 end:0x020110cc
@@ -601,13 +625,25 @@ src/sdk/fs/fs_dir_seek.cpp:
     complete
     .text       start:0x0201112c end:0x02011158
 
+src/sdk/fs/fs_seek_dir_default.cpp:
+    complete
+    .text       start:0x02011158 end:0x020111f4
+
 src/sdk/fs/fs_dir_path_default.cpp:
     complete
     .text       start:0x020111f4 end:0x020118b0
 
+src/sdk/fs/fs_open_fast_default.cpp:
+    complete
+    .text       start:0x020118b0 end:0x02011938
+
 src/sdk/fs/fs_open_default.cpp:
     complete
     .text       start:0x02011938 end:0x0201195c
+
+src/sdk/fs/fs_file_default_rw.cpp:
+    complete
+    .text       start:0x0201195c end:0x020119bc
 
 src/sdk/fs/stub_ret0_2.cpp:
     complete
@@ -620,6 +656,10 @@ src/sdk/fs/fs_romfat_rw.cpp:
 src/sdk/fs/fs_romfat_dir.cpp:
     complete
     .text       start:0x02011b1c end:0x02011c9c
+
+src/sdk/fs/fs_romfat_find_path.cpp:
+    complete
+    .text       start:0x02011c9c end:0x02011d28
 
 src/sdk/fs/fs_romfat_open.cpp:
     complete
@@ -636,6 +676,10 @@ src/sdk/fs/fs_romfat_state.cpp:
 src/sdk/fs/fs_romfat_open_path.cpp:
     complete
     .text       start:0x02011f08 end:0x02011f58
+
+src/sdk/fs/fs_romfat_seek_file.cpp:
+    complete
+    .text       start:0x02011f58 end:0x02011fc4
 
 src/sdk/fs/fs_romfat_query.cpp:
     complete
@@ -660,6 +704,10 @@ src/sdk/fs/fs_romfat_dir_close.cpp:
 src/sdk/fs/fs_romfat_path_info.cpp:
     complete
     .text       start:0x020120a8 end:0x020121d4
+
+src/sdk/fs/fs_romfat_get_archive_resource.cpp:
+    complete
+    .text       start:0x020121d4 end:0x02012224
 
 src/sdk/fs/fs_srl_callback.cpp:
     complete
@@ -745,6 +793,10 @@ src/sdk/fx/fx_sqrt_vec.cpp:
     complete
     .text       start:0x02012b30 end:0x02012bc0
 
+src/sdk/fx/vec_distance.cpp:
+    complete
+    .text       start:0x02012bc0 end:0x02012c3c
+
 src/sdk/fx/stub_empty_2.cpp:
     complete
     .text       start:0x02012c3c end:0x02012c40
@@ -764,6 +816,10 @@ src/sdk/gx/engine_romhalf.cpp:
 src/sdk/gx/gx_disp_off.cpp:
     complete
     .text       start:0x02012e68 end:0x02012ea8
+
+src/sdk/gx/gx_disp_on.cpp:
+    complete
+    .text       start:0x02012ea8 end:0x02012eec
 
 src/sdk/gx/gx_set_graphics_mode.cpp:
     complete
@@ -785,9 +841,17 @@ src/sdk/gx/g2_blend_alpha.cpp:
     complete
     .text       start:0x020130d0 end:0x020130ec
 
+src/sdk/gx/g2_blend_brightness.cpp:
+    complete
+    .text       start:0x020130ec end:0x02013110
+
 src/sdk/gx/g2_bg_scr_ptr.cpp:
     complete
     .text       start:0x02013110 end:0x020131b8
+
+src/sdk/gx/g2_bg23_scr_ptr.cpp:
+    complete
+    .text       start:0x020131b8 end:0x020133a8
 
 src/sdk/gx/g2_bg_char_ptr.cpp:
     complete
@@ -893,6 +957,10 @@ src/sdk/mi/mi_dma.cpp:
     complete
     .text       start:0x02015588 end:0x020158b0
 
+src/sdk/mi/mi_stop_dma.cpp:
+    complete
+    .text       start:0x020158b0 end:0x02015918
+
 src/sdk/mi/mi_stop_dma_all.cpp:
     complete
     .text       start:0x02015918 end:0x02015940
@@ -961,6 +1029,10 @@ src/sdk/os/os_irq_2.cpp:
     complete
     .text       start:0x02016ed8 end:0x02016fd4
 
+src/sdk/os/os_irq_stack_checker.cpp:
+    complete
+    .text       start:0x02016fd4 end:0x02017008
+
 src/sdk/os/os_kind_terminate.cpp:
     complete
     .text       start:0x02017008 end:0x02017054
@@ -992,6 +1064,10 @@ src/sdk/os/os_try_lock_by_word.cpp:
 src/sdk/os/cardbus_lock.cpp:
     complete
     .text       start:0x02017338 end:0x02017380
+
+src/sdk/os/os_cardbus_alloc.cpp:
+    complete
+    .text       start:0x02017380 end:0x020173c4
 
 src/sdk/os/os_cardbus_free.cpp:
     complete
@@ -1032,6 +1108,10 @@ src/sdk/os/os_thread_wakeup.cpp:
 src/sdk/os/os_irq_flush.cpp:
     complete
     .text       start:0x02017b68 end:0x02017b84
+
+src/sdk/os/os_yield_thread.cpp:
+    complete
+    .text       start:0x02017b84 end:0x02017c34
 
 src/sdk/os/stub_empty_c.cpp:
     complete
@@ -1124,6 +1204,10 @@ src/sdk/os/os_exception_handler.cpp:
 src/sdk/os/engine_halfb.cpp:
     complete
     .text       start:0x02018efc end:0x02018f0c
+
+src/sdk/os/os_tick.cpp:
+    complete
+    .text       start:0x02018f0c end:0x02018fac
 
 src/sdk/os/os_tick_lo.cpp:
     complete
@@ -1257,6 +1341,10 @@ src/sdk/pxi/pxi_init.cpp:
     complete
     .text       start:0x0201a070 end:0x0201a16c
 
+src/sdk/pxi/pxi_set_recv_callback.cpp:
+    complete
+    .text       start:0x0201a16c end:0x0201a1b8
+
 src/sdk/pxi/pxi_fifo.cpp:
     complete
     .text       start:0x0201a1b8 end:0x0201a254
@@ -1297,9 +1385,17 @@ src/sdk/snd/mutex_wrap.cpp:
     complete
     .text       start:0x0201aff8 end:0x0201b020
 
+src/sdk/snd/snd_command_init.cpp:
+    complete
+    .text       start:0x0201b020 end:0x0201b0f0
+
 src/sdk/snd/snd_command_queue.cpp:
     complete
     .text       start:0x0201b0f0 end:0x0201b2b0
+
+src/sdk/snd/snd_command_flush.cpp:
+    complete
+    .text       start:0x0201b2b0 end:0x0201b44c
 
 src/sdk/snd/snd_command_wait.cpp:
     complete
@@ -1385,6 +1481,10 @@ src/sdk/pm/pmi_send.cpp:
     complete
     .text       start:0x0201ca78 end:0x0201cafc
 
+src/sdk/pm/pm_try_send_pxi_data.cpp:
+    complete
+    .text       start:0x0201cafc end:0x0201cbc0
+
 src/sdk/pm/pm_utility_command.cpp:
     complete
     .text       start:0x0201cbc0 end:0x0201cea0
@@ -1396,6 +1496,10 @@ src/sdk/pm/pm_force_power_off.cpp:
 src/sdk/pm/pm_amp_backlight.cpp:
     complete
     .text       start:0x0201cee0 end:0x0201cf9c
+
+src/sdk/pm/pm_pre_sleep_dma.cpp:
+    complete
+    .text       start:0x0201cf9c end:0x0201d038
 
 src/sdk/pm/pm_sleep.cpp:
     complete
@@ -1437,6 +1541,10 @@ src/sdk/std/std_copy_lstring.cpp:
     complete
     .text       start:0x0201d804 end:0x0201d908
 
+src/sdk/std/std_search_string.cpp:
+    complete
+    .text       start:0x0201d908 end:0x0201d96c
+
 src/sdk/std/std_get_string_length.cpp:
     complete
     .text       start:0x0201d96c end:0x0201d9f0
@@ -1444,6 +1552,10 @@ src/sdk/std/std_get_string_length.cpp:
 src/sdk/std/std_compare_string.cpp:
     complete
     .text       start:0x0201d9f0 end:0x0201daa8
+
+src/sdk/std/std_compare_nstring.cpp:
+    complete
+    .text       start:0x0201daa8 end:0x0201db90
 
 src/sdk/std/std_sink.cpp:
     complete
@@ -1933,6 +2045,10 @@ src/knife/app/knifesave.cpp:
     complete
     .text       start:0x020284d4 end:0x020284fc
 
+src/game/com_savedata.cpp:
+    complete
+    .text       start:0x020284fc end:0x020286d4
+
 src/knife/comm/com_5.cpp:
     complete
     .text       start:0x020286d4 end:0x0202877c
@@ -2256,6 +2372,10 @@ src/actor/enemy/em1b_2.cpp:
 src/actor/enemy/em1b_3.cpp:
     complete
     .text       start:0x0202f498 end:0x0202f554
+
+src/actor/enemy/em1b_ofsset.cpp:
+    complete
+    .text       start:0x0202f554 end:0x0202f5e0
 
 src/actor/enemy/em1c.cpp:
     complete

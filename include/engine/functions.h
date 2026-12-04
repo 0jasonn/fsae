@@ -26,10 +26,6 @@ void BgExtPalette_Load(s32 screen, u8 *palette, u8 *table);
 void BgPalette_Load(s32 screen, u8 *palette, u8 *table);
 void BgPalette_LoadAuto(s32 screen, u8 *palette, u8 *flagTable, u8 *loadTable);
 void CARD_LockRom(u16 value);
-void *G2_GetBG2ScrPtr(void);
-void *G2_GetBG3ScrPtr(void);
-void *G2S_GetBG2ScrPtr(void);
-void *G2S_GetBG3ScrPtr(void);
 void G3C_Direct1(u16 value);
 u16 GetCRC16(u16 crc, const void *data, u32 size);
 void *GetCellsInRandomSet(u16 cell, u16 w, u16 h); // returns the matched or new table entry, NULL on failure
@@ -111,7 +107,6 @@ void AfterPlayer(void);
 s32 _s32_div_f(s32 a, s32 b); // runtime signed divide
 void AddRupee(Entity *e, s32 delta);
 void *EL_GetGlobalAdr(u32 offset, u32 size);
-void GX_DispOn(void);
 int GetBgBuffAdrs(int a);
 Entity *GetObjWork(void);
 Entity *GetSetWork(s32 a, s32 b, s32 c);
@@ -193,7 +188,6 @@ void func_0200dea0(void *src, void *dst, u32 length); // thumb helper (hash of t
 s32 func_020a44ac(u32 dmaNo, u32 src, void *dst, u32 length, void (*callback)(FSArchive *), FSArchive *arg, s32 async); // card ROM read
 u32 STD_ConvertStringSjisToUnicode(void *a, void *b, void *c, void *d, void *e);
 u32 STD_ConvertStringUnicodeToSjis(void *a, void *b, void *c, void *d, void *e);
-void OSi_AllocateCardBus(void);
 void STDi_GetUnicodeConversionTable(u32 *table0, u32 *table1);
 u32 OSi_InitCommon(u32 a, u32 b, u32 c, u32 d);
 s32 func_02019968(void); // src/sdk/os/os_runon_checks.cpp (thunk out of the ARM9 image); belongs in an sdk/os header

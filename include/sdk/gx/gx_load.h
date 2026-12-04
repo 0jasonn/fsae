@@ -33,9 +33,9 @@ typedef struct GxTexState {
 extern GxExtPlttState data_02129828;
 extern GxTexState data_02129844;
 extern u16 data_020cd1fc[];      // LCDC address >> 12 of the texture palette banks, by bank mask >> 4
-extern u16 data_020cd20c[];      // texture bank address tables (GX_BeginLoadTex)
-extern u16 data_020cd20e[];
-extern u16 data_020cd210[];
+extern u16 data_020cd20c[][3];      // texture bank address tables (GX_BeginLoadTex)
+extern u16 data_020cd20e[][3];
+extern u16 data_020cd210[][3];
 
 extern "C" {
 void GX_LoadBGPltt(void *src, s32 offset, s32 size);

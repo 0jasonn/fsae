@@ -20,6 +20,9 @@ for f in staged:
     m = re.match(r"include/(wip/[A-Z0-9]+/.+)", f)
     if m and m.group(1) not in included:
         drop.append(f)
+    # Stray tool output (object files, files new at the repository root) is never part of an integration commit.
+    if f.endswith((".o", ".obj")) or "/" not in f:
+        drop.append(f)
 if drop:
     subprocess.run(["git", "reset", "-q", "--", *drop], cwd=ROOT, check=True)
     print(f"left {len(drop)} work-in-progress files unstaged")

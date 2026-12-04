@@ -30,11 +30,11 @@ typedef struct SUBTASK_PLAYER_WORK {
 
 #include "engine/multisio_save.h"   // multiSioSelect
 #include "knife/comm/wirelessmanager.h"
+#include "sdk/runtime/runtime_math.h"
 
 
 extern "C" {
 void GetSubtaskPlayerStatus(int playerIndex, SUBTASK_PLAYER_WORK *status);
-u32 func_0200dd38(u32 value);
 }
 s8 subtask_getFlag(u32 index);
 

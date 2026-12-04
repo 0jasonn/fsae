@@ -1,4 +1,5 @@
 #include "engine/functions.h"
+#include "sdk/gx/gx.h"
 #include "engine/misc.h"
 #include "engine/effect_state.h"
 #include "engine/message_request.h"

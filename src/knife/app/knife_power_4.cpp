@@ -1,4 +1,5 @@
 #include "engine/functions.h"
+#include "sdk/gx/gx.h"
 #include "global.h"
 #include "knife/app/knife_power.h"
 #include "sdk/gx/engine_romhalf.h"

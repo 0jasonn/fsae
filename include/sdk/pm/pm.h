@@ -85,7 +85,6 @@ void func_0218a848(void);
 void func_021894e4(void);
 void func_0218a6b0(u32 dmaNo);
 
-// Not decompiled yet.
 void PMi_TryToSendPxiDataTillSuccess(u32 *words, s32 count);
 }
 

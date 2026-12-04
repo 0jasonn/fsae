@@ -81,7 +81,6 @@ void RequestCommandProc(void);
 SndQueuedCommand *AllocCommand(void);
 BOOL IsCommandAvailable(void);
 
-// Not decompiled yet.
 BOOL SND_FlushCommand(u32 flags);
 }
 

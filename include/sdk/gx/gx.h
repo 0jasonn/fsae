@@ -17,6 +17,7 @@ void GX_SetVCountEqVal(u32 line);
 BOOL GX_HBlankIntr(BOOL enable);
 BOOL GX_VBlankIntr(BOOL enable);
 void GX_DispOff(void);
+void GX_DispOn(void); // restores the DISPCNT display mode saved by GX_DispOff
 s32 GX_SetDefaultDMA(s32 dmaNo); // sets the DMA channel of the GX loads, returns the previous one (-1: CPU copy)
 void GX_SetGraphicsMode(u32 dispMode, u32 bgMode, u32 bg0As3d);
 // VRAM bank mapping (TwlSDK GX_SetBankForBG / OBJ / SubOBJ): the banks in mask (bit 0 = bank A) are mapped to the use.
