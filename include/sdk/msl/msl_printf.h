@@ -52,6 +52,7 @@ enum {
 // Character class table of the MSL ctype (16-bit entries for the 128 ASCII characters, bit 3 = digit). The symbol
 // table labels this area as part of the thumb function func_020c8d20; it is data.
 extern const u16 data_020c8d7c[];
+#define MSL_ISUPPER(c) ((c) < 0x80 ? (data_020c8d7c[c] & 0x200) : 0)
 #define MSL_ISDIGIT(c) ((c) < 0x80 ? (data_020c8d7c[c] & 8) : 0)
 
 // Decimal record filled in by the double to decimal conversion (func_0200acf8): sign, exponent and a digit string whose
@@ -87,6 +88,21 @@ extern const MslText5 data_020df934; // "-nan"
 extern const MslText4 data_020df93c; // "NAN"
 extern const MslText4 data_020df940; // "nan"
 
+// Wide-character texts of the special values (UTF-16, terminated): zero, infinity and not a number, each as
+// negative upper case, negative lower case, upper case, lower case.
+extern const u16 data_020df94c[]; // L"-0X0"
+extern const u16 data_020df958[]; // L"-0x0"
+extern const u16 data_020df964[]; // L"0X0"
+extern const u16 data_020df96c[]; // L"0x0"
+extern const u16 data_020df974[]; // L"-INF"
+extern const u16 data_020df980[]; // L"-inf"
+extern const u16 data_020df98c[]; // L"INF"
+extern const u16 data_020df994[]; // L"inf"
+extern const u16 data_020df99c[]; // L"-NAN"
+extern const u16 data_020df9a8[]; // L"-nan"
+extern const u16 data_020df9b4[]; // L"NAN"
+extern const u16 data_020df9bc[]; // L"nan"
+
 extern "C" {
 // Parses the conversion specification that starts at the '%' at fmt (flags, width, precision, length modifier,
 // conversion character), taking '*' arguments from *arg, stores the result in *format (conversionChar 0xff when
@@ -102,6 +118,11 @@ u8 *longlong2str(s64 num, u8 *end, PrintFormat format);
 // Hexadecimal floating point conversion (%a / %A) of a double: writes backwards from end, returns the start of the
 // string or 0 when the precision is too large.
 u8 *double2hex(f64 num, u8 *end, PrintFormat format);
+// Floating point conversion (%e %E %f %F %g %G) of a double: writes backwards from end, returns the start of the
+// string or 0 when the result would exceed 509 characters.
+u8 *float2str(f64 num, u8 *end, PrintFormat format);
+// Wide-character variant of double2hex.
+u16 *wdouble2hex(f64 num, u16 *end, WPrintFormat format);
 // Wide-character variant of longlong2str.
 u16 *wlonglong2str(s64 num, u16 *end, WPrintFormat format);
 }
