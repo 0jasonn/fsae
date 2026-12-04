@@ -44,3 +44,5 @@
     RangeTableEnd = 0x020c8cfc;
     /* PM callback-list helper in the original relocated ARM9i payload. */
     func_0218a848 = 0x0218a848;
+    /* CARD initialization entry in the same ARM9i payload (ARM). */
+    func_0218aa9c = 0x0218aa9c;

@@ -29,6 +29,8 @@ extern CardRomTransferCore data_0217e004;
 
 extern "C" {
 void CARDi_InitCommand(void);
+void CARDi_InitRom(void);
+void func_0218aa9c(void); // ARM9i CARD initialization helper
 void CARDi_EndTask(CardTaskWork *work);
 void CARDi_OnFifoRecv(u32 fifo, u32 data, s32 error);
 void *CARDi_GetDmaInterface(u32 mode);

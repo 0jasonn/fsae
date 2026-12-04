@@ -6505,6 +6505,10 @@ src/sdk/card/card_lock_condition.cpp:
     complete
     .text       start:0x020a37f0 end:0x020a380c
 
+src/sdk/card/card_init.cpp:
+    complete
+    .text       start:0x020a380c end:0x020a3900
+
 src/sdk/card/card.cpp:
     complete
     .text       start:0x020a3900 end:0x020a39e8
@@ -6588,6 +6592,10 @@ src/sdk/card/card_dma_available.cpp:
 src/sdk/card/card_read_rom_sync_core.cpp:
     complete
     .text       start:0x020a4460 end:0x020a44ac
+
+src/sdk/card/card_init_rom.cpp:
+    complete
+    .text       start:0x020a4634 end:0x020a46b0
 
 src/sdk/card/card_pullout.cpp:
     complete
@@ -8112,6 +8120,10 @@ src/knife/subtask/subtask_game_start_2.cpp:
 src/knife/app/knife_manual.cpp:
     complete
     .text       start:0x020c7c10 end:0x020c7c4c
+
+src/knife/app/manual_preproc.cpp:
+    complete
+    .text       start:0x020c7c4c end:0x020c7da0
 
 src/knife/app/knife_manual_6.cpp:
     complete

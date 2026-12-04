@@ -62,13 +62,14 @@ typedef struct CardLock {
     void *commandArea; // 0x00; first word is the command result
     u32 flags;        // 0x04
     u32 priority;     // 0x08
-    u8 pad_0c[0x08];
+    u32 icInvalidateThreshold; // 0x0c
+    u32 dcInvalidateThreshold; // 0x10
     s32 owner;      // 0x14
     s32 count;      // 0x18
     OsThreadQueue queue; // 0x1c
     s32 level;      // 0x24
     OsThread thread;             // 0x28
-    u8 unknown_0e8[0x400];     // 0xe8
+    u8 threadStack[0x400];     // 0xe8: descending stack, top at +0x4e8
     void (*currentTask)(void *); // 0x4e8
     void (*completion)(void *);  // 0x4ec
     void *completionArg;        // 0x4f0

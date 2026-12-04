@@ -20,13 +20,24 @@ typedef struct KnifeManual {
 
 extern KnifeManual data_0218704c;
 extern u8 data_02187050[];
+extern u8 data_02187070[];
+extern s32 data_0212c524;
 extern u8 data_02fe0000[];
+
+s32 Knife_CheckIndexed(s32 a);
 
 // Menu_RunFromWrapper (src/game/menu_14.cpp, original signature in original_names.tsv)
 void Menu_RunFromWrapper(MenuWrapper *w);
 
 extern "C" {
 void m4aEnterManualAlias(void);
+void Knife_IrqStub(void);
+// ARM9i manual-resource functions, loaded by INITi_DoAutoload.
+s32 func_02187478(void);
+s32 func_02187538(void);
+s32 func_02187558(void *buffer);
+s32 func_021875f4(s32 index);
+s32 func_02187634(s32 index, void *buffer);
 void Knife_i_restoreGfxSettings(void);
 void *Knife_GetPowerManager(void);
 void Menu_ReleaseWrapper(MenuWrapper *wrapper, void *arg);
