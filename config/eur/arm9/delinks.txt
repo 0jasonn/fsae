@@ -701,6 +701,10 @@ src/sdk/fs/fs_romfat_path_info.cpp:
     complete
     .text       start:0x020120a8 end:0x020121d4
 
+src/sdk/fs/fs_romfat_get_archive_resource.cpp:
+    complete
+    .text       start:0x020121d4 end:0x02012224
+
 src/sdk/fs/fs_srl_callback.cpp:
     complete
     .text       start:0x02012224 end:0x02012250
@@ -808,6 +812,10 @@ src/sdk/gx/engine_romhalf.cpp:
 src/sdk/gx/gx_disp_off.cpp:
     complete
     .text       start:0x02012e68 end:0x02012ea8
+
+src/sdk/gx/gx_disp_on.cpp:
+    complete
+    .text       start:0x02012ea8 end:0x02012eec
 
 src/sdk/gx/gx_set_graphics_mode.cpp:
     complete
@@ -1541,6 +1549,10 @@ src/sdk/std/std_compare_string.cpp:
     complete
     .text       start:0x0201d9f0 end:0x0201daa8
 
+src/sdk/std/std_compare_nstring.cpp:
+    complete
+    .text       start:0x0201daa8 end:0x0201db90
+
 src/sdk/std/std_sink.cpp:
     complete
     .text       start:0x0201db90 end:0x0201dc68
@@ -2029,6 +2041,10 @@ src/knife/app/knifesave.cpp:
     complete
     .text       start:0x020284d4 end:0x020284fc
 
+src/game/com_savedata.cpp:
+    complete
+    .text       start:0x020284fc end:0x020286d4
+
 src/knife/comm/com_5.cpp:
     complete
     .text       start:0x020286d4 end:0x0202877c
@@ -2352,6 +2368,10 @@ src/actor/enemy/em1b_2.cpp:
 src/actor/enemy/em1b_3.cpp:
     complete
     .text       start:0x0202f498 end:0x0202f554
+
+src/actor/enemy/em1b_ofsset.cpp:
+    complete
+    .text       start:0x0202f554 end:0x0202f5e0
 
 src/actor/enemy/em1c.cpp:
     complete

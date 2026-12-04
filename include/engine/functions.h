@@ -107,7 +107,6 @@ void AfterPlayer(void);
 s32 _s32_div_f(s32 a, s32 b); // runtime signed divide
 void AddRupee(Entity *e, s32 delta);
 void *EL_GetGlobalAdr(u32 offset, u32 size);
-void GX_DispOn(void);
 int GetBgBuffAdrs(int a);
 Entity *GetObjWork(void);
 Entity *GetSetWork(s32 a, s32 b, s32 c);
