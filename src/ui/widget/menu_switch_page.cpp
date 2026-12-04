@@ -4,6 +4,7 @@
 #include "ui/widget/menu_update_backgrounds.h"
 #include "ui/widget/menu.h"
 #include "ui/widget/menu_release.h"
+#include "ui/widget/ntpg_layout.h"
 
 // TODO(headers): this declaration of RectObjPair_updateFlags differs from the shared one;
 // see the header restructure report.
@@ -21,7 +22,6 @@ struct MenuPageSource {
 };
 
 extern "C" {
-void func_020b4f00(void *message, void *holder, void *resource, void *source);
 void *LobbyMsgObj_create(void *holder);
 }
 
@@ -63,7 +63,7 @@ extern "C" void func_020bdd60(MenuWork *menu, const void *key, void *source, s32
     if (resource != NULL) {
         holder = menu;
         menu->sub.unk_39c = (s32)LobbyMsgObj_create(&holder);
-        func_020b4f00((void *)menu->sub.unk_39c, &holder, resource, source);
+        func_020b4f00((NTPGLayout *)menu->sub.unk_39c, &holder, (NTPGFile *)resource, (NTPGSource *)source);
         *(u16 *)((u8 *)menu->sub.unk_39c + 0x1c) = 0xae;
         Menu_SetActive((MenuList *)&menu->sub.unk_370, menu->sub.unk_39c);
         *(s16 *)((u8 *)menu->unk_360 + 0x1c) =

@@ -6541,6 +6541,10 @@ src/knife/message/textreader_2.cpp:
     complete
     .text       start:0x020a25f8 end:0x020a2634
 
+src/knife/message/textreader_read_tag.cpp:
+    complete
+    .text       start:0x020a2634 end:0x020a2978
+
 src/knife/message/textreader_params.cpp:
     complete
     .text       start:0x020a2978 end:0x020a29e8

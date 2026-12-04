@@ -2,6 +2,7 @@
 #define KNIFE_MESSAGE_TEXTREADER_H
 
 #include "engine/entity.h"
+#include "knife/message/text_tokenizer.h"
 
 // Text reader state (Knife::Message::TextReader). Only the fields the functions matched so far use are named.
 typedef struct KnifeTextReader {
@@ -17,8 +18,19 @@ typedef struct KnifeTextReader {
     s32 paramPos;       // 0x14: bytes of the parameters read so far
 } KnifeTextReader;
 
+// A tag parameter occupies one word followed by the 12-byte text value.
+typedef struct KnifeTextReaderTagParam {
+    s32 value;
+    Knife::Message::Text text;
+} KnifeTextReaderTagParam;
+
+extern const s32 data_020de674[]; // parameter format by tag number
+
 extern "C" {
 void *Knife_Message_TextReader_dtor_TextReader_0a2408(void *self);
+void Knife_Message_TextReader_readParams(void *self, s32 format, KnifeTextReaderTagParam *params);
+void Knife_Message_TextReader_readParam_Str(void *self, void *out);
+void Knife_Message_TextReader_readTag(KnifeTextReader *self, Knife::Message::TextTokenizer *listener);
 }
 
 #endif

@@ -74,7 +74,6 @@ void Pane_freeBlock(void *heap, void *block) {
 }
 
 // Pane_allocChildren(self, owner, capacity) (0x020b56b8, provisional name): allocates the child array and stores the capacity
-extern "C" void Pane_allocChildren(Pane *self, void *owner, s32 capacity);
 void Pane_allocChildren(Pane *self, void *owner, s32 capacity) {
     self->children = (Pane **)Pane_allocPtrArray(owner, capacity);
     self->childCapacity = capacity;
@@ -101,7 +100,6 @@ void **Pane_allocPtrArray(void *owner, s32 count) {
 }
 
 // Pane_appendChild(self, child) (0x020b5728, provisional name): stores child at the end of the child array
-extern "C" void Pane_appendChild(Pane *self, Pane *child);
 void Pane_appendChild(Pane *self, Pane *child) {
     u16 index;
 

@@ -34,7 +34,9 @@ typedef struct PaneTable {
 
 // Context passed to the constructors, its table at +0xc
 typedef struct PaneCtx {
-    u8 unk_00[0xc];
+    void *source;    // 0x00: resource provider
+    void *nameBlock; // 0x04: nap1 chunk
+    void *textBlock; // 0x08: txp1 chunk
     PaneTable *table; // 0x0c
 } PaneCtx;
 
@@ -83,6 +85,8 @@ extern u8 data_02126b00[];   // vtable of Window
 extern "C" void *func_020c2c34(void *heap, s32 size);
 extern "C" void *func_020b6bf8(void *self, void *spec, void *ctx);
 extern "C" void Window_allocItems(Pane *self, void *owner, s32 count);
+extern "C" void Pane_allocChildren(Pane *self, void *owner, s32 capacity);
+extern "C" void Pane_appendChild(Pane *self, Pane *child);
 extern "C" Pane *func_020b5ba8(Pane *self, void *owner, const PaneSpec *spec, void *ctx);
 extern "C" Pane *func_020b5850(Pane *self, const PaneSpec *spec, void *ctx);
 Pane *Pane_initFromSpec(Pane *self, const PaneSpec *spec, void *ctx);

@@ -61,12 +61,23 @@ extern const KnifeHudInterpInit data_020ddd44;
 extern char data_0211c6e8[]; // HudManager vtable
 extern char data_0211c6f8[]; // Interp<VecFx32> vtable
 
+// Equipment icon tables, indexed by item type.
+typedef struct KnifeHudEquipOffset {
+    s8 x;
+    s8 y;
+} KnifeHudEquipOffset;
+extern const u8 data_020ddca4[];
+extern const KnifeHudEquipOffset data_020ddcd8[];
+extern const u32 *const data_0211c700[];
+
 void Frame_LoopC7b8(void *array, s32 count, u32 size, void *ctor, void *dtor); // array constructor helper
 extern "C" void Frame_LoopC868(void *array, s32 count, u32 size, void *dtor);            // array destructor helper
 #include "engine/cockpit_state.h"
 
 // Members of HudManager that are not declared in game/knife_hud.h yet (C linkage, the object is the first argument)
 extern "C" void Knife_Hud_HudManager_updateEquipIcon(Knife::Hud::HudManager *self, s32 mode);
+extern "C" s32 Knife_Hud_HudManager_getIconSlot(const Knife::Hud::HudManager *self, int player);
+extern "C" void Knife_Hud_HudManager_updateEquipIcon_single(Knife::Hud::HudManager *self, s32 mode);
 extern "C" void Knife_Hud_HudManager_updateStatusUp(Knife::Hud::HudManager *self, s32 mode);
 extern "C" void Knife_Hud_HudManager_updateCall(Knife::Hud::HudManager *self, s32 mode);
 extern "C" void Knife_Hud_HudManager_updateGameOver(Knife::Hud::HudManager *self, s32 mode);

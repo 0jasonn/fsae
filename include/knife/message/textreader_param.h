@@ -8,8 +8,4 @@
 #include "knife/message/texttags.h"
 #include "knife/message/textreader.h"
 
-extern "C" {
-void Knife_Message_TextReader_readParam_Str(void *self, void *out);
-}
-
 #endif
