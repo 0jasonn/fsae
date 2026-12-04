@@ -397,6 +397,10 @@ src/sdk/runtime/runtime_ll_udiv.cpp:
     complete
     .text       start:0x0200d900 end:0x0200d948
 
+src/sdk/runtime/runtime_float_to_u32.cpp:
+    complete
+    .text       start:0x0200dd38 end:0x0200dd78
+
 src/sdk/runtime/runtime_double_to_u64.cpp:
     complete
     .text       start:0x0200dd78 end:0x0200de04
@@ -432,6 +436,10 @@ src/sdk/fatfs/fatfs_pxi.cpp:
 src/sdk/fatfs/fatfs_buffer.cpp:
     complete
     .text       start:0x0200e060 end:0x0200e0c8
+
+src/sdk/fatfs/fatfs_allocate_command_buffer.cpp:
+    complete
+    .text       start:0x0200e0c8 end:0x0200e1a4
 
 src/sdk/fatfs/fatfs_buffer_release.cpp:
     complete
@@ -505,13 +513,25 @@ src/sdk/fs/fs_sjis_decrement.cpp:
     complete
     .text       start:0x020101c8 end:0x02010208
 
+src/sdk/fs/fs_sjis_increment_slash.cpp:
+    complete
+    .text       start:0x02010208 end:0x0201025c
+
 src/sdk/fs/fs_sjis_slash.cpp:
     complete
     .text       start:0x0201025c end:0x020102d4
 
+src/sdk/fs/fs_init_file.cpp:
+    complete
+    .text       start:0x020102d4 end:0x02010300
+
 src/sdk/fs/fs_path_ops.cpp:
     complete
     .text       start:0x02010300 end:0x02010534
+
+src/sdk/fs/fs_get_full_path.cpp:
+    complete
+    .text       start:0x02010534 end:0x020105b4
 
 src/sdk/fs/fs_complement_directory.cpp:
     complete
@@ -585,6 +605,10 @@ src/sdk/fs/stdconv_wrap.cpp:
     complete
     .text       start:0x02010ffc end:0x02011024
 
+src/sdk/fs/fs_init_overlay.cpp:
+    complete
+    .text       start:0x02011024 end:0x02011094
+
 src/sdk/fs/fs_srl_read.cpp:
     complete
     .text       start:0x02011094 end:0x020110cc
@@ -597,13 +621,25 @@ src/sdk/fs/fs_dir_seek.cpp:
     complete
     .text       start:0x0201112c end:0x02011158
 
+src/sdk/fs/fs_seek_dir_default.cpp:
+    complete
+    .text       start:0x02011158 end:0x020111f4
+
 src/sdk/fs/fs_dir_path_default.cpp:
     complete
     .text       start:0x020111f4 end:0x020118b0
 
+src/sdk/fs/fs_open_fast_default.cpp:
+    complete
+    .text       start:0x020118b0 end:0x02011938
+
 src/sdk/fs/fs_open_default.cpp:
     complete
     .text       start:0x02011938 end:0x0201195c
+
+src/sdk/fs/fs_file_default_rw.cpp:
+    complete
+    .text       start:0x0201195c end:0x020119bc
 
 src/sdk/fs/stub_ret0_2.cpp:
     complete
@@ -616,6 +652,10 @@ src/sdk/fs/fs_romfat_rw.cpp:
 src/sdk/fs/fs_romfat_dir.cpp:
     complete
     .text       start:0x02011b1c end:0x02011c9c
+
+src/sdk/fs/fs_romfat_find_path.cpp:
+    complete
+    .text       start:0x02011c9c end:0x02011d28
 
 src/sdk/fs/fs_romfat_open.cpp:
     complete
@@ -632,6 +672,10 @@ src/sdk/fs/fs_romfat_state.cpp:
 src/sdk/fs/fs_romfat_open_path.cpp:
     complete
     .text       start:0x02011f08 end:0x02011f58
+
+src/sdk/fs/fs_romfat_seek_file.cpp:
+    complete
+    .text       start:0x02011f58 end:0x02011fc4
 
 src/sdk/fs/fs_romfat_query.cpp:
     complete
