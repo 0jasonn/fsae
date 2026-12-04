@@ -741,6 +741,10 @@ src/sdk/fx/fx_sqrt_vec.cpp:
     complete
     .text       start:0x02012b30 end:0x02012bc0
 
+src/sdk/fx/vec_distance.cpp:
+    complete
+    .text       start:0x02012bc0 end:0x02012c3c
+
 src/sdk/fx/stub_empty_2.cpp:
     complete
     .text       start:0x02012c3c end:0x02012c40
@@ -781,9 +785,17 @@ src/sdk/gx/g2_blend_alpha.cpp:
     complete
     .text       start:0x020130d0 end:0x020130ec
 
+src/sdk/gx/g2_blend_brightness.cpp:
+    complete
+    .text       start:0x020130ec end:0x02013110
+
 src/sdk/gx/g2_bg_scr_ptr.cpp:
     complete
     .text       start:0x02013110 end:0x020131b8
+
+src/sdk/gx/g2_bg23_scr_ptr.cpp:
+    complete
+    .text       start:0x020131b8 end:0x020133a8
 
 src/sdk/gx/g2_bg_char_ptr.cpp:
     complete
@@ -889,6 +901,10 @@ src/sdk/mi/mi_dma.cpp:
     complete
     .text       start:0x02015588 end:0x020158b0
 
+src/sdk/mi/mi_stop_dma.cpp:
+    complete
+    .text       start:0x020158b0 end:0x02015918
+
 src/sdk/mi/mi_stop_dma_all.cpp:
     complete
     .text       start:0x02015918 end:0x02015940
@@ -957,6 +973,10 @@ src/sdk/os/os_irq_2.cpp:
     complete
     .text       start:0x02016ed8 end:0x02016fd4
 
+src/sdk/os/os_irq_stack_checker.cpp:
+    complete
+    .text       start:0x02016fd4 end:0x02017008
+
 src/sdk/os/os_kind_terminate.cpp:
     complete
     .text       start:0x02017008 end:0x02017054
@@ -988,6 +1008,10 @@ src/sdk/os/os_try_lock_by_word.cpp:
 src/sdk/os/cardbus_lock.cpp:
     complete
     .text       start:0x02017338 end:0x02017380
+
+src/sdk/os/os_cardbus_alloc.cpp:
+    complete
+    .text       start:0x02017380 end:0x020173c4
 
 src/sdk/os/os_cardbus_free.cpp:
     complete
@@ -1028,6 +1052,10 @@ src/sdk/os/os_thread_wakeup.cpp:
 src/sdk/os/os_irq_flush.cpp:
     complete
     .text       start:0x02017b68 end:0x02017b84
+
+src/sdk/os/os_yield_thread.cpp:
+    complete
+    .text       start:0x02017b84 end:0x02017c34
 
 src/sdk/os/stub_empty_c.cpp:
     complete
@@ -1120,6 +1148,10 @@ src/sdk/os/os_exception_handler.cpp:
 src/sdk/os/engine_halfb.cpp:
     complete
     .text       start:0x02018efc end:0x02018f0c
+
+src/sdk/os/os_tick.cpp:
+    complete
+    .text       start:0x02018f0c end:0x02018fac
 
 src/sdk/os/os_tick_lo.cpp:
     complete
@@ -1253,6 +1285,10 @@ src/sdk/pxi/pxi_init.cpp:
     complete
     .text       start:0x0201a070 end:0x0201a16c
 
+src/sdk/pxi/pxi_set_recv_callback.cpp:
+    complete
+    .text       start:0x0201a16c end:0x0201a1b8
+
 src/sdk/pxi/pxi_fifo.cpp:
     complete
     .text       start:0x0201a1b8 end:0x0201a254
@@ -1293,9 +1329,17 @@ src/sdk/snd/mutex_wrap.cpp:
     complete
     .text       start:0x0201aff8 end:0x0201b020
 
+src/sdk/snd/snd_command_init.cpp:
+    complete
+    .text       start:0x0201b020 end:0x0201b0f0
+
 src/sdk/snd/snd_command_queue.cpp:
     complete
     .text       start:0x0201b0f0 end:0x0201b2b0
+
+src/sdk/snd/snd_command_flush.cpp:
+    complete
+    .text       start:0x0201b2b0 end:0x0201b44c
 
 src/sdk/snd/snd_command_wait.cpp:
     complete
@@ -1381,6 +1425,10 @@ src/sdk/pm/pmi_send.cpp:
     complete
     .text       start:0x0201ca78 end:0x0201cafc
 
+src/sdk/pm/pm_try_send_pxi_data.cpp:
+    complete
+    .text       start:0x0201cafc end:0x0201cbc0
+
 src/sdk/pm/pm_utility_command.cpp:
     complete
     .text       start:0x0201cbc0 end:0x0201cea0
@@ -1392,6 +1440,10 @@ src/sdk/pm/pm_force_power_off.cpp:
 src/sdk/pm/pm_amp_backlight.cpp:
     complete
     .text       start:0x0201cee0 end:0x0201cf9c
+
+src/sdk/pm/pm_pre_sleep_dma.cpp:
+    complete
+    .text       start:0x0201cf9c end:0x0201d038
 
 src/sdk/pm/pm_sleep.cpp:
     complete
@@ -1432,6 +1484,10 @@ src/sdk/std/std_copy_string.cpp:
 src/sdk/std/std_copy_lstring.cpp:
     complete
     .text       start:0x0201d804 end:0x0201d908
+
+src/sdk/std/std_search_string.cpp:
+    complete
+    .text       start:0x0201d908 end:0x0201d96c
 
 src/sdk/std/std_get_string_length.cpp:
     complete

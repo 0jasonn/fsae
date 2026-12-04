@@ -33,6 +33,7 @@ extern u16 data_02128b6c[4][0x116];     // the four Unicode conversion buffers
 
 extern char data_020dfb48[]; // "."
 extern char data_020dfb4c[]; // ".."
+extern char data_020dfb54[]; // "rom": the ROM archive name looked up by FSi_InitOverlay
 
 extern "C" {
 void FS_Init(u32 dmaNo);
