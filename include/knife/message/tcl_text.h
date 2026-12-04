@@ -16,7 +16,9 @@ struct NNSG2dFontBitmap {
     u8 cellWidth;
     u8 cellHeight;
     u16 cellSize;
-    u8 format[3];
+    s8 baselinePos;
+    u8 maxCharWidth;
+    u8 bitsPerPixel;
     u8 orientation;
 };
 
@@ -32,11 +34,13 @@ struct NNSG2dGlyph {
     const u8 *bitmap;
 };
 
-// Character source: +0x00 data, +0x04 read function (takes the cursor, returns the next code unit).
-typedef struct TclTextSource {
+// Font (NNSG2dFont): +0x00 font resource (NNSG2dFontResource), +0x04 read function (takes the cursor, returns the next code
+// unit). The TCL text layer calls it a text source.
+typedef struct NNSG2dFont {
     void *data;
     u16 (*readChar)(const u16 **cursor);
-} TclTextSource;
+} NNSG2dFont;
+typedef NNSG2dFont TclTextSource;
 
 // Run state used by TclText_RunLine. Offsets follow the original layout.
 typedef struct TclText {

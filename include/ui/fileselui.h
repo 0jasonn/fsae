@@ -24,7 +24,10 @@ typedef struct FileSelSlot {
 typedef struct FileSelUIViewCtrl {
     /* 000 */ basedUIView base;
     /* 030 */ u8 unk_030[0x3c - 0x30];
-    /* 03c */ u8 unk_03c[0x400];
+    /* 03c */ u8 unk_03c[0x3f4];
+    /* 430 */ u8 *unk_430; // set to &base.stackIndex + 1 by initialize
+    /* 434 */ basedUIView *rootView; // plain basedUIView (data_0217e61c), initialized by initialize
+    /* 438 */ basedUIView *fileView; // the fileSelUIView (data_0217e684), root of the controller
     /* 43c */ UIObject uiObjects[0x60]; // one per file entry, 0x58 bytes each
     /* 253c */ u8 unk_253c; // cleared by fileSelUIViewCtrl_initUIObject, saved by serialize
     /* 253d */ u8 unk_253d; // saved by serialize
@@ -63,6 +66,12 @@ extern u8 data_0217d23c[];
 extern u8 data_0217a23c[];
 extern u8 data_0217e6f0[]; // the file select controller (FileSelUIViewCtrl)
 
+
+// Cell animation resource ids of the 0x33 file select UI objects that follow the first three (rodata data_020de964)
+typedef struct FileSelCellIdTable {
+    u8 id[0x33];
+} FileSelCellIdTable;
+extern const FileSelCellIdTable data_020de964;
 
 // Size of an OAM object in pixels, one entry per shape and size (12 entries, the rodata table data_020de998)
 typedef struct OamSize {

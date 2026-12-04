@@ -39,6 +39,17 @@
     func_02187720 = 0x02187720;
     /* Second (remainder) entry point inside the asm function _ll_udiv. */
     func_0200d90c = 0x0200d90c;
+    /* Compiler helper name for unsigned 64-bit modulo: the remainder entry of _ll_udiv. */
+    _ull_mod = 0x0200d90c;
+    /* Second entry point inside the asm function _ll_sdiv (_ll_udiv branches to it). */
+    func_0200d7c4 = 0x0200d7c4;
+    /* Thumb routine outside the image called by savefile_error_move. */
+    func_021870e0 = 0x021870e0;
+    /* Thumb routine outside the image called by func_02005470. */
+    func_02187338 = 0x02187338;
+    /* Second entry points inside the asm functions _dadd and _dsub (they branch into each other). */
+    func_0200cb0c = 0x0200cb0c;
+    func_0200ce3c = 0x0200ce3c;
     /* Provisional names for the empty range table's coincident boundaries. */
     RangeTableStart = 0x020c8cfc;
     RangeTableEnd = 0x020c8cfc;

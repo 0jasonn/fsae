@@ -2,6 +2,7 @@
 #include "global.h"
 #include "knife/subtask/subtask.h"
 #include "game/radar_api.h"
+#include "knife/subtask/subtask_work.h"
 
 // Functions in this file (plain names from the debug build, C linkage):
 //   draw_radar_goal_pos (0x020a6cc0)
@@ -13,7 +14,6 @@ typedef struct RadarWork {
     s32 oamCount;      // 0x460: number of entries written so far
 } RadarWork;
 
-extern u8 *data_0217d348;
 extern u8 data_0217a23c[];
 extern const u16 data_020df054[][4];   // sprite widths, [size][shape]
 extern const u16 data_020df03c[][4];   // sprite heights, [size][shape]

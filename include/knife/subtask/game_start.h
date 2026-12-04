@@ -8,6 +8,7 @@
 #include "engine/entity.h"
 #include "engine/functions.h"
 #include "knife/subtask/subtask.h"
+#include "knife/subtask/subtask_work.h"
 
 // Work block of the game start subtask. The first 0x24 bytes are an OBJInfo (freed by subTask_free_objinfo).
 typedef struct GameStartWork {
@@ -26,7 +27,6 @@ extern GameStartWork *data_02186fdc;
 
 // Object at the pointer data_0217d348 (the OAM work block of the game over screen): the frame counter at +0x52c
 // and a second counter at +0x530 are cleared on entry to the start subtask.
-extern u8 *data_0217d348;
 
 // BG offset resets (C++ signatures in original_names.tsv)
 void subTaskSetBG0Offset_reset(void);
@@ -44,10 +44,18 @@ void *func_0208e148(u32 size);
 // Function tables of the boot and terminate error screens (indexed by the byte at data_0212c500)
 extern u8 data_0217a258[];
 extern VoidFunc data_021271cc[];
+extern u8 data_021271d4[]; // message screen block of the save data error screen (its first word is the screen buffer)
 extern VoidFunc data_0212720c[];
 
 extern "C" {
 void Knife_Message_setPendingPtr(u32 a);
+void func_021870e0(s32 a); // thumb function outside the ARM9 image (needs a linker symbol)
 }
+
+// Draws the A button prompt at (x, y) (C++ signature in original_names.tsv)
+void disp_A_button(s32 x, s32 y);
+
+// Save data error screen handler (C++ signature in original_names.tsv)
+void savefile_error_move(void);
 
 #endif

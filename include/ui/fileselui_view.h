@@ -35,6 +35,27 @@ void fileSelUIView_viewWillApper(FileSelUIView *self);
 void fileSelUIView_setupTextRender(FileSelUIView *self);
 }
 
+// Second base of fileSelUIView (vptr at +0x30): the vtable entry is the thunk fileSelUIView_getText_adjust
+class KnifeTextProvider {
+public:
+    virtual s32 getText(void *text, u32 textId, s32 language);
+};
+
+// Native class of the file select view, used to construct the local static object data_0217e684 in
+// fileSelUIViewCtrl_initialize (placement new; only the vtables are stored). The member functions are the extern "C"
+// functions of the same names.
+class fileSelUIView : public basedUIView, public KnifeTextProvider {
+public:
+    virtual void vfunc0(void);
+    virtual void vfunc1(void);
+    virtual void vfunc2(void);
+    virtual void enter(void);
+    virtual void leave(void);
+    virtual void serialize(u8 **buf);
+    virtual void deserialize(u8 **buf);
+    virtual s32 getText(void *text, u32 textId, s32 language);
+};
+
 // Text record written by getText (the layout of Knife::Message::Text used by the file list)
 typedef struct FileSelText {
     u32 handle;

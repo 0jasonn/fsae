@@ -7,12 +7,12 @@
 //   groupSelectUIView::stopScan (0x020b0fe8), getText (0x020b0ff8), getRoomInfoFromTextID (0x020b108c),
 //   noop (0x020b10d0, renamed from groupSelectUIView_noop)
 
-// groupSelectUIView::stopScan (0x020b0fe8): stops the wireless scan
-void groupSelectUIView::stopScan(void) {
+// groupSelectUIView::stopScan (0x020b0fe8): stops the wireless scan; returns the result of the end scan request
+BOOL groupSelectUIView::stopScan(void) {
     void *manager;
 
     manager = func_020909c8();
-    Knife_Comm_WirelessManager_requestEndScan(manager);
+    return Knife_Comm_WirelessManager_requestEndScan(manager);
 }
 
 // groupSelectUIView::getText (0x020b0ff8): fills the text handle of a room (or of the not-found message)

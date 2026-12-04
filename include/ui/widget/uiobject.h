@@ -38,9 +38,12 @@ typedef struct UIObject {
     /* 28 */ s32 durationFP; // duration in frames << 12, 0 when no move is running
     /* 2c */ s32 elapsed; // time since the move started, same unit as durationFP >> 12
     /* 30 */ UIPos2 pos; // current position
-    /* 38 */ u8 unk_38[0x50 - 0x38];
-    /* 50 */ s32 unk_50;
-    /* 54 */ void *unk_54;
+    /* 38 */ u8 unk_38[0x48 - 0x38];
+    /* 48 */ u16 cellResourceId; // id of the cell animation resource (fileSelUIViewCtrl_initialize)
+    /* 4a */ u8 unk_4a[2];
+    /* 4c */ s32 cellIndex; // slot index returned through subTask_GetNewCellAnimation
+    /* 50 */ s32 scale; // 0x1000 = 1.0
+    /* 54 */ u8 *cellPlayer; // cell animation player
 } UIObject;
 
 extern "C" {
