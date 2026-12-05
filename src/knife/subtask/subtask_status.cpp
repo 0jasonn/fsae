@@ -1,5 +1,6 @@
 #include "engine/subtask_status.h"
 #include "engine/local_player_index.h"
+#include "knife/comm/wireless_manager.h"
 
 // GetSubtaskPlayerStatus (0x020a31ac): fills the status block of one player, from the wireless member record in
 // wireless mode and from the local send table otherwise.
@@ -15,7 +16,7 @@ void GetSubtaskPlayerStatus(int playerIndex, SUBTASK_PLAYER_WORK *status) {
     MI_CpuFill8(status, 0, 0x14);
     if (KnifeApp_isWirelessMode(KnifeApp_getInstance()) != 0) {
         manager = func_020909c8();
-        state = Knife_Comm_WirelessManager_getState(manager);
+        state = ((Knife::Comm::WirelessManager *)(manager))->getState();
         if (state == 8 || state == 0xb) {
             linkLevel = Knife_Comm_WirelessManager_getLinkLevel(manager);
         }

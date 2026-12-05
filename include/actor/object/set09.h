@@ -13,4 +13,6 @@ typedef struct Vars_Set09 {
     /* 70 */ const u16 *info; // table from GetInfoAdrs, 8-byte entries ended by 0xffff
 } Vars_Set09;
 
+void set09_swon(Entity *e); // 0x02062e30
+
 #endif

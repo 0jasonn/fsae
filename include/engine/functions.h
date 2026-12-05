@@ -115,7 +115,6 @@ void *KnifeApp_getInstance(void);
 u8 *KnifeApp_getZeldaResource_08ddcc(void *a, s32 id);
 void *KnifeApp_getZeldaResource_08dde0(void *a, s32 *size, s32 id);
 int KnifeApp_isWirelessMode(void *a);
-s32 Knife_Comm_WirelessManager_getState(void *manager);
 BOOL Knife_Comm_WirelessManager_turnOff(void *manager);
 void Knife_Message_selectionDialog_getFrameSize(void *a, s32 *x, s32 *y, s32 *z, s32 *w);
 void Knife_Message_selectionDialog_initWithMsgScrn(void *a, const void *b);
@@ -654,7 +653,7 @@ extern s32 effectPhaseTable[];
 void bombFire(Entity *e); // original bombFire(OBJ_WORK_*)
 void TaimatuIgnition(Entity *e, u16 kind); // original TaimatuIgnition(OBJ_WORK_*, unsigned short)
 int func_02083ccc(Entity *e, s16 x, s16 y); // 0x02083ccc: cell kind at an offset from the entity
-void func_02085e08(Entity *e, Entity *t); // 0x02085e08, called with the hit arguments
+int func_02085e08(Entity *e, Entity *t); // 0x02085e08, called with the hit arguments
 extern u8 data_0212ced6[];
 extern u8 data_0212ceca[];
 extern u8 data_0212ceba[];

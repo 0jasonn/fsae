@@ -2,6 +2,7 @@
 #include "game/clamp_api.h"
 #include "ui/exchange_savedata_api.h"
 #include "knife/message/playstyle_update.h"
+#include "knife/comm/wireless_manager.h"
 #define CTRL ((FileSelUIViewCtrl *)data_0217e6f0)
 
 extern u8 data_021806f0[];
@@ -12,7 +13,7 @@ extern u8 data_021806f0[];
 void playStyleSelUIView_update(PlayStyleSelUIView *self) {
     PlayStyleOamRows oamRows = data_020de780;
     void *wirelessManager = func_020909c8();
-    s32 wirelessState = Knife_Comm_WirelessManager_getState(wirelessManager);
+    s32 wirelessState = ((Knife::Comm::WirelessManager *)(wirelessManager))->getState();
     s32 i;
     s32 oldChoice;
     s32 slot;

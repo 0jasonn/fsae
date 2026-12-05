@@ -19,6 +19,6 @@ extern const EntityFunc set22_stateTable[]; // indexed by e->action, was set22_s
 extern u16 data_0213492c[];                 // (x, y) u16 pairs per area, see enemy/em12.h
 extern u16 em12_spawnOffsetY[];             // y offset per area (same table as data_0213492c[1 + 2 * area])
 extern const u32 flagBits[];                  // area mask bit per type
-extern "C" u16 *setinfo(Entity *e, u16 *script);
+u16 *setinfo(Entity *e, u16 *script); // 0x02066020, original setinfo(OBJ_WORK_*, unsigned short*) (C++ linkage)
 
 #endif

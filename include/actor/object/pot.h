@@ -15,7 +15,10 @@
 // Pot fields that live past the shared Entity header (from 0x68)
 typedef struct Vars_Pot {
     /* 00 */ u8 unk_00[0x68];
-    /* 68 */ u16 savedCell; // BG cell value under the pot, written back when the pot leaves the cell
+    union {
+        /* 68 */ u16 savedCell;         // BG cell value under the pot, written back when the pot leaves the cell
+        /* 68 */ u16 savedDisplayFlags; // while the pot is carried (pot_ware): the saved displayState.displayFlags
+    };
     /* 6a */ u8 savedCellState; // state byte of that cell, written back with savedCell
     /* 6c */ u8 unk_6c[2];
     /* 6e */ u16 objSize; // GX_GetSizeOfOBJ() taken when the pot is lifted
@@ -27,6 +30,9 @@ extern const s8 pot_dirOffsets[];     // (dx, dy) pairs for the four directions 
 extern const u8 grass_hitbox[];       // hitbox of a grass throw (grass_hitbox)
 
 
+void pot_init(Entity *e);   // 0x0205e9dc
+void pot_ware(Entity *e);   // 0x0205ee7c
+void pot_remove(Entity *e); // 0x0205eefc
 void pot_clash(Entity *e, Entity *other);
 void throw_holdoff(Entity *e); // 0x0205f0e0 (pot_4.cpp)
 extern "C" u16 GX_GetSizeOfOBJ(void);

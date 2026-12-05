@@ -5,6 +5,7 @@
 // Wireless player number, 0x02082f3c: GetMyPlayerNo returns this machine's player number in a wireless session, or 0xff.
 
 #include "engine/com_work.h"
+#include "knife/comm/wireless_manager.h"
 
 // GetMyPlayerNo (0x02082f3c)
 s32 GetMyPlayerNo(void) {
@@ -13,7 +14,7 @@ s32 GetMyPlayerNo(void) {
     ComPacket *group;
 
     manager = func_020909c8();
-    state = Knife_Comm_WirelessManager_getState(manager);
+    state = ((Knife::Comm::WirelessManager *)(manager))->getState();
     group = &comWork.recv[0];
     if (KnifeApp_isWirelessMode(KnifeApp_getInstance()) != 0) {
         if (state == 8 || state == 0xb) {

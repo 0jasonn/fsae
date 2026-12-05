@@ -9,7 +9,6 @@
 
 extern "C" {
 BOOL subtask_dialogWaitSend(void);
-s32 Knife_Comm_WirelessManager_startParent(void *obj, s32 kind, s32 size, void *data, s32 flag);
 }
 
 #endif

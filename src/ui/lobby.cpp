@@ -5,6 +5,7 @@
 #include "types.h"
 #include "ui/lobby.h"
 #include "knife/message/selectiondialog.h"
+#include "knife/comm/wireless_manager.h"
 
 #define LOBBY (*(LobbyState **)(data_02181860 + 4))
 #define LOBBY_MSG (*(u16 *)((u8 *)LOBBY + 0x2c))
@@ -20,7 +21,7 @@ void connectCheck(void) {
     BOOL childLost;
     LobbyState *lobby;
 
-    state = Knife_Comm_WirelessManager_getState(manager);
+    state = ((Knife::Comm::WirelessManager *)(manager))->getState();
     parentLost = FALSE;
     childLost = FALSE;
     lobby = LOBBY;

@@ -5,6 +5,7 @@
 #include "sdk/gx/engine_romhalf.h"
 #include "sdk/pm/pm.h"
 #include "engine/sound/m4a.h"
+#include "knife/comm/wireless_manager.h"
 
 // Functions in this file (original names from the debug build):
 //   Knife::PowerManager::update (0x020c81a0)
@@ -44,7 +45,7 @@ void PowerManager::update(void) {
         }
     }
     if (view->lidClosed != 0) {
-        ret = Knife_Comm_WirelessManager_getState(func_020909c8());
+        ret = ((Knife::Comm::WirelessManager *)(func_020909c8()))->getState();
         if (sleepLockCount == 0 && ret == 0) {
             PM_GoSleepMode(0xc, 0x8000, 0);
         }

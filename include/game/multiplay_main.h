@@ -7,7 +7,7 @@
 
 extern "C" {
 void func_02083fb8(void); // thumb
-void func_02062fcc(void);
+#include "actor/object/rader.h" // radarRefresh
 void SoundInit(void);
 }
 

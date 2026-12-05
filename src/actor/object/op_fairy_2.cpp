@@ -1,6 +1,7 @@
 #include "engine/functions.h"
 #include "global.h"
 #include "actor/object/pot.h"
+#include "actor/object/op_fairy.h"
 
 // Opening fairy actor, init and states (module op_fairy). Address -> name:
 //   (op_fairy_init at 0x0205f480 is parked in scratch/agentC/nonmatching)
@@ -11,8 +12,6 @@
 //   0x0205f6f4 op_sword (original name)
 //   (ed_fairy at 0x0205f78c is in ed_fairy_1.cpp)
 
-extern u16 data_02115990[]; // start x per type
-extern u16 data_021159ac[][2]; // bounds per type, passed to ObjAnimMoveSet
 extern u8 data_0211598c[4]; // direction offsets, indexed by Random() & 3
 extern u32 data_02134924[]; // event flags (bit 0 and bit 1 are read)
 

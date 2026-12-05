@@ -93,7 +93,7 @@ void multiplay_main(void) {
         Cockpit();
         func_02083fb8();
         PlayerTrans();
-        func_02062fcc();
+        radarRefresh();
         func_020830ec();
         VGroupManager();
         if (frameCounter.stopRequest != 0) {

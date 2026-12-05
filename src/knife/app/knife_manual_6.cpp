@@ -13,8 +13,6 @@
 
 extern u8 data_021271ac[];
 extern u8 data_02187070[];
-extern s32 data_0212c524;
-extern TpCalibrateParam data_0212c57c; // touch panel calibration read at boot
 
 // TODO(headers): this declaration of Knife_Comm_WirelessIcon_initialize_16x16_ColorMode differs from the shared one;
 // see the header restructure report.

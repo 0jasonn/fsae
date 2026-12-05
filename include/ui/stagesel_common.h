@@ -19,7 +19,6 @@ void func_0208b644(Entity *e);
 int func_02085294(void);
 int ZeldaFadeFlagGet(void);
 void SoundInit(void);
-void Knife_Single_SinglePlay_Initialize(u8 *self);
 }
 void ssel_char_scr(u8 index);
 

@@ -13,6 +13,7 @@ void func_0208b644(Entity *e); // label, thumb, no C++ name
 extern const EntityFunc data_020dcb98[]; // tama02 dispatcher action table, indexed by e->action
 extern const s8 data_020dcb94[]; // signed byte table, indexed by the parent's kind (parent+0x7c)
 extern const u8 data_02117ba0[];
+void tobashiInit(Entity *e); // tobashiInit(OBJ_WORK_*), starts the falling state
 
 // Actor-specific fields of a tama02 actor (its own Entity) and of its parent.
 typedef struct Vars_Tama02 {
@@ -32,6 +33,7 @@ typedef struct Vars_Tama02Partner {
 typedef struct Vars_Tama02Parent {
     /* 00 */ u8 unk_00[0x7c];
     /* 7c */ u8 parentKind; // index into data_020dcb94
+    /* 7d */ u8 flags; // bit 0 selects the plain arc limit in tama02_move
 } Vars_Tama02Parent;
 
 #endif

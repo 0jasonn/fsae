@@ -1,6 +1,7 @@
 #include "engine/functions.h"
 #include "knife/comm/multisio.h"
 #include "global.h"
+#include "knife/comm/wireless_manager.h"
 
 // MultiSioInit() (0x0204ed00): sets up the timer 3 control shadow, clears the link work and points its five buffer
 // pointers at the buffers inside it, then resets the wireless manager if it is in state 14 or 15.
@@ -19,7 +20,7 @@ void MultiSioInit(void) {
     multiSioWork.bufC = multiSioWork.subC;
     multiSioWork.bufD = multiSioWork.subD;
     multiSioWork.bufE = multiSioWork.subE;
-    if ((u32)(Knife_Comm_WirelessManager_getState(manager) - 0xe) <= 1) {
+    if ((u32)(((Knife::Comm::WirelessManager *)(manager))->getState() - 0xe) <= 1) {
         Knife_Comm_WirelessManager_reset(manager);
     }
 }

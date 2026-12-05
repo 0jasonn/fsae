@@ -35,7 +35,6 @@ void SoundInit(void) {
 
 // PlSoundReq (0x02076f6c): requests a sound. For a type 1 object that belongs to another player, the id is moved to
 // the upper half of the range (ids below 0xc8 get 0xc8 added).
-extern "C" void PlSoundReq(Entity *e, u32 sound);
 void PlSoundReq(Entity *e, u32 sound) {
     u8 playerIndex;
 

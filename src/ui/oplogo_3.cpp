@@ -4,14 +4,10 @@
 #include "engine/blend_request.h"
 
 // Opening logo "you" and button objects, 0x02068494 to 0x020686a0 + 0x74 (you_move .. button_move).
-typedef struct Vars_You {
-    /* 00 */ u8 unk_00[0x64];
-    /* 64 */ u16 moveCounter; // 16-bit movement counter, indexes the sine table
-} Vars_You;
 extern const s16 data_020c91fc[][2];
-extern const u8 oplogo_youPosTable[];
 extern EntityFunc oplogo_buttonTable[];
 #include "engine/effect_state.h"
+#include "actor/object/you.h"
 
 void you_move(Entity *e) {
     u16 counter;

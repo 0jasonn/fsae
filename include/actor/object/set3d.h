@@ -14,6 +14,13 @@ typedef struct Vars_Set3d {
     /* 64 */ u16 timer64;
     /* 66 */ u8 unk_66[2];
     /* 68 */ u32 waitCount;
+    /* 6c */ u8 unk_6c[8];
+    /* 74 */ u8 unk_74;
+    /* 75 */ u8 unk_75;
 } Vars_Set3d;
+
+extern const u8 data_02115864[]; // hitbox of the hunting body
+
+void set3d_init(Entity *e); // 0x0205cfac
 
 #endif

@@ -3994,6 +3994,10 @@ src/actor/object/taimatsu.cpp:
     complete
     .text       start:0x02059678 end:0x02059694
 
+src/actor/object/tp00.cpp:
+    complete
+    .text       start:0x02059694 end:0x02059804
+
 src/actor/object/taimatsu_2.cpp:
     complete
     .text       start:0x02059804 end:0x02059b24
@@ -4005,6 +4009,10 @@ src/actor/object/matsuri.cpp:
 src/actor/object/block_neta.cpp:
     complete
     .text       start:0x02059d74 end:0x02059d90
+
+src/actor/object/block_neta00.cpp:
+    complete
+    .text       start:0x02059d90 end:0x02059e7c
 
 src/actor/object/space_key.cpp:
     complete
@@ -4018,6 +4026,10 @@ src/actor/object/set1f.cpp:
     complete
     .text       start:0x02059fbc end:0x02059fd8
 
+src/actor/object/set1f_init.cpp:
+    complete
+    .text       start:0x02059fd8 end:0x0205a050
+
 src/actor/object/set1f_move.cpp:
     complete
     .text       start:0x0205a050 end:0x0205a090
@@ -4025,6 +4037,10 @@ src/actor/object/set1f_move.cpp:
 src/actor/object/set02.cpp:
     complete
     .text       start:0x0205a090 end:0x0205a0d0
+
+src/actor/object/set02_init.cpp:
+    complete
+    .text       start:0x0205a0d0 end:0x0205a1b0
 
 src/actor/object/set02_2.cpp:
     complete
@@ -4114,6 +4130,10 @@ src/actor/object/set3a.cpp:
     complete
     .text       start:0x0205b730 end:0x0205b768
 
+src/actor/object/zfade_init.cpp:
+    complete
+    .text       start:0x0205b768 end:0x0205b800
+
 src/actor/object/zfade.cpp:
     complete
     .text       start:0x0205b988 end:0x0205b9a4
@@ -4121,6 +4141,10 @@ src/actor/object/zfade.cpp:
 src/actor/object/nameplate.cpp:
     complete
     .text       start:0x0205b9a4 end:0x0205b9c0
+
+src/actor/object/nameplate_init.cpp:
+    complete
+    .text       start:0x0205b9c0 end:0x0205ba4c
 
 src/actor/object/nameplate_2.cpp:
     complete
@@ -4134,6 +4158,10 @@ src/actor/object/option.cpp:
     complete
     .text       start:0x0205c03c end:0x0205c08c
 
+src/actor/object/open_idle.cpp:
+    complete
+    .text       start:0x0205c08c end:0x0205c158
+
 src/actor/object/open_move.cpp:
     complete
     .text       start:0x0205c158 end:0x0205c1c4
@@ -4142,13 +4170,25 @@ src/actor/object/option_2.cpp:
     complete
     .text       start:0x0205c1c4 end:0x0205c204
 
+src/actor/object/copy_appear.cpp:
+    complete
+    .text       start:0x0205c204 end:0x0205c2d8
+
 src/actor/object/option_3.cpp:
     complete
     .text       start:0x0205c2d8 end:0x0205c4c4
 
+src/actor/object/moji_cursor.cpp:
+    complete
+    .text       start:0x0205c4c4 end:0x0205c54c
+
 src/actor/object/option_4.cpp:
     complete
     .text       start:0x0205c54c end:0x0205c7b0
+
+src/actor/object/lang_cursor.cpp:
+    complete
+    .text       start:0x0205c7b0 end:0x0205c84c
 
 src/actor/object/option_5.cpp:
     complete
@@ -4161,6 +4201,10 @@ src/actor/object/set3c.cpp:
 src/actor/object/set3d.cpp:
     complete
     .text       start:0x0205ceec end:0x0205cfac
+
+src/actor/object/set3d_init.cpp:
+    complete
+    .text       start:0x0205cfac end:0x0205d0a0
 
 src/actor/object/set3d_2.cpp:
     complete
@@ -4242,6 +4286,10 @@ src/actor/object/pot_1.cpp:
     complete
     .text       start:0x0205e9c0 end:0x0205e9dc
 
+src/actor/object/pot_init.cpp:
+    complete
+    .text       start:0x0205e9dc end:0x0205eb34
+
 src/actor/object/grass_1.cpp:
     complete
     .text       start:0x0205ed90 end:0x0205ee78
@@ -4249,6 +4297,10 @@ src/actor/object/grass_1.cpp:
 src/actor/object/pot_2.cpp:
     complete
     .text       start:0x0205ee78 end:0x0205ee7c
+
+src/actor/object/pot_hold.cpp:
+    complete
+    .text       start:0x0205ee7c end:0x0205ef50
 
 src/actor/object/pot_throw.cpp:
     complete
@@ -4274,6 +4326,10 @@ src/actor/object/op_fairy_1.cpp:
     complete
     .text       start:0x0205f448 end:0x0205f480
 
+src/actor/object/op_fairy_init.cpp:
+    complete
+    .text       start:0x0205f480 end:0x0205f524
+
 src/actor/object/op_fairy_2.cpp:
     complete
     .text       start:0x0205f524 end:0x0205f78c
@@ -4281,6 +4337,10 @@ src/actor/object/op_fairy_2.cpp:
 src/actor/object/ed_fairy_1.cpp:
     complete
     .text       start:0x0205f78c end:0x0205f7a8
+
+src/actor/object/ed_fairy_init.cpp:
+    complete
+    .text       start:0x0205f7a8 end:0x0205f848
 
 src/actor/object/ed_fairy_2.cpp:
     complete
@@ -4358,6 +4418,10 @@ src/actor/object/set06.cpp:
     complete
     .text       start:0x02060a9c end:0x02060ab8
 
+src/actor/object/set06_init.cpp:
+    complete
+    .text       start:0x02060ab8 end:0x02060bb0
+
 src/actor/object/set06_2.cpp:
     complete
     .text       start:0x02060bb0 end:0x02060de0
@@ -4422,9 +4486,17 @@ src/actor/object/set09_2.cpp:
     complete
     .text       start:0x02062ce4 end:0x02062e30
 
+src/actor/object/set09_swon.cpp:
+    complete
+    .text       start:0x02062e30 end:0x02062f24
+
 src/actor/object/setenemy.cpp:
     complete
     .text       start:0x02062f24 end:0x02062fcc
+
+src/actor/object/radar_refresh.cpp:
+    complete
+    .text       start:0x02062fcc end:0x0206305c
 
 src/actor/object/rader.cpp:
     complete
@@ -4437,6 +4509,10 @@ src/actor/object/rader_3.cpp:
 src/actor/object/set11.cpp:
     complete
     .text       start:0x020635bc end:0x020635d8
+
+src/actor/object/set11_init.cpp:
+    complete
+    .text       start:0x020635d8 end:0x02063678
 
 src/actor/object/set11_2.cpp:
     complete
@@ -4462,6 +4538,10 @@ src/actor/object/set13.cpp:
     complete
     .text       start:0x020644cc end:0x020644e8
 
+src/actor/object/set13_init.cpp:
+    complete
+    .text       start:0x020644e8 end:0x020645a4
+
 src/actor/object/set13_2.cpp:
     complete
     .text       start:0x020645a4 end:0x0206461c
@@ -4485,6 +4565,10 @@ src/actor/object/set13_cell.cpp:
 src/actor/object/set14.cpp:
     complete
     .text       start:0x02064880 end:0x0206489c
+
+src/actor/object/set14_init.cpp:
+    complete
+    .text       start:0x0206489c end:0x02064964
 
 src/actor/object/set14_2.cpp:
     complete
@@ -4549,6 +4633,10 @@ src/actor/object/set22.cpp:
 src/actor/object/set22_2.cpp:
     complete
     .text       start:0x02065f5c end:0x02066020
+
+src/actor/object/setinfo.cpp:
+    complete
+    .text       start:0x02066020 end:0x02066190
 
 src/actor/object/set23.cpp:
     complete
@@ -4634,6 +4722,10 @@ src/ui/oplogo_2.cpp:
     complete
     .text       start:0x02068314 end:0x02068428
 
+src/actor/object/you_init.cpp:
+    complete
+    .text       start:0x02068428 end:0x02068494
+
 src/ui/oplogo_3.cpp:
     complete
     .text       start:0x02068494 end:0x02068714
@@ -4653,6 +4745,10 @@ src/ui/oplogo_kentama.cpp:
 src/ui/oplogo_5.cpp:
     complete
     .text       start:0x020688d8 end:0x020688f4
+
+src/ui/kenhikari.cpp:
+    complete
+    .text       start:0x020688f4 end:0x0206897c
 
 src/actor/object/set29.cpp:
     complete
@@ -4746,9 +4842,17 @@ src/actor/object/set33_2.cpp:
     complete
     .text       start:0x0206a8e4 end:0x0206a964
 
+src/actor/object/set33_breakset.cpp:
+    complete
+    .text       start:0x0206a964 end:0x0206ab6c
+
 src/actor/object/set34.cpp:
     complete
     .text       start:0x0206ab6c end:0x0206ab88
+
+src/actor/object/set34_init.cpp:
+    complete
+    .text       start:0x0206ab88 end:0x0206ae0c
 
 src/actor/object/set34_2.cpp:
     complete
@@ -4866,6 +4970,10 @@ src/actor/object/set43.cpp:
     complete
     .text       start:0x0206c894 end:0x0206c8b0
 
+src/actor/object/set43_init.cpp:
+    complete
+    .text       start:0x0206c8b0 end:0x0206ca20
+
 src/actor/object/set43_2.cpp:
     complete
     .text       start:0x0206ca20 end:0x0206ca4c
@@ -4926,6 +5034,10 @@ src/actor/object/tenku_kumo.cpp:
     complete
     .text       start:0x0206d704 end:0x0206d7dc
 
+src/actor/object/pleasewait.cpp:
+    complete
+    .text       start:0x0206d7dc end:0x0206d898
+
 src/actor/object/ss.cpp:
     complete
     .text       start:0x0206d898 end:0x0206da58
@@ -4953,6 +5065,10 @@ src/actor/object/effect_mori_2.cpp:
 src/actor/object/effect_cave2.cpp:
     complete
     .text       start:0x0206ddc8 end:0x0206de60
+
+src/actor/object/effect_tenku.cpp:
+    complete
+    .text       start:0x0206de60 end:0x0206df1c
 
 src/actor/object/effect_kazan.cpp:
     complete
@@ -5046,6 +5162,10 @@ src/actor/object/set48.cpp:
     complete
     .text       start:0x0206f3e4 end:0x0206f400
 
+src/actor/object/set48_init.cpp:
+    complete
+    .text       start:0x0206f400 end:0x0206f544
+
 src/actor/object/set48_2.cpp:
     complete
     .text       start:0x0206f544 end:0x0206f5a8
@@ -5057,6 +5177,10 @@ src/actor/object/set48_move2.cpp:
 src/actor/object/set49.cpp:
     complete
     .text       start:0x0206f680 end:0x0206f750
+
+src/actor/object/set49_2.cpp:
+    complete
+    .text       start:0x0206ffbc end:0x0207005c
 
 src/actor/object/set50.cpp:
     complete
@@ -5077,6 +5201,10 @@ src/actor/object/tame.cpp:
 src/actor/object/tame_2.cpp:
     complete
     .text       start:0x020702c8 end:0x02070598
+
+src/actor/object/set52.cpp:
+    complete
+    .text       start:0x02070598 end:0x02070658
 
 src/actor/object/set52_2.cpp:
     complete
@@ -5342,9 +5470,17 @@ src/actor/object/sr.cpp:
     complete
     .text       start:0x02077684 end:0x02077834
 
+src/actor/object/sr_3.cpp:
+    complete
+    .text       start:0x020779b8 end:0x02077ce8
+
 src/ui/stagesel.cpp:
     complete
     .text       start:0x020781e8 end:0x0207822c
+
+src/ui/stagesel_dialogdisp.cpp:
+    complete
+    .text       start:0x0207822c end:0x02078394
 
 src/ui/stagesel_2.cpp:
     complete
@@ -5358,6 +5494,14 @@ src/ui/stagesel_5.cpp:
     complete
     .text       start:0x0207868c end:0x02078878
 
+src/ui/stagesel_init.cpp:
+    complete
+    .text       start:0x02078878 end:0x02078a90
+
+src/ui/stagesel_charscr.cpp:
+    complete
+    .text       start:0x02078a90 end:0x02078c80
+
 src/ui/stagesel_6.cpp:
     complete
     .text       start:0x02078c80 end:0x02078f6c
@@ -5365,6 +5509,10 @@ src/ui/stagesel_6.cpp:
 src/ui/stagesel_3.cpp:
     complete
     .text       start:0x02078f6c end:0x02079090
+
+src/ui/stagesel_demo.cpp:
+    complete
+    .text       start:0x02079090 end:0x02079194
 
 src/ui/stagesel_4.cpp:
     complete
@@ -5390,6 +5538,10 @@ src/actor/object/kabuto_2.cpp:
     complete
     .text       start:0x0207b400 end:0x0207b560
 
+src/actor/object/sword_plsync.cpp:
+    complete
+    .text       start:0x0207b560 end:0x0207b868
+
 src/actor/object/sword_move_2.cpp:
     complete
     .text       start:0x0207b868 end:0x0207b908
@@ -5401,6 +5553,10 @@ src/actor/object/kabuto.cpp:
 src/actor/object/takara.cpp:
     complete
     .text       start:0x0207bcd4 end:0x0207bde0
+
+src/actor/object/takara_set.cpp:
+    complete
+    .text       start:0x0207bde0 end:0x0207bff8
 
 src/actor/object/takara_2.cpp:
     complete
@@ -5462,6 +5618,10 @@ src/actor/object/tama0a_2.cpp:
     complete
     .text       start:0x0207cd40 end:0x0207cdb4
 
+src/actor/object/tama0c_init.cpp:
+    complete
+    .text       start:0x0207cdb4 end:0x0207ce40
+
 src/actor/object/tama0c.cpp:
     complete
     .text       start:0x0207ce40 end:0x0207cea8
@@ -5506,6 +5666,10 @@ src/actor/object/tama02.cpp:
     complete
     .text       start:0x0207e15c end:0x0207e220
 
+src/actor/object/tama02_move.cpp:
+    complete
+    .text       start:0x0207e220 end:0x0207e51c
+
 src/actor/object/tama02_2.cpp:
     complete
     .text       start:0x0207e51c end:0x0207e5c0
@@ -5525,6 +5689,10 @@ src/actor/object/tama05_main.cpp:
 src/actor/object/tama05.cpp:
     complete
     .text       start:0x0207e834 end:0x0207ea14
+
+src/actor/object/tama05_prtinfodel.cpp:
+    complete
+    .text       start:0x0207ea14 end:0x0207ea54
 
 src/actor/object/hassha.cpp:
     complete
@@ -5650,6 +5818,14 @@ src/knife/app/twl.cpp:
     complete
     .text       start:0x020828b8 end:0x020829d8
 
+src/knife/app/twl_init.cpp:
+    complete
+    .text       start:0x020829d8 end:0x02082aa8
+
+src/engine/dispctrl_set.cpp:
+    complete
+    .text       start:0x02082aa8 end:0x02082c54
+
 src/engine/callbackset.cpp:
     complete
     .text       start:0x02082c54 end:0x02082c64
@@ -5665,6 +5841,10 @@ src/game/task.cpp:
 src/knife/comm/knife_comm_2.cpp:
     complete
     .text       start:0x02082f3c end:0x02082f90
+
+src/knife/app/twl_exit.cpp:
+    complete
+    .text       start:0x02082f90 end:0x02082fbc
 
 src/engine/callback.cpp:
     complete
@@ -5757,6 +5937,10 @@ src/knife/app/knife_file_2.cpp:
 src/engine/sound/m4a.cpp:
     complete
     .text       start:0x0208cda4 end:0x0208d004
+
+src/engine/sound/m4a_soundmain.cpp:
+    complete
+    .text       start:0x0208d004 end:0x0208d118
 
 src/engine/sound/m4a_6.cpp:
     complete
@@ -5982,6 +6166,10 @@ src/knife/sound/knife_sound_5.cpp:
     complete
     .text       start:0x02090634 end:0x02090708
 
+src/knife/comm/comm_parentinfo_isvalid.cpp:
+    complete
+    .text       start:0x02090708 end:0x020907a0
+
 src/knife/comm/comm_parentinfo.cpp:
     complete
     .text       start:0x020907a0 end:0x02090810
@@ -6010,6 +6198,10 @@ src/knife/comm/wirelessmgr_update.cpp:
     complete
     .text       start:0x02090c88 end:0x02090ea4
 
+src/knife/comm/wm_get_state.cpp:
+    complete
+    .text       start:0x02090ea4 end:0x02090ecc
+
 src/knife/comm/wireless_manager_2.cpp:
     complete
     .text       start:0x02090ecc end:0x020912a4
@@ -6022,9 +6214,17 @@ src/knife/comm/wirelessmgr_scan.cpp:
     complete
     .text       start:0x02091464 end:0x020914a4
 
+src/knife/comm/wireless_manager_start_parent.cpp:
+    complete
+    .text       start:0x020914a4 end:0x02091738
+
 src/knife/comm/wireless_manager_endparent.cpp:
     complete
     .text       start:0x02091738 end:0x02091870
+
+src/knife/comm/wireless_manager_connect.cpp:
+    complete
+    .text       start:0x02091870 end:0x02091ba0
 
 src/knife/comm/wireless_manager_disconnect.cpp:
     complete
@@ -6037,6 +6237,10 @@ src/knife/comm/wirelessmgr_connectresult.cpp:
 src/knife/comm/wirelessmgr_query.cpp:
     complete
     .text       start:0x02091d38 end:0x02091d40
+
+src/knife/comm/wm_get_scan_result.cpp:
+    complete
+    .text       start:0x02091d40 end:0x02091d84
 
 src/knife/comm/wireless_manager_setentry.cpp:
     complete
@@ -6218,9 +6422,17 @@ src/knife/comm/singleplay_warp.cpp:
     complete
     .text       start:0x02094d08 end:0x0209554c
 
+src/knife/comm/singleplay_warpzone.cpp:
+    complete
+    .text       start:0x0209554c end:0x020956ec
+
 src/knife/comm/stub_zero_a.cpp:
     complete
     .text       start:0x020956ec end:0x020956f4
+
+src/knife/comm/singleplay_truck.cpp:
+    complete
+    .text       start:0x020956f4 end:0x02095878
 
 src/knife/comm/singleplay_enemycheck.cpp:
     complete

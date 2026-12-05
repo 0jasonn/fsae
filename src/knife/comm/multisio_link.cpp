@@ -53,7 +53,7 @@ u32 MultiSioRecvDataCheck(void *recvData) {
         multiSioWork.unk_02 |= multiSioWork.unk_03;
         return multiSioWork.unk_03;
     }
-    switch (Knife_Comm_WirelessManager_getState(manager)) {
+    switch (((Knife::Comm::WirelessManager *)(manager))->getState()) {
     case 8:
     case 0xb:
         size = ((Knife::Comm::WirelessManager *)manager)->getSharedDataSize();

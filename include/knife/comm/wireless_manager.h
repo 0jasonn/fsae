@@ -75,6 +75,10 @@ namespace Comm {
 // Native methods share the field layout used by the procedural manager API.
 class WirelessManager : private WirelessManagerWork {
 public:
+    s32 getState() const;
+    BOOL connect(const ParentInfo *parent, unsigned long size, const void *data);
+    BOOL startParent(int maxPlayers, unsigned long childDataSize, const void *userInfo, unsigned long userInfoSize);
+    const ParentInfo *getScanResult(int index) const;
     u32 getSharedDataSize() const;
     const void *getSharedData(int index) const;
     u32 getReceivedAIDs() const;
