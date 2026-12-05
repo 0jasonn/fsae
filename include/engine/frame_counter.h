@@ -21,4 +21,6 @@ typedef struct FrameCounterBlock {
 } FrameCounterBlock;
 extern FrameCounterBlock frameCounter;
 
+void BeforeTask(void);
+
 #endif

@@ -3,6 +3,8 @@
 
 #include "types.h"
 #include "engine/subtask_status.h"
+
+void subtask_dma_oam(void);
 #include "sdk/gx/gx_oam.h"
 
 // Cell animation object (NNSG2dCellAnimation); only the field read by the OAM link code is named.
@@ -78,7 +80,7 @@ void subtask_draw_tokinoshinden(s32 a, s32 b, u32 mode, u8 *buf);
 void subtask_draw_shuurenjo(s32 a, s32 b, u32 mode, u8 *buf);
 void subtask_draw_mori_key(s32 a, s32 b, u32 mode, u8 *buf);
 s32 subtask_draw_status_wallpaper(s32 layoutMode, s32 drawMode);
-void subtask_draw_player_status(u8 *bgBuffer, u8 *paletteBuffer, SUBTASK_PLAYER_WORK *status, s32 offset, u16 mode);
+extern "C" void subtask_draw_player_status(u8 *bgBuffer, u8 *paletteBuffer, SUBTASK_PLAYER_WORK *status, s32 offset, u16 mode);
 BOOL subtask_draw_oam_you(s32 x, s32 y, s32 palette, GXOamAttr *attr);
 s32 subtask_draw_oam_link(s32 x, s32 y, NNSG2dCellAnimation *anim, GXOamAttr *attr, s32 step);
 extern "C" void Knife_Message_RedrawText(s32 index, const s32 *args);

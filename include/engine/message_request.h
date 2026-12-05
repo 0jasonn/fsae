@@ -18,4 +18,6 @@ typedef struct MessageRequestWork {
 } MessageRequestWork;
 extern MessageRequestWork messageRequest; // 0x0217d384
 
+void Message(void);
+
 #endif

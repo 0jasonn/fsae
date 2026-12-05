@@ -23,7 +23,13 @@ typedef struct S32Table4 {
 typedef struct LobbyState {
     u8 unk_00[8];
     u8 playerFlags[4];          // 0x08: set on a successful colour request
-    u8 unk_0c[0x28 - 0x0c];
+    union {
+        u8 unk_0c[0x28 - 0x0c];
+        struct {
+            u8 unk_0c_prefix[0x18 - 0x0c];
+            u32 playerAvailability[4]; // 0x18: status panel enabled when at least 6
+        };
+    };
     s8 phase;                 // 0x28: lobby phase (8 when the connection is done)
     u8 unk_29;
     s16 timer;                // 0x2a: counts down in update_change_filesel, set to 2 by connectCheck

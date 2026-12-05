@@ -5,6 +5,8 @@
 
 #include "engine/entity.h"
 
+s32 GetOwnerLanguageCode(void);
+
 extern "C" {
 u8 OS_getOwnerFlag(void);
 }

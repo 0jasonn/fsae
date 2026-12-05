@@ -22,4 +22,7 @@ typedef FADE_WORK_ BlendRequest;
 
 extern BlendRequest blendRequest;
 
+void FadeInit(void);
+void FadeMain(void);
+
 #endif

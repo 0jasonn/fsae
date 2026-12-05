@@ -1,11 +1,11 @@
 #include "engine/functions.h"
 #include "global.h"
+#include "knife/app/twl.h"
 
 // Resource control, 0x02082c64 to 0x02082d68: ResourceCtrl runs the callback in data_02171e20[0], calls bgTrans for
 // each of the four BG entries that have a flag and a pointer set, then copies the buffer that is not current
 // (objAffineSet) to VRAM 0x07000000 when its flag in data_0212c50c is set.
 
-extern u32 data_02171e20[];
 #include "engine/vblank_request.h"
 extern u8 data_0212c50c[];
 #include "engine/display_state.h"
@@ -15,7 +15,7 @@ void ResourceCtrl(void) {
     void (*callback)(DISP_CTRL_ *);
     s32 other;
 
-    callback = (void (*)(DISP_CTRL_ *))data_02171e20[0];
+    callback = data_02171e20.resourceCallback;
     if (callback != 0) {
         callback(&data_0212c6f0);
     }

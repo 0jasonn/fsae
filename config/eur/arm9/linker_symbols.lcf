@@ -58,5 +58,7 @@
     RangeTableEnd = 0x020c8cfc;
     /* PM callback-list helper in the original relocated ARM9i payload. */
     func_0218a848 = 0x0218a848;
+    /* No-argument ARM9i wrapper that passes mode 1 to the shutdown path. */
+    func_0218a7b8 = 0x0218a7b8;
     /* CARD initialization entry in the same ARM9i payload (ARM). */
     func_0218aa9c = 0x0218aa9c;

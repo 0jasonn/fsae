@@ -11,6 +11,7 @@
 #include "engine/misc.h"
 #include "engine/multisio_save.h"
 #include "game/fs_api.h"
+#include "game/player_flags.h"
 
 extern "C" s32 WXC_GetStateCode(void);
 extern "C" {
@@ -40,12 +41,7 @@ typedef struct SselObjTable {
 extern SselObjTable data_02171d58;
 
 // Per-player flags, 8 bytes each, starting right after GameState (enemyTypeFlags)
-typedef struct SselPlayerFlags {
-    /* 00 */ u32 flags;
-    /* 04 */ u8 unk_04;
-    /* 05 */ u8 unk_05;
-    /* 06 */ u16 unk_06;
-} SselPlayerFlags;
+typedef PlayerFlags SselPlayerFlags;
 
 extern u8 data_02171d7c[];
 // Scroll table entries (data_020dc67c): two u16 per step, copied to the stack by stagesel_scroll
@@ -54,7 +50,6 @@ typedef struct SselScrollPair {
     u16 second;
 } SselScrollPair;
 extern const SselScrollPair data_020dc67c[5];
-extern SselPlayerFlags enemyTypeFlags[];
 
 extern u8 data_0212c4d0;
 extern u8 data_0212c4b8;

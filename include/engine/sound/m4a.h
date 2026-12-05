@@ -76,6 +76,7 @@ extern char data_0211ad1c[];
 void KnifeApp_loadField20(void *self);
 void KnifeApp_TextTokenizer_initWithData(void *self, void *data, u32 size);
 void m4aSoundInit(void);
+void m4aSoundMain(void);
 void Knife_Message_TextTokenizer_finalize(void *self);
 extern char data_0211af7c[];
 void TextBox_SetDefaultHandler(void *obj, void *buffer);

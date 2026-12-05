@@ -2,6 +2,7 @@
 #define KNIFE_COMM_KNIFE_COMM_ICON_H
 
 #include "engine/functions.h"
+#include "sdk/gx/gx_oam.h"
 
 // Knife::Comm::WirelessIcon (0x0209a660 to 0x0209a7c0). Field names are provisional.
 typedef struct WirelessIcon {
@@ -17,6 +18,8 @@ typedef struct WirelessIcon {
     u8 unk_15[3];
     u32 colorType;   // 0x18: ColorType argument of initialize, indexes a 16-byte table per type
 } WirelessIcon;
+
+extern "C" BOOL Knife_Comm_WirelessIcon_updateObj(const WirelessIcon *self, GXOamAttr *oam, u16 *palette, s32 mode);
 
 // Knife::Comm::ChildInfo (0x0209a818 to 0x0209a890). Field names are provisional.
 typedef struct ChildInfo {

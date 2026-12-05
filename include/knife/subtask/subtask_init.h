@@ -12,6 +12,8 @@ extern "C" void subTask_init_obj_lang(int a, int b);
 extern "C" void Knife_Message_setPendingPtr(u32 a);
 void func_020827a8(s32 a); // C++ name _Z13func_020827a8l
 extern "C" {
+void subTaskInit(void);
+void subTaskEffect(void);
 void subTaskInit_lang(int language);
 }
 

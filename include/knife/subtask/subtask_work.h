@@ -2,12 +2,25 @@
 #define KNIFE_SUBTASK_SUBTASK_WORK_H
 
 #include "engine/functions.h"
+#include "engine/subtask_status.h"
+#include "sdk/gx/gx_oam.h"
 
 // Functions and work blocks the implementer A subtask files share (original C names where the symbols are plain).
 
 // Work block of the current subtask screen. Its type depends on the subtask (radar, raster, push start, lobby, mode
 // select, ...): users cast it to their own work struct.
 extern u8 *data_0217d348;
+
+// Work area used while drawing the status screen.
+typedef struct SubtaskStatusWork {
+    u8 unk_00[0x3e0];
+    GXOamAttr oam[16];             // 0x3e0
+    s32 oamCount;                  // 0x460
+    SUBTASK_PLAYER_WORK status[4]; // 0x464
+    u8 unk_4b4[0x51c - 0x4b4];
+    s32 indicatorCountdown;        // 0x51c
+    s32 indicatorCountdownAlt;     // 0x520
+} SubtaskStatusWork;
 
 // Work block of the subtask screens (pointer at data_0217d348); only the fields used by these files are named.
 typedef struct SubtaskPushStartWork {

@@ -65,6 +65,10 @@ src/sdk/init/init_startup_3.cpp:
     complete
     .text       start:0x02004ee8 end:0x02004fb0
 
+src/game/main.cpp:
+    complete
+    .text       start:0x02005084 end:0x02005470
+
 src/sdk/init/init_halt.cpp:
     complete
     .text       start:0x02005470 end:0x02005488

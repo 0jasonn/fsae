@@ -24,6 +24,19 @@ typedef struct SUBTASK_PLAYER_WORK {
     u32 floatValue;
 } SUBTASK_PLAYER_WORK;
 
+// Configuration passed to the status screen renderer.
+typedef struct SubtaskStatusDrawArgs {
+    s32 mode;
+    s8 panelMode[4];
+    s8 playerColor[4];
+    s8 playerFlag[4];
+    s8 palette[4];
+    s16 xOffset;
+} SubtaskStatusDrawArgs;
+
+extern s32 data_02126a34; // vertical spacing of player panels in cells
+extern const s32 data_020ded84[2];
+
 // Wireless member records: comWork.recv[] (ComPacket, engine/com_work.h).
 #include "engine/com_work.h"
 
@@ -35,6 +48,7 @@ typedef struct SUBTASK_PLAYER_WORK {
 
 extern "C" {
 void GetSubtaskPlayerStatus(int playerIndex, SUBTASK_PLAYER_WORK *status);
+void subtask_draw_status(const SubtaskStatusDrawArgs *args);
 }
 s8 subtask_getFlag(u32 index);
 

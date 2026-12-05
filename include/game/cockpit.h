@@ -6,6 +6,7 @@
 #include "game/cockpitdata.h"
 
 void CockpitUpdate(void);                // original CockpitUpdate()
+void CockpitScreenSwap(void);
 void cockpit_obj_set(u8 index);          // original cockpit_obj_set(unsigned char)
 void bg_trans_body(void);                // original bg_trans_body()
 extern "C" void func_02027778(void);     // dsd name, empty function (bx lr), symbol is plain

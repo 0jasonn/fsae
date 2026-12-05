@@ -69,4 +69,7 @@ typedef struct ComWork {
 } ComWork;
 extern ComWork comWork; // 0x0212c9a8
 
+void ComMain(void);
+void ComUpdate(void);
+
 #endif
