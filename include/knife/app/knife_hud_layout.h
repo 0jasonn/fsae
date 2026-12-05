@@ -2,6 +2,7 @@
 #define KNIFE_APP_KNIFE_HUD_LAYOUT_H
 
 #include "types.h"
+#include "sdk/runtime/cxx_exception.h"
 #include "knife/app/knife_interp.h"
 #include "knife/app/knife_hud.h"
 
@@ -70,8 +71,6 @@ extern const u8 data_020ddca4[];
 extern const KnifeHudEquipOffset data_020ddcd8[];
 extern const u32 *const data_0211c700[];
 
-void Frame_LoopC7b8(void *array, s32 count, u32 size, void *ctor, void *dtor); // array constructor helper
-extern "C" void Frame_LoopC868(void *array, s32 count, u32 size, void *dtor);            // array destructor helper
 #include "engine/cockpit_state.h"
 
 // Members of HudManager that are not declared in game/knife_hud.h yet (C linkage, the object is the first argument)

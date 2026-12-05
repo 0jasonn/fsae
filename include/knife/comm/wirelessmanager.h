@@ -2,6 +2,7 @@
 #define KNIFE_COMM_WIRELESSMANAGER_H
 
 #include "types.h"
+#include "sdk/runtime/cxx_exception.h"
 #include "knife/comm/wm_work.h"
 #include "knife/comm/wm_irq.h"
 
@@ -27,12 +28,7 @@ extern char data_0211b230[];  // the name passed to handleResult by update_paren
 extern char data_0211b260[];  // the name passed to handleResult by update_child (rodata)
 extern char data_0211b254[];  // the name passed to handleResult by update_idle2child (rodata)
 
-// Frame helpers of the scope cleanup: the array constructor (C++ linkage, _Z14Frame_LoopC7b8PvlmS_S_) and the array
-// destructor (plain name).
-void Frame_LoopC7b8(void *array, s32 count, u32 size, void *ctor, void *dtor);
-
 extern "C" {
-void Frame_LoopC868(void *array, s32 count, u32 size, void *dtor);
 void *Knife_Comm_WirelessManager_dtor_WirelessManager_0923fc(void *self);
 void Knife_Comm_WirelessManager_stepNextChannel(void *self);
 BOOL Knife_Comm_WirelessManager_setEntry(void *self, BOOL flag);

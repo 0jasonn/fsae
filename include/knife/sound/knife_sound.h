@@ -2,6 +2,7 @@
 #define KNIFE_SOUND_KNIFE_SOUND_H
 
 #include "types.h"
+#include "sdk/runtime/cxx_exception.h"
 
 // Knife::Sound slot type (Knife::Sound::SequenceHandle, 0x1c bytes). Polymorphic: its vtable (data_0211ab98) is
 // slot 0/1 dtor, slot 2 isValid, slots 3-6 forward to the sequence player at +0x18. Only the call sites are
@@ -63,7 +64,6 @@ void *SndHeap_CreateRecord(void *base, u32 size);
 void func_0208bcd4(void *self);                                              // base ctor, sets the base vtable
 void knifeSoundNop1(void *self);                                              // base dtor, empty
 KnifeSoundSequenceHandle *Knife_Sound_SequenceHandle_dtor_SequenceHandle_08c45c(KnifeSoundSequenceHandle *self); // Knife_Sound_SequenceHandle_dtor_SequenceHandle_08c45c
-void Frame_LoopC868(void *array, s32 count, u32 size, void *dtor);            // array destructor helper
 void func_020c050c(void *p);
 void SndVoiceRef_SetTempo(void *player);
 void Menu_SetRefByte41(void *player);
