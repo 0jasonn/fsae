@@ -23,8 +23,8 @@ public:
     virtual s32 isValid(void) const;
 
     void finalize(void);
-    BOOL play(NNSSndWaveFormat format, const void *data, s32 channel, s32 loopStart, s32 loopEnd, s32 loopCount,
-              s32 volume, s32 pitch, s32 pan);
+    BOOL play(NNSSndWaveFormat format, const void *data, int channel, int loopStart, int loopEnd, int loopCount,
+              int volume, int pitch, int pan);
     void setVolume(s32 volume);
     void setPan(s32 pan);
     void setStop(void);

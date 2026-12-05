@@ -21,7 +21,12 @@ typedef struct TwlState {
     u8 padding09[3];
     u8 exitCallback[0x10];                  // 0x0c
 } TwlState;
-extern TwlState data_02171e20;
+extern u32 data_02171e20[];
+
+// Typed view of the word-addressed boot-state storage.
+inline TwlState &GetTwlState(void) {
+    return *(TwlState *)data_02171e20;
+}
 extern u32 data_02171e2c;   // 16-byte exit-callback object at data_02171e20 + 0xc
 
 

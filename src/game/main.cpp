@@ -82,15 +82,15 @@ int main(void) {
     s32 rate = 0;
     s32 deferredOam = 0;
     for (;;) {
-        if (data_02171e20.shutdownState == 1) {
-            if (++data_02171e20.shutdownCounter >= 2) data_02171e20.shutdownState = 4;
+        if (GetTwlState().shutdownState == 1) {
+            if (++GetTwlState().shutdownCounter >= 2) GetTwlState().shutdownState = 4;
         }
-        if (data_02171e20.shutdownState == 4) func_0218a7b8();
+        if (GetTwlState().shutdownState == 4) func_0218a7b8();
         OS_WaitVBlankIntr();
         ((Knife::PowerManager *)Knife_GetPowerManager())->update();
         Knife_Comm_WirelessManager_update(manager);
-        state = Knife_Comm_WirelessManager_getState(manager);
-        if (data_02171e20.shutdownState == 0) {
+        state = ((Knife::Comm::WirelessManager *)manager)->getState();
+        if (GetTwlState().shutdownState == 0) {
             localPlayerIndex = GetMyPlayerNo();
             if (localPlayerIndex >= 4) {
                 localPlayerIndex = 0;
@@ -102,14 +102,14 @@ int main(void) {
         Knife_Comm_WirelessIcon_updateObj((WirelessIcon *)((u8 *)KnifeApp_getInstance() + 4),
                                           (GXOamAttr *)0x07000400, (u16 *)0x050007f4,
                                           (s32)Knife_Message_getPendingPtr());
-        if (state > 0 && data_02171e20.shutdownState == 1) {
-            data_02171e20.shutdownState = 2;
+        if (state > 0 && GetTwlState().shutdownState == 1) {
+            GetTwlState().shutdownState = 2;
             data_0212c4fc[0] = 1;
         }
-        if (data_02171e20.shutdownState == 2) {
+        if (GetTwlState().shutdownState == 2) {
             if (func_02090ecc(manager)) continue;
             if (state == 0) {
-                data_02171e20.shutdownState = 1;
+                GetTwlState().shutdownState = 1;
                 continue;
             }
             Knife_Comm_WirelessManager_turnOff(manager);

@@ -4,6 +4,7 @@
 #include "engine/sound/m4a.h"
 #include "engine/knife_tokenizer.h"
 #include "knife/app/knife_app.h"
+#include "knife/comm/wireless_manager.h"
 
 // KnifeApp::getZelmapResource (0x0208de38) and KnifeApp::isWirelessMode (0x0208de54).
 extern u8 *data_02171e14;
@@ -32,7 +33,7 @@ int KnifeApp_isWirelessMode(void *a) {
         return 1;
     }
     if (*(u32 *)(manager + 0x1c9c) != 0) {
-        return Knife_Comm_WirelessManager_getState(manager) != 0;
+        return ((Knife::Comm::WirelessManager *)(manager))->getState() != 0;
     }
     return 0;
 }

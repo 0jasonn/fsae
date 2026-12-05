@@ -14,6 +14,7 @@
     DmaWaitFast = 0x0218947c;
     func_02189338 = 0x02189338;
     func_0218a5b8 = 0x0218a5b8;
+    func_0218a804 = 0x0218a804;
     /* Linker-defined stack sizes that the OS arena code loads from literal pools. */
     SDK_IRQ_STACKSIZE = 0x400;
     SDK_SYS_STACKSIZE = 0;

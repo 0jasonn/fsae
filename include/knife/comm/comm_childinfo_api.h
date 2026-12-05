@@ -7,6 +7,7 @@
 
 extern "C" {
 void *Knife_Comm_ChildInfo_ChildInfo(void *self);
+void Knife_Comm_ChildInfo_cleanup(void *self); // src/knife/comm/knife_comm_a2.cpp (0x0209a854)
 }
 
 #endif

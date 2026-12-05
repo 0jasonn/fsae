@@ -5,5 +5,17 @@
   "wm_received_data.o": [
     "_ZNK5Knife4Comm15WirelessManager13getSharedDataEi",
     "_ZNK5Knife4Comm15WirelessManager15getReceivedAIDsEv"
+  ],
+  "wm_get_state.o": [
+    "_ZNK5Knife4Comm15WirelessManager8getStateEv"
+  ],
+  "wm_get_scan_result.o": [
+    "_ZNK5Knife4Comm15WirelessManager13getScanResultEi"
+  ],
+  "wireless_manager_connect.o": [
+    "_ZN5Knife4Comm15WirelessManager7connectEPKNS0_10ParentInfoEmPKv"
+  ],
+  "wireless_manager_start_parent.o": [
+    "_ZN5Knife4Comm15WirelessManager11startParentEimPKvm"
   ]
 }

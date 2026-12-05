@@ -3,6 +3,7 @@
 
 #include "engine/functions.h"
 #include "engine/player.h"
+#include "actor/object/set53_move3.h"
 
 // set53 (the rowing boat): the boat seat object rides on its parent and carries two riders
 typedef struct Vars_Set53 {
@@ -14,11 +15,7 @@ typedef struct Vars_Set53 {
     /* 6e */ u16 strokeAccel;   // added to the parent's speed each frame of the stroke
 } Vars_Set53;
 
-// The boat hull (parent of the seat)
-typedef struct Vars_Set53Hull {
-    /* 00 */ u8 unk_00[0x6c];
-    /* 6c */ u32 speed;         // capped at 0x200
-} Vars_Set53Hull;
+// The boat hull (parent of the seat): Vars_Set53Hull, declared in set53_move3.h
 
 extern const s8 data_020db878[][2]; // rider x offsets, two per animation state
 extern const s8 data_020db888[][2]; // rider y offsets, two per animation state

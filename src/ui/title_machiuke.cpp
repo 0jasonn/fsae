@@ -9,6 +9,7 @@
 #include "engine/multisio_save.h"
 #include "engine/string16_copy.h"
 #include "game/keyread.h"
+#include "knife/comm/wireless_manager.h"
 
 // Connection data sent to the parent with Knife::Comm::WirelessManager::connect (0x34 bytes are sent; the name, the
 // packed status bits and the rupee value are the start of the member record that ends up in comWork.recv[]).
@@ -78,7 +79,7 @@ void title_machiuke(void) {
         }
         return;
     }
-    state = Knife_Comm_WirelessManager_getState(manager);
+    state = ((Knife::Comm::WirelessManager *)(manager))->getState();
     if (func_02090ecc(manager)) {
         return;
     }
@@ -87,7 +88,7 @@ void title_machiuke(void) {
         while (state != 0) {
             OS_WaitVBlankIntr();
             Knife_Comm_WirelessManager_update(manager);
-            state = Knife_Comm_WirelessManager_getState(manager);
+            state = ((Knife::Comm::WirelessManager *)(manager))->getState();
         }
         data_0212c4dc--;
         MachiukeStop();
@@ -101,13 +102,13 @@ void title_machiuke(void) {
     } else if (state == 5) {
         parentCount = Knife_Comm_WirelessManager_getMaxParents(manager);
         for (i = 0; i < parentCount; i++) {
-            parent = Knife_Comm_WirelessManager_getScanResult(manager, i);
+            parent = (void *)((Knife::Comm::WirelessManager *)(manager))->getScanResult(i);
             if (parent != NULL) {
                 Knife_Comm_WirelessManager_reset(manager);
                 while (state != 2) {
                     OS_WaitVBlankIntr();
                     Knife_Comm_WirelessManager_update(manager);
-                    state = Knife_Comm_WirelessManager_getState(manager);
+                    state = ((Knife::Comm::WirelessManager *)(manager))->getState();
                 }
                 func_0200a3c8(info.name, SELECTED_ENTRY.str08);
                 info.bits.b0 = 0;
@@ -123,7 +124,7 @@ void title_machiuke(void) {
                 info.value = SELECTED_ENTRY.w18;
                 info.bits.b30 = 0;
                 info.bits.b23 = SELECTED_ENTRY.b48;
-                if (!Knife_Comm_WirelessManager_connect(manager, parent, 0x34, &info)) {
+                if (!((Knife::Comm::WirelessManager *)(manager))->connect((const Knife::Comm::ParentInfo *)parent, 0x34, &info)) {
                     SoundReq(0x40);
                 } else {
                     SoundReq(0x3e);

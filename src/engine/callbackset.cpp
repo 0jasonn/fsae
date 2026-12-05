@@ -7,5 +7,5 @@
 
 // func_02082c54 (0x02082c54)
 void func_02082c54(void *fn) {
-    data_02171e20.resourceCallback = (void (*)(DISP_CTRL_ *))fn;
+    GetTwlState().resourceCallback = (void (*)(DISP_CTRL_ *))fn;
 }

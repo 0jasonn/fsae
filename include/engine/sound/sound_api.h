@@ -7,6 +7,7 @@
 
 extern "C" {
 void volumeSet(u32 volume);
+void PlSoundReq(Entity *e, u32 sound); // 0x02076f6c
 }
 
 #endif

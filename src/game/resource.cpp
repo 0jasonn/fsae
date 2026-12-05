@@ -15,7 +15,7 @@ void ResourceCtrl(void) {
     void (*callback)(DISP_CTRL_ *);
     s32 other;
 
-    callback = data_02171e20.resourceCallback;
+    callback = GetTwlState().resourceCallback;
     if (callback != 0) {
         callback(&data_0212c6f0);
     }

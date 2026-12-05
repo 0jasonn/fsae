@@ -54,4 +54,8 @@ void i_restoreGfxSettings(void);
 s32 runManual(void);
 }
 
+#include "sdk/tp/tp.h"
+extern s32 data_0212c524;               // master brightness value written to MASTER_BRIGHT by DispCtrlSet
+extern TpCalibrateParam data_0212c57c;    // touch panel calibration read at boot
+
 #endif

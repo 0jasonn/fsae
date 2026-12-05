@@ -173,6 +173,10 @@ public:
     u32 size;                      // 0x08: bytes
 };
 
+// Full-width conversion: one character (0x0208fc84, fullwidth.cpp) and a whole text (0x0208fca8)
+s32 convertToFullWidth(s32 character);
+u32 convertToFullWidth(void *out, u32 outSize, const ICharacterEncodingScheme *dstCes, const Text *text);
+
 }
 }
 extern "C" Knife::Message::Text *Knife_Message_Text_Text(Knife::Message::Text *self, const u16 *str);

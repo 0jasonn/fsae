@@ -14,6 +14,7 @@ extern char data_0211b0c4[];
 extern char data_0211b180[];  // the name passed to handleResult for WM_SetEntry (rodata)
 extern char data_0211b130[];  // name for handleResult after WM_EndDataSharing (rodata)
 extern char data_0211b144[];  // name for handleResult after WM_EndMP (rodata)
+extern char data_0211b11c[];  // the name passed to handleResult after WM_MeasureChannel (startParent)
 extern char data_0211b0dc[];
 extern char data_0211b0e8[];
 extern char data_0211b0f4[];
@@ -38,8 +39,6 @@ BOOL Knife_Comm_WirelessManager_setEntry(void *self, BOOL flag);
 BOOL Knife_Comm_WirelessManager_reset(void *self);
 void Knife_Comm_WirelessManager_update(void *self);
 s32 Knife_Comm_WirelessManager_getMaxParents(void *self);
-void *Knife_Comm_WirelessManager_getScanResult(void *self, s32 index); // getScanResult(int) const
-BOOL Knife_Comm_WirelessManager_connect(void *self, const void *parent, u32 size, const void *data); // connect(ParentInfo const *, unsigned long, void const *)
 u32 WM_SetEntry(void *callback, BOOL flag);
 s32 WM_StartMP(void *callback, void *recvBuf, u16 recvSize, void *sendBuf, u16 sendSize, s32 flag);
 void Knife_Comm_WirelessManager_callback_WM_StartMP(void *result);

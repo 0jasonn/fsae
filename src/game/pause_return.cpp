@@ -4,6 +4,7 @@
 #include "game/pause_req.h"
 #include "knife/comm/comerror_work.h"
 #include "game/pause_req.h"
+#include "knife/comm/wireless_manager.h"
 
 // pause_return_to_title() (0x020543ac): runs once the fade is over. In wireless play it first closes the session
 // (turnOff, or waits while the manager is busy or in states 3, 0xd and 0xf) and marks the pause as closing the link;
@@ -19,7 +20,7 @@ void pause_return_to_title(void) {
     }
     if (KnifeApp_isWirelessMode(KnifeApp_getInstance())) {
         manager = func_020909c8();
-        state = Knife_Comm_WirelessManager_getState(manager);
+        state = ((Knife::Comm::WirelessManager *)(manager))->getState();
         if (func_02090ecc(manager)) {
             return;
         }

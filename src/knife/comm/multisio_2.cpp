@@ -2,6 +2,7 @@
 #include "engine/local_player_index.h"
 #include "global.h"
 #include "knife/comm/multisio.h"
+#include "knife/comm/wireless_manager.h"
 
 // Send side of the wireless link (0x0204f1c0): packs the packet header bits from the selected table entry.
 
@@ -45,7 +46,7 @@ void MultiSioSendDataSet(void *a) {
         multiSioWork.sendFlag = 1;
         return;
     }
-    state = Knife_Comm_WirelessManager_getState(manager);
+    state = ((Knife::Comm::WirelessManager *)(manager))->getState();
     if (state != 8 && state != 0xb) {
         return;
     }

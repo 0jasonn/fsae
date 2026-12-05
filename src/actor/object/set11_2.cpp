@@ -2,11 +2,11 @@
 #include "global.h"
 #include "engine/player.h"
 #include "actor/object/setcommon.h"
+#include "actor/object/set11.h"
 
 // Set11 actor, second unit (module set11). Address -> name:
 //   0x02063678 set11_move, 0x020637c8 set11_break (original names)
 
-extern u16 scrollArgs[];                 // scale x, scale y, rotation for ObjAffineSet2
 extern const s16 set11_scaleTable[];     // (x, y) pairs indexed by subtimer, was set11_scaleTable
 
 void set11_move(Entity *e) {

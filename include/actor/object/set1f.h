@@ -6,11 +6,11 @@
 
 // Set1f actor tables (renamed in scratch/agentF/renames.txt).
 extern const EntityFunc set1f_actions[];  // set1f_actions, indexed by e->action
-extern const u8 set1f_typeOffset[];       // set1f_typeOffset, added to e->unk_20 by type
+extern u8 set1f_typeOffset[];             // set1f_typeOffset, added to e->unk_20 by type (non-const: a const view hoists the load)
 extern const s8 set1f_zTable[];           // set1f_zTable, 8 entries, z offsets cycled by timer
 
 
-// Unnamed callee (original address 0x02025d8c, size 0x10), returns a 4-bit value for spriteSettings.
-extern "C" u32 Cockpit_GetTableByte(u8 type);
+u8 Cockpit_GetTableByte(s32 index); // 0x02025d8c, original Cockpit_GetTableByte(long) (C++ linkage, src/game/item.cpp)
+void set1f_init(Entity *e);         // 0x02059fd8
 
 #endif

@@ -3,6 +3,7 @@
 #include "ui/widget/uiobject.h"
 #include "ui/groupselectuiview.h"
 #include "knife/comm/comm_parentinfo.h"
+#include "knife/comm/wireless_manager.h"
 
 // Functions in this file (original names from the debug build):
 //   groupSelectUIView::clearRoom (0x020b0d58)
@@ -38,7 +39,7 @@ void groupSelectUIView::updateScan(void) {
     }
     scanCount = Knife_Comm_WirelessManager_getMaxParents(manager);
     for (scanIndex = 0; scanIndex < scanCount; scanIndex++) {
-        scanResult = Knife_Comm_WirelessManager_getScanResult(manager, scanIndex);
+        scanResult = (void *)((Knife::Comm::WirelessManager *)(manager))->getScanResult(scanIndex);
         if (scanResult != NULL) {
             players = ((const Knife::Comm::ParentInfo *)scanResult)->getCurrentPlayers();
             infoSize = ((const Knife::Comm::ParentInfo *)scanResult)->getUserGameInfoSize();

@@ -26,6 +26,10 @@ extern u32 data_02171d20[];                   // resource ids, indexed by effect
 
 void *KnifeApp_getInstance(void);
 
+void open_idle(Entity *e);      // 0x0205c08c
+void copy_appear(Entity *e);    // 0x0205c204
+void langCursor(Entity *e);     // 0x0205c7b0
+void option_dialog(Entity *e);  // 0x0205c84c
 void miniPanelPatSet(Entity *e);
 // Option panel helper at 0x0205c770 (star_adjust). Moves the entity's sprite by (a, b) in steps.
 void star_adjust(Entity *e, s16 a, s16 b);

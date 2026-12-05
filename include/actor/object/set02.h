@@ -16,7 +16,9 @@ typedef struct Set02Setup {
     u8 bitsA;
     u8 bitsB;
 } Set02Setup;
-extern const Set02Setup set02_setupTable[]; // data_0211566c
+extern Set02Setup set02_setupTable[];       // data_0211566c (non-const: the loads stay between the stores)
+
+void set02_init(Entity *e); // 0x0205a0d0
 
 
 #endif

@@ -6,7 +6,9 @@
 
 // set53 (the rowing boat): fields of the hull. Its child (0x58) is the seat, whose riders sit at 0x64 and 0x68.
 typedef struct Vars_Set53Hull {
-    /* 00 */ u8 unk_00[0x6c];
+    /* 00 */ u8 unk_00[0x64];
+    /* 64 */ u8 grabTimer[4];   // per player: frames the player has stood at the seat (set53_move boards the player after 10)
+    /* 68 */ u8 unk_68[4];
     /* 6c */ u32 speed;          // 8.8 pixels per frame, capped at 0x200 by the rowing, slowed by 0x20 per frame
     /* 70 */ u16 savedX;         // position before the last drift
     /* 72 */ u16 savedY;

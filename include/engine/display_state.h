@@ -23,7 +23,10 @@ typedef struct DISP_CTRL_ {
     /* 04 */ u16 savedFlags; // copy of displayFlags (written by makemap_30, restored by multiplay_startdemo)
     /* 06 */ u8 unk_06[2];
     /* 08 */ DispBg bg[4];
-    /* 38 */ u8 unk_38[0x20];
+    /* 38 */ s16 bg2Matrix[4]; // BG2PA..BG2PD
+    /* 40 */ u16 bg2Origin[4]; // BG2X, BG2Y (low/high halves)
+    /* 48 */ s16 bg3Matrix[4]; // BG3PA..BG3PD
+    /* 50 */ u16 bg3Origin[4]; // BG3X, BG3Y (low/high halves)
     /* 58 */ u16 win0H;      // WIN0H; also the first span word of the HBlank window table (circle/triangle windows)
     /* 5a */ u16 win1H;      // WIN1H (guess)
     /* 5c */ u16 win0V;      // WIN0V

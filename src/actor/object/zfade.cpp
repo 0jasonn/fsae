@@ -20,24 +20,11 @@ typedef struct ZfadeEntry {
     /* 12 */ u16 windowB;
 } ZfadeEntry;
 
-typedef struct Vars_Zfade {
-    /* 00 */ u8 unk_00[0x76];
-    /* 76 */ s16 duration;   // divisor of the blend step
-    /* 78 */ u8 unk_78;
-    /* 79 */ s8 accel2;      // per-frame change of vel2
-    /* 7a */ s8 vel2;        // second velocity
-    /* 7b */ u8 accum;       // accumulates vel2, passed to MakeTriangleWindow
-    /* 7c */ s8 accel;       // per-frame change of vel
-    /* 7d */ s8 vel;         // velocity
-    /* 7e */ s16 phase;      // counts from the start value, 0x1f4 is the upper limit
-} Vars_Zfade;
-
 extern const ZfadeEntry zfadeTable[];        // zeldaFadeTable, indexed by e->type
 #include "engine/map_state.h"
+#include "actor/object/zfade.h"
 extern u8 data_02171d1c;                     // 1 while no fade partner is active
-extern const EntityFunc zfade_typeHandlers[]; // zfade_typeHandlers, indexed by e->type
 
-void zfade_move(Entity *e);
 
 void zfadeDispatch(Entity *e) {
     zfade_typeHandlers[e->type](e);

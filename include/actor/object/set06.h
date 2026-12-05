@@ -17,4 +17,7 @@ typedef struct Vars_Set06 {
     /* 6c */ u16 cellId; // id passed to RewCell
 } Vars_Set06;
 
+void Set06(Entity *e);      // 0x02060a9c
+void set06_init(Entity *e); // 0x02060ab8
+
 #endif

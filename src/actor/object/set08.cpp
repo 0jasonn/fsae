@@ -15,9 +15,9 @@ typedef struct Vars_Set08 {
 #include "engine/map_state.h"
 extern const EntityFunc data_020d92c0[]; // indexed by e->action
 #include "engine/em12_type_masks.h"
+#include "actor/object/door.h"
 
 void doorCheck(Entity *e);
-void srchDoor(Entity *e);
 void rewHalf(Entity *e);
 void set6b_rewDoor(Entity *e);
 

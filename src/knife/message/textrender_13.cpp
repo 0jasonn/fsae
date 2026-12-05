@@ -3,6 +3,7 @@
 #include "knife/comm/multisio.h"
 
 #include "engine/com_work.h"
+#include "knife/comm/wireless_manager.h"
 extern const u16 data_020de6f8[]; // empty string
 
 #define BG_CNT(addr) (*(volatile u16 *)(addr))
@@ -20,7 +21,7 @@ void Knife_Message_TextRenderer_getPlayerName(Knife::Message::TextRenderer *self
 
     if (KnifeApp_isWirelessMode(KnifeApp_getInstance())) {
         manager = func_020909c8();
-        s32 state = Knife_Comm_WirelessManager_getState(manager);
+        s32 state = ((Knife::Comm::WirelessManager *)(manager))->getState();
         count = 0;
         if (state == 8 || state == 0xb) {
             count = Knife_Comm_WirelessManager_getLinkLevel(manager);

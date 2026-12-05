@@ -9,4 +9,7 @@ typedef struct Vars_NamePlate {
     /* 67 */ u8 hideMask; // set to 0xff on init
 } Vars_NamePlate;
 
+void namePlate(Entity *e);      // 0x0205b9a4
+void namePlate_init(Entity *e); // 0x0205b9c0
+
 #endif

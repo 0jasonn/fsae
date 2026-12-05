@@ -108,7 +108,6 @@ extern const RoomUiIndexTable data_020ded24;
 
 extern "C" u32 Knife_Message_getCESObject_021770b4(const void *a);
 extern "C" BOOL Knife_Comm_WirelessManager_requestEndScan(void *manager);
-extern "C" s32 Knife_Comm_WirelessManager_getState(void *manager);
 
 // Text render target of a pane (Knife::Message render target, only the fields the room drawing reads)
 typedef struct TextRenderTarget {
