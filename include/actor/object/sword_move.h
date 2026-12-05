@@ -6,6 +6,8 @@
 // Sword actor helpers called by sword_move
 extern const s8 swordSpawnOffsets[]; // 0x020dc73c, (dx, dy) pair per sword animation frame (Entity::unk_21)
 
+void sword_init(Entity *e);              // 0x0207af94 (sword_init(OBJ_WORK_*), C++ linkage)
+
 extern "C" {
 void swordEvent(Entity *e);            // 0x0207b908
 }

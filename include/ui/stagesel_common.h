@@ -76,7 +76,7 @@ extern u8 data_0212cebf[];
 extern const u8 data_020dc707[];
 void tama00_hajikiInit(Entity *e);
 void tama04_hajikiInit(Entity *e);
-void kabutowari(Entity *e);
+extern "C" void kabutowari(Entity *e); // 0x0207b400, src/actor/object/kabuto_2.cpp (plain symbol)
 u8 GetRandomTakara(u8 **list, u8 type);
 void set_takara2(u8 kind, u16 value, Entity *e);
 extern const EntityFunc data_020dc71c[]; // sword action table, indexed by e->action

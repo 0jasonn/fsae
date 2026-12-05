@@ -2,6 +2,8 @@
 #include "engine/local_player_index.h"
 #include "global.h"
 #include "actor/object/setcommon.h"
+#include "actor/object/setwork.h"
+#include "engine/map_state.h"
 
 // Rader (radar) parent and child actors (module rader). Address -> name:
 //   0x0206305c Set10, 0x020630b0 raderParent (original names)
@@ -28,7 +30,6 @@ void raderParent(Entity *e) {
 // Rader parent, third unit (module rader). Address -> name:
 //   0x020630cc rp_init (original name)
 
-
 void rp_init(Entity *e) {
     Entity *child;
     s32 k;
@@ -53,4 +54,110 @@ void rp_init(Entity *e) {
         }
     }
     e->action++;
+}
+
+// Fields of the radar parent past the shared Entity header (file-local overlay)
+typedef struct Vars_RaderParent {
+    /* 00 */ u8 unk_00[0x68];
+    /* 68 */ u8 side[4];      // per player: side of the screen the player is off (0-7, 0xff = on screen)
+    /* 6c */ u8 sideCount[8]; // number of players off screen on each side
+    /* 74 */ u8 unk_74[4];
+    /* 78 */ u8 slot[4];      // per player: index among the players on the same side
+} Vars_RaderParent;
+
+// rp_main, 0x02063194: keeps the radar parent on the screen centre, handles the radar toggle key of the local player
+// (spawns a set object, 0xff when switching on) and classifies every other player by the screen side he is off.
+void rp_main(Entity *e) {
+    Vars_RaderParent *v = VARS(Vars_RaderParent, e);
+    u8 me;
+    s32 i;
+    s32 j;
+    u8 side;
+    Entity *target;
+
+    e->x.HALF.HI = mapState.scrollX + 0x70;
+    e->y.HALF.HI = mapState.scrollY + 0x60;
+    me = localPlayerIndex;
+    if (KnifeApp_isWirelessMode(KnifeApp_getInstance()) == 0) {
+        me = *Knife_Single_SinglePlay_GetInstance();
+    }
+    if (playerKeys[me] & 4) {
+        gameState.unk_6d = (gameState.unk_6d ^ 1) & 0xd;
+        if (!(gameState.unk_6d & 1)) {
+            GetSetWorkSp(0x2e, 0, 0);
+        }
+    } else if ((Knife_Single_SinglePlay_GetInstance()[7] & 1) ||
+               ((gameState.unk_6d & 1) && (Knife_Single_SinglePlay_GetInstance()[7] & 2))) {
+        if (gameState.unk_6d & 1) {
+            gameState.unk_6d |= 2;
+            GetSetWorkSp(0x2e, 0, 0xff);
+        } else {
+            GetSetWorkSp(0x2e, 0, 0);
+        }
+    }
+    gameState.unk_6d = (gameState.unk_6d & ~0xc) | (((gameState.unk_6d & 0xc) << 1) & 0xc);
+    for (j = 0; j < 8; j++) {
+        v->sideCount[j] = 0;
+    }
+    for (i = 0; i < gameState.playerCount; i++) {
+        if (i == me) {
+            continue;
+        }
+        target = playerWork[i].entity;
+        if (target->y.HALF.HI < mapState.scrollY - 0x10) {
+            if (target->x.HALF.HI < mapState.scrollX - 0x10) {
+                side = 7;
+            } else if (target->x.HALF.HI > mapState.scrollX + 0x110) {
+                side = 1;
+            } else {
+                side = 0;
+            }
+        } else if (target->y.HALF.HI > mapState.scrollY + 0xd0) {
+            if (target->x.HALF.HI < mapState.scrollX - 0x10) {
+                side = 5;
+            } else if (target->x.HALF.HI > mapState.scrollX + 0x110) {
+                side = 3;
+            } else {
+                side = 4;
+            }
+        } else {
+            if (target->x.HALF.HI < mapState.scrollX - 0x10) {
+                side = 6;
+            } else if (target->x.HALF.HI > mapState.scrollX + 0x110) {
+                side = 2;
+            } else {
+                side = 0xff;
+            }
+        }
+        v->side[i] = side;
+        if (side != 0xff) {
+            v->slot[i] = v->sideCount[side];
+            v->sideCount[side]++;
+        }
+    }
+}
+
+// Radar (rader) child object. Address -> name:
+//   0x020633bc raderChild (original name)
+
+extern const EntityFunc raderChildTable[]; // raderChildTable, indexed by e->action
+
+void raderChild(Entity *e) {
+    raderChildTable[e->action](e);
+    e->spriteSettings.b14 = 0;
+    e->unk_5e.b0 = 3;
+    e->spriteSettings.b30 = 1;
+}
+
+// Rader child actor, second unit (module rader). Address -> name:
+//   0x02063400 rc_init (original name)
+
+void rc_init(Entity *e) {
+    e->unk_1b = 0x15;
+    e->spriteSettings.b16 = e->type2 + 7;
+    e->action++;
+    e->timer = 8;
+    e->x.HALF.HI = 6;
+    e->y.HALF.HI = 6;
+    InitAnimationForceUpdate(e, e->type2);
 }

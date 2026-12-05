@@ -1,4 +1,5 @@
 #include "engine/functions.h"
+#include "game/cockpit.h"
 #include "engine/player.h"
 #include "global.h"
 #include "types.h"

@@ -21,6 +21,7 @@ typedef struct Vars_TamaParent {
 } Vars_TamaParent;
 
 void tama0f_storm(Entity *e);
+void tama0f_break(Entity *e); // 0x0207dc3c
 // tama0f_ruppyset has an original (mangled) name: tama0f_ruppyset(OBJ_WORK_*, unsigned char).
 void tama0f_ruppyset(Entity *e, u8 kind);
 

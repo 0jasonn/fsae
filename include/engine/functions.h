@@ -686,4 +686,6 @@ void Cockpit(void);  // C++ linkage (original_names.tsv)
 extern u32 data_020dfb40;
 extern u32 data_02128920;
 
+extern "C" s32 func_02083d30(s16 x, s16 y, u16 layer); // 0x02083d30, thumb (agbcc block), cell class at a map position
+
 #endif

@@ -4092,7 +4092,7 @@ src/actor/object/ashimoto.cpp:
 
 src/actor/object/set2e.cpp:
     complete
-    .text       start:0x0205a9f8 end:0x0205aae8
+    .text       start:0x0205a9f8 end:0x0205ad24
 
 src/actor/object/set51.cpp:
     complete
@@ -4208,7 +4208,7 @@ src/actor/object/set3d_init.cpp:
 
 src/actor/object/set3d_2.cpp:
     complete
-    .text       start:0x0205d0a0 end:0x0205d0ec
+    .text       start:0x0205d0a0 end:0x0205d2f8
 
 src/actor/object/set3d_3.cpp:
     complete
@@ -4253,6 +4253,10 @@ src/actor/object/set4b.cpp:
 src/actor/object/set4c.cpp:
     complete
     .text       start:0x0205e3b8 end:0x0205e3d4
+
+src/actor/object/set4c_init.cpp:
+    complete
+    .text       start:0x0205e3d4 end:0x0205e47c
 
 src/actor/object/set4c_2.cpp:
     complete
@@ -4500,11 +4504,7 @@ src/actor/object/radar_refresh.cpp:
 
 src/actor/object/rader.cpp:
     complete
-    .text       start:0x0206305c end:0x02063194
-
-src/actor/object/rader_3.cpp:
-    complete
-    .text       start:0x020633bc end:0x02063450
+    .text       start:0x0206305c end:0x02063450
 
 src/actor/object/set11.cpp:
     complete
@@ -4572,7 +4572,7 @@ src/actor/object/set14_init.cpp:
 
 src/actor/object/set14_2.cpp:
     complete
-    .text       start:0x02064964 end:0x02064a20
+    .text       start:0x02064964 end:0x02064bd0
 
 src/actor/object/set15.cpp:
     complete
@@ -4629,6 +4629,10 @@ src/actor/object/itemget_message.cpp:
 src/actor/object/set22.cpp:
     complete
     .text       start:0x02065e94 end:0x02065eb0
+
+src/actor/object/set22_init.cpp:
+    complete
+    .text       start:0x02065eb0 end:0x02065f5c
 
 src/actor/object/set22_2.cpp:
     complete
@@ -5474,6 +5478,10 @@ src/actor/object/sr_3.cpp:
     complete
     .text       start:0x020779b8 end:0x02077ce8
 
+src/actor/object/sr_4.cpp:
+    complete
+    .text       start:0x02077ce8 end:0x020781e8
+
 src/ui/stagesel.cpp:
     complete
     .text       start:0x020781e8 end:0x0207822c
@@ -5530,6 +5538,10 @@ src/actor/object/sword.cpp:
     complete
     .text       start:0x0207af58 end:0x0207af94
 
+src/actor/object/sword_init.cpp:
+    complete
+    .text       start:0x0207af94 end:0x0207b190
+
 src/actor/object/sword_move.cpp:
     complete
     .text       start:0x0207b190 end:0x0207b400
@@ -5562,9 +5574,17 @@ src/actor/object/takara_2.cpp:
     complete
     .text       start:0x0207bff8 end:0x0207c040
 
+src/actor/object/takara_setflag.cpp:
+    complete
+    .text       start:0x0207c040 end:0x0207c0c8
+
 src/actor/object/takara_3.cpp:
     complete
     .text       start:0x0207c0c8 end:0x0207c0f8
+
+src/actor/object/takara_setflag_b.cpp:
+    complete
+    .text       start:0x0207c0f8 end:0x0207c180
 
 src/actor/object/takara_4.cpp:
     complete
@@ -5649,6 +5669,10 @@ src/actor/object/tama0f_3.cpp:
 src/actor/object/tama0f.cpp:
     complete
     .text       start:0x0207db04 end:0x0207dc3c
+
+src/actor/object/tama0f_break.cpp:
+    complete
+    .text       start:0x0207dc3c end:0x0207de68
 
 src/actor/object/tama0f_2.cpp:
     complete
@@ -5742,6 +5766,10 @@ src/actor/object/tama11.cpp:
     complete
     .text       start:0x0207ff4c end:0x02080320
 
+src/actor/object/tama11_throw_init.cpp:
+    complete
+    .text       start:0x02080320 end:0x02080494
+
 src/actor/object/throw_move.cpp:
     complete
     .text       start:0x02080494 end:0x02080560
@@ -5797,6 +5825,10 @@ src/actor/object/wanwan_2.cpp:
 src/game/yousei.cpp:
     complete
     .text       start:0x02081b64 end:0x02081d3c
+
+src/actor/object/yousei_init.cpp:
+    complete
+    .text       start:0x02081d3c end:0x02081f14
 
 src/game/yousei_5.cpp:
     complete
