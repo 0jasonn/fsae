@@ -147,7 +147,7 @@ s32 func_020be66c(void *obj, u8 *flag);
 void func_020be798(void *obj);
 void KnifeApp_MessageRequest(void *self, s32 index, void *tokenizer, void *analyzer, s32 flag);
 s32 WM_StartScanEx(void *callback, void *param);
-s32 WM_StartDataSharing(void *buf, s32 kind, u16 mask, u16 param, s32 flag);
+s32 WM_StartDataSharing(void *buf, u16 kind, u16 mask, u16 param, s32 flag);
 BOOL Knife_Message_KMsgFileReader_initialize(void *self, const void *data, u32 size);
 void subTaskSetBG3Offset_reset(void);
 void func_020855bc(Entity *e); // dsd name (thumb label 0x020855bc), takes the player entity
@@ -684,5 +684,7 @@ extern u8 data_0212caf0[];
 void Cockpit(void);  // C++ linkage (original_names.tsv)
 extern u32 data_020dfb40;
 extern u32 data_02128920;
+
+extern "C" s32 func_02083d30(s16 x, s16 y, u16 layer); // 0x02083d30, thumb (agbcc block), cell class at a map position
 
 #endif

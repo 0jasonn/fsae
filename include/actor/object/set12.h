@@ -25,4 +25,6 @@ extern const u16 set12_vgroupIdsB[];          // was set12_vgroupIdsB
 #include "engine/em12_type_masks.h"
 extern const u32 flagBits[];
 
+void set12_init(Entity *e); // 0x02063870
+
 #endif

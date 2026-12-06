@@ -37,4 +37,8 @@ void CockpitInit(void);
 // Declared here for the reviewer to move into engine/functions.h (original CockpitRecovery(unsigned char, unsigned char)).
 void CockpitRecovery(u8 kind, u8 amount);
 
+void cockpit_call_check(void); // 0x02027bd0, src/game/cockpit_8.cpp
+
+void kakera_write(const u8 *kakera); // 0x0202777c, src/game/kakera.cpp
+
 #endif

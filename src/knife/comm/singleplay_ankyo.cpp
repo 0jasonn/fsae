@@ -6,7 +6,7 @@
 // 0xbfea (0x15 and 0x16 as a halfword), i.e. when the position holds another player's dark marker.
 
 // CheckAnkyo(unsigned char, OBJ_WORK_*, short, short) (0x02094a88)
-BOOL Knife_Single_SinglePlay_CheckAnkyo_094a88(void *self, u8 kind, Entity *e, s16 x, s16 y) {
+BOOL Knife_Single_SinglePlay_CheckAnkyo_094a88(void *self, u32 kind, Entity *e, s16 x, s16 y) {
     if (kind != 0x21 && kind != 0x25) {
         return FALSE;
     }

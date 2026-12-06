@@ -22,7 +22,6 @@ void Knife_Single_SinglePlay_UpdateFar(void *self, SpWorkPair *pair);
 int Knife_Single_SinglePlay_SinglePlayLogList_SetLog_09a2e0(Knife::Single::SinglePlay::SinglePlayLogList *self, const Entity *obj, u16 kind, s32 c, s16 threshold, s16 sumAddA, s16 sumAddB);
 int func_020898b4(int cell);
 int func_02083ce4(s16 x, s16 y, u16 layer);
-int func_02083d30(s16 x, s16 y, u16 layer);
 }
 
 

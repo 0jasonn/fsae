@@ -11,7 +11,7 @@ s32 FSi_GetFullPath(char *buffer, const char *path) {
     const char *archiveName;
     int nameLength;
 
-    arc = func_0200f9fc(path, NULL, (u8 *)buffer);
+    arc = FSi_ResolvePath(path, NULL, (u8 *)buffer);
     if (arc != NULL) {
         archiveName = FS_GetArchiveName(arc);
         nameLength = STD_GetStringLength(archiveName);

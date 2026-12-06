@@ -75,6 +75,7 @@ void *WmGetCommandBuffer4Arm7(void);
 u32 WMi_SendCommand(u32 command, u16 wordCount, ...);
 u32 WMi_SendCommandDirect(u16 *data, u32 size);
 void WMi_SetCallbackTable(u32 id, WmCallback callback);
+s32 WM_SetPortCallback(u16 port, WmCallback callback, void *arg); // 0x0201f3c4, src/sdk/wm/wm_port_callback.cpp
 void *WMi_GetWorkPointer(void);
 s32 WMi_CheckInitialized(void);
 s32 WMi_CheckIdle(void);

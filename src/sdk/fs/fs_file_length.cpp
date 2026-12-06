@@ -7,7 +7,7 @@ s32 FS_SetFileLength(FSFile *file, u32 length) {
 
     file->argument = &arg;
     arg = length;
-    func_0200f69c(file, 0x1f, 1);
+    FSi_SendCommand(file, 0x1f, 1);
     return file->error;
 }
 
@@ -20,5 +20,5 @@ s32 FS_OpenFileDirect(FSFile *file, FSArchive *arc, u32 bottom, u32 id, u32 top)
     args[0] = top;
     args[2] = id;
     args[3] = 0;
-    return func_0200f69c(file, 7, 1);
+    return FSi_SendCommand(file, 7, 1);
 }

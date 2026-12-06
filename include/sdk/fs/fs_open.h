@@ -16,8 +16,7 @@ typedef struct FsOpenArgs {
 extern "C" {
 s32 FsFile_OpenPath(FSFile *file, const char *path, u32 mode);
 
-// Not decompiled yet.
-FSArchive *func_0200f9fc(const char *path, u32 *resolved, u8 *buffer); // path resolver, returns the archive
+FSArchive *FSi_ResolvePath(const char *path, u32 *resolved, u8 *buffer); // path resolver, returns the archive (FSi_ResolvePath)
 }
 
 #endif

@@ -18,7 +18,7 @@ s32 FS_ReadFileAsync(FSFile *file, void *buffer, s32 length) {
     file->argument = command;
     command->a.buffer = buffer;
     command->b.word = length;
-    func_0200f69c(file, 0, 0);
+    FSi_SendCommand(file, 0, 0);
     return length;
 }
 
@@ -36,6 +36,6 @@ s32 FS_WriteFileAsync(FSFile *file, const void *buffer, u32 size) {
     file->argument = command;
     command->a.source = buffer;
     command->b.word = size;
-    func_0200f69c(file, 1, 0);
+    FSi_SendCommand(file, 1, 0);
     return size;
 }

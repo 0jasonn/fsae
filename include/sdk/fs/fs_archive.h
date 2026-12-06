@@ -44,7 +44,7 @@ typedef struct FSArchiveContext {
 #define FS_ARCHIVE_FLAG_SUSPENDING 0x40 // a suspend request is waiting for the running command
 #define FS_ARCHIVE_FLAG_UNMOUNTING 0x80
 
-// Archive interface: one handler per command number (see func_0200f068 for the argument shapes).
+// Archive interface: one handler per command number (see FSi_InvokeArchiveCommand for the argument shapes).
 typedef struct FSArchiveVtbl {
     void *command[0x23];
 } FSArchiveVtbl;

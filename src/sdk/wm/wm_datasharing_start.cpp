@@ -6,7 +6,7 @@
 // WM_StartDataSharing (0x020202d8): validates the parameters, fills the data sharing work block (the local station
 // is added to aidBitmap) and installs the port callback; a parent also marks the expected stations in every data set
 // and queues the first one (two in double mode).
-s32 WM_StartDataSharing(void *buf, s32 port, u16 aidBitmap, u16 dataLength, s32 doubleMode) {
+s32 WM_StartDataSharing(void *buf, u16 port, u16 aidBitmap, u16 dataLength, s32 doubleMode) {
     WmDataSharing *sharing = (WmDataSharing *)buf;
     s32 result;
     s32 aid;
@@ -56,7 +56,7 @@ s32 WM_StartDataSharing(void *buf, s32 port, u16 aidBitmap, u16 dataLength, s32 
         for (i = 0; i < 4; i++) {
             sharing->dataSets[i].receivedBitmap = sharing->aidBitmap & (connectedAIDs | 1);
         }
-        WM_SetPortCallback(port, (u32)WmDataSharingReceiveCallback_Parent, (u32)sharing);
+        WM_SetPortCallback(port, (WmCallback)WmDataSharingReceiveCallback_Parent, sharing);
         for (i = 0; i < (sharing->doubleMode == 1 ? 2 : 1); i++) {
             sharing->writeIndex = (sharing->writeIndex + 1) & 3;
             res = func_02020128((void *)WmDataSharingSetDataCallback, sharing, &sharing->dataSets[i],
@@ -71,7 +71,7 @@ s32 WM_StartDataSharing(void *buf, s32 port, u16 aidBitmap, u16 dataLength, s32 
         }
     } else {
         sharing->sendIndex = 3;
-        WM_SetPortCallback(port, (u32)WmDataSharingReceiveCallback_Child, (u32)sharing);
+        WM_SetPortCallback(port, (WmCallback)WmDataSharingReceiveCallback_Child, sharing);
     }
     return 0;
 }

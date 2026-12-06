@@ -78,7 +78,6 @@ extern "C" {
 BOOL Knife_Single_SinglePlay_CheckShell(void *self, Entity *e, int a);
 BOOL Knife_Single_SinglePlay_WarpPartner(void *self, PlayerData *player0, PlayerData *player1);
 BOOL Knife_Single_SinglePlay_WarpPartnerToTarget(void *self, PlayerData *player0, PlayerData *player1, s16 x, s16 y);
-int func_02083d30(s16 x, s16 y, u16 layer);  // thumb, cell class at a map position
 }
 
 #endif

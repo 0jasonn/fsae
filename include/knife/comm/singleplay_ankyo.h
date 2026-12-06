@@ -7,7 +7,7 @@
 
 // SinglePlay functions (plain names, `this` as void *).
 extern "C" {
-BOOL Knife_Single_SinglePlay_CheckAnkyo_094a88(void *self, u8 kind, Entity *e, s16 x, s16 y);
+BOOL Knife_Single_SinglePlay_CheckAnkyo_094a88(void *self, u32 kind, Entity *e, s16 x, s16 y);
 BOOL Knife_Single_SinglePlay_CheckAnkyo_094b08(void *self, PlayerData *player);
 }
 

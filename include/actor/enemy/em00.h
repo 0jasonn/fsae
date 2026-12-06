@@ -19,7 +19,6 @@ extern EntityFunc data_020cfe10[];
 extern EntityFunc data_020cfec8[];
 extern EntityFunc data_020cfe94[];
 
-extern "C" s32 func_02083d30(s16 x, s16 y, u16 layer); // dsd name (thumb label), returns a map flag
 BOOL trapAttBitCheck(Entity *e); // original trapAttBitCheck(OBJ_WORK_*), defined later in the E units
 
 extern EntityFunc data_020cfd70[];

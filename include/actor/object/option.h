@@ -34,4 +34,6 @@ void miniPanelPatSet(Entity *e);
 // Option panel helper at 0x0205c770 (star_adjust). Moves the entity's sprite by (a, b) in steps.
 void star_adjust(Entity *e, s16 a, s16 b);
 
+extern const u16 data_020d8a8c[][2]; // 0x020d8a8c, option move bounds per slot {x, y}
+
 #endif

@@ -4,7 +4,7 @@
 #include "game/zmem.h"
 #include "engine/player.h"
 
-extern "C" void kabutowari(Entity *e);
+#include "ui/stagesel_common.h"
 void kabutowari(Entity *e) {
     Entity *other;
 

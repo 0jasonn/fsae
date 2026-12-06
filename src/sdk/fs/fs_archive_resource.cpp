@@ -13,13 +13,13 @@ s32 FS_GetArchiveResource(const char *path, FSArchiveResource *resource) {
     FSArchiveResource *argument;
 
     result = 0;
-    arc = func_0200f9fc(path, NULL, NULL);
+    arc = FSi_ResolvePath(path, NULL, NULL);
     if (arc != NULL) {
         FS_InitFile(&file);
         file.arc = arc;
         file.argument = &argument;
         argument = resource;
-        result = func_0200f69c(&file, 0x1c, 1);
+        result = FSi_SendCommand(&file, 0x1c, 1);
     }
     return result;
 }

@@ -3,6 +3,7 @@
 #include "global.h"
 #include "game/ranking.h"
 #include "engine/irq.h"
+#include "actor/object/set2e.h"
 
 // Set51 actor (module set51). Address -> name:
 //   0x0205ad24 Set51 (original name), dispatches on e->type through set51_typeHandlers
@@ -13,7 +14,6 @@
 
 extern const EntityFunc set51_typeHandlers[]; // set51_typeHandlers, indexed by e->type
 extern const EntityFunc set51_childActions[]; // set51_childActions, indexed by e->action
-extern const s8 data_020d8a34[];              // vertical offset table, indexed by subtimer & 7
 
 void set51_move(Entity *e);
 
@@ -58,8 +58,6 @@ void set51_init(Entity *e) {
 
 // Set51 actor, second unit (module set51). Address -> name:
 //   0x0205ae5c set51_move (original name)
-
-extern const s8 data_020d8a34[]; // vertical offset table, indexed by subtimer & 7
 
 void set51_move(Entity *e) {
     Entity *contact;

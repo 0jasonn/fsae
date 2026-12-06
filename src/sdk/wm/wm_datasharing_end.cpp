@@ -1,6 +1,7 @@
 #include "engine/functions.h"
 #include "knife/comm/wirelessmanager.h"
 #include "game/agent.h"
+#include "sdk/wm/wm_system.h"
 
 // WM_EndDataSharing (0x02020518): stops data sharing on the given work block.
 s32 WM_EndDataSharing(void *buf) {

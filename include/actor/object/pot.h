@@ -31,6 +31,7 @@ extern const u8 grass_hitbox[];       // hitbox of a grass throw (grass_hitbox)
 
 
 void pot_init(Entity *e);   // 0x0205e9dc
+void pot_move(Entity *e);   // 0x0205eb34
 void pot_ware(Entity *e);   // 0x0205ee7c
 void pot_remove(Entity *e); // 0x0205eefc
 void pot_clash(Entity *e, Entity *other);

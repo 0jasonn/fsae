@@ -38,7 +38,7 @@ s32 FS_GetArchiveResultCode(const char *path) {
         arc = arc->next;
     }
     if (arc == NULL) {
-        arc = func_0200f9fc(path, NULL, NULL);
+        arc = FSi_ResolvePath(path, NULL, NULL);
     }
     OS_RestoreInterrupts(irqState);
     if (arc != NULL) {
@@ -57,7 +57,7 @@ s32 FS_SetCurrentDirectory(const char *path) {
 
     result = 0;
     resolved = 0;
-    arc = func_0200f9fc(path, &resolved, buffer);
+    arc = FSi_ResolvePath(path, &resolved, buffer);
     if (arc != NULL) {
         data_02128924.currentArchive = arc;
         data_02128924.currentDirectory = 0;
@@ -71,7 +71,7 @@ s32 FS_SetCurrentDirectory(const char *path) {
             args.resolved = resolved;
             args.buffer = buffer;
             args.flag = 1;
-            if (func_0200f69c(&file, 4, 1) != 0) {
+            if (FSi_SendCommand(&file, 4, 1) != 0) {
                 data_02128924.currentDirectory = args.directory;
                 STD_CopyLString(data_02128a34, (const char *)buffer, FS_PATH_LENGTH);
             }

@@ -2,9 +2,9 @@
 #include "global.h"
 #include "engine/sound/sndsys_api.h"
 #include "sdk/snd/snd_command.h"
+#include "sdk/snd/snd_channel.h"
 
 extern "C" {
-s32 SND_ReadChannelInfo(void *table, s32 index, void *entry);
 void SndSlot_ReleaseAll(s32 arg);
 void func_020c0350(void);
 void func_020c1a38(s32 value);
@@ -81,7 +81,7 @@ s32 SndSys_ReadChannelInfoCurrent(s32 index, void *entry) {
     if (table == 0) {
         return 0;
     }
-    return SND_ReadChannelInfo(table, index, entry);
+    return SND_ReadChannelInfo((const SndChannelWork *)table, index, (SndChannelInfo *)entry);
 }
 
 // SndSys_ExitStopTimer: sound exit callback (A). Runs SndSys_StopActiveTimer, stops the timer, then flushes the commands and waits for

@@ -13,7 +13,6 @@ typedef struct Vars_HeartLift {
 } Vars_HeartLift;
 
 extern const s8 heartLiftOffsetTable[]; // heartLiftOffsetTable, dx/dy pairs indexed by animationState
-extern "C" int func_02083d30(s16 x, s16 y, u16 layer);
 void nemoto_leverMove(Entity *e);
 
 #endif

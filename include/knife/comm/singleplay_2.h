@@ -19,18 +19,18 @@ typedef struct SpWorkPair {
     u16 unk_1a;
     u16 unk_1c;
     u16 unk_1e;
-    u16 unk_20;
-    u16 unk_22;
+    s16 unk_20;
+    s16 unk_22;
     s16 diffX;              // 0x24
     s16 diffY;              // 0x26
     s16 distX;              // 0x28
     s16 distY;              // 0x2a
-    u16 unk_2c;
-    u16 unk_2e;
-    u16 unk_30;
-    u16 unk_32;
-    u16 unk_34;
-    u16 unk_36;
+    s16 unk_2c;
+    s16 unk_2e;
+    s16 unk_30;
+    s16 unk_32;
+    s16 unk_34;
+    s16 unk_36;
     u8 unk_38;
     u8 unk_39;
     u8 nearFlag;            // 0x3a
@@ -57,7 +57,7 @@ void Knife_Single_SinglePlay_SinglePlayWork_PlayerChange(void *pair);
 // SinglePlayLogList::Initialize (0x0209a060), mangled in symbols.txt; this = the log list.
 void _ZN5Knife6Single10SinglePlay17SinglePlayLogList10InitializeEv(void *self);
 BOOL Knife_Single_SinglePlay_UpdateTruck(void *self, SpWorkPair *pair);
-BOOL Knife_Single_SinglePlay_WarpPartner(void *self, PlayerData *player);
+BOOL Knife_Single_SinglePlay_WarpPartner(void *self, PlayerData *player0, PlayerData *player1);
 BOOL Knife_Single_SinglePlay_WarpPartnerToTarget(void *self, PlayerData *player0, PlayerData *player1, s16 x, s16 y);
 BOOL Knife_Single_SinglePlay_UpdateStopWarp(void *self, SpWorkPair *pair);
 BOOL Knife_Single_SinglePlay_UpdateWallCheck(void *self, SpWorkPair *pair);

@@ -31,6 +31,7 @@ extern void *data_02128b3c[4];          // message storage of the queue below
 extern OsMessageQueue data_02128b4c;    // message queue of the Unicode conversion buffers
 extern u16 data_02128b6c[4][0x116];     // the four Unicode conversion buffers
 
+extern char data_020dfb44[]; // "/": appended between path components by FSi_ResolvePath
 extern char data_020dfb48[]; // "."
 extern char data_020dfb4c[]; // ".."
 extern char data_020dfb50[]; // ":": the archive name separator searched by FSi_GetSpaceToCreateDirectoryEntries

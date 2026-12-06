@@ -30,7 +30,7 @@ s32 FS_UnmountArchive(FSArchive *arc) {
         }
         FS_InitFile(&file);
         file.arc = arc;
-        func_0200f068(&file, 0x12);
+        FSi_InvokeArchiveCommand(&file, 0x12);
         arc->flag &= ~(FS_ARCHIVE_FLAG_UNMOUNTING | FS_ARCHIVE_FLAG_YIELD | FS_ARCHIVE_FLAG_MOUNTED);
     }
     OS_RestoreInterrupts(irqState);
