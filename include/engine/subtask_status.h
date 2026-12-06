@@ -49,6 +49,7 @@ extern const s32 data_020ded84[2];
 extern "C" {
 void GetSubtaskPlayerStatus(int playerIndex, SUBTASK_PLAYER_WORK *status);
 void subtask_draw_status(const SubtaskStatusDrawArgs *args);
+void subtask_draw_status_clear(void);
 }
 s8 subtask_getFlag(u32 index);
 

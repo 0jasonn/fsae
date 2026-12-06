@@ -7673,6 +7673,10 @@ src/ui/lobby_4.cpp:
     complete
     .text       start:0x020b3fcc end:0x020b4044
 
+src/engine/subtask_status_clear.cpp:
+    complete
+    .text       start:0x020b4044 end:0x020b4150
+
 src/ui/lobby_3.cpp:
     complete
     .text       start:0x020b4d68 end:0x020b4db0
