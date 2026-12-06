@@ -1,6 +1,7 @@
 #ifndef KNIFE_MESSAGE_GROUPCREATE_H
 #define KNIFE_MESSAGE_GROUPCREATE_H
 
+#include "ui/shared_menu_state.h"
 #include "engine/functions.h"
 #include "ui/groupcreateui.h"
 #include "knife/message/groupcreateui_move.h"
@@ -27,7 +28,6 @@ extern const s32 data_020de854[2]; // position of the wait dialog object (x, y i
 extern u32 opTitleState;
 #include "engine/effect_state.h"
 extern u16 data_0212c510;
-extern u8 data_021806f0[];
 
 void MachiukeStart(void);
 

@@ -1,6 +1,7 @@
 #ifndef UI_SETUPTEXT_H
 #define UI_SETUPTEXT_H
 
+#include "ui/shared_menu_state.h"
 #include "knife/message/rtinfo.h"
 #include "engine/functions.h"
 #include "ui/fileselui_view.h"
@@ -29,7 +30,6 @@ void modeSelUIView_setupTextRender(ModeSelUIView *self);
 void Knife_Message_CleanupTextRenderer(void);
 
 extern UIViewTextTarget data_02124bb4[];
-extern u8 data_021806f0[];
 extern u8 data_02124c50[];
 
 namespace Knife {

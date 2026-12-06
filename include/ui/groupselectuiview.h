@@ -9,6 +9,7 @@
 // game header does not declare yet (addRoomPane, viewWillApper) and names the bytes at 0x100 to 0x107. The reviewer
 // merges these into include/game/groupselectuiview.h.
 
+#include "ui/shared_menu_state.h"
 #include "types.h"
 #include "ui/view_motion.h"
 #include "ui/session_flags.h"
@@ -84,7 +85,6 @@ extern u8 data_0217f6dc[];
 extern u8 data_0217f6f0[];
 extern UIObject data_0217eb2c[]; // one UIObject per room, stride 0x58
 extern u8 data_0217e6f0[];       // shared UI block, the list panel start is at 0xc4c, 0xc54 and 0xc58
-extern u8 data_021806f0[];       // message and UI globals, the pointer at 0x554 leads to the text renderer buffer
 extern u8 data_021263cc[];       // text table, the pointer at 0x10 is the string of the room not found
 extern u8 data_021263dc[];       // four string pointers for the room names
 extern u8 data_021265e0[];       // Knife::Message::TextRenderSceneInfo of the group select text, message data at +0x48
