@@ -11,7 +11,6 @@
 // Pane_init(self, spec, ctx) (0x020b5578, provisional name): base constructor of the panes. Sets the vtable of Pane,
 // clears the rectangle and copies the position and the size from spec
 extern "C" void Pane_clearLinks(Pane *self);
-extern "C" Pane *Pane_init(Pane *self, const PaneSpec *spec, void *ctx);
 Pane *Pane_init(Pane *self, const PaneSpec *spec, void *ctx) {
     self->vtable = data_02126a88;
     self->posX = 0;
