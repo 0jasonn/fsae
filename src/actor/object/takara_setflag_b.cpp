@@ -9,7 +9,7 @@
 // Needs #pragma opt_propagation off (found by bf.py): without it the shift operands of 1 << bit come out swapped.
 #pragma opt_propagation off
 void takara_setWithFlagB(TakaraEntry *entry, Entity *e, u16 value) {
-    u8 bit = (entry->unk_02 >> 5 & 7) - 1;
+    u8 bit = (entry->handlerIndex >> 5 & 7) - 1;
     u8 mask = 1 << bit;
 
     if (gameState.unk_49[3] & mask) {

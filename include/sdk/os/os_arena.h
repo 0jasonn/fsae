@@ -47,7 +47,7 @@ void OS_SetArenaLo(s32 id, void *lo);
 void OS_InitArena(void);
 void OS_InitArenaEx(void);
 void *OS_GetInitArenaHi(s32 id);
-void *OS_GetInitArenaLo(s32 id); // not decompiled yet
+void *OS_GetInitArenaLo(s32 id); // 0x02018840, src/sdk/os/os_arena_init_lo.cpp
 void *OS_AllocFromArenaLo(s32 id, u32 size, u32 align);
 OsHeapCell *DLAddFront(OsHeapCell *list, OsHeapCell *cell);
 OsHeapCell *DLExtract(OsHeapCell *list, OsHeapCell *cell);

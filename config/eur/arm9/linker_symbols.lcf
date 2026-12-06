@@ -18,6 +18,8 @@
     /* Linker-defined stack sizes that the OS arena code loads from literal pools. */
     SDK_IRQ_STACKSIZE = 0x400;
     SDK_SYS_STACKSIZE = 0;
+    /* Arena base that OS_GetInitArenaLo loads from its literal pool as a relocated word (0x0d000000). */
+    data_0d000000 = 0x0d000000;
     /* Helpers outside the linked image called by FS_InitFatDriver, GX_Init (NDMA fill) and OSi_InitPrevTitleId. */
     func_02188f10 = 0x02188f10;
     func_02189350 = 0x02189350;

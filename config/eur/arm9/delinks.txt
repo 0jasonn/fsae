@@ -1093,6 +1093,10 @@ src/sdk/os/os_switch.cpp:
     complete
     .text       start:0x02017650 end:0x02017714
 
+src/sdk/os/os_thread_init.cpp:
+    complete
+    .text       start:0x02017714 end:0x02017860
+
 src/sdk/os/os_thread_create.cpp:
     complete
     .text       start:0x02017860 end:0x02017970
@@ -1192,6 +1196,10 @@ src/sdk/os/os_arena.cpp:
 src/sdk/os/os_arena_init_hi.cpp:
     complete
     .text       start:0x02018768 end:0x02018840
+
+src/sdk/os/os_arena_init_lo.cpp:
+    complete
+    .text       start:0x02018840 end:0x020188e0
 
 src/sdk/os/os_arena_2.cpp:
     complete
@@ -1308,6 +1316,10 @@ src/sdk/os/os_vram_lock.cpp:
 src/sdk/os/pair_setup.cpp:
     complete
     .text       start:0x02019b00 end:0x02019b5c
+
+src/sdk/os/os_pair_commit.cpp:
+    complete
+    .text       start:0x02019b5c end:0x02019c0c
 
 src/sdk/os/pair_restore.cpp:
     complete
@@ -2360,6 +2372,10 @@ src/actor/enemy/em0f_spdchange.cpp:
 src/actor/enemy/em0f_3.cpp:
     complete
     .text       start:0x0202e648 end:0x0202e708
+
+src/actor/enemy/em0f_daruma.cpp:
+    complete
+    .text       start:0x0202e708 end:0x0202e904
 
 src/actor/enemy/em01.cpp:
     complete
@@ -4166,6 +4182,10 @@ src/actor/object/zfade_init.cpp:
     complete
     .text       start:0x0205b768 end:0x0205b800
 
+src/actor/object/zfade_move.cpp:
+    complete
+    .text       start:0x0205b800 end:0x0205b988
+
 src/actor/object/zfade.cpp:
     complete
     .text       start:0x0205b988 end:0x0205b9a4
@@ -4804,7 +4824,7 @@ src/ui/oplogo_5.cpp:
 
 src/ui/kenhikari.cpp:
     complete
-    .text       start:0x020688f4 end:0x0206897c
+    .text       start:0x020688f4 end:0x02068bd8
 
 src/actor/object/set29.cpp:
     complete
@@ -5586,6 +5606,10 @@ src/ui/stagesel_8.cpp:
     complete
     .text       start:0x0207a790 end:0x0207a8e4
 
+src/ui/stagesel_pause.cpp:
+    complete
+    .text       start:0x0207a8e4 end:0x0207abb4
+
 src/ui/stagesel_10.cpp:
     complete
     .text       start:0x0207abb4 end:0x0207ad60
@@ -5901,6 +5925,10 @@ src/game/rupeelevel.cpp:
 src/game/yousei_2.cpp:
     complete
     .text       start:0x020820cc end:0x020826b0
+
+src/game/zelda_ram_initialize.cpp:
+    complete
+    .text       start:0x020826b0 end:0x020827a8
 
 src/game/owner.cpp:
     complete
@@ -6537,6 +6565,10 @@ src/knife/comm/singleplay_enemycheck.cpp:
 src/knife/comm/singleplay_formation.cpp:
     complete
     .text       start:0x02096110 end:0x0209625c
+
+src/knife/comm/singleplay_stopwarp.cpp:
+    complete
+    .text       start:0x02096cd4 end:0x02096e40
 
 src/knife/comm/stub_zero_b.cpp:
     complete

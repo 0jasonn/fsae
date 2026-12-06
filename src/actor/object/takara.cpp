@@ -31,7 +31,7 @@ void TakaraOpen(Entity *e, u16 id, u16 key) {
     SoundReq(0x21);
     data_0213491c = data_0213491c | flagBits[index];
     GetCellKind(id, key);
-    data_02116800[entry->unk_02 & 0x1f](entry, e, id);
+    data_02116800[entry->handlerIndex & 0x1f](entry, e, id);
     if (GetCellKind(id, key) != 0x107) {
         return;
     }

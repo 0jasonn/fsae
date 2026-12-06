@@ -96,12 +96,7 @@ extern u8 data_02140fa0[];
 extern u8 data_02150fa0[];
 extern const u32 data_021167c4[]; // pairs of (source, size) for the character graphics
 
-// Treasure chest table: 32 entries of (id, handler index, flags); searched by TakaraOpen
-typedef struct TakaraEntry {
-    /* 00 */ u16 id;
-    /* 02 */ u8 unk_02; // low 5 bits index the handler table
-    /* 03 */ u8 unk_03;
-} TakaraEntry;
+#include "game/takara.h" // TakaraEntry
 typedef void (*TakaraHandler)(TakaraEntry *entry, Entity *e, u16 id);
 extern TakaraEntry data_02134c30[32];
 extern const TakaraHandler data_02116800[];

@@ -76,6 +76,7 @@ extern OsSchedBlock data_0212991c;
 extern OsThreadInfo data_02129938;
 extern OsThread data_02129948;          // idle thread record
 extern OsThread data_02129a08;          // main thread record
+extern OsThread *data_0212993c;         // running thread word (dsd alias of data_0212991c.current)
 
 extern "C" {
 void OS_InitThread(void);

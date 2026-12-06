@@ -28,7 +28,7 @@ extern u64 data_02129cb8; // copy of the first 8 bytes of the pair buffer taken 
 // The deliver-argument module (0x02019c0c .. 0x02019d08): Pair_Restore, OS_DisableMainExArena (clears flags; the dsd name
 // does not fit what it does), Pair_GetIfEnabled, OS_IsValidDeliverArg.
 extern "C" {
-s32 Pair_Commit(void); // not decompiled yet (parked)
+s32 Pair_Commit(void); // src/sdk/os/os_pair_commit.cpp
 void OS_DisableMainExArena(void);
 BOOL OS_IsValidDeliverArg(void);
 }
