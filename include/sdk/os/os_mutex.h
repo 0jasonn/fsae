@@ -27,8 +27,8 @@ void OSi_EnqueueTail(OsThread *thread, OsMutex *mutex);
 void OSi_DequeueItem(OsThread *thread, OsMutex *mutex);
 
 OsMutex *OSi_RemoveMutexLinkFromQueue(OsMutexQueue *queue);
-// Not decompiled yet.
-void OSi_UnlockMutexCore(OsMutex *mutex, u32 type); // OSi_UnlockMutexCore (rename pending in scratch/agentC2/renames.txt)
+// Drops one lock level of a mutex of the given kind (any kind when type is 0) and wakes the waiters at level 0.
+void OSi_UnlockMutexCore(OsMutex *mutex, u32 type);
 }
 
 #endif

@@ -489,13 +489,25 @@ src/sdk/fs/fs_command_end.cpp:
     complete
     .text       start:0x0200ef44 end:0x0200f068
 
+src/sdk/fs/fs_command_dispatch.cpp:
+    complete
+    .text       start:0x0200f068 end:0x0200f3e8
+
 src/sdk/fs/fs_command_run.cpp:
     complete
     .text       start:0x0200f594 end:0x0200f69c
 
+src/sdk/fs/fs_send_command.cpp:
+    complete
+    .text       start:0x0200f69c end:0x0200f7d4
+
 src/sdk/fs/fs_current_dir.cpp:
     complete
     .text       start:0x0200f7d4 end:0x0200f9fc
+
+src/sdk/fs/fs_resolve_path.cpp:
+    complete
+    .text       start:0x0200f9fc end:0x0200fce4
 
 src/sdk/fs/fs_archive_init.cpp:
     complete
@@ -1153,6 +1165,10 @@ src/sdk/os/os_message.cpp:
     complete
     .text       start:0x02017fd4 end:0x0201832c
 
+src/sdk/os/os_unlock_mutex_core.cpp:
+    complete
+    .text       start:0x0201832c end:0x02018404
+
 src/sdk/os/os_mutex_queue.cpp:
     complete
     .text       start:0x02018404 end:0x0201844c
@@ -1409,6 +1425,10 @@ src/sdk/snd/snd_status.cpp:
     complete
     .text       start:0x0201b79c end:0x0201b7ec
 
+src/sdk/snd/snd_channel_info.cpp:
+    complete
+    .text       start:0x0201b7ec end:0x0201b968
+
 src/sdk/snd/snd_finished_tag.cpp:
     complete
     .text       start:0x0201b968 end:0x0201ba08
@@ -1612,6 +1632,10 @@ src/sdk/wm/wm_sleep.cpp:
 src/sdk/wm/wm_check_enable.cpp:
     complete
     .text       start:0x0201f39c end:0x0201f3c4
+
+src/sdk/wm/wm_port_callback.cpp:
+    complete
+    .text       start:0x0201f3c4 end:0x0201f49c
 
 src/sdk/wm/wm_mp_buffer_size.cpp:
     complete
@@ -1984,6 +2008,10 @@ src/game/cockpit_7.cpp:
 src/game/kakera.cpp:
     complete
     .text       start:0x0202777c end:0x02027800
+
+src/game/kakera_disp.cpp:
+    complete
+    .text       start:0x02027800 end:0x02027894
 
 src/game/kinomi.cpp:
     complete
@@ -3978,6 +4006,10 @@ src/actor/object/set01.cpp:
     complete
     .text       start:0x02058d50 end:0x02058fc0
 
+src/actor/object/set01_boss2.cpp:
+    complete
+    .text       start:0x02058fc0 end:0x020591a4
+
 src/actor/object/set1a.cpp:
     complete
     .text       start:0x020591a4 end:0x02059258
@@ -4190,13 +4222,17 @@ src/actor/object/lang_cursor.cpp:
     complete
     .text       start:0x0205c7b0 end:0x0205c84c
 
+src/actor/object/option_dialog.cpp:
+    complete
+    .text       start:0x0205c84c end:0x0205c9c8
+
 src/actor/object/option_5.cpp:
     complete
     .text       start:0x0205c9c8 end:0x0205caf0
 
 src/actor/object/set3c.cpp:
     complete
-    .text       start:0x0205caf0 end:0x0205ccf8
+    .text       start:0x0205caf0 end:0x0205ceec
 
 src/actor/object/set3d.cpp:
     complete
@@ -4229,6 +4265,10 @@ src/actor/object/set3e.cpp:
 src/actor/object/set3f.cpp:
     complete
     .text       start:0x0205dc90 end:0x0205dd0c
+
+src/actor/object/warpcenter.cpp:
+    complete
+    .text       start:0x0205dd0c end:0x0205de34
 
 src/actor/object/warphole.cpp:
     complete
@@ -4522,6 +4562,10 @@ src/actor/object/set12.cpp:
     complete
     .text       start:0x020637f4 end:0x02063870
 
+src/actor/object/set12_init.cpp:
+    complete
+    .text       start:0x02063870 end:0x020639a8
+
 src/actor/object/set12_2.cpp:
     complete
     .text       start:0x020639a8 end:0x02063bac
@@ -4582,6 +4626,10 @@ src/actor/object/set16.cpp:
     complete
     .text       start:0x02064bf4 end:0x02064c60
 
+src/actor/object/set16_init.cpp:
+    complete
+    .text       start:0x02064c60 end:0x02064dbc
+
 src/actor/object/set16_3.cpp:
     complete
     .text       start:0x02064dbc end:0x02064e74
@@ -4620,7 +4668,7 @@ src/actor/object/set20.cpp:
 
 src/actor/object/set21.cpp:
     complete
-    .text       start:0x02065a78 end:0x02065a94
+    .text       start:0x02065a78 end:0x02065e14
 
 src/actor/object/itemget_message.cpp:
     complete
@@ -4685,6 +4733,10 @@ src/actor/object/set25_4.cpp:
 src/actor/object/set26.cpp:
     complete
     .text       start:0x02067890 end:0x02067924
+
+src/actor/object/itemget_type0_move.cpp:
+    complete
+    .text       start:0x02067924 end:0x02067a3c
 
 src/actor/object/itemget.cpp:
     complete
@@ -5526,6 +5578,10 @@ src/ui/stagesel_4.cpp:
     complete
     .text       start:0x02079c24 end:0x02079cc0
 
+src/ui/stagesel_exit.cpp:
+    complete
+    .text       start:0x02079cc0 end:0x02079dcc
+
 src/ui/stagesel_8.cpp:
     complete
     .text       start:0x0207a790 end:0x0207a8e4
@@ -5533,6 +5589,10 @@ src/ui/stagesel_8.cpp:
 src/ui/stagesel_10.cpp:
     complete
     .text       start:0x0207abb4 end:0x0207ad60
+
+src/ui/stagesel_save.cpp:
+    complete
+    .text       start:0x0207aeec end:0x0207af58
 
 src/actor/object/sword.cpp:
     complete
@@ -5865,6 +5925,10 @@ src/engine/callbackset.cpp:
 src/game/resource.cpp:
     complete
     .text       start:0x02082c64 end:0x02082d68
+
+src/game/bg_trans.cpp:
+    complete
+    .text       start:0x02082d68 end:0x02082dbc
 
 src/game/task.cpp:
     complete

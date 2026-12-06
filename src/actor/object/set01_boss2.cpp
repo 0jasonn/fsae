@@ -1,0 +1,54 @@
+#include "engine/functions.h"
+#include "actor/object/set01.h"
+#include "actor/object/setcommon.h"
+#include "global.h"
+
+void set01_boss2(Entity *e) {
+    Entity *child;
+    const u8 *row;
+    u8 i;
+    u8 index;
+
+    if (e->timer != 0) {
+        e->timer--;
+        row = data_020d88c4 + ((VSET01(e)->stageLevel << 4) + ((e->timer & 1) << 3));
+        index = Random() & 7;
+        for (i = 0; i < 8; i++) {
+            child = GetSetWork(0, row[index], 1);
+            if (child != NULL) {
+                child->direction = (((i * 2) + (e->timer << 4)) & 0x1f) | 0x80;
+                child->speed = 0x60;
+                child->zVelocity = data_021154f0[Random() & 3] << 12;
+                ObjPosCopy(e, child);
+            }
+            index = (index + 1) & 7;
+        }
+        return;
+    }
+    if (e->type == 0x2c) {
+        child = GetSetWork(0x67, 1, 0);
+        if (child != NULL) {
+            ObjPosCopy(e, child);
+        }
+    }
+    if (e->type != 0xf) {
+        child = GetSetWork(4, 0, 0);
+    } else {
+        child = GetSetWork(0x66, 0, 0);
+    }
+    if (child != NULL) {
+        child->x.HALF.HI = data_020d8884[gameState.unk_01 * 2];
+        child->y.HALF.HI = data_020d8884[gameState.unk_01 * 2 + 1];
+        child->layer = 0x4000;
+    }
+    for (i = 0; i < 4; i++) {
+        child = GetSetWork(0, 7, 1);
+        if (child != NULL) {
+            child->x.HALF.HI = data_020d8884[gameState.unk_01 * 2];
+            child->y.HALF.HI = data_020d8884[gameState.unk_01 * 2 + 1];
+            child->layer = 0x4000;
+        }
+    }
+    em12_typeMasks[0] |= 1;
+    PutObjWork(e);
+}

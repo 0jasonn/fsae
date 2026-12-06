@@ -155,9 +155,9 @@ s32 FS_CreateFile(const char *path, u32 mode);
 s32 FS_WriteFileAsync(FSFile *file, const void *buffer, u32 size);
 s32 FSi_ReadFileDefault(FSFile *file);
 s32 FSi_WriteFileDefault(FSFile *file);
-s32 func_0200f69c(FSFile *file, u32 command, s32 blocking); // runs a command on the file
+s32 FSi_SendCommand(FSFile *file, u32 command, s32 blocking); // runs a command on the file
 s32 FSi_TranslateCommand(FSFile *file, u32 command, s32 blocking);
-s32 func_0200f068(FSFile *file, u32 command);
+s32 FSi_InvokeArchiveCommand(FSFile *file, u32 command);
 s32 FS_DeleteFile(const char *path);
 s32 FS_GetPathInfo(const char *path, void *info);
 s32 FS_CreateDirectory(const char *path, u32 mode);

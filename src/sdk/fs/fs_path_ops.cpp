@@ -14,7 +14,7 @@ s32 FS_CreateFile(const char *path, u32 mode) {
 
     result = 0;
     resolved = 0;
-    arc = func_0200f9fc(path, &resolved, buffer);
+    arc = FSi_ResolvePath(path, &resolved, buffer);
     if (arc != NULL) {
         FS_InitFile(&file);
         file.arc = arc;
@@ -22,7 +22,7 @@ s32 FS_CreateFile(const char *path, u32 mode) {
         args.resolved = resolved;
         args.buffer = buffer;
         args.extra = mode;
-        result = func_0200f69c(&file, 0x14, 1);
+        result = FSi_SendCommand(&file, 0x14, 1);
     }
     return result;
 }
@@ -37,14 +37,14 @@ s32 FS_DeleteFile(const char *path) {
 
     result = 0;
     resolved = 0;
-    arc = func_0200f9fc(path, &resolved, buffer);
+    arc = FSi_ResolvePath(path, &resolved, buffer);
     if (arc != NULL) {
         FS_InitFile(&file);
         file.arc = arc;
         file.argument = &args;
         args.resolved = resolved;
         args.buffer = buffer;
-        result = func_0200f69c(&file, 0x15, 1);
+        result = FSi_SendCommand(&file, 0x15, 1);
     }
     return result;
 }
@@ -59,7 +59,7 @@ s32 FS_GetPathInfo(const char *path, void * extra) {
 
     result = 0;
     resolved = 0;
-    arc = func_0200f9fc(path, &resolved, buffer);
+    arc = FSi_ResolvePath(path, &resolved, buffer);
     if (arc != NULL) {
         FS_InitFile(&file);
         file.arc = arc;
@@ -67,7 +67,7 @@ s32 FS_GetPathInfo(const char *path, void * extra) {
         args.resolved = resolved;
         args.buffer = buffer;
         args.extra = (u32)extra;
-        result = func_0200f69c(&file, 0x17, 1);
+        result = FSi_SendCommand(&file, 0x17, 1);
     }
     return result;
 }
@@ -82,7 +82,7 @@ s32 FS_CreateDirectory(const char *path, u32 extra) {
 
     result = 0;
     resolved = 0;
-    arc = func_0200f9fc(path, &resolved, buffer);
+    arc = FSi_ResolvePath(path, &resolved, buffer);
     if (arc != NULL) {
         FS_InitFile(&file);
         file.arc = arc;
@@ -90,7 +90,7 @@ s32 FS_CreateDirectory(const char *path, u32 extra) {
         args.resolved = resolved;
         args.buffer = buffer;
         args.extra = (u32)extra;
-        result = func_0200f69c(&file, 0x19, 1);
+        result = FSi_SendCommand(&file, 0x19, 1);
     }
     return result;
 }
@@ -105,14 +105,14 @@ s32 FS_DeleteDirectory(const char *path) {
 
     result = 0;
     resolved = 0;
-    arc = func_0200f9fc(path, &resolved, buffer);
+    arc = FSi_ResolvePath(path, &resolved, buffer);
     if (arc != NULL) {
         FS_InitFile(&file);
         file.arc = arc;
         file.argument = &args;
         args.resolved = resolved;
         args.buffer = buffer;
-        result = func_0200f69c(&file, 0x1a, 1);
+        result = FSi_SendCommand(&file, 0x1a, 1);
     }
     return result;
 }

@@ -15,7 +15,7 @@ s32 FS_OpenDirectory(FSFile *dir, const char *path, u32 mode) {
 
     result = 0;
     resolved = 0;
-    arc = func_0200f9fc(path, &resolved, buffer);
+    arc = FSi_ResolvePath(path, &resolved, buffer);
     if (arc != NULL) {
         FS_InitFile(dir);
         dir->argument = &args;
@@ -23,7 +23,7 @@ s32 FS_OpenDirectory(FSFile *dir, const char *path, u32 mode) {
         args.resolved = resolved;
         args.buffer = buffer;
         args.mode = mode;
-        if (func_0200f69c(dir, 0x20, 1) != 0) {
+        if (FSi_SendCommand(dir, 0x20, 1) != 0) {
             result = 1;
         } else {
             dir->arc = NULL;

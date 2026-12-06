@@ -17,9 +17,9 @@ extern "C" {
 s32 Knife_Message_selectionDialog_getResult(void *a);
 void func_0208b644(Entity *e);
 int func_02085294(void);
-int ZeldaFadeFlagGet(void);
 void SoundInit(void);
 }
+int ZeldaFadeFlagGet(void); // 0x0205b6f0, C++ symbol _Z16ZeldaFadeFlagGetv
 void ssel_char_scr(u8 index);
 
 // Stage select object table (data_02171d58). Fields used so far are named.

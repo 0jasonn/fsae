@@ -15,7 +15,7 @@ s32 FS_ReadDirectory(FSFile *dir, FsDirectoryEntryInfo *entry) {
     argument = entry;
     MI_CpuFill8(entry, 0, 4);
     entry->id = -1;
-    if (func_0200f69c(dir, 3, 1) != 0) {
+    if (FSi_SendCommand(dir, 3, 1) != 0) {
         result = 1;
     }
     return result;

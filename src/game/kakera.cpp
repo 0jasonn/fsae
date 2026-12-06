@@ -2,6 +2,7 @@
 #include "global.h"
 #include "types.h"
 #include "engine/cockpit_state.h"
+#include "game/cockpit.h"
 
 // Kakera HUD functions (module kakera). Original name from the debug build: kakera_write(unsigned char const*).
 

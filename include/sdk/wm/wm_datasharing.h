@@ -28,19 +28,26 @@ typedef struct WmDataSharing {
     /* 81e */ u16 unk_81e;
 } WmDataSharing;
 
-// Argument of the port receive callbacks (the SDK's WMPortRecvCallback), only the fields the data sharing reads.
+// Argument of the port receive callbacks (the SDK's WMPortRecvCallback, 0x44 bytes in WM_SetPortCallback's frame).
 typedef struct WmPortRecvCallback {
-    /* 00 */ u16 apiid;
+    /* 00 */ u16 apiid; // 0x82
     /* 02 */ u16 errcode; // 0 on success
-    /* 04 */ u16 state; // 0x15: data received; 7, 9 and 0x1a: parent notifications
-    /* 06 */ u8 unk_06[6];
+    /* 04 */ u16 state; // 0x19: port initialised (WM_SetPortCallback); 0x15: data received; 7, 9 and 0x1a: parent notifications
+    /* 06 */ u16 port;
+    /* 08 */ void *recvBuf;
     /* 0c */ u16 *data; // received data
     /* 10 */ u16 length; // length of the received data
     /* 12 */ u16 aid; // station that sent the data / was disconnected
-    /* 14 */ u8 unk_14[6];
+    /* 14 */ u8 macAddress[6];
     /* 1a */ u16 sequence;
     /* 1c */ WmDataSharing *sharing; // the work block that was passed to WM_SetPortCallback
-    /* 20 */ void *unk_20;
+    /* 20 */ u16 myAid; // WM_GetAID() at registration
+    /* 22 */ u16 connectedAids; // WM_GetConnectedAIDs() at registration
+    /* 24 */ u8 ssid[0x18];
+    /* 3c */ u16 ssidLength;
+    /* 3e */ u16 unk_3e;
+    /* 40 */ u16 maxSendSize; // data size this station may send (parent size for a parent, child size for a child)
+    /* 42 */ u16 maxRecvSize;
 } WmPortRecvCallback;
 
 extern "C" {

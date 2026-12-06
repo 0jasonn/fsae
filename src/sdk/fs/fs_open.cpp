@@ -3,8 +3,8 @@
 #include "types.h"
 #include "sdk/fs/fs_open.h"
 
-// Opens a path: the resolver (func_0200f9fc) returns the archive and fills a value and a scratch buffer. No archive
-// returns 0 at once. Otherwise the file is initialised, its argument block is passed to func_0200f69c (command 0xd,
+// Opens a path: the resolver (FSi_ResolvePath) returns the archive and fills a value and a scratch buffer. No archive
+// returns 0 at once. Otherwise the file is initialised, its argument block is passed to FSi_SendCommand (command 0xd,
 // blocking), and the result is 1 on success or 0 with the archive cleared.
 s32 FsFile_OpenPath(FSFile *file, const char *path, u32 mode) {
     u32 resolved;
@@ -15,7 +15,7 @@ s32 FsFile_OpenPath(FSFile *file, const char *path, u32 mode) {
 
     result = 0;
     resolved = 0;
-    arc = func_0200f9fc(path, &resolved, buffer);
+    arc = FSi_ResolvePath(path, &resolved, buffer);
     if (arc != NULL) {
         FS_InitFile(file);
         file->argument = &args;
@@ -23,7 +23,7 @@ s32 FsFile_OpenPath(FSFile *file, const char *path, u32 mode) {
         args.resolved = resolved;
         args.buffer = buffer;
         args.mode = mode;
-        if (func_0200f69c(file, 0xd, 1) != 0) {
+        if (FSi_SendCommand(file, 0xd, 1) != 0) {
             result = 1;
         } else {
             file->arc = NULL;

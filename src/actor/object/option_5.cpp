@@ -7,7 +7,6 @@
 //   (option_dialog at 0x0205c84c is in scratch/agentF/nonmatching; langCursor at 0x0205c7b0 too)
 
 // Per-slot dialog position {x, y} and animation bounds; the slot is effectState.slotB or effectState.panelState
-extern const u16 data_020d8a8c[][2];
 extern const u8 data_020d8a74[];
 #include "engine/multisio_save.h"
 

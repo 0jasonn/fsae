@@ -26,7 +26,7 @@ void FSi_ExecuteAsyncCommand(FSFile *file) {
         if (file == NULL) {
             return;
         }
-        if (func_0200f068(file, (file->stat >> FS_FILE_STAT_COMMAND_SHIFT) & 0xff) == 0x100) {
+        if (FSi_InvokeArchiveCommand(file, (file->stat >> FS_FILE_STAT_COMMAND_SHIFT) & 0xff) == 0x100) {
             return;
         }
         file = FSi_NextCommand(arc, 1);
@@ -47,7 +47,7 @@ void FSi_ExecuteSyncCommand(FSFile *file) {
     if ((((volatile FSFile *)file)->stat & FS_FILE_STAT_READY) != 0) {
         command = (file->stat >> FS_FILE_STAT_COMMAND_SHIFT) & 0xff;
         arc = file->arc;
-        FSi_EndCommand(file, func_0200f068(file, command));
+        FSi_EndCommand(file, FSi_InvokeArchiveCommand(file, command));
         next = FSi_NextCommand(arc, 1);
         if (next != NULL) {
             FSi_ExecuteAsyncCommand(next);

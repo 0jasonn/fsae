@@ -12,7 +12,7 @@ u32 FS_GetFileLength(FSFile *file) {
     if (FsRomFile_LengthIsZero(file, &result) == 0) {
         file->argument = &length;
         length = 0;
-        if (func_0200f69c(file, 0xf, 1) != 0) {
+        if (FSi_SendCommand(file, 0xf, 1) != 0) {
             result = length;
         }
     }
@@ -30,5 +30,5 @@ s32 FS_SeekFile(FSFile *file, s32 offset, s32 origin) {
     file->argument = args;
     args[0] = offset;
     args[1] = origin;
-    return func_0200f69c(file, 0xe, 1);
+    return FSi_SendCommand(file, 0xe, 1);
 }

@@ -22,7 +22,6 @@ void WM_DataSharingReceiveSlot(void *base, u32 index, void *src);
 void func_02084828(Entity *e);
 void *WmGetSharedDataAddress(void *base, u32 mask, void *shared, u32 index);
 u32 MATH_CountPopulation(u32 value);
-void WM_SetPortCallback(u32 port, u32 a, u32 b);
 }
 
 // C++ functions defined in this directory (mangled original names).

@@ -17,7 +17,7 @@ s32 FS_MountArchive(FSArchive *arc, FSArchiveContext *context, const FSArchiveVt
     arc->vtbl = vtbl;
     FS_InitFile(&file);
     file.arc = arc;
-    func_0200f068(&file, 0x11);
+    FSi_InvokeArchiveCommand(&file, 0x11);
     arc->flag |= 2;
     return 1;
 }
