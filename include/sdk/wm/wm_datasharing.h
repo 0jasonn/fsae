@@ -61,6 +61,8 @@ void WmDataSharingStoreData(WmDataSharing *sharing, u16 aid, u16 *data); // 0x02
 void WmDataSharingSendDataSet(WmDataSharing *sharing, s32 flag); // 0x02020c54
 void WmDataSharingReceiveCallback_Child(WmPortRecvCallback *callback);
 void WmDataSharingSetDataCallback(void *result);
+// Steps data sharing: sends sendBuf and receives the next shared block into recvBuf (buf is the WMDataSharingInfo).
+s32 WM_StepDataSharing(void *buf, void *sendBuf, void *recvBuf);
 #ifdef __cplusplus
 }
 #endif

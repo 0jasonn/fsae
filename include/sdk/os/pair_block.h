@@ -33,6 +33,7 @@ extern "C" {
 s32 Pair_Commit(void); // src/sdk/os/os_pair_commit.c
 void OS_DisableMainExArena(void);
 BOOL OS_IsValidDeliverArg(void);
+u64 func_0218a620(u64 a, u64 b); // ARM9 external helper outside the linked image (called by OSi_InitPrevTitleId)
 #ifdef __cplusplus
 }
 #endif

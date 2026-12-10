@@ -30,7 +30,7 @@ typedef struct FSArchiveContext {
     FSArchiveAccessFunc read;           // 0x20
     FSArchiveAccessFunc write;          // 0x24
     u32 unk_28;                         // 0x28
-    s32 (*proc)(struct FSFile *file);   // 0x2c: event hook (FS_SetArchiveProc; FSi_TranslateCommand calls it)
+    s32 (*proc)(struct FSFile *file, u32 command); // 0x2c: event hook (FS_SetArchiveProc; FSi_TranslateCommand calls it)
     u32 procFlags;                      // 0x30: bit n set: the hook handles command n
 } FSArchiveContext; // 0x34 bytes
 

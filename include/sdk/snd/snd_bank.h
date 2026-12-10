@@ -32,7 +32,9 @@ typedef struct SndBank {
 
 // The five halfwords of a plain instrument record (also found inside drum-set and key-split records).
 typedef struct SndInstParam {
-    u16 value[5];
+    u16 waveIndex;    // 0x00
+    u16 archiveIndex; // 0x02
+    u8 unk_04[6];     // 0x04
 } SndInstParam;
 
 // Returned by value; the SDK advances the instrument and its sub-entry separately.
@@ -44,10 +46,8 @@ typedef struct SndInstDataPosition {
 // One instrument record as SND_GetNextInstData returns it (0xc bytes).
 typedef struct SndInstDataEntry {
     u8 type;          // 0x00
-    u8 unk_01;        // 0x01
-    u16 waveIndex;    // 0x02
-    u16 archiveIndex; // 0x04
-    u8 unk_06[6];     // 0x06: the rest of the instrument parameters (SndInstParam from +0x02)
+    u8 unk_01;          // 0x01
+    SndInstParam param; // 0x02
 } SndInstDataEntry;
 
 #ifdef __cplusplus

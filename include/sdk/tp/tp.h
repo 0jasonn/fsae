@@ -51,6 +51,8 @@ typedef struct TpWork {
 } TpWork;
 
 extern TpWork data_0212b8e4;
+// The same bytes as data_0212b8e4.calibration; TP_GetCalibratedPoint pools this address separately.
+extern TpCalibration data_0212b900;
 
 #ifdef __cplusplus
 extern "C" {

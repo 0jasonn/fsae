@@ -43,7 +43,6 @@ BOOL Knife_Message_selectionDialog_update_move(void *self);
 void Knife_Single_SinglePlay_ChangeFormationNoDirect(void *self, struct PL_WORK_ *player0, struct PL_WORK_ *player1);
 void nameEntryUIView_setRowCursor(void *self);
 void nameEntryUIView_entryCheck(void *self);
-u64 func_0218a620(u64 a, u64 b); // ARM9 external helper outside the linked image (called by OSi_InitPrevTitleId)
 void Slider_setupItems(void *slider, s32 count);
 u8 *Str_CopyN(u8 *dst, const u8 *src, u32 count);
 void TaskSlot_Release(s32 value);
@@ -125,7 +124,6 @@ int cellcheck(Entity *e);           // original cellcheck(OBJ_WORK_*)
 int func_02085764(Entity *a, Entity *b, s32 c, s32 d); // 0x02085764, thumb, returns a flag
 int func_020899bc(u16 value, const u8 *table);
 int func_02089e28(Entity *e, int kind);
-void MI_UncompressLZ8(const void *src, void *dst);
 s32 Knife_Message_TextRenderer_getBgMode(s32 isBg);                  // 0x020a58d0
 void func_020c6198(u16 *dst, s32 width, s32 height, s32 pitch, s32 tile, s32 palette);
 void Knife_Message_TextRenderer_finalize(void *self);  // 0x020a507c
@@ -134,7 +132,6 @@ void func_020bed14(void *obj);
 s32 func_020be66c(void *obj, u8 *flag);
 void func_020be798(void *obj);
 void KnifeApp_MessageRequest(void *self, s32 index, void *tokenizer, void *analyzer, s32 flag);
-s32 WM_StartScanEx(void *callback, void *param);
 s32 WM_StartDataSharing(void *buf, u16 kind, u16 mask, u16 param, s32 flag);
 BOOL Knife_Message_KMsgFileReader_initialize(void *self, const void *data, u32 size);
 void subTaskSetBG3Offset_reset(void);

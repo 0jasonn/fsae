@@ -37,9 +37,39 @@ typedef struct WmStartConnectExReq {
     u16 authMode;  // 0x26
 } WmStartConnectExReq;
 
+// Parameter block of WM_StartScanEx (0x44 bytes, SDK WMScanExParam).
+typedef struct WmScanExParam {
+    void *scanBuf;        // 0x00
+    u16 scanBufSize;      // 0x04
+    u16 channelList;      // 0x06
+    u16 maxChannelTime;   // 0x08
+    u8 bssid[6];          // 0x0a
+    u16 scanType;         // 0x10
+    u16 ssidLength;       // 0x12
+    u8 ssid[32];          // 0x14
+    u16 ssidMatchLength;  // 0x34
+    u8 unk_36[0xe];       // 0x36
+} WmScanExParam;
+
+// Request WM_StartScanEx sends to the ARM7 (command 0x26).
+typedef struct WmStartScanExReq {
+    u16 apiId;            // 0x00
+    u16 channelList;      // 0x02
+    u32 *scanBuf;         // 0x04
+    u16 scanBufSize;      // 0x08
+    u16 maxChannelTime;   // 0x0a
+    u8 bssid[6];          // 0x0c
+    u16 scanType;         // 0x12
+    u16 ssidLength;       // 0x14
+    u8 ssid[32];          // 0x16
+    u16 ssidMatchLength;  // 0x36
+    u8 unk_38[4];         // 0x38
+} WmStartScanExReq;
+
 #ifdef __cplusplus
 extern "C" {
 #endif
+s32 WM_StartScanEx(void *callback, void *param); // param is a WmScanExParam
 s32 WMi_EnableEx(void *callback, u32 flag);
 u32 WM_Disable(void *callback);
 u32 WM_PowerOn(void *callback);

@@ -19,8 +19,8 @@ BOOL func_020c15a0(void *table, void *bank, u32 archiveIndex, s32 fileIndex, voi
     entryPtr = &entry;
     if (SND_GetNextInstData(bank, entryPtr, positionPtr) != 0) {
         do {
-            if (entry.type == 1 && archiveIndex == entry.archiveIndex) {
-                if (!func_020c14d8(table, entry.waveIndex, fileIndex, record)) {
+            if (entry.type == 1 && archiveIndex == entry.param.archiveIndex) {
+                if (!func_020c14d8(table, entry.param.waveIndex, fileIndex, record)) {
                     return 0;
                 }
             }

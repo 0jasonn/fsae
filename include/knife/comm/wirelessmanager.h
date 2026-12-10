@@ -2,6 +2,7 @@
 #define KNIFE_COMM_WIRELESSMANAGER_H
 
 #include "types.h"
+#include "sdk/wm/wm_datasharing.h"
 #include "sdk/runtime/cxx_exception.h"
 #include "knife/comm/wm_work.h"
 #include "knife/comm/wm_irq.h"
@@ -47,7 +48,6 @@ s32 Knife_Comm_WirelessManager_getLinkLevel(void *self);
 BOOL Knife_Comm_WirelessManager_updateUserGameInfo(void *self);
 void Knife_Comm_WirelessManager_update_parent(void *self);
 void Knife_Comm_WirelessManager_update_child(void *self);
-s32 WM_StepDataSharing(void *buf, void *sendBuf, void *recvBuf);
 void *WM_GetSharedDataAddress(void *buf, void *table, u16 index);
 void Knife_Comm_WirelessManager_callback_WM_EnableStep(void *result);
 void Knife_Comm_WirelessManager_callback_WM_PowerOffStep(void *result);

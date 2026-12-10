@@ -3,18 +3,9 @@
 
 #include "types.h"
 #include "knife/comm/comm_parentinfo.h"
+#include "sdk/wm/wm_standard.h"
 
-// Parameter block of WM_StartScanEx (0x44 bytes, SDK WMScanExParam)
-typedef struct WmScanExParam {
-    void *scanBuf;        // 0x00
-    u16 scanBufSize;      // 0x04
-    u16 channelList;      // 0x06
-    u16 maxChannelTime;   // 0x08
-    u8 bssid[6];          // 0x0a
-    u16 scanType;         // 0x10
-    u16 ssidLength;       // 0x12
-    u8 ssid[0x30];        // 0x14
-} WmScanExParam;
+// WmScanExParam (the WM_StartScanEx parameter block) is in sdk/wm/wm_standard.h.
 
 // The game-info block the manager fills and hands to WM_SetGameInfo (magic 0x464e4b = "KNF").
 typedef struct KnifeGameInfo {
