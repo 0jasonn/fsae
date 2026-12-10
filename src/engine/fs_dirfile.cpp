@@ -3,6 +3,7 @@
 #include "types.h"
 #include "engine/fs_dirfile_api.h"
 #include "sdk/fs/obj_get24_api.h"
+#include "sdk/fs/fs_archive.h"
 #include "sdk/fs/fs_file.h"
 
 extern "C" u32 Fs_UnmountArchiveWrap(u32 archive);
@@ -13,7 +14,7 @@ s32 Fs_ReleaseArchive(void *archive) {
     if (Fs_UnmountArchiveWrap((u32)archive) == 0) {
         return 0;
     }
-    func_0200fe08(archive);
+    func_0200fe08((FSArchive *)archive);
     return 1;
 }
 

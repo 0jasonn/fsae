@@ -16,8 +16,8 @@ bad = 0
 for f in files:
     out = ROOT / f"scratch/size_check_{os.getpid()}.o"  # one file per process: implementers run this in parallel
     out.unlink(missing_ok=True)
-    lang = "-lang=c++" if f.suffix == ".cpp" else "-lang=c99 -requireprotos"
-    r = subprocess.run([str(ROOT / "tools/mwccarm/dsi/1.2/mwccarm.exe"), *flags, lang, "-i", str(ROOT / "include"), "-c", str(f), "-o", str(out)], capture_output=True)
+    lang = ["-lang=c++"] if f.suffix == ".cpp" else ["-lang=c99", "-requireprotos"]
+    r = subprocess.run([str(ROOT / "tools/mwccarm/dsi/1.2/mwccarm.exe"), *flags, *lang, "-i", str(ROOT / "include"), "-c", str(f), "-o", str(out)], capture_output=True)
     if r.returncode != 0 or not out.exists():
         bad += 1
         print(f"{f}: does not compile")

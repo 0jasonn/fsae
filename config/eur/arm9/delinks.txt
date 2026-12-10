@@ -461,6 +461,10 @@ src/sdk/fatfs/fatfs_wrap.c:
     complete
     .text       start:0x0200e214 end:0x0200e220
 
+src/sdk/fatfs/fatfs_notify_completion.c:
+    complete
+    .text       start:0x0200e220 end:0x0200e32c
+
 src/sdk/fatfs/fatfs_request_wait.c:
     complete
     .text       start:0x0200e32c end:0x0200e3e0
@@ -524,6 +528,14 @@ src/sdk/fs/fs_resolve_path.c:
 src/sdk/fs/fs_archive_init.c:
     complete
     .text       start:0x0200fce4 end:0x0200fd08
+
+src/sdk/fs/fs_archive_name_register.c:
+    complete
+    .text       start:0x0200fd08 end:0x0200fe08
+
+src/sdk/fs/fs_archive_name.c:
+    complete
+    .text       start:0x0200fe08 end:0x0200feb4
 
 src/sdk/fs/fs_archive_mount.c:
     complete
@@ -592,6 +604,10 @@ src/sdk/fs/fs_file_close.c:
 src/sdk/fs/fs_file_ops.c:
     complete
     .text       start:0x02010be0 end:0x02010c84
+
+src/sdk/fs/fs_file_read.c:
+    complete
+    .text       start:0x02010c84 end:0x02010cdc
 
 src/sdk/fs/fs_file_async.c:
     complete
@@ -668,6 +684,10 @@ src/sdk/fs/fs_file_default_rw.c:
 src/sdk/fs/stub_ret0_2.c:
     complete
     .text       start:0x020119bc end:0x020119c4
+
+src/sdk/fs/fs_translate_command.c:
+    complete
+    .text       start:0x020119c4 end:0x02011a94
 
 src/sdk/fs/fs_romfat_rw.c:
     complete
@@ -1092,6 +1112,10 @@ src/sdk/os/os_cardbus_alloc.c:
 src/sdk/os/os_cardbus_free.c:
     complete
     .text       start:0x020173c4 end:0x020173dc
+
+src/sdk/os/os_lock_id.c:
+    complete
+    .text       start:0x020173dc end:0x02017464
 
 src/sdk/os/os_thread_id.c:
     complete
@@ -4752,7 +4776,7 @@ src/actor/object/set25_end.cpp:
 
 src/actor/object/set25_3.cpp:
     complete
-    .text       start:0x02066818 end:0x02066910
+    .text       start:0x0206677c end:0x02066910
 
 src/actor/object/recell.cpp:
     complete
@@ -6329,6 +6353,10 @@ src/knife/sound/knife_sound_6.cpp:
 src/knife/sound/knife_sound_4.cpp:
     complete
     .text       start:0x020904e0 end:0x02090578
+
+src/knife/sound/wavehandle_play.cpp:
+    complete
+    .text       start:0x02090578 end:0x02090634
 
 src/knife/sound/knife_sound_5.cpp:
     complete

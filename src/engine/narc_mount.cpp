@@ -43,6 +43,6 @@ s32 NarcArchive_Mount(NarcArchive *archive, const u8 *name, u8 *narc) {
     if (FS_LoadArchive(&archive->arc, (u32)image, (u32)fat + 0xc - (u32)image, fat->size - 0xc, (u32)fnt + 8 - (u32)image, fnt->size - 8, (FSArchiveAccessFunc)zero, (FSArchiveAccessFunc)zero) != 0) {
         return 1;
     }
-    func_0200fe08(archive);
+    func_0200fe08(&archive->arc);
     return zero;
 }
