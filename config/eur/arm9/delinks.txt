@@ -5978,6 +5978,38 @@ src/engine/objaffine_scale.cpp:
     complete
     .text       start:0x02083000 end:0x0208309c
 
+src/gba/gba_screen.s:
+    complete
+    .text       start:0x0208309c end:0x02083b1c
+
+src/gba/gba_cell.s:
+    complete
+    .text       start:0x02083b1c end:0x02084374
+
+src/gba/gba_objwork.s:
+    complete
+    .text       start:0x02084374 end:0x020846c4
+
+src/gba/gba_enemy.s:
+    complete
+    .text       start:0x020846c4 end:0x020856c0
+
+src/gba/gba_object.s:
+    complete
+    .text       start:0x020856c0 end:0x020867d8
+
+src/gba/gba_core.s:
+    complete
+    .text       start:0x020867d8 end:0x0208919c
+
+src/gba/gba_actor.s:
+    complete
+    .text       start:0x0208919c end:0x0208a054
+
+src/gba/gba_misc.s:
+    complete
+    .text       start:0x0208a054 end:0x0208bcd4
+
 src/knife/sound/knifesound_basevtbl.cpp:
     complete
     .text       start:0x0208bcd4 end:0x0208bce4

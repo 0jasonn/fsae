@@ -15,8 +15,9 @@ from pathlib import Path
 ROOT = Path(__file__).parent.parent
 DOCS = ROOT / "docs"
 WIDTH, ROW_H, GAP = 960, 12, 2
-COLORS = {"decompiled": "#3fb950", "library": "#58a6ff", "remaining": "#30363d"}
-LABELS = {"decompiled": "Decompiled (C++)", "library": "TwlSDK / runtime", "remaining": "Not decompiled yet"}
+COLORS = {"decompiled": "#3fb950", "assembly": "#d29922", "library": "#58a6ff", "remaining": "#30363d"}
+LABELS = {"decompiled": "Decompiled (C++)", "assembly": "Hand-written assembly (.s)", "library": "TwlSDK / runtime",
+          "remaining": "Not decompiled yet"}
 
 
 def plain(name):
@@ -38,11 +39,15 @@ def load():
     delinks = (ROOT / "config/eur/arm9/delinks.txt").read_text()
     for m in re.finditer(r"^(src/\S+\.cpp):\n\s+complete\n\s+\.(?:text|init)\s+start:0x([0-9a-f]+) end:0x([0-9a-f]+)", delinks, re.M):
         units.append((int(m.group(2), 16), int(m.group(3), 16), m.group(1)))
+    asm = [(int(m.group(2), 16), int(m.group(3), 16), m.group(1)) for m in re.finditer(
+        r"^(src/\S+\.s):\n\s+complete\n\s+\.text\s+start:0x([0-9a-f]+) end:0x([0-9a-f]+)", delinks, re.M)]
     sdk = {json.loads(l)["address"] for l in (ROOT / "config/eur/sdk_matches.jsonl").read_text().splitlines() if l.strip()}
     out = []
     for addr, size, name, mode in funcs:
         unit = next((u for a, b, u in units if a <= addr < b), None)
-        state = "decompiled" if unit else "library" if addr in sdk else "remaining"
+        asm_unit = next((u for a, b, u in asm if a <= addr < b), None)
+        state = "decompiled" if unit else "assembly" if asm_unit else "library" if addr in sdk else "remaining"
+        unit = unit or asm_unit
         out.append({"addr": addr, "size": max(size, 2), "name": name, "mode": mode, "state": state, "file": unit or ""})
     return out
 
@@ -145,7 +150,7 @@ const tip=document.getElementById('tip');
 document.querySelectorAll('rect[data-i]').forEach(r=>{
  r.addEventListener('mousemove',e=>{const f=F[r.dataset.i];
   tip.textContent=f.name+'\\n0x'+f.addr.toString(16).padStart(8,'0')+'  '+f.size+' bytes  '+f.mode+'\\n'+
-   ({decompiled:'decompiled in '+f.file,library:'TwlSDK / runtime',remaining:'not decompiled yet'})[f.state];
+   ({decompiled:'decompiled in '+f.file,assembly:'hand-written assembly in '+f.file,library:'TwlSDK / runtime',remaining:'not decompiled yet'})[f.state];
   tip.style.display='block';tip.style.left=Math.min(e.clientX+12,innerWidth-280)+'px';tip.style.top=(e.clientY+12)+'px';});
  r.addEventListener('mouseleave',()=>tip.style.display='none');});
 document.getElementById('q').addEventListener('input',e=>{const q=e.target.value.toLowerCase();let n=0;
@@ -167,7 +172,9 @@ def main():
     (DOCS / "progress.html").write_text(page, encoding="utf-8", newline="\n")
     (DOCS / "progress.json").write_text(json.dumps(s, indent=1) + "\n", encoding="utf-8", newline="\n")
     d, t = s["decompiled"], s["total"]
-    print(f"{d['functions']}/{t['functions']} ARM9 functions, {100 * d['bytes'] / t['bytes']:.1f}% of ARM9 code")
+    a = s["assembly"]
+    print(f"{d['functions']}/{t['functions']} ARM9 functions, {100 * d['bytes'] / t['bytes']:.1f}% of ARM9 code"
+          f" (plus {a['functions']} hand-written assembly functions, {100 * a['bytes'] / t['bytes']:.1f}%)")
 
 
 if __name__ == "__main__":

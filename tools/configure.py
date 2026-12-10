@@ -115,6 +115,7 @@ DSD = str(args.dsd or os.path.join('.', str(tools_path / f"dsd{EXE}")))
 OBJDIFF = os.path.join('.', str(root_path / f"objdiff-cli{EXE}"))
 CC = os.path.join('.', str(mwcc_path / "mwccarm.exe"))
 LD = os.path.join('.', str(mwcc_path / "mwldarm.exe"))
+AS = os.path.join('.', str(mwcc_path / "mwasmarm.exe"))
 PYTHON = sys.executable
 
 
@@ -283,6 +284,13 @@ def main():
             name="mwcc",
             command=mwcc_cmd,
             depfile="$basefile.d",
+        )
+        n.newline()
+
+        # Hand-written assembly units (the GBA-era Thumb block, see tools/gba_asm.py)
+        n.rule(
+            name="mwasm",
+            command=f'{WINE} "{AS}" -proc arm5TE -c $in -o $out',
         )
         n.newline()
 
@@ -538,6 +546,10 @@ def add_mwld_and_rom_builds(n: ninja_syntax.Writer, project: Project):
 def add_mwcc_builds(n: ninja_syntax.Writer, project: Project, mwcc_implicit: list[str]):
     for source_file in get_c_cpp_files([src_path, libs_path]):
         src_obj_path = project.game_build / source_file
+        if is_asm(source_file):
+            n.build(inputs=str(source_file), implicit=[AS], rule="mwasm", outputs=str(src_obj_path.with_suffix(".o")))
+            n.newline()
+            continue
         cc_flags: list[str] = []
         if is_cpp(source_file):
             cc_flags.append("-lang=c++")
@@ -571,17 +583,21 @@ def get_c_cpp_files(dirs: list[Path]):
     # Only build sources that are delinks units, so implementers' work in progress can't break the build
     units = set()
     for delinks_file in get_config_files(config_path / args.version, "delinks.txt"):
-        units |= {Path(line[:-1]) for line in Path(delinks_file).read_text().splitlines() if line.endswith((".c:", ".cpp:"))}
+        units |= {Path(line[:-1]) for line in Path(delinks_file).read_text().splitlines() if line.endswith((".c:", ".cpp:", ".s:"))}
     for dir in dirs:
         for root, _, files in os.walk(dir):
             root = Path(root)
             for file in files:
-                if (is_cpp(file) or is_c(file)) and (root / file) in units:
+                if (is_cpp(file) or is_c(file) or is_asm(file)) and (root / file) in units:
                     yield root / file
 
 
 def is_cpp(name: str | Path):
     return Path(name).suffix in [".cpp"]
+
+
+def is_asm(name: str | Path):
+    return Path(name).suffix in [".s"]
 
 
 def is_c(name: str | Path):

@@ -3,13 +3,17 @@
   "functions": 4854,
   "bytes": 581020
  },
+ "assembly": {
+  "functions": 206,
+  "bytes": 32836
+ },
  "library": {
   "functions": 51,
   "bytes": 14348
  },
  "remaining": {
-  "functions": 553,
-  "bytes": 206632
+  "functions": 347,
+  "bytes": 173796
  },
  "game": {
   "functions": 5407,

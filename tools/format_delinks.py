@@ -124,7 +124,7 @@ class Delinks:
                 else:
                     self.entries.append(cur_delink)
                     cur_delink = None
-            elif line.endswith(".c:") or line.endswith(".cpp:"):
+            elif line.endswith((".c:", ".cpp:", ".s:")):
                 cur_delink = Delink(line.removesuffix(":"), Sections(), False)
 
                 if not first_file:
