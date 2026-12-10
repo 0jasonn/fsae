@@ -94,8 +94,9 @@ u16 WM_GetDispersionBeaconPeriod(void);
 s32 WM_GetDispersionScanPeriod(void);
 u16 WM_GetNextTgid(void);
 
-// Not decompiled yet.
+// Sets up the WM work area, its DMA channel and the ARM7 command blocks (src/sdk/wm/wm_init_core.c).
 s32 WmInitCore(void *work, u32 dmaNo, u32 size);
+// Not decompiled yet.
 void func_0201eedc(u32 tag, u32 data, s32 err); // PXI receive callback of WM (tag 10)
 void *WmGetSharedDataAddress(void *base, u32 mask, void *shared, u32 index);
 extern u8 data_0212c420[];

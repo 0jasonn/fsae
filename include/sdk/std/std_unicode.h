@@ -16,8 +16,10 @@ extern "C" {
 #endif
 // Stores the two table addresses above (stdconv_table_wrap calls it).
 void STDi_GetUnicodeConversionTable(u32 *table0, u32 *table1);
-u32 STD_ConvertStringUnicodeToSjis(void *a, void *b, void *c, void *d, void *e);
-u32 STD_ConvertStringSjisToUnicode(void *a, void *b, void *c, void *d, void *e);
+s32 STD_ConvertStringUnicodeToSjis(char *dst, s32 *dstLength, const u16 *src, s32 *srcLength,
+                                   StdConvertCallback callback);
+s32 STD_ConvertStringSjisToUnicode(u16 *dst, s32 *dstLength, const char *src, s32 *srcLength,
+                                   StdConvertCallback callback);
 #ifdef __cplusplus
 }
 #endif

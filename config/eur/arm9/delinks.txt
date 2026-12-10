@@ -409,6 +409,10 @@ src/sdk/runtime/runtime_ll_udiv.c:
     complete
     .text       start:0x0200d900 end:0x0200d948
 
+src/sdk/runtime/runtime_div32.c:
+    complete
+    .text       start:0x0200d948 end:0x0200dd38
+
 src/sdk/runtime/runtime_float_to_u32.c:
     complete
     .text       start:0x0200dd38 end:0x0200dd78
@@ -1025,6 +1029,10 @@ src/sdk/mi/frame_asm_2.c:
     complete
     .text       start:0x02016440 end:0x02016448
 
+src/sdk/mi/mi_uncompress.c:
+    complete
+    .text       start:0x02016448 end:0x0201664c
+
 src/sdk/mi/mi_card_dma.c:
     complete
     .text       start:0x0201664c end:0x020166e4
@@ -1187,7 +1195,7 @@ src/sdk/os/irqcount.c:
 
 src/sdk/os/os_context.c:
     complete
-    .text       start:0x02017eb8 end:0x02017f64
+    .text       start:0x02017e4c end:0x02017f64
 
 src/sdk/os/device_flags.c:
     complete
@@ -1513,6 +1521,10 @@ src/sdk/tp/tp_sampling.c:
     complete
     .text       start:0x0201c3e0 end:0x0201c490
 
+src/sdk/tp/tp_calibrate.c:
+    complete
+    .text       start:0x0201c67c end:0x0201c798
+
 src/sdk/tp/tp_wait.c:
     complete
     .text       start:0x0201c798 end:0x0201c7c4
@@ -1640,6 +1652,10 @@ src/sdk/std/std_unicode_table.c:
 src/sdk/wm/wm_init.c:
     complete
     .text       start:0x0201e94c end:0x0201e974
+
+src/sdk/wm/wm_init_core.c:
+    complete
+    .text       start:0x0201e974 end:0x0201ebd8
 
 src/sdk/wm/wm_finish.c:
     complete
@@ -2044,6 +2060,10 @@ src/game/cockpit_bg_trans.cpp:
 src/game/cockpit_6.cpp:
     complete
     .text       start:0x02027360 end:0x020273c0
+
+src/game/rupee_disp.cpp:
+    complete
+    .text       start:0x020273c0 end:0x020274d0
 
 src/game/addrupee_disp.cpp:
     complete

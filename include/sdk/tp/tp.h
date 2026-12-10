@@ -62,6 +62,7 @@ s32 TP_GetUserInfo(TpCalibrateParam *calibrate);
 void TP_SetCalibrateParam(const TpCalibrateParam *calibrate);
 void TP_RequestAutoSamplingStopAsync(void);
 u32 TP_GetLatestIndexInAuto(void);
+void TP_GetCalibratedPoint(TpSample *out, const TpSample *raw); // sample to screen coordinates
 void TP_WaitBusy(s32 mask);
 s32 TP_CheckError(s32 mask);
 void TPi_TpCallback(u32 tag, u32 data, s32 err); // PXI receive callback installed by TP_Init (tag 6)
