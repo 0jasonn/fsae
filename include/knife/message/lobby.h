@@ -7,6 +7,7 @@
 #include "engine/player.h"
 #undef playerKeysPrev
 #include "ui/lobby.h"
+#include "ui/lobby_color_api.h"
 #include "knife/comm/wirelessmanager.h"
 
 void MachiukeStop(void);
@@ -17,7 +18,6 @@ void connectCheck(void);
 
 s32 update_confirm_wait(void);
 void dialog_msg_check(s32 kind, s32 player);
-BOOL isFinishedColorConfirmAllPlayers(void);
 void subtask_dialogDelete(void);
 void SoundReq(u32 a);
 }

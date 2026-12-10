@@ -5,6 +5,7 @@
 #include "ui/modeselui_view.h"
 #include "ui/view_motion.h"
 #include "ui/fileselui_view.h"
+#include "ui/fileselui_move.h"
 #include "ui/fileselui.h"
 #include "ui/widget/uiobject.h"
 #include "game/clamp_api.h"
@@ -38,7 +39,6 @@ extern u16 data_0212c510;
 
 extern "C" {
 s32 modeSelUIView_updateMain(void *self);
-void CARD_LockBackup(void *self); // fileSelUIView::move(2) (symbols.txt still calls it CARD_LockBackup)
 void subtask_dialogDelete(void);
 void func_020ac038(s32 a, s32 b, s32 c, s32 d);
 }

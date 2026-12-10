@@ -1,6 +1,7 @@
 #ifndef UI_WIDGET_SLIDER_H
 #define UI_WIDGET_SLIDER_H
 
+#include "ui/widget/rect_flags.h"
 #include "engine/entity.h"
 
 typedef struct SliderChild {

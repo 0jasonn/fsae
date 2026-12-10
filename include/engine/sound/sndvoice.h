@@ -28,6 +28,7 @@ typedef struct SndVoice {
 
 extern "C" {
 extern u8 data_02184304[];
+extern u8 data_02183ec4[];
 extern SndListLinks data_02183eb8;
 void SndRecord_Free(SndRecord *record);
 void SndChannel_Unlock(u32 mask);
@@ -36,6 +37,7 @@ void SndVoice_InsertSorted(SndList *list, SndVoice *voice);
 void SndVoice_InsertGlobal(SndVoice *voice);
 }
 
+extern "C" void SndVoice_SetPaused(SndVoice *voice, s32 paused);
 extern "C" void func_020c0058(SndVoice *voice);
 extern "C" void SndVoice_SetPriority(SndVoice *voice, u8 priority);
 extern "C" void SndVoice_ReleaseChannel(SndVoice *voice);

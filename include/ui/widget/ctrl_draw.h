@@ -2,14 +2,14 @@
 #define UI_WIDGET_CTRL_DRAW_H
 
 #include "engine/functions.h"
+#include "knife/message/knife_canvas.h"
 #include "knife/message/tcl_layout.h"
 #include "ui/ctrl_scroll.h"
 
-// Text canvas that the Ctrl rows draw into: a record (made by Record_InitShape) with a vtable at +0x14 and the text drawer
-// embedded at +0x18; the drawer's renderer points back at the canvas.
+// Text canvas that the Ctrl rows draw into: the canvas and its operations table
+// are initialized by Record_InitShape; the drawer's renderer points to the canvas.
 typedef struct TclCanvas {
-    /* 00 */ u8 unk_00[0x14];
-    /* 14 */ void *vtable;
+    /* 00 */ NNSG2dCharCanvas canvas;
     /* 18 */ TclLayoutDrawer drawer;
 } TclCanvas;
 

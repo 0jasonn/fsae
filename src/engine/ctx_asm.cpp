@@ -1,9 +1,8 @@
 #include "engine/functions.h"
 #include "global.h"
 #include "types.h"
-
-// TODO(headers): this declaration of RecordCursor_Fetch differs from the shared one; see the header restructure report.
-extern "C" void RecordCursor_Fetch(void *context);
+#include "engine/record_cursor.h"
+#include "sdk/runtime/cxx_exception.h"
 
 // Restores r4-r11 and sp from a saved context at r0 (fields +0x2c..+0x48 and +0x5c), lowers sp by the word at +0x64
 // and jumps to target (r2). Register-only sequence: it never returns to the caller.
@@ -28,7 +27,7 @@ asm void Ctx_RestoreRegsJump(void *context, u32 unused, void (*target)(void)) {
 // RecordCursor_Fetch with the frame address in r0.
 
 // 0x0200cab0
-asm void Ctx_SaveFrameThenCall(void) {
+asm void __rethrow(void) {
     mov ip, sp
     sub sp, sp, #0x70
     str r4, [sp, #0x2c]

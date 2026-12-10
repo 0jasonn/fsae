@@ -1,6 +1,6 @@
 #include "engine/functions.h"
 #include "ui/widget/menu.h"
-extern "C" void SndSlot_ReleaseFirst(void *, s32);
+#include "engine/sound/sndslot.h"
 extern "C" void SndSys_Shutdown(void);
 extern "C" void func_020bed14(void *obj) {
  MenuPool *pool=(MenuPool *)obj;

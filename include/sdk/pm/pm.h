@@ -80,6 +80,9 @@ void PMi_PreSleepForDma(void);
 
 // Outside the ARM9 image (linker symbols needed): called by PM_ForceToPowerOff after the timers are stopped, and by
 // PMi_PreSleepForDma for each DMA channel.
+// ARM9i helper that executes a PM callback list.
+void func_0218a848(void);
+void func_0218a7b8(void); // ARM9i shutdown wrapper (passes mode 1 to its implementation)
 void func_021894e4(void);
 void func_0218a6b0(u32 dmaNo);
 

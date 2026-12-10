@@ -11,9 +11,22 @@
 
 #include "types.h"
 
-// TWL boot globals (shared with src/game/resource.cpp and src/engine/callbackset.cpp, which use
-// data_02171e20[0] as the ResourceCtrl callback slot).
-extern u32 data_02171e20[]; // [0] callback, [1] exit flag, [2] byte flag, [3] exit callback fn, [4] param
+struct DISP_CTRL_;
+
+// TWL state. The exit-callback object occupies the 16 bytes at +0x0c.
+typedef struct TwlState {
+    void (*resourceCallback)(DISP_CTRL_ *); // 0x00
+    u32 shutdownState;                      // 0x04
+    u8 shutdownCounter;                     // 0x08
+    u8 padding09[3];
+    u8 exitCallback[0x10];                  // 0x0c
+} TwlState;
+extern u32 data_02171e20[];
+
+// Typed view of the word-addressed boot-state storage.
+inline TwlState &GetTwlState(void) {
+    return *(TwlState *)data_02171e20;
+}
 extern u32 data_02171e2c;   // 16-byte exit-callback object at data_02171e20 + 0xc
 
 

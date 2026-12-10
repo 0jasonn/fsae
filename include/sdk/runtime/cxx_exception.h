@@ -1,0 +1,26 @@
+#ifndef SDK_RUNTIME_CXX_EXCEPTION_H
+#define SDK_RUNTIME_CXX_EXCEPTION_H
+
+#include "types.h"
+
+// Entry names are inferred from compiler-generated catch/throw calls and the original frame ABI.
+// Runtime catch record used by the compiler-generated landing pad.
+typedef struct CxxCatchCleanup {
+    void *payload;
+    u32 unk_04;
+    void (*destroy)(void *payload, s32 deleteFlag);
+} CxxCatchCleanup;
+
+extern "C" {
+// Compiler runtime entry; invoked with a catch record, and destroys its payload if present.
+void __end__catch(CxxCatchCleanup *record);
+// Compiler runtime entry. Captures the caller's live registers and frame for the unwinder;
+// this is not an ordinary helper that can be substituted by a wrapper.
+void __rethrow(void);
+void func_0200c75c(u32 start, u32 end, u32 step, void (*callback)(u32));
+void Frame_LoopC868(void *array, s32 count, u32 size, void *dtor);
+}
+
+void Frame_LoopC7b8(void *array, s32 count, u32 size, void *ctor, void *dtor);
+
+#endif

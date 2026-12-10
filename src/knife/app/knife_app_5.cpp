@@ -8,7 +8,6 @@
 
 // KnifeApp::getZelmapResource (0x0208de38) and KnifeApp::isWirelessMode (0x0208de54).
 extern u8 *data_02171e14;
-extern u8 data_0212c4fc[];
 
 // KnifeApp::getZelmapResource (0x0208de38): an entry of the map table. Even ids are offsets from the table base, odd ids
 // are the raw entry.

@@ -1,18 +1,13 @@
 #ifndef UI_WIDGET_RECT_OBJ_VIEW_H
 #define UI_WIDGET_RECT_OBJ_VIEW_H
 
+#include "ui/widget/rect_flags.h"
+
 // RectObj record of rect_obj.cpp, with the field at +0x14 used by the RectObjLink classes (vtable data_02126d48, data_02126d84)
 
 #include "types.h"
 #include "ui/widget/tilebuf.h"
 
-// The flag byte as bits: bit 0 freezes the bounds
-typedef struct RectFlagBits {
-    u8 frozen : 1;     // bit 0
-    u8 unk_bit1 : 1;   // bit 1
-    u8 hit : 1;        // bit 2: result of RectObj_hitTest, see RectObj_updateHitFlag
-    u8 rest : 5;
-} RectFlagBits;
 
 typedef struct RectObjF {
     void *vtable;      // 0x00

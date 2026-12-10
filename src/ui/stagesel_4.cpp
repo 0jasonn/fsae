@@ -1,3 +1,4 @@
+#include "game/player_flags.h"
 #include "engine/functions.h"
 #include "engine/misc.h"
 #include "engine/data_0212c500.h"
@@ -38,7 +39,6 @@ extern const VoidFunc data_02116728[];
 extern u8 data_020dc668[];
 extern Entity *data_02171e1c;
 
-extern SselPlayerFlags enemyTypeFlags[];
 extern u32 data_02134900;
 
 // Functions in this file (original names from the debug build):

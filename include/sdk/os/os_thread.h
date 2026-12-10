@@ -73,6 +73,7 @@ typedef struct OsThreadInfo {
 } OsThreadInfo;
 
 extern OsSchedBlock data_0212991c;
+extern u32 data_02129928; // initialized, exposed by its original linker symbol (+0x0c)
 extern OsThreadInfo data_02129938;
 extern OsThread data_02129948;          // idle thread record
 extern OsThread data_02129a08;          // main thread record

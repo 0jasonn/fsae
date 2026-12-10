@@ -2,6 +2,7 @@
 #define KNIFE_SOUND_KNIFE_SOUND_H
 
 #include "types.h"
+#include "sdk/runtime/cxx_exception.h"
 
 // Knife::Sound slot type (Knife::Sound::SequenceHandle, 0x1c bytes). Polymorphic: its vtable (data_0211ab98) is
 // slot 0/1 dtor, slot 2 isValid, slots 3-6 forward to the sequence player at +0x18. Only the call sites are
@@ -44,6 +45,10 @@ typedef struct KnifeSoundMemoryArchive {
 
 extern "C" {
 // Knife::Sound::HandleFactory (defined in knife_sound.cpp)
+KnifeSoundHandleFactory *Knife_Sound_HandleFactory_HandleFactory(KnifeSoundHandleFactory *self);
+KnifeSoundHandleFactory *Knife_Sound_HandleFactory_dtor_HandleFactory(KnifeSoundHandleFactory *self);
+KnifeSoundMemoryArchive *Knife_Sound_MemoryArchive_ctor(KnifeSoundMemoryArchive *self);
+KnifeSoundMemoryArchive *Knife_Sound_MemoryArchive_dtor_MemoryArchive_08c3f8(KnifeSoundMemoryArchive *self);
 void Knife_Sound_HandleFactory_update(KnifeSoundHandleFactory *self);
 KnifeSoundSequenceHandle *Knife_Sound_HandleFactory_create(KnifeSoundHandleFactory *self);
 void Knife_Sound_HandleFactory_release(KnifeSoundHandleFactory *self, KnifeSoundSequenceHandle *handle);
@@ -59,7 +64,6 @@ void *SndHeap_CreateRecord(void *base, u32 size);
 void func_0208bcd4(void *self);                                              // base ctor, sets the base vtable
 void knifeSoundNop1(void *self);                                              // base dtor, empty
 KnifeSoundSequenceHandle *Knife_Sound_SequenceHandle_dtor_SequenceHandle_08c45c(KnifeSoundSequenceHandle *self); // Knife_Sound_SequenceHandle_dtor_SequenceHandle_08c45c
-void Frame_LoopC868(void *array, s32 count, u32 size, void *dtor);            // array destructor helper
 void func_020c050c(void *p);
 void SndVoiceRef_SetTempo(void *player);
 void Menu_SetRefByte41(void *player);
@@ -77,6 +81,9 @@ void SndSys_ReadChannelInfoCurrent(s32 index, void *entry);
 }
 
 extern "C" {
+extern u8 data_02176240[];
+extern u8 data_02176244[];
+extern u8 data_02176338[];
 extern KnifeSoundHandleFactory data_02171f74; // sound system's sequence handle factory
 extern KnifeSoundWaveHandle data_02171e74[2];
 extern u8 data_02171eb4[];

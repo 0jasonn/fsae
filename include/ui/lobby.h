@@ -21,9 +21,21 @@ typedef struct S32Table4 {
 
 // Lobby state block (the pointer at +4 of data_02181860). Only the fields the F round 16 files use are named.
 typedef struct LobbyState {
-    u8 unk_00[8];
+    union {
+        u8 unk_00[8];
+        struct {
+            u8 unk_00_prefix[4];
+            s8 confirmed[4]; // 0x04: player colour confirmations
+        };
+    };
     u8 playerFlags[4];          // 0x08: set on a successful colour request
-    u8 unk_0c[0x28 - 0x0c];
+    union {
+        u8 unk_0c[0x28 - 0x0c];
+        struct {
+            u8 unk_0c_prefix[0x18 - 0x0c];
+            u32 playerAvailability[4]; // 0x18: status panel enabled when at least 6
+        };
+    };
     s8 phase;                 // 0x28: lobby phase (8 when the connection is done)
     u8 unk_29;
     s16 timer;                // 0x2a: counts down in update_change_filesel, set to 2 by connectCheck

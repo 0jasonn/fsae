@@ -10,6 +10,7 @@ from typing import Any
 
 import ninja_syntax
 from get_platform import Platform, get_platform
+from thumb_imports import load_imports
 
 
 DEFAULT_WIBO_PATH = "./wibo"
@@ -146,6 +147,16 @@ class Project:
         '''Paths to every relocs.txt file'''
         self.symbols_files = get_config_files(self.game_config, "symbols.txt")
         '''Paths to every symbols.txt file'''
+
+    def thumb_import_config(self) -> Path:
+        return self.game_config / "arm9" / "arm9i_thumb_imports.json"
+
+    def thumb_import_objects(self) -> list[str]:
+        config = self.thumb_import_config()
+        if not config.exists():
+            return []
+        return [str(self.game_build / "thumb_imports" / f"{name}.o")
+                for name, _ in load_imports(config)]
 
     def dsd_configs(self) -> list[str]:
         return self.delinks_files + self.relocs_files + self.symbols_files
@@ -296,7 +307,13 @@ def main():
 
         n.rule(
             name="lcf",
-            command=f'{PYTHON} tools/generate_lcf.py "{DSD}" "$config_path" "$lcf_file" "$linker_symbols"'
+            command=f'{PYTHON} tools/generate_lcf.py "{DSD}" "$config_path" "$lcf_file" "$linker_symbols" "$objects_file"'
+        )
+        n.newline()
+
+        n.rule(
+            name="thumb_imports",
+            command=f'{PYTHON} tools/thumb_imports.py "$import_config" "$output_dir"'
         )
         n.newline()
 
@@ -476,7 +493,7 @@ def add_extract_build(n: ninja_syntax.Writer, project: Project):
 
 def add_mwld_and_rom_builds(n: ninja_syntax.Writer, project: Project):
     n.comment("Run linker")
-    objects_to_link = [file['object_to_link'] for file in project.files()]
+    objects_to_link = [file['object_to_link'] for file in project.files()] + project.thumb_import_objects()
     elf_file = str(project.arm9_o())
     lcf_file = project.arm9_lcf_file()
     objects_file = project.arm9_objects_file()
@@ -629,11 +646,20 @@ def add_delink_and_lcf_builds(n: ninja_syntax.Writer, project: Project):
 
     lcf_file = project.arm9_lcf_file()
     objects_file = project.arm9_objects_file()
+    imports = project.thumb_import_objects()
+    if imports:
+        n.build(outputs=imports, rule="thumb_imports",
+                inputs=str(project.thumb_import_config()),
+                implicit="tools/thumb_imports.py",
+                variables={"import_config": str(project.thumb_import_config()),
+                           "output_dir": str(project.game_build / "thumb_imports")})
+        n.newline()
     linker_symbols = project.arm9_config_yaml().with_name("linker_symbols.lcf")
     function_sections = project.arm9_config_yaml().with_name("function_sections.json")
     n.build(
         inputs=project.delinks_files + [str(rom_config)],
-        implicit=[DSD, "tools/generate_lcf.py", str(linker_symbols)]
+        implicit=[DSD, "tools/generate_lcf.py", "tools/thumb_imports.py", str(linker_symbols)]
+                 + ([str(project.thumb_import_config())] if imports else [])
                  + ([str(function_sections)] if function_sections.exists() else []),
         rule="lcf",
         outputs=[lcf_file, objects_file],
@@ -641,6 +667,7 @@ def add_delink_and_lcf_builds(n: ninja_syntax.Writer, project: Project):
             "config_path": str(project.arm9_config_yaml()),
             "lcf_file": lcf_file,
             "linker_symbols": str(linker_symbols),
+            "objects_file": str(objects_file),
         }
     )
     n.newline()
@@ -736,6 +763,8 @@ def add_configure_build(n: ninja_syntax.Writer, project: Project):
             # Require dsd to exist when rerunning configure.py
             DSD,
             *project.dsd_configs(),
+            *([str(project.thumb_import_config())] if project.thumb_import_config().exists() else []),
+            "tools/thumb_imports.py",
         ]
     )
 

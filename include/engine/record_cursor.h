@@ -4,17 +4,28 @@
 #include "types.h"
 #include "engine/range_lookup.h"
 
-// Cursor over a packed record, used by RecordCursor_Fetch (0x0200c3b4). Only the fields that code names are typed.
+// Packed-record cursor and saved register state used by the record interpreter.
 typedef struct RecordCursor {
     u32 cached;        // 0x00: nonzero when the record is already loaded
     u8 unk_04[8];
     u32 result;        // 0x0c: value returned by the table lookup, 0 when none
     u32 key;           // 0x10: key for the range table
+    u32 top;           // 0x14: saved stack top
+    u32 base;          // 0x18: current record's base address
+    u32 slots[16];     // 0x1c: saved registers; slots 7 and 11 also hold alternate bases
+    u8 unk_5c[4];
+    u32 value1;        // 0x60: packed stack offset
+    u32 value2;        // 0x64: optional packed value
+    u16 mask;          // 0x68: register restoration mask
+    u8 flag6a;
+    u8 flag6b;
+    u8 flag6c;
 } RecordCursor;
 
 extern "C" {
 void RecordCursor_Fetch(RecordCursor *self);
-void PackedRec_Parse(void *self, void *src);
+void PackedRec_Parse(RecordCursor *self, RangeLookup *src);
+u32 Slot_RestoreFromStack(RecordCursor *self);
 void Node_Write(void *self, u32 offset, u32 extra);
 u32 func_0200bf48(RecordCursor *self, RangeLookup *lookup);
 const u8 *func_0200c17c(RecordCursor *self, RangeLookup *lookup, u32 *out);

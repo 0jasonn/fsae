@@ -1,6 +1,7 @@
 #ifndef UI_WIDGET_CTRL_TOUCH_H
 #define UI_WIDGET_CTRL_TOUCH_H
 
+#include "ui/widget/rect_flags.h"
 #include "engine/functions.h"
 #include "ui/widget/rect_obj_view.h"
 #include "ui/widget/ctrl_select.h"

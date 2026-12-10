@@ -22,4 +22,6 @@ typedef struct BG_BUFF_ {
 extern BG_BUFF_ data_02158fa0; // 0x02158fa0
 extern BG_BUFF_ data_02163fa4; // 0x02163fa4
 
+extern "C" void Change_Buffer(void);
+
 #endif

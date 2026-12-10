@@ -1,3 +1,4 @@
+#include "game/player_flags.h"
 #include "engine/functions.h"
 #include "global.h"
 #include "types.h"
@@ -7,7 +8,6 @@
 //   exchange_savedata (0x020b2a5c), is_exchange_savedata_end (0x020b2a90), lobby_noop (0x020b2aac, renamed from
 //   lobby_noop), leaveLobby (0x020b2ab0)
 
-extern u8 enemyTypeFlags[];  // 0x20 bytes, cleared by exchange_savedata
 #include "engine/com_work.h"
 extern u8 data_02181860[];  // lobby state, the pointer at +4 leads to the lobby block
 extern u8 data_0217d23c[];  // lobby flags at +0xd0 and +0xd1

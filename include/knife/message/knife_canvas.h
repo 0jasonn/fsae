@@ -11,6 +11,7 @@ struct NNSG2dCharCanvasOps {
     void (*draw)(const NNSG2dCharCanvas *canvas, const NNSG2dFont *font,
                  s32 x, s32 y, s32 color, const NNSG2dGlyph *glyph);
     void (*clear)(NNSG2dCharCanvas *canvas, u32 color);
+    void (*clearArea)(const NNSG2dCharCanvas *canvas, u32 color, s32 x, s32 y, s32 width, s32 height);
 };
 
 // NitroSDK character canvas (NNSG2dCharCanvas): a buffer of 8x8 character cells.
@@ -19,7 +20,14 @@ typedef struct NNSG2dCharCanvas {
     u32 width;     // 0x04: width in cells
     u32 height;    // 0x08: height in cells
     u8 colorDepth; // 0x0c: bits per pixel, 4 or 8
-    s32 rowStride; // 0x10
+    union {
+        s32 rowStride; // 0x10: cells between rows for linear layouts
+        struct {
+            u8 blockShiftX; // 0x10: log2 block width in cells
+            u8 blockShiftY; // 0x11: log2 block height in cells
+            u8 blockUnused[2];
+        };
+    };
     const NNSG2dCharCanvasOps *operations; // 0x14
 } NNSG2dCharCanvas;
 

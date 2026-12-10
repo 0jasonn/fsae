@@ -10,6 +10,7 @@ extern "C" {
 void fileSelUIView_move(void *self, s32 mode);
 void fileSelUIView_moveIn(void *self);
 void fileSelUIView_moveOut(void *self);
+void CARD_LockBackup(void *self); // fileSelUIView::move(2), current symbol map retains this name
 void fileSelUIView_moveOutReturn(void *self);
 }
 

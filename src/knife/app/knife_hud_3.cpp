@@ -135,7 +135,6 @@ int HudManager::getPlayerDir(int player) const {
 //   Knife_Hud_HudManager_getIconSlot (0x0209ed6c)
 
 // Knife_Hud_HudManager_getIconSlot (name invented): index of the player's icon slot, 7 + player
-extern "C" s32 Knife_Hud_HudManager_getIconSlot(const Knife::Hud::HudManager *self, int player);
 s32 Knife_Hud_HudManager_getIconSlot(const Knife::Hud::HudManager *self, int player) {
     return player + 7;
 }

@@ -3,8 +3,6 @@
 #include "knife/sound/knife_sound.h"
 #include "engine/chain.h"
 void Frame_LoopC7b8(void *, s32, u32, void *, void *);
-extern "C" KnifeSoundHandleFactory *Knife_Sound_HandleFactory_HandleFactory(KnifeSoundHandleFactory *);
-extern "C" KnifeSoundHandleFactory *Knife_Sound_HandleFactory_dtor_HandleFactory(KnifeSoundHandleFactory *);
 extern "C" ChainNode data_02171e5c;
 extern "C" ChainNode data_02171e68;
 extern "C" void __sinit_020df27c(void) {

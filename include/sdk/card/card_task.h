@@ -6,14 +6,15 @@
 // The CARD task and resource-lock operations share the same work area.
 typedef CardLock CardTaskWork;
 
-typedef void (*CardRomReadFunction)(u32 mode, void *destination, u32 romAddress, u32 size);
+typedef u32 (*CardRomReadFunction)(u32 mode, void *destination, u32 romAddress, u32 size);
 
 typedef struct CardRomDmaTask {
     u32 unk_00;               // 0x00
-    void (*completion)(void); // 0x04
-    u32 status;               // 0x08
+    void (*completion)(u32);  // 0x04
+    u32 completionValue;      // 0x08: opaque word passed to completion
     u32 page;                 // 0x0c: current ROM address
     void *destination;        // 0x10
+    u32 remaining;            // 0x14
 } CardRomDmaTask;
 
 typedef struct CardRomTransferCore {
@@ -28,6 +29,8 @@ extern CardRomTransferCore data_0217e004;
 
 extern "C" {
 void CARDi_InitCommand(void);
+void CARDi_InitRom(void);
+void func_0218aa9c(void); // ARM9i CARD initialization helper
 void CARDi_EndTask(CardTaskWork *work);
 void CARDi_OnFifoRecv(u32 fifo, u32 data, s32 error);
 void *CARDi_GetDmaInterface(u32 mode);

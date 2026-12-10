@@ -1,0 +1,53 @@
+#include "knife/message/message_classes.h"
+namespace Knife {
+namespace Message {
+
+// TextRenderer::renderOBJText(RenderTarget const*) (0x020a5740): draws the text of an OBJ target into the cell buffer
+// and sets the priority and palette bits of each OAM entry it wrote
+s32 TextRenderer::renderOBJText(const RenderTarget *target) {
+    const RenderTarget *t = target;
+    s32 mode = t->mode;
+    s32 bits;
+    s32 flag;
+    s32 sel;
+    s32 count;
+    s32 i;
+    u8 *cell = (u8 *)t->oamBase;
+
+    bits = (mode < 10) ? (*(volatile u32 *)0x04000000 & 0x300010) : (*(volatile u32 *)0x04001000 & 0x300010);
+    flag = 0;
+    if (t->color256) flag = 1;
+    if (bits == 0) {
+        count = func_020c6550(cell + t->unk_44 * 8, t->unk_38, t->unk_3c, t->cellX, t->cellY, flag, t->charOffset);
+    } else {
+        switch (bits) {
+        case 0x10:
+            sel = 0;
+            break;
+        case 0x100010:
+            sel = 1;
+            break;
+        case 0x200010:
+            sel = 2;
+            break;
+        case 0x300010:
+            sel = 3;
+            break;
+        default:
+            sel = 0;
+            break;
+        }
+        count = func_020c6250((GXOamAttr *)(cell + t->unk_44 * 8), t->unk_38, t->unk_3c, t->cellX, t->cellY, flag, t->charOffset, sel);
+    }
+    for (i = 0; i < count; i++) {
+        u8 *entry = cell + (t->unk_44 + i) * 8;
+        u32 attr = *(u32 *)(entry + 4);
+        attr = (attr & ~0xf000) | ((t->extra & 0xf) << 12);
+        attr = (attr & ~0xc00) | ((t->unk_40 & 3) << 10);
+        *(u32 *)(entry + 4) = attr;
+    }
+    return 1;
+}
+
+}
+}

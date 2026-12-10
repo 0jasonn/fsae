@@ -65,6 +65,10 @@ src/sdk/init/init_startup_3.cpp:
     complete
     .text       start:0x02004ee8 end:0x02004fb0
 
+src/game/main.cpp:
+    complete
+    .text       start:0x02005084 end:0x02005470
+
 src/sdk/init/init_halt.cpp:
     complete
     .text       start:0x02005470 end:0x02005488
@@ -261,6 +265,10 @@ src/engine/fp_sign.cpp:
     complete
     .text       start:0x0200ada4 end:0x0200adec
 
+src/sdk/msl/msl_scalbn.cpp:
+    complete
+    .text       start:0x0200aeac end:0x0200b10c
+
 src/engine/stub_4.cpp:
     complete
     .text       start:0x0200b10c end:0x0200b12c
@@ -333,9 +341,13 @@ src/engine/free_wrap_2.cpp:
     complete
     .text       start:0x0200c748 end:0x0200c75c
 
+src/sdk/runtime/runtime_array_cleanup.cpp:
+    complete
+    .text       start:0x0200c75c end:0x0200c7b8
+
 src/engine/cleanup_frames.cpp:
     complete
-    .text       start:0x0200c7a4 end:0x0200c8c4
+    .text       start:0x0200c7b8 end:0x0200c8c4
 
 src/engine/stub_5.cpp:
     complete
@@ -7033,6 +7045,10 @@ src/knife/message/textreader_2.cpp:
     complete
     .text       start:0x020a25f8 end:0x020a2634
 
+src/knife/message/textreader_read_tag.cpp:
+    complete
+    .text       start:0x020a2634 end:0x020a2978
+
 src/knife/message/textreader_params.cpp:
     complete
     .text       start:0x020a2978 end:0x020a29e8
@@ -7081,6 +7097,18 @@ src/game/pending_ptr.cpp:
     complete
     .text       start:0x020a3778 end:0x020a3798
 
+src/sdk/card/card_event_listener.cpp:
+    complete
+    .text       start:0x020a3798 end:0x020a37f0
+
+src/sdk/card/card_lock_condition.cpp:
+    complete
+    .text       start:0x020a37f0 end:0x020a380c
+
+src/sdk/card/card_init.cpp:
+    complete
+    .text       start:0x020a380c end:0x020a3900
+
 src/sdk/card/card.cpp:
     complete
     .text       start:0x020a3900 end:0x020a39e8
@@ -7096,6 +7124,18 @@ src/sdk/card/card_wait_async.cpp:
 src/sdk/card/card_init_command.cpp:
     complete
     .text       start:0x020a3b9c end:0x020a3be8
+
+src/sdk/card/card_execute_old_task.cpp:
+    complete
+    .text       start:0x020a3c58 end:0x020a3ccc
+
+src/sdk/card/card_old_thread.cpp:
+    complete
+    .text       start:0x020a3ccc end:0x020a3d18
+
+src/sdk/card/card_wait_task.cpp:
+    complete
+    .text       start:0x020a3d18 end:0x020a3d90
 
 src/sdk/card/card_end_task.cpp:
     complete
@@ -7117,6 +7157,10 @@ src/sdk/card/card_fifo_callback.cpp:
     complete
     .text       start:0x020a3e8c end:0x020a3ec0
 
+src/sdk/card/card_rom_op.cpp:
+    complete
+    .text       start:0x020a3ec0 end:0x020a3f40
+
 src/sdk/card/card_rom_core.cpp:
     complete
     .text       start:0x020a3f40 end:0x020a4030
@@ -7125,9 +7169,17 @@ src/sdk/card/card_status_core.cpp:
     complete
     .text       start:0x020a4030 end:0x020a4098
 
+src/sdk/card/card_refresh.cpp:
+    complete
+    .text       start:0x020a4098 end:0x020a40f8
+
 src/sdk/card/card_refresh_rom_core.cpp:
     complete
     .text       start:0x020a40f8 end:0x020a4144
+
+src/sdk/card/card_dma_callback.cpp:
+    complete
+    .text       start:0x020a4260 end:0x020a4300
 
 src/sdk/card/card_read_dma.cpp:
     complete
@@ -7137,13 +7189,29 @@ src/sdk/card/card_dma_read_done.cpp:
     complete
     .text       start:0x020a437c end:0x020a43ac
 
+src/sdk/card/card_dma_available.cpp:
+    complete
+    .text       start:0x020a43ac end:0x020a4460
+
 src/sdk/card/card_read_rom_sync_core.cpp:
     complete
     .text       start:0x020a4460 end:0x020a44ac
 
+src/sdk/card/card_init_rom.cpp:
+    complete
+    .text       start:0x020a4634 end:0x020a46b0
+
 src/sdk/card/card_pullout.cpp:
     complete
     .text       start:0x020a46b0 end:0x020a47a8
+
+src/sdk/card/card_terminate_pulled.cpp:
+    complete
+    .text       start:0x020a47a8 end:0x020a47e8
+
+src/sdk/card/card_pxi_send.cpp:
+    complete
+    .text       start:0x020a4838 end:0x020a4888
 
 src/knife/message/pictogram_init.cpp:
     complete
@@ -7208,6 +7276,10 @@ src/knife/message/textrender_width.cpp:
 src/knife/message/textrenderer_pictogram.cpp:
     complete
     .text       start:0x020a5570 end:0x020a55d0
+
+src/knife/message/render_obj_text.cpp:
+    complete
+    .text       start:0x020a5740 end:0x020a58ac
 
 src/knife/message/textrender_7.cpp:
     complete
@@ -7332,6 +7404,10 @@ src/ui/fileselui_6.cpp:
 src/ui/fileselui_move.cpp:
     complete
     .text       start:0x020a8138 end:0x020a8158
+
+src/ui/fileselui_move_return.cpp:
+    complete
+    .text       start:0x020a8158 end:0x020a8168
 
 src/ui/fileselui_move_2.cpp:
     complete
@@ -7617,6 +7693,10 @@ src/ui/lobby_color.cpp:
     complete
     .text       start:0x020b2560 end:0x020b25c0
 
+src/ui/lobby_color_confirm.cpp:
+    complete
+    .text       start:0x020b25c0 end:0x020b2614
+
 src/ui/lobby_latch_recv_bits.cpp:
     complete
     .text       start:0x020b2614 end:0x020b26d0
@@ -7656,6 +7736,10 @@ src/ui/lobby_8.cpp:
 src/ui/lobby_4.cpp:
     complete
     .text       start:0x020b3fcc end:0x020b4044
+
+src/engine/subtask_status_clear.cpp:
+    complete
+    .text       start:0x020b4044 end:0x020b4150
 
 src/ui/lobby_3.cpp:
     complete
@@ -8565,6 +8649,10 @@ src/engine/slots.cpp:
     complete
     .text       start:0x020c3b04 end:0x020c3b94
 
+src/engine/res_palette.cpp:
+    complete
+    .text       start:0x020c3dac end:0x020c3ea4
+
 src/engine/res_player.cpp:
     complete
     .text       start:0x020c3ea4 end:0x020c40a4
@@ -8676,6 +8764,10 @@ src/knife/subtask/subtask_game_start_2.cpp:
 src/knife/app/knife_manual.cpp:
     complete
     .text       start:0x020c7c10 end:0x020c7c4c
+
+src/knife/app/manual_preproc.cpp:
+    complete
+    .text       start:0x020c7c4c end:0x020c7da0
 
 src/knife/app/knife_manual_6.cpp:
     complete

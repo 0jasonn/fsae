@@ -1,5 +1,6 @@
 #include "engine/functions.h"
 #include "sdk/card/card.h"
+#include "sdk/os/cardbus_lock_api.h"
 
 // NitroSDK CARD unit (plain names from the ROM). Functions in this file:
 //   CARDi_GetWorkPtr (0x020a3900), CARDi_GetWork (0x020a3910), CARDi_SetWorkPtr (0x020a3928),
@@ -42,7 +43,7 @@ void CARD_LockRom(u16 value) {
     CARDi_AcquireLock(value, 1);
     OS_InitEvent(&ev.event);
     OS_CreateVAlarm(&ev.alarm);
-    ev.fn = (void *)CARDi_LockBusCondition;
+    ev.fn = (s32 (*)(void *))CARDi_LockBusCondition;
     ev.arg = &value;
     CARDi_PeekEventListener(&ev);
     OS_WaitEventEx(&ev.event, 1, 0, 1);

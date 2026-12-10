@@ -3,6 +3,8 @@
 
 #include "types.h"
 
+extern u8 data_0212c4fc[];
+
 // KnifeApp: the application object. Its first word is the heap pointer of the GzAllocator that init sets up. The
 // other members are only used by the functions in knife_app.cpp.
 class KnifeApp {

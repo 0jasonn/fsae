@@ -2,26 +2,17 @@
 #include "global.h"
 #include "types.h"
 #include "engine/cleanup_api.h"
+#include "sdk/runtime/cxx_exception.h"
 
-// Object with a payload pointer at +0 and a cleanup callback at +8, called as callback(payload, -1).
-typedef struct CleanupObj {
-    void *payload;
-    u32 unk_04;
-    void (*cleanup)(void *, s32);
-} CleanupObj;
-
-// Entries of the init table at 0x020df56c (dsd name .p__sinit_020df208), ended by a zero entry.
-extern "C" void Cleanup_Invoke(CleanupObj *self);
-
-// Cleanup_Invoke(self) (0x0200c4a8): when both the payload and the callback are set, calls the callback with the payload
+// __end__catch(self) (0x0200c4a8): when both the payload and the callback are set, calls the callback with the payload
 // and -1.
-void Cleanup_Invoke(CleanupObj *self) {
+void __end__catch(CxxCatchCleanup *self) {
     void *payload;
     void (*cleanup)(void *, s32);
 
     payload = self->payload;
     if (payload != NULL) {
-        cleanup = self->cleanup;
+        cleanup = self->destroy;
         if (cleanup != NULL) {
             cleanup(payload, -1);
         }

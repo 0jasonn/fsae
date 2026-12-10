@@ -7,6 +7,7 @@
 
 extern "C" {
 BOOL isFinishedColorChoiceAllPlayers(void);
+BOOL isFinishedColorConfirmAllPlayers(void);
 BOOL isSpaceColorSlot(s32 slot);
 }
 

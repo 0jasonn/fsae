@@ -1,7 +1,7 @@
 #include "types.h"
+#include "sdk/os/os_terminate.h"
 
 extern const s32 data_020deab8[];
-extern "C" void OS_Terminate(void);
 
 namespace Knife {
 namespace Comm {

@@ -21,6 +21,11 @@ void _ll_sdiv(void);
 // (func_0200cb0c, func_0200ce3c: labels, no function of their own).
 void _dadd(void);
 void _dsub(void);
+// Compiler-generated double multiply and equality helpers use r1:r0 and r3:r2 for operands.
+// _dmul returns a double in r1:r0; _deq returns its boolean in r0 and sets comparison flags.
+// These declarations identify compiler entry points, not normal C-callable APIs.
+void _dmul(void);
+void _deq(void);
 void func_0200cb0c(void);
 void func_0200ce3c(void);
 }
