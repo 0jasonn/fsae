@@ -2,6 +2,7 @@
 #include "global.h"
 #include "engine/multisio_save.h"
 #include "game/backup.h"
+#include "engine/zelda_ram.h"
 
 extern const u8 data_020dd990[][8]; // accepted game names ("GoGameS"), 8 bytes each
 extern const u32 data_02117e50[4];  // default save header ("S4FT")
@@ -13,7 +14,6 @@ namespace ZeldaRamAlias { extern "C" MultiSioSelect multiSioSelect; }
 // ZeldaRamInitialize (0x020826b0): validates the save header in multiSioSelect ("S4FT" magic, version at +4, game name at
 // +9). Returns the 1-based index of the accepted game name (and clears its first byte), 0 when no name matches, and -1
 // after a bad header was rewritten.
-extern "C" s32 ZeldaRamInitialize(void);
 s32 ZeldaRamInitialize(void) {
     s32 index;
     s32 found;

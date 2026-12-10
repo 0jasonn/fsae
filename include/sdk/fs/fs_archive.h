@@ -67,7 +67,9 @@ typedef struct FSArchive {
 
 extern FSArchive data_021297c0;         // the ROM archive
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 u32 FS_GetArchiveBase(FSArchive *arc);
 u32 FS_GetArchiveOffset(FSArchive *arc, u32 offset);
 const char *FS_GetArchiveName(FSArchive *arc);
@@ -87,6 +89,8 @@ s32 FS_SuspendArchive(FSArchive *arc);
 s32 FS_ResumeArchive(FSArchive *arc);
 
 void FS_NotifyArchiveAsyncEnd(FSArchive *arc, s32 result);
+#ifdef __cplusplus
 }
+#endif
 
 #endif

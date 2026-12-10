@@ -32,7 +32,9 @@ extern SndQueuedCommand *data_02129dd0[9];  // lists sent to the ARM7, a ring of
 extern SndQueuedCommand data_0212a080[256]; // command pool
 
 // TwlSDK sound library command front end. Every function here queues one command for the ARM7 sound driver.
+#ifdef __cplusplus
 extern "C" {
+#endif
 void PushCommand_impl(u32 command, u32 arg0, u32 arg1, u32 arg2, u32 arg3);
 void SND_StopSeq(s32 playerNo);
 void SND_PrepareSeq(s32 playerNo, const void *seqBase, u32 seqOffset, const void *bank);
@@ -82,6 +84,8 @@ SndQueuedCommand *AllocCommand(void);
 BOOL IsCommandAvailable(void);
 
 BOOL SND_FlushCommand(u32 flags);
+#ifdef __cplusplus
 }
+#endif
 
 #endif

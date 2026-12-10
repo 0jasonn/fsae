@@ -25,13 +25,17 @@ typedef struct OsAlarmQueue {
 
 extern OsAlarmQueue data_02129c70;
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 void OS_CreateAlarm(OsAlarm *alarm);
 void OSi_AlarmHandler(void);  // timer interrupt handler (hand-written ARM)
 void OSi_SetTimer(OsAlarm *alarm);
-void OSi_InsertAlarm(void *alarm, u64 fire); // an OsAlarm; src/sdk/os/os_alarm_set.cpp declares it with void *
+void OSi_InsertAlarm(void *alarm, u64 fire); // an OsAlarm; src/sdk/os/os_alarm_set.c declares it with void *
 void OSi_ArrangeTimer(void);
-void func_0201918c(OsAlarm *alarm, u64 delay, void *callback, void *arg); // OS_SetAlarm (src/sdk/os/os_alarm_set.cpp)
+void func_0201918c(OsAlarm *alarm, u64 delay, void *callback, void *arg); // OS_SetAlarm (src/sdk/os/os_alarm_set.c)
+#ifdef __cplusplus
 }
+#endif
 
 #endif

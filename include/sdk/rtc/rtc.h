@@ -77,7 +77,9 @@ typedef struct RtcRawStatus {
 extern RtcWork data_02129d50;
 extern volatile s32 data_02129d54; // data_02129d50.busy, named on its own by dsd (MicWaitBusy reaches it directly)
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 void RTC_Init(void);
 s32 RTC_GetTimeAsync(void *time, RtcCallback callback, void *callbackArg);
 s32 RTCi_SetRegAdjust(void *time);
@@ -92,6 +94,8 @@ void MicWaitBusy(void);
 
 // Not decompiled yet.
 void RtcCommonCallback(u32 tag, u32 data, s32 err);
+#ifdef __cplusplus
 }
+#endif
 
 #endif

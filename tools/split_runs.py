@@ -57,9 +57,9 @@ for r_i, run in enumerate(runs):
     if r_i == 0:
         out = path
     else:
-        while any((Path(__file__).parent.parent / "src").rglob(f"{stem}_{n}.cpp")):
+        while any((Path(__file__).parent.parent / "src").rglob(f"{stem}_{n}{path.suffix}")):
             n += 1
-        out = path.with_name(f"{stem}_{n}.cpp")
+        out = path.with_name(f"{stem}_{n}{path.suffix}")
         n += 1
     out.write_text(text, encoding="utf-8", newline="\n")
     print(f"{out}: {', '.join(hex(addrs[k]) for k in run)}")

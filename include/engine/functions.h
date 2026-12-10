@@ -21,13 +21,12 @@ struct ENCNT_;
 struct NPC_WORK_;
 struct FSArchive;
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 void BgExtPalette_Load(s32 screen, u8 *palette, u8 *table);
 void BgPalette_Load(s32 screen, u8 *palette, u8 *table);
 void BgPalette_LoadAuto(s32 screen, u8 *palette, u8 *flagTable, u8 *loadTable);
-void CARD_LockRom(u16 value);
-void G3C_Direct1(u16 value);
-u16 GetCRC16(u16 crc, const void *data, u32 size);
 void *GetCellsInRandomSet(u16 cell, u16 w, u16 h); // returns the matched or new table entry, NULL on failure
 void *Knife_Comm_WirelessManager_WirelessManager(void *self);
 BOOL Knife_Comm_WirelessManager_disconnect(void *manager);
@@ -44,20 +43,12 @@ BOOL Knife_Message_selectionDialog_update_move(void *self);
 void Knife_Single_SinglePlay_ChangeFormationNoDirect(void *self, struct PL_WORK_ *player0, struct PL_WORK_ *player1);
 void nameEntryUIView_setRowCursor(void *self);
 void nameEntryUIView_entryCheck(void *self);
-void DmaCopy32Fast(u32 dmaNo, const void *src, void *dst, u32 size); // ARM9 external entry at 0x021893a0
-void DmaCopy32AsyncFast(u32 dmaNo, const void *src, void *dst, u32 size, void *callback, void *arg); // 0x021893f8
-void DmaWaitFast(u32 dmaNo); // ARM9 external entry at 0x0218947c
-void func_02189338(void);    // ARM9 external helper outside the linked image (called by MI_Init)
-void func_0218a5b8(void);    // ARM9 external helper outside the linked image (called by OS_InitArenaEx)
-void func_02188f10(void);    // ARM9 external helper outside the linked image (called by FS_InitFatDriver)
 u64 func_0218a620(u64 a, u64 b); // ARM9 external helper outside the linked image (called by OSi_InitPrevTitleId)
-void func_02189350(u32 channel, void *dest, u32 data, u32 size); // ARM9 external NDMA fill, outside the linked image (called by GX_Init)
 void Slider_setupItems(void *slider, s32 count);
 u8 *Str_CopyN(u8 *dst, const u8 *src, u32 count);
 void TaskSlot_Release(s32 value);
 void SndRef_setPan(void * volatile *ref, u32 trackMask, s32 pan);
 void Task_Dispatch(s32 flag);
-void WaitByLoop(u32 count);
 void bgTrans(void *bg);
 s32 RingBuf_Printf(const char *fmt, ...);
 const u8 *func_0200b24c(const u8 *src, u32 *value);
@@ -72,8 +63,6 @@ void BgChar_CopyBG0(void *src, s32 offset, s32 size);
 void BgChar_CopyBG1(void *src, s32 offset, s32 size);
 void BgChar_CopyBG2(void *src, s32 offset, s32 size);
 void BgChar_CopyBG3(void *src, s32 offset, s32 size);
-void OSi_RunThreadExitHook(u32 arg);
-void func_0201c958(u32 tag, u32 data, s32 err);
 s32 func_02084634(u16 a);
 int func_02084f2c(u16 cell, u16 layer, s32 flags);
 int func_02086120(Entity *e);
@@ -104,7 +93,6 @@ void func_020c6c30(u8 *obj, u8 *self);
 void BgScreen_GetTileDimensions(u32 *widthTiles, u32 *heightTiles, s32 screen);
 BOOL EnemyInit(Entity *e);
 void AfterPlayer(void);
-s32 _s32_div_f(s32 a, s32 b); // runtime signed divide
 void AddRupee(Entity *e, s32 delta);
 void *EL_GetGlobalAdr(u32 offset, u32 size);
 int GetBgBuffAdrs(int a);
@@ -160,10 +148,6 @@ void func_02089988(void *player);
 void func_0208365c(s32 mode, u16 cell, u16 layer);
 void func_02086168(Entity *e);
 void func_020841b0(Entity *e);
-s32 func_0218a5d4(void);
-s32 func_0218a5fc(void);
-void func_02189868(void);
-s32 func_0218a570(void);
 s32 func_020c6008(void *screen, s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g);
 s32 func_020c6550(void *cell, s32 a, s32 b, s32 c, s32 d, s32 flag, s32 e);
 s32 func_020c5e00(void *font, void *canvas, s32 x, s32 y, s32 palette, s32 ch);
@@ -181,23 +165,15 @@ int func_0208b668(Entity *e);
 u8 ObjGetDir2(Entity *e, Entity *target, s32 a, s32 b); // 0x0204fdfc, unmangled
 void func_0208a224(Entity *e, u32 a, s32 x, s32 y); // thumb, 0x0208a224
 s32 Entries_ProcessAll(void);
-void OS_GetLowEntropyData(void *buffer);
-s32 func_02005470(void *arg); // thumb; the argument is not used
-void func_0200dea0(void *src, void *dst, u32 length); // thumb helper (hash of the entropy data)
-s32 func_020a44ac(u32 dmaNo, u32 src, void *dst, u32 length, void (*callback)(FSArchive *), FSArchive *arg, s32 async); // card ROM read
-u32 STD_ConvertStringSjisToUnicode(void *a, void *b, void *c, void *d, void *e);
-u32 STD_ConvertStringUnicodeToSjis(void *a, void *b, void *c, void *d, void *e);
-void STDi_GetUnicodeConversionTable(u32 *table0, u32 *table1);
-u32 OSi_InitCommon(u32 a, u32 b, u32 c, u32 d);
-s32 func_02019968(void); // src/sdk/os/os_runon_checks.cpp (thunk out of the ARM9 image); belongs in an sdk/os header
-s32 func_02019974(void); // src/sdk/os/os_runon_checks.cpp (thunk out of the ARM9 image); belongs in an sdk/os header
 void func_020bb080(void *self);
 void func_020bb148(void *self);
 void OamRing_Flush(void *entry);
 void OamRing_Clear(void *entry);
 void func_020bf09c(void *out, void *data, void *obj);
 s32 func_020bb450(void *obj);
+#ifdef __cplusplus
 }
+#endif
 
 void BikkuriSet(Entity *e, s32 a, s32 b);
 void BindPlayer(u8 playerNo);
@@ -631,11 +607,30 @@ void BlockCopy(u16 *dst, u16 *src, u16 width, u16 flags); // BlockCopy(unsigned 
 void FrameSet(u16 frame);                               // FrameSet(unsigned short), 0x0205715c
 void PartsSet(u16 part, u16 cellX, u16 cellY);          // PartsSet(unsigned short, unsigned short, unsigned short), 0x020571fc
 
-extern "C" void sword_move(Entity *e);
+#ifdef __cplusplus
+extern "C"
+#endif
+void sword_move(Entity *e);
 
 int CalcRupeeDiff(u8 index);
 
 #include "types.h"
+#include "sdk/bios/bios_call.h"
+#include "sdk/mi/mi_dma.h"
+#include "sdk/os/os_boot.h"
+#include "sdk/os/os_arena.h"
+#include "sdk/os/os_tick.h"
+#include "sdk/os/os_thread.h"
+#include "sdk/fatfs/fatfs_guarded_calls.h"
+#include "sdk/fatfs/engine_word_api.h"
+#include "sdk/fatfs/engine_romword_api.h"
+#include "sdk/fatfs/fatfs.h"
+#include "sdk/card/card.h"
+#include "sdk/fs/fs_rom.h"
+#include "sdk/pm/pm.h"
+#include "sdk/init/init_halt.h"
+#include "sdk/std/std_unicode.h"
+#include "sdk/runtime/runtime_math.h"
 
 // Ranking screen (C++ linkage, original make_hyosyo() and ranking_hyosyo())
 void make_hyosyo(void);    // 0x020558c0
@@ -682,9 +677,10 @@ void MultiSioInit(void);                 // original MultiSioInit()
 void func_0208309c(void);
 extern u8 data_0212caf0[];
 void Cockpit(void);  // C++ linkage (original_names.tsv)
-extern u32 data_020dfb40;
-extern u32 data_02128920;
 
-extern "C" s32 func_02083d30(s16 x, s16 y, u16 layer); // 0x02083d30, thumb (agbcc block), cell class at a map position
+#ifdef __cplusplus
+extern "C"
+#endif
+s32 func_02083d30(s16 x, s16 y, u16 layer); // 0x02083d30, thumb (agbcc block), cell class at a map position
 
 #endif

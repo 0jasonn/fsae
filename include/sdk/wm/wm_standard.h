@@ -37,7 +37,9 @@ typedef struct WmStartConnectExReq {
     u16 authMode;  // 0x26
 } WmStartConnectExReq;
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 s32 WMi_EnableEx(void *callback, u32 flag);
 u32 WM_Disable(void *callback);
 u32 WM_PowerOn(void *callback);
@@ -49,6 +51,8 @@ u32 WM_EndParent(void *callback);
 s32 WM_EndScan(void *callback);
 s32 WM_StartConnectEx(void *callback, u16 *bssDesc, const u8 *ssid, u32 powerSave, u16 authMode);
 u32 WM_Disconnect(void *callback, u16 aid);
+#ifdef __cplusplus
 }
+#endif
 
 #endif

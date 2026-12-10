@@ -5,8 +5,12 @@
 
 #include "engine/entity.h"
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 u32 Stub_ReturnOne(void);
+#ifdef __cplusplus
 }
+#endif
 
 #endif

@@ -17,16 +17,49 @@ struct SndList : SndListLinks {
     /* 0c */ u32 capacity;
 };
 
-extern "C" void *SndList_GetEntry(void *owner, s32 index);
-extern "C" s32 SndList_GetEntryCount(void *owner);
-extern "C" void SndList_Clear(SndList *list);
-extern "C" void SndList_Setup(SndList *list, u8 *last, u32 capacity);
-extern "C" u8 *SndList_GetCurrent(SndList *list);
-extern "C" void SndList_Advance(SndList *list);
-extern "C" s32 SndList_IsFull(SndList *list);
-extern "C" void SndList_Init(SndListLinks *list, s32 stride);
-extern "C" void SndList_AddFirst(SndListLinks *list, u8 *node);
-extern "C" void SndList_Append(SndListLinks *list, u8 *node);
-extern "C" void SndList_Prepend(SndListLinks *list, u8 *node);
+#ifdef __cplusplus
+extern "C"
+#endif
+void *SndList_GetEntry(void *owner, s32 index);
+#ifdef __cplusplus
+extern "C"
+#endif
+s32 SndList_GetEntryCount(void *owner);
+#ifdef __cplusplus
+extern "C"
+#endif
+void SndList_Clear(SndList *list);
+#ifdef __cplusplus
+extern "C"
+#endif
+void SndList_Setup(SndList *list, u8 *last, u32 capacity);
+#ifdef __cplusplus
+extern "C"
+#endif
+u8 *SndList_GetCurrent(SndList *list);
+#ifdef __cplusplus
+extern "C"
+#endif
+void SndList_Advance(SndList *list);
+#ifdef __cplusplus
+extern "C"
+#endif
+s32 SndList_IsFull(SndList *list);
+#ifdef __cplusplus
+extern "C"
+#endif
+void SndList_Init(SndListLinks *list, s32 stride);
+#ifdef __cplusplus
+extern "C"
+#endif
+void SndList_AddFirst(SndListLinks *list, u8 *node);
+#ifdef __cplusplus
+extern "C"
+#endif
+void SndList_Append(SndListLinks *list, u8 *node);
+#ifdef __cplusplus
+extern "C"
+#endif
+void SndList_Prepend(SndListLinks *list, u8 *node);
 
 #endif

@@ -14,11 +14,15 @@ typedef struct OsMessageQueue {
     s32 usedCount;              // 0x1c
 } OsMessageQueue;
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 void OS_InitMessageQueue(OsMessageQueue *queue, void **messages, s32 count);
 BOOL OS_SendMessage(OsMessageQueue *queue, void *message, s32 flags);
 BOOL OS_ReceiveMessage(OsMessageQueue *queue, void **message, s32 flags);
 BOOL OS_JamMessage(OsMessageQueue *queue, void *message, s32 flags);
+#ifdef __cplusplus
 }
+#endif
 
 #endif

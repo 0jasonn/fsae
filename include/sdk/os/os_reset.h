@@ -6,8 +6,12 @@
 
 extern u16 data_02129c90; // set once OS_InitReset has run
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 void OS_InitReset(void);
+#ifdef __cplusplus
 }
+#endif
 
 #endif

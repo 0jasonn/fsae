@@ -20,11 +20,15 @@ typedef struct RangeLookup {
     u32 unk_14;        // 0x14: not written by the lookup
 } RangeLookup;
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 void RangeLookup_Resolve(u32 key, RangeLookup *out);
 s32 RangeLookup_SetDefaultBounds(RangeLookup *out, u32 key);
 void *RangeTable_Find(void *table, s32 count, u32 key);
 const u8 *Packed_ReadOptional(const u8 *src);
+#ifdef __cplusplus
 }
+#endif
 
 #endif

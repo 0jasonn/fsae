@@ -17,13 +17,17 @@ typedef struct OsExceptionState {
 extern OsExceptionState data_02129bc0;
 extern u8 data_02129bf0[];        // exception context saved by OSi_SetExContext
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 void OS_InitException(void);
 // Hand-written ARM.
 void OSi_ExceptionHandler(void);
 void OSi_GetAndDisplayContext(void);
 void OSi_SetExContext(void);
 void func_02018e80(void);         // calls the user handler with the protection unit on
+#ifdef __cplusplus
 }
+#endif
 
 #endif

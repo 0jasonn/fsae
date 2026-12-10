@@ -52,7 +52,9 @@ typedef struct TpWork {
 
 extern TpWork data_0212b8e4;
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 void TP_Init(void);
 s32 TP_GetUserInfo(TpCalibrateParam *calibrate);
 void TP_SetCalibrateParam(const TpCalibrateParam *calibrate);
@@ -66,6 +68,8 @@ void TPi_TpCallback(u32 tag, u32 data, s32 err); // PXI receive callback install
 void TP_RequestAutoSamplingStartAsync(u32 vCount, u32 frequency, TpSample *buffer, u32 bufferSize);
 s32 TP_CalcCalibrateParam(TpCalibrateParam *calibrate, u16 x1, u16 y1, u16 dx1, u16 dy1, u16 x2, u16 y2, u16 dx2,
                           u16 dy2);
+#ifdef __cplusplus
 }
+#endif
 
 #endif

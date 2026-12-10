@@ -103,7 +103,9 @@ extern const u16 data_020df9a8[]; // L"-nan"
 extern const u16 data_020df9b4[]; // L"NAN"
 extern const u16 data_020df9bc[]; // L"nan"
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 // Parses the conversion specification that starts at the '%' at fmt (flags, width, precision, length modifier,
 // conversion character), taking '*' arguments from *arg, stores the result in *format (conversionChar 0xff when
 // invalid) and returns the pointer after the specification.
@@ -125,6 +127,8 @@ u8 *float2str(f64 num, u8 *end, PrintFormat format);
 u16 *wdouble2hex(f64 num, u16 *end, WPrintFormat format);
 // Wide-character variant of longlong2str.
 u16 *wlonglong2str(s64 num, u16 *end, WPrintFormat format);
+#ifdef __cplusplus
 }
+#endif
 
 #endif

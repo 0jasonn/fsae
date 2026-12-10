@@ -37,7 +37,9 @@ extern char data_020dfb4c[]; // ".."
 extern char data_020dfb50[]; // ":": the archive name separator searched by FSi_GetSpaceToCreateDirectoryEntries
 extern char data_020dfb54[]; // "rom": the ROM archive name looked up by FSi_InitOverlay
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 void FS_Init(u32 dmaNo);
 u32 WBT_SetPacketSize(void *mem, u32 size); // dsd name: loads the file tables of the ROM archive (FS_LoadTable)
 s32 FSi_DecrementSjisPosition(const char *str, s32 pos);
@@ -56,6 +58,8 @@ s32 FS_DeleteDirectoryAuto(const char *path);
 // Not decompiled yet.
 s32 FSi_GetFullPath(char *buffer, const char *path);
 void FS_InitFatDriver(void);
+#ifdef __cplusplus
 }
+#endif
 
 #endif

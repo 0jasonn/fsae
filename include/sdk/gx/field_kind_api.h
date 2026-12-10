@@ -5,8 +5,12 @@
 
 #include "engine/entity.h"
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 s32 Field_GetSigned5(u16 *field);
+#ifdef __cplusplus
 }
+#endif
 
 #endif

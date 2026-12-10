@@ -39,7 +39,9 @@ extern OsArenaState data_02129b94;
 extern char SDK_IRQ_STACKSIZE[];
 extern char SDK_SYS_STACKSIZE[];
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 void *OS_GetArenaHi(s32 id);
 void *OS_GetArenaLo(s32 id);
 void OS_SetArenaHi(s32 id, void *hi);
@@ -47,7 +49,7 @@ void OS_SetArenaLo(s32 id, void *lo);
 void OS_InitArena(void);
 void OS_InitArenaEx(void);
 void *OS_GetInitArenaHi(s32 id);
-void *OS_GetInitArenaLo(s32 id); // 0x02018840, src/sdk/os/os_arena_init_lo.cpp
+void *OS_GetInitArenaLo(s32 id); // 0x02018840, src/sdk/os/os_arena_init_lo.c
 void *OS_AllocFromArenaLo(s32 id, u32 size, u32 align);
 OsHeapCell *DLAddFront(OsHeapCell *list, OsHeapCell *cell);
 OsHeapCell *DLExtract(OsHeapCell *list, OsHeapCell *cell);
@@ -56,6 +58,9 @@ void *OS_AllocFromHeap(s32 id, s32 heap, u32 size);
 void OS_FreeToHeap(s32 id, s32 heap, void *ptr);
 BOOL OS_IsOnExtendedMainMemory(const void *address);
 BOOL OS_IsOnVram(const void *address);
+void func_0218a5b8(void);    // ARM9 external helper outside the linked image (called by OS_InitArenaEx)
+#ifdef __cplusplus
 }
+#endif
 
 #endif

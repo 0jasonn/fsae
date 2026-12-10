@@ -3,6 +3,7 @@
 
 #include "types.h"
 #include "knife/message/kmsgreader.h"
+#include "engine/engine_bytes_api.h"
 
 // Knife::Message::TextTokenizer, Knife::Message::Text and the enums used by the tag handlers (0x0208e4e0 to 0x02094000).
 // The virtual slots follow the vtable at data_0211af7c in declaration order: slot 0 is onBegin, slot 1 onEnd, and so on up
@@ -11,7 +12,6 @@
 
 extern "C" {
 void Mem_Set(void *dst, u32 value, u32 size);  // MI_CpuFill-like fill (dsd name), zeroes the pool
-void CopyBytes(void *dst, const void *src, u32 size); // memcpy (0x02005dc0)
 extern char data_0211ad5c[]; // TerminateToken vtable (4-byte token: just the vtable pointer)
 extern char data_021770b4[]; // default character encoding scheme object (UTF-16LE), bss
 extern char data_021770b8[]; // second static character encoding scheme object, bss

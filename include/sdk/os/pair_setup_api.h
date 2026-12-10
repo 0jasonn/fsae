@@ -5,8 +5,12 @@
 
 #include "engine/entity.h"
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 void Pair_Setup(void *buf, s32 n);
+#ifdef __cplusplus
 }
+#endif
 
 #endif

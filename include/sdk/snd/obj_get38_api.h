@@ -5,8 +5,12 @@
 
 #include "engine/entity.h"
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 u32 Obj_GetField38(void *obj);
+#ifdef __cplusplus
 }
+#endif
 
 #endif

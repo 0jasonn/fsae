@@ -19,11 +19,15 @@ typedef struct LockRecord {
     u32 value;     // 0x0c
 } LockRecord;
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 s32 RingBuf_Printf(const char *fmt, ...);              // RingBuf_Printf
 s32 func_020083d0(void *stream, s32 mode); // query or establish the stream orientation
 s32 func_02007638(void *writer, void *ctx, const u8 *fmt, void *args, s32 flags);   // vprintf core; shared header lacks the fifth parameter
+#ifdef __cplusplus
 }
+#endif
 
 extern u8 data_020df628[];      // output stream written by RingBuf_Printf
 extern RingBufOutputLock data_02127420;

@@ -5,9 +5,13 @@
 
 #include "engine/entity.h"
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 void Mutex_LockGlobal(void);
 void Mutex_UnlockGlobal(void);
+#ifdef __cplusplus
 }
+#endif
 
 #endif

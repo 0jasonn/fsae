@@ -5,8 +5,12 @@
 
 #include "engine/entity.h"
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 void Dma_CheckConflict(s32 skip, u32 mode);
+#ifdef __cplusplus
 }
+#endif
 
 #endif

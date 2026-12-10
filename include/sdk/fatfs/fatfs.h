@@ -94,7 +94,9 @@ typedef struct FatfsState {
 extern FatfsState data_021277e0;
 extern FatfsRequest *data_020dfb3c;      // command buffer memory: two request buffers back to back
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 FatfsRequest *FATFSi_AllocateCommandBuffer(u32 command);
 FatfsRequest *FATFSi_AllocateEmergencyCommandBuffer(u32 command);
 void FATFSi_FreeCommandBuffer(FatfsRequest *request);
@@ -134,7 +136,10 @@ void FATFSi_NotifyRequestCompletion(FatfsRequest *request);
 void FATFS_RegisterResultBuffer(FatfsWaiter *waiter, s32 enable);
 void FATFSi_SendToPXI(FatfsRequest *request);
 void FATFSi_PXICallback(u32 tag, u32 data, s32 err);
-void Fatfs_SendToPxi(FatfsRequest *request); // tail call to FATFSi_SendToPXI (src/sdk/fatfs/fatfs_wrap.cpp)
+void Fatfs_SendToPxi(FatfsRequest *request); // tail call to FATFSi_SendToPXI (src/sdk/fatfs/fatfs_wrap.c)
+void func_02188f10(void);    // ARM9 external helper outside the linked image (called by FS_InitFatDriver)
+#ifdef __cplusplus
 }
+#endif
 
 #endif

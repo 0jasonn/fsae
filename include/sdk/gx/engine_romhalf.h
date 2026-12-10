@@ -3,8 +3,12 @@
 
 #include "engine/entity.h"
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 u16 Engine_ReadRomHalf(void);
+#ifdef __cplusplus
 }
+#endif
 
 #endif

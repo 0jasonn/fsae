@@ -11,7 +11,15 @@ typedef s32 (*StdConvertCallback)(void *output, s32 *outputLength, const void *i
 extern u32 data_020dfbec;               // address of the UTF-16 to Shift-JIS table
 extern u32 data_020dfbf0;               // address of the Shift-JIS (two byte characters) to UTF-16 table
 
-// STDi_GetUnicodeConversionTable(u32 *unicodeToSjis, u32 *sjisToUnicode) is declared in engine/functions.h (stdconv_table_wrap
-// calls it); it stores the two table addresses above.
+#ifdef __cplusplus
+extern "C" {
+#endif
+// Stores the two table addresses above (stdconv_table_wrap calls it).
+void STDi_GetUnicodeConversionTable(u32 *table0, u32 *table1);
+u32 STD_ConvertStringUnicodeToSjis(void *a, void *b, void *c, void *d, void *e);
+u32 STD_ConvertStringSjisToUnicode(void *a, void *b, void *c, void *d, void *e);
+#ifdef __cplusplus
+}
+#endif
 
 #endif

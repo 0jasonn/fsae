@@ -5,8 +5,12 @@
 
 #include "engine/entity.h"
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 u64 Pair_GetIfEnabled(void);
+#ifdef __cplusplus
 }
+#endif
 
 #endif

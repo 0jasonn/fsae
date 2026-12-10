@@ -1,7 +1,7 @@
 #ifndef SDK_FS_FS_OPEN_H
 #define SDK_FS_FS_OPEN_H
 
-// Declarations for src/sdk/fs/fs_open.cpp. Parameter types follow the call sites in the ROM.
+// Declarations for src/sdk/fs/fs_open.c. Parameter types follow the call sites in the ROM.
 #include "types.h"
 #include "sdk/fs/fs_file.h"
 #include "sdk/fs/fs_archive.h"
@@ -13,10 +13,14 @@ typedef struct FsOpenArgs {
     u32 mode;               // 0x08: third argument of FsFile_OpenPath
 } FsOpenArgs;
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 s32 FsFile_OpenPath(FSFile *file, const char *path, u32 mode);
 
 FSArchive *FSi_ResolvePath(const char *path, u32 *resolved, u8 *buffer); // path resolver, returns the archive (FSi_ResolvePath)
+#ifdef __cplusplus
 }
+#endif
 
 #endif

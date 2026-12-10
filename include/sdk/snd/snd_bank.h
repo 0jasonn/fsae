@@ -50,7 +50,9 @@ typedef struct SndInstDataEntry {
     u8 unk_06[6];     // 0x06: the rest of the instrument parameters (SndInstParam from +0x02)
 } SndInstDataEntry;
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 void SND_AssignWaveArc(SndBank *bank, s32 slot, SndWaveArc *waveArc);
 void SND_DestroyBank(SndBank *bank);
 void SND_DestroyWaveArc(SndWaveArc *waveArc);
@@ -60,6 +62,8 @@ const void *SND_GetWaveDataAddress(SndWaveArc *waveArc, s32 waveNo);
 
 // Not decompiled yet.
 BOOL SND_GetNextInstData(void *bank, SndInstDataEntry *entry, SndInstDataPosition *position);
+#ifdef __cplusplus
 }
+#endif
 
 #endif

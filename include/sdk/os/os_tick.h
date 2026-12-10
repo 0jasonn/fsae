@@ -14,9 +14,14 @@ typedef struct OsTickState {
 extern OsTickState data_02129c60;
 extern volatile u64 data_02129c68; // same bytes as data_02129c60.counter; OS_GetLowEntropyData reads it as a symbol of its own
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 u16 OS_GetTickLo(void);
 u64 OS_GetTick(void);
+void OS_GetLowEntropyData(void *buffer);
+#ifdef __cplusplus
 }
+#endif
 
 #endif

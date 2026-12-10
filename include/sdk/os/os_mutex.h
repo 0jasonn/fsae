@@ -17,7 +17,9 @@ typedef struct OsMutex {
     struct OsMutex *prev; // 0x14
 } OsMutex;
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 void OS_InitMutex(OsMutex *mutex);
 void OS_LockMutexFromWToR(OsMutex *mutex);
 void OS_UnlockMutex(OsMutex *mutex);
@@ -29,6 +31,8 @@ void OSi_DequeueItem(OsThread *thread, OsMutex *mutex);
 OsMutex *OSi_RemoveMutexLinkFromQueue(OsMutexQueue *queue);
 // Drops one lock level of a mutex of the given kind (any kind when type is 0) and wakes the waiters at level 0.
 void OSi_UnlockMutexCore(OsMutex *mutex, u32 type);
+#ifdef __cplusplus
 }
+#endif
 
 #endif

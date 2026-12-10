@@ -43,12 +43,16 @@ extern u16 OamRing_idCounter;   // owner id counter, one per OamRing_Alloc
 extern s32 OamRing_dmaNo;   // DMA channel for the OAM fill (0..3), -1 or above 3 means CPU fill
 extern void (*OamRing_copyFuncs[2])(const void *src, u32 dst, u32 size); // VramObj_Copy16, VramObj_Copy16Offset
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 // GX_LoadOAM / GXS_LoadOAM: sdk/gx/gx_load.h; MIi_DmaFill32: sdk/mi/mi_dma.h.
 
 // OamRing_ResetAll and OamRing_Alloc are declared in engine/functions.h. Real signatures of the others (not matched
 // yet): s32 OamRing_Alloc(OamRing *, u32 start, u32 count, u32 bank); s32 OamRing_Push(OamRing *, const OamRecord *,
 // s32 count); void OamRing_Flush(OamRing *); void OamRing_Clear(OamRing *).
+#ifdef __cplusplus
 }
+#endif
 
 #endif

@@ -571,7 +571,7 @@ def add_mwcc_builds(n: ninja_syntax.Writer, project: Project, mwcc_implicit: lis
         if is_cpp(source_file):
             cc_flags.append("-lang=c++")
         elif is_c(source_file):
-            cc_flags.append("-lang=c99")
+            cc_flags.append("-lang=c99 -requireprotos")  # C sources (the SDK) need a prototype for every call
         n.build(
             inputs=str(source_file),
             implicit=mwcc_implicit,

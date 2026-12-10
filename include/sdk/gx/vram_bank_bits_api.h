@@ -5,9 +5,13 @@
 
 #include "engine/entity.h"
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 void Vram_SetBankGroupB(u32 mask);
 void Vram_SetBankGroupC(u32 mask);
+#ifdef __cplusplus
 }
+#endif
 
 #endif

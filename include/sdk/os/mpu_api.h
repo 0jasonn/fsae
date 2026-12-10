@@ -5,7 +5,9 @@
 
 #include "engine/entity.h"
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 u32 Mpu_GetRegion0(void);
 u32 Mpu_GetRegion1(void);
 u32 Mpu_GetRegion2(void);
@@ -22,6 +24,8 @@ void Mpu_SetRegion4(u32 value);
 void Mpu_SetRegion5(u32 value);
 void Mpu_SetRegion6(u32 value);
 void Mpu_SetRegion7(u32 value);
+#ifdef __cplusplus
 }
+#endif
 
 #endif

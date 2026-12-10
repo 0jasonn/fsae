@@ -5,8 +5,13 @@
 
 #include "engine/entity.h"
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 u32 Engine_ReadWordA(void);
+extern u32 data_02128920;
+#ifdef __cplusplus
 }
+#endif
 
 #endif

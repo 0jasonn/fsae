@@ -17,7 +17,7 @@ def current(name):
     return name[len(m.group(0)):len(m.group(0)) + int(m.group(1))] if m else name
 
 
-files = [f for f in list((ROOT / "src").rglob("*.cpp")) + list((ROOT / "include").rglob("*.h"))
+files = [f for f in list((ROOT / "src").rglob("*.cpp")) + list((ROOT / "src").rglob("*.c")) + list((ROOT / "include").rglob("*.h"))
          if "wip" not in f.parts and f.name != "functions.h"]  # functions.h: stale prototypes are deleted by hand
 for f in files:
     s = f.read_text(encoding="utf-8")

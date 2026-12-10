@@ -38,7 +38,9 @@ typedef struct SndVoiceRef {
     SndVoice * volatile voice;
 } SndVoiceRef;
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 void SndVoice_Release(SndVoice *voice);
 void SndVoice_Release(SndVoice *voice);
 void SndVoice_Reset(SndVoice *voice);
@@ -51,6 +53,8 @@ extern SndListLinks data_02183eac;
 extern s16 data_020cd280[];
 void func_020c1fa0(SndListLinks *list, u8 *before, void *node);
 void SndVoice_SetPriority(SndVoice *voice, u8 priority);
+#ifdef __cplusplus
 }
+#endif
 
 #endif

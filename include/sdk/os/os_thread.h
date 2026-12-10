@@ -79,7 +79,9 @@ extern OsThread data_02129948;          // idle thread record
 extern OsThread data_02129a08;          // main thread record
 extern OsThread *data_0212993c;         // running thread word (dsd alias of data_0212991c.current)
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 void OS_InitThread(void);
 void OS_CreateThread(OsThread *thread, void (*function)(void *), void *argument, void *stack, u32 stackSize,
                      u32 priority);
@@ -105,6 +107,9 @@ void OS_InitContext(OsThread *context, void (*function)(void), u32 stack);
 u32 OS_SaveContext(OsThread *context);
 void OS_LoadContext(OsThread *context);
 void Os_StartContext(OsThread *context, u32 arg);
+void OSi_RunThreadExitHook(u32 arg);
+#ifdef __cplusplus
 }
+#endif
 
 #endif

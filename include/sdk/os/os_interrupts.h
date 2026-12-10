@@ -3,7 +3,9 @@
 
 #include "types.h"
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 u32 OS_EnableInterrupts(void);
 u32 OS_DisableInterrupts(void);
 u32 OS_RestoreInterrupts(u32 state);
@@ -14,6 +16,8 @@ u32 OS_GetProcMode(void);
 void OS_SpinWaitCpuCycles(u32 cycles);
 void OS_SpinWaitSysCycles(u32 cycles);
 void OS_WaitVBlankIntr(void);
+#ifdef __cplusplus
 }
+#endif
 
 #endif

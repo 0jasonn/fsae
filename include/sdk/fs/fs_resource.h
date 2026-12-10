@@ -17,10 +17,14 @@ typedef struct FSArchiveResource {
     u32 availableClusters;              // 0x2c
 } FSArchiveResource; // 0x30 bytes (TwlSDK; Knife_checkFileSpace keeps one on the stack)
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 s32 FS_GetArchiveResource(const char *path, FSArchiveResource *resource);
 u32 FSi_GetSpaceToCreateDirectoryEntries(const char *path, u32 clusterSize);
 s32 FS_HasEnoughSpaceToCreateFile(FSArchiveResource *resource, const char *path, u32 size);
+#ifdef __cplusplus
 }
+#endif
 
 #endif

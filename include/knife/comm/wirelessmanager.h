@@ -5,6 +5,7 @@
 #include "sdk/runtime/cxx_exception.h"
 #include "knife/comm/wm_work.h"
 #include "knife/comm/wm_irq.h"
+#include "sdk/os/os_boot.h"
 
 // Knife::Comm::WirelessManager prototypes of the wip units; functions.h is not included by the units that define functions
 // whose return types differ there (turnOn, turnOff, reset return BOOL).
@@ -28,7 +29,9 @@ extern char data_0211b230[];  // the name passed to handleResult by update_paren
 extern char data_0211b260[];  // the name passed to handleResult by update_child (rodata)
 extern char data_0211b254[];  // the name passed to handleResult by update_idle2child (rodata)
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 void *Knife_Comm_WirelessManager_dtor_WirelessManager_0923fc(void *self);
 void Knife_Comm_WirelessManager_stepNextChannel(void *self);
 BOOL Knife_Comm_WirelessManager_setEntry(void *self, BOOL flag);
@@ -46,11 +49,12 @@ void Knife_Comm_WirelessManager_update_parent(void *self);
 void Knife_Comm_WirelessManager_update_child(void *self);
 s32 WM_StepDataSharing(void *buf, void *sendBuf, void *recvBuf);
 void *WM_GetSharedDataAddress(void *buf, void *table, u16 index);
-s32 func_02019968(void);
 void Knife_Comm_WirelessManager_callback_WM_EnableStep(void *result);
 void Knife_Comm_WirelessManager_callback_WM_PowerOffStep(void *result);
 void Knife_Comm_WirelessManager_callback_WM_Reset(void *result);
 void Knife_Comm_WirelessManager_update_idle2child(void *self);
+#ifdef __cplusplus
 }
+#endif
 
 #endif

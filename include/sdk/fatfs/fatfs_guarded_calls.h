@@ -6,7 +6,9 @@
 // func_0200dea0 is declared in engine/functions.h (void *src, void *dst, u32 length).
 #include "types.h"
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 void func_021876f4(u32 a, u32 b, u32 c);
 void func_021876fc(u32 a);
 void func_02187708(u32 a, u32 b, u32 c);
@@ -21,6 +23,9 @@ void func_0200de4c(u32 a);
 void func_0200de64(u32 a, u32 b, u32 c);
 void func_0200de84(u32 a, u32 b);
 void func_0200dec0(u32 a, u32 b);
+void func_0200dea0(void *src, void *dst, u32 length); // thumb helper (hash of the entropy data)
+#ifdef __cplusplus
 }
+#endif
 
 #endif

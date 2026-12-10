@@ -13,8 +13,12 @@ typedef struct OsTerminateState {
 
 extern OsTerminateState data_02129cc0;
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 void OS_Terminate(void);
+#ifdef __cplusplus
 }
+#endif
 
 #endif

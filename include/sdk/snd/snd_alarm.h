@@ -13,10 +13,14 @@ typedef struct SndAlarmSlot {
 
 extern SndAlarmSlot data_0212b880[8];
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 void SND_AlarmInit(void);
 void SNDi_IncAlarmId(s32 alarmNo);
 void SNDi_CallAlarmHandler(s32 alarm);
+#ifdef __cplusplus
 }
+#endif
 
 #endif

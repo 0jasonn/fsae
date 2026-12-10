@@ -13,9 +13,13 @@
 //   [5] callback argument
 extern u32 data_02129d78[6];
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 void SCFG_Init(void);
-void func_0201aa78(u32 tag, u32 data, s32 err); // PXI receive callback installed by SCFG_Init (src/sdk/scfg/pxi_receive64.cpp)
+void func_0201aa78(u32 tag, u32 data, s32 err); // PXI receive callback installed by SCFG_Init (src/sdk/scfg/pxi_receive64.c)
+#ifdef __cplusplus
 }
+#endif
 
 #endif

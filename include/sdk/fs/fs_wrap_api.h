@@ -6,8 +6,12 @@
 #include "engine/entity.h"
 #include "sdk/fs/fs_file.h"
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 u32 Fs_GetFileLengthWrap(FSFile *file);
+#ifdef __cplusplus
 }
+#endif
 
 #endif

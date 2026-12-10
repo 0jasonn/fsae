@@ -19,8 +19,12 @@ typedef struct TimerAdvanceRec {
     u32 callbackArg;                              // 0x48
 } TimerAdvanceRec;
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 s32 Timer_Advance(TimerAdvanceRec *rec, s32 *deltaOut);
+#ifdef __cplusplus
 }
+#endif
 
 #endif

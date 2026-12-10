@@ -3,7 +3,9 @@
 
 #include "types.h"
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 void OSi_IrqCallback(u32 channel);
 void OSi_IrqDma1(void);
 void OSi_IrqDma2(void);
@@ -28,9 +30,13 @@ void OS_WaitIrq(u32 clear, u32 irqFlags);
 void Os_LinkThreadAndFlush(void *queue);
 u32 OS_DisableInterrupts(void);
 u32 OS_RestoreInterrupts(u32 state);
+#ifdef __cplusplus
 }
+#endif
 
-// C++ linkage (symbols.txt: _Z17OS_SetIrqFunctionmPFvvE).
+#ifdef __cplusplus
+extern "C"
+#endif
 void OS_SetIrqFunction(u32 mask, void (*function)(void));
 
 #endif

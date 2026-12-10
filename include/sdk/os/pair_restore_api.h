@@ -5,8 +5,12 @@
 
 #include "engine/entity.h"
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 s32 Pair_Restore(void);
+#ifdef __cplusplus
 }
+#endif
 
 #endif

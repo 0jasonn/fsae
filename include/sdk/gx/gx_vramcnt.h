@@ -27,7 +27,9 @@ enum GxVramUse {
 extern u16 data_02129864[GX_VRAM_USE_COUNT];
 extern u16 data_02129826; // lock ID of the GX library for OSi_TryLockVram
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 void GX_VRAMCNT_SetLCDC_(u32 mask);      // maps the banks in mask to the LCDC
 u32 GX_TrySetBankForLCDC(u32 banks);     // 0 when the banks are locked by the other processor
 u32 disableBankForX_(u16 *bank);         // clears one record, disables the VRAMCNT of its banks, unlocks them and returns them
@@ -35,14 +37,16 @@ u32 resetBankForX_(u16 *bank);          // clears one record, maps its banks to 
 u32 GX_GetSizeOfX_(u32 mask);            // bytes of VRAM in the banks of mask
 u32 GX_GetSizeOfARM7(void);
 void GX_InitGXState(void);
-void Vram_SetLcdcBits(u32 mask);        // adds banks to the LCDC (src/sdk/gx/vram_lcdc.cpp)
-void Vram_DisableBankTail(void);        // disables the LCDC banks (src/sdk/gx/vram_disable.cpp)
+void Vram_SetLcdcBits(u32 mask);        // adds banks to the LCDC (src/sdk/gx/vram_lcdc.c)
+void Vram_DisableBankTail(void);        // disables the LCDC banks (src/sdk/gx/vram_disable.c)
 u32 MATH_CountPopulation(u32 x);         // number of set bits (sits with the GX code in the ROM)
-void func_02014c24(s32 mode);            // sets the main BG extended palette banks (src/sdk/gx/vram_lcdc_mode.cpp)
+void func_02014c24(s32 mode);            // sets the main BG extended palette banks (src/sdk/gx/vram_lcdc_mode.c)
 // Set the banks of a use (also called when a Begin/End load ends, see sdk/gx/gx_load.h).
 void GX_SetBankForOBJExtPltt(s32 banks);           // main OBJ extended palette (GX_SetBankForOBJExtPltt)
 void GX_SetBankForTex(s32 banks);           // texture (GX_SetBankForTex)
 void GX_SetBankForTexPltt(s32 banks);           // texture palette (GX_SetBankForTexPltt)
+#ifdef __cplusplus
 }
+#endif
 
 #endif

@@ -30,7 +30,9 @@ typedef struct OsVAlarmQueue {
 
 extern OsVAlarmQueue data_02129c7c;
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 void OS_CreateVAlarm(OsVAlarm *alarm);
 void OS_InitVAlarm(void);
 void OSi_InsertVAlarm(OsVAlarm *alarm);
@@ -41,6 +43,8 @@ void OSi_SetNextVAlarm(OsVAlarm *alarm);
 void OSi_VAlarmHandler(void);
 s32 OSi_CompareVCount(OsVAlarm *alarm, s32 frame, s32 vcount);
 s32 OSi_GetVFrame(s32 vcount);
+#ifdef __cplusplus
 }
+#endif
 
 #endif

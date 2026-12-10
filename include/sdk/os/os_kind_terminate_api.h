@@ -5,8 +5,12 @@
 
 #include "engine/entity.h"
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 void Os_TerminateByKind(u32 unused, u32 code);
+#ifdef __cplusplus
 }
+#endif
 
 #endif

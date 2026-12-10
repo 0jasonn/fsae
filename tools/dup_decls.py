@@ -19,7 +19,7 @@ DATA = re.compile(r'^\s*extern\s+(?:"C"\s+)?(?:const\s+|volatile\s+|struct\s+|un
 def scan():
     where = defaultdict(set)
     files = [p for p in (ROOT / "include").rglob("*.h") if "wip" not in p.parts]
-    files += [p for p in (ROOT / "src").rglob("*.cpp") if "wip" not in p.parts]
+    files += [p for p in (ROOT / "src").rglob("*.c*") if p.suffix in (".c", ".cpp") and "wip" not in p.parts]
     for p in files:
         depth = 0
         for line in p.read_text(errors="ignore").split("\n"):
@@ -29,7 +29,7 @@ def scan():
                 if m and not code.lstrip().startswith(("return", "typedef", "#")):
                     where[m.group(1)].add(p.relative_to(ROOT).as_posix())
             depth += code.count("{") - code.count("}")
-            depth = max(depth, 0) if p.suffix == ".cpp" else 0
+            depth = max(depth, 0) if p.suffix in (".c", ".cpp") else 0
     return {n: sorted(w) for n, w in where.items() if len(w) > 1}
 
 dups = scan()

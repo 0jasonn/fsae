@@ -10,7 +10,9 @@
 #include "sdk/os/os_valarm.h"
 
 // NitroSDK CARD / OS functions and data used by the CARD unit.
+#ifdef __cplusplus
 extern "C" {
+#endif
 void CARDi_PeekEventListener(void *event);
 s32 CARDi_LockBusCondition(u16 *value);
 
@@ -51,7 +53,11 @@ void CARD_InitPulledOutCallback(void);
 void CARD_Init(void);
 void CARDi_PulledOutCallback(u32 arg0, u32 arg1, s32 arg2);
 s32 CARD_GetPulledOutFlag(void);
+void G3C_Direct1(u16 value);
+void CARD_LockRom(u16 value);
+#ifdef __cplusplus
 }
+#endif
 
 typedef struct CardDmaInterface {
     void (*start)(u32 channel, const void *source, void *destination, u32 size);

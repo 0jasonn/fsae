@@ -29,10 +29,14 @@ typedef struct MiCacheReader {
 // Set to 1 when a request left blocks unqueued because the free list was empty (cleared elsewhere).
 extern u32 data_02129880;
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 void MI_InitCache(MiCache *cache, u32 blockSize, u8 *buffer, u32 bufferSize);
 void func_02016788(MiCache *cache, u32 firstBlock, u32 mask); // queues blocks firstBlock + bit for every bit of mask
 void MI_LoadCache(MiCache *cache, MiCacheReader *reader);
+#ifdef __cplusplus
 }
+#endif
 
 #endif

@@ -7,8 +7,12 @@
 // Volume table: one byte per attenuation step, indexed by (attenuation + 723).
 extern const u8 data_020cd380[];
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 s32 SND_CalcChannelVolume(s32 value);
+#ifdef __cplusplus
 }
+#endif
 
 #endif

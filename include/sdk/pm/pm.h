@@ -42,7 +42,9 @@ extern volatile u32 data_020dfbe4;
 // reached through its address.
 #define PM_FORCE_OFF_CALLBACK_LIST (*(void **)0x021bfaf0)
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 void PMi_DummyCallback(u32 result, u32 *out);
 void PMi_RunCallback(u32 result);
 void PMi_WaitBusy(void);
@@ -87,6 +89,9 @@ void func_021894e4(void);
 void func_0218a6b0(u32 dmaNo);
 
 void PMi_TryToSendPxiDataTillSuccess(u32 *words, s32 count);
+void func_0201c958(u32 tag, u32 data, s32 err);
+#ifdef __cplusplus
 }
+#endif
 
 #endif

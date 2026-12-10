@@ -37,8 +37,12 @@ typedef struct SndChannelInfo {
     u32 envelopeStatus;         // 0x08
 } SndChannelInfo;
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 s32 SND_ReadChannelInfo(const SndChannelWork *work, s32 channel, SndChannelInfo *info);
+#ifdef __cplusplus
 }
+#endif
 
 #endif

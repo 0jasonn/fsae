@@ -5,8 +5,12 @@
 
 #include "engine/entity.h"
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 void Os_SleepAlarm(u32 count);
+#ifdef __cplusplus
 }
+#endif
 
 #endif

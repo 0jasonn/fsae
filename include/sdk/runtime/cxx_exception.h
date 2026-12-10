@@ -11,7 +11,9 @@ typedef struct CxxCatchCleanup {
     void (*destroy)(void *payload, s32 deleteFlag);
 } CxxCatchCleanup;
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 // Compiler runtime entry; invoked with a catch record, and destroys its payload if present.
 void __end__catch(CxxCatchCleanup *record);
 // Compiler runtime entry. Captures the caller's live registers and frame for the unwinder;
@@ -19,7 +21,9 @@ void __end__catch(CxxCatchCleanup *record);
 void __rethrow(void);
 void func_0200c75c(u32 start, u32 end, u32 step, void (*callback)(u32));
 void Frame_LoopC868(void *array, s32 count, u32 size, void *dtor);
+#ifdef __cplusplus
 }
+#endif
 
 void Frame_LoopC7b8(void *array, s32 count, u32 size, void *ctor, void *dtor);
 

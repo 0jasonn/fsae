@@ -4,7 +4,9 @@
 // TwlSDK G2 background helpers: screen and character base addresses of the backgrounds, blend registers.
 #include "types.h"
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 void *G2_GetBG0ScrPtr(void);
 void *G2S_GetBG0ScrPtr(void);
 void *G2_GetBG1ScrPtr(void);
@@ -23,6 +25,8 @@ void *G2_GetBG3CharPtr(void);  // 0 when BG3 is an extended / bitmap layer
 void *G2S_GetBG3CharPtr(void);
 void G2x_SetBlendAlpha_(void *reg, s32 plane1, s32 plane2, s32 ev1, s32 ev2);
 void G2x_SetBlendBrightness_(u32 reg, s32 plane, s32 brightness);
+#ifdef __cplusplus
 }
+#endif
 
 #endif

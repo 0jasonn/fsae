@@ -12,9 +12,13 @@ typedef struct OsSyncWork {
     /* 03 */ volatile u8 ready;
 } OsSyncWork;
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 void OSi_SendToPxi(u32 command);
 void OSi_SyncWithOtherProc(u32 role, OsSyncWork *work);
+#ifdef __cplusplus
 }
+#endif
 
 #endif

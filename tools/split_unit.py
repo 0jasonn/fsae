@@ -37,8 +37,8 @@ for k, g in enumerate(groups):
     if k == 0:
         out = path
     else:
-        while (path.parent / f"{module}_{n}.cpp").exists():
+        while (path.parent / f"{module}_{n}{path.suffix}").exists():
             n += 1
-        out = path.parent / f"{module}_{n}.cpp"
+        out = path.parent / f"{module}_{n}{path.suffix}"
     out.write_text(pre + "\n" + "\n".join(t for _, t in g), encoding="utf-8", newline="\n")
     print(out, len(g), hex(g[0][0]))

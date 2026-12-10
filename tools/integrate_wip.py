@@ -30,7 +30,7 @@ if lines:
     print(f"applied {len(lines)} renames")
 
 moved = []
-for kind, ext in (("src", "*.cpp"), ("include", "*.h")):
+for kind, ext in (("src", "*.cpp"), ("src", "*.c"), ("include", "*.h")):
     for f in sorted((ROOT / kind / "wip" / letter).glob(ext)):
         target = ROOT / kind / dest / f.name
         if target.exists() or (kind == "src" and any(p for p in (ROOT / "src").rglob(f.name) if "wip" not in p.parts)):
@@ -39,7 +39,7 @@ for kind, ext in (("src", "*.cpp"), ("include", "*.h")):
         f.rename(target)
         moved.append(target)
 
-for f in list((ROOT / "src").rglob("*.cpp")) + list((ROOT / "include").rglob("*.h")):
+for f in list((ROOT / "src").rglob("*.cpp")) + list((ROOT / "src").rglob("*.c")) + list((ROOT / "include").rglob("*.h")):
     if "wip" in f.parts:
         continue
     s = f.read_text(encoding="utf-8")
@@ -49,7 +49,7 @@ for f in list((ROOT / "src").rglob("*.cpp")) + list((ROOT / "include").rglob("*.
 
 subprocess.run([py, str(ROOT / "tools/fix_stale_names.py")], check=True)
 for f in moved:
-    if f.suffix == ".cpp":
+    if f.suffix in (".c", ".cpp"):
         r = subprocess.run([py, str(ROOT / "tools/integrate.py"), str(f.relative_to(ROOT).as_posix())],
                            cwd=ROOT, capture_output=True, text=True)
         print("\n".join(l for l in r.stdout.splitlines() if "funcs" in l or "order" in l))

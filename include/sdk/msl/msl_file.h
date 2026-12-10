@@ -44,11 +44,15 @@ typedef struct MslFile {
     u32 refCon;                                // 0x48
 } MslFile;
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 // Prepares the buffer of the stream for the next transfer (MSL __prep_buffer, defined in src/engine/timer.cpp).
 void Timer_Snapshot(MslFile *file);
 // Writes count items of size bytes from ptr to the stream; returns the number of complete items written.
 u32 __fwrite(const void *ptr, u32 size, u32 count, MslFile *file);
+#ifdef __cplusplus
 }
+#endif
 
 #endif

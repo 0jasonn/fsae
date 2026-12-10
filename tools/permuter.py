@@ -42,13 +42,16 @@ def function_span(lines, name):
     sys.exit(f"{name} not found")
 
 
+SUFFIX = ".cpp"  # set from the draft: .c drafts (SDK) compile as C
+
+
 def score(text, target_addr, workdir):
-    src = Path(workdir) / "v.cpp"
+    src = Path(workdir) / f"v{SUFFIX}"
     obj = Path(workdir) / "v.o"
     src.write_text(text, encoding="utf-8")
     if obj.exists():
         obj.unlink()
-    cmd = f'"{CC}" {DEFAULT_FLAGS} -lang=c++ -i "{ROOT / "include"}" -i "{ROOT}" -c "{src}" -o "{obj}"'
+    cmd = f'"{CC}" {DEFAULT_FLAGS} {"-lang=c++" if SUFFIX == ".cpp" else "-lang=c99 -requireprotos"} -i "{ROOT / "include"}" -i "{ROOT}" -c "{src}" -o "{obj}"'
     if subprocess.run(cmd, shell=True, capture_output=True).returncode != 0 or not obj.exists():
         return None
     raw = obj.read_bytes()
@@ -172,7 +175,9 @@ def main():
     ap.add_argument("-o", type=Path)
     ap.add_argument("--seed", type=int, default=1)
     args = ap.parse_args()
-    out = args.o or args.file.with_suffix(".best.cpp")
+    global SUFFIX
+    SUFFIX = args.file.suffix if args.file.suffix in (".c", ".cpp") else ".cpp"
+    out = args.o or args.file.with_suffix(".best" + SUFFIX)
     text = args.file.read_text(encoding="utf-8")
     addr = name_to_addr(args.function.replace("::", "_"))
     if addr is None:

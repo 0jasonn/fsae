@@ -127,7 +127,14 @@ typedef struct FsPathArgs {
     u8 *buffer;             // 0x04
 } FsPathArgs;
 
+// TRUE while a command is queued or running on the file (TwlSDK reads the status through a volatile pointer).
+static inline BOOL FS_IsBusy(volatile const FSFile *file) {
+    return (file->stat & FS_FILE_STAT_BUSY) ? TRUE : FALSE;
+}
+
+#ifdef __cplusplus
 extern "C" {
+#endif
 void FS_InitFile(FSFile *file);
 s32 FS_FindDir(FSFile *file, const char *path);
 s32 FS_OpenFileDirect(FSFile *file, struct FSArchive *arc, u32 bottom, u32 id, u32 top);
@@ -165,6 +172,8 @@ s32 FS_DeleteDirectory(const char *path);
 s32 FsRomFile_LengthIsZero(FSFile *file, u32 *length);
 s32 FsRomFile_PositionIsZero(FSFile *file, u32 *position);
 s32 FSi_SeekFileIfProc(FSFile *file, s32 offset, s32 origin); // ROM FAT archive: seeks directly, returns 1 when it did
+#ifdef __cplusplus
 }
+#endif
 
 #endif

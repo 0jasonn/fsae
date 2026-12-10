@@ -25,11 +25,15 @@ typedef struct SndSharedWork {
 extern SndSharedWork data_02129e00;
 extern SndSharedWork *data_0212b8e0;
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 u32 SND_GetPlayerStatus(void);
 u16 SND_GetChannelStatus(void);
 u32 SNDi_GetFinishedCommandTag(void);
 void SNDi_InitSharedWork(SndSharedWork *work);
+#ifdef __cplusplus
 }
+#endif
 
 #endif

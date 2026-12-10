@@ -19,8 +19,10 @@ typedef struct PxiSharedWork {
 extern u16 data_02129ccc;
 extern PxiFifoCallbackFn data_02129cd0[32];
 
+#ifdef __cplusplus
 extern "C" {
-void Engine_Relay0201a070(void); // tail call to PXI_Init (src/sdk/pxi/engine_relay.cpp)
+#endif
+void Engine_Relay0201a070(void); // tail call to PXI_Init (src/sdk/pxi/engine_relay.c)
 s32 PXI_IsCallbackReady(u32 tag, u32 proc);
 s32 PXI_SendWordByFifo(u32 tag, u32 data, u32 err);
 
@@ -29,6 +31,8 @@ void PXI_Init(void);
 // Not decompiled yet.
 void PXI_SetFifoRecvCallback(u32 tag, PxiFifoCallbackFn callback);
 void PXIi_HandlerRecvFifoNotEmpty(void);
+#ifdef __cplusplus
 }
+#endif
 
 #endif

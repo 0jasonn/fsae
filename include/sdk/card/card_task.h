@@ -27,7 +27,9 @@ typedef struct CardRomTransferCore {
 extern u8 data_0217da80[];
 extern CardRomTransferCore data_0217e004;
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 void CARDi_InitCommand(void);
 void CARDi_InitRom(void);
 void func_0218aa9c(void); // ARM9i CARD initialization helper
@@ -39,6 +41,8 @@ void CARDi_DmaReadDone(void);
 void CARDi_ReadRomSyncCore(CardTaskWork *work);
 void CARDi_RefreshRom(u32 mask);
 void CARDi_CheckPulledOutCore(u32 romId);
+#ifdef __cplusplus
 }
+#endif
 
 #endif

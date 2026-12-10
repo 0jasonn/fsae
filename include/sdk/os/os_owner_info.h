@@ -41,10 +41,14 @@ typedef struct OsOwnerInfo {
 
 #define OS_NVRAM_USER_INFO (*(OsNvramUserInfo *)0x02fffc80)
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 void OS_GetOwnerInfo(void *info);   // fills an OsOwnerInfo (callers pass a byte buffer)
 void OS_GetOwnerInfoEx(void *info); // fills an OsOwnerInfo including country
 void OS_GetMacAddress(u8 *dest);
+#ifdef __cplusplus
 }
+#endif
 
 #endif

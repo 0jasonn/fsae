@@ -5,11 +5,14 @@
 #include "sdk/os/os_interrupts.h"
 #include "sdk/os/dc_cache.h"
 #include "sdk/os/os_irq.h"
+#include "sdk/wm/wm_system.h"
 
 // Prototypes for functions defined in src/wip/A/ (Implementer A).
 // Plain (unmangled) functions get C linkage here; the original debug names of mangled ones are C++.
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 // Defined in this directory, not yet in engine/functions.h.
 void em0b_init(Entity *e);
 int areacheck2(Entity *e);
@@ -20,9 +23,10 @@ void WM_DataSharingReceiveSlot(void *base, u32 index, void *src);
 
 // Engine / Knife helpers called by these units (missing from engine/functions.h).
 void func_02084828(Entity *e);
-void *WmGetSharedDataAddress(void *base, u32 mask, void *shared, u32 index);
 u32 MATH_CountPopulation(u32 value);
+#ifdef __cplusplus
 }
+#endif
 
 // C++ functions defined in this directory (mangled original names).
 void cockpit_obj_set(u8 index);
@@ -30,7 +34,6 @@ void getdir(Entity *e);
 u8 charMove(Entity *e, u8 mode);
 
 // Data used by these units.
-extern u8 data_0212c420[];
 extern const u8 em2b_hitbox[];   // em2b_hitbox
 extern const u8 em1c_charAnimTable[];   // em1c_charAnimTable
 extern const u8 em16_timerTable[];   // em16_timerTable

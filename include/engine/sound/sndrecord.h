@@ -10,14 +10,27 @@ typedef struct SndRecord {
     /* 04 */ u8 list[0x18 - 0x04];
 } SndRecord;
 
-extern "C" s32 SndRecord_Create(SndRecord *record, void *heap);
-extern "C" s32 SndRecord_Alloc(SndRecord *record);
-extern "C" void SndRecord_Clear(SndRecord *record);
+#ifdef __cplusplus
+extern "C"
+#endif
+s32 SndRecord_Create(SndRecord *record, void *heap);
+#ifdef __cplusplus
+extern "C"
+#endif
+s32 SndRecord_Alloc(SndRecord *record);
+#ifdef __cplusplus
+extern "C"
+#endif
+void SndRecord_Clear(SndRecord *record);
+#ifdef __cplusplus
 extern "C" {
+#endif
 void *SndHeap_CreateRecord(void *base, u32 size);
 void *func_020c0b20(void *record, u32 size, void *callback, void *data, s32 index2);
 void SndList_Reset(void *list);
 void SndSys_FlushAndWait(void);
+#ifdef __cplusplus
 }
+#endif
 
 #endif

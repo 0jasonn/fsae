@@ -15,12 +15,12 @@ from pathlib import Path
 ROOT = Path(__file__).parent.parent
 DELINKS = ROOT / "config/eur/arm9/delinks.txt"
 DRY = "--dry" in sys.argv
-UNIT = re.compile(r"^(src/\S+\.cpp):\n((?:    .*\n)+)\n?", re.M)
+UNIT = re.compile(r"^(src/\S+\.(?:c|cpp)):\n((?:    .*\n)+)\n?", re.M)
 STRUCT = re.compile(r"^typedef struct (\w+) \{.*?^\} \1;[^\n]*\n", re.S | re.M)
 
 
 def module(path):
-    return re.sub(r"_\d+$", "", path[:-4])
+    return re.sub(r"_\d+$", "", path.rsplit(".", 1)[0])
 
 
 def units():
@@ -105,7 +105,7 @@ done = 0
 for chain in chains():
     paths = [u[2] for u in chain]
     # the merged file takes the plain module name when that name is one of the pieces, else the first piece's name
-    target = module(paths[0]) + ".cpp"
+    target = module(paths[0]) + Path(paths[0]).suffix
     target = target if target in paths else paths[0]
     if DRY:
         print(f"{' + '.join(paths)} -> {target}")

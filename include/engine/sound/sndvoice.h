@@ -26,7 +26,9 @@ typedef struct SndVoice {
     /* 50 */ u32 unk_50;
 } SndVoice;
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 extern u8 data_02184304[];
 extern u8 data_02183ec4[];
 extern SndListLinks data_02183eb8;
@@ -35,11 +37,25 @@ void SndChannel_Unlock(u32 mask);
 void LinkList_Remove(void *list, void *node);
 void SndVoice_InsertSorted(SndList *list, SndVoice *voice);
 void SndVoice_InsertGlobal(SndVoice *voice);
+#ifdef __cplusplus
 }
+#endif
 
-extern "C" void SndVoice_SetPaused(SndVoice *voice, s32 paused);
-extern "C" void func_020c0058(SndVoice *voice);
-extern "C" void SndVoice_SetPriority(SndVoice *voice, u8 priority);
-extern "C" void SndVoice_ReleaseChannel(SndVoice *voice);
+#ifdef __cplusplus
+extern "C"
+#endif
+void SndVoice_SetPaused(SndVoice *voice, s32 paused);
+#ifdef __cplusplus
+extern "C"
+#endif
+void func_020c0058(SndVoice *voice);
+#ifdef __cplusplus
+extern "C"
+#endif
+void SndVoice_SetPriority(SndVoice *voice, u8 priority);
+#ifdef __cplusplus
+extern "C"
+#endif
+void SndVoice_ReleaseChannel(SndVoice *voice);
 
 #endif

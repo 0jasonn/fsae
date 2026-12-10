@@ -22,7 +22,9 @@ typedef struct RecordCursor {
     u8 flag6c;
 } RecordCursor;
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 void RecordCursor_Fetch(RecordCursor *self);
 void PackedRec_Parse(RecordCursor *self, RangeLookup *src);
 u32 Slot_RestoreFromStack(RecordCursor *self);
@@ -31,7 +33,9 @@ u32 func_0200bf48(RecordCursor *self, RangeLookup *lookup);
 const u8 *func_0200c17c(RecordCursor *self, RangeLookup *lookup, u32 *out);
 const u8 *func_0200b1c8(const u8 *src, u32 *out);
 void func_0200b714(RecordCursor *self, RangeLookup *lookup, const u8 *src);
+#ifdef __cplusplus
 }
+#endif
 
 void CallHook_0200c55c(void);
 void Ctx_RestoreRegsJump(void *context, unsigned long unused, void (*target)(void));

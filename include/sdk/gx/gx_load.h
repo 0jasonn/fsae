@@ -37,7 +37,9 @@ extern u16 data_020cd20c[][3];      // texture bank address tables (GX_BeginLoad
 extern u16 data_020cd20e[][3];
 extern u16 data_020cd210[][3];
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 void GX_LoadBGPltt(void *src, s32 offset, s32 size);
 void GXS_LoadBGPltt(void *src, s32 offset, s32 size);
 void GX_LoadOBJPltt(void *src, s32 offset, s32 size);
@@ -66,6 +68,8 @@ void GX_EndLoadTex(void);
 void GX_BeginLoadTexPltt(void);
 void GX_LoadTexPltt(void *src, u32 offset, u32 size);
 void GX_EndLoadTexPltt(void);
+#ifdef __cplusplus
 }
+#endif
 
 #endif

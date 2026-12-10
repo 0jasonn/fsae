@@ -48,7 +48,7 @@ def run(job):
     n, perm = job
     body = [l for i in perm for l in items[i]]
     text = '\n'.join(src[:args.a] + body + src[args.b + 1:])
-    p = out / ('pp_%d.cpp' % n)
+    p = out / ('pp_%d%s' % (n, Path(args.file).suffix))
     p.write_text(text)
     try:
         res = subprocess.run([sys.executable, str(ROOT / 'tools/trymatch.py'), str(p), '-d'], capture_output=True,
@@ -71,7 +71,7 @@ with ThreadPoolExecutor(args.threads) as ex:
             continue
         if best is None or score < best[0]:
             best = (score, perm); print(best, flush=True)
-            (out / 'pp_best.cpp').write_text(text)
+            (out / ('pp_best' + Path(args.file).suffix)).write_text(text)
         if ok:
             print('MATCH'); break
 print('done', len(perms), 'orders; best', best)

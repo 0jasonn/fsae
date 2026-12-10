@@ -5,9 +5,13 @@
 
 #include "engine/entity.h"
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 u32 StdConv_SjisToUnicode(void *a, void *b, void *c, void *d, void *e);
 u32 StdConv_UnicodeToSjis(void *a, void *b, void *c, void *d, void *e);
+#ifdef __cplusplus
 }
+#endif
 
 #endif

@@ -6,8 +6,12 @@
 
 extern u8 data_021277d4; // non-zero once the NWM layer is initialised
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 u32 NWMi_CheckInitialized(void);
+#ifdef __cplusplus
 }
+#endif
 
 #endif

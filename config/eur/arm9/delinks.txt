@@ -5,63 +5,63 @@
     .data       start:0x020df5a0 end:0x02127280 kind:data align:32
     .bss        start:0x02127280 end:0x021870c0 kind:bss align:32
 
-src/sdk/bios/bios_huffuncompreadbycallback.cpp:
+src/sdk/bios/bios_huffuncompreadbycallback.c:
     complete
     .text       start:0x02004080 end:0x02004084
 
-src/sdk/bios/bios_rluncompreadnormalwrite8bit.cpp:
+src/sdk/bios/bios_rluncompreadnormalwrite8bit.c:
     complete
     .text       start:0x02004100 end:0x02004104
 
-src/sdk/bios/bios_div.cpp:
+src/sdk/bios/bios_div.c:
     complete
     .text       start:0x02004150 end:0x02004154
 
-src/sdk/bios/bios_lz77uncompreadnormalwrite8bit.cpp:
+src/sdk/bios/bios_lz77uncompreadnormalwrite8bit.c:
     complete
     .text       start:0x020041c8 end:0x020041cc
 
-src/sdk/bios/bios_halt.cpp:
+src/sdk/bios/bios_halt.c:
     complete
     .text       start:0x02004234 end:0x02004238
 
-src/sdk/bios/bios_isdebugger.cpp:
+src/sdk/bios/bios_isdebugger.c:
     complete
     .text       start:0x020042b0 end:0x020042b4
 
-src/sdk/bios/bios_lz77uncompreadbycallbackwrite16bit.cpp:
+src/sdk/bios/bios_lz77uncompreadbycallbackwrite16bit.c:
     complete
     .text       start:0x0200430c end:0x02004310
 
-src/sdk/bios/bios_cpuset.cpp:
+src/sdk/bios/bios_cpuset.c:
     complete
     .text       start:0x020045e8 end:0x020045ec
 
-src/sdk/bios/bios_cpufastset.cpp:
+src/sdk/bios/bios_cpufastset.c:
     complete
     .text       start:0x02004654 end:0x02004658
 
-src/sdk/bios/bios_waitbyloop.cpp:
+src/sdk/bios/bios_waitbyloop.c:
     complete
     .text       start:0x020046b8 end:0x020046bc
 
-src/sdk/bios/bios_rluncompreadbycallbackwrite16bit.cpp:
+src/sdk/bios/bios_rluncompreadbycallbackwrite16bit.c:
     complete
     .text       start:0x0200478c end:0x02004790
 
-src/sdk/init/init_startup.cpp:
+src/sdk/init/init_startup.c:
     complete
     .text       start:0x02004a28 end:0x02004acc
 
-src/sdk/init/init_startup_2.cpp:
+src/sdk/init/init_startup_2.c:
     complete
     .text       start:0x02004d84 end:0x02004edc
 
-src/sdk/init/stub_init.cpp:
+src/sdk/init/stub_init.c:
     complete
     .text       start:0x02004edc end:0x02004ee8
 
-src/sdk/init/init_startup_3.cpp:
+src/sdk/init/init_startup_3.c:
     complete
     .text       start:0x02004ee8 end:0x02004fb0
 
@@ -69,7 +69,7 @@ src/game/main.cpp:
     complete
     .text       start:0x02005084 end:0x02005470
 
-src/sdk/init/init_halt.cpp:
+src/sdk/init/init_halt.c:
     complete
     .text       start:0x02005470 end:0x02005488
 
@@ -109,7 +109,7 @@ src/engine/timer_advance.cpp:
     complete
     .text       start:0x02005714 end:0x02005798
 
-src/sdk/msl/msl_fwrite.cpp:
+src/sdk/msl/msl_fwrite.c:
     complete
     .text       start:0x02005798 end:0x02005a38
 
@@ -161,11 +161,11 @@ src/engine/mem.cpp:
     complete
     .text       start:0x02005e4c end:0x02005f38
 
-src/sdk/msl/msl_printf_long.cpp:
+src/sdk/msl/msl_printf_long.c:
     complete
     .text       start:0x02006444 end:0x02006694
 
-src/sdk/msl/msl_printf_longlong.cpp:
+src/sdk/msl/msl_printf_longlong.c:
     complete
     .text       start:0x02006694 end:0x02006968
 
@@ -213,11 +213,11 @@ src/engine/halfword.cpp:
     complete
     .text       start:0x02008440 end:0x02008478
 
-src/sdk/msl/msl_wprintf_long.cpp:
+src/sdk/msl/msl_wprintf_long.c:
     complete
     .text       start:0x02008990 end:0x02008bdc
 
-src/sdk/msl/msl_wprintf_longlong.cpp:
+src/sdk/msl/msl_wprintf_longlong.c:
     complete
     .text       start:0x02008bdc end:0x02008eb4
 
@@ -265,7 +265,7 @@ src/engine/fp_sign.cpp:
     complete
     .text       start:0x0200ada4 end:0x0200adec
 
-src/sdk/msl/msl_scalbn.cpp:
+src/sdk/msl/msl_scalbn.c:
     complete
     .text       start:0x0200aeac end:0x0200b10c
 
@@ -385,11 +385,11 @@ src/engine/ctx_asm.cpp:
     complete
     .text       start:0x0200ca80 end:0x0200cafc
 
-src/sdk/runtime/runtime_dadd.cpp:
+src/sdk/runtime/runtime_dadd.c:
     complete
     .text       start:0x0200cafc end:0x0200ce14
 
-src/sdk/runtime/runtime_dsub.cpp:
+src/sdk/runtime/runtime_dsub.c:
     complete
     .text       start:0x0200ce2c end:0x0200d1e0
 
@@ -401,19 +401,19 @@ src/engine/fp_pack.cpp:
     complete
     .text       start:0x0200d6f8 end:0x0200d740
 
-src/sdk/runtime/runtime_ll_sdiv.cpp:
+src/sdk/runtime/runtime_ll_sdiv.c:
     complete
     .text       start:0x0200d740 end:0x0200d900
 
-src/sdk/runtime/runtime_ll_udiv.cpp:
+src/sdk/runtime/runtime_ll_udiv.c:
     complete
     .text       start:0x0200d900 end:0x0200d948
 
-src/sdk/runtime/runtime_float_to_u32.cpp:
+src/sdk/runtime/runtime_float_to_u32.c:
     complete
     .text       start:0x0200dd38 end:0x0200dd78
 
-src/sdk/runtime/runtime_double_to_u64.cpp:
+src/sdk/runtime/runtime_double_to_u64.c:
     complete
     .text       start:0x0200dd78 end:0x0200de04
 
@@ -421,1343 +421,1343 @@ src/engine/stub_6.cpp:
     complete
     .text       start:0x0200de04 end:0x0200de08
 
-src/sdk/fatfs/fatfs_guarded_calls.cpp:
+src/sdk/fatfs/fatfs_guarded_calls.c:
     complete
     .text       start:0x0200de08 end:0x0200de28
 
-src/sdk/fatfs/fatfs_guarded_calls_2.cpp:
+src/sdk/fatfs/fatfs_guarded_calls_2.c:
     complete
     .text       start:0x0200de4c end:0x0200dedc
 
-src/sdk/rtc/rtc_extra_callback.cpp:
+src/sdk/rtc/rtc_extra_callback.c:
     complete
     .text       start:0x0200dedc end:0x0200df54
 
-src/sdk/nwm/nwm_init.cpp:
+src/sdk/nwm/nwm_init.c:
     complete
     .text       start:0x0200df54 end:0x0200df70
 
-src/sdk/fatfs/stdconv_table_wrap.cpp:
+src/sdk/fatfs/stdconv_table_wrap.c:
     complete
     .text       start:0x0200df70 end:0x0200df7c
 
-src/sdk/fatfs/fatfs_pxi.cpp:
+src/sdk/fatfs/fatfs_pxi.c:
     complete
     .text       start:0x0200e000 end:0x0200e060
 
-src/sdk/fatfs/fatfs_buffer.cpp:
+src/sdk/fatfs/fatfs_buffer.c:
     complete
     .text       start:0x0200e060 end:0x0200e0c8
 
-src/sdk/fatfs/fatfs_allocate_command_buffer.cpp:
+src/sdk/fatfs/fatfs_allocate_command_buffer.c:
     complete
     .text       start:0x0200e0c8 end:0x0200e1a4
 
-src/sdk/fatfs/fatfs_buffer_release.cpp:
+src/sdk/fatfs/fatfs_buffer_release.c:
     complete
     .text       start:0x0200e1a4 end:0x0200e214
 
-src/sdk/fatfs/fatfs_wrap.cpp:
+src/sdk/fatfs/fatfs_wrap.c:
     complete
     .text       start:0x0200e214 end:0x0200e220
 
-src/sdk/fatfs/fatfs_request_wait.cpp:
+src/sdk/fatfs/fatfs_request_wait.c:
     complete
     .text       start:0x0200e32c end:0x0200e3e0
 
-src/sdk/fatfs/fatfs_sync.cpp:
+src/sdk/fatfs/fatfs_sync.c:
     complete
     .text       start:0x0200e3e0 end:0x0200e42c
 
-src/sdk/fatfs/fatfs_waiter.cpp:
+src/sdk/fatfs/fatfs_waiter.c:
     complete
     .text       start:0x0200e42c end:0x0200e4b4
 
-src/sdk/fatfs/fatfs_string.cpp:
+src/sdk/fatfs/fatfs_string.c:
     complete
     .text       start:0x0200e4b4 end:0x0200e568
 
-src/sdk/fatfs/engine_word.cpp:
+src/sdk/fatfs/engine_word.c:
     complete
     .text       start:0x0200e568 end:0x0200e578
 
-src/sdk/fatfs/fatfs_init.cpp:
+src/sdk/fatfs/fatfs_init.c:
     complete
     .text       start:0x0200e578 end:0x0200e5f8
 
-src/sdk/fatfs/engine_romword.cpp:
+src/sdk/fatfs/engine_romword.c:
     complete
     .text       start:0x0200e5f8 end:0x0200e608
 
-src/sdk/fatfs/fatfs_command.cpp:
+src/sdk/fatfs/fatfs_command.c:
     complete
     .text       start:0x0200e608 end:0x0200eec8
 
-src/sdk/os/cp_context.cpp:
+src/sdk/os/cp_context.c:
     complete
     .text       start:0x0200eec8 end:0x0200ef44
 
-src/sdk/fs/fs_command_end.cpp:
+src/sdk/fs/fs_command_end.c:
     complete
     .text       start:0x0200ef44 end:0x0200f068
 
-src/sdk/fs/fs_command_dispatch.cpp:
+src/sdk/fs/fs_command_dispatch.c:
     complete
     .text       start:0x0200f068 end:0x0200f3e8
 
-src/sdk/fs/fs_command_run.cpp:
+src/sdk/fs/fs_command_run.c:
     complete
     .text       start:0x0200f594 end:0x0200f69c
 
-src/sdk/fs/fs_send_command.cpp:
+src/sdk/fs/fs_send_command.c:
     complete
     .text       start:0x0200f69c end:0x0200f7d4
 
-src/sdk/fs/fs_current_dir.cpp:
+src/sdk/fs/fs_current_dir.c:
     complete
     .text       start:0x0200f7d4 end:0x0200f9fc
 
-src/sdk/fs/fs_resolve_path.cpp:
+src/sdk/fs/fs_resolve_path.c:
     complete
     .text       start:0x0200f9fc end:0x0200fce4
 
-src/sdk/fs/fs_archive_init.cpp:
+src/sdk/fs/fs_archive_init.c:
     complete
     .text       start:0x0200fce4 end:0x0200fd08
 
-src/sdk/fs/fs_archive_mount.cpp:
+src/sdk/fs/fs_archive_mount.c:
     complete
     .text       start:0x0200feb4 end:0x0200ff0c
 
-src/sdk/fs/fs_archive_unmount.cpp:
+src/sdk/fs/fs_archive_unmount.c:
     complete
     .text       start:0x0200ff0c end:0x020101c8
 
-src/sdk/fs/fs_sjis_decrement.cpp:
+src/sdk/fs/fs_sjis_decrement.c:
     complete
     .text       start:0x020101c8 end:0x02010208
 
-src/sdk/fs/fs_sjis_increment_slash.cpp:
+src/sdk/fs/fs_sjis_increment_slash.c:
     complete
     .text       start:0x02010208 end:0x0201025c
 
-src/sdk/fs/fs_sjis_slash.cpp:
+src/sdk/fs/fs_sjis_slash.c:
     complete
     .text       start:0x0201025c end:0x020102d4
 
-src/sdk/fs/fs_init_file.cpp:
+src/sdk/fs/fs_init_file.c:
     complete
     .text       start:0x020102d4 end:0x02010300
 
-src/sdk/fs/fs_path_ops.cpp:
+src/sdk/fs/fs_path_ops.c:
     complete
     .text       start:0x02010300 end:0x02010534
 
-src/sdk/fs/fs_get_full_path.cpp:
+src/sdk/fs/fs_get_full_path.c:
     complete
     .text       start:0x02010534 end:0x020105b4
 
-src/sdk/fs/fs_complement_directory.cpp:
+src/sdk/fs/fs_complement_directory.c:
     complete
     .text       start:0x020105b4 end:0x020106d8
 
-src/sdk/fs/fs_create_directory_auto.cpp:
+src/sdk/fs/fs_create_directory_auto.c:
     complete
     .text       start:0x020106d8 end:0x02010728
 
-src/sdk/fs/fs_delete_directory_auto.cpp:
+src/sdk/fs/fs_delete_directory_auto.c:
     complete
     .text       start:0x02010728 end:0x02010910
 
-src/sdk/fs/fs_archive_resource.cpp:
+src/sdk/fs/fs_archive_resource.c:
     complete
     .text       start:0x02010910 end:0x02010970
 
-src/sdk/fs/fs_space.cpp:
+src/sdk/fs/fs_space.c:
     complete
     .text       start:0x02010a28 end:0x02010aac
 
-src/sdk/fs/fs_file_length.cpp:
+src/sdk/fs/fs_file_length.c:
     complete
     .text       start:0x02010aac end:0x02010b1c
 
-src/sdk/fs/fs_open.cpp:
+src/sdk/fs/fs_open.c:
     complete
     .text       start:0x02010b1c end:0x02010ba0
 
-src/sdk/fs/fs_file_close.cpp:
+src/sdk/fs/fs_file_close.c:
     complete
     .text       start:0x02010ba0 end:0x02010be0
 
-src/sdk/fs/fs_file_ops.cpp:
+src/sdk/fs/fs_file_ops.c:
     complete
     .text       start:0x02010be0 end:0x02010c84
 
-src/sdk/fs/fs_file_async.cpp:
+src/sdk/fs/fs_file_async.c:
     complete
     .text       start:0x02010cdc end:0x02010dcc
 
-src/sdk/fs/fs_dir_read.cpp:
+src/sdk/fs/fs_dir_read.c:
     complete
     .text       start:0x02010dcc end:0x02010e50
 
-src/sdk/fs/fs_dir_close.cpp:
+src/sdk/fs/fs_dir_close.c:
     complete
     .text       start:0x02010e50 end:0x02010e78
 
-src/sdk/fs/fs_dir_read_2.cpp:
+src/sdk/fs/fs_dir_read_2.c:
     complete
     .text       start:0x02010e78 end:0x02010edc
 
-src/sdk/fs/fs_find_dir.cpp:
+src/sdk/fs/fs_find_dir.c:
     complete
     .text       start:0x02010edc end:0x02010eec
 
-src/sdk/fs/fs_wrap.cpp:
+src/sdk/fs/fs_wrap.c:
     complete
     .text       start:0x02010eec end:0x02010ef8
 
-src/sdk/fs/fs_unicode_get.cpp:
+src/sdk/fs/fs_unicode_get.c:
     complete
     .text       start:0x02010ef8 end:0x02010fdc
 
-src/sdk/fs/fs_unicode_buffer.cpp:
+src/sdk/fs/fs_unicode_buffer.c:
     complete
     .text       start:0x02010fdc end:0x02010ffc
 
-src/sdk/fs/stdconv_wrap.cpp:
+src/sdk/fs/stdconv_wrap.c:
     complete
     .text       start:0x02010ffc end:0x02011024
 
-src/sdk/fs/fs_init_overlay.cpp:
+src/sdk/fs/fs_init_overlay.c:
     complete
     .text       start:0x02011024 end:0x02011094
 
-src/sdk/fs/fs_srl_read.cpp:
+src/sdk/fs/fs_srl_read.c:
     complete
     .text       start:0x02011094 end:0x020110cc
 
-src/sdk/fs/fs_read_table.cpp:
+src/sdk/fs/fs_read_table.c:
     complete
     .text       start:0x020110cc end:0x0201112c
 
-src/sdk/fs/fs_dir_seek.cpp:
+src/sdk/fs/fs_dir_seek.c:
     complete
     .text       start:0x0201112c end:0x02011158
 
-src/sdk/fs/fs_seek_dir_default.cpp:
+src/sdk/fs/fs_seek_dir_default.c:
     complete
     .text       start:0x02011158 end:0x020111f4
 
-src/sdk/fs/fs_dir_path_default.cpp:
+src/sdk/fs/fs_dir_path_default.c:
     complete
     .text       start:0x020111f4 end:0x020118b0
 
-src/sdk/fs/fs_open_fast_default.cpp:
+src/sdk/fs/fs_open_fast_default.c:
     complete
     .text       start:0x020118b0 end:0x02011938
 
-src/sdk/fs/fs_open_default.cpp:
+src/sdk/fs/fs_open_default.c:
     complete
     .text       start:0x02011938 end:0x0201195c
 
-src/sdk/fs/fs_file_default_rw.cpp:
+src/sdk/fs/fs_file_default_rw.c:
     complete
     .text       start:0x0201195c end:0x020119bc
 
-src/sdk/fs/stub_ret0_2.cpp:
+src/sdk/fs/stub_ret0_2.c:
     complete
     .text       start:0x020119bc end:0x020119c4
 
-src/sdk/fs/fs_romfat_rw.cpp:
+src/sdk/fs/fs_romfat_rw.c:
     complete
     .text       start:0x02011a94 end:0x02011b1c
 
-src/sdk/fs/fs_romfat_dir.cpp:
+src/sdk/fs/fs_romfat_dir.c:
     complete
     .text       start:0x02011b1c end:0x02011c9c
 
-src/sdk/fs/fs_romfat_find_path.cpp:
+src/sdk/fs/fs_romfat_find_path.c:
     complete
     .text       start:0x02011c9c end:0x02011d28
 
-src/sdk/fs/fs_romfat_open.cpp:
+src/sdk/fs/fs_romfat_open.c:
     complete
     .text       start:0x02011d28 end:0x02011db4
 
-src/sdk/fs/fs_romfat_open_file.cpp:
+src/sdk/fs/fs_romfat_open_file.c:
     complete
     .text       start:0x02011db4 end:0x02011e08
 
-src/sdk/fs/fs_romfat_state.cpp:
+src/sdk/fs/fs_romfat_state.c:
     complete
     .text       start:0x02011e08 end:0x02011f08
 
-src/sdk/fs/fs_romfat_open_path.cpp:
+src/sdk/fs/fs_romfat_open_path.c:
     complete
     .text       start:0x02011f08 end:0x02011f58
 
-src/sdk/fs/fs_romfat_seek_file.cpp:
+src/sdk/fs/fs_romfat_seek_file.c:
     complete
     .text       start:0x02011f58 end:0x02011fc4
 
-src/sdk/fs/fs_romfat_query.cpp:
+src/sdk/fs/fs_romfat_query.c:
     complete
     .text       start:0x02011fc4 end:0x02011ffc
 
-src/sdk/fs/fs_archive_reset.cpp:
+src/sdk/fs/fs_archive_reset.c:
     complete
     .text       start:0x02011ffc end:0x0201202c
 
-src/sdk/fs/fs_romfat_caps.cpp:
+src/sdk/fs/fs_romfat_caps.c:
     complete
     .text       start:0x0201202c end:0x02012038
 
-src/sdk/fs/fs_romfat_open_dir.cpp:
+src/sdk/fs/fs_romfat_open_dir.c:
     complete
     .text       start:0x02012038 end:0x02012090
 
-src/sdk/fs/fs_romfat_dir_close.cpp:
+src/sdk/fs/fs_romfat_dir_close.c:
     complete
     .text       start:0x02012090 end:0x020120a8
 
-src/sdk/fs/fs_romfat_path_info.cpp:
+src/sdk/fs/fs_romfat_path_info.c:
     complete
     .text       start:0x020120a8 end:0x020121d4
 
-src/sdk/fs/fs_romfat_get_archive_resource.cpp:
+src/sdk/fs/fs_romfat_get_archive_resource.c:
     complete
     .text       start:0x020121d4 end:0x02012224
 
-src/sdk/fs/fs_srl_callback.cpp:
+src/sdk/fs/fs_srl_callback.c:
     complete
     .text       start:0x02012224 end:0x02012250
 
-src/sdk/fs/ret_code_alt.cpp:
+src/sdk/fs/ret_code_alt.c:
     complete
     .text       start:0x02012250 end:0x02012264
 
-src/sdk/fs/fs_mem_callback.cpp:
+src/sdk/fs/fs_mem_callback.c:
     complete
     .text       start:0x020123bc end:0x02012410
 
-src/sdk/fs/fs_load_archive.cpp:
+src/sdk/fs/fs_load_archive.c:
     complete
     .text       start:0x02012410 end:0x0201247c
 
-src/sdk/fs/fs_wrap_2.cpp:
+src/sdk/fs/fs_wrap_2.c:
     complete
     .text       start:0x0201247c end:0x02012488
 
-src/sdk/fs/fs_rom.cpp:
+src/sdk/fs/fs_rom.c:
     complete
     .text       start:0x02012488 end:0x02012508
 
-src/sdk/fs/fs_seek_proc.cpp:
+src/sdk/fs/fs_seek_proc.c:
     complete
     .text       start:0x02012508 end:0x0201256c
 
-src/sdk/fs/fs_archive_proc.cpp:
+src/sdk/fs/fs_archive_proc.c:
     complete
     .text       start:0x0201256c end:0x0201258c
 
-src/sdk/fs/fs_archive_tables.cpp:
+src/sdk/fs/fs_archive_tables.c:
     complete
     .text       start:0x0201258c end:0x02012750
 
-src/sdk/fs/fs_archive_base.cpp:
+src/sdk/fs/fs_archive_base.c:
     complete
     .text       start:0x02012750 end:0x02012780
 
-src/sdk/fs/obj_get24.cpp:
+src/sdk/fs/obj_get24.c:
     complete
     .text       start:0x02012780 end:0x02012788
 
-src/sdk/fs/fs_rom_offset.cpp:
+src/sdk/fs/fs_rom_offset.c:
     complete
     .text       start:0x02012788 end:0x020127a4
 
-src/sdk/fs/fs_rom_callback.cpp:
+src/sdk/fs/fs_rom_callback.c:
     complete
     .text       start:0x020127a4 end:0x02012810
 
-src/sdk/fs/fs_rom_cmd.cpp:
+src/sdk/fs/fs_rom_cmd.c:
     complete
     .text       start:0x02012810 end:0x020128c0
 
-src/sdk/fs/ret_const.cpp:
+src/sdk/fs/ret_const.c:
     complete
     .text       start:0x020128c0 end:0x020128e4
 
-src/sdk/fs/fs_rom_init.cpp:
+src/sdk/fs/fs_rom_init.c:
     complete
     .text       start:0x020128e4 end:0x02012a38
 
-src/sdk/fs/fs_init.cpp:
+src/sdk/fs/fs_init.c:
     complete
     .text       start:0x02012a38 end:0x02012a90
 
-src/sdk/fs/fs_init_fat_driver.cpp:
+src/sdk/fs/fs_init_fat_driver.c:
     complete
     .text       start:0x02012a90 end:0x02012ab8
 
-src/sdk/fx/mtx_identity22.cpp:
+src/sdk/fx/mtx_identity22.c:
     complete
     .text       start:0x02012ab8 end:0x02012ad0
 
-src/sdk/fx/mtx_scale_apply22.cpp:
+src/sdk/fx/mtx_scale_apply22.c:
     complete
     .text       start:0x02012adc end:0x02012b30
 
-src/sdk/fx/fx_sqrt_vec.cpp:
+src/sdk/fx/fx_sqrt_vec.c:
     complete
     .text       start:0x02012b30 end:0x02012bc0
 
-src/sdk/fx/vec_distance.cpp:
+src/sdk/fx/vec_distance.c:
     complete
     .text       start:0x02012bc0 end:0x02012c3c
 
-src/sdk/fx/stub_empty_2.cpp:
+src/sdk/fx/stub_empty_2.c:
     complete
     .text       start:0x02012c3c end:0x02012c40
 
-src/sdk/gx/gx_init.cpp:
+src/sdk/gx/gx_init.c:
     complete
     .text       start:0x02012c40 end:0x02012dc0
 
-src/sdk/gx/gx_display_intr.cpp:
+src/sdk/gx/gx_display_intr.c:
     complete
     .text       start:0x02012dc0 end:0x02012e58
 
-src/sdk/gx/engine_romhalf.cpp:
+src/sdk/gx/engine_romhalf.c:
     complete
     .text       start:0x02012e58 end:0x02012e68
 
-src/sdk/gx/gx_disp_off.cpp:
+src/sdk/gx/gx_disp_off.c:
     complete
     .text       start:0x02012e68 end:0x02012ea8
 
-src/sdk/gx/gx_disp_on.cpp:
+src/sdk/gx/gx_disp_on.c:
     complete
     .text       start:0x02012ea8 end:0x02012eec
 
-src/sdk/gx/gx_set_graphics_mode.cpp:
+src/sdk/gx/gx_set_graphics_mode.c:
     complete
     .text       start:0x02012eec end:0x02012f54
 
-src/sdk/gx/gx_graphics_mode.cpp:
+src/sdk/gx/gx_graphics_mode.c:
     complete
     .text       start:0x02012f54 end:0x02012f98
 
-src/sdk/gx/field_kind.cpp:
+src/sdk/gx/field_kind.c:
     complete
     .text       start:0x02012f98 end:0x02012fd8
 
-src/sdk/gx/gx_set_default_dma.cpp:
+src/sdk/gx/gx_set_default_dma.c:
     complete
     .text       start:0x02012fd8 end:0x02013030
 
-src/sdk/gx/g2_blend_alpha.cpp:
+src/sdk/gx/g2_blend_alpha.c:
     complete
     .text       start:0x020130d0 end:0x020130ec
 
-src/sdk/gx/g2_blend_brightness.cpp:
+src/sdk/gx/g2_blend_brightness.c:
     complete
     .text       start:0x020130ec end:0x02013110
 
-src/sdk/gx/g2_bg_scr_ptr.cpp:
+src/sdk/gx/g2_bg_scr_ptr.c:
     complete
     .text       start:0x02013110 end:0x020131b8
 
-src/sdk/gx/g2_bg23_scr_ptr.cpp:
+src/sdk/gx/g2_bg23_scr_ptr.c:
     complete
     .text       start:0x020131b8 end:0x020133a8
 
-src/sdk/gx/g2_bg_char_ptr.cpp:
+src/sdk/gx/g2_bg_char_ptr.c:
     complete
     .text       start:0x020133a8 end:0x02013450
 
-src/sdk/gx/g2_bg2_char_ptr.cpp:
+src/sdk/gx/g2_bg2_char_ptr.c:
     complete
     .text       start:0x02013450 end:0x020134a0
 
-src/sdk/gx/g2_bg23_char_ptr.cpp:
+src/sdk/gx/g2_bg23_char_ptr.c:
     complete
     .text       start:0x020134a0 end:0x02013580
 
-src/sdk/gx/gx_load.cpp:
+src/sdk/gx/gx_load.c:
     complete
     .text       start:0x02013580 end:0x02013a38
 
-src/sdk/gx/bg_copy.cpp:
+src/sdk/gx/bg_copy.c:
     complete
     .text       start:0x02013a38 end:0x02014034
 
-src/sdk/gx/gx_ext_load.cpp:
+src/sdk/gx/gx_ext_load.c:
     complete
     .text       start:0x02014034 end:0x020144cc
 
-src/sdk/gx/gx_tex_load.cpp:
+src/sdk/gx/gx_tex_load.c:
     complete
     .text       start:0x02014528 end:0x02014858
 
-src/sdk/gx/gx_vramcnt_lcdc.cpp:
+src/sdk/gx/gx_vramcnt_lcdc.c:
     complete
     .text       start:0x02014858 end:0x020148f0
 
-src/sdk/gx/gx_set_bank_for_obj.cpp:
+src/sdk/gx/gx_set_bank_for_obj.c:
     complete
     .text       start:0x02014af4 end:0x02014c24
 
-src/sdk/gx/vram_lcdc_mode.cpp:
+src/sdk/gx/vram_lcdc_mode.c:
     complete
     .text       start:0x02014c24 end:0x02014d1c
 
-src/sdk/gx/gx_set_bank_for_obj_ext_pltt.cpp:
+src/sdk/gx/gx_set_bank_for_obj_ext_pltt.c:
     complete
     .text       start:0x02014d1c end:0x02014db8
 
-src/sdk/gx/gx_set_bank_for_tex.cpp:
+src/sdk/gx/gx_set_bank_for_tex.c:
     complete
     .text       start:0x02014db8 end:0x02014f30
 
-src/sdk/gx/gx_set_bank_for_tex_pltt.cpp:
+src/sdk/gx/gx_set_bank_for_tex_pltt.c:
     complete
     .text       start:0x02014f30 end:0x0201500c
 
-src/sdk/gx/vram_lcdc.cpp:
+src/sdk/gx/vram_lcdc.c:
     complete
     .text       start:0x0201500c end:0x02015030
 
-src/sdk/gx/gx_try_set_bank_lcdc.cpp:
+src/sdk/gx/gx_try_set_bank_lcdc.c:
     complete
     .text       start:0x02015030 end:0x02015084
 
-src/sdk/gx/vram_group.cpp:
+src/sdk/gx/vram_group.c:
     complete
     .text       start:0x02015084 end:0x02015120
 
-src/sdk/gx/gx_set_bank_for_sub_obj.cpp:
+src/sdk/gx/gx_set_bank_for_sub_obj.c:
     complete
     .text       start:0x02015120 end:0x02015190
 
-src/sdk/gx/vram_bank_bits.cpp:
+src/sdk/gx/vram_bank_bits.c:
     complete
     .text       start:0x02015190 end:0x02015290
 
-src/sdk/gx/gx_reset_bank.cpp:
+src/sdk/gx/gx_reset_bank.c:
     complete
     .text       start:0x02015290 end:0x020152c8
 
-src/sdk/gx/vrambank.cpp:
+src/sdk/gx/vrambank.c:
     complete
     .text       start:0x020152c8 end:0x02015388
 
-src/sdk/gx/gx_disable_bank.cpp:
+src/sdk/gx/gx_disable_bank.c:
     complete
     .text       start:0x02015388 end:0x02015448
 
-src/sdk/gx/vram_disable.cpp:
+src/sdk/gx/vram_disable.c:
     complete
     .text       start:0x02015448 end:0x0201545c
 
-src/sdk/gx/gx_vram_state.cpp:
+src/sdk/gx/gx_vram_state.c:
     complete
     .text       start:0x0201545c end:0x0201556c
 
-src/sdk/mi/os_external_init.cpp:
+src/sdk/mi/os_external_init.c:
     complete
     .text       start:0x0201556c end:0x02015578
 
-src/sdk/mi/mi_wram_bank.cpp:
+src/sdk/mi/mi_wram_bank.c:
     complete
     .text       start:0x02015578 end:0x02015588
 
-src/sdk/mi/mi_dma.cpp:
+src/sdk/mi/mi_dma.c:
     complete
     .text       start:0x02015588 end:0x020158b0
 
-src/sdk/mi/mi_stop_dma.cpp:
+src/sdk/mi/mi_stop_dma.c:
     complete
     .text       start:0x020158b0 end:0x02015918
 
-src/sdk/mi/mi_stop_dma_all.cpp:
+src/sdk/mi/mi_stop_dma_all.c:
     complete
     .text       start:0x02015918 end:0x02015940
 
-src/sdk/mi/dma_conflict.cpp:
+src/sdk/mi/dma_conflict.c:
     complete
     .text       start:0x02015940 end:0x020159cc
 
-src/sdk/mi/region_check.cpp:
+src/sdk/mi/region_check.c:
     complete
     .text       start:0x020159cc end:0x02015a3c
 
-src/sdk/mi/mi_cpu_mem.cpp:
+src/sdk/mi/mi_cpu_mem.c:
     complete
     .text       start:0x02015a3c end:0x02015e3c
 
-src/sdk/mi/mi_cpu_copy_move.cpp:
+src/sdk/mi/mi_cpu_copy_move.c:
     complete
     .text       start:0x02015e3c end:0x02016440
 
-src/sdk/mi/frame_asm_2.cpp:
+src/sdk/mi/frame_asm_2.c:
     complete
     .text       start:0x02016440 end:0x02016448
 
-src/sdk/mi/mi_card_dma.cpp:
+src/sdk/mi/mi_card_dma.c:
     complete
     .text       start:0x0201664c end:0x020166e4
 
-src/sdk/mi/mi_cache_init.cpp:
+src/sdk/mi/mi_cache_init.c:
     complete
     .text       start:0x020166e4 end:0x02016900
 
-src/sdk/mi/mi_load_cache.cpp:
+src/sdk/mi/mi_load_cache.c:
     complete
     .text       start:0x02016a84 end:0x02016af8
 
-src/sdk/mi/mi_secure_uncompress.cpp:
+src/sdk/mi/mi_secure_uncompress.c:
     complete
     .text       start:0x02016af8 end:0x02016c00
 
-src/sdk/os/os_wait_irq.cpp:
+src/sdk/os/os_wait_irq.c:
     complete
     .text       start:0x02016c00 end:0x02016c7c
 
-src/sdk/os/stub_empty.cpp:
+src/sdk/os/stub_empty.c:
     complete
     .text       start:0x02016c7c end:0x02016c80
 
-src/sdk/os/os_irq_callback.cpp:
+src/sdk/os/os_irq_callback.c:
     complete
     .text       start:0x02016c80 end:0x02016d08
 
-src/sdk/os/os_wrap_2.cpp:
+src/sdk/os/os_wrap_2.c:
     complete
     .text       start:0x02016d08 end:0x02016d18
 
-src/sdk/os/os_irq.cpp:
+src/sdk/os/os_irq.c:
     complete
     .text       start:0x02016d18 end:0x02016ecc
 
-src/sdk/os/os_external_query.cpp:
+src/sdk/os/os_external_query.c:
     complete
     .text       start:0x02016ecc end:0x02016ed8
 
-src/sdk/os/os_irq_2.cpp:
+src/sdk/os/os_irq_2.c:
     complete
     .text       start:0x02016ed8 end:0x02016fd4
 
-src/sdk/os/os_irq_stack_checker.cpp:
+src/sdk/os/os_irq_stack_checker.c:
     complete
     .text       start:0x02016fd4 end:0x02017008
 
-src/sdk/os/os_kind_terminate.cpp:
+src/sdk/os/os_kind_terminate.c:
     complete
     .text       start:0x02017008 end:0x02017054
 
-src/sdk/os/os_sync_pxi.cpp:
+src/sdk/os/os_sync_pxi.c:
     complete
     .text       start:0x02017054 end:0x02017160
 
-src/sdk/os/os_lock_by_word.cpp:
+src/sdk/os/os_lock_by_word.c:
     complete
     .text       start:0x020171ec end:0x02017238
 
-src/sdk/os/os_wrap_3.cpp:
+src/sdk/os/os_wrap_3.c:
     complete
     .text       start:0x02017238 end:0x02017248
 
-src/sdk/os/os_unlock_by_word.cpp:
+src/sdk/os/os_unlock_by_word.c:
     complete
     .text       start:0x02017248 end:0x020172bc
 
-src/sdk/os/os_wrap_4.cpp:
+src/sdk/os/os_wrap_4.c:
     complete
     .text       start:0x020172bc end:0x020172cc
 
-src/sdk/os/os_try_lock_by_word.cpp:
+src/sdk/os/os_try_lock_by_word.c:
     complete
     .text       start:0x020172cc end:0x02017338
 
-src/sdk/os/cardbus_lock.cpp:
+src/sdk/os/cardbus_lock.c:
     complete
     .text       start:0x02017338 end:0x02017380
 
-src/sdk/os/os_cardbus_alloc.cpp:
+src/sdk/os/os_cardbus_alloc.c:
     complete
     .text       start:0x02017380 end:0x020173c4
 
-src/sdk/os/os_cardbus_free.cpp:
+src/sdk/os/os_cardbus_free.c:
     complete
     .text       start:0x020173c4 end:0x020173dc
 
-src/sdk/os/os_thread_id.cpp:
+src/sdk/os/os_thread_id.c:
     complete
     .text       start:0x02017464 end:0x0201747c
 
-src/sdk/os/os_thread_queue.cpp:
+src/sdk/os/os_thread_queue.c:
     complete
     .text       start:0x0201747c end:0x02017650
 
-src/sdk/os/os_switch.cpp:
+src/sdk/os/os_switch.c:
     complete
     .text       start:0x02017650 end:0x02017714
 
-src/sdk/os/os_thread_init.cpp:
+src/sdk/os/os_thread_init.c:
     complete
     .text       start:0x02017714 end:0x02017860
 
-src/sdk/os/os_thread_create.cpp:
+src/sdk/os/os_thread_create.c:
     complete
     .text       start:0x02017860 end:0x02017970
 
-src/sdk/os/os_start_context.cpp:
+src/sdk/os/os_start_context.c:
     complete
     .text       start:0x02017970 end:0x02017a00
 
-src/sdk/os/os_thread_exit.cpp:
+src/sdk/os/os_thread_exit.c:
     complete
     .text       start:0x02017a00 end:0x02017a5c
 
-src/sdk/os/os_thread_link.cpp:
+src/sdk/os/os_thread_link.c:
     complete
     .text       start:0x02017a5c end:0x02017aac
 
-src/sdk/os/os_thread_wakeup.cpp:
+src/sdk/os/os_thread_wakeup.c:
     complete
     .text       start:0x02017aac end:0x02017b68
 
-src/sdk/os/os_irq_flush.cpp:
+src/sdk/os/os_irq_flush.c:
     complete
     .text       start:0x02017b68 end:0x02017b84
 
-src/sdk/os/os_yield_thread.cpp:
+src/sdk/os/os_yield_thread.c:
     complete
     .text       start:0x02017b84 end:0x02017c34
 
-src/sdk/os/stub_empty_c.cpp:
+src/sdk/os/stub_empty_c.c:
     complete
     .text       start:0x02017c34 end:0x02017c38
 
-src/sdk/os/os_thread_priority.cpp:
+src/sdk/os/os_thread_priority.c:
     complete
     .text       start:0x02017c38 end:0x02017ce0
 
-src/sdk/os/obj_get70.cpp:
+src/sdk/os/obj_get70.c:
     complete
     .text       start:0x02017ce0 end:0x02017ce8
 
-src/sdk/os/os_sleep.cpp:
+src/sdk/os/os_sleep.c:
     complete
     .text       start:0x02017ce8 end:0x02017d88
 
-src/sdk/os/os_thread_callbacks.cpp:
+src/sdk/os/os_thread_callbacks.c:
     complete
     .text       start:0x02017d88 end:0x02017dd0
 
-src/sdk/os/irqcount.cpp:
+src/sdk/os/irqcount.c:
     complete
     .text       start:0x02017dd0 end:0x02017e4c
 
-src/sdk/os/os_context.cpp:
+src/sdk/os/os_context.c:
     complete
     .text       start:0x02017eb8 end:0x02017f64
 
-src/sdk/os/device_flags.cpp:
+src/sdk/os/device_flags.c:
     complete
     .text       start:0x02017f64 end:0x02017f9c
 
-src/sdk/os/os_device_type.cpp:
+src/sdk/os/os_device_type.c:
     complete
     .text       start:0x02017f9c end:0x02017fcc
 
-src/sdk/os/ret_one.cpp:
+src/sdk/os/ret_one.c:
     complete
     .text       start:0x02017fcc end:0x02017fd4
 
-src/sdk/os/os_message.cpp:
+src/sdk/os/os_message.c:
     complete
     .text       start:0x02017fd4 end:0x0201832c
 
-src/sdk/os/os_unlock_mutex_core.cpp:
+src/sdk/os/os_unlock_mutex_core.c:
     complete
     .text       start:0x0201832c end:0x02018404
 
-src/sdk/os/os_mutex_queue.cpp:
+src/sdk/os/os_mutex_queue.c:
     complete
     .text       start:0x02018404 end:0x0201844c
 
-src/sdk/os/dc_cache.cpp:
+src/sdk/os/dc_cache.c:
     complete
     .text       start:0x0201844c end:0x02018530
 
-src/sdk/os/os_wrap.cpp:
+src/sdk/os/os_wrap.c:
     complete
     .text       start:0x02018530 end:0x0201853c
 
-src/sdk/os/os_arena_init.cpp:
+src/sdk/os/os_arena_init.c:
     complete
     .text       start:0x020185e8 end:0x02018740
 
-src/sdk/os/os_arena.cpp:
+src/sdk/os/os_arena.c:
     complete
     .text       start:0x02018740 end:0x02018768
 
-src/sdk/os/os_arena_init_hi.cpp:
+src/sdk/os/os_arena_init_hi.c:
     complete
     .text       start:0x02018768 end:0x02018840
 
-src/sdk/os/os_arena_init_lo.cpp:
+src/sdk/os/os_arena_init_lo.c:
     complete
     .text       start:0x02018840 end:0x020188e0
 
-src/sdk/os/os_arena_2.cpp:
+src/sdk/os/os_arena_2.c:
     complete
     .text       start:0x020188e0 end:0x02018c10
 
-src/sdk/os/os_protection_unit.cpp:
+src/sdk/os/os_protection_unit.c:
     complete
     .text       start:0x02018c10 end:0x02018c70
 
-src/sdk/os/mpu.cpp:
+src/sdk/os/mpu.c:
     complete
     .text       start:0x02018c70 end:0x02018cf0
 
-src/sdk/os/os_exception_init.cpp:
+src/sdk/os/os_exception_init.c:
     complete
     .text       start:0x02018cf0 end:0x02018d78
 
-src/sdk/os/os_exception_handler.cpp:
+src/sdk/os/os_exception_handler.c:
     complete
     .text       start:0x02018d78 end:0x02018efc
 
-src/sdk/os/engine_halfb.cpp:
+src/sdk/os/engine_halfb.c:
     complete
     .text       start:0x02018efc end:0x02018f0c
 
-src/sdk/os/os_tick.cpp:
+src/sdk/os/os_tick.c:
     complete
     .text       start:0x02018f0c end:0x02018fac
 
-src/sdk/os/os_tick_lo.cpp:
+src/sdk/os/os_tick_lo.c:
     complete
     .text       start:0x02018fac end:0x02018fbc
 
-src/sdk/os/os_alarm_queue.cpp:
+src/sdk/os/os_alarm_queue.c:
     complete
     .text       start:0x02018fbc end:0x02019044
 
-src/sdk/os/engine_halfc.cpp:
+src/sdk/os/engine_halfc.c:
     complete
     .text       start:0x02019044 end:0x02019054
 
-src/sdk/os/os_alarm_create.cpp:
+src/sdk/os/os_alarm_create.c:
     complete
     .text       start:0x02019054 end:0x02019064
 
-src/sdk/os/os_alarm_queue_2.cpp:
+src/sdk/os/os_alarm_queue_2.c:
     complete
     .text       start:0x02019064 end:0x0201918c
 
-src/sdk/os/os_alarm_set.cpp:
+src/sdk/os/os_alarm_set.c:
     complete
     .text       start:0x0201918c end:0x020191f8
 
-src/sdk/os/os_alarm_handler.cpp:
+src/sdk/os/os_alarm_handler.c:
     complete
     .text       start:0x020191f8 end:0x02019208
 
-src/sdk/os/os_alarm_arrange.cpp:
+src/sdk/os/os_alarm_arrange.c:
     complete
     .text       start:0x02019208 end:0x020192f4
 
-src/sdk/os/os_valarm_queue.cpp:
+src/sdk/os/os_valarm_queue.c:
     complete
     .text       start:0x020192f4 end:0x02019420
 
-src/sdk/os/os_valarm_create.cpp:
+src/sdk/os/os_valarm_create.c:
     complete
     .text       start:0x02019420 end:0x02019434
 
-src/sdk/os/os_valarm_handler.cpp:
+src/sdk/os/os_valarm_handler.c:
     complete
     .text       start:0x020194c0 end:0x020196f0
 
-src/sdk/os/os_interrupts.cpp:
+src/sdk/os/os_interrupts.c:
     complete
     .text       start:0x020196f0 end:0x02019780
 
-src/sdk/os/os_spin_wait.cpp:
+src/sdk/os/os_spin_wait.c:
     complete
     .text       start:0x02019780 end:0x020197d8
 
-src/sdk/os/os_boot.cpp:
+src/sdk/os/os_boot.c:
     complete
     .text       start:0x020197d8 end:0x020197f4
 
-src/sdk/os/os_reset.cpp:
+src/sdk/os/os_reset.c:
     complete
     .text       start:0x020197f4 end:0x02019848
 
-src/sdk/os/os_mac_address.cpp:
+src/sdk/os/os_mac_address.c:
     complete
     .text       start:0x02019848 end:0x02019864
 
-src/sdk/os/os_owner_info.cpp:
+src/sdk/os/os_owner_info.c:
     complete
     .text       start:0x02019864 end:0x02019968
 
-src/sdk/os/os_runon_checks.cpp:
+src/sdk/os/os_runon_checks.c:
     complete
     .text       start:0x02019968 end:0x02019980
 
-src/sdk/os/frame_asm_4.cpp:
+src/sdk/os/frame_asm_4.c:
     complete
     .text       start:0x02019980 end:0x02019988
 
-src/sdk/os/os_vram_exclusive_init.cpp:
+src/sdk/os/os_vram_exclusive_init.c:
     complete
     .text       start:0x02019988 end:0x020199bc
 
-src/sdk/os/os_vram_lock.cpp:
+src/sdk/os/os_vram_lock.c:
     complete
     .text       start:0x020199bc end:0x02019b00
 
-src/sdk/os/pair_setup.cpp:
+src/sdk/os/pair_setup.c:
     complete
     .text       start:0x02019b00 end:0x02019b5c
 
-src/sdk/os/os_pair_commit.cpp:
+src/sdk/os/os_pair_commit.c:
     complete
     .text       start:0x02019b5c end:0x02019c0c
 
-src/sdk/os/pair_restore.cpp:
+src/sdk/os/pair_restore.c:
     complete
     .text       start:0x02019c0c end:0x02019cb8
 
-src/sdk/os/os_main_ex_arena.cpp:
+src/sdk/os/os_main_ex_arena.c:
     complete
     .text       start:0x02019cb8 end:0x02019ccc
 
-src/sdk/os/pair_get.cpp:
+src/sdk/os/pair_get.c:
     complete
     .text       start:0x02019ccc end:0x02019cf0
 
-src/sdk/os/os_deliver_arg.cpp:
+src/sdk/os/os_deliver_arg.c:
     complete
     .text       start:0x02019cf0 end:0x02019d08
 
-src/sdk/os/os_terminate.cpp:
+src/sdk/os/os_terminate.c:
     complete
     .text       start:0x02019dd4 end:0x02019e54
 
-src/sdk/os/os_halt.cpp:
+src/sdk/os/os_halt.c:
     complete
     .text       start:0x02019e54 end:0x02019e64
 
-src/sdk/os/os_event.cpp:
+src/sdk/os/os_event.c:
     complete
     .text       start:0x02019e64 end:0x02019e84
 
-src/sdk/os/os_wrap_5.cpp:
+src/sdk/os/os_wrap_5.c:
     complete
     .text       start:0x02019e84 end:0x02019e94
 
-src/sdk/os/os_event_2.cpp:
+src/sdk/os/os_event_2.c:
     complete
     .text       start:0x02019e94 end:0x02019fa0
 
-src/sdk/pxi/engine_relay.cpp:
+src/sdk/pxi/engine_relay.c:
     complete
     .text       start:0x0201a064 end:0x0201a070
 
-src/sdk/pxi/pxi_init.cpp:
+src/sdk/pxi/pxi_init.c:
     complete
     .text       start:0x0201a070 end:0x0201a16c
 
-src/sdk/pxi/pxi_set_recv_callback.cpp:
+src/sdk/pxi/pxi_set_recv_callback.c:
     complete
     .text       start:0x0201a16c end:0x0201a1b8
 
-src/sdk/pxi/pxi_fifo.cpp:
+src/sdk/pxi/pxi_fifo.c:
     complete
     .text       start:0x0201a1b8 end:0x0201a254
 
-src/sdk/rtc/rtc.cpp:
+src/sdk/rtc/rtc.c:
     complete
     .text       start:0x0201a354 end:0x0201a468
 
-src/sdk/rtc/engine_block.cpp:
+src/sdk/rtc/engine_block.c:
     complete
     .text       start:0x0201a468 end:0x0201a474
 
-src/sdk/rtc/rtc_util.cpp:
+src/sdk/rtc/rtc_util.c:
     complete
     .text       start:0x0201a8b8 end:0x0201a930
 
-src/sdk/rtc/rtc_wait_busy.cpp:
+src/sdk/rtc/rtc_wait_busy.c:
     complete
     .text       start:0x0201a930 end:0x0201a948
 
-src/sdk/rtc/rtc_raw.cpp:
+src/sdk/rtc/rtc_raw.c:
     complete
     .text       start:0x0201a948 end:0x0201aa50
 
-src/sdk/scfg/scfg_init.cpp:
+src/sdk/scfg/scfg_init.c:
     complete
     .text       start:0x0201aa50 end:0x0201aa78
 
-src/sdk/scfg/pxi_receive64.cpp:
+src/sdk/scfg/pxi_receive64.c:
     complete
     .text       start:0x0201aa78 end:0x0201ab90
 
-src/sdk/snd/snd_command.cpp:
+src/sdk/snd/snd_command.c:
     complete
     .text       start:0x0201ab90 end:0x0201aff8
 
-src/sdk/snd/mutex_wrap.cpp:
+src/sdk/snd/mutex_wrap.c:
     complete
     .text       start:0x0201aff8 end:0x0201b020
 
-src/sdk/snd/snd_command_init.cpp:
+src/sdk/snd/snd_command_init.c:
     complete
     .text       start:0x0201b020 end:0x0201b0f0
 
-src/sdk/snd/snd_command_queue.cpp:
+src/sdk/snd/snd_command_queue.c:
     complete
     .text       start:0x0201b0f0 end:0x0201b2b0
 
-src/sdk/snd/snd_command_flush.cpp:
+src/sdk/snd/snd_command_flush.c:
     complete
     .text       start:0x0201b2b0 end:0x0201b44c
 
-src/sdk/snd/snd_command_wait.cpp:
+src/sdk/snd/snd_command_wait.c:
     complete
     .text       start:0x0201b44c end:0x0201b5c8
 
-src/sdk/snd/snd_command_pxi.cpp:
+src/sdk/snd/snd_command_pxi.c:
     complete
     .text       start:0x0201b5c8 end:0x0201b700
 
-src/sdk/snd/snd_alarm.cpp:
+src/sdk/snd/snd_alarm.c:
     complete
     .text       start:0x0201b700 end:0x0201b79c
 
-src/sdk/snd/snd_status.cpp:
+src/sdk/snd/snd_status.c:
     complete
     .text       start:0x0201b79c end:0x0201b7ec
 
-src/sdk/snd/snd_channel_info.cpp:
+src/sdk/snd/snd_channel_info.c:
     complete
     .text       start:0x0201b7ec end:0x0201b968
 
-src/sdk/snd/snd_finished_tag.cpp:
+src/sdk/snd/snd_finished_tag.c:
     complete
     .text       start:0x0201b968 end:0x0201ba08
 
-src/sdk/snd/snd_channel_volume.cpp:
+src/sdk/snd/snd_channel_volume.c:
     complete
     .text       start:0x0201ba08 end:0x0201ba78
 
-src/sdk/snd/snd_wave_arc.cpp:
+src/sdk/snd/snd_wave_arc.c:
     complete
     .text       start:0x0201ba78 end:0x0201bc28
 
-src/sdk/snd/snd_inst_data.cpp:
+src/sdk/snd/snd_inst_data.c:
     complete
     .text       start:0x0201bc28 end:0x0201bc48
 
-src/sdk/snd/obj_get38.cpp:
+src/sdk/snd/obj_get38.c:
     complete
     .text       start:0x0201bdf4 end:0x0201bdfc
 
-src/sdk/snd/snd_wave_data.cpp:
+src/sdk/snd/snd_wave_data.c:
     complete
     .text       start:0x0201bdfc end:0x0201be6c
 
-src/sdk/tp/tp_pxi_callback.cpp:
+src/sdk/tp/tp_pxi_callback.c:
     complete
     .text       start:0x0201be6c end:0x0201c0e0
 
-src/sdk/tp/tp.cpp:
+src/sdk/tp/tp.c:
     complete
     .text       start:0x0201c0e0 end:0x0201c2d8
 
-src/sdk/tp/tp_sampling.cpp:
+src/sdk/tp/tp_sampling.c:
     complete
     .text       start:0x0201c3e0 end:0x0201c490
 
-src/sdk/tp/tp_wait.cpp:
+src/sdk/tp/tp_wait.c:
     complete
     .text       start:0x0201c798 end:0x0201c7c4
 
-src/sdk/pm/pm_wait_busy.cpp:
+src/sdk/pm/pm_wait_busy.c:
     complete
     .text       start:0x0201c7c4 end:0x0201c848
 
-src/sdk/pm/pm_dummy_callback.cpp:
+src/sdk/pm/pm_dummy_callback.c:
     complete
     .text       start:0x0201c848 end:0x0201c854
 
-src/sdk/pm/pm_callback.cpp:
+src/sdk/pm/pm_callback.c:
     complete
     .text       start:0x0201c854 end:0x0201c884
 
-src/sdk/pm/pm_wait_vblank.cpp:
+src/sdk/pm/pm_wait_vblank.c:
     complete
     .text       start:0x0201c884 end:0x0201c8b8
 
-src/sdk/pm/pmi_init.cpp:
+src/sdk/pm/pmi_init.c:
     complete
     .text       start:0x0201c8b8 end:0x0201c958
 
-src/sdk/pm/pm_receive.cpp:
+src/sdk/pm/pm_receive.c:
     complete
     .text       start:0x0201c958 end:0x0201ca78
 
-src/sdk/pm/pmi_send.cpp:
+src/sdk/pm/pmi_send.c:
     complete
     .text       start:0x0201ca78 end:0x0201cafc
 
-src/sdk/pm/pm_try_send_pxi_data.cpp:
+src/sdk/pm/pm_try_send_pxi_data.c:
     complete
     .text       start:0x0201cafc end:0x0201cbc0
 
-src/sdk/pm/pm_utility_command.cpp:
+src/sdk/pm/pm_utility_command.c:
     complete
     .text       start:0x0201cbc0 end:0x0201cea0
 
-src/sdk/pm/pm_force_power_off.cpp:
+src/sdk/pm/pm_force_power_off.c:
     complete
     .text       start:0x0201cea0 end:0x0201cee0
 
-src/sdk/pm/pm_amp_backlight.cpp:
+src/sdk/pm/pm_amp_backlight.c:
     complete
     .text       start:0x0201cee0 end:0x0201cf9c
 
-src/sdk/pm/pm_pre_sleep_dma.cpp:
+src/sdk/pm/pm_pre_sleep_dma.c:
     complete
     .text       start:0x0201cf9c end:0x0201d038
 
-src/sdk/pm/pm_sleep.cpp:
+src/sdk/pm/pm_sleep.c:
     complete
     .text       start:0x0201d038 end:0x0201d314
 
-src/sdk/pm/pm_apply_power.cpp:
+src/sdk/pm/pm_apply_power.c:
     complete
     .text       start:0x0201d314 end:0x0201d514
 
-src/sdk/pm/pm_lcd.cpp:
+src/sdk/pm/pm_lcd.c:
     complete
     .text       start:0x0201d514 end:0x0201d56c
 
-src/sdk/pm/pm_callback_list.cpp:
+src/sdk/pm/pm_callback_list.c:
     complete
     .text       start:0x0201d56c end:0x0201d678
 
-src/sdk/pm/pm_post_exit.cpp:
+src/sdk/pm/pm_post_exit.c:
     complete
     .text       start:0x0201d678 end:0x0201d6dc
 
-src/sdk/pm/pmlist_wrap.cpp:
+src/sdk/pm/pmlist_wrap.c:
     complete
     .text       start:0x0201d6dc end:0x0201d70c
 
-src/sdk/pm/pm_lcd_avoid_reset.cpp:
+src/sdk/pm/pm_lcd_avoid_reset.c:
     complete
     .text       start:0x0201d70c end:0x0201d7b4
 
-src/sdk/pm/pm_disp_off_count.cpp:
+src/sdk/pm/pm_disp_off_count.c:
     complete
     .text       start:0x0201d7b4 end:0x0201d7d0
 
-src/sdk/std/std_copy_string.cpp:
+src/sdk/std/std_copy_string.c:
     complete
     .text       start:0x0201d7d0 end:0x0201d804
 
-src/sdk/std/std_copy_lstring.cpp:
+src/sdk/std/std_copy_lstring.c:
     complete
     .text       start:0x0201d804 end:0x0201d908
 
-src/sdk/std/std_search_string.cpp:
+src/sdk/std/std_search_string.c:
     complete
     .text       start:0x0201d908 end:0x0201d96c
 
-src/sdk/std/std_get_string_length.cpp:
+src/sdk/std/std_get_string_length.c:
     complete
     .text       start:0x0201d96c end:0x0201d9f0
 
-src/sdk/std/std_compare_string.cpp:
+src/sdk/std/std_compare_string.c:
     complete
     .text       start:0x0201d9f0 end:0x0201daa8
 
-src/sdk/std/std_compare_nstring.cpp:
+src/sdk/std/std_compare_nstring.c:
     complete
     .text       start:0x0201daa8 end:0x0201db90
 
-src/sdk/std/std_sink.cpp:
+src/sdk/std/std_sink.c:
     complete
     .text       start:0x0201db90 end:0x0201dc68
 
-src/sdk/std/std_tsprintf.cpp:
+src/sdk/std/std_tsprintf.c:
     complete
     .text       start:0x0201dc68 end:0x0201dc94
 
-src/sdk/std/std_snprintf.cpp:
+src/sdk/std/std_snprintf.c:
     complete
     .text       start:0x0201dc94 end:0x0201dcbc
 
-src/sdk/std/std_unicode_table.cpp:
+src/sdk/std/std_unicode_table.c:
     complete
     .text       start:0x0201e498 end:0x0201e4c4
 
-src/sdk/wm/wm_init.cpp:
+src/sdk/wm/wm_init.c:
     complete
     .text       start:0x0201e94c end:0x0201e974
 
-src/sdk/wm/wm_finish.cpp:
+src/sdk/wm/wm_finish.c:
     complete
     .text       start:0x0201ebd8 end:0x0201ec48
 
-src/sdk/wm/wm_set_callback.cpp:
+src/sdk/wm/wm_set_callback.c:
     complete
     .text       start:0x0201ec48 end:0x0201ec60
 
-src/sdk/wm/wm_send_command.cpp:
+src/sdk/wm/wm_send_command.c:
     complete
     .text       start:0x0201ec60 end:0x0201eddc
 
-src/sdk/wm/wm_work.cpp:
+src/sdk/wm/wm_work.c:
     complete
     .text       start:0x0201eddc end:0x0201edec
 
-src/sdk/wm/wm_check.cpp:
+src/sdk/wm/wm_check.c:
     complete
     .text       start:0x0201edec end:0x0201eedc
 
-src/sdk/wm/wm_fifo_flag.cpp:
+src/sdk/wm/wm_fifo_flag.c:
     complete
     .text       start:0x0201f2c4 end:0x0201f2e8
 
-src/sdk/wm/wm_aid.cpp:
+src/sdk/wm/wm_aid.c:
     complete
     .text       start:0x0201f2e8 end:0x0201f348
 
-src/sdk/wm/wm_register_sleep.cpp:
+src/sdk/wm/wm_register_sleep.c:
     complete
     .text       start:0x0201f348 end:0x0201f37c
 
-src/sdk/wm/wm_sleep.cpp:
+src/sdk/wm/wm_sleep.c:
     complete
     .text       start:0x0201f37c end:0x0201f39c
 
-src/sdk/wm/wm_check_enable.cpp:
+src/sdk/wm/wm_check_enable.c:
     complete
     .text       start:0x0201f39c end:0x0201f3c4
 
-src/sdk/wm/wm_port_callback.cpp:
+src/sdk/wm/wm_port_callback.c:
     complete
     .text       start:0x0201f3c4 end:0x0201f49c
 
-src/sdk/wm/wm_mp_buffer_size.cpp:
+src/sdk/wm/wm_mp_buffer_size.c:
     complete
     .text       start:0x0201f49c end:0x0201f69c
 
-src/sdk/wm/wm_dispersion.cpp:
+src/sdk/wm/wm_dispersion.c:
     complete
     .text       start:0x0201f69c end:0x0201f7c8
 
-src/sdk/wm/wm_next_tgid.cpp:
+src/sdk/wm/wm_next_tgid.c:
     complete
     .text       start:0x0201f7c8 end:0x0201f838
 
-src/sdk/wm/wm_enable.cpp:
+src/sdk/wm/wm_enable.c:
     complete
     .text       start:0x0201f838 end:0x0201f848
 
-src/sdk/wm/wm_command_simple.cpp:
+src/sdk/wm/wm_command_simple.c:
     complete
     .text       start:0x0201f848 end:0x0201f9c0
 
-src/sdk/wm/wm_set_parent_parameter.cpp:
+src/sdk/wm/wm_set_parent_parameter.c:
     complete
     .text       start:0x0201f9c0 end:0x0201faac
 
-src/sdk/wm/wm_validate_parent.cpp:
+src/sdk/wm/wm_validate_parent.c:
     complete
     .text       start:0x0201faac end:0x0201fafc
 
-src/sdk/wm/wm_start_parent_ex.cpp:
+src/sdk/wm/wm_start_parent_ex.c:
     complete
     .text       start:0x0201fafc end:0x0201fb74
 
-src/sdk/wm/wm_start_parent.cpp:
+src/sdk/wm/wm_start_parent.c:
     complete
     .text       start:0x0201fb74 end:0x0201fb84
 
-src/sdk/wm/wm_end_parent.cpp:
+src/sdk/wm/wm_end_parent.c:
     complete
     .text       start:0x0201fb84 end:0x0201fbc8
 
-src/sdk/wm/wm_end_scan.cpp:
+src/sdk/wm/wm_end_scan.c:
     complete
     .text       start:0x0201fd2c end:0x0201fd70
 
-src/sdk/wm/wm_start_connect_ex.cpp:
+src/sdk/wm/wm_start_connect_ex.c:
     complete
     .text       start:0x0201fd70 end:0x0201fe50
 
-src/sdk/wm/wm_disconnect.cpp:
+src/sdk/wm/wm_disconnect.c:
     complete
     .text       start:0x0201fe50 end:0x0201ff40
 
-src/sdk/wm/wm_startmp_internal.cpp:
+src/sdk/wm/wm_startmp_internal.c:
     complete
     .text       start:0x0201ff40 end:0x020200c0
 
-src/sdk/wm/wm_startmp.cpp:
+src/sdk/wm/wm_startmp.c:
     complete
     .text       start:0x020200c0 end:0x02020128
 
-src/sdk/wm/wm_mp_port.cpp:
+src/sdk/wm/wm_mp_port.c:
     complete
     .text       start:0x02020128 end:0x02020260
 
-src/sdk/wm/wm_endmp.cpp:
+src/sdk/wm/wm_endmp.c:
     complete
     .text       start:0x02020260 end:0x020202d8
 
-src/sdk/wm/wm_datasharing_start.cpp:
+src/sdk/wm/wm_datasharing_start.c:
     complete
     .text       start:0x020202d8 end:0x02020518
 
-src/sdk/wm/wm_datasharing_end.cpp:
+src/sdk/wm/wm_datasharing_end.c:
     complete
     .text       start:0x02020518 end:0x02020564
 
-src/sdk/wm/wm_datasharing_callback.cpp:
+src/sdk/wm/wm_datasharing_callback.c:
     complete
     .text       start:0x02020894 end:0x0202096c
 
-src/sdk/wm/wm_datasharing_receive.cpp:
+src/sdk/wm/wm_datasharing_receive.c:
     complete
     .text       start:0x0202096c end:0x02020aa0
 
-src/sdk/wm/wm_datasharing_2.cpp:
+src/sdk/wm/wm_datasharing_2.c:
     complete
     .text       start:0x02020aa0 end:0x02020c54
 
-src/sdk/wm/wm_datasharing_send.cpp:
+src/sdk/wm/wm_datasharing_send.c:
     complete
     .text       start:0x02020c54 end:0x02020da4
 
-src/sdk/wm/wm_shared_data.cpp:
+src/sdk/wm/wm_shared_data.c:
     complete
     .text       start:0x02020da4 end:0x02020df8
 
-src/sdk/wm/wm_cmd.cpp:
+src/sdk/wm/wm_cmd.c:
     complete
     .text       start:0x02020df8 end:0x02020fc8
 
@@ -7097,119 +7097,119 @@ src/game/pending_ptr.cpp:
     complete
     .text       start:0x020a3778 end:0x020a3798
 
-src/sdk/card/card_event_listener.cpp:
+src/sdk/card/card_event_listener.c:
     complete
     .text       start:0x020a3798 end:0x020a37f0
 
-src/sdk/card/card_lock_condition.cpp:
+src/sdk/card/card_lock_condition.c:
     complete
     .text       start:0x020a37f0 end:0x020a380c
 
-src/sdk/card/card_init.cpp:
+src/sdk/card/card_init.c:
     complete
     .text       start:0x020a380c end:0x020a3900
 
-src/sdk/card/card.cpp:
+src/sdk/card/card.c:
     complete
     .text       start:0x020a3900 end:0x020a39e8
 
-src/sdk/card/card_2.cpp:
+src/sdk/card/card_2.c:
     complete
     .text       start:0x020a3a60 end:0x020a3b54
 
-src/sdk/card/card_wait_async.cpp:
+src/sdk/card/card_wait_async.c:
     complete
     .text       start:0x020a3b54 end:0x020a3b74
 
-src/sdk/card/card_init_command.cpp:
+src/sdk/card/card_init_command.c:
     complete
     .text       start:0x020a3b9c end:0x020a3be8
 
-src/sdk/card/card_execute_old_task.cpp:
+src/sdk/card/card_execute_old_task.c:
     complete
     .text       start:0x020a3c58 end:0x020a3ccc
 
-src/sdk/card/card_old_thread.cpp:
+src/sdk/card/card_old_thread.c:
     complete
     .text       start:0x020a3ccc end:0x020a3d18
 
-src/sdk/card/card_wait_task.cpp:
+src/sdk/card/card_wait_task.c:
     complete
     .text       start:0x020a3d18 end:0x020a3d90
 
-src/sdk/card/card_end_task.cpp:
+src/sdk/card/card_end_task.c:
     complete
     .text       start:0x020a3d90 end:0x020a3ddc
 
-src/sdk/card/card_dma_interface.cpp:
+src/sdk/card/card_dma_interface.c:
     complete
     .text       start:0x020a3ddc end:0x020a3e14
 
-src/sdk/card/card_cache_ic.cpp:
+src/sdk/card/card_cache_ic.c:
     complete
     .text       start:0x020a3e14 end:0x020a3e30
 
-src/sdk/card/card_cache_dc.cpp:
+src/sdk/card/card_cache_dc.c:
     complete
     .text       start:0x020a3e30 end:0x020a3e8c
 
-src/sdk/card/card_fifo_callback.cpp:
+src/sdk/card/card_fifo_callback.c:
     complete
     .text       start:0x020a3e8c end:0x020a3ec0
 
-src/sdk/card/card_rom_op.cpp:
+src/sdk/card/card_rom_op.c:
     complete
     .text       start:0x020a3ec0 end:0x020a3f40
 
-src/sdk/card/card_rom_core.cpp:
+src/sdk/card/card_rom_core.c:
     complete
     .text       start:0x020a3f40 end:0x020a4030
 
-src/sdk/card/card_status_core.cpp:
+src/sdk/card/card_status_core.c:
     complete
     .text       start:0x020a4030 end:0x020a4098
 
-src/sdk/card/card_refresh.cpp:
+src/sdk/card/card_refresh.c:
     complete
     .text       start:0x020a4098 end:0x020a40f8
 
-src/sdk/card/card_refresh_rom_core.cpp:
+src/sdk/card/card_refresh_rom_core.c:
     complete
     .text       start:0x020a40f8 end:0x020a4144
 
-src/sdk/card/card_dma_callback.cpp:
+src/sdk/card/card_dma_callback.c:
     complete
     .text       start:0x020a4260 end:0x020a4300
 
-src/sdk/card/card_read_dma.cpp:
+src/sdk/card/card_read_dma.c:
     complete
     .text       start:0x020a4300 end:0x020a437c
 
-src/sdk/card/card_dma_read_done.cpp:
+src/sdk/card/card_dma_read_done.c:
     complete
     .text       start:0x020a437c end:0x020a43ac
 
-src/sdk/card/card_dma_available.cpp:
+src/sdk/card/card_dma_available.c:
     complete
     .text       start:0x020a43ac end:0x020a4460
 
-src/sdk/card/card_read_rom_sync_core.cpp:
+src/sdk/card/card_read_rom_sync_core.c:
     complete
     .text       start:0x020a4460 end:0x020a44ac
 
-src/sdk/card/card_init_rom.cpp:
+src/sdk/card/card_init_rom.c:
     complete
     .text       start:0x020a4634 end:0x020a46b0
 
-src/sdk/card/card_pullout.cpp:
+src/sdk/card/card_pullout.c:
     complete
     .text       start:0x020a46b0 end:0x020a47a8
 
-src/sdk/card/card_terminate_pulled.cpp:
+src/sdk/card/card_terminate_pulled.c:
     complete
     .text       start:0x020a47a8 end:0x020a47e8
 
-src/sdk/card/card_pxi_send.cpp:
+src/sdk/card/card_pxi_send.c:
     complete
     .text       start:0x020a4838 end:0x020a4888
 

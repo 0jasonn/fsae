@@ -3,8 +3,12 @@
 
 #include "engine/entity.h"
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 void Stub_EmptyA(void);
+#ifdef __cplusplus
 }
+#endif
 
 #endif

@@ -67,15 +67,17 @@ extern void *data_0212b998[10];             // storage of that queue
 extern WmCommandBuffer data_0212ba20[10];   // the command blocks
 extern u32 data_020f24c0; // next TGID: seeded from the RTC on first use (0x10000 means not seeded), then counts up
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 int WM_Init(void *sysWork, u32 dmaNo);
-s32 WM_CheckInitialized(void); // src/sdk/wm/wm_cmd.cpp: wrapper of NWMi_CheckInitialized
+s32 WM_CheckInitialized(void); // src/sdk/wm/wm_cmd.c: wrapper of NWMi_CheckInitialized
 s32 WM_Finish(void);
 void *WmGetCommandBuffer4Arm7(void);
 u32 WMi_SendCommand(u32 command, u16 wordCount, ...);
 u32 WMi_SendCommandDirect(u16 *data, u32 size);
 void WMi_SetCallbackTable(u32 id, WmCallback callback);
-s32 WM_SetPortCallback(u16 port, WmCallback callback, void *arg); // 0x0201f3c4, src/sdk/wm/wm_port_callback.cpp
+s32 WM_SetPortCallback(u16 port, WmCallback callback, void *arg); // 0x0201f3c4, src/sdk/wm/wm_port_callback.c
 void *WMi_GetWorkPointer(void);
 s32 WMi_CheckInitialized(void);
 s32 WMi_CheckIdle(void);
@@ -95,6 +97,10 @@ u16 WM_GetNextTgid(void);
 // Not decompiled yet.
 s32 WmInitCore(void *work, u32 dmaNo, u32 size);
 void func_0201eedc(u32 tag, u32 data, s32 err); // PXI receive callback of WM (tag 10)
+void *WmGetSharedDataAddress(void *base, u32 mask, void *shared, u32 index);
+extern u8 data_0212c420[];
+#ifdef __cplusplus
 }
+#endif
 
 #endif

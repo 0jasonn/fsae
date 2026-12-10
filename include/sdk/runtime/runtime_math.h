@@ -4,7 +4,9 @@
 // Hand-written compiler runtime helpers (ARM assembly, AEABI-style register conventions).
 #include "types.h"
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 // Unsigned 64-bit division: r1:r0 / r3:r2. Quotient in r1:r0, remainder in r3:r2 (the second entry point,
 // func_0200d90c, returns the remainder instead). Not callable from C; reached by compiler-generated code only.
 void _ll_udiv(void);
@@ -13,7 +15,7 @@ void func_0200d7c4(void);
 void func_0200db5c(void);
 // Double (r1:r0) to unsigned 64-bit integer (r1:r0), saturating: negative values give 0, too large or NaN give ~0.
 void func_0200dd78(void);
-// Float (bits in r0) to unsigned 32-bit integer, saturating (src/sdk/runtime/runtime_float_to_u32.cpp).
+// Float (bits in r0) to unsigned 32-bit integer, saturating (src/sdk/runtime/runtime_float_to_u32.c).
 u32 func_0200dd38(u32 value);
 // Signed 64-bit division: r1:r0 / r3:r2, remainder at the symbol address, quotient from the second entry (+0x10).
 void _ll_sdiv(void);
@@ -28,6 +30,9 @@ void _dmul(void);
 void _deq(void);
 void func_0200cb0c(void);
 void func_0200ce3c(void);
+s32 _s32_div_f(s32 a, s32 b); // runtime signed divide
+#ifdef __cplusplus
 }
+#endif
 
 #endif
