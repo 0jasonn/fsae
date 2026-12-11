@@ -1,10 +1,231 @@
 #include "engine/functions.h"
+#include "engine/entity.h"
 #include "engine/player.h"
 #include "global.h"
 #include "actor/enemy/em0e_units.h"
 #include "actor/enemy/em0e.h"
 
-// Actor em0e, hippariCheck (0x0202d5bc, after em0e_4.cpp): the tug of war over a type 2 group.
+// Actor em0e (type 2 states, piyori, type 3 and the hippari check): type2_damage, type2_buttobi, type2_die,
+// em0e_type2_init, em0e_type2_move, type2_piyori, em0e_type3, type3_init, type3_move, hippariCheck.
+
+// Hitbox pointers and the action tables of this actor (dsd names: em0e_template, em0e_type1_actions, ...)
+extern const u32 em0e_template[];
+extern EntityFunc em0e_type0_motiageStates[];
+extern EntityFunc em0e_type1_actions[];
+extern EntityFunc em0e_type1_motiageStates[];
+extern EntityFunc em0e_type2_normalActions[];
+extern EntityFunc em0e_type2_actions[];
+extern u8 em0e_dieSpawnTypes[];
+extern u16 em0e_scrollTable[];
+extern EntityFunc em0e_type3_actions[];
+extern s8 em0e_type3_moveOffsets[];
+extern u16 scrollArgs[3];
+
+void type2_damage(Entity *e) {
+    Vars_Em0e *vars;
+
+    if (e->action == 1) {
+        vars = VARS(Vars_Em0e, e);
+        if (vars->lastHealth != e->health) {
+            e->action++;
+            e->z.HALF.HI = -10;
+            e->zVelocity = 0x12000;
+            e->poseId = 0x19;
+            e->attackKnockback = 2;
+            e->iframes = e->iframes << 1;
+            e->unk_42 = 0;
+            e->hitbox = (const void *)em0e_template[39];
+            vars->timeout = 0x4b0;
+            e->health = 0xff;
+            vars->lastHealth = 0xff;
+            e->animationState = 1;
+            InitAnimationForceUpdate(e, 1);
+        }
+    }
+    if (VARS(Vars_Em0e, e)->partFlags != 0 || VARS(Vars_Em0e, e)->pieceOffset != 0) {
+        e->unk_42 = 0;
+    }
+    GenericKnockback(e, em0e_type2_actions);
+}
+
+void type2_buttobi(Entity *e) {
+    Vars_Em0e *vars;
+    s32 y;
+
+    func_02084788(e);
+    if (e->health == 0) {
+        return;
+    }
+    vars = VARS(Vars_Em0e, e);
+    if ((vars->partFlags & 0x44) != 0x44) {
+        y = e->y.WORD;
+        if ((u16)y != 0xffff) {
+            e->y.WORD = y + 1;
+        }
+        ObjPosCopy(e, vars->body0);
+        ObjPosCopy(e, vars->motiage1);
+        e->y.WORD--;
+    }
+    vars->partFlags = 0;
+}
+
+void type2_die(Entity *e) {
+    Entity *spawn;
+
+    func_02085d34(e);
+    PutObjWork(VARS(Vars_Em0e, e)->body0);
+    PutObjWork(VARS(Vars_Em0e, e)->motiage1);
+    spawn = GetSetWork(0, em0e_dieSpawnTypes[Random() & 7], 1);
+    if (spawn != NULL) {
+        spawn->direction = 0x88;
+        ObjPosCopy(e, spawn);
+    }
+    spawn = GetSetWork(0, em0e_dieSpawnTypes[Random() & 7], 1);
+    if (spawn != NULL) {
+        spawn->direction = 0x98;
+        ObjPosCopy(e, spawn);
+    }
+    EmDie(e);
+}
+
+void em0e_type2_init(Entity *e) {
+    e->spriteSettings.b0 = 1;
+    e->unk_2e = 6;
+    e->statusFlags |= 0x80;
+    e->hitbox = (const void *)em0e_template[38];
+    VARS(Vars_Em0e, e)->lastHealth = e->health;
+    e->action++;
+    e->timer = 1;
+    VARS(Vars_Em0e, e)->unk_71 = 0x20;
+    InitAnimationForceUpdate(e, 0);
+}
+
+void em0e_type2_move(Entity *e) {
+    if (e->animationState == 2) {
+        e->poseId = 0x18;
+        e->hitbox = (const void *)em0e_template[38];
+        e->animationState = 0;
+        InitAnimationForceUpdate(e, 0);
+        func_02085d34(e);
+        VARS(Vars_Em0e, e)->body0->spriteSettings.b0 = 0;
+        VARS(Vars_Em0e, e)->motiage1->spriteSettings.b0 = 0;
+    }
+    if (--e->timer == 0) {
+        e->timer = 0x1e;
+        e->direction = Random() & 0x1f;
+    }
+    func_020847a0(e);
+    UpdateAnimationSingleFrame(e);
+}
+
+// The first four bytes of em0e_template are the s8 x offsets of the dizzy shake (read as s8 here).
+
+// Dizzy state of the type 2 group: while the part is carried (partFlags set) it follows hippariCheck and is
+// released when its two pieces are pulled unk_71 apart; otherwise it shakes for the last 0x3c frames of the timeout
+// and then returns to the previous action. The pieces are scaled by the pull distance; when released, both pulling
+// players are freed.
+void type2_piyori(Entity *e) {
+    Vars_Em0e *vars = VARS(Vars_Em0e, e);
+    s16 offset;
+    u32 result;
+    PlayerData *player;
+
+    if (e->animationState == 1) {
+        UpdateAnimationSingleFrame(e);
+        result = func_02086044(e, 0x2000);
+        if (result >= 2) {
+            return;
+        }
+        if (result == 0) {
+            e->animationState = 2;
+            vars->body0->spriteSettings.b0 = 1;
+            vars->motiage1->spriteSettings.b0 = 1;
+        }
+        EnqueueSFX(0x54);
+        return;
+    }
+    if ((e->frame & 1) == 0) {
+        InitAnimationForceUpdate(e, 2);
+        func_02085cf8(e);
+        e->spriteSettings.affineMode |= 2;
+    }
+    e->unk_2e = 6;
+    if (vars->partFlags != 0) {
+        hippariCheck(e);
+        offset = vars->motiage1->x.HALF.HI - vars->body0->x.HALF.HI;
+        if (offset != 0) {
+            e->unk_2e = 0;
+        }
+        if (vars->unk_71 <= offset) {
+            e->health = 0;
+            EnqueueSFX(0x22e);
+        }
+    } else {
+        vars->timeout--;
+        if (vars->timeout == 0) {
+            e->action--;
+            e->timer = 1;
+            e->attackKnockback = 0xc;
+            EnqueueSFX(0x96);
+        } else if (vars->timeout <= 0x3c) {
+            e->x.HALF.HI += ((const s8 *)em0e_template)[vars->timeout & 3];
+        }
+    }
+    if (e->health != 0) {
+        offset = vars->motiage1->x.HALF.HI - vars->body0->x.HALF.HI;
+        vars->pieceOffset = offset;
+        if (offset != 0) {
+            e->child->spriteSettings.b0 = 1;
+            e->timer = offset;
+        } else {
+            e->child->spriteSettings.b0 = 0;
+        }
+        scrollArgs[0] = em0e_scrollTable[offset * 2];
+        scrollArgs[1] = em0e_scrollTable[offset * 2 + 1];
+        scrollArgs[2] = 0;
+        ObjAffineSet2((KnifeObjAffineSrcData *)scrollArgs, e);
+        if ((vars->partFlags & 0xc) == 0) {
+            func_02089524(vars->body0);
+        }
+        if ((vars->partFlags & 0xc0) == 0) {
+            func_02089524(vars->motiage1);
+        }
+    } else {
+        player = &playerWork[vars->partFlags & 3];
+        player->specialState = 0;
+        player->entity->baseDirection = 0x18;
+        player->entity->unk_42 = 8;
+        player = &playerWork[(vars->partFlags >> 4) & 3];
+        player->specialState = 0;
+        player->entity->baseDirection = 8;
+        player->entity->unk_42 = 8;
+    }
+}
+
+// Hitbox pointers and the action tables of this actor (dsd names: em0e_template, em0e_type1_actions, ...)
+
+void em0e_type3(Entity *e) {
+    em0e_type3_actions[e->action](e);
+}
+
+void type3_init(Entity *e) {
+    e->spriteSettings.b0 = 0;
+    e->action++;
+    InitAnimationForceUpdate(e, 5);
+}
+
+void type3_move(Entity *e) {
+    Entity *parent = e->parent;
+
+    if (parent->health != 0) {
+        ObjPosCopy(parent, e);
+        e->y.WORD--;
+        e->y.HALF.HI += em0e_type3_moveOffsets[e->timer >> 1];
+        UpdateAnimationSingleFrame(e);
+    } else {
+        PutObjWork(e);
+    }
+}
 
 extern const u8 em0e_pullStrengthTable[]; // em0e_pullStrengthTable: knockback of a released puller, indexed by distance >> 2
 

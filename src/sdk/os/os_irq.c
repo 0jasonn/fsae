@@ -2,6 +2,33 @@
 #include "types.h"
 #include "sdk/os/os_irq.h"
 #include "sdk/os/os_irq_state.h"
+#include "sdk/os/os_wrap_api.h"
+
+// Interrupt dispatch of the DMA, NDMA and timer sources: the shared callback body (OSi_IrqCallback), the stubs that
+// vector to it (OSi_IrqDma0..OSi_IrqNDma3), the IRQ table set-up and the DMA callback registration.
+
+// Common interrupt handler body for the DMA / NDMA / timer stubs (OSi_IrqDma0..OSi_IrqTimer3): takes the registered callback
+// out of its table entry (one-shot), runs it, marks the interrupt in the IRQ-check word and, unless the entry asked to stay
+// enabled, masks the source again. Follows OS_WaitIrq in the ROM (0x02016c80).
+void OSi_IrqCallback(u32 channel) {
+    void (*callback)(void *);
+    u32 irqBit;
+    irqBit = 1 << data_020dfb84[channel];
+    callback = irqFunctionTable[channel].callback;
+    irqFunctionTable[channel].callback = NULL;
+    if (callback != NULL) {
+        callback(irqFunctionTable[channel].argument);
+    }
+    OS_IRQ_CHECK_FLAG |= irqBit;
+    if (irqFunctionTable[channel].enable == 0) {
+        OS_DisableIrqMask(irqBit);
+    }
+}
+
+// OSi_IrqDma0: runs the DMA 0 interrupt callback (OSi_IrqCallback(0)).
+void OSi_IrqDma0(void) {
+    OSi_IrqCallback(0);
+}
 
 // Interrupt dispatch stubs: each hardware DMA / NDMA / timer interrupt vectors here and tail-calls OSi_IrqCallback with
 // its channel number (0-3 DMA, 4-7 NDMA, 8-11 timers; channel 0 is the function before OSi_IrqDma1).
@@ -105,4 +132,3 @@ typedef struct IrqControlRegs {
 } IrqControlRegs;
 
 #define IRQ_CONTROL_REGS ((IrqControlRegs *)0x04000208)
-

@@ -72,7 +72,7 @@ extern char data_0211ab88[]; // MemoryArchive vtable
 extern char data_0211ab98[]; // SequenceHandle vtable
 s32 Knife_Sound_WaveHandle_isValid(void *handle);                           // Knife_Sound_WaveHandle_isValid
 void Knife_Sound_WaveHandle_finalize(void *handle);                          // Knife_Sound_WaveHandle_finalize
-void Knife_Sound_WaveHandle_dtor_WaveHandle_0904e0(void *handle);           // Knife_Sound_WaveHandle_dtor_WaveHandle_0904e0
+void *Knife_Sound_WaveHandle_dtor_WaveHandle_0904e0(void *handle);           // Knife_Sound_WaveHandle_dtor_WaveHandle_0904e0
 void Knife_Sound_WaveHandle_setFlagByte(void *handle, s32 flag);            // Knife_Sound_WaveHandle_setFlagByte
 void SndSys_Init(void);
 void SndSys_Shutdown(void);

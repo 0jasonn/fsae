@@ -4,6 +4,14 @@
 #include "global.h"
 #include "engine/message_request.h"
 
+// Actor em2f: em2f_main, em2f_init, em2f_initWait, em2f_appear, em2f_mesWait, em2f_noOp, em2f_flash1, em2f_flashWait,
+// em2f_demoWait, em2f_taiden, em2f_plDown, em2f_downWait, em2f_demoMove, em2f_demoEnd, em2f_change, em2f_tsubomiInit,
+// em2f_tsubomiCloseWait, em2f_tsubomiSuihei, em2f_tsubomiCercle, em2f_tsubomiKamae, em2f_tsubomiAttackInit,
+// em2f_tsubomiAttack, em2f_tsubomiAttackEnd, em2f_tsubomiEnd, em2f_stormInitWait, em2f_stormGetTama, em2f_stormWait,
+// em2f_stormMove, em2f_stormSmashInit, em2f_stormSmash, em2f_stormSmashEnd, em2f_fiveInitWait, em2f_fiveAttackMove,
+// em2f_fiveAttackWait, em2f_fiveAttack, em2f_fiveMove, em2f_die, em2f_dieWait, em2f_dieDemo, nextSet, setTsubomi,
+// tsubomiCloseWaitSet, getTsubomiMoveInfo, tblMove.
+
 void em2f_main(Entity *e) {
     if (e->health == 0 && e->action < 0x23) {
         e->action = 0x23;
@@ -433,4 +441,303 @@ void em2f_stormSmashInit(Entity *e) {
         e->action = 0x1c;
         e->timer = 0x1e;
     }
+}
+
+// em2f_stormSmash (0x020379d8): the storm swing. While the swing counter is below 0x20 it counts up and sets the storm
+// timer from the falling part of the sine table; afterwards it waits for the timer, then starts action 0x1d with a sound.
+void em2f_stormSmash(Entity *e) {
+    u16 index;
+    UpdateAnimationSingleFrame(e);
+    V(e)->unk_73 += (u8)(s8)V(e)->stormDir;
+    index = V(e)->attackCounter;
+    if (index < 0x20) {
+        V(e)->attackCounter = index + 1;
+        V(e)->stormTimer = 0x20 - ((trigTable[V(e)->attackCounter] << 5) >> 8);
+        return;
+    }
+    e->timer -= 1;
+    if (e->timer != 0) {
+        return;
+    }
+    V(e)->subPhase = 0xff;
+    e->action = 0x1d;
+    e->timer = 0x3c;
+    EnqueueSFX(0x9f);
+}
+
+void em2f_stormSmashEnd(Entity *e) {
+    UpdateAnimationSingleFrame(e);
+    if (--e->timer != 0) {
+        return;
+    }
+    if (--e->subtimer != 0) {
+        e->action = 0x17;
+        e->timer = 0x3c;
+    } else {
+        e->action = 0xd;
+        e->timer = 0x3c;
+        e->speed = 0x100;
+        InitAnimationForceUpdate(e, 0);
+    }
+    e->spriteSettings.b30 = 2;
+    e->spriteSettings.b14 = e->spriteSettings.b30;
+}
+
+void em2f_fiveInitWait(Entity *e) {
+    UpdateAnimationSingleFrame(e);
+    if (--e->timer == 0) {
+        e->action = 0x1f;
+        e->speed = 0x100;
+    }
+}
+
+void em2f_fiveAttackMove(Entity *e) {
+    UpdateAnimationSingleFrame(e);
+    if ((u16)(e->x.HALF.HI - 0x1f7) <= 2 && (u16)(e->y.HALF.HI - 0x1f7) <= 2) {
+        e->action = 0x20;
+        e->timer = 0x3c;
+        e->x.HALF.HI = 0x1f8;
+        e->y.HALF.HI = 0x1f8;
+        return;
+    }
+    e->direction = CalculateDirectionTo(e->x.HALF.HI, e->y.HALF.HI, 0x1f8, 0x1f8);
+    if ((frameCounter.frame & 7) == 0) {
+        SetDisp(e, 1, 1, 0x14);
+    }
+    MoveDir(e);
+    GufuFuyusnd(e);
+}
+
+void em2f_fiveAttackWait(Entity *e) {
+    UpdateAnimationSingleFrame(e);
+    if (--e->timer != 0) {
+        return;
+    }
+    e->action = 0x21;
+    e->timer = 0xd2;
+    V(e)->attackCounter = em2f_fiveAttackCounts[Random() & 7];
+}
+
+void em2f_fiveAttack(Entity *e) {
+    UpdateAnimationSingleFrame(e);
+    if (--e->timer == 0) {
+        if (V(e)->attackCounter != 0) {
+            V(e)->attackCounter--;
+            e->timer = 0xf0;
+            return;
+        }
+        e->action = 0x22;
+        getFiveMoveInfo(e);
+        return;
+    }
+    if (e->timer != 0x78) {
+        return;
+    }
+    if (V(e)->attackCounter == 0) {
+        Entity *child = GetTamaWork(0xa);
+        if (child != NULL) {
+            child->type2 = 1;
+            child->parent = e;
+        }
+    } else {
+        Entity *child = GetTamaWork(0xa);
+        if (child != NULL) {
+            child->parent = e;
+        }
+    }
+}
+
+void em2f_fiveMove(Entity *e) {
+    UpdateAnimationSingleFrame(e);
+    if (e->timer != 0) {
+        e->timer--;
+        return;
+    }
+    if ((frameCounter.frame & 7) == 0) {
+        SetDisp(e, 1, 1, 0x14);
+    }
+    int result = tblMove(e);
+    if (result == 0) {
+        if (--e->subtimer != 0) {
+            e->action = 0x20;
+            e->timer = 0x3c;
+            return;
+        }
+        e->action = 0xd;
+        e->timer = 0x3c;
+        e->speed = 0x100;
+        InitAnimationForceUpdate(e, 0);
+        return;
+    }
+    if (result == 2) {
+        e->timer = 0x1e;
+    }
+}
+
+void em2f_die(Entity *e) {
+    if (e->statusFlags != 0) {
+        e->statusFlags = 0;
+        e->timer = 0xb4;
+        Scene_SetFlag5();
+        CockpitOff();
+        SoundReq(0x80010000);
+        SoundReq(0x2e);
+    }
+    e->spriteSettings.b0 ^= 1;
+    if (e->timer != 0) {
+        e->timer--;
+        return;
+    }
+    u8 count = gameState.playerCount;
+    for (u32 i = 0; i < count; i++) {
+        PlayerData *player = &playerWork[i];
+        if ((player->statusFlags & 1) || player->callState != 0) {
+            return;
+        }
+        if (player->entity->health == 0) {
+            return;
+        }
+    }
+    for (u32 i = 0; i < gameState.playerCount; i++) {
+        PlayerData *player = &playerWork[i];
+        player->entity->z.HALF.HI = 0;
+        player->entity->zVelocity = 0;
+        player->entity->direction = 0xff;
+        player->entity->iframes = 0x88;
+        player->statusFlags &= 0xf3ff;
+        func_020899e4(player->entity);
+    }
+    e->action = 0x24;
+    e->timer = 0x20;
+    InitAnimationForceUpdate(e, 0);
+    FadeSet(3, 0x10);
+    Status_ArmIfEnabled();
+    gufuBindPls();
+}
+
+void em2f_dieWait(Entity *e) {
+    UpdateAnimationSingleFrame(e);
+    e->spriteSettings.b0 ^= 1;
+    gufuBindPls();
+    if (e->timer != 0) {
+        e->timer--;
+        return;
+    }
+    Entity *child = GetSetWork(0x69, 0, 0);
+    if (child == NULL) {
+        return;
+    }
+    child->parent = e;
+    e->action = 0x25;
+    e->spriteSettings.b0 = 1;
+}
+
+void em2f_dieDemo(Entity *e) {
+    BindPlayers();
+    UpdateAnimationSingleFrame(e);
+}
+
+// nextSet (0x02037f6c, module em2f): counts how often each of the last three attacks (2 bit entries of attackSeed)
+// was used, picks the attack that was not used yet (random when all were), starts it and records it in the history.
+void nextSet(Entity *e) {
+    u8 useCounts[4];
+    u8 history;
+    u8 attack;
+
+    useCounts[0] = useCounts[1] = useCounts[2] = useCounts[3] = 0;
+    history = V(e)->attackSeed;
+    attack = 0;
+    useCounts[history & 3]++;
+    useCounts[(history >> 2) & 3]++;
+    useCounts[(history >> 4) & 3]++;
+    if (useCounts[1] == 0) {
+        attack = 0;
+    } else if (useCounts[2] == 0) {
+        attack = 1;
+    } else if (useCounts[3] == 0) {
+        attack = 2;
+    } else {
+        attack = Random() % 3;
+    }
+    switch (attack) {
+    case 0:
+        e->action = 0xe;
+        InitAnimationForceUpdate(e, 1);
+        EnqueueSFX(0xb2);
+        break;
+    case 1:
+        e->action = 0x17;
+        e->timer = 0x3c;
+        break;
+    case 2:
+        e->action = 0x1e;
+        e->timer = 0x3c;
+        break;
+    }
+    V(e)->attackSeed = (V(e)->attackSeed << 2) | (attack + 1);
+    e->subtimer = 3;
+}
+
+BOOL setTsubomi(Entity *e) {
+    Entity *first;
+    Entity *second;
+    if ((first = GetObjWork()) != NULL && (second = GetObjWork2(first)) != NULL) {
+        first->objKind = 3;
+        second->objKind = 3;
+        first->objId = 0x30;
+        second->objId = 0x30;
+        first->type2 = 0;
+        second->type2 = 1;
+        first->direction = 0xa0;
+        second->direction = 0x60;
+        first->parent = e;
+        second->parent = e;
+        first->child = second;
+        second->child = first;
+        ObjPosCopy(e, first);
+        ObjPosCopy(e, second);
+        RegistObjWork(4, first);
+        RegistObjWork(4, second);
+        return TRUE;
+    }
+    return FALSE;
+}
+
+void tsubomiCloseWaitSet(Entity *e) {
+    e->action = 0xf;
+    V(e)->tsubomiSlot = em2f_slotNext[V(e)->tsubomiSlot][Random() & 7];
+    if (V(e)->tsubomiSlot == 0xff) {
+        V(e)->tsubomiSlot = Random() & 1;
+    }
+    V(e)->subPhase = flagBits[V(e)->tsubomiSlot];
+}
+
+void getTsubomiMoveInfo(Entity *e) {
+    V(e)->pathCursor = em2f_tsubomiPaths[Random() & 3];
+    V(e)->targetX = *V(e)->pathCursor++;
+    V(e)->targetY = *V(e)->pathCursor++;
+    e->direction = *V(e)->pathCursor++;
+    V(e)->pathWait = 0x80;
+}
+
+int tblMove(Entity *e) {
+    if (V(e)->pathWait != 0) {
+        V(e)->pathWait--;
+    }
+    if (!(em2f_moveGateMasks[V(e)->pathWait >> 4] & frameCounter.frame)) {
+        func_02086200(e, CalculateDirectionTo(e->x.HALF.HI, e->y.HALF.HI, (s16)V(e)->targetX, (s16)V(e)->targetY));
+    }
+    MoveDir(e);
+    GufuFuyusnd(e);
+    if ((u16)(V(e)->targetX - e->x.HALF.HI + 2) <= 4 && (u16)(V(e)->targetY - e->y.HALF.HI + 2) <= 4) {
+        if (*V(e)->pathCursor == 0xffff) {
+            return 0;
+        }
+        V(e)->targetX = *V(e)->pathCursor++;
+        V(e)->targetY = *V(e)->pathCursor++;
+        e->direction = *V(e)->pathCursor++;
+        V(e)->pathWait = 0x80;
+        return 2;
+    }
+    return 1;
 }

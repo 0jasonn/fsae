@@ -89,6 +89,13 @@ void *func_0208e148(u32 size);
 s32 Obj_GetField70(void *thread);
 void Stub_EmptyC(void);
 Knife::File::Entity *Knife_File_Entity_ctor(Knife::File::Entity *self, const char *name);
+Knife::File::Entity *Knife_File_Entity_dtor_Entity_08c720(Knife::File::Entity *self);
+void Knife_File_Entity_dtor_Entity_08c6f4(Knife::File::Entity *self);
+void Knife_File_Entity_fwd_08c75c(Knife::File::Entity *self, const char *name);
+u32 Knife_File_Entity_getField58(Knife::File::Entity *self);
+void Knife_File_Entity_sync(Knife::File::Entity *self);
+void func_02008280(void *dst, const char *src); // copies the archive path (not decompiled yet)
+extern char data_0211abbc[]; // Knife::File::Entity vtable
 u32 Knife_File_Entity_getField54(Knife::File::Entity *self);
 u8 Knife_File_Entity_isReadDone(Knife::File::Entity *self);
 extern char data_0211abcc[]; // vtable the List dtors leave behind

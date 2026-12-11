@@ -3,6 +3,7 @@
 
 #include "engine/entity.h"
 #include "engine/player.h"
+#include "actor/enemy/em27.h"
 
 typedef struct Vars_020407c8 {
     /* 00 */ u8 unk_00[0x64];
@@ -25,8 +26,6 @@ extern const u8 data_020d31a0[];
 extern const EntityFunc em27_mainTable[];
 extern const EntityFunc em27_normalTable[];
 extern const u8 data_020d3224[];
-extern const EntityFunc em27_handlerTable[];
-extern const u8 em28_hitbox[];
 
 typedef struct UnkStruct_021348cc {
     s32 claimed;

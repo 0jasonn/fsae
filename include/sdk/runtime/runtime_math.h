@@ -33,6 +33,7 @@ void func_0200ce3c(void);
 // 32-bit divide helpers: quotient in r0, remainder in r1 (src/sdk/runtime/runtime_div32.c).
 s32 _s32_div_f(s32 a, s32 b); // runtime signed divide
 u32 _u32_div_f(u32 a, u32 b); // runtime unsigned divide (func_0200db5c is its second instruction)
+void _fp_init(void); // floating-point environment set-up, empty with software floating point (called by Entry)
 #ifdef __cplusplus
 }
 #endif

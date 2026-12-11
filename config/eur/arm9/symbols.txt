@@ -177,7 +177,7 @@ _u32_div_f kind:function(arm,size=0x1e4) addr:0x0200db54
 func_0200db5c kind:label(arm) addr:0x0200db5c
 func_0200dd38 kind:function(arm,size=0x40) addr:0x0200dd38
 func_0200dd78 kind:function(arm,size=0x8c) addr:0x0200dd78
-_Z13Stub_0200de04v kind:function(arm,size=0x4) addr:0x0200de04
+_fp_init kind:function(arm,size=0x4) addr:0x0200de04
 func_0200de08 kind:function(thumb,size=0x20) addr:0x0200de08
 func_0200de28 kind:function(thumb,size=0x24) addr:0x0200de28
 func_0200de4c kind:function(thumb,size=0x18) addr:0x0200de4c

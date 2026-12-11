@@ -11,9 +11,9 @@ typedef struct Vars_Set25 {
 } Vars_Set25;
 
 extern const EntityFunc set25_stateTable[];   // indexed by e->action, was set25_stateTable
-extern const u8 *set25_hitboxTable[];         // hitbox per entity type, was set25_hitboxTable
+extern const u8 *const set25_hitboxTable[];   // hitbox per entity type (const pointers: the load is hoisted), was set25_hitboxTable
 extern "C" void vitaldec(Entity *e, u8 *timer); // original vitaldec(OBJ_WORK_*, unsigned char*)
-extern "C" void breakSmokeSet(Entity *e);       // original breakSmokeSet(OBJ_WORK_*)
+void breakSmokeSet(Entity *e);                  // original breakSmokeSet(OBJ_WORK_*), C++ linkage
 void recell1(Entity *e);                        // original recell1(OBJ_WORK_*)
 
 #endif

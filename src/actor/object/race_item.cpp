@@ -1,7 +1,20 @@
 #include "engine/functions.h"
 #include "global.h"
+#include "actor/object/pot.h"
 #include "actor/object/setcommon.h"
 #include "actor/object/race_item_actions.h"
+
+// race_item.cpp: 0x02067b44 .. 0x02067bdc, 2 functions. Address -> name:
+//   0x02067b44 race_item_dispatch, 0x02067b60 race_item
+
+// Race item actor, per-type dispatch (module race_item). Address -> name:
+//   0x02067b44 race_item_dispatch (per-type handler table data_02115b38 indexed by e->type)
+
+extern EntityFunc data_02115b38[]; // handler per item type
+
+void race_item_dispatch(Entity *e) {
+    data_02115b38[e->type](e);
+}
 
 // Race item actor (module race_item). Address -> name:
 //   0x02067b60 race_item (original name)

@@ -2,7 +2,9 @@
 #include "global.h"
 #include "actor/object/bomb_flash.h"
 
-// Bomb fuse flash: pulses the bomb's scale while the fuse is in its last 0x28 frames and blinks its palette.
+// Bomb actor, fuse flash and wall check (module bomb). Address -> name:
+//   0x02024344 bombFlash: pulses the bomb's scale while the fuse is in its last 0x28 frames and blinks its palette.
+//   0x02024400 BombWallCk (original name BombWallCk(OBJ_WORK_*))
 
 typedef struct Vars_BombFlash {
     u8 unk_00[0x60];
@@ -37,5 +39,35 @@ void bombFlash(Entity *e) {
         e->spriteSettings.b16 = e->spriteSettings.b20;
     } else {
         e->spriteSettings.b16 = 0;
+    }
+}
+
+// Checks the 3x3 cells around the bomb (offsets of 0x10 in both directions) and, where a cell has kind 0x3c, spawns
+// an object of type 0x49 at that cell.
+void BombWallCk(Entity *e) {
+    s16 y;
+    s32 offX;
+    s32 offY;
+    u8 row;
+    u8 col;
+    s16 x;
+    Entity *child;
+
+    offY = 0x10;
+    for (row = 3; row != 0; row--) {
+        y = offY;
+        offX = 0x10;
+        for (col = 3; col != 0; col--) {
+            x = offX;
+            if (func_02083ccc(e, x, y) == 0x3c) {
+                child = GetSetWork(0x49, 0, 0);
+                if (child != NULL) {
+                    child->x.HALF.HI = e->x.HALF.HI + offX;
+                    child->y.HALF.HI = e->y.HALF.HI + offY;
+                }
+            }
+            offX -= 0x10;
+        }
+        offY -= 0x10;
     }
 }

@@ -2,14 +2,32 @@
 #include "engine/player.h"
 #include "global.h"
 #include "engine/misc.h"
-
 #include "engine/palette_buff.h"
 #include "game/keyread.h"
+#include "game/before_player.h"
+#include "game/afterplayer.h"
+#include "game/player.h"
+#include "engine/irq.h"
+#include "engine/frame_counter.h"
+#include "ui/message.h"
+#include "game/pl_start_pos.h"
+#include "ui/opdemo.h"
+#include "game/plcheck_api.h"
+
+// Player: BindPlayer, BindPlayers, WarpPlayer, BeforePlayer, AfterPlayer, PlWorkReset, PlWorkClear, PlWorkColorReset,
+// PlWeaponFireCheck, PlayerTrans, PlLiftSync, PlWeaponSync, PlTelopRequest, PlStartPosSet, PlCheckMochiage.
+
+// BindPlayer(playerNo) (0x02054788): puts one player into the bound state: sets the flag byte (bit 7), the three
+// bind-state bytes and byte 0x27, and gives the player entity the maximum invincibility (iframes 0xfe).
+void BindPlayer(u8 index) {
+    playerWork[index].unk_07 = 0x80;
+    playerWork[index].unk_27 = playerWork[index].unk_0a = playerWork[index].unk_0b = playerWork[index].unk_1a = 1;
+    playerWork[index].entity->iframes = 0xfe;
+}
+
 extern u8 data_0212c4b8;
 extern u8 data_0212c4d4;
 extern u16 data_0212c520;
-
-
 extern u16 scrollArgs[];
 extern u8 objAffineSetAlt[];
 extern u8 data_0212c4e4;
@@ -19,14 +37,9 @@ extern u16 playerKeysPrev[];
 extern u8 plScratchBuffer[];
 extern const EntityFunc entityDispatchTable[];
 
-
-extern const u32 data_021186e4[];
-
+extern u32 data_021186e4[]; // table of telop text ids; non-const on purpose: the ROM keeps each table load right before its store
 extern const s8 *const data_0211525c[];
-
 extern const VoidFunc rankingStepTable[];
-
-
 
 void BindPlayers(void) {
     u8 i;
@@ -44,4 +57,357 @@ void WarpPlayer(void) {
         playerWork[i].entity->action = 0x14;
         playerWork[i].entity->subAction = 0;
     }
+}
+
+// 0x02054894 BeforePlayer (original name, C linkage): drops the player's y offset into the entity and clears the
+// flag 0x200 of its status word.
+
+void BeforePlayer(Entity *e) {
+    playerWork[e->type].statusFlags &= ~0x200;
+    e->y.HALF.HI -= playerWork[e->type].yOffset;
+    playerWork[e->type].yOffset = 0;
+    if (playerWork[e->type].statusFlags & 0x400) {
+        func_0208919c(e);
+    }
+}
+
+// Player entity fields past the common Entity block that AfterPlayer counts down.
+typedef struct PlayerEntityVars {
+    u8 unk_00[0x70];
+    u8 stunCounter;  // 0x70
+    u8 unk_71;
+    u16 cooldown;    // 0x72
+} PlayerEntityVars;
+
+// AfterPlayer (0x020548f4): end-of-frame bookkeeping of every player: counts the timers down, clears the per-frame flags and
+// runs the player entity's post-update, then rotates the entity list.
+void AfterPlayer(void) {
+    u8 i;
+    PlayerData *player;
+
+    data_0212c4e8 = 0;
+    for (i = 0; i < gameState.playerCount; i++) {
+        player = &playerWork[i];
+        if (player->entity != NULL) {
+            if (player->unk_14 != 0) {
+                player->unk_14--;
+            }
+            if (player->unk_1a != 0) {
+                if (player->paletteBits.bind == 0 || !(player->hitFlags & 0x20)) {
+                    func_0208919c(player->entity);
+                }
+            }
+            if (VARS(PlayerEntityVars, player->entity)->cooldown != 0) {
+                VARS(PlayerEntityVars, player->entity)->cooldown--;
+            }
+            if (player->unk_8a != 0) {
+                player->unk_8a--;
+            }
+            player->unk_07 &= 0x7f;
+            player->entity->contactFlags &= 0x7f;
+            player->unk_27 = player->unk_1a = player->unk_34 = 0;
+            player->unk_0a &= 0xf;
+            player->statusFlags &= 0xfffd;
+            player->unk_0f &= 0xef;
+            func_020855bc(player->entity);
+            if (VARS(PlayerEntityVars, player->entity)->stunCounter != 0) {
+                VARS(PlayerEntityVars, player->entity)->stunCounter++;
+            }
+            if (player->unk_30 != 0) {
+                player->unk_30--;
+            }
+        }
+    }
+    RotateObjWork(1);
+}
+
+void PlWorkReset(void) {
+    PlayerData *end;
+    PlayerData *player;
+
+    player = playerWork;
+    end = &playerWork[4];
+    if (player < end) {
+        do {
+            frameState.unk_04 = 0;
+            player->unk_00 = 0;
+            player->unk_01 = 0;
+            player->unk_02 = 0;
+            player->unk_03 = 0;
+            player->inUse = 0;
+            player->specialState = 0;
+            player->unk_06 = 0;
+            player->unk_07 = 0;
+            player->motionId = 0;
+            player->unk_0a = 0;
+            player->unk_0b = 0;
+            player->state = 0;
+            player->unk_0d = 0;
+            player->unk_0e = 0;
+            player->unk_0f = 0;
+            player->unk_10 = 0;
+            player->unk_11 = 0;
+            player->unk_12 = 0;
+            player->unk_13 = 0;
+            player->unk_14 = 0;
+            player->actionFlags = 0;
+            player->hitFlags = 0;
+            player->unk_1f = 0;
+            player->unk_20 = 0;
+            player->tameState = 0;
+            player->unk_22 = 0;
+            player->unk_24 = 0;
+            player->unk_34 = 0;
+            player->unk_35 = 0;
+            player->statusFlags = 0;
+            player->stateTimer = 0;
+            player->unk_39 = 0;
+            player->unk_3a = 0;
+            player->callState = 0;
+            player->unk_3d = 0;
+            player->unk_26 = 0;
+            player->yOffset = 0;
+            player->nutBits.b6 = 0;
+            player->weapon = 0;
+            player->paletteBits.pairRole = 0;
+            player->paletteBits.bind = 0;
+            OSi_CpuClear32(0xffffffff, player->unk_40, 0x40);
+            player++;
+        } while (player < end);
+    }
+    OSi_CpuClear32(0, plScratchBuffer, 0x140);
+}
+
+// PlWorkClear (0x02054b64): clears the whole player work array (4 * 0x94 bytes) but keeps each player's colour index
+// (bits 2..3 of paletteBits).
+void PlWorkClear(void) {
+    u8 color0 = playerWork[0].paletteBits.color;
+    u8 color1 = playerWork[1].paletteBits.color;
+    u8 color2 = playerWork[2].paletteBits.color;
+    u8 color3 = playerWork[3].paletteBits.color;
+    OSi_CpuClear32(0, playerWork, 0x250);
+    playerWork[0].paletteBits.color = color0;
+    playerWork[1].paletteBits.color = color1;
+    playerWork[2].paletteBits.color = color2;
+    playerWork[3].paletteBits.color = color3;
+}
+
+void PlWorkColorReset(void) {
+    u8 i;
+    PlayerData *end;
+    PlayerData *player;
+
+    player = playerWork;
+    end = &playerWork[4];
+    i = 0;
+    if (player < end) {
+        do {
+            player->paletteBits.color = i;
+            i++;
+            player++;
+        } while (player < end);
+    }
+}
+
+void PlWeaponFireCheck(Entity *e) {
+    s32 contact;
+    Entity *target;
+    Entity *shot;
+    s32 dy;
+    s32 dx;
+
+    contact = e->contactFlags;
+    if (!(contact & 0x80)) {
+        return;
+    }
+    contact &= 0x7f;
+    if (contact == 0xc) {
+        return;
+    }
+    if (contact < 4 || contact > 0x15) {
+        return;
+    }
+    e->contactedEntity->contactFlags = (e->contactedEntity->contactFlags & 0x7f) | 0x40;
+    e->poseId = 0xe;
+    e->contactedEntity->poseId = 0xe;
+    dx = e->x.WORD - e->contactedEntity->x.WORD;
+    dy = e->y.WORD - e->contactedEntity->y.WORD;
+    shot = GetObjWork();
+    if (shot == 0) {
+        return;
+    }
+    shot->objId = 0x17;
+    shot->objKind = 6;
+    shot->x.WORD = e->x.WORD - (dx >> 1);
+    shot->y.WORD = e->y.WORD - (dy >> 1);
+    shot->spriteSettings.b14 = e->spriteSettings.b14;
+    shot->spriteSettings.b30 = e->spriteSettings.b30;
+    shot->layer = e->layer;
+    RegistObjWork(6, shot);
+}
+
+void PlayerTrans(void) {
+    s32 i;
+
+    for (i = 0; i < gameState.playerCount; i++) {
+        playerWork[i].entity->y.HALF.HI += playerWork[i].yOffset;
+        if ((u8)(playerWork[i].specialState + 0xfd) <= 1) {
+            if (*(Entity **)&playerWork[i].entity->unk_6c[0] != 0 && (*(Entity **)&playerWork[i].entity->unk_6c[0])->child != 0) {
+                PlLiftSync(playerWork[i].entity);
+            }
+        }
+        if (playerWork[i].statusFlags & 4) {
+            func_0208a95c(playerWork[i].entity);
+        }
+        if (playerWork[i].weapon != 0) {
+            PlWeaponSync(playerWork[i].entity, playerWork[i].weapon);
+        }
+    }
+}
+
+// Fields of a lift entity past the common block.
+typedef struct LiftVars {
+    u8 unk_00[0x6c];
+    Entity *anchor; // 0x6c: object whose child is the carried player entity
+} LiftVars;
+
+// PlLiftSync(OBJ_WORK_*) (0x02054ddc): while the player entity carried by a lift is in its action 2, copies the lift's
+// height, priority and layer to it and offsets its position by the per-frame table of the lift.
+void PlLiftSync(Entity *lift) {
+    u8 frame = lift->frame & 0x7f;
+    Entity *carried = VARS(LiftVars, lift)->anchor->child;
+    u8 pose = carried->unk_1a >> 4;
+    const s8 *offsets = data_0211525c[pose];
+
+    if (carried->action != 2) {
+        return;
+    }
+    carried->z.WORD = lift->z.WORD;
+    carried->spriteSettings.b30 = lift->spriteSettings.b30;
+    carried->layer = lift->layer;
+    if (lift->spriteSettings.flipX) {
+        carried->x.HALF.HI = lift->x.HALF.HI - offsets[frame];
+    } else {
+        carried->x.HALF.HI = lift->x.HALF.HI + offsets[frame];
+    }
+    carried->z.HALF.HI += offsets[frame + 1];
+    carried->y.WORD = lift->y.WORD + 1;
+    if (playerWork[lift->type].specialState == 4) {
+        carried->spriteSettings.b14 = lift->spriteSettings.b14;
+        ObjLiftPrioCheck(carried);
+        if ((carried->unk_1a & 0xf) != 2) {
+            return;
+        }
+        switch (frameCounter.frame & 3) {
+        case 1:
+            carried->x.HALF.HI++;
+            break;
+        case 3:
+            carried->x.HALF.HI--;
+            break;
+        }
+    } else if (lift->animationState >> 1 != 0) {
+        carried->y.WORD = lift->y.WORD + 1;
+    } else {
+        carried->y.WORD = lift->y.WORD - 1;
+    }
+}
+
+void PlWeaponSync(Entity *e, Entity *weapon) {
+    func_0208ab14(weapon, e);
+    if (e->animationState == 0) {
+        weapon->y.WORD -= 1;
+    } else {
+        weapon->y.WORD += 1;
+    }
+}
+
+// PlTelopRequest (0x02054f64): requests a telop message. target 0xff asks for message 0x4b3. Otherwise message 0x4b1
+// is requested with the player number (index + 1) and the table entries before and at gameState.unk_50[0] as
+// the range (params[1] and params[2]).
+void PlTelopRequest(u16 target, u16 index) {
+    u8 slot;
+    if (target == 0xff) {
+        TelopRequest(0x4b3);
+        return;
+    }
+    TelopRequest(0x4b1);
+    telopRequest.params[0] = (u16)(index + 1);
+    slot = gameState.unk_50[0];
+    telopRequest.params[1] = (u16)data_021186e4[slot - 1];
+    telopRequest.params[2] = (u16)data_021186e4[slot];
+}
+
+// 0x02054fe4 PlStartPosSet (original name, C linkage): places the entity at the start slot of its type;
+// gameState.startCells (data_0212c84c) holds the (x, y) cell of each of the 4 start slots.
+
+void PlStartPosSet(Entity *e) {
+    e->x.HALF.HI = (gameState.startCells[e->type * 2] << 4) | 8;
+    e->y.HALF.HI = (gameState.startCells[e->type * 2 + 1] << 4) | 8;
+}
+
+// Four-byte mask table (rodata at data_020d813c), indexed by the mask index of PlCheckMochiage.
+typedef struct MochiageMask {
+    u8 bits[4];
+} MochiageMask;
+extern const MochiageMask data_020d813c;
+
+// PlCheckMochiage (0x0205501c): returns FALSE when one of the two players stands in a lift-up position over the other.
+
+int PlCheckMochiage(Entity *a, Entity *b) {
+    MochiageMask masks = data_020d813c;
+    Entity *pair[2];
+    u8 index;
+    s32 i;
+
+    pair[0] = a;
+    pair[1] = b;
+    index = (u8)(a->animationState >> 1);
+    i = 0;
+    do {
+        Entity *target = pair[i];
+        u32 hit = (u32)func_02083d18(target, 0, 3);
+        do {
+            int value;
+            u8 bits;
+            s32 xBit;
+            s32 yBit;
+            if (hit == 0) {
+                break;
+            }
+            value = hit;
+            if (hit == 0x1e) {
+                value = 10;
+            } else if (hit == 0x1f) {
+                value = 5;
+            } else if (hit >= 0xf) {
+                break;
+            }
+            xBit = (target->x.HALF.HI >> 3) & 1;
+            yBit = ((target->y.HALF.HI + 3) >> 3) & 1;
+            bits = (u8)((xBit ^ 1) + 1 << ((yBit ^ 1) << 1));
+            switch (index) {
+                    case 0:
+                        bits |= (u8)((bits & 3) << 2);
+                        break;
+                    case 1:
+                        bits |= (u8)((bits & 0xa) >> 1);
+                        break;
+                    case 2:
+                        bits |= (u8)((bits & 0xc) >> 2);
+                        break;
+                    case 3:
+                        bits |= (u8)((bits & 5) << 1);
+                        break;
+                    default:
+                        break;
+                }
+                if ((masks.bits[index] & (value & bits)) != 0) {
+                return 0;
+            }
+        } while (0);
+        i++;
+        index = (u8)(index ^ 2);
+    } while (i < 2);
+    return 1;
 }

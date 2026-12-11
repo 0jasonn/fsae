@@ -1,8 +1,10 @@
 #include "engine/functions.h"
 #include "actor/enemy/em13.h"
 #include "global.h"
+#include "types.h"
 
-// Renames (renames.txt): em13_damage -> em13_damage
+// Actor em13: Em13, em13_normal, em13_damage, em13_stop, em13_init, em13_getnextpos, em13_search, em13_appear,
+// em13_move, em13_attack, em13_vanish, em13_wait, em13_getpos, WizWarpVanish, WizWarpAppear, WizVanishInit, nextMove.
 
 void Em13(Entity *e) {
     if (V(e)->entryFlag == 1) {
@@ -24,4 +26,197 @@ void em13_stop(Entity *e) {
     if (e->unk_43 == 0) {
         e->z.HALF.HI = -2;
     }
+}
+
+// em13_init (0x0203c27c): sets up a wizzrobe. An actor placed at the map origin asks for type 2; otherwise its position
+// is converted into the cell base (cellX/cellY) plus the offset inside the cell (subX/subY) and the actor is put back in
+// the middle of that cell. Then the wait time follows from the type and the first move is chosen.
+void em13_init(Entity *e) {
+    if (e->x.HALF.HI == 0 && e->y.HALF.HI == 0) {
+        e->type2 = 2;
+    } else {
+        V(e)->cellX = ((e->x.HALF.HI & 0xfc0) >> 2) + mapState.originX + data_0213492c[e->areaIndex * 2];
+        V(e)->subX = ((((u32)e->x.HALF.HI) << 26) >> 22) + 0x10;
+        V(e)->cellY = ((e->y.HALF.HI & 0xfc0) >> 2) + mapState.originY + em12_spawnOffsetY[e->areaIndex * 2];
+        V(e)->subY = ((((u32)e->y.HALF.HI) << 26) >> 22) + 0x10;
+        e->x.HALF.HI = V(e)->cellX + (V(e)->subX >> 1);
+        e->y.HALF.HI = V(e)->cellY + (V(e)->subY >> 1);
+    }
+    e->z.HALF.HI = -2;
+    V(e)->waitFrames = (e->type2 + 1) * 0x1e;
+    e->unk_2e = 5;
+    e->hitbox = em13_hitbox;
+    nextMove(e);
+}
+
+void em13_getnextpos(Entity *e) {
+    if (!em13_getpos(e)) {
+        return;
+    }
+    e->action = 2;
+    e->timer = 0x11;
+    e->x.HALF.HI = V(e)->warpX;
+    e->y.HALF.HI = V(e)->warpY;
+    func_0208ae30(e);
+}
+
+void em13_search(Entity *e) {
+    e->timer--;
+    if (e->timer != 0) {
+        Entity *child = FindTargetInRange(e, 0x60, 0x40);
+        if (child == NULL) {
+            return;
+        }
+        u8 facing = GetFacingDirection(e, child);
+        s32 direction = (facing + 4) & 0x18;
+        e->direction = direction;
+        e->animationState = e->direction >> 3;
+        e->action = 3;
+        e->timer = 0x10;
+        InitAnimationForceUpdate(e, e->animationState);
+        func_02085f98(e, 0x5c);
+    } else {
+        e->action = 1;
+    }
+}
+
+void em13_appear(Entity *e) {
+    WizWarpAppear(e);
+    if (e->timer != 0) {
+        return;
+    }
+    e->action = 4;
+    e->timer = 0x10;
+    e->statusFlags |= 0x80;
+}
+
+void em13_move(Entity *e) {
+    if (--e->timer != 0) {
+        return;
+    }
+    Entity *tama = GetTamaWork(5);
+    if (tama == NULL) {
+        e->timer++;
+        return;
+    }
+    tama->type = e->type;
+    tama->direction = e->direction;
+    tama->parent = e;
+    e->child = tama;
+    e->action = 5;
+    e->timer = 0x3c;
+    InitAnimationForceUpdate(e, (e->animationState + 4) & 0xff);
+}
+
+void em13_attack(Entity *e) {
+    UpdateAnimationSingleFrame(e);
+    if (--e->timer != 0) {
+        return;
+    }
+    e->action = 6;
+    WizVanishInit(e);
+}
+
+void em13_vanish(Entity *e) {
+    WizWarpVanish(e);
+    if (e->timer != 0) {
+        return;
+    }
+    e->action = 7;
+    V(e)->waitTimer = V(e)->waitFrames;
+    e->spriteSettings.b0 = 0;
+}
+
+void em13_wait(Entity *e) {
+    V(e)->waitTimer--;
+    if (V(e)->waitTimer != 0) {
+        return;
+    }
+    nextMove(e);
+}
+
+// em13_getpos(OBJ_WORK_*): picks a warp destination cell near the actor's position from em13_randomCellOffsets.
+// Returns TRUE and stores the warp home (warpX/warpY) when the destination is free and the sub position is inside it;
+// a blocked cell makes the actor choose a new move with nextMove, and the function returns FALSE.
+BOOL em13_getpos(Entity *e) {
+    u16 cell;
+    u16 newX;
+    u16 newY;
+    u16 dx;
+    u16 dy;
+    u32 index;
+
+    cell = (u16)(((e->x.HALF.HI - mapState.originX) >> 4) |
+                 (((e->y.HALF.HI - mapState.originY) >> 4) << 6));
+    index = (u32)Random() & 0x1f;
+    cell = (u16)(em13_randomCellOffsets[index] + cell);
+    if (func_02083d4c(cell, 0x4000) != 0) {
+        goto nomove;
+    }
+    if (func_02083d4c(cell, 0x8000) != 0) {
+        goto nomove;
+    }
+    newX = (u16)(((cell & 0x3f) << 4) + 8 + mapState.originX);
+    newY = (u16)(((cell & 0xfc0) >> 2) + 8 + mapState.originY);
+    if (V(e)->subX == 0 && V(e)->subY == 0) {
+        V(e)->warpX = newX;
+        V(e)->warpY = newY;
+        return TRUE;
+    }
+    dx = (u16)(newX - V(e)->cellX);
+    if (V(e)->subX < dx) {
+        goto falseret;
+    }
+    dy = (u16)(newY - V(e)->cellY);
+    if (V(e)->subY < dy) {
+        goto falseret;
+    }
+    V(e)->warpX = newX;
+    V(e)->warpY = newY;
+    return TRUE;
+nomove:
+    nextMove(e);
+falseret:
+    return FALSE;
+}
+
+void WizWarpVanish(Entity *e) {
+    u8 timer = --e->timer;
+    if (e->animationState & 1) {
+        e->y.HALF.HI = (u16)(V(e)->warpY + wizWarpOffsets[15 - timer]);
+    } else {
+        e->x.HALF.HI = (u16)(V(e)->warpX + wizWarpOffsets[15 - timer]);
+    }
+}
+
+void WizWarpAppear(Entity *e) {
+    u8 timer = --e->timer;
+    if (timer != 0) {
+        e->spriteSettings.b0 = 1;
+        if (e->animationState & 1) {
+            e->y.HALF.HI = (u16)(V(e)->warpY + wizWarpOffsets[timer]);
+        } else {
+            e->x.HALF.HI = (u16)(V(e)->warpX + wizWarpOffsets[timer]);
+        }
+    } else {
+        e->x.HALF.HI = V(e)->warpX;
+        e->y.HALF.HI = V(e)->warpY;
+    }
+}
+
+void WizVanishInit(Entity *e) {
+    e->timer = 0x10;
+    e->statusFlags &= 0x7f;
+    V(e)->warpX = e->x.HALF.HI;
+    V(e)->warpY = e->y.HALF.HI;
+    EnqueueSFX(0x5c);
+}
+
+void nextMove(Entity *e) {
+    if (V(e)->subX == 0 && V(e)->subY == 0) {
+        Entity *target = playerWork[Random() % gameState.playerCount].entity;
+        e->x.HALF.HI = target->x.HALF.HI;
+        e->y.HALF.HI = target->y.HALF.HI;
+    }
+    e->action = 1;
 }

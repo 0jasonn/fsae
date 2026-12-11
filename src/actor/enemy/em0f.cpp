@@ -5,25 +5,19 @@
 #include "global.h"
 #include "actor/enemy/em0e_units.h"
 #include "engine/message_request.h"
+#include "engine/map_state.h"
+#include "engine/cockpit_state.h"
+#include "engine/misc.h"
+#include "actor/enemy/em0f_2.h"
 
-// Functions in this file (actor em0f, original names from the debug build):
-//   em0f_main (em0f_main), em0f_normal, em0f_damage, em0f_init (em0f_init), em0f_eyeopen,
-//   em0f_meswait, em0f_flight
-
-typedef struct Vars_Em0f {
-    /* 00 */ u8 unk_00[0x64];
-    /* 64 */ Entity *aimTarget; // EmGetAimPl() result, set by em0f_init
-    /* 68 */ u8 unk_68[0x14];
-    /* 7c */ u8 hitsLeft;       // hits still needed before the daruma state
-    /* 7d */ u8 unk_7d;
-    /* 7e */ u8 unk_7e;
-    /* 7f */ u8 darumaMode;     // non-zero: darumaMgr takes over the update
-} Vars_Em0f;
+// Actor em0f: em0f_main, em0f_normal, em0f_damage, em0f_init, em0f_eyeopen, em0f_meswait, em0f_flight,
+// em0f_setTatsumaki, em0f_wait, em0f_homingMove, em0f_homingMoveEnd, em0f_move2center, em0f_centerwait,
+// em0f_vacuumInit, em0f_vacuum, em0f_vacuumEnd, em0f_vacuumWait, em0f_thunder, em0f_thunderWait, em0f_piyori,
+// homingMoveSet, spdchange, vacuumSet, thunderSet, homingSet, darumaMgr.
 
 extern EntityFunc em0f_actions[];
 extern EntityFunc em0f_normalActions[];
 extern const u8 em0f_hitbox[];
-#include "engine/map_state.h"
 extern u16 playerKeysPrev[4];
 
 void em0f_main(Entity *e) {
@@ -41,9 +35,10 @@ void em0f_normal(Entity *e) {
 void em0f_damage(Entity *e) {
     Vars_Em0f *vars = VARS(Vars_Em0f, e);
 
-    if (vars->hitsLeft != 0 && e->contactFlags == 0x96) {
+    // The byte at 0x7c is the daruma stage counter: it counts down here per hit and up in darumaMgr/tatsumaki.
+    if (vars->tatsumakiCount != 0 && e->contactFlags == 0x96) {
         e->iframes = 0x3c;
-        vars->hitsLeft--;
+        vars->tatsumakiCount--;
         vars->darumaMode = 7;
         e->zVelocity = 0x8000;
         vars->unk_7d = 0;
@@ -144,4 +139,410 @@ void em0f_flight(Entity *e) {
     e->timer = 0x32;
     e->poseId = 1;
     InitAnimationForceUpdate(e, 0);
+}
+
+// em0f_setTatsumaki(OBJ_WORK_*), 0x0202de80: whirlwind (tatsumaki) phase of em0f. Rebinds the camera target to the
+// players when it was moved, spawns three whirlwind children (enemy 0x29) at timer 0x30, 0x18 and 0, then switches to action 5
+// and gives the camera and HUD back to the local (wireless) or controlled (single play) player.
+void em0f_setTatsumaki(Entity *e) {
+    void *app;
+    Entity *child;
+    Vars_Em0f *vars = VARS(Vars_Em0f, e);
+
+    app = KnifeApp_getInstance();
+    if ((KnifeApp_isWirelessMode(app) != 0 && mapState.target != playerWork[localPlayerIndex].entity) ||
+        (KnifeApp_isWirelessMode(app) == 0 && mapState.target != playerWork[0].entity &&
+         mapState.target != playerWork[1].entity)) {
+        BindPlayers();
+    }
+
+    e->timer--;
+    switch (e->timer) {
+    case 0x30:
+        child = GetEnemyWork(0x29);
+        if (child != NULL) {
+            child->type2 = 1;
+            ObjPosCopy(e, child);
+            child->parent = e;
+            e->parent = child;
+            e->child = child;
+            vars->tatsumakiCount++;
+        }
+        break;
+    case 0x18:
+        child = GetEnemyWork(0x29);
+        if (child != NULL) {
+            child->type = 1;
+            ObjPosCopy(e, child);
+            child->parent = e;
+            e->child->child = child;
+            e->child = child;
+            vars->tatsumakiCount++;
+        }
+        break;
+    case 0:
+        child = GetEnemyWork(0x29);
+        if (child != NULL) {
+            child->type = 2;
+            ObjPosCopy(e, child);
+            child->parent = e;
+            e->child->child = child;
+            vars->tatsumakiCount++;
+        }
+        e->action = 5;
+        e->timer = 0x3c;
+        app = KnifeApp_getInstance();
+        if ((KnifeApp_isWirelessMode(app) != 0 && mapState.target != playerWork[localPlayerIndex].entity) ||
+            (KnifeApp_isWirelessMode(app) == 0 && mapState.target != playerWork[0].entity &&
+             mapState.target != playerWork[1].entity)) {
+            if (KnifeApp_isWirelessMode(app) != 0) {
+                mapState.target = playerWork[localPlayerIndex].entity;
+            } else {
+                mapState.target = playerWork[*Knife_Single_SinglePlay_GetInstance()].entity;
+            }
+            cockpitState.mode = 1;
+            Scene_ClearFlag5();
+            CockpitOn();
+            SoundReq(0x19c);
+        }
+        break;
+    }
+    UpdateAnimationSingleFrame(e);
+}
+
+void em0f_wait(Entity *e) {
+    if (--e->timer == 0) {
+        e->unk_2e = 0;
+        homingSet(e);
+    }
+    UpdateAnimationSingleFrame(e);
+}
+
+void em0f_homingMove(Entity *e) {
+    Vars_Em0f *vars = VARS(Vars_Em0f, e);
+
+    vars->homingTimer--;
+    if (vars->homingTimer != 0) {
+        if (--e->timer == 0) {
+            e->timer = 4;
+            func_02086200(e, GetFacingDirection(e, vars->aimTarget));
+        }
+        spdchange(e);
+        func_020847f8(e);
+    } else {
+        e->action = 7;
+        e->timer = 0x3c;
+    }
+    UpdateAnimationSingleFrame(e);
+}
+
+void em0f_homingMoveEnd(Entity *e) {
+    Vars_Em0f *vars = VARS(Vars_Em0f, e);
+
+    if (--e->timer == 0) {
+        e->action = 8;
+        e->speed = 0xc0;
+        vars->attackMode = (vars->attackMode & 0xf) + 0x10;
+    }
+    UpdateAnimationSingleFrame(e);
+}
+
+void em0f_move2center(Entity *e) {
+    e->direction = CalculateDirectionTo(e->x.HALF.HI, e->y.HALF.HI, 0x1f8, 0x1f8);
+    func_020847f8(e);
+    if ((u16)(e->x.HALF.HI - 0x1f7) <= 2) {
+        if ((u16)(e->y.HALF.HI - 0x1f7) <= 2) {
+            e->action = 9;
+            e->timer = 0x3c;
+        }
+    }
+    UpdateAnimationSingleFrame(e);
+}
+
+void em0f_centerwait(Entity *e) {
+    if (--e->timer == 0) {
+        if (Random() & 1) {
+            vacuumSet(e);
+        } else {
+            thunderSet(e);
+        }
+    }
+    UpdateAnimationSingleFrame(e);
+}
+
+void em0f_vacuumInit(Entity *e) {
+    Vars_Em0f *vars = VARS(Vars_Em0f, e);
+
+    e->z.WORD -= 0xb000;
+    if (e->z.HALF.HI == -0x58) {
+        e->action = 0xb;
+        vars->homingTimer = 0x1e0;
+    }
+    UpdateAnimationSingleFrame(e);
+}
+
+void em0f_vacuum(Entity *e) {
+    Vars_Em0f *vars = VARS(Vars_Em0f, e);
+
+    UpdateAnimationSingleFrame(e);
+    if (vars->homingTimer != 0) {
+        vars->homingTimer--;
+        return;
+    }
+    if (vars->unk_7e != 0) {
+        return;
+    }
+    e->action = 0xc;
+    vars->unk_7d = 0;
+    InitAnimationForceUpdate(e, 0);
+}
+
+void em0f_vacuumEnd(Entity *e) {
+    e->z.WORD += 0xb000;
+    if (e->z.HALF.HI == -0x40) {
+        e->action = 0xd;
+        e->timer = 0xf0;
+    }
+    UpdateAnimationSingleFrame(e);
+}
+
+void em0f_vacuumWait(Entity *e) {
+    Vars_Em0f *vars = VARS(Vars_Em0f, e);
+
+    if (--e->timer == 0) {
+        if ((vars->attackMode & 0xf) != 0) {
+            vars->attackMode &= 0xf0;
+            homingSet(e);
+        } else {
+            vars->attackMode |= 1;
+            if (e->health > 0x28) {
+                if ((Random() & 7) < 3) {
+                    thunderSet(e);
+                } else {
+                    homingSet(e);
+                }
+            } else {
+                if ((Random() & 7) < 5) {
+                    thunderSet(e);
+                } else {
+                    homingSet(e);
+                }
+            }
+        }
+    }
+    UpdateAnimationSingleFrame(e);
+}
+
+void em0f_thunder(Entity *e) {
+    UpdateAnimationSingleFrame(e);
+    if (e->frame & 0x80) {
+        e->action = 0xf;
+        e->timer = 0xf0;
+        InitAnimationForceUpdate(e, 0);
+    }
+}
+
+void em0f_thunderWait(Entity *e) {
+    Vars_Em0f *vars = VARS(Vars_Em0f, e);
+
+    if (--e->timer == 0) {
+        if ((vars->attackMode & 0xf) != 0) {
+            vars->attackMode &= 0xf0;
+            homingSet(e);
+        } else {
+            vars->attackMode |= 1;
+            if (e->health > 0x28) {
+                if ((Random() & 7) < 3) {
+                    vacuumSet(e);
+                } else {
+                    homingSet(e);
+                }
+            } else {
+                if ((Random() & 7) < 5) {
+                    vacuumSet(e);
+                } else {
+                    homingSet(e);
+                }
+            }
+        }
+    }
+    UpdateAnimationSingleFrame(e);
+}
+
+void em0f_piyori(Entity *e) {
+    Vars_Em0f *vars = VARS(Vars_Em0f, e);
+
+    UpdateAnimationSingleFrame(e);
+    if (--vars->homingTimer == 0) {
+        e->action = 3;
+        e->unk_2e = 8;
+        e->spriteSettings.b30 = 1;
+        e->spriteSettings.b14 = 1;
+        e->unk_5e.b0 = 3;
+        InitAnimationForceUpdate(e, 2);
+    }
+}
+
+void homingMoveSet(Entity *e) {
+    Vars_Em0f *vars = VARS(Vars_Em0f, e);
+    u32 pick;
+    u8 targetIndex;
+
+    switch (gameState.playerCount) {
+        case 1:
+            vars->aimTarget = playerWork[0].entity;
+            break;
+        case 2:
+        case 3:
+        case 4:
+            pick = Random() % (gameState.playerCount - 1);
+            targetIndex = (em0f_aimPlayerTable + vars->aimTarget->type * 3)[pick];
+            vars->aimTarget = playerWork[targetIndex].entity;
+            break;
+    }
+    e->direction = GetFacingDirection(e, vars->aimTarget);
+    vars->dashCount = em0f_dashCountTable[Random() & 3];
+}
+
+#define VEm0f(e) VARS(Vars_Em0f, e)
+
+// Every 8 frames the dash speed changes by accel; accel shrinks by 7 each time, and when the speed drops to 0 the dash
+// is counted off (both health branches are identical in the ROM).
+void spdchange(Entity *e) {
+    if ((VEm0f(e)->homingTimer & 7) != 0) {
+        return;
+    }
+    e->speed += (s16)VEm0f(e)->accel;
+    if (e->health > 0x28) {
+        if ((s16)VEm0f(e)->accel >= -0x100) {
+            VEm0f(e)->accel -= 7;
+        }
+        if (e->speed <= 0) {
+            e->speed = 0;
+            VEm0f(e)->accel = 0x3f;
+            VEm0f(e)->dashCount--;
+            if (VEm0f(e)->dashCount == 0) {
+                homingMoveSet(e);
+            }
+        }
+    } else {
+        if ((s16)VEm0f(e)->accel >= -0x100) {
+            VEm0f(e)->accel -= 7;
+        }
+        if (e->speed <= 0) {
+            e->speed = 0;
+            VEm0f(e)->accel = 0x3f;
+            VEm0f(e)->dashCount--;
+            if (VEm0f(e)->dashCount == 0) {
+                homingMoveSet(e);
+            }
+        }
+    }
+}
+
+void vacuumSet(Entity *e) {
+    Vars_Em0f *vars = VARS(Vars_Em0f, e);
+
+    e->action = 0xa;
+    vars->unk_7d = 1;
+    vars->attackMode = (vars->attackMode & 0xf) + 0x20;
+    InitAnimationForceUpdate(e, 1);
+}
+
+void thunderSet(Entity *e) {
+    Vars_Em0f *vars = VARS(Vars_Em0f, e);
+    Entity *tama;
+
+    e->action = 0xe;
+    vars->attackMode = (vars->attackMode & 0xf) + 0x30;
+    tama = GetTamaWork(0xa);
+    if (tama != NULL) {
+        tama->parent = e;
+    }
+    InitAnimationForceUpdate(e, 4);
+}
+
+void homingSet(Entity *e) {
+    Vars_Em0f *vars = VARS(Vars_Em0f, e);
+
+    e->action = 6;
+    e->timer = 4;
+    e->speed = 0;
+    vars->attackMode &= 0xf;
+    vars->homingTimer = em0f_homingTimerTable[Random() & 3];
+    homingMoveSet(e);
+}
+
+void darumaMgr(Entity *e) {
+    s32 limit;
+    Vars_Em0f *vars = VARS(Vars_Em0f, e);
+    s32 z;
+    Entity *tatsumaki;
+    EntityFunc func;
+
+    if ((vars->darumaMode & 0x80) == 0) {
+        UpdateGravity(e, 0x1800);
+        z = e->z.HALF.HI;
+        limit = em0f_zLimitTable[vars->tatsumakiCount];
+        if (limit <= z) {
+            if (z != 0) {
+                e->z.HALF.HI = limit;
+                e->z.HALF.LO = 0;
+                vars->darumaMode |= 0x80;
+                vars->darumaTimer = 0xb4;
+            } else {
+                e->spriteSettings.b30 = 2;
+                e->spriteSettings.b14 = 2;
+                e->action = 0x10;
+                e->poseId = 0x1a;
+                vars->homingTimer = 0xf0;
+                vars->darumaMode = 0;
+                e->unk_5e.b0 = 2;
+                InitAnimationForceUpdate(e, 2);
+                e->spriteSettings.b30 = 1;
+                e->spriteSettings.b14 = e->spriteSettings.b30;
+            }
+        }
+    } else if (e->z.WORD == -0x400000) {
+        vars->darumaTimer--;
+        if (vars->darumaTimer == 0) {
+            vars->darumaMode = 0;
+            e->timer = 1;
+            func = em0f_attackModeFuncs[vars->attackMode >> 4];
+            func(e);
+        }
+    } else if (vars->darumaTimer != 0) {
+        vars->darumaTimer--;
+    } else {
+        e->z.WORD -= 0x8000;
+        if ((s16)e->z.HALF.LO == 0) {
+            if (e->z.HALF.HI == -0x21 && vars->tatsumakiCount == 1) {
+                tatsumaki = GetEnemyWork(0x29);
+                if (tatsumaki != NULL) {
+                    e->parent->type2 = 0;
+                    tatsumaki->type = 1;
+                    tatsumaki->type2 = 1;
+                    ObjPosCopy(e, tatsumaki);
+                    tatsumaki->parent = e;
+                    tatsumaki->child = e->parent;
+                    vars->tatsumakiCount++;
+                    e->parent = tatsumaki;
+                }
+            } else if (e->z.HALF.HI == -0x31 && vars->tatsumakiCount == 2) {
+                tatsumaki = GetEnemyWork(0x29);
+                if (tatsumaki != NULL) {
+                    e->parent->type2 = 0;
+                                        tatsumaki->type2 = 1;
+                    ObjPosCopy(e, tatsumaki);
+                    tatsumaki->parent = e;
+                    tatsumaki->child = e->parent;
+                    vars->tatsumakiCount++;
+                    e->parent = tatsumaki;
+                }
+            } else if (e->z.HALF.HI == -0x40) {
+                vars->darumaTimer = 0x5a;
+            }
+        }
+    }
+    UpdateAnimationSingleFrame(e);
 }

@@ -1,4 +1,15 @@
 #include "actor/object/frontcheck.h"
+#include "engine/functions.h"
+#include "global.h"
+#include "game/frontcheck_af.h"
+#include "engine/map_state.h"
+#include "types.h"
+#include "game/setmoveblock.h"
+#include "engine/player.h"
+#include "game/bganm_api.h"
+#include "engine/bg_buff.h"
+
+// Front check, moving blocks and doors: FrontCheck, FrontCheckAF, SetMoveBlockByKind, setmoveblock, openDoor.
 
 // What is in front of an actor that pushes/uses (FrontCheck, 0x02022e1c): looks at the map cell the actor faces and
 // reacts to keys, doors, chests and pushable blocks. Returns 0 for nothing, 1 for a door/chest, 2 for a push.
@@ -176,4 +187,165 @@ int FrontCheck(Entity *e, PlayerData *player) {
         return 2;
     }
     return 0;
+}
+
+// FrontCheckAF (0x020233f0): works out the map cell in front of the actor (its position plus the offset pair for its
+// facing) and asks the kind of that cell. For kinds 0x27..0x29 (when the player is in special state 1) and for kind 0x3d
+// (when the animation has a frame and the player is not flagged) it adds a record to data_02134bb0. Returns TRUE only
+// for kind 0x3d.
+BOOL FrontCheckAF(Entity *e, PlayerData *player) {
+    u16 cell;
+    int kind;
+    u32 pairIndex;
+    u8 count;
+    u32 word;
+    const s16 *offset;
+
+    GetBgBuffAdrs(e->layer);
+    pairIndex = e->animationState & 6;
+    offset = &data_020cd704[pairIndex];
+    cell = (u16)(((e->x.HALF.HI + offset[0] - mapState.originX) >> 4) |
+                 (((e->y.HALF.HI + offset[1] - mapState.originY) >> 4) << 6));
+    kind = func_02083e54(GetCellKind(cell, e->layer));
+    switch (kind) {
+    case 0x3d:
+        if ((player->unk_35 & 0x80) == 0) {
+            if (e->frame != 0) {
+                count = data_021348e4;
+                if (count < 0x10) {
+                    u32 *record;
+                    word = (cell & 0xfff) | ((((player->unk_35 & 6) << 16) | 0x1000000) | (e->layer & 0xc000));
+                    record = &data_02134bb0[count * 2];
+                    record[0] = word;
+                    record[1] = (u32)e;
+                    data_021348e4 = count + 1;
+                }
+                return TRUE;
+            }
+        }
+        break;
+    case 0x27:
+    case 0x28:
+    case 0x29:
+        if (player->specialState == 1) {
+            count = data_021348e4;
+            if (count < 0x10) {
+                u32 *record;
+                word = (cell & 0xfff) | ((((e->animationState & 6) << 16) | 0x2000000) | (e->layer & 0xc000));
+                record = &data_02134bb0[count * 2];
+                record[0] = word;
+                record[1] = (u32)e;
+                data_021348e4 = count + 1;
+            }
+        }
+        break;
+    }
+    return FALSE;
+}
+
+// Sets the move block at cell for the kind/mode pair: kinds 0x131..0x135 each take one mode value (or any mode).
+void SetMoveBlockByKind(Entity *e, u8 mode, s32 kind, u16 cell) {
+    switch (kind) {
+    case 0x131:
+        setmoveblock(e, cell, mode);
+        break;
+    case 0x132:
+        if (mode == 0) {
+            setmoveblock(e, cell, mode);
+        }
+        break;
+    case 0x135:
+        if (mode == 8) {
+            setmoveblock(e, cell, mode);
+        }
+        break;
+    case 0x133:
+        if (mode == 0x10) {
+            setmoveblock(e, cell, mode);
+        }
+        break;
+    case 0x134:
+        if (mode == 0x18) {
+            setmoveblock(e, cell, mode);
+        }
+        break;
+    }
+}
+
+extern const s16 cellDeltaTable[]; // cell step per direction, indexed by direction >> 3
+extern u16 data_0213493c[4]; // cell of the block each player is pushing (0xffff none)
+
+// setmoveblock (0x02023608): player e pushes a block from the cell `cell` in direction `mode`. If the cell it moves to
+// is free (or a floor-like cell), no other player pushes that cell and a free object exists, an object of kind 6, id 7
+// is registered at the cell, the player enters push state 5 and the target cell is reserved.
+void setmoveblock(Entity *e, u16 cell, u8 mode) {
+    int target = cell + cellDeltaTable[mode >> 3];
+    u32 i;
+    BG_BUFF_ *buffer;
+    Entity *block;
+    u8 attr;
+
+    if (Check1BlockOshiYoyaku(target, e->layer) != 0) {
+        return;
+    }
+    buffer = (BG_BUFF_ *)GetBgBuffAdrs(e->layer);
+    attr = buffer->attr[target];
+    if (attr != 0 && (u8)(attr - 0x20) >= 0x10) {
+        return;
+    }
+    for (i = 0; i < 4; i++) {
+        if (cell == data_0213493c[i]) {
+            return;
+        }
+    }
+    block = GetObjWork();
+    if (block == NULL) {
+        return;
+    }
+    block->objKind = 6;
+    block->objId = 7;
+    block->type = 0;
+    block->direction = mode;
+    block->x.HALF.HI = ((cell & 0x3f) << 4) + 8;
+    block->y.HALF.HI = ((cell & 0xfc0) >> 2) + 8;
+    block->layer = e->layer;
+    RegistObjWork(6, block);
+    playerWork[e->type].unk_06 = 0xa0;
+    playerWork[e->type].state = 5;
+    playerWork[e->type].statusFlags |= 1;
+    e->x.HALF.LO = 0;
+    e->y.HALF.LO = 0;
+    e->direction = mode;
+    Set1BlockOshiYoyaku(target, e->layer);
+    data_0213493c[e->type] = cell;
+}
+
+extern s16 data_020cd6e4[];                      // x / y offset pairs indexed by (type2 & 3)
+
+// Fields of the door object that openDoor sets.
+typedef struct Vars_OpenDoor {
+    /* 00 */ u8 unk_00[0x7e];
+    /* 7e */ u16 openPhase;
+} Vars_OpenDoor;
+
+// openDoor (0x0202375c): the block pushed by the player opens a door object. The door takes the position of the actor
+// plus the table offset for the facing bits of the player, and the cell under the door is cleared in the background
+// buffer.
+void openDoor(Entity *e, PlayerData *pl, BG_BUFF_ *bg) {
+    Entity *door;
+    u32 cell;
+
+    door = GetObjWork();
+    if (door == NULL) {
+        return;
+    }
+    door->objKind = 6;
+    door->objId = 8;
+    door->type2 = (pl->unk_35 >> 1) | 0x80;
+    door->x.HALF.HI = e->x.HALF.HI + data_020cd6e4[(door->type2 & 3) * 2];
+    door->y.HALF.HI = e->y.HALF.HI + data_020cd6e4[(door->type2 & 3) * 2 + 1];
+    VARS(Vars_OpenDoor, door)->openPhase = 2;
+    cell = ((door->x.HALF.HI - mapState.originX) >> 4) | (((door->y.HALF.HI - mapState.originY) >> 4) << 6);
+    ((u16 *)bg)[cell + 2] = 0;
+    RegistObjWork(6, door);
 }

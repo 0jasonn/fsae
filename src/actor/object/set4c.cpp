@@ -4,9 +4,65 @@
 
 // Set4c actor (module set4c). Address -> name:
 //   0x0205e3b8 Set4c (original name)
-//   (set4c_init at 0x0205e3d4 is in the next unit)
-
+//   0x0205e3d4 set4c_init
+//   0x0205e47c set4c_wait (original name)
+//   0x0205e4d0 set4c_move (original name)
 
 void Set4c(Entity *e) {
     data_020d8db0[e->action](e);
+}
+
+// set4c_init, 0x0205e3d4: sets the status, damage and hitbox of its type and loads the rest/active frame counts
+// from the table indexed by the low nibble of type2 (the high nibble gives the first wait, in 0x3c frame steps).
+void set4c_init(Entity *e) {
+    Vars_Set4c *v = VARS(Vars_Set4c, e);
+    e->action = 1;
+    e->statusFlags = 0x19;
+    e->poseId = 0x17;
+    e->unk_5c = 0x55;
+    e->unk_40 = 0x24;
+    e->attackKnockback = 6;
+    e->attackDamage = 4;
+    e->hitbox = data_020d8dc8[e->type];
+    v->activeFrames = data_020d8dbc[(e->type2 & 0xf) * 2];
+    v->timer = (e->type2 >> 4) * 0x3c;
+    v->restFrames = data_020d8dbc[(e->type2 & 0xf) * 2 + 1];
+    if (v->timer == 0) {
+        v->timer = 1;
+    }
+    InitAnimationForceUpdate(e, e->type);
+}
+
+void set4c_wait(Entity *e) {
+    Vars_Set4c *v = VARS(Vars_Set4c, e);
+
+    v->timer--;
+    if (v->timer != 0) {
+        return;
+    }
+    v->timer = v->restFrames;
+    v->activeCount = v->activeFrames;
+    e->action = 2;
+    e->spriteSettings.b0 = 1;
+    e->statusFlags |= 0x80;
+}
+
+void set4c_move(Entity *e) {
+    Vars_Set4c *v = VARS(Vars_Set4c, e);
+
+    UpdateAnimationSingleFrame(e);
+    if (e->frame & 1) {
+        e->frame = 0;
+        EnqueueSFX(0x7b);
+    }
+    if (v->activeCount != 0) {
+        v->activeCount--;
+        return;
+    }
+    if (!(e->frame & 0x80)) {
+        return;
+    }
+    e->action = 1;
+    e->spriteSettings.b0 = 0;
+    e->statusFlags &= 0x7f;
 }

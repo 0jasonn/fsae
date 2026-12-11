@@ -3,10 +3,14 @@
 
 // Functions defined in src/engine/cleanup*.cpp.
 
-#include "engine/entity.h"
+#include "types.h"
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 void StaticInit_RunTable(void);
+#ifdef __cplusplus
 }
+#endif
 
 #endif

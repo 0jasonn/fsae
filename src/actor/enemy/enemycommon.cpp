@@ -2,8 +2,10 @@
 #include "actor/enemy/enemycommon.h"
 #include "game/ending.h"
 #include "global.h"
+#include "engine/player.h"
 
-// Implementer B, round 6: EnemyInit (0x020458f8), unmangled in the original, and the enemy helpers after it.
+// Enemy common helpers: EnemyInit, EmCharDir2, EmCharDir4, EmDie, EmPalamCopy, EmGetTama, EmDivPosSet, EmMagneMove,
+// EmGetAimPl, EmBossDropRupee, MultiEventSet, ParseTypeBits.
 
 typedef int (*GetVGroupResultFunc)(Entity *, u16);
 
@@ -151,4 +153,155 @@ void EmDivPosSet(Entity *e, Entity *first, Entity *second) {
     if (first->x.HALF.HI - 6 >= 0) {
         second->x.HALF.HI = second->x.HALF.HI - 6;
     }
+}
+
+// EmMagneMove (0x02045cb0): pulls the enemy towards every player standing close enough on the same layer. A player counts
+// when he faces the enemy; two players pulling in opposite directions cancel each other out, and each remaining pull is
+// applied with the given speed (a pull that is not on one of the four directions also adds a sideways pull of 0x80).
+// Returns the number of players that are still pulling.
+u8 EmMagneMove(Entity *e, u16 speed) {
+    u8 dir;
+    PlayerData *pw;      // playerWork[i], the player being tested
+    u8 j;
+    u8 k;
+    u8 base;
+    u8 count;
+    Entity *playerEntity;
+    u8 i;
+    u8 pullDir[4];
+
+    pullDir[0] = pullDir[1] = pullDir[2] = pullDir[3] = 0xff;
+    i = 0;
+    count = 0;
+    do {
+        pw = &playerWork[i];
+        if ((pw->unk_0f & ~0xd2) == 0) {
+            continue;
+        }
+        playerEntity = pw->entity;
+        if (((e->layer & playerEntity->layer) >> 14) == 0) {
+            continue;
+        }
+        if ((u16)(playerEntity->x.HALF.HI - e->x.HALF.HI + 0xc) > 0x18) {
+            if ((u16)(playerEntity->y.HALF.HI - e->y.HALF.HI + 0xc) > 0x18) {
+                continue;
+            }
+        }
+        dir = GetFacingDirection(e, pw->entity);
+        if (((dir + 0x14) & 0x18) >> 2 == pw->entity->animationState) {
+            pullDir[count] = dir;
+            count++;
+        }
+    } while (++i < gameState.playerCount);
+    if (count != 0) {
+        for (i = 0; i < count - 1; i++) {
+            for (j = i + 1; j < count; j++) {
+                if (((pullDir[i] + 0x14) & 0x18) == ((pullDir[j] + 4) & 0x18)) {
+                    pullDir[i] = 0xff;
+                    pullDir[j] = 0xff;
+                    count -= 2;
+                }
+            }
+        }
+        for (k = 0; k < gameState.playerCount; k++) {
+            if (pullDir[k] == 0xff) {
+                continue;
+            }
+            base = (pullDir[k] + 4) & 0x18;
+            func_020852f8(e, speed, base);
+            if ((pullDir[k] & 7) == 0) {
+                continue;
+            }
+            if (((pullDir[k] - base) & 0x1f) < 0x10) {
+                func_020852f8(e, 0x80, (base + 8) & 0x18);
+            } else {
+                func_020852f8(e, 0x80, (base - 8) & 0x18);
+            }
+        }
+    }
+    return count;
+}
+
+// EmGetAimPl (0x02045eb4): picks the enemy's aim target. Starts at a random player and walks round the players (in a
+// random direction) until it finds one that is not pressing the pause key, has an entity and is alive; falls back to
+// player 0's entity.
+Entity *EmGetAimPl(void) {
+    s8 index = Random() % gameState.playerCount;
+    s8 step = (Random() & 1) ? 1 : -1;
+    s8 tries;
+    for (tries = 0; tries < gameState.playerCount; tries++) {
+        PlayerData *player = &playerWork[index];
+        if (!(playerKeysPrev[index] & 0x1000) && player->entity != NULL && player->entity->health != 0) {
+            return player->entity;
+        }
+        index += step;
+        if (index == gameState.playerCount) {
+            index = 0;
+        }
+        if (index == -1) {
+            index = gameState.playerCount - 1;
+        }
+    }
+    return playerWork[0].entity;
+}
+
+// EmBossDropRupee (0x02045f8c): a boss drops four set-work objects around e. kind (clamped to 7) selects a row of four
+// object ids in the boss drop table; the objects are created starting at a random column of the row, each one aimed
+// 2 direction steps further round, and are placed at e's position plus the given offsets.
+void EmBossDropRupee(Entity *e, u8 kind, s16 offsetX, s16 offsetY) {
+    const u8 *row;
+    u8 i;
+    u8 column;
+    u8 dropDirection;
+    if (kind > 7) {
+        kind = 7;
+    }
+    row = &data_020d41b0[kind * 4];
+    column = Random() & 3;
+    dropDirection = ((e->baseDirection ^ 0x10) - 3) & 0x1f;
+    for (i = 0; i < 4; i++) {
+        Entity *drop = GetSetWork(0, row[column], 1);
+        if (drop != NULL) {
+            drop->direction = dropDirection | 0x80;
+            ObjPosCopyOfs32(e, drop, offsetX << 16, offsetY << 16);
+        }
+        column = (column + 1) & 3;
+        dropDirection = (dropDirection + 2) & 0x1f;
+    }
+}
+
+// MultiEventSet (0x0204602c): walks a list of 8-byte event records until the 0xffff terminator. Each record is
+// registered as a stop block; the matching actors get their area and item bookkeeping updated.
+void MultiEventSet(u16 *list, u8 a, u8 b, u8 c) {
+    Entity *e;
+    if (list[0] == 0xffff) {
+        return;
+    }
+    do {
+        if (RegistStopBlock(list, c) != 0) {
+            e = GetObjWork();
+            if (e != NULL) {
+                if (func_02085024(e, list, c) != 0) {
+                    e->areaIndex = c;
+                    if (e->objKind == 6) {
+                        if (e->objId != 0x21) {
+                            if (e->objId == 0x2d) {
+                                data_021348f8[e->timer & 3] = e->type2;
+                            }
+                        } else {
+                            e->unk_20 = ItemRegist(e->type);
+                            data_021348f8[e->timer & 3] = e->type;
+                        }
+                    }
+                }
+            }
+        }
+        list += 4;
+    } while (list[0] != 0xffff);
+}
+
+// ParseTypeBits (0x020460e8): the bit for a type code, taken from the table in data_020d42b4.
+u32 ParseTypeBits(u8 type) {
+    ParseTypeTable table = data_020d42b4;
+    return table.bits[(type & 0xe0) >> 5] << (type & 0x1f);
 }

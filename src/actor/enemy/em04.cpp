@@ -1,6 +1,10 @@
 #include "engine/functions.h"
 #include "actor/enemy/em03.h"
 #include "global.h"
+#include "actor/enemy/em04_move.h"
+
+// Actor em04: em03_release, aibou_check, em04_main, em04_normal, em04_damage, em04_init, em04_getdir, em04_move,
+// em04_dush, em05_main, em05_normal.
 
 void em03_release(Entity *e) {
     func_020847a0(e);
@@ -63,4 +67,51 @@ void em04_getdir(Entity *e) {
     }
     e->animationState = anim;
     InitAnimationForceUpdate(e, anim);
+}
+
+void em04_move(Entity *e) {
+    if (e->subtimer == 0) {
+        u32 bits = func_02084ac8(e, 0xc);
+        if (bits & 0x80) {
+            e->action = 3;
+            e->timer = 0x10;
+            e->speed = 0x1a0;
+            e->direction = bits & 0x18;
+            e->animationState = e->direction >> 3;
+            InitAnimationForceUpdate(e, e->animationState + 4);
+            return;
+        }
+    } else {
+        e->subtimer -= 1;
+    }
+    if (e->timer == 0) {
+        e->action = 1;
+        return;
+    }
+    e->timer -= 1;
+    func_020847a0(e);
+    UpdateAnimationSingleFrame(e);
+}
+
+void em04_dush(Entity *e) {
+    if (e->timer != 0) {
+        e->timer--;
+        return;
+    }
+    UpdateAnimationSingleFrame(e);
+    if (func_020847a0(e) != 0) {
+        return;
+    }
+    e->action = 1;
+    e->speed = 0x80;
+    e->subtimer = 0x14;
+    InitAnimationForceUpdate(e, e->animationState);
+}
+
+void em05_main(Entity *e) {
+    EnemyFunctionHandler(e, em05_actions);
+}
+
+void em05_normal(Entity *e) {
+    em05_typeActions[e->type][e->action](e);
 }

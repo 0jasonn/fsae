@@ -2,6 +2,11 @@
 #include "global.h"
 #include "actor/object/set44.h"
 #include "game/frame_load.h"
+#include "actor/object/nemoto_3.h"
+
+// set44.cpp: 0x0206cf74 .. 0x0206d3fc, 7 functions. Address -> name:
+//   0x0206cf74 Set44, 0x0206cf90 set44_init, 0x0206d060 set44_wait, 0x0206d154 set44_move, 0x0206d2e0 set44_reset,
+//   0x0206d350 nemoto_writecell, 0x0206d3d0 nemoto_rewritecell
 
 // Set44 family (module set44), 0x0206cf74 .. 0x0206d350.
 // Address -> name: 0x0206cf74 Set44, 0x0206cf90 set44_init, 0x0206d060 set44_wait,
@@ -125,4 +130,24 @@ void set44_reset(Entity *e) {
     e->spriteSettings.b0 = 1;
     e->action = 1;
     func_0208366c(0x4009, v->cell, e->layer);
+}
+
+// nemoto family (module nemoto), 0x0206d350 .. 0x0206d3fc.
+// Address -> name: 0x0206d350 nemoto_writecell, 0x0206d3d0 nemoto_rewritecell
+
+void nemoto_writecell(Entity *e) {
+    Vars_NemotoCell *v = VARS(Vars_NemotoCell, e);
+
+    v->cell = ((e->x.HALF.HI - mapState.originX) >> 4) | (((e->y.HALF.HI - mapState.originY) >> 4) << 6);
+    v->cellValue = func_0208367c(v->cell, e->layer);
+    v->cellFlag = func_02083d4c(v->cell, e->layer);
+    func_0208366c(0x4009, v->cell, e->layer);
+    func_0208365c(0xf, v->cell, e->layer);
+}
+
+void nemoto_rewritecell(Entity *e) {
+    Vars_NemotoCell *v = VARS(Vars_NemotoCell, e);
+
+    func_0208366c(v->cellValue, v->cell, e->layer);
+    func_0208365c(v->cellFlag, v->cell, e->layer);
 }

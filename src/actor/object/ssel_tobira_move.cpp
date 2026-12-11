@@ -1,4 +1,9 @@
 #include "engine/functions.h"
+#include "global.h"
+#include "actor/object/ssel_tobira_api.h"
+
+// ssel_tobira_move.cpp: 0x0206f354 .. 0x0206f3e4, 2 functions. Address -> name:
+//   0x0206f354 ssel_tobira_move, 0x0206f3e0 func_0206f3e0
 
 typedef struct SselTobiraCursorList {
     u32 cursor[3]; // cursor index of the stage select at which each door stays, indexed by type2
@@ -19,4 +24,9 @@ void ssel_tobira_move(Entity *e) {
     if (list.cursor[e->type2] != ((u8 *)KnifeApp_getInstance())[0xcb0]) {
         PutObjWork(e);
     }
+}
+
+// func_0206f3e0 (0x0206f3e0): bx lr stub, used as a function pointer by another module.
+
+void func_0206f3e0(void) {
 }

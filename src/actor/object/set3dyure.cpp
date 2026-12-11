@@ -1,5 +1,11 @@
 #include "engine/functions.h"
 #include "actor/object/pot.h"
+#include "global.h"
+#include "actor/object/set3d.h"
+
+// Set3d shake actor (module set3dyure). Address -> name:
+//   0x0205d940 set3dyure
+//   0x0205d9c8 set3d_setWaitOne
 
 // set3dyure, 0x0205d940. Swings the actor: its vertical speed is pushed 0x800 per frame towards one side until it
 // passes +-0x8000, then the sweep reverses; the height follows the speed and the sprite bit 2 is set for the
@@ -28,4 +34,8 @@ void set3dyure(Entity *e) {
     } else {
         SPRITE_WORD(e) &= ~4;
     }
+}
+
+void set3d_setWaitOne(Entity *e) {
+    VARS(Vars_Set3d, e)->waitCount = 1;
 }

@@ -1,8 +1,20 @@
 #include "engine/functions.h"
 #include "engine/player.h"
 #include "global.h"
+#include "engine/entity.h"
 
-// Link actor, first unit (module link). Address -> name:
+// link.cpp: 0x02072704 .. 0x02072fc8, 33 functions. Address -> name:
+//   0x02072704 link_init_072704, 0x02072774 link_nop, 0x02072778 link_stand, 0x02072798 link_walk,
+//   0x020727b4 link_walk_init, 0x020727e0 link_walk_move, 0x02072860 link_itemget, 0x0207287c itemget_init,
+//   0x020728a8 itemget_move, 0x020728fc itemget_nop, 0x02072900 link_dead, 0x0207291c dead_init,
+//   0x0207294c dead_move, 0x020729d4 link_jitabata, 0x020729f0 jitabata_init, 0x02072a1c link_setMode,
+//   0x02072a2c link_walkback, 0x02072a48 walkback_init, 0x02072a94 walkback_move, 0x02072ae0 link_buttobi,
+//   0x02072afc buttobi_init, 0x02072b38 buttobi_kurukuru, 0x02072bac buttobi_batari, 0x02072bc8 link_standup,
+//   0x02072be4 standup_init, 0x02072c24 standup_move_072c24, 0x02072c70 link_kenfuri, 0x02072c8c kenfuri_init,
+//   0x02072d7c kenfuri_walk0, 0x02072ddc kenfuri_walk1, 0x02072e44 kenfuri_kenfuri, 0x02072ef4 kenfuri_wait,
+//   0x02072f5c kenfuri_bunshin
+
+// Link actor (module link). Address -> name:
 //   0x02072704 link_init_072704 (original name link_init; the suffix keeps it apart from other link_init)
 //   0x02072774 link_nop (no-op, provisional name)
 //   0x02072778 link_stand, 0x02072798 link_walk, 0x020727b4 link_walk_init, 0x020727e0 link_walk_move (original names)
@@ -207,4 +219,115 @@ void standup_move_072c24(Entity *e) {
     }
     SoundReq(0xe);
     playerWork[e->type].state = 2;
+}
+
+// Link actor (module link). Address -> name:
+//   0x02072c70 link_kenfuri (original name, dispatches on e->subAction)
+//   0x02072c8c kenfuri_init (original name)
+//   0x02072d7c kenfuri_walk0 (original name)
+//   0x02072ddc kenfuri_walk1 (original name)
+//   0x02072e44 kenfuri_kenfuri (original name)
+//   0x02072ef4 kenfuri_wait (original name)
+//   0x02072f5c kenfuri_bunshin (original name)
+
+extern const EntityFunc kenfuri_subActions[]; // indexed by e->subAction
+extern s32 data_02134924; // game flag word
+
+void link_kenfuri(Entity *e) {
+    kenfuri_subActions[e->subAction](e);
+}
+
+void kenfuri_init(Entity *e) {
+    if (e->type == 0) {
+        e->subAction++;
+        e->direction = 0x1e;
+        e->speed = 0x140;
+        e->animationState = 0;
+        e->timer = 0x1e;
+        playerWork[e->type].motionId = 4;
+    } else {
+        e->subAction = 4;
+        e->animationState = 4;
+        playerWork[e->type].motionId = 0x1b1;
+        e->spriteSettings.b30 = playerWork[0].entity->spriteSettings.b30;
+        e->spriteSettings.b14 = playerWork[0].entity->spriteSettings.b14;
+        e->spriteSettings.b0 = 0;
+    }
+    e->unk_5e.b0 = 3 - e->type;
+    e->unk_2e = 3;
+    e->unk_5e.b2 = 1;
+}
+
+void kenfuri_walk0(Entity *e) {
+    if (e->timer != 0) {
+        e->timer--;
+        return;
+    }
+    func_02085934(e, e->unk_1b);
+    MoveDir(e);
+    if (e->y.HALF.HI >= 0xe2) {
+        return;
+    }
+    e->y.HALF.HI = 0xe2;
+    e->direction = 0x18;
+    e->animationState = 6;
+    e->subAction++;
+}
+
+void kenfuri_walk1(Entity *e) {
+    func_02085934(e, e->unk_1b);
+    MoveDir(e);
+    if (e->x.HALF.HI >= 0x80) {
+        return;
+    }
+    e->x.HALF.HI = 0x80;
+    e->animationState = 4;
+    playerWork[e->type].motionId = 0;
+    e->timer = 0x3c;
+    e->subAction++;
+}
+
+void kenfuri_kenfuri(Entity *e) {
+    if (e->timer != 0) {
+        e->timer--;
+        if (e->timer != 0) {
+            return;
+        }
+        playerWork[e->type].motionId = 0x1b1;
+        SoundReq(0x228);
+        data_02134924 |= 2;
+        return;
+    }
+    if ((e->frame & 0x80) == 0) {
+        func_02085934(e, e->unk_1b);
+        return;
+    }
+    SoundReq(0x80040008);
+    SoundReq(0x20);
+    data_02134924 |= 4;
+    e->subAction++;
+}
+
+void kenfuri_wait(Entity *e) {
+    if (e->type != 0) {
+        if ((e->frame & 0x80) == 0) {
+            func_02085934(e, e->unk_1b);
+        }
+        e->x.HALF.HI = playerWork[0].entity->x.HALF.HI;
+        e->y.HALF.HI = playerWork[0].entity->y.HALF.HI;
+    }
+    if (data_02134924 & 8) {
+        e->subAction++;
+    }
+}
+
+void kenfuri_bunshin(Entity *e) {
+    e->spriteSettings.b0 = 1;
+    ObjAnimMoveLine(e);
+    if ((data_02134924 & 0x10) == 0) {
+        return;
+    }
+    playerWork[e->type].motionId = 0;
+    e->subAction++;
+    e->spriteSettings.b0 = 1;
 }

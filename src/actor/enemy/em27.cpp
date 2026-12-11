@@ -2,6 +2,8 @@
 #include "actor/enemy/em26.h"
 #include "global.h"
 
+// Actor em27: Em27, em27_normal, func_02040e18, em27_die, em27_init, em27_move, cbubbleReset, func_02040f20.
+
 void Em27(Entity *e) {
     func_02084700(e);
     em27_mainTable[func_02084a30(e)](e);
@@ -18,4 +20,43 @@ void func_02040e18(Entity *e) {
 void em27_die(Entity *e) {
     cbubbleReset(e);
     EmDie(e);
+}
+
+// em27_init (0x02040e44): initialises the bubble actor (em27).
+void em27_init(Entity *e) {
+    e->action = 1;
+    e->unk_2e = 3;
+    e->spriteSettings.b0 = 1;
+    e->spriteSettings.b4 = 1;
+    e->z.HALF.HI = -2;
+    e->hitbox = data_020d3224;
+    V(e)->lifeTimer = 0x12c;
+    InitAnimationForceUpdate(e, 1);
+}
+
+void em27_move(Entity *e) {
+    func_020847dc(e);
+    UpdateAnimationSingleFrame(e);
+    V(e)->lifeTimer--;
+    if (V(e)->lifeTimer == 0) {
+        cbubbleReset(e);
+        PutObjWork(e);
+        return;
+    }
+    if (V(e)->lifeTimer >= 0x2d) {
+        return;
+    }
+    e->spriteSettings.b0 ^= 1;
+}
+
+void cbubbleReset(Entity *e) {
+    if (e->parent != NULL) {
+        e->parent->parent = NULL;
+        return;
+    }
+    BubbleReset(e);
+}
+
+void func_02040f20(Entity *e) {
+    EnemyFunctionHandler(e, em27_handlerTable);
 }

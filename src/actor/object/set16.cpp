@@ -1,12 +1,21 @@
 #include "engine/functions.h"
 #include "global.h"
 #include "actor/object/setcommon.h"
+#include "engine/player.h"
+#include "actor/object/set16.h"
+#include "actor/object/ido.h"
+#include "actor/object/pot.h"
+#include "game/frame_load.h"
+#include "engine/frame_counter.h"
+#include "engine/em12_type_masks.h"
 
 // Set16 actor (module set16). Address -> name:
 //   0x02064bf4 Set16 (original name)
+//   0x02064c60 set16_init
+//   0x02064dbc set16_wait (original name)
+//   0x02064e18 set16_move
 
 extern const EntityFunc set16_stateTable[]; // indexed by e->action (was set16_stateTable)
-#include "engine/frame_counter.h"
 
 typedef struct Vars_Set16 {
     /* 00 */ u8 unk_00[0x70];
@@ -25,4 +34,91 @@ void Set16(Entity *e) {
         }
     }
     set16_stateTable[e->action](e);
+}
+
+void set16_init(Entity *e) {
+    Vars_Set16Init *vars;
+    const u8 *info;
+    const u16 *table;
+    u16 value;
+
+    vars = VARS(Vars_Set16Init, e);
+    e->unk_5e.b0 = 1;
+    e->unk_2e = 0;
+    e->hitbox = set16HitboxTable[e->type];
+    e->speed = 0x100;
+    e->action++;
+
+    info = GetInfoAdrs(e->areaIndex, e->type2);
+    vars->infoCursor = info;
+    vars->infoBase = info;
+    vars->counter = 0;
+    if (*(u16 *)info == 0xfffe) {
+        value = *(u16 *)(info + 2);
+        info += 4;
+        vars->infoCursor = info;
+        vars->infoBase = info;
+        vars->counter = value;
+    }
+
+    if (e->timer != 0) {
+        vars->requestBits = ParseTypeBits(e->timer);
+    } else {
+        vars->requestBits = 0;
+    }
+
+    if (gameState.unk_01 >= 5) {
+        info = (const u8 *)bgmIndexTable[gameState.unk_01][gameState.unk_48].frame;
+        table = set16VgroupTable;
+        e->spriteSettings.b20 = table[info[1] * 2 + 1];
+        e->spriteSettings.b16 = e->spriteSettings.b20;
+        GetVGroup(e, table[info[1] * 2]);
+    } else {
+        info = (const u8 *)&gameState;
+        table = set16VgroupIds;
+        e->spriteSettings.b20 = table[gameState.unk_01 * 2 + 1];
+        e->spriteSettings.b16 = e->spriteSettings.b20;
+        GetVGroup(e, table[info[1] * 2]);
+    }
+    ido_getNextInfo(e);
+    InitAnimationForceUpdate(e, e->type);
+}
+
+typedef struct Vars_Set16_2 {
+    /* 00 */ u8 unk_00[0x60];
+    /* 60 */ u32 requestBits; // request bits from the parent; cleared when the actor acts
+} Vars_Set16_2;
+
+void set16_wait(Entity *e) {
+    u32 bits;
+    u8 objIdValue;
+    bits = VARS(Vars_Set16_2, e)->requestBits;
+    if (bits != (bits & em12_typeMasks[e->areaIndex])) {
+        return;
+    }
+    VARS(Vars_Set16_2, e)->requestBits = 0;
+    e->spriteSettings.b0 = 1;
+    e->action = e->action + 1;
+    objIdValue = e->objId;
+    if (objIdValue != 0x73) {
+        KemuriSet(e);
+    }
+}
+
+extern const EntityFunc set16_subActionTable[]; // indexed by e->subAction (was set16_subActionTable)
+
+void set16_move(Entity *e) {
+    u32 request;
+    u8 *player;
+
+    if (e->type < 9) {
+        func_02084228(e);
+    } else {
+        func_02084200(e);
+        request = VARS(Vars_Set16_2, e)->requestBits;
+        player = Knife_Single_SinglePlay_GetInstance();
+        player[0xd] = player[0xd] | (u8)request;
+    }
+    set16_subActionTable[e->subAction](e);
+    VARS(Vars_Set16_2, e)->requestBits = 0;
 }

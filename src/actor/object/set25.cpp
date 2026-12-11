@@ -2,6 +2,13 @@
 #include "global.h"
 #include "actor/object/setcommon.h"
 #include "actor/object/set25.h"
+#include "engine/player.h"
+#include "actor/object/set25_3.h"
+#include "actor/object/recell.h"
+
+// set25.cpp: 0x020665c0 .. 0x02067890, 9 functions. Address -> name:
+//   0x020665c0 Set25, 0x020665dc set25_init, 0x02066630 set25_move, 0x0206672c set25_end, 0x0206677c kudakeSet,
+//   0x02066818 vitaldec, 0x02066910 recell0, 0x02067040 recell1, 0x02067770 breakSmokeSet
 
 // Set25 actor (module set25). Address -> name:
 //   0x020665c0 Set25 (dispatcher)
@@ -9,4 +16,372 @@
 // Dispatcher: runs the handler for the current action.
 void Set25(Entity *e) {
     set25_stateTable[e->action](e);
+}
+
+// 0x020665dc set25_init (original name)
+
+void set25_init(Entity *e) {
+    e->action++;
+    e->health = 0x64;
+    e->statusFlags = 0x89;
+    e->unk_40 = 0x38;
+    e->poseId = 0x3e;
+    e->hitbox = set25_hitboxTable[e->type];
+    e->unk_5c = 0x21aa;
+}
+
+// Set25 actor (module set25). Address -> name:
+//   0x02066630 set25_move
+
+// Counts the four contact timers and the subtimer down. When the contacted entity touches this one, the timer of its type
+// is checked and vitaldec is called when it has run out.
+void set25_move(Entity *e) {
+    if (VARS(Vars_Set25, e)->timers[0] != 0) {
+        VARS(Vars_Set25, e)->timers[0]--;
+    }
+    if (VARS(Vars_Set25, e)->timers[1] != 0) {
+        VARS(Vars_Set25, e)->timers[1]--;
+    }
+    if (VARS(Vars_Set25, e)->timers[2] != 0) {
+        VARS(Vars_Set25, e)->timers[2]--;
+    }
+    if (VARS(Vars_Set25, e)->timers[3] != 0) {
+        VARS(Vars_Set25, e)->timers[3]--;
+    }
+    if (e->subtimer != 0) {
+        e->subtimer--;
+    }
+    if ((e->contactFlags & 0x80) == 0) {
+        return;
+    }
+    switch (e->contactedEntity->type) {
+    case 0:
+        if (VARS(Vars_Set25, e)->timers[0] != 0) {
+            return;
+        }
+        vitaldec(e, &VARS(Vars_Set25, e)->timers[0]);
+        return;
+    case 1:
+        if (VARS(Vars_Set25, e)->timers[1] != 0) {
+            return;
+        }
+        vitaldec(e, &VARS(Vars_Set25, e)->timers[1]);
+        return;
+    case 2:
+        if (VARS(Vars_Set25, e)->timers[2] != 0) {
+            return;
+        }
+        vitaldec(e, &VARS(Vars_Set25, e)->timers[2]);
+        return;
+    case 3:
+        if (VARS(Vars_Set25, e)->timers[3] != 0) {
+            return;
+        }
+        vitaldec(e, &VARS(Vars_Set25, e)->timers[3]);
+        return;
+    default:
+        if (e->subtimer != 0) {
+            return;
+        }
+        vitaldec(e, &e->subtimer);
+        return;
+    }
+}
+
+// 0x0206672c set25_end (original name): smoke on odd frames until the countdown in subtimer ends, then the
+// cell is redrawn, the screen shakes and the entity is removed.
+
+void set25_end(Entity *e) {
+    u8 timer = ++e->timer;
+    if (timer < e->subtimer) {
+        if (timer & 1) {
+            breakSmokeSet(e);
+        }
+    } else {
+        recell1(e);
+        YureSet(8, 0);
+        PutObjWork(e);
+    }
+}
+
+// Set25 family (module set25). Address -> name:
+//   0x0206677c kudakeSet
+//   0x02066818 vitaldec (original name vitaldec(OBJ_WORK_*, unsigned char*))
+
+// Spawns a debris piece (set work 15) at a random offset around e; the spread grows with e->type
+void kudakeSet(Entity *e) {
+    Entity *set;
+    u32 roll;
+    u32 roll2;
+    u16 offset;
+    u8 type;
+    int base;
+
+    set = GetSetWork(15, 15, 0);
+    if (set == NULL) {
+        return;
+    }
+    type = e->type;
+    roll = Random();
+    roll2 = Random();
+    base = data_020da41c[type] + (roll % (type + 2)) * 16;
+    offset = base + (roll2 & 7) - 4;
+    roll = Random();
+    ObjPosCopyOfs32(e, set, (s16)offset << 16, (s16)((roll & 0x1f) - 0x10) << 16);
+}
+
+typedef struct Vars_Vitaldec {
+    /* 00 */ u8 unk_00[0x60];
+    /* 60 */ u32 recellDone; // set once recell0 has run for this actor (low health)
+} Vars_Vitaldec;
+
+// Applies the contact damage of the other entity to this one and reacts to it
+void vitaldec(Entity *e, u8 *timer) {
+    Entity *other;
+    u8 damage;
+    u8 health;
+
+    other = e->contactedEntity;
+    if (other->unk_40 >= 0x24) {
+        return;
+    }
+    damage = data_020da4ec[other->unk_40];
+    if (damage == 0) {
+        return;
+    }
+    *timer = 8;
+    if (KnifeApp_isWirelessMode(KnifeApp_getInstance()) == 0) {
+        if (Knife_Single_SinglePlay_GetInstance()[1] != 0) {
+            if (playerWork[0].entity->unk_21 == playerWork[1].entity->unk_21) {
+                damage = damage << 1;
+            }
+        }
+    }
+    if (damage > e->health) {
+        e->health = 0;
+    } else {
+        e->health = e->health - damage;
+    }
+    health = e->health;
+    if (health != 0) {
+        if (VARS(Vars_Vitaldec, e)->recellDone == 0 && health < 0x32) {
+            recell0(e);
+            VARS(Vars_Vitaldec, e)->recellDone = 1;
+        }
+        kudakeSet(e);
+    } else {
+        e->action = e->action + 1;
+        e->timer = 0;
+        e->subtimer = (e->type + 1) * 2;
+        e->statusFlags = e->statusFlags & 0x7f;
+    }
+}
+
+// Rewrites the map cells around a block (recell0/recell1, 0x02066910 and 0x02067040): the cell list for the block type
+// is applied around the cell under the block position; cases 0 and 2 start 8 pixels to the left.
+void recell0(Entity *e) {
+    const u16 *cells;
+    int cell;
+
+    cells = recell0Cells[e->type];
+    switch (e->type) {
+    case 0:
+        cell = (u16)(((e->x.HALF.HI - 8 - mapState.originX) >> 4) | (((e->y.HALF.HI - mapState.originY) >> 4) << 6));
+        RewCell(cells[0], cell - 65, e->layer);
+        RewCell(cells[1], cell - 64, e->layer);
+        RewCell(cells[2], cell - 63, e->layer);
+        RewCell(cells[3], cell - 62, e->layer);
+        RewCell(cells[4], cell - 1, e->layer);
+        RewCell(cells[5], cell, e->layer);
+        RewCell(cells[6], cell + 1, e->layer);
+        RewCell(cells[7], cell + 2, e->layer);
+        RewCell(cells[8], cell + 63, e->layer);
+        RewCell(cells[9], cell + 64, e->layer);
+        RewCell(cells[10], cell + 65, e->layer);
+        RewCell(cells[11], cell + 66, e->layer);
+        break;
+    case 1:
+        cell = (u16)(((e->x.HALF.HI - mapState.originX) >> 4) | (((e->y.HALF.HI - mapState.originY) >> 4) << 6));
+        RewCell(cells[0], cell - 66, e->layer);
+        RewCell(cells[1], cell - 65, e->layer);
+        RewCell(cells[2], cell - 64, e->layer);
+        RewCell(cells[3], cell - 63, e->layer);
+        RewCell(cells[4], cell - 62, e->layer);
+        RewCell(cells[5], cell - 2, e->layer);
+        RewCell(cells[6], cell - 1, e->layer);
+        RewCell(cells[7], cell, e->layer);
+        RewCell(cells[8], cell + 1, e->layer);
+        RewCell(cells[9], cell + 2, e->layer);
+        RewCell(cells[10], cell + 62, e->layer);
+        RewCell(cells[11], cell + 63, e->layer);
+        RewCell(cells[12], cell + 64, e->layer);
+        RewCell(cells[13], cell + 65, e->layer);
+        RewCell(cells[14], cell + 66, e->layer);
+        break;
+    case 2:
+        cell = (u16)(((e->x.HALF.HI - 8 - mapState.originX) >> 4) | (((e->y.HALF.HI - mapState.originY) >> 4) << 6));
+        RewCell(cells[0], cell - 66, e->layer);
+        RewCell(cells[1], cell - 65, e->layer);
+        RewCell(cells[2], cell - 64, e->layer);
+        RewCell(cells[3], cell - 63, e->layer);
+        RewCell(cells[4], cell - 62, e->layer);
+        RewCell(cells[5], cell - 61, e->layer);
+        RewCell(cells[6], cell - 2, e->layer);
+        RewCell(cells[7], cell - 1, e->layer);
+        RewCell(cells[8], cell, e->layer);
+        RewCell(cells[9], cell + 1, e->layer);
+        RewCell(cells[10], cell + 2, e->layer);
+        RewCell(cells[11], cell + 3, e->layer);
+        RewCell(cells[12], cell + 62, e->layer);
+        RewCell(cells[13], cell + 63, e->layer);
+        RewCell(cells[14], cell + 64, e->layer);
+        RewCell(cells[15], cell + 65, e->layer);
+        RewCell(cells[16], cell + 66, e->layer);
+        RewCell(cells[17], cell + 67, e->layer);
+        break;
+    case 3:
+        cell = (u16)(((e->x.HALF.HI - mapState.originX) >> 4) | (((e->y.HALF.HI - mapState.originY) >> 4) << 6));
+        RewCell(cells[0], cell - 67, e->layer);
+        RewCell(cells[1], cell - 66, e->layer);
+        RewCell(cells[2], cell - 65, e->layer);
+        RewCell(cells[3], cell - 64, e->layer);
+        RewCell(cells[4], cell - 63, e->layer);
+        RewCell(cells[5], cell - 62, e->layer);
+        RewCell(cells[6], cell - 61, e->layer);
+        RewCell(cells[7], cell - 3, e->layer);
+        RewCell(cells[8], cell - 2, e->layer);
+        RewCell(cells[9], cell - 1, e->layer);
+        RewCell(cells[10], cell, e->layer);
+        RewCell(cells[11], cell + 1, e->layer);
+        RewCell(cells[12], cell + 2, e->layer);
+        RewCell(cells[13], cell + 3, e->layer);
+        RewCell(cells[14], cell + 61, e->layer);
+        RewCell(cells[15], cell + 62, e->layer);
+        RewCell(cells[16], cell + 63, e->layer);
+        RewCell(cells[17], cell + 64, e->layer);
+        RewCell(cells[18], cell + 65, e->layer);
+        RewCell(cells[19], cell + 66, e->layer);
+        RewCell(cells[20], cell + 67, e->layer);
+        break;
+    }
+}
+
+void recell1(Entity *e) {
+    const u16 *cells;
+    int cell;
+
+    cells = recell1Cells[e->type];
+    switch (e->type) {
+    case 0:
+        cell = (u16)(((e->x.HALF.HI - 8 - mapState.originX) >> 4) | (((e->y.HALF.HI - mapState.originY) >> 4) << 6));
+        RewCell(cells[0], cell - 65, e->layer);
+        RewCell(cells[1], cell - 64, e->layer);
+        RewCell(cells[2], cell - 63, e->layer);
+        RewCell(cells[3], cell - 62, e->layer);
+        RewCell(cells[4], cell - 1, e->layer);
+        RewCell(cells[5], cell, e->layer);
+        RewCell(cells[6], cell + 1, e->layer);
+        RewCell(cells[7], cell + 2, e->layer);
+        RewCell(cells[8], cell + 63, e->layer);
+        RewCell(cells[9], cell + 64, e->layer);
+        RewCell(cells[10], cell + 65, e->layer);
+        RewCell(cells[11], cell + 66, e->layer);
+        break;
+    case 1:
+        cell = (u16)(((e->x.HALF.HI - mapState.originX) >> 4) | (((e->y.HALF.HI - mapState.originY) >> 4) << 6));
+        RewCell(cells[0], cell - 66, e->layer);
+        RewCell(cells[1], cell - 65, e->layer);
+        RewCell(cells[2], cell - 64, e->layer);
+        RewCell(cells[3], cell - 63, e->layer);
+        RewCell(cells[4], cell - 62, e->layer);
+        RewCell(cells[5], cell - 2, e->layer);
+        RewCell(cells[6], cell - 1, e->layer);
+        RewCell(cells[7], cell, e->layer);
+        RewCell(cells[8], cell + 1, e->layer);
+        RewCell(cells[9], cell + 2, e->layer);
+        RewCell(cells[10], cell + 62, e->layer);
+        RewCell(cells[11], cell + 63, e->layer);
+        RewCell(cells[12], cell + 64, e->layer);
+        RewCell(cells[13], cell + 65, e->layer);
+        RewCell(cells[14], cell + 66, e->layer);
+        break;
+    case 2:
+        cell = (u16)(((e->x.HALF.HI - 8 - mapState.originX) >> 4) | (((e->y.HALF.HI - mapState.originY) >> 4) << 6));
+        RewCell(cells[0], cell - 66, e->layer);
+        RewCell(cells[1], cell - 65, e->layer);
+        RewCell(cells[2], cell - 64, e->layer);
+        RewCell(cells[3], cell - 63, e->layer);
+        RewCell(cells[4], cell - 62, e->layer);
+        RewCell(cells[5], cell - 61, e->layer);
+        RewCell(cells[6], cell - 2, e->layer);
+        RewCell(cells[7], cell - 1, e->layer);
+        RewCell(cells[8], cell, e->layer);
+        RewCell(cells[9], cell + 1, e->layer);
+        RewCell(cells[10], cell + 2, e->layer);
+        RewCell(cells[11], cell + 3, e->layer);
+        RewCell(cells[12], cell + 62, e->layer);
+        RewCell(cells[13], cell + 63, e->layer);
+        RewCell(cells[14], cell + 64, e->layer);
+        RewCell(cells[15], cell + 65, e->layer);
+        RewCell(cells[16], cell + 66, e->layer);
+        RewCell(cells[17], cell + 67, e->layer);
+        break;
+    case 3:
+        cell = (u16)(((e->x.HALF.HI - mapState.originX) >> 4) | (((e->y.HALF.HI - mapState.originY) >> 4) << 6));
+        RewCell(cells[0], cell - 67, e->layer);
+        RewCell(cells[1], cell - 66, e->layer);
+        RewCell(cells[2], cell - 65, e->layer);
+        RewCell(cells[3], cell - 64, e->layer);
+        RewCell(cells[4], cell - 63, e->layer);
+        RewCell(cells[5], cell - 62, e->layer);
+        RewCell(cells[6], cell - 61, e->layer);
+        RewCell(cells[7], cell - 3, e->layer);
+        RewCell(cells[8], cell - 2, e->layer);
+        RewCell(cells[9], cell - 1, e->layer);
+        RewCell(cells[10], cell, e->layer);
+        RewCell(cells[11], cell + 1, e->layer);
+        RewCell(cells[12], cell + 2, e->layer);
+        RewCell(cells[13], cell + 3, e->layer);
+        RewCell(cells[14], cell + 61, e->layer);
+        RewCell(cells[15], cell + 62, e->layer);
+        RewCell(cells[16], cell + 63, e->layer);
+        RewCell(cells[17], cell + 64, e->layer);
+        RewCell(cells[18], cell + 65, e->layer);
+        RewCell(cells[19], cell + 66, e->layer);
+        RewCell(cells[20], cell + 67, e->layer);
+        break;
+    }
+}
+
+// Set25 family (module set25). Address -> name:
+//   0x02067770 breakSmokeSet (original name breakSmokeSet(OBJ_WORK_*))
+
+// Spawns four smoke pieces (set type 2) around the actor, offset by the table value on x and by 0x14 on y
+void breakSmokeSet(Entity *e) {
+    Entity *piece;
+
+    piece = GetSetWork(15, 2, 0);
+    if (piece != NULL) {
+        piece->x.HALF.HI = e->x.HALF.HI - data_020da420[e->timer >> 1];
+        piece->y.HALF.HI = e->y.HALF.HI - 0x14;
+        piece->layer = e->layer;
+    }
+    piece = GetSetWork(15, 2, 0);
+    if (piece != NULL) {
+        piece->x.HALF.HI = e->x.HALF.HI + data_020da420[e->timer >> 1];
+        piece->y.HALF.HI = e->y.HALF.HI - 0x14;
+        piece->layer = e->layer;
+    }
+    piece = GetSetWork(15, 2, 0);
+    if (piece != NULL) {
+        piece->x.HALF.HI = e->x.HALF.HI - data_020da420[e->timer >> 1];
+        piece->y.HALF.HI = e->y.HALF.HI + 0x14;
+        piece->layer = e->layer;
+    }
+    piece = GetSetWork(15, 2, 0);
+    if (piece != NULL) {
+        piece->x.HALF.HI = e->x.HALF.HI + data_020da420[e->timer >> 1];
+        piece->y.HALF.HI = e->y.HALF.HI + 0x14;
+        piece->layer = e->layer;
+    }
 }

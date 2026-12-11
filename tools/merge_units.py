@@ -7,7 +7,8 @@ of the same module (same directory, same name without the _N suffix) touch, and 
 later files is appended to the first one (includes, declarations and struct definitions it already has are dropped),
 the delinks units become one, and the merged file is checked with trymatch. A chain whose merge does not compile or
 match is left as it was. Only units with nothing but a .text section are merged.
-usage: merge_units.py [--dry]
+usage: merge_units.py [--dry] [--ranges 0xSTART-0xEND,...]
+  --ranges: only chains whose first unit starts in one of these ranges (a team merging only its own files)
 """
 import re, subprocess, sys
 from pathlib import Path
@@ -15,6 +16,11 @@ from pathlib import Path
 ROOT = Path(__file__).parent.parent
 DELINKS = ROOT / "config/eur/arm9/delinks.txt"
 DRY = "--dry" in sys.argv
+RANGES = []
+if "--ranges" in sys.argv:
+    for r in sys.argv[sys.argv.index("--ranges") + 1].split(","):
+        lo, hi = r.split("-")
+        RANGES.append((int(lo, 16), int(hi, 16)))
 UNIT = re.compile(r"^(src/\S+\.(?:c|cpp)):\n((?:    .*\n)+)\n?", re.M)
 STRUCT = re.compile(r"^typedef struct (\w+) \{.*?^\} \1;[^\n]*\n", re.S | re.M)
 
@@ -43,6 +49,8 @@ def chains():
             cur = [u]
     if len(cur) > 1:
         out.append(cur)
+    if RANGES:
+        out = [c for c in out if any(lo <= c[0][0] < hi for lo, hi in RANGES)]
     return out
 
 
@@ -57,7 +65,7 @@ def merged_text(paths):
         keep = []
         for line in text.split("\n"):
             decl = line.startswith(("#include", "extern ", "typedef ", "struct ", "#define ")) or \
-                re.match(r"^[\w\s\*]+\w+\([^)]*\);\s*(//.*)?$", line)
+                re.match(r"^[A-Za-z_][\w \*]*\w+\([^)]*\);\s*(//.*)?$", line)  # column 0 only: not a call statement
             if decl and line in have_lines:
                 continue
             keep.append(line)

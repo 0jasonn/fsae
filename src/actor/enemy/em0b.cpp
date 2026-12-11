@@ -2,9 +2,10 @@
 #include "global.h"
 #include "types.h"
 #include "actor/enemy/em00.h"
+#include "actor/enemy/em0b_init.h"
+#include "game/bganm_api.h"
 
-// Functions in this file (actor em0b, original name Em0b):
-//   Em0b
+// Actor em0b: Em0b, em0b_init, em0b_wait, em0b_move, em0b_return, trapAttBitCheck.
 
 // Main of em0b: the same check of the counter as Em0a, then the handler of the current action.
 void Em0b(Entity *e) {
@@ -12,4 +13,150 @@ void Em0b(Entity *e) {
         func_02084700(e);
     }
     data_020cfddc[e->action](e);
+}
+
+void em0b_init(Entity *e) {
+    e->spriteSettings.b0 = 1;
+    e->unk_2e = 0;
+    e->hitbox = em2b_hitbox;
+    VARS(Vars_Em0bInit, e)->counter78 = 0;
+    e->action++;
+    if (e->type != 0) {
+        e->speed = 0x400;
+    }
+    InitAnimationForceUpdate(e, 0);
+}
+
+// Wait: when the input bit is set, the direction is taken from the input and the position of the target is stored.
+void em0b_wait(Entity *e) {
+    u32 input;
+
+    input = func_02084ac8(e, 10);
+    if ((input & 0x80) == 0) {
+        return;
+    }
+    e->direction = input & 0x18;
+    if (trapAttBitCheck(e) != 0) {
+        return;
+    }
+    switch (e->direction >> 3) {
+    case 0:
+        *(s16 *)((u8 *)e + 0x7c) = e->y.HALF.HI - (e->timer << 3);
+        break;
+    case 1:
+        *(s16 *)((u8 *)e + 0x7c) = e->x.HALF.HI + (e->timer << 3);
+        break;
+    case 2:
+        *(s16 *)((u8 *)e + 0x7c) = e->y.HALF.HI + (e->timer << 3);
+        break;
+    case 3:
+        *(s16 *)((u8 *)e + 0x7c) = e->x.HALF.HI - (e->timer << 3);
+        break;
+    }
+    u8 action;
+
+    action = e->action;
+    *(s32 *)((u8 *)e + 0x78) = 0;
+    e->action = action + 1;
+}
+
+extern const s16 data_020cfdec[]; // em0b step table: x and y step for each direction / 8
+
+// em0b_move(OBJ_WORK_*), 0x0202c350: the slide of em0b. It turns around (next action, half speed, opposite direction,
+// sound when it has already moved) when the cell one step ahead is reserved by a push block, when func_020847a0 fails,
+// or, while the timer runs, when the position passes slideLimit in the slide direction. counter78 counts the frames
+// moved, up to 0x3c.
+void em0b_move(Entity *e) {
+    s32 step;
+    int index;
+    BOOL turn;
+    BOOL blocked;
+
+    index = (e->direction >> 3) * 2;
+    step = (s16)(e->speed >> 8);
+    turn = FALSE;
+    // the cell one step ahead (64 cells per row); "blocked = ... : turn" reuses the 0 of turn as in the ROM
+    blocked = Check1BlockOshiYoyaku(((e->y.HALF.HI + step * data_020cfdec[index + 1]) >> 4) * 0x40 |
+                                        ((e->x.HALF.HI + step * data_020cfdec[index]) >> 4),
+                                    e->layer) != 0
+                  ? TRUE
+                  : turn;
+    if (func_020847a0(e) == 0 || blocked) {
+        turn = TRUE;
+    } else if (e->timer != 0) {
+        switch (e->direction >> 3) {
+        case 0:
+            if (e->y.HALF.HI < VARS(Vars_Em0bInit, e)->slideLimit) {
+                turn = TRUE;
+            }
+            break;
+        case 1:
+            if (e->x.HALF.HI > VARS(Vars_Em0bInit, e)->slideLimit) {
+                turn = TRUE;
+            }
+            break;
+        case 2:
+            if (e->y.HALF.HI > VARS(Vars_Em0bInit, e)->slideLimit) {
+                turn = TRUE;
+            }
+            break;
+        case 3:
+            if (e->x.HALF.HI < VARS(Vars_Em0bInit, e)->slideLimit) {
+                turn = TRUE;
+            }
+            break;
+        }
+    }
+    if (turn) {
+        e->action++;
+        e->speed >>= 1;
+        e->direction ^= 0x10;
+        if (VARS(Vars_Em0bInit, e)->counter78 != 0) {
+            SoundReq(0x1d);
+        }
+    }
+    if (VARS(Vars_Em0bInit, e)->counter78 < 0x3c) {
+        VARS(Vars_Em0bInit, e)->counter78++;
+    }
+}
+
+// Return: when the check of the state is clear the action goes back two steps and the speed is doubled.
+void em0b_return(Entity *e) {
+    if (func_020847a0(e) != 0) {
+        return;
+    }
+    e->action -= 2;
+    e->speed = e->speed << 1;
+}
+
+// Checks the two map points next to the entity (by the direction) for a trap; returns 1 when one of them blocks.
+BOOL trapAttBitCheck(Entity *e) {
+    u8 index;
+    u16 px;
+    u16 py;
+    s32 result;
+
+    index = (e->direction >> 1) & 0xff;
+    px = (u16)(e->x.HALF.HI + data_020cfdfc[index]);
+    py = (u16)(e->y.HALF.HI + data_020cfdfc[index + 1]);
+    result = func_02083d30((s16)px, (s16)py, e->layer);
+    if ((py & 8) == 0) {
+        result = (u8)(result >> 2);
+    }
+    if ((px & 8) == 0) {
+        result = (u8)(result >> 1);
+    }
+    if (result & 1) {
+        return 1;
+    }
+    px = (u16)(e->x.HALF.HI + data_020cfdfc[index + 2]);
+    py = (u16)(e->y.HALF.HI + data_020cfdfc[index + 3]);
+    result = func_02083d30((s16)px, (s16)py, e->layer);
+    if ((py & 8) == 0) {
+        result = (u8)(result >> 2);
+    }
+    if ((px & 8) == 0) {
+        result = (u8)(result >> 1);
+    }
+    return result & 1;
 }

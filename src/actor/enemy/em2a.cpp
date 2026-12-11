@@ -1,6 +1,14 @@
 #include "engine/functions.h"
 #include "actor/enemy/em2a.h"
 #include "global.h"
+#include "actor/object/em2a_core.h"
+#include "engine/local_player_index.h"
+
+// Actor em2a: em02_div, func_02030ae4, Em2a, em2a_init, em2a_demowait, em2a_jumpmove2, em2a_move2land, em2a_move,
+// em2a_move3, em2a_move3wait, em2a_boyon, em2a_buttobi, em2a_buttobiwait, em2a_ice, em2a_coreapperwait,
+// em2a_coreapper, em2a_coredemomove, em2a_corewait, em2a_coremove, em2a_biribiri, em2a_core, em2a_shadowinit,
+// shadowmoveset, em2a_shadowmove, coreSync, coreSet, shadowSet, nearplcheck, jumpefectSet, bigjumpinit, lifeset,
+// em2a_ruppyset, move3Init, em2a_areaCheck, move3search, flashcheck, efectset.
 
 void em02_div(Entity *e) {
     s8 count = 0;
@@ -242,4 +250,843 @@ void em2a_jumpmove2(Entity *e) {
         return;
     }
     UpdateGravity(e, 0x1000);
+}
+
+extern const u8 *em2a_landTimerTables[]; // em2a_landTimerTables: per type table of the four landing subtimers
+
+// em2a_move2land (0x0203120c): once the jump animation reports its frame, picks a random side and a subtimer from the
+// type's table, starts the landing and plays the sound of the form (the shadow form hides instead).
+void em2a_move2land(Entity *e) {
+    const u8 *table;
+
+    UpdateAnimationSingleFrame(e);
+    if (e->frame == 0) {
+        return;
+    }
+    e->action = 4;
+    e->type2 = Random() & 1;
+    if (e->type2 != 0) {
+        e->direction = 0x10;
+    } else {
+        e->direction = 0;
+    }
+    e->timer = 1;
+    V(e)->extraHop = 1;
+    table = em2a_landTimerTables[e->type - 1];
+    e->subtimer = table[Random() & 3];
+    e->speed = 0x100;
+    e->zVelocity = 0x30000;
+    InitAnimationForceUpdate(e, (u8)((e->type - 1) * 0xa + 1));
+    if (e->type == 2) {
+        V(e)->shadowLandMask = 0;
+        e->statusFlags &= 0x7f;
+        e->spriteSettings.b0 = 0;
+        shadowSet(e);
+        return;
+    }
+    if (e->type == 3) {
+        V(e)->flashPlayer = func_02085608();
+        SoundReq(0xa1);
+    }
+    SoundReq(0x31);
+}
+
+void em2a_move(Entity *e) {
+    flashcheck(e);
+    if (e->type == 2 && V(e)->shadowLandMask != 0xf) {
+        return;
+    }
+    UpdateAnimationSingleFrame(e);
+    if (e->frame == 0) {
+        MoveDir(e);
+        if (UpdateGravity(e, 0x2000) == 0) {
+            e->unk_28 = 1;
+            e->timer--;
+            e->subtimer--;
+            if (e->timer == 0) {
+                if (e->type2) {
+                    e->direction = (e->direction - 8) & 0x1f;
+                } else {
+                    e->direction = (e->direction + 8) & 0x1f;
+                }
+            }
+            jumpefectSet(e);
+            return;
+        }
+        if (e->zVelocity == 0) {
+            e->unk_28 = 1;
+        }
+        return;
+    }
+    if (!(e->frame & 0x80)) {
+        return;
+    }
+    if (e->type == 2) {
+        V(e)->shadowLandMask = 0;
+    }
+    if (e->subtimer != 0) {
+        if (e->timer == 0) {
+            if (V(e)->extraHop) {
+                V(e)->extraHop = 0;
+                e->timer = 1;
+            } else {
+                e->timer = 2;
+            }
+        }
+        e->zVelocity = 0x30000;
+        InitAnimationForceUpdate(e, (e->type - 1) * 10 + 1);
+        return;
+    }
+    e->action = 0xc;
+    e->timer = 0xff;
+    if ((e->timer = move3search(e)) == 0xff) {
+        bigjumpinit(e);
+        return;
+    }
+    e->subtimer = em2a_subtimers[Random() & 7];
+    move3Init(e);
+}
+
+void em2a_move3(Entity *e) {
+    flashcheck(e);
+    if (e->type == 2 && V(e)->shadowLandMask != 0xf) {
+        return;
+    }
+    UpdateAnimationSingleFrame(e);
+    if (V(e)->waitTimer != 0) {
+        V(e)->waitTimer--;
+    }
+    if (e->frame == 0) {
+        MoveDir(e);
+        if (UpdateGravity(e, 0x2000) == 0) {
+            e->unk_28 = 1;
+            jumpefectSet(e);
+        } else if (e->zVelocity == 0) {
+            e->unk_28 = 1;
+        }
+    } else if (e->frame & 0x80) {
+        if (V(e)->waitTimer != 0) {
+            if (e->type == 2) {
+                V(e)->shadowLandMask = 0;
+            }
+            move3Init(e);
+        } else if (--e->subtimer != 0) {
+            e->action = 0xd;
+            V(e)->waitTimer = 0xb4;
+            InitAnimationForceUpdate(e, (e->type - 1) * 10);
+        } else {
+            bigjumpinit(e);
+        }
+    }
+    em2a_areaCheck(e);
+}
+
+void em2a_move3wait(Entity *e) {
+    flashcheck(e);
+    if (V(e)->waitTimer != 0) {
+        if (e->unk_23 != 0) {
+            InitAnimationForceUpdate(e, (e->type - 1) * 10);
+        } else {
+            UpdateAnimationSingleFrame(e);
+        }
+        V(e)->waitTimer--;
+        return;
+    }
+    e->action = 0xc;
+    if ((e->timer = move3search(e)) == 0xff) {
+        bigjumpinit(e);
+        return;
+    }
+    if (e->type == 2) {
+        V(e)->shadowLandMask = 0;
+    }
+    move3Init(e);
+}
+
+void em2a_boyon(Entity *e) {
+    flashcheck(e);
+    UpdateAnimationSingleFrame(e);
+    if (e->frame & 0x80) {
+        e->action = V(e)->savedAction;
+    }
+}
+
+void em2a_buttobi(Entity *e) {
+    UpdateAnimationSingleFrame(e);
+    MoveDir(e);
+    if (e->x.HALF.HI <= 0x184) {
+        e->x.HALF.HI = 0x184;
+    }
+    if (e->y.HALF.HI >= 0x24b) {
+        e->y.HALF.HI = 0x24b;
+    }
+    if (e->y.HALF.HI <= 0x1a3) {
+        e->y.HALF.HI = 0x1a3;
+    }
+    if (e->x.HALF.HI > 0x2a8) {
+        e->iframes = 0xe0;
+        e->poseId = 0x48;
+        e->x.HALF.HI = 0x2a8;
+        InitAnimationForceUpdate(e, (e->type - 1) * 10 + 6);
+        e->action = 8;
+        e->zVelocity = 0;
+        e->spriteSettings.b16 = e->spriteSettings.b20 + 1;
+        e->spriteSettings.b20 = e->spriteSettings.b16;
+        V(e)->waitTimer = 0x168;
+        SoundReq(0xa9);
+        return;
+    }
+    if (UpdateGravity(e, 0x2000) != 0) {
+        return;
+    }
+    InitAnimationForceUpdate(e, (e->type - 1) * 10 + 9);
+    e->subtimer = 0x5a;
+    e->action = 7;
+    jumpefectSet(e);
+}
+
+void em2a_buttobiwait(Entity *e) {
+    UpdateAnimationSingleFrame(e);
+    if (V(e)->hitWindow != 0) {
+        V(e)->hitWindow--;
+    }
+    if (e->subtimer-- != 0) {
+        return;
+    }
+    bigjumpinit(e);
+}
+
+void em2a_ice(Entity *e) {
+    UpdateGravity(e, 0x2000);
+    if (e->contactFlags & 0x80) {
+        switch (e->contactFlags & 0x7f) {
+            case 0x10:
+                func_02030ae4(e->contactedEntity->type);
+            case 4:
+            case 8:
+            case 0xc:
+            case 0x18:
+                e->health--;
+                e->iframes = 0xd0;
+                efectset(e);
+                SoundReq(0x2d);
+                break;
+        }
+        e->contactFlags = 0;
+        if (e->health == 0) {
+            e->type++;
+            PutVGroup(e);
+            if (gameState.level + 1 == e->type) {
+                e->type = 4;
+            }
+            lifeset(e);
+            if (e->type < 4) {
+                if (e->type == 2) {
+                    PutObjColor(0x13);
+                    GetVGroup(e, 8);
+                    e->spriteSettings.b20 = GetObjColor(0x15);
+                    e->spriteSettings.b16 = e->spriteSettings.b20;
+                    e->spriteSettings.b4 = 2;
+                    e->hitbox = em2a_hitboxType2;
+                } else {
+                    PutObjColor(0x15);
+                    GetVGroup(e, 9);
+                    e->spriteSettings.b20 = GetObjColor(0x16);
+                    e->spriteSettings.b16 = e->spriteSettings.b20;
+                    e->spriteSettings.b4 = 0;
+                    e->hitbox = em2a_hitboxType1;
+                }
+                bigjumpinit(e);
+                return;
+            }
+            PutObjColor(0x16);
+            GetVGroup(e, 7);
+            e->spriteSettings.b20 = GetObjColor(0x17);
+            e->spriteSettings.b16 = e->spriteSettings.b20;
+            e->action = 0xf;
+            e->statusFlags &= 0x7f;
+            e->spriteSettings.b0 = 0;
+            e->z.WORD = 0;
+            return;
+        }
+    }
+    V(e)->waitTimer--;
+    if (V(e)->waitTimer != 0) {
+        return;
+    }
+    e->spriteSettings.b16 = e->spriteSettings.b20 - 1;
+    e->spriteSettings.b20 = e->spriteSettings.b16;
+    bigjumpinit(e);
+}
+
+void em2a_coreapperwait(Entity *e) {
+    e->spriteSettings.b0 = 1;
+    e->action = 9;
+    InitAnimationForceUpdate(e, 0x1e);
+    coreSet(e);
+    coreSync(e);
+}
+
+void em2a_coreapper(Entity *e) {
+    e->spriteSettings.b0 = 1;
+    UpdateAnimationSingleFrame(e);
+    if (e->frame & 0x80) {
+        e->speed = 0x200;
+        e->action = 0x10;
+        e->timer = 0x20;
+        e->direction = CalculateDirectionTo(e->x.HALF.HI, e->y.HALF.HI, 0x1f8, 0x1f8);
+        e->hitbox = em2a_coreHitbox;
+    }
+    coreSync(e);
+}
+
+void em2a_coredemomove(Entity *e) {
+    UpdateAnimationSingleFrame(e);
+    MoveDir(e);
+    if (e->timer != 0) {
+        e->timer--;
+    } else {
+        e->action = 0xa;
+        e->timer = 0;
+    }
+    coreSync(e);
+}
+
+void em2a_corewait(Entity *e) {
+    if (e->timer != 0) {
+        e->timer--;
+        return;
+    }
+    e->action = 0xb;
+    e->timer = 0xf0;
+    InitAnimationForceUpdate(e, 0x1f);
+    nearplcheck(e);
+}
+
+void em2a_coremove(Entity *e) {
+    UpdateAnimationSingleFrame(e);
+    if (e->timer != 0) {
+        e->timer--;
+        func_020852ec(e);
+        if (e->wallFlags & em2a_wallMasks[e->direction >> 3]) {
+            u8 targetDir = func_02086078(playerWork[e->subtimer].entity, e);
+            if (e->direction != targetDir) {
+                e->direction ^= 0x10;
+            } else {
+                e->direction = (e->direction + 8) & 0x1f;
+                if (e->wallFlags & em2a_wallMasks[e->direction >> 3]) {
+                    e->direction = (e->direction - 0x10) & 0x1f;
+                }
+            }
+        }
+    } else {
+        e->action = 0xa;
+        e->timer = 0xf0;
+        InitAnimationForceUpdate(e, 0x20);
+    }
+    coreSync(e);
+}
+
+void em2a_biribiri(Entity *e) {
+    if (e->timer-- == 0) {
+        e->action = 0xa;
+        e->timer = 0xf0;
+        InitAnimationForceUpdate(e, 0x20);
+    }
+    if (e->unk_23 != 0x20) {
+        InitAnimationForceUpdate(e, 0x20);
+    }
+    coreSync(e);
+}
+
+// Core part of the boss: reacts to hits and follows the parent (em2a_core, 0x02031cb0).
+void em2a_core(Entity *e) {
+    Entity *spawn;
+    Entity *parent;
+    s32 health;
+    s32 amount;
+    u8 owner;
+
+    if (e->action == 2) {
+        if (e->contactFlags & 0x80) {
+            e->iframes = 0xf0;
+            if (e->contactedEntity->type == (e->type2 & 0xf)) {
+                switch (e->contactFlags & 0x7f) {
+                case 0:
+                    break;
+                case 0x10:
+                    data_0212cebc[e->contactedEntity->type * 0x94] = 6;
+                    data_0212cee8[e->contactedEntity->type * 0x94] = 1;
+                case 4:
+                case 8:
+                case 0xc:
+                case 0x18:
+                    e->parent->iframes = 0x18;
+                    e->iframes = 0x18;
+                    health = e->parent->health - e->contactedEntity->attackDamage;
+                    if (health <= 0) {
+                        health = 0;
+                    }
+                    e->parent->health = health;
+                    e->spriteSettings.b16 = (e->type2 & 0xf) + 7;
+                    e->spriteSettings.b20 = e->spriteSettings.b16;
+                    SoundReq(0x2d);
+                    break;
+                }
+            } else {
+                switch (e->contactFlags & 0x7f) {
+                case 4:
+                case 8:
+                case 0xc:
+                case 0x10:
+                    if (e->parent->action == 0x10) {
+                        break;
+                    }
+                    if (playerWork[e->contactedEntity->type].entity->iframes == 0) {
+                        amount = 4 - playerWork[e->contactedEntity->type].nutBits.b2;
+                        if (amount <= 1) {
+                            amount = 1;
+                        }
+                        AddHeart(playerWork[e->contactedEntity->type].entity, (s16)-amount);
+                    }
+                    e->contactedEntity->iframes = 0x18;
+                    if (e->parent->action != 0xe) {
+                        spawn = GetSetWork(0x60, 0, 0);
+                        if (spawn != NULL) {
+                            spawn->unk_1b = 0x81;
+                            spawn->unk_23 = 0x21;
+                            spawn->x.HALF.HI = e->parent->x.HALF.HI;
+                            spawn->y.HALF.HI = e->parent->y.HALF.HI + 1;
+                            spawn->spriteSettings.b16 = e->parent->spriteSettings.b20 + 1;
+                            spawn->spriteSettings.b20 = spawn->spriteSettings.b16;
+                            spawn->spriteSettings.b14 = e->parent->spriteSettings.b14;
+                            spawn->spriteSettings.b30 = e->parent->spriteSettings.b30;
+                            spawn->spriteSettings.b6 = e->parent->spriteSettings.b6;
+                            spawn->unk_20 = e->parent->unk_20;
+                            spawn->timer = 0x78;
+                        }
+                    }
+                case 0:
+                    parent = e->parent;
+                    if (parent->action != 0xe) {
+                        if (parent->action == 0x10) {
+                            break;
+                        }
+                        parent->timer = 0x78;
+                        e->parent->action = 0xe;
+                    }
+                    if (playerWork[e->contactedEntity->type].entity->iframes == 0) {
+                        playerWork[e->contactedEntity->type].entity->iframes = 0x18;
+                        func_0208ab50(e->contactedEntity);
+                    }
+                    break;
+                }
+            }
+        }
+        if (e->iframes == 0) {
+            owner = localPlayerIndex;
+            if (!KnifeApp_isWirelessMode(KnifeApp_getInstance())) {
+                owner = *Knife_Single_SinglePlay_GetInstance();
+            }
+            if (owner == VCP(e)->ownerIndex) {
+                e->spriteSettings.b16 = (e->type2 & 0xf) + 7;
+                e->spriteSettings.b20 = e->spriteSettings.b16;
+            } else {
+                e->spriteSettings.b16 = e->parent->spriteSettings.b16 + 1;
+                e->spriteSettings.b20 = e->spriteSettings.b16;
+            }
+        }
+        if (e->parent->health == 0) {
+            EmDie(e);
+        }
+    } else {
+        if (e->parent->action == 9) {
+            e->action = 1;
+            e->statusFlags &= 0x7f;
+            e->spriteSettings.b0 = 1;
+            e->layer = e->parent->layer;
+            e->spriteSettings.b16 = (e->timer & 0xf) + 7 + e->type;
+            if (e->spriteSettings.b16 > 10) {
+                e->spriteSettings.b16 -= 4;
+            }
+            if (e->subtimer-- == 0) {
+                if (VCP(e)->subtimerStart != 0) {
+                    e->subtimer = VCP(e)->subtimerStart = VCP(e)->subtimerStart - 1;
+                } else {
+                    e->subtimer = 1;
+                }
+                e->type = (e->type + 1) & 3;
+            }
+        } else {
+            e->action = 2;
+            e->statusFlags |= 0x80;
+            owner = localPlayerIndex;
+            if (!KnifeApp_isWirelessMode(KnifeApp_getInstance())) {
+                owner = *Knife_Single_SinglePlay_GetInstance();
+            }
+            if (owner == VCP(e)->ownerIndex) {
+                e->spriteSettings.b16 = (e->type2 & 0xf) + 7;
+                e->spriteSettings.b20 = e->spriteSettings.b16;
+            } else {
+                e->spriteSettings.b16 = e->parent->spriteSettings.b16 + 1;
+                e->spriteSettings.b20 = e->spriteSettings.b16;
+            }
+            e->hitbox = em2a_corePartHitboxes[e->timer];
+        }
+    }
+    e->x.WORD = e->parent->x.WORD;
+    e->y.WORD = e->parent->y.WORD;
+    if (e->parent->frame & (1 << (e->timer & 0xf))) {
+        e->y.WORD++;
+    } else {
+        e->unk_5e.b0 = 1;
+    }
+}
+
+typedef struct Vars_BossCore {
+    /* 00 */ u8 unk_00[0x64];
+    /* 64 */ Entity *corePart0;
+    /* 68 */ u8 unk_68[0xc];
+    /* 74 */ Entity *corePart1;
+    /* 78 */ Entity *corePart2;
+    /* 7c */ Entity *corePart3;
+} Vars_BossCore;
+#define VC(e) VARS(Vars_BossCore, e)
+
+typedef struct Vars_BossPart {
+    /* 00 */ u8 unk_00[0x72];
+    /* 72 */ u8 slot;
+    /* 73 */ u8 pattern;
+    /* 74 */ u8 subtimerStart;
+} Vars_BossPart;
+#define VP(e) VARS(Vars_BossPart, e)
+
+extern const u8 *const em2a_healthTable[];
+extern const u8 em2a_debrisItems[][6];
+extern const u16 em2a_waitTimes[];
+
+extern const u8 em2a_corePartTypes[][4];
+extern const u8 em2a_corePatterns[][4];
+
+void em2a_shadowinit(Entity *e) {
+    e->action++;
+    e->spriteSettings.b0 = 1;
+    Entity *parent = e->parent;
+    e->layer = parent->layer;
+    e->spriteSettings.b16 = parent->spriteSettings.b16;
+    e->spriteSettings.b20 = e->spriteSettings.b16;
+    e->spriteSettings.b6 = parent->spriteSettings.b6;
+    e->unk_20 = parent->unk_20;
+    e->x.WORD = parent->x.WORD;
+    e->y.WORD = parent->y.WORD;
+    if (e->timer == 0) {
+        e->statusFlags = 0;
+    } else {
+        e->unk_2e = 8;
+        e->spriteSettings.b4 = 3;
+        e->unk_5e.b2 = 2;
+    }
+    e->hitbox = em2a_hitboxType2;
+    shadowmoveset(e);
+}
+
+void shadowmoveset(Entity *e) {
+    VH(e)->targetX = e->parent->x.HALF.HI + em2a_shadowOffsets[VH(e)->shadowStep * 2];
+    VH(e)->targetY = e->parent->y.HALF.HI + em2a_shadowOffsets[VH(e)->shadowStep * 2 + 1];
+    e->subtimer = 0;
+    e->speed = 0x300;
+    e->zVelocity = 0x30000;
+    InitAnimationForceUpdate(e, 0xb);
+}
+
+void em2a_shadowmove(Entity *e) {
+    Entity *parent = e->parent;
+    if (parent->action == 6 || parent->action == 2) {
+        if (e->timer != 0) {
+            parent->x.WORD = e->x.WORD;
+            e->parent->y.WORD = e->y.WORD;
+        }
+        PutObjWork(e);
+        return;
+    }
+    UpdateAnimationSingleFrame(e);
+    if (e->frame == 0) {
+        MoveDir(e);
+        s16 dx = e->x.HALF.HI - VH(e)->targetX;
+        s16 dy = e->y.HALF.HI - (s16)VH(e)->targetY;
+        if (dx <= 3 && dx >= -3) {
+            e->x.HALF.HI = VH(e)->targetX;
+            e->subtimer |= 1;
+        }
+        if (dy <= 3 && dy >= -3) {
+            e->y.HALF.HI = VH(e)->targetY;
+            e->subtimer |= 2;
+        }
+        if (e->subtimer == 3) {
+            e->direction = 0xff;
+            if (UpdateGravity(e, 0x2000) == 0) {
+                e->unk_28 = 1;
+                if (e->timer != 0) {
+                    Entity *fx = GetSetWork(0x60, 0, 0);
+                    if (fx != NULL) {
+                        fx->unk_1b = 0x81;
+                        fx->unk_23 = 0xd;
+                        fx->x.HALF.HI = e->x.HALF.HI;
+                        fx->y.HALF.HI = e->y.HALF.HI;
+                        fx->spriteSettings.b16 = e->spriteSettings.b16 + 1;
+                        fx->spriteSettings.b14 = e->spriteSettings.b14;
+                        fx->spriteSettings.b30 = e->spriteSettings.b30;
+                        fx->spriteSettings.b6 = e->spriteSettings.b6;
+                        fx->unk_20 = e->unk_20;
+                        fx->unk_5e.b0 = 0;
+                    }
+                    SoundReq(0xa7);
+                }
+                V(e->parent)->shadowLandMask |= (u8)(1 << (e->type2 & 0xf));
+            }
+        } else {
+            e->direction = CalculateDirectionTo(e->x.HALF.HI, e->y.HALF.HI, VH(e)->targetX, (s16)VH(e)->targetY);
+            if (e->zVelocity == 0) {
+                e->unk_28 = 2;
+            } else {
+                UpdateGravity(e, 0x1000);
+            }
+        }
+    } else if (e->frame & 0x80) {
+        if (V(e->parent)->shadowLandMask == 0) {
+            VH(e)->shadowStep = (VH(e)->shadowStep + 1) & 7;
+            shadowmoveset(e);
+        }
+    }
+    e->subtimer |= em2a_areaCheck(e);
+}
+
+void coreSync(Entity *e) {
+    VC(e)->corePart0->unk_21 = e->unk_21 + 0xf;
+    VC(e)->corePart1->unk_21 = e->unk_21 + 0x1c;
+    VC(e)->corePart2->unk_21 = e->unk_21 + 0x29;
+    VC(e)->corePart3->unk_21 = e->unk_21 + 0x36;
+}
+
+void coreSet(Entity *e) {
+    if ((VC(e)->corePart0 = GetEnemyWork(0x2a)) != NULL) {
+        VC(e)->corePart0->parent = e;
+        VC(e)->corePart0->type = 1;
+        VC(e)->corePart0->timer = 0;
+        VP(VC(e)->corePart0)->subtimerStart = 0xf;
+        VC(e)->corePart0->subtimer = VP(VC(e)->corePart0)->subtimerStart;
+        VC(e)->corePart0->spriteSettings.b6 = e->spriteSettings.b6;
+        VC(e)->corePart0->unk_20 = e->unk_20;
+    }
+    if ((VC(e)->corePart1 = GetEnemyWork(0x2a)) != NULL) {
+        VC(e)->corePart1->parent = e;
+        VC(e)->corePart1->type = 1;
+        VC(e)->corePart1->timer = 1;
+        VP(VC(e)->corePart1)->subtimerStart = 0xf;
+        VC(e)->corePart1->subtimer = VP(VC(e)->corePart1)->subtimerStart;
+        VC(e)->corePart1->spriteSettings.b6 = e->spriteSettings.b6;
+        VC(e)->corePart1->unk_20 = e->unk_20;
+    }
+    if ((VC(e)->corePart2 = GetEnemyWork(0x2a)) != NULL) {
+        VC(e)->corePart2->parent = e;
+        VC(e)->corePart2->type = 1;
+        VC(e)->corePart2->timer = 2;
+        VP(VC(e)->corePart2)->subtimerStart = 0xf;
+        VC(e)->corePart2->subtimer = VP(VC(e)->corePart2)->subtimerStart;
+        VC(e)->corePart2->spriteSettings.b6 = e->spriteSettings.b6;
+        VC(e)->corePart2->unk_20 = e->unk_20;
+    }
+    if ((VC(e)->corePart3 = GetEnemyWork(0x2a)) != NULL) {
+        VC(e)->corePart3->parent = e;
+        VC(e)->corePart3->type = 1;
+        VC(e)->corePart3->timer = 3;
+        VP(VC(e)->corePart3)->subtimerStart = 0xf;
+        VC(e)->corePart3->subtimer = VP(VC(e)->corePart3)->subtimerStart;
+        VC(e)->corePart3->spriteSettings.b6 = e->spriteSettings.b6;
+        VC(e)->corePart3->unk_20 = e->unk_20;
+    }
+    u8 formation = Random() & 0xf;
+    VC(e)->corePart0->type2 = em2a_corePartTypes[formation][0] | 0x80;
+    VC(e)->corePart1->type2 = em2a_corePartTypes[formation][1] | 0x80;
+    VC(e)->corePart2->type2 = em2a_corePartTypes[formation][2] | 0x80;
+    VC(e)->corePart3->type2 = em2a_corePartTypes[formation][3] | 0x80;
+    u8 rnd = Random() & 3;
+    u8 idx = rnd + (gameState.playerCount - 1) * 4;
+    VP(VC(e)->corePart0)->pattern = em2a_corePatterns[idx][VC(e)->corePart0->type2 & 0xf];
+    VP(VC(e)->corePart1)->pattern = em2a_corePatterns[idx][VC(e)->corePart1->type2 & 0xf];
+    VP(VC(e)->corePart2)->pattern = em2a_corePatterns[idx][VC(e)->corePart2->type2 & 0xf];
+    VP(VC(e)->corePart3)->pattern = em2a_corePatterns[idx][VC(e)->corePart3->type2 & 0xf];
+    SoundReq(0xa3);
+}
+
+void shadowSet(Entity *e) {
+    u8 i;
+    u8 pick = Random() & 3;
+    u8 flip = Random() & 1;
+    for (i = 0; i < 4; i++) {
+        Entity *part = GetEnemyWork(0x2a);
+        if (part != NULL) {
+            part->type = 1;
+            part->type2 = i | 0x40;
+            VP(part)->slot = flip + i * 2;
+            part->parent = e;
+            if (i == pick) {
+                part->timer = 0xff;
+            } else {
+                part->timer = 0;
+            }
+        }
+    }
+    SoundReq(0xa1);
+}
+
+void nearplcheck(Entity *e) {
+    int playerIndex = ObjNearPlCheck(e, 0, 0);
+    e->subtimer = playerIndex;
+    e->direction = func_02086078(playerWork[playerIndex].entity, e);
+}
+
+void jumpefectSet(Entity *e) {
+    if (e->type == 2 && e->spriteSettings.b0 == 0) {
+        return;
+    }
+    Entity *fx = GetSetWork(0x60, 0, 0);
+    if (fx != NULL) {
+        fx->unk_1b = 0x81;
+        fx->unk_23 = (e->type - 1) * 10 + 3;
+        fx->x.HALF.HI = e->x.HALF.HI;
+        fx->y.HALF.HI = e->y.HALF.HI;
+        fx->spriteSettings.b16 = e->spriteSettings.b16 + 1;
+        fx->spriteSettings.b14 = e->spriteSettings.b14;
+        fx->spriteSettings.b30 = e->spriteSettings.b30;
+        fx->spriteSettings.b6 = e->spriteSettings.b6;
+        fx->unk_20 = e->unk_20;
+        fx->unk_5e.b0 = 0;
+    }
+    SoundReq(0xa7);
+}
+
+void bigjumpinit(Entity *e) {
+    e->spriteSettings.b0 = 1;
+    e->poseId = 0x3d;
+    e->statusFlags |= 0x80;
+    V(e)->hitWindow = 0;
+    e->speed = 0x300;
+    e->zVelocity = 0x30000;
+    e->action = 2;
+    e->timer = 0x20;
+    e->subtimer = 0;
+    if (e->type > 1) {
+        InitAnimationForceUpdate(e, (e->type - 1) * 10 + 2);
+    } else {
+        InitAnimationForceUpdate(e, 2);
+    }
+}
+
+void lifeset(Entity *e) {
+    e->health = em2a_healthTable[gameState.playerCount - 1][e->type - 1];
+}
+
+void em2a_ruppyset(Entity *e) {
+    if (V(e)->effectTimer == 0) {
+        return;
+    }
+    if (V(e)->hitLevel >= 5) {
+        V(e)->hitLevel = 4;
+    }
+    for (u8 i = 0; em2a_debrisItems[V(e)->hitLevel][i] != 0xff; i++) {
+        Entity *debris = ItemSet(e, em2a_debrisItems[V(e)->hitLevel][i]);
+        if (debris != NULL) {
+            debris->x.HALF.HI -= 8;
+            debris->z.HALF.HI = -0x10;
+            debris->direction = ((Random() & 7) + 0x14) | 0x80;
+            debris->type2 = 1;
+        }
+    }
+}
+
+void move3Init(Entity *e) {
+    V(e)->waitTimer = em2a_waitTimes[Random() & 7];
+    e->direction = func_02086078(e, playerWork[e->timer].entity) & 0x18;
+    e->speed = 0x100;
+    e->zVelocity = 0x20000;
+    InitAnimationForceUpdate(e, (e->type - 1) * 10 + 1);
+}
+
+u8 em2a_areaCheck(Entity *e) {
+    u8 result = 0;
+    if (e->x.HALF.HI < 0x198) {
+        e->x.HALF.HI = 0x198;
+        result = 1;
+    } else if (e->x.HALF.HI > 0x250) {
+        if (!(e->type2 & 0x40) && e->z.WORD == 0) {
+            bigjumpinit(e);
+        }
+        if (e->x.HALF.HI > 0x298) {
+            e->x.HALF.HI = 0x298;
+            result = 1;
+        }
+    }
+    if (e->y.HALF.HI < 0x1a8) {
+        e->y.HALF.HI = 0x1a8;
+        result |= 2;
+    } else if (e->y.HALF.HI > 0x248) {
+        e->y.HALF.HI = 0x248;
+        result |= 2;
+    }
+    return result;
+}
+
+u8 move3search(Entity *e) {
+    u8 i;
+    u8 best;
+    u16 bestDist = 0xffff;
+    best = 0xff;
+    for (i = 0; i < gameState.playerCount; i++) {
+        if (e->timer != i) {
+            Entity *player = playerWork[i].entity;
+            if (player->x.HALF.HI < 0x250) {
+                s16 dx = player->x.HALF.HI - e->x.HALF.HI;
+                s16 dy = player->y.HALF.HI - e->y.HALF.HI;
+                dx = -dx;
+                dy = -dy;
+                if (best == 0xff) {
+                    bestDist = dy + dx;
+                    best = i;
+                } else if (bestDist > (u16)(dy + dx)) {
+                    bestDist = dy + dx;
+                    best = i;
+                }
+            }
+        }
+    }
+    return best;
+}
+
+void flashcheck(Entity *e) {
+    if (e->type != 3) {
+        return;
+    }
+    u8 player = localPlayerIndex;
+    if (KnifeApp_isWirelessMode(KnifeApp_getInstance()) == 0) {
+        player = *Knife_Single_SinglePlay_GetInstance();
+    }
+    if (player == V(e)->flashPlayer) {
+        e->spriteSettings.b0 = 1;
+    } else {
+        e->spriteSettings.b0 = 0;
+    }
+}
+
+void efectset(Entity *e) {
+    for (u8 i = 0; i < 4; i++) {
+        Entity *fx = GetSetWork(0xf, 0xd, 0x20);
+        if (fx != NULL) {
+            ObjPosCopy(e, fx);
+            fx->y.HALF.HI -= 0x10;
+            fx->speed = (Random() & 0x1f) << 8;
+            fx->direction = Random() & 0x1f;
+            MoveDir(fx);
+        }
+    }
 }

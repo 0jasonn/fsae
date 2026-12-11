@@ -1,6 +1,86 @@
 #include "engine/functions.h"
-#include "actor/enemy/em24.h"
 #include "global.h"
+#include "actor/enemy/em24_4.h"
+#include "actor/enemy/em24_2.h"
+#include "actor/enemy/em24.h"
+#include "actor/enemy/em24_3.h"
+
+// Actor em24: fuwafuwa, Em24, em24_normal, em24_damage, em24_init, em24_wait, em24_move, em24_fugofugo, em24_aimInit,
+// em24_aimMove, em24_attackInit, em24_attack, swordset, charset, em24_waitSet, moveSet, aimSet, em24_crossCheck,
+// em24_kemuriSet, func_0204048c, em25_normal, em25_damage.
+
+void fuwafuwa(Entity *e) {
+    s32 phase = (frameCounter.frame + e->subtimer) & 0xf;
+    if ((phase & 3) == 0) {
+        e->z.HALF.HI = fuwafuwaTable[phase >> 2];
+    }
+}
+
+void Em24(Entity *e) {
+    EnemyFunctionHandler(e, em24_initStateTable);
+    swordset(e);
+}
+
+void em24_normal(Entity *e) {
+    em24_actionTable[e->action](e);
+}
+
+void em24_damage(Entity *e) {
+    if (e->child != NULL) {
+        if (e->child->iframes == 0) {
+            e->child->iframes = 0xf4;
+        }
+    }
+    if (e->action <= 2) {
+        e->action = 3;
+        charset(e, 0xc);
+    }
+    GenericKnockback(e, em24_initStateTable);
+}
+
+void em24_init(Entity *e) {
+    Entity *child = GetTamaWork2(9);
+    if (child == NULL) {
+        return;
+    }
+    ObjPosCopy(e, child);
+    child->parent = e;
+    e->child = child;
+    e->spriteSettings.b0 = 1;
+    e->unk_2e = 5;
+    e->statusFlags |= 0x80;
+    e->hitbox = em24_childHitbox;
+    e->animationState = Random() & 3;
+    em24_waitSet(e);
+}
+
+void em24_wait(Entity *e) {
+    if (--e->timer == 0) {
+        moveSet(e);
+    }
+}
+
+void em24_move(Entity *e) {
+    V(e)->aimTarget = FindTargetInRange(e, 0x34, 0x34);
+    if (V(e)->aimTarget != NULL) {
+        aimSet(e);
+        return;
+    }
+    if (--e->timer != 0) {
+        if (--e->subtimer == 0) {
+            e->subtimer = (Random() & 0x18) + 0x1e;
+            e->direction = Random() & 0x18;
+            charset(e, 4);
+        }
+        if (func_020847a0(e) == 0) {
+            e->subtimer = 1;
+        }
+        UpdateAnimationSingleFrame(e);
+    } else {
+        e->action = 3;
+        charset(e, 0xc);
+    }
+}
 
 void em24_fugofugo(Entity *e) {
     UpdateAnimationSingleFrame(e);

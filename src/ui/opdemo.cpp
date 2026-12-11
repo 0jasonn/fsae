@@ -1,9 +1,147 @@
 #include "engine/functions.h"
+#include "sdk/gx/gx.h"
 #include "engine/misc.h"
+#include "engine/effect_state.h"
+#include "engine/message_request.h"
+#include "engine/blend_request.h"
+#include "engine/scene_slot.h"
 #include "ui/opdemo.h"
 #include "global.h"
 #include "engine/irq.h"
-#include "engine/message_request.h"
+#include "game/scene.h"
+#include "engine/data_0212c500.h"
+#include "engine/data_0212c564.h"
+
+// Opening demo scenes: op_scene_00, op_scene_01, gufu_flash, gufu_scene_02, scene_03, fairy_talkmove, scene_04,
+// bunshin_set, scene_05, fairy_set, fairy_talkset, opdemo_scroll, op_title.
+
+// scene_00() (0x0205114c, op_scene_00): the opening's first scene: the fairy and Link enter, the dialog lines are
+// requested one after the other (each waits for the message window and arms the status display), then the NPC script runs
+// and the scene fades out.
+void op_scene_00(void) {
+    Entity *e;
+
+    switch (effectState.phase) {
+    case 0:
+        GX_DispOn();
+        if (blendRequest.blendEnabled != 0) {
+            return;
+        }
+        e = func_02072554(0);
+        e->spriteSettings.b0 = 1;
+        e->x.HALF.HI = 0x70;
+        e->y.HALF.HI = 0x1a0;
+        e->animationState = 0;
+        e->spriteSettings.b30 = 2;
+        e->unk_2e = 3;
+        e->unk_5e.b2 = 1;
+        GetNPC(0x5d, 0, 0);
+        e = data_02134d30[0].entity;
+        e->x.HALF.HI = 0x90;
+        e->y.HALF.HI = 0x198;
+        effectState.phase++;
+        return;
+    case 1:
+        if (effectState.stepTimer != 0) {
+            return;
+        }
+        DemoLinkWalkSet(0, 0x68, 0);
+        data_02134d30[0].scriptArg = 2;
+        data_02134d30[0].dirArg = 0xe0;
+        data_02134d30[0].unk_06 = 0;
+        data_02134d30[0].entity->animationState = 0;
+        data_02134d30[0].entity->speed = 0x80;
+        effectState.phase++;
+        return;
+    case 2:
+        if (data_02134d30[0].waitFlag == 0) {
+            effectState.timer = 0x3c;
+            effectState.phase++;
+        }
+        return;
+    case 3:
+        if (effectState.fadeActive == 0) {
+            return;
+        }
+        if (effectState.timer == 8) {
+            data_02134d30[0].entity->animationState = 6;
+        }
+        effectState.timer--;
+        if (effectState.timer != 0) {
+            return;
+        }
+        MessageRequest(1);
+        messageRequest.unk_03 = (messageRequest.unk_03 & ~0x1f) | 1;
+        messageRequest.unk_04 = (messageRequest.unk_04 & ~0x1f) | 0x10;
+        data_02134d30[0].entity->animationState = 4;
+        effectState.phase++;
+        return;
+    case 4:
+        if ((messageRequest.phase & 0x7f) != 6) {
+            return;
+        }
+        Status_ArmIfEnabled();
+        effectState.phase++;
+        DemoLinkWalkSet(0, 0x10, 0);
+        effectState.timer = 0x10;
+        return;
+    case 5:
+        effectState.timer--;
+        if (effectState.timer == 0) {
+            effectState.phase++;
+        }
+        return;
+    case 6:
+        effectState.timer = 0x3c;
+        effectState.phase++;
+        data_02134d30[0].entity->animationState = 6;
+        playerWork[0].entity->animationState = 2;
+        MessageRequest(2);
+        messageRequest.unk_03 = (messageRequest.unk_03 & ~0x1f) | 1;
+        messageRequest.unk_04 = (messageRequest.unk_04 & ~0x1f) | 0x10;
+        return;
+    case 7:
+        if ((messageRequest.phase & 0x7f) != 6) {
+            return;
+        }
+        Status_ArmIfEnabled();
+        effectState.phase++;
+        effectState.timer = 0x10;
+        return;
+    case 8:
+        effectState.timer--;
+        if (effectState.timer != 0) {
+            return;
+        }
+        MessageRequest(3);
+        messageRequest.unk_03 = (messageRequest.unk_03 & ~0x1f) | 1;
+        messageRequest.unk_04 = (messageRequest.unk_04 & ~0x1f) | 0x10;
+        SoundReq(0x80040008);
+        effectState.phase++;
+        return;
+    case 9:
+        if ((messageRequest.phase & 0x7f) != 6) {
+            return;
+        }
+        Status_ArmIfEnabled();
+        effectState.phase++;
+        DemoLinkWalkSet(0, 0x10, 0);
+        playerWork[0].state = 8;
+        playerWork[0].entity->animationState = 0;
+        ScriptJump(&data_02134d30[0], data_02104a74);
+        return;
+    case 10:
+        if (ScriptMove(&data_02134d30[0]) == 0) {
+            return;
+        }
+        effectState.phase = 0;
+        data_0212c4dc++;
+        blendRequest.blendColor = 0;
+        blendRequest.resetValue = 0x20fff0;
+        PaletteFade_ClearBufferFlag();
+        return;
+    }
+}
 
 // op_scene_01 (symbol op_scene_01, original scene_01()): the first opening scene. The step index is
 // effectState.phase and the countdown is effectState.timer.
@@ -157,4 +295,499 @@ void gufu_flash(void) {
     PaletteFade_ClearBufferFlag();
     FadeSet(2, 8);
     SoundReq(0x1f9);
+}
+
+// gufu_scene_02 (0x02051994): opening scene 2 (the Gufu / fairy dialog): waits, asks for the two messages, arms the
+// status display and fades out into the next scene.
+void gufu_scene_02(void) {
+    switch (effectState.phase) {
+    case 4:
+        effectState.timer--;
+        if (effectState.timer != 0) {
+            return;
+        }
+        MessageRequest(5);
+        messageRequest.unk_03 = (messageRequest.unk_03 & ~0x1f) | 1;
+        messageRequest.unk_04 = (messageRequest.unk_04 & ~0x1f) | 0x10;
+        effectState.phase++;
+        return;
+    case 5:
+        if ((messageRequest.phase & 0x7f) != 6) {
+            return;
+        }
+        Status_ArmIfEnabled();
+        effectState.phase++;
+        effectState.timer = 0x3c;
+        effectState.sceneFlag = 2;
+        return;
+    case 6:
+        effectState.timer--;
+        if (effectState.timer != 0) {
+            return;
+        }
+        MessageRequest(6);
+        messageRequest.unk_03 = (messageRequest.unk_03 & ~0x1f) | 1;
+        messageRequest.unk_04 = (messageRequest.unk_04 & ~0x1f) | 0x10;
+        effectState.phase++;
+        return;
+    case 7:
+        if ((messageRequest.phase & 0x7f) != 6) {
+            return;
+        }
+        Status_ArmIfEnabled();
+        effectState.sceneFlag = 3;
+        effectState.phase++;
+        SoundReq(0x203);
+        return;
+    case 8:
+        if (effectState.sceneFlag != 0) {
+            return;
+        }
+        effectState.phase = 0;
+        data_0212c4dc++;
+        effectState.timer = 0x1e;
+        return;
+    }
+}
+
+// scene_03 -> scene_03 (guess: intro/opening state machine of the scene block)
+// fairy_talkmove -> fairy_talkmove
+// opdemo_scroll -> opdemo_scroll
+void scene_03(void) {
+    switch (effectState.phase) {
+        case 0:
+            effectState.timer = effectState.timer - 1;
+            if (effectState.timer == 0) {
+                effectState.phase++;
+                effectState.sceneFlag = 4;
+            }
+            break;
+        case 1:
+            mapState.target = playerWork[0].entity;
+            effectState.timer = 0x78;
+            break;
+        case 2:
+            opdemo_scroll();
+            effectState.timer = effectState.timer - 1;
+            if (effectState.timer != 0) {
+                return;
+            }
+            effectState.phase++;
+            effectState.sceneFlag = 5;
+            {
+                Entity *fx = GetSetWork(0x5a, 1, 0x14);
+                fx->x.HALF.HI = playerWork[0].entity->x.HALF.HI - 8;
+                fx->y.HALF.HI = playerWork[0].entity->y.HALF.HI - 8;
+            }
+            DemoLinkWalkSet(0, 8, 8);
+            playerWork[0].state = 8;
+            break;
+        case 3:
+            opdemo_scroll();
+            effectState.timer = 0xb4;
+            break;
+        case 4:
+            effectState.timer = effectState.timer - 1;
+            if (effectState.timer == 0) {
+                effectState.phase++;
+            }
+            break;
+        case 5:
+            if ((frameState.frameCount & 3) != 0) {
+                return;
+            }
+            if (effectState.fadeStep < 0x10) {
+                blendRequest.resetValue = -1;
+                effectState.fadeStep++;
+                return;
+            }
+            effectState.phase++;
+            effectState.timer = 0x5a;
+            Status_ArmIfEnabled();
+            SoundReq(0x80040000);
+            break;
+        case 6: {
+            u8 counter;
+            effectState.timer = effectState.timer - 1;
+            if (effectState.timer != 0) {
+                return;
+            }
+            counter = data_0212c4dc;
+            data_0212c4dc = counter + 1;
+            effectState.phase = 0;
+        }
+        default:
+            break;
+    }
+}
+
+// Waits until the scene control block is idle, then starts effect effectId in slot.
+int fairy_talkmove(u8 slot, u16 effectId) {
+    u8 mode = messageRequest.phase & 0x7f;
+    if (mode == 6) {
+        Status_ArmIfEnabled();
+    }
+    mode = messageRequest.phase & 0x7f;
+    if (mode == 0) {
+        effectState.activeSlot = 0xff;
+        effectState.timer = effectState.timer - 1;
+        if (effectState.timer == 0) {
+            effectState.phase++;
+            effectState.timer = 0x1e;
+            fairy_talkset(slot, effectId);
+            return 1;
+        }
+    }
+    return 0;
+}
+
+// scene_04, 0x02051d84: the fourth opening scene (fairy and message sequence).
+void scene_04(void) {
+    switch (effectState.phase) {
+        case 0:
+            mapState.scrollY = 0x10;
+            displayState.bg[3].scrollY = 0x10;
+            displayState.bg[2].scrollY = 0x10;
+            SoundReq(0x800b01ad);
+            effectState.phase++;
+            return;
+        case 1:
+            if ((frameState.frameCount & 0x1f) != 0) {
+                return;
+            }
+            effectState.fadeStep--;
+            if (effectState.fadeStep != 0) {
+                return;
+            }
+            effectState.phase++;
+            effectState.timer = 0x78;
+            data_02134d30[0].entity = GetSetWork(0x5a, 0, 0);
+            data_02134d30[1].entity = GetSetWork(0x5a, 0, 1);
+            data_02134d30[2].entity = GetSetWork(0x5a, 0, 2);
+            SoundReq(0x201);
+            return;
+        case 2:
+            effectState.timer = effectState.timer - 1;
+            if (effectState.timer != 0) {
+                return;
+            }
+            MessageRequest(8);
+            messageRequest.unk_03 = (messageRequest.unk_03 & ~0x1f) | 1;
+            messageRequest.unk_04 = (messageRequest.unk_04 & ~0x1f) | 0x10;
+            effectState.phase++;
+            return;
+        case 3:
+            if ((frameState.frameCount & 1) == 0) {
+                return;
+            }
+            mapState.scrollY++;
+            displayState.bg[3].scrollY = mapState.scrollY;
+            displayState.bg[2].scrollY = displayState.bg[3].scrollY;
+            if (mapState.scrollY < 0x88) {
+                return;
+            }
+            MessageRequest(9);
+            messageRequest.unk_03 = (messageRequest.unk_03 & ~0x1f) | 1;
+            messageRequest.unk_04 = (messageRequest.unk_04 & ~0x1f) | 0x10;
+            effectState.phase++;
+            return;
+        case 4:
+            if ((frameState.frameCount & 1) == 0) {
+                return;
+            }
+            mapState.scrollY++;
+            displayState.bg[3].scrollY = mapState.scrollY;
+            displayState.bg[2].scrollY = displayState.bg[3].scrollY;
+            if (mapState.scrollY < 0xa0) {
+                return;
+            }
+            effectState.phase++;
+            effectState.timer = 0x1e;
+            fairy_set(1, 0, 0x78);
+            return;
+        case 5:
+            effectState.timer = effectState.timer - 1;
+            if (effectState.timer != 0) {
+                return;
+            }
+            effectState.phase++;
+            effectState.timer = 0x1e;
+            fairy_set(0, 1, 0x78);
+            return;
+        case 6:
+            effectState.timer = effectState.timer - 1;
+            if (effectState.timer != 0) {
+                return;
+            }
+            effectState.phase++;
+            effectState.timer = 0xb4;
+            fairy_set(2, 2, 0x78);
+            return;
+        case 7:
+            if (effectState.timer == 0x3c) {
+                Status_ArmIfEnabled();
+            }
+            effectState.timer = effectState.timer - 1;
+            if (effectState.timer != 0) {
+                return;
+            }
+            effectState.phase++;
+            effectState.timer = 0x3c;
+            playerWork[0].state = 0xa;
+            return;
+        case 8:
+            if (effectState.timer == 0x1e) {
+                playerWork[0].entity->animationState = 0;
+            }
+            effectState.timer = effectState.timer - 1;
+            if (effectState.timer != 0) {
+                return;
+            }
+            effectState.phase++;
+            effectState.timer = 0x1e;
+            fairy_talkset(0, 0xa);
+            return;
+        case 9:
+            fairy_talkmove(1, 0xb);
+            return;
+        case 10:
+            fairy_talkmove(2, 0xc);
+            return;
+        case 11:
+            fairy_talkmove(0, 0xd);
+            return;
+        case 12:
+            if ((messageRequest.phase & 0x7f) != 6) {
+                return;
+            }
+            Status_ArmIfEnabled();
+            effectState.activeSlot = 0xff;
+            playerWork[0].state = 0xb;
+            fairy_set(0, 3, 0x3c);
+            fairy_set(1, 4, 0x3c);
+            fairy_set(2, 5, 0x3c);
+            SoundReq(0x201);
+            effectState.phase++;
+            return;
+        case 13:
+            opdemo_scroll();
+            if ((data_02134924 & 4) == 0) {
+                return;
+            }
+            effectState.phase = 0;
+            effectState.timer = 0x78;
+            data_0212c4dc++;
+            return;
+        default:
+            return;
+    }
+}
+
+// bunshin_set (symbol bunshin_set): sets the animation bounds of the four player entities and plays sound 0x205.
+
+void bunshin_set(void) {
+    u8 i;
+    data_02134924 |= 8;
+    i = 0;
+    do {
+        ObjAnimMoveSet(playerWork[i].entity, data_02104a30[i], 0x78);
+        i++;
+    } while (i < 4);
+    SoundReq(0x205);
+}
+
+// scene_05, 0x02052244: the fifth opening scene (fairy talk and the end of the intro).
+void scene_05(void) {
+    switch (effectState.phase) {
+        case 0:
+            effectState.timer = effectState.timer - 1;
+            if (effectState.timer != 0) {
+                return;
+            }
+            effectState.phase++;
+            func_02072554(1);
+            func_02072554(2);
+            func_02072554(3);
+            playerWork[1].state = 0xb;
+            playerWork[2].state = 0xb;
+            playerWork[3].state = 0xb;
+            return;
+        case 1:
+            blendRequest.resetValue = 0xf877ffff;
+            blendRequest.blendColor = 0x1c;
+            effectState.phase++;
+            SoundReq(0x1fe);
+            return;
+        case 2:
+            if (effectState.fadeStep < 0x10) {
+                if ((frameState.frameCount & 7) == 0) {
+                    effectState.fadeStep++;
+                }
+                return;
+            }
+            effectState.phase++;
+            effectState.timer = 0x3c;
+            return;
+        case 3:
+            effectState.timer = effectState.timer - 1;
+            if (effectState.timer != 0) {
+                return;
+            }
+            effectState.phase++;
+            effectState.timer = 0xf0;
+            bunshin_set();
+            return;
+        case 4:
+            if (effectState.timer == 0x78) {
+                SoundReq(0x208);
+            }
+            effectState.timer = effectState.timer - 1;
+            if (effectState.timer != 0) {
+                return;
+            }
+            effectState.phase++;
+            SoundReq(0x1ff);
+            return;
+        case 5:
+            if (effectState.fadeStep != 0) {
+                if ((frameState.frameCount & 7) == 0) {
+                    effectState.fadeStep--;
+                }
+                return;
+            }
+            effectState.phase++;
+            effectState.timer = 0x78;
+            SoundReq(0x1fd);
+            return;
+        case 6:
+            effectState.timer = effectState.timer - 1;
+            if (effectState.timer != 0) {
+                return;
+            }
+            effectState.phase++;
+            effectState.timer = 0x3c;
+            data_02134924 |= 0x10;
+            SoundReq(0x222);
+            SoundReq(0x800b01b0);
+            return;
+        case 7:
+            effectState.timer = effectState.timer - 1;
+            if (effectState.timer != 0) {
+                return;
+            }
+            effectState.phase++;
+            effectState.timer = 0x1e;
+            fairy_talkset(0, 0xe);
+            return;
+        case 8:
+            fairy_talkmove(1, 0xf);
+            return;
+        case 9:
+            fairy_talkmove(2, 0x10);
+            return;
+        case 10:
+            fairy_talkmove(0, 0x11);
+            return;
+        case 11:
+            fairy_talkmove(1, 0x12);
+            return;
+        case 12:
+            if ((messageRequest.phase & 0x7f) != 6) {
+                return;
+            }
+            Status_ArmIfEnabled();
+            effectState.activeSlot = 0xff;
+            effectState.phase++;
+            effectState.timer = 0x78;
+            data_02134924 |= 0x20;
+            SoundReq(0x80040000);
+            return;
+        case 13:
+            if ((frameState.frameCount & 1) == 0) {
+                return;
+            }
+            if (mapState.scrollY > 0x5b) {
+                mapState.scrollY--;
+                displayState.bg[3].scrollY = mapState.scrollY;
+                displayState.bg[2].scrollY = displayState.bg[3].scrollY;
+                return;
+            }
+            SoundReq(0x1b1);
+            effectState.phase++;
+            effectState.timer = 0x1a4;
+            return;
+        case 14:
+            if (effectState.timer == 0x3c) {
+                SoundReq(0x201);
+                fairy_set(0, 6, 0x28);
+                fairy_set(1, 7, 0x28);
+                fairy_set(2, 8, 0x28);
+            }
+            effectState.timer = effectState.timer - 1;
+            if (effectState.timer != 0) {
+                return;
+            }
+            blendRequest.resetValue = -1;
+            PaletteFade_ClearBufferFlag();
+            SetCgColor(0, 0x6739);
+            effectState.stepTimer = 0;
+            effectState.stepIndex = 0xff;
+            data_0212c500 = 2;
+            data_0212c4dc = 0;
+            data_0212c510 &= 0xfff7;
+            return;
+        default:
+            return;
+    }
+}
+
+// fairy_set -> fairy_set
+// fairy_talkset -> fairy_talkset
+// opdemo_scroll -> opdemo_scroll
+// op_title -> op_title
+void fairy_set(u8 slot, u8 index, u8 flags) {
+    ObjAnimMoveSet(data_02134d30[slot].entity, fairyMoveTable[index], flags);
+    data_02134d30[slot].entity->action = 1;
+    SoundReq(0x201);
+}
+
+void fairy_talkset(u8 slot, u16 effectId) {
+    MessageRequest(effectId);
+    messageRequest.unk_03 = (messageRequest.unk_03 & ~0x1f) | 1;
+    messageRequest.unk_04 = (messageRequest.unk_04 & ~0x1f) | 0x10;
+    effectState.activeSlot = slot;
+    data_02134d30[slot].entity->action = 3;
+}
+
+// Follows the camera target (mapState) on y, clamping the camera x to 0..0xa0
+void opdemo_scroll(void) {
+    s32 desired;
+    s32 next;
+    if (mapState.target == NULL) {
+        return;
+    }
+    desired = (s16)(mapState.target->y.HALF.HI - 0x60);
+    if (desired < 0) {
+        desired = 0;
+    }
+    if (desired > 0xa0) {
+        desired = 0xa0;
+    }
+    if (mapState.scrollY != desired) {
+        if (mapState.scrollY < desired) {
+            next = mapState.scrollY + 1;
+        } else {
+            next = mapState.scrollY - 1;
+        }
+        mapState.scrollY = next;
+    }
+    displayState.bg[3].scrollY = mapState.scrollY;
+    displayState.bg[2].scrollY = displayState.bg[3].scrollY;
+}
+
+void op_title(void) {
+    effectState.progress = opTitleState & 0xf;
+    opTitleTable[data_0212c4dc]();
+    data_0212c564();
+    func_020830ec();
 }

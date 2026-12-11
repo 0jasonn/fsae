@@ -1,6 +1,15 @@
 #include "engine/functions.h"
 #include "actor/enemy/em2d.h"
 #include "global.h"
+#include "engine/player.h"
+
+// Actor em2d: Em2d, em2c_type0_init_034878, type0_1stDemo, em2c_type0_1stDemoWait_034b44, type0_1stWait,
+// type0_1stOpen, type0_1stCercle, type0_1stClose, type0_2ndDemo, type0_2ndGetdir, em2c_type0_2ndMove_034ea0,
+// type0_2ndAttack, type0_2ndOpen, type0_2ndBlossom, type0_2ndClose, type0_3rdDemo, type0_3rdCercle, type0_3rdOpen,
+// type0_3rdBlossom, type0_3rdClose, type0_3rdAimInit, type0_3rdAimMove, type0_3rdAttack, type0_DieDemo0,
+// type0_DieDemo1, type0_DieDemo2, em2c_type1_init_0356bc, em2c_type1_wait_0356f4, type1_attackWait, type1_attack,
+// damageSet, damagecheck, openInit, differentColSet, openEndSet, closeInit, closeEndSet, kukiSet, flowerDie, seedSet,
+// cercleMoveC, cercleMove2, cercleMoveC2, testiRupeeSet.
 
 void Em2d(Entity *e) {
     if (e->type == 0) {
@@ -608,4 +617,220 @@ BOOL damagecheck(Entity *e) {
         }
     }
     return FALSE;
+}
+
+// openInit (0x02035a8c): picks a random sprite colour group (7 + Random() % players) for the flower, passes a new random
+// one (wireless mode with phaseFlags set) or its own group to the petal, and starts the open animations.
+// The petal's b16 = b20 copy is written in both branches: the compiler merges the two copies into one tail, which keeps
+// the following `mov r1, #5` out of that block (with one copy after the if/else it is hoisted and the petal pointer
+// moves to r3).
+void openInit(Entity *e) {
+    void *app;
+
+    e->spriteSettings.b20 = (Random() % gameState.playerCount) + 7;
+    e->spriteSettings.b16 = e->spriteSettings.b20;
+    if (V(e)->petal != NULL) {
+        app = KnifeApp_getInstance();
+        if (V(e)->phaseFlags != 0 && KnifeApp_isWirelessMode(app) != 0) {
+            V(e)->petal->spriteSettings.b20 = (Random() % gameState.playerCount) + 7;
+            V(e)->petal->spriteSettings.b16 = V(e)->petal->spriteSettings.b20;
+        } else {
+            V(e)->petal->spriteSettings.b20 = e->spriteSettings.b16;
+            V(e)->petal->spriteSettings.b16 = V(e)->petal->spriteSettings.b20;
+        }
+        V(e)->petal->spriteSettings.b0 = 1;
+        InitAnimationForceUpdate(V(e)->petal, 5);
+    }
+    InitAnimationForceUpdate(e, 4);
+    EnqueueSFX(0xa2);
+}
+
+void differentColSet(Entity *e) {
+    if (V(e)->petal == NULL) {
+        return;
+    }
+    if (KnifeApp_isWirelessMode(KnifeApp_getInstance()) == 0) {
+        return;
+    }
+    V(e)->petal->spriteSettings.b20 = em2d_petalColors[e->spriteSettings.b16][Random() % (gameState.playerCount - 1)];
+    V(e)->petal->spriteSettings.b16 = V(e)->petal->spriteSettings.b20;
+}
+
+void openEndSet(Entity *e) {
+    Entity *other = V(e)->petal;
+    if (other == NULL) {
+        return;
+    }
+    e->poseId = 0x3f;
+    e->hitbox = em2d_openHitbox;
+    other->statusFlags |= 0x80;
+    InitAnimationForceUpdate(V(e)->petal, 8);
+    V(e)->petal->unk_28 += Random() & 7;
+}
+
+void closeInit(Entity *e) {
+    Entity *other = V(e)->petal;
+    e->poseId = 0x40;
+    e->hitbox = em2d_closeHitbox;
+    if (other != NULL) {
+        other->statusFlags &= 0x7f;
+        InitAnimationForceUpdate(V(e)->petal, 7);
+    }
+    InitAnimationForceUpdate(e, 6);
+}
+
+void closeEndSet(Entity *e) {
+    V(e)->phaseFlags &= 0x3f;
+    e->spriteSettings.b20 = e->parent->spriteSettings.b16;
+    e->spriteSettings.b16 = e->spriteSettings.b20;
+    if (V(e)->petal != NULL) {
+        V(e)->petal->spriteSettings.b0 = 0;
+    }
+    InitAnimationForceUpdate(e, 3);
+}
+
+BOOL kukiSet(Entity *e) {
+    Entity *partA;
+    Entity *partB;
+    Entity *partC;
+    Entity *partD;
+    if ((partA = GetObjWork()) != NULL && (partB = GetObjWork2(partA)) != NULL && (partC = GetObjWork2(partB)) != NULL &&
+        (partD = GetObjWork2(partC)) != NULL) {
+        partA->objKind = 3;
+        partB->objKind = 3;
+        partC->objKind = 3;
+        partD->objKind = 3;
+        partA->objId = 0x2d;
+        partB->objId = 0x2c;
+        partC->objId = 0x2c;
+        partD->objId = 0x2c;
+        partA->type = 1;
+        partB->type = 2;
+        partC->type = 2;
+        partD->type = 2;
+        partB->type2 = (e->type2 << 4) | 3;
+        partC->type2 = (e->type2 << 4) | 2;
+        partD->type2 = (e->type2 << 4) | 1;
+        partA->parent = e;
+        partB->parent = e;
+        partC->parent = e;
+        partD->parent = e;
+        partB->child = e;
+        partC->child = partB;
+        partD->child = partC;
+        ObjPosCopy(e, partA);
+        ObjPosCopy(e, partB);
+        ObjPosCopy(e, partC);
+        ObjPosCopy(e, partD);
+        RegistObjWork(4, partA);
+        RegistObjWork(4, partB);
+        RegistObjWork(4, partC);
+        RegistObjWork(4, partD);
+        V(e)->petal = partA;
+        if (e->type2 == 2) {
+            partB->timer = 0x1e;
+            partC->timer = 0x3c;
+            partD->timer = 0x5a;
+        } else {
+            partB->timer = 0xf;
+            partC->timer = 0x1e;
+            partD->timer = 0x2d;
+        }
+        if (VS(e->child)->segmentA == NULL) {
+            VS(e->child)->segmentA = partD;
+            V(e)->segmentSlot = &VS(e->child)->segmentA;
+            return TRUE;
+        }
+        if (VS(e->child)->segmentB == NULL) {
+            VS(e->child)->segmentB = partD;
+            V(e)->segmentSlot = &VS(e->child)->segmentB;
+            return TRUE;
+        } else {
+            VS(e->child)->segmentC = partD;
+            V(e)->segmentSlot = &VS(e->child)->segmentC;
+            return TRUE;
+        }
+    }
+    return FALSE;
+}
+
+void flowerDie(Entity *e) {
+    *V(e)->segmentSlot = NULL;
+    VCT(e->parent)->flowerCount--;
+    Entity *fx = GetSetWork(0xf, 1, 0);
+    if (fx != NULL) {
+        ObjPosCopy(e, fx);
+    }
+    testiRupeeSet(e);
+    e->action = 0x19;
+    e->spriteSettings.b0 = 0;
+    e->statusFlags &= 0x7f;
+    e->health = 0;
+    if (V(e)->petal != NULL) {
+        PutObjWork(V(e)->petal);
+    }
+}
+
+void seedSet(Entity *e) {
+    Entity *proj = GetTamaWork(0xe);
+    if (proj == NULL) {
+        return;
+    }
+    proj->direction = e->animationState << 2;
+    ObjPosCopyOfs32(e, proj, em2d_seedOffsets[e->animationState * 2] << 16, em2d_seedOffsets[e->animationState * 2 + 1] << 16);
+    EnqueueSFX(0xa5);
+}
+
+// cercleMoveC (0x02035ff8): turns to face the parent, sets the animation from the facing direction,
+// then steps twice (direction is advanced by 8 in between).
+void cercleMoveC(Entity *e) {
+    int facing = GetFacingDirection(e->parent, e);
+    u8 anim = ((facing & 0xff) + 2) >> 2 & 7;
+    e->direction = facing;
+    if (e->animationState != anim) {
+        e->animationState = anim;
+        InitAnimationForceUpdate(e, anim + 0x14);
+    }
+    MoveDir(e);
+    e->direction = (e->direction + 8) & 0x1f;
+    MoveDir(e);
+}
+
+void cercleMove2(Entity *e) {
+    e->direction++;
+    e->x.HALF.HI = e->parent->x.HALF.HI + ((V(e)->orbitRadius * trigTable[e->direction]) >> 8);
+    e->y.HALF.HI = e->parent->y.HALF.HI - ((V(e)->orbitRadius * trigTable[e->direction + 0x40]) >> 8);
+}
+
+void cercleMoveC2(Entity *e) {
+    e->direction++;
+    int anim = ((e->direction + 0x10) >> 5) & 7;
+    if (e->animationState != anim) {
+        e->animationState = anim;
+        InitAnimationForceUpdate(e, anim + 0x14);
+    }
+    e->x.HALF.HI = e->parent->x.HALF.HI + ((V(e)->orbitRadius * trigTable[e->direction]) >> 8);
+    e->y.HALF.HI = e->parent->y.HALF.HI - ((V(e)->orbitRadius * trigTable[e->direction + 0x40]) >> 8);
+}
+
+void testiRupeeSet(Entity *e) {
+    if (e->type >= 2) {
+        return;
+    }
+    const u8 *itemIds;
+    u8 i;
+    u8 itemIndex;
+    u8 dropDir;
+    dropDir = (GetFacingDirection(e->parent, e) - 3) & 0x1f;
+    itemIndex = Random() & 3;
+    itemIds = &em2d_rupeeItems[Random() & 0xc];
+    for (i = 0; i < 4; i++) {
+        Entity *item = GetSetWork(0, itemIds[itemIndex], 1);
+        if (item != NULL) {
+            item->direction = dropDir | 0x80;
+            ObjPosCopy(e, item);
+        }
+        dropDir = (dropDir + 2) & 0x1f;
+        itemIndex = (itemIndex + 1) & 3;
+    }
 }

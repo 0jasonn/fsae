@@ -1,7 +1,80 @@
 #include "engine/functions.h"
-#include "sdk/gx/gx.h"
+#include "knife/comm/comm.h"
+#include "knife/message/lobby.h"
 #include "game/scene.h"
+#include "engine/effect_state.h"
+#include "engine/blend_request.h"
+#include "engine/display_state.h"
+#include "engine/map_state.h"
+#include "engine/cockpit_state.h"
+#include "engine/em2f_map_flag.h"
+#include "engine/vblank_request.h"
+#include "engine/disp_reset.h"
+#include "sdk/gx/gx.h"
 #include "global.h"
+#include "engine/player.h"
+#include "engine/com_work.h"
+#include "game/keyread.h"
+#include "knife/comm/wirelessmanager.h"
+#include "engine/multisio_save.h"
+#include "engine/string16_copy.h"
+#include "knife/comm/wireless_manager.h"
+#include "engine/misc.h"
+
+// Title screen: title_init, title_wait, Scene_NoOp, title_move, title_machiuke_joy, title_machiuke, title_savedata,
+// title_timeout, title_back, knife_title_dialogDisp, knife_title_dialogDelete.
+
+// title_init() (0x020527f0): sets up the title screen once the previous fade has finished: clears the display shadow,
+// OAM and VRAM areas, loads the title graphics and colors, configures the BG layers and starts the effect state.
+void title_init(void) {
+    volatile u32 *dispcnt = (volatile u32 *)0x04000000;
+    u8 zero = 0;
+    u32 loadSlot;
+
+    if (blendRequest.blendEnabled != 0) {
+        return;
+    }
+    GX_DispOff();
+    *dispcnt = ConvertDispCntToTWL(zero, *dispcnt);
+    displayState.displayFlags = 0x40;
+    MIi_CpuClearFast(0xc0, (void *)0x07000000, 0x400);
+    MIi_CpuClearFast(0xc0, objAffineSet, 0x800);
+    MIi_CpuClearFast(zero, data_0212ccb0, 0x200);
+    data_0212c4e0 = zero;
+    data_0212c4c8 = zero;
+    data_0212c56c = (u32)data_0212ccb0;
+    data_0212c570 = (u32)data_0212cdb0;
+    data_0212c528 = (u32)objAffineSet;
+    MessageInitialize();
+    ObjWorkPoolClear();
+    ObjMoveInit();
+    MIi_CpuClearFast(zero, (void *)0x0601c000, 0x200);
+    MIi_CpuClearFast(zero, (void *)0x06000800, 0x800);
+    CgLoad(5);
+    loadSlot = 3;
+    DataLoad(loadSlot);
+    em2f_mapFlag = zero;
+    SetCgColor(zero, 0x6739);
+    displayState.blendCnt = 0x3c64;
+    displayState.bg[0].scrollY = zero;
+    displayState.bg[0].cnt = 0x114;
+    displayState.bg[0].buffer = data_021361a0;
+    displayState.bg[1].scrollX = 0xfff8;
+    displayState.bg[1].scrollY = 0xfff0;
+    displayState.bg[1].cnt = 0x220 - loadSlot;
+    displayState.bg[2].scrollX = zero;
+    displayState.bg[2].scrollY = 0x5b;
+    displayState.bg[3].scrollX = zero;
+    displayState.bg[3].scrollY = 0x5b;
+    mapState.scrollX = zero;
+    mapState.scrollY = 0x5b;
+    SetTblSetWorks(data_020d80d8);
+    *(u32 *)&titleDialogBlock = *dispcnt & 0x300010;
+    *dispcnt = (*dispcnt & 0xffcfffef) | 0x100010;
+    effectState.messageIndex = zero;
+    data_0212c4dc++;
+    effectState.timer = 4;
+}
 
 // title_wait -> title_wait
 // Scene_NoOp -> Scene_NoOp
@@ -26,4 +99,282 @@ void Scene_NoOp(void) {
 void title_move(void) {
     func_020909c8();
     KnifeApp_getInstance();
+}
+
+// title_machiuke_joy (0x02052a80): per-frame key update of the waiting screen. For each of the four players it takes
+// the key word from the exchange work (stride 0x34, 0xffff = no data), derives the newly pressed keys against the
+// previous frame and remembers the word. Without a wireless session player 0's key word comes from data_0212c514.
+void title_machiuke_joy(void) {
+    void *app;
+    u16 i;
+    func_020909c8();
+    app = KnifeApp_getInstance();
+    for (i = 0; i < 4; i++) {
+        u16 key = comWork.recv[i].keys;
+        if (key != 0xffff) {
+            playerKeys[i] = key & ~((u16 *)playerKeysPrev)[i];
+        } else {
+            playerKeys[i] = 0;
+        }
+        ((u16 *)playerKeysPrev)[i] = key;
+    }
+    if (KnifeApp_isWirelessMode(app) == 0) {
+        playerKeys[0] = data_0212c514;
+        comWork.recv[0].keys = data_0212c514;
+    }
+    comWork.send.keys = data_0212c514;
+}
+
+// Connection data sent to the parent with Knife::Comm::WirelessManager::connect (0x34 bytes are sent; the name, the
+// packed status bits and the rupee value are the start of the member record that ends up in comWork.recv[]).
+typedef struct TitleConnectInfo {
+    /* 00 */ u16 name[8];
+    /* 10 */ ComPacketBits bits;
+    /* 14 */ u32 value;
+} TitleConnectInfo;
+
+// The save index is read through a cast pointer: mwcc then reloads it after every store into the (address-taken)
+// connect data, as the original does; a plain multiSioSelect.index is loaded once.
+#define SELECTED_ENTRY (data_021350b0[((MultiSioSelect *)&multiSioSelect)->index])
+
+// title_machiuke() (0x02052b3c): the title screen waiting for the other players. B leaves the screen (after a short
+// guard time following a held A or B). Offline, once the link has been up for two seconds A or START starts the game.
+// Online, the wireless manager is shut down on leaving, reset when it reports an error, connects to the first parent
+// found while scanning (state 5) and once connected (states 8 and 11) A or START starts the game.
+void title_machiuke(void) {
+    TitleConnectInfo info;
+    void *manager;
+    void *app;
+    s32 state;
+    s32 parentCount;
+    s32 i;
+    void *parent;
+
+    parentCount = 0; // also the 0 every exit path below stores (the original reuses it)
+    manager = func_020909c8();
+    app = KnifeApp_getInstance();
+    if (effectState.timer != 0) {
+        effectState.timer--;
+    }
+    if (data_0212c514 & 9) {
+        effectState.timer = 4;
+    }
+    if (!KnifeApp_isWirelessMode(app)) {
+        if (effectState.timer == 0 && (data_0212c510 & 2)) {
+            data_0212c4dc--;
+            MachiukeStop();
+            MakeFadeBuff256(parentCount);
+            title_MakeFadeBuff256(blendRequest.blendColor, parentCount);
+            blendRequest.resetValue = parentCount - 1;
+            PaletteFade_ClearBufferFlag();
+            effectState.messageIndex = parentCount;
+            return;
+        }
+        if (func_020280e0() & 0x40) {
+            if (++effectState.frames <= 0x78) {
+                return;
+            }
+            effectState.progress |= 0x80;
+            title_machiuke_joy();
+            if (playerKeys[0] & 9) {
+                effectState.phase = parentCount;
+                data_0212c4dc++;
+                gameState.playerCount = CountBits(func_020280e0() & 0xf);
+                func_0202809c();
+                blendRequest.resetValue = parentCount - 1;
+                PaletteFade_ClearBufferFlag();
+                FadeSet(3, 8);
+                SoundReq(0x80040000);
+            }
+            playerKeys[0] = parentCount;
+        } else {
+            effectState.progress &= 0x7f;
+            effectState.frames = parentCount;
+        }
+        return;
+    }
+    state = ((Knife::Comm::WirelessManager *)(manager))->getState();
+    if (func_02090ecc(manager)) {
+        return;
+    }
+    if (state == 2) {
+        Knife_Comm_WirelessManager_turnOff(manager);
+        while (state != 0) {
+            OS_WaitVBlankIntr();
+            Knife_Comm_WirelessManager_update(manager);
+            state = ((Knife::Comm::WirelessManager *)(manager))->getState();
+        }
+        data_0212c4dc--;
+        MachiukeStop();
+        MakeFadeBuff256(parentCount);
+        title_MakeFadeBuff256(blendRequest.blendColor, parentCount);
+        blendRequest.resetValue = parentCount - 1;
+        PaletteFade_ClearBufferFlag();
+        effectState.messageIndex = parentCount;
+    } else if (state == 0xe || state == 0xf) {
+        Knife_Comm_WirelessManager_reset(manager);
+    } else if (state == 5) {
+        parentCount = Knife_Comm_WirelessManager_getMaxParents(manager);
+        for (i = 0; i < parentCount; i++) {
+            parent = (void *)((Knife::Comm::WirelessManager *)(manager))->getScanResult(i);
+            if (parent != NULL) {
+                Knife_Comm_WirelessManager_reset(manager);
+                while (state != 2) {
+                    OS_WaitVBlankIntr();
+                    Knife_Comm_WirelessManager_update(manager);
+                    state = ((Knife::Comm::WirelessManager *)(manager))->getState();
+                }
+                func_0200a3c8(info.name, SELECTED_ENTRY.str08);
+                info.bits.b0 = 0;
+                info.bits.b2 = (SELECTED_ENTRY.word00 & 2) != 0;
+                info.bits.b3 = (SELECTED_ENTRY.word00 & 1) != 0;
+                info.bits.b4 = (SELECTED_ENTRY.word00 & 0x200) != 0;
+                info.bits.b5 = (SELECTED_ENTRY.word00 & 0x400) != 0;
+                info.bits.b6 = (SELECTED_ENTRY.word00 & 0x1000) != 0;
+                info.bits.b7 = SELECTED_ENTRY.b05 >> 2;
+                info.bits.b9 = SELECTED_ENTRY.b05;
+                info.bits.b11 = SELECTED_ENTRY.b05 >> 4;
+                info.bits.b13 = SELECTED_ENTRY.h06;
+                info.value = SELECTED_ENTRY.w18;
+                info.bits.b30 = 0;
+                info.bits.b23 = SELECTED_ENTRY.b48;
+                if (!((Knife::Comm::WirelessManager *)(manager))->connect((const Knife::Comm::ParentInfo *)parent, 0x34, &info)) {
+                    SoundReq(0x40);
+                } else {
+                    SoundReq(0x3e);
+                }
+                return;
+            }
+        }
+        if (effectState.timer == 0 && (data_0212c510 & 2)) {
+            Knife_Comm_WirelessManager_reset(manager);
+        }
+    } else if (state == 8 || state == 0xb) {
+        if (effectState.timer == 0 && (data_0212c510 & 2)) {
+            Knife_Comm_WirelessManager_reset(manager);
+            return;
+        }
+        if (func_020280e0() & 0x40) {
+            if (++effectState.frames <= 0x78) {
+                return;
+            }
+            effectState.progress |= 0x80;
+            title_machiuke_joy();
+            if (playerKeys[0] & 9) {
+                effectState.phase = 0;
+                data_0212c4dc++;
+                if (state == 8) {
+                    Knife_Comm_WirelessManager_setEntry(manager, FALSE);
+                }
+                gameState.playerCount = CountBits(func_020280e0() & 0xf);
+                func_0202809c();
+                blendRequest.resetValue = -1;
+                PaletteFade_ClearBufferFlag();
+                FadeSet(3, 8);
+                SoundReq(0x80040000);
+            }
+            playerKeys[0] = parentCount;
+        } else {
+            effectState.progress &= 0x7f;
+            effectState.frames = parentCount;
+        }
+    }
+}
+
+// title_savedata (0x02053114): title screen step for the save data / player check. When the blend request is idle and
+// the effect state is 2 it resets the display, finalizes the opening task and, if the players' key group nibbles
+// (high nibble of each game slot's byte 4; 0xf0 = none) disagree, chains task 8.
+void title_savedata(void) {
+    u8 mode;
+    u8 firstKey;
+    u8 i;
+    if (blendRequest.blendEnabled != 0) {
+        return;
+    }
+    comWork.send.keys = 8;
+    mode = effectState.phase;
+    switch (mode) {
+        case 0:
+        case 1:
+            return;
+        case 2:
+            break;
+        default:
+            return;
+    }
+    DispReset();
+    OpeningTaskFinalzie();
+    firstKey = gameState.slots[0].unk_04 & 0xf0;
+    if (firstKey == 0xf0) {
+        return;
+    }
+    for (i = 1; i < gameState.playerCount; i++) {
+        int key = gameState.slots[i].unk_04 & 0xf0;
+        if (key != 0xf0 && firstKey != key) {
+            Task_Chain(8);
+            return;
+        }
+    }
+}
+
+// title_timeout -> title_timeout
+// title_back -> title_back
+// knife_title_dialogDisp -> knife_title_dialogDisp
+// knife_title_dialogDelete -> knife_title_dialogDelete
+// Region of the tile map to flush is paletteFade bytes [4..7]: x, y, width, height (tiles).
+void title_timeout(void) {
+    if (blendRequest.blendEnabled != 0) {
+        return;
+    }
+    DispReset();
+    *(u16 *)0x05000000 = 0x6739;
+    data_021355a0[0] = 0x6739;
+    OpeningTaskFinalzie();
+    Task_Chain(7);
+}
+
+void title_back(void) {
+    if (blendRequest.blendEnabled != 0) {
+        return;
+    }
+    DispReset();
+    *(u16 *)0x05000000 = 0x6739;
+    data_021355a0[0] = 0x6739;
+    ObjMoveInit();
+    ObjWorkPoolClear();
+    OpeningTaskFinalzie();
+}
+
+void knife_title_dialogDisp(s32 index) {
+    displayState.bg[0].scrollY = 0;
+    knife_title_dialogDelete();
+    *(u8 **)((u8 *)&titleDialogBlock + 0xe8) = (u8 *)KnifeApp_getInstance() + 0x1bc;
+    *(u8 **)((u8 *)&titleDialogBlock + 0xb8) = titleDialogBuffer;
+    *(u8 **)((u8 *)&titleDialogBlock + 0xb4) = data_021361a0[cockpitState.bufferIndex];
+    OSi_CpuClear32(0, data_021361a0[0], 0x800);
+    OSi_CpuClear32(0, data_021361a0[1], 0x800);
+    knife_MakeMsgScreen((u16)index, titleDialogData);
+    getDialogXYZWH(data_0216fcfc, data_0216fcfd, data_0216fcfe, data_0216fcff, (u16)index, titleDialogData);
+    func_020845b0(0x6014800, titleDialogBuffer, 0x1780);
+    func_02026774();
+}
+
+void knife_title_dialogDelete(void) {
+    u8 *tileMap = data_021361a0[cockpitState.bufferIndex];
+    s32 height = ((s8 *)&paletteFade)[7];
+    u32 row;
+    u32 col;
+    for (row = 0; row < height; row++) {
+        for (col = 0; col < ((s8 *)&paletteFade)[6]; col++) {
+            *(u16 *)(tileMap + ((((s8 *)&paletteFade)[4] + col) + ((((s8 *)&paletteFade)[5] + row) << 5)) * 2) = 0;
+        }
+    }
+    if (height != 0 || ((s8 *)&paletteFade)[6] != 0) {
+        OSi_CpuClear32(0, titleDialogBuffer, 0x1780);
+        func_020845b0(0x6014800, titleDialogBuffer, 0x1780);
+        func_02026774();
+    }
+    ((s8 *)&paletteFade)[7] = 0;
+    ((s8 *)&paletteFade)[6] = 0;
+    displayState.bg[0].scrollY = 0;
 }

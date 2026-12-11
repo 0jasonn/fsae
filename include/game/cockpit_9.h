@@ -12,7 +12,6 @@ extern u8 pauseDialogWindow[];
 
 extern "C" {
 void mapmode_move(void);                           // 0x02026a34
-void cockpit_bg_trans(void);
 }
 void CockpitUpdate(void);                          // 0x02026628, C++ (original CockpitUpdate())
 void cockpit_obj_trans(u8 mode);

@@ -67,7 +67,6 @@ extern u8 data_0217d23c[];   // lobby flags at +0xd0 and +0xd1
 extern u8 pauseDialogWindow[];   // pauseDialogWindow, the selection dialog of the lobby
 extern u8 pauseDialogBuffer[];   // pauseDialogBuffer, screen block of the selection dialog (0x600 bytes)
 #include "engine/com_work.h"
-extern u8 playerKeysPrev[];   // previous key state of the four players (u16 each)
 
 #include "engine/blend_request.h" // update_change_stage sets blendRequest.resetValue to -1
 #include "game/keyread.h"

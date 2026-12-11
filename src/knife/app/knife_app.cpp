@@ -1,10 +1,57 @@
 #include "engine/functions.h"
 #include "global.h"
 #include "types.h"
+#include "engine/sound/m4a.h"
 #include "knife/app/knife_app.h"
 #include "engine/gz_memory.h"
 #include "knife/app/knife_file_2.h"
 #include "knife/message/kmsgreader.h"
+#include "knife/comm/wireless_manager.h"
+#include "knife/message/text_tokenizer.h"
+
+using namespace Knife::Message;
+
+// KnifeApp, the application object (module knife_app). Address -> name:
+//   0x0208da4c KnifeApp::getInstance
+//   0x0208daec KnifeApp::~KnifeApp (stays a plain extern "C" function: its D0/D1 mangled names cannot be resolved
+//              to symbols.txt yet)
+//   0x0208db24 KnifeApp::init
+//   0x0208db60 KnifeApp::loadAllResource
+//   0x0208dc84 KnifeApp::TextTokenizer_initWithData
+//   0x0208dd8c KnifeApp_loadField20
+//   0x0208ddcc KnifeApp::getZeldaResource (no size) and 0x0208dde0 KnifeApp::getZeldaResource
+//   0x0208de38 KnifeApp::getZelmapResource and 0x0208de54 KnifeApp::isWirelessMode
+//   0x0208dea0 KnifeApp::MessageRequest
+//   0x0208dfa4 KnifeApp::getCurrentLanguage and 0x0208dfc0 KnifeApp_getField20Address
+
+extern const char *data_0211abfc;
+extern u8 *data_02171e08; // first Zelda resource archive
+extern u8 *data_02171e18; // second Zelda resource archive
+extern u8 *data_02171e14; // map table
+
+// KnifeApp::getInstance (0x0208da4c): creates the application object on first use. It builds the wireless icon, the two
+// text tokenizers and the HUD manager, sets the two tables, and registers the KnifeApp destructor.
+extern "C" KnifeApp *KnifeApp_dtor_KnifeApp(KnifeApp *self);
+extern "C" void *KnifeApp_getInstance(void);
+void *KnifeApp_getInstance(void) {
+    u8 *app;
+
+    if ((data_021763dc & 1) == 0) {
+        app = (u8 *)data_021763ec;
+        Knife_Comm_WirelessIcon_WirelessIcon(data_021763f0);
+        Knife_Message_TextTokenizer_ctor_08e3b4(data_02176430);
+        *(void **)(app + 0x80) = data_0211ed90;
+        *(void **)(app + 0x108) = data_0211ed30;
+        *(void **)(app + 0x144) = data_0211ed30;
+        Knife_Message_TextTokenizer_ctor_08e3b4(app + 0x180);
+        Knife_Message_TextTokenizer_ctor_08e3b4(app + 0x1bc);
+        Knife_Hud_HudManager_ctor(app + 0x1f8);
+        *(u32 *)(app + 0x30) = 0;
+        Chain_Push(app, (void *)KnifeApp_dtor_KnifeApp, data_021763e0);
+        data_021763dc |= 1;
+    }
+    return data_021763ec;
+}
 
 // KnifeApp::~KnifeApp (0x0208daec) and KnifeApp::init (0x0208db24).
 // The destructor stays a plain extern "C" function: its D0/D1 mangled names cannot be resolved to symbols.txt yet.
@@ -28,4 +75,204 @@ void KnifeApp::init(void) {
     OS_EnableIrqMask(0x40000);
     Knife::File::System::initialize(0x13);
     MIi_CpuClear16(0, (u8 *)this + 0x4b0, 0x800);
+}
+
+// KnifeApp::loadAllResource (0x0208db60): loads the three sound and resource files into their globals, the file chosen
+// by a byte in data_021348d8, the two Zelda resources and the text file, then starts the sound system.
+// The three local tables are copies of rodata tables (paths, destinations and the nine file names).
+typedef struct KnifeAppPathTable {
+    const char *paths[3];
+} KnifeAppPathTable;
+
+typedef struct KnifeAppDestTable {
+    void **dests[3];
+} KnifeAppDestTable;
+
+typedef struct KnifeAppNameTable {
+    const char *names[9];
+} KnifeAppNameTable;
+
+extern KnifeAppPathTable data_0211ac2c;
+extern KnifeAppDestTable data_0211ac20;
+extern KnifeAppNameTable data_0211acf8;
+extern u8 data_021348d8[];
+extern void *data_02171e10;
+
+void KnifeApp_loadAllResource(void *self) {
+    u32 size;
+    KnifeAppPathTable paths;
+    KnifeAppDestTable dests;
+    KnifeAppNameTable names;
+    u32 i;
+    u32 id;
+
+    paths = data_0211ac2c;
+    dests = data_0211ac20;
+    for (i = 0; i < 3; i++) {
+        *dests.dests[i] = loadFile(&size, paths.paths[i], 0x20);
+    }
+    names = data_0211acf8;
+    data_02171e18 = (u8 *)loadFile(&size, names.names[data_021348d8[0]], 0x20);
+    id = 0x27e;
+    data_02171e10 = KnifeApp_getZeldaResource_08ddcc(self, id);
+    data_02171e0c = KnifeApp_getZeldaResource_08ddcc(self, id + 1);
+    KnifeApp_loadField20(self);
+    {
+        void *buffer = loadFile(&size, (const char *)data_0211ad1c, 0x20);
+        KnifeApp_TextTokenizer_initWithData(self, buffer, size);
+    }
+    m4aSoundInit();
+}
+
+// KnifeApp::TextTokenizer_initWithData (0x0208dc84): takes the message data and its size, frees a previous buffer and
+// initializes the three text tokenizers (at +0x1bc, +0x44 and +0x180) with the data and a pool each. The pools (0x400,
+// 0x1000 and 0x400 bytes) are allocated the first time.
+void KnifeApp_TextTokenizer_initWithData(void *self, void *data, u32 size) {
+    u8 *app;
+
+    app = (u8 *)self;
+    if (*(void **)(app + 0x30) != NULL) {
+        Knife_Message_TextTokenizer_finalize(app + 0x44);
+        func_0208e188(*(void **)(app + 0x30));
+        *(u32 *)(app + 0x40) = size;
+        *(void **)(app + 0x30) = data;
+        Knife_Message_TextTokenizer_initialize(app + 0x1bc, *(void **)(app + 0x30), *(u32 *)(app + 0x40), *(void **)(app + 0x34), 0x400);
+        Knife_Message_TextTokenizer_initialize(app + 0x44, *(void **)(app + 0x30), *(u32 *)(app + 0x40), *(void **)(app + 0x38), 0x1000);
+        Knife_Message_TextTokenizer_initialize(app + 0x180, *(void **)(app + 0x30), *(u32 *)(app + 0x40), *(void **)(app + 0x3c), 0x400);
+    } else {
+        *(void **)(app + 0x30) = data;
+        *(u32 *)(app + 0x40) = size;
+        *(void **)(app + 0x34) = func_0208e148(0x400);
+        Knife_Message_TextTokenizer_initialize(app + 0x1bc, *(void **)(app + 0x30), *(u32 *)(app + 0x40), *(void **)(app + 0x34), 0x400);
+        *(void **)(app + 0x38) = func_0208e148(0x1000);
+        Knife_Message_TextTokenizer_initialize(app + 0x44, *(void **)(app + 0x30), *(u32 *)(app + 0x40), *(void **)(app + 0x38), 0x1000);
+        *(void **)(app + 0x3c) = func_0208e148(0x400);
+        Knife_Message_TextTokenizer_initialize(app + 0x180, *(void **)(app + 0x30), *(u32 *)(app + 0x40), *(void **)(app + 0x3c), 0x400);
+    }
+}
+
+// KnifeApp_loadField20 (0x0208dd8c): loads the file named by data_0211abfc into the object at +0x20 (when it could be read)
+extern "C" void KnifeApp_loadField20(void *self);
+void KnifeApp_loadField20(void *self) {
+    u32 size;
+    void *buffer;
+
+    buffer = loadFile(&size, data_0211abfc, 0x20);
+    if (buffer == NULL) {
+        return;
+    }
+    TextBox_SetDefaultHandler((u8 *)self + 0x20, buffer);
+}
+
+// KnifeApp::getZeldaResource (0x0208ddcc): the data of a resource, without its size
+u8 *KnifeApp_getZeldaResource_08ddcc(void *a, s32 id) {
+    s32 size;
+
+    return (u8 *)KnifeApp_getZeldaResource_08dde0(a, &size, id);
+}
+
+// KnifeApp::getZeldaResource (0x0208dde0): returns the data of a resource of the Zelda resource archives and stores its
+// size. Ids from 0x1000 use the second archive (data_02171e18), the others the first one (data_02171e08). An archive is
+// a table of (offset, size) entries at its start; the offsets are relative to the archive.
+
+typedef struct ZeldaResourceEntry {
+    u32 offset;
+    u32 size;
+} ZeldaResourceEntry;
+
+void *KnifeApp_getZeldaResource_08dde0(void *app, s32 *size, s32 id) {
+    u8 *base;
+    u32 offset;
+
+    if ((u32)id >= 0x1000) {
+        base = data_02171e18;
+        offset = ((ZeldaResourceEntry *)base)[id - 0x1000].offset;
+        *size = ((ZeldaResourceEntry *)base)[id - 0x1000].size;
+        return base + offset;
+    }
+    base = data_02171e08;
+    offset = ((ZeldaResourceEntry *)base)[id].offset;
+    *size = ((ZeldaResourceEntry *)base)[id].size;
+    return base + offset;
+}
+
+// KnifeApp::getZelmapResource (0x0208de38) and KnifeApp::isWirelessMode (0x0208de54).
+extern u8 *data_02171e14;
+
+// KnifeApp::getZelmapResource (0x0208de38): an entry of the map table. Even ids are offsets from the table base, odd ids
+// are the raw entry.
+u32 KnifeApp_getZelmapResource(void *app, u32 id) {
+    u32 *table;
+    u32 value;
+
+    table = (u32 *)data_02171e14;
+    value = table[id];
+    if ((id & 1) == 0) {
+        return (u32)table + value;
+    }
+    return value;
+}
+
+// KnifeApp::isWirelessMode (0x0208de54): true when the wireless mode flag is set, or when the wireless manager has a
+// state other than zero
+int KnifeApp_isWirelessMode(void *a) {
+    u8 *manager;
+
+    manager = (u8 *)func_020909c8();
+    if (data_0212c4fc[0] != 0) {
+        return 1;
+    }
+    if (*(u32 *)(manager + 0x1c9c) != 0) {
+        return ((Knife::Comm::WirelessManager *)(manager))->getState() != 0;
+    }
+    return 0;
+}
+
+extern "C" {
+void KnifeApp_MessageRequest(void *self, s32 textId, void *tokenizer, void *analyzer, s32 value);
+}
+extern u8 data_0211ed80[]; // vtable of the app info getter used for the request
+
+// KnifeApp::MessageRequest (0x0208dea0): tokenizes the message, then lets each token analyze itself. Tokens with no
+// parts analyze once with index 0; the others analyze each part from the first index up to their count.
+void KnifeApp_MessageRequest(void *self, s32 textId, void *tokenizer, void *analyzer, s32 value) {
+    struct {
+        void *vtbl;
+        s32 zero;
+        s32 value;
+    } info;
+    TextTokenizer *text = (TextTokenizer *)tokenizer;
+    s32 language;
+    s32 i;
+    s32 j;
+    Token *token;
+
+    info.vtbl = data_0211ed80;
+    info.zero = 0;
+    info.value = value;
+    language = KnifeApp_getCurrentLanguage(KnifeApp_getInstance());
+    text->tokenize(textId, (Language)language, (const IAppInfoGetter *)&info);
+    for (i = 0; i < text->tokenCount; i++) {
+        token = text->tokens[i];
+        if (token->getCount() != 0) {
+            for (j = 0; j < token->getCount(); j++) {
+                token->analyze((ITokenAnalyzer *)analyzer, j);
+            }
+        } else {
+            token->analyze((ITokenAnalyzer *)analyzer, 0);
+        }
+    }
+}
+
+// KnifeApp::getCurrentLanguage (0x0208dfa4): the language entry of the table at data_020dd9ac, chosen by the byte at
+// data_021348d8
+extern s32 data_020dd9ac[];
+extern u8 data_021348d8[];
+s32 KnifeApp_getCurrentLanguage(void *self) {
+    return data_020dd9ac[data_021348d8[0]];
+}
+
+// KnifeApp_getField20Address (0x0208dfc0): the address of the 0x20 field of the application object
+void *KnifeApp_getField20Address(void *self) {
+    return (u8 *)self + 0x20;
 }

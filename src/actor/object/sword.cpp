@@ -1,5 +1,16 @@
 #include "engine/functions.h"
 #include "ui/stagesel_common.h"
+#include "game/zmem.h"
+#include "engine/player.h"
+#include "global.h"
+#include "actor/object/sword_move.h"
+#include "game/player.h"
+#include "actor/object/kabuto.h"
+#include "actor/object/sword_hiddenwall.h"
+
+// sword.cpp: 0x0207af58 .. 0x0207b908, 6 functions. Address -> name:
+//   0x0207af58 Sword, 0x0207af94 sword_init, 0x0207b190 sword_move, 0x0207b400 kabutowari, 0x0207b560 sword_plsync,
+//   0x0207b868 isHiddenBombWall
 
 // Sword, 0x0207af58. Sword actor: runs the action of the current state while data_0212c4b8 is zero, then the
 // common update.
@@ -8,4 +19,282 @@ void Sword(Entity *e) {
         data_020dc71c[e->action](e);
     }
     func_020857c8(e);
+}
+
+// sword_init (0x0207af94): the chained store contactFlags = iframes = unk_42 = 0 gives the ROM store/load order.
+
+// sword_init, 0x0207af94. Creates the sword of a player: removed at once unless the player is in use (or has bit 0x20 of
+// unk_02 set); otherwise copies the look of the owner, allocates the hitbox and runs the first update.
+void sword_init(Entity *e) {
+    Entity *owner = playerWork[e->type].entity;
+
+    if (playerWork[e->type].inUse != 0 || (playerWork[e->type].unk_02 & 0x20)) {
+        playerWork[e->type].weapon = e;
+        playerWork[e->type].unk_0f &= 2;
+        e->spriteSettings.b0 = 1;
+        e->unk_1b = 0x60;
+        e->spriteSettings.b16 = 3;
+        e->attackKnockback = 0xc;
+        e->statusFlags = (owner->statusFlags + 1) | 0x20;
+        e->unk_5c = owner->unk_5c;
+        e->hitbox = zMalloc(8);
+        e->unk_40 = 4;
+        e->poseId = 3;
+        e->contactFlags = e->iframes = e->unk_42 = 0;
+        e->action++;
+        e->unk_20 = owner->unk_20;
+        e->spriteSettings.b6 = owner->spriteSettings.b6;
+        e->animationState = owner->animationState & 0xe;
+        func_0208ab14(e, owner);
+        if (playerWork[e->type].unk_02 & 0x20) {
+            e->statusFlags &= 0x7f;
+            e->type2 = 2;
+            e->attackDamage = playerWork[e->type].nutBits.b0 * 2 + 8;
+            e->unk_40 = 0x18;
+            e->action++;
+            kabutowari(e);
+        } else {
+            e->attackDamage = playerWork[e->type].nutBits.b0 * 2 + 4;
+            sword_move(e);
+            func_02085f98(playerWork[e->type].entity, data_020dc704[func_02085620((u32)data_020dc707)]);
+        }
+        func_02084180(e);
+    } else {
+        PutObjWork(e);
+    }
+}
+
+// Sword actor (module sword). Address -> name:
+//   0x0207b190 sword_move (original name): per-frame update of the sword: removal, hit sounds, wave spawn
+
+void sword_move(Entity *e) {
+    Entity *owner = playerWork[e->type].entity;
+
+    if (playerWork[e->type].weapon != e) {
+        func_020841b0(e);
+        zFree((void *)e->hitbox);
+        PutObjWork(e);
+        return;
+    }
+    if (playerWork[e->type].inUse == 0) {
+        playerWork[e->type].weapon = NULL;
+        playerWork[e->type].actionFlags = 0;
+        func_020841b0(e);
+        zFree((void *)e->hitbox);
+        PutObjWork(e);
+        return;
+    }
+    if (playerWork[e->type].inUse & 0x80) {
+        func_02085f98(owner, 0x14);
+    }
+    if (playerWork[e->type].actionFlags != 0) {
+        e->unk_40 = 0xc;
+        if (playerWork[e->type].actionFlags & 0x20) {
+            e->spriteSettings.b16 ^= 3;
+        }
+        if (playerWork[e->type].actionFlags & 0x40) {
+            e->attackDamage = playerWork[e->type].nutBits.b0 * 2 + 8;
+            e->unk_40 = 8;
+        }
+    }
+    sword_plsync(e, owner);
+    PlWeaponFireCheck(e);
+    swordEvent(e);
+    if (playerWork[e->type].actionFlags == 0) {
+        Entity *effect;
+
+        if (playerWork[e->type].nutBits.b0 == 0) {
+            return;
+        }
+        if (!(owner->frame & 0x40)) {
+            return;
+        }
+        effect = GetObjWork();
+        if (effect == NULL) {
+            return;
+        }
+        effect->objKind = 6;
+        effect->objId = 0xf;
+        if (playerWork[e->type].nutBits.b0 == 1) {
+            effect->type = 0x14;
+        } else {
+            effect->type = 0x12;
+        }
+        if (((SwordFlipView *)&e->spriteSettings)->flipX) {
+            effect->x.HALF.HI = e->x.HALF.HI - swordSpawnOffsets[e->unk_21 * 2];
+        } else {
+            effect->x.HALF.HI = e->x.HALF.HI + swordSpawnOffsets[e->unk_21 * 2];
+        }
+        effect->y.HALF.HI = e->y.HALF.HI + swordSpawnOffsets[e->unk_21 * 2 + 1];
+        effect->z.WORD = e->z.WORD;
+        effect->layer = e->layer;
+        RegistObjWork(6, effect);
+    } else if (owner->frame & 0x20) {
+        func_02085f98(playerWork[e->type].entity, 0x1c);
+    }
+}
+
+void kabutowari(Entity *e) {
+    Entity *other;
+
+    other = playerWork[e->type].entity;
+    if (playerWork[e->type].weapon != e) {
+        func_020841b0(e);
+        zFree((void *)e->hitbox);
+        PutObjWork(e);
+    }
+    if (playerWork[e->type].inUse == 0) {
+        goto clear_c3;
+    }
+    if (playerWork[e->type].unk_02 != 0) {
+        goto normal_n1;
+    }
+    playerWork[e->type].weapon = 0;
+    func_020841b0(e);
+    zFree((void *)e->hitbox);
+    PutObjWork(e);
+    return;
+normal_n1:
+    if ((other->frame & 0x80) == 0) {
+        goto normal_n2;
+    }
+    playerWork[e->type].weapon = 0;
+    func_020841b0(e);
+    zFree((void *)e->hitbox);
+    PutObjWork(e);
+    return;
+normal_n2:
+    sword_plsync(e, other);
+    if ((other->frame & 0x20) != 0) {
+        func_02085f98(other, 0xc0);
+    }
+    if (e->unk_21 > 0x68) {
+        e->unk_21 = 0xff;
+    }
+    if ((other->frame & 0x8) == 0) {
+        e->statusFlags = 0;
+        return;
+    }
+    e->statusFlags |= 0x80;
+    kabutoEvent(e);
+    return;
+clear_c3:
+    playerWork[e->type].weapon = 0;
+    func_020841b0(e);
+    zFree((void *)e->hitbox);
+    PutObjWork(e);
+}
+
+extern const s8 data_020dc70a[];
+extern const s8 data_020dc77c[];
+
+void sword_plsync(Entity *e, Entity *other) {
+    u16 idx;
+    e->unk_21 = other->unk_21 - 0x25;
+    if (playerWork[e->type].actionFlags & 0x40) {
+        e->spriteSettings.flipX = 0;
+    } else if (other->animationState & 2) {
+        e->spriteSettings.flipX = other->spriteSettings.flipX ^ 1;
+    } else {
+        e->spriteSettings.flipX = other->spriteSettings.flipX;
+    }
+    if (e->contactFlags & 0x80) {
+        if (other->iframes == 0 || other->iframes == 0x81) {
+            if (e->unk_42 == 0 && e->contactedEntity != NULL && e->contactedEntity->objKind == 3 &&
+                e->contactedEntity->objId == 0x2d) {
+            } else {
+                other->iframes = e->iframes;
+                other->baseDirection = e->baseDirection;
+                other->unk_42 = e->unk_42;
+            }
+            e->unk_42 = 0;
+            e->baseDirection = 0;
+            e->iframes = 0;
+        }
+        if (playerWork[e->type].actionFlags != 0) {
+            switch (e->contactFlags & 0x7f) {
+            case 0x26:
+            case 0xc: {
+                Entity *w;
+                playerWork[e->type].actionFlags |= 8;
+                other->unk_42 = 2;
+                w = GetObjWork();
+                if (w != NULL) {
+                    w->objKind = 6;
+                    w->objId = 0xf;
+                    w->type = 0x10;
+                    w->x.HALF.HI = e->x.HALF.HI + data_020dc70a[e->animationState];
+                    w->y.HALF.HI = e->y.HALF.HI + data_020dc70a[e->animationState + 1];
+                    w->z.WORD = e->z.WORD;
+                    RegistObjWork(6, w);
+                }
+                if (!(playerWork[e->type].actionFlags & 0x20)) {
+                    playerWork[e->type].actionFlags &= 0xfe;
+                }
+                break;
+            }
+            case 0x34:
+            case 0x3f:
+                break;
+            default:
+                if ((e->contactFlags & 0x7f) == 4) {
+                    if (!KnifeApp_isWirelessMode(KnifeApp_getInstance())) {
+                        if (Knife_Single_SinglePlay_GetInstance()[1] != 0) {
+                            break;
+                        }
+                    }
+                }
+                if (!(playerWork[e->type].actionFlags & 0xc0)) {
+                    playerWork[e->type].actionFlags = 0;
+                    playerWork[e->type].inUse = 0;
+                    playerWork[e->type].weapon = NULL;
+                    func_020841b0(e);
+                    zFree((void *)e->hitbox);
+                    PutObjWork(e);
+                }
+                break;
+            }
+        }
+    }
+    if (e->iframes != 0) {
+        if ((s8)e->iframes > 0) {
+            e->iframes--;
+        } else {
+            e->iframes++;
+        }
+    }
+    idx = (other->unk_21 - 0x25) << 2;
+    ((s8 *)e->hitbox)[0] = data_020dc77c[idx];
+    ((s8 *)e->hitbox)[1] = data_020dc77c[idx + 1];
+    ((s8 *)e->hitbox)[6] = data_020dc77c[idx + 2];
+    ((s8 *)e->hitbox)[7] = data_020dc77c[idx + 3];
+    if (e->spriteSettings.flipX) {
+        ((s8 *)e->hitbox)[0] = -((s8 *)e->hitbox)[0];
+    }
+}
+
+// isHiddenBombWall, 0x0207b868. Tells whether the bomb wall cell kind is a hidden one (two bit tables: a 64-bit mask
+// starting at cell kind 0x43e and a 12-bit mask starting at 0x485).
+int isHiddenBombWall(u16 cell) {
+    BOOL result = TRUE;
+    BOOL first = FALSE;
+    u16 index = cell + 0xfbc2;
+    if (index <= 0x39) {
+        if ((1ULL << index) & 0x0201000400800201ULL) {
+            first = TRUE;
+        }
+    }
+    if (!first) {
+        BOOL second = FALSE;
+        u16 index2 = cell + 0xfb7b;
+        if (index2 <= 0xb) {
+            if ((1 << index2) & 0x801) {
+                second = TRUE;
+            }
+        }
+        if (!second) {
+            result = FALSE;
+        }
+    }
+    return result;
 }

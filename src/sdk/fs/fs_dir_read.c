@@ -6,6 +6,9 @@
 #include "sdk/fs/fs_rom.h"
 #include "sdk/mi/mi_memory.h"
 
+// Directory access of the FS library: open, close and read a directory (FS_OpenDirectory, FS_CloseDirectory,
+// FS_ReadDirectory).
+
 s32 FS_OpenDirectory(FSFile *dir, const char *path, u32 mode) {
     u32 resolved;
     u8 buffer[0x118];
@@ -32,3 +35,26 @@ s32 FS_OpenDirectory(FSFile *dir, const char *path, u32 mode) {
     return result;
 }
 
+s32 FS_CloseDirectory(FSFile *dir) {
+    s32 result = 0;
+
+    if (FSi_SendCommand(dir, 0x21, 1)) {
+        result = 1;
+    }
+    return result;
+}
+
+s32 FS_ReadDirectory(FSFile *dir, FsDirectoryEntryInfo *entry) {
+    FsDirectoryEntryInfo *argument;
+    s32 result;
+
+    result = 0;
+    dir->argument = &argument;
+    argument = entry;
+    MI_CpuFill8(entry, 0, 4);
+    entry->id = -1;
+    if (FSi_SendCommand(dir, 3, 1) != 0) {
+        result = 1;
+    }
+    return result;
+}

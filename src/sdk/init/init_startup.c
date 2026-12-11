@@ -1,6 +1,139 @@
 #include "sdk/init/init_startup.h"
+#include "engine/cleanup_api.h"
+#include "game/main.h"
+#include "sdk/init/stub_init_api.h"
+#include "sdk/runtime/runtime_math.h"
 
 // Start-up helpers of the ARM9 image (crt0 support), mostly hand-written assembly.
+
+// ARM9 entry point (TwlSDK crt0 _start), hand-written assembly: sets up the coprocessor, clears the shared work areas,
+// runs the reset code blocks copied to ITCM, sets up the protection regions and the IRQ/SVC/SYS stacks, clears the
+// stacks, palette and OAM, autoloads, clears the BSS, installs the IRQ handler, runs the start-up hooks and static
+// initializers, waits for VCOUNT 0 and jumps to main with lr = 0xffff0000.
+asm void Entry(void) {
+    nofralloc
+    mov ip, #0x4000000
+    str ip, [ip, #0x208]
+    bl INITi_InitCoprocessor
+    mov r0, #0x0
+    ldr r1, =0x2ffff80
+    ldr r2, =0x68
+    bl INITi_CpuClear32
+    mov r0, #0x0
+    ldr r1, =0x2fffff0
+    ldr r2, =0x10
+    bl INITi_CpuClear32
+    mov r0, #0x0
+    ldr r1, =0x2000620
+    ldr r2, =0x39e0
+    bl INITi_CpuClear32
+    ldr r1, =0x2fffc40
+    ldrh r2, [r1, #0x0]
+    cmp r2, #0x0
+    moveq r2, #0x1
+    streqh r2, [r1, #0x0]
+    ldr r1, =func_02005008
+    ldr r2, =0x1ff8000
+    add r3, r2, #0x28
+L_copy_first_block:
+    ldr r0, [r1], #0x4
+    str r0, [r2], #0x4
+    cmp r2, r3
+    blt L_copy_first_block
+    ldr r0, =0x2fffc28
+    mov r1, #0x1
+    strh r1, [r0, #0x0]
+    ldr r0, =0x2fffc24
+    ldr r1, =0x2fffc26
+    ldr r2, =0x1ff8000
+    blx r2
+    bl INITi_IsRunOnTwl
+    bne L_init_region
+    // 0x02004fc8 is a code block between the module parameters and BuildInfo (no symbol in the ROM's relocations).
+    ldr r1, =0x2004fc8
+    ldr r2, =0x1ff8000
+    add r3, r2, #0x1c
+L_copy_second_block:
+    ldr r0, [r1], #0x4
+    str r0, [r2], #0x4
+    cmp r2, r3
+    blt L_copy_second_block
+    ldr r0, =0x2fffc28
+    mov r1, #0x4
+    ldr r2, =0x1ff8000
+    blx r2
+    bl INITi_IsRunOnTwl
+    bne L_init_region
+    ldr r1, =func_02005030
+    ldr r2, =0x1ff8000
+    add r2, r2, #0x1c
+    mov r3, #0x34
+L_copy_third_block:
+    subs r3, r3, #0x4
+    ldr r0, [r1, r3]
+    str r0, [r2, r3]
+    bgt L_copy_third_block
+    mov r0, #0x1
+    mov r1, #0x8
+    blx r2
+L_init_region:
+    bl INITi_InitRegion
+    mov r0, #0x13
+    msr cpsr_c, r0
+    ldr r1, =data_02fe0000
+    add r1, r1, #0x4000
+    sub sp, r1, #0x40
+    sub r1, sp, #0x40
+    mov r0, #0x12
+    msr cpsr_c, r0
+    sub sp, r1, #0x4
+    tst sp, #0x4
+    subeq sp, sp, #0x4
+    ldr r0, =0x400
+    sub r1, r1, r0
+    mov r0, #0x1f
+    msr cpsr_fsxc, r0
+    sub sp, r1, #0x4
+    tst sp, #0x4
+    subne sp, sp, #0x4
+    mov r0, #0x0
+    ldr r1, =data_02fe0000
+    mov r2, #0x4000
+    bl INITi_CpuClear32
+    mov r1, #0x0
+    ldr r0, =0x5000000
+    mov r2, #0x400
+    bl INITi_Fill32
+    ldr r0, =0x7000000
+    mov r2, #0x400
+    bl INITi_Fill32
+    bl INITi_DoAutoload
+    mov r1, #0x0
+    ldr r3, =BuildInfo
+    ldr r0, [r3, #0xc]
+    ldr r2, [r3, #0x10]
+    subs r2, r2, r0
+    blgt INITi_Fill32
+    ldr r1, =data_02fe0000
+    add r1, r1, #0x3fc0
+    add r1, r1, #0x3c
+    ldr r0, =func_01ff80f0
+    str r0, [r1, #0x0]
+    bl INITi_IsRunOnTwl
+    blne INITi_JumpToHaltLoop
+    bl _fp_init
+    bl Stub_02004ee0
+    bl StaticInit_RunTable
+    bl INITi_CallStaticInitializers
+    ldr r1, =0x4000006
+L_wait_vcount_zero:
+    ldrh r0, [r1, #0x0]
+    cmp r0, #0x0
+    bne L_wait_vcount_zero
+    ldr r1, =main
+    ldr lr, =0xffff0000
+    bx r1
+}
 
 // Tail-jumps to the halt loop (INITi_HaltLoop).
 asm void INITi_JumpToHaltLoop(void) {
@@ -59,3 +192,69 @@ L_02004a88:
     bx lr
 }
 
+
+// Sets the eight protection regions, their cache/write-buffer bits and access permissions (one table for DS mode, one
+// for TWL mode), enables the protection unit and caches, and invalidates both caches. Hand-written assembly (crt0);
+// it calls INITi_IsRunOnTwl with lr saved in ip.
+asm void INITi_InitRegion(void) {
+    nofralloc
+    mov ip, lr
+    ldr r0, =0x4000033
+    mcr p15, 0x0, r0, c6, c0, 0x0
+    ldr r0, =data_02fe0000
+    orr r0, r0, #0x1b
+    mcr p15, 0x0, r0, c6, c4, 0x0
+    ldr r0, =0x100002f
+    mcr p15, 0x0, r0, c6, c5, 0x0
+    ldr r0, =0xffff001d
+    mcr p15, 0x0, r0, c6, c6, 0x0
+    bl INITi_IsRunOnTwl
+    bne L_twl_regions
+    ldr r0, =0x2000031
+    mcr p15, 0x0, r0, c6, c1, 0x0
+    ldr r0, =0x2f80025
+    mcr p15, 0x0, r0, c6, c2, 0x0
+    ldr r0, =0x8000035
+    mcr p15, 0x0, r0, c6, c3, 0x0
+    ldr r0, =0x2ffc01b
+    mcr p15, 0x0, r0, c6, c7, 0x0
+    mov r0, #0x4a
+    mcr p15, 0x0, r0, c2, c0, 0x1
+    mov r0, #0x4a
+    mcr p15, 0x0, r0, c2, c0, 0x0
+    mov r0, #0xa
+    mcr p15, 0x0, r0, c3, c0, 0x0
+    ldr r0, =0x5101011
+    mcr p15, 0x0, r0, c5, c0, 0x3
+    ldr r0, =0x15111011
+    mcr p15, 0x0, r0, c5, c0, 0x2
+    b L_enable_protection
+L_twl_regions:
+    ldr r0, =0x2000031
+    mcr p15, 0x0, r0, c6, c1, 0x0
+    ldr r0, =0x27ff017
+    mcr p15, 0x0, r0, c6, c2, 0x0
+    ldr r0, =0x8000035
+    mcr p15, 0x0, r0, c6, c3, 0x0
+    ldr r0, =0x2fff017
+    mcr p15, 0x0, r0, c6, c7, 0x0
+    mov r0, #0x42
+    mcr p15, 0x0, r0, c2, c0, 0x1
+    mov r0, #0x42
+    mcr p15, 0x0, r0, c2, c0, 0x0
+    mov r0, #0x2
+    mcr p15, 0x0, r0, c3, c0, 0x0
+    ldr r0, =0x5101011
+    mcr p15, 0x0, r0, c5, c0, 0x3
+    ldr r0, =0x15111111
+    mcr p15, 0x0, r0, c5, c0, 0x2
+L_enable_protection:
+    mrc p15, 0x0, r0, c1, c0, 0x0
+    ldr r1, =0x5005
+    orr r0, r0, r1
+    mcr p15, 0x0, r0, c1, c0, 0x0
+    mov r1, #0x0
+    mcr p15, 0x0, r1, c7, c6, 0x0
+    mcr p15, 0x0, r1, c7, c5, 0x0
+    bx ip
+}

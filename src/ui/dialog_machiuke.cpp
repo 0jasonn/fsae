@@ -1,6 +1,7 @@
 #include "engine/functions.h"
 #include "global.h"
 #include "types.h"
+#include "engine/player.h"
 #include "ui/lobby.h"
 #include "ui/dialog_machiuke_api.h"
 

@@ -3,6 +3,11 @@
 #include "engine/objwork.h"
 #include "global.h"
 #include "types.h"
+#include "actor/object/putobj.h"
+
+// Module objwork: ObjWorkPoolClear, ObjMoveInit, ObjMove, GetObjWork, GetObjWork2, GetObjWorkSp, GetEnemyWork,
+// GetTamaWork, GetTamaWork2, GetChildWork, PutObjWork, DeletePutWork, RegistObjWork, RotateObjWork, SearchWork,
+// SearchWorkNext.
 
 // Data used by the entity pool and its lists (declared here, not in a shared header yet)
 extern u8 data_0212f890[];
@@ -192,4 +197,194 @@ Entity *GetChildWork(Entity *parent, u8 type, u8 type2) {
         RegistObjWork(data_020d7c60[kind], child);
     }
     return child;
+}
+
+// PutObjWork(e) (0x0204be88): releases an object. The object's group and owner bookkeeping is undone, the color
+// slot of its init table row is released (PutObjColor, unless the row has bit 15 set), the object leaves the active
+// list, its fields are cleared and its pool slot goes back on the free stack.
+void PutObjWork(Entity *e) {
+    PutObjOwner *owner;
+    const u16 *row;
+    const u16 *sub;
+    u16 value;
+
+    if (((EntityNode *)e)->next == NULL) {
+        return;
+    }
+    if (e->unk_53 != 0) {
+        PutVGroup(e);
+    }
+    switch (e->objKind) {
+    case 3:
+        owner = (PutObjOwner *)e->linkedEntity;
+        if (owner != NULL) {
+            owner->childCount -= 1;
+            if (*((u8 *)e + 0x68) != 0) {
+                owner = (PutObjOwner *)e->linkedEntity;
+                owner->childFlags &= (u16)~flagBits[(*((u8 *)e + 0x68) - 1) & 0x1f];
+            }
+        }
+        row = enemyInitTable + e->objId * 8;
+        if (row[0] == 0xffff) {
+            sub = enemyInitIndirect[row[1]];
+            value = ((const u16 *)((const u8 *)sub + e->type * 0x10))[1];
+            if (!(value & 0x8000)) {
+                PutObjColor(value);
+            }
+        } else {
+            if (!(row[1] & 0x8000)) {
+                PutObjColor(row[1]);
+            }
+        }
+        break;
+    case 6:
+        row = setInitTable + e->objId * 3;
+        if (row[0] == 0xffff) {
+            sub = setInitSubTables[row[1]];
+            sub = sub + e->type * 3;
+            value = sub[1];
+            if (!(value & 0x8000)) {
+                PutObjColor(value);
+            }
+        } else {
+            if (row[0] == 0xfffe) {
+                break;
+            }
+            if (!(row[1] & 0x8000)) {
+                PutObjColor(row[1]);
+            }
+        }
+        break;
+    case 4:
+        row = data_020dd0d0 + e->objId * 8;
+        if (row[0] == 0xffff) {
+            sub = data_020dd068[row[1]];
+            value = ((const u16 *)((const u8 *)sub + e->type * 0x10))[1];
+            if (!(value & 0x8000)) {
+                PutObjColor(value);
+            }
+        } else {
+            if (!(row[1] & 0x8000)) {
+                PutObjColor(row[1]);
+            }
+        }
+        break;
+    }
+    ((EntityNode *)e)->prev->next = ((EntityNode *)e)->next;
+    ((EntityNode *)e)->next->prev = ((EntityNode *)e)->prev;
+    if (e == (Entity *)data_0212c52c) {
+        data_0212c52c = ((EntityNode *)e)->prev;
+    }
+    e->spriteSettings.b0 = 0;
+    e->statusFlags = 0;
+    e->contactFlags = 0;
+    e->unk_42 = 0;
+    e->health = 0;
+    ((EntityNode *)e)->next = NULL;
+    data_02134dd0[data_021348d4++] = (u32)((u8 *)e - data_0212f890) >> 7;
+    if ((u8 *)e < data_02134290) {
+        data_0212c4f4 -= 1;
+    } else {
+        data_0212c4cc -= 1;
+    }
+}
+
+// Data used by the entity pool and its lists (declared here, not in a shared header yet)
+
+// Entities are 0x80 bytes apart in the pool
+#define ENTITY_POOL_STRIDE 0x80
+
+// Frees every entity whose index is listed in data_02134dd0 (count in data_021348d4)
+void DeletePutWork(void) {
+    u8 *table;
+    u8 count;
+
+    table = data_02134dd0;
+    count = data_021348d4;
+    data_021348d4 = count - 1;
+    if (count != 0) {
+        do {
+            OSi_CpuClear32(0, data_0212f890 + (*table << 7), 0x80);
+            table++;
+            count = data_021348d4;
+            data_021348d4 = count - 1;
+        } while (count != 0);
+    }
+    data_021348d4 = 0;
+}
+
+// Appends e to the end of a list and counts it in the matching counter
+void RegistObjWork(int list, Entity *e) {
+    EntityNode *head;
+
+    head = &data_0212c6b0[list];
+    ((EntityNode *)e)->next = head;
+    ((EntityNode *)e)->prev = head->prev;
+    head->prev->next = (EntityNode *)e;
+    head->prev = (EntityNode *)e;
+    if (e->hitbox == 0) {
+        e->hitbox = data_020d7dc8;
+    }
+    e->unk_5e.b0 = 2;
+    if ((u8 *)e < data_02134290) {
+        data_0212c4f4++;
+    } else {
+        data_0212c4cc++;
+    }
+}
+
+// Moves the first entity of a list to its end (no-op for lists with at most one entry)
+void RotateObjWork(u8 list) {
+    EntityNode *head;
+    EntityNode *node;
+
+    head = &data_0212c6b0[list];
+    node = head->next;
+    if (node == head->prev) {
+        return;
+    }
+    node->prev->next = node->next;
+    node->next->prev = node->prev;
+    if ((u8 *)node < data_02134290) {
+        data_0212c4f4--;
+    } else {
+        data_0212c4cc--;
+    }
+    RegistObjWork(list, (Entity *)node);
+}
+
+// First entity of list with the given id, or NULL
+Entity *SearchWork(s32 id, s32 list) {
+    EntityNode *head;
+    EntityNode *node;
+
+    head = &data_0212c6b0[list];
+    node = head->next;
+    while (node != head) {
+        if (((Entity *)node)->objId == id) {
+            return (Entity *)node;
+        }
+        node = node->next;
+    }
+    return 0;
+}
+
+// Next entity after start in list with the same id as start, or NULL
+Entity *SearchWorkNext(Entity *start, s32 list) {
+    EntityNode *head;
+    EntityNode *node;
+    u8 id;
+
+    head = &data_0212c6b0[list];
+    node = ((EntityNode *)start)->next;
+    if (node != head) {
+        id = start->objId;
+        do {
+            if (((Entity *)node)->objId == id) {
+                return (Entity *)node;
+            }
+            node = node->next;
+        } while (node != head);
+    }
+    return 0;
 }

@@ -1,11 +1,30 @@
-#include "engine/functions.h"
-#include "global.h"
 #include "types.h"
 #include "engine/sound/m4a.h"
 #include "sdk/fs/fs_file.h"
+#include "sdk/fs/fs_api.h"
+#include "engine/functions.h"
+#include "global.h"
 
-// GzFile thunks, 0x0208e038 to 0x0208e05c: each one forwards to a TwlSDK file function (FS_CloseFile, FS_GetFileLength,
-// FS_ReadFile). Provisional names are in scratch/agentD/renames.txt.
+// Module gzfile: GzFile_open, GzFile_close, GzFile_getLength, GzFile_read.
+
+extern "C" {
+void *func_0208e148(u32 size);
+extern u32 data_021770a0; // set once the file system is initialised
+}
+
+// GzFile_open (0x0208dfc8): initialises the file system once, then opens the file at path; 1 when found.
+s32 GzFile_open(void *file, const char *path) {
+    s32 packetSize;
+
+    if (data_021770a0 == 0) {
+        data_021770a0 = 1;
+        FS_Init(0xffffffff);
+        packetSize = WBT_SetPacketSize(0, 0);
+        WBT_SetPacketSize(func_0208e148(packetSize), packetSize);
+    }
+    FS_InitFile((FSFile *)file);
+    return FS_FindDir((FSFile *)file, path) != FALSE;
+}
 
 // GzFile_close (0x0208e038)
 void GzFile_close(void *file) {

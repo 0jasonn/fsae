@@ -2,23 +2,27 @@
 #include "engine/local_player_index.h"
 #include "engine/player.h"
 #include "global.h"
+#include "actor/enemy/em2c.h"
+#include "engine/map_state.h"
 
-typedef struct Vars_02033290 {
+// Actor em2c: Em2c, em2c_normal, em2c_knockback, em2c_type0, em2c_type0_init_033378, em2c_type0_1stDemoWait_0333f0,
+// type0_1stMove, type0_2ndDemoWait, em2c_type0_2ndMove_0335b0, type0_3rdDemoWait, type0_3rdMove, type0_Die,
+// em2c_type1, em2c_type1_init_033744, type1_appear, type1_lift, em2c_type1_move, em2c_type1_vanish,
+// em2c_type1_wait_033b38, em2c_type2, em2c_type3, em2c_type4, em2c_leverMove.
+
+typedef struct Vars_Em2c {
     /* 00 */ u8 unk_00[0x6e];
     /* 6e */ u16 demoTimer;
     /* 70 */ u8 unk_70[0xc];
     /* 7c */ u8 movePhase;      // 0 while waiting for the next move
     /* 7d */ u8 demoStep;       // set by the demo script
-} Vars_02033290;
-#define V(e) VARS(Vars_02033290, e)
+} Vars_Em2c;
+#define VM(e) VARS(Vars_Em2c, e)
 
 extern const EntityFunc em2c_actions[];
 extern const EntityFunc em2c_typeActions[];
 extern const EntityFunc em2c_type0Actions[];
 extern const u8 em2c_hitbox[];
-#include "engine/map_state.h"
-extern s32 em2c_leverDone;
-
 
 void Em2c(Entity *e) {
     EnemyFunctionHandler(e, em2c_actions);
@@ -68,7 +72,7 @@ void em2c_type0_init_033378(Entity *e) {
 
 void em2c_type0_1stDemoWait_0333f0(Entity *e) {
     BindPlayers();
-    if (V(e)->demoStep != 7) {
+    if (VM(e)->demoStep != 7) {
         return;
     }
     if (--e->timer != 0) {
@@ -76,7 +80,7 @@ void em2c_type0_1stDemoWait_0333f0(Entity *e) {
     }
     e->action = 2;
     e->timer = 0xb4;
-    V(e)->demoTimer = 0x4b0;
+    VM(e)->demoTimer = 0x4b0;
     SoundReq(0x19c);
     if (KnifeApp_isWirelessMode(KnifeApp_getInstance()) != 0) {
         mapState.target = playerWork[localPlayerIndex].entity;
@@ -87,7 +91,7 @@ void em2c_type0_1stDemoWait_0333f0(Entity *e) {
 }
 
 void type0_1stMove(Entity *e) {
-    if (V(e)->movePhase == 0) {
+    if (VM(e)->movePhase == 0) {
         if (e->timer != 0) {
             if (--e->timer == 0x5a) {
                 InitAnimationForceUpdate(e, 0x1d);
@@ -101,7 +105,7 @@ void type0_1stMove(Entity *e) {
             e->action = 3;
             e->timer = 0x3c;
             e->y.WORD++;
-            V(e)->demoTimer = 0xe10;
+            VM(e)->demoTimer = 0xe10;
             em2c_leverDone = 0;
         } else {
             if (set3rd(e) == 0) {
@@ -109,27 +113,27 @@ void type0_1stMove(Entity *e) {
             }
             e->action = 5;
             e->y.WORD++;
-            V(e)->demoTimer = 0x4b0;
+            VM(e)->demoTimer = 0x4b0;
         }
         return;
     }
-    V(e)->demoTimer--;
-    if (V(e)->demoTimer != 0) {
+    VM(e)->demoTimer--;
+    if (VM(e)->demoTimer != 0) {
         return;
     }
-    V(e)->demoTimer = 0x4b0;
+    VM(e)->demoTimer = 0x4b0;
     TelopRequest(0x3f3);
 }
 
 void type0_2ndDemoWait(Entity *e) {
-    if (V(e)->demoStep == 3) {
+    if (VM(e)->demoStep == 3) {
         e->action = 4;
         e->timer = 0xb4;
     }
 }
 
 void em2c_type0_2ndMove_0335b0(Entity *e) {
-    if (V(e)->movePhase == 0) {
+    if (VM(e)->movePhase == 0) {
         if (e->timer != 0) {
             if (--e->timer == 0x5a) {
                 InitAnimationForceUpdate(e, 0x1d);
@@ -141,14 +145,14 @@ void em2c_type0_2ndMove_0335b0(Entity *e) {
         }
         e->action = 5;
         e->y.WORD++;
-        V(e)->demoTimer = 0x4b0;
+        VM(e)->demoTimer = 0x4b0;
         return;
     }
-    V(e)->demoTimer--;
-    if (V(e)->demoTimer != 0) {
+    VM(e)->demoTimer--;
+    if (VM(e)->demoTimer != 0) {
         return;
     }
-    V(e)->demoTimer = 0xe10;
+    VM(e)->demoTimer = 0xe10;
     if (em2c_leverDone == 0) {
         TelopRequest(0x3f5);
         return;
@@ -160,22 +164,22 @@ void em2c_type0_2ndMove_0335b0(Entity *e) {
 }
 
 void type0_3rdDemoWait(Entity *e) {
-    if (V(e)->demoStep == 1) {
+    if (VM(e)->demoStep == 1) {
         e->action = 6;
     }
 }
 
 void type0_3rdMove(Entity *e) {
-    if (V(e)->movePhase == 0) {
+    if (VM(e)->movePhase == 0) {
         e->action = 7;
         e->timer = 0x96;
         return;
     }
-    V(e)->demoTimer--;
-    if (V(e)->demoTimer != 0) {
+    VM(e)->demoTimer--;
+    if (VM(e)->demoTimer != 0) {
         return;
     }
-    V(e)->demoTimer = 0xe10;
+    VM(e)->demoTimer = 0xe10;
     TelopRequest(0x3f6);
 }
 
@@ -183,5 +187,283 @@ void type0_Die(Entity *e) {
     if (--e->timer == 0) {
         e->health = 0;
         e->statusFlags &= 0x7f;
+    }
+}
+
+void em2c_type1(Entity *e) {
+    if (e->action != 0 && V(e)->lockEntity->health == 0) {
+        PutObjWork(e);
+        return;
+    }
+    em2c_type1Actions[e->action](e);
+}
+
+// em2c_type1_init_033744 (type1_init, 0x02033744): starts a lever part: action 1, timer 0x20, speed 0x80, moved to its
+// rest x for its side, facing away from that side; clears the side's lever timer and plays animation side + 1.
+// The statement order (direction before x) is the one that reproduces the ROM's register use and store schedule.
+void em2c_type1_init_033744(Entity *e) {
+    e->action = 1;
+    e->timer = 0x20;
+    e->spriteSettings.b0 = 1;
+    e->speed = 0x80;
+    e->direction = ((V(e)->side ^ 1) << 4) + 8;
+    e->x.HALF.HI = e->x.HALF.HI + em2c_restXOffsets[V(e)->side];
+    e->unk_1a = 1;
+    e->hitbox = data_020d0ef2;
+    e->unk_5e.b0 = 0;
+    if (em2c_leverTimers[V(e)->side] != 0) {
+        em2c_leverTimers[V(e)->side] = 0;
+    }
+    InitAnimationForceUpdate(e, (u8)(V(e)->side + 1));
+}
+
+extern const u8 em2c_pushSpeeds[];
+extern const u8 em2c_pushMasks[];
+extern const s8 em2c_pushXOffsets[];
+extern u16 playerKeysPrev[];
+
+void type1_appear(Entity *e) {
+    if (!(VE(e->parent)->eventFlags & flagBits[VL(V(e)->lockEntity)->lockBitIndex])) {
+        return;
+    }
+    MoveDir(e);
+    if (--e->timer == 0) {
+        e->action = 3;
+        e->speed = 0x20;
+        V(e)->homeX = e->x.HALF.HI;
+        V(e)->unk_73 = 0;
+        V(e)->pushProgress = 0;
+    }
+    if (em2c_leverTimers[V(e)->side] != 0) {
+        em2c_leverTimers[V(e)->side] = 0;
+    }
+}
+
+void type1_lift(Entity *e) {
+    ObjHippariCheck(e);
+    if (e->subAction == 5) {
+        Entity *player = playerWork[e->type2].entity;
+        if (V(e)->leverState == 0) {
+            player->x.HALF.HI = e->x.HALF.HI + em2c_liftOffsets[player->animationState];
+            player->y.HALF.HI = e->y.HALF.HI + em2c_liftOffsets[player->animationState + 1];
+            V(e)->leverState = 1;
+            e->subtimer = 2;
+        }
+        if (V(e)->side * 2 + 1 == player->animationState >> 1 && player->frame != 0) {
+            em2c_leverMove(e);
+            if (V(e)->leverState == 1) {
+                V(e)->leverState = 2;
+                InitAnimationForceUpdate(e->parent, 0x1c);
+                EnqueueSFX(0xa4);
+            }
+        }
+    } else {
+        if (KnifeApp_isWirelessMode(KnifeApp_getInstance()) != 0 || em2c_leverTimers[V(e)->side] == 0) {
+            e->action = 3;
+            V(e)->leverState = 0;
+        } else {
+            em2c_leverTimers[V(e)->side]--;
+            VL(V(e)->lockEntity)->lockFlags |= V(e)->lockBit;
+            if (e->parent->action != 6 || (VL(V(e)->lockEntity)->lockFlags & 0xc0) == 0xc0) {
+                e->action = 4;
+                e->timer = 0x3c;
+                e->x.HALF.HI += em2c_liftOffsets[V(e)->side];
+                EnqueueSFX(0x12);
+                Entity *fx = GetSetWork(0xf, 3, 0x20);
+                if (fx != NULL) {
+                    ObjPosCopyOfs32(e, fx, em2c_fxXOffsets[V(e)->side] << 16, 0);
+                }
+                Entity *item = GetSetWork(0, em2c_itemDrops[Random() & 7], 1);
+                if (item != NULL) {
+                    item->direction = (((V(e)->side ^ 1) << 4) + 8) | 0x80;
+                    ObjPosCopyOfs32(e, item, em2c_fxXOffsets[V(e)->side] << 16, 0);
+                }
+                if (em2c_leverTimers[V(e)->side] != 0) {
+                    em2c_leverTimers[V(e)->side] = 0;
+                }
+            }
+        }
+        V(e)->leverState = 0;
+    }
+    func_02085d78(e);
+}
+
+void em2c_type1_move(Entity *e) {
+    func_02089524(e);
+    if (V(e)->pushProgress != 0) {
+        e->direction = (V(e)->side << 4) + 8;
+        MoveDir(e);
+        em2c_setdist(e);
+    }
+    func_02085d78(e);
+}
+
+void em2c_type1_vanish(Entity *e) {
+    if (--e->timer == 0) {
+        e->action = 5;
+        e->spriteSettings.b0 = 0;
+        return;
+    }
+    e->spriteSettings.b0 ^= 1;
+}
+
+void em2c_type1_wait_033b38(Entity *e) {
+    if (VL(V(e)->lockEntity)->lockValue != 0x10) {
+        return;
+    }
+    e->action = 1;
+    e->timer = 0x20;
+    e->speed = 0x80;
+    e->spriteSettings.b0 = 1;
+    e->direction = ((V(e)->side ^ 1) << 4) + 8;
+    e->x.HALF.HI = e->parent->x.HALF.HI + em2c_restXOffsets[V(e)->side];
+}
+
+void em2c_type2(Entity *e) {
+    if (e->parent->health != 0) {
+        if (e->action == 0) {
+            e->action = 1;
+            e->spriteSettings.b0 = 1;
+            e->unk_5e.b0 = 1;
+            InitAnimationForceUpdate(e, 0x13);
+        }
+        if (e->type2 >> 4) {
+            kukiRangeSet(e, e->child, VL(e->parent)->lockValue);
+            return;
+        }
+        u8 step = e->type2 & 0xf;
+        Entity *parent = e->parent;
+        e->x.HALF.HI = parent->child->x.HALF.HI + (parent->x.HALF.HI - parent->child->x.HALF.HI) * step / 4;
+        e->y.HALF.HI = parent->child->y.HALF.HI + (parent->y.HALF.HI - parent->child->y.HALF.HI) * step / 4;
+    } else {
+        kukiDieDemoSet(e);
+        PutObjWork(e);
+    }
+}
+
+void em2c_type3(Entity *e) {
+    if (e->action == 0) {
+        e->action = 1;
+        e->unk_5e.b0 = 1;
+        return;
+    }
+    BOOL alive = FALSE;
+    if (e->type2 != 0) {
+        if (VC(e)->chainA != NULL) {
+            kukiMgr(e, VC(e)->chainA);
+            alive = TRUE;
+        }
+        if (VC(e)->chainB != NULL) {
+            kukiMgr(e, VC(e)->chainB);
+            alive = TRUE;
+        }
+        if (VC(e)->chainC != NULL) {
+            kukiMgr(e, VC(e)->chainC);
+            alive = TRUE;
+        }
+    } else {
+        if (VC(e)->chainA != NULL) {
+            ObjPosCopyOfs32(VC(e)->chainA->parent, VC(VC(e)->chainA->parent)->chainA, 0, 1);
+            alive = TRUE;
+        }
+        if (VC(e)->chainB != NULL) {
+            ObjPosCopyOfs32(VC(e)->chainB->parent, VC(VC(e)->chainB->parent)->chainA, 0, 1);
+            alive = TRUE;
+        }
+        if (VC(e)->chainC != NULL) {
+            ObjPosCopyOfs32(VC(e)->chainC->parent, VC(VC(e)->chainC->parent)->chainA, 0, 1);
+            alive = TRUE;
+        }
+    }
+    if (!alive) {
+        PutObjWork(e);
+    }
+}
+
+void em2c_type4(Entity *e) {
+    if (e->action == 0) {
+        e->action = 1;
+        e->spriteSettings.b0 = 1;
+        e->unk_5e.b0 = 1;
+        InitAnimationForceUpdate(e, 0x13);
+    }
+    if (--e->timer != 0) {
+        return;
+    }
+    Entity *fx = GetSetWork(0xf, 1, 0);
+    if (fx != NULL) {
+        ObjPosCopy(e, fx);
+    }
+    PutObjWork(e);
+}
+
+void em2c_leverMove(Entity *e) {
+    Entity *player = playerWork[e->type2].entity;
+    u8 speed = em2c_pushSpeeds[V(e)->side];
+    if (V(e)->pushProgress < 0x30) {
+        s16 px = player->x.HALF.HI;
+        s16 py = player->y.HALF.HI;
+        func_020852f8(player, 0x40, speed);
+        if (px == player->x.HALF.HI && py == player->y.HALF.HI) {
+            return;
+        }
+        s16 dist;
+        if (V(e)->side != 0) {
+            dist = player->x.HALF.HI - px;
+        } else {
+            dist = px - player->x.HALF.HI;
+        }
+        func_020852f8(e, dist << 8, speed);
+        em2c_setdist(e);
+        if (V(e)->pushProgress >= 0x30) {
+            V(e)->pushCount = 0;
+            if (em2c_leverTimers[V(e)->side] != 0) {
+                em2c_leverTimers[V(e)->side] = 0;
+            }
+            em2c_leverDone = 1;
+            return;
+        }
+        if (--e->subtimer == 0) {
+            e->subtimer = 8;
+            EnqueueSFX(0x8b);
+        }
+        return;
+    }
+    if (em2c_pushMasks[V(e)->side] & playerKeysPrev[e->type2]) {
+        if (V(e)->pushCount < 0xf) {
+            V(e)->pushCount++;
+            if (em2c_leverTimers[V(e)->side] != 0) {
+                em2c_leverTimers[V(e)->side] = 0;
+            }
+            return;
+        }
+        VL(V(e)->lockEntity)->lockFlags |= V(e)->lockBit;
+        if (e->parent->action == 6 && (VL(V(e)->lockEntity)->lockFlags & 0xc0) != 0xc0) {
+            em2c_leverTimers[V(e)->side] = 0x4b0;
+            return;
+        }
+        e->action = 4;
+        e->timer = 0x3c;
+        e->x.HALF.HI += em2c_pushXOffsets[V(e)->side];
+        EnqueueSFX(0x12);
+        Entity *fx = GetSetWork(0xf, 3, 0x20);
+        if (fx != NULL) {
+            ObjPosCopyOfs32(e, fx, em2c_fxXOffsets[V(e)->side] << 16, 0);
+        }
+        Entity *item = GetSetWork(0, em2c_itemDrops[Random() & 7], 1);
+        if (item != NULL) {
+            item->direction = (((V(e)->side ^ 1) << 4) + 8) | 0x80;
+            ObjPosCopyOfs32(e, item, em2c_fxXOffsets[V(e)->side] << 16, 0);
+        }
+        return;
+    }
+    if (KnifeApp_isWirelessMode(KnifeApp_getInstance()) == 0) {
+        V(e)->pushCount = 0;
+        return;
+    }
+    if (em2c_leverTimers[V(e)->side] != 0) {
+        em2c_leverTimers[V(e)->side]--;
+    } else {
+        V(e)->pushCount = 0;
     }
 }

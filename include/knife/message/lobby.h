@@ -2,10 +2,7 @@
 #define KNIFE_MESSAGE_LOBBY_H
 
 #include "types.h"
-// engine/player.h and ui/lobby.h declare playerKeysPrev differently; player.h only needs GameState here
-#define playerKeysPrev shim_data_0212c584
 #include "engine/player.h"
-#undef playerKeysPrev
 #include "ui/lobby.h"
 #include "ui/lobby_color_api.h"
 #include "knife/comm/wirelessmanager.h"
