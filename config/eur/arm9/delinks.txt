@@ -1767,11 +1767,7 @@ src/game/map_load.cpp:
 
 src/game/shikake.cpp:
     complete
-    .text       start:0x02021fb0 end:0x02022110
-
-src/game/shikake_3.cpp:
-    complete
-    .text       start:0x02022dfc end:0x02022e1c
+    .text       start:0x02021fb0 end:0x02022e1c
 
 src/game/frontcheck.cpp:
     complete
@@ -3584,11 +3580,7 @@ src/actor/object/set48.cpp:
 
 src/actor/object/set49.cpp:
     complete
-    .text       start:0x0206f680 end:0x0206f750
-
-src/actor/object/set49_2.cpp:
-    complete
-    .text       start:0x0206ffbc end:0x0207005c
+    .text       start:0x0206f680 end:0x0207005c
 
 src/actor/object/set50.cpp:
     complete

@@ -6,11 +6,11 @@
 
 // One 0x18-byte shikake record (data_02134e70 is an array of them). Fields not yet understood are unk_*.
 typedef struct SHIKAKEWORK_ {
-    /* 00 */ u8 unk_00;
-    /* 01 */ u8 unk_01;
-    /* 02 */ u8 state; // 1 while the record takes part in the request check
-    /* 03 */ u8 type; // kind of record: 1 = big block (shikake_bigblock), 2 = func_020227b4
-    /* 04 */ u8 unk_04[2];
+    /* 00 */ u8 unk_00; // shape of the block: 1-4 big block (shikake_bigblock), 5-8 sliding block (func_020227b4)
+    /* 01 */ u8 unk_01; // direction of the push (0, 2, 4 or 6)
+    /* 02 */ u8 state; // number of parts the record waits for (the cell count of the block); 1 is checked by shikake_req_check
+    /* 03 */ u8 type; // number of parts that have reported in so far
+    /* 04 */ u16 layer; // map layer bits (record word & 0xc000)
     /* 06 */ u16 key;
     /* 08 */ Entity *objs[4]; // objects checked by shikake_playercheck
 } SHIKAKEWORK;
@@ -20,9 +20,13 @@ extern u8 data_021348f0; // number of records in data_02134e70
 extern u8 data_02134bb0[];
 extern SHIKAKEWORK data_02134e70[8];
 
-void shikake_bigblock(u32 *record); // 0x02022110, too large for this unit
-void func_020227b4(u32 *record); // 0x020227b4, too large for this unit
+void shikake_bigblock(u32 *record); // 0x02022110 (src/game/shikake_2.cpp)
+void func_020227b4(u32 *record); // 0x020227b4 (src/game/shikake_2.cpp)
 void ShikakeInit(void);
 BOOL shikake_req_check(SHIKAKEWORK *req); // original shikake_req_check(SHIKAKEWORK_*), C++ linkage
+BOOL shikake_playercheck(SHIKAKEWORK *req); // 0x020220c0, original shikake_playercheck(SHIKAKEWORK_*), C++ linkage
+
+// Thumb helper inside the GetCellKind area (0x02083e68, plain symbol): the kind of the cell of a map layer.
+extern "C" u16 func_02083e68(u16 cell, u16 layer);
 
 #endif
