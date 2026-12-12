@@ -6,7 +6,7 @@
 #include "engine/entity.h"
 
 extern "C" {
-void groupSelect_startScanWait(void);
+BOOL groupSelect_startScanWait(void *self);
 }
 
 #endif

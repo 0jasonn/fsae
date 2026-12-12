@@ -34,7 +34,7 @@ void *Knife_Comm_WirelessManager_dtor_WirelessManager_0923b4(void *self);
 BOOL Knife_Comm_WirelessManager_endParent(void *manager);
 int Knife_Comm_WirelessManager_getAID(void *manager);
 void Knife_Comm_WirelessManager_setSendPacket(void *manager, const void *packet);
-void Knife_Comm_WirelessManager_startScan(void *manager, BOOL flag, const u8 *filter);
+BOOL Knife_Comm_WirelessManager_startScan(void *manager, BOOL flag, const u8 *filter);
 BOOL Knife_Comm_WirelessManager_turnOn(void *manager, BOOL on);
 void Knife_Message_selectionDialog_clearFrame(void *self);
 void Knife_Message_selectionDialog_dispFrame(void *self);

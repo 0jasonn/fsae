@@ -10,7 +10,7 @@
 
 // groupSelect_startScanWait() (0x020b0f8c): switches the wireless manager on, waits until it is ready, then starts
 // the scan of the group select screen
-void groupSelect_startScanWait(void) {
+BOOL groupSelect_startScanWait(void *self) {
     void *manager;
     s32 state;
 
@@ -25,5 +25,5 @@ void groupSelect_startScanWait(void) {
             } while (((Knife::Comm::WirelessManager *)(manager))->getState() != 2);
         }
     }
-    Knife_Comm_WirelessManager_startScan(manager, 1, NULL);
+    return Knife_Comm_WirelessManager_startScan(manager, 1, NULL);
 }

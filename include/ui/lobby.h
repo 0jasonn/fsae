@@ -21,21 +21,13 @@ typedef struct S32Table4 {
 
 // Lobby state block (the pointer at +4 of data_02181860). Only the fields the F round 16 files use are named.
 typedef struct LobbyState {
-    union {
-        u8 unk_00[8];
-        struct {
-            u8 unk_00_prefix[4];
-            s8 confirmed[4]; // 0x04: player colour confirmations
-        };
-    };
-    u8 playerFlags[4];          // 0x08: set on a successful colour request
-    union {
-        u8 unk_0c[0x28 - 0x0c];
-        struct {
-            u8 unk_0c_prefix[0x18 - 0x0c];
-            u32 playerAvailability[4]; // 0x18: status panel enabled when at least 6
-        };
-    };
+    s8 colorOwner[4];         // 0x00: per colour slot: the player that took it (0 is free)
+    s8 confirmed[4];          // 0x04: per colour slot: confirmation of the colour
+    s8 playerFlags[4];        // 0x08: set on a successful colour request, per player
+    s8 flagTimer[4];          // 0x0c: counts the frames of the flag (cleared after 0x18)
+    s8 palette[4];            // 0x10: palette of each player
+    u8 linkOk[4];             // 0x14: the player is connected
+    u32 playerAvailability[4]; // 0x18: status panel enabled when at least 6
     s8 phase;                 // 0x28: lobby phase (8 when the connection is done)
     u8 unk_29;
     s16 timer;                // 0x2a: counts down in update_change_filesel, set to 2 by connectCheck
@@ -44,18 +36,21 @@ typedef struct LobbyState {
     u16 recvBits2;            // 0x30: second receive word, latched by lobby_latchRecvBits
     u8 unk_32[0x34 - 0x32];
     u8 *objects;              // 0x34: UI objects of the lobby (+0x58, +0x108 and +0x160 are used by update_colcancel_req_wait)
-    u8 unk_38;
+    s8 objectCount;           // 0x38: number of objects updated per frame
     s8 unk_39;                // 0x39: stage mode, switched on by update_change_stage
     s8 isParent;              // 0x3a: nonzero when the device is the wireless parent
-    u8 playerCount;           // 0x3b: number of players in the group
+    s8 playerCount;           // 0x3b: number of players in the group
     u8 unk_3c[0x9c - 0x3c];
     u16 unk_9c;               // 0x9c: set to 0x8007 by update_change_filesel
-    u8 unk_9e[0xa4 - 0x9e];
+    u16 updateCounter;        // 0x9e
+    u16 linkLevel;            // 0xa0
+    u8 unk_a2[0xa4 - 0xa2];
     s8 unk_a4;                // 0xa4: signed, read as a flag by connectCheck
-    u8 unk_a5;
-    u8 unk_a6;
-    u8 unk_a7;
-    u8 unk_a8[0xb0 - 0xa8];
+    s8 unk_a5;
+    s8 unk_a6;
+    s8 unk_a7;
+    u8 unk_a8[0xac - 0xa8];
+    s8 panelMode[4];          // 0xac
     void *unk_b0;             // 0xb0: blocks freed by subTask_lobby_end
     void *unk_b4;             // 0xb4
     void *unk_b8;             // 0xb8
@@ -76,6 +71,8 @@ extern u8 data_02126a48[];   // vtable of the lobby message object (lobby_msgObj
 
 extern const UIPos2 data_020ded8c; // start position of the link object (x, y in pixels)
 
+extern const UIPos2 data_020ded4c;     // position of the colour panel (x, y in pixels)
+extern const UIPos2 data_020ded54[5];  // [4] is the target of the status panels
 extern const U32Table4 data_020ded94; // shift per player index: 0 0 4 8
 extern const U32Table4 data_020deda4; // shift per player index: 0 0 4 8
 extern const S32Table4 data_020dedb4; // 0 0 2 4
@@ -97,6 +94,14 @@ s32 lobby_updateNone(void);
 void subTask_lobby_end(void);
 s32 update_change_filesel(void);
 s32 update_colno_req_wait(void);
+void lobby_selection_dialogDisp(u32 message, s32 a, u8 b);
+void updateRecvChild(void);
+void check_registered_player(void);
+s32 update_change_stage(void);
+s32 update_recruits_friends(void);
 }
+void lobby_noop(void);
+s32 update_confirm(void);
+s32 update_colcancel_req_wait(void);
 
 #endif

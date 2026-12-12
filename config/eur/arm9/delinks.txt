@@ -5529,6 +5529,10 @@ src/ui/groupselectuiview.cpp:
     complete
     .text       start:0x020afef4 end:0x020b0014
 
+src/ui/groupselectuiview_update.cpp:
+    complete
+    .text       start:0x020b0014 end:0x020b07a4
+
 src/ui/os_blocking_mode.cpp:
     complete
     .text       start:0x020b07a4 end:0x020b07bc
@@ -5600,6 +5604,10 @@ src/ui/dialog_machiuke.cpp:
 src/ui/exchange_savedata.cpp:
     complete
     .text       start:0x020b2a5c end:0x020b2b54
+
+src/ui/lobby_recruits_friends.cpp:
+    complete
+    .text       start:0x020b2b54 end:0x020b32cc
 
 src/ui/lobby_color_request.cpp:
     complete

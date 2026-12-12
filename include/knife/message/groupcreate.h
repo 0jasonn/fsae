@@ -23,7 +23,7 @@ typedef struct GroupCreateCursorPos {
 
 extern const GroupCreateOamRows data_020de77c;
 extern const GroupCreateCursorPos data_020de8ac[];
-extern const s32 data_020de854[2]; // position of the wait dialog object (x, y in pixels)
+extern s32 data_020de854[2]; // position of the wait dialog object (x, y in pixels)
 
 extern u32 opTitleState;
 #include "engine/effect_state.h"
