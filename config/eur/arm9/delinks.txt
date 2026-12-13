@@ -5609,6 +5609,10 @@ src/ui/lobby_recruits_friends.cpp:
     complete
     .text       start:0x020b2b54 end:0x020b32cc
 
+src/ui/lobby_color_choice.cpp:
+    complete
+    .text       start:0x020b32cc end:0x020b3998
+
 src/ui/lobby_color_request.cpp:
     complete
     .text       start:0x020b3998 end:0x020b3a84

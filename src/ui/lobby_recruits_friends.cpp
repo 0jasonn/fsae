@@ -16,11 +16,12 @@
 #include "knife/comm/comm.h"
 #include "knife/message/gamestart.h"
 #include "game/keyread.h"
+#include "game/eff.h"
+#include "engine/subtask_status.h"
 
 #define LOBBY (*(LobbyState **)(data_02181860 + 4))
 #define OBJ(offset) ((UIObject *)(LOBBY->objects + (offset)))
 
-void subtask_setFlag(u32 index, u8 value);
 
 s32 update_recruits_friends(void) {
     void *manager = func_020909c8();

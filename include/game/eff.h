@@ -14,7 +14,7 @@ typedef struct EffWork {
 // Fixed point level word stored by the fade effects (level >> 12) and the state word in data_0217d23c + 0xf8.
 extern s32 data_0217d18c;
 extern u8 data_0217d190[];
-extern u8 data_0217c23c[];
+extern u8 data_0217c23c[0x1000]; // work area up to data_0217d23c (read up to the word at +0xfe0)
 extern u8 data_0217d23c[];
 extern s32 data_0217d334;
 

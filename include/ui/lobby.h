@@ -99,6 +99,7 @@ void updateRecvChild(void);
 void check_registered_player(void);
 s32 update_change_stage(void);
 s32 update_recruits_friends(void);
+s32 update_color_choice(void);
 }
 void lobby_noop(void);
 s32 update_confirm(void);

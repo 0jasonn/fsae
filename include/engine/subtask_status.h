@@ -52,5 +52,6 @@ void subtask_draw_status(const SubtaskStatusDrawArgs *args);
 void subtask_draw_status_clear(void);
 }
 s8 subtask_getFlag(u32 index);
+void subtask_setFlag(u32 index, s8 value);
 
 #endif

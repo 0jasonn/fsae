@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 1064" width="960" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">
 <rect width="100%" height="100%" fill="#0d1117" rx="6"/>
-<text x="12" y="24" fill="#e6edf3" font-size="17" font-weight="600">Four Swords Anniversary Edition (EUR) ARM9: 4899 / 5456 functions decompiled (89.8%, 74.9% of code)</text>
+<text x="12" y="24" fill="#e6edf3" font-size="17" font-weight="600">Four Swords Anniversary Edition (EUR) ARM9: 4900 / 5456 functions decompiled (89.8%, 75.1% of code)</text>
 <rect x="12" y="34" width="12" height="12" fill="#3fb950" rx="2"/><text x="29" y="44" fill="#8b949e" font-size="12">Decompiled (C++)</text>
 <rect x="202" y="34" width="12" height="12" fill="#d29922" rx="2"/><text x="219" y="44" fill="#8b949e" font-size="12">Hand-written assembly (.s)</text>
 <rect x="392" y="34" width="12" height="12" fill="#58a6ff" rx="2"/><text x="409" y="44" fill="#8b949e" font-size="12">TwlSDK / runtime</text>
@@ -459,10 +459,8 @@
 <rect x="585.54" y="882" width="30.68" height="12" fill="#30363d"/>
 <rect x="616.22" y="882" width="83.77" height="12" fill="#3fb950"/>
 <rect x="699.99" y="882" width="26.20" height="12" fill="#30363d"/>
-<rect x="726.19" y="882" width="186.16" height="12" fill="#3fb950"/>
-<rect x="912.35" y="882" width="47.65" height="12" fill="#30363d"/>
-<rect x="0.00" y="896" width="102.31" height="12" fill="#30363d"/>
-<rect x="102.31" y="896" width="111.70" height="12" fill="#3fb950"/>
+<rect x="726.19" y="882" width="233.81" height="12" fill="#3fb950"/>
+<rect x="0.00" y="896" width="214.01" height="12" fill="#3fb950"/>
 <rect x="214.01" y="896" width="25.17" height="12" fill="#30363d"/>
 <rect x="239.17" y="896" width="33.44" height="12" fill="#3fb950"/>
 <rect x="272.61" y="896" width="266.83" height="12" fill="#30363d"/>

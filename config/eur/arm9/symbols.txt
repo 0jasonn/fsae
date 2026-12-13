@@ -4374,7 +4374,7 @@ _Z20subtask_draw_oam_effllll10GXOamShapeP9GXOamAttr11GXOamEffect kind:function(a
 _Z20subtask_draw_oam_youlllP9GXOamAttr kind:function(arm,size=0x2c) addr:0x0209ceb8
 _Z21subtask_draw_oam_linkllP19NNSG2dCellAnimationP9GXOamAttrl kind:function(arm,size=0x84) addr:0x0209cee4
 _Z19subtask_redraw_textl kind:function(arm,size=0x10) addr:0x0209cf68
-_Z15subtask_setFlagmh kind:function(arm,size=0x10) addr:0x0209cf78
+_Z15subtask_setFlagma kind:function(arm,size=0x10) addr:0x0209cf78
 _Z15subtask_getFlagm kind:function(arm,size=0x10) addr:0x0209cf88
 subtask_draw_player_status kind:function(arm,size=0x190) addr:0x0209cf98
 _Z29subtask_draw_status_wallpaperll kind:function(arm,size=0x568) addr:0x0209d128

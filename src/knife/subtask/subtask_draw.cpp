@@ -2,6 +2,7 @@
 #include "global.h"
 #include "knife/subtask/subtask.h"
 #include "game/setbg.h"
+#include "engine/subtask_status.h"
 
 // Subtask draw helpers, 0x0209ca38 to 0x0209cd18 (subtask_draw_ice_key is in subtask_draw.cpp).
 // Each one writes the background cells of one item icon for the given mode.
@@ -161,7 +162,7 @@ void subtask_redraw_text(s32 index) {
 }
 
 // subtask_setFlag (0x0209cf78): stores a byte in the subtask flag table.
-void subtask_setFlag(u32 index, u8 value) {
+void subtask_setFlag(u32 index, s8 value) {
     data_0217d1b4[index] = value;
 }
 
