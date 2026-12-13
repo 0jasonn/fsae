@@ -1,0 +1,65 @@
+// Matching note: The table must be const (loads hoist above the e->x store, so the table arm branches into the shared x/y store tail) and read as data[i], data[i + 1] with an int index.
+#include "engine/functions.h"
+#include "global.h"
+#include "actor/object/rc_yuka.h"
+#include "engine/map_state.h"
+
+extern const s16 data_020d9f50[]; // child target positions, pairs of (x, y)
+
+void rc_move(Entity *e) {
+    Entity *child;
+    u8 *parentState;
+    s32 value;
+
+    if (KnifeApp_isWirelessMode(KnifeApp_getInstance()) == 0) {
+        if (e->type2 == *Knife_Single_SinglePlay_GetInstance()) {
+            e->spriteSettings.b0 = 0;
+            return;
+        }
+    }
+    child = e->child;
+    parentState = (u8 *)e->parent + 0x60;
+    value = parentState[e->type2 + 8];
+    if (value != 0xff) {
+        if (value & 1) {
+            int i = value & 0xe;
+            e->x.HALF.HI = data_020d9f50[i];
+            e->y.HALF.HI = data_020d9f50[i + 1];
+        } else {
+            switch (value) {
+            case 0:
+                e->x.HALF.HI = child->x.HALF.HI - mapState.scrollX;
+                e->y.HALF.HI = 6;
+                break;
+            case 2:
+                e->x.HALF.HI = 0xfa;
+                e->y.HALF.HI = child->y.HALF.HI - mapState.scrollY;
+                break;
+            case 4:
+                e->x.HALF.HI = child->x.HALF.HI - mapState.scrollX;
+                e->y.HALF.HI = 0xba;
+                break;
+            case 6:
+                e->x.HALF.HI = 6;
+                e->y.HALF.HI = child->y.HALF.HI - mapState.scrollY;
+                break;
+            }
+        }
+        if (e->y.HALF.HI < 6) {
+            e->y.HALF.HI = 6;
+        }
+        if (e->y.HALF.HI > 0xba) {
+            e->y.HALF.HI = 0xba;
+        }
+        if (e->x.HALF.HI < 6) {
+            e->x.HALF.HI = 6;
+        }
+        if (e->x.HALF.HI > 0xfa) {
+            e->x.HALF.HI = 0xfa;
+        }
+        e->spriteSettings.b0 = 2;
+    } else {
+        e->spriteSettings.b0 = 0;
+    }
+    UpdateAnimationSingleFrame(e);
+}

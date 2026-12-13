@@ -32,6 +32,7 @@
     func_0218b768 = 0x0218b768;
     func_0218ac04 = 0x0218ac04;
     func_0218b0e4 = 0x0218b0e4;
+    data_021bfae0 = 0x021bfae0;
     data_021bfb04 = 0x021bfb04;
     data_021bfb08 = 0x021bfb08;
     /* Targets of the thumb wrappers at 0x0200de08-0x0200dedc (outside the linked image). */

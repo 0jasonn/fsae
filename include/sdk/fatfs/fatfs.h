@@ -92,7 +92,7 @@ typedef struct FatfsState {
 } FatfsState;
 
 extern FatfsState data_021277e0;
-extern FatfsRequest *data_020dfb3c;      // command buffer memory: two request buffers back to back
+extern FatfsRequest *const data_020dfb3c;     // command buffer memory: two request buffers back to back
 
 #ifdef __cplusplus
 extern "C" {

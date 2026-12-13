@@ -24,6 +24,8 @@ typedef struct PairBufferHeader {
 
 extern PairBlock data_02129cac;
 extern u64 data_02129cb8; // copy of the first 8 bytes of the pair buffer taken by Pair_Commit
+// Title ID of the previous application (outside the ARM9 image, an absolute linker symbol at 0x021bfae0).
+extern u64 data_021bfae0;
 
 // The deliver-argument module (0x02019c0c .. 0x02019d08): Pair_Restore, OS_DisableMainExArena (clears flags; the dsd name
 // does not fit what it does), Pair_GetIfEnabled, OS_IsValidDeliverArg.

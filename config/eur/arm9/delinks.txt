@@ -445,6 +445,10 @@ src/sdk/fatfs/stdconv_table_wrap.c:
     complete
     .text       start:0x0200df70 end:0x0200df7c
 
+src/sdk/fatfs/fatfs_init_request.c:
+    complete
+    .text       start:0x0200df7c end:0x0200e000
+
 src/sdk/fatfs/fatfs_pxi.c:
     complete
     .text       start:0x0200e000 end:0x0200e060
@@ -913,6 +917,10 @@ src/sdk/gx/gx_ext_load.c:
     complete
     .text       start:0x02014034 end:0x020144cc
 
+src/sdk/gx/gx_begin_load_tex.c:
+    complete
+    .text       start:0x020144cc end:0x02014528
+
 src/sdk/gx/gx_tex_load.c:
     complete
     .text       start:0x02014528 end:0x02014858
@@ -1320,6 +1328,10 @@ src/sdk/os/os_halt.c:
 src/sdk/os/os_event.c:
     complete
     .text       start:0x02019e64 end:0x02019fa0
+
+src/sdk/os/os_prev_title_id.c:
+    complete
+    .text       start:0x02019fa0 end:0x0201a064
 
 src/sdk/pxi/engine_relay.c:
     complete
@@ -3190,6 +3202,10 @@ src/actor/object/rader.cpp:
     complete
     .text       start:0x0206305c end:0x02063450
 
+src/actor/object/rc_move.cpp:
+    complete
+    .text       start:0x02063450 end:0x020635bc
+
 src/actor/object/set11.cpp:
     complete
     .text       start:0x020635bc end:0x020637f4
@@ -3782,9 +3798,17 @@ src/ui/stagesel.cpp:
     complete
     .text       start:0x020781e8 end:0x020784d8
 
+src/ui/ssel_pause_dialog.cpp:
+    complete
+    .text       start:0x020784d8 end:0x0207852c
+
 src/ui/stagesel_init.cpp:
     complete
     .text       start:0x02078638 end:0x02079194
+
+src/ui/stagesel_tenku.cpp:
+    complete
+    .text       start:0x02079194 end:0x02079370
 
 src/ui/stagesel_exit.cpp:
     complete
