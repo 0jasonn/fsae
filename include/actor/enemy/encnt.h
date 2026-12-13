@@ -2,6 +2,7 @@
 #define ACTOR_ENEMY_ENCNT_H
 
 #include "engine/player.h"
+#include "actor/object/frontcheck.h" // cellDeltaTable
 
 // One record per spawn slot (encntEntries).
 typedef struct ENCNT_ { // original name ENCNT_
@@ -86,7 +87,6 @@ extern const EncntPosFunc encntPosFuncs[];
 
 extern const s16 trigTable[];       // direction table, 8 steps per direction, quarter-wave offset at +0x40
 #include "engine/bg_buff.h"           // occupancy grids: data_02158fa0.attr, data_02163fa4.attr
-extern const s16 cellDeltaTable[];       // four cell offsets for the neighbour test
 extern const s8 data_020d4170[];        // step table, x and y per entry
 
 #include "engine/map_state.h"

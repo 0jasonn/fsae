@@ -272,7 +272,6 @@ void SetMoveBlockByKind(Entity *e, u8 mode, s32 kind, u16 cell) {
     }
 }
 
-extern const s16 cellDeltaTable[]; // cell step per direction, indexed by direction >> 3
 extern u16 data_0213493c[4]; // cell of the block each player is pushing (0xffff none)
 
 // setmoveblock (0x02023608): player e pushes a block from the cell `cell` in direction `mode`. If the cell it moves to

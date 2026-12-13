@@ -13,7 +13,7 @@ extern u16 data_020ddaac[4];    // key masks per facing (UpdateNear), second cop
 extern s16 data_020ddac4[];     // 12 pixel offsets
 extern s16 data_020ddad4[];     // 8 pixel offsets
 extern s16 data_020ddae4[];     // 16 pixel offsets
-extern s16 data_020ddaf4[];     // 18 pixel offsets
+extern const s16 data_020ddaf4[]; // 18 pixel offsets (const: the scheduler hoists its loads above the stores, UpdateFormationMode)
 extern s16 data_020ddb04[];     // 18 pixel offsets indexed by animationState
 extern s16 data_020ddb14[];     // 12 pixel offsets indexed by animationState
 

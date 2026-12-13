@@ -2,6 +2,7 @@
 #define ACTOR_OBJECT_DOOR_H
 
 #include "engine/functions.h"
+#include "actor/object/frontcheck.h" // cellDeltaTable
 
 // Door actor fields past the shared Entity header.
 typedef struct Vars_Door {
@@ -19,7 +20,6 @@ typedef struct SrchEntry {
     u16 fourth;
 } SrchEntry;
 
-extern const s16 cellDeltaTable[];      // cell step per kind (x 4 kinds)
 extern const SrchEntry data_020d9324[]; // cells to look for, per kind
 
 void srchDoor(Entity *e);   // 0x02061d0c

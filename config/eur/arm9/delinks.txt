@@ -595,7 +595,7 @@ src/sdk/fs/fs_archive_resource.c:
 
 src/sdk/fs/fs_space.c:
     complete
-    .text       start:0x02010a28 end:0x02010aac
+    .text       start:0x02010970 end:0x02010aac
 
 src/sdk/fs/fs_file_length.c:
     complete

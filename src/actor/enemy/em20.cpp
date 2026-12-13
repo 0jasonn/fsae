@@ -209,8 +209,6 @@ void kamen_tenmetsu(Entity *e) {
     }
 }
 
-extern const u8 cellDeltaTable[];
-
 int func_02083d4c(u16 cell, u16 layer);                       // thumb helper, C++ linkage (_Z13func_02083d4ctt)
 
 // dushInitCheck (0x0203ed84): 1 when none of the four cells ahead is blocked.
