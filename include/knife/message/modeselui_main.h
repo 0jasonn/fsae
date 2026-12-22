@@ -10,6 +10,7 @@
 #include "ui/widget/uiobject.h"
 #include "game/clamp_api.h"
 #include "game/fs_api.h"
+#include "knife/subtask/subtask_dialog.h"
 
 // Rows of the mode select screen: three pairs (selected, normal) of OAM or UIObject indices (rodata)
 typedef struct ModeSelRows {
@@ -40,7 +41,6 @@ extern u16 data_0212c510;
 extern "C" {
 s32 modeSelUIView_updateMain(void *self);
 void subtask_dialogDelete(void);
-void func_020ac038(s32 a, s32 b, s32 c, s32 d);
 }
 
 #endif

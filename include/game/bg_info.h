@@ -56,7 +56,6 @@ extern void *data_02124970;   // pointer to the message system block (+0x450: 0x
 extern u8 data_0217d56c[];    // redraw state (bss): +0x04 text object, +0x08 language, +0x0c render targets (0x68 each)
 extern u8 data_0217d594[];    // text renderer of the redraw (bss), +0x50 four arguments
 
-extern u8 data_0217e604[]; // dialog clear block (bss), see subtask_dialog.cpp
 extern u8 data_02117e60[]; // word written by subtask_dialogDelete
 
 #endif

@@ -12,7 +12,7 @@ extern "C" {
 // 1 << shiftX cells wide and 1 << shiftY cells high.
 u32 func_020c5180(u32 cellX, u32 cellY, u32 widthCells, u32 heightCells, u32 shiftX, u32 shiftY);
 // Fills the rectangle (startX, startY, countX, countY) of one cell with the fill word (canvasDepth 4 or 8).
-void func_020c5284(u8 *dst, s32 startX, s32 startY, s32 countX, s32 countY, u32 fill, s32 canvasDepth);
+void CanvasCell_FillRect(u8 *dst, s32 startX, s32 startY, s32 countX, s32 countY, u32 fill, s32 canvasDepth);
 // Blits one glyph clipped to the cell that starts at info->dst (the twin of LetterChar).
 void func_020c53b4(LC_INFO *info);
 // Linear layout: stride in cells is stored at canvas +0x10.

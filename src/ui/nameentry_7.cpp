@@ -38,13 +38,13 @@ void nameEntryUIView_clampGroup(void *self, s8 *group) {
 extern "C" {
 void nameEntryUIView_moveOut(void *self);
 void fsCreateFile(s32 a);
-extern "C" void func_020ac038(s32 a, s32 b, s32 c, s32 d);
 void subtask_dialogDelete(void);
 extern "C" void clearSaveData(s32 a);
 }
 
 extern u8 data_021806f0[];
 #include "engine/multisio_save.h"
+#include "knife/subtask/subtask_dialog.h"
 
 // Copies the entered name to the selected save slot and starts the registration delay.
 void nameEntryUIView_entryCheck(void *self) {
@@ -67,7 +67,7 @@ void nameEntryUIView_entryCheck(void *self) {
         } while (i < (u32)*(volatile s8 *)(obj + 0x42));
     }
 copyDone:
-    func_020ac038(8, 0, 0, 0);
+    subtask_dialogCreate(8, 0, 0, 0);
     obj[0x49] = 5;
     obj[0x43] = 0x1e;
 }
@@ -92,7 +92,7 @@ void nameEntryUIView_entry_regist(void *self) {
     subtask_dialogDelete();
     if (data_021350b0[sel].status != 0) {
         clearSaveData(sel);
-        func_020ac038(6, 0, 0, 0);
+        subtask_dialogCreate(6, 0, 0, 0);
         obj[0x49] = 6;
         obj[0x4e] = 0x78;
     } else {

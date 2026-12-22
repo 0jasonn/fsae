@@ -10,7 +10,7 @@ extern "C" void ResPlayer_SeekAndRefresh(void *entry, s32 value);
 s8 subtask_getFlag(u32 index);
 #include "ui/lobby_color_api.h"
 #include "ui/groupselectuiview.h"
-extern "C" void func_020ac038(s32, s32, void *, void *);
+#include "knife/subtask/subtask_dialog.h"
 
 #define LOBBY (*(LobbyState **)(data_02181860 + 4))
 
@@ -58,7 +58,7 @@ s32 update_confirm(void) {
             func_0202809c();
             *(s32 *)(*(u8 **)(LOBBY->objects + 0x15c) + 0x14) = zero;
             ResPlayer_SeekAndRefresh(*(void **)(LOBBY->objects + 0x15c), zero);
-            func_020ac038(9, (LOBBY->isParent + 1) & 0xff, LOBBY->unk_b8, pauseDialogBuffer);
+            subtask_dialogCreate(9, (LOBBY->isParent + 1) & 0xff, LOBBY->unk_b8, pauseDialogBuffer);
             LOBBY->phase = 5;
             LOBBY->unk_39 = zero;
             LOBBY->timer = zero;

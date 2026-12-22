@@ -133,12 +133,12 @@ void groupSelectUIView::update(void) {
             case 2:
                 state = 9;
                 waitFrames = 0;
-                func_020ac038(0xc, 0, 0, 0);
+                subtask_dialogCreate(0xc, 0, 0, 0);
                 break;
             case 3:
                 state = 9;
                 waitFrames = 0;
-                func_020ac038(0xe, 0, 0, 0);
+                subtask_dialogCreate(0xe, 0, 0, 0);
                 break;
             default:
                 state = 1;
@@ -173,13 +173,13 @@ void groupSelectUIView::update(void) {
         if (scanFlag != 0) {
             switch (Knife_Comm_WirelessManager_getConnectResult(manager)) {
             case 2:
-                func_020ac038(0xc, 0, 0, 0);
+                subtask_dialogCreate(0xc, 0, 0, 0);
                 break;
             case 3:
-                func_020ac038(0xe, 0, 0, 0);
+                subtask_dialogCreate(0xe, 0, 0, 0);
                 break;
             default:
-                func_020ac038(0xd, 0, 0, 0);
+                subtask_dialogCreate(0xd, 0, 0, 0);
                 break;
             }
             scanFlag = 0;

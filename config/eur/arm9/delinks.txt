@@ -5494,7 +5494,7 @@ src/ui/fileselui_thunk.cpp:
 
 src/knife/subtask/subtask_dialog.cpp:
     complete
-    .text       start:0x020ac308 end:0x020ac3d0
+    .text       start:0x020ac038 end:0x020ac3d0
 
 src/game/resource_2.cpp:
     complete
@@ -5763,6 +5763,10 @@ src/ui/lobby_displink.cpp:
 src/ui/lobby_5.cpp:
     complete
     .text       start:0x020b4e60 end:0x020b4f00
+
+src/ui/widget/ntpg_layout.cpp:
+    complete
+    .text       start:0x020b4f00 end:0x020b51c8
 
 src/ui/lobby_ptrarray.cpp:
     complete
@@ -6755,6 +6759,10 @@ src/knife/message/textbox_measure_block.cpp:
 src/knife/message/text_box_3.cpp:
     complete
     .text       start:0x020c5268 end:0x020c5284
+
+src/knife/message/canvas_cell_fill.cpp:
+    complete
+    .text       start:0x020c5284 end:0x020c53b4
 
 src/engine/record_init.cpp:
     complete

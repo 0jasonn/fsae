@@ -34,7 +34,6 @@ void MachiukeStart(void);
 extern "C" {
 void groupCreateUIView_update(GroupCreateUIView *self);
 s32 Knife_Comm_WirelessManager_getConnectResult(void *manager);
-void func_020ac038(s32 a, s32 b, s32 c, s32 d);
 void subtask_dialogDelete(void);
 }
 

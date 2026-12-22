@@ -32,15 +32,15 @@ typedef struct NTPGLayout {
     void **resources;
 } NTPGLayout;
 
-typedef struct NTPGSource NTPGSource;
-typedef struct NTPGSourceVTable {
-    void *reserved[2];
-    void *(*find)(NTPGSource *self, u32 kind, const char *name);
-} NTPGSourceVTable;
-struct NTPGSource {
-    const NTPGSourceVTable *vtable;
+// Resource provider of a layout: slot 2 finds a resource of a type by its name, slot 3 loads it
+class NTPGSource {
+public:
+    virtual void *classInfo(void);
+    virtual void release(void);
+    virtual void *find(u32 kind, const char *name);
+    virtual void *load(u32 kind, const char *name);
 };
 
-extern "C" BOOL func_020b4f00(NTPGLayout *self, void *holder, NTPGFile *resource, NTPGSource *source);
+extern "C" BOOL Layout_build(NTPGLayout *self, void *holder, NTPGFile *resource, NTPGSource *source);
 
 #endif
