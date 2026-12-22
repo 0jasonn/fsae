@@ -5782,7 +5782,7 @@ src/ui/lobby_ptrarray.cpp:
 
 src/ui/lobby_10.cpp:
     complete
-    .text       start:0x020b5214 end:0x020b5264
+    .text       start:0x020b5214 end:0x020b52f8
 
 src/ui/lobby_11.cpp:
     complete
