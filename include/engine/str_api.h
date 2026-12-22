@@ -5,8 +5,12 @@
 
 #include "engine/entity.h"
 
+#ifdef __cplusplus
 extern "C" {
+#endif
 u32 Str_Length(const u8 *str);
+#ifdef __cplusplus
 }
+#endif
 
 #endif

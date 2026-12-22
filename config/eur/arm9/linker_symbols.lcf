@@ -61,6 +61,7 @@
     /* Compiler-generated double multiply and equality helpers. */
     _dmul = 0x0200d1e0;
     _deq = 0x0200d5e0;
+    _dls = 0x0200d544;
     /* Provisional names for the empty range table's coincident boundaries. */
     RangeTableStart = 0x020c8cfc;
     RangeTableEnd = 0x020c8cfc;

@@ -177,6 +177,10 @@ src/engine/decnum_round.cpp:
     complete
     .text       start:0x02006e14 end:0x02006f28
 
+src/sdk/msl/msl_printf_float.c:
+    complete
+    .text       start:0x02006f28 end:0x02007638
+
 src/engine/stream.cpp:
     complete
     .text       start:0x02007ee8 end:0x02007f58
@@ -232,6 +236,10 @@ src/sdk/msl/msl_wprintf_longlong.c:
 src/engine/decnum_round_2.cpp:
     complete
     .text       start:0x02009274 end:0x02009388
+
+src/sdk/msl/msl_wprintf_float.c:
+    complete
+    .text       start:0x02009388 end:0x02009980
 
 src/knife/message/wstr_format.cpp:
     complete
@@ -6252,6 +6260,10 @@ src/ui/widget/menu_6.cpp:
     complete
     .text       start:0x020bdfc0 end:0x020be00c
 
+src/ui/widget/menu_load_manual.cpp:
+    complete
+    .text       start:0x020be00c end:0x020be0c4
+
 src/ui/widget/menu_21.cpp:
     complete
     .text       start:0x020be0c4 end:0x020be128
@@ -6678,7 +6690,7 @@ src/engine/bg_char.cpp:
 
 src/engine/bg_load.cpp:
     complete
-    .text       start:0x020c4bac end:0x020c4c74
+    .text       start:0x020c4b44 end:0x020c4c74
 
 src/engine/bg_clip.cpp:
     complete

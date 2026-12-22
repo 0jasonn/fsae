@@ -5,7 +5,6 @@
 // TODO(headers): this declaration of RectSpan_create differs from the shared one (ui/widget/uiobj_create.h returns
 // void *); see the header restructure report.
 extern "C" s32 RectSpan_create(void *ref);
-extern u8 data_02127178[];
 // TODO(headers): this declaration of RectSpan_callAndMore differs from the shared one;
 // see the header restructure report.
 extern "C" void RectSpan_callAndMore(s32 value, void *data, void *obj, void *ref);

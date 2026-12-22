@@ -1,15 +1,44 @@
 #include "engine/functions.h"
 #include "global.h"
 #include "engine/bg_load.h"
+#include "sdk/mi/mi_memory.h"
 
 extern "C" void BgChar_Load(s32 screen, void *charData, void *rect);
 extern "C" void BgScreen_Load(s32 screen, BgLoadInfo *info);
 
+// BgRect_Copy8 (provisional name): copies height rows of width bytes from the BG load block into dstVram. Source rows
+// are widthPx >> 3 bytes apart and destination rows are dstWidth bytes apart; the copy starts at (dstX, dstY) in the
+// destination and at (srcX, srcY) in the source.
+void BgRect_Copy8(u8 *dstVram, BgLoadInfo *src, s32 srcX, s32 srcY, int dstX, int dstY, int dstWidth, s32 width,
+                   s32 height) {
+    u32 stride;
+    s32 row;
+    s32 endRow;
+    u32 dstOffset;
+    u32 srcOffset;
+    u8 *srcPtr;
+    u8 *dstPtr;
+    u32 copyBytes;
+
+    stride = (src++)->widthPx;
+    dstOffset = dstY * dstWidth + dstX;
+    row = srcY;
+    stride >>= 3;
+    srcOffset = row * stride + srcX;
+    endRow = row + height;
+    copyBytes = width;
+    srcPtr = (u8 *)src + srcOffset;
+    dstPtr = dstVram + dstOffset;
+    for (; row < endRow; row++) {
+        MI_CpuCopy8(srcPtr, dstPtr, copyBytes);
+        srcPtr += stride;
+        dstPtr += dstWidth;
+    }
+}
+
 // BgRect_Copy16 (provisional name): copies rowCount rows of copyCount halfwords from the BG load block into dstBase. Source
 // rows are widthPx >> 3 halfwords apart and destination rows are dstPitch halfwords apart; the copy starts at (dstX, dstY)
 // in the destination and at row srcRow of the source.
-extern "C" void BgRect_Copy16(u16 *dstBase, BgLoadInfo *src, u32 srcOffset, s32 srcRow, u32 dstX, u32 dstY, u32 dstPitch,
-                              u32 copyCount, s32 rowCount);
 void BgRect_Copy16(u16 *dstBase, BgLoadInfo *src, u32 srcOffset, s32 srcRow, u32 dstX, u32 dstY, u32 dstPitch,
                        u32 copyCount, s32 rowCount) {
     u32 stride;
