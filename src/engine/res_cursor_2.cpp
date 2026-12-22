@@ -47,7 +47,7 @@ s32 ResCursor_InitRange(u8 *cursor) {
     }
     *(u32 *)(cursor + 4) = *(u32 *)cursor;
     *(u32 *)(cursor + 0x10) = 0;
-    return func_020c323c(cursor);
+    return ResCursor_Tick(cursor, 0);
 }
 
 // ResCursor_SetTableAndInit (ResCursor_SetTableAndInit, provisional name): stores the table at +0x1c and runs ResCursor_InitRange.

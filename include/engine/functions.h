@@ -85,7 +85,6 @@ void Menu_setupHardware(void *self, const void *setup);
 void Menu_Create(void *self, void *bufA, s32 bufB, s32 arg5, u16 arg6);
 s32 func_020c0f90(s32 index, u32 flags, void *record, s32 flag, void **out);
 void ResChunk_RelocateKNBA(u8 *body);
-s32 func_020c323c(u8 *cursor);
 void OamRing_ResetAll(void);
 void OamRing_Alloc(void *dst, s32 value, s32 size, s32 flag);
 void func_020c3b94(void *a, s32 b, s32 c, s32 *d);

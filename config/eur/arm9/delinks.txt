@@ -969,6 +969,10 @@ src/sdk/gx/gx_vramcnt_lcdc.c:
     complete
     .text       start:0x02014858 end:0x020148f0
 
+src/sdk/gx/gx_set_bank_for_bg.c:
+    complete
+    .text       start:0x020148f0 end:0x02014af4
+
 src/sdk/gx/gx_set_bank_for_obj.c:
     complete
     .text       start:0x02014af4 end:0x02014c24
@@ -1080,6 +1084,10 @@ src/sdk/mi/mi_card_dma.c:
 src/sdk/mi/mi_cache_init.c:
     complete
     .text       start:0x020166e4 end:0x02016900
+
+src/sdk/mi/mi_cache_read.c:
+    complete
+    .text       start:0x02016900 end:0x02016a84
 
 src/sdk/mi/mi_load_cache.c:
     complete
@@ -1497,6 +1505,10 @@ src/sdk/tp/tp.c:
 src/sdk/tp/tp_sampling.c:
     complete
     .text       start:0x0201c3e0 end:0x0201c490
+
+src/sdk/tp/tp_calc.c:
+    complete
+    .text       start:0x0201c490 end:0x0201c67c
 
 src/sdk/tp/tp_calibrate.c:
     complete
@@ -6731,6 +6743,10 @@ src/engine/res_cursor_advance.cpp:
 src/engine/res_cursor.cpp:
     complete
     .text       start:0x020c31f8 end:0x020c323c
+
+src/engine/res_cursor_tick.cpp:
+    complete
+    .text       start:0x020c323c end:0x020c33d0
 
 src/engine/res_cursor_2.cpp:
     complete

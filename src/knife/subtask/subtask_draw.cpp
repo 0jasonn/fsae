@@ -1,4 +1,5 @@
 #include "engine/functions.h"
+#include "engine/res_player_api.h"
 #include "global.h"
 #include "knife/subtask/subtask.h"
 #include "game/setbg.h"

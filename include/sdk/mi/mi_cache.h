@@ -33,6 +33,9 @@ extern u32 data_02129880;
 extern "C" {
 #endif
 void MI_InitCache(MiCache *cache, u32 blockSize, u8 *buffer, u32 bufferSize);
+// Copies length bytes at offset of the cached data into buffer (which may be NULL to only touch the blocks); FALSE when
+// blocks had to be queued for loading
+BOOL MI_ReadCache(MiCache *cache, void *buffer, u32 offset, u32 length);
 void func_02016788(MiCache *cache, u32 firstBlock, u32 mask); // queues blocks firstBlock + bit for every bit of mask
 void MI_LoadCache(MiCache *cache, MiCacheReader *reader);
 #ifdef __cplusplus

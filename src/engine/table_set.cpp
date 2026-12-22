@@ -1,12 +1,10 @@
 #include "engine/functions.h"
+#include "engine/res_player_api.h"
 #include "global.h"
 #include "types.h"
 #include "engine/table_entry.h"
 #include "engine/table_set_api.h"
 
-// TODO(headers): this declaration of ResPlayer_AdvanceAndRefresh differs from the shared one;
-// see the header restructure report.
-extern "C" void ResPlayer_AdvanceAndRefresh(void *entry, s32 value);
 // TODO(headers): this declaration of ResPlayer_SeekAndRefresh differs from the shared one;
 // see the header restructure report.
 extern "C" void ResPlayer_SeekAndRefresh(void *entry, s32 value);

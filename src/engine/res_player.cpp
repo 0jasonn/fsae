@@ -119,11 +119,10 @@ void ResPlayer_SetCursorTableAndRefresh(u8 *player, u8 *cursorTable) {
     ResPlayer_Refresh(player);
 }
 
-// ResPlayer_AdvanceAndRefresh (provisional name): when func_020c323c on the player succeeds, ResPlayer_Refresh.
-extern "C" void ResPlayer_AdvanceAndRefresh(u8 *player);
-void ResPlayer_AdvanceAndRefresh(u8 *player) {
-    if (func_020c323c(player) != 0) {
-        ResPlayer_Refresh(player);
+// ResPlayer_AdvanceAndRefresh (provisional name): when ResCursor_Tick changes the frame, ResPlayer_Refresh.
+void ResPlayer_AdvanceAndRefresh(void *player, s32 frames) {
+    if (ResCursor_Tick((u8 *)player, frames) != 0) {
+        ResPlayer_Refresh((u8 *)player);
     }
 }
 
