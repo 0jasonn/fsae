@@ -425,6 +425,10 @@ src/sdk/runtime/runtime_dsub.c:
     complete
     .text       start:0x0200ce2c end:0x0200d1e0
 
+src/sdk/runtime/runtime_dmul.c:
+    complete
+    .text       start:0x0200d1e0 end:0x0200d544
+
 src/engine/fp_compare.cpp:
     complete
     .text       start:0x0200d544 end:0x0200d6f8
