@@ -16,6 +16,7 @@
 #include "ui/widget/baseduiview.h"
 #include "ui/widget/uiobject.h"
 #include "knife/comm/wirelessmanager.h"
+#include "knife/message/rtinfo.h"
 
 // Text handle of Knife::Message::Text (handle, string and kind)
 typedef struct KnifeMsgText {
@@ -24,7 +25,7 @@ typedef struct KnifeMsgText {
     u32 kind;
 } KnifeMsgText;
 
-class groupSelectUIView : public basedUIView {
+class groupSelectUIView : public basedUIView, public Knife::Message::IExTextGetter {
 public:
     // One room slot (0x20 bytes). The first six bytes are the id of the room.
     struct RoomInfo {
@@ -63,7 +64,7 @@ public:
     void noop(void);
     void viewDidDisapper(void);
 
-    u8 unk_30[0x34 - 0x30];
+    // 0x30: vptr of the IExTextGetter base (the text renderer asks the view for its strings)
     RoomInfo slots[4];    // 0x34: the room slots, see RoomInfo
     RoomInfo *rooms[4];   // 0xb4: room list, roomCount entries
     const void *connectTarget; // 0xc4: scan result of the room wirelessStartAsChild picked, compared by update

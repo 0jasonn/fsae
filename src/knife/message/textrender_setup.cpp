@@ -23,6 +23,6 @@ void Knife_Message_TextRender_setupFromMsgScrn(KnifeTextRender *self, const Text
     *(void **)((u8 *)self + 0x20) = font;
     *(u32 *)((u8 *)self + 0x24) = 1;
     *(u32 *)((u8 *)self + 0x28) = 1;
-    func_020c6008(info->screenBuffer, width, height, 0, 0, 0x20, charInfo & 0x3ff, charInfo >> 12);
+    TileMap_FillSequential(info->screenBuffer, width, height, 0, 0, 0x20, charInfo & 0x3ff, charInfo >> 12);
     Knife_Message_TextRender_setup(self);
 }

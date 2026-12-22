@@ -27,6 +27,7 @@ typedef struct FileSelUIView {
 } FileSelUIView;
 
 extern "C" {
+void fileSelUIView_initialize(FileSelUIView *self);
 void fileSelUIView_errorFileInit(void *self);
 void fileSelUIView_serialize(FileSelUIView *self, u8 **buf);
 void fileSelUIView_deserialize(FileSelUIView *self, u8 **buf);

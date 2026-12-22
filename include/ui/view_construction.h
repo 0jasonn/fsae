@@ -2,6 +2,7 @@
 #define UI_VIEW_CONSTRUCTION_H
 
 #include "ui/widget/baseduiview.h"
+#include "ui/fileselui_view.h"
 
 // Guard words shared by the original UI translation unit's local static views.
 struct UIViewConstructionGuards {
@@ -13,6 +14,8 @@ struct UIViewConstructionGuards {
     u32 fileSelectRoot;
     u32 fileSelectChild;
     u32 groupCreateChild;
+    u8 unk_20[0x50 - 0x20];       // 0x20
+    basedUIView fileSelectBase;   // 0x50: root child view of the file select screen (data_0217e324)
 };
 
 // Native construction type for the procedural PlayStyleSelUIView layout.
@@ -31,7 +34,29 @@ public:
     u8 unk_5d;
 };
 
+// Native construction types of the file select child views (local static objects of fileSelUIView_initialize)
+class modeSelUIView : public basedUIView {
+public:
+    virtual void vfunc0(void);
+    virtual void vfunc1(void);
+    virtual void vfunc2(void);
+    virtual void enter(void);
+    virtual void leave(void);
+};
+
+class nameEntryUIView : public basedUIView, public KnifeTextProvider {
+public:
+    virtual void vfunc0(void);
+    virtual void vfunc1(void);
+    virtual void vfunc2(void);
+    virtual void enter(void);
+    virtual void leave(void);
+    virtual s32 getText(void *text, u32 textId, s32 language);
+};
+
 extern "C" {
+extern nameEntryUIView data_0217e384;
+extern modeSelUIView data_0217e434;
 extern UIViewConstructionGuards data_0217e2d4;
 extern playStyleSelUIView data_0217e3d4;
 }

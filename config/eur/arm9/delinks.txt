@@ -5356,6 +5356,10 @@ src/game/fs_3.cpp:
     complete
     .text       start:0x020a7480 end:0x020a74fc
 
+src/ui/fileselui_initialize.cpp:
+    complete
+    .text       start:0x020a74fc end:0x020a761c
+
 src/ui/fileselui_view.cpp:
     complete
     .text       start:0x020a761c end:0x020a76d0
@@ -5639,6 +5643,10 @@ src/ui/groupselect_scan.cpp:
 src/ui/groupselectuiview_4.cpp:
     complete
     .text       start:0x020b0fe8 end:0x020b10d4
+
+src/ui/groupselectuiview_appear.cpp:
+    complete
+    .text       start:0x020b10d4 end:0x020b11a0
 
 src/ui/groupselectuiview_5.cpp:
     complete
@@ -6742,7 +6750,7 @@ src/engine/record_init_sized.cpp:
 
 src/engine/tilemap_fill.cpp:
     complete
-    .text       start:0x020c60b8 end:0x020c6198
+    .text       start:0x020c6008 end:0x020c6198
 
 src/knife/message/fill_tile_grid.cpp:
     complete
@@ -6755,6 +6763,10 @@ src/knife/message/obj_block_count.cpp:
 src/knife/message/tcl_layout_2.cpp:
     complete
     .text       start:0x020c6b50 end:0x020c6c30
+
+src/knife/message/g2d_font_init.cpp:
+    complete
+    .text       start:0x020c6c30 end:0x020c6df4
 
 src/engine/nftr_font.cpp:
     complete

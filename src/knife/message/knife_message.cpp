@@ -71,7 +71,7 @@ void Knife_Message_MessageTextRender_initWithCanvas(void *a, void *bits, void *b
     self->canvasRef = self->canvas;
     self->unk_2c = 1;
     self->unk_30 = 1;
-    func_020c6008(buffer, width >> 3, height >> 3, x >> 3, y >> 3, 0x20, palette & 0x3ff, 0);
+    TileMap_FillSequential(buffer, width >> 3, height >> 3, x >> 3, y >> 3, 0x20, palette & 0x3ff, 0);
     self->buffer = buffer;
     self->offsetX = 0;
     self->offsetY = 0;

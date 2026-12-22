@@ -8,14 +8,14 @@ extern "C" u32 data_020df104[];
 
 // TextBox_SetKindHandler (provisional name): TextBox_Init-style call on the record, then the handler at data_020df104 indexed by the kind byte at +7 of the info record at +0.
 void TextBox_SetKindHandler(u8 *self, u8 *arg) {
-    func_020c6c30(arg, self);
+    NftrFont_Init(arg, self);
     *(u32 *)(self + 4) = data_020df104[*(u8 *)(*(u8 **)self + 7)];
 }
 
 // TextBox_SetDefaultHandler (provisional name): the same record call, then the default handler TextStream_ReadU16 at +4.
 extern "C" void TextBox_SetDefaultHandler(u8 *self, u8 *arg);
 void TextBox_SetDefaultHandler(u8 *self, u8 *arg) {
-    func_020c6c30(arg, self);
+    NftrFont_Init(arg, self);
     *(u32 *)(self + 4) = (u32)TextStream_ReadU16;
 }
 

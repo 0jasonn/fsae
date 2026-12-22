@@ -5545,7 +5545,7 @@ func_020c5e00 kind:function(arm,size=0x11c) addr:0x020c5e00
 Record_InitTable kind:function(arm,size=0x2c) addr:0x020c5f1c
 Record_InitShape kind:function(arm,size=0x84) addr:0x020c5f48
 Record_InitSized kind:function(arm,size=0x3c) addr:0x020c5fcc
-func_020c6008 kind:function(arm,size=0xb0) addr:0x020c6008
+TileMap_FillSequential kind:function(arm,size=0xb0) addr:0x020c6008
 func_020c60b8 kind:function(arm,size=0xe0) addr:0x020c60b8
 func_020c6198 kind:function(arm,size=0x5c) addr:0x020c6198
 func_020c61f4 kind:function(arm,size=0x5c) addr:0x020c61f4
@@ -5555,7 +5555,7 @@ func_020c6828 kind:function(arm,size=0xb4) addr:0x020c6828
 TclText_DrawLines kind:function(arm,size=0x150) addr:0x020c68dc
 TclText_DrawBlock kind:function(arm,size=0x124) addr:0x020c6a2c
 TclText_DrawBlockAligned kind:function(arm,size=0xe0) addr:0x020c6b50
-func_020c6c30 kind:function(arm,size=0x1c4) addr:0x020c6c30
+NftrFont_Init kind:function(arm,size=0x1c4) addr:0x020c6c30
 NftrFont_Relocate kind:function(arm,size=0xd8) addr:0x020c6df4
 BitStream_ReadBits kind:function(arm,size=0x60) addr:0x020c6ecc
 TextStream_ReadU16 kind:function(arm,size=0x14) addr:0x020c6f2c
@@ -13278,7 +13278,9 @@ data_02124ad6 kind:data(any) addr:0x02124ad6
 _ZTV18playStyleSelUIView kind:data(any) addr:0x02124af0
 data_02124af8 kind:data(any) addr:0x02124af8
 data_02124b1c kind:data(any) addr:0x02124b1c
+_ZTV11basedUIView kind:data(any) addr:0x02124b38
 data_02124b40 kind:data(any) addr:0x02124b40
+_ZTV13modeSelUIView kind:data(any) addr:0x02124b5c
 data_02124b64 kind:data(any) addr:0x02124b64
 data_02124b88 kind:data(any) addr:0x02124b88
 data_02124bb0 kind:data(any) addr:0x02124bb0
@@ -13289,6 +13291,7 @@ data_021250ac kind:data(any) addr:0x021250ac
 data_021250c8 kind:data(any) addr:0x021250c8
 data_021250d0 kind:data(any) addr:0x021250d0
 data_021250d4 kind:data(any) addr:0x021250d4
+_ZTV15nameEntryUIView kind:data(any) addr:0x021250d8
 data_021250e0 kind:data(any) addr:0x021250e0
 data_02125108 kind:data(any) addr:0x02125108
 data_0212510c kind:data(any) addr:0x0212510c
