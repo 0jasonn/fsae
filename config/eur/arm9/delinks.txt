@@ -277,6 +277,10 @@ src/engine/decnum_parse.cpp:
     complete
     .text       start:0x0200a75c end:0x0200a7f8
 
+src/sdk/msl/msl_two_exp.c:
+    complete
+    .text       start:0x0200a7f8 end:0x0200ab78
+
 src/engine/decnum_format.cpp:
     complete
     .text       start:0x0200acf8 end:0x0200ada4
@@ -356,6 +360,10 @@ src/engine/hook.cpp:
 src/engine/chain_push.cpp:
     complete
     .text       start:0x0200c574 end:0x0200c594
+
+src/engine/catch_compare.cpp:
+    complete
+    .text       start:0x0200c594 end:0x0200c748
 
 src/engine/free_wrap_2.cpp:
     complete
@@ -5160,6 +5168,10 @@ src/sdk/card/card_read_rom_sync_core.c:
     complete
     .text       start:0x020a4460 end:0x020a44ac
 
+src/sdk/card/card_read_rom.c:
+    complete
+    .text       start:0x020a44ac end:0x020a4634
+
 src/sdk/card/card_init_rom.c:
     complete
     .text       start:0x020a4634 end:0x020a46b0
@@ -6518,7 +6530,7 @@ src/engine/sound/sndbank.cpp:
 
 src/engine/sound/sndbank_wave.cpp:
     complete
-    .text       start:0x020c1490 end:0x020c14d8
+    .text       start:0x020c1490 end:0x020c15a0
 
 src/engine/sound/sndbank_assign_wave_arc.cpp:
     complete

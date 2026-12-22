@@ -8,7 +8,7 @@ typedef struct DecNum {
     u16 unk_00;
     s16 exponent;      // 0x02
     u8 count;          // 0x04: number of digits
-    u8 digits[1];      // 0x05: digits, most significant first
+    u8 digits[0x21];   // 0x05: digits, most significant first (0x26 bytes in all)
 } DecNum;
 
 // Formatting options: only the signed precision at +0x02 is recovered here.
@@ -46,7 +46,7 @@ extern "C" {
 void func_0200a75c(DecNum *self, const u8 *text, s32 exponent);
 void DecNum_FromU64(DecNum *self, u64 value);
 void DecNum_Multiply(DecNum *result, const DecNum *x, const DecNum *y);
-void func_0200a7f8(DecNum *out, s32 exponent);
+void DecNum_TwoExp(DecNum *out, s32 exponent);
 void func_0200acf8(const DecNumFormat *format, f64 value, DecNum *out);
 s32 DecNum_RoundDir(DecNum *self, s32 keep);
 void DecNum_Increment(DecNum *self, s32 keep);

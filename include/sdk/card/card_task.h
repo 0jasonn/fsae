@@ -22,6 +22,7 @@ typedef struct CardRomDmaTask {
     u32 page;                 // 0x0c: current ROM address
     void *destination;        // 0x10
     u32 remaining;            // 0x14
+    u32 unk_18;               // 0x18: cleared when a transfer is set up
 } CardRomDmaTask;
 
 typedef struct CardRomTransferCore {
@@ -29,6 +30,7 @@ typedef struct CardRomTransferCore {
     CardRomReadFunction readFunction;
     u32 useICache;
     CardRomDmaTask *activeDmaTask;
+    CardRomDmaTask task;      // 0x10: the transfer of CARDi_ReadRom
 } CardRomTransferCore;
 
 extern u8 data_0217da80[];

@@ -52,7 +52,7 @@ void Task_Dispatch(s32 flag);
 void bgTrans(void *bg);
 s32 RingBuf_Printf(const char *fmt, ...);
 const u8 *func_0200b24c(const u8 *src, u32 *value);
-s32 func_0200c594(void *self, u32 value, u32 *out);
+s32 Exception_CompareType(void *self, u32 value, u32 *out);
 
 void BgScr_CopyBG0(void *src, s32 offset, s32 size);
 void BgScr_CopyBG1(void *src, s32 offset, s32 size);

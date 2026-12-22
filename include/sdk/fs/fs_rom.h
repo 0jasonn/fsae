@@ -149,7 +149,7 @@ s32 FSi_ReadTable(FsTableReader *reader, void *dst, u32 length);
 s32 FSi_IsUnreadableRomOffset(FSArchive *arc, u32 offset); // compares the archive name; offset (r1) is not used
 void FSi_InitRomArchive(u32 dmaNo);
 u32 func_02012264(FSArchive *arc, FSFile *srlFile, u32 base); // mounts an SRL image read through srlFile at base
-s32 func_020a44ac(u32 dmaNo, u32 src, void *dst, u32 length, void (*callback)(FSArchive *), FSArchive *arg, s32 async); // card ROM read
+void CARDi_ReadRom(u32 dmaNo, u32 src, void *dst, u32 length, void (*callback)(FSArchive *), FSArchive *arg, s32 async); // card ROM read
 #ifdef __cplusplus
 }
 #endif

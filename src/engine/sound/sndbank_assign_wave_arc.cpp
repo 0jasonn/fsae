@@ -20,7 +20,7 @@ BOOL func_020c15a0(void *table, void *bank, u32 archiveIndex, s32 fileIndex, voi
     if (SND_GetNextInstData(bank, entryPtr, positionPtr) != 0) {
         do {
             if (entry.type == 1 && archiveIndex == entry.param.archiveIndex) {
-                if (!func_020c14d8(table, entry.param.waveIndex, fileIndex, record)) {
+                if (!SndBank_LoadWaveData(table, entry.param.waveIndex, fileIndex, record)) {
                     return 0;
                 }
             }
