@@ -1,10 +1,10 @@
 #include "engine/functions.h"
 #include "global.h"
 #include "ui/messageselect_api.h"
+#include "knife/message/seldialog.h"
 
 // Functions in this file (original names from the debug build):
-//   Knife::Message::MessageSelect::init() (0x020a1838). MessageSelect::setup (0x020a1864) is parked in
-//   scratch/agentE/nonmatching/func_020a1864_MessageSelect_setup.cpp
+//   Knife::Message::MessageSelect::init() (0x020a1838), MessageSelect::setup (0x020a1864)
 
 // One choice of the select list: two words
 typedef struct KnifeMessageSelectItem {
@@ -37,4 +37,22 @@ void Knife_Message_MessageSelect_init(void *a) {
     self->unk_06 = 0;
     self->maxItems = 0;
     self->flag7 = 1;
+}
+
+// MessageSelect::setup() (0x020a1864): sets up the list with count choices read from pairs of bytes (value, label)
+void Knife_Message_MessageSelect_setup(void *a, u8 count, const u8 *items, s32 mode) {
+    KnifeMessageSelect *self = (KnifeMessageSelect *)a;
+    u32 i;
+
+    self->flag0 = 1;
+    self->count = count;
+    self->mode = mode;
+    self->maxItems = 10;
+    self->cursor = 0;
+    self->unk_04 = 0;
+    self->unk_06 = 0;
+    for (i = 0; i < self->count; i++) {
+        self->items[i].value = items[i * 2];
+        self->items[i].label = items[i * 2 + 1];
+    }
 }

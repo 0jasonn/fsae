@@ -18,7 +18,10 @@ typedef struct MultiSioEntry {
     };
     /* 08 */ u16 str08[8];   // player name, zero-terminated (empty: no file); 0x34 bytes from here are sent
     /* 18 */ u32 w18;
-    /* 1c */ u8 unk_1c[0x2c - 0x1c];
+    /* 1c */ u32 total;      // sum of gameState.unk_20
+    /* 20 */ u32 playTime;   // sum of gameState.phaseTimer
+    /* 24 */ u32 bestScore;
+    /* 28 */ u32 bestCount;  // best playerCounters value
     /* 2c */ u8 unk_2c;      // set to 1 by clearSaveData and fsCreateFile
     /* 2d */ u8 unk_2d;      // set to 1 by clearSaveData and fsCreateFile
     /* 2e */ u8 unk_2e[0x47 - 0x2e];

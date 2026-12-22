@@ -8,7 +8,7 @@
 #include "ui/msgwin.h"
 
 // Message and telop window: deleteWindow, telopUpdate, telopWindow, telopFrame, telopString, statusUpdate,
-// msgWinSizeChange, createWindow.
+// msgWinSizeChange, createWindow, MessageFrameDisp.
 
 // deleteWindow (0x0204a778): clears the tile rows of the current telop slot from its first row down, and the tile
 // rectangle of the message slot, then asks for a map refresh.
@@ -246,4 +246,46 @@ void createWindow(void) {
         *dst = *slot;
     }
     func_02026774();
+}
+
+// MessageFrameDisp(tiles, width, height, attr) (0x0204ad38): writes a window frame into a 32-column tile map. The top
+// row starts at tiles and the bottom row height + 1 rows below; the side columns run between them. attr is the map entry
+// of the corner tile, the following entries are the horizontal edge and the side tiles; 0x400 and 0x800 are the flips
+void MessageFrameDisp(u16 *tiles, s16 width, s16 height, u16 attr) {
+    u16 *top;
+    u16 *bottom;
+    s16 count;
+
+    top = tiles;
+    bottom = tiles + 32 + height * 32;
+    *top++ = attr;
+    (tiles + height * 32)[32] = attr | 0x800;
+    bottom++;
+    if (width > 0) {
+        *top++ = attr + 1;
+        *bottom++ = (attr + 1) | 0x800;
+        for (count = width - 2; count-- > 0;) {
+            *top++ = attr + 2;
+            *bottom++ = (attr + 2) | 0x800;
+        }
+        *top++ = (attr + 1) | 0x400;
+        *bottom++ = (attr + 1) | 0xc00;
+    }
+    *top = attr | 0x400;
+    *bottom = attr | 0xc00;
+    if (height <= 0) {
+        return;
+    }
+    tiles[32] = attr + 3;
+    top[32] = (attr + 3) | 0x400;
+    tiles += 64;
+    top += 64;
+    for (height -= 2; height-- > 0;) {
+        tiles[0] = attr + 4;
+        top[0] = (attr + 4) | 0x400;
+        tiles += 32;
+        top += 32;
+    }
+    *tiles = (attr + 3) | 0x800;
+    *top = (attr + 3) | 0xc00;
 }

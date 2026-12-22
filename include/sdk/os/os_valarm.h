@@ -38,7 +38,7 @@ void OS_InitVAlarm(void);
 void OSi_InsertVAlarm(OsVAlarm *alarm);
 void OSi_AppendVAlarm(OsVAlarm *alarm);
 void OSi_DetachVAlarm(OsVAlarm *alarm);
-void func_02019434(OsVAlarm *alarm, s16 vcount, s16 delay, void (*handler)(void *), void *argument); // OS_SetVAlarm
+void OS_SetVAlarm(OsVAlarm *alarm, s16 vcount, s16 delay, void (*handler)(void *), void *argument);
 void OSi_SetNextVAlarm(OsVAlarm *alarm);
 void OSi_VAlarmHandler(void);
 s32 OSi_CompareVCount(OsVAlarm *alarm, s32 frame, s32 vcount);

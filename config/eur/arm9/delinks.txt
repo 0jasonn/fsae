@@ -1292,7 +1292,7 @@ src/sdk/os/os_valarm_queue.c:
 
 src/sdk/os/os_valarm_create.c:
     complete
-    .text       start:0x02019420 end:0x02019434
+    .text       start:0x02019420 end:0x020194c0
 
 src/sdk/os/os_valarm_handler.c:
     complete
@@ -2470,6 +2470,10 @@ src/game/rank.cpp:
     complete
     .text       start:0x02049020 end:0x020490d8
 
+src/game/save4swords.cpp:
+    complete
+    .text       start:0x020490d8 end:0x020493e0
+
 src/game/stage.cpp:
     complete
     .text       start:0x020493e0 end:0x02049454
@@ -2521,7 +2525,7 @@ src/ui/pallet_change.cpp:
 
 src/ui/msgwin.cpp:
     complete
-    .text       start:0x0204a778 end:0x0204ad38
+    .text       start:0x0204a778 end:0x0204ae7c
 
 src/ui/msgwin_frame.cpp:
     complete
@@ -4969,7 +4973,7 @@ src/knife/message/textlength.cpp:
 
 src/ui/messageselect.cpp:
     complete
-    .text       start:0x020a1838 end:0x020a1864
+    .text       start:0x020a1838 end:0x020a18c4
 
 src/ui/messageselect_2.cpp:
     complete

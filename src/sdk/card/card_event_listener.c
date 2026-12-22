@@ -7,6 +7,6 @@ void CARDi_PeekEventListener(void *event) {
     if (listener->fn(listener->arg)) {
         OS_SignalEvent(&listener->event, 1);
     } else {
-        func_02019434(&listener->alarm, 192, 263, CARDi_PeekEventListener, listener);
+        OS_SetVAlarm(&listener->alarm, 192, 263, CARDi_PeekEventListener, listener);
     }
 }
