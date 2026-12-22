@@ -3,12 +3,42 @@
 #include "ui/widget/baseduiview.h"
 #include "ui/playstyleselui.h"
 #include "ui/session_flags.h"
+#include "ui/view_construction.h"
 
 // Functions in this file (plain names from the debug build, C linkage):
-//   playStyleSelUIView_viewWillApper (0x020aac30)
+//   playStyleSelUIView_initialize (0x020aab80), playStyleSelUIView_viewWillApper (0x020aac30)
 
 extern u8 data_0217d23c[];
 extern u8 data_0217e6f0[];
+
+// Recognize standard non-allocating placement construction in this fixed storage.
+#pragma use_simple_stdpnew on
+
+inline void *operator new(size_t, void *storage) throw() {
+    return storage;
+}
+
+// playStyleSelUIView initialize: constructs the two static child views once, initialises the base view and sets the
+// root and second views
+void playStyleSelUIView_initialize(PlayStyleSelUIView *self) {
+    if ((data_0217e2d4.playStyleRoot & 1) == 0) {
+        ::new (&data_0217e2d4.playStyleBase) basedUIView;
+        data_0217e2d4.playStyleRoot |= 1;
+    }
+    if ((data_0217e2d4.playStyleChild & 1) == 0) {
+        ::new (&data_0217e498) groupCreateUIView;
+        data_0217e2d4.playStyleChild |= 1;
+    }
+    basedUIView_initialize(&self->base);
+    self->base.unk_04 = 2;
+    self->rootView = &data_0217e2d4.playStyleBase;
+    self->secondView = &data_0217e498;
+    self->rootView->vfunc0();
+    self->secondView->vfunc0();
+    basedUIView_setRootView(&self->base, self->rootView);
+    self->entryCount = 0;
+    self->unk_5d = 0;
+}
 
 // playStyleSelUIView viewWillApper (0x020aac30): a pending selection with code 3 or 4 pushes the second view and returns;
 // otherwise the pending flag clears, the saved entry is popped (or unk_5e cleared), and the title dialog is shown

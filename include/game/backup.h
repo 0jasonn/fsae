@@ -14,4 +14,6 @@ s8 ReadCartInfo(u32 *data);                 // ReadCartInfo(unsigned long*), 0x0
 s32 Knife_writeHeaderBlock(const u32 *data); // 0x02056174 (src/game/backup.cpp)
 void *Knife_getSaveBuffer(void);
 
+extern const u32 data_02117e50[4]; // default save header ("S4FT")
+
 #endif

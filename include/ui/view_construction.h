@@ -14,8 +14,9 @@ struct UIViewConstructionGuards {
     u32 fileSelectRoot;
     u32 fileSelectChild;
     u32 groupCreateChild;
-    u8 unk_20[0x50 - 0x20];       // 0x20
+    basedUIView groupCreateBase;  // 0x20: root child view of the group create screen (data_0217e2f4)
     basedUIView fileSelectBase;   // 0x50: root child view of the file select screen (data_0217e324)
+    basedUIView playStyleBase;    // 0x80: root child view of the play style screen (data_0217e354)
 };
 
 // Native construction type for the procedural PlayStyleSelUIView layout.
@@ -54,7 +55,19 @@ public:
     virtual s32 getText(void *text, u32 textId, s32 language);
 };
 
+class groupCreateUIView : public basedUIView {
+public:
+    virtual void vfunc0(void);
+    virtual void vfunc1(void);
+    virtual void vfunc2(void);
+    virtual void enter(void);
+    virtual void leave(void);
+};
+
 extern "C" {
+extern groupCreateUIView data_0217e498;
+
+
 extern nameEntryUIView data_0217e384;
 extern modeSelUIView data_0217e434;
 extern UIViewConstructionGuards data_0217e2d4;

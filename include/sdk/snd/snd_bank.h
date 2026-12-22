@@ -30,11 +30,16 @@ typedef struct SndBank {
     u32 instData[1];               // 0x3c: instCount entries (type in the low byte, offset above)
 } SndBank;
 
-// The five halfwords of a plain instrument record (also found inside drum-set and key-split records).
+// A plain instrument record (also found inside drum-set and key-split records).
 typedef struct SndInstParam {
     u16 waveIndex;    // 0x00
     u16 archiveIndex; // 0x02
-    u8 unk_04[6];     // 0x04
+    u8 originalKey;   // 0x04
+    u8 attack;
+    u8 decay;
+    u8 sustain;
+    u8 release;
+    u8 pan;
 } SndInstParam;
 
 // Returned by value; the SDK advances the instrument and its sub-entry separately.
@@ -60,8 +65,8 @@ SndInstDataPosition SND_GetFirstInstDataPos(void);
 void SND_SetWaveDataAddress(SndWaveArc *waveArc, s32 waveNo, u32 address);
 const void *SND_GetWaveDataAddress(SndWaveArc *waveArc, s32 waveNo);
 
-// Not decompiled yet.
-BOOL SND_GetNextInstData(void *bank, SndInstDataEntry *entry, SndInstDataPosition *position);
+// Reads the next instrument record of a bank into entry and advances the position; FALSE at the end
+BOOL SND_GetNextInstData(const void *bankData, SndInstDataEntry *entry, SndInstDataPosition *position);
 #ifdef __cplusplus
 }
 #endif

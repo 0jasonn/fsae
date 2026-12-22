@@ -5,7 +5,7 @@
 #include "knife/message/knife_canvas.h"
 #include "knife/subtask/subtask.h"
 
-extern "C" s32 func_020c6250(GXOamAttr *cell, s32 width, s32 height, s32 x, s32 y,
+extern "C" s32 NNS_G2dArrangeOBJ1D(GXOamAttr *cell, s32 width, s32 height, s32 x, s32 y,
                              s32 color256, s32 charNo, s32 shift);
 
 namespace Knife {

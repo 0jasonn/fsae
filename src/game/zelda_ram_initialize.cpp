@@ -5,7 +5,6 @@
 #include "engine/zelda_ram.h"
 
 extern const u8 data_020dd990[][8]; // accepted game names ("GoGameS"), 8 bytes each
-extern const u32 data_02117e50[4];  // default save header ("S4FT")
 
 // The ROM has two literal-pool words for multiSioSelect (the condition and the strb use one, the name loop base and the
 // rewrite tail the other). A second declaration of the same C symbol in another namespace makes mwcc treat it as a

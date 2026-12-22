@@ -146,7 +146,7 @@ void func_0208365c(s32 mode, u16 cell, u16 layer);
 void func_02086168(Entity *e);
 void func_020841b0(Entity *e);
 void TileMap_FillSequential(void *screen, s32 width, s32 height, s32 x, s32 y, s32 pitch, s32 tile, s32 palette);
-s32 func_020c6550(void *cell, s32 a, s32 b, s32 c, s32 d, s32 flag, s32 e);
+s32 NNS_G2dArrangeOBJ2DRect(void *cell, s32 a, s32 b, s32 c, s32 d, s32 flag, s32 e);
 s32 func_020c5e00(void *font, void *canvas, s32 x, s32 y, s32 palette, s32 ch);
 void func_0218a860(s32 arg);
 void func_0208530c(Entity *e, s32 speed, u8 direction, u16 wallFlags); // thumb, no original name

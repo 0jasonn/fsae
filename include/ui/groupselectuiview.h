@@ -115,9 +115,9 @@ typedef struct TextRenderTarget {
     u8 unk_00[0x24];
     u8 *cellBase;     // 0x24: cell data, the cell of an entry is at cellBase + cellIndex * 8
     u8 unk_28[0x2c - 0x28];
-    u32 unk_2c;       // 0x2c: passed to func_020c6550 on the stack
+    u32 unk_2c;       // 0x2c: passed to NNS_G2dArrangeOBJ2DRect on the stack
     u8 unk_30[0x38 - 0x30];
-    u32 unk_38;       // 0x38: size arguments of func_020c6550
+    u32 unk_38;       // 0x38: size arguments of NNS_G2dArrangeOBJ2DRect
     u32 unk_3c;
     u8 unk_40[0x44 - 0x40];
     u32 cellIndex;    // 0x44: index of the cell of the entry

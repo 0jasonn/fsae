@@ -2632,7 +2632,7 @@ _Z10set6b_waitP9OBJ_WORK_ kind:function(arm,size=0x84) addr:0x02061330
 _Z10set6b_moveP9OBJ_WORK_ kind:function(arm,size=0x58) addr:0x020613b4
 _Z12set6b_tidimuP9OBJ_WORK_ kind:function(arm,size=0x88) addr:0x0206140c
 _Z5Set07P9OBJ_WORK_ kind:function(arm,size=0x1c) addr:0x02061494
-set07_init kind:function(arm,size=0x334) addr:0x020614b0
+_Z10set07_initP9OBJ_WORK_ kind:function(arm,size=0x334) addr:0x020614b0
 _Z10set07_moveP9OBJ_WORK_ kind:function(arm,size=0x34) addr:0x020617e4
 _Z9writeCellP9OBJ_WORK_ kind:function(arm,size=0x370) addr:0x02061818
 _Z12blockRewCelltP9OBJ_WORK_ kind:function(arm,size=0x60) addr:0x02061b88
@@ -5549,8 +5549,8 @@ TileMap_FillSequential kind:function(arm,size=0xb0) addr:0x020c6008
 func_020c60b8 kind:function(arm,size=0xe0) addr:0x020c60b8
 func_020c6198 kind:function(arm,size=0x5c) addr:0x020c6198
 func_020c61f4 kind:function(arm,size=0x5c) addr:0x020c61f4
-func_020c6250 kind:function(arm,size=0x300) addr:0x020c6250
-func_020c6550 kind:function(arm,size=0x2d8) addr:0x020c6550
+NNS_G2dArrangeOBJ1D kind:function(arm,size=0x300) addr:0x020c6250
+NNS_G2dArrangeOBJ2DRect kind:function(arm,size=0x2d8) addr:0x020c6550
 func_020c6828 kind:function(arm,size=0xb4) addr:0x020c6828
 TclText_DrawLines kind:function(arm,size=0x150) addr:0x020c68dc
 TclText_DrawBlock kind:function(arm,size=0x124) addr:0x020c6a2c
@@ -13277,6 +13277,7 @@ data_02124ac8 kind:data(any) addr:0x02124ac8
 data_02124ad6 kind:data(any) addr:0x02124ad6
 _ZTV18playStyleSelUIView kind:data(any) addr:0x02124af0
 data_02124af8 kind:data(any) addr:0x02124af8
+_ZTV17groupCreateUIView kind:data(any) addr:0x02124b14
 data_02124b1c kind:data(any) addr:0x02124b1c
 _ZTV11basedUIView kind:data(any) addr:0x02124b38
 data_02124b40 kind:data(any) addr:0x02124b40
