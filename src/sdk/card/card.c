@@ -7,7 +7,6 @@
 //   CARD_GetRomHeader (0x020a3938), CARD_GetOwnRomHeader (0x020a3944), CARD_GetOwnRomHeaderTWL (0x020a3950),
 //   CARD_LockRom (0x020a395c), G3C_Direct1 (0x020a39cc), CARDi_ReleaseLock (0x020a3a60),
 //   CARDi_GetAccessLevel (0x020a3ae0).
-// CARDi_AcquireLock (0x020a39e8) is parked in scratch/agentC/nonmatching.
 
 void *CARDi_GetWorkPtr(void) {
     return *(void **)data_0217da64;

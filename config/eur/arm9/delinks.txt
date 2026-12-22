@@ -825,6 +825,10 @@ src/sdk/fx/mtx_identity22.c:
     complete
     .text       start:0x02012ab8 end:0x02012ad0
 
+src/sdk/fx/mtx_rot22.c:
+    complete
+    .text       start:0x02012ad0 end:0x02012adc
+
 src/sdk/fx/mtx_scale_apply22.c:
     complete
     .text       start:0x02012adc end:0x02012b30
@@ -5025,6 +5029,10 @@ src/sdk/card/card.c:
     complete
     .text       start:0x020a3900 end:0x020a39e8
 
+src/sdk/card/card_acquire_lock.c:
+    complete
+    .text       start:0x020a39e8 end:0x020a3a60
+
 src/sdk/card/card_2.c:
     complete
     .text       start:0x020a3a60 end:0x020a3b54
@@ -5032,6 +5040,10 @@ src/sdk/card/card_2.c:
 src/sdk/card/card_wait_async.c:
     complete
     .text       start:0x020a3b54 end:0x020a3b74
+
+src/sdk/card/card_init_resource_lock.c:
+    complete
+    .text       start:0x020a3b74 end:0x020a3b9c
 
 src/sdk/card/card_init_command.c:
     complete
@@ -5120,6 +5132,10 @@ src/sdk/card/card_pullout.c:
 src/sdk/card/card_terminate_pulled.c:
     complete
     .text       start:0x020a47a8 end:0x020a47e8
+
+src/sdk/card/card_check_pulled.c:
+    complete
+    .text       start:0x020a47e8 end:0x020a4838
 
 src/sdk/card/card_pxi_send.c:
     complete
