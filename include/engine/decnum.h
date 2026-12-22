@@ -45,6 +45,7 @@ extern "C" {
 #endif
 void func_0200a75c(DecNum *self, const u8 *text, s32 exponent);
 void DecNum_FromU64(DecNum *self, u64 value);
+void DecNum_FromDouble(DecNum *out, f64 value);
 void DecNum_Multiply(DecNum *result, const DecNum *x, const DecNum *y);
 void DecNum_TwoExp(DecNum *out, s32 exponent);
 void func_0200acf8(const DecNumFormat *format, f64 value, DecNum *out);

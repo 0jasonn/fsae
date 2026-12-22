@@ -1,16 +1,7 @@
 #include "engine/functions.h"
 #include "global.h"
 #include "types.h"
-
-// Table of little-endian words: the entry count at +0 and the bytes from +0xc.
-typedef struct WordTable {
-    u32 count;
-    u32 unk_04;
-    u32 unk_08;
-    u8 *data;
-} WordTable;
-
-extern "C" s32 WordTable_Scan(void *self, WordTable *table);
+#include "engine/record_cursor.h"
 
 // WordTable_Scan(self, table) (0x0200c09c): passes each little-endian word of the table to Exception_CompareType with a stack word
 // as the out argument. The first nonzero result stops the scan and is returned as 1; otherwise 0.

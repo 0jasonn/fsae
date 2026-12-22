@@ -13,8 +13,7 @@ namespace Message {
 
 // Palette setting of a render target (two bytes; the scene info keeps four of them per screen and layer)
 struct PaletteSetting {
-    u8 value0;
-    u8 value1;
+    u8 pairs[4][2];
 };
 
 // Knife::Message::RenderTarget (0x68 bytes): a rectangle of BG or OBJ text. The vtable pointer is at 0x00 and the
@@ -50,7 +49,7 @@ public:
     s32 unk_58;                   // 0x58: pictogram attribute
     s16 unk_5c;                   // 0x5c: text start x
     s16 unk_5e;                   // 0x5e: text start y
-    PaletteSetting palette[4];    // 0x60
+    PaletteSetting palette;    // 0x60
 };
 
 }

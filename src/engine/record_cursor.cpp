@@ -28,7 +28,7 @@ void RecordCursor_Fetch(RecordCursor *self) {
         }
     }
 
-    src = func_0200c17c(self, &lookup, &valueZero);
+    src = Exception_FindHandler(self, &lookup, &valueZero);
     header = src[1] | (src[2] << 8) | (src[3] << 16) | (src[4] << 24);
     next = func_0200b24c(src + 5, &valueOne);
     func_0200b1c8(next, &entryOffset);

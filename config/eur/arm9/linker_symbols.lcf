@@ -59,7 +59,8 @@
     /* Second instruction of _u32_div_f, the entry _ll_udiv calls (runtime_div32.c has no label there). */
     func_0200db5c = 0x0200db5c;
     /* Compiler-generated double multiply and equality helpers. */
-    _dmul = 0x0200d1e0;
+    /* Compiler helper name for the double to unsigned 64-bit conversion. */
+    _ll_ufrom_d = 0x0200dd78;
     _deq = 0x0200d5e0;
     _dls = 0x0200d544;
     /* Provisional names for the empty range table's coincident boundaries. */
