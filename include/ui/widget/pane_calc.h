@@ -17,6 +17,10 @@ void Pane_calcRectOffset(s16 *outA, s16 *outB, const s16 *origin, const s16 *siz
 void Pane_calcRectSum(s16 *outA, s16 *outB, const s16 *origin, const s16 *size, const s16 *inset);
 void Pane_calcRightRect(s16 *outA, s16 *outB, const s16 *origin, const s16 *size, const s16 *inset);
 void Pane_calcScaledBaseWithContext(s16 *out, void *unused, const s16 *scale, const PaneScaleParam *param);
+PaneScaleParam *PaneScale_get(u32 index);
+void Pane_calcScaledBase(s16 *out, const s16 *scale, const PaneScaleParam *param);
+// Not decompiled yet: draws the picture items into the tile buffer
+void func_020b786c(void *buffer, s16 *ofs, s16 *size, u32 **items, s16 *base, const PaneScaleParam *scale);
 }
 
 #endif

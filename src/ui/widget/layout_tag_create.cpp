@@ -14,7 +14,7 @@ s32 Window_createByTag(void *holder, u32 heap, void *spec, LayoutQuad q) {
     if (window == NULL) {
         return (s32)window;
     }
-    return (s32)func_020b5ba8(window, &heap, (const PaneSpec *)spec, &q);
+    return (s32)Window_init(window, &heap, (const PaneSpec *)spec, &q);
 null:
     return 0;
 }
@@ -29,7 +29,7 @@ s32 TextBox_createByTag(void *holder, void *spec, LayoutQuad q) {
     if (textBox == NULL) {
         return (s32)textBox;
     }
-    return (s32)func_020b6bf8(textBox, spec, &q);
+    return (s32)TextBox_init(textBox, spec, &q);
 null:
     return 0;
 }

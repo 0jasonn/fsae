@@ -67,7 +67,7 @@ int func_02084f2c(u16 cell, u16 layer, s32 flags);
 int func_02086120(Entity *e);
 s32 func_0208a06c(Entity *e);
 void func_020b5264(void *self, void *arg);
-void func_020b5744(void *obj, void *arg, s16 *pos);
+void Pane_setOffsetTree(void *obj, void *arg, s16 *pos);
 void Pane_setOffset(void *self, s32 arg, s16 *pos);
 void Pane_visitTree(void *obj, void *arg);
 s32 TextBox_getHorizontalAlignment(void *self);

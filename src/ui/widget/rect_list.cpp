@@ -2,10 +2,12 @@
 #include "global.h"
 #include "types.h"
 #include "ui/widget/rect_list.h"
+#include "ui/widget/rect_flags.h"
 #include "engine/heap_vcall.h"
 
 // rect_list: functions RectObjList_setItems (0x020b8078), RectObjList_allocPtrArray (0x020b80ec), RectObjList_releaseItems
-// (0x020b8138), RectObjList_freeBlock (0x020b8190) and RectObjList_deleteItem (0x020b81a8), all matching.
+// (0x020b8138), RectObjList_freeBlock (0x020b8190), RectObjList_deleteItem (0x020b81a8) and
+// RectObjList_update (0x020b81dc), all matching.
 
 // Calls through slot n of the vtable of an object (slot 0 is at +0)
 typedef void (*RectSlotFn)(void *self, void *arg);
@@ -94,4 +96,31 @@ void RectObjList_deleteItem(void *holder, void *obj) {
     }
     ((RectObjDeleteSlot *)obj)->deleteItem(holder);
     Heap_VirtualFree(*(void **)holder, obj);
+}
+
+namespace {
+class RectObjChildSlots {
+public:
+    virtual void deleteItem(void *holder) = 0;
+    virtual void update(void *arg, s16 *pos) = 0;
+};
+}
+
+// RectObjList_update(self, arg, pos) (0x020b81dc, provisional name): unless the list is frozen, moves its bounds to pos
+// plus its offset and updates every item there
+extern "C" void RectObjList_update(RectObjList *self, void *arg, const s16 *pos);
+void RectObjList_update(RectObjList *self, void *arg, const s16 *pos) {
+    s16 bounds[2];
+    s32 i;
+
+    if (((RectFlagBits *)&self->flags)->frozen) {
+        return;
+    }
+    self->boundY = pos[1] + self->offsetY;
+    self->boundX = pos[0] + self->offsetX;
+    for (i = 0; i < self->count; i++) {
+        bounds[0] = self->boundX;
+        bounds[1] = self->boundY;
+        ((RectObjChildSlots **)self->field14)[i]->update(arg, bounds);
+    }
 }

@@ -7,7 +7,7 @@
 //   lobby_callWithZeroPos (0x020b5214), lobby_stepAndCall (0x020b523c)
 
 // lobby_callWithZeroPos(self, arg) (0x020b5214, provisional name): when the object at +4 of self exists, calls
-// func_020b5744 with it, arg and a zero position (two halfwords)
+// Pane_setOffsetTree with it, arg and a zero position (two halfwords)
 extern "C" void lobby_callWithZeroPos(void *self, void *arg);
 void lobby_callWithZeroPos(void *self, void *arg) {
     s16 pos[2];
@@ -17,7 +17,7 @@ void lobby_callWithZeroPos(void *self, void *arg) {
     }
     pos[0] = 0;
     pos[1] = 0;
-    func_020b5744(*(void **)((u8 *)self + 4), arg, pos);
+    Pane_setOffsetTree(*(void **)((u8 *)self + 4), arg, pos);
 }
 
 // lobby_stepAndCall(self, arg) (0x020b523c, provisional name): calls func_020b5264 and then Pane_visitTree with the object

@@ -54,7 +54,7 @@ s32 Menu_HandleInputB(MenuWork *menu, MenuInput *input) {
         return 0;
     }
     handled = 0;
-    if (func_020b8554(menu->unk_360, &event, input) != 0) {
+    if (RectObjList_handleInput(menu->unk_360, &event, input) != 0) {
         handled = 1;
         switch (event.kind) {
         case 1:

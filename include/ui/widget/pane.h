@@ -88,11 +88,13 @@ extern u8 data_02126b00[];   // vtable of Window
 // Shared functions used by the pane and window implementations.
 extern "C" void *func_020c2c34(void *heap, s32 size);
 extern "C" Pane *Pane_init(Pane *self, const PaneSpec *spec, void *ctx);
-extern "C" void *func_020b6bf8(void *self, void *spec, void *ctx);
+extern "C" void *TextBox_init(void *self, const void *spec, const void *ctx);
 extern "C" void Window_allocItems(Pane *self, void *owner, s32 count);
 extern "C" void Pane_allocChildren(Pane *self, void *owner, s32 capacity);
 extern "C" void Pane_appendChild(Pane *self, Pane *child);
-extern "C" Pane *func_020b5ba8(Pane *self, void *owner, const PaneSpec *spec, void *ctx);
+extern "C" Pane *Window_init(Pane *self, void *owner, const PaneSpec *spec, void *ctx);
+extern "C" void Picture_visit(Pane *self, void *buffer);
+extern "C" void Window_visit(Pane *self, void *arg);
 extern "C" Pane *func_020b5850(Pane *self, const PaneSpec *spec, void *ctx);
 Pane *Pane_initFromSpec(Pane *self, const PaneSpec *spec, void *ctx);
 

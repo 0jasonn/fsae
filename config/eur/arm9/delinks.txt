@@ -5717,6 +5717,10 @@ src/ui/widget/pane_a.cpp:
     complete
     .text       start:0x020b5578 end:0x020b5744
 
+src/ui/widget/pane_setoffset_tree.cpp:
+    complete
+    .text       start:0x020b5744 end:0x020b57c8
+
 src/ui/widget/pane_setoffset.cpp:
     complete
     .text       start:0x020b57c8 end:0x020b57f4
@@ -5728,6 +5732,10 @@ src/ui/widget/pane_visit.cpp:
 src/ui/widget/pane_b.cpp:
     complete
     .text       start:0x020b5840 end:0x020b5850
+
+src/ui/widget/picture_visit.cpp:
+    complete
+    .text       start:0x020b589c end:0x020b5944
 
 src/ui/widget/pane_c.cpp:
     complete
@@ -5745,9 +5753,17 @@ src/ui/widget/pane_d.cpp:
     complete
     .text       start:0x020b5ba4 end:0x020b5ba8
 
+src/ui/widget/window_init.cpp:
+    complete
+    .text       start:0x020b5ba8 end:0x020b5c58
+
 src/ui/widget/pane_f.cpp:
     complete
     .text       start:0x020b5c58 end:0x020b5d48
+
+src/ui/widget/window_visit.cpp:
+    complete
+    .text       start:0x020b5d48 end:0x020b5e48
 
 src/ui/widget/rectangle_query.cpp:
     complete
@@ -5772,6 +5788,10 @@ src/engine/tcli_accessor.cpp:
 src/knife/message/tcl_text.cpp:
     complete
     .text       start:0x020b6b3c end:0x020b6bf8
+
+src/ui/widget/text_box_pane.cpp:
+    complete
+    .text       start:0x020b6bf8 end:0x020b6cc4
 
 src/game/item_row.cpp:
     complete
@@ -5903,7 +5923,7 @@ src/ui/widget/rect_obj_5.cpp:
 
 src/ui/widget/rect_list.cpp:
     complete
-    .text       start:0x020b8078 end:0x020b81dc
+    .text       start:0x020b8078 end:0x020b826c
 
 src/ui/widget/rect_list_2.cpp:
     complete
@@ -5932,6 +5952,10 @@ src/ui/widget/rect_pair_init.cpp:
 src/ui/widget/rect_create_2.cpp:
     complete
     .text       start:0x020b8528 end:0x020b8554
+
+src/ui/widget/rect_list_hit.cpp:
+    complete
+    .text       start:0x020b8554 end:0x020b86b8
 
 src/ui/widget/rect_pair.cpp:
     complete

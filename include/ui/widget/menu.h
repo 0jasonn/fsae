@@ -16,9 +16,11 @@ struct MenuChecker {
 
 // Input record passed to the menu update (bytes 5 and 6 are request flags).
 typedef struct MenuInput {
-    /* 00 */ u8 unk_00[5];
-    /* 05 */ u8 flag5;
-    /* 06 */ u8 flag6;
+    /* 00 */ s16 x;
+    /* 02 */ s16 y;
+    /* 04 */ u8 flag4; // the pen is down
+    /* 05 */ u8 flag5; // it was put down in this frame
+    /* 06 */ u8 flag6; // it was lifted in this frame
 } MenuInput;
 
 // Event filled in by func_020ba9a4: a kind and a value.
@@ -27,7 +29,7 @@ typedef struct MenuEvent {
     /* 02 */ u16 value;
 } MenuEvent;
 
-// Event filled in by func_020b8554: a kind and two bytes.
+// Event filled in by RectObjList_handleInput: a kind and two bytes.
 typedef struct MenuEventB {
     /* 00 */ u16 kind;
     /* 02 */ u8 a;
@@ -164,7 +166,7 @@ extern "C" {
 s32 func_020c2c34(MenuChecker *obj, s32 id);
 s32 CtrlItem_init(s32 value);
 s32 func_020ba9a4(void *obj, MenuEvent *event, MenuInput *input);
-s32 func_020b8554(void *obj, MenuEventB *event, MenuInput *input);
+s32 RectObjList_handleInput(void *obj, MenuEventB *event, const MenuInput *input);
 s32 lobby_msgObj_init(s32 value);
 s32 RectObjLink3_init(s32 value);
 s32 RectSlot3_init(s32 value);
