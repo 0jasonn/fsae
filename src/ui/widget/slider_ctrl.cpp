@@ -42,12 +42,12 @@ s32 Ctrl_getSliderIndexB(SliderCtrl *self) {
 }
 
 // Ctrl_setSliderIndexB(self, value) (0x020bac64, provisional name): sets the index of the slider at +0x60; when it
-// changed and its position was set, calls func_020bb080
+// changed and its position was set, calls Ctrl_drawVisibleItems
 extern "C" void Ctrl_setSliderIndexB(SliderCtrl *self, s32 value);
 void Ctrl_setSliderIndexB(SliderCtrl *self, s32 value) {
     if (Slider_setIndex(self->sliderB, value) != 0) {
         if (Slider_setPositionFromIndex(self->sliderB) != 0) {
-            func_020bb080(self);
+            Ctrl_drawVisibleItems(self);
         }
     }
 }

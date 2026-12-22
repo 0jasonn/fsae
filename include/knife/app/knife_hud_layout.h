@@ -54,8 +54,7 @@ typedef struct KnifeHudVars {
 
 // Initial values of the two interpolations, copied from the ROM by finalize (two VecFx32)
 typedef struct KnifeHudInterpInit {
-    VecFx32 first;
-    VecFx32 second;
+    VecFx32 pos[2];
 } KnifeHudInterpInit;
 
 extern const KnifeHudInterpInit data_020ddd44;
@@ -90,5 +89,40 @@ typedef struct KnifeHudOamEntry {
 
 // Function type of an interpolation (Knife::Interp<VecFx32>::fn): the result is returned through a pointer
 typedef VecFx32 (*KnifeHudInterpFn)(const VecFx32 *a, const VecFx32 *b, s32 t);
+
+// Interpolation function with reference parameters (Knife::Interp<VecFx32>::fn)
+typedef VecFx32 (*KnifeInterpRefFn)(const VecFx32 &a, const VecFx32 &b, s32 t);
+
+// Knife::Interp<VecFx32>::start (inline in the original): sets the function and both ends, rewinds the time and
+// computes the first value
+static inline void KnifeHudInterp_start(KnifeHudInterp *interp, KnifeInterpRefFn fn, const VecFx32 &a,
+                                        const VecFx32 &b) {
+    interp->fn = (void *)fn;
+    interp->a = a;
+    interp->b = b;
+    interp->t = 0;
+    if (interp->fn != NULL) {
+        interp->value = ((KnifeInterpRefFn)interp->fn)(interp->a, interp->b, interp->t);
+    } else if (interp->t >= 0x1000) {
+        interp->value = interp->b;
+    } else {
+        interp->value = interp->a;
+    }
+}
+
+// Knife::Interp<VecFx32>::set (inline in the original): sets both ends and the time and computes the value with the
+// function that is already set
+static inline void KnifeHudInterp_set(KnifeHudInterp *interp, const VecFx32 &a, const VecFx32 &b, s32 t) {
+    interp->a = a;
+    interp->b = b;
+    interp->t = t;
+    if (interp->fn != NULL) {
+        interp->value = ((KnifeInterpRefFn)interp->fn)(interp->a, interp->b, interp->t);
+    } else if (interp->t >= 0x1000) {
+        interp->value = interp->b;
+    } else {
+        interp->value = interp->a;
+    }
+}
 
 #endif

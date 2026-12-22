@@ -4792,7 +4792,7 @@ src/game/set6c.cpp:
 
 src/knife/app/knife_hud.cpp:
     complete
-    .text       start:0x0209df50 end:0x0209e0c4
+    .text       start:0x0209df50 end:0x0209e26c
 
 src/knife/app/knife_hud_9.cpp:
     complete
@@ -4805,6 +4805,10 @@ src/knife/app/knife_hud_setactiveplayer.cpp:
 src/knife/app/knife_hud_2.cpp:
     complete
     .text       start:0x0209e788 end:0x0209e794
+
+src/knife/app/knife_hud_speedup.cpp:
+    complete
+    .text       start:0x0209ea04 end:0x0209eb3c
 
 src/knife/app/knife_hud_3.cpp:
     complete
@@ -6014,7 +6018,7 @@ src/ui/widget/rect_item.cpp:
 
 src/ui/widget/rect_item_2.cpp:
     complete
-    .text       start:0x020b8b68 end:0x020b8cbc
+    .text       start:0x020b8a5c end:0x020b8cbc
 
 src/ui/widget/rect_slot.cpp:
     complete
@@ -6083,6 +6087,10 @@ src/ui/widget/menu_scroll.cpp:
 src/ui/widget/ctrl_refresh.cpp:
     complete
     .text       start:0x020bafb4 end:0x020bb080
+
+src/ui/widget/ctrl_draw_list.cpp:
+    complete
+    .text       start:0x020bb080 end:0x020bb148
 
 src/ui/widget/ctrl_sync_slider.cpp:
     complete

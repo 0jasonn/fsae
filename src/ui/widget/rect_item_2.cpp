@@ -5,7 +5,7 @@
 #include "ui/widget/rect_item.h"
 #include "engine/heap_vcall.h"
 
-// rect_item_2: functions RectItem_allocPtrArray (0x020b8b68), RectItem_allocPtrArray2 (0x020b8bb4), RectSpan_clear
+// rect_item_2: functions RectItem_init (0x020b8a5c), RectItem_allocPtrArray (0x020b8b68), RectItem_allocPtrArray2 (0x020b8bb4), RectSpan_clear
 // (0x020b8c00), RectSpan_freeItems (0x020b8c10), RectItem_freeArray (0x020b8c2c) and RectSpan_callAndMore (0x020b8c78).
 
 // Span of items: the array and its count (count at +4)
@@ -16,6 +16,39 @@ typedef struct RectSpan {
 
 extern "C" void RectItem_releaseBlocks(RectItem *self, void *holder);
 extern "C" void *func_020c2c34(void *heap, s32 size);
+
+static inline void *ChunkString(const TextChunk *chunk, s32 index) {
+    return (u8 *)chunk->offsets + chunk->offsets[index];
+}
+
+// RectItem_init(item, record, names, texts, holder) (0x020b8a5c, provisional name): builds an item from its page record: the three header strings and the name and text pointers of its entries
+void RectItem_init(RectItem *item, TextItemRecord *record, const TextChunk *names, const TextChunk *texts,
+                   void *holder) {
+    s32 index;
+    s32 i;
+
+    item->unk_00 = record->nameIndex != 0xffff ? ChunkString(names, record->nameIndex) : NULL;
+    {
+        u16 title = record->titleIndex;
+        u16 help = record->helpIndex;
+        u16 count = record->count;
+        item->count = count;
+        item->unk_04 = ChunkString(texts, title);
+        item->unk_08 = ChunkString(texts, help);
+    }
+    item->block0c = RectItem_allocPtrArray2(holder, item->count);
+    item->block10 = RectItem_allocPtrArray(holder, item->count);
+    index = record->firstName;
+    for (i = 0; i < item->count; i++) {
+        item->block0c[i] = ChunkString(names, index);
+        index++;
+    }
+    index = record->firstText;
+    for (i = 0; i < item->count; i++) {
+        item->block10[i] = ChunkString(texts, index);
+        index++;
+    }
+}
 
 // RectItem_allocPtrArray(holder, count) (0x020b8b68, provisional name): allocates count pointers (at least one) from
 // the heap of holder and clears them. Returns NULL when the allocation fails.

@@ -1,8 +1,8 @@
 #include "engine/functions.h"
 #include "global.h"
 #include "ui/widget/ctrl_items.h"
+#include "ui/widget/ctrl_draw.h"
 
-extern u8 data_02126efc[];
 
 // Ctrl_refreshItemRing (0x020bafb4): builds the visible entries of the item list (from the slider's first index,
 // at most visible + 1 of them, each with its first child or data_02126efc and a flag) and refreshes slider A with them.

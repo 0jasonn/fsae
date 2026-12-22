@@ -71,7 +71,7 @@ Knife::Hud::HudManager *Knife_Hud_HudManager_dtor_HudManager_09e054(Knife::Hud::
 }
 
 // Functions in this file (original names from the debug build):
-//   HudManager::initialize (0x0209e0ac)
+//   HudManager::initialize (0x0209e0ac), HudManager::finalize (0x0209e0c4)
 
 namespace Knife {
 namespace Hud {
@@ -80,6 +80,34 @@ namespace Hud {
 void HudManager::initialize(void) {
     finalize();
     initialized = 1;
+}
+
+// HudManager::finalize (0x0209e0c4): resets the interpolations, the per-player values, the status-up markers, the
+// call animations, the game-over state and the record table
+void HudManager::finalize(void) {
+    KnifeHudVars *v = (KnifeHudVars *)this;
+    KnifeHudInterpInit init = data_020ddd44;
+    s32 i;
+
+    v->activePlayer = 0xff;
+    KnifeHudInterp_set(&v->interp[0], init.pos[0], init.pos[0], 0x1000);
+    KnifeHudInterp_set(&v->interp[1], init.pos[1], init.pos[1], 0x1000);
+    v->field6c = 0x199;
+    for (i = 0; i < 4; i++) {
+        v->field70[i] = 0xff;
+        v->statusUp[i].unk_00 = 0;
+        v->statusUp[i].unk_04 = 0;
+        v->callAnim[i] = -1;
+    }
+    v->state170 = 0;
+    for (i = 0; i < 16; i++) {
+        v->records[i].unk_00 = -1;
+        v->records[i].unk_04 = 0;
+        v->records[i].unk_08 = 0;
+        v->records[i].unk_0c = 0;
+        v->records[i].unk_10 = 0;
+    }
+    v->initialized = 0;
 }
 
 }

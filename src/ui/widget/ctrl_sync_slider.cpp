@@ -15,7 +15,7 @@ void func_020bb148(void *selfv) {
         }
     }
     Slider_setupItems(self->sliderB, count);
-    func_020bb080(self);
+    Ctrl_drawVisibleItems(self);
     if (reset) {
         Ctrl_setSliderIndexB(self, 0);
     }

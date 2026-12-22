@@ -2,29 +2,6 @@
 #include "global.h"
 #include "knife/app/knife_hud_setactiveplayer.h"
 
-// Functions in this file (original names from the debug build):
-//   HudManager::setActivePlayer (0x0209e31c)
-
-// Interpolation function with reference parameters (Knife::Interp<VecFx32>::fn)
-typedef VecFx32 (*KnifeInterpRefFn)(const VecFx32 &a, const VecFx32 &b, s32 t);
-
-// Knife::Interp<VecFx32>::start (inline in the original): sets the function and both ends, rewinds the time and
-// computes the first value
-static inline void KnifeHudInterp_start(KnifeHudInterp *interp, KnifeInterpRefFn fn, const VecFx32 &a,
-                                        const VecFx32 &b) {
-    interp->fn = (void *)fn;
-    interp->a = a;
-    interp->b = b;
-    interp->t = 0;
-    if (interp->fn != NULL) {
-        interp->value = ((KnifeInterpRefFn)interp->fn)(interp->a, interp->b, interp->t);
-    } else if (interp->t >= 0x1000) {
-        interp->value = interp->b;
-    } else {
-        interp->value = interp->a;
-    }
-}
-
 namespace Knife {
 namespace Hud {
 

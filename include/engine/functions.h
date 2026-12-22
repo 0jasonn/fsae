@@ -163,7 +163,7 @@ int func_0208b668(Entity *e);
 u8 ObjGetDir2(Entity *e, Entity *target, s32 a, s32 b); // 0x0204fdfc, unmangled
 void func_0208a224(Entity *e, u32 a, s32 x, s32 y); // thumb, 0x0208a224
 s32 Entries_ProcessAll(void);
-void func_020bb080(void *self);
+void Ctrl_drawVisibleItems(void *self);
 void func_020bb148(void *self);
 void OamRing_Flush(void *entry);
 void OamRing_Clear(void *entry);
