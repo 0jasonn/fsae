@@ -2232,7 +2232,7 @@ src/actor/enemy/em2f.cpp:
 
 src/actor/enemy/em2f_storm.cpp:
     complete
-    .text       start:0x020383bc end:0x02038544
+    .text       start:0x020382fc end:0x02038544
 
 src/actor/enemy/em03.cpp:
     complete
@@ -2514,6 +2514,10 @@ src/ui/message_init.cpp:
 src/ui/message_state.cpp:
     complete
     .text       start:0x0204a370 end:0x0204a69c
+
+src/ui/pallet_change.cpp:
+    complete
+    .text       start:0x0204a69c end:0x0204a778
 
 src/ui/msgwin.cpp:
     complete
@@ -3469,11 +3473,7 @@ src/actor/object/set39.cpp:
 
 src/actor/object/set40.cpp:
     complete
-    .text       start:0x0206bce4 end:0x0206bd70
-
-src/actor/object/set40_2.cpp:
-    complete
-    .text       start:0x0206bec4 end:0x0206bf28
+    .text       start:0x0206bce4 end:0x0206bf28
 
 src/actor/object/heart_lift.cpp:
     complete
@@ -6691,6 +6691,10 @@ src/engine/res_chunk_a.cpp:
 src/ui/widget/menu_19.cpp:
     complete
     .text       start:0x020c2cb4 end:0x020c2cc0
+
+src/engine/res_knba_reloc.cpp:
+    complete
+    .text       start:0x020c2cc0 end:0x020c2e00
 
 src/engine/res_chunk_b.cpp:
     complete

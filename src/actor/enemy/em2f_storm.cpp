@@ -2,8 +2,30 @@
 #include "actor/enemy/em2f.h"
 #include "global.h"
 
-// Actor em2f (storm movement and the gufu helpers): getStormMoveInfo, stormMove, getFiveMoveInfo, gufuVitalCheck,
+// Actor em2f (storm movement and the gufu helpers): stormGetTama, getStormMoveInfo, stormMove, getFiveMoveInfo, gufuVitalCheck,
 // gufuBindPls.
+
+// stormGetTama (0x020382fc): spawns the eight storm bullets around the enemy. How many of them are thrown by a player
+// (type) depends on the bit table row of the random pattern and the vital level
+#pragma opt_common_subs off
+void stormGetTama(Entity *e) {
+    u16 i;
+    u32 rnd;
+    const u8 *bits;
+    Entity *tama;
+    rnd = Random();
+    bits = (rnd % 3) + (gufuVitalCheck(e) << 2) + data_020d1458;
+    for (i = 0; i < 8; i++) {
+        tama = GetTamaWork(0x10);
+        if (tama != NULL) {
+            tama->type = func_02084670(bits, i) ? Random() % gameState.playerCount + 1 : 0;
+            tama->direction = i << 5;
+            tama->parent = e;
+            ObjPosCopy(e, tama);
+        }
+    }
+}
+#pragma opt_common_subs reset
 
 void getStormMoveInfo(Entity *e) {
     V(e)->pathCursor = em2f_stormPaths[Random() & 1];

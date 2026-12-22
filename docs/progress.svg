@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 1064" width="960" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">
 <rect width="100%" height="100%" fill="#0d1117" rx="6"/>
-<text x="12" y="24" fill="#e6edf3" font-size="17" font-weight="600">Four Swords Anniversary Edition (EUR) ARM9: 4972 / 5456 functions decompiled (91.1%, 78.3% of code)</text>
+<text x="12" y="24" fill="#e6edf3" font-size="17" font-weight="600">Four Swords Anniversary Edition (EUR) ARM9: 4976 / 5456 functions decompiled (91.2%, 78.5% of code)</text>
 <rect x="12" y="34" width="12" height="12" fill="#3fb950" rx="2"/><text x="29" y="44" fill="#8b949e" font-size="12">Decompiled (C++)</text>
 <rect x="202" y="34" width="12" height="12" fill="#d29922" rx="2"/><text x="219" y="44" fill="#8b949e" font-size="12">Hand-written assembly (.s)</text>
 <rect x="392" y="34" width="12" height="12" fill="#58a6ff" rx="2"/><text x="409" y="44" fill="#8b949e" font-size="12">TwlSDK / runtime</text>
@@ -106,10 +106,8 @@
 <rect x="467.02" y="238" width="44.82" height="12" fill="#3fb950"/>
 <rect x="511.84" y="238" width="41.02" height="12" fill="#30363d"/>
 <rect x="552.86" y="238" width="407.14" height="12" fill="#3fb950"/>
-<rect x="0.00" y="252" width="959.75" height="12" fill="#3fb950"/>
-<rect x="959.75" y="252" width="0.25" height="12" fill="#30363d"/>
-<rect x="0.00" y="266" width="16.30" height="12" fill="#30363d"/>
-<rect x="16.30" y="266" width="943.70" height="12" fill="#3fb950"/>
+<rect x="0.00" y="252" width="960.00" height="12" fill="#3fb950"/>
+<rect x="0.00" y="266" width="960.00" height="12" fill="#3fb950"/>
 <rect x="0.00" y="280" width="960.00" height="12" fill="#3fb950"/>
 <rect x="0.00" y="294" width="960.00" height="12" fill="#3fb950"/>
 <rect x="0.00" y="308" width="960.00" height="12" fill="#3fb950"/>
@@ -123,9 +121,7 @@
 <rect x="193.72" y="350" width="66.88" height="12" fill="#30363d"/>
 <rect x="260.60" y="350" width="54.12" height="12" fill="#3fb950"/>
 <rect x="314.73" y="350" width="34.47" height="12" fill="#30363d"/>
-<rect x="349.20" y="350" width="324.74" height="12" fill="#3fb950"/>
-<rect x="673.94" y="350" width="18.96" height="12" fill="#30363d"/>
-<rect x="692.90" y="350" width="126.86" height="12" fill="#3fb950"/>
+<rect x="349.20" y="350" width="470.57" height="12" fill="#3fb950"/>
 <rect x="819.77" y="350" width="27.92" height="12" fill="#30363d"/>
 <rect x="847.69" y="350" width="19.99" height="12" fill="#3fb950"/>
 <rect x="867.69" y="350" width="38.27" height="12" fill="#30363d"/>
@@ -189,10 +185,8 @@
 <rect x="133.16" y="518" width="21.03" height="12" fill="#30363d"/>
 <rect x="154.19" y="518" width="169.96" height="12" fill="#3fb950"/>
 <rect x="324.15" y="518" width="150.65" height="12" fill="#30363d"/>
-<rect x="474.80" y="518" width="479.19" height="12" fill="#3fb950"/>
-<rect x="953.99" y="518" width="6.01" height="12" fill="#30363d"/>
-<rect x="0.00" y="532" width="23.29" height="12" fill="#30363d"/>
-<rect x="23.29" y="532" width="470.57" height="12" fill="#3fb950"/>
+<rect x="474.80" y="518" width="485.20" height="12" fill="#3fb950"/>
+<rect x="0.00" y="532" width="493.86" height="12" fill="#3fb950"/>
 <rect x="493.86" y="532" width="15.86" height="12" fill="#30363d"/>
 <rect x="509.71" y="532" width="450.29" height="12" fill="#3fb950"/>
 <rect x="0.00" y="546" width="184.03" height="12" fill="#3fb950"/>
@@ -463,9 +457,7 @@
 <rect x="767.00" y="952" width="193.00" height="12" fill="#3fb950"/>
 <rect x="0.00" y="966" width="448.22" height="12" fill="#3fb950"/>
 <rect x="448.22" y="966" width="31.37" height="12" fill="#30363d"/>
-<rect x="479.59" y="966" width="187.54" height="12" fill="#3fb950"/>
-<rect x="667.13" y="966" width="27.58" height="12" fill="#30363d"/>
-<rect x="694.70" y="966" width="93.42" height="12" fill="#3fb950"/>
+<rect x="479.59" y="966" width="308.54" height="12" fill="#3fb950"/>
 <rect x="788.13" y="966" width="34.82" height="12" fill="#30363d"/>
 <rect x="822.95" y="966" width="40.33" height="12" fill="#3fb950"/>
 <rect x="863.28" y="966" width="96.72" height="12" fill="#30363d"/>
