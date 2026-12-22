@@ -4854,6 +4854,11 @@ src/knife/message/knife_message_15.cpp:
     complete
     .text       start:0x020a0898 end:0x020a089c
 
+src/knife/message/knife_message_select_tag.cpp:
+    complete
+    .text       start:0x020a089c end:0x020a08f0
+    .bss        start:0x0217d350 end:0x0217d36c
+
 src/knife/message/knife_message_6.cpp:
     complete
     .text       start:0x020a08f0 end:0x020a0918
@@ -6139,6 +6144,10 @@ src/ui/widget/ctrl_leaf.cpp:
     complete
     .text       start:0x020bc1fc end:0x020bc200
 
+src/ui/widget/res_player_pool_add.cpp:
+    complete
+    .text       start:0x020bc200 end:0x020bc260
+
 src/engine/table_entry.cpp:
     complete
     .text       start:0x020bc260 end:0x020bc280
@@ -6270,6 +6279,10 @@ src/ui/widget/menu_scroll_input.cpp:
 src/ui/widget/menu_scroll_delta.cpp:
     complete
     .text       start:0x020be5a4 end:0x020be66c
+
+src/ui/widget/menu_scroll_update.cpp:
+    complete
+    .text       start:0x020be66c end:0x020be70c
 
 src/ui/widget/menu_25.cpp:
     complete

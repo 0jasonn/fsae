@@ -130,7 +130,7 @@ void func_020c6198(u16 *dst, s32 width, s32 height, s32 pitch, s32 tile, s32 pal
 void Knife_Message_TextRenderer_finalize(void *self);  // 0x020a507c
 void func_020be9f0(void *obj);
 void func_020bed14(void *obj);
-s32 func_020be66c(void *obj, u8 *flag);
+s32 MenuList_updateScroll(void *obj, u8 *flag);
 void func_020be798(void *obj);
 void KnifeApp_MessageRequest(void *self, s32 index, void *tokenizer, void *analyzer, s32 flag);
 s32 WM_StartDataSharing(void *buf, u16 kind, u16 mask, u16 param, s32 flag);

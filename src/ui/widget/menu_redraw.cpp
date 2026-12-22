@@ -33,7 +33,7 @@ extern "C" void Menu_Redraw(MenuWork *menu) {
 
     func_020bed14((u8 *)menu + 0xfc);
     changed = 0;
-    if (func_020be66c(&menu->sub.unk_370, &changed) != 0) {
+    if (MenuList_updateScroll(&menu->sub.unk_370, &changed) != 0) {
         RectObjPair_updateFlags(menu->unk_360, menu->sub.scroll38c);
         for (i = 0; i < 2; i++) {
             RectObjPair_setValue(menu->views[i], menu->sub.scroll38c);

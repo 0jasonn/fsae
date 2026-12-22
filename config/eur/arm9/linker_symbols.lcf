@@ -72,3 +72,8 @@
     func_0218aa9c = 0x0218aa9c;
     /* MSL ctype class table. It is data inside the area symbols.txt labels as the thumb function func_020c8d20. */
     data_020c8d7c = 0x020c8d7c;
+    /* Members of the select-tag state and choice block (knife_message_select_tag.cpp) that other code pools by address. */
+    data_0217d354 = 0x0217d354;
+    data_0217d35c = 0x0217d35c;
+    data_0217d360 = 0x0217d360;
+    knifeChoiceMsgIds = 0x0217d364;

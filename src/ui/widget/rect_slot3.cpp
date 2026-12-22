@@ -1,10 +1,9 @@
 #include "engine/functions.h"
 #include "global.h"
 #include "types.h"
+#include "ui/widget/res_player_pool.h"
 #include "ui/widget/rect_slot3_api.h"
 
-// TODO(headers): this declaration of func_020bc200 differs from the shared one; see the header restructure report.
-extern "C" s32 func_020bc200(void *owner, u16 w, s32 x);
 // TODO(headers): this declaration of RectObjLink_init differs from the shared one; see the header restructure report.
 extern "C" void RectObjLink_init(void *self);
 // TODO(headers): this declaration of RectObjLink_setGeometry differs from the shared one;
@@ -44,8 +43,8 @@ void *RectSlot3_init(RectSlot3 *self) {
 }
 
 // RectSlot3_setGeometry(self, owner, value) (0x020bbba0, provisional name): sets the geometry of self through
-// RectObjLink_setGeometry with the position (0x80, 9), the size (0x100, 0x12) and the value of func_020bc200 (owner, 0,
-// value); stores value at +0x1c
+// RectObjLink_setGeometry with the position (0x80, 9), the size (0x100, 0x12) and the value of ResPlayerPool_add (owner, 0);
+// stores value at +0x1c
 extern "C" void RectSlot3_setGeometry(RectSlot3 *self, void *owner, s32 value);
 void RectSlot3_setGeometry(RectSlot3 *self, void *owner, s32 value) {
     s16 pos[2];
@@ -56,7 +55,7 @@ void RectSlot3_setGeometry(RectSlot3 *self, void *owner, s32 value) {
     size[1] = 0x12;
     pos[0] = 0x80;
     pos[1] = 9;
-    geomValue = func_020bc200(owner, 0, value);
+    geomValue = ResPlayerPool_add(owner, 0);
     RectObjLink_setGeometry(self, pos, size, geomValue);
     ((s32 *)self)[0x1c / 4] = value;
 }

@@ -3,7 +3,6 @@
 #include "knife/message/knife_message.h"
 
 // Functions in this file (original names from the debug build):
-//   MessageTextRender::onReadTextSETag (0x020a08f0); onReadSelectTag (0x020a089c) is parked in scratch/agentE/nonmatching
 
 namespace Knife {
 namespace Message {

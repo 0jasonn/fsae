@@ -2,6 +2,7 @@
 #include "global.h"
 #include "types.h"
 #include "ui/widget/rect_links.h"
+#include "ui/widget/res_player_pool.h"
 
 // rect_pair_links: function RectObjPair_initWithLinks (0x020b87b4), provisional name.
 
@@ -24,7 +25,7 @@ typedef struct RectLinkPair {
 
 // RectObjPair_initWithLinks(self, holder, owner, pos, value, offset, widths) (0x020b87b4, provisional name): creates two
 // RectObjLink children (RectObjLink_create) with the position (0, 0) and the size (0xd, 8), gives each the value of
-// func_020bc200 (owner, widths[i]), sets the group items from pos and the size (0xd, value), calls
+// ResPlayerPool_add (owner, widths[i]), sets the group items from pos and the size (0xd, value), calls
 // RectObjPair_setOffsets with value, stores offset at +0x1c and 8 into both halfwords at +0x20
 extern "C" void RectObjPair_initWithLinks(RectLinkPair *self, void *holder, void *owner, s16 *pos, s16 value, s16 offset,
                                           u16 *widths);
@@ -46,7 +47,7 @@ void RectObjPair_initWithLinks(RectLinkPair *self, void *holder, void *owner, s1
         childSize[1] = 8;
         childPos[0] = 0;
         childPos[1] = 0;
-        geomValue = func_020bc200(owner, widths[i]);
+        geomValue = ResPlayerPool_add(owner, widths[i]);
         RectObjLink_setGeometry(child, childPos, childSize, geomValue);
         items[i] = child;
     }
