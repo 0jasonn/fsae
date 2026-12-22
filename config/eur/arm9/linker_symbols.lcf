@@ -70,3 +70,5 @@
     func_0218a7b8 = 0x0218a7b8;
     /* CARD initialization entry in the same ARM9i payload (ARM). */
     func_0218aa9c = 0x0218aa9c;
+    /* MSL ctype class table. It is data inside the area symbols.txt labels as the thumb function func_020c8d20. */
+    data_020c8d7c = 0x020c8d7c;

@@ -20,6 +20,7 @@ extern "C" {
 s32 OSi_DoLockByWord(u16 lockId, OsLockWord *lock, void (*control)(void), u32 disableFiq);
 s32 OSi_DoUnlockByWord(u16 lockId, OsLockWord *lock, void (*control)(void), u32 disableFiq);
 s32 OSi_DoTryLockByWord(u16 lockId, OsLockWord *lock, void (*control)(void), u32 disableFiq);
+void OS_InitLock(void); // marks every lock ID free and synchronises with the other processor, once
 // Not decompiled yet.
 s32 OS_GetLockID(void);
 void OS_ReleaseLockID(u16 lockId);

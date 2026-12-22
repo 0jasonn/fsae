@@ -44,6 +44,7 @@ void Knife_Single_SinglePlay_ChangeFormationNoDirect(void *self, struct PL_WORK_
 void nameEntryUIView_setRowCursor(void *self);
 void nameEntryUIView_entryCheck(void *self);
 void Slider_setupItems(void *slider, s32 count);
+u8 *Str_Copy(u8 *dst, const u8 *src);
 u8 *Str_CopyN(u8 *dst, const u8 *src, u32 count);
 void TaskSlot_Release(s32 value);
 void SndRef_setPan(void * volatile *ref, u32 trackMask, s32 pan);

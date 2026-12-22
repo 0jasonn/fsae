@@ -41,7 +41,7 @@ Knife::File::Entity *Knife_File_Entity_dtor_Entity_08c720(Knife::File::Entity *s
 }
 
 void Knife_File_Entity_fwd_08c75c(Knife::File::Entity *self, const char *name) {
-    func_02008280(self->path, name);
+    Str_Copy((u8 *)self->path, (const u8 *)name);
 }
 
 u32 Knife_File_Entity_getField54(Knife::File::Entity *self) {

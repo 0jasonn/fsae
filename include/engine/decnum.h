@@ -42,7 +42,8 @@ extern const u8 data_020dfa9c[];
 
 extern "C" {
 void func_0200a75c(DecNum *self, const u8 *text, s32 exponent);
-void func_0200a5dc(DecNum *out, const DecNum *left, const DecNum *right);
+void DecNum_FromU64(DecNum *self, u64 value);
+void DecNum_Multiply(DecNum *result, const DecNum *x, const DecNum *y);
 void func_0200a7f8(DecNum *out, s32 exponent);
 void func_0200acf8(const DecNumFormat *format, f64 value, DecNum *out);
 s32 DecNum_RoundDir(DecNum *self, s32 keep);

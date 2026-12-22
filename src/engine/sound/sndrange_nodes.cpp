@@ -1,5 +1,6 @@
 #include "engine/functions.h"
 #include "global.h"
+#include "engine/sound/sndheap_exp.h"
 
 extern "C" void LinkList_Remove(void *list, void *node);
 extern "C" void *SndRangeTree_ParentList(u8 *node);
@@ -10,86 +11,69 @@ void SndRangeTree_Remove(u8 *node) {
     LinkList_Remove(SndRangeTree_ParentList(node), node);
 }
 
-// Stores two words for the node src: the first is src minus a 7-bit offset (bits 8..14 of the halfword at +2), the second
-// is the word at +4 plus the address of src + 0x10.
-extern "C" void SndRangeTree_DecodeBounds(u32 *out, u8 *src);
-void SndRangeTree_DecodeBounds(u32 *out, u8 *src) {
+// Reads the region covered by a block: from the block minus its alignment padding to the end of its payload.
+void SndRangeTree_DecodeBounds(ExpHeapRegion *out, ExpHeapBlock *block) {
     u16 offset;
     u32 base;
 
-    offset = (*(u16 *)(src + 2) >> 8) & 0x7f;
-    base = (u32)src + 0x10;
-    out[0] = (u32)src - offset;
-    out[1] = *(u32 *)(src + 4) + base;
+    offset = (block->attribute >> 8) & 0x7f;
+    base = (u32)(block + 1);
+    out->start = (u8 *)block - offset;
+    out->end = (u8 *)(block->size + base);
 }
 
-// Unlinks a node from a list whose first and last words are at +0 and +4. The links are prev at node +8 and next at
-// node +0xc. Returns the previous node.
-struct RangeChildList {
-    u8 *first;
-    u8 *last;
-};
-extern "C" u8 *SndRangeTree_UnlinkChild(RangeChildList *list, u8 *node);
-u8 *SndRangeTree_UnlinkChild(RangeChildList *list, u8 *node) {
-    u8 *prev;
-    u8 *next;
+// Unlinks a block from a list. Returns the previous block.
+ExpHeapBlock *SndRangeTree_UnlinkChild(ExpHeapBlockList *list, ExpHeapBlock *block) {
+    ExpHeapBlock *prev;
+    ExpHeapBlock *next;
 
-    prev = *(u8 **)(node + 0x8);
-    next = *(u8 **)(node + 0xc);
+    prev = block->prev;
+    next = block->next;
     if (prev != 0) {
-        *(u8 **)(prev + 0xc) = next;
+        prev->next = next;
     } else {
-        list->first = next;
+        list->head = next;
     }
     if (next != 0) {
-        *(u8 **)(next + 0x8) = prev;
+        next->prev = prev;
     } else {
-        list->last = prev;
+        list->tail = prev;
     }
     return prev;
 }
 
-// Links a node after ref in the child list (at the head when ref is null). Returns the node.
-extern "C" u8 *SndRangeTree_InsertChild(RangeChildList *list, u8 *node, u8 *ref);
-u8 *SndRangeTree_InsertChild(RangeChildList *list, u8 *node, u8 *ref) {
-    u8 *next;
+// Links a block after prev in the list (at the head when prev is null). Returns the block.
+ExpHeapBlock *SndRangeTree_InsertChild(ExpHeapBlockList *list, ExpHeapBlock *block, ExpHeapBlock *prev) {
+    ExpHeapBlock *next;
 
-    *(u8 **)(node + 0x8) = ref;
-    if (ref != 0) {
-        next = *(u8 **)(ref + 0xc);
-        *(u8 **)(ref + 0xc) = node;
+    block->prev = prev;
+    if (prev != 0) {
+        next = prev->next;
+        prev->next = block;
     } else {
-        next = list->first;
-        list->first = node;
+        next = list->head;
+        list->head = block;
     }
-    *(u8 **)(node + 0xc) = next;
+    block->next = next;
     if (next != 0) {
-        *(u8 **)(next + 0x8) = node;
+        next->prev = block;
     } else {
-        list->last = node;
+        list->tail = block;
     }
-    return node;
+    return block;
 }
 
-// Initialises a node at the buffer's current position: key at +0, a zero halfword at +2, the size (end minus the
-// node's data start) at +4, and zero links at +8 and +0xc. Returns the node.
-struct RangeBuffer {
-    u8 *cur;
-    u32 end;
-};
-extern "C" u8 *SndRangeTree_InitNode(RangeBuffer *buf, u16 key);
-u8 *SndRangeTree_InitNode(RangeBuffer *buf, u16 key) {
-    u8 *node;
-    u32 end;
-    u32 zero;
+// Initialises a block that covers the region, with the given signature and no links. Returns the block.
+ExpHeapBlock *SndRangeTree_InitNode(ExpHeapRegion *region, u16 signature) {
+    ExpHeapBlock *block;
+    u8 *end;
 
-    node = buf->cur;
-    end = buf->end;
-    *(u16 *)node = key;
-    zero = 0;
-    *(u16 *)(node + 2) = zero;
-    *(u32 *)(node + 4) = end - (u32)(node + 0x10);
-    *(u32 *)(node + 8) = zero;
-    *(u32 *)(node + 0xc) = zero;
-    return node;
+    block = (ExpHeapBlock *)region->start;
+    end = region->end;
+    block->signature = signature;
+    block->attribute = 0;
+    block->size = end - (u8 *)(block + 1);
+    block->prev = 0;
+    block->next = 0;
+    return block;
 }

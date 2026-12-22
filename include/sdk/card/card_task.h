@@ -6,6 +6,13 @@
 // The CARD task and resource-lock operations share the same work area.
 typedef CardLock CardTaskWork;
 
+// A node of the CARD event listener list (cardEventListeners).
+typedef struct CardEventListener {
+    struct CardEventListener *next;                  // 0x00
+    void *arg;                                       // 0x04
+    void (*callback)(void *arg, u32 event, u32 value); // 0x08
+} CardEventListener;
+
 typedef u32 (*CardRomReadFunction)(u32 mode, void *destination, u32 romAddress, u32 size);
 
 typedef struct CardRomDmaTask {
@@ -26,6 +33,7 @@ typedef struct CardRomTransferCore {
 
 extern u8 data_0217da80[];
 extern CardRomTransferCore data_0217e004;
+extern CardEventListener *cardEventListeners; // head of the CARD event listener list (card_notify_event.c)
 
 #ifdef __cplusplus
 extern "C" {

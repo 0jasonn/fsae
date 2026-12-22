@@ -21,7 +21,6 @@ u32 INITi_IsRunOnTwl(void);
 void INITi_Copy32(void);
 void INITi_Fill32(void);
 void INITi_InitRegion(void);
-// Not decompiled yet.
 void INITi_DoAutoload(void);
 
 // Reset code blocks that Entry copies to ITCM and runs (dsd names, not decompiled yet), the IRQ handler Entry installs

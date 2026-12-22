@@ -52,8 +52,10 @@ enum {
 // Character class table of the MSL ctype (16-bit entries for the 128 ASCII characters, bit 3 = digit). The symbol
 // table labels this area as part of the thumb function func_020c8d20; it is data.
 extern const u16 data_020c8d7c[];
+// The wide-character class table (same layout).
+extern const u16 data_020c8e7c[];
 #define MSL_ISUPPER(c) ((c) < 0x80 ? (data_020c8d7c[c] & 0x200) : 0)
-#define MSL_ISDIGIT(c) ((c) < 0x80 ? (data_020c8d7c[c] & 8) : 0)
+#define MSL_ISDIGIT(c) ((u32)(c) < 0x80 ? (data_020c8d7c[c] & 8) : 0)
 
 // Decimal record filled in by the double to decimal conversion (func_0200acf8): sign, exponent and a digit string whose
 // first character is '0' (zero), 'I' (infinity), 'N' (not a number) or the first digit.
@@ -110,6 +112,8 @@ extern "C" {
 // conversion character), taking '*' arguments from *arg, stores the result in *format (conversionChar 0xff when
 // invalid) and returns the pointer after the specification.
 const u8 *parse_format(const u8 *fmt, u8 **arg, PrintFormat *format);
+// Wide-character parse_format (conversionChar 0xffff when invalid).
+const u16 *wparse_format(const u16 *fmt, u8 **arg, WPrintFormat *format);
 // Wide-character long2str: writes the digits of num backwards, ending just below end (end[-1] is the terminator),
 // and returns the start of the string, or 0 when it would not fit.
 u16 *wlong2str(s32 num, u16 *end, WPrintFormat format);

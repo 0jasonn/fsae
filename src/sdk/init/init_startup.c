@@ -258,3 +258,117 @@ L_enable_protection:
     mcr p15, 0x0, r1, c7, c5, 0x0
     bx ip
 }
+
+// Copies every autoload block of the DS-mode module table (and, in TWL mode, of the DSi table) to its destination,
+// shelters its static initializers, clears its BSS and flushes the caches over it, then runs AutoloadCallback.
+// Hand-written assembly (TwlSDK crt0): mcr cache instructions and registers kept live on the stack across calls.
+asm void INITi_DoAutoload(void) {
+    nofralloc
+    stmdb sp!, {lr}
+    ldr r1, =BuildInfo
+    ldr r0, [r1, #0x14]
+    bl INITi_UncompressBackward
+    ldr r0, =BuildInfo
+    ldr ip, [r0, #0x0]
+    ldr r3, [r0, #0x4]
+    ldr r1, [r0, #0x8]
+L_static_block:
+    cmp ip, r3
+    bge L_static_done
+    stmdb sp!, {r3}
+    ldr r0, [ip], #0x4
+    ldr r2, [ip], #0x4
+    stmdb sp!, {r0}
+    bl INITi_Copy32
+    stmdb sp!, {r0, r1}
+    ldr r0, [ip], #0x4
+    stmdb sp!, {ip}
+    bl INITi_ShelterStaticInitializer
+    ldmia sp!, {ip}
+    ldmia sp!, {r0}
+    mov r1, #0x0
+    ldr r2, [ip], #0x4
+    bl INITi_Fill32
+    ldmia sp!, {r1, r2}
+    mov r3, #0x1000000
+    cmp r2, r3
+    movge r3, #0x2000000
+    cmpge r3, r2
+    bgt L_static_next
+    ldr r3, =data_02fe0000
+    cmp r2, r3
+    addge r3, r3, #0x4000
+    cmpge r3, r2
+    bgt L_static_next
+    bic r2, r2, #0x1f
+L_static_flush:
+    cmp r2, r0
+    bge L_static_next
+    mcr p15, 0x0, r2, c7, c14, 0x1
+    mcr p15, 0x0, r2, c7, c5, 0x1
+    add r2, r2, #0x20
+    b L_static_flush
+L_static_next:
+    ldmia sp!, {r3}
+    b L_static_block
+L_static_done:
+    bl INITi_IsRunOnTwl
+    bne L_finish
+    ldr r1, =0x2ffe1cc
+    ldr r0, [r1, #0x0]
+    cmp r0, #0x0
+    beq L_finish
+    ldr r1, =0x2004fb0
+    ldr r0, [r1, #0xc]
+    bl INITi_UncompressBackward
+    ldr r0, =0x2004fb0
+    ldr ip, [r0, #0x0]
+    ldr r3, [r0, #0x4]
+    ldr r1, [r0, #0x8]
+L_ltd_block:
+    cmp ip, r3
+    bge L_finish
+    stmdb sp!, {r3}
+    ldr r0, [ip], #0x4
+    ldr r2, [ip], #0x4
+    stmdb sp!, {r0}
+    bl INITi_Copy32
+    stmdb sp!, {r0, r1}
+    ldr r0, [ip], #0x4
+    stmdb sp!, {ip}
+    bl INITi_ShelterStaticInitializer
+    ldmia sp!, {ip}
+    ldmia sp!, {r0}
+    mov r1, #0x0
+    ldr r2, [ip], #0x4
+    bl INITi_Fill32
+    ldmia sp!, {r1, r2}
+    mov r3, #0x1000000
+    cmp r2, r3
+    movge r3, #0x2000000
+    cmpge r3, r2
+    bgt L_ltd_next
+    ldr r3, =data_02fe0000
+    cmp r2, r3
+    addge r3, r3, #0x4000
+    cmpge r3, r2
+    bgt L_ltd_next
+    bic r2, r2, #0x1f
+L_ltd_flush:
+    cmp r2, r0
+    bge L_ltd_next
+    mcr p15, 0x0, r2, c7, c14, 0x1
+    mcr p15, 0x0, r2, c7, c5, 0x1
+    add r2, r2, #0x20
+    b L_ltd_flush
+L_ltd_next:
+    ldmia sp!, {r3}
+    b L_ltd_block
+L_finish:
+    mov r0, #0x0
+    mcr p15, 0x0, r0, c7, c10, 0x4
+    ldr r0, =BuildInfo
+    ldr r1, =0x2004fb0
+    ldmia sp!, {lr}
+    b AutoloadCallback
+}

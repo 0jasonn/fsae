@@ -51,7 +51,7 @@ src/sdk/bios/bios_rluncompreadbycallbackwrite16bit.c:
 
 src/sdk/init/init_startup.c:
     complete
-    .text       start:0x02004800 end:0x02004be8
+    .text       start:0x02004800 end:0x02004d84
 
 src/sdk/init/init_startup_2.c:
     complete
@@ -161,6 +161,10 @@ src/engine/mem.cpp:
     complete
     .text       start:0x02005e4c end:0x02005f38
 
+src/sdk/msl/msl_printf_parse.c:
+    complete
+    .text       start:0x02005f38 end:0x02006444
+
 src/sdk/msl/msl_printf_long.c:
     complete
     .text       start:0x02006444 end:0x02006694
@@ -199,7 +203,7 @@ src/engine/str.cpp:
 
 src/engine/str_copy.cpp:
     complete
-    .text       start:0x02008348 end:0x02008398
+    .text       start:0x02008280 end:0x02008398
 
 src/engine/strchr.cpp:
     complete
@@ -212,6 +216,10 @@ src/engine/stream_orientation.cpp:
 src/engine/halfword.cpp:
     complete
     .text       start:0x02008440 end:0x02008478
+
+src/sdk/msl/msl_wprintf_parse.c:
+    complete
+    .text       start:0x02008478 end:0x02008990
 
 src/sdk/msl/msl_wprintf_long.c:
     complete
@@ -252,6 +260,10 @@ src/engine/decnum_increment.cpp:
 src/engine/decnum_arith.cpp:
     complete
     .text       start:0x0200a4d8 end:0x0200a518
+
+src/engine/decnum_convert.cpp:
+    complete
+    .text       start:0x0200a518 end:0x0200a75c
 
 src/engine/decnum_parse.cpp:
     complete
@@ -1084,6 +1096,11 @@ src/sdk/os/os_kind_terminate.c:
 src/sdk/os/os_sync_pxi.c:
     complete
     .text       start:0x02017054 end:0x02017160
+
+src/sdk/os/os_init_lock.c:
+    complete
+    .text       start:0x02017160 end:0x020171ec
+    .bss        start:0x02129918 end:0x0212991c
 
 src/sdk/os/os_lock_by_word.c:
     complete
@@ -5049,6 +5066,11 @@ src/sdk/card/card_init_command.c:
     complete
     .text       start:0x020a3b9c end:0x020a3be8
 
+src/sdk/card/card_notify_event.c:
+    complete
+    .text       start:0x020a3be8 end:0x020a3c58
+    .bss        start:0x0217e000 end:0x0217e004
+
 src/sdk/card/card_execute_old_task.c:
     complete
     .text       start:0x020a3c58 end:0x020a3ccc
@@ -6524,6 +6546,14 @@ src/engine/sound/sndrange.cpp:
 src/engine/sound/sndrange_nodes.cpp:
     complete
     .text       start:0x020c219c end:0x020c2264
+
+src/engine/sound/sndheap_exp_create.cpp:
+    complete
+    .text       start:0x020c2264 end:0x020c22d4
+
+src/engine/sound/sndheap_exp_alloc.cpp:
+    complete
+    .text       start:0x020c2440 end:0x020c2694
 
 src/engine/sound/sndheap.cpp:
     complete

@@ -65,7 +65,7 @@ FindByteForward kind:function(arm,size=0x2c) addr:0x02005df4
 FindByteBackward kind:function(arm,size=0x2c) addr:0x02005e20
 Mem_Compare kind:function(arm,size=0x40) addr:0x02005e4c
 Mem_SetCore kind:function(arm,size=0xac) addr:0x02005e8c
-func_02005f38 kind:function(arm,size=0x50c) addr:0x02005f38
+parse_format kind:function(arm,size=0x50c) addr:0x02005f38
 long2str kind:function(arm,size=0x250) addr:0x02006444
 longlong2str kind:function(arm,size=0x2d4) addr:0x02006694
 func_02006968 kind:function(arm,size=0x4ac) addr:0x02006968
@@ -81,13 +81,13 @@ func_02008110 kind:function(arm,size=0x28) addr:0x02008110
 _Z13Stub_02008138v kind:function(arm,size=0x4) addr:0x02008138
 TaskSlot_Release kind:function(arm,size=0x128) addr:0x0200813c
 Str_Length kind:function(arm,size=0x1c) addr:0x02008264
-func_02008280 kind:function(arm,size=0xc8) addr:0x02008280
+Str_Copy kind:function(arm,size=0xc8) addr:0x02008280
 Str_CopyN kind:function(arm,size=0x50) addr:0x02008348
 Str_FindChar kind:function(arm,size=0x38) addr:0x02008398
 func_020083d0 kind:function(arm,size=0x70) addr:0x020083d0
 Mem_CopyHalfwords kind:function(arm,size=0x10) addr:0x02008440
 Mem_FindHalfword kind:function(arm,size=0x28) addr:0x02008450
-func_02008478 kind:function(arm,size=0x518) addr:0x02008478
+wparse_format kind:function(arm,size=0x518) addr:0x02008478
 wlong2str kind:function(arm,size=0x24c) addr:0x02008990
 wlonglong2str kind:function(arm,size=0x2d8) addr:0x02008bdc
 func_02008eb4 kind:function(arm,size=0x3c0) addr:0x02008eb4
@@ -103,8 +103,8 @@ Wstr_FindChar kind:function(arm,size=0x34) addr:0x0200a3e8
 DecNum_RoundDir kind:function(arm,size=0x6c) addr:0x0200a41c
 DecNum_Increment kind:function(arm,size=0x50) addr:0x0200a488
 DecNum_Truncate kind:function(arm,size=0x40) addr:0x0200a4d8
-func_0200a518 kind:function(arm,size=0xc4) addr:0x0200a518
-func_0200a5dc kind:function(arm,size=0x180) addr:0x0200a5dc
+DecNum_FromU64 kind:function(arm,size=0xc4) addr:0x0200a518
+DecNum_Multiply kind:function(arm,size=0x180) addr:0x0200a5dc
 func_0200a75c kind:function(arm,size=0x9c) addr:0x0200a75c
 func_0200a7f8 kind:function(arm,size=0x380) addr:0x0200a7f8
 func_0200ab78 kind:function(arm,size=0x180) addr:0x0200ab78
@@ -519,7 +519,7 @@ OS_SetIrqStackChecker kind:function(arm,size=0x34) addr:0x02016fd4
 Os_TerminateByKind kind:function(arm,size=0x4c) addr:0x02017008
 OSi_SendToPxi kind:function(arm,size=0x2c) addr:0x02017054
 OSi_SyncWithOtherProc kind:function(arm,size=0xe0) addr:0x02017080
-func_02017160 kind:function(arm,size=0x8c) addr:0x02017160
+OS_InitLock kind:function(arm,size=0x8c) addr:0x02017160
 OSi_DoLockByWord kind:function(arm,size=0x4c) addr:0x020171ec
 Os_DoLockByWordWrap kind:function(arm,size=0x10) addr:0x02017238
 OSi_DoUnlockByWord kind:function(arm,size=0x74) addr:0x02017248
@@ -13462,7 +13462,7 @@ data_021298e4 kind:bss addr:0x021298e4
 data_021298e8 kind:bss addr:0x021298e8
 data_021298ec kind:bss addr:0x021298ec
 data_02129914 kind:bss addr:0x02129914
-data_02129918 kind:bss addr:0x02129918
+_ZZ11OS_InitLockvE11initialized kind:bss addr:0x02129918 local
 data_0212991c kind:bss addr:0x0212991c
 data_02129928 kind:bss addr:0x02129928
 data_02129938 kind:bss addr:0x02129938
@@ -14016,7 +14016,7 @@ data_0217da60 kind:bss addr:0x0217da60
 data_0217da64 kind:bss addr:0x0217da64
 data_0217da80 kind:bss addr:0x0217da80
 data_0217dae0 kind:bss addr:0x0217dae0
-data_0217e000 kind:bss addr:0x0217e000
+cardEventListeners kind:bss addr:0x0217e000
 data_0217e004 kind:bss addr:0x0217e004
 data_0217e014 kind:bss addr:0x0217e014
 data_0217e030 kind:bss addr:0x0217e030
