@@ -14,8 +14,8 @@ typedef struct GroupCreateUIView {
     /* 34 */ basedUIView *secondView; // data_0217e4fc object
     /* 38 */ s32 entryCount;
     /* 3c */ s32 entries[8];
-    /* 5c */ u16 unk_5c;
-    /* 5e */ u8 unk_5e;
+    /* 5c */ s16 unk_5c;
+    /* 5e */ s8 unk_5e;
     /* 5f */ u8 unk_5f;
     /* 60 */ u8 unk_60;
 } GroupCreateUIView;

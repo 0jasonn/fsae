@@ -4,29 +4,6 @@
 #include "ui/widget/res_player_pool.h"
 #include "ui/widget/rect_slot3_api.h"
 
-// TODO(headers): this declaration of RectObjLink_init differs from the shared one; see the header restructure report.
-extern "C" void RectObjLink_init(void *self);
-// TODO(headers): this declaration of RectObjLink_setGeometry differs from the shared one;
-// see the header restructure report.
-extern "C" void RectObjLink_setGeometry(void *self, s16 *pos, s16 *size, s32 value);
-
-// rect_slot3: functions RectSlot2_setFlag (0x020bbb70), RectSlot3_init (0x020bbb78) and RectSlot3_setGeometry
-// (0x020bbba0), provisional names.
-
-extern u8 data_02126f60[];
-
-// Record of the list family with the vtable data_02126f60: the word at +0x20 and the flag byte at +0x28
-typedef struct RectSlot3 {
-    void *vtable;      // 0x00
-    u8 unk_04[0x1c];
-    s32 unk_20;        // 0x20
-    u8 unk_24[4];
-    s32 unk_28;        // 0x28 (byte access in RectSlot2_setFlag)
-    s32 unk_2c;
-    s32 unk_30;
-    s32 unk_34;
-} RectSlot3;
-
 // RectSlot2_setFlag(self, flag) (0x020bbb70, provisional name): stores the flag byte at +0x28
 void RectSlot2_setFlag(void *self, s32 flag) {
     ((u8 *)self)[0x28] = (u8)flag;
@@ -45,7 +22,6 @@ void *RectSlot3_init(RectSlot3 *self) {
 // RectSlot3_setGeometry(self, owner, value) (0x020bbba0, provisional name): sets the geometry of self through
 // RectObjLink_setGeometry with the position (0x80, 9), the size (0x100, 0x12) and the value of ResPlayerPool_add (owner, 0);
 // stores value at +0x1c
-extern "C" void RectSlot3_setGeometry(RectSlot3 *self, void *owner, s32 value);
 void RectSlot3_setGeometry(RectSlot3 *self, void *owner, s32 value) {
     s16 pos[2];
     s16 size[2];

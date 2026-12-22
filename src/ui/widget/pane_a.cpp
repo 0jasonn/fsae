@@ -85,7 +85,7 @@ void **Pane_allocPtrArray(void *owner, s32 count) {
     void **slot;
     u32 i;
 
-    array = (void **)func_020c2c34(*(void **)owner, (count == 0 ? 1 : count) << 2);
+    array = (void **)Heap_VirtualAlloc(*(void **)owner, (count == 0 ? 1 : count) << 2);
     if (array == NULL) {
         return NULL;
     }

@@ -5,9 +5,9 @@
 // The func_ addresses are provisional names from the allocator/initializer call pattern; see scratch/agentD/renames.txt.
 
 #include "types.h"
+#include "engine/heap_vcall.h"
 
 extern "C" {
-void *func_020c2c34(void *heap, s32 size);
 
 void *RectObjLink2_initCopy(void *self);
 void *RectSlot_init(void *self);

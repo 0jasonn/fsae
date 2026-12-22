@@ -24,7 +24,7 @@ extern "C" s32 func_020bd830(MenuWork *menu) {
     down = up;
     handled = up;
     if (state == 0) {
-        keys = *(u16 *)&menu->sub.unk_3a0[0];
+        keys = menu->sub.keys.pressed;
         if (keys & 0x40) {
             up = 1;
         } else if (keys & 0x80) {
@@ -41,7 +41,7 @@ extern "C" s32 func_020bd830(MenuWork *menu) {
             }
         }
     } else if (state == 4) {
-        keys = *(u16 *)&menu->sub.unk_3a0[4];
+        keys = menu->sub.keys.held;
         if (keys & 0x40) {
             up = 1;
         } else if (keys & 0x80) {

@@ -29,7 +29,7 @@ void *LoadBlzFile(const char *path, void *heap, s32 align, u32 *outSize) {
             if (align != 4) {
                 pad = align;
             }
-            mem = (u8 *)func_020c2c34(heap, totalSize + pad);
+            mem = (u8 *)Heap_VirtualAlloc(heap, totalSize + pad);
             if (mem != NULL) {
                 aligned = (u8 *)(((u32)mem + (align - 1)) & ~(align - 1));
                 s32 n;

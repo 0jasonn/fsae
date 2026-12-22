@@ -15,7 +15,6 @@ typedef struct RectSpan {
 } RectSpan;
 
 extern "C" void RectItem_releaseBlocks(RectItem *self, void *holder);
-extern "C" void *func_020c2c34(void *heap, s32 size);
 
 static inline void *ChunkString(const TextChunk *chunk, s32 index) {
     return (u8 *)chunk->offsets + chunk->offsets[index];
@@ -57,7 +56,7 @@ void **RectItem_allocPtrArray(void *holder, s32 count) {
     void **slot;
     u32 i;
 
-    array = (void **)func_020c2c34(*(void **)holder, (count == 0 ? 1 : count) << 2);
+    array = (void **)Heap_VirtualAlloc(*(void **)holder, (count == 0 ? 1 : count) << 2);
     if (array == NULL) {
         return NULL;
     }
@@ -76,7 +75,7 @@ void **RectItem_allocPtrArray2(void *holder, s32 count) {
     void **slot;
     u32 i;
 
-    array = (void **)func_020c2c34(*(void **)holder, (count == 0 ? 1 : count) << 2);
+    array = (void **)Heap_VirtualAlloc(*(void **)holder, (count == 0 ? 1 : count) << 2);
     if (array == NULL) {
         return NULL;
     }

@@ -2,14 +2,16 @@
 #define UI_WIDGET_MENU_H
 
 #include "engine/functions.h"
+#include "engine/heap_vcall.h"
 #include "sdk/snd/snd_command.h"  // TwlSDK SND command API (and OS_InitMutex)
 #include "sdk/tp/tp.h"
 #include "global.h"
+#include "engine/narc_mount.h"
 
 // Provisional module name for the unnamed UI state code at 0x020bcd34 onward (a guess from the state table and the
 // touch input handling; not confirmed against the debug names).
 
-// Object with a virtual check in vtable slot 0. func_020c2c34(obj, id) calls obj->Check(id).
+// Object with a virtual check in vtable slot 0. Heap_VirtualAlloc(heap, size) calls it: it is the allocation of a heap.
 struct MenuChecker {
     virtual s32 Check(s32 id);
 };
@@ -36,23 +38,40 @@ typedef struct MenuEventB {
     /* 03 */ u8 b;
 } MenuEventB;
 
+// Keys of one frame: the keys just pressed, the keys just released and the keys held.
+typedef struct MenuKeys {
+    u16 pressed;
+    u16 released;
+    u16 held;
+} MenuKeys;
+
 // Sub-object at 0x40000 of the menu object. Each field is placed by its comment offset (checked with probes).
 typedef struct MenuSub {
     /* 000 */ u8 unk_000[0x370];
     /* 370 */ u8 unk_370[8]; // object passed to func_020be518 and Menu_SetActive
     /* 378 */ void *unk_378; // points at the table at 0xf0
-    /* 37c */ u8 unk_37c[0x38c - 0x37c];
+    /* 37c */ s16 unk_37c;
+    /* 37e */ s16 unk_37e;
+    /* 380 */ void *unk_380;
+    /* 384 */ s16 unk_384;
+    /* 386 */ s16 unk_386;
+    /* 388 */ u8 unk_388[0x38c - 0x388];
     /* 38c */ s16 scroll38c;
     /* 38e */ u8 unk_38e[0x398 - 0x38e];
     /* 398 */ u8 unk_398;
     /* 399 */ u8 unk_399[0x39c - 0x399];
     /* 39c */ s32 unk_39c; // message object address, released by Menu_Reset
-    /* 3a0 */ u8 unk_3a0[0x3f8 - 0x3a0];
+    /* 3a0 */ MenuKeys keys;
+    /* 3a6 */ u8 unk_3a6[0x3f8 - 0x3a6]; // touch samples, see Menu_StartTouch
     /* 3f8 */ u8 unk_3f8[0x608 - 0x3f8]; // object passed to func_020bdd60
     /* 608 */ s32 unk_608;
-    /* 60c */ u8 unk_60c[0x616 - 0x60c];
-    /* 616 */ u16 unk_616[3];
-    /* 61c */ u16 unk_61c;
+    /* 60c */ s16 dragStartY; // pen y that the drag is measured from
+    /* 60e */ s16 dragLastY;
+    /* 610 */ s16 dragDirection; // -1 or 1 once the pen has moved
+    /* 612 */ s16 dragStartScroll;
+    /* 614 */ s16 dragTurnY; // farthest pen y in the drag direction
+    /* 616 */ s16 unk_616[3]; // last pen y deltas
+    /* 61c */ s16 unk_61c; // fling velocity (1/16 pixel)
     /* 61e */ s16 state; // 0 = idle, 1 = active, 2 = set by flag5, 4 = scrolling (provisional)
     /* 620 */ u8 unk_620;
     /* 621 */ u8 unk_621; // set by Menu_Finish
@@ -116,12 +135,21 @@ typedef struct MenuCellWork {
 // The menu object.
 typedef struct MenuWork {
     /* 000 */ MenuChecker *checker;
-    /* 004 */ u8 unk_004[0xf0 - 0x004];
+    /* 004 */ u8 unk_004[0x18 - 0x004];
+    /* 018 */ NarcArchive scriptArchive;
+    /* 080 */ u8 scriptMounted;
+    /* 084 */ NarcArchive imageArchive;
+    /* 0ec */ u8 imageMounted;
     /* 0f0 */ void *unk_0f0[3];
-    /* 0fc */ u8 unk_0fc[0x354 - 0x0fc];
+    /* 0fc */ u8 unk_0fc[0x340 - 0x0fc];
+    /* 340 */ void *unk_340;
+    /* 344 */ void *unk_344;
+    /* 348 */ u8 unk_348[0x34c - 0x348];
+    /* 34c */ void *unk_34c;
+    /* 350 */ void *unk_350;
     /* 354 */ void *unk_354;
     /* 358 */ MenuObj *unk_358; // object with a flag byte at 0xad
-    /* 35c */ u8 unk_35c[0x360 - 0x35c];
+    /* 35c */ void *unk_35c;
     /* 360 */ void *unk_360;
     /* 364 */ union {
         MenuView *views[2];
@@ -163,16 +191,13 @@ typedef struct MenuPool {
 } MenuPool;
 
 extern "C" {
-s32 func_020c2c34(MenuChecker *obj, s32 id);
-s32 CtrlItem_init(s32 value);
 s32 func_020ba9a4(void *obj, MenuEvent *event, MenuInput *input);
 extern u8 data_02127178[]; // the resource path "manual"
 void Menu_LoadManual(void *menu, s32 lang);
+void Menu_InitPool(MenuPool *pool, s32 value);
+void Menu_Init(MenuWork *menu);
+void func_020ba0d0(void *item, void *holder, void *view, void *table, s16 count, void **pictures, void *pool);
 s32 RectObjList_handleInput(void *obj, MenuEventB *event, const MenuInput *input);
-s32 lobby_msgObj_init(s32 value);
-s32 RectObjLink3_init(s32 value);
-s32 RectSlot3_init(s32 value);
-s32 func_020bbf54(s32 value);
 s32 Ctrl_getSliderIndexA(void *obj);
 s32 Ctrl_getSliderIndexB(void *obj);
 void Ctrl_setCounterA(void *obj);
@@ -191,13 +216,12 @@ void Vram_SetLcdcBits(s32 a);
 void Vram_DisableBankTail(void);
 void MIi_CpuClearFast(u32 value, void *dst, u32 size);
 void Menu_Run(MenuWork *menu);
-s32 RectSpan_clear(s32 value);
 void SndSys_StartActiveTimer(s32 a, s32 b, s32 c, s32 d);
 void SndVoice_Release(s32 a, s32 b, s32 c, s32 d);
 void SndRangeTree_Remove(s32 a, s32 b, s32 c, s32 d);
 void ResChunk_OpenKNBA(s32 a, s32 b, s32 c, s32 d);
 
-void RectObjPair_setOffsets(MenuView *view, s32 value);
+void RectObjPair_setOffsets(void *self, s32 value);
 void Menu_SyncScroll(MenuList *list);
 void Menu_SyncListRect(MenuList *list);
 s32 Menu_CountItems(MenuList *list);
@@ -206,6 +230,7 @@ s32 lobby_copyBounds(s16 *out);
 void Menu_CreateEntryDefault(void *a, void *b, void *c, void *d, void *e);
 s32 func_020bd474(MenuWork *menu, void *event);
 s32 Menu_DispatchKeys(MenuWork *menu);
+void func_020bdb34(void); // display set-up of the menu
 void Touch_UpdateFilter(void *obj, MenuEvent *event);
 MenuPoolEntry *Menu_AllocPoolEntry(MenuPool *pool, s32 flag);
 void MenuSound_SetFade(void * volatile *ref, u16 value);
@@ -216,6 +241,9 @@ void Menu_SetRefByte40(void * volatile *ref, u8 value);
 
 // Menu functions in this module. The unit that defines each one is named by the file in src/wip/G.
 void Menu_Begin(MenuWork *menu);
+void Menu_SetTable(MenuWork *menu, void *const *table);
+void Menu_SetWord(s32 *dst, s32 value);
+void Menu_SetWord18(MenuList *list, s32 value);
 void Menu_ClearVram(MenuWork *menu);
 void Menu_Bg3WriteA(void *source, s32 offset, s32 size);
 void Menu_Bg3WriteB(void *source, s32 offset, s32 size);

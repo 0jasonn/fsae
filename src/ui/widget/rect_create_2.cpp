@@ -10,7 +10,7 @@
 // compiler from folding the check into a conditional move.
 
 void *RectObjList_create(void *holder) {
-    void *obj = func_020c2c34(*(void **)holder, 0x1c);
+    void *obj = Heap_VirtualAlloc(*(void **)holder, 0x1c);
     if (obj == NULL) {
         goto null;
     }

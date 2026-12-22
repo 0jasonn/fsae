@@ -8,7 +8,7 @@
 // otherwise returns the object initialised in place.
 
 void *RectSpan_create(void *holder) {
-    void *obj = func_020c2c34(*(void **)holder, 0x8);
+    void *obj = Heap_VirtualAlloc(*(void **)holder, 0x8);
     if (obj == NULL) {
         goto null;
     }

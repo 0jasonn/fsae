@@ -6,6 +6,7 @@
 // link, a child array and a position/size rectangle. Picture and Window add an item pointer and a count.
 
 #include "types.h"
+#include "engine/heap_vcall.h"
 
 // Spec record read by the Pane constructors (the layout data of a pane in the UI tables)
 typedef struct PaneRecord {
@@ -86,7 +87,6 @@ extern u8 data_02126ac4[];   // vtable of Picture
 extern u8 data_02126b00[];   // vtable of Window
 
 // Shared functions used by the pane and window implementations.
-extern "C" void *func_020c2c34(void *heap, s32 size);
 extern "C" Pane *Pane_init(Pane *self, const PaneSpec *spec, void *ctx);
 extern "C" void *TextBox_init(void *self, const void *spec, const void *ctx);
 extern "C" void Window_allocItems(Pane *self, void *owner, s32 count);

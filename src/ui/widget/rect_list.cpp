@@ -22,7 +22,6 @@ extern "C" void RectObj_noop(void *self, void *arg);
 extern "C" BOOL RectObj_updateBoundsCheck(void *self, s16 *pos);
 extern "C" void Table_setValueB(void *owner, void *value, s32 kind);
 extern "C" void RectBufTable_setup(void *owner, void *value, s32 x, s32 y);
-extern "C" void *func_020c2c34(void *heap, s32 size);
 
 // RectObjList_setItems(self, holder, src, count, pos, size) (0x020b8078, provisional name): allocates the item array
 // of count pointers, copies src into it, and sets the offset from pos and the size from size
@@ -48,7 +47,7 @@ void **RectObjList_allocPtrArray(void *holder, s32 count) {
     void **slot;
     u32 i;
 
-    array = (void **)func_020c2c34(*(void **)holder, (count == 0 ? 1 : count) << 2);
+    array = (void **)Heap_VirtualAlloc(*(void **)holder, (count == 0 ? 1 : count) << 2);
     if (array == NULL) {
         return NULL;
     }

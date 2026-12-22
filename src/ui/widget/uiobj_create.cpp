@@ -7,7 +7,7 @@
 // otherwise returns the object initialised in place.
 
 void *UiObj_ba71c_create(void *holder) {
-    void *obj = func_020c2c34(*(void **)holder, 0x24);
+    void *obj = Heap_VirtualAlloc(*(void **)holder, 0x24);
     if (obj == NULL) {
         goto null;
     }
@@ -20,7 +20,7 @@ null:
 }
 
 void *RectObjLink2_create(void *holder) {
-    void *obj = func_020c2c34(*(void **)holder, 0x1c);
+    void *obj = Heap_VirtualAlloc(*(void **)holder, 0x1c);
     if (obj == NULL) {
         goto null;
     }
@@ -34,7 +34,7 @@ null:
 
 // Provisional name. Allocate a rectangle and initialize it from local copies of its position and size.
 void *RectObj_createWithPos(void *holder, const s16 *position, const s16 *size) {
-    void *obj = func_020c2c34(*(void **)holder, 0x14);
+    void *obj = Heap_VirtualAlloc(*(void **)holder, 0x14);
 
     if (obj == NULL) {
         goto null;
@@ -61,7 +61,7 @@ null:
 // otherwise returns the object initialised in place.
 
 void *RectSlot_create(void *holder) {
-    void *obj = func_020c2c34(*(void **)holder, 0x40);
+    void *obj = Heap_VirtualAlloc(*(void **)holder, 0x40);
     if (obj == NULL) {
         goto null;
     }

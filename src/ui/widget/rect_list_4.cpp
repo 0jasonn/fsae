@@ -8,7 +8,6 @@
 // rect_list_4: functions Group_allocU16Array (0x020b9284), Group_allocU32Array (0x020b92d0), Group_release (0x020b931c),
 // Group_freeBlock (0x020b9350) and Group_freeBlock2 (0x020b9368), all matching.
 
-extern "C" void *func_020c2c34(void *heap, s32 size);
 extern "C" void RectObjList_releaseItems(void *self, void *holder);
 
 // Group_allocU16Array(holder, count) (0x020b9284, provisional name): allocates count halfwords (at least one) from the
@@ -18,7 +17,7 @@ u16 *Group_allocU16Array(void *holder, s32 count) {
     u16 *slot;
     u32 i;
 
-    array = (u16 *)func_020c2c34(*(void **)holder, (count == 0 ? 1 : count) << 1);
+    array = (u16 *)Heap_VirtualAlloc(*(void **)holder, (count == 0 ? 1 : count) << 1);
     if (array == NULL) {
         return NULL;
     }
@@ -38,7 +37,7 @@ u32 *Group_allocU32Array(void *holder, s32 count) {
     u32 *slot;
     u32 i;
 
-    array = (u32 *)func_020c2c34(*(void **)holder, (count == 0 ? 1 : count) << 2);
+    array = (u32 *)Heap_VirtualAlloc(*(void **)holder, (count == 0 ? 1 : count) << 2);
     if (array == NULL) {
         return NULL;
     }

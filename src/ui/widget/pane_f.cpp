@@ -26,7 +26,7 @@ PaneItem *PaneItem_allocArray(void *owner, s32 count) {
     PaneItem *slot;
     u32 i;
 
-    array = (PaneItem *)func_020c2c34(*(void **)owner, (count == 0 ? 1 : count) << 3);
+    array = (PaneItem *)Heap_VirtualAlloc(*(void **)owner, (count == 0 ? 1 : count) << 3);
     if (array == NULL) {
         return NULL;
     }

@@ -1,4 +1,5 @@
 #include "engine/functions.h"
+#include "engine/heap_vcall.h"
 #include "global.h"
 #include "types.h"
 #include "ui/widget/rect_list.h"
@@ -18,7 +19,6 @@ extern "C" void RectObj_noop(void *self, void *arg);
 extern "C" BOOL RectObj_updateBoundsCheck(void *self, s16 *pos);
 extern "C" void Table_setValueB(void *owner, void *value, s32 kind);
 extern "C" void RectBufTable_setup(void *owner, void *value, s32 x, s32 y);
-extern "C" void *func_020c2c34(void *heap, s32 size);
 
 // RectObjList_countDown(self) (0x020b8384, provisional name): decrements the count when it is not zero
 extern "C" void RectObjList_countDown(RectObjList *self);

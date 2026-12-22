@@ -8,7 +8,7 @@ extern u8 data_021806f0[]; // the game state block of the subtask
 
 // subtask_dialogWaitSend (0x020abf5c): status 0 starts the request and waits until the status reaches 2; status 2
 // sends the entry (0x34 bytes at +8); anything else returns 0
-BOOL subtask_dialogWaitSend(void) {
+BOOL subtask_dialogWaitSend(void *view) {
     void *obj;
     s32 status;
     u8 index;

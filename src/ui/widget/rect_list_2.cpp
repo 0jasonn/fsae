@@ -1,4 +1,5 @@
 #include "engine/functions.h"
+#include "engine/heap_vcall.h"
 #include "global.h"
 #include "types.h"
 #include "ui/widget/rect_list.h"
@@ -19,7 +20,6 @@ extern "C" void RectObj_noop(void *self, void *arg);
 extern "C" BOOL RectObj_updateBoundsCheck(void *self, s16 *pos);
 extern "C" void Table_setValueB(void *owner, void *value, s32 kind);
 extern "C" void RectBufTable_setup(void *owner, void *value, s32 x, s32 y);
-extern "C" void *func_020c2c34(void *heap, s32 size);
 
 // RectObjList_init(self) (0x020b826c, provisional name): RectObj_init, the vtable data_02126dc4, the value -1 at
 // +0x14 and a zero count. Returns self.

@@ -82,11 +82,11 @@ void Ctrl_refreshItemRing(void *self);
 void func_020bb208(void *self);
 void Ctrl_selectCurrentItem(void *self, s32 flag);
 void Menu_setupHardware(void *self, const void *setup);
-void func_020bc99c(void *self, void *bufA, s32 bufB, s32 arg5, u16 arg6);
+void Menu_Create(void *self, void *bufA, s32 bufB, s32 arg5, u16 arg6);
 s32 func_020c0f90(s32 index, u32 flags, void *record, s32 flag, void **out);
 void func_020c2cc0(u8 *body);
 s32 func_020c323c(u8 *cursor);
-void OamRing_ResetAll(void *oam);
+void OamRing_ResetAll(void);
 void OamRing_Alloc(void *dst, s32 value, s32 size, s32 flag);
 void func_020c3b94(void *a, s32 b, s32 c, s32 *d);
 BOOL NftrFont_Init(u8 *obj, u8 *self);
@@ -128,7 +128,7 @@ int func_02089e28(Entity *e, int kind);
 s32 Knife_Message_TextRenderer_getBgMode(s32 isBg);                  // 0x020a58d0
 void func_020c6198(u16 *dst, s32 width, s32 height, s32 pitch, s32 tile, s32 palette);
 void Knife_Message_TextRenderer_finalize(void *self);  // 0x020a507c
-void func_020be9f0(void *obj);
+void Menu_ReadKeys(void *obj);
 void func_020bed14(void *obj);
 s32 MenuList_updateScroll(void *obj, u8 *flag);
 void func_020be798(void *obj);

@@ -8,7 +8,7 @@
 // otherwise returns the object initialised in place.
 
 void *CtrlItem_create(void *holder) {
-    void *obj = func_020c2c34(*(void **)holder, 0xb0);
+    void *obj = Heap_VirtualAlloc(*(void **)holder, 0xb0);
     if (obj == NULL) {
         goto null;
     }
@@ -21,7 +21,7 @@ null:
 }
 
 void *LobbyMsgObj_create(void *holder) {
-    void *obj = func_020c2c34(*(void **)holder, 0x20);
+    void *obj = Heap_VirtualAlloc(*(void **)holder, 0x20);
     if (obj == NULL) {
         goto null;
     }
@@ -34,7 +34,7 @@ null:
 }
 
 void *RectObjLink3_create(void *holder) {
-    void *obj = func_020c2c34(*(void **)holder, 0x24);
+    void *obj = Heap_VirtualAlloc(*(void **)holder, 0x24);
     if (obj == NULL) {
         goto null;
     }
@@ -47,7 +47,7 @@ null:
 }
 
 void *RectSlot3_create(void *holder) {
-    void *obj = func_020c2c34(*(void **)holder, 0x24);
+    void *obj = Heap_VirtualAlloc(*(void **)holder, 0x24);
     if (obj == NULL) {
         goto null;
     }
@@ -60,7 +60,7 @@ null:
 }
 
 void *UiObj_bcde4_create(void *holder) {
-    void *obj = func_020c2c34(*(void **)holder, 0x3034);
+    void *obj = Heap_VirtualAlloc(*(void **)holder, 0x3034);
     if (obj == NULL) {
         goto null;
     }

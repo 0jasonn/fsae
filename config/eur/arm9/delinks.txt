@@ -5480,6 +5480,10 @@ src/ui/groupcreateui.cpp:
     complete
     .text       start:0x020ab6cc end:0x020ab6d0
 
+src/ui/groupcreateui_update.cpp:
+    complete
+    .text       start:0x020abb58 end:0x020abf5c
+
 src/knife/subtask/subtask_dialog_wait.cpp:
     complete
     .text       start:0x020abf5c end:0x020ac014
@@ -6268,6 +6272,10 @@ src/ui/widget/menu_setup_hardware.cpp:
     complete
     .text       start:0x020bc8bc end:0x020bc99c
 
+src/ui/widget/menu_create.cpp:
+    complete
+    .text       start:0x020bc99c end:0x020bcd34
+
 src/ui/widget/uiobj_create_2.cpp:
     complete
     .text       start:0x020bcd34 end:0x020bce14
@@ -6351,6 +6359,10 @@ src/ui/widget/menu_9.cpp:
 src/ui/widget/menu_22.cpp:
     complete
     .text       start:0x020be9e4 end:0x020be9f0
+
+src/ui/widget/menu_read_keys.cpp:
+    complete
+    .text       start:0x020be9f0 end:0x020bea60
 
 src/ui/widget/menu_10.cpp:
     complete

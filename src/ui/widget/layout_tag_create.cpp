@@ -7,7 +7,7 @@
 s32 Window_createByTag(void *holder, u32 heap, void *spec, LayoutQuad q) {
     Pane *window;
 
-    window = (Pane *)func_020c2c34(*(void **)holder, 0x28);
+    window = (Pane *)Heap_VirtualAlloc(*(void **)holder, 0x28);
     if (window == NULL) {
         goto null;
     }
@@ -22,7 +22,7 @@ null:
 s32 TextBox_createByTag(void *holder, void *spec, LayoutQuad q) {
     void *textBox;
 
-    textBox = func_020c2c34(*(void **)holder, 0x48);
+    textBox = Heap_VirtualAlloc(*(void **)holder, 0x48);
     if (textBox == NULL) {
         goto null;
     }
@@ -37,7 +37,7 @@ null:
 s32 Picture_createByTag(void *holder, void *spec, LayoutQuad q) {
     Pane *picture;
 
-    picture = (Pane *)func_020c2c34(*(void **)holder, 0x28);
+    picture = (Pane *)Heap_VirtualAlloc(*(void **)holder, 0x28);
     if (picture == NULL) {
         goto null;
     }
@@ -52,7 +52,7 @@ null:
 s32 Pane_createByTag(void *holder, void *spec, LayoutQuad q) {
     Pane *pane;
 
-    pane = (Pane *)func_020c2c34(*(void **)holder, 0x20);
+    pane = (Pane *)Heap_VirtualAlloc(*(void **)holder, 0x20);
     if (pane == NULL) {
         goto null;
     }

@@ -1,4 +1,5 @@
 #include "engine/functions.h"
+#include "ui/widget/uiobj_create.h"
 #include "engine/gx_misc_api.h"
 #include "ui/widget/menu_redraw.h"
 #include "ui/widget/menu_update_backgrounds.h"
@@ -12,18 +13,6 @@ extern "C" void RectObjPair_updateFlags(void *obj, s32 value);
 // TODO(headers): this declaration of RectObjPair_setValue differs from the shared one;
 // see the header restructure report.
 extern "C" void RectObjPair_setValue(void *obj, s32 value);
-
-// Provisional source interface: the ROM calls the resource lookup in vtable slot 3.
-struct MenuPageSource {
-    virtual void slot0(void);
-    virtual void slot1(void);
-    virtual void slot2(void);
-    virtual void *find(u32 tag, const void *key);
-};
-
-extern "C" {
-void *LobbyMsgObj_create(void *holder);
-}
 
 void Menu_ClearSlots(MenuWork *menu);
 void Menu_SetBrightness(MenuWork *menu, s32 level);
@@ -59,7 +48,7 @@ extern "C" void func_020bdd60(MenuWork *menu, const void *key, void *source, s32
         RectObjPair_setValue(menu->views[j], 0);
     }
     Menu_Reset(menu);
-    resource = ((MenuPageSource *)source)->find(0x6e747067, key);
+    resource = ((NTPGSource *)source)->load(0x6e747067, (const char *)key);
     if (resource != NULL) {
         holder = menu;
         menu->sub.unk_39c = (s32)LobbyMsgObj_create(&holder);

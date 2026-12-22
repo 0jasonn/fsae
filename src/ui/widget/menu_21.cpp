@@ -16,7 +16,6 @@ extern "C" void Ctrl_setItemList(void *obj, s32 value);
 
 // Menu_Init (0x020be0c4): stores the result of RectSpan_create in the menu and runs the setup calls; begins the menu
 // when Ctrl_getSliderIndexA reports -1, otherwise runs Menu_SetCursorPos.
-extern "C" void Menu_Init(MenuWork *menu);
 void Menu_Init(MenuWork *menu) {
     MenuWork *ref;
     s32 value;

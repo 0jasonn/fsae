@@ -6,7 +6,6 @@
 #include "sdk/gx/gx.h"
 
 extern "C" s32 func_0218a870(void);
-extern "C" void func_020be9f0(void *obj);
 
 // Copies the caller's 16-byte setup record, initializes the menu hardware state,
 // and starts touch handling after preparing the menu's work subobject.
@@ -38,7 +37,7 @@ extern "C" void Menu_setupHardware(void *self, const void *param) {
     }
     GX_DispOff();
     *(volatile u32 *)0x04001000 &= ~0x10000;
-    func_020be9f0(obj + 0x403a0);
+    Menu_ReadKeys(obj + 0x403a0);
     Menu_StartTouch((TpSample *)(obj + 0x403a6));
     GX_VBlankIntr(1);
     Menu_ClearVram(menu);

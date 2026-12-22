@@ -1,10 +1,9 @@
 #include "engine/functions.h"
+#include "engine/heap_vcall.h"
 #include "global.h"
 #include "types.h"
 #include "ui/widget/rect_slot_api.h"
 
-// TODO(headers): this declaration of func_020c2c34 differs from the shared one; see the header restructure report.
-extern "C" void *func_020c2c34(void *heap, s32 size);
 // TODO(headers): this declaration of RectItem_clear differs from the shared one; see the header restructure report.
 extern "C" void RectItem_clear(void *self);
 // TODO(headers): this declaration of RectObjLink2_init differs from the shared one; see the header restructure report.
@@ -65,7 +64,7 @@ RectSlotItem *RectItem_allocArray(void *holder, u32 count) {
     u32 n;
 
     n = (count == 0) ? 1 : count;
-    items = (RectSlotItem *)func_020c2c34(*(void **)holder, n * 0x18);
+    items = (RectSlotItem *)Heap_VirtualAlloc(*(void **)holder, n * 0x18);
     if (items == NULL) {
         return NULL;
     }

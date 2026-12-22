@@ -8,7 +8,7 @@
 #include "engine/functions.h"
 
 extern "C" {
-BOOL subtask_dialogWaitSend(void);
+BOOL subtask_dialogWaitSend(void *view);
 // Shows dialog id; chars and screen are the buffers to draw into, NULL for the BG0 ones of the sub screen.
 void subtask_dialogCreate(s32 id, u32 requestFlags, void *chars, void *screen);
 }
