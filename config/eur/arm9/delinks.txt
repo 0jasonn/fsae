@@ -1980,7 +1980,7 @@ src/game/comerror_wait.cpp:
 
 src/game/comerror.cpp:
     complete
-    .text       start:0x02028e70 end:0x02028fe8
+    .text       start:0x02028c44 end:0x02028fe8
 
 src/knife/comm/commframe_sync.cpp:
     complete
@@ -2721,7 +2721,7 @@ src/engine/obj_affine_set2.cpp:
 
 src/actor/object/obj_anim_move_set.cpp:
     complete
-    .text       start:0x0205069c end:0x020506d8
+    .text       start:0x0205069c end:0x0205076c
 
 src/game/obj_near_pl_check.cpp:
     complete
@@ -5814,7 +5814,7 @@ src/ui/widget/pane_visit.cpp:
 
 src/ui/widget/pane_b.cpp:
     complete
-    .text       start:0x020b5840 end:0x020b5850
+    .text       start:0x020b5840 end:0x020b589c
 
 src/ui/widget/picture_visit.cpp:
     complete
@@ -5847,6 +5847,10 @@ src/ui/widget/pane_f.cpp:
 src/ui/widget/window_visit.cpp:
     complete
     .text       start:0x020b5d48 end:0x020b5e48
+
+src/ui/widget/window_frames.cpp:
+    complete
+    .text       start:0x020b5ec4 end:0x020b6430
 
 src/ui/widget/rectangle_query.cpp:
     complete

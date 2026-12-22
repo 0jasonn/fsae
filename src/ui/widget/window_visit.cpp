@@ -22,13 +22,13 @@ static inline void Window_drawContent(Pane *self, void *arg, WindowExtents *exte
     ofs[1] = self->ofsY;
     ((WindowVisitor *)self)->drawContent(arg, ofs, extents);
 }
-static inline void Window_drawSingleFrame(Pane *self, void *arg, WindowExtents *extents) {
+static inline void Window_visitSingleFrame(Pane *self, void *arg, WindowExtents *extents) {
     s16 ofs[2];
     ofs[0] = self->ofsX;
     ofs[1] = self->ofsY;
     ((WindowVisitor *)self)->drawSingleFrame(arg, ofs, self->items, extents);
 }
-static inline void Window_drawQuadFrame(Pane *self, void *arg, WindowExtents *extents) {
+static inline void Window_visitQuadFrame(Pane *self, void *arg, WindowExtents *extents) {
     s16 ofs[2];
     ofs[0] = self->ofsX;
     ofs[1] = self->ofsY;
@@ -41,10 +41,10 @@ extern "C" void Window_visit(Pane *self, void *arg) {
     Window_drawContent(self, arg, &extents);
     switch (self->itemCount) {
     case 1:
-        Window_drawSingleFrame(self, arg, &extents);
+        Window_visitSingleFrame(self, arg, &extents);
         break;
     case 4:
-        Window_drawQuadFrame(self, arg, &extents);
+        Window_visitQuadFrame(self, arg, &extents);
         break;
     }
 }

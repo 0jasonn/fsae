@@ -95,7 +95,9 @@ extern "C" void Pane_appendChild(Pane *self, Pane *child);
 extern "C" Pane *Window_init(Pane *self, void *owner, const PaneSpec *spec, void *ctx);
 extern "C" void Picture_visit(Pane *self, void *buffer);
 extern "C" void Window_visit(Pane *self, void *arg);
-extern "C" Pane *func_020b5850(Pane *self, const PaneSpec *spec, void *ctx);
+extern "C" Pane *Picture_init(Pane *self, const PaneSpec *spec, const void *ctx);
+extern "C" void Window_drawSingleFrame(Pane *self, void *buffer, const s16 *ofs, const PaneItem *items, const s16 *extents);
+extern "C" void Window_drawQuadFrame(Pane *self, void *buffer, const s16 *ofs, const PaneItem *items, const s16 *extents);
 Pane *Pane_initFromSpec(Pane *self, const PaneSpec *spec, void *ctx);
 
 #endif

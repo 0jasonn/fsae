@@ -44,7 +44,7 @@ s32 Picture_createByTag(void *holder, void *spec, LayoutQuad q) {
     if (picture == NULL) {
         return (s32)picture;
     }
-    return (s32)func_020b5850(picture, (const PaneSpec *)spec, &q);
+    return (s32)Picture_init(picture, (const PaneSpec *)spec, &q);
 null:
     return 0;
 }

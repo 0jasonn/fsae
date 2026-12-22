@@ -2,11 +2,75 @@
 #include "engine/disp_reset.h"
 #include "engine/data_0212c564.h"
 #include "engine/misc.h"
+#include "knife/comm/wireless_manager.h"
+#include "knife/comm/wirelessmanager.h"
+#include "engine/data_0212c500.h"
+#include "engine/effect_state.h"
+#include "engine/display_state.h"
+#include "engine/player.h"
 #include "knife/app/knife_hud.h"
 #include "game/comerror.h"
 
 // Functions in this file (original names from the debug build):
-//   comerror_move (0x02028e70)
+//   comerror_init (0x02028c44), comerror_move (0x02028e70)
+
+// comerror_init() (0x02028c44): sets up the communication error screen. Shuts the wireless manager down, clears the
+// object tables, loads the graphics, builds the message screen and the two BG registers, and creates the player sprite
+void comerror_init(void) {
+    u8 *app;
+    void *manager;
+    int i;
+    u16 dataId;
+    Entity *obj;
+
+    manager = func_020909c8();
+    app = (u8 *)KnifeApp_getInstance();
+    ObjWorkPoolClear();
+    ObjMoveInit();
+    VGroupInit();
+    InitObjColor();
+    MessageInitialize();
+    TelopInitialize();
+    MIi_CpuClearFast(0, (void *)0x06014000, 0x4000);
+    MIi_CpuClearFast(0, (void *)0x06001000, 0x800);
+    while (Knife_Comm_WirelessManager_turnOff(manager) == 0) {
+        OS_WaitVBlankIntr();
+        Knife_Comm_WirelessManager_update(manager);
+    }
+    while (((Knife::Comm::WirelessManager *)manager)->getState() != 0) {
+        OS_WaitVBlankIntr();
+        Knife_Comm_WirelessManager_update(manager);
+    }
+    app[0x18] = 1;
+    for (i = 0; i < 4; i++) {
+        playerWork[i].paletteBits.color = data_0212c4d8;
+    }
+    CgLoad(2);
+    CgLoad(0x15);
+    dataId = 0x1b;
+    DataLoad(dataId);
+    DataLoad(1);
+    *(u16 *)0x05000000 = 0;
+    data_021355a0[0] = 0;
+    func_020827a8(8);
+    *(u8 **)(data_020f25a8 + 0x40) = (u8 *)KnifeApp_getInstance() + 0x1bc;
+    knife_MakeMsgScreen(0x7f0 - dataId, data_020f25b4);
+    displayState.bg[0].cnt = *(const u16 *)(data_020ce4d0 + 0x24);
+    displayState.bg[0].scrollX = displayState.bg[0].scrollY = 0;
+    displayState.displayFlags = 0x1340;
+    displayState.bg[1].cnt = *(const u16 *)(data_020ce4d0 + 0x2a);
+    displayState.bg[1].scrollX = displayState.bg[1].scrollY = 0;
+    obj = func_02072554(data_0212c4c4);
+    obj->spriteSettings.b0 = 2;
+    obj->spriteSettings.b30 = 0;
+    obj->x.HALF.HI = 0x80;
+    obj->y.HALF.HI = 0xa0;
+    playerWork[data_0212c4c4].state = 7;
+    FadeSet(0, 8);
+    ((Knife::Hud::HudManager *)((u8 *)KnifeApp_getInstance() + 0x1f8))->setStateOne();
+    effectState.timer = 0xb4;
+    data_0212c500++;
+}
 
 // comerror_move() (0x02028e70): per-frame update of the communication error screen. State 0 runs the countdown and
 // starts the fade-out when the countdown has ended; state 1 resets the display and the object tables and returns to

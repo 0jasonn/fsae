@@ -17,7 +17,6 @@ void Pane_calcRectOffset(s16 *outA, s16 *outB, const s16 *origin, const s16 *siz
 
 // Pane_calcScaledY(out, a, scale, param) (0x020b5a70, provisional name): out[index] = base * (scale - 1) for the entry
 // index (0 or 1) of param, out[other] = (base + span) * (scale - 1) - (a[1] - 1) * span for the other entry
-extern "C" void Pane_calcScaledY(s16 *out, const s16 *a, const s16 *scale, const PaneScaleParam *param);
 void Pane_calcScaledY(s16 *out, const s16 *a, const s16 *scale, const PaneScaleParam *param) {
     u8 flag;
     int index;
@@ -47,7 +46,6 @@ void Pane_calcRectSum(s16 *outA, s16 *outB, const s16 *origin, const s16 *size, 
 
 // Pane_calcScaledX(out, a, scale, param) (0x020b5b30, provisional name): the x counterpart of Pane_calcScaledY,
 // out[index] = (base + span) * (scale - 1) - (a[0] - 1) * span and out[other] = base * (scale - 1)
-extern "C" void Pane_calcScaledX(s16 *out, const s16 *a, const s16 *scale, const PaneScaleParam *param);
 void Pane_calcScaledX(s16 *out, const s16 *a, const s16 *scale, const PaneScaleParam *param) {
     u8 flag;
     int index;
