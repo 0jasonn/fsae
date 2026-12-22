@@ -52,7 +52,7 @@ extern "C" void func_020bdd60(MenuWork *menu, const void *key, void *source, s32
     if (resource != NULL) {
         holder = menu;
         menu->sub.unk_39c = (s32)LobbyMsgObj_create(&holder);
-        Layout_build((NTPGLayout *)menu->sub.unk_39c, &holder, (NTPGFile *)resource, (NTPGSource *)source);
+        Layout_build((NTPGLayout *)menu->sub.unk_39c, &holder, (NTFileHeader *)resource, (NTPGSource *)source);
         *(u16 *)((u8 *)menu->sub.unk_39c + 0x1c) = 0xae;
         Menu_SetActive((MenuList *)&menu->sub.unk_370, menu->sub.unk_39c);
         *(s16 *)((u8 *)menu->unk_360 + 0x1c) =

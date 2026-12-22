@@ -2,6 +2,7 @@
 #define KNIFE_MESSAGE_STAFFROLL_H
 
 #include "engine/functions.h"
+#include "knife/subtask/subtask_bg_offset.h"
 #include "sdk/mi/mi_dma.h"
 #include "knife/message/text_tokenizer.h"
 
@@ -48,10 +49,6 @@ void Knife_Message_RenderTarget_initialize_forBG(Knife::Message::RenderTarget *t
                                                  s32 f, s32 g, s32 h, s32 i, const u16 *text);
 void subtask_resourceCtrlCallback(void);
 void subTask_staffroll_init(void);
-void subTaskSetBG0Offset_reset(void);
-void subTaskSetBG1Offset_reset(void);
-void subTaskSetBG2Offset_reset(void);
-void subTaskSetBG3Offset_reset(void);
 }
 void subTask_setupBuffer(u32 mode);
 

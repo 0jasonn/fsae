@@ -49,7 +49,7 @@ static inline int NTPG_checkVersion(u8 major, u8 minor) {
 }
 
 // Layout_build (0x020b4f00, provisional name): builds the pane tree of a layout from the blocks of its 'NTPG' file
-BOOL Layout_build(NTPGLayout *self, void *holder, NTPGFile *resource, NTPGSource *source) {
+BOOL Layout_build(NTPGLayout *self, void *holder, NTFileHeader *resource, NTPGSource *source) {
     s32 i;
     Pane *parent;
     const NTPGChunk *chunk;

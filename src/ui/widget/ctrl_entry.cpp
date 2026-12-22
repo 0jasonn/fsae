@@ -5,7 +5,7 @@
 
 // ctrl_entry: function Ctrl_getItemEntry (0x020b9fac), provisional name.
 
-// Item of a list of children (0x18 bytes, the same record as RectSlotItem in src/engine/rect_slot.cpp)
+// Item of a list of children (0x18 bytes, the same record as RectItem in ui/widget/rect_item.h)
 typedef struct CtrlItem {
     void *unk_00;      // 0x00
     void *first;       // 0x04: first child, which starts with a u16 status

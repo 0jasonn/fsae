@@ -14,6 +14,7 @@ typedef struct RectItem {
 } RectItem;
 
 extern "C" {
+RectItem *RectItem_allocArray(void *holder, u32 count);
 void **RectItem_allocPtrArray(void *holder, s32 count);
 void **RectItem_allocPtrArray2(void *holder, s32 count);
 void RectItem_freeBlock(void *holder, void *block);

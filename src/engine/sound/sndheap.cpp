@@ -4,8 +4,8 @@
 
 // Creates a heap over the region [base, base + size) with both ends aligned to 4 bytes. Returns 0 when the region is
 // empty or too small for a heap (0x4c bytes at least).
-extern "C" void *SndHeap_Create(u32 base, u32 size, s32 tag);
-void *SndHeap_Create(u32 base, u32 size, s32 tag) {
+extern "C" void *SndHeap_Create(u32 base, u32 size, u16 tag);
+void *SndHeap_Create(u32 base, u32 size, u16 tag) {
     u32 start;
     u32 end;
 
@@ -46,11 +46,10 @@ void SndHeap_Free(u32 *heap, u8 *block) {
     func_020c25a4(&((ExpHeap *)heap)->info, &bounds);
 }
 
-// Initialises a region through func_020c2120 (tag 'HMRF'), then copies the bounds at +0x18 and +0x1c into the words at
+// Initialises a region through SndHeap_InitHead (tag 'HMRF'), then copies the bounds at +0x18 and +0x1c into the words at
 // +0x24 and +0x28 and clears the word at +0x2c. Returns the heap.
-extern "C" void *SndHeap_InitRegion(u32 *heap, u32 a, u32 b);
-void *SndHeap_InitRegion(u32 *heap, u32 a, u32 b) {
-    func_020c2120(heap, 0x46524d48, (u8 *)heap + 0x30, (void *)a, b);
+void *SndHeap_InitRegion(u32 *heap, u32 a, u16 b) {
+    SndHeap_InitHead(heap, 0x46524d48, (u8 *)heap + 0x30, (void *)a, b);
     heap[9] = heap[6];
     heap[10] = heap[7];
     heap[11] = 0;

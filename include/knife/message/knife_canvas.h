@@ -22,6 +22,7 @@ typedef struct NNSG2dCharCanvas {
     u8 colorDepth; // 0x0c: bits per pixel, 4 or 8
     union {
         s32 rowStride; // 0x10: cells between rows for linear layouts
+        const void *clip; // 0x10: clip rectangle of a 16-bit bitmap canvas
         struct {
             u8 blockShiftX; // 0x10: log2 block width in cells
             u8 blockShiftY; // 0x11: log2 block height in cells

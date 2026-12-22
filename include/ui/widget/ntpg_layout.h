@@ -2,16 +2,8 @@
 #define UI_WIDGET_NTPG_LAYOUT_H
 
 #include "types.h"
+#include "ui/widget/tile_file_header.h"
 typedef struct Pane Pane;
-
-typedef struct NTPGFile {
-    u32 magic;
-    u16 byteOrder;
-    u16 version;
-    u32 fileSize;
-    u16 headerSize;
-    u16 blockCount;
-} NTPGFile;
 
 typedef struct NTPGChunk {
     s8 tag[4];
@@ -41,6 +33,6 @@ public:
     virtual void *load(u32 kind, const char *name);
 };
 
-extern "C" BOOL Layout_build(NTPGLayout *self, void *holder, NTPGFile *resource, NTPGSource *source);
+extern "C" BOOL Layout_build(NTPGLayout *self, void *holder, NTFileHeader *resource, NTPGSource *source);
 
 #endif

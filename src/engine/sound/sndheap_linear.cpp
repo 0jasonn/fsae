@@ -5,7 +5,7 @@
 // Linear heap cursors (provisional): the words of a heap are indexed as u32. heap[6] is the region start (+18), heap[7]
 // the region end (+1c), heap[8] the flag word (+20), heap[9] the low cursor (+24), heap[10] the high cursor or pool block
 // size (+28), heap[11] the first node of the high chain (+2c).
-extern "C" void *SndHeap_InitRegion(u32 *heap, u32 a, u32 b);
+#include "engine/sound/sndheap_exp.h"
 extern "C" void *SndHeap_AllocLow(u32 *heap, u32 size, u32 align);
 extern "C" void *SndHeap_AllocHigh(u32 *heap, u32 size, u32 align);
 
@@ -32,8 +32,8 @@ void SndHeap_ResetHigh(u32 *heap) {
 
 // SndHeap_InitLinear: aligns the region [base, base + size) to 4 bytes at both ends and initialises it through
 // SndHeap_InitRegion. Returns 0 when the region is empty or smaller than 0x30 bytes.
-extern "C" void *SndHeap_InitLinear(u32 base, u32 size, u32 b);
-void *SndHeap_InitLinear(u32 base, u32 size, u32 b) {
+extern "C" void *SndHeap_InitLinear(u32 base, u32 size, u16 b);
+void *SndHeap_InitLinear(u32 base, u32 size, u16 b) {
     u32 start;
     u32 end;
 

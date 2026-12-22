@@ -17,7 +17,7 @@ typedef struct GzAllocator {
 
 extern "C" {
 // Arena and heap calls (dsd names where the library name is not known)
-void *SndHeap_Create(void *block, u32 size, s32 flags);
+void *SndHeap_Create(void *block, u32 size, u16 flags);
 void *SndHeap_Allocate(void *heap, u32 size, u32 align);
 void SndHeap_Free(void *heap, void *block, s32 flags);
 void Gz_Memory_GzAllocator_init(Gz::Memory::GzAllocator *self, s32 unused);

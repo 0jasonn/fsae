@@ -84,7 +84,7 @@ void Ctrl_selectCurrentItem(void *self, s32 flag);
 void Menu_setupHardware(void *self, const void *setup);
 void Menu_Create(void *self, void *bufA, s32 bufB, s32 arg5, u16 arg6);
 s32 func_020c0f90(s32 index, u32 flags, void *record, s32 flag, void **out);
-void func_020c2cc0(u8 *body);
+void ResChunk_RelocateKNBA(u8 *body);
 s32 func_020c323c(u8 *cursor);
 void OamRing_ResetAll(void);
 void OamRing_Alloc(void *dst, s32 value, s32 size, s32 flag);
@@ -135,7 +135,6 @@ void func_020be798(void *obj);
 void KnifeApp_MessageRequest(void *self, s32 index, void *tokenizer, void *analyzer, s32 flag);
 s32 WM_StartDataSharing(void *buf, u16 kind, u16 mask, u16 param, s32 flag);
 BOOL Knife_Message_KMsgFileReader_initialize(void *self, const void *data, u32 size);
-void subTaskSetBG3Offset_reset(void);
 void func_020855bc(Entity *e); // dsd name (thumb label 0x020855bc), takes the player entity
 BOOL GameState_UpdatePhase(void); // plain symbol, 0x02049454, no arguments
 u8 ClearKeyCheck(void);

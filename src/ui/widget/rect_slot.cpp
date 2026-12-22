@@ -1,4 +1,5 @@
 #include "engine/functions.h"
+#include "ui/widget/rect_item.h"
 #include "engine/heap_vcall.h"
 #include "global.h"
 #include "types.h"
@@ -15,16 +16,6 @@ extern "C" BOOL RectObj_hitTest(void *self, s16 *pos);
 // and RectSlot_init (0x020b8f0c), provisional names.
 
 extern u8 data_02126ec0[];
-
-// Item of a RectObj list (stride 0x18), see rect_item.cpp
-typedef struct RectSlotItem {
-    void *unk_00;      // 0x00
-    void *unk_04;      // 0x04
-    void *unk_08;      // 0x08
-    void **block0c;    // 0x0c
-    void **block10;    // 0x10
-    u16 count;         // 0x14
-} RectSlotItem;
 
 // Slot record: a RectObjF base (vtable, offsets, size, bounds, flags) plus the fields used here
 typedef struct RectSlot {
@@ -57,19 +48,18 @@ typedef struct RectSlot {
 
 // RectItem_allocArray(holder, count) (0x020b8e28, provisional name): allocates count items (at least one) from the heap
 // of holder, clears each one and returns the array, or NULL when the allocation fails
-extern "C" RectSlotItem *RectItem_allocArray(void *holder, u32 count);
-RectSlotItem *RectItem_allocArray(void *holder, u32 count) {
-    RectSlotItem *items;
+RectItem *RectItem_allocArray(void *holder, u32 count) {
+    RectItem *items;
     u32 i;
     u32 n;
 
     n = (count == 0) ? 1 : count;
-    items = (RectSlotItem *)Heap_VirtualAlloc(*(void **)holder, n * 0x18);
+    items = (RectItem *)Heap_VirtualAlloc(*(void **)holder, n * 0x18);
     if (items == NULL) {
         return NULL;
     }
     for (i = 0; i < count; i++) {
-        RectSlotItem *item = &items[i];
+        RectItem *item = &items[i];
         if (item != NULL) {
             RectItem_clear(item);
         }

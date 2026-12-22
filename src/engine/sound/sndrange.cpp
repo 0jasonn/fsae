@@ -1,4 +1,5 @@
 #include "engine/functions.h"
+#include "engine/sound/sndheap_exp.h"
 #include "global.h"
 #include "engine/sound/sndlist.h"
 #include "engine/sound/sndlink.h"
@@ -48,3 +49,25 @@ SndList *SndRangeTree_ParentList(u8 *node) {
     return parent;
 }
 
+// SndHeap_InitHead (0x020c2120, provisional name): sets up the head common to every heap kind (tag, range [start, end), flags), initialises its child
+// list and links it into the range tree.
+#pragma opt_propagation off
+void SndHeap_InitHead(void *obj, u32 tag, void *start, void *end, u16 flag) {
+    u8 *node = (u8 *)obj;
+    u32 bits;
+
+    bits = 0;
+    bits = bits & ~0xff;
+    bits = bits | (flag & 0xff);
+    *(u32 *)(node + 0x0) = tag;
+    *(u32 *)(node + 0x18) = (u32)start;
+    *(u32 *)(node + 0x1c) = (u32)end;
+    *(u32 *)(node + 0x20) = bits;
+    SndList_Init((SndList *)(node + 0xc), 4);
+    if (data_02185ffc == 0) {
+        SndList_Init(&data_02186000, 4);
+        data_02185ffc = 1;
+    }
+    SndList_Append(SndRangeTree_ParentList(node), node);
+}
+#pragma opt_propagation reset

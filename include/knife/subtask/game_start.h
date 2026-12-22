@@ -5,6 +5,7 @@
 // that data_02186fdc points at (its storage is data_02186fe0, 0x6c bytes).
 
 #include "engine/data_0212c500.h"
+#include "knife/subtask/subtask_bg_offset.h"
 #include "engine/entity.h"
 #include "engine/functions.h"
 #include "knife/subtask/subtask.h"
@@ -29,9 +30,6 @@ extern GameStartWork *data_02186fdc;
 // and a second counter at +0x530 are cleared on entry to the start subtask.
 
 // BG offset resets (C++ signatures in original_names.tsv)
-void subTaskSetBG0Offset_reset(void);
-void subTaskSetBG1Offset_reset(void);
-void subTaskSetBG2Offset_reset(void);
 
 // Calls the start subtask makes into other units (C linkage: no signature in original_names.tsv)
 extern "C" {

@@ -80,7 +80,7 @@ void Menu_Create(void *self, void *bufA, s32 bufB, s32 arg5, u16 arg6) {
     RectObjList_setItems(menu->unk_34c, &holder, items, 2, pos2, size1);
     Menu_LoadManual(menu, arg6);
 
-    NTPGFile *file = (NTPGFile *)((NTPGSource *)menu->sub.unk_3f8)->load(0x6e747067, (const char *)data_0212716c);
+    NTFileHeader *file = (NTFileHeader *)((NTPGSource *)menu->sub.unk_3f8)->load(0x6e747067, (const char *)data_0212716c);
     layoutHolder.ptr = menu;
     layoutPtr = &layoutHolder;
     menu->unk_35c = LobbyMsgObj_create(layoutPtr);

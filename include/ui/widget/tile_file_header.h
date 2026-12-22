@@ -3,6 +3,17 @@
 
 #include "types.h"
 
+// Header of the menu resource files ('NTPG' layouts, 'NTMC' item lists); the blocks follow headerSize bytes after its
+// start
+typedef struct NTFileHeader {
+    u32 magic;         // 0x00
+    u16 byteOrder;     // 0x04: 0xfeff
+    u16 version;       // 0x06: major in the high byte
+    u32 fileSize;      // 0x08
+    u16 headerSize;    // 0x0c
+    u16 blockCount;    // 0x0e
+} NTFileHeader;
+
 extern "C" BOOL func_020b7378(void *entry, u32 tag);
 
 #endif

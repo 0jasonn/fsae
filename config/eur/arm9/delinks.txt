@@ -4798,6 +4798,10 @@ src/knife/subtask/subtask_4.cpp:
     complete
     .text       start:0x0209dbc8 end:0x0209dc24
 
+src/knife/subtask/subtask_bg_offset.cpp:
+    complete
+    .text       start:0x0209dc24 end:0x0209dd44
+
 src/knife/subtask/subtask_5.cpp:
     complete
     .text       start:0x0209dd44 end:0x0209de18
@@ -5852,7 +5856,7 @@ src/ui/widget/window_info.cpp:
     complete
     .text       start:0x020b64f0 end:0x020b64fc
 
-src/engine/tween.cpp:
+src/engine/bmp_canvas.cpp:
     complete
     .text       start:0x020b6868 end:0x020b68c8
 
@@ -5876,7 +5880,7 @@ src/game/item_row.cpp:
     complete
     .text       start:0x020b6cc4 end:0x020b6d74
 
-src/engine/tween_setup.cpp:
+src/engine/bmp_canvas_setup.cpp:
     complete
     .text       start:0x020b6f4c end:0x020b6fb8
 
@@ -6058,7 +6062,7 @@ src/ui/widget/rect_item.cpp:
 
 src/ui/widget/rect_item_2.cpp:
     complete
-    .text       start:0x020b8a5c end:0x020b8cbc
+    .text       start:0x020b8a5c end:0x020b8e28
 
 src/ui/widget/rect_slot.cpp:
     complete
@@ -6622,7 +6626,7 @@ src/engine/sound/sndlink.cpp:
 
 src/engine/sound/sndrange.cpp:
     complete
-    .text       start:0x020c2090 end:0x020c2120
+    .text       start:0x020c2090 end:0x020c219c
 
 src/engine/sound/sndrange_nodes.cpp:
     complete

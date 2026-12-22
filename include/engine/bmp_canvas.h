@@ -1,0 +1,15 @@
+#ifndef ENGINE_BMP_CANVAS_H
+#define ENGINE_BMP_CANVAS_H
+
+// Character canvas that draws into a 16-bit bitmap (src/engine/bmp_canvas.cpp, provisional names).
+
+#include "knife/message/knife_canvas.h"
+
+extern "C" {
+extern const NNSG2dCharCanvasOps data_020deed4; // func_020b64fc (draw), BmpCanvas_Clear, BmpCanvas_ClearArea
+void BmpCanvas_Init(NNSG2dCharCanvas *canvas, void *pixels, u32 width, u32 height, u32 depth, const void *clip);
+void BmpCanvas_Clear(void);
+void BmpCanvas_ClearArea(void);
+}
+
+#endif

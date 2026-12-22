@@ -46,10 +46,11 @@ void SndRangeTree_DecodeBounds(ExpHeapRegion *out, ExpHeapBlock *block);
 ExpHeapBlock *SndRangeTree_UnlinkChild(ExpHeapBlockList *list, ExpHeapBlock *block);
 ExpHeapBlock *SndRangeTree_InsertChild(ExpHeapBlockList *list, ExpHeapBlock *block, ExpHeapBlock *prev);
 ExpHeapBlock *SndRangeTree_InitNode(ExpHeapRegion *region, u16 signature);
-// Not decompiled yet: sets up the head common to every heap kind
-void *func_020c2120(void *obj, u32 tag, void *start, void *end, u32 flag);
+// Sets up the head common to every heap kind (sndrange.cpp)
+void SndHeap_InitHead(void *obj, u32 tag, void *start, void *end, u16 flag);
 // Expandable heap (sndheap_exp_create.cpp, sndheap_exp_alloc.cpp); func_020c22d4 is not decompiled yet
-void *func_020c2264(u8 *start, u8 *end, u32 flag);
+void *func_020c2264(u8 *start, u8 *end, u16 flag);
+void *SndHeap_InitRegion(u32 *heap, u32 a, u16 b);
 void *func_020c22d4(ExpHeapInfo *info, ExpHeapBlock *freeBlock, u8 *block, u32 size, u16 direction);
 void *func_020c2440(ExpHeap *heap, u32 size, s32 align);
 void *func_020c24f4(ExpHeap *heap, u32 size, s32 align);

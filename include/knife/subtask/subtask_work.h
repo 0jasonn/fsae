@@ -2,6 +2,7 @@
 #define KNIFE_SUBTASK_SUBTASK_WORK_H
 
 #include "engine/functions.h"
+#include "knife/subtask/subtask_bg_offset.h"
 #include "engine/subtask_status.h"
 #include "sdk/gx/gx_oam.h"
 
@@ -32,9 +33,6 @@ typedef struct SubtaskPushStartWork {
 } SubtaskPushStartWork;
 
 extern "C" void Vram_SetBankGroupB(u32 a);
-extern "C" void subTaskSetBG0Offset_reset(void);
-extern "C" void subTaskSetBG1Offset_reset(void);
-extern "C" void subTaskSetBG2Offset_reset(void);
 // Hex text helpers of the subtask screens (0x0209ae98 integrated in src/game/subtask_work_hex.cpp; the tile mapping in
 // src/wip/A/subtask_char_tile.cpp). subtask_hex_ascii_work returns the digit count written by hex_ascii_chg0.
 extern "C" s32 subtask_hex_ascii_work(s32 a, s32 b, u32 c);
