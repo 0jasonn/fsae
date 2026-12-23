@@ -3237,11 +3237,7 @@ src/actor/object/set07_init.cpp:
 
 src/actor/object/set07_2.cpp:
     complete
-    .text       start:0x020617e4 end:0x02061818
-
-src/actor/object/set07_3.cpp:
-    complete
-    .text       start:0x02061b88 end:0x02061be8
+    .text       start:0x020617e4 end:0x02061be8
 
 src/actor/object/set08.cpp:
     complete
@@ -3803,6 +3799,10 @@ src/actor/object/set69_2.cpp:
     complete
     .text       start:0x02075ca0 end:0x02075e78
 
+src/actor/object/set69_wait4.cpp:
+    complete
+    .text       start:0x02075e78 end:0x02075ef0
+
 src/actor/object/set69_3.cpp:
     complete
     .text       start:0x02075ef0 end:0x02076804
@@ -4015,9 +4015,17 @@ src/actor/object/tama08_2.cpp:
     complete
     .text       start:0x0207f9dc end:0x0207fb38
 
+src/actor/object/tama10_init.cpp:
+    complete
+    .text       start:0x0207fb38 end:0x0207fc20
+
 src/actor/object/tama11_2.cpp:
     complete
     .text       start:0x0207fe14 end:0x0207fe64
+
+src/actor/object/tama11_init.cpp:
+    complete
+    .text       start:0x0207fe64 end:0x0207ff4c
 
 src/actor/object/tama11.cpp:
     complete
@@ -6307,6 +6315,10 @@ src/ui/widget/menu_create.cpp:
 src/ui/widget/uiobj_create_2.cpp:
     complete
     .text       start:0x020bcd34 end:0x020bce14
+
+src/ui/widget/menu_run.cpp:
+    complete
+    .text       start:0x020bce14 end:0x020bd00c
 
 src/ui/widget/menu_redraw.cpp:
     complete

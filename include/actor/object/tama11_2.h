@@ -8,4 +8,6 @@ extern const EntityFunc data_020dcfd4[];
 // hitbox of the tama11 actor (data_020dcfcc)
 extern const u8 data_020dcfcc[];
 
+void tama11_init(Entity *e); // 0x0207fe64
+
 #endif
