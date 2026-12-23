@@ -16,7 +16,7 @@ extern UIObject data_0217f41c;
 extern UIObject data_0217f474;
 extern UIObject data_0217f4cc;
 extern UIObject data_0217f524;
-extern const UIPos2 data_020de89c[2]; // group create slide positions: (x, y) of two objects
+extern const UIPos2 data_020de89c[]; // group create slide positions: (x, y) of two objects (unsized: the load order of the move functions depends on it)
 
 
 

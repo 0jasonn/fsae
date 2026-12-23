@@ -1400,7 +1400,7 @@ src/sdk/pxi/pxi_set_recv_callback.c:
 
 src/sdk/pxi/pxi_fifo.c:
     complete
-    .text       start:0x0201a1b8 end:0x0201a254
+    .text       start:0x0201a1b8 end:0x0201a354
 
 src/sdk/rtc/rtc.c:
     complete
@@ -1665,6 +1665,10 @@ src/sdk/wm/wm_work.c:
 src/sdk/wm/wm_check.c:
     complete
     .text       start:0x0201edec end:0x0201eedc
+
+src/sdk/wm/wm_receive_fifo.c:
+    complete
+    .text       start:0x0201eedc end:0x0201f2c4
 
 src/sdk/wm/wm_fifo_flag.c:
     complete
@@ -3771,6 +3775,10 @@ src/actor/object/rr.cpp:
     complete
     .text       start:0x02074cf8 end:0x02074ee0
 
+src/actor/object/set65.cpp:
+    complete
+    .text       start:0x02074ee0 end:0x0207502c
+
 src/actor/object/set66.cpp:
     complete
     .text       start:0x0207502c end:0x0207553c
@@ -5504,9 +5512,17 @@ src/ui/playstyleselui.cpp:
     complete
     .text       start:0x020aacfc end:0x020aad08
 
+src/ui/playstyleselui_move_in.cpp:
+    complete
+    .text       start:0x020aad08 end:0x020aae54
+
 src/ui/playstyleselui_move_out.cpp:
     complete
     .text       start:0x020aae54 end:0x020aaf4c
+
+src/ui/playstyleselui_move_in_return.cpp:
+    complete
+    .text       start:0x020aaf4c end:0x020ab098
 
 src/ui/playstyleselui_move_out_return.cpp:
     complete
@@ -5531,6 +5547,14 @@ src/ui/groupcreate_appear.cpp:
 src/ui/groupcreateui.cpp:
     complete
     .text       start:0x020ab6cc end:0x020ab6d0
+
+src/ui/groupcreateui_move_in.cpp:
+    complete
+    .text       start:0x020ab6d0 end:0x020ab81c
+
+src/ui/groupcreateui_move_in_return.cpp:
+    complete
+    .text       start:0x020ab81c end:0x020ab968
 
 src/ui/groupcreateui_move_out_return.cpp:
     complete
@@ -6710,7 +6734,7 @@ src/engine/sound/sndheap_exp_create.cpp:
 
 src/engine/sound/sndheap_exp_alloc.cpp:
     complete
-    .text       start:0x020c2440 end:0x020c2694
+    .text       start:0x020c22d4 end:0x020c2694
 
 src/engine/sound/sndheap.cpp:
     complete

@@ -1,5 +1,65 @@
 #include "engine/functions.h"
+#include "sdk/mi/mi_memory.h"
+#include "types.h"
 #include "engine/sound/sndheap_exp.h"
+
+static inline void FillAllocMemory(ExpHeap *heap, void *mem, u32 size) {
+    if ((u16)(heap->attribute & 0xff) & 1) {
+        OSi_CpuClear32(0, mem, size);
+    }
+}
+
+#pragma opt_propagation off
+// ExpHeap_AllocUsedBlock (0x020c22d4, provisional name): cuts size bytes at block out of the free block freeBlock and
+// links them into the used list.
+void *ExpHeap_AllocUsedBlock(ExpHeapInfo *info, ExpHeapBlock *freeBlock, u8 *block, u32 size, u16 direction) {
+    ExpHeapRegion top;
+    ExpHeapRegion bottom;
+    ExpHeapBlock *prev;
+    ExpHeapRegion used;
+    ExpHeapBlock *usedBlock;
+    u8 *header;
+
+    SndRangeTree_DecodeBounds(&top, freeBlock);
+    bottom.end = top.end;
+    bottom.start = (u8 *)(size + (u32)block);
+    header = block - 0x10;
+    top.end = header;
+    prev = SndRangeTree_UnlinkChild(&info->freeList, freeBlock);
+    if ((u32)(top.end - top.start) < 0x14) {
+        top.end = top.start;
+    } else {
+        prev = SndRangeTree_InsertChild(&info->freeList, SndRangeTree_InitNode(&top, 0x4652), prev);
+    }
+    if ((u32)(bottom.end - bottom.start) < 0x14) {
+        bottom.start = bottom.end;
+    } else {
+        SndRangeTree_InsertChild(&info->freeList, SndRangeTree_InitNode(&bottom, 0x4652), prev);
+    }
+    FillAllocMemory((ExpHeap *)((u8 *)info - 0x24), top.end, bottom.start - top.end);
+    used.start = header;
+    used.end = bottom.start;
+    usedBlock = SndRangeTree_InitNode(&used, 0x5544);
+    {
+        u32 attr;
+        u16 offset;
+        int gid;
+
+        attr = usedBlock->attribute;
+        attr = (attr & ~0x8000) | ((direction & 1) << 15);
+        usedBlock->attribute = attr;
+        offset = (u8 *)usedBlock - top.end;
+        attr &= ~0x7f00;
+        usedBlock->attribute = attr;
+        attr = usedBlock->attribute | ((offset & 0x7f) << 8);
+        usedBlock->attribute = attr;
+        gid = (u8)info->groupId;
+        usedBlock->attribute = (attr & ~0xff) | (gid & 0xff);
+    }
+    SndRangeTree_InsertChild(&info->usedList, usedBlock, info->usedList.tail);
+    return block;
+}
+#pragma opt_propagation reset
 
 // Allocates from the low end: takes the best (or first) free block that fits size after aligning its payload.
 void *func_020c2440(ExpHeap *heap, u32 size, s32 align) {
@@ -26,7 +86,7 @@ void *func_020c2440(ExpHeap *heap, u32 size, s32 align) {
     if (found == 0) {
         return 0;
     }
-    return func_020c22d4(&heap->info, found, foundMem, size, 0);
+    return ExpHeap_AllocUsedBlock(&heap->info, found, foundMem, size, 0);
 }
 
 // Allocates from the high end, scanning the free list from the tail.
@@ -54,7 +114,7 @@ void *func_020c24f4(ExpHeap *heap, u32 size, s32 align) {
     if (found == 0) {
         return 0;
     }
-    return func_020c22d4(&heap->info, found, foundMem, size, 1);
+    return ExpHeap_AllocUsedBlock(&heap->info, found, foundMem, size, 1);
 }
 
 // The address just past a block's payload.

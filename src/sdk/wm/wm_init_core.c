@@ -65,7 +65,7 @@ s32 WmInitCore(void *work, u32 dmaNo, u32 size) {
         DC_StoreRange(&data_0212ba20[j], 2);
         OS_SendMessage(&data_0212b978, &data_0212ba20[j], 1);
     }
-    PXI_SetFifoRecvCallback(10, func_0201eedc);
+    PXI_SetFifoRecvCallback(10, WmReceiveFifo);
     data_0212b960.initialized = 1;
     OS_RestoreInterrupts(irq);
     return 0;

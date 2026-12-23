@@ -16,7 +16,7 @@ extern UIObject data_0217f20c;
 extern UIObject data_0217f264;
 extern UIObject data_0217f2bc;
 
-extern const UIPos2 data_020de87c[2]; // play style slide positions: (x, y) of two objects
+extern const UIPos2 data_020de87c[]; // play style slide positions: (x, y) of two objects (unsized: the load order of the move functions depends on it)
 
 
 
