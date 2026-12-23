@@ -11,7 +11,9 @@ extern const s32 data_020de83c;
 extern const s32 data_020de840;
 extern const s32 data_020de844;
 extern const s32 data_020de848;
-extern const s32 data_020de84c[2];
+// Pixel position (x, y) of the list panel. mwccarm orders the loads of the last UIObject_movePos of the move functions by
+// this declaration: they only match with an unsized array, and not with the address name.
+extern const s32 sListPanelPos[]; // 0x020de84c
 extern const s32 data_020de864[2];
 
 // Shared list panel in fileSelUIViewCtrl's UIObject storage.

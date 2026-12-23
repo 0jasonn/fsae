@@ -1,0 +1,35 @@
+#include "engine/functions.h"
+#include "global.h"
+#include "ui/stagesel_common.h"
+#include "engine/data_0212c500.h"
+
+// StageSelTask (0x0207852c): runs the state handler, then sets the colour byte of the cell entries of each player
+// from the flag bit that player sends
+#pragma opt_propagation off
+void StageSelTask(void) {
+    u8 *obj;
+    int n;
+    u8 *app;
+
+    data_02116728[data_0212c500]();
+    if (data_0212c500 >= 6 && data_0212c500 <= 8) {
+        comWork.send.stageFlag = 1;
+    }
+    app = data_02171e1c;
+    n = gameState.playerCount - 2;
+    if (n < 0) {
+        n = 0;
+    }
+    u8 *block = app + *(u32 *)(app + 0x1a8);
+    obj = app + *(u32 *)(block + (n + 0x34) * 4);
+    SselColorTable colors = data_020dc668;
+    obj[0x14] = colors.c[comWork.recv[1].bits.b0] | 0x80;
+    if (n == 1) {
+        obj[0x2d] = colors.c[comWork.recv[2].bits.b0] | 0x80;
+    }
+    if (n == 2) {
+        obj[0x2d] = colors.c[comWork.recv[2].bits.b0] | 0x80;
+        obj[0x32] = colors.c[comWork.recv[3].bits.b0] | 0x80;
+    }
+}
+#pragma opt_propagation reset

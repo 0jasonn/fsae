@@ -3879,6 +3879,10 @@ src/ui/ssel_pause_dialog.cpp:
     complete
     .text       start:0x020784d8 end:0x0207852c
 
+src/ui/stagesel_task.cpp:
+    complete
+    .text       start:0x0207852c end:0x02078638
+
 src/ui/stagesel_init.cpp:
     complete
     .text       start:0x02078638 end:0x02079194
@@ -5434,7 +5438,7 @@ src/ui/fileselui_status.cpp:
 
 src/ui/fileselui_6.cpp:
     complete
-    .text       start:0x020a78f4 end:0x020a7918
+    .text       start:0x020a78f4 end:0x020a79d8
 
 src/ui/fileselui_move.cpp:
     complete
@@ -5500,6 +5504,14 @@ src/ui/playstyleselui.cpp:
     complete
     .text       start:0x020aacfc end:0x020aad08
 
+src/ui/playstyleselui_move_out.cpp:
+    complete
+    .text       start:0x020aae54 end:0x020aaf4c
+
+src/ui/playstyleselui_move_out_return.cpp:
+    complete
+    .text       start:0x020ab098 end:0x020ab190
+
 src/ui/playstyleselui_update.cpp:
     complete
     .text       start:0x020ab190 end:0x020ab4c4
@@ -5519,6 +5531,14 @@ src/ui/groupcreate_appear.cpp:
 src/ui/groupcreateui.cpp:
     complete
     .text       start:0x020ab6cc end:0x020ab6d0
+
+src/ui/groupcreateui_move_out_return.cpp:
+    complete
+    .text       start:0x020ab968 end:0x020aba60
+
+src/ui/groupcreateui_move_out.cpp:
+    complete
+    .text       start:0x020aba60 end:0x020abb58
 
 src/ui/groupcreateui_update.cpp:
     complete

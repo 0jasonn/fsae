@@ -38,9 +38,6 @@ extern u8 data_02171d7c[];
 extern u8 data_0211678c[];
 
 extern SselObjTable data_02171d58;
-extern const VoidFunc data_02116728[];
-extern u8 data_020dc668[];
-extern Entity *data_02171e1c;
 
 extern u32 data_02134900;
 

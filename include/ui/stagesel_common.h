@@ -105,4 +105,13 @@ extern s32 data_0212c7d4[];
 extern u8 data_02117b20[];
 extern u8 data_02117a0c[];
 
+extern const VoidFunc data_02116728[]; // stage select handlers, indexed by the scene state
+extern u8 *data_02171e1c;              // loaded cell block of the stage select screen
+
+typedef struct SselColorTable {
+    u8 c[4];
+} SselColorTable;
+
+extern const SselColorTable data_020dc668;
+
 #endif

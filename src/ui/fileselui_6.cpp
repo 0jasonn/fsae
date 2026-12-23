@@ -1,9 +1,12 @@
 #include "engine/functions.h"
 #include "global.h"
 #include "ui/fileselui.h"
+#include "ui/fileselui_view.h"
+#include "ui/modeselui.h"
+#include "ui/widget/uiobject.h"
 
 // Functions in this file (plain names from the debug build, C linkage):
-//   fileSelUIView_viewDidDisapper (0x020a78f4)
+//   fileSelUIView_viewDidDisapper (0x020a78f4), fileSelUIView_resetFileTagPos (0x020a7918)
 
 void Knife_Message_CleanupTextRenderer(void); // C++, _Z33Knife_Message_CleanupTextRendererv, 0x020a2d30
 
@@ -25,4 +28,29 @@ void fileSelUIView_viewDidDisapper(void *a) {
     vtbl = *(void ***)obj;
     ((void (*)(void *))vtbl[4])(obj);
     Knife_Message_CleanupTextRenderer();
+}
+
+// The two tag objects (indices into data_0217eb2c) of each of the three file slots (rodata)
+typedef struct FileTagSlotPairs {
+    u8 slot[3][2];
+} FileTagSlotPairs;
+
+extern const FileTagSlotPairs data_020de7c8;
+
+static inline void SetPosNow(UIObject *o, s32 x, s32 y) {
+    o->durationFP = 0;
+    o->pos.x = x;
+    o->pos.y = y;
+}
+
+// fileSelUIView::resetFileTagPos(long, long) (0x020a7918): puts the two tag objects of each slot at the slot's position
+// moved by (x, y), in 16.12 fixed point, and stops their moves
+void fileSelUIView_resetFileTagPos(FileSelUIView *self, s32 x, s32 y) {
+    FileTagSlotPairs pairs = data_020de7c8;
+    u32 i;
+
+    for (i = 0; i < 3; i++) {
+        SetPosNow(&data_0217eb2c[pairs.slot[i][0]], (x + data_020de92c[i].x) << 12, (y + data_020de92c[i].y) << 12);
+        SetPosNow(&data_0217eb2c[pairs.slot[i][1]], (x + data_020de92c[i].x) << 12, (y + data_020de92c[i].y) << 12);
+    }
 }

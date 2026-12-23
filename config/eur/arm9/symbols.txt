@@ -3252,7 +3252,7 @@ _Z19stagesel_dialogDisphm kind:function(arm,size=0x168) addr:0x0207822c
 _Z21stagesel_dialogDeletev kind:function(arm,size=0x44) addr:0x02078394
 _Z21ssel_pause_dialogDispmlh kind:function(arm,size=0x100) addr:0x020783d8
 _Z23ssel_pause_dialogUpdatev kind:function(arm,size=0x54) addr:0x020784d8
-StageSelTask kind:function(arm,size=0x10c) addr:0x0207852c
+_Z12StageSelTaskv kind:function(arm,size=0x10c) addr:0x0207852c
 _Z16stagesel_loadselti kind:function(arm,size=0x54) addr:0x02078638
 _Z14stagesel_init0v kind:function(arm,size=0x1ec) addr:0x0207868c
 _Z13stagesel_initv kind:function(arm,size=0x218) addr:0x02078878
@@ -8371,7 +8371,7 @@ data_020de83c kind:data(any) addr:0x020de83c
 data_020de840 kind:data(any) addr:0x020de840
 data_020de844 kind:data(any) addr:0x020de844
 data_020de848 kind:data(any) addr:0x020de848
-data_020de84c kind:data(any) addr:0x020de84c
+sListPanelPos kind:data(any) addr:0x020de84c
 data_020de854 kind:data(any) addr:0x020de854
 data_020de85c kind:data(any) addr:0x020de85c
 data_020de864 kind:data(any) addr:0x020de864
