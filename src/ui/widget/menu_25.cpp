@@ -2,28 +2,12 @@
 #include "global.h"
 #include "ui/widget/menu.h"
 #include "engine/work21_clear.h"
-
-// TODO(headers): this declaration of lobby_callWithZeroPos differs from the shared one;
-// see the header restructure report.
-extern "C" void lobby_callWithZeroPos(s32 active, void *buf);
-
-// State copied from a list by Menu_CopyViewState: a rectangle (filled by Menu_GetRect), then fields at +0x10..+0x1c.
-typedef struct MenuViewState {
-    /* 00 */ s16 rect[4];
-    /* 08 */ u8 unk_08[0x10 - 0x08];
-    /* 10 */ u32 unk_10;
-    /* 14 */ s16 unk_14;
-    /* 16 */ s16 unk_16;
-    /* 18 */ u32 unk_18;
-    /* 1c */ u32 unk_1c;
-    /* 20 */ u32 unk_20;
-} MenuViewState;
+#include "ui/lobby.h"
 
 // Functions in this file (provisional names, role not confirmed):
-//   Menu_CopyViewState (Menu_CopyViewState), Menu_SyncListRect (Menu_SyncListRect)
+//   Menu_CopyViewState (0x020be70c), Menu_SyncListRect (0x020be750), Menu_SyncScrollRect (0x020be798)
 
 // Menu_CopyViewState (0x020be70c): fills the view state of dst from the list (the rectangle through Menu_GetRect).
-extern "C" void Menu_CopyViewState(MenuList *list, MenuViewState *dst);
 void Menu_CopyViewState(MenuList *list, MenuViewState *dst) {
     Menu_GetRect((s16 *)dst, list->active);
     dst->unk_10 = list->unk_10;
@@ -43,5 +27,57 @@ void Menu_SyncListRect(MenuList *list) {
     }
     Work21_clear(&state);
     Menu_CopyViewState(list, &state);
-    lobby_callWithZeroPos(list->active, &state);
+    lobby_callWithZeroPos((void *)list->active, &state);
 }
+
+// Stack block of the function: the frame holds 0x18 more bytes below the view state and nothing reads them (a plain
+// unused local is removed by the compiler). The real layout is not known.
+typedef struct ListScrollScratch {
+    u8 unk_00[0x18];
+    MenuViewState state;
+} ListScrollScratch;
+
+// Menu_SyncScrollRect (0x020be798, provisional name): when the list is active, takes its view state, then fills the
+// second rectangle at +8 (x = 0, then top, width and height) from the two scroll ranges of the list
+// (unk_1c..unk_20 and unk_1e..unk_22). The result is passed to lobby_stepAndCall, then func_020be8e8 runs.
+#pragma opt_propagation off
+void Menu_SyncScrollRect(void *obj) {
+    MenuList *list = (MenuList *)obj;
+    ListScrollScratch scratch;
+    s16 left;
+    s16 top;
+    s16 width;
+    s16 height;
+
+    if (list->active == 0) {
+        return;
+    }
+    Work21_clear(&scratch.state);
+    Menu_CopyViewState(list, &scratch.state);
+    left = 0;
+    top = 0;
+    width = 0;
+    height = 0;
+    if (list->unk_20 == list->unk_1c) {
+        if (list->unk_22 < list->unk_1e) {
+            top = list->unk_22;
+            height = list->unk_1e;
+            width = list->unk_0c;
+        }
+    } else if (list->unk_20 < list->unk_1c) {
+        height = list->unk_1e;
+        width = list->unk_0c;
+        top = list->unk_22;
+    } else {
+        width = list->unk_0c;
+        height = list->unk_20;
+        top = list->unk_1c;
+    }
+    scratch.state.fill[0] = left;
+    scratch.state.fill[1] = top;
+    scratch.state.fill[2] = width;
+    scratch.state.fill[3] = height;
+    lobby_stepAndCall((void *)list->active, &scratch.state);
+    func_020be8e8(list, &scratch.state);
+}
+#pragma opt_propagation reset

@@ -42,7 +42,7 @@ extern "C" void Menu_Redraw(MenuWork *menu) {
     if (changed != 0) {
         Menu_AcquirePoolEntry((u8 *)menu + 0xfc, 11, 128);
     }
-    func_020be798((u8 *)menu + 0x40370);
+    Menu_SyncScrollRect((u8 *)menu + 0x40370);
     DC_FlushRange((u8 *)menu + 0x370, 0x40000);
     value340 = *(s32 *)((u8 *)menu + 0x340);
     value344 = *(s32 *)((u8 *)menu + 0x344);

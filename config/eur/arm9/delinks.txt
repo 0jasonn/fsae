@@ -1858,6 +1858,10 @@ src/actor/object/bomb.cpp:
     complete
     .text       start:0x02023d78 end:0x02024234
 
+src/actor/object/bomb_fire.cpp:
+    complete
+    .text       start:0x02024234 end:0x02024344
+
 src/actor/object/bomb_flash.cpp:
     complete
     .text       start:0x02024344 end:0x02024498
@@ -3141,7 +3145,7 @@ src/actor/object/set4c.cpp:
 
 src/actor/object/set4d.cpp:
     complete
-    .text       start:0x0205e53c end:0x0205e580
+    .text       start:0x0205e53c end:0x0205e620
 
 src/actor/object/set4e.cpp:
     complete
@@ -5580,6 +5584,10 @@ src/ui/fileselui_2.cpp:
     complete
     .text       start:0x020ad668 end:0x020ad87c
 
+src/ui/filesel_ctrl_update.cpp:
+    complete
+    .text       start:0x020ad87c end:0x020ad954
+
 src/ui/fileselui_3.cpp:
     complete
     .text       start:0x020ad954 end:0x020ad9a4
@@ -6390,7 +6398,7 @@ src/ui/widget/menu_scroll_update.cpp:
 
 src/ui/widget/menu_25.cpp:
     complete
-    .text       start:0x020be70c end:0x020be798
+    .text       start:0x020be70c end:0x020be854
 
 src/ui/widget/menu_9.cpp:
     complete

@@ -190,6 +190,18 @@ typedef struct MenuPool {
     /* 240 */ s32 current;
 } MenuPool;
 
+// State copied from a list by Menu_CopyViewState: a rectangle (filled by Menu_GetRect), then fields at +0x10..+0x1c.
+typedef struct MenuViewState {
+    /* 00 */ s16 rect[4];
+    /* 08 */ s16 fill[4]; // second rectangle, set by Menu_SyncScrollRect
+    /* 10 */ u32 unk_10;
+    /* 14 */ s16 unk_14;
+    /* 16 */ s16 unk_16;
+    /* 18 */ u32 unk_18;
+    /* 1c */ u32 unk_1c;
+    /* 20 */ u32 unk_20;
+} MenuViewState;
+
 extern "C" {
 s32 func_020ba9a4(void *obj, MenuEvent *event, MenuInput *input);
 extern u8 data_02127178[]; // the resource path "manual"
@@ -216,6 +228,8 @@ void Vram_SetLcdcBits(s32 a);
 void Vram_DisableBankTail(void);
 void MIi_CpuClearFast(u32 value, void *dst, u32 size);
 void Menu_Run(MenuWork *menu);
+void Menu_CopyViewState(MenuList *list, MenuViewState *dst);
+void func_020be8e8(MenuList *list, MenuViewState *state);
 void SndSys_StartActiveTimer(s32 a, s32 b, s32 c, s32 d);
 void SndVoice_Release(s32 a, s32 b, s32 c, s32 d);
 void SndRangeTree_Remove(s32 a, s32 b, s32 c, s32 d);

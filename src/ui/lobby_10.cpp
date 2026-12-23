@@ -10,7 +10,6 @@
 
 // lobby_callWithZeroPos(self, arg) (0x020b5214, provisional name): when the object at +4 of self exists, calls
 // Pane_setOffsetTree with it, arg and a zero position (two halfwords)
-extern "C" void lobby_callWithZeroPos(void *self, void *arg);
 void lobby_callWithZeroPos(void *self, void *arg) {
     s16 pos[2];
 

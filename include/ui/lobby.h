@@ -89,6 +89,7 @@ void lobby_msgObj_release(void *obj, void *heap);
 void lobby_releaseObj(void *holder, void *obj);
 s32 lobby_selection_dialogUpdate(void);
 void lobby_setRecvParam(s32 index, s32 flag, s32 value);
+void lobby_callWithZeroPos(void *self, void *arg);
 void lobby_stepAndCall(void *self, void *arg);
 s32 lobby_updateNone(void);
 void subTask_lobby_end(void);
