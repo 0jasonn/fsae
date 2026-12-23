@@ -13,6 +13,7 @@ extern u8 data_02180cbc[];
 extern "C" {
 void nameEntryUIView_updateScreen(void *self, s32 mode);
 void nameEntryUIView_loadScreen(void *self);
+void nameEntryUIView_moveOut(void *self);
 }
 
 #endif

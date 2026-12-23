@@ -1410,6 +1410,10 @@ src/sdk/rtc/engine_block.c:
     complete
     .text       start:0x0201a468 end:0x0201a474
 
+src/sdk/rtc/rtc_callback.c:
+    complete
+    .text       start:0x0201a474 end:0x0201a8b8
+
 src/sdk/rtc/rtc_util.c:
     complete
     .text       start:0x0201a8b8 end:0x0201a930
@@ -1504,7 +1508,7 @@ src/sdk/tp/tp.c:
 
 src/sdk/tp/tp_sampling.c:
     complete
-    .text       start:0x0201c3e0 end:0x0201c490
+    .text       start:0x0201c2d8 end:0x0201c490
 
 src/sdk/tp/tp_calc.c:
     complete
@@ -5686,7 +5690,7 @@ src/ui/nameentry_align.cpp:
 
 src/ui/nameentry_13.cpp:
     complete
-    .text       start:0x020ae824 end:0x020ae968
+    .text       start:0x020ae824 end:0x020aea40
 
 src/ui/nameentry_5.cpp:
     complete
@@ -5775,6 +5779,10 @@ src/ui/groupselui_thunk.cpp:
 src/ui/groupselectuiview_6.cpp:
     complete
     .text       start:0x020b11dc end:0x020b1224
+
+src/knife/subtask/subtask_lobby_init_vram.cpp:
+    complete
+    .text       start:0x020b1224 end:0x020b1378
 
 src/ui/lobby_6.cpp:
     complete
@@ -6239,6 +6247,10 @@ src/ui/widget/ctrl_bits.cpp:
 src/ui/widget/ctrl_slot_flags.cpp:
     complete
     .text       start:0x020bb208 end:0x020bb290
+
+src/ui/widget/ctrl_select_3.cpp:
+    complete
+    .text       start:0x020bb450 end:0x020bb56c
 
 src/ui/widget/ctrl_select_2.cpp:
     complete

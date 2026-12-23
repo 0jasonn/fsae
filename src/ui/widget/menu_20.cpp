@@ -25,7 +25,7 @@ s32 Menu_DispatchKeys(MenuWork *menu) {
     result = 0;
     keys = *(u16 *)((u8 *)menu + 0x403a0);
     if (keys & 0x20) {
-        if (func_020bb450(menu->unk_358) != 0) {
+        if (Ctrl_retreatSelection(menu->unk_358) != 0) {
             Menu_SetCursorPos(menu);
             result = 1;
         }

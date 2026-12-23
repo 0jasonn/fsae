@@ -1,4 +1,7 @@
 #include "engine/functions.h"
+#include "ui/nameentryui.h"
+#include "ui/modeselui.h"
+#include "ui/view_motion.h"
 #include "global.h"
 #include "types.h"
 #include "knife/subtask/subtask.h"
@@ -82,4 +85,12 @@ u16 nameEntryUIView_getTextFromIndex(void *self, s32 index) {
 // nameEntryUIView_getSelectedText (0x020ae954): the character at the cursor (offset 0x4a, biased by 6)
 u16 nameEntryUIView_getSelectedText(void *self) {
     return nameEntryUIView_getTextFromIndex(self, (s16)*(s16 *)((u8 *)self + 0x4a) + 6);
+}
+
+// nameEntryUIView::moveOut (0x020ae968): slides the two title objects, the list and the panel off the screen
+void nameEntryUIView_moveOut(void *self) {
+    UIObject_movePos(&data_0217fe14, (data_020de85c.x - 0x100) << 12, data_020de85c.y << 12, data_020de838, ANIMATION_CURVE_EASE_IN);
+    UIObject_movePos(&data_0217fe6c, (data_020de85c.x - 0x100) << 12, data_020de85c.y << 12, data_020de838, ANIMATION_CURVE_EASE_IN);
+    UIObject_movePos(&data_0217f36c, data_020de864[0] << 12, (data_020de864[1] - 0x20) << 12, data_020de838, ANIMATION_CURVE_EASE_IN);
+    UIObject_movePos(&data_0217f314, sListPanelPos[0] << 12, (sListPanelPos[1] + data_020de840) << 12, data_020de83c, ANIMATION_CURVE_EASE_IN);
 }

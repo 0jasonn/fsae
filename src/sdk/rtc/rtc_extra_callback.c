@@ -2,8 +2,6 @@
 #include "types.h"
 #include "sdk/rtc/rtc.h"
 
-s32 RTCEXi_CommonCallback(void);
-
 // Finishes an RTC request with the data the ARM7 left in shared memory (0x02fffdec): command 0x10 reads three bytes,
 // 0x11 a halfword, 0x12 needs nothing. Any other command clears the stage and returns 4.
 s32 RTCEXi_CommonCallback(void) {

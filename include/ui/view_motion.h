@@ -14,9 +14,11 @@ extern const s32 data_020de848;
 // Pixel position (x, y) of the list panel. mwccarm orders the loads of the last UIObject_movePos of the move functions by
 // this declaration: they only match with an unsized array, and not with the address name.
 extern const s32 sListPanelPos[]; // 0x020de84c
-extern const s32 data_020de864[2];
+extern const s32 data_020de864[]; // unsized: the load order of nameEntryUIView_moveOut depends on it
 
 // Shared list panel in fileSelUIViewCtrl's UIObject storage.
 extern UIObject data_0217f314;
+// List object of the name entry screen (uiObjects[24]).
+extern UIObject data_0217f36c;
 
 #endif

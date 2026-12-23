@@ -166,7 +166,6 @@ void func_020bb148(void *self);
 void OamRing_Flush(void *entry);
 void OamRing_Clear(void *entry);
 void func_020bf09c(void *out, void *data, void *obj);
-s32 func_020bb450(void *obj);
 #ifdef __cplusplus
 }
 #endif

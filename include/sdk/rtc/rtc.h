@@ -91,8 +91,7 @@ s32 RTCi_WriteRawStatus2Async(void);
 s32 RtcexSendPxiCommand(u32 command);
 s32 RTC_GetDayOfWeek(RtcDate *date);
 void MicWaitBusy(void);
-
-// Not decompiled yet.
+s32 RTCEXi_CommonCallback(void);
 void RtcCommonCallback(u32 tag, u32 data, s32 err);
 #ifdef __cplusplus
 }

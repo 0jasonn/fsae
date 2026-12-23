@@ -1,4 +1,5 @@
 #include "engine/functions.h"
+#include "ui/nameentryui.h"
 #include "global.h"
 #include "types.h"
 
@@ -36,7 +37,6 @@ void nameEntryUIView_clampGroup(void *self, s8 *group) {
 //   nameEntryUIView::entryCheck (0x020af424), nameEntryUIView::entry_regist (0x020af4a0)
 
 extern "C" {
-void nameEntryUIView_moveOut(void *self);
 void fsCreateFile(s32 a);
 void subtask_dialogDelete(void);
 extern "C" void clearSaveData(s32 a);
