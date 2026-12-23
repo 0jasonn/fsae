@@ -1,5 +1,5 @@
 #include "engine/functions.h"
-#include "ui/ctrl_scroll.h"
+#include "ui/widget/ctrl_scroll.h"
 
 // Ctrl_updateScroll(self) (0x020bacb8, provisional name): per-frame animation of a list Ctrl. Panel A slides in or out
 // (y moves by 0x20 towards 0x96 while opening is clear, towards 0 while it is set), panel B follows it mirrored, the side

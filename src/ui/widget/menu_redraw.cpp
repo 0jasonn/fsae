@@ -1,6 +1,6 @@
 #include "engine/functions.h"
 #include "ui/widget/menu_redraw.h"
-#include "ui/ctrl_scroll.h"
+#include "ui/widget/ctrl_scroll.h"
 #include "ui/widget/menu.h"
 
 // Object with two virtual slots; slot 1 (offset 4) is called with two output pointers

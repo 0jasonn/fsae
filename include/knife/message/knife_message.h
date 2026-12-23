@@ -17,7 +17,11 @@ typedef enum Language { LANGUAGE_0, LANGUAGE_1, LANGUAGE_2, LANGUAGE_3, LANGUAGE
 typedef struct MessageSceneInfo {
     u8 unk_00[0x0d];
     u8 voice;      // 0x0d: voice set by the speech tag
-    u8 unk_0e[0xd6 - 0x0e];
+    u8 unk_0e[0x25 - 0x0e];
+    u8 mode25;     // 0x25: 2 keeps a waiting message from closing in two steps
+    u8 unk_26[0xd1 - 0x26];
+    u8 waitMode;   // 0xd1: set to 2 or 6 by the sync tag and at the end of the message
+    u8 unk_d2[0xd6 - 0xd2];
     u8 waitFlag;   // 0xd6: set by the wait tag when the value is 0xff
     u8 unk_d7;
     u8 colorReset; // 0xd8: cleared by the colour tag
@@ -63,6 +67,8 @@ extern "C" {
 void Knife_Message_KnifeInfoGetter_noop(void *a);
 void Knife_Message_MessageTextRender_initWithCanvas(void *self, void *a, void *b, u16 c, u32 d, u32 e, u32 f, u32 g);
 void Knife_Message_MessageTextRender_onReadNop(void *a);
+void Knife_Message_MessageTextRender_onReadSyncTag(Knife::Message::MessageTextRender *self);
+extern u8 data_0217d350[]; // select and sync state: 1 while a message waits for the window to close, 2 after it
 void func_020a0dc0(void);
 void func_020a0dc4(void);
 void func_020a0dc8(void);

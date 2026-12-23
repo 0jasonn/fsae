@@ -1,4 +1,5 @@
 #include "engine/functions.h"
+#include "engine/backup_media.h"
 #include "game/rankingsave.h"
 #include "game/savemedia.h"
 #include "global.h"
@@ -12,7 +13,6 @@ extern const char data_0211535c[];
 extern const char data_02115378[];
 s32 Knife_checkFileSpace(s32 fileSize, const char *path);
 s32 NAND_CreateDirectory(const char *path);
-extern "C" s32 NAND_SaveFile(const char *path, void *buffer, u32 size);
 
 s32 Knife_mediaWrite(void) {
     Knife::PowerManager *manager;

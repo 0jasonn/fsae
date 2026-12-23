@@ -4,6 +4,7 @@
 // Item list records used by the controller list code (same layouts as src/engine/ctrl_entry.cpp).
 
 #include "engine/functions.h"
+#include "ui/widget/ctrl_scroll.h"
 
 // Item of a list of children (0x18 bytes).
 typedef struct CtrlRingItem {
@@ -21,14 +22,8 @@ typedef struct CtrlRingItemList {
     u16 count;            // 0x04
 } CtrlRingItemList;
 
-// Entry handed to ItemRing_refresh: the child object and a flag byte (8 bytes).
-typedef struct CtrlRingEntry {
-    void *obj;
-    u8 flag;
-} CtrlRingEntry;
-
 extern "C" {
-void ItemRing_refresh(void *slider, CtrlRingEntry *entries);
+void ItemRing_refresh(void *slider, const CtrlItemEntry *entries, u16 limit, s32 start);
 void Ctrl_refreshItemRing(void *self);
 }
 

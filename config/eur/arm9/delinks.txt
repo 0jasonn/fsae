@@ -2835,6 +2835,10 @@ src/game/backup_3.cpp:
     complete
     .text       start:0x02056b40 end:0x02056b74
 
+src/game/backup_nand_save.cpp:
+    complete
+    .text       start:0x02056b74 end:0x02056c7c
+
 src/game/backup_13.cpp:
     complete
     .text       start:0x02056c7c end:0x02056ef0
@@ -4916,7 +4920,7 @@ src/knife/message/knife_message_4.cpp:
 
 src/knife/message/knife_message_15.cpp:
     complete
-    .text       start:0x020a0898 end:0x020a089c
+    .text       start:0x020a0844 end:0x020a089c
 
 src/knife/message/knife_message_select_tag.cpp:
     complete
@@ -6128,6 +6132,10 @@ src/ui/widget/slider.cpp:
     complete
     .text       start:0x020b9720 end:0x020b9844
 
+src/ui/widget/item_ring_refresh.cpp:
+    complete
+    .text       start:0x020b9844 end:0x020b98f8
+
 src/ui/widget/ctrl_list_rows.cpp:
     complete
     .text       start:0x020b98f8 end:0x020b9d30
@@ -6815,6 +6823,10 @@ src/knife/message/textbox_lookup.cpp:
 src/knife/message/text_box.cpp:
     complete
     .text       start:0x020c4e90 end:0x020c5020
+
+src/knife/message/text_box_height.cpp:
+    complete
+    .text       start:0x020c5020 end:0x020c5094
 
 src/knife/message/text_box_2.cpp:
     complete

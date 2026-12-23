@@ -13,12 +13,15 @@
 
 extern const u32 data_020d852c[];   // data table passed to Knife_mediaVerify (0x020d852c)
 
+extern u32 data_02171e24; // async file state: 1 = write running, 3 = waiting, 4 = done
+
 // C++ functions defined in other units (mangled names in symbols.txt)
 u32 Knife_loadSaveFile(u32 slot);
 s32 Knife_fatRead(u16 slot, _SAVEHEADER *header);
 s32 isAccordData(_SAVEHEADER *header, const u32 *data, s32 size);
 s32 FSResultToKnifeFsResult(s32 result);
 extern "C" s32 Knife_InitialSaveFileALL(void);
+extern "C" s32 NAND_SaveFile(const char *path, void *buffer, u32 size);
 extern "C" s32 Knife_mediaVerify(u16 slot, const u32 *data, s32 size);
 extern "C" BOOL BackupMediaInitialize(void);
 

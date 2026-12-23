@@ -4,7 +4,7 @@
 #include "engine/functions.h"
 #include "knife/message/knife_canvas.h"
 #include "knife/message/tcl_layout.h"
-#include "ui/ctrl_scroll.h"
+#include "ui/widget/ctrl_scroll.h"
 
 // Text canvas that the Ctrl rows draw into: the canvas and its operations table
 // are initialized by Record_InitShape; the drawer's renderer points to the canvas.

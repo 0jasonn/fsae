@@ -1,6 +1,6 @@
 #include "types.h"
 #include "engine/functions.h"
-#include "ui/ctrl_scroll.h"
+#include "ui/widget/ctrl_scroll.h"
 #include "ui/widget/ctrl_draw.h"
 
 // Item list of one page (0x18 bytes): the strings and their count

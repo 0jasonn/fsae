@@ -7,9 +7,9 @@
 // Ctrl_refreshItemRing (0x020bafb4): builds the visible entries of the item list (from the slider's first index,
 // at most visible + 1 of them, each with its first child or data_02126efc and a flag) and refreshes slider A with them.
 void Ctrl_refreshItemRing(void *self) {
-    CtrlRingEntry entries[7];
+    CtrlItemEntry entries[7];
     s32 i;
-    s32 n;
+    u16 n;
     s32 first;
     void *slider;
     CtrlRingItem *item;
@@ -35,5 +35,5 @@ void Ctrl_refreshItemRing(void *self) {
         }
         entries[i].flag = (item->count != 0) ? 1 : 0;
     }
-    ItemRing_refresh(*(void **)((u8 *)self + 0x5c), entries);
+    ItemRing_refresh(*(void **)((u8 *)self + 0x5c), entries, n, first);
 }
