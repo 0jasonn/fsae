@@ -6,6 +6,20 @@
 #include "knife/message/knife_glyph_draw.h"
 #include "knife/message/tcl_text.h"
 
+// Replicates a colour number to all pixels of a word (nibbles for 4 bits per pixel, bytes otherwise).
+static inline void SpreadColorInPlace(u32 &color, s32 bpp) {
+    u32 spread;
+
+    if (bpp == 4) {
+        spread = color | (color << 4);
+        spread |= spread << 8;
+        color = spread | (spread << 16);
+        return;
+    }
+    spread = color | (color << 8);
+    color = spread | (spread << 16);
+}
+
 // Helpers for drawing into linear and block-layout NNSG2dCharCanvas cells.
 extern "C" {
 // Character index of the cell (cellX, cellY) in a canvas of widthCells x heightCells cells whose blocks are

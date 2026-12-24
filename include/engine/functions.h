@@ -23,6 +23,7 @@ struct FSArchive;
 
 #ifdef __cplusplus
 extern "C" {
+u16 GetResTranslateID(u16 id, const void *table, s32 count); // resid.cpp, table of ResIDTranslate
 #endif
 void BgExtPalette_Load(s32 screen, u8 *palette, u8 *table);
 void BgPalette_Load(s32 screen, u8 *palette, u8 *table);

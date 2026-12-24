@@ -26,7 +26,6 @@ void VGroupInit(void) {
     }
 }
 
-extern "C" u16 GetResTranslateID(u16 id, const void *table, s32 count); // plain name, defined in src/game/resid.cpp
 
 // Takes the first queued request whose slot is ready (MdmaCheck), loads its graphics from the Zelda resource into VRAM,
 // then either frees its slot or, when bit 31 of its header is set, requeues the rest of the request.

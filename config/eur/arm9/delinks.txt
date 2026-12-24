@@ -2086,6 +2086,10 @@ src/game/resid.cpp:
     complete
     .text       start:0x02029ab8 end:0x02029b38
 
+src/engine/cg_load.cpp:
+    complete
+    .text       start:0x02029b38 end:0x02029c60
+
 src/game/cg_palette.cpp:
     complete
     .text       start:0x02029c60 end:0x02029d0c
@@ -4022,6 +4026,10 @@ src/actor/object/setspawn.cpp:
 src/actor/object/hane.cpp:
     complete
     .text       start:0x0207c5d8 end:0x0207c648
+
+src/actor/object/obj_setup.cpp:
+    complete
+    .text       start:0x0207c648 end:0x0207c7c8
 
 src/actor/object/tama00.cpp:
     complete
@@ -6141,6 +6149,10 @@ src/game/item_row.cpp:
     complete
     .text       start:0x020b6cc4 end:0x020b6d74
 
+src/knife/message/tcl_block_draw.cpp:
+    complete
+    .text       start:0x020b6d74 end:0x020b6f4c
+
 src/engine/bmp_canvas_setup.cpp:
     complete
     .text       start:0x020b6f4c end:0x020b6fb8
@@ -7125,6 +7137,10 @@ src/knife/message/canvas_cell_fill.cpp:
 src/knife/message/canvas_clear.cpp:
     complete
     .text       start:0x020c5984 end:0x020c59d4
+
+src/knife/message/canvas_clear_blocks.cpp:
+    complete
+    .text       start:0x020c5bec end:0x020c5dd8
 
 src/engine/record_init.cpp:
     complete

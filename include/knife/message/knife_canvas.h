@@ -7,6 +7,13 @@ struct NNSG2dCharCanvas;
 struct NNSG2dFont;
 struct NNSG2dGlyph;
 
+// Block sizes of a block layout canvas as one word (the same bytes as blockShiftX and blockShiftY).
+typedef struct NNSG2dCharCanvasBlockShifts {
+    u32 x : 8; // log2 block width in cells
+    u32 y : 8; // log2 block height in cells
+    u32 rest : 16;
+} NNSG2dCharCanvasBlockShifts;
+
 struct NNSG2dCharCanvasOps {
     void (*draw)(const NNSG2dCharCanvas *canvas, const NNSG2dFont *font,
                  s32 x, s32 y, s32 color, const NNSG2dGlyph *glyph);
@@ -28,6 +35,7 @@ typedef struct NNSG2dCharCanvas {
             u8 blockShiftY; // 0x11: log2 block height in cells
             u8 blockUnused[2];
         };
+        NNSG2dCharCanvasBlockShifts blockShifts; // 0x10: the same as one word
     };
     const NNSG2dCharCanvasOps *operations; // 0x14
 } NNSG2dCharCanvas;

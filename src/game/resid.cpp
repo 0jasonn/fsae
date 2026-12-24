@@ -4,8 +4,7 @@
 #include "engine/player.h"
 
 // Functions in this file (module resid, original names from the debug build): GetResTranslateID
-// (GetResTranslateID(unsigned short, ResIDTranslate const*, long)). Kept under its plain name, because src/engine/vgroup.cpp
-// declares it extern "C".
+// (GetResTranslateID(unsigned short, ResIDTranslate const*, long)). Kept under its plain name (extern "C").
 
 // One entry of a translation table: the id, then the value for game states 1..5
 typedef struct ResIDTranslate {
@@ -14,11 +13,10 @@ typedef struct ResIDTranslate {
 } ResIDTranslate;
 
 
-extern "C" u16 GetResTranslateID(u16 id, const ResIDTranslate *table, s32 count);
-
 // GetResTranslateID (0x02029ab8): the value of the entry with id for the current game state (byte 0x8e of gameState),
 // or id itself when it is not in the table or the state is not 1..5.
-u16 GetResTranslateID(u16 id, const ResIDTranslate *table, s32 count) {
+u16 GetResTranslateID(u16 id, const void *tableData, s32 count) {
+    const ResIDTranslate *table = (const ResIDTranslate *)tableData;
     const ResIDTranslate *entry;
     s32 i;
     u8 state;
