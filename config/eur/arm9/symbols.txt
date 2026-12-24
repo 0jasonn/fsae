@@ -8284,8 +8284,8 @@ songGroupRefs kind:data(any) addr:0x020dd99c
 soundGroups kind:data(any) addr:0x020dd9a0
 data_020dd9ac kind:data(any) addr:0x020dd9ac
 data_020dd9d4 kind:data(any) addr:0x020dd9d4
-data_020dda98 kind:data(any) addr:0x020dda98
-data_020dda9c kind:data(any) addr:0x020dda9c
+@1631 kind:data(any) addr:0x020dda98 local
+@1636 kind:data(any) addr:0x020dda9c local
 data_020ddaa0 kind:data(any) addr:0x020ddaa0
 data_020ddaa4 kind:data(any) addr:0x020ddaa4
 data_020ddaac kind:data(any) addr:0x020ddaac

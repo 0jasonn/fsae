@@ -2949,11 +2949,7 @@ src/actor/object/set0a.cpp:
 
 src/actor/object/set_2.cpp:
     complete
-    .text       start:0x02057e4c end:0x02057e74
-
-src/actor/object/set_3.cpp:
-    complete
-    .text       start:0x02057ef4 end:0x02057f40
+    .text       start:0x02057e4c end:0x02057f40
 
 src/actor/object/set0b.cpp:
     complete
@@ -4702,6 +4698,11 @@ src/knife/comm/singleplay_truck.cpp:
 src/knife/comm/singleplay_enemycheck.cpp:
     complete
     .text       start:0x02095878 end:0x02095ca4
+
+src/knife/comm/singleplay_wallcheck.cpp:
+    complete
+    .text       start:0x02095ca4 end:0x02096110
+    .rodata     start:0x020dda98 end:0x020ddaa0
 
 src/knife/comm/singleplay_formation.cpp:
     complete
