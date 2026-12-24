@@ -1,4 +1,18 @@
 #include "engine/functions.h"
+#include "knife/comm/comm.h"
+#include "game/ending.h"
+#include "game/shikake.h"
+#include "game/randomset.h"
+#include "game/player.h"
+#include "game/multiplay.h"
+#include "game/clearbuf.h"
+#include "game/check.h"
+#include "engine/data_0212c540.h"
+#include "engine/disp_reset.h"
+#include "engine/frame_counter.h"
+#include "engine/palette_buff.h"
+#include "engine/blend_request.h"
+#include "engine/player.h"
 #include "engine/misc.h"
 #include "engine/data_0212c500.h"
 #include "global.h"
@@ -71,4 +85,55 @@ void ComRequest(u8 request); // C++ name _Z10ComRequesth
 // StaffrollTask (0x02077810)
 void StaffrollTask(void) {
     srStepTable[data_0212c500]();
+}
+
+// sr_init, 0x02077834: first step of the sr scene (state data_0212c500): once no blend is running, resets the display,
+// the object system and the players, then moves on to the next step.
+void sr_init(void) {
+    if (blendRequest.blendEnabled != 0) {
+        return;
+    }
+    DispReset();
+    *(u16 *)0x05000000 = 0;
+    data_021355a0[0] = 0;
+    ObjMoveInit();
+    ObjWorkPoolClear();
+    CheckInit();
+    ShikakeInit();
+    VGroupInit();
+    InitObjColor();
+    RandomSetInit();
+    ClearWorkBuffer();
+    MessageInitialize();
+    TelopInitialize();
+    MemClearFast(data_0212caf0, 0x1c0);
+    PlWorkReset();
+    playerWork[0].heldItem = playerWork[1].heldItem = playerWork[2].heldItem = playerWork[3].heldItem = 0;
+    data_0212c540.flags = data_0212c558 = 0;
+    frameCounter.stopRequest = 0;
+    displayState.displayFlags |= 0x1000;
+    data_0212c500++;
+}
+
+// sr_wait, 0x0207790c: asks the communication layer to sync (request 4) and, once it reports state 1, advances the
+// scene step and restarts the object system.
+void sr_wait(void) {
+    switch (data_0212c4dc) {
+    case 0:
+        ComRequest(4);
+        data_0212c4dc++;
+        break;
+    case 1:
+        if (WXC_GetStateCode() != 1) {
+            return;
+        }
+        data_0212c554 = data_0212c550;
+        data_0212c500++;
+        data_0212c4dc = 0;
+        ObjWorkPoolClear();
+        ObjMoveInit();
+        displayState.displayFlags &= 0xefff;
+        ComRequest(5);
+        return;
+    }
 }

@@ -2557,7 +2557,7 @@ src/ui/msgwin.cpp:
 
 src/ui/msgwin_frame.cpp:
     complete
-    .text       start:0x0204ae7c end:0x0204af64
+    .text       start:0x0204ae7c end:0x0204b084
 
 src/ui/disp_cursor.cpp:
     complete
@@ -3885,7 +3885,7 @@ src/actor/object/rupeerush_dice.cpp:
 
 src/actor/object/sr.cpp:
     complete
-    .text       start:0x02077684 end:0x02077834
+    .text       start:0x02077684 end:0x020779b8
 
 src/actor/object/sr_main.cpp:
     complete
@@ -3910,6 +3910,10 @@ src/ui/stagesel_init.cpp:
 src/ui/stagesel_tenku.cpp:
     complete
     .text       start:0x02079194 end:0x02079370
+
+src/ui/stagesel_tutorial.cpp:
+    complete
+    .text       start:0x02079b74 end:0x02079c24
 
 src/ui/stagesel_exit.cpp:
     complete
@@ -6995,6 +6999,10 @@ src/knife/message/obj_block_count.cpp:
 src/knife/message/arrange_obj.cpp:
     complete
     .text       start:0x020c6250 end:0x020c6828
+
+src/knife/message/tcl_draw_string.cpp:
+    complete
+    .text       start:0x020c6828 end:0x020c68dc
 
 src/knife/message/tcl_layout_2.cpp:
     complete
