@@ -14,20 +14,20 @@ s32 RingBuf_Printf(const char *fmt, ...) {
         return -1;
     }
     if (OS_TryLockMutex(&data_02127420.mutex) == 0) {
-        Task_LockOwnerTag.value = data_02129938.current->id;
-        Task_LockDepth.value = 1;
+        Task_LockOwnerTag[3] = data_02129938.current->id;
+        Task_LockDepth[3] = 1;
     } else {
-        if (Task_LockOwnerTag.value == data_02129938.current->id) {
-            Task_LockDepth.value += 1;
+        if (Task_LockOwnerTag[3] == data_02129938.current->id) {
+            Task_LockDepth[3] += 1;
         } else {
             OS_LockMutexFromWToR(&data_02127420.mutex);
-            Task_LockOwnerTag.value = data_02129938.current->id;
-            Task_LockDepth.value = 1;
+            Task_LockOwnerTag[3] = data_02129938.current->id;
+            Task_LockDepth[3] = 1;
         }
     }
     result = func_02007638((void *)Sub_CallChecked, data_020df628, (const u8 *)fmt, (u8 *)(((u32)&fmt) & ~3) + 4, 0);
-    Task_LockDepth.value -= 1;
-    if (Task_LockDepth.value == 0) {
+    Task_LockDepth[3] -= 1;
+    if (Task_LockDepth[3] == 0) {
         OS_UnlockMutex(&data_02127420.mutex);
     }
     return result;

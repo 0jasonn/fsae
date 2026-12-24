@@ -27,7 +27,7 @@ typedef struct UiOamWord {
 } UiOamWord;
 
 extern const UiOamSizeTable data_020de998;
-extern u8 data_0217a23c[];
+#include "engine/screen_globals.h"
 
 extern "C" {
 void OamRing_Push(void *obj, const void *attrs, s32 count);

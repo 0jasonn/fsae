@@ -4,11 +4,11 @@
 #include "ui/playstyleselui.h"
 #include "ui/session_flags.h"
 #include "ui/view_construction.h"
+#include "engine/screen_globals.h"
 
 // Functions in this file (plain names from the debug build, C linkage):
 //   playStyleSelUIView_initialize (0x020aab80), playStyleSelUIView_viewWillApper (0x020aac30)
 
-extern u8 data_0217d23c[];
 extern u8 data_0217e6f0[];
 
 // Recognize standard non-allocating placement construction in this fixed storage.
@@ -47,7 +47,7 @@ void playStyleSelUIView_viewWillApper(PlayStyleSelUIView *self) {
     s32 isEmpty;
 
     if (*pending != 0) {
-        s8 codeSigned = (s8)(((s8 *)data_0217d23c)[0xd1] - 3);
+        s8 codeSigned = (s8)(((s8 *)((u8 *)&data_0217d23c))[0xd1] - 3);
         u8 code = (u8)codeSigned;
 
         if (code <= 1) {

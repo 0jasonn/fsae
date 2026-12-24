@@ -11,8 +11,9 @@ s8 subtask_getFlag(u32 index);
 #include "ui/lobby_color_api.h"
 #include "ui/groupselectuiview.h"
 #include "knife/subtask/subtask_dialog.h"
+#include "engine/screen_globals.h"
 
-#define LOBBY (*(LobbyState **)(data_02181860 + 4))
+#define LOBBY (data_02181860.lobby)
 
 extern u8 pauseDialogBuffer[];  // pauseDialogBuffer
 
@@ -72,9 +73,9 @@ s32 update_confirm(void) {
         if (!isFinishedColorChoiceAllPlayers()) {
             LOBBY->objects[0x10b] = zero;
         }
-        addOamUiObj((GXOamAttr *)(*(u8 **)(data_0217d23c + 0x10c) + 0x3e0), 0x10, (UIObject *)(LOBBY->objects + 0x108));
+        addOamUiObj((GXOamAttr *)(*(u8 **)(((u8 *)&data_0217d23c) + 0x10c) + 0x3e0), 0x10, (UIObject *)(LOBBY->objects + 0x108));
     } else {
-        addOamUiObj((GXOamAttr *)(*(u8 **)(data_0217d23c + 0x10c) + 0x3e0), 0x10, (UIObject *)(LOBBY->objects + 0x1b8));
+        addOamUiObj((GXOamAttr *)(*(u8 **)(((u8 *)&data_0217d23c) + 0x10c) + 0x3e0), 0x10, (UIObject *)(LOBBY->objects + 0x1b8));
     }
     return 0;
 }

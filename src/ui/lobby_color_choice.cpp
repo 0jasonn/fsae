@@ -18,8 +18,9 @@
 #include "game/keyread.h"
 #include "game/eff.h"
 #include "engine/subtask_status.h"
+#include "engine/screen_globals.h"
 
-#define LOBBY (*(LobbyState **)(data_02181860 + 4))
+#define LOBBY (data_02181860.lobby)
 #define OBJ(offset) ((UIObject *)(LOBBY->objects + (offset)))
 
 
@@ -90,8 +91,8 @@ s32 update_color_choice(void) {
             LOBBY->timer = 2;
             LOBBY->phase = 8;
             LOBBY->unk_39 = 0;
-            data_0217d23c[0xd0] = 1;
-            data_0217d23c[0xd1] = 2;
+            ((u8 *)&data_0217d23c)[0xd0] = 1;
+            ((u8 *)&data_0217d23c)[0xd1] = 2;
             *(s32 *)(data_0217c23c + 0xf64) = 0;
         }
         break;
@@ -140,7 +141,7 @@ s32 update_color_choice(void) {
                 if (!KnifeApp_isWirelessMode(KnifeApp_getInstance())) {
                     UIObject_movePos(OBJ(0x160), 0x18000, (data_020de840 + 0xb4) << 12, data_020de83c, ANIMATION_CURVE_EASE_IN);
                 }
-                LOBBY->colorOwner[(*(u32 *)(*(u8 **)(data_0217d23c + 0x10c) + 0x478) << 28) >> 30] = 1;
+                LOBBY->colorOwner[(*(u32 *)(*(u8 **)(((u8 *)&data_0217d23c) + 0x10c) + 0x478) << 28) >> 30] = 1;
                 LOBBY->playerFlags[1] = 1;
                 LOBBY->unk_39 = 0x14;
                 LOBBY->panelMode[1] = 0;

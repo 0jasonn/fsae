@@ -171,3 +171,24 @@ void subtask_setFlag(u32 index, s8 value) {
 s8 subtask_getFlag(u32 index) {
     return (s8)data_0217d1b4[index];
 }
+
+// subtask_draw_player_status (0x0209cf98): draws the player's counters and item icons. buf1 is the BG character
+// buffer, buf2 the palette buffer; index is the base row.
+void subtask_draw_player_status(u8 *buf1, u8 *buf2, SUBTASK_PLAYER_WORK *pw, s32 index, u16 palette) {
+    s32 keyRow;
+
+    subtask_draw_total_ruppy(0x15, index + 6, pw->ruppyValue, buf1);
+    set_bg_char_16_16(buf1, 0x13, index + 4, 3, 0x78);
+    set_bg_char_8_8(buf1, 0x15, index + 5, 1, 0x55);
+    subtask_draw_medal(0x16, index + 5, pw->medalValue, buf1);
+    subtask_draw_daikaitengiri(8, index + 6, pw->bit4, buf1);
+    subtask_draw_mastersword(0xa, index + 6, pw->bit5, buf1);
+    subtask_draw_kazenosinden(2, index + 5, pw->bit6, buf1);
+    subtask_draw_tokinoshinden(0xd, index + 6, pw->bit7, buf1);
+    subtask_draw_shuurenjo(0xf, index + 6, pw->bit8, buf1);
+    keyRow = index + 4;
+    subtask_draw_mori_key(0x1a, keyRow, pw->field9, buf1);
+    subtask_draw_ice_key(0x1b, keyRow, pw->field11, buf1);
+    subtask_draw_fire_key(0x1c, keyRow, pw->field13, buf1);
+    set_bg_pal_xywh(buf2, 2, index + 4, 0x1c, 4, palette);
+}

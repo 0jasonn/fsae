@@ -246,3 +246,27 @@ void set53_move3(Entity *e) {
     }
     set53_nop(e);
 }
+
+// set53_fall (0x020719f0): the boat hull after it dropped into place: once its animation has finished it goes back to
+// the saved position and direction, clears the stroke state and looks up the cell it floats on.
+void set53_fall(Entity *e) {
+    Vars_Set53Hull *v = VARS(Vars_Set53Hull, e);
+
+    UpdateAnimationSingleFrame(e);
+    if (!(e->frame & 0x80)) {
+        return;
+    }
+    e->unk_23 = e->timer = e->subtimer = 0xff;
+    e->action = 1;
+    v->distance = 0;
+    e->x.HALF.HI = v->savedX;
+    e->y.HALF.HI = v->savedY;
+    e->animationState = v->savedDirection;
+    if (e->animationState & 0xfb) {
+        e->hitbox = data_020db85c;
+    } else {
+        e->hitbox = data_020db864;
+    }
+    v->speed = 0;
+    v->cell = func_02083c84(e);
+}

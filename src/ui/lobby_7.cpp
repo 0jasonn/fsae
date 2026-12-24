@@ -1,7 +1,8 @@
 #include "engine/functions.h"
 #include "knife/message/lobby.h"
+#include "engine/screen_globals.h"
 
-#define LOBBY (*(LobbyState **)(data_02181860 + 4))
+#define LOBBY (data_02181860.lobby)
 #define LOBBY_MSG (*(u16 *)((u8 *)LOBBY + 0x2c))
 
 // dialog_msg_check(long, long) (0x020b26d0): picks the message id (halfword at +0x2c of the lobby state) shown in the title
@@ -47,7 +48,7 @@ void dialog_msg_check(s32 kind, s32 player) {
                 LOBBY_MSG = 0x84c;
                 *((u8 *)LOBBY + 0xa9) = 0;
             } else if (phase == 4) {
-                flag = ((s8 *)LOBBY)[(*(u32 *)(*(u8 **)(data_0217d23c + 0x10c) + player * 0x14 + 0x464) << 0x1c) >> 0x1e];
+                flag = ((s8 *)LOBBY)[(*(u32 *)(*(u8 **)(((u8 *)&data_0217d23c) + 0x10c) + player * 0x14 + 0x464) << 0x1c) >> 0x1e];
                 if (flag != 0) {
                     s32 count = *((s8 *)LOBBY + 0xa9);
                     if (count > 4) {
@@ -74,5 +75,5 @@ void dialog_msg_check(s32 kind, s32 player) {
     }
 }
 
-#define LOBBY (*(LobbyState **)(data_02181860 + 4))
+#define LOBBY (data_02181860.lobby)
 #define LOBBY_MSG (*(u16 *)((u8 *)LOBBY + 0x2c))

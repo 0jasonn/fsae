@@ -1,6 +1,7 @@
 #include "engine/functions.h"
 #include "global.h"
 #include "game/eff.h"
+#include "engine/screen_globals.h"
 
 // eff_white_in_init, 0x0209ba50 (eff_white_in parked).
 
@@ -13,5 +14,5 @@ void eff_white_in_init(s32 speed) {
     work->kind = 7;
     work->level = 0x10000;
     work->speed = -speed;
-    *(s32 *)(data_0217d23c + 0xf8) = work->level >> 12;
+    *(s32 *)(((u8 *)&data_0217d23c) + 0xf8) = work->level >> 12;
 }

@@ -6,8 +6,9 @@
 #include "ui/lobby.h"
 #include "knife/message/selectiondialog.h"
 #include "knife/comm/wireless_manager.h"
+#include "engine/screen_globals.h"
 
-#define LOBBY (*(LobbyState **)(data_02181860 + 4))
+#define LOBBY (data_02181860.lobby)
 #define LOBBY_MSG (*(u16 *)((u8 *)LOBBY + 0x2c))
 
 // connectCheck() (0x020b2190): watches the wireless link during the lobby. A parent that lost its children (or that has fewer
@@ -44,9 +45,9 @@ void connectCheck(void) {
         MachiukeStop();
         LOBBY->timer = 2;
         LOBBY->phase = 8;
-        data_0217d23c[0xd0] = one;
-        data_0217d23c[0xd1] = 3;
-        *(s8 *)(data_0217d23c + 0xd2) = -1;
+        ((u8 *)&data_0217d23c)[0xd0] = one;
+        ((u8 *)&data_0217d23c)[0xd1] = 3;
+        *(s8 *)(((u8 *)&data_0217d23c) + 0xd2) = -1;
         subtask_dialogDelete();
         if (Knife_Message_selectionDialog_isModal(pauseDialogWindow)) {
             Knife_Message_selectionDialog_stop(pauseDialogWindow);
@@ -59,9 +60,9 @@ void connectCheck(void) {
         LOBBY->timer = 2;
         LOBBY->phase = 8;
         *((u8 *)LOBBY + 0xa8) = one;
-        data_0217d23c[0xd0] = 2;
-        data_0217d23c[0xd1] = 3;
-        *(s8 *)(data_0217d23c + 0xd2) = -1;
+        ((u8 *)&data_0217d23c)[0xd0] = 2;
+        ((u8 *)&data_0217d23c)[0xd1] = 3;
+        *(s8 *)(((u8 *)&data_0217d23c) + 0xd2) = -1;
         subtask_dialogDelete();
         if (Knife_Message_selectionDialog_isModal(pauseDialogWindow)) {
             Knife_Message_selectionDialog_stop(pauseDialogWindow);
@@ -71,7 +72,7 @@ void connectCheck(void) {
     }
 }
 
-#define LOBBY (*(LobbyState **)(data_02181860 + 4))
+#define LOBBY (data_02181860.lobby)
 #define LOBBY_MSG (*(u16 *)((u8 *)LOBBY + 0x2c))
 
 // Functions in this file (original names from the debug build, or provisional names for the others):
@@ -84,7 +85,7 @@ void lobby_setRecvParam(s32 index, s32 flag, s32 value) {
     LobbyState *lobby;
 
     shift = data_020ded94;
-    lobby = *(LobbyState **)(data_02181860 + 4);
+    lobby = data_02181860.lobby;
     lobby->recvBits |= (flag | (value & 3)) << shift.v[index];
 }
 
@@ -93,5 +94,5 @@ s32 getReciveParam(s32 index) {
     U32Table4 shift;
 
     shift = data_020deda4;
-    return (*(u32 *)(*(u8 **)(data_0217d23c + 0x10c) + 0x474) >> shift.v[index]) & 0xf;
+    return (*(u32 *)(*(u8 **)(((u8 *)&data_0217d23c) + 0x10c) + 0x474) >> shift.v[index]) & 0xf;
 }

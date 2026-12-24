@@ -5,17 +5,18 @@
 #include "game/setbg.h"
 #include "sdk/mi/mi_memory.h"
 #include "sdk/os/dc_cache.h"
+#include "engine/screen_globals.h"
 
 static inline LobbyState *currentLobby(void) {
-    return *(LobbyState **)(data_02181860 + 4);
+    return data_02181860.lobby;
 }
 
 void subtask_draw_status_clear(void) {
     if (!KnifeApp_isWirelessMode(KnifeApp_getInstance())) return;
     LobbyState *lobby = currentLobby();
-    MIi_CpuCopyFast(*(u8 **)(data_0217a23c + 0xb0) + 12, lobby->unk_b0, 0x600);
+    MIi_CpuCopyFast(*(u8 **)(((u8 *)&data_0217a23c) + 0xb0) + 12, lobby->unk_b0, 0x600);
     lobby = currentLobby();
-    MIi_CpuCopyFast(*(u8 **)(data_0217a23c + 0xd0) + 12, lobby->unk_b4, 0x600);
+    MIi_CpuCopyFast(*(u8 **)(((u8 *)&data_0217a23c) + 0xd0) + 12, lobby->unk_b4, 0x600);
     lobby = currentLobby();
     u8 *bufferA = (u8 *)lobby->unk_b0;
     u8 *bufferB = (u8 *)lobby->unk_b4;

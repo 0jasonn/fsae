@@ -56,7 +56,7 @@ typedef struct ModeSelWork {
     u8 *bgBuffer; // 0x934
 } ModeSelWork;
 
-extern u8 data_0217a23c[];  // screen resources: palette sources at 0xb0 and 0xd0
+#include "engine/screen_globals.h"
 
 extern "C" {
 void modeSelUIView_updateCopyFileselScreen(ModeSelUIView *self);

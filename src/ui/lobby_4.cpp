@@ -2,6 +2,7 @@
 #include "global.h"
 #include "types.h"
 #include "ui/lobby.h"
+#include "engine/screen_globals.h"
 
 // Functions in this file (original names from the debug build):
 //   update_change_filesel (0x020b3fcc)
@@ -11,15 +12,15 @@
 s32 update_change_filesel(void) {
     LobbyState *lobby;
 
-    lobby = *(LobbyState **)(data_02181860 + 4);
+    lobby = data_02181860.lobby;
     lobby->timer = lobby->timer - 1;
-    lobby = *(LobbyState **)(data_02181860 + 4);
+    lobby = data_02181860.lobby;
     if (lobby->timer == 1) {
         u32 *displayControl = (u32 *)0x04001000;
         *displayControl = (*displayControl & ~0x1f00) | 0x1900;
     } else if (lobby->timer == 0) {
         if (lobby->isParent != 0) {
-            data_0217d23c[0xd1] = 4;
+            ((u8 *)&data_0217d23c)[0xd1] = 4;
         }
         lobby->unk_9c = 0x8007;
     }

@@ -18,8 +18,9 @@
 #include "game/keyread.h"
 #include "game/eff.h"
 #include "engine/subtask_status.h"
+#include "engine/screen_globals.h"
 
-#define LOBBY (*(LobbyState **)(data_02181860 + 4))
+#define LOBBY (data_02181860.lobby)
 #define OBJ(offset) ((UIObject *)(LOBBY->objects + (offset)))
 
 

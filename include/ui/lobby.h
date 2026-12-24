@@ -56,8 +56,7 @@ typedef struct LobbyState {
     void *unk_b8;             // 0xb8
 } LobbyState;
 
-extern u8 data_02181860[];   // lobby block pointer at +4 (LobbyState *)
-extern u8 data_0217d23c[];   // lobby flags at +0xd0 and +0xd1
+#include "engine/screen_globals.h"
 
 extern u8 pauseDialogWindow[];   // pauseDialogWindow, the selection dialog of the lobby
 extern u8 pauseDialogBuffer[];   // pauseDialogBuffer, screen block of the selection dialog (0x600 bytes)
@@ -85,6 +84,8 @@ void OpeningTaskPrepareFinalize(void);
 extern "C" s32 getReciveParam(s32 index);
 extern "C" {
 void lobby_freeBlock(void *heap, void *block);
+// Latches the received lobby bits (playerIndex is not used)
+void func_020b2614(s32 playerIndex, u8 *out);
 void lobby_msgObj_release(void *obj, void *heap);
 void lobby_releaseObj(void *holder, void *obj);
 s32 lobby_selection_dialogUpdate(void);
@@ -104,6 +105,7 @@ s32 update_color_choice(void);
 }
 void subTask_lobby_init_vram(void);
 void lobby_noop(void);
+void subTask_lobby(void);
 s32 update_confirm(void);
 s32 update_colcancel_req_wait(void);
 

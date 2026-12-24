@@ -75,7 +75,7 @@ src/sdk/init/init_halt.c:
 
 src/engine/task_state.cpp:
     complete
-    .text       start:0x02005488 end:0x020054f4
+    .text       start:0x02005488 end:0x02005610
 
 src/engine/engine_free.cpp:
     complete
@@ -3709,7 +3709,7 @@ src/actor/object/set53_row.cpp:
 
 src/actor/object/set53_move3.cpp:
     complete
-    .text       start:0x020713a0 end:0x020719f0
+    .text       start:0x020713a0 end:0x02071a70
 
 src/actor/object/set54.cpp:
     complete
@@ -4836,7 +4836,7 @@ src/knife/subtask/subtask_push_start.cpp:
 
 src/knife/subtask/subtask_draw.cpp:
     complete
-    .text       start:0x0209ca38 end:0x0209cf98
+    .text       start:0x0209ca38 end:0x0209d128
 
 src/knife/subtask/subtask_2.cpp:
     complete
@@ -5807,6 +5807,10 @@ src/knife/subtask/subtask_lobby_init_vram.cpp:
 src/ui/lobby_6.cpp:
     complete
     .text       start:0x020b1920 end:0x020b19d8
+
+src/ui/lobby_main.cpp:
+    complete
+    .text       start:0x020b19d8 end:0x020b2190
 
 src/ui/lobby.cpp:
     complete

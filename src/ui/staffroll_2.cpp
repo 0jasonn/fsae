@@ -3,6 +3,7 @@
 #include "types.h"
 #include "knife/message/rendertarget_api.h"
 #include "ui/staffroll.h"
+#include "engine/screen_globals.h"
 
 // Functions in this file (original names from the debug build, or provisional names for func_ addresses):
 //   subTask_staffroll_start_finale (0x020ae2b8), PM_GetExitFactor (0x020ae2e4),
@@ -14,7 +15,6 @@ void Frame_LoopC868(void *obj, u32 a, u32 b, void *fn);
 
 extern u8 data_02180da8[];
 extern u8 data_02180fe0[];
-extern u8 data_0217d23c[];
 
 // subTask_staffroll_start_finale (0x020ae2b8): sets the flag byte and the sub display control
 void subTask_staffroll_start_finale(void) {

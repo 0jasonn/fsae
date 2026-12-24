@@ -1,6 +1,7 @@
 #include "engine/functions.h"
 #include "global.h"
 #include "ui/fileselui.h"
+#include "engine/screen_globals.h"
 
 static inline UIObject *GetObj(FileSelUIViewCtrl *self, u8 index) {
     return &self->uiObjects[index];
@@ -21,8 +22,8 @@ void fileSelUIViewCtrl_update(FileSelUIViewCtrl *self) {
     self->base.viewStack[self->base.stackIndex]->vfunc1();
     for (i = 0; i < 4; i++) {
         UIObject *o = GetObj(self, i + 0x36);
-        *(s32 *)(data_0217a23c + i * 8 + 0x3000 + 0xd8) = o->pos.x >> 12;
-        *(s32 *)(data_0217a23c + i * 8 + 0x3000 + 0xdc) = o->pos.y >> 12;
+        *(s32 *)(((u8 *)&data_0217a23c) + i * 8 + 0x3000 + 0xd8) = o->pos.x >> 12;
+        *(s32 *)(((u8 *)&data_0217a23c) + i * 8 + 0x3000 + 0xdc) = o->pos.y >> 12;
     }
     for (i = 0; i < self->unk_253c; i++) {
         UIObject_update(&self->uiObjects[i]);

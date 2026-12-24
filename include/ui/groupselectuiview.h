@@ -90,7 +90,7 @@ extern u8 data_021263cc[];       // text table, the pointer at 0x10 is the strin
 extern u8 data_021263dc[];       // four string pointers for the room names
 extern u8 data_021265e0[];       // Knife::Message::TextRenderSceneInfo of the group select text, message data at +0x48
 extern u8 data_02181660[];       // message resource used by data_021265e0
-extern u8 data_0217d23c[];       // lobby state (see exchange_savedata.cpp), signed byte at +0xd2 read by viewWillApper
+#include "engine/screen_globals.h"
 
 // Layout constants (rodata)
 

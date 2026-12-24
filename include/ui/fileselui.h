@@ -62,8 +62,7 @@ extern u8 data_0217a258[];
 void OamRing_Push(void *obj, const u32 *attrs, u16 count);
 void fileSelUIViewCtrl_finalize(FileSelUIViewCtrl *self);
 void Vram_SetBankGroupB(u32 a);
-extern u8 data_0217d23c[];
-extern u8 data_0217a23c[];
+#include "engine/screen_globals.h"
 extern u8 data_0217e6f0[]; // the file select controller (FileSelUIViewCtrl)
 
 

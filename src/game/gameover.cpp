@@ -1,6 +1,7 @@
 #include "engine/functions.h"
 #include "global.h"
 #include "ui/fileselui.h"
+#include "engine/screen_globals.h"
 
 // Functions in this file (original names from the debug build):
 //   subTask_gameover_init (0x020adb04), subTask_gameover_end (0x020adb68)
@@ -32,7 +33,7 @@ void subTask_gameover_end(void) {
         subTask_free_slot(i);
     }
     subTask_free_objinfo((OBJInfo *)data_0217a258);
-    if (data_0217d23c[0xd0] == 1 && (s8)data_0217d23c[0xd1] == 2) {
+    if (((u8 *)&data_0217d23c)[0xd0] == 1 && (s8)((u8 *)&data_0217d23c)[0xd1] == 2) {
         return;
     }
     eff_fade_out_init(0x1000);

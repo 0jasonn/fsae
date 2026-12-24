@@ -36,5 +36,6 @@ void FormationBreak(void);
 
 // C++ linkage (thumb labels and original names)
 void set53_nop(Entity *e);
+void set53_fall(Entity *e);
 
 #endif

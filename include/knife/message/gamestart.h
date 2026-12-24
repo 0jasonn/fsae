@@ -17,8 +17,7 @@ typedef struct StartCellIds {
 
 extern s8 data_0217d30d;     // start screen mode (0 none, 1 title, 2 first run)
 extern s32 data_0217d188;
-extern u8 data_0217d23c[];
-extern u8 data_0217a23c[];
+#include "engine/screen_globals.h"
 extern const StartCellIds data_020df1c4;
 
 extern "C" {

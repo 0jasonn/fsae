@@ -9,9 +9,7 @@
 //   lobby_noop), leaveLobby (0x020b2ab0)
 
 #include "engine/com_work.h"
-extern u8 data_02181860[];  // lobby state, the pointer at +4 leads to the lobby block
-extern u8 data_0217d23c[];  // lobby flags at +0xd0 and +0xd1
-extern u8 data_0217d23c[];
+#include "engine/screen_globals.h"
 
 void ComRequest(unsigned char request);
 void MachiukeStop(void);
@@ -42,7 +40,7 @@ void leaveLobby(void) {
     s32 i;
 
     manager = func_020909c8();
-    if (*(s8 *)(*(u8 **)(data_02181860 + 4) + 0x3a) == 0) {
+    if (*(s8 *)(*(u8 **)(((u8 *)&data_02181860) + 4) + 0x3a) == 0) {
         result = Knife_Comm_WirelessManager_endParent(manager);
     } else {
         result = Knife_Comm_WirelessManager_disconnect(manager);
@@ -51,12 +49,12 @@ void leaveLobby(void) {
         return;
     }
     MachiukeStop();
-    *(u16 *)(*(u8 **)(data_02181860 + 4) + 0x2a) = 2;
-    *(s8 *)(*(u8 **)(data_02181860 + 4) + 0x28) = 8;
-    *(u8 *)(*(u8 **)(data_02181860 + 4) + 0x39) = 0;
-    data_0217d23c[0xd0] = 1;
-    data_0217d23c[0xd1] = 3;
+    *(u16 *)(*(u8 **)(((u8 *)&data_02181860) + 4) + 0x2a) = 2;
+    *(s8 *)(*(u8 **)(((u8 *)&data_02181860) + 4) + 0x28) = 8;
+    *(u8 *)(*(u8 **)(((u8 *)&data_02181860) + 4) + 0x39) = 0;
+    ((u8 *)&data_0217d23c)[0xd0] = 1;
+    ((u8 *)&data_0217d23c)[0xd1] = 3;
     for (i = 0; i < 0x20; i++) {
-        *(u8 *)(*(u8 **)(*(u8 **)(data_02181860 + 4) + 0x34) + (u8)i * 0x58 + 3) = 0;
+        *(u8 *)(*(u8 **)(*(u8 **)(((u8 *)&data_02181860) + 4) + 0x34) + (u8)i * 0x58 + 3) = 0;
     }
 }

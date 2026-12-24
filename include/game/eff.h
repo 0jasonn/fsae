@@ -15,7 +15,7 @@ typedef struct EffWork {
 extern s32 data_0217d18c;
 extern u8 data_0217d190[];
 extern u8 data_0217c23c[0x1000]; // work area up to data_0217d23c (read up to the word at +0xfe0)
-extern u8 data_0217d23c[];
+#include "engine/screen_globals.h"
 extern s32 data_0217d334;
 
 

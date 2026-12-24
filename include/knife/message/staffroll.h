@@ -36,7 +36,7 @@ typedef struct StaffRollState {
 extern StaffRollState data_02180da8;
 extern u8 data_02180e24[];
 extern u8 data_02180fe0[];
-extern u8 data_0217d23c[];
+#include "engine/screen_globals.h"
 extern const u16 data_021250c8[];
 extern const u16 data_021250d0[];
 extern s32 OamRing_dmaNo;
