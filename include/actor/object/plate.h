@@ -13,6 +13,7 @@ typedef struct Vars_Plate {
 
 #include "engine/effect_state.h"
 
+extern "C" void plate_init_058460(Entity *e); // plate_init.cpp
 void plate_posY_set(Entity *e);
 void rupee_move(Entity *e, s8 dx, u32 divisor);
 

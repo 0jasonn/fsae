@@ -4,10 +4,7 @@
 #include "ui/widget/menu.h"
 #include "ui/widget/menu_scroll.h"
 #include "sdk/fx/fx.h"
-
-extern "C" {
-void G2x_SetBGyAffine_(u32 reg, const void *matrix, s32 a, s32 b, s32 x, s32 y);
-}
+#include "sdk/gx/g2.h"
 
 typedef void (*MenuSpanCallback)(void *dst, s32 offset, s32 size);
 extern "C" void func_020bc43c(void *owner, const s16 *pos, MenuSpanCallback writeSpan);

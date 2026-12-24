@@ -933,6 +933,10 @@ src/sdk/gx/gx_set_default_dma.c:
     complete
     .text       start:0x02012fd8 end:0x02013030
 
+src/sdk/gx/g2_bg_affine.c:
+    complete
+    .text       start:0x02013030 end:0x020130d0
+
 src/sdk/gx/g2_blend_alpha.c:
     complete
     .text       start:0x020130d0 end:0x020130ec
@@ -2983,6 +2987,10 @@ src/actor/object/plate_2.cpp:
     complete
     .text       start:0x020583e4 end:0x02058460
 
+src/actor/object/plate_init.cpp:
+    complete
+    .text       start:0x02058460 end:0x02058684
+
 src/actor/object/plate.cpp:
     complete
     .text       start:0x02058684 end:0x020586e8
@@ -3707,6 +3715,10 @@ src/actor/object/ssel_tobira.cpp:
     complete
     .text       start:0x0206f174 end:0x0206f190
 
+src/actor/object/ssel_tobira_init.cpp:
+    complete
+    .text       start:0x0206f190 end:0x0206f354
+
 src/actor/object/ssel_tobira_move.cpp:
     complete
     .text       start:0x0206f354 end:0x0206f3e4
@@ -4106,6 +4118,10 @@ src/actor/object/tama08_2.cpp:
 src/actor/object/tama10_init.cpp:
     complete
     .text       start:0x0207fb38 end:0x0207fc20
+
+src/actor/object/tama10_move.cpp:
+    complete
+    .text       start:0x0207fc20 end:0x0207fe14
 
 src/actor/object/tama11_2.cpp:
     complete
@@ -6660,6 +6676,11 @@ src/ui/widget/menu_read_keys.cpp:
 src/ui/widget/menu_10.cpp:
     complete
     .text       start:0x020bea60 end:0x020beb00
+
+src/ui/widget/touch_filter.cpp:
+    complete
+    .text       start:0x020beb00 end:0x020bec6c
+    .rodata     start:0x020df014 end:0x020df01c
 
 src/ui/widget/menu_11.cpp:
     complete

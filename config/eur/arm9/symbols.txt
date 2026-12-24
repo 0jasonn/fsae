@@ -8429,7 +8429,8 @@ data_020def5c kind:data(any) addr:0x020def5c
 data_020deff8 kind:data(any) addr:0x020deff8
 data_020deffc kind:data(any) addr:0x020deffc
 data_020df004 kind:data(any) addr:0x020df004
-data_020df014 kind:data(any) addr:0x020df014
+@1838 kind:data(any) addr:0x020df014 local
+data_020df01c kind:data(any) addr:0x020df01c
 data_020df02c kind:data(any) addr:0x020df02c
 data_020df03c kind:data(any) addr:0x020df03c
 data_020df054 kind:data(any) addr:0x020df054

@@ -6,6 +6,7 @@
 #include "engine/entity.h"
 
 extern "C" {
+void ssel_tobira_init(Entity *e); // 0x0206f190, action 0 of sselTobiraTable
 void func_0206f3e0(void);
 }
 

@@ -246,7 +246,7 @@ void Menu_CreateEntryDefault(void *a, void *b, void *c, void *d, void *e);
 s32 func_020bd474(MenuWork *menu, const MenuInput *input); // menu_drag.cpp
 s32 Menu_DispatchKeys(MenuWork *menu);
 void func_020bdb34(void); // display set-up of the menu
-void Touch_UpdateFilter(void *obj, MenuEvent *event);
+u8 Touch_UpdateFilter(void *obj, MenuEvent *event); // touch_filter.cpp, returns whether the touch started now
 MenuPoolEntry *Menu_AllocPoolEntry(MenuPool *pool, s32 flag);
 void MenuSound_SetFade(void * volatile *ref, u16 value);
 void MenuSound_SetFadeTimes(void * volatile *ref, u16 value, u16 value2);
