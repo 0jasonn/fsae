@@ -6,6 +6,7 @@
 // copies: include/game/textrender.h keeps its own partial TextRenderer.
 
 #include "engine/functions.h"
+#include "knife/message/rendertarget_api.h"
 #include "knife/message/text_tokenizer.h"
 #include "knife/message/rendertarget.h"
 #include "knife/message/textrender_screen.h"
@@ -65,7 +66,6 @@ public:
 }
 
 // Plain functions of the text renderer unit (no original C++ name in the debug build)
-extern "C" s32 Knife_Message_TextRenderer_setTokenListAndAnalyze(Knife::Message::TextRenderer *self, const Knife::Message::RenderTarget *target, void **list, s32 count);
 extern "C" void Knife_Message_TextRenderer_onReadWaitTag(Knife::Message::TextRenderer *self);
 extern "C" void Knife_Message_TextRenderer_onReadAutoTag(Knife::Message::TextRenderer *self);
 extern "C" void Knife_Message_TextRenderer_onReadSyncTag(Knife::Message::TextRenderer *self);

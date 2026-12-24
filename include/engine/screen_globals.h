@@ -31,7 +31,8 @@ typedef struct ScreenResources {
 typedef struct ScreenFlags {
     u8 unk_00[0xe0];
     s32 xBase; // 0xe0: horizontal offset of the status screen
-    u8 unk_e4[0xf0 - 0xe4];
+    s32 unk_e4; // 0xe4: set by subtask_resourceCtrlCallback
+    u8 unk_e8[0xf0 - 0xe8];
     s32 unk_f0; // 0xf0: cleared by update_change_stage
     s32 unk_f4; // 0xf4: set to the lobby timer by update_change_stage
 } ScreenFlags;

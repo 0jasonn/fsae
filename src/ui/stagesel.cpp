@@ -39,8 +39,6 @@ extern u8 data_0211678c[];
 
 extern SselObjTable data_02171d58;
 
-extern u32 data_02134900;
-
 // Leaves the stage select screen once no blend fade is running: resets the display and the object work pool
 void sr_exit(void) {
     if (blendRequest.blendEnabled != 0) {

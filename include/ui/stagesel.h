@@ -19,6 +19,10 @@ void del_please_wait(void);
 void start_select(int mode);
 void stagesel_scroll(void);
 int stagesel_save(u8 mode);
+int stagesel_save_tutorial(void);
+void stagesel_save_tutorial_update(void);
+void stagesel_move(void);
+extern u32 data_02134900; // pending message flag, cleared once the message is requested (set41_move)
 void ComRequest(u8 request);
 
 // Parameter block of the stage select message dialog (data_02116720). Only the fields used here are named.

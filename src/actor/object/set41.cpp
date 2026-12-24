@@ -1,4 +1,5 @@
 #include "engine/functions.h"
+#include "ui/stagesel.h"
 #include "global.h"
 #include "actor/object/set41.h"
 #include "engine/local_player_index.h"
@@ -90,7 +91,6 @@ void set41_appear(Entity *e) {
 //   0x0206c594 set41_move (original name)
 
 extern const u32 flagBits[];        // flag per entity type (0x020cf9b8)
-extern u32 data_02134900;           // pending message flag, cleared once the message is requested
 
 #define SPRITE_WORD(e) (*(u32 *)&(e)->spriteSettings)
 

@@ -5,6 +5,13 @@
 
 #include "engine/entity.h"
 
+namespace Knife {
+namespace Message {
+class RenderTarget;
+class TextRenderer;
+}
+}
+
 extern "C" {
 void *Knife_Message_RenderTarget_dtor_RenderTarget_0a2dd4(void *self);
 void *Knife_Message_RenderTarget_dtor_RenderTarget_0a3160(void *self);
@@ -15,5 +22,8 @@ s32 func_020c61f4(s32 width, s32 height);
 
 // Draws message target index again, with up to four arguments (redraw_text.cpp); returns 0 when there is nothing to draw.
 extern "C" s32 Knife_Message_RedrawText(s32 index, const s32 *args);
+
+// Stores an explicit token list and count, then analyzes (textrender_5.cpp)
+extern "C" s32 Knife_Message_TextRenderer_setTokenListAndAnalyze(Knife::Message::TextRenderer *self, const Knife::Message::RenderTarget *target, void **list, s32 count);
 
 #endif

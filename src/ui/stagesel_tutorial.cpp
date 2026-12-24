@@ -4,8 +4,6 @@
 #include "ui/stagesel_common.h"
 #undef data_02171d58
 
-extern u32 data_02134900;
-
 // First bytes of the stage select data (data_02171d58), a small object of its own here: mwcc keeps byte stores to an
 // object of at most 4 bytes in front of later loads, but moves the loads over stores to the 0x24-byte SselObjTable.
 extern struct {

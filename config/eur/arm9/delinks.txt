@@ -3911,6 +3911,10 @@ src/ui/stagesel_tenku.cpp:
     complete
     .text       start:0x02079194 end:0x02079370
 
+src/ui/stagesel_move.cpp:
+    complete
+    .text       start:0x02079370 end:0x02079b74
+
 src/ui/stagesel_tutorial.cpp:
     complete
     .text       start:0x02079b74 end:0x02079c24
@@ -4265,7 +4269,7 @@ src/knife/message/texttokenizer_3.cpp:
 
 src/knife/message/texttokenizer_8.cpp:
     complete
-    .text       start:0x0208e6bc end:0x0208e740
+    .text       start:0x0208e6bc end:0x0208e854
 
 src/knife/message/texttokenizer_9.cpp:
     complete
@@ -5680,6 +5684,10 @@ src/ui/staffroll_3.cpp:
     complete
     .text       start:0x020adf84 end:0x020adff0
 
+src/ui/staffroll_resource.cpp:
+    complete
+    .text       start:0x020adff0 end:0x020ae130
+
 src/ui/staffroll.cpp:
     complete
     .text       start:0x020ae280 end:0x020ae2b8
@@ -6307,6 +6315,10 @@ src/ui/widget/ctrl_bits.cpp:
 src/ui/widget/ctrl_slot_flags.cpp:
     complete
     .text       start:0x020bb208 end:0x020bb290
+
+src/ui/widget/ctrl_touch.cpp:
+    complete
+    .text       start:0x020bb290 end:0x020bb450
 
 src/ui/widget/ctrl_select_3.cpp:
     complete

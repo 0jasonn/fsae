@@ -2,6 +2,7 @@
 #define KNIFE_MESSAGE_STAFFROLL_H
 
 #include "engine/functions.h"
+#include "knife/message/rendertarget_api.h"
 #include "knife/subtask/subtask_bg_offset.h"
 #include "sdk/mi/mi_dma.h"
 #include "knife/message/text_tokenizer.h"
@@ -29,13 +30,16 @@ typedef struct StaffRollState {
     /* 04 */ s32 appField5c;
     /* 08 */ s32 appField58;
     /* 0c */ s32 pending;
-    /* 10 */ s32 tokenIndex;
+    /* 10 */ u32 tokenIndex;
     /* 14 */ s32 ready;
+    /* 18 */ u32 packedPage; // read by subtask_resourceCtrlCallback
 } StaffRollState;
 
 extern StaffRollState data_02180da8;
 extern u8 data_02180e24[];
 extern u8 data_02180fe0[];
+extern u8 data_02180ee0[]; // 16 palette rows of 0x10 bytes
+extern const u16 data_021250d4[];
 #include "engine/screen_globals.h"
 extern const u16 data_021250c8[];
 extern const u16 data_021250d0[];
