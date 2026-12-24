@@ -641,6 +641,7 @@ void TaimatuIgnition(Entity *e, u16 kind); // original TaimatuIgnition(OBJ_WORK_
 int func_02083ccc(Entity *e, s16 x, s16 y); // 0x02083ccc: cell kind at an offset from the entity
 int func_02085e08(Entity *e, Entity *t); // 0x02085e08, called with the hit arguments
 extern u8 data_0212ced6[];
+extern u8 data_0212cee6[]; // playerWork[i], stride 0x94
 extern u8 data_0212ceca[];
 extern u8 data_0212ceba[];
 extern u8 data_0212ceb2[];

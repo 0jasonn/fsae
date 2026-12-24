@@ -69,7 +69,7 @@ typedef struct WmStartScanExReq {
 #ifdef __cplusplus
 extern "C" {
 #endif
-s32 WM_StartScanEx(void *callback, void *param); // param is a WmScanExParam
+s32 WM_StartScanEx(void *callback, const WmScanExParam *scan);
 s32 WMi_EnableEx(void *callback, u32 flag);
 u32 WM_Disable(void *callback);
 u32 WM_PowerOn(void *callback);

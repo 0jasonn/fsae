@@ -341,6 +341,10 @@ src/engine/frame_asm.cpp:
     complete
     .text       start:0x0200bf40 end:0x0200bf48
 
+src/engine/record_cursor_load.cpp:
+    complete
+    .text       start:0x0200bf48 end:0x0200c09c
+
 src/engine/table_scan.cpp:
     complete
     .text       start:0x0200c09c end:0x0200c11c
@@ -1658,6 +1662,14 @@ src/sdk/std/std_unicode_table.c:
     complete
     .text       start:0x0201e498 end:0x0201e4c4
 
+src/sdk/std/std_sjis_to_unicode.c:
+    complete
+    .text       start:0x0201e4c4 end:0x0201e6f8
+
+src/sdk/std/std_unicode_to_sjis.c:
+    complete
+    .text       start:0x0201e6f8 end:0x0201e94c
+
 src/sdk/wm/wm_init.c:
     complete
     .text       start:0x0201e94c end:0x0201e974
@@ -1753,6 +1765,10 @@ src/sdk/wm/wm_start_parent.c:
 src/sdk/wm/wm_end_parent.c:
     complete
     .text       start:0x0201fb84 end:0x0201fbc8
+
+src/sdk/wm/wm_start_scan_ex.c:
+    complete
+    .text       start:0x0201fbc8 end:0x0201fd2c
 
 src/sdk/wm/wm_end_scan.c:
     complete
@@ -4071,6 +4087,10 @@ src/actor/object/tama07_3.cpp:
     complete
     .text       start:0x0207f5ec end:0x0207f670
 
+src/actor/object/tama07_guruguru.cpp:
+    complete
+    .text       start:0x0207f670 end:0x0207f830
+
 src/actor/object/tama07_2.cpp:
     complete
     .text       start:0x0207f830 end:0x0207f84c
@@ -5511,6 +5531,10 @@ src/ui/fileselui_view.cpp:
 src/ui/fileselui_status.cpp:
     complete
     .text       start:0x020a76d0 end:0x020a777c
+
+src/ui/fileselui_setuptext.cpp:
+    complete
+    .text       start:0x020a777c end:0x020a78f4
 
 src/ui/fileselui_6.cpp:
     complete
@@ -7067,6 +7091,10 @@ src/knife/message/text_box_3.cpp:
 src/knife/message/canvas_cell_fill.cpp:
     complete
     .text       start:0x020c5284 end:0x020c53b4
+
+src/knife/message/canvas_clear.cpp:
+    complete
+    .text       start:0x020c5984 end:0x020c59d4
 
 src/engine/record_init.cpp:
     complete

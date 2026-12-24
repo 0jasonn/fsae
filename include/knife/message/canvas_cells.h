@@ -15,6 +15,8 @@ u32 func_020c5180(u32 cellX, u32 cellY, u32 widthCells, u32 heightCells, u32 shi
 void CanvasCell_FillRect(u8 *dst, s32 startX, s32 startY, s32 countX, s32 countY, u32 fill, s32 canvasDepth);
 // Blits one glyph clipped to the cell that starts at info->dst (the twin of LetterChar).
 void func_020c53b4(LC_INFO *info);
+// Fills the whole canvas with a colour (canvas_clear.cpp).
+void Plane_ClearFill(const NNSG2dCharCanvas *canvas, u32 color);
 // Linear layout: stride in cells is stored at canvas +0x10.
 void func_020c55e8(const NNSG2dCharCanvas *canvas, const NNSG2dFont *font, s32 x, s32 y, s32 color,
                    const NNSG2dGlyph *glyph);
