@@ -59,7 +59,6 @@ void fileSelUIViewCtrl_finalize(FileSelUIViewCtrl *self);
 void UIObject_update(UIObject *self);
 void Knife_Message_setPendingPtr(u32 a);
 extern u8 data_0217a258[];
-void OamRing_Push(void *obj, const u32 *attrs, u16 count);
 void fileSelUIViewCtrl_finalize(FileSelUIViewCtrl *self);
 void Vram_SetBankGroupB(u32 a);
 #include "engine/screen_globals.h"

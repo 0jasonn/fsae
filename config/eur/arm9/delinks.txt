@@ -3265,7 +3265,7 @@ src/actor/object/set07_2.cpp:
 
 src/actor/object/set08.cpp:
     complete
-    .text       start:0x02061be8 end:0x02061d0c
+    .text       start:0x02061be8 end:0x02061dc4
 
 src/actor/object/door.cpp:
     complete
@@ -3926,6 +3926,10 @@ src/ui/stagesel_exit.cpp:
 src/ui/stagesel_pause.cpp:
     complete
     .text       start:0x0207a790 end:0x0207ad60
+
+src/ui/stagesel_scroll.cpp:
+    complete
+    .text       start:0x0207ad60 end:0x0207aeec
 
 src/ui/stagesel_save.cpp:
     complete
@@ -5496,6 +5500,10 @@ src/ui/fileselui_5.cpp:
     complete
     .text       start:0x020a8178 end:0x020a8198
 
+src/ui/fileselui_update.cpp:
+    complete
+    .text       start:0x020a8198 end:0x020a88a8
+
 src/ui/fileselui_7.cpp:
     complete
     .text       start:0x020a88a8 end:0x020a8904
@@ -6915,6 +6923,10 @@ src/engine/res_cursor_2.cpp:
 src/engine/oam_ring.cpp:
     complete
     .text       start:0x020c34d0 end:0x020c35a4
+
+src/engine/oam_ring_push.cpp:
+    complete
+    .text       start:0x020c36fc end:0x020c37c8
 
 src/engine/slots.cpp:
     complete

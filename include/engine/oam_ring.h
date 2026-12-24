@@ -49,8 +49,11 @@ extern "C" {
 // GX_LoadOAM / GXS_LoadOAM: sdk/gx/gx_load.h; MIi_DmaFill32: sdk/mi/mi_dma.h.
 
 // OamRing_ResetAll and OamRing_Alloc are declared in engine/functions.h. Real signatures of the others (not matched
-// yet): s32 OamRing_Alloc(OamRing *, u32 start, u32 count, u32 bank); s32 OamRing_Push(OamRing *, const OamRecord *,
-// s32 count); void OamRing_Flush(OamRing *); void OamRing_Clear(OamRing *).
+// yet): s32 OamRing_Alloc(OamRing *, u32 start, u32 count, u32 bank);
+// void OamRing_Flush(OamRing *); void OamRing_Clear(OamRing *).
+
+// Copies count records into the staging area of the ring when they fit; returns 1 when they were copied
+s32 OamRing_Push(OamRing *ring, const OamRecord *records, s32 count);
 #ifdef __cplusplus
 }
 #endif

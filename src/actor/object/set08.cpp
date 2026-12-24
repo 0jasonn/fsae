@@ -67,3 +67,30 @@ void set08_move(Entity *e) {
     set6b_rewDoor(e);
     PutObjWork(e);
 }
+
+// srchDoor, 0x02061d0c: looks for one of the four door cells of the kind in type2 along the 8 cells that start three
+// steps from the cell of the object, and stores the cell found (0xffff when none)
+void srchDoor(Entity *e) {
+    u8 kind;
+    u16 cell;
+    u16 i;
+    s16 step;
+    const SrchEntry *entry;
+    VARS(Vars_Door, e)->foundCell = 0xffff;
+    kind = e->type2 & 7;
+    if (kind >= 4) {
+        return;
+    }
+    cell = VARS(Vars_Door, e)->cell;
+    step = cellDeltaTable[kind];
+    entry = &data_020d9324[kind];
+    cell += step * 3;
+    for (i = 0; i < 8; i++) {
+        int found = GetCellKind(cell, e->layer);
+        if (entry->first == found || entry->second == found || entry->third == found || entry->fourth == found) {
+            VARS(Vars_Door, e)->foundCell = cell;
+            return;
+        }
+        cell += step;
+    }
+}
