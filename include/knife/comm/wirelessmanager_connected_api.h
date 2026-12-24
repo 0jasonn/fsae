@@ -6,7 +6,7 @@
 #include "engine/entity.h"
 
 extern "C" {
-u16 Knife_Comm_WirelessManager_sdkGetLinkLevel(void);
+s32 Knife_Comm_WirelessManager_sdkGetLinkLevel(void *self);
 }
 
 #endif

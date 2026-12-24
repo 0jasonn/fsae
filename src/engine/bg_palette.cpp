@@ -1,4 +1,5 @@
 #include "engine/functions.h"
+#include "types.h"
 #include "global.h"
 #include "engine/bg_palette_api.h"
 
@@ -29,3 +30,23 @@ void BgPalette_LoadSelect(s32 screen, u32 useExt, u8 *palette, u8 *table) {
     }
 }
 
+static inline BOOL IsBgExtPlttEnabled(s32 screen) {
+    BOOL enabled;
+
+    if (screen <= 3) {
+        enabled = (*(volatile u32 *)0x4000000 & 0x40000000) != 0;
+    } else {
+        enabled = (*(volatile u32 *)0x4001000 & 0x40000000) != 0;
+    }
+    return enabled;
+}
+
+// BgPalette_LoadAuto (provisional name): uses the extended palette according to DISPCNT bit 30 of the screen when the
+// screen data has format 0 (+6) and color mode 1 (+4); otherwise when the palette kind is not 3 and the format is not 1.
+void BgPalette_LoadAuto(s32 screen, u8 *palette, u8 *flagTable, u8 *loadTable) {
+    if (*(u16 *)(flagTable + 6) == 0 && *(u16 *)(flagTable + 4) == 1) {
+        BgPalette_LoadSelect(screen, IsBgExtPlttEnabled(screen), palette, loadTable);
+    } else {
+        BgPalette_LoadSelect(screen, *(s32 *)palette != 3 && *(u16 *)(flagTable + 6) != 1, palette, loadTable);
+    }
+}

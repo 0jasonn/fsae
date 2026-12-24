@@ -4725,7 +4725,7 @@ src/knife/comm/singleplay_logdistance.cpp:
 
 src/knife/comm/wireless_icon.cpp:
     complete
-    .text       start:0x0209a63c end:0x0209a6cc
+    .text       start:0x0209a63c end:0x0209a818
 
 src/knife/comm/knife_comm_a2.cpp:
     complete
@@ -5716,6 +5716,10 @@ src/game/gameover.cpp:
     complete
     .text       start:0x020adb04 end:0x020adbb8
 
+src/ui/staffroll_init.cpp:
+    complete
+    .text       start:0x020adcfc end:0x020adf84
+
 src/ui/staffroll_3.cpp:
     complete
     .text       start:0x020adf84 end:0x020adff0
@@ -6620,6 +6624,10 @@ src/ui/widget/menu_29.cpp:
     complete
     .text       start:0x020beda0 end:0x020bf09c
 
+src/ui/widget/menu_lang_table.cpp:
+    complete
+    .text       start:0x020bf09c end:0x020bf184
+
 src/engine/sound/sndsys.cpp:
     complete
     .text       start:0x020bf184 end:0x020bf230
@@ -6996,9 +7004,13 @@ src/engine/obj_entry.cpp:
     complete
     .text       start:0x020c4408 end:0x020c4444
 
+src/engine/bg_ext_palette.cpp:
+    complete
+    .text       start:0x020c4444 end:0x020c4574
+
 src/engine/bg_palette.cpp:
     complete
-    .text       start:0x020c46a0 end:0x020c4704
+    .text       start:0x020c46a0 end:0x020c4774
 
 src/engine/bg_char.cpp:
     complete

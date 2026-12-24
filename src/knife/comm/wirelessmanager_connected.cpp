@@ -20,6 +20,6 @@ s32 Knife_Comm_WirelessManager_getLinkLevel(void *self) {
 }
 
 // WM_GetLinkLevel wrapper (0x020922e0, invented name): a tail call to the SDK function.
-u16 Knife_Comm_WirelessManager_sdkGetLinkLevel(void) {
+s32 Knife_Comm_WirelessManager_sdkGetLinkLevel(void *self) {
     return WM_GetLinkLevel();
 }
