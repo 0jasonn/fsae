@@ -14,6 +14,12 @@ extern "C" {
 void nameEntryUIView_updateScreen(void *self, s32 mode);
 void nameEntryUIView_loadScreen(void *self);
 void nameEntryUIView_moveOut(void *self);
+void nameEntryUIView_pushAKey(void *self);
 }
+
+// These keep their C++ linkage.
+u16 nameEntryUIView_getSelectedText(void *self);
+u16 nameEntryUIView_jpMojiCheck(void *self, u16 ch);
+void nameEntryUIView_backspace(void *self);
 
 #endif

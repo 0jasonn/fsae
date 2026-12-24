@@ -2506,6 +2506,10 @@ src/game/stage_phase.cpp:
     complete
     .text       start:0x02049454 end:0x02049654
 
+src/game/multiwork_init.cpp:
+    complete
+    .text       start:0x02049654 end:0x020497e4
+
 src/game/bgm.cpp:
     complete
     .text       start:0x020497e4 end:0x020499c8
@@ -3217,11 +3221,7 @@ src/actor/object/set5e.cpp:
 
 src/actor/object/set5f.cpp:
     complete
-    .text       start:0x02060104 end:0x02060450
-
-src/actor/object/set5f_2.cpp:
-    complete
-    .text       start:0x020605bc end:0x02060a70
+    .text       start:0x02060104 end:0x02060a70
 
 src/actor/object/gufu.cpp:
     complete
@@ -5700,6 +5700,10 @@ src/ui/nameentry_6.cpp:
     complete
     .text       start:0x020af104 end:0x020af1f4
 
+src/ui/nameentry_pushakey.cpp:
+    complete
+    .text       start:0x020af1f4 end:0x020af344
+
 src/ui/nameentryui_checkspace.cpp:
     complete
     .text       start:0x020af344 end:0x020af380
@@ -5727,6 +5731,10 @@ src/ui/nameentryui_thunk.cpp:
 src/ui/nameentry_12.cpp:
     complete
     .text       start:0x020afc70 end:0x020afcbc
+
+src/ui/groupselectuiview_move.cpp:
+    complete
+    .text       start:0x020afcbc end:0x020afef4
 
 src/ui/groupselectuiview.cpp:
     complete
