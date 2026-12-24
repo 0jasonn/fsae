@@ -293,6 +293,10 @@ src/engine/fp_sign.cpp:
     complete
     .text       start:0x0200ada4 end:0x0200adec
 
+src/sdk/msl/msl_frexp.c:
+    complete
+    .text       start:0x0200adec end:0x0200aeac
+
 src/sdk/msl/msl_scalbn.c:
     complete
     .text       start:0x0200aeac end:0x0200b10c
@@ -796,6 +800,10 @@ src/sdk/fs/fs_srl_callback.c:
 src/sdk/fs/ret_code_alt.c:
     complete
     .text       start:0x02012250 end:0x02012264
+
+src/sdk/fs/fs_srl_load.c:
+    complete
+    .text       start:0x02012264 end:0x020123bc
 
 src/sdk/fs/fs_mem_callback.c:
     complete
@@ -3355,6 +3363,10 @@ src/actor/object/set17.cpp:
     complete
     .text       start:0x020654c0 end:0x02065588
 
+src/actor/object/taimatu_ignition.cpp:
+    complete
+    .text       start:0x02065588 end:0x02065634
+
 src/actor/object/set18.cpp:
     complete
     .text       start:0x02065634 end:0x02065834
@@ -3930,6 +3942,10 @@ src/ui/stagesel_tutorial.cpp:
 src/ui/stagesel_exit.cpp:
     complete
     .text       start:0x02079c24 end:0x02079dcc
+
+src/ui/stagesel_omoide.cpp:
+    complete
+    .text       start:0x02079dcc end:0x0207a3e4
 
 src/ui/stagesel_syuren.cpp:
     complete

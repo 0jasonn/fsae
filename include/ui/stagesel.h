@@ -6,6 +6,7 @@
 #include "types.h"
 
 extern "C" {
+void stagesel_omoide(void); // 0x02079dcc, stage select handler (data_02116728)
 void stagesel_syuren(void); // 0x0207a3e4, stage select handler (data_02116728)
 }
 
