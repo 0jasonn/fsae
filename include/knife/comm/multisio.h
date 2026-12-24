@@ -88,7 +88,6 @@ extern "C" void MultiSioStop(void);
 
 // Not in functions.h yet (plain symbol names in the original)
 extern "C" int Knife_Comm_WirelessManager_getParentFlag(void *manager);
-extern "C" int Knife_Comm_WirelessManager_getConnectedAIDs(void *manager, int a);
 extern "C" void Knife_Comm_setPlayerBit(int index, void *flags);
 extern "C" void Knife_Comm_removePlayerFromGroup(int index, void *flags);
 u32 MultiSioRecvDataCheck(void *recvData);

@@ -11,8 +11,6 @@
 
 extern "C" s32 MATH_CountPopulation(u32 value);
 
-// Parked in scratch/agentD/nonmatching/Knife_Comm_WirelessManager_getConnectedAIDs.cpp (not part of this unit).
-extern "C" u16 Knife_Comm_WirelessManager_getConnectedAIDs(void *self);
 
 // WirelessManager::getLinkLevel() const (0x020922d0): the number of set bits in the connected AIDs.
 s32 Knife_Comm_WirelessManager_getLinkLevel(void *self) {

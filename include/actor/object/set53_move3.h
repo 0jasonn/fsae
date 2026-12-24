@@ -32,6 +32,7 @@ extern const u8 data_020db864[];  // hitbox while moving straight up or down
 
 extern "C" {
 void FormationBreak(void);
+void set53_move(Entity *e); // 0x02070850 (plain symbol)
 }
 
 // C++ linkage (thumb labels and original names)

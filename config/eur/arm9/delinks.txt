@@ -3751,6 +3751,10 @@ src/actor/object/set53_init.cpp:
     complete
     .text       start:0x02070758 end:0x02070850
 
+src/actor/object/set53_move.cpp:
+    complete
+    .text       start:0x02070850 end:0x020709fc
+
 src/actor/object/set53_move2.cpp:
     complete
     .text       start:0x020709fc end:0x02070dbc
@@ -4549,7 +4553,7 @@ src/knife/comm/wm_received_data.cpp:
 
 src/knife/comm/wirelessmgr_aid.cpp:
     complete
-    .text       start:0x020921b0 end:0x02092234
+    .text       start:0x020921b0 end:0x020922d0
 
 src/knife/comm/wirelessmanager_connected.cpp:
     complete
@@ -7153,6 +7157,10 @@ src/knife/message/text_box_3.cpp:
 src/knife/message/canvas_cell_fill.cpp:
     complete
     .text       start:0x020c5284 end:0x020c53b4
+
+src/knife/message/canvas_draw_glyph.cpp:
+    complete
+    .text       start:0x020c577c end:0x020c5984
 
 src/knife/message/canvas_clear.cpp:
     complete
