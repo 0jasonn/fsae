@@ -24,7 +24,6 @@ extern u8 data_020debac[];
 extern u8 data_02125560[];
 
 extern "C" {
-UIPos2 nameEntryUIView_getPosFromNameIndex(void *self);
 u16 nameEntryUIView_getTextFromIndex(void *self, s32 index);
 const void *Knife_Comm_selectDataTable(s32 unused, s32 flag);
 }

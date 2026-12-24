@@ -162,7 +162,6 @@ void func_0208a224(Entity *e, u32 a, s32 x, s32 y); // thumb, 0x0208a224
 s32 Entries_ProcessAll(void);
 void Ctrl_drawVisibleItems(void *self);
 void func_020bb148(void *self);
-void OamRing_Flush(void *entry);
 void func_020bf09c(void *out, void *data, void *obj);
 #ifdef __cplusplus
 }

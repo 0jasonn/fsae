@@ -229,7 +229,7 @@ void Vram_DisableBankTail(void);
 void MIi_CpuClearFast(u32 value, void *dst, u32 size);
 void Menu_Run(MenuWork *menu);
 void Menu_CopyViewState(MenuList *list, MenuViewState *dst);
-void func_020be8e8(MenuList *list, MenuViewState *state);
+void func_020be8e8(MenuList *list, const MenuViewState *view); // menu_tilefill.cpp
 void SndSys_StartActiveTimer(s32 a, s32 b, s32 c, s32 d);
 void SndVoice_Release(s32 a, s32 b, s32 c, s32 d);
 void SndRangeTree_Remove(s32 a, s32 b, s32 c, s32 d);
@@ -239,7 +239,7 @@ void RectObjPair_setOffsets(void *self, s32 value);
 void Menu_SyncScroll(MenuList *list);
 void Menu_SyncListRect(MenuList *list);
 s32 Menu_CountItems(MenuList *list);
-s32 lobby_copyBounds(s16 *out);
+void lobby_copyBounds(s16 *dst, const s16 *src); // src/ui/lobby_11.cpp
 // Knife manual helper (0x020befd0, unnamed wrapper of the menu object creation; five arguments)
 void Menu_CreateEntryDefault(void *a, void *b, void *c, void *d, void *e);
 s32 func_020bd474(MenuWork *menu, void *event);
@@ -267,6 +267,6 @@ void Menu_StartTouch(TpSample *samples);
 void Menu_Step(MenuWork *menu, s32 flag);
 s32 Menu_HandleInputB(MenuWork *menu, MenuInput *input);
 s32 Menu_HandleInput(MenuWork *menu, MenuInput *input);
-void Menu_GetRect(s16 *rect, s32 unused); // C++, src/game/menu_8.cpp
+void Menu_GetRect(s16 *rect, s32 src); // C++, src/game/menu_8.cpp
 
 #endif

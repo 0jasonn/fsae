@@ -53,6 +53,19 @@ public:
     virtual void enter(void);
     virtual void leave(void);
     virtual s32 getText(void *text, u32 textId, s32 language);
+
+    u16 name[7];       // 0x34: entered characters
+    s8 nameLength;     // 0x42: characters entered; 0 makes B leave the screen, 6 hides the name cursor
+    u8 unk_43;
+    u8 cursorMove;     // 0x44: 0 idle, 1 start a move of the cursor objects, 2 moving
+    u8 blinkTimer;     // 0x45: 0..0x3c, the name cursor shows while below 0x1e
+    s8 group;          // 0x46: 0 the character grid, 1 to 4 the buttons of the bottom row
+    s8 charSet;        // 0x47: character set toggled by L and R (0 or 1)
+    s8 redrawTimer;    // 0x48: frames until the screen is redrawn after a backspace
+    u8 exitState;      // 0x49
+    s16 selIndex;      // 0x4a: column * 5 + row
+    s8 row;            // 0x4c: 0..5
+    s8 column;         // 0x4d: 0..12
 };
 
 class groupCreateUIView : public basedUIView {

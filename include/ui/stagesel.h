@@ -6,6 +6,7 @@
 #include "types.h"
 
 extern "C" {
+void stagesel_syuren(void); // 0x0207a3e4, stage select handler (data_02116728)
 }
 
 void stagesel_loadsel(u16 index, int mode);

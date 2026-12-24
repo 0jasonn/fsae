@@ -48,8 +48,7 @@ extern "C" {
 #endif
 // GX_LoadOAM / GXS_LoadOAM: sdk/gx/gx_load.h; MIi_DmaFill32: sdk/mi/mi_dma.h.
 
-// OamRing_ResetAll is declared in engine/functions.h. Real signature of the one not matched yet:
-// void OamRing_Flush(OamRing *).
+// OamRing_ResetAll is declared in engine/functions.h.
 
 // Whether the cursor and the range of a ring are consistent
 static inline BOOL OamRing_rangeValid(const OamRing *ring) { return ring->cur <= ring->end + 1 && ring->start <= ring->end; }
@@ -58,6 +57,8 @@ static inline u8 *OamRing_attrs(u32 bank) { return OamRing_banks + bank * 0x540 
 
 // Reserves count OBJ slots from start in a bank with their affine groups; returns 1 when all were free
 s32 OamRing_Alloc(OamRing *ring, u32 start, u32 count, u32 bank);
+// Sends the staging area of the ring to OAM
+void OamRing_Flush(OamRing *ring);
 // Fills the staging slots of the ring with 0xc0 (off screen) and rewinds its cursors
 void OamRing_Clear(OamRing *ring);
 // Copies count records into the staging area of the ring when they fit; returns 1 when they were copied

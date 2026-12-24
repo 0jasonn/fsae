@@ -10,7 +10,7 @@
 // Ctrl_updateSlotsA(self) (0x020bc36c, provisional name): OamRing_Flush and then OamRing_Clear on the record at +0x2c18
 void Ctrl_updateSlotsA(void *self) {
     u8 *base = (u8 *)self;
-    OamRing_Flush(base + 0x18 + 0x2c00);
+    OamRing_Flush((OamRing *)(base + 0x18 + 0x2c00));
     OamRing_Clear((OamRing *)(base + 0x18 + 0x2c00));
 }
 

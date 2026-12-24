@@ -1374,6 +1374,10 @@ src/sdk/os/os_deliver_arg.c:
     complete
     .text       start:0x02019cf0 end:0x02019d08
 
+src/sdk/os/os_low_entropy.c:
+    complete
+    .text       start:0x02019d08 end:0x02019dd4
+
 src/sdk/os/os_terminate.c:
     complete
     .text       start:0x02019dd4 end:0x02019e54
@@ -3927,6 +3931,10 @@ src/ui/stagesel_exit.cpp:
     complete
     .text       start:0x02079c24 end:0x02079dcc
 
+src/ui/stagesel_syuren.cpp:
+    complete
+    .text       start:0x0207a3e4 end:0x0207a790
+
 src/ui/stagesel_pause.cpp:
     complete
     .text       start:0x0207a790 end:0x0207ad60
@@ -5756,6 +5764,10 @@ src/ui/nameentry_13.cpp:
     complete
     .text       start:0x020ae824 end:0x020aea40
 
+src/ui/nameentry_cursor.cpp:
+    complete
+    .text       start:0x020aea40 end:0x020af050
+
 src/ui/nameentry_5.cpp:
     complete
     .text       start:0x020af050 end:0x020af104
@@ -6580,6 +6592,10 @@ src/ui/widget/menu_9.cpp:
     complete
     .text       start:0x020be854 end:0x020be8e8
 
+src/ui/widget/menu_tilefill.cpp:
+    complete
+    .text       start:0x020be8e8 end:0x020be9e4
+
 src/ui/widget/menu_22.cpp:
     complete
     .text       start:0x020be9e4 end:0x020be9f0
@@ -6955,6 +6971,10 @@ src/engine/oam_ring.cpp:
 src/engine/oam_ring_push.cpp:
     complete
     .text       start:0x020c36fc end:0x020c37c8
+
+src/engine/oam_ring_flush.cpp:
+    complete
+    .text       start:0x020c37c8 end:0x020c39c4
 
 src/engine/oam_ring_clear.cpp:
     complete

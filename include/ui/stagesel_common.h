@@ -85,6 +85,11 @@ typedef struct SselMessageTimes {
     u32 frames[11];
 } SselMessageTimes;
 extern const SselMessageTimes data_020dc690;
+// Frame counts of the training messages (4 words, copied to the stack by stagesel_syuren)
+typedef struct SselSyurenTimes {
+    u32 frames[4];
+} SselSyurenTimes;
+extern const SselSyurenTimes data_020dc66c;
 extern u8 data_02116720[]; // stage select message parameter block
 extern u8 data_02148fa0[];
 extern u8 data_02140fa0[];

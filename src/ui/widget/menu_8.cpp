@@ -64,10 +64,10 @@ void Menu_UpdateView(MenuWork *menu, s32 flag) {
 }
 
 // Reads the rectangle (x, y, width, height) of the screen area into rect.
-void Menu_GetRect(s16 *rect, s32 unused) {
+void Menu_GetRect(s16 *rect, s32 src) {
     s16 tmp[4];
 
-    lobby_copyBounds(tmp);
+    lobby_copyBounds(tmp, (const s16 *)src);
     rect[0] = tmp[0];
     rect[1] = tmp[1];
     rect[2] = tmp[2];

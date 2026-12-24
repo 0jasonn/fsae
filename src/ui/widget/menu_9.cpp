@@ -15,7 +15,7 @@ s32 Menu_CountItems(MenuList *list) {
 
     count = 0;
     if (list->active != 0) {
-        lobby_copyBounds(rect);
+        lobby_copyBounds(rect, (const s16 *)list->active);
         span = (s16)(rect[3] - rect[1]);
         if (span < 0xae) {
             span = 0xae;

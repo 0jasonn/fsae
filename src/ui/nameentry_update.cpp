@@ -16,7 +16,6 @@
 void nameEntryUIView_entry_regist(void *self);
 
 extern "C" {
-void nameEntryUIView_updateCursor(void *self);
 void nameEntryUIView_update(void *self);
 }
 
