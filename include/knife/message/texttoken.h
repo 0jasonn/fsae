@@ -6,7 +6,7 @@
 
 // Tag tokens of the message text (Knife::Message::*TagToken and PlainTextToken), 0x0208f434 to 0x0208f9c8.
 // Each token is its vtable pointer followed by the tag value. The vtables (data_0211ad5c, data_0211ad7c, ...)
-// give the slots: 0 dtorSlot, 1 the deleting dtor, 2 getCount, 3 slot3, 4 slot4, 5 analyze.
+// give the slots: 0 dtorSlot, 1 the deleting dtor, 2 getLength, 3 isEOL, 4 getText, 5 analyze.
 // The ruby tokens and TerminateToken are declared in engine/text_tokenizer.h.
 //
 // ITokenAnalyzer (text_tokenizer.h) declares its slots without the arguments the tag handlers pass, so the
@@ -40,8 +40,10 @@ public:
 // PlainTextToken: a run of characters (the text at 0x04, the character count at 0x10)
 class PlainTextToken {
 public:
+    s32 getLength(void) const;
+    BOOL isEOL(void) const;
     BOOL getText(Text *out) const;
-    s32 analyze(ITokenAnalyzer *analyzer, s32 index) const;
+    s32 analyze(ITokenAnalyzer *analyzer, int index) const;
 
     const void *vtbl; // 0x00
     Text text;        // 0x04: the run (scheme, data, size in bytes)
@@ -51,7 +53,10 @@ public:
 // ColorTagToken: the analyze function passes its color to the analyzer
 class ColorTagToken {
 public:
-    s32 analyze(ITokenAnalyzer *analyzer, s32 index) const;
+    s32 getLength(void) const;
+    BOOL isEOL(void) const;
+    BOOL getText(Text *out) const;
+    s32 analyze(ITokenAnalyzer *analyzer, int index) const;
 
     const void *vtbl; // 0x00: the token's vtable
     ColorType color; // 0x04
@@ -60,7 +65,10 @@ public:
 // SizeTagToken: the analyze function passes its size to the analyzer
 class SizeTagToken {
 public:
-    s32 analyze(ITokenAnalyzer *analyzer, s32 index) const;
+    s32 getLength(void) const;
+    BOOL isEOL(void) const;
+    BOOL getText(Text *out) const;
+    s32 analyze(ITokenAnalyzer *analyzer, int index) const;
 
     const void *vtbl; // 0x00: the token's vtable
     s32 size; // 0x04
@@ -69,7 +77,10 @@ public:
 // RightTagToken: the analyze function passes no value
 class RightTagToken {
 public:
-    s32 analyze(ITokenAnalyzer *analyzer, s32 index) const;
+    s32 getLength(void) const;
+    BOOL isEOL(void) const;
+    BOOL getText(Text *out) const;
+    s32 analyze(ITokenAnalyzer *analyzer, int index) const;
 
     const void *vtbl; // 0x00: the token's vtable
 };
@@ -77,7 +88,10 @@ public:
 // CenterTagToken: the analyze function passes no value
 class CenterTagToken {
 public:
-    s32 analyze(ITokenAnalyzer *analyzer, s32 index) const;
+    s32 getLength(void) const;
+    BOOL isEOL(void) const;
+    BOOL getText(Text *out) const;
+    s32 analyze(ITokenAnalyzer *analyzer, int index) const;
 
     const void *vtbl; // 0x00: the token's vtable
 };
@@ -85,7 +99,10 @@ public:
 // BlankTagToken: the analyze function passes its value to the analyzer
 class BlankTagToken {
 public:
-    s32 analyze(ITokenAnalyzer *analyzer, s32 index) const;
+    s32 getLength(void) const;
+    BOOL isEOL(void) const;
+    BOOL getText(Text *out) const;
+    s32 analyze(ITokenAnalyzer *analyzer, int index) const;
 
     const void *vtbl; // 0x00: the token's vtable
     s32 value; // 0x04
@@ -94,7 +111,10 @@ public:
 // ButtonTagToken: the analyze function passes its button to the analyzer
 class ButtonTagToken {
 public:
-    s32 analyze(ITokenAnalyzer *analyzer, s32 index) const;
+    s32 getLength(void) const;
+    BOOL isEOL(void) const;
+    BOOL getText(Text *out) const;
+    s32 analyze(ITokenAnalyzer *analyzer, int index) const;
 
     const void *vtbl; // 0x00: the token's vtable
     Button button; // 0x04
@@ -103,7 +123,10 @@ public:
 // PictTagToken: the analyze function passes its pictogram to the analyzer
 class PictTagToken {
 public:
-    s32 analyze(ITokenAnalyzer *analyzer, s32 index) const;
+    s32 getLength(void) const;
+    BOOL isEOL(void) const;
+    BOOL getText(Text *out) const;
+    s32 analyze(ITokenAnalyzer *analyzer, int index) const;
 
     const void *vtbl; // 0x00: the token's vtable
     Pictogram pictogram; // 0x04
@@ -112,7 +135,10 @@ public:
 // TextSETagToken: the analyze function passes its voice to the analyzer
 class TextSETagToken {
 public:
-    s32 analyze(ITokenAnalyzer *analyzer, s32 index) const;
+    s32 getLength(void) const;
+    BOOL isEOL(void) const;
+    BOOL getText(Text *out) const;
+    s32 analyze(ITokenAnalyzer *analyzer, int index) const;
 
     const void *vtbl; // 0x00: the token's vtable
     Voice voice; // 0x04
@@ -121,7 +147,10 @@ public:
 // SelectTagToken: the analyze function passes no value
 class SelectTagToken {
 public:
-    s32 analyze(ITokenAnalyzer *analyzer, s32 index) const;
+    s32 getLength(void) const;
+    BOOL isEOL(void) const;
+    BOOL getText(Text *out) const;
+    s32 analyze(ITokenAnalyzer *analyzer, int index) const;
 
     const void *vtbl; // 0x00: the token's vtable
 };
@@ -129,7 +158,10 @@ public:
 // NextTagToken: the analyze function passes its value to the analyzer
 class NextTagToken {
 public:
-    s32 analyze(ITokenAnalyzer *analyzer, s32 index) const;
+    s32 getLength(void) const;
+    BOOL isEOL(void) const;
+    BOOL getText(Text *out) const;
+    s32 analyze(ITokenAnalyzer *analyzer, int index) const;
 
     const void *vtbl; // 0x00: the token's vtable
     u32 value; // 0x04
@@ -138,7 +170,10 @@ public:
 // SyncTagToken: the analyze function passes no value
 class SyncTagToken {
 public:
-    s32 analyze(ITokenAnalyzer *analyzer, s32 index) const;
+    s32 getLength(void) const;
+    BOOL isEOL(void) const;
+    BOOL getText(Text *out) const;
+    s32 analyze(ITokenAnalyzer *analyzer, int index) const;
 
     const void *vtbl; // 0x00: the token's vtable
 };
@@ -146,7 +181,10 @@ public:
 // AutoTagToken: the analyze function passes its value to the analyzer
 class AutoTagToken {
 public:
-    s32 analyze(ITokenAnalyzer *analyzer, s32 index) const;
+    s32 getLength(void) const;
+    BOOL isEOL(void) const;
+    BOOL getText(Text *out) const;
+    s32 analyze(ITokenAnalyzer *analyzer, int index) const;
 
     const void *vtbl; // 0x00: the token's vtable
     s32 value; // 0x04
@@ -155,7 +193,10 @@ public:
 // WaitTagToken: the analyze function passes its value to the analyzer
 class WaitTagToken {
 public:
-    s32 analyze(ITokenAnalyzer *analyzer, s32 index) const;
+    s32 getLength(void) const;
+    BOOL isEOL(void) const;
+    BOOL getText(Text *out) const;
+    s32 analyze(ITokenAnalyzer *analyzer, int index) const;
 
     const void *vtbl; // 0x00: the token's vtable
     s32 value; // 0x04
@@ -164,7 +205,10 @@ public:
 // NewLineToken: the analyze function passes no value
 class NewLineToken {
 public:
-    s32 analyze(ITokenAnalyzer *analyzer, s32 index) const;
+    s32 getLength(void) const;
+    BOOL isEOL(void) const;
+    BOOL getText(Text *out) const;
+    s32 analyze(ITokenAnalyzer *analyzer, int index) const;
 
     const void *vtbl; // 0x00: the token's vtable
 };

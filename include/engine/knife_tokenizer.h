@@ -11,10 +11,10 @@ class Token {
 public:
     virtual void dtorSlot(void);
     virtual void deletingDtorSlot(void);
-    virtual s32 getCount(void) const;
-    virtual void slot3(void);
-    virtual void slot4(void);
-    virtual void analyze(void *analyzer, s32 index) const;
+    virtual s32 getLength(void) const;
+    virtual BOOL isEOL(void) const;
+    virtual BOOL getText(void *out) const;
+    virtual void analyze(void *analyzer, int index) const;
 };
 
 // Knife::Message::TextTokenizer: the token list starts at +0x20 and its count is at +0x24

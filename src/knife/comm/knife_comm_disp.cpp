@@ -79,10 +79,10 @@ class MsgToken {
 public:
     virtual void dtorSlot(void);
     virtual void deletingDtorSlot(void);
-    virtual s32 getCount(void) const;
-    virtual void slot3(void);
-    virtual void slot4(void);
-    virtual void analyze(void *analyzer, s32 index) const;
+    virtual s32 getLength(void) const;
+    virtual BOOL isEOL(void) const;
+    virtual BOOL getText(void *out) const;
+    virtual void analyze(void *analyzer, int index) const;
 };
 
 // Token list of the message tokenizer (TextTokenizer: the list at +0x20, its count at +0x24)
@@ -148,10 +148,10 @@ void knife_commDispMove(KNIFE_MSGSYS *msg) {
             return;
         }
         token = tokenList->tokens[msg->tokenIndex];
-        if (token->getCount() != 0) {
+        if (token->getLength() != 0) {
             token->analyze(msg->renderer, msg->tokenSub);
             msg->tokenSub = msg->tokenSub + 1;
-            if (msg->tokenSub == token->getCount()) {
+            if (msg->tokenSub == token->getLength()) {
                 msg->tokenSub = 0;
                 msg->tokenIndex = msg->tokenIndex + 1;
             }

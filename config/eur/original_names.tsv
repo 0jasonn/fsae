@@ -2449,41 +2449,94 @@
 0x0208f32c	Knife_Message_TextTokenizer_cleanupTokens	Knife::Message::TextTokenizer::cleanupTokens()
 0x0208f394	Knife_Message_RubyEndTagToken_dtor_RubyEndTagToken	Knife::Message::RubyEndTagToken::~RubyEndTagToken()
 0x0208f3a8	Knife_Message_RubyEndTagToken_analyze	Knife::Message::RubyEndTagToken::analyze(Knife::Message::ITokenAnalyzer*, int) const
+0x0208f3c4	Knife_Message_RubyEndTagToken_getText	Knife::Message::RubyEndTagToken::getText(Knife::Message::Text*) const
+0x0208f3cc	Knife_Message_RubyEndTagToken_isEOL	Knife::Message::RubyEndTagToken::isEOL() const
+0x0208f3d4	Knife_Message_RubyEndTagToken_getLength	Knife::Message::RubyEndTagToken::getLength() const
 0x0208f3e0	Knife_Message_RubyBeginTagToken_dtor_RubyBeginTagToken	Knife::Message::RubyBeginTagToken::~RubyBeginTagToken()
 0x0208f3f4	Knife_Message_RubyBeginTagToken_analyze	Knife::Message::RubyBeginTagToken::analyze(Knife::Message::ITokenAnalyzer*, int) const
+0x0208f418	Knife_Message_RubyBeginTagToken_getText	Knife::Message::RubyBeginTagToken::getText(Knife::Message::Text*) const
+0x0208f420	Knife_Message_RubyBeginTagToken_isEOL	Knife::Message::RubyBeginTagToken::isEOL() const
+0x0208f428	Knife_Message_RubyBeginTagToken_getLength	Knife::Message::RubyBeginTagToken::getLength() const
 0x0208f434	Knife_Message_ColorTagToken_dtor_ColorTagToken	Knife::Message::ColorTagToken::~ColorTagToken()
 0x0208f448	Knife_Message_ColorTagToken_analyze	Knife::Message::ColorTagToken::analyze(Knife::Message::ITokenAnalyzer*, int) const
+0x0208f46c	Knife_Message_ColorTagToken_getText	Knife::Message::ColorTagToken::getText(Knife::Message::Text*) const
+0x0208f474	Knife_Message_ColorTagToken_isEOL	Knife::Message::ColorTagToken::isEOL() const
+0x0208f47c	Knife_Message_ColorTagToken_getLength	Knife::Message::ColorTagToken::getLength() const
 0x0208f488	Knife_Message_SizeTagToken_dtor_SizeTagToken	Knife::Message::SizeTagToken::~SizeTagToken()
 0x0208f49c	Knife_Message_SizeTagToken_analyze	Knife::Message::SizeTagToken::analyze(Knife::Message::ITokenAnalyzer*, int) const
+0x0208f4c0	Knife_Message_SizeTagToken_getText	Knife::Message::SizeTagToken::getText(Knife::Message::Text*) const
+0x0208f4c8	Knife_Message_SizeTagToken_isEOL	Knife::Message::SizeTagToken::isEOL() const
+0x0208f4d0	Knife_Message_SizeTagToken_getLength	Knife::Message::SizeTagToken::getLength() const
 0x0208f4dc	Knife_Message_RightTagToken_dtor_RightTagToken	Knife::Message::RightTagToken::~RightTagToken()
 0x0208f4f0	Knife_Message_RightTagToken_analyze	Knife::Message::RightTagToken::analyze(Knife::Message::ITokenAnalyzer*, int) const
+0x0208f50c	Knife_Message_RightTagToken_getText	Knife::Message::RightTagToken::getText(Knife::Message::Text*) const
+0x0208f514	Knife_Message_RightTagToken_isEOL	Knife::Message::RightTagToken::isEOL() const
+0x0208f51c	Knife_Message_RightTagToken_getLength	Knife::Message::RightTagToken::getLength() const
 0x0208f528	Knife_Message_CenterTagToken_dtor_CenterTagToken	Knife::Message::CenterTagToken::~CenterTagToken()
 0x0208f53c	Knife_Message_CenterTagToken_analyze	Knife::Message::CenterTagToken::analyze(Knife::Message::ITokenAnalyzer*, int) const
+0x0208f558	Knife_Message_CenterTagToken_getText	Knife::Message::CenterTagToken::getText(Knife::Message::Text*) const
+0x0208f560	Knife_Message_CenterTagToken_isEOL	Knife::Message::CenterTagToken::isEOL() const
+0x0208f568	Knife_Message_CenterTagToken_getLength	Knife::Message::CenterTagToken::getLength() const
 0x0208f574	Knife_Message_BlankTagToken_dtor_BlankTagToken	Knife::Message::BlankTagToken::~BlankTagToken()
 0x0208f588	Knife_Message_BlankTagToken_analyze	Knife::Message::BlankTagToken::analyze(Knife::Message::ITokenAnalyzer*, int) const
+0x0208f5ac	Knife_Message_BlankTagToken_getText	Knife::Message::BlankTagToken::getText(Knife::Message::Text*) const
+0x0208f5b4	Knife_Message_BlankTagToken_isEOL	Knife::Message::BlankTagToken::isEOL() const
+0x0208f5bc	Knife_Message_BlankTagToken_getLength	Knife::Message::BlankTagToken::getLength() const
 0x0208f5c8	Knife_Message_ButtonTagToken_dtor_ButtonTagToken	Knife::Message::ButtonTagToken::~ButtonTagToken()
 0x0208f5dc	Knife_Message_ButtonTagToken_analyze	Knife::Message::ButtonTagToken::analyze(Knife::Message::ITokenAnalyzer*, int) const
+0x0208f600	Knife_Message_ButtonTagToken_getText	Knife::Message::ButtonTagToken::getText(Knife::Message::Text*) const
+0x0208f608	Knife_Message_ButtonTagToken_isEOL	Knife::Message::ButtonTagToken::isEOL() const
+0x0208f610	Knife_Message_ButtonTagToken_getLength	Knife::Message::ButtonTagToken::getLength() const
 0x0208f61c	Knife_Message_PictTagToken_dtor_PictTagToken	Knife::Message::PictTagToken::~PictTagToken()
 0x0208f630	Knife_Message_PictTagToken_analyze	Knife::Message::PictTagToken::analyze(Knife::Message::ITokenAnalyzer*, int) const
+0x0208f654	Knife_Message_PictTagToken_getText	Knife::Message::PictTagToken::getText(Knife::Message::Text*) const
+0x0208f65c	Knife_Message_PictTagToken_isEOL	Knife::Message::PictTagToken::isEOL() const
+0x0208f664	Knife_Message_PictTagToken_getLength	Knife::Message::PictTagToken::getLength() const
 0x0208f670	Knife_Message_TextSETagToken_dtor_TextSETagToken	Knife::Message::TextSETagToken::~TextSETagToken()
 0x0208f684	Knife_Message_TextSETagToken_analyze	Knife::Message::TextSETagToken::analyze(Knife::Message::ITokenAnalyzer*, int) const
+0x0208f6a8	Knife_Message_TextSETagToken_getText	Knife::Message::TextSETagToken::getText(Knife::Message::Text*) const
+0x0208f6b0	Knife_Message_TextSETagToken_isEOL	Knife::Message::TextSETagToken::isEOL() const
+0x0208f6b8	Knife_Message_TextSETagToken_getLength	Knife::Message::TextSETagToken::getLength() const
 0x0208f6c4	Knife_Message_SelectTagToken_dtor_SelectTagToken	Knife::Message::SelectTagToken::~SelectTagToken()
 0x0208f6d8	Knife_Message_SelectTagToken_analyze	Knife::Message::SelectTagToken::analyze(Knife::Message::ITokenAnalyzer*, int) const
+0x0208f6f4	Knife_Message_SelectTagToken_getText	Knife::Message::SelectTagToken::getText(Knife::Message::Text*) const
+0x0208f6fc	Knife_Message_SelectTagToken_isEOL	Knife::Message::SelectTagToken::isEOL() const
+0x0208f704	Knife_Message_SelectTagToken_getLength	Knife::Message::SelectTagToken::getLength() const
 0x0208f710	Knife_Message_NextTagToken_dtor_NextTagToken	Knife::Message::NextTagToken::~NextTagToken()
 0x0208f724	Knife_Message_NextTagToken_analyze	Knife::Message::NextTagToken::analyze(Knife::Message::ITokenAnalyzer*, int) const
+0x0208f748	Knife_Message_NextTagToken_getText	Knife::Message::NextTagToken::getText(Knife::Message::Text*) const
+0x0208f750	Knife_Message_NextTagToken_isEOL	Knife::Message::NextTagToken::isEOL() const
+0x0208f758	Knife_Message_NextTagToken_getLength	Knife::Message::NextTagToken::getLength() const
 0x0208f764	Knife_Message_SyncTagToken_dtor_SyncTagToken	Knife::Message::SyncTagToken::~SyncTagToken()
 0x0208f778	Knife_Message_SyncTagToken_analyze	Knife::Message::SyncTagToken::analyze(Knife::Message::ITokenAnalyzer*, int) const
+0x0208f794	Knife_Message_SyncTagToken_getText	Knife::Message::SyncTagToken::getText(Knife::Message::Text*) const
+0x0208f79c	Knife_Message_SyncTagToken_isEOL	Knife::Message::SyncTagToken::isEOL() const
+0x0208f7a4	Knife_Message_SyncTagToken_getLength	Knife::Message::SyncTagToken::getLength() const
 0x0208f7b0	Knife_Message_AutoTagToken_dtor_AutoTagToken	Knife::Message::AutoTagToken::~AutoTagToken()
 0x0208f7c4	Knife_Message_AutoTagToken_analyze	Knife::Message::AutoTagToken::analyze(Knife::Message::ITokenAnalyzer*, int) const
+0x0208f7e8	Knife_Message_AutoTagToken_getText	Knife::Message::AutoTagToken::getText(Knife::Message::Text*) const
+0x0208f7f0	Knife_Message_AutoTagToken_isEOL	Knife::Message::AutoTagToken::isEOL() const
+0x0208f7f8	Knife_Message_AutoTagToken_getLength	Knife::Message::AutoTagToken::getLength() const
 0x0208f804	Knife_Message_WaitTagToken_dtor_WaitTagToken	Knife::Message::WaitTagToken::~WaitTagToken()
 0x0208f818	Knife_Message_WaitTagToken_analyze	Knife::Message::WaitTagToken::analyze(Knife::Message::ITokenAnalyzer*, int) const
+0x0208f83c	Knife_Message_WaitTagToken_getText	Knife::Message::WaitTagToken::getText(Knife::Message::Text*) const
+0x0208f844	Knife_Message_WaitTagToken_isEOL	Knife::Message::WaitTagToken::isEOL() const
+0x0208f84c	Knife_Message_WaitTagToken_getLength	Knife::Message::WaitTagToken::getLength() const
 0x0208f858	Knife_Message_NewLineToken_dtor_NewLineToken	Knife::Message::NewLineToken::~NewLineToken()
 0x0208f86c	Knife_Message_NewLineToken_analyze	Knife::Message::NewLineToken::analyze(Knife::Message::ITokenAnalyzer*, int) const
+0x0208f888	Knife_Message_NewLineToken_getText	Knife::Message::NewLineToken::getText(Knife::Message::Text*) const
+0x0208f890	Knife_Message_NewLineToken_isEOL	Knife::Message::NewLineToken::isEOL() const
+0x0208f898	Knife_Message_NewLineToken_getLength	Knife::Message::NewLineToken::getLength() const
 0x0208f8a4	Knife_Message_PlainTextToken_dtor_PlainTextToken	Knife::Message::PlainTextToken::~PlainTextToken()
 0x0208f8b8	Knife_Message_PlainTextToken_analyze	Knife::Message::PlainTextToken::analyze(Knife::Message::ITokenAnalyzer*, int) const
 0x0208f948	Knife_Message_PlainTextToken_getText	Knife::Message::PlainTextToken::getText(Knife::Message::Text*) const
+0x0208f968	Knife_Message_PlainTextToken_getLength	Knife::Message::PlainTextToken::getLength() const
+0x0208f970	Knife_Message_PlainTextToken_isEOL	Knife::Message::PlainTextToken::isEOL() const
 0x0208f97c	Knife_Message_TerminateToken_dtor_TerminateToken	Knife::Message::TerminateToken::~TerminateToken()
 0x0208f990	Knife_Message_TerminateToken_analyze	Knife::Message::TerminateToken::analyze(Knife::Message::ITokenAnalyzer*, int) const
+0x0208f9ac	Knife_Message_TerminateToken_getText	Knife::Message::TerminateToken::getText(Knife::Message::Text*) const
+0x0208f9b4	Knife_Message_TerminateToken_isEOL	Knife::Message::TerminateToken::isEOL() const
+0x0208f9bc	Knife_Message_TerminateToken_getLength	Knife::Message::TerminateToken::getLength() const
 0x0208f9dc	Knife_Message_Text_Text	Knife::Message::Text::Text(unsigned short const*)
 0x0208fa14	Knife_Message_Text_readFirstCharacter	Knife::Message::Text::readFirstCharacter(unsigned long*) const
 0x0208fa54	Knife_Message_Text_readFirstCharacterAndStep	Knife::Message::Text::readFirstCharacterAndStep(unsigned long*)

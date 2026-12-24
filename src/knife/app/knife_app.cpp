@@ -254,8 +254,8 @@ void KnifeApp_MessageRequest(void *self, s32 textId, void *tokenizer, void *anal
     text->tokenize(textId, (Language)language, (const IAppInfoGetter *)&info);
     for (i = 0; i < text->tokenCount; i++) {
         token = text->tokens[i];
-        if (token->getCount() != 0) {
-            for (j = 0; j < token->getCount(); j++) {
+        if (token->getLength() != 0) {
+            for (j = 0; j < token->getLength(); j++) {
                 token->analyze((ITokenAnalyzer *)analyzer, j);
             }
         } else {

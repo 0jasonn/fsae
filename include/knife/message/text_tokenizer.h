@@ -38,6 +38,7 @@ class IAppInfoGetter;
 class ICharacterEncodingScheme;
 class TextReader;
 class ITokenAnalyzer;
+class Text;
 
 // Knife::Message::ITokenAnalyzer: the interface the tokens analyze with. The slots the token analyze functions call are
 // named by their use (15: text argument, 16 and 17: no arguments); the others are not used yet.
@@ -64,15 +65,15 @@ public:
 };
 
 // Knife::Message::Token: the token base. Slot 0 is dtorSlot (empty for the pool tokens), slot 1 the deleting dtor,
-// slot 2 getCount, slots 3 and 4 further queries, slot 5 analyze.
+// slot 2 getLength, slot 3 isEOL, slot 4 getText, slot 5 analyze.
 class Token {
 public:
     virtual void dtorSlot(void);
     virtual void deletingDtorSlot(void);
-    virtual s32 getCount(void) const;
-    virtual s32 slot3(void) const;
-    virtual s32 slot4(void) const;
-    virtual s32 analyze(ITokenAnalyzer *analyzer, s32 index) const;
+    virtual s32 getLength(void) const;
+    virtual BOOL isEOL(void) const;
+    virtual BOOL getText(Text *out) const;
+    virtual s32 analyze(ITokenAnalyzer *analyzer, int index) const;
 };
 
 // Tokens of the tag group (one class per tag): only the members the functions so far use are declared. They derive
@@ -81,28 +82,28 @@ public:
 class RubyEndTagToken {
 public:
     void dtorSlot(void);
-    s32 getCount(void) const;
-    s32 slot3(void) const;
-    s32 slot4(void) const;
-    s32 analyze(ITokenAnalyzer *analyzer, s32 index) const;
+    s32 getLength(void) const;
+    BOOL isEOL(void) const;
+    BOOL getText(Text *out) const;
+    s32 analyze(ITokenAnalyzer *analyzer, int index) const;
 };
 
 class RubyBeginTagToken {
 public:
     void dtorSlot(void);
-    s32 getCount(void) const;
-    s32 slot3(void) const;
-    s32 slot4(void) const;
-    s32 analyze(ITokenAnalyzer *analyzer, s32 index) const;
+    s32 getLength(void) const;
+    BOOL isEOL(void) const;
+    BOOL getText(Text *out) const;
+    s32 analyze(ITokenAnalyzer *analyzer, int index) const;
 };
 
 class TerminateToken {
 public:
     void dtorSlot(void);
-    s32 getCount(void) const;
-    s32 slot3(void) const;
-    s32 slot4(void) const;
-    s32 analyze(ITokenAnalyzer *analyzer, s32 index) const;
+    s32 getLength(void) const;
+    BOOL isEOL(void) const;
+    BOOL getText(Text *out) const;
+    s32 analyze(ITokenAnalyzer *analyzer, int index) const;
 };
 
 // Knife::Message::TextReader (only the cancel method is used here; readData and the rest live in other units)

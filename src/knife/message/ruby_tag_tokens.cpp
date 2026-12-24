@@ -4,7 +4,7 @@
 #include "knife/message/text_tokenizer.h"
 
 // Knife::Message::RubyEndTagToken and RubyBeginTagToken, 0x0208f394 to 0x0208f434. Each has the deleting dtor (slot 1,
-// frees the block), dtorSlot (slot 0, empty), getCount, slot3 and slot4 (constants), and analyze (slot 5), which calls the
+// frees the block), dtorSlot (slot 0, empty), getLength, isEOL and getText (constants), and analyze (slot 5), which calls the
 // analyzer's slot 16 (end) or slot 15 with the ruby text (begin).
 
 // RubyEndTagToken::~RubyEndTagToken, deleting dtor (0x0208f394): frees the token
@@ -18,23 +18,23 @@ namespace Knife {
 namespace Message {
 
 // RubyEndTagToken::analyze(ITokenAnalyzer*, int) const (0x0208f3a8): calls analyzer slot 16, returns TRUE
-s32 RubyEndTagToken::analyze(ITokenAnalyzer *analyzer, s32 index) const {
+s32 RubyEndTagToken::analyze(ITokenAnalyzer *analyzer, int index) const {
     analyzer->slot16();
     return 1;
 }
 
-// RubyEndTagToken::slot4 (0x0208f3c4)
-s32 RubyEndTagToken::slot4(void) const {
+// RubyEndTagToken::getText(Text*) const (0x0208f3c4)
+BOOL RubyEndTagToken::getText(Text *out) const {
     return 0;
 }
 
-// RubyEndTagToken::slot3 (0x0208f3cc)
-s32 RubyEndTagToken::slot3(void) const {
+// RubyEndTagToken::isEOL() const (0x0208f3cc)
+BOOL RubyEndTagToken::isEOL(void) const {
     return 0;
 }
 
-// RubyEndTagToken::getCount (0x0208f3d4)
-s32 RubyEndTagToken::getCount(void) const {
+// RubyEndTagToken::getLength() const (0x0208f3d4)
+s32 RubyEndTagToken::getLength(void) const {
     return 0;
 }
 
@@ -56,23 +56,23 @@ namespace Knife {
 namespace Message {
 
 // RubyBeginTagToken::analyze(ITokenAnalyzer*, int) const (0x0208f3f4): passes the ruby text (+0x04) to analyzer slot 15
-s32 RubyBeginTagToken::analyze(ITokenAnalyzer *analyzer, s32 index) const {
+s32 RubyBeginTagToken::analyze(ITokenAnalyzer *analyzer, int index) const {
     analyzer->slot15((const u8 *)this + 4);
     return 1;
 }
 
-// RubyBeginTagToken::getCount (0x0208f418)
-s32 RubyBeginTagToken::getCount(void) const {
+// RubyBeginTagToken::getText(Text*) const (0x0208f418)
+BOOL RubyBeginTagToken::getText(Text *out) const {
     return 0;
 }
 
-// RubyBeginTagToken::slot3 (0x0208f420)
-s32 RubyBeginTagToken::slot3(void) const {
+// RubyBeginTagToken::isEOL() const (0x0208f420)
+BOOL RubyBeginTagToken::isEOL(void) const {
     return 0;
 }
 
-// RubyBeginTagToken::slot4 (0x0208f428)
-s32 RubyBeginTagToken::slot4(void) const {
+// RubyBeginTagToken::getLength() const (0x0208f428)
+s32 RubyBeginTagToken::getLength(void) const {
     return 0;
 }
 
