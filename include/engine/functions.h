@@ -632,7 +632,7 @@ void ranking_hyosyo(void); // 0x02055b20, not decompiled yet
 void breakset(Entity *e);                               // breakset(OBJ_WORK_*), 0x0206a964
 int func_02083ed8(Entity *e, Entity *other);            // dsd name, C++ linkage, 0x02083ed8
 void func_0208366c(s32 a, u16 b, u16 c);                // _Z13func_0208366cltt (dsd name), 0x0208366c
-int func_02083d18(Entity *e, int dx, int dy);
+u8 func_02083d18(Entity *e, int dx, int dy);
 void func_020859a0(Entity *e, u8 a, u8 b);
 void func_02085934(Entity *e, u8 mode);
 // Per-type phase counters of the effect_rock, effect_omoideon, effect_particle and beam effects, effectPhaseTable
@@ -675,6 +675,6 @@ void Cockpit(void);  // C++ linkage (original_names.tsv)
 #ifdef __cplusplus
 extern "C"
 #endif
-s32 func_02083d30(s16 x, s16 y, u16 layer); // 0x02083d30, thumb (agbcc block), cell class at a map position
+u8 func_02083d30(s16 x, s16 y, u16 layer); // 0x02083d30, thumb (agbcc block), cell class at a map position
 
 #endif

@@ -49,6 +49,7 @@ extern "C" s32 ResChunk_OpenKBEC(void *entry, void *owner);    // 0x020c2e44
 extern "C" s32 Menu_ForwardC2cb4(void *entry, void *owner);    // 0x020c2cb4
 
 void func_0208e188(void *block);                                // 0x0208e188, C++ linkage
+extern "C" void initObjWithLoadVram(ObjLoadBlock *obj, s32 index1, u32 size1, s32 index2, u32 size2); // 0x020ac6b0
 extern "C" void initBgCharWithLoadVram(BGInfo *bg, u32 layer, s32 index, u32 offset, u32 freeFlag);
 
 extern "C" s32 Knife_Message_i_IsExText(u32 textId);             // 0x020a3134

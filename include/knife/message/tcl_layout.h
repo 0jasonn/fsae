@@ -38,8 +38,8 @@ extern "C" {
 TclTextSize TextBox_MeasureBlock(TclTextSource *source, s32 charSpacing, s32 lineSpacing, u32 state);
 s32 TextBox_MeasureHeight(TclTextSource *source, s32 lineSpacing, const u16 *text);
 void func_020c6828(const TclLayoutDrawer *self, s32 x, s32 y, s32 palette, const u16 *text, const u16 **next, TclLayoutStep step);
-void TclText_DrawLines(TclLayoutDrawer *self, s32 x, s32 y, s32 width, s32 palette, u32 flags, const u16 *text, TclLayoutStep step);
-void TclText_DrawBlock(TclLayoutDrawer *self, s32 x, s32 y, s32 palette, u32 flags, const u16 *text, TclLayoutStep step);
+void TclText_DrawLines(const TclLayoutDrawer *self, s32 x, s32 y, s32 width, s32 palette, u32 flags, const u16 *text, TclLayoutStep step);
+void TclText_DrawBlock(const TclLayoutDrawer *self, s32 x, s32 y, s32 palette, u32 flags, const u16 *text, TclLayoutStep step);
 void TclText_DrawBlockAligned(TclLayoutDrawer *self, s32 x, s32 y, s32 width, s32 height, s32 palette, u32 flags, const u16 *text, TclLayoutStep step);
 }
 
