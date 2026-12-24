@@ -1,0 +1,119 @@
+#include "engine/functions.h"
+#include "game/multiplay_main.h"
+#include "engine/blend_request.h"
+#include "engine/data_0212c564.h"
+#include "engine/disp_reset.h"
+#include "engine/frame_counter.h"
+#include "engine/palette_buff.h"
+#include "engine/player.h"
+#include "engine/scr.h"
+#include "engine/misc.h"
+#include "game/bganm_api.h"
+#include "knife/app/knife_hud.h"
+#include "knife/message/knife_hud.h"
+#include "global.h"
+
+// multiplay_gameover() (0x02048948): game over scene of the multiplay mode. State 0 counts down and fades out,
+// state 1 rebuilds the display and shows the game over banner, state 2 waits for the banner and fades out, state 3
+// returns to the task chain.
+void multiplay_gameover(void) {
+    u8 *app;
+    int i;
+
+    app = (u8 *)KnifeApp_getInstance();
+    playerKeys[0] = playerKeys[1] = playerKeys[2] = playerKeys[3] = 0;
+    playerKeysPrev[0] = playerKeysPrev[1] = playerKeysPrev[2] = playerKeysPrev[3] = 0;
+    frameCounter.frame++;
+    switch (data_0212c4dc) {
+    case 0:
+        frameCounter.stopRequest &= 3;
+        if (frameCounter.timer-- == 0) {
+            FadeSet(1, 8);
+            func_020827a8(8);
+            data_0212c4dc++;
+        }
+        data_0212c564();
+        ScrollMove();
+        BgAnm();
+        func_0208309c();
+        Cockpit();
+        func_020830ec();
+        VGroupManager();
+        return;
+    case 1:
+        ((Knife::Hud::HudManager *)(app + 0x1f8))->update(data_0212c4c8);
+        if (blendRequest.blendEnabled != 0) {
+            return;
+        }
+        DispReset();
+        *(u16 *)0x05000000 = 0;
+        data_021355a0[0] = 0;
+        ObjWorkPoolClear();
+        ObjMoveInit();
+        VGroupInit();
+        InitObjColor();
+        MessageInitialize();
+        MIi_CpuClearFast(0, (void *)0x6001000, 0x800);
+        CgLoad(2);
+        CgLoad(0x15);
+        DataLoad(0x1b);
+        *(u16 *)0x05000000 = 0;
+        data_021355a0[0] = 0;
+        displayState.displayFlags = 0x1240;
+        displayState.bg[1].cnt = *(u16 *)(data_020ce4d0 + 0x2a);
+        displayState.bg[1].scrollY = 0;
+        displayState.bg[1].scrollX = displayState.bg[1].scrollY;
+        if (KnifeApp_isWirelessMode(KnifeApp_getInstance()) == 0) {
+            for (i = 0; i < 2; i++) {
+                Entity *e = func_02072554((u8)i);
+                e->spriteSettings.b0 = 2;
+                e->spriteSettings.b30 = 0;
+                e->x.HALF.HI = i * 0x14 + 0x76;
+                e->y.HALF.HI = (i << 4) + 0x98;
+                playerWork[i].state = 6;
+                playerWork[i].stateTimer = 1;
+            }
+        } else {
+            Entity *e = func_02072554(frameCounter.stopRequest);
+            e->spriteSettings.b0 = 2;
+            e->spriteSettings.b30 = 0;
+            e->x.HALF.HI = 0x80;
+            e->y.HALF.HI = 0xa0;
+            playerWork[frameCounter.stopRequest].state = 6;
+            playerWork[frameCounter.stopRequest].stateTimer = 1;
+        }
+        ((Knife::Hud::HudManager *)(app + 0x1f8))->setStateOne();
+        Knife_Hud_HudManager_startGameOverAnim((Knife::Hud::HudManager *)(app + 0x1f8));
+        frameCounter.timer = 0x1e0;
+        data_0212c4dc = data_0212c4dc + 1;
+        data_0212c4f8 = 0;
+        SoundReq(0x800b01a0);
+        FadeSet(0, 8);
+        return;
+    case 2:
+        CgLoad(2);
+        CgLoad(0x15);
+        ((Knife::Hud::HudManager *)(app + 0x1f8))->update(data_0212c4c8);
+        data_0212c564();
+        func_020830ec();
+        VGroupManager();
+        if (blendRequest.blendEnabled == 0) {
+            frameCounter.timer--;
+            if (frameCounter.timer == 0) {
+                FadeSet(3, 8);
+                data_0212c4dc = data_0212c4dc + 1;
+            }
+        }
+        return;
+    case 3:
+        if (blendRequest.blendEnabled != 0) {
+            return;
+        }
+        SoundReq(0x80040000);
+        DispReset();
+        ObjWorkPoolClear();
+        ObjMoveInit();
+        Task_Chain(5);
+        return;
+    }
+}

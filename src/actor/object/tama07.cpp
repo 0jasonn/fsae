@@ -3,7 +3,7 @@
 
 // Tama07 family, address -> name (original names from symbols.txt; the names of tama07_remove is a guess):
 //   0x0207f488 Tama07, 0x0207f4b0 tama07_normal, 0x0207f4e8 tama07_damage
-//   (tama07_init 0x0207f550 is parked in scratch/agentC/nonmatching; tama07_remove is in tama07_2.cpp)
+//   0x0207f550 tama07_init (tama07_remove is in tama07_2.cpp)
 
 // Tama07, 0x0207f488. Runs the state table entry that func_02085294 picks.
 void Tama07(Entity *e) {
@@ -38,4 +38,21 @@ void tama07_damage(Entity *e) {
         return;
     }
     tama07_remove(e);
+}
+
+// tama07_init, 0x0207f550. Sets the start state from the direction: the sprite flags, the animation, the offset from
+// the table and the hitbox.
+void tama07_init(Entity *e) {
+    e->action = 1;
+    e->timer = 0x78;
+    e->unk_2e = 4;
+    e->spriteSettings.b0 = 1;
+    e->spriteSettings.b4 = 1;
+    // the (u16) cast keeps the shifted direction in its own register
+    e->animationState = (u16)(e->direction >> 3);
+    e->x.HALF.HI = e->x.HALF.HI + data_020dcf18[(u8)(e->direction >> 3) * 2];
+    e->y.HALF.HI = e->y.HALF.HI + data_020dcf18[(u8)(e->direction >> 3) * 2 + 1];
+    e->z.HALF.HI = e->z.HALF.HI - 4;
+    e->hitbox = data_020dcec2;
+    InitAnimationForceUpdate(e, (u8)(e->direction >> 3));
 }

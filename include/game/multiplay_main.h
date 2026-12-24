@@ -17,6 +17,9 @@ void ShikakeMove(void);
 int warp_check(void);
 void WarpPlayer(void);
 
+// Game over scene of the multiplay mode, 0x02048948.
+void multiplay_gameover(void);
+
 // CalcItemLevel has C++ linkage (original CalcItemLevel()), 0x0207c26c.
 void CalcItemLevel(void);
 

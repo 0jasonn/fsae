@@ -7,7 +7,7 @@ extern EntityFunc kumo0Table[];        // kumo0Table
 extern EntityFunc keyKazanTable[];     // keyKazanTable
 extern s16 data_02115c78[];           // shared with door_silver_init, [type][3] flat
 extern s16 kumo0InitTable[];          // kumo0InitTable, [type][3] flat
-extern u8 keyInitUnk21Table[];         // keyInitUnk21Table, indexed by type2
+extern const u8 keyInitUnk21Table[];         // keyInitUnk21Table, indexed by type2
 extern u8 keyInitBankTable[];          // keyInitBankTable, indexed by type2
 extern const s16 trigTable[];
 #include "engine/effect_state.h"
@@ -120,3 +120,50 @@ void key_pos_set(Entity *e) {
     e->y.HALF.HI = ((scale * trigTable[index]) >> 8) + 0x6c;
 }
 
+// key_init, 0x0206983c: key of the intro; its palette depends on the scene state (effectState.selection), its start delay
+// and the position on the circle on type2.
+void key_init(Entity *e) {
+    Vars_Key *v = VARS(Vars_Key, e);
+    e->action++;
+    e->unk_1b = 0x8d;
+    e->unk_21 = keyInitUnk21Table[e->type2];
+    e->unk_20 = 0x30;
+    e->spriteSettings.b0 = 2;
+    e->spriteSettings.b30 = 0;
+    e->spriteSettings.b14 = 0;
+    e->spriteSettings.b6 = 2;
+    switch (effectState.selection) {
+    case 0:
+        e->spriteSettings.b16 = 0xb;
+        break;
+    case 1:
+        CgLoad(0x24);
+        e->spriteSettings.b16 = keyInitBankTable[e->type2] + 0xb;
+        break;
+    case 2:
+        e->spriteSettings.b16 = 0xc;
+        break;
+    }
+    e->timer = e->type2 * 0x15 + 0x3c;
+    v->posIndex = 0x6a - e->type2 * 0x2a;
+    key_pos_set(e);
+}
+
+// key_move, 0x02069930
+void key_move(Entity *e) {
+    Vars_Key *v = VARS(Vars_Key, e);
+    if (effectState.progress >= 2) {
+        SoundReq(0x200);
+        PutObjWork(e);
+        return;
+    }
+    if (e->timer != 0) {
+        e->timer--;
+        if (e->type2 == 0) {
+            SoundReq(0x7e);
+        }
+        return;
+    }
+    v->posIndex += effectState.stepIndex;
+    key_pos_set(e);
+}

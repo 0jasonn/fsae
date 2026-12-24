@@ -1,7 +1,7 @@
 {
  "decompiled": {
-  "functions": 5058,
-  "bytes": 658348
+  "functions": 5063,
+  "bytes": 660252
  },
  "assembly": {
   "functions": 206,
@@ -12,8 +12,8 @@
   "bytes": 5592
  },
  "remaining": {
-  "functions": 182,
-  "bytes": 105224
+  "functions": 177,
+  "bytes": 103320
  },
  "game": {
   "functions": 5446,

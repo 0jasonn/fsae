@@ -2474,6 +2474,10 @@ src/game/multiplay_main.cpp:
     complete
     .text       start:0x02047e34 end:0x02048948
 
+src/game/multiplay_gameover.cpp:
+    complete
+    .text       start:0x02048948 end:0x02048cb8
+
 src/game/clear_stage.cpp:
     complete
     .text       start:0x02048cb8 end:0x02048de8
@@ -3441,11 +3445,7 @@ src/actor/object/cursor.cpp:
 
 src/actor/object/key.cpp:
     complete
-    .text       start:0x020695c8 end:0x0206983c
-
-src/actor/object/key_2.cpp:
-    complete
-    .text       start:0x02069930 end:0x020699a4
+    .text       start:0x020695c8 end:0x020699a4
 
 src/actor/object/lever.cpp:
     complete
@@ -4021,7 +4021,7 @@ src/actor/object/tama06_2.cpp:
 
 src/actor/object/tama07.cpp:
     complete
-    .text       start:0x0207f488 end:0x0207f550
+    .text       start:0x0207f488 end:0x0207f5ec
 
 src/actor/object/tama07_3.cpp:
     complete
@@ -4888,7 +4888,7 @@ src/knife/app/knife_hud_2.cpp:
 
 src/knife/app/knife_hud_speedup.cpp:
     complete
-    .text       start:0x0209ea04 end:0x0209eb3c
+    .text       start:0x0209e794 end:0x0209eb3c
 
 src/knife/app/knife_hud_3.cpp:
     complete
