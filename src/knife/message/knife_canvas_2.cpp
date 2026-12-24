@@ -1,9 +1,64 @@
 #include "engine/functions.h"
+#include "sdk/mi/mi_memory.h"
 #include "global.h"
 #include "knife/message/knife_canvas.h"
 
 // Functions in this file (original names from the debug build):
-//   Knife_ClearAreaLine (0x0209fe2c), Knife_ClearContinuous (0x0209ffb8); NNSi_G2dBitReaderRead (0x0209ffec) is parked in scratch/agentE/nonmatching
+//   ClearChar (0x0209fcfc), Knife_ClearAreaLine (0x0209fe2c), Knife_ClearContinuous (0x0209ffb8); NNSi_G2dBitReaderRead (0x0209ffec) is parked in scratch/agentE/nonmatching
+
+// ClearChar (0x0209fcfc, original name from the debug build): fills the rectangle (x, y, w, h) of one 8x8 cell at
+// base with the colour spread over a word; depth is the number of bits per pixel (4 or 8)
+void ClearChar(void *base, s32 x, s32 y, s32 w, s32 h, u32 fill, s32 depth) {
+    u32 left, right, lo, hi;
+    u32 *p, *end;
+    if (w == 8 && h == 8) {
+        MIi_CpuClearFast(fill, base, depth * 8);
+        return;
+    }
+    if (depth == 4) {
+        left = x * 4;
+        right = 32 - (left + w * 4);
+        lo = ((0xffffffffUL >> left) << (right + x * 4)) >> right;
+        p = (u32 *)base + y;
+        end = p + h;
+        hi = fill & lo;
+        lo = ~lo;
+        for (; p < end; p++) {
+            *p = (*p & lo) | hi;
+        }
+        return;
+    }
+    {
+        u32 maskHi, maskLo;
+        u32 bitsLo, bitsHi;
+        left = x * 8;
+        right = 64 - (left + w * 8);
+        maskLo = 0xffffffffUL >> left;
+        if (right >= 32) {
+            s32 r = right - 32;
+            maskLo = (maskLo << (left + r)) >> r;
+        } else {
+            maskLo <<= left;
+        }
+        maskHi = 0xffffffffUL << right;
+        if (left >= 32) {
+            s32 l = left - 32;
+            maskHi = (maskHi >> (l + right)) << l;
+        } else {
+            maskHi >>= right;
+        }
+        p = (u32 *)base + y * 2;
+        bitsHi = fill & maskHi;
+        end = p + h * 2;
+        bitsLo = fill & maskLo;
+        maskLo = ~maskLo;
+        maskHi = ~maskHi;
+        for (; p < end; p += 2) {
+            p[0] = (p[0] & maskLo) | bitsLo;
+            p[1] = (p[1] & maskHi) | bitsHi;
+        }
+    }
+}
 
 // Knife_ClearAreaLine (0x0209fe2c, original name from the debug build): fills the rectangle (x, y, w, h) of a char
 // canvas with one colour. The cells touched are cleared one by one with ClearChar, which gets the part of the cell

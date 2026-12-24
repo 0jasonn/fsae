@@ -4911,6 +4911,10 @@ src/knife/subtask/subtask_cell.cpp:
     complete
     .text       start:0x0209be84 end:0x0209bf00
 
+src/knife/subtask/subtask_init_vram.cpp:
+    complete
+    .text       start:0x0209bf00 end:0x0209c02c
+
 src/knife/subtask/subtask_init_bg.cpp:
     complete
     .text       start:0x0209c02c end:0x0209c384
@@ -5013,7 +5017,7 @@ src/knife/message/knife_canvas.cpp:
 
 src/knife/message/knife_canvas_2.cpp:
     complete
-    .text       start:0x0209fe2c end:0x0209ffec
+    .text       start:0x0209fcfc end:0x0209ffec
 
 src/knife/message/knife_bitreader.cpp:
     complete
@@ -5620,6 +5624,10 @@ src/ui/modeselui_move.cpp:
 src/ui/modeselui_3.cpp:
     complete
     .text       start:0x020a9494 end:0x020a94b4
+
+src/ui/modeselui_main.cpp:
+    complete
+    .text       start:0x020a94b4 end:0x020a9aa0
 
 src/ui/modeselui_setuptext.cpp:
     complete
@@ -7081,6 +7089,10 @@ src/engine/oam_ring_clear.cpp:
 src/engine/slots.cpp:
     complete
     .text       start:0x020c3b04 end:0x020c3b94
+
+src/engine/obj_char_load.cpp:
+    complete
+    .text       start:0x020c3b94 end:0x020c3dac
 
 src/engine/res_palette.cpp:
     complete
