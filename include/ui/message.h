@@ -119,4 +119,6 @@ extern void Knife_palletChange(KNIFE_MSGSYS *msg, u8 pallet);
 
 int msgInit(void); // 0x0204a258, original msgInit()
 
+void TelopClose(void);
+
 #endif

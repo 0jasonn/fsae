@@ -68,4 +68,10 @@ extern const VoidFunc pauseHandlerTable[];
 extern u8 pauseDialogBuffer[];
 extern const u8 pauseDialogRect[];
 
+// The menu entry of each dialog choice, per mode (the ROM copies the two initialisers from rodata)
+typedef struct PauseOptionList4 { u8 ids[4]; } PauseOptionList4;
+typedef struct PauseOptionList3 { u8 ids[3]; } PauseOptionList3;
+extern const PauseOptionList4 data_020d8138; // single player
+extern const PauseOptionList3 data_020d8134; // wireless
+
 #endif

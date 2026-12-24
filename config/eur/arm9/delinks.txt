@@ -2791,6 +2791,10 @@ src/game/pause.cpp:
     complete
     .text       start:0x02053ab8 end:0x02053f14
 
+src/game/pause_move.cpp:
+    complete
+    .text       start:0x02053f14 end:0x0205420c
+
 src/game/pause_exit.cpp:
     complete
     .text       start:0x0205420c end:0x02054788
@@ -5728,6 +5732,10 @@ src/ui/nameentry_update.cpp:
     complete
     .text       start:0x020af548 end:0x020af7ec
 
+src/ui/nameentry_updatescreen.cpp:
+    complete
+    .text       start:0x020af7ec end:0x020af8c8
+
 src/ui/nameentry_loadscreen.cpp:
     complete
     .text       start:0x020af8c8 end:0x020af978
@@ -7058,11 +7066,11 @@ src/knife/app/bootinfo.cpp:
 
 src/knife/app/savefile_error.cpp:
     complete
-    .text       start:0x020c8724 end:0x020c8998
+    .text       start:0x020c84ac end:0x020c8998
 
 src/knife/app/terminateinfo.cpp:
     complete
-    .text       start:0x020c8998 end:0x020c89bc
+    .text       start:0x020c8998 end:0x020c8b2c
 
 src/knife/app/terminateinfo_2.cpp:
     complete

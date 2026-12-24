@@ -1,11 +1,11 @@
 #include "engine/functions.h"
+#include "engine/data_0212c500.h"
 #include "global.h"
 #include "knife/subtask/subtask_init.h"
 #include "game/eff.h"
 #include "knife/subtask/subtask_title_api.h"
 #include "engine/screen_globals.h"
 
-extern u8 data_0212c508;
 
 // subtask title and push start functions, 0x0209c6c0 to 0x0209c88c.
 

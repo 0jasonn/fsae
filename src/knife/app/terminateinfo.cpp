@@ -1,11 +1,61 @@
 #include "engine/functions.h"
+#include "sdk/gx/gx.h"
+#include "engine/data_0212c500.h"
+#include "engine/palette_buff.h"
+#include "engine/effect_state.h"
+#include "engine/display_state.h"
+#include "engine/disp_reset.h"
+#include "knife/app/knife_hud.h"
 #include "global.h"
 #include "knife/subtask/game_start.h"
 
 // Functions in this file (original names from the debug build):
-//   TerminateInfoInfoTask (0x020c8998)
+//   TerminateInfoInfoTask (0x020c8998), terminateInfo_init (0x020c89bc)
 
 // TerminateInfoInfoTask() (0x020c8998): calls the terminate handler for the state byte at data_0212c500
 void TerminateInfoInfoTask(void) {
     data_0212720c[data_0212c500]();
+}
+
+// terminateInfo_init() (0x020c89bc): sets up the screen of the terminate information: VRAM, objects, the palette
+// and the BG controls, the message screen, the HUD state and the fade, then advances the step byte
+void terminateInfo_init(void) {
+    u8 *app;
+    u32 *dispcnt;
+    u32 base;
+    func_020909c8();
+    DispReset();
+    ObjWorkPoolClear();
+    ObjMoveInit();
+    VGroupInit();
+    InitObjColor();
+    MessageInitialize();
+    TelopInitialize();
+    base = 0x06014000;
+    MIi_CpuClearFast(0, (void *)base, 0x4000);
+    MIi_CpuClearFast(0, (void *)(base - 0x13000), 0x800);
+    CgLoad(0x15);
+    DataLoad(0x1b);
+    SetCgColor(0, 0);
+    *(u16 *)0x05000000 = 0;
+    data_021355a0[0] = 0;
+    dispcnt = (u32 *)0x04001000;
+    *dispcnt = *dispcnt & ~0x1f00;
+    func_020827a8(8);
+    DispBg_set(&displayState.bg[0], ((const u16 *)data_020ce4d0)[0x12]);
+    displayState.displayFlags = 0x1340;
+    DispBg_set(&displayState.bg[1], ((const u16 *)data_020ce4d0)[0x15]);
+    func_02026774();
+    GX_DispOn();
+    *dispcnt = *dispcnt | 0x10000;
+    app = (u8 *)KnifeApp_getInstance();
+    *(u8 **)((u8 *)data_0212720c + 0x3c) = app + 0x1bc;
+    MIi_CpuClear16(5, (void *)data_0212720c[2], 0x600);
+    knife_MakeMsgScreen(0x7f4, data_02127214);
+    app = (u8 *)KnifeApp_getInstance();
+    ((Knife::Hud::HudManager *)(app + 0x1f8))->setStateOne();
+    effectState.timer = 0xb4;
+    FadeSet(0, 8);
+    data_0212c500++;
+    data_0212c4dc = 0;
 }

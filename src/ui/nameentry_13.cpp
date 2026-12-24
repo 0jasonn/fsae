@@ -20,7 +20,6 @@ void nameEntryUIView_cleanupText(void) {
 //   nameEntryUIView::getTextFromIndex(long) const (0x020ae908), nameEntryUIView_getSelectedText (0x020ae954, provisional name
 //   nameEntryUIView_getSelectedText: the text of the entry at the cursor index in offset 0x4a)
 
-extern u8 data_020deba8[];
 extern u8 data_020debac[];
 extern u8 data_02125560[];
 
@@ -42,7 +41,7 @@ UIPos2 nameEntryUIView_getPosFromSelIndex(void *self) {
     sel = (s8)obj[0x46];
     if (sel != 0) {
         idx = sel - 1;
-        pos.x = *(s32 *)(data_020deba8 + idx * 8) + 0x14;
+        pos.x = data_020deba8[idx].x + 0x14;
         pos.y = *(s32 *)(data_020debac + idx * 8) + 8;
     } else {
         idx = (s16)*(s16 *)(obj + 0x4a) + 6;

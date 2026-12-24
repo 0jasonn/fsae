@@ -11,6 +11,7 @@ typedef struct NameEntryLoadTable {
 } NameEntryLoadTable;
 
 extern const NameEntryLoadTable data_020deb88;
+extern const UIPos2 data_020deba8[]; // positions of the four keyboard tabs
 extern u8 data_02180cbc[];
 extern u8 data_0212510c[]; // text render scene of the name entry screen
 

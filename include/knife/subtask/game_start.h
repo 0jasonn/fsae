@@ -5,6 +5,7 @@
 // that data_02186fdc points at (its storage is data_02186fe0, 0x6c bytes).
 
 #include "engine/data_0212c500.h"
+#include "engine/display_state.h"
 #include "knife/subtask/subtask_bg_offset.h"
 #include "engine/entity.h"
 #include "engine/functions.h"
@@ -44,6 +45,8 @@ extern u8 data_0217a258[];
 extern VoidFunc data_021271cc[];
 extern u8 data_021271d4[]; // message screen block of the save data error screen (its first word is the screen buffer)
 extern VoidFunc data_0212720c[];
+extern u8 data_02127214[]; // the same block of the terminate information screen
+extern u32 data_021870b0;
 
 extern "C" {
 void Knife_Message_setPendingPtr(u32 a);
@@ -55,5 +58,15 @@ void disp_A_button(s32 x, s32 y);
 
 // Save data error screen handler (C++ signature in original_names.tsv)
 void savefile_error_move(void);
+
+// Setup of the two error screens (C++ signatures in original_names.tsv)
+void savefile_error_init(void);
+void terminateInfo_init(void);
+
+// Sets the control value of a BG and scrolls it to the origin
+static inline void DispBg_set(DispBg *bg, u16 cnt) {
+    bg->cnt = cnt;
+    bg->scrollX = bg->scrollY = 0;
+}
 
 #endif
