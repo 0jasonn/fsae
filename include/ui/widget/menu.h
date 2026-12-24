@@ -239,10 +239,11 @@ void RectObjPair_setOffsets(void *self, s32 value);
 void Menu_SyncScroll(MenuList *list);
 void Menu_SyncListRect(MenuList *list);
 s32 Menu_CountItems(MenuList *list);
+s32 Ctrl_getFlagAdValue(void *self);
 void lobby_copyBounds(s16 *dst, const s16 *src); // src/ui/lobby_11.cpp
 // Knife manual helper (0x020befd0, unnamed wrapper of the menu object creation; five arguments)
 void Menu_CreateEntryDefault(void *a, void *b, void *c, void *d, void *e);
-s32 func_020bd474(MenuWork *menu, void *event);
+s32 func_020bd474(MenuWork *menu, const MenuInput *input); // menu_drag.cpp
 s32 Menu_DispatchKeys(MenuWork *menu);
 void func_020bdb34(void); // display set-up of the menu
 void Touch_UpdateFilter(void *obj, MenuEvent *event);
@@ -252,6 +253,9 @@ void MenuSound_SetFadeTimes(void * volatile *ref, u16 value, u16 value2);
 void Menu_CreateEntryEx(void *out, void *checker, void *a, void *b, void *c, u16 d);
 void Menu_SetRefByte40(void * volatile *ref, u8 value);
 }
+
+void Menu_ClearSlots(MenuWork *menu);
+s32 Menu_IsOverflow(MenuList *list, s32 value);
 
 // Menu functions in this module. The unit that defines each one is named by the file in src/wip/G.
 void Menu_Begin(MenuWork *menu);

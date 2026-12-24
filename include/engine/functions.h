@@ -466,7 +466,7 @@ s32 func_02090ecc(void *manager);
 void func_020a1a1c(void *a);
 void gatherInit(Entity *e);
 void getAimPos(Entity *e);
-void getDialogXYZWH(const void *a, const void *b, const void *c, const void *d, u16 e, const void *f);
+void getDialogXYZWH(s8 *x, s8 *y, s8 *width, s8 *height, u16 msgId, const void *src);
 void getFiveMoveInfo(Entity *e);
 void getStormMoveInfo(Entity *e);
 void getTsubomiMoveInfo(Entity *e);

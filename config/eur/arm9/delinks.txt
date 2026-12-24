@@ -2627,6 +2627,10 @@ src/knife/message/knife_font.cpp:
     complete
     .text       start:0x0204c2e0 end:0x0204c3a4
 
+src/knife/message/msgscreen_rect.cpp:
+    complete
+    .text       start:0x0204c3a4 end:0x0204c4bc
+
 src/knife/message/msgscreen.cpp:
     complete
     .text       start:0x0204c4bc end:0x0204c87c
@@ -5113,7 +5117,7 @@ src/knife/message/seldialog_2.cpp:
 
 src/knife/message/selectiondialog_2.cpp:
     complete
-    .text       start:0x020a1c60 end:0x020a1d78
+    .text       start:0x020a1c60 end:0x020a1ebc
 
 src/knife/message/selectiondialog_clearframe.cpp:
     complete
@@ -5125,7 +5129,7 @@ src/knife/message/seldialog.cpp:
 
 src/knife/message/selectiondialog_3.cpp:
     complete
-    .text       start:0x020a20e0 end:0x020a2154
+    .text       start:0x020a20e0 end:0x020a2268
 
 src/knife/message/selectiondialog_4.cpp:
     complete
@@ -6571,6 +6575,10 @@ src/ui/widget/menu_update_backgrounds.cpp:
 src/ui/widget/menu_2.cpp:
     complete
     .text       start:0x020bd2c0 end:0x020bd474
+
+src/ui/widget/menu_drag.cpp:
+    complete
+    .text       start:0x020bd474 end:0x020bd830
 
 src/ui/widget/menu_direction_input.cpp:
     complete

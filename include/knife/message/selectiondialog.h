@@ -3,14 +3,24 @@
 
 #include "engine/entity.h"
 
+// One selectable entry of the selection dialog: the cell position of its first tile (32 cells per row)
+typedef struct KnifeSelectEntry {
+    s32 cellX;
+    s32 cellY;
+} KnifeSelectEntry;
+
 // Selection dialog (Knife::Message::selectionDialog). Only the fields the functions matched so far use are named.
 typedef struct KnifeSelectDialog {
-    u8 unk_00[0x06];
+    u8 selectState;     // 0x00: state of the entry selection, 3 once the choice is made
+    u8 unk_01[0x02];
+    u8 count;           // 0x03: number of entries
+    s8 selected;        // 0x04: index of the selected entry
+    u8 unk_05;
     u8 result;          // 0x06: the choice, returned by getResult while the state is 6
     u8 visible;         // 0x07: 1 while the dialog is shown
-    u8 unk_08[0x28 - 0x08];
+    KnifeSelectEntry entries[4]; // 0x08
     u8 msgScrn[0x38];   // 0x28: copy of the message screen info
-    u8 unk_60[0x64 - 0x60];
+    u16 *entryTiles;    // 0x60: tile buffer the entries are written to
     u16 unk_64;
     s8 visibleRequest; // 0x66: requested visibility (setVisible)
     s8 state;           // 0x67: 0 idle, 6 finished, others while open or closing

@@ -14,7 +14,6 @@ extern "C" void RectObjPair_updateFlags(void *obj, s32 value);
 // see the header restructure report.
 extern "C" void RectObjPair_setValue(void *obj, s32 value);
 
-void Menu_ClearSlots(MenuWork *menu);
 void Menu_SetBrightness(MenuWork *menu, s32 level);
 
 extern "C" void func_020bdd60(MenuWork *menu, const void *key, void *source, s32 reverse) {
