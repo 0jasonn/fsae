@@ -31,6 +31,7 @@ void *Knife_Message_TextReader_dtor_TextReader_0a2408(void *self);
 void Knife_Message_TextReader_readParams(void *self, s32 format, KnifeTextReaderTagParam *params);
 void Knife_Message_TextReader_readParam_Str(void *self, void *out);
 void Knife_Message_TextReader_readTag(KnifeTextReader *self, Knife::Message::TextTokenizer *listener);
+void Knife_Message_TextReader_cleanup(void *self); // 0x020a260c
 }
 
 #endif

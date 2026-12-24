@@ -5032,9 +5032,9 @@ func_020b7488 kind:function(arm,size=0x80) addr:0x020b7488
 TileBuffer_getRow kind:function(arm,size=0x20) addr:0x020b7508
 TileMap_setupFromSrc kind:function(arm,size=0x48) addr:0x020b7528
 Rec_returnZero kind:function(arm,size=0x8) addr:0x020b7570
-func_020b7578 kind:function(arm,size=0x58) addr:0x020b7578
+_ZN4ntmv3m2d6detail17DirectTexelPickerC1ERK13TextureHandle kind:function(arm,size=0x58) addr:0x020b7578
 TileMap_getCell kind:function(arm,size=0x20) addr:0x020b75d0
-TileMap_initWithOffset kind:function(arm,size=0x7c) addr:0x020b75f0
+_ZN4ntmv3m2d6detail21Palette256TexelPickerC1ERK13TextureHandle kind:function(arm,size=0x7c) addr:0x020b75f0
 TileMap_getCellAttr kind:function(arm,size=0x50) addr:0x020b766c
 PaneScale_get kind:function(arm,size=0x14) addr:0x020b76bc
 Pane_calcScaledBase kind:function(arm,size=0x4c) addr:0x020b76d0
@@ -13341,7 +13341,9 @@ data_02126bfc kind:data(any) addr:0x02126bfc
 data_02126c08 kind:data(any) addr:0x02126c08
 data_02126c18 kind:data(any) addr:0x02126c18
 data_02126c1c kind:data(any) addr:0x02126c1c
+_ZTVN4ntmv3m2d6detail21Palette256TexelPickerE kind:data(any) addr:0x02126c28
 data_02126c30 kind:data(any) addr:0x02126c30
+_ZTVN4ntmv3m2d6detail17DirectTexelPickerE kind:data(any) addr:0x02126c34
 data_02126c3c kind:data(any) addr:0x02126c3c
 data_02126c40 kind:data(any) addr:0x02126c40
 data_02126c4c kind:data(any) addr:0x02126c4c

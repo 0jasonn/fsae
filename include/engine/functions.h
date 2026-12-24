@@ -75,7 +75,6 @@ void Pane_visitTree(void *obj, void *arg);
 s32 TextBox_getHorizontalAlignment(void *self);
 s32 TextBox_getVerticalAlignment(void *self);
 s32 TextBox_getAlignment(void *self);
-void func_020b7578(void *self, void **src);
 void *LoadBlzFile(const char *path, void *heap, s32 align, u32 *outSize); // LoadBlzFile: returns the raw heap block
 void RectObjList_deleteItem(void *holder, void *obj);
 void *RectHitObj_init(void *self);

@@ -2,7 +2,7 @@
 #define UI_WIDGET_TILE_RECORD_H
 
 // Tile map record of tile_map.cpp (base, cell table, width, height, stride) and the source record that
-// TileMap_initWithOffset reads (width and height halfwords, a kind byte at +4, a flag byte at +5, a halfword offset at +6
+// the texel pickers (texel_picker.h) read (width and height halfwords, a kind byte at +4, a flag byte at +5, a halfword offset at +6
 // and the cells at +0x10).
 
 #include "types.h"
@@ -23,6 +23,7 @@ typedef struct TileRecord {
     u8 kind;            // 0x04
     u8 flag;            // 0x05
     u16 offset;         // 0x06: in halfwords from the cells
+    u8 reserved[8];     // 0x08
     u8 cells[1];        // 0x10
 } TileRecord;
 

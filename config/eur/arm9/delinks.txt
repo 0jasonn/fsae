@@ -5180,6 +5180,10 @@ src/knife/message/textreader.cpp:
     complete
     .text       start:0x020a23e8 end:0x020a2430
 
+src/knife/message/textreader_read_data.cpp:
+    complete
+    .text       start:0x020a2430 end:0x020a25f8
+
 src/knife/message/textreader_2.cpp:
     complete
     .text       start:0x020a25f8 end:0x020a2634
@@ -5444,6 +5448,10 @@ src/knife/message/textrender_width.cpp:
 src/knife/message/textrenderer_pictogram.cpp:
     complete
     .text       start:0x020a5570 end:0x020a55d0
+
+src/knife/message/textrender_bg_text.cpp:
+    complete
+    .text       start:0x020a55d0 end:0x020a5740
 
 src/knife/message/render_obj_text.cpp:
     complete
@@ -6249,9 +6257,17 @@ src/ui/widget/tile_map.cpp:
     complete
     .text       start:0x020b7570 end:0x020b7578
 
+src/ui/widget/direct_texel_picker.cpp:
+    complete
+    .text       start:0x020b7578 end:0x020b75d0
+
 src/ui/widget/tile_map_2.cpp:
     complete
     .text       start:0x020b75d0 end:0x020b75f0
+
+src/ui/widget/palette256_texel_picker.cpp:
+    complete
+    .text       start:0x020b75f0 end:0x020b766c
 
 src/ui/widget/tile_attr.cpp:
     complete

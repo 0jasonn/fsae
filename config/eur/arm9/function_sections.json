@@ -17,5 +17,11 @@
   ],
   "wireless_manager_start_parent.o": [
     "_ZN5Knife4Comm15WirelessManager11startParentEimPKvm"
+  ],
+  "direct_texel_picker.o": [
+    "_ZN4ntmv3m2d6detail17DirectTexelPickerC1ERK13TextureHandle"
+  ],
+  "palette256_texel_picker.o": [
+    "_ZN4ntmv3m2d6detail21Palette256TexelPickerC1ERK13TextureHandle"
   ]
 }
