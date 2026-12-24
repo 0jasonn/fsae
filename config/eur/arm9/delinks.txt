@@ -2809,7 +2809,7 @@ src/game/player.cpp:
 
 src/game/ranking.cpp:
     complete
-    .text       start:0x02055170 end:0x020556c0
+    .text       start:0x02055170 end:0x020558c0
 
 src/game/ranking_hyosyo.cpp:
     complete
@@ -4981,7 +4981,7 @@ src/knife/message/knife_message_term.cpp:
 
 src/knife/message/textrender_setup.cpp:
     complete
-    .text       start:0x020a0f24 end:0x020a0fec
+    .text       start:0x020a0f24 end:0x020a1100
 
 src/knife/message/knife_message_11.cpp:
     complete
@@ -5110,6 +5110,10 @@ src/knife/message/cleanup_text_renderer.cpp:
 src/knife/message/rendertarget.cpp:
     complete
     .text       start:0x020a2dd4 end:0x020a2df4
+
+src/knife/message/redraw_text.cpp:
+    complete
+    .text       start:0x020a2df4 end:0x020a2efc
 
 src/knife/message/rendertarget_2.cpp:
     complete
@@ -7071,6 +7075,10 @@ src/knife/app/knife_power_5.cpp:
 src/knife/app/bootinfo.cpp:
     complete
     .text       start:0x020c83b8 end:0x020c83dc
+
+src/knife/app/disp_a_button.cpp:
+    complete
+    .text       start:0x020c83dc end:0x020c84ac
 
 src/knife/app/savefile_error.cpp:
     complete

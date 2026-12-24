@@ -31,7 +31,6 @@ typedef struct PictOamPair {
     GXOamAttr *sub;
 } PictOamPair;
 extern const PictOamPair data_02124974;
-extern const Knife::Message::TextRenderSceneInfo *data_02124970;
 
 extern Knife::Message::TextRenderer data_0217d594;
 extern Knife::Message::PictogramRenderer data_0217d650;

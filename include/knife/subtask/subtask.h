@@ -2,6 +2,7 @@
 #define KNIFE_SUBTASK_SUBTASK_H
 
 #include "types.h"
+#include "knife/message/rendertarget_api.h"
 #include "engine/subtask_status.h"
 
 void subtask_dma_oam(void);
@@ -83,7 +84,6 @@ s32 subtask_draw_status_wallpaper(s32 layoutMode, s32 drawMode);
 extern "C" void subtask_draw_player_status(u8 *bgBuffer, u8 *paletteBuffer, SUBTASK_PLAYER_WORK *status, s32 offset, u16 mode);
 BOOL subtask_draw_oam_you(s32 x, s32 y, s32 palette, GXOamAttr *attr);
 s32 subtask_draw_oam_link(s32 x, s32 y, NNSG2dCellAnimation *anim, GXOamAttr *attr, s32 step);
-extern "C" void Knife_Message_RedrawText(s32 index, const s32 *args);
 void subTask_free_objinfo(OBJInfo *info);
 void subTask_free_slot(s32 index);
 void subTask_setupBuffer(u32 mode);

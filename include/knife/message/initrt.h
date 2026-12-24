@@ -8,6 +8,9 @@ namespace Message {
 
 class TextRenderer {
 public:
+    u8 unk_00[0x50];
+    s32 sceneArgs[4]; // 0x50
+
     s32 renderText(const RenderTarget *target, u32 textId, Language language);
     s32 renderText(const RenderTarget *target, const Text *text);
 };

@@ -10,6 +10,7 @@
 void ComRequest(u8 request);
 void ranking_noop(void);
 void ranking_scroll(void);
+void ranking_calc(void);
 void set00itemSet(Entity *e);
 void set0a_moveset(Entity *e);
 void SetItemAdd(Entity *a, Entity *b);

@@ -3,7 +3,6 @@
 #include "knife/message/rendertarget_api.h"
 extern ExTextState data_0217d56c;
 extern Knife::Message::TextRenderer data_0217d594;
-extern const Knife::Message::TextRenderSceneInfo *data_02124970;
 void func_0208e188(void *);
 // Render-target elements occupy 0x68 bytes. The first vtable slot destroys one
 // element without freeing the array that owns it.

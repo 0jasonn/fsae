@@ -69,4 +69,6 @@ typedef struct ExTextState {
     u8 *targets;                           // 0x0c: the render targets, 0x68 bytes each
 } ExTextState;
 
+extern const Knife::Message::TextRenderSceneInfo *data_02124970; // the scene set up by SetupTextRenderer
+
 #endif

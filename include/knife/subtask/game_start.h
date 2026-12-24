@@ -46,7 +46,7 @@ extern VoidFunc data_021271cc[];
 extern u8 data_021271d4[]; // message screen block of the save data error screen (its first word is the screen buffer)
 extern VoidFunc data_0212720c[];
 extern u8 data_02127214[]; // the same block of the terminate information screen
-extern u32 data_021870b0;
+extern u32 data_021870b0;   // blink counter of disp_A_button
 
 extern "C" {
 void Knife_Message_setPendingPtr(u32 a);

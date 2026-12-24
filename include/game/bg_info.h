@@ -52,7 +52,6 @@ void func_0208e188(void *block);                                // 0x0208e188, C
 extern "C" void initBgCharWithLoadVram(BGInfo *bg, u32 layer, s32 index, u32 offset, u32 freeFlag);
 
 extern "C" s32 Knife_Message_i_IsExText(u32 textId);             // 0x020a3134
-extern void *data_02124970;   // pointer to the message system block (+0x450: 0x34-byte records, first word = text id)
 extern u8 data_0217d56c[];    // redraw state (bss): +0x04 text object, +0x08 language, +0x0c render targets (0x68 each)
 extern u8 data_0217d594[];    // text renderer of the redraw (bss), +0x50 four arguments
 

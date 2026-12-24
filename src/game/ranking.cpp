@@ -1,4 +1,8 @@
 #include "engine/functions.h"
+#include "engine/data_0212c564.h"
+#include "engine/vblank_request.h"
+#include "engine/blend_request.h"
+#include "engine/irq.h"
 #include "global.h"
 #include "engine/misc.h"
 #include "engine/data_0212c500.h"
@@ -16,7 +20,7 @@
 #include "game/ranking.h"
 
 // Ranking: RankingTask, ranking_player_set, ranking_write_rupee, make_cockpit, calc_result, ranking_init,
-// ranking_scroll.
+// ranking_scroll, ranking_calc.
 
 extern u8 data_0212c4b8;
 extern u8 data_0212c4d4;
@@ -215,4 +219,68 @@ void ranking_scroll(void) {
     }
     displayState.bg[3].scrollY = mapState.scrollY;
     displayState.bg[2].scrollY = displayState.bg[3].scrollY;
+}
+
+// ranking_calc() (0x020556c0): runs the ranking scene: counts every player's score bar down (moving the player entity
+// up with it), marks the players whose result is shown, then waits and fades out.
+void ranking_calc(void) {
+    u8 i;
+    u16 *rank = effectState.rankValues;
+    u8 step;
+
+    data_0212c564();
+    ranking_scroll();
+    func_020830ec();
+    step = data_0212c4dc;
+    switch (step) {
+    case 0:
+        if (blendRequest.blendEnabled != 0) {
+            break;
+        }
+        data_0212c4dc = ++step;
+        effectState.playerFlags = 0;
+        effectState.finishedCount = 0;
+        SoundReq(0x195);
+        // fall through
+    case 1:
+        if ((frameState.frameCount & 0xf) == 0) {
+            SoundReq(8);
+        }
+        for (i = 0; i < gameState.playerCount; i++) {
+            if (rank[i] != 0) {
+                if (playerWork[i].entity->y.HALF.HI <= -0x10) {
+                    rank[i] = 0;
+                } else {
+                    playerWork[i].entity->y.HALF.HI--;
+                    rank[i]--;
+                }
+            } else if (!(effectState.playerFlags & (1 << i))) {
+                effectState.playerFlags |= 1 << i;
+                effectState.finishedCount++;
+                SoundReq(9);
+                playerWork[i].state = 2;
+            }
+        }
+        if (effectState.finishedCount == gameState.playerCount) {
+            data_0212c4dc++;
+            effectState.timer = 0xb4;
+            SoundReq(0x196);
+        }
+        break;
+    case 2:
+        effectState.timer--;
+        if (effectState.timer != 0) {
+            break;
+        }
+        data_0212c4dc = step + 1;
+        FadeSet(1, 8);
+        break;
+    case 3:
+        if (blendRequest.blendEnabled != 0) {
+            break;
+        }
+        data_0212c500++;
+        data_0212c4dc = 0;
+        break;
+    }
 }
