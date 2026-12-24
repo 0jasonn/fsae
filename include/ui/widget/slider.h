@@ -13,17 +13,29 @@ typedef struct SliderChild {
 } SliderChild;
 
 typedef struct Slider {
-    u8 unk_00[0x14];
+    u8 unk_00[4];
+    s16 posX;               // 0x04
+    s16 posY;               // 0x06
+    s16 sizeX;              // 0x08
+    s16 sizeY;              // 0x0a
+    u8 unk_0c[4];
+    RectFlagBits flags;     // 0x10: bit 0 freezes the slider
+    u8 unk_11[3];
     SliderChild **children; // 0x14
-    u8 unk_18[0xa];
+    u16 childCount;         // 0x18
+    u8 unk_1a[2];
+    s32 unk_1c;             // 0x1c
+    u8 unk_20[2];
     s16 scaled;             // 0x22: position * step
     volatile u16 step;      // 0x24: also the visible row count, read again for ring indexing
     s16 position;           // 0x26
     u16 count;              // 0x28
     s16 selectedIndex;      // 0x2a: -1 when no item is selected
-    u8 unk_2c[4];
+    s16 heldChild;          // 0x2c: the child the pen was put down on, -1 when none
+    u8 unk_2e[2];
     SliderChild **rows;     // 0x30: visible children in the row ring
-    u8 unk_34[6];
+    s16 *rowItems;          // 0x34: item shown by each row, 0xffff (-1) when none
+    s16 scroll;             // 0x38: input is ignored until it reaches result
     s16 result;             // 0x3a
     u8 unk_3c;              // 0x3c
 } Slider;

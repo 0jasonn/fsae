@@ -50,6 +50,15 @@ typedef struct NNSiG2dBitReader {
 s32 Knife_CharBytes(const NNSG2dCharCanvas *canvas);
 u32 SpreadColor32(const NNSG2dCharCanvas *canvas, int color);
 void Knife_ClearContinuous(const NNSG2dCharCanvas *canvas, s32 color);
+#ifdef __cplusplus
+extern "C" {
+#endif
+// Fills the part (x, y, w, h) of one 8x8 cell at base with the colour spread over a word (depth: bits per pixel)
+void ClearChar(void *base, s32 x, s32 y, s32 w, s32 h, u32 fill, s32 depth);
+void Knife_ClearAreaLine(const NNSG2dCharCanvas *canvas, int color, int x, int y, int w, int h);
+#ifdef __cplusplus
+}
+#endif
 u32 NNSi_G2dBitReaderRead(NNSiG2dBitReader *reader, int bits);
 
 #endif

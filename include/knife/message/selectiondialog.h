@@ -48,6 +48,7 @@ static inline s16 ScaleSize(s16 value, s16 time) {
 
 extern "C" {
 void Knife_Message_selectionDialog_close(void *a);
+void Knife_Message_selectionDialog_doModal(void *dialog, u16 msgId, s32 a, u8 b, u8 c);
 BOOL Knife_Message_selectionDialog_isModal(const void *a);
 void Knife_Message_selectionDialog_stop(void *a);
 BOOL Knife_Message_selectionDialog_update_close(void *a);

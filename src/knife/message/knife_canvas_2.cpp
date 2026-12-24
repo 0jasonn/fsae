@@ -3,7 +3,71 @@
 #include "knife/message/knife_canvas.h"
 
 // Functions in this file (original names from the debug build):
-//   Knife_ClearContinuous (0x0209ffb8); NNSi_G2dBitReaderRead (0x0209ffec) is parked in scratch/agentE/nonmatching
+//   Knife_ClearAreaLine (0x0209fe2c), Knife_ClearContinuous (0x0209ffb8); NNSi_G2dBitReaderRead (0x0209ffec) is parked in scratch/agentE/nonmatching
+
+// Knife_ClearAreaLine (0x0209fe2c, original name from the debug build): fills the rectangle (x, y, w, h) of a char
+// canvas with one colour. The cells touched are cleared one by one with ClearChar, which gets the part of the cell
+// that lies inside the rectangle.
+void Knife_ClearAreaLine(const NNSG2dCharCanvas *canvas, int color, int x, int y, int w, int h) {
+    s32 cx;
+    s32 height;
+    s32 endX;
+    s32 bottom;
+    u8 *cell;
+    s32 bytes;
+    s32 yh;
+    u32 fill;
+    s32 cellY;
+    s32 endY;
+    s32 xw;
+    s32 right;
+    s32 top;
+    u8 *row;
+    s32 left;
+    s32 cellX;
+    s32 depth;
+    s32 rowStride;
+
+    xw = x + w;
+    yh = y + h;
+    fill = SpreadColor32(canvas, color);
+    cellY = y & ~7;
+    cellX = x & ~7;
+    endX = (xw + 7) & ~7;
+    endY = (yh + 7) & ~7;
+    bytes = Knife_CharBytes(canvas);
+    rowStride = canvas->rowStride * bytes;
+    depth = canvas->colorDepth;
+    row = (u8 *)canvas->pBits + bytes * ((cellY / 8) * canvas->rowStride + cellX / 8);
+
+    for (; cellY < endY; cellY += 8) {
+        if (cellY < y) {
+            top = y - cellY;
+        } else {
+            top = 0;
+        }
+        bottom = yh - cellY;
+        if (bottom > 8) {
+            bottom = 8;
+        }
+        height = bottom - top;
+        cell = row;
+        for (cx = cellX; cx < endX; cx += 8) {
+            if (cx < x) {
+                left = x - cx;
+            } else {
+                left = 0;
+            }
+            right = xw - cx;
+            if (right > 8) {
+                right = 8;
+            }
+            ClearChar(cell, left, top, right - left, height, fill, depth);
+            cell += bytes;
+        }
+        row += rowStride;
+    }
+}
 
 // Knife_ClearContinuous(NNSG2dCharCanvas const*, int) (0x0209ffb8): fills the whole canvas with one colour
 void Knife_ClearContinuous(const NNSG2dCharCanvas *canvas, int color) {
