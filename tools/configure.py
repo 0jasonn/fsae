@@ -156,7 +156,7 @@ class Project:
         if not config.exists():
             return []
         return [str(self.game_build / "thumb_imports" / f"{name}.o")
-                for name, _ in load_imports(config)]
+                for name, _, _ in load_imports(config)]
 
     def dsd_configs(self) -> list[str]:
         return self.delinks_files + self.relocs_files + self.symbols_files

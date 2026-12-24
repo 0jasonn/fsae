@@ -83,7 +83,7 @@ public:
 // Group select data (bss). data_0217f6dc is the slide object of the room list (a UIObject, its fields from 0x14 on
 // overlap data_0217f6f0, which the move_in stores address directly). data_0217f314 is the list panel object.
 extern u8 data_0217f6dc[];
-extern u8 data_0217f6f0[];
+extern u8 data_0217f6f0[0x7d4];
 extern UIObject data_0217eb2c[]; // one UIObject per room, stride 0x58
 extern u8 data_0217e6f0[];       // shared UI block, the list panel start is at 0xc4c, 0xc54 and 0xc58
 extern u8 data_021263cc[];       // text table, the pointer at 0x10 is the string of the room not found

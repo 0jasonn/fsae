@@ -43,21 +43,21 @@ def main():
     imports_path = Path(config).with_name("arm9i_thumb_imports.json")
     if imports_path.exists():
         imports = load_imports(imports_path)
-        # Separate output-less regions identify existing ARM9i Thumb entry points;
+        # Separate output-less regions identify existing ARM9i entry points;
         # they do not extend ARM9, its BSS, or the original ARM9i payload.
         regions = "".join(f"    ARM9I_THUMB_{i} : ORIGIN = 0x{address:08x}\n"
-                          for i, (_, address) in enumerate(imports))
+                          for i, (_, address, _) in enumerate(imports))
         if header.count("MEMORY {") != 1:
             raise ValueError("Expected one MEMORY block")
         header = header.replace("MEMORY {", "MEMORY {\n" + regions, 1)
         markers = "".join(
             f"    .arm9i_thumb_{i} : {{ {name}.o(.text) }} > ARM9I_THUMB_{i}\n"
-            for i, (name, _) in enumerate(imports))
+            for i, (name, _, _) in enumerate(imports))
         layout = markers + layout
         objects = Path(objects_path)
         object_dir = objects.parent / "thumb_imports"
         with objects.open("a", newline="\n") as out:
-            for name, _ in imports:
+            for name, _, _ in imports:
                 out.write(f'"{object_dir / (name + ".o")}"\n')
     lcf.write_text(header + sections + symbols + layout, newline="\n")
 

@@ -64,6 +64,22 @@ class ThumbImportTests(unittest.TestCase):
                         for section in elf.iter_sections()
                     ))  # SHF_ALLOC
 
+    def test_arm_entry_gets_arm_mapping_symbol(self):
+        with tempfile.TemporaryDirectory() as temp:
+            result, output = self.run_tool(
+                Path(temp), [{"name": "func_02187720", "address": "0x02187720", "mode": "arm"}])
+            self.assertEqual(result.returncode, 0, result.stderr)
+            with (output / "func_02187720.o").open("rb") as stream:
+                elf = ELFFile(stream)
+                symtab = elf.get_section_by_name(".symtab")
+                self.assertIsNone(symtab.get_symbol_by_name("$t"))
+                mapping = symtab.get_symbol_by_name("$a")[0]
+                function = symtab.get_symbol_by_name("func_02187720")[0]
+                self.assertEqual(function["st_value"], mapping["st_value"])
+                marker = elf.get_section(function["st_shndx"])
+                self.assertEqual(marker["sh_type"], "SHT_NOBITS")
+                self.assertEqual((marker["sh_size"], marker["sh_addralign"]), (4, 4))
+
     def test_rejects_invalid_configuration(self):
         cases = {
             "duplicate": [IMPORTS[0], IMPORTS[0]],
@@ -71,6 +87,8 @@ class ThumbImportTests(unittest.TestCase):
             "below payload": [{"name": "func_021870be", "address": "0x021870be"}],
             "at payload end": [{"name": "func_0218b840", "address": "0x0218b840"}],
             "name mismatch": [{"name": "func_021870c0", "address": "0x021870c2"}],
+            "unknown mode": [{**IMPORTS[0], "mode": "jazelle"}],
+            "misaligned arm": [{"name": "func_021870c2", "address": "0x021870c2", "mode": "arm"}],
             "extra key": [{**IMPORTS[0], "size": 2}],
         }
         with tempfile.TemporaryDirectory() as temp:

@@ -463,11 +463,7 @@ src/sdk/runtime/runtime_fp_init.c:
 
 src/sdk/fatfs/fatfs_guarded_calls.c:
     complete
-    .text       start:0x0200de08 end:0x0200de28
-
-src/sdk/fatfs/fatfs_guarded_calls_2.c:
-    complete
-    .text       start:0x0200de4c end:0x0200dedc
+    .text       start:0x0200de08 end:0x0200dedc
 
 src/sdk/rtc/rtc_extra_callback.c:
     complete
@@ -4801,6 +4797,10 @@ src/game/eff_white_in.cpp:
     complete
     .text       start:0x0209ba94 end:0x0209bad8
 
+src/game/eff_update.cpp:
+    complete
+    .text       start:0x0209bad8 end:0x0209bbb4
+
 src/knife/subtask/subtask_init.cpp:
     complete
     .text       start:0x0209bbb4 end:0x0209bcf4
@@ -5723,6 +5723,10 @@ src/ui/nameentryui_checkspace.cpp:
 src/ui/nameentry_7.cpp:
     complete
     .text       start:0x020af380 end:0x020af548
+
+src/ui/nameentry_update.cpp:
+    complete
+    .text       start:0x020af548 end:0x020af7ec
 
 src/ui/nameentry_10.cpp:
     complete
@@ -7043,6 +7047,10 @@ src/knife/app/knife_power_5.cpp:
 src/knife/app/bootinfo.cpp:
     complete
     .text       start:0x020c83b8 end:0x020c83dc
+
+src/knife/app/savefile_error.cpp:
+    complete
+    .text       start:0x020c8724 end:0x020c8998
 
 src/knife/app/terminateinfo.cpp:
     complete
