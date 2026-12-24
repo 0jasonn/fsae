@@ -14,7 +14,6 @@ void *RectSlot_init(void *self);
 void *CtrlItem_init(void *self);
 void *lobby_msgObj_init(void *self);
 void *RectSlot3_init(void *self);
-void *func_020bbf54(void *self);
 void *RectSpan_clear(void *self);
 
 void *UiObj_ba71c_create(void *holder);

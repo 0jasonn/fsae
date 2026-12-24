@@ -2228,7 +2228,7 @@ src/actor/enemy/em2b.cpp:
 
 src/actor/enemy/em2c.cpp:
     complete
-    .text       start:0x02033290 end:0x020340a8
+    .text       start:0x02033290 end:0x02034124
 
 src/actor/enemy/set1st.cpp:
     complete
@@ -5728,6 +5728,10 @@ src/ui/nameentry_update.cpp:
     complete
     .text       start:0x020af548 end:0x020af7ec
 
+src/ui/nameentry_loadscreen.cpp:
+    complete
+    .text       start:0x020af8c8 end:0x020af978
+
 src/ui/nameentry_10.cpp:
     complete
     .text       start:0x020af978 end:0x020afa1c
@@ -5966,7 +5970,7 @@ src/ui/widget/pane_f.cpp:
 
 src/ui/widget/window_visit.cpp:
     complete
-    .text       start:0x020b5d48 end:0x020b5e48
+    .text       start:0x020b5d48 end:0x020b5ec4
 
 src/ui/widget/window_frames.cpp:
     complete
@@ -6327,6 +6331,10 @@ src/ui/widget/ctrl_row_label.cpp:
 src/ui/widget/ctrl_find.cpp:
     complete
     .text       start:0x020bbe50 end:0x020bbf54
+
+src/ui/widget/res_player_pool_init.cpp:
+    complete
+    .text       start:0x020bbf54 end:0x020bbfd0
 
 src/ui/widget/ctrl_loadbg.cpp:
     complete

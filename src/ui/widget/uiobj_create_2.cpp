@@ -1,4 +1,5 @@
 #include "engine/functions.h"
+#include "ui/widget/res_player_pool.h"
 #include "ui/widget/uiobj_create.h"
 #include "ui/widget/rect_create_2.h"
 
@@ -67,7 +68,7 @@ void *UiObj_bcde4_create(void *holder) {
     if (obj == NULL) {
         return obj;
     }
-    return func_020bbf54(obj);
+    return ResPlayerPool_init(obj);
 null:
     return NULL;
 }

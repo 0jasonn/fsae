@@ -8,7 +8,7 @@
 // Actor em2c: Em2c, em2c_normal, em2c_knockback, em2c_type0, em2c_type0_init_033378, em2c_type0_1stDemoWait_0333f0,
 // type0_1stMove, type0_2ndDemoWait, em2c_type0_2ndMove_0335b0, type0_3rdDemoWait, type0_3rdMove, type0_Die,
 // em2c_type1, em2c_type1_init_033744, type1_appear, type1_lift, em2c_type1_move, em2c_type1_vanish,
-// em2c_type1_wait_033b38, em2c_type2, em2c_type3, em2c_type4, em2c_leverMove.
+// em2c_type1_wait_033b38, em2c_type2, em2c_type3, em2c_type4, em2c_leverMove, em2c_setdist.
 
 typedef struct Vars_Em2c {
     /* 00 */ u8 unk_00[0x6e];
@@ -465,5 +465,21 @@ void em2c_leverMove(Entity *e) {
         em2c_leverTimers[V(e)->side]--;
     } else {
         V(e)->pushCount = 0;
+    }
+}
+
+// em2c_setdist (0x020340a8): the distance the lever has been pushed; every 4 (or 8) pixels lower the lock value
+void em2c_setdist(Entity *e) {
+    if (V(e)->side != 0) {
+        V(e)->pushProgress = e->x.HALF.HI - V(e)->homeX;
+    } else {
+        V(e)->pushProgress = V(e)->homeX - e->x.HALF.HI;
+    }
+    if (e->parent->action == 4) {
+        VL(V(e)->lockEntity)->lockValue -= (u16)((V(e)->pushProgress - V(e)->unk_73) >> 2);
+        V(e)->unk_73 = V(e)->pushProgress & 0xfffc;
+    } else {
+        VL(V(e)->lockEntity)->lockValue -= (u16)((V(e)->pushProgress - V(e)->unk_73) >> 3);
+        V(e)->unk_73 = V(e)->pushProgress & 0xfff8;
     }
 }

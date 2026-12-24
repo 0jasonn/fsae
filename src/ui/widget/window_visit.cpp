@@ -1,4 +1,5 @@
 #include "engine/functions.h"
+#include "ui/widget/tilebuf.h"
 #include "ui/widget/pane.h"
 #include "ui/widget/rectangle_query.h"
 
@@ -47,4 +48,24 @@ extern "C" void Window_visit(Pane *self, void *arg) {
         Window_visitQuadFrame(self, arg, &extents);
         break;
     }
+}
+
+static inline void setPair(s16 *v, s16 first, s16 second) {
+    v[0] = first;
+    v[1] = second;
+}
+
+// Window_fillContent(self, buffer, ofs, extents) (0x020b5e48, provisional name): slot 4 of the Window vtable
+// (drawContent). Fills the pane rectangle inside the frame extents with the tile of the window
+extern "C" void Window_fillContent(Pane *self, void *buffer, const s16 *ofs, const s16 *extents) {
+    u16 tile = self->id1e;
+    s16 pos[2];
+    s16 size[2];
+
+    if ((tile & 0x8000) == 0) {
+        return;
+    }
+    setPair(size, self->sizeX - extents[0] - extents[1], self->sizeY - extents[2] - extents[3]);
+    setPair(pos, ofs[0] + extents[0], ofs[1] + extents[2]);
+    TileBuffer_fillRect(buffer, pos, size, tile);
 }

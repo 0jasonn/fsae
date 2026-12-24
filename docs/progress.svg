@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 1064" width="960" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">
 <rect width="100%" height="100%" fill="#0d1117" rx="6"/>
-<text x="12" y="24" fill="#e6edf3" font-size="17" font-weight="600">Four Swords Anniversary Edition (EUR) ARM9: 5046 / 5456 functions decompiled (92.5%, 81.7% of code)</text>
+<text x="12" y="24" fill="#e6edf3" font-size="17" font-weight="600">Four Swords Anniversary Edition (EUR) ARM9: 5050 / 5456 functions decompiled (92.6%, 81.7% of code)</text>
 <rect x="12" y="34" width="12" height="12" fill="#3fb950" rx="2"/><text x="29" y="44" fill="#8b949e" font-size="12">Decompiled (C++)</text>
 <rect x="202" y="34" width="12" height="12" fill="#d29922" rx="2"/><text x="219" y="44" fill="#8b949e" font-size="12">Hand-written assembly (.s)</text>
 <rect x="392" y="34" width="12" height="12" fill="#58a6ff" rx="2"/><text x="409" y="44" fill="#8b949e" font-size="12">TwlSDK / runtime</text>
@@ -77,9 +77,7 @@
 <rect x="682.64" y="210" width="15.51" height="12" fill="#30363d"/>
 <rect x="698.15" y="210" width="261.85" height="12" fill="#3fb950"/>
 <rect x="0.00" y="224" width="960.00" height="12" fill="#3fb950"/>
-<rect x="0.00" y="238" width="456.34" height="12" fill="#3fb950"/>
-<rect x="456.34" y="238" width="10.69" height="12" fill="#30363d"/>
-<rect x="467.02" y="238" width="44.82" height="12" fill="#3fb950"/>
+<rect x="0.00" y="238" width="511.84" height="12" fill="#3fb950"/>
 <rect x="511.84" y="238" width="41.02" height="12" fill="#30363d"/>
 <rect x="552.86" y="238" width="407.14" height="12" fill="#3fb950"/>
 <rect x="0.00" y="252" width="960.00" height="12" fill="#3fb950"/>
@@ -297,8 +295,8 @@
 <rect x="100.74" y="868" width="170.99" height="12" fill="#3fb950"/>
 <rect x="271.73" y="868" width="133.76" height="12" fill="#30363d"/>
 <rect x="405.49" y="868" width="167.89" height="12" fill="#3fb950"/>
-<rect x="573.38" y="868" width="34.13" height="12" fill="#30363d"/>
-<rect x="607.51" y="868" width="352.49" height="12" fill="#3fb950"/>
+<rect x="573.38" y="868" width="18.96" height="12" fill="#30363d"/>
+<rect x="592.34" y="868" width="367.66" height="12" fill="#3fb950"/>
 <rect x="0.00" y="882" width="11.20" height="12" fill="#3fb950"/>
 <rect x="11.20" y="882" width="10.34" height="12" fill="#30363d"/>
 <rect x="21.55" y="882" width="90.32" height="12" fill="#3fb950"/>
@@ -314,9 +312,7 @@
 <rect x="214.01" y="896" width="25.17" height="12" fill="#30363d"/>
 <rect x="239.17" y="896" width="33.44" height="12" fill="#3fb950"/>
 <rect x="272.61" y="896" width="266.83" height="12" fill="#30363d"/>
-<rect x="539.44" y="896" width="372.32" height="12" fill="#3fb950"/>
-<rect x="911.76" y="896" width="10.69" height="12" fill="#30363d"/>
-<rect x="922.44" y="896" width="37.56" height="12" fill="#3fb950"/>
+<rect x="539.44" y="896" width="420.56" height="12" fill="#3fb950"/>
 <rect x="0.00" y="910" width="99.65" height="12" fill="#3fb950"/>
 <rect x="99.65" y="910" width="75.50" height="12" fill="#30363d"/>
 <rect x="175.15" y="910" width="34.13" height="12" fill="#3fb950"/>
@@ -347,9 +343,7 @@
 <rect x="67.09" y="938" width="19.99" height="12" fill="#30363d"/>
 <rect x="87.08" y="938" width="53.09" height="12" fill="#3fb950"/>
 <rect x="140.17" y="938" width="10.34" height="12" fill="#30363d"/>
-<rect x="150.52" y="938" width="22.41" height="12" fill="#3fb950"/>
-<rect x="172.92" y="938" width="10.69" height="12" fill="#30363d"/>
-<rect x="183.61" y="938" width="455.40" height="12" fill="#3fb950"/>
+<rect x="150.52" y="938" width="488.49" height="12" fill="#3fb950"/>
 <rect x="639.01" y="938" width="82.39" height="12" fill="#30363d"/>
 <rect x="721.40" y="938" width="238.60" height="12" fill="#3fb950"/>
 <rect x="0.00" y="952" width="130.27" height="12" fill="#3fb950"/>

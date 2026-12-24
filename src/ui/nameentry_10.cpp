@@ -4,7 +4,6 @@
 
 // Functions in this file (original names from the debug build):
 //   nameEntryUIView::jpMojiCheck(unsigned short) (0x020af978)
-// nameEntryUIView::loadScreen (0x020af8c8) is parked in scratch/agentF/nonmatching/nameEntryUIView_loadScreen.cpp
 
 extern "C" {
 s32 nameEntryUIView_IsDakuonConvertable(void *self, u16 ch);

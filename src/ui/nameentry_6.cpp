@@ -1,4 +1,5 @@
 #include "engine/functions.h"
+#include "ui/nameentryui.h"
 #include "global.h"
 #include "types.h"
 #include "knife/subtask/subtask.h"
@@ -7,7 +8,6 @@
 //   nameEntryUIView::backspace() (0x020af104), nameEntryUIView_changeCharSet nameEntryUIView_changeCharSet (0x020af17c)
 
 extern "C" {
-void nameEntryUIView_loadScreen(void *self);
 void nameEntryUIView_keybord_disp(void *self);
 }
 
