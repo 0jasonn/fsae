@@ -17,7 +17,7 @@ s32 Menu_HandleInput(MenuWork *menu, MenuInput *input) {
     MenuEvent event;
     s32 handled;
 
-    handled = func_020ba9a4(menu->unk_358, &event, input);
+    handled = Ctrl_handleInput(menu->unk_358, &event, input);
     if (handled != 0) {
         switch (event.kind) {
         case 1:

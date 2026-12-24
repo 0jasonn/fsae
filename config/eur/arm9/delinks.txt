@@ -6240,6 +6240,10 @@ src/ui/widget/ctrl_setlist.cpp:
     complete
     .text       start:0x020ba948 end:0x020ba9a4
 
+src/ui/widget/ctrl_input.cpp:
+    complete
+    .text       start:0x020ba9a4 end:0x020bac20
+
 src/ui/widget/slider_ctrl.cpp:
     complete
     .text       start:0x020bac20 end:0x020bacb8

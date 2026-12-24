@@ -25,7 +25,7 @@ typedef struct MenuInput {
     /* 06 */ u8 flag6; // it was lifted in this frame
 } MenuInput;
 
-// Event filled in by func_020ba9a4: a kind and a value.
+// Event filled in by Ctrl_handleInput: a kind and a value.
 typedef struct MenuEvent {
     /* 00 */ u16 kind;
     /* 02 */ u16 value;
@@ -203,7 +203,7 @@ typedef struct MenuViewState {
 } MenuViewState;
 
 extern "C" {
-s32 func_020ba9a4(void *obj, MenuEvent *event, MenuInput *input);
+s32 Ctrl_handleInput(void *obj, MenuEvent *event, MenuInput *input);
 extern u8 data_02127178[]; // the resource path "manual"
 void Menu_LoadManual(void *menu, s32 lang);
 void Menu_InitPool(MenuPool *pool, s32 value);
