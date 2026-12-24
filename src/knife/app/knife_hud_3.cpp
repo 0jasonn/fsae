@@ -183,3 +183,19 @@ void Knife_Hud_HudManager_transferUnactiveEquipIconBasePalette(Knife::Hud::HudMa
     app = KnifeApp_getInstance();
     CgPalletSet((u16 *)KnifeApp_getZeldaResource_08ddcc(app, row + flag), 0x14, 1);
 }
+
+// Knife_Hud_HudManager_updateEquipIcon (0x0209ede0): writes the equipment icons of the wireless or single play HUD,
+// then advances the two interpolations
+void Knife_Hud_HudManager_updateEquipIcon(Knife::Hud::HudManager *self, s32 mode) {
+    KnifeHudVars *v = (KnifeHudVars *)self;
+    s32 i;
+
+    if (KnifeApp_isWirelessMode(KnifeApp_getInstance())) {
+        Knife_Hud_HudManager_updateEquipIcon_wireless(self, mode);
+    } else {
+        Knife_Hud_HudManager_updateEquipIcon_single(self, mode);
+    }
+    for (i = 0; i < 2; i++) {
+        KnifeHudInterp_step(&v->interp[i], v->field6c);
+    }
+}

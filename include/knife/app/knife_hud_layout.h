@@ -76,6 +76,7 @@ extern const u32 *const data_0211c700[];
 extern "C" void Knife_Hud_HudManager_updateEquipIcon(Knife::Hud::HudManager *self, s32 mode);
 extern "C" s32 Knife_Hud_HudManager_getIconSlot(const Knife::Hud::HudManager *self, int player);
 extern "C" void Knife_Hud_HudManager_updateEquipIcon_single(Knife::Hud::HudManager *self, s32 mode);
+extern "C" void Knife_Hud_HudManager_updateEquipIcon_wireless(Knife::Hud::HudManager *self, s32 mode);
 extern "C" void Knife_Hud_HudManager_updateStatusUp(Knife::Hud::HudManager *self, s32 mode);
 extern "C" void Knife_Hud_HudManager_updateCall(Knife::Hud::HudManager *self, s32 mode);
 extern "C" void Knife_Hud_HudManager_updateGameOver(Knife::Hud::HudManager *self, s32 mode);
@@ -122,6 +123,35 @@ static inline void KnifeHudInterp_set(KnifeHudInterp *interp, const VecFx32 &a, 
         interp->value = interp->b;
     } else {
         interp->value = interp->a;
+    }
+}
+
+static inline s32 clampValue(s32 value, s32 low, s32 high) {
+    if (value < low) {
+        return low;
+    }
+    if (value > high) {
+        return high;
+    }
+    return value;
+}
+
+static inline s32 addClamp(const s32 &time, const s32 &step) {
+    return clampValue(time + step, 0, 0x1000);
+}
+
+// Knife::Interp<VecFx32>::step (inline in the original): advances the time by step (clamped to 0x1000) and computes
+// the value; nothing happens once the time is 0x1000. The step is taken by reference.
+static inline void KnifeHudInterp_step(KnifeHudInterp *interp, const s32 &step) {
+    if (interp->t < 0x1000) {
+        interp->t = addClamp(interp->t, step);
+        if (interp->fn != NULL) {
+            interp->value = ((KnifeInterpRefFn)interp->fn)(interp->a, interp->b, interp->t);
+        } else if (interp->t >= 0x1000) {
+            interp->value = interp->b;
+        } else {
+            interp->value = interp->a;
+        }
     }
 }
 

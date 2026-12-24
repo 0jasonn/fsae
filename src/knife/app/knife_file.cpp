@@ -1,4 +1,5 @@
 #include "engine/functions.h"
+#include "engine/sound/m4a.h"
 #include "global.h"
 #include "types.h"
 #include "knife/app/knife_file_2.h"
@@ -6,7 +7,8 @@
 // Knife file loader (module knife_file). Address -> name:
 //   0x0208c6b4 to 0x0208c7ac: Knife::File::Entity constructor, destructors, field accessors and sync
 //   0x0208c7ac to 0x0208cb74: Knife::File::Entity::read, the List dtors and the Knife::File::System loader
-//   0x0208cb74 to 0x0208ccc8: func_0208cb74 and the m4a wave data registry (Lock/Unlock/Regist/ReleaseWaveData)
+//   0x0208cb74 to 0x0208cda4: func_0208cb74, the m4a wave data registry (Lock/Unlock/Regist/ReleaseWaveData) and
+//   m4aLoadingCheck
 // func_0208cb74 keeps its name because functions.h declares it.
 // The List dtors stay plain extern "C" functions: their D0/D1 mangled names cannot be resolved to symbols.txt yet.
 
@@ -257,7 +259,6 @@ void m4aUnlockWaveData(u16 id) {
 }
 
 // m4aRegistWaveData (0x0208cc38): stores the wave data in slot 2 * index + which and marks it registered
-extern "C" void m4aRegistWaveData(s32 index, s32 which, const void *waveData);
 void m4aRegistWaveData(s32 index, s32 which, const void *waveData) {
     Knife::File::SlotInfo *slot;
 
@@ -288,3 +289,40 @@ void m4aReleaseWaveData(s32 index, s32 which) {
     func_0208e188(data_021762b8[slot].waveData);
     data_021762b8[slot].waveData = NULL;
 }
+
+// m4aLoadingCheck (0x0208ccc8): polls the two wave files of a sound group. TRUE when the group has nothing to load or
+// both files have been read; then their data is registered as the group's wave data and the loaders are released.
+#pragma opt_propagation off
+BOOL m4aLoadingCheck(s32 group) {
+    s32 first;
+    Knife::File::Entity *none = NULL;
+    Knife::File::Entity **table = data_02176278;
+    s32 index;
+    s32 i;
+    s32 second;
+    index = group - 0x1ea;
+    first = index * 2;
+    if (table[first] == NULL && table[second = first + 1] == NULL) {
+        return TRUE;
+    }
+    if (table[first] != NULL && !Knife_File_Entity_isReadDone(table[first])) {
+        return FALSE;
+    }
+    second = first + 1;
+    if (table[second] != NULL && !Knife_File_Entity_isReadDone(table[second])) {
+        return FALSE;
+    }
+    if (table[first] != NULL) {
+        m4aRegistWaveData(index, 0, (const void *)Knife_File_Entity_getField54(table[first]));
+    }
+    if (table[second] != NULL) {
+        m4aRegistWaveData(index, 1, (const void *)Knife_File_Entity_getField54(table[second]));
+    }
+    i = 0;
+    do {
+        Knife::File::System::release(table[first + i]);
+        table[first + i] = none;
+    } while (++i < 2);
+    return TRUE;
+}
+#pragma opt_propagation reset

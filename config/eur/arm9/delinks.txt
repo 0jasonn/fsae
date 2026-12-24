@@ -4193,7 +4193,7 @@ src/knife/sound/knife_sound.cpp:
 
 src/knife/app/knife_file.cpp:
     complete
-    .text       start:0x0208c6b4 end:0x0208ccc8
+    .text       start:0x0208c6b4 end:0x0208cda4
 
 src/engine/sound/m4a.cpp:
     complete
@@ -4864,7 +4864,7 @@ src/knife/subtask/subtask_5.cpp:
 
 src/game/set6c.cpp:
     complete
-    .text       start:0x0209de18 end:0x0209dec0
+    .text       start:0x0209de18 end:0x0209df50
 
 src/knife/app/knife_hud.cpp:
     complete
@@ -4888,7 +4888,7 @@ src/knife/app/knife_hud_speedup.cpp:
 
 src/knife/app/knife_hud_3.cpp:
     complete
-    .text       start:0x0209eb3c end:0x0209ede0
+    .text       start:0x0209eb3c end:0x0209eef4
 
 src/knife/app/knife_hud_interp.cpp:
     complete
@@ -5874,7 +5874,7 @@ src/ui/lobby_9.cpp:
 
 src/ui/lobby_8.cpp:
     complete
-    .text       start:0x020b3ea0 end:0x020b3ea8
+    .text       start:0x020b3ea0 end:0x020b3fcc
 
 src/ui/lobby_4.cpp:
     complete
