@@ -2827,6 +2827,10 @@ src/game/backup_9.cpp:
     complete
     .text       start:0x02056478 end:0x0205657c
 
+src/game/backup_media_verify.cpp:
+    complete
+    .text       start:0x0205657c end:0x020565e8
+
 src/game/backup_2.cpp:
     complete
     .text       start:0x020565e8 end:0x02056738
@@ -4013,11 +4017,7 @@ src/actor/object/tama06_rlarge.cpp:
 
 src/actor/object/tama06_2.cpp:
     complete
-    .text       start:0x0207f120 end:0x0207f290
-
-src/actor/object/tama06_3.cpp:
-    complete
-    .text       start:0x0207f31c end:0x0207f488
+    .text       start:0x0207f120 end:0x0207f488
 
 src/actor/object/tama07.cpp:
     complete
@@ -4490,6 +4490,10 @@ src/knife/comm/wm_mp.cpp:
 src/knife/comm/wirelessmanager_2.cpp:
     complete
     .text       start:0x02092590 end:0x020925e8
+
+src/knife/comm/wirelessmanager_scanresult.cpp:
+    complete
+    .text       start:0x020925e8 end:0x02092758
 
 src/knife/comm/wm_result.cpp:
     complete
@@ -5037,7 +5041,11 @@ src/knife/message/seldialog_2.cpp:
 
 src/knife/message/selectiondialog_2.cpp:
     complete
-    .text       start:0x020a1d08 end:0x020a1d78
+    .text       start:0x020a1c60 end:0x020a1d78
+
+src/knife/message/selectiondialog_clearframe.cpp:
+    complete
+    .text       start:0x020a1ebc end:0x020a1fbc
 
 src/knife/message/seldialog.cpp:
     complete
@@ -5679,6 +5687,10 @@ src/knife/comm/knifecomm_2.cpp:
 src/ui/nameentry.cpp:
     complete
     .text       start:0x020ae558 end:0x020ae634
+
+src/ui/nameentry_will_appear.cpp:
+    complete
+    .text       start:0x020ae634 end:0x020ae72c
 
 src/ui/nameentry_keybord_disp.cpp:
     complete
@@ -6911,6 +6923,10 @@ src/knife/message/canvas_cell_fill.cpp:
 src/engine/record_init.cpp:
     complete
     .text       start:0x020c5dd8 end:0x020c5e00
+
+src/knife/message/char_canvas_draw_char.cpp:
+    complete
+    .text       start:0x020c5e00 end:0x020c5f1c
 
 src/engine/record_init_table.cpp:
     complete

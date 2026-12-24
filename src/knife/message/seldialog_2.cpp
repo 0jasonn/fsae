@@ -24,7 +24,7 @@ extern "C" void Knife_Message_selectionDialog_doModal(void *dialog, u16 msgId, s
     self->timer = 0;
     *(s16 *)((u8 *)self + 0x6c) = 0x10;
     self->speed = 0x200;
-    *(s16 *)((u8 *)self + 0x6e) = a;
+    self->offsetY = a;
     if (*((u8 *)scrn + 0x12) & 1) {
         frame = (u8 *)KnifeApp_getZeldaResource_08dde0(KnifeApp_getInstance(), &frameSize, 0x200 - 0x4a);
         self->unk_78 = table.v[*((u8 *)scrn + 0x17)];

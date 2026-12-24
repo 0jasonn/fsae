@@ -31,7 +31,7 @@ extern "C" void Knife_Message_TextRenderer_onReadPlainText(Knife::Message::TextR
     }
     do {
         u8 *slot = (u8 *)self->target + self->unk_b8;
-        s32 width = func_020c5e00((u8 *)self->target + 4, app, self->unk_b0, self->unk_b4, slot[0x60], (u16)ch);
+        s32 width = NNS_G2dCharCanvasDrawChar((u8 *)self->target + 4, app, self->unk_b0, self->unk_b4, slot[0x60], (u16)ch);
         self->unk_b0 += width + self->unk_98;
         ch = copy.readFirstCharacterAndStep(0);
     } while (ch != 0);

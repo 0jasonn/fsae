@@ -2,6 +2,9 @@
 #define UI_NAMEENTRYUI_H
 
 #include "types.h"
+#include "ui/widget/uiobject.h"
+
+class nameEntryUIView;
 
 typedef struct NameEntryLoadTable {
     u16 entry[3];
@@ -9,11 +12,14 @@ typedef struct NameEntryLoadTable {
 
 extern const NameEntryLoadTable data_020deb88;
 extern u8 data_02180cbc[];
+extern u8 data_0212510c[]; // text render scene of the name entry screen
 
 extern "C" {
 void nameEntryUIView_updateScreen(void *self, s32 mode);
 void nameEntryUIView_loadScreen(void *self);
 void nameEntryUIView_moveOut(void *self);
+UIPos2 nameEntryUIView_getPosFromSelIndex(void *self);
+void nameEntryUIView_viewWillApper(nameEntryUIView *self);
 void nameEntryUIView_pushAKey(void *self);
 }
 

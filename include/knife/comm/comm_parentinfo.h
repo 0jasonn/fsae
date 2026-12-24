@@ -44,4 +44,6 @@ extern "C" {
 void *Knife_Comm_ParentInfo_ParentInfo(void *self);
 }
 
+extern char data_0211b0a4[]; // ParentInfo vtable (rodata)
+
 #endif

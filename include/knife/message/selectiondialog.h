@@ -17,13 +17,24 @@ typedef struct KnifeSelectDialog {
     u8 unk_68;
     u8 unk_69;
     u8 unk_6a;
-    u8 unk_6b[0x70 - 0x6b];
+    u8 unk_6b[0x6e - 0x6b];
+    s16 offsetY;        // 0x6e: y of the frame (tiles)
     s16 unk_70;
     s16 unk_72;
     s16 timer;          // 0x74: animation time, 0x1000 when complete
     s16 speed;          // 0x76
     u32 unk_78;
 } KnifeSelectDialog;
+
+// Half the frame size with its border, in tiles
+static inline s32 HalfCells(s16 size) {
+    return size / 2 + 1;
+}
+
+// Frame size at the animation time (0x1000: full size)
+static inline s16 ScaleSize(s16 value, s16 time) {
+    return (value * time) >> 12;
+}
 
 extern "C" {
 void Knife_Message_selectionDialog_close(void *a);

@@ -146,7 +146,7 @@ void func_02086168(Entity *e);
 void func_020841b0(Entity *e);
 void TileMap_FillSequential(void *screen, s32 width, s32 height, s32 x, s32 y, s32 pitch, s32 tile, s32 palette);
 s32 NNS_G2dArrangeOBJ2DRect(void *cell, s32 a, s32 b, s32 c, s32 d, s32 flag, s32 e);
-s32 func_020c5e00(void *font, void *canvas, s32 x, s32 y, s32 palette, s32 ch);
+s32 NNS_G2dCharCanvasDrawChar(const void *canvas, void *font, s32 x, s32 y, s32 palette, u16 ch);
 void func_0218a860(s32 arg);
 void func_0208530c(Entity *e, s32 speed, u8 direction, u16 wallFlags); // thumb, no original name
 int func_02085a88(Entity *a, Entity *b, s32 w, s32 h); // thumb, overlap test of two entities

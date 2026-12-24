@@ -46,7 +46,7 @@ typedef struct KnifeMsgTextPlain {
 // Text renderer fields used by onReadPlainText
 typedef struct KnifeTextRenderPlain {
     u8 unk_00[0x04];
-    u8 sub[0x14];       // 0x04: object passed to func_020c5e00
+    u8 sub[0x14];       // 0x04: object passed to NNS_G2dCharCanvasDrawChar
     void *table;        // 0x18: set to data_020de5cc
     u8 unk_1c[0x30 - 0x1c];
     s16 posX;           // 0x30
@@ -73,7 +73,7 @@ void Knife_Message_TextRender_onReadPlainText(void *a, const void *text) {
     field = KnifeApp_getField20Address(KnifeApp_getInstance());
     self->table = data_020de5cc;
     *(u32 *)data_0217d354 = self->flag78;
-    advance = (s16)func_020c5e00((u8 *)self + 4, field, self->posX, self->posY, 1, (u16)ch);
+    advance = (s16)NNS_G2dCharCanvasDrawChar((u8 *)self + 4, field, self->posX, self->posY, 1, (u16)ch);
     self->flag84 = 1;
     self->posX = self->posX + advance;
 }

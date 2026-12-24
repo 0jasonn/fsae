@@ -25,7 +25,7 @@ void Knife_Message_MessageTextRender_onReadPlainText(Knife::Message::MessageText
     field = KnifeApp_getField20Address(KnifeApp_getInstance());
     *(const char **)((u8 *)self + 0x20) = data_020de464;
     *(u32 *)(data_0217d350 + 4) = ((KNIFE_MSGSYS *)self->sceneInfo)->unk_2b[0];
-    advance = (s16)func_020c5e00(&self->canvas, field, self->offsetX, self->offsetY + (s8)self->field35, 1, (u16)ch);
+    advance = (s16)NNS_G2dCharCanvasDrawChar(&self->canvas, field, self->offsetX, self->offsetY + (s8)self->field35, 1, (u16)ch);
     self->field36 = 1;
     self->offsetX = self->offsetX + advance;
     msg = (KNIFE_MSGSYS *)self->sceneInfo;
