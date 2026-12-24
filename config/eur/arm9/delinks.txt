@@ -3695,6 +3695,10 @@ src/actor/object/set52.cpp:
     complete
     .text       start:0x02070598 end:0x02070758
 
+src/actor/object/set53_init.cpp:
+    complete
+    .text       start:0x02070758 end:0x02070850
+
 src/actor/object/set53_move2.cpp:
     complete
     .text       start:0x020709fc end:0x02070dbc
@@ -4727,7 +4731,7 @@ src/knife/subtask/subtask_work_hex.cpp:
 
 src/knife/subtask/subtask_char_tile.cpp:
     complete
-    .text       start:0x0209aeb8 end:0x0209b078
+    .text       start:0x0209aeb8 end:0x0209b1e0
 
 src/game/bg_char_region.cpp:
     complete
@@ -4807,8 +4811,8 @@ src/game/eff_update.cpp:
 
 src/knife/subtask/subtask_init.cpp:
     complete
-    .text       start:0x0209bbb4 end:0x0209bcf4
-    .data       start:0x0211c5c4 end:0x0211c68c
+    .text       start:0x0209bbb4 end:0x0209be84
+    .data       start:0x0211c5c4 end:0x0211c69c
 
 src/knife/subtask/subtask_cell.cpp:
     complete
@@ -6239,6 +6243,10 @@ src/ui/widget/rect_group_slot.cpp:
 src/ui/widget/ctrl_entry.cpp:
     complete
     .text       start:0x020b9fac end:0x020ba004
+
+src/ui/widget/ctrl_item_init.cpp:
+    complete
+    .text       start:0x020ba004 end:0x020ba0d0
 
 src/ui/widget/uiobj_create.cpp:
     complete

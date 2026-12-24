@@ -3019,7 +3019,7 @@ _Z10set52_initP9OBJ_WORK_ kind:function(arm,size=0xc0) addr:0x02070598
 _Z10set52_moveP9OBJ_WORK_ kind:function(arm,size=0xc0) addr:0x02070658
 _Z9set52_endP9OBJ_WORK_ kind:function(arm,size=0x24) addr:0x02070718
 _Z5Set52P9OBJ_WORK_ kind:function(arm,size=0x1c) addr:0x0207073c
-set53_init kind:function(arm,size=0xf8) addr:0x02070758
+_Z10set53_initP9OBJ_WORK_ kind:function(arm,size=0xf8) addr:0x02070758
 set53_move kind:function(arm,size=0x1ac) addr:0x02070850
 _Z11set53_move2P9OBJ_WORK_ kind:function(arm,size=0x3c0) addr:0x020709fc
 Knife_Single_SinglePlay_dtor_SinglePlay kind:function(arm,size=0x14) addr:0x02070dbc
@@ -12674,7 +12674,7 @@ data_0211c168 kind:data(any) addr:0x0211c168
 @635 kind:data(any) addr:0x0211c650 local
 @636 kind:data(any) addr:0x0211c664 local
 @637 kind:data(any) addr:0x0211c678 local
-data_0211c68c kind:data(any) addr:0x0211c68c
+@2330 kind:data(any) addr:0x0211c68c local
 data_0211c69c kind:data(any) addr:0x0211c69c
 data_0211c6a4 kind:data(any) addr:0x0211c6a4
 data_0211c6a8 kind:data(any) addr:0x0211c6a8

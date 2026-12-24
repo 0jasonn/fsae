@@ -9,6 +9,7 @@
 
 extern "C" {
 
+void RectObj_init(void *self);
 void *RectObjLink2_initCopy(void *self);
 void *RectSlot_init(void *self);
 void *CtrlItem_init(void *self);

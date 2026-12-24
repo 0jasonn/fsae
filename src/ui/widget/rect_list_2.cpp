@@ -1,4 +1,5 @@
 #include "engine/functions.h"
+#include "ui/widget/uiobj_create.h"
 #include "engine/heap_vcall.h"
 #include "global.h"
 #include "types.h"
@@ -15,7 +16,6 @@ typedef void (*RectSlot3Fn)(void *self, void *arg, void *arg2);
 
 extern u8 data_02126dc4[];
 
-extern "C" void RectObj_init(void *self);
 extern "C" void RectObj_noop(void *self, void *arg);
 extern "C" BOOL RectObj_updateBoundsCheck(void *self, s16 *pos);
 extern "C" void Table_setValueB(void *owner, void *value, s32 kind);

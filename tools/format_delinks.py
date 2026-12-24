@@ -1,6 +1,7 @@
 #!/usr/bin/env python
 
 import copy
+import os
 
 from pathlib import Path
 from dataclasses import dataclass, field
@@ -183,7 +184,13 @@ def main():
     for delinks_path in config_path.rglob("delinks.txt"):
         delinks = Delinks(delinks_path)
         delinks.sort()
-        delinks_path.write_text(delinks.to_txt())
+        text = delinks.to_txt()
+        # This runs next to dsd in the build, which reads the same files: leave a sorted file alone and swap a changed
+        # one in whole, so that dsd never sees a partly written file.
+        if text.encode() != delinks_path.read_bytes():
+            temp = delinks_path.with_suffix(".tmp")
+            temp.write_text(text, newline="\n")
+            os.replace(temp, delinks_path)
 
 
 if __name__ == "__main__":

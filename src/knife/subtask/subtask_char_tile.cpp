@@ -1,4 +1,7 @@
 #include "engine/functions.h"
+#include "game/setbg.h"
+#include "game/bg_text_cell.h"
+#include "engine/screen_globals.h"
 #include "global.h"
 #include "knife/subtask/subtask_work.h"
 #include "knife/subtask/subtask_char_tile_api.h"
@@ -64,4 +67,54 @@ u32 subtask_char_tile_num_alt(u32 c) {
     default:
         return c;
     }
+}
+
+// set_bg_num_8_16(unsigned char*, long, long, long, unsigned long, long, int) (0x0209b078): writes the number value as
+// right aligned 8x16 text of size cells at (x, y) of the BG map buf, with the palette. The leading spaces of the hex
+// text are skipped and the unused cells cleared. Returns the number of digits written.
+s32 set_bg_num_8_16(u8 *buf, s32 x, s32 y, s32 palette, u32 value, s32 size, int flag) {
+    s32 lead;
+    s32 blank;
+    BgTextCell *topCell;
+    BgTextCell *upper;
+    BgTextCell *bottomCell;
+    BgTextCell *lower;
+    s32 bottom;
+    s32 digits;
+    s32 top;
+    s32 i;
+
+    top = x + (y << 5);
+    bottom = x + ((y + 1) << 5);
+    upper = (BgTextCell *)(buf + (top << 1));
+    lower = (BgTextCell *)(buf + (bottom << 1));
+    digits = subtask_hex_ascii_work(flag, size, value);
+
+    for (lead = 0; lead < digits; lead++) {
+        // the hex text work pointer (data_0217d348) read through data_0217d23c
+        if ((*(u8 **)((u8 *)&data_0217d23c + 0x10c))[0x938 + lead] != 0x20) {
+            break;
+        }
+    }
+    digits -= lead;
+    blank = size - digits;
+    for (i = 0; i < blank; i++) {
+        *(u16 *)&upper[i] = 0;
+        *(u16 *)&lower[i] = 0;
+    }
+    topCell = upper + size - 1;
+    bottomCell = lower + size - 1;
+    i = 0;
+    if (digits > 0) {
+        while (i < digits) {
+            topCell->palette = palette;
+            bottomCell->palette = palette;
+            topCell->character = subtask_char_tile_num((data_0217d348 + 0x938)[size - (i + 1)]);
+            bottomCell->character = topCell->character + 0x20;
+            topCell--;
+            bottomCell--;
+            i++;
+        }
+    }
+    return digits;
 }
