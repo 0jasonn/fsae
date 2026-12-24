@@ -1,0 +1,162 @@
+#include "engine/functions.h"
+#include "game/clamp_api.h"
+#include "game/fs_api.h"
+#include "game/keyread.h"
+#include "global.h"
+#include "game/bg_info.h"
+#include "knife/subtask/subtask_dialog.h"
+#include "ui/modeselui.h"
+#include "ui/modeselui_view.h"
+#include "ui/view_motion.h"
+#include "ui/fileselui_view.h"
+#include "ui/shared_menu_state.h"
+
+#define CTRL ((FileSelUIViewCtrl *)data_0217e6f0)
+
+static inline void showObject(UIObject *obj, s32 x, s32 y) {
+    obj->unk_02[1] = 1;
+    obj->durationFP = 0;
+    obj->pos.x = x << 12;
+    obj->pos.y = y << 12;
+}
+
+static inline void finishRemove(ModeSelUIView *self, s32 x, s32 y, s32 duration) {
+    self->unk_60 = 0x835;
+    UIObject_movePos(&data_0217f314, x, y, duration, ANIMATION_CURVE_EASE_OUT);
+}
+
+static inline void setRowVisible(u8 index, u8 visible) {
+    data_0217eb2c[index].unk_02[1] = visible;
+}
+
+// modeSelUIView::updateRemove() (0x020aa4ac): the confirmation screen for removing a file (unk_5d is the state,
+// unk_5b the cursor on yes / no, unk_5e a frame timer)
+s32 modeSelUIView_updateRemove(void *selfPtr) {
+    ModeSelUIView *self = (ModeSelUIView *)selfPtr;
+    ModeSelPairs pairs = data_020de784;
+    ModeSelIndexTable labels = data_020de7b0;
+    s32 next = 0;
+    s8 oldCursor = self->unk_5b;
+    u32 i;
+
+    switch (self->unk_5d) {
+    case 0:
+        for (i = 0; i < 2; i++) {
+            UIObject *obj = &data_0217eb2c[pairs.pair[i][0]];
+            obj->unk_02[1] = 1;
+            obj->durationFP = 0;
+            obj->pos.x = data_020de8bc[i].x << 12;
+            obj->pos.y = (data_020de8bc[i].y + 0x40) << 12;
+            UIObject_movePos(obj, data_020de8bc[i].x << 12, data_020de8bc[i].y << 12, data_020de83c, ANIMATION_CURVE_EASE_OUT);
+            obj = &data_0217eb2c[pairs.pair[i][1]];
+            obj->unk_02[1] = 1;
+            obj->durationFP = 0;
+            obj->pos.x = data_020de8bc[i].x << 12;
+            obj->pos.y = (data_020de8bc[i].y + 0x40) << 12;
+            UIObject_movePos(obj, data_020de8bc[i].x << 12, data_020de8bc[i].y << 12, data_020de83c, ANIMATION_CURVE_EASE_OUT);
+        }
+        showObject(&CTRL->uiObjects[31], data_020de864[0], data_020de864[1] + data_020de834);
+        UIObject_movePos(&data_0217f5d4, data_020de864[0] << 12, data_020de864[1] << 12, data_020de83c, ANIMATION_CURVE_EASE_OUT);
+        UIObject_movePos(&data_0217f314, sListPanelPos[0] << 12, sListPanelPos[1] << 12, data_020de83c, ANIMATION_CURVE_EASE_OUT);
+        knife_title_dialogDisp(0x838);
+        self->unk_5d = 5;
+        self->unk_5b = 0;
+        break;
+    case 5:
+        if (UIObject_getDurationRatio(&data_0217eb2c[pairs.pair[0][0]]) != 0x1000) {
+            break;
+        }
+        switch (data_0212c510) {
+        case 2:
+            self->unk_5d = 0x14;
+            break;
+        case 0x20:
+            self->unk_5b--;
+            break;
+        case 0x10:
+            self->unk_5b++;
+            break;
+        case 1:
+            if (self->unk_5b == 0) {
+                self->unk_5d = 0x14;
+            } else if (self->unk_5b == 1) {
+                *(u32 *)0x04001000 = (*(u32 *)0x04001000 & ~0x1f00) | 0x1900;
+                self->unk_5d = 0xf;
+                self->unk_5e = 0x3c;
+                subtask_dialogCreate(7, 0, 0, 0);
+                for (s32 j = 0; j < 2; j++) {
+                    setRowVisible(pairs.pair[j][0], 0);
+                    setRowVisible(pairs.pair[j][1], 0);
+                }
+                for (s32 k = 0; k < 3; k++) {
+                    setRowVisible(labels.ids[k * 2], 0);
+                    setRowVisible(labels.ids[k * 2 + 1], 0);
+                    setRowVisible(k, 0);
+                }
+                CTRL->uiObjects[31].unk_02[1] = 0;
+                CTRL->uiObjects[23].unk_02[1] = 0;
+            }
+            break;
+        }
+        clamp_s8(self->unk_5b, 0, 1);
+        if (oldCursor != self->unk_5b) {
+            SoundReq(0x3d);
+        }
+        CTRL->uiObjects[3].durationFP = 0;
+        CTRL->uiObjects[3].pos.x = data_020de86c[self->unk_5b].x << 12;
+        CTRL->uiObjects[3].pos.y = data_020de86c[self->unk_5b].y << 12;
+        fileSelUIViewCtrl_addOamEntry_0ad964(CTRL, 3);
+        break;
+    case 0xf:
+        if (self->unk_5e == 0x1e) {
+            fsDeleteFile(data_021806f0[0x53d]);
+        }
+        if (--self->unk_5e == 0) {
+            self->unk_5e = 2;
+            self->unk_5d = 0x10;
+            subtask_dialogDelete();
+        }
+        break;
+    case 0x10:
+        if (--self->unk_5e == 0) {
+            FileSelUIView *view = (FileSelUIView *)self->base.parent;
+
+            basedUIView_pop_view(&view->base);
+            view->flag42 = 0;
+            view->flag43 = 1;
+            view->flag40 = 0;
+            view->base.enter();
+            self->unk_5b = 0;
+        }
+        break;
+    case 0x14:
+        for (u32 m = 0; m < 2; m++) {
+            UIObject_movePos(&data_0217eb2c[pairs.pair[m][0]], data_020de8bc[m].x << 12, (data_020de8bc[m].y + 0x40) << 12,
+                             data_020de844, ANIMATION_CURVE_EASE_IN);
+            UIObject_movePos(&data_0217eb2c[pairs.pair[m][1]], data_020de8bc[m].x << 12, (data_020de8bc[m].y + 0x40) << 12,
+                             data_020de844, ANIMATION_CURVE_EASE_IN);
+        }
+        UIObject_movePos(&data_0217f5d4, data_020de864[0] << 12, (data_020de864[1] + data_020de834) << 12, data_020de844,
+                         ANIMATION_CURVE_EASE_IN);
+        UIObject_movePos(&data_0217f314, sListPanelPos[0] << 12, (sListPanelPos[1] + data_020de840) << 12, data_020de844,
+                         ANIMATION_CURVE_EASE_IN);
+        SoundReq(0x44);
+        self->unk_5d = 0x19;
+        break;
+    case 0x19:
+        if (UIObject_getDurationRatio(&data_0217eb2c[pairs.pair[0][0]]) == 0x1000) {
+            next = 1;
+            finishRemove(self, sListPanelPos[0] << 12, sListPanelPos[1] << 12, data_020de83c);
+        }
+        break;
+    }
+    for (s32 n = 0; n < 2; n++) {
+        if (self->unk_5b == n) {
+            fileSelUIViewCtrl_addOamEntry_0ad964(CTRL, pairs.pair[n][0]);
+        } else {
+            fileSelUIViewCtrl_addOamEntry_0ad964(CTRL, pairs.pair[n][1]);
+        }
+    }
+    fileSelUIViewCtrl_addOamEntry_0ad964(CTRL, 0x1f);
+    return next;
+}

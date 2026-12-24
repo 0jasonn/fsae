@@ -4349,7 +4349,7 @@ src/knife/message/texttoken.cpp:
 
 src/knife/message/text.cpp:
     complete
-    .text       start:0x0208f9c8 end:0x0208faf4
+    .text       start:0x0208f9c8 end:0x0208fb94
 
 src/knife/message/ces.cpp:
     complete
@@ -4357,7 +4357,7 @@ src/knife/message/ces.cpp:
 
 src/knife/message/fullwidth.cpp:
     complete
-    .text       start:0x0208fc84 end:0x0208fca8
+    .text       start:0x0208fc84 end:0x0208fd50
 
 src/knife/message/message_localize.cpp:
     complete
@@ -5540,6 +5540,10 @@ src/ui/modeselui_setuptext.cpp:
     complete
     .text       start:0x020a9ce0 end:0x020a9e0c
 
+src/ui/modeselui_remove.cpp:
+    complete
+    .text       start:0x020aa4ac end:0x020aaaf8
+
 src/ui/modeselui_4.cpp:
     complete
     .text       start:0x020aaaf8 end:0x020aab80
@@ -5648,6 +5652,10 @@ src/game/clamp.cpp:
     complete
     .text       start:0x020ac898 end:0x020ac8b4
 
+src/ui/widget/uiobject_oam.cpp:
+    complete
+    .text       start:0x020ac8b4 end:0x020acab4
+
 src/ui/widget/uiobject.cpp:
     complete
     .text       start:0x020acab4 end:0x020acd1c
@@ -5679,6 +5687,10 @@ src/ui/filesel_ctrl_update.cpp:
 src/ui/fileselui_3.cpp:
     complete
     .text       start:0x020ad954 end:0x020ad9a4
+
+src/ui/fileselui_oam.cpp:
+    complete
+    .text       start:0x020ad9a4 end:0x020adac0
 
 src/ui/fileselui_4.cpp:
     complete
@@ -6927,6 +6939,10 @@ src/engine/oam_ring.cpp:
 src/engine/oam_ring_push.cpp:
     complete
     .text       start:0x020c36fc end:0x020c37c8
+
+src/engine/oam_ring_clear.cpp:
+    complete
+    .text       start:0x020c39c4 end:0x020c3b04
 
 src/engine/slots.cpp:
     complete

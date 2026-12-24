@@ -17,7 +17,7 @@ typedef struct ModeSelUIView {
     /* 54 */ basedUIView *child; // the playStyleSelUIView object (data_0217e3d4)
     /* 58 */ u8 fileSlots[2]; // copy screen: save slot of each listed target
     /* 5a */ u8 fileCount; // copy screen: number of listed targets
-    /* 5b */ u8 unk_5b;
+    /* 5b */ s8 unk_5b; // cursor on yes / no
     /* 5c */ u8 unk_5c;
     /* 5d */ u8 unk_5d;
     /* 5e */ u8 unk_5e;

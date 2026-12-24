@@ -4107,13 +4107,13 @@ _ZN5Knife7Message4Text3setEPNS0_24ICharacterEncodingSchemeEPKvm kind:function(ar
 _ZNK5Knife7Message4Text18readFirstCharacterEPm kind:function(arm,size=0x40) addr:0x0208fa14
 _ZN5Knife7Message4Text25readFirstCharacterAndStepEPm kind:function(arm,size=0x6c) addr:0x0208fa54
 _ZNK5Knife7Message4Text9getLengthEv kind:function(arm,size=0x34) addr:0x0208fac0
-Knife_Message_Text_convert kind:function(arm,size=0xa0) addr:0x0208faf4
+_ZNK5Knife7Message4Text7convertEPvmPKNS0_24ICharacterEncodingSchemeE kind:function(arm,size=0xa0) addr:0x0208faf4
 _ZNK5Knife7Message24ICharacterEncodingScheme9getLengthEPKvm kind:function(arm,size=0x80) addr:0x0208fb94
 _ZN5Knife7Message13getDefaultCESENS0_8LanguageE kind:function(arm,size=0x58) addr:0x0208fc14
 Knife_Message_getCESObject_021770b4 kind:function(arm,size=0xc) addr:0x0208fc6c
 Knife_Message_getCESObject_021770b8 kind:function(arm,size=0xc) addr:0x0208fc78
 _ZN5Knife7Message18convertToFullWidthEl kind:function(arm,size=0x24) addr:0x0208fc84
-Knife_Message_convertToFullWidth_08fca8 kind:function(arm,size=0xa8) addr:0x0208fca8
+_ZN5Knife7Message18convertToFullWidthEPvmPKNS0_24ICharacterEncodingSchemeEPKNS0_4TextE kind:function(arm,size=0xa8) addr:0x0208fca8
 Knife_Message_localizeValue kind:function(arm,size=0x154) addr:0x0208fd50
 _ZN5Knife7Message20getGrammaticalNumberENS0_8LanguageEi kind:function(arm,size=0x74) addr:0x0208fea4
 Knife_Message_getGroupSeparator kind:function(arm,size=0x9c) addr:0x0208ff18

@@ -80,5 +80,32 @@ u32 Text::getLength(void) const {
     return ces->getLength(data, size);
 }
 
+// Text::convert(void*, unsigned long, ICharacterEncodingScheme const*) const (0x0208faf4): the number of bytes written
+// (or needed when out is NULL); 0 when the text or the destination scheme is missing
+u32 Text::convert(void *out, u32 outSize, const ICharacterEncodingScheme *dstCes) const {
+    u32 total;
+    u32 written;
+    u32 character;
+    if (dstCes == NULL || data == NULL || ces == NULL) {
+        return 0;
+    }
+    Text reader;
+    reader.setFields(data, ces, size);
+    total = 0;
+    while (1) {
+        character = reader.readFirstCharacterAndStep(NULL);
+        written = dstCes->convert(out, outSize, character);
+        if (written == 0) {
+            break;
+        }
+        if (out != NULL) {
+            out = (u8 *)out + written;
+            outSize -= written;
+        }
+        total += written;
+    }
+    return total;
+}
+
 }
 }

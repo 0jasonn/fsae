@@ -1,4 +1,5 @@
 #include "engine/functions.h"
+#include "engine/oam_ring.h"
 #include "global.h"
 #include "types.h"
 #include "ui/widget/ctrl_wrap_api.h"
@@ -10,7 +11,7 @@
 void Ctrl_updateSlotsA(void *self) {
     u8 *base = (u8 *)self;
     OamRing_Flush(base + 0x18 + 0x2c00);
-    OamRing_Clear(base + 0x18 + 0x2c00);
+    OamRing_Clear((OamRing *)(base + 0x18 + 0x2c00));
 }
 
 // Ctrl_getConst() (0x020bc390, provisional name): the constant 0x100010

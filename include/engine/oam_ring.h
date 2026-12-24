@@ -50,8 +50,15 @@ extern "C" {
 
 // OamRing_ResetAll and OamRing_Alloc are declared in engine/functions.h. Real signatures of the others (not matched
 // yet): s32 OamRing_Alloc(OamRing *, u32 start, u32 count, u32 bank);
-// void OamRing_Flush(OamRing *); void OamRing_Clear(OamRing *).
+// void OamRing_Flush(OamRing *).
 
+// Whether the cursor and the range of a ring are consistent
+static inline BOOL OamRing_rangeValid(const OamRing *ring) { return ring->cur <= ring->end + 1 && ring->start <= ring->end; }
+// Attribute staging area of a bank
+static inline u8 *OamRing_attrs(u32 bank) { return OamRing_banks + bank * 0x540 + 0x100; }
+
+// Fills the staging slots of the ring with 0xc0 (off screen) and rewinds its cursors
+void OamRing_Clear(OamRing *ring);
 // Copies count records into the staging area of the ring when they fit; returns 1 when they were copied
 s32 OamRing_Push(OamRing *ring, const OamRecord *records, s32 count);
 #ifdef __cplusplus

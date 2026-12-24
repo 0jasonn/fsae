@@ -24,5 +24,32 @@ s32 convertToFullWidth(s32 character) {
     return character;
 }
 
+// convertToFullWidth(void*, unsigned long, ICharacterEncodingScheme const*, Text const*) (0x0208fca8): converts a text to
+// another encoding with its ASCII characters widened; returns the bytes written (or needed when out is NULL)
+u32 convertToFullWidth(void *out, u32 outSize, const ICharacterEncodingScheme *dstCes, const Text *text) {
+    u32 total;
+    u32 written;
+    u32 character;
+    if (dstCes == NULL || text == NULL || text->data == NULL || text->ces == NULL) {
+        return 0;
+    }
+    Text reader;
+    reader.setFields(text->data, text->ces, text->size);
+    total = 0;
+    while (1) {
+        character = reader.readFirstCharacterAndStep(NULL);
+        written = dstCes->convert(out, outSize, convertToFullWidth(character));
+        if (written == 0) {
+            break;
+        }
+        if (out != NULL) {
+            out = (u8 *)out + written;
+            outSize -= written;
+        }
+        total += written;
+    }
+    return total;
+}
+
 }
 }

@@ -168,6 +168,12 @@ public:
     u32 readFirstCharacterAndStep(u32 *out);              // 0x0208fa54
     u32 getLength(void) const;                            // 0x0208fac0
     u32 convert(void *out, u32 outSize, const ICharacterEncodingScheme *dstCes) const; // 0x0208faf4
+    // Fills the fields in place. The scheme and the size are taken by reference: the callers read them after the data.
+    void setFields(const void *newData, ICharacterEncodingScheme *const &newCes, const u32 &newSize) {
+        ces = newCes;
+        data = newData;
+        size = newSize;
+    }
 
     ICharacterEncodingScheme *ces; // 0x00
     const void *data;              // 0x04
