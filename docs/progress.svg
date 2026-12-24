@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 1064" width="960" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">
 <rect width="100%" height="100%" fill="#0d1117" rx="6"/>
-<text x="12" y="24" fill="#e6edf3" font-size="17" font-weight="600">Four Swords Anniversary Edition (EUR) ARM9: 5090 / 5456 functions decompiled (93.3%, 83.9% of code)</text>
+<text x="12" y="24" fill="#e6edf3" font-size="17" font-weight="600">Four Swords Anniversary Edition (EUR) ARM9: 5098 / 5456 functions decompiled (93.4%, 84.1% of code)</text>
 <rect x="12" y="34" width="12" height="12" fill="#3fb950" rx="2"/><text x="29" y="44" fill="#8b949e" font-size="12">Decompiled (C++)</text>
 <rect x="202" y="34" width="12" height="12" fill="#d29922" rx="2"/><text x="219" y="44" fill="#8b949e" font-size="12">Hand-written assembly (.s)</text>
 <rect x="392" y="34" width="12" height="12" fill="#58a6ff" rx="2"/><text x="409" y="44" fill="#8b949e" font-size="12">TwlSDK / runtime</text>
@@ -17,17 +17,15 @@
 <rect x="835.99" y="0" width="124.01" height="12" fill="#3fb950"/>
 <rect x="0.00" y="14" width="55.60" height="12" fill="#3fb950"/>
 <rect x="55.60" y="14" width="191.67" height="12" fill="#30363d"/>
-<rect x="247.27" y="14" width="51.37" height="12" fill="#3fb950"/>
-<rect x="298.64" y="14" width="25.51" height="12" fill="#30363d"/>
-<rect x="324.15" y="14" width="271.65" height="12" fill="#3fb950"/>
+<rect x="247.27" y="14" width="348.53" height="12" fill="#3fb950"/>
 <rect x="595.80" y="14" width="82.74" height="12" fill="#30363d"/>
 <rect x="678.54" y="14" width="155.48" height="12" fill="#3fb950"/>
 <rect x="834.02" y="14" width="125.98" height="12" fill="#30363d"/>
 <rect x="0.00" y="28" width="81.20" height="12" fill="#30363d"/>
 <rect x="81.20" y="28" width="243.39" height="12" fill="#3fb950"/>
 <rect x="324.59" y="28" width="16.55" height="12" fill="#30363d"/>
-<rect x="341.14" y="28" width="125.14" height="12" fill="#3fb950"/>
-<rect x="466.28" y="28" width="240.63" height="12" fill="#30363d"/>
+<rect x="341.14" y="28" width="185.47" height="12" fill="#3fb950"/>
+<rect x="526.61" y="28" width="180.30" height="12" fill="#30363d"/>
 <rect x="706.90" y="28" width="0.69" height="12" fill="#3fb950"/>
 <rect x="707.59" y="28" width="29.30" height="12" fill="#30363d"/>
 <rect x="736.90" y="28" width="11.03" height="12" fill="#3fb950"/>
@@ -130,9 +128,7 @@
 <rect x="0.00" y="518" width="324.15" height="12" fill="#3fb950"/>
 <rect x="324.15" y="518" width="150.65" height="12" fill="#30363d"/>
 <rect x="474.80" y="518" width="485.20" height="12" fill="#3fb950"/>
-<rect x="0.00" y="532" width="493.86" height="12" fill="#3fb950"/>
-<rect x="493.86" y="532" width="15.86" height="12" fill="#30363d"/>
-<rect x="509.71" y="532" width="450.29" height="12" fill="#3fb950"/>
+<rect x="0.00" y="532" width="960.00" height="12" fill="#3fb950"/>
 <rect x="0.00" y="546" width="184.03" height="12" fill="#3fb950"/>
 <rect x="184.03" y="546" width="38.96" height="12" fill="#30363d"/>
 <rect x="222.99" y="546" width="462.98" height="12" fill="#3fb950"/>
@@ -156,9 +152,7 @@
 <rect x="348.36" y="630" width="611.64" height="12" fill="#3fb950"/>
 <rect x="0.00" y="644" width="16.47" height="12" fill="#3fb950"/>
 <rect x="16.47" y="644" width="18.62" height="12" fill="#30363d"/>
-<rect x="35.09" y="644" width="270.62" height="12" fill="#3fb950"/>
-<rect x="305.71" y="644" width="12.41" height="12" fill="#30363d"/>
-<rect x="318.12" y="644" width="121.69" height="12" fill="#3fb950"/>
+<rect x="35.09" y="644" width="404.72" height="12" fill="#3fb950"/>
 <rect x="439.81" y="644" width="25.17" height="12" fill="#30363d"/>
 <rect x="464.98" y="644" width="38.27" height="12" fill="#3fb950"/>
 <rect x="503.24" y="644" width="456.76" height="12" fill="#d29922"/>
@@ -257,9 +251,7 @@
 <rect x="405.49" y="868" width="554.51" height="12" fill="#3fb950"/>
 <rect x="0.00" y="882" width="11.20" height="12" fill="#3fb950"/>
 <rect x="11.20" y="882" width="10.34" height="12" fill="#30363d"/>
-<rect x="21.55" y="882" width="90.32" height="12" fill="#3fb950"/>
-<rect x="111.87" y="882" width="22.75" height="12" fill="#30363d"/>
-<rect x="134.62" y="882" width="86.53" height="12" fill="#3fb950"/>
+<rect x="21.55" y="882" width="199.60" height="12" fill="#3fb950"/>
 <rect x="221.15" y="882" width="124.80" height="12" fill="#30363d"/>
 <rect x="345.94" y="882" width="239.59" height="12" fill="#3fb950"/>
 <rect x="585.54" y="882" width="30.68" height="12" fill="#30363d"/>
@@ -288,14 +280,12 @@
 <rect x="75.61" y="924" width="64.81" height="12" fill="#30363d"/>
 <rect x="140.42" y="924" width="51.37" height="12" fill="#3fb950"/>
 <rect x="191.79" y="924" width="41.02" height="12" fill="#30363d"/>
-<rect x="232.81" y="924" width="150.31" height="12" fill="#3fb950"/>
-<rect x="383.12" y="924" width="51.37" height="12" fill="#30363d"/>
+<rect x="232.81" y="924" width="163.41" height="12" fill="#3fb950"/>
+<rect x="396.22" y="924" width="38.27" height="12" fill="#30363d"/>
 <rect x="434.48" y="924" width="25.17" height="12" fill="#3fb950"/>
 <rect x="459.65" y="924" width="138.93" height="12" fill="#30363d"/>
 <rect x="598.58" y="924" width="361.42" height="12" fill="#3fb950"/>
-<rect x="0.00" y="938" width="67.09" height="12" fill="#3fb950"/>
-<rect x="67.09" y="938" width="19.99" height="12" fill="#30363d"/>
-<rect x="87.08" y="938" width="53.09" height="12" fill="#3fb950"/>
+<rect x="0.00" y="938" width="140.17" height="12" fill="#3fb950"/>
 <rect x="140.17" y="938" width="10.34" height="12" fill="#30363d"/>
 <rect x="150.52" y="938" width="488.49" height="12" fill="#3fb950"/>
 <rect x="639.01" y="938" width="82.39" height="12" fill="#30363d"/>
@@ -309,9 +299,7 @@
 <rect x="320.22" y="952" width="430.92" height="12" fill="#3fb950"/>
 <rect x="751.15" y="952" width="15.86" height="12" fill="#30363d"/>
 <rect x="767.00" y="952" width="193.00" height="12" fill="#3fb950"/>
-<rect x="0.00" y="966" width="863.28" height="12" fill="#3fb950"/>
-<rect x="863.28" y="966" width="29.65" height="12" fill="#30363d"/>
-<rect x="892.93" y="966" width="17.58" height="12" fill="#3fb950"/>
+<rect x="0.00" y="966" width="910.51" height="12" fill="#3fb950"/>
 <rect x="910.51" y="966" width="43.78" height="12" fill="#30363d"/>
 <rect x="954.29" y="966" width="5.71" height="12" fill="#3fb950"/>
 <rect x="0.00" y="980" width="34.28" height="12" fill="#3fb950"/>

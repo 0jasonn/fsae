@@ -33,12 +33,12 @@ void Knife_Comm_WirelessManager_appendScanResult(void *self, void *bssDesc, s32 
             return;
         }
     }
-    bssid0 = info.unk_06[2];
-    bssid1 = info.unk_06[3];
-    bssid2 = info.unk_06[4];
-    bssid3 = info.unk_06[5];
-    bssid4 = info.unk_06[6];
-    bssid5 = info.unk_06[7];
+    bssid0 = info.bssid[0];
+    bssid1 = info.bssid[1];
+    bssid2 = info.bssid[2];
+    bssid3 = info.bssid[3];
+    bssid4 = info.bssid[4];
+    bssid5 = info.bssid[5];
     for (i = 0; i < 16; i++) {
         if (work->parents[i].emptyFlag != 0) {
             if (emptySlot < 0) {

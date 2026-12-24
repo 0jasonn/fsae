@@ -1,4 +1,5 @@
 #include "engine/functions.h"
+#include "engine/oam_ring.h"
 #include "global.h"
 #include "knife/subtask/subtask.h"
 
@@ -39,5 +40,5 @@ s32 _get_subtask_data_size_lang(s32 index) {
 // InitOamManager(NNSG2dOamManagerInstance*) (0x0209b768)
 void InitOamManager(NNSG2dOamManagerInstance *manager) {
     OamRing_ResetAll();
-    OamRing_Alloc(manager, 4, 0x7c, 1);
+    OamRing_Alloc((OamRing *)manager, 4, 0x7c, 1);
 }

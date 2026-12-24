@@ -201,6 +201,10 @@ src/engine/stub_7.cpp:
     complete
     .text       start:0x02008138 end:0x0200813c
 
+src/engine/task_slot_release.cpp:
+    complete
+    .text       start:0x0200813c end:0x02008264
+
 src/engine/str.cpp:
     complete
     .text       start:0x02008264 end:0x02008280
@@ -324,6 +328,10 @@ src/engine/range_lookup.cpp:
 src/engine/info_kind.cpp:
     complete
     .text       start:0x0200b43c end:0x0200b458
+
+src/engine/range_lookup_step.cpp:
+    complete
+    .text       start:0x0200b458 end:0x0200b714
 
 src/engine/frame_asm.cpp:
     complete
@@ -3565,11 +3573,7 @@ src/actor/object/set44.cpp:
 
 src/actor/object/set45.cpp:
     complete
-    .text       start:0x0206d3fc end:0x0206d418
-
-src/actor/object/set45_2.cpp:
-    complete
-    .text       start:0x0206d4d0 end:0x0206d5c4
+    .text       start:0x0206d3fc end:0x0206d5c4
 
 src/actor/object/set46.cpp:
     complete
@@ -4118,6 +4122,10 @@ src/game/yousei_demo.cpp:
 src/game/zelda_ram_initialize.cpp:
     complete
     .text       start:0x020826b0 end:0x020827a8
+
+src/game/change_mode.cpp:
+    complete
+    .text       start:0x020827a8 end:0x02082838
 
 src/game/owner.cpp:
     complete
@@ -5830,7 +5838,7 @@ src/ui/groupselectuiview_roomsort.cpp:
 
 src/ui/groupselectuiview_3.cpp:
     complete
-    .text       start:0x020b0d58 end:0x020b0e84
+    .text       start:0x020b0d58 end:0x020b0f8c
 
 src/ui/groupselect_scan.cpp:
     complete
@@ -6276,6 +6284,10 @@ src/ui/widget/rect_group_slot.cpp:
     complete
     .text       start:0x020b9d30 end:0x020b9d58
 
+src/ui/widget/rect_hit_rows.cpp:
+    complete
+    .text       start:0x020b9d58 end:0x020b9df0
+
 src/ui/widget/ctrl_entry.cpp:
     complete
     .text       start:0x020b9fac end:0x020ba004
@@ -6375,6 +6387,10 @@ src/ui/widget/rect_slot2.cpp:
 src/ui/widget/rect_geom_copy.cpp:
     complete
     .text       start:0x020bba38 end:0x020bba88
+
+src/ui/widget/rect_table_update.cpp:
+    complete
+    .text       start:0x020bba88 end:0x020bbb70
 
 src/ui/widget/rect_slot3.cpp:
     complete
@@ -6934,7 +6950,7 @@ src/engine/res_cursor_2.cpp:
 
 src/engine/oam_ring.cpp:
     complete
-    .text       start:0x020c34d0 end:0x020c35a4
+    .text       start:0x020c34d0 end:0x020c36fc
 
 src/engine/oam_ring_push.cpp:
     complete

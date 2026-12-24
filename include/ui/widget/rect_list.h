@@ -26,6 +26,7 @@ void Group_freeBlock(void *holder, void *block);
 void Group_freeBlock2(void *holder, void *block);
 void **RectObjList_allocPtrArray(void *holder, s32 count);
 void RectObjList_freeBlock(void *holder, void *block);
+BOOL RectObj_hitTest(void *self, s16 *pos);
 s32 RectObjList_findHit(void **items, s32 count, s16 *pos);
 }
 

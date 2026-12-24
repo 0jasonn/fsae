@@ -54,7 +54,7 @@ extern "C" {
 #endif
 void RecordCursor_Fetch(RecordCursor *self);
 void PackedRec_Parse(RecordCursor *self, RangeLookup *src);
-u32 Slot_RestoreFromStack(RecordCursor *self);
+u32 Slot_RestoreFromStack(RecordCursor *self, RangeLookup *lookup); // the second argument is not read
 void Node_Write(void *self, u32 offset, u32 extra);
 u32 func_0200bf48(RecordCursor *self, RangeLookup *lookup);
 const u8 *Exception_FindHandler(RecordCursor *self, RangeLookup *lookup, u32 *out);

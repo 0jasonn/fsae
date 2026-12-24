@@ -20,7 +20,9 @@ public:
 
     const void *vtbl;          // 0x00
     u16 checksum04;            // 0x04: compared with (infoLength40 + 0x41) / 2 by isValid
-    u8 unk_06[0x40 - 0x06];
+    u8 unk_06[2];
+    u8 bssid[6];               // 0x08: compared with RoomInfo::id
+    u8 unk_0e[0x40 - 0x0e];
     u16 infoLength40;          // 0x40: length of the info block, 0x10 to 0x80 when valid
     u8 unk_42[2];
     u16 version44;             // 0x44: must be 1 when valid

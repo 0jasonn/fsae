@@ -21,6 +21,7 @@ extern s32 data_0217d334;
 
 EffWork *effwk_add(void);
 void effwk_del(void *work, s32 index);
+s32 eff_get_state(void); // state word cleared by the eff init functions
 int eff_cut_out(void *work, s32 index);
 void eff_cut_in_init(void);
 int eff_cut_in(void *work, s32 index);

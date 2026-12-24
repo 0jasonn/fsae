@@ -53,3 +53,32 @@ void groupSelectUIView::updateScan(void) {
         }
     }
 }
+
+static inline BOOL isSameRoomId(const u8 *a, const u8 *b) {
+    return a[0] == b[0] && a[1] == b[1] && a[2] == b[2] && a[3] == b[3] && a[4] == b[4] && a[5] == b[5];
+}
+
+// groupSelectUIView::wirelessStartAsChild() (0x020b0e84): looks for the parent of the selected room in the scan results;
+// when found, ends the scan and keeps it as the connection target
+BOOL groupSelectUIView::wirelessStartAsChild(void) {
+    void *manager = func_020909c8();
+    ((Knife::Comm::WirelessManager *)manager)->getState();
+    RoomInfo room = *rooms[selectedRoom];
+    s32 count = Knife_Comm_WirelessManager_getMaxParents(manager);
+    const Knife::Comm::ParentInfo *parent = NULL;
+    for (s32 i = 0; i < count; i++) {
+        parent = ((Knife::Comm::WirelessManager *)manager)->getScanResult(i);
+        if (parent == NULL) {
+            continue;
+        }
+        if (isSameRoomId(parent->bssid, room.id)) {
+            break;
+        }
+    }
+    if (parent == NULL) {
+        return FALSE;
+    }
+    Knife_Comm_WirelessManager_requestEndScan(manager);
+    connectTarget = parent;
+    return TRUE;
+}
