@@ -2672,45 +2672,11 @@ src/game/magic_takara.cpp:
     complete
     .text       start:0x0204cd30 end:0x0204cdd8
 
-src/game/iroyuka.cpp:
+src/game/floor_init.cpp:
     complete
-    .text       start:0x0204d380 end:0x0204d50c
-
-src/game/yousei_demo_load.cpp:
-    complete
-    .text       start:0x0204d50c end:0x0204d5a4
-
-src/ui/staffroll_load.cpp:
-    complete
-    .text       start:0x0204d5a4 end:0x0204d634
-
-src/engine/info.cpp:
-    complete
-    .text       start:0x0204d634 end:0x0204d650
-
-src/game/parts_init.cpp:
-    complete
-    .text       start:0x0204d650 end:0x0204d788
-
-src/game/takara_set.cpp:
-    complete
-    .text       start:0x0204d788 end:0x0204d834
-
-src/game/history.cpp:
-    complete
-    .text       start:0x0204d834 end:0x0204d950
-
-src/game/parts_select.cpp:
-    complete
-    .text       start:0x0204d950 end:0x0204daf4
-
-src/engine/maplevel.cpp:
-    complete
-    .text       start:0x0204daf4 end:0x0204db38
-
-src/game/parts.cpp:
-    complete
-    .text       start:0x0204db38 end:0x0204dcc4
+    .text       start:0x0204cdd8 end:0x0204dcc4
+    .rodata     start:0x020d7d6c end:0x020d7d74
+    .bss        start:0x0216f820 end:0x0216fb34
 
 src/game/frame_load.cpp:
     complete

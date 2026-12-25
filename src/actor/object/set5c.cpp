@@ -1,4 +1,5 @@
 #include "engine/functions.h"
+#include "engine/floor_parts_state.h"
 #include "global.h"
 #include "types.h"
 #include "game/cellcommon.h"
@@ -9,7 +10,6 @@
 
 // Four cell tables: data_020d7d7c holds the key, data_0216f82c the cell that is rewritten for that key
 extern const u16 data_020d7d7c[];
-extern u16 data_0216f82c[];
 
 // Rewrites the cell of every table entry whose key matches b
 void set5c_changeiroankyo(u16 cell, u16 key) {

@@ -1,4 +1,5 @@
 #include "engine/functions.h"
+#include "game/native.h"
 #include "global.h"
 #include "types.h"
 

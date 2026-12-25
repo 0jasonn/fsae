@@ -13,4 +13,6 @@ typedef struct STOPBLOCK_WORK_ {
 // sbRegistSub (0x0204e7d4, src/game/stopblock_4.cpp, C++ linkage): returns 1 when a block was registered, 0 when none was free
 int sbRegistSub(u16 *key, u8 kind, STOPBLOCK_WORK_ *begin, STOPBLOCK_WORK_ *end);
 
+void StopBlockPreProcess(void); // 0x0204e8e0, C++ linkage
+
 #endif

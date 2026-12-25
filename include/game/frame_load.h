@@ -51,13 +51,12 @@ BOOL checkSingleErrorParts(u8 mode, u16 partId);
 #include "engine/em12_type_masks.h"
 extern const u8 data_02103e84[];    // 8 byte start layouts, indexed by the low nibble of game state byte 0x4f
 
-extern u32 data_0216f834[];   // 0x20 words, copied to data_0216f8b4
-extern u32 data_0216f8b4[];
 #include "engine/floor_parts_state.h"
 
 // original names with parameter lists (original_names.tsv): C++ linkage, so outside the extern "C" block
 FrameEntry *frame_select(void);                             // 0x0204dcc4
 PartRecord *parts_select(FRAME_INFO_ *frame, u32 flags);    // 0x0204d950
+void parts_init(void);                                      // 0x0204d650
 extern "C" {
 void MPlayerInit(u8 player, u8 slotA, u8 slotB);               // 0x0204c87c
 void takara_set(u8 *list, FRAME_INFO_ *frame, u8 flag);     // 0x0204d788

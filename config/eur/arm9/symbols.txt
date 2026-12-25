@@ -7301,7 +7301,7 @@ data_020d7ccc kind:data(any) addr:0x020d7ccc
 data_020d7cec kind:data(any) addr:0x020d7cec
 data_020d7d0c kind:data(any) addr:0x020d7d0c
 msgFramePalette kind:data(any) addr:0x020d7d2c
-data_020d7d6c kind:data(any) addr:0x020d7d6c
+@1681 kind:data(any) addr:0x020d7d6c local
 data_020d7d74 kind:data(any) addr:0x020d7d74
 data_020d7d7c kind:data(any) addr:0x020d7d7c
 data_020d7d84 kind:data(any) addr:0x020d7d84
@@ -13861,7 +13861,11 @@ data_0216f005 kind:bss addr:0x0216f005
 data_0216f007 kind:bss addr:0x0216f007
 data_0216f010 kind:bss addr:0x0216f010
 pauseDialogBuffer kind:bss addr:0x0216f020
-data_0216f820 kind:bss addr:0x0216f820
+floorPartsFlags kind:bss addr:0x0216f820
+floorUnk01 kind:bss addr:0x0216f821
+currentPartId kind:bss addr:0x0216f822
+iroyukaIndex kind:bss addr:0x0216f824
+iroyukaCount kind:bss addr:0x0216f828
 data_0216f82c kind:bss addr:0x0216f82c
 data_0216f834 kind:bss addr:0x0216f834
 data_0216f8b4 kind:bss addr:0x0216f8b4

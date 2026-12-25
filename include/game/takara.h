@@ -10,4 +10,6 @@ typedef struct TakaraEntry {
     u8 flags;        // 03, 1 once the entry is in use
 } TakaraEntry;
 
+void takara_resetFlags(void); // 0x0207bcd4, C++ linkage
+
 #endif
