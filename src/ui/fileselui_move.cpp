@@ -1,4 +1,5 @@
 #include "engine/functions.h"
+#include "ui/fileselui_view.h"
 #include "global.h"
 #include "knife/message/modeselui_main.h"
 #include "ui/modeselui.h"
@@ -16,6 +17,13 @@ static inline void UIObject_setPos(UIObject *obj, s32 x, s32 y) {
     obj->durationFP = 0;
     obj->pos.x = x << 12;
     obj->pos.y = y << 12;
+}
+
+// fileSelUIView::resetLinkPos (0x020a79d8): puts the first three label objects at their target positions, moved by (x, y)
+void fileSelUIView_resetLinkPos(FileSelUIView *self, s32 x, s32 y) {
+    UIObject_setPos(&CTRL->uiObjects[0], data_020de8fc[0].x + x, data_020de8fc[0].y + y);
+    UIObject_setPos(&CTRL->uiObjects[1], data_020de8fc[1].x + x, data_020de8fc[1].y + y);
+    UIObject_setPos(&CTRL->uiObjects[2], data_020de8fc[2].x + x, data_020de8fc[2].y + y);
 }
 
 // fileSelUIView::move(long) (0x020a7a60): slides the file select objects. 0 moves everything in (the title objects

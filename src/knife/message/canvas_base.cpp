@@ -1,8 +1,97 @@
 #include "knife/message/icon_canvas.h"
+#include "sdk/math/math_minmax.h"
+#include "knife/message/knife_message.h"
 #include "engine/functions.h"
 #include "global.h"
 #include "knife/message/knife_glyph_draw.h"
 #include "knife/message/tcl_text.h"
+
+// LetterChar(LC_INFO*) (0x020a004c): draws the part of one glyph that falls into the character cell at info->dst. Pixel value 0
+// is transparent; on a 4 bit canvas all other pixels get entry 4 of the current colour map.
+void LetterChar(LC_INFO *info) {
+    const u8 *glyph;
+    int x;
+    int srcX;
+    int srcY;
+    int y;
+    u32 xStart;
+    int bit;
+    int yStart;
+    u32 *row;
+    u32 *rowEnd;
+    u32 rowBits;
+    u32 xEnd;
+    int yEnd;
+    u32 pos;
+    int depth;
+    u32 *dst;
+
+    x = info->x;
+    y = info->y;
+    xStart = MATH_IMax(x, 0);
+    yStart = MATH_IMax(y, 0);
+    xEnd = MATH_IMin(8, x + info->width);
+    yEnd = MATH_IMin(8, y + info->height);
+    srcY = -MATH_IMin(y, 0);
+    srcX = -MATH_IMin(x, 0);
+    const int glyphDepth = info->glyphDepth;
+    rowBits = info->rowBits;
+    bit = srcY * rowBits + glyphDepth * srcX;
+    depth = info->canvasDepth;
+    xStart *= depth;
+    xEnd *= depth;
+    glyph = info->glyph;
+
+    if (depth == 4) {
+        int color = info->color;
+
+        dst = (u32 *)info->dst;
+        row = dst + yStart;
+        rowEnd = dst + yEnd;
+        for (; row < rowEnd; row++) {
+            NNSiG2dBitReader reader;
+            u32 word = *row;
+
+            NNSi_G2dBitReaderInit(&reader, glyph + (u32)bit / 8);
+            NNSi_G2dBitReaderRead(&reader, bit % 8);
+            for (pos = xStart; pos < xEnd; pos += 4) {
+                if (NNSi_G2dBitReaderRead(&reader, glyphDepth) != 0) {
+                    u32 value = color + data_0211ed0c[*(u32 *)&data_0217d350[4]][4];
+                    word = (word & ~(0xf << pos)) | (value << pos);
+                }
+            }
+            *row = word;
+            bit += rowBits;
+        }
+    } else {
+        int color = info->color;
+        u32 *dst = (u32 *)info->dst;
+        u32 *row = dst + yStart * 2;
+        u32 *rowEnd = dst + yEnd * 2;
+
+        for (; row < rowEnd; row += 2) {
+            NNSiG2dBitReader reader;
+            u32 low = row[0];
+            u32 high = row[1];
+
+            NNSi_G2dBitReaderInit(&reader, glyph + (u32)bit / 8);
+            NNSi_G2dBitReaderRead(&reader, bit % 8);
+            for (pos = xStart; pos < xEnd; pos += 8) {
+                int value = NNSi_G2dBitReaderRead(&reader, glyphDepth);
+                if (value != 0) {
+                    if (pos < 32) {
+                        low = (low & ~(0xff << pos)) | ((color + value) << pos);
+                    } else {
+                        high = (high & ~(0xff << (pos - 32))) | ((color + value) << (pos - 32));
+                    }
+                }
+            }
+            row[1] = high;
+            row[0] = low;
+            bit += rowBits;
+        }
+    }
+}
 
 // Return the first character cell touched by the clipped icon rectangle.
 // Negative pixel offsets are preserved for CopyNotZero to clip within that cell.

@@ -21,6 +21,9 @@ typedef struct LC_INFO {
     s32 color;        // 0x24: palette index added to the glyph pixel value (the first colour index minus one)
 } LC_INFO;
 
+// Colour maps of 16 entries for the glyphs of the 4 bit canvases, one for each text state
+extern const u8 *data_0211ed0c[7];
+
 void LetterChar(LC_INFO *info);                                                      // 0x020a004c
 void Knife_DrawGlyphLine(const NNSG2dCharCanvas *canvas, const NNSG2dFont *font, int x, int y, int color,
                          const NNSG2dGlyph *glyph);                                  // 0x020a0378

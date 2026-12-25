@@ -37,7 +37,7 @@ extern const s32 data_020de918[][2];          // y of the cursor for each copy t
 extern const ModeSelIndexTable data_020de7c0; // label UIObject pairs
 extern const ModeSelPoint data_020de85c;      // off screen position of the two title objects
 extern const s32 data_020de848;               // frames of a move (20)
-extern const ModeSelPoint data_020de8fc[3];   // targets of the first three label objects
+extern const ModeSelPoint data_020de8fc[];    // targets of the first three label objects
 extern const ModeSelPoint data_020de92c[3];   // targets of the other label objects
 extern UIObject data_0217eb2c[];              // UIObjects of the file select controller
 extern const ModeSelPoint data_020de86c[2];   // cursor position of the yes and no choices of the remove screen
