@@ -23,7 +23,7 @@ void INITi_Fill32(void);
 void INITi_InitRegion(void);
 void INITi_DoAutoload(void);
 
-// Reset code blocks that Entry copies to ITCM and runs (dsd names, not decompiled yet), the IRQ handler Entry installs
+// Reset code blocks that Entry copies to ITCM and runs (dsd names; r0 and r1 are their arguments), the IRQ handler Entry installs
 // (ITCM), and the build/module information block whose words 0xc and 0x10 are the BSS start and end.
 void func_02005008(void);
 void func_02005030(void);

@@ -14,9 +14,9 @@ typedef struct FrameEntry {
 
 // Frame tables per game mode (gameState.unk_01): arrays of FrameEntry indexed by gameState.unk_48 (the current frame).
 // The symbol keeps its old name bgmIndexTable (0x02103da4); a better name would be frameTables.
-extern FrameEntry *const bgmIndexTable[8];
-extern FrameEntry *const data_02103d68[];
-extern const u16 data_02103d78[];
+extern FrameEntry *bgmIndexTable[8];
+extern FrameEntry *data_02103d68[];
+extern u16 data_02103d78[];
 
 extern u16 data_0213492c[];   // area origin: [0] and [1] cleared, [2] and [3] hold the frame's start cell * 16
 #include "engine/palette_buff.h"
