@@ -1,7 +1,86 @@
 #include "engine/bmp_canvas.h"
+#include "knife/message/tcl_text.h"
+#include "ui/widget/tilebuf.h"
 
-// bmp_canvas: functions BmpCanvas_Clear (0x020b6868), BmpCanvas_ClearArea (0x020b686c), CharCanvas_Init (0x020b6870) and
-// BmpCanvas_Init (0x020b6898), provisional names. The first two are slots 1 and 2 of the operations data_020deed4.
+// bmp_canvas: functions func_020b64fc (0x020b64fc), BmpCanvas_Clear (0x020b6868), BmpCanvas_ClearArea (0x020b686c),
+// CharCanvas_Init (0x020b6870) and BmpCanvas_Init (0x020b6898), provisional names. The first three are slots 0 to 2 of the
+// operations data_020deed4.
+
+#define FONT_BITMAP(font) (((const NNSG2dFontResource *)(font)->data)->bitmap)
+
+static inline int minColor(int value) {
+    return value < 0x1f ? value : 0x1f;
+}
+
+// A 15-bit colour split into its three channels
+struct Rgb {
+    u8 r;
+    u8 g;
+    u8 b;
+
+    Rgb() : r(0), g(0), b(0) {}
+    Rgb(int red, int green, int blue) : r(red), g(green), b(blue) {}
+    Rgb(u16 color) : r(color & 0x1f), g((color >> 5) & 0x1f), b((color >> 10) & 0x1f) {}
+
+    u16 toU16() const { return r | (g << 5) | (b << 10); }
+
+    // Adds the channels, each one limited to 0x1f
+    Rgb &operator+=(Rgb other) {
+        r = minColor(r + other.r);
+        g = minColor(g + other.g);
+        b = minColor(b + other.b);
+        return *this;
+    }
+};
+
+static inline Rgb scaleRgb(Rgb color, int num, int den) {
+    return Rgb(color.r * num / den, color.g * num / den, color.b * num / den);
+}
+
+static inline void clipRect(Rect *clip, const Point &pos, const Point &size, const Rect *bounds) {
+    func_020b7488(clip, &pos, &size, bounds);
+}
+
+// func_020b64fc (0x020b64fc): draws one glyph into a 16-bit bitmap. The highest pixel value is the plain colour, 0 is
+// transparent and the levels between (font smoothing) mix the colour with the pixel below. The bitmap height is a power of
+// two: rows wrap around.
+void func_020b64fc(const NNSG2dCharCanvas *canvas, const NNSG2dFont *font, s32 x, s32 y, s32 color,
+                   const NNSG2dGlyph *glyph) {
+    Rect clip;
+    clipRect(&clip, Point(x, y), Point(glyph->width->width, FONT_BITMAP(font)->cellHeight),
+             (const Rect *)canvas->clip);
+    if (clip.width() == 0) {
+        return;
+    }
+
+    u16 inkColor = color;
+    Rgb ink(inkColor);
+    u32 bpp = FONT_BITMAP(font)->bitsPerPixel;
+    u32 mask = (1 << bpp) - 1;
+    Rgb palette[4] = {Rgb(), scaleRgb(ink, 1, 3), scaleRgb(ink, 2, 3), ink};
+    u16 *bits = (u16 *)canvas->pBits;
+    s16 stride = canvas->width;
+    s16 height = canvas->height;
+    int px;
+
+    for (int row = clip.top; row < clip.bottom; row++) {
+        int offset = stride * ((s16)(y + row) & (height - 1));
+        for (int col = clip.left; col < clip.right; col++) {
+            int index = row * FONT_BITMAP(font)->cellWidth + col;
+            int level = (glyph->bitmap[index >> bpp] >> (bpp * (mask - (index & mask)))) & mask;
+            if (level == mask) {
+                px = x + col;
+                bits[offset + px] = inkColor | 0x8000;
+            } else if (level > 0) {
+                px = x + col;
+                Rgb under(bits[offset + px]);
+                Rgb shade = scaleRgb(under, mask - level, mask);
+                shade += palette[level];
+                bits[offset + px] = shade.toU16() | 0x8000;
+            }
+        }
+    }
+}
 
 // BmpCanvas_Clear: does nothing
 void BmpCanvas_Clear(void) {

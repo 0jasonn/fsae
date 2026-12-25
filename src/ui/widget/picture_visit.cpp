@@ -17,9 +17,9 @@ static inline void PictureSize_set(PictureSize *size, u16 w, u16 h) {
 extern "C" void Picture_visit(Pane *self, void *buffer) {
     PictureSize picture;
     s16 scaled[2];
-    s16 ofs[2];
-    s16 size[2];
-    s16 base[2];
+    Point ofs;
+    Point size;
+    Point base;
     PaneScaleParam *scale;
 
     {
@@ -30,11 +30,11 @@ extern "C" void Picture_visit(Pane *self, void *buffer) {
     scaled[0] = 0;
     scaled[1] = 0;
     Pane_calcScaledBase(scaled, (const s16 *)&picture, scale);
-    base[0] = scaled[0];
-    base[1] = scaled[1];
-    size[0] = picture.w;
-    size[1] = picture.h;
-    ofs[0] = self->ofsX;
-    ofs[1] = self->ofsY;
+    base.x = scaled[0];
+    base.y = scaled[1];
+    size.x = picture.w;
+    size.y = picture.h;
+    ofs.x = self->ofsX;
+    ofs.y = self->ofsY;
     func_020b786c(buffer, ofs, size, (u32 **)&self->items, base, scale);
 }

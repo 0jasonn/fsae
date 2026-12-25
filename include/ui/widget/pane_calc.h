@@ -5,6 +5,7 @@
 // The record is read as bytes: base[k] at +0, span[k] at +2, and the index at +4.
 
 #include "types.h"
+#include "ui/widget/tilebuf.h"
 
 typedef struct PaneScaleParam {
     s8 base[2];   // 0x00: base value of each of the two axis entries
@@ -21,8 +22,9 @@ PaneScaleParam *PaneScale_get(u32 index);
 void Pane_calcScaledBase(s16 *out, const s16 *scale, const PaneScaleParam *param);
 void Pane_calcScaledX(s16 *out, const s16 *a, const s16 *scale, const PaneScaleParam *param);
 void Pane_calcScaledY(s16 *out, const s16 *a, const s16 *scale, const PaneScaleParam *param);
-// Not decompiled yet: draws the picture items into the tile buffer
-void func_020b786c(void *buffer, s16 *ofs, s16 *size, u32 *const *items, s16 *base, const PaneScaleParam *scale);
+// Draws the tile map source of items into the tile buffer, repeated or clamped as the scale record says
+void func_020b786c(void *buffer, const Point &ofs, const Point &size, u32 *const *items, const Point &base,
+                   const PaneScaleParam *scale);
 }
 
 #endif

@@ -4971,7 +4971,7 @@ src/knife/app/knife_hud_statusup.cpp:
 
 src/knife/app/knife_hud_call.cpp:
     complete
-    .text       start:0x0209f5c0 end:0x0209f834
+    .text       start:0x0209f5c0 end:0x0209fa70
 
 src/knife/app/knife_hud_interp.cpp:
     complete
@@ -6138,7 +6138,7 @@ src/ui/widget/window_info.cpp:
 
 src/engine/bmp_canvas.cpp:
     complete
-    .text       start:0x020b6868 end:0x020b68c8
+    .text       start:0x020b64fc end:0x020b68c8
 
 src/knife/message/tcl_draw_char.cpp:
     complete
@@ -6262,7 +6262,7 @@ src/ui/widget/pane_scale.cpp:
 
 src/ui/widget/tilebuf_blit.cpp:
     complete
-    .text       start:0x020b771c end:0x020b786c
+    .text       start:0x020b771c end:0x020b7b00
 
 src/engine/os_owner.cpp:
     complete

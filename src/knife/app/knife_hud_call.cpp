@@ -1,6 +1,8 @@
 // Knife_Hud_HudManager_updateCall (0x0209f5c0, size 0x274): the call arrows of the players. An active arrow points at its
 // player, or sits at the screen edge when the player is outside, and blinks for 0x18 frames.
 #include "engine/functions.h"
+#include "knife/app/knife_app.h"
+#include "engine/fxmul.h"
 #include "engine/misc.h"
 #include "knife/app/knife_hud.h"
 #include "knife/app/knife_hud_layout.h"
@@ -92,4 +94,56 @@ void Knife_Hud_HudManager_updateCall(Knife::Hud::HudManager *self, s32 mode) {
             hud->callAnim[player] = -1;
         }
     }
+}
+
+extern const u32 data_020ddc8c[]; // vertical offset of the blinking banner part, two phases
+
+// HudManager::updateGameOver(int) (0x0209f834), written with the object as first argument (knife_hud_layout.h declares
+// it that way). State 2: draws the banner characters (records at 0x178, ended by a negative glyph) and lets each one
+// drop in and bounce. State 3: the animated banner of the other mode. Then sends the two HUD palettes.
+void Knife_Hud_HudManager_updateGameOver(Knife::Hud::HudManager *self, s32 mode) {
+    KnifeHudVars *v = (KnifeHudVars *)self;
+    s32 i;
+    s32 type;
+    GXOamAttr *oam;
+    s32 counter;
+
+    if (v->state170 == 2) {
+        type = self->getGameOverCharDataType(
+            (Knife::Message::Language)KnifeApp_getCurrentLanguage(KnifeApp_getInstance()));
+        for (i = 0; v->records[i].unk_00 >= 0; i++) {
+            GXOamAttr *entry = &((GXOamAttr *)(objAffineSet + mode * 0x400))[i];
+            s32 y = v->records[i].unk_08 / 0x1000 + 0x20;
+            s32 glyph = v->records[i].unk_00;
+            G2_SetOBJAttr(entry, v->records[i].unk_04 / 0x1000, y, 1, GX_OAM_MODE_NORMAL, 0, (GXOamEffect)0,
+                          (GXOamShape)data_020ddecc[type].entry[glyph].unk_08, GX_OAM_COLORMODE_16,
+                          data_020ddecc[type].entry[glyph].unk_04 + 0x180, 0, 0);
+            if (v->records[i].unk_10 > 0) {
+                v->records[i].unk_10--;
+            } else {
+                v->records[i].unk_08 += v->records[i].unk_0c;
+                v->records[i].unk_0c += 0x19a;
+                if (v->records[i].unk_08 > 0) {
+                    v->records[i].unk_08 = -v->records[i].unk_08;
+                    v->records[i].unk_0c = FX_Mul(v->records[i].unk_0c, -0xa66);
+                    if ((v->records[i].unk_0c < 0 ? -v->records[i].unk_0c : v->records[i].unk_0c) < 0x1000) {
+                        v->records[i].unk_08 = 0;
+                        v->records[i].unk_0c = 0;
+                    }
+                }
+            }
+        }
+    } else if (v->state170 == 3) {
+        counter = v->unk_174;
+        oam = (GXOamAttr *)(objAffineSet + mode * 0x400);
+        G2_SetOBJAttr(&oam[16], 0xe0, 0x94, 1, GX_OAM_MODE_NORMAL, 0, (GXOamEffect)0, (GXOamShape)0x40000000,
+                      GX_OAM_COLORMODE_16, 0x200, 5, 0);
+        G2_SetOBJAttr(&oam[17], 0xdf, data_020ddc8c[counter / 15] + 0x94, 1, GX_OAM_MODE_NORMAL, 0, (GXOamEffect)0,
+                      (GXOamShape)0x80004000, GX_OAM_COLORMODE_16, 0x204, 5, 0);
+        G2_SetOBJAttr(&oam[18], 0xdf, 0xb3, 1, GX_OAM_MODE_NORMAL, 0, (GXOamEffect)0, (GXOamShape)0x40004000,
+                      GX_OAM_COLORMODE_16, 0x20c, 5, 0);
+        v->unk_174 = (counter + 1) % 30;
+    }
+    CgPalletSet((u16 *)KnifeApp_getZeldaResource_08ddcc(KnifeApp_getInstance(), 0x36), 0x10, 1);
+    CgPalletSet((u16 *)KnifeApp_getZeldaResource_08ddcc(KnifeApp_getInstance(), 0x5f), 0x15, 1);
 }

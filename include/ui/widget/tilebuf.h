@@ -10,6 +10,10 @@ struct Point {
     s16 y;
 
     Point() {}
+    Point(int px, int py) {
+        x = px;
+        y = py;
+    }
     Point(const Point &other) : x(other.x), y(other.y) {}
 };
 
@@ -26,6 +30,7 @@ struct Rect {
         right = x + width;
         bottom = y + height;
     }
+    s16 width() const { return right - left; }
     // Both edges are inside
     BOOL contains(Point point) const {
         return left <= point.x && point.x <= right && top <= point.y && point.y <= bottom;

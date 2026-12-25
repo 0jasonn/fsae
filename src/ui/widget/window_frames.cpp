@@ -42,62 +42,62 @@ void Window_drawSingleFrame(Pane *self, void *buffer, const s16 *ofs, const Pane
         Pane_calcRectPair(pos, size, origin, selfSize, extents);
     }
     {
-        s16 partPos[2];
-        s16 partSize[2];
-        s16 partBase[2];
+        Point partPos;
+        Point partSize;
+        Point partBase;
         PaneScaleParam *scale = PaneScale_get(0);
         Pane_tailCallCalc(scaled, size, tile, scale);
-        partBase[0] = scaled[0];
-        partBase[1] = scaled[1];
-        partSize[0] = size[0];
-        partSize[1] = size[1];
-        partPos[0] = pos[0];
-        partPos[1] = pos[1];
+        partBase.x = scaled[0];
+        partBase.y = scaled[1];
+        partSize.x = size[0];
+        partSize.y = size[1];
+        partPos.x = pos[0];
+        partPos.y = pos[1];
         func_020b786c(buffer, partPos, partSize, &items[0].source, partBase, scale);
     }
     Pane_calcRightRect(pos, size, ofs, &self->sizeX, extents);
     {
-        s16 partPos[2];
-        s16 partSize[2];
-        s16 partBase[2];
+        Point partPos;
+        Point partSize;
+        Point partBase;
         PaneScaleParam *scale = PaneScale_get(1);
         Pane_calcScaledBaseWithContext(scaled, size, tile, scale);
-        partBase[0] = scaled[0];
-        partBase[1] = scaled[1];
-        partSize[0] = size[0];
-        partSize[1] = size[1];
-        partPos[0] = pos[0];
-        partPos[1] = pos[1];
+        partBase.x = scaled[0];
+        partBase.y = scaled[1];
+        partSize.x = size[0];
+        partSize.y = size[1];
+        partPos.x = pos[0];
+        partPos.y = pos[1];
         func_020b786c(buffer, partPos, partSize, &items[0].source, partBase, scale);
     }
     Pane_calcRectSum(pos, size, ofs, &self->sizeX, extents);
     {
-        s16 partPos[2];
-        s16 partSize[2];
-        s16 partBase[2];
+        Point partPos;
+        Point partSize;
+        Point partBase;
         PaneScaleParam *scale = PaneScale_get(4);
         Pane_calcScaledX(scaled, size, tile, scale);
-        partBase[0] = scaled[0];
-        partBase[1] = scaled[1];
-        partSize[0] = size[0];
-        partSize[1] = size[1];
-        partPos[0] = pos[0];
-        partPos[1] = pos[1];
+        partBase.x = scaled[0];
+        partBase.y = scaled[1];
+        partSize.x = size[0];
+        partSize.y = size[1];
+        partPos.x = pos[0];
+        partPos.y = pos[1];
         func_020b786c(buffer, partPos, partSize, &items[0].source, partBase, scale);
     }
     Pane_calcRectOffset(pos, size, ofs, &self->sizeX, extents);
     {
-        s16 partPos[2];
-        s16 partSize[2];
-        s16 partBase[2];
+        Point partPos;
+        Point partSize;
+        Point partBase;
         PaneScaleParam *scale = PaneScale_get(2);
         Pane_calcScaledY(scaled, size, tile, scale);
-        partBase[0] = scaled[0];
-        partBase[1] = scaled[1];
-        partSize[0] = size[0];
-        partSize[1] = size[1];
-        partPos[0] = pos[0];
-        partPos[1] = pos[1];
+        partBase.x = scaled[0];
+        partBase.y = scaled[1];
+        partSize.x = size[0];
+        partSize.y = size[1];
+        partPos.x = pos[0];
+        partPos.y = pos[1];
         func_020b786c(buffer, partPos, partSize, &items[0].source, partBase, scale);
     }
 }
@@ -126,69 +126,69 @@ void Window_drawQuadFrame(Pane *self, void *buffer, const s16 *ofs, const PaneIt
     }
     {
         s16 tile[2];
-        s16 partPos[2];
-        s16 partSize[2];
-        s16 partBase[2];
+        Point partPos;
+        Point partSize;
+        Point partBase;
         PaneScaleParam *scale = PaneScale_get(items[0].kind);
         Window_readTileSize(tile, &items[0]);
         Pane_tailCallCalc(scaled, size, tile, scale);
-        partBase[0] = scaled[0];
-        partBase[1] = scaled[1];
-        partSize[0] = size[0];
-        partSize[1] = size[1];
-        partPos[0] = pos[0];
-        partPos[1] = pos[1];
+        partBase.x = scaled[0];
+        partBase.y = scaled[1];
+        partSize.x = size[0];
+        partSize.y = size[1];
+        partPos.x = pos[0];
+        partPos.y = pos[1];
         func_020b786c(buffer, partPos, partSize, &items[0].source, partBase, scale);
     }
     Pane_calcRightRect(pos, size, ofs, &self->sizeX, extents);
     {
         s16 tile[2];
-        s16 partPos[2];
-        s16 partSize[2];
-        s16 partBase[2];
+        Point partPos;
+        Point partSize;
+        Point partBase;
         PaneScaleParam *scale = PaneScale_get(items[1].kind);
         Window_readTileSize(tile, &items[1]);
         Pane_calcScaledBaseWithContext(scaled, size, tile, scale);
-        partBase[0] = scaled[0];
-        partBase[1] = scaled[1];
-        partSize[0] = size[0];
-        partSize[1] = size[1];
-        partPos[0] = pos[0];
-        partPos[1] = pos[1];
+        partBase.x = scaled[0];
+        partBase.y = scaled[1];
+        partSize.x = size[0];
+        partSize.y = size[1];
+        partPos.x = pos[0];
+        partPos.y = pos[1];
         func_020b786c(buffer, partPos, partSize, &items[1].source, partBase, scale);
     }
     Pane_calcRectSum(pos, size, ofs, &self->sizeX, extents);
     {
         s16 tile[2];
-        s16 partPos[2];
-        s16 partSize[2];
-        s16 partBase[2];
+        Point partPos;
+        Point partSize;
+        Point partBase;
         PaneScaleParam *scale = PaneScale_get(items[3].kind);
         Window_readTileSize(tile, &items[3]);
         Pane_calcScaledX(scaled, size, tile, scale);
-        partBase[0] = scaled[0];
-        partBase[1] = scaled[1];
-        partSize[0] = size[0];
-        partSize[1] = size[1];
-        partPos[0] = pos[0];
-        partPos[1] = pos[1];
+        partBase.x = scaled[0];
+        partBase.y = scaled[1];
+        partSize.x = size[0];
+        partSize.y = size[1];
+        partPos.x = pos[0];
+        partPos.y = pos[1];
         func_020b786c(buffer, partPos, partSize, &items[3].source, partBase, scale);
     }
     Pane_calcRectOffset(pos, size, ofs, &self->sizeX, extents);
     {
         s16 tile[2];
-        s16 partPos[2];
-        s16 partSize[2];
-        s16 partBase[2];
+        Point partPos;
+        Point partSize;
+        Point partBase;
         PaneScaleParam *scale = PaneScale_get(items[2].kind);
         Window_readTileSize(tile, &items[2]);
         Pane_calcScaledY(scaled, size, tile, scale);
-        partBase[0] = scaled[0];
-        partBase[1] = scaled[1];
-        partSize[0] = size[0];
-        partSize[1] = size[1];
-        partPos[0] = pos[0];
-        partPos[1] = pos[1];
+        partBase.x = scaled[0];
+        partBase.y = scaled[1];
+        partSize.x = size[0];
+        partSize.y = size[1];
+        partPos.x = pos[0];
+        partPos.y = pos[1];
         func_020b786c(buffer, partPos, partSize, &items[2].source, partBase, scale);
     }
 }
