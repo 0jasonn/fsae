@@ -1945,11 +1945,7 @@ src/game/item_rupee.cpp:
 
 src/game/cockpit.cpp:
     complete
-    .text       start:0x020264f4 end:0x0202688c
-
-src/game/cockpit_9.cpp:
-    complete
-    .text       start:0x02026a34 end:0x02026b98
+    .text       start:0x020264f4 end:0x02026cac
 
 src/game/cockpit_move.cpp:
     complete
@@ -3235,7 +3231,7 @@ src/actor/object/set4f_move.cpp:
 
 src/actor/object/pot.cpp:
     complete
-    .text       start:0x0205e9c0 end:0x0205eb34
+    .text       start:0x0205e9c0 end:0x0205ed90
 
 src/actor/object/grass.cpp:
     complete
@@ -5806,6 +5802,10 @@ src/ui/widget/baseduiview.cpp:
 src/ui/fileselui.cpp:
     complete
     .text       start:0x020ad020 end:0x020ad070
+
+src/ui/fileselui_initvram.cpp:
+    complete
+    .text       start:0x020ad528 end:0x020ad668
 
 src/ui/fileselui_2.cpp:
     complete

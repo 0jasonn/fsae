@@ -26,7 +26,7 @@ typedef struct Vars_Pot {
 
 extern const u8 pot_hitbox[];         // hitbox of a pot (pot_hitbox)
 extern const u8 pot_moveCheckTable[]; // table passed to func_02085890 with the target position (pot_moveCheckTable)
-extern const s8 pot_dirOffsets[];     // (dx, dy) pairs for the four directions (pot_dirOffsets)
+extern s8 pot_dirOffsets[];           // (dx, dy) pairs for the four directions (pot_dirOffsets)
 extern const u8 grass_hitbox[];       // hitbox of a grass throw (grass_hitbox)
 
 

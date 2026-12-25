@@ -1,4 +1,5 @@
 #include "engine/functions.h"
+#include "actor/object/setdisp.h"
 #include "global.h"
 #include "engine/bg_buff.h"
 #include "actor/object/pot.h"
@@ -6,6 +7,7 @@
 // Pot actor (module pot). Address -> name:
 //   0x0205e9c0 Pot (state table pot_states, indexed by e->action)
 //   0x0205e9dc pot_init
+//   0x0205eb34 pot_move
 
 extern const EntityFunc pot_states[]; // state table indexed by e->action
 
@@ -37,4 +39,50 @@ void pot_init(Entity *e) {
     bg->screen[MAP_CELL_INDEX(e->x.HALF.HI, e->y.HALF.HI)] = 0x4002;
     bg->attr[MAP_CELL_INDEX(e->x.HALF.HI, e->y.HALF.HI)] = 0x1d;
     func_0208ae30(e);
+}
+
+// pot_move, 0x0205eb34: reacts to the kind of the BG cell under the thrown pot. A 0x4002 cell (another pot) removes
+// it; a conveyor-like cell 0x4003-0x4006 turns the pot to that direction and pushes it one step if the next cell is
+// free, otherwise it restores the cell and shatters (wait 0x20 frames); anything else restores the cell and goes to
+// pot_clash, passing the player whose cell kind (0x401a-0x401d) was hit.
+void pot_move(Entity *e) {
+    BG_BUFF_ *bg;
+    u16 kind;
+    int dir;
+    int index;
+
+    bg = (BG_BUFF_ *)GetBgBuffAdrs(e->layer);
+    kind = func_02083c84(e);
+    if (kind != 0x4002) {
+        switch (kind) {
+        case 0x4003:
+        case 0x4004:
+        case 0x4005:
+        case 0x4006:
+            e->direction = (kind - 0x4003) * 8;
+            index = e->direction >> 2;
+            if (func_02085890(e, pot_moveCheckTable, e->x.HALF.HI + pot_dirOffsets[index],
+                              e->y.HALF.HI + pot_dirOffsets[index + 1]) == 0) {
+                bg->screen[MAP_CELL_INDEX(e->x.HALF.HI, e->y.HALF.HI)] = VARS(Vars_Pot, e)->savedCell;
+                bg->attr[MAP_CELL_INDEX(e->x.HALF.HI, e->y.HALF.HI)] = VARS(Vars_Pot, e)->savedCellState;
+                e->timer = 0x20;
+                e->action = 3;
+                EnqueueSFX(0x22c);
+                return;
+            }
+            bg->screen[MAP_CELL_INDEX(e->x.HALF.HI, e->y.HALF.HI)] = 0x4002;
+            return;
+        default:
+            if (func_02083cdc(e) == 0x43) {
+                EffectSet(e, 0, 0);
+                return;
+            }
+            bg->screen[MAP_CELL_INDEX(e->x.HALF.HI, e->y.HALF.HI)] = VARS(Vars_Pot, e)->savedCell;
+            bg->attr[MAP_CELL_INDEX(e->x.HALF.HI, e->y.HALF.HI)] = VARS(Vars_Pot, e)->savedCellState;
+            pot_clash(e, (kind >= 0x401a && kind <= 0x401d) ? playerWork[kind - 0x401a].entity : NULL);
+            return;
+        }
+    } else {
+        func_02089524(e);
+    }
 }
