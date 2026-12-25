@@ -100,6 +100,8 @@ extern KNIFE_MSGSYS messageBox;
 extern KNIFE_MSGSYS telopBox;
 extern u8 data_0216efbc[0x34]; // sized: unsized, mwcc reorders msgInit's stores past it (block up to data_0216eff0)
 extern u8 data_0217d358[];
+extern u8 data_0217d35c[]; // data_0217d358 + 4: column of each choice, through its own symbol
+extern u8 data_0217d360[]; // data_0217d358 + 8: row of each choice, through its own symbol
 extern u8 data_0216efc8[];
 extern u8 data_0216efd4[];
 extern u8 data_0211ed80[];

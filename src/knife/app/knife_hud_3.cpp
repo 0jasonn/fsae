@@ -199,3 +199,76 @@ void Knife_Hud_HudManager_updateEquipIcon(Knife::Hud::HudManager *self, s32 mode
         KnifeHudInterp_step(&v->interp[i], v->field6c);
     }
 }
+
+// attr0 and attr1 of a HUD OAM entry: y, the flag bits and x.
+static inline u32 KnifeHud_attr01(int x, int y, u32 flags) {
+    return (y & 0xff) | flags | ((x & 0x1ff) << 16);
+}
+
+static inline void KnifeHud_setOam(KnifeHudOamEntry *oam, u32 attr01, u16 attr2) {
+    oam->attr01 = attr01;
+    oam->attr2 = attr2;
+}
+
+static inline int KnifeHud_isWideLanguage(void) {
+    return gameState.unk_8e == 1 || gameState.unk_8e == 4;
+}
+
+// Knife_Hud_HudManager_updateEquipIcon_single (0x0209eef4): writes the two equipment icons of the single play HUD
+// (icon, frame and shadow), and the button marker of the active one.
+extern "C" void Knife_Hud_HudManager_updateEquipIcon_single(Knife::Hud::HudManager *self, s32 mode) {
+    const KnifeHudVars *v = (const KnifeHudVars *)self;
+    if (v->activePlayer >= 2) {
+        return;
+    }
+    KnifeHudOamEntry *oam = (KnifeHudOamEntry *)objAffineSet + mode * 128;
+    KnifeHudOamEntry *mainIcons[2] = {oam, oam + 4};
+    KnifeHudOamEntry *frames[2] = {oam + 2, oam + 5};
+    KnifeHudOamEntry *shadows[2] = {oam + 3, oam + 6};
+    s32 x;
+    s32 offsetX;
+    u8 *resource;
+    s32 slot;
+    s32 y;
+    BOOL active;
+    s32 offsetY;
+    s32 item;
+    s32 palette;
+    u32 frameAttr2;
+
+    for (int i = 0; i < 2; i++) {
+        item = v->field70[i];
+        if (item >= 0xff) {
+            continue;
+        }
+        active = TRUE;
+        if (v->activePlayer != i && (v->activePlayer >= 0 || i != 0)) {
+            active = FALSE;
+        }
+        VecFx32 pos = v->interp[i].value;
+        x = pos.x / 4096;
+        y = pos.y / 4096 + 4;
+        resource = KnifeHud_isWideLanguage()
+                           ? KnifeApp_getZeldaResource_08ddcc(KnifeApp_getInstance(), 0x287)
+                           : KnifeApp_getZeldaResource_08ddcc(KnifeApp_getInstance(), 0xa1);
+        func_020845b0(0x6405d00 + i * 0x80, resource + data_0211c700[item][0], 0x80);
+        offsetX = data_020ddcd8[item].x;
+        offsetY = data_020ddcd8[item].y;
+        slot = 4;
+        if (active) {
+            slot = Knife_Hud_HudManager_getIconSlot(self, i);
+        }
+        palette = data_020ddca4[item];
+        if (item == 7 && (playerWork[i].unk_0f & 2)) {
+            palette = 1;
+        }
+        frameAttr2 = (slot << 12) | 0x711;
+        KnifeHud_setOam(mainIcons[i], KnifeHud_attr01(x - 8 + offsetX, y - 9 + offsetY + active, 0x40000000),
+                        (0x2e8 + i * 4) | 0x400 | (palette << 12));
+        KnifeHud_setOam(frames[i], ((y - 0x10) & 0xff) | 0x80008000 | (((x - 0x10) & 0x1ff) << 16), frameAttr2);
+        KnifeHud_setOam(shadows[i], KnifeHud_attr01(x, y - 0x10, 0x80008000) | 0x10000000, frameAttr2);
+        if (active) {
+            KnifeHud_setOam(&oam[1], KnifeHud_attr01(x - 8, y - 0x14, 0x40000000), 0x47f6);
+        }
+    }
+}

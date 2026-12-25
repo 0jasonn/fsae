@@ -2609,7 +2609,7 @@ src/ui/msgwin_frame.cpp:
 
 src/ui/disp_cursor.cpp:
     complete
-    .text       start:0x0204b120 end:0x0204b1b0
+    .text       start:0x0204b084 end:0x0204b1b0
 
 src/ui/stub_ignore_arg.cpp:
     complete
@@ -5006,7 +5006,7 @@ src/knife/app/knife_hud_speedup.cpp:
 
 src/knife/app/knife_hud_3.cpp:
     complete
-    .text       start:0x0209eb3c end:0x0209eef4
+    .text       start:0x0209eb3c end:0x0209f174
 
 src/knife/app/knife_hud_interp.cpp:
     complete
@@ -5038,7 +5038,7 @@ src/knife/message/knife_bitreader.cpp:
 
 src/knife/message/canvas_base.cpp:
     complete
-    .text       start:0x020a02a0 end:0x020a0378
+    .text       start:0x020a02a0 end:0x020a0508
 
 src/knife/message/knife_message.cpp:
     complete
@@ -6184,7 +6184,7 @@ src/engine/tcli_accessor.cpp:
 
 src/knife/message/tcl_text.cpp:
     complete
-    .text       start:0x020b6b3c end:0x020b6bf8
+    .text       start:0x020b69f4 end:0x020b6bf8
 
 src/ui/widget/text_box_pane.cpp:
     complete
