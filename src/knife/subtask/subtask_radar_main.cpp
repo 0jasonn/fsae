@@ -6,7 +6,6 @@
 #include "knife/subtask/subtask_radar_api.h"
 
 extern u8 data_0212c4e4;      // scene mode, 2 while a stage runs
-extern s32 data_0217e2cc[2];  // radar state: [0] player whose marker is drawn first, [1] frame counter (0 to 23)
 
 // subTask_radar() (0x020a6ff0): updates and draws the radar screen. Redraws the numbers on the BG data, sends it to
 // the screen, and while a stage runs draws the player markers (the starting player rotates every frame so a marker that

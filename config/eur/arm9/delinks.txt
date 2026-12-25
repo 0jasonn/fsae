@@ -2755,6 +2755,11 @@ src/knife/comm/multisio.cpp:
     complete
     .text       start:0x0204edc4 end:0x0204ee64
 
+src/knife/comm/multisio_main.cpp:
+    complete
+    .text       start:0x0204ee64 end:0x0204f1c0
+    .bss        start:0x0216fb34 end:0x0216fb38
+
 src/knife/comm/multisio_2.cpp:
     complete
     .text       start:0x0204f1c0 end:0x0204f4a8
@@ -5543,7 +5548,7 @@ src/game/radar.cpp:
 
 src/game/radar_2.cpp:
     complete
-    .text       start:0x020a6cc0 end:0x020a6d68
+    .text       start:0x020a6a50 end:0x020a6d68
 
 src/knife/subtask/subtask_radar.cpp:
     complete
@@ -5947,7 +5952,7 @@ src/ui/os_blocking_mode.cpp:
 
 src/ui/groupselectuiview_2.cpp:
     complete
-    .text       start:0x020b07bc end:0x020b09f4
+    .text       start:0x020b07bc end:0x020b0a6c
 
 src/ui/groupselectuiview_7.cpp:
     complete
@@ -7252,7 +7257,7 @@ src/knife/message/tcl_draw_string.cpp:
 
 src/knife/message/tcl_layout_2.cpp:
     complete
-    .text       start:0x020c6a2c end:0x020c6c30
+    .text       start:0x020c68dc end:0x020c6c30
 
 src/knife/message/g2d_font_init.cpp:
     complete

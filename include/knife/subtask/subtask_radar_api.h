@@ -8,7 +8,9 @@
 extern "C" {
 void subTask_radar(void);
 void subTask_radar_end(void);
-void draw_radar_player_pos(s32 player, s32 x, s32 y, s32 slot, bool isLocal);  // 0x020a6a50, not decompiled yet
+void draw_radar_player_pos(s32 player, s32 x, s32 y, s32 slot, bool isLocal);  // 0x020a6a50
 }
+
+extern s32 data_0217e2cc[2];  // radar state: [0] player whose marker is drawn first, [1] frame counter (0 to 23)
 
 #endif

@@ -1,4 +1,5 @@
 #include "engine/functions.h"
+#include "knife/subtask/subtask.h"
 #include "global.h"
 #include "ui/widget/uiobject.h"
 #include "ui/groupselectuiview.h"
@@ -79,4 +80,25 @@ void groupSelectUIView::addRoomPane(const u8 *id, const u16 *name, u32 nameBytes
             return;
         }
     }
+}
+
+// The object that shows a room
+static inline UIObject *RoomInfo_getObject(const groupSelectUIView::RoomInfo *room) {
+    return &data_0217eb2c[room->uiIndex];
+}
+
+// Puts the object at a position (20.12 fixed point)
+static inline void UIObject_setPos(UIObject *object, s32 x, s32 y) {
+    object->pos.x = x;
+    object->pos.y = y;
+}
+
+// groupSelectUIView::redrawText (0x020b09f4): draws the two text panes of the room again and puts its object at the place of
+// the list row index
+void groupSelectUIView::redrawText(groupSelectUIView::RoomInfo *room, s32 index) {
+    Knife_Message_RedrawText(room->paneNo, NULL);
+    Knife_Message_RedrawText(room->paneNo + 1, NULL);
+    RoomInfo_getObject(room)->durationFP = 0;
+    UIObject_setPos(RoomInfo_getObject(room), 0x80000, (index * 0x28 + 0x30) << 12);
+    writeOamBuffer(room, index);
 }

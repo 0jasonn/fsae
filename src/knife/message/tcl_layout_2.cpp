@@ -1,6 +1,42 @@
 #include "engine/functions.h"
 #include "knife/message/tcl_layout.h"
 
+// TclText_DrawLines (0x020c68dc, provisional name): draws the text line by line from (x, y). Lines advance across the
+// writing direction given by step; each line is moved along it to align it at the end or centre of width.
+void TclText_DrawLines(const TclLayoutDrawer *self, s32 x, s32 y, s32 width, s32 palette, u32 flags, const u16 *text, TclLayoutStep step) {
+    s32 line;
+    s32 lineAdvance;
+    s32 lineDx;
+    s32 offset;
+    const u16 *cursor;
+    s32 lineDy;
+    s32 lineX;
+    s32 lineY;
+
+    lineAdvance = self->lineSpacing + ((s8 *)self->source->data)[1];
+    lineDx = lineAdvance * -step.dy;
+    lineDy = lineAdvance * step.dx;
+    line = 0;
+    cursor = text;
+    if (cursor != NULL) {
+        do {
+            lineX = x + line * lineDx;
+            lineY = y + line * lineDy;
+            if (flags & TCL_ALIGN_LINE_END) {
+                offset = width - TextBox_MeasureSegment((u8 *)self->source, self->charSpacing, (u32)cursor, NULL);
+                lineX += offset * step.dx;
+                lineY += offset * step.dy;
+            } else if (flags & TCL_ALIGN_LINE_CENTER) {
+                offset = (width + 1) / 2 - (TextBox_MeasureSegment((u8 *)self->source, self->charSpacing, (u32)cursor, NULL) + 1) / 2;
+                lineX += offset * step.dx;
+                lineY += offset * step.dy;
+            }
+            func_020c6828(self, lineX, lineY, palette, cursor, &cursor, step);
+            line++;
+        } while (cursor != NULL);
+    }
+}
+
 // Size of the text block in pixels.
 static inline TclTextSize MeasureText(const TclLayoutDrawer *self, const u16 *text) {
     TclTextSize size;
