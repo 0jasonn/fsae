@@ -96,6 +96,7 @@ extern u8 data_021263dc[];       // four string pointers for the room names
 extern u8 data_021265e0[];       // Knife::Message::TextRenderSceneInfo of the group select text, message data at +0x48
 extern u8 data_02181660[];       // message resource used by data_021265e0
 #include "engine/screen_globals.h"
+#include "ui/link_palette.h"
 
 // Layout constants (rodata)
 
@@ -129,15 +130,6 @@ typedef struct TextRenderTarget {
 } TextRenderTarget;
 
 extern "C" void *Knife_Message_GetRenderTarget(s32 pane);
-
-// Palette link table (5 entries, rodata)
-typedef struct LinkPalTable {
-    s8 entry[5];
-} LinkPalTable;
-extern const LinkPalTable data_020ded44;
-extern "C" {
-s8 linkPalToPanePal(s8 index);
-}
 
 extern groupSelectUIView data_0217e4fc; // static child view of the group create screen
 

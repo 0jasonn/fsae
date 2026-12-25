@@ -10,11 +10,6 @@ struct LobbyState;
 struct SubtaskStatusWork;
 struct NNSG2dCellAnimation;
 
-typedef struct LobbyRoot {
-    u32 unk_00;
-    struct LobbyState *lobby; // 0x04: the lobby block
-} LobbyRoot;
-
 typedef struct ScreenResourcePos {
     s32 x;
     s32 y;
@@ -114,7 +109,6 @@ typedef struct ScreenFlags {
     s32 unk_f4; // 0xf4: set to the lobby timer by update_change_stage
 } ScreenFlags;
 
-extern LobbyRoot data_02181860;
 extern ScreenResources data_0217a23c;
 extern ScreenFlags data_0217d23c;
 

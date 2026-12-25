@@ -19,7 +19,7 @@ typedef struct S32Table4 {
     s32 v[4];
 } S32Table4;
 
-// Lobby state block (the pointer at +4 of data_02181860). Only the fields the F round 16 files use are named.
+// Lobby state block (lobbyState points to it). Only the fields the F round 16 files use are named.
 typedef struct LobbyState {
     s8 colorOwner[4];         // 0x00: per colour slot: the player that took it (0 is free)
     s8 confirmed[4];          // 0x04: per colour slot: confirmation of the colour
@@ -68,8 +68,11 @@ typedef struct LobbyCellTable {
 } LobbyCellTable;
 
 extern const LobbyCellTable data_020dedd4; // the 0x20 lobby objects
-extern u16 data_02181868[][8];             // names of the four players as the lobby shows them (check_registered_player)
-extern u8 data_021818a8[];                 // storage of the lobby state block
+// The lobby variables (defined in ui/lobby.cpp)
+extern u32 data_02181860;                  // word saved from data_02117e60 by lobby_selection_dialogDisp
+extern LobbyState *lobbyState;             // 0x02181864: the lobby state, set by subTask_lobby_init
+extern u16 data_02181868[4][8];            // names of the four players as the lobby shows them (check_registered_player)
+extern LobbyState data_021818a8;           // storage of the lobby state
 extern u8 data_0217a2d8[];                 // BG info of the second lobby screen
 extern u8 data_0211c168[];                 // text render scene info of the lobby, buffer at +0x38
 
@@ -85,6 +88,7 @@ extern u8 pauseDialogBuffer[];   // pauseDialogBuffer, screen block of the selec
 extern u8 data_0217a258[];   // OBJInfo block freed by subTask_lobby_end
 extern u8 data_02126a48[];   // vtable of the lobby message object (lobby_msgObj_init)
 
+extern const UIPos2 data_020ded84; // start position of the status marker (subtask_draw_status)
 extern const UIPos2 data_020ded8c; // start position of the link object (x, y in pixels)
 
 extern const UIPos2 data_020ded4c;     // position of the colour panel (x, y in pixels)
@@ -116,7 +120,6 @@ void subTask_lobby_end(void);
 s32 update_change_filesel(void);
 s32 update_colno_req_wait(void);
 void lobby_selection_dialogDisp(u32 message, s32 a, u8 b);
-void updateRecvChild(void);
 void check_registered_player(void);
 s32 update_change_stage(void);
 s32 update_recruits_friends(void);
@@ -125,6 +128,7 @@ s32 update_color_choice(void);
 void subTask_lobby_init_vram(void);
 void lobby_noop(void);
 void subTask_lobby(void);
+s32 updateRecvChild(void); // no return statement
 s32 update_confirm(void);
 s32 update_colcancel_req_wait(void);
 

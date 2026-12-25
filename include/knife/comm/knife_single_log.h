@@ -3,6 +3,7 @@
 
 #include "engine/functions.h"
 #include "sdk/fx/fx.h"
+#include "engine/entity.h"
 
 // Position pair entry used by the single player log (4 bytes, passed and returned by value).
 typedef struct POS {
@@ -23,8 +24,8 @@ public:
 
     u16 kind;   // 0x00
     u8 unk_02[2];
-    POS pos1;   // 0x04
-    POS pos2;   // 0x08
+    FixedPoint pos1; // 0x04: x of the entity (16.16)
+    FixedPoint pos2; // 0x08: y of the entity (16.16)
     s32 c;      // 0x0c
     s32 d;      // 0x10
     s32 e;      // 0x14

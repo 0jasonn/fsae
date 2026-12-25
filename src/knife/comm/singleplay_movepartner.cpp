@@ -48,8 +48,8 @@ void Knife_Single_SinglePlay_UpdateMovePartner(void *self, SpWorkPair *pair) {
     case 0:
         {
             const SinglePlayLog *entry = &LOG->log[LOG->oldest];
-            pair->unk_20 = entry->pos1.y;
-            pair->unk_22 = entry->pos2.y;
+            pair->unk_20 = entry->pos1.HALF.HI;
+            pair->unk_22 = entry->pos2.HALF.HI;
         }
         break;
     case 0x10:

@@ -11,7 +11,7 @@ typedef struct SelDialogCharTable {
 extern const SelDialogCharTable data_020de634;
 
 extern "C" {
-s32 knife_GetFontStrWidth_04c2e0(s32 msgId, u8 flag, void *work);
+u32 knife_GetFontStrWidth_04c2e0(s32 msgId, u8 flag, void *work);
 
 void Knife_Message_MessageSelect_setup(void *self, u8 count, const u8 *items, s32 mode);
 }

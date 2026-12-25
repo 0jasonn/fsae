@@ -26,7 +26,6 @@ typedef struct UiOamWord {
     u32 size : 2;
 } UiOamWord;
 
-extern const UiOamSizeTable data_020de998;
 extern const UiOamSizeTable data_020dea58; // the copy of the table that addOamUiObj reads
 #include "engine/screen_globals.h"
 

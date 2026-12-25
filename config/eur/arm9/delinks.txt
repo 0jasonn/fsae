@@ -4751,7 +4751,7 @@ src/knife/comm/knife_single_log.cpp:
 
 src/knife/comm/singleplay_logdistance.cpp:
     complete
-    .text       start:0x0209a598 end:0x0209a63c
+    .text       start:0x0209a480 end:0x0209a63c
 
 src/knife/comm/wireless_icon.cpp:
     complete
@@ -5960,89 +5960,10 @@ src/knife/subtask/subtask_lobby_init_vram.cpp:
     complete
     .text       start:0x020b1224 end:0x020b1378
 
-src/ui/lobby_6.cpp:
-    complete
-    .text       start:0x020b1378 end:0x020b19d8
-
-src/ui/lobby_main.cpp:
-    complete
-    .text       start:0x020b19d8 end:0x020b2190
-
 src/ui/lobby.cpp:
     complete
-    .text       start:0x020b2190 end:0x020b23fc
-
-src/ui/lobby_color.cpp:
-    complete
-    .text       start:0x020b2560 end:0x020b25c0
-
-src/ui/lobby_color_confirm.cpp:
-    complete
-    .text       start:0x020b25c0 end:0x020b2614
-
-src/ui/lobby_latch_recv_bits.cpp:
-    complete
-    .text       start:0x020b2614 end:0x020b26d0
-
-src/ui/lobby_7.cpp:
-    complete
-    .text       start:0x020b26d0 end:0x020b2898
-
-src/ui/dialog_machiuke.cpp:
-    complete
-    .text       start:0x020b2898 end:0x020b2a5c
-
-src/ui/exchange_savedata.cpp:
-    complete
-    .text       start:0x020b2a5c end:0x020b2b54
-
-src/ui/lobby_recruits_friends.cpp:
-    complete
-    .text       start:0x020b2b54 end:0x020b32cc
-
-src/ui/lobby_color_choice.cpp:
-    complete
-    .text       start:0x020b32cc end:0x020b3998
-
-src/ui/lobby_color_request.cpp:
-    complete
-    .text       start:0x020b3998 end:0x020b3a84
-
-src/ui/lobby_colcancel.cpp:
-    complete
-    .text       start:0x020b3a84 end:0x020b3b28
-
-src/ui/lobby_12.cpp:
-    complete
-    .text       start:0x020b3b28 end:0x020b3d70
-
-src/ui/lobby_9.cpp:
-    complete
-    .text       start:0x020b3d70 end:0x020b3ea0
-
-src/ui/lobby_8.cpp:
-    complete
-    .text       start:0x020b3ea0 end:0x020b3fcc
-
-src/ui/lobby_4.cpp:
-    complete
-    .text       start:0x020b3fcc end:0x020b4044
-
-src/engine/subtask_status_clear.cpp:
-    complete
-    .text       start:0x020b4044 end:0x020b4150
-
-src/ui/lobby_dialog.cpp:
-    complete
-    .text       start:0x020b4bf0 end:0x020b4d68
-
-src/ui/lobby_3.cpp:
-    complete
-    .text       start:0x020b4d68 end:0x020b4db0
-
-src/ui/lobby_displink.cpp:
-    complete
-    .text       start:0x020b4db0 end:0x020b4e60
+    .text       start:0x020b1378 end:0x020b4e60
+    .bss        start:0x02181860 end:0x02181964
 
 src/ui/lobby_5.cpp:
     complete

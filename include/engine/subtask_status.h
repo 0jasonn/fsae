@@ -35,7 +35,6 @@ typedef struct SubtaskStatusDrawArgs {
 } SubtaskStatusDrawArgs;
 
 extern s32 data_02126a34; // vertical spacing of player panels in cells
-extern const s32 data_020ded84[2];
 
 // Wireless member records: comWork.recv[] (ComPacket, engine/com_work.h).
 #include "engine/com_work.h"

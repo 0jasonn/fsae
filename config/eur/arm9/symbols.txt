@@ -4914,7 +4914,7 @@ _Z13subTask_lobbyv kind:function(arm,size=0x7b8) addr:0x020b19d8
 connectCheck kind:function(arm,size=0x1cc) addr:0x020b2190
 lobby_setRecvParam kind:function(arm,size=0x5c) addr:0x020b235c
 getReciveParam kind:function(arm,size=0x44) addr:0x020b23b8
-updateRecvChild kind:function(arm,size=0x164) addr:0x020b23fc
+_Z15updateRecvChildv kind:function(arm,size=0x164) addr:0x020b23fc
 isSpaceColorSlot kind:function(arm,size=0x20) addr:0x020b2560
 isFinishedColorChoiceAllPlayers kind:function(arm,size=0x40) addr:0x020b2580
 isFinishedColorConfirmAllPlayers kind:function(arm,size=0x54) addr:0x020b25c0
@@ -14151,6 +14151,7 @@ data_02181068 kind:bss addr:0x02181068
 data_02181158 kind:bss addr:0x02181158
 data_02181660 kind:bss addr:0x02181660
 data_02181860 kind:bss addr:0x02181860
+lobbyState kind:bss addr:0x02181864
 data_02181868 kind:bss addr:0x02181868
 data_021818a8 kind:bss addr:0x021818a8
 data_02181964 kind:bss addr:0x02181964
