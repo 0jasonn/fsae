@@ -19,8 +19,6 @@ void string_fill_char(StdStringSink *sink, char ch, s32 count);
 void string_put_string(StdStringSink *sink, const char *str, s32 count);
 s32 STD_TSPrintf(char *dst, const char *fmt, ...);
 s32 func_0201dc94(void *dst, s32 size, const u8 *format, ...); // STD_TSNPrintf (keeps its dsd name)
-
-// Not decompiled yet.
 s32 STD_TVSNPrintf(char *dst, u32 size, const char *fmt, void *args);
 #ifdef __cplusplus
 }

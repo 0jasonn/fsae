@@ -109,7 +109,7 @@ BOOL Knife_Message_selectionDialog_update(void *a);
 u8 *Knife_Single_SinglePlay_GetInstance(void);
 void MoveDir(Entity *e);
 int ObjNearPlCheck(Entity *e, int a, int b);
-Entity *ObjPosCopy(Entity *src, Entity *dst);
+void ObjPosCopy(Entity *src, Entity *dst);
 void PutObjWork(Entity *e);
 void RegistObjWork(int list, Entity *e);
 void RewCell(u16 id, u16 cell, u16 flag);

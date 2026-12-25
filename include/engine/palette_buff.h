@@ -16,4 +16,10 @@ extern u16 data_02135da0[0x200];
 // data_02170104, chosen by paletteFade.bufferSelect) to 0x06896000.
 extern u16 data_0216fd04[0x200];
 
+// Transfer masks of the vertical blank, set by Change_Buffer and cleared by CgTrans and CgSubTrans.
+extern u32 data_02134904; // palette slots to upload from the translated palette (data_02135da0), 0 when none
+extern u32 data_02134908; // pending value of data_02134928
+extern u32 data_02134918; // palette slots to upload from the plain palette (data_021355a0)
+extern u32 data_02134928; // 0x20-byte blocks CgSubTrans copies (one bit per block)
+
 #endif

@@ -25,7 +25,7 @@ typedef struct KnifeMsgText {
     u32 kind;
 } KnifeMsgText;
 
-class groupSelectUIView : public basedUIView, public Knife::Message::IExTextGetter {
+class groupSelectUIView : public UIView, public Knife::Message::IExTextGetter {
 public:
     // One room slot (0x20 bytes). The first six bytes are the id of the room.
     struct RoomInfo {
@@ -42,6 +42,11 @@ public:
         u32 state;      // 0x1c: getNumOfRoom counts the leading rooms whose state is above 8
     };
 
+    virtual void vfunc0(void);
+    virtual void vfunc1(void);
+    virtual void vfunc2(void);
+    virtual void enter(void);
+    virtual void leave(void);
     void viewWillApper(void);
     void addRoomPane(const u8 *id, const u16 *name, u32 nameBytes, u8 nameIndex, u32 sortKey);
     void move_in(void);
@@ -59,7 +64,7 @@ public:
     BOOL wirelessStartAsChild(void);
     void clearRoom(void);
     BOOL stopScan(void);
-    BOOL getText(KnifeMsgText *text, u32 textId, s32 language);
+    virtual bool getText(Knife::Message::Text *text, u32 textId, Knife::Message::Language language);
     RoomInfo *getRoomInfoFromTextID(u32 textId);
     void noop(void);
     void viewDidDisapper(void);
@@ -70,7 +75,7 @@ public:
     const void *connectTarget; // 0xc4: scan result of the room wirelessStartAsChild picked, compared by update
     u32 roomCount;        // 0xc8
     s32 dialogId;         // 0xcc: title dialog shown for the list (0x83d empty, 0x83e otherwise), set to -1 by viewWillApper
-    u8 unk_d0[0x100 - 0xd0];
+    basedUIView dialogView; // 0xd0: child view of the dialogs
     s16 waitFrames;       // 0x100: frames waited in the dialog states 8 and 9, cleared by viewWillApper
     s16 moveFrames;       // 0x102: frames of the room move, set by move_out and move_return
     s8 selectedRoom;      // 0x104: index of the room the wireless start works on (wirelessStartAsChild)
@@ -133,5 +138,7 @@ extern const LinkPalTable data_020ded44;
 extern "C" {
 s8 linkPalToPanePal(s8 index);
 }
+
+extern groupSelectUIView data_0217e4fc; // static child view of the group create screen
 
 #endif

@@ -50,13 +50,13 @@ s16 fix_div(s32 numerator, s32 denominator) {
     return _s32_div_f(numerator << 8, denominator);
 }
 
-Entity *ObjPosCopy(Entity *src, Entity *dst) {
+void ObjPosCopy(Entity *src, Entity *dst) {
     dst->x = src->x;
     dst->y = src->y;
     dst->z = src->z;
     dst->layer = src->layer;
     dst->areaIndex = src->areaIndex;
-    return func_0208ae78(dst);
+    func_0208ae78(dst);
 }
 
 void ObjPosCopy2(Entity *src, Entity *dst) {

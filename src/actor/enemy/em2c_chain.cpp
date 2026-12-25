@@ -2,7 +2,75 @@
 #include "actor/enemy/em2c.h"
 #include "global.h"
 
-// Actor em2c (chain parts and their followers): set3rd, kukiRangeSet, kukiMgr, kukiDieDemoSet.
+// Actor em2c (chain parts and their followers): set2nd, set3rd, kukiRangeSet, kukiMgr, kukiDieDemoSet.
+
+// set2nd (0x0203432c): makes the six objects of the second stage (two levers, two locks and two end parts), places
+// them around the controller and registers them. Returns 0 when there are not enough free work objects.
+int set2nd(Entity *e) {
+    Entity *partA;
+    Entity *partB;
+    Entity *partC;
+    Entity *partD;
+    Entity *partE;
+    Entity *partF;
+    if ((partA = GetObjWork()) != NULL && (partB = GetObjWork2(partA)) != NULL && (partC = GetObjWork2(partB)) != NULL &&
+        (partD = GetObjWork2(partC)) != NULL && (partE = GetObjWork2(partD)) != NULL &&
+        (partF = GetObjWork2(partE)) != NULL) {
+        partA->objKind = 3;
+        partB->objKind = 3;
+        partC->objKind = 3;
+        partD->objKind = 3;
+        partE->objKind = 3;
+        partF->objKind = 3;
+        partA->objId = 0x2c;
+        partB->objId = 0x2c;
+        partC->objId = 0x2d;
+        partD->objId = 0x2d;
+        partE->objId = 0x2c;
+        partF->objId = 0x2c;
+        partA->type = 1;
+        partB->type = 1;
+        partE->type = 3;
+        partF->type = 3;
+        partC->type2 = 1;
+        partD->type2 = 1;
+        partE->type2 = 1;
+        partF->type2 = 1;
+        partA->parent = e;
+        partB->parent = e;
+        partC->parent = e;
+        partD->parent = e;
+        partE->parent = e;
+        partF->parent = e;
+        partA->child = partE;
+        partB->child = partF;
+        partC->child = partE;
+        partD->child = partF;
+        V(partA)->side = 0;
+        V(partB)->side = 1;
+        V(partA)->lockBit = 0x80;
+        V(partB)->lockBit = 0x80;
+        V(partA)->lockEntity = partC;
+        V(partB)->lockEntity = partD;
+        VL(partD)->lockBitIndex = 1;
+        ObjPosCopy(e, partA);
+        ObjPosCopy(e, partB);
+        ObjPosCopyOfs32(e, partC, 0, -0x180000);
+        ObjPosCopyOfs32(e, partD, 0, 0x180000);
+        ObjPosCopyOfs32(e, partE, 0, -0x180000);
+        ObjPosCopyOfs32(e, partF, 0, 0x180000);
+        RegistObjWork(4, partA);
+        RegistObjWork(4, partB);
+        RegistObjWork(4, partC);
+        RegistObjWork(4, partD);
+        RegistObjWork(5, partE);
+        RegistObjWork(5, partF);
+        VCT(e)->chainBuilt = 2;
+        VCT(e)->chainStep = 0;
+        return TRUE;
+    }
+    return FALSE;
+}
 
 BOOL set3rd(Entity *e) {
     Entity *partA;

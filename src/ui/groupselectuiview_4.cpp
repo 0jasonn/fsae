@@ -16,7 +16,8 @@ BOOL groupSelectUIView::stopScan(void) {
 }
 
 // groupSelectUIView::getText (0x020b0ff8): fills the text handle of a room (or of the not-found message)
-BOOL groupSelectUIView::getText(KnifeMsgText *text, u32 textId, s32 language) {
+bool groupSelectUIView::getText(Knife::Message::Text *textHandle, u32 textId, Knife::Message::Language language) {
+    KnifeMsgText *text = (KnifeMsgText *)textHandle;
     RoomInfo *room;
     const void *arg;
     const u16 *str;
@@ -45,7 +46,7 @@ BOOL groupSelectUIView::getText(KnifeMsgText *text, u32 textId, s32 language) {
         text->kind = 0xc;
     }
     text->handle = Knife_Message_getCESObject_021770b4(arg);
-    return TRUE;
+    return true;
 }
 
 // groupSelectUIView::getRoomInfoFromTextID (0x020b108c): the room slot that owns a text pane, NULL if none does

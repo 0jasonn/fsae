@@ -6,7 +6,11 @@
 
 #include "types.h"
 
-class basedUIView {
+class basedUIView;
+
+// UIView: the part that all views share (slots and members). basedUIView and the views that hold a list of their own
+// derive from it; its own vtable is never stored in the ROM.
+class UIView {
 public:
     virtual void vfunc0(void); // vtable slots 0 to 2 are not used by the functions in baseduiview.cpp
     virtual void vfunc1(void);
@@ -20,6 +24,17 @@ public:
     /* 08 */ basedUIView *parent;
     /* 0c */ basedUIView *viewStack[8];
     /* 2c */ s8 stackIndex; // index of the top view in viewStack
+};
+
+class basedUIView : public UIView {
+public:
+    virtual void vfunc0(void);
+    virtual void vfunc1(void);
+    virtual void vfunc2(void);
+    virtual void enter(void);
+    virtual void leave(void);
+    virtual void serialize(u8 **buf);
+    virtual void deserialize(u8 **buf);
 };
 
 extern "C" {

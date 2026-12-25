@@ -4900,7 +4900,7 @@ _ZN17groupSelectUIView10updateScanEv kind:function(arm,size=0x108) addr:0x020b0d
 _ZN17groupSelectUIView20wirelessStartAsChildEv kind:function(arm,size=0x108) addr:0x020b0e84
 groupSelect_startScanWait kind:function(arm,size=0x5c) addr:0x020b0f8c
 _ZN17groupSelectUIView8stopScanEv kind:function(arm,size=0x10) addr:0x020b0fe8
-_ZN17groupSelectUIView7getTextEP12KnifeMsgTextml kind:function(arm,size=0x94) addr:0x020b0ff8
+_ZN17groupSelectUIView7getTextEPN5Knife7Message4TextEmNS1_8LanguageE kind:function(arm,size=0x94) addr:0x020b0ff8
 _ZN17groupSelectUIView21getRoomInfoFromTextIDEm kind:function(arm,size=0x44) addr:0x020b108c
 _ZN17groupSelectUIView4noopEv kind:function(arm,size=0x4) addr:0x020b10d0
 groupSelectUIView_viewWillApper kind:function(arm,size=0xcc) addr:0x020b10d4
@@ -13306,6 +13306,7 @@ data_021263ec kind:data(any) addr:0x021263ec
 data_021263f4 kind:data(any) addr:0x021263f4
 data_021263fc kind:data(any) addr:0x021263fc
 data_02126404 kind:data(any) addr:0x02126404
+_ZTV17groupSelectUIView kind:data(any) addr:0x0212640c
 data_02126414 kind:data(any) addr:0x02126414
 data_0212643c kind:data(any) addr:0x0212643c
 data_02126440 kind:data(any) addr:0x02126440

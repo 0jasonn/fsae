@@ -1665,7 +1665,7 @@ src/sdk/std/std_tsprintf.c:
 
 src/sdk/std/std_snprintf.c:
     complete
-    .text       start:0x0201dc94 end:0x0201dcbc
+    .text       start:0x0201dc94 end:0x0201e498
 
 src/sdk/std/std_unicode_table.c:
     complete
@@ -2285,7 +2285,7 @@ src/actor/enemy/set1st.cpp:
 
 src/actor/enemy/em2c_chain.cpp:
     complete
-    .text       start:0x02034508 end:0x020347dc
+    .text       start:0x0203432c end:0x020347dc
 
 src/actor/enemy/em2d.cpp:
     complete
@@ -4227,7 +4227,7 @@ src/game/resource.cpp:
 
 src/game/bg_trans.cpp:
     complete
-    .text       start:0x02082d68 end:0x02082dbc
+    .text       start:0x02082d68 end:0x02082ee0
 
 src/game/task.cpp:
     complete
@@ -5706,6 +5706,10 @@ src/ui/playstyleselui_clear_screen.cpp:
 src/ui/playstyleselui_2.cpp:
     complete
     .text       start:0x020ab520 end:0x020ab524
+
+src/ui/groupcreate_init.cpp:
+    complete
+    .text       start:0x020ab524 end:0x020ab5f8
 
 src/ui/groupcreate_appear.cpp:
     complete
