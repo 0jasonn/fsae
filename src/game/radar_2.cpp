@@ -1,4 +1,5 @@
 #include "engine/functions.h"
+#include "engine/cell_to_oams.h"
 #include "engine/com_work.h"
 #include "knife/subtask/subtask_radar_api.h"
 #include "engine/oam_ring.h"
@@ -18,8 +19,6 @@ typedef struct RadarWork {
     s32 oamCount;      // 0x460: number of entries written so far
 } RadarWork;
 
-extern const u16 data_020df054[][4];   // sprite widths, [size][shape]
-extern const u16 data_020df03c[][4];   // sprite heights, [size][shape]
 
 // Width and height of a sprite shape in pixels
 static inline u32 ObjW(GXOamShape shape) { return data_020df054[(shape & 0xc000) >> 14][(shape & 0xc0000000) >> 30]; }

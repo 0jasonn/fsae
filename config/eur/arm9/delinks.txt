@@ -4689,6 +4689,10 @@ src/knife/comm/singleplay_formation.cpp:
     complete
     .text       start:0x02096110 end:0x0209625c
 
+src/knife/comm/singleplay_formationmode.cpp:
+    complete
+    .text       start:0x0209625c end:0x02096cd4
+
 src/knife/comm/singleplay_stopwarp.cpp:
     complete
     .text       start:0x02096cd4 end:0x02096e40
@@ -4964,6 +4968,10 @@ src/knife/app/knife_hud_3.cpp:
 src/knife/app/knife_hud_statusup.cpp:
     complete
     .text       start:0x0209f2e8 end:0x0209f5c0
+
+src/knife/app/knife_hud_call.cpp:
+    complete
+    .text       start:0x0209f5c0 end:0x0209f834
 
 src/knife/app/knife_hud_interp.cpp:
     complete
@@ -7112,6 +7120,10 @@ src/engine/res_palette.cpp:
 src/engine/res_player.cpp:
     complete
     .text       start:0x020c3ea4 end:0x020c40a4
+
+src/engine/cell_to_oams.cpp:
+    complete
+    .text       start:0x020c40a4 end:0x020c4408
 
 src/engine/obj_entry.cpp:
     complete

@@ -2,6 +2,7 @@
 #include "global.h"
 #include "knife/message/addoam.h"
 #include "ui/oam_entry.h"
+#include "engine/cell_to_oams.h"
 #include "engine/oam_ring.h"
 
 // addOamUiObj (0x020ac8b4): renders the cell animation of a UIObject into the OAM buffer (oam entries, size = buffer
@@ -16,7 +17,8 @@ u32 addOamUiObj(GXOamAttr *oam, u32 size, UIObject *obj) {
     if (obj->unk_02[2] != 0 && obj->frameCounter < 0x3c) {
         return 0;
     }
-    count = func_020c40a4(oam, (u16)size, *(s32 *)((u8 *)obj->cellPlayer + 0x30), 0, &obj->pos.x, 0, 0);
+    count = func_020c40a4(oam, (u16)size, *(const NNSG2dCellData **)((u8 *)obj->cellPlayer + 0x30), NULL,
+                            (const NNSG2dFVec2 *)&obj->pos.x, 0, 0);
     for (s32 i = 0; i < (s32)count; i++) {
         GXOamAttr *entry = &oam[i];
         entry->attr2 = (entry->attr2 & ~0xc00) | (obj->active << 10);

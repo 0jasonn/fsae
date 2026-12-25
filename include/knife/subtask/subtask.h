@@ -8,6 +8,7 @@
 
 void subtask_dma_oam(void);
 #include "sdk/gx/gx_oam.h"
+#include "engine/cell_to_oams.h"
 
 // Cell animation object (NNSG2dCellAnimation); only the field read by the OAM link code is named.
 typedef struct NNSG2dCellAnimation {
@@ -15,8 +16,6 @@ typedef struct NNSG2dCellAnimation {
     s32 cellRef; // 0x30
 } NNSG2dCellAnimation;
 
-typedef enum GXOamShape { GXOamShape_DUMMY } GXOamShape; // values not known yet, passed as raw bits
-typedef enum GXOamEffect { GXOamEffect_DUMMY } GXOamEffect; // values not known yet, ORed into attr0/attr1
 
 // SUBTASK_PLAYER_WORK (the per-player status block filled by GetSubtaskPlayerStatus) is declared in engine/subtask_status.h.
 
@@ -67,7 +66,6 @@ void Knife_Message_CleanupTextRenderer(void);
 
 // Not named yet (dsd names, plain C linkage).
 extern "C" void func_0209bee4(void);
-extern "C" s32 func_020c40a4(void *oam, s32 a1, s32 a2, s32 a3, s32 *pos, s32 a5, s32 a6);
 void subTaskSendScr(s16 index, void *data, u32 offset, u32 size);
 
 #endif

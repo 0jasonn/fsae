@@ -9,7 +9,6 @@
 // overload), CheckTsubuAtari (two overloads) and CheckShell. The Thumb helper func_02083c8c (functions.h) takes an x, a y
 // and a layer and returns a value that the checks compare.
 
-extern "C" BOOL Knife_Single_SinglePlay_CheckBane_094b94(void *self, s16 x, s16 y, u16 layer);
 
 // SinglePlay::CheckBane(OBJ_WORK_*, short, short) (0x02094b64): checks at the entity's position plus the offset
 BOOL Knife_Single_SinglePlay_CheckBane_094b64(void *self, Entity *e, s16 x, s16 y) {
@@ -17,7 +16,6 @@ BOOL Knife_Single_SinglePlay_CheckBane_094b64(void *self, Entity *e, s16 x, s16 
 }
 
 // SinglePlay::CheckBane(short, short, unsigned short) (0x02094b94): TRUE when the helper value is 0x16 to 0x1f
-extern "C" BOOL Knife_Single_SinglePlay_CheckBane_094b94(void *self, s16 x, s16 y, u16 layer);
 BOOL Knife_Single_SinglePlay_CheckBane_094b94(void *self, s16 x, s16 y, u16 layer) {
     u32 value;
 
