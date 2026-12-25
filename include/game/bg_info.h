@@ -41,6 +41,7 @@ typedef struct ObjLoadBlock {
 extern "C" void subtask_dialogDelete(void);                     // 0x020ac308
 extern "C" u32 getResourceSize(u32 index, u8 kind);             // 0x020ac40c
 extern "C" void *getResourceData(u32 index, u8 kind);           // 0x020ac3d0
+extern "C" void initScrWithLoad(BGInfo *bg, u32 unused, s32 index); // 0x020ac64c
 extern "C" s32 ResChunk_GetNRCS(void *entry, void *owner);      // 0x020c3028
 extern "C" void ResChunk_OpenRACH2(void *entry, void *chunk);  // 0x020c2f90
 extern "C" void ResChunk_OpenRACH(void *entry, void *chunk);   // 0x020c2f44

@@ -56,6 +56,22 @@ typedef struct LobbyState {
     void *unk_b8;             // 0xb8
 } LobbyState;
 
+// Cell animation entry of one lobby object: resource id (negative: a text object, bit 7: cells of data_0217a258) and
+// scale
+typedef struct LobbyCellEntry {
+    s32 id;
+    s32 scale;
+} LobbyCellEntry;
+
+typedef struct LobbyCellTable {
+    LobbyCellEntry entry[0x20];
+} LobbyCellTable;
+
+extern const LobbyCellTable data_020dedd4; // the 0x20 lobby objects
+extern u8 data_021818a8[];                 // storage of the lobby state block
+extern u8 data_0217a2d8[];                 // BG info of the second lobby screen
+extern u8 data_0211c168[];                 // text render scene info of the lobby, buffer at +0x38
+
 #include "engine/screen_globals.h"
 
 extern u8 pauseDialogWindow[];   // pauseDialogWindow, the selection dialog of the lobby
@@ -93,6 +109,7 @@ void lobby_setRecvParam(s32 index, s32 flag, s32 value);
 void lobby_callWithZeroPos(void *self, void *arg);
 void lobby_stepAndCall(void *self, void *arg);
 s32 lobby_updateNone(void);
+void subTask_lobby_init(void); // 0x020b1378
 void subTask_lobby_end(void);
 s32 update_change_filesel(void);
 s32 update_colno_req_wait(void);

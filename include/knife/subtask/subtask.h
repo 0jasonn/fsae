@@ -90,6 +90,7 @@ void subTask_setupBuffer(u32 mode);
 BOOL subtask_draw_oam(s32 x, s32 y, s32 charNo, s32 palette, GXOamShape shape, GXOamAttr *attr);
 BOOL subtask_draw_oam_eff(s32 x, s32 y, s32 charNo, s32 palette, GXOamShape shape, GXOamAttr *attr, GXOamEffect effect);
 void subTaskSendStop(void);
+void subTaskSendStopScr(s16 index); // 0x0209da54
 void Knife_Message_CleanupTextRenderer(void);
 
 // Not named yet (dsd names, plain C linkage).

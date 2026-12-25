@@ -5996,7 +5996,7 @@ src/knife/subtask/subtask_lobby_init_vram.cpp:
 
 src/ui/lobby_6.cpp:
     complete
-    .text       start:0x020b1920 end:0x020b19d8
+    .text       start:0x020b1378 end:0x020b19d8
 
 src/ui/lobby_main.cpp:
     complete
