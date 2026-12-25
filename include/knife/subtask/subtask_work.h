@@ -21,6 +21,8 @@ typedef struct SubtaskStatusWork {
     u8 unk_4b4[0x51c - 0x4b4];
     s32 indicatorCountdown;        // 0x51c
     s32 indicatorCountdownAlt;     // 0x520
+    u8 unk_524[0x934 - 0x524];
+    u8 *bgBuffer;                  // 0x934: screen data the status panels are written to
 } SubtaskStatusWork;
 
 // Work block of the subtask screens (pointer at data_0217d348); only the fields used by these files are named.

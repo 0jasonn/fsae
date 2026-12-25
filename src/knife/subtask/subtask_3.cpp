@@ -6,7 +6,7 @@
 // Subtask wallpaper end and transfer queue entries, 0x0209d9cc to 0x0209da9c.
 
 extern u8 data_0217a258[];
-extern SubtaskSendEntry data_0217d1b8[];
+extern ScreenTransfer data_0217d1b8[];
 
 // subTask_wall_paper_end (0x0209d9cc)
 void subTask_wall_paper_end(void) {
@@ -36,16 +36,16 @@ void subTask_wallpaper_request(void) {
 
 // subTaskSendStopScr (0x0209da54): clears the single request of index.
 void subTaskSendStopScr(s16 index) {
-    SubtaskSendEntry *entry = &data_0217d1b8[index];
+    ScreenTransfer *entry = &data_0217d1b8[index];
     entry->size = 0;
     entry->offset = 0;
-    entry->data = 0;
+    entry->src = 0;
 }
 
 // subTaskSendScr (0x0209da7c): sets the single request of index.
 void subTaskSendScr(s16 index, void *data, u32 offset, u32 size) {
-    SubtaskSendEntry *entry = &data_0217d1b8[index];
+    ScreenTransfer *entry = &data_0217d1b8[index];
     entry->size = size;
     entry->offset = offset;
-    entry->data = data;
+    entry->src = data;
 }

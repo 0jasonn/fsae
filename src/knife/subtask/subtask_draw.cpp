@@ -1,4 +1,8 @@
 #include "engine/functions.h"
+#include "knife/subtask/subtask_push_oam.h"
+#include "knife/message/addoam.h"
+#include "knife/app/knife_app.h"
+#include "engine/screen_globals.h"
 #include "engine/res_player_api.h"
 #include "global.h"
 #include "knife/subtask/subtask.h"
@@ -191,4 +195,146 @@ void subtask_draw_player_status(u8 *buf1, u8 *buf2, SUBTASK_PLAYER_WORK *pw, s32
     subtask_draw_ice_key(0x1b, keyRow, pw->field11, buf1);
     subtask_draw_fire_key(0x1c, keyRow, pw->field13, buf1);
     set_bg_pal_xywh(buf2, 2, index + 4, 0x1c, 4, palette);
+}
+
+// subtask_draw_status_wallpaper (0x0209d128): draws the panels of the connected players over the wall paper and returns
+// how many there are. A new panel slides in from the right. drawMode 2 also draws the link markers.
+s32 subtask_draw_status_wallpaper(s32 layoutMode, s32 drawMode) {
+    SubtaskStatusSlot *slot;
+    BOOL solo;
+    s32 y;
+    u8 *paletteBuffer;
+    s32 offset;
+    s32 j;
+    s32 charNo;
+    s32 i;
+    s32 row;
+    s32 count;
+    s32 x;
+    s32 linkedCount;
+    SubtaskStatusSprite *sprite;
+
+    linkedCount = 0;
+    data_0217a23c.work->bgBuffer = (u8 *)data_0217a23c.bg[1].info.scrChunk + 0xc;
+    paletteBuffer = (u8 *)data_0217a23c.bg[2].info.scrChunk;
+    solo = FALSE;
+    if (!KnifeApp_isWirelessMode(KnifeApp_getInstance())) {
+        solo = TRUE;
+    }
+    for (i = 0; i < 4; i++) {
+        slot = &data_0217a23c.slots[i];
+        SUBTASK_PLAYER_WORK &status = data_0217a23c.work->status[i];
+        sprite = &data_0217a23c.sprites[slot->spriteIndex];
+        GetSubtaskPlayerStatus(i, &status);
+        if (!KnifeApp_isWirelessMode(KnifeApp_getInstance())) {
+            if (i > 0) {
+                status.linkOk = 0;
+            }
+        }
+        if (status.linkOk == 0) {
+            if (data_0217a23c.linkShown[i + 1] == 0) {
+                data_0217a23c.slideX[i] = 0xf0;
+            }
+            row = i * 4;
+            data_0217a23c.linkShown[i] = status.linkOk;
+            set_bg_NULL_xywh(data_0217a23c.work->bgBuffer, 2, row + 4, 0x1c, 4);
+            set_bg_NULL_xywh(paletteBuffer + 0xc, 2, row + 4, 0x1c, 4);
+            continue;
+        }
+        slot->spriteIndex = status.flag;
+        linkedCount++;
+        offset = i * 4;
+        if (data_0217a23c.linkShown[i] == 0) {
+            subtask_redraw_text(i);
+        }
+        data_0217a23c.linkShown[i] = status.linkOk;
+        {
+            s32 countdown = data_0217a23c.slideX[i];
+            if (countdown > 0) {
+                if (countdown > 0x40) {
+                    data_0217a23c.slideX[i] = countdown - 8;
+                } else if (countdown > 0x20) {
+                    data_0217a23c.slideX[i] = countdown - 4;
+                } else if (countdown > 0x10) {
+                    data_0217a23c.slideX[i] = countdown - 2;
+                } else if (countdown > 0) {
+                    data_0217a23c.slideX[i] = countdown - 1;
+                }
+            }
+        }
+        if (layoutMode == 0 && status.linkOk != 0) {
+            if (solo) {
+                subtask_draw_player_status(data_0217a23c.work->bgBuffer,
+                                           (u8 *)data_0217a23c.bg[2].info.scrChunk + 0xc, &status, offset, 3);
+            } else {
+                subtask_draw_player_status(data_0217a23c.work->bgBuffer,
+                                           (u8 *)data_0217a23c.bg[2].info.scrChunk + 0xc, &status, offset,
+                                           (u16)(status.flag + 5));
+            }
+        }
+        if (status.isLocal != 0) {
+            slot->frameCount++;
+            if (slot->frameCount % 30 == 0) {
+                slot->blinkStep++;
+            }
+            if ((slot->blinkStep & 1) == 0) {
+                x = data_0217a23c.slideX[i] + (slot->x >> 12) - 12;
+                y = slot->y >> 12;
+                charNo = sprite->baseChar + 7;
+                if (layoutMode != 0 && i != 0) {
+                    x += 0x20;
+                } else if (drawMode != 2) {
+                    x -= 2;
+                    y -= 6;
+                    if (i > 0) {
+                        charNo = 0xb;
+                    }
+                }
+                count = subtask_draw_oam_you(x, y, charNo, data_0217a23c.work->oam);
+                PushOam(data_0217a23c.work, count);
+            }
+        }
+        if (!solo) {
+            s32 y = i * 0x20 + 0x21;
+            s32 x = data_0217a23c.slideX[i];
+            s32 tile = i * 2 + 0x104;
+            charNo = sprite->baseChar + 7;
+            if (drawMode != 2 && i > 0) {
+                charNo = 0xb;
+            }
+            s32 count = subtask_draw_oam(x + 0x11, y, tile, charNo, (GXOamShape)0x4000, data_0217a23c.work->oam);
+            PushOam(data_0217a23c.work, count);
+        }
+        if (drawMode == 2) {
+            s32 slide = data_0217a23c.slideX[i];
+            s32 linkX = slot->x;
+            s32 linkY = slot->y;
+            if (solo) {
+                slide -= 6;
+            }
+            s32 count = subtask_draw_oam_link(linkX + (slide << 12), linkY, sprite->anim, data_0217a23c.work->oam, 0);
+            PushOam(data_0217a23c.work, count);
+            if (solo) {
+                SubtaskStatusSlot *other = &data_0217a23c.slots[1];
+
+                GetSubtaskPlayerStatus(1, &status);
+                other->spriteIndex = status.flag;
+                count = subtask_draw_oam_link(slot->x + 0xa000, 0x30000,
+                                              data_0217a23c.sprites[other->spriteIndex].anim,
+                                              data_0217a23c.work->oam, 0);
+                PushOam(data_0217a23c.work, count);
+            }
+        }
+    }
+    if (drawMode == 2) {
+        for (j = 0; j < 4; j++) {
+            sprite = &data_0217a23c.sprites[j];
+            ResPlayer_AdvanceAndRefresh(sprite->anim, sprite->animStep);
+        }
+    }
+    DC_FlushRange(data_0217a23c.work->bgBuffer, 0x600);
+    subTaskSendScr(1, data_0217a23c.work->bgBuffer, 0, 0x600);
+    DC_FlushRange(paletteBuffer + 0xc, 0x600);
+    subTaskSendScr(2, paletteBuffer + 0xc, 0, 0x600);
+    return linkedCount;
 }

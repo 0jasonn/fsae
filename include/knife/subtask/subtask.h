@@ -2,6 +2,7 @@
 #define KNIFE_SUBTASK_SUBTASK_H
 
 #include "types.h"
+#include "engine/screen_globals.h"
 #include "knife/message/rendertarget_api.h"
 #include "engine/subtask_status.h"
 
@@ -19,28 +20,10 @@ typedef enum GXOamEffect { GXOamEffect_DUMMY } GXOamEffect; // values not known 
 
 // SUBTASK_PLAYER_WORK (the per-player status block filled by GetSubtaskPlayerStatus) is declared in engine/subtask_status.h.
 
-// One of the four player panels of the status screen (data_0217d0ec, 0x18 bytes each).
-typedef struct SubtaskStatusSlot {
-    s32 x;            // 0x00: 20.12 fixed point
-    s32 y;            // 0x04: 20.12 fixed point
-    s32 unk_08;
-    s32 spriteIndex;  // 0x0c: index into data_0217a41c, the colour of the player (flag bits of the status block)
-    u32 frameCount;   // 0x10: counts frames, wraps its effect every 30
-    u32 blinkStep;    // 0x14: advances every 30 frames; the pointer arrow shows on even steps
-} SubtaskStatusSlot;
-
-// Sprite resources of one player colour (data_0217a41c, 0x10 bytes each).
-typedef struct SubtaskStatusSprite {
-    u16 baseChar;     // 0x00: first character number of the colour
-    u16 unk_02;
-    u32 unk_04;
-    s32 animStep;     // 0x08: step passed to ResPlayer_AdvanceAndRefresh
-    NNSG2dCellAnimation *anim; // 0x0c: cell animation of the link marker
-} SubtaskStatusSprite;
-
 extern SubtaskStatusSlot data_0217d0ec[];
 extern SubtaskStatusSlot data_0217d104; // data_0217d0ec[1], reached through its own pool word
 extern SubtaskStatusSprite data_0217a41c[];
+extern u8 data_0212c4c0; // counts the vertical blanks of the subtask screen (subtask_vblank)
 
 // Object info block (OBJInfo, passed to subTask_free_objinfo). Only the pointer slots are named.
 typedef struct OBJInfo {
@@ -55,18 +38,6 @@ typedef struct OBJInfo {
     void *block20;
 } OBJInfo;
 
-// Transfer request queued for the VBlank DMA (12 bytes): size, VRAM offset and source buffer.
-typedef struct SubtaskSendEntry {
-    u32 size;
-    u32 offset;
-    void *data;
-} SubtaskSendEntry;
-
-// Per-index queue of up to three transfer requests (36 bytes per index).
-typedef struct SubtaskSendQueue {
-    SubtaskSendEntry entry[3];
-} SubtaskSendQueue;
-
 // Calls into the rest of the ARM9 image that engine/functions.h does not declare yet (original C++ signatures).
 void set_bg_char_8_16(u8 *buf, s32 x, s32 y, u16 palette, u16 charSize);
 void set_bg_char_16_16(u8 *buf, s32 x, s32 y, u16 palette, u16 charSize);
@@ -80,6 +51,7 @@ void subtask_draw_kazenosinden(s32 a, s32 b, u32 mode, u8 *buf);
 void subtask_draw_tokinoshinden(s32 a, s32 b, u32 mode, u8 *buf);
 void subtask_draw_shuurenjo(s32 a, s32 b, u32 mode, u8 *buf);
 void subtask_draw_mori_key(s32 a, s32 b, u32 mode, u8 *buf);
+void subtask_redraw_text(s32 index); // 0x0209cf68: Knife_Message_RedrawText with no argument list
 s32 subtask_draw_status_wallpaper(s32 layoutMode, s32 drawMode);
 extern "C" void subtask_draw_player_status(u8 *bgBuffer, u8 *paletteBuffer, SUBTASK_PLAYER_WORK *status, s32 offset, u16 mode);
 BOOL subtask_draw_oam_you(s32 x, s32 y, s32 palette, GXOamAttr *attr);

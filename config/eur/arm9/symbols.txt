@@ -4831,7 +4831,7 @@ _Z21subTask_fileSel_noopAv kind:function(arm,size=0x4) addr:0x020adafc
 _Z21subTask_fileSel_noopBv kind:function(arm,size=0x4) addr:0x020adb00
 _Z21subTask_gameover_initv kind:function(arm,size=0x64) addr:0x020adb04
 _Z20subTask_gameover_endv kind:function(arm,size=0x50) addr:0x020adb68
-subTask_gameover kind:function(arm,size=0x144) addr:0x020adbb8
+_Z16subTask_gameoverv kind:function(arm,size=0x144) addr:0x020adbb8
 subTask_staffroll_init kind:function(arm,size=0x288) addr:0x020adcfc
 _Z25subTask_staffroll_releasev kind:function(arm,size=0x60) addr:0x020adf84
 _Z30subTask_staffroll_releaseEntryv kind:function(arm,size=0xc) addr:0x020adfe4
@@ -12660,8 +12660,8 @@ data_0211bed4 kind:data(any) addr:0x0211bed4
 data_0211bf38 kind:data(any) addr:0x0211bf38
 data_0211bfa4 kind:data(any) addr:0x0211bfa4
 data_0211c140 kind:data(any) addr:0x0211c140
-data_0211c148 kind:data(any) addr:0x0211c148
-data_0211c158 kind:data(any) addr:0x0211c158
+@1906 kind:data(any) addr:0x0211c148 local
+@1908 kind:data(any) addr:0x0211c158 local
 data_0211c168 kind:data(any) addr:0x0211c168
 @622 kind:data(any) addr:0x0211c5bc local
 @623 kind:data(any) addr:0x0211c5c0 local

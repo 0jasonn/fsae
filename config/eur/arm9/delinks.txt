@@ -4778,7 +4778,8 @@ src/knife/subtask/subtask_raster.cpp:
 
 src/knife/subtask/subtask_dispreset.cpp:
     complete
-    .text       start:0x0209aa2c end:0x0209aa58
+    .text       start:0x0209aa2c end:0x0209ad08
+    .data       start:0x0211c148 end:0x0211c168
 
 src/knife/subtask/subtask_misc.cpp:
     complete
@@ -4913,7 +4914,7 @@ src/knife/subtask/subtask_push_start.cpp:
 
 src/knife/subtask/subtask_draw.cpp:
     complete
-    .text       start:0x0209ca38 end:0x0209d128
+    .text       start:0x0209ca38 end:0x0209d690
 
 src/knife/subtask/subtask_2.cpp:
     complete
@@ -5795,7 +5796,7 @@ src/ui/fileselui_4.cpp:
 
 src/game/gameover.cpp:
     complete
-    .text       start:0x020adb04 end:0x020adbb8
+    .text       start:0x020adb04 end:0x020adcfc
 
 src/ui/staffroll.cpp:
     complete
@@ -5980,7 +5981,7 @@ src/ui/lobby_7.cpp:
 
 src/ui/dialog_machiuke.cpp:
     complete
-    .text       start:0x020b2898 end:0x020b292c
+    .text       start:0x020b2898 end:0x020b2a5c
 
 src/ui/exchange_savedata.cpp:
     complete

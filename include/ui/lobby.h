@@ -68,6 +68,7 @@ typedef struct LobbyCellTable {
 } LobbyCellTable;
 
 extern const LobbyCellTable data_020dedd4; // the 0x20 lobby objects
+extern u16 data_02181868[][8];             // names of the four players as the lobby shows them (check_registered_player)
 extern u8 data_021818a8[];                 // storage of the lobby state block
 extern u8 data_0217a2d8[];                 // BG info of the second lobby screen
 extern u8 data_0211c168[];                 // text render scene info of the lobby, buffer at +0x38

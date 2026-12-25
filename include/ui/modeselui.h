@@ -2,6 +2,7 @@
 #define UI_MODESELUI_H
 
 #include "engine/functions.h"
+#include "knife/subtask/subtask.h"
 #include "ui/fileselui.h"
 #include "ui/modeselui_view.h"
 #include "ui/file_selection_buffers.h"
@@ -63,6 +64,5 @@ void modeSelUIView_updateCopyFileselScreen(ModeSelUIView *self);
 void modeSelUIView_vfunc2(void *self);
 void func_020a94a4(void *self);
 }
-void subtask_redraw_text(s32 index);
 
 #endif
