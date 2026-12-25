@@ -8,9 +8,9 @@
 #include "actor/object/kabuto.h"
 #include "actor/object/sword_hiddenwall.h"
 
-// sword.cpp: 0x0207af58 .. 0x0207b908, 6 functions. Address -> name:
+// sword.cpp: 0x0207af58 .. 0x0207bc48, 7 functions. Address -> name:
 //   0x0207af58 Sword, 0x0207af94 sword_init, 0x0207b190 sword_move, 0x0207b400 kabutowari, 0x0207b560 sword_plsync,
-//   0x0207b868 isHiddenBombWall
+//   0x0207b868 isHiddenBombWall, 0x0207b908 swordEvent
 
 // Sword, 0x0207af58. Sword actor: runs the action of the current state while data_0212c4b8 is zero, then the
 // common update.
@@ -298,3 +298,114 @@ int isHiddenBombWall(u16 cell) {
     }
     return result;
 }
+
+// Variables of the actor that swordEvent creates for a hidden bomb wall
+typedef struct SwordHitVars {
+    u8 pad[0x7c];
+    u32 hiddenWallOwner;
+} SwordHitVars;
+
+#pragma opt_lifetimes off
+// swordEvent, 0x0207b908. Looks at the cell in front of the sword tip on the frames of a swing: a wall gives a spark and
+// the sound of the hit, the cell of a hidden bomb wall (0x3c) also starts its event. idx is first the frame of the swing
+// and later the kind of the cell: mwcc only gives both the ROM's register when the source shares the variable.
+void swordEvent(Entity *e) {
+    s8 dx;
+    Entity *owner;
+    u8 idx;
+    u32 afterTile;
+    BOOL blocked;
+    u32 beforeTile;
+    int frame;
+    s8 dy;
+
+    owner = playerWork[e->type].entity;
+    dx = 0;
+    dy = 0;
+    frame = owner->frame & 0xf;
+    if (frame == 0) {
+        return;
+    }
+    idx = frame - 1;
+    beforeTile = afterTile = 0;
+    if (idx >= 0xb) {
+        u8 k = (idx - 0xb) & 1;
+        dx = data_020dc728[k * 4];
+        idx = 1;
+        dy = data_020dc728[k * 4 + 1];
+    }
+    dx = dx + data_020dc728[idx * 2];
+    dy = dy + data_020dc728[idx * 2 + 1];
+    if (3 > idx) {
+        if (((SwordFlipView *)&owner->spriteSettings)->flipX) {
+            dx = -dx;
+        }
+    }
+    if (playerWork[e->type].actionFlags == 0) {
+        if (idx >= 3) {
+            beforeTile = ((u32)(e->y.HALF.HI + dy) << 12) >> 16;
+            if (idx < 5) {
+                dy = dy - data_021167fc;
+            } else {
+                dy = dy + data_021167fc;
+            }
+            afterTile = ((u32)(e->y.HALF.HI + dy) << 12) >> 16;
+        } else if (frame >= 0xc) {
+            beforeTile = (u16)((e->x.HALF.HI + dx) >> 4);
+            if (((SwordFlipView *)&owner->spriteSettings)->flipX) {
+                dx += data_021167fc;
+            } else {
+                dx -= data_021167fc;
+            }
+            afterTile = (u16)((e->x.HALF.HI + dx) >> 4);
+        }
+    }
+    if (e->z.WORD != 0 || afterTile != beforeTile) {
+        return;
+    }
+    if (playerWork[e->type].unk_12 == 0xac) {
+        return;
+    }
+    blocked = FALSE;
+    if (func_02089e34(e, 0, e->x.HALF.HI + dx, e->y.HALF.HI + dy)) {
+        blocked = TRUE;
+    }
+    if (blocked) {
+        return;
+    }
+    if (playerWork[e->type].actionFlags == 0) {
+        return;
+    }
+    if (playerWork[e->type].actionFlags & 0xc0) {
+        return;
+    }
+    idx = func_02083ccc(e, dx, dy);
+    if (idx == 0x3c || idx == 0x52) {
+        Entity *player;
+        Entity *work;
+        func_02085f98(playerWork[e->type].entity, 0x1f);
+        player = playerWork[e->type].entity;
+        if (isHiddenBombWall(GetCellKind(((e->x.HALF.HI + dx) >> 4) | (((e->y.HALF.HI + dy) >> 4) << 6), 0x4000)) &&
+            idx == 0x3c && player != NULL) {
+            work = GetSetWork(0xf, 0x18, 0x60);
+            if (work != NULL) {
+                ObjPosCopyOfs32(player, work, 0, -0xc0000);
+                VARS(SwordHitVars, work)->hiddenWallOwner = player->type | 0x80;
+            }
+        }
+    } else {
+        func_02085f98(playerWork[e->type].entity, 0x1d);
+    }
+    Entity *effect = GetObjWork();
+    if (effect == NULL) {
+        return;
+    }
+    effect->objKind = 6;
+    effect->objId = 0xf;
+    effect->type = 0x1a;
+    effect->x.HALF.HI = e->x.HALF.HI + data_020dc712[e->animationState];
+    effect->y.HALF.HI = e->y.HALF.HI + data_020dc712[e->animationState + 1];
+    effect->z.WORD = e->z.WORD;
+    RegistObjWork(6, effect);
+}
+#pragma opt_lifetimes reset

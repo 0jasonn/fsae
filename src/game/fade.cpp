@@ -1,4 +1,7 @@
 #include "engine/functions.h"
+#include "engine/blend_request.h"
+#include "engine/fade_component.h"
+#include "engine/palette_buff.h"
 #include "game/ending.h"
 #include "global.h"
 
@@ -89,6 +92,49 @@ void fade_out(FADE_WORK_ *w) {
         if (w->blendWeight <= 0) {
             w->blendEnabled = 0;
             displayState.blendY = 0x10;
+        }
+    }
+}
+
+// MakeFadeBuff256 (0x020463f0): fades the rows of the main palette selected by blendRequest.resetValue (one bit per 16
+// colours) towards the fade colour, writes them to the translated palette and marks the rows for the upload.
+void MakeFadeBuff256(u32 weight) {
+    const u16 *src;
+    u16 *dst;
+    u8 i;
+    u8 n;
+    u32 r;
+    u32 g;
+    u32 c;
+    s32 color;
+    u32 b;
+
+    src = data_021355a0;
+    dst = data_02135da0;
+    color = blendRequest.blendColor;
+    for (i = 0; i < 0x20; i++) {
+        if (blendRequest.resetValue & (1 << i)) {
+            data_02134910 |= 1 << i;
+            n = 0x10;
+            do {
+                c = *src;
+                src++;
+                r = (c & 0x1f) << 3;
+                c >>= 5;
+                g = (c & 0x1f) << 3;
+                c >>= 5;
+                b = (c & 0x1f) << 3;
+                r = FadeComponent(r, color, weight);
+                g = FadeComponent(g, color, weight) >> 11;
+                b = FadeComponent(b, color, weight);
+                r >>= 11;
+                b >>= 11;
+                *dst = (g << 5) | r | (b << 10);
+                dst++;
+            } while (--n);
+        } else {
+            src += 0x10;
+            dst += 0x10;
         }
     }
 }

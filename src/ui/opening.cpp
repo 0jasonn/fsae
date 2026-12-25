@@ -1,4 +1,6 @@
 #include "engine/functions.h"
+#include "engine/fade_component.h"
+#include "engine/palette_buff.h"
 #include "engine/misc.h"
 #include "engine/display_state.h"
 #include "global.h"
@@ -14,6 +16,40 @@
 // Opening task: PaletteFade_ClearBufferFlag, title_resourceCtrlCallback, setupVirtualScreenCallback,
 // OpeningTaskFinalzie, OpeningTask, OpeningTaskCanPrepareFinalize, OpeningTaskPrepareFinalize, op_init, mist_effect,
 // color_control, op_demo_skip, is_op_demo_end, op_demo.
+
+// title_MakeFadeBuff256 (0x02050880): fades the whole palette upload buffer of the title screen towards the fade colour.
+void title_MakeFadeBuff256(u32 color, u32 weight) {
+    u16 *src;
+    u8 i;
+    u16 *dst;
+    u8 n;
+    u32 b;
+    u32 r;
+    s32 g;
+    u32 c;
+
+    src = data_0216fd04;
+    dst = data_02170104;
+    for (i = 0; i < 0x20; i++) {
+        n = 0x10;
+        do {
+            c = *src;
+            src++;
+            r = (c & 0x1f) << 3;
+            c >>= 5;
+            g = (c & 0x1f) << 3;
+            c >>= 5;
+            b = (c & 0x1f) << 3;
+            r = FadeComponent(r, color, weight);
+            g = FadeComponent(g, color, weight) >> 11;
+            b = FadeComponent(b, color, weight);
+            r >>= 11;
+            b >>= 11;
+            *dst = (g << 5) | r | (b << 10);
+            dst++;
+        } while (--n);
+    }
+}
 
 void PaletteFade_ClearBufferFlag(void) {
     paletteFade.bufferSelect = 0;

@@ -571,7 +571,7 @@ src/sdk/fs/fs_command_dispatch.c:
 
 src/sdk/fs/fs_command_run.c:
     complete
-    .text       start:0x0200f594 end:0x0200f69c
+    .text       start:0x0200f3e8 end:0x0200f69c
 
 src/sdk/fs/fs_send_command.c:
     complete
@@ -2489,7 +2489,7 @@ src/game/itemregist.cpp:
 
 src/game/fade.cpp:
     complete
-    .text       start:0x020461e0 end:0x020463f0
+    .text       start:0x020461e0 end:0x020464c0
 
 src/game/fade_native.cpp:
     complete
@@ -2827,7 +2827,7 @@ src/engine/obj_hippari_check.cpp:
 
 src/ui/opening.cpp:
     complete
-    .text       start:0x02050910 end:0x0205114c
+    .text       start:0x02050880 end:0x0205114c
 
 src/ui/opdemo.cpp:
     complete
@@ -4003,7 +4003,7 @@ src/ui/stagesel_save.cpp:
 
 src/actor/object/sword.cpp:
     complete
-    .text       start:0x0207af58 end:0x0207b908
+    .text       start:0x0207af58 end:0x0207bc48
 
 src/actor/object/kabuto.cpp:
     complete
