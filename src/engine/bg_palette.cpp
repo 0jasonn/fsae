@@ -1,9 +1,64 @@
 #include "engine/functions.h"
+#include "sdk/mi/mi_memory.h"
+#include "sdk/mi/mi_dma.h"
+#include "sdk/os/dc_cache.h"
+#include "engine/oam_ring.h"
+#include "engine/res_player_api.h"
 #include "types.h"
 #include "global.h"
 #include "engine/bg_palette_api.h"
 
 extern "C" const u16 data_020df07c[];
+
+// Copies palette data with the DMA channel of the OAM ring, or with the CPU when it has none.
+static inline void CopyPalette(const void *src, void *dst, u32 size) {
+    s32 dmaNo = (u32)OamRing_dmaNo > 3 ? -1 : OamRing_dmaNo;
+
+    if (dmaNo != -1) {
+        MIi_DmaCopy16(dmaNo, src, dst, size, 1);
+    } else {
+        MIi_CpuCopy16(src, dst, size);
+    }
+}
+
+// BgPalette_Load (0x020c4574, provisional name): uploads the BG palette of the screen (main or sub palette memory). With a table (count
+// at +0, id list at +4) piece i of 16 or 256 colours (by format) goes to slot ids[i]; without one the whole palette.
+void BgPalette_Load(s32 screen, u8 *palette, u8 *table) {
+    s32 count;
+    s32 i;
+    u32 dstOffset;
+    u32 size;
+    u32 srcOffset;
+    u16 id;
+    const NNSG2dPaletteData *pltData;
+    u32 base;
+
+    pltData = (const NNSG2dPaletteData *)palette;
+    DC_FlushRange(pltData->pRawData, pltData->szByte);
+    base = screen <= 3 ? 0x5000000 : 0x5000400;
+    if (table != NULL) {
+        switch (pltData->fmt) {
+        case 3:
+            size = 0x20;
+            break;
+        case 4:
+            size = 0x200;
+            break;
+        default:
+            size = 0;
+            break;
+        }
+        count = *(u16 *)table;
+        for (i = 0; i < count; i++) {
+            id = (*(u16 **)(table + 4))[i];
+            srcOffset = size * i;
+            dstOffset = size * id;
+            CopyPalette((const u8 *)pltData->pRawData + srcOffset, (u8 *)base + dstOffset, size);
+        }
+    } else {
+        CopyPalette(pltData->pRawData, (void *)base, pltData->szByte);
+    }
+}
 
 // BgExtPalette_ResolveSlot (provisional name): the index of the value in data_020df07c; when that register offset is zero
 // the index is returned, otherwise index + 2 when bit 0x2000 of the halfword at the register is set.

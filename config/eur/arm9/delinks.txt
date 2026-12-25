@@ -5076,6 +5076,10 @@ src/knife/message/knife_message_5.cpp:
     complete
     .text       start:0x020a0dac end:0x020a0dfc
 
+src/knife/message/message_change_palette.cpp:
+    complete
+    .text       start:0x020a0dfc end:0x020a0ed4
+
 src/knife/message/knife_message_10.cpp:
     complete
     .text       start:0x020a0ed4 end:0x020a0edc
@@ -5644,6 +5648,10 @@ src/ui/modeselui_3.cpp:
 src/ui/modeselui_main.cpp:
     complete
     .text       start:0x020a94b4 end:0x020a9aa0
+
+src/ui/modeselui_copy_screen.cpp:
+    complete
+    .text       start:0x020a9aa0 end:0x020a9ce0
 
 src/ui/modeselui_setuptext.cpp:
     complete
@@ -6537,6 +6545,10 @@ src/ui/widget/ctrl_row_label.cpp:
     complete
     .text       start:0x020bbbfc end:0x020bbdd8
 
+src/ui/widget/tcl_canvas_init.cpp:
+    complete
+    .text       start:0x020bbdd8 end:0x020bbe50
+
 src/ui/widget/ctrl_find.cpp:
     complete
     .text       start:0x020bbe50 end:0x020bbf54
@@ -7144,7 +7156,7 @@ src/engine/bg_ext_palette.cpp:
 
 src/engine/bg_palette.cpp:
     complete
-    .text       start:0x020c46a0 end:0x020c4774
+    .text       start:0x020c4574 end:0x020c4774
 
 src/engine/bg_char.cpp:
     complete
@@ -7192,7 +7204,7 @@ src/knife/message/canvas_draw_glyph.cpp:
 
 src/knife/message/canvas_clear.cpp:
     complete
-    .text       start:0x020c5984 end:0x020c59d4
+    .text       start:0x020c5984 end:0x020c5a54
 
 src/knife/message/canvas_clear_area.cpp:
     complete

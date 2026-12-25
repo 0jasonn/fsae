@@ -13,3 +13,21 @@ void Plane_ClearFill(const NNSG2dCharCanvas *canvas, u32 color) {
     SpreadColorInPlace(color, canvas->colorDepth);
     MIi_CpuClearFast(color, canvas->pBits, canvas->width * canvas->height * GetCharBytes(canvas));
 }
+
+// Fills the rows of a linear layout canvas (rowStride cells from one row to the next) with the fill word.
+static inline void ClearLinearRows(const NNSG2dCharCanvas *canvas, u32 data) {
+    u8 *line = (u8 *)canvas->pBits;
+    s32 charBytes = GetCharBytes(canvas);
+    s32 lineSize = charBytes * canvas->rowStride;
+    u32 lineWidth = charBytes * canvas->width;
+    for (s32 i = 0; i < (s32)canvas->height; i++) {
+        MIi_CpuClearFast(data, line, lineWidth);
+        line += lineSize;
+    }
+}
+
+// func_020c59d4 (0x020c59d4): clear operation of the linear layout canvases.
+void func_020c59d4(const NNSG2dCharCanvas *canvas, u32 color) {
+    SpreadColorInPlace(color, canvas->colorDepth);
+    ClearLinearRows(canvas, color);
+}

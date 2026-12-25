@@ -30,12 +30,10 @@ void func_020a0dc8(void) {
 }
 
 // Functions in this file (original names from the debug build):
-//   Knife::Message::MessageTextRender::onReadColorTag (0x020a0dcc). changePalette (0x020a0dfc) is parked in scratch/agentE/nonmatching.
+//   Knife::Message::MessageTextRender::onReadColorTag (0x020a0dcc). changePalette (0x020a0dfc) follows in message_change_palette.cpp.
 // The method is not declared in game/knife_message.h yet, so it is written with C linkage taking the object first.
 
 using Knife::Message::MessageTextRender;
-
-extern "C" void Knife_Message_MessageTextRender_changePalette(MessageTextRender *self, u8 palette);
 
 // MessageTextRender::onReadColorTag(ColorType) (0x020a0dcc): clears the colour reset flag and sets the palette of the
 // colour given by the two tables

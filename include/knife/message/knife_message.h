@@ -103,4 +103,6 @@ void func_020a23b4(void);
 void func_020a23b8(void);
 }
 
+extern "C" void Knife_Message_MessageTextRender_changePalette(Knife::Message::MessageTextRender *self, u8 palette); // 0x020a0dfc
+
 #endif
