@@ -4,8 +4,17 @@
 // TwlSDK OS start-up: OSi_InitCommon runs the library initialisers in order.
 #include "types.h"
 
-// data_02129b90: set once OSi_InitCommon has filled in the start-up block.
-extern u32 data_02129b90;
+#ifdef __cplusplus
+extern "C" {
+#endif
+void func_0201556c(void);       // 0x0201556c, platform entry called after CARD_Init
+void PMi_InitSend(void);        // 0x0201c8b8, src/sdk/pm/pmi_init.c
+void OSi_InitPrevTitleId(void); // 0x02019fa0
+#ifdef __cplusplus
+}
+#endif
+
+extern u8 OSi_IdleThreadStack[200]; // 0x02129ac8, stack of the idle thread (OS_InitThread)
 
 // Start-up block in the shared area at 0x02fffc30 (0xc bytes), reset to "nothing requested" by OSi_InitCommon.
 typedef struct OsStartupBlock {

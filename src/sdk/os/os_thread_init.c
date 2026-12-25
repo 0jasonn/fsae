@@ -43,7 +43,8 @@ void OS_InitThread(void) {
     data_0212991c.ready = 0;
     *(u32 *)0x2ffffa0 = (u32)&data_02129938;
     OS_SetSwitchThreadCallback(0);
-    OS_CreateThread(&data_02129948, (void (*)(void *))Os_EnableIrqAndHalt, 0, &data_02129b90, 200, 0x1f);
+    OS_CreateThread(&data_02129948, (void (*)(void *))Os_EnableIrqAndHalt, 0, OSi_IdleThreadStack + sizeof(OSi_IdleThreadStack), sizeof(OSi_IdleThreadStack),
+                    0x1f);
     data_02129948.priority = 0x20;
     data_02129948.state = 1;
 }

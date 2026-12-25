@@ -1,4 +1,5 @@
 #include "engine/functions.h"
+#include "engine/local_player_index.h"
 #include "global.h"
 #include "knife/app/knife_hud.h"
 #include "knife/message/knife_hud.h"
@@ -271,4 +272,47 @@ extern "C" void Knife_Hud_HudManager_updateEquipIcon_single(Knife::Hud::HudManag
             KnifeHud_setOam(&oam[1], KnifeHud_attr01(x - 8, y - 0x14, 0x40000000), 0x47f6);
         }
     }
+}
+
+static inline u16 KnifeHud_attr2(int name, int palette) {
+    return name | (palette << 12);
+}
+
+// Knife_Hud_HudManager_updateEquipIcon_wireless (0x0209f174): the icon of the equipment item of the local player in the
+// wireless HUD (icon, its two frames and the button marker).
+extern "C" void Knife_Hud_HudManager_updateEquipIcon_wireless(Knife::Hud::HudManager *self, s32 mode) {
+    KnifeHudVars *v;
+    KnifeHudOamEntry *oam;
+    s32 slot;
+    u8 *resource;
+    s32 item;
+    s32 x;
+    s32 y;
+    u16 palette;
+    int tile;
+
+    v = (KnifeHudVars *)self;
+    oam = (KnifeHudOamEntry *)objAffineSet + mode * 128;
+    slot = localPlayerIndex;
+    item = v->field70[0];
+    if (item >= 0xff) {
+        return;
+    }
+    resource = KnifeHud_isWideLanguage()
+                   ? KnifeApp_getZeldaResource_08ddcc(KnifeApp_getInstance(), 0x287)
+                   : KnifeApp_getZeldaResource_08ddcc(KnifeApp_getInstance(), 0xa1);
+    func_020845b0(0x6405d00, resource + data_0211c700[item][0], 0x80);
+    x = data_020ddcd8[item].x;
+    y = data_020ddcd8[item].y;
+    palette = data_020ddca4[item];
+    if (item == 7 && (data_0212c53c->unk_0f & 2)) {
+        palette = 1;
+    }
+    tile = 0x6e8;
+    oam[0].attr01 = KnifeHud_attr01(x + 0xe4, y + 0xe, 0x40000000);
+    oam[0].attr2 = tile | (palette << 12);
+    KnifeHud_setOam(&oam[2], 0x80dc8006, KnifeHud_attr2(tile + 0x29, Knife_Hud_HudManager_getIconSlot(self, slot)));
+    KnifeHud_setOam(&oam[3], 0x90ec8006, (tile + 0x29) | (Knife_Hud_HudManager_getIconSlot(self, slot) << 12));
+    KnifeHud_setOam(&oam[1], 0x40e40002, 0x47f6);
+    v->activePlayer = 0;
 }

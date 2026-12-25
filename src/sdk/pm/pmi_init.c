@@ -1,10 +1,9 @@
 #include "global.h"
 #include "types.h"
 #include "sdk/pm/pm.h"
+#include "sdk/os/os_init.h"
 #include "sdk/pxi/pxi_fifo.h"
 #include "sdk/bios/bios_call.h"
-
-void PMi_InitSend(void);
 
 // PMi_InitSend() (0x0201c8b8): once only (the ready flag is 0), clears the busy flag and the parameter, calls
 // Engine_Relay0201a070, waits until the PXI callback for fifo 8 is ready, installs func_0201c958 as the receive

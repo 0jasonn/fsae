@@ -6,8 +6,8 @@
 #include "engine/droprupees.h"
 #include "engine/objutil.h"
 
-// wanwan.cpp: 0x0208139c .. 0x02081a8c, 2 functions. Address -> name:
-//   0x0208139c wanwan_init, 0x02081640 wanwan_move
+// wanwan.cpp: 0x0208139c .. 0x02081b64, 3 functions. Address -> name:
+//   0x0208139c wanwan_init, 0x02081640 wanwan_move, 0x02081a8c wanwan_rangeCk
 
 // Wanwan module, 0x0208139c: wanwan_init sets up a chain piece that follows the player entity playerWork[type].
 
@@ -217,4 +217,52 @@ void wanwan_move(Entity *e) {
             link = link->child;
         } while ((link->type2 & 0x80) == 0);
     }
+}
+
+// wanwan_rangeCk (0x02081a8c): keeps a within the given radius of b; on each axis a moves by the part of its distance that
+// exceeds the radius component in the direction of b. Returns the sum of both moves.
+s32 wanwan_rangeCk(Entity *a, Entity *b, s16 radius) {
+    s16 dx;
+    s16 dy;
+    u8 angle;
+    s32 limitX;
+    s32 limitY;
+    s32 deltaX;
+    s32 deltaY;
+    s32 moveX;
+    s32 moveY;
+
+    dx = b->x.HALF.HI - a->x.HALF.HI;
+    dy = b->y.HALF.HI - a->y.HALF.HI;
+    angle = func_02086220(dx, dy);
+    deltaX = b->x.WORD - a->x.WORD;
+    deltaY = b->y.WORD - a->y.WORD;
+
+    limitX = radius * trigTable[angle];
+    moveX = deltaX - limitX;
+    if (limitX < 0) {
+        limitX = -limitX;
+    }
+    if (deltaX < 0) {
+        deltaX = -deltaX;
+    }
+    if (deltaX - limitX <= 0) {
+        moveX = 0;
+    }
+
+    limitY = -(radius * trigTable[angle + 0x40]);
+    moveY = deltaY - limitY;
+    if (limitY < 0) {
+        limitY = -limitY;
+    }
+    if (deltaY < 0) {
+        deltaY = -deltaY;
+    }
+    if (deltaY - limitY <= 0) {
+        moveY = 0;
+    }
+
+    a->x.WORD += moveX;
+    a->y.WORD += moveY;
+    return moveX + moveY;
 }

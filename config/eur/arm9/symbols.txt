@@ -13476,7 +13476,8 @@ data_02129938 kind:bss addr:0x02129938
 data_0212993c kind:bss addr:0x0212993c
 data_02129948 kind:bss addr:0x02129948
 data_02129a08 kind:bss addr:0x02129a08
-data_02129b90 kind:bss addr:0x02129b90
+OSi_IdleThreadStack kind:bss addr:0x02129ac8
+_ZZ14OSi_InitCommonmmmmE11initialized kind:bss addr:0x02129b90 local
 data_02129b94 kind:bss addr:0x02129b94
 data_02129b9c kind:bss addr:0x02129b9c
 data_02129bc0 kind:bss addr:0x02129bc0

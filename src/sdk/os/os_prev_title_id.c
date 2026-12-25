@@ -1,5 +1,6 @@
 // Matching note: The title id is an extern symbol (an absolute linker symbol, like data_021bfb04), not a cast address: with the literal address mwcc put the pool pointer in r1 and the pair in r0:r1.
 #include "types.h"
+#include "sdk/os/os_init.h"
 #include "sdk/os/pair_block.h"
 #include "sdk/os/pair_setup_api.h"
 #include "sdk/os/pair_restore_api.h"

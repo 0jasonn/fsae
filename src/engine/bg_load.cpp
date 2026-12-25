@@ -6,6 +6,46 @@
 extern "C" void BgChar_Load(s32 screen, void *charData, void *rect);
 extern "C" void BgScreen_Load(s32 screen, BgLoadInfo *info);
 
+// Index of the screen entry of tile (x, y) in a tiled BG map of width x height tiles, which is stored as 32 x 32 tile
+// screen blocks; the blocks of the last column and row are only as large as what is left of the map.
+static inline s32 BgScreenIndex(int x, int width, int y, int height) {
+    const int xBlock = x / 32;
+    const int yBlock = y / 32;
+    const int xChar = x % 32;
+    const int yChar = y % 32;
+    const int lastX = width / 32;
+    const int lastY = height / 32;
+    const int blockW = (xBlock == lastX) ? width % 32 : 32;
+    const int blockH = (yBlock == lastY) ? height % 32 : 32;
+
+    return xBlock * (blockH * 32) + yBlock * (width * 32) + blockW * yChar + xChar;
+}
+
+// func_020c491c (0x020c491c): copies a width x height rectangle of screen entries from the map of the BG load block to
+// the map in dstVram, entry by entry, for maps made of several screen blocks.
+void func_020c491c(u8 *dstVram, BgLoadInfo *src, s32 srcX, s32 srcY, s32 dstX, s32 dstY, s32 dstWidth,
+    s32 dstHeight, s32 width, s32 height) {
+    s32 yEnd = srcY + height;
+    const u16 *srcData = (const u16 *)(src + 1);
+    s32 dy;
+    s32 sy;
+    s32 xEnd = srcX + width;
+    s32 srcW = (u32)src->widthPx >> 3;
+    s32 srcH = (u32)src->heightPx >> 3;
+
+    for (sy = srcY, dy = dstY; sy < yEnd; sy++, dy++) {
+        s32 x = srcX;
+        s32 dx = dstX;
+
+        while (x < xEnd) {
+            const u16 *p = &srcData[BgScreenIndex(x, srcW, sy, srcH)];
+            ((u16 *)dstVram)[BgScreenIndex(dx, dstWidth, dy, dstHeight)] = *p;
+            x++;
+            dx++;
+        }
+    }
+}
+
 // BgRect_Copy8 (provisional name): copies height rows of width bytes from the BG load block into dstVram. Source rows
 // are widthPx >> 3 bytes apart and destination rows are dstWidth bytes apart; the copy starts at (dstX, dstY) in the
 // destination and at (srcX, srcY) in the source.

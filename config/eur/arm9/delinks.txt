@@ -1278,6 +1278,11 @@ src/sdk/os/os_wrap.c:
     complete
     .text       start:0x02018530 end:0x0201853c
 
+src/sdk/os/os_init_common.c:
+    complete
+    .text       start:0x0201853c end:0x020185e8
+    .bss        start:0x02129b90 end:0x02129b94
+
 src/sdk/os/os_arena.c:
     complete
     .text       start:0x020185e8 end:0x02018c10
@@ -4174,7 +4179,7 @@ src/engine/vgroup.cpp:
 
 src/actor/object/wanwan.cpp:
     complete
-    .text       start:0x0208139c end:0x02081a8c
+    .text       start:0x0208139c end:0x02081b64
 
 src/game/yousei.cpp:
     complete
@@ -4998,7 +5003,7 @@ src/knife/app/knife_hud_speedup.cpp:
 
 src/knife/app/knife_hud_3.cpp:
     complete
-    .text       start:0x0209eb3c end:0x0209f174
+    .text       start:0x0209eb3c end:0x0209f2e8
 
 src/knife/app/knife_hud_statusup.cpp:
     complete
@@ -7150,7 +7155,7 @@ src/engine/bg_char.cpp:
 
 src/engine/bg_load.cpp:
     complete
-    .text       start:0x020c4b44 end:0x020c4c74
+    .text       start:0x020c491c end:0x020c4c74
 
 src/engine/bg_clip.cpp:
     complete

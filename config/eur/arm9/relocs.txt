@@ -1486,7 +1486,7 @@ from:0x0201783c kind:load to:0x02fe0000 module:dtcm
 from:0x0201784c kind:load to:0x02129938 module:main
 from:0x02017854 kind:load to:0x02129948 module:main
 from:0x02017858 kind:load to:0x02017dd0 module:main
-from:0x0201785c kind:load to:0x02129b90 module:main
+from:0x0201785c kind:load to:0x02129ac8 add:0xc8 module:main
 from:0x02017874 kind:arm_call to:0x02019704 module:main
 from:0x0201787c kind:arm_call to:0x02017464 module:main
 from:0x0201789c kind:arm_call to:0x020175ac module:main

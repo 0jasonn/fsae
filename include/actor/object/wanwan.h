@@ -7,6 +7,7 @@
 
 // Wanwan (bow-wow chain actor) functions, 0x0208139c and 0x02081a8c.
 void wanwan_init(Entity *e);
+extern const s16 trigTable[];
 s32 wanwan_rangeCk(Entity *a, Entity *b, s16 radius);
 
 #endif
