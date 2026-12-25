@@ -1,8 +1,19 @@
 #include "engine/functions.h"
+#include "engine/slots_api.h"
+#include "game/bg_info.h"
+#include "knife/app/knife_app.h"
+#include "ui/widget/ctrl_loadbg.h"
+#include "engine/res_player_api.h"
+#include "engine/res_chunk_b_api.h"
+#include "knife/subtask/subtask.h"
+#include "ui/groupselectuiview.h"
+#include "knife/message/gamestart.h"
+#include "ui/fileselui_view.h"
+#include "knife/subtask/dialog_block.h"
+#include "knife/subtask/subtask_data.h"
+#include "actor/object/itemget_message.h"
 #include "global.h"
 #include "ui/fileselui.h"
-
-// fileSelUIViewCtrl::initUIObject (0x020ad020) is the only function of this unit: initialize (0x020ad070) is not done yet
 
 // fileSelUIViewCtrl::initUIObject (0x020ad020): clears the UI object table and initialises every object
 void fileSelUIViewCtrl_initUIObject(FileSelUIViewCtrl *self) {
@@ -14,3 +25,115 @@ void fileSelUIViewCtrl_initUIObject(FileSelUIViewCtrl *self) {
         UIObject_init(&self->uiObjects[i], (u8)i);
     }
 }
+
+// Recognize standard non-allocating placement construction in the fixed storage of the static views.
+#pragma use_simple_stdpnew on
+
+inline void *operator new(size_t, void *storage) throw() {
+    return storage;
+}
+
+extern u8 data_0217e684[]; // storage of the file select view (a local static fileSelUIView in the original)
+
+static inline UIObject *getObject(UIObject *objects, u8 n) {
+    return &objects[n];
+}
+// Sets a file select UI object to its cell animation resource and starts it
+static inline void setupCellObject(UIObject *object, u16 cellId, u8 *block) {
+    object->cellResourceId = cellId;
+    object->scale = 0x1000;
+    object->cellPlayer = (u8 *)subTask_GetNewCellAnimation(&object->cellIndex);
+    ResPlayer_Start(object->cellPlayer, ResTable_GetEntry(*(u8 **)(block + 0x24), object->cellResourceId),
+                    *(u8 **)(block + 0x1c));
+}
+
+// fileSelUIViewCtrl::initialize() (0x020ad070): constructs the two local static views, loads the screen resources and
+// the cell animations of the file select screen, and initialises the views
+void fileSelUIViewCtrl_initialize(FileSelUIViewCtrl *self) {
+    u32 zero;
+    s32 none;
+    u32 objIndex;
+    FileSelCellIdTable idTable;
+    u32 *dispcnt;
+    s32 i;
+    s32 j;
+    u8 *res;
+    u32 k;
+    u32 *app;
+
+    idTable = data_020de964;
+    if ((data_0217e604.rootViewGuard & 1) == 0) {
+        ::new (&data_0217e604.rootView) basedUIView;
+        data_0217e604.rootViewGuard |= 1;
+    }
+    if ((data_0217e604.fileViewGuard & 1) == 0) {
+        ::new (data_0217e684) fileSelUIView;
+        data_0217e604.fileViewGuard |= 1;
+    }
+    basedUIView_initialize(&self->base);
+    zero = 0;
+    objIndex = 0;
+    self->pendingFlag = zero;
+    self->oamBuffer = EL_GetGlobalAdr(0x200, 4);
+    self->unk_26b4 = EL_GetGlobalAdr(0x8000, 0x20);
+    fileSelUIViewCtrl_initUIObject(self);
+    MI_CpuFill8(data_0217a2b8, zero, 0x80);
+    MI_CpuFill8(self->slotsA, zero, 0x80);
+    MI_CpuFill8(self->slotsB, zero, 0x80);
+    fileSelUIViewCtrl_initVram(self);
+    res = (u8 *)&data_0217a23c;
+    self->unk_2540 = res;
+    initBgWithLoadVram((BGInfo *)((u8 *)self->unk_2540 + 0x9c), 1, 0x12, 0x13, -1, zero);
+    initBgCharWithLoadVram((BGInfo *)&self->slotsB[1], 1, 0x80000000, 0x2000, zero);
+    initBgWithLoadVram((BGInfo *)((u8 *)self->unk_2540 + 0xbc), 2, -1, -1, -1, zero);
+    initScrWithLoad((BGInfo *)((u8 *)self->unk_2540 + 0x9c), 1, 0x21);
+    initScrWithLoad((BGInfo *)((u8 *)self->unk_2540 + 0xbc), 2, 0x22);
+    self->unk_26ac = EL_GetGlobalAdr(*(u32 *)(*(u8 **)(res + 0xb0) + 8), 4);
+    self->unk_26b0 = EL_GetGlobalAdr(*(u32 *)(*(u8 **)(res + 0xd0) + 8), 4);
+    initScrWithLoad((BGInfo *)&self->slotsA[1], 1, 0x80000005);
+    initScrWithLoad((BGInfo *)&self->slotsA[2], 2, 0x29);
+    dispcnt = (u32 *)0x04001000;
+    *dispcnt &= 0xffcfffef;
+    initObjWithLoadVram((ObjLoadBlock *)data_0217a258, 0x80000002, -1, 0x1f, 0x1f4);
+    initCellAnimation(data_0217a258, 0x1d, 0x1e);
+    initObjWithLoadVram((ObjLoadBlock *)self->unk_2548, 0x17, 0x2000, -1, 0);
+    initCellAnimation(self->unk_2548, 0x1b, 0x1c);
+    *dispcnt = (*dispcnt & ~0x1f00) | 0x1900;
+    // one pointer to the shared object block serves both calls and the second loop below
+    u8 *sharedCells = data_0217a258;
+    Slots_ClearThree((s32 *)((u32)sharedCells + 0x28));
+    Slots_ClearThreeAt8((void *)((u32)sharedCells + 0x4c));
+    func_0209bee4();
+    for (i = zero; i < 3; i++) {
+        setupCellObject(getObject(self->uiObjects, objIndex), zero, self->unk_2548);
+        objIndex++;
+        self->unk_253c++;
+    }
+    for (j = zero; j < 0x33; j++) {
+        setupCellObject(getObject(self->uiObjects, objIndex), idTable.id[j], sharedCells);
+        objIndex++;
+        self->unk_253c++;
+    }
+    for (k = 0; k < 4; k++) {
+        self->uiObjects[(u8)(k + 0x36)].unk_02[0] = (u8)k + 1;
+        self->unk_253c++;
+    }
+    *(u32 *)(data_0217f6f0 + 0x808) = 0x40000;
+    Knife_Message_setPendingPtr(0xde);
+    app = (u32 *)KnifeApp_getInstance();
+    app[4] = 0;
+    app[5] = 0;
+    self->rootView = &data_0217e604.rootView;
+    self->fileView = (basedUIView *)(fileSelUIView *)data_0217e684;
+    if (((u8 *)&data_0217d23c)[0xd0] == 0 ||
+        ((s8)((u8 *)&data_0217d23c)[0xd1] != 3 && (s8)((u8 *)&data_0217d23c)[0xd1] != 2 &&
+         (s8)((u8 *)&data_0217d23c)[0xd1] != 4)) {
+        self->rootView->vfunc0();
+        self->fileView->vfunc0();
+    }
+    basedUIView_setRootView(&self->base, self->fileView);
+    self->unk_430 = (u8 *)&self->base.stackIndex + 1;
+    data_021348fc = 0;
+}
+
+#pragma use_simple_stdpnew reset

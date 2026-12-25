@@ -25,7 +25,6 @@ u16 Cursor_GetSpan(u8 *self) {
 }
 
 // Slots_ClearThree (Slots_ClearThree, provisional name): sets the three slots of the array to -1.
-extern "C" void Slots_ClearThree(s32 *slots);
 void Slots_ClearThree(s32 *slots) {
     s32 i;
 

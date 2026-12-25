@@ -1,4 +1,5 @@
 #include "engine/functions.h"
+#include "engine/slots_api.h"
 #include "knife/subtask/subtask_data.h"
 #include "global.h"
 #include "types.h"
@@ -12,8 +13,6 @@ extern "C" s32 ResChunk_OpenKBEC(void *entry, void *owner);
 extern "C" s32 ResChunk_OpenRACH(void *entry, void *owner);
 // TODO(headers): this declaration of Menu_ForwardC2cb4 differs from the shared one; see the header restructure report.
 extern "C" s32 Menu_ForwardC2cb4(void *entry, void *owner);
-// TODO(headers): this declaration of Slots_ClearThree differs from the shared one; see the header restructure report.
-extern "C" void Slots_ClearThree(void *block);
 // TODO(headers): this declaration of Slots_ClearThreeAt8 differs from the shared one;
 // see the header restructure report.
 extern "C" void Slots_ClearThreeAt8(void *block);
@@ -91,6 +90,6 @@ void subTask_init_obj(int a, int b, int c, int d) {
         obj = (SubtaskNrcsChunk *)blk->bObj;
         subTaskSendObjPlt(obj->ptr, 0, obj->size);
     }
-    Slots_ClearThree((u8 *)blk + 0x28);
+    Slots_ClearThree((s32 *)((u8 *)blk + 0x28));
     Slots_ClearThreeAt8((u8 *)blk + 0x4c);
 }

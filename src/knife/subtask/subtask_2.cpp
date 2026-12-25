@@ -1,10 +1,9 @@
 #include "engine/functions.h"
+#include "knife/subtask/subtask_data.h"
 #include "global.h"
 #include "knife/subtask/subtask.h"
 
 // Subtask buffer release, 0x0209d690 to 0x0209d78c: frees the slot and object info blocks.
-
-extern u32 data_0217a2b8[];
 
 // subTask_free_slot (0x0209d690): frees the two pointer slots of entry index (each slot is a pointer and a size word)
 void subTask_free_slot(s32 index) {

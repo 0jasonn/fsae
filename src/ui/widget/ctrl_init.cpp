@@ -1,4 +1,5 @@
 #include "engine/functions.h"
+#include "engine/slots_api.h"
 #include "engine/oam_ring.h"
 #include "global.h"
 #include "types.h"
@@ -17,7 +18,6 @@ extern u8 data_021270ec[];
 extern "C" void *Ctrl_findEntryA(void *self, void *id);
 extern "C" void *Ctrl_findEntryB(void *self, void *id);
 extern "C" void *Ctrl_findEntryC(void *self, void *id);
-extern "C" void Slots_ClearThree(s32 *slots);
 
 // Controller record: the argument at +0, the entries found at +4 and +8, the block cleared at +0x2c18
 typedef struct CtrlInit {

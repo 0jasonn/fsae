@@ -1,12 +1,11 @@
 #include "types.h"
+#include "ui/widget/rect_list.h"
 #include "engine/functions.h"
 #include "ui/widget/menu.h"
 #include "ui/widget/ctrl_select.h"
 #include "ui/widget/ctrl_touch.h"
 #include "ui/widget/ctrl_flags.h"
 #include "ui/widget/slider.h"
-
-extern "C" BOOL RectObj_hitTest(void *self, s16 *pos);
 
 // Ctrl_handleInput (0x020ba9a4, provisional name): input handling of the list control. A touch on the list, the two sliders and their
 // buttons are tried in turn; the event tells what was chosen. Returns nonzero when the input was used.

@@ -16,9 +16,13 @@ void func_020ba84c(CtrlSelectObj *self, s32 arg, const s16 *pos) {
     s16 oy = self->baseY;
     self->posX = px + ox;
     self->posY = py + oy;
-    Point p1 = {self->posX, self->posY};
+    Point p1;
+    p1.x = self->posX;
+    p1.y = self->posY;
     ((CtrlMovePart *)self->subA)->move(arg, &p1);
-    Point p2 = {self->posX, self->posY};
+    Point p2;
+    p2.x = self->posX;
+    p2.y = self->posY;
     ((CtrlMovePart *)self->subB)->move(arg, &p2);
     s16 y = self->unk_2e - self->posY;
     self->unkA2 = y;
