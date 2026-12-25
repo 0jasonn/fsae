@@ -1,4 +1,5 @@
 #include "engine/functions.h"
+#include "engine/sound/sndarchive_api.h"
 #include "global.h"
 #include "ui/widget/menu.h"
 #include "engine/sound/sndsys_api.h"
@@ -19,7 +20,6 @@ void Menu_NoOp2(void) {
 extern "C" {
 s32 SndState_GetEntryCount(s32 value);
 s32 SndState_GetBlockWord(void);
-void func_020c050c(void *obj, s32 value);
 void SndSys_Init(void *obj);
 void Menu_ClearRef(void *obj);
 void SndSys_Shutdown(void);
@@ -31,7 +31,7 @@ void Menu_InitPool(MenuPool *pool, s32 value) {
     u32 i;
 
     SndSys_Init(pool);
-    func_020c050c(&pool->unk_10, value);
+    func_020c050c((SndArchive *)&pool->unk_10, (void *)value);
     func_020c1660(0);
     for (i = 0; i < 16; i++) {
         Menu_ClearRef(&pool->entries[i]);

@@ -118,3 +118,47 @@ s32 set_bg_num_8_16(u8 *buf, s32 x, s32 y, s32 palette, u32 value, s32 size, int
     }
     return digits;
 }
+
+// set_bg_num_8_8(unsigned char*, long, long, long, unsigned long, long, int) (0x0209b1e0): writes the number value as
+// right aligned 8x8 text of size cells at (x, y) of the BG map buf, with the palette. The leading spaces of the hex
+// text are skipped and the unused cells cleared. Returns the number of digits written.
+s32 set_bg_num_8_8(u8 *buf, s32 x, s32 y, s32 palette, u32 value, s32 size, int flag) {
+    BgTextCell *topCell;
+    BgTextCell *upper;
+    s32 top;
+    s32 blank;
+    s32 digits;
+    s32 i;
+    s32 lead;
+
+    top = x + (y << 5);
+    upper = (BgTextCell *)(buf + (top << 1));
+    digits = subtask_hex_ascii_work(flag, size, value);
+
+    for (lead = 0; lead < digits; lead++) {
+        // the hex text work pointer (data_0217d348) read through data_0217d23c
+        if ((*(u8 **)((u8 *)&data_0217d23c + 0x10c))[0x938 + lead] != 0x20) {
+            break;
+        }
+    }
+    digits -= lead;
+    blank = size - digits;
+    for (i = 0; i < blank; i++) {
+        *(u16 *)&upper[i] = 0;
+    }
+    topCell = upper + size - 1;
+    i = 0;
+    if (digits > 0) {
+        if (i < digits) {
+            u8 **work = &data_0217d348;
+
+            do {
+                topCell->palette = palette;
+                topCell->character = subtask_char_tile_num_alt((*work + 0x938)[size - (i + 1)]);
+                topCell--;
+                i++;
+            } while (i < digits);
+        }
+    }
+    return digits;
+}

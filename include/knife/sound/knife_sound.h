@@ -64,7 +64,6 @@ void *SndHeap_CreateRecord(void *base, u32 size);
 void func_0208bcd4(void *self);                                              // base ctor, sets the base vtable
 void knifeSoundNop1(void *self);                                              // base dtor, empty
 KnifeSoundSequenceHandle *Knife_Sound_SequenceHandle_dtor_SequenceHandle_08c45c(KnifeSoundSequenceHandle *self); // Knife_Sound_SequenceHandle_dtor_SequenceHandle_08c45c
-void func_020c050c(void *p);
 void SndVoiceRef_SetTempo(void *player);
 void Menu_SetRefByte41(void *player);
 void SndSlot_ResetFirst(void *player);

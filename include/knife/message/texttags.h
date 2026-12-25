@@ -23,10 +23,11 @@ extern char data_0211af1c[];   // ColorTagToken vtable
 extern char data_0211af3c[];   // RubyBeginTagToken vtable (16 bytes)
 extern char data_0211af5c[];   // RubyEndTagToken vtable (4 bytes)
 
-// Message formatting (0x0208fd50, parked: plain name in symbols.txt, so C linkage)
+// Message formatting (0x0208fd50, message_localize.cpp; plain name in symbols.txt, so C linkage)
 u32 Knife_Message_localizeValue(void *out, u32 outSize, const Knife::Message::ICharacterEncodingScheme *ces,
                                 Knife::Message::Language language, s32 value);
 void *Knife_Message_getCESObject_021770b4(void); // ces.cpp (0x0208fc6c)
+void *Knife_Message_getCESObject_021770b8(void); // ces.cpp, the UTF-32 scheme
 s32 Knife_Message_getGroupSeparator(s32 language, s32 value); // message_localize.cpp (0x0208ff18)
 s32 Knife_Message_getGroupSize(s32 language, s32 value);      // message_localize.cpp (0x0208ffb4)
 void Knife_Message_TextReader_cancel(void *self);   // 0x020a25f8: TextReader::cancel (plain name, self first)

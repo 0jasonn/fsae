@@ -1,4 +1,5 @@
 #include "engine/functions.h"
+#include "knife/message/texttags.h"
 #include "global.h"
 #include "types.h"
 #include "knife/message/text_tokenizer.h"
@@ -44,13 +45,11 @@ const ICharacterEncodingScheme *getDefaultCES(Language language) {
 }
 
 // Getter of the static scheme at data_021770b4 (0x0208fc6c)
-extern "C" void *Knife_Message_getCESObject_021770b4(void);
 void *Knife_Message_getCESObject_021770b4(void) {
     return data_021770b4;
 }
 
 // Getter of the static scheme at data_021770b8 (0x0208fc78)
-extern "C" void *Knife_Message_getCESObject_021770b8(void);
 void *Knife_Message_getCESObject_021770b8(void) {
     return data_021770b8;
 }

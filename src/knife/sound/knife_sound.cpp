@@ -1,4 +1,5 @@
 #include "engine/functions.h"
+#include "engine/sound/sndarchive_api.h"
 #include "global.h"
 #include "types.h"
 #include "knife/sound/knife_sound.h"
@@ -146,7 +147,7 @@ KnifeSoundMemoryArchive *Knife_Sound_MemoryArchive_dtor_MemoryArchive_08c40c(Kni
 
 extern "C" bool Knife_Sound_MemoryArchive_initialize(KnifeSoundMemoryArchive *self, void *data);
 bool Knife_Sound_MemoryArchive_initialize(KnifeSoundMemoryArchive *self, void *data) {
-    func_020c050c((u8 *)self + 4);
+    func_020c050c((SndArchive *)((u8 *)self + 4), data);
     return TRUE;
 }
 
