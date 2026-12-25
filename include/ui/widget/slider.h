@@ -52,6 +52,8 @@ typedef struct SliderEvent {
 extern "C" {
 s32 Slider_handleInput(Slider *self, SliderEvent *event, const struct MenuInput *input);
 void SliderRing_setSelectedChild(void *self, s32 selected);
+s32 Slider_setPositionChecked(Slider *self, s16 position);
+s32 func_020b9d58(const Slider *self, s16 *pos); // rect_hit_rows.cpp: the child under pos, or -1
 }
 
 #endif

@@ -21,7 +21,6 @@ void Slider_setPosition(Slider *self, s16 position) {
 
 // Slider_setPositionChecked(self, position) (0x020b9740, provisional name): returns 0 when the position is unchanged,
 // otherwise sets it and stores the position times 0x17 in +0x3a, returning 1
-extern "C" s32 Slider_setPositionChecked(Slider *self, s16 position);
 s32 Slider_setPositionChecked(Slider *self, s16 position) {
     if (self->position == position) {
         return 0;

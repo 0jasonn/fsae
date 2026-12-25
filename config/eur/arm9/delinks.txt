@@ -1950,6 +1950,10 @@ src/game/cockpit_move.cpp:
     complete
     .text       start:0x02026cac end:0x0202765c
 
+src/game/heart_disp.cpp:
+    complete
+    .text       start:0x0202765c end:0x02027778
+
 src/game/cockpit_empty.cpp:
     complete
     .text       start:0x02027778 end:0x0202777c
@@ -6393,6 +6397,10 @@ src/ui/widget/slider_index.cpp:
     complete
     .text       start:0x020b9380 end:0x020b94ac
 
+src/ui/widget/slider_input.cpp:
+    complete
+    .text       start:0x020b94ac end:0x020b9688
+
 src/ui/widget/rect_group_update.cpp:
     complete
     .text       start:0x020b9688 end:0x020b9720
@@ -7180,7 +7188,7 @@ src/knife/message/canvas_cell_fill.cpp:
 
 src/knife/message/canvas_draw_glyph.cpp:
     complete
-    .text       start:0x020c577c end:0x020c5984
+    .text       start:0x020c55e8 end:0x020c5984
 
 src/knife/message/canvas_clear.cpp:
     complete
@@ -7264,7 +7272,7 @@ src/engine/bg_dimensions.cpp:
 
 src/knife/subtask/subtask_game_start.cpp:
     complete
-    .text       start:0x020c70ac end:0x020c70c8
+    .text       start:0x020c70ac end:0x020c71f0
 
 src/knife/subtask/subtask_game_start_2.cpp:
     complete
