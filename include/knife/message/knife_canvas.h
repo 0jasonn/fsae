@@ -60,5 +60,10 @@ void Knife_ClearAreaLine(const NNSG2dCharCanvas *canvas, int color, int x, int y
 }
 #endif
 u32 NNSi_G2dBitReaderRead(NNSiG2dBitReader *reader, int bits);
+static inline void NNSi_G2dBitReaderInit(NNSiG2dBitReader *reader, const u8 *data) {
+    reader->bitsLeft = 0;
+    reader->bitBuf = 0;
+    reader->ptr = (u8 *)data;
+}
 
 #endif

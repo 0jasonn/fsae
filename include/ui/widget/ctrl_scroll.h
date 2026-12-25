@@ -19,6 +19,11 @@ public:
     virtual void slot3() = 0;
     virtual void setSelected(s32 selected) = 0;
 
+    // The position as one value (x and y)
+    const CtrlPos16 &getPos() const { return *(const CtrlPos16 *)&x; }
+    // List pane: number of row panels (the visible rows and one more for scrolling)
+    u16 getRowTotal() const { return rowCount + 1; }
+
     s16 x;                 // 0x04
     s16 y;                 // 0x06
     u8 unk_08[0x20 - 0x08];

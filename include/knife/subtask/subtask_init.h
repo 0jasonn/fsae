@@ -18,4 +18,6 @@ void subTaskEffect(void);
 void subTaskInit_lang(int language);
 }
 
+void subTask_wall_paper_init(void); // 0x0209d78c, C++ linkage
+
 #endif

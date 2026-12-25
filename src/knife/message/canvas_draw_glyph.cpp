@@ -1,8 +1,99 @@
 #include "engine/functions.h"
+#include "knife/message/knife_canvas.h"
+#include "sdk/math/math_minmax.h"
+#include "engine/bitstream.h"
 #include "global.h"
 #include "knife/message/canvas_cells.h"
 
 #define FONT_BITMAP(font) (((const NNSG2dFontResource *)(font)->data)->bitmap)
+
+// func_020c53b4 (0x020c53b4): draws the part of one glyph that falls into the character cell at info->dst; pixel value 0 is
+// transparent, the others get the colour base added. The twin of LetterChar.
+void func_020c53b4(LC_INFO *info) {
+    int bit;
+    const u8 *glyph;
+    int glyphDepth;
+    u32 xStart;
+    int yStart;
+    int srcX;
+    int rowBits;
+    int y;
+    int srcY;
+    u32 *dst;
+    u32 *row;
+    u32 xEnd;
+    int x;
+    u32 pos;
+    u32 *rowEnd;
+    int depth;
+    int yEnd;
+
+    x = info->x;
+    y = info->y;
+    xStart = MATH_IMax(x, 0);
+    yStart = MATH_IMax(y, 0);
+    xEnd = MATH_IMin(8, x + info->width);
+    yEnd = MATH_IMin(8, y + info->height);
+    srcY = -MATH_IMin(y, 0);
+    srcX = -MATH_IMin(x, 0);
+    glyphDepth = info->glyphDepth;
+    rowBits = info->rowBits;
+    bit = srcY * rowBits + glyphDepth * srcX;
+    depth = info->canvasDepth;
+    xStart *= depth;
+    xEnd *= depth;
+    glyph = info->glyph;
+
+    if (depth == 4) {
+        int color = info->color;
+
+        dst = (u32 *)info->dst;
+        row = dst + yStart;
+        rowEnd = dst + yEnd;
+        for (; row < rowEnd; row++) {
+            NNSiG2dBitReader reader;
+            u32 word = *row;
+
+            NNSi_G2dBitReaderInit(&reader, glyph + (u32)bit / 8);
+            BitStream_ReadBits((u8 *)&reader, bit % 8);
+            for (pos = xStart; pos < xEnd; pos += 4) {
+                int value = BitStream_ReadBits((u8 *)&reader, glyphDepth);
+                if (value != 0) {
+                    word = (word & ~(0xf << pos)) | ((color + value) << pos);
+                }
+            }
+            *row = word;
+            bit += rowBits;
+        }
+    } else {
+        int color = info->color;
+
+        dst = (u32 *)info->dst;
+        row = dst + yStart * 2;
+        rowEnd = dst + yEnd * 2;
+        for (; row < rowEnd; row += 2) {
+            NNSiG2dBitReader reader;
+            u32 low = row[0];
+            u32 high = row[1];
+
+            NNSi_G2dBitReaderInit(&reader, glyph + (u32)bit / 8);
+            BitStream_ReadBits((u8 *)&reader, bit % 8);
+            for (pos = xStart; pos < xEnd; pos += 8) {
+                int value = BitStream_ReadBits((u8 *)&reader, glyphDepth);
+                if (value != 0) {
+                    if (pos < 32) {
+                        low = (low & ~(0xff << pos)) | ((color + value) << pos);
+                    } else {
+                        high = (high & ~(0xff << (pos - 32))) | ((color + value) << (pos - 32));
+                    }
+                }
+            }
+            row[1] = high;
+            row[0] = low;
+            bit += rowBits;
+        }
+    }
+}
 
 // func_020c55e8 (0x020c55e8): draws one glyph on a canvas with linear layout, clipped to the canvas, cell by cell.
 void func_020c55e8(const NNSG2dCharCanvas *canvas, const NNSG2dFont *font, s32 x, s32 y, s32 color,

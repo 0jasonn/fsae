@@ -81,7 +81,7 @@ typedef struct ScreenResources {
     s32 gameStartScrollY;         // 0x2f4c: y offset of the game start screen, copied to panelPos[3].y (also data_0217d188)
     u8 unk_2f50[0x2f64 - 0x2f50];
     s32 gameStartChoice;          // 0x2f64: selected line of the game start screen, 0 or 1 (also data_0217d1a0)
-    u8 unk_2f68[4];
+    s32 unk_2f68;                 // 0x2f68: set to -1 by subTask_wall_paper_init
     s32 unk_2f6c;                 // 0x2f6c: cleared by subTask_lobby_init
     s32 unk_2f70;                 // 0x2f70: cleared by subTask_lobby_init
     u8 unk_2f74[0x2f7c - 0x2f74];

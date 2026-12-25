@@ -30,7 +30,8 @@ typedef struct SubtaskRadarStatus {
 
 // Work block of the subtask screens at data_0217d348 as the radar screen uses it
 typedef struct SubtaskRadarWork {
-    u8 unk_000[0x51c];
+    u8 unk_000[0x4b4];
+    SubtaskRadarStatus status; // 0x4b4
     s32 phase;                 // 0x51c
     u8 unk_520[0x934 - 0x520];
     void *nrcsData;            // 0x934: data of the radar background (NRCS chunk of data 0x24)

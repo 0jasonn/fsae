@@ -4909,6 +4909,10 @@ src/knife/subtask/subtask_2.cpp:
     complete
     .text       start:0x0209d690 end:0x0209d78c
 
+src/knife/subtask/subtask_wall_paper_init.cpp:
+    complete
+    .text       start:0x0209d78c end:0x0209d9cc
+
 src/knife/subtask/subtask_3.cpp:
     complete
     .text       start:0x0209d9cc end:0x0209daa0
@@ -5502,6 +5506,10 @@ src/game/radar.cpp:
 src/game/radar_2.cpp:
     complete
     .text       start:0x020a6a50 end:0x020a6d68
+
+src/knife/subtask/subtask_radar_init.cpp:
+    complete
+    .text       start:0x020a6d68 end:0x020a6f98
 
 src/knife/subtask/subtask_radar.cpp:
     complete
@@ -6388,6 +6396,10 @@ src/ui/widget/rect_hit_rows.cpp:
     complete
     .text       start:0x020b9d58 end:0x020b9df0
 
+src/ui/widget/ctrl_list_scroll.cpp:
+    complete
+    .text       start:0x020b9df0 end:0x020b9fac
+
 src/ui/widget/ctrl_entry.cpp:
     complete
     .text       start:0x020b9fac end:0x020ba004
@@ -7159,7 +7171,7 @@ src/knife/message/canvas_cell_fill.cpp:
 
 src/knife/message/canvas_draw_glyph.cpp:
     complete
-    .text       start:0x020c55e8 end:0x020c5984
+    .text       start:0x020c53b4 end:0x020c5984
 
 src/knife/message/canvas_clear.cpp:
     complete
