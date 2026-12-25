@@ -3,6 +3,16 @@
 
 #include "engine/entity.h"
 
+// Actor fields of the Set33 family
+typedef struct Vars_Set33 {
+    /* 00 */ u8 unk_00[0x68];
+    /* 68 */ u16 savedX; // landing point
+    /* 6a */ u16 savedY;
+} Vars_Set33;
+
+extern const u16 data_020da84c[]; // vgroup per type
+extern const u16 data_020da858[]; // speed per type while it moves in
+extern const s16 data_020da89c[]; // offset (x, y) of the landing point per type (8 values) and direction
 extern const u16 set33SpeedTable[]; // initial speed per type
 extern const u8 set33Unk2eTable[];  // unk_2e per type
 

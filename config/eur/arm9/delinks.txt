@@ -3393,11 +3393,7 @@ src/actor/object/setinfo.cpp:
 
 src/actor/object/set23.cpp:
     complete
-    .text       start:0x02066190 end:0x020661ac
-
-src/actor/object/set23_2.cpp:
-    complete
-    .text       start:0x020662b8 end:0x020664c8
+    .text       start:0x02066190 end:0x020664c8
 
 src/actor/object/set24.cpp:
     complete
@@ -3489,7 +3485,7 @@ src/actor/object/marker.cpp:
 
 src/actor/object/set33.cpp:
     complete
-    .text       start:0x0206a0c8 end:0x0206a0e4
+    .text       start:0x0206a0c8 end:0x0206a7b8
 
 src/actor/object/set33_lift.cpp:
     complete
@@ -4993,7 +4989,7 @@ src/knife/app/knife_interp.cpp:
 
 src/knife/message/knife_canvas.cpp:
     complete
-    .text       start:0x0209fcc4 end:0x0209fcdc
+    .text       start:0x0209fcc4 end:0x0209fcfc
 
 src/knife/message/knife_canvas_2.cpp:
     complete
@@ -5567,7 +5563,7 @@ src/ui/fileselui_6.cpp:
 
 src/ui/fileselui_move.cpp:
     complete
-    .text       start:0x020a8138 end:0x020a8158
+    .text       start:0x020a7a60 end:0x020a8158
 
 src/ui/fileselui_move_return.cpp:
     complete

@@ -6,15 +6,6 @@
 // set33_lift.cpp: 0x0206a7b8 .. 0x0206ab6c, 4 functions. Address -> name:
 //   0x0206a7b8 set33_liftup, 0x0206a830 set33_lift, 0x0206a8e4 set33_throw, 0x0206a964 breakset
 
-
-// Actor fields of the Set33 family, file-local.
-typedef struct Vars_Set33 {
-    /* 00 */ u8 unk_00[0x68];
-    /* 68 */ u16 savedX;
-    /* 6a */ u16 savedY;
-} Vars_Set33;
-
-// set33_liftup, 0x0206a7b8
 // set33_liftup, 0x0206a7b8
 void set33_liftup(Entity *e) {
     Vars_Set33 *v = VARS(Vars_Set33, e);
