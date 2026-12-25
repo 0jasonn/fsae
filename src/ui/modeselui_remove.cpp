@@ -11,7 +11,7 @@
 #include "ui/fileselui_view.h"
 #include "ui/shared_menu_state.h"
 
-#define CTRL ((FileSelUIViewCtrl *)data_0217e6f0)
+#define CTRL (&data_0217e6f0)
 
 static inline void showObject(UIObject *obj, s32 x, s32 y) {
     obj->unk_02[1] = 1;

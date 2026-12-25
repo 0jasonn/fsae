@@ -9,7 +9,7 @@
 #include "knife/comm/wireless_manager.h"
 #include "knife/comm/comm_parentinfo.h"
 
-#define CTRL ((FileSelUIViewCtrl *)data_0217e6f0)
+#define CTRL (&data_0217e6f0)
 
 // Whole-pixel accessors of a UIObject position (the position is kept in 20.12 fixed point); inlined by mwcc, which
 // keeps the shift pair instead of folding it into a mask
@@ -162,7 +162,7 @@ void groupSelectUIView::update(void) {
         moveFrames--;
         if (moveFrames == 0) {
             clearRoom();
-            basedUIView_pop_view((basedUIView *)data_0217e6f0);
+            basedUIView_pop_view(&data_0217e6f0.base);
             return;
         }
         for (i = 0; i < roomCount; i++) {

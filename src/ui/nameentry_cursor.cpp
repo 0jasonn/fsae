@@ -9,7 +9,7 @@
 #include "ui/view_construction.h"
 #include "ui/view_motion.h"
 
-#define NAME_CTRL ((FileSelUIViewCtrl *)data_0217e6f0)
+#define NAME_CTRL (&data_0217e6f0)
 
 // nameEntryUIView_updateCursor (0x020aea40): the key handling of the name entry screen. Moves the cursor over the
 // character grid (5 rows by 13 columns) and the buttons of the bottom row, handles A, B, SELECT, L and R, then moves

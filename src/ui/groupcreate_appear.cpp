@@ -9,7 +9,7 @@ void groupCreateUIView_viewWillApper(GroupCreateUIView *self) {
     u8 *pending = &data_0217d30c;
     if (*pending) {
         if ((s8)((u8 *)&data_0217d23c)[0xd1] == 4) {
-            basedUIView_push_view((basedUIView *)data_0217e6f0, self->secondView);
+            basedUIView_push_view(&data_0217e6f0.base, self->secondView);
             return;
         }
         s8 *state = &data_0217d30e;

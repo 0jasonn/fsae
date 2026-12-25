@@ -10,17 +10,17 @@
 
 // subTask_fileSel_init (0x020adac0)
 void subTask_fileSel_init(void) {
-    fileSelUIViewCtrl_initialize((FileSelUIViewCtrl *)data_0217e6f0);
+    fileSelUIViewCtrl_initialize(&data_0217e6f0);
 }
 
 // subTask_fileSel_end (0x020adad4)
 void subTask_fileSel_end(void) {
-    fileSelUIViewCtrl_finalize((FileSelUIViewCtrl *)data_0217e6f0);
+    fileSelUIViewCtrl_finalize(&data_0217e6f0);
 }
 
 // subTask_fileSel (0x020adae8)
 void subTask_fileSel(void) {
-    fileSelUIViewCtrl_update((FileSelUIViewCtrl *)data_0217e6f0);
+    fileSelUIViewCtrl_update(&data_0217e6f0);
 }
 
 // subTask_fileSel_noopA (0x020adafc)

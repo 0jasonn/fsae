@@ -24,9 +24,8 @@ public:
     FileSelSlot slotsA[4], slotsB[4];
     void *unk_26ac, *unk_26b0, *unk_26b4;
 };
-extern "C" u8 data_0217e6f0[];
 extern "C" void __sinit_020df458(void) {
-    ::new (data_0217e6f0) fileSelUIViewCtrl;
+    ::new (&data_0217e6f0) fileSelUIViewCtrl;
 }
 #pragma use_simple_stdpnew reset
 #pragma section init end

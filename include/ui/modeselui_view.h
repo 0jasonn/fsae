@@ -7,6 +7,7 @@
 // slot 4 leave.
 
 #include "types.h"
+#include "ui/fileselui.h"
 #include "ui/widget/baseduiview.h"
 #include "ui/view_construction.h"
 
@@ -38,7 +39,6 @@ s32 modeSelUIView_updateCopy(void *self);
 s32 modeSelUIView_updateRemove(void *self);
 void func_020a9494(void *self);
 #include "engine/screen_globals.h"
-extern u8 data_0217e6f0[];
 extern u8 data_02124af8[];
 }
 

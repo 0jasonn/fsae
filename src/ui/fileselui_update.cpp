@@ -11,7 +11,7 @@
 #include "ui/shared_menu_state.h"
 #include "ui/view_motion.h"
 
-#define CTRL ((FileSelUIViewCtrl *)data_0217e6f0)
+#define CTRL (&data_0217e6f0)
 
 // fileSelUIView::update() (0x020a8198): the file select screen (flag41 is the state): 0 and 1 move the objects in, 5
 // waits for the move and moves the list panel, 6 checks the save status, 10 lets the player choose a file (the
@@ -140,7 +140,7 @@ void fileSelUIView_update(FileSelUIView *self) {
     case 0x10:
         if (fileSelUIView_moveOut_wait(self)) {
             ((u32 *)self->block4c)[self->value48++] = 1;
-            basedUIView_push_view((basedUIView *)data_0217e6f0, self->objC);
+            basedUIView_push_view(&data_0217e6f0.base, self->objC);
         }
         break;
     case 0x1e:

@@ -13,7 +13,7 @@
 #include "ui/fileselui_move.h"
 #include "knife/subtask/subtask_dialog.h"
 
-#define CTRL ((FileSelUIViewCtrl *)data_0217e6f0)
+#define CTRL (&data_0217e6f0)
 
 static inline UIObject *getCtrlObject(FileSelUIViewCtrl *ctrl, s32 index) {
     return &ctrl->uiObjects[index];
@@ -39,7 +39,7 @@ s32 modeSelUIView_updateMain(void *arg) {
     switch (self->unk_5d) {
     case 0:
         for (j = 0; j < 3; j++) {
-            if (j == *(u8 *)&data_0217e6f0[offsetof(FileSelUIViewCtrl, unk_253d)]) {
+            if (j == data_0217e6f0.unk_253d) {
                 setObjectVisible(getCtrlObject(CTRL, rowsB.ids[j * 2]), 1);
                 setObjectVisible(getCtrlObject(CTRL, rowsB.ids[j * 2 + 1]), 1);
                 setObjectVisible(getCtrlObject(CTRL, (u8)j), 1);

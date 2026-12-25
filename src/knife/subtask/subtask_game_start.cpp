@@ -1,4 +1,16 @@
 #include "engine/functions.h"
+#include "ui/fileselui.h"
+#include "ui/lobby.h"
+#include "ui/widget/uiobject.h"
+#include "ui/oam_entry.h"
+#include "sdk/gx/gx.h"
+#include "sdk/gx/field_kind_api.h"
+#include "knife/app/knife_manual.h"
+#include "game/keyread.h"
+#include "engine/blend_request.h"
+#include "knife/message/rendertarget.h"
+#include "engine/player.h"
+#include "ui/session_flags.h"
 #include "knife/message/gamestart.h"
 #include "knife/subtask/subtask_bg_offset.h"
 #include "sdk/gx/vram_group.h"
@@ -9,8 +21,8 @@
 #include "engine/screen_globals.h"
 
 // Functions in this file (original names from the debug build):
-//   subTask_game_start_reload (0x020c70ac). subTask_game_start_init_vram (0x020c70c8).
-
+//   subTask_game_start_reload (0x020c70ac), subTask_game_start_init_vram (0x020c70c8),
+//   subTask_game_start_init (0x020c71f0), subTask_game_start_end (0x020c754c), subTask_game_start (0x020c75a4)
 
 // subTask_game_start_reload (0x020c70ac): sets the state bytes of the subtask (1 and 2)
 void subTask_game_start_reload(void) {
@@ -50,4 +62,244 @@ void subTask_game_start_init_vram(s32 mode) {
         *(u32 *)(((u8 *)&data_0217d23c) + 0x104) = 0x1f;
         *(u32 *)(((u8 *)&data_0217d23c) + 0x108) = 0x1f;
     }
+}
+
+// subTask_game_start_init() (0x020c71f0, size 0x35c): sets up the game start screen. Clears the work block, resets the
+// state, starts the fade or white in effect for the mode, allocates the four objects and the 0x600 byte screen buffer,
+// and starts the animations of the two lines at their first frame.
+void subTask_game_start_init(void) {
+    u32 i;
+    s32 j;
+    u8 *app;
+    StartCellIds cellIds;
+    GameStartWork *work;
+    UIObject *cell;
+    u8 *requestFlag;
+    s8 *modeFlag;
+
+    data_02186fdc = &data_02186fe0;
+    MI_CpuFill(&data_02186fe0, 0, 0x6c);
+    ((SubtaskPushStartWork *)data_0217a23c.work)->frameCount = 0;
+    subtask_init_hblank_raster(0);
+    requestFlag = &data_0217d30c;
+    if (*requestFlag == 1) {
+        modeFlag = &data_0217d30d;
+        if (*modeFlag == 2) {
+            subTask_game_start_init_vram(0);
+            subTask_init_bg3(0xf, 0x10, 0x11);
+            eff_white_in_init(0x444);
+        } else if (*modeFlag == 1) {
+            SoundReq(0x1b2);
+        }
+        if (*modeFlag != 0) {
+            subTask_init_obj(0x17, 0x1a, -1, -1);
+            subTask_init_obj_lang(1, 0x2000);
+            *(u32 *)0x04001000 = (*(u32 *)0x04001000 & ~0x1f00) | 0x1900;
+        }
+    } else {
+        eff_fade_in_init(0x444);
+        GXx_SetMasterBrightness_((void *)0x0400106c, -0x10);
+        *(u32 *)0x04001000 = (*(u32 *)0x04001000 & ~0x1f00) | 0x900;
+    }
+    data_0217a23c.gameStartScrollY = 0x40;
+    data_0217a23c.panelPos[3].x = 0;
+    data_0217a23c.panelPos[3].y = data_0217a23c.gameStartScrollY;
+    data_02186fdc->cellCount = 4;
+    data_02186fdc->cells = (UIObject *)func_0208e148(data_02186fdc->cellCount * 0x58);
+    data_02186fdc->state = 0;
+    data_02186fdc->buffer600 = (u8 *)func_0208e148(0x600);
+    MIi_CpuClearFast(0, data_02186fdc->buffer600, 0x600);
+    DC_FlushRange(data_02186fdc->buffer600, 0x600);
+    subTaskSendScr(0, data_02186fdc->buffer600, 0, 0x600);
+    for (i = 0; i < data_02186fdc->cellCount; i++) {
+        UIObject_init(&data_02186fdc->cells[i], (u8)i);
+    }
+    *requestFlag = 0;
+    ((SubtaskPushStartWork *)data_0217a23c.work)->phase = 0;
+    *(s32 *)((u8 *)data_0217a23c.work + 0x520) = 0;
+    *(s32 *)((u8 *)data_0217a23c.work + 0x524) = 0;
+    data_0217a23c.gameStartChoice = 0;
+    data_0217a23c.slots[0].frameCount = 0;
+    data_0217a23c.sprites[0].animStep = 0;
+    data_0217a23c.slots[0].x = 0;
+    data_0217a23c.slots[0].y = 0;
+    Knife_Message_setPendingPtr(0);
+    app = (u8 *)KnifeApp_getInstance();
+    *(s32 *)(app + 0x10) = 0;
+    *(s32 *)(app + 0x14) = 0;
+    cellIds = data_020df1c4;
+    initCellAnimation(data_02186fdc, 0x18, 0x19);
+    for (j = 0; j < 4; j++) {
+        cell = &data_02186fdc->cells[j];
+        cell->cellResourceId = cellIds.ids[j];
+        cell->scale = 0x1000;
+        cell->cellPlayer = (u8 *)subTask_GetNewCellAnimation(&cell->cellIndex);
+        work = data_02186fdc;
+        ResPlayer_Start(cell->cellPlayer, ResTable_GetEntry(*(u8 **)&work->unk_24[0], cell->cellResourceId), *(u8 **)&work->info.unk_1c);
+    }
+    data_02186fdc->cells[0].scale = 0;
+    *(s32 *)(data_02186fdc->cells[0].cellPlayer + 0x14) = 0;
+    ResPlayer_SeekAndRefresh(data_02186fdc->cells[0].cellPlayer, 0);
+    data_02186fdc->cells[1].scale = 0;
+    *(s32 *)(data_02186fdc->cells[1].cellPlayer + 0x14) = 0;
+    ResPlayer_SeekAndRefresh(data_02186fdc->cells[1].cellPlayer, 1);
+}
+
+// subTask_game_start_end (0x020c754c): frees the four subtask slots, the object info blocks and the two cell blocks
+// of the game start work.
+void subTask_game_start_end(void) {
+    u32 i;
+
+    for (i = 0; i < 4; i++) {
+        subTask_free_slot(i);
+    }
+    subTask_free_objinfo((OBJInfo *)data_0217a258);
+    subTask_free_objinfo((OBJInfo *)data_02186fdc);
+    func_0208e188(data_02186fdc->cells);
+    func_0208e188(data_02186fdc->buffer600);
+    func_0209bee4();
+}
+
+// subTask_game_start() (0x020c75a4, size 0x66c): the game start screen. Fades in, places the two lines and the cursor,
+// moves the cursor with up and down, slides the lines away after A (then the next task, or the manual for the second
+// line), and goes back to the opening when nothing was pressed for a while.
+
+#define WORK ((SubtaskPushStartWork *)data_0217a23c.work)
+#define CELLS (data_02186fdc->cells)
+
+static inline void placeCell(s32 i, s32 x, s32 y) {
+    CELLS[i].durationFP = 0;
+    CELLS[i].pos.x = x << 12;
+    CELLS[i].pos.y = y << 12;
+    addOamUiObj(data_0217a23c.work->oam, 0x10, &CELLS[i]);
+}
+
+static inline void placeCellOffset(s32 i, s32 x, s32 offset, const s32 &y) {
+    x += offset;
+    CELLS[i].durationFP = 0;
+    CELLS[i].pos.x = x << 12;
+    CELLS[i].pos.y = y << 12;
+    addOamUiObj(data_0217a23c.work->oam, 0x10, &CELLS[i]);
+}
+
+static inline void restartCell(s32 i, s32 sequence) {
+    CELLS[i].scale = 0;
+    *(s32 *)(CELLS[i].cellPlayer + 0x14) = 0;
+    ResPlayer_SeekAndRefresh(CELLS[i].cellPlayer, sequence);
+}
+
+void subTask_game_start(void) {
+    UIPos2 posA = data_020df1d0;
+    UIPos2 posB = data_020df1d8;
+    UIPos2 posC = data_020df1c8;
+    u32 i;
+    UIPos2 slidePos;
+
+    if (Field_GetSigned5((u16 *)0x0400106c) == -1) {
+        if ((data_0217a23c.gameStartScrollY = 0) == 0) {
+            *(u32 *)0x04001000 = (*(u32 *)0x04001000 & ~0x1f00) | 0x1900;
+            data_0217a23c.blendPlane1 = 0x10;
+            data_0217a23c.blendPlane2 = 8;
+            data_0217a23c.blendEv1 = WORK->phase;
+            data_0217a23c.blendEv2 = 0x1f;
+        }
+    } else if (Field_GetSigned5((u16 *)0x0400106c) >= 0) {
+        if (WORK->phase < 0x1f) {
+            if (WORK->frameCount > 0x78 || data_0212c4dc >= 3) {
+                WORK->phase += 1;
+            }
+            data_0217a23c.blendPlane1 = 0x10;
+            data_0217a23c.blendPlane2 = 8;
+            data_0217a23c.blendEv1 = WORK->phase;
+            data_0217a23c.blendEv2 = 0x1f - WORK->phase;
+        }
+        placeCellOffset(0, posA.x, data_0217a23c.slots[0].x, posA.y);
+        placeCellOffset(1, posB.x, data_0217a23c.slots[0].x, posB.y);
+        if (data_0217a23c.sprites[0].animStep == 0 && data_0212c4dc >= 3) {
+            placeCell(3, posC.x, posC.y);
+            CELLS[2].pos.x = 0x2c000;
+            CELLS[2].pos.y = ((data_0217a23c.gameStartChoice << 6) + 0x40) << 12;
+            addOamUiObj(data_0217a23c.work->oam, 0x10, &CELLS[2]);
+        }
+    }
+    for (i = 0; i < data_02186fdc->cellCount; i++) {
+        UIObject_update(&CELLS[i]);
+    }
+    if (data_02186fdc->state == 1) {
+        s32 level = data_0217a23c.brightness;
+        data_0212c524 = level;
+        if (level < 0x10) {
+            return;
+        }
+        Knife::runManual();
+        return;
+    }
+    if (data_02186fdc->state == 2) {
+        if (blendRequest.blendEnabled != 0) {
+            return;
+        }
+        GX_DispOff();
+        Task_Chain(7);
+        func_020827a8(2);
+        return;
+    }
+    if (WORK->phase >= 0x1f && data_0217a23c.sprites[0].animStep == 0 && data_0212c4dc >= 3) {
+        if ((data_0212c510 & 1) != 0) {
+            data_0217a23c.slots[0].frameCount = 1;
+            CELLS[3].unk_02[1] = 0;
+            SoundReq(0x3e);
+        } else if ((data_0212c510 & 0x40) != 0 && data_0217a23c.gameStartChoice > 0) {
+            data_0217a23c.gameStartChoice = 0;
+            restartCell(0, 0);
+            restartCell(1, 1);
+            SoundReq(0x3d);
+            data_02186fdc->idleTimer = 0;
+        } else if ((data_0212c510 & 0x80) != 0 && data_0217a23c.gameStartChoice == 0) {
+            data_0217a23c.gameStartChoice = 1;
+            restartCell(1, 0);
+            restartCell(0, 1);
+            SoundReq(0x3d);
+            data_02186fdc->idleTimer = 0;
+        }
+    }
+    UIPos2 slideFrom = {};
+    UIPos2 slideTo = data_020df1e0;
+    if (data_0217a23c.slots[0].frameCount != 0) {
+        data_0217a23c.sprites[0].animStep += 0xcc;
+        if (data_0217a23c.sprites[0].animStep >= 0x1000) {
+            data_0217a23c.sprites[0].animStep = 0x1000;
+            if (data_0217a23c.gameStartChoice == 0) {
+                func_020827a8(7);
+            } else {
+                data_02186fdc->state = 1;
+                SoundReq(0x80040000);
+                eff_white_out_init(0x1000);
+            }
+        }
+        slidePos = calc_easeOut(&slideFrom.x, &slideTo.x, data_0217a23c.sprites[0].animStep);
+        data_0217a23c.slots[0].x = slidePos.x;
+        data_0217a23c.slots[0].y = slidePos.y;
+        data_0217a23c.slots[0].x >>= 12;
+        data_0217a23c.slots[0].y >>= 12;
+    }
+    WORK->frameCount += 1;
+    if (data_0217a23c.slots[0].frameCount != 0) {
+        return;
+    }
+    if (data_0212c4dc < 3) {
+        return;
+    }
+    data_02186fdc->idleTimer++;
+    if (data_02186fdc->idleTimer < data_021271a8) {
+        return;
+    }
+    if (OpeningTaskCanPrepareFinalize() == 0 || data_02186fdc->state == 2) {
+        return;
+    }
+    data_02186fdc->state = 2;
+    blendRequest.resetValue = -1;
+    eff_white_out_init(0x444);
+    FadeSet(3, 4);
+    SoundReq(0x80040000);
+    OpeningTaskPrepareFinalize();
 }

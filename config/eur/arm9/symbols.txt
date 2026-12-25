@@ -5567,7 +5567,7 @@ _Z25subTask_game_start_reloadv kind:function(arm,size=0x1c) addr:0x020c70ac
 subTask_game_start_init_vram kind:function(arm,size=0x128) addr:0x020c70c8
 subTask_game_start_init kind:function(arm,size=0x35c) addr:0x020c71f0
 _Z22subTask_game_start_endv kind:function(arm,size=0x58) addr:0x020c754c
-subTask_game_start kind:function(arm,size=0x66c) addr:0x020c75a4
+_Z18subTask_game_startv kind:function(arm,size=0x66c) addr:0x020c75a4
 _ZN5Knife9runManualEv kind:function(arm,size=0x2c) addr:0x020c7c10
 _Z19Knife_GetManualFlagv kind:function(arm,size=0x10) addr:0x020c7c3c
 _ZN5Knife15i_preprocManualEv kind:function(arm,size=0x154) addr:0x020c7c4c
@@ -13928,9 +13928,6 @@ data_02172154 kind:bss addr:0x02172154
 data_02172160 kind:bss addr:0x02172160
 data_02172178 kind:bss addr:0x02172178
 data_02176238 kind:bss addr:0x02176238
-data_02176239 kind:bss addr:0x02176239
-data_02176240 kind:bss addr:0x02176240
-data_02176244 kind:bss addr:0x02176244
 data_02176258 kind:bss addr:0x02176258
 data_02176264 kind:bss addr:0x02176264
 soundVolumeState kind:bss addr:0x02176270

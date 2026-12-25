@@ -5,7 +5,7 @@
 #include "ui/view_motion.h"
 #include "ui/groupselectuiview.h"
 
-#define CTRL ((FileSelUIViewCtrl *)data_0217e6f0)
+#define CTRL (&data_0217e6f0)
 
 // groupSelectUIView::move_in (0x020afcbc)
 void groupSelectUIView::move_in(void) {

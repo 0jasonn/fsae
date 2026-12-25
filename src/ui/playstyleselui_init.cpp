@@ -1,3 +1,4 @@
+#include "ui/fileselui.h"
 #include "engine/functions.h"
 #include "global.h"
 #include "ui/widget/baseduiview.h"
@@ -9,7 +10,6 @@
 // Functions in this file (plain names from the debug build, C linkage):
 //   playStyleSelUIView_initialize (0x020aab80), playStyleSelUIView_viewWillApper (0x020aac30)
 
-extern u8 data_0217e6f0[];
 
 // Recognize standard non-allocating placement construction in this fixed storage.
 #pragma use_simple_stdpnew on
@@ -51,7 +51,7 @@ void playStyleSelUIView_viewWillApper(PlayStyleSelUIView *self) {
         u8 code = (u8)codeSigned;
 
         if (code <= 1) {
-            basedUIView_push_view((basedUIView *)data_0217e6f0, self->secondView);
+            basedUIView_push_view(&data_0217e6f0.base, self->secondView);
             return;
         }
         *pending = 0;

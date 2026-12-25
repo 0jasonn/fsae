@@ -3,7 +3,7 @@
 #include "ui/exchange_savedata_api.h"
 #include "knife/message/playstyle_update.h"
 #include "knife/comm/wireless_manager.h"
-#define CTRL ((FileSelUIViewCtrl *)data_0217e6f0)
+#define CTRL (&data_0217e6f0)
 
 extern u8 data_021806f0[];
 
@@ -88,12 +88,12 @@ void playStyleSelUIView_update(PlayStyleSelUIView *self) {
         break;
     case 3:
         if (UIObject_getDurationRatio(&data_0217f1b4) == 0x1000) {
-            basedUIView_pop_view((basedUIView *)data_0217e6f0);
+            basedUIView_pop_view(&data_0217e6f0.base);
         }
         break;
     case 4:
         if (UIObject_getDurationRatio(&data_0217f1b4) == 0x1000 && wirelessState == 2) {
-            basedUIView_push_view((basedUIView *)data_0217e6f0, self->secondView);
+            basedUIView_push_view(&data_0217e6f0.base, self->secondView);
         }
         break;
     case 5:

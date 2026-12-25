@@ -62,7 +62,7 @@ extern u8 data_0217a258[];
 void fileSelUIViewCtrl_finalize(FileSelUIViewCtrl *self);
 void Vram_SetBankGroupB(u32 a);
 #include "engine/screen_globals.h"
-extern u8 data_0217e6f0[]; // the file select controller (FileSelUIViewCtrl)
+extern FileSelUIViewCtrl data_0217e6f0; // the file select controller
 
 
 // Cell animation resource ids of the 0x33 file select UI objects that follow the first three (rodata data_020de964)

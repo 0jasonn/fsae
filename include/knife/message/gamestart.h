@@ -29,5 +29,6 @@ void initCellAnimation(void *obj, s32 index1, s32 index2);
 void ResPlayer_SeekAndRefresh(void *entry, s32 value);
 void subTask_game_start_init(void);
 }
+void subTask_game_start(void);
 
 #endif

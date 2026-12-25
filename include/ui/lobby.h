@@ -95,6 +95,7 @@ extern const S32Table4 data_020dedb4; // 0 0 2 4
 extern const U32Table4 data_020dedc4; // 6 7 8 9
 
 extern "C" void subTask_init_bg3(int a, int b, int c);
+s32 OpeningTaskCanPrepareFinalize(void);
 void OpeningTaskPrepareFinalize(void);
 
 // Received parameter of a player (nibble of the 0x474 word of the wireless block)

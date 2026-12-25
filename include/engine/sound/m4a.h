@@ -6,27 +6,7 @@
 #include "knife/comm/datalink.h"
 #include "knife/sound/knife_sound.h"
 
-// The sound globals at data_02176238 (also the file table of knife_file_2.h): flags, a frame counter, the wave id of
-// the song being started, the DatalinkReader tables and the heap memory.
-typedef struct M4aSoundTable {
-    /* 00 */ u8 flags;        // bit 0: a pause is pending
-    /* 01 */ u8 unk_01;
-    /* 02 */ u8 delay;        // frames until the pending wave id is handled
-    /* 03 */ u8 unk_03;
-    /* 04 */ u16 waveId;
-    /* 06 */ u8 unk_06[0x0a];
-    /* 10 */ void *heapMemory;
-    /* 14 */ u8 *bitmap;      // one bit per song number, set while the number is loaded
-    /* 18 */ void *table2;
-    /* 1c */ void *records;   // Knife::File::FileRecord table (the FileTable records)
-} M4aSoundTable;
-
-// One record of the FileTable records array (0x30 bytes); only the word at 0x10 is used by the m4a song code
-typedef struct M4aRecord {
-    /* 00 */ u8 unk_00[0x10];
-    /* 10 */ u16 field10;
-    /* 12 */ u8 unk_12[0x1e];
-} M4aRecord;
+// The sound globals are data_02176238 (Knife::File::FileTable, knife_file_2.h), defined in src/engine/sound/m4a.cpp.
 
 extern "C" {
 // Calls from the m4a code into other units (dsd names where the function has none yet)
@@ -52,10 +32,10 @@ void SndTable_SetWord4(s32 index, u16 value);
 s32 Menu_GetSlotWord(s32 a);
 void func_020bf8fc(s32 a, s32 b);
 BOOL m4aLoadingCheck(s32 group);
-u32 m4aSongNumStart(u16 songNum);
+void m4aSongNumStart(u16 songNum);
 u32 m4aSongNumIsPlaying(u16 songNum);
-u32 m4aSongNumContinue(u32 songNum, u32 arg);
-u32 func_0208d260(u32 songNum);
+void m4aSongNumContinue(u16 songNum, u32 arg);
+void func_0208d260(u32 songNum);
 u32 knifeSoundGetFlag0e(void *handle);
 u16 MPlayGetVolume(u16 songNum);
 void m4aSongNumSetParam(u16 songNum, u16 unused, s32 param);
@@ -71,7 +51,6 @@ void GzFile_close(void *file);
 void m4aReleaseWaveData(s32 index, s32 which);
 extern char data_0211abd4[]; // name of the file the sound init opens first
 extern char data_0211abe8[]; // name of the file the sound init opens second
-extern u8 data_02176239[];   // the sound object placed one byte past data_02176238
 extern char data_0211ad1c[];
 void KnifeApp_loadField20(void *self);
 void KnifeApp_TextTokenizer_initWithData(void *self, void *data, u32 size);
@@ -100,7 +79,7 @@ extern char data_0211ed90[];
 void m4aSoundResume(void);
 void m4aSongNumSetPlayerValue(u16 songNum, s32 value);
 void m4aSongNumSetVolume(u16 songNum, u16 volume);
-u32 m4aSongNumStartOrContinue(u16 songNum);
+void m4aSongNumStartOrContinue(u16 songNum);
 void m4aSongNumStop(u16 songNum);
 void pauseWavePlayer(s32 pause);
 }

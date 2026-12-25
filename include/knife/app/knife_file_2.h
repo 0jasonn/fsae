@@ -53,18 +53,35 @@ public:
     OsThread thread;    // 0x40
 };
 
-// One record of the file table, 0x30 bytes each: valid flag at 0x14, file name at 0x15
+// One record of the file table, 0x30 bytes each: how the wave of the file is played (func_0208d260), valid flag at 0x14,
+// file name at 0x15
 class FileRecord {
 public:
-    u8 unk_00[0x14];
+    s32 loopStart;      // 0x00
+    s32 loopEnd;        // 0x04
+    s32 loopCount;      // 0x08
+    s32 pitch;          // 0x0c
+    u16 volume;         // 0x10
+    u8 stereo;          // 0x12: nonzero: the song has a left and a right wave (two records and two slots)
+    u8 format;          // 0x13: NNSSndWaveFormat
     u8 valid;
     char name[0x1b];
 };
 
-// data_02176238: the file table; the record array is at 0x1c
+// data_02176238: the sound globals of the m4a code (src/engine/sound/m4a.cpp) with the file records at 0x1c
 class FileTable {
 public:
-    u8 unk_00[0x1c];
+    u8 flags;           // 0x00: bit 0: a pause is pending
+    u8 archivePlayer[1];// 0x01: Knife::Sound::ArchivePlayer
+    u8 delay;           // 0x02: frames until the pending wave id is handled
+    u8 unk_03;
+    u16 waveId;         // 0x04: number of the song being started
+    u8 unk_06[2];
+    u8 heap[4];         // 0x08: Knife::Sound::Heap (a static object with a destructor)
+    u8 dataManager[4];  // 0x0c: Knife::Sound::DataManager
+    void *heapMemory;   // 0x10
+    u8 *bitmap;         // 0x14: one bit per song number, set while the number is loaded
+    u8 *sequenceBitmap; // 0x18: one bit per sequence from song 0x190 on
     FileRecord *records;
 };
 

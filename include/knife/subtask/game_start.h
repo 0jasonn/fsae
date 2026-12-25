@@ -11,21 +11,29 @@
 #include "engine/functions.h"
 #include "knife/subtask/subtask.h"
 #include "knife/subtask/subtask_work.h"
+#include "ui/widget/uiobject.h"
 
 // Work block of the game start subtask. The first 0x24 bytes are an OBJInfo (freed by subTask_free_objinfo).
 typedef struct GameStartWork {
     /* 00 */ OBJInfo info;
     /* 24 */ u8 unk_24[0x3c];
-    /* 60 */ u8 *cells; // 0x58-byte records, one per cellCount
+    /* 60 */ UIObject *cells; // cellCount objects
     /* 64 */ s8 cellCount;
-    /* 65 */ u8 flag65;
-    /* 66 */ u8 unk_66[2];
+    /* 65 */ s8 state; // 0 = running, 1 = manual selected, 2 = leaving to the opening
+    /* 66 */ u16 idleTimer; // frames without input, compared with data_021271a8
     /* 68 */ u8 *buffer600; // 0x600 bytes, sent to VRAM by subTaskSendScr
 } GameStartWork;
 
 // Work block at data_02186fe0, reached through the pointer data_02186fdc.
 extern GameStartWork data_02186fe0;
 extern GameStartWork *data_02186fdc;
+
+// Positions of the game start screen (pixels) and its idle time
+extern const UIPos2 data_020df1c8; // cursor frame (object 3)
+extern const UIPos2 data_020df1d0; // first line (object 0)
+extern const UIPos2 data_020df1d8; // second line (object 1)
+extern const UIPos2 data_020df1e0; // end of the slide that takes the two lines off the screen
+extern const u32 data_021271a8;    // frames without input before the opening starts again
 
 // Object at the pointer data_0217d348 (the OAM work block of the game over screen): the frame counter at +0x52c
 // and a second counter at +0x530 are cleared on entry to the start subtask.

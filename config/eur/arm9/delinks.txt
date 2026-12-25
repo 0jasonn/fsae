@@ -4261,19 +4261,8 @@ src/knife/app/knife_file.cpp:
 
 src/engine/sound/m4a.cpp:
     complete
-    .text       start:0x0208cda4 end:0x0208d004
-
-src/engine/sound/m4a_soundmain.cpp:
-    complete
-    .text       start:0x0208d004 end:0x0208d118
-
-src/engine/sound/m4a_6.cpp:
-    complete
-    .text       start:0x0208d118 end:0x0208d260
-
-src/engine/sound/m4a_songnum.cpp:
-    complete
-    .text       start:0x0208d52c end:0x0208da4c
+    .text       start:0x0208cda4 end:0x0208da4c
+    .bss        start:0x02176238 end:0x02176258
 
 src/knife/app/knife_app.cpp:
     complete
@@ -5625,6 +5614,10 @@ src/ui/modeselui_copy_screen.cpp:
 src/ui/modeselui_setuptext.cpp:
     complete
     .text       start:0x020a9ce0 end:0x020a9e0c
+
+src/ui/modeselui_copy.cpp:
+    complete
+    .text       start:0x020a9e0c end:0x020aa4ac
 
 src/ui/modeselui_remove.cpp:
     complete
@@ -7250,11 +7243,7 @@ src/engine/bg_dimensions.cpp:
 
 src/knife/subtask/subtask_game_start.cpp:
     complete
-    .text       start:0x020c70ac end:0x020c71f0
-
-src/knife/subtask/subtask_game_start_2.cpp:
-    complete
-    .text       start:0x020c754c end:0x020c75a4
+    .text       start:0x020c70ac end:0x020c7c10
 
 src/knife/app/knife_manual.cpp:
     complete

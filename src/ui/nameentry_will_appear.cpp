@@ -8,7 +8,7 @@
 #include "ui/fileselui.h"
 
 extern u8 data_021806f0[];
-#define CTRL ((FileSelUIViewCtrl *)data_0217e6f0)
+#define CTRL (&data_0217e6f0)
 
 // Stops the move of o and places it at p (whole pixels)
 static inline void SetPos(UIObject *o, const UIPos2 &p) {

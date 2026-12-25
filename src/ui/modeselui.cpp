@@ -13,7 +13,7 @@
 // cursor and shows the mode select message
 void modeSelUIView_viewWillApper(ModeSelUIView *self) {
     if (((u8 *)&data_0217d23c)[0xd0] != 0) {
-        basedUIView_push_view((basedUIView *)data_0217e6f0, self->child);
+        basedUIView_push_view(&data_0217e6f0.base, self->child);
     } else {
         self->unk_5c = 1;
         self->unk_5d = 0;
@@ -78,7 +78,7 @@ s32 modeSelUIView_updateDisapper(void *selfPtr) {
         }
         break;
     }
-    ctrl = (FileSelUIViewCtrl *)data_0217e6f0;
+    ctrl = &data_0217e6f0;
     for (j = 0; j < 3; j++) {
         if ((s8)self->unk_5b == j) {
             fileSelUIViewCtrl_addOamEntry_0ad964(ctrl, oamIds.ids[j * 2]);

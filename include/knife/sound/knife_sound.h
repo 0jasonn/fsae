@@ -80,8 +80,6 @@ void SndSys_ReadChannelInfoCurrent(s32 index, void *entry);
 }
 
 extern "C" {
-extern u8 data_02176240[];
-extern u8 data_02176244[];
 extern u8 data_02176338[];
 extern KnifeSoundHandleFactory data_02171f74; // sound system's sequence handle factory
 extern KnifeSoundWaveHandle data_02171e74[2];

@@ -8,11 +8,8 @@
 // fileSelUIView::move (0x020a7a60) and its wrappers for the mode 0, 1 and 3 move kinds: 0x020a8138, 0x020a8148,
 // 0x020a8168. The mode 2 wrapper at 0x020a8158 is matched in symbols.txt as CARD_LockBackup and is not defined here.
 
-// The header declares the controller without a size. Here the size is needed: mwcc then splits the offsets of the
-// objects the way the ROM does. (With the size in the header three other files stop matching.)
-extern u8 data_0217e6f0[sizeof(FileSelUIViewCtrl)];
 
-#define CTRL ((FileSelUIViewCtrl *)data_0217e6f0)
+#define CTRL (&data_0217e6f0)
 
 // Puts an object at a pixel position and stops its move
 static inline void UIObject_setPos(UIObject *obj, s32 x, s32 y) {

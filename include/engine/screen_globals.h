@@ -78,7 +78,13 @@ typedef struct ScreenResources {
     u8 unk_2f10[0x2f28 - 0x2f10];
     s32 linkShown[5];             // 0x2f28: per player, the link state the lobby text was drawn for
     s32 slideX[4];                // 0x2f3c: per player, the pixels the panel still has to slide in from the right
-    u8 unk_2f4c[0x2f7c - 0x2f4c];
+    s32 gameStartScrollY;         // 0x2f4c: y offset of the game start screen, copied to panelPos[3].y (also data_0217d188)
+    u8 unk_2f50[0x2f64 - 0x2f50];
+    s32 gameStartChoice;          // 0x2f64: selected line of the game start screen, 0 or 1 (also data_0217d1a0)
+    u8 unk_2f68[4];
+    s32 unk_2f6c;                 // 0x2f6c: cleared by subTask_lobby_init
+    s32 unk_2f70;                 // 0x2f70: cleared by subTask_lobby_init
+    u8 unk_2f74[0x2f7c - 0x2f74];
     ScreenTransfer bgScreen[4];   // 0x2f7c: screen data of the four backgrounds, size 0 = nothing to do
     u32 bgPaletteCount;           // 0x2fac: subTaskSendBgPlt
     ScreenTransfer bgPalette[4];  // 0x2fb0
