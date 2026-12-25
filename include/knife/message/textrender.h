@@ -8,12 +8,15 @@
 namespace Knife {
 namespace Message {
 
+class RenderTarget;
+
 // Text renderer (Knife::Message::TextRenderer). Its text tokenizer is embedded at +0x0c (TextTokenizer, 0x3c bytes; see
 // engine/text_tokenizer.h). Only the fields the functions matched so far use are named.
 class TextRenderer {
 public:
     BOOL initialize(u32 poolSize);
     void finalize(void);
+    s32 renderText(const RenderTarget *target, const u16 *str);
     void setScreenBuffer(void *buffer, bool isObj, s32 index);
     s32 getNumberOfTokens(void) const;
     void *getToken(s32 index) const;

@@ -66,6 +66,8 @@ typedef struct KnifeHudEquipOffset {
     s8 x;
     s8 y;
 } KnifeHudEquipOffset;
+extern const u32 data_020ddc94[];  // palette of the status-up icon, per kind
+extern const s8 data_020ddc84[];   // vertical bob of the arrow, five steps
 extern const u8 data_020ddca4[];
 extern const KnifeHudEquipOffset data_020ddcd8[];
 extern const u32 *const data_0211c700[];

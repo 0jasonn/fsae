@@ -2232,11 +2232,7 @@ src/actor/enemy/em1b_type0_init.cpp:
 
 src/actor/enemy/em1b_2.cpp:
     complete
-    .text       start:0x0202f29c end:0x0202f3e4
-
-src/actor/enemy/em1b_3.cpp:
-    complete
-    .text       start:0x0202f498 end:0x0202f554
+    .text       start:0x0202f29c end:0x0202f554
 
 src/actor/enemy/em1b_ofsset.cpp:
     complete
@@ -3182,11 +3178,7 @@ src/actor/object/set3d_init.cpp:
 
 src/actor/object/set3d_2.cpp:
     complete
-    .text       start:0x0205d0a0 end:0x0205d2f8
-
-src/actor/object/set3d_3.cpp:
-    complete
-    .text       start:0x0205d874 end:0x0205d940
+    .text       start:0x0205d0a0 end:0x0205d940
 
 src/actor/object/set3dyure.cpp:
     complete
@@ -5008,6 +5000,10 @@ src/knife/app/knife_hud_3.cpp:
     complete
     .text       start:0x0209eb3c end:0x0209f174
 
+src/knife/app/knife_hud_statusup.cpp:
+    complete
+    .text       start:0x0209f2e8 end:0x0209f5c0
+
 src/knife/app/knife_hud_interp.cpp:
     complete
     .text       start:0x0209fa70 end:0x0209faec
@@ -5826,25 +5822,10 @@ src/game/gameover.cpp:
     complete
     .text       start:0x020adb04 end:0x020adbb8
 
-src/ui/staffroll_init.cpp:
-    complete
-    .text       start:0x020adcfc end:0x020adf84
-
-src/ui/staffroll_3.cpp:
-    complete
-    .text       start:0x020adf84 end:0x020adff0
-
-src/ui/staffroll_resource.cpp:
-    complete
-    .text       start:0x020adff0 end:0x020ae130
-
 src/ui/staffroll.cpp:
     complete
-    .text       start:0x020ae280 end:0x020ae2b8
-
-src/ui/staffroll_2.cpp:
-    complete
-    .text       start:0x020ae2b8 end:0x020ae318
+    .text       start:0x020adcfc end:0x020ae318
+    .bss        start:0x02180da8 end:0x02180dc4
 
 src/knife/comm/knifecomm.cpp:
     complete

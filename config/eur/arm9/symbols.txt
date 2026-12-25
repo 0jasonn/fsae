@@ -2495,7 +2495,7 @@ _Z5Set3dP9OBJ_WORK_ kind:function(arm,size=0xc0) addr:0x0205ceec
 _Z10set3d_initP9OBJ_WORK_ kind:function(arm,size=0xf4) addr:0x0205cfac
 _Z14set3d_initwaitP9OBJ_WORK_ kind:function(arm,size=0x4c) addr:0x0205d0a0
 _Z11set3d_stalkP9OBJ_WORK_ kind:function(arm,size=0x20c) addr:0x0205d0ec
-set3d_possess kind:function(arm,size=0x57c) addr:0x0205d2f8
+_Z13set3d_possessP9OBJ_WORK_ kind:function(arm,size=0x57c) addr:0x0205d2f8
 _Z10set3d_waitP9OBJ_WORK_ kind:function(arm,size=0x24) addr:0x0205d874
 _Z10set3d_backP9OBJ_WORK_ kind:function(arm,size=0x4c) addr:0x0205d898
 _Z7settailP9OBJ_WORK_ kind:function(arm,size=0x5c) addr:0x0205d8e4
@@ -4836,7 +4836,7 @@ subTask_staffroll_init kind:function(arm,size=0x288) addr:0x020adcfc
 _Z25subTask_staffroll_releasev kind:function(arm,size=0x60) addr:0x020adf84
 _Z30subTask_staffroll_releaseEntryv kind:function(arm,size=0xc) addr:0x020adfe4
 subtask_resourceCtrlCallback kind:function(arm,size=0x140) addr:0x020adff0
-subTask_staffroll kind:function(arm,size=0x150) addr:0x020ae130
+_Z17subTask_staffrollv kind:function(arm,size=0x150) addr:0x020ae130
 _Z28subTask_staffroll_setFlagOffv kind:function(arm,size=0x14) addr:0x020ae280
 _Z24subTask_staffroll_cutoutv kind:function(arm,size=0x24) addr:0x020ae294
 _Z30subTask_staffroll_start_finalev kind:function(arm,size=0x2c) addr:0x020ae2b8
@@ -14127,7 +14127,14 @@ data_02180cbc kind:bss addr:0x02180cbc
 data_02180d9c kind:bss addr:0x02180d9c
 data_02180da0 kind:bss addr:0x02180da0
 data_02180da4 kind:bss addr:0x02180da4
-data_02180da8 kind:bss addr:0x02180da8
+sStaffRollFade kind:bss addr:0x02180da8
+sStaffRollFadeStep kind:bss addr:0x02180da9
+sStaffRollPoolSize kind:bss addr:0x02180dac
+sStaffRollPool kind:bss addr:0x02180db0
+sStaffRollPending kind:bss addr:0x02180db4
+sStaffRollTokenIndex kind:bss addr:0x02180db8
+sStaffRollReady kind:bss addr:0x02180dbc
+sStaffRollScroll kind:bss addr:0x02180dc0
 data_02180dc4 kind:bss addr:0x02180dc4
 data_02180dd0 kind:bss addr:0x02180dd0
 data_02180ddc kind:bss addr:0x02180ddc
