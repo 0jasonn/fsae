@@ -21,13 +21,13 @@ void subTask_lobby_init_vram(void) {
     (*work)->frameCount = zero;
     (*work)->blinkCount = zero;
     subTaskSetBG0Offset_reset();
-    px = &data_0217d31c.x;
-    py = &data_0217d31c.y;
+    px = &screenResources.panelPos[1].x;
+    py = &screenResources.panelPos[1].y;
     *py = zero;
     *px = zero - 0x100;
     *(volatile u32 *)0x04001014 = PackOfs(*px, *py);
-    px = &data_0217d324.x;
-    py = &data_0217d324.y;
+    px = &screenResources.panelPos[2].x;
+    py = &screenResources.panelPos[2].y;
     *px = zero - 0x100;
     *py = zero;
     *(volatile u32 *)0x04001018 = PackOfs(*px, *py);
@@ -42,8 +42,8 @@ void subTask_lobby_init_vram(void) {
     *(volatile u16 *)0x0400100a = (*(volatile u16 *)0x0400100a & ~3) | 1;
     *(volatile u16 *)0x0400100c = (*(volatile u16 *)0x0400100c & ~3) | 2;
     *(volatile u16 *)0x0400100e = (*(volatile u16 *)0x0400100e & ~3) | 3;
-    *(u32 *)(((u8 *)&screenFlags) + 0xfc) = 4;
-    *(u32 *)(((u8 *)&screenFlags) + 0x100) = 0x3e;
-    *(u32 *)(((u8 *)&screenFlags) + 0x104) = 0xa;
-    *(u32 *)(((u8 *)&screenFlags) + 0x108) = 6;
+    screenFlags.blendPlane1 = 4;
+    screenFlags.blendPlane2 = 0x3e;
+    screenFlags.blendEv1 = 0xa;
+    screenFlags.blendEv2 = 6;
 }

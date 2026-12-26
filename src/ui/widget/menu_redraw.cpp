@@ -34,9 +34,9 @@ extern "C" void Menu_Redraw(MenuWork *menu) {
     Menu_UpdatePool((u8 *)menu + 0xfc);
     changed = 0;
     if (MenuList_updateScroll(&menu->sub.list, &changed) != 0) {
-        RectObjPair_updateFlags(menu->scrollButtons, menu->sub.viewTop);
+        RectObjPair_updateFlags(menu->scrollButtons, menu->sub.list.viewTop);
         for (i = 0; i < 2; i++) {
-            RectObjPair_setValue(menu->views[i], menu->sub.viewTop);
+            RectObjPair_setValue(menu->views[i], menu->sub.list.viewTop);
         }
     }
     if (changed != 0) {

@@ -42,13 +42,13 @@ void Knife_Comm_WirelessManager_callback_WM_ChildEntry(void *result) {
         wm->stateStep = wm->stateStep + 1;
         return;
     case 7:
-        Knife_Comm_ChildInfo_setup((u8 *)wm + 0x1a04 + (cb->index - 1) * 0x28, cb->index, cb->data1, cb->data2);
+        Knife_Comm_ChildInfo_setup(&wm->children[cb->index - 1], cb->index, cb->data1, cb->data2);
         return;
     case 9:
-        Knife_Comm_ChildInfo_cleanup((u8 *)wm + 0x1a04 + (cb->index - 1) * 0x28);
+        Knife_Comm_ChildInfo_cleanup(&wm->children[cb->index - 1]);
         return;
     case 26:
-        Knife_Comm_ChildInfo_cleanup((u8 *)wm + 0x1a04 + (cb->index - 1) * 0x28);
+        Knife_Comm_ChildInfo_cleanup(&wm->children[cb->index - 1]);
         return;
     default:
         return;

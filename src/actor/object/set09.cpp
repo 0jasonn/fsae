@@ -66,8 +66,8 @@ void set09_wait(Entity *e) {
             gameState.currentBgmId = 0x1a1;
         }
         if (e->objId == 9) {
-            u8 count52 = gameState.unk_50[2];
-            gameState.unk_50[2] = count52 + 1;
+            u8 count52 = gameState.battleBgmCount;
+            gameState.battleBgmCount = count52 + 1;
         }
     }
     e->action = 2;
@@ -117,12 +117,12 @@ void set09_swon(Entity *e) {
         }
     }
     if (e->unk_16 != 0) {
-        if (gameState.unk_50[2] != 0) {
+        if (gameState.battleBgmCount != 0) {
             if (e->objId == 9) {
-                gameState.unk_50[2]--;
+                gameState.battleBgmCount--;
             }
         }
-        if ((e->objId == 9 && gameState.unk_50[2] == 0) || (e->objId == 0x71 && gameState.currentBgmId == 0x1a1)) {
+        if ((e->objId == 9 && gameState.battleBgmCount == 0) || (e->objId == 0x71 && gameState.currentBgmId == 0x1a1)) {
             gameState.currentBgmId = 0;
             BgmSet();
         }

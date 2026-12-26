@@ -12,7 +12,10 @@
 typedef struct FRAME_INFO_ {
     /* 00 */ u8 frameNo;
     /* 01 */ u8 roomNo;
-    /* 02 */ u8 unk_02[0x12];
+    /* 02 */ u8 partCount;    // number of parts placed in the frame
+    /* 03 */ u8 keyPartFlags;   // copied to gameState.keyPartFlags
+    /* 04 */ u8 partPos[8];    // (x, y) of each part in cells
+    /* 0c */ u8 startCells[8]; // (x, y) start cell of each player (MPlayerSet)
     /* 14 */ const u32 *infoRows;
 } FRAME_INFO_;
 

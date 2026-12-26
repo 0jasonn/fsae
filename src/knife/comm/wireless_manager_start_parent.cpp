@@ -44,7 +44,7 @@ BOOL Knife::Comm::WirelessManager::startParent(int maxPlayers, unsigned long chi
         return FALSE;
     }
     for (i = 0; i < 15; i++) {
-        Knife_Comm_ChildInfo_cleanup((u8 *)wm + 0x1a04 + i * 0x28);
+        Knife_Comm_ChildInfo_cleanup(&wm->children[i]);
     }
     mask = wm->channelMask;
     mask = 32 - CountLeadingZeros(~mask & (mask - 1));
@@ -57,22 +57,22 @@ BOOL Knife::Comm::WirelessManager::startParent(int maxPlayers, unsigned long chi
     wm->gameInfo.maxChildren = maxPlayers - 1;
     wm->gameInfo.childCount = 0;
     if (userInfo != NULL) {
-        MI_CpuCopy8(userInfo, (u8 *)wm + 0x28, userInfoSize);
+        MI_CpuCopy8(userInfo, wm->userInfo, userInfoSize);
     }
-    MI_CpuFill8((u8 *)wm + 0x1a0, 0, 0x40);
-    WM_FIELD(wm, 0x1a0, void *) = &wm->gameInfo;
-    wm->userGameInfoSize = userInfoSize + 8;
-    WM_FIELD(wm, 0x1a8, u32) = 0x800602;
-    WM_FIELD(wm, 0x1ac, u16) = tgid;
-    wm->entryEnabled = 1;
-    wm->maxChildren = maxPlayers - 1;
-    WM_FIELD(wm, 0x1b2, u16) = 0;
-    WM_FIELD(wm, 0x1b4, u16) = 0;
-    WM_FIELD(wm, 0x1b6, u16) = 0;
-    WM_FIELD(wm, 0x1b8, u16) = WM_GetDispersionBeaconPeriod();
-    wm->bestChannel = 0;
-    WM_FIELD(wm, 0x1d4, u16) = childDataSize * maxPlayers + 4;
-    WM_FIELD(wm, 0x1d6, u16) = childDataSize;
+    MI_CpuFill8(&wm->parentParam, 0, 0x40);
+    wm->parentParam.userGameInfo = (u8 *)&wm->gameInfo;
+    wm->parentParam.userGameInfoLength = userInfoSize + 8;
+    wm->parentParam.ggid = 0x800602;
+    wm->parentParam.tgid = tgid;
+    wm->parentParam.entryFlag = 1;
+    wm->parentParam.maxEntry = maxPlayers - 1;
+    wm->parentParam.multiBootFlag = 0;
+    wm->parentParam.ksFlag = 0;
+    wm->parentParam.csFlag = 0;
+    wm->parentParam.beaconPeriod = WM_GetDispersionBeaconPeriod();
+    wm->parentParam.channel = 0;
+    wm->parentParam.parentMaxSize = childDataSize * maxPlayers + 4;
+    wm->parentParam.childMaxSize = childDataSize;
     wm->tgid = tgid;
     wm->entryFlag = 1;
     wm->childDataSize = childDataSize;

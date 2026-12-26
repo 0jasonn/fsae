@@ -127,29 +127,36 @@ typedef struct GameState {
     /* 26 */ u16 currentBgmId;
     /* 28 */ GameSlot slots[4];
     /* 48 */ u8 floorNo;
-    /* 49 */ u8 unk_49[5];
+    /* 49 */ u8 unk_49;       // cleared by parts_init, never read
+    /* 4a */ u8 unk_4a;
+    /* 4b */ u8 partCursor;   // position in the shuffled part order (partOrder), 0..0x3f
+    /* 4c */ u8 keyPartFlags;   // bit per part of the frame that still holds a key (space_key, takara_setWithFlag)
+    /* 4d */ u8 heartLevel;   // set by CalcHeartLevel, picks the drop thresholds of setspawn
     /* 4e */ u8 usedPickMask; // bit per stageNo value already used
     /* 4f */ u8 phaseFlags;
-    /* 50 */ u8 unk_50[4];
-    /* 54 */ u8 itemLevel[4];      // per player (data_0212c81c): set by itemlevel, row of the set01/setspawn/takara tables
-    /* 58 */ u8 heldItems[4];      // per player (data_0212c820): held item id, copied to PlayerData.heldItem by makemap_00
-    /* 5c */ u8 keys[4];           // per player (data_0212c824): AddKey adds one, usekey takes one
-    /* 60 */ u8 health[4];         // per player (data_0212c828): health in eighths of a heart (AddHeart, MPlayerSet)
-    /* 64 */ u8 maxHearts[4];      // per player (data_0212c82c): heart containers (utsuwa); AddHeart caps health at 8 each
-    /* 68 */ u8 kakeraCount[4];    // per player (data_0212c830): kakera count (kakera_full, item_4, radar)
+    /* 50 */ u8 reviveCount;  // revivals so far (at most 10): index into the table of revival costs
+    /* 51 */ u8 isPinch;      // the pinch music is playing
+    /* 52 */ u8 battleBgmCount; // living enemies that keep the music 0x1a1 playing (provisional name)
+    /* 53 */ u8 endingPlayer; // player shown in the ending (selectEndingLink)
+    /* 54 */ u8 itemLevel[4];      // per player: set by itemlevel, row of the set01/setspawn/takara tables
+    /* 58 */ u8 heldItems[4];      // per player: held item id, copied to PlayerData.heldItem by makemap_00
+    /* 5c */ u8 keys[4];           // per player: AddKey adds one, usekey takes one
+    /* 60 */ u8 health[4];         // per player: health in eighths of a heart (AddHeart, MPlayerSet)
+    /* 64 */ u8 maxHearts[4];      // per player: heart containers (utsuwa); AddHeart caps health at 8 each
+    /* 68 */ u8 kakeraCount[4];    // per player: kakera count (kakera_full, item_4, radar)
     /* 6c */ u8 radarStartIndex;
     /* 6d */ u8 radarFlags;
     /* 6e */ u8 clearState;
     /* 6f */ u8 warpPlayerMask;
-    /* 70 */ Entity *radarChild[4]; // per type2 (data_0212c838): the rader child while it is shown, else NULL
+    /* 70 */ Entity *radarChild[4]; // per type2: the rader child while it is shown, else NULL
     /* 80 */ s16 targetX; // target position of the heart marker (light_marker)
     /* 82 */ s16 targetY;
-    /* 84 */ u8 startCells[8];     // (x, y) start cell per player (data_0212c84c), copied by MPlayerSet
+    /* 84 */ u8 startCells[8];     // (x, y) start cell per player, copied by MPlayerSet
     /* 8c */ u8 continueFlag;
     /* 8d */ u8 savedMapLevel;
     /* 8e */ u8 themeNo;       // game state byte
     /* 8f */ u8 unk_8f;
-    /* 90 */ GameSlotWord slotWords[4]; // one word per save slot (data_0212c858); MultiWorkInit keeps it across clears
+    /* 90 */ GameSlotWord slotWords[4]; // one word per save slot; MultiWorkInit keeps it across clears
 } GameState;
 extern GameState gameState;
 extern u16 playerKeysPrev[4];

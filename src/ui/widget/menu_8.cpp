@@ -77,7 +77,7 @@ void Menu_GetRect(s16 *rect, s32 src) {
 // Clears the list state.
 void Menu_ClearList(MenuList *list) {
     list->menu = 0;
-    list->active = 0;
+    list->layout = 0;
     list->textSources = 0;
     list->viewWidth = 0;
     list->viewHeight = 0;
@@ -105,7 +105,7 @@ void Menu_SetWord(s32 *dst, s32 value) {
 
 // Sets the active flag and, when it is set, resets the scroll state of the list.
 void Menu_SetActive(MenuList *list, s32 value) {
-    list->active = value;
+    list->layout = value;
     if (value != 0) {
         Menu_ResetScroll(list);
         Menu_SyncListRect(list);

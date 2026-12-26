@@ -21,7 +21,7 @@ void Knife_Message_MessageTextRender_onReadPlainText(Knife::Message::MessageText
     ch = copy.readFirstCharacter(0);
     field = KnifeApp_getField20Address(KnifeApp_getInstance());
     *(const char **)((u8 *)self + 0x20) = msgCanvas_opsTable;
-    *(u32 *)(msgSelectState + 4) = ((KNIFE_MSGSYS *)self->sceneInfo)->textColor[0];
+    *(u32 *)(msgSelectState + 4) = ((KNIFE_MSGSYS *)self->sceneInfo)->textColor;
     advance = (s16)NNS_G2dCharCanvasDrawChar(&self->canvas, field, self->offsetX, self->offsetY + (s8)self->glyphOffsetY, 1, (u16)ch);
     self->textDrawn = 1;
     self->offsetX = self->offsetX + advance;

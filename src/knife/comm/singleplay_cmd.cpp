@@ -31,7 +31,7 @@ BOOL Knife_Single_SinglePlay_CheckCommand(void *self, PlayerData *player0, Playe
     case 1:
         if ((player0->statusFlags & 0x1000) && (player1->statusFlags & 0x1000) &&
             player0->holdObject == player1->holdObject) {
-            if (work->contChanging != 0) {
+            if (work->formationNo != 0) {
                 return FALSE;
             }
         }
@@ -63,7 +63,7 @@ BOOL Knife_Single_SinglePlay_CheckCommand(void *self, PlayerData *player0, Playe
             }
             want ^= work->contNo;
             if (want == work->contNo && contDead && otherDead) {
-                if (work->contChanging == 0) {
+                if (work->formationNo == 0) {
                     return TRUE;
                 }
             }

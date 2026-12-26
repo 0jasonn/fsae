@@ -18,7 +18,7 @@ BOOL Knife_Comm_WirelessManager_requestEndScan(void *self) {
         WM_REG_IME = savedIme;
         return FALSE;
     }
-    WM_FIELD(self, 0x1cb9, u8) = 1;
+    ((WirelessManagerWork *)self)->endScanRequest = 1;
     (void)WM_REG_IME;
     WM_REG_IME = savedIme;
     return TRUE;

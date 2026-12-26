@@ -8,7 +8,7 @@
 
 extern "C" void subtask_hex_ascii_work(int a, int b, unsigned long c);
 void subtask_hex_ascii_work(int a, int b, unsigned long c) {
-    u8 *work = *(u8 **)(((u8 *)&screenFlags) + 0x10c);
+    u8 *work = (u8 *)screenFlags.work;
 
     hex_ascii_chg0(a, b, c, work + 0x938);
 }

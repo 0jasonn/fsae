@@ -4,8 +4,7 @@
 #include "types.h"
 
 // CalcHeartLevel (0x0207c334): picks the heart level of the stage from the lowest counter among the players
-// (tier 0..3 by the counter), indexed by the level row and the pick index, and stores it at game state 0x4d.
-// Level row 0x4d is unk_49[4] of GameStateView (heart level result; proposed as heartLevel in the report).
+// (tier 0..3 by the counter), indexed by the level row and the pick index, and stores it in gameState.heartLevel.
 
 // Level table: one row of four bytes per level, one table per pick index
 extern const u8 *const data_02117a0c[];
@@ -51,5 +50,5 @@ void CalcHeartLevel(void) {
     }
 
     row = data_02117a0c[gameState.stageNo] + level * 4;
-    gameState.unk_49[4] = row[tier];
+    gameState.heartLevel = row[tier];
 }

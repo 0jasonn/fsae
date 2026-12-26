@@ -21,13 +21,13 @@ BOOL Knife_Single_SinglePlay_UpdateTruck(void *self, SpWorkPair *pair) {
                 sp->flags07 = sp->flags07 | 1;
                 sp->lockedKeys = (pair->heldKeys & ~pair->pressedKeys) & 0x803;
                 pair->player0->unk_3d = 0;
-                sp->contChanging += 2;
-                if (sp->contChanging >= 5) {
-                    sp->contChanging -= 4;
+                sp->formationNo += 2;
+                if (sp->formationNo >= 5) {
+                    sp->formationNo -= 4;
                 }
                 Knife_Single_SinglePlay_InitializeFormation(self);
             }
-            sp->warpCounts[0] = 0;
+            sp->stopWarpCount = 0;
             sp->keysOn |= pair->heldKeys & 0xf1;
             sp->unk_0c = 0;
             sp->partnerState = 5;

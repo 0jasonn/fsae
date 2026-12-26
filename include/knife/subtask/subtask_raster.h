@@ -14,10 +14,6 @@ typedef struct SubtaskRasterWork {
     s32 rasterOffset[256]; // 0x534
 } SubtaskRasterWork;
 
-extern s32 data_0217d178; // raster offset of the first line group
-extern s32 data_0217d17c;
-extern s32 data_0217d180;
-extern s32 data_0217d184;
 
 
 extern "C" {

@@ -19,7 +19,7 @@ void MenuList_fillBelowContent(MenuList *list, const MenuViewState *view) {
     s16 pos[2];
     s16 y;
 
-    lobby_copyBounds(bounds, (const s16 *)list->active);
+    lobby_copyBounds(bounds, (const s16 *)list->layout);
     y = bounds[3] - bounds[1];
     if (y < 0xae) {
         y = 0xae;

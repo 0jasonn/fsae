@@ -19,10 +19,10 @@ void PowerManager::finalize(void) {
     active = 0;
     sleepLockCount = 0;
     lcdOnRequested = 1;
-    unk_0d[0] = 0;
-    unk_0d[1] = 0;
-    unk_0d[2] = 0;
-    unk_0d[3] = 0;
+    lcdWasOn = 0;
+    lidClosed = 0;
+    lidJustClosed = 0;
+    lidJustOpened = 0;
 }
 
 // Provisional name for Knife_PowerManager_isActive: returns the active flag

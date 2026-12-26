@@ -26,7 +26,6 @@ extern const EntityFunc em04_actions[];
 extern const EntityFunc em05_actions[];
 extern const u8 em05_hitbox[];
 extern const EntityFunc *const em05_typeActions[];
-extern u8 data_0212cee4[];
 #include "engine/frame_counter.h"
 extern const s8 em03_kuttsukiOffsets[];
 

@@ -52,13 +52,13 @@ s32 PinchCheck(void) {
 // Starts or stops the pinch music and the pinch telop, then updates the background music.
 void pinch_bgm_check(void) {
     if (PinchCheck() != 0) {
-        if (gameState.unk_50[0x1] == 0) {
-            gameState.unk_50[0x1] = 1;
+        if (gameState.isPinch == 0) {
+            gameState.isPinch = 1;
             TelopRequest(0x4b4);
             telopRequest.params[2] = (u16)func_020867cc();
         }
     } else {
-        gameState.unk_50[0x1] = 0;
+        gameState.isPinch = 0;
     }
     BgmSet();
 }

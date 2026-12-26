@@ -45,11 +45,11 @@ void CommFrameUpdate(void) {
                 && frameCounter.pauseRequest == 0) {
                 if (playerWork[sp->contNo].callState == 0) {
                     if (playerKeys[0] & 0x400) {
-                        if (sp->contChanging == 0) {
+                        if (sp->formationNo == 0) {
                             Knife_Single_SinglePlay_ChangeFormationNo(sp, &playerWork[0], &playerWork[1]);
                         }
                     } else if (playerKeys[0] & 0x300) {
-                        if (sp->contChanging != 0) {
+                        if (sp->formationNo != 0) {
                             Knife_Single_SinglePlay_SetFormationNo(sp, 0);
                         } else {
                             Knife_Single_SinglePlay_ChangeContPlayer(sp);

@@ -13,7 +13,7 @@ void Knife_Single_SinglePlay_SetContNo(void *self, u8 no) {
     SinglePlayWork *sp;
 
     sp = (SinglePlayWork *)self;
-    if (sp->contNo != no || sp->contChanging != 0) {
+    if (sp->contNo != no || sp->formationNo != 0) {
         sp->reqKind = 1;
         sp->reqNo = no;
     }
@@ -30,12 +30,12 @@ void Knife_Single_SinglePlay_SetContNoDirect(void *self, u8 no) {
         sp->flags07 = sp->flags07 | 1;
         sp->lockedKeys = (keysHeld & ~keysPressed) & 0x803;
     }
-    changing = sp->contChanging;
+    changing = sp->formationNo;
     sp->contNo = no;
     if (changing != 0) {
         sp->flags07 = sp->flags07 | 2;
     }
-    sp->contChanging = 0;
+    sp->formationNo = 0;
     Knife_Single_SinglePlay_InitializeCont(self);
 }
 
@@ -72,18 +72,18 @@ void Knife_Single_SinglePlay_SetFormationNoDirect(void *self, u8 no) {
 
     sp = (SinglePlayWork *)self;
     if (no != 0) {
-        sp->formationChanging = 1;
-        if (sp->contChanging == 0) {
+        sp->inFormation = 1;
+        if (sp->formationNo == 0) {
             sp->flags07 = sp->flags07 | 4;
         }
     } else {
-        sp->formationChanging = 0;
-        if (sp->contChanging != 0) {
+        sp->inFormation = 0;
+        if (sp->formationNo != 0) {
             SoundReq(0xc5);
             sp->flags07 = sp->flags07 | 2;
         }
     }
-    sp->contChanging = no;
+    sp->formationNo = no;
     Knife_Single_SinglePlay_InitializeFormation(self);
 }
 

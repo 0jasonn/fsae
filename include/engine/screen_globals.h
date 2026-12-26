@@ -15,17 +15,17 @@ typedef struct ScreenResourcePos {
     s32 y;
 } ScreenResourcePos;
 
-// One of the four player panels of the status screen (data_0217d0ec, 0x18 bytes each).
+// One of the four player panels of the status screen (0x18 bytes each).
 typedef struct SubtaskStatusSlot {
     s32 x;            // 0x00: 20.12 fixed point
     s32 y;            // 0x04: 20.12 fixed point
     s32 unk_08;
-    s32 spriteIndex;  // 0x0c: index into data_0217a41c, the colour of the player (flag bits of the status block)
+    s32 spriteIndex;  // 0x0c: index into sprites, the colour of the player (flag bits of the status block)
     u32 frameCount;   // 0x10: counts frames, wraps its effect every 30
     u32 blinkStep;    // 0x14: advances every 30 frames; the pointer arrow shows on even steps
 } SubtaskStatusSlot;
 
-// Sprite resources of one player colour (data_0217a41c, 0x10 bytes each).
+// Sprite resources of one player colour (0x10 bytes each).
 typedef struct SubtaskStatusSprite {
     u16 baseChar;     // 0x00: first character number of the colour
     u16 unk_02;
@@ -64,18 +64,20 @@ typedef struct ScreenTransfer {
 typedef struct ScreenResources {
     u8 oamRing[0x1c];
     u8 objInfo[0x7c - 0x1c];      // 0x001c: OBJInfo (also screenObjInfo)
-    ScreenBgSlot bg[4];           // 0x007c: the backgrounds, one BGInfo each (also data_0217a2b8, 2d8, 2f8, 318)
-    u8 unk_00fc[0x1e0 - 0xfc];
-    SubtaskStatusSprite sprites[4]; // 0x01e0: sprite resources of the player colours (also data_0217a41c)
+    ScreenBgSlot bg[4];           // 0x007c: the backgrounds, one BGInfo each
+    s32 titleTimer;               // 0x00fc: frames since the title screen came up (subtask_title.cpp)
+    u8 unk_0100[0x1e0 - 0x100];
+    SubtaskStatusSprite sprites[4]; // 0x01e0: sprite resources of the player colours
     u8 unk_0220[0x2e30 - 0x220];
     u8 cellDrawn[0x80]; // 0x2e30: one flag per status cell already written
-    SubtaskStatusSlot slots[4];   // 0x2eb0: the player panels (also data_0217d0ec)
+    SubtaskStatusSlot slots[4];   // 0x2eb0: the player panels
     u8 unk_2f10[0x2f28 - 0x2f10];
     s32 linkShown[5];             // 0x2f28: per player, the link state the lobby text was drawn for
     s32 slideX[4];                // 0x2f3c: per player, the pixels the panel still has to slide in from the right
-    s32 gameStartScrollY;         // 0x2f4c: y offset of the game start screen, copied to panelPos[3].y (also data_0217d188)
-    u8 unk_2f50[0x2f64 - 0x2f50];
-    s32 gameStartChoice;          // 0x2f64: selected line of the game start screen, 0 or 1 (also data_0217d1a0)
+    s32 gameStartScrollY;         // 0x2f4c: y offset of the game start screen, copied to panelPos[3].y
+    s32 effCount;                 // 0x2f50: running screen effects (eff.cpp, also the symbol effCount)
+    u8 effWorks[0x10];            // 0x2f54: one EffWork (also the symbol effWorks)
+    s32 gameStartChoice;          // 0x2f64: selected line of the game start screen, 0 or 1
     s32 unk_2f68;                 // 0x2f68: set to -1 by subTask_wall_paper_init
     s32 unk_2f6c;                 // 0x2f6c: cleared by subTask_lobby_init
     s32 unk_2f70;                 // 0x2f70: cleared by subTask_lobby_init
@@ -89,7 +91,10 @@ typedef struct ScreenResources {
     ScreenTransfer bgChar[4][3];  // 0x3024
     u32 objCharCount;             // 0x30b4: subTaskSendObjChar
     ScreenTransfer objChar[2];    // 0x30b8
-    u8 unk_30d0[8];
+    u8 lobbyResult;               // 0x30d0: see ScreenFlags
+    u8 lobbyNextScreen;           // 0x30d1
+    s8 lobbyError;                // 0x30d2
+    u8 unk_30d3[5];
     ScreenResourcePos panelPos[4]; // 0x30d8: background offsets; the lobby keeps object positions here
     s32 brightness;               // 0x30f8: master brightness of the sub screen
     s32 blendPlane1;              // 0x30fc: the four arguments of G2x_SetBlendAlpha_
@@ -99,14 +104,26 @@ typedef struct ScreenResources {
     struct SubtaskStatusWork *work; // 0x310c: work block of the current subtask screen (also subTaskWork)
 } ScreenResources;
 
-// Also: lobby flags at 0xd0 to 0xd2, the scroll offset at 0xf8 and the wireless block pointer at 0x10c
+// The part of ScreenResources from 0x3000 on, under its own symbol
 typedef struct ScreenFlags {
-    u8 unk_00[0xe0];
+    u8 unk_00[0xb4];
+    u32 objCharCount;      // 0xb4: screenResources.objCharCount
+    u8 unk_b8[0xd0 - 0xb8];
+    u8 lobbyResult;        // 0xd0: how the last lobby screen ended, 0 while nothing is reported
+    u8 lobbyNextScreen;    // 0xd1: which screen follows, 1 to 4 (often read as signed)
+    s8 lobbyError;         // 0xd2: -1 after a lost connection
+    u8 unk_d3[0xe0 - 0xd3];
     s32 xBase; // 0xe0: horizontal offset of the status screen
     s32 yBase; // 0xe4: set by subtask_resourceCtrlCallback
     u8 unk_e8[0xf0 - 0xe8];
     s32 bg3OfsX; // 0xf0: cleared by update_change_stage
     s32 bg3OfsY; // 0xf4: set to the lobby timer by update_change_stage
+    s32 brightness;        // 0xf8: master brightness of the sub screen
+    s32 blendPlane1;       // 0xfc: the four arguments of G2x_SetBlendAlpha_
+    s32 blendPlane2;       // 0x100
+    s32 blendEv1;          // 0x104
+    s32 blendEv2;          // 0x108
+    struct SubtaskStatusWork *work; // 0x10c: work block of the current subtask screen (also subTaskWork)
 } ScreenFlags;
 
 extern ScreenResources screenResources;

@@ -39,9 +39,9 @@ void i_initM2dLibrary(void) {
 
     config = knifeManualM2dConfig;
     for (i = 0; i < 3; i++) {
-        slots[i] = (u8 *)data_02187070 + i * 8;
+        slots[i] = knifeManual.unk_24 + i * 8;
     }
-    Menu_CreateEntryDefault(&knifeManual, data_02187050, &config, knifeManualResourceName, slots);
+    Menu_CreateEntryDefault(&knifeManual, &knifeManual.heap, &config, knifeManualResourceName, slots);
 }
 
 }
@@ -59,7 +59,7 @@ void Knife_RunMenuWrapper(void) {
 
 // Knife_ForwardMenuWrapper (0x020c7e3c): forwards the manual wrapper to Menu_ReleaseWrapper
 void Knife_ForwardMenuWrapper(void) {
-    Menu_ReleaseWrapper((MenuWrapper *)&knifeManual, data_02187050);
+    Menu_ReleaseWrapper((MenuWrapper *)&knifeManual, &knifeManual.heap);
 }
 
 // Functions in this file (original names from the debug build):
@@ -147,7 +147,7 @@ void i_restoreGfxSettings(void) {
 // Functions in this file (original names from the debug build):
 //   Knife_CheckIndexed (provisional name, returns the result of Heap_VirtualAlloc for a clamped index)
 
-// Knife_CheckIndexed (0x020c806c): the index is clamped to at least 1 and passed to Heap_VirtualAlloc on data_02187050
+// Knife_CheckIndexed (0x020c806c): the index is clamped to at least 1 and passed to Heap_VirtualAlloc on &knifeManual.heap
 s32 Knife_CheckIndexed(s32 a) {
     s32 id;
     s32 r;
@@ -156,7 +156,7 @@ s32 Knife_CheckIndexed(s32 a) {
     if (id <= 0) {
         id = 1;
     }
-    r = (s32)Heap_VirtualAlloc(data_02187050, id);
+    r = (s32)Heap_VirtualAlloc(&knifeManual.heap, id);
     if (r == 0) {
         return 0;
     }
@@ -168,10 +168,10 @@ s32 Knife_CheckIndexed(s32 a) {
 
 namespace Knife {
 
-// Knife::i_deallocate(void*) (0x020c8094): frees a block through the heap at data_02187050
+// Knife::i_deallocate(void*) (0x020c8094): frees a block through the heap at &knifeManual.heap
 void i_deallocate(void *block) {
     if (block != 0) {
-        Heap_VirtualFree(data_02187050, block);
+        Heap_VirtualFree(&knifeManual.heap, block);
     }
 }
 

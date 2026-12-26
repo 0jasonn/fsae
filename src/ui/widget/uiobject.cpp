@@ -53,7 +53,7 @@ UIPos2 calc_easeOut(const s32 *from, const s32 *to, s32 ratio) {
 void UIObject_init(UIObject *self, u8 kind) {
     MI_CpuFill8(self, 0, sizeof(UIObject));
     self->kind = kind;
-    self->unk_02[1] = 1;
+    self->visible = 1;
     self->calcFunc = calc_liner;
     self->priority = 1;
 }

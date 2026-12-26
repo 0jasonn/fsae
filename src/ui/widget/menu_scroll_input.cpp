@@ -6,7 +6,7 @@ s32 MenuList_scrollByKeys(void *object, u8 up, u8 down) {
     MenuList *state = (MenuList *)object;
     s32 extent;
 
-    if (state->active != 0 && state->drawnTop < state->drawnBottom) {
+    if (state->layout != 0 && state->drawnTop < state->drawnBottom) {
         extent = Menu_CountItems(state);
         if (extent > state->viewHeight) {
             if (up != 0) {

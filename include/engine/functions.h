@@ -646,9 +646,6 @@ int GetActTileRelativeToEntity(Entity *e, s16 x, s16 y); // act tile at an offse
 int func_02085e08(Entity *e, Entity *t); // 0x02085e08, called with the hit arguments
 extern u8 data_0212ced6[];
 extern u8 data_0212cee6[]; // playerWork[i], stride 0x94
-extern u8 data_0212ceca[];
-extern u8 data_0212ceba[];
-extern u8 data_0212ceb2[];
 u16 GetTileIndex(u16 cell, u16 layer);
 u16 GetActTileForCellKind(int kind);
 int HandleTileHazard(Entity *e);
@@ -661,7 +658,6 @@ extern u32 mdmaQueueEnd;
 extern u32 objOamWritePtr;
 extern u16 playerKeys[4];
 extern u8 mdmaQueue[];
-extern u8 data_0212cdb0[];
 void shuffledata(u16 *list, u16 count);  // C++ linkage (original_names.tsv)
 extern u8 data_021180a8[];
 extern u8 data_0211857c[];

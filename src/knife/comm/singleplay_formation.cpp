@@ -53,7 +53,7 @@ BOOL Knife_Single_SinglePlay_UpdateFormationMode2p(void *self, SpWorkPair *pair)
     case 0x12:
         if (pair->nearFlag == 0) {
             sp->partnerState = 1;
-            _ZN5Knife6Single10SinglePlay17SinglePlayLogList10InitializeEv((u8 *)self + 0x34);
+            sp->logList.Initialize();
         }
         break;
     }

@@ -2,12 +2,13 @@
 #include "engine/functions.h"
 #include "global.h"
 #include "actor/object/tama07_3.h"
+#include "engine/player.h"
 
 // Clears the three per-type table entries of the thrown actor
 static inline void Tama07_clearSlot(Entity *e) {
-    data_0212ceba[e->child->type * 0x94] = 0;
-    *(u16 *)&data_0212cee6[e->child->type * 0x94] &= 0xef;
-    *(u16 *)&data_0212ceb8[e->child->type * 0x94] = 0x14;
+    playerWork[e->child->type].unk_0a = 0;
+    playerWork[e->child->type].statusFlags &= 0xef;
+    playerWork[e->child->type].motionId = 0x14;
 }
 
 // tama07_guruguru (0x0207f670). Spins the child: while it is spinning (GetTileHazardType is zero) the subtimer counts up and
@@ -38,7 +39,7 @@ void tama07_guruguru(Entity *e) {
         ObjPosCopy(e->child, e);
         e->y.WORD = e->y.WORD + 1;
         func_0208919c(e->child);
-        data_0212ceca[e->child->type * 0x94] |= 0x80;
+        playerWork[e->child->type].itemsBlocked |= 0x80;
     }
 }
 #pragma opt_common_subs reset

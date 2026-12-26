@@ -10,7 +10,7 @@ namespace SinglePlay {
 // distances between neighbouring entries, until target (in pixels) or the current entry is reached. The entry reached
 // becomes the current one.
 void SinglePlayLogList::UpdateCurrentLogDistance(s16 target) {
-    unk_02[1] = current;
+    previous = current;
     u16 index = newest;
     if (index == current) {
         ResetDistance();

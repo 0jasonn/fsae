@@ -26,7 +26,7 @@ typedef struct MultiSaveBlock {
     /* 1c */ u8 health[4];         // gameState.health
     /* 20 */ u8 maxHearts[4];       // gameState.maxHearts
     /* 24 */ u8 nutBits[4];         // playerWork[i].nutBits power | defense << 2 | speed << 4, one byte per player
-    /* 28 */ u8 unk_50;             // copy of gameState.unk_50[0]
+    /* 28 */ u8 reviveCount;        // copy of gameState.reviveCount
     /* 29 */ u8 unk_29[3];
 } MultiSaveBlock;
 extern MultiSaveBlock multiSaveBlock;

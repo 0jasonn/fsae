@@ -20,8 +20,11 @@ public:
 
     /* 04 */ u8 active; // set to 1 by initialize, cleared by finalize
     /* 08 */ s32 sleepLockCount; // raised by lockSleep, lowered by unlockSleep
-    /* 0c */ u8 lcdOnRequested; // set to 1 by finalize
-    /* 0d */ u8 unk_0d[4]; // cleared by finalize
+    /* 0c */ u8 lcdOnRequested; // set to 1 by finalize; selects the LCD-on branch at the end of update
+    /* 0d */ u8 lcdWasOn; // whether the LCD was on when the lid was closed
+    /* 0e */ u8 lidClosed; // lid state read from bit 15 of the register at 0x02ffffa8 on the last update
+    /* 0f */ u8 lidJustClosed; // the lid closed in this update
+    /* 10 */ u8 lidJustOpened; // the lid opened in this update
 };
 
 }

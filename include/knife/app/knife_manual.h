@@ -11,7 +11,8 @@
 // Global object of the Knife manual mode (the menu wrapper at knifeManual): a pointer at +0x14, three block
 // pointers at +0x18 and a flag byte at +0x3c. Size 0x40 (cleared by Knife::i_postprocManual).
 typedef struct KnifeManual {
-    /* 00 */ u8 unk_00[0x14];
+    /* 00 */ u32 unk_00;
+    /* 04 */ u8 heap[0x10]; // memory for the manual viewer (ObjRes_Init), used by i_allocate and i_deallocate
     /* 14 */ void *block14;
     /* 18 */ void *blocks[3];
     /* 24 */ u8 unk_24[0x3c - 0x24];
@@ -19,7 +20,6 @@ typedef struct KnifeManual {
 } KnifeManual;
 
 extern KnifeManual knifeManual;
-extern u8 data_02187050[];
 extern u8 data_02187070[];
 extern s32 mainMasterBrightness;
 

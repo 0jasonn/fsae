@@ -3,7 +3,6 @@
 #include "engine/irq.h"
 #include "sdk/mi/mi_dma.h"
 
-extern u8 data_0212de50[];
 
 // DispReset (0x0202a60c): resets the display state: clears the display control register, the buffers that are copied
 // to OAM, palette and VRAM, and stops the HBlank DMA when it is running.
@@ -15,8 +14,8 @@ void DispReset(void) {
     frameReady = zero;
     drawBufferIndex = zero;
     mdmaQueueWritePtr = (u32)mdmaQueue;
-    mdmaQueueEnd = (u32)data_0212cdb0;
-    objOamWritePtr = (u32)data_0212de50;
+    mdmaQueueEnd = (u32)(mdmaQueue + 0x100);
+    objOamWritePtr = (u32)(objAffineSet + 0xc0);
     frameState.unk_05 = zero;
     frameState.unk_04 = zero;
     DispCtrlClear();

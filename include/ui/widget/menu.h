@@ -46,21 +46,30 @@ typedef struct MenuKeys {
     u16 held;
 } MenuKeys;
 
+// A list-like object (scroll state). Offsets are from the original code.
+typedef struct MenuList {
+    /* 00 */ u32 menu;
+    /* 04 */ u32 layout; // message object of the page (Menu_SetActive), 0 when nothing is shown
+    /* 08 */ void *textSources;
+    /* 0c */ s16 viewWidth;
+    /* 0e */ s16 viewHeight;
+    /* 10 */ void *buffer;
+    /* 14 */ s16 bufferWidth;
+    /* 16 */ s16 bufferHeight;
+    /* 18 */ u32 backgroundMap;
+    /* 1c */ s16 viewTop;
+    /* 1e */ s16 viewBottom;
+    /* 20 */ s16 drawnTop;
+    /* 22 */ s16 drawnBottom;
+    /* 24 */ s16 targetTop;
+    /* 26 */ s16 tickTop;
+    /* 28 */ u8 scrollStarted;
+} MenuList;
+
 // Sub-object at 0x40000 of the menu object. Each field is placed by its comment offset (checked with probes).
 typedef struct MenuSub {
     /* 000 */ u8 unk_000[0x370];
-    /* 370 */ u8 list[8]; // object passed to MenuList_scrollByKeys and Menu_SetActive
-    /* 378 */ void *textSources; // points at the table at 0xf0
-    /* 37c */ s16 viewWidth;
-    /* 37e */ s16 viewHeight;
-    /* 380 */ void *buffer;
-    /* 384 */ s16 bufferWidth;
-    /* 386 */ s16 bufferHeight;
-    /* 388 */ u8 backgroundMap[0x38c - 0x388];
-    /* 38c */ s16 viewTop;
-    /* 38e */ u8 unk_38e[0x398 - 0x38e];
-    /* 398 */ u8 scrollStarted;
-    /* 399 */ u8 unk_399[0x39c - 0x399];
+    /* 370 */ MenuList list; // the scrolled page
     /* 39c */ s32 pageLayout; // message object address, released by Menu_Reset
     /* 3a0 */ MenuKeys keys;
     /* 3a6 */ u8 touchFilter[0x3f8 - 0x3a6]; // touch samples, see Menu_StartTouch
@@ -94,26 +103,6 @@ struct MenuView {
     virtual void SetPos(s16 *pos);
     s16 posX; // at +4, not a member of the vtable
 };
-
-// A list-like object (scroll state). Offsets are from the original code.
-typedef struct MenuList {
-    /* 00 */ u32 menu;
-    /* 04 */ u32 active; // nonzero when the list is active
-    /* 08 */ u32 textSources;
-    /* 0c */ s16 viewWidth;
-    /* 0e */ s16 viewHeight;
-    /* 10 */ u32 buffer;
-    /* 14 */ s16 bufferWidth;
-    /* 16 */ s16 bufferHeight;
-    /* 18 */ u32 backgroundMap;
-    /* 1c */ s16 viewTop;
-    /* 1e */ s16 viewBottom;
-    /* 20 */ s16 drawnTop;
-    /* 22 */ s16 drawnBottom;
-    /* 24 */ s16 targetTop;
-    /* 26 */ s16 tickTop;
-    /* 28 */ u8 scrollStarted;
-} MenuList;
 
 // Nine four-halfword cells followed by a few flags (cleared by Menu_ClearCells).
 typedef struct MenuCell {
@@ -195,10 +184,10 @@ typedef struct MenuPool {
 typedef struct MenuViewState {
     /* 00 */ s16 rect[4];
     /* 08 */ s16 fill[4]; // second rectangle, set by Menu_SyncScrollRect
-    /* 10 */ u32 buffer;
+    /* 10 */ void *buffer;
     /* 14 */ s16 bufferWidth;
     /* 16 */ s16 bufferHeight;
-    /* 18 */ u32 textSources;
+    /* 18 */ void *textSources;
     /* 1c */ u32 layout;
     /* 20 */ u32 unk_20;
 } MenuViewState;

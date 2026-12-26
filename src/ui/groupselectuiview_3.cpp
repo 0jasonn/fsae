@@ -71,7 +71,7 @@ BOOL groupSelectUIView::wirelessStartAsChild(void) {
         if (parent == NULL) {
             continue;
         }
-        if (isSameRoomId(parent->bssid, room.id)) {
+        if (isSameRoomId(parent->bssDesc.bssid, room.id)) {
             break;
         }
     }

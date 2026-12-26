@@ -10,7 +10,7 @@ void Knife_Comm_ParentInfo_setBssDesc(void *self, const WMBssDesc *bssDesc, s32 
     Knife::Comm::ParentInfo *info = (Knife::Comm::ParentInfo *)self;
 
     info->cleanup();
-    *(WMBssDesc *)((u8 *)self + 4) = *bssDesc;
+    ((Knife::Comm::ParentInfo *)self)->bssDesc = *bssDesc;
     info->linkLevel = level;
     info->ttl = 0xb4;
     info->emptyFlag = 0;

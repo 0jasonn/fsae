@@ -60,7 +60,7 @@ BOOL Knife_Comm_WirelessManager_turnOff(void *self) {
         wm->stateStep = 2;
     } else {
         if (wm->state == 8 || wm->state == 0xb) {
-            WM_EndDataSharing((u8 *)self + 0x1e0);
+            WM_EndDataSharing(&((WirelessManagerWork *)self)->dataSharing);
         }
         if (!Knife_Comm_WirelessManager_handleResult(self, WM_Reset(Knife_Comm_WirelessManager_callback_WM_Reset), 0, wmPowerResetName)) {
             return FALSE;
@@ -85,7 +85,7 @@ BOOL Knife_Comm_WirelessManager_reset(void *self) {
         return FALSE;
     }
     if (wm->state == 8 || wm->state == 0xb) {
-        WM_EndDataSharing((u8 *)self + 0x1e0);
+        WM_EndDataSharing(&((WirelessManagerWork *)self)->dataSharing);
     }
     if (!Knife_Comm_WirelessManager_handleResult(self, WM_Reset(Knife_Comm_WirelessManager_callback_WM_Reset), 0, wmDisableResetName)) {
         return FALSE;

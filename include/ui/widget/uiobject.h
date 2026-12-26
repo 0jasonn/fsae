@@ -26,7 +26,9 @@ typedef UIPos2 (*UIObjectCalcFunc)(const s32 *from, const s32 *to, s32 ratio);
 typedef struct UIObject {
     /* 00 */ u8 kind; // set from the argument of UIObject_init
     /* 01 */ u8 priority; // priority against the BG layers (OAM attribute 2), 1 from UIObject_init
-    /* 02 */ u8 unk_02[3];
+    /* 02 */ u8 unk_02; // 1-based id of an object without a cell animation, written only
+    /* 03 */ u8 visible; // 0: addOamUiObj draws nothing
+    /* 04 */ u8 blinking; // hidden while frameCounter is below 0x3c
     /* 05 */ u8 frameCounter; // counts 0..0x77 and wraps, in UIObject_update
     /* 06 */ u8 unk_06[0x0a];
     /* 10 */ UIObjectCalcFunc calcFunc; // interpolation used by UIObject_updateMovePos

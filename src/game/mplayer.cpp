@@ -25,7 +25,7 @@ void MPlayerSet(FRAME_INFO_ *frame) {
     } else {
         layouts = (const u8 *)frame->infoRows[6];
         if (layouts == NULL) {
-            layout = frame->unk_02 + 10;
+            layout = frame->startCells;
         } else {
             count = layouts[0];
             layout = layouts + 1;

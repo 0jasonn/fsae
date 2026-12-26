@@ -95,7 +95,6 @@ typedef struct Vars_Wanwan {
     /* 6a */ s16 radius;     // range of the chain link
 } Vars_Wanwan;
 
-extern u8 data_0212ceed[];      // playerWork[i].unk_3d, stride 0x94
 
 #define WANWAN_V(e) VARS(Vars_Wanwan, e)
 
@@ -107,7 +106,7 @@ void wanwan_move(Entity *e) {
     Entity *node;
     Entity *player;
     u8 i;
-    u8 flag = data_0212ceed[e->type * 0x94];
+    u8 flag = playerWork[e->type].unk_3d;
     Entity *owner = playerWork[e->type].entity;
     if (flag == 0) {
         PutObjWork(e);
@@ -172,9 +171,9 @@ void wanwan_move(Entity *e) {
                 link = link->parent;
             } while (link->type2 != 0);
         }
-        if (data_0212ceed[e->type * 0x94] & 2) {
+        if (playerWork[e->type].unk_3d & 2) {
             if (func_02085a88(e, owner, 2, 2) != 0) {
-                data_0212ceed[e->type * 0x94] = 0;
+                playerWork[e->type].unk_3d = 0;
             }
         }
         if (UpdateGravity(e, 0x2000) != 0) {
@@ -201,7 +200,7 @@ void wanwan_move(Entity *e) {
     } else {
         ResolveCollisionLayer(e);
         e->drawFlags.sortPriority = 1;
-        if ((data_0212ceed[e->type * 0x94] & 2) && WANWAN_V(e)->radius != 0) {
+        if ((playerWork[e->type].unk_3d & 2) && WANWAN_V(e)->radius != 0) {
             WANWAN_V(e)->radius -= 0x80;
         }
         if (e->type2 != 0) {

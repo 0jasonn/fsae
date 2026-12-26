@@ -21,17 +21,17 @@ BOOL Knife_Single_SinglePlay_UpdateStopWarp(void *self, SpWorkPair *pair) {
         }
     }
     if (work->moveMode == 0 && sp->partnerState != 0xc) {
-        sp->warpCounts[0] = sp->warpCounts[0] + 1;
+        sp->stopWarpCount = sp->stopWarpCount + 1;
         scale = 1;
         if (work->player1->swimState != 0) {
             scale = 2;
         }
-        if (sp->warpCounts[0] > ((u8 *)singlePlayTuning)[3] * scale) {
+        if (sp->stopWarpCount > ((u8 *)singlePlayTuning)[3] * scale) {
             if (Knife_Single_SinglePlay_WarpPartner(self, work->player0, work->player1)) {
-                sp->warpCounts[0] = 0;
+                sp->stopWarpCount = 0;
                 return TRUE;
             }
-            sp->warpCounts[0] = ((u8 *)singlePlayTuning)[3] * scale;
+            sp->stopWarpCount = ((u8 *)singlePlayTuning)[3] * scale;
         }
         if (sp->partnerState == 1) {
             ((SinglePlayLogList *)((u8 *)sp + 0x34))->UpdateCurrentLogDistance(0x12);
@@ -40,16 +40,16 @@ BOOL Knife_Single_SinglePlay_UpdateStopWarp(void *self, SpWorkPair *pair) {
     }
 checkTarget:
     if (work->moveMode == 3) {
-        sp->warpCounts[0] = sp->warpCounts[0] + 1;
-        if (sp->warpCounts[0] > ((u8 *)singlePlayTuning)[3]) {
+        sp->stopWarpCount = sp->stopWarpCount + 1;
+        if (sp->stopWarpCount > ((u8 *)singlePlayTuning)[3]) {
             if (Knife_Single_SinglePlay_WarpPartnerToTarget(self, work->player0, work->player1, (s16)work->targetX, (s16)work->targetY)) {
-                sp->warpCounts[0] = 0;
+                sp->stopWarpCount = 0;
                 return TRUE;
             }
-            sp->warpCounts[0] = ((u8 *)singlePlayTuning)[3];
+            sp->stopWarpCount = ((u8 *)singlePlayTuning)[3];
         }
     } else {
-        sp->warpCounts[0] = 0;
+        sp->stopWarpCount = 0;
     }
 done:
     return FALSE;

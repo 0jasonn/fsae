@@ -53,5 +53,5 @@ void MultiWorkInit(void) {
         multiSaveBlock.nutBits[i] = 0;
     }
     multiSaveBlock.score = 0;
-    multiSaveBlock.unk_50 = 0;
+    multiSaveBlock.reviveCount = 0;
 }

@@ -2,9 +2,17 @@
 #define KNIFE_COMM_COMM_PARENTINFO_H
 
 #include "types.h"
+#include "knife/comm/wm_bssdesc.h"
 
-// Knife::Comm::ParentInfo (0xd0 bytes): a wireless parent found by a scan. The vtable is Knife_Comm_ParentInfo_vtable. Fields are named
-// by the functions below; the rest of the bss description is kept as bytes.
+// The first 8 bytes of the user game info of a Four Swords parent (magic 0x464e4b = "KNF"); the data given by the caller
+// follows. The manager also fills one for WM_SetGameInfo.
+typedef struct KnifeGameInfo {
+    u32 magic;       // 0x00: 0x464e4b ("KNF")
+    u16 maxChildren; // 0x04
+    u16 childCount;  // 0x06
+} KnifeGameInfo;
+
+// Knife::Comm::ParentInfo (0xd0 bytes): a wireless parent found by a scan. The vtable is Knife_Comm_ParentInfo_vtable.
 namespace Knife {
 namespace Comm {
 
@@ -17,22 +25,10 @@ public:
     const void *getUserGameInfo(void) const;
     void cleanup(void);
     void decrementTTL(void);
+    const KnifeGameInfo *getKnifeGameInfo(void) const { return (const KnifeGameInfo *)bssDesc.gameInfo.userGameInfo; }
 
     const void *vtbl;          // 0x00
-    u16 checksum04;            // 0x04: compared with (infoLength40 + 0x41) / 2 by isValid
-    u8 unk_06[2];
-    u8 bssid[6];               // 0x08: compared with RoomInfo::id
-    u8 unk_0e[0x40 - 0x0e];
-    u16 infoLength40;          // 0x40: length of the info block, 0x10 to 0x80 when valid
-    u8 unk_42[2];
-    u16 version44;             // 0x44: must be 1 when valid
-    u8 unk_46[0x4e - 0x46];
-    u8 userInfoLength;         // 0x4e: length of the info block (the user game info follows the 8-byte header)
-    u8 unk_4f[0x54 - 0x4f];
-    u32 magic;                 // 0x54: 'KNF' (0x464e4b) once the block is valid
-    u16 maxPlayersM1;          // 0x58: maximum number of players minus one
-    u16 currentPlayersM1;      // 0x5a: current number of players minus one
-    u8 userGameInfo[0xc4 - 0x5c]; // 0x5c: user game info
+    WMBssDesc bssDesc;         // 0x04: the beacon the entry was filled from
     u8 emptyFlag;              // 0xc4: set by cleanup, cleared by a valid scan result
     u8 unk_c5[3];
     s32 linkLevel;              // 0xc8

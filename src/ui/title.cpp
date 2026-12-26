@@ -43,7 +43,7 @@ void title_init(void) {
     frameReady = zero;
     drawBufferIndex = zero;
     mdmaQueueWritePtr = (u32)mdmaQueue;
-    mdmaQueueEnd = (u32)data_0212cdb0;
+    mdmaQueueEnd = (u32)(mdmaQueue + 0x100);
     objOamWritePtr = (u32)objAffineSet;
     MessageInitialize();
     ObjWorkPoolClear();
@@ -321,7 +321,7 @@ void title_savedata(void) {
 // title_back -> title_back
 // knife_title_dialogDisp -> knife_title_dialogDisp
 // knife_title_dialogDelete -> knife_title_dialogDelete
-// Region of the tile map to flush is paletteFade bytes [4..7]: x, y, width, height (tiles).
+// Region of the tile map to flush is the dialog rectangle in paletteFade.
 void title_timeout(void) {
     if (blendRequest.blendEnabled != 0) {
         return;
@@ -354,27 +354,27 @@ void knife_title_dialogDisp(s32 index) {
     MIi_CpuClear32(0, hudTileMap[0], 0x800);
     MIi_CpuClear32(0, hudTileMap[1], 0x800);
     knife_MakeMsgScreen((u16)index, titleDialogData);
-    getDialogXYZWH(data_0216fcfc, data_0216fcfd, data_0216fcfe, data_0216fcff, (u16)index, titleDialogData);
+    getDialogXYZWH(&paletteFade.dialogX, &paletteFade.dialogY, &paletteFade.dialogWidth, &paletteFade.dialogHeight, (u16)index, titleDialogData);
     QueueDma(0x6014800, titleDialogBuffer, 0x1780);
     CockpitRequestRedraw();
 }
 
 void knife_title_dialogDelete(void) {
     u8 *tileMap = hudTileMap[cockpitState.bufferIndex];
-    s32 height = ((s8 *)&paletteFade)[7];
+    s32 height = paletteFade.dialogHeight;
     u32 row;
     u32 col;
     for (row = 0; row < height; row++) {
-        for (col = 0; col < ((s8 *)&paletteFade)[6]; col++) {
-            *(u16 *)(tileMap + ((((s8 *)&paletteFade)[4] + col) + ((((s8 *)&paletteFade)[5] + row) << 5)) * 2) = 0;
+        for (col = 0; col < paletteFade.dialogWidth; col++) {
+            *(u16 *)(tileMap + ((paletteFade.dialogX + col) + ((paletteFade.dialogY + row) << 5)) * 2) = 0;
         }
     }
-    if (height != 0 || ((s8 *)&paletteFade)[6] != 0) {
+    if (height != 0 || paletteFade.dialogWidth != 0) {
         MIi_CpuClear32(0, titleDialogBuffer, 0x1780);
         QueueDma(0x6014800, titleDialogBuffer, 0x1780);
         CockpitRequestRedraw();
     }
-    ((s8 *)&paletteFade)[7] = 0;
-    ((s8 *)&paletteFade)[6] = 0;
+    paletteFade.dialogHeight = 0;
+    paletteFade.dialogWidth = 0;
     displayState.bg[0].scrollY = 0;
 }

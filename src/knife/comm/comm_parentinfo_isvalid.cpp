@@ -12,14 +12,14 @@ BOOL ParentInfo::isValid() const {
     BOOL lengthOk;
     if (emptyFlag != 0) goto fail;
     sane = 0;
-    length = infoLength40;
-    if (length >= 0x10 && length <= 0x80 && length == userInfoLength + 0x10 && version44 == 1) {
+    length = bssDesc.gameInfoLength;
+    if (length >= 0x10 && length <= 0x80 && length == bssDesc.gameInfo.userGameInfoLength + 0x10 && bssDesc.gameInfo.magicNumber == 1) {
         lengthOk = 1;
     } else {
         lengthOk = 0;
     }
     if (lengthOk) {
-        if (checksum04 == (u32)(length + 0x41) >> 1) {
+        if (bssDesc.length == (u32)(length + 0x41) >> 1) {
             sane = 1;
         }
     }
@@ -27,7 +27,7 @@ BOOL ParentInfo::isValid() const {
 fail:
         return 0;
     }
-    if (userInfoLength >= 8 && magic == 0x464e4b) {
+    if (bssDesc.gameInfo.userGameInfoLength >= 8 && getKnifeGameInfo()->magic == 0x464e4b) {
         return 1;
     }
     return 0;

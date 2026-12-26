@@ -256,8 +256,8 @@ void parts_init(void) {
         return;
     }
     i = 0;
-    gameState.unk_49[2] = 0;
-    gameState.unk_49[0] = 0;
+    gameState.partCursor = 0;
+    gameState.unk_49 = 0;
     for (; i < 0x40; i++) {
         u8 value = i;
         partOrder[i] = value;
@@ -402,12 +402,12 @@ PartRecord *parts_select(FRAME_INFO_ *frame, u32 flags) {
         mode = gameState.savedMapLevel;
         styleBit = flags & 0x1f;
         while (TRUE) {
-            if (partOrder[gameState.unk_49[2]] >= partOrderLimits[gameState.stageNo]) {
+            if (partOrder[gameState.partCursor] >= partOrderLimits[gameState.stageNo]) {
                 do {
-                    gameState.unk_49[2] = (gameState.unk_49[2] + 1) & 0x3f;
-                } while (partOrder[gameState.unk_49[2]] >= partOrderLimits[gameState.stageNo]);
+                    gameState.partCursor = (gameState.partCursor + 1) & 0x3f;
+                } while (partOrder[gameState.partCursor] >= partOrderLimits[gameState.stageNo]);
             }
-            entry = &partTables[gameState.stageNo][partOrder[gameState.unk_49[2]]];
+            entry = &partTables[gameState.stageNo][partOrder[gameState.partCursor]];
             entryFlags = entry->flags;
             if (mode != entryFlags >> 30) {
                 continue;
@@ -424,8 +424,8 @@ PartRecord *parts_select(FRAME_INFO_ *frame, u32 flags) {
     }
     styleBit = flags & 0x1f;
     while (TRUE) {
-        cursor = (gameState.unk_49[2] + 1) & 0x3f;
-        gameState.unk_49[2] = cursor;
+        cursor = (gameState.partCursor + 1) & 0x3f;
+        gameState.partCursor = cursor;
         if (partOrder[cursor] >= partOrderLimits[gameState.stageNo]) {
             continue;
         }
@@ -479,31 +479,31 @@ void parts_set(FRAME_INFO_ *frame, u32 flags) {
     u8 cursor;
     PartRecord *part;
 
-    cursor = gameState.unk_49[2];
+    cursor = gameState.partCursor;
     if (gameState.continueFlag == 0) {
         for (i = 0; i < 0x20; i++) {
             pastPartHistory[i] = partHistory[i];
         }
     }
-    for (i = 0; i < frame->unk_02[0]; i++) {
+    for (i = 0; i < frame->partCount; i++) {
         part = parts_select(frame, flags);
         if (i == 0 && gameState.continueFlag == 0) {
-            cursor = gameState.unk_49[2];
+            cursor = gameState.partCursor;
         }
         currentPartId = part->partId;
         areaInfoTables[i + 1] = part->infoRows;
-        PartsSet(part->partId, frame->unk_02[2 + i * 2], frame->unk_02[3 + i * 2]);
+        PartsSet(part->partId, frame->partPos[i * 2], frame->partPos[i * 2 + 1]);
         if (GetInfoAdrs(i + 1, 0) != 0) {
-            MultiEventSet((u16 *)GetInfoAdrs(i + 1, 0), frame->unk_02[2 + i * 2], frame->unk_02[3 + i * 2], i + 1);
+            MultiEventSet((u16 *)GetInfoAdrs(i + 1, 0), frame->partPos[i * 2], frame->partPos[i * 2 + 1], i + 1);
         }
         if (GetInfoAdrs(i + 1, 1) != 0) {
-            MultiEventSet((u16 *)GetInfoAdrs(i + 1, 1), frame->unk_02[2 + i * 2], frame->unk_02[3 + i * 2], i + 1);
+            MultiEventSet((u16 *)GetInfoAdrs(i + 1, 1), frame->partPos[i * 2], frame->partPos[i * 2 + 1], i + 1);
         }
         if (GetInfoAdrs(i + 1, 3) != 0) {
             takara_set((u8 *)GetInfoAdrs(i + 1, 3), frame, i + 1);
         }
     }
-    gameState.unk_49[2] = cursor;
+    gameState.partCursor = cursor;
 }
 
 // The state variables of this unit; mwcc orders them by size.

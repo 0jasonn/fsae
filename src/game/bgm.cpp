@@ -36,7 +36,7 @@ void BgmSet(void) {
     if (gameState.rupeeBonusFlags != 0) {
         trackId = 0x1a9;
     }
-    if (gameState.unk_50[1] != 0) {
+    if (gameState.isPinch != 0) {
         trackId = 0x1aa;
     }
     if (current == (u16)trackId) {

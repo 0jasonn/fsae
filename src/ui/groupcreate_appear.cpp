@@ -8,7 +8,7 @@ void groupCreateUIView_viewWillApper(GroupCreateUIView *self) {
     s32 entry = 0;
     u8 *pending = &menuReturnFlag;
     if (*pending) {
-        if ((s8)((u8 *)&screenFlags)[0xd1] == 4) {
+        if ((s8)screenFlags.lobbyNextScreen == 4) {
             basedUIView_push_view(&fileSelCtrl.base, self->secondView);
             return;
         }

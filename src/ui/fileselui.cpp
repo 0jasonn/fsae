@@ -14,6 +14,7 @@
 #include "actor/object/itemget_message.h"
 #include "global.h"
 #include "ui/fileselui.h"
+#include "engine/screen_globals.h"
 
 // fileSelUIViewCtrl::initUIObject (0x020ad020): clears the UI object table and initialises every object
 void fileSelUIViewCtrl_initUIObject(FileSelUIViewCtrl *self) {
@@ -77,7 +78,7 @@ void fileSelUIViewCtrl_initialize(FileSelUIViewCtrl *self) {
     self->oamBuffer = EL_GetGlobalAdr(0x200, 4);
     self->bgCharBuffer = EL_GetGlobalAdr(0x8000, 0x20);
     fileSelUIViewCtrl_initUIObject(self);
-    MI_CpuFill8(data_0217a2b8, zero, 0x80);
+    MI_CpuFill8(screenResources.bg, zero, 0x80);
     MI_CpuFill8(self->slotsA, zero, 0x80);
     MI_CpuFill8(self->slotsB, zero, 0x80);
     fileSelUIViewCtrl_initVram(self);
@@ -115,7 +116,7 @@ void fileSelUIViewCtrl_initialize(FileSelUIViewCtrl *self) {
         self->uiObjectCount++;
     }
     for (k = 0; k < 4; k++) {
-        self->uiObjects[(u8)(k + 0x36)].unk_02[0] = (u8)k + 1;
+        self->uiObjects[(u8)(k + 0x36)].unk_02 = (u8)k + 1;
         self->uiObjectCount++;
     }
     *(u32 *)(groupSelListPanelFromX + 0x808) = 0x40000;
@@ -125,9 +126,9 @@ void fileSelUIViewCtrl_initialize(FileSelUIViewCtrl *self) {
     app[5] = 0;
     self->rootView = &subtaskDialog.rootView;
     self->fileView = (basedUIView *)(fileSelUIView *)fileSelViewStorage;
-    if (((u8 *)&screenFlags)[0xd0] == 0 ||
-        ((s8)((u8 *)&screenFlags)[0xd1] != 3 && (s8)((u8 *)&screenFlags)[0xd1] != 2 &&
-         (s8)((u8 *)&screenFlags)[0xd1] != 4)) {
+    if (screenFlags.lobbyResult == 0 ||
+        ((s8)screenFlags.lobbyNextScreen != 3 && (s8)screenFlags.lobbyNextScreen != 2 &&
+         (s8)screenFlags.lobbyNextScreen != 4)) {
         self->rootView->vfunc0();
         self->fileView->vfunc0();
     }

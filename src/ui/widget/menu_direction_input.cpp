@@ -35,7 +35,7 @@ extern "C" s32 Menu_HandleScrollKeys(MenuWork *menu) {
                 menu->sub.state = 4;
                 handled = 1;
                 RectObjPair_setHitFlags(menu->scrollButtons, up, down);
-                menu->sub.scrollStarted = 1;
+                menu->sub.list.scrollStarted = 1;
             } else {
                 Menu_AcquirePoolEntry((u8 *)menu + 0xfc, 5, 0x80);
             }

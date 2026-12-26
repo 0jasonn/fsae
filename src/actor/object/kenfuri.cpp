@@ -52,7 +52,7 @@ void union_move(Entity *e) {
     e->timer = 0x3c;
     if (e->type == 0) {
         e->spriteSettings.draw = 1;
-        e->spriteSettings.palette = (gameState.unk_50[3] + 7) & 0xf;
+        e->spriteSettings.palette = (gameState.endingPlayer + 7) & 0xf;
         e->spriteSettings.basePalette = e->spriteSettings.palette;
         SoundReq(0x208);
     } else {

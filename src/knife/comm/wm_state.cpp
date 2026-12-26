@@ -14,7 +14,7 @@ u8 Knife_Comm_WirelessManager_getParentFlag(void *self) {
     u8 flag;
 
     savedIme = WM_REG_IME;
-    state = WM_FIELD(self, 0x1cc4, s32);
+    state = ((WirelessManagerWork *)self)->state;
     WM_REG_IME = 0;
     if (state != 8) {
         (void)WM_REG_IME;
@@ -22,7 +22,7 @@ u8 Knife_Comm_WirelessManager_getParentFlag(void *self) {
         return 0;
     }
     (void)WM_REG_IME;
-    flag = WM_FIELD(self, 0x1ccc, u8);
+    flag = ((WirelessManagerWork *)self)->entryFlag;
     WM_REG_IME = savedIme;
     return flag;
 }

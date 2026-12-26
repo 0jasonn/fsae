@@ -32,7 +32,7 @@ static inline void setPosPoint(UIObject *obj, const ModeSelPoint *point) {
 }
 
 static inline void setRowVisible(u8 index, u8 visible) {
-    fileSelUIObjects[index].unk_02[1] = visible;
+    fileSelUIObjects[index].visible = visible;
 }
 
 static inline void pushPosY(ModeSelUIView *self, s32 y) {
@@ -51,7 +51,7 @@ s32 modeSelUIView_updateCopy(void *selfPtr) {
         ((FileSelUIView *)self->base.parent)->isListHidden = 1;
         pushPosY(self, CTRL->uiObjects[55].pos.y);
         pushPosY(self, CTRL->uiObjects[56].pos.y);
-        CTRL->uiObjects[30].unk_02[1] = 1;
+        CTRL->uiObjects[30].visible = 1;
         setPosPoint(&CTRL->uiObjects[55], &fileSelTitlePos);
         setPosPoint(&CTRL->uiObjects[56], &fileSelTitlePos);
         setPosNow(&CTRL->uiObjects[30], sTopPanelPos[0] << 12, (sTopPanelPos[1] + sTopPanelHiddenY) << 12);
@@ -66,8 +66,8 @@ s32 modeSelUIView_updateCopy(void *selfPtr) {
                 self->fileSlots[count] = i;
                 setPosNow(&fileSelUIObjects[rows.ids[i * 2]], fileSelRowPos[count].x << 12, fileSelRowPos[count].y << 12);
                 setPosNow(&fileSelUIObjects[rows.ids[i * 2 + 1]], fileSelRowPos[count].x << 12, fileSelRowPos[count].y << 12);
-                fileSelUIObjects[rows.ids[i * 2]].unk_02[1] = 1;
-                fileSelUIObjects[rows.ids[i * 2 + 1]].unk_02[1] = 1;
+                fileSelUIObjects[rows.ids[i * 2]].visible = 1;
+                fileSelUIObjects[rows.ids[i * 2 + 1]].visible = 1;
                 count++;
             }
         }
@@ -102,7 +102,7 @@ s32 modeSelUIView_updateCopy(void *selfPtr) {
                 self->timer = 0x3c;
                 subtask_dialogCreate(3, 0, 0, 0);
                 *(u32 *)0x04001000 = (*(u32 *)0x04001000 & ~0x1f00) | 0x1900;
-                CTRL->uiObjects[30].unk_02[1] = 0;
+                CTRL->uiObjects[30].visible = 0;
                 for (s32 k = 0; k < 3; k++) {
                     setRowVisible(rows.ids[k * 2], 0);
                     setRowVisible(rows.ids[k * 2 + 1], 0);
@@ -121,7 +121,7 @@ s32 modeSelUIView_updateCopy(void *selfPtr) {
         }
         break;
     case 10:
-        CTRL->uiObjects[23].unk_02[1] = 0;
+        CTRL->uiObjects[23].visible = 0;
         if (self->timer == 0x1e) {
             fsCopyFile(data_021806f0[0x53d], self->fileSlots[oldChoice]);
         }
@@ -129,7 +129,7 @@ s32 modeSelUIView_updateCopy(void *selfPtr) {
             // drop the two saved positions
             self->savedPosYCount--;
             self->savedPosYCount--;
-            CTRL->uiObjects[23].unk_02[1] = 1;
+            CTRL->uiObjects[23].visible = 1;
             CTRL->uiObjects[55].durationFP = 0;
             CTRL->uiObjects[55].pos.x = fileSelTitlePos.x << 12;
             CTRL->uiObjects[55].pos.y = fileSelTitlePos.y << 12;

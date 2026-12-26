@@ -13,7 +13,7 @@
 using namespace Knife::Single::SinglePlay;
 
 // The log list of the single player work (at +0x34).
-#define SP_LOG_LIST(sp) ((SinglePlayLogList *)((u8 *)(sp) + 0x34))
+#define SP_LOG_LIST(sp) (&((SinglePlayWork *)(sp))->logList)
 
 // Direction opposite to the probe direction i (0 = right, 1 = left, 2 = up, 3 = down).
 typedef struct DirList {
@@ -512,7 +512,7 @@ void Knife_Single_SinglePlay_UpdateNear(void *self, SpWorkPair *pair) {
                           pair->entity0->action != 0xf && pair->moveMode != 1 && pair->nearFlag == 0)) {
                         pair->player1->velX = 0;
                         pair->player1->velY = 0;
-                        sp->warpCounts[0] = 0;
+                        sp->stopWarpCount = 0;
                         return;
                     }
                     Knife_Single_SinglePlay_WarpPartner(self, pair->player0, pair->player1);

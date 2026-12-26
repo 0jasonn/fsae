@@ -3,6 +3,7 @@
 #include "global.h"
 #include "actor/object/tama02.h"
 #include "engine/sound/sound_api.h"
+#include "engine/player.h"
 
 // tama02.cpp: 0x0207e0b4 .. 0x0207e5c0, 5 functions. Address -> name:
 //   0x0207e0b4 Tama02, 0x0207e15c tama02_init, 0x0207e220 tama02_move, 0x0207e51c tama02_tobashi,
@@ -74,7 +75,7 @@ void tama02_move(Entity *e) {
             e->health = 0;
             return;
         }
-        data_0212ceca[VARS(Vars_Tama02, e)->partner->type * 0x94] = 1;
+        playerWork[VARS(Vars_Tama02, e)->partner->type].itemsBlocked = 1;
     }
     if (e->child->health == 0) {
         tobashiInit(e);

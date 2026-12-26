@@ -117,7 +117,7 @@ int FrontCheck(Entity *e, PlayerData *player) {
                 break;
             }
         }
-        data_0212ceca[e->type * 0x94] = 1;
+        playerWork[e->type].itemsBlocked = 1;
         TakaraOpen(e, cell, e->layer);
         return 1;
     case 0x4009:

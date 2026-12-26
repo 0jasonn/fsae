@@ -31,7 +31,7 @@ typedef struct LobbyState {
     s8 phase;                 // 0x28: lobby phase (8 when the connection is done)
     u8 unk_29;
     s16 timer;                // 0x2a: counts down in update_change_filesel, set to 2 by connectCheck
-    u8 messageId[0x2e - 0x2c];
+    u16 messageId;            // 0x2c: message of the title dialog (LOBBY_MSG)
     u16 recvBits;             // 0x2e: one nibble per player, see lobby_setRecvParam
     u16 recvBits2;            // 0x30: second receive word, latched by lobby_latchRecvBits
     u8 unk_32[0x34 - 0x32];
@@ -49,7 +49,9 @@ typedef struct LobbyState {
     s8 isQuitConfirm;
     s8 isStartRequested;
     s8 startDelayCount;
-    u8 unk_a8[0xac - 0xa8];
+    u8 isLinkLost;            // 0xa8: set when a child was lost
+    s8 messageDelayCount;     // 0xa9: counts to 5 before message 0x84b replaces the current one
+    u8 unk_aa[0xac - 0xaa];
     s8 panelMode[4];          // 0xac
     void *bg1ScreenBuffer;             // 0xb0: blocks freed by subTask_lobby_end
     void *bg2ScreenBuffer;             // 0xb4
@@ -73,7 +75,6 @@ extern u32 lobbySavedVramSlot;                  // word saved from data_02117e60
 extern LobbyState *lobbyState;             // 0x02181864: the lobby state, set by subTask_lobby_init
 extern u16 lobbyPlayerNames[4][8];            // names of the four players as the lobby shows them (check_registered_player)
 extern LobbyState lobbyStateStorage;           // storage of the lobby state
-extern u8 data_0217a2d8[];                 // BG info of the second lobby screen
 extern u8 lobbyTextSceneInfo[];                 // text render scene info of the lobby, buffer at +0x38
 
 #include "engine/screen_globals.h"

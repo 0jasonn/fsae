@@ -10,15 +10,18 @@
 #include "engine/sound/sound_req.h"
 #include "game/demo_event_flags.h"
 
-// Palette fade state (guessed from use)
-typedef struct UnkStruct_0216fcf8 {
+// Palette fade state of the opening and, in the same block, the tile rectangle of the title dialog
+typedef struct PaletteFade {
     /* 00 */ u8 fadeActive;
     /* 01 */ u8 unk_1;
     /* 02 */ u16 fadeLevel; // multiple of 8, 0..0xc0
-    /* 04 */ s32 unk_4;
+    /* 04 */ s8 dialogX; // title dialog, in tiles (getDialogXYZWH)
+    /* 05 */ s8 dialogY;
+    /* 06 */ s8 dialogWidth;
+    /* 07 */ s8 dialogHeight;
     /* 08 */ s32 bufferSelect; // nonzero: openingBgScreen is uploaded, zero: fadedBgScreen
-} UnkStruct_0216fcf8;
-extern UnkStruct_0216fcf8 paletteFade;
+} PaletteFade;
+extern PaletteFade paletteFade;
 
 #include "engine/blend_request.h"
 

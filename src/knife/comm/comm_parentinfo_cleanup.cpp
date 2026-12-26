@@ -13,7 +13,7 @@ namespace Comm {
 // ParentInfo::cleanup() (0x0209096c)
 void ParentInfo::cleanup(void) {
     emptyFlag = 1;
-    MI_CpuFill8((u8 *)this + 0x4, 0, 0xc0);
+    MI_CpuFill8(&bssDesc, 0, sizeof(bssDesc));
     linkLevel = 0;
     ttl = 0;
 }

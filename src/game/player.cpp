@@ -321,7 +321,7 @@ void PlWeaponSync(Entity *e, Entity *weapon) {
 }
 
 // PlTelopRequest (0x02054f64): requests a telop message. target 0xff asks for message 0x4b3. Otherwise message 0x4b1
-// is requested with the player number (index + 1) and the table entries before and at gameState.unk_50[0] as
+// is requested with the player number (index + 1) and the table entries before and at gameState.reviveCount as
 // the range (params[1] and params[2]).
 void PlTelopRequest(u16 target, u16 index) {
     u8 slot;
@@ -331,7 +331,7 @@ void PlTelopRequest(u16 target, u16 index) {
     }
     TelopRequest(0x4b1);
     telopRequest.params[0] = (u16)(index + 1);
-    slot = gameState.unk_50[0];
+    slot = gameState.reviveCount;
     telopRequest.params[1] = (u16)plTelopRangeTable[slot - 1];
     telopRequest.params[2] = (u16)plTelopRangeTable[slot];
 }

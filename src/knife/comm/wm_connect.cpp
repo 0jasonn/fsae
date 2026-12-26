@@ -33,13 +33,13 @@ void Knife_Comm_WirelessManager_callback_WM_SetEntry(void *result) {
     }
     if (((WmCallbackHead *)result)->errCode == 0) {
         if (wm->entryFlag != 0) {
-            WM_FIELD(wm, 0x1ae, u16) = 1;
+            wm->parentParam.entryFlag = 1;
         } else {
-            WM_FIELD(wm, 0x1ae, u16) = 0;
+            wm->parentParam.entryFlag = 0;
         }
         return;
     }
-    wm->entryFlag = (WM_FIELD(wm, 0x1ae, u16) != 0);
+    wm->entryFlag = (wm->parentParam.entryFlag != 0);
 }
 
 // WirelessManager callback at 0x02093adc (invented name): clears the flag at 0x1cdc and runs the result check.

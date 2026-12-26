@@ -15,9 +15,9 @@ void Knife_Single_SinglePlay_UpdatePause(void *self, PlayerData *player0, Player
 
     Knife_Single_SinglePlay_SinglePlayWork_SinglePlayWork(&pair);
     contNo = ((SinglePlayWork *)self)->contNo;
-    *(u16 *)((u8 *)self + 0x14) = 0;
-    *(u16 *)((u8 *)self + 0x16) = 0;
-    ((SinglePlayWork *)self)->formationChanging = 0;
+    ((SinglePlayWork *)self)->keysOn = 0;
+    ((SinglePlayWork *)self)->keysOff = 0;
+    ((SinglePlayWork *)self)->inFormation = 0;
     ((SinglePlayWork *)self)->flags07 = 0;
     Knife_Single_SinglePlay_SinglePlayWork_Initialize(&pair, contNo, player0, player1);
 
@@ -28,7 +28,7 @@ void Knife_Single_SinglePlay_UpdatePause(void *self, PlayerData *player0, Player
 
     pair.player1->unk_31 = 0;
     pair.player0->unk_31 = pair.player1->unk_31;
-    if (((SinglePlayWork *)self)->contChanging != 0) {
+    if (((SinglePlayWork *)self)->formationNo != 0) {
         if (frameCounter.playersBound != 0) {
             Knife_Single_SinglePlay_SetContNoDirect(self, ((SinglePlayWork *)self)->contNo);
         }
@@ -42,5 +42,5 @@ void Knife_Single_SinglePlay_UpdatePause(void *self, PlayerData *player0, Player
     ((SinglePlayWork *)self)->moveObj = NULL;
     ((SinglePlayWork *)self)->objMoveMask = 0;
     ((SinglePlayWork *)self)->lockedKeys = 0;
-    *(u16 *)((u8 *)self + 0x16) = 0;
+    ((SinglePlayWork *)self)->keysOff = 0;
 }

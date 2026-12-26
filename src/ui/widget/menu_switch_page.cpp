@@ -53,14 +53,14 @@ extern "C" void Menu_SwitchPage(MenuWork *menu, const void *key, void *source, s
         menu->sub.pageLayout = (s32)LobbyMsgObj_create(&holder);
         Layout_build((NTPGLayout *)menu->sub.pageLayout, &holder, (NTFileHeader *)resource, (NTPGSource *)source);
         *(u16 *)((u8 *)menu->sub.pageLayout + 0x1c) = 0xae;
-        Menu_SetActive((MenuList *)&menu->sub.list, menu->sub.pageLayout);
+        Menu_SetActive(&menu->sub.list, menu->sub.pageLayout);
         *(s16 *)((u8 *)menu->scrollButtons + 0x1c) =
-            (*(s16 **)&menu->sub.list[4])[5];
-        RectObjPair_updateFlags(menu->scrollButtons, menu->sub.viewTop);
+            ((s16 *)menu->sub.list.layout)[5];
+        RectObjPair_updateFlags(menu->scrollButtons, menu->sub.list.viewTop);
         for (j = 0; j < 2; j++) {
             *(s16 *)((u8 *)menu->views[j] + 0x1a) =
-                (*(s16 **)&menu->sub.list[4])[5];
-            RectObjPair_setValue(menu->views[j], menu->sub.viewTop);
+                ((s16 *)menu->sub.list.layout)[5];
+            RectObjPair_setValue(menu->views[j], menu->sub.list.viewTop);
         }
     }
 

@@ -10,9 +10,9 @@ namespace Comm {
 
 // ParentInfo::getMaxPlayers() const (0x020907a0): the stored value plus one, 0 when the info is not valid
 u16 ParentInfo::getMaxPlayers(void) const {
-    if (userInfoLength >= 8) {
+    if (bssDesc.gameInfo.userGameInfoLength >= 8) {
         if (isValid()) {
-            return maxPlayersM1 + 1;
+            return getKnifeGameInfo()->maxChildren + 1;
         }
     }
     return 0;
@@ -20,9 +20,9 @@ u16 ParentInfo::getMaxPlayers(void) const {
 
 // ParentInfo::getCurrentPlayers() const (0x020907d8): the stored value plus one, 0 unless the magic is present
 u16 ParentInfo::getCurrentPlayers(void) const {
-    if (userInfoLength >= 8) {
-        if (magic == 0x464e4b) {
-            return currentPlayersM1 + 1;
+    if (bssDesc.gameInfo.userGameInfoLength >= 8) {
+        if (getKnifeGameInfo()->magic == 0x464e4b) {
+            return getKnifeGameInfo()->childCount + 1;
         }
     }
     return 0;

@@ -14,9 +14,7 @@ typedef struct EffWork {
 // Fixed point level word stored by the fade effects (level >> 12) and the state word in screenFlags + 0xf8.
 extern s32 effCount;
 extern u8 effWorks[];
-extern u8 data_0217c23c[0x1000]; // work area up to screenFlags (read up to the word at +0xfe0)
 #include "engine/screen_globals.h"
-extern s32 data_0217d334;
 
 
 EffWork *effwk_add(void);

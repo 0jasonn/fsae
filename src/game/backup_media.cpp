@@ -23,8 +23,8 @@ s32 ReadFromMedia(u8 slot, u32 *data) {
         fatStatus = Knife_fatRead(info->headerOffset, (_SAVEHEADER *)header);
         switch (fatStatus) {
         case 0:
-            readFromSaveBuffer(data, *(u16 *)&info->unk_04[2], *(u16 *)info->dataSize);
-            if (isAccordData((_SAVEHEADER *)header, data, *(u16 *)info->dataSize) != 0) {
+            readFromSaveBuffer(data, info->dataOffset, info->dataSize);
+            if (isAccordData((_SAVEHEADER *)header, data, info->dataSize) != 0) {
                 SAVE_LOAD_RESULT = 0;
                 return 0;
             }
@@ -43,8 +43,8 @@ s32 ReadFromMedia(u8 slot, u32 *data) {
         fatStatus = Knife_fatRead(info->headerOffset, (_SAVEHEADER *)header);
         switch (fatStatus) {
         case 0:
-            readFromSaveBuffer(data, *(u16 *)&info->unk_04[2], *(u16 *)info->dataSize);
-            if (isAccordData((_SAVEHEADER *)header, data, *(u16 *)info->dataSize) != 0) {
+            readFromSaveBuffer(data, info->dataOffset, info->dataSize);
+            if (isAccordData((_SAVEHEADER *)header, data, info->dataSize) != 0) {
                 Knife_mediaWrite();
                 SAVE_LOAD_RESULT = 0;
                 return 0;
@@ -60,7 +60,7 @@ s32 ReadFromMedia(u8 slot, u32 *data) {
             break;
         }
     }
-    MIi_CpuClear32(0, data, *(u16 *)info->dataSize);
+    MIi_CpuClear32(0, data, info->dataSize);
     if (SAVE_LOAD_RESULT != 6) {
         SAVE_LOAD_RESULT = FSResultToKnifeFsResult(loadResult);
     }

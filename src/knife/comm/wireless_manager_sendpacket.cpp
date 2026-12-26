@@ -15,7 +15,7 @@ void Knife_Comm_WirelessManager_setSendPacket(void *self, const void *packet) {
         return;
     }
     aids = (u16)(WM_GetConnectedAIDs() | 1);
-    *(u16 *)((u8 *)self + 0xa0) = aids;
-    *(u16 *)((u8 *)self + 0xa2) = 0;
-    MI_CpuCopy8(packet, (u8 *)self + 0xa4, (u32)(*(s32 *)((u8 *)self + 0x1cd4) - 4));
+    manager->sendAids = aids;
+    manager->sendReceived = 0;
+    MI_CpuCopy8(packet, manager->sendData, (u32)(manager->childDataSize - 4));
 }

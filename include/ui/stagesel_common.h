@@ -65,7 +65,6 @@ extern const EntityFunc tama0d_actions[];
 void func_0208b628(Entity *e);
 void SKemuriSet(Entity *e);
 extern u8 data_0212ceb4[];
-extern u8 data_0212cebf[];
 extern const u8 sword_swingSoundWeights[];
 void tama00_hajikiInit(Entity *e);
 void tama04_hajikiInit(Entity *e);

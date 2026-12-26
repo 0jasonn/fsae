@@ -9,10 +9,10 @@
 void eff_white_out_init(s32 speed) {
     EffWork *work;
 
-    *(s32 *)(data_0217c23c + 0xf50) = 0;
+    screenResources.effCount = 0;
     work = effwk_add();
     work->kind = 6;
     work->level = 0;
     work->speed = speed;
-    *(s32 *)(((u8 *)&screenFlags) + 0xf8) = work->level >> 12;
+    screenFlags.brightness = work->level >> 12;
 }

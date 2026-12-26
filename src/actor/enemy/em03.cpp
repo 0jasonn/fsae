@@ -1,6 +1,7 @@
 #include "engine/functions.h"
 #include "actor/enemy/em03.h"
 #include "global.h"
+#include "engine/player.h"
 
 // Actor em03: Em03, em03_normal, em03_damage, em03_init, em03_wait, em03_tame, em03_jumpup, em03_jumpdown,
 // em03_jumpend, em03_kuttsuki.
@@ -140,13 +141,13 @@ void em03_kuttsuki(Entity *e) {
     }
     child = e->child;
     if (child->action != 2 && child->action != 0xf && e->timer != 0) {
-        data_0212ceca[child->type * 0x94] |= 0x80;
-        data_0212cee4[child->type * 0x94] = 1;
+        playerWork[child->type].itemsBlocked |= 0x80;
+        playerWork[child->type].speedFlags = 1;
         ObjPosCopy(child, e);
         e->x.HALF.HI += em03_kuttsukiOffsets[(frameCounter.frame & 0x1c) >> 1];
         e->y.HALF.HI += em03_kuttsukiOffsets[((frameCounter.frame & 0x1c) >> 1) + 1];
         e->drawFlags.sortPriority = 3;
-    } else if (data_0212ceb2[e->type2 * 0x94] == 0) {
+    } else if (playerWork[e->type2].jumpStatus == 0) {
         e->action++;
         e->groundFxOffsetY = 2;
         e->direction = ((e->child->animationState & 6) ^ 4) << 2;
@@ -154,6 +155,6 @@ void em03_kuttsuki(Entity *e) {
         e->zVelocity = 0x1c000;
         e->iframes = 0xdc;
         e->collisionMask = 0x21ff;
-        data_0212ceca[e->child->type * 0x94] = 0;
+        playerWork[e->child->type].itemsBlocked = 0;
     }
 }

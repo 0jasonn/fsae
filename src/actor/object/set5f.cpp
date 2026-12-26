@@ -16,7 +16,6 @@ extern const EntityFunc set5f_type0Actions[]; // set5f_type0Actions, indexed by 
 #include "engine/map_state.h"
 extern s16 scrollArgs[3];
 extern const s16 trigTable[];
-extern const s16 data_020d7f58[];
 extern const s8 set5f_kudakeShake[];
 extern const s8 set5f_kudakeEffectOffsets[];
 
@@ -158,8 +157,8 @@ void type0_tenmetsu(Entity *e) {
             scrollArgs[1] = scale;
             scrollArgs[2] = 0;
             ObjAffineSet2((const KnifeObjAffineSrcData *)scrollArgs, e);
-            e->x.HALF.HI = 0x1f8 - ((data_020d7f58[0x60] * 16) >> 8) + ((trigTable[e->subtimer] * 16) >> 8);
-            e->y.HALF.HI = 0x1f8 + ((data_020d7f58[0x60] * 24) >> 8) - ((trigTable[e->subtimer] * 24) >> 8);
+            e->x.HALF.HI = 0x1f8 - ((trigTable[0x80 + 0x60] * 16) >> 8) + ((trigTable[e->subtimer] * 16) >> 8);
+            e->y.HALF.HI = 0x1f8 + ((trigTable[0x80 + 0x60] * 24) >> 8) - ((trigTable[e->subtimer] * 24) >> 8);
             e->subtimer += 3;
         } else {
             e->action = 7;

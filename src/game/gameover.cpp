@@ -41,7 +41,7 @@ void subTask_gameover_end(void) {
         subTask_free_slot(i);
     }
     subTask_free_objinfo((OBJInfo *)screenObjInfo);
-    if (((u8 *)&screenFlags)[0xd0] == 1 && (s8)((u8 *)&screenFlags)[0xd1] == 2) {
+    if (screenFlags.lobbyResult == 1 && (s8)screenFlags.lobbyNextScreen == 2) {
         return;
     }
     eff_fade_out_init(0x1000);

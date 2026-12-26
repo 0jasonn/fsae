@@ -7,9 +7,6 @@
 
 #include "engine/com_work.h"
 #include "engine/key_ring.h"
-extern u16 data_02134cd0[];
-extern u16 data_02134cf0[];
-extern u16 data_02134d10[];
 
 // frame_ack (0x02028944): a frame is acknowledged when no table entry of the players selected by byte 3 (bits 0..3) is
 // 0xc000 at the index keyRingFrame - 2. Wireless play answers with 2 at +8 unless the manager says the frame is done.
@@ -31,17 +28,17 @@ void frame_ack(void) {
         }
     }
     if (flags & 2) {
-        if (data_02134cd0[index] == 0xc000) {
+        if (keyRing[16 + index] == 0xc000) {
             ready = 0;
         }
     }
     if (flags & 4) {
-        if (data_02134cf0[index] == 0xc000) {
+        if (keyRing[2 * 16 + index] == 0xc000) {
             ready = 0;
         }
     }
     if (flags & 8) {
-        if (data_02134d10[index] == 0xc000) {
+        if (keyRing[3 * 16 + index] == 0xc000) {
             ready = 0;
         }
     }

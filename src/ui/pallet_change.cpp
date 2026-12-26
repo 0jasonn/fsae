@@ -22,13 +22,13 @@ void Knife_palletChange(KNIFE_MSGSYS *msg, u8 value) {
     } else {
         msg->palletBits = value & 0x3f;
     }
-    msg->textColor[0] = value & 0xf;
+    msg->textColor = value & 0xf;
     column = REND(msg)->offsetX / 8;
     count = 0x1e - column;
     if (msg->openMode == 2) {
         cells = &msg->cellRows[0][column];
     } else {
-        cells = &msg->cellRows[msg->lineIndex[0] << 1][column];
+        cells = &msg->cellRows[msg->lineIndex << 1][column];
     }
     if (count < 0) {
         count = 0;

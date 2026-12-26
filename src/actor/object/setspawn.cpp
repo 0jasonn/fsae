@@ -54,7 +54,7 @@ void Set_TrySpawnChild(Entity *parent, u8 tableIndex, Entity *target) {
         }
         break;
     case 0x12:
-        if (Set_Kind12Threshold[gameState.unk_49[4]] >= (Random() & 0x1f)) {
+        if (Set_Kind12Threshold[gameState.heartLevel] >= (Random() & 0x1f)) {
             record = Set_Record12Hit;
         } else {
             record = Set_Record12Miss;

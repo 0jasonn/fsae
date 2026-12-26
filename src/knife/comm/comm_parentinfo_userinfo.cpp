@@ -10,12 +10,12 @@ namespace Comm {
 
 // ParentInfo::getUserGameInfo() const (0x0209083c): the user game info block (after the header when the magic is present)
 const void *ParentInfo::getUserGameInfo(void) const {
-    if (userInfoLength >= 8) {
-        if (magic == 0x464e4b) {
-            return userGameInfo;
+    if (bssDesc.gameInfo.userGameInfoLength >= 8) {
+        if (getKnifeGameInfo()->magic == 0x464e4b) {
+            return getKnifeGameInfo() + 1;
         }
     }
-    return (const void *)&magic;
+    return bssDesc.gameInfo.userGameInfo;
 }
 
 }

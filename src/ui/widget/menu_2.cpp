@@ -59,10 +59,10 @@ s32 Menu_HandleInputB(MenuWork *menu, MenuInput *input) {
         switch (event.kind) {
         case 1:
             if (menu->sub.state != 1) {
-                menu->sub.scrollStarted = 1;
+                menu->sub.list.scrollStarted = 1;
                 menu->sub.state = 1;
             }
-            MenuList_scrollByKeys(menu->sub.list, event.a, event.b);
+            MenuList_scrollByKeys(&menu->sub.list, event.a, event.b);
             break;
         case 0:
             if (input->pressed != 0) {

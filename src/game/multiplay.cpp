@@ -50,7 +50,7 @@ void multiplay_restart(void) {
     gameState.clearState = 1;
     gameState.radarFlags &= 1;
     gameState.frameCount = 0;
-    gameState.unk_50[2] = 0;
+    gameState.battleBgmCount = 0;
     gameState.currentBgmId = 0xffff;
     if (gameState.continueFlag != 0) {
         for (i = 0; i < 4; i++) {
@@ -64,7 +64,7 @@ void multiplay_restart(void) {
             playerWork[i].nutBits.speed = (multiSaveBlock.nutBits[i] >> 4) & 3;
         }
         gameState.score = multiSaveBlock.score;
-        gameState.unk_50[0] = multiSaveBlock.unk_50;
+        gameState.reviveCount = multiSaveBlock.reviveCount;
     } else {
         for (i = 0; i < 4; i++) {
             multiSaveBlock.counters[i] = gameState.playerCounters[i];
@@ -75,7 +75,7 @@ void multiplay_restart(void) {
             multiSaveBlock.nutBits[i] = playerWork[i].nutBits.power | (playerWork[i].nutBits.defense << 2) | (playerWork[i].nutBits.speed << 4);
         }
         multiSaveBlock.score = gameState.score;
-        multiSaveBlock.unk_50 = gameState.unk_50[0];
+        multiSaveBlock.reviveCount = gameState.reviveCount;
     }
     affineSlotUsedMask = data_0212c540.flags = 0;
     markerTarget = 0;

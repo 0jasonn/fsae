@@ -12,7 +12,7 @@
 // modeSelUIView::viewWillApper() (0x020a8ff0): pushes the child view when the lobby flag is set, otherwise resets the
 // cursor and shows the mode select message
 void modeSelUIView_viewWillApper(ModeSelUIView *self) {
-    if (((u8 *)&screenFlags)[0xd0] != 0) {
+    if (screenFlags.lobbyResult != 0) {
         basedUIView_push_view(&fileSelCtrl.base, self->child);
     } else {
         self->state = 1;
@@ -67,9 +67,9 @@ s32 modeSelUIView_updateDisapper(void *selfPtr) {
     case 1:
         if (UIObject_getDurationRatio(&modeSelButtonObject) == 0x1000) {
             for (i = 0; i < 3; i++) {
-                fileSelUIObjects[(u8)i].unk_02[1] = 1;
-                fileSelUIObjects[labels[i * 2]].unk_02[1] = 1;
-                fileSelUIObjects[labels[i * 2 + 1]].unk_02[1] = 1;
+                fileSelUIObjects[(u8)i].visible = 1;
+                fileSelUIObjects[labels[i * 2]].visible = 1;
+                fileSelUIObjects[labels[i * 2 + 1]].visible = 1;
             }
             *((u8 *)self->base.parent + 0x43) = 1;
             basedUIView_pop_view(self->base.parent);

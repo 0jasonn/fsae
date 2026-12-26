@@ -13,12 +13,12 @@ namespace Knife {
 s32 i_preprocManual(void) {
     MI_CpuFill8(&knifeManual, 0, 0x40);
     knifeManual.flag3c = 1;
-    ObjRes_Init(data_02187050, *(u32 *)KnifeApp_getInstance(), 0x20);
+    ObjRes_Init(knifeManual.heap, *(u32 *)KnifeApp_getInstance(), 0x20);
     ((PowerManager *)Knife_GetPowerManager())->lockSleep();
     GX_DispOff();
     *(volatile u32 *)0x04001000 &= ~0x10000;
     mainMasterBrightness = 0;
-    *(u32 *)(((u8 *)&screenFlags) + 0xf8) = 0;
+    screenFlags.brightness = 0;
     GXx_SetMasterBrightness_((void *)0x0400006c, 0);
     GXx_SetMasterBrightness_((void *)0x0400106c, 0);
     OS_SetIrqFunction(1, i_VBlankIntr_OnManual);

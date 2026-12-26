@@ -21,7 +21,7 @@ extern "C" void Menu_UpdateBackgrounds(MenuWork *menu, s32 offset) {
     Ctrl_updateSlotsA(*(void **)((u8 *)menu + 0x344));
     Menu_applyBgScroll((MenuScrollObj *)menu->listCtrl);
     MTX_Identity22_(&matrix);
-    scroll = menu->sub.viewTop;
+    scroll = menu->sub.list.viewTop;
     zero = 0;
     y = scroll - 0x12;
     G2x_SetBGyAffine_(0x04001030, &matrix, zero, zero, offset, y);
@@ -49,6 +49,6 @@ extern "C" void Menu_UpdateBackgrounds(MenuWork *menu, s32 offset) {
     second[0] = 0xae;
     second[1] = 0x142;
     MenuList_writeRows(&menu->sub.list, second, Menu_Bg3WriteB);
-    *(s16 *)&menu->sub.unk_38e[2] = menu->sub.viewTop;
-    *(s16 *)&menu->sub.unk_38e[4] = *(s16 *)&menu->sub.unk_38e[0];
+    menu->sub.list.drawnTop = menu->sub.list.viewTop;
+    menu->sub.list.drawnBottom = menu->sub.list.viewBottom;
 }

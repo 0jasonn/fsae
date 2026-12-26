@@ -43,14 +43,13 @@ typedef struct SubtaskRadarBlock {
     SubtaskRadarStatus status; // 0x400 (work + 0x4b4)
 } SubtaskRadarBlock;
 
-// Slot block of the subtask background loader (data_0217a2f8): base and chunk object of slot c at 0x10 and 0x14
+// Slot block of the subtask background loader (screenResources.bg[2]): base and chunk object of slot c at 0x10 and 0x14
 typedef struct RadarBgBlock {
     u8 unk_00[0x10];
     void *cBase;     // 0x10
     u8 *cObj;        // 0x14: NRCS chunk, size at 0x08, data at 0x0c
 } RadarBgBlock;
 
-extern u8 data_0217a2f8[];
 extern u8 *subtaskDataTable;
 
 

@@ -26,19 +26,19 @@ void Knife_Comm_WirelessManager_appendScanResult(void *self, void *bssDesc, s32 
         if (!info.isValid()) {
             return;
         }
-        if ((info.unk_4f[0] & 1) == 0) {
+        if ((info.bssDesc.gameInfo.attribute & 1) == 0) {
             return;
         }
-        if ((info.unk_4f[0] & 2) != 0 || *(u32 *)((u8 *)&info + 0x48) != 0x800602) {
+        if ((info.bssDesc.gameInfo.attribute & 2) != 0 || info.bssDesc.gameInfo.ggid != 0x800602) {
             return;
         }
     }
-    bssid0 = info.bssid[0];
-    bssid1 = info.bssid[1];
-    bssid2 = info.bssid[2];
-    bssid3 = info.bssid[3];
-    bssid4 = info.bssid[4];
-    bssid5 = info.bssid[5];
+    bssid0 = info.bssDesc.bssid[0];
+    bssid1 = info.bssDesc.bssid[1];
+    bssid2 = info.bssDesc.bssid[2];
+    bssid3 = info.bssDesc.bssid[3];
+    bssid4 = info.bssDesc.bssid[4];
+    bssid5 = info.bssDesc.bssid[5];
     for (i = 0; i < 16; i++) {
         if (work->parents[i].emptyFlag != 0) {
             if (emptySlot < 0) {
@@ -46,7 +46,7 @@ void Knife_Comm_WirelessManager_appendScanResult(void *self, void *bssDesc, s32 
             }
         } else {
             entries = work->parents;
-            entryBssid = (u8 *)&entries[i] + 8;
+            entryBssid = entries[i].bssDesc.bssid;
             same = entryBssid[0] == bssid0 && entryBssid[1] == bssid1 && entryBssid[2] == bssid2 &&
                    entryBssid[3] == bssid3 && entryBssid[4] == bssid4 && entryBssid[5] == bssid5;
             if (same) {

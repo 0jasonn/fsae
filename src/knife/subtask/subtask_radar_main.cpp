@@ -4,6 +4,7 @@
 #include "engine/task_state.h"
 #include "engine/radar_init.h"
 #include "knife/subtask/subtask_radar_api.h"
+#include "engine/screen_globals.h"
 
 
 // subTask_radar() (0x020a6ff0): updates and draws the radar screen. Redraws the numbers on the BG data, sends it to
@@ -11,7 +12,7 @@
 // does not fit in the OAM drops out in turn) and the goal marker.
 void subTask_radar(void) {
     SubtaskRadarStatus *status = &((SubtaskRadarBlock *)((u8 *)subTaskWork + 0xb4))->status;
-    RadarBgBlock *bg = (RadarBgBlock *)data_0217a2f8;
+    RadarBgBlock *bg = (RadarBgBlock *)&screenResources.bg[2];
     s32 i;
     s32 index;
     s32 x;

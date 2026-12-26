@@ -21,7 +21,7 @@ void Knife_Comm_WirelessManager_callback_WM_StartMP(void *result) {
         return;
     }
     if (cb->kind == 10 && cb->errCode == 0) {
-        code = WM_StartDataSharing((u8 *)wm + 0x1e0, 0xc, (1 << (WM_FIELD(wm, 0x1b0, u16) + 1)) - 1, wm->childDataSize, 1);
+        code = WM_StartDataSharing(&wm->dataSharing, 0xc, (1 << (wm->parentParam.maxEntry + 1)) - 1, wm->childDataSize, 1);
         if (Knife_Comm_WirelessManager_handleResult(wm, code, 0, wmStartDataSharingName)) {
             wm->connectPhase = 1;
             wm->stateStep = wm->stateStep + 1;

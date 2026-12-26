@@ -5,7 +5,6 @@
 #include "types.h"
 
 extern const s16 trigTable[];
-extern const s16 data_020d7f58[]; // trigTable + 0x100, the second half of the sine table
 
 // Fields of the controller entity that set1st fills in.
 typedef struct Vars_Set1stHead {

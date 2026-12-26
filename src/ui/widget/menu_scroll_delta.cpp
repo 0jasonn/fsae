@@ -4,7 +4,7 @@
 extern "C" s32 MenuList_scrollBy(MenuList *list, s32 delta) {
     s32 changed = 0;
 
-    if (list->active != 0 && list->drawnTop < list->drawnBottom) {
+    if (list->layout != 0 && list->drawnTop < list->drawnBottom) {
         s32 count = Menu_CountItems(list);
         if (count > list->viewHeight) {
             if (delta < 0) {

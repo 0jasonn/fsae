@@ -10,7 +10,7 @@
 // SinglePlay::Initialize; the inline destructor runs Initialize again.
 typedef struct SinglePlayObject {
     u8 contNo;          // 0x00: the controlling player
-    u8 contChanging;    // 0x01
+    u8 formationNo;    // 0x01
     u8 unk_02[0x32];
     u8 logList[0xc10];  // 0x34: SinglePlayLogList
 } SinglePlayObject;

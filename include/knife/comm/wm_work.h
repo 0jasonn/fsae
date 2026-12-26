@@ -12,7 +12,6 @@
 #define WM_REG_IME (*(volatile u16 *)0x04000208)
 
 // Field of the WirelessManager at a byte offset from its start (self is the manager pointer).
-#define WM_FIELD(self, off, type) (*(type *)((u8 *)(self) + (off)))
 
 
 // Header of the SDK callback result (WMCallback): the API id, then the error code at offset 2.

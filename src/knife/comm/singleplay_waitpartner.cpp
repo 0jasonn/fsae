@@ -11,8 +11,8 @@ void Knife_Single_SinglePlay_UpdateWaitPartner(void *self, PlayerData *player0, 
 
     player1->nutBits.speedShift = 0;
     player0->nutBits.speedShift = player1->nutBits.speedShift;
-    ((SinglePlayWork *)self)->warpCounts[0] = 0;
-    ((SinglePlayWork *)self)->warpCounts[1] = 0;
+    ((SinglePlayWork *)self)->stopWarpCount = 0;
+    ((SinglePlayWork *)self)->warpZoneCount = 0;
     ((SinglePlayWork *)self)->warpPlayerMask = 0;
     ((SinglePlayWork *)self)->warpId = 0;
     ((SinglePlayWork *)self)->unk_0c = 0;
@@ -47,7 +47,7 @@ void Knife_Single_SinglePlay_UpdateWaitPartner(void *self, PlayerData *player0, 
             }
         }
     }
-    *(u16 *)((u8 *)self + 0x14) = 0x1000;
+    ((SinglePlayWork *)self)->keysOn = 0x1000;
     player1->velY = 0;
     player1->velX = 0;
     player1->paletteBits.bind |= 1;

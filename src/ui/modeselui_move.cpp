@@ -32,8 +32,8 @@ void modeSelUIView_move(ModeSelUIView *self, s32 step) {
         for (i = 0; i < 3; i++) {
             b = &fileSelUIObjects[order.ids[2 * i + 1]];
             a = &fileSelUIObjects[order.ids[2 * i]];
-            a->unk_02[1] = 1;
-            b->unk_02[1] = 1;
+            a->visible = 1;
+            b->visible = 1;
             a->durationFP = zero;
             y = modeSelButtonPos[2 * i + 1];
             x = modeSelButtonPos[2 * i] << 12;

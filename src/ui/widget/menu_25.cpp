@@ -9,12 +9,12 @@
 
 // Menu_CopyViewState (0x020be70c): fills the view state of dst from the list (the rectangle through Menu_GetRect).
 void Menu_CopyViewState(MenuList *list, MenuViewState *dst) {
-    Menu_GetRect((s16 *)dst, list->active);
+    Menu_GetRect((s16 *)dst, list->layout);
     dst->buffer = list->buffer;
     dst->bufferWidth = list->bufferWidth;
     dst->bufferHeight = list->bufferHeight;
     dst->textSources = list->textSources;
-    dst->layout = list->active;
+    dst->layout = list->layout;
 }
 
 // Menu_SyncListRect (0x020be750): when the list is active, reads its rectangle (Work21_clear), copies the view state
@@ -22,12 +22,12 @@ void Menu_CopyViewState(MenuList *list, MenuViewState *dst) {
 void Menu_SyncListRect(MenuList *list) {
     MenuViewState state;
 
-    if (list->active == 0) {
+    if (list->layout == 0) {
         return;
     }
     Work21_clear(&state);
     Menu_CopyViewState(list, &state);
-    lobby_callWithZeroPos((void *)list->active, &state);
+    lobby_callWithZeroPos((void *)list->layout, &state);
 }
 
 // Stack block of the function: the frame holds 0x18 more bytes below the view state and nothing reads them (a plain
@@ -49,7 +49,7 @@ void Menu_SyncScrollRect(void *obj) {
     s16 width;
     s16 height;
 
-    if (list->active == 0) {
+    if (list->layout == 0) {
         return;
     }
     Work21_clear(&scratch.state);
@@ -77,7 +77,7 @@ void Menu_SyncScrollRect(void *obj) {
     scratch.state.fill[1] = top;
     scratch.state.fill[2] = width;
     scratch.state.fill[3] = height;
-    lobby_stepAndCall((void *)list->active, &scratch.state);
+    lobby_stepAndCall((void *)list->layout, &scratch.state);
     MenuList_fillBelowContent(list, &scratch.state);
 }
 #pragma opt_propagation reset

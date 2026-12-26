@@ -33,7 +33,7 @@ void Knife_Comm_WirelessManager_update_idle2parent(void *self) {
             return;
         } else {
             ret = Knife_Comm_WirelessManager_handleResult(
-                self, WM_SetParentParameter((void *)Knife_Comm_WirelessManager_callback_WM_StepTimer2, (u8 *)self + 0x1a0), 0,
+                self, WM_SetParentParameter((void *)Knife_Comm_WirelessManager_callback_WM_StepTimer2, &wm->parentParam), 0,
                 wmSetParentParameterName);
             if (ret != 0) {
                 wm->stateStep = 2;

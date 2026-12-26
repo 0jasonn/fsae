@@ -21,9 +21,9 @@ void Knife_Comm_WirelessManager_update_parent(void *self) {
     wm = (WirelessManagerWork *)self;
     switch (wm->stateStep) {
     case 0:
-        MI_CpuFill8((u8 *)self + 0x1c5c, 0, 0x40);
+        MI_CpuFill8(wm->sharedData, 0, 0x40);
         wm->receivedAidMask = 0;
-        result = WM_StepDataSharing((u8 *)self + 0x1e0, (u8 *)self + 0xa0, (u8 *)self + 0xac0);
+        result = WM_StepDataSharing(&wm->dataSharing, &wm->sendAids, &wm->recvData);
         ret = Knife_Comm_WirelessManager_handleResult(self, result, 0, wmParentDataSharingName);
         if (ret == 0) {
             wm->stateStep = 1;
@@ -33,10 +33,10 @@ void Knife_Comm_WirelessManager_update_parent(void *self) {
             wm->noDataFlag = 1;
             return;
         }
-        wm->receivedAidMask = *(u16 *)((u8 *)self + 0xac2);
-        for (i = 0; i < WM_FIELD(self, 0x1b0, u16) + 1; i++) {
+        wm->receivedAidMask = wm->recvData.sentBitmap;
+        for (i = 0; i < wm->parentParam.maxEntry + 1; i++) {
             if (wm->receivedAidMask & (1 << i)) {
-                wm->sharedData[i] = (u32)WM_GetSharedDataAddress((u8 *)self + 0x1e0, (u8 *)self + 0xac0, i);
+                wm->sharedData[i] = (u32)WM_GetSharedDataAddress(&wm->dataSharing, &wm->recvData, i);
             }
         }
         return;

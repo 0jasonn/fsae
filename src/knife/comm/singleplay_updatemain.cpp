@@ -15,18 +15,18 @@ void Knife_Single_SinglePlay_Update(void *self, PlayerData *player0, PlayerData 
         player0->entity->y.HALF.HI -= player0->yOffset;
         player1->entity->y.HALF.HI -= player1->yOffset;
     }
-    pair.prevKeysOn = *(u16 *)((u8 *)self + 0x14);
+    pair.prevKeysOn = ((SinglePlayWork *)self)->keysOn;
     pair.heldKeys = held;
     pair.pressedKeys = pressed;
-    *(u16 *)((u8 *)self + 0x14) = 0;
-    *(u16 *)((u8 *)self + 0x16) = 0;
-    ((SinglePlayWork *)self)->formationChanging = 0;
+    ((SinglePlayWork *)self)->keysOn = 0;
+    ((SinglePlayWork *)self)->keysOff = 0;
+    ((SinglePlayWork *)self)->inFormation = 0;
     ((SinglePlayWork *)self)->flags07 = 0;
     if (Knife_Single_SinglePlay_CheckCommand(self, player0, player1)) {
         Knife_Single_SinglePlay_UpdateCommand(self, player0, player1);
     }
     if (((SinglePlayWork *)self)->flags07 & 4) {
-        *(u16 *)((u8 *)self + 0x18) = held;
+        ((SinglePlayWork *)self)->formationKeys = held;
     }
     Knife_Single_SinglePlay_SinglePlayWork_Initialize(&pair, ((SinglePlayWork *)self)->contNo, player0, player1);
 
@@ -53,7 +53,7 @@ void Knife_Single_SinglePlay_Update(void *self, PlayerData *player0, PlayerData 
         ((SinglePlayWork *)self)->prevActions[1] = player1->entity->action;
     }
 
-    if (((SinglePlayWork *)self)->contChanging != 0) {
+    if (((SinglePlayWork *)self)->formationNo != 0) {
         Knife_Single_SinglePlay_UpdateMovePartner(self, &pair);
         if (pair.player1->floorIgnoreTimer == 0) {
             u8 action = pair.entity0->action;
@@ -75,5 +75,5 @@ void Knife_Single_SinglePlay_Update(void *self, PlayerData *player0, PlayerData 
         player1->entity->y.HALF.HI += player1->yOffset;
     }
     ((SinglePlayWork *)self)->lockedKeys &= held;
-    *(u16 *)((u8 *)self + 0x16) |= ((SinglePlayWork *)self)->lockedKeys;
+    ((SinglePlayWork *)self)->keysOff |= ((SinglePlayWork *)self)->lockedKeys;
 }

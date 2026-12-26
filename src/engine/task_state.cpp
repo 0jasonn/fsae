@@ -41,14 +41,14 @@ void exit(s32 flag) {
 // Takes lock region 0 (recursive for the owning thread), runs the atexit functions from the last one back, releases the
 // lock, runs the console exit function and flushes all streams.
 void __exit(s32 flag) {
-    if (OS_TryLockMutex(&Task_LockMutex) == 0) {
+    if (OS_TryLockMutex(&Task_LockMutex[0]) == 0) {
         Task_LockOwnerTag[0] = OSi_ThreadInfo.current->id;
         Task_LockDepth[0] = 1;
     } else {
         if (Task_LockOwnerTag[0] == OSi_ThreadInfo.current->id) {
             Task_LockDepth[0] += 1;
         } else {
-            OS_LockMutex(&Task_LockMutex);
+            OS_LockMutex(&Task_LockMutex[0]);
             Task_LockOwnerTag[0] = OSi_ThreadInfo.current->id;
             Task_LockDepth[0] = 1;
         }
@@ -58,7 +58,7 @@ void __exit(s32 flag) {
     }
     Task_LockDepth[0] -= 1;
     if (Task_LockDepth[0] == 0) {
-        OS_UnlockMutex(&Task_LockMutex);
+        OS_UnlockMutex(&Task_LockMutex[0]);
     }
     if (mslExitState.consoleExit != NULL) {
         mslExitState.consoleExit();

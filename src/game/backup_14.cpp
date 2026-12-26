@@ -19,20 +19,20 @@ s32 Knife_WriteToMedia(u8 slot, const u32 *data) {
 
     info = getEepInfo(7);
     magic = 0x54463453;
-    checksum = CalcChecksum((const u16 *)&magic, 4) + CalcChecksum((const u16 *)&multiSioSelect, *(const u16 *)info);
+    checksum = CalcChecksum((const u16 *)&magic, 4) + CalcChecksum((const u16 *)&multiSioSelect, info->dataSize);
     header[0] = checksum;
     header[1] = 0x10000 - checksum;
-    writeToSaveBuffer(&multiSioSelect, *(const u16 *)((u8 *)info + 6), *(const u16 *)info);
-    writeToSaveBuffer(header, *(const u16 *)((u8 *)info + 2), 8);
+    writeToSaveBuffer(&multiSioSelect, info->dataOffset, info->dataSize);
+    writeToSaveBuffer(header, info->headerOffset, 8);
 
     if (slot != 7) {
         info = getEepInfo(slot);
         magic = 0x54463453;
-        checksum = CalcChecksum((const u16 *)&magic, 4) + CalcChecksum((const u16 *)data, *(const u16 *)info);
+        checksum = CalcChecksum((const u16 *)&magic, 4) + CalcChecksum((const u16 *)data, info->dataSize);
         header[0] = checksum;
         header[1] = 0x10000 - checksum;
-        writeToSaveBuffer((const void *)data, *(const u16 *)((u8 *)info + 6), *(const u16 *)info);
-        writeToSaveBuffer(header, *(const u16 *)((u8 *)info + 2), 8);
+        writeToSaveBuffer((const void *)data, info->dataOffset, info->dataSize);
+        writeToSaveBuffer(header, info->headerOffset, 8);
     }
     result = FSResultToKnifeFsResult(Knife_mediaWrite());
     SAVE_LOAD_RESULT = result;

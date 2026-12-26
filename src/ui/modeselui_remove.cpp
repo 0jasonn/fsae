@@ -14,7 +14,7 @@
 #define CTRL (&fileSelCtrl)
 
 static inline void showObject(UIObject *obj, s32 x, s32 y) {
-    obj->unk_02[1] = 1;
+    obj->visible = 1;
     obj->durationFP = 0;
     obj->pos.x = x << 12;
     obj->pos.y = y << 12;
@@ -26,7 +26,7 @@ static inline void finishRemove(ModeSelUIView *self, s32 x, s32 y, s32 duration)
 }
 
 static inline void setRowVisible(u8 index, u8 visible) {
-    fileSelUIObjects[index].unk_02[1] = visible;
+    fileSelUIObjects[index].visible = visible;
 }
 
 // modeSelUIView::updateRemove() (0x020aa4ac): the confirmation screen for removing a file (step is the state,
@@ -43,13 +43,13 @@ s32 modeSelUIView_updateRemove(void *selfPtr) {
     case 0:
         for (i = 0; i < 2; i++) {
             UIObject *obj = &fileSelUIObjects[pairs.pair[i][0]];
-            obj->unk_02[1] = 1;
+            obj->visible = 1;
             obj->durationFP = 0;
             obj->pos.x = modeSelRemoveYesNoPos[i].x << 12;
             obj->pos.y = (modeSelRemoveYesNoPos[i].y + 0x40) << 12;
             UIObject_movePos(obj, modeSelRemoveYesNoPos[i].x << 12, modeSelRemoveYesNoPos[i].y << 12, sPanelMoveFrames, ANIMATION_CURVE_EASE_OUT);
             obj = &fileSelUIObjects[pairs.pair[i][1]];
-            obj->unk_02[1] = 1;
+            obj->visible = 1;
             obj->durationFP = 0;
             obj->pos.x = modeSelRemoveYesNoPos[i].x << 12;
             obj->pos.y = (modeSelRemoveYesNoPos[i].y + 0x40) << 12;
@@ -93,8 +93,8 @@ s32 modeSelUIView_updateRemove(void *selfPtr) {
                     setRowVisible(labels.ids[k * 2 + 1], 0);
                     setRowVisible(k, 0);
                 }
-                CTRL->uiObjects[31].unk_02[1] = 0;
-                CTRL->uiObjects[23].unk_02[1] = 0;
+                CTRL->uiObjects[31].visible = 0;
+                CTRL->uiObjects[23].visible = 0;
             }
             break;
         }

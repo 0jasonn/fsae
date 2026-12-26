@@ -6,7 +6,7 @@
 
 // Knife::Comm::WirelessIcon (0x0209a660 to 0x0209a7c0). Field names are provisional.
 typedef struct WirelessIcon {
-    u8 vtbl[4];
+    const void *vtbl;
     u8 enabled;      // 0x04: set by initialize, cleared by finalize
     u8 colorMode;       // 0x05
     u8 unk_06;       // 0x06
@@ -23,7 +23,7 @@ extern "C" BOOL Knife_Comm_WirelessIcon_updateObj(const WirelessIcon *self, GXOa
 
 // Knife::Comm::ChildInfo (0x0209a818 to 0x0209a890). Field names are provisional.
 typedef struct ChildInfo {
-    u8 vtbl[4];
+    const void *vtbl;
     u8 flag04;       // 0x04: cleared by setup, set by cleanup
     u8 bytes05[6];   // 0x05: copied from the first source
     u8 unk_0b;

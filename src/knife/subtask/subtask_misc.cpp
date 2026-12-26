@@ -11,5 +11,5 @@
 void subtask_dma_oam(void) {
     OamRing_Flush((OamRing *)&screenResources);
     OamRing_Clear((OamRing *)&screenResources);
-    *(u32 *)(*(u8 **)(((u8 *)&screenFlags) + 0x10c) + 0x460) = 0;
+    *(u32 *)((u8 *)screenFlags.work + 0x460) = 0;
 }

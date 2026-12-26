@@ -11,10 +11,6 @@ typedef struct SubtaskBgOffset {
 } SubtaskBgOffset;
 
 extern "C" {
-extern SubtaskBgOffset data_0217d314;
-extern SubtaskBgOffset data_0217d31c;
-extern SubtaskBgOffset data_0217d324;
-extern SubtaskBgOffset data_0217d32c;
 
 // Each scrolls one background back to the origin.
 void subTaskSetBG0Offset_reset(void);

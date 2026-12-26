@@ -95,7 +95,7 @@ void ending_link_init(void) {
         e->drawFlags.sortPriority = slot;
     }
     {
-        Entity *selected = playerWork[gameState.unk_50[3]].entity;
+        Entity *selected = playerWork[gameState.endingPlayer].entity;
         u8 prevB0 = selected->drawFlags.sortPriority;
         selected->drawFlags.sortPriority = 3;
         playerWork[0].entity->drawFlags.sortPriority = prevB0;
@@ -527,7 +527,7 @@ void finale_init(void) {
     player->spriteSettings.oamPriority = 2;
     player->groundFxOffsetY = 3;
     player->drawFlags.shadowMode = 1;
-    player->spriteSettings.palette = gameState.unk_50[3] + 7;
+    player->spriteSettings.palette = gameState.endingPlayer + 7;
     player->spriteSettings.basePalette = player->spriteSettings.palette;
     GetNPC(0x5d, 0, 0);
     npc = npcWorks[0].entity;
@@ -737,5 +737,5 @@ void selectEndingLink(void) {
     do {
         index = (index + 1) % gameState.playerCount;
     } while (ranking_getKey(index) != 0);
-    gameState.unk_50[3] = 0;
+    gameState.endingPlayer = 0;
 }

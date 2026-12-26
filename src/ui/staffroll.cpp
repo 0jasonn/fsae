@@ -51,10 +51,10 @@ void subTask_staffroll_init(void) {
     subTaskSetBG1Offset_reset();
     subTaskSetBG2Offset_reset();
     subTaskSetBG3Offset_reset();
-    *(s32 *)(((u8 *)&screenFlags) + 0xfc) = 0;
-    *(s32 *)(((u8 *)&screenFlags) + 0x100) = 0;
-    *(s32 *)(((u8 *)&screenFlags) + 0x104) = 0x1f;
-    *(s32 *)(((u8 *)&screenFlags) + 0x108) = 0x1f;
+    screenFlags.blendPlane1 = 0;
+    screenFlags.blendPlane2 = 0;
+    screenFlags.blendEv1 = 0x1f;
+    screenFlags.blendEv2 = 0x1f;
     MI_CpuFill(screen, 0, 0x800);
     DC_FlushRange(screen, 0x800);
     GXS_LoadBG0Scr(screen, 0, 0x800);
@@ -86,7 +86,7 @@ void subTask_staffroll_init(void) {
     sStaffRollReady = 1;
     sStaffRollFadeStep = 0;
     sStaffRollFade = 0;
-    *(s32 *)(((u8 *)&screenFlags) + 0xf8) = 0;
+    screenFlags.brightness = 0;
     SetResourceCallback((void *)subtask_resourceCtrlCallback);
 }
 
@@ -221,7 +221,7 @@ void subTask_staffroll_cutout(void) {
 
     zero = 0;
     sStaffRollFadeStep = zero;
-    *(s32 *)(((u8 *)&screenFlags) + 0xf8) = zero - 0x10;
+    screenFlags.brightness = zero - 0x10;
 }
 #pragma opt_propagation reset
 

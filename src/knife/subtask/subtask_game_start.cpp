@@ -26,8 +26,8 @@
 
 // subTask_game_start_reload (0x020c70ac): sets the state bytes of the subtask (1 and 2)
 void subTask_game_start_reload(void) {
-    ((u8 *)&screenFlags)[0xd0] = 1;
-    ((u8 *)&screenFlags)[0xd1] = 2;
+    screenFlags.lobbyResult = 1;
+    screenFlags.lobbyNextScreen = 2;
 }
 
 // subTask_game_start_init_vram (0x020c70c8): clears the work counters, resets the BG offsets, assigns the sub screen
@@ -52,15 +52,15 @@ void subTask_game_start_init_vram(s32 mode) {
     *(volatile u16 *)0x0400100c = (*(volatile u16 *)0x0400100c & ~3) | 2;
     *(volatile u16 *)0x0400100e = (*(volatile u16 *)0x0400100e & ~3) | 3;
     if (mode == 0) {
-        *(u32 *)(((u8 *)&screenFlags) + 0xfc) = 4;
-        *(u32 *)(((u8 *)&screenFlags) + 0x100) = 0x3e;
-        *(u32 *)(((u8 *)&screenFlags) + 0x104) = 0xa;
-        *(u32 *)(((u8 *)&screenFlags) + 0x108) = 6;
+        screenFlags.blendPlane1 = 4;
+        screenFlags.blendPlane2 = 0x3e;
+        screenFlags.blendEv1 = 0xa;
+        screenFlags.blendEv2 = 6;
     } else {
-        *(u32 *)(((u8 *)&screenFlags) + 0xfc) = 0;
-        *(u32 *)(((u8 *)&screenFlags) + 0x100) = 0;
-        *(u32 *)(((u8 *)&screenFlags) + 0x104) = 0x1f;
-        *(u32 *)(((u8 *)&screenFlags) + 0x108) = 0x1f;
+        screenFlags.blendPlane1 = 0;
+        screenFlags.blendPlane2 = 0;
+        screenFlags.blendEv1 = 0x1f;
+        screenFlags.blendEv2 = 0x1f;
     }
 }
 
@@ -246,7 +246,7 @@ void subTask_game_start(void) {
     if (WORK->phase >= 0x1f && screenResources.sprites[0].animStep == 0 && taskSubStep >= 3) {
         if ((keysPressed & 1) != 0) {
             screenResources.slots[0].frameCount = 1;
-            CELLS[3].unk_02[1] = 0;
+            CELLS[3].visible = 0;
             SoundReq(0x3e);
         } else if ((keysPressed & 0x40) != 0 && screenResources.gameStartChoice > 0) {
             screenResources.gameStartChoice = 0;

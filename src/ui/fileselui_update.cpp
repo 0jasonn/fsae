@@ -103,9 +103,9 @@ void fileSelUIView_update(FileSelUIView *self) {
                     }
                     for (i = 0; i < 3; i++) {
                         if (i != (s8)self->cursor) {
-                            fileSelUIObjects[(u8)i].unk_02[1] = 0;
-                            fileSelUIObjects[rows.ids[i * 2]].unk_02[1] = 0;
-                            fileSelUIObjects[rows.ids[i * 2 + 1]].unk_02[1] = 0;
+                            fileSelUIObjects[(u8)i].visible = 0;
+                            fileSelUIObjects[rows.ids[i * 2]].visible = 0;
+                            fileSelUIObjects[rows.ids[i * 2 + 1]].visible = 0;
                         }
                     }
                     basedUIView_push_view((basedUIView *)self, self->modeSelView);
@@ -131,8 +131,8 @@ void fileSelUIView_update(FileSelUIView *self) {
         break;
     case 0xf:
         if (fileSelUIView_moveOut_wait(self)) {
-            ((u8 *)&screenFlags)[0xd0] = 1;
-            ((u8 *)&screenFlags)[0xd1] = 1;
+            screenFlags.lobbyResult = 1;
+            screenFlags.lobbyNextScreen = 1;
             data_021806f0[0x53e] = 0x83;
             knife_title_dialogDelete();
         }

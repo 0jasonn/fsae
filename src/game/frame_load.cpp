@@ -23,14 +23,14 @@ void FrameLoad_Select(void) {
     }
     gameState.active = (frame->roomNo == 4) ? 1 : 0;
     areaInfoTables[0] = frame->infoRows;
-    gameState.unk_49[3] = frame->unk_02[1];
+    gameState.keyPartFlags = frame->keyPartFlags;
     MPlayerSet(frame);
     MultiRoomInit(frame->roomNo);
     FrameSet(frame->frameNo);
     areaOrigins[1] = 0;
     areaOrigins[0] = areaOrigins[1];
-    areaOrigins[2] = frame->unk_02[2] << 4;
-    areaOrigins[3] = frame->unk_02[3] << 4;
+    areaOrigins[2] = frame->partPos[0] << 4;
+    areaOrigins[3] = frame->partPos[1] << 4;
     if (GetInfoAdrs(0, 0) != 0) {
         MultiEventSet((u16 *)GetInfoAdrs(0, 0), 0, 0, 0);
     }

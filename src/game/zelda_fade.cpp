@@ -45,7 +45,7 @@ void zelda_fade(void) {
         }
         frameCounter.frame++;
     } else {
-        gameState.unk_50[1] = zero;
+        gameState.isPinch = zero;
         BgmSet();
         StopEffectWindow();
         taskStep++;

@@ -46,10 +46,6 @@ extern u8 titleSetTable[];
 #include "game/keyread.h"
 extern u8 titleDialogBuffer[];
 extern const u8 titleDialogData[];
-extern s8 data_0216fcfc[];
-extern s8 data_0216fcfd[];
-extern s8 data_0216fcfe[];
-extern s8 data_0216fcff[];
 
 extern const u8 spawnList_0537bc_set[];
 extern const u8 spawnList_0537bc_clear[];

@@ -12,8 +12,8 @@ s32 Menu_HandleDrag(MenuWork *menu, const MenuInput *input) {
     s16 direction;
     s32 velocity;
 
-    if (((MenuList *)menu->sub.list)->active == 0 ||
-        Menu_IsOverflow((MenuList *)menu->sub.list, (s32)input) == 0) {
+    if (menu->sub.list.layout == 0 ||
+        Menu_IsOverflow(&menu->sub.list, (s32)input) == 0) {
         return 0;
     }
 
@@ -21,13 +21,13 @@ s32 Menu_HandleDrag(MenuWork *menu, const MenuInput *input) {
         menu->sub.isDragging = input->y < Ctrl_getFlagAdValue(menu->listCtrl);
         if (menu->sub.isDragging != 0) {
             menu->sub.dragStartY = input->y;
-            menu->sub.dragStartScroll = menu->sub.viewTop;
+            menu->sub.dragStartScroll = menu->sub.list.viewTop;
             menu->sub.dragLastY = menu->sub.dragStartY;
             menu->sub.dragDirection = 0;
             menu->sub.dragTurnY = menu->sub.dragStartY;
             Menu_ClearSlots(menu);
             menu->sub.state = 3;
-            menu->sub.scrollStarted = 1;
+            menu->sub.list.scrollStarted = 1;
             return 1;
         }
     }
@@ -62,9 +62,9 @@ s32 Menu_HandleDrag(MenuWork *menu, const MenuInput *input) {
                         menu->sub.dragDirection = (s16)direction;
                         menu->sub.dragStartY = menu->sub.dragTurnY +
                             (menu->sub.dragDeltas[0] < 0 ? -3 : 3);
-                        menu->sub.dragStartScroll = menu->sub.viewTop;
+                        menu->sub.dragStartScroll = menu->sub.list.viewTop;
                         menu->sub.dragTurnY = (s16)delta;
-                        menu->sub.scrollStarted = 1;
+                        menu->sub.list.scrollStarted = 1;
                     }
                 } else {
                     menu->sub.dragTurnY = (s16)delta;
@@ -73,14 +73,14 @@ s32 Menu_HandleDrag(MenuWork *menu, const MenuInput *input) {
 
             next = menu->sub.dragStartScroll +
                 menu->sub.dragStartY - delta;
-            limit = Menu_CountItems((MenuList *)menu->sub.list) - 0x142;
+            limit = Menu_CountItems(&menu->sub.list) - 0x142;
             if (next < 0) {
                 next = 0;
             }
             if (next <= limit) {
                 limit = next;
             }
-            ((MenuList *)menu->sub.list)->targetTop = (s16)limit;
+            menu->sub.list.targetTop = (s16)limit;
             menu->sub.dragLastY = input->y;
             return 1;
         }
@@ -115,16 +115,16 @@ s32 Menu_HandleDrag(MenuWork *menu, const MenuInput *input) {
         s32 limit;
         s32 next;
 
-        limit = Menu_CountItems((MenuList *)menu->sub.list) - 0x142;
+        limit = Menu_CountItems(&menu->sub.list) - 0x142;
         velocity = menu->sub.flingVelocity;
-        next = menu->sub.viewTop - velocity / 16;
+        next = menu->sub.list.viewTop - velocity / 16;
         if (next < 0) {
             next = 0;
         }
         if (next <= limit) {
             limit = next;
         }
-        ((MenuList *)menu->sub.list)->targetTop = (s16)limit;
+        menu->sub.list.targetTop = (s16)limit;
 
         s32 value = menu->sub.flingVelocity;
         s32 negative = value < 0;
@@ -136,7 +136,7 @@ s32 Menu_HandleDrag(MenuWork *menu, const MenuInput *input) {
             magnitude = -magnitude;
         }
         menu->sub.flingVelocity = (s16)magnitude;
-        if (menu->sub.viewTop == ((MenuList *)menu->sub.list)->targetTop) {
+        if (menu->sub.list.viewTop == menu->sub.list.targetTop) {
             menu->sub.flingVelocity = 0;
         }
     }

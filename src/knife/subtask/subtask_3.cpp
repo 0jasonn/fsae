@@ -5,7 +5,6 @@
 
 // Subtask wallpaper end and transfer queue entries, 0x0209d9cc to 0x0209da9c.
 
-extern ScreenTransfer data_0217d1b8[];
 
 // subTask_wall_paper_end (0x0209d9cc)
 void subTask_wall_paper_end(void) {
@@ -18,7 +17,7 @@ void subTask_wall_paper_end(void) {
     subTask_free_objinfo((OBJInfo *)screenObjInfo);
     Knife_Message_CleanupTextRenderer();
     subTaskSendStop();
-    if (((u8 *)&screenFlags)[0xd0] == 1 && (s8)((u8 *)&screenFlags)[0xd1] == 2) {
+    if (screenFlags.lobbyResult == 1 && (s8)screenFlags.lobbyNextScreen == 2) {
         return;
     }
     eff_fade_out_init(0x1000);
@@ -27,7 +26,7 @@ void subTask_wall_paper_end(void) {
 // subTask_wallpaper_request (0x0209da28): bumps the frame counter at +0x52c of the object in screenFlags + 0x10c
 // and redraws the status wallpaper with mode 2.
 void subTask_wallpaper_request(void) {
-    u8 *state = *(u8 **)(((u8 *)&screenFlags) + 0x10c);
+    u8 *state = (u8 *)screenFlags.work;
 
     *(u32 *)(state + 0x52c) += 1;
     subtask_draw_status_wallpaper(0, 2);
@@ -35,7 +34,7 @@ void subTask_wallpaper_request(void) {
 
 // subTaskSendStopScr (0x0209da54): clears the single request of index.
 void subTaskSendStopScr(s16 index) {
-    ScreenTransfer *entry = &data_0217d1b8[index];
+    ScreenTransfer *entry = &screenResources.bgScreen[index];
     entry->size = 0;
     entry->offset = 0;
     entry->src = 0;
@@ -43,7 +42,7 @@ void subTaskSendStopScr(s16 index) {
 
 // subTaskSendScr (0x0209da7c): sets the single request of index.
 void subTaskSendScr(s16 index, void *data, u32 offset, u32 size) {
-    ScreenTransfer *entry = &data_0217d1b8[index];
+    ScreenTransfer *entry = &screenResources.bgScreen[index];
     entry->size = size;
     entry->offset = offset;
     entry->src = data;

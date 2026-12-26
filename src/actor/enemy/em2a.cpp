@@ -3,6 +3,7 @@
 #include "global.h"
 #include "actor/object/em2a_core.h"
 #include "engine/local_player_index.h"
+#include "engine/player.h"
 
 // Actor em2a: em02_div, em2a_setPlayerState, Em2a, em2a_init, em2a_demowait, em2a_jumpmove2, em2a_move2land, em2a_move,
 // em2a_move3, em2a_move3wait, em2a_boyon, em2a_buttobi, em2a_buttobiwait, em2a_ice, em2a_coreapperwait,
@@ -616,8 +617,8 @@ void em2a_core(Entity *e) {
                 case 0:
                     break;
                 case 0x10:
-                    data_0212cebc[e->contactedEntity->type * 0x94] = 6;
-                    data_0212cee8[e->contactedEntity->type * 0x94] = 1;
+                    playerWork[e->contactedEntity->type].state = 6;
+                    playerWork[e->contactedEntity->type].stateTimer = 1;
                 case 4:
                 case 8:
                 case 0xc:

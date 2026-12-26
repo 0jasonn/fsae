@@ -38,8 +38,8 @@ void fileSelUIView_move(void *self, s32 mode) {
 
     switch (mode) {
     case 0:
-        CTRL->uiObjects[4].unk_02[1] = 1;
-        CTRL->uiObjects[23].unk_02[1] = 1;
+        CTRL->uiObjects[4].visible = 1;
+        CTRL->uiObjects[23].visible = 1;
         UIObject_setPos(&CTRL->uiObjects[54], fileSelTitlePos.x, fileSelTitlePos.y);
         UIObject_setPos(&CTRL->uiObjects[55], fileSelTitlePos.x - 0x100, fileSelTitlePos.y);
         UIObject_setPos(&CTRL->uiObjects[56], fileSelTitlePos.x - 0x100, fileSelTitlePos.y);
@@ -53,9 +53,9 @@ void fileSelUIView_move(void *self, s32 mode) {
             UIObject *labelObj = &fileSelUIObjects[(u8)i];
             UIObject *rowObj = &fileSelUIObjects[rows.ids[i * 2]];
             UIObject *nameObj = &fileSelUIObjects[rows.ids[i * 2 + 1]];
-            labelObj->unk_02[1] = 1;
-            rowObj->unk_02[1] = 1;
-            nameObj->unk_02[1] = 1;
+            labelObj->visible = 1;
+            rowObj->visible = 1;
+            nameObj->visible = 1;
             labelObj->durationFP = 0;
             labelObj->pos.x = (fileSelLabelPos[i].x + 0x100) << 12;
             labelObj->pos.y = fileSelLabelPos[i].y << 12;

@@ -3,7 +3,7 @@
 #include "knife/comm/singleplay.h"
 
 // Knife::Single::SinglePlay::GetInstance() (0x02093b5c): the first call builds the static instance (singlePlayInstance): its
-// log list (data_02178e28) first, then Initialize, registers its destructor and sets the done bit (bit 0 of the flags word
+// log list (singlePlayInstance + 0x34) first, then Initialize, registers its destructor and sets the done bit (bit 0 of the flags word
 // at +4 of the guard object data_02178de0).
 
 extern "C" {
@@ -19,13 +19,12 @@ typedef struct StaticGuard {
 extern StaticGuard data_02178de0;
 extern u8 singlePlayDtorNode[];
 extern u8 singlePlayInstance[];
-extern u8 data_02178e28[];
 
 u8 *Knife_Single_SinglePlay_GetInstance(void) {
     u8 *instance;
 
     if ((data_02178de0.flags & 1) == 0) {
-        Knife_Single_SinglePlay_SinglePlayLogList_SinglePlayLogList(data_02178e28);
+        Knife_Single_SinglePlay_SinglePlayLogList_SinglePlayLogList(singlePlayInstance + 0x34);
         instance = singlePlayInstance;
         ((void (*)(void *))Knife_Single_SinglePlay_Initialize)(instance);
         Chain_Push(instance, (void *)Knife_Single_SinglePlay_dtor_SinglePlay, singlePlayDtorNode);

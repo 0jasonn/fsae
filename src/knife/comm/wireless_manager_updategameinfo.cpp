@@ -23,13 +23,13 @@ BOOL Knife_Comm_WirelessManager_updateUserGameInfo(void *self) {
         return FALSE;
     }
     wm->gameInfo.magic = 0x464e4b;
-    wm->gameInfo.maxChildren = wm->maxChildren;
+    wm->gameInfo.maxChildren = wm->parentParam.maxEntry;
     linkLevel = Knife_Comm_WirelessManager_getLinkLevel(self);
     wm->gameInfo.childCount = linkLevel - 1;
-    isFlag = wm->entryEnabled;
+    isFlag = wm->parentParam.entryFlag;
     paramD = wm->tgid;
     flag = isFlag != 0;
-    paramA = wm->userGameInfoSize;
+    paramA = wm->parentParam.userGameInfoLength;
     if (!Knife_Comm_WirelessManager_handleResult(self, WM_SetGameInfo(Knife_Comm_WirelessManager_callback_WM_ClearFlag, &wm->gameInfo, paramA, 0x800602, paramD, flag), 0, wmSetGameInfoName)) {
         return FALSE;
     }

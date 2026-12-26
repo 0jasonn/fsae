@@ -14,5 +14,5 @@ void Menu_Reset(MenuWork *menu) {
     self = menu;
     Ctrl_freeVirtualBlock(&self, pending);
     menu->sub.pageLayout = 0;
-    Menu_SetActive((MenuList *)menu->sub.list, 0);
+    Menu_SetActive(&menu->sub.list, 0);
 }

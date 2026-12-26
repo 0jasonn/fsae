@@ -58,8 +58,8 @@ SinglePlayLogList *Knife_Single_SinglePlay_SinglePlayLogList_SinglePlayLogList(S
 void SinglePlayLogList::Initialize(void) {
     newest = 0;
     current = 0;
-    unk_02[1] = 0;
-    unk_02[0] = 0;
+    previous = 0;
+    count = 0;
     distance = 0;
     sumY = 0;
     sumX = 0;
@@ -72,7 +72,7 @@ void SinglePlayLogList::Initialize(void) {
 // Knife::Single::SinglePlay::SinglePlayLogList::SetLog, 0x0209a084 and 0x0209a2e0 (both overloads are plain extern "C"
 // functions named by their symbols.txt names, object pointer first). The POS arguments are 16.16 values stored as
 // one 32 bit word each (the entity x and y at +0x30 and +0x34). Header names: current (+0) is the cursor, oldest (+1)
-// is the newest index written by SetLog, unk_02[1] (+3) the previous cursor, unk_02[0] (+2) the entry count.
+// is the newest index written by SetLog, previous the index before current, count the number of entries.
 
 namespace Knife {
 namespace Single {
@@ -83,7 +83,7 @@ namespace SinglePlay {
 // is not added.
 extern "C" int Knife_Single_SinglePlay_SinglePlayLogList_SetLog_09a084(SinglePlayLogList *self, const POS &a, const POS &b, u16 kind, s32 c, s16 threshold, s16 sumAddA, s16 sumAddB);
 int Knife_Single_SinglePlay_SinglePlayLogList_SetLog_09a084(SinglePlayLogList *self, const POS &a, const POS &b, u16 kind, s32 c, s16 threshold, s16 sumAddA, s16 sumAddB) {
-    if (self->unk_02[0] != 0) {
+    if (self->count != 0) {
         s32 adjA;
         s32 adjB;
         u8 prevIndex;
@@ -108,14 +108,14 @@ int Knife_Single_SinglePlay_SinglePlayLogList_SetLog_09a084(SinglePlayLogList *s
                     posB.y = *(s32 *)&self->log[prevIndex].pos2 / 16;
                     self->distance += VEC_Distance(&posA, &posB);
                 }
-                self->unk_02[0]++;
-                if (self->unk_02[0] >= 0x80) {
+                self->count++;
+                if (self->count >= 0x80) {
                     if (self->newest == self->current) {
                         ++self->current;
                         self->current %= 128;
-                        self->unk_02[1] = self->current;
+                        self->previous = self->current;
                     }
-                    self->unk_02[0] = 0x80;
+                    self->count = 0x80;
                 }
                 self->sumY = 0;
                 self->sumX = 0;
@@ -127,7 +127,7 @@ int Knife_Single_SinglePlay_SinglePlayLogList_SetLog_09a084(SinglePlayLogList *s
         }
     } else {
         self->log[self->newest].SetPos(a, b, kind, c, sumAddA, sumAddB);
-        self->unk_02[0]++;
+        self->count++;
     }
     return 1;
 }
@@ -171,7 +171,7 @@ POS SinglePlayLogList::GetNextLogPos(void) const {
 
 // SinglePlayLogList::GetPrevLogPos() const (0x0a39c)
 POS SinglePlayLogList::GetPrevLogPos(void) const {
-    return GetPosToInsert(unk_02[1]);
+    return GetPosToInsert(previous);
 }
 
 // SinglePlayLogList::GetPosToInsert(unsigned char) const (0x0a3c4): the position at index, moved by the average

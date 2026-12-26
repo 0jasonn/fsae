@@ -20,7 +20,7 @@ static inline UIObject *getCtrlObject(FileSelUIViewCtrl *ctrl, s32 index) {
 }
 
 static inline void setObjectVisible(UIObject *object, u8 visible) {
-    object->unk_02[1] = visible;
+    object->visible = visible;
 }
 
 // modeSelUIView::updateMain() (0x020a94b4): the three items of the mode select screen (step is the state, cursor the
@@ -143,9 +143,9 @@ s32 modeSelUIView_updateMain(void *arg) {
         fileSelUIViewCtrl_addOamEntry_0ad964(CTRL, 3);
         break;
     case 5:
-        CTRL->uiObjects[23].unk_02[1] = 0;
+        CTRL->uiObjects[23].visible = 0;
         if (keysPressed == 1) {
-            CTRL->uiObjects[23].unk_02[1] = 1;
+            CTRL->uiObjects[23].visible = 1;
             subtask_dialogDelete();
             self->step = 0;
         }

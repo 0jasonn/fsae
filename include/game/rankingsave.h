@@ -46,9 +46,11 @@ extern const EntityFunc set0c_actions[];
 
 // Save media (backup) layer, see src/game/backup*.cpp
 typedef struct SaveEepInfo {
-    /* 00 */ u8 dataSize[2];
-    /* 02 */ u16 headerOffset; // read by DeleteSaveFile
-    /* 04 */ u8 unk_04[8];
+    /* 00 */ u16 dataSize;
+    /* 02 */ u16 headerOffset; // of the 8 byte header (checksum) in the save buffer
+    /* 04 */ u16 unk_04;
+    /* 06 */ u16 dataOffset;   // of the data in the save buffer
+    /* 08 */ u8 unk_08[4];
 } SaveEepInfo; // 0x0c bytes, one per slot
 extern const SaveEepInfo saveEepInfoTable[];
 

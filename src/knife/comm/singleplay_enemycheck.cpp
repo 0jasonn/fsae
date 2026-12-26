@@ -41,11 +41,11 @@ BOOL Knife_Single_SinglePlay_UpdateEnemyCheck(void *self, SpWorkPair *pair) {
                     masks = singlePlayFacingKeyMasks;
                     dir = pair->entity0->animationState >> 1;
                     if (!(pair->heldKeys & masks.v[(u8)(dir ^ 2)])) {
-                        keyBits = *(u16 *)((u8 *)work + 0x14) | 1;
+                        keyBits = work->keysOn | 1;
                     } else {
-                        keyBits = *(u16 *)((u8 *)work + 0x14) | (u16)(masks.v[(u8)dir] | 1);
+                        keyBits = work->keysOn | (u16)(masks.v[(u8)dir] | 1);
                     }
-                    *(u16 *)((u8 *)work + 0x14) = keyBits;
+                    work->keysOn = keyBits;
                     work->unk_0c = 0;
                     return TRUE;
                 }
@@ -73,9 +73,9 @@ BOOL Knife_Single_SinglePlay_UpdateEnemyCheck(void *self, SpWorkPair *pair) {
                     pair->targetX = pair->entity0->x.HALF.HI + singlePlayFacingOffsets[facing * 2];
                     pair->targetY = pair->entity0->y.HALF.HI + singlePlayFacingOffsets[facing * 2 + 1];
                     pair->moveMode = 2;
-                    *(u16 *)((u8 *)work + 0x2a) = 0;
+                    work->moveTimer = 0;
                     work->partnerState = 0;
-                    work->stateArg0 = work->stateArg1 = work->stateArg2 = *(u16 *)((u8 *)work + 0x2a);
+                    work->stateArg0 = work->stateArg1 = work->stateArg2 = work->moveTimer;
                 }
             }
         }
@@ -108,7 +108,7 @@ BOOL Knife_Single_SinglePlay_UpdateEnemyCheck(void *self, SpWorkPair *pair) {
                         posB.y = node->y.HALF.HI << 12;
                         if (VEC_Distance(&posA, &posB) <= 0x20000) {
                             work->partnerState = 0xf;
-                            *(u16 *)((u8 *)work + 0x24) = 0;
+                            work->stateArg0 = 0;
                             found = 1;
                             break;
                         }
@@ -118,7 +118,7 @@ BOOL Knife_Single_SinglePlay_UpdateEnemyCheck(void *self, SpWorkPair *pair) {
             }
             if (!found && work->partnerState > 2) {
                 work->partnerState = 1;
-                ((Knife::Single::SinglePlay::SinglePlayLogList *)((u8 *)work + 0x34))->UpdateCurrentLogDistance(0x12);
+                work->logList.UpdateCurrentLogDistance(0x12);
             }
         }
     }

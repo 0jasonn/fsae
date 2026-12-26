@@ -34,7 +34,7 @@ void Knife_Comm_WirelessManager_callback_WM_MeasureChannel(void *result) {
     if (measure->errCode == 0) {
         if ((s32)measure->level < wm->lowestBusyLevel) {
             wm->lowestBusyLevel = measure->level;
-            wm->bestChannel = measure->channel;
+            wm->parentParam.channel = measure->channel;
         }
         wm->stateStep = wm->stateStep + 1;
     } else {

@@ -13,7 +13,7 @@ using namespace Knife::Single::SinglePlay;
 // warp, truck, enemy, wall, formation-mode, stop-warp and near/far handlers in turn; the first one that returns TRUE
 // ends the update. Entries of the log list hold 16.16 positions (the s32 words at +4 and +8).
 
-#define LOG ((SinglePlayLogList *)((u8 *)work + 0x34))
+#define LOG (&work->logList)
 
 void Knife_Single_SinglePlay_UpdateMovePartner(void *self, SpWorkPair *pair) {
     SinglePlayWork *work = (SinglePlayWork *)self;
@@ -21,7 +21,7 @@ void Knife_Single_SinglePlay_UpdateMovePartner(void *self, SpWorkPair *pair) {
     if (pair->entity0 == NULL || pair->entity1 == NULL) {
         return;
     }
-    work->contChanging = ((pair->entity0->animationState >> 1) + 1) % 4 + 1;
+    work->formationNo = ((pair->entity0->animationState >> 1) + 1) % 4 + 1;
     if (Knife_Single_SinglePlay_SinglePlayLogList_SetLog_09a2e0(LOG, pair->entity0, pair->heldKeys, pair->entity0->speed, 0x12,
                                                                 *(s16 *)&work->objMoveX, *(s16 *)&work->objMoveY)) {
         if (work->partnerState == 0) {
@@ -205,7 +205,7 @@ void Knife_Single_SinglePlay_UpdateMovePartner(void *self, SpWorkPair *pair) {
     }
     pair->player1->nutBits.speedShift = 0;
     pair->player0->nutBits.speedShift = pair->player1->nutBits.speedShift;
-    work->formationChanging = 1;
+    work->inFormation = 1;
     {
         s16 stepLimit = *(const s16 *)(singlePlayTuning + 0x18);
         *(s16 *)&pair->nearRangeX = stepLimit;
@@ -262,7 +262,7 @@ void Knife_Single_SinglePlay_UpdateMovePartner(void *self, SpWorkPair *pair) {
     }
     Knife_Single_SinglePlay_SinglePlayWork_SetTargetPos(pair);
     if (work->partnerCell != pair->player1->floorCell) {
-        work->warpCounts[0] = 0;
+        work->stopWarpCount = 0;
         work->partnerCell = pair->player1->floorCell;
     }
     if (Knife_Single_SinglePlay_UpdateStopWarp(work, pair)) {

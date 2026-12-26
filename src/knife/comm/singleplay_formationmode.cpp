@@ -10,7 +10,7 @@
 
 using namespace Knife::Single::SinglePlay;
 
-#define LOG_LIST(sp) ((SinglePlayLogList *)((u8 *)(sp) + 0x34))
+#define LOG_LIST(sp) (&((SinglePlayWork *)(sp))->logList)
 #define SP_U16_2A(sp) (*(u16 *)((u8 *)(sp) + 0x2a))
 
 // The partner may stand beside the leader: the cell at the leader's position plus the offset is no wall (0xf) and passes the

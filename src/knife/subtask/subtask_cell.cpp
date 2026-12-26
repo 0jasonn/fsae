@@ -3,12 +3,10 @@
 #include "knife/subtask/subtask.h"
 #include "engine/screen_globals.h"
 
-extern u8 data_0217a46c[];
-extern u8 data_0217d06c[];
 
 // Reserves the first free cell. A full pool leaves the output index untouched and returns the pool base.
 void *subTask_GetNewCellAnimation(s32 *outIndex) {
-    u8 *result = data_0217a46c;
+    u8 *result = screenResources.unk_0220 + 0x10;
     s32 index = 0;
 
     do {
@@ -24,7 +22,7 @@ void *subTask_GetNewCellAnimation(s32 *outIndex) {
     return result;
 }
 
-// ClearCellDrawn (0x0209bee4): clears the 0x80 bytes at data_0217d06c
+// ClearCellDrawn (0x0209bee4): clears the 0x80 bytes of screenResources.cellDrawn
 void ClearCellDrawn(void) {
-    MI_CpuFill8(data_0217d06c, 0, 0x80);
+    MI_CpuFill8(screenResources.cellDrawn, 0, 0x80);
 }

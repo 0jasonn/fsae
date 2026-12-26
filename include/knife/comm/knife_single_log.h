@@ -46,7 +46,8 @@ public:
 
     u8 current;  // 0x00
     u8 newest;   // 0x01
-    u8 unk_02[2]; // unk_02[1] at 0x03 is the previous index
+    u8 count;    // 0x02: number of entries, at most 0x80
+    u8 previous; // 0x03: index before the last change of current
     SinglePlayLog log[128]; // 0x04
     s32 distance; // 0xc04
     s32 sumX;     // 0xc08

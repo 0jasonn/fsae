@@ -43,9 +43,9 @@ int set1st(Entity *e) {
                     ObjPosCopyOfs32(e, partA, (s16)((trigTable[0] * 16) / 256) << 16,
                                     (s16)((-trigTable[0x40] * 16) / 256 - 4) << 16);
                     ObjPosCopyOfs32(e, partB, (s16)((trigTable[85] * 16) / 256) << 16,
-                                    (s16)((-data_020d7f58[21] * 16) / 256 - 4) << 16);
-                    ObjPosCopyOfs32(e, partC, (s16)((data_020d7f58[43] * 16) / 256) << 16,
-                                    (s16)((-data_020d7f58[107] * 16) / 256 - 4) << 16);
+                                    (s16)((-trigTable[0x80 + 21] * 16) / 256 - 4) << 16);
+                    ObjPosCopyOfs32(e, partC, (s16)((trigTable[0x80 + 43] * 16) / 256) << 16,
+                                    (s16)((-trigTable[0x80 + 107] * 16) / 256 - 4) << 16);
                     ObjPosCopy(e, core);
                     RegistObjWork(4, partA);
                     RegistObjWork(4, partB);

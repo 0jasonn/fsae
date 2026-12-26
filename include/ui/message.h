@@ -64,7 +64,8 @@ typedef struct KNIFE_MSGSYS {
     /* 26 */ u16 datId;   // text id stored by Knife_MsgReadPtrFromID
     /* 28 */ u8 unk_28[0x2a - 0x28];
     /* 2a */ u8 unk_2a; // set to 0xa0 by tlpInit
-    /* 2b */ u8 textColor[0x30 - 0x2b];
+    /* 2b */ u8 textColor; // colour of the drawn text (Knife_palletChange)
+    /* 2c */ u8 unk_2c[0x30 - 0x2c];
     /* 30 */ s16 tokenIndex;
     /* 32 */ s16 tokenSub;
     /* 34 */ u8 cellRows[4][0x1e]; // attribute cells of four text rows, 30 bytes each; shifted up by the roll
@@ -85,7 +86,8 @@ typedef struct KNIFE_MSGSYS {
     /* de */ s8 voiceTimer;
     /* df */ u8 lineState;
     /* e0 */ u8 lineChangeReq; // set when the line change has to run (knife_msgLineChange)
-    /* e1 */ u8 lineIndex[2];
+    /* e1 */ u8 lineIndex; // text line that is being drawn, 0 or 1
+    /* e2 */ u8 unk_e2;
     /* e3 */ u8 windowMode;  // 1 while the window opens, 3 while it closes
     /* e4 */ u8 cursorState; // frames the line feed arrow has been shown; bit 4: cursor drawn (dispCursor)
     /* e5 */ s8 sizeStep;    // window size progress 0..8: msgOpen adds 1, msgClose subtracts 1

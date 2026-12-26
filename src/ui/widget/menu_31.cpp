@@ -43,7 +43,7 @@ void Menu_Begin(MenuWork *menu) {
     s32 position;
 
     Menu_SwitchPage(menu, menuGuidePageName, menu->sub.resources, 1);
-    position = Menu_GetPosition(menu->sub.list);
+    position = Menu_GetPosition(&menu->sub.list);
     Ctrl_setRowLabel(menu->titleBar, position, 0xffff);
     menu->sub.pageId = 0;
 }

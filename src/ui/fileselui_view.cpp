@@ -12,7 +12,7 @@
 void fileSelUIView_viewWillApper(FileSelUIView *self) {
     u8 *sendEntry;
 
-    if (((u8 *)&screenFlags)[0xd0] != 0) {
+    if (screenFlags.lobbyResult != 0) {
         ((basedUIView *)self->modeSelView)->enter();
         return;
     }
@@ -23,7 +23,7 @@ void fileSelUIView_viewWillApper(FileSelUIView *self) {
     } else {
         self->savedStateCount--;
         self->state = (u8)((u32 *)self->savedStates)[self->savedStateCount];
-        sendEntry = *(u8 **)(((u8 *)&screenResources) + 0xa8);
+        sendEntry = (u8 *)screenResources.bg[1].info.charChunk;
         subTaskSendBgChar(1, *(void **)(sendEntry + 0x14), 0, *(u32 *)(sendEntry + 0x10));
     }
     self->needsRedraw = 1;

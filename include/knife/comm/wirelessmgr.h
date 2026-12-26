@@ -14,7 +14,6 @@
 #define WM_REG_IME (*(volatile u16 *)0x04000208)
 
 // Field of the WirelessManager at a byte offset from its start (for the fields the D units do not name yet).
-#define WM_FIELD(self, off, type) (*(type *)((u8 *)(self) + (off)))
 
 // Knife::Comm::InterruptDisabledSection as a stack instance: the vtable at 0 (Knife_InterruptDisabledSection_vtable), the REG_IME value saved
 // at 4. The constructor saves REG_IME and clears it; the destructor restores it.

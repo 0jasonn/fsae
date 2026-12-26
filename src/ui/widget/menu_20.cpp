@@ -78,7 +78,7 @@ void Menu_SetTable(MenuWork *menu, void *const *table) {
     for (i = 0; i < 3; i++) {
         menu->textSources[i] = table[i];
     }
-    menu->sub.textSources = menu->textSources;
+    menu->sub.list.textSources = menu->textSources;
 }
 
 // Clears video memory before the menu starts. The caller's menu argument is unused here.

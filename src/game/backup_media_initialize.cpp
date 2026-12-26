@@ -14,7 +14,7 @@ BOOL BackupMediaInitialize(void) {
     firstStatus = Knife_loadSaveFile(1);
     if (firstStatus == 0 && SAVE_LOAD_STATE.fileLength == 0x800) {
         info = getEepInfo(3);
-        if (Knife_mediaVerify(*(u16 *)&info->unk_04[2], saveSignatureText, *(u16 *)info->dataSize) == 0) {
+        if (Knife_mediaVerify(info->dataOffset, saveSignatureText, info->dataSize) == 0) {
             SAVE_LOAD_RESULT = FSResultToKnifeFsResult(firstStatus);
             return TRUE;
         }
@@ -22,7 +22,7 @@ BOOL BackupMediaInitialize(void) {
     status = Knife_loadSaveFile(2);
     if (status == 0 && SAVE_LOAD_STATE.fileLength == 0x800) {
         info = getEepInfo(3);
-        if (Knife_mediaVerify(*(u16 *)&info->unk_04[2], saveSignatureText, *(u16 *)info->dataSize) == 0) {
+        if (Knife_mediaVerify(info->dataOffset, saveSignatureText, info->dataSize) == 0) {
             SAVE_LOAD_RESULT = FSResultToKnifeFsResult(status);
             Knife_mediaWrite();
             return TRUE;

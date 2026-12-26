@@ -4,32 +4,28 @@
 #include "types.h"
 #include "knife/comm/comm_parentinfo.h"
 #include "sdk/wm/wm_standard.h"
+#include "sdk/wm/wm_datasharing.h"
+#include "knife/comm/knife_comm_icon.h"
 
 // WmScanExParam (the WM_StartScanEx parameter block) is in sdk/wm/wm_standard.h.
 
-// The game-info block the manager fills and hands to WM_SetGameInfo (magic 0x464e4b = "KNF").
-typedef struct KnifeGameInfo {
-    u32 magic;     // 0x00: 0x464e4b ("KNF")
-    u16 maxChildren;     // 0x04
-    u16 childCount; // 0x06
-} KnifeGameInfo;
-
 // Knife::Comm::WirelessManager (the singleton returned by Knife_Comm_WirelessManager_getInstance), the one layout every unit uses. Offsets from
-// the start of the manager. Only the fields the functions so far read or write are named; the rest is kept as bytes.
+// the start of the manager.
 typedef struct WirelessManagerWork {
-    u8 unk_0000[0x20];
-    KnifeGameInfo gameInfo;                // 0x20: the game info handed to WM_SetGameInfo
-    u8 unk_0028[0x1a4 - 0x28];
-    u16 userGameInfoSize;                            // 0x1a4: WM_SetGameInfo argument (unk2)
-    u8 unk_1a6[0x1ae - 0x1a6];
-    u16 entryEnabled;                            // 0x1ae: flag passed to WM_SetGameInfo (unk5)
-    u16 maxChildren;                         // 0x1b0: copied into gameInfo.value
-    u8 unk_1b2[0x1d2 - 0x1b2];
-    u16 bestChannel;                       // 0x1d2: channel of the best measured level (MeasureChannel callback)
-    u8 unk_1d4[0xcc0 - 0x1d4];
+    const void *vtbl;                      // 0x00
+    u8 unk_0004[0x20 - 0x04];
+    KnifeGameInfo gameInfo;                // 0x20: the game info handed to WM_SetGameInfo, with the caller's data behind it
+    u8 userInfo[0xa0 - 0x28];              // 0x28
+    u16 sendAids;                          // 0xa0: head of the data set given to WM_StepDataSharing (see WmDataSet)
+    u16 sendReceived;                      // 0xa2
+    u8 sendData[0x1a0 - 0xa4];             // 0xa4
+    WmParentParam parentParam;             // 0x1a0: argument of WM_SetParentParameter
+    WmDataSharing dataSharing;             // 0x1e0
+    WMBssDesc bssDesc;                     // 0xa00: beacon of the parent to connect to
+    WmDataSet recvData;                    // 0xac0: data set received by WM_StepDataSharing
     WmScanExParam scanParam;               // 0xcc0: parameter block of WM_StartScanEx
     Knife::Comm::ParentInfo parents[16];   // 0xd04: the 16 parent entries found by scanning (0xd0 bytes each)
-    u8 children[0x1c5c - 0x1a04];
+    ChildInfo children[15];                // 0x1a04
     u32 sharedData[16];                         // 0x1c5c: shared data address of each AID, 0 when nothing arrived
     void *allocator;                       // 0x1c9c: the allocator given to init (WmAllocatorIface, non-NULL once initialized)
     void *wmWorkBuffer;                            // 0x1ca0: 0xf00-byte buffer given to WM_Init
@@ -54,7 +50,7 @@ typedef struct WirelessManagerWork {
     s32 stateStep;                             // 0x1cd8: the step inside a state
     u8 callPending;                        // 0x1cdc: an SDK call is pending (set after a started call, cleared by its callback; Knife_Comm_WirelessManager_isCallPending returns it)
     u8 noDataFlag;                           // 0x1cdd: frame flag
-    u8 connectedAids[0x1ce0 - 0x1cde];
+    u16 connectedAids;                     // 0x1cde
     u16 receivedAidMask;                         // 0x1ce0
     u8 unk_1ce2[2];
     s32 connectPhase;                      // 0x1ce4: connect phase (StartConnect and StartMP callbacks)

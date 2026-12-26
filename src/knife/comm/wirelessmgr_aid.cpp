@@ -34,7 +34,7 @@ u16 Knife_Comm_WirelessManager_getConnectedAIDs(const void *self) {
         return WM_GetConnectedAIDs() | 1;
     }
     if (state == 11) {
-        return *(const u16 *)manager->connectedAids;
+        return manager->connectedAids;
     }
     return 0;
 }

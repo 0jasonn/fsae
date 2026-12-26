@@ -21,7 +21,7 @@ void Knife_Single_SinglePlay_InitializeFormation(void *self) {
     sp->unk_0b = 0;
     sp->partnerCell = 0xffff;
     sp->unk_0f = 0;
-    ((Knife::Single::SinglePlay::SinglePlayLogList *)sp->logList)->Initialize();
+    sp->logList.Initialize();
 }
 
 // SinglePlay::InitializeCont() (0x02099d28): clears the controller state, the log list and the player fields
@@ -29,7 +29,7 @@ void Knife_Single_SinglePlay_InitializeCont(void *self) {
     SinglePlayWork *sp;
 
     sp = (SinglePlayWork *)self;
-    sp->formationChanging = 0;
+    sp->inFormation = 0;
     sp->unk_0b = 0;
     sp->partnerState = 0;
     sp->stateArg2 = 0;
@@ -37,7 +37,7 @@ void Knife_Single_SinglePlay_InitializeCont(void *self) {
     sp->stateArg0 = 0;
     sp->partnerCell = 0xffff;
     sp->unk_0f = 0;
-    ((Knife::Single::SinglePlay::SinglePlayLogList *)sp->logList)->Initialize();
+    sp->logList.Initialize();
     playerWork[0].interactDelay = 0;
     playerWork[1].interactDelay = 0;
     sp->objMoveY = 0;

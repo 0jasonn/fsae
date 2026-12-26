@@ -50,13 +50,13 @@ void Menu_Create(void *self, void *bufA, s32 bufB, s32 arg5, u16 arg6) {
     Menu_InitPool((MenuPool *)menu->soundPool, (s32)Ctrl_lookupEntry((s32)menuSoundDataPath));
 
     holder.ptr = menu;
-    Menu_SetWord((s32 *)menu->sub.list, (s32)menu);
-    Menu_SetWord18((MenuList *)menu->sub.list, (s32)Ctrl_lookupEntry((s32)menuWallpaperPath));
-    menu->sub.buffer = (u8 *)menu + 0x370;
-    menu->sub.bufferWidth = 0x100;
-    menu->sub.bufferHeight = 0x200;
-    menu->sub.viewWidth = 0x100;
-    menu->sub.viewHeight = 0x142;
+    Menu_SetWord((s32 *)&menu->sub.list, (s32)menu);
+    Menu_SetWord18(&menu->sub.list, (s32)Ctrl_lookupEntry((s32)menuWallpaperPath));
+    menu->sub.list.buffer = (u8 *)menu + 0x370;
+    menu->sub.list.bufferWidth = 0x100;
+    menu->sub.list.bufferHeight = 0x200;
+    menu->sub.list.viewWidth = 0x100;
+    menu->sub.list.viewHeight = 0x142;
     OamRing_ResetAll();
 
     menu->mainObjPool = UiObj_bcde4_create(&holder);

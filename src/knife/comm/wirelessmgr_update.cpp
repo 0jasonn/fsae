@@ -44,7 +44,7 @@ void Knife_Comm_WirelessManager_update(void *self) {
     }
     if (wm->state >= 2) {
         for (i = 0; i < 16; i++) {
-            ((Knife::Comm::ParentInfo *)((u8 *)self + 0xd04 + i * 0xd0))->decrementTTL();
+            wm->parents[i].decrementTTL();
         }
     }
 }

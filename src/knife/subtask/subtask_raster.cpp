@@ -2,6 +2,7 @@
 #include "knife/subtask/subtask_raster.h"
 #include "knife/subtask/subtask_hblank.h"
 #include "sdk/gx/gx.h"
+#include "engine/screen_globals.h"
 
 #define SUBTASK_REG_IME (*(volatile u16 *)0x04000208)
 
@@ -10,14 +11,14 @@
 void subtask_make_lobby_raster(void) {
     SubtaskRasterWork **work;
     s32 line0, line1, line2, line3;
-    s32 *offset0 = &data_0217d178;
+    s32 *offset0 = &screenResources.slideX[0];
     work = (SubtaskRasterWork **)&subTaskWork;
     for (line0 = 0x1f; line0 < 0x3f; line0++) (*work)->rasterOffset[line0] = -*offset0;
-    s32 *offset1 = &data_0217d17c;
+    s32 *offset1 = &screenResources.slideX[1];
     for (line1 = 0x3f; line1 < 0x5f; line1++) (*work)->rasterOffset[line1] = -*offset1;
-    s32 *offset2 = &data_0217d180;
+    s32 *offset2 = &screenResources.slideX[2];
     for (line2 = 0x5f; line2 < 0x7f; line2++) (*work)->rasterOffset[line2] = -*offset2;
-    s32 *offset3 = &data_0217d184;
+    s32 *offset3 = &screenResources.slideX[3];
     for (line3 = 0x7f; line3 < 0x9f; line3++) (*work)->rasterOffset[line3] = -*offset3;
 }
 
@@ -37,7 +38,7 @@ void subtask_init_hblank_raster(s32 mode) {
         savedIme = SUBTASK_REG_IME;
         SUBTASK_REG_IME = 1;
     } else {
-        s32 *group = &data_0217d178;
+        s32 *group = &screenResources.slideX[0];
         SubtaskRasterWork **work = (SubtaskRasterWork **)&subTaskWork;
         for (line = 0; line < 0x100; line++) {
             (*work)->rasterOffset[line] = *group;
