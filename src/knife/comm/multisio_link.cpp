@@ -1,6 +1,7 @@
 #include "engine/functions.h"
 #include "knife/comm/multisio.h"
 #include "knife/comm/wireless_manager.h"
+#include "sdk/os/os_irq_state.h"
 
 // MultiSioRecvDataCheck() (0x0204f4a8): collects the packets received this frame into recvData (4 players). Without
 // wireless it swaps the receive buffers and keeps every packet whose 12 halfwords sum to -15 (0xfff1); with wireless
@@ -113,7 +114,7 @@ void MultiSioVSync(void) {
     } else {
         savedIme = REG_IME;
         REG_IME = 0;
-        *(volatile u32 *)((u32)data_02fe0000 + 0x3ff8) |= 0x80;
+        *(volatile u32 *)((u32)&SDK_AUTOLOAD_DTCM_START + 0x3ff8) |= 0x80;
         savedIme = REG_IME;
         REG_IME = 1;
     }
@@ -149,7 +150,7 @@ void MultiSioIntr(void) {
         }
         savedIme = REG_IME;
         REG_IME = 0;
-        *(volatile u32 *)((u32)data_02fe0000 + 0x3ff8) |= 0x80;
+        *(volatile u32 *)((u32)&SDK_AUTOLOAD_DTCM_START + 0x3ff8) |= 0x80;
         savedIme = REG_IME;
         REG_IME = 1;
     }

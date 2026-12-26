@@ -6,7 +6,7 @@
 #include "sdk/os/os_interrupts.h"
 #include "sdk/card/card_task.h"
 
-// Scheduler disable count (data_0212991c.busy): Acquire takes a slot while the count is below 0xffffffff, release gives
+// Scheduler disable count (osThreadState.busy): Acquire takes a slot while the count is below 0xffffffff, release gives
 // one back while it is not zero; both return the old count.
 
 void Os_EnableIrqAndHalt(void) {
@@ -19,9 +19,9 @@ void Os_EnableIrqAndHalt(void) {
 u32 IrqCount_Acquire(void) {
     u32 state = OS_DisableInterrupts();
     u32 old;
-    if (data_0212991c.busy < 0xffffffff) {
-        old = data_0212991c.busy;
-        data_0212991c.busy = old + 1;
+    if (osThreadState.busy < 0xffffffff) {
+        old = osThreadState.busy;
+        osThreadState.busy = old + 1;
     }
     OS_RestoreInterrupts(state);
     return old;
@@ -30,9 +30,9 @@ u32 IrqCount_Acquire(void) {
 u32 IrqCount_Release(void) {
     u32 state = OS_DisableInterrupts();
     u32 old = 0;
-    if (data_0212991c.busy != 0) {
-        old = data_0212991c.busy;
-        data_0212991c.busy = old - 1;
+    if (osThreadState.busy != 0) {
+        old = osThreadState.busy;
+        osThreadState.busy = old - 1;
     }
     OS_RestoreInterrupts(state);
     return old;

@@ -5,7 +5,7 @@
 
 // WMi_CheckInitialized() (0x0201edec): 0 when WM_Init has run, 3 (uninitialised) otherwise.
 s32 WMi_CheckInitialized(void) {
-    if (data_0212b960.initialized != 0) {
+    if (wmState.initialized != 0) {
         return 0;
     }
     return 3;
@@ -18,8 +18,8 @@ s32 WMi_CheckIdle(void) {
     if (result != 0) {
         return result;
     }
-    DC_InvalidateRange(data_0212b960.work->status, 2);
-    if (data_0212b960.work->status->state <= 1) {
+    DC_InvalidateRange(wmState.work->status, 2);
+    if (wmState.work->status->state <= 1) {
         return 3;
     }
     return 0;
@@ -35,8 +35,8 @@ s32 WMi_CheckStateEx(s32 count, ...) {
     if (result != 0) {
         return result;
     }
-    DC_InvalidateRange(data_0212b960.work->status, 2);
-    state = data_0212b960.work->status->state;
+    DC_InvalidateRange(wmState.work->status, 2);
+    state = wmState.work->status->state;
     args = (u8 *)((((u32)&count) & ~3) + 4);
     result = 3;
     while (count != 0) {

@@ -27,9 +27,9 @@ typedef struct DtcmWork {
 extern IrqCallbackEntry irqFunctionTable[12];
 extern void (*irqCallbackInfo[32])(void);
 extern IrqThreadQueue data_02fe00a0;
-extern DtcmWork data_02fe0000;
+extern DtcmWork SDK_AUTOLOAD_DTCM_START;
 extern u16 data_020dfb84[];
 
-#define OS_IRQ_CHECK_FLAG (*(volatile u32 *)((u32)&data_02fe0000 + 0x3ff8))
+#define OS_IRQ_CHECK_FLAG (*(volatile u32 *)((u32)&SDK_AUTOLOAD_DTCM_START + 0x3ff8))
 
 #endif

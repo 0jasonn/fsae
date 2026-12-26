@@ -22,7 +22,6 @@ extern KnifeManual data_0218704c;
 extern u8 data_02187050[];
 extern u8 data_02187070[];
 extern s32 data_0212c524;
-extern u8 data_02fe0000[];
 
 s32 Knife_CheckIndexed(s32 a);
 

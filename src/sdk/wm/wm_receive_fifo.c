@@ -53,7 +53,7 @@ extern WmPortRecvCallback data_0212b9c0;
 // WmReceiveFifo (0x0201eedc): PXI receive callback of the WM library; dispatches the result
 // block to the command or port callbacks and hands it back to the ARM7
 void WmReceiveFifo(u32 tag, u32 data, s32 err) {
-    WmWork *work = data_0212b960.work;
+    WmWork *work = wmState.work;
     WmCallbackHeader *cb = (WmCallbackHeader *)data;
     if (err != 0) {
         return;
@@ -111,7 +111,7 @@ void WmReceiveFifo(u32 tag, u32 data, s32 err) {
             WmCallback fn = work->callbackTable[cb->apiid];
             if (fn != NULL) {
                 fn(cb);
-                if (data_0212b960.initialized == 0) {
+                if (wmState.initialized == 0) {
                     return;
                 }
             }

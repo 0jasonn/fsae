@@ -5,7 +5,7 @@
 
 // Provisional name. Remove the callback record used by WMi_RegisterSleepCallback.
 void WMi_UnregisterSleepCallback(void) {
-    PmList_DeleteFirst(&data_0212b960.sleepCallback);
+    PmList_DeleteFirst(&wmState.sleepCallback);
 }
 
 // Provisional name. The registered callback terminates the program.

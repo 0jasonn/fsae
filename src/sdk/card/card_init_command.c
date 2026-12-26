@@ -5,7 +5,7 @@
 
 void CARDi_InitCommand(void) {
     u8 *commandArea = data_0217da80;
-    CardTaskWork *resource = (CardTaskWork *)&data_0217dae0;
+    CardTaskWork *resource = (CardTaskWork *)&cardi_common;
     u32 size = 0x60;
 
     resource->commandArea = commandArea;

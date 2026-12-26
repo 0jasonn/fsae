@@ -1,4 +1,5 @@
 #include "engine/functions.h"
+#include "engine/bg_cnt_table.h"
 #include "game/multiplay_main.h"
 #include "engine/blend_request.h"
 #include "engine/obj_move_func.h"
@@ -60,7 +61,7 @@ void multiplay_gameover(void) {
         *(u16 *)0x05000000 = 0;
         mainPaletteBuffer[0] = 0;
         displayState.displayFlags = 0x1240;
-        displayState.bg[1].cnt = *(u16 *)(data_020ce4d0 + 0x2a);
+        displayState.bg[1].cnt = bgCntTable[0x15];
         displayState.bg[1].scrollY = 0;
         displayState.bg[1].scrollX = displayState.bg[1].scrollY;
         if (KnifeApp_isWirelessMode(KnifeApp_getInstance()) == 0) {

@@ -6,7 +6,7 @@
 // same level (counted).
 #pragma optimize_for_size on
 void CARDi_AcquireLock(u32 owner, u32 level) {
-    CardLock *lock = &data_0217dae0;
+    CardLock *lock = &cardi_common;
     u32 state = OS_DisableInterrupts();
 
     if (lock->owner == (s32)owner) {

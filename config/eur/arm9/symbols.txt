@@ -5807,7 +5807,7 @@ data_020ce17c kind:data(any) addr:0x020ce17c
 data_020ce200 kind:data(any) addr:0x020ce200
 data_020ce2b0 kind:data(any) addr:0x020ce2b0
 data_020ce3c0 kind:data(any) addr:0x020ce3c0
-data_020ce4d0 kind:data(any) addr:0x020ce4d0
+bgCntTable kind:data(any) addr:0x020ce4d0
 data_020ce4fc kind:data(any) addr:0x020ce4fc
 bomb_hitbox kind:data(any) addr:0x020ce504
 data_020ce50c kind:data(any) addr:0x020ce50c
@@ -13456,7 +13456,7 @@ data_02129824 kind:bss addr:0x02129824
 data_02129826 kind:bss addr:0x02129826
 data_02129828 kind:bss addr:0x02129828
 data_02129844 kind:bss addr:0x02129844
-data_02129864 kind:bss addr:0x02129864
+sVramState kind:bss addr:0x02129864
 data_0212986c kind:bss addr:0x0212986c
 data_0212986e kind:bss addr:0x0212986e
 data_02129872 kind:bss addr:0x02129872
@@ -13472,9 +13472,9 @@ data_021298e8 kind:bss addr:0x021298e8
 data_021298ec kind:bss addr:0x021298ec
 data_02129914 kind:bss addr:0x02129914
 _ZZ11OS_InitLockvE11initialized kind:bss addr:0x02129918 local
-data_0212991c kind:bss addr:0x0212991c
+osThreadState kind:bss addr:0x0212991c
 data_02129928 kind:bss addr:0x02129928
-data_02129938 kind:bss addr:0x02129938
+OSi_ThreadInfo kind:bss addr:0x02129938
 data_0212993c kind:bss addr:0x0212993c
 data_02129948 kind:bss addr:0x02129948
 data_02129a08 kind:bss addr:0x02129a08
@@ -13518,7 +13518,7 @@ data_0212b924 kind:bss addr:0x0212b924
 data_0212b93c kind:bss addr:0x0212b93c
 data_0212b940 kind:bss addr:0x0212b940
 data_0212b950 kind:bss addr:0x0212b950
-data_0212b960 kind:bss addr:0x0212b960
+wmState kind:bss addr:0x0212b960
 data_0212b968 kind:bss addr:0x0212b968
 data_0212b978 kind:bss addr:0x0212b978
 data_0212b998 kind:bss addr:0x0212b998
@@ -14026,7 +14026,7 @@ data_0217d858 kind:bss addr:0x0217d858
 data_0217da60 kind:bss addr:0x0217da60
 data_0217da64 kind:bss addr:0x0217da64
 data_0217da80 kind:bss addr:0x0217da80
-data_0217dae0 kind:bss addr:0x0217dae0
+cardi_common kind:bss addr:0x0217dae0
 cardEventListeners kind:bss addr:0x0217e000
 data_0217e004 kind:bss addr:0x0217e004
 data_0217e014 kind:bss addr:0x0217e014

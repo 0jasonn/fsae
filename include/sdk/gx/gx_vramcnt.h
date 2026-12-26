@@ -4,7 +4,7 @@
 // TwlSDK GX VRAM bank control (VRAMCNT registers 0x04000240..0x04000249). Bank masks: bit 0 = bank A ... bit 8 = bank I.
 #include "types.h"
 
-// VRAM bank state (data_02129864, 13 halfwords, TwlSDK sVramState): the banks of each use, indexed by GxVramUse. dsd
+// VRAM bank state (sVramState as in the TwlSDK, 13 halfwords): the banks of each use, indexed by GxVramUse. dsd
 // names some records on their own (data_0212986c = tex, data_0212986e = texPltt, data_02129872 = bgExtPltt,
 // data_02129874 = objExtPltt, data_0212987a = subBgExtPltt, data_0212987c = subObjExtPltt).
 enum GxVramUse {
@@ -24,7 +24,7 @@ enum GxVramUse {
     GX_VRAM_USE_COUNT
 };
 
-extern u16 data_02129864[GX_VRAM_USE_COUNT];
+extern u16 sVramState[GX_VRAM_USE_COUNT];
 extern u16 data_02129826; // lock ID of the GX library for OSi_TryLockVram
 
 #ifdef __cplusplus

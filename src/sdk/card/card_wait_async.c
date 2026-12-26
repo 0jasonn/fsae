@@ -1,5 +1,5 @@
 #include "sdk/card/card.h"
 
 void CARDi_WaitAsync(void) {
-    CARDi_WaitForTask(&data_0217dae0, 0, 0, 0);
+    CARDi_WaitForTask(&cardi_common, 0, 0, 0);
 }

@@ -11,8 +11,8 @@ void OSi_SleepAlarmCallback(OsThread **argument) {
 
 void *OS_SetSwitchThreadCallback(void *callback) {
     u32 irq = OS_DisableInterrupts();
-    void *old = (void *)data_0212991c.threadSwitchCallback;
-    data_0212991c.threadSwitchCallback = (void (*)(OsThread *, OsThread *))callback;
+    void *old = (void *)osThreadState.threadSwitchCallback;
+    osThreadState.threadSwitchCallback = (void (*)(OsThread *, OsThread *))callback;
     OS_RestoreInterrupts(irq);
     return old;
 }

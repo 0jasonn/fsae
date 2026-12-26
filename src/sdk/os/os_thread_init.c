@@ -13,25 +13,25 @@ void OS_InitThread(void) {
     u32 irqStackTop;
     u32 stackBottom;
 
-    if (data_0212991c.initialized != 0) {
+    if (osThreadState.initialized != 0) {
         return;
     }
-    data_0212991c.initialized = 1;
-    data_0212991c.curHolder = &data_0212993c;
+    osThreadState.initialized = 1;
+    osThreadState.curHolder = &data_0212993c;
     data_02129a08.priority = 0x10;
     data_02129a08.id = 0;
     data_02129a08.state = 1;
     data_02129a08.next = 0;
     data_02129a08.unk_74 = 0;
-    data_0212991c.list = &data_02129a08;
-    data_0212991c.current = &data_02129a08;
+    osThreadState.list = &data_02129a08;
+    osThreadState.current = &data_02129a08;
     sysStackSize = (s32)SDK_SYS_STACKSIZE;
     if (sysStackSize <= 0) {
         stackBottom = 0x2fe0a00 - sysStackSize;
     } else {
-        stackBottom = (u32)&data_02fe0000 + 0x3f80 - (u32)SDK_IRQ_STACKSIZE - sysStackSize;
+        stackBottom = (u32)&SDK_AUTOLOAD_DTCM_START + 0x3f80 - (u32)SDK_IRQ_STACKSIZE - sysStackSize;
     }
-    irqStackTop = (u32)&data_02fe0000 + 0x3f80 - (u32)SDK_IRQ_STACKSIZE;
+    irqStackTop = (u32)&SDK_AUTOLOAD_DTCM_START + 0x3f80 - (u32)SDK_IRQ_STACKSIZE;
     data_02129a08.stackTop = irqStackTop;
     data_02129a08.stackBottom = stackBottom;
     data_02129a08.stackWarning = 0;
@@ -39,9 +39,9 @@ void OS_InitThread(void) {
     *(u32 *)data_02129a08.stackBottom = 0x7bf9dd5b;
     data_02129a08.joinQueue.tail = 0;
     data_02129a08.joinQueue.head = 0;
-    data_0212991c.needReschedule = 0;
-    data_0212991c.ready = 0;
-    *(u32 *)0x2ffffa0 = (u32)&data_02129938;
+    osThreadState.needReschedule = 0;
+    osThreadState.ready = 0;
+    *(u32 *)0x2ffffa0 = (u32)&OSi_ThreadInfo;
     OS_SetSwitchThreadCallback(0);
     OS_CreateThread(&data_02129948, (void (*)(void *))Os_EnableIrqAndHalt, 0, OSi_IdleThreadStack + sizeof(OSi_IdleThreadStack), sizeof(OSi_IdleThreadStack),
                     0x1f);

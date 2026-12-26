@@ -8,7 +8,7 @@ asm void INITi_ShelterStaticInitializer(void) {
     nofralloc
     cmp r0, #0x0
     bxeq lr
-    ldr r1, =data_02fe0000
+    ldr r1, =SDK_AUTOLOAD_DTCM_START
     add r1, r1, #0x4000
     sub r1, r1, #0x40
     sub r1, r1, #0x40
@@ -32,7 +32,7 @@ L_02004db8:
 asm void INITi_CallStaticInitializers(void) {
     nofralloc
     stmdb sp!, {lr}
-    ldr r1, =data_02fe0000
+    ldr r1, =SDK_AUTOLOAD_DTCM_START
     add r1, r1, #0x4000
     sub r1, r1, #0x40
     sub r1, r1, #0x40

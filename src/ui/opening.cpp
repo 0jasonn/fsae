@@ -1,4 +1,5 @@
 #include "engine/functions.h"
+#include "engine/bg_cnt_table.h"
 #include "engine/fade_component.h"
 #include "engine/palette_buff.h"
 #include "engine/misc.h"
@@ -227,7 +228,7 @@ void op_init(void) {
         cockpitState.mode = zero;
         cockpitState.bufferIndex = zero;
         displayState.bg[0].buffer = hudTileMap[0];
-        displayState.bg[0].cnt = *(const u16 *)(data_020ce4d0 + 0x24);
+        displayState.bg[0].cnt = bgCntTable[0x12];
         displayState.bg[1].cnt = valueA;
         displayState.bg[2].cnt = 0x841a;
         displayState.bg[3].cnt = valueB;

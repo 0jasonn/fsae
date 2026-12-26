@@ -6,8 +6,8 @@
 // Compiled with the SDK's lower optimisation level (no tail merging of the register stores).
 #pragma optimization_level 2
 void GX_SetBankForTexPltt(s32 mask) {
-    data_02129864[GX_VRAM_LCDC] = (data_02129864[GX_VRAM_LCDC] | data_02129864[GX_VRAM_TEXPLTT]) & ~mask;
-    data_02129864[GX_VRAM_TEXPLTT] = mask;
+    sVramState[GX_VRAM_LCDC] = (sVramState[GX_VRAM_LCDC] | sVramState[GX_VRAM_TEXPLTT]) & ~mask;
+    sVramState[GX_VRAM_TEXPLTT] = mask;
     switch (mask) {
     case 0:
         break;
@@ -27,5 +27,5 @@ void GX_SetBankForTexPltt(s32 mask) {
         *(volatile u8 *)0x4000246 = 0x83;
         break;
     }
-    GX_VRAMCNT_SetLCDC_(data_02129864[GX_VRAM_LCDC]);
+    GX_VRAMCNT_SetLCDC_(sVramState[GX_VRAM_LCDC]);
 }

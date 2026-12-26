@@ -19,7 +19,7 @@ void OS_YieldThread(void) {
     currentPrev = 0;
     last = 0;
     sameCount = 0;
-    sched = &data_0212991c;
+    sched = &osThreadState;
     current = sched->current;
     irq = OS_DisableInterrupts();
     thread = sched->list;
@@ -43,7 +43,7 @@ void OS_YieldThread(void) {
         return;
     }
     if (currentPrev == 0) {
-        data_0212991c.list = current->next;
+        osThreadState.list = current->next;
     } else {
         currentPrev->next = current->next;
     }

@@ -11,7 +11,7 @@ void CARDi_DmaReadPageCallback(void) {
         CARDi_StartRomPageTransfer(task->page);
         return;
     }
-    data_0217dae0.dma->stop(data_0217dae0.dmaChannel);
+    cardi_common.dma->stop(cardi_common.dmaChannel);
     OS_DisableIrqMask(0x80000);
     OS_ResetRequestIrqMask(0x80000);
     data_0217e004.activeDmaTask = NULL;

@@ -4,7 +4,7 @@
 u32 resetBankForX_(u16 *bank) {
     u32 old = *bank;
     *bank = 0;
-    data_02129864[0] |= (u16)old;
+    sVramState[0] |= (u16)old;
     GX_VRAMCNT_SetLCDC_(old);
     return old;
 }

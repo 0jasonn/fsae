@@ -1,4 +1,5 @@
 #include "engine/functions.h"
+#include "engine/bg_cnt_table.h"
 #include "sdk/gx/gx.h"
 #include "engine/task_state.h"
 #include "engine/palette_buff.h"
@@ -42,9 +43,9 @@ void terminateInfo_init(void) {
     dispcnt = (u32 *)0x04001000;
     *dispcnt = *dispcnt & ~0x1f00;
     func_020827a8(8);
-    DispBg_set(&displayState.bg[0], ((const u16 *)data_020ce4d0)[0x12]);
+    DispBg_set(&displayState.bg[0], bgCntTable[0x12]);
     displayState.displayFlags = 0x1340;
-    DispBg_set(&displayState.bg[1], ((const u16 *)data_020ce4d0)[0x15]);
+    DispBg_set(&displayState.bg[1], bgCntTable[0x15]);
     func_02026774();
     GX_DispOn();
     *dispcnt = *dispcnt | 0x10000;

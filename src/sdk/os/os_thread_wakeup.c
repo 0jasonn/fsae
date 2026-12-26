@@ -30,7 +30,7 @@ void OS_WakeupThreadDirect(OsThread *thread) {
 }
 
 OsThread *OS_SelectThread(void) {
-    OsThread *thread = data_0212991c.list;
+    OsThread *thread = osThreadState.list;
     while (thread != 0 && thread->state != 1) {
         thread = thread->next;
     }

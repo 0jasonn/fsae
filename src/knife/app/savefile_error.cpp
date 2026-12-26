@@ -1,4 +1,5 @@
 #include "engine/functions.h"
+#include "engine/bg_cnt_table.h"
 #include "sdk/gx/gx.h"
 #include "game/backup.h"
 #include "engine/palette_buff.h"
@@ -46,9 +47,9 @@ void savefile_error_init(void) {
     pal[0x200] = 0;
     mainPaletteBuffer[0] = 0;
     eff_fade_in_init(0x888);
-    DispBg_set(&displayState.bg[0], ((const u16 *)data_020ce4d0)[0x12]);
+    DispBg_set(&displayState.bg[0], bgCntTable[0x12]);
     displayState.displayFlags = 0x1340;
-    DispBg_set(&displayState.bg[1], ((const u16 *)data_020ce4d0)[0x15]);
+    DispBg_set(&displayState.bg[1], bgCntTable[0x15]);
     displayState.displayFlags |= 0x1b40;
     func_02026774();
     GX_DispOn();

@@ -72,7 +72,7 @@ void *OS_GetInitArenaHi(s32 id) {
     case 3:
         return (void *)0x2000000;
     case 4: {
-        u32 dtcm = (u32)&data_02fe0000;
+        u32 dtcm = (u32)&SDK_AUTOLOAD_DTCM_START;
         u32 irqTop = dtcm + 0x3f80 - (u32)SDK_IRQ_STACKSIZE;
         s32 sysStack = (s32)SDK_SYS_STACKSIZE;
         if (sysStack == 0) {

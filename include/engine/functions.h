@@ -651,7 +651,6 @@ int func_02085ccc(Entity *e);
 extern u8 taskSubStep; // counter inside the current taskStep, cleared when the task or the step changes
 // Data used by disp_A_button (the OAM buffer is objAffineSet, see include/game/scene_d.h)
 extern u8 objAffineSet[];
-extern const u8 data_020ce4d0[];
 void CommFrameUpdate(void);
 extern u32 data_0212c56c;
 extern u32 data_0212c570;

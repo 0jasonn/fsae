@@ -6,8 +6,8 @@
 // previous banks (GX_VRAM_BGEXTPLTT) go back to the LCDC bits and the new ones are removed; then the display control register (0x04000000) and the LCDC registers (0x04000244..0x04000246)
 // are set for the mode. Finally the bank bits are passed to GX_VRAMCNT_SetLCDC_.
 void func_02014c24(s32 mode) {
-    data_02129864[GX_VRAM_LCDC] = (data_02129864[GX_VRAM_LCDC] | data_02129864[GX_VRAM_BGEXTPLTT]) & ~mode;
-    data_02129864[GX_VRAM_BGEXTPLTT] = mode;
+    sVramState[GX_VRAM_LCDC] = (sVramState[GX_VRAM_LCDC] | sVramState[GX_VRAM_BGEXTPLTT]) & ~mode;
+    sVramState[GX_VRAM_BGEXTPLTT] = mode;
     switch (mode) {
     case 0:
         *(u32 *)0x04000000 &= ~0x40000000;
@@ -28,5 +28,5 @@ void func_02014c24(s32 mode) {
         *(u32 *)0x04000000 |= 0x40000000;
         break;
     }
-    GX_VRAMCNT_SetLCDC_(data_02129864[GX_VRAM_LCDC]);
+    GX_VRAMCNT_SetLCDC_(sVramState[GX_VRAM_LCDC]);
 }

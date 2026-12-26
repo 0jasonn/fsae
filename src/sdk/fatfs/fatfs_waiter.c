@@ -12,7 +12,7 @@ void FATFS_RegisterResultBuffer(FatfsWaiter *waiter, s32 enable) {
     irqState = OS_DisableInterrupts();
     if (enable != 0) {
         waiter->next = data_021277e0.waiters;
-        waiter->thread = (u32)data_02129938.current;
+        waiter->thread = (u32)OSi_ThreadInfo.current;
         waiter->request = NULL;
         waiter->result = 0;
         data_021277e0.waiters = waiter;

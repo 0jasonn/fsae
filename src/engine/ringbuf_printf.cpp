@@ -14,14 +14,14 @@ s32 RingBuf_Printf(const char *fmt, ...) {
         return -1;
     }
     if (OS_TryLockMutex(&data_02127420.mutex) == 0) {
-        Task_LockOwnerTag[3] = data_02129938.current->id;
+        Task_LockOwnerTag[3] = OSi_ThreadInfo.current->id;
         Task_LockDepth[3] = 1;
     } else {
-        if (Task_LockOwnerTag[3] == data_02129938.current->id) {
+        if (Task_LockOwnerTag[3] == OSi_ThreadInfo.current->id) {
             Task_LockDepth[3] += 1;
         } else {
             OS_LockMutexFromWToR(&data_02127420.mutex);
-            Task_LockOwnerTag[3] = data_02129938.current->id;
+            Task_LockOwnerTag[3] = OSi_ThreadInfo.current->id;
             Task_LockDepth[3] = 1;
         }
     }

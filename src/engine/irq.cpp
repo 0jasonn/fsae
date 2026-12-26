@@ -28,7 +28,6 @@ extern const u16 tokiWaveUnlockIds[];
 extern const u16 tokiWaveLockIds[];
 extern const EntityFunc entityActionTable[];
 extern u8 data_0213cfa0[];
-extern u8 data_02fe0000[];
 
 extern void OS_SetIrqFunction(u32 mask, void (*func)(void));
 

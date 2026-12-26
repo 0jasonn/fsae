@@ -2,7 +2,7 @@
 #include "sdk/mi/mi_memory.h"
 
 void CARD_Init(void) {
-    CardLock *work = &data_0217dae0;
+    CardLock *work = &cardi_common;
     if (work->flags) return;
     work->flags = 1;
     if (OS_GetBootType() == 1) MI_CpuCopy8((void *)0x02fffe00, (void *)0x02fffa80, 0x160);

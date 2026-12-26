@@ -8,7 +8,7 @@
 //   CARDi_GetAccessLevel (0x020a3ae0).
 
 void CARDi_ReleaseLock(u32 owner, u32 level) {
-    CardLock *lock = (&data_0217dae0);
+    CardLock *lock = (&cardi_common);
     u32 state = OS_DisableInterrupts();
 
     if (lock->owner != (s32)owner || lock->count == 0) {

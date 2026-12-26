@@ -11,7 +11,7 @@ void Os_StartContext(OsThread *context, u32 arg) {
     u32 stack;
     u32 flags;
 
-    stack = data_0212991c.initStack;
+    stack = osThreadState.initStack;
     if (stack != 0) {
         OS_InitContext(context, (void (*)(void))OSi_RunThreadExitHook, stack);
         flags = *(u32 *)context | 0x80;
@@ -26,7 +26,7 @@ void Os_StartContext(OsThread *context, u32 arg) {
 
 // Provisional name. Run the current thread's exit hook once, then release the thread.
 void OSi_RunThreadExitHook(u32 arg) {
-    OsThread *thread = *data_0212991c.curHolder;
+    OsThread *thread = *osThreadState.curHolder;
     void (*hook)(u32) = thread->exitHook;
 
     if (hook != NULL) {

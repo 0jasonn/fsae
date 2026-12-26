@@ -41,5 +41,5 @@ void OS_CreateThread(OsThread *thread, void (*function)(void *), void *argument,
 
 void OS_ExitThread(void) {
     OS_DisableInterrupts();
-    Os_StartContext(data_0212991c.current, 0);
+    Os_StartContext(osThreadState.current, 0);
 }

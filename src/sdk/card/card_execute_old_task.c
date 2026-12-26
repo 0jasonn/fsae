@@ -1,7 +1,7 @@
 #include "sdk/card/card_task.h"
 
 s32 CARDi_ExecuteOldTypeTask(void (*task)(void *), u32 async) {
-    CardTaskWork *work = &data_0217dae0;
+    CardTaskWork *work = &cardi_common;
     if (async) {
         OS_SetThreadPriority(&work->thread, work->priority);
         work->currentTask = task;

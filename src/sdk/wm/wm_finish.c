@@ -22,8 +22,8 @@ s32 WM_Finish(void) {
     }
     WmClearFifoRecvFlag();
     PXI_SetFifoRecvCallback(10, NULL);
-    data_0212b960.work = NULL;
-    data_0212b960.initialized = 0;
+    wmState.work = NULL;
+    wmState.initialized = 0;
     OS_RestoreInterrupts(irq);
     return 0;
 }

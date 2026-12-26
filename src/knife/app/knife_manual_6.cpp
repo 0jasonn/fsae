@@ -10,6 +10,7 @@
 #include "sdk/os/cp_context.h"
 #include "sdk/gx/gx.h"
 #include "sdk/tp/tp.h"
+#include "sdk/os/os_irq_state.h"
 
 extern u8 data_021271ac[];
 
@@ -182,7 +183,7 @@ void i_VBlankIntr_OnManual(void) {
     u32 base;
 
     CP_SaveContext(context);
-    base = (u32)data_02fe0000;
+    base = (u32)&SDK_AUTOLOAD_DTCM_START;
     base += 0x3000;
     *(u32 *)(base + 0xff8) |= 1;
     CPi_RestoreContext(context);

@@ -8,7 +8,7 @@ BOOL OS_SetThreadPriority(OsThread *thread, u32 priority) {
     OsThread *prev;
     u32 irq;
 
-    cur = data_0212991c.list;
+    cur = osThreadState.list;
     prev = 0;
     irq = OS_DisableInterrupts();
     while (cur != 0 && cur != thread) {
@@ -21,7 +21,7 @@ BOOL OS_SetThreadPriority(OsThread *thread, u32 priority) {
     }
     if (cur->priority != priority) {
         if (prev == 0) {
-            data_0212991c.list = thread->next;
+            osThreadState.list = thread->next;
         } else {
             prev->next = thread->next;
         }

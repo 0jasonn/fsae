@@ -113,6 +113,5 @@ extern MultiSioFlags multiSioFlags; // multiSioFlags
 #include "engine/com_work.h"
 #include "knife/comm/wirelessmanager.h"
 
-extern u8 data_02fe0000[];
 
 #endif

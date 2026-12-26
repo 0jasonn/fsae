@@ -8,8 +8,8 @@ u16 WM_GetAID(void) {
     u32 irq = OS_DisableInterrupts();
     u16 aid;
 
-    if (data_0212b960.work != NULL) {
-        aid = data_0212b960.work->aid;
+    if (wmState.work != NULL) {
+        aid = wmState.work->aid;
     } else {
         aid = 0;
     }
@@ -22,8 +22,8 @@ u16 WM_GetConnectedAIDs(void) {
     u32 irq = OS_DisableInterrupts();
     u32 aids;
 
-    if (data_0212b960.work != NULL) {
-        aids = data_0212b960.work->connectedAids;
+    if (wmState.work != NULL) {
+        aids = wmState.work->connectedAids;
     } else {
         aids = 0;
     }

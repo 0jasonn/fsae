@@ -1,4 +1,5 @@
 #include "engine/functions.h"
+#include "engine/bg_cnt_table.h"
 #include "game/cockpit.h"
 #include "global.h"
 #include "types.h"
@@ -24,7 +25,7 @@ void CockpitInit(void) {
 
     OSi_CpuClear32(0, &cockpitState, sizeof(cockpitState));
     cockpitState.mode = 1;
-    displayState.bg[0].cnt = *(u16 *)(data_020ce4d0 + 0x24);
+    displayState.bg[0].cnt = bgCntTable[0x12];
     cockpitState.bufferIndex = 0;
     cockpitState.redraw = 1;
     app = (u8 *)KnifeApp_getInstance();

@@ -1,4 +1,5 @@
 #include "engine/functions.h"
+#include "engine/bg_cnt_table.h"
 #include "engine/disp_reset.h"
 #include "engine/obj_move_func.h"
 #include "engine/misc.h"
@@ -55,10 +56,10 @@ void comerror_init(void) {
     func_020827a8(8);
     *(u8 **)(data_020f25a8 + 0x40) = (u8 *)KnifeApp_getInstance() + 0x1bc;
     knife_MakeMsgScreen(0x7f0 - dataId, data_020f25b4);
-    displayState.bg[0].cnt = *(const u16 *)(data_020ce4d0 + 0x24);
+    displayState.bg[0].cnt = bgCntTable[0x12];
     displayState.bg[0].scrollX = displayState.bg[0].scrollY = 0;
     displayState.displayFlags = 0x1340;
-    displayState.bg[1].cnt = *(const u16 *)(data_020ce4d0 + 0x2a);
+    displayState.bg[1].cnt = bgCntTable[0x15];
     displayState.bg[1].scrollX = displayState.bg[1].scrollY = 0;
     obj = func_02072554(data_0212c4c4);
     obj->spriteSettings.b0 = 2;

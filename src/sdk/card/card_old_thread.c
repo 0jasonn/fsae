@@ -4,7 +4,7 @@
 
 void CARDi_OldTypeTaskThread(void *unused) {
     void *queue = 0;
-    CardLock *work = &data_0217dae0;
+    CardLock *work = &cardi_common;
     u32 async = 0;
     for (;;) {
         u32 irq = OS_DisableInterrupts();

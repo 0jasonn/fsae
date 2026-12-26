@@ -9,6 +9,6 @@ void CARDi_ReadRomWithDMA(void *taskPtr) {
     OS_ResetRequestIrqMask(0x80000);
     OS_EnableIrqMask(0x80000);
     OS_RestoreInterrupts(interrupts);
-    data_0217dae0.dma->start(data_0217dae0.dmaChannel, (void *)0x04100010, task->destination, 0x200);
+    cardi_common.dma->start(cardi_common.dmaChannel, (void *)0x04100010, task->destination, 0x200);
     CARDi_StartRomPageTransfer(task->page);
 }

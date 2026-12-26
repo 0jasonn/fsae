@@ -1,4 +1,5 @@
 #include "engine/functions.h"
+#include "engine/bg_cnt_table.h"
 #include "global.h"
 #include "engine/misc.h"
 #include "game/bginit.h"
@@ -10,9 +11,9 @@ void BgInit(void) {
     u32 *slot;
 
     bgBuffLayer1.disp = &displayState.bg[2];
-    bgBuffLayer1.disp->cnt = *(const u16 *)(data_020ce4d0 + 0x20);
+    bgBuffLayer1.disp->cnt = bgCntTable[0x10];
     bgBuffLayer2.disp = &displayState.bg[1];
-    bgBuffLayer2.disp->cnt = *(const u16 *)(data_020ce4d0 + 0x22);
+    bgBuffLayer2.disp->cnt = bgCntTable[0x11];
     slot = data_02134a68;
     for (i = 0; i < 8; i++) {
         *slot = 0;

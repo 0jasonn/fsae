@@ -34,23 +34,23 @@ u32 GX_GetSizeOfX_(u32 mask) {
 }
 
 u32 GX_GetSizeOfARM7(void) {
-    return GX_GetSizeOfX_(data_02129864[3]);
+    return GX_GetSizeOfX_(sVramState[3]);
 }
 
 void GX_InitGXState(void) {
-    data_02129864[0] = 0;
-    data_02129864[1] = 0;
-    data_02129864[2] = 0;
-    data_02129864[3] = 0;
-    data_02129864[4] = 0;
-    data_02129864[5] = 0;
-    data_02129864[6] = 0;
-    data_02129864[7] = 0;
-    data_02129864[8] = 0;
-    data_02129864[9] = 0;
-    data_02129864[10] = 0;
-    data_02129864[11] = 0;
-    data_02129864[12] = 0;
+    sVramState[0] = 0;
+    sVramState[1] = 0;
+    sVramState[2] = 0;
+    sVramState[3] = 0;
+    sVramState[4] = 0;
+    sVramState[5] = 0;
+    sVramState[6] = 0;
+    sVramState[7] = 0;
+    sVramState[8] = 0;
+    sVramState[9] = 0;
+    sVramState[10] = 0;
+    sVramState[11] = 0;
+    sVramState[12] = 0;
     *(volatile u32 *)0x4000240 = 0;
     *(volatile u8 *)0x4000244 = 0;
     *(volatile u8 *)0x4000245 = 0;

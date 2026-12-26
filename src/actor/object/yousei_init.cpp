@@ -1,5 +1,6 @@
 // yousei_init (0x02081d3c): the chained scroll store (startX = scrollX = scroll = 0x20) and the display store order (scrollY, buffer, cnt, flags) give the ROM allocation.
 #include "engine/functions.h"
+#include "engine/bg_cnt_table.h"
 #include "global.h"
 #include "engine/blend_request.h"
 #include "engine/cockpit_state.h"
@@ -66,7 +67,7 @@ void yousei_init(void) {
     cockpitState.bufferIndex = 0;
     displayState.bg[0].scrollY = 0x10000 - scroll;
     displayState.bg[0].buffer = hud;
-    displayState.bg[0].cnt = *(const u16 *)(data_020ce4d0 + 0x24);
+    displayState.bg[0].cnt = bgCntTable[0x12];
     displayState.displayFlags = 0x40;
     displayState.blendCnt = 0;
     data_0212c558 = 0;

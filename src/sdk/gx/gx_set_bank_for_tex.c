@@ -9,8 +9,8 @@
 // Maps the VRAM banks in mask to the texture image slots (TwlSDK GX_SetBankForTex) and turns the 3D texture mapping
 // bit of DISP3DCNT on, or off when mask is 0. 0x83 = enable, MST 3, offset 0; 0x8b, 0x93, 0x9b = offset 1, 2, 3.
 void GX_SetBankForTex(s32 mask) {
-    data_02129864[GX_VRAM_LCDC] = (data_02129864[GX_VRAM_LCDC] | data_02129864[GX_VRAM_TEX]) & ~mask;
-    data_02129864[GX_VRAM_TEX] = mask;
+    sVramState[GX_VRAM_LCDC] = (sVramState[GX_VRAM_LCDC] | sVramState[GX_VRAM_TEX]) & ~mask;
+    sVramState[GX_VRAM_TEX] = mask;
     if (mask == 0) {
         DISP3DCNT &= 0xcffe;
     } else {
@@ -66,5 +66,5 @@ void GX_SetBankForTex(s32 mask) {
             break;
         }
     }
-    GX_VRAMCNT_SetLCDC_(data_02129864[GX_VRAM_LCDC]);
+    GX_VRAMCNT_SetLCDC_(sVramState[GX_VRAM_LCDC]);
 }

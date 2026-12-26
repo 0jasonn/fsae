@@ -13,7 +13,7 @@
 void Os_ExitCurrentThread(void) {
     OsThread *thread;
 
-    thread = *data_0212991c.curHolder;
+    thread = *osThreadState.curHolder;
     IrqCount_Acquire();
     OSi_UnlockAllMutex(thread);
     if (thread->link != NULL) {

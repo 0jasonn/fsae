@@ -18,7 +18,7 @@ void OSi_UnlockMutexCore(OsMutex *mutex, u32 type) {
     u32 mutexType;
     u32 word;
     BOOL released = FALSE;
-    OsThread *current = data_02129938.current;
+    OsThread *current = OSi_ThreadInfo.current;
 
     if (type != 0 && type != (mutexType = mutex->lockWord & 0xff000000)) {
         OS_RestoreInterrupts(state);

@@ -8,7 +8,7 @@
 // thread.
 void CARDi_ReadRom(u32 dmaNo, u32 source, void *destination, u32 length, void (*callback)(FSArchive *), FSArchive *arg,
                    s32 async) {
-    CardTaskWork *work = &data_0217dae0;
+    CardTaskWork *work = &cardi_common;
 
     CARDi_GetWork();
     if ((CARDi_GetAccessLevel() & 4) == 0) {

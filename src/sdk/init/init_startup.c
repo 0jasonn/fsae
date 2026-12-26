@@ -80,7 +80,7 @@ L_init_region:
     bl INITi_InitRegion
     mov r0, #0x13
     msr cpsr_c, r0
-    ldr r1, =data_02fe0000
+    ldr r1, =SDK_AUTOLOAD_DTCM_START
     add r1, r1, #0x4000
     sub sp, r1, #0x40
     sub r1, sp, #0x40
@@ -97,7 +97,7 @@ L_init_region:
     tst sp, #0x4
     subne sp, sp, #0x4
     mov r0, #0x0
-    ldr r1, =data_02fe0000
+    ldr r1, =SDK_AUTOLOAD_DTCM_START
     mov r2, #0x4000
     bl INITi_CpuClear32
     mov r1, #0x0
@@ -114,7 +114,7 @@ L_init_region:
     ldr r2, [r3, #0x10]
     subs r2, r2, r0
     blgt INITi_Fill32
-    ldr r1, =data_02fe0000
+    ldr r1, =SDK_AUTOLOAD_DTCM_START
     add r1, r1, #0x3fc0
     add r1, r1, #0x3c
     ldr r0, =func_01ff80f0
@@ -183,7 +183,7 @@ L_02004a88:
     mcr p15, 0x0, r0, c1, c0, 0x0
     mov r1, #0x20
     mcr p15, 0x0, r1, c9, c1, 0x1
-    ldr r1, =data_02fe0000
+    ldr r1, =SDK_AUTOLOAD_DTCM_START
     orr r1, r1, #0xa
     mcr p15, 0x0, r1, c9, c1, 0x0
     mov r1, #0x50000
@@ -201,7 +201,7 @@ asm void INITi_InitRegion(void) {
     mov ip, lr
     ldr r0, =0x4000033
     mcr p15, 0x0, r0, c6, c0, 0x0
-    ldr r0, =data_02fe0000
+    ldr r0, =SDK_AUTOLOAD_DTCM_START
     orr r0, r0, #0x1b
     mcr p15, 0x0, r0, c6, c4, 0x0
     ldr r0, =0x100002f
@@ -295,7 +295,7 @@ L_static_block:
     movge r3, #0x2000000
     cmpge r3, r2
     bgt L_static_next
-    ldr r3, =data_02fe0000
+    ldr r3, =SDK_AUTOLOAD_DTCM_START
     cmp r2, r3
     addge r3, r3, #0x4000
     cmpge r3, r2
@@ -348,7 +348,7 @@ L_ltd_block:
     movge r3, #0x2000000
     cmpge r3, r2
     bgt L_ltd_next
-    ldr r3, =data_02fe0000
+    ldr r3, =SDK_AUTOLOAD_DTCM_START
     cmp r2, r3
     addge r3, r3, #0x4000
     cmpge r3, r2

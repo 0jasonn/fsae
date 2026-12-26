@@ -76,7 +76,7 @@ void OS_InitMutex(OsMutex *mutex) {
 
 void OS_LockMutexFromWToR(OsMutex *mutex) {
     u32 state = OS_DisableInterrupts();
-    OsThread *current = data_02129938.current;
+    OsThread *current = OSi_ThreadInfo.current;
     for (;;) {
         if (OS_TryLockMutex(mutex)) {
             break;
@@ -105,7 +105,7 @@ void OSi_UnlockAllMutex(OsThread *thread) {
 
 BOOL OS_TryLockMutex(OsMutex *mutex) {
     u32 state = OS_DisableInterrupts();
-    OsThread *current = data_02129938.current;
+    OsThread *current = OSi_ThreadInfo.current;
     BOOL locked;
     if (mutex->thread == NULL) {
         u32 word = OS_MUTEX_SET_TYPE(mutex->lockWord, 0x10000000);

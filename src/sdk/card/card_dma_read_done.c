@@ -6,7 +6,7 @@ void CARDi_DmaReadDone(void) {
 
     CARDi_CheckPulledOutCore(CARDi_ReadRomIDCore());
     CARDi_RefreshRom(8);
-    work = (CardTaskWork *)&data_0217dae0;
+    work = (CardTaskWork *)&cardi_common;
     *(u32 *)work->commandArea = 0;
     CARDi_EndTask(work);
 }

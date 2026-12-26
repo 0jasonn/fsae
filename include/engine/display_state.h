@@ -6,7 +6,7 @@
 // One BG entry of the display shadow (0xc bytes). ResourceCtrl calls bgTrans(&entry) when transRequest and buffer
 // are both set.
 typedef struct DispBg {
-    /* 00 */ u16 cnt;          // BGxCNT value (initial values from the BG table at data_020ce4d0 + 0x20..0x26)
+    /* 00 */ u16 cnt;          // BGxCNT value (initial values from bgCntTable[0x10..0x15])
     /* 02 */ u16 scrollX;      // BGxHOFS
     /* 04 */ u16 scrollY;      // BGxVOFS
     /* 06 */ u16 transRequest; // nonzero: transfer buffer in VBlank

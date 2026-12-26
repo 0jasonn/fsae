@@ -12,7 +12,7 @@ void Os_LinkThreadAndFlush(void *queue) {
     OsThread *current;
 
     state = OS_DisableInterrupts();
-    current = *data_0212991c.curHolder;
+    current = *osThreadState.curHolder;
     if (threadQueue != NULL) {
         current->link = threadQueue;
         OSi_InsertLinkToQueue(threadQueue, current);

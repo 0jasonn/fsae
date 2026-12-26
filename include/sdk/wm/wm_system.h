@@ -51,7 +51,7 @@ typedef struct WmCommandBuffer {
     u32 argument[63]; // 0x04
 } WmCommandBuffer;
 
-// WM library state at data_0212b960 (0x18 bytes).
+// WM library state at wmState (0x18 bytes).
 typedef struct WmState {
     u16 initialized;             // 0x00
     u16 pad_02;                  // 0x02
@@ -61,7 +61,7 @@ typedef struct WmState {
     u8 unk_10[8];                // 0x10
 } WmState;
 
-extern WmState data_0212b960;
+extern WmState wmState;
 extern struct OsMessageQueue data_0212b978; // queue of free command blocks (sdk/os/os_message.h)
 extern void *data_0212b998[10];             // storage of that queue
 extern WmCommandBuffer data_0212ba20[10];   // the command blocks

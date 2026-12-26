@@ -1,22 +1,14 @@
 #include "global.h"
 #include "types.h"
 #include "sdk/gx/vram_group.h"
+#include "sdk/gx/gx_vramcnt.h"
 
-// VRAM bank state at data_02129864: the bank bits at +0 and the mask saved by the last call at +0x12.
-typedef struct VramGroupState {
-    u16 bits;
-    u8 unk_02[0x10];
-    u16 savedMask;           // 0x12
-} VramGroupState;
 
-extern VramGroupState data_02129864;
-
-void GX_VRAMCNT_SetLCDC_(u16 bits);
 
 
 void Vram_SetBankGroupA(s32 mask) {
-    data_02129864.bits = (data_02129864.bits | data_02129864.savedMask) & ~mask;
-    data_02129864.savedMask = mask;
+    sVramState[GX_VRAM_LCDC] = (sVramState[GX_VRAM_LCDC] | sVramState[GX_VRAM_SUB_BG]) & ~mask;
+    sVramState[GX_VRAM_SUB_BG] = mask;
     if (mask <= 0x80) {
         if (mask >= 0x80) {
             goto set248;
@@ -39,5 +31,5 @@ set248:
         *(u8 *)0x04000248 = 0x81;
     }
 lcdc:
-    GX_VRAMCNT_SetLCDC_(data_02129864.bits);
+    GX_VRAMCNT_SetLCDC_(sVramState[GX_VRAM_LCDC]);
 }

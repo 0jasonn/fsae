@@ -10,8 +10,8 @@ void GX_SetBankForOBJ(s32 mask) {
     volatile u8 *vramcntF = (volatile u8 *)0x4000245;
     volatile u8 *vramcntG = (volatile u8 *)0x4000246;
 
-    data_02129864[GX_VRAM_LCDC] = (data_02129864[GX_VRAM_LCDC] | data_02129864[GX_VRAM_OBJ]) & ~mask;
-    data_02129864[GX_VRAM_OBJ] = mask;
+    sVramState[GX_VRAM_LCDC] = (sVramState[GX_VRAM_LCDC] | sVramState[GX_VRAM_OBJ]) & ~mask;
+    sVramState[GX_VRAM_OBJ] = mask;
     switch (mask) {
     case 0:
         break;
@@ -43,5 +43,5 @@ void GX_SetBankForOBJ(s32 mask) {
         *vramcntG = 0x82;
         break;
     }
-    GX_VRAMCNT_SetLCDC_(data_02129864[GX_VRAM_LCDC]);
+    GX_VRAMCNT_SetLCDC_(sVramState[GX_VRAM_LCDC]);
 }

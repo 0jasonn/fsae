@@ -11,7 +11,7 @@ u32 FATFSi_GetThreadHandle(void) {
     if (OS_GetProcMode() == 0x12) {
         return FATFS_THREAD_HANDLE_IRQ;
     }
-    return (u32)data_02129938.current;
+    return (u32)OSi_ThreadInfo.current;
 }
 
 void FATFSi_SetRequestBuffer(FatfsRequest *request, void (*callback)(FatfsRequest *), u32 argument) {

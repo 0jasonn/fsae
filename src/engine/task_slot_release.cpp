@@ -16,14 +16,14 @@ s32 TaskSlot_Release(s32 slot) {
         return -1;
     }
     if (OS_TryLockMutex(&data_02127480) == 0) {
-        Task_LockOwnerTag[7] = data_02129938.current->id;
+        Task_LockOwnerTag[7] = OSi_ThreadInfo.current->id;
         Task_LockDepth[7] = 1;
     } else {
-        if (Task_LockOwnerTag[7] == data_02129938.current->id) {
+        if (Task_LockOwnerTag[7] == OSi_ThreadInfo.current->id) {
             Task_LockDepth[7] += 1;
         } else {
             OS_LockMutexFromWToR(&data_02127480);
-            Task_LockOwnerTag[7] = data_02129938.current->id;
+            Task_LockOwnerTag[7] = OSi_ThreadInfo.current->id;
             Task_LockDepth[7] = 1;
         }
     }

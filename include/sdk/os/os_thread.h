@@ -43,9 +43,9 @@ typedef struct OsThread {
     u8 unk_b8[8];                // 0xb8
 } OsThread;
 
-// Scheduler block at data_0212991c (0x2c bytes). +0x1c..+0x2b is the thread system state that dsd names data_02129938
+// Scheduler block osThreadState (provisional name, 0x2c bytes). +0x1c..+0x2b is the thread system state OSi_ThreadInfo
 // (OsThreadInfo below; its current-thread word is data_0212993c): code that loads that address on its own uses
-// data_02129938, code that reaches it from the data_0212991c base uses the fields here. dsd also names +0x0c
+// OSi_ThreadInfo, code that reaches it from the osThreadState base uses the fields here. dsd also names +0x0c
 // data_02129928.
 typedef struct OsSchedBlock {
     /* 00 */ void (*switchCallback)(OsThread *from, OsThread *to);
@@ -62,7 +62,7 @@ typedef struct OsSchedBlock {
     /* 28 */ void (*threadSwitchCallback)(OsThread *from, OsThread *to);
 } OsSchedBlock;
 
-// Thread system state at data_02129938 (0x10 bytes, = data_0212991c + 0x1c; dsd names the current-thread word
+// Thread system state at OSi_ThreadInfo (0x10 bytes, = osThreadState + 0x1c; dsd names the current-thread word
 // data_0212993c).
 typedef struct OsThreadInfo {
     u16 needReschedule;                                       // 0x00: set when a switch was asked for while blocked
@@ -72,12 +72,12 @@ typedef struct OsThreadInfo {
     void (*switchCallback)(OsThread *from, OsThread *to);     // 0x0c
 } OsThreadInfo;
 
-extern OsSchedBlock data_0212991c;
+extern OsSchedBlock osThreadState;
 extern u32 data_02129928; // initialized, exposed by its original linker symbol (+0x0c)
-extern OsThreadInfo data_02129938;
+extern OsThreadInfo OSi_ThreadInfo;
 extern OsThread data_02129948;          // idle thread record
 extern OsThread data_02129a08;          // main thread record
-extern OsThread *data_0212993c;         // running thread word (dsd alias of data_0212991c.current)
+extern OsThread *data_0212993c;         // running thread word (dsd alias of osThreadState.current)
 
 #ifdef __cplusplus
 extern "C" {

@@ -165,7 +165,7 @@ void System::initialize(u32 flags) {
     OS_InitMutex(&data_02172138.mutex);
     OS_InitEvent(&data_02172138.event);
     OS_CreateThread(&data_02172138.thread, System::threadFunction, 0, &data_02176238, 0x4000,
-                    Obj_GetField70(data_02129938.current));
+                    Obj_GetField70(OSi_ThreadInfo.current));
     OS_WakeupThreadDirect(&data_02172138.thread);
     Stub_EmptyC();
 }

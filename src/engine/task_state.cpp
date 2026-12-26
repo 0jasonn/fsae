@@ -42,14 +42,14 @@ void Task_Flush(s32 flag) {
 // lock, then runs the pending callback once and updates the entries.
 void Task_Dispatch(s32 flag) {
     if (OS_TryLockMutex(&Task_LockMutex) == 0) {
-        Task_LockOwnerTag[0] = data_02129938.current->id;
+        Task_LockOwnerTag[0] = OSi_ThreadInfo.current->id;
         Task_LockDepth[0] = 1;
     } else {
-        if (Task_LockOwnerTag[0] == data_02129938.current->id) {
+        if (Task_LockOwnerTag[0] == OSi_ThreadInfo.current->id) {
             Task_LockDepth[0] += 1;
         } else {
             OS_LockMutexFromWToR(&Task_LockMutex);
-            Task_LockOwnerTag[0] = data_02129938.current->id;
+            Task_LockOwnerTag[0] = OSi_ThreadInfo.current->id;
             Task_LockDepth[0] = 1;
         }
     }

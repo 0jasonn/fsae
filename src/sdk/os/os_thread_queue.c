@@ -96,7 +96,7 @@ void OSi_InsertThreadToList(OsThread *thread) {
     OsThread *prev;
     OsThread *first;
     prev = NULL;
-    first = data_0212991c.list;
+    first = osThreadState.list;
     cur = first;
     while (cur != NULL && cur->priority < thread->priority) {
         prev = cur;
@@ -104,7 +104,7 @@ void OSi_InsertThreadToList(OsThread *thread) {
     }
     if (prev == NULL) {
         thread->next = first;
-        data_0212991c.list = thread;
+        osThreadState.list = thread;
     } else {
         thread->next = prev->next;
         prev->next = thread;
@@ -113,13 +113,13 @@ void OSi_InsertThreadToList(OsThread *thread) {
 
 void OSi_RemoveThreadFromList(OsThread *thread) {
     OsThread *prev = NULL;
-    OsThread *cur = data_0212991c.list;
+    OsThread *cur = osThreadState.list;
     while (cur != NULL && cur != thread) {
         prev = cur;
         cur = cur->next;
     }
     if (prev == NULL) {
-        data_0212991c.list = thread->next;
+        osThreadState.list = thread->next;
     } else {
         prev->next = thread->next;
     }

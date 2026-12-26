@@ -124,7 +124,7 @@ typedef struct CardRomCache {
 extern CardRomCache data_0212498c;
 extern u32 data_0217e0c0[0x80];
 extern u8 data_0217da64[]; // the CARD work pointer chain
-extern CardLock data_0217dae0; // the CARD resource lock
+extern CardLock cardi_common; // the CARD resource lock
 extern CardPulledOutState data_0217e2c0; // the card pull-out state
 extern u8 data_0217e030[]; // the own card signature copy
 

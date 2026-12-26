@@ -1,4 +1,5 @@
 #include "engine/functions.h"
+#include "engine/bg_cnt_table.h"
 #include "engine/misc.h"
 
 extern "C" void func_0208ae14(void);
@@ -12,7 +13,7 @@ void bg2StSet(void) {
     case 2:
     case 6:
         mapState.unk_08 = 0xc;
-        displayState.bg[3].cnt = *(const u16 *)(data_020ce4d0 + 0x26);
+        displayState.bg[3].cnt = bgCntTable[0x13];
         displayState.displayFlags |= 0x800;
         func_0208ae14();
         break;

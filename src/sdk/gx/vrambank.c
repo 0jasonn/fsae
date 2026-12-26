@@ -3,7 +3,7 @@
 #include "sdk/gx/vrambank_api.h"
 #include "sdk/gx/gx_vramcnt.h"
 
-// Records of data_02129864 that dsd names on their own (see sdk/gx/gx_vramcnt.h).
+// Records of sVramState that dsd names on their own (see sdk/gx/gx_vramcnt.h).
 extern u16 data_02129872; // GX_VRAM_BGEXTPLTT
 extern u16 data_02129874; // GX_VRAM_OBJEXTPLTT
 extern u16 data_0212986c; // GX_VRAM_TEX
