@@ -244,17 +244,17 @@ void subTask_game_start(void) {
         return;
     }
     if (WORK->phase >= 0x1f && data_0217a23c.sprites[0].animStep == 0 && taskSubStep >= 3) {
-        if ((data_0212c510 & 1) != 0) {
+        if ((keysPressed & 1) != 0) {
             data_0217a23c.slots[0].frameCount = 1;
             CELLS[3].unk_02[1] = 0;
             SoundReq(0x3e);
-        } else if ((data_0212c510 & 0x40) != 0 && data_0217a23c.gameStartChoice > 0) {
+        } else if ((keysPressed & 0x40) != 0 && data_0217a23c.gameStartChoice > 0) {
             data_0217a23c.gameStartChoice = 0;
             restartCell(0, 0);
             restartCell(1, 1);
             SoundReq(0x3d);
             data_02186fdc->idleTimer = 0;
-        } else if ((data_0212c510 & 0x80) != 0 && data_0217a23c.gameStartChoice == 0) {
+        } else if ((keysPressed & 0x80) != 0 && data_0217a23c.gameStartChoice == 0) {
             data_0217a23c.gameStartChoice = 1;
             restartCell(1, 0);
             restartCell(0, 1);

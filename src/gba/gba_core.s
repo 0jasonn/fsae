@@ -208,8 +208,8 @@
     .extern data_0212c4e8
     .extern data_0212c4ec
     .extern data_0212c50c
-    .extern data_0212c510
-    .extern data_0212c514
+    .extern keysPressed
+    .extern keysHeld
     .extern data_0212c528
     .extern data_0212c540
     .extern data_0212c550
@@ -937,7 +937,7 @@ func_02086988:
     .word 0x00005000 ; 02086c58
     .word data_021186d0 ; 02086c5c
     .word 0x00000200 ; 02086c60
-    .word data_0212c510 ; 02086c64
+    .word keysPressed ; 02086c64
     .word 0x02089979 ; 02086c68
     .word frameCounter ; 02086c6c
     .word data_021186dc ; 02086c70
@@ -1419,7 +1419,7 @@ func_02086c8c:
     .word 0x0000009b ; 02087070
     .word 0x00002000 ; 02087074
     .word 0x00000800 ; 02087078
-    .word data_0212c510 ; 0208707c
+    .word keysPressed ; 0208707c
     .word 0x0000f7fe ; 02087080
     .word data_02118720 ; 02087084
     .word data_02118728 ; 02087088
@@ -1936,7 +1936,7 @@ func_02087204:
 .L_0208749a:
     pop {pc} ; 0208749a pop {pc}
 .L_0208749c:
-    .word data_0212c514 ; 0208749c
+    .word keysHeld ; 0208749c
 .L_020874a0:
     .word 0xff7e ; 020874a0
     .size func_02087204, . - func_02087204
@@ -1952,7 +1952,7 @@ func_02087204:
     .word 0x000001aa ; 020874c8
     .word 0x0000fffe ; 020874cc
     .word data_02118764 ; 020874d0
-    .word data_0212c510 ; 020874d4
+    .word keysPressed ; 020874d4
     .word 0x00000800 ; 020874d8
     .word 0x00000076 ; 020874dc
 
@@ -2131,7 +2131,7 @@ func_020874e0:
     .word data_02118788 ; 0208764c
     .size func_020874e0, . - func_020874e0
     .word 0x00000250 ; 02087650
-    .word data_0212c510 ; 02087654
+    .word keysPressed ; 02087654
     .word 0x00008000 ; 02087658
     .word 0x00000001 ; 0208765c
     .word data_021187a8 ; 02087660
@@ -2299,7 +2299,7 @@ func_020876ea:
     .word 0x0000fffe ; 020877c8
     .word data_02118798 ; 020877cc
     .word 0x0000022c ; 020877d0
-    .word data_0212c510 ; 020877d4
+    .word keysPressed ; 020877d4
     .word 0x00000803 ; 020877d8
     .word 0x00000238 ; 020877dc
     .word 0x0000f3fe ; 020877e0
@@ -4080,12 +4080,12 @@ func_02088530:
     .word gameState ; 02088540
     .size func_0208815a, . - func_0208815a
     .word 0x00000068 ; 02088544
-    .word data_0212c514 ; 02088548
+    .word keysHeld ; 02088548
     .word 0x00000002 ; 0208854c
     .word 0x00000028 ; 02088550
     .word 0x00000024 ; 02088554
     .word 0x00000077 ; 02088558
-    .word data_0212c510 ; 0208855c
+    .word keysPressed ; 0208855c
     .word 0x00000180 ; 02088560
     .byte 0x6c ; 02088564
     .byte 0x8a ; 02088565
@@ -4371,7 +4371,7 @@ func_020886fc:
 .L_0208875c:
     .word 0x1 ; 0208875c
 .L_02088760:
-    .word data_0212c510 ; 02088760
+    .word keysPressed ; 02088760
 .L_02088764:
     .word 0x278 ; 02088764
     .size func_0208867e, . - func_0208867e
@@ -4742,7 +4742,7 @@ func_0208883c:
 .L_02088a98:
     .word 0x22c ; 02088a98
     .size func_0208883c, . - func_0208883c
-    .word data_0212c510 ; 02088a9c
+    .word keysPressed ; 02088a9c
     .word 0x00000803 ; 02088aa0
     .word 0x00000238 ; 02088aa4
     .word data_02118aa4 ; 02088aa8
@@ -5629,13 +5629,13 @@ func_0208908c:
 .L_02089174:
     .word 0x4000 ; 02089174
 .L_02089178:
-    .word data_0212c510 ; 02089178
+    .word keysPressed ; 02089178
 .L_0208917c:
     .word 0x803 ; 0208917c
 .L_02089180:
     .word 0xc04 ; 02089180
 .L_02089184:
-    .word data_0212c514 ; 02089184
+    .word keysHeld ; 02089184
 .L_02089188:
     .word 0x1 ; 02089188
 .L_0208918c:

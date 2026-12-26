@@ -32,8 +32,8 @@ void zelda_fade(void) {
         playerKeys[i] = zero;
         playerKeysPrev[i] = playerKeys[i];
     }
-    data_0212c510 = zero;
-    data_0212c514 = zero;
+    keysPressed = zero;
+    keysHeld = zero;
     (data_02134cb0 + localPlayerIndex * 0x10)[data_0212c538 & 0xf] = zero;
     data_0212c550 = data_0212c554;
     if (frameCounter.wipeSize < 0x118) {

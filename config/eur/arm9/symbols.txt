@@ -13551,10 +13551,10 @@ taskStep kind:bss addr:0x0212c500
 localPlayerIndex kind:bss addr:0x0212c504
 data_0212c508 kind:bss addr:0x0212c508
 data_0212c50c kind:bss addr:0x0212c50c
-data_0212c510 kind:bss addr:0x0212c510
-data_0212c514 kind:bss addr:0x0212c514
-data_0212c518 kind:bss addr:0x0212c518
-data_0212c51c kind:bss addr:0x0212c51c
+keysPressed kind:bss addr:0x0212c510
+keysHeld kind:bss addr:0x0212c514
+keysRepeat kind:bss addr:0x0212c518
+keyRepeatTimer kind:bss addr:0x0212c51c
 data_0212c520 kind:bss addr:0x0212c520
 data_0212c524 kind:bss addr:0x0212c524
 data_0212c528 kind:bss addr:0x0212c528
@@ -13565,7 +13565,7 @@ data_0212c538 kind:bss addr:0x0212c538
 data_0212c53c kind:bss addr:0x0212c53c
 data_0212c540 kind:bss addr:0x0212c540
 data_0212c544 kind:bss addr:0x0212c544
-data_0212c548 kind:bss addr:0x0212c548
+directionHoldFrames kind:bss addr:0x0212c548
 data_0212c54c kind:bss addr:0x0212c54c
 data_0212c550 kind:bss addr:0x0212c550
 data_0212c554 kind:bss addr:0x0212c554

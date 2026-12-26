@@ -189,8 +189,8 @@
     .extern data_0212c4e8
     .extern data_0212c4ec
     .extern data_0212c50c
-    .extern data_0212c510
-    .extern data_0212c514
+    .extern keysPressed
+    .extern keysHeld
     .extern data_0212c528
     .extern data_0212c540
     .extern data_0212c550
@@ -2701,7 +2701,7 @@ func_0208639c:
 .L_0208672c:
     .word 0x404 ; 0208672c
 .L_02086730:
-    .word data_0212c510 ; 02086730
+    .word keysPressed ; 02086730
 .L_02086734:
     .word 0x180 ; 02086734
 .L_02086738:

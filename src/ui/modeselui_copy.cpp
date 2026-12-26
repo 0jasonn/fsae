@@ -78,7 +78,7 @@ s32 modeSelUIView_updateCopy(void *selfPtr) {
         break;
     case 5:
         if (UIObject_getDurationRatio(&data_0217f57c) == 0x1000) {
-            switch (data_0212c510) {
+            switch (keysPressed) {
             case 0x40:
                 self->unk_5b--;
                 break;

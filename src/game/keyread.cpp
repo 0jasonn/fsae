@@ -11,20 +11,20 @@ void KeyRead(void) {
         keys = 0;
     }
     keys &= 0x2fff;
-    data_0212c510 = keys & ~data_0212c514;
-    if (keys == data_0212c514) {
-        data_0212c51c--;
-        if (data_0212c51c == 0) {
-            data_0212c518 = keys;
-            data_0212c51c = 4;
+    keysPressed = keys & ~keysHeld;
+    if (keys == keysHeld) {
+        keyRepeatTimer--;
+        if (keyRepeatTimer == 0) {
+            keysRepeat = keys;
+            keyRepeatTimer = 4;
         } else {
-            data_0212c518 = 0;
+            keysRepeat = 0;
         }
     } else {
-        data_0212c51c = 0x14;
-        data_0212c518 = data_0212c510;
+        keyRepeatTimer = 0x14;
+        keysRepeat = keysPressed;
     }
-    data_0212c514 = keys;
+    keysHeld = keys;
     data_0212c5d4.unk_04 = 0;
     data_0212c5d4.unk_10 = 0;
     data_0212c5d4.unk_00 = 0;
@@ -34,42 +34,42 @@ void KeyRead(void) {
 // KeyRepeat (0x0202a2a0): counts how long each direction key is held and, after 30 frames, reports it as pressed
 // again every 8 frames (the counter restarts at 22).
 void KeyRepeat(void) {
-    u16 held = data_0212c514;
+    u16 held = keysHeld;
 
     if (held & 0x40) {
-        data_0212c548[0] = data_0212c548[0] + 1;
+        directionHoldFrames[0] = directionHoldFrames[0] + 1;
     } else {
-        data_0212c548[0] = 0;
+        directionHoldFrames[0] = 0;
     }
     if (held & 0x10) {
-        data_0212c548[1] = data_0212c548[1] + 1;
+        directionHoldFrames[1] = directionHoldFrames[1] + 1;
     } else {
-        data_0212c548[1] = 0;
+        directionHoldFrames[1] = 0;
     }
     if (held & 0x80) {
-        data_0212c548[2] = data_0212c548[2] + 1;
+        directionHoldFrames[2] = directionHoldFrames[2] + 1;
     } else {
-        data_0212c548[2] = 0;
+        directionHoldFrames[2] = 0;
     }
     if (held & 0x20) {
-        data_0212c548[3] = data_0212c548[3] + 1;
+        directionHoldFrames[3] = directionHoldFrames[3] + 1;
     } else {
-        data_0212c548[3] = 0;
+        directionHoldFrames[3] = 0;
     }
-    if (data_0212c548[0] >= 0x1e) {
-        data_0212c510 |= 0x40;
-        data_0212c548[0] = 0x16;
+    if (directionHoldFrames[0] >= 0x1e) {
+        keysPressed |= 0x40;
+        directionHoldFrames[0] = 0x16;
     }
-    if (data_0212c548[1] >= 0x1e) {
-        data_0212c510 |= 0x10;
-        data_0212c548[1] = 0x16;
+    if (directionHoldFrames[1] >= 0x1e) {
+        keysPressed |= 0x10;
+        directionHoldFrames[1] = 0x16;
     }
-    if (data_0212c548[2] >= 0x1e) {
-        data_0212c510 |= 0x80;
-        data_0212c548[2] = 0x16;
+    if (directionHoldFrames[2] >= 0x1e) {
+        keysPressed |= 0x80;
+        directionHoldFrames[2] = 0x16;
     }
-    if (data_0212c548[3] >= 0x1e) {
-        data_0212c510 |= 0x20;
-        data_0212c548[3] = 0x16;
+    if (directionHoldFrames[3] >= 0x1e) {
+        keysPressed |= 0x20;
+        directionHoldFrames[3] = 0x16;
     }
 }

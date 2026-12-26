@@ -8,6 +8,7 @@
 #include "ui/widget/uiobject.h"
 #include "engine/player.h"
 #include "knife/comm/comm.h"
+#include "game/keyread.h"
 
 
 // The two OAM entry indices per list row of playStyleSelUIView_update (rodata data_020de780): [row][selected ? 0 : 1]
@@ -25,7 +26,6 @@ extern const PlayStyleOamRows data_020de780;
 extern const PlayStyleCursorPos data_020de88c[];
 
 void MachiukeStart(void);
-extern u16 data_0212c510;
 
 
 

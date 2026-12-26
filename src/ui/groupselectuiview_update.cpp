@@ -53,7 +53,7 @@ void groupSelectUIView::update(void) {
         if (UIObject_getDurationRatio((UIObject *)data_0217f6dc) == 0x1000) {
             if (groupSelect_startScanWait(this) != 0) {
                 state = 2;
-            } else if (data_0212c510 == 2 && wirelessState == 2) {
+            } else if (keysPressed == 2 && wirelessState == 2) {
                 SoundReq(0x44);
                 move_return();
                 state = 7;
@@ -63,7 +63,7 @@ void groupSelectUIView::update(void) {
     case 2:
         if (wirelessState == 5) {
             updateScan();
-            if (data_0212c510 == 2) {
+            if (keysPressed == 2) {
                 if (stopScan() != 0) {
                     SoundReq(0x44);
                     move_return();
@@ -73,11 +73,11 @@ void groupSelectUIView::update(void) {
             }
             if (OS_GetPrintBlockingMode(this) != 0) {
                 oldSelection = selectedRoom;
-                if (data_0212c510 == 0x40) {
+                if (keysPressed == 0x40) {
                     selectedRoom = oldSelection - 1;
-                } else if (data_0212c510 == 0x80) {
+                } else if (keysPressed == 0x80) {
                     selectedRoom = oldSelection + 1;
-                } else if (data_0212c510 == 1) {
+                } else if (keysPressed == 1) {
                     state = 3;
                 }
                 clamp_s8((signed char &)selectedRoom, 0, (s8)(getNumOfRoom() - 1));
@@ -192,7 +192,7 @@ void groupSelectUIView::update(void) {
             CTRL->uiObjects[0x35].pos.x = posX;
             CTRL->uiObjects[0x35].pos.y = posY;
             fileSelUIViewCtrl_addOamEntry_0ad964(CTRL, 0x35);
-            if (data_0212c510 == 1) {
+            if (keysPressed == 1) {
                 subtask_dialogDelete();
                 state = 0;
                 waitFrames = 0;
@@ -205,7 +205,7 @@ void groupSelectUIView::update(void) {
         return;
     case 9:
         if (waitFrames > 0x3c) {
-            if (data_0212c510 == 1) {
+            if (keysPressed == 1) {
                 subtask_dialogDelete();
                 state = 0;
                 waitFrames = 0;

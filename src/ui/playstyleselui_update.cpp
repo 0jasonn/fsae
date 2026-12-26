@@ -35,7 +35,7 @@ void playStyleSelUIView_update(PlayStyleSelUIView *self) {
         *dispcnt = (*dispcnt & ~0x1f00) | 0x1900;
         if (UIObject_getDurationRatio(&data_0217f1b4) == 0x1000) {
             oldChoice = (s8)self->unk_5d;
-            switch (data_0212c510) {
+            switch (keysPressed) {
             case 0x80:
                 self->unk_5d = oldChoice + 1;
                 break;

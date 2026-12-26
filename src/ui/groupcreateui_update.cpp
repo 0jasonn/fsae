@@ -35,7 +35,7 @@ void groupCreateUIView_update(GroupCreateUIView *self) {
         if (UIObject_getDurationRatio(&data_0217f41c) == 0x1000) {
             s8 oldCursor = self->unk_5e;
 
-            switch (data_0212c510) {
+            switch (keysPressed) {
             case 0x40:
                 self->unk_5e = oldCursor - 1;
                 break;
@@ -126,7 +126,7 @@ void groupCreateUIView_update(GroupCreateUIView *self) {
             CTRL->uiObjects[0x35].pos.x = data_020de854[0] << 12;
             CTRL->uiObjects[0x35].pos.y = data_020de854[1] << 12;
             fileSelUIViewCtrl_addOamEntry_0ad964(CTRL, 0x35);
-            if (data_0212c510 == 1) {
+            if (keysPressed == 1) {
                 subtask_dialogDelete();
                 self->unk_5f = 0;
                 self->unk_5c = 0;

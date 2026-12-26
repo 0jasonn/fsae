@@ -67,7 +67,6 @@ extern u16 data_0212c520;
 extern u16 scrollArgs[];
 extern u8 objAffineSetAlt[];
 extern u8 data_0212c4e4;
-extern u16 data_0212c510;
 extern Entity *data_0212c534;
 extern u16 playerKeysPrev[];
 extern u8 plScratchBuffer[];
@@ -162,7 +161,6 @@ extern u16 data_0212c520;
 extern u16 scrollArgs[];
 extern u8 objAffineSetAlt[];
 extern u8 data_0212c4e4;
-extern u16 data_0212c510;
 extern Entity *data_0212c534;
 extern u16 playerKeysPrev[];
 extern u8 plScratchBuffer[];
@@ -217,17 +215,17 @@ void LinkControl(Entity *e) {
     u16 savedB;
     u8 mode;
 
-    savedA = data_0212c514;
-    savedB = data_0212c510;
+    savedA = keysHeld;
+    savedB = keysPressed;
     mode = data_0212c4e4;
     data_0212c534 = e;
     if (mode == 2 || mode == 10) {
-        data_0212c514 = playerKeysPrev[e->type];
-        data_0212c510 = playerKeys[e->type];
+        keysHeld = playerKeysPrev[e->type];
+        keysPressed = playerKeys[e->type];
     }
     func_02086740(e);
-    data_0212c514 = savedA;
-    data_0212c510 = savedB;
+    keysHeld = savedA;
+    keysPressed = savedB;
 }
 
 void Entity_InitSpriteColor(Entity *e) {

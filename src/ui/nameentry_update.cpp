@@ -72,7 +72,7 @@ void nameEntryUIView_update(void *self) {
         break;
     case 6:
         if ((s8)obj[0x4e] == 0) {
-            if (data_0212c510 & 1) {
+            if (keysPressed & 1) {
                 subtask_dialogDelete();
                 obj[0x49] = 2;
             }

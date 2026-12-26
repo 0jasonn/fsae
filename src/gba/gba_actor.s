@@ -207,8 +207,8 @@
     .extern data_0212c4e8
     .extern data_0212c4ec
     .extern data_0212c50c
-    .extern data_0212c510
-    .extern data_0212c514
+    .extern keysPressed
+    .extern keysHeld
     .extern data_0212c528
     .extern data_0212c540
     .extern data_0212c550
@@ -1311,8 +1311,8 @@ gba_L_020897c0:
     .size func_02089478, . - func_02089478
     .word data_02118be0 ; 020897e4
     .word 0x00000800 ; 020897e8
-    .word data_0212c510 ; 020897ec
-    .word data_0212c514 ; 020897f0
+    .word keysPressed ; 020897ec
+    .word keysHeld ; 020897f0
     .word data_02118bf0 ; 020897f4
     .word data_0212c4e8 ; 020897f8
     .word data_0212d100 ; 020897fc
@@ -2219,7 +2219,7 @@ func_02089c84:
     .word 0x00000014 ; 02089dd8
     .word 0x00000280 ; 02089ddc
     .word data_0211a108 ; 02089de0
-    .word data_0212c514 ; 02089de4
+    .word keysHeld ; 02089de4
     .word data_02118b30 ; 02089de8
     .word 0x000001b0 ; 02089dec
     .word 0x00000230 ; 02089df0

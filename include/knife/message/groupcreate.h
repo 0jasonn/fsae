@@ -9,6 +9,7 @@
 #include "ui/widget/uiobject.h"
 #include "knife/subtask/subtask_dialog.h"
 #include "game/clamp_api.h"
+#include "game/keyread.h"
 
 // The two OAM entry indices per list row of groupCreateUIView_update (rodata data_020de77c): [row][selected ? 0 : 1]
 typedef struct GroupCreateOamRows {
@@ -27,7 +28,6 @@ extern const s32 data_020de854[]; // position of the wait dialog object (x, y in
 
 extern u32 opTitleState;
 #include "engine/effect_state.h"
-extern u16 data_0212c510;
 
 void MachiukeStart(void);
 

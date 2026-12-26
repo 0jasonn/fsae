@@ -55,7 +55,7 @@ s32 modeSelUIView_updateMain(void *arg) {
             fileSelUIViewCtrl_addOamEntry_0ad964(CTRL, rowsA.ids[5]);
             return 0;
         }
-        switch (data_0212c510) {
+        switch (keysPressed) {
         case 0x40:
             next = nbr.next[(s8)self->unk_5b * 4];
             if (next != -1) {
@@ -144,7 +144,7 @@ s32 modeSelUIView_updateMain(void *arg) {
         break;
     case 5:
         CTRL->uiObjects[23].unk_02[1] = 0;
-        if (data_0212c510 == 1) {
+        if (keysPressed == 1) {
             CTRL->uiObjects[23].unk_02[1] = 1;
             subtask_dialogDelete();
             self->unk_5d = 0;

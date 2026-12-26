@@ -7,7 +7,7 @@
 #include "global.h"
 
 // pause_move (0x02053f14): runs the pause dialog for the player who paused, its confirmation step, and on closing turns
-// the chosen entry into the matching key bits (data_0212c514)
+// the chosen entry into the matching key bits (keysHeld)
 #pragma opt_lifetimes off
 #pragma opt_propagation off
 void pause_move(void) {
@@ -101,11 +101,11 @@ void pause_move(void) {
     if ((frameCounter.pauseRequest & 3) == localPlayerIndex) {
         option = lists[KnifeApp_isWirelessMode(KnifeApp_getInstance()) & 1][pauseState.unk_0a];
         if (option == 1) {
-            data_0212c514 |= 0xd0;
+            keysHeld |= 0xd0;
         } else if (option == 2) {
-            data_0212c514 |= 0xe0;
+            keysHeld |= 0xe0;
         } else if (option == 3) {
-            data_0212c514 |= 0x70;
+            keysHeld |= 0x70;
         }
     } else if ((frameCounter.pauseRequest & 3) != localPlayerIndex) {
         TelopClose();

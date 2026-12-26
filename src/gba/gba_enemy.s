@@ -196,8 +196,8 @@
     .extern data_0212c4e8
     .extern data_0212c4ec
     .extern data_0212c50c
-    .extern data_0212c510
-    .extern data_0212c514
+    .extern keysPressed
+    .extern keysHeld
     .extern data_0212c528
     .extern data_0212c540
     .extern data_0212c550

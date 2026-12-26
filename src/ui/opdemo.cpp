@@ -734,7 +734,7 @@ void scene_05(void) {
             effectState.stepIndex = 0xff;
             taskStep = 2;
             taskSubStep = 0;
-            data_0212c510 &= 0xfff7;
+            keysPressed &= 0xfff7;
             return;
         default:
             return;

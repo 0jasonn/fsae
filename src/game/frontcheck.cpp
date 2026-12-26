@@ -102,7 +102,7 @@ int FrontCheck(Entity *e, PlayerData *player) {
         openDoor(e, player, buf);
         return 1;
     case 0x2a:
-        if (!(data_0212c510 & 1)) {
+        if (!(keysPressed & 1)) {
             break;
         }
         if (e->animationState != 0) {

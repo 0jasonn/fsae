@@ -681,10 +681,10 @@ void dialog_machiuke_joy(void) {
         ((u16 *)playerKeysPrev)[i] = keys;
     }
     if (KnifeApp_isWirelessMode(app) == 0) {
-        playerKeys[0] = data_0212c514;
-        comWork.recv[0].keys = data_0212c514;
+        playerKeys[0] = keysHeld;
+        comWork.recv[0].keys = keysHeld;
     }
-    comWork.send.keys = data_0212c514;
+    comWork.send.keys = keysHeld;
 }
 
 // check_registered_player (0x020b292c): refreshes the status of the four players. When the name of a connected player
@@ -1022,18 +1022,18 @@ s32 update_color_choice(void) {
             if (lobbyState->isParent == 0) {
                 s32 side = 0;
                 u8 **work = &data_0217d348;
-                CHANGE_COLOR(1, data_0212c510);
+                CHANGE_COLOR(1, keysPressed);
                 UIPos2 pos = data_020ded4c;
                 ((UIObject *)lobbyState->objects)[27].durationFP = 0;
                 ((UIObject *)lobbyState->objects)[27].pos.x = (u32)pos.x << 12;
                 ((UIObject *)lobbyState->objects)[27].pos.y = (u32)pos.y << 12;
                 addOamUiObj((GXOamAttr *)(*work + 0x3e0), 0x10, OBJ(0x948));
             }
-            if (data_0212c510 == 2) {
+            if (keysPressed == 2) {
                 lobbyState->unk_39 = 10;
                 SoundReq(0x44);
             }
-            if (data_0212c510 == 1) {
+            if (keysPressed == 1) {
                 UIObject_movePos(OBJ(0x58), 0x100000, data_020de834 << 12, data_020de83c, ANIMATION_CURVE_EASE_IN);
                 UIObject_movePos(OBJ(0x108), 0x100000, (data_020de840 + 0xc0) << 12, data_020de83c, ANIMATION_CURVE_EASE_IN);
                 if (!KnifeApp_isWirelessMode(KnifeApp_getInstance())) {

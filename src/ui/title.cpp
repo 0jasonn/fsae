@@ -103,7 +103,7 @@ void title_move(void) {
 
 // title_machiuke_joy (0x02052a80): per-frame key update of the waiting screen. For each of the four players it takes
 // the key word from the exchange work (stride 0x34, 0xffff = no data), derives the newly pressed keys against the
-// previous frame and remembers the word. Without a wireless session player 0's key word comes from data_0212c514.
+// previous frame and remembers the word. Without a wireless session player 0's key word comes from keysHeld.
 void title_machiuke_joy(void) {
     void *app;
     u16 i;
@@ -119,10 +119,10 @@ void title_machiuke_joy(void) {
         ((u16 *)playerKeysPrev)[i] = key;
     }
     if (KnifeApp_isWirelessMode(app) == 0) {
-        playerKeys[0] = data_0212c514;
-        comWork.recv[0].keys = data_0212c514;
+        playerKeys[0] = keysHeld;
+        comWork.recv[0].keys = keysHeld;
     }
-    comWork.send.keys = data_0212c514;
+    comWork.send.keys = keysHeld;
 }
 
 // Connection data sent to the parent with Knife::Comm::WirelessManager::connect (0x34 bytes are sent; the name, the
@@ -156,11 +156,11 @@ void title_machiuke(void) {
     if (effectState.timer != 0) {
         effectState.timer--;
     }
-    if (data_0212c514 & 9) {
+    if (keysHeld & 9) {
         effectState.timer = 4;
     }
     if (!KnifeApp_isWirelessMode(app)) {
-        if (effectState.timer == 0 && (data_0212c510 & 2)) {
+        if (effectState.timer == 0 && (keysPressed & 2)) {
             taskSubStep--;
             MachiukeStop();
             MakeFadeBuff256(parentCount);
@@ -246,11 +246,11 @@ void title_machiuke(void) {
                 return;
             }
         }
-        if (effectState.timer == 0 && (data_0212c510 & 2)) {
+        if (effectState.timer == 0 && (keysPressed & 2)) {
             Knife_Comm_WirelessManager_reset(manager);
         }
     } else if (state == 8 || state == 0xb) {
-        if (effectState.timer == 0 && (data_0212c510 & 2)) {
+        if (effectState.timer == 0 && (keysPressed & 2)) {
             Knife_Comm_WirelessManager_reset(manager);
             return;
         }

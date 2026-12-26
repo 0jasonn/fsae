@@ -12,6 +12,7 @@
 #include "game/clamp_api.h"
 #include "game/fs_api.h"
 #include "knife/subtask/subtask_dialog.h"
+#include "game/keyread.h"
 
 // For each of the three items the neighbour reached by the d-pad: [item][up, down, left, right], -1 for none
 typedef struct ModeSelNeighbors {
@@ -24,7 +25,6 @@ extern const ModeSelNeighbors data_020de7d8;
 extern const ModeSelPoint data_020de8e4[]; // cursor position of each item
 extern UIObject data_0217ec8c;     // uiObjects[4] of the file select controller
 extern u8 data_02180c2d;           // the focused file slot
-extern u16 data_0212c510;
 
 extern "C" {
 s32 modeSelUIView_updateMain(void *self);

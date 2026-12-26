@@ -66,7 +66,7 @@ void fileSelUIView_update(FileSelUIView *self) {
     case 10:
         if (self->base.viewStack[self->base.stackIndex]->unk_04 != 1) {
             oldCursor = (s8)self->flag40;
-            switch (data_0212c510) {
+            switch (keysPressed) {
             case 0x80:
                 self->flag43 = 1;
                 self->flag40 = oldCursor + 1;
@@ -149,7 +149,7 @@ void fileSelUIView_update(FileSelUIView *self) {
         CTRL->uiObjects[53].pos.y = data_020de854[1] << 12;
         if (self->timer == 0) {
             fileSelUIViewCtrl_addOamEntry_0ad964(CTRL, 0x35);
-            if (data_0212c510 & 1) {
+            if (keysPressed & 1) {
                 subtask_dialogDelete();
                 subtask_dialogCreate(0xf, 0, 0, 0);
                 self->timer = 0x3c;

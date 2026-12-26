@@ -93,7 +93,7 @@ void comerror_move(void) {
                 ((Knife::Hud::HudManager *)(app + 0x1f8))->setStateThree();
             }
         }
-        if (effectState.timer == 0 && (data_0212c510 & 1)) {
+        if (effectState.timer == 0 && (keysPressed & 1)) {
             SoundReq(0x3e);
             FadeSet(3, 8);
             taskSubStep = taskSubStep + 1;

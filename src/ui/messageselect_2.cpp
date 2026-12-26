@@ -3,11 +3,11 @@
 #include "global.h"
 #include "game/clamp_api.h"
 #include "ui/messageselect_api.h"
+#include "game/keyread.h"
 
 // Functions in this file (plain names from the debug build, C linkage):
 //   MessageSelect update (0x020a18c4)
 
-extern u16 data_0212c510;
 
 // Selection dialog (Knife::Message::selectionDialog) as MessageSelect update sees it
 typedef struct KnifeSelectMenu {
@@ -30,7 +30,7 @@ void Knife_Message_MessageSelect_update(void *self) {
     void *app;
 
     app = KnifeApp_getInstance();
-    keys = data_0212c510;
+    keys = keysPressed;
     if (KnifeApp_isWirelessMode(app) != 0) {
         keys = playerKeys[localPlayerIndex];
     } else {

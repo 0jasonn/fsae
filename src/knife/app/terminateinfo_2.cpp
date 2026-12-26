@@ -6,8 +6,8 @@
 #include "knife/app/knife_hud.h"
 
 #include "engine/vblank_request.h"
-extern u16 data_0212c510;  // bit 0 requests the white-out
 #include "engine/effect_state.h"
+#include "game/keyread.h"
 
 void terminateInfo_move(void) {
     u8 *app;
@@ -30,7 +30,7 @@ void terminateInfo_move(void) {
             }
         } else {
             ((Knife::Hud::HudManager *)(app + 0x1f8))->update(data_0212c4c8);
-            if ((data_0212c510 & 1) != 0) {
+            if ((keysPressed & 1) != 0) {
                 SoundReq(0x3e);
                 FadeSet(3, 8);
                 eff_white_out_init(0x888);

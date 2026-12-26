@@ -153,7 +153,6 @@ extern u16 data_0212c520;
 extern u16 scrollArgs[];
 extern u8 objAffineSetAlt[];
 extern u8 data_0212c4e4;
-extern u16 data_0212c510;
 extern Entity *data_0212c534;
 extern u16 playerKeysPrev[];
 extern u8 plScratchBuffer[];

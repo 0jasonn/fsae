@@ -30,7 +30,7 @@ void nameEntryUIView_updateCursor(void *selfPtr) {
     oldRow = self->row;
     oldColumn = self->column;
     if (self->cursorMove == 0) {
-        switch (data_0212c510) {
+        switch (keysPressed) {
         case 8:
             nameEntryUIView_setRowCursor(self);
             break;

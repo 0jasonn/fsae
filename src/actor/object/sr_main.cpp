@@ -59,7 +59,7 @@ void sr_makemap(void) {
     DataLoad(9);
     func_020827a8(9);
     playerKeys[0] = playerKeys[1] = playerKeys[2] = playerKeys[3] = playerKeysPrev[0] = playerKeysPrev[1] =
-        playerKeysPrev[2] = playerKeysPrev[3] = data_0212c514 = data_0212c510 = 0;
+        playerKeysPrev[2] = playerKeysPrev[3] = keysHeld = keysPressed = 0;
     frameCounter.timer = 0x1e;
     frameCounter.frame = 0;
     data_0212c4f8 = 0;
@@ -96,8 +96,8 @@ void sr_start(void) {
     }
     frameCounter.frame++;
     frameCounter.timer--;
-    data_0212c510 = zero;
-    data_0212c514 = zero;
+    keysPressed = zero;
+    keysHeld = zero;
     (data_02134cb0 + localPlayerIndex * 0x10)[data_0212c538 & 0xf] = zero;
     if (frameCounter.timer == 0) {
         frameCounter.frame = zero;

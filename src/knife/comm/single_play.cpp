@@ -7,7 +7,6 @@
 // Knife::Single::SinglePlay controller and formation requests, 0x02099550 to 0x02099704. The object is the SinglePlay
 // singleton (SinglePlayWork in single_play_d.h); the members are plain names, so they are extern "C" taking self.
 
-extern u16 data_0212c510; // key mask (bss)
 
 // SinglePlay::SetContNo(unsigned char) (0x02099550): requests a controller change unless it is the current one
 void Knife_Single_SinglePlay_SetContNo(void *self, u8 no) {
@@ -29,7 +28,7 @@ void Knife_Single_SinglePlay_SetContNoDirect(void *self, u8 no) {
     sp = (SinglePlayWork *)self;
     if (sp->contNo != no) {
         sp->flags07 = sp->flags07 | 1;
-        sp->unk_1a = (data_0212c514 & ~data_0212c510) & 0x803;
+        sp->unk_1a = (keysHeld & ~keysPressed) & 0x803;
     }
     changing = sp->contChanging;
     sp->contNo = no;

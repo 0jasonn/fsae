@@ -6,7 +6,7 @@
 // Knife::Single::SinglePlay::Update(PL_WORK_*, PL_WORK_*, unsigned short, unsigned short) (0x02093c48): the per-frame
 // update of the single play partner logic. Builds the work pair on the stack, runs the pending commands, moves the
 // partner (or waits for it) and restores the player heights.
-void Knife_Single_SinglePlay_Update(void *self, PlayerData *player0, PlayerData *player1, u16 keysDown, u16 keysHeld) {
+void Knife_Single_SinglePlay_Update(void *self, PlayerData *player0, PlayerData *player1, u16 held, u16 pressed) {
     SpWorkPair pair;
     u8 contNo;
 
@@ -16,8 +16,8 @@ void Knife_Single_SinglePlay_Update(void *self, PlayerData *player0, PlayerData 
         player1->entity->y.HALF.HI -= player1->yOffset;
     }
     pair.unk_1c = *(u16 *)((u8 *)self + 0x14);
-    pair.unk_18 = keysDown;
-    pair.unk_1a = keysHeld;
+    pair.unk_18 = held;
+    pair.unk_1a = pressed;
     *(u16 *)((u8 *)self + 0x14) = 0;
     *(u16 *)((u8 *)self + 0x16) = 0;
     ((SinglePlayWork *)self)->formationChanging = 0;
@@ -26,7 +26,7 @@ void Knife_Single_SinglePlay_Update(void *self, PlayerData *player0, PlayerData 
         Knife_Single_SinglePlay_UpdateCommand(self, player0, player1);
     }
     if (((SinglePlayWork *)self)->flags07 & 4) {
-        *(u16 *)((u8 *)self + 0x18) = keysDown;
+        *(u16 *)((u8 *)self + 0x18) = held;
     }
     Knife_Single_SinglePlay_SinglePlayWork_Initialize(&pair, ((SinglePlayWork *)self)->contNo, player0, player1);
 
@@ -74,6 +74,6 @@ void Knife_Single_SinglePlay_Update(void *self, PlayerData *player0, PlayerData 
         player0->entity->y.HALF.HI += player0->yOffset;
         player1->entity->y.HALF.HI += player1->yOffset;
     }
-    ((SinglePlayWork *)self)->unk_1a &= keysDown;
+    ((SinglePlayWork *)self)->unk_1a &= held;
     *(u16 *)((u8 *)self + 0x16) |= ((SinglePlayWork *)self)->unk_1a;
 }

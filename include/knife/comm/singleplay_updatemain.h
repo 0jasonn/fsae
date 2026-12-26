@@ -4,7 +4,7 @@
 #include "engine/functions.h"
 
 extern "C" {
-void Knife_Single_SinglePlay_Update(void *self, PlayerData *player0, PlayerData *player1, u16 keysDown, u16 keysHeld);
+void Knife_Single_SinglePlay_Update(void *self, PlayerData *player0, PlayerData *player1, u16 held, u16 pressed);
 }
 
 #endif

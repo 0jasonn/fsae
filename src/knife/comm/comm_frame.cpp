@@ -29,7 +29,7 @@ void CommFrameUpdate(void) {
     SinglePlayWork *sp;
     u8 prevCont;
 
-    keys = data_0212c514 | (((u8)(messageRequest.phase & 0x7f)) ? 0x1000 : 0);
+    keys = keysHeld | (((u8)(messageRequest.phase & 0x7f)) ? 0x1000 : 0);
     (data_02134cb0 + localPlayerIndex * 0x10)[data_0212c538 & 0xf] = keys;
     comWork.next.keyHistory[0] = (data_02134cb0 + localPlayerIndex * 0x10)[data_0212c538 & 0xf];
     comWork.next.keyHistory[1] = (data_02134cb0 + localPlayerIndex * 0x10)[(data_0212c538 - 1) & 0xf];
@@ -56,7 +56,7 @@ void CommFrameUpdate(void) {
                         }
                     }
                 }
-                Knife_Single_SinglePlay_Update(sp, &playerWork[0], &playerWork[1], data_0212c514, data_0212c510);
+                Knife_Single_SinglePlay_Update(sp, &playerWork[0], &playerWork[1], keysHeld, keysPressed);
             } else {
                 Knife_Single_SinglePlay_UpdatePause(sp, &playerWork[0], &playerWork[1]);
             }
@@ -74,7 +74,7 @@ void CommFrameUpdate(void) {
             packet->keySlot = data_0212c538;
             packet->ready = 1;
             if (sp->contNo != 0) {
-                packet->keys = (data_0212c514 & ~8) | (((u8)(messageRequest.phase & 0x7f)) ? 0x1000 : 0);
+                packet->keys = (keysHeld & ~8) | (((u8)(messageRequest.phase & 0x7f)) ? 0x1000 : 0);
                 packet->keys &= ~sp->keysOff;
                 if (frameCounter.pauseRequest != 0) {
                     (data_02134cb0 + localPlayerIndex * 0x10)[data_0212c538 & 0xf] |= 0x1000;
@@ -83,7 +83,7 @@ void CommFrameUpdate(void) {
                     // keys and i are reused as temporaries here and below (needed for the original register use)
                     keys = sp->keysOn;
                     i = (((u8)(messageRequest.phase & 0x7f)) ? 0x1000 : 0);
-                    (data_02134cb0 + localPlayerIndex * 0x10)[data_0212c538 & 0xf] = (data_0212c514 & 0x708) | (i | keys);
+                    (data_02134cb0 + localPlayerIndex * 0x10)[data_0212c538 & 0xf] = (keysHeld & 0x708) | (i | keys);
                     comWork.next.keyHistory[0] = (data_02134cb0 + localPlayerIndex * 0x10)[data_0212c538 & 0xf];
                 }
             } else {

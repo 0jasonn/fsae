@@ -100,7 +100,7 @@ void savefile_error_move(void) {
         }
         if (effectState.timer == 0) {
             disp_A_button(0xe0, 0x94);
-            if ((data_0212c510 & 1) != 0) {
+            if ((keysPressed & 1) != 0) {
                 SoundReq(0x3e);
                 disp_A_button(0x140, 0x94);
                 MIi_CpuClear16(5, (void *)data_021271cc[2], 0x600);
@@ -137,7 +137,7 @@ void savefile_error_move(void) {
         }
         if (effectState.timer == 0) {
             disp_A_button(0xe0, 0x94);
-            if ((data_0212c510 & 1) != 0) {
+            if ((keysPressed & 1) != 0) {
                 SoundReq(0x3e);
                 disp_A_button(0x140, 0x94);
                 MIi_CpuClear16(5, (void *)data_021271cc[2], 0x600);

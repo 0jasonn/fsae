@@ -3,10 +3,10 @@
 
 // Opening-demo helpers used by the C units that the shared header does not declare yet.
 #include "engine/functions.h"
+#include "game/keyread.h"
 
 void PutNPC(u8 index);                  // original PutNPC(unsigned char), frees an NPC slot from data_02134d30
 
-extern u16 data_0212c510;               // flag word also declared in game/multiplay.h
 
 // Engine and player helpers that are not in engine/functions.h yet (see report).
 void RotateObjWork(u8 list);            // original RotateObjWork(unsigned char), 0x0204c1ec

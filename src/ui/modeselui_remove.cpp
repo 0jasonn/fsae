@@ -66,7 +66,7 @@ s32 modeSelUIView_updateRemove(void *selfPtr) {
         if (UIObject_getDurationRatio(&data_0217eb2c[pairs.pair[0][0]]) != 0x1000) {
             break;
         }
-        switch (data_0212c510) {
+        switch (keysPressed) {
         case 2:
             self->unk_5d = 0x14;
             break;

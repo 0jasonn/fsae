@@ -6,13 +6,13 @@
 #include "game/demo_api.h"
 #include "engine/display_state.h"
 #include "engine/bg_buff.h"
+#include "game/keyread.h"
 
 // Demo module (demo): DemoTask runs the demo phase machine (phase byte taskSubStep), demoWaitCk counts down the
 // phase timer, DemoBgBuffClear clears the two neighbour grids.
 //   DemoTask (0x0202a78c), demoWaitCk (0x0202a8bc), DemoBgBuffClear (0x0202a92c)
 
 
-extern u16 data_0212c510;               // nonzero ends the phase wait early
 #include "engine/effect_state.h"
 #include "engine/palette_buff.h"
 
@@ -63,13 +63,13 @@ void DemoTask(void) {
 }
 
 // demoWaitCk (0x0202a8bc): does nothing while the blend runs. Otherwise counts the timer down and moves to the next
-// phase (returns 1) once the timer is 0 or data_0212c510 is set; returns 0 while waiting.
+// phase (returns 1) once the timer is 0 or keysPressed is set; returns 0 while waiting.
 int demoWaitCk(void) {
     if (blendRequest.blendEnabled != 0) {
         return 0;
     }
     effectState.timer = effectState.timer - 1;
-    if (data_0212c510 != 0 || effectState.timer == 0) {
+    if (keysPressed != 0 || effectState.timer == 0) {
         taskSubStep++;
         return 1;
     }

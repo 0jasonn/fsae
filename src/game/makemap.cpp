@@ -89,7 +89,7 @@ void makemap_30(void) {
     CheckPlsSet();
     Encnt_Reset();
     playerKeys[0] = playerKeys[1] = playerKeys[2] = playerKeys[3] = playerKeysPrev[0] = playerKeysPrev[1] =
-        playerKeysPrev[2] = playerKeysPrev[3] = data_0212c514 = data_0212c510 = 0;
+        playerKeysPrev[2] = playerKeysPrev[3] = keysHeld = keysPressed = 0;
     frameCounter.timer = 0x1e;
     data_0212c4b8 = 1;
     data_0212c4f8 = 0;

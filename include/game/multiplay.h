@@ -40,7 +40,6 @@ void Enemy_ArmSharedState(void);
 void BgmSet(void);
 #include "engine/com_work.h"
 void GetSetWorkSp(u8 a, u8 b, u8 c);
-extern u16 data_0212c510;
 extern u16 data_0212c520;
 extern u8 data_0212c4b8;
 extern "C" {
