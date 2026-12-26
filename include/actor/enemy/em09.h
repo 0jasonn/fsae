@@ -21,11 +21,11 @@ typedef struct Vars_BossLaunch {
 
 typedef struct Vars_BossTarget {
     /* 00 */ u8 unk_00[0x78];
-    /* 78 */ u8 savedChildUnk2e; // child's unk_2e, saved when it latches on
+    /* 78 */ u8 savedChildFxOffsetY; // child's groundFxOffsetY, saved when it latches on
     /* 79 */ u8 unk_79[3];
     /* 7c */ u8 latchTimer; // set to 0x2d when the actor latches onto a player
-    /* 7d */ u8 savedPalette; // spriteSettings.b16 saved by em09_init
-    /* 7e */ u16 savedAttr; // unk_20 (low byte) and spriteSettings.b6 (high byte)
+    /* 7d */ u8 savedPalette; // spriteSettings.palette saved by em09_init
+    /* 7e */ u16 savedAttr; // tileLo (low byte) and spriteSettings.tileHi (high byte)
 } Vars_BossTarget;
 #define VBT(e) VARS(Vars_BossTarget, e)
 

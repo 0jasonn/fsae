@@ -32,12 +32,12 @@ void tama0d_init(Entity *e) {
     e->action = 1;
     settings = *(u32 *)&e->spriteSettings;
     e->timer = 8;
-    e->unk_2e = 3;
-    e->spriteSettings.b0 = 1;
-    e->spriteSettings.b4 = 1;
+    e->groundFxOffsetY = 3;
+    e->spriteSettings.draw = 1;
+    e->spriteSettings.shadowType = 1;
     e->zVelocity = 0x30000;
     e->speed = data_020dcac8[Random() & 3];
-    e->unk_5e.b0 = 3;
+    e->drawFlags.sortPriority = 3;
     e->hitbox = data_020dcad0;
     InitAnimationForceUpdate(e, 0xa);
 }
@@ -70,7 +70,7 @@ void tama0d_move2(Entity *e) {
     }
 }
 
-// tama0d_move3, 0x0207d06c. Falls to the last action and sets the unk_5c value.
+// tama0d_move3, 0x0207d06c. Falls to the last action and sets the collision mask.
 void tama0d_move3(Entity *e) {
     UpdateAnimationSingleFrame(e);
     MoveDir(e);
@@ -79,12 +79,12 @@ void tama0d_move3(Entity *e) {
     }
     e->action = 4;
     e->zVelocity = 0xe000;
-    e->unk_5c = 0x21aa;
+    e->collisionMask = 0x21aa;
 }
 
 // tama0d_move4, 0x0207d0b4. Takes the animation bit from frameCounter and removes the actor when it lands.
 void tama0d_move4(Entity *e) {
-    e->spriteSettings.b0 = frameCounter.frame & 1;
+    e->spriteSettings.draw = frameCounter.frame & 1;
     UpdateAnimationSingleFrame(e);
     MoveDir(e);
     if (UpdateGravity(e, 0x1800) != 0) {

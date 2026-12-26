@@ -29,7 +29,7 @@ void Tama02(Entity *e) {
                 PARTNER(e)->timer = 1;
                 PARTNER(e)->zVelocity = 0;
             } else if (PARTNER(e)->objKind == 8 && PARTNER(e)->objId == 4) {
-                PARTNER(e)->unk_1a &= 0xf0;
+                PARTNER(e)->carryFlags &= 0xf0;
             }
         }
         PARTNER(e)->child = NULL;
@@ -62,7 +62,7 @@ void tama02_init(Entity *e) {
         player->unk_3a = 0xff;
         VARS(Vars_Tama02, e)->partner->animationState = 0;
     } else if (VARS(Vars_Tama02, e)->partner->objKind == 8 && VARS(Vars_Tama02, e)->partner->objId == 4) {
-        VARS(Vars_Tama02, e)->partner->unk_1a = (VARS(Vars_Tama02, e)->partner->unk_1a & 0xf0) | 6;
+        VARS(Vars_Tama02, e)->partner->carryFlags = (VARS(Vars_Tama02, e)->partner->carryFlags & 0xf0) | 6;
     }
 }
 

@@ -23,7 +23,7 @@
 //   0x020728fc itemget_nop (no-op, provisional name)
 //   0x02072900 link_dead, 0x0207291c dead_init, 0x0207294c dead_move (original names)
 //   0x020729d4 link_jitabata, 0x020729f0 jitabata_init (original names)
-//   0x02072a1c link_setMode (tail call of func_02085934 with unk_1b)
+//   0x02072a1c link_setMode (tail call of func_02085934 with spriteIndex)
 //   0x02072a2c link_walkback, 0x02072a48 walkback_init, 0x02072a94 walkback_move (original names)
 //   0x02072ae0 link_buttobi, 0x02072afc buttobi_init, 0x02072b38 buttobi_kurukuru, 0x02072bac buttobi_batari (original names)
 //   0x02072bc8 link_standup, 0x02072be4 standup_init, 0x02072c24 standup_move_072c24 (original names)
@@ -40,11 +40,11 @@ extern const EntityFunc link_standupSubActions[]; // indexed by e->subAction
 
 void link_init_072704(Entity *e) {
     e->action++;
-    e->unk_1b = 0;
+    e->spriteIndex = 0;
     if (playerWork[e->type].state != 0) {
         knife_event_check(e);
     }
-    e->unk_23 = 0xff;
+    e->animIndex = 0xff;
     if (playerWork[e->type].motionId == 0) {
         playerWork[e->type].motionId = 0;
     }
@@ -83,7 +83,7 @@ void link_walk_move(Entity *e) {
             }
         }
     }
-    func_02085934(e, e->unk_1b);
+    func_02085934(e, e->spriteIndex);
 }
 
 void link_itemget(Entity *e) {
@@ -105,7 +105,7 @@ void itemget_move(Entity *e) {
     if (e->frame & 0x80) {
         return;
     }
-    func_02085934(e, e->unk_1b);
+    func_02085934(e, e->spriteIndex);
 }
 
 void itemget_nop(Entity *e) {
@@ -127,14 +127,14 @@ void dead_move(Entity *e) {
                 UpdateAnimationSingleFrame(e);
             } while (!(e->frame & 0x80));
         }
-        func_02085934(e, e->unk_1b);
+        func_02085934(e, e->spriteIndex);
         playerWork[e->type].stateTimer = 0;
         return;
     }
     if (e->frame & 0x80) {
         return;
     }
-    func_02085934(e, e->unk_1b);
+    func_02085934(e, e->spriteIndex);
 }
 
 void link_jitabata(Entity *e) {
@@ -147,7 +147,7 @@ void jitabata_init(Entity *e) {
 }
 
 void link_setMode(Entity *e) {
-    func_02085934(e, e->unk_1b);
+    func_02085934(e, e->spriteIndex);
 }
 
 void link_walkback(Entity *e) {
@@ -163,7 +163,7 @@ void walkback_init(Entity *e) {
 
 void walkback_move(Entity *e) {
     MoveDir(e);
-    func_02085934(e, e->unk_1b);
+    func_02085934(e, e->spriteIndex);
     e->timer--;
     if (e->timer == 0) {
         playerWork[e->type].state = 2;
@@ -183,7 +183,7 @@ void buttobi_init(Entity *e) {
 
 void buttobi_kurukuru(Entity *e) {
     MoveDir(e);
-    func_02085934(e, e->unk_1b);
+    func_02085934(e, e->spriteIndex);
     e->speed -= 0x14;
     if (e->x.HALF.HI <= 0xb8) {
         return;
@@ -199,7 +199,7 @@ void buttobi_batari(Entity *e) {
     if (e->frame & 0x80) {
         return;
     }
-    func_02085934(e, e->unk_1b);
+    func_02085934(e, e->spriteIndex);
 }
 
 void link_standup(Entity *e) {
@@ -214,7 +214,7 @@ void standup_init(Entity *e) {
 }
 
 void standup_move_072c24(Entity *e) {
-    func_02085934(e, e->unk_1b);
+    func_02085934(e, e->spriteIndex);
     if (UpdateGravity(e, 0x4000) != 0) {
         return;
     }
@@ -249,13 +249,13 @@ void kenfuri_init(Entity *e) {
         e->subAction = 4;
         e->animationState = 4;
         playerWork[e->type].motionId = 0x1b1;
-        e->spriteSettings.b30 = playerWork[0].entity->spriteSettings.b30;
-        e->spriteSettings.b14 = playerWork[0].entity->spriteSettings.b14;
-        e->spriteSettings.b0 = 0;
+        e->spriteSettings.oamPriority = playerWork[0].entity->spriteSettings.oamPriority;
+        e->spriteSettings.drawList = playerWork[0].entity->spriteSettings.drawList;
+        e->spriteSettings.draw = 0;
     }
-    e->unk_5e.b0 = 3 - e->type;
-    e->unk_2e = 3;
-    e->unk_5e.b2 = 1;
+    e->drawFlags.sortPriority = 3 - e->type;
+    e->groundFxOffsetY = 3;
+    e->drawFlags.shadowMode = 1;
 }
 
 void kenfuri_walk0(Entity *e) {
@@ -263,7 +263,7 @@ void kenfuri_walk0(Entity *e) {
         e->timer--;
         return;
     }
-    func_02085934(e, e->unk_1b);
+    func_02085934(e, e->spriteIndex);
     MoveDir(e);
     if (e->y.HALF.HI >= 0xe2) {
         return;
@@ -275,7 +275,7 @@ void kenfuri_walk0(Entity *e) {
 }
 
 void kenfuri_walk1(Entity *e) {
-    func_02085934(e, e->unk_1b);
+    func_02085934(e, e->spriteIndex);
     MoveDir(e);
     if (e->x.HALF.HI >= 0x80) {
         return;
@@ -299,7 +299,7 @@ void kenfuri_kenfuri(Entity *e) {
         return;
     }
     if ((e->frame & 0x80) == 0) {
-        func_02085934(e, e->unk_1b);
+        func_02085934(e, e->spriteIndex);
         return;
     }
     SoundReq(0x80040008);
@@ -311,7 +311,7 @@ void kenfuri_kenfuri(Entity *e) {
 void kenfuri_wait(Entity *e) {
     if (e->type != 0) {
         if ((e->frame & 0x80) == 0) {
-            func_02085934(e, e->unk_1b);
+            func_02085934(e, e->spriteIndex);
         }
         e->x.HALF.HI = playerWork[0].entity->x.HALF.HI;
         e->y.HALF.HI = playerWork[0].entity->y.HALF.HI;
@@ -322,12 +322,12 @@ void kenfuri_wait(Entity *e) {
 }
 
 void kenfuri_bunshin(Entity *e) {
-    e->spriteSettings.b0 = 1;
+    e->spriteSettings.draw = 1;
     ObjAnimMoveLine(e);
     if ((demoEventFlags & 0x10) == 0) {
         return;
     }
     playerWork[e->type].motionId = 0;
     e->subAction++;
-    e->spriteSettings.b0 = 1;
+    e->spriteSettings.draw = 1;
 }

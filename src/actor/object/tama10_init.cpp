@@ -9,13 +9,13 @@ void tama10_init(Entity *e) {
     u32 rnd;
 
     e->action = 1;
-    e->unk_2e = 8;
+    e->groundFxOffsetY = 8;
     e->timer = Random();
-    e->spriteSettings.b0 = 1;
+    e->spriteSettings.draw = 1;
     rnd = Random() & 3;
-    e->unk_28 += (u8)(rnd - 2);
-    e->spriteSettings.b30 = 1;
-    e->spriteSettings.b14 = e->spriteSettings.b30;
+    e->frameDuration += (u8)(rnd - 2);
+    e->spriteSettings.oamPriority = 1;
+    e->spriteSettings.drawList = e->spriteSettings.oamPriority;
     switch (e->type) {
     case 0:
         InitAnimationForceUpdate(e, 0);
@@ -23,8 +23,8 @@ void tama10_init(Entity *e) {
     default:
         e->poseId = 0x43;
         if (e->type - 1 == localPlayerIndex) {
-            e->spriteSettings.b16 = e->type + 6;
-            e->spriteSettings.b20 = e->spriteSettings.b16;
+            e->spriteSettings.palette = e->type + 6;
+            e->spriteSettings.basePalette = e->spriteSettings.palette;
             InitAnimationForceUpdate(e, 1);
         } else {
             InitAnimationForceUpdate(e, 0);

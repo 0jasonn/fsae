@@ -10,7 +10,7 @@ typedef int (*GetVGroupResultFunc)(Entity *, u16);
 extern "C" int func_0207c648(Entity *e) {
     const u16 *rec;
 
-    if (e->unk_19 & 1) {
+    if (e->flags & 1) {
         return 0;
     }
     rec = data_020dd0d0 + e->objId * 8;
@@ -19,10 +19,10 @@ extern "C" int func_0207c648(Entity *e) {
     }
     if (rec[0] != 0) {
         if (rec[0] & 0x8000) {
-            e->unk_20 = (u8)rec[0];
+            e->tileLo = (u8)rec[0];
             {
                 u8 bits = (rec[0] & 0x300) >> 8;
-                e->spriteSettings.b6 = bits;
+                e->spriteSettings.tileHi = bits;
             }
         } else {
             if (((GetVGroupResultFunc)GetVGroup)(e, rec[0])) {
@@ -31,19 +31,19 @@ extern "C" int func_0207c648(Entity *e) {
         }
     }
     if (rec[1] & 0x8000) {
-        e->spriteSettings.b20 = rec[1];
-        e->spriteSettings.b16 = e->spriteSettings.b20;
+        e->spriteSettings.basePalette = rec[1];
+        e->spriteSettings.palette = e->spriteSettings.basePalette;
     } else {
-        e->spriteSettings.b20 = GetObjColor(rec[1] & 0xff);
-        e->spriteSettings.b16 = e->spriteSettings.b20;
+        e->spriteSettings.basePalette = GetObjColor(rec[1] & 0xff);
+        e->spriteSettings.palette = e->spriteSettings.basePalette;
     }
-    e->unk_19 = 1;
-    e->unk_1b = (u8)rec[2];
+    e->flags = 1;
+    e->spriteIndex = (u8)rec[2];
     {
         u8 statusBits = (rec[3] & 0x8000) >> 8;
         e->statusFlags = statusBits | 9;
     }
-    e->unk_40 = (u8)rec[3];
+    e->hurtType = (u8)rec[3];
     e->attackKnockback = (rec[3] & 0x7f00) >> 8;
     e->attackDamage = (rec[4] & 0xff00) >> 8;
     if (e->health == 0x20) {
@@ -54,8 +54,8 @@ extern "C" int func_0207c648(Entity *e) {
     }
     e->speed = rec[0];
     e->poseId = (u8)rec[1];
-    e->unk_5c = rec[2];
-    e->unk_23 = 0;
+    e->collisionMask = rec[2];
+    e->animIndex = 0;
     UpdateSpriteForCollisionLayer(e);
     return 0;
 }

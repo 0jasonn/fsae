@@ -31,10 +31,10 @@ void em16_damage(Entity *e) {
     GenericKnockback(e, em16_stateTable);
 }
 
-// Init: sets the sprite priority, the unk_2e value and the hitbox, picks a random direction and starts kyoroSet.
+// Init: sets the sprite priority, the ground effect offset and the hitbox, picks a random direction and starts kyoroSet.
 void em16_init(Entity *e) {
-    e->spriteSettings.b0 = 1;
-    e->unk_2e = 5;
+    e->spriteSettings.draw = 1;
+    e->groundFxOffsetY = 5;
     e->hitbox = em16_hitbox;
     e->direction = Random() & 0x18;
     kyoroSet(e);

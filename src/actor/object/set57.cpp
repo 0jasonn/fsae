@@ -12,7 +12,7 @@ void set57_move(Entity *e) {
             return;
         }
         InitAnimationForceUpdate(e, 0);
-        e->unk_28 = (Random() & 0xf0) + 1;
+        e->frameDuration = (Random() & 0xf0) + 1;
         return;
     }
     {

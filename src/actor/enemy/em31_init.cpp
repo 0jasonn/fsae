@@ -7,12 +7,12 @@
 // script starts and the sprite bit 2 follows the direction.
 void em31_init(Entity *e) {
     e->action = 1;
-    e->spriteSettings.b0 = 1;
-    e->unk_2e = 4;
+    e->spriteSettings.draw = 1;
+    e->groundFxOffsetY = 4;
     e->z.HALF.HI = -2;
     e->hitbox = data_020d35f4;
     if (e->type != 0) {
-        e->spriteSettings.b4 = 1;
+        e->spriteSettings.shadowType = 1;
     }
     if (e->direction == 0xff) {
         u32 first = Random();

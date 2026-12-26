@@ -55,7 +55,7 @@ void set5e_move(Entity *e) {
             ObjPosCopy(e, obj);
             obj->x.HALF.HI = e->x.HALF.HI;
             obj->y.HALF.HI = e->y.HALF.HI;
-            obj->unk_5e.b0 = 0;
+            obj->drawFlags.sortPriority = 0;
             RegistObjWork(2, obj);
         }
         PutObjWork(e);

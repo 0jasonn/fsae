@@ -23,7 +23,7 @@ void em13_damage(Entity *e) {
 
 void em13_stop(Entity *e) {
     func_02084f54(e);
-    if (e->unk_43 == 0) {
+    if (e->confusedTime == 0) {
         e->z.HALF.HI = -2;
     }
 }
@@ -44,7 +44,7 @@ void em13_init(Entity *e) {
     }
     e->z.HALF.HI = -2;
     V(e)->waitFrames = (e->type2 + 1) * 0x1e;
-    e->unk_2e = 5;
+    e->groundFxOffsetY = 5;
     e->hitbox = em13_hitbox;
     nextMove(e);
 }
@@ -124,7 +124,7 @@ void em13_vanish(Entity *e) {
     }
     e->action = 7;
     V(e)->waitTimer = V(e)->waitFrames;
-    e->spriteSettings.b0 = 0;
+    e->spriteSettings.draw = 0;
 }
 
 void em13_wait(Entity *e) {
@@ -192,7 +192,7 @@ void WizWarpVanish(Entity *e) {
 void WizWarpAppear(Entity *e) {
     u8 timer = --e->timer;
     if (timer != 0) {
-        e->spriteSettings.b0 = 1;
+        e->spriteSettings.draw = 1;
         if (e->animationState & 1) {
             e->y.HALF.HI = (u16)(V(e)->warpY + wizWarpOffsets[timer]);
         } else {

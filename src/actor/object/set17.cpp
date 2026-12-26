@@ -23,13 +23,13 @@ void set17_init(Entity *e) {
     spriteWord = *(u32 *)&e->spriteSettings;
     spriteWord = (spriteWord & ~0x3) | 1;
     *(u32 *)&e->spriteSettings = spriteWord;
-    e->unk_2e = 0;
+    e->groundFxOffsetY = 0;
     nextAction = e->action + 1;
     e->action = nextAction;
     e->statusFlags = 0x8c;
-    e->unk_40 = 0x36;
+    e->hurtType = 0x36;
     e->hitbox = set17_hitbox;
-    e->unk_5c = 0x200;
+    e->collisionMask = 0x200;
     AddCheckSlot(e);
     InitAnimationForceUpdate(e, 7);
     SoundReq(0x1d);

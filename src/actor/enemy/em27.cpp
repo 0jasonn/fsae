@@ -25,9 +25,9 @@ void em27_die(Entity *e) {
 // em27_init (0x02040e44): initialises the bubble actor (em27).
 void em27_init(Entity *e) {
     e->action = 1;
-    e->unk_2e = 3;
-    e->spriteSettings.b0 = 1;
-    e->spriteSettings.b4 = 1;
+    e->groundFxOffsetY = 3;
+    e->spriteSettings.draw = 1;
+    e->spriteSettings.shadowType = 1;
     e->z.HALF.HI = -2;
     e->hitbox = data_020d3224;
     V(e)->lifeTimer = 0x12c;
@@ -46,7 +46,7 @@ void em27_move(Entity *e) {
     if (V(e)->lifeTimer >= 0x2d) {
         return;
     }
-    e->spriteSettings.b0 ^= 1;
+    e->spriteSettings.draw ^= 1;
 }
 
 void cbubbleReset(Entity *e) {

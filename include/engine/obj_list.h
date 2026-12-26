@@ -3,7 +3,7 @@
 
 #include "types.h"
 
-// Node of the intrusive entity lists: the links sit at the start of every Entity (Entity unk_00[8]), and the list heads
+// Node of the intrusive entity lists: the links sit at the start of every Entity (Entity.prev and Entity.next), and the list heads
 // are bare nodes. Each list is circular and its head points at itself when empty.
 typedef struct EntityNode {
     struct EntityNode *prev;

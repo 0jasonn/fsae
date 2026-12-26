@@ -27,10 +27,10 @@ void warphole_init(Entity *e) {
     e->statusFlags = 0;
     e->timer = 0x1e;
     e->subtimer = 0;
-    e->spriteSettings.b14 = 3;
-    e->unk_5e.b0 = 0;
+    e->spriteSettings.drawList = 3;
+    e->drawFlags.sortPriority = 0;
     if (gameState.active != 0) {
-        e->spriteSettings.b0 = 1;
+        e->spriteSettings.draw = 1;
         e->action++;
     }
     InitAnimationForceUpdate(e, 0);
@@ -48,14 +48,14 @@ void warphole_wait(Entity *e) {
         kind = gameState.unk_01;
         if (kind >= 5) {
             if (kind == 5) {
-                QueueDma(0x6400000 + ((e->unk_53 + 1) << 9), resource + 0x400, 0x100);
+                QueueDma(0x6400000 + ((e->vgroupIndex + 1) << 9), resource + 0x400, 0x100);
             } else if (kind == 6) {
-                QueueDma(0x6400000 + ((e->unk_53 + 1) << 9), resource + 0x500, 0x100);
+                QueueDma(0x6400000 + ((e->vgroupIndex + 1) << 9), resource + 0x500, 0x100);
             }
         } else {
-            QueueDma(0x6400000 + ((e->unk_53 + 1) << 9), resource + (kind << 8), 0x100);
+            QueueDma(0x6400000 + ((e->vgroupIndex + 1) << 9), resource + (kind << 8), 0x100);
         }
-        e->spriteSettings.b0 = 1;
+        e->spriteSettings.draw = 1;
         e->action = e->action + 1;
     } else {
         e->timer--;
@@ -83,12 +83,12 @@ void warphole_move(Entity *e) {
         Knife_Single_SinglePlay_SetWarpInfo(Knife_Single_SinglePlay_GetInstance(), gameState.unk_6f, gameState.phaseFlags);
         if (e->subtimer == 0) {
             EnqueueSFX(0x18);
-            e->spriteSettings.b16 = 1;
+            e->spriteSettings.palette = 1;
         }
         e->subtimer = 1;
     } else {
         if (e->subtimer == 1) {
-            e->spriteSettings.b16 = 0;
+            e->spriteSettings.palette = 0;
         }
         e->subtimer = 0;
     }
@@ -107,7 +107,7 @@ void warphole_wait2(Entity *e) {
     if (gameState.unk_6e >= 3 && gameState.phaseFlags == e->type2) {
         flag = 0;
         e->action = e->action + 1;
-        e->spriteSettings.b16 = 1;
+        e->spriteSettings.palette = 1;
         InitAnimationForceUpdate(e, flag);
         if ((func_02084110(e) & 1) == 0) {
             flag = 1;

@@ -10,7 +10,7 @@ void set53_init(Entity *e) {
     Vars_Set53Hull *v = VARS(Vars_Set53Hull, e);
 
     UpdateSpriteForCollisionLayer(e);
-    e->spriteSettings.b0 = 1;
+    e->spriteSettings.draw = 1;
     e->action++;
     v->distance = 0;
     if (e->type2 != 0) {
@@ -20,7 +20,7 @@ void set53_init(Entity *e) {
     }
     v->savedX = e->x.HALF.HI;
     e->animationState = e->type;
-    e->unk_5e.b0 = 1;
+    e->drawFlags.sortPriority = 1;
     e->timer = e->subtimer = 0xff;
     if (e->animationState & 0xfb) {
         e->hitbox = data_020db85c;

@@ -16,8 +16,8 @@ void effect_omoide_end_init(Entity *e) {
     u8 action = e->action;
 
     e->action = action + 1;
-    e->spriteSettings.b14 = 3;
-    e->spriteSettings.b30 = 1;
+    e->spriteSettings.drawList = 3;
+    e->spriteSettings.oamPriority = 1;
     e->timer = 0;
     e->x.HALF.HI = 0x78;
     e->y.HALF.HI = 0x58;
@@ -28,10 +28,10 @@ void effect_omoide_end_init(Entity *e) {
 void effect_omoide_end_move(Entity *e) {
     u8 timer;
 
-    e->unk_1b = 0xb0;
-    e->spriteSettings.b20 = 6;
-    e->spriteSettings.b16 = e->spriteSettings.b20;
-    e->spriteSettings.b0 = 1;
+    e->spriteIndex = 0xb0;
+    e->spriteSettings.basePalette = 6;
+    e->spriteSettings.palette = e->spriteSettings.basePalette;
+    e->spriteSettings.draw = 1;
     UpdateAnimationSingleFrame(e);
     timer = e->timer;
     e->timer = timer + 1;

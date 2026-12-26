@@ -11,19 +11,19 @@ void tama11_init(Entity *e) {
         e->action = 1;
     } else {
         e->action = 2;
-        e->spriteSettings.b16 = e->timer + 7;
-        e->spriteSettings.b20 = e->spriteSettings.b16;
+        e->spriteSettings.palette = e->timer + 7;
+        e->spriteSettings.basePalette = e->spriteSettings.palette;
         VARS(Tama11Vars, e)->expireTimer = 0x14;
         e->statusFlags &= 0x7f;
         e->speed = 0x100;
         VARS(Tama11Vars, e)->phaseLength = gameState.level + 1;
     }
     e->timer = Random();
-    e->spriteSettings.b0 = 1;
+    e->spriteSettings.draw = 1;
     VARS(Tama11Vars, e)->fiveMoveTimer = 5;
-    e->unk_2e = 8;
+    e->groundFxOffsetY = 8;
     e->hitbox = data_020dcfcc;
     InitAnimationForceUpdate(e, 0);
-    e->spriteSettings.b30 = 1;
-    e->spriteSettings.b14 = e->spriteSettings.b30;
+    e->spriteSettings.oamPriority = 1;
+    e->spriteSettings.drawList = e->spriteSettings.oamPriority;
 }

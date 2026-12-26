@@ -20,10 +20,10 @@ void Set4b(Entity *e) {
 // the animation.
 void set4b_init(Entity *e) {
     e->action++;
-    e->spriteSettings.b0 = 1;
-    e->spriteSettings.b14 = 0;
-    e->unk_5e.b0 = 3;
-    e->spriteSettings.b30 = 1;
+    e->spriteSettings.draw = 1;
+    e->spriteSettings.drawList = 0;
+    e->drawFlags.sortPriority = 3;
+    e->spriteSettings.oamPriority = 1;
     e->timer = gameState.keys[e->contactedEntity->type];
     InitAnimationForceUpdate(e, e->timer - 1);
 }
@@ -42,10 +42,10 @@ void set4b_move(Entity *e) {
     e->x.HALF.HI = parent->x.HALF.HI;
     e->y.HALF.HI = parent->y.HALF.HI;
     e->z.HALF.HI = parent->z.HALF.HI - 0x12;
-    if (parent->unk_23 != 0xa9 && parent->unk_23 != 0xad) {
+    if (parent->animIndex != 0xa9 && parent->animIndex != 0xad) {
         flag = 0;
     }
-    e->spriteSettings.b0 = !flag;
+    e->spriteSettings.draw = !flag;
     step = gameState.keys[e->contactedEntity->type];
     if (e->timer == step) {
         return;

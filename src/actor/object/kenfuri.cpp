@@ -17,7 +17,7 @@ extern const EntityFunc union_subActions[]; // indexed by e->subAction (union_su
 
 
 void kenfuri_start(Entity *e) {
-    func_02085934(e, e->unk_1b);
+    func_02085934(e, e->spriteIndex);
     MoveDir(e);
     if (e->timer != 0) {
         e->timer--;
@@ -42,7 +42,7 @@ void union_init(Entity *e) {
 }
 
 void union_move(Entity *e) {
-    e->spriteSettings.b0 = 1;
+    e->spriteSettings.draw = 1;
     ObjAnimMoveLine(e);
     e->timer--;
     if (e->timer != 0) {
@@ -51,9 +51,9 @@ void union_move(Entity *e) {
     e->subAction++;
     e->timer = 0x3c;
     if (e->type == 0) {
-        e->spriteSettings.b0 = 1;
-        e->spriteSettings.b16 = (gameState.unk_50[3] + 7) & 0xf;
-        e->spriteSettings.b20 = e->spriteSettings.b16;
+        e->spriteSettings.draw = 1;
+        e->spriteSettings.palette = (gameState.unk_50[3] + 7) & 0xf;
+        e->spriteSettings.basePalette = e->spriteSettings.palette;
         SoundReq(0x208);
     } else {
         PutObjWork(e);

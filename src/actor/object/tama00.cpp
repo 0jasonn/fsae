@@ -52,8 +52,8 @@ void tama00_init(Entity *e) {
     newSettings = (settings & ~0x30) | 0x10;
     z = e->z.HALF.HI;
     e->z.HALF.HI = z - 2;
-    e->unk_2e = 2;
-    e->unk_23 = 0;
+    e->groundFxOffsetY = 2;
+    e->animIndex = 0;
     *(u32 *)&e->spriteSettings = newSettings;
     e->hitbox = data_020dc968;
     anim = (u8)(anim >> 4);

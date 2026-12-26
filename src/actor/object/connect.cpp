@@ -10,10 +10,10 @@ void connect_agb(Entity *e) {
         return;
     }
     e->action = 1;
-    e->unk_1b = 0x9f;
-    e->unk_20 = 0;
-    e->spriteSettings.b0 = 2;
-    e->spriteSettings.b6 = 3;
+    e->spriteIndex = 0x9f;
+    e->tileLo = 0;
+    e->spriteSettings.draw = 2;
+    e->spriteSettings.tileHi = 3;
     e->x.HALF.HI = 0x78;
     e->y.HALF.HI = 0x48;
 }

@@ -77,7 +77,7 @@ void arrowSet(Entity *e) {
         return;
     }
     child->direction = (e->animationState & 3) << 3;
-    child->unk_5e.b0 = 3;
+    child->drawFlags.sortPriority = 3;
     child->parent = e;
     e->frame = 0;
     e->child = child;

@@ -21,7 +21,7 @@ void throwinit(Entity *e) {
     Entity *child;
 
     player = playerWork[e->type].entity;
-    idx = e->unk_1a >> 4;
+    idx = e->carryFlags >> 4;
     child = e->child;
     *(u32 *)&player->unk_6c[0] = 0;
     if (VARS(Tama11Vars, e)->copiedKind == child->objKind && VARS(Tama11Vars, e)->copiedId == child->objId) {
@@ -30,10 +30,10 @@ void throwinit(Entity *e) {
             other->subAction = 2;
             child = other;
         } else {
-            e->unk_2e = 4;
+            e->groundFxOffsetY = 4;
         }
-        e->spriteSettings.b14 = player->spriteSettings.b14;
-        e->spriteSettings.b30 = player->spriteSettings.b30;
+        e->spriteSettings.drawList = player->spriteSettings.drawList;
+        e->spriteSettings.oamPriority = player->spriteSettings.oamPriority;
         e->hitbox = child->hitbox;
         e->speed = tama11_speedTable[idx];
         e->zVelocity = tama11_zVelTable[idx];
@@ -43,7 +43,7 @@ void throwinit(Entity *e) {
         e->layer = player->layer;
         e->attackDamage = 3;
         e->attackKnockback = 0xc;
-        e->unk_40 = 0x17;
+        e->hurtType = 0x17;
         e->statusFlags = player->statusFlags;
         e->poseId = 1;
         AddCheckSlot(e);

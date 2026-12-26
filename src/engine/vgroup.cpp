@@ -126,7 +126,7 @@ void PutVGroup(Entity *e) {
     VGROUP_ *slot;
     u8 id;
 
-    id = e->unk_53;
+    id = e->vgroupIndex;
     if (id == 0) {
         return;
     }
@@ -144,7 +144,7 @@ void PutVGroup(Entity *e) {
 
 // VGroupLoadWait (0x020811a8)
 u32 VGroupLoadWait(Entity *e) {
-    return vgroupSlots[e->unk_53].state & 0x40;
+    return vgroupSlots[e->vgroupIndex].state & 0x40;
 }
 
 // GetVgRemain (0x020811c0)
@@ -178,9 +178,9 @@ void setVGroup(Entity *e, VGROUP_ *group) {
     u32 kind;
 
     kind = (group->state & 0x3f) << 4;
-    e->unk_20 = kind;
-    e->spriteSettings.b6 = kind >> 8;
-    e->unk_53 = group->state & 0x3f;
+    e->tileLo = kind;
+    e->spriteSettings.tileHi = kind >> 8;
+    e->vgroupIndex = group->state & 0x3f;
     count = (*(u16 *)&group->id & 0xff00) >> 8;
     while (count-- > 0) {
         group->link++;

@@ -7,12 +7,12 @@
 // cycle. It is removed when bit 3 of the type masks is set.
 void set68_type3(Entity *e) {
     if (e->action == 0) {
-        e->spriteSettings.b0 = 1;
+        e->spriteSettings.draw = 1;
         e->timer = 0;
-        e->spriteSettings.b14 = 3;
+        e->spriteSettings.drawList = 3;
         u8 palette = e->type2 == 0 ? 3 : 2;
         e->action = 1;
-        e->unk_5e.b0 = palette;
+        e->drawFlags.sortPriority = palette;
         InitAnimationForceUpdate(e, e->type2);
     }
     UpdateAnimationSingleFrame(e);

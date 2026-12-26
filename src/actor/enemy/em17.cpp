@@ -33,7 +33,7 @@ void em17_damage(Entity *e) {
             EnqueueSFX(0x238);
         } else if (e->poseId == 0x26 && e->contactFlags != 0x80) {
             e->iframes = 0xfa;
-            e->unk_42 = 0x20;
+            e->knockbackDuration = 0x20;
             EnqueueSFX(0x60);
         } else if (e->poseId == 7 && e->contactFlags >= 0x84) {
             EnqueueSFX(4);
@@ -74,10 +74,10 @@ void em17_buttobi(Entity *e) {
 void em17_init(Entity *e) {
     e->action = 1;
     e->timer = 1;
-    e->spriteSettings.b0 = 1;
-    e->unk_2e = 5;
+    e->spriteSettings.draw = 1;
+    e->groundFxOffsetY = 5;
     e->hitbox = em17_hitbox;
-    e->unk_1a = 0;
+    e->carryFlags = 0;
     e->statusFlags |= 0x10;
     e->animationState = 0;
     InitAnimationForceUpdate(e, 0);
@@ -144,7 +144,7 @@ void em17_lift_init(Entity *e) {
     e->statusFlags &= 0x7f;
     e->animationState = 6;
     InitAnimationForceUpdate(e, 6);
-    e->unk_2e = 0;
+    e->groundFxOffsetY = 0;
 }
 
 // Empty handler (the table entry for an action that does nothing).
@@ -153,7 +153,7 @@ void em17_nop(Entity *e) {
 
 // Throw of the lifted object: after the timer, it flies with speed 0x180 and its throw hitbox.
 void em17_lift_throw(Entity *e) {
-    e->unk_2e = 5;
+    e->groundFxOffsetY = 5;
     if (e->direction == 0xff) {
         return;
     }
@@ -161,7 +161,7 @@ void em17_lift_throw(Entity *e) {
     if (e->timer != 0) {
         return;
     }
-    e->unk_1a = 0;
+    e->carryFlags = 0;
     e->action = 3;
     e->speed = 0x180;
     e->zVelocity = 0;
@@ -178,12 +178,12 @@ void em17_lift_throw(Entity *e) {
 // End of a lift: action 6, animation 5 and the lift hitbox.
 void em17_lift_end(Entity *e) {
     e->action = 6;
-    e->unk_1a = 0;
+    e->carryFlags = 0;
     e->statusFlags |= 0x80;
     e->hitbox = em17_hitboxLift;
     e->animationState = 5;
     InitAnimationForceUpdate(e, 5);
-    e->unk_2e = 5;
+    e->groundFxOffsetY = 5;
 }
 
 // Wall mask per direction group (direction >> 3), tested against the wall flags.
@@ -292,19 +292,19 @@ int buruburu(Entity *e) {
             V(e)->field70.shakeTimer = 4;
         } else {
             e->action = 7;
-            e->unk_1a = 0;
+            e->carryFlags = 0;
             e->statusFlags |= 0x80;
             e->poseId = 0x25;
             e->attackKnockback = 0xc;
             e->hitbox = em17_hitboxLift;
             e->animationState = 7;
             InitAnimationForceUpdate(e, 7);
-            e->unk_2e = 5;
+            e->groundFxOffsetY = 5;
             return 0;
         }
     } else {
         if (V(e)->field70.shakeTimer == 0x3c) {
-            e->unk_1a = 2;
+            e->carryFlags = 2;
         }
         if ((V(e)->field70.shakeTimer < 0x3c) & (V(e)->field70.shakeTimer & 1)) {
             e->x.HALF.HI += em17_shakeOffsetTable[(V(e)->field70.shakeTimer & 6) >> 1];

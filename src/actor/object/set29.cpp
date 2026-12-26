@@ -33,11 +33,11 @@ void set29_init(Entity *e) {
     p = cells + 2;
     VARS(Vars_Set29, e)->cellPtr = p + index;
     VARS(Vars_Set29, e)->cellValue = p[index];
-    e->spriteSettings.b16 = set29TypeTable[e->type];
+    e->spriteSettings.palette = set29TypeTable[e->type];
     e->action++;
-    e->spriteSettings.b0 = 1;
-    e->unk_2e = 0;
-    e->unk_5e.b0 = 0;
+    e->spriteSettings.draw = 1;
+    e->groundFxOffsetY = 0;
+    e->drawFlags.sortPriority = 0;
     InitAnimationForceUpdate(e, 0);
 }
 
@@ -45,7 +45,7 @@ void set29_move(Entity *e) {
     UpdateAnimationSingleFrame(e);
     if (e->frame & 0x80) {
         InitAnimationForceUpdate(e, 0);
-        e->unk_28 = (Random() & 0xf0) + 1;
+        e->frameDuration = (Random() & 0xf0) + 1;
     }
     if (*VARS(Vars_Set29, e)->cellPtr == VARS(Vars_Set29, e)->cellValue) {
         return;

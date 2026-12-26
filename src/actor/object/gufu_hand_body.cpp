@@ -36,12 +36,12 @@ void gufu_hand(Entity *e) {
 
 void gufu_hand_init(Entity *e) {
     e->action++;
-    e->unk_20 = 0x60;
-    e->spriteSettings.b0 = 2;
-    e->spriteSettings.b30 = 0;
-    e->spriteSettings.b14 = 0;
-    e->spriteSettings.b6 = 1;
-    e->unk_1b = 0x9a;
+    e->tileLo = 0x60;
+    e->spriteSettings.draw = 2;
+    e->spriteSettings.oamPriority = 0;
+    e->spriteSettings.drawList = 0;
+    e->spriteSettings.tileHi = 1;
+    e->spriteIndex = 0x9a;
     InitAnimationForceUpdate(e, 0);
 }
 
@@ -71,12 +71,12 @@ void gufu_body(Entity *e) {
 
 void gufu_body_init(Entity *e) {
     e->action++;
-    e->unk_20 = 0x60;
-    e->spriteSettings.b0 = 1;
-    e->spriteSettings.b30 = 0;
-    e->spriteSettings.b14 = 0;
-    e->spriteSettings.b6 = 1;
-    e->unk_1b = 0x9b;
+    e->tileLo = 0x60;
+    e->spriteSettings.draw = 1;
+    e->spriteSettings.oamPriority = 0;
+    e->spriteSettings.drawList = 0;
+    e->spriteSettings.tileHi = 1;
+    e->spriteIndex = 0x9b;
     CallbackForJpeg((void *)0x6402c00, KnifeApp_getZeldaResource_08ddcc(KnifeApp_getInstance(), 0x1e6));
     InitAnimationForceUpdate(e, 1);
 }

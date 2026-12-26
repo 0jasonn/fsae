@@ -72,12 +72,12 @@ void demolink_set(void) {
         e = Set55_Create(i);
         e->x.HALF.HI = pos[0];
         e->y.HALF.HI = 0x178;
-        e->spriteSettings.b0 = 1;
-        e->spriteSettings.b30 = 1;
+        e->spriteSettings.draw = 1;
+        e->spriteSettings.oamPriority = 1;
         e->animationState = 0;
-        e->spriteSettings.b14 = 2;
-        e->unk_2e = 3;
-        e->unk_5e.b2 = 1;
+        e->spriteSettings.drawList = 2;
+        e->groundFxOffsetY = 3;
+        e->drawFlags.shadowMode = 1;
         playerWork[i].state = 2;
         playerWork[i].stateTimer = pos[1];
         playerWork[i].unk_39 = pos[1] >> 8;

@@ -18,13 +18,13 @@ void Set23(Entity *e) {
 // the mode.
 void set23_init(Entity *e) {
     e->action++;
-    e->spriteSettings.b0 = 1;
-    e->unk_5e.b0 = 0;
+    e->spriteSettings.draw = 1;
+    e->drawFlags.sortPriority = 0;
     e->statusFlags = 9;
-    e->unk_40 = 0x38;
+    e->hurtType = 0x38;
     e->poseId = 1;
     e->hitbox = set23_hitbox;
-    e->unk_5c = 0xaa;
+    e->collisionMask = 0xaa;
     e->animationState = (e->type2 & 0xe0) >> 5;
     e->type2 &= 0x1f;
     if (e->animationState < 4) {

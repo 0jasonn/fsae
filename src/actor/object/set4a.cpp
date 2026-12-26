@@ -18,8 +18,8 @@ void set4a_init(Entity *e) {
     e->action = 1;
     e->animationState = e->direction >> 2;
     InitAnimationForceUpdate(e, e->animationState >> 1);
-    e->unk_5e.b0 = 3;
-    e->spriteSettings.b0 = 1;
+    e->drawFlags.sortPriority = 3;
+    e->spriteSettings.draw = 1;
     SoundReqClipped(e, 0x89);
 }
 
@@ -41,8 +41,8 @@ void set4a_move(Entity *e) {
     MoveDir(e);
     UpdateAnimationSingleFrame(e);
     if (frameCounter.frame & 2) {
-        e->spriteSettings.b16 = 6;
+        e->spriteSettings.palette = 6;
     } else {
-        e->spriteSettings.b16 = 3;
+        e->spriteSettings.palette = 3;
     }
 }

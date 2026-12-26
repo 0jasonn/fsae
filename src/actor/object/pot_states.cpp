@@ -36,8 +36,8 @@ void pot_ware(Entity *e) {
     displayState.displayFlags &= 0xf1ff;
     frameState.unk_04 = 1;
     *(u32 *)&e->spriteSettings |= 0x1000000;
-    e->child->unk_2e = 0;
-    e->unk_2e = 0;
+    e->child->groundFxOffsetY = 0;
+    e->groundFxOffsetY = 0;
     VARS(Vars_Pot, e)->objSize = GX_GetSizeOfOBJ();
     m4aMusicSetVolume(10, 0x40);
     e->unk_6b = 1;
@@ -86,7 +86,7 @@ void pot_throw_throw(Entity *e) {
             }
         }
     }
-    e->unk_2e = 4;
+    e->groundFxOffsetY = 4;
     if (e->parent != NULL) {
         e->parent->timer = 2;
     }

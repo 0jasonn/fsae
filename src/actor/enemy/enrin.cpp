@@ -18,7 +18,7 @@ void enrinMove(Entity *e) {
     if (e->action == 0) {
         e->action = 1;
         e->statusFlags = 0;
-        e->unk_5e.b0 = 3;
+        e->drawFlags.sortPriority = 3;
         InitAnimationForceUpdate(e, 1);
     }
     ObjPosCopy(e->child, e);
@@ -26,17 +26,17 @@ void enrinMove(Entity *e) {
     UpdateAnimationSingleFrame(e);
     if (CHILD_VARS(e->child)->followTimer != 0) {
         if (e->child->action != 2) {
-            e->spriteSettings.b30 = e->child->spriteSettings.b30;
-            e->spriteSettings.b14 = e->child->spriteSettings.b14;
+            e->spriteSettings.oamPriority = e->child->spriteSettings.oamPriority;
+            e->spriteSettings.drawList = e->child->spriteSettings.drawList;
         } else {
-            e->spriteSettings.b30 = 1;
-            e->spriteSettings.b14 = 1;
+            e->spriteSettings.oamPriority = 1;
+            e->spriteSettings.drawList = 1;
         }
         if (CHILD_VARS(e->child)->followTimer >= 0x3c) {
-            e->spriteSettings.b0 = 1;
+            e->spriteSettings.draw = 1;
             return;
         }
-        e->spriteSettings.b0 ^= 1;
+        e->spriteSettings.draw ^= 1;
     } else {
         playerWork[e->child->type].statusFlags &= 0xbfff;
         PutObjWork(e);

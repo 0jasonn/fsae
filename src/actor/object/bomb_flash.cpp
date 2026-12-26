@@ -36,9 +36,9 @@ void bombFlash(Entity *e) {
         ObjAffineSet2(&scrollArgs, e);
     }
     if (e->subtimer & blinkMask) {
-        e->spriteSettings.b16 = e->spriteSettings.b20;
+        e->spriteSettings.palette = e->spriteSettings.basePalette;
     } else {
-        e->spriteSettings.b16 = 0;
+        e->spriteSettings.palette = 0;
     }
 }
 

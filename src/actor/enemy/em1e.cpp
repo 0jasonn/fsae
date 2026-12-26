@@ -38,7 +38,7 @@ void em1e_damage(Entity *e) {
                 e->zVelocity = 0x18000;
                 e->speed = 0xc0;
                 e->direction = e->baseDirection;
-                e->unk_42 = 0;
+                e->knockbackDuration = 0;
                 e->poseId = 0x2f;
                 InitAnimationForceUpdate(e, 9);
             }
@@ -50,8 +50,8 @@ void em1e_damage(Entity *e) {
 void em1e_init(Entity *e) {
     e->action = 1;
     e->timer = 1;
-    e->spriteSettings.b0 = 1;
-    e->unk_2e = 5;
+    e->spriteSettings.draw = 1;
+    e->groundFxOffsetY = 5;
     e->hitbox = em1e_hitbox;
     e->direction = Random() & 0x18;
     InitAnimationForceUpdate(e, e->animationState = e->direction >> 3);
@@ -167,8 +167,8 @@ void Em1f(Entity *e) {
 
 void em1f_init(Entity *e) {
     e->action = 1;
-    e->spriteSettings.b0 = 1;
-    e->unk_2e = 5;
+    e->spriteSettings.draw = 1;
+    e->groundFxOffsetY = 5;
     e->hitbox = em1f_hitbox;
     InitAnimationForceUpdate(e, 0);
 }

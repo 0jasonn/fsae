@@ -25,8 +25,8 @@ void effect_thunder_init(Entity *e) {
     ThunderOffsetList ys;
 
     e->action = action + 1;
-    e->spriteSettings.b14 = 3;
-    e->spriteSettings.b30 = 1;
+    e->spriteSettings.drawList = 3;
+    e->spriteSettings.oamPriority = 1;
     e->timer = 0;
     e->subtimer = 0;
     xs = thunderOffsetX;
@@ -37,10 +37,10 @@ void effect_thunder_init(Entity *e) {
 }
 
 void effect_thunder_move(Entity *e) {
-    e->unk_1b = 0xb1;
-    e->spriteSettings.b20 = 7;
-    e->spriteSettings.b16 = e->spriteSettings.b20;
-    e->spriteSettings.b0 = 1;
+    e->spriteIndex = 0xb1;
+    e->spriteSettings.basePalette = 7;
+    e->spriteSettings.palette = e->spriteSettings.basePalette;
+    e->spriteSettings.draw = 1;
     UpdateAnimationSingleFrame(e);
     e->timer = e->timer + 1;
     if (e->timer == 0x1d) {

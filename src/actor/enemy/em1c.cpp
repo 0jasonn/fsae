@@ -33,8 +33,8 @@ void em1c_init(Entity *e) {
     }
     tama->parent = e;
     e->child = tama;
-    e->spriteSettings.b0 = 1;
-    e->unk_2e = 5;
+    e->spriteSettings.draw = 1;
+    e->groundFxOffsetY = 5;
     e->statusFlags |= 0x80;
     e->hitbox = em1c_hitbox;
     em1c_waitSet(e);

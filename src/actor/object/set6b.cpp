@@ -19,10 +19,10 @@ void set6b_init(Entity *e) {
     u8 action;
 
     action = e->action;
-    e->spriteSettings.b0 = 1;
-    e->spriteSettings.b14 = 0;
+    e->spriteSettings.draw = 1;
+    e->spriteSettings.drawList = 0;
     e->action = action + 1;
-    e->spriteSettings.b30 = 0;
+    e->spriteSettings.oamPriority = 0;
     e->timer = 0xfc;
     AllocAffineSlot(e);
     scrollArgs[1] = 0x200;

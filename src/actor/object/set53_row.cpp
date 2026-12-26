@@ -76,9 +76,9 @@ void set53_row(Entity *e) {
                     rider->animationState = facing;
                     playerWork[rider->type].unk_1a = 0x80;
                     playerWork[rider->type].motionId = *rowFlag + data_020db898[rider->animationState];
-                    rider->unk_5e.b0 = 3;
+                    rider->drawFlags.sortPriority = 3;
                 } else {
-                    rider->unk_5e.b0 = 2;
+                    rider->drawFlags.sortPriority = 2;
                 }
             }
             rowFlag = &e->subtimer;
@@ -101,8 +101,8 @@ void set53_row(Entity *e) {
                 EnqueueSFX(0x97);
             }
         }
-        e->unk_21 = data_020db8cc[e->animationState][e->timer | (e->subtimer << 2)];
-        e->unk_2f = e->parent->unk_2f;
+        e->frameIndex = data_020db8cc[e->animationState][e->timer | (e->subtimer << 2)];
+        e->frameFlip = e->parent->frameFlip;
         if (v->strokeTimer == 0) {
             return;
         }

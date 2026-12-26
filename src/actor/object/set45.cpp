@@ -20,7 +20,7 @@ void set45_init(Entity *e) {
     Vars_NemotoCell *v = VARS(Vars_NemotoCell, e);
 
     e->timer = 0x3c;
-    e->spriteSettings.b0 = 1;
+    e->spriteSettings.draw = 1;
     e->action = 1;
     v->cell = MAP_CELL_INDEX(e->x.HALF.HI, e->y.HALF.HI);
     if ((e->layer >> 14) != 2) {
@@ -68,7 +68,7 @@ void set45_jigoshori(Entity *e) {
 }
 
 void set45_die(Entity *e) {
-    e->spriteSettings.b0 ^= 1;
+    e->spriteSettings.draw ^= 1;
     e->timer--;
     if (e->timer != 0) {
         return;

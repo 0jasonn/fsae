@@ -26,7 +26,7 @@ void tama07_damage(Entity *e) {
     if (e->contactFlags <= 0x83) {
         e->action = 2;
         e->subtimer = 0;
-        e->spriteSettings.b0 = 1;
+        e->spriteSettings.draw = 1;
         e->statusFlags = 0;
         e->z.HALF.HI = 0;
         e->child = e->contactedEntity;
@@ -45,9 +45,9 @@ void tama07_damage(Entity *e) {
 void tama07_init(Entity *e) {
     e->action = 1;
     e->timer = 0x78;
-    e->unk_2e = 4;
-    e->spriteSettings.b0 = 1;
-    e->spriteSettings.b4 = 1;
+    e->groundFxOffsetY = 4;
+    e->spriteSettings.draw = 1;
+    e->spriteSettings.shadowType = 1;
     // the (u16) cast keeps the shifted direction in its own register
     e->animationState = (u16)(e->direction >> 3);
     e->x.HALF.HI = e->x.HALF.HI + data_020dcf18[(u8)(e->direction >> 3) * 2];

@@ -51,12 +51,12 @@ void em2e_main(Entity *e) {
 
 void em2e_init(Entity *e) {
     e->layer = 0x4000;
-    e->spriteSettings.b0 = 1;
+    e->spriteSettings.draw = 1;
     InitAnimationForceUpdate(e, 0);
-    e->unk_5e.b2 = 2;
+    e->drawFlags.shadowMode = 2;
     e->hitbox = em2e_hitbox;
     e->direction = 0xff;
-    e->unk_6a = 1;
+    e->deathType = 1;
     gatherInit(e);
     e->subtimer = 0x3c;
     V(e)->unk_7b = 0x1e;
@@ -148,7 +148,7 @@ void em2e_gatherwait(Entity *e) {
         InitAnimationForceUpdate(e, 0);
     } else {
         InitAnimationForceUpdate(e, next);
-        e->spriteSettings.b4 = 2;
+        e->spriteSettings.shadowType = 2;
         e->statusFlags |= 0x80;
     }
     atSelect(e);
@@ -266,7 +266,7 @@ void em2e_break(Entity *e) {
         e->action = 6;
         return;
     }
-    e->spriteSettings.b0 ^= 1;
+    e->spriteSettings.draw ^= 1;
     e->statusFlags &= 0x7f;
     if (e->subtimer != 0) {
         if (V(e)->hideTimer-- != 0) {
@@ -296,7 +296,7 @@ void em2e_break(Entity *e) {
         if (e->type == 4 && em2e_type4Hidden == 0) {
             V(e)->hideTimer = 0x258;
         }
-        e->spriteSettings.b0 = 0;
+        e->spriteSettings.draw = 0;
         if (e->type == 4) {
             em2e_type4Hidden++;
         }
@@ -321,7 +321,7 @@ void em2e_hide(Entity *e) {
     if (e->child->health != 0) {
         em2e_type4Hidden = 0;
     }
-    e->spriteSettings.b0 ^= 1;
+    e->spriteSettings.draw ^= 1;
     InitAnimationForceUpdate(e, 0);
     gatherInit(e);
     e->direction = CalculateDirectionTo(e->x.HALF.HI, e->y.HALF.HI, 0x1f8, 0x1f8);
@@ -345,8 +345,8 @@ void gatherInit(Entity *e) {
     e->action = 1;
     e->timer = 0x5a;
     V(e)->sparkTimer = 0x78;
-    e->unk_2e = 2;
-    e->spriteSettings.b4 = 1;
+    e->groundFxOffsetY = 2;
+    e->spriteSettings.shadowType = 1;
     V(e)->sparkCount = 0;
 }
 

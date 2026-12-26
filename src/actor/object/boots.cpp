@@ -36,14 +36,14 @@ void boots_init(Entity *e) {
     if (playerWork[e->type].hitFlags != 0) {
         playerWork[e->type].weapon = e;
         e->action++;
-        e->unk_1b = 0x60;
-        e->spriteSettings.b16 = 3;
-        e->unk_20 = owner->unk_20;
-        e->spriteSettings.b6 = owner->spriteSettings.b6;
+        e->spriteIndex = 0x60;
+        e->spriteSettings.palette = 3;
+        e->tileLo = owner->tileLo;
+        e->spriteSettings.tileHi = owner->spriteSettings.tileHi;
         e->attackDamage = (playerWork[e->type].nutBits.b0 << 1) + 3;
         e->attackKnockback = 6;
-        e->unk_5c = 0x600;
-        e->unk_40 = 0x10;
+        e->collisionMask = 0x600;
+        e->hurtType = 0x10;
         e->poseId = 3;
         e->hitbox = zMalloc(8);
         CopyPosition(e, owner);
@@ -79,12 +79,12 @@ void boots_move(Entity *e) {
         return;
     }
     if ((flags & 0x40) != 0 && (flags & 0x80) == 0) {
-        e->spriteSettings.b0 = 1;
+        e->spriteSettings.draw = 1;
         e->statusFlags = 0xad;
         boots_plsync(e, tmpl);
         return;
     }
-    e->spriteSettings.b0 = e->statusFlags = 0;
+    e->spriteSettings.draw = e->statusFlags = 0;
 }
 
 // boots_plsync (0x020246b4): copies the template's sprite flip to the boots, inverted when bit 1 of animationState is set.
@@ -99,10 +99,10 @@ void boots_plsync(Entity *e, Entity *tmpl) {
 
     e->animationState = tmpl->animationState & 0xe;
     if (e->animationState & 2) e->spriteSettings.flipX = tmpl->spriteSettings.flipX ^ 1; else e->spriteSettings.flipX = tmpl->spriteSettings.flipX;
-    if (tmpl->unk_23 >= 0x9c && tmpl->unk_23 < 0xa0) {
-        e->unk_21 = tmpl->unk_21 - 8;
+    if (tmpl->animIndex >= 0x9c && tmpl->animIndex < 0xa0) {
+        e->frameIndex = tmpl->frameIndex - 8;
     } else {
-        e->unk_21 = 0xff;
+        e->frameIndex = 0xff;
     }
     ((s8 *)e->hitbox)[0] = data_020ce52c[(e->animationState >> 1) * 4];
     ((s8 *)e->hitbox)[1] = data_020ce52c[(e->animationState >> 1) * 4 + 1];

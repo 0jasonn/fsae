@@ -27,9 +27,9 @@ void tama07_guruguru(Entity *e) {
             e->child->baseDirection = e->child->baseDirection + data_020dcec0[Random() & 1];
             e->child->baseDirection = e->child->baseDirection & 0x1f;
             if ((s8)e->child->iframes > 0) {
-                e->child->unk_42 = e->child->iframes / 2;
+                e->child->knockbackDuration = e->child->iframes / 2;
             } else {
-                e->child->unk_42 = -(s8)e->child->iframes / 2;
+                e->child->knockbackDuration = -(s8)e->child->iframes / 2;
             }
         }
         Tama07_clearSlot(e);

@@ -24,7 +24,7 @@ void set43_init(Entity *e) {
     Vars_Set43 *v = VARS(Vars_Set43, e);
     BG_BUFF_ *bg;
 
-    e->spriteSettings.b0 = 1;
+    e->spriteSettings.draw = 1;
     v->savedCounter = 0x3c * e->timer;
     v->waitCounter = v->savedCounter;
     e->timer = 0x10;

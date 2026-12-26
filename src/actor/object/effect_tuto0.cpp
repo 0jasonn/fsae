@@ -32,7 +32,7 @@ void effect_tuto0_init(Entity *e) {
 
 void effect_tuto0_move(Entity *e) {
     if (e->subtimer == 0) {
-        e->spriteSettings.b0 = 1;
+        e->spriteSettings.draw = 1;
     } else {
         e->subtimer--;
         return;

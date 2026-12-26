@@ -15,9 +15,9 @@ void link_disp(Entity *e) {
     if (low < 0xa8) {
         low += e->animationState / 2u;
     }
-    if (high == e->unk_1b && low == e->unk_23) {
+    if (high == e->spriteIndex && low == e->animIndex) {
         return;
     }
-    e->unk_1b = high;
+    e->spriteIndex = high;
     func_020859a0(e, low, high);
 }

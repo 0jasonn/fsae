@@ -23,13 +23,13 @@ void set33_init(Entity *e) {
     int index;
     int direction;
 
-    e->spriteSettings.b0 = 1;
+    e->spriteSettings.draw = 1;
     e->type2 = 0;
-    e->unk_5e.b0 = 3;
+    e->drawFlags.sortPriority = 3;
     if (e->type == 0) {
-        e->spriteSettings.b4 = 2;
+        e->spriteSettings.shadowType = 2;
     } else {
-        e->spriteSettings.b4 = 3;
+        e->spriteSettings.shadowType = 3;
     }
     cell = ((e->x.HALF.HI - mapState.originX) >> 4) | (((e->y.HALF.HI - mapState.originY) >> 4) << 6);
     e->x.HALF.HI += (s16)((e->type + 1) * 8);

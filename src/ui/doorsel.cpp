@@ -137,16 +137,16 @@ void doorsel_appear(void) {
         for (i = 0; i < gameState.playerCount; i++) {
             s16 *pos = GetTablePlNum(data_020f260c, i);
             Entity *sprite = Set55_Create(i);
-            sprite->spriteSettings.b0 = 2;
+            sprite->spriteSettings.draw = 2;
             sprite->x.HALF.HI = pos[0] + 8;
             sprite->y.HALF.HI = pos[1] + 0x10;
             sprite->animationState = 0;
-            sprite->unk_2e = 3;
-            sprite->unk_5e.b2 = 1;
-            sprite->unk_20 = (i << 5) + 0x80;
-            sprite->spriteSettings.b14 = 0;
-            sprite->spriteSettings.b30 = 0;
-            sprite->spriteSettings.b6 = 2;
+            sprite->groundFxOffsetY = 3;
+            sprite->drawFlags.shadowMode = 1;
+            sprite->tileLo = (i << 5) + 0x80;
+            sprite->spriteSettings.drawList = 0;
+            sprite->spriteSettings.oamPriority = 0;
+            sprite->spriteSettings.tileHi = 2;
         }
         taskSubStep++;
         effectState.timer = 0x40;

@@ -19,8 +19,8 @@ void effect_rock_init(Entity *e) {
     u8 action = e->action;
 
     e->action = action + 1;
-    e->spriteSettings.b14 = 3;
-    e->spriteSettings.b30 = 1;
+    e->spriteSettings.drawList = 3;
+    e->spriteSettings.oamPriority = 1;
     e->timer = 0;
     e->subtimer = 0;
     effectPhaseTable[e->type2] = e->timer - 10;
@@ -38,9 +38,9 @@ void effect_rock_init(Entity *e) {
 void effect_rock_move(Entity *e) {
     s32 phase;
 
-    e->unk_1b = 0xb1;
-    e->spriteSettings.b20 = 7;
-    e->spriteSettings.b16 = e->spriteSettings.b20;
+    e->spriteIndex = 0xb1;
+    e->spriteSettings.basePalette = 7;
+    e->spriteSettings.palette = e->spriteSettings.basePalette;
     switch (e->type2) {
     case 0:
         phase = effectPhaseTable[e->type2] + 1;
@@ -87,6 +87,6 @@ void effect_rock_move(Entity *e) {
     default:
         break;
     }
-    e->spriteSettings.b0 = 1;
+    e->spriteSettings.draw = 1;
     UpdateAnimationSingleFrame(e);
 }

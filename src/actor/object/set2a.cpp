@@ -17,8 +17,8 @@ void Set2a(Entity *e) {
 
 void set2a_init(Entity *e) {
     e->action++;
-    e->spriteSettings.b0 = 1;
-    e->unk_2e = 0;
+    e->spriteSettings.draw = 1;
+    e->groundFxOffsetY = 0;
     if (e->type == 1) {
         e->y.HALF.HI -= 8;
         e->timer = 0x28;

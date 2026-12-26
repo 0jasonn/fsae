@@ -13,7 +13,7 @@ void rc_move(Entity *e) {
 
     if (KnifeApp_isWirelessMode(KnifeApp_getInstance()) == 0) {
         if (e->type2 == *Knife_Single_SinglePlay_GetInstance()) {
-            e->spriteSettings.b0 = 0;
+            e->spriteSettings.draw = 0;
             return;
         }
     }
@@ -57,9 +57,9 @@ void rc_move(Entity *e) {
         if (e->x.HALF.HI > 0xfa) {
             e->x.HALF.HI = 0xfa;
         }
-        e->spriteSettings.b0 = 2;
+        e->spriteSettings.draw = 2;
     } else {
-        e->spriteSettings.b0 = 0;
+        e->spriteSettings.draw = 0;
     }
     UpdateAnimationSingleFrame(e);
 }

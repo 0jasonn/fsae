@@ -27,8 +27,8 @@ void set2f_init(Entity *e) {
     e->action++;
     e->statusFlags = 0x89;
     e->poseId = 0x39;
-    e->unk_5c = 0x20aa;
-    e->unk_40 = 0x3f;
+    e->collisionMask = 0x20aa;
+    e->hurtType = 0x3f;
     e->hitbox = data_020d8a54;
     if (e->type2 == 0) {
         if ((em12_typeMasks[e->areaIndex] & flagBits[e->type]) != 0) {

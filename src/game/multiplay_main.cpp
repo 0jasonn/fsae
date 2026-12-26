@@ -286,7 +286,7 @@ void multiplay_warp(void) {
             SoundReq(0x1a);
             for (i = 0; i < gameState.playerCount; i++) {
                 if (playerWork[i].entity != NULL) {
-                    playerWork[i].entity->spriteSettings.b0 = 0;
+                    playerWork[i].entity->spriteSettings.draw = 0;
                 }
             }
             taskSubStep++;

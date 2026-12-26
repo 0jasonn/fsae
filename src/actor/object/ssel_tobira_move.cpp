@@ -14,11 +14,11 @@ extern const SselTobiraCursorList sselTobiraCursorList; // 0x020dae2c
 // as the stage select cursor (KnifeApp byte 0xcb0) leaves the stage it belongs to.
 void ssel_tobira_move(Entity *e) {
     SselTobiraCursorList list = sselTobiraCursorList;
-    e->unk_1b = 0xb4;
-    e->spriteSettings.b16 = 0;
+    e->spriteIndex = 0xb4;
+    e->spriteSettings.palette = 0;
     e->timer++;
     if (e->timer >= 0xc) {
-        e->spriteSettings.b0 = 1;
+        e->spriteSettings.draw = 1;
     }
     UpdateAnimationSingleFrame(e);
     if (list.cursor[e->type2] != ((u8 *)KnifeApp_getInstance())[0xcb0]) {

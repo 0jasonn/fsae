@@ -16,8 +16,8 @@ void effect_particle_init(Entity *e) {
     u8 action = e->action;
 
     e->action = action + 1;
-    e->spriteSettings.b14 = 3;
-    e->spriteSettings.b30 = 1;
+    e->spriteSettings.drawList = 3;
+    e->spriteSettings.oamPriority = 1;
     e->timer = 0;
     e->subtimer = 0;
     InitAnimationForceUpdate(e, e->type);
@@ -40,9 +40,9 @@ void effect_particle_move(Entity *e) {
     int kind;
     int kindForY;
     int off;
-    e->unk_1b = 0xb0;
-    e->spriteSettings.b20 = 6;
-    e->spriteSettings.b16 = e->spriteSettings.b20;
+    e->spriteIndex = 0xb0;
+    e->spriteSettings.basePalette = 6;
+    e->spriteSettings.palette = e->spriteSettings.basePalette;
     ParticleTab8 speedTab = particleSpeedTable;
     kind = e->type2;
     e->timer = e->timer + (u8)speedTab.v[kind];
@@ -55,7 +55,7 @@ void effect_particle_move(Entity *e) {
     e->x.HALF.HI = xBaseTab.v[kind] + 0x12 + data_020c91fc[off + 1] / xDivTab.v[kind];
     kindForY = e->type2;
     e->y.HALF.HI = yBaseTab.v[kindForY] + 8 + data_020c91fc[off] / yDivTab.v[kindForY];
-    e->spriteSettings.b0 = 1;
+    e->spriteSettings.draw = 1;
     e->y.HALF.HI += 9;
     UpdateAnimationSingleFrame(e);
     if (effectPhaseTable[e->type2]++ > 0x400) {

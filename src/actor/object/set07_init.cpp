@@ -10,8 +10,8 @@ void set07_init(Entity *e) {
     int cell;
     u16 offset;
 
-    e->spriteSettings.b0 = 1;
-    e->unk_5e.b0 = 0;
+    e->spriteSettings.draw = 1;
+    e->drawFlags.sortPriority = 0;
     e->action = 1;
     e->timer = 0x20;
     e->speed = 0x80;

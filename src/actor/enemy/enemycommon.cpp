@@ -11,7 +11,7 @@ typedef int (*GetVGroupResultFunc)(Entity *, u16);
 
 BOOL EnemyInit(Entity *e) {
     const u16 *row;
-    if (e->unk_19 & 1) {
+    if (e->flags & 1) {
         return FALSE;
     }
     row = enemyInitTable + e->objId * 8;
@@ -20,10 +20,10 @@ BOOL EnemyInit(Entity *e) {
     }
     if (row[0] != 0) {
         if (row[0] & 0x8000) {
-            e->unk_20 = (u8)row[0];
+            e->tileLo = (u8)row[0];
             {
                 u8 bits = (row[0] & 0x300) >> 8;
-                e->spriteSettings.b6 = bits;
+                e->spriteSettings.tileHi = bits;
             }
         } else {
             if (((GetVGroupResultFunc)GetVGroup)(e, row[0])) {
@@ -33,20 +33,20 @@ BOOL EnemyInit(Entity *e) {
     }
     if (row[1] & 0x8000) {
         if (row[1] != 0x80ff) {
-            e->spriteSettings.b20 = row[1];
-            e->spriteSettings.b16 = e->spriteSettings.b20;
+            e->spriteSettings.basePalette = row[1];
+            e->spriteSettings.palette = e->spriteSettings.basePalette;
         }
     } else {
-        e->spriteSettings.b20 = GetObjColor(row[1] & 0xff);
-        e->spriteSettings.b16 = e->spriteSettings.b20;
+        e->spriteSettings.basePalette = GetObjColor(row[1] & 0xff);
+        e->spriteSettings.palette = e->spriteSettings.basePalette;
     }
-    e->unk_19 = 1;
-    e->unk_1b = (u8)row[2];
+    e->flags = 1;
+    e->spriteIndex = (u8)row[2];
     {
         u8 statusBits = (row[3] & 0x8000) >> 8;
         e->statusFlags = statusBits | 9;
     }
-    e->unk_40 = (u8)row[3];
+    e->hurtType = (u8)row[3];
     e->attackKnockback = (row[3] & 0x7f00) >> 8;
     e->attackDamage = (row[4] & 0xff00) >> 8;
     e->health = (u8)row[4];
@@ -54,8 +54,8 @@ BOOL EnemyInit(Entity *e) {
         e->speed = row[5];
     }
     e->poseId = (u8)row[6];
-    e->unk_5c = row[7];
-    e->unk_23 = 0;
+    e->collisionMask = row[7];
+    e->animIndex = 0;
     UpdateSpriteForCollisionLayer(e);
     return FALSE;
 }
@@ -79,17 +79,17 @@ u8 EmCharDir4(u8 a) {
 // EmDie (0x02045ac0): spawns the death child of the enemy (or marks an existing one) and puts the enemy away.
 void EmDie(Entity *e) {
     Entity *child;
-    if (e->unk_6a != 0) {
-        if (e->unk_6a & 0x80) {
+    if (e->deathType != 0) {
+        if (e->deathType & 0x80) {
             return;
         }
-        child = GetSetWork(1, e->objId, e->unk_6a);
+        child = GetSetWork(1, e->objId, e->deathType);
         if (child == NULL) {
             return;
         }
         ObjPosCopy(e, child);
         child->child = e;
-        e->unk_6a |= 0x80;
+        e->deathType |= 0x80;
         return;
     }
     if ((e->contactFlags & 0x7f) != 0x13) {
@@ -107,15 +107,15 @@ void EmDie(Entity *e) {
 
 // EmPalamCopy (0x02045b74): copies the placement and scroll fields of src into dst.
 void EmPalamCopy(Entity *src, Entity *dst) {
-    dst->unk_19 = src->unk_19 & 0xfe;
+    dst->flags = src->flags & 0xfe;
     dst->x = src->x;
     dst->y = src->y;
     dst->z = src->z;
     dst->layer = src->layer;
     dst->areaIndex = src->areaIndex;
     dst->linkedEntity = src->linkedEntity;
-    dst->unk_64[4] = src->unk_64[4];
-    dst->unk_64[5] = src->unk_64[5];
+    dst->spawnSlot = src->spawnSlot;
+    dst->unk_69 = src->unk_69;
     dst->unk_6b = src->unk_6b;
     *(u16 *)&dst->unk_6c[0] = *(u16 *)&src->unk_6c[0];
 }
@@ -289,7 +289,7 @@ void MultiEventSet(u16 *list, u8 a, u8 b, u8 c) {
                                 data_021348f8[e->timer & 3] = e->type2;
                             }
                         } else {
-                            e->unk_20 = ItemRegist(e->type);
+                            e->tileLo = ItemRegist(e->type);
                             data_021348f8[e->timer & 3] = e->type;
                         }
                     }

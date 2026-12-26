@@ -39,9 +39,9 @@ void set38_init(Entity *e) {
     if (e->type == 0) {
         e->hitbox = set38Hitbox;
     } else {
-        e->spriteSettings.b0 = 1;
+        e->spriteSettings.draw = 1;
         e->timer = 0xf;
-        e->unk_1a = 0;
+        e->carryFlags = 0;
         InitAnimationForceUpdate(e, 1);
     }
     e->action++;
@@ -57,10 +57,10 @@ void set38_move(Entity *e) {
             return;
         }
         em12_typeMasks[e->areaIndex] &= ~v->typeMask;
-        if (e->unk_47 == 0) {
+        if (e->interactPlayer == 0) {
             return;
         }
-        link = playerWork[e->unk_47 - 1].entity;
+        link = playerWork[e->interactPlayer - 1].entity;
         if (AssignObj(VARS(Vars_Carrier, link)->carried) != 0) {
             if (VARS(Vars_Carrier, link)->carried->child == data_02134920) {
                 data_02134920->action = 3;
@@ -70,8 +70,8 @@ void set38_move(Entity *e) {
                 func_02085fd0(e);
             }
         }
-        playerWork[e->unk_47 - 1].unk_0b &= 0x7f;
-        e->unk_47 = 0;
+        playerWork[e->interactPlayer - 1].unk_0b &= 0x7f;
+        e->interactPlayer = 0;
     } else {
         if (e->timer != 0) {
             e->timer--;
@@ -81,7 +81,7 @@ void set38_move(Entity *e) {
         UpdateAnimationSingleFrame(e);
         if (e->frame & 0x80) {
             InitAnimationForceUpdate(e, 1);
-            e->unk_28 = (Random() & 0xf0) + 1;
+            e->frameDuration = (Random() & 0xf0) + 1;
         }
     }
 }
@@ -111,7 +111,7 @@ void heart_throw_end(Entity *e) {
     if (GetTileHazardType(e) == 0) {
         EffectSet(e, 0xd, 0);
     }
-    e->spriteSettings.b0 = 0;
+    e->spriteSettings.draw = 0;
     e->action = 3;
     e->timer = 0x1e;
 }
@@ -131,7 +131,7 @@ void set38_put(Entity *e) {
     if ((frameState.frameCount & 1) == 0) {
         held = 0;
     }
-    e->spriteSettings.b0 = held;
+    e->spriteSettings.draw = held;
     timer = e->timer;
     e->timer = timer - 1;
     if (timer != 0) {
@@ -140,7 +140,7 @@ void set38_put(Entity *e) {
     e->parent->child = e;
     em12_typeMasks[e->parent->areaIndex] |= VARS(Vars_Set38, e->parent)->typeMask;
     func_02085fd0(e->parent);
-    e->spriteSettings.b0 = 1;
+    e->spriteSettings.draw = 1;
     e->action = 1;
     e->subAction = 0;
     sfxTimer = 0xf;

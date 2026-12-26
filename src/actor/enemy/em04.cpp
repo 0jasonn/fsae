@@ -13,7 +13,7 @@ void em03_release(Entity *e) {
     }
     e->action = 5;
     e->speed -= 0x40;
-    e->unk_5e.b0 = 2;
+    e->drawFlags.sortPriority = 2;
     InitAnimationForceUpdate(e, 4);
 }
 
@@ -26,7 +26,7 @@ void aibou_check(Entity *e) {
         return;
     }
     if (e->type2 == 1) {
-        e->unk_64[4] = 0;
+        e->spawnSlot = 0;
         parentEntity->type2 = 0;
     }
 }
@@ -49,8 +49,8 @@ void em04_damage(Entity *e) {
 }
 
 void em04_init(Entity *e) {
-    e->spriteSettings.b0 = 1;
-    e->unk_2e = 2;
+    e->spriteSettings.draw = 1;
+    e->groundFxOffsetY = 2;
     e->hitbox = em04_hitbox;
     InitAnimationForceUpdate(e, 0);
     e->animationState = 0;

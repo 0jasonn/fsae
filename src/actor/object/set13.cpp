@@ -35,8 +35,8 @@ void set13_init(Entity *e) {
         v->typeBits = ParseTypeBits(e->type);
     }
     e->action = 1;
-    e->spriteSettings.b0 = 1;
-    e->unk_5e.b0 = 0;
+    e->spriteSettings.draw = 1;
+    e->drawFlags.sortPriority = 0;
     bg = GetBgBuffAdrs(e->layer);
     v->cellPtr = (u16 *)(bg + 4) +
                  (((e->x.HALF.HI - mapState.originX) >> 4) | (((e->y.HALF.HI - mapState.originY) >> 4) << 6));

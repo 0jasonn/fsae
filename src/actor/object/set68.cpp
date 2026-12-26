@@ -18,10 +18,10 @@ void Set68(Entity *e) {
 void set68_type0(Entity *e) {
     if (e->action == 0) {
         e->action = 1;
-        e->spriteSettings.b0 = 1;
-        e->spriteSettings.b14 = 1;
-        e->spriteSettings.b30 = 1;
-        e->unk_5e.b0 = 3;
+        e->spriteSettings.draw = 1;
+        e->spriteSettings.drawList = 1;
+        e->spriteSettings.oamPriority = 1;
+        e->drawFlags.sortPriority = 3;
         InitAnimationForceUpdate(e, 1);
     }
     UpdateAnimationSingleFrame(e);
@@ -45,8 +45,8 @@ void type01_init(Entity *e) {
     e->action = 1;
     e->subtimer = e->type2;
     e->speed = 0x280;
-    e->spriteSettings.b0 = 1;
-    e->unk_5e.b0 = 3;
+    e->spriteSettings.draw = 1;
+    e->drawFlags.sortPriority = 3;
     InitAnimationForceUpdate(e, 3);
 }
 

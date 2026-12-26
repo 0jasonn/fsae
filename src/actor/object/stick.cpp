@@ -13,7 +13,7 @@ typedef struct Vars_StickParent {
 
 void stick_init(Entity *e) {
     e->action = 1;
-    e->unk_5e.b0 = 0;
+    e->drawFlags.sortPriority = 0;
     e->y.HALF.HI -= 1;
     InitAnimationForceUpdate(e, e->parent->type + 8);
     UpdateSpriteForCollisionLayer(e);

@@ -23,19 +23,19 @@ void wanwan_init(Entity *e) {
 
     owner = playerWork[e->type].entity;
     e->action++;
-    e->spriteSettings.b0 = 1;
-    e->spriteSettings.b16 = 4;
-    e->unk_1b = 9;
+    e->spriteSettings.draw = 1;
+    e->spriteSettings.palette = 4;
+    e->spriteIndex = 9;
     e->speed = 0x180;
     e->x.WORD = owner->x.WORD;
     e->y.WORD = owner->y.WORD - 1;
     e->z.WORD = owner->z.WORD;
     e->layer = owner->layer | 0xc000;
-    e->spriteSettings.b6 = owner->spriteSettings.b6;
-    e->unk_20 = owner->unk_20 + 0x10;
-    e->spriteSettings.b20 = 1;
-    e->spriteSettings.b16 = e->spriteSettings.b20;
-    *(u16 *)&e->unk_6a = 0xa00;
+    e->spriteSettings.tileHi = owner->spriteSettings.tileHi;
+    e->tileLo = owner->tileLo + 0x10;
+    e->spriteSettings.basePalette = 1;
+    e->spriteSettings.palette = e->spriteSettings.basePalette;
+    *(u16 *)&e->deathType = 0xa00;
 
     if (e->type2 & 0x80) {
         e->timer = 0x78;
@@ -43,26 +43,26 @@ void wanwan_init(Entity *e) {
         if (child != NULL) {
             child->parent = e;
         }
-        e->spriteSettings.b14 = owner->spriteSettings.b14 - 1;
-        e->spriteSettings.b30 = 1;
+        e->spriteSettings.drawList = owner->spriteSettings.drawList - 1;
+        e->spriteSettings.oamPriority = 1;
         e->attackDamage = 10;
         e->attackKnockback = 15;
-        e->unk_40 = 0x13;
+        e->hurtType = 0x13;
         e->poseId = 0x1d;
         e->statusFlags = (owner->statusFlags + 1) & 0x7f;
-        e->unk_5c = owner->unk_5c;
+        e->collisionMask = owner->collisionMask;
         e->hitbox = wanwan_hitbox;
         AddCheckSlot(e);
-        e->unk_2e = 4;
+        e->groundFxOffsetY = 4;
         InitAnimationForceUpdate(e, 0xb);
         app = KnifeApp_getInstance();
         resource = KnifeApp_getZeldaResource_08dde0(app, &resourceSize, 0x98);
         QueueDma(0x6400200 + ((u32)e->type << 10), resource, (u16)resourceSize);
         EnqueueSFX(0x51);
     } else {
-        e->spriteSettings.b14 = owner->spriteSettings.b14;
-        e->unk_5e.b0 = 0;
-        e->spriteSettings.b30 = owner->spriteSettings.b30;
+        e->spriteSettings.drawList = owner->spriteSettings.drawList;
+        e->drawFlags.sortPriority = 0;
+        e->spriteSettings.oamPriority = owner->spriteSettings.oamPriority;
         InitAnimationForceUpdate(e, 0xd);
     }
 
@@ -200,7 +200,7 @@ void wanwan_move(Entity *e) {
         }
     } else {
         ResolveCollisionLayer(e);
-        e->unk_5e.b0 = 1;
+        e->drawFlags.sortPriority = 1;
         if ((data_0212ceed[e->type * 0x94] & 2) && WANWAN_V(e)->radius != 0) {
             WANWAN_V(e)->radius -= 0x80;
         }

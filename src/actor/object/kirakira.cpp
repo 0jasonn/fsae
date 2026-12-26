@@ -4,16 +4,16 @@
 void kirakira(Entity *e) {
     if (e->action == 0) {
         e->action++;
-        e->unk_1b = 0x2a;
-        e->unk_5e.b0 = 3;
+        e->spriteIndex = 0x2a;
+        e->drawFlags.sortPriority = 3;
         e->direction = 0x10;
         e->speed = 0x20;
-        e->unk_20 = 0x3c;
-        e->spriteSettings.b0 = 2;
-        e->spriteSettings.b30 = 0;
-        e->spriteSettings.b14 = 0;
-        e->spriteSettings.b6 = 3;
-        e->spriteSettings.b16 = 1;
+        e->tileLo = 0x3c;
+        e->spriteSettings.draw = 2;
+        e->spriteSettings.oamPriority = 0;
+        e->spriteSettings.drawList = 0;
+        e->spriteSettings.tileHi = 3;
+        e->spriteSettings.palette = 1;
         InitAnimationForceUpdate(e, 7);
     }
     UpdateAnimationSingleFrame(e);

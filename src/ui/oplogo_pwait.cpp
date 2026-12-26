@@ -75,13 +75,13 @@ void button_init(Entity *e) {
     e->action = action + 1;
     e->x.HALF.HI = 0x100;
     e->y.HALF.HI = 0xc0;
-    e->unk_1b = 0x6b;
-    e->unk_20 = 0x80;
+    e->spriteIndex = 0x6b;
+    e->tileLo = 0x80;
     *(u32 *)&e->spriteSettings |= 0x2000;
-    e->spriteSettings.b14 = 0;
-    e->spriteSettings.b30 = 0;
-    e->spriteSettings.b6 = 2;
-    e->spriteSettings.b16 = 7;
+    e->spriteSettings.drawList = 0;
+    e->spriteSettings.oamPriority = 0;
+    e->spriteSettings.tileHi = 2;
+    e->spriteSettings.palette = 7;
     InitAnimationForceUpdate(e, 0);
 }
 
@@ -93,10 +93,10 @@ void button_move(Entity *e) {
         } else {
             value = 0;
         }
-        e->spriteSettings.b0 = value;
+        e->spriteSettings.draw = value;
         UpdateAnimationSingleFrame(e);
     } else {
-        e->spriteSettings.b0 = 0;
+        e->spriteSettings.draw = 0;
     }
 }
 
@@ -107,14 +107,14 @@ void oplogo_pwait(Entity *e) {
         e->action = 1;
         e->x.HALF.HI = 0x100;
         e->y.HALF.HI = 0xc0;
-        e->unk_1b = 0x4e;
-        e->unk_20 = 0xa0;
-        e->spriteSettings.b14 = 0;
-        e->spriteSettings.b30 = 0;
-        e->spriteSettings.b6 = 2;
-        e->spriteSettings.b16 = 7;
+        e->spriteIndex = 0x4e;
+        e->tileLo = 0xa0;
+        e->spriteSettings.drawList = 0;
+        e->spriteSettings.oamPriority = 0;
+        e->spriteSettings.tileHi = 2;
+        e->spriteSettings.palette = 7;
     } else {
-        e->spriteSettings.b0 = 0;
+        e->spriteSettings.draw = 0;
         if (taskSubStep != 4) {
             return;
         }
@@ -122,13 +122,13 @@ void oplogo_pwait(Entity *e) {
             return;
         }
         if (frameState.frameCount & 0x10) {
-            e->spriteSettings.b0 = 2;
+            e->spriteSettings.draw = 2;
         }
     }
 }
 
 void oplogo_fadeOff(Entity *e) {
-    e->spriteSettings.b0 = 0;
+    e->spriteSettings.draw = 0;
 }
 
 void oplogo_info(Entity *e) {
@@ -151,10 +151,10 @@ void oplogo_kentama(Entity *e) {
     switch (e->action) {
     case 0:
         *(u32 *)&e->spriteSettings |= 0x2000; // sets bit 5 of the b8 field
-        e->spriteSettings.b0 = 2;
+        e->spriteSettings.draw = 2;
         e->action++;
-        e->spriteSettings.b14 = 0;
-        e->spriteSettings.b30 = 1;
+        e->spriteSettings.drawList = 0;
+        e->spriteSettings.oamPriority = 1;
         e->x.HALF.HI = 0x80;
         e->y.HALF.HI = 0x60;
         e->timer = 8;
@@ -179,9 +179,9 @@ void oplogo_kenhikari(Entity *e) {
 void kenhikari_init(Entity *e) {
     e->action++;
     *(u32 *)&e->spriteSettings |= 0x2000;
-    e->spriteSettings.b0 = 2;
-    e->spriteSettings.b14 = 1;
-    e->spriteSettings.b30 = 0;
+    e->spriteSettings.draw = 2;
+    e->spriteSettings.drawList = 1;
+    e->spriteSettings.oamPriority = 0;
     e->x.HALF.HI = 0x9b;
     e->y.HALF.HI = 0x6c;
     e->subtimer = 0x32 - kenhikari_timerTable[e->type2];

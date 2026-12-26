@@ -24,10 +24,10 @@ void set53_move2(Entity *e) {
     u8 facing;
 
     if (hull->action != 1) {
-        e->spriteSettings.b0 = 0;
+        e->spriteSettings.draw = 0;
         return;
     }
-    e->spriteSettings.b0 = 1;
+    e->spriteSettings.draw = 1;
     e->x.WORD = hull->x.WORD;
     e->y.WORD = hull->y.WORD;
     e->z.WORD = hull->z.WORD;
@@ -122,5 +122,5 @@ void set53_move2(Entity *e) {
         rider = v->rider1;
         rowFlag = &e->parent->subtimer;
     }
-    e->unk_21 = data_020db8cc[e->animationState][1];
+    e->frameIndex = data_020db8cc[e->animationState][1];
 }

@@ -24,12 +24,12 @@ void Em1d(Entity *e) {
     actionIndex = GetNextFunction(e);
     em1d_actions[actionIndex](e);
     ResolveCollisionLayer(e);
-    e->spriteSettings.b30 = 1;
-    e->spriteSettings.b14 = 1;
+    e->spriteSettings.oamPriority = 1;
+    e->spriteSettings.drawList = 1;
     if (actionIndex == 0 && e->action == 4) {
-        e->unk_2e = 0;
+        e->groundFxOffsetY = 0;
     } else {
-        e->unk_2e = 4;
+        e->groundFxOffsetY = 4;
     }
 }
 
@@ -48,7 +48,7 @@ void em1d_damage(Entity *e) {
         player = &playerWork[hitter->type];
         if (player->unk_26 == 0 && (player->statusFlags & 0xc80) == 0) {
             e->child = hitter;
-            e->unk_5c = 0x1aa ^ (1 << (hitter->type * 2 + 1));
+            e->collisionMask = 0x1aa ^ (1 << (hitter->type * 2 + 1));
             e->action = 4;
             vars->grabTimer = 0x1e;
             vars->recoverTimer = 0x78;
@@ -57,11 +57,11 @@ void em1d_damage(Entity *e) {
     } else {
         if (e->action == 4) {
             e->action = 1;
-            e->unk_5c = 0x21ff;
+            e->collisionMask = 0x21ff;
             e->layer |= 0xc000;
             UpdateSpriteForCollisionLayer(e);
         }
-        e->unk_42 = 0x18;
+        e->knockbackDuration = 0x18;
         anim = ((e->direction >> 4) + 4) & 0xff;
         InitAnimationForceUpdate(e, anim);
     }
@@ -77,7 +77,7 @@ extern const u8 em1d_hitbox[];
 void em1d_buttobi(Entity *e) {
     UpdateAnimationSingleFrame(e);
     func_02084794(e);
-    if (e->unk_42 != 1) {
+    if (e->knockbackDuration != 1) {
         return;
     }
     if (e->action == 4) {
@@ -89,8 +89,8 @@ void em1d_buttobi(Entity *e) {
 // Init: sets the first action, the hitbox and the start height, then starts the animation.
 void em1d_init(Entity *e) {
     e->action = 1;
-    e->spriteSettings.b0 = 1;
-    e->unk_2e = 4;
+    e->spriteSettings.draw = 1;
+    e->groundFxOffsetY = 4;
     e->hitbox = em1d_hitbox;
     e->z.HALF.HI = -4;
     InitAnimationForceUpdate(e, 0);
@@ -205,7 +205,7 @@ void em1d_possess(Entity *e) {
     e->action = 3;
     e->subtimer = 0x2d;
     e->speed = 0x60;
-    e->unk_5c = 0x21ff;
+    e->collisionMask = 0x21ff;
     e->layer |= 0xc000;
     UpdateSpriteForCollisionLayer(e);
     e->baseDirection = (Random() & 0x1f) ^ 0x10;
@@ -216,6 +216,6 @@ void em1d_possess(Entity *e) {
         return;
     }
     e->iframes = 0xf4;
-    e->unk_42 = 0x10;
+    e->knockbackDuration = 0x10;
     InitAnimationForceUpdate(e, (e->direction >> 4) + 4);
 }

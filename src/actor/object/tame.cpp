@@ -29,8 +29,8 @@ void tame_init(Entity *e) {
     Entity *tmpl;
 
     tmpl = playerWork[e->type].entity;
-    e->unk_5e.b0 = 3;
-    e->spriteSettings.b30 = tmpl->spriteSettings.b30;
+    e->drawFlags.sortPriority = 3;
+    e->spriteSettings.oamPriority = tmpl->spriteSettings.oamPriority;
     e->action++;
     e->animationState = tmpl->animationState >> 1;
     e->direction = ((e->animationState + 1) & 3) << 3;
@@ -38,16 +38,16 @@ void tame_init(Entity *e) {
     VARS(Vars_Tame, e)->unk_64 = 0;
     VARS(Vars_Tame, e)->unk_6a = 0;
     e->speed = 0x140;
-    e->unk_20 = 0x3c;
-    e->spriteSettings.b6 = 3;
-    e->spriteSettings.b16 = 6;
-    e->unk_1b = 0x2a;
+    e->tileLo = 0x3c;
+    e->spriteSettings.tileHi = 3;
+    e->spriteSettings.palette = 6;
+    e->spriteIndex = 0x2a;
     InitAnimationForceUpdate(e, 7);
     if (e->type2 != 0) {
         e->timer = 0x46;
         return;
     }
-    e->spriteSettings.b0 = 1;
+    e->spriteSettings.draw = 1;
     e->timer = 0x28;
     tame_move(e);
 }
@@ -83,12 +83,12 @@ void tame_move(Entity *e) {
     e->z.HALF.HI = target->z.HALF.HI;
     if (e->type2 != 0) {
         if (playerWork[e->type].tameState >= 0x14) {
-            e->spriteSettings.b0 = 1;
+            e->spriteSettings.draw = 1;
             offsets = data_020db588;
             kind = playerWork[e->type].tameState;
         } else {
             if (playerWork[e->type].tameState != 0) {
-                e->spriteSettings.b0 = 0;
+                e->spriteSettings.draw = 0;
                 return;
             }
             PutObjWork(e);
@@ -135,7 +135,7 @@ void tame_move(Entity *e) {
                 VARS(Vars_TameMove, e)->effectCounter++;
             }
         }
-        e->spriteSettings.b14 = target->spriteSettings.b14;
+        e->spriteSettings.drawList = target->spriteSettings.drawList;
         e->x.HALF.HI = target->x.HALF.HI + offsets[e->animationState * 2];
         e->y.HALF.HI = target->y.HALF.HI + offsets[e->animationState * 2 + 1];
         e->layer = target->layer;

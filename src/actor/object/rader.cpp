@@ -19,8 +19,8 @@ void Set10(Entity *e) {
         return;
     }
     raderChild(e);
-    gameState.radarChild[e->type2] = (e->spriteSettings.b0 != 0) ? e : NULL;
-    e->spriteSettings.b0 = 0;
+    gameState.radarChild[e->type2] = (e->spriteSettings.draw != 0) ? e : NULL;
+    e->spriteSettings.draw = 0;
 }
 
 void raderParent(Entity *e) {
@@ -144,17 +144,17 @@ extern const EntityFunc raderChildTable[]; // raderChildTable, indexed by e->act
 
 void raderChild(Entity *e) {
     raderChildTable[e->action](e);
-    e->spriteSettings.b14 = 0;
-    e->unk_5e.b0 = 3;
-    e->spriteSettings.b30 = 1;
+    e->spriteSettings.drawList = 0;
+    e->drawFlags.sortPriority = 3;
+    e->spriteSettings.oamPriority = 1;
 }
 
 // Rader child actor, second unit (module rader). Address -> name:
 //   0x02063400 rc_init (original name)
 
 void rc_init(Entity *e) {
-    e->unk_1b = 0x15;
-    e->spriteSettings.b16 = e->type2 + 7;
+    e->spriteIndex = 0x15;
+    e->spriteSettings.palette = e->type2 + 7;
     e->action++;
     e->timer = 8;
     e->x.HALF.HI = 6;

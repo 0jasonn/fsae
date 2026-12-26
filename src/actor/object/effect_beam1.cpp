@@ -25,8 +25,8 @@ void effect_beam1_init(Entity *e) {
     BeamOffsetList ys;
 
     e->action = action + 1;
-    e->spriteSettings.b14 = 3;
-    e->spriteSettings.b30 = 1;
+    e->spriteSettings.drawList = 3;
+    e->spriteSettings.oamPriority = 1;
     e->timer = 0;
     e->subtimer = 0;
     xs = beam1OffsetX;
@@ -39,12 +39,12 @@ void effect_beam1_init(Entity *e) {
 }
 
 void effect_beam1_move(Entity *e) {
-    e->unk_1b = 0xb0;
-    e->spriteSettings.b20 = 6;
-    e->spriteSettings.b16 = e->spriteSettings.b20;
+    e->spriteIndex = 0xb0;
+    e->spriteSettings.basePalette = 6;
+    e->spriteSettings.palette = e->spriteSettings.basePalette;
     e->timer++;
     e->y.HALF.HI = e->y.HALF.HI - 8;
-    e->spriteSettings.b0 = 1;
+    e->spriteSettings.draw = 1;
     UpdateAnimationSingleFrame(e);
     if (e->y.HALF.HI >= -8) {
         return;

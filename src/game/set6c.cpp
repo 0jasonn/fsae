@@ -11,14 +11,14 @@ void set6c_move(Entity *e);
 // set6c_init(OBJ_WORK_*) (0x0209de18): attaches the object to the current player's entity
 void set6c_init(Entity *e) {
     if (e->type == 0) {
-        e->spriteSettings.b0 = 1;
-        e->spriteSettings.b16 = data_0212c53c->entity->type + 7;
+        e->spriteSettings.draw = 1;
+        e->spriteSettings.palette = data_0212c53c->entity->type + 7;
         e->contactedEntity = data_0212c53c->entity;
     } else {
-        e->spriteSettings.b0 = 2;
+        e->spriteSettings.draw = 2;
     }
-    e->spriteSettings.b14 = 0;
-    e->spriteSettings.b30 = 1;
+    e->spriteSettings.drawList = 0;
+    e->spriteSettings.oamPriority = 1;
     e->timer = e->type2;
     e->action++;
     InitAnimationForceUpdate(e, 0);

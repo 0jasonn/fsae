@@ -87,9 +87,9 @@ void em30_type0_init(Entity *e) {
     }
     e->action = 1;
     e->timer = 0x78;
-    e->spriteSettings.b0 = 1;
-    e->unk_2e = 8;
-    e->unk_5e.b2 = 3;
+    e->spriteSettings.draw = 1;
+    e->groundFxOffsetY = 8;
+    e->drawFlags.shadowMode = 3;
     e->statusFlags |= 0x80;
     e->unk_6c[4] = e->direction;
     e->hitbox = em30_type0Hitbox;
@@ -127,7 +127,7 @@ void type0_open(Entity *e) {
         }
         e->action = 3;
         e->timer = 0xf;
-        e->unk_2e = 0;
+        e->groundFxOffsetY = 0;
         return;
     }
     UpdateAnimationSingleFrame(e);
@@ -158,7 +158,7 @@ void type0_close(Entity *e) {
         return;
     }
     e->action = 5;
-    e->unk_2e = 8;
+    e->groundFxOffsetY = 8;
     e->parent->unk_6c[4] = 0;
     InitAnimationForceUpdate(e, 0);
     PutObjWork(VPARTS(e)->partA);
@@ -182,14 +182,14 @@ void type0_suihei(Entity *e) {
 }
 
 // type0_suiheiWait (0x020425a4): when the parent's flag byte is clear, switches to action 7 and sets
-// the sprite bits (b30 copied into b14).
+// the sprite priority (oamPriority copied into drawList).
 void type0_suiheiWait(Entity *e) {
     if (e->parent->unk_6c[4] != 0) {
         return;
     }
     e->action = 7;
-    e->spriteSettings.b30 = 1;
-    e->spriteSettings.b14 = e->spriteSettings.b30;
+    e->spriteSettings.oamPriority = 1;
+    e->spriteSettings.drawList = e->spriteSettings.oamPriority;
     e->unk_6c[5] = 2;
 }
 
@@ -206,8 +206,8 @@ void type0_cercle(Entity *e) {
         e->unk_6c[5] = 0xff;
         e->unk_6c[6] |= 1;
         parent->unk_6c[4] ^= (u8)flagBits[e->type2];
-        e->spriteSettings.b30 = 2;
-        e->spriteSettings.b14 = e->spriteSettings.b30;
+        e->spriteSettings.oamPriority = 2;
+        e->spriteSettings.drawList = e->spriteSettings.oamPriority;
         return;
     }
     if ((u8)e->direction == 0x40) {
@@ -215,8 +215,8 @@ void type0_cercle(Entity *e) {
         e->unk_6c[5] = 1;
         e->unk_6c[6] |= 1;
         parent->unk_6c[4] ^= (u8)flagBits[e->type2];
-        e->spriteSettings.b30 = 2;
-        e->spriteSettings.b14 = e->spriteSettings.b30;
+        e->spriteSettings.oamPriority = 2;
+        e->spriteSettings.drawList = e->spriteSettings.oamPriority;
     }
 }
 
@@ -356,7 +356,7 @@ void type0_attackEnd(Entity *e) {
 void em30_type1(Entity *e) {
     if (e->action == 0) {
         e->action = 1;
-        e->spriteSettings.b0 = 1;
+        e->spriteSettings.draw = 1;
         e->hitbox = em30_type1Hitbox;
         InitAnimationForceUpdate(e, 2);
         Enemy_SetSpriteFromTable(e);
@@ -379,7 +379,7 @@ void em30_type1(Entity *e) {
 void em30_type2(Entity *e) {
     if (e->action == 0) {
         e->action = 1;
-        e->spriteSettings.b0 = 1;
+        e->spriteSettings.draw = 1;
         e->hitbox = em30_type2Hitbox;
         InitAnimationForceUpdate(e, 3);
         Enemy_SetSpriteFromTable(e);
@@ -398,15 +398,15 @@ void em30_type3(Entity *e) {
 
     if (e->action == 0) {
         e->action = 1;
-        e->spriteSettings.b0 = 1;
-        e->unk_2e = 8;
-        e->unk_5e.b2 = 3;
+        e->spriteSettings.draw = 1;
+        e->groundFxOffsetY = 8;
+        e->drawFlags.shadowMode = 3;
         e->statusFlags |= 0x80;
         e->hitbox = data_020d34da;
         InitAnimationForceUpdate(e, 6);
     }
-    e->spriteSettings.b30 = 1;
-    e->spriteSettings.b14 = e->spriteSettings.b30;
+    e->spriteSettings.oamPriority = 1;
+    e->spriteSettings.drawList = e->spriteSettings.oamPriority;
     UpdateAnimationSingleFrame(e);
     parent = e->parent;
     child = e->child;
@@ -434,8 +434,8 @@ void em30_type3(Entity *e) {
             e->y.HALF.HI -= 6;
         }
     }
-    e->spriteSettings.b30 = 2;
-    e->spriteSettings.b14 = e->spriteSettings.b30;
+    e->spriteSettings.oamPriority = 2;
+    e->spriteSettings.drawList = e->spriteSettings.oamPriority;
 }
 
 // Em29 (0x020417e8): a follower whose parent raises trigger bit 0 restarts in action 6.
@@ -498,8 +498,8 @@ int setFlower(Entity *e) {
 // and copies it into the second sprite index field.
 
 void Enemy_SetSpriteFromTable(Entity *e) {
-    e->spriteSettings.b20 = em30_spriteTable[e->child->unk_6c[7] + e->type - 1];
-    e->spriteSettings.b16 = e->spriteSettings.b20;
+    e->spriteSettings.basePalette = em30_spriteTable[e->child->unk_6c[7] + e->type - 1];
+    e->spriteSettings.palette = e->spriteSettings.basePalette;
 }
 
 // flowerTamaSet (0x02042f30): picks one of three spawn groups at random. Group 0 makes three type-2 parts
@@ -517,7 +517,7 @@ void damageCheck(Entity *e) {
         u8 contactA = partA->contactFlags;
         if ((contactA & 0x80) && (u16)(contactA - 0x84) <= 0x9f) {
             hitFlags |= 0x10;
-            if (partA->spriteSettings.b20 - 7 == partA->contactedEntity->type) {
+            if (partA->spriteSettings.basePalette - 7 == partA->contactedEntity->type) {
                 hitFlags |= 1;
             }
         }
@@ -527,7 +527,7 @@ void damageCheck(Entity *e) {
         u8 contactB = partB->contactFlags;
         if ((contactB & 0x80) && (u16)(contactB - 0x84) <= 0x9f) {
             hitFlags |= 0x20;
-            if (partB->spriteSettings.b20 - 7 == partB->contactedEntity->type) {
+            if (partB->spriteSettings.basePalette - 7 == partB->contactedEntity->type) {
                 hitFlags |= 2;
             }
         }
@@ -673,7 +673,7 @@ u8 Em30GetRightColor(Entity *e) {
     if (e->objKind != 3 || e->objId != 0x30) {
         return 0xff;
     }
-    return VPARTS(e)->partB->spriteSettings.b20 - 7;
+    return VPARTS(e)->partB->spriteSettings.basePalette - 7;
 }
 
 // Enemy_RunHandlerTable (0x020431b8): runs this entity's handler from em31_handlerTable.

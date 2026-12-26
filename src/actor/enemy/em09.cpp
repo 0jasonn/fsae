@@ -13,7 +13,7 @@ void tenka(Entity *e) {
     VBD(e)->dying = 1;
     e->poseId = 0x11;
     e->zVelocity = 0x20000;
-    e->unk_5c = 0x21ff;
+    e->collisionMask = 0x21ff;
     VBD(e)->dyingTimer = 0xf0;
     em08_seqSet(e, 2);
     EnqueueSFX(0x2a);
@@ -65,18 +65,18 @@ int purupuru(Entity *e) {
         } else {
             e->action = 1;
             e->timer = 1;
-            e->unk_1a = 0;
+            e->carryFlags = 0;
             e->iframes = 0xfc;
             e->attackKnockback = 0xc;
             e->poseId = 0x10;
-            e->unk_5c = 0x31ff;
+            e->collisionMask = 0x31ff;
             em08_seqSet(e, 0);
-            e->unk_2e = 2;
+            e->groundFxOffsetY = 2;
             return 0;
         }
     } else {
         if (VBL(e)->launchTimer == 0x3c) {
-            e->unk_1a = 2;
+            e->carryFlags = 2;
         }
         if (VBL(e)->launchTimer < 0x3c && (VBL(e)->launchTimer & 1) != 0) {
             e->x.HALF.HI += em09_purupuruSway[(VBL(e)->launchTimer & 6) >> 1];
@@ -89,9 +89,9 @@ void piyoriSet(Entity *e) {
     e->action = 3;
     e->attackKnockback = 3;
     e->poseId = 0x47;
-    e->unk_5c = 0x31ff;
+    e->collisionMask = 0x31ff;
     em08_seqSet(e, 4);
-    e->unk_2e = 2;
+    e->groundFxOffsetY = 2;
 }
 
 void Em09(Entity *e) {
@@ -123,14 +123,14 @@ void em09_damage(Entity *e) {
         e->poseId = 0x13;
         e->hitbox = em09_hurtHitbox;
         e->statusFlags &= 0x7f;
-        e->unk_20 = VBT(e)->savedAttr;
-        e->spriteSettings.b20 = VBT(e)->savedPalette;
-        e->spriteSettings.b16 = e->spriteSettings.b20;
-        e->spriteSettings.b6 = (VBT(e)->savedAttr & 0xff00) >> 8;
-        e->unk_1b = 0x2c;
+        e->tileLo = VBT(e)->savedAttr;
+        e->spriteSettings.basePalette = VBT(e)->savedPalette;
+        e->spriteSettings.palette = e->spriteSettings.basePalette;
+        e->spriteSettings.tileHi = (VBT(e)->savedAttr & 0xff00) >> 8;
+        e->spriteIndex = 0x2c;
         e->action++;
         InitAnimationForceUpdate(e, 2);
-        e->parent->spriteSettings.b0 = 1;
+        e->parent->spriteSettings.draw = 1;
         InitAnimationForceUpdate(e->parent, 5);
         KemuriSet(e);
         if (e->contactedEntity->objKind == 8 || e->contactedEntity->objKind == 1) {
@@ -151,8 +151,8 @@ void em09_damage(Entity *e) {
             }
             e->child = e->contactedEntity;
             e->child->statusFlags &= 0x7f;
-            VBT(e)->savedChildUnk2e = e->child->unk_2e;
-            e->unk_5c = em09_attrByChildType[e->child->type];
+            VBT(e)->savedChildFxOffsetY = e->child->groundFxOffsetY;
+            e->collisionMask = em09_attrByChildType[e->child->type];
             e->action = 4;
             e->subtimer = 0;
             VBT(e)->latchTimer = 0x2d;
@@ -176,8 +176,8 @@ void type2Move(Entity *e) {
     e->x.HALF.HI = parent->x.HALF.HI;
     e->y.HALF.HI = parent->y.HALF.HI + 1;
     e->z.HALF.HI = parent->z.HALF.HI - 1;
-    e->spriteSettings.b30 = parent->spriteSettings.b30;
-    e->spriteSettings.b14 = parent->spriteSettings.b14;
+    e->spriteSettings.oamPriority = parent->spriteSettings.oamPriority;
+    e->spriteSettings.drawList = parent->spriteSettings.drawList;
     em09_type2Actions[e->action](e);
 }
 
@@ -192,21 +192,21 @@ void em09_init(Entity *e) {
     child->parent = e;
     child->type = e->type;
     child->type2 = 1;
-    VBT(e)->savedPalette = e->spriteSettings.b16;
-    e->spriteSettings.b20 = em09_paletteByType[e->type];
-    e->spriteSettings.b16 = e->spriteSettings.b20;
+    VBT(e)->savedPalette = e->spriteSettings.palette;
+    e->spriteSettings.basePalette = em09_paletteByType[e->type];
+    e->spriteSettings.palette = e->spriteSettings.basePalette;
     if (gameState.unk_8e == 2) {
         altPalette = *(Tbl3 *)em09_altPaletteA;
-        e->spriteSettings.b20 = altPalette.v[e->type];
-        e->spriteSettings.b16 = e->spriteSettings.b20;
+        e->spriteSettings.basePalette = altPalette.v[e->type];
+        e->spriteSettings.palette = e->spriteSettings.basePalette;
     }
-    e->unk_2e = 2;
+    e->groundFxOffsetY = 2;
     e->statusFlags |= 0x80;
     e->hitbox = em09_hitbox;
-    e->spriteSettings.b0 = 1;
-    VBT(e)->savedAttr = e->unk_20 | (e->spriteSettings.b6 << 8);
-    e->unk_20 = 0x28;
-    e->spriteSettings.b6 = 3;
+    e->spriteSettings.draw = 1;
+    VBT(e)->savedAttr = e->tileLo | (e->spriteSettings.tileHi << 8);
+    e->tileLo = 0x28;
+    e->spriteSettings.tileHi = 3;
     e->action++;
     e->timer = 0x78;
     InitAnimationForceUpdate(e, 0);
@@ -217,7 +217,7 @@ void em09_wait(Entity *e) {
     if ((e->frame & 0x80) != 0) {
         InitAnimationForceUpdate(e, 0);
         InitAnimationForceUpdate(e->parent, 3);
-        e->unk_28 = (Random() & 0xf0) + 1;
+        e->frameDuration = (Random() & 0xf0) + 1;
     }
 }
 
@@ -285,7 +285,7 @@ void em09_kuttsuki(Entity *e) {
     playerWork[e->child->type].unk_1a |= 0x80;
     ObjPosCopyOfs32(e, e->child, 0, 1);
     e->child->z.HALF.HI = data_020d1d96[e->frame & 7];
-    e->child->unk_2e = 0;
+    e->child->groundFxOffsetY = 0;
     VBT(e)->latchTimer--;
     if (VBT(e)->latchTimer != 0) {
         return;
@@ -307,17 +307,17 @@ void em09_wait2(Entity *e) {
 
 void em09_type2_init(Entity *e) {
     Tbl3 altPalette;
-    e->spriteSettings.b20 = em09_paletteByType[e->type];
-    e->spriteSettings.b16 = e->spriteSettings.b20;
+    e->spriteSettings.basePalette = em09_paletteByType[e->type];
+    e->spriteSettings.palette = e->spriteSettings.basePalette;
     if (gameState.unk_8e == 2) {
         altPalette = *(Tbl3 *)em09_altPaletteB;
-        e->spriteSettings.b20 = altPalette.v[e->type];
-        e->spriteSettings.b16 = e->spriteSettings.b20;
+        e->spriteSettings.basePalette = altPalette.v[e->type];
+        e->spriteSettings.palette = e->spriteSettings.basePalette;
     }
-    e->unk_2e = 0;
-    e->unk_20 = VBT(e->parent)->savedAttr;
-    e->spriteSettings.b6 = (VBT(e->parent)->savedAttr & 0xff00) >> 8;
-    e->unk_1b = 0x2c;
+    e->groundFxOffsetY = 0;
+    e->tileLo = VBT(e->parent)->savedAttr;
+    e->spriteSettings.tileHi = (VBT(e->parent)->savedAttr & 0xff00) >> 8;
+    e->spriteIndex = 0x2c;
     e->action++;
 }
 
@@ -349,9 +349,9 @@ void kuttsukiReset(Entity *e) {
     e->child->statusFlags |= 0x80;
     e->child->iframes = 0xdc;
     e->child->z.HALF.HI = 0;
-    e->child->unk_2e = VBT(e)->savedChildUnk2e;
+    e->child->groundFxOffsetY = VBT(e)->savedChildFxOffsetY;
     e->child->direction = e->child->animationState << 2;
-    e->unk_5c = 0x21ff;
+    e->collisionMask = 0x21ff;
     e->action++;
     e->subtimer = 0x3c;
     if (e->iframes == 0) {

@@ -11,14 +11,14 @@
 // em18_type0_move, em18_init, em18_move, delprtInfo, getdir, type0rockonSet.
 
 // Entry of the actor: type 0 runs its own handler, the other types pick the state from the dispatch table and set
-// the sprite bits b30 and b14.
+// the sprite fields oamPriority and drawList.
 void Em18(Entity *e) {
     if (e->type != 0) {
         func_02084700(e);
         data_020d2968[GetNextFunction(e)](e);
         ResolveCollisionLayer(e);
-        e->spriteSettings.b30 = 1;
-        e->spriteSettings.b14 = 1;
+        e->spriteSettings.oamPriority = 1;
+        e->spriteSettings.drawList = 1;
     } else {
         em18_type0(e);
     }
@@ -146,8 +146,8 @@ void em18_type0_move(Entity *e) {
 
 // Init: sprite bit b0, no animation offset, the em18 hitbox, action 1, a new direction and animation 0.
 void em18_init(Entity *e) {
-    e->spriteSettings.b0 = 1;
-    e->unk_2e = 0;
+    e->spriteSettings.draw = 1;
+    e->groundFxOffsetY = 0;
     e->hitbox = em06_hitbox;
     e->action = 1;
     getdir(e);

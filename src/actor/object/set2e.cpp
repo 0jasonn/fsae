@@ -20,18 +20,18 @@ void set2e_init(Entity *e) {
     PlayerData *player;
 
     if (e->type == 0) {
-        e->spriteSettings.b0 = 1;
+        e->spriteSettings.draw = 1;
         player = data_0212c53c;
         if (KnifeApp_isWirelessMode(KnifeApp_getInstance()) == 0) {
             player = &playerWork[*Knife_Single_SinglePlay_GetInstance()];
         }
-        e->spriteSettings.b16 = (player->entity->type + 7) & 0xf;
+        e->spriteSettings.palette = (player->entity->type + 7) & 0xf;
         e->contactedEntity = player->entity;
     } else {
-        e->spriteSettings.b0 = 2;
+        e->spriteSettings.draw = 2;
     }
-    e->spriteSettings.b14 = 0;
-    e->spriteSettings.b30 = 1;
+    e->spriteSettings.drawList = 0;
+    e->spriteSettings.oamPriority = 1;
     e->timer = e->type2;
     e->action++;
     InitAnimationForceUpdate(e, 0);
@@ -59,9 +59,9 @@ void set2e_move(Entity *e) {
     app = KnifeApp_getInstance();
     if (cockpitState.mode != 0 && playerWork[e->contactedEntity->type].motionId != 0xa9 &&
         !(gameState.unk_6d & 8)) {
-        e->spriteSettings.b0 = 1;
+        e->spriteSettings.draw = 1;
     } else {
-        e->spriteSettings.b0 = 0;
+        e->spriteSettings.draw = 0;
     }
     if (KnifeApp_isWirelessMode(app) == 0) {
         if (e->contactedEntity != playerWork[*Knife_Single_SinglePlay_GetInstance()].entity ||

@@ -18,11 +18,11 @@ void crystal0(Entity *e) {
 
 void cry0_init(Entity *e) {
     u8 action = e->action;
-    e->spriteSettings.b0 = 1;
-    e->spriteSettings.b14 = 3;
+    e->spriteSettings.draw = 1;
+    e->spriteSettings.drawList = 3;
     e->action = action + 1;
-    e->spriteSettings.b30 = 3;
-    e->spriteSettings.b16 = 8 + playerWork[e->type2].paletteBits.color;
+    e->spriteSettings.oamPriority = 3;
+    e->spriteSettings.palette = 8 + playerWork[e->type2].paletteBits.color;
     VCRY(e)->spriteWord = (VCRY(e)->spriteWord & ~0xc00) | 0x400;
     e->x.HALF.HI = playerWork[e->type2].entity->x.HALF.HI;
     e->y.HALF.HI = playerWork[e->type2].entity->y.HALF.HI + 0x18;
@@ -60,12 +60,12 @@ void crystal1(Entity *e) {
 
 void cry1_init(Entity *e) {
     u8 action = e->action;
-    e->spriteSettings.b0 = 1;
-    e->spriteSettings.b14 = 3;
-    e->spriteSettings.b30 = 3;
+    e->spriteSettings.draw = 1;
+    e->spriteSettings.drawList = 3;
+    e->spriteSettings.oamPriority = 3;
     e->action = action + 1;
     VCRY(e)->spriteWord = (VCRY(e)->spriteWord & ~0xc00) | 0x400;
-    e->spriteSettings.b16 = e->parent->spriteSettings.b16;
+    e->spriteSettings.palette = e->parent->spriteSettings.palette;
     VCRY(e)->anchorY = e->y.HALF.HI;
     InitAnimationForceUpdate(e, 1);
 }

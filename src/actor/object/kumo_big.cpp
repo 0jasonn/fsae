@@ -14,9 +14,9 @@ void kumo_big0_init(Entity *e) {
     u8 nextAction = e->action + 1;
 
     e->action = nextAction;
-    e->spriteSettings.b0 = 2;
-    e->spriteSettings.b14 = 0;
-    e->spriteSettings.b30 = 1;
+    e->spriteSettings.draw = 2;
+    e->spriteSettings.drawList = 0;
+    e->spriteSettings.oamPriority = 1;
     e->timer = 0x1e;
     set_pos(e);
     InitAnimationForceUpdate(e, e->type);

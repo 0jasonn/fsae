@@ -21,8 +21,8 @@ void cursor_init(Entity *e) {
     u8 nextAction = e->action + 1;
     u8 *init;
     e->action = nextAction;
-    e->spriteSettings.b30 = 0;
-    e->spriteSettings.b14 = 0;
+    e->spriteSettings.oamPriority = 0;
+    e->spriteSettings.drawList = 0;
     init = cursorInitTable[e->type2];
     e->x.HALF.HI = init[0];
     e->y.HALF.HI = init[1];

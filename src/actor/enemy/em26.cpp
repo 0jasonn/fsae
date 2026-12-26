@@ -29,7 +29,7 @@ void em26_normal(Entity *e) {
 void em26_damage(Entity *e) {
     if (e->health != 0 && e->health != 0xc) {
         e->action = 3;
-        e->unk_42 = 0;
+        e->knockbackDuration = 0;
     }
     GenericKnockback(e, em26_mainTable);
 }
@@ -46,8 +46,8 @@ void em26_die(Entity *e) {
 void em26_init(Entity *e) {
     e->action = 1;
     e->z.HALF.HI = -1;
-    e->unk_2e = 3;
-    e->spriteSettings.b4 = 1;
+    e->groundFxOffsetY = 3;
+    e->spriteSettings.shadowType = 1;
     e->hitbox = data_020d31a0;
     V(e)->lifeTimer = 0x384;
     if (V(e)->resetTimer == 0) {
@@ -92,7 +92,7 @@ void em26_wait(Entity *e) {
     }
     V(e)->unk_64 = target;
     e->action = 2;
-    e->spriteSettings.b0 = 1;
+    e->spriteSettings.draw = 1;
     e->statusFlags |= 0x80;
     e->direction = GetFacingDirection(e, target);
     e->zVelocity = 0x24000;

@@ -72,9 +72,9 @@ void em2c_type0_init_034878(Entity *e) {
             break;
         }
     }
-    e->spriteSettings.b20 = e->parent->spriteSettings.b16;
-    e->spriteSettings.b16 = e->spriteSettings.b20;
-    e->spriteSettings.b0 = 1;
+    e->spriteSettings.basePalette = e->parent->spriteSettings.palette;
+    e->spriteSettings.palette = e->spriteSettings.basePalette;
+    e->spriteSettings.draw = 1;
     e->hitbox = em2d_closeHitbox;
     V(e)->cycleTimer = Random();
     em2d_retargetState.retargetTimer = 0;
@@ -118,8 +118,8 @@ void type0_1stWait(Entity *e) {
     }
     e->action = 4;
     openInit(e);
-    V(e)->petal->spriteSettings.b20 = e->spriteSettings.b20;
-    V(e)->petal->spriteSettings.b16 = V(e)->petal->spriteSettings.b20;
+    V(e)->petal->spriteSettings.basePalette = e->spriteSettings.basePalette;
+    V(e)->petal->spriteSettings.palette = V(e)->petal->spriteSettings.basePalette;
 }
 
 void type0_1stOpen(Entity *e) {
@@ -347,10 +347,10 @@ void type0_3rdBlossom(Entity *e) {
         e->action = 0x16;
         e->timer = 0xb4;
         e->statusFlags &= 0x7f;
-        e->unk_5e.b0 = 3;
+        e->drawFlags.sortPriority = 3;
         if (V(e)->petal != NULL) {
             V(e)->petal->statusFlags &= 0x7f;
-            V(e)->petal->unk_5e.b0 = 3;
+            V(e)->petal->drawFlags.sortPriority = 3;
         }
         e->direction = Random() & 0xf;
         e->speed = 0x400;
@@ -563,10 +563,10 @@ void damageSet(Entity *e, Entity *src) {
 
 BOOL damagecheck(Entity *e) {
     Entity *other = V(e)->petal;
-    if (other != NULL && other->spriteSettings.b20 == e->spriteSettings.b20) {
+    if (other != NULL && other->spriteSettings.basePalette == e->spriteSettings.basePalette) {
         if (e->contactFlags & 0x80) {
             if ((u16)(e->contactFlags - 0x84) <= 0x9f) {
-                if (e->spriteSettings.b20 - 7 == e->contactedEntity->type) {
+                if (e->spriteSettings.basePalette - 7 == e->contactedEntity->type) {
                     damageSet(e, e);
                     return TRUE;
                 }
@@ -576,7 +576,7 @@ BOOL damagecheck(Entity *e) {
             }
         } else if (other->contactFlags & 0x80) {
             if ((u16)(other->contactFlags - 0x84) <= 0x9f) {
-                if (other->spriteSettings.b20 - 7 == other->contactedEntity->type) {
+                if (other->spriteSettings.basePalette - 7 == other->contactedEntity->type) {
                     damageSet(e, other);
                     return TRUE;
                 }
@@ -589,13 +589,13 @@ BOOL damagecheck(Entity *e) {
         u32 flags = 0;
         if ((e->contactFlags & 0x80) && (u16)(e->contactFlags - 0x84) <= 0x9f) {
             flags = 0x10;
-            if (e->spriteSettings.b20 - 7 == e->contactedEntity->type) {
+            if (e->spriteSettings.basePalette - 7 == e->contactedEntity->type) {
                 flags |= 1;
             }
         }
         if (other != NULL && (other->contactFlags & 0x80) && (u16)(other->contactFlags - 0x84) <= 0x9f) {
             flags |= 0x20;
-            if (other->spriteSettings.b20 - 7 == other->contactedEntity->type) {
+            if (other->spriteSettings.basePalette - 7 == other->contactedEntity->type) {
                 flags |= 2;
             }
         }
@@ -621,24 +621,24 @@ BOOL damagecheck(Entity *e) {
 
 // openInit (0x02035a8c): picks a random sprite colour group (7 + Random() % players) for the flower, passes a new random
 // one (wireless mode with phaseFlags set) or its own group to the petal, and starts the open animations.
-// The petal's b16 = b20 copy is written in both branches: the compiler merges the two copies into one tail, which keeps
+// The petal's palette = basePalette copy is written in both branches: the compiler merges the two copies into one tail, which keeps
 // the following `mov r1, #5` out of that block (with one copy after the if/else it is hoisted and the petal pointer
 // moves to r3).
 void openInit(Entity *e) {
     void *app;
 
-    e->spriteSettings.b20 = (Random() % gameState.playerCount) + 7;
-    e->spriteSettings.b16 = e->spriteSettings.b20;
+    e->spriteSettings.basePalette = (Random() % gameState.playerCount) + 7;
+    e->spriteSettings.palette = e->spriteSettings.basePalette;
     if (V(e)->petal != NULL) {
         app = KnifeApp_getInstance();
         if (V(e)->phaseFlags != 0 && KnifeApp_isWirelessMode(app) != 0) {
-            V(e)->petal->spriteSettings.b20 = (Random() % gameState.playerCount) + 7;
-            V(e)->petal->spriteSettings.b16 = V(e)->petal->spriteSettings.b20;
+            V(e)->petal->spriteSettings.basePalette = (Random() % gameState.playerCount) + 7;
+            V(e)->petal->spriteSettings.palette = V(e)->petal->spriteSettings.basePalette;
         } else {
-            V(e)->petal->spriteSettings.b20 = e->spriteSettings.b16;
-            V(e)->petal->spriteSettings.b16 = V(e)->petal->spriteSettings.b20;
+            V(e)->petal->spriteSettings.basePalette = e->spriteSettings.palette;
+            V(e)->petal->spriteSettings.palette = V(e)->petal->spriteSettings.basePalette;
         }
-        V(e)->petal->spriteSettings.b0 = 1;
+        V(e)->petal->spriteSettings.draw = 1;
         InitAnimationForceUpdate(V(e)->petal, 5);
     }
     InitAnimationForceUpdate(e, 4);
@@ -652,8 +652,8 @@ void differentColSet(Entity *e) {
     if (KnifeApp_isWirelessMode(KnifeApp_getInstance()) == 0) {
         return;
     }
-    V(e)->petal->spriteSettings.b20 = em2d_petalColors[e->spriteSettings.b16][Random() % (gameState.playerCount - 1)];
-    V(e)->petal->spriteSettings.b16 = V(e)->petal->spriteSettings.b20;
+    V(e)->petal->spriteSettings.basePalette = em2d_petalColors[e->spriteSettings.palette][Random() % (gameState.playerCount - 1)];
+    V(e)->petal->spriteSettings.palette = V(e)->petal->spriteSettings.basePalette;
 }
 
 void openEndSet(Entity *e) {
@@ -665,7 +665,7 @@ void openEndSet(Entity *e) {
     e->hitbox = em2d_openHitbox;
     other->statusFlags |= 0x80;
     InitAnimationForceUpdate(V(e)->petal, 8);
-    V(e)->petal->unk_28 += Random() & 7;
+    V(e)->petal->frameDuration += Random() & 7;
 }
 
 void closeInit(Entity *e) {
@@ -681,10 +681,10 @@ void closeInit(Entity *e) {
 
 void closeEndSet(Entity *e) {
     V(e)->phaseFlags &= 0x3f;
-    e->spriteSettings.b20 = e->parent->spriteSettings.b16;
-    e->spriteSettings.b16 = e->spriteSettings.b20;
+    e->spriteSettings.basePalette = e->parent->spriteSettings.palette;
+    e->spriteSettings.palette = e->spriteSettings.basePalette;
     if (V(e)->petal != NULL) {
-        V(e)->petal->spriteSettings.b0 = 0;
+        V(e)->petal->spriteSettings.draw = 0;
     }
     InitAnimationForceUpdate(e, 3);
 }
@@ -763,7 +763,7 @@ void flowerDie(Entity *e) {
     }
     testiRupeeSet(e);
     e->action = 0x19;
-    e->spriteSettings.b0 = 0;
+    e->spriteSettings.draw = 0;
     e->statusFlags &= 0x7f;
     e->health = 0;
     if (V(e)->petal != NULL) {

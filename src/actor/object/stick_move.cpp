@@ -18,10 +18,10 @@ void stick_move(Entity *e) {
     Entity *parent = e->parent;
 
     if (VARS(Vars_StickParent, parent)->phase < 8) {
-        e->spriteSettings.b0 = 0;
+        e->spriteSettings.draw = 0;
         return;
     }
-    e->spriteSettings.b0 = 1;
+    e->spriteSettings.draw = 1;
     offset = (VARS(Vars_StickParent, parent)->phase - 8) & 7;
     switch (e->type) {
     case 0:

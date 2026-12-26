@@ -51,7 +51,7 @@ void set33_lift(Entity *e) {
     e->speed = set33SpeedTable[e->type];
     e->direction ^= 0x10;
     e->zVelocity = 0xc000;
-    e->unk_2e = set33Unk2eTable[e->type];
+    e->groundFxOffsetY = set33_fxOffsetYByType[e->type];
     EnqueueSFX(0xc);
 }
 
@@ -63,15 +63,15 @@ void set33_throw(Entity *e) {
     ProcessMovement2(e);
     UpdateCollisionLayer(e);
     if (!(e->layer & 0x8000)) {
-        e->spriteSettings.b30 = 1;
-        e->spriteSettings.b14 = e->spriteSettings.b30;
+        e->spriteSettings.oamPriority = 1;
+        e->spriteSettings.drawList = e->spriteSettings.oamPriority;
     }
     if (UpdateGravity(e, 0x1000)) {
         return;
     }
     nextAction = 4;
     e->action = nextAction;
-    e->spriteSettings.b0 = 0;
+    e->spriteSettings.draw = 0;
     breakset(e);
     YureSet(0x1e, e->type);
 }

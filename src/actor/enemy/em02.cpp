@@ -28,8 +28,8 @@ void em02_damage(Entity *e) {
 }
 
 void em02_init(Entity *e) {
-    e->spriteSettings.b0 = 1;
-    e->unk_2e = 2;
+    e->spriteSettings.draw = 1;
+    e->groundFxOffsetY = 2;
     e->hitbox = em02_hitbox;
     InitAnimationForceUpdate(e, 0);
     e->action++;
@@ -77,7 +77,7 @@ void em02_vanish(Entity *e) {
     }
     e->action++;
     e->timer = 0x78;
-    e->spriteSettings.b0 = 0;
+    e->spriteSettings.draw = 0;
 }
 
 void em02_vwait(Entity *e) {
@@ -85,7 +85,7 @@ void em02_vwait(Entity *e) {
         return;
     }
     e->action++;
-    e->spriteSettings.b0 = 1;
+    e->spriteSettings.draw = 1;
     InitAnimationForceUpdate(e, 6);
 }
 

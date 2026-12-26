@@ -22,7 +22,7 @@ void Set02(Entity *e) {
 // Types 8 and 9 start at a random place instead (the initial y goes to subtimer); type2 != 0 shifts x by 0x100.
 void set02_init(Entity *e) {
     Set02Setup *setup;
-    e->spriteSettings.b0 = 2;
+    e->spriteSettings.draw = 2;
     e->direction = 8;
     e->action++;
     InitAnimationForceUpdate(e, e->type);
@@ -30,8 +30,8 @@ void set02_init(Entity *e) {
     e->x.HALF.HI = setup->x;
     e->y.HALF.HI = setup->y;
     e->speed = setup->speed;
-    e->spriteSettings.b14 = setup->bitsA;
-    e->spriteSettings.b30 = setup->bitsB;
+    e->spriteSettings.drawList = setup->bitsA;
+    e->spriteSettings.oamPriority = setup->bitsB;
     if ((u8)(e->type + 0xf8) <= 1) {
         e->x.HALF.HI = Random() & 0xff;
         e->y.HALF.HI = (Random() & 0x1f) + 0x70;
@@ -91,7 +91,7 @@ void set02_move(Entity *e) {
             e->subtimer = e->y.HALF.HI;
             e->speed = (Random() & 0xf) + 0x20;
             e->unk_16 = 0;
-            e->spriteSettings.b0 = 2;
+            e->spriteSettings.draw = 2;
             e->timer = Random() & 0xf;
             InitAnimationForceUpdate(e, e->type);
         }
@@ -101,7 +101,7 @@ void set02_move(Entity *e) {
                 e->unk_16 = 1;
             }
         } else if (e->frame == 0x80) {
-            e->spriteSettings.b0 = 0;
+            e->spriteSettings.draw = 0;
             e->x.HALF.HI = 0x100;
         }
         e->y.HALF.HI = e->subtimer + data_0211565c[e->timer & 0xf];

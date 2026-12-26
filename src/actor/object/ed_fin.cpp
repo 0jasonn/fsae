@@ -26,10 +26,10 @@ void fin_init(Entity *e) {
     Vars_Fin *v = VARS(Vars_Fin, e);
     u8 action = e->action + 1;
 
-    e->spriteSettings.b0 = 1;
-    e->spriteSettings.b30 = 0;
+    e->spriteSettings.draw = 1;
+    e->spriteSettings.oamPriority = 0;
     e->action = action;
-    e->spriteSettings.b14 = 0;
+    e->spriteSettings.drawList = 0;
     e->x.HALF.HI = 0x80;
     e->y.HALF.HI = 0xd0;
     AllocAffineSlot(e);

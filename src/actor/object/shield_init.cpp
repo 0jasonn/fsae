@@ -10,19 +10,19 @@ void shieldInit(Entity *e) {
     Entity *owner = playerWork[e->type].entity;
     playerWork[e->type].weapon = e;
     e->action++;
-    e->spriteSettings.b0 = 1;
+    e->spriteSettings.draw = 1;
     if (localPlayerIndex == e->type) {
-        *(u32 *)&e->spriteSettings |= 0x1000000; // bit 24 of the sprite word, a 1-bit flag inside the b24 field (proposal in the report)
+        *(u32 *)&e->spriteSettings |= 0x1000000; // spriteSettings.drawWhileHidden
     }
-    e->spriteSettings.b16 = 3;
-    e->unk_1b = 0x10;
-    e->unk_40 = 1;
+    e->spriteSettings.palette = 3;
+    e->spriteIndex = 0x10;
+    e->hurtType = 1;
     e->attackDamage = 0;
     e->attackKnockback = 0xc;
     e->poseId = 0x12;
     CopyPosition(e, owner);
-    e->unk_20 = owner->unk_20;
-    e->spriteSettings.b6 = owner->spriteSettings.b6;
+    e->tileLo = owner->tileLo;
+    e->spriteSettings.tileHi = owner->spriteSettings.tileHi;
     e->animationState = owner->animationState & 0xe;
     shieldMove(e);
 }

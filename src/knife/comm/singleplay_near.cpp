@@ -163,10 +163,10 @@ void Knife_Single_SinglePlay_UpdateNear(void *self, SpWorkPair *pair) {
             pair->player1->unk_31 = pair->player1->unk_31 | 1;
             canTurn = 0;
         }
-        if (pair->entity1->unk_42 < pair->entity0->unk_42 && !(pair->player0->hitFlags & 0x40)) {
+        if (pair->entity1->knockbackDuration < pair->entity0->knockbackDuration && !(pair->player0->hitFlags & 0x40)) {
             sp->unk_0a = 0x10;
             sp->unk_24 = *(u16 *)(data_0211b298 + 0x2a);
-            sp->unk_26 = pair->entity0->unk_42;
+            sp->unk_26 = pair->entity0->knockbackDuration;
             sp->unk_28 = pair->entity0->baseDirection;
         }
         break;
@@ -175,11 +175,11 @@ void Knife_Single_SinglePlay_UpdateNear(void *self, SpWorkPair *pair) {
         if (sp->keysOn & 0xf0) {
             pair->player1->nutBits.b6 = 1;
         }
-        if (pair->entity1->unk_42 < pair->entity0->unk_42 && pair->distX <= 0x12 && pair->distY <= 0x12 &&
+        if (pair->entity1->knockbackDuration < pair->entity0->knockbackDuration && pair->distX <= 0x12 && pair->distY <= 0x12 &&
             !(pair->player0->hitFlags & 0x40)) {
             sp->unk_0a = 0x10;
             sp->unk_24 = *(u16 *)(data_0211b298 + 0x34);
-            sp->unk_26 = pair->entity0->unk_42;
+            sp->unk_26 = pair->entity0->knockbackDuration;
             sp->unk_28 = pair->entity0->baseDirection;
         }
         if (pair->entity1->contactedEntity != NULL && pair->entity1->contactedEntity->objKind == 6 &&
@@ -285,7 +285,7 @@ void Knife_Single_SinglePlay_UpdateNear(void *self, SpWorkPair *pair) {
         }
         SP_LOG_LIST(sp)->Initialize();
         sp->unk_0a = 2;
-        pair->entity1->unk_42 = sp->unk_26;
+        pair->entity1->knockbackDuration = sp->unk_26;
         pair->entity1->baseDirection = sp->unk_28;
         break;
     case 17: {

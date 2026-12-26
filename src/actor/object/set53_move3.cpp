@@ -237,7 +237,7 @@ void set53_move3(Entity *e) {
             v->speed = 0;
         }
     }
-    if (e->unk_23 != e->animationState) {
+    if (e->animIndex != e->animationState) {
         InitAnimationForceUpdate(e, e->animationState);
     }
     if (v->distance >= 0x2000) {
@@ -256,7 +256,7 @@ void set53_fall(Entity *e) {
     if (!(e->frame & 0x80)) {
         return;
     }
-    e->unk_23 = e->timer = e->subtimer = 0xff;
+    e->animIndex = e->timer = e->subtimer = 0xff;
     e->action = 1;
     v->distance = 0;
     e->x.HALF.HI = v->savedX;

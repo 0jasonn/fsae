@@ -19,8 +19,8 @@ void set4c_init(Entity *e) {
     e->action = 1;
     e->statusFlags = 0x19;
     e->poseId = 0x17;
-    e->unk_5c = 0x55;
-    e->unk_40 = 0x24;
+    e->collisionMask = 0x55;
+    e->hurtType = 0x24;
     e->attackKnockback = 6;
     e->attackDamage = 4;
     e->hitbox = data_020d8dc8[e->type];
@@ -43,7 +43,7 @@ void set4c_wait(Entity *e) {
     v->timer = v->restFrames;
     v->activeCount = v->activeFrames;
     e->action = 2;
-    e->spriteSettings.b0 = 1;
+    e->spriteSettings.draw = 1;
     e->statusFlags |= 0x80;
 }
 
@@ -63,6 +63,6 @@ void set4c_move(Entity *e) {
         return;
     }
     e->action = 1;
-    e->spriteSettings.b0 = 0;
+    e->spriteSettings.draw = 0;
     e->statusFlags &= 0x7f;
 }

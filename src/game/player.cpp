@@ -238,8 +238,8 @@ void PlWeaponFireCheck(Entity *e) {
     shot->objKind = 6;
     shot->x.WORD = e->x.WORD - (dx >> 1);
     shot->y.WORD = e->y.WORD - (dy >> 1);
-    shot->spriteSettings.b14 = e->spriteSettings.b14;
-    shot->spriteSettings.b30 = e->spriteSettings.b30;
+    shot->spriteSettings.drawList = e->spriteSettings.drawList;
+    shot->spriteSettings.oamPriority = e->spriteSettings.oamPriority;
     shot->layer = e->layer;
     RegistObjWork(6, shot);
 }
@@ -274,14 +274,14 @@ typedef struct LiftVars {
 void PlLiftSync(Entity *lift) {
     u8 frame = lift->frame & 0x7f;
     Entity *carried = VARS(LiftVars, lift)->anchor->child;
-    u8 pose = carried->unk_1a >> 4;
+    u8 pose = carried->carryFlags >> 4;
     const s8 *offsets = data_0211525c[pose];
 
     if (carried->action != 2) {
         return;
     }
     carried->z.WORD = lift->z.WORD;
-    carried->spriteSettings.b30 = lift->spriteSettings.b30;
+    carried->spriteSettings.oamPriority = lift->spriteSettings.oamPriority;
     carried->layer = lift->layer;
     if (lift->spriteSettings.flipX) {
         carried->x.HALF.HI = lift->x.HALF.HI - offsets[frame];
@@ -291,9 +291,9 @@ void PlLiftSync(Entity *lift) {
     carried->z.HALF.HI += offsets[frame + 1];
     carried->y.WORD = lift->y.WORD + 1;
     if (playerWork[lift->type].specialState == 4) {
-        carried->spriteSettings.b14 = lift->spriteSettings.b14;
+        carried->spriteSettings.drawList = lift->spriteSettings.drawList;
         ObjLiftPrioCheck(carried);
-        if ((carried->unk_1a & 0xf) != 2) {
+        if ((carried->carryFlags & 0xf) != 2) {
             return;
         }
         switch (frameCounter.frame & 3) {

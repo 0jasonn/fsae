@@ -44,18 +44,18 @@ void tama10_move(Entity *e) {
     }
     UpdateAnimationSingleFrame(e);
     void *app = KnifeApp_getInstance();
-    spriteBank = e->spriteSettings.b20;
+    spriteBank = e->spriteSettings.basePalette;
     if (KnifeApp_isWirelessMode(app) == 0 && e->type != 0) {
         u8 *singlePlay = Knife_Single_SinglePlay_GetInstance();
 
         if (e->type - 1 == singlePlay[0]) {
             spriteBank = e->type + 6;
-            if (e->unk_23 != 1) {
+            if (e->animIndex != 1) {
                 InitAnimationForceUpdate(e, 1);
             }
         } else {
             spriteBank = 6;
-            if (e->unk_23 != 0) {
+            if (e->animIndex != 0) {
                 InitAnimationForceUpdate(e, 0);
             }
         }
@@ -63,7 +63,7 @@ void tama10_move(Entity *e) {
     if ((e->frame & 1) == 0) {
         spriteBank = 3;
     }
-    e->spriteSettings.b16 = spriteBank;
+    e->spriteSettings.palette = spriteBank;
 
     parent = e->parent;
     angle = e->direction + VARS(Vars_Tama10Parent, parent)->moveOffset;

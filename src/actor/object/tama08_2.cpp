@@ -57,7 +57,7 @@ void Tama09(Entity *e) {
         VARS(Vars_Tama09, e)->parentObjId = parent->objId;
         VARS(Vars_Tama09, e)->parentObjKind = parent->objKind;
     }
-    if (*(u32 *)&parent->unk_00[4] == 0) {
+    if (parent->next == NULL) {
         PutObjWork(e);
         return;
     }

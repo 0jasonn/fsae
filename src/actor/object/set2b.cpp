@@ -22,11 +22,11 @@ void Set2b(Entity *e) {
         lifeTimer = VARS(Vars_Set2b, e)->lifeTimer;
         VARS(Vars_Set2b, e)->lifeTimer = lifeTimer - 1;
         if (lifeTimer != 0) {
-            templ->spriteSettings.b0 = 1;
+            templ->spriteSettings.draw = 1;
             timer = e->timer;
             e->timer = timer - 1;
             if (timer == 0) {
-                templ->spriteSettings.b0 = templ->spriteSettings.b0 ^ 1;
+                templ->spriteSettings.draw = templ->spriteSettings.draw ^ 1;
                 e->timer = 5;
                 if (VARS(Vars_Set2b, e)->lifeTimer < 0x12c) {
                     e->timer = 0xa;
@@ -60,10 +60,10 @@ void Set2b(Entity *e) {
                 }
             }
             playerWork[e->type].statusFlags |= 2;
-            templ->unk_40 = 0xf;
+            templ->hurtType = 0xf;
             templ->attackKnockback = 0xc;
         } else {
-            templ->spriteSettings.b0 = 1;
+            templ->spriteSettings.draw = 1;
             PutObjWork(e);
             return;
         }

@@ -18,9 +18,9 @@ void plate_init_058460(Entity *e) {
     u8 *dst;
 
     e->action++;
-    e->spriteSettings.b0 = 2;
-    e->spriteSettings.b14 = 1;
-    e->spriteSettings.b30 = 0;
+    e->spriteSettings.draw = 2;
+    e->spriteSettings.drawList = 1;
+    e->spriteSettings.oamPriority = 0;
     e->parent = playerWork[e->type2].entity;
     e->x.HALF.HI = e->parent->x.HALF.HI;
     plate_posY_set(e);

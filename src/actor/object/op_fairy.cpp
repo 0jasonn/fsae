@@ -29,10 +29,10 @@ void op_fairy(Entity *e) {
 // direction and the move bounds of its type2.
 void op_fairy_init(Entity *e) {
     e->action++;
-    e->spriteSettings.b0 = 1;
-    e->spriteSettings.b30 = 2;
-    e->spriteSettings.b14 = 1;
-    e->spriteSettings.b16 = e->type2 + 0xd;
+    e->spriteSettings.draw = 1;
+    e->spriteSettings.oamPriority = 2;
+    e->spriteSettings.drawList = 1;
+    e->spriteSettings.palette = e->type2 + 0xd;
     e->x.HALF.HI = data_02115990[e->type2];
     e->y.HALF.HI = 0;
     e->direction = Random() & 0x1f;
@@ -93,10 +93,10 @@ void fairy_talk(Entity *e) {
 void op_bikkuri(Entity *e) {
     switch (e->action) {
     case 0:
-        e->spriteSettings.b0 = 1;
-        e->spriteSettings.b30 = 0;
+        e->spriteSettings.draw = 1;
+        e->spriteSettings.oamPriority = 0;
         e->action = e->action + 1;
-        e->spriteSettings.b14 = 0;
+        e->spriteSettings.drawList = 0;
         if (e->timer != 0) {
             SoundReq(0x21e);
         } else {
@@ -116,17 +116,17 @@ void op_bikkuri(Entity *e) {
 void op_sword(Entity *e) {
     switch (e->action) {
     case 0:
-        e->spriteSettings.b0 = 1;
-        e->spriteSettings.b30 = 2;
+        e->spriteSettings.draw = 1;
+        e->spriteSettings.oamPriority = 2;
         e->action = e->action + 1;
-        e->spriteSettings.b14 = 1;
+        e->spriteSettings.drawList = 1;
         return;
     case 1:
         if ((demoEventFlags & 1) == 0) {
             return;
         }
         e->action = e->action + 1;
-        e->unk_21 = 1;
+        e->frameIndex = 1;
         SoundReq(0x1f5);
         return;
     case 2:

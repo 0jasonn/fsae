@@ -30,7 +30,7 @@ void Set16(Entity *e) {
             return;
         }
         if ((u32)VARS(Vars_Set16, e)->counter < 0x10) {
-            e->spriteSettings.b0 = (frameCounter.frame & 0x2) >> 1;
+            e->spriteSettings.draw = (frameCounter.frame & 0x2) >> 1;
         }
     }
     set16_stateTable[e->action](e);
@@ -43,8 +43,8 @@ void set16_init(Entity *e) {
     u16 value;
 
     vars = VARS(Vars_Set16Init, e);
-    e->unk_5e.b0 = 1;
-    e->unk_2e = 0;
+    e->drawFlags.sortPriority = 1;
+    e->groundFxOffsetY = 0;
     e->hitbox = set16HitboxTable[e->type];
     e->speed = 0x100;
     e->action++;
@@ -70,14 +70,14 @@ void set16_init(Entity *e) {
     if (gameState.unk_01 >= 5) {
         info = (const u8 *)bgmIndexTable[gameState.unk_01][gameState.unk_48].frame;
         table = set16VgroupTable;
-        e->spriteSettings.b20 = table[info[1] * 2 + 1];
-        e->spriteSettings.b16 = e->spriteSettings.b20;
+        e->spriteSettings.basePalette = table[info[1] * 2 + 1];
+        e->spriteSettings.palette = e->spriteSettings.basePalette;
         GetVGroup(e, table[info[1] * 2]);
     } else {
         info = (const u8 *)&gameState;
         table = set16VgroupIds;
-        e->spriteSettings.b20 = table[gameState.unk_01 * 2 + 1];
-        e->spriteSettings.b16 = e->spriteSettings.b20;
+        e->spriteSettings.basePalette = table[gameState.unk_01 * 2 + 1];
+        e->spriteSettings.palette = e->spriteSettings.basePalette;
         GetVGroup(e, table[info[1] * 2]);
     }
     ido_getNextInfo(e);
@@ -97,7 +97,7 @@ void set16_wait(Entity *e) {
         return;
     }
     VARS(Vars_Set16_2, e)->requestBits = 0;
-    e->spriteSettings.b0 = 1;
+    e->spriteSettings.draw = 1;
     e->action = e->action + 1;
     objIdValue = e->objId;
     if (objIdValue != 0x73) {

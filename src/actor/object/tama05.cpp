@@ -8,11 +8,11 @@
 // tama05_init, 0x0207e834. Sets the sprite, the animation from the direction, and the hitbox; a type 3 actor gets
 // its own speed and damage; type2 0 starts the wait state, anything else runs hasshaSet.
 void tama05_init(Entity *e) {
-    e->spriteSettings.b0 = 1;
+    e->spriteSettings.draw = 1;
     e->animationState = ((e->direction + 4) & 0x18) >> 3;
     e->hitbox = data_020dccc4;
     if (e->type == 3) {
-        e->unk_2e = 6;
+        e->groundFxOffsetY = 6;
         e->z.HALF.HI = -4;
         e->attackDamage = 4;
     }

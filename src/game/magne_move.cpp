@@ -8,9 +8,9 @@
 void magneMove(Entity *e) {
     Entity *player = playerWork[(s16)e->type].entity;
     if (data_0212cebf[(s16)e->type * 0x94] & 2) {
-        e->spriteSettings.b16 = 1;
+        e->spriteSettings.palette = 1;
     } else {
-        e->spriteSettings.b16 = 0;
+        e->spriteSettings.palette = 0;
     }
     if (e->timer-- == 0) {
         e->timer = 8;
@@ -18,10 +18,10 @@ void magneMove(Entity *e) {
     }
     if (data_0212cebf[(s16)e->type * 0x94] & 1) {
         e->spriteSettings.flipX = player->spriteSettings.flipX;
-        e->spriteSettings.b3 = player->spriteSettings.b3;
-        e->unk_21 = player->unk_21 - 0x7b;
+        e->spriteSettings.flipY = player->spriteSettings.flipY;
+        e->frameIndex = player->frameIndex - 0x7b;
         e->frame = player->frame;
-        e->unk_2f = player->unk_2f;
+        e->frameFlip = player->frameFlip;
     } else {
         playerWork[(s16)e->type].weapon = NULL;
         PutObjWork(e);

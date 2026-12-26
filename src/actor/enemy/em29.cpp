@@ -50,17 +50,17 @@ void Em29(Entity *e) {
 
 void em29_init(Entity *e) {
     e->action = 1;
-    e->spriteSettings.b0 = 1;
+    e->spriteSettings.draw = 1;
     e->y.HALF.LO = 2 - e->type;
     e->z.HALF.HI = em29_restZ[e->type];
     W(e)->cycleTimer = 0x1e;
     if (e->type != 0) {
         if (e->type == 1) {
-            e->unk_5e.b0 = 3;
+            e->drawFlags.sortPriority = 3;
         }
     } else {
-        e->spriteSettings.b14 = 1;
-        e->spriteSettings.b30 = 1;
+        e->spriteSettings.drawList = 1;
+        e->spriteSettings.oamPriority = 1;
     }
     moveInit(e);
     InitAnimationForceUpdate(e, 0);

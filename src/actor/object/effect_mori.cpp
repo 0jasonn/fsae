@@ -34,7 +34,7 @@ void effect_mori_wait(Entity *e) {
     u8 timer;
 
     if (e->subtimer == 0) {
-        e->spriteSettings.b0 = 1;
+        e->spriteSettings.draw = 1;
     } else {
         e->subtimer--;
         return;

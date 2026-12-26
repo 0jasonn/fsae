@@ -44,7 +44,7 @@ knockback:
 
 void em12_init(Entity *e) {
     e->action = 1;
-    e->unk_2e = 0xe;
+    e->groundFxOffsetY = 0xe;
     e->hitbox = em12_hitbox;
     V(e)->w70.typeBits = ParseTypeBits(e->type);
     V(e)->areaX = ((e->x.HALF.HI & 0xfc0) >> 2) + mapState.originX + areaOrigins[e->areaIndex * 2];
@@ -56,8 +56,8 @@ void em12_init(Entity *e) {
     e->y.HALF.HI = mapState.originY + (e->timer << 4) + areaOriginsY[e->areaIndex * 2];
     V(e)->homeY = e->y.HALF.HI;
     ResolveCollisionLayer(e);
-    e->spriteSettings.b20 = GetObjColor(em12_colorByPlayer[gameState.unk_01]);
-    e->spriteSettings.b16 = e->spriteSettings.b20;
+    e->spriteSettings.basePalette = GetObjColor(em12_colorByPlayer[gameState.unk_01]);
+    e->spriteSettings.palette = e->spriteSettings.basePalette;
 }
 
 void em12_wait(Entity *e) {
@@ -83,7 +83,7 @@ void em12_wait2(Entity *e) {
     }
     target = e->child;
     e->direction = (GetFacingDirection(e, target) + 4) & 0x18;
-    e->spriteSettings.b0 = 1;
+    e->spriteSettings.draw = 1;
     InitAnimationForceUpdate(e, 0xa);
 }
 
@@ -234,7 +234,7 @@ void em12_sleep(Entity *e) {
     UpdateAnimationSingleFrame(e);
     if (e->frame & 0x80) {
         e->action = 2;
-        e->spriteSettings.b0 = 0;
+        e->spriteSettings.draw = 0;
     }
 }
 

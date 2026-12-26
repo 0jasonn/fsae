@@ -42,9 +42,9 @@ void set5f_type0_init(Entity *e) {
     e->child = child;
     e->action = 1;
     e->timer = 0xb4;
-    e->spriteSettings.b0 = 1;
+    e->spriteSettings.draw = 1;
     e->z.HALF.HI = -0x78;
-    e->unk_5e.b0 = 3;
+    e->drawFlags.sortPriority = 3;
     VARS(Vars_Set5f, e)->messageId = 0x191;
     InitAnimationForceUpdate(e, 0);
     set5f_plset(e);
@@ -151,7 +151,7 @@ void type0_tenmetsu(Entity *e) {
                 AllocAffineSlot(e);
                 e->subtimer = 0xe0;
             } else if (e->timer == 0x98) {
-                e->unk_5e.b0 = 1;
+                e->drawFlags.sortPriority = 1;
             }
             scale = (s16)((e->timer - 0x78) * 2 + 0x100);
             scrollArgs[0] = scale;
@@ -164,7 +164,7 @@ void type0_tenmetsu(Entity *e) {
         } else {
             e->action = 7;
             e->timer = 0xd2;
-            e->spriteSettings.b0 = 0;
+            e->spriteSettings.draw = 0;
             e->x.HALF.HI = 0x1f8;
             e->y.HALF.HI = 0x1f8;
             FreeAffineSlot(e);
@@ -266,9 +266,9 @@ void set5f_type1(Entity *e) {
         child->parent = e;
         e->child = child;
         e->action = 1;
-        e->spriteSettings.b0 = 1;
+        e->spriteSettings.draw = 1;
         e->health = 1;
-        e->unk_5e.b0 = 2;
+        e->drawFlags.sortPriority = 2;
         InitAnimationForceUpdate(e, 0);
     }
 }
@@ -282,9 +282,9 @@ void set5f_type2(Entity *e) {
         PutObjWork(e);
     } else {
         e->action = 1;
-        e->spriteSettings.b0 = 1;
+        e->spriteSettings.draw = 1;
         e->health = 1;
-        e->unk_5e.b0 = 0;
+        e->drawFlags.sortPriority = 0;
         InitAnimationForceUpdate(e, 1);
     }
 }

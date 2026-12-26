@@ -56,10 +56,10 @@ void tama04_damage(Entity *e) {
 void tama04_init(Entity *e) {
     e->action = e->action + 1;
     e->z.HALF.HI = e->z.HALF.HI - 2;
-    e->unk_2e = 2;
-    e->unk_23 = 0;
-    e->spriteSettings.b0 = 1;
-    e->spriteSettings.b4 = 1;
+    e->groundFxOffsetY = 2;
+    e->animIndex = 0;
+    e->spriteSettings.draw = 1;
+    e->spriteSettings.shadowType = 1;
     e->hitbox = data_020dcc80;
     InitAnimationForceUpdate(e, 0);
 }

@@ -66,7 +66,7 @@ void Knife_Single_SinglePlay_UpdateMovePartner(void *self, SpWorkPair *pair) {
             pair->unk_1e = 0;
             break;
         }
-        if (pair->entity1->unk_42 == 0) {
+        if (pair->entity1->knockbackDuration == 0) {
             if ((pair->distX < 4 && pair->distY < 4) ||
                 !(pair->distX < 0x24 && pair->distY < 0x24 && LOG->distance < 0x12000)) {
                 LOG->UpdateCurrentLogDistance(0x12);
@@ -106,7 +106,7 @@ void Knife_Single_SinglePlay_UpdateMovePartner(void *self, SpWorkPair *pair) {
                 pair->unk_22 = pair->entity1->y.HALF.HI + dy;
                 break;
             }
-        } else if (pair->entity1->unk_42 != 0) {
+        } else if (pair->entity1->knockbackDuration != 0) {
             pair->unk_20 = pair->entity1->x.HALF.HI;
             pair->unk_22 = pair->entity1->y.HALF.HI;
             LOG->Initialize();

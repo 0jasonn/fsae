@@ -52,7 +52,7 @@ void set40_init(Entity *e) {
     setup->layer = 3 | e->layer;
     RegistObjWork(6, lift);
     RegistObjWork(6, setup);
-    e->spriteSettings.b0 = 1;
+    e->spriteSettings.draw = 1;
     e->speed = 0x80;
     e->action = 1;
     if (e->type & 1) {
@@ -60,7 +60,7 @@ void set40_init(Entity *e) {
     } else {
         e->hitbox = set40HitboxEven;
     }
-    e->unk_1a = 1;
+    e->carryFlags = 1;
     e->x.HALF.HI += set40OffsetTable[2 * e->type];
     VARS(Vars_Set40, e)->savedX = e->x.HALF.HI;
     e->y.HALF.HI += set40OffsetTable[e->type * 2 + 1];

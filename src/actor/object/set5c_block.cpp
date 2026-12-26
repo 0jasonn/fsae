@@ -5,6 +5,7 @@
 #include "actor/enemy/rewcell_one.h"
 #include "actor/enemy/rewcell_back.h"
 #include "engine/em12_type_masks.h"
+#include "engine/scene_slot.h"
 
 // Set5c actor, the block that appears and vanishes with the area mask (module set5c). Address -> name:
 //   0x0205f9b8 Set5c (state table set5c_states, indexed by e->action)
@@ -92,13 +93,13 @@ void set5c_update(Entity *e) {
 }
 
 void set5c_event_check(Entity *e) {
-    Entity *linked = e->linkedEntity;
+    NPC_WORK_ *npc = (NPC_WORK_ *)e->linkedEntity; // the NPC slot that controls the actor
 
-    if (e->action == 0 || linked->unk_00[4] == 0) {
+    if (e->action == 0 || npc->scriptArg == 0) {
         return;
     }
-    e->action = linked->unk_00[4];
+    e->action = npc->scriptArg;
     e->subAction = 0;
-    linked->unk_00[4] = 0;
-    linked->unk_00[2] = 1;
+    npc->scriptArg = 0;
+    npc->waitFlag = 1;
 }

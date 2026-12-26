@@ -13,5 +13,5 @@ typedef struct Vars_waitset {
 void waitset(Entity *e) {
     e->action = 1;
     VARS(Vars_waitset, e)->waitTimer = 0x3c;
-    e->spriteSettings.b0 = 0;
+    e->spriteSettings.draw = 0;
 }

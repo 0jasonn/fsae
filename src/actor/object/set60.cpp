@@ -15,8 +15,8 @@ void Set60(Entity *e) {
 
 void set60_init(Entity *e) {
     e->action++;
-    e->spriteSettings.b0 = 1;
-    InitAnimationForceUpdate(e, e->unk_23);
+    e->spriteSettings.draw = 1;
+    InitAnimationForceUpdate(e, e->animIndex);
 }
 
 void set60_move(Entity *e) {
@@ -26,7 +26,7 @@ void set60_move(Entity *e) {
         UpdateAnimationSingleFrame(e);
     }
     if (e->type2 != 0) {
-        e->spriteSettings.b0 = e->spriteSettings.b0 ^ 1;
+        e->spriteSettings.draw = e->spriteSettings.draw ^ 1;
     }
     if (!(e->timer & 0x80)) {
         if (e->timer != 0) {

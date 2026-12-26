@@ -23,7 +23,7 @@ void set44_init(Entity *e) {
     }
     e->action = 1;
     e->speed = 0x80;
-    e->spriteSettings.b0 = 1;
+    e->spriteSettings.draw = 1;
     e->hitbox = set44Hitbox;
     nemoto_writecell(e);
     InitAnimationForceUpdate(e, 0);
@@ -106,7 +106,7 @@ void set44_move(Entity *e) {
         if (found != NULL) {
             ObjPosCopy(e, found);
         }
-        e->spriteSettings.b0 = 0;
+        e->spriteSettings.draw = 0;
         e->x.HALF.HI += set44MoveOffsets[e->direction >> 2];
         e->y.HALF.HI += set44MoveOffsets[(e->direction >> 2) + 1];
         nemoto_writecell(e);
@@ -124,10 +124,10 @@ void set44_reset(Entity *e) {
 
     e->timer--;
     if (e->timer != 0) {
-        e->spriteSettings.b0 ^= 1;
+        e->spriteSettings.draw ^= 1;
         return;
     }
-    e->spriteSettings.b0 = 1;
+    e->spriteSettings.draw = 1;
     e->action = 1;
     SetTileIndex(0x4009, v->cell, e->layer);
 }

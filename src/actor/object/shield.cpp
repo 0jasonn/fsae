@@ -13,8 +13,8 @@ void shieldMove(Entity *e) {
     if (owner->iframes == 0 || owner->iframes == 0x81) {
         owner->iframes = e->iframes;
         owner->baseDirection = e->baseDirection;
-        owner->unk_42 = e->unk_42;
-        e->unk_42 = 0;
+        owner->knockbackDuration = e->knockbackDuration;
+        e->knockbackDuration = 0;
         e->baseDirection = 0;
         e->iframes = 0;
     }
@@ -24,7 +24,7 @@ void shieldMove(Entity *e) {
             playerWork[e->type].unk_03 &= 0x7f;
             e->statusFlags = (owner->statusFlags + 1) | 0x20;
             func_02084320(e);
-        } else if ((e->contactFlags & 0x80) && e->contactedEntity->unk_1b != 0x2e) {
+        } else if ((e->contactFlags & 0x80) && e->contactedEntity->spriteIndex != 0x2e) {
             if (v->hitSoundTimer == 0) {
                 SoundReqClipped(owner, 0x1e);
                 v->hitSoundTimer = 8;
@@ -39,7 +39,7 @@ void shieldMove(Entity *e) {
     } else {
         e->timer = 0;
         playerWork[e->type].unk_03 = 0;
-        e->spriteSettings.b16 = 3;
+        e->spriteSettings.palette = 3;
         RemoveCheckSlot(e);
         e->statusFlags = 0;
         if (playerWork[e->type].weapon == e) {
@@ -48,17 +48,17 @@ void shieldMove(Entity *e) {
         PutObjWork(e);
         return;
     }
-    if (owner->unk_1b == 0) {
-        if (owner->unk_21 >= 0xd0 || owner->unk_21 < 0xa9) {
-            e->unk_21 = 0xff;
+    if (owner->spriteIndex == 0) {
+        if (owner->frameIndex >= 0xd0 || owner->frameIndex < 0xa9) {
+            e->frameIndex = 0xff;
         } else {
             SPRITE_FLIP(e)->flipX = SPRITE_FLIP(owner)->flipX;
             SPRITE_FLIP(e)->flipY = SPRITE_FLIP(owner)->flipY;
-            e->unk_21 = owner->unk_21 - 0xa9;
+            e->frameIndex = owner->frameIndex - 0xa9;
             e->frame = owner->frame;
-            e->unk_2f = owner->unk_2f;
+            e->frameFlip = owner->frameFlip;
         }
     } else {
-        e->unk_21 = 0xff;
+        e->frameIndex = 0xff;
     }
 }

@@ -20,7 +20,7 @@ extern const EntityFunc em05_actions[];
 
 // em05_damage (0x02038ce8): hit reaction of the em05 boss; the knockback table is em05_actions
 void em05_damage(Entity *e) {
-    if (e->unk_43 != 0) {
+    if (e->confusedTime != 0) {
         if (e->action == 2 || (e->type != 3 && e->action == 4)) {
             e->action++;
             e->timer = 0;
@@ -44,7 +44,7 @@ void em05_damage(Entity *e) {
 
 void em05_stop(Entity *e) {
     func_02084f54(e);
-    if (e->unk_43 == 0) {
+    if (e->confusedTime == 0) {
         e->poseId = V(e)->savedUnk3f;
     }
 }
@@ -53,8 +53,8 @@ void em05_init(Entity *e) {
     if (e->type != 0) {
         e->poseId = 9;
     }
-    e->spriteSettings.b0 = 1;
-    e->unk_2e = 6;
+    e->spriteSettings.draw = 1;
+    e->groundFxOffsetY = 6;
     V(e)->initHealth = e->health;
     e->hitbox = em05_hitbox;
     if (e->type == 3) {
@@ -241,7 +241,7 @@ void em0d_die(Entity *e) {
         if (UpdateGravity(e, 0x20000) != 0) {
             return;
         }
-        e->unk_43 = 0;
+        e->confusedTime = 0;
         VB(e)->jumpPhase++;
         VB(e)->jumpTimer = 0x1e0;
         e->statusFlags |= 0x80;
@@ -295,8 +295,8 @@ void Em06(Entity *e) {
     func_02084700(e);
     em06_actions[GetNextFunction(e)](e);
     ResolveCollisionLayer(e);
-    e->spriteSettings.b30 = 1;
-    e->spriteSettings.b14 = 1;
+    e->spriteSettings.oamPriority = 1;
+    e->spriteSettings.drawList = 1;
 }
 
 void em06_normal(Entity *e) {
@@ -308,8 +308,8 @@ void em06_knockback(Entity *e) {
 }
 
 void em06_init(Entity *e) {
-    e->spriteSettings.b0 = 1;
-    e->unk_2e = 0;
+    e->spriteSettings.draw = 1;
+    e->groundFxOffsetY = 0;
     e->hitbox = em06_hitbox;
     e->action++;
     e->direction = Random() & 0x1f;
@@ -344,8 +344,8 @@ void em07_damage(Entity *e) {
 }
 
 void em07_init(Entity *e) {
-    e->spriteSettings.b0 = 1;
-    e->unk_2e = 2;
+    e->spriteSettings.draw = 1;
+    e->groundFxOffsetY = 2;
     e->hitbox = em07_hitbox;
     VB(e)->lastHealth = e->health;
     InitAnimationForceUpdate(e, 0);
@@ -433,7 +433,7 @@ void em07_vanish(Entity *e) {
     }
     e->action++;
     e->timer = (Random() & 0x70) + 0x1e;
-    e->spriteSettings.b0 = 0;
+    e->spriteSettings.draw = 0;
 }
 
 void em07_hide(Entity *e) {
@@ -441,7 +441,7 @@ void em07_hide(Entity *e) {
         return;
     }
     e->action++;
-    e->spriteSettings.b0 = 1;
+    e->spriteSettings.draw = 1;
     InitAnimationForceUpdate(e, 5);
 }
 
@@ -510,10 +510,10 @@ void em08_normal(Entity *e) {
     if ((VB(e)->dyingTimer & 1) == 0) {
         return;
     }
-    if (e->spriteSettings.b16 == e->spriteSettings.b20) {
-        e->spriteSettings.b16 = 0xe;
+    if (e->spriteSettings.palette == e->spriteSettings.basePalette) {
+        e->spriteSettings.palette = 0xe;
     } else {
-        e->spriteSettings.b16 = e->spriteSettings.b20;
+        e->spriteSettings.palette = e->spriteSettings.basePalette;
     }
 }
 
@@ -560,14 +560,14 @@ void em08_buttobi(Entity *e) {
 }
 
 void em08_init(Entity *e) {
-    e->spriteSettings.b0 = 1;
-    e->unk_2e = 2;
+    e->spriteSettings.draw = 1;
+    e->groundFxOffsetY = 2;
     e->hitbox = em08_hitbox;
     e->action++;
     e->timer = 1;
     e->animationState = 0;
     VB(e)->flashTimer = 1;
-    e->unk_1a = 0;
+    e->carryFlags = 0;
     InitAnimationForceUpdate(e, 0);
 }
 
@@ -591,11 +591,11 @@ void em08_lift(Entity *e) {
 
 void em08_lift_init(Entity *e) {
     e->subAction = 1;
-    e->unk_5c = 0x3100;
+    e->collisionMask = 0x3100;
     Entity *player = playerWork[e->type2].entity;
     VB(e)->mirroredAnim = player->animationState;
     VB(e)->poseLatched = 0;
-    e->unk_2e = 0;
+    e->groundFxOffsetY = 0;
 }
 
 void em08_lift_move(Entity *e) {
@@ -610,7 +610,7 @@ void em08_lift_move(Entity *e) {
 }
 
 void em08_lift_throw(Entity *e) {
-    e->unk_2e = 2;
+    e->groundFxOffsetY = 2;
     if (VB(e)->poseLatched == 0) {
         VB(e)->poseLatched = 1;
         Entity *player = playerWork[e->type2].entity;
@@ -621,7 +621,7 @@ void em08_lift_throw(Entity *e) {
 
 void em08_lift_end(Entity *e) {
     piyoriSet(e);
-    e->unk_1a = 0;
+    e->carryFlags = 0;
 }
 
 void em08_piyori(Entity *e) {
@@ -633,14 +633,14 @@ void em08_piyori(Entity *e) {
 }
 
 void em08_jump(Entity *e) {
-    e->spriteSettings.b14 = 1;
-    e->spriteSettings.b30 = 1;
+    e->spriteSettings.drawList = 1;
+    e->spriteSettings.oamPriority = 1;
     if (UpdateGravity(e, 0x1800) != 0) {
         return;
     }
     e->action = 5;
-    e->spriteSettings.b14 = 2;
-    e->spriteSettings.b30 = 2;
+    e->spriteSettings.drawList = 2;
+    e->spriteSettings.oamPriority = 2;
     e->speed = 0x200;
     e->direction = (Random() & 0x18) + 4;
     em08_seqSet(e, 2);

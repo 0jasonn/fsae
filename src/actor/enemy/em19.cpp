@@ -27,20 +27,20 @@ void em19_normal(Entity *e) {
 }
 
 void em19_damage(Entity *e) {
-    if (e->unk_42 != 0 && e->action != 3 && e->action < 7) {
+    if (e->knockbackDuration != 0 && e->action != 3 && e->action < 7) {
         e->action = 3;
         e->timer = 0;
-        e->spriteSettings.b0 = 1;
+        e->spriteSettings.draw = 1;
         e->animationState = 2;
         InitAnimationForceUpdate(e, 2);
     }
-    if (VARS(Vars_em19, e)->lastHealth != e->health || e->unk_43 != 0) {
+    if (VARS(Vars_em19, e)->lastHealth != e->health || e->confusedTime != 0) {
         if (e->parent != NULL) {
             effectset(e->parent);
             e->parent->health = 0;
             e->parent = NULL;
-            if (e->unk_43 != 0) {
-                e->spriteSettings.b0 = 1;
+            if (e->confusedTime != 0) {
+                e->spriteSettings.draw = 1;
                 e->animationState = 2;
                 InitAnimationForceUpdate(e, 2);
             }
@@ -61,7 +61,7 @@ void em19_init(Entity *e) {
     u8 health;
     u16 pose;
     e->action = 1;
-    e->unk_2e = 2;
+    e->groundFxOffsetY = 2;
     e->hitbox = em19_hitbox;
     type = e->parent->type;
     health = e->health;
@@ -92,13 +92,13 @@ void em19_wait(Entity *e) {
             return;
         }
         e->action = 2;
-        e->spriteSettings.b0 = 1;
+        e->spriteSettings.draw = 1;
         e->animationState = 0;
         InitAnimationForceUpdate(e, 0);
     } else {
         u8 r = ((Em19DirQuery)CheckPlayerInLine)(e, 0xe);
         if ((r & 0x80) != 0) {
-            e->spriteSettings.b0 = 1;
+            e->spriteSettings.draw = 1;
             bgobj_moveset(e, r);
         }
     }
@@ -213,7 +213,7 @@ void em19_sitdown(Entity *e) {
 void em19_atafutainit(Entity *e) {
     e->action = 8;
     e->timer = 0xf;
-    e->spriteSettings.b0 = 1;
+    e->spriteSettings.draw = 1;
     e->poseId = 6;
     e->animationState = 2;
     InitAnimationForceUpdate(e, 2);

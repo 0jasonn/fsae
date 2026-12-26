@@ -17,15 +17,15 @@ void set20_init(Entity *e) {
         ResolveCollisionLayer(e);
     }
     e->action++;
-    e->spriteSettings.b0 = 1;
-    e->unk_2e = 0;
+    e->spriteSettings.draw = 1;
+    e->groundFxOffsetY = 0;
     e->statusFlags = 0x98;
     e->poseId = 0xb;
-    e->unk_40 = 0x16;
+    e->hurtType = 0x16;
     e->attackDamage = 10;
     e->attackKnockback = 0x10;
     e->hitbox = *(const void **)((const u8 *)set20_stateTable + 0x24);
-    e->unk_5c = 0x7ff;
+    e->collisionMask = 0x7ff;
     InitAnimationForceUpdate(e, 1);
     AddCheckSlot(e);
     EnqueueSFX(3);

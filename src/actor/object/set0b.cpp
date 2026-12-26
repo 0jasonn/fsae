@@ -20,8 +20,8 @@ void set0b_move(Entity *e) {
     e->x.HALF.HI = e->contactedEntity->x.HALF.HI;
     e->y.HALF.HI = e->contactedEntity->y.HALF.HI + 1;
     e->z.HALF.HI = 0x3c - 0x4f;
-    e->spriteSettings.b14 = 0;
-    e->spriteSettings.b30 = 1;
+    e->spriteSettings.drawList = 0;
+    e->spriteSettings.oamPriority = 1;
     set0b_itemAdd(e);
     e->action++;
 }

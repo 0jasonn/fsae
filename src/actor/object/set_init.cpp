@@ -10,7 +10,7 @@ void SetInit(Entity *e) {
     const u16 *rec;
     u16 colorInfo;
 
-    if (e->unk_19 & 1) {
+    if (e->flags & 1) {
         return;
     }
     rec = &setInitTable[e->objId * 3];
@@ -22,8 +22,8 @@ void SetInit(Entity *e) {
     }
     if (rec[0] != 0) {
         if (rec[0] & 0x8000) {
-            e->unk_20 = rec[0];
-            e->spriteSettings.b6 = (u8)((rec[0] & 0x300) >> 8);
+            e->tileLo = rec[0];
+            e->spriteSettings.tileHi = (u8)((rec[0] & 0x300) >> 8);
         } else {
             GetVGroup(e, rec[0]);
         }
@@ -31,52 +31,52 @@ void SetInit(Entity *e) {
     colorInfo = rec[1];
     if (colorInfo & 0x8000) {
         if (colorInfo != 0x80ff) {
-            e->spriteSettings.b20 = colorInfo;
-            e->spriteSettings.b16 = e->spriteSettings.b20;
+            e->spriteSettings.basePalette = colorInfo;
+            e->spriteSettings.palette = e->spriteSettings.basePalette;
         }
         if (gameState.unk_8e == 2) {
             if (e->objId == 0 || e->objId == 0xb) {
                 switch (e->type) {
                 case 1:
                 case 6:
-                    e->spriteSettings.b20 = 4;
-                    e->spriteSettings.b16 = e->spriteSettings.b20;
+                    e->spriteSettings.basePalette = 4;
+                    e->spriteSettings.palette = e->spriteSettings.basePalette;
                     break;
                 case 2:
                 case 8:
-                    e->spriteSettings.b20 = 3;
-                    e->spriteSettings.b16 = e->spriteSettings.b20;
+                    e->spriteSettings.basePalette = 3;
+                    e->spriteSettings.palette = e->spriteSettings.basePalette;
                     break;
                 case 3:
                 case 9:
-                    e->spriteSettings.b20 = 2;
-                    e->spriteSettings.b16 = e->spriteSettings.b20;
+                    e->spriteSettings.basePalette = 2;
+                    e->spriteSettings.palette = e->spriteSettings.basePalette;
                     break;
                 case 10:
-                    e->spriteSettings.b20 = 2;
-                    e->spriteSettings.b16 = e->spriteSettings.b20;
+                    e->spriteSettings.basePalette = 2;
+                    e->spriteSettings.palette = e->spriteSettings.basePalette;
                     break;
                 case 11:
-                    e->spriteSettings.b20 = 3;
-                    e->spriteSettings.b16 = e->spriteSettings.b20;
+                    e->spriteSettings.basePalette = 3;
+                    e->spriteSettings.palette = e->spriteSettings.basePalette;
                     break;
                 case 12:
-                    e->spriteSettings.b20 = 4;
-                    e->spriteSettings.b16 = e->spriteSettings.b20;
+                    e->spriteSettings.basePalette = 4;
+                    e->spriteSettings.palette = e->spriteSettings.basePalette;
                     break;
                 }
             }
-        } else if (gameState.unk_8e == 3 && e->objId == 1 && e->unk_20 != 0x60 && (e->type == 3 || e->type == 0x17)) {
-            e->spriteSettings.b20 = 5;
-            e->spriteSettings.b16 = e->spriteSettings.b20;
+        } else if (gameState.unk_8e == 3 && e->objId == 1 && e->tileLo != 0x60 && (e->type == 3 || e->type == 0x17)) {
+            e->spriteSettings.basePalette = 5;
+            e->spriteSettings.palette = e->spriteSettings.basePalette;
         }
     } else {
-        e->spriteSettings.b20 = GetObjColor(colorInfo);
-        e->spriteSettings.b16 = e->spriteSettings.b20;
+        e->spriteSettings.basePalette = GetObjColor(colorInfo);
+        e->spriteSettings.palette = e->spriteSettings.basePalette;
     }
-    e->unk_1b = rec[2];
-    e->unk_19 = 1;
-    e->unk_23 = 0;
-    e->unk_40 = 0x38;
+    e->spriteIndex = rec[2];
+    e->flags = 1;
+    e->animIndex = 0;
+    e->hurtType = 0x38;
     UpdateSpriteForCollisionLayer(e);
 }

@@ -33,14 +33,14 @@ void set01_init(Entity *e) {
         return;
     }
     e->action = 1;
-    e->spriteSettings.b0 = 1;
+    e->spriteSettings.draw = 1;
     if (e->timer != 0xff) {
         e->timer = (u32)e->timer % gameState.playerCount; // unsigned divide in the original
     }
     InitAnimationForceUpdate(e, 0);
     EnqueueSFX(5);
     if (e->type == 0x12) {
-        e->spriteSettings.b0 = 0;
+        e->spriteSettings.draw = 0;
         child = GetSetWork(0x20, 0, 0);
         if (child != NULL) {
             ObjPosCopy(e, child);

@@ -10,7 +10,7 @@
 //   0x020692a8 door_silver_init, 0x0206930c door_silver_wait, 0x02069378 door_silver_vanish,
 //   0x020693fc door_silver_fade
 
-// Start positions of the silver doors: three s16 per door type (x, y, value stored in unk_21). Shared with key.cpp.
+// Start positions of the silver doors: three s16 per door type (x, y, value stored in frameIndex). Shared with key.cpp.
 extern s16 data_02115c78[];
 extern const u8 data_02115be2[]; // (x, y) pairs indexed by type2
 extern EntityFunc set31TypeTable[];
@@ -28,13 +28,13 @@ void door_silver(Entity *e) {
 // per-type position table.
 void door_silver_init(Entity *e) {
     e->action++;
-    e->spriteSettings.b30 = 2;
-    e->spriteSettings.b14 = 2;
-    e->spriteSettings.b0 = 2;
+    e->spriteSettings.oamPriority = 2;
+    e->spriteSettings.drawList = 2;
+    e->spriteSettings.draw = 2;
     s16 *row = &data_02115c78[e->type * 3];
     e->x.HALF.HI = row[0];
     e->y.HALF.HI = row[1];
-    e->unk_21 = row[2];
+    e->frameIndex = row[2];
 }
 
 void door_silver_wait(Entity *e) {
@@ -62,7 +62,7 @@ void door_silver_vanish(Entity *e) {
     }
     e->action++;
     *(u32 *)&e->spriteSettings &= ~0xc00;
-    e->spriteSettings.b0 = 0;
+    e->spriteSettings.draw = 0;
     e->x.HALF.HI = data_02115be2[e->type2 * 2];
     e->y.HALF.HI = data_02115be2[e->type2 * 2 + 1];
     effectState.progress = 4;

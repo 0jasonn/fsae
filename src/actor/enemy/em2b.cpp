@@ -27,7 +27,7 @@ void Em2b(Entity *e) {
 
 void em2b_init(Entity *e) {
     e->subtimer = Random();
-    e->unk_2e = 6;
+    e->groundFxOffsetY = 6;
     e->hitbox = em2b_hitbox;
     V(e)->startX = e->x.HALF.HI;
     V(e)->startY = e->y.HALF.HI;
@@ -35,7 +35,7 @@ void em2b_init(Entity *e) {
     em2b_getNextInfo(e);
     InitAnimationForceUpdate(e, 0);
     e->action = 1;
-    e->spriteSettings.b0 = 1;
+    e->spriteSettings.draw = 1;
 }
 
 void em2b_move(Entity *e) {

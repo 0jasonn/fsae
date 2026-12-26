@@ -13,7 +13,7 @@ void effect_cave2_move(Entity *e) {
     u8 timer;
 
     if (e->subtimer == 0) {
-        e->spriteSettings.b0 = 1;
+        e->spriteSettings.draw = 1;
     } else {
         e->subtimer--;
         return;

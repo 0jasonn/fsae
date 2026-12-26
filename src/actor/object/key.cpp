@@ -7,7 +7,7 @@ extern EntityFunc kumo0Table[];        // kumo0Table
 extern EntityFunc keyKazanTable[];     // keyKazanTable
 extern s16 data_02115c78[];           // shared with door_silver_init, [type][3] flat
 extern s16 kumo0InitTable[];          // kumo0InitTable, [type][3] flat
-extern const u8 keyInitUnk21Table[];         // keyInitUnk21Table, indexed by type2
+extern const u8 key_frameIndexByType[];         // key_frameIndexByType, indexed by type2
 extern u8 keyInitBankTable[];          // keyInitBankTable, indexed by type2
 extern const s16 trigTable[];
 #include "engine/effect_state.h"
@@ -24,13 +24,13 @@ void key_silver(Entity *e) {
     }
     nextAction = action + 1;
     e->action = nextAction;
-    e->spriteSettings.b0 = 2;
-    e->spriteSettings.b30 = 0;
-    e->spriteSettings.b14 = 1;
+    e->spriteSettings.draw = 2;
+    e->spriteSettings.oamPriority = 0;
+    e->spriteSettings.drawList = 1;
     pos = data_02115c78 + e->type * 3;
     e->x.HALF.HI = pos[0];
     e->y.HALF.HI = pos[1];
-    e->unk_21 = pos[2];
+    e->frameIndex = pos[2];
 }
 
 // key_plate, 0x02069630
@@ -45,13 +45,13 @@ void key_plate_init(Entity *e) {
     s16 *pos;
     nextAction = action + 1;
     e->action = nextAction;
-    e->spriteSettings.b30 = 0;
-    e->spriteSettings.b14 = 0;
-    e->spriteSettings.b0 = 2;
+    e->spriteSettings.oamPriority = 0;
+    e->spriteSettings.drawList = 0;
+    e->spriteSettings.draw = 2;
     pos = data_02115c78 + e->type * 3;
     e->x.HALF.HI = pos[0];
     e->y.HALF.HI = pos[1];
-    e->unk_21 = pos[2];
+    e->frameIndex = pos[2];
 }
 
 // plate_appear, 0x020696a8
@@ -91,12 +91,12 @@ void kumo0(Entity *e) {
 void kumo0_init(Entity *e) {
     u8 nextAction = e->action + 1;
     e->action = nextAction;
-    e->spriteSettings.b0 = 2;
-    e->spriteSettings.b30 = 3;
-    e->spriteSettings.b14 = 3;
+    e->spriteSettings.draw = 2;
+    e->spriteSettings.oamPriority = 3;
+    e->spriteSettings.drawList = 3;
     e->direction = 8;
     e->speed = (Random() & 0x3f) + 0x40;
-    e->unk_21 = kumo0InitTable[e->type * 3];
+    e->frameIndex = kumo0InitTable[e->type * 3];
 }
 
 // kumo0_move, 0x020697ac
@@ -125,23 +125,23 @@ void key_pos_set(Entity *e) {
 void key_init(Entity *e) {
     Vars_Key *v = VARS(Vars_Key, e);
     e->action++;
-    e->unk_1b = 0x8d;
-    e->unk_21 = keyInitUnk21Table[e->type2];
-    e->unk_20 = 0x30;
-    e->spriteSettings.b0 = 2;
-    e->spriteSettings.b30 = 0;
-    e->spriteSettings.b14 = 0;
-    e->spriteSettings.b6 = 2;
+    e->spriteIndex = 0x8d;
+    e->frameIndex = key_frameIndexByType[e->type2];
+    e->tileLo = 0x30;
+    e->spriteSettings.draw = 2;
+    e->spriteSettings.oamPriority = 0;
+    e->spriteSettings.drawList = 0;
+    e->spriteSettings.tileHi = 2;
     switch (effectState.selection) {
     case 0:
-        e->spriteSettings.b16 = 0xb;
+        e->spriteSettings.palette = 0xb;
         break;
     case 1:
         CgLoad(0x24);
-        e->spriteSettings.b16 = keyInitBankTable[e->type2] + 0xb;
+        e->spriteSettings.palette = keyInitBankTable[e->type2] + 0xb;
         break;
     case 2:
-        e->spriteSettings.b16 = 0xc;
+        e->spriteSettings.palette = 0xc;
         break;
     }
     e->timer = e->type2 * 0x15 + 0x3c;

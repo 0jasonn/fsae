@@ -51,7 +51,7 @@ void em2c_type0(Entity *e) {
         return;
     }
     e->frame = 0;
-    e->unk_28 += Random() & 0x38;
+    e->frameDuration += Random() & 0x38;
 }
 
 void em2c_type0_init_033378(Entity *e) {
@@ -61,10 +61,10 @@ void em2c_type0_init_033378(Entity *e) {
     }
     e->action = 1;
     e->timer = 0x1e;
-    e->spriteSettings.b0 = 1;
+    e->spriteSettings.draw = 1;
     e->hitbox = em2c_hitbox;
-    e->unk_6a = 1;
-    e->unk_5e.b0 = 0;
+    e->deathType = 1;
+    e->drawFlags.sortPriority = 0;
     InitAnimationForceUpdate(e, 0);
     mapState.target = e;
     CockpitOff();
@@ -204,13 +204,13 @@ void em2c_type1(Entity *e) {
 void em2c_type1_init_033744(Entity *e) {
     e->action = 1;
     e->timer = 0x20;
-    e->spriteSettings.b0 = 1;
+    e->spriteSettings.draw = 1;
     e->speed = 0x80;
     e->direction = ((V(e)->side ^ 1) << 4) + 8;
     e->x.HALF.HI = e->x.HALF.HI + em2c_restXOffsets[V(e)->side];
-    e->unk_1a = 1;
+    e->carryFlags = 1;
     e->hitbox = data_020d0ef2;
-    e->unk_5e.b0 = 0;
+    e->drawFlags.sortPriority = 0;
     if (em2c_leverTimers[V(e)->side] != 0) {
         em2c_leverTimers[V(e)->side] = 0;
     }
@@ -301,10 +301,10 @@ void em2c_type1_move(Entity *e) {
 void em2c_type1_vanish(Entity *e) {
     if (--e->timer == 0) {
         e->action = 5;
-        e->spriteSettings.b0 = 0;
+        e->spriteSettings.draw = 0;
         return;
     }
-    e->spriteSettings.b0 ^= 1;
+    e->spriteSettings.draw ^= 1;
 }
 
 void em2c_type1_wait_033b38(Entity *e) {
@@ -314,7 +314,7 @@ void em2c_type1_wait_033b38(Entity *e) {
     e->action = 1;
     e->timer = 0x20;
     e->speed = 0x80;
-    e->spriteSettings.b0 = 1;
+    e->spriteSettings.draw = 1;
     e->direction = ((V(e)->side ^ 1) << 4) + 8;
     e->x.HALF.HI = e->parent->x.HALF.HI + em2c_restXOffsets[V(e)->side];
 }
@@ -323,8 +323,8 @@ void em2c_type2(Entity *e) {
     if (e->parent->health != 0) {
         if (e->action == 0) {
             e->action = 1;
-            e->spriteSettings.b0 = 1;
-            e->unk_5e.b0 = 1;
+            e->spriteSettings.draw = 1;
+            e->drawFlags.sortPriority = 1;
             InitAnimationForceUpdate(e, 0x13);
         }
         if (e->type2 >> 4) {
@@ -344,7 +344,7 @@ void em2c_type2(Entity *e) {
 void em2c_type3(Entity *e) {
     if (e->action == 0) {
         e->action = 1;
-        e->unk_5e.b0 = 1;
+        e->drawFlags.sortPriority = 1;
         return;
     }
     BOOL alive = FALSE;
@@ -383,8 +383,8 @@ void em2c_type3(Entity *e) {
 void em2c_type4(Entity *e) {
     if (e->action == 0) {
         e->action = 1;
-        e->spriteSettings.b0 = 1;
-        e->unk_5e.b0 = 1;
+        e->spriteSettings.draw = 1;
+        e->drawFlags.sortPriority = 1;
         InitAnimationForceUpdate(e, 0x13);
     }
     if (--e->timer != 0) {

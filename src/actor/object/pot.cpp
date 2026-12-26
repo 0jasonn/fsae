@@ -23,11 +23,11 @@ void pot_init(Entity *e) {
     e->hitbox = pot_hitbox;
     e->speed = 0x80;
     e->y.HALF.HI -= 1;
-    e->unk_1a = 0;
-    e->unk_1b = 0xb;
-    e->spriteSettings.b0 = 1;
-    e->spriteSettings.b6 = 3;
-    e->unk_20 = 0xf0;
+    e->carryFlags = 0;
+    e->spriteIndex = 0xb;
+    e->spriteSettings.draw = 1;
+    e->spriteSettings.tileHi = 3;
+    e->tileLo = 0xf0;
     InitAnimationForceUpdate(e, 5);
     bg = (BG_BUFF_ *)GetBgBuffAdrs(e->layer);
     VARS(Vars_Pot, e)->savedCell = bg->screen[MAP_CELL_INDEX(e->x.HALF.HI, e->y.HALF.HI)];

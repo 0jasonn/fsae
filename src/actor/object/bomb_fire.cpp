@@ -13,20 +13,20 @@ void bombFire(Entity *e) {
         u8 pri = 9;
         u8 pal = 0xce;
         e->action++;
-        e->spriteSettings.b0 = 1;
-        e->spriteSettings.b6 = 3;
-        e->unk_20 = pal;
-        e->spriteSettings.b20 = 0;
-        e->spriteSettings.b16 = e->spriteSettings.b20;
-        e->unk_1b = pri;
+        e->spriteSettings.draw = 1;
+        e->spriteSettings.tileHi = 3;
+        e->tileLo = pal;
+        e->spriteSettings.basePalette = 0;
+        e->spriteSettings.palette = e->spriteSettings.basePalette;
+        e->spriteIndex = pri;
         InitAnimationForceUpdate(e, 6);
     }
     UpdateAnimationSingleFrame(e);
     e->x.WORD = parent->x.WORD;
     e->y.WORD = parent->y.WORD + 1;
     e->z.WORD = parent->z.WORD;
-    e->spriteSettings.b14 = parent->spriteSettings.b14;
-    e->spriteSettings.b30 = parent->spriteSettings.b30;
+    e->spriteSettings.drawList = parent->spriteSettings.drawList;
+    e->spriteSettings.oamPriority = parent->spriteSettings.oamPriority;
     old = e->timer;
     e->timer = old - 1;
     if (old == 0) {

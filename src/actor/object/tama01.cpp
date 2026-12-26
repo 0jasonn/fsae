@@ -19,13 +19,13 @@ void Tama01(Entity *e) {
 void tama01_init(Entity *e) {
     e->action = e->action + 1;
     e->timer = 8;
-    e->spriteSettings.b0 = 1;
+    e->spriteSettings.draw = 1;
     e->hitbox = data_020dcb74;
     InitAnimationForceUpdate(e, 0);
 }
 
 // tama01_move0, 0x0207dfd8. Counts the timer down and advances the action at zero. Every second frame toggles the
-// sprite bit b16, then moves the actor.
+// sprite palette, then moves the actor.
 void tama01_move0(Entity *e) {
     e->timer = e->timer - 1;
     if (e->timer == 0) {
@@ -34,7 +34,7 @@ void tama01_move0(Entity *e) {
     UpdateAnimationSingleFrame(e);
     if ((e->frame & 1) != 0) {
         e->frame = 0;
-        e->spriteSettings.b16 = e->spriteSettings.b16 ^ 1;
+        e->spriteSettings.palette = e->spriteSettings.palette ^ 1;
     }
     MoveDir(e);
     UpdateCollisionLayer(e);
@@ -45,7 +45,7 @@ void tama01_move1(Entity *e) {
     UpdateAnimationSingleFrame(e);
     if ((e->frame & 1) != 0) {
         e->frame = 0;
-        e->spriteSettings.b16 = e->spriteSettings.b16 ^ 1;
+        e->spriteSettings.palette = e->spriteSettings.palette ^ 1;
     }
     func_0208b668(e);
     UpdateCollisionLayer(e);

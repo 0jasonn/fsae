@@ -13,15 +13,15 @@
 
 void rupee_init(Entity *e) {
     e->action++;
-    e->spriteSettings.b14 = 0;
-    e->spriteSettings.b30 = 0;
+    e->spriteSettings.drawList = 0;
+    e->spriteSettings.oamPriority = 0;
 }
 
 void rupee_move(Entity *e, s8 dx, u32 divisor) {
-    e->spriteSettings.b0 = 2;
+    e->spriteSettings.draw = 2;
     e->x.HALF.HI = e->parent->x.HALF.HI + dx - 1;
     e->y.HALF.HI = e->parent->y.HALF.HI + 4;
-    if (e->parent->unk_23 >= 7) {
+    if (e->parent->animIndex >= 7) {
         e->y.HALF.HI += 5;
     }
     InitAnimationForceUpdate(e, (VPLATE(e->parent)->count / divisor) % 10 + 0xc);

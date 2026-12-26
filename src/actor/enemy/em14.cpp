@@ -20,7 +20,7 @@ void em14_damage(Entity *e) {
 
 void em14_stop(Entity *e) {
     func_02084f54(e);
-    if (e->unk_43 == 0) {
+    if (e->confusedTime == 0) {
         e->z.HALF.HI = -2;
     }
 }
@@ -29,7 +29,7 @@ void em14_init(Entity *e) {
     e->action = 1;
     e->z.HALF.HI = -2;
     V(e)->waitFrames = (u16)((e->timer + 1) * 30);
-    e->unk_2e = 5;
+    e->groundFxOffsetY = 5;
     e->hitbox = em14_hitbox;
 }
 
@@ -93,7 +93,7 @@ void em14_vanish(Entity *e) {
     }
     e->action = 7;
     V(e)->waitTimer = V(e)->waitFrames;
-    e->spriteSettings.b0 = 0;
+    e->spriteSettings.draw = 0;
 }
 
 void em14_wait(Entity *e) {

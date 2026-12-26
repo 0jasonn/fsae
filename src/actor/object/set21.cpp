@@ -22,20 +22,20 @@ void set21_init(Entity *e) {
     u8 i;
     u8 count;
 
-    e->spriteSettings.b0 = 1;
-    e->unk_1b = 0xb;
+    e->spriteSettings.draw = 1;
+    e->spriteIndex = 0xb;
     e->hitbox = data_02115ad8;
-    e->spriteSettings.b16 = Cockpit_GetTableByte(e->type);
+    e->spriteSettings.palette = Cockpit_GetTableByte(e->type);
     if (e->type2 != 0) {
         if (e->type == 0xff) {
-            e->spriteSettings.b6 = 2;
-            e->unk_20 = 0xe8;
+            e->spriteSettings.tileHi = 2;
+            e->tileLo = 0xe8;
         } else {
-            e->spriteSettings.b6 = 2;
-            e->unk_20 = ItemRegist(e->type);
+            e->spriteSettings.tileHi = 2;
+            e->tileLo = ItemRegist(e->type);
         }
-        e->spriteSettings.b14 = 1;
-        e->spriteSettings.b30 = 1;
+        e->spriteSettings.drawList = 1;
+        e->spriteSettings.oamPriority = 1;
         e->timer = 0x3c;
         InitAnimationForceUpdate(e, 0);
     } else {
@@ -63,7 +63,7 @@ void set21_init(Entity *e) {
                 }
             }
         }
-        e->spriteSettings.b6 = 2;
+        e->spriteSettings.tileHi = 2;
         func_02085fac(e);
         InitAnimationForceUpdate(e, 3);
     }
@@ -82,8 +82,8 @@ void set21_move(Entity *e) {
         }
         return;
     }
-    e->unk_20 = ItemRegist(e->type);
-    if (e->unk_47 == 0) {
+    e->tileLo = ItemRegist(e->type);
+    if (e->interactPlayer == 0) {
         return;
     }
     obj = GetObjWork();
@@ -92,24 +92,24 @@ void set21_move(Entity *e) {
         obj->objId = 0x21;
         obj->objKind = 6;
         obj->type2 = 1;
-        obj->x.HALF.HI = playerWork[e->unk_47 - 1].entity->x.HALF.HI;
-        obj->y.WORD = playerWork[e->unk_47 - 1].entity->y.WORD + 1;
+        obj->x.HALF.HI = playerWork[e->interactPlayer - 1].entity->x.HALF.HI;
+        obj->y.WORD = playerWork[e->interactPlayer - 1].entity->y.WORD + 1;
         obj->z.HALF.HI = -20;
         obj->layer = e->layer;
-        obj->spriteSettings.b30 = e->spriteSettings.b30;
-        VARS(Vars_Set21, obj)->player = e->unk_47 - 1;
+        obj->spriteSettings.oamPriority = e->spriteSettings.oamPriority;
+        VARS(Vars_Set21, obj)->player = e->interactPlayer - 1;
         RegistObjWork(6, obj);
     }
-    playerWork[e->unk_47 - 1].state = 8;
-    playerWork[e->unk_47 - 1].stateTimer = 1;
-    playerWork[e->unk_47 - 1].unk_0b &= 0x7f;
-    playerWork[e->unk_47 - 1].statusFlags |= 1;
-    e->timer = playerWork[e->unk_47 - 1].heldItem;
-    playerWork[e->unk_47 - 1].heldItem = e->type;
-    gameState.heldItems[playerWork[e->unk_47 - 1].entity->type] = e->type;
-    itemget_message(playerWork[e->unk_47 - 1].entity);
+    playerWork[e->interactPlayer - 1].state = 8;
+    playerWork[e->interactPlayer - 1].stateTimer = 1;
+    playerWork[e->interactPlayer - 1].unk_0b &= 0x7f;
+    playerWork[e->interactPlayer - 1].statusFlags |= 1;
+    e->timer = playerWork[e->interactPlayer - 1].heldItem;
+    playerWork[e->interactPlayer - 1].heldItem = e->type;
+    gameState.heldItems[playerWork[e->interactPlayer - 1].entity->type] = e->type;
+    itemget_message(playerWork[e->interactPlayer - 1].entity);
     e->type = e->timer;
-    e->spriteSettings.b16 = Cockpit_GetTableByte(e->type);
-    e->spriteSettings.b20 = e->spriteSettings.b16;
-    e->unk_47 = 0;
+    e->spriteSettings.palette = Cockpit_GetTableByte(e->type);
+    e->spriteSettings.basePalette = e->spriteSettings.palette;
+    e->interactPlayer = 0;
 }

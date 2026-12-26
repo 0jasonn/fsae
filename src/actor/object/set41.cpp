@@ -26,12 +26,12 @@ void set41_init(Entity *e) {
     if (e->type & 7) {
         e->action = 1;
     } else {
-        e->spriteSettings.b0 = 1;
+        e->spriteSettings.draw = 1;
         func_02085fac(e);
         e->action = 3;
     }
-    e->spriteSettings.b4 = 1;
-    e->unk_2e = 4;
+    e->spriteSettings.shadowType = 1;
+    e->groundFxOffsetY = 4;
     e->z.HALF.HI -= 1;
     e->hitbox = set41Hitbox;
     v->typeBits = ParseTypeBits(e->type2);
@@ -83,7 +83,7 @@ void set41_appear(Entity *e) {
         return;
     }
     e->action++;
-    e->spriteSettings.b0 = 1;
+    e->spriteSettings.draw = 1;
     func_02085fac(e);
 }
 
@@ -105,17 +105,17 @@ void set41_move(Entity *e) {
     void *app;
 
     UpdateAnimationSingleFrame(e);
-    if (e->unk_47 != 0) {
+    if (e->interactPlayer != 0) {
         app = KnifeApp_getInstance();
-        if (KnifeApp_isWirelessMode(app) == 0 && e->unk_47 == 2) {
+        if (KnifeApp_isWirelessMode(app) == 0 && e->interactPlayer == 2) {
             if (*Knife_Single_SinglePlay_GetInstance() == 0) {
-                playerWork[e->unk_47 - 1].unk_0b = 0;
-                e->unk_47 = 0;
+                playerWork[e->interactPlayer - 1].unk_0b = 0;
+                e->interactPlayer = 0;
                 return;
             }
         }
 
-        player = playerWork[e->unk_47 - 1].entity;
+        player = playerWork[e->interactPlayer - 1].entity;
         em12_typeMasks[e->areaIndex] |= flagBits[e->unk_16];
         facing = GetFacingDirection(e, player);
         if ((facing & 0xf) != 0) {
@@ -129,7 +129,7 @@ void set41_move(Entity *e) {
             MessageRequest(VARS(Vars_Set41Move, e)->messageId);
             e->subtimer = 1;
         }
-        e->unk_47 = 0;
+        e->interactPlayer = 0;
         player->iframes = 0xf8;
         return;
     }

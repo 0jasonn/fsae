@@ -12,20 +12,20 @@ void beam_init(Entity *e) {
 
     owner = playerWork[e->type].entity;
     ObjPosCopy(owner, e);
-    e->spriteSettings.b0 = 1;
+    e->spriteSettings.draw = 1;
     e->attackKnockback = 0xc;
     e->statusFlags = owner->statusFlags + 1;
-    e->unk_5c = owner->unk_5c;
+    e->collisionMask = owner->collisionMask;
     e->hitbox = beam_hitbox;
-    e->unk_40 = 0x23;
+    e->hurtType = 0x23;
     e->poseId = 0x46;
     e->action++;
     e->speed = 0x380;
-    e->unk_20 = 0;
-    e->spriteSettings.b6 = 3;
-    e->spriteSettings.b16 = 1;
+    e->tileLo = 0;
+    e->spriteSettings.tileHi = 3;
+    e->spriteSettings.palette = 1;
     layer = e->layer;
-    e->unk_1b = 0x7f;
+    e->spriteIndex = 0x7f;
     if ((layer & 0xc000) == 0x8000) {
         e->type2 = 1;
     }

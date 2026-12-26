@@ -57,9 +57,9 @@ void Bomb(Entity *e) {
                             FreeAffineSlot(e);
                             e->action = 3;
                             e->hitbox = data_020ce4fc;
-                            e->unk_2e = 0;
+                            e->groundFxOffsetY = 0;
                             e->timer = 0xf;
-                            e->spriteSettings.b0 = 0;
+                            e->spriteSettings.draw = 0;
                             child = GetObjWork();
                             if (child != NULL) {
                                 child->objId = 0x20;
@@ -69,7 +69,7 @@ void Bomb(Entity *e) {
                                 child->y.WORD = e->y.WORD;
                                 child->z.WORD = e->z.WORD;
                                 child->layer = e->layer;
-                                child->spriteSettings.b30 = e->spriteSettings.b30;
+                                child->spriteSettings.oamPriority = e->spriteSettings.oamPriority;
                                 RegistObjWork(6, child);
                             }
                             TaimatuIgnition(e, 3);
@@ -91,9 +91,9 @@ void Bomb(Entity *e) {
 void bomb_init(Entity *e) {
     Entity *child;
 
-    e->spriteSettings.b0 = 1;
+    e->spriteSettings.draw = 1;
     e->action++;
-    e->unk_2e = 4;
+    e->groundFxOffsetY = 4;
     if (e->type == 0xff) {
         e->timer = 0xf;
     } else if (e->type == 0xfe) {
@@ -102,18 +102,18 @@ void bomb_init(Entity *e) {
     } else {
         e->timer = 0xf0;
     }
-    e->unk_40 = 0x16;
+    e->hurtType = 0x16;
     e->attackDamage = 8;
     e->attackKnockback = 0xc;
     e->statusFlags = 8;
     e->hitbox = bomb_hitbox;
     e->poseId = 0xb;
-    e->unk_20 = 0xce;
-    e->spriteSettings.b6 = 3;
-    e->spriteSettings.b20 = 1;
-    e->spriteSettings.b16 = e->spriteSettings.b20;
-    e->unk_1b = 9;
-    e->unk_1a = 0;
+    e->tileLo = 0xce;
+    e->spriteSettings.tileHi = 3;
+    e->spriteSettings.basePalette = 1;
+    e->spriteSettings.palette = e->spriteSettings.basePalette;
+    e->spriteIndex = 9;
+    e->carryFlags = 0;
     InitAnimationForceUpdate(e, 5);
     child = GetObjWork();
     if (child != NULL) {
@@ -151,19 +151,19 @@ void bomb_throw_init(Entity *e) {
     e->subAction++;
     if (e->timer == 0 && e->subtimer == 0) {
         e->timer = 0xf0;
-        e->unk_40 = 0x16;
+        e->hurtType = 0x16;
         e->attackDamage = 0xa;
         e->attackKnockback = 0xc;
         e->statusFlags = 8;
         e->hitbox = bomb_hitbox;
         e->poseId = 0xb;
-        e->unk_20 = 0xce;
-        e->spriteSettings.b0 = 1;
-        e->spriteSettings.b6 = 3;
-        e->spriteSettings.b20 = 1;
-        e->spriteSettings.b16 = e->spriteSettings.b20;
-        e->unk_1b = 9;
-        e->unk_1a = 0;
+        e->tileLo = 0xce;
+        e->spriteSettings.draw = 1;
+        e->spriteSettings.tileHi = 3;
+        e->spriteSettings.basePalette = 1;
+        e->spriteSettings.palette = e->spriteSettings.basePalette;
+        e->spriteIndex = 9;
+        e->carryFlags = 0;
         InitAnimationForceUpdate(e, 5);
         child = GetObjWork();
         if (child != NULL) {
@@ -178,14 +178,14 @@ void bomb_throw_init(Entity *e) {
     CopyPosition(e, tmpl);
 }
 
-// Clears the throw flag (unk_2e), set when the bomb is not thrown.
+// Clears groundFxOffsetY (no shadow or ripple), used when the bomb is not thrown.
 void bomb_clearThrowFlag(Entity *e) {
-    e->unk_2e = 0;
+    e->groundFxOffsetY = 0;
 }
 
-// Sets the throw flag (unk_2e) to 4 when the throw starts.
+// Sets groundFxOffsetY to 4 when the throw starts, which also turns the shadow on.
 void bomb_setThrowFlag4(Entity *e) {
-    e->unk_2e = 4;
+    e->groundFxOffsetY = 4;
 }
 
 // End of a throw: steps the action back, resets the subaction and caps the timer at 0x3c.

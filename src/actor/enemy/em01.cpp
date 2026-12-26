@@ -15,8 +15,8 @@ void Em01(Entity *e) {
     func_02084700(e);
     em01_actions[GetNextFunction(e)](e);
     ResolveCollisionLayer(e);
-    e->spriteSettings.b30 = 1;
-    e->spriteSettings.b14 = 1;
+    e->spriteSettings.oamPriority = 1;
+    e->spriteSettings.drawList = 1;
 }
 
 void em01_normal(Entity *e) {
@@ -26,9 +26,9 @@ void em01_normal(Entity *e) {
 void em01_init(Entity *e) {
     u8 nextAction;
 
-    e->spriteSettings.b0 = 1;
-    e->spriteSettings.b14 = 1;
-    e->unk_2e = 2;
+    e->spriteSettings.draw = 1;
+    e->spriteSettings.drawList = 1;
+    e->groundFxOffsetY = 2;
     e->hitbox = em01_hitbox;
     e->animationState = 0;
     InitAnimationForceUpdate(e, 0);

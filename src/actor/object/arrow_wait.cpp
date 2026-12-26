@@ -14,7 +14,7 @@ extern const EntityFunc beam_stateTable[];
 // Arrow waiting for its timer: animates, and removes the object when the timer runs out.
 void arrow_wait(Entity *e) {
     if (e->timer < 0xf) {
-        InitAnimationForceUpdate(e, e->unk_23);
+        InitAnimationForceUpdate(e, e->animIndex);
     } else {
         UpdateAnimationSingleFrame(e);
     }

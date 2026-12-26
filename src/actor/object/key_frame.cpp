@@ -11,7 +11,7 @@
 extern const u8 keyFrameBaseTable[];   // keyFrameBaseTable
 extern const u8 keyTypeMaskTable[];    // keyTypeMaskTable
 extern const u8 keyTypeShiftTable[];   // keyTypeShiftTable
-extern const u8 keyTypeUnk21Table[];   // keyTypeUnk21Table
+extern const u8 keyTypeFrameIndexTable[];   // keyTypeFrameIndexTable
 extern const u8 keyTypeBankTable[];    // keyTypeBankTable, indexed by bank value or cb0 + 4
 extern u8 keyTypeFlags[];              // keyTypeFlags, rows of 8 indexed by type2
 
@@ -21,9 +21,9 @@ void key_frame(Entity *e) {
     switch (action) {
     case 0:
         e->action = action + 1;
-        e->unk_5e.b0 = 0;
-        e->spriteSettings.b14 = 1;
-        e->spriteSettings.b30 = 1;
+        e->drawFlags.sortPriority = 0;
+        e->spriteSettings.drawList = 1;
+        e->spriteSettings.oamPriority = 1;
         key_child_set(e);
         /* fall through */
     case 1:
@@ -31,7 +31,7 @@ void key_frame(Entity *e) {
     default:
         return;
     }
-    e->unk_21 = gameState.playerCount + keyFrameBaseTable[KNIFE_CURSOR_INDEX()] - 2;
+    e->frameIndex = gameState.playerCount + keyFrameBaseTable[KNIFE_CURSOR_INDEX()] - 2;
     e->x.HALF.HI = e->parent->x.HALF.HI + 0x1c;
     e->y.HALF.HI = e->parent->y.HALF.HI - 8;
     if (KNIFE_CURSOR_INDEX() == 4 || KNIFE_CURSOR_INDEX() == 5) {
@@ -46,16 +46,16 @@ void key_child(Entity *e) {
     switch (action) {
     case 0:
         e->action = action + 1;
-        e->spriteSettings.b14 = 1;
-        e->unk_5e.b0 = 1;
-        e->spriteSettings.b30 = 1;
+        e->spriteSettings.drawList = 1;
+        e->drawFlags.sortPriority = 1;
+        e->spriteSettings.oamPriority = 1;
         /* fall through */
     case 1:
         break;
     default:
         return;
     }
-    e->spriteSettings.b0 = e->parent->spriteSettings.b0;
+    e->spriteSettings.draw = e->parent->spriteSettings.draw;
     e->x.HALF.HI = e->parent->x.HALF.HI + 0xa + e->type2 * 0xb;
     e->y.HALF.HI = e->parent->y.HALF.HI + 0x10;
     key_type_set(e);
@@ -74,7 +74,7 @@ void key_child_set(Entity *e) {
 
 extern const u8 keyTypeMaskTable[];
 extern const u8 keyTypeShiftTable[];
-extern const u8 keyTypeUnk21Table[];
+extern const u8 keyTypeFrameIndexTable[];
 extern const u8 keyTypeBankTable[];
 extern u8 keyTypeFlags[];
 
@@ -87,10 +87,10 @@ void key_type_set(Entity *e) {
 
     u8 m = keyTypeMaskTable[KNIFE_CURSOR_INDEX()]; u8 k = keyTypeFlags[e->type2 * 8]; flags = k & m;
     if (flags == 0) {
-        e->spriteSettings.b0 = 0;
+        e->spriteSettings.draw = 0;
         return;
     }
     flags >>= keyTypeShiftTable[KNIFE_CURSOR_INDEX()];
-    e->unk_21 = keyTypeUnk21Table[KNIFE_CURSOR_INDEX()];
-    e->spriteSettings.b16 = (flags != 3) ? keyTypeBankTable[flags] : keyTypeBankTable[KNIFE_CURSOR_INDEX() + 4];
+    e->frameIndex = keyTypeFrameIndexTable[KNIFE_CURSOR_INDEX()];
+    e->spriteSettings.palette = (flags != 3) ? keyTypeBankTable[flags] : keyTypeBankTable[KNIFE_CURSOR_INDEX() + 4];
 }

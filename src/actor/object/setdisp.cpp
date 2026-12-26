@@ -24,13 +24,13 @@ Entity *SetDisp(Entity *e, u8 a, u8 b, u8 c) {
     }
     ObjPosCopy(e, child);
     child->timer = c;
-    child->unk_1b = e->unk_1b;
-    child->spriteSettings.b20 = e->spriteSettings.b16;
-    child->spriteSettings.b16 = child->spriteSettings.b20;
-    child->spriteSettings.b14 = e->spriteSettings.b14;
-    child->spriteSettings.b30 = e->spriteSettings.b30;
-    child->spriteSettings.b6 = e->spriteSettings.b6;
-    child->unk_20 = e->unk_20;
-    child->unk_5e.b0 = 0;
+    child->spriteIndex = e->spriteIndex;
+    child->spriteSettings.basePalette = e->spriteSettings.palette;
+    child->spriteSettings.palette = child->spriteSettings.basePalette;
+    child->spriteSettings.drawList = e->spriteSettings.drawList;
+    child->spriteSettings.oamPriority = e->spriteSettings.oamPriority;
+    child->spriteSettings.tileHi = e->spriteSettings.tileHi;
+    child->tileLo = e->tileLo;
+    child->drawFlags.sortPriority = 0;
     return child;
 }

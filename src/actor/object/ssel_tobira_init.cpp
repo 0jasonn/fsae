@@ -20,10 +20,10 @@ void ssel_tobira_init(Entity *e) {
     e->y.HALF.HI = yTable.v[e->type2];
     e->timer = 0;
     e->x.HALF.HI = xTable.v[e->type2];
-    e->spriteSettings.b14 = 3;
-    e->spriteSettings.b30 = 1;
-    e->spriteSettings.b16 = 0;
-    e->spriteSettings.b0 = 0;
+    e->spriteSettings.drawList = 3;
+    e->spriteSettings.oamPriority = 1;
+    e->spriteSettings.palette = 0;
+    e->spriteSettings.draw = 0;
     switch (e->type2) {
     case 0:
         if (gameState.slots[0].flags & 0x40000) {

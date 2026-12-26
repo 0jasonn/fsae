@@ -23,14 +23,14 @@ extern const u8 set37Hitbox[]; // set37Hitbox
 // Starts the object: next state, sprite flags, hitbox and status, and moves it 4 up (y - 4, z = 0x55 - 0x59).
 void set37_init(Entity *e) {
     e->action++;
-    e->unk_2e = 1;
-    e->spriteSettings.b0 = 1;
-    e->spriteSettings.b4 = 1;
+    e->groundFxOffsetY = 1;
+    e->spriteSettings.draw = 1;
+    e->spriteSettings.shadowType = 1;
     e->hitbox = set37Hitbox;
-    e->unk_40 = 0x38;
+    e->hurtType = 0x38;
     e->poseId = 0x1f;
     e->statusFlags = 0xd9;
-    e->unk_5c = 0x55;
+    e->collisionMask = 0x55;
     e->y.HALF.HI -= 4;
     e->z.HALF.HI = 0x55 - 0x59;
 }
@@ -57,7 +57,7 @@ void set37_move(Entity *e) {
     e->timer = 0x3c;
     e->action++;
     adjust(e);
-    e->unk_2e = 0;
+    e->groundFxOffsetY = 0;
     e->statusFlags &= 0x7f;
     AddHeartUtsuwa(e->contactedEntity->type, 1);
 }
@@ -78,8 +78,8 @@ void set37_demo(Entity *e) {
 // adjust, 0x0206b768: follows the contacted entity's position and bits.
 void adjust(Entity *e) {
     ObjPosCopy(e->contactedEntity, e);
-    e->spriteSettings.b30 = e->contactedEntity->spriteSettings.b30;
-    e->spriteSettings.b14 = e->contactedEntity->spriteSettings.b14;
-    e->unk_5e.b0 = 3;
+    e->spriteSettings.oamPriority = e->contactedEntity->spriteSettings.oamPriority;
+    e->spriteSettings.drawList = e->contactedEntity->spriteSettings.drawList;
+    e->drawFlags.sortPriority = 3;
     e->z.HALF.HI -= 0x10;
 }

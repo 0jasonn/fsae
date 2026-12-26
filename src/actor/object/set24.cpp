@@ -30,9 +30,9 @@ void set24_move(Entity *e) {
         LinearMoveUpdate(e);
     }
     if (UpdateGravity(e, 0x2400) != 0) {
-        e->contactedEntity->spriteSettings.b14 = 0;
+        e->contactedEntity->spriteSettings.drawList = 0;
     } else {
-        e->contactedEntity->spriteSettings.b14 = 3;
+        e->contactedEntity->spriteSettings.drawList = 3;
         PutObjWork(e);
     }
     e->contactedEntity->x.WORD = e->x.WORD;

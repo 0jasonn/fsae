@@ -62,8 +62,8 @@ void comerror_init(void) {
     displayState.bg[1].cnt = bgCntTable[0x15];
     displayState.bg[1].scrollX = displayState.bg[1].scrollY = 0;
     obj = Set55_Create(data_0212c4c4);
-    obj->spriteSettings.b0 = 2;
-    obj->spriteSettings.b30 = 0;
+    obj->spriteSettings.draw = 2;
+    obj->spriteSettings.oamPriority = 0;
     obj->x.HALF.HI = 0x80;
     obj->y.HALF.HI = 0xa0;
     playerWork[data_0212c4c4].state = 7;

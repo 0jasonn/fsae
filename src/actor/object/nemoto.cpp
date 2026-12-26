@@ -8,7 +8,7 @@
 
 void nemoto_init(Entity *e) {
     e->action = 1;
-    e->spriteSettings.b0 = 1;
+    e->spriteSettings.draw = 1;
     InitAnimationForceUpdate(e, e->type + 4);
     UpdateSpriteForCollisionLayer(e);
 }

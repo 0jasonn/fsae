@@ -28,10 +28,10 @@ void Tama0a(Entity *e) {
 void tama0a_init(Entity *e) {
     Entity *parent = e->parent;
     e->action = 1;
-    e->spriteSettings.b0 = 1;
-    e->unk_5e.b0 = 3;
-    e->spriteSettings.b30 = parent->spriteSettings.b30;
-    e->spriteSettings.b14 = parent->spriteSettings.b14;
+    e->spriteSettings.draw = 1;
+    e->drawFlags.sortPriority = 3;
+    e->spriteSettings.oamPriority = parent->spriteSettings.oamPriority;
+    e->spriteSettings.drawList = parent->spriteSettings.drawList;
     ObjPosCopyOfs32(parent, e, 0, 1);
     InitAnimationForceUpdate(e, 0);
     EnqueueSFX(0x9c);
@@ -85,12 +85,12 @@ void Tama0b(Entity *e) {
 // at a random player.
 void tama0a_type0_init(Entity *e) {
     e->action = 1;
-    e->spriteSettings.b0 = 1;
-    e->unk_2e = 2;
+    e->spriteSettings.draw = 1;
+    e->groundFxOffsetY = 2;
     e->y.WORD += 1;
     e->z.HALF.HI -= 0x1a;
     e->hitbox = data_020dca68;
-    e->unk_5e.b0 = 3;
+    e->drawFlags.sortPriority = 3;
     if (e->type2 != 0) {
         e->speed = 0x1c0;
     } else {
@@ -142,7 +142,7 @@ void tama0a_type1_init(Entity *e) {
     if (e->timer == 0) {
         e->timer = 5;
     }
-    e->spriteSettings.b0 = 1;
+    e->spriteSettings.draw = 1;
     e->hitbox = data_020dca70;
     InitAnimationForceUpdate(e, 1);
 }

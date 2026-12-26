@@ -66,7 +66,7 @@ BOOL Knife_Single_SinglePlay_WarpPartner(void *self, PlayerData *player0, Player
         player1->statusFlags &= 0xff7f;
     }
     sp->unk_0c = zero;
-    e1->unk_42 = zero;
+    e1->knockbackDuration = zero;
     *(u16 *)&player1->unk_8c[0] = zero;
     *(u16 *)&player1->unk_8c[2] = zero;
     Knife_Single_SinglePlay_InitializeFormation(self);
@@ -123,7 +123,7 @@ BOOL Knife_Single_SinglePlay_WarpPartnerToTarget(void *self, PlayerData *player0
         player1->statusFlags &= 0xff7f;
     }
     sp->unk_0c = 0;
-    e1->unk_42 = 0;
+    e1->knockbackDuration = 0;
     *(u16 *)&player1->unk_8c[0] = 0;
     *(u16 *)&player1->unk_8c[2] = 0;
     Knife_Single_SinglePlay_InitializeFormation(self);

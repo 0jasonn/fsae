@@ -28,7 +28,7 @@ void set48_init(Entity *e) {
     u32 zero = 0;
 
     e->action = 1;
-    e->spriteSettings.b0 = 1;
+    e->spriteSettings.draw = 1;
     v->typeBits = flagBits[e->type];
     if (e->type2 != 0xff) {
         v->selectMask = ParseTypeBits(e->type2);
@@ -39,12 +39,12 @@ void set48_init(Entity *e) {
     } else {
         palette = 0x8000;
     }
-    e->spriteSettings.b16 = palette;
+    e->spriteSettings.palette = palette;
     e->hitbox = data_020db0bc;
     e->poseId = 0x39;
-    e->unk_5c = 0x21aa;
+    e->collisionMask = 0x21aa;
     e->statusFlags = 0x99;
-    e->unk_40 = 0x3f;
+    e->hurtType = 0x3f;
     InitAnimationForceUpdate(e, zero);
     SetTileIndex(zero, MAP_CELL_INDEX(e->x.HALF.HI, e->y.HALF.HI), e->layer);
     SetCollisionData(0xf, MAP_CELL_INDEX(e->x.HALF.HI, e->y.HALF.HI), e->layer);
@@ -72,7 +72,7 @@ void set48_move(Entity *e) {
     }
     em12_typeMasks[v->cellIndex] ^= v->typeMask;
     if (v->typeMask & em12_typeMasks[v->cellIndex]) { bank = 0x8001; } else { bank = 0x8000; }
-    e->spriteSettings.b16 = bank;
+    e->spriteSettings.palette = bank;
     e->iframes = 0xe8;
     EnqueueSFX(0x16);
 }
@@ -89,14 +89,14 @@ void set48_move2(Entity *e) {
         em12_typeMasks[e->areaIndex] =
             SWITCH(e)->typeBits ^ (em12_typeMasks[e->areaIndex] & ~(SWITCH(e)->selectMask ^ SWITCH(e)->typeBits));
         SWITCH(e)->lastMasks = em12_typeMasks[e->areaIndex];
-        e->spriteSettings.b16 = (SWITCH(e)->typeBits & em12_typeMasks[e->areaIndex]) ? 0x8001 : 0x8000;
+        e->spriteSettings.palette = (SWITCH(e)->typeBits & em12_typeMasks[e->areaIndex]) ? 0x8001 : 0x8000;
         e->iframes = 0xe8;
         EnqueueSFX(0x16);
     }
     if (((SWITCH(e)->lastMasks ^ em12_typeMasks[e->areaIndex]) & SWITCH(e)->typeBits) == 0) {
         return;
     }
-    e->spriteSettings.b16 = (SWITCH(e)->typeBits & em12_typeMasks[e->areaIndex]) ? 0x8001 : 0x8000;
+    e->spriteSettings.palette = (SWITCH(e)->typeBits & em12_typeMasks[e->areaIndex]) ? 0x8001 : 0x8000;
     SWITCH(e)->lastMasks = em12_typeMasks[e->areaIndex];
     EnqueueSFX(0x16);
 }

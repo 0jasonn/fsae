@@ -12,12 +12,12 @@ void set68_type2(Entity *e) {
     switch (e->action) {
         case 0:
             e->action = 1;
-            e->spriteSettings.b0 = 1;
+            e->spriteSettings.draw = 1;
             if (e->type2 == 0) {
-                e->spriteSettings.b14 = 0;
+                e->spriteSettings.drawList = 0;
             } else {
-                e->spriteSettings.b14 = 2;
-                e->unk_5e.b0 = 3;
+                e->spriteSettings.drawList = 2;
+                e->drawFlags.sortPriority = 3;
                 *(u32 *)&e->spriteSettings = (*(u32 *)&e->spriteSettings & ~0xc00) | 0x400;
                 displayState.blendCnt = 0xf40;
                 displayState.blendAlpha = 0x809;
@@ -34,7 +34,7 @@ void set68_type2(Entity *e) {
             e->action++;
             break;
         case 2:
-            e->spriteSettings.b0 = (frameState.frameCount & 4) == 0;
+            e->spriteSettings.draw = (frameState.frameCount & 4) == 0;
             if (em12_typeMasks[0] & 2) {
                 PutObjWork(e);
             }

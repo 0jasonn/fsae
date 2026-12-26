@@ -66,15 +66,15 @@ void set0a_moveset(Entity *e) {
     e->action = 2;
     if (VARS(SetVars, e)->setKind != 0x12) {
         if (e->x.HALF.HI != 0 || e->y.HALF.HI != 0) {
-            e->spriteSettings.b0 = 1;
+            e->spriteSettings.draw = 1;
         }
     }
     if (ReadBit(data_020d87a0, VARS(SetVars, e)->setKind)) {
         e->subtimer = 1;
-        e->unk_20 = 0xf4;
-        e->spriteSettings.b16 = 1;
-        e->spriteSettings.b6 = 2;
-        e->unk_1b = 0x91;
+        e->tileLo = 0xf4;
+        e->spriteSettings.palette = 1;
+        e->spriteSettings.tileHi = 2;
+        e->spriteIndex = 0x91;
     }
     InitAnimationForceUpdate(e, 0);
 }

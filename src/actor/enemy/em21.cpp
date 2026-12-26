@@ -25,10 +25,10 @@ void em21_buttobi(Entity *e) {
     u16 savedSpeed;
     u8 savedDirection;
 
-    if ((s8)e->unk_42 > 0) {
-        e->unk_42--;
+    if ((s8)e->knockbackDuration > 0) {
+        e->knockbackDuration--;
     } else {
-        e->unk_42++;
+        e->knockbackDuration++;
     }
     savedDirection = e->direction;
     savedSpeed = e->speed;
@@ -54,7 +54,7 @@ void em21_die(Entity *e) {
 
 void em21_init(Entity *e) {
     int dir;
-    e->unk_2e = 5;
+    e->groundFxOffsetY = 5;
     e->hitbox = em21_hitbox;
     e->timer = 0xf0;
     dir = Random() & 0x1c;
@@ -69,12 +69,12 @@ void em21_init(Entity *e) {
         InitAnimationForceUpdate(e, 0xc);
     } else {
         e->action = 2;
-        e->spriteSettings.b0 = 1;
+        e->spriteSettings.draw = 1;
         InitAnimationForceUpdate(e, e->animationState);
     }
     if (e->type == 1) {
-        e->spriteSettings.b20 = 0xd;
-        e->spriteSettings.b16 = e->spriteSettings.b20;
+        e->spriteSettings.basePalette = 0xd;
+        e->spriteSettings.palette = e->spriteSettings.basePalette;
         VARS(Vars_em21, e)->waitTimer = (Random() & 0x40) + 0x78;
     }
 }
@@ -90,7 +90,7 @@ void em21_revivalwait(Entity *e) {
         return;
     }
     if (VARS(Vars_em21, e)->revivalTimer == 0x5a) {
-        e->spriteSettings.b0 = 1;
+        e->spriteSettings.draw = 1;
     }
     UpdateAnimationSingleFrame(e);
 }

@@ -26,8 +26,8 @@ void throw_throw_080560(Entity *e) {
         e->direction = 0xff;
     }
     if (e->speed != 0) {
-        if (e->unk_42 & 0x80) {
-            e->unk_42 = 0;
+        if (e->knockbackDuration & 0x80) {
+            e->knockbackDuration = 0;
             e->direction = e->baseDirection;
         }
         if (thrown->objKind == 1 || thrown->objKind == 3) {
@@ -112,8 +112,8 @@ void throw_throw_080560(Entity *e) {
                     }
                     thrown->subAction = 3;
                     UpdateSpriteForCollisionLayer(e);
-                    thrown->spriteSettings.b14 = e->spriteSettings.b14;
-                    thrown->spriteSettings.b30 = e->spriteSettings.b30;
+                    thrown->spriteSettings.drawList = e->spriteSettings.drawList;
+                    thrown->spriteSettings.oamPriority = e->spriteSettings.oamPriority;
                     RemoveCheckSlot(e);
                     PutObjWork(e);
                 } else {
@@ -139,12 +139,12 @@ void throw_throw_080560(Entity *e) {
             thrown->y.WORD = e->y.WORD;
             thrown->z.WORD = e->z.WORD;
             thrown->layer = e->layer;
-            thrown->spriteSettings.b30 = e->spriteSettings.b30;
-            thrown->spriteSettings.b14 = e->spriteSettings.b14;
+            thrown->spriteSettings.oamPriority = e->spriteSettings.oamPriority;
+            thrown->spriteSettings.drawList = e->spriteSettings.drawList;
             if (thrown->layer & 0x4000) {
                 cell = GetCellKind((thrown->x.HALF.HI >> 4) | (((thrown->y.HALF.HI + 0xf) >> 4) << 6), thrown->layer);
                 if (GetActTileRelativeToEntity(thrown, 0, 0xf) == 0x4009 || (cell >= 0x109 && cell <= 0x10c)) {
-                    thrown->spriteSettings.b14 = thrown->spriteSettings.b30 = 2;
+                    thrown->spriteSettings.drawList = thrown->spriteSettings.oamPriority = 2;
                 }
             }
             thrown->zVelocity = e->zVelocity;

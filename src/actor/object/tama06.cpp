@@ -10,16 +10,16 @@
 void Tama06(Entity *e) {
     if (e->parent->health != 0) {
         data_020dce2c[e->type](e);
-        e->spriteSettings.b30 = e->parent->spriteSettings.b30;
-        e->spriteSettings.b14 = 1;
+        e->spriteSettings.oamPriority = e->parent->spriteSettings.oamPriority;
+        e->spriteSettings.drawList = 1;
         e->layer = e->parent->layer;
         if (e->type == 0) {
             return;
         }
         if (e->child->action != 7 && frameCounter.frame % 3 + 1 == e->type) {
-            e->spriteSettings.b0 = 1;
+            e->spriteSettings.draw = 1;
         } else {
-            e->spriteSettings.b0 = 0;
+            e->spriteSettings.draw = 0;
         }
     } else {
         PutObjWork(e);
@@ -72,11 +72,11 @@ void tama06_init(Entity *e) {
     RegistObjWork(5, piece2);
     RegistObjWork(5, piece3);
     e->action = 1;
-    e->unk_2e = 8;
+    e->groundFxOffsetY = 8;
     e->z.HALF.HI = 8 - 12;
-    e->spriteSettings.b0 = 1;
+    e->spriteSettings.draw = 1;
     e->hitbox = data_020dce1c;
-    e->unk_5e.b0 = 3;
+    e->drawFlags.sortPriority = 3;
     e->statusFlags = e->statusFlags | 0x80;
     UpdateSpriteForCollisionLayer(e);
     InitAnimationForceUpdate(e, 0);
@@ -194,7 +194,7 @@ void tama06_rlittle(Entity *e) {
     }
     e->action = 7;
     e->timer = 0x96;
-    e->unk_2e = 0;
+    e->groundFxOffsetY = 0;
     e->statusFlags = e->statusFlags & 0x7f;
     type0WaitPosSet(e);
     EnqueueSFX(0x30);
@@ -209,6 +209,6 @@ void tama06_wait(Entity *e) {
     }
     e->action = 8;
     e->timer = 4;
-    e->unk_2e = 8;
+    e->groundFxOffsetY = 8;
     e->statusFlags = e->statusFlags | 0x80;
 }

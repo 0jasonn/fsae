@@ -27,8 +27,8 @@ void em00_knockback(Entity *e) {
 void em00_init(Entity *e) {
     e->action = 1;
     e->subtimer = (Random() & 0x3f) + 0xb4;
-    e->spriteSettings.b0 = 1;
-    e->unk_2e = 2;
+    e->spriteSettings.draw = 1;
+    e->groundFxOffsetY = 2;
     e->hitbox = data_020cfc74;
     InitAnimationForceUpdate(e, 0);
     getmoveinfo(e);
@@ -128,17 +128,17 @@ void em0a_damage(Entity *e) {
 void em0a_init(Entity *e) {
     u32 sprite;
 
-    sprite = e->spriteSettings.b0; // the original reads the sprite bits before it writes the action
-    e->spriteSettings.b0 = 1;
-    e->unk_2e = 3;
+    sprite = e->spriteSettings.draw; // the original reads the sprite bits before it writes the action
+    e->spriteSettings.draw = 1;
+    e->groundFxOffsetY = 3;
     e->hitbox = data_020cfd54;
     e->action = e->action + 1;
     e->timer = 0x40;
     e->subtimer = 0x10;
     e->child = 0;
     if (gameState.unk_8e == 3 || gameState.unk_8e == 5) {
-        e->spriteSettings.b20 = 5;
-        e->spriteSettings.b16 = e->spriteSettings.b20;
+        e->spriteSettings.basePalette = 5;
+        e->spriteSettings.palette = e->spriteSettings.basePalette;
     }
     InitAnimationForceUpdate(e, 0);
 }

@@ -19,8 +19,8 @@ void Set36(Entity *e) {
 void set36_init(Entity *e) {
     Vars_Set36 *v = VARS(Vars_Set36, e);
     e->action = 1;
-    e->spriteSettings.b0 = 1;
-    e->unk_5e.b0 = 0;
+    e->spriteSettings.draw = 1;
+    e->drawFlags.sortPriority = 0;
     e->x.HALF.HI = (e->x.HALF.HI & 0x3f0) + 8;
     e->y.HALF.HI = (e->y.HALF.HI & 0x3f0) + 8;
     v->mapPos = ((e->x.HALF.HI - mapState.originX) >> 4) | (((e->y.HALF.HI - mapState.originY) >> 4) << 6);

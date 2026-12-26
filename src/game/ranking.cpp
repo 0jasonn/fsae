@@ -50,7 +50,7 @@ void ranking_player_set(void) {
     Entity *link;
     for (i = 0; i < gameState.playerCount; i++) {
         link = Set55_Create(i);
-        link->spriteSettings.b0 = 1;
+        link->spriteSettings.draw = 1;
         link->y.HALF.HI = 0x1d8;
         switch (gameState.playerCount) {
             case 2:
@@ -63,8 +63,8 @@ void ranking_player_set(void) {
                 link->x.HALF.HI = ((i * 5 + 7) << 3) + 12;
                 break;
         }
-        link->spriteSettings.b16 = i + 0xc;
-        link->spriteSettings.b20 = link->spriteSettings.b16;
+        link->spriteSettings.palette = i + 0xc;
+        link->spriteSettings.basePalette = link->spriteSettings.palette;
         if (i == localPlayerIndex) {
             mapState.target = link;
         }

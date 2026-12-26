@@ -9,16 +9,16 @@
 extern const EntityFunc data_020d8c24[]; // state table indexed by e->action
 
 void Set3d(Entity *e) {
-    u32 b14;
-    u32 b30;
+    u32 drawList;
+    u32 oamPriority;
 
     data_020d8c24[e->action](e);
     if (e->type == 0) {
-        b14 = e->spriteSettings.b14;
-        b30 = e->spriteSettings.b30;
+        drawList = e->spriteSettings.drawList;
+        oamPriority = e->spriteSettings.oamPriority;
         ResolveCollisionLayer(e);
-        e->spriteSettings.b14 = b14;
-        e->spriteSettings.b30 = b30;
+        e->spriteSettings.drawList = drawList;
+        e->spriteSettings.oamPriority = oamPriority;
     }
     if (e->type != 0) {
         return;
@@ -31,6 +31,6 @@ void Set3d(Entity *e) {
         SoundReq(0x4c);
         e->timer = 0x40;
         e->action = 5;
-        e->spriteSettings.b0 = 1;
+        e->spriteSettings.draw = 1;
     }
 }

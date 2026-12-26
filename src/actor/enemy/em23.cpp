@@ -16,8 +16,8 @@ void Em23(Entity *e) {
         fuwafuwa(e);
         UpdateAnimationSingleFrame(e);
         ResolveCollisionLayer(e);
-        e->spriteSettings.b30 = 1;
-        e->spriteSettings.b14 = 1;
+        e->spriteSettings.oamPriority = 1;
+        e->spriteSettings.drawList = 1;
     } else {
         enrinMove(e);
     }
@@ -58,7 +58,7 @@ void em23_damage(Entity *e) {
 void em23_init(Entity *e) {
     e->action = 1;
     e->subtimer = Random();
-    e->spriteSettings.b0 = 1;
+    e->spriteSettings.draw = 1;
     e->hitbox = data_020d2d98;
     e->direction = Random() & 0x1f;
     if (VARS(Vars_em23, e)->respawnDelay != 0) {
@@ -100,7 +100,7 @@ void em23_move(Entity *e) {
 // Functions in this file: em23_vanish (0x0203fc98).
 
 void em23_vanish(Entity *e) {
-    e->spriteSettings.b0 ^= 1;
+    e->spriteSettings.draw ^= 1;
     e->timer--;
     if (e->timer == 0) {
         PutObjWork(e);

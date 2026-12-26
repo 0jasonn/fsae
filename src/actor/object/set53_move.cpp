@@ -70,7 +70,7 @@ void set53_move(Entity *e) {
         }
         *grab = 0;
     }
-    if (e->unk_23 != e->animationState) {
+    if (e->animIndex != e->animationState) {
         InitAnimationForceUpdate(e, e->animationState);
     }
     set53_nop(e);

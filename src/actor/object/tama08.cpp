@@ -36,8 +36,8 @@ void tama08_init(Entity *e) {
 
     e->action = 1;
     e->timer = 8;
-    e->spriteSettings.b0 = 1;
-    e->spriteSettings.b4 = 1;
+    e->spriteSettings.draw = 1;
+    e->spriteSettings.shadowType = 1;
     spriteWord = *(u32 *)&e->spriteSettings;
     if ((e->direction & 0x8) != 0) {
         if ((e->direction & 0x10) == 0) {

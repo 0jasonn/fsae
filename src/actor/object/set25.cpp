@@ -24,10 +24,10 @@ void set25_init(Entity *e) {
     e->action++;
     e->health = 0x64;
     e->statusFlags = 0x89;
-    e->unk_40 = 0x38;
+    e->hurtType = 0x38;
     e->poseId = 0x3e;
     e->hitbox = set25_hitboxTable[e->type];
-    e->unk_5c = 0x21aa;
+    e->collisionMask = 0x21aa;
 }
 
 // Set25 actor (module set25). Address -> name:
@@ -142,17 +142,17 @@ void vitaldec(Entity *e, u8 *timer) {
     u8 health;
 
     other = e->contactedEntity;
-    if (other->unk_40 >= 0x24) {
+    if (other->hurtType >= 0x24) {
         return;
     }
-    damage = data_020da4ec[other->unk_40];
+    damage = data_020da4ec[other->hurtType];
     if (damage == 0) {
         return;
     }
     *timer = 8;
     if (KnifeApp_isWirelessMode(KnifeApp_getInstance()) == 0) {
         if (Knife_Single_SinglePlay_GetInstance()[1] != 0) {
-            if (playerWork[0].entity->unk_21 == playerWork[1].entity->unk_21) {
+            if (playerWork[0].entity->frameIndex == playerWork[1].entity->frameIndex) {
                 damage = damage << 1;
             }
         }

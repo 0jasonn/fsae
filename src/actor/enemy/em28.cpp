@@ -66,8 +66,8 @@ void em28_init(Entity *e) {
     child->parent = e;
     e->child = child;
     e->action = 1;
-    e->spriteSettings.b0 = 1;
-    e->unk_2e = 5;
+    e->spriteSettings.draw = 1;
+    e->groundFxOffsetY = 5;
     e->statusFlags |= 0x80;
     e->hitbox = em28_hitbox;
     e->timer = 0x64;

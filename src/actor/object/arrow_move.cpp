@@ -18,7 +18,7 @@ void arrow_move(Entity *e) {
     if (e->subtimer != 0) {
         UpdateAnimationSingleFrame(e);
         if (VARS(ArrowVars, e)->lifetime < 0x18) {
-            e->spriteSettings.b0 ^= 1;
+            e->spriteSettings.draw ^= 1;
         }
         if (--VARS(ArrowVars, e)->lifetime == 0) {
             RemoveCheckSlot(e);
@@ -52,10 +52,10 @@ void arrow_move(Entity *e) {
                 func_02085890(e, data_0211857c, e->x.HALF.HI, e->y.HALF.HI) != 0) {
                 e->action++;
                 if (e->attackDamage > 3) {
-                    e->unk_23 -= 0xd;
+                    e->animIndex -= 0xd;
                 }
                 e->timer = 0x1e;
-                InitAnimationForceUpdate(e, e->unk_23 + 2);
+                InitAnimationForceUpdate(e, e->animIndex + 2);
                 RemoveCheckSlot(e);
                 e->speed = e->statusFlags = 0;
                 e->x.WORD = e->x.WORD > 0 ? e->x.WORD : 0;
@@ -68,7 +68,7 @@ void arrow_move(Entity *e) {
         }
         RemoveCheckSlot(e);
         if ((e->contactFlags & 0x3f) != 0 && (e->contactFlags & 0x3f) <= 0x15) {
-            e->spriteSettings.b0 = 1;
+            e->spriteSettings.draw = 1;
             e->action = 3;
             e->direction ^= 0x10;
             e->speed = 0x100;
@@ -79,7 +79,7 @@ void arrow_move(Entity *e) {
         }
         e->action++;
         e->timer = 1;
-        e->spriteSettings.b0 = 0;
+        e->spriteSettings.draw = 0;
     } else {
         tame = playerWork[e->type].tameState;
         if (tame != 0) {
@@ -91,12 +91,12 @@ void arrow_move(Entity *e) {
         }
         if (e->attackDamage > 3) {
             if ((frameCounter.frame & 7) < 4) {
-                e->spriteSettings.b16 = 0;
+                e->spriteSettings.palette = 0;
             } else {
-                e->spriteSettings.b16 = 3;
+                e->spriteSettings.palette = 3;
             }
         }
-        e->unk_21 = owner->unk_21;
+        e->frameIndex = owner->frameIndex;
         if (owner->frame & 1) {
             u8 inUse = playerWork[e->type].inUse;
             if (inUse != 0 && !(inUse & 8)) {

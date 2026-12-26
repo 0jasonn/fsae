@@ -32,8 +32,8 @@ void tama11_move0(Entity *e) {
         }
     }
     e->timer = e->timer + 1;
-    e->spriteSettings.b16 = ((e->timer & 0x3) + 7) & 0xf;
-    e->spriteSettings.b20 = e->spriteSettings.b16;
+    e->spriteSettings.palette = ((e->timer & 0x3) + 7) & 0xf;
+    e->spriteSettings.basePalette = e->spriteSettings.palette;
     fiveMove(e);
 }
 
@@ -46,18 +46,18 @@ void tama11_move1(Entity *e) {
         }
     }
     if (e->contactFlags & 0x80) {
-        if (e->spriteSettings.b16 - 7 == e->contactedEntity->type && (u8)(e->contactFlags - 0x84) <= 0x87) {
+        if (e->spriteSettings.palette - 7 == e->contactedEntity->type && (u8)(e->contactFlags - 0x84) <= 0x87) {
             e->subtimer++;
             VARS(Tama11Vars, e)->frameCounter++;
             if (VARS(Tama11Vars, e)->phaseLength > e->subtimer) {
                 e->iframes = 0xf0;
                 u32 roll = Random() % (gameState.playerCount - 1);
-                e->spriteSettings.b16 = tama11_spriteTable[e->spriteSettings.b16][roll];
-                e->spriteSettings.b20 = e->spriteSettings.b16;
+                e->spriteSettings.palette = tama11_spriteTable[e->spriteSettings.palette][roll];
+                e->spriteSettings.basePalette = e->spriteSettings.palette;
                 if (KnifeApp_isWirelessMode(KnifeApp_getInstance()) || Knife_Single_SinglePlay_GetInstance()[1] != 0) {
                     e->direction = e->baseDirection;
                 } else {
-                    e->direction = CalculateDirectionToEntity(e, playerWork[e->spriteSettings.b20 - 7].entity);
+                    e->direction = CalculateDirectionToEntity(e, playerWork[e->spriteSettings.basePalette - 7].entity);
                 }
             } else {
                 e->action = 1;
@@ -108,7 +108,7 @@ void fiveMove(Entity *e) {
             VARS(Tama11Vars, e)->fiveMoveTimer = 5;
             disp = ((Entity * (*)(Entity *, u8, u8, u8)) SetDisp)(e, 0, 1, 0);
             if (disp != NULL) {
-                disp->unk_23 = 1;
+                disp->animIndex = 1;
             }
         }
     }

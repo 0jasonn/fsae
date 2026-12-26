@@ -13,27 +13,27 @@ void arrow_init(Entity *e) {
     u16 layer;
 
     owner = playerWork[e->type].entity;
-    e->spriteSettings.b16 = 0;
+    e->spriteSettings.palette = 0;
     e->action++;
-    e->spriteSettings.b0 = 1;
-    e->spriteSettings.b14 = owner->spriteSettings.b14;
-    e->unk_5e.b0 = owner->unk_5e.b0;
+    e->spriteSettings.draw = 1;
+    e->spriteSettings.drawList = owner->spriteSettings.drawList;
+    e->drawFlags.sortPriority = owner->drawFlags.sortPriority;
     e->animationState = owner->animationState;
 
     if (e->subtimer != 0) {
         e->attackKnockback = 0xf;
-        e->unk_40 = 0x15;
+        e->hurtType = 0x15;
         e->poseId = 4;
         VARS(ArrowVars, e)->lifetime = 0x6a;
-        e->unk_1b = 9;
+        e->spriteIndex = 9;
         if (e->attackDamage > 3) {
             e->speed = 0x400;
         } else {
             e->speed = 0x300;
         }
         e->direction = (owner->animationState & 0xe) << 2;
-        e->unk_20 = 0xc0;
-        e->spriteSettings.b6 = 3;
+        e->tileLo = 0xc0;
+        e->spriteSettings.tileHi = 3;
         e->x.HALF.HI = owner->x.HALF.HI + arrow_spawnOffsets[e->animationState];
         e->y.HALF.HI = owner->y.HALF.HI + arrow_spawnOffsets[1 + e->animationState];
         layer = owner->layer;
@@ -41,40 +41,40 @@ void arrow_init(Entity *e) {
             e->type2 = 1;
         }
         e->layer = layer;
-        e->spriteSettings.b30 = owner->spriteSettings.b30;
+        e->spriteSettings.oamPriority = owner->spriteSettings.oamPriority;
         if (e->animationState == 2) {
             VARS(ArrowVars, e)->hitOffsetX = 5;
             e->spriteSettings.flipX = 1;
         } else if (e->animationState == 0) {
             VARS(ArrowVars, e)->hitOffsetY = -5;
         } else if (e->animationState == 4) {
-            e->spriteSettings.b3 = 1;
+            e->spriteSettings.flipY = 1;
             VARS(ArrowVars, e)->hitOffsetY = 5;
         } else {
             VARS(ArrowVars, e)->hitOffsetX = -5;
         }
         if (e->animationState == 2 || 6 == e->animationState) {
             e->hitbox = arrow_hitboxSideways;
-            e->unk_23 = 1;
+            e->animIndex = 1;
         } else {
             e->hitbox = arrow_hitboxUpDown;
-            e->unk_23 = 2;
+            e->animIndex = 2;
         }
         AddCheckSlot(e);
         if (e->attackDamage > 3) {
-            e->unk_23 += 0xd;
+            e->animIndex += 0xd;
         }
-        InitAnimationForceUpdate(e, e->unk_23);
+        InitAnimationForceUpdate(e, e->animIndex);
         SoundReqClipped(playerWork[e->type].entity, 2);
         e->statusFlags = owner->statusFlags + 1;
-        e->unk_5c = owner->unk_5c;
+        e->collisionMask = owner->collisionMask;
     } else {
         playerWork[e->type].weapon = e;
         CopyPosition(e, owner);
         e->attackDamage = 3;
-        e->unk_1b = 0x62;
-        e->unk_20 = owner->unk_20;
-        e->spriteSettings.b6 = owner->spriteSettings.b6;
+        e->spriteIndex = 0x62;
+        e->tileLo = owner->tileLo;
+        e->spriteSettings.tileHi = owner->spriteSettings.tileHi;
         if ((owner->animationState >> 1) == 1) {
             e->spriteSettings.flipX = 1;
         }

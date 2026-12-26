@@ -30,12 +30,12 @@ void set3d_stalk(Entity *e) {
 
     if (e->type != 0) {
         if (e->x.WORD != 0 || e->y.WORD != 0) {
-            e->spriteSettings.b0 ^= 1;
+            e->spriteSettings.draw ^= 1;
         }
         if (e->timer++ > 1) {
             e->timer = 0;
-            e->unk_21++;
-            if (e->unk_21 == 5) {
+            e->frameIndex++;
+            if (e->frameIndex == 5) {
                 PutObjWork(e);
             }
         }
@@ -56,7 +56,7 @@ void set3d_stalk(Entity *e) {
     e->speed = 0x180;
     vars->timer64 = 2;
     vars->stalkTimer = 0x5a;
-    e->unk_5c = playerWork[e->type2].entity->unk_5c & 0x55;
+    e->collisionMask = playerWork[e->type2].entity->collisionMask & 0x55;
     e->statusFlags = 0x99;
     e->layer = playerWork[e->type2].entity->layer;
     if (playerWork[e->type2].entity->action == 1) {
@@ -122,9 +122,9 @@ void set3d_possess(Entity *e) {
         }
     }
     if (localPlayerIndex == e->type2 || KnifeApp_isWirelessMode(app) == 0) {
-        e->spriteSettings.b0 = 1;
+        e->spriteSettings.draw = 1;
     } else {
-        e->spriteSettings.b0 = 0;
+        e->spriteSettings.draw = 0;
     }
     e->layer = playerWork[e->type2].entity->layer;
     MoveDir(e);
@@ -153,7 +153,7 @@ void set3d_possess(Entity *e) {
             return;
         }
         e->action++;
-        e->spriteSettings.b0 = 1;
+        e->spriteSettings.draw = 1;
         e->type2 = listA[Random() % count];
         e->statusFlags = 0;
         e->speed = 0xaa;
@@ -162,7 +162,7 @@ void set3d_possess(Entity *e) {
         TelopRequest(0x5f + 0x3f0);
         VARS(Vars_Set3d, e)->unk_75 = 0;
     } else {
-        if (playerWork[e->type2].entity->unk_23 != 0xae) {
+        if (playerWork[e->type2].entity->animIndex != 0xae) {
             if ((e->contactFlags & 0x80) == 0) {
                 return;
             }
@@ -173,7 +173,7 @@ void set3d_possess(Entity *e) {
                 return;
             }
             e->action++;
-            e->spriteSettings.b0 = 1;
+            e->spriteSettings.draw = 1;
             e->type2 = e->contactedEntity->type;
             e->statusFlags = 0;
             e->speed = 0xaa;
@@ -207,7 +207,7 @@ void set3d_possess(Entity *e) {
                     return;
                 }
                 e->action++;
-                e->spriteSettings.b0 = 1;
+                e->spriteSettings.draw = 1;
                 e->type2 = listB[Random() % count];
                 e->statusFlags = 0;
                 e->speed = 0xaa;
@@ -224,7 +224,7 @@ void set3d_possess(Entity *e) {
                 return;
             }
             e->action++;
-            e->spriteSettings.b0 = 1;
+            e->spriteSettings.draw = 1;
             e->type2 = e->type2 ^ 1;
             e->statusFlags = 0;
             e->speed = 0xaa;

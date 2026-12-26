@@ -14,7 +14,7 @@ void effect_mori2(Entity *e) {
 
 void effect_mori2_move(Entity *e) {
     if (e->subtimer == 0) {
-        e->spriteSettings.b0 = 1;
+        e->spriteSettings.draw = 1;
     } else {
         e->subtimer--;
         return;

@@ -34,9 +34,9 @@ void oplogo_title(Entity *e) {
 }
 
 void oplogo_title_init(Entity *e) {
-    e->spriteSettings.b0 = 2;
-    e->spriteSettings.b14 = (e->type == 0) ? 2 : 1;
-    e->spriteSettings.b30 = 1;
+    e->spriteSettings.draw = 2;
+    e->spriteSettings.drawList = (e->type == 0) ? 2 : 1;
+    e->spriteSettings.oamPriority = 1;
     e->action = e->action + 1;
     SPRITE_WORD(e) |= 0x2000;
     e->timer = 7;
@@ -96,9 +96,9 @@ void oplogo_sub_title(Entity *e) {
 }
 
 void oplogo_sub_title_init(Entity *e) {
-    e->spriteSettings.b0 = 2;
-    e->spriteSettings.b14 = 0;
-    e->spriteSettings.b30 = 1;
+    e->spriteSettings.draw = 2;
+    e->spriteSettings.drawList = 0;
+    e->spriteSettings.oamPriority = 1;
     SPRITE_WORD(e) |= 0x2000;
     e->action = e->action + 1;
     e->x.HALF.HI = 0x100;
@@ -124,9 +124,9 @@ void oplogo_sword(Entity *e) {
 }
 
 void oplogo_sword_init(Entity *e) {
-    e->spriteSettings.b0 = 2;
-    e->spriteSettings.b14 = 0;
-    e->spriteSettings.b30 = 1;
+    e->spriteSettings.draw = 2;
+    e->spriteSettings.drawList = 0;
+    e->spriteSettings.oamPriority = 1;
     e->action = e->action + 1;
     SPRITE_WORD(e) |= 0x2000;
     e->x.HALF.HI = 0x108;
@@ -234,9 +234,9 @@ void oplogo_shadow(Entity *e) {
 void oplogo_shadow_init(Entity *e) {
     u8 type = e->type2;
 
-    e->spriteSettings.b0 = 2;
-    e->spriteSettings.b14 = type + 1;
-    e->spriteSettings.b30 = 1;
+    e->spriteSettings.draw = 2;
+    e->spriteSettings.drawList = type + 1;
+    e->spriteSettings.oamPriority = 1;
     e->speed = (6 - type * 2) << 8;
     e->direction = 0x18;
     e->action++;
@@ -269,9 +269,9 @@ void panel_init(Entity *e) {
     u8 action = e->action;
     e->action = action + 1;
     *(u32 *)&e->spriteSettings |= 0x2000;
-    e->spriteSettings.b0 = 2;
-    e->spriteSettings.b14 = 0;
-    e->spriteSettings.b30 = 0;
+    e->spriteSettings.draw = 2;
+    e->spriteSettings.drawList = 0;
+    e->spriteSettings.oamPriority = 0;
     e->direction = 0x1d;
     e->speed = 0x100;
     e->x.HALF.HI = 8;

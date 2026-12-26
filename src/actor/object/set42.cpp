@@ -18,11 +18,11 @@ extern s16 scrollArgs[3]; // scale x, scale y, angle for ObjAffineSet2
 // Starts the actor: scaled up (0x200) and lifted, with the cg of the effect loaded; type 0 starts its special
 // animation and sound, the others start animation 0.
 void set42_init(Entity *e) {
-    e->spriteSettings.b0 = 1;
+    e->spriteSettings.draw = 1;
     e->action++;
-    e->spriteSettings.b14 = 0;
-    e->unk_5e.b0 = 0;
-    e->spriteSettings.b30 = 0;
+    e->spriteSettings.drawList = 0;
+    e->drawFlags.sortPriority = 0;
+    e->spriteSettings.oamPriority = 0;
     e->timer = 0xfc;
     AllocAffineSlot(e);
     scrollArgs[1] = 0x200;

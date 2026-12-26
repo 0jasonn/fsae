@@ -33,7 +33,7 @@ void type2_damage(Entity *e) {
             e->poseId = 0x19;
             e->attackKnockback = 2;
             e->iframes = e->iframes << 1;
-            e->unk_42 = 0;
+            e->knockbackDuration = 0;
             e->hitbox = (const void *)em0e_template[39];
             vars->timeout = 0x4b0;
             e->health = 0xff;
@@ -43,7 +43,7 @@ void type2_damage(Entity *e) {
         }
     }
     if (VARS(Vars_Em0e, e)->partFlags != 0 || VARS(Vars_Em0e, e)->pieceOffset != 0) {
-        e->unk_42 = 0;
+        e->knockbackDuration = 0;
     }
     GenericKnockback(e, em0e_type2_actions);
 }
@@ -89,8 +89,8 @@ void type2_die(Entity *e) {
 }
 
 void em0e_type2_init(Entity *e) {
-    e->spriteSettings.b0 = 1;
-    e->unk_2e = 6;
+    e->spriteSettings.draw = 1;
+    e->groundFxOffsetY = 6;
     e->statusFlags |= 0x80;
     e->hitbox = (const void *)em0e_template[38];
     VARS(Vars_Em0e, e)->lastHealth = e->health;
@@ -107,8 +107,8 @@ void em0e_type2_move(Entity *e) {
         e->animationState = 0;
         InitAnimationForceUpdate(e, 0);
         FreeAffineSlot(e);
-        VARS(Vars_Em0e, e)->body0->spriteSettings.b0 = 0;
-        VARS(Vars_Em0e, e)->motiage1->spriteSettings.b0 = 0;
+        VARS(Vars_Em0e, e)->body0->spriteSettings.draw = 0;
+        VARS(Vars_Em0e, e)->motiage1->spriteSettings.draw = 0;
     }
     if (--e->timer == 0) {
         e->timer = 0x1e;
@@ -138,8 +138,8 @@ void type2_piyori(Entity *e) {
         }
         if (result == 0) {
             e->animationState = 2;
-            vars->body0->spriteSettings.b0 = 1;
-            vars->motiage1->spriteSettings.b0 = 1;
+            vars->body0->spriteSettings.draw = 1;
+            vars->motiage1->spriteSettings.draw = 1;
         }
         EnqueueSFX(0x54);
         return;
@@ -149,12 +149,12 @@ void type2_piyori(Entity *e) {
         AllocAffineSlot(e);
         e->spriteSettings.affineMode |= 2;
     }
-    e->unk_2e = 6;
+    e->groundFxOffsetY = 6;
     if (vars->partFlags != 0) {
         hippariCheck(e);
         offset = vars->motiage1->x.HALF.HI - vars->body0->x.HALF.HI;
         if (offset != 0) {
-            e->unk_2e = 0;
+            e->groundFxOffsetY = 0;
         }
         if (vars->unk_71 <= offset) {
             e->health = 0;
@@ -175,10 +175,10 @@ void type2_piyori(Entity *e) {
         offset = vars->motiage1->x.HALF.HI - vars->body0->x.HALF.HI;
         vars->pieceOffset = offset;
         if (offset != 0) {
-            e->child->spriteSettings.b0 = 1;
+            e->child->spriteSettings.draw = 1;
             e->timer = offset;
         } else {
-            e->child->spriteSettings.b0 = 0;
+            e->child->spriteSettings.draw = 0;
         }
         scrollArgs[0] = em0e_scrollTable[offset * 2];
         scrollArgs[1] = em0e_scrollTable[offset * 2 + 1];
@@ -194,11 +194,11 @@ void type2_piyori(Entity *e) {
         player = &playerWork[vars->partFlags & 3];
         player->specialState = 0;
         player->entity->baseDirection = 0x18;
-        player->entity->unk_42 = 8;
+        player->entity->knockbackDuration = 8;
         player = &playerWork[(vars->partFlags >> 4) & 3];
         player->specialState = 0;
         player->entity->baseDirection = 8;
-        player->entity->unk_42 = 8;
+        player->entity->knockbackDuration = 8;
     }
 }
 
@@ -209,7 +209,7 @@ void em0e_type3(Entity *e) {
 }
 
 void type3_init(Entity *e) {
-    e->spriteSettings.b0 = 0;
+    e->spriteSettings.draw = 0;
     e->action++;
     InitAnimationForceUpdate(e, 5);
 }
@@ -271,11 +271,11 @@ void hippariCheck(Entity *e) {
         }
         playerWork[idx1].specialState = 0;
         puller1->baseDirection = 0x18;
-        puller1->unk_42 = em0e_pullStrengthTable[diff >> 2];
+        puller1->knockbackDuration = em0e_pullStrengthTable[diff >> 2];
         puller1->iframes = -em0e_pullStrengthTable[diff >> 2];
         e->x.HALF.HI = vars->body0->x.HALF.HI;
         if (KnifeApp_isWirelessMode(app) == 0 && mode != 4) {
-            puller1->unk_42 = 0;
+            puller1->knockbackDuration = 0;
         }
         if (vars->unk_70 != 0) {
             vars->unk_70 = 0;
@@ -299,11 +299,11 @@ void hippariCheck(Entity *e) {
         }
         playerWork[idx2].specialState = 0;
         puller2->baseDirection = 8;
-        puller2->unk_42 = em0e_pullStrengthTable[diff >> 2];
+        puller2->knockbackDuration = em0e_pullStrengthTable[diff >> 2];
         puller2->iframes = -em0e_pullStrengthTable[diff >> 2];
         e->x.HALF.HI = vars->motiage1->x.HALF.HI;
         if (KnifeApp_isWirelessMode(app) == 0 && mode != 0x40) {
-            puller2->unk_42 = 0;
+            puller2->knockbackDuration = 0;
         }
         if (vars->unk_70 != 0) {
             vars->unk_70 = 0;

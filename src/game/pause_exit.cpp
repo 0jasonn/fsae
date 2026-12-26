@@ -239,6 +239,6 @@ void KobitoDemo(Entity *e) {
     scrollArgs[0] = *(u32 *)&e->unk_6c[0xc];
     scrollArgs[1] = *(u32 *)&e->unk_6c[0x10];
     scrollArgs[2] = 0;
-    func_02083000(scrollArgs, objAffineSet + (e->spriteSettings.b24 >> 1) * 0x20);
-    func_02083000(scrollArgs, objAffineSetAlt + (e->spriteSettings.b24 >> 1) * 0x20);
+    func_02083000(scrollArgs, objAffineSet + e->spriteSettings.affineSlot * 0x20);
+    func_02083000(scrollArgs, objAffineSetAlt + e->spriteSettings.affineSlot * 0x20);
 }

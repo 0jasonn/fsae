@@ -46,8 +46,8 @@ void em24_init(Entity *e) {
     ObjPosCopy(e, child);
     child->parent = e;
     e->child = child;
-    e->spriteSettings.b0 = 1;
-    e->unk_2e = 5;
+    e->spriteSettings.draw = 1;
+    e->groundFxOffsetY = 5;
     e->statusFlags |= 0x80;
     e->hitbox = em24_childHitbox;
     e->animationState = Random() & 3;
@@ -226,7 +226,7 @@ BOOL em24_crossCheck(Entity *e) {
 }
 
 void em24_kemuriSet(Entity *e) {
-    if ((e->unk_28 & 3) != 0) {
+    if ((e->frameDuration & 3) != 0) {
         return;
     }
     Entity *smoke = GetSetWork(0xf, 0x11, 0);

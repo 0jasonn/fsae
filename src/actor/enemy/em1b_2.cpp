@@ -39,10 +39,10 @@ void em1b_type0_move(Entity *e) {
 
 // Type 1 wrapper: runs the action table, then copies the parent's sprite flags and layer.
 void em1b_type1(Entity *e) {
-    if (*(u32 *)&e->parent->unk_00[4] != 0) {
+    if (e->parent->next != NULL) {
         em1b_type1Actions[e->action](e);
-        e->spriteSettings.b30 = e->parent->spriteSettings.b30;
-        e->spriteSettings.b14 = e->parent->spriteSettings.b14;
+        e->spriteSettings.oamPriority = e->parent->spriteSettings.oamPriority;
+        e->spriteSettings.drawList = e->parent->spriteSettings.drawList;
         e->layer = e->parent->layer;
     } else {
         PutObjWork(e);
@@ -59,7 +59,7 @@ void em1b_type1_init(Entity *e) {
     u32 anim;
 
     e->action = 1;
-    e->spriteSettings.b0 = 1;
+    e->spriteSettings.draw = 1;
     e->hitbox = e->type == 1 ? em1b_type1Hitbox : em1b_otherHitbox;
     vars->trail[0] = 0x88;
     vars->trail[1] = 0x88;
@@ -70,7 +70,7 @@ void em1b_type1_init(Entity *e) {
     vars->trail[6] = 0x88;
     vars->trail[7] = 0x88;
     anim = e->parent->animationState;
-    e->unk_5e.b0 = 1;
+    e->drawFlags.sortPriority = 1;
     vars->frameAnims = anim | (anim << 4) | (anim << 8) | (anim << 12) | (anim << 16) | (anim << 20) | (anim << 24) | (anim << 28);
     e->animationState = em1b_getTypeAnim(e->type) + (u8)anim;
     InitAnimationForceUpdate(e, e->animationState);

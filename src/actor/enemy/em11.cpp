@@ -81,8 +81,8 @@ void Boss_GenericKnockbackB(Entity *e) {
 }
 
 void em11_init(Entity *e) {
-    e->spriteSettings.b0 = 1;
-    e->unk_2e = 2;
+    e->spriteSettings.draw = 1;
+    e->groundFxOffsetY = 2;
     e->hitbox = em11_hitbox;
     em11_waitSet(e);
 }

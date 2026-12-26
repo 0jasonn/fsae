@@ -48,7 +48,7 @@ void em1b_type0_init(Entity *e) {
     RegistObjWork(4, third);
     e->y.WORD += 3;
     e->child = first;
-    e->spriteSettings.b0 = 1;
+    e->spriteSettings.draw = 1;
     e->statusFlags |= 0x80;
     e->hitbox = em1b_hitbox;
     e->action = 1;

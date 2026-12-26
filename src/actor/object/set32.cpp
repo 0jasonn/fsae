@@ -19,10 +19,10 @@ void triangle_marker(Entity *e) {
     if (e->action == 0) {
         nextAction = e->action + 1;
         e->action = nextAction;
-        e->spriteSettings.b0 = 2;
-        e->spriteSettings.b16 = 0;
-        e->spriteSettings.b14 = 1;
-        e->spriteSettings.b30 = 0;
+        e->spriteSettings.draw = 2;
+        e->spriteSettings.palette = 0;
+        e->spriteSettings.drawList = 1;
+        e->spriteSettings.oamPriority = 0;
         InitAnimationForceUpdate(e, e->type);
     }
     e->x.HALF.HI = e->child->x.HALF.HI;
@@ -37,16 +37,16 @@ void ghost_marker(Entity *e) {
     if (e->action == 0) {
         nextAction = e->action + 1;
         e->action = nextAction;
-        e->spriteSettings.b30 = 0;
-        e->spriteSettings.b14 = e->spriteSettings.b30;
-        e->spriteSettings.b16 = e->spriteSettings.b14;
+        e->spriteSettings.oamPriority = 0;
+        e->spriteSettings.drawList = e->spriteSettings.oamPriority;
+        e->spriteSettings.palette = e->spriteSettings.drawList;
         InitAnimationForceUpdate(e, e->type);
     }
-    e->spriteSettings.b0 = 0;
+    e->spriteSettings.draw = 0;
     if (data_0212c54c == 0 || data_0212c54c->action == 3) {
         return;
     }
-    e->spriteSettings.b0 = 2;
+    e->spriteSettings.draw = 2;
     e->x.HALF.HI = ((data_0212c54c->x.HALF.HI >> 4) & 0x3f) + 0x58;
     e->y.HALF.HI = ((data_0212c54c->y.HALF.HI >> 4) & 0x3f) + 0x30;
 }

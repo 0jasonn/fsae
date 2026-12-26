@@ -17,14 +17,14 @@ void Set11(Entity *e) {
 // set11_init, 0x020635d8: shows the actor, sets its hitbox and status, starts the first action, resets the
 // affine scale to 1.0 and updates the cell below it.
 void set11_init(Entity *e) {
-    e->spriteSettings.b0 = 1;
-    e->unk_2e = 0;
+    e->spriteSettings.draw = 1;
+    e->groundFxOffsetY = 0;
     e->statusFlags = 0xd8;
     *(u8 *)&e->attackKnockback = 0xf4;
-    e->unk_40 = 0x35;
+    e->hurtType = 0x35;
     e->poseId = 0xd;
     e->hitbox = data_020d9f66;
-    e->unk_5c = 0x7ff;
+    e->collisionMask = 0x7ff;
     e->action++;
     AllocAffineSlot(e);
     InitAnimationForceUpdate(e, 0);
@@ -44,7 +44,7 @@ void set11_move(Entity *e) {
     if (e->contactFlags & 0x80) {
         if (!(e->statusFlags & 0x80)) {
             e->action++;
-            e->unk_5e.b0 = 3;
+            e->drawFlags.sortPriority = 3;
             FreeAffineSlot(e);
             InitAnimationForceUpdate(e, 1);
             EnqueueSFX(0x56);

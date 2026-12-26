@@ -98,8 +98,8 @@ void panel_copy(Entity *e) {
 
 void copy_init(Entity *e) {
     e->action = 1;
-    e->spriteSettings.b0 = 2;
-    e->spriteSettings.b14 = 3;
+    e->spriteSettings.draw = 2;
+    e->spriteSettings.drawList = 3;
 }
 
 // copy_appear, 0x0205c204: the copy panel slides in. First frame: picks the animation row for the panel phase and
@@ -169,7 +169,7 @@ void miniPanelPatSet(Entity *e) {
     } else {
         vars->patSelect = 1;
     }
-    e->unk_21 = vars->patBase + vars->patSelect;
+    e->frameIndex = vars->patBase + vars->patSelect;
 }
 
 void panel_mode(Entity *e) {
@@ -217,11 +217,11 @@ void mode_in(Entity *e) {
 void moji_cursor(Entity *e) {
     if (e->action == 0) {
         e->action = 1;
-        e->spriteSettings.b30 = 2;
-        e->spriteSettings.b14 = 3;
-        e->unk_21 = 0xe;
+        e->spriteSettings.oamPriority = 2;
+        e->spriteSettings.drawList = 3;
+        e->frameIndex = 0xe;
     }
-    e->spriteSettings.b0 = (effectState.entryCount >= 5) ? 0 : 2;
+    e->spriteSettings.draw = (effectState.entryCount >= 5) ? 0 : 2;
     e->x.HALF.HI = effectState.selection * 16 + 0x18;
     e->y.HALF.HI = effectState.entryCount * 16 + 0x35;
 }
@@ -231,18 +231,18 @@ void change_panel(Entity *e) {
 
     if (e->action == 0) {
         e->action = 1;
-        e->spriteSettings.b0 = 2;
+        e->spriteSettings.draw = 2;
         if (data_021348d8 == 0) {
-            e->unk_21 = 9;
-            e->unk_20 = e->type2 << 3;
+            e->frameIndex = 9;
+            e->tileLo = e->type2 << 3;
         } else {
             if (e->type2 == 4) {
                 PutObjWork(e);
                 return;
             }
-            e->unk_21 = 10;
+            e->frameIndex = 10;
             e->x.HALF.HI += e->type2 * 13;
-            e->unk_20 = e->type2 * 10;
+            e->tileLo = e->type2 * 10;
         }
     }
     if (effectState.entryCount == 5 && effectState.cursorType == e->type2) {
@@ -250,7 +250,7 @@ void change_panel(Entity *e) {
     } else {
         layer = 6;
     }
-    e->spriteSettings.b16 = layer;
+    e->spriteSettings.palette = layer;
 }
 
 void entry_cursor(Entity *e) {
@@ -259,9 +259,9 @@ void entry_cursor(Entity *e) {
 
     if (e->action == 0) {
         e->action = 1;
-        e->spriteSettings.b0 = 2;
-        e->spriteSettings.b30 = 0;
-        e->spriteSettings.b14 = 0;
+        e->spriteSettings.draw = 2;
+        e->spriteSettings.oamPriority = 0;
+        e->spriteSettings.drawList = 0;
         InitAnimationForceUpdate(e, 1);
     }
     if (effectState.entryIndex >= 6) {
@@ -279,8 +279,8 @@ void entry_cursor(Entity *e) {
 void star_cursor(Entity *e) {
     if (e->action == 0) {
         e->action = 1;
-        e->spriteSettings.b14 = 2;
-        e->spriteSettings.b30 = 2;
+        e->spriteSettings.drawList = 2;
+        e->spriteSettings.oamPriority = 2;
         InitAnimationForceUpdate(e, 2);
         effectState.star = e;
     }
@@ -290,7 +290,7 @@ void star_cursor(Entity *e) {
 void langStar(Entity *e) {
     if (e->action == 0) {
         e->action = 1;
-        e->spriteSettings.b0 = 2;
+        e->spriteSettings.draw = 2;
         e->x.HALF.HI = e->type2 * 0xb0 + 0x20;
         InitAnimationForceUpdate(e, 2);
     }
@@ -306,7 +306,7 @@ void star_adjust(Entity *e, s16 a, s16 b) {
     }
     star->x.HALF.HI = e->x.HALF.HI + a;
     star->y.HALF.HI = e->y.HALF.HI + b;
-    star->spriteSettings.b0 = 2;
+    star->spriteSettings.draw = 2;
 }
 
 // langCursor, 0x0205c7b0: the language selection cursor. On the first frame it places itself on the line of its type2;
@@ -315,14 +315,14 @@ void langCursor(Entity *e) {
     if (e->action == 0) {
         e->action = 1;
         *(u32 *)&e->spriteSettings = (*(u32 *)&e->spriteSettings & ~0xc00) | 0x400;
-        e->spriteSettings.b14 = 2;
-        e->spriteSettings.b30 = 2;
-        e->spriteSettings.b0 = 2;
+        e->spriteSettings.drawList = 2;
+        e->spriteSettings.oamPriority = 2;
+        e->spriteSettings.draw = 2;
         e->x.HALF.HI = 0x78;
         e->y.HALF.HI = (e->type2 - 1) * 0x1c - 2;
-        e->unk_21 = 0xb;
+        e->frameIndex = 0xb;
     }
-    e->spriteSettings.b16 = (e->type2 == data_021348d8) ? 2 : 1;
+    e->spriteSettings.palette = (e->type2 == data_021348d8) ? 2 : 1;
 }
 
 // option_dialog, 0x0205c84c: the option panel dialog actor; reads effectState directly (a cached EffectState* swapped r4/r5).
@@ -333,16 +333,16 @@ extern const u16 data_020d8a9a[]; // the y halfwords of data_020d8a98
 void option_dialog(Entity *e) {
     switch (e->type2) {
     case 1:
-        e->unk_21 = effectState.unk_26 + 0x1e;
-        e->unk_5e.b0 = 2;
+        e->frameIndex = effectState.unk_26 + 0x1e;
+        e->drawFlags.sortPriority = 2;
         break;
     case 2:
-        e->unk_21 = effectState.removeFlag + 0x21;
-        e->unk_5e.b0 = 2;
+        e->frameIndex = effectState.removeFlag + 0x21;
+        e->drawFlags.sortPriority = 2;
         break;
     default:
-        e->unk_21 = effectState.unk_25 + 0x1c;
-        e->unk_5e.b0 = 1;
+        e->frameIndex = effectState.unk_25 + 0x1c;
+        e->drawFlags.sortPriority = 1;
         break;
     }
     effectState.panelShown = 1;
@@ -350,9 +350,9 @@ void option_dialog(Entity *e) {
     switch (e->action) {
     case 0:
         e->action = 1;
-        e->spriteSettings.b30 = 1;
-        e->spriteSettings.b0 = 2;
-        e->spriteSettings.b14 = 2;
+        e->spriteSettings.oamPriority = 1;
+        e->spriteSettings.draw = 2;
+        e->spriteSettings.drawList = 2;
         e->x.HALF.HI = data_020d8a98[effectState.slotB * 2];
         e->y.HALF.HI = data_020d8a9a[effectState.slotB * 2];
         ObjAnimMoveSet(e, data_020d8a8c[effectState.slotB], 0x10);
@@ -391,24 +391,24 @@ void optionGuide(Entity *e) {
 
     if (e->action == 0) {
         e->action = 1;
-        e->spriteSettings.b30 = 1;
+        e->spriteSettings.oamPriority = 1;
         if (e->type2 != 0) {
-            e->spriteSettings.b16 = 8;
-            e->unk_20 = 0xe0;
+            e->spriteSettings.palette = 8;
+            e->tileLo = 0xe0;
             InitAnimationForceUpdate(e, 0);
         } else {
-            e->spriteSettings.b14 = 3;
+            e->spriteSettings.drawList = 3;
             InitAnimationForceUpdate(e, 3);
         }
     }
     UpdateAnimationSingleFrame(e);
-    e->spriteSettings.b0 = 0;
+    e->spriteSettings.draw = 0;
 
     if (e->type2 != 0) {
         slot = effectState.panelState;
         e->y.HALF.HI = data_020d8a8c[slot][1] + 0x10;
         if (effectState.panelMode == 2) {
-            e->spriteSettings.b0 = 2;
+            e->spriteSettings.draw = 2;
         }
         return;
     }
@@ -423,5 +423,5 @@ void optionGuide(Entity *e) {
         return;
     }
     e->y.HALF.HI = data_020d8a74[slot];
-    e->spriteSettings.b0 = 2;
+    e->spriteSettings.draw = 2;
 }

@@ -104,7 +104,7 @@ void set66_type1(Entity *e) {
 void rr_type1_init_07525c(Entity *e) {
     e->action = 1;
     e->timer = 0x1e;
-    e->spriteSettings.b14 = 3;
+    e->spriteSettings.drawList = 3;
     InitAnimationForceUpdate(e, 0);
 }
 
@@ -122,7 +122,7 @@ void type1_charload(Entity *e) {
     QueueDma((u32)(0x6400000 + ((v->vramSlot + 1) << 9)),
                   KnifeApp_getZeldaResource_08ddcc(KnifeApp_getInstance(), 0x9a) + 0x200, 0x100);
     e->action = 2;
-    e->spriteSettings.b0 = 1;
+    e->spriteSettings.draw = 1;
 }
 
 // Set66 type1 move (module set66). Address -> name:
@@ -156,12 +156,12 @@ void rr_type1_move(Entity *e) {
         }
         if (!(VARS(Vars_Set66, e->parent)->typeBits & flagBits[e->type2])) {
             VARS(Vars_Set66, e->parent)->typeBits |= flagBits[e->type2];
-            e->spriteSettings.b16 = 1;
+            e->spriteSettings.palette = 1;
             EnqueueSFX(0x18);
         }
     } else {
         VARS(Vars_Set66, e->parent)->typeBits &= ~flagBits[e->type2];
-        e->spriteSettings.b16 = 0;
+        e->spriteSettings.palette = 0;
     }
     if (KnifeApp_isWirelessMode(KnifeApp_getInstance()) == 0) {
         u8 *instance;
@@ -214,7 +214,7 @@ void rr_type1_vanish(Entity *e) {
     if (v->vanishTimer >= 0x3c) {
         return;
     }
-    e->spriteSettings.b0 = e->spriteSettings.b0 ^ 1;
+    e->spriteSettings.draw = e->spriteSettings.draw ^ 1;
 }
 
 void rr_poscopy(Entity *e, Entity *target) {

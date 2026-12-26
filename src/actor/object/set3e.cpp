@@ -30,11 +30,11 @@ void set3e_init(Entity *e) {
     s32 dy;
 
     e->action = 1;
-    e->unk_1b = 0xb;
-    e->unk_20 = 0xe0;
+    e->spriteIndex = 0xb;
+    e->tileLo = 0xe0;
     e->hitbox = data_020d8c48;
-    e->spriteSettings.b6 = 2;
-    e->spriteSettings.b0 = 1;
+    e->spriteSettings.tileHi = 2;
+    e->spriteSettings.draw = 1;
     ResolveCollisionLayer(e);
     e->speed = 0x180;
     background = (BG_BUFF_ *)GetBgBuffAdrs(e->layer);

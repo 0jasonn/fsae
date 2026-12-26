@@ -340,8 +340,8 @@ void set_please_wait(void) {
     data_02171d58.pleaseWait = work;
     work->x.HALF.HI = 0x78;
     data_02171d58.pleaseWait->y.HALF.HI = 0x50;
-    data_02171d58.pleaseWait->unk_1b = 0x4e;
-    data_02171d58.pleaseWait->spriteSettings.b16 = 0;
+    data_02171d58.pleaseWait->spriteIndex = 0x4e;
+    data_02171d58.pleaseWait->spriteSettings.palette = 0;
 }
 
 // Removes the please wait message object, if one is shown

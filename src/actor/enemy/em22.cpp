@@ -46,10 +46,10 @@ void em22_damage(Entity *e) {
 void em22_init(Entity *e) {
     e->action = 1;
     e->timer = 0x1e;
-    e->unk_2e = 5;
-    e->spriteSettings.b0 = 1;
-    e->spriteSettings.b4 = 2;
-    e->unk_5e.b2 = 1;
+    e->groundFxOffsetY = 5;
+    e->spriteSettings.draw = 1;
+    e->spriteSettings.shadowType = 2;
+    e->drawFlags.shadowMode = 1;
     e->hitbox = em22_hitbox;
     e->animationState = 0;
     InitAnimationForceUpdate(e, 0);

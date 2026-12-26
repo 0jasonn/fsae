@@ -47,10 +47,10 @@ void set51_move(Entity *e); // 0x0205ae5c
 
 void set51_init(Entity *e) {
     e->action++;
-    e->spriteSettings.b14 = 0;
-    e->unk_5e.b0 = 3;
-    e->spriteSettings.b30 = 0;
-    e->spriteSettings.b16 = (e->contactedEntity->type + 7) & 0xf;
+    e->spriteSettings.drawList = 0;
+    e->drawFlags.sortPriority = 3;
+    e->spriteSettings.oamPriority = 0;
+    e->spriteSettings.palette = (e->contactedEntity->type + 7) & 0xf;
     e->timer = (4 - e->type2) * 0x14;
     InitAnimationForceUpdate(e, e->type2);
     set51_move(e);
@@ -63,7 +63,7 @@ void set51_move(Entity *e) {
     Entity *contact;
 
     if (e->timer == 0) {
-        e->spriteSettings.b0 = 1;
+        e->spriteSettings.draw = 1;
         contact = e->contactedEntity;
         e->x.HALF.HI = contact->x.HALF.HI;
         e->y.HALF.HI = contact->y.HALF.HI;

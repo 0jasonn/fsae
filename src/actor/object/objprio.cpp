@@ -16,19 +16,19 @@ int ObjJumpPrioCheck(Entity *e) {
         int cell = GetCellKindAtWorldCoords(e->x.HALF.HI, (s16)(e->y.HALF.HI - 4), 0x8000);
         if (cell != 0) {
             if (cell != 0x4a2) {
-                e->spriteSettings.b30 = 2;
-                e->spriteSettings.b14 = e->spriteSettings.b30;
+                e->spriteSettings.oamPriority = 2;
+                e->spriteSettings.drawList = e->spriteSettings.oamPriority;
                 return 1;
             }
         } else {
             u32 cellBelow = GetCellKindAtWorldCoords(e->x.HALF.HI, (s16)(e->y.HALF.HI + 0x10), 0x4000);
             if (GetActTileForCellKind(cellBelow) == 0x4009 || (cellBelow >= 0x109 && cellBelow <= 0x10c)) {
-                e->spriteSettings.b30 = 2;
-                e->spriteSettings.b14 = e->spriteSettings.b30;
+                e->spriteSettings.oamPriority = 2;
+                e->spriteSettings.drawList = e->spriteSettings.oamPriority;
                 return 0;
             } else {
-                e->spriteSettings.b30 = 1;
-                e->spriteSettings.b14 = e->spriteSettings.b30;
+                e->spriteSettings.oamPriority = 1;
+                e->spriteSettings.drawList = e->spriteSettings.oamPriority;
                 return 0;
             }
         }
@@ -37,17 +37,17 @@ int ObjJumpPrioCheck(Entity *e) {
 }
 
 // ObjLiftPrioCheck (0x0204ff68). Sets the priority bits of spriteSettings from the map cells under the entity.
-// Accept sets b30 = 2 (b14 follows); reject sets b30 = 1.
+// Accept sets oamPriority = 2 (drawList follows); reject sets oamPriority = 1.
 #define OBJ_LIFT_ACCEPT() \
     do { \
-        e->spriteSettings.b30 = 2; \
-        e->spriteSettings.b14 = e->spriteSettings.b30; \
+        e->spriteSettings.oamPriority = 2; \
+        e->spriteSettings.drawList = e->spriteSettings.oamPriority; \
         return 1; \
     } while (0)
 #define OBJ_LIFT_REJECT() \
     do { \
-        e->spriteSettings.b30 = 1; \
-        e->spriteSettings.b14 = e->spriteSettings.b30; \
+        e->spriteSettings.oamPriority = 1; \
+        e->spriteSettings.drawList = e->spriteSettings.oamPriority; \
         return 0; \
     } while (0)
 

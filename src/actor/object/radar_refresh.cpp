@@ -20,7 +20,7 @@ void radarRefresh(void) {
         u8 index = (gameState.unk_6c + i) & 3;
         Entity *object = gameState.radarChild[index];
         if (object != NULL) {
-            object->spriteSettings.b0 = 2;
+            object->spriteSettings.draw = 2;
             DrawEntity(gameState.radarChild[index]);
         }
         i++;

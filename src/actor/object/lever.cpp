@@ -13,10 +13,10 @@ void lever(Entity *e) {
     if (action == 0) {
         nextAction = action + 1;
         e->action = nextAction;
-        e->spriteSettings.b30 = 0;
-        e->spriteSettings.b14 = 0;
-        e->spriteSettings.b0 = 2;
-        e->spriteSettings.b16 = 5;
+        e->spriteSettings.oamPriority = 0;
+        e->spriteSettings.drawList = 0;
+        e->spriteSettings.draw = 2;
+        e->spriteSettings.palette = 5;
         pos = data_02115c78 + e->type * 3;
         e->x.HALF.HI = pos[0];
         e->y.HALF.HI = pos[1];
@@ -36,13 +36,13 @@ void abutton(Entity *e) {
     if (action == 0) {
         nextAction = action + 1;
         e->action = nextAction;
-        e->unk_1b = 0x6b;
-        e->unk_20 = 0x40;
-        e->spriteSettings.b30 = 0;
-        e->spriteSettings.b14 = 0;
-        e->spriteSettings.b0 = 2;
-        e->spriteSettings.b6 = 2;
-        e->spriteSettings.b16 = 5;
+        e->spriteIndex = 0x6b;
+        e->tileLo = 0x40;
+        e->spriteSettings.oamPriority = 0;
+        e->spriteSettings.drawList = 0;
+        e->spriteSettings.draw = 2;
+        e->spriteSettings.tileHi = 2;
+        e->spriteSettings.palette = 5;
         pos = data_02115c78 + e->type * 3;
         e->x.HALF.HI = pos[0];
         e->y.HALF.HI = pos[1];
@@ -62,18 +62,18 @@ void pwait(Entity *e) {
     if (action == 0) {
         nextAction = action + 1;
         e->action = nextAction;
-        e->unk_5e.b0 = 3;
-        e->unk_1b = 0x4e;
-        e->unk_20 = 0x80;
-        e->spriteSettings.b30 = 0;
-        e->spriteSettings.b14 = 0;
-        e->spriteSettings.b6 = 3;
-        e->spriteSettings.b16 = 1;
+        e->drawFlags.sortPriority = 3;
+        e->spriteIndex = 0x4e;
+        e->tileLo = 0x80;
+        e->spriteSettings.oamPriority = 0;
+        e->spriteSettings.drawList = 0;
+        e->spriteSettings.tileHi = 3;
+        e->spriteSettings.palette = 1;
         pos = data_02115c78 + e->type * 3;
         e->x.HALF.HI = pos[0];
         e->y.HALF.HI = pos[1];
     }
-    e->spriteSettings.b0 = (frameState.frameCount & 0x10) ? 2 : 0;
+    e->spriteSettings.draw = (frameState.frameCount & 0x10) ? 2 : 0;
     if (effectState.progress >= 1) {
         PutObjWork(e);
     }
@@ -86,14 +86,14 @@ void breturn(Entity *e) {
     if (action == 0) {
         nextAction = action + 1;
         e->action = nextAction;
-        e->spriteSettings.b30 = 0;
-        e->spriteSettings.b14 = 0;
-        e->spriteSettings.b0 = 2;
+        e->spriteSettings.oamPriority = 0;
+        e->spriteSettings.drawList = 0;
+        e->spriteSettings.draw = 2;
         e->x.HALF.HI = 8;
         e->y.HALF.HI = 0xa0;
     }
-    e->unk_1b = 0xb2;
-    e->spriteSettings.b16 = 8;
+    e->spriteIndex = 0xb2;
+    e->spriteSettings.palette = 8;
     if (effectState.progress >= 1) {
         PutObjWork(e);
     }

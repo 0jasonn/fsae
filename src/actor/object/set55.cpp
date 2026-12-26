@@ -40,13 +40,13 @@ void set55_init(Entity *e) {
     e->hitbox = set55_hitbox;
     child = e->child;
     e->statusFlags = child->statusFlags | 0x80;
-    e->unk_5c = child->unk_5c;
+    e->collisionMask = child->collisionMask;
     e->poseId = 1;
-    e->unk_40 = 0x3f;
+    e->hurtType = 0x3f;
     if (e->type != 0) {
         e->timer = 0x78;
         V55(e)->lifetime = 0x1e0;
-        e->spriteSettings.b0 = 1;
+        e->spriteSettings.draw = 1;
         InitAnimationForceUpdate(e, 0);
         set55_movef(e);
         return;
@@ -54,8 +54,8 @@ void set55_init(Entity *e) {
     e->x.WORD = child->x.WORD;
     e->y.WORD = child->y.WORD;
     e->layer = child->layer;
-    e->spriteSettings.b14 = child->spriteSettings.b14;
-    e->unk_5e.b0 = child->unk_5e.b0;
+    e->spriteSettings.drawList = child->spriteSettings.drawList;
+    e->drawFlags.sortPriority = child->drawFlags.sortPriority;
     if (KnifeApp_isWirelessMode(KnifeApp_getInstance()) == 0) {
         return;
     }
@@ -149,12 +149,12 @@ void set55_movef(Entity *e) {
     e->y.HALF.HI = child->y.HALF.HI - 6;
     e->z.WORD = child->z.WORD;
     e->layer = child->layer;
-    e->spriteSettings.b14 = child->spriteSettings.b14;
-    e->spriteSettings.b30 = child->spriteSettings.b30;
+    e->spriteSettings.drawList = child->spriteSettings.drawList;
+    e->spriteSettings.oamPriority = child->spriteSettings.oamPriority;
     if ((child->animationState >> 1) != 2) {
-        e->unk_5e.b0 = 3;
+        e->drawFlags.sortPriority = 3;
     } else {
-        e->unk_5e.b0 = 1;
+        e->drawFlags.sortPriority = 1;
         e->y.HALF.HI -= 2;
     }
     if ((e->type & 0x80) == 0 && e->timer-- == 0) {
@@ -206,11 +206,11 @@ Entity *Set55_Create(s32 a) {
 
     set = GetSetWork(0x56, a, 0);
     if (set != NULL) {
-        set->spriteSettings.b16 = (a + 7) & 0xf;
-        set->spriteSettings.b20 = set->spriteSettings.b16;
-        set->unk_20 = a << 5;
+        set->spriteSettings.palette = (a + 7) & 0xf;
+        set->spriteSettings.basePalette = set->spriteSettings.palette;
+        set->tileLo = a << 5;
         set->animationState = 4;
-        set->spriteSettings.b14 = 2;
+        set->spriteSettings.drawList = 2;
         playerWork[a].entity = set;
     }
     return set;

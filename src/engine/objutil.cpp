@@ -61,8 +61,8 @@ void ObjPosCopy(Entity *src, Entity *dst) {
 
 void ObjPosCopy2(Entity *src, Entity *dst) {
     ObjPosCopy(src, dst);
-    if (dst->unk_5e.b0 < 3) {
-        dst->unk_5e.b0++;
+    if (dst->drawFlags.sortPriority < 3) {
+        dst->drawFlags.sortPriority++;
     }
 }
 

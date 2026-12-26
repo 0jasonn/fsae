@@ -24,8 +24,8 @@ void em10_damage(Entity *e) {
 }
 
 void em10_init(Entity *e) {
-    e->spriteSettings.b0 = 1;
-    e->unk_2e = 2;
+    e->spriteSettings.draw = 1;
+    e->groundFxOffsetY = 2;
     e->hitbox = em10_hitbox;
     InitAnimationForceUpdate(e, 4);
     e->action = 1;
@@ -47,7 +47,7 @@ void em10_awake(Entity *e) {
     }
     if (e->frame == 2) {
         e->frame = 0;
-        e->unk_5c = 0x21ff;
+        e->collisionMask = 0x21ff;
         e->poseId = 0x1c;
         e->hitbox = em10_awakeHitbox;
         attreset(e);
@@ -134,7 +134,7 @@ void em10_sleep(Entity *e) {
             return;
         }
         e->frame = 0;
-        e->unk_5c = 0x2055;
+        e->collisionMask = 0x2055;
         e->poseId = 1;
         e->hitbox = em10_hitbox;
         attset(e);

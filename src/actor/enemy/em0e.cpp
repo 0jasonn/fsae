@@ -66,12 +66,12 @@ void em0e_type0_init(Entity *e) {
     RegistObjWork(4, motiage1);
     RegistObjWork(4, center);
     RegistObjWork(4, part3);
-    e->spriteSettings.b0 = 0;
-    e->unk_2e = 0;
+    e->spriteSettings.draw = 0;
+    e->groundFxOffsetY = 0;
     e->speed = 0x80;
     e->direction = 0x18;
     e->hitbox = (const void *)em0e_template[40];
-    e->unk_1a = 1;
+    e->carryFlags = 1;
     e->linkedEntity = NULL;
     e->action++;
     InitAnimationForceUpdate(e, 3);
@@ -98,7 +98,7 @@ void motiage0_move(Entity *e) {
             if ((playerEntity->animationState & 2) == 0) {
                 player->specialState = 0;
                 playerEntity->iframes = 0xfe;
-                playerEntity->unk_42 = 2;
+                playerEntity->knockbackDuration = 2;
                 playerEntity->baseDirection = (playerEntity->animationState ^ 4) << 2;
                 VARS(Vars_Em0e, e->parent)->partFlags &= 0xf0;
             } else if (playerEntity->animationState == 2) {
@@ -119,12 +119,12 @@ void em0e_type1(Entity *e) {
 }
 
 void em0e_type1_init(Entity *e) {
-    e->spriteSettings.b0 = 0;
-    e->unk_2e = 0;
+    e->spriteSettings.draw = 0;
+    e->groundFxOffsetY = 0;
     e->speed = 0x80;
     e->direction = 8;
     e->hitbox = (const void *)((u32 *)em0e_template)[41];
-    e->unk_1a = 1;
+    e->carryFlags = 1;
     e->action++;
     InitAnimationForceUpdate(e, 4);
 }
@@ -147,7 +147,7 @@ void motiage1_move(Entity *e) {
             if ((playerEntity->animationState & 2) == 0) {
                 player->specialState = 0;
                 playerEntity->iframes = 0xfe;
-                playerEntity->unk_42 = 2;
+                playerEntity->knockbackDuration = 2;
                 playerEntity->baseDirection = (playerEntity->animationState ^ 4) << 2;
                 VARS(Vars_Em0e, e->parent)->partFlags &= 0x0f;
             } else if (playerEntity->animationState == 6) {
@@ -170,7 +170,7 @@ void em0e_type2(Entity *e) {
     other = func_020849c8(e);
     if (other != NULL) {
         func_02084ab8(e, other);
-        if (e->spriteSettings.b0 != 0) {
+        if (e->spriteSettings.draw != 0) {
             return;
         }
         PutObjWork(VARS(Vars_Em0e, e)->body0);

@@ -12,14 +12,14 @@ void set52_init(Entity *e) {
     Entity *player;
 
     player = playerWork[e->type].entity;
-    e->spriteSettings.b0 = 1;
+    e->spriteSettings.draw = 1;
     e->action++;
     CopyPosition(e, player);
     e->animationState = player->animationState;
-    e->unk_1b = 0x7f;
-    e->spriteSettings.b6 = 3;
-    e->unk_20 = 0;
-    e->spriteSettings.b16 = 1;
+    e->spriteIndex = 0x7f;
+    e->spriteSettings.tileHi = 3;
+    e->tileLo = 0;
+    e->spriteSettings.palette = 1;
     if (playerWork[e->type].actionFlags & 0x10) {
         InitAnimationForceUpdate(e, (e->animationState >> 1) + 4);
     } else {
@@ -41,7 +41,7 @@ void set52_move(Entity *e) {
         if ((frameCounter.frame & 3) != 0) {
             return;
         }
-        e->spriteSettings.b16 ^= 7;
+        e->spriteSettings.palette ^= 7;
         return;
     }
     if (e->frame & 0x80) {

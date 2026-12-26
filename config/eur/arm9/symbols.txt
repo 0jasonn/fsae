@@ -7676,7 +7676,7 @@ data_020da7fe kind:data(any) addr:0x020da7fe
 data_020da810 kind:data(any) addr:0x020da810
 data_020da824 kind:data(any) addr:0x020da824
 data_020da838 kind:data(any) addr:0x020da838
-set33Unk2eTable kind:data(any) addr:0x020da848
+set33_fxOffsetYByType kind:data(any) addr:0x020da848
 data_020da84c kind:data(any) addr:0x020da84c
 data_020da852 kind:data(any) addr:0x020da852
 data_020da858 kind:data(any) addr:0x020da858
@@ -11834,7 +11834,7 @@ oplogo_panelTable kind:data(any) addr:0x02115b78
 data_02115b84 kind:data(any) addr:0x02115b84
 data_02115b90 kind:data(any) addr:0x02115b90
 data_02115bac kind:data(any) addr:0x02115bac
-keyInitUnk21Table kind:data(any) addr:0x02115bdc
+key_frameIndexByType kind:data(any) addr:0x02115bdc
 keyInitBankTable kind:data(any) addr:0x02115bdf
 data_02115be2 kind:data(any) addr:0x02115be2
 kumo0Table kind:data(any) addr:0x02115be8
@@ -11889,7 +11889,7 @@ data_02115e8a kind:data(any) addr:0x02115e8a
 data_02115e90 kind:data(any) addr:0x02115e90
 data_02115e96 kind:data(any) addr:0x02115e96
 keyTypeShiftTable kind:data(any) addr:0x02115e9c
-keyTypeUnk21Table kind:data(any) addr:0x02115ea3
+keyTypeFrameIndexTable kind:data(any) addr:0x02115ea3
 keyTypeMaskTable kind:data(any) addr:0x02115eaa
 keyFrameBaseTable kind:data(any) addr:0x02115eb1
 effectSyurenjyoTable kind:data(any) addr:0x02115eb8

@@ -13,7 +13,7 @@ void zelda_disp(Entity *e) {
     if (frame < 8) {
         frame += (e->animationState / 2);
     }
-    if (e->unk_23 == frame) {
+    if (e->animIndex == frame) {
         return;
     }
     InitAnimationForceUpdate(e, frame);

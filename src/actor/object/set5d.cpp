@@ -1,6 +1,7 @@
 #include "engine/functions.h"
 #include "global.h"
 #include "engine/em12_type_masks.h"
+#include "engine/scene_slot.h"
 
 // Set5d actor (module set5d). Address -> name:
 //   0x0205fbd4 set5d_init (original name)
@@ -23,6 +24,9 @@
 
 void ObjSetTargetWord(Entity *e, u16 value); // defined in src/game/npc.cpp, not yet in functions.h
 
+// The linked entity of this actor is the NPC slot that controls it (GetNPC)
+#define NPC_SLOT(e) ((NPC_WORK_ *)(e)->linkedEntity)
+
 typedef struct Vars_Set5d {
     /* 00 */ u8 unk_00[0x60];
     /* 60 */ Entity *linked;
@@ -34,12 +38,12 @@ extern const EntityFunc set5d_standup_states[]; // standup state table indexed b
 extern const EntityFunc set5d_bikkuri_states[]; // bikkuri state table indexed by e->subAction
 
 void set5d_init(Entity *e) {
-    e->spriteSettings.b0 = 1;
-    e->spriteSettings.b14 = 2;
-    e->spriteSettings.b30 = 2;
-    e->unk_2e = 3;
+    e->spriteSettings.draw = 1;
+    e->spriteSettings.drawList = 2;
+    e->spriteSettings.oamPriority = 2;
+    e->groundFxOffsetY = 3;
     e->speed = 0x100;
-    e->unk_5e.b2 = 1;
+    e->drawFlags.shadowMode = 1;
     e->animationState = 4;
     ObjSetTargetWord(e, 0);
     e->action++;
@@ -49,15 +53,15 @@ void set5d_wait(Entity *e) {
     if (e->subAction == 0) {
         ObjSetTargetWord(e, 0);
         e->subAction++;
-        e->linkedEntity->unk_00[2] = 0;
+        NPC_SLOT(e)->waitFlag = 0;
         return;
     }
     UpdateAnimationSingleFrame(e);
     if (!(e->frame & 0x80)) {
         return;
     }
-    InitAnimationForceUpdate(e, e->unk_23);
-    e->unk_28 = (Random() & 0xf0) + 1;
+    InitAnimationForceUpdate(e, e->animIndex);
+    e->frameDuration = (Random() & 0xf0) + 1;
 }
 
 void set5d_walk(Entity *e) {
@@ -66,9 +70,9 @@ void set5d_walk(Entity *e) {
 
 void set5d_walk_init(Entity *e) {
     e->subAction++;
-    e->timer = e->linkedEntity->unk_00[5];
-    e->direction = e->linkedEntity->unk_00[6];
-    e->linkedEntity->unk_00[2] = 2;
+    e->timer = NPC_SLOT(e)->dirArg;
+    e->direction = NPC_SLOT(e)->unk_06;
+    NPC_SLOT(e)->waitFlag = 2;
     ObjSetTargetWord(e, 4);
 }
 
@@ -77,7 +81,7 @@ void set5d_walk_move(Entity *e) {
     UpdateAnimationSingleFrame(e);
     e->timer--;
     if (e->timer == 0) {
-        e->linkedEntity->unk_00[4] = 1;
+        NPC_SLOT(e)->scriptArg = 1;
     }
 }
 
@@ -99,9 +103,9 @@ void fall_init(Entity *e) {
     e->timer = 0x3c;
     ObjSetTargetWord(e, 8);
     index = 0x23;
-    e->spriteSettings.b16 = GetObjColor(index);
-    e->unk_5e.b2 = 3;
-    e->spriteSettings.b14 = 1;
+    e->spriteSettings.palette = GetObjColor(index);
+    e->drawFlags.shadowMode = 3;
+    e->spriteSettings.drawList = 1;
     GetSetWork(0x68, 2, 0)->parent = e;
     GetSetWork(0x68, 2, 4)->parent = e;
     SoundReq(0x248 - index);
@@ -123,8 +127,8 @@ void fall_move(Entity *e) {
         return;
     }
     em12_typeMasks[0] |= 1;
-    e->spriteSettings.b16 = GetObjColor(0x10);
-    e->unk_5e.b2 = 0;
+    e->spriteSettings.palette = GetObjColor(0x10);
+    e->drawFlags.shadowMode = 0;
     e->subAction++;
     SoundReq(0x216);
     ObjSetTargetWord(e, 0xa);
@@ -145,12 +149,12 @@ void set5d_standup_init(Entity *e) {
 
 void set5d_standup_move(Entity *e) {
     UpdateAnimationSingleFrame(e);
-    e->linkedEntity->unk_00[2] = 2;
+    NPC_SLOT(e)->waitFlag = 2;
     if (!(e->frame & 0x80)) {
         return;
     }
-    e->linkedEntity->unk_00[4] = 1;
-    e->unk_5e.b2 = 1;
+    NPC_SLOT(e)->scriptArg = 1;
+    e->drawFlags.shadowMode = 1;
 }
 
 void set5d_bikkuri(Entity *e) {
@@ -162,7 +166,7 @@ void bikkuri_init(Entity *e) {
 
     e->subAction++;
     e->zVelocity = 0x18000;
-    e->linkedEntity->unk_00[2] = 2;
+    NPC_SLOT(e)->waitFlag = 2;
     ObjSetTargetWord(e, 4);
     mark = GetSetWork(0x5a, 1, 0x1e);
     mark->x.HALF.HI = 0x98;
@@ -172,6 +176,6 @@ void bikkuri_init(Entity *e) {
 
 void bikkuri_move(Entity *e) {
     if (UpdateGravity(e, 0x2400) == 0) {
-        e->linkedEntity->unk_00[4] = 1;
+        NPC_SLOT(e)->scriptArg = 1;
     }
 }

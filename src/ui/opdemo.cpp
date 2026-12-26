@@ -28,13 +28,13 @@ void op_scene_00(void) {
             return;
         }
         e = Set55_Create(0);
-        e->spriteSettings.b0 = 1;
+        e->spriteSettings.draw = 1;
         e->x.HALF.HI = 0x70;
         e->y.HALF.HI = 0x1a0;
         e->animationState = 0;
-        e->spriteSettings.b30 = 2;
-        e->unk_2e = 3;
-        e->unk_5e.b2 = 1;
+        e->spriteSettings.oamPriority = 2;
+        e->groundFxOffsetY = 3;
+        e->drawFlags.shadowMode = 1;
         GetNPC(0x5d, 0, 0);
         e = data_02134d30[0].entity;
         e->x.HALF.HI = 0x90;

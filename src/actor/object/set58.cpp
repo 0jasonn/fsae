@@ -129,7 +129,7 @@ void body_wait(Entity *e) {
     SoundReq(0x218);
     e->action = 4;
     e->timer = 0x3c;
-    e->spriteSettings.b0 = 1;
+    e->spriteSettings.draw = 1;
 }
 
 void body_appearwait(Entity *e) {
@@ -194,8 +194,8 @@ void set58_hane(Entity *e) {
 // display registers of the display control block, and starts the affine setup (scale 0x400 x 0x100, angle 0).
 void hane_init(Entity *e) {
     set58_actionInit(e);
-    e->unk_5e.b0 = 1;
-    e->spriteSettings.b0 = 1;
+    e->drawFlags.sortPriority = 1;
+    e->spriteSettings.draw = 1;
     *(u32 *)&e->spriteSettings = (*(u32 *)&e->spriteSettings & ~0xc00) | 0x400;
     data_0212c568->blendCnt = 0xf40;
     data_0212c568->blendAlpha = 0x809;
@@ -245,8 +245,8 @@ void set58_hamon(Entity *e) {
 
 void hamon_init(Entity *e) {
     set58_actionInit(e);
-    e->spriteSettings.b0 = 1;
-    e->unk_5e.b0 = 0;
+    e->spriteSettings.draw = 1;
+    e->drawFlags.sortPriority = 0;
 }
 
 void set58_hamonUpdate(Entity *e) {
@@ -268,12 +268,12 @@ void youseidama_init(Entity *e) {
         child->parent = e;
         set58_actionInit(e);
         e->subtimer = 0;
-        e->spriteSettings.b0 = 1;
+        e->spriteSettings.draw = 1;
     }
     if (func_02081b64() == 0) {
         return;
     }
-    e->spriteSettings.b16 = e->spriteSettings.b16 + 1;
+    e->spriteSettings.palette = e->spriteSettings.palette + 1;
 }
 
 // Set58 youseidama update (module set58). Address -> name:
@@ -323,12 +323,12 @@ void set58_aura(Entity *e) {
 
 void aura_init(Entity *e) {
     set58_actionInit(e);
-    e->unk_5e.b0 = 0;
-    e->spriteSettings.b0 = 1;
+    e->drawFlags.sortPriority = 0;
+    e->spriteSettings.draw = 1;
     if (func_02081b64() == 0) {
         return;
     }
-    e->spriteSettings.b16 = e->spriteSettings.b16 + 1;
+    e->spriteSettings.palette = e->spriteSettings.palette + 1;
 }
 
 void aura_up(Entity *e) {
@@ -397,9 +397,9 @@ void set58_milkcrown(Entity *e) {
 
 void milkcrown_init(Entity *e) {
     set58_actionInit(e);
-    e->spriteSettings.b0 = 1;
+    e->spriteSettings.draw = 1;
     e->z.HALF.HI = 0;
-    e->unk_5e.b0 = 1;
+    e->drawFlags.sortPriority = 1;
     SoundReq(0x213);
 }
 
@@ -416,8 +416,8 @@ void set58_sazanami(Entity *e) {
 
 void sazanami_init(Entity *e) {
     set58_actionInit(e);
-    e->spriteSettings.b0 = 1;
-    e->unk_5e.b0 = 0;
+    e->spriteSettings.draw = 1;
+    e->drawFlags.sortPriority = 0;
 }
 
 void sazanami_move(Entity *e) {
@@ -435,10 +435,10 @@ void set58_hikari(Entity *e) {
 void hikari_init(Entity *e) {
     set58_actionInit(e);
     e->timer = 0x78;
-    e->spriteSettings.b0 = 1;
-    e->unk_5e.b0 = 1;
+    e->spriteSettings.draw = 1;
+    e->drawFlags.sortPriority = 1;
     if (func_02081b64() != 0) {
-        e->spriteSettings.b16 = e->spriteSettings.b16 + 1;
+        e->spriteSettings.palette = e->spriteSettings.palette + 1;
     }
     SoundReq(0x212);
 }
@@ -466,8 +466,8 @@ void set58_tamahikari(Entity *e) {
 
 void tamahikari_init(Entity *e) {
     set58_actionInit(e);
-    e->spriteSettings.b0 = 1;
-    e->unk_5e.b0 = 1;
+    e->spriteSettings.draw = 1;
+    e->drawFlags.sortPriority = 1;
 }
 
 void tamahikari_move(Entity *e) {
@@ -518,18 +518,18 @@ void kougyoku_init(Entity *e) {
     s32 rank;
 
     set58_actionInit(e);
-    e->spriteSettings.b0 = 1;
-    e->spriteSettings.b30 = 0;
-    e->spriteSettings.b14 = 0;
-    e->unk_5e.b0 = 3;
+    e->spriteSettings.draw = 1;
+    e->spriteSettings.oamPriority = 0;
+    e->spriteSettings.drawList = 0;
+    e->drawFlags.sortPriority = 3;
     e->speed = 0x80;
     e->direction = 0x10;
     rank = RankCheck();
     if (rank == 3) {
         rank = (u8)(rank + gameState.unk_01);
     }
-    e->spriteSettings.b20 = set58_kougyokuTable[rank];
-    e->spriteSettings.b16 = e->spriteSettings.b20;
+    e->spriteSettings.basePalette = set58_kougyokuTable[rank];
+    e->spriteSettings.palette = e->spriteSettings.basePalette;
 }
 
 void kougyoku_move(Entity *e) {
@@ -554,7 +554,7 @@ void kougyoku_move(Entity *e) {
     }
     e->action = 2;
     e->timer = 0x5a;
-    e->spriteSettings.b0 = 0;
+    e->spriteSettings.draw = 0;
 }
 
 void kougyoku_wait(Entity *e) {
@@ -633,16 +633,16 @@ void set58_fairy(Entity *e) {
 void kougyoku2_fairy_init(Entity *e) {
     Vars_Set58Fairy *v = VARS(Vars_Set58Fairy, e);
 
-    e->spriteSettings.b0 = 1;
-    e->spriteSettings.b30 = 1;
-    e->spriteSettings.b14 = 0;
+    e->spriteSettings.draw = 1;
+    e->spriteSettings.oamPriority = 1;
+    e->spriteSettings.drawList = 0;
     v->homeX = e->x.HALF.HI;
     v->homeY = e->y.HALF.HI;
     e->direction = Random() & 0x1f;
     e->speed = 0x20;
     set58_actionInit(e);
     if (func_02081b64() != 0) {
-        e->spriteSettings.b16 = e->spriteSettings.b16 + 1;
+        e->spriteSettings.palette = e->spriteSettings.palette + 1;
     }
 }
 

@@ -25,8 +25,8 @@ void em2f_init(Entity *e) {
     e->x.HALF.HI = 0x1f8;
     e->y.HALF.HI = 0x188;
     e->z.HALF.HI = -0x70;
-    e->spriteSettings.b4 = 2;
-    e->unk_5e.b2 = 2;
+    e->spriteSettings.shadowType = 2;
+    e->drawFlags.shadowMode = 2;
     e->hitbox = em2f_hitbox;
     V(e)->attackSeed = Random();
     e->health = em2f_healthByDifficulty[gameState.difficulty];
@@ -43,7 +43,7 @@ void em2f_init(Entity *e) {
                 break;
         }
     }
-    e->unk_6a = 1;
+    e->deathType = 1;
     ResolveCollisionLayer(e);
     InitAnimationForceUpdate(e, 0);
     BindPlayers();
@@ -57,7 +57,7 @@ void em2f_initWait(Entity *e) {
     if (timer == 0) {
         e->action = 2;
         e->timer = 0x78;
-        e->spriteSettings.b0 = 1;
+        e->spriteSettings.draw = 1;
         mapState.target = e;
         for (u8 i = 0; i < gameState.playerCount; i++) {
             playerWork[i].entity->animationState = 0;
@@ -97,7 +97,7 @@ void em2f_appear(Entity *e) {
     e->action = 3;
     e->subAction = 0;
     e->timer = 8;
-    e->spriteSettings.b0 = 1;
+    e->spriteSettings.draw = 1;
     MessageRequest(0x194);
 }
 
@@ -220,9 +220,9 @@ void em2f_downWait(Entity *e) {
         return;
     }
     e->action = 0xb;
-    e->spriteSettings.b14 = 1;
-    e->spriteSettings.b30 = 1;
-    e->unk_5e.b0 = 3;
+    e->spriteSettings.drawList = 1;
+    e->spriteSettings.oamPriority = 1;
+    e->drawFlags.sortPriority = 3;
     for (u8 i = 0; i < gameState.playerCount; i++) {
         playerWork[i].entity->direction = 0xff;
     }
@@ -236,7 +236,7 @@ void em2f_demoMove(Entity *e) {
     if (e->z.HALF.HI == -4) {
         e->action = 0xc;
         e->timer = 0x1e;
-        e->unk_2e = 0xc;
+        e->groundFxOffsetY = 0xc;
     }
 }
 
@@ -249,9 +249,9 @@ void em2f_demoEnd(Entity *e) {
     e->action = 0xd;
     e->speed = 0x100;
     e->timer = 1;
-    e->spriteSettings.b14 = 2;
-    e->spriteSettings.b30 = 2;
-    e->unk_5e.b0 = 2;
+    e->spriteSettings.drawList = 2;
+    e->spriteSettings.oamPriority = 2;
+    e->drawFlags.sortPriority = 2;
     if (KnifeApp_isWirelessMode(KnifeApp_getInstance()) != 0) {
         mapState.target = playerWork[localPlayerIndex].entity;
     } else {
@@ -321,8 +321,8 @@ void em2f_tsubomiSuihei(Entity *e) {
     e->action = 0x11;
     e->speed = 0x100;
     getTsubomiMoveInfo(e);
-    e->spriteSettings.b30 = 1;
-    e->spriteSettings.b14 = e->spriteSettings.b30;
+    e->spriteSettings.oamPriority = 1;
+    e->spriteSettings.drawList = e->spriteSettings.oamPriority;
 }
 
 void em2f_tsubomiCercle(Entity *e) {
@@ -333,8 +333,8 @@ void em2f_tsubomiCercle(Entity *e) {
     } else if (V(e)->subPhase == 4) {
         e->action = 0x12;
         e->timer = 0x14;
-        e->spriteSettings.b30 = 2;
-        e->spriteSettings.b14 = e->spriteSettings.b30;
+        e->spriteSettings.oamPriority = 2;
+        e->spriteSettings.drawList = e->spriteSettings.oamPriority;
     }
     UpdateAnimationSingleFrame(e);
 }
@@ -394,8 +394,8 @@ void em2f_stormInitWait(Entity *e) {
     V(e)->stormTimer = 0x20;
     InitAnimationForceUpdate(e, 3);
     EnqueueSFX(0xb2);
-    e->spriteSettings.b30 = 1;
-    e->spriteSettings.b14 = e->spriteSettings.b30;
+    e->spriteSettings.oamPriority = 1;
+    e->spriteSettings.drawList = e->spriteSettings.oamPriority;
 }
 
 void em2f_stormGetTama(Entity *e) {
@@ -479,8 +479,8 @@ void em2f_stormSmashEnd(Entity *e) {
         e->speed = 0x100;
         InitAnimationForceUpdate(e, 0);
     }
-    e->spriteSettings.b30 = 2;
-    e->spriteSettings.b14 = e->spriteSettings.b30;
+    e->spriteSettings.oamPriority = 2;
+    e->spriteSettings.drawList = e->spriteSettings.oamPriority;
 }
 
 void em2f_fiveInitWait(Entity *e) {
@@ -583,7 +583,7 @@ void em2f_die(Entity *e) {
         SoundReq(0x80010000);
         SoundReq(0x2e);
     }
-    e->spriteSettings.b0 ^= 1;
+    e->spriteSettings.draw ^= 1;
     if (e->timer != 0) {
         e->timer--;
         return;
@@ -617,7 +617,7 @@ void em2f_die(Entity *e) {
 
 void em2f_dieWait(Entity *e) {
     UpdateAnimationSingleFrame(e);
-    e->spriteSettings.b0 ^= 1;
+    e->spriteSettings.draw ^= 1;
     gufuBindPls();
     if (e->timer != 0) {
         e->timer--;
@@ -629,7 +629,7 @@ void em2f_dieWait(Entity *e) {
     }
     child->parent = e;
     e->action = 0x25;
-    e->spriteSettings.b0 = 1;
+    e->spriteSettings.draw = 1;
 }
 
 void em2f_dieDemo(Entity *e) {

@@ -21,7 +21,7 @@ void Sword(Entity *e) {
     DrawEntity(e);
 }
 
-// sword_init (0x0207af94): the chained store contactFlags = iframes = unk_42 = 0 gives the ROM store/load order.
+// sword_init (0x0207af94): the chained store contactFlags = iframes = knockbackDuration = 0 gives the ROM store/load order.
 
 // sword_init, 0x0207af94. Creates the sword of a player: removed at once unless the player is in use (or has bit 0x20 of
 // unk_02 set); otherwise copies the look of the owner, allocates the hitbox and runs the first update.
@@ -31,26 +31,26 @@ void sword_init(Entity *e) {
     if (playerWork[e->type].inUse != 0 || (playerWork[e->type].unk_02 & 0x20)) {
         playerWork[e->type].weapon = e;
         playerWork[e->type].unk_0f &= 2;
-        e->spriteSettings.b0 = 1;
-        e->unk_1b = 0x60;
-        e->spriteSettings.b16 = 3;
+        e->spriteSettings.draw = 1;
+        e->spriteIndex = 0x60;
+        e->spriteSettings.palette = 3;
         e->attackKnockback = 0xc;
         e->statusFlags = (owner->statusFlags + 1) | 0x20;
-        e->unk_5c = owner->unk_5c;
+        e->collisionMask = owner->collisionMask;
         e->hitbox = zMalloc(8);
-        e->unk_40 = 4;
+        e->hurtType = 4;
         e->poseId = 3;
-        e->contactFlags = e->iframes = e->unk_42 = 0;
+        e->contactFlags = e->iframes = e->knockbackDuration = 0;
         e->action++;
-        e->unk_20 = owner->unk_20;
-        e->spriteSettings.b6 = owner->spriteSettings.b6;
+        e->tileLo = owner->tileLo;
+        e->spriteSettings.tileHi = owner->spriteSettings.tileHi;
         e->animationState = owner->animationState & 0xe;
         CopyPosition(e, owner);
         if (playerWork[e->type].unk_02 & 0x20) {
             e->statusFlags &= 0x7f;
             e->type2 = 2;
             e->attackDamage = playerWork[e->type].nutBits.b0 * 2 + 8;
-            e->unk_40 = 0x18;
+            e->hurtType = 0x18;
             e->action++;
             kabutowari(e);
         } else {
@@ -88,13 +88,13 @@ void sword_move(Entity *e) {
         SoundReqClipped(owner, 0x14);
     }
     if (playerWork[e->type].actionFlags != 0) {
-        e->unk_40 = 0xc;
+        e->hurtType = 0xc;
         if (playerWork[e->type].actionFlags & 0x20) {
-            e->spriteSettings.b16 ^= 3;
+            e->spriteSettings.palette ^= 3;
         }
         if (playerWork[e->type].actionFlags & 0x40) {
             e->attackDamage = playerWork[e->type].nutBits.b0 * 2 + 8;
-            e->unk_40 = 8;
+            e->hurtType = 8;
         }
     }
     sword_plsync(e, owner);
@@ -121,11 +121,11 @@ void sword_move(Entity *e) {
             effect->type = 0x12;
         }
         if (((SwordFlipView *)&e->spriteSettings)->flipX) {
-            effect->x.HALF.HI = e->x.HALF.HI - swordSpawnOffsets[e->unk_21 * 2];
+            effect->x.HALF.HI = e->x.HALF.HI - swordSpawnOffsets[e->frameIndex * 2];
         } else {
-            effect->x.HALF.HI = e->x.HALF.HI + swordSpawnOffsets[e->unk_21 * 2];
+            effect->x.HALF.HI = e->x.HALF.HI + swordSpawnOffsets[e->frameIndex * 2];
         }
-        effect->y.HALF.HI = e->y.HALF.HI + swordSpawnOffsets[e->unk_21 * 2 + 1];
+        effect->y.HALF.HI = e->y.HALF.HI + swordSpawnOffsets[e->frameIndex * 2 + 1];
         effect->z.WORD = e->z.WORD;
         effect->layer = e->layer;
         RegistObjWork(6, effect);
@@ -168,8 +168,8 @@ normal_n2:
     if ((other->frame & 0x20) != 0) {
         SoundReqClipped(other, 0xc0);
     }
-    if (e->unk_21 > 0x68) {
-        e->unk_21 = 0xff;
+    if (e->frameIndex > 0x68) {
+        e->frameIndex = 0xff;
     }
     if ((other->frame & 0x8) == 0) {
         e->statusFlags = 0;
@@ -190,7 +190,7 @@ extern const s8 data_020dc77c[];
 
 void sword_plsync(Entity *e, Entity *other) {
     u16 idx;
-    e->unk_21 = other->unk_21 - 0x25;
+    e->frameIndex = other->frameIndex - 0x25;
     if (playerWork[e->type].actionFlags & 0x40) {
         e->spriteSettings.flipX = 0;
     } else if (other->animationState & 2) {
@@ -200,14 +200,14 @@ void sword_plsync(Entity *e, Entity *other) {
     }
     if (e->contactFlags & 0x80) {
         if (other->iframes == 0 || other->iframes == 0x81) {
-            if (e->unk_42 == 0 && e->contactedEntity != NULL && e->contactedEntity->objKind == 3 &&
+            if (e->knockbackDuration == 0 && e->contactedEntity != NULL && e->contactedEntity->objKind == 3 &&
                 e->contactedEntity->objId == 0x2d) {
             } else {
                 other->iframes = e->iframes;
                 other->baseDirection = e->baseDirection;
-                other->unk_42 = e->unk_42;
+                other->knockbackDuration = e->knockbackDuration;
             }
-            e->unk_42 = 0;
+            e->knockbackDuration = 0;
             e->baseDirection = 0;
             e->iframes = 0;
         }
@@ -217,7 +217,7 @@ void sword_plsync(Entity *e, Entity *other) {
             case 0xc: {
                 Entity *w;
                 playerWork[e->type].actionFlags |= 8;
-                other->unk_42 = 2;
+                other->knockbackDuration = 2;
                 w = GetObjWork();
                 if (w != NULL) {
                     w->objKind = 6;
@@ -263,7 +263,7 @@ void sword_plsync(Entity *e, Entity *other) {
             e->iframes++;
         }
     }
-    idx = (other->unk_21 - 0x25) << 2;
+    idx = (other->frameIndex - 0x25) << 2;
     ((s8 *)e->hitbox)[0] = data_020dc77c[idx];
     ((s8 *)e->hitbox)[1] = data_020dc77c[idx + 1];
     ((s8 *)e->hitbox)[6] = data_020dc77c[idx + 2];

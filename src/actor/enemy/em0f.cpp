@@ -50,16 +50,16 @@ void em0f_damage(Entity *e) {
 
 void em0f_init(Entity *e) {
     e->action = 1;
-    e->unk_2e = 8;
+    e->groundFxOffsetY = 8;
     e->z.HALF.HI = -0x20;
     e->statusFlags |= 0x10;
     e->hitbox = em0f_hitbox;
-    e->spriteSettings.b0 = 1;
-    e->spriteSettings.b4 = 2;
-    e->spriteSettings.b14 = 1;
-    e->spriteSettings.b30 = 1;
-    e->unk_5e.b0 = 3;
-    e->unk_6a = 1;
+    e->spriteSettings.draw = 1;
+    e->spriteSettings.shadowType = 2;
+    e->spriteSettings.drawList = 1;
+    e->spriteSettings.oamPriority = 1;
+    e->drawFlags.sortPriority = 3;
+    e->deathType = 1;
     VARS(Vars_Em0f, e)->aimTarget = EmGetAimPl();
     if (KnifeApp_isWirelessMode(KnifeApp_getInstance()) != 0) {
         switch (gameState.playerCount) {
@@ -212,7 +212,7 @@ void em0f_setTatsumaki(Entity *e) {
 
 void em0f_wait(Entity *e) {
     if (--e->timer == 0) {
-        e->unk_2e = 0;
+        e->groundFxOffsetY = 0;
         homingSet(e);
     }
     UpdateAnimationSingleFrame(e);
@@ -375,10 +375,10 @@ void em0f_piyori(Entity *e) {
     UpdateAnimationSingleFrame(e);
     if (--vars->homingTimer == 0) {
         e->action = 3;
-        e->unk_2e = 8;
-        e->spriteSettings.b30 = 1;
-        e->spriteSettings.b14 = 1;
-        e->unk_5e.b0 = 3;
+        e->groundFxOffsetY = 8;
+        e->spriteSettings.oamPriority = 1;
+        e->spriteSettings.drawList = 1;
+        e->drawFlags.sortPriority = 3;
         InitAnimationForceUpdate(e, 2);
     }
 }
@@ -491,16 +491,16 @@ void darumaMgr(Entity *e) {
                 vars->darumaMode |= 0x80;
                 vars->darumaTimer = 0xb4;
             } else {
-                e->spriteSettings.b30 = 2;
-                e->spriteSettings.b14 = 2;
+                e->spriteSettings.oamPriority = 2;
+                e->spriteSettings.drawList = 2;
                 e->action = 0x10;
                 e->poseId = 0x1a;
                 vars->homingTimer = 0xf0;
                 vars->darumaMode = 0;
-                e->unk_5e.b0 = 2;
+                e->drawFlags.sortPriority = 2;
                 InitAnimationForceUpdate(e, 2);
-                e->spriteSettings.b30 = 1;
-                e->spriteSettings.b14 = e->spriteSettings.b30;
+                e->spriteSettings.oamPriority = 1;
+                e->spriteSettings.drawList = e->spriteSettings.oamPriority;
             }
         }
     } else if (e->z.WORD == -0x400000) {

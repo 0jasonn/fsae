@@ -12,8 +12,8 @@ void Set39(Entity *e) {
 }
 
 void set39_init(Entity *e) {
-    e->spriteSettings.b0 = 1;
-    e->spriteSettings.b14 = 3;
+    e->spriteSettings.draw = 1;
+    e->spriteSettings.drawList = 3;
     e->action++;
     e->timer = 7;
     InitAnimationForceUpdate(e, 0);

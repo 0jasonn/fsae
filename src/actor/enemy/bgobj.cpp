@@ -33,8 +33,8 @@ void bgobj_init(Entity *e) {
     child->parent = e;
     e->parent = child;
     e->action = 1;
-    e->spriteSettings.b0 = 1;
-    e->unk_1a = 0;
+    e->spriteSettings.draw = 1;
+    e->carryFlags = 0;
     InitAnimationForceUpdate(e, 0);
 }
 
@@ -57,7 +57,7 @@ void bgobj_lift(Entity *e) {
 
 void bgobj_lift_init(Entity *e) {
     e->subAction = 1;
-    e->unk_2e = 2;
+    e->groundFxOffsetY = 2;
     if (e->parent->health == 0) {
         return;
     }
@@ -84,7 +84,7 @@ void bgobj_lift_nop3(Entity *e) {
 // Functions in this file: bgobj_poscopy (0x0203e6c8).
 
 void bgobj_poscopy(Entity *e) {
-    if (e->spriteSettings.b0 != 0) {
+    if (e->spriteSettings.draw != 0) {
         ObjPosCopyOfs32(e, e->parent, 0, 0x10000);
         e->parent->z.HALF.HI = bgobj_poscopyTable[(e->animationState << 1) + (e->frame & 1)];
     } else {

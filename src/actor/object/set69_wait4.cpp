@@ -15,8 +15,8 @@ void type0_wait4(Entity *e) {
     }
     u8 act = 0xb;
     u8 t = 0x78;
-    e->spriteSettings.b14 = 1;
-    e->spriteSettings.b0 = 1;
+    e->spriteSettings.drawList = 1;
+    e->spriteSettings.draw = 1;
     e->action = act;
     e->timer = t;
     em12_typeMasks[0] = 8;

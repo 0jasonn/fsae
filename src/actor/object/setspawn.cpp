@@ -43,7 +43,7 @@ void Set_TrySpawnChild(Entity *parent, u8 tableIndex, Entity *target) {
         ObjPosCopy(parent, child);
         child->x.HALF.HI = parent->x.HALF.HI;
         child->y.HALF.HI = parent->y.HALF.HI;
-        child->unk_5e.b0 = 0;
+        child->drawFlags.sortPriority = 0;
         RegistObjWork(2, child);
         return;
     case 0x11:

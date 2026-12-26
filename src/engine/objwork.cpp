@@ -211,7 +211,7 @@ void PutObjWork(Entity *e) {
     if (((EntityNode *)e)->next == NULL) {
         return;
     }
-    if (e->unk_53 != 0) {
+    if (e->vgroupIndex != 0) {
         PutVGroup(e);
     }
     switch (e->objKind) {
@@ -219,9 +219,9 @@ void PutObjWork(Entity *e) {
         owner = (PutObjOwner *)e->linkedEntity;
         if (owner != NULL) {
             owner->childCount -= 1;
-            if (*((u8 *)e + 0x68) != 0) {
+            if (e->spawnSlot != 0) {
                 owner = (PutObjOwner *)e->linkedEntity;
-                owner->childFlags &= (u16)~flagBits[(*((u8 *)e + 0x68) - 1) & 0x1f];
+                owner->childFlags &= (u16)~flagBits[(e->spawnSlot - 1) & 0x1f];
             }
         }
         row = enemyInitTable + e->objId * 8;
@@ -275,10 +275,10 @@ void PutObjWork(Entity *e) {
     if (e == (Entity *)data_0212c52c) {
         data_0212c52c = ((EntityNode *)e)->prev;
     }
-    e->spriteSettings.b0 = 0;
+    e->spriteSettings.draw = 0;
     e->statusFlags = 0;
     e->contactFlags = 0;
-    e->unk_42 = 0;
+    e->knockbackDuration = 0;
     e->health = 0;
     ((EntityNode *)e)->next = NULL;
     data_02134dd0[data_021348d4++] = (u32)((u8 *)e - data_0212f890) >> 7;
@@ -325,7 +325,7 @@ void RegistObjWork(int list, Entity *e) {
     if (e->hitbox == 0) {
         e->hitbox = data_020d7dc8;
     }
-    e->unk_5e.b0 = 2;
+    e->drawFlags.sortPriority = 2;
     if ((u8 *)e < data_02134290) {
         data_0212c4f4++;
     } else {

@@ -37,8 +37,8 @@ void em20_knockback(Entity *e) {
 void em20_init(Entity *e) {
     s32 dir;
     e->action = 1;
-    e->spriteSettings.b0 = 1;
-    e->unk_2e = 5;
+    e->spriteSettings.draw = 1;
+    e->groundFxOffsetY = 5;
     e->hitbox = em20_hitbox;
     VARS(Vars_em20, e)->phase = Random();
     VARS(Vars_em20, e)->lastDirection = 0xff;
@@ -184,8 +184,8 @@ void em20_atafuta(Entity *e) {
 
 void kamen_init(Entity *e) {
     e->action = 1;
-    e->spriteSettings.b0 = 1;
-    e->unk_2e = 4;
+    e->spriteSettings.draw = 1;
+    e->groundFxOffsetY = 4;
     e->statusFlags = 0;
     e->speed = 0x100;
     e->zVelocity = 0x12000;
@@ -202,7 +202,7 @@ void kamen_move(Entity *e) {
 }
 
 void kamen_tenmetsu(Entity *e) {
-    e->spriteSettings.b0 ^= 1;
+    e->spriteSettings.draw ^= 1;
     e->timer--;
     if (e->timer == 0) {
         PutObjWork(e);

@@ -12,10 +12,10 @@ void light_marker(Entity *e) {
     if (action == 0) {
         nextAction = action + 1;
         e->action = nextAction;
-        e->spriteSettings.b0 = 2;
-        e->spriteSettings.b16 = e->type2 + 7;
-        e->spriteSettings.b14 = 1;
-        e->spriteSettings.b30 = 0;
+        e->spriteSettings.draw = 2;
+        e->spriteSettings.palette = e->type2 + 7;
+        e->spriteSettings.drawList = 1;
+        e->spriteSettings.oamPriority = 0;
         InitAnimationForceUpdate(e, e->type);
     }
     target = playerWork[e->type2].entity;
@@ -31,17 +31,17 @@ void heart_marker(Entity *e) {
     if (action == 0) {
         nextAction = action + 1;
         e->action = nextAction;
-        e->spriteSettings.b16 = 0;
-        e->spriteSettings.b14 = 1;
-        e->spriteSettings.b30 = 0;
+        e->spriteSettings.palette = 0;
+        e->spriteSettings.drawList = 1;
+        e->spriteSettings.oamPriority = 0;
         e->x.HALF.HI = ((gameState.targetX >> 4) & 0x3f) + 0x58;
         e->y.HALF.HI = ((gameState.targetY >> 4) & 0x3f) + 0x30;
         InitAnimationForceUpdate(e, e->type);
     }
     if (gameState.targetX == 0) {
-        e->spriteSettings.b0 = 0;
+        e->spriteSettings.draw = 0;
     } else {
-        e->spriteSettings.b0 = 2;
+        e->spriteSettings.draw = 2;
         e->x.HALF.HI = ((gameState.targetX >> 4) & 0x3f) + 0x58;
         e->y.HALF.HI = ((gameState.targetY >> 4) & 0x3f) + 0x30;
     }

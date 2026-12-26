@@ -86,7 +86,7 @@ void Em2a(Entity *e) {
         e->parent->y.WORD = e->y.WORD;
         e->parent->z.WORD = 0;
         e->parent->statusFlags |= 0x80;
-        e->parent->spriteSettings.b0 = 1;
+        e->parent->spriteSettings.draw = 1;
         e->parent->speed = 0x200;
         e->parent->zVelocity = 0x18000;
         e->parent->direction = 8;
@@ -117,7 +117,7 @@ void Em2a(Entity *e) {
                 playerWork[hitter->type].stateTimer = 1;
                 e->iframes = 0xfe;
                 if (hitter->animationState == 2) {
-                    e->spriteSettings.b0 = 1;
+                    e->spriteSettings.draw = 1;
                     e->speed = 0x200;
                     e->zVelocity = 0x18000;
                     e->direction = 8;
@@ -151,20 +151,20 @@ void em2a_init(Entity *e) {
     if (child != NULL) {
         child->parent = e;
     }
-    e->spriteSettings.b16++;
-    e->spriteSettings.b20 = e->spriteSettings.b16;
+    e->spriteSettings.palette++;
+    e->spriteSettings.basePalette = e->spriteSettings.palette;
     e->action = 1;
-    e->spriteSettings.b0 = 1;
+    e->spriteSettings.draw = 1;
     InitAnimationForceUpdate(e, 6);
     e->timer = gameState.playerCount * 3;
     e->subtimer = 0xb4;
     V(e)->effectTimer = 0x2a30;
     e->speed = 0x300;
-    e->unk_2e = 8;
-    e->spriteSettings.b4 = 3;
-    e->unk_5e.b2 = 2;
+    e->groundFxOffsetY = 8;
+    e->spriteSettings.shadowType = 3;
+    e->drawFlags.shadowMode = 2;
     e->hitbox = em2a_hitbox;
-    e->unk_6a = 1;
+    e->deathType = 1;
     e->poseId = 0x48;
     e->child = mapState.target;
     mapState.target = e;
@@ -196,8 +196,8 @@ void em2a_demowait(Entity *e) {
     }
     e->iframes = 0xe8;
     if (--e->timer == 0) {
-        e->spriteSettings.b16 = e->spriteSettings.b20 - 1;
-        e->spriteSettings.b20 = e->spriteSettings.b16;
+        e->spriteSettings.palette = e->spriteSettings.basePalette - 1;
+        e->spriteSettings.basePalette = e->spriteSettings.palette;
         bigjumpinit(e);
     }
     efectset(e);
@@ -280,7 +280,7 @@ void em2a_move2land(Entity *e) {
     if (e->type == 2) {
         V(e)->shadowLandMask = 0;
         e->statusFlags &= 0x7f;
-        e->spriteSettings.b0 = 0;
+        e->spriteSettings.draw = 0;
         shadowSet(e);
         return;
     }
@@ -300,7 +300,7 @@ void em2a_move(Entity *e) {
     if (e->frame == 0) {
         MoveDir(e);
         if (UpdateGravity(e, 0x2000) == 0) {
-            e->unk_28 = 1;
+            e->frameDuration = 1;
             e->timer--;
             e->subtimer--;
             if (e->timer == 0) {
@@ -314,7 +314,7 @@ void em2a_move(Entity *e) {
             return;
         }
         if (e->zVelocity == 0) {
-            e->unk_28 = 1;
+            e->frameDuration = 1;
         }
         return;
     }
@@ -359,10 +359,10 @@ void em2a_move3(Entity *e) {
     if (e->frame == 0) {
         MoveDir(e);
         if (UpdateGravity(e, 0x2000) == 0) {
-            e->unk_28 = 1;
+            e->frameDuration = 1;
             jumpefectSet(e);
         } else if (e->zVelocity == 0) {
-            e->unk_28 = 1;
+            e->frameDuration = 1;
         }
     } else if (e->frame & 0x80) {
         if (V(e)->waitTimer != 0) {
@@ -384,7 +384,7 @@ void em2a_move3(Entity *e) {
 void em2a_move3wait(Entity *e) {
     flashcheck(e);
     if (V(e)->waitTimer != 0) {
-        if (e->unk_23 != 0) {
+        if (e->animIndex != 0) {
             InitAnimationForceUpdate(e, (e->type - 1) * 10);
         } else {
             UpdateAnimationSingleFrame(e);
@@ -430,8 +430,8 @@ void em2a_buttobi(Entity *e) {
         InitAnimationForceUpdate(e, (e->type - 1) * 10 + 6);
         e->action = 8;
         e->zVelocity = 0;
-        e->spriteSettings.b16 = e->spriteSettings.b20 + 1;
-        e->spriteSettings.b20 = e->spriteSettings.b16;
+        e->spriteSettings.palette = e->spriteSettings.basePalette + 1;
+        e->spriteSettings.basePalette = e->spriteSettings.palette;
         V(e)->waitTimer = 0x168;
         SoundReq(0xa9);
         return;
@@ -484,16 +484,16 @@ void em2a_ice(Entity *e) {
                 if (e->type == 2) {
                     PutObjColor(0x13);
                     GetVGroup(e, 8);
-                    e->spriteSettings.b20 = GetObjColor(0x15);
-                    e->spriteSettings.b16 = e->spriteSettings.b20;
-                    e->spriteSettings.b4 = 2;
+                    e->spriteSettings.basePalette = GetObjColor(0x15);
+                    e->spriteSettings.palette = e->spriteSettings.basePalette;
+                    e->spriteSettings.shadowType = 2;
                     e->hitbox = em2a_hitboxType2;
                 } else {
                     PutObjColor(0x15);
                     GetVGroup(e, 9);
-                    e->spriteSettings.b20 = GetObjColor(0x16);
-                    e->spriteSettings.b16 = e->spriteSettings.b20;
-                    e->spriteSettings.b4 = 0;
+                    e->spriteSettings.basePalette = GetObjColor(0x16);
+                    e->spriteSettings.palette = e->spriteSettings.basePalette;
+                    e->spriteSettings.shadowType = 0;
                     e->hitbox = em2a_hitboxType1;
                 }
                 bigjumpinit(e);
@@ -501,11 +501,11 @@ void em2a_ice(Entity *e) {
             }
             PutObjColor(0x16);
             GetVGroup(e, 7);
-            e->spriteSettings.b20 = GetObjColor(0x17);
-            e->spriteSettings.b16 = e->spriteSettings.b20;
+            e->spriteSettings.basePalette = GetObjColor(0x17);
+            e->spriteSettings.palette = e->spriteSettings.basePalette;
             e->action = 0xf;
             e->statusFlags &= 0x7f;
-            e->spriteSettings.b0 = 0;
+            e->spriteSettings.draw = 0;
             e->z.WORD = 0;
             return;
         }
@@ -514,13 +514,13 @@ void em2a_ice(Entity *e) {
     if (V(e)->waitTimer != 0) {
         return;
     }
-    e->spriteSettings.b16 = e->spriteSettings.b20 - 1;
-    e->spriteSettings.b20 = e->spriteSettings.b16;
+    e->spriteSettings.palette = e->spriteSettings.basePalette - 1;
+    e->spriteSettings.basePalette = e->spriteSettings.palette;
     bigjumpinit(e);
 }
 
 void em2a_coreapperwait(Entity *e) {
-    e->spriteSettings.b0 = 1;
+    e->spriteSettings.draw = 1;
     e->action = 9;
     InitAnimationForceUpdate(e, 0x1e);
     coreSet(e);
@@ -528,7 +528,7 @@ void em2a_coreapperwait(Entity *e) {
 }
 
 void em2a_coreapper(Entity *e) {
-    e->spriteSettings.b0 = 1;
+    e->spriteSettings.draw = 1;
     UpdateAnimationSingleFrame(e);
     if (e->frame & 0x80) {
         e->speed = 0x200;
@@ -593,7 +593,7 @@ void em2a_biribiri(Entity *e) {
         e->timer = 0xf0;
         InitAnimationForceUpdate(e, 0x20);
     }
-    if (e->unk_23 != 0x20) {
+    if (e->animIndex != 0x20) {
         InitAnimationForceUpdate(e, 0x20);
     }
     coreSync(e);
@@ -628,8 +628,8 @@ void em2a_core(Entity *e) {
                         health = 0;
                     }
                     e->parent->health = health;
-                    e->spriteSettings.b16 = (e->type2 & 0xf) + 7;
-                    e->spriteSettings.b20 = e->spriteSettings.b16;
+                    e->spriteSettings.palette = (e->type2 & 0xf) + 7;
+                    e->spriteSettings.basePalette = e->spriteSettings.palette;
                     SoundReq(0x2d);
                     break;
                 }
@@ -653,16 +653,16 @@ void em2a_core(Entity *e) {
                     if (e->parent->action != 0xe) {
                         spawn = GetSetWork(0x60, 0, 0);
                         if (spawn != NULL) {
-                            spawn->unk_1b = 0x81;
-                            spawn->unk_23 = 0x21;
+                            spawn->spriteIndex = 0x81;
+                            spawn->animIndex = 0x21;
                             spawn->x.HALF.HI = e->parent->x.HALF.HI;
                             spawn->y.HALF.HI = e->parent->y.HALF.HI + 1;
-                            spawn->spriteSettings.b16 = e->parent->spriteSettings.b20 + 1;
-                            spawn->spriteSettings.b20 = spawn->spriteSettings.b16;
-                            spawn->spriteSettings.b14 = e->parent->spriteSettings.b14;
-                            spawn->spriteSettings.b30 = e->parent->spriteSettings.b30;
-                            spawn->spriteSettings.b6 = e->parent->spriteSettings.b6;
-                            spawn->unk_20 = e->parent->unk_20;
+                            spawn->spriteSettings.palette = e->parent->spriteSettings.basePalette + 1;
+                            spawn->spriteSettings.basePalette = spawn->spriteSettings.palette;
+                            spawn->spriteSettings.drawList = e->parent->spriteSettings.drawList;
+                            spawn->spriteSettings.oamPriority = e->parent->spriteSettings.oamPriority;
+                            spawn->spriteSettings.tileHi = e->parent->spriteSettings.tileHi;
+                            spawn->tileLo = e->parent->tileLo;
                             spawn->timer = 0x78;
                         }
                     }
@@ -689,11 +689,11 @@ void em2a_core(Entity *e) {
                 owner = *Knife_Single_SinglePlay_GetInstance();
             }
             if (owner == VCP(e)->ownerIndex) {
-                e->spriteSettings.b16 = (e->type2 & 0xf) + 7;
-                e->spriteSettings.b20 = e->spriteSettings.b16;
+                e->spriteSettings.palette = (e->type2 & 0xf) + 7;
+                e->spriteSettings.basePalette = e->spriteSettings.palette;
             } else {
-                e->spriteSettings.b16 = e->parent->spriteSettings.b16 + 1;
-                e->spriteSettings.b20 = e->spriteSettings.b16;
+                e->spriteSettings.palette = e->parent->spriteSettings.palette + 1;
+                e->spriteSettings.basePalette = e->spriteSettings.palette;
             }
         }
         if (e->parent->health == 0) {
@@ -703,11 +703,11 @@ void em2a_core(Entity *e) {
         if (e->parent->action == 9) {
             e->action = 1;
             e->statusFlags &= 0x7f;
-            e->spriteSettings.b0 = 1;
+            e->spriteSettings.draw = 1;
             e->layer = e->parent->layer;
-            e->spriteSettings.b16 = (e->timer & 0xf) + 7 + e->type;
-            if (e->spriteSettings.b16 > 10) {
-                e->spriteSettings.b16 -= 4;
+            e->spriteSettings.palette = (e->timer & 0xf) + 7 + e->type;
+            if (e->spriteSettings.palette > 10) {
+                e->spriteSettings.palette -= 4;
             }
             if (e->subtimer-- == 0) {
                 if (VCP(e)->subtimerStart != 0) {
@@ -725,11 +725,11 @@ void em2a_core(Entity *e) {
                 owner = *Knife_Single_SinglePlay_GetInstance();
             }
             if (owner == VCP(e)->ownerIndex) {
-                e->spriteSettings.b16 = (e->type2 & 0xf) + 7;
-                e->spriteSettings.b20 = e->spriteSettings.b16;
+                e->spriteSettings.palette = (e->type2 & 0xf) + 7;
+                e->spriteSettings.basePalette = e->spriteSettings.palette;
             } else {
-                e->spriteSettings.b16 = e->parent->spriteSettings.b16 + 1;
-                e->spriteSettings.b20 = e->spriteSettings.b16;
+                e->spriteSettings.palette = e->parent->spriteSettings.palette + 1;
+                e->spriteSettings.basePalette = e->spriteSettings.palette;
             }
             e->hitbox = em2a_corePartHitboxes[e->timer];
         }
@@ -739,7 +739,7 @@ void em2a_core(Entity *e) {
     if (e->parent->frame & (1 << (e->timer & 0xf))) {
         e->y.WORD++;
     } else {
-        e->unk_5e.b0 = 1;
+        e->drawFlags.sortPriority = 1;
     }
 }
 
@@ -770,21 +770,21 @@ extern const u8 em2a_corePatterns[][4];
 
 void em2a_shadowinit(Entity *e) {
     e->action++;
-    e->spriteSettings.b0 = 1;
+    e->spriteSettings.draw = 1;
     Entity *parent = e->parent;
     e->layer = parent->layer;
-    e->spriteSettings.b16 = parent->spriteSettings.b16;
-    e->spriteSettings.b20 = e->spriteSettings.b16;
-    e->spriteSettings.b6 = parent->spriteSettings.b6;
-    e->unk_20 = parent->unk_20;
+    e->spriteSettings.palette = parent->spriteSettings.palette;
+    e->spriteSettings.basePalette = e->spriteSettings.palette;
+    e->spriteSettings.tileHi = parent->spriteSettings.tileHi;
+    e->tileLo = parent->tileLo;
     e->x.WORD = parent->x.WORD;
     e->y.WORD = parent->y.WORD;
     if (e->timer == 0) {
         e->statusFlags = 0;
     } else {
-        e->unk_2e = 8;
-        e->spriteSettings.b4 = 3;
-        e->unk_5e.b2 = 2;
+        e->groundFxOffsetY = 8;
+        e->spriteSettings.shadowType = 3;
+        e->drawFlags.shadowMode = 2;
     }
     e->hitbox = em2a_hitboxType2;
     shadowmoveset(e);
@@ -825,20 +825,20 @@ void em2a_shadowmove(Entity *e) {
         if (e->subtimer == 3) {
             e->direction = 0xff;
             if (UpdateGravity(e, 0x2000) == 0) {
-                e->unk_28 = 1;
+                e->frameDuration = 1;
                 if (e->timer != 0) {
                     Entity *fx = GetSetWork(0x60, 0, 0);
                     if (fx != NULL) {
-                        fx->unk_1b = 0x81;
-                        fx->unk_23 = 0xd;
+                        fx->spriteIndex = 0x81;
+                        fx->animIndex = 0xd;
                         fx->x.HALF.HI = e->x.HALF.HI;
                         fx->y.HALF.HI = e->y.HALF.HI;
-                        fx->spriteSettings.b16 = e->spriteSettings.b16 + 1;
-                        fx->spriteSettings.b14 = e->spriteSettings.b14;
-                        fx->spriteSettings.b30 = e->spriteSettings.b30;
-                        fx->spriteSettings.b6 = e->spriteSettings.b6;
-                        fx->unk_20 = e->unk_20;
-                        fx->unk_5e.b0 = 0;
+                        fx->spriteSettings.palette = e->spriteSettings.palette + 1;
+                        fx->spriteSettings.drawList = e->spriteSettings.drawList;
+                        fx->spriteSettings.oamPriority = e->spriteSettings.oamPriority;
+                        fx->spriteSettings.tileHi = e->spriteSettings.tileHi;
+                        fx->tileLo = e->tileLo;
+                        fx->drawFlags.sortPriority = 0;
                     }
                     SoundReq(0xa7);
                 }
@@ -847,7 +847,7 @@ void em2a_shadowmove(Entity *e) {
         } else {
             e->direction = CalculateDirectionTo(e->x.HALF.HI, e->y.HALF.HI, VH(e)->targetX, (s16)VH(e)->targetY);
             if (e->zVelocity == 0) {
-                e->unk_28 = 2;
+                e->frameDuration = 2;
             } else {
                 UpdateGravity(e, 0x1000);
             }
@@ -862,10 +862,10 @@ void em2a_shadowmove(Entity *e) {
 }
 
 void coreSync(Entity *e) {
-    VC(e)->corePart0->unk_21 = e->unk_21 + 0xf;
-    VC(e)->corePart1->unk_21 = e->unk_21 + 0x1c;
-    VC(e)->corePart2->unk_21 = e->unk_21 + 0x29;
-    VC(e)->corePart3->unk_21 = e->unk_21 + 0x36;
+    VC(e)->corePart0->frameIndex = e->frameIndex + 0xf;
+    VC(e)->corePart1->frameIndex = e->frameIndex + 0x1c;
+    VC(e)->corePart2->frameIndex = e->frameIndex + 0x29;
+    VC(e)->corePart3->frameIndex = e->frameIndex + 0x36;
 }
 
 void coreSet(Entity *e) {
@@ -875,8 +875,8 @@ void coreSet(Entity *e) {
         VC(e)->corePart0->timer = 0;
         VP(VC(e)->corePart0)->subtimerStart = 0xf;
         VC(e)->corePart0->subtimer = VP(VC(e)->corePart0)->subtimerStart;
-        VC(e)->corePart0->spriteSettings.b6 = e->spriteSettings.b6;
-        VC(e)->corePart0->unk_20 = e->unk_20;
+        VC(e)->corePart0->spriteSettings.tileHi = e->spriteSettings.tileHi;
+        VC(e)->corePart0->tileLo = e->tileLo;
     }
     if ((VC(e)->corePart1 = GetEnemyWork(0x2a)) != NULL) {
         VC(e)->corePart1->parent = e;
@@ -884,8 +884,8 @@ void coreSet(Entity *e) {
         VC(e)->corePart1->timer = 1;
         VP(VC(e)->corePart1)->subtimerStart = 0xf;
         VC(e)->corePart1->subtimer = VP(VC(e)->corePart1)->subtimerStart;
-        VC(e)->corePart1->spriteSettings.b6 = e->spriteSettings.b6;
-        VC(e)->corePart1->unk_20 = e->unk_20;
+        VC(e)->corePart1->spriteSettings.tileHi = e->spriteSettings.tileHi;
+        VC(e)->corePart1->tileLo = e->tileLo;
     }
     if ((VC(e)->corePart2 = GetEnemyWork(0x2a)) != NULL) {
         VC(e)->corePart2->parent = e;
@@ -893,8 +893,8 @@ void coreSet(Entity *e) {
         VC(e)->corePart2->timer = 2;
         VP(VC(e)->corePart2)->subtimerStart = 0xf;
         VC(e)->corePart2->subtimer = VP(VC(e)->corePart2)->subtimerStart;
-        VC(e)->corePart2->spriteSettings.b6 = e->spriteSettings.b6;
-        VC(e)->corePart2->unk_20 = e->unk_20;
+        VC(e)->corePart2->spriteSettings.tileHi = e->spriteSettings.tileHi;
+        VC(e)->corePart2->tileLo = e->tileLo;
     }
     if ((VC(e)->corePart3 = GetEnemyWork(0x2a)) != NULL) {
         VC(e)->corePart3->parent = e;
@@ -902,8 +902,8 @@ void coreSet(Entity *e) {
         VC(e)->corePart3->timer = 3;
         VP(VC(e)->corePart3)->subtimerStart = 0xf;
         VC(e)->corePart3->subtimer = VP(VC(e)->corePart3)->subtimerStart;
-        VC(e)->corePart3->spriteSettings.b6 = e->spriteSettings.b6;
-        VC(e)->corePart3->unk_20 = e->unk_20;
+        VC(e)->corePart3->spriteSettings.tileHi = e->spriteSettings.tileHi;
+        VC(e)->corePart3->tileLo = e->tileLo;
     }
     u8 formation = Random() & 0xf;
     VC(e)->corePart0->type2 = em2a_corePartTypes[formation][0] | 0x80;
@@ -947,27 +947,27 @@ void nearplcheck(Entity *e) {
 }
 
 void jumpefectSet(Entity *e) {
-    if (e->type == 2 && e->spriteSettings.b0 == 0) {
+    if (e->type == 2 && e->spriteSettings.draw == 0) {
         return;
     }
     Entity *fx = GetSetWork(0x60, 0, 0);
     if (fx != NULL) {
-        fx->unk_1b = 0x81;
-        fx->unk_23 = (e->type - 1) * 10 + 3;
+        fx->spriteIndex = 0x81;
+        fx->animIndex = (e->type - 1) * 10 + 3;
         fx->x.HALF.HI = e->x.HALF.HI;
         fx->y.HALF.HI = e->y.HALF.HI;
-        fx->spriteSettings.b16 = e->spriteSettings.b16 + 1;
-        fx->spriteSettings.b14 = e->spriteSettings.b14;
-        fx->spriteSettings.b30 = e->spriteSettings.b30;
-        fx->spriteSettings.b6 = e->spriteSettings.b6;
-        fx->unk_20 = e->unk_20;
-        fx->unk_5e.b0 = 0;
+        fx->spriteSettings.palette = e->spriteSettings.palette + 1;
+        fx->spriteSettings.drawList = e->spriteSettings.drawList;
+        fx->spriteSettings.oamPriority = e->spriteSettings.oamPriority;
+        fx->spriteSettings.tileHi = e->spriteSettings.tileHi;
+        fx->tileLo = e->tileLo;
+        fx->drawFlags.sortPriority = 0;
     }
     SoundReq(0xa7);
 }
 
 void bigjumpinit(Entity *e) {
-    e->spriteSettings.b0 = 1;
+    e->spriteSettings.draw = 1;
     e->poseId = 0x3d;
     e->statusFlags |= 0x80;
     V(e)->hitWindow = 0;
@@ -1072,9 +1072,9 @@ void flashcheck(Entity *e) {
         player = *Knife_Single_SinglePlay_GetInstance();
     }
     if (player == V(e)->flashPlayer) {
-        e->spriteSettings.b0 = 1;
+        e->spriteSettings.draw = 1;
     } else {
-        e->spriteSettings.b0 = 0;
+        e->spriteSettings.draw = 0;
     }
 }
 

@@ -17,10 +17,10 @@ void ed_fairy(Entity *e) {
 // position and starts with a random direction.
 void ed_fairy_init(Entity *e) {
     e->action = 2;
-    e->spriteSettings.b0 = 1;
-    e->spriteSettings.b30 = 2;
-    e->spriteSettings.b14 = 1;
-    e->spriteSettings.b16 = e->type2 + 0xd;
+    e->spriteSettings.draw = 1;
+    e->spriteSettings.oamPriority = 2;
+    e->spriteSettings.drawList = 1;
+    e->spriteSettings.palette = e->type2 + 0xd;
     e->x.HALF.HI = data_021159b8[e->type2 * 2];
     e->y.HALF.HI = data_021159b8[e->type2 * 2 + 1];
     VARS(Vars_EdFairy, e)->homeX = e->x.HALF.HI;

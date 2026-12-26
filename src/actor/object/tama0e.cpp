@@ -7,7 +7,7 @@
 void Tama0e(Entity *e) {
     if (e->action == 0) {
         e->action = 1;
-        e->spriteSettings.b0 = 1;
+        e->spriteSettings.draw = 1;
         e->hitbox = data_020dcb08;
         InitAnimationForceUpdate(e, (e->direction >> 2) + 0xb);
     }

@@ -20,16 +20,16 @@ void lr_cursor(Entity *e) {
     if (e->action == 0) {
         nextAction = e->action + 1;
         e->action = nextAction;
-        e->spriteSettings.b30 = 0;
-        e->spriteSettings.b14 = 0;
-        e->spriteSettings.b0 = 2;
+        e->spriteSettings.oamPriority = 0;
+        e->spriteSettings.drawList = 0;
+        e->spriteSettings.draw = 2;
         e->x.HALF.HI = xTable.v[e->type2] + 8;
         e->y.HALF.HI = yTable.v[e->type2] + 0x10;
         InitAnimationForceUpdate(e, animTable.v[e->type2]);
     }
-    e->unk_1b = 0xb3;
-    e->spriteSettings.b16 = 6;
-    e->spriteSettings.b0 = (effectState.selection == e->type2) ? 2 : 0;
+    e->spriteIndex = 0xb3;
+    e->spriteSettings.palette = 6;
+    e->spriteSettings.draw = (effectState.selection == e->type2) ? 2 : 0;
     UpdateAnimationSingleFrame(e);
     if (effectState.progress >= 1) {
         PutObjWork(e);

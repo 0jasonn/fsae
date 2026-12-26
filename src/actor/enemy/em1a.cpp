@@ -44,7 +44,7 @@ void em1a_init(Entity *e) {
     Vars_Em1a *vars = VARS(Vars_Em1a, e);
 
     e->subtimer = Random();
-    e->unk_2e = 6;
+    e->groundFxOffsetY = 6;
     e->hitbox = em1a_hitbox;
     vars->homeX = e->x.HALF.HI;
     vars->homeY = e->y.HALF.HI;
@@ -57,7 +57,7 @@ void em1a_init(Entity *e) {
         e->statusFlags &= 0x7f;
     } else {
         e->action = 2;
-        e->spriteSettings.b0 = 1;
+        e->spriteSettings.draw = 1;
     }
 }
 
@@ -67,12 +67,12 @@ void em1a_revivalwait(Entity *e) {
     vars->revivalTimer--;
     if (vars->revivalTimer == 0) {
         e->action = 2;
-        e->spriteSettings.b0 = 1;
+        e->spriteSettings.draw = 1;
         e->statusFlags |= 0x80;
         return;
     }
     if (vars->revivalTimer < 0x78) {
-        e->spriteSettings.b0 ^= 1;
+        e->spriteSettings.draw ^= 1;
     }
 }
 

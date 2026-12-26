@@ -33,10 +33,10 @@ void em03_damage(Entity *e) {
     }
     if (e->contactFlags == 0x80) {
         attacker = e->contactedEntity;
-        e->unk_5c = data_020d1820[attacker->type];
+        e->collisionMask = data_020d1820[attacker->type];
         e->action = 6;
         e->timer = 0xf0;
-        e->unk_2e = 0;
+        e->groundFxOffsetY = 0;
         e->z.HALF.HI = 0;
         e->child = attacker;
         if (V(e)->unk_6c != 0) {
@@ -49,9 +49,9 @@ void em03_damage(Entity *e) {
 }
 
 void em03_init(Entity *e) {
-    e->unk_2e = 2;
-    e->spriteSettings.b0 = 1;
-    e->spriteSettings.b4 = 1;
+    e->groundFxOffsetY = 2;
+    e->spriteSettings.draw = 1;
+    e->spriteSettings.shadowType = 1;
     e->hitbox = em03_hitbox;
     e->action++;
     e->timer = (Random() & 0x38) + 0x14;
@@ -145,15 +145,15 @@ void em03_kuttsuki(Entity *e) {
         ObjPosCopy(child, e);
         e->x.HALF.HI += data_020d1844[(frameCounter.frame & 0x1c) >> 1];
         e->y.HALF.HI += data_020d1844[((frameCounter.frame & 0x1c) >> 1) + 1];
-        e->unk_5e.b0 = 3;
+        e->drawFlags.sortPriority = 3;
     } else if (data_0212ceb2[e->type2 * 0x94] == 0) {
         e->action++;
-        e->unk_2e = 2;
+        e->groundFxOffsetY = 2;
         e->direction = ((e->child->animationState & 6) ^ 4) << 2;
         e->speed += 0x40;
         e->zVelocity = 0x1c000;
         e->iframes = 0xdc;
-        e->unk_5c = 0x21ff;
+        e->collisionMask = 0x21ff;
         data_0212ceca[e->child->type * 0x94] = 0;
     }
 }

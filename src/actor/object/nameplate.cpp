@@ -23,14 +23,14 @@ void namePlate(Entity *e) {
 // object linked to it as its child.
 void namePlate_init(Entity *e) {
     e->action = 1;
-    e->unk_5e.b0 = e->type2;
+    e->drawFlags.sortPriority = e->type2;
     e->timer = 0;
-    e->spriteSettings.b0 = 2;
-    e->spriteSettings.b30 = 1;
-    e->spriteSettings.b14 = 1;
-    e->spriteSettings.b16 = 6;
+    e->spriteSettings.draw = 2;
+    e->spriteSettings.oamPriority = 1;
+    e->spriteSettings.drawList = 1;
+    e->spriteSettings.palette = 6;
     VARS(Vars_NamePlate, e)->hideMask = 0xff;
-    e->unk_21 = e->type2;
+    e->frameIndex = e->type2;
     effectState.panelShown = 1;
     e->child = GetSetWork(0x3b, 3, e->type2);
     if (e->child != NULL) {
@@ -80,12 +80,12 @@ void namePlate_move(Entity *e) {
     } else {
         index = 6;
     }
-    e->spriteSettings.b16 = index;
+    e->spriteSettings.palette = index;
     ObjAnimMoveLine(e);
-    e->spriteSettings.b14 = 3;
+    e->spriteSettings.drawList = 3;
     if (effectState.slotB == e->type2) {
         if (effectState.panelMode != 0) {
-            e->spriteSettings.b14 = 0;
+            e->spriteSettings.drawList = 0;
         }
         star_adjust(e, 0, 0xc);
     }
@@ -116,8 +116,8 @@ void namePlate_move(Entity *e) {
 void namePlate_entry(Entity *e) {
     switch (e->subAction) {
     case 0:
-        e->spriteSettings.b30 = 0;
-        e->spriteSettings.b14 = 1;
+        e->spriteSettings.oamPriority = 0;
+        e->spriteSettings.drawList = 1;
         if (ObjAnimMoveLine(e)) {
             e->subAction = 1;
             e->subtimer = 0x20;

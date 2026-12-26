@@ -95,8 +95,8 @@ void tama0f_init(Entity *e) {
     u8 parentType;
     switch (e->type2) {
     case 0:
-        e->spriteSettings.b16 = e->timer + 7;
-        e->spriteSettings.b20 = e->spriteSettings.b16;
+        e->spriteSettings.palette = e->timer + 7;
+        e->spriteSettings.basePalette = e->spriteSettings.palette;
         e->speed = 0x100;
         e->direction = CalculateDirectionToEntity(e, playerWork[e->timer].entity);
         e->subtimer = 3;
@@ -114,9 +114,9 @@ void tama0f_init(Entity *e) {
             VARS(Vars_Tama0f, e)->fireTimer = VARS(Vars_Tama0f, e)->fireTimer + gameState.playerCount;
         }
         EnqueueSFX(0x9f);
-        e->unk_2e = 3;
-        e->unk_5e.b2 = 1;
-        e->spriteSettings.b4 = 0;
+        e->groundFxOffsetY = 3;
+        e->drawFlags.shadowMode = 1;
+        e->spriteSettings.shadowType = 0;
         if ((Random() & 3) == 0 && e->parent != 0) {
             TamaTelopIds listA = data_020dcb60;
             TamaTelopIds listB = data_020dcb68;
@@ -135,15 +135,15 @@ void tama0f_init(Entity *e) {
         e->subtimer = 0x14;
         VARS(Vars_Tama0f, e)->fireTimer = 0x12c;
         e->speed = 0xc0;
-        e->spriteSettings.b16 = 0xb;
-        e->spriteSettings.b20 = e->spriteSettings.b16;
+        e->spriteSettings.palette = 0xb;
+        e->spriteSettings.basePalette = e->spriteSettings.palette;
         EnqueueSFX(0xba);
         break;
     case 2:
         if (GetCollisionDataAtEntity(e) == 0) {
             e->subtimer = 0x3c;
-            e->spriteSettings.b16 = 0xb;
-            e->spriteSettings.b20 = e->spriteSettings.b16;
+            e->spriteSettings.palette = 0xb;
+            e->spriteSettings.basePalette = e->spriteSettings.palette;
             e->statusFlags = e->statusFlags & 0x7f;
         } else {
             PutObjWork(e);
@@ -151,22 +151,22 @@ void tama0f_init(Entity *e) {
         }
         break;
     case 3:
-        e->spriteSettings.b16 = 0xb;
-        e->spriteSettings.b20 = e->spriteSettings.b16;
+        e->spriteSettings.palette = 0xb;
+        e->spriteSettings.basePalette = e->spriteSettings.palette;
         e->direction = Random() & 0x1f;
         e->speed = Random() & 0x1ff;
         e->zVelocity = (Random() & 0x3ffff) | 0x10000;
-        e->unk_2e = 1;
-        e->spriteSettings.b4 = 1;
+        e->groundFxOffsetY = 1;
+        e->spriteSettings.shadowType = 1;
         EnqueueSFX(0xbb);
         break;
     case 4:
         e->subtimer = 0x2d;
         e->speed = 0x100;
-        e->unk_2e = 1;
-        e->spriteSettings.b16 = 0xb;
-        e->spriteSettings.b20 = e->spriteSettings.b16;
-        e->spriteSettings.b4 = 1;
+        e->groundFxOffsetY = 1;
+        e->spriteSettings.palette = 0xb;
+        e->spriteSettings.basePalette = e->spriteSettings.palette;
+        e->spriteSettings.shadowType = 1;
         e->statusFlags = e->statusFlags & 0x7f;
         break;
     default:
@@ -174,13 +174,13 @@ void tama0f_init(Entity *e) {
     }
     InitAnimationForceUpdate(e, data_020dcb1b[e->type2]);
     e->action = e->type2 + 1;
-    e->spriteSettings.b0 = 1;
+    e->spriteSettings.draw = 1;
     e->hitbox = data_02117b90[e->type2];
     e->layer = 0x4000;
-    e->unk_20 = 0x80;
+    e->tileLo = 0x80;
     e->z.WORD = -1;
-    e->spriteSettings.b30 = 1;
-    e->spriteSettings.b14 = e->spriteSettings.b30;
+    e->spriteSettings.oamPriority = 1;
+    e->spriteSettings.drawList = e->spriteSettings.oamPriority;
 }
 
 // Overlay of the storm actor (tama0f_storm)
@@ -247,8 +247,8 @@ void tama0f_storm(Entity *e) {
                         }
                     }
                     e->timer = index;
-                    e->spriteSettings.b16 = (index & 0xff) + 7;
-                    e->spriteSettings.b20 = e->spriteSettings.b16;
+                    e->spriteSettings.palette = (index & 0xff) + 7;
+                    e->spriteSettings.basePalette = e->spriteSettings.palette;
                     if (VS(e)->stormTimer != 0) {
                         e->direction = CalculateDirectionToEntity(e, playerWork[index].entity);
                     } else {
@@ -263,11 +263,11 @@ void tama0f_storm(Entity *e) {
         }
     }
     if (VS(e)->stormTimer == 0) {
-        e->spriteSettings.b16++;
-        if (e->spriteSettings.b16 > 10) {
-            e->spriteSettings.b16 = 7;
+        e->spriteSettings.palette++;
+        if (e->spriteSettings.palette > 10) {
+            e->spriteSettings.palette = 7;
         }
-        e->spriteSettings.b20 = e->spriteSettings.b16;
+        e->spriteSettings.basePalette = e->spriteSettings.palette;
         if (e->parent->z.HALF.HI > -16) {
             if (func_02085a88(e, e->parent, 16, 16)) {
                 e->parent->action = 4;
@@ -289,16 +289,16 @@ void tama0f_storm(Entity *e) {
         e->subtimer = 3;
         spawn = GetSetWork(0x60, 0, 1);
         if (spawn != NULL) {
-            spawn->unk_1b = 0xa0;
-            spawn->unk_23 = 9;
+            spawn->spriteIndex = 0xa0;
+            spawn->animIndex = 9;
             spawn->x.HALF.HI = e->x.HALF.HI;
             spawn->y.HALF.HI = e->y.HALF.HI;
-            spawn->spriteSettings.b16 = e->spriteSettings.b16;
-            spawn->spriteSettings.b14 = e->spriteSettings.b14;
-            spawn->spriteSettings.b30 = e->spriteSettings.b30;
-            spawn->spriteSettings.b6 = e->spriteSettings.b6;
-            spawn->unk_20 = e->unk_20;
-            spawn->unk_5e.b0 = 0;
+            spawn->spriteSettings.palette = e->spriteSettings.palette;
+            spawn->spriteSettings.drawList = e->spriteSettings.drawList;
+            spawn->spriteSettings.oamPriority = e->spriteSettings.oamPriority;
+            spawn->spriteSettings.tileHi = e->spriteSettings.tileHi;
+            spawn->tileLo = e->tileLo;
+            spawn->drawFlags.sortPriority = 0;
         }
     }
     VS(e)->lifeCounter++;
@@ -345,7 +345,7 @@ void tama0f_post(Entity *e) {
         return;
     }
     UpdateAnimationSingleFrame(e);
-    state = e->unk_23;
+    state = e->animIndex;
     if (state == 6) {
         if ((e->frame & 0x80) != 0) {
             PutObjWork(e);
@@ -426,7 +426,7 @@ void tama0f_break(Entity *e) {
         tama0f_ruppyset(e, data_020dcb17[pick]);
         InitAnimationForceUpdate(e, 10);
         EnqueueSFX(0xac);
-    } else if (e->unk_23 == 10) {
+    } else if (e->animIndex == 10) {
         if ((e->frame & 0x80) != 0) {
             PutObjWork(e);
         }

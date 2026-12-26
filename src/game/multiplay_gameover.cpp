@@ -67,8 +67,8 @@ void multiplay_gameover(void) {
         if (KnifeApp_isWirelessMode(KnifeApp_getInstance()) == 0) {
             for (i = 0; i < 2; i++) {
                 Entity *e = Set55_Create((u8)i);
-                e->spriteSettings.b0 = 2;
-                e->spriteSettings.b30 = 0;
+                e->spriteSettings.draw = 2;
+                e->spriteSettings.oamPriority = 0;
                 e->x.HALF.HI = i * 0x14 + 0x76;
                 e->y.HALF.HI = (i << 4) + 0x98;
                 playerWork[i].state = 6;
@@ -76,8 +76,8 @@ void multiplay_gameover(void) {
             }
         } else {
             Entity *e = Set55_Create(frameCounter.stopRequest);
-            e->spriteSettings.b0 = 2;
-            e->spriteSettings.b30 = 0;
+            e->spriteSettings.draw = 2;
+            e->spriteSettings.oamPriority = 0;
             e->x.HALF.HI = 0x80;
             e->y.HALF.HI = 0xa0;
             playerWork[frameCounter.stopRequest].state = 6;

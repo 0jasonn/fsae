@@ -85,20 +85,20 @@ void ending_link_init(void) {
     for (i = 0; i < gameState.playerCount; i++) {
         Entity *e = Set55_Create(i);
         u8 slot = 3 - i;
-        e->spriteSettings.b0 = 1;
+        e->spriteSettings.draw = 1;
         e->x.HALF.HI = 0x1f8 - ((gameState.playerCount - 1) << 3) + (i << 4);
         e->y.HALF.HI = 0x1d8;
         e->animationState = 0;
-        e->spriteSettings.b30 = 2;
-        e->unk_2e = 3;
-        e->unk_5e.b2 = 1;
-        e->unk_5e.b0 = slot;
+        e->spriteSettings.oamPriority = 2;
+        e->groundFxOffsetY = 3;
+        e->drawFlags.shadowMode = 1;
+        e->drawFlags.sortPriority = slot;
     }
     {
         Entity *selected = playerWork[gameState.unk_50[3]].entity;
-        u8 prevB0 = selected->unk_5e.b0;
-        selected->unk_5e.b0 = 3;
-        playerWork[0].entity->unk_5e.b0 = prevB0;
+        u8 prevB0 = selected->drawFlags.sortPriority;
+        selected->drawFlags.sortPriority = 3;
+        playerWork[0].entity->drawFlags.sortPriority = prevB0;
     }
 }
 
@@ -520,15 +520,15 @@ void finale_init(void) {
     data_02134d30[2].entity = GetSetWork(0x5a, 3, 1);
     data_02134d30[3].entity = GetSetWork(0x5a, 3, 2);
     player = Set55_Create(0);
-    player->spriteSettings.b0 = 1;
+    player->spriteSettings.draw = 1;
     player->x.HALF.HI = 0x70;
     player->y.HALF.HI = 0x110;
     player->animationState = 0;
-    player->spriteSettings.b30 = 2;
-    player->unk_2e = 3;
-    player->unk_5e.b2 = 1;
-    player->spriteSettings.b16 = gameState.unk_50[3] + 7;
-    player->spriteSettings.b20 = player->spriteSettings.b16;
+    player->spriteSettings.oamPriority = 2;
+    player->groundFxOffsetY = 3;
+    player->drawFlags.shadowMode = 1;
+    player->spriteSettings.palette = gameState.unk_50[3] + 7;
+    player->spriteSettings.basePalette = player->spriteSettings.palette;
     GetNPC(0x5d, 0, 0);
     npc = data_02134d30[0].entity;
     npc->x.HALF.HI = 0x90;

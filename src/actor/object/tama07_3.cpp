@@ -20,6 +20,6 @@ void tama07_move(Entity *e) {
         e->statusFlags = e->statusFlags & 0x7f;
     }
     if (e->timer < 0x1e) {
-        e->spriteSettings.b0 = e->spriteSettings.b0 ^ 1;
+        e->spriteSettings.draw = e->spriteSettings.draw ^ 1;
     }
 }

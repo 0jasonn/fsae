@@ -160,7 +160,7 @@ void rr_type1_init_07623c(Entity *e) {
     ObjPosCopy(e, spawn);
     e->action = 1;
     e->timer = 8;
-    e->spriteSettings.b0 = 1;
+    e->spriteSettings.draw = 1;
     e->health = 0xff;
     InitAnimationForceUpdate(e, 0);
     AllocAffineSlot(e);
@@ -221,7 +221,7 @@ void type1_suikomare(Entity *e) {
     v->suikomareTimer--;
     if (v->suikomareTimer != 0) {
         if (v->suikomareTimer < 0x1e) {
-            e->spriteSettings.b0 ^= 1;
+            e->spriteSettings.draw ^= 1;
         }
         e->y.WORD -= 0x1999;
         v->scaleY--;
@@ -239,7 +239,7 @@ void type1_suikomare(Entity *e) {
 void set69_type2(Entity *e) {
     if (e->action == 0) {
         e->action = 1;
-        e->spriteSettings.b0 = 1;
+        e->spriteSettings.draw = 1;
         InitAnimationForceUpdate(e, 1);
         AllocAffineSlot(e);
     }
@@ -258,10 +258,10 @@ void set69_type2(Entity *e) {
 void set69_type3(Entity *e) {
     if (e->action == 0) {
         e->action = 1;
-        e->spriteSettings.b0 = 1;
-        e->spriteSettings.b14 = 2;
-        e->spriteSettings.b30 = 2;
-        e->unk_5e.b0 = 1;
+        e->spriteSettings.draw = 1;
+        e->spriteSettings.drawList = 2;
+        e->spriteSettings.oamPriority = 2;
+        e->drawFlags.sortPriority = 1;
         InitAnimationForceUpdate(e, 2);
     }
     UpdateAnimationSingleFrame(e);
@@ -273,13 +273,13 @@ void set69_type3(Entity *e) {
     if (e->timer >= 0xf) {
         return;
     }
-    e->spriteSettings.b0 ^= 1;
+    e->spriteSettings.draw ^= 1;
 }
 
 void set69_type4(Entity *e) {
     if (e->action == 0) {
         e->action = 1;
-        e->spriteSettings.b0 = 1;
+        e->spriteSettings.draw = 1;
         InitAnimationForceUpdate(e, 3);
     }
     UpdateAnimationSingleFrame(e);

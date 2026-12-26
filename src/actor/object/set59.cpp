@@ -20,17 +20,17 @@ void Set59(Entity *e) {
 void set59_init(Entity *e) {
     s32 rank;
 
-    e->spriteSettings.b0 = 1;
+    e->spriteSettings.draw = 1;
     e->action = 1;
-    e->unk_5e.b0 = 3;
-    e->spriteSettings.b30 = 0;
-    e->spriteSettings.b14 = 0;
+    e->drawFlags.sortPriority = 3;
+    e->spriteSettings.oamPriority = 0;
+    e->spriteSettings.drawList = 0;
     rank = RankCheck();
     if (rank == 3) {
         rank = (u8)(rank + gameState.unk_01);
     }
-    e->spriteSettings.b20 = GetObjColor((u8)set59_colorTable[rank]);
-    e->spriteSettings.b16 = e->spriteSettings.b20;
+    e->spriteSettings.basePalette = GetObjColor((u8)set59_colorTable[rank]);
+    e->spriteSettings.palette = e->spriteSettings.basePalette;
     InitAnimationForceUpdate(e, gameState.unk_01);
 }
 

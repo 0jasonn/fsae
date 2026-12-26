@@ -9,15 +9,15 @@ void set57_init(Entity *e) {
     u16 *base;
     u16 index;
     e->action = 1;
-    e->unk_5e.b0 = 0;
-    e->spriteSettings.b16 = set57_paletteIndex[e->type];
+    e->drawFlags.sortPriority = 0;
+    e->spriteSettings.palette = set57_paletteIndex[e->type];
     if (gameState.unk_01 == 2) {
-        e->spriteSettings.b0 = 1;
+        e->spriteSettings.draw = 1;
         e->x.HALF.HI += 4;
         e->y.HALF.HI -= 2;
     }
     InitAnimationForceUpdate(e, 0);
-    e->unk_28 = (Random() & 0xf0) + 1;
+    e->frameDuration = (Random() & 0xf0) + 1;
     base = (u16 *)GetBgBuffAdrs(e->layer);
     index = ((e->x.HALF.HI - mapState.originX) >> 4) | (((e->y.HALF.HI - mapState.originY) >> 4) << 6);
     V57(e)->cellPtr = base + 2 + index;

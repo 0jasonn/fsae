@@ -1,4 +1,4 @@
-// tama11_throw_init (0x02080320): the sprite-settings store order (b16 after the unk_20/animation setup) matches the ROM.
+// tama11_throw_init (0x02080320): the sprite-settings store order (palette after the tileLo/animation setup) matches the ROM.
 #include "engine/functions.h"
 #include "global.h"
 #include "engine/player.h"
@@ -20,26 +20,26 @@ void tama11_throw_init(Entity *e) {
         e->x.WORD = linked->x.WORD;
         e->y.WORD = linked->y.WORD;
         e->z.WORD = linked->z.WORD;
-        e->unk_1a = linked->unk_1a;
-        linked->spriteSettings.b14 = owner->spriteSettings.b14;
+        e->carryFlags = linked->carryFlags;
+        linked->spriteSettings.drawList = owner->spriteSettings.drawList;
     } else {
         index = e->subtimer;
         params = tama11_throwParams[0];
         linked = e;
         e->child = e;
         e->action = 2;
-        e->unk_20 = params[index * 4 + 1];
-        e->spriteSettings.b16 = params[index * 4 + 2];
-        e->unk_1b = 0xb;
-        e->spriteSettings.b0 = 1;
-        e->spriteSettings.b6 = 3;
+        e->tileLo = params[index * 4 + 1];
+        e->spriteSettings.palette = params[index * 4 + 2];
+        e->spriteIndex = 0xb;
+        e->spriteSettings.draw = 1;
+        e->spriteSettings.tileHi = 3;
         InitAnimationForceUpdate(e, params[index * 4]);
         if (gameState.unk_8e == 3 && e->subtimer == 0) {
-            e->spriteSettings.b20 = 5;
-            e->spriteSettings.b16 = e->spriteSettings.b20;
+            e->spriteSettings.basePalette = 5;
+            e->spriteSettings.palette = e->spriteSettings.basePalette;
         }
-        e->unk_1a = 0;
-        e->spriteSettings.b14 = owner->spriteSettings.b14;
+        e->carryFlags = 0;
+        e->spriteSettings.drawList = owner->spriteSettings.drawList;
         PlLiftSync(owner);
     }
     VARS(Tama11Vars, e)->copiedKind = linked->objKind;

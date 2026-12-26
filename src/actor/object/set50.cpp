@@ -54,7 +54,7 @@ void moji_init(Entity *e) {
     const u8 *posTable;
 
     e->action = 1;
-    e->spriteSettings.b0 = 2;
+    e->spriteSettings.draw = 2;
     posTable = moji_posTables[e->type - 1];
     e->x.HALF.HI = posTable[e->type2];
     e->y.HALF.HI = 0x28;

@@ -25,8 +25,8 @@ void effect_beam3_init(Entity *e) {
     Beam3OffsetList ys;
 
     e->action = action + 1;
-    e->spriteSettings.b14 = 3;
-    e->spriteSettings.b30 = 1;
+    e->spriteSettings.drawList = 3;
+    e->spriteSettings.oamPriority = 1;
     e->timer = 0;
     e->subtimer = 0;
     xs = beam3OffsetX;
@@ -42,11 +42,11 @@ void effect_beam3_init(Entity *e) {
 //   0x0206ef08 effect_beam3_move
 
 void effect_beam3_move(Entity *e) {
-    e->spriteSettings.b20 = 6;
-    e->spriteSettings.b16 = e->spriteSettings.b20;
-    e->unk_1b = 0xb0;
+    e->spriteSettings.basePalette = 6;
+    e->spriteSettings.palette = e->spriteSettings.basePalette;
+    e->spriteIndex = 0xb0;
     e->timer = e->timer + 1;
-    e->spriteSettings.b0 = 1;
+    e->spriteSettings.draw = 1;
     UpdateAnimationSingleFrame(e);
     if (e->timer <= 0x258) {
         return;

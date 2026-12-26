@@ -39,7 +39,7 @@ u8 decVital(Entity *e, Entity *t) {
     } else {
         damage = (s16)(e->health - t->attackDamage);
         if (e->objKind == 3) {
-            if (e->unk_6a != 0) {
+            if (e->deathType != 0) {
                 SoundReqClipped(e, 0x2d);
             } else {
                 SoundReqClipped(e, 4);
@@ -58,10 +58,10 @@ u8 decVital(Entity *e, Entity *t) {
 void shiledCheck(Entity *e, Entity *t) {
     if (e->objKind == 8 && e->objId == 9) {
         e->iframes = (s8)e->iframes >> 1;
-        e->unk_42 = (s8)e->unk_42 >> 1;
+        e->knockbackDuration = (s8)e->knockbackDuration >> 1;
     } else {
         t->iframes = (s8)t->iframes >> 1;
-        t->unk_42 = (s8)t->unk_42 >> 1;
+        t->knockbackDuration = (s8)t->knockbackDuration >> 1;
     }
 }
 
@@ -77,8 +77,8 @@ void nakamaCheckTgtOnly(Entity *e, Entity *t) {
     }
     frames = t->iframes;
     t->iframes = (frames >> 1) + (frames >> 2);
-    frames = t->unk_42;
-    t->unk_42 = (frames >> 1) + (frames >> 2);
+    frames = t->knockbackDuration;
+    t->knockbackDuration = (frames >> 1) + (frames >> 2);
 }
 
 // Scales the invincibility of both objects by three quarters when both are kind 8 or 1 objects.
@@ -93,12 +93,12 @@ void nakamaCheck(Entity *e, Entity *t) {
     }
     frames = e->iframes;
     e->iframes = (frames >> 1) + (frames >> 2);
-    frames = e->unk_42;
-    e->unk_42 = (frames >> 1) + (frames >> 2);
+    frames = e->knockbackDuration;
+    e->knockbackDuration = (frames >> 1) + (frames >> 2);
     frames = t->iframes;
     t->iframes = (frames >> 1) + (frames >> 2);
-    frames = t->unk_42;
-    t->unk_42 = (frames >> 1) + (frames >> 2);
+    frames = t->knockbackDuration;
+    t->knockbackDuration = (frames >> 1) + (frames >> 2);
 }
 
 // Spawns an object of kind 0xf between e and t: the position and layer are the average of the two.
@@ -131,7 +131,7 @@ BOOL hit_shield(Entity *e, Entity *t, u8 mode) {
 // Original-side hit: the attacker e takes its damage from t and gets the knockback of t.
 BOOL hit_orgdamage(Entity *e, Entity *t, u8 unused) {
     e->health = decVital(e, t);
-    e->unk_42 = (*(u8 *)&t->attackKnockback);
+    e->knockbackDuration = (*(u8 *)&t->attackKnockback);
     if ((*(u8 *)&t->attackKnockback) & 0x80) {
         e->iframes = -16 - (s8)(*(u8 *)&t->attackKnockback);
     } else {
@@ -146,7 +146,7 @@ BOOL hit_orgdamage(Entity *e, Entity *t, u8 unused) {
 // Target-side hit: t takes its damage from e and the knockback of e.
 BOOL hit_tgtdamage(Entity *e, Entity *t, u8 unused) {
     t->health = decVital(t, e);
-    t->unk_42 = (*(u8 *)&e->attackKnockback);
+    t->knockbackDuration = (*(u8 *)&e->attackKnockback);
     if ((*(u8 *)&t->attackKnockback) & 0x80) {
         t->iframes = -16 - (s8)(*(u8 *)&t->attackKnockback);
     } else {
@@ -163,7 +163,7 @@ BOOL hit_damage(Entity *e, Entity *t, u8 unused) {
     s32 frames;
 
     e->health = decVital(e, t);
-    e->unk_42 = (*(u8 *)&t->attackKnockback);
+    e->knockbackDuration = (*(u8 *)&t->attackKnockback);
     if ((*(u8 *)&t->attackKnockback) & 0x80) {
         frames = -16 - (s8)(*(u8 *)&t->attackKnockback);
     } else {
@@ -171,7 +171,7 @@ BOOL hit_damage(Entity *e, Entity *t, u8 unused) {
     }
     e->iframes = frames;
     t->health = decVital(t, e);
-    t->unk_42 = (*(u8 *)&e->attackKnockback);
+    t->knockbackDuration = (*(u8 *)&e->attackKnockback);
     if ((*(u8 *)&t->attackKnockback) & 0x80) {
         t->iframes = -16 - (s8)(*(u8 *)&t->attackKnockback);
     } else {
@@ -188,7 +188,7 @@ BOOL hit_orghajiki(Entity *e, Entity *t, u8 unused) {
             return 0;
         }
     }
-    e->unk_42 = *(u8 *)&t->attackKnockback;
+    e->knockbackDuration = *(u8 *)&t->attackKnockback;
     e->iframes = HIT_KNOCKBACK_FRAMES(*(u8 *)&t->attackKnockback);
     nakamaCheckTgtOnly(t, e);
     if (t->iframes == 0) {
@@ -206,7 +206,7 @@ BOOL hit_tgthajiki(Entity *e, Entity *t, u8 unused) {
             return 0;
         }
     }
-    t->unk_42 = *(u8 *)&e->attackKnockback;
+    t->knockbackDuration = *(u8 *)&e->attackKnockback;
     t->iframes = HIT_KNOCKBACK_FRAMES(*(u8 *)&e->attackKnockback);
     nakamaCheckTgtOnly(e, t);
     if (e->iframes == 0) {
@@ -225,9 +225,9 @@ BOOL hit_hajiki(Entity *e, Entity *t, u8 unused) {
             }
         }
     }
-    e->unk_42 = *(u8 *)&t->attackKnockback;
+    e->knockbackDuration = *(u8 *)&t->attackKnockback;
     e->iframes = HIT_KNOCKBACK_FRAMES(*(u8 *)&t->attackKnockback);
-    t->unk_42 = *(u8 *)&e->attackKnockback;
+    t->knockbackDuration = *(u8 *)&e->attackKnockback;
     t->iframes = HIT_KNOCKBACK_FRAMES(*(u8 *)&e->attackKnockback);
     nakamaCheck(e, t);
     return 1;
@@ -256,7 +256,7 @@ BOOL hit_kokin(Entity *e, Entity *t, u8 unused) {
 
 // Original-side kokin hit: e takes the knockback of t as its damage knockback and the frames of both.
 BOOL hit_orgkokin(Entity *e, Entity *t, u8 unused) {
-    e->unk_42 = *(u8 *)&t->attackKnockback;
+    e->knockbackDuration = *(u8 *)&t->attackKnockback;
     e->iframes = HIT_KNOCKBACK_FRAMES(*(u8 *)&t->attackKnockback);
     t->iframes = HIT_KNOCKBACK_FRAMES(*(u8 *)&e->attackKnockback);
     setKokin(e, t);
@@ -265,7 +265,7 @@ BOOL hit_orgkokin(Entity *e, Entity *t, u8 unused) {
 
 // Target-side kokin hit: t takes the knockback of e as its damage knockback and the frames of both.
 BOOL hit_tgtkokin(Entity *e, Entity *t, u8 unused) {
-    t->unk_42 = *(u8 *)&e->attackKnockback;
+    t->knockbackDuration = *(u8 *)&e->attackKnockback;
     t->iframes = HIT_KNOCKBACK_FRAMES(*(u8 *)&e->attackKnockback);
     e->iframes = HIT_KNOCKBACK_FRAMES(*(u8 *)&t->attackKnockback);
     setKokin(e, t);
@@ -274,9 +274,9 @@ BOOL hit_tgtkokin(Entity *e, Entity *t, u8 unused) {
 
 // Hajiki kokin hit: both sides take the knockback of the other as damage knockback and frames, then the kokin is set.
 BOOL hit_hajikikokin(Entity *e, Entity *t, u8 unused) {
-    e->unk_42 = *(u8 *)&t->attackKnockback;
+    e->knockbackDuration = *(u8 *)&t->attackKnockback;
     e->iframes = HIT_KNOCKBACK_FRAMES(*(u8 *)&t->attackKnockback);
-    t->unk_42 = *(u8 *)&e->attackKnockback;
+    t->knockbackDuration = *(u8 *)&e->attackKnockback;
     t->iframes = HIT_KNOCKBACK_FRAMES(*(u8 *)&e->attackKnockback);
     setKokin(e, t);
     return 1;
@@ -312,8 +312,8 @@ BOOL hit_rupeelike(Entity *e, Entity *t, u8 unused) {
             playerWork[e->type].statusFlags = bits;
             playerWork[e->type].unk_02 = 0;
             ObjPosCopyOfs32(t, e, 0, 1);
-            e->spriteSettings.b14 = t->spriteSettings.b14;
-            e->spriteSettings.b30 = t->spriteSettings.b30;
+            e->spriteSettings.drawList = t->spriteSettings.drawList;
+            e->spriteSettings.oamPriority = t->spriteSettings.oamPriority;
             e->iframes = 0xff;
             t->iframes = 0xf8;
             return 1;
@@ -333,7 +333,7 @@ BOOL hit_jelly(Entity *e, Entity *t, u8 unused) {
     if (playerWork[e->type].hitFlags & 0x60) {
         t->statusFlags &= 0x7f;
     } else {
-        e->unk_42 = *(u8 *)&t->attackKnockback;
+        e->knockbackDuration = *(u8 *)&t->attackKnockback;
         e->iframes = HIT_KNOCKBACK_FRAMES(*(u8 *)&t->attackKnockback);
     }
     return 1;
@@ -342,10 +342,10 @@ BOOL hit_jelly(Entity *e, Entity *t, u8 unused) {
 // Stop hit on t: t takes its damage from e and the frames of e, and is stopped for 0xf0 frames.
 BOOL hit_tgtstop(Entity *e, Entity *t, u8 unused) {
     t->health = decVital(t, e);
-    t->unk_42 = *(u8 *)&e->attackKnockback;
+    t->knockbackDuration = *(u8 *)&e->attackKnockback;
     t->iframes = *(u8 *)&e->attackKnockback;
     t->iframes = HIT_KNOCKBACK_SIMPLE(*(u8 *)&e->attackKnockback);
-    t->unk_43 = 0xf0;
+    t->confusedTime = 0xf0;
     if (e->iframes == 0) {
         e->iframes = 0xff;
     }
@@ -359,10 +359,10 @@ BOOL hit_plhajiki(Entity *e, Entity *t, u8 unused) {
 
     if (KnifeApp_isWirelessMode(KnifeApp_getInstance()) != 0 && VARS(Vars_PlHit, e)->pushValue == 0 &&
         VARS(Vars_PlHit, t)->pushValue == 0) {
-        e->unk_42 = *(u8 *)&t->attackKnockback;
+        e->knockbackDuration = *(u8 *)&t->attackKnockback;
         folded = (*(u8 *)&t->attackKnockback & 0x80) ? (s8)(*(u8 *)&t->attackKnockback) : -(s8)(*(u8 *)&t->attackKnockback);
         VARS(Vars_PlHit, e)->pushValue = folded;
-        t->unk_42 = *(u8 *)&e->attackKnockback;
+        t->knockbackDuration = *(u8 *)&e->attackKnockback;
         folded = (*(u8 *)&e->attackKnockback & 0x80) ? (s8)(*(u8 *)&e->attackKnockback) : -(s8)(*(u8 *)&e->attackKnockback);
         VARS(Vars_PlHit, t)->pushValue = folded;
         return 1;
@@ -385,7 +385,7 @@ BOOL hit_tgtdamageonly(Entity *e, Entity *t, u8 unused) {
     t->health = decVital(t, e);
     t->iframes = HIT_KNOCKBACK_SIMPLE(*(u8 *)&e->attackKnockback);
     if (t->objKind == 3) {
-        t->unk_42 = 1;
+        t->knockbackDuration = 1;
     }
     if (e->iframes == 0) {
         e->iframes = 0xff;
@@ -400,7 +400,7 @@ BOOL hit_damageonly(Entity *e, Entity *t, u8 unused) {
     t->health = decVital(t, e);
     t->iframes = HIT_KNOCKBACK_SIMPLE(*(u8 *)&e->attackKnockback);
     if (t->objKind == 3) {
-        t->unk_42 = 1;
+        t->knockbackDuration = 1;
     }
     return 1;
 }
@@ -428,7 +428,7 @@ BOOL hit_tgtdie(Entity *e, Entity *t, u8 unused) {
 // Target stop without damage: t is stopped for 0xf0 frames; e gets invincibility if none.
 BOOL hit_tgtstoponly(Entity *e, Entity *t, u8 unused) {
     t->iframes = 0xf0;
-    t->unk_43 = 0xf0;
+    t->confusedTime = 0xf0;
     if (e->iframes == 0) {
         e->iframes = 0xff;
     }
@@ -452,7 +452,7 @@ BOOL hit_wanwan(Entity *e, Entity *t, u8 unused) {
 
 // Original-side tate hit: e takes the knockback of t and the frames of t, the template and t are given invincibility.
 BOOL hit_tateorghajiki(Entity *e, Entity *t, u8 unused) {
-    e->unk_42 = *(u8 *)&t->attackKnockback;
+    e->knockbackDuration = *(u8 *)&t->attackKnockback;
     e->iframes = HIT_KNOCKBACK_FRAMES(*(u8 *)&t->attackKnockback);
     if (playerWork[e->type].entity->iframes == 0) {
         playerWork[e->type].entity->iframes = 0x80;
@@ -467,7 +467,7 @@ BOOL hit_tateorghajiki(Entity *e, Entity *t, u8 unused) {
 
 // Target-side tate hit: t takes the knockback of e and the frames of e; the template and e are given invincibility.
 BOOL hit_tatetgthajiki(Entity *e, Entity *t, u8 unused) {
-    t->unk_42 = *(u8 *)&e->attackKnockback;
+    t->knockbackDuration = *(u8 *)&e->attackKnockback;
     t->iframes = HIT_KNOCKBACK_FRAMES(*(u8 *)&e->attackKnockback);
     if (playerWork[t->type].entity->iframes == 0) {
         playerWork[t->type].entity->iframes = 0x80;
@@ -488,14 +488,14 @@ BOOL hit_tatehajiki(Entity *e, Entity *t, u8 unused) {
             }
         }
     }
-    e->unk_42 = *(u8 *)&t->attackKnockback;
+    e->knockbackDuration = *(u8 *)&t->attackKnockback;
     e->iframes = HIT_KNOCKBACK_FRAMES(*(u8 *)&t->attackKnockback);
     if (e->objKind == 8) {
         if (HIT_DAMAGE_OBJECT(e)->iframes == 0) {
             HIT_DAMAGE_OBJECT(e)->iframes = 0x80;
         }
     }
-    t->unk_42 = *(u8 *)&e->attackKnockback;
+    t->knockbackDuration = *(u8 *)&e->attackKnockback;
     t->iframes = HIT_KNOCKBACK_FRAMES(*(u8 *)&e->attackKnockback);
     if (t->objKind == 8) {
         if (HIT_DAMAGE_OBJECT(t)->iframes == 0) {
@@ -517,7 +517,7 @@ BOOL hit_firerobe(Entity *e, Entity *t, u8 mode) {
             e->animationState = (mode ^ 0x10) >> 2;
         }
     }
-    e->unk_42 = *(u8 *)&t->attackKnockback;
+    e->knockbackDuration = *(u8 *)&t->attackKnockback;
     e->iframes = HIT_KNOCKBACK_SIMPLE(*(u8 *)&t->attackKnockback);
     if (t->iframes == 0) {
         t->iframes = 0xff;
@@ -545,7 +545,7 @@ BOOL hit_icerobe(Entity *e, Entity *t, u8 mode) {
     } else if (flags & 0x80) {
         e->health = decVital(e, t);
     }
-    e->unk_42 = *(u8 *)&t->attackKnockback;
+    e->knockbackDuration = *(u8 *)&t->attackKnockback;
     e->iframes = HIT_KNOCKBACK_SIMPLE(*(u8 *)&t->attackKnockback);
     if (t->iframes == 0) {
         t->iframes = 0xff;
@@ -562,14 +562,14 @@ BOOL hit_frontmuteki(Entity *e, Entity *t, u8 mode) {
     mode = ((mode ^ 0x10) - 0xc) & 0x1f; // direction the guard faces
     direction = (t->direction - mode) & 0x1f;
     if (direction <= 0x18) {
-        e->unk_42 = *(u8 *)&t->attackKnockback;
+        e->knockbackDuration = *(u8 *)&t->attackKnockback;
         e->iframes = HIT_KNOCKBACK_FRAMES(*(u8 *)&t->attackKnockback);
-        t->unk_42 = *(u8 *)&e->attackKnockback;
+        t->knockbackDuration = *(u8 *)&e->attackKnockback;
         t->iframes = HIT_KNOCKBACK_FRAMES(*(u8 *)&e->attackKnockback);
         setKokin(e, t);
     } else {
         t->health = decVital(t, e);
-        t->unk_42 = *(u8 *)&e->attackKnockback;
+        t->knockbackDuration = *(u8 *)&e->attackKnockback;
         t->iframes = HIT_KNOCKBACK_SIMPLE(*(u8 *)&t->attackKnockback);
         if (e->iframes == 0) {
             e->iframes = 0xff;
@@ -588,10 +588,10 @@ BOOL hit_frontmuteki2(Entity *e, Entity *t, u8 mode) {
         t->iframes = HIT_KNOCKBACK_FRAMES(*(u8 *)&e->attackKnockback);
         setKokin(e, t);
     } else {
-        t->unk_42 = *(u8 *)&e->attackKnockback;
+        t->knockbackDuration = *(u8 *)&e->attackKnockback;
         t->iframes = *(u8 *)&e->attackKnockback; // overwritten below, kept for the match
         t->iframes = HIT_KNOCKBACK_FRAMES(*(u8 *)&e->attackKnockback);
-        t->unk_43 = 0xf0;
+        t->confusedTime = 0xf0;
         if (e->iframes == 0) {
             e->iframes = 0xff;
         }
@@ -612,7 +612,7 @@ BOOL hit_wisp(Entity *e, Entity *t, u8 unused) {
     timer = 0x258;
     playerWork[e->type].unk_1a = 1;
     VARS(WispVars, e)->wispTimer = timer;
-    e->unk_42 = *(u8 *)&t->attackKnockback;
+    e->knockbackDuration = *(u8 *)&t->attackKnockback;
     knockback = *(u8 *)&t->attackKnockback;
     if (knockback & 0x80) {
         e->iframes = timer - 0x268 - (s8)knockback;
@@ -637,7 +637,7 @@ BOOL hit_tartnuck(Entity *e, Entity *t, u8 mode) {
         setKokin(e, t);
     } else {
         t->health = decVital(t, e);
-        t->unk_42 = *(u8 *)&e->attackKnockback;
+        t->knockbackDuration = *(u8 *)&e->attackKnockback;
         t->iframes = HIT_KNOCKBACK_SIMPLE(*(u8 *)&t->attackKnockback);
         if (e->iframes == 0) {
             e->iframes = 0xff;
@@ -649,9 +649,9 @@ BOOL hit_tartnuck(Entity *e, Entity *t, u8 mode) {
 // Damage electric hit (hit_dengekidamage).
 
 BOOL hit_dengekidamage(Entity *e, Entity *t, u8 mode) {
-    HIT_DAMAGE_OBJECT(e)->contactFlags = t->unk_40 | 0x80;
+    HIT_DAMAGE_OBJECT(e)->contactFlags = t->hurtType | 0x80;
     HIT_DAMAGE_OBJECT(e)->iframes = HIT_KNOCKBACK_SIMPLE(*(u8 *)&t->attackKnockback);
-    HIT_DAMAGE_OBJECT(e)->unk_42 = *(u8 *)&t->attackKnockback;
+    HIT_DAMAGE_OBJECT(e)->knockbackDuration = *(u8 *)&t->attackKnockback;
     HIT_DAMAGE_OBJECT(e)->baseDirection = mode ^ 0x10;
     HIT_DAMAGE_OBJECT(e)->health = decVital(HIT_DAMAGE_OBJECT(e), t);
     func_0208ab50(e);

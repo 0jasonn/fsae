@@ -18,11 +18,11 @@ void barMaster(Entity *e) {
 
 void barMaster_init(Entity *e) {
     e->action = 1;
-    e->spriteSettings.b30 = 3;
-    e->spriteSettings.b14 = 3;
-    e->unk_5e.b0 = 1;
+    e->spriteSettings.oamPriority = 3;
+    e->spriteSettings.drawList = 3;
+    e->drawFlags.sortPriority = 1;
     e->subtimer = 0;
-    e->unk_21 = 0x11;
+    e->frameIndex = 0x11;
     namelPosSync(e);
 }
 
@@ -35,7 +35,7 @@ void barMaster_wait(Entity *e) {
     if (e->subAction == 0) {
         return;
     }
-    e->spriteSettings.b0 = 2;
+    e->spriteSettings.draw = 2;
     e->action++;
     child = GetSetWork(0x3b, 4, e->type2);
     e->child = child;
@@ -58,7 +58,7 @@ void barMaster_move(Entity *e) {
         effectState.panelShown = 1;
     }
     namelPosSync(e);
-    e->spriteSettings.b0 = ((effectState.panelState & 3) == e->type2) ? 0 : 2;
+    e->spriteSettings.draw = ((effectState.panelState & 3) == e->type2) ? 0 : 2;
     if (effectState.panelPhase == 3) {
         PutObjWork(e);
     }
@@ -77,14 +77,14 @@ void namelPosSync(Entity *e) {
 void barSlave(Entity *e) {
     if (e->action == 0) {
         e->action = 1;
-        e->spriteSettings.b30 = 3;
-        e->spriteSettings.b0 = 2;
-        e->spriteSettings.b14 = 3;
-        e->unk_5e.b0 = 0;
-        e->unk_21 = (e->unk_16 != 0) ? 0xf : 0x10;
+        e->spriteSettings.oamPriority = 3;
+        e->spriteSettings.draw = 2;
+        e->spriteSettings.drawList = 3;
+        e->drawFlags.sortPriority = 0;
+        e->frameIndex = (e->unk_16 != 0) ? 0xf : 0x10;
     }
     slavePosSync(e);
-    e->spriteSettings.b0 = ((effectState.panelState & 3) == e->type2) ? 0 : 2;
+    e->spriteSettings.draw = ((effectState.panelState & 3) == e->type2) ? 0 : 2;
     if (effectState.panelPhase == 3) {
         PutObjWork(e);
     }

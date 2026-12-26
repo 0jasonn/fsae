@@ -31,13 +31,13 @@ void set35_init(Entity *e) {
     Vars_Set35 *v = VARS(Vars_Set35, e);
     u8 nextAction = e->action + 1;
     e->action = nextAction;
-    e->spriteSettings.b0 = 1;
-    e->unk_2e = 0;
+    e->spriteSettings.draw = 1;
+    e->groundFxOffsetY = 0;
     e->hitbox = set35Hitbox;
-    e->unk_40 = 0x38;
+    e->hurtType = 0x38;
     e->poseId = 0x1f;
     e->statusFlags = 0xc9;
-    e->unk_5c = 0x55;
+    e->collisionMask = 0x55;
     e->attackKnockback = -0x10 - (Random() & 7);
     v->homeX = e->x.HALF.HI;
     v->homeY = e->y.HALF.HI;

@@ -28,14 +28,14 @@ void set30_init(Entity *e) {
         e->type2 = (e->type2 & 0x80) | (gameState.playerCount - 2);
     }
     e->action = 1;
-    e->spriteSettings.b0 = 1;
-    e->unk_5e.b0 = 0;
+    e->spriteSettings.draw = 1;
+    e->drawFlags.sortPriority = 0;
     e->hitbox = set30Hitbox;
     UpdateSpriteForCollisionLayer(e);
     InitAnimationForceUpdate(e, 0);
     VARS(Vars_Set30, e)->typeFlag = e->type2 >> 7;
     e->type2 = e->type2 & 3;
-    e->spriteSettings.b14 = 2;
+    e->spriteSettings.drawList = 2;
     if (gameState.active != 0) {
         GetVGroup(e, data_020da714[e->type2 + 0xc]);
         return;

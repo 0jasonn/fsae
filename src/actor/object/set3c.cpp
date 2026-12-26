@@ -37,7 +37,7 @@ void set3c_init(Entity *e) {
 
     if (e->type == 0xff) {
         e->action = 2;
-        e->spriteSettings.b0 = 1;
+        e->spriteSettings.draw = 1;
         e->statusFlags = 0x89;
     } else {
         e->action = 1;
@@ -46,8 +46,8 @@ void set3c_init(Entity *e) {
     }
     e->poseId = 0x2a;
     e->attackKnockback = 8;
-    e->unk_40 = 0x38;
-    e->unk_5c = 0x21ff;
+    e->hurtType = 0x38;
+    e->collisionMask = 0x21ff;
     e->hitbox = data_020d8c04;
     InitAnimationForceUpdate(e, 0);
     vars->lastDirection = e->direction;
@@ -60,7 +60,7 @@ void set3c_wait(Entity *e) {
         return;
     }
     e->action = 2;
-    e->spriteSettings.b0 = 1;
+    e->spriteSettings.draw = 1;
     e->statusFlags |= 0x80;
     SKemuriSet(e);
 }
@@ -70,19 +70,19 @@ void set3c_move(Entity *e) {
 
     if (e->contactFlags & 0x80) {
         if (e->contactFlags != 0x80) {
-            e->unk_42 = (Random() & 7) + 0x40;
+            e->knockbackDuration = (Random() & 7) + 0x40;
         }
         e->direction = e->baseDirection;
         e->iframes = 0;
         e->speed = 0x400;
         EnqueueSFX(0x8c);
     }
-    if (e->unk_42 != 0) {
-        int next = e->unk_42 - 1;
+    if (e->knockbackDuration != 0) {
+        int next = e->knockbackDuration - 1;
         if ((u8)next < 0xc) {
             e->speed -= 0x40;
         }
-        e->unk_42 = next;
+        e->knockbackDuration = next;
         if (ProcessMovement2Reflect(e) != 0 && e->direction != vars->lastDirection) {
             EnqueueSFX(0x8c);
             vars->lastDirection = e->direction;
