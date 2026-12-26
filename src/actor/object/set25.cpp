@@ -25,7 +25,7 @@ void set25_init(Entity *e) {
     e->health = 0x64;
     e->statusFlags = 0x89;
     e->hurtType = 0x38;
-    e->poseId = 0x3e;
+    e->hitType = 0x3e;
     e->hitbox = set25_hitboxTable[e->type];
     e->collisionMask = 0x21aa;
 }

@@ -76,7 +76,7 @@ void tame_move(Entity *e) {
     Entity *effect;
 
     target = playerWork[e->type].entity;
-    if (playerWork[e->type].inUse == 0) {
+    if (playerWork[e->type].attackStatus == 0) {
         PutObjWork(e);
         return;
     }

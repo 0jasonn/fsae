@@ -208,8 +208,8 @@ void em1d_possess(Entity *e) {
     e->collisionMask = 0x21ff;
     e->layer |= 0xc000;
     UpdateSpriteForCollisionLayer(e);
-    e->baseDirection = (Random() & 0x1f) ^ 0x10;
-    e->direction = e->baseDirection;
+    e->knockbackDirection = (Random() & 0x1f) ^ 0x10;
+    e->direction = e->knockbackDirection;
     e->animationState = e->direction >> 4;
     if (released != 0) {
         InitAnimationForceUpdate(e, e->animationState);

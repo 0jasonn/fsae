@@ -127,7 +127,7 @@ BOOL Knife_Single_SinglePlay_CheckCommand(void *self, PlayerData *player0, Playe
         if (contEntity->action == 0xa || otherEntity->action == 0xa) {
             return FALSE;
         }
-        if (player1->specialState != 0) {
+        if (player1->heldObject != 0) {
             return FALSE;
         }
         if ((player0->hitFlags & 0xa0) || (player1->hitFlags & 0xa0) || contEntity->action == 6 || otherEntity->action == 6) {

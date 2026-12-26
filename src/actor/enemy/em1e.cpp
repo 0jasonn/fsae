@@ -37,9 +37,9 @@ void em1e_damage(Entity *e) {
                 e->action = 6;
                 e->zVelocity = 0x18000;
                 e->speed = 0xc0;
-                e->direction = e->baseDirection;
+                e->direction = e->knockbackDirection;
                 e->knockbackDuration = 0;
-                e->poseId = 0x2f;
+                e->hitType = 0x2f;
                 InitAnimationForceUpdate(e, 9);
             }
             break;
@@ -153,7 +153,7 @@ void em1e_piyori(Entity *e) {
     e->action = 5;
     e->zVelocity = 0x10000;
     e->speed = 0x80;
-    e->poseId = 0x2e;
+    e->hitType = 0x2e;
     InitAnimationForceUpdate(e, e->animationState);
     EnqueueSFX(0x31);
 }

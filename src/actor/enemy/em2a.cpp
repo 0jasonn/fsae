@@ -165,7 +165,7 @@ void em2a_init(Entity *e) {
     e->drawFlags.shadowMode = 2;
     e->hitbox = em2a_hitbox;
     e->deathType = 1;
-    e->poseId = 0x48;
+    e->hitType = 0x48;
     e->child = mapState.target;
     mapState.target = e;
     CockpitOff();
@@ -425,7 +425,7 @@ void em2a_buttobi(Entity *e) {
     }
     if (e->x.HALF.HI > 0x2a8) {
         e->iframes = 0xe0;
-        e->poseId = 0x48;
+        e->hitType = 0x48;
         e->x.HALF.HI = 0x2a8;
         InitAnimationForceUpdate(e, (e->type - 1) * 10 + 6);
         e->action = 8;
@@ -968,7 +968,7 @@ void jumpefectSet(Entity *e) {
 
 void bigjumpinit(Entity *e) {
     e->spriteSettings.draw = 1;
-    e->poseId = 0x3d;
+    e->hitType = 0x3d;
     e->statusFlags |= 0x80;
     V(e)->hitWindow = 0;
     e->speed = 0x300;

@@ -20,7 +20,7 @@ void set20_init(Entity *e) {
     e->spriteSettings.draw = 1;
     e->groundFxOffsetY = 0;
     e->statusFlags = 0x98;
-    e->poseId = 0xb;
+    e->hitType = 0xb;
     e->hurtType = 0x16;
     e->attackDamage = 10;
     e->attackKnockback = 0x10;

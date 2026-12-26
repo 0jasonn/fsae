@@ -98,8 +98,8 @@ void arrow_move(Entity *e) {
         }
         e->frameIndex = owner->frameIndex;
         if (owner->frame & 1) {
-            u8 inUse = playerWork[e->type].inUse;
-            if (inUse != 0 && !(inUse & 8)) {
+            u8 attackStatus = playerWork[e->type].attackStatus;
+            if (attackStatus != 0 && !(attackStatus & 8)) {
                 Entity *shot = GetObjWork();
                 if (shot != NULL) {
                     shot->objId = 3;
@@ -111,7 +111,7 @@ void arrow_move(Entity *e) {
                 }
             }
         }
-        if (playerWork[e->type].inUse == 0 || (playerWork[e->type].inUse & 8)) {
+        if (playerWork[e->type].attackStatus == 0 || (playerWork[e->type].attackStatus & 8)) {
             playerWork[e->type].weapon = NULL;
             playerWork[e->type].tameState = 0;
             RemoveCheckSlot(e);

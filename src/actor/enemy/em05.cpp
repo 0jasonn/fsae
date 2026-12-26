@@ -13,7 +13,7 @@
 // Actor field of em05 at 0x7c, past the shared Entity fields: the pose id kept while the boss is hit
 typedef struct Vars_em05Damage {
     /* 00 */ u8 unk_00[0x7c];
-    /* 7c */ u8 savedPoseId;
+    /* 7c */ u8 savedHitType;
 } Vars_em05Damage;
 
 extern const EntityFunc em05_actions[];
@@ -25,16 +25,16 @@ void em05_damage(Entity *e) {
             e->action++;
             e->timer = 0;
         }
-        VARS(Vars_em05Damage, e)->savedPoseId = e->poseId;
-        e->poseId = 6;
+        VARS(Vars_em05Damage, e)->savedHitType = e->hitType;
+        e->hitType = 6;
     }
     if (e->subAction == 0xff) {
         e->action = 2;
         e->subAction = 0;
         e->zVelocity = 0x18000;
         e->speed = 0x100;
-        e->direction = e->baseDirection;
-        e->poseId = 6;
+        e->direction = e->knockbackDirection;
+        e->hitType = 6;
         InitAnimationForceUpdate(e, (u8)(e->animationState + 4));
         EnqueueSFX(0x31);
         return;
@@ -45,13 +45,13 @@ void em05_damage(Entity *e) {
 void em05_stop(Entity *e) {
     func_02084f54(e);
     if (e->confusedTime == 0) {
-        e->poseId = V(e)->savedUnk3f;
+        e->hitType = V(e)->savedHitType;
     }
 }
 
 void em05_init(Entity *e) {
     if (e->type != 0) {
-        e->poseId = 9;
+        e->hitType = 9;
     }
     e->spriteSettings.draw = 1;
     e->groundFxOffsetY = 6;
@@ -96,7 +96,7 @@ void em05_land(Entity *e) {
     e->animationState = 0;
     e->speed = 0x80;
     e->statusFlags &= 0xef;
-    e->poseId = 9;
+    e->hitType = 9;
     InitAnimationForceUpdate(e, 0);
 }
 
@@ -117,7 +117,7 @@ void em05_move1(Entity *e) {
         e->zVelocity = 0x1c000;
         e->speed = 0x180;
         e->statusFlags = e->statusFlags | 0x10;
-        e->poseId = 6;
+        e->hitType = 6;
         facing = EmCharDir2(e->direction);
         if (facing != 0xff) {
             e->animationState = facing;
@@ -168,7 +168,7 @@ void em05_move2(Entity *e) {
             e->action = 4;
             e->timer = 0x20;
             e->subtimer = 0;
-            e->poseId = 6;
+            e->hitType = 6;
             InitAnimationForceUpdate(e, 0xc);
             return;
         }
@@ -220,7 +220,7 @@ void em05_nage(Entity *e) {
     e->timer = 1;
     e->subtimer = (Random() & 0x7f) + 0x40;
     e->animationState = 0;
-    e->poseId = 9;
+    e->hitType = 9;
     InitAnimationForceUpdate(e, 0);
 }
 
@@ -245,7 +245,7 @@ void em0d_die(Entity *e) {
         VB(e)->jumpPhase++;
         VB(e)->jumpTimer = 0x1e0;
         e->statusFlags |= 0x80;
-        e->poseId = 0x44;
+        e->hitType = 0x44;
         InitAnimationForceUpdate(e, 2);
         EnqueueSFX(0x16);
         break;
@@ -272,7 +272,7 @@ void em0d_die(Entity *e) {
         e->subtimer = 0x10;
         e->speed = 0x80;
         e->animationState = 0;
-        e->poseId = 6;
+        e->hitType = 6;
         e->health = VB(e)->healthBackup;
         InitAnimationForceUpdate(e, 0);
         break;
@@ -529,7 +529,7 @@ void em08_damage(Entity *e) {
         if (animOffset < 2) {
             return;
         }
-        u8 tableIndex = ((e->baseDirection + 4) & 0x18) >> 3;
+        u8 tableIndex = ((e->knockbackDirection + 4) & 0x18) >> 3;
         ReflectDirection(e, em08_hitParams[tableIndex]);
         if (e->action < 5) {
             em08_seqSet(e, 0);

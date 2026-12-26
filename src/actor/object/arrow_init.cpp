@@ -23,7 +23,7 @@ void arrow_init(Entity *e) {
     if (e->subtimer != 0) {
         e->attackKnockback = 0xf;
         e->hurtType = 0x15;
-        e->poseId = 4;
+        e->hitType = 4;
         VARS(ArrowVars, e)->lifetime = 0x6a;
         e->spriteIndex = 9;
         if (e->attackDamage > 3) {

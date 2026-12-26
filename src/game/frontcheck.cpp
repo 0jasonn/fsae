@@ -150,7 +150,7 @@ int FrontCheck(Entity *e, PlayerData *player) {
             e->direction = e->animationState << 2;
             return 2;
         }
-        if (player->specialState != 1) {
+        if (player->heldObject != 1) {
             break;
         }
         if (e->frame == 0) {
@@ -227,7 +227,7 @@ BOOL FrontCheckAF(Entity *e, PlayerData *player) {
     case 0x27:
     case 0x28:
     case 0x29:
-        if (player->specialState == 1) {
+        if (player->heldObject == 1) {
             count = data_021348e4;
             if (count < 0x10) {
                 u32 *record;

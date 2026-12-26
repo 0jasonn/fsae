@@ -28,7 +28,7 @@ void set37_init(Entity *e) {
     e->spriteSettings.shadowType = 1;
     e->hitbox = set37Hitbox;
     e->hurtType = 0x38;
-    e->poseId = 0x1f;
+    e->hitType = 0x1f;
     e->statusFlags = 0xd9;
     e->collisionMask = 0x55;
     e->y.HALF.HI -= 4;

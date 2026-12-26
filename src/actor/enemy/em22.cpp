@@ -27,7 +27,7 @@ void em22_damage(Entity *e) {
             if (VARS(Vars_em22, e)->damageStage < 3) {
                 stage = VARS(Vars_em22, e)->damageStage + 1;
                 if ((u8)stage == 3) {
-                    e->poseId = 0x35;
+                    e->hitType = 0x35;
                 }
                 VARS(Vars_em22, e)->damageTimer = 0x1e;
                 VARS(Vars_em22, e)->damageStage = stage;
@@ -102,7 +102,7 @@ void dmgmgr(Entity *e) {
         }
     }
     anim = em22_dmgAnimTable[VARS(Vars_em22, e)->damageStage];
-    e->poseId = 0x34;
+    e->hitType = 0x34;
     e->animationState = anim;
     InitAnimationForceUpdate(e, anim);
 }

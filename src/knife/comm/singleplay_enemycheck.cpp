@@ -20,7 +20,7 @@ extern const SpKeyMasks data_020ddb38;
 // rush floors) or a bomb-like object (kind 8 action 3) within range. Returns FALSE on every path.
 BOOL Knife_Single_SinglePlay_UpdateEnemyCheck(void *self, SpWorkPair *pair) {
     SinglePlayWork *work = (SinglePlayWork *)self;
-    u8 special = pair->player0->specialState;
+    u8 special = pair->player0->heldObject;
     u8 found;
     Entity *held;
     Entity *other;
@@ -36,7 +36,7 @@ BOOL Knife_Single_SinglePlay_UpdateEnemyCheck(void *self, SpWorkPair *pair) {
             held = *(Entity **)((u8 *)pair->data0 + 0x18);
             if (held != NULL && held->objKind == 3 && held->objId == 0xe) {
                 pair->unk_38 = 1;
-                if ((pair->player1->specialState & 2) && (other = *(Entity **)((u8 *)pair->data1 + 0x18)) != NULL &&
+                if ((pair->player1->heldObject & 2) && (other = *(Entity **)((u8 *)pair->data1 + 0x18)) != NULL &&
                     held->parent == other->parent) {
                     masks = data_020ddb38;
                     dir = pair->entity0->animationState >> 1;

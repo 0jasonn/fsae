@@ -9,8 +9,8 @@ typedef struct PL_WORK_ { // original name PL_WORK_
     /* 01 */ u8 unk_01;
     /* 02 */ u8 jumpStatus; // 0 on the ground, 0x41 falling, 0x81 jumping off, bit 0x20 jump attack (kabutowari)
     /* 03 */ u8 shieldStatus; // nonzero while the shield is up, bit 7 in its first frame (shieldMove)
-    /* 04 */ u8 inUse; // nonzero while the slot holds a player
-    /* 05 */ u8 specialState; // 3 or 4 while the player is in a special state, 0 otherwise
+    /* 04 */ u8 attackStatus; // item use: one bit per item slot, the same bit << 4 in the first frame (func_02089270, func_0208908c)
+    /* 05 */ u8 heldObject; // how an object is held: 0 not, 1 gripping the map, 2 gripping an object, 3 lifting, 4 carrying
     /* 06 */ u8 pushTimer; // 0x80 = not pushing, 0xa0 / 0xa1 when a push starts; the low 7 bits count down to the end of the push
     /* 07 */ u8 bindFlags; // bit 7: held in place and not hurt this frame (BindPlayer, AddHeart); AfterPlayer clears it
     /* 08 */ u16 motionId; // animation/motion code set per Link action (walk 4, stand-up 0xc, item get 0xad, dead 0x1af)

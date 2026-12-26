@@ -18,7 +18,7 @@ void set4c_init(Entity *e) {
     Vars_Set4c *v = VARS(Vars_Set4c, e);
     e->action = 1;
     e->statusFlags = 0x19;
-    e->poseId = 0x17;
+    e->hitType = 0x17;
     e->collisionMask = 0x55;
     e->hurtType = 0x24;
     e->attackKnockback = 6;

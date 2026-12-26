@@ -28,7 +28,7 @@ void throw_throw_080560(Entity *e) {
     if (e->speed != 0) {
         if (e->knockbackDuration & 0x80) {
             e->knockbackDuration = 0;
-            e->direction = e->baseDirection;
+            e->direction = e->knockbackDirection;
         }
         if (thrown->objKind == 1 || thrown->objKind == 3) {
             LinearMoveUpdate(e);
@@ -153,7 +153,7 @@ void throw_throw_080560(Entity *e) {
     } else if (owner->frame & 1) {
         SoundReqClipped(playerWork[e->type].entity, 0xc2);
         throwinit(e);
-    } else if (playerWork[e->type].specialState == 0 || VARS(Vars_ThrowOwner, owner)->liftState != 0) {
+    } else if (playerWork[e->type].heldObject == 0 || VARS(Vars_ThrowOwner, owner)->liftState != 0) {
         throwinit(e);
         e->direction = 0xff;
         e->zVelocity = 0;

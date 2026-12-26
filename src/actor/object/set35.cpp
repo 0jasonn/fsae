@@ -35,7 +35,7 @@ void set35_init(Entity *e) {
     e->groundFxOffsetY = 0;
     e->hitbox = set35Hitbox;
     e->hurtType = 0x38;
-    e->poseId = 0x1f;
+    e->hitType = 0x1f;
     e->statusFlags = 0xc9;
     e->collisionMask = 0x55;
     e->attackKnockback = -0x10 - (Random() & 7);
@@ -59,7 +59,7 @@ void set35_move(Entity *e) {
             timerStart = 0x1e;
             e->timer = timerStart;
             contacted = e->contactedEntity;
-            contacted->baseDirection = (contacted->baseDirection + data_02115d38[Random() & 7]) & 0x1f;
+            contacted->knockbackDirection = (contacted->knockbackDirection + data_02115d38[Random() & 7]) & 0x1f;
             e->attackKnockback = (s8)(timerStart - 0x2e - (Random() & 7));
             e->iframes = 0xfc;
             if (!(playerKeysPrev[e->contactedEntity->type] & 0x1000) && e->type == 1) {

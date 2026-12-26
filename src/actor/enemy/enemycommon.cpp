@@ -53,7 +53,7 @@ BOOL EnemyInit(Entity *e) {
     if (e->speed == 0) {
         e->speed = row[5];
     }
-    e->poseId = (u8)row[6];
+    e->hitType = (u8)row[6];
     e->collisionMask = row[7];
     e->animIndex = 0;
     UpdateSpriteForCollisionLayer(e);
@@ -258,7 +258,7 @@ void EmBossDropRupee(Entity *e, u8 kind, s16 offsetX, s16 offsetY) {
     }
     row = &data_020d41b0[kind * 4];
     column = Random() & 3;
-    dropDirection = ((e->baseDirection ^ 0x10) - 3) & 0x1f;
+    dropDirection = ((e->knockbackDirection ^ 0x10) - 3) & 0x1f;
     for (i = 0; i < 4; i++) {
         Entity *drop = GetSetWork(0, row[column], 1);
         if (drop != NULL) {

@@ -561,7 +561,7 @@ void damageCheck(Entity *e) {
     } else {
         e->parent->health = 0;
     }
-    e->baseDirection = 0;
+    e->knockbackDirection = 0;
     EmBossDropRupee(e, W(e)->unk_74[0]++, 0, 8);
     EnqueueSFX(0x2d);
 }
@@ -696,9 +696,9 @@ void em31_damage(Entity *e) {
     u8 contact = e->contactFlags;
     u8 offset = contact - 0x84;
     if (offset <= 0x9e) {
-        e->direction = e->baseDirection;
-        if (e->baseDirection & 0xf) {
-            SPRITE_BIT2(e)->bit2 = ((e->baseDirection >> 4) ^ 1) & 1;
+        e->direction = e->knockbackDirection;
+        if (e->knockbackDirection & 0xf) {
+            SPRITE_BIT2(e)->bit2 = ((e->knockbackDirection >> 4) ^ 1) & 1;
         }
         e->speed = 0x480;
         u8 value;

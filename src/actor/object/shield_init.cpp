@@ -19,7 +19,7 @@ void shieldInit(Entity *e) {
     e->hurtType = 1;
     e->attackDamage = 0;
     e->attackKnockback = 0xc;
-    e->poseId = 0x12;
+    e->hitType = 0x12;
     CopyPosition(e, owner);
     e->tileLo = owner->tileLo;
     e->spriteSettings.tileHi = owner->spriteSettings.tileHi;

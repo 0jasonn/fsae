@@ -18,7 +18,7 @@ void beam_init(Entity *e) {
     e->collisionMask = owner->collisionMask;
     e->hitbox = beam_hitbox;
     e->hurtType = 0x23;
-    e->poseId = 0x46;
+    e->hitType = 0x46;
     e->action++;
     e->speed = 0x380;
     e->tileLo = 0;

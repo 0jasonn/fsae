@@ -67,7 +67,7 @@ void em19_init(Entity *e) {
     health = e->health;
     pose = em19_poseTable[type];
     VARS(Vars_em19, e)->lastHealth = health;
-    e->poseId = pose;
+    e->hitType = pose;
     VARS(Vars_em19, e)->moveTimer = (Random() & 0x1f) + 0x1e;
 }
 
@@ -214,7 +214,7 @@ void em19_atafutainit(Entity *e) {
     e->action = 8;
     e->timer = 0xf;
     e->spriteSettings.draw = 1;
-    e->poseId = 6;
+    e->hitType = 6;
     e->animationState = 2;
     InitAnimationForceUpdate(e, 2);
 }

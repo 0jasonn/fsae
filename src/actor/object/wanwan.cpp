@@ -48,7 +48,7 @@ void wanwan_init(Entity *e) {
         e->attackDamage = 10;
         e->attackKnockback = 15;
         e->hurtType = 0x13;
-        e->poseId = 0x1d;
+        e->hitType = 0x1d;
         e->statusFlags = (owner->statusFlags + 1) & 0x7f;
         e->collisionMask = owner->collisionMask;
         e->hitbox = wanwan_hitbox;

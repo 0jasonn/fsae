@@ -33,7 +33,7 @@ void em21_buttobi(Entity *e) {
     savedDirection = e->direction;
     savedSpeed = e->speed;
     e->speed = 0x280;
-    e->direction = e->baseDirection;
+    e->direction = e->knockbackDirection;
     func_02084828(e);
     e->speed = savedSpeed;
     e->direction = savedDirection;
@@ -132,7 +132,7 @@ void em21_jumpInit(Entity *e) {
     e->speed = 0x180;
     e->zVelocity = 0x1c000;
     e->statusFlags |= 0x80;
-    e->poseId = 0x33;
+    e->hitType = 0x33;
     anim = (e->direction >> 3) + 8;
     InitAnimationForceUpdate(e, anim);
     MizupochaSet(e);
@@ -148,7 +148,7 @@ void em21_jump(Entity *e) {
     e->timer = 0x10;
     e->speed = 0x80;
     e->statusFlags &= 0x7f;
-    e->poseId = 0x32;
+    e->hitType = 0x32;
     InitAnimationForceUpdate(e, 0xc);
     MizupochaSet(e);
 }

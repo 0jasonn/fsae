@@ -7,7 +7,7 @@ void ObjHippariCheck(Entity *e) {
     if (frameCounter.stopRequest != 0) {
         e->subAction = 6;
     }
-    if (playerWork[e->type2].specialState == 0) {
+    if (playerWork[e->type2].heldObject == 0) {
         e->subAction = 6;
     }
 }

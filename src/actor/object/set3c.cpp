@@ -44,7 +44,7 @@ void set3c_init(Entity *e) {
         e->statusFlags = 9;
         vars->typeBits = ParseTypeBits(e->type);
     }
-    e->poseId = 0x2a;
+    e->hitType = 0x2a;
     e->attackKnockback = 8;
     e->hurtType = 0x38;
     e->collisionMask = 0x21ff;
@@ -72,7 +72,7 @@ void set3c_move(Entity *e) {
         if (e->contactFlags != 0x80) {
             e->knockbackDuration = (Random() & 7) + 0x40;
         }
-        e->direction = e->baseDirection;
+        e->direction = e->knockbackDirection;
         e->iframes = 0;
         e->speed = 0x400;
         EnqueueSFX(0x8c);

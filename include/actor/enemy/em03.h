@@ -10,7 +10,7 @@ typedef struct Vars_02038544 {
     /* 68 */ u8 unk_68[4];
     /* 6c */ u16 unk_6c;
     /* 6e */ u8 unk_6e[0xe];
-    /* 7c */ u8 savedUnk3f; // unk_3f value that em05_stop restores
+    /* 7c */ u8 savedHitType; // hitType that em05_stop restores
     /* 7d */ u8 initHealth; // health when the actor was spawned
 } Vars_02038544;
 #define V(e) VARS(Vars_02038544, e)

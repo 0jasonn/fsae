@@ -22,7 +22,7 @@ void set11_init(Entity *e) {
     e->statusFlags = 0xd8;
     *(u8 *)&e->attackKnockback = 0xf4;
     e->hurtType = 0x35;
-    e->poseId = 0xd;
+    e->hitType = 0xd;
     e->hitbox = data_020d9f66;
     e->collisionMask = 0x7ff;
     e->action++;

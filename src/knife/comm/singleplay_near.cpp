@@ -167,7 +167,7 @@ void Knife_Single_SinglePlay_UpdateNear(void *self, SpWorkPair *pair) {
             sp->unk_0a = 0x10;
             sp->unk_24 = *(u16 *)(data_0211b298 + 0x2a);
             sp->unk_26 = pair->entity0->knockbackDuration;
-            sp->unk_28 = pair->entity0->baseDirection;
+            sp->unk_28 = pair->entity0->knockbackDirection;
         }
         break;
     case 2:
@@ -180,7 +180,7 @@ void Knife_Single_SinglePlay_UpdateNear(void *self, SpWorkPair *pair) {
             sp->unk_0a = 0x10;
             sp->unk_24 = *(u16 *)(data_0211b298 + 0x34);
             sp->unk_26 = pair->entity0->knockbackDuration;
-            sp->unk_28 = pair->entity0->baseDirection;
+            sp->unk_28 = pair->entity0->knockbackDirection;
         }
         if (pair->entity1->contactedEntity != NULL && pair->entity1->contactedEntity->objKind == 6 &&
             (pair->entity1->contactedEntity->objId == 0x11 || pair->entity1->contactedEntity->objId == 0x35)) {
@@ -286,7 +286,7 @@ void Knife_Single_SinglePlay_UpdateNear(void *self, SpWorkPair *pair) {
         SP_LOG_LIST(sp)->Initialize();
         sp->unk_0a = 2;
         pair->entity1->knockbackDuration = sp->unk_26;
-        pair->entity1->baseDirection = sp->unk_28;
+        pair->entity1->knockbackDirection = sp->unk_28;
         break;
     case 17: {
         KeyList keyTable = data_020ddb40;
@@ -377,7 +377,7 @@ void Knife_Single_SinglePlay_UpdateNear(void *self, SpWorkPair *pair) {
             Knife_Single_SinglePlay_SinglePlayWork_PlayerChange(pair);
             Knife_Single_SinglePlay_InitializeFormation(self);
             sp->keysOn = 0;
-            pair->player1->specialState = 0;
+            pair->player1->heldObject = 0;
             pair->player1->unk_3d = 0;
         } else {
             pair->player1->velX = 0;

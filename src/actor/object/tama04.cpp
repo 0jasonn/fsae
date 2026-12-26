@@ -45,7 +45,7 @@ void tama04_damage(Entity *e) {
         PutObjWork(e);
         return;
     }
-    e->direction = e->baseDirection;
+    e->direction = e->knockbackDirection;
     tama04_hajikiInit(e);
 }
 

@@ -53,7 +53,7 @@ extern "C" int func_0207c648(Entity *e) {
         rec += 5;
     }
     e->speed = rec[0];
-    e->poseId = (u8)rec[1];
+    e->hitType = (u8)rec[1];
     e->collisionMask = rec[2];
     e->animIndex = 0;
     UpdateSpriteForCollisionLayer(e);

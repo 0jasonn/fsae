@@ -17,7 +17,7 @@ void tama11_move0(Entity *e) {
     if ((e->contactFlags & 0x80) != 0) {
         if ((u8)(e->contactFlags - 0x84) <= 0x87) {
             if (KnifeApp_isWirelessMode(KnifeApp_getInstance()) != 0 || e->type == 0) {
-                direction = e->baseDirection;
+                direction = e->knockbackDirection;
             } else {
                 direction = CalculateDirectionToEntity(e, e->parent);
             }
@@ -55,7 +55,7 @@ void tama11_move1(Entity *e) {
                 e->spriteSettings.palette = tama11_spriteTable[e->spriteSettings.palette][roll];
                 e->spriteSettings.basePalette = e->spriteSettings.palette;
                 if (KnifeApp_isWirelessMode(KnifeApp_getInstance()) || Knife_Single_SinglePlay_GetInstance()[1] != 0) {
-                    e->direction = e->baseDirection;
+                    e->direction = e->knockbackDirection;
                 } else {
                     e->direction = CalculateDirectionToEntity(e, playerWork[e->spriteSettings.basePalette - 7].entity);
                 }
@@ -63,7 +63,7 @@ void tama11_move1(Entity *e) {
                 e->action = 1;
                 e->type2 |= 2;
                 if (KnifeApp_isWirelessMode(KnifeApp_getInstance())) {
-                    e->direction = e->baseDirection;
+                    e->direction = e->knockbackDirection;
                 } else {
                     e->direction = CalculateDirectionToEntity(e, e->parent);
                 }

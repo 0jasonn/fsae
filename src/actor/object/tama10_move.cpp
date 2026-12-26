@@ -27,7 +27,7 @@ void tama10_move(Entity *e) {
             child = GetTamaWork(0x11);
             if (child != NULL) {
                 child->type2 = 3;
-                child->direction = e->baseDirection;
+                child->direction = e->knockbackDirection;
                 child->parent = e->parent;
                 ObjPosCopy(e, child);
                 EnqueueSFX(0xb4);

@@ -132,8 +132,8 @@ void PlWorkReset(void) {
             player->unk_01 = 0;
             player->jumpStatus = 0;
             player->shieldStatus = 0;
-            player->inUse = 0;
-            player->specialState = 0;
+            player->attackStatus = 0;
+            player->heldObject = 0;
             player->pushTimer = 0;
             player->bindFlags = 0;
             player->motionId = 0;
@@ -226,8 +226,8 @@ void PlWeaponFireCheck(Entity *e) {
         return;
     }
     e->contactedEntity->contactFlags = (e->contactedEntity->contactFlags & 0x7f) | 0x40;
-    e->poseId = 0xe;
-    e->contactedEntity->poseId = 0xe;
+    e->hitType = 0xe;
+    e->contactedEntity->hitType = 0xe;
     dx = e->x.WORD - e->contactedEntity->x.WORD;
     dy = e->y.WORD - e->contactedEntity->y.WORD;
     shot = GetObjWork();
@@ -249,7 +249,7 @@ void PlayerTrans(void) {
 
     for (i = 0; i < gameState.playerCount; i++) {
         playerWork[i].entity->y.HALF.HI += playerWork[i].yOffset;
-        if ((u8)(playerWork[i].specialState + 0xfd) <= 1) {
+        if ((u8)(playerWork[i].heldObject + 0xfd) <= 1) {
             if (*(Entity **)&playerWork[i].entity->unk_6c[0] != 0 && (*(Entity **)&playerWork[i].entity->unk_6c[0])->child != 0) {
                 PlLiftSync(playerWork[i].entity);
             }
@@ -290,7 +290,7 @@ void PlLiftSync(Entity *lift) {
     }
     carried->z.HALF.HI += offsets[frame + 1];
     carried->y.WORD = lift->y.WORD + 1;
-    if (playerWork[lift->type].specialState == 4) {
+    if (playerWork[lift->type].heldObject == 4) {
         carried->spriteSettings.drawList = lift->spriteSettings.drawList;
         ObjLiftPrioCheck(carried);
         if ((carried->carryFlags & 0xf) != 2) {

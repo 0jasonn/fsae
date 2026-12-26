@@ -18,24 +18,24 @@ void em17_normal(Entity *e) {
     em17_actionTable[e->action](e);
 }
 
-// Knockback: a hit on a lifted object starts the lift-throw (action 4, poseId 0x26) and plays sound 0x238, a hit
-// with poseId 0x26 gives invincibility and plays sound 0x60, a hit with poseId 7 plays sound 4.
+// Knockback: a hit on a lifted object starts the lift-throw (action 4, hitType 0x26) and plays sound 0x238, a hit
+// with hitType 0x26 gives invincibility and plays sound 0x60, a hit with hitType 7 plays sound 4.
 void em17_damage(Entity *e) {
     if (e->contactFlags != 0x93) {
-        if (e->poseId == 0x25 && e->contactFlags >= 0x84) {
+        if (e->hitType == 0x25 && e->contactFlags >= 0x84) {
             e->action = 4;
             e->zVelocity = 0x10000;
-            e->poseId = 0x26;
+            e->hitType = 0x26;
             e->attackKnockback = 4;
             e->hitbox = em17_hitboxLift;
             e->animationState = 1;
             InitAnimationForceUpdate(e, 1);
             EnqueueSFX(0x238);
-        } else if (e->poseId == 0x26 && e->contactFlags != 0x80) {
+        } else if (e->hitType == 0x26 && e->contactFlags != 0x80) {
             e->iframes = 0xfa;
             e->knockbackDuration = 0x20;
             EnqueueSFX(0x60);
-        } else if (e->poseId == 7 && e->contactFlags >= 0x84) {
+        } else if (e->hitType == 7 && e->contactFlags >= 0x84) {
             EnqueueSFX(4);
         }
     }
@@ -62,12 +62,12 @@ typedef struct Vars_em17_2 {
 // ReflectDirection as the direction and is stored back into the base direction.
 void em17_buttobi(Entity *e) {
     func_02084788(e);
-    if (e->poseId != 0x26) {
+    if (e->hitType != 0x26) {
         return;
     }
-    e->direction = e->baseDirection;
+    e->direction = e->knockbackDirection;
     ReflectDirection(e, e->wallFlags);
-    e->baseDirection = e->direction;
+    e->knockbackDirection = e->direction;
 }
 
 // Init: sprite priority, the status flags, the hitbox, timer 1, action 1 and animation 0.
@@ -166,7 +166,7 @@ void em17_lift_throw(Entity *e) {
     e->speed = 0x180;
     e->zVelocity = 0;
     e->statusFlags |= 0x80;
-    e->poseId = 7;
+    e->hitType = 7;
     e->attackKnockback = 0xc;
     e->iframes = 0xf8;
     e->hitbox = em17_throwHitbox;
@@ -196,7 +196,7 @@ void em17_batabata(Entity *e) {
     UpdateAnimationSingleFrame(e);
     if (e->wallFlags & em17_wallMaskTable[e->direction >> 3]) {
         V(e)->field70.liftFlag = 1;
-        e->poseId = 0x26;
+        e->hitType = 0x26;
         e->attackKnockback = 4;
         e->animationState = 5;
         InitAnimationForceUpdate(e, 5);
@@ -212,7 +212,7 @@ void em17_batabata(Entity *e) {
     e->action = 1;
     e->timer = 1;
     e->speed = 0x100;
-    e->poseId = 0x25;
+    e->hitType = 0x25;
     e->attackKnockback = 0xc;
     e->hitbox = em17_hitbox;
     e->animationState = 0;
@@ -294,7 +294,7 @@ int buruburu(Entity *e) {
             e->action = 7;
             e->carryFlags = 0;
             e->statusFlags |= 0x80;
-            e->poseId = 0x25;
+            e->hitType = 0x25;
             e->attackKnockback = 0xc;
             e->hitbox = em17_hitboxLift;
             e->animationState = 7;

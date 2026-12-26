@@ -23,12 +23,12 @@ void Sword(Entity *e) {
 
 // sword_init (0x0207af94): the chained store contactFlags = iframes = knockbackDuration = 0 gives the ROM store/load order.
 
-// sword_init, 0x0207af94. Creates the sword of a player: removed at once unless the player is in use (or has bit 0x20 of
-// unk_02 set); otherwise copies the look of the owner, allocates the hitbox and runs the first update.
+// sword_init, 0x0207af94. Creates the sword of a player: removed at once unless the player uses an item (or does the
+// jump attack); otherwise copies the look of the owner, allocates the hitbox and runs the first update.
 void sword_init(Entity *e) {
     Entity *owner = playerWork[e->type].entity;
 
-    if (playerWork[e->type].inUse != 0 || (playerWork[e->type].jumpStatus & 0x20)) {
+    if (playerWork[e->type].attackStatus != 0 || (playerWork[e->type].jumpStatus & 0x20)) {
         playerWork[e->type].weapon = e;
         playerWork[e->type].magnetFlags &= 2;
         e->spriteSettings.draw = 1;
@@ -39,7 +39,7 @@ void sword_init(Entity *e) {
         e->collisionMask = owner->collisionMask;
         e->hitbox = zMalloc(8);
         e->hurtType = 4;
-        e->poseId = 3;
+        e->hitType = 3;
         e->contactFlags = e->iframes = e->knockbackDuration = 0;
         e->action++;
         e->tileLo = owner->tileLo;
@@ -76,7 +76,7 @@ void sword_move(Entity *e) {
         PutObjWork(e);
         return;
     }
-    if (playerWork[e->type].inUse == 0) {
+    if (playerWork[e->type].attackStatus == 0) {
         playerWork[e->type].weapon = NULL;
         playerWork[e->type].actionFlags = 0;
         RemoveCheckSlot(e);
@@ -84,7 +84,7 @@ void sword_move(Entity *e) {
         PutObjWork(e);
         return;
     }
-    if (playerWork[e->type].inUse & 0x80) {
+    if (playerWork[e->type].attackStatus & 0x80) {
         SoundReqClipped(owner, 0x14);
     }
     if (playerWork[e->type].actionFlags != 0) {
@@ -143,7 +143,7 @@ void kabutowari(Entity *e) {
         zFree((void *)e->hitbox);
         PutObjWork(e);
     }
-    if (playerWork[e->type].inUse == 0) {
+    if (playerWork[e->type].attackStatus == 0) {
         goto clear_c3;
     }
     if (playerWork[e->type].jumpStatus != 0) {
@@ -204,11 +204,11 @@ void sword_plsync(Entity *e, Entity *other) {
                 e->contactedEntity->objId == 0x2d) {
             } else {
                 other->iframes = e->iframes;
-                other->baseDirection = e->baseDirection;
+                other->knockbackDirection = e->knockbackDirection;
                 other->knockbackDuration = e->knockbackDuration;
             }
             e->knockbackDuration = 0;
-            e->baseDirection = 0;
+            e->knockbackDirection = 0;
             e->iframes = 0;
         }
         if (playerWork[e->type].actionFlags != 0) {
@@ -246,7 +246,7 @@ void sword_plsync(Entity *e, Entity *other) {
                 }
                 if (!(playerWork[e->type].actionFlags & 0xc0)) {
                     playerWork[e->type].actionFlags = 0;
-                    playerWork[e->type].inUse = 0;
+                    playerWork[e->type].attackStatus = 0;
                     playerWork[e->type].weapon = NULL;
                     RemoveCheckSlot(e);
                     zFree((void *)e->hitbox);

@@ -137,7 +137,7 @@ void em0f_flight(Entity *e) {
     }
     e->action = 4;
     e->timer = 0x32;
-    e->poseId = 1;
+    e->hitType = 1;
     InitAnimationForceUpdate(e, 0);
 }
 
@@ -494,7 +494,7 @@ void darumaMgr(Entity *e) {
                 e->spriteSettings.oamPriority = 2;
                 e->spriteSettings.drawList = 2;
                 e->action = 0x10;
-                e->poseId = 0x1a;
+                e->hitType = 0x1a;
                 vars->homingTimer = 0xf0;
                 vars->darumaMode = 0;
                 e->drawFlags.sortPriority = 2;

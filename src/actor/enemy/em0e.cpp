@@ -82,7 +82,7 @@ void em0e_type0_nop(Entity *e) {
 
 void type0_motiage(Entity *e) {
     ObjHippariCheck(e);
-    if (playerWork[e->type2].specialState == 0) {
+    if (playerWork[e->type2].heldObject == 0) {
         e->subAction = 6;
     }
     em0e_type0_motiageStates[e->subAction - 5](e);
@@ -92,14 +92,14 @@ void motiage0_move(Entity *e) {
     PlayerData *player = &playerWork[e->type2];
     Entity *playerEntity = player->entity;
 
-    if (player->specialState != 0) {
+    if (player->heldObject != 0) {
         VARS(Vars_Em0e, e->parent)->partFlags |= (u8)((e->type2 + 4) & 0xff);
         if (playerEntity->frame != 0) {
             if ((playerEntity->animationState & 2) == 0) {
-                player->specialState = 0;
+                player->heldObject = 0;
                 playerEntity->iframes = 0xfe;
                 playerEntity->knockbackDuration = 2;
-                playerEntity->baseDirection = (playerEntity->animationState ^ 4) << 2;
+                playerEntity->knockbackDirection = (playerEntity->animationState ^ 4) << 2;
                 VARS(Vars_Em0e, e->parent)->partFlags &= 0xf0;
             } else if (playerEntity->animationState == 2) {
                 VARS(Vars_Em0e, e->parent)->partFlags |= 8;
@@ -141,14 +141,14 @@ void motiage1_move(Entity *e) {
     PlayerData *player = &playerWork[e->type2];
     Entity *playerEntity = player->entity;
 
-    if (player->specialState != 0) {
+    if (player->heldObject != 0) {
         VARS(Vars_Em0e, e->parent)->partFlags |= (u8)(((e->type2 + 4) << 4) & 0xff);
         if (playerEntity->frame != 0) {
             if ((playerEntity->animationState & 2) == 0) {
-                player->specialState = 0;
+                player->heldObject = 0;
                 playerEntity->iframes = 0xfe;
                 playerEntity->knockbackDuration = 2;
-                playerEntity->baseDirection = (playerEntity->animationState ^ 4) << 2;
+                playerEntity->knockbackDirection = (playerEntity->animationState ^ 4) << 2;
                 VARS(Vars_Em0e, e->parent)->partFlags &= 0x0f;
             } else if (playerEntity->animationState == 6) {
                 VARS(Vars_Em0e, e->parent)->partFlags |= 0x80;

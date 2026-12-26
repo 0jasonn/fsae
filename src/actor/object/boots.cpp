@@ -44,7 +44,7 @@ void boots_init(Entity *e) {
         e->attackKnockback = 6;
         e->collisionMask = 0x600;
         e->hurtType = 0x10;
-        e->poseId = 3;
+        e->hitType = 3;
         e->hitbox = zMalloc(8);
         CopyPosition(e, owner);
         AddCheckSlot(e);

@@ -268,7 +268,7 @@ BOOL movecheck(Entity *e) {
         if (playerWork[e->type].statusFlags & 0x100) {
             return FALSE;
         }
-        if (playerWork[e->type].specialState == 1) {
+        if (playerWork[e->type].heldObject == 1) {
             return FALSE;
         }
         return e->action != 6;

@@ -19,7 +19,7 @@ void throw_move(Entity *e) {
             PutObjWork(e);
             return;
         }
-        if (playerWork[type].specialState != 0 && player->unk_6c[5] == 0) {
+        if (playerWork[type].heldObject != 0 && player->unk_6c[5] == 0) {
             return;
         }
         throwinit(e);

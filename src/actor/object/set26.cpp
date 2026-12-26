@@ -31,7 +31,7 @@ void itemget_type0_init(Entity *e) {
     e->action = action + 1;
     e->statusFlags = 0x89;
     e->hurtType = 0x38;
-    e->poseId = 0x45;
+    e->hitType = 0x45;
     e->hitbox = itemget_type0_hitbox;
     e->collisionMask = 0xaa;
 }

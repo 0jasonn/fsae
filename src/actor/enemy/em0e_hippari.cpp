@@ -30,7 +30,7 @@ void type2_damage(Entity *e) {
             e->action++;
             e->z.HALF.HI = -10;
             e->zVelocity = 0x12000;
-            e->poseId = 0x19;
+            e->hitType = 0x19;
             e->attackKnockback = 2;
             e->iframes = e->iframes << 1;
             e->knockbackDuration = 0;
@@ -102,7 +102,7 @@ void em0e_type2_init(Entity *e) {
 
 void em0e_type2_move(Entity *e) {
     if (e->animationState == 2) {
-        e->poseId = 0x18;
+        e->hitType = 0x18;
         e->hitbox = (const void *)em0e_template[38];
         e->animationState = 0;
         InitAnimationForceUpdate(e, 0);
@@ -192,12 +192,12 @@ void type2_piyori(Entity *e) {
         }
     } else {
         player = &playerWork[vars->partFlags & 3];
-        player->specialState = 0;
-        player->entity->baseDirection = 0x18;
+        player->heldObject = 0;
+        player->entity->knockbackDirection = 0x18;
         player->entity->knockbackDuration = 8;
         player = &playerWork[(vars->partFlags >> 4) & 3];
-        player->specialState = 0;
-        player->entity->baseDirection = 8;
+        player->heldObject = 0;
+        player->entity->knockbackDirection = 8;
         player->entity->knockbackDuration = 8;
     }
 }
@@ -269,8 +269,8 @@ void hippariCheck(Entity *e) {
         if (diff == 0) {
             return;
         }
-        playerWork[idx1].specialState = 0;
-        puller1->baseDirection = 0x18;
+        playerWork[idx1].heldObject = 0;
+        puller1->knockbackDirection = 0x18;
         puller1->knockbackDuration = em0e_pullStrengthTable[diff >> 2];
         puller1->iframes = -em0e_pullStrengthTable[diff >> 2];
         e->x.HALF.HI = vars->body0->x.HALF.HI;
@@ -297,8 +297,8 @@ void hippariCheck(Entity *e) {
         if (diff == 0) {
             return;
         }
-        playerWork[idx2].specialState = 0;
-        puller2->baseDirection = 8;
+        playerWork[idx2].heldObject = 0;
+        puller2->knockbackDirection = 8;
         puller2->knockbackDuration = em0e_pullStrengthTable[diff >> 2];
         puller2->iframes = -em0e_pullStrengthTable[diff >> 2];
         e->x.HALF.HI = vars->motiage1->x.HALF.HI;

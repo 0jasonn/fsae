@@ -20,7 +20,7 @@ int magneCheck(Entity *e) {
     Entity *dust;
     u8 i;
 
-    if (e->action == 0 || e->poseId == 6) {
+    if (e->action == 0 || e->hitType == 6) {
         return 0;
     }
     slot = Random() % gameState.playerCount;
@@ -66,7 +66,7 @@ int magneCheck(Entity *e) {
                             e->action = 7;
                             e->timer = 0x5a;
                             e->zVelocity = 0x18000;
-                            e->poseId = 6;
+                            e->hitType = 6;
                             InitAnimationForceUpdate(e, e->animationState + 4);
                             dust = GetEnemyWork(0x20);
                             if (dust != NULL) {

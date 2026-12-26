@@ -58,7 +58,7 @@ void pot_remove(Entity *e) {
 void pot_throw_throw(Entity *e) {
     if (e->contactFlags & 0x80) {
         if (e->contactedEntity->objKind == 1 && playerWork[e->contactedEntity->type].statusFlags == 0 &&
-            playerWork[e->contactedEntity->type].specialState == 0 &&
+            playerWork[e->contactedEntity->type].heldObject == 0 &&
             playerWork[e->contactedEntity->type].swimState == 0) {
             if (KnifeApp_isWirelessMode(KnifeApp_getInstance())) {
                 u8 playerIndex;
@@ -103,8 +103,8 @@ void throw_delete(Entity *e) {
 
 // throw_hold (0x0205f0b4): hold check.
 void throw_hold(Entity *e) {
-    // PlayerData.specialState of the player that holds the pot: nonzero means it is still held
-    if (playerWork[e->type2].specialState != 0) {
+    // PlayerData.heldObject of the player that holds the pot: nonzero means it is still held
+    if (playerWork[e->type2].heldObject != 0) {
         return;
     }
     throw_holdoff(e);

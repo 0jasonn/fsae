@@ -48,7 +48,7 @@ void em10_awake(Entity *e) {
     if (e->frame == 2) {
         e->frame = 0;
         e->collisionMask = 0x21ff;
-        e->poseId = 0x1c;
+        e->hitType = 0x1c;
         e->hitbox = em10_awakeHitbox;
         attreset(e);
         return;
@@ -135,7 +135,7 @@ void em10_sleep(Entity *e) {
         }
         e->frame = 0;
         e->collisionMask = 0x2055;
-        e->poseId = 1;
+        e->hitType = 1;
         e->hitbox = em10_hitbox;
         attset(e);
         return;

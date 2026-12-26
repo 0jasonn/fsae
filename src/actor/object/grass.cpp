@@ -25,7 +25,7 @@ void grass_throw_init(Entity *e) {
     bg = (BG_BUFF_ *)GetBgBuffAdrs(e->layer);
     e->hitbox = grass_hitbox;
     e->statusFlags = 0x89;
-    e->poseId = 1;
+    e->hitType = 1;
     e->collisionMask = playerWork[e->type2].entity->collisionMask & 0x55;
     cell = MAP_CELL_INDEX(e->x.HALF.HI, e->y.HALF.HI);
     bg->screen[cell] = v->savedCell;

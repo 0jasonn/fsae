@@ -11,7 +11,7 @@ void tenka(Entity *e) {
     e->action = 4;
     e->iframes = 0xfc;
     VBD(e)->dying = 1;
-    e->poseId = 0x11;
+    e->hitType = 0x11;
     e->zVelocity = 0x20000;
     e->collisionMask = 0x21ff;
     VBD(e)->dyingTimer = 0xf0;
@@ -68,7 +68,7 @@ int purupuru(Entity *e) {
             e->carryFlags = 0;
             e->iframes = 0xfc;
             e->attackKnockback = 0xc;
-            e->poseId = 0x10;
+            e->hitType = 0x10;
             e->collisionMask = 0x31ff;
             em08_seqSet(e, 0);
             e->groundFxOffsetY = 2;
@@ -88,7 +88,7 @@ int purupuru(Entity *e) {
 void piyoriSet(Entity *e) {
     e->action = 3;
     e->attackKnockback = 3;
-    e->poseId = 0x47;
+    e->hitType = 0x47;
     e->collisionMask = 0x31ff;
     em08_seqSet(e, 4);
     e->groundFxOffsetY = 2;
@@ -119,8 +119,8 @@ void em09_normal(Entity *e) {
 }
 
 void em09_damage(Entity *e) {
-    if (e->poseId == 0x14) {
-        e->poseId = 0x13;
+    if (e->hitType == 0x14) {
+        e->hitType = 0x13;
         e->hitbox = em09_hurtHitbox;
         e->statusFlags &= 0x7f;
         e->tileLo = VBT(e)->savedAttr;

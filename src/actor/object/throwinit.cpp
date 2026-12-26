@@ -45,7 +45,7 @@ void throwinit(Entity *e) {
         e->attackKnockback = 0xc;
         e->hurtType = 0x17;
         e->statusFlags = player->statusFlags;
-        e->poseId = 1;
+        e->hitType = 1;
         AddCheckSlot(e);
     } else {
         func_02089988(&playerWork[e->type]);

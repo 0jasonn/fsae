@@ -22,7 +22,7 @@ void set23_init(Entity *e) {
     e->drawFlags.sortPriority = 0;
     e->statusFlags = 9;
     e->hurtType = 0x38;
-    e->poseId = 1;
+    e->hitType = 1;
     e->hitbox = set23_hitbox;
     e->collisionMask = 0xaa;
     e->animationState = (e->type2 & 0xe0) >> 5;

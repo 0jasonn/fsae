@@ -12,10 +12,10 @@ void shieldMove(Entity *e) {
 
     if (owner->iframes == 0 || owner->iframes == 0x81) {
         owner->iframes = e->iframes;
-        owner->baseDirection = e->baseDirection;
+        owner->knockbackDirection = e->knockbackDirection;
         owner->knockbackDuration = e->knockbackDuration;
         e->knockbackDuration = 0;
-        e->baseDirection = 0;
+        e->knockbackDirection = 0;
         e->iframes = 0;
     }
     if (playerWork[e->type].shieldStatus != 0 && e == playerWork[e->type].weapon) {

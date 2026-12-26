@@ -19,7 +19,7 @@ void set3d_init(Entity *e) {
         e->spriteSettings.drawList = 0;
         e->groundFxOffsetY = 4;
         e->speed = 0xaa;
-        e->poseId = 1;
+        e->hitType = 1;
         e->hurtType = 0x3f;
         e->statusFlags = 0xd9;
         e->hitbox = data_02115864;

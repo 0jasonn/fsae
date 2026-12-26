@@ -24,7 +24,7 @@ void em16_damage(Entity *e) {
         if (e->child != NULL) {
             e->child->parent = NULL;
         }
-        e->direction = ((e->baseDirection ^ 0x10) + 4) & 0x18;
+        e->direction = ((e->knockbackDirection ^ 0x10) + 4) & 0x18;
         e->animationState = e->direction >> 3;
         InitAnimationForceUpdate(e, em16_animTable[e->animationState]);
     }

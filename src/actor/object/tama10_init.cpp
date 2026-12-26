@@ -21,7 +21,7 @@ void tama10_init(Entity *e) {
         InitAnimationForceUpdate(e, 0);
         break;
     default:
-        e->poseId = 0x43;
+        e->hitType = 0x43;
         if (e->type - 1 == localPlayerIndex) {
             e->spriteSettings.palette = e->type + 6;
             e->spriteSettings.basePalette = e->spriteSettings.palette;

@@ -499,7 +499,7 @@ void em2c_type1_init_0356bc(Entity *e) {
     e->action = 1;
     e->health = 0xff;
     e->statusFlags &= 0x7f;
-    e->poseId = 0x3f;
+    e->hitType = 0x3f;
     e->hitbox = em2d_type1Hitbox;
 }
 
@@ -661,7 +661,7 @@ void openEndSet(Entity *e) {
     if (other == NULL) {
         return;
     }
-    e->poseId = 0x3f;
+    e->hitType = 0x3f;
     e->hitbox = em2d_openHitbox;
     other->statusFlags |= 0x80;
     InitAnimationForceUpdate(V(e)->petal, 8);
@@ -670,7 +670,7 @@ void openEndSet(Entity *e) {
 
 void closeInit(Entity *e) {
     Entity *other = V(e)->petal;
-    e->poseId = 0x40;
+    e->hitType = 0x40;
     e->hitbox = em2d_closeHitbox;
     if (other != NULL) {
         other->statusFlags &= 0x7f;

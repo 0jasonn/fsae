@@ -69,11 +69,11 @@ typedef struct OBJ_WORK_ {
     /* 38 */ FixedPoint z; // z
     /* 3c */ u8 statusFlags;
     /* 3d */ u8 iframes;
-    /* 3e */ u8 baseDirection;
-    /* 3f */ u8 poseId;
+    /* 3e */ u8 knockbackDirection; // away from what it touched last (hit routine 0x02083fcc)
+    /* 3f */ u8 hitType; // how it reacts to hits: with the hurtType of the other side it selects the hit_* handler
     /* 40 */ u8 hurtType; // kind of attack: goes to the contactFlags of what it hits
     /* 41 */ u8 contactFlags;
-    /* 42 */ u8 knockbackDuration; // signed, frames of knockback left (along baseDirection)
+    /* 42 */ u8 knockbackDuration; // signed, frames of knockback left (along knockbackDirection)
     /* 43 */ u8 confusedTime; // frames the object stays stunned (0xf0 from the stop hits)
     /* 44 */ u8 attackDamage;
     /* 45 */ u8 health;

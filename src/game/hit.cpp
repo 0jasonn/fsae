@@ -652,7 +652,7 @@ BOOL hit_dengekidamage(Entity *e, Entity *t, u8 mode) {
     HIT_DAMAGE_OBJECT(e)->contactFlags = t->hurtType | 0x80;
     HIT_DAMAGE_OBJECT(e)->iframes = HIT_KNOCKBACK_SIMPLE(*(u8 *)&t->attackKnockback);
     HIT_DAMAGE_OBJECT(e)->knockbackDuration = *(u8 *)&t->attackKnockback;
-    HIT_DAMAGE_OBJECT(e)->baseDirection = mode ^ 0x10;
+    HIT_DAMAGE_OBJECT(e)->knockbackDirection = mode ^ 0x10;
     HIT_DAMAGE_OBJECT(e)->health = decVital(HIT_DAMAGE_OBJECT(e), t);
     func_0208ab50(e);
     if (t->iframes == 0) {

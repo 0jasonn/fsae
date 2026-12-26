@@ -41,7 +41,7 @@ void set55_init(Entity *e) {
     child = e->child;
     e->statusFlags = child->statusFlags | 0x80;
     e->collisionMask = child->collisionMask;
-    e->poseId = 1;
+    e->hitType = 1;
     e->hurtType = 0x3f;
     if (e->type != 0) {
         e->timer = 0x78;

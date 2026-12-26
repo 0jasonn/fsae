@@ -24,8 +24,8 @@ void tama07_guruguru(Entity *e) {
     }
     if (e->subtimer > 0x2d || e->child->iframes != 0) {
         if (e->child->iframes != 0) {
-            e->child->baseDirection = e->child->baseDirection + data_020dcec0[Random() & 1];
-            e->child->baseDirection = e->child->baseDirection & 0x1f;
+            e->child->knockbackDirection = e->child->knockbackDirection + data_020dcec0[Random() & 1];
+            e->child->knockbackDirection = e->child->knockbackDirection & 0x1f;
             if ((s8)e->child->iframes > 0) {
                 e->child->knockbackDuration = e->child->iframes / 2;
             } else {

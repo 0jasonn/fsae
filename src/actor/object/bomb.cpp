@@ -52,7 +52,7 @@ void Bomb(Entity *e) {
                         e->subtimer--;
                         if (e->subtimer == 0) {
                             if (e->action == 2 && e->subAction == 1) {
-                                playerWork[e->type2].specialState = 0;
+                                playerWork[e->type2].heldObject = 0;
                             }
                             FreeAffineSlot(e);
                             e->action = 3;
@@ -107,7 +107,7 @@ void bomb_init(Entity *e) {
     e->attackKnockback = 0xc;
     e->statusFlags = 8;
     e->hitbox = bomb_hitbox;
-    e->poseId = 0xb;
+    e->hitType = 0xb;
     e->tileLo = 0xce;
     e->spriteSettings.tileHi = 3;
     e->spriteSettings.basePalette = 1;
@@ -156,7 +156,7 @@ void bomb_throw_init(Entity *e) {
         e->attackKnockback = 0xc;
         e->statusFlags = 8;
         e->hitbox = bomb_hitbox;
-        e->poseId = 0xb;
+        e->hitType = 0xb;
         e->tileLo = 0xce;
         e->spriteSettings.draw = 1;
         e->spriteSettings.tileHi = 3;

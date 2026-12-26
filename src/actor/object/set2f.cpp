@@ -26,7 +26,7 @@ void Set2f(Entity *e) {
 void set2f_init(Entity *e) {
     e->action++;
     e->statusFlags = 0x89;
-    e->poseId = 0x39;
+    e->hitType = 0x39;
     e->collisionMask = 0x20aa;
     e->hurtType = 0x3f;
     e->hitbox = data_020d8a54;

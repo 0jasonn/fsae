@@ -183,9 +183,9 @@ void em28_attack(Entity *e) {
         return;
     }
     if (e->frame != 0) {
-        e->poseId = 0x3c;
+        e->hitType = 0x3c;
     } else {
-        e->poseId = 0x3b;
+        e->hitType = 0x3b;
     }
 }
 
