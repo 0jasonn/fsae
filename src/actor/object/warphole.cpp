@@ -48,12 +48,12 @@ void warphole_wait(Entity *e) {
         kind = gameState.unk_01;
         if (kind >= 5) {
             if (kind == 5) {
-                func_020845b0(0x6400000 + ((e->unk_53 + 1) << 9), resource + 0x400, 0x100);
+                QueueDma(0x6400000 + ((e->unk_53 + 1) << 9), resource + 0x400, 0x100);
             } else if (kind == 6) {
-                func_020845b0(0x6400000 + ((e->unk_53 + 1) << 9), resource + 0x500, 0x100);
+                QueueDma(0x6400000 + ((e->unk_53 + 1) << 9), resource + 0x500, 0x100);
             }
         } else {
-            func_020845b0(0x6400000 + ((e->unk_53 + 1) << 9), resource + (kind << 8), 0x100);
+            QueueDma(0x6400000 + ((e->unk_53 + 1) << 9), resource + (kind << 8), 0x100);
         }
         e->spriteSettings.b0 = 1;
         e->action = e->action + 1;

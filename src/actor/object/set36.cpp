@@ -24,7 +24,7 @@ void set36_init(Entity *e) {
     e->x.HALF.HI = (e->x.HALF.HI & 0x3f0) + 8;
     e->y.HALF.HI = (e->y.HALF.HI & 0x3f0) + 8;
     v->mapPos = ((e->x.HALF.HI - mapState.originX) >> 4) | (((e->y.HALF.HI - mapState.originY) >> 4) << 6);
-    func_0208366c(0x4000, v->mapPos, e->layer);
+    SetTileIndex(0x4000, v->mapPos, e->layer);
     InitAnimationForceUpdate(e, e->type);
 }
 
@@ -34,7 +34,7 @@ void set36_move(Entity *e) {
     if (GetCellKind(v->mapPos, e->layer) != 0x4008) {
         return;
     }
-    func_0208366c(0x4000, v->mapPos, e->layer);
+    SetTileIndex(0x4000, v->mapPos, e->layer);
     e->action = 2;
     v->unk_78 = 0;
     v->unk_7a = 0;

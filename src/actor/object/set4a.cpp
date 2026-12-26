@@ -20,7 +20,7 @@ void set4a_init(Entity *e) {
     InitAnimationForceUpdate(e, e->animationState >> 1);
     e->unk_5e.b0 = 3;
     e->spriteSettings.b0 = 1;
-    func_02085f98(e, 0x89);
+    SoundReqClipped(e, 0x89);
 }
 
 // Set4a actor, second unit (module set4a). Address -> name:
@@ -33,7 +33,7 @@ extern const s8 data_020d8d00[]; // (dx, dy) pairs for the four directions, inde
 void set4a_move(Entity *e) {
     s32 hitResult;
 
-    hitResult = func_02083d18(e, data_020d8d00[e->animationState], data_020d8d00[e->animationState + 1]);
+    hitResult = GetCollisionDataRelativeToEntity(e, data_020d8d00[e->animationState], data_020d8d00[e->animationState + 1]);
     if (hitResult != 0 && (u32)hitResult < 0x20) {
         PutObjWork(e);
         return;

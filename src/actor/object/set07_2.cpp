@@ -64,7 +64,7 @@ void writeCell(Entity *e) {
         SetCell(e, 0x142, cell + 0xc3);
         break;
     default:
-        if (func_02085ccc(e) != 0) {
+        if (HandleTileHazard(e) != 0) {
             return;
         }
         RewCell(0x136, cell, e->layer);

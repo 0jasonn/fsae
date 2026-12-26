@@ -145,7 +145,7 @@ void stagesel_init(void) {
     GetSetWork(0x46, 0, 0);
     GetSetWork(0x46, 1, 0);
     objMoveFunc();
-    func_020830ec();
+    DrawEntities();
     taskStep++;
     effectState.timer = 0x6a;
     effectState.scrollWork = 8;
@@ -235,7 +235,7 @@ void effect_char_load(u8 index, int mode) {
         *(u32 *)(data_02116720 + 0xcc) = (u32)data_02150fa0 + 0x4000;
         data_02171d58.loadFlags |= 1;
     }
-    func_020845b0(0x6404000, (void *)data_021167c4[index * 2], (u16)data_021167c4[index * 2 + 1]);
+    QueueDma(0x6404000, (void *)data_021167c4[index * 2], (u16)data_021167c4[index * 2 + 1]);
     if (mode == 0) {
         SoundReq(0x80020000);
     }
@@ -374,5 +374,5 @@ void stagesel_demo(void) {
         }
     }
     objMoveFunc();
-    func_020830ec();
+    DrawEntities();
 }

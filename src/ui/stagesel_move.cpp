@@ -33,7 +33,7 @@ void stagesel_move(void) {
                 set_please_wait();
                 stagesel_scroll();
                 objMoveFunc();
-                func_020830ec();
+                DrawEntities();
                 CommFrameUpdate();
                 return;
             }
@@ -47,7 +47,7 @@ void stagesel_move(void) {
         ssel_pause_dialogDisp(0x901, 6, 0);
         stagesel_scroll();
         objMoveFunc();
-        func_020830ec();
+        DrawEntities();
         CommFrameUpdate();
         taskStep = 9;
         taskSubStep = 0;
@@ -116,7 +116,7 @@ void stagesel_move(void) {
         effectState.messageIndex = 0;
         taskStep = 6;
         enemyTypeFlags[localPlayerIndex].flags |= 0xc00;
-        func_020845b0(0x06404000, data_02150fa0, 0x4000);
+        QueueDma(0x06404000, data_02150fa0, 0x4000);
         CommFrameUpdate();
         return;
     }
@@ -127,7 +127,7 @@ void stagesel_move(void) {
         taskSubStep = 0;
         effectState.messageIndex = 0;
         taskStep = 7;
-        func_020845b0(0x06404000, ((u8 (*)[0x4000])data_02150fa0)[1], 0x4000);
+        QueueDma(0x06404000, ((u8 (*)[0x4000])data_02150fa0)[1], 0x4000);
         enemyTypeFlags[localPlayerIndex].flags |= 0x9000;
         CommFrameUpdate();
         return;
@@ -331,6 +331,6 @@ void stagesel_move(void) {
     }
     stagesel_scroll();
     objMoveFunc();
-    func_020830ec();
+    DrawEntities();
     CommFrameUpdate();
 }

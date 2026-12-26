@@ -27,7 +27,7 @@ void set24_move(Entity *e) {
         MoveDir(e);
         e->timer--;
     } else {
-        func_020852ec(e);
+        LinearMoveUpdate(e);
     }
     if (UpdateGravity(e, 0x2400) != 0) {
         e->contactedEntity->spriteSettings.b14 = 0;

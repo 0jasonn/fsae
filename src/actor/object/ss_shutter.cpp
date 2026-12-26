@@ -26,12 +26,12 @@ typedef struct Vars_Shutter {
 
 void ss_init(Entity *e) {
     e->action = 1;
-    e->subtimer = func_02083d4c(SHUTTER_CELL(e), e->layer);
+    e->subtimer = GetCollisionData(SHUTTER_CELL(e), e->layer);
 }
 
 void ss_check(Entity *e) {
     Vars_Shutter *v = VARS(Vars_Shutter, e);
-    int state = func_02083d4c(SHUTTER_CELL(e), e->layer);
+    int state = GetCollisionData(SHUTTER_CELL(e), e->layer);
     u32 link;
 
     if (e->subtimer == state) {
@@ -52,7 +52,7 @@ void ss_wait(Entity *e) {
         return;
     }
     e->action = 1;
-    e->subtimer = func_02083d4c(SHUTTER_CELL(e), e->layer);
+    e->subtimer = GetCollisionData(SHUTTER_CELL(e), e->layer);
     area = e->areaIndex;
     MultiEventSet((u16 *)GetInfoAdrs(area, (u8)v->linkWord), (u8)areaOrigins[area * 2],
                   (u8)areaOriginsY[area * 2], area);

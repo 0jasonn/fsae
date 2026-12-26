@@ -13,7 +13,7 @@
 // Returns 1 when the cell above is solid (and not the 0x4a2 tile), otherwise 0.
 int ObjJumpPrioCheck(Entity *e) {
     if ((e->layer & 0x8000) == 0) {
-        int cell = func_02083c8c(e->x.HALF.HI, (s16)(e->y.HALF.HI - 4), 0x8000);
+        int cell = GetCellKindAtWorldCoords(e->x.HALF.HI, (s16)(e->y.HALF.HI - 4), 0x8000);
         if (cell != 0) {
             if (cell != 0x4a2) {
                 e->spriteSettings.b30 = 2;
@@ -21,8 +21,8 @@ int ObjJumpPrioCheck(Entity *e) {
                 return 1;
             }
         } else {
-            u32 cellBelow = func_02083c8c(e->x.HALF.HI, (s16)(e->y.HALF.HI + 0x10), 0x4000);
-            if (func_02083e54(cellBelow) == 0x4009 || (cellBelow >= 0x109 && cellBelow <= 0x10c)) {
+            u32 cellBelow = GetCellKindAtWorldCoords(e->x.HALF.HI, (s16)(e->y.HALF.HI + 0x10), 0x4000);
+            if (GetActTileForCellKind(cellBelow) == 0x4009 || (cellBelow >= 0x109 && cellBelow <= 0x10c)) {
                 e->spriteSettings.b30 = 2;
                 e->spriteSettings.b14 = e->spriteSettings.b30;
                 return 0;
@@ -55,16 +55,16 @@ int ObjLiftPrioCheck(Entity *e) {
     s32 cell;
 
     if ((e->layer & 0x8000) == 0) {
-        cell = func_02083c8c(e->x.HALF.HI, (s16)(e->y.HALF.HI - 4), 0x8000);
+        cell = GetCellKindAtWorldCoords(e->x.HALF.HI, (s16)(e->y.HALF.HI - 4), 0x8000);
         if (cell != 0) {
             OBJ_LIFT_ACCEPT();
         }
         if (gameState.unk_01 == 5) {
-            cell = func_02083c8c(e->x.HALF.HI, e->y.HALF.HI, e->layer);
+            cell = GetCellKindAtWorldCoords(e->x.HALF.HI, e->y.HALF.HI, e->layer);
             if (cell == 0x264 || cell == 0x273) {
                 OBJ_LIFT_ACCEPT();
             }
-            cell = func_02083c8c(e->x.HALF.HI, (s16)(e->y.HALF.HI - 4), e->layer);
+            cell = GetCellKindAtWorldCoords(e->x.HALF.HI, (s16)(e->y.HALF.HI - 4), e->layer);
             switch (cell) {
             case 0x210:
             case 0x21f:
@@ -79,7 +79,7 @@ int ObjLiftPrioCheck(Entity *e) {
             }
             OBJ_LIFT_REJECT();
         }
-        cell = func_02083c8c(e->x.HALF.HI, (s16)(e->y.HALF.HI - 4), e->layer);
+        cell = GetCellKindAtWorldCoords(e->x.HALF.HI, (s16)(e->y.HALF.HI - 4), e->layer);
         switch (cell) {
         case 0x210:
         case 0x21f:

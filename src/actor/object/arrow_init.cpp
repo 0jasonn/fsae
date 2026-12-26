@@ -60,17 +60,17 @@ void arrow_init(Entity *e) {
             e->hitbox = arrow_hitboxUpDown;
             e->unk_23 = 2;
         }
-        func_02084180(e);
+        AddCheckSlot(e);
         if (e->attackDamage > 3) {
             e->unk_23 += 0xd;
         }
         InitAnimationForceUpdate(e, e->unk_23);
-        func_02085f98(playerWork[e->type].entity, 2);
+        SoundReqClipped(playerWork[e->type].entity, 2);
         e->statusFlags = owner->statusFlags + 1;
         e->unk_5c = owner->unk_5c;
     } else {
         playerWork[e->type].weapon = e;
-        func_0208ab14(e, owner);
+        CopyPosition(e, owner);
         e->attackDamage = 3;
         e->unk_1b = 0x62;
         e->unk_20 = owner->unk_20;

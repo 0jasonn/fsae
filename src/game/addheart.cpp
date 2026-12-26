@@ -68,7 +68,7 @@ s32 AddHeart(Entity *e, s32 amount) {
         gameState.unk_24 = 0;
     } else {
         allOk = 1;
-        func_02085f98(e, 7);
+        SoundReqClipped(e, 7);
         if (gameState.unk_24 == 0) {
             count = gameState.playerCount;
             for (i = 0; i < count; i++) {

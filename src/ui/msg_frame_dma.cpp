@@ -13,10 +13,10 @@ void Knife_msgFrameDma(KNIFE_MSGSYS *msg, u32 bank) {
     msg->unk_e6 = request;
     if (msg->openMode != 2) {
         u8 *frame = KnifeApp_getZeldaResource_08ddcc(KnifeApp_getInstance(), 0x1b6) + bank * 0x100;
-        func_020845b0(0x06015100, frame, 0x100);
+        QueueDma(0x06015100, frame, 0x100);
     } else {
         u8 *frame = KnifeApp_getZeldaResource_08ddcc(KnifeApp_getInstance(), 0x1ba);
-        func_020845b0(0x06014b60, frame, 0x60);
-        func_020845b0(0x06014b60 - 0x80, KnifeApp_getZeldaResource_08ddcc(KnifeApp_getInstance(), 0x1bb) + bank * 0x80, 0x80);
+        QueueDma(0x06014b60, frame, 0x60);
+        QueueDma(0x06014b60 - 0x80, KnifeApp_getZeldaResource_08ddcc(KnifeApp_getInstance(), 0x1bb) + bank * 0x80, 0x80);
     }
 }

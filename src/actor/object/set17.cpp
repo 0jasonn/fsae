@@ -30,7 +30,7 @@ void set17_init(Entity *e) {
     e->unk_40 = 0x36;
     e->hitbox = set17_hitbox;
     e->unk_5c = 0x200;
-    func_02084180(e);
+    AddCheckSlot(e);
     InitAnimationForceUpdate(e, 7);
     SoundReq(0x1d);
 }
@@ -44,7 +44,7 @@ void set17_move(Entity *e) {
         return;
     }
     if (e->frame & 0x80) {
-        func_020841b0(e);
+        RemoveCheckSlot(e);
         PutObjWork(e);
         return;
     }

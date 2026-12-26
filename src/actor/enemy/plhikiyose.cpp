@@ -40,7 +40,7 @@ void plhikiyose(Entity *e) {
                 break;
             }
         case 2:
-            func_020852f8(node, e->speed + 0x80, GetFacingDirection(node, e));
+            LinearMoveDirection(node, e->speed + 0x80, GetFacingDirection(node, e));
             break;
         case 4:
             if (*(u16 *)&node->unk_64[0] != 0) {

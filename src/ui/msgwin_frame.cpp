@@ -86,5 +86,5 @@ void dispString(void) {
         }
         row++;
     }
-    func_020845b0(0x06015200, data_021371a0, 0xe00);
+    QueueDma(0x06015200, data_021371a0, 0xe00);
 }

@@ -78,5 +78,5 @@ void SetInit(Entity *e) {
     e->unk_19 = 1;
     e->unk_23 = 0;
     e->unk_40 = 0x38;
-    func_0208ae78(e);
+    UpdateSpriteForCollisionLayer(e);
 }

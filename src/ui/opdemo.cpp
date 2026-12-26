@@ -789,5 +789,5 @@ void op_title(void) {
     effectState.progress = opTitleState & 0xf;
     opTitleTable[taskSubStep]();
     objMoveFunc();
-    func_020830ec();
+    DrawEntities();
 }

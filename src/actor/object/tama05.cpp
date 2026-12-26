@@ -54,7 +54,7 @@ void tama05_move(Entity *e) {
     Entity *target;
     UpdateAnimationSingleFrame(e);
     func_0208b644(e);
-    func_0208af0c(e);
+    UpdateCollisionLayer(e);
     if (e->type != 3) {
         if ((e->wallFlags & data_02117ba8[e->direction >> 3]) != 0) {
             PutObjWork(e);

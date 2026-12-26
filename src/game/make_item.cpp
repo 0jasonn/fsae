@@ -45,7 +45,7 @@ void make_item_char(void) {
     } else {
         graphics = KnifeApp_getZeldaResource_08ddcc(KnifeApp_getInstance(), 0xa1);
     }
-    func_020845b0(0x6405d00, graphics + *data_020f253c[cockpitState.item], 0x80);
+    QueueDma(0x6405d00, graphics + *data_020f253c[cockpitState.item], 0x80);
 }
 
 // make_item_char_2p (0x02027b44): the same for the second player, index at +0x2c, destination 0x06405d80.
@@ -62,5 +62,5 @@ void make_item_char_2p(void) {
     } else {
         graphics = KnifeApp_getZeldaResource_08ddcc(KnifeApp_getInstance(), 0xa1);
     }
-    func_020845b0(0x6405d80, graphics + *data_020f253c[cockpitState.item2p], 0x80);
+    QueueDma(0x6405d80, graphics + *data_020f253c[cockpitState.item2p], 0x80);
 }

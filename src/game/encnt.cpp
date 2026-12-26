@@ -402,7 +402,7 @@ void encnt_setem(void) {
                     spawned->x.HALF.HI = entry->x;
                     spawned->y.HALF.HI = entry->y;
                     SPAWNV(spawned)->lifeTime = 0x4b0;
-                    func_0208ae30(spawned);
+                    ResolveCollisionLayer(spawned);
                 }
             }
         }
@@ -422,7 +422,7 @@ void encnt_setem(void) {
                 spawned->x.HALF.HI = entry->x;
                 spawned->y.HALF.HI = entry->y;
                 SPAWNV(spawned)->lifeTime = 0x4b0;
-                func_0208ae30(spawned);
+                ResolveCollisionLayer(spawned);
             }
         }
     }

@@ -28,9 +28,9 @@ BOOL Knife_Single_SinglePlay_WarpPartner(void *self, PlayerData *player0, Player
         return FALSE;
     }
     zero = 0;
-    cls = func_02083d18(e0, zero, 3);
+    cls = GetCollisionDataRelativeToEntity(e0, zero, 3);
     if (cls == 0x21 || cls == 0x25) {
-        kind = func_02083c74(e0, zero, 3);
+        kind = GetCellKindRelativeToEntity(e0, zero, 3);
         if (kind - 0x176 == playerWork[e0->type].paletteBits.color) {
             return zero;
         }
@@ -92,9 +92,9 @@ BOOL Knife_Single_SinglePlay_WarpPartnerToTarget(void *self, PlayerData *player0
             || e1->action == 0x12 || player0->motionId == 0x2c1 || player1->motionId == 0x2c1)) {
         return FALSE;
     }
-    cls = func_02083d30(x, y + 3, e0->layer);
+    cls = GetCollisionDataAtWorldCoords(x, y + 3, e0->layer);
     if (cls == 0x21 || cls == 0x25) {
-        kind = func_02083c74(e0, zero, 3);
+        kind = GetCellKindRelativeToEntity(e0, zero, 3);
         if (kind != 0x4016 && kind != 0x4017) {
             return zero;
         }

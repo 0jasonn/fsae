@@ -22,7 +22,7 @@ extern const EntityFunc data_020d8c18[]; // state table indexed by e->action
 extern const u8 data_020d8c04[];     // hitbox of the set3c actor
 
 void Set3c(Entity *e) {
-    if (func_02085ccc(e)) {
+    if (HandleTileHazard(e)) {
         if (e->type2 == 0xff) {
             return;
         }
@@ -83,7 +83,7 @@ void set3c_move(Entity *e) {
             e->speed -= 0x40;
         }
         e->unk_42 = next;
-        if (func_020847dc(e) != 0 && e->direction != vars->lastDirection) {
+        if (ProcessMovement2Reflect(e) != 0 && e->direction != vars->lastDirection) {
             EnqueueSFX(0x8c);
             vars->lastDirection = e->direction;
         }
@@ -111,7 +111,7 @@ int anacheck(Entity *e) {
         x = e->x.WORD + (trigTable[angle] << 11);
         y = e->y.WORD - (trigTable[angle + 0x40] << 11);
         if (GetCellKind(AHEAD_CELL(x, y), e->layer) == 0x4000) {
-            func_0208366c(0x4008, AHEAD_CELL(x, y), e->layer);
+            SetTileIndex(0x4008, AHEAD_CELL(x, y), e->layer);
             if (e->type2 != 0xff) {
                 em12_typeMasks[e->areaIndex] |= flagBits[e->type2];
             }
@@ -124,7 +124,7 @@ int anacheck(Entity *e) {
         x = e->x.WORD + (trigTable[angle] << 11);
         y = e->y.WORD - (trigTable[angle + 0x40] << 11);
         if (GetCellKind(AHEAD_CELL(x, y), e->layer) == 0x4000) {
-            func_0208366c(0x4008, AHEAD_CELL(x, y), e->layer);
+            SetTileIndex(0x4008, AHEAD_CELL(x, y), e->layer);
             if (e->type2 != 0xff) {
                 em12_typeMasks[e->areaIndex] |= flagBits[e->type2];
             }

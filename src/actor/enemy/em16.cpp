@@ -113,7 +113,7 @@ void em16_move(Entity *e) {
     if (!frontCheck(e)) {
         return;
     }
-    if (func_020847a0(e) == 0) {
+    if (ProcessMovement0(e) == 0) {
         newDir = Random() & 0x18;
         if (e->direction == newDir) {
             return;
@@ -195,10 +195,10 @@ void em16_watch(Entity *e) {
     }
 }
 
-// Dash: once the actor is not blocked (func_020847a0 is zero), it turns around and moves with speed 0x80.
+// Dash: once the actor is not blocked (ProcessMovement0 is zero), it turns around and moves with speed 0x80.
 void em16_dush(Entity *e) {
     func_02085990(e);
-    if (func_020847a0(e) != 0) {
+    if (ProcessMovement0(e) != 0) {
         return;
     }
     e->speed = 0x80;
@@ -215,13 +215,13 @@ void kyoroSet(Entity *e) {
     InitAnimationForceUpdate(e, (u8)(e->animationState + 4));
 }
 
-// Returns 1 while the wait timer runs or the direction does not match func_02084ac8(e, 0xc). Otherwise it spawns a
+// Returns 1 while the wait timer runs or the direction does not match CheckPlayerInLine(e, 0xc). Otherwise it spawns a
 // 0x38-byte child (the target, when there is one), starts action 5 and returns 0.
 BOOL frontCheck(Entity *e) {
     Entity *child;
 
     if (V(e)->waitTimer == 0) {
-        if ((u32)(e->direction | 0x80) == func_02084ac8(e, 0xc)) {
+        if ((u32)(e->direction | 0x80) == CheckPlayerInLine(e, 0xc)) {
             child = FindTargetInRange(e, 0x38, 0x38);
             if (child != NULL) {
                 V(e)->target = child;

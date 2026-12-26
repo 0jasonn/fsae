@@ -117,7 +117,7 @@ Entity *ItemSet(Entity *e, u8 id) {
         spawn->y.WORD = e->y.WORD;
         spawn->type = id;
         spawn->layer = e->layer;
-        func_0208ae78(spawn);
+        UpdateSpriteForCollisionLayer(spawn);
     }
     return spawn;
 }

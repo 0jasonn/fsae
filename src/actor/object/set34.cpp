@@ -31,28 +31,28 @@ void set34_init(Entity *e) {
     if (heart_areaCheck(e) != 0) {
         switch (e->type) {
         case 3:
-            func_0208365c(0, (u16)(v->cellIndex + 3), e->layer);
-            func_0208365c(0, (u16)(v->cellIndex + 0x43), e->layer);
-            func_0208365c(0, (u16)(v->cellIndex + 0x83), e->layer);
-            func_0208365c(0, (u16)(v->cellIndex + 0xc0), e->layer);
-            func_0208365c(0, (u16)(v->cellIndex + 0xc1), e->layer);
-            func_0208365c(0, (u16)(v->cellIndex + 0xc2), e->layer);
-            func_0208365c(0, (u16)(v->cellIndex + 0xc3), e->layer);
+            SetCollisionData(0, (u16)(v->cellIndex + 3), e->layer);
+            SetCollisionData(0, (u16)(v->cellIndex + 0x43), e->layer);
+            SetCollisionData(0, (u16)(v->cellIndex + 0x83), e->layer);
+            SetCollisionData(0, (u16)(v->cellIndex + 0xc0), e->layer);
+            SetCollisionData(0, (u16)(v->cellIndex + 0xc1), e->layer);
+            SetCollisionData(0, (u16)(v->cellIndex + 0xc2), e->layer);
+            SetCollisionData(0, (u16)(v->cellIndex + 0xc3), e->layer);
             /* fall through */
         case 2:
-            func_0208365c(0, (u16)(v->cellIndex + 2), e->layer);
-            func_0208365c(0, (u16)(v->cellIndex + 0x42), e->layer);
-            func_0208365c(0, (u16)(v->cellIndex + 0x80), e->layer);
-            func_0208365c(0, (u16)(v->cellIndex + 0x81), e->layer);
-            func_0208365c(0, (u16)(v->cellIndex + 0x82), e->layer);
+            SetCollisionData(0, (u16)(v->cellIndex + 2), e->layer);
+            SetCollisionData(0, (u16)(v->cellIndex + 0x42), e->layer);
+            SetCollisionData(0, (u16)(v->cellIndex + 0x80), e->layer);
+            SetCollisionData(0, (u16)(v->cellIndex + 0x81), e->layer);
+            SetCollisionData(0, (u16)(v->cellIndex + 0x82), e->layer);
             /* fall through */
         case 1:
-            func_0208365c(0, (u16)(v->cellIndex + 1), e->layer);
-            func_0208365c(0, (u16)(v->cellIndex + 0x40), e->layer);
-            func_0208365c(0, (u16)(v->cellIndex + 0x41), e->layer);
+            SetCollisionData(0, (u16)(v->cellIndex + 1), e->layer);
+            SetCollisionData(0, (u16)(v->cellIndex + 0x40), e->layer);
+            SetCollisionData(0, (u16)(v->cellIndex + 0x41), e->layer);
             /* fall through */
         case 0:
-            func_0208365c(0, v->cellIndex, e->layer);
+            SetCollisionData(0, v->cellIndex, e->layer);
             break;
         }
         e->action = 1;
@@ -69,28 +69,28 @@ void set34_move(Entity *e) {
     }
     switch (e->type) {
     case 3:
-        func_0208365c(VARS(Vars_Set34, e)->cellMode, (u16)(VARS(Vars_Set34, e)->cellIndex + 3), e->layer);
-        func_0208365c(VARS(Vars_Set34, e)->cellMode, (u16)(VARS(Vars_Set34, e)->cellIndex + 0x43), e->layer);
-        func_0208365c(VARS(Vars_Set34, e)->cellMode, (u16)(VARS(Vars_Set34, e)->cellIndex + 0x83), e->layer);
-        func_0208365c(VARS(Vars_Set34, e)->cellMode, (u16)(VARS(Vars_Set34, e)->cellIndex + 0xc0), e->layer);
-        func_0208365c(VARS(Vars_Set34, e)->cellMode, (u16)(VARS(Vars_Set34, e)->cellIndex + 0xc1), e->layer);
-        func_0208365c(VARS(Vars_Set34, e)->cellMode, (u16)(VARS(Vars_Set34, e)->cellIndex + 0xc2), e->layer);
-        func_0208365c(VARS(Vars_Set34, e)->cellMode, (u16)(VARS(Vars_Set34, e)->cellIndex + 0xc3), e->layer);
+        SetCollisionData(VARS(Vars_Set34, e)->cellMode, (u16)(VARS(Vars_Set34, e)->cellIndex + 3), e->layer);
+        SetCollisionData(VARS(Vars_Set34, e)->cellMode, (u16)(VARS(Vars_Set34, e)->cellIndex + 0x43), e->layer);
+        SetCollisionData(VARS(Vars_Set34, e)->cellMode, (u16)(VARS(Vars_Set34, e)->cellIndex + 0x83), e->layer);
+        SetCollisionData(VARS(Vars_Set34, e)->cellMode, (u16)(VARS(Vars_Set34, e)->cellIndex + 0xc0), e->layer);
+        SetCollisionData(VARS(Vars_Set34, e)->cellMode, (u16)(VARS(Vars_Set34, e)->cellIndex + 0xc1), e->layer);
+        SetCollisionData(VARS(Vars_Set34, e)->cellMode, (u16)(VARS(Vars_Set34, e)->cellIndex + 0xc2), e->layer);
+        SetCollisionData(VARS(Vars_Set34, e)->cellMode, (u16)(VARS(Vars_Set34, e)->cellIndex + 0xc3), e->layer);
         /* fall through */
     case 2:
-        func_0208365c(VARS(Vars_Set34, e)->cellMode, (u16)(VARS(Vars_Set34, e)->cellIndex + 2), e->layer);
-        func_0208365c(VARS(Vars_Set34, e)->cellMode, (u16)(VARS(Vars_Set34, e)->cellIndex + 0x42), e->layer);
-        func_0208365c(VARS(Vars_Set34, e)->cellMode, (u16)(VARS(Vars_Set34, e)->cellIndex + 0x80), e->layer);
-        func_0208365c(VARS(Vars_Set34, e)->cellMode, (u16)(VARS(Vars_Set34, e)->cellIndex + 0x81), e->layer);
-        func_0208365c(VARS(Vars_Set34, e)->cellMode, (u16)(VARS(Vars_Set34, e)->cellIndex + 0x82), e->layer);
+        SetCollisionData(VARS(Vars_Set34, e)->cellMode, (u16)(VARS(Vars_Set34, e)->cellIndex + 2), e->layer);
+        SetCollisionData(VARS(Vars_Set34, e)->cellMode, (u16)(VARS(Vars_Set34, e)->cellIndex + 0x42), e->layer);
+        SetCollisionData(VARS(Vars_Set34, e)->cellMode, (u16)(VARS(Vars_Set34, e)->cellIndex + 0x80), e->layer);
+        SetCollisionData(VARS(Vars_Set34, e)->cellMode, (u16)(VARS(Vars_Set34, e)->cellIndex + 0x81), e->layer);
+        SetCollisionData(VARS(Vars_Set34, e)->cellMode, (u16)(VARS(Vars_Set34, e)->cellIndex + 0x82), e->layer);
         /* fall through */
     case 1:
-        func_0208365c(VARS(Vars_Set34, e)->cellMode, (u16)(VARS(Vars_Set34, e)->cellIndex + 1), e->layer);
-        func_0208365c(VARS(Vars_Set34, e)->cellMode, (u16)(VARS(Vars_Set34, e)->cellIndex + 0x40), e->layer);
-        func_0208365c(VARS(Vars_Set34, e)->cellMode, (u16)(VARS(Vars_Set34, e)->cellIndex + 0x41), e->layer);
+        SetCollisionData(VARS(Vars_Set34, e)->cellMode, (u16)(VARS(Vars_Set34, e)->cellIndex + 1), e->layer);
+        SetCollisionData(VARS(Vars_Set34, e)->cellMode, (u16)(VARS(Vars_Set34, e)->cellIndex + 0x40), e->layer);
+        SetCollisionData(VARS(Vars_Set34, e)->cellMode, (u16)(VARS(Vars_Set34, e)->cellIndex + 0x41), e->layer);
         /* fall through */
     case 0:
-        func_0208365c(VARS(Vars_Set34, e)->cellMode, VARS(Vars_Set34, e)->cellIndex, e->layer);
+        SetCollisionData(VARS(Vars_Set34, e)->cellMode, VARS(Vars_Set34, e)->cellIndex, e->layer);
         break;
     }
     PutObjWork(e);

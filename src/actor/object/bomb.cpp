@@ -41,7 +41,7 @@ void Bomb(Entity *e) {
                         e->subtimer = 0x50;
                         e->linkedEntity = NULL;
                         *(u32 *)&e->spriteSettings = (*(u32 *)&e->spriteSettings & ~0x300) | 0x200;
-                        func_02085cf8(e);
+                        AllocAffineSlot(e);
                         scrollArgs.data[0] = 0x100;
                         scrollArgs.data[1] = 0x100;
                         scrollArgs.data[2] = 0;
@@ -54,7 +54,7 @@ void Bomb(Entity *e) {
                             if (e->action == 2 && e->subAction == 1) {
                                 playerWork[e->type2].specialState = 0;
                             }
-                            func_02085d34(e);
+                            FreeAffineSlot(e);
                             e->action = 3;
                             e->hitbox = data_020ce4fc;
                             e->unk_2e = 0;
@@ -82,7 +82,7 @@ void Bomb(Entity *e) {
             }
         }
     }
-    func_020857c8(e);
+    DrawEntity(e);
 }
 
 // Bomb actor setup: starts the fuse (timer 0xf0, or 0xf for the immediate types), sets the hitbox, and spawns the
@@ -132,7 +132,7 @@ void bomb_move(Entity *e) {
         e->timer = 0;
         e->subtimer = 1;
     }
-    func_02085ccc(e);
+    HandleTileHazard(e);
 }
 
 // Lifted: forgets the carrier and runs the handler for the current subaction.
@@ -175,7 +175,7 @@ void bomb_throw_init(Entity *e) {
             RegistObjWork(2, child);
         }
     }
-    func_0208ab14(e, tmpl);
+    CopyPosition(e, tmpl);
 }
 
 // Clears the throw flag (unk_2e), set when the bomb is not thrown.

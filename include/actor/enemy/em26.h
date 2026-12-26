@@ -33,7 +33,6 @@ typedef struct UnkStruct_021348cc {
 } UnkStruct_021348cc;
 extern UnkStruct_021348cc em28_claim;
 
-u8 func_02084a30(Entity *e);
 
 void BubbleReset(Entity *e);
 void childInit(Entity *e, Entity *other);

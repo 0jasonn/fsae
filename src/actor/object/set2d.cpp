@@ -26,7 +26,7 @@ void Set2d(Entity *e) {
         if (child != NULL) {
             child->x.WORD = e->x.WORD;
             child->y.WORD = e->y.WORD;
-            func_0208ae30(child);
+            ResolveCollisionLayer(child);
         }
         RewCell((u16)(e->timer + 0x109), (e->x.HALF.HI >> 4) | ((e->y.HALF.HI >> 4) << 6), e->layer);
         AshimotoCheck(e);

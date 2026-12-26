@@ -15,7 +15,7 @@ void tama07_move(Entity *e) {
         tama07_remove(e);
         return;
     }
-    func_0208af0c(e);
+    UpdateCollisionLayer(e);
     if (e->timer == 0x1e) {
         e->statusFlags = e->statusFlags & 0x7f;
     }

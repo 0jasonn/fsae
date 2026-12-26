@@ -289,7 +289,7 @@ void type1_lift(Entity *e) {
 }
 
 void em2c_type1_move(Entity *e) {
-    func_02089524(e);
+    RegisterCarryEntity(e);
     if (V(e)->pushProgress != 0) {
         e->direction = (V(e)->side << 4) + 8;
         MoveDir(e);
@@ -403,7 +403,7 @@ void em2c_leverMove(Entity *e) {
     if (V(e)->pushProgress < 0x30) {
         s16 px = player->x.HALF.HI;
         s16 py = player->y.HALF.HI;
-        func_020852f8(player, 0x40, speed);
+        LinearMoveDirection(player, 0x40, speed);
         if (px == player->x.HALF.HI && py == player->y.HALF.HI) {
             return;
         }
@@ -413,7 +413,7 @@ void em2c_leverMove(Entity *e) {
         } else {
             dist = px - player->x.HALF.HI;
         }
-        func_020852f8(e, dist << 8, speed);
+        LinearMoveDirection(e, dist << 8, speed);
         em2c_setdist(e);
         if (V(e)->pushProgress >= 0x30) {
             V(e)->pushCount = 0;

@@ -12,10 +12,10 @@
 void Em23(Entity *e) {
     if (e->type2 == 0) {
         func_02084700(e);
-        em23_stateTable[func_02084a30(e)](e);
+        em23_stateTable[GetNextFunction(e)](e);
         fuwafuwa(e);
         UpdateAnimationSingleFrame(e);
-        func_0208ae30(e);
+        ResolveCollisionLayer(e);
         e->spriteSettings.b30 = 1;
         e->spriteSettings.b14 = 1;
     } else {
@@ -92,9 +92,9 @@ void em23_wait(Entity *e) {
 
 void em23_move(Entity *e) {
     if ((frameCounter.frame & 7) == 0) {
-        func_02086200(e, GetDirectionToEntity(e, VARS(Vars_em23_aim, e)->aimTarget));
+        TurnDirectionToward(e, GetDirectionToEntity(e, VARS(Vars_em23_aim, e)->aimTarget));
     }
-    func_020847f8(e);
+    ProcessMovement1Reflect(e);
 }
 
 // Functions in this file: em23_vanish (0x0203fc98).

@@ -28,10 +28,10 @@ u8 set53_scrcheck(Entity *e, Entity *other, u8 flag) {
         dir ^= 4;
     }
     idx = (dir + 2) & 6;
-    if (func_02083d18(other, set53_scrcheckOffsets[idx], set53_scrcheckOffsets[idx + 1])) {
+    if (GetCollisionDataRelativeToEntity(other, set53_scrcheckOffsets[idx], set53_scrcheckOffsets[idx + 1])) {
         do {
             idx = (idx + 2) & 6;
-        } while (func_02083d18(other, set53_scrcheckOffsets[idx], set53_scrcheckOffsets[idx + 1]));
+        } while (GetCollisionDataRelativeToEntity(other, set53_scrcheckOffsets[idx], set53_scrcheckOffsets[idx + 1]));
     }
     return idx << 2;
 }
@@ -49,7 +49,7 @@ void set54_init(Entity *e) {
     e->action = 1;
     e->timer = 4;
     e->type2 = DoorTypeCheck(e) * 0x18;
-    func_0208366c(0, MAP_CELL_INDEX(e->x.HALF.HI, e->y.HALF.HI), e->layer);
+    SetTileIndex(0, MAP_CELL_INDEX(e->x.HALF.HI, e->y.HALF.HI), e->layer);
 }
 
 // Set54 door actor (module set54). Address -> name:
@@ -72,7 +72,7 @@ void set54_open(Entity *e) {
         table = set54_openTableG0 + ((e->type & 3) * 6 + e->type2);
     }
     knife_rewDoor(e, table);
-    func_02085f98(e, 0x11);
+    SoundReqClipped(e, 0x11);
 }
 
 // Waits out the timer, then rewrites the door cells to the closed state and releases the object.

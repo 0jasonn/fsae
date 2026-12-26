@@ -38,5 +38,5 @@ void Beam(Entity *e) {
     if (objActionsFrozen == 0) {
         beam_stateTable[e->action](e);
     }
-    func_020857c8(e);
+    DrawEntity(e);
 }

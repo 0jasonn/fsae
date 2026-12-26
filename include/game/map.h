@@ -5,7 +5,7 @@
 #include "engine/functions.h"
 
 // Thumb helper at 0x02083d00: returns non-0x43 when the cell at (x, y) is not the one checked by isAnkyo.
-int func_02083d00(u16 x, u16 y);
+int GetActTile(u16 x, u16 y);
 void PuyoAnkyo(u16 x, u16 y);
 
 #endif

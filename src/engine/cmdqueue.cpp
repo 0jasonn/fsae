@@ -9,8 +9,8 @@ typedef u8 *(*QueueHandler)(u8 *cursor);
 #include "engine/vblank_request.h"
 extern const QueueHandler queueHandlerTable[];
 
-// func_02080ca4 (0x02080ca4)
-void func_02080ca4(void) {
+// RunCommandQueue (0x02080ca4)
+void RunCommandQueue(void) {
     u8 *cursor;
     u8 cmd;
 

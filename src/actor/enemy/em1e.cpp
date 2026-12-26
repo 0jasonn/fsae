@@ -58,7 +58,7 @@ void em1e_init(Entity *e) {
 }
 
 void em1e_move(Entity *e) {
-    if (func_02084ac8(e, 0xc) & 0x80) {
+    if (CheckPlayerInLine(e, 0xc) & 0x80) {
         e->action = 2;
         e->timer = 0x1e;
         e->child = func_02084f18();
@@ -76,7 +76,7 @@ void em1e_move(Entity *e) {
                 InitAnimationForceUpdate(e, e->animationState = e->direction >> 3);
             }
         }
-        if (func_020847a0(e) == 0) {
+        if (ProcessMovement0(e) == 0) {
             e->timer = 1;
         }
     }
@@ -95,13 +95,13 @@ void em1e_dushinit(Entity *e) {
 }
 
 void em1e_dush(Entity *e) {
-    if (func_020847c8(e) == 0) {
+    if (ProcessMovement2(e) == 0) {
         e->timer = 1;
     }
     UpdateAnimationSingleFrame(e);
     if (--e->timer != 0) {
         if ((e->timer & 7) == 0) {
-            func_02086200(e, GetFacingDirection(e, e->child));
+            TurnDirectionToward(e, GetFacingDirection(e, e->child));
         }
         return;
     }
@@ -128,8 +128,8 @@ void em1e_return(Entity *e) {
 }
 
 void em1e_hikkurikaeri(Entity *e) {
-    func_020847c8(e);
-    switch (func_02086044(e, 0x1800)) {
+    ProcessMovement2(e);
+    switch (GravityUpdate(e, 0x1800)) {
         case 0:
             e->action = 7;
             e->timer = 0x96;
@@ -174,7 +174,7 @@ void em1f_init(Entity *e) {
 }
 
 void em1f_wait(Entity *e) {
-    u32 result = func_02084ac8(e, 0xa);
+    u32 result = CheckPlayerInLine(e, 0xa);
     if (result & 0x80) {
         e->action = 2;
         e->speed = 0x40;
@@ -193,7 +193,7 @@ void em1f_wait(Entity *e) {
 
 void em1f_move(Entity *e) {
     UpdateAnimationSingleFrame(e);
-    if (func_020847a0(e) != 0) {
+    if (ProcessMovement0(e) != 0) {
         if (e->speed < 0x110) {
             e->speed += 8;
         }

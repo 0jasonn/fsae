@@ -36,7 +36,7 @@ extern void (*const data_020f25f0[])(void);
 void DoorSelTask(void) {
     data_020f25f0[taskStep]();
     objMoveFunc();
-    func_020830ec();
+    DrawEntities();
 }
 
 void doorsel_init(void) {

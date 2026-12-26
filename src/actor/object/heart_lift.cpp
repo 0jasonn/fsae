@@ -16,7 +16,7 @@ void heart_lift_move(Entity *e) {
         if (player->animationState == e->type * 2) {
             x = e->x.HALF.HI + heartLiftOffsetTable[player->animationState];
             y = e->y.HALF.HI + heartLiftOffsetTable[player->animationState + 1];
-            blocked = func_02083d30(x, y, player->layer);
+            blocked = GetCollisionDataAtWorldCoords(x, y, player->layer);
             if (blocked == 0 || (u8)(blocked - 0xf) >= 0x11) {
                 player->x.HALF.HI = x;
                 player->y.HALF.HI = y;
@@ -46,6 +46,6 @@ void heart_lift_end(Entity *e) {
         e->action--;
         return;
     }
-    func_02089524(e);
+    RegisterCarryEntity(e);
     v->holdTimer--;
 }

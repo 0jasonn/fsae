@@ -48,7 +48,7 @@ void em00_move(Entity *e) {
         e->timer = data_020cfc6c[Random() & 3];
         InitAnimationForceUpdate(e, (u8)(e->animationState + 4));
     }
-    func_020847a0(e);
+    ProcessMovement0(e);
     UpdateAnimationSingleFrame(e);
 }
 
@@ -104,7 +104,7 @@ void Em0a(Entity *e) {
     if (data_0212c540.unk_2 > 1) {
         func_02084700(e);
     }
-    data_020cfd70[func_02084a30(e)](e);
+    data_020cfd70[GetNextFunction(e)](e);
 }
 
 // Normal state of em0a: runs the handler of the current action.
@@ -119,7 +119,7 @@ void em0a_damage(Entity *e) {
     work = GetSetWork(0xf, 5, 0x40);
     if (work != 0) {
         ObjPosCopy(e, work);
-        func_02085f98(e, 0x221);
+        SoundReqClipped(e, 0x221);
     }
     PutObjWork(e);
 }

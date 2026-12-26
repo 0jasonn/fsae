@@ -60,8 +60,8 @@ void set33_lift(Entity *e) {
 // set33_throw, 0x0206a8e4
 void set33_throw(Entity *e) {
     u8 nextAction;
-    func_020847c8(e);
-    func_0208af0c(e);
+    ProcessMovement2(e);
+    UpdateCollisionLayer(e);
     if (!(e->layer & 0x8000)) {
         e->spriteSettings.b30 = 1;
         e->spriteSettings.b14 = e->spriteSettings.b30;
@@ -94,7 +94,7 @@ void breakset(Entity *e) {
         }
         count = 3;
         offsets = data_020da86a;
-        func_02085f98(e, 0x6b);
+        SoundReqClipped(e, 0x6b);
         break;
     case 1:
         spawn = GetSetWork(0xf, 0xe, zero);
@@ -107,7 +107,7 @@ void breakset(Entity *e) {
         }
         count = 4;
         offsets = data_020da872;
-        func_02085f98(e, 0x6c);
+        SoundReqClipped(e, 0x6c);
         break;
     case 2:
         spawn = GetSetWork(0xf, 0xe, zero);
@@ -128,7 +128,7 @@ void breakset(Entity *e) {
         }
         count = 5;
         offsets = data_020da87c;
-        func_02085f98(e, 0x6d);
+        SoundReqClipped(e, 0x6d);
         break;
     }
     for (; count >= 0; count--) {

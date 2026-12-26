@@ -118,12 +118,12 @@ void em1c_move(Entity *e) {
     if (VARS(Vars_Em1c, e)->cooldown != 0) {
         VARS(Vars_Em1c, e)->cooldown -= 1;
     }
-    if (func_020847a0(e) == 0) {
+    if (ProcessMovement0(e) == 0) {
         e->timer = 1;
     }
     e->timer -= 1;
     if (VARS(Vars_Em1c, e)->cooldown == 0) {
-        input = func_02084ac8(e, 0x10);
+        input = CheckPlayerInLine(e, 0x10);
         if ((input & 0x80) != 0) {
             if (KnifeApp_isWirelessMode(app) == 0) {
                 if (em1c_sharedState.timer != 0) {

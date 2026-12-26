@@ -161,7 +161,7 @@ void set55_movef(Entity *e) {
         AddHeart(e->child, -4);
         e->timer = 0x78;
         e->child->iframes = 0x10;
-        func_02085f98(e->child, 0xc3);
+        SoundReqClipped(e->child, 0xc3);
     }
     if (playerWork[e->child->type].statusFlags & 0x400) {
         UpdateAnimationSingleFrame(e);

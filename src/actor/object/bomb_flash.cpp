@@ -59,7 +59,7 @@ void BombWallCk(Entity *e) {
         offX = 0x10;
         for (col = 3; col != 0; col--) {
             x = offX;
-            if (func_02083ccc(e, x, y) == 0x3c) {
+            if (GetActTileRelativeToEntity(e, x, y) == 0x3c) {
                 child = GetSetWork(0x49, 0, 0);
                 if (child != NULL) {
                     child->x.HALF.HI = e->x.HALF.HI + offX;

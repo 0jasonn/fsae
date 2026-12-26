@@ -72,7 +72,7 @@ void em24_move(Entity *e) {
             e->direction = Random() & 0x18;
             charset(e, 4);
         }
-        if (func_020847a0(e) == 0) {
+        if (ProcessMovement0(e) == 0) {
             e->subtimer = 1;
         }
         UpdateAnimationSingleFrame(e);
@@ -121,7 +121,7 @@ void em24_aimMove(Entity *e) {
     e->child->attackDamage = 4;
     e->direction = GetDirectionToEntity(e, V(e)->aimTarget);
     charset(e, 8);
-    func_020847a0(e);
+    ProcessMovement0(e);
     UpdateAnimationSingleFrame(e);
     if (--e->timer == 0) {
         em24_waitSet(e);
@@ -129,7 +129,7 @@ void em24_aimMove(Entity *e) {
 }
 
 void em24_attackInit(Entity *e) {
-    func_020852f8(e, 0x40, e->direction ^ 0x10);
+    LinearMoveDirection(e, 0x40, e->direction ^ 0x10);
     UpdateAnimationSingleFrame(e);
     if (e->frame & 0x20) {
         e->action = 7;
@@ -139,7 +139,7 @@ void em24_attackInit(Entity *e) {
 void em24_attack(Entity *e) {
     UpdateAnimationSingleFrame(e);
     if (e->frame & 0x20) {
-        func_020847a0(e);
+        ProcessMovement0(e);
         em24_kemuriSet(e);
         return;
     }
@@ -198,7 +198,7 @@ void aimSet(Entity *e) {
 }
 
 BOOL em24_crossCheck(Entity *e) {
-    if (func_02084ae8(e, 0xc, V(e)->aimTarget) & 0x80) {
+    if (CheckTargetInLine(e, 0xc, V(e)->aimTarget) & 0x80) {
         switch (e->animationState & 3) {
             case 0:
                 if (e->y.HALF.HI - V(e)->aimTarget->y.HALF.HI < 0x38) {

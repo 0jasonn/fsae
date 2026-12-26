@@ -53,7 +53,7 @@ void em20_getdir(Entity *e) {
     int newDir;
 
     if (e->timer == 0) {
-        bits = func_02084ac8(e, 0x10);
+        bits = CheckPlayerInLine(e, 0x10);
         if ((bits & 0x80) != 0) {
             e->action = 2;
             e->direction = bits & 0x18;
@@ -98,7 +98,7 @@ void em20_dushInit(Entity *e) {
 void em20_dush(Entity *e) {
     s32 x;
     s32 y;
-    if (func_020847c8(e) == 0) {
+    if (ProcessMovement2(e) == 0) {
         e->action = 6;
         e->speed = 0xe0;
         e->direction ^= 0x10;
@@ -135,13 +135,13 @@ void em20_stop(Entity *e) {
         e->timer = 0x10;
         return;
     }
-    func_020847c8(e);
+    ProcessMovement2(e);
     kamen_kemuriSet(e);
 }
 
 void em20_hanekaeri(Entity *e) {
-    func_020847c8(e);
-    if (func_02086044(e, 0x1800) == 0) {
+    ProcessMovement2(e);
+    if (GravityUpdate(e, 0x1800) == 0) {
         e->action = 1;
         e->timer = 0x1e;
     }
@@ -168,7 +168,7 @@ void em20_atafutaInit(Entity *e) {
 
 // Every 0x1e frames picks a new random facing direction and restarts the animation when the facing changed.
 void em20_atafuta(Entity *e) {
-    func_020847a0(e);
+    ProcessMovement0(e);
     UpdateAnimationSingleFrame(e);
     if (--e->timer != 0) {
         return;
@@ -195,7 +195,7 @@ void kamen_init(Entity *e) {
 
 void kamen_move(Entity *e) {
     MoveDir(e);
-    if (func_02086044(e, 0x1800) == 0) {
+    if (GravityUpdate(e, 0x1800) == 0) {
         e->action = 2;
         e->timer = 0x1e;
     }
@@ -209,7 +209,6 @@ void kamen_tenmetsu(Entity *e) {
     }
 }
 
-int func_02083d4c(u16 cell, u16 layer);                       // thumb helper, C++ linkage (_Z13func_02083d4ctt)
 
 // dushInitCheck (0x0203ed84): 1 when none of the four cells ahead is blocked.
 int dushInitCheck(Entity *e) {
@@ -224,7 +223,7 @@ int dushInitCheck(Entity *e) {
     dx = e->x.HALF.HI - mapState.originX;
     cell = (u16)((dx >> 4) | ((dy >> 4) << 6));
     for (i = 0; i < 4; i++) {
-        if (func_02083d4c(cell, e->layer)) {
+        if (GetCollisionData(cell, e->layer)) {
             return 0;
         }
         cell = (u16)(cell + ((const u16 *)cellDeltaTable)[e->direction >> 3]);
@@ -243,7 +242,7 @@ int dushCheck(Entity *e) {
     dx = e->x.HALF.HI - mapState.originX;
     cell = (u16)(((const s16 *)cellDeltaTable)[e->direction >> 3] * 3) + (u16)((dx >> 4) | ((dy >> 4) << 6));
     if (func_02084f2c(cell, e->layer, 9) == 0) {
-        if (func_02083d4c(cell, e->layer) != 0) {
+        if (GetCollisionData(cell, e->layer) != 0) {
             return 1;
         }
     }

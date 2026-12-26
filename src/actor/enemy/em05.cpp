@@ -72,12 +72,12 @@ void em05_move0(Entity *e) {
         e->timer = (Random() & 0x1c) + 0x1e;
         em05DirChange(e);
     }
-    func_020847a0(e);
+    ProcessMovement0(e);
     UpdateAnimationSingleFrame(e);
 }
 
 void em05_jump0(Entity *e) {
-    func_020847c8(e);
+    ProcessMovement2(e);
     UpdateAnimationSingleFrame(e);
     if (UpdateGravity(e, 0x1100) != 0) {
         return;
@@ -131,12 +131,12 @@ void em05_move1(Entity *e) {
         e->timer = (Random() & 0x1c) + 0x1e;
         em05DirChange(e);
     }
-    func_020847a0(e);
+    ProcessMovement0(e);
     UpdateAnimationSingleFrame(e);
 }
 
 void em05_jump1(Entity *e) {
-    func_020847c8(e);
+    ProcessMovement2(e);
     UpdateGravity(e, 0x1400);
     UpdateAnimationSingleFrame(e);
     if ((e->frame & 0x80) == 0) {
@@ -177,7 +177,7 @@ void em05_move2(Entity *e) {
         e->timer = (Random() & 0x1c) + 0x1e;
         em05DirChange(e);
     }
-    func_020847a0(e);
+    ProcessMovement0(e);
     UpdateAnimationSingleFrame(e);
 }
 
@@ -287,14 +287,14 @@ void Em0d(Entity *e) {
     if (hitResult != 0) {
         func_02084ab8(e, hitResult);
     } else {
-        em0d_noContactActions[func_02084a30(e)](e);
+        em0d_noContactActions[GetNextFunction(e)](e);
     }
 }
 
 void Em06(Entity *e) {
     func_02084700(e);
-    em06_actions[func_02084a30(e)](e);
-    func_0208ae30(e);
+    em06_actions[GetNextFunction(e)](e);
+    ResolveCollisionLayer(e);
     e->spriteSettings.b30 = 1;
     e->spriteSettings.b14 = 1;
 }
@@ -322,7 +322,7 @@ void em06_move(Entity *e) {
         e->direction = Random() & 0x1f;
         InitAnimationForceUpdate(e, 0);
     } else {
-        func_020847f8(e);
+        ProcessMovement1Reflect(e);
     }
     e->z.HALF.HI = em06_heightByFrame[e->frame];
 }
@@ -399,7 +399,7 @@ void em07_tame(Entity *e) {
 }
 
 void em07_jump(Entity *e) {
-    func_020847a0(e);
+    ProcessMovement0(e);
     UpdateAnimationSingleFrame(e);
     if (UpdateGravity(e, 0x1800) != 0) {
         return;
@@ -530,7 +530,7 @@ void em08_damage(Entity *e) {
             return;
         }
         u8 tableIndex = ((e->baseDirection + 4) & 0x18) >> 3;
-        func_02085a60(e, em08_hitParams[tableIndex]);
+        ReflectDirection(e, em08_hitParams[tableIndex]);
         if (e->action < 5) {
             em08_seqSet(e, 0);
         } else {
@@ -581,7 +581,7 @@ void em08_move(Entity *e) {
         e->direction = (Random() & 0x18) + 4;
         em08_seqSet(e, 0);
     }
-    func_020847a0(e);
+    ProcessMovement0(e);
 }
 
 void em08_lift(Entity *e) {
@@ -625,11 +625,11 @@ void em08_lift_end(Entity *e) {
 }
 
 void em08_piyori(Entity *e) {
-    func_02086044(e, 0x2000);
+    GravityUpdate(e, 0x2000);
     if (purupuru(e) == 0) {
         return;
     }
-    func_02089524(e);
+    RegisterCarryEntity(e);
 }
 
 void em08_jump(Entity *e) {
@@ -648,7 +648,7 @@ void em08_jump(Entity *e) {
 
 void em08_dush(Entity *e) {
     UpdateAnimationSingleFrame(e);
-    if (func_020847b0(e) != 0) {
+    if (ProcessMovement0Reflect(e) != 0) {
         em08_seqSet(e, 2);
     }
     if (--VB(e)->flashTimer != 0) {

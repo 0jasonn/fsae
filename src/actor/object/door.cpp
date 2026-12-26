@@ -20,7 +20,7 @@ void doorCheck(Entity *e) {
     if (e->type2 & 4) {
         return;
     }
-    if (func_02083cdc(e) == 0x5c) {
+    if (GetActTileAtEntity(e) == 0x5c) {
         VARS(Vars_Door, e)->flags = VARS(Vars_Door, e)->flags | 2;
     }
 }

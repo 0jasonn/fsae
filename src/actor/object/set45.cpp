@@ -25,10 +25,10 @@ void set45_init(Entity *e) {
     v->cell = MAP_CELL_INDEX(e->x.HALF.HI, e->y.HALF.HI);
     if ((e->layer >> 14) != 2) {
         RewCell(0x2f, v->cell, 0x4000);
-        func_0208366c(1, v->cell, 0x4000);
+        SetTileIndex(1, v->cell, 0x4000);
     } else {
         RewCell(0x58, v->cell, 0x8000);
-        func_0208366c(1, v->cell, 0x8000);
+        SetTileIndex(1, v->cell, 0x8000);
     }
     InitAnimationForceUpdate(e, e->type & 3);
     EnqueueSFX(0x88);

@@ -90,7 +90,7 @@ void matsuri_move(Entity *e) {
         child->timer = 3;
         child->layer = e->layer;
         KemuriSet(child);
-        func_0208ae78(child);
+        UpdateSpriteForCollisionLayer(child);
     } else {
         em12_typeMasks[e->areaIndex] |= flagBits[e->type2];
         PutObjWork(e);

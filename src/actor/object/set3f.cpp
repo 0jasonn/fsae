@@ -17,7 +17,7 @@ void set3f_init(Entity *e) {
     e->action = 1;
     e->spriteSettings.b0 = 1;
     e->unk_5e.b0 = 0;
-    func_0208ae78(e);
+    UpdateSpriteForCollisionLayer(e);
     InitAnimationForceUpdate(e, e->type);
 }
 

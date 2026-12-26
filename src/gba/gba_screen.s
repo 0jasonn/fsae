@@ -45,34 +45,34 @@
     .extern _Z11ObjPosCopy2P9OBJ_WORK_S0_
     .extern _Z12CheckKenBeamP9OBJ_WORK_
     .extern _Z13UpdateGravityP9OBJ_WORK_i
-    .extern _Z13func_02083c8ciit
-    .extern _Z13func_02083cccP9OBJ_WORK_ss
-    .extern _Z13func_02083d18P9OBJ_WORK_ii
-    .extern _Z13func_02083e54i
+    .extern _Z24GetCellKindAtWorldCoordsiit
+    .extern _Z26GetActTileRelativeToEntityP9OBJ_WORK_ss
+    .extern _Z32GetCollisionDataRelativeToEntityP9OBJ_WORK_ii
+    .extern _Z21GetActTileForCellKindi
     .extern _Z13func_02083ed8P9OBJ_WORK_S0_
-    .extern _Z13func_02084180P9OBJ_WORK_
-    .extern _Z13func_020845b0mPvt
+    .extern _Z12AddCheckSlotP9OBJ_WORK_
+    .extern _Z8QueueDmamPvt
     .extern _Z13func_02084700P9OBJ_WORK_
-    .extern _Z13func_020847c8P9OBJ_WORK_
-    .extern _Z13func_020847f8P9OBJ_WORK_
+    .extern _Z16ProcessMovement2P9OBJ_WORK_
+    .extern _Z23ProcessMovement1ReflectP9OBJ_WORK_
     .extern _Z13func_020849c8P9OBJ_WORK_
-    .extern _Z13func_02084a30P9OBJ_WORK_
-    .extern _Z13func_020852f8P9OBJ_WORK_lh
+    .extern _Z15GetNextFunctionP9OBJ_WORK_
+    .extern _Z19LinearMoveDirectionP9OBJ_WORK_lh
     .extern _Z13func_02085620m
-    .extern _Z13func_020857c8P9OBJ_WORK_
+    .extern _Z10DrawEntityP9OBJ_WORK_
     .extern _Z13func_02085934P9OBJ_WORK_h
     .extern _Z13func_02085990P9OBJ_WORK_
     .extern _Z13func_020859a0P9OBJ_WORK_hh
-    .extern _Z13func_02085a60P9OBJ_WORK_t
-    .extern _Z13func_02085cccP9OBJ_WORK_
-    .extern _Z13func_02085d34P9OBJ_WORK_
+    .extern _Z16ReflectDirectionP9OBJ_WORK_t
+    .extern _Z16HandleTileHazardP9OBJ_WORK_
+    .extern _Z14FreeAffineSlotP9OBJ_WORK_
     .extern _Z13func_02085e08P9OBJ_WORK_S0_
-    .extern _Z13func_02085f98P9OBJ_WORK_m
-    .extern _Z13func_02086044P9OBJ_WORK_i
+    .extern _Z15SoundReqClippedP9OBJ_WORK_m
+    .extern _Z13GravityUpdateP9OBJ_WORK_i
     .extern _Z13func_020860dcP9OBJ_WORK_
-    .extern _Z13func_0208ab14P9OBJ_WORK_S0_
-    .extern _Z13func_0208ae30P9OBJ_WORK_
-    .extern _Z13func_0208ae78P9OBJ_WORK_
+    .extern _Z12CopyPositionP9OBJ_WORK_S0_
+    .extern _Z21ResolveCollisionLayerP9OBJ_WORK_
+    .extern _Z29UpdateSpriteForCollisionLayerP9OBJ_WORK_
     .extern _Z14PlTelopRequesttt
     .extern _Z17PlWeaponFireCheckP9OBJ_WORK_
     .extern _Z18GetFacingDirectionP9OBJ_WORK_S0_
@@ -245,8 +245,8 @@
     .extern func_0207c648
     .extern func_02083c08
     .extern func_02083c64
-    .extern func_02083ce4
-    .extern func_02083d30
+    .extern GetActTileAtWorldCoords
+    .extern GetCollisionDataAtWorldCoords
     .extern func_02083d84
     .extern func_02083d90
     .extern func_02083dd4
@@ -256,7 +256,7 @@
     .extern func_020840b0
     .extern func_020840bc
     .extern func_020840c0
-    .extern func_020841b0
+    .extern RemoveCheckSlot
     .extern func_02084264
     .extern func_02084368
     .extern func_02084374
@@ -281,14 +281,14 @@
     .extern func_02085774
     .extern func_02085786
     .extern func_020857a0
-    .extern func_02085848
+    .extern CheckOnScreen
     .extern func_0208589c
     .extern func_02085914
     .extern func_02085a9c
     .extern func_02085adc
     .extern func_02085b00
     .extern func_02085bc0
-    .extern func_02085c28
+    .extern GetTileHazardType
     .extern func_02085e8c
     .extern func_02086168
     .extern func_02086378
@@ -381,7 +381,7 @@
     .extern func_0208aa04
     .extern func_0208aaa4
     .extern func_0208aac0
-    .extern func_0208aea0
+    .extern CheckLayerTransition
     .extern func_0208af08
     .extern func_0208b720
     .extern func_0208b9f4
@@ -441,9 +441,9 @@ _Z13func_0208309cv:
     .size _Z13func_0208309cv, . - _Z13func_0208309cv
 
     .thumb
-    .global _Z13func_020830ecv
-    .type _Z13func_020830ecv, @function
-_Z13func_020830ecv:
+    .global _Z12DrawEntitiesv
+    .type _Z12DrawEntitiesv, @function
+_Z12DrawEntitiesv:
     push {lr} ; 020830ec push {lr}
     push {r4, r5, r6, r7} ; 020830ee push {r4, r5, r6, r7}
     mov r4, r8 ; 020830f0 mov r4, r8
@@ -518,7 +518,7 @@ _Z13func_020830ecv:
     .word data_0212d604 ; 0208317c
 .L_02083180:
     .word data_0212c528 ; 02083180
-    .size _Z13func_020830ecv, . - _Z13func_020830ecv
+    .size _Z12DrawEntitiesv, . - _Z12DrawEntitiesv
 
     .thumb
     .global func_02083184
@@ -1194,9 +1194,9 @@ func_020835bc:
     .word 0x000000ff ; 02083658
 
     .thumb
-    .global func_0208365c
-    .type func_0208365c, @function
-func_0208365c:
+    .global SetCollisionData
+    .type SetCollisionData, @function
+SetCollisionData:
     push {lr} ; 0208365c push {lr}
     lsr r2, r2, #0xe ; 0208365e lsrs r2, r2, #0xe
     lsl r2, r2, #0x2 ; 02083660 lsls r2, r2, #0x2
@@ -1205,9 +1205,9 @@ func_0208365c:
     strb r0, [r2, r1] ; 02083666 strb r0, [r2, r1]
     pop {pc} ; 02083668 pop {pc}
     lsl r0, r0, #0 ; 0208366a movs r0, r0
-    .global _Z13func_0208366cltt
-    .type _Z13func_0208366cltt, @function
-_Z13func_0208366cltt:
+    .global _Z12SetTileIndexltt
+    .type _Z12SetTileIndexltt, @function
+_Z12SetTileIndexltt:
     push {lr} ; 0208366c push {lr}
     lsr r2, r2, #0xe ; 0208366e lsrs r2, r2, #0xe
     lsl r2, r2, #0x3 ; 02083670 lsls r2, r2, #0x3
@@ -1216,9 +1216,9 @@ _Z13func_0208366cltt:
     lsl r1, r1, #0x1 ; 02083676 lsls r1, r1, #0x1
     strh r0, [r2, r1] ; 02083678 strh r0, [r2, r1]
     pop {pc} ; 0208367a pop {pc}
-    .global _Z13func_0208367ctt
-    .type _Z13func_0208367ctt, @function
-_Z13func_0208367ctt:
+    .global _Z12GetTileIndextt
+    .type _Z12GetTileIndextt, @function
+_Z12GetTileIndextt:
     push {lr} ; 0208367c push {lr}
     lsr r1, r1, #0xe ; 0208367e lsrs r1, r1, #0xe
     lsl r1, r1, #0x3 ; 02083680 lsls r1, r1, #0x3
@@ -1229,7 +1229,7 @@ _Z13func_0208367ctt:
     pop {pc} ; 0208368a pop {pc}
 .L_0208368c:
     .word data_02118114 ; 0208368c
-    .size func_0208365c, . - func_0208365c
+    .size SetCollisionData, . - SetCollisionData
     .byte 0xf4 ; 02083690
     .byte 0x80 ; 02083691
 
@@ -1497,7 +1497,7 @@ func_02083988:
     mov r2, #0x1 ; 020839c0 movs r2, #0x1
     bl func_02085648 ; 020839c2 bl func_02085648
 .L_020839c6:
-    bl _Z13func_020857c8P9OBJ_WORK_ ; 020839c6 bl _Z13func_020857c8P9OBJ_WORK_
+    bl _Z10DrawEntityP9OBJ_WORK_ ; 020839c6 bl _Z10DrawEntityP9OBJ_WORK_
     push {r0} ; 020839ca push {r0}
     blx _Z17PlWeaponFireCheckP9OBJ_WORK_ ; 020839cc blx _Z17PlWeaponFireCheckP9OBJ_WORK_
     pop {r0} ; 020839d0 pop {r0}
@@ -1569,9 +1569,9 @@ func_020839e0:
 .L_02083a46:
     eor r3, r3 ; 02083a46 eors r3, r3, r3
     strb r3, [r0, #0x1e] ; 02083a48 strb r3, [r0, #0x1e]
-    bl _Z13func_0208ab14P9OBJ_WORK_S0_ ; 02083a4a bl _Z13func_0208ab14P9OBJ_WORK_S0_
+    bl _Z12CopyPositionP9OBJ_WORK_S0_ ; 02083a4a bl _Z12CopyPositionP9OBJ_WORK_S0_
     push {r0} ; 02083a4e push {r0}
-    bl _Z13func_02084180P9OBJ_WORK_ ; 02083a50 bl _Z13func_02084180P9OBJ_WORK_
+    bl _Z12AddCheckSlotP9OBJ_WORK_ ; 02083a50 bl _Z12AddCheckSlotP9OBJ_WORK_
     pop {r0} ; 02083a54 pop {r0}
     bl func_02083a5c ; 02083a56 bl func_02083a5c
     pop {pc} ; 02083a5a pop {pc}
@@ -1599,7 +1599,7 @@ func_02083a5c:
     eor r2, r2 ; 02083a80 eors r2, r2, r2
     str r2, [r1, #0x2c] ; 02083a82 str r2, [r1, #0x2c]
     push {r0} ; 02083a84 push {r0}
-    bl func_020841b0 ; 02083a86 bl func_020841b0
+    bl RemoveCheckSlot ; 02083a86 bl RemoveCheckSlot
     pop {r0} ; 02083a8a pop {r0}
     push {r0} ; 02083a8c push {r0}
     blx PutObjWork ; 02083a8e blx PutObjWork

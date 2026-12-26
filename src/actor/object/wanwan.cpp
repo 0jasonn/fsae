@@ -52,12 +52,12 @@ void wanwan_init(Entity *e) {
         e->statusFlags = (owner->statusFlags + 1) & 0x7f;
         e->unk_5c = owner->unk_5c;
         e->hitbox = wanwan_hitbox;
-        func_02084180(e);
+        AddCheckSlot(e);
         e->unk_2e = 4;
         InitAnimationForceUpdate(e, 0xb);
         app = KnifeApp_getInstance();
         resource = KnifeApp_getZeldaResource_08dde0(app, &resourceSize, 0x98);
-        func_020845b0(0x6400200 + ((u32)e->type << 10), resource, (u16)resourceSize);
+        QueueDma(0x6400200 + ((u32)e->type << 10), resource, (u16)resourceSize);
         EnqueueSFX(0x51);
     } else {
         e->spriteSettings.b14 = owner->spriteSettings.b14;
@@ -111,7 +111,7 @@ void wanwan_move(Entity *e) {
     Entity *owner = playerWork[e->type].entity;
     if (flag == 0) {
         PutObjWork(e);
-        func_020841b0(e);
+        RemoveCheckSlot(e);
         return;
     }
     if ((e->contactFlags & 0x80) && (e->contactFlags & 0x7f) == 0) {
@@ -199,7 +199,7 @@ void wanwan_move(Entity *e) {
             InitAnimationForceUpdate(e, (e->animationState >> 1) + 9);
         }
     } else {
-        func_0208ae30(e);
+        ResolveCollisionLayer(e);
         e->unk_5e.b0 = 1;
         if ((data_0212ceed[e->type * 0x94] & 2) && WANWAN_V(e)->radius != 0) {
             WANWAN_V(e)->radius -= 0x80;

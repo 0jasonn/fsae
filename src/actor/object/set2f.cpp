@@ -54,7 +54,7 @@ void set2f_move(Entity *e) {
     e->iframes = 0xe8;
     rewlever(e);
     em12_typeMasks[e->areaIndex] ^= flagBits[e->type];
-    func_02085f98(e, 0x17);
+    SoundReqClipped(e, 0x17);
 }
 
 void rewlever(Entity *e) {

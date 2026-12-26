@@ -13,6 +13,6 @@ void Arrow(Entity *e) {
     if (objActionsFrozen == 0) {
         arrow_stateTable[e->action](e);
     }
-    func_020857c8(e);
+    DrawEntity(e);
 }
 

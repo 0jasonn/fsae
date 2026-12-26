@@ -56,6 +56,6 @@ extern "C" int func_0207c648(Entity *e) {
     e->poseId = (u8)rec[1];
     e->unk_5c = rec[2];
     e->unk_23 = 0;
-    func_0208ae78(e);
+    UpdateSpriteForCollisionLayer(e);
     return 0;
 }

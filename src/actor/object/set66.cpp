@@ -119,7 +119,7 @@ void type1_charload(Entity *e) {
         return;
     }
     v = VARS(Vars_Set66, e);
-    func_020845b0((u32)(0x6400000 + ((v->vramSlot + 1) << 9)),
+    QueueDma((u32)(0x6400000 + ((v->vramSlot + 1) << 9)),
                   KnifeApp_getZeldaResource_08ddcc(KnifeApp_getInstance(), 0x9a) + 0x200, 0x100);
     e->action = 2;
     e->spriteSettings.b0 = 1;

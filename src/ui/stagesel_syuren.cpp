@@ -120,6 +120,6 @@ void stagesel_syuren(void) {
     mapState.scrollX = 8;
     stagesel_scroll();
     objMoveFunc();
-    func_020830ec();
+    DrawEntities();
     CommFrameUpdate();
 }

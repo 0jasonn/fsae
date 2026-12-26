@@ -26,13 +26,13 @@ void set11_init(Entity *e) {
     e->hitbox = data_020d9f66;
     e->unk_5c = 0x7ff;
     e->action++;
-    func_02085cf8(e);
+    AllocAffineSlot(e);
     InitAnimationForceUpdate(e, 0);
     scrollArgs[0] = 0x100;
     scrollArgs[1] = 0x100;
     scrollArgs[2] = 0;
     ObjAffineSet2((const KnifeObjAffineSrcData *)scrollArgs, e);
-    func_02084180(e);
+    AddCheckSlot(e);
 }
 
 extern const s16 set11_scaleTable[];     // (x, y) pairs indexed by subtimer, was set11_scaleTable
@@ -45,7 +45,7 @@ void set11_move(Entity *e) {
         if (!(e->statusFlags & 0x80)) {
             e->action++;
             e->unk_5e.b0 = 3;
-            func_02085d34(e);
+            FreeAffineSlot(e);
             InitAnimationForceUpdate(e, 1);
             EnqueueSFX(0x56);
             return;
@@ -84,7 +84,7 @@ timer_step:
 void set11_break(Entity *e) {
     UpdateAnimationSingleFrame(e);
     if (e->frame & 0x80) {
-        func_020841b0(e);
+        RemoveCheckSlot(e);
         PutObjWork(e);
     }
 }

@@ -19,7 +19,7 @@ void Em26(Entity *e) {
         func_02084ab8(e, partner);
         return;
     }
-    em26_mainTable[func_02084a30(e)](e);
+    em26_mainTable[GetNextFunction(e)](e);
 }
 
 void em26_normal(Entity *e) {
@@ -57,7 +57,7 @@ void em26_init(Entity *e) {
         V(e)->resetVal1 = areaOriginsY[e->areaIndex * 2] + ((e->y.HALF.HI & 0xfc0) >> 2);
         e->x.HALF.HI = e->type2 * 16 + 8 + areaOrigins[e->areaIndex * 2];
         e->y.HALF.HI = e->timer * 16 + 8 + areaOriginsY[e->areaIndex * 2];
-        func_0208ae30(e);
+        ResolveCollisionLayer(e);
     }
     V(e)->homeX = e->x.HALF.HI;
     V(e)->homeY = e->y.HALF.HI;
@@ -110,7 +110,7 @@ void em26_move(Entity *e) {
         PutObjWork(e);
         return;
     }
-    func_020847c8(e);
+    ProcessMovement2(e);
     UpdateAnimationSingleFrame(e);
     if (UpdateGravity(e, 0x1800) == 0) {
         jumpInit(e);
@@ -200,7 +200,7 @@ void BubbleReset(Entity *e) {
     V(bubble)->resetVal2 = V(e)->resetVal2;
     V(bubble)->resetVal3 = V(e)->resetVal3;
     V(bubble)->resetTimer = 0x258;
-    func_0208ae30(bubble);
+    ResolveCollisionLayer(bubble);
 }
 
 // childInit (0x02040d60): sets up the second bubble part and registers it.

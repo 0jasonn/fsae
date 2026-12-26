@@ -24,7 +24,7 @@ void set6b_init(Entity *e) {
     e->action = action + 1;
     e->spriteSettings.b30 = 0;
     e->timer = 0xfc;
-    func_02085cf8(e);
+    AllocAffineSlot(e);
     scrollArgs[1] = 0x200;
     scrollArgs[0] = scrollArgs[1];
     scrollArgs[2] = 0;
@@ -91,7 +91,7 @@ void set6b_tidimu(Entity *e) {
         ObjAffineSet2((const KnifeObjAffineSrcData *)scrollArgs, e);
         e->z.HALF.HI = e->timer >> 4;
     } else {
-        func_02085d34(e);
+        FreeAffineSlot(e);
         PutObjWork(e);
     }
 }

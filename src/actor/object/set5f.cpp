@@ -148,7 +148,7 @@ void type0_tenmetsu(Entity *e) {
         if (e->timer < 0xbc) {
             if (e->timer == 0x7a) {
                 SoundReq(0xb1);
-                func_02085cf8(e);
+                AllocAffineSlot(e);
                 e->subtimer = 0xe0;
             } else if (e->timer == 0x98) {
                 e->unk_5e.b0 = 1;
@@ -167,7 +167,7 @@ void type0_tenmetsu(Entity *e) {
             e->spriteSettings.b0 = 0;
             e->x.HALF.HI = 0x1f8;
             e->y.HALF.HI = 0x1f8;
-            func_02085d34(e);
+            FreeAffineSlot(e);
             EnqueueSFX(0xb2);
         }
     }

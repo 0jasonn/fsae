@@ -15,10 +15,10 @@
 typedef struct Vars_Set03 {
     /* 00 */ u8 unk_00[0x76];
     /* 76 */ u16 cellPlain;  // cell of the actor without the grid origin
-    /* 78 */ u16 cellEvent;  // result of func_0208367c
+    /* 78 */ u16 cellEvent;  // result of GetTileIndex
     /* 7a */ u16 cellKind;   // result of GetCellKind for the cell
     /* 7c */ u16 cell;       // cell of the actor with the grid origin
-    /* 7e */ u8 event;       // argument of func_0208365c
+    /* 7e */ u8 event;       // argument of SetCollisionData
     /* 7f */ u8 countdown;   // turns down while the switch is off
 } Vars_Set03;
 
@@ -69,7 +69,7 @@ void set03_wait(Entity *e) {
         return;
     }
     em12_typeMasks[e->areaIndex] |= flagBits[e->type];
-    func_02085f98(e, 0x12);
+    SoundReqClipped(e, 0x12);
     if (e->type2 != 0) {
         e->action = 2;
         RewCell(0x149, VARS(Vars_Set03, e)->cell, e->layer);
@@ -83,8 +83,8 @@ void set03_wait(Entity *e) {
     if (VARS(Vars_Set03, e)->cellEvent == 0xffff) {
         return;
     }
-    func_0208366c(VARS(Vars_Set03, e)->cellEvent, VARS(Vars_Set03, e)->cell, e->layer);
-    func_0208365c(VARS(Vars_Set03, e)->event, VARS(Vars_Set03, e)->cell, e->layer);
+    SetTileIndex(VARS(Vars_Set03, e)->cellEvent, VARS(Vars_Set03, e)->cell, e->layer);
+    SetCollisionData(VARS(Vars_Set03, e)->event, VARS(Vars_Set03, e)->cell, e->layer);
 }
 
 // set03_move (0x0205b348): the switch stays pressed while a pressing player (fumiCheck2 bit per player) stands on it
@@ -108,8 +108,8 @@ void set03_swoff(Entity *e) {
     int cell = GetCellKind(VARS(Vars_Set03, e)->cell, e->layer);
     if (cell != 0x149 && cell != 0x148 && cell != VARS(Vars_Set03, e)->cellKind) {
         e->action = 2;
-        VARS(Vars_Set03, e)->cellEvent = func_0208367c(VARS(Vars_Set03, e)->cell, e->layer);
-        VARS(Vars_Set03, e)->event = func_02083d4c(VARS(Vars_Set03, e)->cell, e->layer);
+        VARS(Vars_Set03, e)->cellEvent = GetTileIndex(VARS(Vars_Set03, e)->cell, e->layer);
+        VARS(Vars_Set03, e)->event = GetCollisionData(VARS(Vars_Set03, e)->cell, e->layer);
         return;
     }
     if (e->type2 != 1) {
@@ -126,10 +126,10 @@ void set03_swoff(Entity *e) {
         }
         em12_typeMasks[e->areaIndex] &= ~flagBits[e->type];
         RewCell(0x148, VARS(Vars_Set03, e)->cell, e->layer);
-        func_02085f98(e, 0x148 + 0xf1);
+        SoundReqClipped(e, 0x148 + 0xf1);
     } else {
         em12_typeMasks[e->areaIndex] &= ~flagBits[e->type];
         RewCell(0x148, VARS(Vars_Set03, e)->cell, e->layer);
-        func_02085f98(e, 0x148 + 0xf1);
+        SoundReqClipped(e, 0x148 + 0xf1);
     }
 }

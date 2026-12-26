@@ -142,7 +142,7 @@ void ranking_hyosyo(void) {
         break;
     }
     objMoveFunc();
-    func_020830ec();
+    DrawEntities();
 }
 
 // Ranking screen, exit phase machine: 0 starts the message and the fade, 1 waits for the fade, 2 resets the display.

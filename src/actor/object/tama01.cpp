@@ -37,7 +37,7 @@ void tama01_move0(Entity *e) {
         e->spriteSettings.b16 = e->spriteSettings.b16 ^ 1;
     }
     MoveDir(e);
-    func_0208af0c(e);
+    UpdateCollisionLayer(e);
 }
 
 // tama01_move1, 0x0207e04c. Like tama01_move0 without the timer; removes the actor when a wall was hit.
@@ -48,7 +48,7 @@ void tama01_move1(Entity *e) {
         e->spriteSettings.b16 = e->spriteSettings.b16 ^ 1;
     }
     func_0208b668(e);
-    func_0208af0c(e);
+    UpdateCollisionLayer(e);
     if (e->wallFlags != 0) {
         PutObjWork(e);
     }

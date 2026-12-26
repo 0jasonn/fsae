@@ -199,7 +199,7 @@ void hane_init(Entity *e) {
     *(u32 *)&e->spriteSettings = (*(u32 *)&e->spriteSettings & ~0xc00) | 0x400;
     data_0212c568->blendCnt = 0xf40;
     data_0212c568->blendAlpha = 0x809;
-    func_02085cf8(e);
+    AllocAffineSlot(e);
     e->speed = 0x400;
     scrollArgs.data[0] = 0x400;
     scrollArgs.data[1] = 0x100;
@@ -226,7 +226,7 @@ void hane_open(Entity *e) {
     e->speed = speed;
     if (speed == 0x100) {
         e->action = 2;
-        func_02085d34(e);
+        FreeAffineSlot(e);
         em12_typeMasks[0] |= 0x20;
         return;
     }
@@ -338,7 +338,7 @@ void aura_up(Entity *e) {
     }
     e->action = 2;
     e->timer = 0x5a;
-    func_02085cf8(e);
+    AllocAffineSlot(e);
     {
         u32 word = *(u32 *)&e->spriteSettings;
         u32 field = (word << 22) >> 30;
@@ -361,7 +361,7 @@ void aura_move(Entity *e) {
     if (e->timer == 0) {
         em12_typeMasks[0] |= 1;
         e->action = 3;
-        func_02085d34(e);
+        FreeAffineSlot(e);
         return;
     }
     speed = e->speed - 0x18000;

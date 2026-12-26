@@ -201,7 +201,7 @@ void em2e_sign(Entity *e) {
             firepostSet(e, e->x.HALF.HI, e->y.HALF.HI);
             return;
         case 1:
-            e->direction = func_02086078(e, playerWork[func_02085608()].entity);
+            e->direction = CalculateDirectionToEntity(e, playerWork[func_02085608()].entity);
             e->timer = e->type + 3;
             e->speed = 0x100;
             e->action = 3;
@@ -236,7 +236,7 @@ void em2e_sign(Entity *e) {
 
 void em2e_move(Entity *e) {
     UpdateAnimationSingleFrame(e);
-    func_020852ec(e);
+    LinearMoveUpdate(e);
     if (UpdateGravity(e, 0x2000) != 0) {
         return;
     }
@@ -251,9 +251,9 @@ void em2e_move(Entity *e) {
         if (V(e)->mode == 0) {
             e->direction = Random() & 0x1f;
         } else if (KnifeApp_isWirelessMode(KnifeApp_getInstance()) != 0) {
-            e->direction = func_02086078(e, playerWork[func_02085608()].entity);
+            e->direction = CalculateDirectionToEntity(e, playerWork[func_02085608()].entity);
         } else {
-            e->direction = func_02086078(e, playerWork[*Knife_Single_SinglePlay_GetInstance()].entity);
+            e->direction = CalculateDirectionToEntity(e, playerWork[*Knife_Single_SinglePlay_GetInstance()].entity);
         }
         firepostSet(e, e->x.HALF.HI, e->y.HALF.HI);
         return;
@@ -338,7 +338,7 @@ void gatherInit(Entity *e) {
         if (level < 3 && level != 0) {
             s32 size;
             void *data = KnifeApp_getZeldaResource_08dde0(KnifeApp_getInstance(), &size, em2e_resourceIds[level - 1]);
-            func_020845b0(0x6403000, data, size);
+            QueueDma(0x6403000, data, size);
         }
     }
     e->zVelocity = 0x30000;

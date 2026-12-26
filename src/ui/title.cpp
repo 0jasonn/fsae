@@ -355,7 +355,7 @@ void knife_title_dialogDisp(s32 index) {
     OSi_CpuClear32(0, hudTileMap[1], 0x800);
     knife_MakeMsgScreen((u16)index, titleDialogData);
     getDialogXYZWH(data_0216fcfc, data_0216fcfd, data_0216fcfe, data_0216fcff, (u16)index, titleDialogData);
-    func_020845b0(0x6014800, titleDialogBuffer, 0x1780);
+    QueueDma(0x6014800, titleDialogBuffer, 0x1780);
     CockpitRequestRedraw();
 }
 
@@ -371,7 +371,7 @@ void knife_title_dialogDelete(void) {
     }
     if (height != 0 || ((s8 *)&paletteFade)[6] != 0) {
         OSi_CpuClear32(0, titleDialogBuffer, 0x1780);
-        func_020845b0(0x6014800, titleDialogBuffer, 0x1780);
+        QueueDma(0x6014800, titleDialogBuffer, 0x1780);
         CockpitRequestRedraw();
     }
     ((s8 *)&paletteFade)[7] = 0;

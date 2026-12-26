@@ -13,8 +13,8 @@ void dirSeqSet(Entity *e);
 
 void Em01(Entity *e) {
     func_02084700(e);
-    em01_actions[func_02084a30(e)](e);
-    func_0208ae30(e);
+    em01_actions[GetNextFunction(e)](e);
+    ResolveCollisionLayer(e);
     e->spriteSettings.b30 = 1;
     e->spriteSettings.b14 = 1;
 }
@@ -66,7 +66,7 @@ void em01_move(Entity *e) {
                 dirSeqSet(e);
             }
         }
-        if (func_020847f8(e) != 0) {
+        if (ProcessMovement1Reflect(e) != 0) {
             dirSeqSet(e);
         }
     } else {
@@ -87,7 +87,7 @@ void em01_slowdown(Entity *e) {
     if (e->speed > 0x10) {
         e->speed -= 2;
     }
-    if (func_020847f8(e) == 0) {
+    if (ProcessMovement1Reflect(e) == 0) {
         return;
     }
     dirSeqSet(e);

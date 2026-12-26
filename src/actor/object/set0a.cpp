@@ -69,7 +69,7 @@ void set0a_moveset(Entity *e) {
             e->spriteSettings.b0 = 1;
         }
     }
-    if (func_02084670(data_020d87a0, VARS(SetVars, e)->setKind)) {
+    if (ReadBit(data_020d87a0, VARS(SetVars, e)->setKind)) {
         e->subtimer = 1;
         e->unk_20 = 0xf4;
         e->spriteSettings.b16 = 1;

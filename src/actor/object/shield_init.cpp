@@ -20,7 +20,7 @@ void shieldInit(Entity *e) {
     e->attackDamage = 0;
     e->attackKnockback = 0xc;
     e->poseId = 0x12;
-    func_0208ab14(e, owner);
+    CopyPosition(e, owner);
     e->unk_20 = owner->unk_20;
     e->spriteSettings.b6 = owner->spriteSettings.b6;
     e->animationState = owner->animationState & 0xe;

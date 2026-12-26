@@ -39,7 +39,7 @@ int FrontCheck(Entity *e, PlayerData *player) {
     cell = (u16)(((e->x.HALF.HI + delta->x - mapState.originX) >> 4)
                  | (((e->y.HALF.HI + delta->y - mapState.originY) >> 4) << 6));
     kind = GetCellKind(cell, e->layer);
-    cls = func_02083e54(kind);
+    cls = GetActTileForCellKind(kind);
     switch (cls) {
     case 0x4002:
         if (player->unk_35 & 0x80) {
@@ -50,7 +50,7 @@ int FrontCheck(Entity *e, PlayerData *player) {
         }
         next = cell + *(s16 *)((u8 *)cellDeltaTable + (e->animationState & ~1));
         attr = buf->attr[next];
-        cls = func_02083e54(GetCellKind((u16)next, e->layer));
+        cls = GetActTileForCellKind(GetCellKind((u16)next, e->layer));
         if ((attr == 0 || attr >= 0x20) && cls != 0x58) {
             buf->screen[cell] = 0x4000 + 3 + (e->animationState >> 1);
             player->unk_06 = 0xa0;
@@ -111,7 +111,7 @@ int FrontCheck(Entity *e, PlayerData *player) {
         obj = player->entity;
         cellNext = (u16)(((obj->x.HALF.HI - mapState.originX) >> 4) | (((obj->y.HALF.HI - mapState.originY) >> 4) << 6));
         kind = GetCellKind(cellNext, obj->layer);
-        if (func_02083e54(kind) == 0x43) {
+        if (GetActTileForCellKind(kind) == 0x43) {
             if (kind != playerWork[e->type].paletteBits.color + 0x176) {
                 break;
             }
@@ -123,7 +123,7 @@ int FrontCheck(Entity *e, PlayerData *player) {
         step2 = *(s16 *)((u8 *)cellDeltaTable + (e->animationState & ~1));
         if (!(player->unk_35 & 0x80) && e->frame != 0) {
             cellNext = (u16)(cell + step2);
-            cls = func_02083e54(GetCellKind(cellNext, e->layer));
+            cls = GetActTileForCellKind(GetCellKind(cellNext, e->layer));
             if (cls == 0x48 || cls == 0x49 || cls == 0x58) {
                 break;
             }
@@ -159,7 +159,7 @@ int FrontCheck(Entity *e, PlayerData *player) {
         stepNow = step2;
         cellNext = (u16)(cell - stepNow);
         step2 = (u16)(cellNext - stepNow);
-        cls = func_02083e54(GetCellKind(cellNext, e->layer));
+        cls = GetActTileForCellKind(GetCellKind(cellNext, e->layer));
         if (cls == 0x48 || cls == 0x49 || cls == 0x58) {
             break;
         }
@@ -206,7 +206,7 @@ BOOL FrontCheckAF(Entity *e, PlayerData *player) {
     offset = &data_020cd704[pairIndex];
     cell = (u16)(((e->x.HALF.HI + offset[0] - mapState.originX) >> 4) |
                  (((e->y.HALF.HI + offset[1] - mapState.originY) >> 4) << 6));
-    kind = func_02083e54(GetCellKind(cell, e->layer));
+    kind = GetActTileForCellKind(GetCellKind(cell, e->layer));
     switch (kind) {
     case 0x3d:
         if ((player->unk_35 & 0x80) == 0) {

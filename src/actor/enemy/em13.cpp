@@ -57,7 +57,7 @@ void em13_getnextpos(Entity *e) {
     e->timer = 0x11;
     e->x.HALF.HI = V(e)->warpX;
     e->y.HALF.HI = V(e)->warpY;
-    func_0208ae30(e);
+    ResolveCollisionLayer(e);
 }
 
 void em13_search(Entity *e) {
@@ -74,7 +74,7 @@ void em13_search(Entity *e) {
         e->action = 3;
         e->timer = 0x10;
         InitAnimationForceUpdate(e, e->animationState);
-        func_02085f98(e, 0x5c);
+        SoundReqClipped(e, 0x5c);
     } else {
         e->action = 1;
     }
@@ -150,10 +150,10 @@ BOOL em13_getpos(Entity *e) {
                  (((e->y.HALF.HI - mapState.originY) >> 4) << 6));
     index = (u32)Random() & 0x1f;
     cell = (u16)(em13_randomCellOffsets[index] + cell);
-    if (func_02083d4c(cell, 0x4000) != 0) {
+    if (GetCollisionData(cell, 0x4000) != 0) {
         goto nomove;
     }
-    if (func_02083d4c(cell, 0x8000) != 0) {
+    if (GetCollisionData(cell, 0x8000) != 0) {
         goto nomove;
     }
     newX = (u16)(((cell & 0x3f) << 4) + 8 + mapState.originX);

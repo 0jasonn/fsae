@@ -16,7 +16,7 @@ void Set3d(Entity *e) {
     if (e->type == 0) {
         b14 = e->spriteSettings.b14;
         b30 = e->spriteSettings.b30;
-        func_0208ae30(e);
+        ResolveCollisionLayer(e);
         e->spriteSettings.b14 = b14;
         e->spriteSettings.b30 = b30;
     }

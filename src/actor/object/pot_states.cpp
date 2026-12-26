@@ -123,10 +123,10 @@ void pot_push(Entity *e) {
     BG_BUFF_ *bg;
     if (e->timer-- != 0) {
         MoveDir(e);
-        func_0208aea0(e);
+        CheckLayerTransition(e);
         return;
     }
-    if (func_02085ccc(e) != 0) {
+    if (HandleTileHazard(e) != 0) {
         return;
     }
     e->action = 1;
@@ -139,7 +139,7 @@ void pot_push(Entity *e) {
     VARS(Vars_Pot, e)->savedCellState = bg->attr[MAP_CELL_INDEX(e->x.HALF.HI, e->y.HALF.HI)];
     bg->screen[MAP_CELL_INDEX(e->x.HALF.HI, e->y.HALF.HI)] = 0x4002;
     bg->attr[MAP_CELL_INDEX(e->x.HALF.HI, e->y.HALF.HI)] = 0x1d;
-    func_02089524(e);
+    RegisterCarryEntity(e);
 }
 
 void pot_clash(Entity *e, Entity *other) {

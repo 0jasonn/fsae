@@ -63,5 +63,5 @@ void stagesel_tenku(void) {
     }
     stagesel_scroll();
     objMoveFunc();
-    func_020830ec();
+    DrawEntities();
 }

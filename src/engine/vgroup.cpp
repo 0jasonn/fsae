@@ -72,7 +72,7 @@ void VGroupManager(void) {
             id = GetResTranslateID(id, vgroupIdTable, 0x3b);
         }
         graphics = KnifeApp_getZeldaResource_08dde0(KnifeApp_getInstance(), &size, id);
-        func_020845b0((slot << 9) + 0x6400000, graphics, (u16)size);
+        QueueDma((slot << 9) + 0x6400000, graphics, (u16)size);
         vgroupQueue[slot] = 0;
         if (!(request[0] & 0x80000000)) {
             vgroupSlots[vgroupSlots[slot].state & 0x3f].state &= 0xbf;
@@ -220,10 +220,10 @@ u8 countVGroupLine(u16 id) {
     return total;
 }
 
-// actorDispatch (0x02081360): an action handler from actorStateTable, then func_020857c8. Same shape as Throw.
+// actorDispatch (0x02081360): an action handler from actorStateTable, then DrawEntity. Same shape as Throw.
 void actorDispatch(Entity *e) {
     if (objActionsFrozen == 0) {
         actorStateTable[e->action](e);
     }
-    func_020857c8(e);
+    DrawEntity(e);
 }

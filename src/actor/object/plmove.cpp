@@ -40,7 +40,7 @@ void plmove(Entity *e) {
         if ((playerWork[0].entity->layer & e->layer) >> 14 != 0) {
             if (vars->rangeX >= (u16)(playerWork[0].entity->x.HALF.HI - x)) {
                 if (vars->rangeY >= (u16)(playerWork[0].entity->y.HALF.HI - y)) {
-                    func_020852f8(playerWork[0].entity, e->speed, e->direction);
+                    LinearMoveDirection(playerWork[0].entity, e->speed, e->direction);
                 }
             }
         }
@@ -49,7 +49,7 @@ void plmove(Entity *e) {
         if ((playerWork[1].entity->layer & e->layer) >> 14 != 0) {
             if (vars->rangeX >= (u16)(playerWork[1].entity->x.HALF.HI - x)) {
                 if (vars->rangeY >= (u16)(playerWork[1].entity->y.HALF.HI - y)) {
-                    func_020852f8(playerWork[1].entity, e->speed, e->direction);
+                    LinearMoveDirection(playerWork[1].entity, e->speed, e->direction);
                 }
             }
         }
@@ -58,7 +58,7 @@ void plmove(Entity *e) {
         if ((playerWork[2].entity->layer & e->layer) >> 14 != 0) {
             if (vars->rangeX >= (u16)(playerWork[2].entity->x.HALF.HI - x)) {
                 if (vars->rangeY >= (u16)(playerWork[2].entity->y.HALF.HI - y)) {
-                    func_020852f8(playerWork[2].entity, e->speed, e->direction);
+                    LinearMoveDirection(playerWork[2].entity, e->speed, e->direction);
                 }
             }
         }
@@ -67,7 +67,7 @@ void plmove(Entity *e) {
         if ((playerWork[3].entity->layer & e->layer) >> 14 != 0) {
             if (vars->rangeX >= (u16)(playerWork[3].entity->x.HALF.HI - x)) {
                 if (vars->rangeY >= (u16)(playerWork[3].entity->y.HALF.HI - y)) {
-                    func_020852f8(playerWork[3].entity, e->speed, e->direction);
+                    LinearMoveDirection(playerWork[3].entity, e->speed, e->direction);
                 }
             }
         }

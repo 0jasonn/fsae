@@ -21,7 +21,7 @@ void set4e_init(Entity *e) {
     e->spriteSettings.b30 = 1;
     e->action = e->action + 1;
 
-    switch (func_02083c84(e)) {
+    switch (GetCellKindAtEntity(e)) {
     case 0xcd:
         e->x.HALF.HI += 0x10;
         e->y.HALF.HI += 0x10;

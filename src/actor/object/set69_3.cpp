@@ -163,7 +163,7 @@ void rr_type1_init_07623c(Entity *e) {
     e->spriteSettings.b0 = 1;
     e->health = 0xff;
     InitAnimationForceUpdate(e, 0);
-    func_02085cf8(e);
+    AllocAffineSlot(e);
     v = VARS(Vars_Set69Type1, e);
     v->spriteBits.b8 |= 2;
     v->scaleX = 0x100;
@@ -232,7 +232,7 @@ void type1_suikomare(Entity *e) {
         ObjAffineSet2(&scrollArgs, e);
         return;
     }
-    func_02085d34(e);
+    FreeAffineSlot(e);
     PutObjWork(e);
 }
 
@@ -241,7 +241,7 @@ void set69_type2(Entity *e) {
         e->action = 1;
         e->spriteSettings.b0 = 1;
         InitAnimationForceUpdate(e, 1);
-        func_02085cf8(e);
+        AllocAffineSlot(e);
     }
     if (e->parent->health != 0) {
         ObjPosCopyOfs32(e->parent, e, 0, 1);
@@ -251,7 +251,7 @@ void set69_type2(Entity *e) {
         ObjAffineSet2(&scrollArgs, e);
         return;
     }
-    func_02085d34(e);
+    FreeAffineSlot(e);
     PutObjWork(e);
 }
 

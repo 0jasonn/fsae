@@ -16,7 +16,7 @@ void tama06_type1_init(Entity *e) {
     e->action = 1;
     e->z.HALF.HI = 1 - 5;
     e->unk_5e.b0 = 3;
-    func_0208ae78(e);
+    UpdateSpriteForCollisionLayer(e);
     InitAnimationForceUpdate(e, 1);
     tama06_type1_move(e);
 }
@@ -45,7 +45,7 @@ void tama06_type2_init(Entity *e) {
     e->action = 1;
     e->z.HALF.HI = 1 - 5;
     e->unk_5e.b0 = 3;
-    func_0208ae78(e);
+    UpdateSpriteForCollisionLayer(e);
     InitAnimationForceUpdate(e, 1);
     tama06_type2_move(e);
 }

@@ -8,7 +8,7 @@
 //     either re-rolls the sprite (phase 1) or switches to action 1 (phase 2), then plays SFX 0xb4 and runs fiveMove.
 //   prtDamage (0x020801a0): hits the parent with damage 0x14 (or 5 for type 0) and drops a rupee.
 //   fiveMove (0x02080238): shared per-frame update for the throw family, with the five-frame timer.
-//   Throw (0x020802e4): dispatches on subAction through Throw_stateTable unless the game is paused, then runs func_020857c8.
+//   Throw (0x020802e4): dispatches on subAction through Throw_stateTable unless the game is paused, then runs DrawEntity.
 
 void tama11_move0(Entity *e) {
     u8 direction;
@@ -19,7 +19,7 @@ void tama11_move0(Entity *e) {
             if (KnifeApp_isWirelessMode(KnifeApp_getInstance()) != 0 || e->type == 0) {
                 direction = e->baseDirection;
             } else {
-                direction = func_02086078(e, e->parent);
+                direction = CalculateDirectionToEntity(e, e->parent);
             }
             // Preserve the original direction store before the frame-counter read.
             *(volatile u8 *)&e->direction = direction;
@@ -57,7 +57,7 @@ void tama11_move1(Entity *e) {
                 if (KnifeApp_isWirelessMode(KnifeApp_getInstance()) || Knife_Single_SinglePlay_GetInstance()[1] != 0) {
                     e->direction = e->baseDirection;
                 } else {
-                    e->direction = func_02086078(e, playerWork[e->spriteSettings.b20 - 7].entity);
+                    e->direction = CalculateDirectionToEntity(e, playerWork[e->spriteSettings.b20 - 7].entity);
                 }
             } else {
                 e->action = 1;
@@ -65,7 +65,7 @@ void tama11_move1(Entity *e) {
                 if (KnifeApp_isWirelessMode(KnifeApp_getInstance())) {
                     e->direction = e->baseDirection;
                 } else {
-                    e->direction = func_02086078(e, e->parent);
+                    e->direction = CalculateDirectionToEntity(e, e->parent);
                 }
             }
             EnqueueSFX(0xb4);
@@ -95,7 +95,7 @@ void prtDamage(Entity *e) {
     } else {
         EmBossDropRupee(e, VARS(Tama11Vars, e)->frameCounter, 0, 0);
     }
-    func_02085f98(e, 0x2d);
+    SoundReqClipped(e, 0x2d);
 }
 
 // fiveMove (0x02080238)
@@ -131,5 +131,5 @@ void Throw(Entity *e) {
     if (objActionsFrozen == 0) {
         Throw_stateTable[e->subAction](e);
     }
-    func_020857c8(e);
+    DrawEntity(e);
 }

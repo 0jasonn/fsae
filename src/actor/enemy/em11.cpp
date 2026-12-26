@@ -118,7 +118,7 @@ void em11_jump(Entity *e) {
     if ((e->frame & 0x80) == 0) {
         UpdateAnimationSingleFrame(e);
     }
-    func_020847a0(e);
+    ProcessMovement0(e);
     if (UpdateGravity(e, 0x1200) != 0) {
         return;
     }

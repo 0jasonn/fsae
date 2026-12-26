@@ -13,7 +13,7 @@ void set3d_init(Entity *e) {
     e->spriteSettings.b30 = 1;
     if (e->type == 0) {
         e->type2 = EmGetAimPl()->type;
-        e->direction = func_02086078(e, playerWork[e->type2].entity);
+        e->direction = CalculateDirectionToEntity(e, playerWork[e->type2].entity);
         v->timer64 = 0x78;
         e->unk_21 = 0;
         e->spriteSettings.b14 = 0;

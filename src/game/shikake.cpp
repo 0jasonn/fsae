@@ -323,7 +323,7 @@ void func_020227b4(u32 *record) {
     dir = (record[0] >> 16) & 6;
     layer = record[0] & 0xc000;
     kind = 0;
-    cellClass = func_02083d00(cell, layer);
+    cellClass = GetActTile(cell, layer);
     switch (cellClass) {
     case 0x27:
         count = 1;

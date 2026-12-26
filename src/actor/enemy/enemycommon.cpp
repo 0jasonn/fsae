@@ -56,7 +56,7 @@ BOOL EnemyInit(Entity *e) {
     e->poseId = (u8)row[6];
     e->unk_5c = row[7];
     e->unk_23 = 0;
-    func_0208ae78(e);
+    UpdateSpriteForCollisionLayer(e);
     return FALSE;
 }
 
@@ -137,7 +137,7 @@ Entity *EmGetTama(Entity *e, u8 kind, u8 flags) {
 void EmDivPosSet(Entity *e, Entity *first, Entity *second) {
     if (first != NULL) {
         EmPalamCopy(e, first);
-        if (func_02083d18(first, 6, 0) == 0) {
+        if (GetCollisionDataRelativeToEntity(first, 6, 0) == 0) {
             if (first->x.HALF.HI + 6 < mapState.limitX) {
                 first->x.HALF.HI = first->x.HALF.HI + 6;
             }
@@ -147,7 +147,7 @@ void EmDivPosSet(Entity *e, Entity *first, Entity *second) {
         return;
     }
     EmPalamCopy(e, second);
-    if (func_02083d18(second, -6, 0) != 0) {
+    if (GetCollisionDataRelativeToEntity(second, -6, 0) != 0) {
         return;
     }
     if (first->x.HALF.HI - 6 >= 0) {
@@ -208,14 +208,14 @@ u8 EmMagneMove(Entity *e, u16 speed) {
                 continue;
             }
             base = (pullDir[k] + 4) & 0x18;
-            func_020852f8(e, speed, base);
+            LinearMoveDirection(e, speed, base);
             if ((pullDir[k] & 7) == 0) {
                 continue;
             }
             if (((pullDir[k] - base) & 0x1f) < 0x10) {
-                func_020852f8(e, 0x80, (base + 8) & 0x18);
+                LinearMoveDirection(e, 0x80, (base + 8) & 0x18);
             } else {
-                func_020852f8(e, 0x80, (base - 8) & 0x18);
+                LinearMoveDirection(e, 0x80, (base - 8) & 0x18);
             }
         }
     }

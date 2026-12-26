@@ -6,7 +6,7 @@
 
 void Em27(Entity *e) {
     func_02084700(e);
-    em27_mainTable[func_02084a30(e)](e);
+    em27_mainTable[GetNextFunction(e)](e);
 }
 
 void em27_normal(Entity *e) {
@@ -35,7 +35,7 @@ void em27_init(Entity *e) {
 }
 
 void em27_move(Entity *e) {
-    func_020847dc(e);
+    ProcessMovement2Reflect(e);
     UpdateAnimationSingleFrame(e);
     V(e)->lifeTimer--;
     if (V(e)->lifeTimer == 0) {

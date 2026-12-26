@@ -98,7 +98,7 @@ void tama0f_init(Entity *e) {
         e->spriteSettings.b16 = e->timer + 7;
         e->spriteSettings.b20 = e->spriteSettings.b16;
         e->speed = 0x100;
-        e->direction = func_02086078(e, playerWork[e->timer].entity);
+        e->direction = CalculateDirectionToEntity(e, playerWork[e->timer].entity);
         e->subtimer = 3;
         parentType = e->parent->type;
         VARS(Vars_Tama0f, e)->fireTimer = parentType;
@@ -131,7 +131,7 @@ void tama0f_init(Entity *e) {
         }
         break;
     case 1:
-        e->direction = func_02086078(e, playerWork[e->timer].entity);
+        e->direction = CalculateDirectionToEntity(e, playerWork[e->timer].entity);
         e->subtimer = 0x14;
         VARS(Vars_Tama0f, e)->fireTimer = 0x12c;
         e->speed = 0xc0;
@@ -140,7 +140,7 @@ void tama0f_init(Entity *e) {
         EnqueueSFX(0xba);
         break;
     case 2:
-        if (func_02083d28(e) == 0) {
+        if (GetCollisionDataAtEntity(e) == 0) {
             e->subtimer = 0x3c;
             e->spriteSettings.b16 = 0xb;
             e->spriteSettings.b20 = e->spriteSettings.b16;
@@ -216,9 +216,9 @@ void tama0f_storm(Entity *e) {
                             index = 0;
                         }
                     }
-                    e->direction = func_02086078(e, playerWork[index].entity);
+                    e->direction = CalculateDirectionToEntity(e, playerWork[index].entity);
                 } else {
-                    e->direction = func_02086078(e, playerWork[e->timer].entity);
+                    e->direction = CalculateDirectionToEntity(e, playerWork[e->timer].entity);
                 }
             } else {
                 index = func_02085608();
@@ -228,7 +228,7 @@ void tama0f_storm(Entity *e) {
                         index = 0;
                     }
                 }
-                e->direction = func_02086078(e, playerWork[index].entity);
+                e->direction = CalculateDirectionToEntity(e, playerWork[index].entity);
             }
             EnqueueSFX(0xb4);
             break;
@@ -250,13 +250,13 @@ void tama0f_storm(Entity *e) {
                     e->spriteSettings.b16 = (index & 0xff) + 7;
                     e->spriteSettings.b20 = e->spriteSettings.b16;
                     if (VS(e)->stormTimer != 0) {
-                        e->direction = func_02086078(e, playerWork[index].entity);
+                        e->direction = CalculateDirectionToEntity(e, playerWork[index].entity);
                     } else {
-                        e->direction = func_02086078(e, e->parent);
+                        e->direction = CalculateDirectionToEntity(e, e->parent);
                     }
                 }
             } else {
-                e->direction = func_02086078(e, e->parent);
+                e->direction = CalculateDirectionToEntity(e, e->parent);
             }
             EnqueueSFX(0xb4);
             break;
@@ -279,7 +279,7 @@ void tama0f_storm(Entity *e) {
             }
         }
     }
-    func_020852ec(e);
+    LinearMoveUpdate(e);
     if (e->wallFlags != 0) {
         VARS(Vars_Tama0fParent, e->parent)->stormActive = 0;
         PutObjWork(e);
@@ -327,7 +327,7 @@ void tama0f_fireshot(Entity *e) {
         subtimer = e->subtimer;
         e->subtimer = subtimer - 1;
         if (subtimer == 0) {
-            e->direction = func_02086078(e, playerWork[e->timer].entity);
+            e->direction = CalculateDirectionToEntity(e, playerWork[e->timer].entity);
             e->subtimer = 0x14;
         }
     } else {
@@ -382,7 +382,7 @@ void tama0f_break(Entity *e) {
     e->subtimer = 0;
     UpdateAnimationSingleFrame(e);
     if (UpdateGravity(e, 0x2000)) {
-        func_020852ec(e);
+        LinearMoveUpdate(e);
         return;
     }
     if (e->health != 0) {
@@ -398,7 +398,7 @@ void tama0f_break(Entity *e) {
                 e->direction = (p->entity->animationState & 6) << 2;
                 e->speed = p->entity->speed;
                 e->subtimer = e->subtimer | (u8)(1 << (p->entity->animationState >> 1));
-                func_020852ec(e);
+                LinearMoveUpdate(e);
             }
         }
         i = 0;

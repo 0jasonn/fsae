@@ -31,7 +31,7 @@ void em0b_init(Entity *e) {
 void em0b_wait(Entity *e) {
     u32 input;
 
-    input = func_02084ac8(e, 10);
+    input = CheckPlayerInLine(e, 10);
     if ((input & 0x80) == 0) {
         return;
     }
@@ -63,7 +63,7 @@ void em0b_wait(Entity *e) {
 extern const s16 data_020cfdec[]; // em0b step table: x and y step for each direction / 8
 
 // em0b_move(OBJ_WORK_*), 0x0202c350: the slide of em0b. It turns around (next action, half speed, opposite direction,
-// sound when it has already moved) when the cell one step ahead is reserved by a push block, when func_020847a0 fails,
+// sound when it has already moved) when the cell one step ahead is reserved by a push block, when ProcessMovement0 fails,
 // or, while the timer runs, when the position passes slideLimit in the slide direction. counter78 counts the frames
 // moved, up to 0x3c.
 void em0b_move(Entity *e) {
@@ -81,7 +81,7 @@ void em0b_move(Entity *e) {
                                     e->layer) != 0
                   ? TRUE
                   : turn;
-    if (func_020847a0(e) == 0 || blocked) {
+    if (ProcessMovement0(e) == 0 || blocked) {
         turn = TRUE;
     } else if (e->timer != 0) {
         switch (e->direction >> 3) {
@@ -122,7 +122,7 @@ void em0b_move(Entity *e) {
 
 // Return: when the check of the state is clear the action goes back two steps and the speed is doubled.
 void em0b_return(Entity *e) {
-    if (func_020847a0(e) != 0) {
+    if (ProcessMovement0(e) != 0) {
         return;
     }
     e->action -= 2;
@@ -139,7 +139,7 @@ BOOL trapAttBitCheck(Entity *e) {
     index = (e->direction >> 1) & 0xff;
     px = (u16)(e->x.HALF.HI + data_020cfdfc[index]);
     py = (u16)(e->y.HALF.HI + data_020cfdfc[index + 1]);
-    result = func_02083d30((s16)px, (s16)py, e->layer);
+    result = GetCollisionDataAtWorldCoords((s16)px, (s16)py, e->layer);
     if ((py & 8) == 0) {
         result = (u8)(result >> 2);
     }
@@ -151,7 +151,7 @@ BOOL trapAttBitCheck(Entity *e) {
     }
     px = (u16)(e->x.HALF.HI + data_020cfdfc[index + 2]);
     py = (u16)(e->y.HALF.HI + data_020cfdfc[index + 3]);
-    result = func_02083d30((s16)px, (s16)py, e->layer);
+    result = GetCollisionDataAtWorldCoords((s16)px, (s16)py, e->layer);
     if ((py & 8) == 0) {
         result = (u8)(result >> 2);
     }

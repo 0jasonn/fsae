@@ -14,7 +14,7 @@ void Set20(Entity *e) {
 // Init: starts the animation and sound, sets the hitbox and the combat stats.
 void set20_init(Entity *e) {
     if ((e->layer & 0xc000) == 0) {
-        func_0208ae30(e);
+        ResolveCollisionLayer(e);
     }
     e->action++;
     e->spriteSettings.b0 = 1;
@@ -27,7 +27,7 @@ void set20_init(Entity *e) {
     e->hitbox = *(const void **)((const u8 *)set20_stateTable + 0x24);
     e->unk_5c = 0x7ff;
     InitAnimationForceUpdate(e, 1);
-    func_02084180(e);
+    AddCheckSlot(e);
     EnqueueSFX(3);
 }
 
@@ -39,7 +39,7 @@ void set20_move(Entity *e) {
     UpdateAnimationSingleFrame(e);
     frame = e->frame;
     if (frame & 0x80) {
-        func_020841b0(e);
+        RemoveCheckSlot(e);
         PutObjWork(e);
         return;
     }

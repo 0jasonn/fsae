@@ -252,7 +252,7 @@ extern "C" void Knife_Hud_HudManager_updateEquipIcon_single(Knife::Hud::HudManag
         resource = KnifeHud_isWideLanguage()
                            ? KnifeApp_getZeldaResource_08ddcc(KnifeApp_getInstance(), 0x287)
                            : KnifeApp_getZeldaResource_08ddcc(KnifeApp_getInstance(), 0xa1);
-        func_020845b0(0x6405d00 + i * 0x80, resource + data_0211c700[item][0], 0x80);
+        QueueDma(0x6405d00 + i * 0x80, resource + data_0211c700[item][0], 0x80);
         offsetX = data_020ddcd8[item].x;
         offsetY = data_020ddcd8[item].y;
         slot = 4;
@@ -301,7 +301,7 @@ extern "C" void Knife_Hud_HudManager_updateEquipIcon_wireless(Knife::Hud::HudMan
     resource = KnifeHud_isWideLanguage()
                    ? KnifeApp_getZeldaResource_08ddcc(KnifeApp_getInstance(), 0x287)
                    : KnifeApp_getZeldaResource_08ddcc(KnifeApp_getInstance(), 0xa1);
-    func_020845b0(0x6405d00, resource + data_0211c700[item][0], 0x80);
+    QueueDma(0x6405d00, resource + data_0211c700[item][0], 0x80);
     x = data_020ddcd8[item].x;
     y = data_020ddcd8[item].y;
     palette = data_020ddca4[item];

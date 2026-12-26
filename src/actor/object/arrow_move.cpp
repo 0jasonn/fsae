@@ -21,7 +21,7 @@ void arrow_move(Entity *e) {
             e->spriteSettings.b0 ^= 1;
         }
         if (--VARS(ArrowVars, e)->lifetime == 0) {
-            func_020841b0(e);
+            RemoveCheckSlot(e);
             PutObjWork(e);
             return;
         }
@@ -30,7 +30,7 @@ void arrow_move(Entity *e) {
             if (e->attackDamage > 3) {
                 return;
             }
-            func_020841b0(e);
+            RemoveCheckSlot(e);
             PutObjWork(e);
             return;
         }
@@ -48,7 +48,7 @@ void arrow_move(Entity *e) {
             s32 cell = ((e->x.HALF.HI - mapState.originX) >> 4) | (((e->y.HALF.HI - mapState.originY) >> 4) << 6);
             u16 index = (u16)(bg->screen[cell] & 0x7ff);
             u16 value = bg->cellMap[index];
-            if (func_020899bc(value, data_021180a8) == 0 && func_02083cdc(e) != 0x47 &&
+            if (func_020899bc(value, data_021180a8) == 0 && GetActTileAtEntity(e) != 0x47 &&
                 func_02085890(e, data_0211857c, e->x.HALF.HI, e->y.HALF.HI) != 0) {
                 e->action++;
                 if (e->attackDamage > 3) {
@@ -56,7 +56,7 @@ void arrow_move(Entity *e) {
                 }
                 e->timer = 0x1e;
                 InitAnimationForceUpdate(e, e->unk_23 + 2);
-                func_020841b0(e);
+                RemoveCheckSlot(e);
                 e->speed = e->statusFlags = 0;
                 e->x.WORD = e->x.WORD > 0 ? e->x.WORD : 0;
                 e->y.WORD = e->y.WORD > 0 ? e->y.WORD : 0;
@@ -66,7 +66,7 @@ void arrow_move(Entity *e) {
         if (e->contactFlags == 0) {
             return;
         }
-        func_020841b0(e);
+        RemoveCheckSlot(e);
         if ((e->contactFlags & 0x3f) != 0 && (e->contactFlags & 0x3f) <= 0x15) {
             e->spriteSettings.b0 = 1;
             e->action = 3;
@@ -114,7 +114,7 @@ void arrow_move(Entity *e) {
         if (playerWork[e->type].inUse == 0 || (playerWork[e->type].inUse & 8)) {
             playerWork[e->type].weapon = NULL;
             playerWork[e->type].tameState = 0;
-            func_020841b0(e);
+            RemoveCheckSlot(e);
             PutObjWork(e);
         }
     }

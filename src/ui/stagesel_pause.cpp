@@ -62,7 +62,7 @@ void stagesel_message(void) {
         break;
     }
     objMoveFunc();
-    func_020830ec();
+    DrawEntities();
     CommFrameUpdate();
 }
 
@@ -189,7 +189,7 @@ void stagesel_dialog(void) {
     }
     stagesel_scroll();
     objMoveFunc();
-    func_020830ec();
+    DrawEntities();
     CommFrameUpdate();
     switch (taskSubStep) {
     case 0:

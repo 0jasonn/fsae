@@ -76,7 +76,7 @@ void set38_move(Entity *e) {
         if (e->timer != 0) {
             e->timer--;
         } else {
-            func_02089524(e);
+            RegisterCarryEntity(e);
         }
         UpdateAnimationSingleFrame(e);
         if (e->frame & 0x80) {
@@ -108,7 +108,7 @@ void heart_throw_throw(Entity *e) {
 }
 
 void heart_throw_end(Entity *e) {
-    if (func_02085c28(e) == 0) {
+    if (GetTileHazardType(e) == 0) {
         EffectSet(e, 0xd, 0);
     }
     e->spriteSettings.b0 = 0;

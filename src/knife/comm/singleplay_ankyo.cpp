@@ -10,7 +10,7 @@ BOOL Knife_Single_SinglePlay_CheckAnkyo_094a88(void *self, u32 kind, Entity *e, 
     if (kind != 0x21 && kind != 0x25) {
         return FALSE;
     }
-    s32 value = func_02083c8c(x, y, e->layer);
+    s32 value = GetCellKindAtWorldCoords(x, y, e->layer);
     if (value - 0x176 == playerWork[e->type].paletteBits.color || (u16)(value + 0xbfea) <= 1) {
         return FALSE;
     }

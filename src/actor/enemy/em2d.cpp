@@ -222,7 +222,7 @@ void em2c_type0_2ndMove_034ea0(Entity *e) {
     }
     if (--e->timer != 0) {
         if ((e->timer & 3) == 0) {
-            func_02086200(e, GetDirectionToEntity(e, V(e)->aimTarget));
+            TurnDirectionToward(e, GetDirectionToEntity(e, V(e)->aimTarget));
             int anim = ((e->direction + 2) >> 2) & 7;
             if (anim != e->animationState) {
                 InitAnimationForceUpdate(e, (e->animationState = anim) + 0x14);
@@ -433,7 +433,7 @@ void type0_3rdAimMove(Entity *e) {
     }
     if (--e->timer != 0) {
         if ((e->timer & 3) == 0) {
-            func_02086200(e, GetDirectionToEntity(e, V(e)->aimTarget));
+            TurnDirectionToward(e, GetDirectionToEntity(e, V(e)->aimTarget));
             int anim = ((e->direction + 2) >> 2) & 7;
             if (anim != e->animationState) {
                 InitAnimationForceUpdate(e, (e->animationState = anim) + 0x14);

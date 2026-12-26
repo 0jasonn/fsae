@@ -9,7 +9,7 @@
 // em21_jumpInit, em21_jump, em21_jumpEnd, em21_crossCheck, Em22.
 
 void Em21(Entity *e) {
-    em21_stateTable[func_02084a30(e)](e);
+    em21_stateTable[GetNextFunction(e)](e);
 }
 
 void em21_normal(Entity *e) {

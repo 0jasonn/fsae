@@ -63,7 +63,7 @@ void moji_init(Entity *e) {
 }
 
 void moji_fall(Entity *e) {
-    if (func_02086044(e, 0x1600) == 0) {
+    if (GravityUpdate(e, 0x1600) == 0) {
         e->action = 2;
     }
 }

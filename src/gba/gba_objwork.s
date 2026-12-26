@@ -46,33 +46,33 @@
     .extern _Z11ObjPosCopy2P9OBJ_WORK_S0_
     .extern _Z12CheckKenBeamP9OBJ_WORK_
     .extern _Z13UpdateGravityP9OBJ_WORK_i
-    .extern _Z13func_02083c8ciit
-    .extern _Z13func_02083cccP9OBJ_WORK_ss
-    .extern _Z13func_02083d18P9OBJ_WORK_ii
-    .extern _Z13func_02083e54i
+    .extern _Z24GetCellKindAtWorldCoordsiit
+    .extern _Z26GetActTileRelativeToEntityP9OBJ_WORK_ss
+    .extern _Z32GetCollisionDataRelativeToEntityP9OBJ_WORK_ii
+    .extern _Z21GetActTileForCellKindi
     .extern _Z13func_02083ed8P9OBJ_WORK_S0_
-    .extern _Z13func_02084180P9OBJ_WORK_
+    .extern _Z12AddCheckSlotP9OBJ_WORK_
     .extern _Z13func_02084700P9OBJ_WORK_
-    .extern _Z13func_020847c8P9OBJ_WORK_
-    .extern _Z13func_020847f8P9OBJ_WORK_
+    .extern _Z16ProcessMovement2P9OBJ_WORK_
+    .extern _Z23ProcessMovement1ReflectP9OBJ_WORK_
     .extern _Z13func_020849c8P9OBJ_WORK_
-    .extern _Z13func_02084a30P9OBJ_WORK_
-    .extern _Z13func_020852f8P9OBJ_WORK_lh
+    .extern _Z15GetNextFunctionP9OBJ_WORK_
+    .extern _Z19LinearMoveDirectionP9OBJ_WORK_lh
     .extern _Z13func_02085620m
-    .extern _Z13func_020857c8P9OBJ_WORK_
+    .extern _Z10DrawEntityP9OBJ_WORK_
     .extern _Z13func_02085934P9OBJ_WORK_h
     .extern _Z13func_02085990P9OBJ_WORK_
     .extern _Z13func_020859a0P9OBJ_WORK_hh
-    .extern _Z13func_02085a60P9OBJ_WORK_t
-    .extern _Z13func_02085cccP9OBJ_WORK_
-    .extern _Z13func_02085d34P9OBJ_WORK_
+    .extern _Z16ReflectDirectionP9OBJ_WORK_t
+    .extern _Z16HandleTileHazardP9OBJ_WORK_
+    .extern _Z14FreeAffineSlotP9OBJ_WORK_
     .extern _Z13func_02085e08P9OBJ_WORK_S0_
-    .extern _Z13func_02085f98P9OBJ_WORK_m
-    .extern _Z13func_02086044P9OBJ_WORK_i
+    .extern _Z15SoundReqClippedP9OBJ_WORK_m
+    .extern _Z13GravityUpdateP9OBJ_WORK_i
     .extern _Z13func_020860dcP9OBJ_WORK_
-    .extern _Z13func_0208ab14P9OBJ_WORK_S0_
-    .extern _Z13func_0208ae30P9OBJ_WORK_
-    .extern _Z13func_0208ae78P9OBJ_WORK_
+    .extern _Z12CopyPositionP9OBJ_WORK_S0_
+    .extern _Z21ResolveCollisionLayerP9OBJ_WORK_
+    .extern _Z29UpdateSpriteForCollisionLayerP9OBJ_WORK_
     .extern _Z14PlTelopRequesttt
     .extern _Z17PlWeaponFireCheckP9OBJ_WORK_
     .extern _Z18GetFacingDirectionP9OBJ_WORK_S0_
@@ -251,8 +251,8 @@
     .extern func_02083a5c
     .extern func_02083c08
     .extern func_02083c64
-    .extern func_02083ce4
-    .extern func_02083d30
+    .extern GetActTileAtWorldCoords
+    .extern GetCollisionDataAtWorldCoords
     .extern func_02083d84
     .extern func_02083d90
     .extern func_02083dd4
@@ -262,7 +262,7 @@
     .extern func_020840b0
     .extern func_020840bc
     .extern func_020840c0
-    .extern func_020841b0
+    .extern RemoveCheckSlot
     .extern func_02084264
     .extern func_02084368
     .extern func_02084910
@@ -286,14 +286,14 @@
     .extern func_02085774
     .extern func_02085786
     .extern func_020857a0
-    .extern func_02085848
+    .extern CheckOnScreen
     .extern func_0208589c
     .extern func_02085914
     .extern func_02085a9c
     .extern func_02085adc
     .extern func_02085b00
     .extern func_02085bc0
-    .extern func_02085c28
+    .extern GetTileHazardType
     .extern func_02085e8c
     .extern func_02086168
     .extern func_02086378
@@ -386,7 +386,7 @@
     .extern func_0208aa04
     .extern func_0208aaa4
     .extern func_0208aac0
-    .extern func_0208aea0
+    .extern CheckLayerTransition
     .extern func_0208af08
     .extern func_0208b720
     .extern func_0208b9f4
@@ -601,9 +601,9 @@ gba_L_02084570:
     pop {r4, r5} ; 020845aa pop {r4, r5}
     push {lr} ; 020845ac push {lr}
     pop {pc} ; 020845ae pop {pc}
-    .global _Z13func_020845b0mPvt
-    .type _Z13func_020845b0mPvt, @function
-_Z13func_020845b0mPvt:
+    .global _Z8QueueDmamPvt
+    .type _Z8QueueDmamPvt, @function
+_Z8QueueDmamPvt:
     push {lr} ; 020845b0 push {lr}
     mov r3, #0x0 ; 020845b2 movs r3, #0x0
     push {r4, r5} ; 020845b4 push {r4, r5}
@@ -715,9 +715,9 @@ func_02084634:
 .L_0208466c:
     add r0, r2, #0x0 ; 0208466c adds r0, r2, #0x0
     pop {pc} ; 0208466e pop {pc}
-    .global _Z13func_02084670PKhi
-    .type _Z13func_02084670PKhi, @function
-_Z13func_02084670PKhi:
+    .global _Z7ReadBitPKhi
+    .type _Z7ReadBitPKhi, @function
+_Z7ReadBitPKhi:
     push {lr} ; 02084670 push {lr}
     lsr r2, r1, #0x5 ; 02084672 lsrs r2, r1, #0x5
     lsl r2, r2, #0x2 ; 02084674 lsls r2, r2, #0x2

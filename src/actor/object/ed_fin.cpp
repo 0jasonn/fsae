@@ -32,7 +32,7 @@ void fin_init(Entity *e) {
     e->spriteSettings.b14 = 0;
     e->x.HALF.HI = 0x80;
     e->y.HALF.HI = 0xd0;
-    func_02085cf8(e);
+    AllocAffineSlot(e);
 
     v->scaleX = 0x100;
     v->scaleY = 0x800;

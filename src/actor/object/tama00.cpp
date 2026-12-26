@@ -73,12 +73,12 @@ void tama00_move(Entity *e) {
             PutObjWork(e);
             return;
         }
-        func_02085a60(e, e->wallFlags);
+        ReflectDirection(e, e->wallFlags);
         tama00_hajikiInit(e);
-        func_0208af0c(e);
+        UpdateCollisionLayer(e);
         return;
     }
-    func_0208af0c(e);
+    UpdateCollisionLayer(e);
 }
 
 // tama00_hajiki, 0x0207c8f8. Flick motion: moves, animates and removes the actor when it stops.

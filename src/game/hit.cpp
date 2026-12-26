@@ -35,14 +35,14 @@ u8 decVital(Entity *e, Entity *t) {
         }
         damage = -(s8)damage;
         damage = AddHeart(e, (s16)damage);
-        func_02085f98(e, 0xc3);
+        SoundReqClipped(e, 0xc3);
     } else {
         damage = (s16)(e->health - t->attackDamage);
         if (e->objKind == 3) {
             if (e->unk_6a != 0) {
-                func_02085f98(e, 0x2d);
+                SoundReqClipped(e, 0x2d);
             } else {
-                func_02085f98(e, 4);
+                SoundReqClipped(e, 4);
             }
         }
     }
@@ -113,7 +113,7 @@ void setKokin(Entity *e, Entity *t) {
     child->y.HALF.HI = (e->y.HALF.HI + t->y.HALF.HI) >> 1;
     child->z.HALF.HI = (e->z.HALF.HI + t->z.HALF.HI) >> 1;
     child->layer = e->layer;
-    func_0208ae78(child);
+    UpdateSpriteForCollisionLayer(child);
 }
 
 // Handler 0: nothing happens and the hit is not consumed

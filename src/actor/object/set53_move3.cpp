@@ -48,7 +48,7 @@ void set53_move3(Entity *e) {
                 v->cell = 0;
             }
             MoveDir(e);
-            cell = func_02083c84(e);
+            cell = GetCellKindAtEntity(e);
             if (cell == v->cell) {
                 continue;
             }
@@ -60,7 +60,7 @@ void set53_move3(Entity *e) {
                     0x4019;
                 continue;
             }
-            kind = func_02083cdc(e);
+            kind = GetActTileAtEntity(e);
             if (kind == 0x2e) {
                 drifted = TRUE;
             }
@@ -133,7 +133,7 @@ void set53_move3(Entity *e) {
             case 0x64:
                 break;
             default:
-                switch (func_02083cdc(e)) {
+                switch (GetActTileAtEntity(e)) {
                 case 0x43:
                     e->action = 5;
                     InitAnimationForceUpdate(e, 8);
@@ -160,7 +160,7 @@ void set53_move3(Entity *e) {
     }
     if (!(e->animationState & 1)) {
         piece = NULL;
-        switch ((u8)func_02083ccc(e, data_020db854[e->animationState], data_020db854[e->animationState + 1])) {
+        switch ((u8)GetActTileRelativeToEntity(e, data_020db854[e->animationState], data_020db854[e->animationState + 1])) {
         case 0x5d:
             if (!drifted) {
                 piece = GetSetWork(0x54, 0, 0);
@@ -188,7 +188,7 @@ void set53_move3(Entity *e) {
         }
         dx = data_020db854[e->animationState ^ 4];
         dy = data_020db854[(e->animationState ^ 4) + 1];
-        switch ((u8)func_02083ccc(e, dx, dy)) {
+        switch ((u8)GetActTileRelativeToEntity(e, dx, dy)) {
         case 0x5e:
             piece = GetSetWork(0x54, 4, 0);
             if (piece != NULL) {
@@ -268,5 +268,5 @@ void set53_fall(Entity *e) {
         e->hitbox = data_020db864;
     }
     v->speed = 0;
-    v->cell = func_02083c84(e);
+    v->cell = GetCellKindAtEntity(e);
 }

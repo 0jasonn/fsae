@@ -22,7 +22,7 @@ void em25_aimMove(Entity *e) {
     getAimPos(e);
     if ((u16)(e->x.HALF.HI - V(e)->aimX + 2) > 4 || (u16)(e->y.HALF.HI - V(e)->aimY + 2) > 4) {
         e->direction = CalculateDirectionTo(e->x.HALF.HI, e->y.HALF.HI, V(e)->aimX, V(e)->aimY);
-        func_020847a0(e);
+        ProcessMovement0(e);
     }
     if (e->subtimer != 0) {
         e->subtimer--;

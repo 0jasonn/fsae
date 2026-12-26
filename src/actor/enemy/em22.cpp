@@ -77,10 +77,10 @@ void em22_aim(Entity *e) {
 
 void em22_move(Entity *e) {
     if ((frameCounter.frame & 7) == 0) {
-        func_02086200(e, GetDirectionToEntity(e, VARS(Vars_em22, e)->aimTarget));
+        TurnDirectionToward(e, GetDirectionToEntity(e, VARS(Vars_em22, e)->aimTarget));
     }
     spdmgr(e);
-    func_020847a0(e);
+    ProcessMovement0(e);
     if (--e->timer == 0) {
         e->action = 1;
         e->timer = em22_moveTimerTable[Random() & 7];

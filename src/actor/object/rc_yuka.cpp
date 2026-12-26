@@ -16,10 +16,10 @@ typedef struct Vars_RcYuka {
 
 
 #define RC_MOVE_PLAYERS(dir)                              \
-    if (mask & 1) func_020852f8(playerWork[0].entity, dist, dir); \
-    if (mask & 2) func_020852f8(playerWork[1].entity, dist, dir); \
-    if (mask & 4) func_020852f8(playerWork[2].entity, dist, dir); \
-    if (mask & 8) func_020852f8(playerWork[3].entity, dist, dir);
+    if (mask & 1) LinearMoveDirection(playerWork[0].entity, dist, dir); \
+    if (mask & 2) LinearMoveDirection(playerWork[1].entity, dist, dir); \
+    if (mask & 4) LinearMoveDirection(playerWork[2].entity, dist, dir); \
+    if (mask & 8) LinearMoveDirection(playerWork[3].entity, dist, dir);
 
 void rc_yukaMove(Entity *e) {
     Vars_RcYuka *v;

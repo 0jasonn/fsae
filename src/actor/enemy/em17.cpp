@@ -59,14 +59,14 @@ typedef struct Vars_em17_2 {
 #define V2(e) VARS(Vars_em17_2, e)
 
 // Runs func_02084788, then while the actor is in pose 0x26 (lifted) its base direction goes through the wall check
-// func_02085a60 as the direction and is stored back into the base direction.
+// ReflectDirection as the direction and is stored back into the base direction.
 void em17_buttobi(Entity *e) {
     func_02084788(e);
     if (e->poseId != 0x26) {
         return;
     }
     e->direction = e->baseDirection;
-    func_02085a60(e, e->wallFlags);
+    ReflectDirection(e, e->wallFlags);
     e->baseDirection = e->direction;
 }
 
@@ -125,7 +125,7 @@ void em17_move(Entity *e) {
             e->direction = (Random() & 0x18) + 4;
         }
     }
-    func_020847a0(e);
+    ProcessMovement0(e);
     UpdateAnimationSingleFrame(e);
 }
 
@@ -192,7 +192,7 @@ extern const u16 em17_wallMaskTable[];
 // Batabata: a wall hit while the actor is in the air takes it to the lift pose, otherwise it falls with gravity (the
 // fall stops at zero height, then the actor is walking again on the ground with its normal hitbox).
 void em17_batabata(Entity *e) {
-    func_020847c8(e);
+    ProcessMovement2(e);
     UpdateAnimationSingleFrame(e);
     if (e->wallFlags & em17_wallMaskTable[e->direction >> 3]) {
         V(e)->field70.liftFlag = 1;
@@ -238,7 +238,7 @@ void em17_jump(Entity *e) {
 
 // The two arms are written out in full: the compiler merges their identical tails.
 void em17_fall(Entity *e) {
-    switch (func_02086044(e, 0x1800)) {
+    switch (GravityUpdate(e, 0x1800)) {
     case 0:
         e->action = 6;
         VARS(Vars_Em17Fall, e)->shakeTimer = 0x258;
@@ -265,7 +265,7 @@ void em17_fall(Entity *e) {
 void em17_ball(Entity *e) {
     UpdateAnimationSingleFrame(e);
     if (buruburu(e) != 0) {
-        func_02089524(e);
+        RegisterCarryEntity(e);
     }
 }
 

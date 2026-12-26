@@ -39,7 +39,7 @@ void set44_wait(Entity *e) {
     int cellResult;
     int index;
 
-    if (func_02085ccc(e) != 0) {
+    if (HandleTileHazard(e) != 0) {
         return;
     }
     cellResult = GetCellKind(v->cell, e->layer);
@@ -97,11 +97,11 @@ void set44_move(Entity *e) {
     if (e->timer != 0) {
         return;
     }
-    if (func_02085ccc(e) != 0) {
+    if (HandleTileHazard(e) != 0) {
         return;
     }
     e->z.HALF.HI = 0;
-    if (func_02083d28(e) != 0) {
+    if (GetCollisionDataAtEntity(e) != 0) {
         Entity *found = GetSetWork(0xf, 4, 0);
         if (found != NULL) {
             ObjPosCopy(e, found);
@@ -110,7 +110,7 @@ void set44_move(Entity *e) {
         e->x.HALF.HI += set44MoveOffsets[e->direction >> 2];
         e->y.HALF.HI += set44MoveOffsets[(e->direction >> 2) + 1];
         nemoto_writecell(e);
-        func_0208366c(0, v->cell, e->layer);
+        SetTileIndex(0, v->cell, e->layer);
         e->action = 3;
         e->timer = 0x3c;
     } else {
@@ -129,7 +129,7 @@ void set44_reset(Entity *e) {
     }
     e->spriteSettings.b0 = 1;
     e->action = 1;
-    func_0208366c(0x4009, v->cell, e->layer);
+    SetTileIndex(0x4009, v->cell, e->layer);
 }
 
 // nemoto family (module nemoto), 0x0206d350 .. 0x0206d3fc.
@@ -139,15 +139,15 @@ void nemoto_writecell(Entity *e) {
     Vars_NemotoCell *v = VARS(Vars_NemotoCell, e);
 
     v->cell = ((e->x.HALF.HI - mapState.originX) >> 4) | (((e->y.HALF.HI - mapState.originY) >> 4) << 6);
-    v->cellValue = func_0208367c(v->cell, e->layer);
-    v->cellFlag = func_02083d4c(v->cell, e->layer);
-    func_0208366c(0x4009, v->cell, e->layer);
-    func_0208365c(0xf, v->cell, e->layer);
+    v->cellValue = GetTileIndex(v->cell, e->layer);
+    v->cellFlag = GetCollisionData(v->cell, e->layer);
+    SetTileIndex(0x4009, v->cell, e->layer);
+    SetCollisionData(0xf, v->cell, e->layer);
 }
 
 void nemoto_rewritecell(Entity *e) {
     Vars_NemotoCell *v = VARS(Vars_NemotoCell, e);
 
-    func_0208366c(v->cellValue, v->cell, e->layer);
-    func_0208365c(v->cellFlag, v->cell, e->layer);
+    SetTileIndex(v->cellValue, v->cell, e->layer);
+    SetCollisionData(v->cellFlag, v->cell, e->layer);
 }

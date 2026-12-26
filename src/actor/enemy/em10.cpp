@@ -69,7 +69,7 @@ void em10_awake(Entity *e) {
 
 void em10_move(Entity *e) {
     UpdateAnimationSingleFrame(e);
-    func_020847a0(e);
+    ProcessMovement0(e);
     if (--e->subtimer == 0) {
         e->subtimer = 0x10;
         dirSet(e);
@@ -92,10 +92,10 @@ void em10_endmove0(Entity *e) {
         nextendmoveset(e);
         return;
     }
-    if (func_020847a0(e) != 0) {
+    if (ProcessMovement0(e) != 0) {
         return;
     }
-    if (func_02083d28(e) == 0xf) {
+    if (GetCollisionDataAtEntity(e) == 0xf) {
         e->health = 0;
         return;
     }
@@ -112,10 +112,10 @@ void em10_endmove1(Entity *e) {
         sleepSet(e);
         return;
     }
-    if (func_020847a0(e) != 0) {
+    if (ProcessMovement0(e) != 0) {
         return;
     }
-    if (func_02083d28(e) == 0xf) {
+    if (GetCollisionDataAtEntity(e) == 0xf) {
         e->health = 0;
         return;
     }
@@ -129,7 +129,7 @@ void em10_endmove1(Entity *e) {
 void em10_sleep(Entity *e) {
     UpdateAnimationSingleFrame(e);
     if (e->frame == 1) {
-        if (func_02083d28(e) == 0xf) {
+        if (GetCollisionDataAtEntity(e) == 0xf) {
             e->health = 0;
             return;
         }

@@ -14,16 +14,16 @@ typedef struct Vars_Em1d {
     /* 72 */ u16 recoverTimer;  // 0x78 after a grab
 } Vars_Em1d;
 
-extern EntityFunc em1d_actions[];         // em1d_actions, indexed by func_02084a30(e)
+extern EntityFunc em1d_actions[];         // em1d_actions, indexed by GetNextFunction(e)
 extern EntityFunc em1d_normalActions[];   // em1d_normalActions, indexed by e->action
 
 void Em1d(Entity *e) {
     u8 actionIndex;
 
     func_02084700(e);
-    actionIndex = func_02084a30(e);
+    actionIndex = GetNextFunction(e);
     em1d_actions[actionIndex](e);
-    func_0208ae30(e);
+    ResolveCollisionLayer(e);
     e->spriteSettings.b30 = 1;
     e->spriteSettings.b14 = 1;
     if (actionIndex == 0 && e->action == 4) {
@@ -59,7 +59,7 @@ void em1d_damage(Entity *e) {
             e->action = 1;
             e->unk_5c = 0x21ff;
             e->layer |= 0xc000;
-            func_0208ae78(e);
+            UpdateSpriteForCollisionLayer(e);
         }
         e->unk_42 = 0x18;
         anim = ((e->direction >> 4) + 4) & 0xff;
@@ -98,7 +98,7 @@ void em1d_init(Entity *e) {
 
 // Getdir: sets a timer and either starts a chase towards the aim player, facing it, or walks away with a short speed.
 void em1d_getdir(Entity *e) {
-    func_020847f8(e);
+    ProcessMovement1Reflect(e);
     e->timer = 0xb4;
     if ((Random() & 0xf) < 7) {
         e->action = 2;
@@ -119,13 +119,13 @@ void em1d_aimmove(Entity *e) {
     e->timer -= 1;
     if ((u8)e->timer != 0) {
         if ((e->timer & 7) == 0) {
-            func_02086200(e, GetDirectionToEntity(e, e->child));
+            TurnDirectionToward(e, GetDirectionToEntity(e, e->child));
         }
         seqset(e, 2);
     } else {
         e->action = 1;
     }
-    if (func_020847f8(e) != 0) {
+    if (ProcessMovement1Reflect(e) != 0) {
         seqset(e, 2);
     }
     UpdateAnimationSingleFrame(e);
@@ -144,7 +144,7 @@ void em1d_rndmove(Entity *e) {
     } else {
         e->action = 1;
     }
-    if (func_020847f8(e) != 0) {
+    if (ProcessMovement1Reflect(e) != 0) {
         seqset(e, 0);
     }
     UpdateAnimationSingleFrame(e);
@@ -207,7 +207,7 @@ void em1d_possess(Entity *e) {
     e->speed = 0x60;
     e->unk_5c = 0x21ff;
     e->layer |= 0xc000;
-    func_0208ae78(e);
+    UpdateSpriteForCollisionLayer(e);
     e->baseDirection = (Random() & 0x1f) ^ 0x10;
     e->direction = e->baseDirection;
     e->animationState = e->direction >> 4;

@@ -387,7 +387,7 @@ void Knife_Single_SinglePlay_UpdateNear(void *self, SpWorkPair *pair) {
 
     savedX = pair->entity1->x.HALF.HI;
     savedY = pair->entity1->y.HALF.HI;
-    cell = func_02083d18(pair->entity1, 0, 3);
+    cell = GetCollisionDataRelativeToEntity(pair->entity1, 0, 3);
 
     if (!(((pair->player1->unk_14 != 0 || (pair->player1->unk_06 & 0x7f) != 0 || pair->player1->unk_02 != 0 || cell == 0x21 ||
           cell == 0x25) &&
@@ -435,7 +435,7 @@ void Knife_Single_SinglePlay_UpdateNear(void *self, SpWorkPair *pair) {
         if (pair->entity1->wallFlags & maskY) {
             pair->entity1->y.HALF.HI = savedY;
         }
-        cell = func_02083d18(pair->entity1, 0, 3);
+        cell = GetCollisionDataRelativeToEntity(pair->entity1, 0, 3);
         if (cell == 0x21 || cell == 0x25) {
             pair->entity1->x.HALF.HI = savedX;
             pair->entity1->y.HALF.HI = savedY;
@@ -495,8 +495,8 @@ void Knife_Single_SinglePlay_UpdateNear(void *self, SpWorkPair *pair) {
             if (sp->keysOn & (0x10 << i)) {
                 dx = probeOffsets[i][0];
                 dy = probeOffsets[i][1];
-                kind = func_02083d18(pair->entity1, dx, (s16)(dy + 3));
-                cellKind = func_02083c8c((s16)(pair->entity1->x.HALF.HI + dx), (s16)(pair->entity1->y.HALF.HI + dy + 3),
+                kind = GetCollisionDataRelativeToEntity(pair->entity1, dx, (s16)(dy + 3));
+                cellKind = GetCellKindAtWorldCoords((s16)(pair->entity1->x.HALF.HI + dx), (s16)(pair->entity1->y.HALF.HI + dy + 3),
                                          pair->entity1->layer);
 
                 if (((sp->unk_12 != 3 || pair->nearFlag == 0) &&

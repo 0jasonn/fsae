@@ -10,11 +10,11 @@ static inline void Tama07_clearSlot(Entity *e) {
     *(u16 *)&data_0212ceb8[e->child->type * 0x94] = 0x14;
 }
 
-// tama07_guruguru (0x0207f670). Spins the child: while it is spinning (func_02085c28 is zero) the subtimer counts up and
+// tama07_guruguru (0x0207f670). Spins the child: while it is spinning (GetTileHazardType is zero) the subtimer counts up and
 // the child's base direction and spin rate follow; when the spin ends, the child's table entries are cleared and the
 // actor is removed.
 void tama07_guruguru(Entity *e) {
-    if (func_02085c28(e) != 0) {
+    if (GetTileHazardType(e) != 0) {
         Tama07_clearSlot(e);
         tama07_remove(e);
         return;

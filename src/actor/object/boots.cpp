@@ -18,14 +18,13 @@
 extern const EntityFunc data_020ce524[]; // state handlers, indexed by e->action
 
 void boots_move(Entity *e);
-void func_02084180(Entity *e);
 
 // Boots main: runs the state handler while the game is not frozen, then the common object update.
 void Boots(Entity *e) {
     if (objActionsFrozen == 0) {
         data_020ce524[e->action](e);
     }
-    func_020857c8(e);
+    DrawEntity(e);
 }
 
 // boots_init (0x020244d4): takes the weapon slot of its owner, copies the start-up state from the owner's entity and
@@ -47,8 +46,8 @@ void boots_init(Entity *e) {
         e->unk_40 = 0x10;
         e->poseId = 3;
         e->hitbox = zMalloc(8);
-        func_0208ab14(e, owner);
-        func_02084180(e);
+        CopyPosition(e, owner);
+        AddCheckSlot(e);
         boots_move(e);
         return;
     }
@@ -67,14 +66,14 @@ void boots_move(Entity *e) {
     owner = playerWork[e->type].weapon;
     if (owner != e) {
         zFree((void *)e->hitbox);
-        func_020841b0(e);
+        RemoveCheckSlot(e);
         PutObjWork(e);
         return;
     }
     flags = playerWork[e->type].hitFlags;
     if (flags == 0) {
         zFree((void *)e->hitbox);
-        func_020841b0(e);
+        RemoveCheckSlot(e);
         playerWork[e->type].weapon = NULL;
         PutObjWork(e);
         return;

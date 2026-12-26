@@ -49,7 +49,6 @@ extern const EntityFunc data_020d9028[]; // set5c update state table indexed by 
 extern const s16 trigTable[]; // sine table (trigTable)
 #include "engine/effect_state.h"
 #include "engine/em12_type_masks.h"
-int func_02083d4c(u16 a, u16 b); // thumb, cell state of the shutter
 const u8 *GetInfoAdrs(u8 area, u8 kind);
 
 #endif

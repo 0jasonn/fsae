@@ -56,7 +56,7 @@ void ObjPosCopy(Entity *src, Entity *dst) {
     dst->z = src->z;
     dst->layer = src->layer;
     dst->areaIndex = src->areaIndex;
-    func_0208ae78(dst);
+    UpdateSpriteForCollisionLayer(dst);
 }
 
 void ObjPosCopy2(Entity *src, Entity *dst) {
@@ -72,7 +72,7 @@ void ObjPosCopyOfs32(Entity *src, Entity *dst, s32 dx, s32 dy) {
     dst->z = src->z;
     dst->layer = src->layer;
     dst->areaIndex = src->areaIndex;
-    func_0208ae78(dst);
+    UpdateSpriteForCollisionLayer(dst);
 }
 
 void DropRupeeDir(u8 playerIndex, u16 value, u8 flags) {

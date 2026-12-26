@@ -72,7 +72,7 @@ void type2_buttobi(Entity *e) {
 void type2_die(Entity *e) {
     Entity *spawn;
 
-    func_02085d34(e);
+    FreeAffineSlot(e);
     PutObjWork(VARS(Vars_Em0e, e)->body0);
     PutObjWork(VARS(Vars_Em0e, e)->motiage1);
     spawn = GetSetWork(0, em0e_dieSpawnTypes[Random() & 7], 1);
@@ -106,7 +106,7 @@ void em0e_type2_move(Entity *e) {
         e->hitbox = (const void *)em0e_template[38];
         e->animationState = 0;
         InitAnimationForceUpdate(e, 0);
-        func_02085d34(e);
+        FreeAffineSlot(e);
         VARS(Vars_Em0e, e)->body0->spriteSettings.b0 = 0;
         VARS(Vars_Em0e, e)->motiage1->spriteSettings.b0 = 0;
     }
@@ -114,7 +114,7 @@ void em0e_type2_move(Entity *e) {
         e->timer = 0x1e;
         e->direction = Random() & 0x1f;
     }
-    func_020847a0(e);
+    ProcessMovement0(e);
     UpdateAnimationSingleFrame(e);
 }
 
@@ -132,7 +132,7 @@ void type2_piyori(Entity *e) {
 
     if (e->animationState == 1) {
         UpdateAnimationSingleFrame(e);
-        result = func_02086044(e, 0x2000);
+        result = GravityUpdate(e, 0x2000);
         if (result >= 2) {
             return;
         }
@@ -146,7 +146,7 @@ void type2_piyori(Entity *e) {
     }
     if ((e->frame & 1) == 0) {
         InitAnimationForceUpdate(e, 2);
-        func_02085cf8(e);
+        AllocAffineSlot(e);
         e->spriteSettings.affineMode |= 2;
     }
     e->unk_2e = 6;
@@ -185,10 +185,10 @@ void type2_piyori(Entity *e) {
         scrollArgs[2] = 0;
         ObjAffineSet2((KnifeObjAffineSrcData *)scrollArgs, e);
         if ((vars->partFlags & 0xc) == 0) {
-            func_02089524(vars->body0);
+            RegisterCarryEntity(vars->body0);
         }
         if ((vars->partFlags & 0xc0) == 0) {
-            func_02089524(vars->motiage1);
+            RegisterCarryEntity(vars->motiage1);
         }
     } else {
         player = &playerWork[vars->partFlags & 3];
@@ -257,7 +257,7 @@ void hippariCheck(Entity *e) {
     case 0xc:
         if (diff == 0) {
             old = puller1->x.HALF.HI;
-            func_020852f8(puller1, 0x40, 0x18);
+            LinearMoveDirection(puller1, 0x40, 0x18);
             e->x.HALF.HI += (s16)(puller1->x.HALF.HI - old);
             if (vars->unk_70 != 0) {
                 vars->unk_70 = 0;
@@ -285,7 +285,7 @@ void hippariCheck(Entity *e) {
     case 0xc0:
         if (diff == 0) {
             old = puller2->x.HALF.HI;
-            func_020852f8(puller2, 0x40, 8);
+            LinearMoveDirection(puller2, 0x40, 8);
             e->x.HALF.HI += (s16)(puller2->x.HALF.HI - old);
             if (vars->unk_70 != 0) {
                 vars->unk_70 = 0;
@@ -315,10 +315,10 @@ void hippariCheck(Entity *e) {
             return;
         }
         old = vars->body0->x.HALF.HI;
-        func_020852f8(vars->body0, 0x20, 8);
+        LinearMoveDirection(vars->body0, 0x20, 8);
         puller1->x.HALF.HI += (s16)(vars->body0->x.HALF.HI - old);
         old = vars->motiage1->x.HALF.HI;
-        func_020852f8(vars->motiage1, 0x20, 0x18);
+        LinearMoveDirection(vars->motiage1, 0x20, 0x18);
         puller2->x.HALF.HI += (s16)(vars->motiage1->x.HALF.HI - old);
         if (vars->unk_70 != 0) {
             vars->unk_70 = 0;
@@ -327,7 +327,7 @@ void hippariCheck(Entity *e) {
         return;
     case 0x4c:
         old = puller1->x.HALF.HI;
-        func_020852f8(puller1, 0x40, 0x18);
+        LinearMoveDirection(puller1, 0x40, 0x18);
         delta = puller1->x.HALF.HI - old;
         puller2->x.HALF.HI += delta;
         e->x.HALF.HI += delta;
@@ -335,7 +335,7 @@ void hippariCheck(Entity *e) {
         vars->motiage1->x.HALF.HI += delta;
         old = vars->motiage1->x.HALF.HI;
         if (old - vars->body0->x.HALF.HI != 0) {
-            func_020852f8(vars->motiage1, 0x20, 0x18);
+            LinearMoveDirection(vars->motiage1, 0x20, 0x18);
             puller2->x.HALF.HI += (s16)(vars->motiage1->x.HALF.HI - old);
             e->x.HALF.HI = (vars->motiage1->x.HALF.HI + vars->body0->x.HALF.HI) >> 1;
         }
@@ -346,7 +346,7 @@ void hippariCheck(Entity *e) {
         return;
     case 0xc4:
         old = puller2->x.HALF.HI;
-        func_020852f8(puller2, 0x40, 8);
+        LinearMoveDirection(puller2, 0x40, 8);
         delta = puller2->x.HALF.HI - old;
         puller1->x.HALF.HI += delta;
         e->x.HALF.HI += delta;
@@ -354,7 +354,7 @@ void hippariCheck(Entity *e) {
         vars->motiage1->x.HALF.HI += delta;
         old = vars->body0->x.HALF.HI;
         if (vars->motiage1->x.HALF.HI - old != 0) {
-            func_020852f8(vars->body0, 0x20, 8);
+            LinearMoveDirection(vars->body0, 0x20, 8);
             puller1->x.HALF.HI += (s16)(vars->body0->x.HALF.HI - old);
             e->x.HALF.HI = (vars->motiage1->x.HALF.HI + vars->body0->x.HALF.HI) >> 1;
         }
@@ -365,11 +365,11 @@ void hippariCheck(Entity *e) {
         return;
     case 0xcc:
         old = puller1->x.HALF.HI;
-        func_020852f8(puller1, 0x40, 0x18);
+        LinearMoveDirection(puller1, 0x40, 0x18);
         delta = puller1->x.HALF.HI - old;
         vars->body0->x.HALF.HI += delta;
         old = puller2->x.HALF.HI;
-        func_020852f8(puller2, 0x40, 8);
+        LinearMoveDirection(puller2, 0x40, 8);
         delta = puller2->x.HALF.HI;
         delta -= old;
         vars->motiage1->x.HALF.HI += delta;

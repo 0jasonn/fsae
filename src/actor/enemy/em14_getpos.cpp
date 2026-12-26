@@ -23,8 +23,8 @@ BOOL em14_getpos_03cbe4(Entity *e) {
     e->x.HALF.HI = e->child->x.HALF.HI + offset[0];
     e->y.HALF.HI = e->child->y.HALF.HI + offset[1];
     e->layer = e->child->layer;
-    func_0208ae30(e);
-    blockFlag = func_02083d28(e);
+    ResolveCollisionLayer(e);
+    blockFlag = GetCollisionDataAtEntity(e);
     if (blockFlag != 0 && blockFlag < 0x20) {
         return FALSE;
     }

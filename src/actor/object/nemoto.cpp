@@ -10,7 +10,7 @@ void nemoto_init(Entity *e) {
     e->action = 1;
     e->spriteSettings.b0 = 1;
     InitAnimationForceUpdate(e, e->type + 4);
-    func_0208ae78(e);
+    UpdateSpriteForCollisionLayer(e);
 }
 
 // Lever movement of the nemoto family (module nemoto). Address -> name:
@@ -46,7 +46,7 @@ void nemoto_leverMove(Entity *e) {
     if (v->progress > v->target) {
         oldX = player->x.HALF.HI;
         oldY = player->y.HALF.HI;
-        func_020852f8(player, e->speed, dir);
+        LinearMoveDirection(player, e->speed, dir);
         if (oldX != player->x.HALF.HI || oldY != player->y.HALF.HI) {
             switch (e->type) {
             case 0:

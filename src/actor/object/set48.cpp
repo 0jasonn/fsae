@@ -46,8 +46,8 @@ void set48_init(Entity *e) {
     e->statusFlags = 0x99;
     e->unk_40 = 0x3f;
     InitAnimationForceUpdate(e, zero);
-    func_0208366c(zero, MAP_CELL_INDEX(e->x.HALF.HI, e->y.HALF.HI), e->layer);
-    func_0208365c(0xf, MAP_CELL_INDEX(e->x.HALF.HI, e->y.HALF.HI), e->layer);
+    SetTileIndex(zero, MAP_CELL_INDEX(e->x.HALF.HI, e->y.HALF.HI), e->layer);
+    SetCollisionData(0xf, MAP_CELL_INDEX(e->x.HALF.HI, e->y.HALF.HI), e->layer);
 }
 
 typedef struct Vars_Set48 {

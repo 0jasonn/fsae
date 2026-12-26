@@ -204,6 +204,6 @@ void stagesel_omoide(void) {
         break;
     }
     objMoveFunc();
-    func_020830ec();
+    DrawEntities();
     CommFrameUpdate();
 }

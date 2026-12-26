@@ -35,7 +35,7 @@ void warpcenter(Entity *e) {
         if (child != NULL) {
             child->x.HALF.HI = e->x.HALF.HI + offsets[index * 2];
             child->y.HALF.HI = e->y.HALF.HI + offsets[index * 2 + 1];
-            func_0208ae30(child);
+            ResolveCollisionLayer(child);
         }
     }
     if (gameState.active == 0 && gameState.periodicFlag == 0) {

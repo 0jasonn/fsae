@@ -227,7 +227,7 @@ void ranking_calc(void) {
 
     objMoveFunc();
     ranking_scroll();
-    func_020830ec();
+    DrawEntities();
     step = taskSubStep;
     switch (step) {
     case 0:

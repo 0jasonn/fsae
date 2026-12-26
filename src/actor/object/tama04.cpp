@@ -72,11 +72,11 @@ void tama04_move(Entity *e) {
         if (e->wallFlags == 0xffff) {
             PutObjWork(e);
         } else {
-            func_02085a60(e, e->wallFlags);
+            ReflectDirection(e, e->wallFlags);
             tama04_hajikiInit(e);
         }
     } else {
-        func_0208af0c(e);
+        UpdateCollisionLayer(e);
     }
 }
 

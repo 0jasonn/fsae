@@ -76,7 +76,7 @@ void set40_init(Entity *e) {
 // Address -> name: 0x0206bec4 set40_move, 0x0206befc set40_lift
 
 void set40_move(Entity *e) {
-    func_02089524(e);
+    RegisterCarryEntity(e);
     if (VARS(Vars_Set40, e)->value == 0) {
         return;
     }

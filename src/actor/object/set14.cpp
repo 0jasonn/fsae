@@ -27,7 +27,7 @@ void set14_init(Entity *e) {
     e->action++;
     func_02083694(0x10f,
                   ((e->x.HALF.HI - mapState.originX) >> 4) | (((e->y.HALF.HI - mapState.originY) >> 4) << 6), e->layer);
-    func_0208365c(0xf, ((e->x.HALF.HI - mapState.originX) >> 4) | (((e->y.HALF.HI - mapState.originY) >> 4) << 6),
+    SetCollisionData(0xf, ((e->x.HALF.HI - mapState.originX) >> 4) | (((e->y.HALF.HI - mapState.originY) >> 4) << 6),
                   e->layer);
     InitAnimationForceUpdate(e, 0);
 }
@@ -98,7 +98,7 @@ u8 plkaiten(Entity *e, Entity *other) {
             }
             x = (s16)(e->x.HALF.HI + data_020da10c[turn[type]]);
             y = (s16)(e->y.HALF.HI + data_020da10c[turn[type] + 1]);
-            if (func_02083d30(x, y, e->layer) != 0xf) {
+            if (GetCollisionDataAtWorldCoords(x, y, e->layer) != 0xf) {
                 other->x.HALF.HI = x;
                 other->y.HALF.HI = y;
                 return flagBits[other->type];

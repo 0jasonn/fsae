@@ -24,7 +24,7 @@ void set42_init(Entity *e) {
     e->unk_5e.b0 = 0;
     e->spriteSettings.b30 = 0;
     e->timer = 0xfc;
-    func_02085cf8(e);
+    AllocAffineSlot(e);
     scrollArgs[1] = 0x200;
     scrollArgs[0] = scrollArgs[1];
     scrollArgs[2] = 0;

@@ -36,7 +36,7 @@ void em0c_init(Entity *e) {
     const u8 *entry = info + infoIndex;
     e->x.HALF.HI = (entry[0] << 4) + 8 + areaOrigins[e->areaIndex * 2];
     e->y.HALF.HI = (entry[1] << 4) + 8 + areaOriginsY[e->areaIndex * 2];
-    func_0208ae30(e);
+    ResolveCollisionLayer(e);
 
     sensor->boxX = areaOrigins[e->areaIndex * 2] + (entry[2] << 4);
     sensor->boxY = areaOriginsY[e->areaIndex * 2] + (entry[3] << 4);

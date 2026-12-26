@@ -74,7 +74,7 @@ void set_takara2(u8 kind, u16 value, Entity *e) {
         obj->x.HALF.HI = ((value & 0x3f) << 4) | 8;
         obj->y.HALF.HI = ((value & 0xfc0) >> 2) | 8;
         RegistObjWork(2, obj);
-        func_0208ae30(obj);
+        ResolveCollisionLayer(obj);
         if ((e->layer & 0x4000) && (obj->layer & 0x8000)) {
             if (GetCellKind(((e->x.HALF.HI >> 4) | ((e->y.HALF.HI >> 4) << 6)), 0x8000) != 0) {
                 obj->layer = obj->layer & 0x7fff;
@@ -118,7 +118,7 @@ void set_takara2(u8 kind, u16 value, Entity *e) {
         playerWork[e->type].state = 8;
         playerWork[e->type].stateTimer = 0;
     }
-    func_0208ae30(obj);
+    ResolveCollisionLayer(obj);
 }
 
 // Treasure chest module. Address -> name (dsd names without an original name):

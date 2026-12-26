@@ -16,6 +16,6 @@ void magneInit(Entity *e) {
     e->spriteSettings.b30 = player->spriteSettings.b30;
     e->unk_20 = player->unk_20;
     e->spriteSettings.b6 = player->spriteSettings.b6;
-    func_0208ab14(e, player);
+    CopyPosition(e, player);
     magneMove(e);
 }

@@ -30,6 +30,6 @@ void SetMove(Entity *e) {
         e->y.HALF.HI = player->y.HALF.HI - 0x18;
         e->z.WORD = player->z.WORD;
     }
-    func_020857c8(e);
+    DrawEntity(e);
     e->contactFlags &= 0x7f;
 }

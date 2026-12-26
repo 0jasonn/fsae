@@ -38,10 +38,10 @@ void bgobj_init(Entity *e) {
     InitAnimationForceUpdate(e, 0);
 }
 
-// bgobj_move (0x0203e610): runs the moving object (func_02089524) while the entity and its parent are alive.
+// bgobj_move (0x0203e610): runs the moving object (RegisterCarryEntity) while the entity and its parent are alive.
 void bgobj_move(Entity *e) {
     if (e->health != 0 && e->parent->health != 0) {
-        func_02089524(e);
+        RegisterCarryEntity(e);
         return;
     }
     PutObjWork(e);

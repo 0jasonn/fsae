@@ -35,25 +35,25 @@ void beam_move(Entity *e) {
         index = (u16)(flags & 0x7ff);
         value = bg->cellMap[index];
         if (func_020899bc(value, data_021180a8) == 0) {
-            if (func_02083cdc(e) != 0x47) {
+            if (GetActTileAtEntity(e) != 0x47) {
                 if (func_02085890(e, data_0211857c, e->x.HALF.HI, e->y.HALF.HI) != 0) {
-                    func_020841b0(e);
+                    RemoveCheckSlot(e);
                     EffectSet(e, 0x19, 0);
                     PutObjWork(e);
                 }
             }
         }
         if (e->contactFlags != 0) {
-            func_020841b0(e);
+            RemoveCheckSlot(e);
             EffectSet(e, 0x19, 0);
             PutObjWork(e);
         }
         if (func_02089e28(e, 0xc) != 0) {
-            func_020841b0(e);
+            RemoveCheckSlot(e);
             PutObjWork(e);
         }
     } else {
-        func_020841b0(e);
+        RemoveCheckSlot(e);
         PutObjWork(e);
     }
 }

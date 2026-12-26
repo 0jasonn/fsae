@@ -121,7 +121,7 @@ void sr_start(void) {
     ScrollMove();
     BgAnm();
     func_0208309c();
-    func_020830ec();
+    DrawEntities();
     VGroupManager();
     CommFrameUpdate();
 }
@@ -196,7 +196,7 @@ void sr_main(void) {
         PlayerTrans();
         hud->update(drawBufferIndex);
         func_02083fb8();
-        func_020830ec();
+        DrawEntities();
         VGroupManager();
         cockpitState.redraw = 0;
         if (effectState.subPhase >= 3) {

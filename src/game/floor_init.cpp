@@ -79,7 +79,7 @@ void FloorInit(void) {
     for (i = 0; i < 4; i++) {
         if (data_021348f8[i] != 0) {
             resource = KnifeApp_getZeldaResource_08ddcc(KnifeApp_getInstance(), 0xa3);
-            func_020845b0(0x600c240 + (i << 6), resource + (data_02103cdc[data_021348f8[i]] << 6), 0x40);
+            QueueDma(0x600c240 + (i << 6), resource + (data_02103cdc[data_021348f8[i]] << 6), 0x40);
         }
     }
     if (gameState.unk_01 != 1) {
@@ -136,7 +136,7 @@ void FloorInit(void) {
                 data_0216f934[iroyukaCount].flags = cell2;
                 iroyukaCount = iroyukaCount + 1;
                 if (kind2 - 0xf != localPlayerIndex) {
-                    ret = func_02083d00(cell2 - 0x40, 0x4000);
+                    ret = GetActTile(cell2 - 0x40, 0x4000);
                     if (ret == 0x43 || ret == 6) {
                         RewCellOne(0x13, cell2, 0x4000);
                     } else {
@@ -182,7 +182,7 @@ void UpdateIroyuka(void) {
     index = (u8)(iroyukaIndex - 1);
     for (i = 0; i < iroyukaCount; i++) {
         if (index != data_0216f934[i].cell - 0xf) {
-            ret = func_02083d00(data_0216f934[i].flags - 0x40, 0x4000);
+            ret = GetActTile(data_0216f934[i].flags - 0x40, 0x4000);
             if (ret == 0x43 || ret == 6) {
                 RewCellOne(0x13, data_0216f934[i].flags, 0x4000);
             } else {

@@ -37,7 +37,7 @@ BOOL Knife_Single_SinglePlay_UpdateWallCheck(void *self, SpWorkPair *pair) {
     if (state <= 2 || (state >= 6 && state <= 11)) {
         if (pair->nearFlag != 0) {
             index = pair->entity0->animationState & 6;
-            cell = func_02083ccc(pair->entity0, data_020ddac4[index], data_020ddac4[index + 1] + 3);
+            cell = GetActTileRelativeToEntity(pair->entity0, data_020ddac4[index], data_020ddac4[index + 1] + 3);
             if ((pair->player0->statusFlags & 0x80) || (pair->player1->statusFlags & 0x80)) {
                 cell = 0;
             }
@@ -50,9 +50,9 @@ BOOL Knife_Single_SinglePlay_UpdateWallCheck(void *self, SpWorkPair *pair) {
                 break;
             case 0x52:
                 dir = pair->diffX > 0;
-                if (func_02083d18(pair->entity0, data_020ddaa0[dir], 3) != 0) {
+                if (GetCollisionDataRelativeToEntity(pair->entity0, data_020ddaa0[dir], 3) != 0) {
                     dir ^= 1;
-                    if (func_02083d18(pair->entity0, data_020ddaa0[dir], 3) != 0) {
+                    if (GetCollisionDataRelativeToEntity(pair->entity0, data_020ddaa0[dir], 3) != 0) {
                         break;
                     }
                     dir = dir & 0xff;
@@ -64,7 +64,7 @@ BOOL Knife_Single_SinglePlay_UpdateWallCheck(void *self, SpWorkPair *pair) {
                 if ((pair->player0->statusFlags & 0x5fd5) == 0) {
                     do {
                         index = pair->entity0->animationState & 6;
-                        cell = func_02083c74(pair->entity0, (s16)(i * data_020ddae4[index] + data_020ddac4[index]),
+                        cell = GetCellKindRelativeToEntity(pair->entity0, (s16)(i * data_020ddae4[index] + data_020ddac4[index]),
                                              (s16)(i * data_020ddae4[index + 1] + data_020ddac4[index + 1] + 3));
                         if (cell == 0x10d) {
                             break;
@@ -126,7 +126,7 @@ BOOL Knife_Single_SinglePlay_UpdateWallCheck(void *self, SpWorkPair *pair) {
                             u8 anim = pair->entity0->animationState;
                             index = anim & 6;
                             s32 index2 = (u8)((((j + (anim >> 2)) & 1) << 1) + ((anim & 2) << 1));
-                            cell = func_02083c74(pair->entity0,
+                            cell = GetCellKindRelativeToEntity(pair->entity0,
                                                  (s16)(data_020ddad4[index2] + (i * data_020ddae4[index] + data_020ddac4[index])),
                                                  (s16)(data_020ddad4[index2 + 1] + (i * data_020ddae4[index + 1] + data_020ddac4[index + 1]) + 3));
                             if (cell == 0x10d) {

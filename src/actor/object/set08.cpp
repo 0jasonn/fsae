@@ -60,7 +60,7 @@ void set08_open(Entity *e) {
         return;
     }
     rewHalf(e);
-    func_02085f98(e, 0x11);
+    SoundReqClipped(e, 0x11);
 }
 
 void set08_move(Entity *e) {

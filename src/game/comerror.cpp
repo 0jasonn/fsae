@@ -75,7 +75,7 @@ void comerror_init(void) {
 
 // comerror_move() (0x02028e70): per-frame update of the communication error screen. State 0 runs the countdown and
 // starts the fade-out when the countdown has ended; state 1 resets the display and the object tables and returns to
-// the task chain. Every other path (and state 0) ends by calling the function in objMoveFunc and func_020830ec.
+// the task chain. Every other path (and state 0) ends by calling the function in objMoveFunc and DrawEntities.
 void comerror_move(void) {
     u8 *app;
 
@@ -117,5 +117,5 @@ void comerror_move(void) {
         break;
     }
     objMoveFunc();
-    func_020830ec();
+    DrawEntities();
 }

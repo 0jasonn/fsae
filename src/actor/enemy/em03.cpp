@@ -14,7 +14,7 @@ void Em03(Entity *e) {
         }
         func_02084ab8(e, partner);
     } else {
-        em03_noPartnerActions[func_02084a30(e)](e);
+        em03_noPartnerActions[GetNextFunction(e)](e);
     }
 }
 
@@ -85,12 +85,12 @@ void em03_tame(Entity *e) {
         V(e)->target = playerWork[playerIndex].entity;
     }
     e->direction = GetDirectionToEntity(e, V(e)->target);
-    func_02083c84(e);
+    GetCellKindAtEntity(e);
     e->subAction = 0;
 }
 
 void em03_jumpup(Entity *e) {
-    func_020847a0(e);
+    ProcessMovement0(e);
     UpdateGravity(e, 0x2000);
     if (e->subAction == 0) {
         e->subAction++;
@@ -103,7 +103,7 @@ void em03_jumpup(Entity *e) {
 }
 
 void em03_jumpdown(Entity *e) {
-    func_020847a0(e);
+    ProcessMovement0(e);
     if (UpdateGravity(e, 0x2000) != 0) {
         return;
     }

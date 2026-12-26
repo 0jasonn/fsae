@@ -13,7 +13,7 @@ void Set_TrySpawnChild(Entity *parent, u8 tableIndex, Entity *target) {
     if (data_0212c4f4 > 0x70) {
         return;
     }
-    if (func_02083d28(parent) != 0) {
+    if (GetCollisionDataAtEntity(parent) != 0) {
         return;
     }
     if (target == NULL) {
@@ -69,5 +69,5 @@ void Set_TrySpawnChild(Entity *parent, u8 tableIndex, Entity *target) {
     child->x.HALF.HI = parent->x.HALF.HI;
     child->y.HALF.HI = parent->y.HALF.HI;
     child->layer = parent->layer & ~0x3000;
-    func_0208ae78(child);
+    UpdateSpriteForCollisionLayer(child);
 }

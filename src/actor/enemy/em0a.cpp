@@ -52,7 +52,7 @@ void em0a_gatagata(Entity *e) {
             return;
         }
         ObjPosCopy(e, obj);
-        func_02085f98(e, 0x230 - slot);
+        SoundReqClipped(e, 0x230 - slot);
     }
 }
 
@@ -99,12 +99,12 @@ void em0a_move(Entity *e) {
     u16 kind;
 
     UpdateAnimationSingleFrame(e);
-    func_020847c8(e);
+    ProcessMovement2(e);
     if (e->wallFlags != 0) {
         work = GetSetWork(0xf, 5, 0x40);
         if (work != 0) {
             ObjPosCopy(e, work);
-            func_02085f98(e, 0x221);
+            SoundReqClipped(e, 0x221);
         }
         PutObjWork(e);
         return;
@@ -118,14 +118,14 @@ void em0a_move(Entity *e) {
     posY = e->y.HALF.HI;
     posX = e->x.HALF.HI;
     cell = (u16)((posX >> 4) | ((posY >> 4) << 6));
-    kind = (u16)(func_02083e54(GetCellKind(cell, e->layer)) + 0x3b8 + 0xfc00);
+    kind = (u16)(GetActTileForCellKind(GetCellKind(cell, e->layer)) + 0x3b8 + 0xfc00);
     if (kind > 1) {
         return;
     }
     work = GetSetWork(0xf, 5, 0x40);
     if (work != 0) {
         ObjPosCopy(e, work);
-        func_02085f98(e, 0x221);
+        SoundReqClipped(e, 0x221);
     }
     PutObjWork(e);
 }

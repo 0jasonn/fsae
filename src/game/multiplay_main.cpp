@@ -103,7 +103,7 @@ void multiplay_main(void) {
         func_02083fb8();
         PlayerTrans();
         radarRefresh();
-        func_020830ec();
+        DrawEntities();
         VGroupManager();
         if (frameCounter.stopRequest != 0) {
             ComFinishNoResult();
@@ -345,5 +345,5 @@ void multiplay_warp(void) {
     Cockpit();
     VGroupManager();
     PlayerTrans();
-    func_020830ec();
+    DrawEntities();
 }

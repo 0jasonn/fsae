@@ -47,7 +47,7 @@ void set3d_stalk(Entity *e) {
             e->type2 ^= 1;
         }
     }
-    e->direction = func_02086078(e, playerWork[e->type2].entity);
+    e->direction = CalculateDirectionToEntity(e, playerWork[e->type2].entity);
     MoveDir(e);
     if (func_02085a88(e, playerWork[e->type2].entity, 8, 8) == 0) {
         return;
@@ -128,7 +128,7 @@ void set3d_possess(Entity *e) {
     }
     e->layer = playerWork[e->type2].entity->layer;
     MoveDir(e);
-    target = func_02086078(e, playerWork[e->type2].entity);
+    target = CalculateDirectionToEntity(e, playerWork[e->type2].entity);
     turn = (target - e->direction) & 0x1f;
     if (turn >= 0x10) {
         e->direction = e->direction - 1;

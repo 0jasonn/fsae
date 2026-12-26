@@ -140,8 +140,8 @@ void Knife_Single_SinglePlay_UpdateMovePartner(void *self, SpWorkPair *pair) {
                 (pair->entity1->layer & 0xc000) == (pair->entity0->layer & 0xc000) && work->unk_0a != 4 &&
                 !(pair->player0->hitFlags & 0x40)) {
                 POS posN = LOG->GetNextLogPos();
-                int cellA = func_020898b4(func_02083ce4(*(s16 *)&pair->unk_20, (s16)(*(s16 *)&pair->unk_22 + 3), pair->entity1->layer));
-                int cellB = func_02083d30(posN.x, (s16)(posN.y + 3), pair->entity1->layer);
+                int cellA = func_020898b4(GetActTileAtWorldCoords(*(s16 *)&pair->unk_20, (s16)(*(s16 *)&pair->unk_22 + 3), pair->entity1->layer));
+                int cellB = GetCollisionDataAtWorldCoords(posN.x, (s16)(posN.y + 3), pair->entity1->layer);
                 if (cellA == 0x6c && cellB != 0x21 && cellB != 0x25) {
                     POS posP = LOG->GetPrevLogPos();
                     if (abs_s32(posP.x - pair->entity1->x.HALF.HI) < 2 && abs_s32(posP.y - pair->entity1->y.HALF.HI) < 2) {

@@ -71,7 +71,7 @@ void em19_init(Entity *e) {
     VARS(Vars_em19, e)->moveTimer = (Random() & 0x1f) + 0x1e;
 }
 
-// functions.h declares func_02084ac8/func_02084ae8 as returning u32; the ROM passes the result on without an and-mask,
+// functions.h declares CheckPlayerInLine/CheckTargetInLine as returning u32; the ROM passes the result on without an and-mask,
 // so the original return type is u8 (proposed shared change). Until functions.h is changed these calls go through
 // a function pointer type with the u8 return.
 typedef u8 (*Em19DirQuery)(Entity *e, int a);
@@ -96,7 +96,7 @@ void em19_wait(Entity *e) {
         e->animationState = 0;
         InitAnimationForceUpdate(e, 0);
     } else {
-        u8 r = ((Em19DirQuery)func_02084ac8)(e, 0xe);
+        u8 r = ((Em19DirQuery)CheckPlayerInLine)(e, 0xe);
         if ((r & 0x80) != 0) {
             e->spriteSettings.b0 = 1;
             bgobj_moveset(e, r);
@@ -108,7 +108,7 @@ void em19_kyorokyoro(Entity *e) {
     u8 r;
     UpdateAnimationSingleFrame(e);
     if ((e->frame & 0x80) == 0) {
-        r = ((Em19DirQueryTarget)func_02084ae8)(e, 0xe, e->child);
+        r = ((Em19DirQueryTarget)CheckTargetInLine)(e, 0xe, e->child);
         if ((r & 0x80) != 0) {
             bgobj_moveset(e, r);
         }
@@ -123,7 +123,7 @@ void em19_move(Entity *e) {
     int pos;
     u8 dir;
 
-    func_020847a0(e);
+    ProcessMovement0(e);
     UpdateAnimationSingleFrame(e);
     if (e->timer != 0) {
         e->timer--;
@@ -170,7 +170,7 @@ void em19_move(Entity *e) {
 }
 
 void em19_move2(Entity *e) {
-    func_020847a0(e);
+    ProcessMovement0(e);
     UpdateAnimationSingleFrame(e);
     if ((e->direction & 8) != 0) {
         if ((e->x.HALF.HI & 0xf) == 8) {
@@ -183,7 +183,7 @@ void em19_move2(Entity *e) {
     }
 }
 
-// functions.h declares func_02084ac8/func_02084ae8 as returning u32; the ROM passes the result on without an and-mask,
+// functions.h declares CheckPlayerInLine/CheckTargetInLine as returning u32; the ROM passes the result on without an and-mask,
 // so the original return type is u8 (proposed shared change). Until functions.h is changed these calls go through
 // a function pointer type with the u8 return.
 
@@ -196,7 +196,7 @@ void em19_kyorokyoro2(Entity *e) {
         InitAnimationForceUpdate(e, 4);
         return;
     }
-    r = ((Em19DirQuery)func_02084ac8)(e, 0xe);
+    r = ((Em19DirQuery)CheckPlayerInLine)(e, 0xe);
     if ((r & 0x80) == 0) {
         return;
     }
@@ -234,6 +234,6 @@ void em19_atafuta(Entity *e) {
     if (--e->timer == 0) {
         e->direction = (Random() & 0x18) + 4;
     }
-    func_020847b0(e);
+    ProcessMovement0Reflect(e);
     func_02085990(e);
 }

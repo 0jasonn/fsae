@@ -7,7 +7,7 @@
 // em04_dush, em05_main, em05_normal.
 
 void em03_release(Entity *e) {
-    func_020847a0(e);
+    ProcessMovement0(e);
     if (UpdateGravity(e, 0x2000) != 0) {
         return;
     }
@@ -71,7 +71,7 @@ void em04_getdir(Entity *e) {
 
 void em04_move(Entity *e) {
     if (e->subtimer == 0) {
-        u32 bits = func_02084ac8(e, 0xc);
+        u32 bits = CheckPlayerInLine(e, 0xc);
         if (bits & 0x80) {
             e->action = 3;
             e->timer = 0x10;
@@ -89,7 +89,7 @@ void em04_move(Entity *e) {
         return;
     }
     e->timer -= 1;
-    func_020847a0(e);
+    ProcessMovement0(e);
     UpdateAnimationSingleFrame(e);
 }
 
@@ -99,7 +99,7 @@ void em04_dush(Entity *e) {
         return;
     }
     UpdateAnimationSingleFrame(e);
-    if (func_020847a0(e) != 0) {
+    if (ProcessMovement0(e) != 0) {
         return;
     }
     e->action = 1;

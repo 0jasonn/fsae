@@ -34,7 +34,7 @@ void beam_init(Entity *e) {
     e->attackDamage = 4;
     VARS(BeamVars, e)->lifetime = 0x3c;
     InitAnimationForceUpdate(e, (e->animationState >> 1) + 0xc);
-    func_02084180(e);
+    AddCheckSlot(e);
     MoveDir(e);
     EnqueueSFX(0x45);
     beam_move(e);

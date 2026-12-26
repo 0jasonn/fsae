@@ -29,6 +29,5 @@ extern u8 data_020cfd54[];
 void getmoveinfo(Entity *e);
 
 // Callees of the em0a units (dsd names with their arguments).
-int func_020847c8(Entity *e);
 
 #endif

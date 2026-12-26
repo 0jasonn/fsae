@@ -18,7 +18,7 @@ void Sword(Entity *e) {
     if (objActionsFrozen == 0) {
         data_020dc71c[e->action](e);
     }
-    func_020857c8(e);
+    DrawEntity(e);
 }
 
 // sword_init (0x0207af94): the chained store contactFlags = iframes = unk_42 = 0 gives the ROM store/load order.
@@ -45,7 +45,7 @@ void sword_init(Entity *e) {
         e->unk_20 = owner->unk_20;
         e->spriteSettings.b6 = owner->spriteSettings.b6;
         e->animationState = owner->animationState & 0xe;
-        func_0208ab14(e, owner);
+        CopyPosition(e, owner);
         if (playerWork[e->type].unk_02 & 0x20) {
             e->statusFlags &= 0x7f;
             e->type2 = 2;
@@ -56,9 +56,9 @@ void sword_init(Entity *e) {
         } else {
             e->attackDamage = playerWork[e->type].nutBits.b0 * 2 + 4;
             sword_move(e);
-            func_02085f98(playerWork[e->type].entity, data_020dc704[func_02085620((u32)data_020dc707)]);
+            SoundReqClipped(playerWork[e->type].entity, data_020dc704[func_02085620((u32)data_020dc707)]);
         }
-        func_02084180(e);
+        AddCheckSlot(e);
     } else {
         PutObjWork(e);
     }
@@ -71,7 +71,7 @@ void sword_move(Entity *e) {
     Entity *owner = playerWork[e->type].entity;
 
     if (playerWork[e->type].weapon != e) {
-        func_020841b0(e);
+        RemoveCheckSlot(e);
         zFree((void *)e->hitbox);
         PutObjWork(e);
         return;
@@ -79,13 +79,13 @@ void sword_move(Entity *e) {
     if (playerWork[e->type].inUse == 0) {
         playerWork[e->type].weapon = NULL;
         playerWork[e->type].actionFlags = 0;
-        func_020841b0(e);
+        RemoveCheckSlot(e);
         zFree((void *)e->hitbox);
         PutObjWork(e);
         return;
     }
     if (playerWork[e->type].inUse & 0x80) {
-        func_02085f98(owner, 0x14);
+        SoundReqClipped(owner, 0x14);
     }
     if (playerWork[e->type].actionFlags != 0) {
         e->unk_40 = 0xc;
@@ -130,7 +130,7 @@ void sword_move(Entity *e) {
         effect->layer = e->layer;
         RegistObjWork(6, effect);
     } else if (owner->frame & 0x20) {
-        func_02085f98(playerWork[e->type].entity, 0x1c);
+        SoundReqClipped(playerWork[e->type].entity, 0x1c);
     }
 }
 
@@ -139,7 +139,7 @@ void kabutowari(Entity *e) {
 
     other = playerWork[e->type].entity;
     if (playerWork[e->type].weapon != e) {
-        func_020841b0(e);
+        RemoveCheckSlot(e);
         zFree((void *)e->hitbox);
         PutObjWork(e);
     }
@@ -150,7 +150,7 @@ void kabutowari(Entity *e) {
         goto normal_n1;
     }
     playerWork[e->type].weapon = 0;
-    func_020841b0(e);
+    RemoveCheckSlot(e);
     zFree((void *)e->hitbox);
     PutObjWork(e);
     return;
@@ -159,14 +159,14 @@ normal_n1:
         goto normal_n2;
     }
     playerWork[e->type].weapon = 0;
-    func_020841b0(e);
+    RemoveCheckSlot(e);
     zFree((void *)e->hitbox);
     PutObjWork(e);
     return;
 normal_n2:
     sword_plsync(e, other);
     if ((other->frame & 0x20) != 0) {
-        func_02085f98(other, 0xc0);
+        SoundReqClipped(other, 0xc0);
     }
     if (e->unk_21 > 0x68) {
         e->unk_21 = 0xff;
@@ -180,7 +180,7 @@ normal_n2:
     return;
 clear_c3:
     playerWork[e->type].weapon = 0;
-    func_020841b0(e);
+    RemoveCheckSlot(e);
     zFree((void *)e->hitbox);
     PutObjWork(e);
 }
@@ -248,7 +248,7 @@ void sword_plsync(Entity *e, Entity *other) {
                     playerWork[e->type].actionFlags = 0;
                     playerWork[e->type].inUse = 0;
                     playerWork[e->type].weapon = NULL;
-                    func_020841b0(e);
+                    RemoveCheckSlot(e);
                     zFree((void *)e->hitbox);
                     PutObjWork(e);
                 }
@@ -379,11 +379,11 @@ void swordEvent(Entity *e) {
     if (playerWork[e->type].actionFlags & 0xc0) {
         return;
     }
-    idx = func_02083ccc(e, dx, dy);
+    idx = GetActTileRelativeToEntity(e, dx, dy);
     if (idx == 0x3c || idx == 0x52) {
         Entity *player;
         Entity *work;
-        func_02085f98(playerWork[e->type].entity, 0x1f);
+        SoundReqClipped(playerWork[e->type].entity, 0x1f);
         player = playerWork[e->type].entity;
         if (isHiddenBombWall(GetCellKind(((e->x.HALF.HI + dx) >> 4) | (((e->y.HALF.HI + dy) >> 4) << 6), 0x4000)) &&
             idx == 0x3c && player != NULL) {
@@ -394,7 +394,7 @@ void swordEvent(Entity *e) {
             }
         }
     } else {
-        func_02085f98(playerWork[e->type].entity, 0x1d);
+        SoundReqClipped(playerWork[e->type].entity, 0x1d);
     }
     Entity *effect = GetObjWork();
     if (effect == NULL) {

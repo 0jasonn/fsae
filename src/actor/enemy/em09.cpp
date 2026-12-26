@@ -26,31 +26,31 @@ void searchCandle(Entity *e) {
         return;
     }
     if (e->wallFlags & 0xe) {
-        probeA = func_02083c74(e, 2, -6);
-        probeB = func_02083c74(e, -2, -6);
+        probeA = GetCellKindRelativeToEntity(e, 2, -6);
+        probeB = GetCellKindRelativeToEntity(e, -2, -6);
         if (probeA == 0x10e || probeB == 0x10e) {
             tenka(e);
             return;
         }
     } else if (e->wallFlags & 0xe0) {
-        probeA = func_02083c74(e, 2, 6);
-        probeB = func_02083c74(e, -2, 6);
+        probeA = GetCellKindRelativeToEntity(e, 2, 6);
+        probeB = GetCellKindRelativeToEntity(e, -2, 6);
         if (probeA == 0x10e || probeB == 0x10e) {
             tenka(e);
             return;
         }
     }
     if (e->wallFlags & 0xe000) {
-        probeA = func_02083c74(e, 8, 2);
-        probeB = func_02083c74(e, 8, -2);
+        probeA = GetCellKindRelativeToEntity(e, 8, 2);
+        probeB = GetCellKindRelativeToEntity(e, 8, -2);
         if (probeA == 0x10e || probeB == 0x10e) {
             tenka(e);
         }
         return;
     }
     if (e->wallFlags & 0xe00) {
-        probeA = func_02083c74(e, -8, 2);
-        probeB = func_02083c74(e, -8, -2);
+        probeA = GetCellKindRelativeToEntity(e, -8, 2);
+        probeB = GetCellKindRelativeToEntity(e, -8, -2);
         if (probeA == 0x10e || probeB == 0x10e) {
             tenka(e);
         }
@@ -106,7 +106,7 @@ void Em09(Entity *e) {
             }
             func_02084ab8(e, partner);
         } else {
-            actionIndex = func_02084a30(e);
+            actionIndex = GetNextFunction(e);
             em09_noPartnerActions[actionIndex](e);
         }
     } else {
@@ -249,7 +249,7 @@ void em09_move(Entity *e) {
         e->direction = GetDirectionToEntity(e, e->child);
         em09_seqSet(e);
     }
-    func_020847a0(e);
+    ProcessMovement0(e);
     seqMove(e);
 }
 

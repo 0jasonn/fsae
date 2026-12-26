@@ -6,7 +6,6 @@
 #include "global.h"
 
 extern "C" {
-int func_02085c28(Entity *e);   // thumb: nonzero when the carried actor is gone
 int func_0208b644(Entity *e);   // thumb label: nonzero while the actor should keep moving
 }
 

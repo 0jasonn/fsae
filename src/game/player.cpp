@@ -312,7 +312,7 @@ void PlLiftSync(Entity *lift) {
 }
 
 void PlWeaponSync(Entity *e, Entity *weapon) {
-    func_0208ab14(weapon, e);
+    CopyPosition(weapon, e);
     if (e->animationState == 0) {
         weapon->y.WORD -= 1;
     } else {
@@ -364,7 +364,7 @@ int PlCheckMochiage(Entity *a, Entity *b) {
     i = 0;
     do {
         Entity *target = pair[i];
-        u32 hit = (u32)func_02083d18(target, 0, 3);
+        u32 hit = (u32)GetCollisionDataRelativeToEntity(target, 0, 3);
         do {
             int value;
             u8 bits;

@@ -38,7 +38,7 @@ void pot_init(Entity *e) {
     VARS(Vars_Pot, e)->savedCellState = bg->attr[MAP_CELL_INDEX(e->x.HALF.HI, e->y.HALF.HI)];
     bg->screen[MAP_CELL_INDEX(e->x.HALF.HI, e->y.HALF.HI)] = 0x4002;
     bg->attr[MAP_CELL_INDEX(e->x.HALF.HI, e->y.HALF.HI)] = 0x1d;
-    func_0208ae30(e);
+    ResolveCollisionLayer(e);
 }
 
 // pot_move, 0x0205eb34: reacts to the kind of the BG cell under the thrown pot. A 0x4002 cell (another pot) removes
@@ -52,7 +52,7 @@ void pot_move(Entity *e) {
     int index;
 
     bg = (BG_BUFF_ *)GetBgBuffAdrs(e->layer);
-    kind = func_02083c84(e);
+    kind = GetCellKindAtEntity(e);
     if (kind != 0x4002) {
         switch (kind) {
         case 0x4003:
@@ -73,7 +73,7 @@ void pot_move(Entity *e) {
             bg->screen[MAP_CELL_INDEX(e->x.HALF.HI, e->y.HALF.HI)] = 0x4002;
             return;
         default:
-            if (func_02083cdc(e) == 0x43) {
+            if (GetActTileAtEntity(e) == 0x43) {
                 EffectSet(e, 0, 0);
                 return;
             }
@@ -83,6 +83,6 @@ void pot_move(Entity *e) {
             return;
         }
     } else {
-        func_02089524(e);
+        RegisterCarryEntity(e);
     }
 }

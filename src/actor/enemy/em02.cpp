@@ -51,7 +51,7 @@ void em02_wait(Entity *e) {
 void em02_move(Entity *e) {
     if (--e->timer != 0) {
         if (e->frame == 0) {
-            func_020852ec(e);
+            LinearMoveUpdate(e);
         }
         UpdateAnimationSingleFrame(e);
         return;

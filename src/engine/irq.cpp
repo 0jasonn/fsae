@@ -70,7 +70,7 @@ void VBlankIntr(void) {
         }
         ResourceCtrl();
         DispCtrlSet();
-        func_02080ca4();
+        RunCommandQueue();
         CgTrans();
         CgSubTrans();
         frameReady = 0;
@@ -132,5 +132,5 @@ void Entity_RunAction(Entity *e) {
     if (objActionsFrozen == 0) {
         entityActionTable[e->action](e);
     }
-    func_020857c8(e);
+    DrawEntity(e);
 }

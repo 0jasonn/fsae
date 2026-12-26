@@ -42,7 +42,7 @@ void Em29(Entity *e) {
         return;
     }
     W(e)->cycleTimer = 0x1e;
-    func_02085f98(e, 0x59);
+    SoundReqClipped(e, 0x59);
 }
 
 // em29_init (0x020418bc): sets the start action and offsets from the type, resets the cycle timer, then
@@ -64,7 +64,7 @@ void em29_init(Entity *e) {
     }
     moveInit(e);
     InitAnimationForceUpdate(e, 0);
-    func_02085cf8(e);
+    AllocAffineSlot(e);
     W(e)->subPosX = 0x800;
     W(e)->subPosY = 0x600;
     scrollArgs[0] = W(e)->subPosX;
@@ -240,7 +240,7 @@ void em29_die(Entity *e) {
             moveInit(e->child->child);
         }
     }
-    func_02085d34(e);
+    FreeAffineSlot(e);
     PutObjWork(e);
 }
 
@@ -277,7 +277,7 @@ BOOL movecheck(Entity *e) {
 }
 
 // hikiyoseSet (0x02041f48): when the leader is close enough and free, creates a new segment between the
-// leader and this segment and returns TRUE. Otherwise nudges the leader with func_020852f8 and returns FALSE.
+// leader and this segment and returns TRUE. Otherwise nudges the leader with LinearMoveDirection and returns FALSE.
 
 BOOL hikiyoseSet(Entity *segment, Entity *leader, u16 speed) {
     if (leader->child != NULL) {
@@ -302,7 +302,7 @@ BOOL hikiyoseSet(Entity *segment, Entity *leader, u16 speed) {
             }
         }
     }
-    func_020852f8(leader, speed, GetFacingDirection(leader, segment));
+    LinearMoveDirection(leader, speed, GetFacingDirection(leader, segment));
     return FALSE;
 }
 

@@ -55,7 +55,7 @@ void em12_init(Entity *e) {
     V(e)->homeX = e->x.HALF.HI;
     e->y.HALF.HI = mapState.originY + (e->timer << 4) + areaOriginsY[e->areaIndex * 2];
     V(e)->homeY = e->y.HALF.HI;
-    func_0208ae30(e);
+    ResolveCollisionLayer(e);
     e->spriteSettings.b20 = GetObjColor(em12_colorByPlayer[gameState.unk_01]);
     e->spriteSettings.b16 = e->spriteSettings.b20;
 }
@@ -273,7 +273,7 @@ void igoalWalk(Entity *e) {
         if ((V(e)->w70.b.inArea & 0x80) != 0) {
             return;
         }
-        if (func_020847a0(e) != 0) {
+        if (ProcessMovement0(e) != 0) {
             return;
         }
         if ((V(e)->w70.b.walkState & 0x80) != 0) {
@@ -281,7 +281,7 @@ void igoalWalk(Entity *e) {
         }
         V(e)->w70.b.walkState |= 1;
     } else {
-        func_020847a0(e);
+        ProcessMovement0(e);
     }
 }
 
@@ -396,8 +396,8 @@ void igoalGetDir(Entity *e) {
         idx = V(e)->w70.b.unk_73 >> 1;
         work = 1;
         list = data_020d2144;
-        cellA = func_02083c8c((s16)(e->x.HALF.HI + em12_walkOffsets[idx]), (s16)(e->y.HALF.HI + em12_walkOffsets[idx + 1]), e->layer);
-        cellB = func_02083c8c((s16)(e->x.HALF.HI + em12_walkOffsets[idx + 2]), (s16)(e->y.HALF.HI + em12_walkOffsets[idx + 3]), e->layer);
+        cellA = GetCellKindAtWorldCoords((s16)(e->x.HALF.HI + em12_walkOffsets[idx]), (s16)(e->y.HALF.HI + em12_walkOffsets[idx + 1]), e->layer);
+        cellB = GetCellKindAtWorldCoords((s16)(e->x.HALF.HI + em12_walkOffsets[idx + 2]), (s16)(e->y.HALF.HI + em12_walkOffsets[idx + 3]), e->layer);
     }
     if (data_02171e0c[cellA] == 0 && data_02171e0c[cellB] == 0) {
         work = 0;

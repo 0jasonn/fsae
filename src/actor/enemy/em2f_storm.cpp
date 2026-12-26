@@ -18,7 +18,7 @@ void stormGetTama(Entity *e) {
     for (i = 0; i < 8; i++) {
         tama = GetTamaWork(0x10);
         if (tama != NULL) {
-            tama->type = func_02084670(bits, i) ? Random() % gameState.playerCount + 1 : 0;
+            tama->type = ReadBit(bits, i) ? Random() % gameState.playerCount + 1 : 0;
             tama->direction = i << 5;
             tama->parent = e;
             ObjPosCopy(e, tama);

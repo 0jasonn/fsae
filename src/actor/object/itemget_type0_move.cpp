@@ -24,6 +24,6 @@ void itemget_type0_move(Entity *e) {
     id = 0x154;
     RewCell(id, (cell + 0x40), e->layer);
     RewCell(id + 1, (cell + 0x41), e->layer);
-    func_02085f98(e, 0x17);
+    SoundReqClipped(e, 0x17);
     PutObjWork(e);
 }

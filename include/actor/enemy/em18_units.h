@@ -3,7 +3,7 @@
 
 #include "engine/functions.h"
 
-// Dispatch table of em18 indexed by the state from func_02084a30 (was data_020d2968, also the table GenericKnockback
+// Dispatch table of em18 indexed by the state from GetNextFunction (was data_020d2968, also the table GenericKnockback
 // gets in enemy/em18.cpp). Proposed name: em18_stateTable.
 extern const EntityFunc data_020d2968[];
 

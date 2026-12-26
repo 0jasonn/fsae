@@ -91,7 +91,7 @@ void em28_move(Entity *e) {
     UpdateAnimationSingleFrame(e);
     u8 contact;
     if (--e->timer != 0) {
-        contact = func_020847a0(e);
+        contact = ProcessMovement0(e);
         if (contact != 0) {
             return;
         }
@@ -151,7 +151,7 @@ void em28_dush(Entity *e) {
         InitAnimationForceUpdate(e, e->animationState + 4);
         return;
     }
-    if (func_020847a0(e) == 0) {
+    if (ProcessMovement0(e) == 0) {
         if (V(e)->turnActive != 0) {
             e->direction ^= 0x10;
             e->animationState = e->direction >> 3;
@@ -264,8 +264,8 @@ int bgcheck(Entity *e, u8 direction) {
             y2 = e->y.HALF.HI + box[3];
             break;
     }
-    if (func_02083d4c(((x1 - mapState.originX) >> 4) | (((y1 - mapState.originY) >> 4) << 6), e->layer) != 0 ||
-        func_02083d4c(((x2 - mapState.originX) >> 4) | (((y2 - mapState.originY) >> 4) << 6), e->layer) != 0) {
+    if (GetCollisionData(((x1 - mapState.originX) >> 4) | (((y1 - mapState.originY) >> 4) << 6), e->layer) != 0 ||
+        GetCollisionData(((x2 - mapState.originX) >> 4) | (((y2 - mapState.originY) >> 4) << 6), e->layer) != 0) {
         return 0;
     }
     return 1;

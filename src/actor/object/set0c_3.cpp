@@ -30,7 +30,7 @@ void set0c_vanish(Entity *e) {
     if (e->type2 != 1) {
         return;
     }
-    if (func_02083c84(e) == 0x108) {
+    if (GetCellKindAtEntity(e) == 0x108) {
         PutObjWork(e);
         return;
     }

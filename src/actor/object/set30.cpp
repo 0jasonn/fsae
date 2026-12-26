@@ -31,7 +31,7 @@ void set30_init(Entity *e) {
     e->spriteSettings.b0 = 1;
     e->unk_5e.b0 = 0;
     e->hitbox = set30Hitbox;
-    func_0208ae78(e);
+    UpdateSpriteForCollisionLayer(e);
     InitAnimationForceUpdate(e, 0);
     VARS(Vars_Set30, e)->typeFlag = e->type2 >> 7;
     e->type2 = e->type2 & 3;

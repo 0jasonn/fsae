@@ -11,7 +11,7 @@ void haneSet(Entity *e) {
     child->x.HALF.HI = e->x.HALF.HI;
     child->y.HALF.HI = e->y.HALF.HI;
     child->contactedEntity = e;
-    func_0208ae30(child);
+    ResolveCollisionLayer(child);
     if ((e->layer & 0x4000) == 0) {
         return;
     }

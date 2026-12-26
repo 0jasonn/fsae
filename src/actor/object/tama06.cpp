@@ -78,7 +78,7 @@ void tama06_init(Entity *e) {
     e->hitbox = data_020dce1c;
     e->unk_5e.b0 = 3;
     e->statusFlags = e->statusFlags | 0x80;
-    func_0208ae78(e);
+    UpdateSpriteForCollisionLayer(e);
     InitAnimationForceUpdate(e, 0);
 }
 
@@ -112,8 +112,8 @@ void tama06_attackInit(Entity *e) {
         targetX = parent->x.HALF.HI + offset[0];
         targetY = parent->y.HALF.HI + offset[1];
     }
-    func_02086200(e, CalculateDirectionTo(e->x.HALF.HI, e->y.HALF.HI, targetX, targetY));
-    func_02086200(e, CalculateDirectionTo(e->x.HALF.HI, e->y.HALF.HI, targetX, targetY));
+    TurnDirectionToward(e, CalculateDirectionTo(e->x.HALF.HI, e->y.HALF.HI, targetX, targetY));
+    TurnDirectionToward(e, CalculateDirectionTo(e->x.HALF.HI, e->y.HALF.HI, targetX, targetY));
     MoveDir(e);
     if (CalculateDirectionTo(e->x.HALF.HI, e->y.HALF.HI, e->parent->x.HALF.HI, e->parent->y.HALF.HI) != e->parent->animationState << 3) {
         return;
@@ -129,10 +129,10 @@ void tama06_attackInit(Entity *e) {
 // 0x440 it changes to action 4 with a timer of 0x18.
 void tama06_attack(Entity *e) {
     type0AttackPosSet(e);
-    func_02086200(e, (u8)(e->parent->animationState << 3));
-    func_02086200(e, (u8)(e->parent->animationState << 3));
-    func_02086200(e, (u8)(e->parent->animationState << 3));
-    func_02086200(e, (u8)(e->parent->animationState << 3));
+    TurnDirectionToward(e, (u8)(e->parent->animationState << 3));
+    TurnDirectionToward(e, (u8)(e->parent->animationState << 3));
+    TurnDirectionToward(e, (u8)(e->parent->animationState << 3));
+    TurnDirectionToward(e, (u8)(e->parent->animationState << 3));
     MoveDir(e);
     e->speed = e->speed - 0x24;
     if (e->speed < 0x440) {

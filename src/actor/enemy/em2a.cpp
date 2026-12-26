@@ -567,9 +567,9 @@ void em2a_coremove(Entity *e) {
     UpdateAnimationSingleFrame(e);
     if (e->timer != 0) {
         e->timer--;
-        func_020852ec(e);
+        LinearMoveUpdate(e);
         if (e->wallFlags & em2a_wallMasks[e->direction >> 3]) {
-            u8 targetDir = func_02086078(playerWork[e->subtimer].entity, e);
+            u8 targetDir = CalculateDirectionToEntity(playerWork[e->subtimer].entity, e);
             if (e->direction != targetDir) {
                 e->direction ^= 0x10;
             } else {
@@ -943,7 +943,7 @@ void shadowSet(Entity *e) {
 void nearplcheck(Entity *e) {
     int playerIndex = ObjNearPlCheck(e, 0, 0);
     e->subtimer = playerIndex;
-    e->direction = func_02086078(playerWork[playerIndex].entity, e);
+    e->direction = CalculateDirectionToEntity(playerWork[playerIndex].entity, e);
 }
 
 void jumpefectSet(Entity *e) {
@@ -1007,7 +1007,7 @@ void em2a_ruppyset(Entity *e) {
 
 void move3Init(Entity *e) {
     V(e)->waitTimer = em2a_waitTimes[Random() & 7];
-    e->direction = func_02086078(e, playerWork[e->timer].entity) & 0x18;
+    e->direction = CalculateDirectionToEntity(e, playerWork[e->timer].entity) & 0x18;
     e->speed = 0x100;
     e->zVelocity = 0x20000;
     InitAnimationForceUpdate(e, (e->type - 1) * 10 + 1);

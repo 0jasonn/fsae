@@ -17,7 +17,7 @@ u8 ItemRegist(u8 type) {
     if (i != count) {
         return i * 4 + 0xc0;
     }
-    func_020845b0(0x06405800 + data_021348e8 * 0x80, Cockpit_GetGfxAddr(type), 0x80);
+    QueueDma(0x06405800 + data_021348e8 * 0x80, Cockpit_GetGfxAddr(type), 0x80);
     u8 *entry = data_02134934 + data_021348e8;
     u8 offset = data_021348e8 * 4 + 0xc0;
     data_021348e8++;

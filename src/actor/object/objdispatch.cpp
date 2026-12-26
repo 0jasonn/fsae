@@ -47,5 +47,5 @@ void objDispatchAction(Entity *e) {
     } else {
         data_021166f0[e->action](e);
     }
-    func_020857c8(e);
+    DrawEntity(e);
 }

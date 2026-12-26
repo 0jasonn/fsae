@@ -35,10 +35,10 @@ void set3e_init(Entity *e) {
     e->hitbox = data_020d8c48;
     e->spriteSettings.b6 = 2;
     e->spriteSettings.b0 = 1;
-    func_0208ae30(e);
+    ResolveCollisionLayer(e);
     e->speed = 0x180;
     background = (BG_BUFF_ *)GetBgBuffAdrs(e->layer);
-    VARS(Vars_Set3e, e)->unk_64 = func_02083c84(e);
+    VARS(Vars_Set3e, e)->unk_64 = GetCellKindAtEntity(e);
     dy = e->y.HALF.HI - mapState.originY;
     dx = e->x.HALF.HI - mapState.originX;
     cell = (dx >> 4) | ((dy >> 4) << 6);
@@ -63,7 +63,7 @@ extern const s8 data_020d8c40[]; // (dx, dy) pairs for the four directions, inde
 extern const u8 pot_moveCheckTable[];
 
 void set3e_wait(Entity *e) {
-    s32 code = func_02083c84(e);
+    s32 code = GetCellKindAtEntity(e);
     s32 index;
     s32 x;
     s32 y;
@@ -105,8 +105,8 @@ void set3e_move(Entity *e) {
     if (e->speed < 0x300) {
         e->speed += 0x10;
     }
-    func_020852ec(e);
-    code = func_02083cdc(e);
+    LinearMoveUpdate(e);
+    code = GetActTileAtEntity(e);
     if (code == 0x22) {
         return;
     }

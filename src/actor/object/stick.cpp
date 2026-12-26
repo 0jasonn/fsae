@@ -16,5 +16,5 @@ void stick_init(Entity *e) {
     e->unk_5e.b0 = 0;
     e->y.HALF.HI -= 1;
     InitAnimationForceUpdate(e, e->parent->type + 8);
-    func_0208ae78(e);
+    UpdateSpriteForCollisionLayer(e);
 }

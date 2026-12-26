@@ -12,7 +12,7 @@ void Em1a(Entity *e) {
     if (data_0212c540.unk_2 > 1) {
         func_02084700(e);
     }
-    em1a_actions[func_02084a30(e)](e);
+    em1a_actions[GetNextFunction(e)](e);
 }
 
 void em1a_normal(Entity *e) {

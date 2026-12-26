@@ -157,7 +157,7 @@ void sbKemuriSet(STOPBLOCK_WORK_ *block) {
     e->x.HALF.HI = ((((u32)block->key << 26) >> 22)) | 8;
     e->y.HALF.HI = ((block->key & 0xfc0) >> 2) | 8;
     e->layer = block->key & 0xc000;
-    func_0208ae78(e);
+    UpdateSpriteForCollisionLayer(e);
 }
 
 // 0x0204ec38 sbGarbageCollection (original name)

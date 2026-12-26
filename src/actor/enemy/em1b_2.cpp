@@ -31,7 +31,7 @@ void em1b_type0_move(Entity *e) {
             InitAnimationForceUpdate(e, nextAnim);
         }
     }
-    if (func_020847b0(e) != 0) {
+    if (ProcessMovement0Reflect(e) != 0) {
         InitAnimationForceUpdate(e, e->animationState = ((e->direction + 4) & 0x1c) >> 2);
     }
     UpdateAnimationSingleFrame(e);

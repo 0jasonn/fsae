@@ -8,7 +8,7 @@
 
 #define IDO_MOVE_PLAYER(bit, idx, dir)                                                              \
     if ((mask & (bit)) && ido_yukaPlMoveCheck(&playerWork[idx])) {                               \
-        func_020852f8(playerWork[idx].entity, dist, dir);                                        \
+        LinearMoveDirection(playerWork[idx].entity, dist, dir);                                        \
     }
 
 void ido_yukaMove(Entity *e) {

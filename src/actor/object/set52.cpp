@@ -14,7 +14,7 @@ void set52_init(Entity *e) {
     player = playerWork[e->type].entity;
     e->spriteSettings.b0 = 1;
     e->action++;
-    func_0208ab14(e, player);
+    CopyPosition(e, player);
     e->animationState = player->animationState;
     e->unk_1b = 0x7f;
     e->spriteSettings.b6 = 3;
@@ -35,7 +35,7 @@ void set52_move(Entity *e) {
     Entity *tmpl;
 
     tmpl = playerWork[e->type].entity;
-    func_0208ab14(e, tmpl);
+    CopyPosition(e, tmpl);
     UpdateAnimationSingleFrame(e);
     if (playerWork[e->type].actionFlags != 0) {
         if ((frameCounter.frame & 3) != 0) {

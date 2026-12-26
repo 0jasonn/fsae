@@ -26,7 +26,7 @@ void shieldMove(Entity *e) {
             func_02084320(e);
         } else if ((e->contactFlags & 0x80) && e->contactedEntity->unk_1b != 0x2e) {
             if (v->hitSoundTimer == 0) {
-                func_02085f98(owner, 0x1e);
+                SoundReqClipped(owner, 0x1e);
                 v->hitSoundTimer = 8;
             }
             if ((e->contactFlags & 0x7f) == 0) {
@@ -40,7 +40,7 @@ void shieldMove(Entity *e) {
         e->timer = 0;
         playerWork[e->type].unk_03 = 0;
         e->spriteSettings.b16 = 3;
-        func_020841b0(e);
+        RemoveCheckSlot(e);
         e->statusFlags = 0;
         if (playerWork[e->type].weapon == e) {
             playerWork[e->type].weapon = NULL;

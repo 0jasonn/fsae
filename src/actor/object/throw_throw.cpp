@@ -18,7 +18,7 @@ void throw_throw_080560(Entity *e) {
     thrown = e->child;
     owner = playerWork[e->type].entity;
     if (thrown->action != 2) {
-        func_020841b0(e);
+        RemoveCheckSlot(e);
         PutObjWork(e);
         return;
     }
@@ -31,12 +31,12 @@ void throw_throw_080560(Entity *e) {
             e->direction = e->baseDirection;
         }
         if (thrown->objKind == 1 || thrown->objKind == 3) {
-            func_020852ec(e);
+            LinearMoveUpdate(e);
             if (thrown->objKind == 1) {
-                if (func_02083ccc(e, data_020dd038[e->direction >> 2], data_020dd038[(e->direction >> 2) + 1]) == 0x2d) {
+                if (GetActTileRelativeToEntity(e, data_020dd038[e->direction >> 2], data_020dd038[(e->direction >> 2) + 1]) == 0x2d) {
                     e->direction = 0xff;
                 }
-                if (func_02083ccc(thrown, 0, 0) == 6) {
+                if (GetActTileRelativeToEntity(thrown, 0, 0) == 6) {
                     spawned = GetSetWork(0x39, 0, 0);
                     if (spawned != NULL) {
                         cell = (thrown->x.HALF.HI >> 4) | ((thrown->y.HALF.HI >> 4) << 6);
@@ -46,12 +46,12 @@ void throw_throw_080560(Entity *e) {
                     }
                 }
             }
-        } else if (func_02083ccc(e, data_020dd038[e->direction >> 2], data_020dd038[(e->direction >> 2) + 1]) == 0x47) {
+        } else if (GetActTileRelativeToEntity(e, data_020dd038[e->direction >> 2], data_020dd038[(e->direction >> 2) + 1]) == 0x47) {
             MoveDir(e);
         } else if (!Check1BlockOshiYoyaku((e->x.HALF.HI >> 4) | (((e->y.HALF.HI + 6) >> 4) << 6), e->layer)) {
-            kind = func_02083d28(e);
+            kind = GetCollisionDataAtEntity(e);
             if (kind != 0x24 && kind != 0x26) {
-                func_020852ec(e);
+                LinearMoveUpdate(e);
             }
         }
         if (UpdateGravity(e, 0x2000) == 0) {
@@ -59,7 +59,7 @@ void throw_throw_080560(Entity *e) {
             thrown->x.WORD = e->x.WORD;
             thrown->y.WORD = e->y.WORD;
             thrown->z.WORD = e->z.WORD;
-            kind = func_02083d18(e, 0, 3);
+            kind = GetCollisionDataRelativeToEntity(e, 0, 3);
             switch (kind) {
             case 0x20:
             case 0x21:
@@ -83,7 +83,7 @@ void throw_throw_080560(Entity *e) {
                 } else {
                     thrown->subAction = 3;
                 }
-                func_020841b0(e);
+                RemoveCheckSlot(e);
                 PutObjWork(e);
                 break;
             default:
@@ -104,20 +104,20 @@ void throw_throw_080560(Entity *e) {
                             }
                         }
                     }
-                    func_020841b0(e);
+                    RemoveCheckSlot(e);
                     PutObjWork(e);
                 } else if (e->timer != 0 || (thrown->objKind == 6 && thrown->objId == 5)) {
                     if (e->timer == 1) {
-                        func_02085f98(owner, 0xa);
+                        SoundReqClipped(owner, 0xa);
                     }
                     thrown->subAction = 3;
-                    func_0208ae78(e);
+                    UpdateSpriteForCollisionLayer(e);
                     thrown->spriteSettings.b14 = e->spriteSettings.b14;
                     thrown->spriteSettings.b30 = e->spriteSettings.b30;
-                    func_020841b0(e);
+                    RemoveCheckSlot(e);
                     PutObjWork(e);
                 } else {
-                    func_02085f98(owner, 0xa);
+                    SoundReqClipped(owner, 0xa);
                     e->timer++;
                     e->zVelocity = 0x10000;
                     e->speed >>= 1;
@@ -128,7 +128,7 @@ void throw_throw_080560(Entity *e) {
                 cell = GetCellKind(((thrown->x.HALF.HI - mapState.originX) >> 4) |
                                        (((thrown->y.HALF.HI - mapState.originY) >> 4) << 6),
                                    thrown->layer);
-                if (func_02083e54(cell) == 0x43 && cell != playerWork[thrown->type].paletteBits.color + 0x176) {
+                if (GetActTileForCellKind(cell) == 0x43 && cell != playerWork[thrown->type].paletteBits.color + 0x176) {
                     playerWork[thrown->type].unk_32 = 1;
                 }
             }
@@ -143,7 +143,7 @@ void throw_throw_080560(Entity *e) {
             thrown->spriteSettings.b14 = e->spriteSettings.b14;
             if (thrown->layer & 0x4000) {
                 cell = GetCellKind((thrown->x.HALF.HI >> 4) | (((thrown->y.HALF.HI + 0xf) >> 4) << 6), thrown->layer);
-                if (func_02083ccc(thrown, 0, 0xf) == 0x4009 || (cell >= 0x109 && cell <= 0x10c)) {
+                if (GetActTileRelativeToEntity(thrown, 0, 0xf) == 0x4009 || (cell >= 0x109 && cell <= 0x10c)) {
                     thrown->spriteSettings.b14 = thrown->spriteSettings.b30 = 2;
                 }
             }
@@ -151,7 +151,7 @@ void throw_throw_080560(Entity *e) {
             thrown->direction = e->direction;
         }
     } else if (owner->frame & 1) {
-        func_02085f98(playerWork[e->type].entity, 0xc2);
+        SoundReqClipped(playerWork[e->type].entity, 0xc2);
         throwinit(e);
     } else if (playerWork[e->type].specialState == 0 || VARS(Vars_ThrowOwner, owner)->liftState != 0) {
         throwinit(e);

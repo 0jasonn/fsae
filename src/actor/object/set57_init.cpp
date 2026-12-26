@@ -22,5 +22,5 @@ void set57_init(Entity *e) {
     index = ((e->x.HALF.HI - mapState.originX) >> 4) | (((e->y.HALF.HI - mapState.originY) >> 4) << 6);
     V57(e)->cellPtr = base + 2 + index;
     V57(e)->tileIndex = set57_tileIds[e->type];
-    func_0208366c(V57(e)->tileIndex, index, e->layer);
+    SetTileIndex(V57(e)->tileIndex, index, e->layer);
 }

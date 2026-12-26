@@ -28,7 +28,7 @@ void set22_init(Entity *e) {
     v->typeBits = 0;
     e->action++;
     v->frameTimer = 1;
-    func_0208ae30(e);
+    ResolveCollisionLayer(e);
 }
 
 // Counts the frame timer down and reads the next script command when it reaches 0.

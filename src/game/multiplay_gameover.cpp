@@ -38,7 +38,7 @@ void multiplay_gameover(void) {
         BgAnm();
         func_0208309c();
         Cockpit();
-        func_020830ec();
+        DrawEntities();
         VGroupManager();
         return;
     case 1:
@@ -96,7 +96,7 @@ void multiplay_gameover(void) {
         CgLoad(0x15);
         ((Knife::Hud::HudManager *)(app + 0x1f8))->update(drawBufferIndex);
         objMoveFunc();
-        func_020830ec();
+        DrawEntities();
         VGroupManager();
         if (blendRequest.blendEnabled == 0) {
             frameCounter.timer--;

@@ -177,7 +177,7 @@ void em0e_type2(Entity *e) {
         PutObjWork(VARS(Vars_Em0e, e)->motiage1);
         return;
     }
-    em0e_type2_actions[func_02084a30(e)](e);
+    em0e_type2_actions[GetNextFunction(e)](e);
 }
 
 void type2_normal(Entity *e) {

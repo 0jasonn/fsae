@@ -62,7 +62,7 @@ void zelda_fade(void) {
     func_0208309c();
     Cockpit();
     PlayerTrans();
-    func_020830ec();
+    DrawEntities();
     VGroupManager();
     CommFrameUpdate();
 }

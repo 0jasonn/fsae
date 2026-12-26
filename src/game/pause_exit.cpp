@@ -227,7 +227,7 @@ void Entity_InitSpriteColor(Entity *e) {
 
     settings = *(u32 *)&e->spriteSettings;
     *(u32 *)&e->spriteSettings = (settings & ~0x300) | 0x200;
-    func_02085cf8(e);
+    AllocAffineSlot(e);
     scrollArgs[0] = 0x100;
     scrollArgs[1] = 0x100;
     scrollArgs[2] = 0;

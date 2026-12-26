@@ -9,7 +9,7 @@ void set53_init(Entity *e) {
     Entity *hull;
     Vars_Set53Hull *v = VARS(Vars_Set53Hull, e);
 
-    func_0208ae78(e);
+    UpdateSpriteForCollisionLayer(e);
     e->spriteSettings.b0 = 1;
     e->action++;
     v->distance = 0;
@@ -29,7 +29,7 @@ void set53_init(Entity *e) {
     }
     v->savedY = e->y.HALF.HI;
     v->savedDirection = e->animationState;
-    v->cell = func_02083c84(e);
+    v->cell = GetCellKindAtEntity(e);
     InitAnimationForceUpdate(e, e->animationState);
     hull = GetSetWork(0x53, 0, 1);
     e->child = hull;

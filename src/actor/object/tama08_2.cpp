@@ -21,7 +21,7 @@ void tama08_move(Entity *e) {
         e->statusFlags = 0;
         InitAnimationForceUpdate(e, e->animationState + 2);
     } else {
-        func_0208af0c(e);
+        UpdateCollisionLayer(e);
     }
 }
 

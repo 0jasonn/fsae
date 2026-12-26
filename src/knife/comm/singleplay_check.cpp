@@ -6,7 +6,7 @@
 #include "knife/comm/singleplay_check_api.h"
 
 // Knife::Single::SinglePlay hit checks, 0x02094b64 to 0x02094d08: CheckBane (the OBJ_WORK_* overload and the helper
-// overload), CheckTsubuAtari (two overloads) and CheckShell. The Thumb helper func_02083c8c (functions.h) takes an x, a y
+// overload), CheckTsubuAtari (two overloads) and CheckShell. The Thumb helper GetCellKindAtWorldCoords (functions.h) takes an x, a y
 // and a layer and returns a value that the checks compare.
 
 
@@ -19,7 +19,7 @@ BOOL Knife_Single_SinglePlay_CheckBane_094b64(void *self, Entity *e, s16 x, s16 
 BOOL Knife_Single_SinglePlay_CheckBane_094b94(void *self, s16 x, s16 y, u16 layer) {
     u32 value;
 
-    value = (u32)func_02083c8c(x, y, layer);
+    value = (u32)GetCellKindAtWorldCoords(x, y, layer);
     if (value >= 0x16) {
         if (value <= 0x1f) {
             return TRUE;

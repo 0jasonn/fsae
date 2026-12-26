@@ -6,7 +6,7 @@
 #include "knife/comm/singleplay_ankyo.h"
 #include "knife/comm/singleplay_movepartner.h"
 #include "knife/single/singleplay_update.h"
-#include "actor/object/heart_lift.h" // func_02083d30
+#include "actor/object/heart_lift.h"
 
 using namespace Knife::Single::SinglePlay;
 
@@ -188,7 +188,7 @@ BOOL Knife_Single_SinglePlay_UpdateFormationMode(void *self, SpWorkPair *pair) {
         }
         if (state < 8) {
             idx8 = entity->animationState & 6;
-            kind = func_02083c74(entity, data_020ddb14[idx8], (s16)(data_020ddb14[idx8 + 1] + 3));
+            kind = GetCellKindRelativeToEntity(entity, data_020ddb14[idx8], (s16)(data_020ddb14[idx8 + 1] + 3));
             switch (kind) {
             case 0xeb:
             case 0x140:
@@ -227,7 +227,7 @@ BOOL Knife_Single_SinglePlay_UpdateFormationMode(void *self, SpWorkPair *pair) {
                 break;
             }
         }
-        cell = func_02083d30(x, y, entity->layer);
+        cell = GetCollisionDataAtWorldCoords(x, y, entity->layer);
         if (cell == 0xf ||
             Knife_Single_SinglePlay_CheckTsubuAtari_094c0c(self, cell, (pair->entity0->animationState & 2) ? 2 : 0, x, y,
                                                             pair->entity0->layer) ||
@@ -247,14 +247,14 @@ BOOL Knife_Single_SinglePlay_UpdateFormationMode(void *self, SpWorkPair *pair) {
         facing = (u8)((pair->entity0->animationState >> 1) + 1 + (state - 8) * 2) & 3;
         xOffset = data_020ddaf4[facing * 2];
         yOffset = data_020ddaf4[facing * 2 + 1];
-        frontCell = func_02083d18(pair->entity0, xOffset, (s16)(yOffset + 3));
+        frontCell = GetCollisionDataRelativeToEntity(pair->entity0, xOffset, (s16)(yOffset + 3));
         if (CAN_STAND_BESIDE(frontCell, facing, xOffset, yOffset)) {
             goto foundSide;
         }
         facing = (facing + 2) & 3;
         xOffset = data_020ddaf4[facing * 2];
         yOffset = data_020ddaf4[facing * 2 + 1];
-        frontCell = func_02083d18(pair->entity0, xOffset, (s16)(yOffset + 3));
+        frontCell = GetCollisionDataRelativeToEntity(pair->entity0, xOffset, (s16)(yOffset + 3));
         if (CAN_STAND_BESIDE(frontCell, facing, xOffset, yOffset)) {
             goto foundSide;
         }
@@ -289,9 +289,9 @@ BOOL Knife_Single_SinglePlay_UpdateFormationMode(void *self, SpWorkPair *pair) {
         } else {
             dir = ((s16)pair->diffX > 0) * 2 + 1;
         }
-        if (func_02083d18(entity, data_020ddaf4[dir * 2], (s16)(data_020ddaf4[dir * 2 + 1] + 3)) != 0) {
+        if (GetCollisionDataRelativeToEntity(entity, data_020ddaf4[dir * 2], (s16)(data_020ddaf4[dir * 2 + 1] + 3)) != 0) {
             dir = dir ^ 2;
-            if (func_02083d18(pair->entity0, data_020ddaf4[dir * 2], (s16)(data_020ddaf4[dir * 2 + 1] + 3)) != 0) {
+            if (GetCollisionDataRelativeToEntity(pair->entity0, data_020ddaf4[dir * 2], (s16)(data_020ddaf4[dir * 2 + 1] + 3)) != 0) {
                 sp->unk_24 = 1;
                 break;
             }

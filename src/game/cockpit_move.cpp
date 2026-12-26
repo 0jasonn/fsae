@@ -73,7 +73,7 @@ void kattiUpdate(void) {
         return;
     }
     cockpitState.kattiKind = kind;
-    func_020845b0(0x6014200, KnifeApp_getZeldaResource_08ddcc(KnifeApp_getInstance(), data_020f2530[cockpitState.kattiKind]) + data_020f2524[cockpitState.kattiKind], 0x180);
+    QueueDma(0x6014200, KnifeApp_getZeldaResource_08ddcc(KnifeApp_getInstance(), data_020f2530[cockpitState.kattiKind]) + data_020f2524[cockpitState.kattiKind], 0x180);
 }
 
 // cockpit_move() (0x02026e4c): per-frame HUD logic. Counts down the rupee gain and loss display timers, updates the

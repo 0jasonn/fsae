@@ -44,7 +44,7 @@ void em14_getpos_03c8c0(Entity *e) {
     }
     e->action = 3;
     e->timer = 0x10;
-    func_02085f98(e, 0x5c);
+    SoundReqClipped(e, 0x5c);
 }
 
 void em14_appear(Entity *e) {

@@ -116,7 +116,7 @@ void ending_rescue(void) {
         func_0208309c();
     }
     VGroupManager();
-    func_020830ec();
+    DrawEntities();
     CommFrameUpdate();
 }
 
@@ -563,7 +563,7 @@ void finale_demo(void) {
     effectState.frames++;
     finaleDemoTable[effectState.phase]();
     objMoveFunc();
-    func_020830ec();
+    DrawEntities();
     VGroupManager();
     key = 8;
     if (CommKeyCheck(key) != 0) {

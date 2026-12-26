@@ -72,7 +72,7 @@ void tama08_wait(Entity *e) {
     e->action = 2;
     e->statusFlags = e->statusFlags | 0x80;
     e->layer = e->layer & 0xcfff;
-    func_0208ae78(e);
+    UpdateSpriteForCollisionLayer(e);
     if (e->parent != NULL) {
         e->parent->child = NULL;
     }

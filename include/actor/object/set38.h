@@ -24,7 +24,6 @@ extern const u32 flagBits[];              // flagBits, one mask per type & 0x1f
 #include "engine/em12_type_masks.h"
 
 int AssignObj(void *obj);                 // AssignObj(void*): C++ linkage in the original
-extern "C" int func_02085c28(Entity *e);
 extern "C" void func_02085fac(Entity *e);
 extern "C" void func_02085fd0(Entity *e);
 

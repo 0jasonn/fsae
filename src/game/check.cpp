@@ -60,7 +60,7 @@ void CheckInit(void) {
     }
 }
 
-// Passes the entities of players 1 to 3 to func_02084180 while they exist, after setting up the list head of data_0212e590.
+// Passes the entities of players 1 to 3 to AddCheckSlot while they exist, after setting up the list head of data_0212e590.
 void CheckPlsSet(void) {
     Entity *first;
 
@@ -73,13 +73,13 @@ void CheckPlsSet(void) {
     if (playerWork[1].entity == NULL) {
         return;
     }
-    func_02084180(playerWork[1].entity);
+    AddCheckSlot(playerWork[1].entity);
     if (playerWork[2].entity == NULL) {
         return;
     }
-    func_02084180(playerWork[2].entity);
+    AddCheckSlot(playerWork[2].entity);
     if (playerWork[3].entity == NULL) {
         return;
     }
-    func_02084180(playerWork[3].entity);
+    AddCheckSlot(playerWork[3].entity);
 }

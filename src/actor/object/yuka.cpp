@@ -15,7 +15,7 @@ typedef struct Vars_Yuka {
 // Wall probe: cell kind at (dx, dy) from the entity; kinds 0x43 and 0x21 are not walls.
 #define BG_PROBE(dx, dy, bit)                                                \
     do {                                                                     \
-        s32 probeKind = func_02083ccc(e, dx, dy);                            \
+        s32 probeKind = GetActTileRelativeToEntity(e, dx, dy);                            \
         if (probeKind != 0x43 && probeKind != 0x21) {                        \
             if ((u16)(probeKind - 0x14) > 0xb) {                             \
                 e->wallFlags = e->wallFlags | (bit);                         \

@@ -10,7 +10,7 @@ typedef struct Vars_Door {
     /* 78 */ u16 cell; // cell index of the door
     /* 7a */ u8 unk_7a[2];
     /* 7c */ u16 foundCell; // cell found by srchDoor, 0xffff when none
-    /* 7e */ u16 flags; // bit 0: door type check, bit 1: set by doorCheck when func_02083cdc returns 0x5c
+    /* 7e */ u16 flags; // bit 0: door type check, bit 1: set by doorCheck when GetActTileAtEntity returns 0x5c
 } Vars_Door;
 
 typedef struct SrchEntry {

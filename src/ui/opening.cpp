@@ -344,7 +344,7 @@ s32 is_op_demo_end(void) {
 void op_demo(void) {
     data_02104a40[taskSubStep]();
     objMoveFunc();
-    func_020830ec();
+    DrawEntities();
     VGroupManager();
     color_control();
 }

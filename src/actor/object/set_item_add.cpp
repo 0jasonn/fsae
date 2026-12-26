@@ -81,7 +81,7 @@ void SetItemAdd(Entity *item, Entity *player) {
                 player->health = 0xff;
             }
         }
-        func_02085f98(player, 0x4a);
+        SoundReqClipped(player, 0x4a);
         break;
     case 8:
         if (player->objKind == 1) {
@@ -95,7 +95,7 @@ void SetItemAdd(Entity *item, Entity *player) {
         break;
     case 10:
         if (player->objKind == 1) {
-            func_02085f98(player, 0x7a);
+            SoundReqClipped(player, 0x7a);
             if (p0->nutBits.b0 < 2) {
                 Knife_Hud_HudManager_startPowerUpAnim((u8 *)app + 0x1f8, e0->type);
                 if (e0 != e1) {
@@ -108,7 +108,7 @@ void SetItemAdd(Entity *item, Entity *player) {
         break;
     case 11:
         if (player->objKind == 1) {
-            func_02085f98(player, 0x7a);
+            SoundReqClipped(player, 0x7a);
             if (p0->nutBits.b2 < 2) {
                 Knife_Hud_HudManager_startDefenceUpAnim((u8 *)app + 0x1f8, e0->type);
                 if (e0 != e1) {
@@ -121,7 +121,7 @@ void SetItemAdd(Entity *item, Entity *player) {
         break;
     case 12:
         if (player->objKind == 1) {
-            func_02085f98(player, 0x7a);
+            SoundReqClipped(player, 0x7a);
             if (p0->nutBits.b4 < 2) {
                 Knife_Hud_HudManager_startSpeedUpAnim((u8 *)app + 0x1f8, e0->type);
                 if (e0 != e1) {

@@ -52,7 +52,7 @@ void YouseiDemoTask(void) {
             BgAnm();
             func_0208309c();
             VGroupManager();
-            func_020830ec();
+            DrawEntities();
             CommFrameUpdate();
         }
         break;

@@ -44,7 +44,7 @@ void em2f_init(Entity *e) {
         }
     }
     e->unk_6a = 1;
-    func_0208ae30(e);
+    ResolveCollisionLayer(e);
     InitAnimationForceUpdate(e, 0);
     BindPlayers();
     SoundReq(0x80080000);
@@ -725,7 +725,7 @@ int tblMove(Entity *e) {
         V(e)->pathWait--;
     }
     if (!(em2f_moveGateMasks[V(e)->pathWait >> 4] & frameCounter.frame)) {
-        func_02086200(e, CalculateDirectionTo(e->x.HALF.HI, e->y.HALF.HI, (s16)V(e)->targetX, (s16)V(e)->targetY));
+        TurnDirectionToward(e, CalculateDirectionTo(e->x.HALF.HI, e->y.HALF.HI, (s16)V(e)->targetX, (s16)V(e)->targetY));
     }
     MoveDir(e);
     GufuFuyusnd(e);

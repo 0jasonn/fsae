@@ -6,7 +6,6 @@
 
 #include "engine/map_state.h"
 #include "actor/object/frontcheck.h" // cellDeltaTable
-int func_02083d4c(u16 cell, u16 layer); // thumb helper, C++ linkage (_Z13func_02083d4ctt)
 
 // 1 when the cell at the end of the dash is open for it (original dushCheck(OBJ_WORK_*)), 0x0203ee28.
 int dushCheck(Entity *e);

@@ -15,8 +15,8 @@
 void Em18(Entity *e) {
     if (e->type != 0) {
         func_02084700(e);
-        data_020d2968[func_02084a30(e)](e);
-        func_0208ae30(e);
+        data_020d2968[GetNextFunction(e)](e);
+        ResolveCollisionLayer(e);
         e->spriteSettings.b30 = 1;
         e->spriteSettings.b14 = 1;
     } else {
@@ -135,7 +135,7 @@ void em18_type0_move(Entity *e) {
                 e->timer = 0xf;
                 e->direction = GetDirectionToEntity(e, e->child);
             }
-            func_020847f8(e);
+            ProcessMovement1Reflect(e);
         } else {
             PutObjWork(e);
         }
@@ -162,7 +162,7 @@ void em18_move(Entity *e) {
         getdir(e);
         InitAnimationForceUpdate(e, 0);
     } else {
-        func_020847f8(e);
+        ProcessMovement1Reflect(e);
     }
     e->z.HALF.HI = em18_heightTable[e->frame];
 }

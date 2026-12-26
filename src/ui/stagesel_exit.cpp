@@ -76,6 +76,6 @@ void stagesel_exit(void) {
     }
     stagesel_scroll();
     objMoveFunc();
-    func_020830ec();
+    DrawEntities();
     CommFrameUpdate();
 }

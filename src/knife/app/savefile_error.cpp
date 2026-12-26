@@ -181,5 +181,5 @@ void savefile_error_move(void) {
         break;
     }
     objMoveFunc();
-    func_020830ec();
+    DrawEntities();
 }

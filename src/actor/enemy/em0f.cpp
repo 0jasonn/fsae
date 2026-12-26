@@ -225,10 +225,10 @@ void em0f_homingMove(Entity *e) {
     if (vars->homingTimer != 0) {
         if (--e->timer == 0) {
             e->timer = 4;
-            func_02086200(e, GetFacingDirection(e, vars->aimTarget));
+            TurnDirectionToward(e, GetFacingDirection(e, vars->aimTarget));
         }
         spdchange(e);
-        func_020847f8(e);
+        ProcessMovement1Reflect(e);
     } else {
         e->action = 7;
         e->timer = 0x3c;
@@ -249,7 +249,7 @@ void em0f_homingMoveEnd(Entity *e) {
 
 void em0f_move2center(Entity *e) {
     e->direction = CalculateDirectionTo(e->x.HALF.HI, e->y.HALF.HI, 0x1f8, 0x1f8);
-    func_020847f8(e);
+    ProcessMovement1Reflect(e);
     if ((u16)(e->x.HALF.HI - 0x1f7) <= 2) {
         if ((u16)(e->y.HALF.HI - 0x1f7) <= 2) {
             e->action = 9;

@@ -14,7 +14,7 @@ void magneMove(Entity *e) {
     }
     if (e->timer-- == 0) {
         e->timer = 8;
-        func_02085f98(player, 0x4f);
+        SoundReqClipped(player, 0x4f);
     }
     if (data_0212cebf[(s16)e->type * 0x94] & 1) {
         e->spriteSettings.flipX = player->spriteSettings.flipX;
