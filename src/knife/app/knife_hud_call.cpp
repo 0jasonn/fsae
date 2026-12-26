@@ -96,8 +96,6 @@ void Knife_Hud_HudManager_updateCall(Knife::Hud::HudManager *self, s32 mode) {
     }
 }
 
-extern const u32 data_020ddc8c[]; // vertical offset of the blinking banner part, two phases
-
 // HudManager::updateGameOver(int) (0x0209f834), written with the object as first argument (knife_hud_layout.h declares
 // it that way). State 2: draws the banner characters (records at 0x178, ended by a negative glyph) and lets each one
 // drop in and bounce. State 3: the animated banner of the other mode. Then sends the two HUD palettes.
