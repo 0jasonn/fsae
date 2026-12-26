@@ -21,8 +21,8 @@ void *SndHeap_Create(void *block, u32 size, u16 flags);
 void *SndHeap_Allocate(void *heap, u32 size, u32 align);
 void SndHeap_Free(void *heap, void *block, s32 flags);
 void Gz_Memory_GzAllocator_init(Gz::Memory::GzAllocator *self, s32 unused);
-void *func_0208e148(u32 size);
-void func_0208e138(void *allocator);
+void *GlobalAlloc(u32 size); // 4-byte alignment; free with GlobalFree
+void SetGlobalAllocator(void *allocator);
 extern Gz::Memory::GzAllocator *data_021770a4; // the global allocator that EL_GetGlobalAdr and the wrappers use
 }
 

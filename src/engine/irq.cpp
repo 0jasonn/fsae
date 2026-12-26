@@ -120,7 +120,7 @@ void finalizeVirtualScreenData(void) {
     if (globalBuffer.block == NULL) {
         return;
     }
-    func_0208e188(globalBuffer.block);
+    GlobalFree(globalBuffer.block);
     globalBuffer.block = NULL;
 }
 

@@ -7,7 +7,7 @@
 #include "engine/com_work.h"
 
 // com_waitsync (0x02028a64): state 0 moves on with the counter cleared. State 1 sends status 0x60; after 0x1e frames
-// it moves on and sets +8 to 4. Other states send 0x60 too and, after 0xb4 frames, run func_0202809c and Task_Chain(8).
+// it moves on and sets +8 to 4. Other states send 0x60 too and, after 0xb4 frames, run ComFinishNoResult and Task_Chain(8).
 void com_waitsync(void) {
     u8 state;
     u8 count;
@@ -41,7 +41,7 @@ void com_waitsync(void) {
         if (count < 0xb4) {
             return;
         }
-        func_0202809c();
+        ComFinishNoResult();
         Task_Chain(8);
         return;
     }

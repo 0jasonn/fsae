@@ -5,6 +5,7 @@
 #include "knife/app/knife_file_2.h"
 #include "knife/comm/datalink.h"
 #include "knife/sound/knife_sound.h"
+#include "engine/gz_memory.h"
 
 // The sound globals are data_02176238 (Knife::File::FileTable, knife_file_2.h), defined in src/engine/sound/m4a.cpp.
 
@@ -15,7 +16,6 @@ u32 Knife_File_Entity_getField58(Knife::File::Entity *self);
 BOOL Knife_Sound_Heap_initialize(void *heap, void *memory, u32 size);
 BOOL Knife_Sound_MemoryArchive_initialize(void *archive, void *data);
 void Knife_Sound_DataManager_loadGroup(void *manager, s32 group, void *heap);
-void *func_0208e148(u32 size);
 void Knife_Sound_System_update(void);
 void Knife_Sound_System_initialize(void);
 void Knife_Sound_System_fwd_08c630(void);

@@ -7,6 +7,7 @@
 #include "engine/sound/sndstate_start_ex_api.h"
 #include "knife/sound/knifesound_player.h"
 #include "engine/sound/sndsys_api.h"
+#include "engine/sound/sndarchive_api.h"
 
 // knifesound_archive.cpp: 0x0208bcd4 .. 0x0208beac, 12 functions. Address -> name:
 //   0x0208bcd4 func_0208bcd4, 0x0208bce4 knifeSoundNop0, 0x0208bce8 Knife_Sound_Archive_dtor_Archive,
@@ -48,14 +49,12 @@ extern "C" void knifeSoundNop1(void *self);
 void knifeSoundNop1(void *self) {
 }
 
-// 0x0208bd00: applies the archive's random seed when the field at +4 is not already the one returned by func_020c05dc
-extern "C" void *func_020c05dc(void *self);
-extern "C" void CRYPTOi__r_rand_set_default_init_flag(void *p);
+// 0x0208bd00: makes the archive at +4 the current one unless it already is
 void Knife_Sound_Archive_apply(void *self) {
-    if (func_020c05dc(self) == (void *)((u8 *)self + 4)) {
+    if (NNS_SndArcGetCurrent() == ((u8 *)self + 4)) {
         return;
     }
-    CRYPTOi__r_rand_set_default_init_flag((void *)((u8 *)self + 4));
+    NNS_SndArcSetCurrent((u8 *)self + 4);
 }
 
 // 0x0208bd24: passes the first word of the second argument to func_020c1660 (tail call)

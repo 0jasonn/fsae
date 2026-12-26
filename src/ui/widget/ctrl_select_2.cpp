@@ -33,7 +33,7 @@ s32 Ctrl_advanceSelection(void *selfv) {
     }
     if (result != 0) {
         RectFlagPair_setFlag(self, 0);
-        func_020bb208(self);
+        CtrlSelect_updateMoveFlags(self);
         *(u16 *)(self->unk_74 + 0x18) = 10;
         Menu_AcquirePoolEntry(self->pool, 2, 0x80);
     } else {

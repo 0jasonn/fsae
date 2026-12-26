@@ -15,7 +15,7 @@ void GetSubtaskPlayerStatus(int playerIndex, SUBTASK_PLAYER_WORK *status) {
     linkLevel = 0;
     MI_CpuFill8(status, 0, 0x14);
     if (KnifeApp_isWirelessMode(KnifeApp_getInstance()) != 0) {
-        manager = func_020909c8();
+        manager = Knife_Comm_WirelessManager_getInstance();
         state = ((Knife::Comm::WirelessManager *)(manager))->getState();
         if (state == 8 || state == 0xb) {
             linkLevel = Knife_Comm_WirelessManager_getLinkLevel(manager);

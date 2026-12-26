@@ -1,5 +1,5 @@
 #include "ui/widget/tilebuf.h"
-extern "C" void func_020b7488(Rect *out, const Point *origin, const Point *size, const Rect *rect) {
+extern "C" void ClipRectToBounds(Rect *out, const Point *origin, const Point *size, const Rect *rect) {
     s32 ox = origin->x;
     s32 x0 = rect->left;
     s32 left = 0;

@@ -6,6 +6,7 @@
 #include "knife/comm/comm_parentinfo.h"
 #include "sdk/wm/wm_standard.h"
 #include "sdk/wm/wm_system.h"
+#include "sdk/os/os_boot.h"
 
 // REG_IME, the interrupt master enable.
 #define WM_REG_IME (*(volatile u16 *)0x04000208)
@@ -63,7 +64,6 @@ extern "C" void Knife_Comm_WirelessManager_update_empty15(void *self);
 extern "C" void Knife_Comm_WirelessManager_update_waitScan(void *self);
 
 // SDK and dsd-named functions called by the WirelessManager code (the names are the ROM symbols).
-extern "C" s32 func_02019968(void);                    // thunk to a function outside the ARM9 image (a check)
 extern "C" void Knife_Comm_WirelessManager_callback_WM_EnableStep(void *result);  // WM_Enable callback
 extern "C" void Knife_Comm_WirelessManager_callback_WM_PowerOffStep(void *result);  // WM_PowerOff callback
 extern "C" void Knife_Comm_WirelessManager_callback_WM_StartScanEx(void *result);

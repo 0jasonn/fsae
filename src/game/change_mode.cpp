@@ -4,9 +4,9 @@
 #include "game/eff.h"
 #include "ui/stagesel_common.h"
 
-// func_020827a8 (0x020827a8, suggested name ChangeMode): runs the end handler of the current subtask (subTaskId,
+// ChangeSubTask (0x020827a8): runs the end handler of the current subtask (subTaskId,
 // 0x7f means none), switches to the requested one and runs its start handler.
-void func_020827a8(s32 mode) {
+void ChangeSubTask(s32 mode) {
     u8 previous;
 
     if (subTaskId != 0x7f) {

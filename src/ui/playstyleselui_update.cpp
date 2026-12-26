@@ -12,7 +12,7 @@
 // view, 5 wait for the exchange request and start the save data exchange, 6 wait for its end, 7 countdown
 void playStyleSelUIView_update(PlayStyleSelUIView *self) {
     PlayStyleOamRows oamRows = data_020de780;
-    void *wirelessManager = func_020909c8();
+    void *wirelessManager = Knife_Comm_WirelessManager_getInstance();
     s32 wirelessState = ((Knife::Comm::WirelessManager *)(wirelessManager))->getState();
     s32 i;
     s32 oldChoice;
@@ -72,7 +72,7 @@ void playStyleSelUIView_update(PlayStyleSelUIView *self) {
                 }
                 break;
             }
-            if (func_02019968() != 0) {
+            if (OS_IsAvailableWireless() != 0) {
                 clamp_s8((signed char &)self->unk_5d, 0, 1);
             } else {
                 clamp_s8((signed char &)self->unk_5d, 1, 1);
@@ -97,15 +97,15 @@ void playStyleSelUIView_update(PlayStyleSelUIView *self) {
         }
         break;
     case 5:
-        if (func_020280e0() & 0x40) {
-            gameState.playerCount = CountBits(func_020280e0() & 0xf);
+        if (ComGetStatus() & 0x40) {
+            gameState.playerCount = CountBits(ComGetStatus() & 0xf);
             exchange_savedata();
             self->unk_5e = 6;
         }
         break;
     case 6:
         if (is_exchange_savedata_end()) {
-            func_0202809c();
+            ComFinishNoResult();
             self->unk_5c = 1;
             self->unk_5e = 7;
         }

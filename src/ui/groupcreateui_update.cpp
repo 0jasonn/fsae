@@ -16,7 +16,7 @@ void groupCreateUIView_update(GroupCreateUIView *self) {
     s32 i;
 
     effectState.progress = opTitleState & 0xf;
-    manager = func_020909c8();
+    manager = Knife_Comm_WirelessManager_getInstance();
     wirelessState = ((Knife::Comm::WirelessManager *)manager)->getState();
 
     switch (self->unk_5f) {

@@ -33,7 +33,7 @@ void groupSelectUIView::updateScan(void) {
     s32 scanIndex;
     u32 i;
 
-    manager = func_020909c8();
+    manager = Knife_Comm_WirelessManager_getInstance();
     for (i = 0; i < roomCount; i++) {
         rooms[i]->unk_0c = 0;
     }
@@ -61,7 +61,7 @@ static inline BOOL isSameRoomId(const u8 *a, const u8 *b) {
 // groupSelectUIView::wirelessStartAsChild() (0x020b0e84): looks for the parent of the selected room in the scan results;
 // when found, ends the scan and keeps it as the connection target
 BOOL groupSelectUIView::wirelessStartAsChild(void) {
-    void *manager = func_020909c8();
+    void *manager = Knife_Comm_WirelessManager_getInstance();
     ((Knife::Comm::WirelessManager *)manager)->getState();
     RoomInfo room = *rooms[selectedRoom];
     s32 count = Knife_Comm_WirelessManager_getMaxParents(manager);

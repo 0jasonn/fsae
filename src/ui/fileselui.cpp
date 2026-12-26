@@ -103,7 +103,7 @@ void fileSelUIViewCtrl_initialize(FileSelUIViewCtrl *self) {
     u8 *sharedCells = screenObjInfo;
     Slots_ClearThree((s32 *)((u32)sharedCells + 0x28));
     Slots_ClearThreeAt8((void *)((u32)sharedCells + 0x4c));
-    func_0209bee4();
+    ClearCellDrawn();
     for (i = zero; i < 3; i++) {
         setupCellObject(getObject(self->uiObjects, objIndex), zero, self->unk_2548);
         objIndex++;

@@ -3,7 +3,7 @@
 
 // subtask_dialogWaitSend (0x020abf5c): waits until the dialog object is idle, sends the block of the table entry and
 // returns 1; plays the error sound and returns 0 when the send fails. Defined in src/knife/subtask/subtask_dialog_wait.cpp.
-// func_020909c8 and SoundReq are declared in engine/functions.h.
+// Knife_Comm_WirelessManager_getInstance and SoundReq are declared in engine/functions.h.
 
 #include "engine/functions.h"
 

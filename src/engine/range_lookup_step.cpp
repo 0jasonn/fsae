@@ -30,90 +30,90 @@ u32 RangeLookup_Step(RecordLookupContext *self) {
             kind = item[0] & 0x1f;
             switch (kind) {
             case 2:
-                p = func_0200b1c8(item + 1, &v[38]);
+                p = ReadPackedS32(item + 1, &v[38]);
                 lookup->item = (u8 *)(p + 4);
                 break;
             case 3:
-                p = func_0200b1c8(item + 1, &v[36]);
-                p = func_0200b1c8(p, &v[37]);
+                p = ReadPackedS32(item + 1, &v[36]);
+                p = ReadPackedS32(p, &v[37]);
                 lookup->item = (u8 *)(p + 4);
                 break;
             case 4:
-                p = func_0200b1c8(item + 1, &v[35]);
+                p = ReadPackedS32(item + 1, &v[35]);
                 lookup->item = (u8 *)(p + 4);
                 break;
             case 5:
-                p = func_0200b1c8(item + 1, &v[32]);
-                p = func_0200b24c(p, &v[33]);
-                p = func_0200b24c(p, &v[34]);
+                p = ReadPackedS32(item + 1, &v[32]);
+                p = ReadPackedU32(p, &v[33]);
+                p = ReadPackedU32(p, &v[34]);
                 lookup->item = (u8 *)(p + 4);
                 break;
             case 6:
-                p = func_0200b1c8(item + 1, &v[30]);
-                p = func_0200b1c8(p, &v[31]);
+                p = ReadPackedS32(item + 1, &v[30]);
+                p = ReadPackedS32(p, &v[31]);
                 lookup->item = (u8 *)(p + 4);
                 break;
             case 7:
-                p = func_0200b1c8(item + 1, &v[28]);
-                p = func_0200b1c8(p, &v[29]);
+                p = ReadPackedS32(item + 1, &v[28]);
+                p = ReadPackedS32(p, &v[29]);
                 lookup->item = (u8 *)(p + 4);
                 break;
             case 8:
-                p = func_0200b1c8(item + 1, &v[25]);
-                p = func_0200b1c8(p, &v[26]);
-                p = func_0200b1c8(p, &v[27]);
+                p = ReadPackedS32(item + 1, &v[25]);
+                p = ReadPackedS32(p, &v[26]);
+                p = ReadPackedS32(p, &v[27]);
                 lookup->item = (u8 *)(p + 4);
                 break;
             case 9:
-                p = func_0200b1c8(item + 1, &v[21]);
-                p = func_0200b1c8(p, &v[22]);
-                p = func_0200b24c(p, &v[23]);
-                p = func_0200b24c(p, &v[24]);
+                p = ReadPackedS32(item + 1, &v[21]);
+                p = ReadPackedS32(p, &v[22]);
+                p = ReadPackedU32(p, &v[23]);
+                p = ReadPackedU32(p, &v[24]);
                 lookup->item = (u8 *)(p + 4);
                 break;
             case 10:
-                p = func_0200b1c8(item + 1, &v[20]);
+                p = ReadPackedS32(item + 1, &v[20]);
                 lookup->item = (u8 *)(p + 4);
                 break;
             case 11:
-                p = func_0200b1c8(item + 1, &v[18]);
-                p = func_0200b1c8(p, &v[19]);
+                p = ReadPackedS32(item + 1, &v[18]);
+                p = ReadPackedS32(p, &v[19]);
                 lookup->item = (u8 *)(p + 4);
                 break;
             case 12:
-                p = func_0200b24c(item + 5, &v[16]);
-                lookup->item = (u8 *)func_0200b1c8(p, &v[17]);
+                p = ReadPackedU32(item + 5, &v[16]);
+                lookup->item = (u8 *)ReadPackedS32(p, &v[17]);
                 break;
             case 13:
-                lookup->item = (u8 *)func_0200b1c8(item + 1, &v[15]);
+                lookup->item = (u8 *)ReadPackedS32(item + 1, &v[15]);
                 break;
             case 15:
-                p = func_0200b24c(item + 1, &v[12]);
-                p = func_0200b24c(p, &v[13]);
-                p = func_0200b1c8(p, &v[14]);
+                p = ReadPackedU32(item + 1, &v[12]);
+                p = ReadPackedU32(p, &v[13]);
+                p = ReadPackedS32(p, &v[14]);
                 lookup->item = (u8 *)(p + v[12] * 4);
                 break;
             case 16:
-                p = func_0200b1c8(item + 1, &v[9]);
-                p = func_0200b1c8(p, &v[10]);
-                p = func_0200b1c8(p + 4, &v[11]);
+                p = ReadPackedS32(item + 1, &v[9]);
+                p = ReadPackedS32(p, &v[10]);
+                p = ReadPackedS32(p + 4, &v[11]);
                 lookup->item = (u8 *)(p + 4);
                 break;
             case 17:
-                p = func_0200b1c8(item + 1, &v[5]);
-                p = func_0200b1c8(p, &v[7]);
-                p = func_0200b1c8(p + 1, &v[6]);
-                p = func_0200b1c8(p, &v[8]);
+                p = ReadPackedS32(item + 1, &v[5]);
+                p = ReadPackedS32(p, &v[7]);
+                p = ReadPackedS32(p + 1, &v[6]);
+                p = ReadPackedS32(p, &v[8]);
                 lookup->item = (u8 *)(p + 4);
                 break;
             case 18:
-                p = func_0200b1c8(item + 1, &v[2]);
-                p = func_0200b1c8(p + 1, &v[3]);
-                p = func_0200b24c(p, &v[4]);
+                p = ReadPackedS32(item + 1, &v[2]);
+                p = ReadPackedS32(p + 1, &v[3]);
+                p = ReadPackedU32(p, &v[4]);
                 lookup->item = (u8 *)(p + 4);
                 break;
             case 19:
-                lookup->item = (u8 *)func_0200b1c8(item + 1, &v[1]);
+                lookup->item = (u8 *)ReadPackedS32(item + 1, &v[1]);
                 break;
             default:
                 return 0xff;
@@ -127,7 +127,7 @@ u32 RangeLookup_Step(RecordLookupContext *self) {
         return kind;
     }
     do {
-        func_0200b1c8(lookup->item + 1, &v[0]);
+        ReadPackedS32(lookup->item + 1, &v[0]);
         lookup->item += v[0];
         kind = lookup->item[0] & 0x1f;
     } while (kind == 1);

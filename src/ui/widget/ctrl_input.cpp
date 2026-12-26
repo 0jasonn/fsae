@@ -53,12 +53,12 @@ s32 Ctrl_handleInput(void *obj, MenuEvent *event, MenuInput *input) {
                 RectFlagPair_setFlag(self, 0);
                 Ctrl_selectCurrentItem(self, 0);
                 func_020bb148(self);
-                func_020bb208(self);
+                CtrlSelect_updateMoveFlags(self);
                 event->kind = 4;
                 Menu_AcquirePoolEntry(self->pool, 2, 0x80);
             } else if (events[1].cancel) {
                 RectFlagPair_setFlag(self, 0);
-                func_020bb208(self);
+                CtrlSelect_updateMoveFlags(self);
                 event->kind = 5;
                 Menu_AcquirePoolEntry(self->pool, 2, 0x80);
             } else if (events[0].back) {
@@ -70,7 +70,7 @@ s32 Ctrl_handleInput(void *obj, MenuEvent *event, MenuInput *input) {
                     s32 status = RectSlot_status(item);
                     if (status != self->sliderB->index) {
                         func_020bb148(self);
-                        func_020bb208(self);
+                        CtrlSelect_updateMoveFlags(self);
                         event->kind = 4;
                         Menu_AcquirePoolEntry(self->pool, 2, 0x80);
                     }

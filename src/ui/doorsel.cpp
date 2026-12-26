@@ -136,7 +136,7 @@ void doorsel_appear(void) {
     case 0:
         for (i = 0; i < gameState.playerCount; i++) {
             s16 *pos = GetTablePlNum(data_020f260c, i);
-            Entity *sprite = func_02072554(i);
+            Entity *sprite = Set55_Create(i);
             sprite->spriteSettings.b0 = 2;
             sprite->x.HALF.HI = pos[0] + 8;
             sprite->y.HALF.HI = pos[1] + 0x10;
@@ -325,7 +325,7 @@ void doorsel_select(void) {
         state->timer = state->timer - 1;
         if (state->timer == 0) {
             DispReset();
-            func_0202809c();
+            ComFinishNoResult();
             Task_Chain(5);
             return;
         }
@@ -448,7 +448,7 @@ void doorsel_exit(void) {
         mainPaletteBuffer[0] = 0;
         ObjMoveInit();
         ObjWorkPoolClear();
-        func_0202809c();
+        ComFinishNoResult();
         if (gameState.unk_01 != 5 && gameState.unk_01 != 6) {
             gameState.difficulty = doorsel_difficultyBySelection[effectState.selection];
         } else {

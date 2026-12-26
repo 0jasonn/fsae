@@ -14,7 +14,7 @@ BOOL groupSelect_startScanWait(void *self) {
     void *manager;
     s32 state;
 
-    manager = func_020909c8();
+    manager = Knife_Comm_WirelessManager_getInstance();
     state = ((Knife::Comm::WirelessManager *)(manager))->getState();
     if (state == 0) {
         Knife_Comm_WirelessManager_turnOn(manager, 0);

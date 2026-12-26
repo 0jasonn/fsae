@@ -38,7 +38,7 @@ static inline Rgb scaleRgb(Rgb color, int num, int den) {
 }
 
 static inline void clipRect(Rect *clip, const Point &pos, const Point &size, const Rect *bounds) {
-    func_020b7488(clip, &pos, &size, bounds);
+    ClipRectToBounds(clip, &pos, &size, bounds);
 }
 
 // func_020b64fc (0x020b64fc): draws one glyph into a 16-bit bitmap. The highest pixel value is the plain colour, 0 is

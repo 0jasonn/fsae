@@ -8,6 +8,7 @@
 #include "sdk/os/os_event.h"
 #include "sdk/os/os_mutex.h"
 #include "sdk/os/os_thread.h"
+#include "engine/gz_memory.h"
 
 namespace Knife {
 namespace File {
@@ -101,7 +102,6 @@ public:
 extern "C" {
 void Knife_File_List_dtor_List_08c868(Knife::File::List *self);
 // TwlSDK and engine calls used by the Knife file loader (dsd names where the library name is not known)
-void *func_0208e148(u32 size);
 // OS_CreateThread, OS_WakeupThreadDirect, OS_ExitThread, OS_YieldThread: sdk/os/os_thread.h.
 s32 Obj_GetField70(void *thread);
 void Stub_EmptyC(void);

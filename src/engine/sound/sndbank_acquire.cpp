@@ -28,7 +28,7 @@ void *SndBank_AcquireSeqData(s32 index, void *record, s32 flag) {
         if (flag == 0) {
             data = 0;
         } else {
-            data = func_020c05dc();
+            data = NNS_SndArcGetCurrent();
         }
         result = func_020c1014(index, (void *)SndBank_ReleaseSeqData, data, index, record);
         if (flag != 0 && result != 0) {
@@ -49,7 +49,7 @@ void *SndBank_AcquireSeqDataB(s32 index, void *record, s32 flag) {
         if (flag == 0) {
             data = 0;
         } else {
-            data = func_020c05dc();
+            data = NNS_SndArcGetCurrent();
         }
         result = func_020c1014(index, (void *)SndBank_ReleaseSeqData, data, index, record);
         if (flag != 0 && result != 0) {
@@ -69,7 +69,7 @@ void *SndBank_AcquireBank(s32 index, void *record, s32 flag) {
         if (flag == 0) {
             data = 0;
         } else {
-            data = func_020c05dc();
+            data = NNS_SndArcGetCurrent();
         }
         result = func_020c1014(index, (void *)SndBank_ReleaseBank, data, index, record);
         if (flag != 0 && result != 0) {
@@ -89,7 +89,7 @@ void *SndBank_AcquireWave(s32 index, void *record, s32 flag) {
         if (flag == 0) {
             data = 0;
         } else {
-            data = func_020c05dc();
+            data = NNS_SndArcGetCurrent();
         }
         result = func_020c1014(index, (void *)SndBank_ReleaseWave, data, index, record);
         if (flag != 0 && result != 0) {

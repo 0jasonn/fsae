@@ -90,7 +90,7 @@ void multiplay_restart(void) {
     StopBlockInit();
     PlWorkReset();
     taskStep++;
-    func_020827a8(6);
+    ChangeSubTask(6);
 }
 
 void multiplay_sync(void) {

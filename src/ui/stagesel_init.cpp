@@ -66,7 +66,7 @@ void stagesel_init0(void) {
         if (subTaskId == 5) {
             return;
         }
-        func_020827a8(5);
+        ChangeSubTask(5);
         return;
     }
     case 1: {

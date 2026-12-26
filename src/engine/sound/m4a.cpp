@@ -57,7 +57,7 @@ void m4aSoundInit(void) {
     entity2 = Knife::File::System::alloc(data_0211abe8);
     Knife_File_Entity_sync(entity2);
     Knife_Sound_System_initialize();
-    heapMemory = func_0208e148(0x8000);
+    heapMemory = GlobalAlloc(0x8000);
     data_02176238.heapMemory = heapMemory;
     Knife_Sound_Heap_initialize(data_02176238.heap, heapMemory, 0x8000);
     field54 = Knife_File_Entity_getField54(entity2);
@@ -506,7 +506,7 @@ void *loadFile(u32 *size, const char *path, s32 align) {
         *size = length;
         buffer = EL_GetGlobalAdr(length, align);
         if (*size != GzFile_read(file, buffer, *size)) {
-            func_0208e188(buffer);
+            GlobalFree(buffer);
             buffer = NULL;
         }
         GzFile_close(file);

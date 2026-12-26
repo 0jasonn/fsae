@@ -24,7 +24,7 @@ void subTaskInit_lang(int language) {
     void *block;
 
     if (data_0212c560 != 0) {
-        func_0208e188(data_0212c560);
+        GlobalFree(data_0212c560);
         data_0212c560 = 0;
     }
     switch (language) {
@@ -61,7 +61,7 @@ void subTaskInit_lang(int language) {
     }
     block = EL_GetGlobalAdr(*(u32 *)file >> 8, 4);
     MI_UncompressLZ16(file, block);
-    func_0208e188(file);
+    GlobalFree(file);
     data_0212c560 = block;
 }
 
@@ -103,11 +103,11 @@ void subTaskInit(void) {
     file = loadFile(&size, "./subtask.cmp", 0x20);
     block = EL_GetGlobalAdr(*(u32 *)file >> 8, 4);
     MI_UncompressLZ16(file, block);
-    func_0208e188(file);
+    GlobalFree(file);
     data_0212c55c = (u8 *)block;
     data_0212c560 = 0;
     subTaskInit_lang(KnifeApp_getCurrentLanguage(KnifeApp_getInstance()));
     InitOamManager((NNSG2dOamManagerInstance *)&screenResources);
     subTaskId = 0x7f;
-    func_020827a8(0);
+    ChangeSubTask(0);
 }

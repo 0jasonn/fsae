@@ -7,6 +7,7 @@
 #include "types.h"
 #include "knife/comm/wireless_manager.h"
 #include "knife/comm/wirelessmanager.h"
+#include "engine/functions.h"
 
 // REG_IME, the interrupt master enable.
 #define WM_REG_IME (*(volatile u16 *)0x04000208)
@@ -51,7 +52,6 @@ public:
 
 // SDK and ROM functions the WirelessManager methods call.
 extern "C" {
-s32 func_02019968(void);                                          // thunk to a check outside the ARM9 image
 s32 WM_EndMP(void *callback);
 s32 WM_SetGameInfo(void *callback, void *gameInfo, u16 unk2, u32 unk3, u16 unk4, u8 unk5);
 void Knife_Comm_WirelessManager_callback_WM_EnableStep(void *result);
@@ -59,8 +59,7 @@ void Knife_Comm_WirelessManager_callback_WM_PowerOffStep(void *result);
 void Knife_Comm_WirelessManager_callback_WM_Reset(void *result);
 }
 
-// C++-linkage ROM function (mangled symbol _Z13func_02090eccPv).
-s32 func_02090ecc(void *self);
+// C++-linkage ROM function (mangled symbol _Z40Knife_Comm_WirelessManager_isCallPendingPv).
 
 // The functions implemented by agent C (all return BOOL, as the original does).
 extern "C" {

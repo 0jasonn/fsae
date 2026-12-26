@@ -80,7 +80,7 @@ extern "C" void func_020b6d74(TclBlock *self, void *ctx) {
         size[1] = self->lines[i].height;
         pos[0] = x;
         pos[1] = y;
-        func_020b7488((Rect *)clip, (const Point *)pos, (const Point *)size, (const Rect *)((u8 *)ctx + 8));
+        ClipRectToBounds((Rect *)clip, (const Point *)pos, (const Point *)size, (const Rect *)((u8 *)ctx + 8));
         if ((s16)(clip[3] - clip[1]) > 0) {
             run.penX = x + ((align * (self->contentWidth - self->lines[i].width)) >> 1);
             run.penY = y + self->lines[i].offsetY;

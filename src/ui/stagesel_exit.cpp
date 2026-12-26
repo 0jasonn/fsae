@@ -54,7 +54,7 @@ void stagesel_exit(void) {
         mainPaletteBuffer[0] = zero;
         ObjMoveInit();
         ObjWorkPoolClear();
-        func_0202809c();
+        ComFinishNoResult();
         ZeldaFadeFinish();
         *(u16 *)0x05000000 = zero;
         mainPaletteBuffer[0] = zero;
@@ -71,7 +71,7 @@ void stagesel_exit(void) {
             Task_Chain(2);
         }
         if (taskId != 3) {
-            func_020827a8(6);
+            ChangeSubTask(6);
         }
     }
     stagesel_scroll();

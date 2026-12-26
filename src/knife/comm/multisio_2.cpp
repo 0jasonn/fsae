@@ -16,7 +16,7 @@ void MultiSioSendDataSet(void *a) {
     s32 state;
 
     packet = (ComPacket *)a;
-    manager = func_020909c8();
+    manager = Knife_Comm_WirelessManager_getInstance();
     instance = KnifeApp_getInstance();
     func_0200a3c8(packet->name, saveSlots[multiSioSelect.index].str08);
     packet->bits.b0 = subtask_getFlag(localPlayerIndex);

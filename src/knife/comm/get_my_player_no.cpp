@@ -13,7 +13,7 @@ s32 GetMyPlayerNo(void) {
     s32 state;
     ComPacket *group;
 
-    manager = func_020909c8();
+    manager = Knife_Comm_WirelessManager_getInstance();
     state = ((Knife::Comm::WirelessManager *)(manager))->getState();
     group = &comWork.recv[0];
     if (KnifeApp_isWirelessMode(KnifeApp_getInstance()) != 0) {

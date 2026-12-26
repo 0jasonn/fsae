@@ -24,9 +24,9 @@ void *SndBank_AcquireWaveArc(s32 index, void *record, s32 flag) {
             return 0;
         }
         if (flag != 0) {
-            data = func_020c05dc();
+            data = NNS_SndArcGetCurrent();
         }
-        arc = (SndWaveArc *)func_020c0b20(record, doubleSize + 0x5c, (void *)SndBank_ReleaseWaveArc, data, index);
+        arc = (SndWaveArc *)NNS_SndHeapAlloc(record, doubleSize + 0x5c, (void *)SndBank_ReleaseWaveArc, data, index);
         if (arc == 0) {
             return 0;
         }

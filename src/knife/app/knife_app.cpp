@@ -71,7 +71,7 @@ KnifeApp *KnifeApp_dtor_KnifeApp(KnifeApp *self) {
 // IRQ bit, initializes the file system and clears the 0x800-byte area at +0x4b0
 void KnifeApp::init(void) {
     Gz_Memory_GzAllocator_init((Gz::Memory::GzAllocator *)this, -1);
-    func_0208e138(this);
+    SetGlobalAllocator(this);
     OS_EnableIrqMask(0x40000);
     Knife::File::System::initialize(0x13);
     MIi_CpuClear16(0, (u8 *)this + 0x4b0, 0x800);
@@ -133,7 +133,7 @@ void KnifeApp_TextTokenizer_initWithData(void *self, void *data, u32 size) {
     app = (u8 *)self;
     if (*(void **)(app + 0x30) != NULL) {
         Knife_Message_TextTokenizer_finalize(app + 0x44);
-        func_0208e188(*(void **)(app + 0x30));
+        GlobalFree(*(void **)(app + 0x30));
         *(u32 *)(app + 0x40) = size;
         *(void **)(app + 0x30) = data;
         Knife_Message_TextTokenizer_initialize(app + 0x1bc, *(void **)(app + 0x30), *(u32 *)(app + 0x40), *(void **)(app + 0x34), 0x400);
@@ -142,11 +142,11 @@ void KnifeApp_TextTokenizer_initWithData(void *self, void *data, u32 size) {
     } else {
         *(void **)(app + 0x30) = data;
         *(u32 *)(app + 0x40) = size;
-        *(void **)(app + 0x34) = func_0208e148(0x400);
+        *(void **)(app + 0x34) = GlobalAlloc(0x400);
         Knife_Message_TextTokenizer_initialize(app + 0x1bc, *(void **)(app + 0x30), *(u32 *)(app + 0x40), *(void **)(app + 0x34), 0x400);
-        *(void **)(app + 0x38) = func_0208e148(0x1000);
+        *(void **)(app + 0x38) = GlobalAlloc(0x1000);
         Knife_Message_TextTokenizer_initialize(app + 0x44, *(void **)(app + 0x30), *(u32 *)(app + 0x40), *(void **)(app + 0x38), 0x1000);
-        *(void **)(app + 0x3c) = func_0208e148(0x400);
+        *(void **)(app + 0x3c) = GlobalAlloc(0x400);
         Knife_Message_TextTokenizer_initialize(app + 0x180, *(void **)(app + 0x30), *(u32 *)(app + 0x40), *(void **)(app + 0x3c), 0x400);
     }
 }
@@ -218,7 +218,7 @@ u32 KnifeApp_getZelmapResource(void *app, u32 id) {
 int KnifeApp_isWirelessMode(void *a) {
     u8 *manager;
 
-    manager = (u8 *)func_020909c8();
+    manager = (u8 *)Knife_Comm_WirelessManager_getInstance();
     if (data_0212c4fc[0] != 0) {
         return 1;
     }

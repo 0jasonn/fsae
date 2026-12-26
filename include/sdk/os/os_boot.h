@@ -9,8 +9,8 @@ extern "C" {
 #endif
 u32 OS_GetBootType(void);
 void *OS_GetBootInfo(void);
-s32 func_02019968(void); // src/sdk/os/os_runon_checks.c (thunk out of the ARM9 image); belongs in an sdk/os header
-s32 func_02019974(void); // src/sdk/os/os_runon_checks.c (thunk out of the ARM9 image); belongs in an sdk/os header
+s32 OS_IsAvailableWireless(void);    // src/sdk/os/os_runon_checks.c, a thunk out of the ARM9 image
+s32 OS_IsForceDisableWireless(void); // same file and kind
 s32 func_0218a5fc(void);
 s32 func_0218a5d4(void);
 s32 func_0218a570(void);

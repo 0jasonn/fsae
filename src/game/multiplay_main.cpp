@@ -106,7 +106,7 @@ void multiplay_main(void) {
         func_020830ec();
         VGroupManager();
         if (frameCounter.stopRequest != 0) {
-            func_0202809c();
+            ComFinishNoResult();
             SoundReq(0x80040000);
             SoundInit();
             taskStep += 2;
@@ -119,7 +119,7 @@ void multiplay_main(void) {
             return;
         }
         if (warp_check() != 0) {
-            func_0202809c();
+            ComFinishNoResult();
             WarpPlayer();
             Scene_SetFlag5();
             SoundReq(0x80040000);
@@ -153,7 +153,7 @@ BOOL warp_check(void) {
         }
         return FALSE;
     }
-    return (func_020280e0() & 0xf) == gameState.unk_6f;
+    return (ComGetStatus() & 0xf) == gameState.unk_6f;
 }
 
 void time_bonus(void) {
@@ -306,7 +306,7 @@ void multiplay_warp(void) {
             if (gameState.phaseFlags == 0x80) {
                 next = 5;
                 Task_Chain(next);
-                func_020827a8(next);
+                ChangeSubTask(next);
             } else if (!GameState_UpdatePhase()) {
                 taskStep = 1;
                 taskSubStep = 0;
@@ -327,9 +327,9 @@ void multiplay_warp(void) {
                     Task_Chain(4);
                     next = 5;
                 }
-                func_020827a8(5);
+                ChangeSubTask(5);
             }
-            func_020827a8(next);
+            ChangeSubTask(next);
             ObjWorkPoolClear();
             ObjMoveInit();
             DispCtrlClear();

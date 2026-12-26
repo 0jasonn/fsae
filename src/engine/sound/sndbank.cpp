@@ -23,11 +23,11 @@ void SndBank_Detach(void *obj, void *data, s32 index) {
         return;
     }
     irq = OS_DisableInterrupts();
-    saved = CRYPTOi__r_rand_set_default_init_flag((u8 *)data);
+    saved = NNS_SndArcSetCurrent((u8 *)data);
     if ((u32)obj == SndTable_GetWord14(index)) {
         SndTable_SetWord14(index, 0);
     }
-    CRYPTOi__r_rand_set_default_init_flag(saved);
+    NNS_SndArcSetCurrent(saved);
     OS_RestoreInterrupts(irq);
 }
 

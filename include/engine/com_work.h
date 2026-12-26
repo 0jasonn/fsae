@@ -56,7 +56,7 @@ typedef struct ComWork {
     /* 001 */ u8 phase;       // step of the request handler, cleared by ComRequest and ComFinish
     /* 002 */ u8 counter;     // frame counter/timeout of the current phase
     /* 003 */ u8 status;      // low 4 bits: players taking part (from opTitleState); bit 6: all players ready.
-                              // Returned by func_020280e0, cleared by MachiukeStart, MachiukeStop and cockpit_error_check
+                              // Returned by ComGetStatus, cleared by MachiukeStart, MachiukeStop and cockpit_error_check
     /* 004 */ u32 requestFlag; // 1 after ComRequest, 0 after ComFinish
     /* 008 */ u32 result;     // argument of ComFinish (1 done, 5 failed), 2 frame acknowledged (frame_ack), 3 key sync
                               // running, 4 wait sync timed out; 0 after ComRequest. WXC_GetStateCode returns it

@@ -19,16 +19,16 @@ const u8 *Exception_FindHandler(RecordCursor *self, RangeLookup *lookup, u32 *ou
         case 12:
             catchBlock.catchType = context.lookup.item[1] | (context.lookup.item[2] << 8) |
                                    (context.lookup.item[3] << 16) | (context.lookup.item[4] << 24);
-            next = func_0200b24c(context.lookup.item + 5, &catchBlock.pcOffset);
-            func_0200b1c8(next, &catchBlock.cinfoRef);
+            next = ReadPackedU32(context.lookup.item + 5, &catchBlock.pcOffset);
+            ReadPackedS32(next, &catchBlock.cinfoRef);
             if (!Exception_CompareType(*(void **)self, catchBlock.catchType, out)) {
                 break;
             }
             goto done;
         case 15:
-            next = func_0200b24c(context.lookup.item + 1, &specification.count);
-            next = func_0200b24c(next, &specification.unk_04);
-            specification.data = (u8 *)func_0200b1c8(next, &specification.unk_08);
+            next = ReadPackedU32(context.lookup.item + 1, &specification.count);
+            next = ReadPackedU32(next, &specification.unk_04);
+            specification.data = (u8 *)ReadPackedS32(next, &specification.unk_08);
             if (WordTable_Scan(*(void **)self, &specification) == 0) {
                 func_0200c11c(self, lookup, &specification, context.lookup.item);
             }

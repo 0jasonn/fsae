@@ -36,7 +36,7 @@ s32 SetupTextRenderer(const TextRenderSceneInfo *info, Language language, IExTex
     data_0217d594.unk_98 = info->renderer98;
     data_0217d594.unk_9c = info->renderer9c;
     exTextState.count = info->targetCount;
-    exTextState.targets = (u8 *)func_0208e148(info->targetCount * 0x68);
+    exTextState.targets = (u8 *)GlobalAlloc(info->targetCount * 0x68);
     if (exTextState.targets == NULL) {
         OS_Terminate();
         Knife_Message_CleanupTextRenderer();

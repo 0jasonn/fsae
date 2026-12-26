@@ -26,7 +26,7 @@ void initBgCharWithLoadVram(BGInfo *bg, u32 layer, s32 index, u32 offset, u32 fr
     if ((freeFlag & 1) == 0) {
         return;
     }
-    func_0208e188(bg->charBuf);
+    GlobalFree(bg->charBuf);
     bg->charBuf = 0;
     bg->charChunk = 0;
 }

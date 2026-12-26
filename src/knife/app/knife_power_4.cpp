@@ -45,7 +45,7 @@ void PowerManager::update(void) {
         }
     }
     if (view->lidClosed != 0) {
-        ret = ((Knife::Comm::WirelessManager *)(func_020909c8()))->getState();
+        ret = ((Knife::Comm::WirelessManager *)(Knife_Comm_WirelessManager_getInstance()))->getState();
         if (sleepLockCount == 0 && ret == 0) {
             PM_GoSleepMode(0xc, 0x8000, 0);
         }

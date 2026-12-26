@@ -49,7 +49,7 @@ void ranking_player_set(void) {
     u8 i;
     Entity *link;
     for (i = 0; i < gameState.playerCount; i++) {
-        link = func_02072554(i);
+        link = Set55_Create(i);
         link->spriteSettings.b0 = 1;
         link->y.HALF.HI = 0x1d8;
         switch (gameState.playerCount) {
@@ -107,7 +107,7 @@ void make_cockpit(void) {
     icon[0x21] = tile + 3;
     ranking_write_rupee((u16 *)hudTileMap[cockpitState.bufferIndex] + 0x2de, score >= 99999 ? 99999 : score, 5,
                         0x3000);
-    func_02026774();
+    CockpitRequestRedraw();
 }
 
 // calc_result() (0x020553d4): computes each player's ranking value, sqrt(score) * player's count / score (score in

@@ -31,7 +31,7 @@ typedef struct FileSelUIViewCtrl {
     /* 43c */ UIObject uiObjects[0x60]; // one per file entry, 0x58 bytes each
     /* 253c */ u8 unk_253c; // cleared by fileSelUIViewCtrl_initUIObject, saved by serialize
     /* 253d */ u8 unk_253d; // saved by serialize
-    /* 253e */ u8 pendingFlag; // bit 7: a request for func_020827a8, cleared by update
+    /* 253e */ u8 pendingFlag; // bit 7: a request for ChangeSubTask, cleared by update
     /* 253f */ u8 unk_253f;
     /* 2540 */ void *unk_2540; // object whose field at 0x1c is released by finalize
     /* 2544 */ void *oamBuffer; // first argument of addOamUiObj, freed by finalize

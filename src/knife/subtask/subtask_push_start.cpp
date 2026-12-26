@@ -52,7 +52,7 @@ void subTask_push_start(void) {
             SUBTASK_DISPCNT = (SUBTASK_DISPCNT & ~0x1f00) | 0x400;
         } else {
             SUBTASK_DISPCNT = SUBTASK_DISPCNT & ~0x1f00;
-            func_020827a8(3);
+            ChangeSubTask(3);
             op_demo_skip();
         }
     }

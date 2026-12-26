@@ -25,7 +25,7 @@ void TileBuffer_blitMap(void *self, s16 *pos, void **src) {
     sizeCopy.y = height;
     posCopy.x = pos[0];
     posCopy.y = pos[1];
-    func_020b7488(&clip, &posCopy, &sizeCopy, (const Rect *)((u8 *)self + 8));
+    ClipRectToBounds(&clip, &posCopy, &sizeCopy, (const Rect *)((u8 *)self + 8));
     if ((s16)(clip.right - clip.left) == 0) {
         return;
     }
@@ -97,7 +97,7 @@ void func_020b786c(void *buffer, const Point &ofs, const Point &size, u32 *const
 
     Point_copy(&sizeCopy, size);
     Point_copy(&posCopy, ofs);
-    func_020b7488(&clip, &posCopy, &sizeCopy, (const Rect *)((u8 *)buffer + 8));
+    ClipRectToBounds(&clip, &posCopy, &sizeCopy, (const Rect *)((u8 *)buffer + 8));
     if ((s16)(clip.right - clip.left) == 0) {
         return;
     }

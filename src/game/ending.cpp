@@ -51,7 +51,7 @@ void ending_init(void) {
     MIi_CpuClearFast(0, data_0212ccb0, 0x200);
     cockpitState.mode = 0;
     MIi_CpuClearFast(0, hudTileMap, 0x1000);
-    func_02026774();
+    CockpitRequestRedraw();
     ObjWorkPoolClear();
     ObjMoveInit();
     VGroupInit();
@@ -83,7 +83,7 @@ void ending_link_init(void) {
     u8 i;
     selectEndingLink();
     for (i = 0; i < gameState.playerCount; i++) {
-        Entity *e = func_02072554(i);
+        Entity *e = Set55_Create(i);
         u8 slot = 3 - i;
         e->spriteSettings.b0 = 1;
         e->x.HALF.HI = 0x1f8 - ((gameState.playerCount - 1) << 3) + (i << 4);
@@ -519,7 +519,7 @@ void finale_init(void) {
     data_02134d30[1].entity = GetSetWork(0x5a, 3, 0);
     data_02134d30[2].entity = GetSetWork(0x5a, 3, 1);
     data_02134d30[3].entity = GetSetWork(0x5a, 3, 2);
-    player = func_02072554(0);
+    player = Set55_Create(0);
     player->spriteSettings.b0 = 1;
     player->x.HALF.HI = 0x70;
     player->y.HALF.HI = 0x110;
@@ -722,7 +722,7 @@ void finale_end(void) {
     ObjWorkPoolClear();
     ObjMoveInit();
     Task_Chain(6);
-    func_020827a8(5);
+    ChangeSubTask(5);
 }
 
 // selectEndingLink, 0x02045874. Picks a random player index for the ending: it first steps a random number of

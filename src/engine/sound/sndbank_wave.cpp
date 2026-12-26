@@ -47,7 +47,7 @@ BOOL SndBank_LoadWaveData(void *table, s32 waveNo, s32 fileIndex, void *record) 
     if (record == 0) {
         return 0;
     }
-    buffer = func_020c0b20(record, size + 0x20, (void *)SndBank_ReleaseWaveData, waveArc, waveNo);
+    buffer = NNS_SndHeapAlloc(record, size + 0x20, (void *)SndBank_ReleaseWaveData, waveArc, waveNo);
     if (buffer == 0) {
         return 0;
     }

@@ -22,7 +22,7 @@ void savefile_error_init(void) {
     u16 *pal;
     s32 state;
 
-    func_020909c8();
+    Knife_Comm_WirelessManager_getInstance();
     data_021870b0 = 0;
     DispReset();
     ObjWorkPoolClear();
@@ -51,7 +51,7 @@ void savefile_error_init(void) {
     displayState.displayFlags = 0x1340;
     DispBg_set(&displayState.bg[1], bgCntTable[0x15]);
     displayState.displayFlags |= 0x1b40;
-    func_02026774();
+    CockpitRequestRedraw();
     GX_DispOn();
     *(u32 *)0x04001000 |= 0x10000;
     app = (u8 *)KnifeApp_getInstance();
@@ -73,7 +73,7 @@ void savefile_error_init(void) {
         MIi_CpuClear16(5, (void *)data_021271cc[2], 0x600);
         knife_MakeMsgScreen(0x7f1, data_021271d4);
         *(u32 *)0x04001000 = *(u32 *)0x04001000 & ~0x10000;
-        func_020827a8(0);
+        ChangeSubTask(0);
         requestedSubTaskId = 0;
         taskSubStep = 0xff;
         break;
@@ -130,7 +130,7 @@ void savefile_error_move(void) {
             return;
         }
         Task_Chain(0);
-        func_020827a8(2);
+        ChangeSubTask(2);
         break;
     case 10:
         if (blendRequest.blendEnabled != 0) {
@@ -168,11 +168,11 @@ void savefile_error_move(void) {
             return;
         }
         Task_Chain(0);
-        func_020827a8(2);
+        ChangeSubTask(2);
         break;
     case 20:
         Task_Chain(0);
-        func_020827a8(2);
+        ChangeSubTask(2);
         break;
     case 255:
         if (blendRequest.blendEnabled != 0) {

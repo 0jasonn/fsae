@@ -2,7 +2,7 @@
 #include "engine/functions.h"
 #include "global.h"
 
-// func_020c05dc: returns the current sound state pointer.
-u8 *func_020c05dc(void) {
+// NNS_SndArcGetCurrent: returns the current sound state pointer.
+u8 *NNS_SndArcGetCurrent(void) {
     return data_021848b0.current;
 }

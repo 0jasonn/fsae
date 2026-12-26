@@ -72,7 +72,7 @@ void subTask_lobby_init(void) {
     zero = 0;
     lobbyState->phase = i;
     lobbyState->objectCount = 0x20;
-    lobbyState->objects = (u8 *)func_0208e148((s8)lobbyState->objectCount * 0x58);
+    lobbyState->objects = (u8 *)GlobalAlloc((s8)lobbyState->objectCount * 0x58);
     lobbyState->unk_b0 = EL_GetGlobalAdr(0x600, 0x20);
     lobbyState->unk_b4 = EL_GetGlobalAdr(0x600, 0x20);
     lobbyState->unk_b8 = EL_GetGlobalAdr(0x5000, 0x20);
@@ -177,7 +177,7 @@ void subTask_lobby_init(void) {
     object->unk_02[2] = 1;
     object->frameCounter = 0;
     if (KnifeApp_isWirelessMode(KnifeApp_getInstance())) {
-        if (((const Knife::Comm::WirelessManager *)func_020909c8())->getState() == 8) {
+        if (((const Knife::Comm::WirelessManager *)Knife_Comm_WirelessManager_getInstance())->getState() == 8) {
             lobbyState->unk_a4 = 1;
         }
     }
@@ -193,16 +193,16 @@ void subTask_lobby_end(void) {
     u32 slot;
 
     knife_title_dialogDelete();
-    func_0208e188(lobbyState->objects);
-    func_0208e188(lobbyState->unk_b0);
-    func_0208e188(lobbyState->unk_b4);
-    func_0208e188(lobbyState->unk_b8);
+    GlobalFree(lobbyState->objects);
+    GlobalFree(lobbyState->unk_b0);
+    GlobalFree(lobbyState->unk_b4);
+    GlobalFree(lobbyState->unk_b8);
     for (slot = 0; slot < 4; slot++) {
         subTask_free_slot(slot);
     }
     subTask_free_objinfo((OBJInfo *)screenObjInfo);
     subTask_free_objinfo((OBJInfo *)((u8 *)lobbyState + 0x3c));
-    func_0209bee4();
+    ClearCellDrawn();
     Knife_Message_CleanupTextRenderer();
     if (lobbyState->phase != 8 && lobbyState->phase != 7) {
         eff_fade_out_init(0x1000);
@@ -394,7 +394,7 @@ void subTask_lobby(void) {
     subTaskSendScr(1, NULL, 0, 0);
     subTaskSendScr(2, NULL, 0, 0);
     if (lobbyState->unk_9c & 0x8000) {
-        func_020827a8(lobbyState->unk_9c & 0x7fff);
+        ChangeSubTask(lobbyState->unk_9c & 0x7fff);
         return;
     }
     Task_Chain(lobbyState->unk_9c & 0xff);
@@ -407,7 +407,7 @@ void subTask_lobby(void) {
 // in state 11) the lobby is left: phase 8, the dialog is removed and the error flags (screenFlags +0xd0 to +0xd2) are set
 void connectCheck(void) {
     BOOL one = TRUE;
-    void *manager = func_020909c8();
+    void *manager = Knife_Comm_WirelessManager_getInstance();
     s32 state;
     BOOL parentLost;
     BOOL childLost;
@@ -672,7 +672,7 @@ void dialog_machiuke_joy(void) {
     u16 keys;
     u16 prev;
 
-    func_020909c8();
+    Knife_Comm_WirelessManager_getInstance();
     app = KnifeApp_getInstance();
     for (i = 0; i < 4; i++) {
         keys = comWork.recv[i].keys;
@@ -754,7 +754,7 @@ void leaveLobby(void) {
     BOOL result;
     s32 i;
 
-    manager = func_020909c8();
+    manager = Knife_Comm_WirelessManager_getInstance();
     if (*(s8 *)((u8 *)lobbyState + 0x3a) == 0) {
         result = Knife_Comm_WirelessManager_endParent(manager);
     } else {
@@ -777,7 +777,7 @@ void leaveLobby(void) {
 #define OBJ(offset) ((UIObject *)(lobbyState->objects + (offset)))
 
 s32 update_recruits_friends(void) {
-    void *manager = func_020909c8();
+    void *manager = Knife_Comm_WirelessManager_getInstance();
     s32 state = ((Knife::Comm::WirelessManager *)manager)->getState();
     s32 done = 0;
     s32 i;
@@ -850,10 +850,10 @@ s32 update_recruits_friends(void) {
                 SoundReq(0x44);
             }
         }
-        if (func_020280e0() & 0x40) {
+        if (ComGetStatus() & 0x40) {
             if (lobbyState->unk_a5 == 0) {
                 if (playerKeys[0] & 1) {
-                    CountBits(func_020280e0() & 0xf);
+                    CountBits(ComGetStatus() & 0xf);
                     if (lobbyState->playerCount > 1) {
                         lobbyState->unk_a6 = 1;
                         lobbyState->unk_a7 = 0;
@@ -869,13 +869,13 @@ s32 update_recruits_friends(void) {
         }
     }
     if (lobbyState->isParent == 0) {
-        void *parent = func_020909c8();
+        void *parent = Knife_Comm_WirelessManager_getInstance();
         s32 changed = 0;
         if (lobbyState->linkLevel != Knife_Comm_WirelessManager_getLinkLevel(parent)) {
             lobbyState->linkLevel = Knife_Comm_WirelessManager_getLinkLevel(parent);
             changed = 1;
         }
-        if (func_02090ecc(parent) == 0) {
+        if (Knife_Comm_WirelessManager_isCallPending(parent) == 0) {
             if (lobbyState->updateCounter % 180 == 0 || changed) {
                 Knife_Comm_WirelessManager_updateUserGameInfo(parent);
                 lobbyState->updateCounter = 0;
@@ -884,14 +884,14 @@ s32 update_recruits_friends(void) {
         lobbyState->updateCounter++;
     }
     if (lobbyState->unk_39 != 0x14 && lobbyState->phase != 1 && lobbyState->unk_a6 != 0) {
-        if (func_020280e0() & 0x40) {
+        if (ComGetStatus() & 0x40) {
             if (lobbyState->unk_a7 == 8) {
                 UIObject_movePos(OBJ(0), 0x100000, sTopPanelHiddenY << 12, sPanelMoveFrames, ANIMATION_CURVE_EASE_IN);
                 UIObject_movePos(OBJ(0x160), 0x18000, (sListPanelHiddenY + 0xb4) << 12, sPanelMoveFrames, ANIMATION_CURVE_EASE_IN);
                 UIObject_movePos(OBJ(0xb0), 0x100000, (sListPanelHiddenY + 0xc0) << 12, sPanelMoveFrames, ANIMATION_CURVE_EASE_IN);
                 *(s32 *)(data_0217c23c + 0xf64) = 2;
                 lobbyState->unk_39 = 0x14;
-                gameState.playerCount = CountBits(func_020280e0() & 0xf);
+                gameState.playerCount = CountBits(ComGetStatus() & 0xf);
                 exchange_savedata();
                 Knife_Message_selectionDialog_close(pauseDialogWindow);
             }
@@ -906,7 +906,7 @@ s32 update_recruits_friends(void) {
     addOamUiObj((GXOamAttr *)(*oam + 0x3e0), 0x10, OBJ(0x160));
     if (lobbyState->isParent == 0) {
         if (lobbyState->playerCount > 1) {
-            if (func_020280e0() & 0x40) {
+            if (ComGetStatus() & 0x40) {
                 *(s32 *)(*(u8 **)(lobbyState->objects + 0x104) + 0x14) = 0;
                 ResPlayer_SeekAndRefresh(*(void **)(lobbyState->objects + 0x104), 0);
             }
@@ -1004,7 +1004,7 @@ s32 update_color_choice(void) {
         break;
     }
     if (KnifeApp_isWirelessMode(KnifeApp_getInstance()) && is_exchange_savedata_end()) {
-        func_0202809c();
+        ComFinishNoResult();
     }
     if (done) {
         if (KnifeApp_isWirelessMode(KnifeApp_getInstance())) {
@@ -1122,7 +1122,7 @@ s32 update_confirm(void) {
         break;
     }
     if (KnifeApp_isWirelessMode(KnifeApp_getInstance()) && is_exchange_savedata_end()) {
-        func_0202809c();
+        ComFinishNoResult();
     }
     if (done && (((u16 *)playerKeys)[lobbyState->isParent] & 2) && lobbyState->isParent != 0) {
         s8 f = subtask_getFlag(lobbyState->isParent);
@@ -1133,7 +1133,7 @@ s32 update_confirm(void) {
     if (isFinishedColorChoiceAllPlayers()) {
         lobbyState->timer = lobbyState->timer - 1;
         if (lobbyState->timer == 0) {
-            func_0202809c();
+            ComFinishNoResult();
             *(s32 *)(*(u8 **)(lobbyState->objects + 0x15c) + 0x14) = zero;
             ResPlayer_SeekAndRefresh(*(void **)(lobbyState->objects + 0x15c), zero);
             subtask_dialogCreate(9, (lobbyState->isParent + 1) & 0xff, lobbyState->unk_b8, pauseDialogBuffer);

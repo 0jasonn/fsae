@@ -159,7 +159,7 @@ void System::initialize(u32 flags) {
     data_02172138.quitRequested = 0;
     FS_Init(flags);
     tableSize = WBT_SetPacketSize(0, 0);
-    tableBuf = func_0208e148(tableSize);
+    tableBuf = GlobalAlloc(tableSize);
     WBT_SetPacketSize(tableBuf, tableSize);
     OS_EnableIrqMask((flags & 0x10 ? 0x10000000 : 0x100) << (flags & 3));
     OS_InitMutex(&data_02172138.mutex);
@@ -181,7 +181,7 @@ Entity *System::alloc(const char *name) {
     Entity *entity;
     BOOL wasEmpty;
 
-    entity = (Entity *)func_0208e148(0xa0);
+    entity = (Entity *)GlobalAlloc(0xa0);
     if (entity != NULL) {
         entity = Knife_File_Entity_ctor(entity, name);
     }
@@ -202,7 +202,7 @@ Entity *System::alloc(const char *name) {
 void System::release(Entity *entity) {
     if (entity != NULL) {
         entity->virtualDtor();
-        func_0208e188(entity);
+        GlobalFree(entity);
     }
 }
 
@@ -286,7 +286,7 @@ void m4aReleaseWaveData(s32 index, s32 which) {
     if (data_021762b8[slot].registered != 0) {
         return;
     }
-    func_0208e188(data_021762b8[slot].waveData);
+    GlobalFree(data_021762b8[slot].waveData);
     data_021762b8[slot].waveData = NULL;
 }
 

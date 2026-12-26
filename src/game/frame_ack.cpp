@@ -20,7 +20,7 @@ void frame_ack(void) {
     u8 ready;
     u32 index;
 
-    manager = func_020909c8();
+    manager = Knife_Comm_WirelessManager_getInstance();
     knife = KnifeApp_getInstance();
     index = (data_0212c538 - 2) & 0xf;
     flags = comWork.status;

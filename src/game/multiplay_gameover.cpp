@@ -30,7 +30,7 @@ void multiplay_gameover(void) {
         frameCounter.stopRequest &= 3;
         if (frameCounter.timer-- == 0) {
             FadeSet(1, 8);
-            func_020827a8(8);
+            ChangeSubTask(8);
             taskSubStep++;
         }
         objMoveFunc();
@@ -66,7 +66,7 @@ void multiplay_gameover(void) {
         displayState.bg[1].scrollX = displayState.bg[1].scrollY;
         if (KnifeApp_isWirelessMode(KnifeApp_getInstance()) == 0) {
             for (i = 0; i < 2; i++) {
-                Entity *e = func_02072554((u8)i);
+                Entity *e = Set55_Create((u8)i);
                 e->spriteSettings.b0 = 2;
                 e->spriteSettings.b30 = 0;
                 e->x.HALF.HI = i * 0x14 + 0x76;
@@ -75,7 +75,7 @@ void multiplay_gameover(void) {
                 playerWork[i].stateTimer = 1;
             }
         } else {
-            Entity *e = func_02072554(frameCounter.stopRequest);
+            Entity *e = Set55_Create(frameCounter.stopRequest);
             e->spriteSettings.b0 = 2;
             e->spriteSettings.b30 = 0;
             e->x.HALF.HI = 0x80;

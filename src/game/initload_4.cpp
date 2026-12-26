@@ -22,7 +22,7 @@ void initBgWithLoadVram(BGInfo *bg, u32 layer, s32 charIndex, s32 palIndex, s32 
         DC_FlushRange(((ResChunkTTLP *)bg->palChunk)->data, ((ResChunkTTLP *)bg->palChunk)->size);
         subTaskSendBgPlt(((ResChunkTTLP *)bg->palChunk)->data, 0, ((ResChunkTTLP *)bg->palChunk)->size);
         if ((flags & 2) != 0) {
-            func_0208e188(bg->palBuf);
+            GlobalFree(bg->palBuf);
             bg->palBuf = 0;
             bg->palChunk = 0;
         }
@@ -43,7 +43,7 @@ void initBgWithLoadVram(BGInfo *bg, u32 layer, s32 charIndex, s32 palIndex, s32 
         DC_FlushRange((u8 *)bg->scrChunk + 0xc, ((ResChunkTTLP *)bg->scrChunk)->size);
         subTaskSendBgChar((s16)layer, (u8 *)bg->scrChunk + 0xc, 0, ((ResChunkTTLP *)bg->scrChunk)->size);
         if ((flags & 4) != 0) {
-            func_0208e188(bg->scrBuf);
+            GlobalFree(bg->scrBuf);
             bg->scrBuf = 0;
             bg->scrChunk = 0;
         }

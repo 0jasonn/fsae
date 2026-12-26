@@ -14,7 +14,7 @@ void subTask_wall_paper_end(void) {
     for (i = 0; i < 4; i++) {
         subTask_free_slot(i);
     }
-    func_0209bee4();
+    ClearCellDrawn();
     subTask_free_objinfo((OBJInfo *)screenObjInfo);
     Knife_Message_CleanupTextRenderer();
     subTaskSendStop();

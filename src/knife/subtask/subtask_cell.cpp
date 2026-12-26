@@ -24,7 +24,7 @@ void *subTask_GetNewCellAnimation(s32 *outIndex) {
     return result;
 }
 
-// func_0209bee4 (0x0209bee4): clears the 0x80 bytes at data_0217d06c
-void func_0209bee4(void) {
+// ClearCellDrawn (0x0209bee4): clears the 0x80 bytes at data_0217d06c
+void ClearCellDrawn(void) {
     MI_CpuFill8(data_0217d06c, 0, 0x80);
 }

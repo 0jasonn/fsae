@@ -58,7 +58,7 @@ u32 Slot_RestoreFromStack(RecordCursor *self, RangeLookup *lookup); // the secon
 void Node_Write(void *self, u32 offset, u32 extra);
 u32 func_0200bf48(RecordCursor *self, RangeLookup *lookup);
 const u8 *Exception_FindHandler(RecordCursor *self, RangeLookup *lookup, u32 *out);
-const u8 *func_0200b1c8(const u8 *src, u32 *out);
+const u8 *ReadPackedS32(const u8 *src, u32 *out);
 u8 Info_GetKind5(void *self);
 u32 RangeLookup_Step(RecordLookupContext *self);
 s32 WordTable_Scan(void *self, WordTable *table);

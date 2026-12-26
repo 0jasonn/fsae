@@ -64,7 +64,7 @@ void playStyleSelUIView_viewWillApper(PlayStyleSelUIView *self) {
         self->entryCount--;
         self->unk_5d = (u8)self->entries[self->entryCount];
     }
-    if (func_02019968() == 0) {
+    if (OS_IsAvailableWireless() == 0) {
         self->unk_5d = 1;
         knife_title_dialogDisp(0x7ef);
         return;

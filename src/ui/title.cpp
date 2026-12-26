@@ -97,7 +97,7 @@ void Scene_NoOp(void) {
 }
 
 void title_move(void) {
-    func_020909c8();
+    Knife_Comm_WirelessManager_getInstance();
     KnifeApp_getInstance();
 }
 
@@ -107,7 +107,7 @@ void title_move(void) {
 void title_machiuke_joy(void) {
     void *app;
     u16 i;
-    func_020909c8();
+    Knife_Comm_WirelessManager_getInstance();
     app = KnifeApp_getInstance();
     for (i = 0; i < 4; i++) {
         u16 key = comWork.recv[i].keys;
@@ -151,7 +151,7 @@ void title_machiuke(void) {
     void *parent;
 
     parentCount = 0; // also the 0 every exit path below stores (the original reuses it)
-    manager = func_020909c8();
+    manager = Knife_Comm_WirelessManager_getInstance();
     app = KnifeApp_getInstance();
     if (effectState.timer != 0) {
         effectState.timer--;
@@ -170,7 +170,7 @@ void title_machiuke(void) {
             effectState.messageIndex = parentCount;
             return;
         }
-        if (func_020280e0() & 0x40) {
+        if (ComGetStatus() & 0x40) {
             if (++effectState.frames <= 0x78) {
                 return;
             }
@@ -179,8 +179,8 @@ void title_machiuke(void) {
             if (playerKeys[0] & 9) {
                 effectState.phase = parentCount;
                 taskSubStep++;
-                gameState.playerCount = CountBits(func_020280e0() & 0xf);
-                func_0202809c();
+                gameState.playerCount = CountBits(ComGetStatus() & 0xf);
+                ComFinishNoResult();
                 blendRequest.resetValue = parentCount - 1;
                 PaletteFade_ClearBufferFlag();
                 FadeSet(3, 8);
@@ -194,7 +194,7 @@ void title_machiuke(void) {
         return;
     }
     state = ((Knife::Comm::WirelessManager *)(manager))->getState();
-    if (func_02090ecc(manager)) {
+    if (Knife_Comm_WirelessManager_isCallPending(manager)) {
         return;
     }
     if (state == 2) {
@@ -254,7 +254,7 @@ void title_machiuke(void) {
             Knife_Comm_WirelessManager_reset(manager);
             return;
         }
-        if (func_020280e0() & 0x40) {
+        if (ComGetStatus() & 0x40) {
             if (++effectState.frames <= 0x78) {
                 return;
             }
@@ -266,8 +266,8 @@ void title_machiuke(void) {
                 if (state == 8) {
                     Knife_Comm_WirelessManager_setEntry(manager, FALSE);
                 }
-                gameState.playerCount = CountBits(func_020280e0() & 0xf);
-                func_0202809c();
+                gameState.playerCount = CountBits(ComGetStatus() & 0xf);
+                ComFinishNoResult();
                 blendRequest.resetValue = -1;
                 PaletteFade_ClearBufferFlag();
                 FadeSet(3, 8);
@@ -356,7 +356,7 @@ void knife_title_dialogDisp(s32 index) {
     knife_MakeMsgScreen((u16)index, titleDialogData);
     getDialogXYZWH(data_0216fcfc, data_0216fcfd, data_0216fcfe, data_0216fcff, (u16)index, titleDialogData);
     func_020845b0(0x6014800, titleDialogBuffer, 0x1780);
-    func_02026774();
+    CockpitRequestRedraw();
 }
 
 void knife_title_dialogDelete(void) {
@@ -372,7 +372,7 @@ void knife_title_dialogDelete(void) {
     if (height != 0 || ((s8 *)&paletteFade)[6] != 0) {
         OSi_CpuClear32(0, titleDialogBuffer, 0x1780);
         func_020845b0(0x6014800, titleDialogBuffer, 0x1780);
-        func_02026774();
+        CockpitRequestRedraw();
     }
     ((s8 *)&paletteFade)[7] = 0;
     ((s8 *)&paletteFade)[6] = 0;

@@ -14,7 +14,7 @@ typedef struct KnifeGameInfo {
     u16 linkLevel; // 0x06
 } KnifeGameInfo;
 
-// Knife::Comm::WirelessManager (the singleton returned by func_020909c8), the one layout every unit uses. Offsets from
+// Knife::Comm::WirelessManager (the singleton returned by Knife_Comm_WirelessManager_getInstance), the one layout every unit uses. Offsets from
 // the start of the manager. Only the fields the functions so far read or write are named; the rest is kept as bytes.
 typedef struct WirelessManagerWork {
     u8 unk_0000[0x20];
@@ -52,7 +52,7 @@ typedef struct WirelessManagerWork {
     u8 unk_1cd2[0x1cd4 - 0x1cd2];
     s32 timer2;                            // 0x1cd4
     s32 timer;                             // 0x1cd8: the step inside a state
-    u8 callPending;                        // 0x1cdc: an SDK call is pending (set after a started call, cleared by its callback; func_02090ecc returns it)
+    u8 callPending;                        // 0x1cdc: an SDK call is pending (set after a started call, cleared by its callback; Knife_Comm_WirelessManager_isCallPending returns it)
     u8 unk_1cdd;                           // 0x1cdd: frame flag
     u8 unk_1cde[0x1ce0 - 0x1cde];
     u16 linkValue;                         // 0x1ce0

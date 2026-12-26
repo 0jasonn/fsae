@@ -83,7 +83,7 @@ BOOL TextRenderer::initialize(u32 size) {
 void TextRenderer::finalize(void) {
     Knife_Message_TextTokenizer_finalize(tokenizer);
     if (pool != NULL) {
-        func_0208e188(pool);
+        GlobalFree(pool);
         pool = NULL;
     }
     poolSize = 0;

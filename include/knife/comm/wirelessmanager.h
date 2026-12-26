@@ -7,10 +7,10 @@
 #include "knife/comm/wm_work.h"
 #include "knife/comm/wm_irq.h"
 #include "sdk/os/os_boot.h"
+#include "engine/functions.h"
 
 // Knife::Comm::WirelessManager prototypes of the wip units; functions.h is not included by the units that define functions
 // whose return types differ there (turnOn, turnOff, reset return BOOL).
-s32 func_02090ecc(void *manager);
 
 // Knife::Comm::WirelessManager vtable pointer (rodata), stored at +0 of the manager by the constructor.
 extern char data_0211b0c4[];

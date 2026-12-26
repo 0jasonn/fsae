@@ -11,7 +11,7 @@ BOOL Knife_Comm_WirelessManager_disconnect(void *self) {
     if (wm->state != 0xb) {
         return FALSE;
     }
-    if (func_02090ecc(self) != 0) {
+    if (Knife_Comm_WirelessManager_isCallPending(self) != 0) {
         return FALSE;
     }
     if (!Knife_Comm_WirelessManager_handleResult(self, WM_EndDataSharing((u8 *)self + 0x1e0), 0, data_0211b160)) {

@@ -7,6 +7,7 @@
 
 #include "types.h"
 #include "ui/widget/baseduiview.h"
+#include "sdk/os/os_boot.h"
 
 typedef struct PlayStyleSelUIView {
     /* 00 */ basedUIView base;
@@ -30,7 +31,6 @@ void playStyleSelUIView_update(PlayStyleSelUIView *self);
 void playStyleSelUIView_clearScreen(PlayStyleSelUIView *self);
 void playStyleSelUIView_initialize(PlayStyleSelUIView *self);
 void playStyleSelUIView_viewWillApper(PlayStyleSelUIView *self);
-s32 func_02019968(void);
 }
 
 #endif

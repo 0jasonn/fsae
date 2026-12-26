@@ -10,7 +10,7 @@ extern char data_0211b284[];
 void Knife_Comm_WirelessManager_callback_WM_StepTimer5(void *result) {
     WirelessManagerWork *wm;
 
-    wm = (WirelessManagerWork *)func_020909c8();
+    wm = (WirelessManagerWork *)Knife_Comm_WirelessManager_getInstance();
     if (Knife_Comm_WirelessManager_checkCallbackResult(wm, result) == 0) {
         return;
     }
@@ -26,7 +26,7 @@ void Knife_Comm_WirelessManager_callback_WM_StepTimer5(void *result) {
 void Knife_Comm_WirelessManager_callback_WM_SetEntry(void *result) {
     WirelessManagerWork *wm;
 
-    wm = (WirelessManagerWork *)func_020909c8();
+    wm = (WirelessManagerWork *)Knife_Comm_WirelessManager_getInstance();
     wm->callPending = 0;
     if (Knife_Comm_WirelessManager_checkCallbackResult(wm, result) == 0) {
         return;
@@ -46,7 +46,7 @@ void Knife_Comm_WirelessManager_callback_WM_SetEntry(void *result) {
 void Knife_Comm_WirelessManager_callback_WM_ClearFlag(void *result) {
     WirelessManagerWork *wm;
 
-    wm = (WirelessManagerWork *)func_020909c8();
+    wm = (WirelessManagerWork *)Knife_Comm_WirelessManager_getInstance();
     wm->callPending = 0;
     (void)Knife_Comm_WirelessManager_checkCallbackResult(wm, result);
 }

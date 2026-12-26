@@ -5,7 +5,6 @@
 #include "engine/sound/sndbank_acquire_api.h"
 
 extern "C" {
-u8 *func_020c0650(s32 index);
 u32 SndTable_GetWord14(s32 index);
 }
 
@@ -44,7 +43,7 @@ s32 SndState_AcquireAt0c(s32 index, u32 flags, void *record, s32 flag, MenuSound
     u8 *entry;
     void *result;
 
-    entry = func_020c0650(index);
+    entry = SndState_LookupAt0c(index);
     if (entry == 0) {
         return 3;
     }

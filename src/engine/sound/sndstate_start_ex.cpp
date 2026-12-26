@@ -1,8 +1,8 @@
 #include "engine/functions.h"
 #include "global.h"
 #include "engine/sound/sndstate_start_ex_api.h"
+#include "engine/sound/sndstate_lookup_api.h"
 
-extern "C" void *func_020c0650(void *arg);
 extern "C" u32 SndTable_GetWord14(void *table);
 extern "C" void *SndList_GetEntry(void *owner, s32 index);
 extern "C" BOOL SndState_StartEntryOwned(u8 *self, s32 a1, s32 a2, s32 a3, void *entry, u32 word, void *arg4, s32 arg5);
@@ -15,7 +15,7 @@ BOOL SndState_StartEntryEx(u8 *self, s32 a1, s32 a2, s32 a3, void *arg4, s32 arg
     u32 word;
     void *entry;
 
-    table = func_020c0650(arg4);
+    table = SndState_LookupAt0c((s32)arg4);
     if (table == NULL) {
         return 0;
     }

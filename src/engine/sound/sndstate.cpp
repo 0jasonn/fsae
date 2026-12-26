@@ -1,10 +1,8 @@
 #include "engine/sound/sndarchive_api.h"
 #include "engine/functions.h"
 #include "global.h"
+#include "engine/sound/sndstate_lookup_api.h"
 
-extern "C" {
-void *func_020c0650(void);
-}
 
 extern "C" u32 SndTable_GetWord14(s32 index);
 extern "C" s32 SndList_GetEntryCount(void *list);
@@ -29,14 +27,14 @@ u32 SndState_GetBlockWord(void) {
     return *(u32 *)word;
 }
 
-// SndState_GetEntryCount: the entry count of the list selected by the object from func_020c0650. Returns 0 when there is no
-// object or no entry.
-extern "C" s32 SndState_GetEntryCount(void);
-s32 SndState_GetEntryCount(void) {
+// SndState_GetEntryCount: the entry count of the list that entry index of the 0x0c table selects. Returns 0 when
+// there is no such entry or list.
+extern "C" s32 SndState_GetEntryCount(s32 index);
+s32 SndState_GetEntryCount(s32 index) {
     void *obj;
     u32 value;
 
-    obj = func_020c0650();
+    obj = SndState_LookupAt0c(index);
     if (obj == 0) {
         return 0;
     }

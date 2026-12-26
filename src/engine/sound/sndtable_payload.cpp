@@ -23,7 +23,7 @@ void *func_020c1014(s32 index, void *callback, void *data, s32 index2, void *rec
     if (record == 0) {
         return 0;
     }
-    payload = func_020c0b20(record, size + 0x20, callback, data, index2);
+    payload = NNS_SndHeapAlloc(record, size + 0x20, callback, data, index2);
     if (payload == 0) {
         return 0;
     }

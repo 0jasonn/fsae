@@ -12,7 +12,7 @@
 // WirelessAllocator_deallocate (0x02082fbc)
 void WirelessAllocator_deallocate(void *allocator, void *block) {
     if (block != NULL) {
-        func_0208e188(block);
+        GlobalFree(block);
     }
 }
 

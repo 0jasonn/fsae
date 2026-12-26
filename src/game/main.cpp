@@ -49,7 +49,7 @@ int main(void) {
     twlInit();
     ((KnifeApp *)KnifeApp_getInstance())->init();
     ((Knife::PowerManager *)Knife_GetPowerManager())->initialize();
-    WirelessManagerWork *manager = (WirelessManagerWork *)func_020909c8();
+    WirelessManagerWork *manager = (WirelessManagerWork *)Knife_Comm_WirelessManager_getInstance();
     WirelessAllocatorHooks *hooks = &data_02117f2c;
     Knife_Comm_WirelessManager_init(manager, &hooks, 2);
     commClosing = 0;
@@ -73,7 +73,7 @@ int main(void) {
     ((Knife::Hud::HudManager *)((u8 *)KnifeApp_getInstance() + 0x1f8))->initialize();
     if (backup == 1) {
         Task_Chain(0);
-        func_020827a8(2);
+        ChangeSubTask(2);
     } else {
         Task_Chain(11);
     }
@@ -107,7 +107,7 @@ int main(void) {
             data_0212c4fc[0] = 1;
         }
         if (GetTwlState().shutdownState == 2) {
-            if (func_02090ecc(manager)) continue;
+            if (Knife_Comm_WirelessManager_isCallPending(manager)) continue;
             if (state == 0) {
                 GetTwlState().shutdownState = 1;
                 continue;

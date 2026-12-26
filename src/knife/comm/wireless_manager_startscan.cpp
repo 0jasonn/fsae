@@ -23,7 +23,7 @@ BOOL Knife_Comm_WirelessManager_startScan(void *self, BOOL scanMode, const u8 *b
     if (wm->state != 2 && wm->state != 5) {
         return FALSE;
     }
-    if (func_02090ecc(self) != 0) {
+    if (Knife_Comm_WirelessManager_isCallPending(self) != 0) {
         return FALSE;
     }
     if (wm->channelMask == 0) {

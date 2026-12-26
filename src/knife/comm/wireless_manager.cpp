@@ -24,9 +24,9 @@ public:
     virtual void deallocate(void *block) = 0;
 };
 
-// func_020909c8 (0x020909c8, C++ linkage as declared in functions.h): returns the singleton, constructing it on the first
+// Knife_Comm_WirelessManager_getInstance (0x020909c8, C++ linkage as declared in functions.h): returns the singleton, constructing it on the first
 // call. The name is the dsd name for now; the original is a static local of WirelessManager::getInstance.
-void *func_020909c8(void) {
+void *Knife_Comm_WirelessManager_getInstance(void) {
     if ((data_021770bc[1] & 1) == 0) {
         Knife_Comm_WirelessManager_WirelessManager(data_021770e0);
         Chain_Push(data_021770e0, Knife_Comm_WirelessManager_dtor_WirelessManager_0923b4, data_021770c4);

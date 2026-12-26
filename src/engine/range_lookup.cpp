@@ -37,12 +37,12 @@ void RangeLookup_Resolve(u32 key, RangeLookup *out) {
     p = Packed_ReadOptional(out->data);
     acc = 0;
     for (;;) {
-        p = func_0200b24c(p, &length);
+        p = ReadPackedU32(p, &length);
         if (length == 0) {
             return;
         }
-        p = func_0200b24c(p, &extra);
-        p = func_0200b24c(p, &value);
+        p = ReadPackedU32(p, &extra);
+        p = ReadPackedU32(p, &value);
         span = acc + length;
         if (offset < span) {
             return;

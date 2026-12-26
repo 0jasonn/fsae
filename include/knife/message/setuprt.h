@@ -2,6 +2,7 @@
 #define KNIFE_MESSAGE_SETUPRT_H
 
 #include "knife/message/rtinfo.h"
+#include "engine/gz_memory.h"
 
 namespace Knife {
 namespace Message {
@@ -41,7 +42,6 @@ void Knife_Message_CleanupTextRenderer(void); // C++ linkage
 extern "C" {
 void Knife_Message_TextRenderer_setField64(Knife::Message::TextRenderer *self, Knife::Message::PictogramRenderer *renderer);
 void Knife_Message_TextRenderer_setField68(Knife::Message::TextRenderer *self, Knife::Message::PictogramRenderer *renderer);
-void *func_0208e148(u32 size);
 }
 
 #endif

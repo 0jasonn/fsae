@@ -91,7 +91,7 @@ BOOL Knife_Comm_WirelessIcon_updateObj(const WirelessIcon *self, GXOamAttr *attr
     s32 i;
     s32 state;
 
-    manager = func_020909c8();
+    manager = Knife_Comm_WirelessManager_getInstance();
     state = ((const Knife::Comm::WirelessManager *)manager)->getState();
     active = 0;
     if (self->unk_14 != 0 && state != 0) {

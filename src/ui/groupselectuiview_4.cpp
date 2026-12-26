@@ -11,7 +11,7 @@
 BOOL groupSelectUIView::stopScan(void) {
     void *manager;
 
-    manager = func_020909c8();
+    manager = Knife_Comm_WirelessManager_getInstance();
     return Knife_Comm_WirelessManager_requestEndScan(manager);
 }
 

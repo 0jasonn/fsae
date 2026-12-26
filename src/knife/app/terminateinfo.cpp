@@ -24,7 +24,7 @@ void terminateInfo_init(void) {
     u8 *app;
     u32 *dispcnt;
     u32 base;
-    func_020909c8();
+    Knife_Comm_WirelessManager_getInstance();
     DispReset();
     ObjWorkPoolClear();
     ObjMoveInit();
@@ -42,11 +42,11 @@ void terminateInfo_init(void) {
     mainPaletteBuffer[0] = 0;
     dispcnt = (u32 *)0x04001000;
     *dispcnt = *dispcnt & ~0x1f00;
-    func_020827a8(8);
+    ChangeSubTask(8);
     DispBg_set(&displayState.bg[0], bgCntTable[0x12]);
     displayState.displayFlags = 0x1340;
     DispBg_set(&displayState.bg[1], bgCntTable[0x15]);
-    func_02026774();
+    CockpitRequestRedraw();
     GX_DispOn();
     *dispcnt = *dispcnt | 0x10000;
     app = (u8 *)KnifeApp_getInstance();

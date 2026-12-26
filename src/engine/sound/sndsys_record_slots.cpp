@@ -14,7 +14,7 @@ BOOL func_020c1660(void *record) {
     s32 i;
     s32 count;
 
-    func_020c05dc();
+    NNS_SndArcGetCurrent();
     slot = 0;
     do {
         entry = SndState_LookupAt18(slot);

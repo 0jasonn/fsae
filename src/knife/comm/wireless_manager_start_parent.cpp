@@ -37,7 +37,7 @@ BOOL Knife::Comm::WirelessManager::startParent(int maxPlayers, unsigned long chi
     if (wm->state != 2) {
         return FALSE;
     }
-    if (func_02090ecc(self) != 0) {
+    if (Knife_Comm_WirelessManager_isCallPending(self) != 0) {
         return FALSE;
     }
     if (wm->channelMask == 0) {

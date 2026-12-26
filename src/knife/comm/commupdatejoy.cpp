@@ -12,7 +12,7 @@ void CommUpdateJoy(void) {
     s32 mode;
     u16 player;
 
-    func_020909c8();
+    Knife_Comm_WirelessManager_getInstance();
     mode = data_0212c538;
     for (player = 0; player < 4; player++) {
         keys = data_02134cb0[((mode - 3) & 0xf) + player * 0x10] & 0x1fff;

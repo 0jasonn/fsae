@@ -30,8 +30,8 @@ void RecordCursor_Fetch(RecordCursor *self) {
 
     src = Exception_FindHandler(self, &lookup, &valueZero);
     header = src[1] | (src[2] << 8) | (src[3] << 16) | (src[4] << 24);
-    next = func_0200b24c(src + 5, &valueOne);
-    func_0200b1c8(next, &entryOffset);
+    next = ReadPackedU32(src + 5, &valueOne);
+    ReadPackedS32(next, &entryOffset);
     func_0200b714(self, &lookup, src);
     Node_Write(self, entryOffset, valueZero);
     Ctx_RestoreRegsJump(self, (u32)&lookup, (void (*)(void))(lookup.base + valueOne));

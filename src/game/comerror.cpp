@@ -24,7 +24,7 @@ void comerror_init(void) {
     u16 dataId;
     Entity *obj;
 
-    manager = func_020909c8();
+    manager = Knife_Comm_WirelessManager_getInstance();
     app = (u8 *)KnifeApp_getInstance();
     ObjWorkPoolClear();
     ObjMoveInit();
@@ -53,7 +53,7 @@ void comerror_init(void) {
     DataLoad(1);
     *(u16 *)0x05000000 = 0;
     mainPaletteBuffer[0] = 0;
-    func_020827a8(8);
+    ChangeSubTask(8);
     *(u8 **)(data_020f25a8 + 0x40) = (u8 *)KnifeApp_getInstance() + 0x1bc;
     knife_MakeMsgScreen(0x7f0 - dataId, data_020f25b4);
     displayState.bg[0].cnt = bgCntTable[0x12];
@@ -61,7 +61,7 @@ void comerror_init(void) {
     displayState.displayFlags = 0x1340;
     displayState.bg[1].cnt = bgCntTable[0x15];
     displayState.bg[1].scrollX = displayState.bg[1].scrollY = 0;
-    obj = func_02072554(data_0212c4c4);
+    obj = Set55_Create(data_0212c4c4);
     obj->spriteSettings.b0 = 2;
     obj->spriteSettings.b30 = 0;
     obj->x.HALF.HI = 0x80;
@@ -111,7 +111,7 @@ void comerror_move(void) {
         ObjMoveInit();
         ObjWorkPoolClear();
         Task_Chain(7);
-        func_020827a8(2);
+        ChangeSubTask(2);
         return;
     default:
         break;

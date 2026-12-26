@@ -138,7 +138,7 @@ void i_restoreGfxSettings(void) {
     ComInitState();
     Task_Chain(7);
     subTask_game_start_reload();
-    func_020827a8(3);
+    ChangeSubTask(3);
     taskSubStep = 1;
 }
 

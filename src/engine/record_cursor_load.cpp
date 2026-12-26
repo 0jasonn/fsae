@@ -25,7 +25,7 @@ u32 func_0200bf48(RecordCursor *self, RangeLookup *lookup) {
             kind = RangeLookup_Step(&context);
             break;
         case 13:
-            func_0200b1c8(context.lookup.item + 1, &offset);
+            ReadPackedS32(context.lookup.item + 1, &offset);
             {
                 u8 *base = (u8 *)context.cursor.base;
                 u32 off = offset;

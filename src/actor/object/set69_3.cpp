@@ -141,7 +141,7 @@ void type0_wait7(Entity *e) {
     }
     FadeSet(1, 8);
     Task_Chain(9);
-    func_020827a8(0xa);
+    ChangeSubTask(0xa);
 }
 
 void set69_type1(Entity *e) {

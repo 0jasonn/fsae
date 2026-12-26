@@ -9,7 +9,7 @@
 void MultiSioStart(void) {
     void *manager;
 
-    manager = func_020909c8();
+    manager = Knife_Comm_WirelessManager_getInstance();
     if (multiSioWork.started != 0) {
         multiSioWork.linkFlag = 1;
     }
@@ -22,7 +22,7 @@ void MultiSioStart(void) {
 void MultiSioStop(void) {
     void *manager;
 
-    manager = func_020909c8();
+    manager = Knife_Comm_WirelessManager_getInstance();
     multiSioRegs.timerCtrl = 0x2003;
     REG_TM3CNT = 0x6e8b;
     multiSioWork.linkFlag = 0;

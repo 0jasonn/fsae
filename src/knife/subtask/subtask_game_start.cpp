@@ -105,9 +105,9 @@ void subTask_game_start_init(void) {
     screenResources.panelPos[3].x = 0;
     screenResources.panelPos[3].y = screenResources.gameStartScrollY;
     data_02186fdc->cellCount = 4;
-    data_02186fdc->cells = (UIObject *)func_0208e148(data_02186fdc->cellCount * 0x58);
+    data_02186fdc->cells = (UIObject *)GlobalAlloc(data_02186fdc->cellCount * 0x58);
     data_02186fdc->state = 0;
-    data_02186fdc->buffer600 = (u8 *)func_0208e148(0x600);
+    data_02186fdc->buffer600 = (u8 *)GlobalAlloc(0x600);
     MIi_CpuClearFast(0, data_02186fdc->buffer600, 0x600);
     DC_FlushRange(data_02186fdc->buffer600, 0x600);
     subTaskSendScr(0, data_02186fdc->buffer600, 0, 0x600);
@@ -155,9 +155,9 @@ void subTask_game_start_end(void) {
     }
     subTask_free_objinfo((OBJInfo *)screenObjInfo);
     subTask_free_objinfo((OBJInfo *)data_02186fdc);
-    func_0208e188(data_02186fdc->cells);
-    func_0208e188(data_02186fdc->buffer600);
-    func_0209bee4();
+    GlobalFree(data_02186fdc->cells);
+    GlobalFree(data_02186fdc->buffer600);
+    ClearCellDrawn();
 }
 
 // subTask_game_start() (0x020c75a4, size 0x66c): the game start screen. Fades in, places the two lines and the cursor,
@@ -240,7 +240,7 @@ void subTask_game_start(void) {
         }
         GX_DispOff();
         Task_Chain(7);
-        func_020827a8(2);
+        ChangeSubTask(2);
         return;
     }
     if (WORK->phase >= 0x1f && screenResources.sprites[0].animStep == 0 && taskSubStep >= 3) {
@@ -269,7 +269,7 @@ void subTask_game_start(void) {
         if (screenResources.sprites[0].animStep >= 0x1000) {
             screenResources.sprites[0].animStep = 0x1000;
             if (screenResources.gameStartChoice == 0) {
-                func_020827a8(7);
+                ChangeSubTask(7);
             } else {
                 data_02186fdc->state = 1;
                 SoundReq(0x80040000);

@@ -10,7 +10,6 @@ extern "C" void subTask_init_bg2(int a, int b, int c);
 extern "C" void subTask_init_bg2_lang(int a, int b);
 extern "C" void subTask_init_obj_lang(int a, int b);
 extern "C" void Knife_Message_setPendingPtr(u32 a);
-void func_020827a8(s32 a); // C++ name _Z13func_020827a8l
 extern "C" {
 extern u8 data_02fe00a8[]; // the status work block (DTCM, 0x948 bytes)
 void subTaskInit(void);

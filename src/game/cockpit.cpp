@@ -15,7 +15,7 @@
 #include "engine/local_player_index.h"
 #include "engine/message_request.h"
 
-// Cockpit (HUD): CockpitInit, CockpitUpdate, CockpitOff, CockpitOn, func_02026774, CockpitScreenSwap,
+// Cockpit (HUD): CockpitInit, CockpitUpdate, CockpitOff, CockpitOn, CockpitRequestRedraw, CockpitScreenSwap,
 // CockpitRecovery, cockpit_load, cockpit_obj_set.
 
 // CockpitInit() (0x020264f4): clears the HUD block, activates it, starts the Knife HUD manager and sets up the two tile
@@ -93,7 +93,7 @@ void CockpitOn(void) {
 }
 
 // Sets the flag that requests a redraw of the cockpit.
-void func_02026774(void) {
+void CockpitRequestRedraw(void) {
     cockpitState.redraw = 1;
 }
 
@@ -118,7 +118,7 @@ void CockpitRecovery(u8 kind, u8 amount) {
     if (kind < 4) {
         func_02027778();
         heart_disp();
-        func_02026774();
+        CockpitRequestRedraw();
         return;
     }
     if (kind + amount < 0x10) {
@@ -126,7 +126,7 @@ void CockpitRecovery(u8 kind, u8 amount) {
     }
     rupee_disp();
     addrupee_disp();
-    func_02026774();
+    CockpitRequestRedraw();
 }
 
 // Loads the cockpit graphics: data 1, then the copy of the cockpit block.
@@ -194,7 +194,7 @@ void mapmode_move(void) {
         displayState.blendCnt = 0;
         displayState.displayFlags &= ~0x4000;
         MIi_CpuClearFast(0, hudTileMap[cockpitState.bufferIndex] + 0x140, 0x280);
-        func_02026774();
+        CockpitRequestRedraw();
     } else {
         switch (cockpitState.mapStep) {
         case 1:
@@ -206,7 +206,7 @@ void mapmode_move(void) {
             fill_rect(0xb, 6, 8, 8);
             kakera_disp();
             kinomi_disp();
-            func_02026774();
+            CockpitRequestRedraw();
             cockpitState.mapStep++;
             break;
         case 5:

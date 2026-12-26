@@ -7,7 +7,7 @@
 // pointers at the buffers inside it, then resets the wireless manager if it is in state 14 or 15.
 // The read-modify-writes go through a volatile view of multiSioRegs.timerCtrl (the ROM's separate multiSioCtrl word).
 void MultiSioInit(void) {
-    void *manager = func_020909c8();
+    void *manager = Knife_Comm_WirelessManager_getInstance();
     multiSioRegs.unk_1e = 0;
     multiSioRegs.timerCtrl = 0x2000;
     *(vu16 *)&multiSioRegs.timerCtrl |= 3 | 0x4000;

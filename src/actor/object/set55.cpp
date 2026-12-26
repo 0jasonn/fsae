@@ -9,7 +9,7 @@
 //   0x02071f88 set55_init (original name)
 //   0x020720a0 set55_movei (original name)
 //   0x02072280 set55_movef (original name)
-//   0x02072554 func_02072554 (C++ name in symbols.txt; stores the Set55 entity of a player)
+//   0x02072554 Set55_Create (C++ name in symbols.txt; stores the Set55 entity of a player)
 
 typedef struct Vars_Set55 {
     /* 00 */ u8 unk_00[0x64];
@@ -201,7 +201,7 @@ void set55_movef(Entity *e) {
     }
 }
 
-Entity *func_02072554(s32 a) {
+Entity *Set55_Create(s32 a) {
     Entity *set;
 
     set = GetSetWork(0x56, a, 0);

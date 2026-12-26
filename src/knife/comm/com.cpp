@@ -6,7 +6,7 @@
 
 // Functions in this file (module com, original names from the debug build):
 //   ComStart (ComStart(unsigned char)), ComRequest (ComRequest(unsigned char)), ComFinish (ComFinish(unsigned long)),
-//   func_0202809c (ComFinish(0), dsd name kept because stageseldecls.h declares it)
+//   ComFinishNoResult (ComFinish(0))
 
 
 void ComRequest(u8 request);
@@ -26,8 +26,8 @@ void ComRequest(u8 request) {
     comWork.errorTimer = 0;
 }
 
-// func_0202809c (0x0202809c): ComFinish with argument 0. C++ linkage, as stageseldecls.h declares it.
-void func_0202809c(void) {
+// ComFinishNoResult (0x0202809c): ComFinish with argument 0. C++ linkage, as stageseldecls.h declares it.
+void ComFinishNoResult(void) {
     ComFinish(0);
 }
 

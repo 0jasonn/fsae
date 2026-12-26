@@ -5,9 +5,9 @@
 #include "knife/comm/wireless_manager_methods.h"
 #include "sdk/wm/wm_enable.h"
 
-// Knife::Comm::WirelessManager, 0x02090ecc. func_02090ecc (C++ linkage as declared in functions.h): the flag at 0x1cdc.
+// Knife::Comm::WirelessManager, 0x02090ecc. Knife_Comm_WirelessManager_isCallPending (C++ linkage as declared in functions.h): the flag at 0x1cdc.
 
-s32 func_02090ecc(void *manager) {
+s32 Knife_Comm_WirelessManager_isCallPending(void *manager) {
     WirelessManagerWork *wm;
 
     wm = (WirelessManagerWork *)manager;
@@ -26,10 +26,10 @@ BOOL Knife_Comm_WirelessManager_turnOn(void *self, BOOL on) {
     if (wm->state != 0) {
         return FALSE;
     }
-    if (func_02090ecc(self) != 0) {
+    if (Knife_Comm_WirelessManager_isCallPending(self) != 0) {
         return FALSE;
     }
-    if (func_02019968() == 0) {
+    if (OS_IsAvailableWireless() == 0) {
         return FALSE;
     }
     if (!Knife_Comm_WirelessManager_handleResult(self, WM_Enable(Knife_Comm_WirelessManager_callback_WM_EnableStep), 0, data_0211b0dc)) {
@@ -50,7 +50,7 @@ BOOL Knife_Comm_WirelessManager_turnOff(void *self) {
     if (wm->state < 2) {
         return FALSE;
     }
-    if (func_02090ecc(self) != 0) {
+    if (Knife_Comm_WirelessManager_isCallPending(self) != 0) {
         return FALSE;
     }
     if (wm->state == 2) {
@@ -81,7 +81,7 @@ BOOL Knife_Comm_WirelessManager_reset(void *self) {
     if (wm->state < 2) {
         return FALSE;
     }
-    if (func_02090ecc(self) != 0) {
+    if (Knife_Comm_WirelessManager_isCallPending(self) != 0) {
         return FALSE;
     }
     if (wm->state == 8 || wm->state == 0xb) {

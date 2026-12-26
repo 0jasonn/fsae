@@ -3,8 +3,6 @@
 #include "global.h"
 #include "engine/sound/sndstate_lookup_api.h"
 
-extern "C" {
-}
 
 // Each SndState_LookupAt<N> takes the entry index and reads the block at state+0x98. Its table is the block word at
 // +N (zero means no table), entries are word offsets from +4, and the result is the block plus the entry offset
@@ -44,9 +42,8 @@ u8 *SndState_LookupAt08(s32 index) {
     return block;
 }
 
-// func_020c0650: lookup through the block table at +0xc.
-extern "C" u8 *func_020c0650(s32 index);
-u8 *func_020c0650(s32 index) {
+// SndState_LookupAt0c: lookup through the block table at +0xc.
+u8 *SndState_LookupAt0c(s32 index) {
     u8 *state;
     u8 *table;
     u8 *block;

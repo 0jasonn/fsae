@@ -12,6 +12,7 @@
 #include "knife/subtask/subtask.h"
 #include "knife/subtask/subtask_work.h"
 #include "ui/widget/uiobject.h"
+#include "engine/gz_memory.h"
 
 // Work block of the game start subtask. The first 0x24 bytes are an OBJInfo (freed by subTask_free_objinfo).
 typedef struct GameStartWork {
@@ -43,7 +44,6 @@ extern const u32 data_021271a8;    // frames without input before the opening st
 // Calls the start subtask makes into other units (C linkage: no signature in original_names.tsv)
 extern "C" {
 void Vram_SetBankGroupB(u32 a);
-void *func_0208e148(u32 size);
 }
 
 // Calls made by the ending and error subtasks (original signatures in original_names.tsv)

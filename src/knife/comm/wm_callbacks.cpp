@@ -12,7 +12,7 @@ extern "C" void Knife_Comm_WirelessManager_callback_WM_EnableStep(void *result);
 void Knife_Comm_WirelessManager_callback_WM_EnableStep(void *result) {
     WirelessManagerWork *wm;
 
-    wm = (WirelessManagerWork *)func_020909c8();
+    wm = (WirelessManagerWork *)Knife_Comm_WirelessManager_getInstance();
     if (Knife_Comm_WirelessManager_checkCallbackResult(wm, result) == 0) {
         return;
     }
@@ -27,7 +27,7 @@ void Knife_Comm_WirelessManager_callback_WM_EnableStep(void *result) {
 void Knife_Comm_WirelessManager_callback_WM_ResetStep(void *result) {
     WirelessManagerWork *wm;
 
-    wm = (WirelessManagerWork *)func_020909c8();
+    wm = (WirelessManagerWork *)Knife_Comm_WirelessManager_getInstance();
     if (Knife_Comm_WirelessManager_checkCallbackResult(wm, result) == 0) {
         return;
     }
@@ -43,7 +43,7 @@ void Knife_Comm_WirelessManager_callback_WM_ResetStep(void *result) {
 void Knife_Comm_WirelessManager_callback_WM_Enable(void *result) {
     WirelessManagerWork *wm;
 
-    wm = (WirelessManagerWork *)func_020909c8();
+    wm = (WirelessManagerWork *)Knife_Comm_WirelessManager_getInstance();
     if (Knife_Comm_WirelessManager_checkCallbackResult(wm, result) == 0) {
         return;
     }
@@ -63,7 +63,7 @@ extern "C" void Knife_Comm_WirelessManager_callback_WM_PowerOffStep(void *result
 void Knife_Comm_WirelessManager_callback_WM_PowerOffStep(void *result) {
     WirelessManagerWork *wm;
 
-    wm = (WirelessManagerWork *)func_020909c8();
+    wm = (WirelessManagerWork *)Knife_Comm_WirelessManager_getInstance();
     if (Knife_Comm_WirelessManager_checkCallbackResult(wm, result) == 0) {
         return;
     }
@@ -81,7 +81,7 @@ void Knife_Comm_WirelessManager_callback_WM_Reset(void *result) {
     WirelessManagerWork *wm;
     u16 errCode;
 
-    wm = (WirelessManagerWork *)func_020909c8();
+    wm = (WirelessManagerWork *)Knife_Comm_WirelessManager_getInstance();
     errCode = ((WmCallbackHead *)result)->errCode;
     switch (errCode) {
     case 0:
@@ -125,7 +125,7 @@ void Knife_Comm_WirelessManager_callback_WM_StartScanEx(void *result) {
     s32 i;
 
     scan = (WmScanCallback *)result;
-    wm = (WirelessManagerWork *)func_020909c8();
+    wm = (WirelessManagerWork *)Knife_Comm_WirelessManager_getInstance();
     if (Knife_Comm_WirelessManager_checkCallbackResult(wm, result) == 0) {
         return;
     }

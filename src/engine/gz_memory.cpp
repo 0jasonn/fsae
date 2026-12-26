@@ -4,7 +4,7 @@
 #include "engine/gz_memory.h"
 
 // Gz::Memory::GzAllocator, the global allocator wrappers and EL_GetGlobalAdr, 0x0208e05c to 0x0208e1a4.
-// func_0208e138 and func_0208e148 keep their names: other units call them. The allocator functions keep their dsd
+// The allocator functions keep their dsd
 // suffixes because the overloads of alloc would otherwise share one plain name.
 
 #define REG_IME (*(volatile u16 *)0x04000208)
@@ -64,13 +64,13 @@ void Gz_Memory_GzAllocator_dealloc(Gz::Memory::GzAllocator *self, void *block) {
     REG_IME = ime;
 }
 
-// func_0208e138 (0x0208e138): sets the global allocator
-void func_0208e138(void *allocator) {
+// SetGlobalAllocator (0x0208e138): sets the global allocator
+void SetGlobalAllocator(void *allocator) {
     data_021770a4 = (Gz::Memory::GzAllocator *)allocator;
 }
 
-// func_0208e148 (0x0208e148): allocates from the global allocator (alignment 4)
-void *func_0208e148(u32 size) {
+// GlobalAlloc (0x0208e148): allocates from the global allocator (alignment 4)
+void *GlobalAlloc(u32 size) {
     return Gz_Memory_GzAllocator_alloc_08e0b0(data_021770a4, size);
 }
 
@@ -79,7 +79,7 @@ void *EL_GetGlobalAdr(u32 offset, u32 size) {
     return Gz_Memory_GzAllocator_alloc_08e0e0(data_021770a4, offset, size);
 }
 
-// func_0208e188 (0x0208e188): frees a block through the global allocator; declared in functions.h
-void func_0208e188(void *block) {
+// GlobalFree (0x0208e188): frees a block through the global allocator; declared in functions.h
+void GlobalFree(void *block) {
     Gz_Memory_GzAllocator_dealloc(data_021770a4, block);
 }

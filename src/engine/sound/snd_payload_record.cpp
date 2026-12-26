@@ -5,7 +5,7 @@
 
 extern "C" void *SndHeap_ReserveLinear(u32 *heap, u32 size, s32 alignment);
 
-void *func_020c0b20(void *record, u32 size, void *callback, void *data, s32 index2) {
+void *NNS_SndHeapAlloc(void *record, u32 size, void *callback, void *data, s32 index2) {
     SndRecord *owner = (SndRecord *)record;
     SndPayloadRecordBlock *block;
     u32 allocationSize;

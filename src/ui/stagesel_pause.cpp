@@ -116,9 +116,9 @@ void ssel_pause_return_to_title(void) {
         void *manager;
         s32 state;
         if (KnifeApp_isWirelessMode(KnifeApp_getInstance())) {
-            manager = func_020909c8();
+            manager = Knife_Comm_WirelessManager_getInstance();
             state = ((Knife::Comm::WirelessManager *)manager)->getState();
-            if (func_02090ecc(manager)) {
+            if (Knife_Comm_WirelessManager_isCallPending(manager)) {
                 return;
             }
             one = 1;
@@ -153,7 +153,7 @@ void ssel_pause_return_to_title(void) {
         if (*(volatile u8 *)&data_02171d58.closing == 0) {
             Task_Chain(7);
             subTask_game_start_reload();
-            func_020827a8(3);
+            ChangeSubTask(3);
             taskSubStep = 1;
         } else {
             Task_Chain(0xc);

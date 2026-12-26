@@ -10,7 +10,7 @@ void Knife_Comm_WirelessManager_callback_WM_StartMP(void *result) {
     WmStartMPResult *cb = (WmStartMPResult *)result;
     s32 code;
 
-    wm = (WirelessManagerWork *)func_020909c8();
+    wm = (WirelessManagerWork *)Knife_Comm_WirelessManager_getInstance();
     if (Knife_Comm_WirelessManager_checkCallbackResult(wm, result) == 0) {
         wm->connectPhase = 5;
         return;

@@ -6,7 +6,7 @@
 #include "engine/com_work.h"
 
 // Functions in this file (module com, original names from the debug build):
-//   func_020280e0 (dsd name, declared in functions.h), MachiukeStart (MachiukeStart()), MachiukeStop (MachiukeStop()),
+//   ComGetStatus, MachiukeStart (MachiukeStart()), MachiukeStop (MachiukeStop()),
 //   ComMain (ComMain()), ComUpdate (ComUpdate()), func_020281a8 and func_020281ac (empty functions),
 //   cockpit_error_check (error_check())
 
@@ -16,8 +16,8 @@ extern void (*const data_020f258c[])(void);
 
 void ComStart(u8 request);
 
-// func_020280e0 (0x020280e0): the status byte of the communication state.
-u32 func_020280e0(void) {
+// ComGetStatus (0x020280e0): the status byte of the communication state.
+u32 ComGetStatus(void) {
     return comWork.status;
 }
 

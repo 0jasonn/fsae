@@ -30,7 +30,7 @@ static inline void addTextPaneOam(FileSelUIViewCtrl *ctrl, s32 pane) {
 // groupSelectUIView::update() (0x020b0014): state machine of the room list (see groupSelectUIView::state): slide in,
 // scan and list the rooms, join the chosen room, slide out; at the end the room panes and the title dialog are redrawn
 void groupSelectUIView::update(void) {
-    void *manager = func_020909c8();
+    void *manager = Knife_Comm_WirelessManager_getInstance();
     s32 wirelessState = ((Knife::Comm::WirelessManager *)manager)->getState();
     const u8 *scanResult;
     s32 oldSelection;

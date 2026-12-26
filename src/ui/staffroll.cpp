@@ -72,7 +72,7 @@ void subTask_staffroll_init(void) {
     app = (u8 *)KnifeApp_getInstance();
     sStaffRollPoolSize = *(s32 *)(app + 0x5c);
     sStaffRollPool = *(s32 *)(app + 0x58);
-    pool = func_0208e148(0x8000);
+    pool = GlobalAlloc(0x8000);
     ((Knife::Message::TextTokenizer *)(app + 0x44))->changeMemoryPool(pool, 0x8000);
     ((Knife::Message::TextTokenizer *)(app + 0x44))->tokenize(0xbb9, (Knife::Message::Language)KnifeApp_getCurrentLanguage(KnifeApp_getInstance()), 0);
     sStaffRollTokenIndex = 0;
@@ -109,7 +109,7 @@ void subTask_staffroll_release(void) {
         ->changeMemoryPool((void *)sStaffRollPool, (u32)sStaffRollPoolSize);
     sStaffRollPool = zero;
     sStaffRollPoolSize = zero;
-    func_0208e188(staffRollPool);
+    GlobalFree(staffRollPool);
 }
 
 // subTask_staffroll_releaseEntry (0x020adfe4): entry of the release step, jumps to subTask_staffroll_release

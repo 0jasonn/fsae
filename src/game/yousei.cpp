@@ -69,7 +69,7 @@ void demolink_set(void) {
     pos = GetTablePlNum(demolinkPosTable, 0);
     i = 0;
     while (i < gameState.playerCount) {
-        e = func_02072554(i);
+        e = Set55_Create(i);
         e->x.HALF.HI = pos[0];
         e->y.HALF.HI = 0x178;
         e->spriteSettings.b0 = 1;

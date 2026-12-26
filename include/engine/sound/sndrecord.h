@@ -26,7 +26,7 @@ void SndRecord_Clear(SndRecord *record);
 extern "C" {
 #endif
 void *SndHeap_CreateRecord(void *base, u32 size);
-void *func_020c0b20(void *record, u32 size, void *callback, void *data, s32 index2);
+void *NNS_SndHeapAlloc(void *record, u32 size, void *callback, void *data, s32 index2);
 void SndList_Reset(void *list);
 void SndSys_FlushAndWait(void);
 #ifdef __cplusplus

@@ -57,7 +57,7 @@ void sr_makemap(void) {
     CgLoad(2);
     CgLoad(8);
     DataLoad(9);
-    func_020827a8(9);
+    ChangeSubTask(9);
     playerKeys[0] = playerKeys[1] = playerKeys[2] = playerKeys[3] = playerKeysPrev[0] = playerKeysPrev[1] =
         playerKeysPrev[2] = playerKeysPrev[3] = keysHeld = keysPressed = 0;
     frameCounter.timer = 0x1e;

@@ -19,7 +19,7 @@ void com_machiuke(void) {
     u8 flags;
     void *kn;
 
-    func_020909c8();
+    Knife_Comm_WirelessManager_getInstance();
     kn = KnifeApp_getInstance();
     comWork.send.tag = 0x20;
     comWork.send.keys = 0xffff;

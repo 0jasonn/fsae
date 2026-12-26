@@ -3,6 +3,7 @@
 
 #include "types.h"
 #include "engine/screen_globals.h" // BGInfo
+#include "engine/functions.h"
 
 // Declarations used by the implementer E files in src/wip/E (not yet in engine/functions.h).
 
@@ -40,7 +41,6 @@ extern "C" void ResChunk_OpenTTLP(void *entry, void *chunk);   // 0x020c2fdc
 extern "C" s32 ResChunk_OpenKBEC(void *entry, void *owner);    // 0x020c2e44
 extern "C" s32 Menu_ForwardC2cb4(void *entry, void *owner);    // 0x020c2cb4
 
-void func_0208e188(void *block);                                // 0x0208e188, C++ linkage
 extern "C" void initObjWithLoadVram(ObjLoadBlock *obj, s32 index1, u32 size1, s32 index2, u32 size2); // 0x020ac6b0
 extern "C" void initBgWithLoadVram(BGInfo *bg, u32 layer, s32 charIndex, s32 palIndex, s32 scrIndex, u32 flags);
 extern "C" void initBgCharWithLoadVram(BGInfo *bg, u32 layer, s32 index, u32 offset, u32 freeFlag);

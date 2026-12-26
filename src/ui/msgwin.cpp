@@ -30,7 +30,7 @@ void deleteWindow(void) {
             tiles += 0x20;
             row--;
         } while (row > 0);
-        func_02026774();
+        CockpitRequestRedraw();
     }
     slotIndex = cockpitState.bufferIndex;
     slot = &data_0216eff0[slotIndex];
@@ -46,7 +46,7 @@ void deleteWindow(void) {
             row--;
         } while (row > 0);
         CockpitRecovery(slot->tileY, slot->height);
-        func_02026774();
+        CockpitRequestRedraw();
     }
 }
 
@@ -100,7 +100,7 @@ void telopWindow(void) {
     ((u32 *)&data_0216f010[slotIndex])[0] = ((u32 *)&telopWindowSlots[slotIndex])[0];
     ((u32 *)&data_0216f010[slotIndex])[1] = ((u32 *)&telopWindowSlots[slotIndex])[1];
     telopWindowSlots[slotIndex].active = 0;
-    func_02026774();
+    CockpitRequestRedraw();
 }
 
 // Writes the frame tiles of the telop window; type 1 has no top rows, types 2 and 3 add one or two more
@@ -245,7 +245,7 @@ void createWindow(void) {
         WindowSlot *dst = &data_0216eff0[slotIndex];
         *dst = *slot;
     }
-    func_02026774();
+    CockpitRequestRedraw();
 }
 
 // MessageFrameDisp(tiles, width, height, attr) (0x0204ad38): writes a window frame into a 32-column tile map. The top

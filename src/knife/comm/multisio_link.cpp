@@ -10,7 +10,7 @@
 // reused for the player number: that is how the ROM shares their registers.
 u32 MultiSioRecvDataCheck(void *recvData) {
     int (*bufferChange)(void) = set5c_returnZero;
-    void *manager = func_020909c8();
+    void *manager = Knife_Comm_WirelessManager_getInstance();
     s32 sum;
     volatile u32 check;
     void *tmp;
@@ -85,7 +85,7 @@ u32 MultiSioRecvDataCheck(void *recvData) {
 // receive and send buffers, starts a new frame (sync word 0xfefe) and rearms timer 3; before the link has started it
 // waits four frames and then sets the timer 3 IRQ check flag in DTCM with interrupts masked.
 void MultiSioVSync(void) {
-    WirelessManagerWork *manager = (WirelessManagerWork *)func_020909c8();
+    WirelessManagerWork *manager = (WirelessManagerWork *)Knife_Comm_WirelessManager_getInstance();
     void *swap;
     u16 savedIme;
 
@@ -130,7 +130,7 @@ void MultiSioIntr(void) {
     s32 i;
     u16 savedIme;
 
-    if (((WirelessManagerWork *)func_020909c8())->allocator != NULL) {
+    if (((WirelessManagerWork *)Knife_Comm_WirelessManager_getInstance())->allocator != NULL) {
         return;
     }
     *(u64 *)recv = *(u64 *)multiSioRegs.unk_00;

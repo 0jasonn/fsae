@@ -19,7 +19,7 @@ BOOL Knife_Comm_WirelessManager_updateUserGameInfo(void *self) {
     if (wm->state != 8) {
         return FALSE;
     }
-    if (func_02090ecc(self) != 0) {
+    if (Knife_Comm_WirelessManager_isCallPending(self) != 0) {
         return FALSE;
     }
     wm->gameInfo.magic = 0x464e4b;

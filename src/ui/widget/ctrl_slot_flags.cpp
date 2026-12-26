@@ -1,6 +1,6 @@
 #include "ui/widget/ctrl_select.h"
 #include "ui/widget/ctrl_flags.h"
-void func_020bb208(void *ptr) {
+void CtrlSelect_updateMoveFlags(void *ptr) {
     CtrlSelectObj *self = (CtrlSelectObj *)ptr;
     s32 flag = 0, flagFirst = 0;
     s32 index = self->sliderA->index;

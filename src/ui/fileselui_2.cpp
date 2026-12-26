@@ -24,7 +24,7 @@ void fileSelUIViewCtrl_deserialize(FileSelUIViewCtrl *self, u8 **buf) {
 }
 
 // Frees a buffer pointer if it is set, then clears the pointer
-#define FILESEL_FREE(ptr)         if ((ptr) != NULL) {              func_0208e188(ptr);           (ptr) = NULL;             }
+#define FILESEL_FREE(ptr)         if ((ptr) != NULL) {              GlobalFree(ptr);           (ptr) = NULL;             }
 
 // Frees the four buffers of a slot
 #define FILESEL_FREE_SLOT(slot)            FILESEL_FREE((slot)->buf00);           FILESEL_FREE((slot)->buf08);           FILESEL_FREE((slot)->buf10);           FILESEL_FREE((slot)->buf18);
@@ -39,7 +39,7 @@ void fileSelUIViewCtrl_finalize(FileSelUIViewCtrl *self) {
     oam = self->oamBuffer;
     obj = self->unk_2540;
     if (oam != NULL) {
-        func_0208e188(oam);
+        GlobalFree(oam);
         self->oamBuffer = NULL;
     }
     subTask_free_objinfo((OBJInfo *)((u8 *)obj + 0x1c));
@@ -54,5 +54,5 @@ void fileSelUIViewCtrl_finalize(FileSelUIViewCtrl *self) {
         slot = &self->slotsB[i];
         FILESEL_FREE_SLOT(slot);
     }
-    func_0209bee4();
+    ClearCellDrawn();
 }

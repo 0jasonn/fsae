@@ -15,7 +15,7 @@ void fileSelUIViewCtrl_update(FileSelUIViewCtrl *self) {
 
     fileSelUIViewCtrl_clearOamCount(self);
     if (self->pendingFlag != 0) {
-        func_020827a8(self->pendingFlag & 0x7f);
+        ChangeSubTask(self->pendingFlag & 0x7f);
         self->pendingFlag = 0;
         return;
     }

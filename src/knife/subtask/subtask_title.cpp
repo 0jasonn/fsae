@@ -22,7 +22,7 @@ void subTask_empty_1(void) {
 // subTask_nop() (0x0209c6c8)
 void subTask_nop(void) {
     if (*(s32 *)(data_0217c23c + 0xf50) <= 0) {
-        func_020827a8(requestedSubTaskId);
+        ChangeSubTask(requestedSubTaskId);
     }
 }
 
@@ -44,7 +44,7 @@ void subTask_title_init(void) {
 
 // subTask_title_end() (0x0209c75c)
 void subTask_title_end(void) {
-    func_0209bee4();
+    ClearCellDrawn();
     eff_white_out_init(0x1000);
 }
 
@@ -57,7 +57,7 @@ void subTask_title(void) {
         *(s32 *)(((u8 *)&screenResources) + 0xfc) = timer;
         return;
     }
-    func_020827a8(2);
+    ChangeSubTask(2);
 }
 
 // subTask_push_start_init() (0x0209c79c)

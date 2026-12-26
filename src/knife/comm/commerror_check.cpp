@@ -6,7 +6,7 @@
 // CommErrorCheck (0x02029968): returns 0 and ends the communication when the players keep reporting different states
 // (more than 0x3c frames in a row) or a connection bit is lost; 1 while everything is fine.
 int CommErrorCheck(u32 expectedStatus) {
-    void *manager = func_020909c8();
+    void *manager = Knife_Comm_WirelessManager_getInstance();
     void *app = KnifeApp_getInstance();
     s32 state;
     u32 timer;
@@ -22,7 +22,7 @@ int CommErrorCheck(u32 expectedStatus) {
     }
     state = ((Knife::Comm::WirelessManager *)(manager))->getState();
     if (state != 8 && state != 0xb) {
-        func_0202809c();
+        ComFinishNoResult();
         Task_Chain(8);
         return 0;
     }
@@ -33,7 +33,7 @@ int CommErrorCheck(u32 expectedStatus) {
     }
     comWork.errorTimer = timer;
     if ((opTitleState & 0x3000) != 0 || comWork.errorTimer > 0x3c) {
-        func_0202809c();
+        ComFinishNoResult();
         Task_Chain(8);
         return 0;
     }

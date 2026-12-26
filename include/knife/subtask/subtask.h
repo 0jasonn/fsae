@@ -65,7 +65,7 @@ void subTaskSendStopScr(s16 index); // 0x0209da54
 void Knife_Message_CleanupTextRenderer(void);
 
 // Not named yet (dsd names, plain C linkage).
-extern "C" void func_0209bee4(void);
+extern "C" void ClearCellDrawn(void);
 void subTaskSendScr(s16 index, void *data, u32 offset, u32 size);
 
 #endif

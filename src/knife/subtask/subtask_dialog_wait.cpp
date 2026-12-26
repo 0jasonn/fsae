@@ -13,7 +13,7 @@ BOOL subtask_dialogWaitSend(void *view) {
     s32 status;
     u8 index;
 
-    obj = func_020909c8();
+    obj = Knife_Comm_WirelessManager_getInstance();
     KnifeApp_getInstance();
     status = ((Knife::Comm::WirelessManager *)(obj))->getState();
     if (status == 0) {

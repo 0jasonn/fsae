@@ -9,7 +9,7 @@ void func_020c0058(void);
 extern u8 data_02184304[]; // slot table, 0x24 bytes per slot
 }
 
-// Entry created by func_020c0b20. The sub-object at +0x14 is passed to SndHeap_CreateRecord.
+// Entry created by NNS_SndHeapAlloc. The sub-object at +0x14 is passed to SndHeap_CreateRecord.
 typedef struct SndStartEntry {
     /* 00 */ u8 unk_00[8];
     /* 08 */ void *handle; // result of SndHeap_CreateRecord
@@ -24,7 +24,7 @@ s32 SndSys_StartSlot(s32 slotIndex, void *record, u32 size) {
     SndStartEntry *entry;
     void *handle;
 
-    entry = (SndStartEntry *)func_020c0b20(record, size + 0x14, (void *)func_020c0058, 0, 0);
+    entry = (SndStartEntry *)NNS_SndHeapAlloc(record, size + 0x14, (void *)func_020c0058, 0, 0);
     if (entry == 0) {
         return 0;
     }

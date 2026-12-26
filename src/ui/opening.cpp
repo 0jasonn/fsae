@@ -247,7 +247,7 @@ void op_init(void) {
         em2f_mapFlag = zero;
     }
     displayState.displayFlags |= 0x1b00;
-    func_02026774();
+    CockpitRequestRedraw();
     ((u8 *)KnifeApp_getInstance())[0xcb0] = 0;
     *(volatile u32 *)0x04000000 = (*(volatile u32 *)0x04000000 & 0xffcfffef) | 0x10;
     effectState.stepTimer = 0xb4;

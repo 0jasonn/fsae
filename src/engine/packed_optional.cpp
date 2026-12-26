@@ -11,8 +11,8 @@ void Packed_ReadOptional(const u8 *src) {
     const u8 *next;
 
     flags = *src;
-    next = func_0200b24c(src + 2, &value);
+    next = ReadPackedU32(src + 2, &value);
     if (flags & 0x40) {
-        func_0200b24c(next, &value);
+        ReadPackedU32(next, &value);
     }
 }

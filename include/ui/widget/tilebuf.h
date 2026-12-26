@@ -39,7 +39,7 @@ struct Rect {
 
 extern "C" {
 void TileBuffer_fillRect(void *self, s16 *pos, s16 *size, u16 value);
-void func_020b7488(Rect *clip, const Point *pos, const Point *size, const Rect *bounds);
+void ClipRectToBounds(Rect *clip, const Point *pos, const Point *size, const Rect *bounds);
 }
 
 #endif

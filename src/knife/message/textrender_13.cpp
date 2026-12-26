@@ -20,7 +20,7 @@ void Knife_Message_TextRenderer_getPlayerName(Knife::Message::TextRenderer *self
     void *manager;
 
     if (KnifeApp_isWirelessMode(KnifeApp_getInstance())) {
-        manager = func_020909c8();
+        manager = Knife_Comm_WirelessManager_getInstance();
         s32 state = ((Knife::Comm::WirelessManager *)(manager))->getState();
         count = 0;
         if (state == 8 || state == 0xb) {

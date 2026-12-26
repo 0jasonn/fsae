@@ -4,11 +4,11 @@
 #include "sdk/fs/fs_api.h"
 #include "engine/functions.h"
 #include "global.h"
+#include "engine/gz_memory.h"
 
 // Module gzfile: GzFile_open, GzFile_close, GzFile_getLength, GzFile_read.
 
 extern "C" {
-void *func_0208e148(u32 size);
 extern u32 data_021770a0; // set once the file system is initialised
 }
 
@@ -20,7 +20,7 @@ s32 GzFile_open(void *file, const char *path) {
         data_021770a0 = 1;
         FS_Init(0xffffffff);
         packetSize = WBT_SetPacketSize(0, 0);
-        WBT_SetPacketSize(func_0208e148(packetSize), packetSize);
+        WBT_SetPacketSize(GlobalAlloc(packetSize), packetSize);
     }
     FS_InitFile((FSFile *)file);
     return FS_FindDir((FSFile *)file, path) != FALSE;
