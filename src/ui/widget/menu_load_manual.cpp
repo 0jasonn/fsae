@@ -8,7 +8,7 @@ extern const u16 menuLangCodes[];
 // The resource path "langs"
 extern const char menuLangListName[];
 
-// The archive resource objects embedded in the menu at +0x403f8 and +0x40500 (vtable of data_02126bb4). Only declared
+// The archive resource objects embedded in the menu at +0x403f8 and +0x40500 (vtable of arcResourceAccessorVtable). Only declared
 // (never defined) so no vtable is emitted.
 class ArcResource {
 public:

@@ -2,17 +2,17 @@
 #include "global.h"
 #include "types.h"
 #include "ui/widget/rect_list.h"
-#include "ui/widget/rect_group.h"
 #include "engine/heap_vcall.h"
+#include "ui/widget/ui_element.h"
 
-// rect_list_4: functions Group_allocU16Array (0x020b9284), Group_allocU32Array (0x020b92d0), Group_release (0x020b931c),
-// Group_freeBlock (0x020b9350) and Group_freeBlock2 (0x020b9368), all matching.
+// rect_list_4: functions ItemsPanel_allocRowItems (0x020b9284), ItemsPanel_allocRows (0x020b92d0), ItemsPanel_release (0x020b931c),
+// ItemsPanel_freeRows (0x020b9350) and ItemsPanel_freeRowItems (0x020b9368), all matching.
 
-extern "C" void RectObjList_releaseItems(void *self, void *holder);
+extern "C" void UIPanel_release(void *self, void *holder);
 
-// Group_allocU16Array(holder, count) (0x020b9284, provisional name): allocates count halfwords (at least one) from the
+// ItemsPanel_allocRowItems(holder, count) (0x020b9284, provisional name): allocates count halfwords (at least one) from the
 // heap of holder and clears them. Returns NULL when the allocation fails.
-u16 *Group_allocU16Array(void *holder, s32 count) {
+u16 *ItemsPanel_allocRowItems(void *holder, s32 count) {
     u16 *array;
     u16 *slot;
     u32 i;
@@ -30,9 +30,9 @@ u16 *Group_allocU16Array(void *holder, s32 count) {
     return array;
 }
 
-// Group_allocU32Array(holder, count) (0x020b92d0, provisional name): allocates count words (at least one) from the
+// ItemsPanel_allocRows(holder, count) (0x020b92d0, provisional name): allocates count words (at least one) from the
 // heap of holder and clears them. Returns NULL when the allocation fails.
-u32 *Group_allocU32Array(void *holder, s32 count) {
+u32 *ItemsPanel_allocRows(void *holder, s32 count) {
     u32 *array;
     u32 *slot;
     u32 i;
@@ -50,24 +50,24 @@ u32 *Group_allocU32Array(void *holder, s32 count) {
     return array;
 }
 
-// Group_release(self, holder) (0x020b931c, provisional name): frees the two blocks, then releases the list
-extern "C" void Group_release(RectGroup *self, void *holder);
-void Group_release(RectGroup *self, void *holder) {
-    Group_freeBlock2(holder, self->rowItems);
-    Group_freeBlock(holder, self->rows);
-    RectObjList_releaseItems(self, holder);
+// ItemsPanel_release(self, holder) (0x020b931c, provisional name): frees the two blocks, then releases the list
+extern "C" void ItemsPanel_release(ItemsPanel *self, void *holder);
+void ItemsPanel_release(ItemsPanel *self, void *holder) {
+    ItemsPanel_freeRowItems(holder, self->rowItems);
+    ItemsPanel_freeRows(holder, self->rows);
+    UIPanel_release(self, holder);
 }
 
-// Group_freeBlock(holder, block) (0x020b9350, provisional name): frees block when it is not NULL
-void Group_freeBlock(void *holder, void *block) {
+// ItemsPanel_freeRows(holder, block) (0x020b9350, provisional name): frees block when it is not NULL
+void ItemsPanel_freeRows(void *holder, void *block) {
     if (block == NULL) {
         return;
     }
     Heap_VirtualFree(*(void **)holder, block);
 }
 
-// Group_freeBlock2(holder, block) (0x020b9368, provisional name): the same code as Group_freeBlock
-void Group_freeBlock2(void *holder, void *block) {
+// ItemsPanel_freeRowItems(holder, block) (0x020b9368, provisional name): the same code as ItemsPanel_freeRows
+void ItemsPanel_freeRowItems(void *holder, void *block) {
     if (block == NULL) {
         return;
     }

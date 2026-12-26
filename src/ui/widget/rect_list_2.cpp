@@ -5,49 +5,42 @@
 #include "types.h"
 #include "ui/widget/rect_list.h"
 
-// rect_list_2: functions RectObjList_init (0x020b826c), RectObjList_init2 (0x020b829c) and RectObjList_setGeometry (0x020b82cc),
+// rect_list_2: functions ObjButton_init (0x020b826c), ObjButton_initCopy (0x020b829c) and ObjButton_setup (0x020b82cc),
 // all matching.
 
-// Calls through slot n of the vtable of an object (slot 0 is at +0)
-typedef void (*RectSlotFn)(void *self, void *arg);
-typedef void (*RectSlot3Fn)(void *self, void *arg, void *arg2);
-#define RECT_SLOT(obj, n) (((RectSlotFn *)(*(void **)(obj)))[n])
-#define RECT_SLOT3(obj, n) (((RectSlot3Fn *)(*(void **)(obj)))[n])
+extern "C" void UIElement_release(void *self, void *arg);
+extern "C" BOOL UIElement_updateIsOnScreen(void *self, s16 *pos);
+extern "C" void ResPlayerPool_seek(void *owner, void *value, s32 kind);
+extern "C" void ResPlayerPool_draw(void *owner, void *value, s32 x, s32 y);
 
-
-extern "C" void RectObj_noop(void *self, void *arg);
-extern "C" BOOL RectObj_updateBoundsCheck(void *self, s16 *pos);
-extern "C" void Table_setValueB(void *owner, void *value, s32 kind);
-extern "C" void RectBufTable_setup(void *owner, void *value, s32 x, s32 y);
-
-// RectObjList_init(self) (0x020b826c, provisional name): RectObj_init, the vtable rectObjListVtable, the value -1 at
+// ObjButton_init(self) (0x020b826c, provisional name): UIElement_init, the vtable objButtonVtable, the value -1 at
 // +0x14 and a zero count. Returns self.
-extern "C" void *RectObjList_init(RectObjList *self);
-void *RectObjList_init(RectObjList *self) {
-    RectObj_init(self);
-    self->vtable = rectObjListVtable;
-    self->field14 = (void *)-1;
-    self->count = 0;
+extern "C" void *ObjButton_init(ObjButton *self);
+void *ObjButton_init(ObjButton *self) {
+    UIElement_init(self);
+    *(void **)self = objButtonVtable;
+    self->cellSlot = -1;
+    self->pressTimer = 0;
     return self;
 }
 
-// RectObjList_init2(self) (0x020b829c, provisional name): the same code as RectObjList_init
-extern "C" void *RectObjList_init2(RectObjList *self);
-void *RectObjList_init2(RectObjList *self) {
-    RectObj_init(self);
-    self->vtable = rectObjListVtable;
-    self->field14 = (void *)-1;
-    self->count = 0;
+// ObjButton_initCopy(self) (0x020b829c, provisional name): the same code as ObjButton_init
+extern "C" void *ObjButton_initCopy(ObjButton *self);
+void *ObjButton_initCopy(ObjButton *self) {
+    UIElement_init(self);
+    *(void **)self = objButtonVtable;
+    self->cellSlot = -1;
+    self->pressTimer = 0;
     return self;
 }
 
-// RectObjList_setGeometry(self, pos, size, value) (0x020b82cc, provisional name): the same code as
-// RectObjLink_setGeometry
-extern "C" void RectObjList_setGeometry(RectObjList *self, s16 *pos, s16 *size, s32 value);
-void RectObjList_setGeometry(RectObjList *self, s16 *pos, s16 *size, s32 value) {
+// ObjButton_setup(self, pos, size, value) (0x020b82cc, provisional name): the same code as
+// UIStatic_setup
+extern "C" void ObjButton_setup(ObjButton *self, s16 *pos, s16 *size, s32 value);
+void ObjButton_setup(ObjButton *self, s16 *pos, s16 *size, s32 value) {
     self->offsetX = pos[0];
     self->offsetY = pos[1];
     self->sizeX = size[0];
     self->sizeY = size[1];
-    self->field14 = (void *)value;
+    self->cellSlot = value;
 }

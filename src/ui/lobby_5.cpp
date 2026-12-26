@@ -5,15 +5,15 @@
 #include "engine/heap_vcall.h"
 
 // Functions in this file (no original names, provisional names from what they do):
-//   lobby_msgObj_init (lobby_msgObj_init), lobby_msgObj_release (lobby_msgObj_release), lobby_freeBlock (lobby_freeBlock)
+//   Page_init (Page_init), Page_release (Page_release), lobby_freeBlock (lobby_freeBlock)
 
-// lobby_msgObj_init(self) (0x020b4e60, provisional name): sets the vtable of the message object and clears its fields
-extern "C" void lobby_msgObj_init(void *self);
-void lobby_msgObj_init(void *self) {
+// Page_init(self) (0x020b4e60, provisional name): sets the vtable of the message object and clears its fields
+extern "C" void Page_init(void *self);
+void Page_init(void *self) {
     u8 *obj;
 
     obj = (u8 *)self;
-    *(void **)obj = lobbyMsgObjVtable;
+    *(void **)obj = pageVtable;
     *(u32 *)(obj + 4) = 0;
     *(u16 *)(obj + 8) = 0;
     *(u16 *)(obj + 0xa) = 0;
@@ -22,8 +22,8 @@ void lobby_msgObj_init(void *self) {
     *(u16 *)(obj + 0x1c) = 0;
 }
 
-// lobby_msgObj_release(obj, heap) (0x020b4e8c, provisional name): releases the two blocks of a message object
-void lobby_msgObj_release(void *obj, void *heap) {
+// Page_release(obj, heap) (0x020b4e8c, provisional name): releases the two blocks of a message object
+void Page_release(void *obj, void *heap) {
     lobby_releaseObj(heap, *(void **)((u8 *)obj + 4));
     lobby_freeBlock(heap, *(void **)((u8 *)obj + 0x18));
 }

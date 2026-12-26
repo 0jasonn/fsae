@@ -6,7 +6,7 @@
 #include "engine/entity.h"
 
 extern "C" {
-void ItemRow_layout(void *selfv, s32 arg, s16 *pos);
+void TextBox_setOffset(void *selfv, s32 arg, s16 *pos);
 }
 
 #endif

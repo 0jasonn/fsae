@@ -59,31 +59,31 @@ void Menu_Create(void *self, void *bufA, s32 bufB, s32 arg5, u16 arg6) {
     menu->sub.list.viewHeight = 0x142;
     OamRing_ResetAll();
 
-    menu->mainObjPool = UiObj_bcde4_create(&holder);
-    Ctrl_initA(menu->mainObjPool, menu);
-    menu->subObjPool = UiObj_bcde4_create(&holder);
-    Ctrl_initB(menu->subObjPool, menu);
+    menu->mainObjPool = ResPlayerPool_create(&holder);
+    ResPlayerPool_setupMain(menu->mainObjPool, menu);
+    menu->subObjPool = ResPlayerPool_create(&holder);
+    ResPlayerPool_setupSub(menu->subObjPool, menu);
     Ctrl_loadBgResources();
-    menu->titleBar = RectSlot3_create(&holder);
-    RectSlot3_setGeometry((RectSlot3 *)menu->titleBar, menu->subObjPool, (s32)menu->textSources);
-    menu->views[0] = (MenuView *)RectObjLink3_create(&holder);
+    menu->titleBar = PageHeaderPanel_create(&holder);
+    PageHeaderPanel_setup((PageHeaderPanel *)menu->titleBar, menu->subObjPool, (s32)menu->textSources);
+    menu->views[0] = (MenuView *)ScrollIndicator_create(&holder);
     pos1[0] = 0xf9;
     pos1[1] = 0x69;
-    RectObjPair_initWithLinks((RectLinkPair *)menu->views[0], &holder, menu->subObjPool, pos1, 0xae, 0xae, menuSubScrollArrowCells);
+    ScrollIndicator_setup((ScrollIndicator *)menu->views[0], &holder, menu->subObjPool, pos1, 0xae, 0xae, menuSubScrollArrowCells);
     items[0] = menu->titleBar;
     items[1] = menu->views[0];
-    menu->subWidgets = RectObjLink2_create(&holder);
+    menu->subWidgets = UIPanel_create(&holder);
     size1[0] = 0x100;
     size1[1] = 0xc0;
     pos2[0] = 0;
     pos2[1] = 0;
-    RectObjList_setItems(menu->subWidgets, &holder, items, 2, pos2, size1);
+    UIPanel_setChildren(menu->subWidgets, &holder, items, 2, pos2, size1);
     Menu_LoadManual(menu, arg6);
 
     NTFileHeader *file = (NTFileHeader *)((NTPGSource *)menu->sub.resources)->load(0x6e747067, (const char *)menuUiTextLayoutName);
     layoutHolder.ptr = menu;
     layoutPtr = &layoutHolder;
-    menu->listLayout = LobbyMsgObj_create(layoutPtr);
+    menu->listLayout = Page_create(layoutPtr);
     Layout_build((NTPGLayout *)menu->listLayout, layoutPtr, file, (NTPGSource *)menu->sub.resources);
 
     Pane **children = ((NTPGLayout *)menu->listLayout)->root->children;
@@ -91,22 +91,22 @@ void Menu_Create(void *self, void *bufA, s32 bufB, s32 arg5, u16 arg6) {
     for (i = 0; i < 3; i++) {
         pictures[i] = children[i]->items;
     }
-    menu->listCtrl = (MenuObj *)CtrlItem_create(layoutPtr);
-    Ctrl_setup(menu->listCtrl, layoutPtr, menu->mainObjPool, menu->textSources, children[1]->sizeX, pictures,
+    menu->listCtrl = (ManualTocPanel *)ManualTocPanel_create(layoutPtr);
+    ManualTocPanel_setup(menu->listCtrl, layoutPtr, menu->mainObjPool, menu->textSources, children[1]->sizeX, pictures,
                   menu->soundPool);
-    menu->scrollButtons = *(void **)((u8 *)menu->listCtrl + 0x94);
-    menu->views[1] = (MenuView *)RectObjLink3_create(&holder);
+    menu->scrollButtons = menu->listCtrl->scrollButtons;
+    menu->views[1] = (MenuView *)ScrollIndicator_create(&holder);
     pos3[0] = 0xf9;
     pos3[1] = -13;
-    RectObjPair_initWithLinks((RectLinkPair *)menu->views[1], &holder, menu->mainObjPool, pos3, 0x142, 0xae, menuMainScrollArrowCells);
+    ScrollIndicator_setup((ScrollIndicator *)menu->views[1], &holder, menu->mainObjPool, pos3, 0x142, 0xae, menuMainScrollArrowCells);
     items2[0] = menu->listCtrl;
     items2[1] = menu->views[1];
-    menu->mainWidgets = RectObjLink2_create(&holder);
+    menu->mainWidgets = UIPanel_create(&holder);
     size2[0] = 0x100;
     size2[1] = 0xc0;
     pos4[0] = 0;
     pos4[1] = 0;
-    RectObjList_setItems(menu->mainWidgets, &holder, items2, 2, pos4, size2);
+    UIPanel_setChildren(menu->mainWidgets, &holder, items2, 2, pos4, size2);
     Gx_loadPalette(0x7fff);
     Menu_Init(menu);
     Ctrl_waitVBlank();

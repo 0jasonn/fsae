@@ -1,17 +1,20 @@
 #include "engine/functions.h"
+#include "ui/widget/ui_element.h"
 
-// TODO(headers): this declaration of RectObjLink2_init differs from the shared one; see the header restructure report.
-extern "C" void *RectObjLink2_init(void *self);
+// TODO(headers): this declaration of UIPanel_init differs from the shared one; see the header restructure report.
+extern "C" void *UIPanel_init(void *self);
 
-extern u8 rectHitObjVtable[];
+extern u8 scrollButtonVtable[];
 
-// Initializes a RectObjLink2-derived object with extra hit-testing state.
-void *RectHitObj_init(void *self) {
-    RectObjLink2_init(self);
-    *(void **)self = rectHitObjVtable;
-    *(s16 *)((u8 *)self + 0x1a) = -1;
-    *(s16 *)((u8 *)self + 0x1c) = 0;
-    *(s16 *)((u8 *)self + 0x1e) = 0;
-    *(s16 *)((u8 *)self + 0x20) = 0;
+// ScrollButton_init (provisional name): constructor of ScrollButton
+void *ScrollButton_init(void *selfv) {
+    ScrollButton *self = (ScrollButton *)selfv;
+
+    UIPanel_init(self);
+    *(void **)self = scrollButtonVtable;
+    self->pressedIndex = -1;
+    self->contentHeight = 0;
+    self->viewHeight = 0;
+    self->scrollY = 0;
     return self;
 }

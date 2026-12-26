@@ -8,8 +8,8 @@
 #include "ui/widget/rect_create.h"
 
 extern "C" {
-void *RectObjLink_create(void *holder);
-void *RectSlot2_create(void *holder);
+void *UIStatic_create(void *holder);
+void *ManualButton_create(void *holder);
 }
 
 #endif

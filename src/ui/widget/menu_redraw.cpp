@@ -10,18 +10,18 @@ public:
     virtual void slot1(void *a, void *b);
 };
 
-// TODO(headers): this declaration of RectObjPair_updateFlags differs from the shared one;
+// TODO(headers): this declaration of ScrollButton_setScroll differs from the shared one;
 // see the header restructure report.
-extern "C" void RectObjPair_updateFlags(void *obj, s32 value);
-// TODO(headers): this declaration of RectObjPair_setValue differs from the shared one;
+extern "C" void ScrollButton_setScroll(void *obj, s32 value);
+// TODO(headers): this declaration of ScrollIndicator_setScroll differs from the shared one;
 // see the header restructure report.
-extern "C" void RectObjPair_setValue(void *obj, s32 value);
-// TODO(headers): this declaration of RectObjPair_countDownBoth differs from the shared one;
+extern "C" void ScrollIndicator_setScroll(void *obj, s32 value);
+// TODO(headers): this declaration of ScrollButton_countDown differs from the shared one;
 // see the header restructure report.
-extern "C" void RectObjPair_countDownBoth(void *obj);
-// TODO(headers): this declaration of RectObjPair_updateChildren differs from the shared one;
+extern "C" void ScrollButton_countDown(void *obj);
+// TODO(headers): this declaration of ScrollIndicator_updateArrows differs from the shared one;
 // see the header restructure report.
-extern "C" void RectObjPair_updateChildren(void *obj, s32 value);
+extern "C" void ScrollIndicator_updateArrows(void *obj, s32 value);
 
 extern "C" void Menu_Redraw(MenuWork *menu) {
     u8 changed;
@@ -34,9 +34,9 @@ extern "C" void Menu_Redraw(MenuWork *menu) {
     Menu_UpdatePool((u8 *)menu + 0xfc);
     changed = 0;
     if (MenuList_updateScroll(&menu->sub.list, &changed) != 0) {
-        RectObjPair_updateFlags(menu->scrollButtons, menu->sub.list.viewTop);
+        ScrollButton_setScroll(menu->scrollButtons, menu->sub.list.viewTop);
         for (i = 0; i < 2; i++) {
-            RectObjPair_setValue(menu->views[i], menu->sub.list.viewTop);
+            ScrollIndicator_setScroll(menu->views[i], menu->sub.list.viewTop);
         }
     }
     if (changed != 0) {
@@ -46,10 +46,10 @@ extern "C" void Menu_Redraw(MenuWork *menu) {
     DC_FlushRange((u8 *)menu + 0x370, 0x40000);
     value340 = *(s32 *)((u8 *)menu + 0x340);
     value344 = *(s32 *)((u8 *)menu + 0x344);
-    RectObjPair_countDownBoth(menu->scrollButtons);
-    RectObjPair_updateChildren(menu->views[0], *(s32 *)((u8 *)menu + 0x344));
-    RectObjPair_updateChildren(menu->views[1], *(s32 *)((u8 *)menu + 0x340));
-    Ctrl_updateScroll((CtrlScrollObj *)menu->listCtrl);
+    ScrollButton_countDown(menu->scrollButtons);
+    ScrollIndicator_updateArrows(menu->views[0], *(s32 *)((u8 *)menu + 0x344));
+    ScrollIndicator_updateArrows(menu->views[1], *(s32 *)((u8 *)menu + 0x340));
+    ManualTocPanel_animate(menu->listCtrl);
     outA[0] = 0;
     outA[1] = 0;
     ((MenuVirtualObj *)*(void **)((u8 *)menu + 0x34c))->slot1(&value344, outA);

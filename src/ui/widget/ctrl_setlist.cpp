@@ -1,40 +1,27 @@
 #include "engine/functions.h"
 #include "global.h"
 #include "types.h"
+#include "ui/widget/ui_element.h"
 
-// ctrl_setlist: function Ctrl_setItemList (0x020ba948), provisional name.
+// ctrl_setlist: function ManualTocPanel_setChapters (0x020ba948), provisional name.
 
-extern "C" void Ctrl_setSliderIndexA(void *self, s32 value);
+extern "C" void ManualTocPanel_selectChapter(void *self, s32 value);
 
-// Item list at +0x14 (item array and count, see ctrl_entry.cpp)
-typedef struct CtrlSetItems {
-    void *items;       // 0x00
-    u16 count;         // 0x04
-} CtrlSetItems;
-
-// Controller record for Ctrl_setItemList: the item list at +0x14 and slider A at +0x5c
-typedef struct CtrlSetList {
-    u8 unk_00[0x14];
-    CtrlSetItems *itemList;  // 0x14
-    u8 unk_18[0x44];
-    void *sliderA;     // 0x5c
-} CtrlSetList;
-
-// Ctrl_setItemList(self, list) (0x020ba948, provisional name): stores list at +0x14, sets up slider A for its count, then
-// resets slider A to index 0 and calls Ctrl_selectCurrentItem when the list is not empty, otherwise calls Ctrl_setupSliderB; finally
-// calls CtrlSelect_updateMoveFlags
-extern "C" void Ctrl_setItemList(void *selfv, CtrlSetItems *list);
-void Ctrl_setItemList(void *selfv, CtrlSetItems *list) {
-    CtrlSetList *self = (CtrlSetList *)selfv;
+// ManualTocPanel_setChapters(self, list) (0x020ba948, provisional name): stores list at +0x14, sets up slider A for its count, then
+// resets slider A to index 0 and calls ManualTocPanel_moveCursor when the list is not empty, otherwise calls ManualTocPanel_setupSubPages; finally
+// calls ManualTocPanel_updatePrevNext
+extern "C" void ManualTocPanel_setChapters(void *selfv, TocChapterList *list);
+void ManualTocPanel_setChapters(void *selfv, TocChapterList *list) {
+    ManualTocPanel *self = (ManualTocPanel *)selfv;
 
     self->itemList = list;
-    Slider_setupItems(self->sliderA, list->count);
-    Ctrl_refreshItemRing(self);
+    ItemsPanel_setItemCount(self->chapters, list->count);
+    ManualTocPanel_drawChapters(self);
     if (self->itemList->count != 0) {
-        Ctrl_setSliderIndexA(self, 0);
-        Ctrl_selectCurrentItem(self, 1);
+        ManualTocPanel_selectChapter(self, 0);
+        ManualTocPanel_moveCursor(self, 1);
     } else {
-        Ctrl_setupSliderB(self);
+        ManualTocPanel_setupSubPages(self);
     }
-    CtrlSelect_updateMoveFlags(self);
+    ManualTocPanel_updatePrevNext(self);
 }

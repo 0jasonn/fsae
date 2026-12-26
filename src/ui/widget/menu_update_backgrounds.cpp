@@ -17,9 +17,9 @@ extern "C" void Menu_UpdateBackgrounds(MenuWork *menu, s32 offset) {
     s16 first[2];
     s16 second[2];
 
-    Ctrl_updateSlotsA(*(void **)((u8 *)menu + 0x340));
-    Ctrl_updateSlotsA(*(void **)((u8 *)menu + 0x344));
-    Menu_applyBgScroll((MenuScrollObj *)menu->listCtrl);
+    ResPlayerPool_flush(*(void **)((u8 *)menu + 0x340));
+    ResPlayerPool_flush(*(void **)((u8 *)menu + 0x344));
+    ManualTocPanel_applyBgOffsets(menu->listCtrl);
     MTX_Identity22_(&matrix);
     scroll = menu->sub.list.viewTop;
     zero = 0;

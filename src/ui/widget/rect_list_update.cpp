@@ -1,33 +1,33 @@
 #include "types.h"
 #include "ui/widget/rect_list.h"
-#include "ui/widget/rect_obj_view.h"
+#include "ui/widget/ui_element.h"
 
-struct RectBufTable;
+struct ResPlayerPool;
 
-extern "C" BOOL RectObj_updateBoundsCheck(RectObjF *self, const s16 *pos);
-extern "C" s32 Table_setValueB(u8 *owner, s32 index, s32 kind);
-extern "C" BOOL RectBufTable_setup(RectBufTable *owner, s32 index, s32 x, s32 y);
+extern "C" BOOL UIElement_updateIsOnScreen(UIElement *self, const s16 *pos);
+extern "C" s32 ResPlayerPool_seek(u8 *owner, s32 index, s32 kind);
+extern "C" BOOL ResPlayerPool_draw(ResPlayerPool *owner, s32 index, s32 x, s32 y);
 
 // Provisional parameter types follow the shared rect-list layout. Bounds are passed as 20.12 coordinates.
-extern "C" void RectObjList_updateAndCall(RectObjList *self, void **owner, s16 *pos);
-void RectObjList_updateAndCall(RectObjList *self, void **owner, s16 *pos) {
+extern "C" void ObjButton_update(ObjButton *self, void **owner, s16 *pos);
+void ObjButton_update(ObjButton *self, void **owner, s16 *pos) {
     s16 checkPos[2];
     s32 kind;
 
     checkPos[0] = pos[0];
     checkPos[1] = pos[1];
-    if (RectObj_updateBoundsCheck((RectObjF *)self, checkPos) == FALSE) {
+    if (UIElement_updateIsOnScreen(self, checkPos) == FALSE) {
         return;
     }
     kind = 0;
-    if (self->count != 0) {
+    if (self->pressTimer != 0) {
         kind = 1;
     } else {
-        RectFlagBits *flags = (RectFlagBits *)&self->flags;
-        if (flags->unk_bit1) {
+        UIElementFlags *flags = &self->bits;
+        if (flags->disabled) {
             goto kindTwo;
         }
-        if (flags->hit) {
+        if (flags->pressed) {
             kind = 1;
         }
         goto setupCalls;
@@ -35,6 +35,6 @@ void RectObjList_updateAndCall(RectObjList *self, void **owner, s16 *pos) {
         kind = 2;
     }
 setupCalls:
-    Table_setValueB((u8 *)*owner, (s32)self->field14, kind);
-    RectBufTable_setup((RectBufTable *)*owner, (s32)self->field14, self->boundX * 0x1000, self->boundY * 0x1000);
+    ResPlayerPool_seek((u8 *)*owner, self->cellSlot, kind);
+    ResPlayerPool_draw((ResPlayerPool *)*owner, self->cellSlot, self->screenX * 0x1000, self->screenY * 0x1000);
 }

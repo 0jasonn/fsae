@@ -8,6 +8,7 @@
 #include "global.h"
 #include "engine/narc_mount.h"
 #include "sdk/gx/gx_vramcnt.h"
+#include "ui/widget/ui_element.h"
 
 // Provisional module name for the unnamed UI state code at 0x020bcd34 onward (a guess from the state table and the
 // touch input handling; not confirmed against the debug names).
@@ -26,13 +27,13 @@ typedef struct MenuInput {
     /* 06 */ u8 released; // it was lifted in this frame
 } MenuInput;
 
-// Event filled in by Ctrl_handleInput: a kind and a value.
+// Event filled in by ManualTocPanel_handleInput: a kind and a value.
 typedef struct MenuEvent {
     /* 00 */ u16 kind;
     /* 02 */ u16 value;
 } MenuEvent;
 
-// Event filled in by RectObjList_handleInput: a kind and two bytes.
+// Event filled in by ScrollButton_handleInput: a kind and two bytes.
 typedef struct MenuEventB {
     /* 00 */ u16 kind;
     /* 02 */ u8 a;
@@ -66,13 +67,26 @@ typedef struct MenuList {
     /* 28 */ u8 scrollStarted;
 } MenuList;
 
+// Touch state filter of the menu: the auto-sampling ring buffer of nine samples, the debounce counters and the last valid
+// point (Touch_UpdateFilter)
+typedef struct TouchFilter {
+    /* 00 */ TpSample samples[9];
+    /* 48 */ u8 touchCount;   // consecutive samples with touch (saturates at 3)
+    /* 49 */ u8 releaseCount; // consecutive samples without touch (saturates at 3)
+    /* 4a */ u8 touching;     // debounced touch state
+    /* 4b */ u8 unk_4b;
+    /* 4c */ u16 lastX;
+    /* 4e */ u16 lastY;
+} TouchFilter;
+
 // Sub-object at 0x40000 of the menu object. Each field is placed by its comment offset (checked with probes).
 typedef struct MenuSub {
     /* 000 */ u8 unk_000[0x370];
     /* 370 */ MenuList list; // the scrolled page
     /* 39c */ s32 pageLayout; // message object address, released by Menu_Reset
     /* 3a0 */ MenuKeys keys;
-    /* 3a6 */ u8 touchFilter[0x3f8 - 0x3a6]; // touch samples, see Menu_StartTouch
+    /* 3a6 */ TouchFilter touchFilter;
+    /* 3f6 */ u8 unk_3f6[2];
     /* 3f8 */ u8 resources[0x608 - 0x3f8]; // object passed to Menu_SwitchPage
     /* 608 */ s32 pageId;
     /* 60c */ s16 dragStartY; // pen y that the drag is measured from
@@ -90,12 +104,6 @@ typedef struct MenuSub {
     /* 624 */ u8 flag624;
 } MenuSub;
 
-// Object at 0x358 of the menu. Only the byte at 0xad is used here (it disables the blend setup when set).
-typedef struct MenuObj {
-    /* 00 */ u8 unk_00[0xad];
-    /* ad */ u8 isListOpen;
-} MenuObj;
-
 // Object at 0x364 of the menu: a view with a vtable. Slot 2 takes a position (x at +0, y at +2).
 struct MenuView {
     virtual void Slot0(void);
@@ -103,24 +111,6 @@ struct MenuView {
     virtual void SetPos(s16 *pos);
     s16 posX; // at +4, not a member of the vtable
 };
-
-// Nine four-halfword cells followed by a few flags (cleared by Menu_ClearCells).
-typedef struct MenuCell {
-    /* 0 */ u16 x;
-    /* 2 */ u16 y;
-    /* 4 */ u16 touch;
-    /* 6 */ u16 validity;
-} MenuCell;
-
-typedef struct MenuCellWork {
-    /* 00 */ MenuCell samples[9];
-    /* 48 */ u8 touchedCount;
-    /* 49 */ u8 untouchedCount;
-    /* 4a */ u8 touching;
-    /* 4b */ u8 unk_4b;
-    /* 4c */ u16 lastX;
-    /* 4e */ u16 lastY;
-} MenuCellWork;
 
 // The menu object.
 typedef struct MenuWork {
@@ -134,11 +124,11 @@ typedef struct MenuWork {
     /* 0fc */ u8 soundPool[0x340 - 0x0fc];
     /* 340 */ void *mainObjPool;
     /* 344 */ void *subObjPool;
-    /* 348 */ u8 itemList[0x34c - 0x348];
+    /* 348 */ TocChapterList *itemList;
     /* 34c */ void *subWidgets;
     /* 350 */ void *mainWidgets;
     /* 354 */ void *titleBar;
-    /* 358 */ MenuObj *listCtrl; // object with a flag byte at 0xad
+    /* 358 */ ManualTocPanel *listCtrl;
     /* 35c */ void *listLayout;
     /* 360 */ void *scrollButtons;
     /* 364 */ union {
@@ -193,19 +183,19 @@ typedef struct MenuViewState {
 } MenuViewState;
 
 extern "C" {
-s32 Ctrl_handleInput(void *obj, MenuEvent *event, MenuInput *input);
+s32 ManualTocPanel_handleInput(void *obj, MenuEvent *event, MenuInput *input);
 extern u8 menuManualListName[]; // the resource path "manual"
 void Menu_LoadManual(void *menu, s32 lang);
 void Menu_InitPool(MenuPool *pool, s32 value);
 void Menu_Init(MenuWork *menu);
-void Ctrl_setup(void *item, void *holder, void *view, void *table, s16 count, void **pictures, void *pool);
-s32 RectObjList_handleInput(void *obj, MenuEventB *event, const MenuInput *input);
-s32 Ctrl_getSliderIndexA(void *obj);
-s32 Ctrl_getSliderIndexB(void *obj);
-void Ctrl_setCounterA(void *obj);
+void ManualTocPanel_setup(void *item, void *holder, void *view, void *table, s16 count, void **pictures, void *pool);
+s32 ScrollButton_handleInput(void *obj, MenuEventB *event, const MenuInput *input);
+s32 ManualTocPanel_getSelectedChapter(void *obj);
+s32 ManualTocPanel_getSelectedSubPage(void *obj);
+void ManualTocPanel_pressCloseButton(void *obj);
 void Ctrl_freeVirtualBlock(void *self, s32 value);
 void Gx_setBrightnessPair(s32 value);
-void Ctrl_setRowLabel(void *obj, s32 a, s32 b);
+void PageHeaderPanel_setText(void *obj, s32 a, s32 b);
 void Menu_SwitchPage(MenuWork *menu, const void *data, void *obj, s32 flag);
 s32 Menu_GetPosition(void *obj);
 void *Menu_AcquirePoolEntry(void *pool, s32 id, s32 value); // src/game/menu_29.cpp (pool is a MenuPool, see game/menu_wip.h)
@@ -223,18 +213,18 @@ void SndVoice_Release(s32 a, s32 b, s32 c, s32 d);
 void SndRangeTree_Remove(s32 a, s32 b, s32 c, s32 d);
 void ResChunk_OpenKNBA(s32 a, s32 b, s32 c, s32 d);
 
-void RectObjPair_setOffsets(void *self, s32 value);
+void ScrollIndicator_setHeight(void *self, s32 value);
 void Menu_SyncScroll(MenuList *list);
 void Menu_SyncListRect(MenuList *list);
 s32 Menu_CountItems(MenuList *list);
-s32 Ctrl_getFlagAdValue(void *self);
+s32 ManualTocPanel_getPageHeight(void *self);
 void lobby_copyBounds(s16 *dst, const s16 *src); // src/ui/lobby_11.cpp
 // Knife manual helper (0x020befd0, unnamed wrapper of the menu object creation; five arguments)
 void Menu_CreateEntryDefault(void *a, void *b, void *c, void *d, void *e);
 s32 Menu_HandleDrag(MenuWork *menu, const MenuInput *input); // menu_drag.cpp
 s32 Menu_DispatchKeys(MenuWork *menu);
 void Menu_SetupDisplay(void); // display set-up of the menu
-u8 Touch_UpdateFilter(void *obj, MenuEvent *event); // touch_filter.cpp, returns whether the touch started now
+u8 Touch_UpdateFilter(TouchFilter *filter, MenuInput *result); // touch_filter.cpp, returns whether the touch started now
 MenuPoolEntry *Menu_AllocPoolEntry(MenuPool *pool, s32 flag);
 void MenuSound_SetFade(void * volatile *ref, u16 value);
 void MenuSound_SetFadeTimes(void * volatile *ref, u16 value, u16 value2);

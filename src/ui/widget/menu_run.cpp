@@ -34,7 +34,7 @@ void Menu_Run(MenuWork *menu) {
             }
             ((MenuEvent *)&input)->kind = 0;
             ((MenuEvent *)&input)->value = 0;
-            Touch_UpdateFilter(menu->sub.touchFilter, (MenuEvent *)&input);
+            Touch_UpdateFilter(&menu->sub.touchFilter, &input);
             switch (menu->sub.state) {
             case 0:
                 if (Menu_HandleInputB(menu, &input) != 0) {

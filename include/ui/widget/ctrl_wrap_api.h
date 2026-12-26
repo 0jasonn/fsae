@@ -7,7 +7,7 @@
 
 extern "C" {
 u32 Ctrl_getConst(void);
-void Ctrl_updateSlotsA(void *self);
+void ResPlayerPool_flush(void *self);
 void Ctrl_waitVBlank(void);
 }
 

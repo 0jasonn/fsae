@@ -17,7 +17,7 @@ s32 Menu_HandleInput(MenuWork *menu, MenuInput *input) {
     MenuEvent event;
     s32 handled;
 
-    handled = Ctrl_handleInput(menu->listCtrl, &event, input);
+    handled = ManualTocPanel_handleInput(menu->listCtrl, &event, input);
     if (handled != 0) {
         switch (event.kind) {
         case 1:
@@ -54,7 +54,7 @@ s32 Menu_HandleInputB(MenuWork *menu, MenuInput *input) {
         return 0;
     }
     handled = 0;
-    if (RectObjList_handleInput(menu->scrollButtons, &event, input) != 0) {
+    if (ScrollButton_handleInput(menu->scrollButtons, &event, input) != 0) {
         handled = 1;
         switch (event.kind) {
         case 1:

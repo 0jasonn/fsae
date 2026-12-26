@@ -86,7 +86,7 @@ extern u8 pauseDialogBuffer[];   // pauseDialogBuffer, screen block of the selec
 #include "engine/blend_request.h" // update_change_stage sets blendRequest.resetValue to -1
 #include "game/keyread.h"
 #include "knife/subtask/subtask_work.h"
-extern u8 lobbyMsgObjVtable[];   // vtable of the lobby message object (lobby_msgObj_init)
+extern u8 pageVtable[];   // vtable of the lobby message object (Page_init)
 
 extern const UIPos2 lobbyStatusMarkerPos; // start position of the status marker (subtask_draw_status)
 extern const UIPos2 lobbyLinkIconPos; // start position of the link object (x, y in pixels)
@@ -108,7 +108,7 @@ extern "C" {
 void lobby_freeBlock(void *heap, void *block);
 // Latches the received lobby bits (playerIndex is not used)
 void lobby_latchRecvBits(s32 playerIndex, u8 *out);
-void lobby_msgObj_release(void *obj, void *heap);
+void Page_release(void *obj, void *heap);
 void lobby_releaseObj(void *holder, void *obj);
 s32 lobby_selection_dialogUpdate(void);
 void lobby_setRecvParam(s32 index, s32 flag, s32 value);

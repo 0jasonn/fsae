@@ -1,9 +1,9 @@
 #include "engine/functions.h"
 #include "ui/widget/uiobj_init.h"
 
-// Obj_initVtableC (0x020b7218): initialises the 0x108-byte embedded object, installing the vtable of data_02126bb4.
+// Obj_initVtableC (0x020b7218): initialises the 0x108-byte embedded object, installing the vtable of arcResourceAccessorVtable.
 
-extern u8 data_02126bb4[];
+extern u8 arcResourceAccessorVtable[];
 
 typedef struct ObjC {
     void *vtable;      // 0x00
@@ -17,7 +17,7 @@ void *Obj_initVtableC(void *selfv) {
     ObjC *self = (ObjC *)selfv;
 
     Obj_initVtableB(self);
-    self->vtable = data_02126bb4;
+    self->vtable = arcResourceAccessorVtable;
     self->unk_102 = 0;
     self->unk_104 = 0;
     return self;

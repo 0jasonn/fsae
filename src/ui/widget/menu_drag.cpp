@@ -18,7 +18,7 @@ s32 Menu_HandleDrag(MenuWork *menu, const MenuInput *input) {
     }
 
     if (input->pressed != 0) {
-        menu->sub.isDragging = input->y < Ctrl_getFlagAdValue(menu->listCtrl);
+        menu->sub.isDragging = input->y < ManualTocPanel_getPageHeight(menu->listCtrl);
         if (menu->sub.isDragging != 0) {
             menu->sub.dragStartY = input->y;
             menu->sub.dragStartScroll = menu->sub.list.viewTop;

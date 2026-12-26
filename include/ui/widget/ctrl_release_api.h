@@ -6,7 +6,7 @@
 #include "engine/entity.h"
 
 extern "C" {
-void Ctrl_releaseSubobjects(void *selfv, s32 arg);
+void ManualTocPanel_release(void *selfv, s32 arg);
 }
 
 #endif

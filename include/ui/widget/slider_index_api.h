@@ -4,8 +4,8 @@
 #include "engine/entity.h"
 
 extern "C" {
-s32 Slider_setIndex(void *self, s32 value);
-s32 Slider_setPositionFromIndex(void *self);
+s32 ItemsPanel_select(void *self, s32 value);
+s32 ItemsPanel_showSelected(void *self);
 }
 
 #endif

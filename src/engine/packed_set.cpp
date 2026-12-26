@@ -5,17 +5,17 @@
 #include "engine/packed_set_api.h"
 
 // packed_set: functions Packed_noop (0x020b70fc), Obj_initVtableB (0x020b7100), Packed_setU32BE (0x020b7110) and
-// Packed_setS16 (0x020b713c), all matching. Level_vtable is the vtable that Obj_initVtableB stores.
+// Packed_setS16 (0x020b713c), all matching. resourceAccessorVtable is the vtable that Obj_initVtableB stores.
 
-extern u8 Level_vtable[];
+extern u8 resourceAccessorVtable[];
 
 // Packed_noop(self) (0x020b70fc, provisional name): does nothing
 void Packed_noop(void *self) {
 }
 
-// Obj_initVtableB(self) (0x020b7100, provisional name): stores the vtable Level_vtable in the first word
+// Obj_initVtableB(self) (0x020b7100, provisional name): stores the vtable resourceAccessorVtable in the first word
 void Obj_initVtableB(void *self) {
-    *(void **)self = Level_vtable;
+    *(void **)self = resourceAccessorVtable;
 }
 
 // Packed_setU32BE(self, value) (0x020b7110, provisional name): writes the four bytes of value from the top and a zero byte

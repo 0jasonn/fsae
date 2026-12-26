@@ -4,7 +4,7 @@
 #include "engine/entity.h"
 
 extern "C" {
-void *Table_getEntry58(u8 *self, s32 index);
+void *ResPlayerPool_getPlayer(u8 *self, s32 index);
 }
 
 #endif

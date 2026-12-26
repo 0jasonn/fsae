@@ -2,12 +2,11 @@
 #define UI_WIDGET_CTRL_FLAGS_H
 
 #include "engine/entity.h"
-
-struct CtrlBits;
+#include "ui/widget/ui_element.h"
 
 extern "C" {
-void Ctrl_setFlagBits1(CtrlBits *self, s32 a, s32 b);
-s32 Ctrl_isReady(void *self);
+void ManualTocPanel_enablePrevNext(ManualTocPanel *self, s32 a, s32 b);
+s32 ManualTocPanel_isMoving(void *self);
 }
 
 #endif

@@ -16,11 +16,11 @@ void *TextBox_init(void *selfv, const void *specv, const void *ctxv) {
     self->field2a = 0;
     self->fontIndex = 0;
     *(u8 *)&self->flags = 0;
-    self->text = block + ((const u32 *)block)[spec->textIndex];
+    self->text = (const u16 *)(block + ((const u32 *)block)[spec->textIndex]);
     self->lineCount = spec->lineCount;
     self->color = spec->color;
     self->field2a = spec->field14;
-    self->entries = spec->entries;
+    self->lines = (TextBoxLine *)spec->entries;
     self->fontIndex = spec->fontIndex;
     self->align = spec->align;
     self->flags.mode = spec->flags;

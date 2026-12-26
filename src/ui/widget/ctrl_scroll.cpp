@@ -1,19 +1,19 @@
 #include "engine/functions.h"
 #include "ui/widget/ctrl_scroll.h"
 
-// Ctrl_updateScroll(self) (0x020bacb8, provisional name): per-frame animation of a list Ctrl. Panel A slides in or out
+// ManualTocPanel_animate(self) (0x020bacb8, provisional name): per-frame animation of a table of contents. Panel A slides in or out
 // (y moves by 0x20 towards 0x96 while opening is clear, towards 0 while it is set), panel B follows it mirrored, the side
 // pane eases towards sideTargetX (by at most 0x20 a frame) and drags the list pane with it, the vertical offset eases
 // towards its target, and the cursor/side pane get the selected flag when the list slider has settled. Finally the four
 // countdown lists tick.
-void Ctrl_updateScroll(CtrlScrollObj *self) {
+void ManualTocPanel_animate(ManualTocPanel *self) {
     CtrlPos16 posOpen;
     CtrlPos16 posClose;
     CtrlPos16 posB;
     CtrlPos16 posSide;
     CtrlPos16 posList;
-    CtrlPanel *panelA = (CtrlPanel *)self->panelA;
-    CtrlPanel *panelB = (CtrlPanel *)self->panelB;
+    UIElement *panelA = &self->openPanel;
+    UIElement *panelB = &self->closedPanel;
     s16 mainCoord;
     s16 auxCoord;
     s32 dir;
@@ -21,9 +21,9 @@ void Ctrl_updateScroll(CtrlScrollObj *self) {
     s32 diff;
     s32 flag;
 
-    auxCoord = panelA->x;
-    mainCoord = panelA->y;
-    if (self->opening) {
+    auxCoord = panelA->offsetX;
+    mainCoord = panelA->offsetY;
+    if (self->isListOpen) {
         if (mainCoord > 0) {
             diff = mainCoord - 0x20;
             if (diff < 0) {
@@ -32,7 +32,7 @@ void Ctrl_updateScroll(CtrlScrollObj *self) {
             mainCoord = (s16)diff;
             posOpen.x = auxCoord;
             posOpen.y = mainCoord;
-            panelA->setPos(&posOpen);
+            panelA->setOffset(&posOpen);
         }
     } else if (mainCoord < 0x96) {
         mainCoord = (s16)(mainCoord + 0x20);
@@ -41,14 +41,14 @@ void Ctrl_updateScroll(CtrlScrollObj *self) {
         }
         posClose.x = auxCoord;
         posClose.y = mainCoord;
-        panelA->setPos(&posClose);
+        panelA->setOffset(&posClose);
     }
-    posB.x = panelB->x;
+    posB.x = panelB->offsetX;
     posB.y = 0xec - mainCoord;
-    panelB->setPos(&posB);
+    panelB->setOffset(&posB);
 
-    mainCoord = self->sidePane->x;
-    s16 sideY = self->sidePane->y;
+    mainCoord = self->subPages->offsetX;
+    s16 sideY = self->subPages->offsetY;
     if (mainCoord != self->sideTargetX) {
         dir = mainCoord > self->sideTargetX;
         diff = self->sideTargetX - mainCoord;
@@ -65,21 +65,21 @@ void Ctrl_updateScroll(CtrlScrollObj *self) {
         mainCoord += step;
         posSide.y = sideY;
         posSide.x = mainCoord;
-        self->sidePane->setPos(&posSide);
+        self->subPages->setOffset(&posSide);
         diff = mainCoord - 0x89;
-        posList.y = self->listPane->y;
+        posList.y = self->chapters->offsetY;
         if (diff > 0) {
             diff = 0;
         }
         posList.x = diff;
-        self->listPane->setPos(&posList);
+        self->chapters->setOffset(&posList);
         if (mainCoord == self->sideTargetX) {
-            Ctrl_setStateValue(self);
+            ManualTocPanel_updateOffsetTarget(self);
         }
     }
-    if (self->offsetTarget != self->offsetCurrent) {
-        dir = self->offsetCurrent > self->offsetTarget;
-        diff = self->offsetTarget - self->offsetCurrent;
+    if (self->offsetTarget != self->bgOffset[0].x) {
+        dir = self->bgOffset[0].x > self->offsetTarget;
+        diff = self->offsetTarget - self->bgOffset[0].x;
         if (diff < 0) {
             diff = -diff;
         }
@@ -90,18 +90,18 @@ void Ctrl_updateScroll(CtrlScrollObj *self) {
         if (dir) {
             step = -step;
         }
-        self->offsetCurrent += step;
+        self->bgOffset[0].x += step;
     }
-    if (Ctrl_stepListScroll(self->listPane, Ctrl_getItemEntry, self->itemList) && self->selected) {
+    if (ItemsPanel_stepScroll(self->chapters, ManualTocPanel_getChapterRow, self->itemList) && self->hasSubPages) {
         flag = 1;
-        if (self->listPane->rangeCurrent != self->listPane->rangeTarget) {
+        if (self->chapters->scrollY != self->chapters->scrollTargetY) {
             flag = 0;
         }
-        self->cursor->setSelected(flag);
-        self->sidePane->setSelected(flag);
+        self->cursor->setEnabled(flag);
+        self->subPages->setEnabled(flag);
     }
-    RectObjList_countDown(self->closeButton);
-    RectObjList_countDown(self->listButton);
-    RectObjList_countDown(self->prevButton);
-    RectObjList_countDown(self->nextButton);
+    ObjButton_countDown(self->closeButton);
+    ObjButton_countDown(self->listButton);
+    ObjButton_countDown(self->prevButton);
+    ObjButton_countDown(self->nextButton);
 }

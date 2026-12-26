@@ -23,19 +23,19 @@ void Menu_SetCursorPos(MenuWork *menu) {
     const void *data;
     s32 moved;
 
-    row = Ctrl_getSliderIndexA(menu->listCtrl);
-    column = Ctrl_getSliderIndexB(menu->listCtrl);
+    row = ManualTocPanel_getSelectedChapter(menu->listCtrl);
+    column = ManualTocPanel_getSelectedSubPage(menu->listCtrl);
     entry = (MenuCursorEntry *)((u8 *)*(void **)*(void **)((u8 *)menu + 0x348) + (s16)row * 0x18);
     if (column == -1) {
         data = (const void *)entry->pageName;
     } else {
         table = entry->subPageNames;
-        data = (const void *)table[Ctrl_getSliderIndexB(menu->listCtrl)];
+        data = (const void *)table[ManualTocPanel_getSelectedSubPage(menu->listCtrl)];
     }
     packed = (u32)(row + 1) << 16 | (u32)(column + 1);
     moved = (s32)menu->sub.pageId > (s32)packed;
     Menu_SwitchPage(menu, data, menu->sub.resources + (0x500 - 0x3f8), moved);
-    Ctrl_setRowLabel(menu->titleBar, entry->heading, (u16)row);
+    PageHeaderPanel_setText(menu->titleBar, entry->heading, (u16)row);
     menu->sub.pageId = packed;
 }
 
@@ -44,6 +44,6 @@ void Menu_Begin(MenuWork *menu) {
 
     Menu_SwitchPage(menu, menuGuidePageName, menu->sub.resources, 1);
     position = Menu_GetPosition(&menu->sub.list);
-    Ctrl_setRowLabel(menu->titleBar, position, 0xffff);
+    PageHeaderPanel_setText(menu->titleBar, position, 0xffff);
     menu->sub.pageId = 0;
 }

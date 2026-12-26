@@ -7,7 +7,7 @@
 // Each one allocates its record from the heap in the first word of holder, returns NULL when the allocation fails and
 // otherwise returns the object initialised in place.
 
-void *RectSpan_create(void *holder) {
+void *TocChapterList_create(void *holder) {
     void *obj = Heap_VirtualAlloc(*(void **)holder, 0x8);
     if (obj == NULL) {
         goto null;
@@ -15,7 +15,7 @@ void *RectSpan_create(void *holder) {
     if (obj == NULL) {
         return obj;
     }
-    return RectSpan_clear(obj);
+    return TocChapterList_clear(obj);
 null:
     return NULL;
 }

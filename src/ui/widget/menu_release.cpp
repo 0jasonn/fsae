@@ -18,10 +18,10 @@ MenuWork *Menu_releaseBlocks(MenuWork *menu) {
     for (i = 0; i < 2; i++) {
         Ctrl_freeVirtualBlockB(&holder, *(void **)((u8 *)menu + 0x34c + i * 4));
     }
-    Ctrl_freeSpanBlock(&holder, *(void **)((u8 *)menu + 0x348));
+    TocChapterList_delete(&holder, *(void **)((u8 *)menu + 0x348));
     Ctrl_freeVirtualBlock(&holder, (s32)*(void **)((u8 *)menu + 0x35c));
-    Ctrl_freeBlock(&holder, *(void **)((u8 *)menu + 0x344));
-    Ctrl_freeBlock(&holder, *(void **)((u8 *)menu + 0x340));
+    ResPlayerPool_delete(&holder, *(void **)((u8 *)menu + 0x344));
+    ResPlayerPool_delete(&holder, *(void **)((u8 *)menu + 0x340));
     if (*(void **)((u8 *)menu + 0x14) != NULL) {
         Heap_VirtualFree(menu, *(void **)((u8 *)menu + 0x14));
     }

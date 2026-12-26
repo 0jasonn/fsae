@@ -4,16 +4,16 @@
 #include "ui/widget/ctrl_free_api.h"
 #include "engine/heap_vcall.h"
 
-// ctrl_free_2: function Ctrl_freeSpanBlock (0x020bc7ec), provisional name.
+// ctrl_free_2: function TocChapterList_delete (0x020bc7ec), provisional name.
 
-extern "C" void RectSpan_freeItems(void *self, void *holder);
+extern "C" void TocChapterList_release(void *self, void *holder);
 
-// Ctrl_freeSpanBlock(holder, block) (0x020bc7ec, provisional name): does nothing for a NULL block; otherwise frees the
-// items of block with RectSpan_freeItems(block, holder) and frees the block from the heap at the first word of holder
-void Ctrl_freeSpanBlock(void *holder, void *block) {
+// TocChapterList_delete(holder, block) (0x020bc7ec, provisional name): does nothing for a NULL block; otherwise frees the
+// items of block with TocChapterList_release(block, holder) and frees the block from the heap at the first word of holder
+void TocChapterList_delete(void *holder, void *block) {
     if (block == NULL) {
         return;
     }
-    RectSpan_freeItems(block, holder);
+    TocChapterList_release(block, holder);
     Heap_VirtualFree(*(void **)holder, block);
 }

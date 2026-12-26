@@ -5,110 +5,83 @@
 #include "global.h"
 #include "types.h"
 #include "ui/widget/rect_slot_api.h"
+#include "ui/widget/ui_element.h"
 
-// TODO(headers): this declaration of RectItem_clear differs from the shared one; see the header restructure report.
-extern "C" void RectItem_clear(void *self);
-// TODO(headers): this declaration of RectObjLink2_init differs from the shared one; see the header restructure report.
-extern "C" void *RectObjLink2_init(void *self);
+// TODO(headers): this declaration of TocChapter_clear differs from the shared one; see the header restructure report.
+extern "C" void TocChapter_clear(void *self);
+// TODO(headers): this declaration of UIPanel_init differs from the shared one; see the header restructure report.
+extern "C" void *UIPanel_init(void *self);
 
-// rect_slot: functions RectItem_allocArray (0x020b8e28), RectObjList_findHit2 (0x020b8e88), RectSlot_status (0x020b8ef8)
-// and RectSlot_init (0x020b8f0c), provisional names.
+// rect_slot: functions TocChapterList_allocItems (0x020b8e28), ManualTocPanel_findHitButton (0x020b8e88), TocChapter_getFirstSubPage (0x020b8ef8)
+// and ItemsPanel_init (0x020b8f0c), provisional names.
 
-extern u8 sliderVtable[];
+extern u8 itemsPanelVtable[];
 
-// Slot record: a RectObjF base (vtable, offsets, size, bounds, flags) plus the fields used here
-typedef struct RectSlot {
-    void *vtable;      // 0x00 (sliderVtable)
-    s16 offsetX;       // 0x04
-    s16 offsetY;       // 0x06
-    s16 sizeX;         // 0x08
-    s16 sizeY;         // 0x0a
-    s16 boundX;        // 0x0c
-    s16 boundY;        // 0x0e
-    u8 flags;          // 0x10
-    u8 unk_11[3];
-    void *children;      // 0x14
-    u16 childCount;        // 0x18
-    u8 unk_1a[2];
-    void *textSources;      // 0x1c
-    s16 itemCount;        // 0x20
-    s16 scaled;        // 0x22
-    s16 step;        // 0x24
-    s16 position;        // 0x26
-    s16 count;        // 0x28
-    s16 selectedIndex;        // 0x2a
-    s16 heldChild;        // 0x2c
-    s32 rows;        // 0x30
-    u8 unk_34[4];
-    s16 scroll;        // 0x38
-    s16 result;        // 0x3a
-    u8 enabled;         // 0x3c
-} RectSlot;
-
-// RectItem_allocArray(holder, count) (0x020b8e28, provisional name): allocates count items (at least one) from the heap
+// TocChapterList_allocItems(holder, count) (0x020b8e28, provisional name): allocates count items (at least one) from the heap
 // of holder, clears each one and returns the array, or NULL when the allocation fails
-RectItem *RectItem_allocArray(void *holder, u32 count) {
-    RectItem *items;
+TocChapter *TocChapterList_allocItems(void *holder, u32 count) {
+    TocChapter *items;
     u32 i;
     u32 n;
 
     n = (count == 0) ? 1 : count;
-    items = (RectItem *)Heap_VirtualAlloc(*(void **)holder, n * 0x18);
+    items = (TocChapter *)Heap_VirtualAlloc(*(void **)holder, n * 0x18);
     if (items == NULL) {
         return NULL;
     }
     for (i = 0; i < count; i++) {
-        RectItem *item = &items[i];
+        TocChapter *item = &items[i];
         if (item != NULL) {
-            RectItem_clear(item);
+            TocChapter_clear(item);
         }
     }
     return items;
 }
 
-// RectObjList_findHit2(items, count, pos) (0x020b8e88, provisional name): index of the first item that RectObj_hitTest
-// accepts at pos, or -1 when none does (the same code as RectObjList_findHit)
-s32 RectObjList_findHit2(void **items, s32 count, s16 *pos) {
+// ManualTocPanel_findHitButton(items, count, pos) (0x020b8e88, provisional name): index of the first item that UIElement_hitTest
+// accepts at pos, or -1 when none does (the same code as ScrollButton_findHit)
+s32 ManualTocPanel_findHitButton(void **items, s32 count, s16 *pos) {
     s16 point[2];
     s16 i;
 
     for (i = 0; i < count; i++) {
         point[0] = pos[0];
         point[1] = pos[1];
-        if (RectObj_hitTest(items[i], point) != FALSE) {
+        if (UIElement_hitTest(items[i], point) != FALSE) {
             return i;
         }
     }
     return -1;
 }
 
-// RectSlot_status(self) (0x020b8ef8, provisional name): -1 when the first word of self is set, otherwise 0
-extern "C" s32 RectSlot_status(RectSlot *self);
-s32 RectSlot_status(RectSlot *self) {
+// TocChapter_getFirstSubPage(self) (0x020b8ef8, provisional name): index of the first page of a chapter: -1, the page of the chapter
+// itself, when it has one, otherwise 0, the first sub page
+extern "C" s32 TocChapter_getFirstSubPage(TocChapter *self);
+s32 TocChapter_getFirstSubPage(TocChapter *self) {
     s32 status = 0;
-    if (self->vtable != NULL) {
+    if (self->pageName != NULL) {
         status = -1;
     }
     return status;
 }
 
-// RectSlot_init(self) (0x020b8f0c, provisional name): RectObjLink2_init, then the vtable sliderVtable, the offsets
+// ItemsPanel_init(self) (0x020b8f0c, provisional name): UIPanel_init, then the vtable itemsPanelVtable, the offsets
 // and flags of the slot (the two -1 halfwords at +0x2a and +0x2c, the byte at +0x3c set to 1). Returns self.
-extern "C" void *RectSlot_init(RectSlot *self);
-void *RectSlot_init(RectSlot *self) {
-    RectObjLink2_init(self);
-    self->vtable = sliderVtable;
+extern "C" void *ItemsPanel_init(ItemsPanel *self);
+void *ItemsPanel_init(ItemsPanel *self) {
+    UIPanel_init(self);
+    *(void **)self = itemsPanelVtable;
     self->textSources = NULL;
     self->itemCount = 0;
-    self->scaled = 0;
-    self->step = 0;
-    self->position = 0;
-    self->count = 0;
+    self->firstItem = 0;
+    self->rowCount = 0;
+    self->page = 0;
+    self->pageCount = 0;
     self->selectedIndex = -1;
     self->heldChild = -1;
     self->rows = 0;
-    self->scroll = 0;
-    self->result = 0;
+    self->scrollY = 0;
+    self->scrollTargetY = 0;
     self->enabled = 1;
     return self;
 }

@@ -8,7 +8,7 @@
 // Each one allocates its record from the heap in the first word of holder, returns NULL when the allocation fails and
 // otherwise returns the object initialised in place.
 
-void *CtrlItem_create(void *holder) {
+void *ManualTocPanel_create(void *holder) {
     void *obj = Heap_VirtualAlloc(*(void **)holder, 0xb0);
     if (obj == NULL) {
         goto null;
@@ -16,12 +16,12 @@ void *CtrlItem_create(void *holder) {
     if (obj == NULL) {
         return obj;
     }
-    return CtrlItem_init(obj);
+    return ManualTocPanel_init(obj);
 null:
     return NULL;
 }
 
-void *LobbyMsgObj_create(void *holder) {
+void *Page_create(void *holder) {
     void *obj = Heap_VirtualAlloc(*(void **)holder, 0x20);
     if (obj == NULL) {
         goto null;
@@ -29,12 +29,12 @@ void *LobbyMsgObj_create(void *holder) {
     if (obj == NULL) {
         return obj;
     }
-    return lobby_msgObj_init(obj);
+    return Page_init(obj);
 null:
     return NULL;
 }
 
-void *RectObjLink3_create(void *holder) {
+void *ScrollIndicator_create(void *holder) {
     void *obj = Heap_VirtualAlloc(*(void **)holder, 0x24);
     if (obj == NULL) {
         goto null;
@@ -42,12 +42,12 @@ void *RectObjLink3_create(void *holder) {
     if (obj == NULL) {
         return obj;
     }
-    return RectObjLink3_init((RectObjLink3 *)obj);
+    return ScrollIndicator_init((ScrollIndicator *)obj);
 null:
     return NULL;
 }
 
-void *RectSlot3_create(void *holder) {
+void *PageHeaderPanel_create(void *holder) {
     void *obj = Heap_VirtualAlloc(*(void **)holder, 0x24);
     if (obj == NULL) {
         goto null;
@@ -55,12 +55,12 @@ void *RectSlot3_create(void *holder) {
     if (obj == NULL) {
         return obj;
     }
-    return RectSlot3_init(obj);
+    return PageHeaderPanel_init(obj);
 null:
     return NULL;
 }
 
-void *UiObj_bcde4_create(void *holder) {
+void *ResPlayerPool_create(void *holder) {
     void *obj = Heap_VirtualAlloc(*(void **)holder, 0x3034);
     if (obj == NULL) {
         goto null;

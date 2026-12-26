@@ -4,10 +4,10 @@
 #include "ui/widget/ctrl_select.h"
 #include "ui/widget/ctrl_flags.h"
 
-// TODO(headers): this declaration of Ctrl_tryChange differs from the shared one; see the header restructure report.
-extern "C" s32 Ctrl_tryChange(void *obj, u8 *out);
-// TODO(headers): this declaration of Ctrl_updateAd differs from the shared one; see the header restructure report.
-extern "C" s32 Ctrl_updateAd(void *obj);
+// TODO(headers): this declaration of ManualTocPanel_tryToggleGuide differs from the shared one; see the header restructure report.
+extern "C" s32 ManualTocPanel_tryToggleGuide(void *obj, u8 *out);
+// TODO(headers): this declaration of ManualTocPanel_toggleList differs from the shared one; see the header restructure report.
+extern "C" s32 ManualTocPanel_toggleList(void *obj);
 
 // Functions in this file (provisional names, role not confirmed):
 //   Menu_DispatchKeys (Menu_DispatchKeys)
@@ -19,28 +19,28 @@ s32 Menu_DispatchKeys(MenuWork *menu) {
     s32 result;
     u16 keys;
 
-    if (Ctrl_isReady(menu->listCtrl) != 0) {
+    if (ManualTocPanel_isMoving(menu->listCtrl) != 0) {
         return 0;
     }
     result = 0;
     keys = *(u16 *)((u8 *)menu + 0x403a0);
     if (keys & 0x20) {
-        if (Ctrl_retreatSelection(menu->listCtrl) != 0) {
+        if (ManualTocPanel_selectPrev(menu->listCtrl) != 0) {
             Menu_SetCursorPos(menu);
             result = 1;
         }
     } else if (keys & 0x10) {
-        if (Ctrl_advanceSelection(menu->listCtrl) != 0) {
+        if (ManualTocPanel_selectNext(menu->listCtrl) != 0) {
             Menu_SetCursorPos(menu);
             result = 1;
         }
     } else if (keys & 0x4) {
-        result = Ctrl_tryChange(menu->listCtrl, &step);
+        result = ManualTocPanel_tryToggleGuide(menu->listCtrl, &step);
         if (result != 0) {
             Menu_Step(menu, step);
         }
     } else if (keys & 0x1) {
-        Menu_UpdateView(menu, Ctrl_updateAd(menu->listCtrl));
+        Menu_UpdateView(menu, ManualTocPanel_toggleList(menu->listCtrl));
         result = 1;
     } else if (keys & 0x8) {
         Menu_Finish(menu);
@@ -58,7 +58,7 @@ void Menu_Step(MenuWork *menu, s32 flag) {
         Menu_Begin(menu);
         return;
     }
-    result = Ctrl_getSliderIndexA(menu->listCtrl);
+    result = ManualTocPanel_getSelectedChapter(menu->listCtrl);
     if (result == -1) {
         return;
     }
@@ -67,7 +67,7 @@ void Menu_Step(MenuWork *menu, s32 flag) {
 
 // Marks the menu as finished (the flag at sub+0x621) and tells the object at 0x358.
 void Menu_Finish(MenuWork *menu) {
-    Ctrl_setCounterA(menu->listCtrl);
+    ManualTocPanel_pressCloseButton(menu->listCtrl);
     menu->sub.isFinished = 1;
 }
 

@@ -38,7 +38,7 @@ extern "C" void Menu_setupHardware(void *self, const void *param) {
     GX_DispOff();
     *(volatile u32 *)0x04001000 &= ~0x10000;
     Menu_ReadKeys(obj + 0x403a0);
-    Menu_StartTouch((TpSample *)(obj + 0x403a6));
+    Menu_StartTouch(((MenuWork *)obj)->sub.touchFilter.samples);
     GX_VBlankIntr(1);
     Menu_ClearVram(menu);
 }

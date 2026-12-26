@@ -7,7 +7,7 @@ typedef struct ResPlayerSlot {
     u8 unk_00[0x58];
 } ResPlayerSlot;
 
-// Players of one resource file and the OAM ring they draw into (0x3034 bytes, created by UiObj_bcde4_create)
+// Players of one resource file and the OAM ring they draw into (0x3034 bytes, created by ResPlayerPool_create)
 typedef struct ResPlayerPool {
     /* 0000 */ u32 menu;
     /* 0004 */ u32 cellFile;

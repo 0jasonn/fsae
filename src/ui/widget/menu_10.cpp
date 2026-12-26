@@ -3,11 +3,11 @@
 #include "ui/widget/menu.h"
 
 // Clears the nine cells (four halfwords each) and the three bytes and two halfwords after them.
-void Menu_ClearCells(MenuCellWork *work) {
+void Menu_ClearCells(TouchFilter *work) {
     s32 i;
 
-    work->touchedCount = 0;
-    work->untouchedCount = 0;
+    work->touchCount = 0;
+    work->releaseCount = 0;
     work->touching = 0;
     work->lastX = 0;
     work->lastY = 0;

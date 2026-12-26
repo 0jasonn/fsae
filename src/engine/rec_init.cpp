@@ -6,10 +6,10 @@
 #include "engine/rec_init_api.h"
 #include "sdk/std/std_string.h"
 
-// rec_init: function Rec_setName (0x020b7248), matching. data_02126bb4 is the vtable
+// rec_init: function Rec_setName (0x020b7248), matching. arcResourceAccessorVtable is the vtable
 // of the record, the name is a 0x7f byte string copied to +4, and flags are at +0x102 (halfword) and +0x104 (byte).
 
-extern u8 data_02126bb4[];
+extern u8 arcResourceAccessorVtable[];
 
 // Rec_setName(self, name) (0x020b7248, provisional name): marks the record at +0x104 and copies up to 0x7f bytes of the
 // name to +4

@@ -3,16 +3,11 @@
 #include "types.h"
 #include "ui/widget/menu.h"
 
-// ctrl_leaf: functions Ctrl_noopA (0x020bc1fc), Ctrl_lookupEntry (0x020bc51c), Ctrl_getFlagAdValue (0x020bc574) and
-// Table_getEntry58 (0x020bc260), provisional names. Each function is in its own unit (the addresses are not contiguous).
+// ctrl_leaf: functions ResPlayerPool_release (0x020bc1fc), Ctrl_lookupEntry (0x020bc51c), ManualTocPanel_getPageHeight (0x020bc574) and
+// ResPlayerPool_getPlayer (0x020bc260), provisional names. Each function is in its own unit (the addresses are not contiguous).
 
-typedef struct CtrlLeafFlags {
-    u8 unk_00[0xad];
-    u8 isListOpen;         // 0xad
-} CtrlLeafFlags;
-
-s32 Ctrl_getFlagAdValue(void *obj) {
-    CtrlLeafFlags *self = (CtrlLeafFlags *)obj;
+s32 ManualTocPanel_getPageHeight(void *obj) {
+    ManualTocPanel *self = (ManualTocPanel *)obj;
 
     s32 value = 0x94;
     if (self->isListOpen != 0) {

@@ -6,8 +6,8 @@
 #include "engine/entity.h"
 
 extern "C" {
-void Ctrl_initA(void *selfv, void *arg);
-void Ctrl_initB(void *selfv, void *arg);
+void ResPlayerPool_setupMain(void *selfv, void *arg);
+void ResPlayerPool_setupSub(void *selfv, void *arg);
 }
 
 #endif

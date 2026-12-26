@@ -6,7 +6,7 @@
 // Each one allocates its record from the heap in the first word of holder, returns NULL when the allocation fails and
 // otherwise returns the object initialised in place.
 
-void *UiObj_ba71c_create(void *holder) {
+void *ScrollButton_create(void *holder) {
     void *obj = Heap_VirtualAlloc(*(void **)holder, 0x24);
     if (obj == NULL) {
         goto null;
@@ -14,12 +14,12 @@ void *UiObj_ba71c_create(void *holder) {
     if (obj == NULL) {
         return obj;
     }
-    return RectHitObj_init(obj);
+    return ScrollButton_init(obj);
 null:
     return NULL;
 }
 
-void *RectObjLink2_create(void *holder) {
+void *UIPanel_create(void *holder) {
     void *obj = Heap_VirtualAlloc(*(void **)holder, 0x1c);
     if (obj == NULL) {
         goto null;
@@ -27,13 +27,13 @@ void *RectObjLink2_create(void *holder) {
     if (obj == NULL) {
         return obj;
     }
-    return RectObjLink2_initCopy(obj);
+    return UIPanel_initCopy(obj);
 null:
     return NULL;
 }
 
 // Provisional name. Allocate a rectangle and initialize it from local copies of its position and size.
-void *RectObj_createWithPos(void *holder, const s16 *position, const s16 *size) {
+void *UIElement_createWithRect(void *holder, const s16 *position, const s16 *size) {
     void *obj = Heap_VirtualAlloc(*(void **)holder, 0x14);
 
     if (obj == NULL) {
@@ -50,7 +50,7 @@ void *RectObj_createWithPos(void *holder, const s16 *position, const s16 *size) 
         sizeCopy[1] = ((volatile const s16 *)size)[1];
         positionCopy[0] = ((volatile const s16 *)position)[0];
         positionCopy[1] = ((volatile const s16 *)position)[1];
-        return RectObj_initWithPos((RectObj *)obj, (const s16 *)positionCopy, (const s16 *)sizeCopy);
+        return UIElement_initWithRect((UIElement *)obj, (const s16 *)positionCopy, (const s16 *)sizeCopy);
     }
 null:
     return NULL;
@@ -60,7 +60,7 @@ null:
 // Each one allocates its record from the heap in the first word of holder, returns NULL when the allocation fails and
 // otherwise returns the object initialised in place.
 
-void *RectSlot_create(void *holder) {
+void *ItemsPanel_create(void *holder) {
     void *obj = Heap_VirtualAlloc(*(void **)holder, 0x40);
     if (obj == NULL) {
         goto null;
@@ -68,7 +68,7 @@ void *RectSlot_create(void *holder) {
     if (obj == NULL) {
         return obj;
     }
-    return RectSlot_init(obj);
+    return ItemsPanel_init(obj);
 null:
     return NULL;
 }

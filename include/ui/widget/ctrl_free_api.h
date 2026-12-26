@@ -6,8 +6,8 @@
 #include "engine/entity.h"
 
 extern "C" {
-void Ctrl_freeBlock(void *holder, void *block);
-void Ctrl_freeSpanBlock(void *holder, void *block);
+void ResPlayerPool_delete(void *holder, void *block);
+void TocChapterList_delete(void *holder, void *block);
 }
 
 #endif

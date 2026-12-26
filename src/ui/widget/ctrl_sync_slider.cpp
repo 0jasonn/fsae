@@ -1,22 +1,22 @@
 #include "ui/widget/ctrl_select.h"
 
 // Refresh the second slider after the first slider's selected item changes.
-void Ctrl_setupSliderB(void *selfv) {
-    CtrlSelectObj *self = (CtrlSelectObj *)selfv;
+void ManualTocPanel_setupSubPages(void *selfv) {
+    ManualTocPanel *self = (ManualTocPanel *)selfv;
     s32 count = 0;
     s32 reset = 0;
-    s16 index = self->sliderA->index;
+    s16 index = self->chapters->selectedIndex;
 
     if (index != -1) {
-        CtrlRingItem *item = self->itemList->items + index;
+        TocChapter *item = self->itemList->items + index;
         count = item->count;
         if (count && !item->pageName) {
             reset = 1;
         }
     }
-    Slider_setupItems(self->sliderB, count);
-    Ctrl_drawVisibleItems(self);
+    ItemsPanel_setItemCount(self->subPages, count);
+    ManualTocPanel_drawSubPages(self);
     if (reset) {
-        Ctrl_setSliderIndexB(self, 0);
+        ManualTocPanel_selectSubPage(self, 0);
     }
 }

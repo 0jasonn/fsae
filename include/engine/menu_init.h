@@ -6,7 +6,7 @@
 
 void Menu_ClearPair(u32 *pair);
 void Menu_ClearList(MenuList *list);
-void Menu_ClearCells(MenuCellWork *cells);
+void Menu_ClearCells(TouchFilter *cells);
 
 extern "C" {
 void Obj_initVtableC(void *object);

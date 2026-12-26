@@ -25,7 +25,7 @@ u8 *Menu_InitState(u8 *self) {
     *(u16 *)(self + 0x403a0) = 0;
     *(u16 *)(self + 0x403a2) = 0;
     *(u16 *)(self + 0x403a4) = 0;
-    Menu_ClearCells((MenuCellWork *)(self + 0x403a6));
+    Menu_ClearCells(&((MenuWork *)self)->sub.touchFilter);
     Obj_initVtableC(self + 0x403f8);
     Obj_initVtableC(self + 0x40500);
     *(s32 *)(self + 0x40608) = 0;

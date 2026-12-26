@@ -4,7 +4,7 @@
 #include "ui/widget/ctrl_flags.h"
 
 extern "C" {
-void RectObjPair_setHitFlags(void *obj, u8 first, u8 second);
+void ScrollButton_setPressed(void *obj, u8 first, u8 second);
 }
 
 // Handle pressed or held vertical-scroll input; state names follow the provisional menu model.
@@ -15,7 +15,7 @@ extern "C" s32 Menu_HandleScrollKeys(MenuWork *menu) {
     s32 state;
     u16 keys;
 
-    if (Ctrl_isReady(menu->listCtrl) != 0) {
+    if (ManualTocPanel_isMoving(menu->listCtrl) != 0) {
         return 0;
     }
 
@@ -34,7 +34,7 @@ extern "C" s32 Menu_HandleScrollKeys(MenuWork *menu) {
             if (MenuList_scrollByKeys(&menu->sub.list, up, down) != 0) {
                 menu->sub.state = 4;
                 handled = 1;
-                RectObjPair_setHitFlags(menu->scrollButtons, up, down);
+                ScrollButton_setPressed(menu->scrollButtons, up, down);
                 menu->sub.list.scrollStarted = 1;
             } else {
                 Menu_AcquirePoolEntry((u8 *)menu + 0xfc, 5, 0x80);
@@ -52,7 +52,7 @@ extern "C" s32 Menu_HandleScrollKeys(MenuWork *menu) {
             MenuList_scrollByKeys(&menu->sub.list, up, down);
         } else {
             menu->sub.state = 0;
-            RectObjPair_setHitFlags(menu->scrollButtons, 0, 0);
+            ScrollButton_setPressed(menu->scrollButtons, 0, 0);
         }
     }
     return handled;

@@ -6,7 +6,7 @@
 #include "engine/entity.h"
 
 extern "C" {
-void *Window_getSubClassInfo(void);
+void *TextBox_getClassInfo(void);
 }
 
 #endif

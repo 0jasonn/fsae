@@ -44,7 +44,7 @@ BOOL Knife_Message_selectionDialog_update_move(void *self);
 void Knife_Single_SinglePlay_ChangeFormationNoDirect(void *self, struct PL_WORK_ *player0, struct PL_WORK_ *player1);
 void nameEntryUIView_setRowCursor(void *self);
 void nameEntryUIView_entryCheck(void *self);
-void Slider_setupItems(void *slider, s32 count);
+void ItemsPanel_setItemCount(void *slider, s32 count);
 u8 *Str_Copy(u8 *dst, const u8 *src);
 u8 *Str_CopyN(u8 *dst, const u8 *src, u32 count);
 s32 raise(s32 slot);
@@ -76,11 +76,11 @@ s32 TextBox_getHorizontalAlignment(void *self);
 s32 TextBox_getVerticalAlignment(void *self);
 s32 TextBox_getAlignment(void *self);
 void *LoadBlzFile(const char *path, void *heap, s32 align, u32 *outSize); // LoadBlzFile: returns the raw heap block
-void RectObjList_deleteItem(void *holder, void *obj);
-void *RectHitObj_init(void *self);
-void Ctrl_refreshItemRing(void *self);
-void CtrlSelect_updateMoveFlags(void *self);
-void Ctrl_selectCurrentItem(void *self, s32 flag);
+void UIPanel_deleteChild(void *holder, void *obj);
+void *ScrollButton_init(void *self);
+void ManualTocPanel_drawChapters(void *self);
+void ManualTocPanel_updatePrevNext(void *self);
+void ManualTocPanel_moveCursor(void *self, s32 flag);
 void Menu_setupHardware(void *self, const void *setup);
 void Menu_Create(void *self, void *bufA, s32 bufB, s32 arg5, u16 arg6);
 s32 SndState_AcquireWaveArc(s32 index, u32 flags, void *record, s32 flag, void **out);
@@ -160,8 +160,8 @@ void func_0208a240(Entity *e, u16 kind, u16 x, u16 y); // thumb label, no origin
 int func_0208b668(Entity *e);
 u8 ObjGetDir2(Entity *e, Entity *target, s32 a, s32 b); // 0x0204fdfc, unmangled
 void func_0208a224(Entity *e, u32 a, s32 x, s32 y); // thumb, 0x0208a224
-void Ctrl_drawVisibleItems(void *self);
-void Ctrl_setupSliderB(void *self);
+void ManualTocPanel_drawSubPages(void *self);
+void ManualTocPanel_setupSubPages(void *self);
 s32 Menu_FindLangTable(void *out, void *name, void *source); // menu_lang_table.cpp
 #ifdef __cplusplus
 }

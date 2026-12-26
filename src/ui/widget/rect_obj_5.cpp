@@ -1,40 +1,40 @@
 #include "engine/functions.h"
 #include "global.h"
 #include "types.h"
-#include "ui/widget/rect_obj_view.h"
+#include "ui/widget/ui_element.h"
 
-// rect_obj_5: functions RectObjLink_callB (0x020b8004), RectObjLink2_init (0x020b8020) and RectObjLink2_initCopy
-// (0x020b804c), all matching. RectObjLink_callA (0x020b7fec) is parked in scratch/agentF/nonmatching.
-// rectObjLink2Vtable is the vtable of RectObjLink2.
+// rect_obj_5: functions UIStatic_advance (0x020b8004), UIPanel_init (0x020b8020) and UIPanel_initCopy
+// (0x020b804c), all matching. UIStatic_seek (0x020b7fec) is parked in scratch/agentF/nonmatching.
+// uiPanelVtable is the vtable of UIPanel.
 
-extern u8 rectObjLink2Vtable[];
+extern u8 uiPanelVtable[];
 
-extern "C" void RectObj_init(RectObjF *self);
-extern "C" void Table_setValueA(void *arg, s32 value, s32 scale);
+extern "C" void UIElement_init(UIElement *self);
+extern "C" void ResPlayerPool_advance(void *arg, s32 value, s32 scale);
 
-// RectObjLink_callB(self, arg) (0x020b8004, provisional name): Table_setValueA(arg, field at +0x14, 0x1000)
-extern "C" void RectObjLink_callB(RectObjF *self, void *arg);
-void RectObjLink_callB(RectObjF *self, void *arg) {
-    Table_setValueA(arg, self->slotIndex, 0x1000);
+// UIStatic_advance(self, arg) (0x020b8004, provisional name): ResPlayerPool_advance(arg, field at +0x14, 0x1000)
+extern "C" void UIStatic_advance(UIStatic *self, void *arg);
+void UIStatic_advance(UIStatic *self, void *arg) {
+    ResPlayerPool_advance(arg, self->cellSlot, 0x1000);
 }
 
-// RectObjLink2_init(self) (0x020b8020, provisional name): RectObj_init with the vtable rectObjLink2Vtable, the field at +0x14
+// UIPanel_init(self) (0x020b8020, provisional name): UIElement_init with the vtable uiPanelVtable, the field at +0x14
 // and the halfword at +0x18 cleared. Returns self.
-extern "C" void *RectObjLink2_init(RectObjF *self);
-void *RectObjLink2_init(RectObjF *self) {
-    RectObj_init(self);
-    self->vtable = rectObjLink2Vtable;
-    self->slotIndex = 0;
-    self->count = 0;
+extern "C" void *UIPanel_init(UIPanel *self);
+void *UIPanel_init(UIPanel *self) {
+    UIElement_init(self);
+    *(void **)self = uiPanelVtable;
+    self->children = 0;
+    self->childCount = 0;
     return self;
 }
 
-// RectObjLink2_initCopy(self) (0x020b804c, provisional name): the same code as RectObjLink2_init (a second copy)
-extern "C" void *RectObjLink2_initCopy(RectObjF *self);
-void *RectObjLink2_initCopy(RectObjF *self) {
-    RectObj_init(self);
-    self->vtable = rectObjLink2Vtable;
-    self->slotIndex = 0;
-    self->count = 0;
+// UIPanel_initCopy(self) (0x020b804c, provisional name): the same code as UIPanel_init (a second copy)
+extern "C" void *UIPanel_initCopy(UIPanel *self);
+void *UIPanel_initCopy(UIPanel *self) {
+    UIElement_init(self);
+    *(void **)self = uiPanelVtable;
+    self->children = 0;
+    self->childCount = 0;
     return self;
 }

@@ -1,31 +1,17 @@
 #include "types.h"
 #include "ui/widget/ctrl_touch.h"
 #include "ui/widget/menu.h"
-#include "ui/widget/rect_flags.h"
 #include "ui/widget/rect_list.h"
+#include "ui/widget/ui_element.h"
 
-typedef struct RectHitItem {
-    u8 unk_00[0x10];
-    RectFlagBits flags;
-} RectHitItem;
-
-typedef struct RectHitList {
-    void *vtable;
-    u8 unk_04[0xc];
-    RectFlagBits flags;
-    RectHitItem **items;
-    u16 count;
-    s16 hitIndex;
-} RectHitList;
-
-// RectObjList_handleInput(obj, event, input) (0x020b8554, provisional name): tracks the pressed item. While the pen is down
+// ScrollButton_handleInput(obj, event, input) (0x020b8554, provisional name): tracks the pressed item. While the pen is down
 // the event reports which of the two items it is on; the release clears the hit flag. Returns TRUE when it was handled.
-s32 RectObjList_handleInput(void *obj, MenuEventB *event, const MenuInput *input) {
-    RectHitList *self = (RectHitList *)obj;
+s32 ScrollButton_handleInput(void *obj, MenuEventB *event, const MenuInput *input) {
+    ScrollButton *self = (ScrollButton *)obj;
     BOOL ret = FALSE;
     s32 index;
 
-    if (self->flags.frozen) {
+    if (self->bits.hidden) {
         return ret;
     }
     event->kind = 0;
@@ -34,32 +20,32 @@ s32 RectObjList_handleInput(void *obj, MenuEventB *event, const MenuInput *input
             s16 searchPos[2];
             searchPos[0] = input->x;
             searchPos[1] = input->y;
-            index = RectObjList_findHit((void **)self->items, self->count, searchPos);
+            index = ScrollButton_findHit((void **)self->children, self->childCount, searchPos);
             if (index != -1) {
                 ret = TRUE;
-                if (!self->items[index]->flags.unk_bit1) {
-                    self->hitIndex = index;
+                if (!self->children[index]->bits.disabled) {
+                    self->pressedIndex = index;
                 }
             }
         }
-        if (self->hitIndex != -1) {
+        if (self->pressedIndex != -1) {
             ret = TRUE;
-            if (!self->items[self->hitIndex]->flags.unk_bit1) {
+            if (!self->children[self->pressedIndex]->bits.disabled) {
                 s16 testPos[2];
                 testPos[0] = input->x;
                 testPos[1] = input->y;
-                RectObj_updateHitFlag(self->items[self->hitIndex], testPos);
-                if (self->items[self->hitIndex]->flags.hit) {
+                UIElement_updatePressed(self->children[self->pressedIndex], testPos);
+                if (self->children[self->pressedIndex]->bits.pressed) {
                     event->kind = 1;
-                    event->a = (self->hitIndex == 1);
-                    event->b = (self->hitIndex == 0);
+                    event->a = (self->pressedIndex == 1);
+                    event->b = (self->pressedIndex == 0);
                 }
             }
         }
     } else {
-        if (input->released && self->hitIndex != -1) {
-            ((RectHitItem *)self->items[self->hitIndex])->flags.hit = FALSE;
-            self->hitIndex = -1;
+        if (input->released && self->pressedIndex != -1) {
+            self->children[self->pressedIndex]->bits.pressed = FALSE;
+            self->pressedIndex = -1;
             ret = TRUE;
         }
     }

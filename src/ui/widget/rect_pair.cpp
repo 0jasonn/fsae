@@ -1,59 +1,41 @@
 #include "engine/functions.h"
 #include "global.h"
 #include "types.h"
-#include "ui/widget/rect_obj_view.h"
+#include "ui/widget/ui_element.h"
 
-// rect_pair: functions RectObjPair_setHitFlags (0x020b86b8), RectObjPair_updateFlags (0x020b86f4) and
-// RectObjPair_countDownBoth (0x020b8760). The pair keeps its two children at +0x14 (child 0 at +0, child 1 at +4).
+// rect_pair: functions ScrollButton_setPressed (0x020b86b8), ScrollButton_setScroll (0x020b86f4) and
+// ScrollButton_countDown (0x020b8760). Child 0 scrolls down and child 1 up.
 
-// Child of a pair: the RectObjF fields, the flag byte as bits (RectFlagBits) at +0x10
-typedef struct RectPairChild {
-    void *vtable;          // 0x00
-    u8 unk_04[0xc];
-    RectFlagBits flags;    // 0x10
-} RectPairChild;
+extern "C" void ObjButton_countDown(void *self);
 
-// Pair of children (see rect_item.cpp for the fields at +0x14 to +0x1e)
-typedef struct RectPair {
-    u8 unk_00[0x14];
-    RectPairChild **children; // 0x14
-    u8 unk_18[2];
-    s16 limit;             // 0x1a
-    s16 offset;            // 0x1c
-    s16 value;             // 0x1e
-    s16 scrollY;            // 0x20
-} RectPair;
-
-extern "C" void RectObjList_countDown(void *self);
-
-// RectObjPair_setHitFlags(self, first, second) (0x020b86b8, provisional name): the hit bit of child 1 is set from first
+// ScrollButton_setPressed(self, first, second) (0x020b86b8, provisional name): the hit bit of child 1 is set from first
 // and the hit bit of child 0 from second (bit 0 of each argument)
-extern "C" void RectObjPair_setHitFlags(RectPair *self, u8 first, u8 second);
-void RectObjPair_setHitFlags(RectPair *self, u8 first, u8 second) {
-    RectPairChild *child;
+extern "C" void ScrollButton_setPressed(ScrollButton *self, u8 first, u8 second);
+void ScrollButton_setPressed(ScrollButton *self, u8 first, u8 second) {
+    UIElement *child;
 
     child = self->children[1];
-    child->flags.hit = first;
+    child->bits.pressed = first;
     child = self->children[0];
-    child->flags.hit = second;
+    child->bits.pressed = second;
 }
 
-// RectObjPair_updateFlags(self, value) (0x020b86f4, provisional name): stores value at +0x20, then the unk_bit1 bit of
+// ScrollButton_setScroll(self, value) (0x020b86f4, provisional name): stores value at +0x20, then the unk_bit1 bit of
 // child 1 is set when value is not positive and the one of child 0 when value + value at +0x1e is at least the limit
-extern "C" void RectObjPair_updateFlags(RectPair *self, s32 value);
-void RectObjPair_updateFlags(RectPair *self, s32 value) {
-    RectPairChild *child;
+extern "C" void ScrollButton_setScroll(ScrollButton *self, s32 value);
+void ScrollButton_setScroll(ScrollButton *self, s32 value) {
+    UIElement *child;
 
     self->scrollY = value;
     child = self->children[1];
-    child->flags.unk_bit1 = (self->scrollY <= 0);
+    child->bits.disabled = (self->scrollY <= 0);
     child = self->children[0];
-    child->flags.unk_bit1 = (self->scrollY + self->value >= self->offset);
+    child->bits.disabled = (self->scrollY + self->viewHeight >= self->contentHeight);
 }
 
-// RectObjPair_countDownBoth(self) (0x020b8760, provisional name): counts down both children (child 1 first)
-extern "C" void RectObjPair_countDownBoth(RectPair *self);
-void RectObjPair_countDownBoth(RectPair *self) {
-    RectObjList_countDown(self->children[1]);
-    RectObjList_countDown(self->children[0]);
+// ScrollButton_countDown(self) (0x020b8760, provisional name): counts down both children (child 1 first)
+extern "C" void ScrollButton_countDown(ScrollButton *self);
+void ScrollButton_countDown(ScrollButton *self) {
+    ObjButton_countDown(self->children[1]);
+    ObjButton_countDown(self->children[0]);
 }

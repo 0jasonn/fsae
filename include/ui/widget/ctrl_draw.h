@@ -6,7 +6,7 @@
 #include "knife/message/tcl_layout.h"
 #include "ui/widget/ctrl_scroll.h"
 
-// Text canvas that the Ctrl rows draw into: the canvas and its operations table
+// Text canvas that the table of contents rows draw into: the canvas and its operations table
 // are initialized by Record_InitShape; the drawer's renderer points to the canvas.
 typedef struct TclCanvas {
     /* 00 */ NNSG2dCharCanvas canvas;
@@ -24,7 +24,7 @@ typedef struct TclFontRef {
     TclFontInfo *info;
 } TclFontRef;
 
-// Pool at +0x1c of the Ctrl panels: the character source of the rows is at +4
+// Pool at +0x1c of the table of contents panels: the character source of the rows is at +4
 typedef struct CtrlSourcePool {
     void *unk_00;
     TclTextSource *source;
@@ -33,7 +33,7 @@ typedef struct CtrlSourcePool {
 extern "C" {
 // Builds a canvas over a tile map area in main (second = 0) or sub VRAM: tile position, tile size, character source
 // and character spacing
-void Ctrl_drawListRows(CtrlPanel *slider, const CtrlItemEntry *entries, s32 count, s16 start);
+void ItemsPanel_drawSubPageRows(ItemsPanel *slider, const CtrlItemEntry *entries, s32 count, s16 start);
 TclCanvas *TclCanvas_initObj(TclCanvas *self, s32 second, s16 *tilePos, const s16 *tileSize, TclTextSource *source, s16 spacing);
 }
 

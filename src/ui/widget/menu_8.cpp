@@ -60,7 +60,7 @@ void Menu_UpdateView(MenuWork *menu, s32 flag) {
     pos[0] = view->posX;
     pos[1] = value / 2 + 0x12;
     view->SetPos(pos);
-    RectObjPair_setOffsets(menu->subScrollArrows, value);
+    ScrollIndicator_setHeight(menu->subScrollArrows, value);
 }
 
 // Reads the rectangle (x, y, width, height) of the screen area into rect.

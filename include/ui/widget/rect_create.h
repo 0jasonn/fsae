@@ -5,15 +5,15 @@
 
 #include "types.h"
 #include "engine/heap_vcall.h"
+#include "ui/widget/ui_element.h"
 
-struct RectObjLink3;
 extern "C" {
-void *RectObjList_init2(void *self);
-void *RectObjLink_initCopy(void *self);
-void *RectObjLink2_init(void *self);
-void *RectObjLink3_init(RectObjLink3 *self);
-void *RectSlot2_init(void *self);
-void *RectObjList_create(void *holder);
+void *ObjButton_initCopy(void *self);
+void *UIStatic_initCopy(void *self);
+void *UIPanel_init(void *self);
+void *ScrollIndicator_init(ScrollIndicator *self);
+void *ManualButton_init(void *self);
+void *ObjButton_create(void *holder);
 }
 
 #endif

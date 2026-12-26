@@ -6,7 +6,7 @@
 #include "engine/entity.h"
 
 extern "C" {
-s32 RectObjList_findHit2(void **items, s32 count, s16 *pos);
+s32 ManualTocPanel_findHitButton(void **items, s32 count, s16 *pos);
 }
 
 #endif

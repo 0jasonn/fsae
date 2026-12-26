@@ -4,7 +4,7 @@
 #include "engine/entity.h"
 
 extern "C" {
-void Ctrl_setFlagAndUpdate(void *self, s32 value);
+void ManualTocPanel_setListOpen(void *self, s32 value);
 }
 
 #endif

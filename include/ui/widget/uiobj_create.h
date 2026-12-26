@@ -9,24 +9,24 @@
 
 extern "C" {
 
-void RectObj_init(void *self);
-void *RectObjLink2_initCopy(void *self);
-void *RectSlot_init(void *self);
-void *CtrlItem_init(void *self);
-void *lobby_msgObj_init(void *self);
-void *RectSlot3_init(void *self);
-void *RectSpan_clear(void *self);
+void UIElement_init(void *self);
+void *UIPanel_initCopy(void *self);
+void *ItemsPanel_init(void *self);
+void *ManualTocPanel_init(void *self);
+void *Page_init(void *self);
+void *PageHeaderPanel_init(void *self);
+void *TocChapterList_clear(void *self);
 
-void *UiObj_ba71c_create(void *holder);
-void *RectObjLink2_create(void *holder);
-void *RectObj_createWithPos(void *holder, const s16 *position, const s16 *size);
-void *RectSlot_create(void *holder);
-void *CtrlItem_create(void *holder);
-void *LobbyMsgObj_create(void *holder);
-void *RectObjLink3_create(void *holder);
-void *RectSlot3_create(void *holder);
-void *UiObj_bcde4_create(void *holder);
-void *RectSpan_create(void *holder);
+void *ScrollButton_create(void *holder);
+void *UIPanel_create(void *holder);
+void *UIElement_createWithRect(void *holder, const s16 *position, const s16 *size);
+void *ItemsPanel_create(void *holder);
+void *ManualTocPanel_create(void *holder);
+void *Page_create(void *holder);
+void *ScrollIndicator_create(void *holder);
+void *PageHeaderPanel_create(void *holder);
+void *ResPlayerPool_create(void *holder);
+void *TocChapterList_create(void *holder);
 }
 
 #endif
