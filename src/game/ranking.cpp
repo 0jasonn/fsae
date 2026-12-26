@@ -111,7 +111,7 @@ void make_cockpit(void) {
 }
 
 // calc_result() (0x020553d4): computes each player's ranking value, sqrt(score) * player's count / score (score in
-// gameState, counts in gameState.playerCounters), into effectState.rankValues; all four are 0 when the score is 0.
+// gameState, counts in gameState.rupees), into effectState.rankValues; all four are 0 when the score is 0.
 // The wireless and single-cart arms compute the same thing; they are kept apart (the ROM has two copies), the cast
 // in the second arm stops mwcc from merging them.
 void calc_result(void) {
@@ -127,15 +127,15 @@ void calc_result(void) {
     }
     root = (u32)(FX_Sqrt(gameState.score << 12) << 4) >> 16;
     if (KnifeApp_isWirelessMode(KnifeApp_getInstance()) == 0) {
-        values[0] = root * gameState.playerCounters[0] / gameState.score;
-        values[1] = root * gameState.playerCounters[1] / gameState.score;
-        values[2] = root * gameState.playerCounters[2] / gameState.score;
-        values[3] = root * gameState.playerCounters[3] / gameState.score;
+        values[0] = root * gameState.rupees[0] / gameState.score;
+        values[1] = root * gameState.rupees[1] / gameState.score;
+        values[2] = root * gameState.rupees[2] / gameState.score;
+        values[3] = root * gameState.rupees[3] / gameState.score;
     } else {
-        values[0] = root * gameState.playerCounters[0] / (u32)gameState.score;
-        values[1] = root * gameState.playerCounters[1] / (u32)gameState.score;
-        values[2] = root * gameState.playerCounters[2] / (u32)gameState.score;
-        values[3] = root * gameState.playerCounters[3] / (u32)gameState.score;
+        values[0] = root * gameState.rupees[0] / (u32)gameState.score;
+        values[1] = root * gameState.rupees[1] / (u32)gameState.score;
+        values[2] = root * gameState.rupees[2] / (u32)gameState.score;
+        values[3] = root * gameState.rupees[3] / (u32)gameState.score;
     }
 }
 

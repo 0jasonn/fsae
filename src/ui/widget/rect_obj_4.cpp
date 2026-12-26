@@ -75,8 +75,8 @@ void UIElement_calcTopLeft(s16 *out, UIElement *self) {
 
 // UIStatic_init(self) (0x020b7f28, provisional name): UIElement_init with the vtable uiStaticVtable and the field
 // at +0x14 set to -1. Returns self.
-extern "C" void *UIStatic_init(UIStatic *self);
-void *UIStatic_init(UIStatic *self) {
+void *UIStatic_init(void *selfv) {
+    UIStatic *self = (UIStatic *)selfv;
     UIElement_init(self);
     *(void **)self = uiStaticVtable;
     self->cellSlot = -1;
@@ -94,8 +94,8 @@ void *UIStatic_initCopy(UIStatic *self) {
 
 // UIStatic_setup(self, pos, size, value) (0x020b7f78, provisional name): offset from pos, size from size and
 // the field at +0x14 from value
-extern "C" void UIStatic_setup(UIStatic *self, s16 *pos, s16 *size, s32 value);
-void UIStatic_setup(UIStatic *self, s16 *pos, s16 *size, s32 value) {
+void UIStatic_setup(void *selfv, s16 *pos, s16 *size, s32 value) {
+    UIStatic *self = (UIStatic *)selfv;
     self->offsetX = pos[0];
     self->offsetY = pos[1];
     self->sizeX = size[0];

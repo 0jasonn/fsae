@@ -5,6 +5,7 @@
 #include "ui/widget/tile_file_header.h"
 #include "engine/heap_vcall.h"
 #include "ui/widget/ui_element.h"
+#include "ui/widget/uiobj_create.h"
 
 // rect_item_2: functions TocChapter_init (0x020b8a5c), TocChapter_allocSubTitles (0x020b8b68), TocChapter_allocSubPageNames (0x020b8bb4), TocChapterList_clear
 // (0x020b8c00), TocChapterList_release (0x020b8c10), TocChapterList_freeItems (0x020b8c2c) TocChapterList_load (0x020b8c78) and
@@ -85,10 +86,12 @@ void **TocChapter_allocSubPageNames(void *holder, s32 count) {
 }
 
 // TocChapterList_clear(self) (0x020b8c00, provisional name)
-extern "C" void TocChapterList_clear(TocChapterList *self);
-void TocChapterList_clear(TocChapterList *self) {
+void *TocChapterList_clear(void *selfv) {
+    TocChapterList *self = (TocChapterList *)selfv;
+
     self->items = NULL;
     self->count = 0;
+    return self;
 }
 
 // TocChapterList_release(self, holder) (0x020b8c10, provisional name): frees the items of the span (tail call)
@@ -112,18 +115,17 @@ void TocChapterList_freeItems(void *holder, TocChapter *items, s32 count) {
     Heap_VirtualFree(*(void **)holder, items);
 }
 
-// TocChapterList_load(self, arg, obj, value) (0x020b8c78, provisional name): calls slot 3 of obj with the tag
-// 'cmtn' and arg, and when that returns a value, forwards it to TocChapterList_parse with value
+// TocChapterList_load(self, arg, obj, holder) (0x020b8c78, provisional name): calls slot 3 of obj with the tag
+// 'cmtn' and arg, and when that returns a value, forwards it to TocChapterList_parse with holder
 extern "C" s32 TocChapterList_parse(TocChapterList *self, void *result, s32 value);
-extern "C" s32 TocChapterList_load(TocChapterList *self, void *arg, void *obj, s32 value);
-s32 TocChapterList_load(TocChapterList *self, void *arg, void *obj, s32 value) {
+s32 TocChapterList_load(TocChapterList *self, void *arg, void *obj, void *holder) {
     s32 result;
 
     result = ((s32 (*)(void *, s32, void *))(((void **)(*(void **)obj))[3]))(obj, 0x6e746d63, arg);
     if (result == 0) {
         return 0;
     }
-    return TocChapterList_parse(self, (void *)result, value);
+    return TocChapterList_parse(self, (void *)result, (s32)holder);
 }
 
 static inline u32 BlockTag(const s8 *tag) {

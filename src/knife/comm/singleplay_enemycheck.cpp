@@ -1,10 +1,10 @@
+#define SINGLE_PLAY_TUNING_CONST // the table without const, see knife/comm/singleplay_tuning.h
 #include "engine/obj_list.h"
 #include "actor/enemy/em30.h"
 #include "knife/comm/singleplay_enemycheck.h"
 #include "game/mathutil.h"
 #include "knife/comm/singleplay_tuning.h"
 
-// TODO(headers): this declaration of singlePlayTuning differs from the shared one; see the header restructure report.
 extern const s16 singlePlayFacingOffsetsX[];   // s16 x offset per facing
 extern const s16 singlePlayFacingOffsets[];   // (x, y) s16 offset pairs per facing
 
@@ -86,8 +86,8 @@ BOOL Knife_Single_SinglePlay_UpdateEnemyCheck(void *self, SpWorkPair *pair) {
                 node = (Entity *)objListHeads[4].next;
                 while (node != (Entity *)&objListHeads[4]) {
                     if (node->objId == 0x30 && node->type == 0 && Em30CheckAttack(node)) {
-                        if (abs_s32(node->x.HALF.HI - pair->entity0->x.HALF.HI) <= *(s16 *)(singlePlayTuning + 0x26) &&
-                            abs_s32(node->y.HALF.HI - pair->entity0->y.HALF.HI) <= *(s16 *)(singlePlayTuning + 0x24)) {
+                        if (abs_s32(node->x.HALF.HI - pair->entity0->x.HALF.HI) <= singlePlayTuning->em30RangeX &&
+                            abs_s32(node->y.HALF.HI - pair->entity0->y.HALF.HI) <= singlePlayTuning->em30RangeY) {
                             color = Em30GetRightColor(node);
                             found = 1;
                             work->partnerState = (work->contNo == color) ? 0xe : 0xd;

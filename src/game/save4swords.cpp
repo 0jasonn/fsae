@@ -77,7 +77,7 @@ s32 Save4Swords(u8 slot) {
     save->b05 = gs->fieldBits;
     save->h06 = gs->counter;
     if (KnifeApp_isWirelessMode(KnifeApp_getInstance()) != 0) {
-        save->w18 += gameState.playerCounters[slot];
+        save->w18 += gameState.rupees[slot];
     } else {
         save->w18 += gameState.score;
     }
@@ -89,8 +89,8 @@ s32 Save4Swords(u8 slot) {
     if (save->bestScore < gameState.score) {
         save->bestScore = gameState.score;
     }
-    if (save->bestCount < gameState.playerCounters[slot]) {
-        save->bestCount = gameState.playerCounters[slot];
+    if (save->bestCount < gameState.rupees[slot]) {
+        save->bestCount = gameState.rupees[slot];
     }
     if (save->w18 >= 30000) {
         gameState.slots[slot].flags |= 0x1000;

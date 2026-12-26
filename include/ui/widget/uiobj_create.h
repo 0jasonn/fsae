@@ -27,6 +27,7 @@ void *ScrollIndicator_create(void *holder);
 void *PageHeaderPanel_create(void *holder);
 void *ResPlayerPool_create(void *holder);
 void *TocChapterList_create(void *holder);
+s32 TocChapterList_load(struct TocChapterList *self, void *arg, void *obj, void *holder); // rect_item_2.cpp
 }
 
 #endif

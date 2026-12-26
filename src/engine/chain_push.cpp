@@ -3,11 +3,13 @@
 #include "global.h"
 #include "types.h"
 
-// Chain_Push(a, b, node) (0x0200c574): links node in front of the chain at __global_destructor_chain. The first argument goes to
-// the arg word and the second to the callback word of the node.
-void Chain_Push(u32 a, u32 b, ChainNode *node) {
+// __register_global_object(object, destructor, node) (0x0200c574, C++ runtime): links node in front of the
+// chain at __global_destructor_chain, with the object and its destructor.
+void __register_global_object(void *object, void *destructor, void *nodePtr) {
+    ChainNode *node = (ChainNode *)nodePtr;
+
     node->next = __global_destructor_chain;
-    node->callback = b;
-    node->arg = a;
+    node->callback = (u32)destructor;
+    node->arg = (u32)object;
     __global_destructor_chain = node;
 }

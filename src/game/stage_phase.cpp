@@ -24,7 +24,7 @@ BOOL GameState_UpdatePhase(void) {
         }
         if (gameState.phaseFlags & 0x20) {
             for (i = 0; i < 4; i++) {
-                gameState.playerCounters[i] = zero;
+                gameState.rupees[i] = zero;
                 gameState.kakeraCount[i] = zero;
                 gameState.heldItems[i] = 9;
                 gameState.health[i] = 0x28;

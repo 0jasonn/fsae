@@ -10,10 +10,7 @@ extern "C" void ManualTocPanel_selectChapter(void *self, s32 value);
 // ManualTocPanel_setChapters(self, list) (0x020ba948, provisional name): stores list at +0x14, sets up slider A for its count, then
 // resets slider A to index 0 and calls ManualTocPanel_moveCursor when the list is not empty, otherwise calls ManualTocPanel_setupSubPages; finally
 // calls ManualTocPanel_updatePrevNext
-extern "C" void ManualTocPanel_setChapters(void *selfv, TocChapterList *list);
-void ManualTocPanel_setChapters(void *selfv, TocChapterList *list) {
-    ManualTocPanel *self = (ManualTocPanel *)selfv;
-
+void ManualTocPanel_setChapters(ManualTocPanel *self, TocChapterList *list) {
     self->itemList = list;
     ItemsPanel_setItemCount(self->chapters, list->count);
     ManualTocPanel_drawChapters(self);

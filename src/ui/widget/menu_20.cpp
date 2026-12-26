@@ -4,11 +4,6 @@
 #include "ui/widget/ctrl_select.h"
 #include "ui/widget/ctrl_flags.h"
 
-// TODO(headers): this declaration of ManualTocPanel_tryToggleGuide differs from the shared one; see the header restructure report.
-extern "C" s32 ManualTocPanel_tryToggleGuide(void *obj, u8 *out);
-// TODO(headers): this declaration of ManualTocPanel_toggleList differs from the shared one; see the header restructure report.
-extern "C" s32 ManualTocPanel_toggleList(void *obj);
-
 // Functions in this file (provisional names, role not confirmed):
 //   Menu_DispatchKeys (Menu_DispatchKeys)
 

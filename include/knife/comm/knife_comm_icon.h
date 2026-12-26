@@ -32,4 +32,6 @@ typedef struct ChildInfo {
 } ChildInfo;
 
 
+extern "C" void Knife_Comm_WirelessIcon_initialize_16x16_ColorMode(WirelessIcon *self, u32 colorType, s32 paletteNo);
+
 #endif

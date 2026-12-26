@@ -10,19 +10,6 @@ public:
     virtual void slot1(void *a, void *b);
 };
 
-// TODO(headers): this declaration of ScrollButton_setScroll differs from the shared one;
-// see the header restructure report.
-extern "C" void ScrollButton_setScroll(void *obj, s32 value);
-// TODO(headers): this declaration of ScrollIndicator_setScroll differs from the shared one;
-// see the header restructure report.
-extern "C" void ScrollIndicator_setScroll(void *obj, s32 value);
-// TODO(headers): this declaration of ScrollButton_countDown differs from the shared one;
-// see the header restructure report.
-extern "C" void ScrollButton_countDown(void *obj);
-// TODO(headers): this declaration of ScrollIndicator_updateArrows differs from the shared one;
-// see the header restructure report.
-extern "C" void ScrollIndicator_updateArrows(void *obj, s32 value);
-
 extern "C" void Menu_Redraw(MenuWork *menu) {
     u8 changed;
     s32 i;
@@ -44,16 +31,16 @@ extern "C" void Menu_Redraw(MenuWork *menu) {
     }
     Menu_SyncScrollRect((u8 *)menu + 0x40370);
     DC_FlushRange((u8 *)menu + 0x370, 0x40000);
-    value340 = *(s32 *)((u8 *)menu + 0x340);
-    value344 = *(s32 *)((u8 *)menu + 0x344);
+    value340 = (s32)menu->mainObjPool;
+    value344 = (s32)menu->subObjPool;
     ScrollButton_countDown(menu->scrollButtons);
-    ScrollIndicator_updateArrows(menu->views[0], *(s32 *)((u8 *)menu + 0x344));
-    ScrollIndicator_updateArrows(menu->views[1], *(s32 *)((u8 *)menu + 0x340));
+    ScrollIndicator_updateArrows(menu->views[0], menu->subObjPool);
+    ScrollIndicator_updateArrows(menu->views[1], menu->mainObjPool);
     ManualTocPanel_animate(menu->listCtrl);
     outA[0] = 0;
     outA[1] = 0;
-    ((MenuVirtualObj *)*(void **)((u8 *)menu + 0x34c))->slot1(&value344, outA);
+    ((MenuVirtualObj *)menu->subWidgets)->slot1(&value344, outA);
     outB[0] = 0;
     outB[1] = 0;
-    ((MenuVirtualObj *)*(void **)((u8 *)menu + 0x350))->slot1(&value340, outB);
+    ((MenuVirtualObj *)menu->mainWidgets)->slot1(&value340, outB);
 }

@@ -147,8 +147,8 @@ void sr_main(void) {
             }
         }
         hud = (Knife::Hud::HudManager *)((u8 *)knife + 0x1f8);
-        hud->setField70(0, 0xff);
-        hud->setField70(1, 0xff);
+        hud->setEquipItem(0, 0xff);
+        hud->setEquipItem(1, 0xff);
         frameCounter.frame++;
         if (!KnifeApp_isWirelessMode(KnifeApp_getInstance())) {
             if (playerKeysPrev[0] & 0x1000) {

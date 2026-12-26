@@ -13,7 +13,7 @@ typedef struct ChainNode {
 
 extern ChainNode *__global_destructor_chain;
 
-extern "C" void Chain_Push(u32 a, u32 b, ChainNode *node);
+extern "C" void __register_global_object(void *object, void *destructor, void *node); // node is a ChainNode
 extern "C" void __destroy_global_chain(void);
 
 #endif

@@ -13,7 +13,6 @@ typedef struct SndWaveArcLink {
 } SndWaveArcLink;
 
 // A wave archive: the list of bank slots that use it and the table of wave data addresses (offsets until resolved).
-// include/ui/sndwavearc.h has a second view of the same object (count at +0x38, entries at +0x3c).
 typedef struct SndWaveArc {
     u8 unk_00[0x18];
     SndWaveArcLink *topLink; // 0x18

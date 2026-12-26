@@ -11,36 +11,6 @@
 #include "knife/comm/wireless_names.h"
 #include "knife/comm/wm_irq.h"
 
-// REG_IME, the interrupt master enable.
-#define WM_REG_IME (*(volatile u16 *)0x04000208)
-
-// The vtable of the InterruptDisabledSection and the handleResult name strings (rodata).
-
-// Knife::Comm::InterruptDisabledSection as a stack instance (same layout as include/knife/comm/wirelessmgr_d.h):
-// the vtable at +0 and the saved REG_IME value at +4. The constructor saves REG_IME and clears it; the
-// destructor restores it.
-class WmInterruptSection {
-public:
-    inline WmInterruptSection(void) {
-        u16 saved;
-
-        vtbl = Knife_InterruptDisabledSection_vtable;
-        saved = WM_REG_IME;
-        WM_REG_IME = 0;
-        savedIme = saved;
-    }
-    inline ~WmInterruptSection(void) {
-        vtbl = Knife_InterruptDisabledSection_vtable;
-        (void)WM_REG_IME;
-        WM_REG_IME = savedIme;
-    }
-
-    void *vtbl;
-    u32 savedIme;
-};
-
-
-
 // SDK and ROM functions the WirelessManager methods call.
 extern "C" {
 s32 WM_EndMP(void *callback);

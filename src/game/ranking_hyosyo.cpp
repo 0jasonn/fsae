@@ -221,7 +221,7 @@ void CalcRanking(void) {
         rk[i].playerIndex = i;
         rk[i].rank = 0;
         if (KnifeApp_isWirelessMode(KnifeApp_getInstance()) != 0) {
-            rk[i].score = gameState.playerCounters[i];
+            rk[i].score = gameState.rupees[i];
         } else {
             rk[i].score = gameState.score;
         }

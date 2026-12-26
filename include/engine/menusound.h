@@ -35,4 +35,5 @@ s32 SndState_StartEntry2(void * volatile *ref, s32 pool, s32 id, s32 priority, M
 s32 SndState_StartEntryOwned(void * volatile *ref, s32 pool, s32 id, s32 priority, MenuSoundEntry *entry, MenuSoundData *data, s32 fadeIn, s32 fadeOut);
 }
 
+
 #endif

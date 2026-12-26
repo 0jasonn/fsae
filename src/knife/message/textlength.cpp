@@ -2,6 +2,7 @@
 #include "global.h"
 #include "knife/message/textlength.h"
 #include "knife/app/knife_app.h"
+#include "knife/message/text_tokenizer.h"
 
 // Functions in this file (original names from the debug build):
 //   Knife::Message::TextLengthAnalyzer::TextLengthAnalyzer() (0x020a16c4)
@@ -45,17 +46,6 @@ void Knife_Message_TextLengthAnalyzer_onTerminate(void *a) {
 // Functions in this file (original names from the debug build):
 //   Knife::Message::TextLengthAnalyzer::onReadPlainText(Knife::Message::Text const*) (0x020a1748)
 
-// Text as copied by value here (12 bytes); only the const member used by the analyzer is declared.
-namespace Knife {
-namespace Message {
-class Text {
-public:
-    u32 words[3];
-    u16 readFirstCharacter(u32 *pos) const;
-};
-}
-}
-
 extern "C" s32 TextBox_FindRange(void *font, u16 character);
 extern "C" void *TextBox_FindRangeEntry(void *font, s32 index);
 
@@ -64,15 +54,14 @@ extern "C" void *TextBox_FindRangeEntry(void *font, s32 index);
 extern "C" void Knife_Message_TextLengthAnalyzer_onReadPlainText(void *a, const void *text);
 void Knife_Message_TextLengthAnalyzer_onReadPlainText(void *a, const void *text) {
     KnifeTextLengthAnalyzer *self = (KnifeTextLengthAnalyzer *)a;
+    const Knife::Message::Text *src = (const Knife::Message::Text *)text;
     Knife::Message::Text copy;
     u32 character;
     void *font;
     s32 index;
     s8 width;
 
-    copy.words[0] = ((const u32 *)text)[0];
-    copy.words[1] = ((const u32 *)text)[1];
-    copy.words[2] = ((const u32 *)text)[2];
+    copy = *src;
     character = copy.readFirstCharacter(0);
     font = KnifeApp_getField20Address(KnifeApp_getInstance());
     index = TextBox_FindRange(font, (u16)character);

@@ -12,25 +12,12 @@
 
 // Stage select: sr_exit, stagesel_dialogDisp, stagesel_dialogDelete, ssel_pause_dialogDisp.
 
-// Shared object pointer table (sselObjTable); only the pointers used by the stage select code are named
-typedef struct SselObjTable {
-    /* 00 */ u8 unk_00[8];
-    /* 08 */ Entity *cursor;
-    /* 0c */ Entity *unk_0c;
-    /* 10 */ u8 unk_10[4];
-    /* 14 */ Entity *pleaseWait;
-    /* 18 */ u8 unk_18[4];
-    /* 1c */ Entity *unk_1c;
-} SselObjTable;
-
 extern SselDialogParams sselDialogParams;
 
 extern const SselDialogRow sselDialogRows[];
 extern const u8 sselDialogMsgScrn[];
 
 extern u8 sselPauseMsgScrn[];
-
-extern SselObjTable sselObjTable;
 
 // Leaves the stage select screen once no blend fade is running: resets the display and the object work pool
 void sr_exit(void) {

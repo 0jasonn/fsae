@@ -106,7 +106,7 @@ typedef union GameSlotWord {
 } GameSlotWord;
 
 // Game state block (gameState, 0xa0 bytes: MultiWorkInit clears it whole). Other symbols point inside it:
-// data_0212c7d4 (+0x0c), data_0212c7f6 (+0x2e), data_0212c810 (+0x48),
+// data_0212c7f6 (+0x2e), data_0212c810 (+0x48),
 // data_0212c81c (+0x54), data_0212c820 (+0x58), data_0212c824 (+0x5c), data_0212c828 (+0x60), data_0212c82c (+0x64),
 // data_0212c830 (+0x68), data_0212c838 (+0x70), data_0212c84c (+0x84), data_0212c858 (+0x90).
 typedef struct GameState {
@@ -119,7 +119,7 @@ typedef struct GameState {
     /* 06 */ u8 level;        // 1..3: indexes the per-level health and speed tables; heart level and rank use it
     /* 07 */ u8 gameMode;     // 6 selects the alternate threshold table
     /* 08 */ u32 score;
-    /* 0c */ u32 playerCounters[4];
+    /* 0c */ u32 rupees[4];   // per player, up to 99999 (item_rupee); the score is their sum. Also gameState_rupees
     /* 1c */ u32 frameCount;
     /* 20 */ u32 totalFrameCount;
     /* 24 */ u8 rupeeBonusFlags;

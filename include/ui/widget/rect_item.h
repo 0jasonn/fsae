@@ -44,4 +44,6 @@ typedef struct TextItemRecord {
 extern "C" void TocChapter_init(TocChapter *item, TextItemRecord *record, const TextChunk *names, const TextChunk *texts,
                               void *holder);
 
+extern "C" void TocChapter_clear(TocChapter *self);
+
 #endif

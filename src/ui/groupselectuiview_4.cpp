@@ -2,6 +2,7 @@
 #include "global.h"
 #include "ui/widget/uiobject.h"
 #include "ui/groupselectuiview.h"
+#include "knife/message/text_tokenizer.h"
 
 // Functions in this file (original names from the debug build):
 //   groupSelectUIView::stopScan (0x020b0fe8), getText (0x020b0ff8), getRoomInfoFromTextID (0x020b108c),
@@ -16,8 +17,7 @@ BOOL groupSelectUIView::stopScan(void) {
 }
 
 // groupSelectUIView::getText (0x020b0ff8): fills the text handle of a room (or of the not-found message)
-bool groupSelectUIView::getText(Knife::Message::Text *textHandle, u32 textId, Knife::Message::Language language) {
-    KnifeMsgText *text = (KnifeMsgText *)textHandle;
+bool groupSelectUIView::getText(Knife::Message::Text *text, u32 textId, Knife::Message::Language language) {
     RoomInfo *room;
     const void *arg;
     const u16 *str;
@@ -26,8 +26,8 @@ bool groupSelectUIView::getText(Knife::Message::Text *textHandle, u32 textId, Kn
     room = getRoomInfoFromTextID(textId);
     if (room == NULL) {
         arg = *(const u16 **)(groupSelRoomTextLayout + 0x10);
-        text->str = (const u16 *)arg;
-        text->kind = 6;
+        text->data = (const u16 *)arg;
+        text->size = 6;
     } else if ((textId - 0x2328) & 1) {
         index = (s32)room->nameIndex - 1;
         if (index < 0) {
@@ -38,14 +38,14 @@ bool groupSelectUIView::getText(Knife::Message::Text *textHandle, u32 textId, Kn
         }
         str = ((const u16 **)groupSelRoomNames)[index];
         arg = (const void *)6;
-        text->kind = 6;
-        text->str = str;
+        text->size = 6;
+        text->data = str;
     } else {
         arg = (const void *)0xc;
-        text->str = room->name;
-        text->kind = 0xc;
+        text->data = room->name;
+        text->size = 0xc;
     }
-    text->handle = Knife_Message_getCESObject_021770b4(arg);
+    text->ces = (Knife::Message::ICharacterEncodingScheme *)Knife_Message_getCESObject_021770b4(arg);
     return true;
 }
 

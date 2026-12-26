@@ -11,12 +11,9 @@
 #include "sdk/gx/gx.h"
 #include "sdk/tp/tp.h"
 #include "sdk/os/os_irq_state.h"
+#include "knife/comm/knife_comm_icon.h"
 
 extern u8 knifeManualResourceName[];
-
-// TODO(headers): this declaration of Knife_Comm_WirelessIcon_initialize_16x16_ColorMode differs from the shared one;
-// see the header restructure report.
-extern "C" void Knife_Comm_WirelessIcon_initialize_16x16_ColorMode(void *icon, s32 colorType, s32 value);
 
 // Functions in this file (original names from the debug build):
 //   Knife::i_initM2dLibrary (0x020c7da0)
@@ -122,7 +119,7 @@ void i_restoreGfxSettings(void) {
     }
     TP_SetCalibrateParam(&tpCalibrateParam);
     app = (u8 *)KnifeApp_getInstance();
-    Knife_Comm_WirelessIcon_initialize_16x16_ColorMode(app + 4, 1, 0xf);
+    Knife_Comm_WirelessIcon_initialize_16x16_ColorMode((WirelessIcon *)(app + 4), 1, 0xf);
     app[0x18] = 1;
     *(u32 *)(app + 0x10) = 0;
     *(u32 *)(app + 0x14) = 0;

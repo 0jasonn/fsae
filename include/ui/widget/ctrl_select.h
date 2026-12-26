@@ -15,7 +15,6 @@ void ManualTocPanel_setMode(void *self, u16 mode);
 void ManualTocPanel_moveCursor(void *self, s32 flag);
 void ManualTocPanel_selectChapter(void *self, s32 value);
 void ManualTocPanel_selectSubPage(void *self, s32 value);
-void ManualTocPanel_setGuideShown(void *self, s32 flag);
 s32 ManualTocPanel_selectNext(void *self);
 void Ctrl_updatePosition(void *self, const s16 *delta);
 void ManualTocPanel_update(ManualTocPanel *self, s32 arg, const s16 *pos);

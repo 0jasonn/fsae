@@ -11,8 +11,6 @@
 
 extern "C" void *UIStatic_create(void *holder);
 
-extern "C" void UIStatic_setup(void *self, s16 *pos, s16 *size, s32 value);
-extern "C" void UIPanel_setChildren(void *self, void *holder, void **src, s32 count, s16 *pos, s16 *size);
 extern "C" void ScrollIndicator_setHeight(void *self, s32 value);
 extern "C" void UIElement_updatePressed(void *self, s16 *pos);
 

@@ -7,6 +7,7 @@
 
 extern "C" {
 s32 Fs_ReleaseArchive(void *archive);
+void *Fs_GetDirFileOffset(const void *path);
 }
 
 #endif

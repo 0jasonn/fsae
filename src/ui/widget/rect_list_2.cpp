@@ -15,8 +15,8 @@ extern "C" void ResPlayerPool_draw(void *owner, void *value, s32 x, s32 y);
 
 // ObjButton_init(self) (0x020b826c, provisional name): UIElement_init, the vtable objButtonVtable, the value -1 at
 // +0x14 and a zero count. Returns self.
-extern "C" void *ObjButton_init(ObjButton *self);
-void *ObjButton_init(ObjButton *self) {
+void *ObjButton_init(void *selfv) {
+    ObjButton *self = (ObjButton *)selfv;
     UIElement_init(self);
     *(void **)self = objButtonVtable;
     self->cellSlot = -1;
@@ -36,8 +36,8 @@ void *ObjButton_initCopy(ObjButton *self) {
 
 // ObjButton_setup(self, pos, size, value) (0x020b82cc, provisional name): the same code as
 // UIStatic_setup
-extern "C" void ObjButton_setup(ObjButton *self, s16 *pos, s16 *size, s32 value);
-void ObjButton_setup(ObjButton *self, s16 *pos, s16 *size, s32 value) {
+void ObjButton_setup(void *selfv, s16 *pos, s16 *size, s32 value) {
+    ObjButton *self = (ObjButton *)selfv;
     self->offsetX = pos[0];
     self->offsetY = pos[1];
     self->sizeX = size[0];

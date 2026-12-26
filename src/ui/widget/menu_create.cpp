@@ -66,10 +66,10 @@ void Menu_Create(void *self, void *bufA, s32 bufB, s32 arg5, u16 arg6) {
     Ctrl_loadBgResources();
     menu->titleBar = PageHeaderPanel_create(&holder);
     PageHeaderPanel_setup((PageHeaderPanel *)menu->titleBar, menu->subObjPool, (s32)menu->textSources);
-    menu->views[0] = (MenuView *)ScrollIndicator_create(&holder);
+    menu->views[0] = (ScrollIndicator *)ScrollIndicator_create(&holder);
     pos1[0] = 0xf9;
     pos1[1] = 0x69;
-    ScrollIndicator_setup((ScrollIndicator *)menu->views[0], &holder, menu->subObjPool, pos1, 0xae, 0xae, menuSubScrollArrowCells);
+    ScrollIndicator_setup(menu->views[0], &holder, menu->subObjPool, pos1, 0xae, 0xae, menuSubScrollArrowCells);
     items[0] = menu->titleBar;
     items[1] = menu->views[0];
     menu->subWidgets = UIPanel_create(&holder);
@@ -95,10 +95,10 @@ void Menu_Create(void *self, void *bufA, s32 bufB, s32 arg5, u16 arg6) {
     ManualTocPanel_setup(menu->listCtrl, layoutPtr, menu->mainObjPool, menu->textSources, children[1]->sizeX, pictures,
                   menu->soundPool);
     menu->scrollButtons = menu->listCtrl->scrollButtons;
-    menu->views[1] = (MenuView *)ScrollIndicator_create(&holder);
+    menu->views[1] = (ScrollIndicator *)ScrollIndicator_create(&holder);
     pos3[0] = 0xf9;
     pos3[1] = -13;
-    ScrollIndicator_setup((ScrollIndicator *)menu->views[1], &holder, menu->mainObjPool, pos3, 0x142, 0xae, menuMainScrollArrowCells);
+    ScrollIndicator_setup(menu->views[1], &holder, menu->mainObjPool, pos3, 0x142, 0xae, menuMainScrollArrowCells);
     items2[0] = menu->listCtrl;
     items2[1] = menu->views[1];
     menu->mainWidgets = UIPanel_create(&holder);

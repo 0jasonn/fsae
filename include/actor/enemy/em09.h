@@ -3,6 +3,7 @@
 
 #include "engine/entity.h"
 #include "engine/player.h"
+#include "game/cockpitdata.h"
 
 // Boss actor fields used by src/enemy/em09.c and its siblings. File-local overlay, not shared.
 typedef struct Vars_BossDying {
@@ -37,7 +38,6 @@ extern const EntityFunc em09_type2Actions[];
 extern const u8 em09_paletteByType[];
 extern const u8 em09_altPaletteA[];
 extern const u8 em09_hitbox[];
-extern Entity *data_0212c7d4[];
 extern const s8 em09_kuttsukiZ[];
 extern const s8 em09_rupeeByType[];
 extern const u8 em09_altPaletteB[];

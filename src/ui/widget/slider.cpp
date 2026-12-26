@@ -12,7 +12,6 @@ extern "C" void ItemsPanel_updateArrows(ItemsPanel *self);
 
 // ItemsPanel_setPage(self, position) (0x020b9720, provisional name): stores the position, scales it by the step and
 // updates the child flags
-extern "C" void ItemsPanel_setPage(ItemsPanel *self, s16 position);
 void ItemsPanel_setPage(ItemsPanel *self, s16 position) {
     self->page = position;
     self->firstItem = self->page * self->rowCount;
@@ -31,8 +30,7 @@ s32 ItemsPanel_scrollToPage(ItemsPanel *self, s16 position) {
 }
 
 // Provisional name. Set the selected item's row flag while it lies in the visible window.
-void ItemsPanel_markSelectedRow(void *selfv, s32 selected) {
-    ItemsPanel *self = (ItemsPanel *)selfv;
+void ItemsPanel_markSelectedRow(ItemsPanel *self, s32 selected) {
     s32 firstIndex;
     s32 slot;
 

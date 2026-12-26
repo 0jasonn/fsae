@@ -141,7 +141,7 @@ __destroy_global_chain kind:function(arm,size=0x44) addr:0x0200c500
 Task_StartAlias kind:function(arm,size=0xc) addr:0x0200c544
 _Z16Forward_0200c550v kind:function(arm,size=0xc) addr:0x0200c550
 _Z17CallHook_0200c55cv kind:function(arm,size=0x18) addr:0x0200c55c
-Chain_Push kind:function(arm,size=0x20) addr:0x0200c574
+__register_global_object kind:function(arm,size=0x20) addr:0x0200c574
 Exception_CompareType kind:function(arm,size=0x1b4) addr:0x0200c594
 _ZdlPv kind:function(arm,size=0x14) addr:0x0200c748
 __cxa_vec_partial_cleanup kind:function(arm,size=0x5c) addr:0x0200c75c
@@ -4409,7 +4409,7 @@ _ZN5Knife3Hud10HudManager10initializeEv kind:function(arm,size=0x18) addr:0x0209
 _ZN5Knife3Hud10HudManager8finalizeEv kind:function(arm,size=0x1a8) addr:0x0209e0c4
 _ZN5Knife3Hud10HudManager6updateEi kind:function(arm,size=0xb0) addr:0x0209e26c
 _ZN5Knife3Hud10HudManager15setActivePlayerEi kind:function(arm,size=0x46c) addr:0x0209e31c
-_ZN5Knife3Hud10HudManager10setField70Eii kind:function(arm,size=0xc) addr:0x0209e788
+_ZN5Knife3Hud10HudManager12setEquipItemEii kind:function(arm,size=0xc) addr:0x0209e788
 Knife_Hud_HudManager_startPowerUpAnim kind:function(arm,size=0x138) addr:0x0209e794
 Knife_Hud_HudManager_startDefenceUpAnim kind:function(arm,size=0x138) addr:0x0209e8cc
 Knife_Hud_HudManager_startSpeedUpAnim kind:function(arm,size=0x138) addr:0x0209ea04
@@ -13609,7 +13609,7 @@ displayState kind:bss addr:0x0212c75c
 data_0212c770 kind:bss addr:0x0212c770
 data_0212c77c kind:bss addr:0x0212c77c
 gameState kind:bss addr:0x0212c7c8
-data_0212c7d4 kind:bss addr:0x0212c7d4
+gameState_rupees kind:bss addr:0x0212c7d4
 gameState_slots kind:bss addr:0x0212c7f0
 gameState_slots_fieldBits kind:bss addr:0x0212c7f5
 data_0212c7f6 kind:bss addr:0x0212c7f6

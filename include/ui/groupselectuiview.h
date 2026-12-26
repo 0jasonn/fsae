@@ -20,13 +20,6 @@
 #include "knife/message/rtinfo.h"
 #include "knife/message/rendertarget.h"
 
-// Text handle of Knife::Message::Text (handle, string and kind)
-typedef struct KnifeMsgText {
-    u32 handle;
-    const u16 *str;
-    u32 kind;
-} KnifeMsgText;
-
 class groupSelectUIView : public UIView, public Knife::Message::IExTextGetter {
 public:
     // One room slot (0x20 bytes). The first six bytes are the id of the room.

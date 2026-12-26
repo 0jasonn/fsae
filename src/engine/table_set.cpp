@@ -5,10 +5,6 @@
 #include "engine/table_entry.h"
 #include "engine/table_set_api.h"
 
-// TODO(headers): this declaration of ResPlayer_SeekAndRefresh differs from the shared one;
-// see the header restructure report.
-extern "C" void ResPlayer_SeekAndRefresh(void *entry, s32 value);
-
 // table_set: functions ResPlayerPool_advance (0x020bc280) and ResPlayerPool_seek (0x020bc2a8), provisional names. Each looks the
 // index up with ResPlayerPool_getPlayer and passes value to its own setter (ResPlayer_AdvanceAndRefresh and ResPlayer_SeekAndRefresh).
 

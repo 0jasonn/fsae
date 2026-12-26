@@ -1,3 +1,4 @@
+#define SINGLE_PLAY_TUNING_CONST // the table without const, see knife/comm/singleplay_tuning.h
 #include "engine/functions.h"
 #include "knife/comm/singleplay_2.h"
 #include "knife/comm/single_play.h"
@@ -41,10 +42,10 @@ void Knife_Single_SinglePlay_UpdateNear(void *self, SpWorkPair *pair) {
     SinglePlayWork *sp = (SinglePlayWork *)self;
     // Built but never read (the ROM does the same).
     s16 stepOffsets[4][2] = {
-        {*(const s16 *)(singlePlayTuning + 0x20), 0},
-        {-*(const s16 *)(singlePlayTuning + 0x20), 0},
-        {0, -*(const s16 *)(singlePlayTuning + 0x20)},
-        {0, *(const s16 *)(singlePlayTuning + 0x20)},
+        {singlePlayTuning->stepOffset, 0},
+        {-singlePlayTuning->stepOffset, 0},
+        {0, -singlePlayTuning->stepOffset},
+        {0, singlePlayTuning->stepOffset},
     };
     s32 kind;
     s32 i;
@@ -128,7 +129,7 @@ void Knife_Single_SinglePlay_UpdateNear(void *self, SpWorkPair *pair) {
             pair->entity1->animationState = (pair->entity0->animationState + 4) & 7;
         }
         sp->partnerState = 0xc;
-        sp->stateArg0 = singlePlayTuning[1];
+        sp->stateArg0 = singlePlayTuning->moveMode2StateArg;
         sp->stateArg1 = pair->entity0->animationState;
         return;
     }
@@ -165,7 +166,7 @@ void Knife_Single_SinglePlay_UpdateNear(void *self, SpWorkPair *pair) {
         }
         if (pair->entity1->knockbackDuration < pair->entity0->knockbackDuration && !(pair->player0->hitFlags & 0x40)) {
             sp->partnerState = 0x10;
-            sp->stateArg0 = *(u16 *)(singlePlayTuning + 0x2a);
+            sp->stateArg0 = singlePlayTuning->knockbackStateArg;
             sp->stateArg1 = pair->entity0->knockbackDuration;
             sp->stateArg2 = pair->entity0->knockbackDirection;
         }
@@ -178,7 +179,7 @@ void Knife_Single_SinglePlay_UpdateNear(void *self, SpWorkPair *pair) {
         if (pair->entity1->knockbackDuration < pair->entity0->knockbackDuration && pair->distX <= 0x12 && pair->distY <= 0x12 &&
             !(pair->player0->hitFlags & 0x40)) {
             sp->partnerState = 0x10;
-            sp->stateArg0 = *(u16 *)(singlePlayTuning + 0x34);
+            sp->stateArg0 = singlePlayTuning->nearKnockbackStateArg;
             sp->stateArg1 = pair->entity0->knockbackDuration;
             sp->stateArg2 = pair->entity0->knockbackDirection;
         }
@@ -235,7 +236,7 @@ void Knife_Single_SinglePlay_UpdateNear(void *self, SpWorkPair *pair) {
                 sp->keysOn = sp->keysOn | (u16)(pair->heldKeys & 1);
                 maskX = 0;
                 pair->player1->paletteBits.pairRole = 1;
-                limit = *(const s16 *)(singlePlayTuning + 0x22);
+                limit = singlePlayTuning->cellAlignMax;
                 leaderPos.x = pair->entity0->x.HALF.HI;
                 leaderPos.y = pair->entity0->y.HALF.HI;
                 dx = (s16)((s16)((leaderPos.x & 0xfff0) + 8) - leaderPos.x);
@@ -324,7 +325,7 @@ void Knife_Single_SinglePlay_UpdateNear(void *self, SpWorkPair *pair) {
             } else {
                 dist = abs_s32((s16)sp->stateArg2 - pair->entity1->y.HALF.HI);
             }
-            if (!(*(const s16 *)(singlePlayTuning + 0x1e) < dist)) {
+            if (!(singlePlayTuning->arriveDistance < dist)) {
                 SP_LOG_LIST(sp)->Initialize();
                 sp->partnerState = 2;
                 pair->player1->state = 6;
@@ -360,8 +361,8 @@ void Knife_Single_SinglePlay_UpdateNear(void *self, SpWorkPair *pair) {
                 }
             }
             if ((pair->heldKeys & 0xf0) == 0 &&
-                (pair->player1->floorType != 0x6c || (abs_s32(pair->player0->velX) < *(const s16 *)(singlePlayTuning + 0x1c) &&
-                                                  abs_s32(pair->player0->velY) < *(const s16 *)(singlePlayTuning + 0x1c)))) {
+                (pair->player1->floorType != 0x6c || (abs_s32(pair->player0->velX) < singlePlayTuning->stopSpeedMax &&
+                                                  abs_s32(pair->player0->velY) < singlePlayTuning->stopSpeedMax))) {
                 pair->player0->velX = 0;
                 pair->player1->velX = pair->player0->velX;
                 pair->player0->velY = 0;
@@ -486,7 +487,7 @@ void Knife_Single_SinglePlay_UpdateNear(void *self, SpWorkPair *pair) {
     }
 
     {
-        s16 probe = *(const s16 *)(singlePlayTuning + 0x28);
+        s16 probe = singlePlayTuning->probeDistance;
         s16 probeOffsets[4][2] = {{probe, 0}, {-probe, 0}, {0, -probe}, {0, probe}};
         DirList dirTable;
         DirList opposite = singlePlayOppositeFacings;

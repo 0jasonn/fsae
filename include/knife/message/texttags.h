@@ -37,14 +37,6 @@ BOOL Knife_Message_TextTokenizer_duplicateText(void *self, Knife::Message::Text 
 namespace Knife {
 namespace Message {
 
-// Knife::Message::IAppInfoGetter: the application's info. Slot 0 gives the number for a value tag, slot 1 fills a text
-// for the player name tag. Declared here without a definition, so no vtable is emitted.
-class IAppInfoGetter {
-public:
-    virtual s32 slot0(s32 value) const;
-    virtual void slot1(s32 value, Text *text) const;
-};
-
 // Singular or plural form of a number in a language (0x0208fea4, message_localize.cpp): 0 singular, 1 plural
 s32 getGrammaticalNumber(Language language, int value);
 

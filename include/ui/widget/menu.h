@@ -9,6 +9,7 @@
 #include "engine/narc_mount.h"
 #include "sdk/gx/gx_vramcnt.h"
 #include "ui/widget/ui_element.h"
+#include "ui/widget/menu_pool.h"
 
 // Provisional module name for the unnamed UI state code at 0x020bcd34 onward (a guess from the state table and the
 // touch input handling; not confirmed against the debug names).
@@ -104,18 +105,13 @@ typedef struct MenuSub {
     /* 624 */ u8 flag624;
 } MenuSub;
 
-// Object at 0x364 of the menu: a view with a vtable. Slot 2 takes a position (x at +0, y at +2).
-struct MenuView {
-    virtual void Slot0(void);
-    virtual void Slot1(void);
-    virtual void SetPos(s16 *pos);
-    s16 posX; // at +4, not a member of the vtable
-};
 
 // The menu object.
 typedef struct MenuWork {
     /* 000 */ MenuChecker *checker;
-    /* 004 */ u8 unk_004[0x18 - 0x004];
+    /* 004 */ u8 unk_004[0x10 - 0x004];
+    /* 010 */ void *scriptArchiveFile; // mounted as scriptArchive
+    /* 014 */ void *imageArchiveFile;  // mounted as imageArchive, not aligned
     /* 018 */ NarcArchive scriptArchive;
     /* 080 */ u8 scriptMounted;
     /* 084 */ NarcArchive imageArchive;
@@ -130,12 +126,12 @@ typedef struct MenuWork {
     /* 354 */ void *titleBar;
     /* 358 */ ManualTocPanel *listCtrl;
     /* 35c */ void *listLayout;
-    /* 360 */ void *scrollButtons;
+    /* 360 */ ScrollButton *scrollButtons;
     /* 364 */ union {
-        MenuView *views[2];
+        ScrollIndicator *views[2];
         struct {
-            MenuView *subScrollArrows;
-            MenuView *mainScrollArrows;
+            ScrollIndicator *subScrollArrows;
+            ScrollIndicator *mainScrollArrows;
         };
     };
     /* 36c */ u8 unk_36c[0x40000 - 0x36c];
@@ -198,7 +194,6 @@ void Gx_setBrightnessPair(s32 value);
 void PageHeaderPanel_setText(void *obj, s32 a, s32 b);
 void Menu_SwitchPage(MenuWork *menu, const void *data, void *obj, s32 flag);
 s32 Menu_GetPosition(void *obj);
-void *Menu_AcquirePoolEntry(void *pool, s32 id, s32 value); // src/game/menu_29.cpp (pool is a MenuPool, see game/menu_wip.h)
 s32 MenuList_scrollByKeys(void *obj, u8 a, u8 b);
 void Menu_Finish(MenuWork *menu);
 void Menu_UpdateView(MenuWork *menu, s32 flag);
@@ -229,7 +224,7 @@ MenuPoolEntry *Menu_AllocPoolEntry(MenuPool *pool, s32 flag);
 void MenuSound_SetFade(void * volatile *ref, u16 value);
 void MenuSound_SetFadeTimes(void * volatile *ref, u16 value, u16 value2);
 void Menu_CreateEntryEx(void *out, void *checker, void *a, void *b, void *c, u16 d);
-void Menu_SetRefByte40(void * volatile *ref, u8 value);
+void RectBufSet_init(MenuWork *self, void *checker, void *sourceA, void *sourceB, s32 arg5, u16 arg6); // rect_buf_init.cpp
 }
 
 void Menu_ClearSlots(MenuWork *menu);

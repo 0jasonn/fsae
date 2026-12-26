@@ -66,16 +66,16 @@ void AddRupee(Entity *e, s32 delta) {
     if (delta < 0 && gameState.score == 0) {
         return;
     }
-    if (delta + data_0212c7d4[e->type] < 0) {
-        remaining = abs_s32(delta) - data_0212c7d4[e->type];
-        data_0212c7d4[e->type] = 0;
+    if (delta + gameState_rupees[e->type] < 0) {
+        remaining = abs_s32(delta) - gameState_rupees[e->type];
+        gameState_rupees[e->type] = 0;
         do {
             tries = 4;
             do {
                 gameState.rupeeTakeIndex = (gameState.rupeeTakeIndex + 1) & 3;
                 idx = gameState.rupeeTakeIndex;
-                if (gameState.playerCounters[idx] != 0) {
-                    gameState.playerCounters[idx]--;
+                if (gameState.rupees[idx] != 0) {
+                    gameState.rupees[idx]--;
                     break;
                 }
                 tries--;
@@ -83,11 +83,11 @@ void AddRupee(Entity *e, s32 delta) {
             remaining--;
         } while (remaining != 0);
     } else {
-        data_0212c7d4[e->type] = add_sub(data_0212c7d4[e->type], delta, 99999);
+        gameState_rupees[e->type] = add_sub(gameState_rupees[e->type], delta, 99999);
     }
     gameState.score = 0;
     for (i = 0; i < gameState.playerCount; i++) {
-        gameState.score += gameState.playerCounters[i];
+        gameState.score += gameState.rupees[i];
     }
     pinch_bgm_check();
 }

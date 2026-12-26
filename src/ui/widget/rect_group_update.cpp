@@ -8,7 +8,6 @@
 
 // ItemsPanel_showArrows(self) (0x020b9688, provisional name): calls slot 4 of the first two items with the flag (count
 // >= 2), then calls slot 4 of the items 2 and 3 with the same flag and sets bit 1 of their flags
-extern "C" void ItemsPanel_showArrows(ItemsPanel *self);
 void ItemsPanel_showArrows(ItemsPanel *self) {
     s32 flag;
     u16 i;

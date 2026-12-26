@@ -7,11 +7,6 @@
 #include "ui/widget/rect_slot_api.h"
 #include "ui/widget/ui_element.h"
 
-// TODO(headers): this declaration of TocChapter_clear differs from the shared one; see the header restructure report.
-extern "C" void TocChapter_clear(void *self);
-// TODO(headers): this declaration of UIPanel_init differs from the shared one; see the header restructure report.
-extern "C" void *UIPanel_init(void *self);
-
 // rect_slot: functions TocChapterList_allocItems (0x020b8e28), ManualTocPanel_findHitButton (0x020b8e88), TocChapter_getFirstSubPage (0x020b8ef8)
 // and ItemsPanel_init (0x020b8f0c), provisional names.
 

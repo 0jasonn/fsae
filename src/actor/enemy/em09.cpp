@@ -258,7 +258,7 @@ void em09_move(Entity *e) {
 // kuttsuki reset runs.
 void em09_kuttsuki(Entity *e) {
     void *app;
-    Entity *partner;
+    s32 rupees;
     Entity *target;
     u8 index;
 
@@ -269,15 +269,15 @@ void em09_kuttsuki(Entity *e) {
     }
     app = KnifeApp_getInstance();
     target = e->child;
-    partner = data_0212c7d4[e->child->type];
-    if (KnifeApp_isWirelessMode(app) == 0 && partner == NULL) {
+    rupees = gameState_rupees[e->child->type];
+    if (KnifeApp_isWirelessMode(app) == 0 && rupees == 0) {
         index = e->child->type ^ 1;
-        if (data_0212c7d4[index] != NULL) {
-            partner = data_0212c7d4[index];
+        if (gameState_rupees[index] != 0) {
+            rupees = gameState_rupees[index];
             target = playerWork[index].entity;
         }
     }
-    if (e->subtimer > 0x37 || partner == NULL || e->child->health == 0) {
+    if (e->subtimer > 0x37 || rupees == 0 || e->child->health == 0) {
         kuttsukiReset(e);
         return;
     }

@@ -10,34 +10,6 @@
 #include "knife/comm/wireless_names.h"
 #include "knife/comm/wm_irq.h"
 
-// REG_IME, the interrupt master enable.
-#define WM_REG_IME (*(volatile u16 *)0x04000208)
-
-// Field of the WirelessManager at a byte offset from its start (for the fields the D units do not name yet).
-
-// Knife::Comm::InterruptDisabledSection as a stack instance: the vtable at 0 (Knife_InterruptDisabledSection_vtable), the REG_IME value saved
-// at 4. The constructor saves REG_IME and clears it; the destructor restores it.
-
-class WmInterruptSection {
-public:
-    WmInterruptSection(void) {
-        u16 saved;
-
-        vtbl = Knife_InterruptDisabledSection_vtable;
-        saved = WM_REG_IME;
-        WM_REG_IME = 0;
-        savedIme = saved;
-    }
-    ~WmInterruptSection(void) {
-        vtbl = Knife_InterruptDisabledSection_vtable;
-        (void)WM_REG_IME;
-        WM_REG_IME = savedIme;
-    }
-
-    void *vtbl;
-    u32 savedIme;
-};
-
 // Functions of the WirelessManager that are not declared in functions.h (plain names, extern "C").
 extern "C" BOOL Knife_Comm_WirelessManager_internalReset(void *self);
 extern "C" void Knife_Comm_WirelessManager_update_off2idle(void *self);

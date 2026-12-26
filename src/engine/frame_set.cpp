@@ -4,6 +4,7 @@
 #include "game/rankingsave.h"
 #include "game/savemedia.h"
 #include "engine/bg_buff.h"
+#include "engine/bg_map_screen.h"
 
 // Scroll and map unit (module scr): FrameSet 0x0205715c, PartsSet 0x020571fc.
 // Both load a map into the work buffer and copy it into the two BG layer buffers (BlockCopy).
@@ -47,16 +48,14 @@ void PartsSet(u16 part, u16 cellX, u16 cellY) {
 extern "C" {
 void MakeMapScreen(const void *src, void *dst);
 }
-extern u8 data_02140fa0[];
-extern u8 data_02148fa0[];
 #include "engine/palette_buff.h"
 #include "engine/em2f_map_flag.h"
 
 void MultiRoomSet(void) {
     MIi_CpuCopy32(bgBuffLayer1.screen, bgBuffLayer1.screenSave, 0x2000);
     MIi_CpuCopy32(bgBuffLayer2.screen, bgBuffLayer2.screenSave, 0x2000);
-    MakeMapScreen(data_02140fa0, &bgBuffLayer1);
-    MakeMapScreen(data_02148fa0, &bgBuffLayer2);
+    MakeMapScreen((u8 *)data_02140fa0, &bgBuffLayer1);
+    MakeMapScreen((u8 *)data_02148fa0, &bgBuffLayer2);
     MIi_CpuCopyFast(&mainPaletteBuffer[0x50], &mainPaletteBuffer[0x150], 0x20);
     em2f_mapFlag |= 0x200000;
 }

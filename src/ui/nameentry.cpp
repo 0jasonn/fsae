@@ -3,6 +3,7 @@
 #include "types.h"
 #include "ui/widget/baseduiview.h"
 #include "ui/shared_menu_state.h"
+#include "knife/message/text_tokenizer.h"
 
 // Functions in this file (original names from the debug build):
 //   nameEntryUIView::getText(Knife::Message::Text*, unsigned long, Knife::Message::Language) (0x020ae558),
@@ -13,13 +14,6 @@ u32 Knife_Message_getCESObject_021770b4(const void *a);
 const void *Knife_Comm_selectDataTable(s32 unused, s32 flag);
 }
 
-
-// Knife::Message::Text: a text handle, the string and its kind
-typedef struct KnifeMsgText {
-    u32 handle;
-    const u16 *str;
-    u32 kind;
-} KnifeMsgText;
 
 // Fields of the name entry view that the functions of this file use (the base view comes first)
 typedef struct NameEntryUIViewCtrl {
@@ -32,12 +26,12 @@ typedef struct NameEntryUIViewCtrl {
     u16 selIndex;
 } NameEntryUIViewCtrl;
 
-extern "C" s32 nameEntryUIView_getText(void *self, KnifeMsgText *out, u32 index, s32 language);
+extern "C" s32 nameEntryUIView_getText(void *self, Knife::Message::Text *out, u32 index, s32 language);
 extern "C" void nameEntryUIView_initialize(NameEntryUIViewCtrl *self);
 
 // nameEntryUIView::getText (0x020ae558): ids 0x2328 to 0x232d are the name characters of the view, other ids come from the
 // table of the language flag at offset 0x47
-s32 nameEntryUIView_getText(void *self, KnifeMsgText *out, u32 index, s32 language) {
+s32 nameEntryUIView_getText(void *self, Knife::Message::Text *out, u32 index, s32 language) {
     u8 *obj;
     s32 slot;
     u32 handle;
@@ -54,9 +48,9 @@ s32 nameEntryUIView_getText(void *self, KnifeMsgText *out, u32 index, s32 langua
         handle = Knife_Message_getCESObject_021770b4(table);
         str = table + (slot - 6);
     }
-    out->handle = handle;
-    out->str = str;
-    out->kind = 2;
+    out->ces = (Knife::Message::ICharacterEncodingScheme *)handle;
+    out->data = str;
+    out->size = 2;
     return 1;
 }
 

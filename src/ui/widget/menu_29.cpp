@@ -4,13 +4,8 @@
 #include "engine/heap_vcall.h"
 #include "engine/sound/sndslot.h"
 #include "engine/sound/sndstate_startlist.h"
-
-// TODO(headers): this declaration of Menu_releaseBlocks differs from the shared one; see the header restructure report.
-extern "C" void Menu_releaseBlocks(void *obj);
-// TODO(headers): this declaration of Menu_InitState differs from the shared one; see the header restructure report.
-extern "C" s32 Menu_InitState(s32 value);
-// TODO(headers): this declaration of RectBufSet_init differs from the shared one; see the header restructure report.
-extern "C" void RectBufSet_init(s32 obj, void *checker, void *a, void *b, void *c, u16 d);
+#include "engine/menu_init.h"
+#include "ui/widget/menu_release.h"
 
 // Functions in this file (provisional names, role not confirmed):
 //   Menu_AcquirePoolEntry (Menu_AcquirePoolEntry)
@@ -157,14 +152,14 @@ void Menu_CreateEntryDefault(void *out, void *checker, void *a, void *b, void *c
 // Menu_CreateEntryEx (0x020beff4): looks up the object for id 0x40628 in the checker (Heap_VirtualAlloc), makes it with
 // Menu_InitState when the lookup found something, then creates the entry with RectBufSet_init and stores it in *out.
 void Menu_CreateEntryEx(void *out, void *checker, void *a, void *b, void *c, u16 d) {
-    s32 result;
+    MenuWork *menu;
 
-    result = (s32)Heap_VirtualAlloc(checker, 0x40628);
-    if (result != 0) {
-        result = Menu_InitState(result);
+    menu = (MenuWork *)Heap_VirtualAlloc(checker, 0x40628);
+    if (menu != 0) {
+        menu = (MenuWork *)Menu_InitState((u8 *)menu);
     }
-    RectBufSet_init(result, checker, a, b, c, d);
-    *(s32 *)out = result;
+    RectBufSet_init(menu, checker, a, b, (s32)c, d);
+    *(MenuWork **)out = menu;
 }
 
 // Runs the menu main sequence for the menu held by the wrapper.

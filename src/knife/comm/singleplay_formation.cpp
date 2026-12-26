@@ -22,11 +22,11 @@ BOOL Knife_Single_SinglePlay_UpdateFormationMode2p(void *self, SpWorkPair *pair)
             goto palette;
         }
         if (pair->entity0->action == 6 && pair->entity0->subAction == 0) {
-            sp->stateArg0 = *(u16 *)(singlePlayTuning + 0x32);
+            sp->stateArg0 = singlePlayTuning->formation2pStateArg;
             sp->partnerState = 0x11;
             sp->stateArg1 = pair->entity0->animationState;
         } else if (pair->player0->state == 6) {
-            sp->stateArg0 = *(u16 *)(singlePlayTuning + 0x32);
+            sp->stateArg0 = singlePlayTuning->formation2pStateArg;
             sp->partnerState = 0x12;
             sp->stateArg1 = pair->entity0->animationState;
         } else {

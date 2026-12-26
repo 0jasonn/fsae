@@ -6,6 +6,7 @@
 #include "knife/comm/datalink.h"
 #include "knife/sound/knife_sound.h"
 #include "engine/gz_memory.h"
+#include "engine/chain.h"
 
 // The sound globals are m4aSoundWork (Knife::File::FileTable, knife_file_2.h), defined in src/engine/sound/m4a.cpp.
 
@@ -66,7 +67,6 @@ extern "C" {
 void Knife_Comm_WirelessIcon_WirelessIcon(void *self);
 void Knife_Hud_HudManager_ctor(void *self);
 void Knife_Message_TextTokenizer_ctor_08e3b4(void *self);
-void Chain_Push(void *obj, void *dtor, void *handle);
 extern u32 knifeApp_instanceInitFlags;
 extern u8 knifeApp_instance[];
 extern u8 knifeApp_instanceWirelessIcon[];

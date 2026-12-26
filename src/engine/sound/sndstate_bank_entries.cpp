@@ -5,8 +5,6 @@
 #include "engine/sound/sndstate_wave_ref.h"
 #include "engine/sound/sndbank_wave_api.h"
 
-extern "C" void SND_AssignWaveArc(void *bank, s32 index, void *wave);
-
 typedef struct SndStateBankEntry {
     u32 bankIndex;
     u16 waveIndices[4];
@@ -50,7 +48,7 @@ s32 SndState_AcquireBank(s32 index, u32 flags, void *record, s32 flag, MenuSound
                 }
             }
             if (bank != 0 && wave != 0) {
-                SND_AssignWaveArc(bank, slot, wave);
+                SND_AssignWaveArc((SndBank *)bank, slot, (SndWaveArc *)wave);
             }
         }
         slot++;

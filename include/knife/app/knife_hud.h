@@ -42,7 +42,7 @@ public:
     void finalize(void);
     void update(int mode);
     void setActivePlayer(int player);
-    void setField70(int player, int value);
+    void setEquipItem(int player, int item); // name invented
     BOOL startCallAnim(int player);
     BOOL isJustStartedCallAnim(int player) const;
     void setStateOne(void);

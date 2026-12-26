@@ -3,9 +3,7 @@
 #include "engine/objutil_5.h"
 #include "engine/player.h"
 #include "global.h"
-
-// TODO(headers): this declaration of data_0212c7d4 differs from the shared one; see the header restructure report.
-extern s32 data_0212c7d4[];
+#include "game/cockpitdata.h"
 
 // 0x02050280 (original name ObjCdirSet, plain symbol). Maps the low bits of e->direction to the animation state,
 // moving the b2 sprite bit with it. Returns the new animation state.
@@ -81,11 +79,11 @@ void DropRupeeDir(u8 playerIndex, u16 value, u8 flags) {
     Entity *fx;
     void *knifeApp = KnifeApp_getInstance();
     target = playerWork[playerIndex].entity;
-    if (data_0212c7d4[playerIndex] - value < 0) {
+    if (gameState_rupees[playerIndex] - value < 0) {
         if (KnifeApp_isWirelessMode(knifeApp) != 0) {
             return;
         }
-        if (data_0212c7d4[playerIndex ^ 1] - value < 0) {
+        if (gameState_rupees[playerIndex ^ 1] - value < 0) {
             return;
         }
         target = playerWork[playerIndex ^ 1].entity;

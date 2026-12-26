@@ -13,6 +13,8 @@
 #include "game/fs_api.h"
 #include "engine/task_state.h"
 #include "game/marker.h"
+#include "engine/bg_map_screen.h"
+#include "game/cockpitdata.h"
 
 extern "C" s32 WXC_GetStateCode(void);
 extern "C" {
@@ -83,9 +85,6 @@ typedef struct SselSyurenTimes {
 } SselSyurenTimes;
 extern const SselSyurenTimes sselSyurenPageTimes;
 extern u8 sselDialogParams[]; // stage select message parameter block
-extern u8 data_02148fa0[];
-extern u8 data_02140fa0[];
-extern u8 data_02150fa0[];
 extern const u32 sselCharDmaList[]; // pairs of (source, size) for the character graphics
 
 #include "game/takara.h" // TakaraEntry
@@ -96,7 +95,6 @@ extern u32 takara_openedBits;
 extern u8 *takara_kindLists[];
 extern u8 *takara_kindListsFlag[];
 extern u8 *takara_kindLists2[];
-extern s32 data_0212c7d4[];
 extern u8 data_02117a0c[];
 
 extern const VoidFunc sselStateHandlers[]; // stage select handlers, indexed by the scene state

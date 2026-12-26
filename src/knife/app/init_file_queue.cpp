@@ -7,6 +7,6 @@ extern "C" void __sinit_020df2f4(void) {
     *(void **)&knifeFileSystem.queue = Knife_File_List_vtable;
     knifeFileSystem.queue.next = &knifeFileSystem.queue;
     knifeFileSystem.queue.prev = &knifeFileSystem.queue;
-    Chain_Push((u32)&knifeFileSystem.queue, (u32)Knife_File_List_dtor_List_08c868, &knifeFileSystemDtorNode);
+    __register_global_object((void *)&knifeFileSystem.queue, (void *)Knife_File_List_dtor_List_08c868, &knifeFileSystemDtorNode);
 }
 #pragma section init end

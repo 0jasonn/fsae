@@ -43,6 +43,7 @@
 #include "knife/comm/msgscrn.h"
 #include "knife/message/wstr.h"
 #include "knife/subtask/subtask_push_oam.h"
+#include "engine/res_player_api.h"
 
 // Message id of the title dialog of the lobby
 #define LOBBY_MSG (*(u16 *)((u8 *)lobbyState + 0x2c))
@@ -1086,9 +1087,6 @@ s32 update_colcancel_req_wait(void) {
     return 0;
 }
 
-// TODO(headers): this declaration of ResPlayer_SeekAndRefresh differs from the shared one;
-// see the header restructure report.
-extern "C" void ResPlayer_SeekAndRefresh(void *entry, s32 value);
 s8 subtask_getFlag(u32 index);
 
 extern u8 pauseDialogBuffer[];  // pauseDialogBuffer

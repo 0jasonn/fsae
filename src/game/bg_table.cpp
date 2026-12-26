@@ -1,5 +1,5 @@
 #include "types.h"
-extern u8 data_02150fa0[], data_02140fa0[], data_02148fa0[];
+#include "engine/bg_map_screen.h"
 struct ResourceBufferEntry {
     u32 resource;
     u32 address;

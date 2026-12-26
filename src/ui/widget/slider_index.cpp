@@ -4,19 +4,6 @@
 #include "ui/widget/slider_index_api.h"
 #include "ui/widget/ui_element.h"
 
-// TODO(headers): declared in ui/widget/slider.h, which this file cannot include (its types clash with the
-// ones used here); see the header restructure report.
-extern "C" void ItemsPanel_markSelectedRow(void *self, s32 selected);
-
-// TODO(headers): this declaration of ItemsPanel_showArrows differs from the shared one;
-// see the header restructure report.
-extern "C" void ItemsPanel_showArrows(void *self);
-// TODO(headers): this declaration of ItemsPanel_setPage differs from the shared one; see the header restructure report.
-extern "C" void ItemsPanel_setPage(void *self, s16 position);
-// TODO(headers): this declaration of ItemsPanel_scrollToPage differs from the shared one;
-// see the header restructure report.
-extern "C" s32 ItemsPanel_scrollToPage(void *self, s16 position);
-
 // ItemsPanel setup and selection helpers (0x020b9380 through 0x020b94ac); names and record types are provisional.
 
 // Set the item count, reset the page and selection state, and initialize each visible row.

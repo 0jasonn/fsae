@@ -30,14 +30,12 @@ void ScrollIndicator_setHeight(ScrollIndicator *self, s32 value) {
 }
 
 // ScrollIndicator_setScroll(self, value) (0x020b895c, provisional name)
-extern "C" void ScrollIndicator_setScroll(ScrollIndicator *self, s16 value);
 void ScrollIndicator_setScroll(ScrollIndicator *self, s16 value) {
     self->scrollY = value;
 }
 
 // ScrollIndicator_updateArrows(self, arg) (0x020b8964, provisional name): updates both children with arg, then sets
 // the enable flag of the first child from value > 0 and of the second from value + offset < limit
-extern "C" void ScrollIndicator_updateArrows(ScrollIndicator *self, void *arg);
 void ScrollIndicator_updateArrows(ScrollIndicator *self, void *arg) {
     UIElement *child0;
     UIElement *child1;
@@ -53,7 +51,6 @@ void ScrollIndicator_updateArrows(ScrollIndicator *self, void *arg) {
 }
 
 // TocChapter_clear(self) (0x020b89e4, provisional name): all pointers and the count to zero
-extern "C" void TocChapter_clear(TocChapter *self);
 void TocChapter_clear(TocChapter *self) {
     self->pageName = NULL;
     self->title = NULL;

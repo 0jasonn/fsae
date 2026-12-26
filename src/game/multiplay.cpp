@@ -54,7 +54,7 @@ void multiplay_restart(void) {
     gameState.currentBgmId = 0xffff;
     if (gameState.continueFlag != 0) {
         for (i = 0; i < 4; i++) {
-            gameState.playerCounters[i] = multiSaveBlock.counters[i];
+            gameState.rupees[i] = multiSaveBlock.counters[i];
             gameState.kakeraCount[i] = multiSaveBlock.kakeraCount[i];
             gameState.heldItems[i] = multiSaveBlock.heldItems[i];
             gameState.health[i] = multiSaveBlock.health[i];
@@ -67,7 +67,7 @@ void multiplay_restart(void) {
         gameState.reviveCount = multiSaveBlock.reviveCount;
     } else {
         for (i = 0; i < 4; i++) {
-            multiSaveBlock.counters[i] = gameState.playerCounters[i];
+            multiSaveBlock.counters[i] = gameState.rupees[i];
             multiSaveBlock.kakeraCount[i] = gameState.kakeraCount[i];
             multiSaveBlock.heldItems[i] = gameState.heldItems[i];
             multiSaveBlock.health[i] = gameState.health[i];

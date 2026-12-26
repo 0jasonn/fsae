@@ -7,13 +7,6 @@
 #include "ui/widget/menu_release.h"
 #include "ui/widget/ntpg_layout.h"
 
-// TODO(headers): this declaration of ScrollButton_setScroll differs from the shared one;
-// see the header restructure report.
-extern "C" void ScrollButton_setScroll(void *obj, s32 value);
-// TODO(headers): this declaration of ScrollIndicator_setScroll differs from the shared one;
-// see the header restructure report.
-extern "C" void ScrollIndicator_setScroll(void *obj, s32 value);
-
 void Menu_SetBrightness(MenuWork *menu, s32 level);
 
 extern "C" void Menu_SwitchPage(MenuWork *menu, const void *key, void *source, s32 reverse) {
@@ -40,10 +33,10 @@ extern "C" void Menu_SwitchPage(MenuWork *menu, const void *key, void *source, s
     }
 
     Menu_ClearSlots(menu);
-    *(s16 *)((u8 *)menu->scrollButtons + 0x1c) = 0;
+    menu->scrollButtons->contentHeight = 0;
     ScrollButton_setScroll(menu->scrollButtons, 0);
     for (j = 0; j < 2; j++) {
-        *(s16 *)((u8 *)menu->views[j] + 0x1a) = 0;
+        menu->views[j]->contentHeight = 0;
         ScrollIndicator_setScroll(menu->views[j], 0);
     }
     Menu_Reset(menu);
@@ -54,11 +47,11 @@ extern "C" void Menu_SwitchPage(MenuWork *menu, const void *key, void *source, s
         Layout_build((NTPGLayout *)menu->sub.pageLayout, &holder, (NTFileHeader *)resource, (NTPGSource *)source);
         *(u16 *)((u8 *)menu->sub.pageLayout + 0x1c) = 0xae;
         Menu_SetActive(&menu->sub.list, menu->sub.pageLayout);
-        *(s16 *)((u8 *)menu->scrollButtons + 0x1c) =
+        menu->scrollButtons->contentHeight =
             ((s16 *)menu->sub.list.layout)[5];
         ScrollButton_setScroll(menu->scrollButtons, menu->sub.list.viewTop);
         for (j = 0; j < 2; j++) {
-            *(s16 *)((u8 *)menu->views[j] + 0x1a) =
+            menu->views[j]->contentHeight =
                 ((s16 *)menu->sub.list.layout)[5];
             ScrollIndicator_setScroll(menu->views[j], menu->sub.list.viewTop);
         }

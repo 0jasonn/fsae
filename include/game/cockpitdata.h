@@ -19,7 +19,7 @@ void pinch_bgm_check(void);
 
 // Cockpit block (cockpitState) and the per-type rupee value array.
 #include "engine/cockpit_state.h"
-extern s32 data_0212c7d4[];
+extern s32 gameState_rupees[];
 // Heart alarm and pinch state bytes.
 #include "engine/frame_counter.h"
 // Katti graphics tables.

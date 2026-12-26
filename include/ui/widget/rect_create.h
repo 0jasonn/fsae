@@ -10,7 +10,6 @@
 extern "C" {
 void *ObjButton_initCopy(void *self);
 void *UIStatic_initCopy(void *self);
-void *UIPanel_init(void *self);
 void *ScrollIndicator_init(ScrollIndicator *self);
 void *ManualButton_init(void *self);
 void *ObjButton_create(void *holder);

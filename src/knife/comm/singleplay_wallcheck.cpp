@@ -106,7 +106,7 @@ BOOL Knife_Single_SinglePlay_UpdateWallCheck(void *self, SpWorkPair *pair) {
                                     if (pair->entity0->animationState & 4) {
                                         sp->partnerState = ((sp->partnerState - 8) ^ 1) + 8;
                                     }
-                                    sp->stateArg0 = *(u16 *)(singlePlayTuning + 0xa);
+                                    sp->stateArg0 = singlePlayTuning->moveObjStateArg;
                                 }
                             } else {
                                 sp->partnerState = 8;

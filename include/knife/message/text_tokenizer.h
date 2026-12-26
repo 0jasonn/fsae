@@ -179,6 +179,14 @@ public:
     u32 size;                      // 0x08: bytes
 };
 
+// Knife::Message::IAppInfoGetter: the application's info for the tags. Declared without definitions, so no vtable is
+// emitted (the implementation is KnifeInfoGetter).
+class IAppInfoGetter {
+public:
+    virtual s32 getVariable(s32 id) const;           // number for a value tag
+    virtual void getText(s32 id, Text *text) const;  // name invented: text for the player name tag
+};
+
 // Full-width conversion: one character (0x0208fc84, fullwidth.cpp) and a whole text (0x0208fca8)
 s32 convertToFullWidth(s32 character);
 u32 convertToFullWidth(void *out, u32 outSize, const ICharacterEncodingScheme *dstCes, const Text *text);

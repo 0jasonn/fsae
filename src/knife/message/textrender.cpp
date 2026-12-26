@@ -25,26 +25,17 @@ void Knife_Message_TextRender_setup(void *a) {
 
 extern u8 textRenderCanvas_opsTable[]; // table stored at +0x18 of the renderer
 extern u8 msgGlyphColorMapIndex[]; // word the plain text stores the flag byte into
-// Copy of a Knife::Message::Text (three words)
-typedef struct KnifeMsgTextPlain {
-    u32 a;
-    u32 b;
-    u32 c;
-} KnifeMsgTextPlain;
-
 extern "C" void Knife_Message_TextRender_onReadPlainText(void *a, const void *text);
 void Knife_Message_TextRender_onReadPlainText(void *a, const void *text) {
     KnifeTextRender *self = (KnifeTextRender *)a;
-    const KnifeMsgTextPlain *src = (const KnifeMsgTextPlain *)text;
-    KnifeMsgTextPlain copy;
+    const Knife::Message::Text *src = (const Knife::Message::Text *)text;
+    Knife::Message::Text copy;
     s32 ch;
     void *field;
     s16 advance;
 
-    copy.a = src->a;
-    copy.b = src->b;
-    copy.c = src->c;
-    ch = ((const Knife::Message::Text *)&copy)->readFirstCharacter(0);
+    copy = *src;
+    ch = copy.readFirstCharacter(0);
     field = KnifeApp_getField20Address(KnifeApp_getInstance());
     self->canvas.operations = (const NNSG2dCharCanvasOps *)textRenderCanvas_opsTable;
     *(u32 *)msgGlyphColorMapIndex = self->colorMapIndex;

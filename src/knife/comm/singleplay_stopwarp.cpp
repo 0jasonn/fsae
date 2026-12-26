@@ -3,7 +3,7 @@
 
 using namespace Knife::Single::SinglePlay;
 
-// singlePlayTuning (const, declared in singleplay_movepartner.h): reads go through a (u8 *) cast so the loads stay in place, the const lets the counter store sink below the table load
+// singlePlayTuning: the reads cast const away so the loads stay in place, the const of the declaration lets the counter store sink below the table load
 
 // Knife::Single::SinglePlay::UpdateStopWarp(SinglePlayWork&) (0x02096cd4): counts the frames the partner has been left
 // behind (work+5) and warps it next to the controlled player once the count passes the table limit (doubled while player 1
@@ -26,12 +26,12 @@ BOOL Knife_Single_SinglePlay_UpdateStopWarp(void *self, SpWorkPair *pair) {
         if (work->player1->swimState != 0) {
             scale = 2;
         }
-        if (sp->stopWarpCount > ((u8 *)singlePlayTuning)[3] * scale) {
+        if (sp->stopWarpCount > ((SinglePlayTuning *)singlePlayTuning)->stopWarpFrames * scale) {
             if (Knife_Single_SinglePlay_WarpPartner(self, work->player0, work->player1)) {
                 sp->stopWarpCount = 0;
                 return TRUE;
             }
-            sp->stopWarpCount = ((u8 *)singlePlayTuning)[3] * scale;
+            sp->stopWarpCount = ((SinglePlayTuning *)singlePlayTuning)->stopWarpFrames * scale;
         }
         if (sp->partnerState == 1) {
             ((SinglePlayLogList *)((u8 *)sp + 0x34))->UpdateCurrentLogDistance(0x12);
@@ -41,12 +41,12 @@ BOOL Knife_Single_SinglePlay_UpdateStopWarp(void *self, SpWorkPair *pair) {
 checkTarget:
     if (work->moveMode == 3) {
         sp->stopWarpCount = sp->stopWarpCount + 1;
-        if (sp->stopWarpCount > ((u8 *)singlePlayTuning)[3]) {
+        if (sp->stopWarpCount > ((SinglePlayTuning *)singlePlayTuning)->stopWarpFrames) {
             if (Knife_Single_SinglePlay_WarpPartnerToTarget(self, work->player0, work->player1, (s16)work->targetX, (s16)work->targetY)) {
                 sp->stopWarpCount = 0;
                 return TRUE;
             }
-            sp->stopWarpCount = ((u8 *)singlePlayTuning)[3];
+            sp->stopWarpCount = ((SinglePlayTuning *)singlePlayTuning)->stopWarpFrames;
         }
     } else {
         sp->stopWarpCount = 0;

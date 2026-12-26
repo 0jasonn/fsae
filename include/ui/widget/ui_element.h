@@ -163,7 +163,7 @@ public:
     /* 88 */ UIStatic *cursor;
     /* 8c */ UIElement *showListButton;
     /* 90 */ UIElement *showSubListButton;
-    /* 94 */ void *scrollButtons;
+    /* 94 */ ScrollButton *scrollButtons;
     /* 98 */ s16 pressedButton;         // -1 for none
     /* 9a */ s16 sideTargetX;           // x offset that subPages eases towards
     /* 9c */ u16 mode;                  // 0 chapters in front, 1 sub pages in front, 2 no sub pages
@@ -187,5 +187,29 @@ using ntmv::m2d::UIElement;
 using ntmv::m2d::UIPanel;
 using ntmv::m2d::UIStatic;
 using ntmv::m2d::detail::ItemsPanel;
+
+// Functions of the elements that are called from other files (the member functions of the ROM's classes). Those that are
+// also called for derived elements take void *: mwcc adds a null check to the conversion to the base class.
+extern "C" {
+void *ObjButton_init(void *self);
+void ObjButton_setup(void *self, s16 *pos, s16 *size, s32 value);
+void *UIStatic_init(void *self);
+void UIStatic_setup(void *self, s16 *pos, s16 *size, s32 value);
+void *UIPanel_init(void *self);
+void UIPanel_setChildren(void *self, void *holder, void **src, s32 count, s16 *pos, s16 *size);
+void ScrollButton_setScroll(ScrollButton *self, s32 value);
+void ScrollButton_countDown(ScrollButton *self);
+void ScrollIndicator_setScroll(ScrollIndicator *self, s16 value);
+void ScrollIndicator_updateArrows(ScrollIndicator *self, void *arg);
+void ItemsPanel_showArrows(ItemsPanel *self);
+void ItemsPanel_setPage(ItemsPanel *self, s16 position);
+s32 ItemsPanel_scrollToPage(ItemsPanel *self, s16 position);
+void ItemsPanel_markSelectedRow(ItemsPanel *self, s32 selected);
+void ManualTocPanel_setGuideShown(ManualTocPanel *self, u8 flag);
+s32 ManualTocPanel_tryToggleGuide(ManualTocPanel *self, u8 *out);
+u8 ManualTocPanel_toggleGuide(ManualTocPanel *self);
+u8 ManualTocPanel_toggleList(ManualTocPanel *self);
+void ManualTocPanel_setChapters(ManualTocPanel *self, TocChapterList *list);
+}
 
 #endif

@@ -1,9 +1,6 @@
 #include "engine/functions.h"
 #include "ui/widget/ui_element.h"
 
-// TODO(headers): this declaration of UIPanel_init differs from the shared one; see the header restructure report.
-extern "C" void *UIPanel_init(void *self);
-
 extern u8 scrollButtonVtable[];
 
 // ScrollButton_init (provisional name): constructor of ScrollButton

@@ -97,7 +97,7 @@ void set3d_possess(Entity *e) {
                         threshold = 0x14;
                     }
                 }
-                if (gameState.playerCounters[e->type2] < threshold) {
+                if (gameState.rupees[e->type2] < threshold) {
                     VARS(Vars_Set3d, e)->shortDropCount++;
                 } else {
                     VARS(Vars_Set3d, e)->shortDropCount = 0;
@@ -199,7 +199,7 @@ void set3d_possess(Entity *e) {
                 count = 0;
                 threshold = elapsed < 0x708 ? 1 : (elapsed < 0x960 ? 5 : 0x14);
                 for (i = 0; i < gameState.playerCount; i++) {
-                    if (gameState.playerCounters[i] >= threshold && playerWork[i].callState == 0 &&
+                    if (gameState.rupees[i] >= threshold && playerWork[i].callState == 0 &&
                         playerWork[i].entity->health != 0) {
                         listB[count++] = i;
                     }

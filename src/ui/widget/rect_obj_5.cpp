@@ -20,8 +20,8 @@ void UIStatic_advance(UIStatic *self, void *arg) {
 
 // UIPanel_init(self) (0x020b8020, provisional name): UIElement_init with the vtable uiPanelVtable, the field at +0x14
 // and the halfword at +0x18 cleared. Returns self.
-extern "C" void *UIPanel_init(UIPanel *self);
-void *UIPanel_init(UIPanel *self) {
+void *UIPanel_init(void *selfv) {
+    UIPanel *self = (UIPanel *)selfv;
     UIElement_init(self);
     *(void **)self = uiPanelVtable;
     self->children = 0;

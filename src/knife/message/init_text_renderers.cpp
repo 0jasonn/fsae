@@ -13,8 +13,8 @@ extern "C" ChainNode messageTextRenderer_dtorNode;
 extern "C" ChainNode pictogramRenderers_dtorNode;
 extern "C" void __sinit_020df3e0(void) {
     Knife_Message_TextRenderer_TextRenderer(&messageTextRenderer);
-    Chain_Push((u32)&messageTextRenderer, (u32)Knife_Message_TextRenderer_dtor_TextRenderer_0a4f80, &messageTextRenderer_dtorNode);
+    __register_global_object((void *)&messageTextRenderer, (void *)Knife_Message_TextRenderer_dtor_TextRenderer_0a4f80, &messageTextRenderer_dtorNode);
     __cxa_vec_ctor(&mainPictogramRenderer, 2, sizeof(Knife::Message::PictogramRenderer), (void *)Knife_Message_PictogramRenderer_initGlobal, (void *)Knife_Message_PictogramRenderer_noop);
-    Chain_Push(0, (u32)Knife_Message_i_FinalizeRenderTargets, &pictogramRenderers_dtorNode);
+    __register_global_object(0, (void *)Knife_Message_i_FinalizeRenderTargets, &pictogramRenderers_dtorNode);
 }
 #pragma section init end

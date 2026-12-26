@@ -3,9 +3,6 @@
 #include "types.h"
 #include "ui/widget/ui_element.h"
 
-// TODO(headers): this declaration of ObjButton_init differs from the shared one; see the header restructure report.
-extern "C" void *ObjButton_init(void *self);
-
 // rect_slot2: function ManualButton_init (0x020bba00), provisional name.
 
 extern u8 manualButtonVtable[];

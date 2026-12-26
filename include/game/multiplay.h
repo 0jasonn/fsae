@@ -20,7 +20,7 @@ typedef struct MultiFlagWord { u32 b0 : 2; u32 b2 : 2; u32 b4 : 2; u32 b6 : 2; }
 // Saved multiplay record (multiSaveBlock, 0x2c bytes): a copy of the per-player parts of gameState.
 typedef struct MultiSaveBlock {
     /* 00 */ u32 score;             // gameState.score
-    /* 04 */ u32 counters[4];       // gameState.playerCounters
+    /* 04 */ u32 counters[4];       // gameState.rupees
     /* 14 */ u8 kakeraCount[4];          // gameState.kakeraCount
     /* 18 */ u8 heldItems[4];         // gameState.heldItems
     /* 1c */ u8 health[4];         // gameState.health

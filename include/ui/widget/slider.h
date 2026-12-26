@@ -15,8 +15,6 @@ typedef struct SliderEvent {
 
 extern "C" {
 s32 ItemsPanel_handleInput(ItemsPanel *self, SliderEvent *event, const struct MenuInput *input);
-void ItemsPanel_markSelectedRow(void *self, s32 selected);
-s32 ItemsPanel_scrollToPage(ItemsPanel *self, s16 position);
 s32 ItemsPanel_findHit(const ItemsPanel *self, s16 *pos); // rect_hit_rows.cpp: the child under pos, or -1
 }
 

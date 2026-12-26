@@ -14,12 +14,6 @@ namespace Knife {
 namespace Message {
 class PictogramRenderer;
 
-// Interface of the tokenizer's app info (vptr only; no method is called or defined here, so the slot is not known)
-class IAppInfoGetter {
-public:
-    virtual s32 getVariable(s32 id) const;
-};
-
 // Knife::Message::TextRenderer. Two interface bases: IAppInfoGetter at +0 and ITokenAnalyzer at +4 (the tokens analyze
 // through the second). The tokenizer is embedded at +0x0c.
 class TextRenderer : public IAppInfoGetter, public ITokenAnalyzer {

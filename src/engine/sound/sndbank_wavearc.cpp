@@ -35,8 +35,8 @@ void *SndBank_AcquireWaveArc(s32 index, void *record, s32 flag) {
         if (bytesRead != entrySize + 0x3c) {
             return 0;
         }
-        MI_CpuCopy8(arc->data, arc->data + arc->count * 4, entrySize);
-        MI_CpuFill8(arc->data, 0, entrySize);
+        MI_CpuCopy8(arc->waveAddress, &arc->waveAddress[arc->waveCount], entrySize);
+        MI_CpuFill8(arc->waveAddress, 0, entrySize);
         DC_StoreRange(arc, doubleSize + 0x3c);
         if (flag != 0) {
             SndTable_SetWord14(index, (u32)arc);

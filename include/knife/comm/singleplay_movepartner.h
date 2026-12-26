@@ -7,8 +7,7 @@
 #include "knife/comm/singleplay_work_api.h"
 #include "knife/comm/singleplay_2.h"
 #include "engine/misc.h"
-
-extern const u8 singlePlayTuning[]; // const here: the scheduler hoists the table load above the stores to PlayerData
+#include "knife/comm/singleplay_tuning.h"
 
 // SinglePlay functions the partner update defines or calls (plain names, `this` as void *).
 extern "C" {

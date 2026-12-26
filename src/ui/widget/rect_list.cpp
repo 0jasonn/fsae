@@ -17,8 +17,8 @@ extern "C" void ResPlayerPool_draw(void *owner, void *value, s32 x, s32 y);
 
 // UIPanel_setChildren(self, holder, src, count, pos, size) (0x020b8078, provisional name): allocates the item array
 // of count pointers, copies src into it, and sets the offset from pos and the size from size
-extern "C" void UIPanel_setChildren(UIPanel *self, void *holder, void **src, s32 count, s16 *pos, s16 *size);
-void UIPanel_setChildren(UIPanel *self, void *holder, void **src, s32 count, s16 *pos, s16 *size) {
+void UIPanel_setChildren(void *selfv, void *holder, void **src, s32 count, s16 *pos, s16 *size) {
+    UIPanel *self = (UIPanel *)selfv;
     s32 i;
 
     self->children = (UIElement **)UIPanel_allocChildren(holder, count);

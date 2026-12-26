@@ -22,11 +22,11 @@ MenuWork *Menu_releaseBlocks(MenuWork *menu) {
     Ctrl_freeVirtualBlock(&holder, (s32)*(void **)((u8 *)menu + 0x35c));
     ResPlayerPool_delete(&holder, *(void **)((u8 *)menu + 0x344));
     ResPlayerPool_delete(&holder, *(void **)((u8 *)menu + 0x340));
-    if (*(void **)((u8 *)menu + 0x14) != NULL) {
-        Heap_VirtualFree(menu, *(void **)((u8 *)menu + 0x14));
+    if (menu->imageArchiveFile != NULL) {
+        Heap_VirtualFree(menu, menu->imageArchiveFile);
     }
-    if (*(void **)((u8 *)menu + 0x10) != NULL) {
-        Heap_VirtualFree(menu, *(void **)((u8 *)menu + 0x10));
+    if (menu->scriptArchiveFile != NULL) {
+        Heap_VirtualFree(menu, menu->scriptArchiveFile);
     }
     Packed_noop((u8 *)menu + 0x40500);
     Packed_noop((u8 *)menu + 0x403f8);

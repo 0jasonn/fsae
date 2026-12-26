@@ -3,9 +3,7 @@
 #include "types.h"
 #include "engine/player.h"
 #include "engine/language.h"
-
-// TODO(headers): this declaration of MI_UncompressLZ16 differs from the shared one; see the header restructure report.
-extern "C" void MI_UncompressLZ16(const void *src, void *dst, u32 flags); // flags: the entry word, bit 31 set
+#include "sdk/mi/mi_uncompress.h"
 
 // Functions in this file (module dataload, original names from the debug build): DataLoad (DataLoad(unsigned short))
 //
@@ -82,7 +80,7 @@ void DataLoad(u16 index) {
             dest = entry->dest;
             flags = entry->flags;
             if (flags & 0x80000000) {
-                MI_UncompressLZ16(src, (void *)dest, flags);
+                ((void (*)(const void *, void *, u32))MI_UncompressLZ16)(src, (void *)dest, flags);
             } else {
                 MIi_CpuCopy16(src, (void *)dest, flags);
             }

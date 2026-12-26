@@ -8,14 +8,7 @@
 #include "sdk/os/os_interrupts.h"
 #include "sdk/os/dc_cache.h"
 #include "sdk/os/os_irq.h"
-
-// Wave archive image as it is read from the sound table: a 0x3c byte header whose word at +0x38 counts the entries,
-// followed by the entry words (and a second block of the same size that is filled by the copy).
-typedef struct SndWaveArc {
-    u8 unk_00[0x38];
-    s32 count;        // 0x38
-    u8 data[1];       // 0x3c
-} SndWaveArc;
+#include "sdk/snd/snd_bank.h"
 
 extern s32 data_021848b4[]; // header of the archive being read (0x3c bytes)
 

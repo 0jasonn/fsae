@@ -12,6 +12,32 @@ typedef struct Vars_Timer {
 } Vars_Timer;
 #define VT(e) VARS(Vars_Timer, e)
 
+// The body that carries the arms (the parent of every em30 part)
+typedef struct Vars_Em30Body {
+    /* 00 */ u8 unk_00[0x70];
+    /* 70 */ u8 armFlags;         // two bits per arm (flagBits[type2] and flagBits[type2 + 2]), 0xff removes the parts
+    /* 71 */ u8 unk_71[7];
+    /* 78 */ u8 orbitOffsets[8];  // packed offsets, 0x88 = no offset (see Vars_020417e8)
+} Vars_Em30Body;
+#define VBODY(e) VARS(Vars_Em30Body, e)
+
+// An arm (type 0) and, in the first bytes, its other parts
+typedef struct Vars_Em30Arm {
+    /* 00 */ u8 unk_00[0x70];
+    /* 70 */ u8 startDirection;   // written only
+    /* 71 */ u8 turnStep;         // change of direction per frame, signed
+    /* 72 */ u8 chainFlags;       // bit 0: the chain segments (type 3) lean to the side the arm points to
+    /* 73 */ u8 colorIndex;       // first of the two entries in em30_spriteTable
+} Vars_Em30Arm;
+#define VARM(e) VARS(Vars_Em30Arm, e)
+
+// The flower (type 1)
+typedef struct Vars_Em30Flower {
+    /* 00 */ u8 unk_00[0x70];
+    /* 70 */ u8 soundPlayed;      // the opening sound of this animation cycle was played
+} Vars_Em30Flower;
+#define VFLOWER(e) VARS(Vars_Em30Flower, e)
+
 // Actor em30: moveInit, Em30, em30_type0, em30_type0_init, em30_type0_wait, type0_open, type0_blossom, type0_close,
 // type0_suihei, type0_suiheiWait, type0_cercle, type0_kamae, type0_attackInit, type0_attackOpen, type0_attackBlossom,
 // type0_attackClose, type0_attackEnd, em30_type1, em30_type2, em30_type3, setUde, setFlower,
@@ -25,21 +51,21 @@ extern const s16 trigTable[];
 
 // moveInit (0x020421f8): fills the eight bytes at 0x78 with 0x88.
 void moveInit(Entity *e) {
-    e->unk_6c[0x0c] = 0x88;
-    e->unk_6c[0x0d] = 0x88;
-    e->unk_6c[0x0e] = 0x88;
-    e->unk_6c[0x0f] = 0x88;
-    e->unk_6c[0x10] = 0x88;
-    e->unk_6c[0x11] = 0x88;
-    e->unk_6c[0x12] = 0x88;
-    e->unk_6c[0x13] = 0x88;
+    VBODY(e)->orbitOffsets[0] = 0x88;
+    VBODY(e)->orbitOffsets[1] = 0x88;
+    VBODY(e)->orbitOffsets[2] = 0x88;
+    VBODY(e)->orbitOffsets[3] = 0x88;
+    VBODY(e)->orbitOffsets[4] = 0x88;
+    VBODY(e)->orbitOffsets[5] = 0x88;
+    VBODY(e)->orbitOffsets[6] = 0x88;
+    VBODY(e)->orbitOffsets[7] = 0x88;
 }
 
-// Em30 (0x02042220): runs the handler for this type, copies the parent's state, and removes
+// Em30 (0x02042220): runs the handler for this type, takes over the hits of the parent, and removes
 // this entity once the parent is gone.
 void Em30(Entity *e) {
     em30_typeTable[e->type](e);
-    if (e->parent->unk_6c[4] == 0xff) {
+    if (VBODY(e->parent)->armFlags == 0xff) {
         PutObjWork(e);
     } else {
         e->z.HALF.HI = em30_zByFrame[(e->parent->frame & 0x70) >> 4];
@@ -91,9 +117,9 @@ void em30_type0_init(Entity *e) {
     e->groundFxOffsetY = 8;
     e->drawFlags.shadowMode = 3;
     e->statusFlags |= 0x80;
-    e->unk_6c[4] = e->direction;
+    VARM(e)->startDirection = e->direction;
     e->hitbox = em30_type0Hitbox;
-    e->unk_6c[6] = 1;
+    VARM(e)->chainFlags = 1;
     InitAnimationForceUpdate(e, 0);
 }
 // em30_type0_wait (0x02042398): when the timer runs out, picks a turn sign from the direction, takes a
@@ -105,9 +131,9 @@ void em30_type0_wait(Entity *e) {
         return;
     }
     int sign = (e->direction > 0x80) ? 1 : -1;
-    e->unk_6c[5] = sign;
-    e->unk_6c[7] = ((u32)RANDOM_WITH_ARG(sign) % em30_randRangeByPlayers[gameState.playerCount - 2]) << 1;
-    if (e->parent->unk_6c[4] & flagBits[e->type2]) {
+    VARM(e)->turnStep = sign;
+    VARM(e)->colorIndex = ((u32)RANDOM_WITH_ARG(sign) % em30_randRangeByPlayers[gameState.playerCount - 2]) << 1;
+    if (VBODY(e->parent)->armFlags & flagBits[e->type2]) {
         e->action = 2;
     } else {
         e->action = 5;
@@ -159,7 +185,7 @@ void type0_close(Entity *e) {
     }
     e->action = 5;
     e->groundFxOffsetY = 8;
-    e->parent->unk_6c[4] = 0;
+    VBODY(e->parent)->armFlags = 0;
     InitAnimationForceUpdate(e, 0);
     PutObjWork(VPARTS(e)->partA);
     PutObjWork(VPARTS(e)->partB);
@@ -169,85 +195,77 @@ void type0_close(Entity *e) {
 // multiple of 0x40 it sets action 6 and marks the parent with a bit from flagBits.
 void type0_suihei(Entity *e) {
     Entity *parent = e->parent;
-    if ((parent->unk_6c[4] & 3) != 3) {
+    if ((VBODY(parent)->armFlags & 3) != 3) {
         return;
     }
-    e->direction += (u8)(s8)e->unk_6c[5];
+    e->direction += (u8)(s8)VARM(e)->turnStep;
     if ((e->direction & 0x3f) != 0) {
         return;
     }
     e->action = 6;
-    e->unk_6c[6] &= 0xfe;
-    parent->unk_6c[4] |= (u8)flagBits[e->type2 + 2];
+    VARM(e)->chainFlags &= 0xfe;
+    VBODY(parent)->armFlags |= (u8)flagBits[e->type2 + 2];
 }
 
 // type0_suiheiWait (0x020425a4): when the parent's flag byte is clear, switches to action 7 and sets
 // the sprite priority (oamPriority copied into drawList).
 void type0_suiheiWait(Entity *e) {
-    if (e->parent->unk_6c[4] != 0) {
+    if (VBODY(e->parent)->armFlags != 0) {
         return;
     }
     e->action = 7;
     e->spriteSettings.oamPriority = 1;
     e->spriteSettings.drawList = e->spriteSettings.oamPriority;
-    e->unk_6c[5] = 2;
+    VARM(e)->turnStep = 2;
 }
 
 // type0_cercle (0x020425e8): steps the direction; when it reaches 0xc0 or 0x40 with the parent
 // flag set, switches to action 8 and toggles the parent's bit from flagBits.
 void type0_cercle(Entity *e) {
     Entity *parent = e->parent;
-    e->direction += (u8)(s8)e->unk_6c[5];
-    if (parent->unk_6c[4] == 0) {
+    e->direction += (u8)(s8)VARM(e)->turnStep;
+    if (VBODY(parent)->armFlags == 0) {
         return;
     }
     if ((u8)e->direction == 0xc0) {
         e->action = 8;
-        e->unk_6c[5] = 0xff;
-        e->unk_6c[6] |= 1;
-        parent->unk_6c[4] ^= (u8)flagBits[e->type2];
+        VARM(e)->turnStep = 0xff;
+        VARM(e)->chainFlags |= 1;
+        VBODY(parent)->armFlags ^= (u8)flagBits[e->type2];
         e->spriteSettings.oamPriority = 2;
         e->spriteSettings.drawList = e->spriteSettings.oamPriority;
         return;
     }
     if ((u8)e->direction == 0x40) {
         e->action = 8;
-        e->unk_6c[5] = 1;
-        e->unk_6c[6] |= 1;
-        parent->unk_6c[4] ^= (u8)flagBits[e->type2];
+        VARM(e)->turnStep = 1;
+        VARM(e)->chainFlags |= 1;
+        VBODY(parent)->armFlags ^= (u8)flagBits[e->type2];
         e->spriteSettings.oamPriority = 2;
         e->spriteSettings.drawList = e->spriteSettings.oamPriority;
     }
 }
-
-// Overlay of the fields type0_kamae uses.
-typedef struct VarsKamae {
-    /* 00 */ u8 unk_00[0x71];
-    /* 71 */ s8 turnStep; // signed change of direction per frame
-} VarsKamae;
-
-#define KAMAE(e) VARS(VarsKamae, e)
 
 // type0_kamae (0x020426e0): turns the entity's direction by turnStep each frame until it reaches the end angle (0x60 or
 // 0xa0), then switches to action 9, marks its flag bit in the parent and plays a sound.
 void type0_kamae(Entity *e) {
     Entity *parent = e->parent;
 
-    if (parent->unk_6c[4] & 4) {
+    if (VBODY(parent)->armFlags & 4) {
         return;
     }
-    e->direction += KAMAE(e)->turnStep;
-    if (KAMAE(e)->turnStep > 0) {
+    e->direction += (s8)VARM(e)->turnStep;
+    if ((s8)VARM(e)->turnStep > 0) {
         if (e->direction == 0x58) {
             e->direction = 0x60;
             e->action = 9;
-            parent->unk_6c[4] |= (u8)flagBits[e->type2];
+            VBODY(parent)->armFlags |= (u8)flagBits[e->type2];
             EnqueueSFX(0x9e);
         }
     } else if (e->direction == 0xa8) {
         e->direction = 0xa0;
         e->action = 9;
-        parent->unk_6c[4] |= (u8)flagBits[e->type2];
+        VBODY(parent)->armFlags |= (u8)flagBits[e->type2];
         EnqueueSFX(0x9e);
     }
 }
@@ -255,7 +273,7 @@ void type0_kamae(Entity *e) {
 // type0_attackInit (0x02042798): when the parent's low flags are clear, picks action 0xa or 0xd
 // from the parent bit in flagBits.
 void type0_attackInit(Entity *e) {
-    u8 parentFlags = e->parent->unk_6c[4];
+    u8 parentFlags = VBODY(e->parent)->armFlags;
     if (parentFlags & 3) {
         return;
     }
@@ -337,7 +355,7 @@ void type0_attackClose(Entity *e) {
         return;
     }
     e->action = 0xd;
-    e->parent->unk_6c[4] = 0;
+    VBODY(e->parent)->armFlags = 0;
     InitAnimationForceUpdate(e, 0);
     PutObjWork(VPARTS(e)->partA);
     PutObjWork(VPARTS(e)->partB);
@@ -345,7 +363,7 @@ void type0_attackClose(Entity *e) {
 
 // type0_attackEnd (0x020429a8): while the parent's low flags are set, waits in action 1 for 0x3c frames.
 void type0_attackEnd(Entity *e) {
-    if (e->parent->unk_6c[4] & 3) {
+    if (VBODY(e->parent)->armFlags & 3) {
         e->action = 1;
         e->timer = 0x3c;
     }
@@ -363,13 +381,13 @@ void em30_type1(Entity *e) {
     }
     ObjPosCopyOfs32(e->child, e, 0, 1);
     if (e->frame & 2) {
-        if (e->unk_6c[4] != 0) {
+        if (VFLOWER(e)->soundPlayed != 0) {
             return;
         }
-        e->unk_6c[4] = 1;
+        VFLOWER(e)->soundPlayed = 1;
         EnqueueSFX(0x9c);
     } else {
-        e->unk_6c[4] = 0;
+        VFLOWER(e)->soundPlayed = 0;
     }
 }
 
@@ -414,7 +432,7 @@ void em30_type3(Entity *e) {
     e->x.WORD = parent->x.WORD + quarterX * e->type2;
     s32 quarterY = (child->y.WORD - parent->y.WORD) >> 2;
     e->y.WORD = parent->y.WORD + quarterY * e->type2;
-    if ((child->unk_6c[6] & 1) == 0) {
+    if ((VARM(child)->chainFlags & 1) == 0) {
         return;
     }
     if (child->direction == 0x60) {
@@ -456,7 +474,7 @@ BOOL setUde(Entity *e) {
         second->parent = e->parent;
         first->child = e;
         second->child = e;
-        second->unk_6c[4] = e->direction;
+        VARM(second)->startDirection = e->direction;
         ObjPosCopy(e, first);
         ObjPosCopy(e, second);
         RegistObjWork(4, first);
@@ -498,7 +516,7 @@ int setFlower(Entity *e) {
 // and copies it into the second sprite index field.
 
 void Enemy_SetSpriteFromTable(Entity *e) {
-    e->spriteSettings.basePalette = em30_spriteTable[e->child->unk_6c[7] + e->type - 1];
+    e->spriteSettings.basePalette = em30_spriteTable[VARM(e->child)->colorIndex + e->type - 1];
     e->spriteSettings.palette = e->spriteSettings.basePalette;
 }
 

@@ -7,11 +7,11 @@
 
 
 int CalcRupeeDiff(u8 index) {
-    u32 base = gameState.playerCounters[index];
+    u32 base = gameState.rupees[index];
     int best = 0;
     s8 i;
     for (i = 3; i >= 0; i--) {
-        int diff = gameState.playerCounters[i] - base;
+        int diff = gameState.rupees[i] - base;
         if (diff > best) {
             best = diff;
         }

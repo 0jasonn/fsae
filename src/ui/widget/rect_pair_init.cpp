@@ -5,13 +5,6 @@
 #include "ui/widget/res_player_pool.h"
 #include "ui/widget/ui_element.h"
 
-// TODO(headers): this declaration of ObjButton_setup differs from the shared one;
-// see the header restructure report.
-extern "C" void ObjButton_setup(void *self, s16 *pos, s16 *size, s32 value);
-// TODO(headers): this declaration of UIPanel_setChildren differs from the shared one;
-// see the header restructure report.
-extern "C" void UIPanel_setChildren(void *self, void *holder, void **src, s32 count, s16 *pos, s16 *size);
-
 // rect_pair_init: function ScrollButton_setup (0x020b8440), provisional name.
 
 // Table of two entries (scrollButtonParams): the x position and the halfword w of each child

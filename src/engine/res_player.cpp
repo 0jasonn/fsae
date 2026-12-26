@@ -127,9 +127,8 @@ void ResPlayer_AdvanceAndRefresh(void *player, s32 frames) {
 }
 
 // ResPlayer_SeekAndRefresh (provisional name): when ResCursor_SeekAndReset to index succeeds, ResPlayer_Refresh.
-extern "C" void ResPlayer_SeekAndRefresh(u8 *player, u32 index);
-void ResPlayer_SeekAndRefresh(u8 *player, u32 index) {
-    if (ResCursor_SeekAndReset(player, index) != 0) {
-        ResPlayer_Refresh(player);
+void ResPlayer_SeekAndRefresh(void *player, s32 index) {
+    if (ResCursor_SeekAndReset((u8 *)player, index) != 0) {
+        ResPlayer_Refresh((u8 *)player);
     }
 }

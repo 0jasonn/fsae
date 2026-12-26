@@ -17,7 +17,7 @@ void TextTokenizer::onReadPlayerNameTag(s32 value) {
     Text text;
 
     text.clear();
-    appInfo->slot1(value, &text);
+    appInfo->getText(value, &text);
     onReadPlainText(&text);
 }
 
@@ -28,7 +28,7 @@ void TextTokenizer::onReadSPSwitchTag(s32 value, const Text *first, const Text *
     s32 number;
 
     text.clear();
-    number = getGrammaticalNumber((Language)language, appInfo->slot0(value));
+    number = getGrammaticalNumber((Language)language, appInfo->getVariable(value));
     if (number == 0) {
         text = *first;
     } else {

@@ -3,6 +3,7 @@
 #include "types.h"
 #include "engine/stream_api.h"
 #include "sdk/msl/msl_file.h"
+#include "engine/str_format.h"
 
 extern "C" void *CopyBytes(void *dst, const void *src, u32 count);
 
@@ -19,14 +20,6 @@ s32 Sub_CallChecked(s32 a, s32 b, s32 c) {
 }
 
 // Writes count bytes of src into the buffer at buf + pos (count is cut to the space left below size) and advances pos.
-typedef struct RingBuf {
-    u8 *buf;
-    u32 size;
-    u32 pos;
-} RingBuf;
-
-extern "C" s32 RingBuf_Write(RingBuf *rb, const void *src, u32 count);
-
 s32 RingBuf_Write(RingBuf *rb, const void *src, u32 count) {
     u32 pos;
 

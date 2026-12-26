@@ -17,10 +17,10 @@ extern "C" ChainNode staffRollTextRenderer_dtorNode;
 extern "C" ChainNode staffRollTextTokenizer_dtorNode;
 extern "C" void __sinit_020df470(void) {
     __cxa_vec_ctor(staffRollRenderTargets, 0x10, 0x68, (void *)Knife_Message_RenderTarget_RenderTarget, (void *)Knife_Message_RenderTarget_dtor_RenderTarget_0a2dd4);
-    Chain_Push(0, (u32)subTask_staffroll_destroyRenderTargets, &staffRollRenderTargets_dtorNode);
+    __register_global_object(0, (void *)subTask_staffroll_destroyRenderTargets, &staffRollRenderTargets_dtorNode);
     Knife_Message_TextRenderer_TextRenderer(staffRollTextRenderer);
-    Chain_Push((u32)staffRollTextRenderer, (u32)Knife_Message_TextRenderer_dtor_TextRenderer_0a4f80, &staffRollTextRenderer_dtorNode);
+    __register_global_object((void *)staffRollTextRenderer, (void *)Knife_Message_TextRenderer_dtor_TextRenderer_0a4f80, &staffRollTextRenderer_dtorNode);
     Knife_Message_TextTokenizer_ctor_08e3b4(staffRollTextTokenizer);
-    Chain_Push((u32)staffRollTextTokenizer, (u32)Knife_Message_TextTokenizer_dtor_TextTokenizer_08e3f8, &staffRollTextTokenizer_dtorNode);
+    __register_global_object((void *)staffRollTextTokenizer, (void *)Knife_Message_TextTokenizer_dtor_TextTokenizer_08e3f8, &staffRollTextTokenizer_dtorNode);
 }
 #pragma section init end

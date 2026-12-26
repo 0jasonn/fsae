@@ -22,7 +22,6 @@ void ScrollButton_setPressed(ScrollButton *self, u8 first, u8 second) {
 
 // ScrollButton_setScroll(self, value) (0x020b86f4, provisional name): stores value at +0x20, then the unk_bit1 bit of
 // child 1 is set when value is not positive and the one of child 0 when value + value at +0x1e is at least the limit
-extern "C" void ScrollButton_setScroll(ScrollButton *self, s32 value);
 void ScrollButton_setScroll(ScrollButton *self, s32 value) {
     UIElement *child;
 
@@ -34,7 +33,6 @@ void ScrollButton_setScroll(ScrollButton *self, s32 value) {
 }
 
 // ScrollButton_countDown(self) (0x020b8760, provisional name): counts down both children (child 1 first)
-extern "C" void ScrollButton_countDown(ScrollButton *self);
 void ScrollButton_countDown(ScrollButton *self) {
     ObjButton_countDown(self->children[1]);
     ObjButton_countDown(self->children[0]);

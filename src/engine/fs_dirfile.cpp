@@ -20,8 +20,7 @@ s32 Fs_ReleaseArchive(void *archive) {
 
 // Fs_GetDirFileOffset (Fs_GetDirFileOffset, provisional name): looks up the directory path. When it is found, returns the base
 // offset of the directory (word at +0x64 of the directory) plus the field at +0x24 of the file handle; returns 0 otherwise.
-extern "C" s32 Fs_GetDirFileOffset(void *path);
-s32 Fs_GetDirFileOffset(void *path) {
+void *Fs_GetDirFileOffset(const void *path) {
     FSFile file;
     u8 *dir;
     s32 offset;
@@ -35,5 +34,5 @@ s32 Fs_GetDirFileOffset(void *path) {
         offset = *(s32 *)(dir + 0x64) + fieldOffset;
         FS_CloseFile(&file);
     }
-    return offset;
+    return (void *)offset;
 }

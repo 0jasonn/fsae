@@ -32,8 +32,8 @@ BOOL Knife_Single_SinglePlay_UpdateWarpZoneCheck(void *self, SpWorkPair *pair) {
             return TRUE;
         }
         work->warpZoneCount = work->warpZoneCount + 1;
-        if (work->warpZoneCount > singlePlayTuning[0]) {
-            work->warpZoneCount = singlePlayTuning[0];
+        if (work->warpZoneCount > singlePlayTuning->warpZoneFrames) {
+            work->warpZoneCount = singlePlayTuning->warpZoneFrames;
             node = objListHeads[6].next;
             end = &objListHeads[6];
             count = 0;

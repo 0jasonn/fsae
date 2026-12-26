@@ -40,7 +40,7 @@ void plate_init_058460(Entity *e) {
         palette = (playerWork[e->type2].paletteBits.color + 8) | 0x80;
         *(u8 *)(sselCellBlock + (tbl + e->type2)[7] + 0xa) = palette;
     }
-    VPLATE(e)->limit = gameState.playerCounters[e->type2];
+    VPLATE(e)->limit = gameState.rupees[e->type2];
     VPLATE(e)->count = 0;
     GetSetWork(13, 3, 0)->parent = e;
     GetSetWork(13, 4, 0)->parent = e;

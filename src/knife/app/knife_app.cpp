@@ -10,6 +10,7 @@
 #include "knife/message/text_tokenizer.h"
 #include "engine/language.h"
 #include "ui/message.h"
+#include "engine/chain.h"
 
 using namespace Knife::Message;
 
@@ -49,7 +50,7 @@ void *KnifeApp_getInstance(void) {
         Knife_Message_TextTokenizer_ctor_08e3b4(app + 0x1bc);
         Knife_Hud_HudManager_ctor(app + 0x1f8);
         *(u32 *)(app + 0x30) = 0;
-        Chain_Push(app, (void *)KnifeApp_dtor_KnifeApp, knifeApp_instanceDtorNode);
+        __register_global_object(app, (void *)KnifeApp_dtor_KnifeApp, knifeApp_instanceDtorNode);
         knifeApp_instanceInitFlags |= 1;
     }
     return knifeApp_instance;

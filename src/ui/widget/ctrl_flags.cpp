@@ -4,32 +4,22 @@
 #include "ui/widget/ctrl_flags.h"
 #include "ui/widget/slider_ctrl_api.h"
 #include "ui/widget/ui_element.h"
-
-// TODO(headers): declared in ui/widget/menu.h, which this file cannot include (its types clash with the
-// ones used here); see the header restructure report.
-extern "C" void *Menu_AcquirePoolEntry(void *pool, s32 id, s32 value);
-
-// TODO(headers): this declaration of ManualTocPanel_setGuideShown differs from the shared one;
-// see the header restructure report.
-extern "C" void ManualTocPanel_setGuideShown(void *self, s32 flag);
+#include "ui/widget/menu_pool.h"
 
 // ctrl_flags: functions ManualTocPanel_toggleGuide (0x020bb660), ManualTocPanel_tryToggleGuide (0x020bb698), ManualTocPanel_toggleList (0x020bb6c8) and
 // ManualTocPanel_pressCloseButton (0x020bb70c), provisional names. The controller record is the one of slider_ctrl.cpp, with the
 // pointers at +0x1c, +0x68 and +0x6c and the flag bytes at +0xac and +0xad.
 
-
 // ManualTocPanel_toggleGuide(self) (0x020bb660, provisional name): ManualTocPanel_setGuideShown with 1 when flagAc is zero (otherwise 0), then
 // Menu_AcquirePoolEntry on the pointer at +0x1c with 2 and 0x80; returns flagAc
-extern "C" u8 ManualTocPanel_toggleGuide(ManualTocPanel *self);
 u8 ManualTocPanel_toggleGuide(ManualTocPanel *self) {
-    ManualTocPanel_setGuideShown(self, (self->isGuideShown == 0) ? 1 : 0);
+    ManualTocPanel_setGuideShown(self, self->isGuideShown == 0);
     Menu_AcquirePoolEntry(self->soundPool, 2, 0x80);
     return self->isGuideShown;
 }
 
 // ManualTocPanel_tryToggleGuide(self, out) (0x020bb698, provisional name): returns 0 when ManualTocPanel_isMoving (self, out) reports a change,
 // otherwise stores the result of ManualTocPanel_toggleGuide at out and returns 1
-extern "C" s32 ManualTocPanel_tryToggleGuide(ManualTocPanel *self, u8 *out);
 s32 ManualTocPanel_tryToggleGuide(ManualTocPanel *self, u8 *out) {
     if (ManualTocPanel_isMoving(self) != 0) {
         return 0;
@@ -41,7 +31,6 @@ s32 ManualTocPanel_tryToggleGuide(ManualTocPanel *self, u8 *out) {
 // ManualTocPanel_toggleList(self) (0x020bb6c8, provisional name): ManualTocPanel_setListOpen with 1 when flagAd is zero (otherwise 0),
 // the halfword at +0x18 of the pointer at +0x6c set to 10, then Menu_AcquirePoolEntry on the pointer at +0x1c with 8 and 0x80;
 // returns flagAd
-extern "C" u8 ManualTocPanel_toggleList(ManualTocPanel *self);
 u8 ManualTocPanel_toggleList(ManualTocPanel *self) {
     ManualTocPanel_setListOpen((void *)self, (self->isListOpen == 0) ? 1 : 0);
     self->listButton->pressTimer = 10;

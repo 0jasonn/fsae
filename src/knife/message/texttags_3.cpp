@@ -20,7 +20,7 @@ void TextTokenizer::onReadValueTag(s32 value) {
     s32 number;
     u32 length;
 
-    number = appInfo->slot0(value);
+    number = appInfo->getVariable(value);
     length = Knife_Message_localizeValue(buf, 0x40, (const ICharacterEncodingScheme *)Knife_Message_getCESObject_021770b4(),
                                          (Language)language, number);
     text.clear();
