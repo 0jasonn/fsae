@@ -8,7 +8,6 @@
 // opTitleState holds the connection bits of the four players.
 
 #include "engine/com_work.h"
-extern u8 data_0212c4d4;
 extern u32 opTitleState;
 
 // CommStatusSync (0x02029828): 1 when every connected player's tag equals status, matching the ready mask.

@@ -1,7 +1,7 @@
 #include "engine/functions.h"
 #include "game/multiplay_main.h"
 #include "engine/blend_request.h"
-#include "engine/data_0212c564.h"
+#include "engine/obj_move_func.h"
 #include "engine/disp_reset.h"
 #include "engine/frame_counter.h"
 #include "engine/palette_buff.h"
@@ -32,7 +32,7 @@ void multiplay_gameover(void) {
             func_020827a8(8);
             taskSubStep++;
         }
-        data_0212c564();
+        objMoveFunc();
         ScrollMove();
         BgAnm();
         func_0208309c();
@@ -41,7 +41,7 @@ void multiplay_gameover(void) {
         VGroupManager();
         return;
     case 1:
-        ((Knife::Hud::HudManager *)(app + 0x1f8))->update(data_0212c4c8);
+        ((Knife::Hud::HudManager *)(app + 0x1f8))->update(drawBufferIndex);
         if (blendRequest.blendEnabled != 0) {
             return;
         }
@@ -86,15 +86,15 @@ void multiplay_gameover(void) {
         Knife_Hud_HudManager_startGameOverAnim((Knife::Hud::HudManager *)(app + 0x1f8));
         frameCounter.timer = 0x1e0;
         taskSubStep = taskSubStep + 1;
-        data_0212c4f8 = 0;
+        soundReqBlocked = 0;
         SoundReq(0x800b01a0);
         FadeSet(0, 8);
         return;
     case 2:
         CgLoad(2);
         CgLoad(0x15);
-        ((Knife::Hud::HudManager *)(app + 0x1f8))->update(data_0212c4c8);
-        data_0212c564();
+        ((Knife::Hud::HudManager *)(app + 0x1f8))->update(drawBufferIndex);
+        objMoveFunc();
         func_020830ec();
         VGroupManager();
         if (blendRequest.blendEnabled == 0) {

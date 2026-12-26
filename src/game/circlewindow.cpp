@@ -12,7 +12,7 @@ void MakeCircleWindow(s16 centerX, s16 centerY, s16 radius) {
     s16 decision;
     s16 *table = triangleTable;
 
-    MemClearFast(data_021352a0 + data_0212c4c8 * 0x180, 0x140);
+    MemClearFast(data_021352a0 + drawBufferIndex * 0x180, 0x140);
     decision = 3 - radius * 2;
     y = radius;
     x = 0;
@@ -31,5 +31,5 @@ void MakeCircleWindow(s16 centerX, s16 centerY, s16 radius) {
         } while (y >= x);
     }
     make_circle_data(centerX, centerY, radius);
-    displayState.win0H = *(u16 *)(data_021352a0 + data_0212c4c8 * 0x180);
+    displayState.win0H = *(u16 *)(data_021352a0 + drawBufferIndex * 0x180);
 }

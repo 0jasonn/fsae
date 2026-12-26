@@ -10,7 +10,7 @@
 #include "engine/irq.h"
 #include "game/scene.h"
 #include "engine/task_state.h"
-#include "engine/data_0212c564.h"
+#include "engine/obj_move_func.h"
 
 // Opening demo scenes: op_scene_00, op_scene_01, gufu_flash, gufu_scene_02, scene_03, fairy_talkmove, scene_04,
 // bunshin_set, scene_05, fairy_set, fairy_talkset, opdemo_scroll, op_title.
@@ -571,7 +571,7 @@ void scene_04(void) {
             return;
         case 13:
             opdemo_scroll();
-            if ((data_02134924 & 4) == 0) {
+            if ((demoEventFlags & 4) == 0) {
                 return;
             }
             effectState.phase = 0;
@@ -587,7 +587,7 @@ void scene_04(void) {
 
 void bunshin_set(void) {
     u8 i;
-    data_02134924 |= 8;
+    demoEventFlags |= 8;
     i = 0;
     do {
         ObjAnimMoveSet(playerWork[i].entity, data_02104a30[i], 0x78);
@@ -666,7 +666,7 @@ void scene_05(void) {
             }
             effectState.phase++;
             effectState.timer = 0x3c;
-            data_02134924 |= 0x10;
+            demoEventFlags |= 0x10;
             SoundReq(0x222);
             SoundReq(0x800b01b0);
             return;
@@ -699,7 +699,7 @@ void scene_05(void) {
             effectState.activeSlot = 0xff;
             effectState.phase++;
             effectState.timer = 0x78;
-            data_02134924 |= 0x20;
+            demoEventFlags |= 0x20;
             SoundReq(0x80040000);
             return;
         case 13:
@@ -788,6 +788,6 @@ void opdemo_scroll(void) {
 void op_title(void) {
     effectState.progress = opTitleState & 0xf;
     opTitleTable[taskSubStep]();
-    data_0212c564();
+    objMoveFunc();
     func_020830ec();
 }

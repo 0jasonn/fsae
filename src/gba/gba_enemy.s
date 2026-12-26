@@ -191,8 +191,8 @@
     .extern data_0211aa88
     .extern data_0211aa94
     .extern data_0211aac0
-    .extern data_0212c4b8
-    .extern data_0212c4c8
+    .extern objActionsFrozen
+    .extern drawBufferIndex
     .extern data_0212c4e8
     .extern data_0212c4ec
     .extern data_0212c50c
@@ -200,7 +200,7 @@
     .extern keysHeld
     .extern data_0212c528
     .extern data_0212c540
-    .extern data_0212c550
+    .extern randomSeed
     .extern data_0212c558
     .extern data_0212c568
     .extern data_0212c56c

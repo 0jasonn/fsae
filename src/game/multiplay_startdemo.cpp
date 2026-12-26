@@ -22,13 +22,13 @@ void multiplay_startdemo(void) {
         }
         taskStep++;
         taskSubStep = 0;
-        data_0212c4b8 = 0;
+        objActionsFrozen = 0;
         data_0212c520 = 0;
         frameCounter.frame = 0;
         frameCounter.wipeSize = 0;
         frameState.frameCount = 0;
         frameCounter.timer = 0x78;
-        data_0212c550 = data_0212c554;
+        randomSeed = savedRandomSeed;
         ComRequest(5);
         if (gameState.periodicFlag == 0) {
             Enemy_ArmSharedState();

@@ -105,7 +105,6 @@ typedef struct MultiSioRegSnapshot {
 } MultiSioRegSnapshot;
 
 extern MultiSioFlags multiSioFlags; // multiSioFlags
-extern u8 data_0212c4d4;
 
 
 #include "engine/multisio_save.h"   // multiSioSelect

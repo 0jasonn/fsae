@@ -36,7 +36,7 @@ void RewCellOne(u16 source, u16 dest, u16 layer) {
         map[1] = tileSource[1];
         map[0x80] = tileSource[2];
         map[0x81] = tileSource[3];
-        data_021348f4[data_0212c4c8] = 1;
+        data_021348f4[drawBufferIndex] = 1;
     } else {
         RewCellBack(dest, layer);
     }

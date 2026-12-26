@@ -72,7 +72,7 @@ void FloorInit(void) {
     MultiRoomSet();
     gameState.gameMode = gameState.active != 0 ? 4 : gameState.unk_01;
     if (floorUnk01 != 0) {
-        data_021348f4[data_0212c4c8] = 1;
+        data_021348f4[drawBufferIndex] = 1;
         func_0208309c();
         return;
     }
@@ -151,7 +151,7 @@ void FloorInit(void) {
     magic_takara(0);
     magic_takara(1);
     StopBlockPreProcess();
-    data_021348f4[data_0212c4c8] = 1;
+    data_021348f4[drawBufferIndex] = 1;
     func_0208309c();
 }
 
@@ -214,7 +214,7 @@ void YouseiDemoLoad(void) {
         MultiEventSet((u16 *)GetInfoAdrs(0, 0), 0, 0, 0);
     }
     MultiRoomSet();
-    data_021348f4[data_0212c4c8] = 1;
+    data_021348f4[drawBufferIndex] = 1;
     func_0208309c();
 }
 
@@ -227,7 +227,7 @@ void StaffrollLoad(void) {
         MultiEventSet((u16 *)GetInfoAdrs(0, 0), 0, 0, 0);
     }
     MultiRoomSet();
-    data_021348f4[data_0212c4c8] = 1;
+    data_021348f4[drawBufferIndex] = 1;
     func_0208309c();
 }
 

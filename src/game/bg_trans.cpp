@@ -31,9 +31,9 @@ static inline u8 *getColorBuffer(u8 bank) { return data_0212ccb0 + (bank << 8); 
 void Change_Buffer(void) {
     u8 bank;
 
-    while (*(volatile u8 *)&data_0212c4e0 != 0) {
+    while (*(volatile u8 *)&frameReady != 0) {
     }
-    bank = data_0212c4c8 ^= 1;
+    bank = drawBufferIndex ^= 1;
     data_0212c528 = (u32)(getObjAttrBuffer(bank) + 0xc0);
     data_0212c570 = data_0212c56c;
     data_0212c56c = (u32)getColorBuffer(bank);
@@ -46,5 +46,5 @@ void Change_Buffer(void) {
     MIi_CpuCopy32(data_0212c568, &data_0212c6f0, 0x6c);
     data_0212c568->bg[0].transRequest = data_0212c568->bg[1].transRequest = data_0212c568->bg[2].transRequest =
         data_0212c568->bg[3].transRequest = 0;
-    data_0212c4e0 = 1;
+    frameReady = 1;
 }

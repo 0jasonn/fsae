@@ -3,27 +3,27 @@
 #include "global.h"
 #include "types.h"
 #include "knife/comm/comm.h"
+#include "engine/random.h"
 
 // Functions in this file (module com, original names from the debug build):
 //   com_randomsync (com_randomsync()), com_keysync (com_keysync())
 
 #include "engine/com_work.h"
-extern u32 data_0212c550;
 extern void (*const data_020f2584[])(void); // handler table, indexed by the phase byte 1
 
-// com_randomsync (0x020286d4): when byte 3 is clear, ComFinish(5). Otherwise sends status 0x40 with data_0212c550 at
-// +0x14; on a successful send, copies +0x7c into data_0212c550 in wireless play, then ComFinish(1). Always CommErrorCheck(0x40).
+// com_randomsync (0x020286d4): when byte 3 is clear, ComFinish(5). Otherwise sends status 0x40 with randomSeed at
+// +0x14; on a successful send, copies +0x7c into randomSeed in wireless play, then ComFinish(1). Always CommErrorCheck(0x40).
 void com_randomsync(void) {
     if (comWork.status == 0) {
         ComFinish(5);
         return;
     }
     comWork.send.tag = 0x40;
-    comWork.send.value = data_0212c550;
+    comWork.send.value = randomSeed;
     if (CommStatusSync(0x40) != 0) {
         if (comWork.status & 1) {
             if (KnifeApp_isWirelessMode(KnifeApp_getInstance()) != 0) {
-                data_0212c550 = comWork.recv[0].value;
+                randomSeed = comWork.recv[0].value;
             }
         }
         ComFinish(1);

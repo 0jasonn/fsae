@@ -12,7 +12,7 @@ void SoundReq(u32 request) {
     SoundReqState *state = &soundVolumeState;
     u16 vol;
 
-    if (data_0212c4f8 != 0) {
+    if (soundReqBlocked != 0) {
         return;
     }
     if (request & 0x80000000) {

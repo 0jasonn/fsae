@@ -2,6 +2,7 @@
 #include "global.h"
 #include "actor/object/op_fairy.h"
 #include "actor/object/pot.h"
+#include "game/demo_event_flags.h"
 
 // Opening fairy actor (module op_fairy). Address -> name:
 //   0x0205f448 pot_typeDispatch (table pot_typeHandlers, indexed by e->type; a pot type dispatcher)
@@ -41,7 +42,6 @@ void op_fairy_init(Entity *e) {
 }
 
 extern u8 data_0211598c[4]; // direction offsets, indexed by Random() & 3
-extern u32 data_02134924[]; // event flags (bit 0 and bit 1 are read)
 
 // Opening fairy fields past the shared header
 typedef struct Vars_Fairy {
@@ -122,7 +122,7 @@ void op_sword(Entity *e) {
         e->spriteSettings.b14 = 1;
         return;
     case 1:
-        if ((data_02134924[0] & 1) == 0) {
+        if ((demoEventFlags & 1) == 0) {
             return;
         }
         e->action = e->action + 1;
@@ -130,7 +130,7 @@ void op_sword(Entity *e) {
         SoundReq(0x1f5);
         return;
     case 2:
-        if ((data_02134924[0] & 2) == 0) {
+        if ((demoEventFlags & 2) == 0) {
             return;
         }
         PutObjWork(e);

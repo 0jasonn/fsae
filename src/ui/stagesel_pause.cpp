@@ -1,6 +1,6 @@
 #define data_02171d58 ssel_header_view_of_data_02171d58 // the header declares the same symbol with a different type
 #include "engine/functions.h"
-#include "engine/data_0212c564.h"
+#include "engine/obj_move_func.h"
 #include "ui/stagesel_common.h"
 #include "knife/comm/commframe_sync.h"
 #include "knife/comm/commupdatejoy.h"
@@ -61,7 +61,7 @@ void stagesel_message(void) {
         }
         break;
     }
-    data_0212c564();
+    objMoveFunc();
     func_020830ec();
     CommFrameUpdate();
 }
@@ -132,14 +132,14 @@ void ssel_pause_return_to_title(void) {
                 return;
             case 8:
                 Knife_Comm_WirelessManager_turnOff(manager);
-                data_0212c4d4 = one;
+                commClosing = one;
                 return;
             case 0xb:
-                data_0212c4d4 = one;
+                commClosing = one;
                 return;
             default:
                 Knife_Comm_WirelessManager_turnOff(manager);
-                data_0212c4d4 = 1;
+                commClosing = 1;
                 return;
             }
         }
@@ -149,7 +149,7 @@ void ssel_pause_return_to_title(void) {
         MessageInitialize();
         TelopInitialize();
         ComInitState();
-        *(volatile u8 *)&data_0212c4d4 = 0;
+        *(volatile u8 *)&commClosing = 0;
         if (*(volatile u8 *)&data_02171d58.closing == 0) {
             Task_Chain(7);
             subTask_game_start_reload();
@@ -188,7 +188,7 @@ void stagesel_dialog(void) {
         ssel_pause_dialogUpdate();
     }
     stagesel_scroll();
-    data_0212c564();
+    objMoveFunc();
     func_020830ec();
     CommFrameUpdate();
     switch (taskSubStep) {

@@ -12,7 +12,7 @@ typedef struct SoundReqState {
 } SoundReqState;
 extern SoundReqState soundVolumeState;
 
-extern u8 data_0212c4f8; // nonzero blocks all sound requests
+extern u8 soundReqBlocked; // nonzero blocks all sound requests
 
 // Song to sound group tables read when a song is started
 typedef struct SongGroupRef {

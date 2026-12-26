@@ -22,7 +22,7 @@ u32 MultiSioMain(void *recvData, bool keepLink) {
 
     manager = func_020909c8();
     if (!KnifeApp_isWirelessMode(KnifeApp_getInstance())) {
-        data_0212c4d4 = 0;
+        commClosing = 0;
         snap = multiSioRegs.sioCnt;
         switch (multiSioWork.phase) {
         case 0:

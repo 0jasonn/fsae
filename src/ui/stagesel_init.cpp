@@ -7,7 +7,7 @@
 #include "ui/stagesel_common.h"
 #include "knife/comm/commframe_sync.h"
 #include "engine/task_state.h"
-#include "engine/data_0212c564.h"
+#include "engine/obj_move_func.h"
 #include "engine/map_state.h"
 #include "engine/display_state.h"
 #include "engine/blend_request.h"
@@ -144,7 +144,7 @@ void stagesel_init(void) {
     ZeldaFadeSet(0, 1);
     GetSetWork(0x46, 0, 0);
     GetSetWork(0x46, 1, 0);
-    data_0212c564();
+    objMoveFunc();
     func_020830ec();
     taskStep++;
     effectState.timer = 0x6a;
@@ -154,7 +154,7 @@ void stagesel_init(void) {
     effectState.stepIndex = ClearKeyCheck();
     effectState.fadeActive = effectState.stepIndex != 0 ? 6 : 5;
     gameState.difficulty = 0;
-    data_0212c4f8 = 0;
+    soundReqBlocked = 0;
     SoundInit();
     SoundReq(0x80010000);
     SoundReq(0x58);
@@ -373,6 +373,6 @@ void stagesel_demo(void) {
             start_select(0);
         }
     }
-    data_0212c564();
+    objMoveFunc();
     func_020830ec();
 }

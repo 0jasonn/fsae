@@ -6,7 +6,7 @@
 // type, starts moving at speed 0x100, advances the sub action and puts its player into motion 4.
 void kenfuri_wait2(Entity *e) {
     int facing;
-    if ((data_02134924 & 0x20) == 0) {
+    if ((demoEventFlags & 0x20) == 0) {
         return;
     }
     facing = 6;

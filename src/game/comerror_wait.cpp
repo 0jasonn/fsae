@@ -27,7 +27,7 @@ void comerror_wait(void) {
         ObjWorkPoolClear();
         ObjMoveInit();
         ComInitState();
-        data_0212c4f8 = 0;
+        soundReqBlocked = 0;
         SoundInit();
         SoundReq(0x80010000);
         next = taskSubStep + 1;

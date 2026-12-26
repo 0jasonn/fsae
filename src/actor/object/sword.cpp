@@ -12,10 +12,10 @@
 //   0x0207af58 Sword, 0x0207af94 sword_init, 0x0207b190 sword_move, 0x0207b400 kabutowari, 0x0207b560 sword_plsync,
 //   0x0207b868 isHiddenBombWall, 0x0207b908 swordEvent
 
-// Sword, 0x0207af58. Sword actor: runs the action of the current state while data_0212c4b8 is zero, then the
+// Sword, 0x0207af58. Sword actor: runs the action of the current state while objActionsFrozen is zero, then the
 // common update.
 void Sword(Entity *e) {
-    if (data_0212c4b8 == 0) {
+    if (objActionsFrozen == 0) {
         data_020dc71c[e->action](e);
     }
     func_020857c8(e);

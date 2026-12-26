@@ -4,6 +4,7 @@
 #include "actor/object/bomb_flash.h"
 #include "engine/player.h"
 #include "actor/object/bomb_init.h"
+#include "engine/obj_list.h"
 
 // Bomb actor (module bomb). Address -> name:
 //   0x02023d78 Bomb (main, runs the state handler and the fuse and flash timers)
@@ -19,7 +20,6 @@ typedef struct Vars_Bomb {
 
 extern const EntityFunc data_020ce50c[]; // state handlers, indexed by e->action
 extern const u8 data_020ce4fc[]; // hitbox of the bomb after it was set off
-extern u8 data_0212c4b8; // non-zero while the object update is frozen
 extern KnifeObjAffineSrcData scrollArgs;
 extern const u8 bomb_hitbox[]; // hitbox of a bomb (bomb_hitbox) // affine source for the flash: scale 0x100, 0x100, angle 0
 
@@ -28,7 +28,7 @@ extern const u8 bomb_hitbox[]; // hitbox of a bomb (bomb_hitbox) // affine sourc
 void Bomb(Entity *e) {
     Entity *child;
 
-    if (data_0212c4b8 == 0 || e->action == 0) {
+    if (objActionsFrozen == 0 || e->action == 0) {
         if (VARS(Vars_Bomb, e)->fireTimer != 0) {
             bombFire(e);
         } else {

@@ -4,7 +4,7 @@
 #include "engine/frame_counter.h"
 #include "engine/local_player_index.h"
 #include "engine/task_state.h"
-#include "engine/data_0212c564.h"
+#include "engine/obj_move_func.h"
 #include "engine/com_work.h"
 #include "game/trianglewin.h"
 #include "game/player.h"
@@ -35,7 +35,7 @@ void zelda_fade(void) {
     keysPressed = zero;
     keysHeld = zero;
     (data_02134cb0 + localPlayerIndex * 0x10)[data_0212c538 & 0xf] = zero;
-    data_0212c550 = data_0212c554;
+    randomSeed = savedRandomSeed;
     if (frameCounter.wipeSize < 0x118) {
         MakeTriangleWindow(0x80, 0x60, (s16)frameCounter.wipeSize, (u8)(frameCounter.frame * 5));
         if (frameCounter.wipeSize < 0x8c) {
@@ -56,7 +56,7 @@ void zelda_fade(void) {
         MessageInitialize();
         TelopInitialize();
     }
-    data_0212c564();
+    objMoveFunc();
     ScrollMove();
     BgAnm();
     func_0208309c();

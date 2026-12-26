@@ -78,7 +78,7 @@ void makemap_nop_020479d4(void) {
 void makemap_30(void) {
     *(u32 *)0x04000000 = ConvertDispCntToTWL(0, *(u32 *)0x04000000);
     displayState.displayFlags = 0;
-    data_0212c550 = data_0212c554;
+    randomSeed = savedRandomSeed;
     FloorInit();
     if (gameState.unk_01 == 5) {
         LoadTokiWave();
@@ -91,8 +91,8 @@ void makemap_30(void) {
     playerKeys[0] = playerKeys[1] = playerKeys[2] = playerKeys[3] = playerKeysPrev[0] = playerKeysPrev[1] =
         playerKeysPrev[2] = playerKeysPrev[3] = keysHeld = keysPressed = 0;
     frameCounter.timer = 0x1e;
-    data_0212c4b8 = 1;
-    data_0212c4f8 = 0;
+    objActionsFrozen = 1;
+    soundReqBlocked = 0;
     data_0212c520 = 1;
     SetCgColor(0, 0);
     displayState.savedFlags = displayState.displayFlags;

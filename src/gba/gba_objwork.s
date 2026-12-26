@@ -195,8 +195,8 @@
     .extern data_0211aa88
     .extern data_0211aa94
     .extern data_0211aac0
-    .extern data_0212c4b8
-    .extern data_0212c4c8
+    .extern objActionsFrozen
+    .extern drawBufferIndex
     .extern data_0212c4e8
     .extern data_0212c4ec
     .extern data_0212c50c
@@ -204,7 +204,7 @@
     .extern keysHeld
     .extern data_0212c528
     .extern data_0212c540
-    .extern data_0212c550
+    .extern randomSeed
     .extern data_0212c558
     .extern data_0212c568
     .extern data_0212c56c
@@ -729,11 +729,11 @@ _Z13func_02084670PKhi:
     and r0, r1 ; 02084680 ands r0, r0, r1
     pop {pc} ; 02084682 pop {pc}
 .L_02084684:
-    .word data_0212c550 ; 02084684
+    .word randomSeed ; 02084684
     .size _Z6Randomv, . - _Z6Randomv
     .word 0xffffffff ; 02084688
     .word data_0212cdb0 ; 0208468c
-    .word data_0212c4c8 ; 02084690
+    .word drawBufferIndex ; 02084690
     .word playerWork ; 02084694
     .word data_0212c56c ; 02084698
     .word 0x55555555 ; 0208469c

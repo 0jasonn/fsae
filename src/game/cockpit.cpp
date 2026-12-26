@@ -251,6 +251,6 @@ void Cockpit(void) {
         }
         cockpit_bg_trans();
     }
-    cockpit_obj_trans(data_0212c4c8);
+    cockpit_obj_trans(drawBufferIndex);
 }
 #pragma opt_dead_assignments reset

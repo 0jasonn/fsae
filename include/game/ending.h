@@ -16,6 +16,8 @@
 #include "engine/display_state.h"
 #include "engine/effect_state.h"
 #include "engine/blend_request.h"
+#include "engine/sound/sound_req.h"
+#include "game/demo_event_flags.h"
 typedef void (*FadeFunc)(BlendRequest *);
 extern FadeFunc const fadeModeTable[];        // fadeModeTable
 extern u32 data_02134910;
@@ -28,8 +30,6 @@ extern VoidFunc const endingFinaleTable[];
 extern VoidFunc const finaleDemoTable[];
 extern VoidFunc const endingRescueTable[];
 extern u16 playerKeysPrev[4];
-extern u8 data_0212c4f8;
-extern s32 data_02134924;
 
 // Functions called from this range that are not in engine/functions.h
 void ComRequest(u8 a);

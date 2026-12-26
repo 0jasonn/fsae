@@ -29,7 +29,7 @@ typedef struct ComPacket {
             /* 00 */ u8 tag;
             /* 01 */ u8 ready;      // com_machiuke sets 1 once 2 to 4 players are connected and checks it in every recv packet
             /* 02 */ u16 keys;      // pad keys of the sender (playerKeys edge detection reads the received ones)
-            /* 04 */ u32 value;     // e.g. the random seed of com_randomsync (data_0212c550)
+            /* 04 */ u32 value;     // e.g. the random seed of com_randomsync (randomSeed)
             /* 08 */ u32 saveWord;  // com_savedata sends and reads it as one word
         };
         struct {
@@ -71,5 +71,9 @@ extern ComWork comWork; // 0x0212c9a8
 
 void ComMain(void);
 void ComUpdate(void);
+
+// Set while the player closes the wireless link on purpose (pause, stage select): CommErrorCheck and CommFrameSync then
+// report no error.
+extern u8 commClosing;
 
 #endif

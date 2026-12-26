@@ -51,7 +51,6 @@ typedef struct SselScrollPair {
 } SselScrollPair;
 extern const SselScrollPair data_020dc67c[5];
 
-extern u8 data_0212c4b8;
 extern const u8 data_020dc704[];
 extern const EntityFunc data_020dca78[];
 extern const EntityFunc data_020dca60[];

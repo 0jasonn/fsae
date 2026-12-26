@@ -1,5 +1,5 @@
 #include "engine/functions.h"
-#include "engine/data_0212c564.h"
+#include "engine/obj_move_func.h"
 #include "engine/vblank_request.h"
 #include "engine/blend_request.h"
 #include "engine/irq.h"
@@ -18,12 +18,11 @@
 #include "game/clearbuf.h"
 #include "engine/disp_reset.h"
 #include "game/ranking.h"
+#include "engine/com_work.h"
 
 // Ranking: RankingTask, ranking_player_set, ranking_write_rupee, make_cockpit, calc_result, ranking_init,
 // ranking_scroll, ranking_calc.
 
-extern u8 data_0212c4b8;
-extern u8 data_0212c4d4;
 extern u16 data_0212c520;
 
 extern u16 scrollArgs[];
@@ -157,7 +156,7 @@ void ranking_init(void) {
     ClearWorkBuffer();
     MemClearFast(&effectState, 0x28);
     ranking_noop();
-    data_0212c4f8 = 0;
+    soundReqBlocked = 0;
     if (gameState.unk_01 == 5) {
         gameState.unk_8e = 0;
         CgLoad(2);
@@ -226,7 +225,7 @@ void ranking_calc(void) {
     u16 *rank = effectState.rankValues;
     u8 step;
 
-    data_0212c564();
+    objMoveFunc();
     ranking_scroll();
     func_020830ec();
     step = taskSubStep;

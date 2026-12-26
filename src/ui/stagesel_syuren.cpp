@@ -1,6 +1,6 @@
 #define data_02171d58 ssel_header_view_of_data_02171d58 // the header declares the same symbol with its size
 #include "engine/functions.h"
-#include "engine/data_0212c564.h"
+#include "engine/obj_move_func.h"
 #include "engine/local_player_index.h"
 #include "engine/map_state.h"
 #include "ui/stagesel_common.h"
@@ -119,7 +119,7 @@ void stagesel_syuren(void) {
     }
     mapState.scrollX = 8;
     stagesel_scroll();
-    data_0212c564();
+    objMoveFunc();
     func_020830ec();
     CommFrameUpdate();
 }

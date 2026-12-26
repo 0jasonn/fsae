@@ -40,8 +40,8 @@ void title_init(void) {
     MIi_CpuClearFast(0xc0, (void *)0x07000000, 0x400);
     MIi_CpuClearFast(0xc0, objAffineSet, 0x800);
     MIi_CpuClearFast(zero, data_0212ccb0, 0x200);
-    data_0212c4e0 = zero;
-    data_0212c4c8 = zero;
+    frameReady = zero;
+    drawBufferIndex = zero;
     data_0212c56c = (u32)data_0212ccb0;
     data_0212c570 = (u32)data_0212cdb0;
     data_0212c528 = (u32)objAffineSet;

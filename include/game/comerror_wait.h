@@ -5,8 +5,8 @@
 #include "game/ending.h"
 #include "game/multiplay_main.h"
 
-extern u8 data_0212c4f8;
 #include "engine/palette_buff.h"
+#include "engine/sound/sound_req.h"
 
 void subtask_dispReset(bool on); // original subtask_dispReset(bool), 0x0209aa2c
 

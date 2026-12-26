@@ -1,5 +1,5 @@
 #include "engine/functions.h"
-#include "engine/data_0212c564.h"
+#include "engine/obj_move_func.h"
 #include "engine/local_player_index.h"
 #include "sdk/gx/g2.h"
 #include "ui/stagesel_common.h"
@@ -203,7 +203,7 @@ void stagesel_omoide(void) {
         }
         break;
     }
-    data_0212c564();
+    objMoveFunc();
     func_020830ec();
     CommFrameUpdate();
 }

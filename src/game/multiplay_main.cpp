@@ -2,7 +2,7 @@
 #include "game/bganm_api.h"
 #include "game/player.h"
 #include "engine/scr.h"
-#include "engine/data_0212c564.h"
+#include "engine/obj_move_func.h"
 #include "global.h"
 #include "game/multiplay_main.h"
 #include "game/mathutil.h"
@@ -93,7 +93,7 @@ void multiplay_main(void) {
         gameState.unk_6f = 0;
         frameCounter.frame++;
         Encounter();
-        data_0212c564();
+        objMoveFunc();
         ShikakeMove();
         ScrollMove();
         BgAnm();
@@ -111,7 +111,7 @@ void multiplay_main(void) {
             SoundInit();
             taskStep += 2;
             taskSubStep = 0;
-            data_0212c4b8 = 1;
+            objActionsFrozen = 1;
             frameCounter.timer = 0xb4;
             if (gameState.unk_01 == 5) {
                 UnlockTokiWave();
@@ -131,7 +131,7 @@ void multiplay_main(void) {
             taskSubStep = 0;
         }
         Random();
-        data_0212c554 = data_0212c550;
+        savedRandomSeed = randomSeed;
         CommFrameUpdate();
     } else {
         playerKeys[0] = playerKeys[1] = playerKeys[2] = playerKeys[3] = 0;
@@ -338,7 +338,7 @@ void multiplay_warp(void) {
         break;
     }
     frameCounter.frame++;
-    data_0212c564();
+    objMoveFunc();
     ScrollMove();
     BgAnm();
     func_0208309c();

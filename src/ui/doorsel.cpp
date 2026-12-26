@@ -1,5 +1,5 @@
 #include "engine/functions.h"
-#include "engine/data_0212c564.h"
+#include "engine/obj_move_func.h"
 #include "global.h"
 #include "ui/doorsel.h"
 #include "engine/task_state.h"
@@ -35,7 +35,7 @@ extern void (*const data_020f25f0[])(void);
 // DoorSelTask (0x0202a968): runs the current door select step, then the frame's shared update.
 void DoorSelTask(void) {
     data_020f25f0[taskStep]();
-    data_0212c564();
+    objMoveFunc();
     func_020830ec();
 }
 

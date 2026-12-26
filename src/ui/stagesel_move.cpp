@@ -4,7 +4,7 @@
 #include "actor/object/ss.h"
 #include "actor/object/zeldafade.h"
 #include "engine/task_state.h"
-#include "engine/data_0212c564.h"
+#include "engine/obj_move_func.h"
 #include "engine/display_state.h"
 #include "engine/local_player_index.h"
 #include "engine/map_state.h"
@@ -32,7 +32,7 @@ void stagesel_move(void) {
                 effectState.scrollWork = 8;
                 set_please_wait();
                 stagesel_scroll();
-                data_0212c564();
+                objMoveFunc();
                 func_020830ec();
                 CommFrameUpdate();
                 return;
@@ -46,7 +46,7 @@ void stagesel_move(void) {
         SoundReq(0x3e);
         ssel_pause_dialogDisp(0x901, 6, 0);
         stagesel_scroll();
-        data_0212c564();
+        objMoveFunc();
         func_020830ec();
         CommFrameUpdate();
         taskStep = 9;
@@ -330,7 +330,7 @@ void stagesel_move(void) {
         stagesel_save_tutorial_update();
     }
     stagesel_scroll();
-    data_0212c564();
+    objMoveFunc();
     func_020830ec();
     CommFrameUpdate();
 }

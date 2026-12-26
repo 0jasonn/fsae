@@ -195,8 +195,8 @@
     .extern data_0211aa88
     .extern data_0211aa94
     .extern data_0211aac0
-    .extern data_0212c4b8
-    .extern data_0212c4c8
+    .extern objActionsFrozen
+    .extern drawBufferIndex
     .extern data_0212c4e8
     .extern data_0212c4ec
     .extern data_0212c50c
@@ -204,7 +204,7 @@
     .extern keysHeld
     .extern data_0212c528
     .extern data_0212c540
-    .extern data_0212c550
+    .extern randomSeed
     .extern data_0212c558
     .extern data_0212c568
     .extern data_0212c56c
@@ -2194,7 +2194,7 @@ func_0208abb0:
     .word data_0211a458 ; 0208ad78
     .word 0x80000000 ; 0208ad7c
     .word data_021348f4 ; 0208ad80
-    .word data_0212c4c8 ; 0208ad84
+    .word drawBufferIndex ; 0208ad84
     .word data_0211a45c ; 0208ad88
     .word data_02158fa0 ; 0208ad8c
     .word data_02163fa4 ; 0208ad90

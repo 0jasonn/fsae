@@ -7,7 +7,7 @@
 // data_02138fa0). MultiRoomInit clears it; FrameSet and PartsSet (scr_4.cpp) also use this address as the start of their
 // u16 map work buffer, which runs past it (0x4000 bytes).
 extern s16 triangleTable[0x400];
-// Circle span bank (data_021352a0): 0x180 bytes per bank index, selected by data_0212c4c8.
+// Circle span bank (data_021352a0): 0x180 bytes per bank index, selected by drawBufferIndex.
 extern u8 data_021352a0[];
 #include "engine/vblank_request.h"
 

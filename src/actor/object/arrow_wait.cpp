@@ -1,6 +1,7 @@
 #include "engine/functions.h"
 #include "global.h"
 #include "actor/object/arrow.h"
+#include "engine/obj_list.h"
 
 // Arrow wait and flight states and the beam main (modules arrow and beam). Address -> name (original names from the
 // debug build):
@@ -9,7 +10,6 @@
 //   0x02021748 Beam (the beam main)
 
 extern const EntityFunc beam_stateTable[];
-extern u8 data_0212c4b8;
 
 // Arrow waiting for its timer: animates, and removes the object when the timer runs out.
 void arrow_wait(Entity *e) {
@@ -35,7 +35,7 @@ void arrow_kokin(Entity *e) {
 
 // Beam main: same as Arrow but with the beam state table.
 void Beam(Entity *e) {
-    if (data_0212c4b8 == 0) {
+    if (objActionsFrozen == 0) {
         beam_stateTable[e->action](e);
     }
     func_020857c8(e);

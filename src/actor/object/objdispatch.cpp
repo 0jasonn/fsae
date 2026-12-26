@@ -2,6 +2,7 @@
 #include "global.h"
 #include "actor/object/objdispatch.h"
 #include "engine/entity.h"
+#include "engine/obj_list.h"
 
 // Generic object dispatch, 0x02076b24. Runs the entry of data_02116588 for the object's id, then clears the contact
 // flag bit 0x80 that the update has just used.
@@ -15,7 +16,6 @@ void objDispatchClearContact(Entity *e) {
 //   objDispatchAction (0x02076b5c): runs the action of data_021166f0 for the object, then the shared update.
 
 extern const EntityFunc data_021166f0[]; // action table by e->action (shield, staffroll and stage select states)
-extern u8 data_0212c4b8;                 // global pause flag, the actions are skipped while it is set
 
 // Fields of the dispatch that live in the object's Entity::unk_64 array
 typedef struct ObjDispatchVars {
@@ -31,7 +31,7 @@ void objDispatchPutWork(Entity *e) {
 // objDispatchAction (0x02076b5c)
 void objDispatchAction(Entity *e) {
     if (e->action != 0) {
-        if (data_0212c4b8 == 0) {
+        if (objActionsFrozen == 0) {
             if (VARS(ObjDispatchVars, e)->delayTimer != 0) {
                 VARS(ObjDispatchVars, e)->delayTimer--;
             }

@@ -9,11 +9,11 @@
 #include "ui/doorsel.h"
 #include "engine/task_state.h"
 #include "game/yousei.h"
+#include "engine/obj_move_func.h"
 
 // yousei module (fairy demo), 0x02081b64 onward.
 //   YouseiDemoTask (0x02081ba4): runs the current demo step (table yousei_demoTable), then the frame's shared update.
 
-extern u32 data_0212c564;     // callback run after each step
 extern void (*const yousei_demoTable[])(void);
 extern s16 demolinkPosTable[];
 #include "engine/map_state.h"
@@ -47,7 +47,7 @@ void YouseiDemoTask(void) {
         if (CommFrameSync() != 0) {
             CommUpdateJoy();
             yousei_demoTable[taskStep]();
-            ((void (*)(void))data_0212c564)();
+            objMoveFunc();
             ScrollMove();
             BgAnm();
             func_0208309c();

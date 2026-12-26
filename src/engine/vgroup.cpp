@@ -4,6 +4,7 @@
 #include "engine/player.h"
 #include "engine/vgroup.h"
 #include "engine/vgroup_slots.h"
+#include "engine/obj_list.h"
 
 // Module vgroup: VGroupInit, VGroupManager, GetVGroup, PutVGroup, VGroupLoadWait, GetVgRemain, setVGroup,
 // createVGroup, countVGroupLine, actorDispatch.
@@ -118,7 +119,6 @@ u8 GetVGroup(Entity *e, u16 id) {
     return 0xff;
 }
 
-extern u8 data_0212c4b8;
 extern const EntityFunc actorStateTable[];
 
 // PutVGroup (0x02081160)
@@ -222,7 +222,7 @@ u8 countVGroupLine(u16 id) {
 
 // actorDispatch (0x02081360): an action handler from actorStateTable, then func_020857c8. Same shape as Throw.
 void actorDispatch(Entity *e) {
-    if (data_0212c4b8 == 0) {
+    if (objActionsFrozen == 0) {
         actorStateTable[e->action](e);
     }
     func_020857c8(e);

@@ -5,6 +5,7 @@
 // helpers they share. Callees and data that engine/functions.h does not declare yet.
 #include "engine/functions.h"
 #include "engine/player.h"
+#include "engine/obj_list.h"
 
 
 // Actor-specific fields of tama11 and Throw objects, from 0x64 on (offsets are Entity offsets).
@@ -30,7 +31,6 @@ void tama11_putObjWorkThunk(Entity *e);
 
 extern "C" void func_0208b658(Entity *e);
 
-extern u8 data_0212c4b8;
 
 // Rodata tables used by the tama11 / Throw code.
 extern const u8 tama11_spriteTable[][3];

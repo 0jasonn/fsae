@@ -28,7 +28,7 @@ unsigned char *mdma(unsigned char *record) {
 
 // MdmaCheck (0x02080d70)
 BOOL MdmaCheck(void) {
-    return data_0212c56c < (u32)(data_0212ccb0 + (data_0212c4c8 << 8) + 0xf6);
+    return data_0212c56c < (u32)(data_0212ccb0 + (drawBufferIndex << 8) + 0xf6);
 }
 
 // mdma_zMalloc (0x02080da8)

@@ -22,7 +22,7 @@ typedef struct HudTileEntry {
     /* 06 */ u16 unk_06;
 } HudTileEntry;
 
-// HUD tile object block (data_0212c4a0, 0x18 bytes; data_0212c4b8 follows).
+// HUD tile object block (data_0212c4a0, 0x18 bytes; objActionsFrozen follows).
 typedef struct HudTileObj {
     /* 00 */ u32 unk_00;
     /* 04 */ s32 frame;               // advanced modulo 0x30 by cockpit_obj_trans, read by rupee_disp

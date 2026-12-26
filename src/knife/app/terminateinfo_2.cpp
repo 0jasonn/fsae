@@ -1,5 +1,5 @@
 #include "engine/functions.h"
-#include "engine/data_0212c564.h"
+#include "engine/obj_move_func.h"
 #include "global.h"
 #include "engine/blend_request.h"
 #include "types.h"
@@ -29,7 +29,7 @@ void terminateInfo_move(void) {
                 ((Knife::Hud::HudManager *)(app + 0x1f8))->setStateThree();
             }
         } else {
-            ((Knife::Hud::HudManager *)(app + 0x1f8))->update(data_0212c4c8);
+            ((Knife::Hud::HudManager *)(app + 0x1f8))->update(drawBufferIndex);
             if ((keysPressed & 1) != 0) {
                 SoundReq(0x3e);
                 FadeSet(3, 8);
@@ -56,6 +56,6 @@ void terminateInfo_move(void) {
         }
         break;
     }
-    data_0212c564();
+    objMoveFunc();
     func_020830ec();
 }

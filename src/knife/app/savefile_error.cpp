@@ -7,7 +7,7 @@
 #include "global.h"
 #include "engine/backup_media.h"
 #include "engine/blend_request.h"
-#include "engine/data_0212c564.h"
+#include "engine/obj_move_func.h"
 #include "engine/effect_state.h"
 #include "game/keyread.h"
 #include "knife/subtask/game_start.h"
@@ -179,6 +179,6 @@ void savefile_error_move(void) {
         }
         break;
     }
-    data_0212c564();
+    objMoveFunc();
     func_020830ec();
 }

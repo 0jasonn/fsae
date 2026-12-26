@@ -147,8 +147,6 @@ void pause_start(u8 index) {
     PauseStart_Open(&pauseState, index);
 }
 
-extern u8 data_0212c4b8;
-extern u8 data_0212c4d4;
 extern u16 data_0212c520;
 
 extern u16 scrollArgs[];

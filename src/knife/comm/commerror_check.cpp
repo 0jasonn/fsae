@@ -14,7 +14,7 @@ int CommErrorCheck(u32 expectedStatus) {
     if (comWork.holdFlag != 0) {
         return 1;
     }
-    if (data_0212c4d4 != 0) {
+    if (commClosing != 0) {
         return 1;
     }
     if (KnifeApp_isWirelessMode(app) == 0) {

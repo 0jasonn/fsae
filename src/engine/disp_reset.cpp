@@ -12,8 +12,8 @@ void DispReset(void) {
     u8 zero = 0;
 
     *dispcnt = ConvertDispCntToTWL(zero, *dispcnt);
-    data_0212c4e0 = zero;
-    data_0212c4c8 = zero;
+    frameReady = zero;
+    drawBufferIndex = zero;
     data_0212c56c = (u32)data_0212ccb0;
     data_0212c570 = (u32)data_0212cdb0;
     data_0212c528 = (u32)data_0212de50;

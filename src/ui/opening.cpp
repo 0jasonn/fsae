@@ -7,7 +7,7 @@
 #include "sdk/gx/gx_vramcnt.h"
 #include "sdk/gx/vrambank_api.h"
 #include "engine/disp_reset.h"
-#include "engine/data_0212c564.h"
+#include "engine/obj_move_func.h"
 #include "engine/local_player_index.h"
 #include "engine/task_state.h"
 #include "engine/irq.h"
@@ -193,7 +193,7 @@ void op_init(void) {
     if (previousTaskId != 0) {
         GX_DispOff();
     }
-    data_0212c4f8 = 0;
+    soundReqBlocked = 0;
     SoundReq(bankValue);
     SoundReq(0x800b01ad);
     DispReset();
@@ -222,7 +222,7 @@ void op_init(void) {
         s32 valueA = setupIndexA + 0x218;
         s32 valueB = slotIndex + 0x670;
         bankValue -= 0x80000010;
-        data_02134924 = zero;
+        demoEventFlags = zero;
         localPlayerIndex = zero;
         cockpitState.mode = zero;
         cockpitState.bufferIndex = zero;
@@ -342,7 +342,7 @@ s32 is_op_demo_end(void) {
 
 void op_demo(void) {
     data_02104a40[taskSubStep]();
-    data_0212c564();
+    objMoveFunc();
     func_020830ec();
     VGroupManager();
     color_control();

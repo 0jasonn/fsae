@@ -103,7 +103,7 @@ void multiplay_sync(void) {
         if (WXC_GetStateCode() != 1) {
             return;
         }
-        data_0212c554 = data_0212c550;
+        savedRandomSeed = randomSeed;
         taskStep++;
         taskSubStep = 0;
         break;

@@ -14,6 +14,7 @@
 #include "ui/opdemo.h"
 #include "game/plcheck_api.h"
 #include "engine/task_state.h"
+#include "engine/com_work.h"
 
 // Player: BindPlayer, BindPlayers, WarpPlayer, BeforePlayer, AfterPlayer, PlWorkReset, PlWorkClear, PlWorkColorReset,
 // PlWeaponFireCheck, PlayerTrans, PlLiftSync, PlWeaponSync, PlTelopRequest, PlStartPosSet, PlCheckMochiage.
@@ -26,8 +27,6 @@ void BindPlayer(u8 index) {
     playerWork[index].entity->iframes = 0xfe;
 }
 
-extern u8 data_0212c4b8;
-extern u8 data_0212c4d4;
 extern u16 data_0212c520;
 extern u16 scrollArgs[];
 extern u8 objAffineSetAlt[];

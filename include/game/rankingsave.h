@@ -6,6 +6,7 @@
 #include "engine/entity.h"
 #include "game/player_flags.h"
 #include "engine/player.h"
+#include "engine/sound/sound_req.h"
 
 void ComRequest(u8 request);
 void ranking_noop(void);
@@ -37,7 +38,6 @@ extern const VoidFunc data_020d85b0[];
 extern const EntityFunc data_02115398[];
 extern const EntityFunc data_020d8860[];
 #include "engine/palette_buff.h"
-extern u8 data_0212c4f8;
 #include "engine/blend_request.h"
 #include "sdk/fs/fs_api.h"
 #include "sdk/fs/fs_path.h"

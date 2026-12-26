@@ -31,7 +31,7 @@ void ResourceCtrl(void) {
     if (data_0212c6f0.bg[3].transRequest != 0 && data_0212c6f0.bg[3].buffer != 0) {
         bgTrans(&data_0212c6f0.bg[3]);
     }
-    other = data_0212c4c8 ^ 1;
+    other = drawBufferIndex ^ 1;
     if (data_0212c50c[other] == 0) {
         return;
     }
@@ -39,5 +39,5 @@ void ResourceCtrl(void) {
         return;
     }
     MIi_CpuCopyFast(objAffineSet + (other << 10), (void *)0x7000000, 0x400);
-    data_0212c50c[data_0212c4c8 ^ 1] = 0;
+    data_0212c50c[drawBufferIndex ^ 1] = 0;
 }

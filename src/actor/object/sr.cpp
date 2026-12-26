@@ -18,6 +18,7 @@
 #include "global.h"
 #include "actor/object/sr_api.h"
 #include "engine/display_state.h"
+#include "engine/random.h"
 
 // Rupee rush (module sr): setupRupeeRush places the rupee rush object (kind 3, id 9) on a free cell of the
 // board. Dice index and cell tables are read by getRupeeRushDiceIndex (0x02077650, parked).
@@ -76,8 +77,6 @@ void setupRupeeRush(int reuseEnemy) {
 //   StaffrollTask (0x02077810), sr_wait (0x0207790c).
 
 extern void (*srStepTable[])(void); // srStepTable: sr_init, sr_wait, sr_makemap, sr_start, sr_main, ...
-extern u32 data_0212c550;
-extern u32 data_0212c554;
 
 extern "C" s32 WXC_GetStateCode(void);
 void ComRequest(u8 request); // C++ name _Z10ComRequesth
@@ -127,7 +126,7 @@ void sr_wait(void) {
         if (WXC_GetStateCode() != 1) {
             return;
         }
-        data_0212c554 = data_0212c550;
+        savedRandomSeed = randomSeed;
         taskStep++;
         taskSubStep = 0;
         ObjWorkPoolClear();

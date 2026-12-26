@@ -15,8 +15,8 @@
 #include "knife/comm/singleplay_init.h"
 #include "actor/enemy/em12.h"
 #include "engine/task_state.h"
+#include "engine/sound/sound_req.h"
 
-extern u8 data_0212c4f8;      // nonzero blocks all sound requests
 extern const u8 data_02117e0c[]; // data id of the fairy demo by gameState.unk_01
 
 // yousei_init (0x02081d3c): sets up the fairy demo scene: clears the object, background and message state, loads
@@ -30,7 +30,7 @@ void yousei_init(void) {
     if (blendRequest.blendEnabled != 0) {
         return;
     }
-    data_0212c4f8 = 0;
+    soundReqBlocked = 0;
     SoundReq(0x80010000);
     DispReset();
     *(u16 *)0x05000000 = 0;

@@ -128,7 +128,7 @@ void fiveMove(Entity *e) {
 
 // Throw (0x020802e4)
 void Throw(Entity *e) {
-    if (data_0212c4b8 == 0) {
+    if (objActionsFrozen == 0) {
         Throw_stateTable[e->subAction](e);
     }
     func_020857c8(e);

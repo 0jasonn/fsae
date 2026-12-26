@@ -15,10 +15,10 @@
 #include "engine/em2f_map_flag.h"
 
 #include "engine/scene_slot.h"
+#include "engine/sound/sound_req.h"
 
-extern u8 data_0212c4f8;
-extern s32 data_02134924;
 #include "engine/palette_buff.h"
+#include "game/demo_event_flags.h"
 
 void finale_init(void);  // 0x020450e4
 void ComRequest(u8 a);

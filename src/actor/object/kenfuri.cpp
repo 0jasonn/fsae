@@ -3,6 +3,7 @@
 #include "global.h"
 #include "engine/entity.h"
 #include "actor/object/set57.h"
+#include "game/demo_event_flags.h"
 
 // Kenfuri end, union and Set57 actor (provisional module kenfuri). Address -> name:
 //   0x0207303c kenfuri_start (original name)
@@ -10,7 +11,6 @@
 //   0x020730b0 union_init, 0x020730e0 union_move, 0x0207318c union_wait (original names)
 //   0x020731d4 Set57 (original name); set57_init (0x020731f0) is in scratch/agentD/nonmatching
 
-extern s32 data_02134924; // game flag word
 #include "engine/em12_type_masks.h"
 extern const u16 union_moveBounds[]; // ObjAnimMoveSet bounds (union_moveBounds)
 extern const EntityFunc union_subActions[]; // indexed by e->subAction (union_subActions)

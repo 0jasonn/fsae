@@ -196,8 +196,8 @@
     .extern data_0211aa88
     .extern data_0211aa94
     .extern data_0211aac0
-    .extern data_0212c4b8
-    .extern data_0212c4c8
+    .extern objActionsFrozen
+    .extern drawBufferIndex
     .extern data_0212c4e8
     .extern data_0212c4ec
     .extern data_0212c50c
@@ -205,7 +205,7 @@
     .extern keysHeld
     .extern data_0212c528
     .extern data_0212c540
-    .extern data_0212c550
+    .extern randomSeed
     .extern data_0212c558
     .extern data_0212c568
     .extern data_0212c56c
@@ -425,7 +425,7 @@ _Z13func_0208309cv:
 .L_020830cc:
     .word data_021348f4 ; 020830cc
 .L_020830d0:
-    .word data_0212c4c8 ; 020830d0
+    .word drawBufferIndex ; 020830d0
 .L_020830d4:
     .word data_02117fc0 ; 020830d4
 .L_020830d8:
@@ -503,7 +503,7 @@ _Z13func_020830ecv:
     pop {r4, r5, r6, r7} ; 02083160 pop {r4, r5, r6, r7}
     pop {pc} ; 02083162 pop {pc}
 .L_02083164:
-    .word data_0212c4c8 ; 02083164
+    .word drawBufferIndex ; 02083164
 .L_02083168:
     .word data_0212c50c ; 02083168
 .L_0208316c:
@@ -1504,7 +1504,7 @@ func_02083988:
 .L_020839d2:
     pop {r4, pc} ; 020839d2 pop {r4, pc}
 .L_020839d4:
-    .word data_0212c4b8 ; 020839d4
+    .word objActionsFrozen ; 020839d4
 .L_020839d8:
     .word data_021180d4 ; 020839d8
 .L_020839dc:

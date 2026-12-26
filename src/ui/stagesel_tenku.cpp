@@ -3,7 +3,7 @@
 #include "global.h"
 #include "ui/stagesel_common.h"
 #include "engine/task_state.h"
-#include "engine/data_0212c564.h"
+#include "engine/obj_move_func.h"
 #include "engine/display_state.h"
 #include "engine/local_player_index.h"
 
@@ -62,6 +62,6 @@ void stagesel_tenku(void) {
         break;
     }
     stagesel_scroll();
-    data_0212c564();
+    objMoveFunc();
     func_020830ec();
 }

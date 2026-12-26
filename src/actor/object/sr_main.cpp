@@ -3,7 +3,7 @@
 #include "engine/cockpit_state.h"
 #include "engine/com_work.h"
 #include "engine/task_state.h"
-#include "engine/data_0212c564.h"
+#include "engine/obj_move_func.h"
 #include "engine/display_state.h"
 #include "engine/effect_state.h"
 #include "engine/frame_counter.h"
@@ -47,7 +47,7 @@ void sr_makemap(void) {
     gameState.gameMode = 2;
     gameState.unk_01 = 2;
     gameState.periodicFlag = 1;
-    data_0212c550 = data_0212c554;
+    randomSeed = savedRandomSeed;
     BgInit();
     StaffrollLoad();
     LoadJyouchuu();
@@ -62,8 +62,8 @@ void sr_makemap(void) {
         playerKeysPrev[2] = playerKeysPrev[3] = keysHeld = keysPressed = 0;
     frameCounter.timer = 0x1e;
     frameCounter.frame = 0;
-    data_0212c4f8 = 0;
-    data_0212c4b8 = 1;
+    soundReqBlocked = 0;
+    objActionsFrozen = 1;
     data_0212c520 = 1;
     effectState.selection = 0;
     SetCgColor(0, 0);
@@ -102,7 +102,7 @@ void sr_start(void) {
     if (frameCounter.timer == 0) {
         frameCounter.frame = zero;
         gameState.frameCount = zero;
-        data_0212c4b8 = zero;
+        objActionsFrozen = zero;
         data_0212c520 = zero;
         comWork.send.tag = zero;
         comWork.next.tag = zero;
@@ -117,7 +117,7 @@ void sr_start(void) {
             GetSetWorkSp(0x2e, 0, 0xf0);
         }
     }
-    data_0212c564();
+    objMoveFunc();
     ScrollMove();
     BgAnm();
     func_0208309c();
@@ -190,11 +190,11 @@ void sr_main(void) {
             }
         }
         cockpit_call_check();
-        data_0212c564();
+        objMoveFunc();
         ScrollMove();
         func_0208309c();
         PlayerTrans();
-        hud->update(data_0212c4c8);
+        hud->update(drawBufferIndex);
         func_02083fb8();
         func_020830ec();
         VGroupManager();

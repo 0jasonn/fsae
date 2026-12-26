@@ -119,7 +119,7 @@ s32 script_wait_timer(NPC_WORK_ *npc) {
 
 // Waits until the flag in the argument is set
 s32 script_wait_flag(NPC_WORK_ *npc) {
-    if (data_02134924 & flagBits[npc->script[1]]) {
+    if (demoEventFlags & flagBits[npc->script[1]]) {
         npc->script += 2;
     }
     return 0;
@@ -127,7 +127,7 @@ s32 script_wait_flag(NPC_WORK_ *npc) {
 
 // Sets the flag in the argument
 s32 script_flagset(NPC_WORK_ *npc) {
-    data_02134924 |= flagBits[npc->script[1]];
+    demoEventFlags |= flagBits[npc->script[1]];
     npc->script += 2;
     return 0;
 }

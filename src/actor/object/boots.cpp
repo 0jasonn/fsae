@@ -6,6 +6,7 @@
 #include "types.h"
 #include "actor/object/boots_plsync.h"
 #include "actor/object/boots.h"
+#include "engine/obj_list.h"
 
 // Boots actor (module boots). Address -> name:
 //   0x02024498 Boots
@@ -15,14 +16,13 @@
 //   0x020247b4 boots_nop
 
 extern const EntityFunc data_020ce524[]; // state handlers, indexed by e->action
-extern u8 data_0212c4b8; // non-zero while the object update is frozen
 
 void boots_move(Entity *e);
 void func_02084180(Entity *e);
 
 // Boots main: runs the state handler while the game is not frozen, then the common object update.
 void Boots(Entity *e) {
-    if (data_0212c4b8 == 0) {
+    if (objActionsFrozen == 0) {
         data_020ce524[e->action](e);
     }
     func_020857c8(e);

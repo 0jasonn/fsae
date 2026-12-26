@@ -2,6 +2,7 @@
 #include "engine/player.h"
 #include "global.h"
 #include "engine/entity.h"
+#include "game/demo_event_flags.h"
 
 // link.cpp: 0x02072704 .. 0x02072fc8, 33 functions. Address -> name:
 //   0x02072704 link_init_072704, 0x02072774 link_nop, 0x02072778 link_stand, 0x02072798 link_walk,
@@ -231,7 +232,6 @@ void standup_move_072c24(Entity *e) {
 //   0x02072f5c kenfuri_bunshin (original name)
 
 extern const EntityFunc kenfuri_subActions[]; // indexed by e->subAction
-extern s32 data_02134924; // game flag word
 
 void link_kenfuri(Entity *e) {
     kenfuri_subActions[e->subAction](e);
@@ -295,7 +295,7 @@ void kenfuri_kenfuri(Entity *e) {
         }
         playerWork[e->type].motionId = 0x1b1;
         SoundReq(0x228);
-        data_02134924 |= 2;
+        demoEventFlags |= 2;
         return;
     }
     if ((e->frame & 0x80) == 0) {
@@ -304,7 +304,7 @@ void kenfuri_kenfuri(Entity *e) {
     }
     SoundReq(0x80040008);
     SoundReq(0x20);
-    data_02134924 |= 4;
+    demoEventFlags |= 4;
     e->subAction++;
 }
 
@@ -316,7 +316,7 @@ void kenfuri_wait(Entity *e) {
         e->x.HALF.HI = playerWork[0].entity->x.HALF.HI;
         e->y.HALF.HI = playerWork[0].entity->y.HALF.HI;
     }
-    if (data_02134924 & 8) {
+    if (demoEventFlags & 8) {
         e->subAction++;
     }
 }
@@ -324,7 +324,7 @@ void kenfuri_wait(Entity *e) {
 void kenfuri_bunshin(Entity *e) {
     e->spriteSettings.b0 = 1;
     ObjAnimMoveLine(e);
-    if ((data_02134924 & 0x10) == 0) {
+    if ((demoEventFlags & 0x10) == 0) {
         return;
     }
     playerWork[e->type].motionId = 0;

@@ -1,6 +1,6 @@
 #include "engine/functions.h"
 #include "engine/disp_reset.h"
-#include "engine/data_0212c564.h"
+#include "engine/obj_move_func.h"
 #include "engine/misc.h"
 #include "knife/comm/wireless_manager.h"
 #include "knife/comm/wirelessmanager.h"
@@ -74,7 +74,7 @@ void comerror_init(void) {
 
 // comerror_move() (0x02028e70): per-frame update of the communication error screen. State 0 runs the countdown and
 // starts the fade-out when the countdown has ended; state 1 resets the display and the object tables and returns to
-// the task chain. Every other path (and state 0) ends by calling the function in data_0212c564 and func_020830ec.
+// the task chain. Every other path (and state 0) ends by calling the function in objMoveFunc and func_020830ec.
 void comerror_move(void) {
     u8 *app;
 
@@ -83,7 +83,7 @@ void comerror_move(void) {
     CgLoad(0x15);
     switch (taskSubStep) {
     case 0:
-        ((Knife::Hud::HudManager *)(app + 0x1f8))->update(data_0212c4c8);
+        ((Knife::Hud::HudManager *)(app + 0x1f8))->update(drawBufferIndex);
         *(u16 *)0x05000000 = 0;
         data_021355a0[0] = 0;
         displayState.displayFlags = displayState.displayFlags & 0xfeff;
@@ -100,7 +100,7 @@ void comerror_move(void) {
         }
         break;
     case 1:
-        ((Knife::Hud::HudManager *)(app + 0x1f8))->update(data_0212c4c8);
+        ((Knife::Hud::HudManager *)(app + 0x1f8))->update(drawBufferIndex);
         if (blendRequest.blendEnabled != 0) {
             return;
         }
@@ -115,6 +115,6 @@ void comerror_move(void) {
     default:
         break;
     }
-    data_0212c564();
+    objMoveFunc();
     func_020830ec();
 }

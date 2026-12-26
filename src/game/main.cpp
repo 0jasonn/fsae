@@ -11,7 +11,7 @@
 #include "engine/disp_reset.h"
 #include "engine/message_request.h"
 #include "actor/object/option.h"
-#include "engine/data_0212c564.h"
+#include "engine/obj_move_func.h"
 #include "engine/local_player_index.h"
 #include "engine/objwork.h"
 #include "engine/irq.h"
@@ -52,7 +52,7 @@ int main(void) {
     WirelessManagerWork *manager = (WirelessManagerWork *)func_020909c8();
     WirelessAllocatorHooks *hooks = &data_02117f2c;
     Knife_Comm_WirelessManager_init(manager, &hooks, 2);
-    data_0212c4d4 = 0;
+    commClosing = 0;
     s32 backup = BackupMediaInitialize();
     if (backup == 1) ZeldaRamInitialize();
     data_021348d8 = GetOwnerLanguageCode();
@@ -68,8 +68,8 @@ int main(void) {
     ComInitState();
     FadeInit();
     PlWorkColorReset();
-    data_0212c550 = 0x01234567;
-    data_0212c564 = ObjMove;
+    randomSeed = 0x01234567;
+    objMoveFunc = ObjMove;
     ((Knife::Hud::HudManager *)((u8 *)KnifeApp_getInstance() + 0x1f8))->initialize();
     if (backup == 1) {
         Task_Chain(0);

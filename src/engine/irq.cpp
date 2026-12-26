@@ -9,6 +9,7 @@
 #include "engine/entity.h"
 #include "engine/vblank_request.h"
 #include "sdk/gx/gx.h"
+#include "engine/obj_list.h"
 
 // Module irq: LoadTokiWave, UnlockTokiWave, Irq_InitVBlank, VBlankIntr, VCountIntr, VCountIntr2, Irq_Bit7Handler,
 // initializeVirtualScreenData, finalizeVirtualScreenData, refreshVirtualScreenData, Entity_RunAction.
@@ -26,7 +27,6 @@ extern GlobalBuffer globalBuffer;
 extern const u16 tokiWaveUnlockIds[];
 extern const u16 tokiWaveLockIds[];
 extern const EntityFunc entityActionTable[];
-extern u8 data_0212c4b8;
 extern u8 data_0213cfa0[];
 extern u8 data_02fe0000[];
 
@@ -63,8 +63,8 @@ void VBlankIntr(void) {
     CP_SaveContext(context);
     MultiSioVSync();
     func_0208d5d4();
-    if (frameState.transferLock == 0 && data_0212c4e0 != 0) {
-        index = data_0212c4c8 ^ 1;
+    if (frameState.transferLock == 0 && frameReady != 0) {
+        index = drawBufferIndex ^ 1;
         if (data_021348f4[index] != 0) {
             data_021348f4[index] = 0;
             MIi_CpuCopyFast(data_0213cfa0 + (index << 13), (void *)(0x06000000 + ((data_02158fa0.disp->cnt & 0x1f00) << 3)), 0x2000);
@@ -74,7 +74,7 @@ void VBlankIntr(void) {
         func_02080ca4();
         CgTrans();
         CgSubTrans();
-        data_0212c4e0 = 0;
+        frameReady = 0;
     }
     subtask_vblank();
     if (hblankDma.enabled != 0) {
@@ -130,7 +130,7 @@ void refreshVirtualScreenData(u32 dstOffset, u32 srcOffset, u32 size) {
 }
 
 void Entity_RunAction(Entity *e) {
-    if (data_0212c4b8 == 0) {
+    if (objActionsFrozen == 0) {
         entityActionTable[e->action](e);
     }
     func_020857c8(e);

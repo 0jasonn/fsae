@@ -8,7 +8,7 @@
 #include "ui/stagesel.h"
 #include "actor/object/zeldafade.h"
 #include "engine/palette_buff.h"
-#include "engine/data_0212c564.h"
+#include "engine/obj_move_func.h"
 #include "engine/disp_reset.h"
 #include "engine/effect_state.h"
 #include "engine/player.h"
@@ -75,7 +75,7 @@ void stagesel_exit(void) {
         }
     }
     stagesel_scroll();
-    data_0212c564();
+    objMoveFunc();
     func_020830ec();
     CommFrameUpdate();
 }

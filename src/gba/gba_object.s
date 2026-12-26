@@ -184,8 +184,8 @@
     .extern data_0211aa88
     .extern data_0211aa94
     .extern data_0211aac0
-    .extern data_0212c4b8
-    .extern data_0212c4c8
+    .extern objActionsFrozen
+    .extern drawBufferIndex
     .extern data_0212c4e8
     .extern data_0212c4ec
     .extern data_0212c50c
@@ -193,7 +193,7 @@
     .extern keysHeld
     .extern data_0212c528
     .extern data_0212c540
-    .extern data_0212c550
+    .extern randomSeed
     .extern data_0212c558
     .extern data_0212c568
     .extern data_0212c56c
@@ -2773,7 +2773,7 @@ _Z13func_02086740P9OBJ_WORK_:
     pop {r3, r4, r5, r6, r7} ; 020867b8 pop {r3, r4, r5, r6, r7}
     bx r3 ; 020867ba bx r3
 .L_020867bc:
-    .word data_0212c4b8 ; 020867bc
+    .word objActionsFrozen ; 020867bc
 .L_020867c0:
     .word data_02118650 ; 020867c0
 .L_020867c4:

@@ -4,7 +4,7 @@
 #include "global.h"
 #include "game/bganm_api.h"
 #include "engine/scr.h"
-#include "engine/data_0212c564.h"
+#include "engine/obj_move_func.h"
 #include "game/ending.h"
 #include "knife/comm/commframe_sync.h"
 #include "knife/comm/commupdatejoy.h"
@@ -73,7 +73,7 @@ void ending_init(void) {
     linked->y.HALF.HI = 0x1f8;
     taskStep = 1;
     taskSubStep = 0;
-    data_0212c564();
+    objMoveFunc();
     em2f_mapFlag = 0;
     ComRequest(5);
     effectState.frames = 0;
@@ -109,7 +109,7 @@ void ending_rescue(void) {
     CommUpdateJoy();
     effectState.frames++;
     endingRescueTable[taskSubStep]();
-    data_0212c564();
+    objMoveFunc();
     if (taskSubStep < 2) {
         ScrollMove();
         BgAnm();
@@ -487,7 +487,7 @@ void finale_init(void) {
     if (blendRequest.blendEnabled != 0) {
         return;
     }
-    data_0212c4f8 = 0;
+    soundReqBlocked = 0;
     SoundReq(0x80040000);
     DispReset();
     initializeVirtualScreenData();
@@ -496,7 +496,7 @@ void finale_init(void) {
     ObjWorkPoolClear();
     VGroupInit();
     InitObjColor();
-    data_02134924 = 0;
+    demoEventFlags = 0;
     MessageInitialize();
     func_0204f978();
     MIi_CpuClear16(0, &effectState, 0x28);
@@ -562,7 +562,7 @@ void finale_demo(void) {
     CommUpdateJoy();
     effectState.frames++;
     finaleDemoTable[effectState.phase]();
-    data_0212c564();
+    objMoveFunc();
     func_020830ec();
     VGroupManager();
     key = 8;

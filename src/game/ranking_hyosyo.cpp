@@ -10,7 +10,7 @@
 #include "engine/frame_counter.h"
 #include "engine/vblank_request.h"
 #include "engine/disp_reset.h"
-#include "engine/data_0212c564.h"
+#include "engine/obj_move_func.h"
 #include "engine/task_state.h"
 #include "engine/local_player_index.h"
 #include "game/ranking.h"
@@ -140,7 +140,7 @@ void ranking_hyosyo(void) {
         }
         break;
     }
-    data_0212c564();
+    objMoveFunc();
     func_020830ec();
 }
 

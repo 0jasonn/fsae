@@ -60,8 +60,6 @@ void pause_exit(void) {
     }
 }
 
-extern u8 data_0212c4b8;
-extern u8 data_0212c4d4;
 extern u16 data_0212c520;
 
 extern u16 scrollArgs[];
@@ -123,14 +121,14 @@ void pause_return_to_title(void) {
             return;
         case 8:
             Knife_Comm_WirelessManager_turnOff(manager);
-            data_0212c4d4 = one;
+            commClosing = one;
             return;
         case 0xb:
-            data_0212c4d4 = one;
+            commClosing = one;
             return;
         default:
             Knife_Comm_WirelessManager_turnOff(manager);
-            data_0212c4d4 = 1;
+            commClosing = 1;
             return;
         }
     }
@@ -142,7 +140,7 @@ void pause_return_to_title(void) {
     MessageInitialize();
     TelopInitialize();
     ComInitState();
-    data_0212c4d4 = 0;
+    commClosing = 0;
     if (pauseState.unk_0f == 0) {
         Task_Chain(7);
         subTask_game_start_reload();
@@ -153,8 +151,6 @@ void pause_return_to_title(void) {
     }
 }
 
-extern u8 data_0212c4b8;
-extern u8 data_0212c4d4;
 extern u16 data_0212c520;
 
 extern u16 scrollArgs[];
@@ -183,7 +179,7 @@ void pause_retry(void) {
     TelopInitialize();
     MemClearFast(&pauseState, sizeof(pauseState));
     gameState.unk_8c = 1;
-    data_0212c4b8 = 1;
+    objActionsFrozen = 1;
     data_0212c520 = 1;
     taskStep = 1;
     taskSubStep = 0;
