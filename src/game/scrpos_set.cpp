@@ -15,5 +15,5 @@ void ScrPosSet(u16 x, u16 y) {
     mapState.scrollY = windowY;
     mapState.startX = windowX;
     mapState.startY = windowY;
-    data_021348f4[drawBufferIndex] = 1;
+    bgScreenPageDirty[drawBufferIndex] = 1;
 }

@@ -3,6 +3,7 @@
 #include "global.h"
 #include "actor/object/set3d.h"
 #include "engine/player.h"
+#include "game/marker.h"
 
 // Set3d actor, second unit (module set3d). Address -> name:
 //   0x0205d0a0 set3d_initwait
@@ -241,7 +242,6 @@ void set3d_possess(Entity *e) {
 //   0x0205d874 set3d_wait, 0x0205d898 set3d_back, 0x0205d8e4 settail (original name)
 //   0x0205d9c8 set3d_setWaitOne (renamed from set3d_setWaitOne)
 
-extern u32 data_0212c54c; // cleared by set3d_back
 
 void set3d_wait(Entity *e) {
     Vars_Set3d *vars = VARS(Vars_Set3d, e);
@@ -261,7 +261,7 @@ void set3d_back(Entity *e) {
         settail(e);
         return;
     }
-    data_0212c54c = 0;
+    markerTarget = 0;
     TelopRequest(0x44e);
     PutObjWork(e);
 }

@@ -18,7 +18,7 @@ typedef struct KeyAuxState {
     /* 06 */ u8 unk_06[10];
     /* 10 */ u32 unk_10;
 } KeyAuxState;
-extern KeyAuxState data_0212c5d4;
+extern KeyAuxState keyAuxState;
 
 extern "C" {
 void KeyRead(void);

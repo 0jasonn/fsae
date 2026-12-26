@@ -2,12 +2,12 @@
 #include "global.h"
 #include "knife/app/twl.h"
 
-// Resource control, 0x02082c64 to 0x02082d68: ResourceCtrl runs the callback in data_02171e20[0], calls bgTrans for
+// Resource control, 0x02082c64 to 0x02082d68: ResourceCtrl runs the callback in twlState[0], calls bgTrans for
 // each of the four BG entries that have a flag and a pointer set, then copies the buffer that is not current
-// (objAffineSet) to VRAM 0x07000000 when its flag in data_0212c50c is set.
+// (objAffineSet) to VRAM 0x07000000 when its flag in oamTransferPending is set.
 
 #include "engine/vblank_request.h"
-extern u8 data_0212c50c[];
+extern u8 oamTransferPending[];
 #include "engine/display_state.h"
 
 // ResourceCtrl (0x02082c64)
@@ -17,27 +17,27 @@ void ResourceCtrl(void) {
 
     callback = GetTwlState().resourceCallback;
     if (callback != 0) {
-        callback(&data_0212c6f0);
+        callback(&displayStateLatched);
     }
-    if (data_0212c6f0.bg[0].transRequest != 0 && data_0212c6f0.bg[0].buffer != 0) {
-        bgTrans(&data_0212c6f0.bg[0]);
+    if (displayStateLatched.bg[0].transRequest != 0 && displayStateLatched.bg[0].buffer != 0) {
+        bgTrans(&displayStateLatched.bg[0]);
     }
-    if (data_0212c6f0.bg[1].transRequest != 0 && data_0212c6f0.bg[1].buffer != 0) {
-        bgTrans(&data_0212c6f0.bg[1]);
+    if (displayStateLatched.bg[1].transRequest != 0 && displayStateLatched.bg[1].buffer != 0) {
+        bgTrans(&displayStateLatched.bg[1]);
     }
-    if (data_0212c6f0.bg[2].transRequest != 0 && data_0212c6f0.bg[2].buffer != 0) {
-        bgTrans(&data_0212c6f0.bg[2]);
+    if (displayStateLatched.bg[2].transRequest != 0 && displayStateLatched.bg[2].buffer != 0) {
+        bgTrans(&displayStateLatched.bg[2]);
     }
-    if (data_0212c6f0.bg[3].transRequest != 0 && data_0212c6f0.bg[3].buffer != 0) {
-        bgTrans(&data_0212c6f0.bg[3]);
+    if (displayStateLatched.bg[3].transRequest != 0 && displayStateLatched.bg[3].buffer != 0) {
+        bgTrans(&displayStateLatched.bg[3]);
     }
     other = drawBufferIndex ^ 1;
-    if (data_0212c50c[other] == 0) {
+    if (oamTransferPending[other] == 0) {
         return;
     }
-    if ((data_0212c6f0.displayFlags & 0x1000) == 0) {
+    if ((displayStateLatched.displayFlags & 0x1000) == 0) {
         return;
     }
     MIi_CpuCopyFast(objAffineSet + (other << 10), (void *)0x7000000, 0x400);
-    data_0212c50c[drawBufferIndex ^ 1] = 0;
+    oamTransferPending[drawBufferIndex ^ 1] = 0;
 }

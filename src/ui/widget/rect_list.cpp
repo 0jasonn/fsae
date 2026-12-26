@@ -16,7 +16,6 @@ typedef void (*RectSlot3Fn)(void *self, void *arg, void *arg2);
 #define RECT_SLOT(obj, n) (((RectSlotFn *)(*(void **)(obj)))[n])
 #define RECT_SLOT3(obj, n) (((RectSlot3Fn *)(*(void **)(obj)))[n])
 
-extern u8 data_02126dc4[];
 
 extern "C" void RectObj_noop(void *self, void *arg);
 extern "C" BOOL RectObj_updateBoundsCheck(void *self, s16 *pos);

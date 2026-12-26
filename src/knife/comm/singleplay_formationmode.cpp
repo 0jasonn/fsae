@@ -76,11 +76,11 @@ BOOL Knife_Single_SinglePlay_UpdateFormationMode(void *self, SpWorkPair *pair) {
         } else if (pair->nearFlag != 0 && pair->entity1->action != 6) {
             if (pair->entity0->action == 6 && pair->entity0->subAction == 0) {
                 sp->partnerState = 0x11;
-                sp->stateArg0 = *(u16 *)(data_0211b298 + 4);
+                sp->stateArg0 = *(u16 *)(singlePlayTuning + 4);
                 sp->stateArg1 = pair->entity0->animationState;
             } else if (pair->player0->state == 6) {
                 sp->partnerState = 0x12;
-                sp->stateArg0 = *(u16 *)(data_0211b298 + 4);
+                sp->stateArg0 = *(u16 *)(singlePlayTuning + 4);
                 sp->stateArg1 = pair->entity0->animationState;
                 entity = pair->entity0;
                 if (entity->animationState & 2) {

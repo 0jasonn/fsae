@@ -20,13 +20,13 @@ void dispEnqCursor(void) {
         return;
     }
     choice = msgChoiceBlock[3];
-    if (data_0217d360[choice] > 2) {
+    if (msgChoiceRows[choice] > 2) {
         return;
     }
     bank = cockpitState.bufferIndex;
-    slot = &data_0216efe0[bank];
+    slot = &msgWindowSlots[bank];
     tiles = (u16 *)hudTileMap[bank] + WindowSlot_getTileIndex(slot);
-    pos = data_0217d35c[(u8)choice] + (data_0217d360[(u8)choice] << 5) + 0x21;
+    pos = msgChoiceColumns[(u8)choice] + (msgChoiceRows[(u8)choice] << 5) + 0x21;
     (tiles + pos)[0] = 0x8d;
     (tiles + pos)[0x20] = 0x8e;
 }
@@ -47,9 +47,9 @@ void dispCursor(void) {
         return;
     }
     bank = cockpitState.bufferIndex;
-    pos = (data_0216efe0[bank].width - 2) + ((data_0216efe0[bank].height + 1) << 5);
+    pos = (msgWindowSlots[bank].width - 2) + ((msgWindowSlots[bank].height + 1) << 5);
     tiles = (u16 *)(hudTileMap[bank]);
-    tiles += data_0216efe0[bank].tileX + (data_0216efe0[bank].tileY << 5);
+    tiles += msgWindowSlots[bank].tileX + (msgWindowSlots[bank].tileY << 5);
     u8 *dst = (u8 *)tiles;
     dst += pos << 1;
     *(u16 *)dst = 0x8f;

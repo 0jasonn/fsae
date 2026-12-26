@@ -18,7 +18,7 @@ void Knife_Comm_WirelessManager_appendScanResult(void *self, void *bssDesc, s32 
     u8 bssid0, bssid1, bssid2, bssid3, bssid4, bssid5;
     BOOL same;
 
-    info.vtbl = data_0211b0a4;
+    info.vtbl = Knife_Comm_ParentInfo_vtable;
     info.cleanup();
     Knife_Comm_ParentInfo_setBssDesc(&info, (const WMBssDesc *)bssDesc, linkLevel);
     emptySlot = -1;

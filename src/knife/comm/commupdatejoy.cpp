@@ -13,9 +13,9 @@ void CommUpdateJoy(void) {
     u16 player;
 
     Knife_Comm_WirelessManager_getInstance();
-    mode = data_0212c538;
+    mode = keyRingFrame;
     for (player = 0; player < 4; player++) {
-        keys = data_02134cb0[((mode - 3) & 0xf) + player * 0x10] & 0x1fff;
+        keys = keyRing[((mode - 3) & 0xf) + player * 0x10] & 0x1fff;
         if (mode < 8) {
             pressed = 0;
         } else {

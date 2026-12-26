@@ -6,4 +6,6 @@
 // Shared state storage used by the file, group, and name-entry menus.
 extern u8 data_021806f0[];
 
+extern u8 nameEntryTextTargets[]; // 0x47 text targets of the name entry screen, 0x34 bytes each
+
 #endif

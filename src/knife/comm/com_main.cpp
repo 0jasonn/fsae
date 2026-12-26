@@ -12,7 +12,7 @@
 
 extern u32 data_0212c544;
 extern u32 opTitleState;
-extern void (*const data_020f258c[])(void);
+extern void (*const comRequestFuncs[])(void);
 
 void ComStart(u8 request);
 
@@ -39,7 +39,7 @@ void MachiukeStop(void) {
 // ComMain (0x02028140): ORs opTitleState into data_0212c544, then calls the handler for the current request.
 void ComMain(void) {
     data_0212c544 |= opTitleState;
-    data_020f258c[comWork.request]();
+    comRequestFuncs[comWork.request]();
 }
 
 // ComUpdate (0x02028184): sends comWork.send and clears it.

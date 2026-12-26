@@ -21,9 +21,9 @@ static inline void UIObject_setPos(UIObject *obj, s32 x, s32 y) {
 
 // fileSelUIView::resetLinkPos (0x020a79d8): puts the first three label objects at their target positions, moved by (x, y)
 void fileSelUIView_resetLinkPos(FileSelUIView *self, s32 x, s32 y) {
-    UIObject_setPos(&CTRL->uiObjects[0], data_020de8fc[0].x + x, data_020de8fc[0].y + y);
-    UIObject_setPos(&CTRL->uiObjects[1], data_020de8fc[1].x + x, data_020de8fc[1].y + y);
-    UIObject_setPos(&CTRL->uiObjects[2], data_020de8fc[2].x + x, data_020de8fc[2].y + y);
+    UIObject_setPos(&CTRL->uiObjects[0], fileSelLabelPos[0].x + x, fileSelLabelPos[0].y + y);
+    UIObject_setPos(&CTRL->uiObjects[1], fileSelLabelPos[1].x + x, fileSelLabelPos[1].y + y);
+    UIObject_setPos(&CTRL->uiObjects[2], fileSelLabelPos[2].x + x, fileSelLabelPos[2].y + y);
 }
 
 // fileSelUIView::move(long) (0x020a7a60): slides the file select objects. 0 moves everything in (the title objects
@@ -34,20 +34,20 @@ void fileSelUIView_move(void *self, s32 mode) {
     s32 frames;
     s32 slotOffset;
     s32 x;
-    ModeSelIndexTable rows = data_020de7b8;
+    ModeSelIndexTable rows = fileSelMoveRowIds;
 
     switch (mode) {
     case 0:
         CTRL->uiObjects[4].unk_02[1] = 1;
         CTRL->uiObjects[23].unk_02[1] = 1;
-        UIObject_setPos(&CTRL->uiObjects[54], data_020de85c.x, data_020de85c.y);
-        UIObject_setPos(&CTRL->uiObjects[55], data_020de85c.x - 0x100, data_020de85c.y);
-        UIObject_setPos(&CTRL->uiObjects[56], data_020de85c.x - 0x100, data_020de85c.y);
+        UIObject_setPos(&CTRL->uiObjects[54], fileSelTitlePos.x, fileSelTitlePos.y);
+        UIObject_setPos(&CTRL->uiObjects[55], fileSelTitlePos.x - 0x100, fileSelTitlePos.y);
+        UIObject_setPos(&CTRL->uiObjects[56], fileSelTitlePos.x - 0x100, fileSelTitlePos.y);
         UIObject_setPos(&CTRL->uiObjects[4], sTopPanelPos[0], sTopPanelPos[1] + sTopPanelHiddenY);
         UIObject_setPos(&CTRL->uiObjects[23], sListPanelPos[0], sListPanelPos[1] + sListPanelHiddenY);
-        UIObject_movePos(&data_0217fe14, data_020de85c.x << 12, data_020de85c.y << 12, sViewMoveFrames,
+        UIObject_movePos(&fileSelTitleObjectA, fileSelTitlePos.x << 12, fileSelTitlePos.y << 12, sViewMoveFrames,
                          ANIMATION_CURVE_EASE_OUT);
-        UIObject_movePos(&data_0217fe6c, data_020de85c.x << 12, data_020de85c.y << 12, sViewMoveFrames,
+        UIObject_movePos(&fileSelTitleObjectB, fileSelTitlePos.x << 12, fileSelTitlePos.y << 12, sViewMoveFrames,
                          ANIMATION_CURVE_EASE_OUT);
         for (u32 i = 0; i < 3; i++) {
             UIObject *labelObj = &fileSelUIObjects[(u8)i];
@@ -57,61 +57,61 @@ void fileSelUIView_move(void *self, s32 mode) {
             rowObj->unk_02[1] = 1;
             nameObj->unk_02[1] = 1;
             labelObj->durationFP = 0;
-            labelObj->pos.x = (data_020de8fc[i].x + 0x100) << 12;
-            labelObj->pos.y = data_020de8fc[i].y << 12;
+            labelObj->pos.x = (fileSelLabelPos[i].x + 0x100) << 12;
+            labelObj->pos.y = fileSelLabelPos[i].y << 12;
             rowObj->durationFP = 0;
-            rowObj->pos.x = (data_020de92c[i].x + 0x100) << 12;
-            rowObj->pos.y = data_020de92c[i].y << 12;
+            rowObj->pos.x = (fileSelRowPos[i].x + 0x100) << 12;
+            rowObj->pos.y = fileSelRowPos[i].y << 12;
             nameObj->durationFP = 0;
-            nameObj->pos.x = (data_020de92c[i].x + 0x100) << 12;
-            nameObj->pos.y = data_020de92c[i].y << 12;
-            UIObject_movePos(labelObj, data_020de8fc[i].x << 12, data_020de8fc[i].y << 12, sViewMoveFrames,
+            nameObj->pos.x = (fileSelRowPos[i].x + 0x100) << 12;
+            nameObj->pos.y = fileSelRowPos[i].y << 12;
+            UIObject_movePos(labelObj, fileSelLabelPos[i].x << 12, fileSelLabelPos[i].y << 12, sViewMoveFrames,
                              ANIMATION_CURVE_EASE_OUT);
-            UIObject_movePos(rowObj, data_020de92c[i].x << 12, data_020de92c[i].y << 12, sViewMoveFrames,
+            UIObject_movePos(rowObj, fileSelRowPos[i].x << 12, fileSelRowPos[i].y << 12, sViewMoveFrames,
                              ANIMATION_CURVE_EASE_OUT);
-            UIObject_movePos(nameObj, data_020de92c[i].x << 12, data_020de92c[i].y << 12, sViewMoveFrames,
+            UIObject_movePos(nameObj, fileSelRowPos[i].x << 12, fileSelRowPos[i].y << 12, sViewMoveFrames,
                              ANIMATION_CURVE_EASE_OUT);
         }
         break;
     case 1:
         slotOffset = data_021806f0[0x53d] * 0x30;
-        x = data_020de85c.x;
-        UIObject_setPos(&CTRL->uiObjects[54], x, data_020de85c.y);
+        x = fileSelTitlePos.x;
+        UIObject_setPos(&CTRL->uiObjects[54], x, fileSelTitlePos.y);
         UIObject_setPos(&CTRL->uiObjects[4], sTopPanelPos[0], sTopPanelPos[1] + sTopPanelHiddenY);
         UIObject_setPos(&CTRL->uiObjects[23], sListPanelPos[0], sListPanelPos[1] + sListPanelHiddenY);
-        UIObject_setPos(&CTRL->uiObjects[55], data_020de85c.x + 0x100, data_020de85c.y + slotOffset);
-        UIObject_setPos(&CTRL->uiObjects[56], data_020de85c.x + 0x100, data_020de85c.y + slotOffset);
+        UIObject_setPos(&CTRL->uiObjects[55], fileSelTitlePos.x + 0x100, fileSelTitlePos.y + slotOffset);
+        UIObject_setPos(&CTRL->uiObjects[56], fileSelTitlePos.x + 0x100, fileSelTitlePos.y + slotOffset);
         frames = sViewMoveFrames;
-        UIObject_movePos(&data_0217fe14, data_020de85c.x << 12, (data_020de85c.y + slotOffset) << 12, frames,
+        UIObject_movePos(&fileSelTitleObjectA, fileSelTitlePos.x << 12, (fileSelTitlePos.y + slotOffset) << 12, frames,
                          ANIMATION_CURVE_EASE_OUT);
-        UIObject_movePos(&data_0217fe6c, data_020de85c.x << 12, (data_020de85c.y + slotOffset) << 12, frames,
+        UIObject_movePos(&fileSelTitleObjectB, fileSelTitlePos.x << 12, (fileSelTitlePos.y + slotOffset) << 12, frames,
                          ANIMATION_CURVE_EASE_OUT);
         for (u32 i = 0; i < 3; i++) {
             UIObject *labelObj = &fileSelUIObjects[(u8)i];
-            UIObject_setPos(labelObj, data_020de8fc[i].x - 0x100, data_020de8fc[i].y - slotOffset);
+            UIObject_setPos(labelObj, fileSelLabelPos[i].x - 0x100, fileSelLabelPos[i].y - slotOffset);
             UIObject *rowObj = &fileSelUIObjects[rows.ids[i * 2]];
-            UIObject_setPos(rowObj, data_020de92c[i].x - 0x100, data_020de92c[i].y - slotOffset);
+            UIObject_setPos(rowObj, fileSelRowPos[i].x - 0x100, fileSelRowPos[i].y - slotOffset);
             UIObject *nameObj = &fileSelUIObjects[rows.ids[i * 2 + 1]];
-            UIObject_setPos(nameObj, data_020de92c[i].x - 0x100, data_020de92c[i].y - slotOffset);
-            UIObject_movePos(labelObj, data_020de8fc[i].x << 12, (data_020de8fc[i].y - slotOffset) << 12, frames,
+            UIObject_setPos(nameObj, fileSelRowPos[i].x - 0x100, fileSelRowPos[i].y - slotOffset);
+            UIObject_movePos(labelObj, fileSelLabelPos[i].x << 12, (fileSelLabelPos[i].y - slotOffset) << 12, frames,
                              ANIMATION_CURVE_EASE_OUT);
-            UIObject_movePos(rowObj, data_020de92c[i].x << 12, (data_020de92c[i].y - slotOffset) << 12, frames,
+            UIObject_movePos(rowObj, fileSelRowPos[i].x << 12, (fileSelRowPos[i].y - slotOffset) << 12, frames,
                              ANIMATION_CURVE_EASE_OUT);
-            UIObject_movePos(nameObj, data_020de92c[i].x << 12, (data_020de92c[i].y - slotOffset) << 12, sViewMoveFrames,
+            UIObject_movePos(nameObj, fileSelRowPos[i].x << 12, (fileSelRowPos[i].y - slotOffset) << 12, sViewMoveFrames,
                              ANIMATION_CURVE_EASE_OUT);
         }
         break;
     case 2:
         frames = sViewMoveFrames;
-        x = (data_020de85c.x + 0x100) << 12;
-        UIObject_movePos(&data_0217fe14, x, CTRL->uiObjects[55].pos.y, frames, ANIMATION_CURVE_EASE_IN);
-        UIObject_movePos(&data_0217fe6c, x, CTRL->uiObjects[56].pos.y, frames, ANIMATION_CURVE_EASE_IN);
+        x = (fileSelTitlePos.x + 0x100) << 12;
+        UIObject_movePos(&fileSelTitleObjectA, x, CTRL->uiObjects[55].pos.y, frames, ANIMATION_CURVE_EASE_IN);
+        UIObject_movePos(&fileSelTitleObjectB, x, CTRL->uiObjects[56].pos.y, frames, ANIMATION_CURVE_EASE_IN);
         for (u32 i = 0; i < 3; i++) {
             UIObject *labelObj = &fileSelUIObjects[(u8)i];
-            UIObject_movePos(labelObj, (data_020de8fc[i].x - 0x100) << 12, labelObj->pos.y, frames,
+            UIObject_movePos(labelObj, (fileSelLabelPos[i].x - 0x100) << 12, labelObj->pos.y, frames,
                              ANIMATION_CURVE_EASE_IN);
             UIObject *rowObj = &fileSelUIObjects[rows.ids[i * 2]];
-            x = (data_020de92c[i].x - 0x100) << 12;
+            x = (fileSelRowPos[i].x - 0x100) << 12;
             UIObject_movePos(rowObj, x, rowObj->pos.y, frames, ANIMATION_CURVE_EASE_IN);
             UIObject *const nameObj = &fileSelUIObjects[rows.ids[i * 2 + 1]];
             UIObject_movePos(nameObj, x, nameObj->pos.y, frames, ANIMATION_CURVE_EASE_IN);
@@ -119,19 +119,19 @@ void fileSelUIView_move(void *self, s32 mode) {
         break;
     case 3:
         frames = sViewMoveFrames;
-        x = (data_020de85c.x - 0x100) << 12;
-        UIObject_movePos(&data_0217fe14, x, CTRL->uiObjects[55].pos.y, frames, ANIMATION_CURVE_EASE_IN);
-        UIObject_movePos(&data_0217fe6c, x, CTRL->uiObjects[56].pos.y, frames, ANIMATION_CURVE_EASE_IN);
+        x = (fileSelTitlePos.x - 0x100) << 12;
+        UIObject_movePos(&fileSelTitleObjectA, x, CTRL->uiObjects[55].pos.y, frames, ANIMATION_CURVE_EASE_IN);
+        UIObject_movePos(&fileSelTitleObjectB, x, CTRL->uiObjects[56].pos.y, frames, ANIMATION_CURVE_EASE_IN);
         UIObject_movePos(&fileSelTopPanel, sTopPanelPos[0] << 12, (sTopPanelPos[1] + sTopPanelHiddenY) << 12,
                          sPanelLeaveFrames, ANIMATION_CURVE_EASE_IN);
         UIObject_movePos(&fileSelListPanel, sListPanelPos[0] << 12, (sListPanelPos[1] + sListPanelHiddenY) << 12,
                          sPanelLeaveFrames, ANIMATION_CURVE_EASE_IN);
         for (u32 i = 0; i < 3; i++) {
             UIObject *labelObj = &fileSelUIObjects[(u8)i];
-            UIObject_movePos(labelObj, (data_020de8fc[i].x + 0x100) << 12, labelObj->pos.y, frames,
+            UIObject_movePos(labelObj, (fileSelLabelPos[i].x + 0x100) << 12, labelObj->pos.y, frames,
                              ANIMATION_CURVE_EASE_IN);
             UIObject *rowObj = &fileSelUIObjects[rows.ids[i * 2]];
-            x = (data_020de92c[i].x + 0x100) << 12;
+            x = (fileSelRowPos[i].x + 0x100) << 12;
             UIObject_movePos(rowObj, x, rowObj->pos.y, frames, ANIMATION_CURVE_EASE_IN);
             UIObject *nameObj = &fileSelUIObjects[rows.ids[i * 2 + 1]];
             UIObject_movePos(nameObj, x, nameObj->pos.y, frames, ANIMATION_CURVE_EASE_IN);

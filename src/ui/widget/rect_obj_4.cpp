@@ -8,9 +8,9 @@
 // RectObj_updateHitFlag (0x020b7e94), RectObj_calcTopLeft (0x020b7ef8), RectObjLink_init (0x020b7f28),
 // RectObjLink_initCopy (0x020b7f50), RectObjLink_setGeometry (0x020b7f78) and RectObjLink_updateAndCall (0x020b7fa0),
 // all matching. RectObjLink_callA (0x020b7fec) is parked in scratch/agentF/nonmatching; rect_obj_5.cpp has the rest.
-// data_02126d48 is the vtable of the RectObjLink classes.
+// rectObjLinkVtable is the vtable of the RectObjLink classes.
 
-extern u8 data_02126d48[];
+extern u8 rectObjLinkVtable[];
 
 extern "C" void RectObj_init(RectObjF *self);
 extern "C" void RectObj_calcTopLeft(s16 *out, RectObjF *self);
@@ -72,12 +72,12 @@ void RectObj_calcTopLeft(s16 *out, RectObjF *self) {
     out[1] = y;
 }
 
-// RectObjLink_init(self) (0x020b7f28, provisional name): RectObj_init with the vtable data_02126d48 and the field
+// RectObjLink_init(self) (0x020b7f28, provisional name): RectObj_init with the vtable rectObjLinkVtable and the field
 // at +0x14 set to -1. Returns self.
 extern "C" void *RectObjLink_init(RectObjF *self);
 void *RectObjLink_init(RectObjF *self) {
     RectObj_init(self);
-    self->vtable = data_02126d48;
+    self->vtable = rectObjLinkVtable;
     self->slotIndex = -1;
     return self;
 }
@@ -86,7 +86,7 @@ void *RectObjLink_init(RectObjF *self) {
 extern "C" void *RectObjLink_initCopy(RectObjF *self);
 void *RectObjLink_initCopy(RectObjF *self) {
     RectObj_init(self);
-    self->vtable = data_02126d48;
+    self->vtable = rectObjLinkVtable;
     self->slotIndex = -1;
     return self;
 }

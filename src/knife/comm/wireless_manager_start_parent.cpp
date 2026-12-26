@@ -17,9 +17,9 @@
 
 class StartSection {
 public:
-    inline StartSection(void) { vtbl = data_0211b0d4; saved = WM_REG_IME; }
+    inline StartSection(void) { vtbl = Knife_InterruptDisabledSection_vtable; saved = WM_REG_IME; }
     inline void disable(void) { saved = WM_REG_IME; WM_REG_IME = 0; }
-    inline ~StartSection(void) { vtbl = data_0211b0d4; u16 s = saved; (void)WM_REG_IME; WM_REG_IME = s; }
+    inline ~StartSection(void) { vtbl = Knife_InterruptDisabledSection_vtable; u16 s = saved; (void)WM_REG_IME; WM_REG_IME = s; }
     void *vtbl;
     u32 saved;
 };
@@ -50,7 +50,7 @@ BOOL Knife::Comm::WirelessManager::startParent(int maxPlayers, unsigned long chi
     mask = 32 - CountLeadingZeros(~mask & (mask - 1));
     wm->channel = mask + 1;
     wm->bestLevel = 100;
-    if (!Knife_Comm_WirelessManager_handleResult(self, WM_MeasureChannel((void *)Knife_Comm_WirelessManager_callback_WM_MeasureChannel, 0, 0, (u16)wm->channel, 0x14), 0, data_0211b11c)) {
+    if (!Knife_Comm_WirelessManager_handleResult(self, WM_MeasureChannel((void *)Knife_Comm_WirelessManager_callback_WM_MeasureChannel, 0, 0, (u16)wm->channel, 0x14), 0, wmStartParentMeasureName)) {
         return FALSE;
     }
     wm->gameInfo.magic = 0x464e4b;

@@ -6,8 +6,8 @@
 #include "types.h"
 
 extern "C" {
-void stagesel_omoide(void); // 0x02079dcc, stage select handler (data_02116728)
-void stagesel_syuren(void); // 0x0207a3e4, stage select handler (data_02116728)
+void stagesel_omoide(void); // 0x02079dcc, stage select handler (sselStateHandlers)
+void stagesel_syuren(void); // 0x0207a3e4, stage select handler (sselStateHandlers)
 }
 
 void stagesel_loadsel(u16 index, int mode);
@@ -27,7 +27,7 @@ void stagesel_move(void);
 extern u32 data_02134900; // pending message flag, cleared once the message is requested (set41_move)
 void ComRequest(u8 request);
 
-// Parameter block of the stage select message dialog (data_02116720). Only the fields used here are named.
+// Parameter block of the stage select message dialog (sselDialogParams). Only the fields used here are named.
 typedef struct SselDialogParams {
     /* 00 */ u8 unk_00[0x34];
     /* 34 */ u32 bgVramBase; // 0x06000000
@@ -50,5 +50,7 @@ typedef struct SselDialogRow {
     u16 msgIndex;
     u16 sfxId;
 } SselDialogRow;
+
+extern u8 sselPauseDialog[]; // selection dialog of the stage select pause
 
 #endif

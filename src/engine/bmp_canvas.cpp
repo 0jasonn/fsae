@@ -4,7 +4,7 @@
 
 // bmp_canvas: functions BmpCanvas_DrawGlyph (0x020b64fc), BmpCanvas_Clear (0x020b6868), BmpCanvas_ClearArea (0x020b686c),
 // CharCanvas_Init (0x020b6870) and BmpCanvas_Init (0x020b6898), provisional names. The first three are slots 0 to 2 of the
-// operations data_020deed4.
+// operations bmpCanvasOps.
 
 #define FONT_BITMAP(font) (((const NNSG2dFontResource *)(font)->data)->bitmap)
 
@@ -103,5 +103,5 @@ extern "C" void CharCanvas_Init(NNSG2dCharCanvas *canvas, void *pixels, u32 widt
 
 // BmpCanvas_Init: CharCanvas_Init with the operations of a bitmap canvas
 void BmpCanvas_Init(NNSG2dCharCanvas *canvas, void *pixels, u32 width, u32 height, u32 depth, const void *clip) {
-    CharCanvas_Init(canvas, pixels, width, height, depth, &data_020deed4, clip);
+    CharCanvas_Init(canvas, pixels, width, height, depth, &bmpCanvasOps, clip);
 }

@@ -35,7 +35,7 @@ typedef struct FileTagSlotPairs {
     u8 slot[3][2];
 } FileTagSlotPairs;
 
-extern const FileTagSlotPairs data_020de7c8;
+extern const FileTagSlotPairs fileSelResetRowIds;
 
 static inline void SetPosNow(UIObject *o, s32 x, s32 y) {
     o->durationFP = 0;
@@ -46,11 +46,11 @@ static inline void SetPosNow(UIObject *o, s32 x, s32 y) {
 // fileSelUIView::resetFileTagPos(long, long) (0x020a7918): puts the two tag objects of each slot at the slot's position
 // moved by (x, y), in 16.12 fixed point, and stops their moves
 void fileSelUIView_resetFileTagPos(FileSelUIView *self, s32 x, s32 y) {
-    FileTagSlotPairs pairs = data_020de7c8;
+    FileTagSlotPairs pairs = fileSelResetRowIds;
     u32 i;
 
     for (i = 0; i < 3; i++) {
-        SetPosNow(&fileSelUIObjects[pairs.slot[i][0]], (x + data_020de92c[i].x) << 12, (y + data_020de92c[i].y) << 12);
-        SetPosNow(&fileSelUIObjects[pairs.slot[i][1]], (x + data_020de92c[i].x) << 12, (y + data_020de92c[i].y) << 12);
+        SetPosNow(&fileSelUIObjects[pairs.slot[i][0]], (x + fileSelRowPos[i].x) << 12, (y + fileSelRowPos[i].y) << 12);
+        SetPosNow(&fileSelUIObjects[pairs.slot[i][1]], (x + fileSelRowPos[i].x) << 12, (y + fileSelRowPos[i].y) << 12);
     }
 }

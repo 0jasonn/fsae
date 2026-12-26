@@ -6,7 +6,7 @@
 #include "ui/widget/uiobject.h"
 #include "ui/oam_entry.h"
 
-// Size in pixels of an OAM object for each shape and size (12 entries, the rodata table data_020de998)
+// Size in pixels of an OAM object for each shape and size (12 entries, the rodata table fileSelOamSizeTable)
 typedef struct UiOamSize {
     u32 w;
     u32 h;

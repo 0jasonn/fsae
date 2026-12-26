@@ -4,6 +4,7 @@
 #include "global.h"
 #include "actor/object/setspawn.h"
 #include "actor/object/setwork.h"
+#include "game/marker.h"
 
 // takara.cpp: 0x0207bcd4 .. 0x0207c228, 12 functions. Address -> name:
 //   0x0207bcd4 takara_resetFlags, 0x0207bd00 TakaraOpen, 0x0207bde0 set_takara2, 0x0207bff8 takara_setFromWork,
@@ -51,7 +52,6 @@ void TakaraOpen(Entity *e, u16 id, u16 key) {
 extern const u8 takara_kindRecords[][4]; // chest record table: set kind, set id, set type, value written to +0x7e
 extern const u8 takara_kind11Record[4];   // record of kind 0x11 (first choice)
 extern const u8 takara_kind11AltRecord[4];   // record of kind 0x11 (second choice)
-extern u32 data_0212c54c;           // the one existing kind 0x0f chest (0 when none)
 void haneSet(Entity *e);
 
 // set_takara2 (0x0207bde0): places the chest of the given kind at the cell encoded in value (row in bits 6-11, column
@@ -84,7 +84,7 @@ void set_takara2(u8 kind, u16 value, Entity *e) {
         haneSet(obj);
         return;
     case 0xf:
-        if (data_0212c54c != 0) {
+        if (markerTarget != 0) {
             return;
         }
         obj = GetObjWork();
@@ -96,7 +96,7 @@ void set_takara2(u8 kind, u16 value, Entity *e) {
         obj->x.HALF.HI = ((value & 0x3f) << 4) | 8;
         obj->y.HALF.HI = ((value & 0xfc0) >> 2) | 8;
         RegistObjWork(2, obj);
-        data_0212c54c = (u32)obj;
+        markerTarget = obj;
         return;
     case 0x11:
         roll = Random();
@@ -189,10 +189,10 @@ void takara_setWithFlagB(TakaraEntry *entry, Entity *e, u16 value) {
 // Treasure chest module. Address -> name (dsd names without an original name):
 //   0x0207c180 takara_spawnChance, 0x0207c1e0 takara_setKind15
 
-// takara_spawnChance, 0x0207c180. Opens the kind 0x0f chest with a random chance while data_0212c54c is zero;
+// takara_spawnChance, 0x0207c180. Opens the kind 0x0f chest with a random chance while markerTarget is zero;
 // otherwise picks a random kind.
 void takara_spawnChance(int unused, Entity *e, u16 value) {
-    if (data_0212c54c == 0 && (Random() & 1) != 0) {
+    if (markerTarget == 0 && (Random() & 1) != 0) {
         set_takara2(0xf, value, e);
         return;
     }

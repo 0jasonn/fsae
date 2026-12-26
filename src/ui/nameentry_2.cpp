@@ -10,15 +10,15 @@ s32 nameEntryUIView_IsDakuon(void *self, u16 ch);
 s32 nameEntryUIView_IsHanDakuon(void *self, u16 ch);
 }
 
-extern const u16 data_020debc8[];
-extern const u16 data_020deb90[];
+extern const u16 nameEntryDakuonChars[];
+extern const u16 nameEntryHanDakuonChars[];
 
-// nameEntryUIView::IsDakuon (0x020afa1c): TRUE for the voiced kana 0x304c and for the characters in data_020debc8
+// nameEntryUIView::IsDakuon (0x020afa1c): TRUE for the voiced kana 0x304c and for the characters in nameEntryDakuonChars
 s32 nameEntryUIView_IsDakuon(void *self, u16 ch) {
     const u16 *p;
     u16 cur;
 
-    p = data_020debc8;
+    p = nameEntryDakuonChars;
     cur = 0x304c;
     while (1) {
         if (cur == ch) {
@@ -31,12 +31,12 @@ s32 nameEntryUIView_IsDakuon(void *self, u16 ch) {
     }
 }
 
-// nameEntryUIView::IsHanDakuon (0x020afa4c): TRUE for the semi-voiced kana 0x3071 and for the characters in data_020deb90
+// nameEntryUIView::IsHanDakuon (0x020afa4c): TRUE for the semi-voiced kana 0x3071 and for the characters in nameEntryHanDakuonChars
 s32 nameEntryUIView_IsHanDakuon(void *self, u16 ch) {
     const u16 *p;
     u16 cur;
 
-    p = data_020deb90;
+    p = nameEntryHanDakuonChars;
     cur = 0x3071;
     while (1) {
         if (cur == ch) {

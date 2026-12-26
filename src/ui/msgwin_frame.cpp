@@ -64,7 +64,7 @@ void dispString(void) {
     u16 *tiles;
 
     bank = cockpitState.bufferIndex;
-    slot = &data_0216efe0[bank];
+    slot = &msgWindowSlots[bank];
     width = slot->width;
     if (width == 0 || (height = slot->height) == 0) {
         return;
@@ -86,5 +86,5 @@ void dispString(void) {
         }
         row++;
     }
-    QueueDma(0x06015200, data_021371a0, 0xe00);
+    QueueDma(0x06015200, msgCharBuffer, 0xe00);
 }

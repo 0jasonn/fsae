@@ -136,7 +136,7 @@ void Knife_Hud_HudManager_updateGameOver(Knife::Hud::HudManager *self, s32 mode)
         oam = (GXOamAttr *)(objAffineSet + mode * 0x400);
         G2_SetOBJAttr(&oam[16], 0xe0, 0x94, 1, GX_OAM_MODE_NORMAL, 0, (GXOamEffect)0, (GXOamShape)0x40000000,
                       GX_OAM_COLORMODE_16, 0x200, 5, 0);
-        G2_SetOBJAttr(&oam[17], 0xdf, data_020ddc8c[counter / 15] + 0x94, 1, GX_OAM_MODE_NORMAL, 0, (GXOamEffect)0,
+        G2_SetOBJAttr(&oam[17], 0xdf, knifeHudBannerBlinkOffsets[counter / 15] + 0x94, 1, GX_OAM_MODE_NORMAL, 0, (GXOamEffect)0,
                       (GXOamShape)0x80004000, GX_OAM_COLORMODE_16, 0x204, 5, 0);
         G2_SetOBJAttr(&oam[18], 0xdf, 0xb3, 1, GX_OAM_MODE_NORMAL, 0, (GXOamEffect)0, (GXOamShape)0x40004000,
                       GX_OAM_COLORMODE_16, 0x20c, 5, 0);

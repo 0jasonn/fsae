@@ -7,7 +7,7 @@
 // Save media unit 13 (module backup). Address -> name:
 //   0x02056c7c Knife_readSaveFile (provisional, was Knife_readSaveFile)
 
-#define SAVE_LOAD_STATE (*(SaveLoadState *)&data_02171d10)
+#define SAVE_LOAD_STATE (*(SaveLoadState *)&saveLoadState)
 
 s32 Knife_readSaveFile(void *buffer, const char *path) {
     FSFile file;
@@ -128,5 +128,5 @@ s32 FSResultToKnifeFsResult(s32 result) {
 }
 
 void *Knife_getSaveBuffer(void) {
-    return data_02171d10;
+    return saveLoadState;
 }

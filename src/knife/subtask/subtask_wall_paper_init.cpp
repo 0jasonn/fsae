@@ -49,7 +49,7 @@ void subTask_wall_paper_init(void) {
     subTask_init_bg2_lang(0, 0x2000);
 
     BGInfo *bg = &screenResources.bg[1].info;
-    bg->scrBuf = data_0212c55c + _get_subtask_data(0x15);
+    bg->scrBuf = subtaskDataTable + _get_subtask_data(0x15);
     s32 size = _get_subtask_data_size(0x15);
     void *buffer = EL_GetGlobalAdr(size, 0x20);
     MI_CpuCopy8(bg->scrBuf, buffer, size);
@@ -74,8 +74,8 @@ void subTask_wall_paper_init(void) {
     }
 
     s32 language = KnifeApp_getCurrentLanguage(KnifeApp_getInstance());
-    *(u8 **)(data_0211c168 + 0x38) = (u8 *)screenResources.bg[1].info.scrChunk + 0xc;
-    Knife::Message::SetupTextRenderer((const Knife::Message::TextRenderSceneInfo *)data_0211c168,
+    *(u8 **)(lobbyTextSceneInfo + 0x38) = (u8 *)screenResources.bg[1].info.scrChunk + 0xc;
+    Knife::Message::SetupTextRenderer((const Knife::Message::TextRenderSceneInfo *)lobbyTextSceneInfo,
                                       (Knife::Message::Language)language, NULL);
     Knife_Message_setPendingPtr(0x100);
     u8 *app = (u8 *)KnifeApp_getInstance();

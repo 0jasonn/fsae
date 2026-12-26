@@ -6,13 +6,13 @@
 #include "knife/app/knife_manual.h"
 
 
-// DispCtrlSet (0x02082aa8): flushes the display shadow block (data_0212c6f0) and copies it to the main display
+// DispCtrlSet (0x02082aa8): flushes the display shadow block (displayStateLatched) and copies it to the main display
 // registers (DISPCNT, the four backgrounds, the matrices and origins, the windows, the blend registers) and the master
 // brightness.
 void DispCtrlSet(void) {
     volatile u32 *dispcnt;
     volatile u16 *reg;
-    DisplayState *block = &data_0212c6f0;
+    DisplayState *block = &displayStateLatched;
 
     DC_FlushRange(block, 0x6c);
     dispcnt = (volatile u32 *)0x04000000;
@@ -48,5 +48,5 @@ void DispCtrlSet(void) {
     reg[0x50 / 2] = block->blendCnt;
     reg[0x52 / 2] = block->blendAlpha;
     reg[0x54 / 2] = block->blendY;
-    GXx_SetMasterBrightness_((void *)0x0400006c, data_0212c524);
+    GXx_SetMasterBrightness_((void *)0x0400006c, mainMasterBrightness);
 }

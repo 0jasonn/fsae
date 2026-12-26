@@ -13,17 +13,17 @@ inline void *operator new(size_t, void *storage) throw() {
 // groupCreateUIView_initialize (0x020ab524): constructs the two static child views once, initialises the base view and
 // sets the root view
 void groupCreateUIView_initialize(GroupCreateUIView *self) {
-    if ((data_0217e2d4.groupCreateChild & 1) == 0) {
-        ::new (&data_0217e4fc) groupSelectUIView;
-        data_0217e2d4.groupCreateChild |= 1;
+    if ((uiViewGuards.groupCreateChild & 1) == 0) {
+        ::new (&groupCreateGroupSelView) groupSelectUIView;
+        uiViewGuards.groupCreateChild |= 1;
     }
-    if ((data_0217e2d4.groupCreateRoot & 1) == 0) {
-        ::new (&data_0217e2d4.groupCreateBase) basedUIView;
-        data_0217e2d4.groupCreateRoot |= 1;
+    if ((uiViewGuards.groupCreateRoot & 1) == 0) {
+        ::new (&uiViewGuards.groupCreateBase) basedUIView;
+        uiViewGuards.groupCreateRoot |= 1;
     }
     basedUIView_initialize(&self->base);
-    self->rootView = &data_0217e2d4.groupCreateBase;
-    self->secondView = (basedUIView *)(UIView *)&data_0217e4fc;
+    self->rootView = &uiViewGuards.groupCreateBase;
+    self->secondView = (basedUIView *)(UIView *)&groupCreateGroupSelView;
     self->rootView->vfunc0();
     self->secondView->vfunc0();
     self->base.viewId = 3;

@@ -23,8 +23,8 @@ void Record_InitShape(u8 *self, u32 a, u32 width, u32 height, u32 d) {
     } else {
         heightLog = 31 - CountLeadingZeros(height);
     }
-    const RecordShapeEntry *entry = &data_020df144.entry[heightLog][widthLog];
+    const RecordShapeEntry *entry = &recordShapeTable.entry[heightLog][widthLog];
     bits.shape = entry->shape;
     bits.size = entry->size;
-    Record_Init(self, a, width, height, d, (u32)data_020df138, *(u32 *)&bits);
+    Record_Init(self, a, width, height, d, (u32)charCanvasVtbl1D, *(u32 *)&bits);
 }

@@ -11,7 +11,7 @@ extern "C" void subTask_init_bg2_lang(int a, int b);
 extern "C" void subTask_init_obj_lang(int a, int b);
 extern "C" void Knife_Message_setPendingPtr(u32 a);
 extern "C" {
-extern u8 data_02fe00a8[]; // the status work block (DTCM, 0x948 bytes)
+extern u8 subtaskStatusWorkBuffer[]; // the status work block (DTCM, 0x948 bytes)
 void subTaskInit(void);
 void subTaskEffect(void);
 void subTaskInit_lang(int language);

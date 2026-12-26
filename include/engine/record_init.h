@@ -3,7 +3,7 @@
 
 #include "engine/functions.h"
 
-// Two bytes per size class: [log2 of the height][log2 of the width] (rodata data_020df144)
+// Two bytes per size class: [log2 of the height][log2 of the width] (rodata recordShapeTable)
 typedef struct RecordShapeEntry {
     u8 shape;
     u8 size;
@@ -20,8 +20,8 @@ typedef struct RecordShapeBits {
     u32 rest : 16;
 } RecordShapeBits;
 
-extern const RecordShapeTable data_020df144;
-extern u8 data_020df138[];
+extern const RecordShapeTable recordShapeTable;
+extern u8 charCanvasVtbl1D[];
 
 extern "C" {
 void Record_InitShape(u8 *self, u32 a, u32 width, u32 height, u32 d);

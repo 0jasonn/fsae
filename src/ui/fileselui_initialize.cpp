@@ -16,22 +16,22 @@ inline void *operator new(size_t, void *storage) throw() {
 
 // Constructs the local static child views once, links them to the view and requests the file select music
 void fileSelUIView_initialize(FileSelUIView *self) {
-    if ((data_0217e2d4.fileSelectChild & 1) == 0) {
-        ::new (&data_0217e384) nameEntryUIView;
-        data_0217e2d4.fileSelectChild |= 1;
+    if ((uiViewGuards.fileSelectChild & 1) == 0) {
+        ::new (&fileSelNameEntryView) nameEntryUIView;
+        uiViewGuards.fileSelectChild |= 1;
     }
-    if ((data_0217e2d4.fileSelectRoot & 1) == 0) {
-        ::new (&data_0217e2d4.fileSelectBase) basedUIView;
-        data_0217e2d4.fileSelectRoot |= 1;
+    if ((uiViewGuards.fileSelectRoot & 1) == 0) {
+        ::new (&uiViewGuards.fileSelectBase) basedUIView;
+        uiViewGuards.fileSelectRoot |= 1;
     }
-    if ((data_0217e2d4.fileSelectMode & 1) == 0) {
-        ::new (&data_0217e434) modeSelUIView;
-        data_0217e2d4.fileSelectMode |= 1;
+    if ((uiViewGuards.fileSelectMode & 1) == 0) {
+        ::new (&fileSelModeSelView) modeSelUIView;
+        uiViewGuards.fileSelectMode |= 1;
     }
     basedUIView_initialize(&self->base);
-    self->baseView = &data_0217e2d4.fileSelectBase;
-    self->modeSelView = &data_0217e434;
-    self->nameEntryView = &data_0217e384;
+    self->baseView = &uiViewGuards.fileSelectBase;
+    self->modeSelView = &fileSelModeSelView;
+    self->nameEntryView = &fileSelNameEntryView;
     self->base.viewId = 0;
     self->baseView->vfunc0();
     self->modeSelView->vfunc0();

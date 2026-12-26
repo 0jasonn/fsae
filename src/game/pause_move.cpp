@@ -20,8 +20,8 @@ void pause_move(void) {
     u8 player;
 
     keyDisable();
-    singleList = data_020d8138;
-    multiList = data_020d8134;
+    singleList = pauseOptionsSingle;
+    multiList = pauseOptionsWireless;
     lists[0] = singleList.ids;
     lists[1] = multiList.ids;
     if ((frameCounter.pauseRequest & 3) == localPlayerIndex) {

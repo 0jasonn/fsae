@@ -61,6 +61,6 @@ static inline TclLayoutStep StepOf(const TclCanvas *canvas) {
     return step;
 }
 
-extern u8 data_02126efc[]; // the text drawn for an item whose string is empty
+extern u8 ctrlEmptyItemText[]; // the text drawn for an item whose string is empty
 
 #endif

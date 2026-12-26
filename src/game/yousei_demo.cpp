@@ -96,7 +96,7 @@ void rupee_error(u16 message) {
     goto_nextdemo();
 }
 
-extern const u16 data_02117e10[]; // message ids of the fairy demo, indexed by gameState.stageNo
+extern const u16 fairyDemoMessageByStage[]; // message ids of the fairy demo, indexed by gameState.stageNo
 
 
 // yousei_demo, 0x020820cc. Fairy demo after the stage: taskSubStep waits for the fairy, checks the
@@ -121,7 +121,7 @@ void yousei_demo(void) {
         if (effectState.timer != 0) {
             return;
         }
-        message = data_02117e10[gameState.stageNo];
+        message = fairyDemoMessageByStage[gameState.stageNo];
         if (allPlayersClearedDifficulty2() != 0) {
             message += 0x32;
         }

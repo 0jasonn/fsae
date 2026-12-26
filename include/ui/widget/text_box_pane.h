@@ -26,5 +26,5 @@ typedef struct TextBoxPane : PaneBase {
     s16 marginLeft, marginRight, marginTop, marginBottom;
     struct { u8 mode : 2; u8 reserved : 6; } flags;
 } TextBoxPane;
-extern u8 data_02126b48[];
+extern u8 textBoxVtable[];
 #endif

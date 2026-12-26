@@ -4,7 +4,7 @@
 #include "engine/functions.h"
 #include "game/srchcells_api.h"
 
-// Random set records (0x0c bytes each, eight of them at data_02134ae8). src/game/randomset.cpp clears them in
+// Random set records (0x0c bytes each, eight of them at randomSetWorks). src/game/randomset.cpp clears them in
 // RandomSetInit; GetCellsInRandomSet searches and fills them. The reviewer should use this one shared type.
 typedef struct RandomSetWork {
     /* 00 */ u16 *cells;  // block returned by srchCells; NULL marks a free record
@@ -14,7 +14,7 @@ typedef struct RandomSetWork {
     /* 08 */ u16 unk_08;  // set to 0 when the record is filled
 } RandomSetWork;
 
-extern RandomSetWork data_02134ae8[8];
+extern RandomSetWork randomSetWorks[8];
 void RandomSetInit(void);
 
 #endif

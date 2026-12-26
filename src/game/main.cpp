@@ -44,13 +44,13 @@
 #include "sdk/pm/pm.h"
 
 int main(void) {
-    data_0212c4fc[0] = 0;
-    data_0212c524 = 0;
+    wirelessShutdownPending[0] = 0;
+    mainMasterBrightness = 0;
     twlInit();
     ((KnifeApp *)KnifeApp_getInstance())->init();
     ((Knife::PowerManager *)Knife_GetPowerManager())->initialize();
     WirelessManagerWork *manager = (WirelessManagerWork *)Knife_Comm_WirelessManager_getInstance();
-    WirelessAllocatorHooks *hooks = &data_02117f2c;
+    WirelessAllocatorHooks *hooks = &wirelessAllocatorHooks;
     Knife_Comm_WirelessManager_init(manager, &hooks, 2);
     commClosing = 0;
     s32 backup = BackupMediaInitialize();
@@ -60,7 +60,7 @@ int main(void) {
     KnifeApp_loadAllResource(KnifeApp_getInstance());
     Knife_objvram_init();
     Knife_DataLoad_Tbl_Init();
-    data_0212c568 = &displayState;
+    displayStatePtr = &displayState;
     DispReset();
     SetColorAdjust(1);
     MessageInitialize();
@@ -95,8 +95,8 @@ int main(void) {
             if (localPlayerIndex >= 4) {
                 localPlayerIndex = 0;
             } else {
-                data_0212c4c4 = localPlayerIndex;
-                data_0212c4d8 = comWork.recv[localPlayerIndex].bits.playerColor;
+                savedLocalPlayerIndex = localPlayerIndex;
+                savedLocalPlayerColor = comWork.recv[localPlayerIndex].bits.playerColor;
             }
         }
         Knife_Comm_WirelessIcon_updateObj((WirelessIcon *)((u8 *)KnifeApp_getInstance() + 4),
@@ -104,7 +104,7 @@ int main(void) {
                                           (s32)Knife_Message_getPendingPtr());
         if (state > 0 && GetTwlState().shutdownState == 1) {
             GetTwlState().shutdownState = 2;
-            data_0212c4fc[0] = 1;
+            wirelessShutdownPending[0] = 1;
         }
         if (GetTwlState().shutdownState == 2) {
             if (Knife_Comm_WirelessManager_isCallPending(manager)) continue;

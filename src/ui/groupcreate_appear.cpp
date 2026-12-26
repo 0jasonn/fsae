@@ -6,13 +6,13 @@
 
 void groupCreateUIView_viewWillApper(GroupCreateUIView *self) {
     s32 entry = 0;
-    u8 *pending = &data_0217d30c;
+    u8 *pending = &menuReturnFlag;
     if (*pending) {
         if ((s8)((u8 *)&screenFlags)[0xd1] == 4) {
             basedUIView_push_view(&fileSelCtrl.base, self->secondView);
             return;
         }
-        s8 *state = &data_0217d30e;
+        s8 *state = &menuReturnError;
         if (*state == -1) {
             self->hasConnectError = 1;
             *state = 0;

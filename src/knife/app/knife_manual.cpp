@@ -26,5 +26,5 @@ s32 runManual(void) {
 
 // Knife_GetManualFlag (0x020c7c3c): the flag byte at +0x3c of the manual object
 u8 Knife_GetManualFlag(void) {
-    return data_0218704c.flag3c;
+    return knifeManual.flag3c;
 }

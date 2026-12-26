@@ -84,7 +84,7 @@ void Knife_Single_SinglePlay_UpdateMovePartner(void *self, SpWorkPair *pair) {
                 s32 total = VEC_Distance(&vecA, &vecB);
                 dy = 0;
                 if (total + LOG->distance >= 0x12000) {
-                    s16 limit = *(const s16 *)(data_0211b298 + 0x2e);
+                    s16 limit = *(const s16 *)(singlePlayTuning + 0x2e);
                     int diffX = (s16)(posA.x - pair->entity1->x.HALF.HI);
                     s16 diffY = posA.y - pair->entity1->y.HALF.HI;
                     if (limit < diffX) {
@@ -207,7 +207,7 @@ void Knife_Single_SinglePlay_UpdateMovePartner(void *self, SpWorkPair *pair) {
     pair->player0->nutBits.speedShift = pair->player1->nutBits.speedShift;
     work->formationChanging = 1;
     {
-        s16 stepLimit = *(const s16 *)(data_0211b298 + 0x18);
+        s16 stepLimit = *(const s16 *)(singlePlayTuning + 0x18);
         *(s16 *)&pair->nearRangeX = stepLimit;
         *(s16 *)&pair->nearRangeY = stepLimit;
     }

@@ -27,11 +27,11 @@ s32 Knife_fatRead(u16 slot, _SAVEHEADER *header) {
 // Save media unit 10 (module backup). Address -> name:
 //   0x0205663c Knife_loadSaveFile (provisional, was Knife_loadSaveFile)
 
-#define SAVE_LOAD_STATE (*(SaveLoadState *)&data_02171d10)
+#define SAVE_LOAD_STATE (*(SaveLoadState *)&saveLoadState)
 
-extern u32 data_021152d0; // slot whose file was loaded last
-extern const char data_021152d4[]; // file path of slot 1
-extern const char data_021152f0[]; // file path of slot 2
+extern u32 lastLoadedSaveSlot; // slot whose file was loaded last
+extern const char saveSlot1Path[]; // file path of slot 1
+extern const char saveSlot2Path[]; // file path of slot 2
 
 s32 Knife_readSaveFile(void *buffer, const char *path);
 
@@ -46,14 +46,14 @@ u32 Knife_loadSaveFile(u32 slot) {
     manager = (Knife::PowerManager *)Knife_GetPowerManager();
     if (bootType == 3) {
         if (slot == 1) {
-            path = data_021152d4;
+            path = saveSlot1Path;
         } else if (slot == 2) {
-            path = data_021152f0;
+            path = saveSlot2Path;
         }
-        if (SAVE_LOAD_STATE.loaded != 0 && data_021152d0 == slot) {
+        if (SAVE_LOAD_STATE.loaded != 0 && lastLoadedSaveSlot == slot) {
             return 0;
         }
-        data_021152d0 = slot;
+        lastLoadedSaveSlot = slot;
         manager->lockSleep();
         result = Knife_readSaveFile((u8 *)KnifeApp_getInstance() + 0x4b0, path);
         manager->unlockSleep();

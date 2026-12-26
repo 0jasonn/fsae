@@ -25,7 +25,7 @@ void FadeClear(void) {
         return;
     }
     em2f_mapFlag = 0xffffffff;
-    data_02134910 = 0;
+    plttUploadFadedPendingMask = 0;
 }
 
 // FadeSet (0x0204625c): starts a palette fade with the given mode and step.
@@ -114,7 +114,7 @@ void MakeFadeBuff256(u32 weight) {
     color = blendRequest.blendColor;
     for (i = 0; i < 0x20; i++) {
         if (blendRequest.resetValue & (1 << i)) {
-            data_02134910 |= 1 << i;
+            plttUploadFadedPendingMask |= 1 << i;
             n = 0x10;
             do {
                 c = *src;

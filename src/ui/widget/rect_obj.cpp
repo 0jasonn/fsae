@@ -6,12 +6,11 @@
 
 // RectObj constructors at 0x020b7c50 and 0x020b7c80. Bit 0 of the flag byte freezes the bounds.
 
-extern u8 data_02126d08[];
 
 // RectObj_init(self) (0x020b7c50, provisional name): sets the vtable and clears the record
 extern "C" void RectObj_init(RectObj *self);
 void RectObj_init(RectObj *self) {
-    self->vtable = data_02126d08;
+    self->vtable = rectObjVtable;
     self->offsetX = 0;
     self->offsetY = 0;
     self->sizeX = 0;
@@ -30,7 +29,7 @@ RectObj *RectObj_initWithPos(RectObj *self, const s16 *pos, const s16 *size) {
     target = self;
     position = pos;
     dimensions = size;
-    target->vtable = data_02126d08;
+    target->vtable = rectObjVtable;
     target->offsetX = 0;
     target->offsetY = 0;
     target->sizeX = 0;

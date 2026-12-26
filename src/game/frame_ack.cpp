@@ -12,7 +12,7 @@ extern u16 data_02134cf0[];
 extern u16 data_02134d10[];
 
 // frame_ack (0x02028944): a frame is acknowledged when no table entry of the players selected by byte 3 (bits 0..3) is
-// 0xc000 at the index data_0212c538 - 2. Wireless play answers with 2 at +8 unless the manager says the frame is done.
+// 0xc000 at the index keyRingFrame - 2. Wireless play answers with 2 at +8 unless the manager says the frame is done.
 void frame_ack(void) {
     void *manager;
     void *knife;
@@ -22,11 +22,11 @@ void frame_ack(void) {
 
     manager = Knife_Comm_WirelessManager_getInstance();
     knife = KnifeApp_getInstance();
-    index = (data_0212c538 - 2) & 0xf;
+    index = (keyRingFrame - 2) & 0xf;
     flags = comWork.status;
     ready = 1;
     if (flags & 1) {
-        if (data_02134cb0[index] == 0xc000) {
+        if (keyRing[index] == 0xc000) {
             ready = 0;
         }
     }

@@ -5,11 +5,11 @@
 
 struct OBJ_WORK_;
 
-// NPC/scene slot table (data_02134d30, 8 records of 0x14 bytes up to putWorkSlots). The record type is the original
+// NPC/scene slot table (npcWorks, 8 records of 0x14 bytes up to putWorkSlots). The record type is the original
 // NPC_WORK_ (from the mangled names of ScriptMove(NPC_WORK_*) and the script_* opcodes): GetNPC binds a new work to a
 // free record (and points the work's linkedEntity back at the record), PutNPC releases it, ClearNPC clears all
 // 0xa0 bytes, and the scenes (opening, ending) drive the fairies and NPCs through the records.
-// dsd also has the symbol fairySlots (0x02134d3c = data_02134d30[0].entity) inside this table.
+// dsd also has the symbol fairySlots (0x02134d3c = npcWorks[0].entity) inside this table.
 struct NPC_WORK_ {
     /* 00 */ u16 seqNo;    // sequence number (script_seqset); ObjSetTargetWord writes it through linkedEntity
     /* 02 */ u8 waitFlag;   // non-zero while the NPC is still moving (ending scene 00 waits for it to clear)
@@ -23,6 +23,6 @@ struct NPC_WORK_ {
     /* 0c */ struct OBJ_WORK_ *entity; // the object the slot (and its script) controls; NULL when the slot is free
     /* 10 */ u16 *script;   // current script position, opcode first
 };
-extern NPC_WORK_ data_02134d30[8]; // 0x02134d30
+extern NPC_WORK_ npcWorks[8]; // 0x02134d30
 
 #endif

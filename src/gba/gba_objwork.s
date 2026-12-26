@@ -88,7 +88,7 @@
     .extern data_020d42a2
     .extern data_020d7dd0
     .extern data_020d7dd8
-    .extern data_020d7ed8
+    .extern sinTable256
     .extern data_020dc920
     .extern data_021166a4
     .extern data_02117fc0
@@ -131,7 +131,7 @@
     .extern data_021186bc
     .extern data_021186d0
     .extern data_021186dc
-    .extern data_021186e4
+    .extern plTelopRangeTable
     .extern data_02118710
     .extern data_02118718
     .extern data_02118720
@@ -199,15 +199,15 @@
     .extern drawBufferIndex
     .extern data_0212c4e8
     .extern data_0212c4ec
-    .extern data_0212c50c
+    .extern oamTransferPending
     .extern keysPressed
     .extern keysHeld
-    .extern data_0212c528
+    .extern objOamWritePtr
     .extern data_0212c540
     .extern randomSeed
-    .extern data_0212c558
-    .extern data_0212c568
-    .extern data_0212c56c
+    .extern affineSlotUsedMask
+    .extern displayStatePtr
+    .extern mdmaQueueWritePtr
     .extern data_0212c650
     .extern data_0212c65a
     .extern data_0212c660
@@ -223,8 +223,8 @@
     .extern data_0212db0c
     .extern data_0212ee90
     .extern data_021348dc
-    .extern data_021348f4
-    .extern data_0213490c
+    .extern bgScreenPageDirty
+    .extern checkListHead
     .extern areaOrigins
     .extern data_02134944
     .extern data_02140fa0
@@ -234,9 +234,9 @@
     .extern bgBuffLayer2
     .extern data_02163fa8
     .extern data_02165fa8
-    .extern data_02171e08
+    .extern zeldaData
     .extern data_02171e10
-    .extern data_02171e1c
+    .extern sselCellBlock
     .extern encntSpawnCount
     .extern flagBits
     .extern frameCounter
@@ -467,7 +467,7 @@ func_02084374:
     ldmfd sp!, {r3, r4, r5, r6, r7, r8, r9, r10, r11} ; 02084450 pop {r3, r4, r5, r6, r7, r8, r9, r10, r11}
     bx r3 ; 02084454 bx r3
 .L_02084458:
-    .word data_0213490c ; 02084458
+    .word checkListHead ; 02084458
 .L_0208445c:
     .word 0x2083fcd ; 0208445c
     .size func_02084374, . - func_02084374
@@ -545,7 +545,7 @@ _Z13func_02084460v:
 .L_02084554:
     .word flagBits ; 02084554
 .L_02084558:
-    .word data_0213490c ; 02084558
+    .word checkListHead ; 02084558
     .size _Z13func_02084460v, . - _Z13func_02084460v
 
     .thumb
@@ -735,7 +735,7 @@ _Z7ReadBitPKhi:
     .word data_0212cdb0 ; 0208468c
     .word drawBufferIndex ; 02084690
     .word playerWork ; 02084694
-    .word data_0212c56c ; 02084698
+    .word mdmaQueueWritePtr ; 02084698
     .word 0x55555555 ; 0208469c
     .word 0x33333333 ; 020846a0
     .word 0x0f0f0f0f ; 020846a4

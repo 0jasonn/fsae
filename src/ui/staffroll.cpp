@@ -198,7 +198,7 @@ void subTask_staffroll(void) {
     }
     for (row = 0; row < 16; row++) {
         angle = (s32)((u32)(((sStaffRollScroll >> 8) - (row << 4)) << 24) >> 17);
-        level = data_020c91fc[(angle >> 4) * 2] >> 7;
+        level = sinCosTable[(angle >> 4) * 2] >> 7;
         if (level > 0x1f) {
             level = 0x1f;
         }

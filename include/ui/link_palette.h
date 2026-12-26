@@ -7,7 +7,7 @@
 typedef struct LinkPalTable {
     s8 entry[5];
 } LinkPalTable;
-extern const LinkPalTable data_020ded44;
+extern const LinkPalTable linkPalTable;
 extern "C" {
 s8 linkPalToPanePal(s8 index);
 }

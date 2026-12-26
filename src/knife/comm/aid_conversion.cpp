@@ -1,7 +1,7 @@
 #include "types.h"
 #include "sdk/os/os_terminate.h"
 
-extern const s32 data_020deab8[];
+extern const s32 aidConvMapTwoPlayers[];
 
 namespace Knife {
 namespace Comm {
@@ -9,7 +9,7 @@ namespace Comm {
 int GetAIDConvMap(int count, const int *aids) {
     if (count <= 0) return 0;
     if (count == 1) return 0;
-    if (count == 2) return data_020deab8[aids[1]];
+    if (count == 2) return aidConvMapTwoPlayers[aids[1]];
 
     switch (aids[1]) {
     case 1:

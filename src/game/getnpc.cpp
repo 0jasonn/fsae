@@ -3,7 +3,7 @@
 #include "engine/scene_slot.h"
 #include "global.h"
 
-// GetNPC (0x0204f994) takes a free record of the 8-entry NPC slot table data_02134d30 and binds a new work to it.
+// GetNPC (0x0204f994) takes a free record of the 8-entry NPC slot table npcWorks and binds a new work to it.
 // Returns the slot index, or 0xff when none is free.
 
 // GetNPC (0x0204f994)
@@ -13,8 +13,8 @@ u8 GetNPC(u8 a, u8 b, u8 c) {
     Entity *created;
     u8 index;
 
-    slot = data_02134d30;
-    end = data_02134d30 + 8;
+    slot = npcWorks;
+    end = npcWorks + 8;
     index = 0;
     while (slot < end) {
         if (slot->entity == NULL) {

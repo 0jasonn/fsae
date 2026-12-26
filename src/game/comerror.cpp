@@ -44,7 +44,7 @@ void comerror_init(void) {
     }
     app[0x18] = 1;
     for (i = 0; i < 4; i++) {
-        playerWork[i].paletteBits.color = data_0212c4d8;
+        playerWork[i].paletteBits.color = savedLocalPlayerColor;
     }
     CgLoad(2);
     CgLoad(0x15);
@@ -54,19 +54,19 @@ void comerror_init(void) {
     *(u16 *)0x05000000 = 0;
     mainPaletteBuffer[0] = 0;
     ChangeSubTask(8);
-    *(u8 **)(data_020f25a8 + 0x40) = (u8 *)KnifeApp_getInstance() + 0x1bc;
-    knife_MakeMsgScreen(0x7f0 - dataId, data_020f25b4);
+    *(u8 **)(infoTaskTable + 0x40) = (u8 *)KnifeApp_getInstance() + 0x1bc;
+    knife_MakeMsgScreen(0x7f0 - dataId, comErrorMsgScreen);
     displayState.bg[0].cnt = bgCntTable[0x12];
     displayState.bg[0].scrollX = displayState.bg[0].scrollY = 0;
     displayState.displayFlags = 0x1340;
     displayState.bg[1].cnt = bgCntTable[0x15];
     displayState.bg[1].scrollX = displayState.bg[1].scrollY = 0;
-    obj = Set55_Create(data_0212c4c4);
+    obj = Set55_Create(savedLocalPlayerIndex);
     obj->spriteSettings.draw = 2;
     obj->spriteSettings.oamPriority = 0;
     obj->x.HALF.HI = 0x80;
     obj->y.HALF.HI = 0xa0;
-    playerWork[data_0212c4c4].state = 7;
+    playerWork[savedLocalPlayerIndex].state = 7;
     FadeSet(0, 8);
     ((Knife::Hud::HudManager *)((u8 *)KnifeApp_getInstance() + 0x1f8))->setStateOne();
     effectState.timer = 0xb4;

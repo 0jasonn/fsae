@@ -3,11 +3,11 @@
 #include "engine/chain.h"
 #include "knife/app/knife_file_2.h"
 extern "C" Knife::File::List data_02172148;
-extern "C" ChainNode data_0217213c;
+extern "C" ChainNode knifeFileSystemDtorNode;
 extern "C" void __sinit_020df2f4(void) {
-    *(void **)&data_02172138.queue = data_0211abcc;
-    data_02172138.queue.next = &data_02172148;
-    data_02172138.queue.prev = &data_02172148;
-    Chain_Push((u32)&data_02172148, (u32)Knife_File_List_dtor_List_08c868, &data_0217213c);
+    *(void **)&knifeFileSystem.queue = Knife_File_List_vtable;
+    knifeFileSystem.queue.next = &data_02172148;
+    knifeFileSystem.queue.prev = &data_02172148;
+    Chain_Push((u32)&data_02172148, (u32)Knife_File_List_dtor_List_08c868, &knifeFileSystemDtorNode);
 }
 #pragma section init end

@@ -7,7 +7,7 @@
 #include "sdk/wm/wm_standard.h"
 #include "sdk/mi/mi_memory.h"
 
-extern char data_0211b150[]; // the name passed to handleResult after WM_StartConnectEx (connect)
+extern char wmStartConnectName[]; // the name passed to handleResult after WM_StartConnectEx (connect)
 
 // Knife::Comm::WirelessManager::connect(ParentInfo const*, unsigned long, void const*) (0x02091870): from state 2 (idle)
 // with channels allowed, copies the parent's beacon description (WMBssDesc at +0xa00 of the manager), starts
@@ -28,7 +28,7 @@ BOOL Knife::Comm::WirelessManager::connect(const ParentInfo *parent, unsigned lo
     }
     *(WMBssDesc *)((u8 *)wm + 0xa00) = *(const WMBssDesc *)((const u8 *)parent + 4);
     wm->connectPhase = 0xff;
-    if (!Knife_Comm_WirelessManager_handleResult(self, WM_StartConnectEx((void *)Knife_Comm_WirelessManager_callback_WM_StartConnect, (u16 *)((u8 *)wm + 0xa00), (const u8 *)data, 1, 0), 0, data_0211b150)) {
+    if (!Knife_Comm_WirelessManager_handleResult(self, WM_StartConnectEx((void *)Knife_Comm_WirelessManager_callback_WM_StartConnect, (u16 *)((u8 *)wm + 0xa00), (const u8 *)data, 1, 0), 0, wmStartConnectName)) {
         return FALSE;
     }
     MI_CpuFill8((u8 *)wm + 0x1a0, 0, 0x40);

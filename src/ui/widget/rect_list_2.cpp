@@ -14,19 +14,18 @@ typedef void (*RectSlot3Fn)(void *self, void *arg, void *arg2);
 #define RECT_SLOT(obj, n) (((RectSlotFn *)(*(void **)(obj)))[n])
 #define RECT_SLOT3(obj, n) (((RectSlot3Fn *)(*(void **)(obj)))[n])
 
-extern u8 data_02126dc4[];
 
 extern "C" void RectObj_noop(void *self, void *arg);
 extern "C" BOOL RectObj_updateBoundsCheck(void *self, s16 *pos);
 extern "C" void Table_setValueB(void *owner, void *value, s32 kind);
 extern "C" void RectBufTable_setup(void *owner, void *value, s32 x, s32 y);
 
-// RectObjList_init(self) (0x020b826c, provisional name): RectObj_init, the vtable data_02126dc4, the value -1 at
+// RectObjList_init(self) (0x020b826c, provisional name): RectObj_init, the vtable rectObjListVtable, the value -1 at
 // +0x14 and a zero count. Returns self.
 extern "C" void *RectObjList_init(RectObjList *self);
 void *RectObjList_init(RectObjList *self) {
     RectObj_init(self);
-    self->vtable = data_02126dc4;
+    self->vtable = rectObjListVtable;
     self->field14 = (void *)-1;
     self->count = 0;
     return self;
@@ -36,7 +35,7 @@ void *RectObjList_init(RectObjList *self) {
 extern "C" void *RectObjList_init2(RectObjList *self);
 void *RectObjList_init2(RectObjList *self) {
     RectObj_init(self);
-    self->vtable = data_02126dc4;
+    self->vtable = rectObjListVtable;
     self->field14 = (void *)-1;
     self->count = 0;
     return self;

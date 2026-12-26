@@ -4,7 +4,7 @@
 #include "game/autoset.h"
 
 // AutoSet(), 0x02023940: walks every cell of the room (rows of 0x40 cells). For each cell it looks the first-layer
-// kind up in data_020cd744 and, if nothing matched there, the second-layer kind in data_020cd798; a match spawns the
+// kind up in autoSetCellsLayer1 and, if nothing matched there, the second-layer kind in autoSetCellsLayer2; a match spawns the
 // listed object at the cell centre on the current layer (mapState.spawnLayer) and registers it in its work list.
 void AutoSet(void) {
     const AutoSetEntry *entry;
@@ -23,7 +23,7 @@ void AutoSet(void) {
     for (y = 0; y < rows; y++) {
         for (x = 0; x < cols; x++, cell++) {
             found = FALSE;
-            entry = data_020cd744;
+            entry = autoSetCellsLayer1;
             do {
                 if (entry->cellKind == GetCellKind(cell, 0x8000)) {
                     obj = GetObjWork();
@@ -35,7 +35,7 @@ void AutoSet(void) {
                         obj->x.HALF.HI = ((cell & 0x3f) << 4) + 8;
                         obj->y.HALF.HI = ((cell & 0xfc0) >> 2) + 8;
                         obj->layer = mapState.spawnLayer | 0x8000;
-                        RegistObjWork(data_020d7c60[entry->objKind & 0xff], obj);
+                        RegistObjWork(objKindListNo[entry->objKind & 0xff], obj);
                     }
                     found = TRUE;
                     break;
@@ -43,7 +43,7 @@ void AutoSet(void) {
                 entry++;
             } while (entry->cellKind != 0xffff);
             if (!found) {
-                entry = data_020cd798;
+                entry = autoSetCellsLayer2;
                 do {
                     if (entry->cellKind == GetCellKind(cell, 0x4000)) {
                         obj = GetObjWork();
@@ -55,7 +55,7 @@ void AutoSet(void) {
                             obj->x.HALF.HI = ((cell & 0x3f) << 4) + 8;
                             obj->y.HALF.HI = ((cell & 0xfc0) >> 2) + 8;
                             obj->layer = mapState.spawnLayer | 0x4000;
-                            RegistObjWork(data_020d7c60[entry->objKind & 0xff], obj);
+                            RegistObjWork(objKindListNo[entry->objKind & 0xff], obj);
                         }
                         break;
                     }

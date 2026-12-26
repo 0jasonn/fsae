@@ -5,7 +5,7 @@ struct ResourceBufferEntry {
     u32 address;
     u32 unknown;
 };
-ResourceBufferEntry data_02103abc[25] = {
+ResourceBufferEntry resourceBufferTable[25] = {
  {0x8a0001bf, 0x6008000, 0x00000000},
  {0x8a0001c0, 0x6000000, 0x00000000},
  {0x8a0001c1, 0x6001000, 0x00000000},

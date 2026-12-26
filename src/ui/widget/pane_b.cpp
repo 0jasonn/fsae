@@ -13,14 +13,14 @@ void Pane_visitNoop(Pane *self, void *arg) {
 
 // Pane_getClassInfo() (0x020b5844, provisional name): vtable slot 0 of Pane, returns the class info of Pane
 void *Pane_getClassInfo(void) {
-    return data_02126a60;
+    return paneClassInfo;
 }
 
 // Picture_init(self, spec, ctx) (0x020b5850, provisional name): constructor of Picture. The base Pane is built from spec,
 // the item is the entry spec->id of the table of ctx
 Pane *Picture_init(Pane *self, const PaneSpec *spec, const void *ctx) {
     Pane_init(self, spec, (void *)ctx);
-    self->vtable = data_02126ac4;
+    self->vtable = pictureVtable;
     self->items = NULL;
     self->items = &((const PaneCtx *)ctx)->table->base[spec->id];
     self->itemCount = spec->count;

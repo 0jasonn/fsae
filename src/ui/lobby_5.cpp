@@ -13,7 +13,7 @@ void lobby_msgObj_init(void *self) {
     u8 *obj;
 
     obj = (u8 *)self;
-    *(void **)obj = data_02126a48;
+    *(void **)obj = lobbyMsgObjVtable;
     *(u32 *)(obj + 4) = 0;
     *(u16 *)(obj + 8) = 0;
     *(u16 *)(obj + 0xa) = 0;

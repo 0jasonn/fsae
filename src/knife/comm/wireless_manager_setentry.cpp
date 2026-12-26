@@ -21,7 +21,7 @@ BOOL Knife_Comm_WirelessManager_setEntry(void *self, BOOL flag) {
         return FALSE;
     }
     wm->entryFlag = flag;
-    if (!Knife_Comm_WirelessManager_handleResult(self, WM_SetEntry((void *)Knife_Comm_WirelessManager_callback_WM_SetEntry, flag), 0, data_0211b180)) {
+    if (!Knife_Comm_WirelessManager_handleResult(self, WM_SetEntry((void *)Knife_Comm_WirelessManager_callback_WM_SetEntry, flag), 0, wmSetEntryName)) {
         return FALSE;
     }
     wm->callPending = 1;

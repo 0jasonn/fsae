@@ -48,7 +48,7 @@ void ending_init(void) {
     SoundReq(0x80010000);
     MIi_CpuClearFast(0xc0, (void *)0x07000000, 0x400);
     MIi_CpuClearFast(0xc0, objAffineSet, 0x800);
-    MIi_CpuClearFast(0, data_0212ccb0, 0x200);
+    MIi_CpuClearFast(0, mdmaQueue, 0x200);
     cockpitState.mode = 0;
     MIi_CpuClearFast(0, hudTileMap, 0x1000);
     CockpitRequestRedraw();
@@ -63,10 +63,10 @@ void ending_init(void) {
     DataLoad(8);
     em12_typeMasks[0] = 0;
     GetNPC(0x5d, 1, 0);
-    data_02134d30[0].entity->x.HALF.HI = 0x1f8;
-    data_02134d30[0].entity->y.HALF.HI = 0x1b8;
-    mapState.target = data_02134d30[0].entity;
-    data_02134d30[0].scriptArg = 6;
+    npcWorks[0].entity->x.HALF.HI = 0x1f8;
+    npcWorks[0].entity->y.HALF.HI = 0x1b8;
+    mapState.target = npcWorks[0].entity;
+    npcWorks[0].scriptArg = 6;
     ending_link_init();
     Entity *linked = GetSetWork(0x69, 4, 0);
     linked->x.HALF.HI = 0x1f8;
@@ -175,11 +175,11 @@ void ending_scene_00(void) {
         if (ending_msgFinishWait() != 0) {
             break;
         }
-        data_02134d30[0].scriptArg = 7;
+        npcWorks[0].scriptArg = 7;
         effectState.phase++;
         break;
     case 5:
-        if (data_02134d30[0].waitFlag == 0) {
+        if (npcWorks[0].waitFlag == 0) {
             effectState.phase = phase + 1;
             effectState.timer = 0x1e;
         }
@@ -516,9 +516,9 @@ void finale_init(void) {
     npc = GetSetWork(0x5a, 2, 0);
     npc->x.HALF.HI = 0x80;
     npc->y.HALF.HI = 0xf0;
-    data_02134d30[1].entity = GetSetWork(0x5a, 3, 0);
-    data_02134d30[2].entity = GetSetWork(0x5a, 3, 1);
-    data_02134d30[3].entity = GetSetWork(0x5a, 3, 2);
+    npcWorks[1].entity = GetSetWork(0x5a, 3, 0);
+    npcWorks[2].entity = GetSetWork(0x5a, 3, 1);
+    npcWorks[3].entity = GetSetWork(0x5a, 3, 2);
     player = Set55_Create(0);
     player->spriteSettings.draw = 1;
     player->x.HALF.HI = 0x70;
@@ -530,7 +530,7 @@ void finale_init(void) {
     player->spriteSettings.palette = gameState.unk_50[3] + 7;
     player->spriteSettings.basePalette = player->spriteSettings.palette;
     GetNPC(0x5d, 0, 0);
-    npc = data_02134d30[0].entity;
+    npc = npcWorks[0].entity;
     npc->x.HALF.HI = 0x90;
     npc->y.HALF.HI = 0x110;
     em2f_mapFlag = 0;
@@ -583,7 +583,7 @@ void demo_00(void) {
     if ((effectState.frames & 1) == 0) {
         return;
     }
-    data_02134d30[0].entity->animationState = 0;
+    npcWorks[0].entity->animationState = 0;
     if (mapState.scrollY < 0x7b) {
         mapState.scrollY = mapState.scrollY + 1;
         displayState.bg[3].scrollY = mapState.scrollY;
@@ -607,7 +607,7 @@ void demo_01(void) {
         }
         effectState.subPhase = phase + 1;
         effectState.timer = 0xc;
-        data_02134d30[0].entity->animationState = 6;
+        npcWorks[0].entity->animationState = 6;
         break;
     case 1:
         effectState.timer--;
@@ -623,13 +623,13 @@ void demo_01(void) {
         if (effectState.timer != 0) {
             break;
         }
-        data_02134d30[0].scriptArg = 2;
+        npcWorks[0].scriptArg = 2;
         effectState.subPhase = phase + 1;
         effectState.timer = 0x1e;
-        data_02134d30[0].dirArg = 0x80;
-        data_02134d30[0].unk_06 = 0x10;
-        data_02134d30[0].entity->animationState = 4;
-        data_02134d30[0].entity->speed = 0x80;
+        npcWorks[0].dirArg = 0x80;
+        npcWorks[0].unk_06 = 0x10;
+        npcWorks[0].entity->animationState = 4;
+        npcWorks[0].entity->speed = 0x80;
         break;
     case 3:
         effectState.timer--;
@@ -686,7 +686,7 @@ void demo_01(void) {
         }
         MIi_CpuClearFast(0, mainPaletteBuffer, 0x280);
         MIi_CpuClearFast(0, &mainPaletteBuffer[0x150], 0x160);
-        MIi_CpuClearFast(0, data_0216fd04, 0x400);
+        MIi_CpuClearFast(0, openingBgScreen, 0x400);
         blendRequest.resetValue = -1;
         PaletteFade_ClearBufferFlag();
         FadeSet(1, 2);
@@ -700,12 +700,12 @@ void demo_01(void) {
 
 // yousei_move (0x020457a8): starts the fairy movement on the three scene slots and plays sound 0x201.
 void yousei_move(void) {
-    ObjAnimMoveSet(data_02134d30[1].entity, youseiBounds1, 0x78);
-    data_02134d30[1].entity->action = 1;
-    ObjAnimMoveSet(data_02134d30[2].entity, youseiBounds2, 0x78);
-    data_02134d30[2].entity->action = 1;
-    ObjAnimMoveSet(data_02134d30[3].entity, youseiBounds3, 0x78);
-    data_02134d30[3].entity->action = 1;
+    ObjAnimMoveSet(npcWorks[1].entity, youseiBounds1, 0x78);
+    npcWorks[1].entity->action = 1;
+    ObjAnimMoveSet(npcWorks[2].entity, youseiBounds2, 0x78);
+    npcWorks[2].entity->action = 1;
+    ObjAnimMoveSet(npcWorks[3].entity, youseiBounds3, 0x78);
+    npcWorks[3].entity->action = 1;
     SoundReq(0x201);
 }
 

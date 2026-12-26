@@ -22,4 +22,6 @@ typedef struct BgCharRect {
     u16 heightTiles;
 } BgCharRect;
 
+extern "C" u16 *bgCntRegs[]; // BGxCNT register of each screen
+
 #endif

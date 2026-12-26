@@ -2,8 +2,8 @@
 #include "knife/comm/singleplay_2.h"
 #include "knife/comm/single_play.h"
 #include "knife/single/singleplay_update.h"
+#include "knife/comm/singleplay_tuning.h"
 
-extern u8 data_0211b298[];
 
 // Object types that do not block the leader, one list per walking axis. The compiler emits equal-sized constants in the order
 // it parses them, so UpDownKinds has to come first (ROM: {0, 4, 6} at 0x020dda98, {0, 3, 5} at 0x020dda9c).
@@ -106,7 +106,7 @@ BOOL Knife_Single_SinglePlay_UpdateWallCheck(void *self, SpWorkPair *pair) {
                                     if (pair->entity0->animationState & 4) {
                                         sp->partnerState = ((sp->partnerState - 8) ^ 1) + 8;
                                     }
-                                    sp->stateArg0 = *(u16 *)(data_0211b298 + 0xa);
+                                    sp->stateArg0 = *(u16 *)(singlePlayTuning + 0xa);
                                 }
                             } else {
                                 sp->partnerState = 8;

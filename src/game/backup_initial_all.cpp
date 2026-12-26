@@ -21,7 +21,7 @@ s32 Knife_InitialSaveFileALL(void) {
     u16 header[2];
     u16 sum;
 
-    const void *name = data_020d8524;
+    const void *name = initialSaveHeader;
 
     info = (const EepWords *)getEepInfo(6);
     writeToSaveBuffer(name, info->w2, 8);
@@ -30,8 +30,8 @@ s32 Knife_InitialSaveFileALL(void) {
     info = (const EepWords *)getEepInfo(4);
     writeToSaveBuffer(name, info->w2, 8);
     info = (const EepWords *)getEepInfo(3);
-    writeToSaveBuffer(data_020d852c, info->w6, info->w0);
-    MIi_CpuCopy32(data_02117e50, &multiSioSelect, 0x10);
+    writeToSaveBuffer(saveSignatureText, info->w6, info->w0);
+    MIi_CpuCopy32(defaultSaveSystemBlock, &multiSioSelect, 0x10);
     info = (const EepWords *)getEepInfo(7);
     magic = 0x54463453;
     sum = CalcChecksum((const u16 *)&magic, 4) + CalcChecksum((const u16 *)&multiSioSelect, info->w0);

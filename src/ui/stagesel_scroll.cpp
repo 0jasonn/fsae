@@ -1,15 +1,15 @@
-#define data_02171d58 ssel_header_view_of_data_02171d58 // the header declares the same symbol with its size
+#define sselObjTable ssel_header_view_of_data_02171d58 // the header declares the same symbol with its size
 #include "engine/functions.h"
 #include "engine/display_state.h"
 #include "engine/effect_state.h"
 #include "engine/map_state.h"
 #include "ui/stagesel_common.h"
-#undef data_02171d58
+#undef sselObjTable
 
 // Unsized on purpose: with the sized declaration mwcc moves the store of the shake counter behind the scroll stores.
-extern SselObjTable data_02171d58[];
+extern SselObjTable sselObjTable[];
 
-// Vertical offsets of the scroll shake, indexed by the frames left (data_020dc67c copied to the stack).
+// Vertical offsets of the scroll shake, indexed by the frames left (sselShakeOffsets copied to the stack).
 typedef struct SselShakeTable {
     u16 offsets[10];
 } SselShakeTable;
@@ -65,10 +65,10 @@ void stagesel_scroll(void) {
     displayState.bg[3].scrollY = mapState.scrollY;
     displayState.bg[2].scrollY = displayState.bg[3].scrollY;
     displayState.bg[1].scrollY = displayState.bg[2].scrollY;
-    shake = *(const SselShakeTable *)data_020dc67c;
-    if (data_02171d58->shakeTimer != 0) {
-        displayState.bg[3].scrollY += shake.offsets[data_02171d58->shakeTimer];
-        data_02171d58->shakeTimer--;
+    shake = *(const SselShakeTable *)sselShakeOffsets;
+    if (sselObjTable->shakeTimer != 0) {
+        displayState.bg[3].scrollY += shake.offsets[sselObjTable->shakeTimer];
+        sselObjTable->shakeTimer--;
         displayState.bg[2].scrollY = displayState.bg[3].scrollY;
         displayState.bg[1].scrollY = displayState.bg[2].scrollY;
     }

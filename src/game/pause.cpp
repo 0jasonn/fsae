@@ -156,9 +156,8 @@ extern u16 playerKeysPrev[];
 extern u8 plScratchBuffer[];
 extern const EntityFunc entityDispatchTable[];
 
-extern const u32 data_021186e4[];
 
-extern const s8 *const data_0211525c[];
+extern const s8 *const liftOffsetTables[];
 
 extern const VoidFunc rankingStepTable[];
 

@@ -27,8 +27,8 @@ void m4aSoundInit(void) {
     m4aSoundWork.waveId = 0;
     m4aSoundWork.delay = 0;
     m4aSoundWork.flags = 0;
-    MIi_CpuClearFast(0, data_021762b8, 0x80);
-    MIi_CpuClearFast(0, data_02176278, 0x40);
+    MIi_CpuClearFast(0, knifeFileSlotInfos, 0x80);
+    MIi_CpuClearFast(0, knifeFileSlotEntities, 0x40);
 
     entity = Knife::File::System::alloc(m4aSoundTableFilePath);
     Knife_File_Entity_sync(entity);
@@ -77,7 +77,7 @@ void pauseWavePlayer(s32 pause) {
         Knife::Sound::WaveHandle *handle = (Knife::Sound::WaveHandle *)Knife_Sound_System_getWaveHandle(i);
         if (handle->isValid()) {
             Knife_Sound_Handle_pause(handle, pause);
-            data_021762b8[i + (*(s32 *)((u8 *)handle + 0x4) - 0x1ea) * 2].registered = pause;
+            knifeFileSlotInfos[i + (*(s32 *)((u8 *)handle + 0x4) - 0x1ea) * 2].registered = pause;
         }
     }
 }
@@ -230,7 +230,7 @@ void m4aSongNumLoadAndStart(u32 songNum) {
             u16 index = group * 2;
 
             BOOL started = handle->play((NNSSndWaveFormat)m4aSoundWork.records[index].format,
-                                        data_021762b8[index].waveData, 1, m4aSoundWork.records[index].loopStart,
+                                        knifeFileSlotInfos[index].waveData, 1, m4aSoundWork.records[index].loopStart,
                                         m4aSoundWork.records[index].loopEnd, m4aSoundWork.records[index].loopCount,
                                         m4aSoundWork.records[index].volume, m4aSoundWork.records[index].pitch, 0x40);
             if (!started) {
@@ -238,7 +238,7 @@ void m4aSongNumLoadAndStart(u32 songNum) {
             }
             *(u32 *)((u8 *)handle + 4) = songNum;
             m4aSoundWork.waveId = songNum;
-            data_021762b8[index].registered = 0;
+            knifeFileSlotInfos[index].registered = 0;
         } else {
             BOOL started[2];
 
@@ -249,11 +249,11 @@ void m4aSongNumLoadAndStart(u32 songNum) {
                 u16 index = i + group * 2;
                 Knife::File::FileRecord *record = &m4aSoundWork.records[index];
 
-                started[i] = handle->play((NNSSndWaveFormat)record->format, data_021762b8[index].waveData, 1,
+                started[i] = handle->play((NNSSndWaveFormat)record->format, knifeFileSlotInfos[index].waveData, 1,
                                           record->loopStart, record->loopEnd, record->loopCount, record->volume,
                                           record->pitch, i * 127);
                 *(u32 *)((u8 *)handle + 4) = songNum;
-                data_021762b8[index].registered = 0;
+                knifeFileSlotInfos[index].registered = 0;
             }
             if (started[0] && started[1]) {
                 m4aSoundWork.waveId = songNum;

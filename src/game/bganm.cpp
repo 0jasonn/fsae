@@ -13,16 +13,16 @@ typedef struct BgAnmEntry {
     u32 time; // 0x04: time word, decoded by getanmcnt; the entry after the end of a loop holds the jump back count
 } BgAnmEntry;
 
-// One background animation slot (8 bytes, data_02134a68 holds 8 of them).
+// One background animation slot (8 bytes, bgAnmSlots holds 8 of them).
 typedef struct BgAnmSlot {
     BgAnmEntry *cur; // 0x00: entry being played, NULL when the slot is idle
     u16 unk_04;
     u16 timer; // 0x06: frames left before the next entry
 } BgAnmSlot;
 
-extern BgAnmSlot data_02134a68[];
-extern BgAnmEntry *data_020ce17c[]; // script table, indexed by the id in BgAnmInit's list
-extern u32 data_020cd6b8[]; // per-id table of 16-bit time values (8 entries each) for random times
+extern BgAnmSlot bgAnmSlots[];
+extern BgAnmEntry *bgAnmScripts[]; // script table, indexed by the id in BgAnmInit's list
+extern u32 bgAnmRandomTimes[]; // per-id table of 16-bit time values (8 entries each) for random times
 
 u16 getanmcnt(u32 *time);
 void SendBgAnmData(u32 *records);
@@ -34,7 +34,7 @@ void BgAnm(void) {
     u16 count;
 
     advanced = 0;
-    slot = data_02134a68;
+    slot = bgAnmSlots;
     count = 9;
     count--;
     do {
@@ -68,7 +68,7 @@ u16 getanmcnt(u32 *time) {
     if ((*time & 0x80000000) == 0) {
         return (u16)*time;
     }
-    return ((u16 *)data_020cd6b8[*time & 0xff])[Random() & 7];
+    return ((u16 *)bgAnmRandomTimes[*time & 0xff])[Random() & 7];
 }
 
 // Sends the transfer records at a script entry (until the record with bit 31 clear): a character block to VRAM or a
@@ -103,12 +103,12 @@ void BgAnmInit(u16 *ids) {
     u16 index;
 
     index = *ids;
-    slot = data_02134a68;
+    slot = bgAnmSlots;
     if (index == 0xffff) {
         return;
     }
     do {
-        entry = data_020ce17c[index];
+        entry = bgAnmScripts[index];
         slot->cur = entry;
         slot->timer = getanmcnt(&entry->time);
         ids++;

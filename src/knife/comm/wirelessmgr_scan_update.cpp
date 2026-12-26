@@ -25,7 +25,7 @@ void Knife_Comm_WirelessManager_update_scan(void *self) {
     if (wm->endScanRequest != 0) {
         wm->endScanRequest = i;
         code = WM_EndScan((void *)Knife_Comm_WirelessManager_callback_WM_StepTimer);
-        if (!Knife_Comm_WirelessManager_handleResult(self, code, i, data_0211b1cc)) {
+        if (!Knife_Comm_WirelessManager_handleResult(self, code, i, wmEndScanName)) {
             Knife_Comm_WirelessManager_internalReset(self);
             return;
         }
@@ -34,7 +34,7 @@ void Knife_Comm_WirelessManager_update_scan(void *self) {
         wm->timer = i;
     } else {
         code = WM_StartScanEx((void *)Knife_Comm_WirelessManager_callback_WM_StartScanEx, &wm->scanParam);
-        if (!Knife_Comm_WirelessManager_handleResult(self, code, i, data_0211b1d8)) {
+        if (!Knife_Comm_WirelessManager_handleResult(self, code, i, wmRestartScanExName)) {
             Knife_Comm_WirelessManager_internalReset(self);
             return;
         }

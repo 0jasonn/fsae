@@ -71,7 +71,7 @@ void cockpit_obj_trans(u8 mode) {
     knife = KnifeApp_getInstance();
     Knife_Single_SinglePlay_GetInstance();
     cockpit_call_check();
-    data_0212c4a0.frame = (u32)(data_0212c4a0.frame + 1) % 0x30;
+    cockpitObj.frame = (u32)(cockpitObj.frame + 1) % 0x30;
     hud = (Knife::Hud::HudManager *)((u8 *)knife + 0x1f8);
     hud->setField70(0, cockpitState.item);
     hud->setField70(1, cockpitState.item2p);

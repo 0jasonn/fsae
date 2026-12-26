@@ -21,8 +21,8 @@ typedef struct RadarWork {
 
 
 // Width and height of a sprite shape in pixels
-static inline u32 ObjW(GXOamShape shape) { return data_020df054[(shape & 0xc000) >> 14][(shape & 0xc0000000) >> 30]; }
-static inline u32 ObjH(GXOamShape shape) { return data_020df03c[(shape & 0xc000) >> 14][(shape & 0xc0000000) >> 30]; }
+static inline u32 ObjW(GXOamShape shape) { return objWidthTable[(shape & 0xc000) >> 14][(shape & 0xc0000000) >> 30]; }
+static inline u32 ObjH(GXOamShape shape) { return objHeightTable[(shape & 0xc000) >> 14][(shape & 0xc0000000) >> 30]; }
 static inline void GetSize(GXOamShape shape, u16 &width, u16 &height) {
     width = ObjW(shape);
     height = ObjH(shape);
@@ -63,7 +63,7 @@ void draw_radar_player_pos(s32 player, s32 x, s32 y, s32 slot, bool isLocal) {
     {
         shape = (GXOamShape)0;
         GetSize(shape, width, height);
-        count = subtask_draw_oam(x + 0x38 - ((u32)width >> 1), y + 0x10 - ((u32)height >> 1), data_0217e2cc[1] / 8 + 0x20, color + 7, shape, (GXOamAttr *)((*work)->oamBuf));
+        count = subtask_draw_oam(x + 0x38 - ((u32)width >> 1), y + 0x10 - ((u32)height >> 1), radarDrawState[1] / 8 + 0x20, color + 7, shape, (GXOamAttr *)((*work)->oamBuf));
         PushOam(work, count);
     }
     if (isLocal) {
@@ -90,8 +90,8 @@ void draw_radar_goal_pos(s32 x, s32 y) {
     u16 height;
     s32 count;
 
-    width = data_020df054[(shape & 0xc000) >> 14][(shape & 0xc0000000) >> 30];
-    height = data_020df03c[(shape & 0xc000) >> 14][(shape & 0xc0000000) >> 30];
+    width = objWidthTable[(shape & 0xc000) >> 14][(shape & 0xc0000000) >> 30];
+    height = objHeightTable[(shape & 0xc000) >> 14][(shape & 0xc0000000) >> 30];
     count = subtask_draw_oam(x + 0x38 - ((u32)width >> 1), y + 0x10 - ((u32)height >> 1), 0x24, shape, shape,
                              (GXOamAttr *)(subTaskWork + 0x3e0));
     OamRing_Push((OamRing *)&screenResources, (const OamRecord *)(subTaskWork + 0x3e0), (u16)count);

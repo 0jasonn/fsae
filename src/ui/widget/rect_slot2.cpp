@@ -7,9 +7,9 @@ extern "C" void *RectObjList_init(void *self);
 
 // rect_slot2: function RectSlot2_init (0x020bba00), provisional name.
 
-extern u8 data_02126f38[];
+extern u8 rectSlot2Vtable[];
 
-// Record of the list family with the vtable data_02126f38: the two words at +0x20 and +0x24, the bytes at +0x28 and +0x29
+// Record of the list family with the vtable rectSlot2Vtable: the two words at +0x20 and +0x24, the bytes at +0x28 and +0x29
 typedef struct RectSlot2 {
     void *vtable;      // 0x00
     u8 unk_04[0x1c];
@@ -19,12 +19,12 @@ typedef struct RectSlot2 {
     u8 selected;         // 0x29
 } RectSlot2;
 
-// RectSlot2_init(self) (0x020bba00, provisional name): RectObjList_init, the vtable data_02126f38, the words -1 at +0x20
+// RectSlot2_init(self) (0x020bba00, provisional name): RectObjList_init, the vtable rectSlot2Vtable, the words -1 at +0x20
 // and +0x24 and the bytes at +0x28 and +0x29 cleared. Returns self.
 extern "C" void *RectSlot2_init(RectSlot2 *self);
 void *RectSlot2_init(RectSlot2 *self) {
     RectObjList_init(self);
-    self->vtable = data_02126f38;
+    self->vtable = rectSlot2Vtable;
     self->valueB = -1;
     self->index = -1;
     self->useB = 0;

@@ -29,7 +29,7 @@ s32 NNS_G2dArrangeOBJ1D(GXOamAttr *cell, s32 areaWidth, s32 areaHeight, s32 x, s
     GXOamAttr *oam = cell;
     const s32 widthLog = areaWidth >= 8 ? 3 : 31 - CountLeadingZeros(areaWidth);
     const s32 heightLog = areaHeight >= 8 ? 3 : 31 - CountLeadingZeros(areaHeight);
-    const RecordShapeEntry *entry = &data_020df144.entry[heightLog][widthLog];
+    const RecordShapeEntry *entry = &recordShapeTable.entry[heightLog][widthLog];
     const s32 widthShift = entry->shape;
     const s32 heightShift = entry->size;
     const u32 coveredWidth = areaWidth & (0xffffffff << widthShift);
@@ -89,7 +89,7 @@ s32 NNS_G2dArrangeOBJ2DRect(void *cell, s32 areaWidth, s32 areaHeight, s32 x, s3
     GXOamAttr *oam = (GXOamAttr *)cell;
     const s32 widthLog = areaWidth >= 8 ? 3 : 31 - CountLeadingZeros(areaWidth);
     const s32 heightLog = areaHeight >= 8 ? 3 : 31 - CountLeadingZeros(areaHeight);
-    const RecordShapeEntry *entry = &data_020df144.entry[heightLog][widthLog];
+    const RecordShapeEntry *entry = &recordShapeTable.entry[heightLog][widthLog];
     const s32 widthShift = entry->shape;
     const s32 heightShift = entry->size;
     const u32 coveredWidth = areaWidth & (0xffffffff << widthShift);

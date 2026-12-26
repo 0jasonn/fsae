@@ -5,9 +5,9 @@
 
 // rect_obj_5: functions RectObjLink_callB (0x020b8004), RectObjLink2_init (0x020b8020) and RectObjLink2_initCopy
 // (0x020b804c), all matching. RectObjLink_callA (0x020b7fec) is parked in scratch/agentF/nonmatching.
-// data_02126d84 is the vtable of RectObjLink2.
+// rectObjLink2Vtable is the vtable of RectObjLink2.
 
-extern u8 data_02126d84[];
+extern u8 rectObjLink2Vtable[];
 
 extern "C" void RectObj_init(RectObjF *self);
 extern "C" void Table_setValueA(void *arg, s32 value, s32 scale);
@@ -18,12 +18,12 @@ void RectObjLink_callB(RectObjF *self, void *arg) {
     Table_setValueA(arg, self->slotIndex, 0x1000);
 }
 
-// RectObjLink2_init(self) (0x020b8020, provisional name): RectObj_init with the vtable data_02126d84, the field at +0x14
+// RectObjLink2_init(self) (0x020b8020, provisional name): RectObj_init with the vtable rectObjLink2Vtable, the field at +0x14
 // and the halfword at +0x18 cleared. Returns self.
 extern "C" void *RectObjLink2_init(RectObjF *self);
 void *RectObjLink2_init(RectObjF *self) {
     RectObj_init(self);
-    self->vtable = data_02126d84;
+    self->vtable = rectObjLink2Vtable;
     self->slotIndex = 0;
     self->count = 0;
     return self;
@@ -33,7 +33,7 @@ void *RectObjLink2_init(RectObjF *self) {
 extern "C" void *RectObjLink2_initCopy(RectObjF *self);
 void *RectObjLink2_initCopy(RectObjF *self) {
     RectObj_init(self);
-    self->vtable = data_02126d84;
+    self->vtable = rectObjLink2Vtable;
     self->slotIndex = 0;
     self->count = 0;
     return self;

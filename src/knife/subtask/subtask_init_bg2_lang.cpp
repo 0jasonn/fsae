@@ -5,7 +5,7 @@
 // subTask_init_bg2_lang (0x0209c384): the background version of subTask_init_obj_lang. The block at data_0217a2f8 holds
 // the source pointer (0x18) and the chunk object (0x1c); the chunk is sent as background character data (index 2).
 
-extern s32 data_0212c560;
+extern s32 subtaskLangData;
 extern u8 data_0217a2f8[];
 
 extern "C" s32 ResChunk_OpenRACH2(void *entry, void *owner);
@@ -35,7 +35,7 @@ void subTask_init_bg2_lang(int a, int b) {
         return;
     }
     blk = (SubtaskLangBgBlock *)data_0217a2f8;
-    blk->base = (void *)(data_0212c560 + _get_subtask_data_lang(a));
+    blk->base = (void *)(subtaskLangData + _get_subtask_data_lang(a));
     size = _get_subtask_data_size_lang(a);
     mem = EL_GetGlobalAdr(size, 0x20);
     MI_CpuCopy8(blk->base, mem, size);

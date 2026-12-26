@@ -14,18 +14,18 @@
 
 // subTaskInit_lang (0x0209bbb4): frees the block of the previous language, loads the compressed subtask file of the
 // language (ten entries, "./subtask_<region>_<lang>.cmp"), decompresses it into a new global buffer and keeps the
-// buffer in data_0212c560.
+// buffer in subtaskLangData.
 
-extern void *data_0212c560;
+extern void *subtaskLangData;
 
 void subTaskInit_lang(int language) {
     u32 size;
     void *file;
     void *block;
 
-    if (data_0212c560 != 0) {
-        GlobalFree(data_0212c560);
-        data_0212c560 = 0;
+    if (subtaskLangData != 0) {
+        GlobalFree(subtaskLangData);
+        subtaskLangData = 0;
     }
     switch (language) {
     case 0:
@@ -62,7 +62,7 @@ void subTaskInit_lang(int language) {
     block = EL_GetGlobalAdr(*(u32 *)file >> 8, 4);
     MI_UncompressLZ16(file, block);
     GlobalFree(file);
-    data_0212c560 = block;
+    subtaskLangData = block;
 }
 
 // subTaskInit (0x0209bcf4): clears the subtask buffers and the two backdrop colours, sets up the status work block in
@@ -79,9 +79,9 @@ void subTaskInit(void) {
     *(u16 *)0x05000400 = 0x7fff;
     MI_CpuFill8(&screenResources, 0, 0x3110);
     OS_EnableDTCM();
-    MI_CpuFill8(data_02fe00a8, 0, 0x948);
+    MI_CpuFill8(subtaskStatusWorkBuffer, 0, 0x948);
     workPtr = (SubtaskStatusWork **)&subTaskWork;
-    *workPtr = (SubtaskStatusWork *)data_02fe00a8;
+    *workPtr = (SubtaskStatusWork *)subtaskStatusWorkBuffer;
     for (i = 0; i < 4; i++) {
         SUBTASK_PLAYER_WORK *status = &(*workPtr)->status[i];
         status->linkOk = 0;
@@ -99,13 +99,13 @@ void subTaskInit(void) {
         status->ruppyValue = 0;
     }
     (*workPtr)->status[0].isLocal = 1;
-    data_0212c55c = 0;
+    subtaskDataTable = 0;
     file = loadFile(&size, "./subtask.cmp", 0x20);
     block = EL_GetGlobalAdr(*(u32 *)file >> 8, 4);
     MI_UncompressLZ16(file, block);
     GlobalFree(file);
-    data_0212c55c = (u8 *)block;
-    data_0212c560 = 0;
+    subtaskDataTable = (u8 *)block;
+    subtaskLangData = 0;
     subTaskInit_lang(KnifeApp_getCurrentLanguage(KnifeApp_getInstance()));
     InitOamManager((NNSG2dOamManagerInstance *)&screenResources);
     subTaskId = 0x7f;

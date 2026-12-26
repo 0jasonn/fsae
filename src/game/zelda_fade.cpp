@@ -34,7 +34,7 @@ void zelda_fade(void) {
     }
     keysPressed = zero;
     keysHeld = zero;
-    (data_02134cb0 + localPlayerIndex * 0x10)[data_0212c538 & 0xf] = zero;
+    (keyRing + localPlayerIndex * 0x10)[keyRingFrame & 0xf] = zero;
     randomSeed = savedRandomSeed;
     if (frameCounter.wipeSize < 0x118) {
         MakeTriangleWindow(0x80, 0x60, (s16)frameCounter.wipeSize, (u8)(frameCounter.frame * 5));

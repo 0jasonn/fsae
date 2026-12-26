@@ -23,7 +23,7 @@ void you_move(Entity *e) {
     u8 type;
     UpdateAnimationSingleFrame(e);
     counter = VARS(Vars_You, e)->moveCounter;
-    sine = data_020c91fc[(counter >> 4) * 2];
+    sine = sinCosTable[(counter >> 4) * 2];
     type = e->type2;
     e->x.HALF.HI = oplogo_youPosTable[type * 2] + ((s32)(((s64)sine * (-1 << 18) + 0x800) >> 12) >> 12);
     e->y.HALF.HI = oplogo_youPosTable[type * 2 + 1] + ((s32)(((s64)sine * -0x5a000 + 0x800) >> 12) >> 12);
@@ -210,9 +210,9 @@ void kenhikari_move(Entity *e) {
     UpdateAnimationSingleFrame(e);
     v = VARS(Vars_Kenhikari, e);
     moveCounter = v->moveCounter;
-    t = (s64)data_020c91fc[(moveCounter >> 4) * 2] * -0x42000 + 0x800;
+    t = (s64)sinCosTable[(moveCounter >> 4) * 2] * -0x42000 + 0x800;
     xTerm = (s32)(t >> 12);
-    t = (s64)data_020c91fc[(moveCounter >> 4) * 2] * -0x5b000 + 0x800;
+    t = (s64)sinCosTable[(moveCounter >> 4) * 2] * -0x5b000 + 0x800;
     yTerm = (s32)(t >> 12);
     switch (e->type2) {
     case 0:
@@ -222,8 +222,8 @@ void kenhikari_move(Entity *e) {
         break;
     case 1:
         s6 = v->angleA;
-        s4 = -data_020c91fc[(v->angleB >> 4) * 2];
-        s5 = -data_020c91fc[(v->angleB >> 4) * 2 + 1];
+        s4 = -sinCosTable[(v->angleB >> 4) * 2];
+        s5 = -sinCosTable[(v->angleB >> 4) * 2 + 1];
         break;
     case 2:
         s6 = v->angleA;
@@ -236,7 +236,7 @@ void kenhikari_move(Entity *e) {
         s5 = data_020ca7fc[0x66 / 2];
         break;
     }
-    scaleA = (s32)(((s64)data_020c91fc[(s6 >> 4) * 2] * 0x20000 + 0x800) >> 12);
+    scaleA = (s32)(((s64)sinCosTable[(s6 >> 4) * 2] * 0x20000 + 0x800) >> 12);
     s4 = (s32)(((s64)s4 * scaleA + 0x800) >> 12);
     s5 = (s32)(((s64)s5 * scaleA + 0x800) >> 12);
     e->x.HALF.HI = ((xTerm + s4) >> 12) + 0x9b;

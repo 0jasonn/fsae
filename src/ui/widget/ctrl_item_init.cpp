@@ -3,7 +3,7 @@
 #include "types.h"
 #include "ui/widget/uiobj_create.h"
 
-extern u8 data_02126e88[];   // vtable of the object
+extern u8 ctrlVtable[];   // vtable of the object
 
 typedef struct CtrlItemSlot {
     s16 x;
@@ -50,7 +50,7 @@ void *CtrlItem_init(void *selfv) {
     s32 none;
 
     RectObj_init(self);
-    self->vtbl = data_02126e88;
+    self->vtbl = ctrlVtable;
     self->itemList = 0;
     self->objPool = 0;
     self->soundPool = 0;

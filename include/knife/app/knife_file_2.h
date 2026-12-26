@@ -35,7 +35,7 @@ public:
     u8 readDone;        // 0x9c
 };
 
-// Knife::File::System (data_02172138): the loader state. queue is the sentinel of the list of entities waiting to be
+// Knife::File::System (knifeFileSystem): the loader state. queue is the sentinel of the list of entities waiting to be
 // read. The thread stack (0x4000 bytes) follows the thread object and ends at m4aSoundWork.
 class System {
 public:
@@ -86,7 +86,7 @@ public:
     FileRecord *records;
 };
 
-// data_021762b8: one 8-byte entry per wave slot. waveData is the registered wave data (NULL when free). The word at
+// knifeFileSlotInfos: one 8-byte entry per wave slot. waveData is the registered wave data (NULL when free). The word at
 // 0x04 has the registered flag in bits 0-7 and the lock flag in bits 8-15 (both signed bytes).
 class SlotInfo {
 public:
@@ -111,14 +111,14 @@ void Knife_File_Entity_dtor_Entity_08c6f4(Knife::File::Entity *self);
 void Knife_File_Entity_fwd_08c75c(Knife::File::Entity *self, const char *name);
 u32 Knife_File_Entity_getField58(Knife::File::Entity *self);
 void Knife_File_Entity_sync(Knife::File::Entity *self);
-extern char data_0211abbc[]; // Knife::File::Entity vtable
+extern char Knife_File_Entity_vtable[]; // Knife::File::Entity vtable
 u32 Knife_File_Entity_getField54(Knife::File::Entity *self);
 u8 Knife_File_Entity_isReadDone(Knife::File::Entity *self);
-extern char data_0211abcc[]; // vtable the List dtors leave behind
-extern Knife::File::System data_02172138;
+extern char Knife_File_List_vtable[]; // vtable the List dtors leave behind
+extern Knife::File::System knifeFileSystem;
 extern Knife::File::FileTable m4aSoundWork;
-extern Knife::File::Entity *data_02176278[16];
-extern Knife::File::SlotInfo data_021762b8[16];
+extern Knife::File::Entity *knifeFileSlotEntities[16];
+extern Knife::File::SlotInfo knifeFileSlotInfos[16];
 }
 
 #endif

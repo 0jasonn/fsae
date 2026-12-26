@@ -32,7 +32,7 @@ BOOL Knife_Comm_WirelessManager_turnOn(void *self, BOOL on) {
     if (OS_IsAvailableWireless() == 0) {
         return FALSE;
     }
-    if (!Knife_Comm_WirelessManager_handleResult(self, WM_Enable(Knife_Comm_WirelessManager_callback_WM_EnableStep), 0, data_0211b0dc)) {
+    if (!Knife_Comm_WirelessManager_handleResult(self, WM_Enable(Knife_Comm_WirelessManager_callback_WM_EnableStep), 0, wmEnableName)) {
         return FALSE;
     }
     wm->state = 1;
@@ -54,7 +54,7 @@ BOOL Knife_Comm_WirelessManager_turnOff(void *self) {
         return FALSE;
     }
     if (wm->state == 2) {
-        if (!Knife_Comm_WirelessManager_handleResult(self, WM_PowerOff(Knife_Comm_WirelessManager_callback_WM_PowerOffStep), 0, data_0211b0e8)) {
+        if (!Knife_Comm_WirelessManager_handleResult(self, WM_PowerOff(Knife_Comm_WirelessManager_callback_WM_PowerOffStep), 0, wmPowerOffName)) {
             return FALSE;
         }
         wm->timer = 2;
@@ -62,7 +62,7 @@ BOOL Knife_Comm_WirelessManager_turnOff(void *self) {
         if (wm->state == 8 || wm->state == 0xb) {
             WM_EndDataSharing((u8 *)self + 0x1e0);
         }
-        if (!Knife_Comm_WirelessManager_handleResult(self, WM_Reset(Knife_Comm_WirelessManager_callback_WM_Reset), 0, data_0211b0f4)) {
+        if (!Knife_Comm_WirelessManager_handleResult(self, WM_Reset(Knife_Comm_WirelessManager_callback_WM_Reset), 0, wmPowerResetName)) {
             return FALSE;
         }
         wm->timer = 0;
@@ -87,7 +87,7 @@ BOOL Knife_Comm_WirelessManager_reset(void *self) {
     if (wm->state == 8 || wm->state == 0xb) {
         WM_EndDataSharing((u8 *)self + 0x1e0);
     }
-    if (!Knife_Comm_WirelessManager_handleResult(self, WM_Reset(Knife_Comm_WirelessManager_callback_WM_Reset), 0, data_0211b100)) {
+    if (!Knife_Comm_WirelessManager_handleResult(self, WM_Reset(Knife_Comm_WirelessManager_callback_WM_Reset), 0, wmDisableResetName)) {
         return FALSE;
     }
     wm->state = 0xd;

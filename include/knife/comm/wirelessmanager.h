@@ -8,27 +8,13 @@
 #include "knife/comm/wm_irq.h"
 #include "sdk/os/os_boot.h"
 #include "engine/functions.h"
+#include "knife/comm/wireless_names.h"
 
 // Knife::Comm::WirelessManager prototypes of the wip units; functions.h is not included by the units that define functions
 // whose return types differ there (turnOn, turnOff, reset return BOOL).
 
 // Knife::Comm::WirelessManager vtable pointer (rodata), stored at +0 of the manager by the constructor.
-extern char data_0211b0c4[];
-extern char data_0211b180[];  // the name passed to handleResult for WM_SetEntry (rodata)
-extern char data_0211b130[];  // name for handleResult after WM_EndDataSharing (rodata)
-extern char data_0211b144[];  // name for handleResult after WM_EndMP (rodata)
-extern char data_0211b11c[];  // the name passed to handleResult after WM_MeasureChannel (startParent)
-extern char data_0211b0dc[];
-extern char data_0211b0e8[];
-extern char data_0211b0f4[];
-extern char data_0211b100[];
-extern char data_0211b19c[];  // the name passed to handleResult by internalReset (rodata)
-extern char data_0211b160[];  // the name passed to handleResult after WM_EndDataSharing in disconnect (rodata)
-extern char data_0211b174[];  // the name passed to handleResult after WM_EndMP in disconnect (rodata)
-extern char data_0211b18c[];  // the name passed to handleResult after WM_SetGameInfo (rodata)
-extern char data_0211b230[];  // the name passed to handleResult by update_parent (rodata)
-extern char data_0211b260[];  // the name passed to handleResult by update_child (rodata)
-extern char data_0211b254[];  // the name passed to handleResult by update_idle2child (rodata)
+extern char Knife_Comm_WirelessManager_vtable[];
 
 #ifdef __cplusplus
 extern "C" {

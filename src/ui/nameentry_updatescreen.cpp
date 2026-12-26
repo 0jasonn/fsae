@@ -10,7 +10,7 @@
 void nameEntryUIView_updateScreen(void *self, s32 mode) {
     u8 *obj = (u8 *)self;
     u16 on = 1;
-    u8 *work = data_02180cbc;
+    u8 *work = nameEntryBgInfo;
     s32 height = 2;
     u16 on2 = on;
     u16 off = height;
@@ -24,7 +24,7 @@ void nameEntryUIView_updateScreen(void *self, s32 mode) {
         if (i == 2 && (s8)obj[0x48] != 0) {
             palette = on2;
         }
-        set_bg_pal_xywh(*(u8 **)(work + 0x14) + 0xc, data_020deba8[i].x / 8, data_020deba8[i].y / 8, 5, height, palette);
+        set_bg_pal_xywh(*(u8 **)(work + 0x14) + 0xc, nameEntryTabPos[i].x / 8, nameEntryTabPos[i].y / 8, 5, height, palette);
     }
     if (mode != 0) {
         u16 *buffer = (u16 *)(*(u8 **)(work + 0x14) + 0xc);

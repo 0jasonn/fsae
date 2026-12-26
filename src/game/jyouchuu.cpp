@@ -9,8 +9,8 @@
 //   LoadJyouchuu
 
 // Per-room table (indexed by the current frame's roomNo) and per-state table
-extern const u16 data_020d7da8[];
-extern const u16 data_020d7d84[];
+extern const u16 jyouchuuLoadByRoom[];
+extern const u16 jyouchuuLoadByStage[];
 
 // Loads the data of the current stage (state 5 and up use the room of the current frame)
 void LoadJyouchuu(void) {
@@ -20,8 +20,8 @@ void LoadJyouchuu(void) {
     state = gameState.stageNo;
     if (state >= 5) {
         frame = bgmIndexTable[state][gameState.floorNo].frame;
-        DataLoad(data_020d7da8[frame->roomNo]);
+        DataLoad(jyouchuuLoadByRoom[frame->roomNo]);
     } else {
-        DataLoad(data_020d7d84[state]);
+        DataLoad(jyouchuuLoadByStage[state]);
     }
 }

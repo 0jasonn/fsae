@@ -1,4 +1,4 @@
-#define data_02171d58 ssel_header_view_of_data_02171d58 // the header declares the same symbol with a different type
+#define sselObjTable ssel_header_view_of_data_02171d58 // the header declares the same symbol with a different type
 #include "engine/functions.h"
 #include "engine/obj_move_func.h"
 #include "ui/stagesel_common.h"
@@ -15,22 +15,22 @@
 #include "knife/comm/wireless_manager_methods.h"
 #include "ui/stagesel.h"
 #include "engine/task_state.h"
-#undef data_02171d58
+#undef sselObjTable
 
-// Head of the stage select object table (data_02171d58): the flag byte and the u16 counter at +4. SselObjTable in
+// Head of the stage select object table (sselObjTable): the flag byte and the u16 counter at +4. SselObjTable in
 // ui/stagesel_common.h does not name these fields yet, so this file keeps a local view of the symbol.
 extern struct {
     u8 closing;
     u8 unk_01[3];
     u16 counter;
-} data_02171d58;
+} sselObjTable;
 
 // Stage select pause: stagesel_message, ssel_pause_return_to_title, stagesel_dialog.
 
 // stagesel_message, 0x0207a790. Stage select message sequence: taskSubStep 0 opens the message, 1 waits for the
 // message frames to finish and then starts the selection. Runs once per frame.
 void stagesel_message(void) {
-    SselMessageTimes times = data_020dc690;
+    SselMessageTimes times = sselMessageTimes;
     if (CommFrameSync() == 0) {
         return;
     }
@@ -91,17 +91,17 @@ void ssel_pause_return_to_title(void) {
         blendRequest.resetValue = -1;
         FadeSet(3, eight);
         eff_white_out_init(eight + 0x880);
-        data_02171d58.counter = zero;
+        sselObjTable.counter = zero;
         taskSubStep++;
         break;
     }
     case 2:
         if (CommFrameSync() != 0 && effectState.timer < 0x3c) {
-            if (data_02171d58.counter == 8) {
+            if (sselObjTable.counter == 8) {
                 displayState.blendAlpha = 0;
                 displayState.blendCnt = 0;
             }
-            data_02171d58.counter++;
+            sselObjTable.counter++;
             if (blendRequest.blendEnabled != 0) {
                 return;
             }
@@ -122,7 +122,7 @@ void ssel_pause_return_to_title(void) {
                 return;
             }
             one = 1;
-            data_02171d58.closing = one;
+            sselObjTable.closing = one;
             switch (state) {
             case 0:
                 break;
@@ -150,7 +150,7 @@ void ssel_pause_return_to_title(void) {
         TelopInitialize();
         ComInitState();
         *(volatile u8 *)&commClosing = 0;
-        if (*(volatile u8 *)&data_02171d58.closing == 0) {
+        if (*(volatile u8 *)&sselObjTable.closing == 0) {
             Task_Chain(7);
             subTask_game_start_reload();
             ChangeSubTask(3);
@@ -172,7 +172,7 @@ void ssel_pause_return_to_title(void) {
 }
 
 // stagesel_dialog, 0x0207abb4. Stage select dialog, once per frame. taskSubStep 0 waits for the answer of the
-// selection dialog (data_02171d7c), 1 waits for the confirmation in the pause dialog.
+// selection dialog (sselPauseDialog), 1 waits for the confirmation in the pause dialog.
 void stagesel_dialog(void) {
     u16 value;
     if (CommFrameSync() == 0) {
@@ -183,7 +183,7 @@ void stagesel_dialog(void) {
     playerKeys[1] = value;
     playerKeys[2] = value;
     playerKeys[3] = value;
-    Knife_Message_selectionDialog_update(data_02171d7c);
+    Knife_Message_selectionDialog_update(sselPauseDialog);
     if (KnifeApp_isWirelessMode(KnifeApp_getInstance()) == 0 || localPlayerIndex == 0) {
         ssel_pause_dialogUpdate();
     }
@@ -193,14 +193,14 @@ void stagesel_dialog(void) {
     CommFrameUpdate();
     switch (taskSubStep) {
     case 0:
-        if (Knife_Message_selectionDialog_getResult(data_02171d7c) == 2) {
+        if (Knife_Message_selectionDialog_getResult(sselPauseDialog) == 2) {
             taskStep = 4;
             return;
         }
-        if (Knife_Message_selectionDialog_getResult(data_02171d7c) != 1) {
+        if (Knife_Message_selectionDialog_getResult(sselPauseDialog) != 1) {
             return;
         }
-        if ((s8)data_02171d7c[4] == 0) {
+        if ((s8)sselPauseDialog[4] == 0) {
             taskStep = 4;
             return;
         }
@@ -212,15 +212,15 @@ void stagesel_dialog(void) {
         taskSubStep = 1;
         return;
     case 1:
-        if (Knife_Message_selectionDialog_getResult(data_02171d7c) == 2) {
+        if (Knife_Message_selectionDialog_getResult(sselPauseDialog) == 2) {
             ssel_pause_dialogDisp(0x901, 6, 0);
             taskSubStep = 0;
             return;
         }
-        if (Knife_Message_selectionDialog_getResult(data_02171d7c) != 1) {
+        if (Knife_Message_selectionDialog_getResult(sselPauseDialog) != 1) {
             return;
         }
-        if ((s8)data_02171d7c[4] == 0) {
+        if ((s8)sselPauseDialog[4] == 0) {
             ssel_pause_dialogDisp(0x901, 6, 0);
             taskSubStep = 0;
             return;

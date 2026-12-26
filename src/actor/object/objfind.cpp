@@ -3,7 +3,7 @@
 #include "actor/object/objfind_api.h"
 
 // Object list search (module objfind): objListHeads holds one circular list head per object group (8 bytes each,
-// the list runs through next at +4); the 8 heads end at data_0212c6f0 (a DisplayState).
+// the list runs through next at +4); the 8 heads end at displayStateLatched (a DisplayState).
 //   getNumberOfObj (0x020774cc), findObj (0x0207752c).
 // The objects are Entity works: objKind at +8 and objId at +9 are the search keys.
 

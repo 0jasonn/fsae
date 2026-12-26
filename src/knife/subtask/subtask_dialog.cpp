@@ -14,34 +14,34 @@ void subtask_dialogCreate(s32 id, u32 requestFlags, void *chars, void *screen) {
 
     if (chars != NULL) {
         charBase = (u8 *)chars;
-        data_0217e604.charsExternal = 1;
+        subtaskDialog.charsExternal = 1;
     } else {
         charBase = (u8 *)G2S_GetBG0CharPtr() + 0x400;
-        data_0217e604.charsExternal = 0;
+        subtaskDialog.charsExternal = 0;
     }
     if (screen != NULL) {
-        data_0217e604.screenExternal = 1;
+        subtaskDialog.screenExternal = 1;
     } else {
         screen = (void *)G2S_GetBG0ScrPtr();
-        data_0217e604.screenExternal = 0;
+        subtaskDialog.screenExternal = 0;
     }
-    MI_CpuFill(&data_0217e604.scrn, 0, sizeof(KnifeMsgScrn));
-    data_0217e604.scrn.screenBuffer = (u16 *)screen;
-    data_0217e604.scrn.charBase = charBase;
-    data_0217e604.scrn.charInfo = 0xe020;
-    data_0217e604.scrn.appWork = (u8 *)KnifeApp_getInstance() + 0x1bc;
-    data_0217e604.scrn.styleFlags = 0xe7;
-    data_0217e604.scrn.layoutFlags = 0x11;
-    data_0217e604.scrn.unk_15 = 1;
-    data_0217e604.scrn.lineHeight = 2;
-    data_0217e604.scrn.paletteSel = 0xf;
-    data_0217e604.scrn.unk_18[0] = 6;
-    data_0217e604.scrn.unk_18[1] = 0xa;
-    data_0217e604.scrn.unk_18[2] = 0;
-    data_0217e604.scrn.widthPx = 0xf0;
-    *(u32 *)&data_0217e604.scrn.unk_1d[3] = 1;
-    data_0217e604.scrn.requestFlags = requestFlags;
-    switch (data_020de9f8[id].style >> 4) {
+    MI_CpuFill(&subtaskDialog.scrn, 0, sizeof(KnifeMsgScrn));
+    subtaskDialog.scrn.screenBuffer = (u16 *)screen;
+    subtaskDialog.scrn.charBase = charBase;
+    subtaskDialog.scrn.charInfo = 0xe020;
+    subtaskDialog.scrn.appWork = (u8 *)KnifeApp_getInstance() + 0x1bc;
+    subtaskDialog.scrn.styleFlags = 0xe7;
+    subtaskDialog.scrn.layoutFlags = 0x11;
+    subtaskDialog.scrn.unk_15 = 1;
+    subtaskDialog.scrn.lineHeight = 2;
+    subtaskDialog.scrn.paletteSel = 0xf;
+    subtaskDialog.scrn.unk_18[0] = 6;
+    subtaskDialog.scrn.unk_18[1] = 0xa;
+    subtaskDialog.scrn.unk_18[2] = 0;
+    subtaskDialog.scrn.widthPx = 0xf0;
+    *(u32 *)&subtaskDialog.scrn.unk_1d[3] = 1;
+    subtaskDialog.scrn.requestFlags = requestFlags;
+    switch (dialogSpecTable[id].style >> 4) {
     case 0:
         palette = (u16 *)0x05000400;
         palette[0xe1] = 0xcd0;
@@ -73,17 +73,17 @@ void subtask_dialogCreate(s32 id, u32 requestFlags, void *chars, void *screen) {
     palette = (u16 *)0x05000400;
     palette[0xee] = 0x7fff;
     palette[0xef] = 0xc63;
-    knife_MakeMsgScreen(data_020de9f8[id].textId, &data_0217e604.scrn);
-    getDialogXYZWH(&data_0217e604.tileX, &data_0217e604.tileY, &data_0217e604.tileWidth,
-                   &data_0217e604.tileHeight, data_020de9f8[id].textId, &data_0217e604.scrn);
-    SoundReq(data_020de9f8[id].sound);
-    data_0217e604.vramSlot = *(u32 *)data_02117e60;
+    knife_MakeMsgScreen(dialogSpecTable[id].textId, &subtaskDialog.scrn);
+    getDialogXYZWH(&subtaskDialog.tileX, &subtaskDialog.tileY, &subtaskDialog.tileWidth,
+                   &subtaskDialog.tileHeight, dialogSpecTable[id].textId, &subtaskDialog.scrn);
+    SoundReq(dialogSpecTable[id].sound);
+    subtaskDialog.vramSlot = *(u32 *)data_02117e60;
     *(volatile u32 *)data_02117e60 = 0;
-    if (data_0217e604.charsExternal != 0) {
+    if (subtaskDialog.charsExternal != 0) {
         DC_FlushRange(chars, 0x3000);
         subTaskSendBgChar(0, chars, 0x400, 0x3000);
     }
-    if (data_0217e604.screenExternal != 0) {
+    if (subtaskDialog.screenExternal != 0) {
         DC_FlushRange(chars, 0x600);
         subTaskSendScr(0, screen, 0, 0x600);
     }
@@ -91,19 +91,19 @@ void subtask_dialogCreate(s32 id, u32 requestFlags, void *chars, void *screen) {
 
 // subtask_dialogDelete (0x020ac308): clears the tiles of the dialog rectangle and sends the screen buffer if dirty
 void subtask_dialogDelete(void) {
-    u16 *screen = data_0217e604.scrn.screenBuffer;
+    u16 *screen = subtaskDialog.scrn.screenBuffer;
     u32 y;
     u32 x;
 
-    for (y = 0; y < data_0217e604.tileHeight; y++) {
-        for (x = 0; x < data_0217e604.tileWidth; x++) {
-            screen[(data_0217e604.tileX + x) + ((data_0217e604.tileY + y) << 5)] = 0;
+    for (y = 0; y < subtaskDialog.tileHeight; y++) {
+        for (x = 0; x < subtaskDialog.tileWidth; x++) {
+            screen[(subtaskDialog.tileX + x) + ((subtaskDialog.tileY + y) << 5)] = 0;
         }
     }
-    if (data_0217e604.screenExternal != 0) {
+    if (subtaskDialog.screenExternal != 0) {
         DC_FlushRange(screen, 0x600);
         subTaskSendScr(0, screen, 0, 0x600);
-        data_0217e604.screenExternal = 0;
+        subtaskDialog.screenExternal = 0;
     }
-    *(u32 *)data_02117e60 = data_0217e604.vramSlot;
+    *(u32 *)data_02117e60 = subtaskDialog.vramSlot;
 }

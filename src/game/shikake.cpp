@@ -8,13 +8,13 @@
 // Switch-block helpers (module shikake). Original names from the debug build.
 //   ShikakeMove
 
-// Runs the big-block and other-kind handlers over the 8-byte records of data_02134bb0, then clears both counts.
+// Runs the big-block and other-kind handlers over the 8-byte records of shikakeRecords, then clears both counts.
 void ShikakeMove(void) {
     u16 i;
     u8 *record;
 
-    record = data_02134bb0;
-    for (i = 0; i < (s32)data_021348e4; i++, record += 8) {
+    record = (u8 *)shikakeRecords;
+    for (i = 0; i < (s32)shikakeRecordCount; i++, record += 8) {
         switch (*(u32 *)record >> 24) {
         case 1:
             shikake_bigblock((u32 *)record);
@@ -24,8 +24,8 @@ void ShikakeMove(void) {
             break;
         }
     }
-    data_021348e4 = 0;
-    data_021348f0 = 0;
+    shikakeRecordCount = 0;
+    shikakeWorkCount = 0;
 }
 
 // Request check of the switch-block records: a request in state 1 is refused (returns 0) while another record of the same
@@ -37,8 +37,8 @@ BOOL shikake_req_check(SHIKAKEWORK *req) {
     if (1 != req->state) {
         return 1;
     }
-    record = data_02134e70;
-    for (i = 0; i < data_021348f0; i++, record++) {
+    record = shikakeWorks;
+    for (i = 0; i < shikakeWorkCount; i++, record++) {
         if (req->key == record->key && req->shape != record->shape && req->type == record->type) {
             return 0;
         }
@@ -234,8 +234,8 @@ void shikake_bigblock(u32 *record) {
         break;
     }
     found = 0;
-    rec = data_02134e70;
-    for (i = 0; i < data_021348f0; i++, rec++) {
+    rec = shikakeWorks;
+    for (i = 0; i < shikakeWorkCount; i++, rec++) {
         if (kind == rec->shape && cell == rec->key) {
             found = 1;
             break;
@@ -285,8 +285,8 @@ void shikake_bigblock(u32 *record) {
                 part->direction = (u8)(dir << 2);
             }
         }
-    } else if (data_021348f0 < 8) {
-        rec = &data_02134e70[data_021348f0++];
+    } else if (shikakeWorkCount < 8) {
+        rec = &shikakeWorks[shikakeWorkCount++];
         rec->shape = kind;
         rec->pushDir = dir;
         rec->state = count;
@@ -460,8 +460,8 @@ void shikake_slideblock(u32 *record) {
         break;
     }
     found = 0;
-    rec = data_02134e70;
-    for (i = 0; i < data_021348f0; i++, rec++) {
+    rec = shikakeWorks;
+    for (i = 0; i < shikakeWorkCount; i++, rec++) {
         if (kind == rec->shape && cell == rec->key) {
             found = 1;
             break;
@@ -511,8 +511,8 @@ void shikake_slideblock(u32 *record) {
                 block->timer |= (u8)flagBits[part->type];
             }
         }
-    } else if (data_021348f0 < 8) {
-        rec = &data_02134e70[data_021348f0++];
+    } else if (shikakeWorkCount < 8) {
+        rec = &shikakeWorks[shikakeWorkCount++];
         rec->shape = kind;
         rec->pushDir = dir;
         rec->state = count;
@@ -531,6 +531,6 @@ void shikake_slideblock(u32 *record) {
 
 // Clears both record counts.
 void ShikakeInit(void) {
-    data_021348e4 = 0;
-    data_021348f0 = 0;
+    shikakeRecordCount = 0;
+    shikakeWorkCount = 0;
 }

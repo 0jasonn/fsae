@@ -3,9 +3,9 @@
 #include "types.h"
 #include "engine/codec.h"
 
-// Dispatches one character conversion through the codec record (data_020df74c[2]).
+// Dispatches one character conversion through the codec record (codecList[2]).
 s32 Codec_ConvertChar(u16 *wide, const u8 *src, u32 count) {
-    return data_020df74c[2]->convert(wide, src, count);
+    return codecList[2]->convert(wide, src, count);
 }
 
 // Single-byte codec: NULL source returns 0, zero count returns -1, otherwise the byte is widened into *wide

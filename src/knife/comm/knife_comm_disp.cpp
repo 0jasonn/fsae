@@ -30,10 +30,10 @@ void knife_commDispInit(KNIFE_MSGSYS *msg) {
     void *app;
 
     MI_CpuFill8(pauseDialogBuffer, 0, 0x800);
-    slot = &data_0216efe0[cockpitState.bufferIndex];
+    slot = &msgWindowSlots[cockpitState.bufferIndex];
     if (msg->openMode != 2) {
         frameSize = (u16)(messageRequest.width << 3);
-        Knife_Message_MessageTextRender_initWithCanvas(msg->renderer, (void *)data_021371a0,
+        Knife_Message_MessageTextRender_initWithCanvas(msg->renderer, (void *)msgCharBuffer,
                                                        (void *)(pauseDialogBuffer + ((slot->tileY * 0x20 + 0x22) * 2)), 0x3090,
                                                        0, 0, frameSize, 0x20);
         ((Knife::Message::MessageTextRender *)msg->renderer)->setSceneInfo(msg);
@@ -72,7 +72,7 @@ extern "C" int isSkipAvailable(KNIFE_MSGSYS *msg);
 extern "C" void knife_commDispMove(KNIFE_MSGSYS *msg);
 
 extern u8 localPlayerIndex[];
-extern const s8 data_020d7c18[]; // step table of the text speed, indexed by the low nibble of speedSetting
+extern const s8 textSpeedStepTable[]; // step table of the text speed, indexed by the low nibble of speedSetting
 
 // Knife::Message::Token as the move function calls it: slot 2 gives the number of parts, slot 5 analyzes one part
 class MsgToken {
@@ -137,7 +137,7 @@ void knife_commDispMove(KNIFE_MSGSYS *msg) {
     steps = 0;
     do {
         steps = steps + 1;
-        msg->moveAccum += data_020d7c18[msg->speedSetting];
+        msg->moveAccum += textSpeedStepTable[msg->speedSetting];
     } while (msg->moveAccum <= 0);
 
     ((Knife::Message::MessageTextRender *)msg->renderer)->clearField36();

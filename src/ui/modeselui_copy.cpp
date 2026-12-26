@@ -41,7 +41,7 @@ static inline void pushPosY(ModeSelUIView *self, s32 y) {
 
 s32 modeSelUIView_updateCopy(void *selfPtr) {
     ModeSelUIView *self = (ModeSelUIView *)selfPtr;
-    ModeSelIndexTable rows = data_020de7a8;
+    ModeSelIndexTable rows = modeSelCopyRowIds;
     s8 oldChoice = self->cursor;
     s32 i;
     s32 count;
@@ -52,10 +52,10 @@ s32 modeSelUIView_updateCopy(void *selfPtr) {
         pushPosY(self, CTRL->uiObjects[55].pos.y);
         pushPosY(self, CTRL->uiObjects[56].pos.y);
         CTRL->uiObjects[30].unk_02[1] = 1;
-        setPosPoint(&CTRL->uiObjects[55], &data_020de85c);
-        setPosPoint(&CTRL->uiObjects[56], &data_020de85c);
+        setPosPoint(&CTRL->uiObjects[55], &fileSelTitlePos);
+        setPosPoint(&CTRL->uiObjects[56], &fileSelTitlePos);
         setPosNow(&CTRL->uiObjects[30], sTopPanelPos[0] << 12, (sTopPanelPos[1] + sTopPanelHiddenY) << 12);
-        UIObject_movePos(&data_0217f57c, sTopPanelPos[0] << 12, sTopPanelPos[1] << 12,
+        UIObject_movePos(&modeSelCopyPanel, sTopPanelPos[0] << 12, sTopPanelPos[1] << 12,
                          sPanelMoveFrames, ANIMATION_CURVE_EASE_OUT);
         UIObject_movePos(&fileSelListPanel, sListPanelPos[0] << 12, sListPanelPos[1] << 12,
                          sPanelMoveFrames, ANIMATION_CURVE_EASE_OUT);
@@ -64,8 +64,8 @@ s32 modeSelUIView_updateCopy(void *selfPtr) {
         for (i = 0, count = 0; i < 3; i++) {
             if (fsFileCheck((u8)i) == 0) {
                 self->fileSlots[count] = i;
-                setPosNow(&fileSelUIObjects[rows.ids[i * 2]], data_020de92c[count].x << 12, data_020de92c[count].y << 12);
-                setPosNow(&fileSelUIObjects[rows.ids[i * 2 + 1]], data_020de92c[count].x << 12, data_020de92c[count].y << 12);
+                setPosNow(&fileSelUIObjects[rows.ids[i * 2]], fileSelRowPos[count].x << 12, fileSelRowPos[count].y << 12);
+                setPosNow(&fileSelUIObjects[rows.ids[i * 2 + 1]], fileSelRowPos[count].x << 12, fileSelRowPos[count].y << 12);
                 fileSelUIObjects[rows.ids[i * 2]].unk_02[1] = 1;
                 fileSelUIObjects[rows.ids[i * 2 + 1]].unk_02[1] = 1;
                 count++;
@@ -77,7 +77,7 @@ s32 modeSelUIView_updateCopy(void *selfPtr) {
         self->needsRedraw = 1;
         break;
     case 5:
-        if (UIObject_getDurationRatio(&data_0217f57c) == 0x1000) {
+        if (UIObject_getDurationRatio(&modeSelCopyPanel) == 0x1000) {
             switch (keysPressed) {
             case 0x40:
                 self->cursor--;
@@ -87,7 +87,7 @@ s32 modeSelUIView_updateCopy(void *selfPtr) {
                 break;
             case 2:
                 SoundReq(0x44);
-                UIObject_movePos(&data_0217f57c, sTopPanelPos[0] << 12, (sTopPanelPos[1] + sTopPanelHiddenY) << 12,
+                UIObject_movePos(&modeSelCopyPanel, sTopPanelPos[0] << 12, (sTopPanelPos[1] + sTopPanelHiddenY) << 12,
                                  sPanelLeaveFrames, ANIMATION_CURVE_EASE_IN);
                 UIObject_movePos(&fileSelListPanel, sListPanelPos[0] << 12, (sListPanelPos[1] + sListPanelHiddenY) << 12,
                                  sPanelLeaveFrames, ANIMATION_CURVE_EASE_IN);
@@ -115,8 +115,8 @@ s32 modeSelUIView_updateCopy(void *selfPtr) {
                 SoundReq(0x3d);
             }
             CTRL->uiObjects[3].durationFP = 0;
-            CTRL->uiObjects[3].pos.x = data_020de914[self->cursor][0] << 12;
-            CTRL->uiObjects[3].pos.y = data_020de918[self->cursor][0] << 12;
+            CTRL->uiObjects[3].pos.x = fileSelCursorPosX[self->cursor][0] << 12;
+            CTRL->uiObjects[3].pos.y = fileSelCursorPosY[self->cursor][0] << 12;
             fileSelUIViewCtrl_addOamEntry_0ad964(CTRL, 3);
         }
         break;
@@ -131,11 +131,11 @@ s32 modeSelUIView_updateCopy(void *selfPtr) {
             self->savedPosYCount--;
             CTRL->uiObjects[23].unk_02[1] = 1;
             CTRL->uiObjects[55].durationFP = 0;
-            CTRL->uiObjects[55].pos.x = data_020de85c.x << 12;
-            CTRL->uiObjects[55].pos.y = data_020de85c.y << 12;
+            CTRL->uiObjects[55].pos.x = fileSelTitlePos.x << 12;
+            CTRL->uiObjects[55].pos.y = fileSelTitlePos.y << 12;
             CTRL->uiObjects[56].durationFP = 0;
-            CTRL->uiObjects[56].pos.x = data_020de85c.x << 12;
-            CTRL->uiObjects[56].pos.y = data_020de85c.y << 12;
+            CTRL->uiObjects[56].pos.x = fileSelTitlePos.x << 12;
+            CTRL->uiObjects[56].pos.y = fileSelTitlePos.y << 12;
             FileSelUIView *parent = (FileSelUIView *)self->base.parent;
             basedUIView_pop_view(&parent->base);
             parent->isListHidden = 0;
@@ -148,7 +148,7 @@ s32 modeSelUIView_updateCopy(void *selfPtr) {
         }
         break;
     case 0xf:
-        if (UIObject_getDurationRatio(&data_0217f57c) == 0x1000) {
+        if (UIObject_getDurationRatio(&modeSelCopyPanel) == 0x1000) {
             UIObject_movePos(&fileSelListPanel, sListPanelPos[0] << 12, sListPanelPos[1] << 12,
                              sPanelMoveFrames, ANIMATION_CURVE_EASE_OUT);
             CTRL->uiObjects[56].pos.y = self->savedPosY[--self->savedPosYCount];

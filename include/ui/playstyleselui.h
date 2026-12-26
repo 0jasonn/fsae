@@ -12,7 +12,7 @@
 typedef struct PlayStyleSelUIView {
     /* 00 */ basedUIView base;
     /* 30 */ basedUIView *rootView; // data_0217e354 object, the root view
-    /* 34 */ basedUIView *secondView; // data_0217e498 object
+    /* 34 */ basedUIView *secondView; // playStyleGroupCreateView object
     /* 38 */ s32 entryCount;
     /* 3c */ u32 entries[8];
     /* 5c */ u8 timer;

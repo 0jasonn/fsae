@@ -18,9 +18,9 @@ void fileSelUIView_setupTextRender(FileSelUIView *self) {
     width = knife_GetFontStrWidth_04c2e0(0x84f, 0, (u8 *)KnifeApp_getInstance() + 0x1bc);
     half = (0x100 - width) / 2;
     column = half / 8;
-    cellBufferRef = &data_02180d9c.cells;
+    cellBufferRef = &fileSelBuffers.cells;
     for (i = 0; i < 3; i++) {
-        target = &data_02124bb4[i];
+        target = &viewTextTargets[i];
         if (fsFileCheck(i)) {
             target->msgId = 0x2328 + i;
             target->column = 8;
@@ -38,12 +38,12 @@ void fileSelUIView_setupTextRender(FileSelUIView *self) {
         }
         target->cellBase = *cellBufferRef + target->cellIndex * 0x20;
     }
-    *(s32 *)(data_02124c50 + 0x38) = *(s32 *)(data_021806f0 + 0x6ac);
+    *(s32 *)(viewTextSceneInfo + 0x38) = *(s32 *)(data_021806f0 + 0x6ac);
     getter = (u8 *)self;
     if (getter != NULL) {
         getter += 0x30;
     }
-    Knife::Message::SetupTextRenderer((const Knife::Message::TextRenderSceneInfo *)data_02124c50,
+    Knife::Message::SetupTextRenderer((const Knife::Message::TextRenderSceneInfo *)viewTextSceneInfo,
                                       (Knife::Message::Language)KnifeApp_getCurrentLanguage(KnifeApp_getInstance()),
                                       (Knife::Message::IExTextGetter *)getter);
     DC_FlushRange(*cellBufferRef + 0x6400, 0xa80);

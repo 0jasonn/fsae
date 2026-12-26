@@ -2,7 +2,7 @@
 #define KNIFE_SUBTASK_GAME_START_H
 
 // Game start subtask (subTask_game_start_*, 0x020c70ac to 0x020c75a4). Provisional names for the work block
-// that data_02186fdc points at (its storage is data_02186fe0, 0x6c bytes).
+// that gameStartWorkPtr points at (its storage is gameStartWork, 0x6c bytes).
 
 #include "engine/task_state.h"
 #include "engine/display_state.h"
@@ -21,20 +21,20 @@ typedef struct GameStartWork {
     /* 60 */ UIObject *cells; // cellCount objects
     /* 64 */ s8 cellCount;
     /* 65 */ s8 state; // 0 = running, 1 = manual selected, 2 = leaving to the opening
-    /* 66 */ u16 idleTimer; // frames without input, compared with data_021271a8
+    /* 66 */ u16 idleTimer; // frames without input, compared with gameStartIdleLimit
     /* 68 */ u8 *buffer600; // 0x600 bytes, sent to VRAM by subTaskSendScr
 } GameStartWork;
 
-// Work block at data_02186fe0, reached through the pointer data_02186fdc.
-extern GameStartWork data_02186fe0;
-extern GameStartWork *data_02186fdc;
+// Work block at gameStartWork, reached through the pointer gameStartWorkPtr.
+extern GameStartWork gameStartWork;
+extern GameStartWork *gameStartWorkPtr;
 
 // Positions of the game start screen (pixels) and its idle time
-extern const UIPos2 data_020df1c8; // cursor frame (object 3)
-extern const UIPos2 data_020df1d0; // first line (object 0)
-extern const UIPos2 data_020df1d8; // second line (object 1)
-extern const UIPos2 data_020df1e0; // end of the slide that takes the two lines off the screen
-extern const u32 data_021271a8;    // frames without input before the opening starts again
+extern const UIPos2 gameStartCursorPos; // cursor frame (object 3)
+extern const UIPos2 gameStartLine1Pos; // first line (object 0)
+extern const UIPos2 gameStartLine2Pos; // second line (object 1)
+extern const UIPos2 gameStartSlideEndPos; // end of the slide that takes the two lines off the screen
+extern const u32 gameStartIdleLimit;    // frames without input before the opening starts again
 
 // Object at the pointer subTaskWork (the OAM work block of the game over screen): the frame counter at +0x52c
 // and a second counter at +0x530 are cleared on entry to the start subtask.
@@ -49,11 +49,11 @@ void Vram_SetBankGroupB(u32 a);
 // Calls made by the ending and error subtasks (original signatures in original_names.tsv)
 
 // Function tables of the boot and terminate error screens (indexed by the byte at taskStep)
-extern VoidFunc data_021271cc[];
-extern u8 data_021271d4[]; // message screen block of the save data error screen (its first word is the screen buffer)
-extern VoidFunc data_0212720c[];
-extern u8 data_02127214[]; // the same block of the terminate information screen
-extern u32 data_021870b0;   // blink counter of disp_A_button
+extern VoidFunc bootErrorInfoFuncs[];
+extern u8 saveErrorMsgScreen[]; // message screen block of the save data error screen (its first word is the screen buffer)
+extern VoidFunc terminateInfoFuncs[];
+extern u8 terminateMsgScreen[]; // the same block of the terminate information screen
+extern u32 aButtonBlinkCount;   // blink counter of disp_A_button
 
 extern "C" {
 void Knife_Message_setPendingPtr(u32 a);

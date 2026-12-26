@@ -80,11 +80,11 @@ typedef void (*PaneSlotFn)(void *self, void *arg);
 typedef void (*PaneSlot3Fn)(void *self, void *ctx, void *delta);
 #define PANE_SLOT3(self, n) (((PaneSlot3Fn *)(*(void **)(self)))[n])
 
-extern u8 data_02126a60[];   // class info of Pane (returned by Pane_getClassInfo)
-extern u8 data_02126a88[];   // vtable of Pane
-extern u8 data_02126a98[];   // class info of Picture (returned by Picture_getClassInfo)
-extern u8 data_02126ac4[];   // vtable of Picture
-extern u8 data_02126b00[];   // vtable of Window
+extern u8 paneClassInfo[];   // class info of Pane (returned by Pane_getClassInfo)
+extern u8 paneVtable[];   // vtable of Pane
+extern u8 pictureClassInfo[];   // class info of Picture (returned by Picture_getClassInfo)
+extern u8 pictureVtable[];   // vtable of Picture
+extern u8 windowVtable[];   // vtable of Window
 
 // Shared functions used by the pane and window implementations.
 extern "C" Pane *Pane_init(Pane *self, const PaneSpec *spec, void *ctx);

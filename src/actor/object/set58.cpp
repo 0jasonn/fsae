@@ -197,8 +197,8 @@ void hane_init(Entity *e) {
     e->drawFlags.sortPriority = 1;
     e->spriteSettings.draw = 1;
     *(u32 *)&e->spriteSettings = (*(u32 *)&e->spriteSettings & ~0xc00) | 0x400;
-    data_0212c568->blendCnt = 0xf40;
-    data_0212c568->blendAlpha = 0x809;
+    displayStatePtr->blendCnt = 0xf40;
+    displayStatePtr->blendAlpha = 0x809;
     AllocAffineSlot(e);
     e->speed = 0x400;
     scrollArgs.data[0] = 0x400;

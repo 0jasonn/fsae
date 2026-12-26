@@ -3,8 +3,8 @@
 #include "types.h"
 #include "knife/comm/wm_work.h"
 #include "knife/comm/wm_connect_api.h"
+#include "knife/comm/wireless_names.h"
 
-extern char data_0211b284[];
 
 // WirelessManager callback at 0x02093a1c (invented name): on success the timer counts up, on error it is set to -999.
 void Knife_Comm_WirelessManager_callback_WM_StepTimer5(void *result) {

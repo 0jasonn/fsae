@@ -20,11 +20,11 @@
 
 // Counts down the tutorial save dialog and, when it ends, closes the dialog and starts the next phase
 void stagesel_save_tutorial_update(void) {
-    if ((s8)data_02171d58.tutorialActive == 0) {
+    if ((s8)sselObjTable.tutorialActive == 0) {
         return;
     }
-    data_02171d58.tutorialTimer = (u8)((s8)data_02171d58.tutorialTimer - 1);
-    if ((s8)data_02171d58.tutorialTimer != 0) {
+    sselObjTable.tutorialTimer = (u8)((s8)sselObjTable.tutorialTimer - 1);
+    if ((s8)sselObjTable.tutorialTimer != 0) {
         return;
     }
     stagesel_dialogDelete();
@@ -58,7 +58,7 @@ void stagesel_exit(void) {
         ZeldaFadeFinish();
         *(u16 *)0x05000000 = zero;
         mainPaletteBuffer[0] = zero;
-        gameState.stageNo = data_02116720[((u8 *)KnifeApp_getInstance())[0xcb0]];
+        gameState.stageNo = sselDialogParams[((u8 *)KnifeApp_getInstance())[0xcb0]];
         if (((u8 *)KnifeApp_getInstance())[0xcb0] == 0) {
             zero = 1;
         }

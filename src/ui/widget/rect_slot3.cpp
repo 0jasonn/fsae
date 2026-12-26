@@ -9,12 +9,12 @@ void RectSlot2_setFlag(void *self, s32 flag) {
     ((u8 *)self)[0x28] = (u8)flag;
 }
 
-// RectSlot3_init(self) (0x020bbb78, provisional name): RectObjLink_init, the vtable data_02126f60 and the word at +0x20
+// RectSlot3_init(self) (0x020bbb78, provisional name): RectObjLink_init, the vtable rectSlot3Vtable and the word at +0x20
 // cleared. Returns self.
 extern "C" void *RectSlot3_init(RectSlot3 *self);
 void *RectSlot3_init(RectSlot3 *self) {
     RectObjLink_init(self);
-    self->vtable = data_02126f60;
+    self->vtable = rectSlot3Vtable;
     self->text = 0;
     return self;
 }

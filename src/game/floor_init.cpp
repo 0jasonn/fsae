@@ -29,8 +29,8 @@
 typedef struct CellIdList {
     u16 ids[4];
 } CellIdList;
-extern const u16 data_020d7d74[4];
-extern const u8 data_02103cdc[];
+extern const u16 rewCellKinds[4];
+extern const u8 multiEventIconNos[];
 
 // FloorInit (0x0204cdd8): sets up a floor. Clears the per-floor state, loads the frame and its rooms, copies the tiles
 // that depend on the players, draws the cell kinds of the four players and rewrites the random cells and the iroyuka
@@ -63,7 +63,7 @@ void FloorInit(void) {
     for (i = 0; i < 5; i++) {
         areaInfoTables[i] = 0;
     }
-    data_0216f82c[0] = data_0216f82c[1] = data_0216f82c[2] = data_0216f82c[3] = 0;
+    floorPartCells[0] = floorPartCells[1] = floorPartCells[2] = floorPartCells[3] = 0;
     takara_resetFlags();
     if (gameState.continueFlag == 0) {
         parts_init();
@@ -72,14 +72,14 @@ void FloorInit(void) {
     MultiRoomSet();
     gameState.gameMode = gameState.active != 0 ? 4 : gameState.stageNo;
     if (floorUnk01 != 0) {
-        data_021348f4[drawBufferIndex] = 1;
+        bgScreenPageDirty[drawBufferIndex] = 1;
         func_0208309c();
         return;
     }
     for (i = 0; i < 4; i++) {
         if (multiEventTypes[i] != 0) {
             resource = KnifeApp_getZeldaResource_08ddcc(KnifeApp_getInstance(), 0xa3);
-            QueueDma(0x600c240 + (i << 6), resource + (data_02103cdc[multiEventTypes[i]] << 6), 0x40);
+            QueueDma(0x600c240 + (i << 6), resource + (multiEventIconNos[multiEventTypes[i]] << 6), 0x40);
         }
     }
     if (gameState.stageNo != 1) {
@@ -90,13 +90,13 @@ void FloorInit(void) {
     iroyukaIndex = iroyukaCount = 0;
     CellIdList ids = { { 0x176, 0x177, 0x178, 0x179 } };
     for (i = 0; i < gameState.playerCount; i++) {
-        data_0216f82c[i] = ids.ids[playerWork[i].paletteBits.color];
+        floorPartCells[i] = ids.ids[playerWork[i].paletteBits.color];
         ids.ids[playerWork[i].paletteBits.color] = 0;
     }
     for (i = gameState.playerCount; i < 4; i++) {
         for (j = 0; j < 4; j++) {
             if (ids.ids[j] != 0) {
-                data_0216f82c[i] = ids.ids[j];
+                floorPartCells[i] = ids.ids[j];
                 ids.ids[j] = 0;
                 break;
             }
@@ -126,14 +126,14 @@ void FloorInit(void) {
             kind2 = GetCellKind(cell2, 0x4000);
             if (kind2 >= 0x176 && kind2 <= 0x179) {
                 for (k = 0; k < 4; k++) {
-                    if (kind2 == data_020d7d74[k]) {
-                        RewCellOne(data_0216f82c[k], cell2, 0x4000);
+                    if (kind2 == rewCellKinds[k]) {
+                        RewCellOne(floorPartCells[k], cell2, 0x4000);
                     }
                 }
             }
             if ((u16)(kind2 - 0xf) < 4) {
-                data_0216f934[iroyukaCount].cell = kind2;
-                data_0216f934[iroyukaCount].flags = cell2;
+                iroyukaCells[iroyukaCount].cell = kind2;
+                iroyukaCells[iroyukaCount].flags = cell2;
                 iroyukaCount = iroyukaCount + 1;
                 if (kind2 - 0xf != localPlayerIndex) {
                     ret = GetActTile(cell2 - 0x40, 0x4000);
@@ -151,7 +151,7 @@ void FloorInit(void) {
     magic_takara(0);
     magic_takara(1);
     StopBlockPreProcess();
-    data_021348f4[drawBufferIndex] = 1;
+    bgScreenPageDirty[drawBufferIndex] = 1;
     func_0208309c();
 }
 
@@ -181,15 +181,15 @@ void UpdateIroyuka(void) {
     resource = KnifeApp_getZeldaResource_08ddcc(KnifeApp_getInstance(), 0xa4);
     index = (u8)(iroyukaIndex - 1);
     for (i = 0; i < iroyukaCount; i++) {
-        if (index != data_0216f934[i].cell - 0xf) {
-            ret = GetActTile(data_0216f934[i].flags - 0x40, 0x4000);
+        if (index != iroyukaCells[i].cell - 0xf) {
+            ret = GetActTile(iroyukaCells[i].flags - 0x40, 0x4000);
             if (ret == 0x43 || ret == 6) {
-                RewCellOne(0x13, data_0216f934[i].flags, 0x4000);
+                RewCellOne(0x13, iroyukaCells[i].flags, 0x4000);
             } else {
-                RewCellOne(0x14, data_0216f934[i].flags, 0x4000);
+                RewCellOne(0x14, iroyukaCells[i].flags, 0x4000);
             }
         } else {
-            RewCellOne(data_0216f934[i].cell, data_0216f934[i].flags, 0x4000);
+            RewCellOne(iroyukaCells[i].cell, iroyukaCells[i].flags, 0x4000);
         }
     }
     player = &playerWork[index];
@@ -214,7 +214,7 @@ void YouseiDemoLoad(void) {
         MultiEventSet((u16 *)GetInfoAdrs(0, 0), 0, 0, 0);
     }
     MultiRoomSet();
-    data_021348f4[drawBufferIndex] = 1;
+    bgScreenPageDirty[drawBufferIndex] = 1;
     func_0208309c();
 }
 
@@ -227,7 +227,7 @@ void StaffrollLoad(void) {
         MultiEventSet((u16 *)GetInfoAdrs(0, 0), 0, 0, 0);
     }
     MultiRoomSet();
-    data_021348f4[drawBufferIndex] = 1;
+    bgScreenPageDirty[drawBufferIndex] = 1;
     func_0208309c();
 }
 
@@ -260,15 +260,15 @@ void parts_init(void) {
     gameState.unk_49[0] = 0;
     for (; i < 0x40; i++) {
         u8 value = i;
-        data_021349e8[i] = value;
+        partOrder[i] = value;
         data_02134a28[i] = value;
     }
     if (gameState.stageNo != 5 && gameState.stageNo != 6) {
         for (i = 0x3f; i != 0; i--) {
             other = Random() % i;
-            swap = data_021349e8[i];
-            data_021349e8[i] = data_021349e8[other];
-            data_021349e8[other] = swap;
+            swap = partOrder[i];
+            partOrder[i] = partOrder[other];
+            partOrder[other] = swap;
         }
         for (i = 0x3f; i != 0; i--) {
             other = Random() % i;
@@ -283,8 +283,8 @@ void parts_init(void) {
             }
         }
     }
-    OSi_CpuClear32(0, data_0216f834, 0x80);
-    OSi_CpuClear32(0, data_0216f8b4, 0x80);
+    OSi_CpuClear32(0, partHistory, 0x80);
+    OSi_CpuClear32(0, pastPartHistory, 0x80);
     floorPartsFlags = 0;
 }
 
@@ -318,8 +318,8 @@ void takara_set(u8 *records, FRAME_INFO_ *frame, u8 kind) {
 }
 
 // Pairs of (key, value) u16 entries used by the single error checks
-extern const u16 data_02103cd4[];
-extern const u16 data_02103cd8[];
+extern const u16 singleErrorFramePairs[];
+extern const u16 singleErrorPartPairs[];
 
 // Adds entry to the recent list unless it is already there; returns 1 when it was added
 int historyCheck(void *entry) {
@@ -329,17 +329,17 @@ int historyCheck(void *entry) {
     i = 0;
     count = 0;
     do {
-        if (data_0216f834[i] == entry) {
+        if (partHistory[i] == entry) {
             return 0;
         }
-        if (data_0216f834[i] == 0) {
+        if (partHistory[i] == 0) {
             break;
         }
         i = (u8)(i + 1);
         count = (u8)(count + 1);
     } while (i < 0x20);
     if (count < 0x20) {
-        data_0216f834[count] = entry;
+        partHistory[count] = entry;
     }
     return 1;
 }
@@ -350,10 +350,10 @@ int pasthistoryCheck(void *entry) {
 
     i = 0;
     do {
-        if (data_0216f8b4[i] == entry) {
+        if (pastPartHistory[i] == entry) {
             return 0;
         }
-        if (data_0216f8b4[i] == 0) {
+        if (pastPartHistory[i] == 0) {
             return 1;
         }
         i = (u8)(i + 1);
@@ -366,7 +366,7 @@ int checkSingleErrorFrame(u8 frame, u16 value) {
     u32 i;
 
     for (i = 0; i < 2; i += 2) {
-        if (frame == data_02103cd4[i] && value == data_02103cd4[i + 1]) {
+        if (frame == singleErrorFramePairs[i] && value == singleErrorFramePairs[i + 1]) {
             return 0;
         }
     }
@@ -378,14 +378,14 @@ int checkSingleErrorParts(u8 part, u16 value) {
     u32 i;
 
     for (i = 0; i < 2; i += 2) {
-        if (part == data_02103cd8[i] && value == data_02103cd8[i + 1]) {
+        if (part == singleErrorPartPairs[i] && value == singleErrorPartPairs[i + 1]) {
             return 0;
         }
     }
     return 1;
 }
 
-// parts_select(frame, flags) (0x0204d950): walks the part order table (data_021349e8) with the cursor in game state byte
+// parts_select(frame, flags) (0x0204d950): walks the part order table (partOrder) with the cursor in game state byte
 // 0x4b until it finds a part of the current map level whose style bit (flags & 0x1f) is free and that is made for the
 // current player count, and which passes the history checks (the wireless mode skips the single-error test).
 PartRecord *parts_select(FRAME_INFO_ *frame, u32 flags) {
@@ -402,12 +402,12 @@ PartRecord *parts_select(FRAME_INFO_ *frame, u32 flags) {
         mode = gameState.savedMapLevel;
         styleBit = flags & 0x1f;
         while (TRUE) {
-            if (data_021349e8[gameState.unk_49[2]] >= data_02103d48[gameState.stageNo]) {
+            if (partOrder[gameState.unk_49[2]] >= partOrderLimits[gameState.stageNo]) {
                 do {
                     gameState.unk_49[2] = (gameState.unk_49[2] + 1) & 0x3f;
-                } while (data_021349e8[gameState.unk_49[2]] >= data_02103d48[gameState.stageNo]);
+                } while (partOrder[gameState.unk_49[2]] >= partOrderLimits[gameState.stageNo]);
             }
-            entry = &data_02103d88[gameState.stageNo][data_021349e8[gameState.unk_49[2]]];
+            entry = &partTables[gameState.stageNo][partOrder[gameState.unk_49[2]]];
             entryFlags = entry->flags;
             if (mode != entryFlags >> 30) {
                 continue;
@@ -426,10 +426,10 @@ PartRecord *parts_select(FRAME_INFO_ *frame, u32 flags) {
     while (TRUE) {
         cursor = (gameState.unk_49[2] + 1) & 0x3f;
         gameState.unk_49[2] = cursor;
-        if (data_021349e8[cursor] >= data_02103d48[gameState.stageNo]) {
+        if (partOrder[cursor] >= partOrderLimits[gameState.stageNo]) {
             continue;
         }
-        entry = &data_02103d88[gameState.stageNo][data_021349e8[cursor]];
+        entry = &partTables[gameState.stageNo][partOrder[cursor]];
         if (mapLevel != entry->flags >> 30) {
             continue;
         }
@@ -453,9 +453,9 @@ PartRecord *parts_select(FRAME_INFO_ *frame, u32 flags) {
     }
 }
 
-extern const u8 data_02103dc4[];
+extern const u8 mapLevelTable[];
 
-// Map level byte of the current stage: picks a row of data_02103dc4 by the stage counter and indexes it by a
+// Map level byte of the current stage: picks a row of mapLevelTable by the stage counter and indexes it by a
 // value computed from the game state
 u8 get_maplevel(void) {
     u32 value;
@@ -463,10 +463,10 @@ u8 get_maplevel(void) {
 
     if (gameState.stageNo == 2) {
         value = gameState.difficulty + 3;
-        row = data_02103dc4 + value * 8;
+        row = mapLevelTable + value * 8;
     } else {
         value = gameState.level - 1;
-        row = data_02103dc4 + value * 8;
+        row = mapLevelTable + value * 8;
     }
     return row[Random() & 7];
 }
@@ -482,7 +482,7 @@ void parts_set(FRAME_INFO_ *frame, u32 flags) {
     cursor = gameState.unk_49[2];
     if (gameState.continueFlag == 0) {
         for (i = 0; i < 0x20; i++) {
-            data_0216f8b4[i] = data_0216f834[i];
+            pastPartHistory[i] = partHistory[i];
         }
     }
     for (i = 0; i < frame->unk_02[0]; i++) {
@@ -512,7 +512,7 @@ u8 floorUnk01;
 u16 currentPartId;
 u32 iroyukaIndex;
 u32 iroyukaCount;
-u16 data_0216f82c[4];
-void *data_0216f834[0x20];
-void *data_0216f8b4[0x20];
-IroyukaCellEntry data_0216f934[0x80];
+u16 floorPartCells[4];
+void *partHistory[0x20];
+void *pastPartHistory[0x20];
+IroyukaCellEntry iroyukaCells[0x80];

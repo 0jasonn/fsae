@@ -7,17 +7,17 @@
 
 // effwk_add() (0x0209b79c): appends a zeroed entry to the table and returns it.
 EffWork *effwk_add(void) {
-    EffWork *work = (EffWork *)data_0217d190 + data_0217d18c;
+    EffWork *work = (EffWork *)effWorks + effCount;
 
     MI_CpuFill8(work, 0, 16);
-    data_0217d18c++;
+    effCount++;
     return work;
 }
 
 // effwk_del(EffWork*, long) (0x0209b7dc): moves the entries after index down over the removed one.
 void effwk_del(void *work, s32 index) {
-    MI_CpuCopy8(work, (u8 *)work + 0x10, (data_0217d18c - (index + 1)) << 4);
-    data_0217d18c--;
+    MI_CpuCopy8(work, (u8 *)work + 0x10, (effCount - (index + 1)) << 4);
+    effCount--;
 }
 
 // eff_cut_out(void*, long) (0x0209b810): cut out effect, removes the entry.

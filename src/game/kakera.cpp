@@ -6,7 +6,7 @@
 
 // Kakera HUD functions (module kakera). Original name from the debug build: kakera_write(unsigned char const*).
 
-extern u16 data_020cf842[];
+extern u16 kakeraPieceTiles[];
 
 // Writes four kakera tiles: each source byte selects a 6-halfword tile pattern, written as a 3 by 2 block into the
 // screen block of the current cockpit page (block at 0x1a8, rows 0x40 halfwords apart).
@@ -20,7 +20,7 @@ void kakera_write(const u8 *kakera) {
     count = 4;
     do {
         index = *kakera++;
-        pattern = data_020cf842 + index * 6;
+        pattern = kakeraPieceTiles + index * 6;
         dst[0] = pattern[0];
         dst[1] = pattern[1];
         dst[2] = pattern[2];

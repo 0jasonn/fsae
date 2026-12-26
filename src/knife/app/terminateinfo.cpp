@@ -15,7 +15,7 @@
 
 // TerminateInfoInfoTask() (0x020c8998): calls the terminate handler for the state byte at taskStep
 void TerminateInfoInfoTask(void) {
-    data_0212720c[taskStep]();
+    terminateInfoFuncs[taskStep]();
 }
 
 // terminateInfo_init() (0x020c89bc): sets up the screen of the terminate information: VRAM, objects, the palette
@@ -50,9 +50,9 @@ void terminateInfo_init(void) {
     GX_DispOn();
     *dispcnt = *dispcnt | 0x10000;
     app = (u8 *)KnifeApp_getInstance();
-    *(u8 **)((u8 *)data_0212720c + 0x3c) = app + 0x1bc;
-    MIi_CpuClear16(5, (void *)data_0212720c[2], 0x600);
-    knife_MakeMsgScreen(0x7f4, data_02127214);
+    *(u8 **)((u8 *)terminateInfoFuncs + 0x3c) = app + 0x1bc;
+    MIi_CpuClear16(5, (void *)terminateInfoFuncs[2], 0x600);
+    knife_MakeMsgScreen(0x7f4, terminateMsgScreen);
     app = (u8 *)KnifeApp_getInstance();
     ((Knife::Hud::HudManager *)(app + 0x1f8))->setStateOne();
     effectState.timer = 0xb4;

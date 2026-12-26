@@ -8,6 +8,7 @@
 #include "engine/player.h"
 #include "game/bganm_api.h"
 #include "engine/bg_buff.h"
+#include "engine/objwork.h"
 
 // Front check, moving blocks and doors: FrontCheck, FrontCheckAF, SetMoveBlockByKind, setmoveblock, openDoor.
 
@@ -191,7 +192,7 @@ int FrontCheck(Entity *e, PlayerData *player) {
 
 // FrontCheckAF (0x020233f0): works out the map cell in front of the actor (its position plus the offset pair for its
 // facing) and asks the kind of that cell. For kinds 0x27..0x29 (when the player is in special state 1) and for kind 0x3d
-// (when the animation has a frame and the player is not flagged) it adds a record to data_02134bb0. Returns TRUE only
+// (when the animation has a frame and the player is not flagged) it adds a record to shikakeRecords. Returns TRUE only
 // for kind 0x3d.
 BOOL FrontCheckAF(Entity *e, PlayerData *player) {
     u16 cell;
@@ -203,7 +204,7 @@ BOOL FrontCheckAF(Entity *e, PlayerData *player) {
 
     GetBgBuffAdrs(e->layer);
     pairIndex = e->animationState & 6;
-    offset = &data_020cd704[pairIndex];
+    offset = &frontCheckOffsets[pairIndex];
     cell = (u16)(((e->x.HALF.HI + offset[0] - mapState.originX) >> 4) |
                  (((e->y.HALF.HI + offset[1] - mapState.originY) >> 4) << 6));
     kind = GetActTileForCellKind(GetCellKind(cell, e->layer));
@@ -211,14 +212,14 @@ BOOL FrontCheckAF(Entity *e, PlayerData *player) {
     case 0x3d:
         if ((player->pushDirection & 0x80) == 0) {
             if (e->frame != 0) {
-                count = data_021348e4;
+                count = shikakeRecordCount;
                 if (count < 0x10) {
                     u32 *record;
                     word = (cell & 0xfff) | ((((player->pushDirection & 6) << 16) | 0x1000000) | (e->layer & 0xc000));
-                    record = &data_02134bb0[count * 2];
+                    record = &shikakeRecords[count * 2];
                     record[0] = word;
                     record[1] = (u32)e;
-                    data_021348e4 = count + 1;
+                    shikakeRecordCount = count + 1;
                 }
                 return TRUE;
             }
@@ -228,14 +229,14 @@ BOOL FrontCheckAF(Entity *e, PlayerData *player) {
     case 0x28:
     case 0x29:
         if (player->heldObject == 1) {
-            count = data_021348e4;
+            count = shikakeRecordCount;
             if (count < 0x10) {
                 u32 *record;
                 word = (cell & 0xfff) | ((((e->animationState & 6) << 16) | 0x2000000) | (e->layer & 0xc000));
-                record = &data_02134bb0[count * 2];
+                record = &shikakeRecords[count * 2];
                 record[0] = word;
                 record[1] = (u32)e;
-                data_021348e4 = count + 1;
+                shikakeRecordCount = count + 1;
             }
         }
         break;
@@ -272,7 +273,6 @@ void SetMoveBlockByKind(Entity *e, u8 mode, s32 kind, u16 cell) {
     }
 }
 
-extern u16 data_0213493c[4]; // cell of the block each player is pushing (0xffff none)
 
 // setmoveblock (0x02023608): player e pushes a block from the cell `cell` in direction `mode`. If the cell it moves to
 // is free (or a floor-like cell), no other player pushes that cell and a free object exists, an object of kind 6, id 7
@@ -293,7 +293,7 @@ void setmoveblock(Entity *e, u16 cell, u8 mode) {
         return;
     }
     for (i = 0; i < 4; i++) {
-        if (cell == data_0213493c[i]) {
+        if (cell == playerPushCells[i]) {
             return;
         }
     }
@@ -316,10 +316,10 @@ void setmoveblock(Entity *e, u16 cell, u8 mode) {
     e->y.HALF.LO = 0;
     e->direction = mode;
     Set1BlockOshiYoyaku(target, e->layer);
-    data_0213493c[e->type] = cell;
+    playerPushCells[e->type] = cell;
 }
 
-extern s16 data_020cd6e4[];                      // x / y offset pairs indexed by (type2 & 3)
+extern s16 doorSpawnOffsets[];                      // x / y offset pairs indexed by (type2 & 3)
 
 // Fields of the door object that openDoor sets.
 typedef struct Vars_OpenDoor {
@@ -341,8 +341,8 @@ void openDoor(Entity *e, PlayerData *pl, BG_BUFF_ *bg) {
     door->objKind = 6;
     door->objId = 8;
     door->type2 = (pl->pushDirection >> 1) | 0x80;
-    door->x.HALF.HI = e->x.HALF.HI + data_020cd6e4[(door->type2 & 3) * 2];
-    door->y.HALF.HI = e->y.HALF.HI + data_020cd6e4[(door->type2 & 3) * 2 + 1];
+    door->x.HALF.HI = e->x.HALF.HI + doorSpawnOffsets[(door->type2 & 3) * 2];
+    door->y.HALF.HI = e->y.HALF.HI + doorSpawnOffsets[(door->type2 & 3) * 2 + 1];
     VARS(Vars_OpenDoor, door)->openPhase = 2;
     cell = ((door->x.HALF.HI - mapState.originX) >> 4) | (((door->y.HALF.HI - mapState.originY) >> 4) << 6);
     ((u16 *)bg)[cell + 2] = 0;

@@ -39,8 +39,8 @@ BOOL Knife_Single_SinglePlay_UpdateTruck(void *self, SpWorkPair *pair) {
                 index = entity->animationState >> 1;
                 s16 y = entity->y.HALF.HI;
                 s16 x = entity->x.HALF.HI;
-                s32 dy = data_0211b2e4[index * 2 + 1];
-                s32 dx = data_0211b2e4[index * 2];
+                s32 dy = singlePlayTruckOffsets[index * 2 + 1];
+                s32 dx = singlePlayTruckOffsets[index * 2];
                 s32 ny = y + dy;
                 s32 nx = x + dx;
                 pair->targetX = nx;

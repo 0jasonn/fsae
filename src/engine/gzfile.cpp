@@ -9,15 +9,15 @@
 // Module gzfile: GzFile_open, GzFile_close, GzFile_getLength, GzFile_read.
 
 extern "C" {
-extern u32 data_021770a0; // set once the file system is initialised
+extern u32 gzFileSystemReady; // set once the file system is initialised
 }
 
 // GzFile_open (0x0208dfc8): initialises the file system once, then opens the file at path; 1 when found.
 s32 GzFile_open(void *file, const char *path) {
     s32 packetSize;
 
-    if (data_021770a0 == 0) {
-        data_021770a0 = 1;
+    if (gzFileSystemReady == 0) {
+        gzFileSystemReady = 1;
         FS_Init(0xffffffff);
         packetSize = WBT_SetPacketSize(0, 0);
         WBT_SetPacketSize(GlobalAlloc(packetSize), packetSize);

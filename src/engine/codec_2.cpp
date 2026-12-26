@@ -3,7 +3,7 @@
 #include "types.h"
 #include "engine/codec.h"
 
-// Dispatches one byte store through the codec record (data_020df74c[2]).
+// Dispatches one byte store through the codec record (codecList[2]).
 s32 Codec_StoreChar(u8 *target, s32 value) {
-    return data_020df74c[2]->store(target, value);
+    return codecList[2]->store(target, value);
 }

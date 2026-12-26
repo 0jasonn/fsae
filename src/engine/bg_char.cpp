@@ -6,7 +6,6 @@
 
 extern "C" void BgRect_ClipCopy(u8 *dstVram, BgLoadInfo *src, s32 srcX, s32 srcY, s32 dstX, s32 dstY, s32 dstWidth,
                                 s32 dstHeight, s32 width, s32 height);
-extern "C" u16 *data_020df1a4[];
 extern "C" s32 OamRing_dmaNo;
 
 // BgChar_Load (provisional name): copies the character data to the character base of the BG of the screen (screen 0..3 main
@@ -31,7 +30,7 @@ void BgChar_Load(s32 screen, BgCharData *charData, BgCharRect *rect) {
     }
     DC_FlushRange(charData->data, charData->size);
     size = charData->size;
-    bgCnt = *data_020df1a4[screen];
+    bgCnt = *bgCntRegs[screen];
     src = charData->data;
     charBlock = (bgCnt & 0x3c) >> 2;
     if (screen > 3) {
@@ -66,7 +65,7 @@ void BgScreen_Load(s32 screen, BgLoadInfo *info) {
     s32 sizeW;
     s32 sizeH;
 
-    bgCnt = *data_020df1a4[screen];
+    bgCnt = *bgCntRegs[screen];
     screenBlock = (bgCnt & 0x1f00) >> 8;
     if (screen > 3) {
         vramBase = 0x06200000;

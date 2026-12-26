@@ -8,6 +8,7 @@
 #include "game/ending.h"
 #include "engine/obj_list.h"
 #include "engine/random.h"
+#include "game/marker.h"
 
 extern "C" {
 void MultiWorkInit(void);
@@ -16,7 +17,7 @@ void MultiWorkInit(void);
 // Packed 2-bit fields: the status word of comWork.recv[] (ComPacketBits)
 typedef struct MultiFlagWord { u32 b0 : 2; u32 b2 : 2; u32 b4 : 2; u32 b6 : 2; } MultiFlagWord;
 
-// Saved multiplay record (data_0212c5ec, 0x2c bytes): a copy of the per-player parts of gameState.
+// Saved multiplay record (multiSaveBlock, 0x2c bytes): a copy of the per-player parts of gameState.
 typedef struct MultiSaveBlock {
     /* 00 */ u32 score;             // gameState.score
     /* 04 */ u32 counters[4];       // gameState.playerCounters
@@ -28,11 +29,10 @@ typedef struct MultiSaveBlock {
     /* 28 */ u8 unk_50;             // copy of gameState.unk_50[0]
     /* 29 */ u8 unk_29[3];
 } MultiSaveBlock;
-extern MultiSaveBlock data_0212c5ec;
+extern MultiSaveBlock multiSaveBlock;
 
 #include "engine/data_0212c540.h"
-extern u32 data_0212c54c;
-extern u32 data_0212c558;
+extern u32 affineSlotUsedMask;
 #include "engine/cockpit_state.h"
 
 void StopBlockInit(void);
@@ -47,7 +47,7 @@ extern "C" {
 void CalcHeartLevel(void);
 }
 
-extern u8 data_0216efa8;                    // makemap state byte
+extern u8 makemapState;                    // makemap state byte
 #include "engine/frame_counter.h"
 #include "engine/key_ring.h"
 #include "game/keyread.h"

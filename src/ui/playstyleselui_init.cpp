@@ -21,18 +21,18 @@ inline void *operator new(size_t, void *storage) throw() {
 // playStyleSelUIView initialize: constructs the two static child views once, initialises the base view and sets the
 // root and second views
 void playStyleSelUIView_initialize(PlayStyleSelUIView *self) {
-    if ((data_0217e2d4.playStyleRoot & 1) == 0) {
-        ::new (&data_0217e2d4.playStyleBase) basedUIView;
-        data_0217e2d4.playStyleRoot |= 1;
+    if ((uiViewGuards.playStyleRoot & 1) == 0) {
+        ::new (&uiViewGuards.playStyleBase) basedUIView;
+        uiViewGuards.playStyleRoot |= 1;
     }
-    if ((data_0217e2d4.playStyleChild & 1) == 0) {
-        ::new (&data_0217e498) groupCreateUIView;
-        data_0217e2d4.playStyleChild |= 1;
+    if ((uiViewGuards.playStyleChild & 1) == 0) {
+        ::new (&playStyleGroupCreateView) groupCreateUIView;
+        uiViewGuards.playStyleChild |= 1;
     }
     basedUIView_initialize(&self->base);
     self->base.viewId = 2;
-    self->rootView = &data_0217e2d4.playStyleBase;
-    self->secondView = &data_0217e498;
+    self->rootView = &uiViewGuards.playStyleBase;
+    self->secondView = &playStyleGroupCreateView;
     self->rootView->vfunc0();
     self->secondView->vfunc0();
     basedUIView_setRootView(&self->base, self->rootView);
@@ -43,7 +43,7 @@ void playStyleSelUIView_initialize(PlayStyleSelUIView *self) {
 // playStyleSelUIView viewWillApper (0x020aac30): a pending selection with code 3 or 4 pushes the second view and returns;
 // otherwise the pending flag clears, the saved entry is popped (or state cleared), and the title dialog is shown
 void playStyleSelUIView_viewWillApper(PlayStyleSelUIView *self) {
-    u8 *pending = &data_0217d30c;
+    u8 *pending = &menuReturnFlag;
     s32 isEmpty;
 
     if (*pending != 0) {

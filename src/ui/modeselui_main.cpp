@@ -49,7 +49,7 @@ s32 modeSelUIView_updateMain(void *arg) {
                 setObjectVisible(getCtrlObject(CTRL, (u8)j), 0);
             }
         }
-        if (UIObject_getDurationRatio(&data_0217eef4) != 0x1000) {
+        if (UIObject_getDurationRatio(&modeSelButtonObject) != 0x1000) {
             fileSelUIViewCtrl_addOamEntry_0ad964(CTRL, rowsA.ids[1]);
             fileSelUIViewCtrl_addOamEntry_0ad964(CTRL, rowsA.ids[3]);
             fileSelUIViewCtrl_addOamEntry_0ad964(CTRL, rowsA.ids[5]);
@@ -151,12 +151,12 @@ s32 modeSelUIView_updateMain(void *arg) {
         }
         break;
     case 10:
-        if (UIObject_getDurationRatio(&data_0217eef4) == 0x1000) {
+        if (UIObject_getDurationRatio(&modeSelButtonObject) == 0x1000) {
             result = 5;
         }
         break;
     case 0x14:
-        if (UIObject_getDurationRatio(&data_0217eef4) == 0x1000) {
+        if (UIObject_getDurationRatio(&modeSelButtonObject) == 0x1000) {
             result = 4;
         }
         break;

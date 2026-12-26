@@ -21,7 +21,7 @@ void set2e_init(Entity *e) {
 
     if (e->type == 0) {
         e->spriteSettings.draw = 1;
-        player = data_0212c53c;
+        player = localPlayerWork;
         if (KnifeApp_isWirelessMode(KnifeApp_getInstance()) == 0) {
             player = &playerWork[*Knife_Single_SinglePlay_GetInstance()];
         }

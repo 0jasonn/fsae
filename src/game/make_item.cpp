@@ -15,7 +15,7 @@ void make_item_color(void) {
     if (colorIndex == 7) {
         colorIndex = (cockpitState.itemState == 2) ? 4 : 7;
     }
-    data_0212c4a0.entries[0].tileWord = (data_0212c4a0.entries[0].tileWord & ~0xf000) | (((u32)data_020cf81c[colorIndex] << 28) >> 16);
+    cockpitObj.entries[0].tileWord = (cockpitObj.entries[0].tileWord & ~0xf000) | (((u32)itemPaletteNos[colorIndex] << 28) >> 16);
 }
 
 // make_item_color_2p (0x02027a64): the same for the second player's item, bytes +0x2c and +0x2d, word at +0x14.
@@ -26,7 +26,7 @@ void make_item_color_2p(void) {
     if (colorIndex == 7) {
         colorIndex = (cockpitState.itemState2p == 2) ? 4 : 7;
     }
-    data_0212c4a0.entries[1].tileWord = (data_0212c4a0.entries[1].tileWord & ~0xf000) | (((u32)data_020cf81c[colorIndex] << 28) >> 16);
+    cockpitObj.entries[1].tileWord = (cockpitObj.entries[1].tileWord & ~0xf000) | (((u32)itemPaletteNos[colorIndex] << 28) >> 16);
 }
 
 // make_item_char (0x02027ab8): when the item index at +0xc is not 0, copies 0x80 bytes of item graphics to 0x06405d00.
@@ -45,7 +45,7 @@ void make_item_char(void) {
     } else {
         graphics = KnifeApp_getZeldaResource_08ddcc(KnifeApp_getInstance(), 0xa1);
     }
-    QueueDma(0x6405d00, graphics + *data_020f253c[cockpitState.item], 0x80);
+    QueueDma(0x6405d00, graphics + *itemGfxOffsets[cockpitState.item], 0x80);
 }
 
 // make_item_char_2p (0x02027b44): the same for the second player, index at +0x2c, destination 0x06405d80.
@@ -62,5 +62,5 @@ void make_item_char_2p(void) {
     } else {
         graphics = KnifeApp_getZeldaResource_08ddcc(KnifeApp_getInstance(), 0xa1);
     }
-    QueueDma(0x6405d80, graphics + *data_020f253c[cockpitState.item2p], 0x80);
+    QueueDma(0x6405d80, graphics + *itemGfxOffsets[cockpitState.item2p], 0x80);
 }

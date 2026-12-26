@@ -69,7 +69,7 @@ void fileSelUIView_updateFileselScreen(FileSelUIView *self) {
     for (slot = 0; slot < 3; slot++) {
         MI_CpuFill8(values, 0, sizeof(values));
         if (fsFileCheck(slot)) {
-            data_02124bb4[slot].msgId = slot + 0x2328;
+            viewTextTargets[slot].msgId = slot + 0x2328;
             top = slot * 6 + 4;
             set_bg_char_16_16(screenResources.work->bgBuffer, 0x13, top, 3, 0x78);
             set_bg_char_8_8(screenResources.work->bgBuffer, 0x15, slot * 6 + 5, 1, 0x55);

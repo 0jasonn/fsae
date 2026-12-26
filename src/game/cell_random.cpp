@@ -10,13 +10,13 @@
 //   random_baneyuka_set
 
 // Cell table of the baneyuka random set
-extern const u16 data_020d7d92[];
+extern const u16 baneyukaCellTable[];
 
 // Places the baneyuka tile at the cell of key, in layer 0 or 0x20 (picked at random)
 void random_baneyuka_set(u16 key, u16 index) {
     s32 cell;
 
-    cell = SearchCellTbl(data_020d7d92, key);
+    cell = SearchCellTbl(baneyukaCellTable, key);
     if (cell == 0xffff) {
         return;
     }

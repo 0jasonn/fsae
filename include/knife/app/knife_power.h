@@ -6,7 +6,7 @@
 namespace Knife {
 
 // Knife::PowerManager (0x0c bytes plus the vtable pointer): keeps the screen power and sleep-lock state of the
-// game. The vtable (data_021271c4) has two slots, the complete and the deleting destructor.
+// game. The vtable (Knife_PowerManager_vtable) has two slots, the complete and the deleting destructor.
 class PowerManager {
 public:
     PowerManager(void);

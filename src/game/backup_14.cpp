@@ -43,7 +43,7 @@ s32 Knife_WriteToMedia(u8 slot, const u32 *data) {
 //   0x02056998 Knife_InitialSaveFile (original name)
 
 void Knife_InitialSaveFile(u8 slot) {
-    const u8 *name = data_020d8524;
+    const u8 *name = initialSaveHeader;
     const SaveEepInfo *info;
 
     if ((slot & 0xc0) != 0) {

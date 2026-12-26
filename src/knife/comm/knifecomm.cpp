@@ -23,15 +23,15 @@ typedef struct KnifeGroupWord {
 } KnifeGroupWord;
 
 // Lookup tables in rodata: one row of four values per group type (the type is bits 4-6 of the group word)
-extern const s32 data_020deac8[][4];
-extern const s32 data_020deb28[][4];
+extern const s32 playerNoByAidTable[][4];
+extern const s32 aidByPlayerNoTable[][4];
 
 // Knife::Comm::GetPlayerNoByAID (0x020ae318): player number of an AID in the group
 s32 Knife_Comm_GetPlayerNoByAID(s32 aid, const void *groupInfo) {
     u32 groupType;
 
     groupType = ((u32 *)groupInfo)[0] << 25 >> 29;
-    return data_020deac8[groupType][aid];
+    return playerNoByAidTable[groupType][aid];
 }
 
 // Knife::Comm::GetAIDByPlayerNo (0x020ae338): AID of a player number in the group
@@ -39,7 +39,7 @@ s32 Knife_Comm_GetAIDByPlayerNo(s32 playerNo, const void *groupInfo) {
     u32 groupType;
 
     groupType = ((u32 *)groupInfo)[0] << 25 >> 29;
-    return data_020deb28[groupType][playerNo];
+    return aidByPlayerNoTable[groupType][playerNo];
 }
 
 // Knife_Comm_setPlayerBit (0x020ae358): with playerNo 0 resets the group word to the single player mask 1, type 0;

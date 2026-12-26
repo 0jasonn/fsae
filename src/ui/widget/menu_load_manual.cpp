@@ -4,9 +4,9 @@
 #include "ui/widget/menu.h"
 
 // Two-letter language codes ("ja", "en", ...) indexed by OsOwnerInfo.language
-extern const u16 data_020df004[];
+extern const u16 menuLangCodes[];
 // The resource path "langs"
-extern const char data_02127180[];
+extern const char menuLangListName[];
 
 // The archive resource objects embedded in the menu at +0x403f8 and +0x40500 (vtable of data_02126bb4). Only declared
 // (never defined) so no vtable is emitted.
@@ -35,10 +35,10 @@ void Menu_LoadManual(void *menu, s32 lang) {
 
     if (lang == 0) {
         OS_GetOwnerInfoEx(&ownerInfo);
-        lang = data_020df004[ownerInfo.language];
+        lang = menuLangCodes[ownerInfo.language];
     }
-    if (((ArcResource *)((u8 *)menu + 0x40500))->mount(0x6e746d63, lang, (const char *)data_02127178) == NULL) {
-        Menu_FindLangTable(&entry, (void *)data_02127180, (u8 *)menu + 0x40500);
+    if (((ArcResource *)((u8 *)menu + 0x40500))->mount(0x6e746d63, lang, (const char *)menuManualListName) == NULL) {
+        Menu_FindLangTable(&entry, (void *)menuLangListName, (u8 *)menu + 0x40500);
         lang = entry.codes[0];
     }
     ((ArcResource *)((u8 *)menu + 0x40500))->setLanguage(lang);

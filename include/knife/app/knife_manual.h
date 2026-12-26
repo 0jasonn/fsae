@@ -8,7 +8,7 @@
 #include "engine/functions.h"
 #include "ui/widget/menu.h"
 
-// Global object of the Knife manual mode (the menu wrapper at data_0218704c): a pointer at +0x14, three block
+// Global object of the Knife manual mode (the menu wrapper at knifeManual): a pointer at +0x14, three block
 // pointers at +0x18 and a flag byte at +0x3c. Size 0x40 (cleared by Knife::i_postprocManual).
 typedef struct KnifeManual {
     /* 00 */ u8 unk_00[0x14];
@@ -18,10 +18,10 @@ typedef struct KnifeManual {
     /* 3c */ u8 flag3c;
 } KnifeManual;
 
-extern KnifeManual data_0218704c;
+extern KnifeManual knifeManual;
 extern u8 data_02187050[];
 extern u8 data_02187070[];
-extern s32 data_0212c524;
+extern s32 mainMasterBrightness;
 
 s32 Knife_CheckIndexed(s32 a);
 
@@ -54,7 +54,7 @@ s32 runManual(void);
 }
 
 #include "sdk/tp/tp.h"
-extern s32 data_0212c524;               // master brightness value written to MASTER_BRIGHT by DispCtrlSet
-extern TpCalibrateParam data_0212c57c;    // touch panel calibration read at boot
+extern s32 mainMasterBrightness;               // master brightness value written to MASTER_BRIGHT by DispCtrlSet
+extern TpCalibrateParam tpCalibrateParam;    // touch panel calibration read at boot
 
 #endif

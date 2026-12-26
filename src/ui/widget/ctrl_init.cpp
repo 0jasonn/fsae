@@ -8,12 +8,12 @@
 // ctrl_init: functions Ctrl_initA (0x020bc0e4) and Ctrl_initB (0x020bc170), provisional names. They differ in the
 // clear flag, the final mode and the three data tables.
 
-extern u8 data_02127050[];
-extern u8 data_0212706c[];
-extern u8 data_02127088[];
-extern u8 data_021270a4[];
-extern u8 data_021270c8[];
-extern u8 data_021270ec[];
+extern u8 ctrlMainCellPath[];
+extern u8 ctrlMainAnimPath[];
+extern u8 ctrlMainCharPath[];
+extern u8 ctrlSubCellPath[];
+extern u8 ctrlSubAnimPath[];
+extern u8 ctrlSubCharPath[];
 
 extern "C" void *Ctrl_findEntryA(void *self, void *id);
 extern "C" void *Ctrl_findEntryB(void *self, void *id);
@@ -36,9 +36,9 @@ void Ctrl_initA(void *selfv, void *arg) {
 
     self->arg = arg;
     OamRing_Alloc((OamRing *)((u8 *)self + 0x2c18), 0, 0x80, 0);
-    self->entryA = Ctrl_findEntryA((u8 *)self + 0xc, data_02127050);
-    self->entryB = Ctrl_findEntryB((u8 *)self + 0x10, data_0212706c);
-    Ctrl_findEntryC(&record, data_02127088);
+    self->entryA = Ctrl_findEntryA((u8 *)self + 0xc, ctrlMainCellPath);
+    self->entryB = Ctrl_findEntryB((u8 *)self + 0x10, ctrlMainAnimPath);
+    Ctrl_findEntryC(&record, ctrlMainCharPath);
     Slots_ClearThree(slots);
     ObjChar_Load(record, 0, 1, slots);
 }
@@ -51,9 +51,9 @@ void Ctrl_initB(void *selfv, void *arg) {
 
     self->arg = arg;
     OamRing_Alloc((OamRing *)((u8 *)self + 0x2c18), 0, 0x80, 1);
-    self->entryA = Ctrl_findEntryA((u8 *)self + 0xc, data_021270a4);
-    self->entryB = Ctrl_findEntryB((u8 *)self + 0x10, data_021270c8);
-    Ctrl_findEntryC(&record, data_021270ec);
+    self->entryA = Ctrl_findEntryA((u8 *)self + 0xc, ctrlSubCellPath);
+    self->entryB = Ctrl_findEntryB((u8 *)self + 0x10, ctrlSubAnimPath);
+    Ctrl_findEntryC(&record, ctrlSubCharPath);
     Slots_ClearThree(slots);
     ObjChar_Load(record, 0, 2, slots);
 }

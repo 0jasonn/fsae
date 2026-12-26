@@ -18,7 +18,7 @@ extern "C" Knife::Hud::HudManager *Knife_Hud_HudManager_dtor_HudManager_09e054(K
 Knife::Hud::HudManager *Knife_Hud_HudManager_ctor(Knife::Hud::HudManager *self) {
     KnifeHudVars *v = (KnifeHudVars *)self;
 
-    v->vtbl = data_0211c6e8;
+    v->vtbl = Knife_HudManager_vtable;
     Frame_LoopC7b8(&v->interp, 2, sizeof(KnifeHudInterp), (void *)Knife_Interp_VecFx32__Interp, (void *)Knife_Interp_VecFx32_emptyDtor);
     Frame_LoopC7b8(&v->statusUp, 4, sizeof(KnifeHudStatusUpMarker), (void *)Knife_Hud_HudManager_StatusUpMarker_StatusUpMarker, (void *)Knife_Hud_HudManager_StatusUpMarker_emptyDtor);
     self->finalize();
@@ -27,7 +27,7 @@ Knife::Hud::HudManager *Knife_Hud_HudManager_ctor(Knife::Hud::HudManager *self) 
 
 // Knife::Interp<VecFx32>::Interp() (0x0209dfc4): vtable, no time and no function
 void Knife_Interp_VecFx32__Interp(KnifeHudInterp *self) {
-    self->vtbl = data_0211c6f8;
+    self->vtbl = Knife_InterpVecFx32_vtable;
     self->t = 0;
     self->fn = NULL;
 }
@@ -38,7 +38,7 @@ void Knife_Interp_VecFx32_emptyDtor(void *self) {
 
 // StatusUpMarker::StatusUpMarker() (0x0209dfe4): its interpolation (vtable, no time, no function)
 void Knife_Hud_HudManager_StatusUpMarker_StatusUpMarker(KnifeHudStatusUpMarker *self) {
-    self->interp.vtbl = data_0211c6f8;
+    self->interp.vtbl = Knife_InterpVecFx32_vtable;
     self->interp.t = 0;
     self->interp.fn = NULL;
 }
@@ -51,7 +51,7 @@ void Knife_Hud_HudManager_StatusUpMarker_emptyDtor(void *self) {
 Knife::Hud::HudManager *Knife_Hud_HudManager_dtor_HudManager_09e004(Knife::Hud::HudManager *self) {
     KnifeHudVars *v = (KnifeHudVars *)self;
 
-    v->vtbl = data_0211c6e8;
+    v->vtbl = Knife_HudManager_vtable;
     self->finalize();
     Frame_LoopC868(&v->statusUp, 4, sizeof(KnifeHudStatusUpMarker), (void *)Knife_Hud_HudManager_StatusUpMarker_emptyDtor);
     Frame_LoopC868(&v->interp, 2, sizeof(KnifeHudInterp), (void *)Knife_Interp_VecFx32_emptyDtor);
@@ -62,7 +62,7 @@ Knife::Hud::HudManager *Knife_Hud_HudManager_dtor_HudManager_09e004(Knife::Hud::
 Knife::Hud::HudManager *Knife_Hud_HudManager_dtor_HudManager_09e054(Knife::Hud::HudManager *self) {
     KnifeHudVars *v = (KnifeHudVars *)self;
 
-    v->vtbl = data_0211c6e8;
+    v->vtbl = Knife_HudManager_vtable;
     self->finalize();
     Frame_LoopC868(&v->statusUp, 4, sizeof(KnifeHudStatusUpMarker), (void *)Knife_Hud_HudManager_StatusUpMarker_emptyDtor);
     Frame_LoopC868(&v->interp, 2, sizeof(KnifeHudInterp), (void *)Knife_Interp_VecFx32_emptyDtor);
@@ -86,7 +86,7 @@ void HudManager::initialize(void) {
 // call animations, the game-over state and the record table
 void HudManager::finalize(void) {
     KnifeHudVars *v = (KnifeHudVars *)this;
-    KnifeHudInterpInit init = data_020ddd44;
+    KnifeHudInterpInit init = knifeHudInterpInit;
     s32 i;
 
     v->activePlayer = 0xff;

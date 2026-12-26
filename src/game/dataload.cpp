@@ -9,7 +9,7 @@ extern "C" void MI_UncompressLZ16(const void *src, void *dst, u32 flags); // fla
 
 // Functions in this file (module dataload, original names from the debug build): DataLoad (DataLoad(unsigned short))
 //
-// The entry list at data_0210392c[index] holds 12-byte entries {key, dest, flags}. The key carries the resource id in
+// The entry list at dataLoadLists[index] holds 12-byte entries {key, dest, flags}. The key carries the resource id in
 // its low 24 bits and the kind in bits 24..27; bit 31 of flags marks LZ compressed data, and bit 7 of the key's high
 // byte continues the list. Kinds 10..15 are tested against the flag byte languageIndex.
 
@@ -19,13 +19,13 @@ typedef struct DataLoadEntry {
     u32 flags;
 } DataLoadEntry;
 
-extern const u32 data_0210392c[];
-extern const u16 data_020cf924[];
-extern const u16 data_020cf948[];
+extern const u32 dataLoadLists[];
+extern const u16 dataLoadThemeIdTable[];
+extern const u16 dataLoadThemeIdTableHigh[];
 
 // DataLoad (0x02029fe8)
 void DataLoad(u16 index) {
-    DataLoadEntry *entry = (DataLoadEntry *)data_0210392c[index];
+    DataLoadEntry *entry = (DataLoadEntry *)dataLoadLists[index];
     u32 kind;
     u32 send;
     u32 id;
@@ -69,13 +69,13 @@ void DataLoad(u16 index) {
             state = gameState.themeNo;
             if (state >= 6) {
                 for (row = 0; row < 0x19; row += 5) {
-                    if (id == data_020cf948[row]) {
-                        id = data_020cf948[row + state - 5];
+                    if (id == dataLoadThemeIdTableHigh[row]) {
+                        id = dataLoadThemeIdTableHigh[row + state - 5];
                         break;
                     }
                 }
             } else {
-                id = GetResTranslateID((u16)id, data_020cf924, 3);
+                id = GetResTranslateID((u16)id, dataLoadThemeIdTable, 3);
             }
             app = KnifeApp_getInstance();
             src = KnifeApp_getZeldaResource_08dde0(app, (s32 *)&size, id);

@@ -3,14 +3,14 @@
 #include "game/eff.h"
 #include "knife/subtask/subtask_init.h"
 
-// subTaskEffect() (0x0209bad8): runs every effect in the table at data_0217d190 (count in data_0217d18c). An effect
+// subTaskEffect() (0x0209bad8): runs every effect in the table at effWorks (count in effCount). An effect
 // that finishes (its step returns non-zero) has removed itself, so the index only advances while the result is 0.
 void subTaskEffect(void) {
     s32 done = 0;
     s32 index = 0;
 
-    if (data_0217d18c > 0) {
-        EffWork *table = (EffWork *)data_0217d190;
+    if (effCount > 0) {
+        EffWork *table = (EffWork *)effWorks;
 
         do {
             EffWork *work = &table[index];
@@ -45,6 +45,6 @@ void subTaskEffect(void) {
             if (done == 0) {
                 index++;
             }
-        } while (index < data_0217d18c);
+        } while (index < effCount);
     }
 }

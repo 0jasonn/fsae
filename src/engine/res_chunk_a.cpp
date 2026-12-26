@@ -3,12 +3,12 @@
 #include "engine/res_chunk_a_api.h"
 #include "engine/res_chunk_d_api.h"
 
-extern "C" u8 data_020df02c[];
+extern "C" u8 SndHeapOwner_vtable[];
 
 // ObjRes_Init (ObjRes_Init, provisional name): stores the class table at +0 and the two words a and b at +4 and +8,
 // and clears the word at +0xc.
 void ObjRes_Init(u8 *self, u32 a, u32 b) {
-    *(u8 **)self = data_020df02c;
+    *(u8 **)self = SndHeapOwner_vtable;
     *(u32 *)(self + 4) = a;
     *(u32 *)(self + 8) = b;
     *(u32 *)(self + 0xc) = 0;

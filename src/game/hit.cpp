@@ -631,7 +631,7 @@ BOOL hit_wisp(Entity *e, Entity *t, u8 unused) {
 
 BOOL hit_tartnuck(Entity *e, Entity *t, u8 mode) {
     mode = (((mode ^ 0x10) + 4) & 0x18) >> 3;
-    if (data_020ce53c[t->animationState] == mode) {
+    if (tartnutGuardSides[t->animationState] == mode) {
         e->iframes = HIT_KNOCKBACK_FRAMES(*(u8 *)&t->attackKnockback);
         t->iframes = HIT_KNOCKBACK_FRAMES(*(u8 *)&e->attackKnockback);
         setKokin(e, t);

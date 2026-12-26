@@ -41,8 +41,8 @@ s8 ReadCartInfo(u32 *data) {
 void DeleteSaveFile(u8 slot) {
     const SaveEepInfo *info = getEepInfo((u8)(slot | 4));
 
-    writeToSaveBuffer(data_020d851c, info->headerOffset, 8);
+    writeToSaveBuffer(deletedSaveHeader, info->headerOffset, 8);
     Knife_mediaWrite();
 }
 
-// getEepInfo: slot table entry, slots 0..7 (the table data_020d8550 has 0x0c bytes per slot).
+// getEepInfo: slot table entry, slots 0..7 (the table saveEepInfoTable has 0x0c bytes per slot).

@@ -38,11 +38,11 @@ typedef struct SpWorkPair {
     u8 speedDiffers;
 } SpWorkPair;
 
-// data_0211b298, the rodata block of tuning values, is declared by each user: the partner update must read it as const
+// singlePlayTuning, the rodata block of tuning values, is declared by each user: the partner update must read it as const
 // (its loads are hoisted), while the enemy check and the formation code must not.
 
-// Table of s16 offset pairs indexed by the animation state (symbols.txt: data_0211b2e4); UpdateTruck reads it.
-extern s16 data_0211b2e4[];
+// Table of s16 offset pairs indexed by the animation state (symbols.txt: singlePlayTruckOffsets); UpdateTruck reads it.
+extern s16 singlePlayTruckOffsets[];
 
 // Frame counter block (symbols.txt: frameCounter); this unit reads its byte at +0x13.
 #include "engine/frame_counter.h"

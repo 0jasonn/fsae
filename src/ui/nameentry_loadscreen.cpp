@@ -13,8 +13,8 @@
 // sends the background and the character screen
 void nameEntryUIView_loadScreen(void *self) {
     u8 *state = data_021806f0;
-    NameEntryLoadTable table = data_020deb88;
-    u8 *work = data_02180cbc;
+    NameEntryLoadTable table = nameEntrySlotCharTable;
+    u8 *work = nameEntryBgInfo;
 
     set_bg_char_16_16(*(u8 **)(work + 0x14) + 0xc, 2, 2, 4, table.entry[state[0x53d]]);
     nameEntryUIView_updateScreen(self, 0);

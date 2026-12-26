@@ -6,18 +6,18 @@
 
 // Object palette (colour) slots: InitObjColor, GetResTranslateID2, registOC, GetObjColor, PutObjColor.
 
-// Translation of a resource id by the game state (one entry of data_020cf8d4 per id; value[] for states 1..5)
+// Translation of a resource id by the game state (one entry of objColorThemeIdTable per id; value[] for states 1..5)
 typedef struct ResIDTranslate2 {
     s16 id;
     u16 value[5];
 } ResIDTranslate2;
 
 extern u8 set58_bodyState[];
-extern u8 data_02134ae8[];
+extern u8 randomSetWorks[];
 extern u8 data_02134ad4[];
 extern u8 data_02134ae4[];
-extern const u32 data_020dd8ec[];
-extern const ResIDTranslate2 data_020cf8d4[];
+extern const u32 objColorInfoTable[];
+extern const ResIDTranslate2 objColorThemeIdTable[];
 
 // InitObjColor (0x02027dc4): empties the records (refCount 0xff, id 0xff, count 0), then clears refCount and id of the
 // records from data_02134ad4 to data_02134ae4.
@@ -30,7 +30,7 @@ void InitObjColor(void) {
         rec->id = 0xff;
         rec->count = 0;
         rec++;
-    } while ((u8 *)rec < data_02134ae8);
+    } while ((u8 *)rec < randomSetWorks);
 
     rec = (OC_CTRL_ *)data_02134ad4;
     do {
@@ -108,8 +108,8 @@ u32 GetObjColor(u8 index) {
         }
         slot++;
         rec++;
-    } while ((u8 *)rec < data_02134ae8);
-    info = data_020dd8ec[index];
+    } while ((u8 *)rec < randomSetWorks);
+    info = objColorInfoTable[index];
     count = (info >> 24) & 0xf;
     row = ((info >> 28) & 0xf);
     slot = 0;
@@ -123,7 +123,7 @@ u32 GetObjColor(u8 index) {
             }
             if (length == count) {
                 registOC(rec, index, count);
-                resId = GetResTranslateID2(info & 0xffffff, data_020cf8d4, 6);
+                resId = GetResTranslateID2(info & 0xffffff, objColorThemeIdTable, 6);
                 palette = (u16 *)KnifeApp_getZeldaResource_08ddcc(KnifeApp_getInstance(), resId);
                 if (resId == 0x74) {
                     slot = 0xc;
@@ -134,7 +134,7 @@ u32 GetObjColor(u8 index) {
         }
         slot++;
         rec++;
-    } while ((u8 *)rec < data_02134ae8);
+    } while ((u8 *)rec < randomSetWorks);
     return 0;
 }
 
@@ -150,5 +150,5 @@ void PutObjColor(u8 a) {
             }
         }
         rec++;
-    } while ((u8 *)rec < data_02134ae8);
+    } while ((u8 *)rec < randomSetWorks);
 }

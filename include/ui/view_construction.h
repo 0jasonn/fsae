@@ -78,13 +78,13 @@ public:
 };
 
 extern "C" {
-extern groupCreateUIView data_0217e498;
+extern groupCreateUIView playStyleGroupCreateView;
 
 
-extern nameEntryUIView data_0217e384;
-extern modeSelUIView data_0217e434;
-extern UIViewConstructionGuards data_0217e2d4;
-extern playStyleSelUIView data_0217e3d4;
+extern nameEntryUIView fileSelNameEntryView;
+extern modeSelUIView fileSelModeSelView;
+extern UIViewConstructionGuards uiViewGuards;
+extern playStyleSelUIView modeSelPlayStyleView;
 }
 
 #endif

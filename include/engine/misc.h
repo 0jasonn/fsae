@@ -16,7 +16,7 @@ typedef struct UnkStruct_0216fcf8 {
     /* 01 */ u8 unk_1;
     /* 02 */ u16 fadeLevel; // multiple of 8, 0..0xc0
     /* 04 */ s32 unk_4;
-    /* 08 */ s32 bufferSelect; // nonzero: data_0216fd04 is uploaded, zero: data_02170104
+    /* 08 */ s32 bufferSelect; // nonzero: openingBgScreen is uploaded, zero: fadedBgScreen
 } UnkStruct_0216fcf8;
 extern UnkStruct_0216fcf8 paletteFade;
 
@@ -29,17 +29,17 @@ extern UnkStruct_0216fcf8 paletteFade;
 #include "engine/effect_state.h"
 
 #include "engine/scene_slot.h"
-extern const u8 data_02104a74[];
+extern const u8 opdemoScript[];
 
 #include "engine/palette_buff.h"
-extern u16 data_02170104[];
-extern const VoidFunc data_02104a40[];
+extern u16 fadedBgScreen[];
+extern const VoidFunc openingSceneTable[];
 extern const u16 mistStepTable[];
 extern const u32 titleDialogBlock;
 #include "engine/frame_counter.h"
 #include "engine/cockpit_state.h"
 #include "engine/em2f_map_flag.h"
-extern const VoidFunc data_02104a24[];
+extern const VoidFunc openingTaskTable[];
 
 
 

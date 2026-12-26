@@ -14,8 +14,8 @@ void Knife_Hud_HudManager_startPowerUpAnim(void *hud, s32 player) {
 
     v->statusUp[player].kind = 1;
     v->statusUp[player].timer = 0;
-    VecFx32 from = data_020ddd2c;
-    VecFx32 to = data_020ddd38;
+    VecFx32 from = hudPowerUpAnimFrom;
+    VecFx32 to = hudPowerUpAnimTo;
     KnifeHudInterp_start(&v->statusUp[player].interp, Knife::Interp_VecFx32_Decel, from, to);
 }
 
@@ -25,8 +25,8 @@ void Knife_Hud_HudManager_startDefenceUpAnim(void *hud, s32 player) {
 
     v->statusUp[player].kind = 2;
     v->statusUp[player].timer = 0;
-    VecFx32 from = data_020ddcfc;
-    VecFx32 to = data_020ddd08;
+    VecFx32 from = hudDefenseUpAnimFrom;
+    VecFx32 to = hudDefenseUpAnimTo;
     KnifeHudInterp_start(&v->statusUp[player].interp, Knife::Interp_VecFx32_Decel, from, to);
 }
 
@@ -37,7 +37,7 @@ void Knife_Hud_HudManager_startSpeedUpAnim(void *hud, s32 player) {
 
     v->statusUp[player].kind = 3;
     v->statusUp[player].timer = 0;
-    VecFx32 from = data_020ddd14;
-    VecFx32 to = data_020ddd20;
+    VecFx32 from = hudSpeedUpAnimFrom;
+    VecFx32 to = hudSpeedUpAnimTo;
     KnifeHudInterp_start(&v->statusUp[player].interp, Knife::Interp_VecFx32_Decel, from, to);
 }

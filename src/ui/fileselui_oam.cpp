@@ -4,7 +4,7 @@
 #include "engine/oam_ring.h"
 
 // One OAM entry read as words: the fields of UiOamWord, which cannot be used here because knife/message/addoam.h and
-// ui/fileselui.h declare data_020de998 with different table types
+// ui/fileselui.h declare fileSelOamSizeTable with different table types
 typedef struct OamWord {
     u32 y : 8;
     u32 attr0Mid : 6;
@@ -19,7 +19,7 @@ typedef struct OamWord {
 // bounding box touches the screen
 void fileSelUIViewCtrl_addOamEntry_0ad9a4(FileSelUIViewCtrl *self, const void *entries, s32 count) {
     const OamWord *obj = (const OamWord *)entries;
-    OamSizeTable table = data_020de998;
+    OamSizeTable table = fileSelOamSizeTable;
     u32 index = obj->shape * 4 + obj->size;
     const OamSize *sizes = table.entry;
     u32 left = obj->x;

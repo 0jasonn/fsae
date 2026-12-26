@@ -27,7 +27,7 @@ typedef struct FileSelUIViewCtrl {
     /* 03c */ u8 unk_03c[0x3f4];
     /* 430 */ u8 *unk_430; // set to &base.stackIndex + 1 by initialize
     /* 434 */ basedUIView *rootView; // plain basedUIView (data_0217e61c), initialized by initialize
-    /* 438 */ basedUIView *fileView; // the fileSelUIView (data_0217e684), root of the controller
+    /* 438 */ basedUIView *fileView; // the fileSelUIView (fileSelViewStorage), root of the controller
     /* 43c */ UIObject uiObjects[0x60]; // one per file entry, 0x58 bytes each
     /* 253c */ u8 uiObjectCount; // cleared by fileSelUIViewCtrl_initUIObject, saved by serialize
     /* 253d */ u8 selectedSlot; // saved by serialize
@@ -65,13 +65,13 @@ extern FileSelUIViewCtrl fileSelCtrl; // the file select controller
 extern UIObject fileSelUIObjects[]; // = fileSelCtrl.uiObjects
 
 
-// Cell animation resource ids of the 0x33 file select UI objects that follow the first three (rodata data_020de964)
+// Cell animation resource ids of the 0x33 file select UI objects that follow the first three (rodata fileSelCellIds)
 typedef struct FileSelCellIdTable {
     u8 id[0x33];
 } FileSelCellIdTable;
-extern const FileSelCellIdTable data_020de964;
+extern const FileSelCellIdTable fileSelCellIds;
 
-// Size of an OAM object in pixels, one entry per shape and size (12 entries, the rodata table data_020de998)
+// Size of an OAM object in pixels, one entry per shape and size (12 entries, the rodata table fileSelOamSizeTable)
 typedef struct OamSize {
     u32 w;
     u32 h;
@@ -81,7 +81,7 @@ typedef struct OamSizeTable {
     OamSize entry[12];
 } OamSizeTable;
 
-extern const OamSizeTable data_020de998;
+extern const OamSizeTable fileSelOamSizeTable;
 void fileSelUIView_vfunc2(void *self);
 s32 fileSelUIView_getText(void *self, void *text, u32 textId, s32 language);
 BOOL fileSelUIView_moveOut_wait(void *self);

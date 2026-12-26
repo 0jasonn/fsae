@@ -13,7 +13,6 @@ u32 Knife_Message_getCESObject_021770b4(const void *a);
 const void *Knife_Comm_selectDataTable(s32 unused, s32 flag);
 }
 
-extern u8 data_02125560[];
 
 // Knife::Message::Text: a text handle, the string and its kind
 typedef struct KnifeMsgText {
@@ -33,7 +32,7 @@ typedef struct NameEntryUIViewCtrl {
     u16 unk_4a;
 } NameEntryUIViewCtrl;
 
-// One of the 0x47 entries of data_02125560 (0x34 bytes each)
+// One of the 0x47 entries of nameEntryTextTargets (0x34 bytes each)
 typedef struct NameEntryItem {
     u8 unk_00[8];
     void *ptr08;
@@ -90,7 +89,7 @@ void nameEntryUIView_initialize(NameEntryUIViewCtrl *self) {
     off = 0;
     for (i = 0; i < 0x47; i++) {
         value = off + 0x240;
-        item = (NameEntryItem *)(data_02125560 + i * 0x34);
+        item = (NameEntryItem *)(nameEntryTextTargets + i * 0x34);
         item->index0c = value;
         item->unk18 = 2;
         item->unk1c = 2;

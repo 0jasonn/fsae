@@ -26,15 +26,15 @@
 // Door select screen: DoorSelTask, doorsel_init, doorsel_sync, GetTablePlNum, doorsel_appear, doorsel_shutter,
 // ab_check, doorsel_select, doorsel_dooropen, doorsel_exit.
 
-// Door select module (doorsel): DoorSelTask runs the current door select step (table data_020f25f0, indexed by the
+// Door select module (doorsel): DoorSelTask runs the current door select step (table doorSelSteps, indexed by the
 // screen state taskStep).
 //   DoorSelTask (0x0202a968)
 
-extern void (*const data_020f25f0[])(void);
+extern void (*const doorSelSteps[])(void);
 
 // DoorSelTask (0x0202a968): runs the current door select step, then the frame's shared update.
 void DoorSelTask(void) {
-    data_020f25f0[taskStep]();
+    doorSelSteps[taskStep]();
     objMoveFunc();
     DrawEntities();
 }
@@ -76,7 +76,7 @@ void doorsel_init(void) {
     displayState.bg[0].scrollX = 0;
     mapState.scrollY = 0;
     mapState.scrollX = 0;
-    SetTblSetWorks(data_020cfc3c);
+    SetTblSetWorks(doorSelSetWorkTable);
     effectState.selection = 0;
     switch (gameState.stageNo) {
     case 2:
@@ -123,10 +123,10 @@ s16 *GetTablePlNum(s16 *table, u8 index) {
     }
 }
 
-extern s16 data_020f260c[];   // pairs of s16 positions for the door select sprites
+extern s16 doorSelPlayerPos[];   // pairs of s16 positions for the door select sprites
 
 // doorsel_appear (0x0202abfc): steps 0, 1 and 2 of the door select appear sequence. Step 0 sets up the sprite of
-// every player (position from data_020f260c), then sets the timer in effectState and advances the step; step 1 walks
+// every player (position from doorSelPlayerPos), then sets the timer in effectState and advances the step; step 1 walks
 // each link to its door; step 2 counts the timer down and then picks the next door select step from the number of
 // entries.
 void doorsel_appear(void) {
@@ -135,7 +135,7 @@ void doorsel_appear(void) {
     switch (taskSubStep) {
     case 0:
         for (i = 0; i < gameState.playerCount; i++) {
-            s16 *pos = GetTablePlNum(data_020f260c, i);
+            s16 *pos = GetTablePlNum(doorSelPlayerPos, i);
             Entity *sprite = Set55_Create(i);
             sprite->spriteSettings.draw = 2;
             sprite->x.HALF.HI = pos[0] + 8;

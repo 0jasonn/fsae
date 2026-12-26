@@ -70,7 +70,7 @@ void yousei_init(void) {
     displayState.bg[0].cnt = bgCntTable[0x12];
     displayState.displayFlags = 0x40;
     displayState.blendCnt = 0;
-    data_0212c558 = 0;
+    affineSlotUsedMask = 0;
     SetCgColor(0, 0);
     taskStep++;
     taskSubStep = 0;

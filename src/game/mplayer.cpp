@@ -17,7 +17,7 @@ void MPlayerSet(FRAME_INFO_ *frame) {
     u32 j;
 
     if (gameState.active != 0 && (gameState.phaseFlags & 0x20)) {
-        layout = data_02103e84 + ((gameState.phaseFlags & 0xf) << 3);
+        layout = startLayoutTable + ((gameState.phaseFlags & 0xf) << 3);
         for (i = 0; i < 8; i++) {
             dst[i] = *layout++;
         }

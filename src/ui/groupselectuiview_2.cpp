@@ -36,7 +36,7 @@ void groupSelectUIView::addRoomPane(const u8 *id, const u16 *name, u32 nameBytes
     u32 index;
     BOOL same;
 
-    uiIndex = data_020ded24;
+    uiIndex = groupSelRoomUiIndexTable;
     for (i = 0; i < roomCount; i++) {
         room = rooms[i];
         same = room->id[0] == id[0] && room->id[1] == id[1] && room->id[2] == id[2] && room->id[3] == id[3] &&

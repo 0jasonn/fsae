@@ -14,10 +14,10 @@ BOOL Knife_Comm_WirelessManager_endParent(void *self) {
     if (Knife_Comm_WirelessManager_isCallPending(self) != 0) {
         return FALSE;
     }
-    if (!Knife_Comm_WirelessManager_handleResult(self, WM_EndDataSharing((u8 *)self + 0x1e0), 0, data_0211b130)) {
+    if (!Knife_Comm_WirelessManager_handleResult(self, WM_EndDataSharing((u8 *)self + 0x1e0), 0, wmEndParentDataSharingName)) {
         return FALSE;
     }
-    if (!Knife_Comm_WirelessManager_handleResult(self, WM_EndMP(Knife_Comm_WirelessManager_callback_WM_StepTimer5), 0, data_0211b144)) {
+    if (!Knife_Comm_WirelessManager_handleResult(self, WM_EndMP(Knife_Comm_WirelessManager_callback_WM_StepTimer5), 0, wmEndParentMpName)) {
         return FALSE;
     }
     wm->state = 9;

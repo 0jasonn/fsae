@@ -1,13 +1,13 @@
 #include "engine/functions.h"
 #include "global.h"
 #include "types.h"
+#include "engine/palette_buff.h"
 
 // Functions in this file (module coloradjust, original names from the debug build):
 //   MemClearFast (clears dst with MIi_CpuClearFast, declared in functions.h), SetColorAdjust (SetColorAdjust(unsigned long))
 
-extern const u8 data_020cfabc[]; // colour adjust table 0
-extern const u8 data_020cfb7c[]; // colour adjust table 2
-extern const u8 *data_020f2a18;  // selected colour adjust table, NULL for none
+extern const u16 colorAdjustTable0[]; // colour adjust table 0
+extern const u16 colorAdjustTable2[]; // colour adjust table 2
 
 // MemClearFast (0x02029a50): clears size bytes at dst with the fast clear (value 0).
 void MemClearFast(void *dst, u32 size) {
@@ -18,13 +18,13 @@ void MemClearFast(void *dst, u32 size) {
 void SetColorAdjust(u32 mode) {
     switch (mode) {
     case 0:
-        data_020f2a18 = data_020cfabc;
+        colorAdjustTable = colorAdjustTable0;
         return;
     case 2:
-        data_020f2a18 = data_020cfb7c;
+        colorAdjustTable = colorAdjustTable2;
         return;
     default:
-        data_020f2a18 = NULL;
+        colorAdjustTable = NULL;
         return;
     }
 }

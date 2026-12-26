@@ -6,7 +6,7 @@
 #include "engine/stub_api.h"
 #include "game/ringbuf_printf.h"
 
-// Task state record at data_02127280 (bss).
+// Task state record at mslExitState (bss).
 typedef struct TaskState {
     void (*pending)(void);    // 0x00: run and cleared by Task_Dispatch
     void (*callback)(void);    // 0x04: run once by Task_Flush while the task is not active
@@ -14,7 +14,7 @@ typedef struct TaskState {
     u32 active;           // 0x0c
 } TaskState;
 
-extern TaskState data_02127280;
+extern TaskState mslExitState;
 extern "C" void (*const Task_QueueTable[])(void);
 
 extern "C" void Chain_Drain(void);
@@ -22,17 +22,17 @@ extern "C" void Chain_Drain(void);
 // Marks the task active and flushes it with flag 1.
 void Task_Start(void) {
     TaskSlot_Release(1);
-    data_02127280.active = 1;
+    mslExitState.active = 1;
     Task_Flush(1);
 }
 
 // When the task is not active, runs the pending callback once; then dispatches the queue with flag.
 void Task_Flush(s32 flag) {
-    if (data_02127280.active == 0) {
+    if (mslExitState.active == 0) {
         Chain_Drain();
-        if (data_02127280.callback != NULL) {
-            data_02127280.callback();
-            data_02127280.callback = NULL;
+        if (mslExitState.callback != NULL) {
+            mslExitState.callback();
+            mslExitState.callback = NULL;
         }
     }
     Task_Dispatch(flag);
@@ -53,16 +53,16 @@ void Task_Dispatch(s32 flag) {
             Task_LockDepth[0] = 1;
         }
     }
-    while (data_02127280.queued > 0) {
-        Task_QueueTable[--data_02127280.queued]();
+    while (mslExitState.queued > 0) {
+        Task_QueueTable[--mslExitState.queued]();
     }
     Task_LockDepth[0] -= 1;
     if (Task_LockDepth[0] == 0) {
         OS_UnlockMutex(&Task_LockMutex);
     }
-    if (data_02127280.pending != NULL) {
-        data_02127280.pending();
-        data_02127280.pending = NULL;
+    if (mslExitState.pending != NULL) {
+        mslExitState.pending();
+        mslExitState.pending = NULL;
     }
     Entry_Update(NULL);
     Forward_0200b10c();

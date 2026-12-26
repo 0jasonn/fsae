@@ -36,7 +36,7 @@ void op_scene_00(void) {
         e->groundFxOffsetY = 3;
         e->drawFlags.shadowMode = 1;
         GetNPC(0x5d, 0, 0);
-        e = data_02134d30[0].entity;
+        e = npcWorks[0].entity;
         e->x.HALF.HI = 0x90;
         e->y.HALF.HI = 0x198;
         effectState.phase++;
@@ -46,15 +46,15 @@ void op_scene_00(void) {
             return;
         }
         DemoLinkWalkSet(0, 0x68, 0);
-        data_02134d30[0].scriptArg = 2;
-        data_02134d30[0].dirArg = 0xe0;
-        data_02134d30[0].unk_06 = 0;
-        data_02134d30[0].entity->animationState = 0;
-        data_02134d30[0].entity->speed = 0x80;
+        npcWorks[0].scriptArg = 2;
+        npcWorks[0].dirArg = 0xe0;
+        npcWorks[0].unk_06 = 0;
+        npcWorks[0].entity->animationState = 0;
+        npcWorks[0].entity->speed = 0x80;
         effectState.phase++;
         return;
     case 2:
-        if (data_02134d30[0].waitFlag == 0) {
+        if (npcWorks[0].waitFlag == 0) {
             effectState.timer = 0x3c;
             effectState.phase++;
         }
@@ -64,7 +64,7 @@ void op_scene_00(void) {
             return;
         }
         if (effectState.timer == 8) {
-            data_02134d30[0].entity->animationState = 6;
+            npcWorks[0].entity->animationState = 6;
         }
         effectState.timer--;
         if (effectState.timer != 0) {
@@ -73,7 +73,7 @@ void op_scene_00(void) {
         MessageRequest(1);
         messageRequest.originBits = (messageRequest.originBits & ~0x1f) | 1;
         messageRequest.drawFlags = (messageRequest.drawFlags & ~0x1f) | 0x10;
-        data_02134d30[0].entity->animationState = 4;
+        npcWorks[0].entity->animationState = 4;
         effectState.phase++;
         return;
     case 4:
@@ -94,7 +94,7 @@ void op_scene_00(void) {
     case 6:
         effectState.timer = 0x3c;
         effectState.phase++;
-        data_02134d30[0].entity->animationState = 6;
+        npcWorks[0].entity->animationState = 6;
         playerWork[0].entity->animationState = 2;
         MessageRequest(2);
         messageRequest.originBits = (messageRequest.originBits & ~0x1f) | 1;
@@ -128,10 +128,10 @@ void op_scene_00(void) {
         DemoLinkWalkSet(0, 0x10, 0);
         playerWork[0].state = 8;
         playerWork[0].entity->animationState = 0;
-        ScriptJump(&data_02134d30[0], data_02104a74);
+        ScriptJump(&npcWorks[0], opdemoScript);
         return;
     case 10:
-        if (ScriptMove(&data_02134d30[0]) == 0) {
+        if (ScriptMove(&npcWorks[0]) == 0) {
             return;
         }
         effectState.phase = 0;
@@ -162,7 +162,7 @@ void op_scene_01(void) {
             return;
         case 1:
             if ((frameState.frameCount & 0xf) == 0) {
-                data_02134d30[0].entity->animationState = (u8)((Random() & 3) << 1);
+                npcWorks[0].entity->animationState = (u8)((Random() & 3) << 1);
                 playerWork[0].entity->animationState = (u8)((Random() & 3) << 1);
             }
             effectState.timer = effectState.timer - 1;
@@ -176,8 +176,8 @@ void op_scene_01(void) {
             }
             return;
         case 2:
-            if (data_02134d30[0].entity != NULL && (frameState.frameCount & 0xf) == 0) {
-                data_02134d30[0].entity->animationState = (u8)((Random() & 3) << 1);
+            if (npcWorks[0].entity != NULL && (frameState.frameCount & 0xf) == 0) {
+                npcWorks[0].entity->animationState = (u8)((Random() & 3) << 1);
                 playerWork[0].entity->animationState = (u8)((Random() & 3) << 1);
             }
             if (effectState.subState == 1) {
@@ -461,9 +461,9 @@ void scene_04(void) {
             }
             effectState.phase++;
             effectState.timer = 0x78;
-            data_02134d30[0].entity = GetSetWork(0x5a, 0, 0);
-            data_02134d30[1].entity = GetSetWork(0x5a, 0, 1);
-            data_02134d30[2].entity = GetSetWork(0x5a, 0, 2);
+            npcWorks[0].entity = GetSetWork(0x5a, 0, 0);
+            npcWorks[1].entity = GetSetWork(0x5a, 0, 1);
+            npcWorks[2].entity = GetSetWork(0x5a, 0, 2);
             SoundReq(0x201);
             return;
         case 2:
@@ -590,7 +590,7 @@ void bunshin_set(void) {
     demoEventFlags |= 8;
     i = 0;
     do {
-        ObjAnimMoveSet(playerWork[i].entity, data_02104a30[i], 0x78);
+        ObjAnimMoveSet(playerWork[i].entity, opdemoPlayerTargets[i], 0x78);
         i++;
     } while (i < 4);
     SoundReq(0x205);
@@ -746,8 +746,8 @@ void scene_05(void) {
 // opdemo_scroll -> opdemo_scroll
 // op_title -> op_title
 void fairy_set(u8 slot, u8 index, u8 flags) {
-    ObjAnimMoveSet(data_02134d30[slot].entity, fairyMoveTable[index], flags);
-    data_02134d30[slot].entity->action = 1;
+    ObjAnimMoveSet(npcWorks[slot].entity, fairyMoveTable[index], flags);
+    npcWorks[slot].entity->action = 1;
     SoundReq(0x201);
 }
 
@@ -756,7 +756,7 @@ void fairy_talkset(u8 slot, u16 effectId) {
     messageRequest.originBits = (messageRequest.originBits & ~0x1f) | 1;
     messageRequest.drawFlags = (messageRequest.drawFlags & ~0x1f) | 0x10;
     effectState.activeSlot = slot;
-    data_02134d30[slot].entity->action = 3;
+    npcWorks[slot].entity->action = 3;
 }
 
 // Follows the camera target (mapState) on y, clamping the camera x to 0..0xa0

@@ -33,17 +33,17 @@ void CockpitInit(void) {
     ((Knife::Hud::HudManager *)(app + 0x1f8))->initialize();
     ((Knife::Hud::HudManager *)(app + 0x1f8))->setStateNone();
     ((Knife::Hud::HudManager *)(app + 0x1f8))->setActivePlayer(0xff);
-    MemClearFast(data_0212c4a0.entries, sizeof(data_0212c4a0.entries));
-    data_0212c4a0.entries[0].sizeHi = 0xd4;
-    data_0212c4a0.entries[0].sizeLo = 0xa;
-    data_0212c4a0.entries[0].mode = 1;
-    data_0212c4a0.entries[0].tile = 0x2e8;
-    data_0212c4a0.entries[0].palette = 4;
-    data_0212c4a0.entries[1].sizeHi = 0xec;
-    data_0212c4a0.entries[1].sizeLo = 0xa;
-    data_0212c4a0.entries[1].mode = 1;
-    data_0212c4a0.entries[1].tile = 0x2ec;
-    data_0212c4a0.entries[1].palette = 4;
+    MemClearFast(cockpitObj.entries, sizeof(cockpitObj.entries));
+    cockpitObj.entries[0].sizeHi = 0xd4;
+    cockpitObj.entries[0].sizeLo = 0xa;
+    cockpitObj.entries[0].mode = 1;
+    cockpitObj.entries[0].tile = 0x2e8;
+    cockpitObj.entries[0].palette = 4;
+    cockpitObj.entries[1].sizeHi = 0xec;
+    cockpitObj.entries[1].sizeLo = 0xa;
+    cockpitObj.entries[1].mode = 1;
+    cockpitObj.entries[1].tile = 0x2ec;
+    cockpitObj.entries[1].palette = 4;
     cockpitState.item2p = 0xff;
     cockpitState.item = 0xff;
     cockpitState.kattiKind = 0xff;
@@ -57,14 +57,14 @@ void CockpitUpdate(void) {
     void *app;
 
     cockpitState.rupees = gameState.score;
-    cockpitState.itemState = data_0212c53c->magnetFlags & 2;
+    cockpitState.itemState = localPlayerWork->magnetFlags & 2;
     app = KnifeApp_getInstance();
     if (KnifeApp_isWirelessMode(app) != 0 || (playerWork[0].entity->health != 0 && playerWork[1].entity->health != 0)) {
-        cockpitState.hearts = data_0212c53c->entity->health;
+        cockpitState.hearts = localPlayerWork->entity->health;
     } else {
         cockpitState.hearts = 0;
     }
-    cockpitState.heartKind = gameState.maxHearts[data_0212c53c->entity->type];
+    cockpitState.heartKind = gameState.maxHearts[localPlayerWork->entity->type];
     if (KnifeApp_isWirelessMode(app) == 0) {
         cockpitState.itemState2p = playerWork[1].magnetFlags & 2;
     }
@@ -136,10 +136,10 @@ void cockpit_load(void) {
     MIi_CpuCopyFast(hudTileMap[0], hudTileMap[1], 0x800);
 }
 
-// Sets the same two-bit setting in both HUD tile objects (data_0212c4a0, see CockpitInit in cockpit_11.cpp).
+// Sets the same two-bit setting in both HUD tile objects (cockpitObj, see CockpitInit in cockpit_11.cpp).
 void cockpit_obj_set(u8 index) {
-    data_0212c4a0.entries[1].setting = index;
-    data_0212c4a0.entries[0].setting = data_0212c4a0.entries[1].setting;
+    cockpitObj.entries[1].setting = index;
+    cockpitObj.entries[0].setting = cockpitObj.entries[1].setting;
 }
 
 #define HUD_PAGE ((u16 *)hudTileMap[cockpitState.bufferIndex])

@@ -38,7 +38,7 @@ void makemap_00(void) {
     *(u16 *)0x05000000 = 0;
     mainPaletteBuffer[0] = 0;
     taskSubStep++;
-    data_0216efa8 = 0;
+    makemapState = 0;
     frameCounter.timer = 0xa;
     SetCgColor(0, 0);
     SetCgColor(0xe, 0xffff);
@@ -49,20 +49,20 @@ void makemap_00(void) {
 }
 
 void makemap_sync_0204794c(void) {
-    switch (data_0216efa8) {
+    switch (makemapState) {
     case 0:
         ComRequest(4);
-        data_0216efa8++;
+        makemapState++;
         break;
     case 1:
         if (WXC_GetStateCode() == 1) {
-            data_0216efa8++;
+            makemapState++;
         }
         break;
     case 2: {
         u8 zero = 0;
         taskSubStep += 2;
-        data_0216efa8 = zero;
+        makemapState = zero;
         effectState.entryCount = zero;
         break;
     }

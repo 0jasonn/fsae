@@ -24,17 +24,17 @@ void MakeTriangleWindow(s16 x, s16 y, s16 radius, s16 angle) {
     int c;
 
     MIi_CpuClear16(0xffff, triangleTable, 0x480);
-    x0 = x + ((radius * data_020d7ed8[(angle - 0x40) & 0xff]) >> 8);
+    x0 = x + ((radius * sinTable256[(angle - 0x40) & 0xff]) >> 8);
     y0 = y + ((radius * trigTable[(angle - 0x40) & 0xff]) >> 8);
-    x1 = x + ((radius * data_020d7ed8[(angle + 0x68) & 0xff]) >> 8);
+    x1 = x + ((radius * sinTable256[(angle + 0x68) & 0xff]) >> 8);
     y1 = y + ((radius * trigTable[(angle + 0x68) & 0xff]) >> 8);
-    x2 = x + ((radius * data_020d7ed8[(angle - 0xe8) & 0xff]) >> 8);
+    x2 = x + ((radius * sinTable256[(angle - 0xe8) & 0xff]) >> 8);
     y2 = y + ((radius * trigTable[(angle - 0xe8) & 0xff]) >> 8);
     calc_triangle(x0, y0, x1, y1, 0);
     calc_triangle(x0, y0, x2, y2, 1);
     calc_triangle(x1, y1, x2, y2, 2);
-    MemClearFast(data_021352a0 + drawBufferIndex * 0x180, 0x180);
-    span = data_021352a0 + drawBufferIndex * 0x180;
+    MemClearFast(circleSpanBanks + drawBufferIndex * 0x180, 0x180);
+    span = circleSpanBanks + drawBufferIndex * 0x180;
     src = triangleTable;
     for (count = 0xc0; count > 0; count--) {
         a = *src++;
@@ -66,7 +66,7 @@ void MakeTriangleWindow(s16 x, s16 y, s16 radius, s16 angle) {
         }
         span += 2;
     }
-    displayState.win0H = *(u16 *)(data_021352a0 + drawBufferIndex * 0x180);
-    hblankDma.src = data_021352a0 + drawBufferIndex * 0x180;
-    DC_FlushRange(data_021352a0 + drawBufferIndex * 0x180, 0x180);
+    displayState.win0H = *(u16 *)(circleSpanBanks + drawBufferIndex * 0x180);
+    hblankDma.src = circleSpanBanks + drawBufferIndex * 0x180;
+    DC_FlushRange(circleSpanBanks + drawBufferIndex * 0x180, 0x180);
 }

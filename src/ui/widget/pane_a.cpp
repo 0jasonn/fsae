@@ -12,7 +12,7 @@
 // clears the rectangle and copies the position and the size from spec
 extern "C" void Pane_clearLinks(Pane *self);
 Pane *Pane_init(Pane *self, const PaneSpec *spec, void *ctx) {
-    self->vtable = data_02126a88;
+    self->vtable = paneVtable;
     self->posX = 0;
     self->posY = 0;
     self->ofsX = 0;
@@ -29,7 +29,7 @@ Pane *Pane_init(Pane *self, const PaneSpec *spec, void *ctx) {
 
 // Pane_initFromSpec(self, spec, ctx) (0x020b55d8, provisional name): same code as Pane_init, used by Pane_create
 Pane *Pane_initFromSpec(Pane *self, const PaneSpec *spec, void *ctx) {
-    self->vtable = data_02126a88;
+    self->vtable = paneVtable;
     self->posX = 0;
     self->posY = 0;
     self->ofsX = 0;

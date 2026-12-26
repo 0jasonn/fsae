@@ -6,7 +6,7 @@
 // subTask_init_obj_lang (0x0209c62c): copies the language-specific data block into a new buffer, opens it as a
 // resource chunk and sends its object part. The block at screenObjInfo holds the source pointer and the buffer.
 
-extern s32 data_0212c560;
+extern s32 subtaskLangData;
 
 extern "C" s32 ResChunk_OpenRACH(void *entry, void *owner);
 s32 _get_subtask_data_lang(s32 index);
@@ -35,7 +35,7 @@ void subTask_init_obj_lang(int a, int b) {
         return;
     }
     blk = (SubtaskLangBlock *)screenObjInfo;
-    blk->base = (void *)(data_0212c560 + _get_subtask_data_lang(a));
+    blk->base = (void *)(subtaskLangData + _get_subtask_data_lang(a));
     size = _get_subtask_data_size_lang(a);
     mem = EL_GetGlobalAdr(size, 0x20);
     MI_CpuCopy8(blk->base, mem, size);

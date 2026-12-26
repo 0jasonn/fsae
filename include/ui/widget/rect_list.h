@@ -6,7 +6,7 @@
 // List of RectObj children: the rectangle (offset, size, bounds), flags at +0x10, the item array (or a value) at +0x14
 // and the count at +0x18
 typedef struct RectObjList {
-    void *vtable;      // 0x00 (data_02126dc4)
+    void *vtable;      // 0x00 (rectObjListVtable)
     s16 offsetX;       // 0x04
     s16 offsetY;       // 0x06
     s16 sizeX;         // 0x08
@@ -29,5 +29,7 @@ void RectObjList_freeBlock(void *holder, void *block);
 BOOL RectObj_hitTest(void *self, s16 *pos);
 s32 RectObjList_findHit(void **items, s32 count, s16 *pos);
 }
+
+extern u8 rectObjListVtable[];
 
 #endif

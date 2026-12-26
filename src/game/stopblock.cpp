@@ -11,10 +11,10 @@
 // Stop blocks: StopBlockInit, RegistStopBlock, sbRegistSub, StopBlockPreProcess, StopBlockManager, sbKemuriSet,
 // sbGarbageCollection.
 
-// Clears both stop block work arrays (two tables of 0x30 four-byte records, data_02134f30 and data_02134ff0)
+// Clears both stop block work arrays (two tables of 0x30 four-byte records, stopBlocksA and stopBlocksB)
 void StopBlockInit(void) {
-    OSi_CpuClear32(0, data_02134f30, 0xc0);
-    OSi_CpuClear32(0, data_02134ff0, 0xc0);
+    OSi_CpuClear32(0, stopBlocksA, 0xc0);
+    OSi_CpuClear32(0, stopBlocksB, 0xc0);
 }
 
 // RegistStopBlock (0x0204e744): registers a stop block whose key has kind 6 and low byte 0x5c (first table) or 8
@@ -25,12 +25,12 @@ int RegistStopBlock(u16 *key, u8 kind) {
     u8 low = word & 0x1ff;
     if (group == 6) {
         if (low == 0x5c) {
-            if (sbRegistSub(key, kind, data_02134f30, data_02134ff0) != 0) {
+            if (sbRegistSub(key, kind, stopBlocksA, stopBlocksB) != 0) {
                 return 0;
             }
         }
         if (low == 8) {
-            if (sbRegistSub(key, kind, data_02134f30 + 0x30, data_02134ff0 + 0x30) != 0) {
+            if (sbRegistSub(key, kind, stopBlocksA + 0x30, stopBlocksB + 0x30) != 0) {
                 return 0;
             }
         }
@@ -73,7 +73,7 @@ int sbRegistSub(u16 *key, u8 kind, STOPBLOCK_WORK_ *begin, STOPBLOCK_WORK_ *end)
 void StopBlockPreProcess(void) {
     STOPBLOCK_WORK_ *block;
 
-    for (block = data_02134f30; block < data_02134ff0; block++) {
+    for (block = stopBlocksA; block < stopBlocksB; block++) {
         if (block->state == 0xff) {
             RewCellOne(0x136, block->key & 0xfff, block->key & 0xc000);
             block->key |= 0x2000;
@@ -91,7 +91,7 @@ void StopBlockManager(void) {
     u8 changed = 0;
     u16 kind;
 
-    for (block = data_02134f30; block < data_02134f30 + 0x30; block++) {
+    for (block = stopBlocksA; block < stopBlocksA + 0x30; block++) {
         if (block->key == 0) {
             break;
         }
@@ -122,10 +122,10 @@ void StopBlockManager(void) {
         }
     }
     if (changed != 0) {
-        sbGarbageCollection(data_02134f30, data_02134f30 + 0x30);
+        sbGarbageCollection(stopBlocksA, stopBlocksA + 0x30);
     }
     changed = 0;
-    for (block = data_02134ff0; block < data_02134ff0 + 0x30; block++) {
+    for (block = stopBlocksB; block < stopBlocksB + 0x30; block++) {
         if (block->key == 0) {
             break;
         }
@@ -142,7 +142,7 @@ void StopBlockManager(void) {
         }
     }
     if (changed != 0) {
-        sbGarbageCollection(data_02134ff0, data_02134ff0 + 0x30);
+        sbGarbageCollection(stopBlocksB, stopBlocksB + 0x30);
     }
 }
 

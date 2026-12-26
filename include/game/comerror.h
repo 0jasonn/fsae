@@ -6,10 +6,10 @@
 
 // Data used by the communication error screen (not in engine/functions.h or engine/misc.h yet)
 #include "engine/vblank_request.h"
-extern u8 data_0212c4c4;
-extern u8 data_0212c4d8;
-extern u8 data_020f25a8[];
-extern u8 data_020f25b4[];
+extern u8 savedLocalPlayerIndex;
+extern u8 savedLocalPlayerColor;
+extern u8 infoTaskTable[];
+extern u8 comErrorMsgScreen[];
 #include "engine/effect_state.h"
 #include "engine/palette_buff.h"
 

@@ -68,12 +68,12 @@ void pinch_bgm_check(void) {
 void kattiUpdate(void) {
     u8 kind;
 
-    kind = data_0212c53c->nutBits.defense;
+    kind = localPlayerWork->nutBits.defense;
     if (cockpitState.kattiKind == kind) {
         return;
     }
     cockpitState.kattiKind = kind;
-    QueueDma(0x6014200, KnifeApp_getZeldaResource_08ddcc(KnifeApp_getInstance(), data_020f2530[cockpitState.kattiKind]) + data_020f2524[cockpitState.kattiKind], 0x180);
+    QueueDma(0x6014200, KnifeApp_getZeldaResource_08ddcc(KnifeApp_getInstance(), kattiGfxResIds[cockpitState.kattiKind]) + kattiGfxOffsets[cockpitState.kattiKind], 0x180);
 }
 
 // cockpit_move() (0x02026e4c): per-frame HUD logic. Counts down the rupee gain and loss display timers, updates the
@@ -111,15 +111,15 @@ void cockpit_move(void) {
     kattiUpdate();
     rupeeUpdate();
     heartUpdate(gameState.maxHearts[localPlayerIndex]);
-    if (cockpitState.item != data_0212c53c->heldItem) {
-        cockpitState.item = data_0212c53c->heldItem;
-        cockpitState.itemState = data_0212c53c->magnetFlags & 2;
+    if (cockpitState.item != localPlayerWork->heldItem) {
+        cockpitState.item = localPlayerWork->heldItem;
+        cockpitState.itemState = localPlayerWork->magnetFlags & 2;
         make_item_color();
         make_item_char();
         cockpitState.redraw = 1;
     }
-    if ((data_0212c53c->magnetFlags & 2) != cockpitState.itemState) {
-        cockpitState.itemState = data_0212c53c->magnetFlags & 2;
+    if ((localPlayerWork->magnetFlags & 2) != cockpitState.itemState) {
+        cockpitState.itemState = localPlayerWork->magnetFlags & 2;
         make_item_color();
     }
     if (!KnifeApp_isWirelessMode(KnifeApp_getInstance())) {
@@ -215,7 +215,7 @@ void heartUpdate(u16 kind) {
     }
     cockpitState.heartKind = (u8)kind;
     if (KnifeApp_isWirelessMode(KnifeApp_getInstance()) != 0 || (playerWork[0].callState == 0 && playerWork[1].callState == 0)) {
-        health = data_0212c53c->entity->health;
+        health = localPlayerWork->entity->health;
     } else {
         health = 0;
     }
@@ -312,7 +312,7 @@ void rupee_disp(void) {
     q[1] = 0;
     q[0x21] = 0;
     page = (u16 *)hudTileMap[cockpitState.bufferIndex] + (0x1d - digits) + 0x2c0;
-    base = cockpitState.rupeeBonus == 0 ? 0x201c : data_020cf810[data_0212c4a0.frame / 8];
+    base = cockpitState.rupeeBonus == 0 ? 0x201c : rupeeBonusBlinkAttrs[cockpitObj.frame / 8];
     base1 = base + 1;
     base2 = base1 + 1;
     page[0] = base;

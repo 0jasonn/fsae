@@ -73,6 +73,6 @@
     data_020c8d7c = 0x020c8d7c;
     /* Members of the select-tag state and choice block (knife_message_select_tag.cpp) that other code pools by address. */
     msgGlyphColorMapIndex = 0x0217d354;
-    data_0217d35c = 0x0217d35c;
-    data_0217d360 = 0x0217d360;
+    msgChoiceColumns = 0x0217d35c;
+    msgChoiceRows = 0x0217d360;
     knifeChoiceMsgIds = 0x0217d364;

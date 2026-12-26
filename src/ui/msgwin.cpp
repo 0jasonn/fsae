@@ -17,7 +17,7 @@ void deleteWindow(void) {
     u16 *tiles;
     int row;
     u8 slotIndex = cockpitState.bufferIndex;
-    WindowSlot *slot = &data_0216f010[slotIndex];
+    WindowSlot *slot = &telopDrawnWindowSlots[slotIndex];
     if (slot->active != 0) {
         slot->active = 0;
         int firstRow = slot->tileY;
@@ -33,7 +33,7 @@ void deleteWindow(void) {
         CockpitRequestRedraw();
     }
     slotIndex = cockpitState.bufferIndex;
-    slot = &data_0216eff0[slotIndex];
+    slot = &msgDrawnWindowSlots[slotIndex];
     if (slot->active != 0) {
         slot->active = 0;
         tiles = (u16 *)(hudTileMap[slotIndex] + ((slot->tileX + slot->tileY * 0x20) << 1));
@@ -97,8 +97,8 @@ void telopWindow(void) {
         break;
     }
     slotIndex = cockpitState.bufferIndex;
-    ((u32 *)&data_0216f010[slotIndex])[0] = ((u32 *)&telopWindowSlots[slotIndex])[0];
-    ((u32 *)&data_0216f010[slotIndex])[1] = ((u32 *)&telopWindowSlots[slotIndex])[1];
+    ((u32 *)&telopDrawnWindowSlots[slotIndex])[0] = ((u32 *)&telopWindowSlots[slotIndex])[0];
+    ((u32 *)&telopDrawnWindowSlots[slotIndex])[1] = ((u32 *)&telopWindowSlots[slotIndex])[1];
     telopWindowSlots[slotIndex].active = 0;
     CockpitRequestRedraw();
 }
@@ -132,10 +132,10 @@ void telopFrame(s8 type, u16 *tiles) {
     tiles[0x17] = 0x5c;
 }
 
-extern u8 data_0217d530[];
+extern u8 telopLineCharCodes[];
 
 // telopString (0x0204aa84): writes one line of telop text (21 tiles) at dst: blank tiles (0xf) when the line index has
-// no start code, else each tile is the running code (starting at data_0217d530[index]) plus the cell byte of
+// no start code, else each tile is the running code (starting at telopLineCharCodes[index]) plus the cell byte of
 // that column in the high byte.
 void telopString(u16 *tiles, u8 index) {
     int count;
@@ -144,7 +144,7 @@ void telopString(u16 *tiles, u8 index) {
     u8 ch;
 
     count = 0x15;
-    code = data_0217d530[index];
+    code = telopLineCharCodes[index];
     if (code == 0) {
         do {
             *tiles++ = 0xf;
@@ -187,7 +187,7 @@ int msgWinSizeChange(s32 mode) {
         limit = 1;
     }
 
-    slot = &data_0216efe0[cockpitState.bufferIndex];
+    slot = &msgWindowSlots[cockpitState.bufferIndex];
     step = MSG_BOX->sizeStep;
     if (step != 0) {
         u32 width = (u32)(step * ((u32)(MSG_BOX->sizeBits << 27) >> 23)) >> 7;
@@ -216,8 +216,8 @@ int msgWinSizeChange(s32 mode) {
         slot->height = 0xff;
         slot->width = 0xff;
     }
-    slot->unk_02 = data_0216efbc[0];
-    slot->active = data_0216efbc[0];
+    slot->unk_02 = msgWindowSerial[0];
+    slot->active = msgWindowSerial[0];
     return limit;
 }
 
@@ -233,16 +233,16 @@ void createWindow(void) {
     }
     attr = (u16)((((u32)messageBox.layoutFlags << 24) >> 30) << 12 | 0x88);
     slotIndex = cockpitState.bufferIndex;
-    slot = &data_0216efe0[slotIndex];
+    slot = &msgWindowSlots[slotIndex];
     tiles = hudTileMap[slotIndex] + ((slot->tileX + (slot->tileY << 5)) << 1);
     MessageFrameDisp((u16 *)tiles, slot->width, slot->height, attr);
     dispString();
     dispEnqCursor();
     dispCursor();
     slotIndex = cockpitState.bufferIndex;
-    slot = &data_0216efe0[slotIndex];
+    slot = &msgWindowSlots[slotIndex];
     {
-        WindowSlot *dst = &data_0216eff0[slotIndex];
+        WindowSlot *dst = &msgDrawnWindowSlots[slotIndex];
         *dst = *slot;
     }
     CockpitRequestRedraw();

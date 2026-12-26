@@ -24,21 +24,21 @@ void plate_init_058460(Entity *e) {
     e->parent = playerWork[e->type2].entity;
     e->x.HALF.HI = e->parent->x.HALF.HI;
     plate_posY_set(e);
-    tbl = (s32 *)(data_02171e1c + *(s32 *)(data_02171e1c + 0x48));
+    tbl = (s32 *)(sselCellBlock + *(s32 *)(sselCellBlock + 0x48));
     if (KnifeApp_isWirelessMode(KnifeApp_getInstance()) && e->parent->type == localPlayerIndex) {
         InitAnimationForceUpdate(e, 6);
-        dst = data_02171e1c + tbl[6];
+        dst = sselCellBlock + tbl[6];
         dst[0xf] = (playerWork[e->type2].paletteBits.color + 8) | 0x80;
         dst[0xa] = dst[0xf];
-        dst = data_02171e1c + tbl[11];
+        dst = sselCellBlock + tbl[11];
         dst[0xf] = (playerWork[e->type2].paletteBits.color + 8) | 0x80;
         dst[0xa] = dst[0xf];
     } else {
         InitAnimationForceUpdate(e, e->parent->type + 2);
         palette = (playerWork[e->type2].paletteBits.color + 8) | 0x80;
-        *(u8 *)(data_02171e1c + (tbl + e->type2)[2] + 0xa) = palette;
+        *(u8 *)(sselCellBlock + (tbl + e->type2)[2] + 0xa) = palette;
         palette = (playerWork[e->type2].paletteBits.color + 8) | 0x80;
-        *(u8 *)(data_02171e1c + (tbl + e->type2)[7] + 0xa) = palette;
+        *(u8 *)(sselCellBlock + (tbl + e->type2)[7] + 0xa) = palette;
     }
     VPLATE(e)->limit = data_0212c7d4[e->type2];
     VPLATE(e)->count = 0;

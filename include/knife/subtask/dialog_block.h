@@ -1,7 +1,7 @@
 #ifndef KNIFE_SUBTASK_DIALOG_BLOCK_H
 #define KNIFE_SUBTASK_DIALOG_BLOCK_H
 
-// State of the dialog shown over the screen (bss data_0217e604) and the table of the dialogs. The block also holds the
+// State of the dialog shown over the screen (bss subtaskDialog) and the table of the dialogs. The block also holds the
 // root view of the file select screen and the guard words of its two local static views.
 
 #include "types.h"
@@ -16,7 +16,7 @@ typedef struct DialogSpec {
 } DialogSpec;
 
 typedef struct DialogBlock {
-    u32 fileViewGuard;          // 0x00: bit 0 set once data_0217e684 is constructed
+    u32 fileViewGuard;          // 0x00: bit 0 set once fileSelViewStorage is constructed
     u32 vramSlot;               // 0x04: word saved from data_02117e60, restored by subtask_dialogDelete
     u32 screenExternal;         // 0x08: nonzero when the screen buffer must be sent
     s8 tileX;                   // 0x0c: rectangle of the dialog, in tiles
@@ -29,7 +29,7 @@ typedef struct DialogBlock {
     KnifeMsgScrn scrn;          // 0x48: scrn.screenBuffer is the screen buffer of the dialog
 } DialogBlock;
 
-extern DialogBlock data_0217e604;
-extern const DialogSpec data_020de9f8[];
+extern DialogBlock subtaskDialog;
+extern const DialogSpec dialogSpecTable[];
 
 #endif

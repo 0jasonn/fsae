@@ -26,7 +26,7 @@ void fileSelUIView_update(FileSelUIView *self) {
     s32 tx;
     s32 frames;
     volatile u32 *dispcnt;
-    ModeSelIndexTable rows = data_020de7d0;
+    ModeSelIndexTable rows = fileSelUpdateRowIds;
     UIObject *obj;
     s8 oldCursor;
     s32 curve;
@@ -48,7 +48,7 @@ void fileSelUIView_update(FileSelUIView *self) {
     case 5:
         dispcnt = (volatile u32 *)0x04001000;
         *dispcnt = (*dispcnt & ~0x1f00) | 0x1f00;
-        if (UIObject_getDurationRatio(&data_0217fe14) == 0x1000) {
+        if (UIObject_getDurationRatio(&fileSelTitleObjectA) == 0x1000) {
             UIObject_movePos(&fileSelTopPanel, sTopPanelPos[0] << 12, sTopPanelPos[1] << 12, sPanelMoveFrames, ANIMATION_CURVE_EASE_OUT);
             UIObject_movePos(&fileSelListPanel, sListPanelPos[0] << 12, sListPanelPos[1] << 12, sPanelMoveFrames, ANIMATION_CURVE_EASE_OUT);
             self->state = 6;
@@ -89,15 +89,15 @@ void fileSelUIView_update(FileSelUIView *self) {
                     frames = sViewMoveFrames;
                     i = 0;
                     self->needsRedraw = 1;
-                    UIObject_movePos(&data_0217fe14, 0, slotOffset << 12, frames, ANIMATION_CURVE_EASE_OUT);
-                    UIObject_movePos(&data_0217fe6c, 0, slotOffset << 12, frames, ANIMATION_CURVE_EASE_OUT);
-                    UIObject_movePos(&data_0217ec34, data_020de914[(s8)self->cursor][0] << 12,
-                                     (data_020de918[(s8)self->cursor][0] - slotOffset) << 12, frames, ANIMATION_CURVE_EASE_OUT);
+                    UIObject_movePos(&fileSelTitleObjectA, 0, slotOffset << 12, frames, ANIMATION_CURVE_EASE_OUT);
+                    UIObject_movePos(&fileSelTitleObjectB, 0, slotOffset << 12, frames, ANIMATION_CURVE_EASE_OUT);
+                    UIObject_movePos(&fileSelCursorObject, fileSelCursorPosX[(s8)self->cursor][0] << 12,
+                                     (fileSelCursorPosY[(s8)self->cursor][0] - slotOffset) << 12, frames, ANIMATION_CURVE_EASE_OUT);
                     for (i = 0; i < 3; i++) {
-                        UIObject_movePos(&fileSelUIObjects[(u8)i], data_020de8fc[i].x << 12, (data_020de8fc[i].y - slotOffset) << 12, frames,
+                        UIObject_movePos(&fileSelUIObjects[(u8)i], fileSelLabelPos[i].x << 12, (fileSelLabelPos[i].y - slotOffset) << 12, frames,
                                          ANIMATION_CURVE_EASE_OUT);
-                        ty = (data_020de92c[i].y - slotOffset) << 12;
-                        tx = data_020de92c[i].x << 12;
+                        ty = (fileSelRowPos[i].y - slotOffset) << 12;
+                        tx = fileSelRowPos[i].x << 12;
                         UIObject_movePos(&fileSelUIObjects[rows.ids[i * 2]], tx, ty, frames, ANIMATION_CURVE_EASE_OUT);
                         UIObject_movePos(&fileSelUIObjects[rows.ids[i * 2 + 1]], tx, ty, frames, ANIMATION_CURVE_EASE_OUT);
                     }
@@ -124,8 +124,8 @@ void fileSelUIView_update(FileSelUIView *self) {
                 SoundReq(0x3d);
             }
             CTRL->uiObjects[3].durationFP = 0;
-            CTRL->uiObjects[3].pos.x = data_020de914[(s8)self->cursor][0] << 12;
-            CTRL->uiObjects[3].pos.y = data_020de918[(s8)self->cursor][0] << 12;
+            CTRL->uiObjects[3].pos.x = fileSelCursorPosX[(s8)self->cursor][0] << 12;
+            CTRL->uiObjects[3].pos.y = fileSelCursorPosY[(s8)self->cursor][0] << 12;
             fileSelUIViewCtrl_addOamEntry_0ad964(CTRL, 3);
         }
         break;

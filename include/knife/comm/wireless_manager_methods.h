@@ -8,22 +8,13 @@
 #include "knife/comm/wireless_manager.h"
 #include "knife/comm/wirelessmanager.h"
 #include "engine/functions.h"
+#include "knife/comm/wireless_names.h"
+#include "knife/comm/wm_irq.h"
 
 // REG_IME, the interrupt master enable.
 #define WM_REG_IME (*(volatile u16 *)0x04000208)
 
 // The vtable of the InterruptDisabledSection and the handleResult name strings (rodata).
-extern char data_0211b0d4[];
-extern char data_0211b0dc[];  // name for handleResult after WM_Enable (turnOn)
-extern char data_0211b0e8[];  // name for handleResult after WM_PowerOff (turnOff)
-extern char data_0211b0f4[];  // name for handleResult after WM_Reset (turnOff)
-extern char data_0211b100[];  // name for handleResult after WM_Reset (reset)
-extern char data_0211b130[];  // name for handleResult after WM_EndDataSharing (endParent)
-extern char data_0211b144[];  // name for handleResult after WM_EndMP (endParent)
-extern char data_0211b160[];  // name for handleResult after WM_EndDataSharing (disconnect)
-extern char data_0211b174[];  // name for handleResult after WM_EndMP (disconnect)
-extern char data_0211b18c[];  // name for handleResult after WM_SetGameInfo (updateUserGameInfo)
-extern char data_0211b19c[];  // name for handleResult after WM_Reset (internalReset)
 
 // Knife::Comm::InterruptDisabledSection as a stack instance (same layout as include/knife/comm/wirelessmgr_d.h):
 // the vtable at +0 and the saved REG_IME value at +4. The constructor saves REG_IME and clears it; the
@@ -33,13 +24,13 @@ public:
     inline WmInterruptSection(void) {
         u16 saved;
 
-        vtbl = data_0211b0d4;
+        vtbl = Knife_InterruptDisabledSection_vtable;
         saved = WM_REG_IME;
         WM_REG_IME = 0;
         savedIme = saved;
     }
     inline ~WmInterruptSection(void) {
-        vtbl = data_0211b0d4;
+        vtbl = Knife_InterruptDisabledSection_vtable;
         (void)WM_REG_IME;
         WM_REG_IME = savedIme;
     }

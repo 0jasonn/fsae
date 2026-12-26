@@ -6,7 +6,7 @@
 extern "C" Pane *Window_init(Pane *self, void *owner, const PaneSpec *spec, void *ctx) {
     s32 i;
     Pane_init(self, spec, ctx);
-    self->vtable = data_02126b00;
+    self->vtable = windowVtable;
     self->fillColor = spec->id;
     self->itemCount = 0;
     self->items = NULL;

@@ -88,7 +88,7 @@
     .extern data_020d42a2
     .extern data_020d7dd0
     .extern data_020d7dd8
-    .extern data_020d7ed8
+    .extern sinTable256
     .extern data_020dc920
     .extern data_021166a4
     .extern data_02117fc0
@@ -131,7 +131,7 @@
     .extern data_021186bc
     .extern data_021186d0
     .extern data_021186dc
-    .extern data_021186e4
+    .extern plTelopRangeTable
     .extern data_02118710
     .extern data_02118718
     .extern data_02118720
@@ -199,15 +199,15 @@
     .extern drawBufferIndex
     .extern data_0212c4e8
     .extern data_0212c4ec
-    .extern data_0212c50c
+    .extern oamTransferPending
     .extern keysPressed
     .extern keysHeld
-    .extern data_0212c528
+    .extern objOamWritePtr
     .extern data_0212c540
     .extern randomSeed
-    .extern data_0212c558
-    .extern data_0212c568
-    .extern data_0212c56c
+    .extern affineSlotUsedMask
+    .extern displayStatePtr
+    .extern mdmaQueueWritePtr
     .extern data_0212c650
     .extern data_0212c65a
     .extern data_0212c660
@@ -223,8 +223,8 @@
     .extern data_0212db0c
     .extern data_0212ee90
     .extern data_021348dc
-    .extern data_021348f4
-    .extern data_0213490c
+    .extern bgScreenPageDirty
+    .extern checkListHead
     .extern areaOrigins
     .extern data_02134944
     .extern data_02140fa0
@@ -234,9 +234,9 @@
     .extern bgBuffLayer2
     .extern data_02163fa8
     .extern data_02165fa8
-    .extern data_02171e08
+    .extern zeldaData
     .extern data_02171e10
-    .extern data_02171e1c
+    .extern sselCellBlock
     .extern encntSpawnCount
     .extern flagBits
     .extern frameCounter
@@ -2193,7 +2193,7 @@ func_0208abb0:
     .size func_0208abb0, . - func_0208abb0
     .word data_0211a458 ; 0208ad78
     .word 0x80000000 ; 0208ad7c
-    .word data_021348f4 ; 0208ad80
+    .word bgScreenPageDirty ; 0208ad80
     .word drawBufferIndex ; 0208ad84
     .word data_0211a45c ; 0208ad88
     .word bgBuffLayer1 ; 0208ad8c
@@ -2375,7 +2375,7 @@ CheckLayerTransition:
     add r0, r4, #0x0 ; 0208aed4 adds r0, r4, #0x0
     pop {r4, r5, pc} ; 0208aed6 pop {r4, r5, pc}
 .L_0208aed8:
-    .word data_0212c568 ; 0208aed8
+    .word displayStatePtr ; 0208aed8
 .L_0208aedc:
     .word bgBuffLayer1 ; 0208aedc
     .size func_0208ada4, . - func_0208ada4

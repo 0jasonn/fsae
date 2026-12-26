@@ -16,8 +16,8 @@ void *GetCellsInRandomSet(u16 cell, u16 w, u16 h) {
     u16 *cells;
 
     for (i = 0; i < 8; i++) {
-        if (cell == data_02134ae8[i].cell && w == data_02134ae8[i].width && h == data_02134ae8[i].height) {
-            return &data_02134ae8[i];
+        if (cell == randomSetWorks[i].cell && w == randomSetWorks[i].width && h == randomSetWorks[i].height) {
+            return &randomSetWorks[i];
         }
     }
     cells = srchCells(cell, w, h);
@@ -25,13 +25,13 @@ void *GetCellsInRandomSet(u16 cell, u16 w, u16 h) {
         return NULL;
     }
     for (j = 0; j < 8; j++) {
-        if (data_02134ae8[j].cells == NULL) {
-            data_02134ae8[j].cells = cells;
-            data_02134ae8[j].cell = cell;
-            data_02134ae8[j].width = w;
-            data_02134ae8[j].height = h;
-            data_02134ae8[j].unk_08 = 0;
-            return &data_02134ae8[j];
+        if (randomSetWorks[j].cells == NULL) {
+            randomSetWorks[j].cells = cells;
+            randomSetWorks[j].cell = cell;
+            randomSetWorks[j].width = w;
+            randomSetWorks[j].height = h;
+            randomSetWorks[j].unk_08 = 0;
+            return &randomSetWorks[j];
         }
     }
     zFree(cells);
@@ -43,9 +43,9 @@ void RandomSetInit(void) {
     u16 i;
 
     for (i = 0; i < 8; i++) {
-        data_02134ae8[i].cells = NULL;
-        data_02134ae8[i].cell = 0;
-        data_02134ae8[i].width = 0;
-        data_02134ae8[i].height = 0;
+        randomSetWorks[i].cells = NULL;
+        randomSetWorks[i].cell = 0;
+        randomSetWorks[i].width = 0;
+        randomSetWorks[i].height = 0;
     }
 }

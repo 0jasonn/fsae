@@ -9,8 +9,8 @@
 typedef struct EquipIconPositions {
     VecFx32 pos[2];
 } EquipIconPositions;
-extern const EquipIconPositions data_020ddd5c; // positions while no player is active
-extern const EquipIconPositions data_020ddd74; // positions while a player is active
+extern const EquipIconPositions knifeHudIconIdlePositions; // positions while no player is active
+extern const EquipIconPositions knifeHudIconActivePositions; // positions while a player is active
 
 namespace Knife {
 VecFx32 Interp_VecFx32_Linear(const VecFx32 &a, const VecFx32 &b, s32 t); // 0x0209fb58

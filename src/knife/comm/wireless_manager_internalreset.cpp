@@ -19,7 +19,7 @@ BOOL Knife_Comm_WirelessManager_internalReset(void *self) {
     if (wm->state == 8 || wm->state == 0xb) {
         WM_EndDataSharing((u8 *)self + 0x1e0);
     }
-    if (!Knife_Comm_WirelessManager_handleResult(self, WM_Reset(Knife_Comm_WirelessManager_callback_WM_Reset), 0, data_0211b19c)) {
+    if (!Knife_Comm_WirelessManager_handleResult(self, WM_Reset(Knife_Comm_WirelessManager_callback_WM_Reset), 0, wmInternalResetName)) {
         wm->state = 0xe;
         wm->timer = 0;
         return FALSE;

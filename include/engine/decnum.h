@@ -18,27 +18,27 @@ typedef struct DecNumFormat {
 } DecNumFormat;
 
 // Decimal digit strings for powers of two.
-extern const u8 data_020df9cc[];
-extern const u8 data_020df9fc[];
-extern const u8 data_020dfa24[];
-extern const u8 data_020dfa3c[];
-extern const u8 data_020dfa4c[];
-extern const u8 data_020dfa54[];
-extern const u8 data_020dfa5c[];
-extern const u8 data_020dfa64[];
-extern const u8 data_020dfa6c[];
-extern const u8 data_020dfa70[];
-extern const u8 data_020dfa74[];
-extern const u8 data_020dfa78[];
-extern const u8 data_020dfa7c[];
-extern const u8 data_020dfa80[];
-extern const u8 data_020dfa84[];
-extern const u8 data_020dfa88[];
-extern const u8 data_020dfa8c[];
-extern const u8 data_020dfa90[];
-extern const u8 data_020dfa94[];
-extern const u8 data_020dfa98[];
-extern const u8 data_020dfa9c[];
+extern const u8 decnumPow2Neg64[];
+extern const u8 decnumPow2Neg53[];
+extern const u8 decnumPow2Neg32[];
+extern const u8 decnumPow2Neg16[];
+extern const u8 decnumPow2Neg8[];
+extern const u8 decnumPow2Neg7[];
+extern const u8 decnumPow2Neg6[];
+extern const u8 decnumPow2Neg5[];
+extern const u8 decnumPow2Neg4[];
+extern const u8 decnumPow2Neg3[];
+extern const u8 decnumPow2Neg2[];
+extern const u8 decnumPow2Neg1[];
+extern const u8 decnumPow2Exp0[];
+extern const u8 decnumPow2Exp1[];
+extern const u8 decnumPow2Exp2[];
+extern const u8 decnumPow2Exp3[];
+extern const u8 decnumPow2Exp4[];
+extern const u8 decnumPow2Exp5[];
+extern const u8 decnumPow2Exp6[];
+extern const u8 decnumPow2Exp7[];
+extern const u8 decnumPow2Exp8[];
 
 #ifdef __cplusplus
 extern "C" {

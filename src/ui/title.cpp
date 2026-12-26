@@ -39,12 +39,12 @@ void title_init(void) {
     displayState.displayFlags = 0x40;
     MIi_CpuClearFast(0xc0, (void *)0x07000000, 0x400);
     MIi_CpuClearFast(0xc0, objAffineSet, 0x800);
-    MIi_CpuClearFast(zero, data_0212ccb0, 0x200);
+    MIi_CpuClearFast(zero, mdmaQueue, 0x200);
     frameReady = zero;
     drawBufferIndex = zero;
-    data_0212c56c = (u32)data_0212ccb0;
-    data_0212c570 = (u32)data_0212cdb0;
-    data_0212c528 = (u32)objAffineSet;
+    mdmaQueueWritePtr = (u32)mdmaQueue;
+    mdmaQueueEnd = (u32)data_0212cdb0;
+    objOamWritePtr = (u32)objAffineSet;
     MessageInitialize();
     ObjWorkPoolClear();
     ObjMoveInit();
@@ -68,7 +68,7 @@ void title_init(void) {
     displayState.bg[3].scrollY = 0x5b;
     mapState.scrollX = zero;
     mapState.scrollY = 0x5b;
-    SetTblSetWorks(data_020d80d8);
+    SetTblSetWorks(titleSetTable);
     *(u32 *)&titleDialogBlock = *dispcnt & 0x300010;
     *dispcnt = (*dispcnt & 0xffcfffef) | 0x100010;
     effectState.messageIndex = zero;

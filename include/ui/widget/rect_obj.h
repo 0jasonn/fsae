@@ -22,4 +22,6 @@ extern "C" {
 RectObj *RectObj_initWithPos(RectObj *self, const s16 *pos, const s16 *size);
 }
 
+extern u8 rectObjVtable[];
+
 #endif

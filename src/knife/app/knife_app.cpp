@@ -9,6 +9,7 @@
 #include "knife/comm/wireless_manager.h"
 #include "knife/message/text_tokenizer.h"
 #include "engine/language.h"
+#include "ui/message.h"
 
 using namespace Knife::Message;
 
@@ -25,10 +26,10 @@ using namespace Knife::Message;
 //   0x0208dea0 KnifeApp::MessageRequest
 //   0x0208dfa4 KnifeApp::getCurrentLanguage and 0x0208dfc0 KnifeApp_getField20Address
 
-extern const char *data_0211abfc;
-extern u8 *data_02171e08; // first Zelda resource archive
-extern u8 *data_02171e18; // second Zelda resource archive
-extern u8 *data_02171e14; // map table
+extern const char *knifeApp_fontFilePath;
+extern u8 *zeldaData; // first Zelda resource archive
+extern u8 *zeldaLangData; // second Zelda resource archive
+extern u8 *zelmapData; // map table
 
 // KnifeApp::getInstance (0x0208da4c): creates the application object on first use. It builds the wireless icon, the two
 // text tokenizers and the HUD manager, sets the two tables, and registers the KnifeApp destructor.
@@ -93,9 +94,9 @@ typedef struct KnifeAppNameTable {
     const char *names[9];
 } KnifeAppNameTable;
 
-extern KnifeAppPathTable data_0211ac2c;
-extern KnifeAppDestTable data_0211ac20;
-extern KnifeAppNameTable data_0211acf8;
+extern KnifeAppPathTable knifeApp_dataFilePaths;
+extern KnifeAppDestTable knifeApp_dataFileBuffers;
+extern KnifeAppNameTable knifeApp_langDataFilePaths;
 extern void *data_02171e10;
 
 void KnifeApp_loadAllResource(void *self) {
@@ -106,16 +107,16 @@ void KnifeApp_loadAllResource(void *self) {
     u32 i;
     u32 id;
 
-    paths = data_0211ac2c;
-    dests = data_0211ac20;
+    paths = knifeApp_dataFilePaths;
+    dests = knifeApp_dataFileBuffers;
     for (i = 0; i < 3; i++) {
         *dests.dests[i] = loadFile(&size, paths.paths[i], 0x20);
     }
-    names = data_0211acf8;
-    data_02171e18 = (u8 *)loadFile(&size, names.names[languageIndex], 0x20);
+    names = knifeApp_langDataFilePaths;
+    zeldaLangData = (u8 *)loadFile(&size, names.names[languageIndex], 0x20);
     id = 0x27e;
     data_02171e10 = KnifeApp_getZeldaResource_08ddcc(self, id);
-    data_02171e0c = KnifeApp_getZeldaResource_08ddcc(self, id + 1);
+    cellAttrTable = KnifeApp_getZeldaResource_08ddcc(self, id + 1);
     KnifeApp_loadField20(self);
     {
         void *buffer = loadFile(&size, (const char *)knifeApp_messageFilePath, 0x20);
@@ -151,13 +152,13 @@ void KnifeApp_TextTokenizer_initWithData(void *self, void *data, u32 size) {
     }
 }
 
-// KnifeApp_loadField20 (0x0208dd8c): loads the file named by data_0211abfc into the object at +0x20 (when it could be read)
+// KnifeApp_loadField20 (0x0208dd8c): loads the file named by knifeApp_fontFilePath into the object at +0x20 (when it could be read)
 extern "C" void KnifeApp_loadField20(void *self);
 void KnifeApp_loadField20(void *self) {
     u32 size;
     void *buffer;
 
-    buffer = loadFile(&size, data_0211abfc, 0x20);
+    buffer = loadFile(&size, knifeApp_fontFilePath, 0x20);
     if (buffer == NULL) {
         return;
     }
@@ -172,7 +173,7 @@ u8 *KnifeApp_getZeldaResource_08ddcc(void *a, s32 id) {
 }
 
 // KnifeApp::getZeldaResource (0x0208dde0): returns the data of a resource of the Zelda resource archives and stores its
-// size. Ids from 0x1000 use the second archive (data_02171e18), the others the first one (data_02171e08). An archive is
+// size. Ids from 0x1000 use the second archive (zeldaLangData), the others the first one (zeldaData). An archive is
 // a table of (offset, size) entries at its start; the offsets are relative to the archive.
 
 typedef struct ZeldaResourceEntry {
@@ -185,19 +186,19 @@ void *KnifeApp_getZeldaResource_08dde0(void *app, s32 *size, s32 id) {
     u32 offset;
 
     if ((u32)id >= 0x1000) {
-        base = data_02171e18;
+        base = zeldaLangData;
         offset = ((ZeldaResourceEntry *)base)[id - 0x1000].offset;
         *size = ((ZeldaResourceEntry *)base)[id - 0x1000].size;
         return base + offset;
     }
-    base = data_02171e08;
+    base = zeldaData;
     offset = ((ZeldaResourceEntry *)base)[id].offset;
     *size = ((ZeldaResourceEntry *)base)[id].size;
     return base + offset;
 }
 
 // KnifeApp::getZelmapResource (0x0208de38) and KnifeApp::isWirelessMode (0x0208de54).
-extern u8 *data_02171e14;
+extern u8 *zelmapData;
 
 // KnifeApp::getZelmapResource (0x0208de38): an entry of the map table. Even ids are offsets from the table base, odd ids
 // are the raw entry.
@@ -205,7 +206,7 @@ u32 KnifeApp_getZelmapResource(void *app, u32 id) {
     u32 *table;
     u32 value;
 
-    table = (u32 *)data_02171e14;
+    table = (u32 *)zelmapData;
     value = table[id];
     if ((id & 1) == 0) {
         return (u32)table + value;
@@ -219,7 +220,7 @@ int KnifeApp_isWirelessMode(void *a) {
     u8 *manager;
 
     manager = (u8 *)Knife_Comm_WirelessManager_getInstance();
-    if (data_0212c4fc[0] != 0) {
+    if (wirelessShutdownPending[0] != 0) {
         return 1;
     }
     if (*(u32 *)(manager + 0x1c9c) != 0) {
@@ -231,7 +232,6 @@ int KnifeApp_isWirelessMode(void *a) {
 extern "C" {
 void KnifeApp_MessageRequest(void *self, s32 textId, void *tokenizer, void *analyzer, s32 value);
 }
-extern u8 data_0211ed80[]; // vtable of the app info getter used for the request
 
 // KnifeApp::MessageRequest (0x0208dea0): tokenizes the message, then lets each token analyze itself. Tokens with no
 // parts analyze once with index 0; the others analyze each part from the first index up to their count.
@@ -247,7 +247,7 @@ void KnifeApp_MessageRequest(void *self, s32 textId, void *tokenizer, void *anal
     s32 j;
     Token *token;
 
-    info.vtbl = data_0211ed80;
+    info.vtbl = appInfoGetterVtable;
     info.zero = 0;
     info.value = value;
     language = KnifeApp_getCurrentLanguage(KnifeApp_getInstance());
@@ -264,11 +264,11 @@ void KnifeApp_MessageRequest(void *self, s32 textId, void *tokenizer, void *anal
     }
 }
 
-// KnifeApp::getCurrentLanguage (0x0208dfa4): the language entry of the table at data_020dd9ac, chosen by the byte at
+// KnifeApp::getCurrentLanguage (0x0208dfa4): the language entry of the table at languageIdTable, chosen by the byte at
 // languageIndex
-extern s32 data_020dd9ac[];
+extern s32 languageIdTable[];
 s32 KnifeApp_getCurrentLanguage(void *self) {
-    return data_020dd9ac[languageIndex];
+    return languageIdTable[languageIndex];
 }
 
 // KnifeApp_getField20Address (0x0208dfc0): the address of the 0x20 field of the application object

@@ -22,7 +22,7 @@ void Knife_Comm_WirelessManager_update_idle2child(void *self) {
         break;
     case 1:
         if (Knife_Comm_WirelessManager_allocMPBuffer(self) != 0) {
-            ret = Knife_Comm_WirelessManager_handleResult(self, WM_StartMP((void *)Knife_Comm_WirelessManager_callback_WM_StartMP, wm->recvBuf, (u16)wm->recvSize, wm->sendBuf, (u16)wm->sendSize, 1), 0, data_0211b254);
+            ret = Knife_Comm_WirelessManager_handleResult(self, WM_StartMP((void *)Knife_Comm_WirelessManager_callback_WM_StartMP, wm->recvBuf, (u16)wm->recvSize, wm->sendBuf, (u16)wm->sendSize, 1), 0, wmChildStartMpName);
             if (ret != 0) {
                 wm->timer = 2;
                 return;
@@ -59,7 +59,7 @@ void Knife_Comm_WirelessManager_update_child(void *self) {
         MI_CpuFill8((u8 *)self + 0x1c5c, 0, 0x40);
         wm->linkValue = 0;
         result = WM_StepDataSharing((u8 *)self + 0x1e0, (u8 *)self + 0xa0, (u8 *)self + 0xac0);
-        ret = Knife_Comm_WirelessManager_handleResult(self, result, 0, data_0211b260);
+        ret = Knife_Comm_WirelessManager_handleResult(self, result, 0, wmChildDataSharingName);
         if (ret == 0) {
             wm->timer = 1;
             return;

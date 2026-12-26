@@ -46,7 +46,7 @@ typedef struct KNIFE_MSGSYS {
     /* 0e */ union {
         u8 layoutFlags; // 1 after msgInit/tlpInit
         struct {
-            u8 speedSetting : 4; // text speed, indexes the step table data_020d7c18
+            u8 speedSetting : 4; // text speed, indexes the step table textSpeedStepTable
             u8 frameBank : 2;    // bank passed to Knife_msgFrameDma
             u8 slotBank : 2;     // window slot bank
         };
@@ -98,21 +98,21 @@ typedef Knife::Message::KNIFE_MSGSYS KNIFE_MSGSYS;
 
 extern KNIFE_MSGSYS messageBox;
 extern KNIFE_MSGSYS telopBox;
-extern u8 data_0216efbc[0x34]; // sized: unsized, mwcc reorders msgInit's stores past it (block up to data_0216eff0)
+extern u8 msgWindowSerial[0x34]; // sized: unsized, mwcc reorders msgInit's stores past it (block up to msgDrawnWindowSlots)
 extern u8 msgChoiceBlock[];
-extern u8 data_0217d35c[]; // msgChoiceBlock + 4: column of each choice, through its own symbol
-extern u8 data_0217d360[]; // msgChoiceBlock + 8: row of each choice, through its own symbol
-extern u8 data_0216efc8[];
-extern u8 data_0216efd4[];
-extern u8 data_0211ed80[];
-extern u8 data_021371a0[];
+extern u8 msgChoiceColumns[]; // msgChoiceBlock + 4: column of each choice, through its own symbol
+extern u8 msgChoiceRows[]; // msgChoiceBlock + 8: row of each choice, through its own symbol
+extern u8 msgAppInfoGetter[];
+extern u8 telopAppInfoGetter[];
+extern u8 appInfoGetterVtable[];
+extern u8 msgCharBuffer[];
 extern MsgStateFunc messageStates[];
 extern MsgStateFunc telopStates[];
 extern VoidFunc msgMoveTable[];
 extern WindowSlot telopWindowSlots[];
-extern WindowSlot data_0216f010[];
-extern WindowSlot data_0216efe0[];
-extern WindowSlot data_0216eff0[];
+extern WindowSlot telopDrawnWindowSlots[];
+extern WindowSlot msgWindowSlots[];
+extern WindowSlot msgDrawnWindowSlots[];
 #include "engine/cockpit_state.h"
 
 extern void knife_msgLineChange(KNIFE_MSGSYS *msg, s32 lines);

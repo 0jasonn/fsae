@@ -82,8 +82,8 @@ void Knife_Hud_HudManager_updateStatusUp(Knife::Hud::HudManager *self, s32 mode)
         hide = (playerWork[i].motionId == 0xa9 || frameCounter.playersBoundPrev != 0 || frameCounter.pauseRequest != 0)
                        ? 0x200
                        : hide;
-        KnifeHud_setStatusIcon(icon, x, y, hide, attr2, data_020ddc94[marker->kind]);
-        arrow->attr01 = hide | KnifeHud_attr01(x + 8, y + data_020ddc84[(marker->timer / 4) % 5]);
+        KnifeHud_setStatusIcon(icon, x, y, hide, attr2, knifeHudStatusIconPalettes[marker->kind]);
+        arrow->attr01 = hide | KnifeHud_attr01(x + 8, y + knifeHudArrowBobOffsets[(marker->timer / 4) % 5]);
         arrow->attr2 = 0x77d8;
         marker->timer++;
         if (marker->timer > 0xb4) {

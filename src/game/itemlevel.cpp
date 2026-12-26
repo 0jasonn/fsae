@@ -20,7 +20,7 @@ void CalcItemLevel(void) {
     u8 player;
     for (player = 0; player < gameState.playerCount; player++) {
         int gain = CalcRupeeDiff(player);
-        const u16 *threshold = &data_02117b20[gameState.stageNo * 8];
+        const u16 *threshold = &itemLevelThresholds[gameState.stageNo * 8];
         u8 level = 0;
         do {
             if (threshold[0] > gain) {

@@ -162,7 +162,7 @@ typedef struct MenuWork {
     /* 40000 */ MenuSub sub;
 } MenuWork;
 
-extern u8 data_02127188[];
+extern u8 menuGuidePageName[];
 
 // Wrapper object whose first word is a menu pointer (used by Menu_RunFromWrapper).
 typedef struct MenuWrapper {
@@ -204,7 +204,7 @@ typedef struct MenuViewState {
 
 extern "C" {
 s32 Ctrl_handleInput(void *obj, MenuEvent *event, MenuInput *input);
-extern u8 data_02127178[]; // the resource path "manual"
+extern u8 menuManualListName[]; // the resource path "manual"
 void Menu_LoadManual(void *menu, s32 lang);
 void Menu_InitPool(MenuPool *pool, s32 value);
 void Menu_Init(MenuWork *menu);

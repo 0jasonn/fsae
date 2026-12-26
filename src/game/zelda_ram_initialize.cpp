@@ -4,7 +4,7 @@
 #include "game/backup.h"
 #include "engine/zelda_ram.h"
 
-extern const u8 data_020dd990[][8]; // accepted game names ("GoGameS"), 8 bytes each
+extern const u8 acceptedSaveNames[][8]; // accepted game names ("GoGameS"), 8 bytes each
 
 // The ROM has two literal-pool words for multiSioSelect (the condition and the strb use one, the name loop base and the
 // rewrite tail the other). A second declaration of the same C symbol in another namespace makes mwcc treat it as a
@@ -25,7 +25,7 @@ s32 ZeldaRamInitialize(void) {
         multiSioSelect.unk_05[1] == 0 && multiSioSelect.unk_05[2] == 0) {
         index = found = 0;
         for (; index < 1; index++) {
-            name = data_020dd990[index];
+            name = acceptedSaveNames[index];
             header = (const u8 *)&ZeldaRamAlias::multiSioSelect + 9;
             remaining = 7;
             for (; remaining > 0; remaining--) {
@@ -46,7 +46,7 @@ s32 ZeldaRamInitialize(void) {
         return result;
     }
     if (ReadCartInfo((u32 *)&ZeldaRamAlias::multiSioSelect) != 0) {
-        MIi_CpuCopy32(data_02117e50, &ZeldaRamAlias::multiSioSelect, 0x10);
+        MIi_CpuCopy32(defaultSaveSystemBlock, &ZeldaRamAlias::multiSioSelect, 0x10);
         Knife_writeHeaderBlock((const u32 *)&ZeldaRamAlias::multiSioSelect);
     }
     return -1;

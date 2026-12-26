@@ -14,15 +14,15 @@ void DispReset(void) {
     *dispcnt = ConvertDispCntToTWL(zero, *dispcnt);
     frameReady = zero;
     drawBufferIndex = zero;
-    data_0212c56c = (u32)data_0212ccb0;
-    data_0212c570 = (u32)data_0212cdb0;
-    data_0212c528 = (u32)data_0212de50;
+    mdmaQueueWritePtr = (u32)mdmaQueue;
+    mdmaQueueEnd = (u32)data_0212cdb0;
+    objOamWritePtr = (u32)data_0212de50;
     frameState.unk_05 = zero;
     frameState.unk_04 = zero;
     DispCtrlClear();
     MIi_CpuClearFast(0xc0, (void *)0x07000000, 0x400);
     MIi_CpuClearFast(0xc0, objAffineSet, 0x800);
-    MIi_CpuClearFast(zero, data_0212ccb0, 0x200);
+    MIi_CpuClearFast(zero, mdmaQueue, 0x200);
     MIi_CpuClearFast(zero, hudTileMap, 0x1000);
     if (hblankDma.enabled != 0) {
         MI_StopDma(zero);

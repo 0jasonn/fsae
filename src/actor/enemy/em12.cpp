@@ -399,7 +399,7 @@ void igoalGetDir(Entity *e) {
         cellA = GetCellKindAtWorldCoords((s16)(e->x.HALF.HI + em12_walkOffsets[idx]), (s16)(e->y.HALF.HI + em12_walkOffsets[idx + 1]), e->layer);
         cellB = GetCellKindAtWorldCoords((s16)(e->x.HALF.HI + em12_walkOffsets[idx + 2]), (s16)(e->y.HALF.HI + em12_walkOffsets[idx + 3]), e->layer);
     }
-    if (data_02171e0c[cellA] == 0 && data_02171e0c[cellB] == 0) {
+    if (cellAttrTable[cellA] == 0 && cellAttrTable[cellB] == 0) {
         work = 0;
     }
     listLeft = 11;

@@ -89,7 +89,7 @@
     .extern data_020d42a2
     .extern data_020d7dd0
     .extern data_020d7dd8
-    .extern data_020d7ed8
+    .extern sinTable256
     .extern data_020dc920
     .extern data_021166a4
     .extern data_02117fc0
@@ -132,7 +132,7 @@
     .extern data_021186bc
     .extern data_021186d0
     .extern data_021186dc
-    .extern data_021186e4
+    .extern plTelopRangeTable
     .extern data_02118710
     .extern data_02118718
     .extern data_02118720
@@ -200,15 +200,15 @@
     .extern drawBufferIndex
     .extern data_0212c4e8
     .extern data_0212c4ec
-    .extern data_0212c50c
+    .extern oamTransferPending
     .extern keysPressed
     .extern keysHeld
-    .extern data_0212c528
+    .extern objOamWritePtr
     .extern data_0212c540
     .extern randomSeed
-    .extern data_0212c558
-    .extern data_0212c568
-    .extern data_0212c56c
+    .extern affineSlotUsedMask
+    .extern displayStatePtr
+    .extern mdmaQueueWritePtr
     .extern data_0212c650
     .extern data_0212c65a
     .extern data_0212c660
@@ -224,8 +224,8 @@
     .extern data_0212db0c
     .extern data_0212ee90
     .extern data_021348dc
-    .extern data_021348f4
-    .extern data_0213490c
+    .extern bgScreenPageDirty
+    .extern checkListHead
     .extern areaOrigins
     .extern data_02134944
     .extern data_02140fa0
@@ -235,9 +235,9 @@
     .extern bgBuffLayer2
     .extern data_02163fa8
     .extern data_02165fa8
-    .extern data_02171e08
+    .extern zeldaData
     .extern data_02171e10
-    .extern data_02171e1c
+    .extern sselCellBlock
     .extern encntSpawnCount
     .extern flagBits
     .extern frameCounter
@@ -423,7 +423,7 @@ _Z13func_0208309cv:
 .L_020830ca:
     pop {r4, r5, pc} ; 020830ca pop {r4, r5, pc}
 .L_020830cc:
-    .word data_021348f4 ; 020830cc
+    .word bgScreenPageDirty ; 020830cc
 .L_020830d0:
     .word drawBufferIndex ; 020830d0
 .L_020830d4:
@@ -505,7 +505,7 @@ _Z12DrawEntitiesv:
 .L_02083164:
     .word drawBufferIndex ; 02083164
 .L_02083168:
-    .word data_0212c50c ; 02083168
+    .word oamTransferPending ; 02083168
 .L_0208316c:
     .word data_0212c4ec ; 0208316c
 .L_02083170:
@@ -517,7 +517,7 @@ _Z12DrawEntitiesv:
 .L_0208317c:
     .word data_0212d604 ; 0208317c
 .L_02083180:
-    .word data_0212c528 ; 02083180
+    .word objOamWritePtr ; 02083180
     .size _Z12DrawEntitiesv, . - _Z12DrawEntitiesv
 
     .thumb
@@ -1012,11 +1012,11 @@ func_02083348:
 .L_020834fc:
     .word 0x800 ; 020834fc
     .size func_02083188, . - func_02083188
-    .word data_02171e1c ; 02083500
+    .word sselCellBlock ; 02083500
     .word 0x0000f000 ; 02083504
     .word data_0212c668 ; 02083508
     .word 0x3e003f00 ; 0208350c
-    .word data_0212c528 ; 02083510
+    .word objOamWritePtr ; 02083510
     .word 0x000000c0 ; 02083514
     .word data_02117fd0 ; 02083518
     .word data_02117fd4 ; 0208351c
@@ -1188,7 +1188,7 @@ func_020835bc:
 .L_0208364c:
     .word 0x1ff ; 0208364c
 .L_02083650:
-    .word data_0212c528 ; 02083650
+    .word objOamWritePtr ; 02083650
     .size func_0208352c, . - func_0208352c
     .word data_0212c668 ; 02083654
     .word 0x000000ff ; 02083658

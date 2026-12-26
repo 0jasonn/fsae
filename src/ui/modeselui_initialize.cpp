@@ -8,13 +8,13 @@ inline void *operator new(size_t, void *storage) throw() {
 }
 
 void modeSelUIView_initialize(ModeSelUIView *self) {
-    if ((data_0217e2d4.modeSelectPlayStyle & 1) == 0) {
-        ::new (&data_0217e3d4) playStyleSelUIView;
-        data_0217e2d4.modeSelectPlayStyle |= 1;
+    if ((uiViewGuards.modeSelectPlayStyle & 1) == 0) {
+        ::new (&modeSelPlayStyleView) playStyleSelUIView;
+        uiViewGuards.modeSelectPlayStyle |= 1;
     }
 
     basedUIView_initialize(&self->base);
-    self->child = &data_0217e3d4;
+    self->child = &modeSelPlayStyleView;
     self->cursor = 0;
     self->state = 0;
     self->needsRedraw = 0;

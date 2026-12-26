@@ -12,15 +12,15 @@
 // other three history rows.
 void keysync_init(void) {
     u8 i;
-    u16 *keyHistory = (u16 *)data_02134cb0;
+    u16 *keyHistory = (u16 *)keyRing;
 
-    MIi_CpuClear16(0xc000, data_02134cb0, 0x80);
+    MIi_CpuClear16(0xc000, keyRing, 0x80);
     for (i = 0xe; i < 0x10; i++) {
         keyHistory[i + 0x30] = 0;
         keyHistory[i] = keyHistory[i + 0x10] = keyHistory[i + 0x20] = keyHistory[i + 0x30];
     }
     MIi_CpuClear16(0, &comWork.next, sizeof(ComPacket));
-    data_0212c538 = 0;
+    keyRingFrame = 0;
     comWork.phase += 1;
 }
 

@@ -7,6 +7,6 @@
 void doorsel_init(void);
 
 // Door select screen table list given to SetTblSetWorks
-extern const u8 data_020cfc3c[];
+extern const u8 doorSelSetWorkTable[];
 
 #endif

@@ -6,7 +6,7 @@
 #include "game/area_origin.h"
 
 // Pairs of u16 (x and y bounds) indexed by player or effect number
-extern const u16 data_02104a30[][2];
+extern const u16 opdemoPlayerTargets[][2];
 extern const u16 fairyMoveTable[][2];
 
 extern u32 opTitleState;
@@ -38,7 +38,7 @@ extern const u16 data_021094dc[];
 void OpeningTaskFinalzie(void);
 void ObjMoveInit(void);
 
-extern u8 data_020d80d8[];
+extern u8 titleSetTable[];
 #include "engine/cockpit_state.h"
 #include "engine/vblank_request.h"
 #include "engine/com_work.h"
@@ -71,7 +71,7 @@ extern const u8 pauseDialogRect[];
 // The menu entry of each dialog choice, per mode (the ROM copies the two initialisers from rodata)
 typedef struct PauseOptionList4 { u8 ids[4]; } PauseOptionList4;
 typedef struct PauseOptionList3 { u8 ids[3]; } PauseOptionList3;
-extern const PauseOptionList4 data_020d8138; // single player
-extern const PauseOptionList3 data_020d8134; // wireless
+extern const PauseOptionList4 pauseOptionsSingle; // single player
+extern const PauseOptionList3 pauseOptionsWireless; // wireless
 
 #endif

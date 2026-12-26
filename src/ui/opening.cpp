@@ -29,8 +29,8 @@ void title_MakeFadeBuff256(u32 color, u32 weight) {
     s32 g;
     u32 c;
 
-    src = data_0216fd04;
-    dst = data_02170104;
+    src = openingBgScreen;
+    dst = fadedBgScreen;
     for (i = 0; i < 0x20; i++) {
         n = 0x10;
         do {
@@ -56,7 +56,7 @@ void PaletteFade_ClearBufferFlag(void) {
     paletteFade.bufferSelect = 0;
 }
 
-// Applies the fade level taken from bg[3].scrollY of the display block (data_0212c6f0), blends and uploads the palette
+// Applies the fade level taken from bg[3].scrollY of the display block (displayStateLatched), blends and uploads the palette
 // buffer.
 void title_resourceCtrlCallback(DISP_CTRL_ *ctrl) {
     u16 fadeLevel = ctrl->bg[3].scrollY;
@@ -89,7 +89,7 @@ void title_resourceCtrlCallback(DISP_CTRL_ *ctrl) {
     Vram_ResetMainBankA();
     GX_TrySetBankForLCDC(0x20);
     GX_TrySetBankForLCDC(0x40);
-    MIi_CpuCopyFast(paletteFade.bufferSelect != 0 ? data_0216fd04 : data_02170104, (void *)0x06896000, 0x400);
+    MIi_CpuCopyFast(paletteFade.bufferSelect != 0 ? openingBgScreen : fadedBgScreen, (void *)0x06896000, 0x400);
     func_02014c24(0x60);
 }
 
@@ -100,8 +100,8 @@ void setupVirtualScreenCallback(void) {
     paletteFade.fadeLevel = 0xffff;
     Vram_ResetMainBankB();
     copySource = KnifeApp_getZeldaResource_08dde0(KnifeApp_getInstance(), &copySize, 0x3b);
-    MIi_CpuCopyFast(copySource, data_0216fd04, copySize);
-    MIi_CpuCopyFast(copySource, data_02170104, copySize);
+    MIi_CpuCopyFast(copySource, openingBgScreen, copySize);
+    MIi_CpuCopyFast(copySource, fadedBgScreen, copySize);
     paletteFade.bufferSelect = 1;
     paletteFade.fadeActive = 0;
 }
@@ -125,7 +125,7 @@ void OpeningTaskFinalzie(void) {
 
 void OpeningTask(void) {
     Random();
-    data_02104a24[taskStep]();
+    openingTaskTable[taskStep]();
     mist_effect();
 }
 
@@ -342,7 +342,7 @@ s32 is_op_demo_end(void) {
 }
 
 void op_demo(void) {
-    data_02104a40[taskSubStep]();
+    openingSceneTable[taskSubStep]();
     objMoveFunc();
     DrawEntities();
     VGroupManager();

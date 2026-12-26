@@ -96,7 +96,7 @@
     .extern data_020d42a2
     .extern data_020d7dd0
     .extern data_020d7dd8
-    .extern data_020d7ed8
+    .extern sinTable256
     .extern data_020dc920
     .extern data_021166a4
     .extern data_02117fc0
@@ -139,7 +139,7 @@
     .extern data_021186bc
     .extern data_021186d0
     .extern data_021186dc
-    .extern data_021186e4
+    .extern plTelopRangeTable
     .extern data_02118710
     .extern data_02118718
     .extern data_02118720
@@ -207,15 +207,15 @@
     .extern drawBufferIndex
     .extern data_0212c4e8
     .extern data_0212c4ec
-    .extern data_0212c50c
+    .extern oamTransferPending
     .extern keysPressed
     .extern keysHeld
-    .extern data_0212c528
+    .extern objOamWritePtr
     .extern data_0212c540
     .extern randomSeed
-    .extern data_0212c558
-    .extern data_0212c568
-    .extern data_0212c56c
+    .extern affineSlotUsedMask
+    .extern displayStatePtr
+    .extern mdmaQueueWritePtr
     .extern data_0212c650
     .extern data_0212c65a
     .extern data_0212c660
@@ -231,8 +231,8 @@
     .extern data_0212db0c
     .extern data_0212ee90
     .extern data_021348dc
-    .extern data_021348f4
-    .extern data_0213490c
+    .extern bgScreenPageDirty
+    .extern checkListHead
     .extern areaOrigins
     .extern data_02134944
     .extern data_02140fa0
@@ -242,9 +242,9 @@
     .extern bgBuffLayer2
     .extern data_02163fa8
     .extern data_02165fa8
-    .extern data_02171e08
+    .extern zeldaData
     .extern data_02171e10
-    .extern data_02171e1c
+    .extern sselCellBlock
     .extern encntSpawnCount
     .extern flagBits
     .extern frameCounter
@@ -568,7 +568,7 @@ func_020868b0:
 .L_0208694c:
     .word gameState ; 0208694c
 .L_02086950:
-    .word data_021186e4 ; 02086950
+    .word plTelopRangeTable ; 02086950
     .size func_020867d8, . - func_020867d8
     .word data_021186b4 ; 02086954
     .word 0x0000fbff ; 02086958

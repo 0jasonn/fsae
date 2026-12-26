@@ -5,10 +5,9 @@
 #include "ui/widget/rect_obj.h"
 
 // rect_obj: functions RectObj_init (0x020b7c50), RectObj_noop (0x020b7cd0) and RectObj_updateBounds (0x020b7cd4).
-// RectObj_initWithPos (0x020b7c80) is parked in scratch/agentF/nonmatching. data_02126d08 is the vtable of RectObj. Bit 0 of the flag byte at +0x10 freezes the
+// RectObj_initWithPos (0x020b7c80) is parked in scratch/agentF/nonmatching. rectObjVtable is the vtable of RectObj. Bit 0 of the flag byte at +0x10 freezes the
 // bounds (RectObj_updateBounds does nothing while it is set).
 
-extern u8 data_02126d08[];
 
 // RectObj_noop(self) (0x020b7cd0, provisional name): does nothing
 extern "C" void RectObj_noop(RectObj *self);

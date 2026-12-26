@@ -4,7 +4,7 @@
 #include "global.h"
 #include "actor/object/tama11.h"
 
-// mdma module, 0x02080d18 to 0x02080e58. Command records in data_0212ccb0: a 4-byte source, a 4-byte destination and a
+// mdma module, 0x02080d18 to 0x02080e58. Command records in mdmaQueue: a 4-byte source, a 4-byte destination and a
 // 2-byte size (little endian), 10 bytes in all; each function takes a record and returns the record after it.
 //   mdma (0x02080d18): copies the block with MIi_CpuCopyFast.
 //   MdmaCheck (0x02080d70): true while the write cursor of the current half is below the end of that half.
@@ -28,7 +28,7 @@ unsigned char *mdma(unsigned char *record) {
 
 // MdmaCheck (0x02080d70)
 BOOL MdmaCheck(void) {
-    return data_0212c56c < (u32)(data_0212ccb0 + (drawBufferIndex << 8) + 0xf6);
+    return mdmaQueueWritePtr < (u32)(mdmaQueue + (drawBufferIndex << 8) + 0xf6);
 }
 
 // mdma_zMalloc (0x02080da8)

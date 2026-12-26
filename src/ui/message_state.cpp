@@ -21,7 +21,7 @@ int tlpInit(void) {
     telop->layoutFlags = (telop->layoutFlags & ~0xf) | 1;
     telop->msgId &= idMask;
     Knife_MsgReadPtrFromID(&telopBox.datRead, telop->msgId);
-    MIi_CpuClearFast(idMask - 0x8000, (u8 *)&data_021371a0 + 0x1080, 0x500);
+    MIi_CpuClearFast(idMask - 0x8000, (u8 *)&msgCharBuffer + 0x1080, 0x500);
     Stub_IgnoreArg(initMode);
     SoundReq(0x79);
     telop->drawFlags = (telop->drawFlags & ~0x1f) | 0x18;
@@ -32,15 +32,15 @@ int tlpInit(void) {
     telop->renderer = (struct MsgRendererView *)((u8 *)KnifeApp_getInstance() + 0x144);
     telop->tokenizer = (Knife::Message::TextTokenizer *)((u8 *)KnifeApp_getInstance() + 0x180);
     Knife_palletChange(telop, 0x71);
-    flags = *(u32 *)(data_0216efbc + 8);
+    flags = *(u32 *)(msgWindowSerial + 8);
     if ((flags & 1) == 0) {
-        *(u8 **)(data_0216efbc + 0x18) = data_0211ed80;
-        *(u32 *)(data_0216efbc + 0x1c) = 0;
-        *(u32 *)(data_0216efbc + 0x20) = 0;
-        *(u32 *)(data_0216efbc + 8) = flags | 1;
+        *(u8 **)(msgWindowSerial + 0x18) = appInfoGetterVtable;
+        *(u32 *)(msgWindowSerial + 0x1c) = 0;
+        *(u32 *)(msgWindowSerial + 0x20) = 0;
+        *(u32 *)(msgWindowSerial + 8) = flags | 1;
     }
-    telop->appInfo = data_0216efd4;
-    *(KNIFE_MSGSYS **)(data_0216efd4 + 4) = telop;
+    telop->appInfo = telopAppInfoGetter;
+    *(KNIFE_MSGSYS **)(telopAppInfoGetter + 4) = telop;
     return 0;
 }
 

@@ -15,7 +15,7 @@
 
 Knife::File::Entity *Knife_File_Entity_ctor(Knife::File::Entity *self, const char *name) {
     self->prev = self;
-    *(void **)self = data_0211abbc;
+    *(void **)self = Knife_File_Entity_vtable;
     self->next = self;
     self->readDone = 0;
     FS_InitFile(&self->fsFile);
@@ -24,7 +24,7 @@ Knife::File::Entity *Knife_File_Entity_ctor(Knife::File::Entity *self, const cha
 }
 
 void Knife_File_Entity_dtor_Entity_08c6f4(Knife::File::Entity *self) {
-    *(void **)self = data_0211abcc;
+    *(void **)self = Knife_File_List_vtable;
     self->next->prev = self->prev;
     self->prev->next = self->next;
     self->prev = self;
@@ -32,7 +32,7 @@ void Knife_File_Entity_dtor_Entity_08c6f4(Knife::File::Entity *self) {
 }
 
 Knife::File::Entity *Knife_File_Entity_dtor_Entity_08c720(Knife::File::Entity *self) {
-    *(void **)self = data_0211abcc;
+    *(void **)self = Knife_File_List_vtable;
     self->next->prev = self->prev;
     self->prev->next = self->next;
     self->prev = self;
@@ -95,7 +95,7 @@ BOOL Entity::read(void) {
 // List::~List, deleting dtor (0x0208c82c): unlinks the node, leaves the List vtable and frees it
 extern "C" Knife::File::List *Knife_File_List_dtor_List_08c82c(Knife::File::List *self);
 Knife::File::List *Knife_File_List_dtor_List_08c82c(Knife::File::List *self) {
-    *(void **)self = data_0211abcc;
+    *(void **)self = Knife_File_List_vtable;
     self->next->prev = self->prev;
     self->prev->next = self->next;
     self->prev = self;
@@ -107,7 +107,7 @@ Knife::File::List *Knife_File_List_dtor_List_08c82c(Knife::File::List *self) {
 // List::~List, base dtor (0x0208c868): unlinks the node and leaves the List vtable
 extern "C" void Knife_File_List_dtor_List_08c868(Knife::File::List *self);
 void Knife_File_List_dtor_List_08c868(Knife::File::List *self) {
-    *(void **)self = data_0211abcc;
+    *(void **)self = Knife_File_List_vtable;
     self->next->prev = self->prev;
     self->prev->next = self->next;
     self->prev = self;
@@ -123,28 +123,28 @@ void System::threadFunction(void *arg) {
     Entity *entity;
     BOOL empty;
 
-    if (data_02172138.quitRequested == 0) {
+    if (knifeFileSystem.quitRequested == 0) {
         do {
             for (;;) {
-                OS_LockMutexFromWToR(&data_02172138.mutex);
-                empty = (List *)&data_02172138.queue == data_02172138.queue.next;
-                OS_UnlockMutex(&data_02172138.mutex);
+                OS_LockMutexFromWToR(&knifeFileSystem.mutex);
+                empty = (List *)&knifeFileSystem.queue == knifeFileSystem.queue.next;
+                OS_UnlockMutex(&knifeFileSystem.mutex);
                 if (!empty) {
                     break;
                 }
-                Os_WaitEventExWrap(&data_02172138.event, 1, 0);
-                OS_ClearEvent(&data_02172138.event, 1);
+                Os_WaitEventExWrap(&knifeFileSystem.event, 1, 0);
+                OS_ClearEvent(&knifeFileSystem.event, 1);
             }
-            OS_LockMutexFromWToR(&data_02172138.mutex);
-            entity = (Entity *)data_02172138.queue.next;
+            OS_LockMutexFromWToR(&knifeFileSystem.mutex);
+            entity = (Entity *)knifeFileSystem.queue.next;
             entity->next->prev = entity->prev;
             entity->prev->next = entity->next;
             entity->prev = entity;
             entity->next = entity;
-            OS_UnlockMutex(&data_02172138.mutex);
+            OS_UnlockMutex(&knifeFileSystem.mutex);
             entity->read();
             yieldThread();
-        } while (data_02172138.quitRequested == 0);
+        } while (knifeFileSystem.quitRequested == 0);
     }
     OS_ExitThread();
 }
@@ -155,17 +155,17 @@ void System::initialize(u32 flags) {
     s32 tableSize;
     void *tableBuf;
 
-    data_02172138.quitRequested = 0;
+    knifeFileSystem.quitRequested = 0;
     FS_Init(flags);
     tableSize = WBT_SetPacketSize(0, 0);
     tableBuf = GlobalAlloc(tableSize);
     WBT_SetPacketSize(tableBuf, tableSize);
     OS_EnableIrqMask((flags & 0x10 ? 0x10000000 : 0x100) << (flags & 3));
-    OS_InitMutex(&data_02172138.mutex);
-    OS_InitEvent(&data_02172138.event);
-    OS_CreateThread(&data_02172138.thread, System::threadFunction, 0, &m4aSoundWork, 0x4000,
+    OS_InitMutex(&knifeFileSystem.mutex);
+    OS_InitEvent(&knifeFileSystem.event);
+    OS_CreateThread(&knifeFileSystem.thread, System::threadFunction, 0, &m4aSoundWork, 0x4000,
                     Obj_GetField70(OSi_ThreadInfo.current));
-    OS_WakeupThreadDirect(&data_02172138.thread);
+    OS_WakeupThreadDirect(&knifeFileSystem.thread);
     Stub_EmptyC();
 }
 
@@ -184,16 +184,16 @@ Entity *System::alloc(const char *name) {
     if (entity != NULL) {
         entity = Knife_File_Entity_ctor(entity, name);
     }
-    OS_LockMutexFromWToR(&data_02172138.mutex);
-    wasEmpty = (List *)&data_02172138.queue == data_02172138.queue.next;
-    entity->next = data_02172138.queue.prev->next;
-    entity->prev = data_02172138.queue.prev;
-    data_02172138.queue.prev->next = entity;
-    data_02172138.queue.prev = entity;
+    OS_LockMutexFromWToR(&knifeFileSystem.mutex);
+    wasEmpty = (List *)&knifeFileSystem.queue == knifeFileSystem.queue.next;
+    entity->next = knifeFileSystem.queue.prev->next;
+    entity->prev = knifeFileSystem.queue.prev;
+    knifeFileSystem.queue.prev->next = entity;
+    knifeFileSystem.queue.prev = entity;
     if (wasEmpty) {
-        OS_SignalEvent(&data_02172138.event, 1);
+        OS_SignalEvent(&knifeFileSystem.event, 1);
     }
-    OS_UnlockMutex(&data_02172138.mutex);
+    OS_UnlockMutex(&knifeFileSystem.mutex);
     return entity;
 }
 
@@ -216,8 +216,8 @@ void System::allocGroup(u16 group) {
         index = (u16)(i + group * 2);
         record = &m4aSoundWork.records[index];
         if (record->valid != 0) {
-            if (data_021762b8[index].waveData == NULL && data_02176278[index] == NULL) {
-                data_02176278[index] = alloc(record->name);
+            if (knifeFileSlotInfos[index].waveData == NULL && knifeFileSlotEntities[index] == NULL) {
+                knifeFileSlotEntities[index] = alloc(record->name);
             }
         }
     }
@@ -239,8 +239,8 @@ void m4aLockWaveData(u16 id) {
     Knife::File::SlotInfo *b;
 
     first = (id - 0x1ea) * 2;
-    a = &data_021762b8[first];
-    b = &data_021762b8[first + 1];
+    a = &knifeFileSlotInfos[first];
+    b = &knifeFileSlotInfos[first + 1];
     b->lockFlag = 1;
     a->lockFlag = b->lockFlag;
 }
@@ -252,8 +252,8 @@ void m4aUnlockWaveData(u16 id) {
     Knife::File::SlotInfo *b;
 
     first = (id - 0x1ea) * 2;
-    a = &data_021762b8[first];
-    b = &data_021762b8[first + 1];
+    a = &knifeFileSlotInfos[first];
+    b = &knifeFileSlotInfos[first + 1];
     b->lockFlag = 0;
     a->lockFlag = b->lockFlag;
 }
@@ -262,7 +262,7 @@ void m4aUnlockWaveData(u16 id) {
 void m4aRegistWaveData(s32 index, s32 which, const void *waveData) {
     Knife::File::SlotInfo *slot;
 
-    slot = &data_021762b8[which + index * 2];
+    slot = &knifeFileSlotInfos[which + index * 2];
     slot->waveData = (void *)waveData;
     slot->registered = 1;
 }
@@ -277,17 +277,17 @@ void m4aReleaseWaveData(s32 index, s32 which) {
     if (m4aSoundWork.records[slot].valid == 0) {
         return;
     }
-    if (data_021762b8[slot].waveData == NULL) {
+    if (knifeFileSlotInfos[slot].waveData == NULL) {
         return;
     }
-    if (data_021762b8[slot].lockFlag != 0) {
+    if (knifeFileSlotInfos[slot].lockFlag != 0) {
         return;
     }
-    if (data_021762b8[slot].registered != 0) {
+    if (knifeFileSlotInfos[slot].registered != 0) {
         return;
     }
-    GlobalFree(data_021762b8[slot].waveData);
-    data_021762b8[slot].waveData = NULL;
+    GlobalFree(knifeFileSlotInfos[slot].waveData);
+    knifeFileSlotInfos[slot].waveData = NULL;
 }
 
 // m4aLoadingCheck (0x0208ccc8): polls the two wave files of a sound group. TRUE when the group has nothing to load or
@@ -296,7 +296,7 @@ void m4aReleaseWaveData(s32 index, s32 which) {
 BOOL m4aLoadingCheck(s32 group) {
     s32 first;
     Knife::File::Entity *none = NULL;
-    Knife::File::Entity **table = data_02176278;
+    Knife::File::Entity **table = knifeFileSlotEntities;
     s32 index;
     s32 i;
     s32 second;

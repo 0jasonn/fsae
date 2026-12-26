@@ -54,5 +54,5 @@ invalid:
 //   0x020561a4 DeleteSaveFile (original name)
 
 const SaveEepInfo *getEepInfo(u8 slot) {
-    return &data_020d8550[slot & 7];
+    return &saveEepInfoTable[slot & 7];
 }

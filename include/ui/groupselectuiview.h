@@ -86,31 +86,31 @@ public:
     u8 unk_108[0x110 - 0x108];
 };
 
-// Group select data (bss). data_0217f6dc is the slide object of the room list (a UIObject, its fields from 0x14 on
-// overlap data_0217f6f0, which the move_in stores address directly). fileSelListPanel is the list panel object.
-extern u8 data_0217f6dc[];
-extern u8 data_0217f6f0[0x7d4];
-extern u8 data_021263cc[];       // text table, the pointer at 0x10 is the string of the room not found
-extern u8 data_021263dc[];       // four string pointers for the room names
-extern u8 data_021265e0[];       // Knife::Message::TextRenderSceneInfo of the group select text, message data at +0x48
-extern u8 data_02181660[];       // message resource used by data_021265e0
+// Group select data (bss). groupSelListPanel is the slide object of the room list (a UIObject, its fields from 0x14 on
+// overlap groupSelListPanelFromX, which the move_in stores address directly). fileSelListPanel is the list panel object.
+extern u8 groupSelListPanel[];
+extern u8 groupSelListPanelFromX[0x7d4];
+extern u8 groupSelRoomTextLayout[];       // text table, the pointer at 0x10 is the string of the room not found
+extern u8 groupSelRoomNames[];       // four string pointers for the room names
+extern u8 groupSelTextSceneInfo[];       // Knife::Message::TextRenderSceneInfo of the group select text, message data at +0x48
+extern u8 groupSelMessageData[];       // message resource used by groupSelTextSceneInfo
 #include "engine/screen_globals.h"
 #include "ui/link_palette.h"
 
 // Layout constants (rodata)
 
-// Position in pixels of the cursor of each room row (data_020de944; the pool word of the y values is data_020de948)
+// Position in pixels of the cursor of each room row (groupSelCursorPos; the pool word of the y values is data_020de948)
 typedef struct RoomRowPos {
     s32 x;
     s32 y;
 } RoomRowPos;
-extern const RoomRowPos data_020de944[4];
+extern const RoomRowPos groupSelCursorPos[4];
 
 // Eight u32 entries, the first four are the UIObject index of each room slot (addRoomPane copies the table to the stack)
 typedef struct RoomUiIndexTable {
     u32 uiIndex[8];
 } RoomUiIndexTable;
-extern const RoomUiIndexTable data_020ded24;
+extern const RoomUiIndexTable groupSelRoomUiIndexTable;
 
 extern "C" u32 Knife_Message_getCESObject_021770b4(const void *a);
 extern "C" BOOL Knife_Comm_WirelessManager_requestEndScan(void *manager);
@@ -130,6 +130,6 @@ typedef struct TextRenderTarget {
 
 extern "C" void *Knife_Message_GetRenderTarget(s32 pane);
 
-extern groupSelectUIView data_0217e4fc; // static child view of the group create screen
+extern groupSelectUIView groupCreateGroupSelView; // static child view of the group create screen
 
 #endif

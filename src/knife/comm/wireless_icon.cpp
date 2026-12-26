@@ -15,13 +15,13 @@
 
 // Knife::Comm::WirelessIcon constructor (0x0209a63c): sets the vtable and clears the state through finalize.
 
-extern u8 data_0211c140[];
+extern u8 Knife_Comm_WirelessIcon_vtable[];
 extern "C" void Knife_Comm_WirelessIcon_finalize(WirelessIcon *self);
 
 // WirelessIcon::WirelessIcon() (0x0209a63c)
 extern "C" WirelessIcon *Knife_Comm_WirelessIcon_WirelessIcon(WirelessIcon *self);
 WirelessIcon *Knife_Comm_WirelessIcon_WirelessIcon(WirelessIcon *self) {
-    *(u8 **)self = data_0211c140;
+    *(u8 **)self = Knife_Comm_WirelessIcon_vtable;
     Knife_Comm_WirelessIcon_finalize(self);
     return self;
 }
@@ -65,7 +65,7 @@ void Knife_Comm_WirelessIcon_finalize(WirelessIcon *self) {
     self->visible = 0;
 }
 
-extern const u16 data_020ddb80[][8]; // per color type: 8 palette colors (label, then the four bar colors)
+extern const u16 wirelessIconPalettes[][8]; // per color type: 8 palette colors (label, then the four bar colors)
 extern const u16 data_020ddb82[][8]; // the same table from its second color
 
 // G2_SetOBJAttr of the NitroSDK, a macro here: the ROM evaluates the effect argument once per use
@@ -113,11 +113,11 @@ BOOL Knife_Comm_WirelessIcon_updateObj(const WirelessIcon *self, GXOamAttr *attr
     x = self->x;
     G2_SetOBJAttr(attr, x, y, 0, 0, 0, active ? 0 : 0x200, 0x40000000, color, prio, palette, 0);
     s32 barIndex = linkLevel + 2;
-    pal[0] = data_020ddb80[self->colorType][0];
+    pal[0] = wirelessIconPalettes[self->colorType][0];
     pal[1] = data_020ddb82[self->colorType][0];
-    pal[2] = data_020ddb80[self->colorType][barIndex];
+    pal[2] = wirelessIconPalettes[self->colorType][barIndex];
     for (i = 0; i < 3; i++) {
-        pal[3 + i] = data_020ddb80[self->colorType][(linkLevel > i) ? 7 : 6];
+        pal[3 + i] = wirelessIconPalettes[self->colorType][(linkLevel > i) ? 7 : 6];
     }
     return active;
 }

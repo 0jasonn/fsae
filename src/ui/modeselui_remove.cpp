@@ -33,8 +33,8 @@ static inline void setRowVisible(u8 index, u8 visible) {
 // cursor the cursor on yes / no, timer a frame timer)
 s32 modeSelUIView_updateRemove(void *selfPtr) {
     ModeSelUIView *self = (ModeSelUIView *)selfPtr;
-    ModeSelPairs pairs = data_020de784;
-    ModeSelIndexTable labels = data_020de7b0;
+    ModeSelPairs pairs = modeSelRemoveYesNoIds;
+    ModeSelIndexTable labels = modeSelRemoveRowIds;
     s32 next = 0;
     s8 oldCursor = self->cursor;
     u32 i;
@@ -45,18 +45,18 @@ s32 modeSelUIView_updateRemove(void *selfPtr) {
             UIObject *obj = &fileSelUIObjects[pairs.pair[i][0]];
             obj->unk_02[1] = 1;
             obj->durationFP = 0;
-            obj->pos.x = data_020de8bc[i].x << 12;
-            obj->pos.y = (data_020de8bc[i].y + 0x40) << 12;
-            UIObject_movePos(obj, data_020de8bc[i].x << 12, data_020de8bc[i].y << 12, sPanelMoveFrames, ANIMATION_CURVE_EASE_OUT);
+            obj->pos.x = modeSelRemoveYesNoPos[i].x << 12;
+            obj->pos.y = (modeSelRemoveYesNoPos[i].y + 0x40) << 12;
+            UIObject_movePos(obj, modeSelRemoveYesNoPos[i].x << 12, modeSelRemoveYesNoPos[i].y << 12, sPanelMoveFrames, ANIMATION_CURVE_EASE_OUT);
             obj = &fileSelUIObjects[pairs.pair[i][1]];
             obj->unk_02[1] = 1;
             obj->durationFP = 0;
-            obj->pos.x = data_020de8bc[i].x << 12;
-            obj->pos.y = (data_020de8bc[i].y + 0x40) << 12;
-            UIObject_movePos(obj, data_020de8bc[i].x << 12, data_020de8bc[i].y << 12, sPanelMoveFrames, ANIMATION_CURVE_EASE_OUT);
+            obj->pos.x = modeSelRemoveYesNoPos[i].x << 12;
+            obj->pos.y = (modeSelRemoveYesNoPos[i].y + 0x40) << 12;
+            UIObject_movePos(obj, modeSelRemoveYesNoPos[i].x << 12, modeSelRemoveYesNoPos[i].y << 12, sPanelMoveFrames, ANIMATION_CURVE_EASE_OUT);
         }
         showObject(&CTRL->uiObjects[31], sTopPanelPos[0], sTopPanelPos[1] + sTopPanelHiddenY);
-        UIObject_movePos(&data_0217f5d4, sTopPanelPos[0] << 12, sTopPanelPos[1] << 12, sPanelMoveFrames, ANIMATION_CURVE_EASE_OUT);
+        UIObject_movePos(&modeSelRemovePanel, sTopPanelPos[0] << 12, sTopPanelPos[1] << 12, sPanelMoveFrames, ANIMATION_CURVE_EASE_OUT);
         UIObject_movePos(&fileSelListPanel, sListPanelPos[0] << 12, sListPanelPos[1] << 12, sPanelMoveFrames, ANIMATION_CURVE_EASE_OUT);
         knife_title_dialogDisp(0x838);
         self->step = 5;
@@ -103,8 +103,8 @@ s32 modeSelUIView_updateRemove(void *selfPtr) {
             SoundReq(0x3d);
         }
         CTRL->uiObjects[3].durationFP = 0;
-        CTRL->uiObjects[3].pos.x = data_020de86c[self->cursor].x << 12;
-        CTRL->uiObjects[3].pos.y = data_020de86c[self->cursor].y << 12;
+        CTRL->uiObjects[3].pos.x = modeSelRemoveCursorPos[self->cursor].x << 12;
+        CTRL->uiObjects[3].pos.y = modeSelRemoveCursorPos[self->cursor].y << 12;
         fileSelUIViewCtrl_addOamEntry_0ad964(CTRL, 3);
         break;
     case 0xf:
@@ -131,12 +131,12 @@ s32 modeSelUIView_updateRemove(void *selfPtr) {
         break;
     case 0x14:
         for (u32 m = 0; m < 2; m++) {
-            UIObject_movePos(&fileSelUIObjects[pairs.pair[m][0]], data_020de8bc[m].x << 12, (data_020de8bc[m].y + 0x40) << 12,
+            UIObject_movePos(&fileSelUIObjects[pairs.pair[m][0]], modeSelRemoveYesNoPos[m].x << 12, (modeSelRemoveYesNoPos[m].y + 0x40) << 12,
                              sPanelLeaveFrames, ANIMATION_CURVE_EASE_IN);
-            UIObject_movePos(&fileSelUIObjects[pairs.pair[m][1]], data_020de8bc[m].x << 12, (data_020de8bc[m].y + 0x40) << 12,
+            UIObject_movePos(&fileSelUIObjects[pairs.pair[m][1]], modeSelRemoveYesNoPos[m].x << 12, (modeSelRemoveYesNoPos[m].y + 0x40) << 12,
                              sPanelLeaveFrames, ANIMATION_CURVE_EASE_IN);
         }
-        UIObject_movePos(&data_0217f5d4, sTopPanelPos[0] << 12, (sTopPanelPos[1] + sTopPanelHiddenY) << 12, sPanelLeaveFrames,
+        UIObject_movePos(&modeSelRemovePanel, sTopPanelPos[0] << 12, (sTopPanelPos[1] + sTopPanelHiddenY) << 12, sPanelLeaveFrames,
                          ANIMATION_CURVE_EASE_IN);
         UIObject_movePos(&fileSelListPanel, sListPanelPos[0] << 12, (sListPanelPos[1] + sListPanelHiddenY) << 12, sPanelLeaveFrames,
                          ANIMATION_CURVE_EASE_IN);

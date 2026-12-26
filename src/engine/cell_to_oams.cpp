@@ -16,11 +16,11 @@ static inline s32 G2_GetOBJShape(const GXOamAttr *oam) {
 }
 
 static inline s32 GetOamSizeX(const s32 *shape) {
-    return data_020df054[(*shape & 0xc000) >> 14][(*shape & 0xc0000000) >> 30];
+    return objWidthTable[(*shape & 0xc000) >> 14][(*shape & 0xc0000000) >> 30];
 }
 
 static inline s32 GetOamSizeY(const s32 *shape) {
-    return data_020df03c[(*shape & 0xc000) >> 14][(*shape & 0xc0000000) >> 30];
+    return objHeightTable[(*shape & 0xc000) >> 14][(*shape & 0xc0000000) >> 30];
 }
 
 static inline void G2_SetOBJEffect(GXOamAttr *oam, s32 effect, s32 rsParam) {

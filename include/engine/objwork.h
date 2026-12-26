@@ -24,4 +24,6 @@ extern u8 objWorkSpPool[]; // end of the enemy part of the pool
 extern u8 objWorkCount;    // spawn limit, children are not spawned while it is 0x70 or more
 extern u8 objWorkSpCount;
 
+extern u16 playerPushCells[]; // cell of the block each player is pushing (0xffff none)
+
 #endif

@@ -11,14 +11,14 @@
 // oplogo_shadow, oplogo_shadow_init, oplogo_shadow_move, oplogo_panel, panel_init, panel_wait, panel_nop, oplogo_you.
 
 // Opening logo actors, title. Address -> name:
-//   0x02067d68 oplogo_typeDispatch (per-type handler table data_02115bac indexed by e->type)
-//   0x02067d84 oplogo_title (original name, state table data_02115b84 indexed by e->action)
+//   0x02067d68 oplogo_typeDispatch (per-type handler table oplogoTypeHandlers indexed by e->type)
+//   0x02067d84 oplogo_title (original name, state table oplogoTitleActions indexed by e->action)
 //   0x02067da0 oplogo_title_init (original name)
 //   0x02067e14 oplogo_title_appear (original name)
 //   0x02067e50 oplogo_title_move (original name)
 
-extern EntityFunc data_02115bac[]; // handler per type
-extern EntityFunc data_02115b84[]; // state table indexed by e->action
+extern EntityFunc oplogoTypeHandlers[]; // handler per type
+extern EntityFunc oplogoTitleActions[]; // state table indexed by e->action
 
 typedef struct Vars_Oplogo {
     /* 00 */ u8 unk_00[0x7c];
@@ -26,11 +26,11 @@ typedef struct Vars_Oplogo {
 } Vars_Oplogo;
 
 void oplogo_typeDispatch(Entity *e) {
-    data_02115bac[e->type](e);
+    oplogoTypeHandlers[e->type](e);
 }
 
 void oplogo_title(Entity *e) {
-    data_02115b84[e->action](e);
+    oplogoTitleActions[e->action](e);
 }
 
 void oplogo_title_init(Entity *e) {
@@ -80,19 +80,19 @@ void oplogo_title_move(Entity *e) {
 }
 
 // Opening logo actors, sub title and sword. Address -> name:
-//   0x02067ed0 oplogo_sub_title (original name, state table data_02115b60 indexed by e->action)
+//   0x02067ed0 oplogo_sub_title (original name, state table oplogoSubTitleActions indexed by e->action)
 //   0x02067eec oplogo_sub_title_init (original name)
 //   0x02067f48 oplogo_sub_title_appear (original name)
 //   0x02067f74 oplogo_NoOp (empty state)
-//   0x02067f78 oplogo_sword (original name, state table data_02115b90 indexed by e->action)
+//   0x02067f78 oplogo_sword (original name, state table oplogoSwordActions indexed by e->action)
 //   0x02067f94 oplogo_sword_init (original name)
 //   0x02067ff0 oplogo_sword_move (original name)
 
-extern EntityFunc data_02115b60[]; // state table indexed by e->action
-extern EntityFunc data_02115b90[]; // state table indexed by e->action
+extern EntityFunc oplogoSubTitleActions[]; // state table indexed by e->action
+extern EntityFunc oplogoSwordActions[]; // state table indexed by e->action
 
 void oplogo_sub_title(Entity *e) {
-    data_02115b60[e->action](e);
+    oplogoSubTitleActions[e->action](e);
 }
 
 void oplogo_sub_title_init(Entity *e) {
@@ -120,7 +120,7 @@ void oplogo_NoOp(Entity *e) {
 }
 
 void oplogo_sword(Entity *e) {
-    data_02115b90[e->action](e);
+    oplogoSwordActions[e->action](e);
 }
 
 void oplogo_sword_init(Entity *e) {

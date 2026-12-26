@@ -5,10 +5,10 @@
 #include "sdk/wm/wm_standard.h"
 
 // Names passed to handleResult by update_idle2parent (rodata strings)
-extern char data_0211b1e8[]; // "WM_MeasureChannel"
-extern char data_0211b1fc[]; // "WM_SetParentParameter"
-extern char data_0211b214[]; // "WM_StartParent"
-extern char data_0211b224[]; // "WM_StartMP"
+extern char wmMeasureChannelName[]; // "WM_MeasureChannel"
+extern char wmSetParentParameterName[]; // "WM_SetParentParameter"
+extern char wmStartParentName[]; // "WM_StartParent"
+extern char wmParentStartMpName[]; // "WM_StartMP"
 
 #ifdef __cplusplus
 extern "C" {

@@ -13,12 +13,12 @@ extern "C" void RectObjList_setItems(void *self, void *holder, void **src, s32 c
 
 // rect_pair_init: function RectObjPair_init (0x020b8440), provisional name.
 
-// Table of two entries (data_020deee0): the x position and the halfword w of each child
+// Table of two entries (scrollButtonParams): the x position and the halfword w of each child
 typedef struct RectPairInitEntry {
     s16 x;             // 0x00
     u16 w;             // 0x02
 } RectPairInitEntry;
-extern const RectPairInitEntry data_020deee0[2];
+extern const RectPairInitEntry scrollButtonParams[2];
 
 // Pair record: the value at +0x1e (see rect_item.cpp for the whole layout)
 typedef struct RectPairInit {
@@ -27,7 +27,7 @@ typedef struct RectPairInit {
 } RectPairInit;
 
 // RectObjPair_init(self, holder, owner, pos, value) (0x020b8440, provisional name): creates the two children
-// (RectObjList_create), gives each its geometry from data_020deee0 and the value of ResPlayerPool_add, sets the group items
+// (RectObjList_create), gives each its geometry from scrollButtonParams and the value of ResPlayerPool_add, sets the group items
 // from pos and the fixed size 0x65 x 0x14, then stores value at +0x1e
 extern "C" void RectObjPair_init(RectPairInit *self, void *holder, void *owner, s16 *pos, s16 value);
 void RectObjPair_init(RectPairInit *self, void *holder, void *owner, s16 *pos, s16 value) {
@@ -45,8 +45,8 @@ void RectObjPair_init(RectPairInit *self, void *holder, void *owner, s16 *pos, s
         childSize[0] = 0x33;
         childSize[1] = 0x14;
         childPos[1] = 0;
-        childPos[0] = data_020deee0[i].x;
-        geomValue = ResPlayerPool_add(owner, data_020deee0[i].w);
+        childPos[0] = scrollButtonParams[i].x;
+        geomValue = ResPlayerPool_add(owner, scrollButtonParams[i].w);
         RectObjList_setGeometry(child, childPos, childSize, geomValue);
         items[i] = child;
     }

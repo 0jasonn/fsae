@@ -18,7 +18,7 @@ void RewCellBack(int cell, int layer) {
     int index;
 
     buffer->screen[cell] = tile;
-    buffer->attr[cell] = data_02171e0c[buffer->cellMap[tile]];
+    buffer->attr[cell] = cellAttrTable[buffer->cellMap[tile]];
     index = ((cell & 0x3f) << 1) + ((cell & 0xfc0) << 2);
     if ((layer >> 14) != 2) {
         map = data_02140fa0 + index;
@@ -30,5 +30,5 @@ void RewCellBack(int cell, int layer) {
     map[1] = tileSource[1];
     map[0x80] = tileSource[2];
     map[0x81] = tileSource[3];
-    data_021348f4[drawBufferIndex] = 1;
+    bgScreenPageDirty[drawBufferIndex] = 1;
 }

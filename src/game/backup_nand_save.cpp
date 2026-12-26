@@ -20,15 +20,15 @@ s32 NAND_SaveFile(const char *path, void *buffer, u32 size) {
     FS_WriteFileAsync(&file, buffer, size);
     if (FS_IsBusy(&file)) {
         do {
-            if (data_02171e24 == 1) {
-                data_02171e24 = 3;
+            if (backupAsyncState == 1) {
+                backupAsyncState = 3;
                 FS_WaitAsync(&file);
                 break;
             }
         } while (FS_IsBusy(&file));
     }
-    if (data_02171e24 == 3) {
-        data_02171e24 = 4;
+    if (backupAsyncState == 3) {
+        backupAsyncState = 4;
     }
     FS_CloseFile(&file);
     SAVE_LOAD_STATE.loaded = 0;

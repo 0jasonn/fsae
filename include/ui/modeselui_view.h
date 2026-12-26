@@ -15,7 +15,7 @@ typedef struct ModeSelUIView {
     /* 00 */ basedUIView base;
     /* 30 */ s32 savedPosYCount; // cleared at the end of initialize
     /* 34 */ s32 savedPosY[8]; // y positions of the two title objects, pushed by the copy screen (count at 0x30) and restored when it ends
-    /* 54 */ basedUIView *child; // the playStyleSelUIView object (data_0217e3d4)
+    /* 54 */ basedUIView *child; // the playStyleSelUIView object (modeSelPlayStyleView)
     /* 58 */ u8 fileSlots[2]; // copy screen: save slot of each listed target
     /* 5a */ u8 fileCount; // copy screen: number of listed targets
     /* 5b */ s8 cursor; // cursor on yes / no

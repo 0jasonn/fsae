@@ -19,7 +19,7 @@
 
 // Ranking commendation: make_hyosyo, ranking_hyosyo, ranking_exit, CalcRanking, ranking_getKey, ranking_noop.
 
-extern const u16 data_02115278[];
+extern const u16 rankingDemoYOffsets[];
 
 // make_hyosyo() (0x020558c0): sorts the ranking table by rank, frees the line slots and starts every player's result
 // walk: the best player walks in with a sparkle, the others are placed on their rank's step.
@@ -62,9 +62,9 @@ void make_hyosyo(void) {
                 }
             } else if (worstRank == rk[i].rank) {
                 playerWork[rk[i].playerIndex].state = 7;
-                playerWork[rk[i].playerIndex].entity->y.HALF.HI = data_02115278[gameState.playerCount * 3 + 2] + 0x178;
+                playerWork[rk[i].playerIndex].entity->y.HALF.HI = rankingDemoYOffsets[gameState.playerCount * 3 + 2] + 0x178;
             } else {
-                playerWork[rk[i].playerIndex].entity->y.HALF.HI = data_02115278[gameState.playerCount * 3 + rk[i].rank - 1] + 0x178;
+                playerWork[rk[i].playerIndex].entity->y.HALF.HI = rankingDemoYOffsets[gameState.playerCount * 3 + rk[i].rank - 1] + 0x178;
             }
             GetSetWork(0xd, 9, (u8)(rk[i].playerIndex | (rk[i].rank << 4)));
         } else {
@@ -274,7 +274,7 @@ void CalcRanking(void) {
 //   0x0205611c ranking_noop (provisional, empty function)
 
 u8 ranking_getKey(u8 index) {
-    return data_02171d01[index * 4];
+    return rankingEntryKeys[index * 4];
 }
 
 void ranking_noop(void) {

@@ -7,6 +7,8 @@
 #include "sdk/wm/wm_standard.h"
 #include "sdk/wm/wm_system.h"
 #include "sdk/os/os_boot.h"
+#include "knife/comm/wireless_names.h"
+#include "knife/comm/wm_irq.h"
 
 // REG_IME, the interrupt master enable.
 #define WM_REG_IME (*(volatile u16 *)0x04000208)
@@ -14,28 +16,21 @@
 // Field of the WirelessManager at a byte offset from its start (for the fields the D units do not name yet).
 #define WM_FIELD(self, off, type) (*(type *)((u8 *)(self) + (off)))
 
-// Knife::Comm::InterruptDisabledSection as a stack instance: the vtable at 0 (data_0211b0d4), the REG_IME value saved
+// Knife::Comm::InterruptDisabledSection as a stack instance: the vtable at 0 (Knife_InterruptDisabledSection_vtable), the REG_IME value saved
 // at 4. The constructor saves REG_IME and clears it; the destructor restores it.
-extern char data_0211b0d4[];
-extern char data_0211b0dc[];
-extern char data_0211b19c[];
-extern char data_0211b0e8[];
-extern char data_0211b0f4[];
-extern char data_0211b100[];
-extern char data_0211b10c[];
 
 class WmInterruptSection {
 public:
     WmInterruptSection(void) {
         u16 saved;
 
-        vtbl = data_0211b0d4;
+        vtbl = Knife_InterruptDisabledSection_vtable;
         saved = WM_REG_IME;
         WM_REG_IME = 0;
         savedIme = saved;
     }
     ~WmInterruptSection(void) {
-        vtbl = data_0211b0d4;
+        vtbl = Knife_InterruptDisabledSection_vtable;
         (void)WM_REG_IME;
         WM_REG_IME = savedIme;
     }

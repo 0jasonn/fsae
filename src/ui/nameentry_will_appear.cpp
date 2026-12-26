@@ -32,8 +32,8 @@ void nameEntryUIView_viewWillApper(nameEntryUIView *self) {
     MI_CpuFill8(obj + 0x34, 0, 0xe);
     language = KnifeApp_getCurrentLanguage(KnifeApp_getInstance());
     MIi_CpuClearFast(0, (void *)*(u32 *)(data_021806f0 + 0x6b4), 0x8000);
-    *(u32 *)(data_0212510c + 0x38) = *(u32 *)(data_021806f0 + 0x6ac);
-    Knife::Message::SetupTextRenderer((const Knife::Message::TextRenderSceneInfo *)data_0212510c, (Knife::Message::Language)language, (Knife::Message::IExTextGetter *)(KnifeTextProvider *)self);
+    *(u32 *)(nameEntryTextSceneInfo + 0x38) = *(u32 *)(data_021806f0 + 0x6ac);
+    Knife::Message::SetupTextRenderer((const Knife::Message::TextRenderSceneInfo *)nameEntryTextSceneInfo, (Knife::Message::Language)language, (Knife::Message::IExTextGetter *)(KnifeTextProvider *)self);
     UIPos2 p = nameEntryUIView_getPosFromSelIndex(self);
     SetPos(&CTRL->uiObjects[25], p);
     CTRL->uiObjects[25].active = 2;

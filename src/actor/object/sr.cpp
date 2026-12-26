@@ -108,7 +108,7 @@ void sr_init(void) {
     MemClearFast(data_0212caf0, 0x1c0);
     PlWorkReset();
     playerWork[0].heldItem = playerWork[1].heldItem = playerWork[2].heldItem = playerWork[3].heldItem = 0;
-    data_0212c540.flags = data_0212c558 = 0;
+    data_0212c540.flags = affineSlotUsedMask = 0;
     frameCounter.stopRequest = 0;
     displayState.displayFlags |= 0x1000;
     taskStep++;

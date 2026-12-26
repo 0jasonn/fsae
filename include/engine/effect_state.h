@@ -5,7 +5,7 @@
 
 struct OBJ_WORK_;
 
-// Effect/result state block (effectState, 0x28 bytes up to data_021349e8). It is scratch work shared by the scene
+// Effect/result state block (effectState, 0x28 bytes up to partOrder). It is scratch work shared by the scene
 // sequences: ending_init, op_init, DemoTask and ranking_init clear all 0x28 bytes, and every scene uses its own subset
 // of the bytes, so some offsets are read with different widths by different scenes (hence the unions).
 // dsd also has the symbols data_021349d8 (+0x18, rankValues) and data_021349e6 (+0x26, tenkuScroll) inside this block.

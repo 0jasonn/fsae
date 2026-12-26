@@ -9,6 +9,6 @@
 s8 linkPalToPanePal(s8 index) {
     LinkPalTable table;
 
-    table = data_020ded44;
+    table = linkPalTable;
     return table.entry[index];
 }

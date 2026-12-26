@@ -29,16 +29,16 @@ typedef struct PartRecord {
     const u32 *infoRows;  // 0x04
 } PartRecord;
 
-// Entry of the part tables (data_02103d88[unk_01]): the part record and a flag word (bits 30..31: map level,
+// Entry of the part tables (partTables[unk_01]): the part record and a flag word (bits 30..31: map level,
 // bits 0..4 style mask).
 typedef struct PartEntry {
     PartRecord *part;
     u32 flags;
 } PartEntry;
 
-extern u8 data_021349e8[0x40];      // 0x40 byte order table walked by the part cursor
-extern const u16 data_02103d48[];   // per game mode limit for the order table values
-extern PartEntry *data_02103d88[];  // per game mode part table
+extern u8 partOrder[0x40];      // 0x40 byte order table walked by the part cursor
+extern const u16 partOrderLimits[];   // per game mode limit for the order table values
+extern PartEntry *partTables[];  // per game mode part table
 
 u8 get_maplevel(void);
 int checkSingleErrorFrame(u8 frame, u16 value);
@@ -49,7 +49,7 @@ BOOL checkSingleErrorParts(u8 mode, u16 partId);
 
 #include "engine/map_state.h"
 #include "engine/em12_type_masks.h"
-extern const u8 data_02103e84[];    // 8 byte start layouts, indexed by the low nibble of game state byte 0x4f
+extern const u8 startLayoutTable[];    // 8 byte start layouts, indexed by the low nibble of game state byte 0x4f
 
 #include "engine/floor_parts_state.h"
 

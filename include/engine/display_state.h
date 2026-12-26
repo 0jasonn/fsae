@@ -14,7 +14,7 @@ typedef struct DispBg {
 } DispBg;
 
 // Display shadow (displayState, 0x6c bytes): display control flags and BG/window/blend register mirrors that are copied
-// to the hardware in VBlank. DispCtrlClear() clears all 0x6c bytes and sets displayFlags to 0x40. data_0212c6f0, the
+// to the hardware in VBlank. DispCtrlClear() clears all 0x6c bytes and sets displayFlags to 0x40. displayStateLatched, the
 // block just before it, has the same layout and is passed to the ResourceCtrl callback as a DISP_CTRL_ *, so the
 // original tag is taken to be DISP_CTRL_.
 typedef struct DISP_CTRL_ {
@@ -44,8 +44,8 @@ extern DisplayState displayState; // 0x0212c75c
 // Second display block (0x0212c6f0, 0x6c bytes up to displayState): ResourceCtrl passes it to the resource callback
 // (title_resourceCtrlCallback), transfers its BG entries with bgTrans and uses displayFlags bit 12 for the OBJ
 // affine upload. dsd's data_0212c6f8/704/710/71c are its bg[0..3].
-extern DisplayState data_0212c6f0;
+extern DisplayState displayStateLatched;
 // Pointer to the display block that DispCtrlClear clears (0x0212c568); set58 (hane_init) writes its blend registers.
-extern DisplayState *data_0212c568;
+extern DisplayState *displayStatePtr;
 
 #endif

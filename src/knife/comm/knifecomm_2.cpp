@@ -6,16 +6,16 @@
 //   Knife_Comm_selectDataTable (0x020ae540): Knife_Comm_selectDataTable, returns one of two rodata tables by the flag
 
 extern "C" const void *Knife_Comm_selectDataTable(s32 unused, s32 flag);
-extern const u8 data_020dec1c[];
-extern const u8 data_020deca0[];
+extern const u8 nameEntryUpperCharTable[];
+extern const u8 nameEntryLowerCharTable[];
 
-// Knife_Comm_selectDataTable (0x020ae540): returns data_020deca0 when flag is set, data_020dec1c otherwise
+// Knife_Comm_selectDataTable (0x020ae540): returns nameEntryLowerCharTable when flag is set, nameEntryUpperCharTable otherwise
 const void *Knife_Comm_selectDataTable(s32 unused, s32 flag) {
     const void *table;
 
-    table = data_020dec1c;
+    table = nameEntryUpperCharTable;
     if (flag != 0) {
-        table = data_020deca0;
+        table = nameEntryLowerCharTable;
     }
     return table;
 }

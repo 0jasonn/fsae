@@ -4,7 +4,7 @@
 // Switch-block ("shikake") module (src/game/shikake.cpp). Callees and data that functions.h does not declare yet.
 #include "engine/functions.h"
 
-// One 0x18-byte shikake record (data_02134e70 is an array of them). Fields not yet understood are unk_*.
+// One 0x18-byte shikake record (shikakeWorks is an array of them). Fields not yet understood are unk_*.
 typedef struct SHIKAKEWORK_ {
     /* 00 */ u8 shape; // shape of the block: 1-4 big block (shikake_bigblock), 5-8 sliding block (shikake_slideblock)
     /* 01 */ u8 pushDir; // direction of the push (0, 2, 4 or 6)
@@ -15,10 +15,9 @@ typedef struct SHIKAKEWORK_ {
     /* 08 */ Entity *objs[4]; // objects checked by shikake_playercheck
 } SHIKAKEWORK;
 
-extern u8 data_021348e4; // number of records in data_02134bb0
-extern u8 data_021348f0; // number of records in data_02134e70
-extern u8 data_02134bb0[];
-extern SHIKAKEWORK data_02134e70[8];
+extern u8 shikakeRecordCount; // number of records in shikakeRecords
+extern u8 shikakeWorkCount; // number of records in shikakeWorks
+extern SHIKAKEWORK shikakeWorks[8];
 
 void shikake_bigblock(u32 *record); // 0x02022110 (src/game/shikake_2.cpp)
 void shikake_slideblock(u32 *record); // 0x020227b4 (src/game/shikake_2.cpp)
@@ -28,5 +27,7 @@ BOOL shikake_playercheck(SHIKAKEWORK *req); // 0x020220c0, original shikake_play
 
 // Thumb helper inside the GetCellKind area (0x02083e68, plain symbol): the kind of the cell of a map layer.
 extern "C" u16 func_02083e68(u16 cell, u16 layer);
+
+extern u32 shikakeRecords[]; // 8 byte records: [0] cell / layer / direction word, [1] entity pointer
 
 #endif

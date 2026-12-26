@@ -44,8 +44,8 @@ s32 modeSelUIView_updateApper(void *self) {
 // message. Afterwards the oam entries of the three buttons are refreshed.
 s32 modeSelUIView_updateDisapper(void *selfPtr) {
     ModeSelUIView *self = (ModeSelUIView *)selfPtr;
-    ModeSelIndexTable oamIds = data_020de788;
-    ModeSelIndexTable labelIds = data_020de7c0;
+    ModeSelIndexTable oamIds = modeSelLeaveButtonIds;
+    ModeSelIndexTable labelIds = modeSelLeaveRowIds;
     u8 *labels;
     FileSelUIViewCtrl *ctrl;
     u32 i;
@@ -55,17 +55,17 @@ s32 modeSelUIView_updateDisapper(void *selfPtr) {
     switch (self->step) {
     case 0:
         modeSelUIView_moveOut(self);
-        UIObject_movePos(&data_0217fe14, data_020de85c.x << 12, data_020de85c.y << 12, sViewLeaveFrames, ANIMATION_CURVE_EASE_IN);
-        UIObject_movePos(&data_0217fe6c, data_020de85c.x << 12, data_020de85c.y << 12, sViewLeaveFrames, ANIMATION_CURVE_EASE_IN);
+        UIObject_movePos(&fileSelTitleObjectA, fileSelTitlePos.x << 12, fileSelTitlePos.y << 12, sViewLeaveFrames, ANIMATION_CURVE_EASE_IN);
+        UIObject_movePos(&fileSelTitleObjectB, fileSelTitlePos.x << 12, fileSelTitlePos.y << 12, sViewLeaveFrames, ANIMATION_CURVE_EASE_IN);
         for (i = 0; i < 3; i++) {
-            UIObject_movePos(&fileSelUIObjects[(u8)i], data_020de8fc[i].x << 12, data_020de8fc[i].y << 12, sViewLeaveFrames, ANIMATION_CURVE_EASE_IN);
-            UIObject_movePos(&fileSelUIObjects[labels[i * 2]], data_020de92c[i].x << 12, data_020de92c[i].y << 12, sViewLeaveFrames, ANIMATION_CURVE_EASE_IN);
-            UIObject_movePos(&fileSelUIObjects[labels[i * 2 + 1]], data_020de92c[i].x << 12, data_020de92c[i].y << 12, sViewLeaveFrames, ANIMATION_CURVE_EASE_IN);
+            UIObject_movePos(&fileSelUIObjects[(u8)i], fileSelLabelPos[i].x << 12, fileSelLabelPos[i].y << 12, sViewLeaveFrames, ANIMATION_CURVE_EASE_IN);
+            UIObject_movePos(&fileSelUIObjects[labels[i * 2]], fileSelRowPos[i].x << 12, fileSelRowPos[i].y << 12, sViewLeaveFrames, ANIMATION_CURVE_EASE_IN);
+            UIObject_movePos(&fileSelUIObjects[labels[i * 2 + 1]], fileSelRowPos[i].x << 12, fileSelRowPos[i].y << 12, sViewLeaveFrames, ANIMATION_CURVE_EASE_IN);
         }
         self->step++;
         break;
     case 1:
-        if (UIObject_getDurationRatio(&data_0217eef4) == 0x1000) {
+        if (UIObject_getDurationRatio(&modeSelButtonObject) == 0x1000) {
             for (i = 0; i < 3; i++) {
                 fileSelUIObjects[(u8)i].unk_02[1] = 1;
                 fileSelUIObjects[labels[i * 2]].unk_02[1] = 1;

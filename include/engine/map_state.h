@@ -15,7 +15,7 @@ typedef struct MapState {
                                        // em2e, set55 and set6a set themselves and keep the previous one to restore)
     /* 04 */ u8 unk_04;     // cleared by scr_init
     /* 05 */ u8 yureMode;   // screen shake mode (YureSet: b & 3)
-    /* 06 */ u8 scrollMode; // index into the scroll function table data_020d85b0 (ScrollMove); scr_init sets 1
+    /* 06 */ u8 scrollMode; // index into the scroll function table scrollFuncTable (ScrollMove); scr_init sets 1
     /* 07 */ u8 unk_07;
     /* 08 */ u8 unk_08;     // bg2StSet sets 0xc
     /* 09 */ u8 unk_09[0x12 - 0x09];

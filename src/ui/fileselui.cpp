@@ -33,7 +33,7 @@ inline void *operator new(size_t, void *storage) throw() {
     return storage;
 }
 
-extern u8 data_0217e684[]; // storage of the file select view (a local static fileSelUIView in the original)
+extern u8 fileSelViewStorage[]; // storage of the file select view (a local static fileSelUIView in the original)
 
 static inline UIObject *getObject(UIObject *objects, u8 n) {
     return &objects[n];
@@ -61,14 +61,14 @@ void fileSelUIViewCtrl_initialize(FileSelUIViewCtrl *self) {
     u32 k;
     u32 *app;
 
-    idTable = data_020de964;
-    if ((data_0217e604.rootViewGuard & 1) == 0) {
-        ::new (&data_0217e604.rootView) basedUIView;
-        data_0217e604.rootViewGuard |= 1;
+    idTable = fileSelCellIds;
+    if ((subtaskDialog.rootViewGuard & 1) == 0) {
+        ::new (&subtaskDialog.rootView) basedUIView;
+        subtaskDialog.rootViewGuard |= 1;
     }
-    if ((data_0217e604.fileViewGuard & 1) == 0) {
-        ::new (data_0217e684) fileSelUIView;
-        data_0217e604.fileViewGuard |= 1;
+    if ((subtaskDialog.fileViewGuard & 1) == 0) {
+        ::new (fileSelViewStorage) fileSelUIView;
+        subtaskDialog.fileViewGuard |= 1;
     }
     basedUIView_initialize(&self->base);
     zero = 0;
@@ -118,13 +118,13 @@ void fileSelUIViewCtrl_initialize(FileSelUIViewCtrl *self) {
         self->uiObjects[(u8)(k + 0x36)].unk_02[0] = (u8)k + 1;
         self->uiObjectCount++;
     }
-    *(u32 *)(data_0217f6f0 + 0x808) = 0x40000;
+    *(u32 *)(groupSelListPanelFromX + 0x808) = 0x40000;
     Knife_Message_setPendingPtr(0xde);
     app = (u32 *)KnifeApp_getInstance();
     app[4] = 0;
     app[5] = 0;
-    self->rootView = &data_0217e604.rootView;
-    self->fileView = (basedUIView *)(fileSelUIView *)data_0217e684;
+    self->rootView = &subtaskDialog.rootView;
+    self->fileView = (basedUIView *)(fileSelUIView *)fileSelViewStorage;
     if (((u8 *)&screenFlags)[0xd0] == 0 ||
         ((s8)((u8 *)&screenFlags)[0xd1] != 3 && (s8)((u8 *)&screenFlags)[0xd1] != 2 &&
          (s8)((u8 *)&screenFlags)[0xd1] != 4)) {

@@ -29,8 +29,8 @@ void modeSelUIView_setupTextRender(ModeSelUIView *self);
 }
 void Knife_Message_CleanupTextRenderer(void);
 
-extern UIViewTextTarget data_02124bb4[];
-extern u8 data_02124c50[];
+extern UIViewTextTarget viewTextTargets[];
+extern u8 viewTextSceneInfo[];
 
 namespace Knife {
 namespace Message {

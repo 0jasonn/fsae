@@ -18,4 +18,6 @@ extern "C" {
 s32 Rec_returnZero(void *self);
 }
 
+extern u8 tileMapVtable[];
+
 #endif

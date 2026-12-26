@@ -11,7 +11,7 @@ typedef struct KnifeDataLoadEntry {
     s32 data; // resource size, filled in from the resource when it is 0
 } KnifeDataLoadEntry;
 
-extern KnifeDataLoadEntry *data_0210392c[]; // 0x2b table heads
+extern KnifeDataLoadEntry *dataLoadLists[]; // 0x2b table heads
 
 // Knife_DataLoad_Tbl_Init (0x02029f10): for each table head, fills in the missing sizes of its entries. The entries of
 // one table continue while bit 31 of the key is set.
@@ -22,7 +22,7 @@ void Knife_DataLoad_Tbl_Init(void) {
     s32 size;
 
     for (i = 0; i < 0x2b; i++) {
-        entry = data_0210392c[i];
+        entry = dataLoadLists[i];
         if (entry != NULL) {
             do {
                 more = (entry->key >> 24) & 0x80;

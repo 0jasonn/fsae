@@ -8,6 +8,6 @@ typedef struct WirelessAllocatorHooks {
     void (*deallocate)(void *self, void *block);
 } WirelessAllocatorHooks;
 
-extern WirelessAllocatorHooks data_02117f2c;
+extern WirelessAllocatorHooks wirelessAllocatorHooks;
 
 #endif

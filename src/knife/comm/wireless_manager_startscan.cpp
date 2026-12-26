@@ -42,7 +42,7 @@ BOOL Knife_Comm_WirelessManager_startScan(void *self, BOOL scanMode, const u8 *b
     wm->scanParam.scanType = 1;
     wm->scanParam.ssidLength = 0;
     wm->scanMode = scanMode;
-    if (!Knife_Comm_WirelessManager_handleResult(self, WM_StartScanEx((void *)Knife_Comm_WirelessManager_callback_WM_StartScanEx, &wm->scanParam), 0, data_0211b10c)) {
+    if (!Knife_Comm_WirelessManager_handleResult(self, WM_StartScanEx((void *)Knife_Comm_WirelessManager_callback_WM_StartScanEx, &wm->scanParam), 0, wmStartScanExName)) {
         return FALSE;
     }
     wm->state = 4;

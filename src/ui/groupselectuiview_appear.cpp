@@ -11,13 +11,13 @@
 // groupSelectUIView::viewWillApper (0x020b10d4): sets the text renderer up with the view as text getter, clears the
 // room slots, picks the start state from the lobby scan flag and sets the sub screen layers
 extern "C" void groupSelectUIView_viewWillApper(groupSelectUIView *self) {
-    *(void **)(data_021265e0 + 0x48) = data_02181660;
-    Knife::Message::SetupTextRenderer((Knife::Message::TextRenderSceneInfo *)data_021265e0,
+    *(void **)(groupSelTextSceneInfo + 0x48) = groupSelMessageData;
+    Knife::Message::SetupTextRenderer((Knife::Message::TextRenderSceneInfo *)groupSelTextSceneInfo,
                                       (Knife::Message::Language)KnifeApp_getCurrentLanguage(KnifeApp_getInstance()),
                                       self);
 
     MI_CpuFill(self->slots, 0, sizeof(self->slots));
-    u8 *pending = &data_0217d30c;
+    u8 *pending = &menuReturnFlag;
     if (*pending == 2 && (s8)((u8 *)&screenFlags)[0xd2] == -1)
         self->scanFlag = 1;
     *pending = 0;

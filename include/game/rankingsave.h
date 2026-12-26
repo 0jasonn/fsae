@@ -31,10 +31,10 @@ void ranking_player_set(void);
 
 #include "engine/effect_state.h"
 
-extern const u8 data_020d851c[];
-extern const u8 data_020d8524[];
-extern u8 data_02171d01[];
-extern const VoidFunc data_020d85b0[];
+extern const u8 deletedSaveHeader[];
+extern const u8 initialSaveHeader[];
+extern u8 rankingEntryKeys[];
+extern const VoidFunc scrollFuncTable[];
 extern const EntityFunc set0b_actions[];
 extern const EntityFunc set0c_actions[];
 #include "engine/palette_buff.h"
@@ -50,7 +50,7 @@ typedef struct SaveEepInfo {
     /* 02 */ u16 headerOffset; // read by DeleteSaveFile
     /* 04 */ u8 unk_04[8];
 } SaveEepInfo; // 0x0c bytes, one per slot
-extern const SaveEepInfo data_020d8550[];
+extern const SaveEepInfo saveEepInfoTable[];
 
 typedef struct _SAVEHEADER _SAVEHEADER; // FAT header of a save, layout not known yet
 s32 checkFatData(_SAVEHEADER *header);
@@ -66,6 +66,6 @@ void writeToSaveBuffer(const void *buffer, u16 value, s32 size);
 
 extern "C" {
 }
-extern void *data_02171d10;
+extern void *saveLoadState;
 
 #endif

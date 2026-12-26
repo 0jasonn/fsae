@@ -6,7 +6,7 @@
 
 // Check tables (module check). Original names from the debug build: CheckInit, CheckPlsSet (both plain).
 
-// One 0x90-byte slot of the check table data_0212e590: a link word (rotated by CheckInit) and a flag byte.
+// One 0x90-byte slot of the check table checkSlots: a link word (rotated by CheckInit) and a flag byte.
 typedef struct CheckSlot {
     u8 unk_00[8];
     u32 link;
@@ -14,62 +14,62 @@ typedef struct CheckSlot {
     u8 unk_0d[0x83];
 } CheckSlot;
 
-extern CheckSlot data_0212e590[16];
-extern void *data_0213490c;
+extern CheckSlot checkSlots[16];
+extern void *checkListHead;
 
 
 // Clears the flag of all 16 slots, then rotates the link words by the player count (swaps for 2, rotations for 3 and 4).
 void CheckInit(void) {
     u32 saved;
 
-    data_0212e590[0].flag = 0;
-    data_0212e590[1].flag = 0;
-    data_0212e590[2].flag = 0;
-    data_0212e590[3].flag = 0;
-    data_0212e590[4].flag = 0;
-    data_0212e590[5].flag = 0;
-    data_0212e590[6].flag = 0;
-    data_0212e590[7].flag = 0;
-    data_0212e590[8].flag = 0;
-    data_0212e590[9].flag = 0;
-    data_0212e590[10].flag = 0;
-    data_0212e590[11].flag = 0;
-    data_0212e590[12].flag = 0;
-    data_0212e590[13].flag = 0;
-    data_0212e590[14].flag = 0;
-    data_0212e590[15].flag = 0;
+    checkSlots[0].flag = 0;
+    checkSlots[1].flag = 0;
+    checkSlots[2].flag = 0;
+    checkSlots[3].flag = 0;
+    checkSlots[4].flag = 0;
+    checkSlots[5].flag = 0;
+    checkSlots[6].flag = 0;
+    checkSlots[7].flag = 0;
+    checkSlots[8].flag = 0;
+    checkSlots[9].flag = 0;
+    checkSlots[10].flag = 0;
+    checkSlots[11].flag = 0;
+    checkSlots[12].flag = 0;
+    checkSlots[13].flag = 0;
+    checkSlots[14].flag = 0;
+    checkSlots[15].flag = 0;
     switch (gameState.playerCount) {
     case 2:
-        saved = data_0212e590[0].link;
-        data_0212e590[0].link = data_0212e590[1].link;
-        data_0212e590[1].link = saved;
+        saved = checkSlots[0].link;
+        checkSlots[0].link = checkSlots[1].link;
+        checkSlots[1].link = saved;
         break;
     case 3:
-        saved = data_0212e590[0].link;
-        data_0212e590[0].link = data_0212e590[1].link;
-        data_0212e590[1].link = data_0212e590[2].link;
-        data_0212e590[2].link = saved;
+        saved = checkSlots[0].link;
+        checkSlots[0].link = checkSlots[1].link;
+        checkSlots[1].link = checkSlots[2].link;
+        checkSlots[2].link = saved;
         break;
     case 4:
-        saved = data_0212e590[0].link;
-        data_0212e590[0].link = data_0212e590[1].link;
-        data_0212e590[1].link = data_0212e590[2].link;
-        data_0212e590[2].link = data_0212e590[3].link;
-        data_0212e590[3].link = saved;
+        saved = checkSlots[0].link;
+        checkSlots[0].link = checkSlots[1].link;
+        checkSlots[1].link = checkSlots[2].link;
+        checkSlots[2].link = checkSlots[3].link;
+        checkSlots[3].link = saved;
         break;
     }
 }
 
-// Passes the entities of players 1 to 3 to AddCheckSlot while they exist, after setting up the list head of data_0212e590.
+// Passes the entities of players 1 to 3 to AddCheckSlot while they exist, after setting up the list head of checkSlots.
 void CheckPlsSet(void) {
     Entity *first;
 
-    MemClearFast(data_0212e590, 0x900);
-    ((u32 *)data_0212e590)[0] = (u32)data_0212e590;
+    MemClearFast(checkSlots, 0x900);
+    ((u32 *)checkSlots)[0] = (u32)checkSlots;
     first = playerWork[0].entity;
-    ((u32 *)data_0212e590)[1] = (u32)data_0212e590;
-    data_0213490c = data_0212e590;
-    ((u32 *)data_0212e590)[2] = (u32)first;
+    ((u32 *)checkSlots)[1] = (u32)checkSlots;
+    checkListHead = checkSlots;
+    ((u32 *)checkSlots)[2] = (u32)first;
     if (playerWork[1].entity == NULL) {
         return;
     }

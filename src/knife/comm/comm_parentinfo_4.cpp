@@ -10,7 +10,7 @@ void *Knife_Comm_ParentInfo_ParentInfo(void *self) {
     Knife::Comm::ParentInfo *info;
 
     info = (Knife::Comm::ParentInfo *)self;
-    info->vtbl = (void *)data_0211b0a4;
+    info->vtbl = (void *)Knife_Comm_ParentInfo_vtable;
     info->cleanup();
     return self;
 }

@@ -13,11 +13,11 @@
 void PutNPC(u8 index) {
     Entity *entity;
 
-    entity = data_02134d30[index].entity;
+    entity = npcWorks[index].entity;
     if (entity != 0) {
         PutObjWork(entity);
     }
-    MIi_CpuClear16(0, &data_02134d30[index], sizeof(NPC_WORK_));
+    MIi_CpuClear16(0, &npcWorks[index], sizeof(NPC_WORK_));
 }
 
 // Functions in this file (original names from the debug build):
@@ -39,7 +39,7 @@ void ScriptJump(NPC_WORK_ *npc, const void *target) {
 }
 
 // Script opcode table (one handler per opcode) and the flag words the script conditions read
-extern NpcScriptFunc data_021049e4[];
+extern NpcScriptFunc npcScriptFuncs[];
 extern const u32 flagBits[];
 
 // Runs script opcodes until one of them asks to wait (returns non-zero)
@@ -52,7 +52,7 @@ s32 ScriptMove(NPC_WORK_ *npc) {
         return 0;
     }
     do {
-    } while (data_021049e4[npc->script[0]](npc) != 0);
+    } while (npcScriptFuncs[npc->script[0]](npc) != 0);
     return 0;
 }
 

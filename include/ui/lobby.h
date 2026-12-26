@@ -2,7 +2,7 @@
 #define UI_LOBBY_H
 
 // Lobby of the multiplayer screens (wireless group, colour choice, dialogs). The lobby state is the block that the
-// pointer at +4 of data_02181860 leads to (see exchange_savedata.cpp). Only the fields that the F round 16 files use
+// pointer at +4 of lobbySavedVramSlot leads to (see exchange_savedata.cpp). Only the fields that the F round 16 files use
 // are named here.
 
 #include "types.h"
@@ -67,14 +67,14 @@ typedef struct LobbyCellTable {
     LobbyCellEntry entry[0x20];
 } LobbyCellTable;
 
-extern const LobbyCellTable data_020dedd4; // the 0x20 lobby objects
+extern const LobbyCellTable lobbyCellTable; // the 0x20 lobby objects
 // The lobby variables (defined in ui/lobby.cpp)
-extern u32 data_02181860;                  // word saved from data_02117e60 by lobby_selection_dialogDisp
+extern u32 lobbySavedVramSlot;                  // word saved from data_02117e60 by lobby_selection_dialogDisp
 extern LobbyState *lobbyState;             // 0x02181864: the lobby state, set by subTask_lobby_init
-extern u16 data_02181868[4][8];            // names of the four players as the lobby shows them (check_registered_player)
-extern LobbyState data_021818a8;           // storage of the lobby state
+extern u16 lobbyPlayerNames[4][8];            // names of the four players as the lobby shows them (check_registered_player)
+extern LobbyState lobbyStateStorage;           // storage of the lobby state
 extern u8 data_0217a2d8[];                 // BG info of the second lobby screen
-extern u8 data_0211c168[];                 // text render scene info of the lobby, buffer at +0x38
+extern u8 lobbyTextSceneInfo[];                 // text render scene info of the lobby, buffer at +0x38
 
 #include "engine/screen_globals.h"
 
@@ -85,17 +85,17 @@ extern u8 pauseDialogBuffer[];   // pauseDialogBuffer, screen block of the selec
 #include "engine/blend_request.h" // update_change_stage sets blendRequest.resetValue to -1
 #include "game/keyread.h"
 #include "knife/subtask/subtask_work.h"
-extern u8 data_02126a48[];   // vtable of the lobby message object (lobby_msgObj_init)
+extern u8 lobbyMsgObjVtable[];   // vtable of the lobby message object (lobby_msgObj_init)
 
-extern const UIPos2 data_020ded84; // start position of the status marker (subtask_draw_status)
-extern const UIPos2 data_020ded8c; // start position of the link object (x, y in pixels)
+extern const UIPos2 lobbyStatusMarkerPos; // start position of the status marker (subtask_draw_status)
+extern const UIPos2 lobbyLinkIconPos; // start position of the link object (x, y in pixels)
 
-extern const UIPos2 data_020ded4c;     // position of the colour panel (x, y in pixels)
-extern const UIPos2 data_020ded54[5];  // [4] is the target of the status panels
-extern const U32Table4 data_020ded94; // shift per player index: 0 0 4 8
-extern const U32Table4 data_020deda4; // shift per player index: 0 0 4 8
-extern const S32Table4 data_020dedb4; // 0 0 2 4
-extern const U32Table4 data_020dedc4; // 6 7 8 9
+extern const UIPos2 lobbyColorPanelPos;     // position of the colour panel (x, y in pixels)
+extern const UIPos2 lobbyStatusPanelPos[5];  // [4] is the target of the status panels
+extern const U32Table4 lobbySendNibbleShift; // shift per player index: 0 0 4 8
+extern const U32Table4 lobbyRecvNibbleShift; // shift per player index: 0 0 4 8
+extern const S32Table4 lobbyColorOwnerShift; // 0 0 2 4
+extern const U32Table4 lobbyConfirmShift; // 6 7 8 9
 
 extern "C" void subTask_init_bg3(int a, int b, int c);
 s32 OpeningTaskCanPrepareFinalize(void);

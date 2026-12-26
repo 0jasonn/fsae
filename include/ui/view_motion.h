@@ -19,6 +19,6 @@ extern const s32 sTopPanelPos[]; // unsized: the load order of nameEntryUIView_m
 // Shared list panel in fileSelUIViewCtrl's UIObject storage.
 extern UIObject fileSelListPanel;
 // List object of the name entry screen (uiObjects[24]).
-extern UIObject data_0217f36c;
+extern UIObject nameEntryListPanel;
 
 #endif

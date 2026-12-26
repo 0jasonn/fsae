@@ -67,5 +67,5 @@ void subtask_vblank(void) {
         GXS_LoadOBJ(entry->src, entry->offset, entry->size);
     }
     screenResources.objCharCount = 0;
-    data_0212c4c0++;
+    subtaskVBlankCount++;
 }

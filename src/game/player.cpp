@@ -35,8 +35,8 @@ extern u16 playerKeysPrev[];
 extern u8 plScratchBuffer[];
 extern const EntityFunc entityDispatchTable[];
 
-extern u32 data_021186e4[]; // table of telop text ids; non-const on purpose: the ROM keeps each table load right before its store
-extern const s8 *const data_0211525c[];
+extern u32 plTelopRangeTable[]; // table of telop text ids; non-const on purpose: the ROM keeps each table load right before its store
+extern const s8 *const liftOffsetTables[];
 extern const VoidFunc rankingStepTable[];
 
 void BindPlayers(void) {
@@ -275,7 +275,7 @@ void PlLiftSync(Entity *lift) {
     u8 frame = lift->frame & 0x7f;
     Entity *carried = VARS(LiftVars, lift)->anchor->child;
     u8 pose = carried->carryFlags >> 4;
-    const s8 *offsets = data_0211525c[pose];
+    const s8 *offsets = liftOffsetTables[pose];
 
     if (carried->action != 2) {
         return;
@@ -332,8 +332,8 @@ void PlTelopRequest(u16 target, u16 index) {
     TelopRequest(0x4b1);
     telopRequest.params[0] = (u16)(index + 1);
     slot = gameState.unk_50[0];
-    telopRequest.params[1] = (u16)data_021186e4[slot - 1];
-    telopRequest.params[2] = (u16)data_021186e4[slot];
+    telopRequest.params[1] = (u16)plTelopRangeTable[slot - 1];
+    telopRequest.params[2] = (u16)plTelopRangeTable[slot];
 }
 
 // 0x02054fe4 PlStartPosSet (original name, C linkage): places the entity at the start slot of its type;
@@ -344,16 +344,16 @@ void PlStartPosSet(Entity *e) {
     e->y.HALF.HI = (gameState.startCells[e->type * 2 + 1] << 4) | 8;
 }
 
-// Four-byte mask table (rodata at data_020d813c), indexed by the mask index of PlCheckMochiage.
+// Four-byte mask table (rodata at mochiageMasks), indexed by the mask index of PlCheckMochiage.
 typedef struct MochiageMask {
     u8 bits[4];
 } MochiageMask;
-extern const MochiageMask data_020d813c;
+extern const MochiageMask mochiageMasks;
 
 // PlCheckMochiage (0x0205501c): returns FALSE when one of the two players stands in a lift-up position over the other.
 
 int PlCheckMochiage(Entity *a, Entity *b) {
-    MochiageMask masks = data_020d813c;
+    MochiageMask masks = mochiageMasks;
     Entity *pair[2];
     u8 index;
     s32 i;

@@ -38,7 +38,7 @@ void subTask_radar(void) {
         return;
     }
     for (i = 0; i < 4; i++) {
-        index = (data_0217e2cc[0] + i) % 4;
+        index = (radarDrawState[0] + i) % 4;
         if (status->present[index] != 0) {
             x = status->pos[index].x;
             y = status->pos[index].y;
@@ -53,10 +53,10 @@ void subTask_radar(void) {
             }
         }
     }
-    first = data_0217e2cc[0];
+    first = radarDrawState[0];
     for (i = 0; i < 4; i++) {
         first = (first + 1) % 4;
-        data_0217e2cc[0] = first;
+        radarDrawState[0] = first;
         if (status->present[first] != 0) {
             break;
         }
@@ -64,5 +64,5 @@ void subTask_radar(void) {
     if (status->goalX != 0 || status->goalY != 0) {
         draw_radar_goal_pos(status->goalX, status->goalY);
     }
-    data_0217e2cc[1] = (data_0217e2cc[1] + 1) % 24;
+    radarDrawState[1] = (radarDrawState[1] + 1) % 24;
 }

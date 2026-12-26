@@ -2,18 +2,18 @@
 #include "global.h"
 #include "game/pending_ptr_api.h"
 
-// Functions in this file (names invented, the debug build has none; the role of data_0217da60 is not known yet):
+// Functions in this file (names invented, the debug build has none; the role of wirelessIconCharNo is not known yet):
 //   Knife_Message_setPendingPtr (setter), Knife_Message_getPendingPtr (getter)
 
-extern void *data_0217da60; // one pointer, set by the setter and read by the getter
+extern void *wirelessIconCharNo; // one pointer, set by the setter and read by the getter
 
-// Stores the pointer in data_0217da60 (0x020a3778, name invented)
+// Stores the pointer in wirelessIconCharNo (0x020a3778, name invented)
 extern "C" void Knife_Message_setPendingPtr(void *p);
 void Knife_Message_setPendingPtr(void *p) {
-    data_0217da60 = p;
+    wirelessIconCharNo = p;
 }
 
-// Returns data_0217da60 (0x020a3788, name invented)
+// Returns wirelessIconCharNo (0x020a3788, name invented)
 void *Knife_Message_getPendingPtr(void) {
-    return data_0217da60;
+    return wirelessIconCharNo;
 }

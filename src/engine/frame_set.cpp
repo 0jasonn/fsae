@@ -9,15 +9,15 @@
 // Both load a map into the work buffer and copy it into the two BG layer buffers (BlockCopy).
 
 #include "game/triangle.h"     // triangleTable: start of the map work buffer
-extern u32 *data_020d7680[];     // map table indexed by frame
-extern u32 *data_020d78b4[];     // parts map table
-extern u16 data_020d8168[];      // (x, y) in pixels of each part
+extern u32 *frameMapTable[];     // map table indexed by frame
+extern u32 *partMapTable[];     // parts map table
+extern u16 partSizeTable[];      // (x, y) in pixels of each part
 
 void FrameSet(u16 frame) {
     u16 *work = (u16 *)triangleTable;
 
     MemClearFast(work, 0x4000);
-    MapLoad(data_020d7680[frame], 0);
+    MapLoad(frameMapTable[frame], 0);
     BlockCopy(bgBuffLayer1.screen, work, (u16)(mapState.limitX >> 4), (u16)((mapState.limitY >> 4) | 0x8000));
     BlockCopy(bgBuffLayer2.screen, work + 0x1000, (u16)(mapState.limitX >> 4), (u16)((mapState.limitY >> 4) | 0x8000));
     AtariMake();
@@ -31,9 +31,9 @@ void PartsSet(u16 part, u16 cellX, u16 cellY) {
     int offset;
 
     MemClearFast(work, 0x1000);
-    map = data_020d78b4[part];
-    x = data_020d8168[part * 2] >> 4;
-    y = data_020d8168[part * 2 + 1] >> 4;
+    map = partMapTable[part];
+    x = partSizeTable[part * 2] >> 4;
+    y = partSizeTable[part * 2 + 1] >> 4;
     MapLoad(map, 1);
     offset = cellX + cellY * 0x40;
     BlockCopy(bgBuffLayer1.screen + offset, work, x, (u16)(y | 0x8000));

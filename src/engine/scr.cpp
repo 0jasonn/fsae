@@ -16,7 +16,7 @@ void scr_init(void) {
 }
 
 void ScrollMove(void) {
-    data_020d85b0[mapState.scrollMode]();
+    scrollFuncTable[mapState.scrollMode]();
 }
 
 int GetBgBuffAdrs(int a) {

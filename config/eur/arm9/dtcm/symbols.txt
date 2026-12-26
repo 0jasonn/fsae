@@ -2,4 +2,4 @@ SDK_AUTOLOAD_DTCM_START kind:data(any) addr:0x02fe0000
 data_02fe000d kind:data(any) addr:0x02fe000d
 irqCallbackInfo kind:data(any) addr:0x02fe0020
 data_02fe00a0 kind:bss addr:0x02fe00a0
-data_02fe00a8 kind:bss addr:0x02fe00a8
+subtaskStatusWorkBuffer kind:bss addr:0x02fe00a8

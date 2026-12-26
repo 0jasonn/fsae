@@ -84,7 +84,7 @@ typedef struct PL_WORK_ { // original name PL_WORK_
 } PlayerData; // size 0x94
 
 extern PlayerData playerWork[4];
-extern PlayerData *data_0212c53c; // current (local) player slot, set by multiplay_init
+extern PlayerData *localPlayerWork; // current (local) player slot, set by multiplay_init
 // One 8-byte record per player inside the game state (enemyTypeFlags points at the first one)
 typedef struct GameSlot {
     /* 00 */ u32 flags;

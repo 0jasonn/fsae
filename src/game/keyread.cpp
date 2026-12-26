@@ -25,10 +25,10 @@ void KeyRead(void) {
         keysRepeat = keysPressed;
     }
     keysHeld = keys;
-    data_0212c5d4.unk_04 = 0;
-    data_0212c5d4.unk_10 = 0;
-    data_0212c5d4.unk_00 = 0;
-    data_0212c5d4.unk_02 = 0;
+    keyAuxState.unk_04 = 0;
+    keyAuxState.unk_10 = 0;
+    keyAuxState.unk_00 = 0;
+    keyAuxState.unk_02 = 0;
 }
 
 // KeyRepeat (0x0202a2a0): counts how long each direction key is held and, after 30 frames, reports it as pressed

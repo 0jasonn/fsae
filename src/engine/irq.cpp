@@ -27,7 +27,6 @@ extern GlobalBuffer globalBuffer;
 extern const u16 tokiWaveUnlockIds[];
 extern const u16 tokiWaveLockIds[];
 extern const EntityFunc entityActionTable[];
-extern u8 data_0213cfa0[];
 
 extern void OS_SetIrqFunction(u32 mask, void (*func)(void));
 
@@ -64,9 +63,9 @@ void VBlankIntr(void) {
     m4aSoundVSync();
     if (frameState.transferLock == 0 && frameReady != 0) {
         index = drawBufferIndex ^ 1;
-        if (data_021348f4[index] != 0) {
-            data_021348f4[index] = 0;
-            MIi_CpuCopyFast(data_0213cfa0 + (index << 13), (void *)(0x06000000 + ((bgBuffLayer1.disp->cnt & 0x1f00) << 3)), 0x2000);
+        if (bgScreenPageDirty[index] != 0) {
+            bgScreenPageDirty[index] = 0;
+            MIi_CpuCopyFast(bgScreenPages + (index << 13), (void *)(0x06000000 + ((bgBuffLayer1.disp->cnt & 0x1f00) << 3)), 0x2000);
         }
         ResourceCtrl();
         DispCtrlSet();

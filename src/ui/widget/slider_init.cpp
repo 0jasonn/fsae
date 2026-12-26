@@ -37,8 +37,8 @@ struct SliderPageButton {
     virtual void setState(s32 state);
 };
 
-extern const SliderArrow data_020def10[2];
-extern s16 data_02126e64[2]; // y positions of the two page buttons
+extern const SliderArrow sliderArrowParams[2];
+extern s16 sliderPageButtonY[2]; // y positions of the two page buttons
 
 
 // Slider_init (0x020b8f68): places the slider, allocates the child and row arrays, and creates its children: one per
@@ -100,8 +100,8 @@ extern "C" void Slider_init(Slider *self, void *holder, void *owner, s32 value, 
         sizeB[0] = 0x33;
         sizeB[1] = 0x14;
         posB[0] = spec->itemX;
-        posB[1] = data_020def10[j].y;
-        cell = ResPlayerPool_add(owner, data_020def10[j].cell);
+        posB[1] = sliderArrowParams[j].y;
+        cell = ResPlayerPool_add(owner, sliderArrowParams[j].cell);
         RectObjList_setGeometry(child, posB, sizeB, cell);
         self->children[j] = (SliderChild *)child;
     }
@@ -110,7 +110,7 @@ extern "C" void Slider_init(Slider *self, void *holder, void *owner, s32 value, 
         sizeC[0] = 0xc0;
         sizeC[1] = 0x20;
         posC[0] = -27;
-        posC[1] = data_02126e64[j];
+        posC[1] = sliderPageButtonY[j];
         cell = ResPlayerPool_add(owner, 0x27);
         RectObjLink_setGeometry(child, posC, sizeC, cell);
         ((SliderPageButton *)child)->setState(0);

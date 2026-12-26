@@ -50,7 +50,7 @@ void groupSelectUIView::update(void) {
         state = 1;
         break;
     case 1:
-        if (UIObject_getDurationRatio((UIObject *)data_0217f6dc) == 0x1000) {
+        if (UIObject_getDurationRatio((UIObject *)groupSelListPanel) == 0x1000) {
             if (groupSelect_startScanWait(this) != 0) {
                 state = 2;
             } else if (keysPressed == 2 && wirelessState == 2) {
@@ -85,8 +85,8 @@ void groupSelectUIView::update(void) {
                     SoundReq(0x3d);
                 }
                 CTRL->uiObjects[3].durationFP = 0;
-                CTRL->uiObjects[3].pos.x = data_020de944[selectedRoom].x << 12;
-                CTRL->uiObjects[3].pos.y = data_020de944[selectedRoom].y << 12;
+                CTRL->uiObjects[3].pos.x = groupSelCursorPos[selectedRoom].x << 12;
+                CTRL->uiObjects[3].pos.y = groupSelCursorPos[selectedRoom].y << 12;
                 fileSelUIViewCtrl_addOamEntry_0ad964(CTRL, 3);
             }
         } else if (wirelessState != 4) {

@@ -24,7 +24,7 @@ void Knife_Comm_WirelessManager_update_parent(void *self) {
         MI_CpuFill8((u8 *)self + 0x1c5c, 0, 0x40);
         wm->linkValue = 0;
         result = WM_StepDataSharing((u8 *)self + 0x1e0, (u8 *)self + 0xa0, (u8 *)self + 0xac0);
-        ret = Knife_Comm_WirelessManager_handleResult(self, result, 0, data_0211b230);
+        ret = Knife_Comm_WirelessManager_handleResult(self, result, 0, wmParentDataSharingName);
         if (ret == 0) {
             wm->timer = 1;
             return;

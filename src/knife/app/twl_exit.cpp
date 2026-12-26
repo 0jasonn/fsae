@@ -6,6 +6,6 @@
 void knifeExitCallback(void *arg) {
     if (Knife_GetManualFlag() == 0) {
         func_0218a860(0);
-        data_02171e20[1] = 1;
+        twlState[1] = 1;
     }
 }

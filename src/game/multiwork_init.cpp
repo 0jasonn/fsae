@@ -45,13 +45,13 @@ void MultiWorkInit(void) {
     }
     gameState.radarFlags = 1;
     for (i = 0; i < 4; i++) {
-        data_0212c5ec.counters[i] = 0;
-        data_0212c5ec.flag68[i] = 0;
-        data_0212c5ec.timer58[i] = 9;
-        data_0212c5ec.timer60[i] = 0x28;
-        data_0212c5ec.maxHearts[i] = 6;
-        data_0212c5ec.nutBits[i] = 0;
+        multiSaveBlock.counters[i] = 0;
+        multiSaveBlock.flag68[i] = 0;
+        multiSaveBlock.timer58[i] = 9;
+        multiSaveBlock.timer60[i] = 0x28;
+        multiSaveBlock.maxHearts[i] = 6;
+        multiSaveBlock.nutBits[i] = 0;
     }
-    data_0212c5ec.score = 0;
-    data_0212c5ec.unk_50 = 0;
+    multiSaveBlock.score = 0;
+    multiSaveBlock.unk_50 = 0;
 }

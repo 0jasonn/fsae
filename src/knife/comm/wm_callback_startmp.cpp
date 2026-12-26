@@ -22,7 +22,7 @@ void Knife_Comm_WirelessManager_callback_WM_StartMP(void *result) {
     }
     if (cb->kind == 10 && cb->errCode == 0) {
         code = WM_StartDataSharing((u8 *)wm + 0x1e0, 0xc, (1 << (WM_FIELD(wm, 0x1b0, u16) + 1)) - 1, wm->timer2, 1);
-        if (Knife_Comm_WirelessManager_handleResult(wm, code, 0, data_0211b284)) {
+        if (Knife_Comm_WirelessManager_handleResult(wm, code, 0, wmStartDataSharingName)) {
             wm->connectPhase = 1;
             wm->timer = wm->timer + 1;
         } else {

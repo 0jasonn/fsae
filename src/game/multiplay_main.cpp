@@ -191,7 +191,7 @@ typedef struct WarpSfxList {
     u32 ids[4];
 } WarpSfxList;
 
-extern u32 data_0216efac[4]; // sound ids in the order the players are announced
+extern u32 warpSfxOrder[4]; // sound ids in the order the players are announced
 extern const WarpSfxList multiplayWarpSfx;  // multiplayWarpSfx
 extern const u16 multiplayWarpSfxTimes[2];  // multiplayWarpSfxTimes: timer values at which the sounds play
 extern u16 playerKeysPrev[];
@@ -228,19 +228,19 @@ void multiplay_warp(void) {
         timer = frameCounter.timer;
         if (timer == multiplayWarpSfxTimes[0]) {
             for (i = 0; i < 4; i++) {
-                data_0216efac[i] = sfx.ids[i];
+                warpSfxOrder[i] = sfx.ids[i];
             }
             if (gameState.playerCount != 4) {
                 for (i = 0; i < gameState.playerCount - 1; i++) {
                     j = i + (u32)Random() % (u32)(3 - i);
-                    data_0216efac[i] = data_0216efac[j];
-                    data_0216efac[j] = sfx.ids[i];
+                    warpSfxOrder[i] = warpSfxOrder[j];
+                    warpSfxOrder[j] = sfx.ids[i];
                 }
             }
-            SoundReq(*(u32 *)((u8 *)&data_0216efa8 + 0x10));
+            SoundReq(*(u32 *)((u8 *)&makemapState + 0x10));
         } else if (timer == multiplayWarpSfxTimes[1]) {
             for (i = 0; i < gameState.playerCount - 1; i++) {
-                SoundReq(data_0216efac[i]);
+                SoundReq(warpSfxOrder[i]);
             }
         }
         break;

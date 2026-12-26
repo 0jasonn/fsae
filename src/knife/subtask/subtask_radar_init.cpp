@@ -12,7 +12,7 @@ static inline void loadRadarScreen(BGInfo *info, s32 id) {
     s32 size;
     void *mem;
 
-    info->scrBuf = data_0212c55c + _get_subtask_data(id);
+    info->scrBuf = subtaskDataTable + _get_subtask_data(id);
     size = _get_subtask_data_size(id);
     mem = EL_GetGlobalAdr(size, 0x20);
     MI_CpuCopy8(info->scrBuf, mem, size);

@@ -21,10 +21,10 @@ u8 *Cockpit_GetGfxAddr(s32 index) {
     } else {
         block = KnifeApp_getZeldaResource_08ddcc(KnifeApp_getInstance(), 0xa1);
     }
-    return block + *data_020f253c[index];
+    return block + *itemGfxOffsets[index];
 }
 
-// Byte of the cockpit table at data_020cf81c for the index.
+// Byte of the cockpit table at itemPaletteNos for the index.
 u8 Cockpit_GetTableByte(s32 index) {
-    return data_020cf81c[index];
+    return itemPaletteNos[index];
 }

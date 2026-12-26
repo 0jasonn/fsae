@@ -5,13 +5,13 @@
 #include "ui/widget/pane_calc.h"
 
 // pane_scale: functions PaneScale_get (0x020b76bc) and Pane_calcScaledBase (0x020b76d0), both matching. The table
-// data_02126c4c holds PaneScaleParam records of five bytes each.
+// paneScaleParams holds PaneScaleParam records of five bytes each.
 
-extern u8 data_02126c4c[];
+extern u8 paneScaleParams[];
 
-// PaneScale_get(index) (0x020b76bc, provisional name): the record index of the table data_02126c4c
+// PaneScale_get(index) (0x020b76bc, provisional name): the record index of the table paneScaleParams
 PaneScaleParam *PaneScale_get(u32 index) {
-    return (PaneScaleParam *)(data_02126c4c + index * 5);
+    return (PaneScaleParam *)(paneScaleParams + index * 5);
 }
 
 // Pane_calcScaledBase(out, scale, param) (0x020b76d0, provisional name): out[index] = base[index] * (scale[index] - 1)

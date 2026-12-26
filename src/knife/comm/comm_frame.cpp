@@ -30,12 +30,12 @@ void CommFrameUpdate(void) {
     u8 prevCont;
 
     keys = keysHeld | (((u8)(messageRequest.phase & 0x7f)) ? 0x1000 : 0);
-    (data_02134cb0 + localPlayerIndex * 0x10)[data_0212c538 & 0xf] = keys;
-    comWork.next.keyHistory[0] = (data_02134cb0 + localPlayerIndex * 0x10)[data_0212c538 & 0xf];
-    comWork.next.keyHistory[1] = (data_02134cb0 + localPlayerIndex * 0x10)[(data_0212c538 - 1) & 0xf];
-    comWork.next.keyHistory[2] = (data_02134cb0 + localPlayerIndex * 0x10)[(data_0212c538 - 2) & 0xf];
-    comWork.next.keyHistory[3] = (data_02134cb0 + localPlayerIndex * 0x10)[(data_0212c538 - 3) & 0xf];
-    comWork.next.keyHistory[4] = (data_02134cb0 + localPlayerIndex * 0x10)[(data_0212c538 - 4) & 0xf];
+    (keyRing + localPlayerIndex * 0x10)[keyRingFrame & 0xf] = keys;
+    comWork.next.keyHistory[0] = (keyRing + localPlayerIndex * 0x10)[keyRingFrame & 0xf];
+    comWork.next.keyHistory[1] = (keyRing + localPlayerIndex * 0x10)[(keyRingFrame - 1) & 0xf];
+    comWork.next.keyHistory[2] = (keyRing + localPlayerIndex * 0x10)[(keyRingFrame - 2) & 0xf];
+    comWork.next.keyHistory[3] = (keyRing + localPlayerIndex * 0x10)[(keyRingFrame - 3) & 0xf];
+    comWork.next.keyHistory[4] = (keyRing + localPlayerIndex * 0x10)[(keyRingFrame - 4) & 0xf];
     if (KnifeApp_isWirelessMode(KnifeApp_getInstance()) == 0) {
         packet = &comWork.recv[1];
         sp = (SinglePlayWork *)Knife_Single_SinglePlay_GetInstance();
@@ -66,51 +66,51 @@ void CommFrameUpdate(void) {
             if (prevCont != sp->contNo) {
                 ChangeIroyuka(sp->contNo);
             }
-            packet->keyHistory[1] = (data_02134cb0 + 0x10)[(data_0212c538 - 1) & 0xf];
-            packet->keyHistory[2] = (data_02134cb0 + 0x10)[(data_0212c538 - 2) & 0xf];
-            packet->keyHistory[3] = (data_02134cb0 + 0x10)[(data_0212c538 - 3) & 0xf];
-            packet->keyHistory[4] = (data_02134cb0 + 0x10)[(data_0212c538 - 4) & 0xf];
+            packet->keyHistory[1] = (keyRing + 0x10)[(keyRingFrame - 1) & 0xf];
+            packet->keyHistory[2] = (keyRing + 0x10)[(keyRingFrame - 2) & 0xf];
+            packet->keyHistory[3] = (keyRing + 0x10)[(keyRingFrame - 3) & 0xf];
+            packet->keyHistory[4] = (keyRing + 0x10)[(keyRingFrame - 4) & 0xf];
             packet->tag = comWork.next.tag;
-            packet->keySlot = data_0212c538;
+            packet->keySlot = keyRingFrame;
             packet->ready = 1;
             if (sp->contNo != 0) {
                 packet->keys = (keysHeld & ~8) | (((u8)(messageRequest.phase & 0x7f)) ? 0x1000 : 0);
                 packet->keys &= ~sp->keysOff;
                 if (frameCounter.pauseRequest != 0) {
-                    (data_02134cb0 + localPlayerIndex * 0x10)[data_0212c538 & 0xf] |= 0x1000;
-                    comWork.next.keyHistory[0] = (data_02134cb0 + localPlayerIndex * 0x10)[data_0212c538 & 0xf];
+                    (keyRing + localPlayerIndex * 0x10)[keyRingFrame & 0xf] |= 0x1000;
+                    comWork.next.keyHistory[0] = (keyRing + localPlayerIndex * 0x10)[keyRingFrame & 0xf];
                 } else {
                     // keys and i are reused as temporaries here and below (needed for the original register use)
                     keys = sp->keysOn;
                     i = (((u8)(messageRequest.phase & 0x7f)) ? 0x1000 : 0);
-                    (data_02134cb0 + localPlayerIndex * 0x10)[data_0212c538 & 0xf] = (keysHeld & 0x708) | (i | keys);
-                    comWork.next.keyHistory[0] = (data_02134cb0 + localPlayerIndex * 0x10)[data_0212c538 & 0xf];
+                    (keyRing + localPlayerIndex * 0x10)[keyRingFrame & 0xf] = (keysHeld & 0x708) | (i | keys);
+                    comWork.next.keyHistory[0] = (keyRing + localPlayerIndex * 0x10)[keyRingFrame & 0xf];
                 }
             } else {
                 comWork.next.keyHistory[0] &= ~sp->keysOff;
-                (data_02134cb0 + localPlayerIndex * 0x10)[data_0212c538 & 0xf] = comWork.next.keyHistory[0];
+                (keyRing + localPlayerIndex * 0x10)[keyRingFrame & 0xf] = comWork.next.keyHistory[0];
                 i = (((u8)(messageRequest.phase & 0x7f)) ? 0x1000 : 0);
                 packet->keys = i | sp->keysOn;
             }
         } else {
-            packet->keyHistory[1] = (data_02134cb0 + 0x10)[(data_0212c538 - 1) & 0xf];
-            packet->keyHistory[2] = (data_02134cb0 + 0x10)[(data_0212c538 - 2) & 0xf];
-            packet->keyHistory[3] = (data_02134cb0 + 0x10)[(data_0212c538 - 3) & 0xf];
-            packet->keyHistory[4] = (data_02134cb0 + 0x10)[(data_0212c538 - 4) & 0xf];
+            packet->keyHistory[1] = (keyRing + 0x10)[(keyRingFrame - 1) & 0xf];
+            packet->keyHistory[2] = (keyRing + 0x10)[(keyRingFrame - 2) & 0xf];
+            packet->keyHistory[3] = (keyRing + 0x10)[(keyRingFrame - 3) & 0xf];
+            packet->keyHistory[4] = (keyRing + 0x10)[(keyRingFrame - 4) & 0xf];
             packet->tag = comWork.next.tag;
             packet->ready = 1;
-            packet->keySlot = data_0212c538;
+            packet->keySlot = keyRingFrame;
             packet->keys = 0;
         }
         packet->bits.playerColor = subtask_getFlag(1);
     }
-    comWork.next.keySlot = data_0212c538;
-    data_0212c538++;
+    comWork.next.keySlot = keyRingFrame;
+    keyRingFrame++;
     comWork.next.ready = 1;
     MIi_CpuCopy32(&comWork.next, &comWork.send, 0x34);
     for (i = 0; i < 4; i++) {
         if (i != localPlayerIndex) {
-            (data_02134cb0 + i * 0x10)[(data_0212c538 - 1) & 0xf] = 0xc000;
+            (keyRing + i * 0x10)[(keyRingFrame - 1) & 0xf] = 0xc000;
         }
     }
 }

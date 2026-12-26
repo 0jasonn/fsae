@@ -2,17 +2,17 @@
 #include "actor/enemy/em30.h"
 #include "knife/comm/singleplay_enemycheck.h"
 #include "game/mathutil.h"
+#include "knife/comm/singleplay_tuning.h"
 
-// TODO(headers): this declaration of data_0211b298 differs from the shared one; see the header restructure report.
-extern u8 data_0211b298[]; // rodata block of tuning values; see singleplay_2.h
-extern const s16 data_0211b2dc[];   // s16 x offset per facing
-extern const s16 data_0211b2f4[];   // (x, y) s16 offset pairs per facing
+// TODO(headers): this declaration of singlePlayTuning differs from the shared one; see the header restructure report.
+extern const s16 singlePlayFacingOffsetsX[];   // s16 x offset per facing
+extern const s16 singlePlayFacingOffsets[];   // (x, y) s16 offset pairs per facing
 
 // Four key masks indexed by facing (rodata)
 typedef struct SpKeyMasks {
     u16 v[4];
 } SpKeyMasks;
-extern const SpKeyMasks data_020ddb38;
+extern const SpKeyMasks singlePlayFacingKeyMasks;
 
 // Knife::Single::SinglePlay::UpdateEnemyCheck(SinglePlayWork&, SpWorkPair&) (0x02095878): looks for something near the
 // first player that starts a special partner action: the held object (kind 3 id 0xe: pulled together with the second
@@ -38,7 +38,7 @@ BOOL Knife_Single_SinglePlay_UpdateEnemyCheck(void *self, SpWorkPair *pair) {
                 pair->moveMode = 1;
                 if ((pair->player1->heldObject & 2) && (other = *(Entity **)((u8 *)pair->data1 + 0x18)) != NULL &&
                     held->parent == other->parent) {
-                    masks = data_020ddb38;
+                    masks = singlePlayFacingKeyMasks;
                     dir = pair->entity0->animationState >> 1;
                     if (!(pair->heldKeys & masks.v[(u8)(dir ^ 2)])) {
                         keyBits = *(u16 *)((u8 *)work + 0x14) | 1;
@@ -56,7 +56,7 @@ BOOL Knife_Single_SinglePlay_UpdateEnemyCheck(void *self, SpWorkPair *pair) {
                         if (node != NULL) {
                             pair->targetX = pair->entity0->x.HALF.HI + ((node->x.HALF.HI - pair->entity0->x.HALF.HI) << 1);
                         } else {
-                            pair->targetX = pair->entity0->x.HALF.HI + data_0211b2dc[facing];
+                            pair->targetX = pair->entity0->x.HALF.HI + singlePlayFacingOffsetsX[facing];
                         }
                         pair->targetY = pair->entity0->y.HALF.HI;
                         pair->nearRangeX = 6;
@@ -70,8 +70,8 @@ BOOL Knife_Single_SinglePlay_UpdateEnemyCheck(void *self, SpWorkPair *pair) {
             if (other != NULL && (node = other->child) != NULL && node->objKind == 3 && node->objId == 0x17) {
                 if (pair->distX <= 0x50 && pair->distY <= 0x50) {
                     facing = pair->entity0->animationState >> 1;
-                    pair->targetX = pair->entity0->x.HALF.HI + data_0211b2f4[facing * 2];
-                    pair->targetY = pair->entity0->y.HALF.HI + data_0211b2f4[facing * 2 + 1];
+                    pair->targetX = pair->entity0->x.HALF.HI + singlePlayFacingOffsets[facing * 2];
+                    pair->targetY = pair->entity0->y.HALF.HI + singlePlayFacingOffsets[facing * 2 + 1];
                     pair->moveMode = 2;
                     *(u16 *)((u8 *)work + 0x2a) = 0;
                     work->partnerState = 0;
@@ -86,8 +86,8 @@ BOOL Knife_Single_SinglePlay_UpdateEnemyCheck(void *self, SpWorkPair *pair) {
                 node = (Entity *)objListHeads[4].next;
                 while (node != (Entity *)&objListHeads[4]) {
                     if (node->objId == 0x30 && node->type == 0 && Em30CheckAttack(node)) {
-                        if (abs_s32(node->x.HALF.HI - pair->entity0->x.HALF.HI) <= *(s16 *)(data_0211b298 + 0x26) &&
-                            abs_s32(node->y.HALF.HI - pair->entity0->y.HALF.HI) <= *(s16 *)(data_0211b298 + 0x24)) {
+                        if (abs_s32(node->x.HALF.HI - pair->entity0->x.HALF.HI) <= *(s16 *)(singlePlayTuning + 0x26) &&
+                            abs_s32(node->y.HALF.HI - pair->entity0->y.HALF.HI) <= *(s16 *)(singlePlayTuning + 0x24)) {
                             color = Em30GetRightColor(node);
                             found = 1;
                             work->partnerState = (work->contNo == color) ? 0xe : 0xd;

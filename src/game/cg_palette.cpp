@@ -1,7 +1,6 @@
 #include "engine/functions.h"
 
 #include "engine/em2f_map_flag.h"
-extern u16 *data_020f2a18; // colour translation table (3 x 32 entries: red, green, blue), NULL when unused
 #include "engine/palette_buff.h"
 
 // CgPalletSet (0x02029c60): copies `count` palette slots starting at `slot` into the palette buffer, translating every
@@ -9,7 +8,7 @@ extern u16 *data_020f2a18; // colour translation table (3 x 32 entries: red, gre
 void CgPalletSet(u16 *source, u32 slot, u32 count) {
     u32 mask;
     u32 remaining;
-    u16 *table;
+    const u16 *table;
     u16 *dest;
     u32 bytes;
 
@@ -19,7 +18,7 @@ void CgPalletSet(u16 *source, u32 slot, u32 count) {
         mask |= mask << 1;
     }
     em2f_mapFlag |= mask;
-    table = data_020f2a18;
+    table = colorAdjustTable;
     dest = mainPaletteBuffer + slot * 16;
     bytes = count * 32;
     if (table != NULL) {

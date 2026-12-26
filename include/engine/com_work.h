@@ -48,11 +48,11 @@ typedef struct ComPacket {
 } ComPacket;
 
 // Communication state block (comWork, 0x148 bytes; ComInitState clears all of it). ComRequest()/ComFinish() set the
-// request and its result, ComMain runs the handler of the request (data_020f258c) once per frame, and the handlers
+// request and its result, ComMain runs the handler of the request (comRequestFuncs) once per frame, and the handlers
 // step through phase. dsd also has the symbols data_0212c9b8 (+0x10, send), data_0212c9ec (+0x44, next), data_0212ca20
 // (+0x78, recv[0]) and data_0212ca44 (recv[0].bits) inside this block.
 typedef struct ComWork {
-    /* 000 */ u8 request;     // request code, set by ComRequest and ComFinish; index into data_020f258c in ComMain
+    /* 000 */ u8 request;     // request code, set by ComRequest and ComFinish; index into comRequestFuncs in ComMain
     /* 001 */ u8 phase;       // step of the request handler, cleared by ComRequest and ComFinish
     /* 002 */ u8 counter;     // frame counter/timeout of the current phase
     /* 003 */ u8 status;      // low 4 bits: players taking part (from opTitleState); bit 6: all players ready.

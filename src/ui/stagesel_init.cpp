@@ -49,19 +49,19 @@ void stagesel_init0(void) {
         DispReset();
         CgLoad(0xf);
         DataLoad(loadIndex);
-        data_02171d58.charScrDelay = loadIndex - 0x15;
+        sselObjTable.charScrDelay = loadIndex - 0x15;
         ssel_char_scr(((u8 *)KnifeApp_getInstance())[0xcb0]);
         SetCgColor(0, 0x6739);
         ObjWorkPoolClear();
         ObjMoveInit();
         MessageInitialize();
         taskSubStep++;
-        data_02171d58.pleaseWait = 0;
-        data_02171d58.shakeTimer = 0;
+        sselObjTable.pleaseWait = 0;
+        sselObjTable.shakeTimer = 0;
         effectState.timer = 0xa;
         effectState.messageIndex = 0;
-        data_02171d58.tutorialActive = 0;
-        data_02171d58.tutorialTimer = 0;
+        sselObjTable.tutorialActive = 0;
+        sselObjTable.tutorialTimer = 0;
         ComRequest(4);
         if (subTaskId == 5) {
             return;
@@ -136,9 +136,9 @@ void stagesel_init(void) {
     displayState.bg[1].scrollY = displayState.bg[3].scrollY;
     mapState.scrollY = -8;
     mapState.scrollX = mapState.scrollY;
-    data_02171d58.unk_0c = 0;
-    data_02171d58.unk_1c = 0;
-    data_02171d58.cursor = 0;
+    sselObjTable.unk_0c = 0;
+    sselObjTable.unk_1c = 0;
+    sselObjTable.cursor = 0;
     displayState.blendCnt = 0x3fbf;
     displayState.blendAlpha = 0x70c;
     ZeldaFadeSet(0, 1);
@@ -150,7 +150,7 @@ void stagesel_init(void) {
     effectState.timer = 0x6a;
     effectState.scrollWork = 8;
     frameState.unk_05 = 1;
-    data_02171d58.unk_00 = 0;
+    sselObjTable.unk_00 = 0;
     effectState.stepIndex = ClearKeyCheck();
     effectState.fadeActive = effectState.stepIndex != 0 ? 6 : 5;
     gameState.difficulty = 0;
@@ -228,14 +228,14 @@ void ssel_char_scr(u8 index) {
 // effect_char_load, 0x02078c80. Loads the graphics of stage select character index (first call sets up the
 // buffer pointers), then creates the character's stage select objects and plays its sound unless mode is nonzero.
 void effect_char_load(u8 index, int mode) {
-    if ((data_02171d58.loadFlags & 1) == 0) {
-        *(u32 *)(data_02116720 + 0xa4) = (u32)data_02148fa0 + 0x2000;
-        *(u32 *)(data_02116720 + 0xac) = (u32)data_02140fa0 + 0x4000;
-        *(u32 *)(data_02116720 + 0xbc) = (u32)data_02148fa0 + 0x4000;
-        *(u32 *)(data_02116720 + 0xcc) = (u32)data_02150fa0 + 0x4000;
-        data_02171d58.loadFlags |= 1;
+    if ((sselObjTable.loadFlags & 1) == 0) {
+        *(u32 *)(sselDialogParams + 0xa4) = (u32)data_02148fa0 + 0x2000;
+        *(u32 *)(sselDialogParams + 0xac) = (u32)data_02140fa0 + 0x4000;
+        *(u32 *)(sselDialogParams + 0xbc) = (u32)data_02148fa0 + 0x4000;
+        *(u32 *)(sselDialogParams + 0xcc) = (u32)data_02150fa0 + 0x4000;
+        sselObjTable.loadFlags |= 1;
     }
-    QueueDma(0x6404000, (void *)data_021167c4[index * 2], (u16)data_021167c4[index * 2 + 1]);
+    QueueDma(0x6404000, (void *)sselCharDmaList[index * 2], (u16)sselCharDmaList[index * 2 + 1]);
     if (mode == 0) {
         SoundReq(0x80020000);
     }
@@ -280,7 +280,7 @@ void effect_char_load(u8 index, int mode) {
     }
     case 4:
         if ((enemyTypeFlags[localPlayerIndex].flags & 0x800) != 0) {
-            data_02171d58.charScrDelay = 0;
+            sselObjTable.charScrDelay = 0;
             GetSetWork(0x46, 0x16, index);
             GetSetWork(0x46, 0x21, 0);
         }
@@ -319,7 +319,7 @@ void start_select(int mode) {
     GetSetWork(0x46, 6, *((u8 *)KnifeApp_getInstance() + 0xcb0));
     cursor = GetSetWork(0x46, 7, 0);
     mapState.target = cursor;
-    data_02171d58.cursor = cursor;
+    sselObjTable.cursor = cursor;
     taskSubStep = 0;
     taskStep = 4;
     if (localPlayerIndex != 0) {
@@ -333,24 +333,24 @@ void start_select(int mode) {
 void set_please_wait(void) {
     Entity *work;
 
-    if (data_02171d58.pleaseWait != 0) {
+    if (sselObjTable.pleaseWait != 0) {
         return;
     }
     work = GetSetWork(0x46, 5, 0);
-    data_02171d58.pleaseWait = work;
+    sselObjTable.pleaseWait = work;
     work->x.HALF.HI = 0x78;
-    data_02171d58.pleaseWait->y.HALF.HI = 0x50;
-    data_02171d58.pleaseWait->spriteIndex = 0x4e;
-    data_02171d58.pleaseWait->spriteSettings.palette = 0;
+    sselObjTable.pleaseWait->y.HALF.HI = 0x50;
+    sselObjTable.pleaseWait->spriteIndex = 0x4e;
+    sselObjTable.pleaseWait->spriteSettings.palette = 0;
 }
 
 // Removes the please wait message object, if one is shown
 void del_please_wait(void) {
-    if (data_02171d58.pleaseWait == 0) {
+    if (sselObjTable.pleaseWait == 0) {
         return;
     }
-    PutObjWork(data_02171d58.pleaseWait);
-    data_02171d58.pleaseWait = 0;
+    PutObjWork(sselObjTable.pleaseWait);
+    sselObjTable.pleaseWait = 0;
 }
 
 void stagesel_demo(void) {
@@ -363,8 +363,8 @@ void stagesel_demo(void) {
             displayState.winOut = 0x3f;
             displayState.win1H = 0x78;
             displayState.win1V = 0xa0;
-            data_02171d58.unk_0c = GetSetWork(0x46, 2, 0);
-            data_02171d58.unk_1c = GetSetWork(0x46, 3, 0);
+            sselObjTable.unk_0c = GetSetWork(0x46, 2, 0);
+            sselObjTable.unk_1c = GetSetWork(0x46, 3, 0);
             mapState.target = GetSetWork(0x46, 4, 0);
             effectState.timer = 0x1e;
             taskStep = 3;

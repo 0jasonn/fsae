@@ -6,8 +6,8 @@
 
 // window_subinfo: function Window_getSubClassInfo (0x020b7074), matching.
 
-extern u8 data_02126b1c[];
+extern u8 textBoxClassInfo[];
 
 void *Window_getSubClassInfo(void) {
-    return data_02126b1c;
+    return textBoxClassInfo;
 }

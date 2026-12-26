@@ -1,6 +1,7 @@
 #include "engine/functions.h"
 #include "global.h"
 #include "engine/cockpit_state.h"
+#include "game/marker.h"
 
 extern EntityFunc set32Table[];        // set32Table, indexed by type
 
@@ -29,7 +30,6 @@ void triangle_marker(Entity *e) {
     e->y.HALF.HI = e->child->y.HALF.HI;
 }
 
-extern Entity *data_0212c54c;          // pointer to the marker's target entity
 
 // ghost_marker, 0x02069ea0
 void ghost_marker(Entity *e) {
@@ -43,10 +43,10 @@ void ghost_marker(Entity *e) {
         InitAnimationForceUpdate(e, e->type);
     }
     e->spriteSettings.draw = 0;
-    if (data_0212c54c == 0 || data_0212c54c->action == 3) {
+    if (markerTarget == 0 || markerTarget->action == 3) {
         return;
     }
     e->spriteSettings.draw = 2;
-    e->x.HALF.HI = ((data_0212c54c->x.HALF.HI >> 4) & 0x3f) + 0x58;
-    e->y.HALF.HI = ((data_0212c54c->y.HALF.HI >> 4) & 0x3f) + 0x30;
+    e->x.HALF.HI = ((markerTarget->x.HALF.HI >> 4) & 0x3f) + 0x58;
+    e->y.HALF.HI = ((markerTarget->y.HALF.HI >> 4) & 0x3f) + 0x30;
 }

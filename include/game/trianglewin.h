@@ -6,7 +6,7 @@
 #include "engine/oam_ring.h"
 #include "game/triangle.h"
 
-extern const s16 data_020d7ed8[];   // sine table, 0x100 entries (angle 0..255)
+extern const s16 sinTable256[];   // sine table, 0x100 entries (angle 0..255)
 extern const s16 trigTable[];       // cosine table
 
 

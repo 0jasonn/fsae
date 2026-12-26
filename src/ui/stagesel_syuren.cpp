@@ -1,4 +1,4 @@
-#define data_02171d58 ssel_header_view_of_data_02171d58 // the header declares the same symbol with its size
+#define sselObjTable ssel_header_view_of_data_02171d58 // the header declares the same symbol with its size
 #include "engine/functions.h"
 #include "engine/obj_move_func.h"
 #include "engine/local_player_index.h"
@@ -6,15 +6,15 @@
 #include "ui/stagesel_common.h"
 #include "knife/comm/commframe_sync.h"
 #include "knife/comm/commupdatejoy.h"
-#undef data_02171d58
+#undef sselObjTable
 
 // Unsized on purpose, as in stagesel_scroll.cpp: with the sized declaration mwcc reorders the store of shakeTimer.
-extern SselObjTable data_02171d58[];
+extern SselObjTable sselObjTable[];
 
 // stagesel_syuren, 0x0207a3e4. Runs the training message on the stage select screen: loads its pictures, shows the
-// four pages one after the other (the frame count of each page is in data_020dc66c), then the closing dialog.
+// four pages one after the other (the frame count of each page is in sselSyurenPageTimes), then the closing dialog.
 void stagesel_syuren(void) {
-    SselSyurenTimes times = data_020dc66c;
+    SselSyurenTimes times = sselSyurenPageTimes;
     if (CommFrameSync() == 0) {
         return;
     }
@@ -49,7 +49,7 @@ void stagesel_syuren(void) {
             effectState.timer = 0;
             taskSubStep++;
             GetSetWork(0x46, 0x18, 0);
-            data_02171d58->shakeTimer = 9;
+            sselObjTable->shakeTimer = 9;
         }
         break;
     case 2:
@@ -73,13 +73,13 @@ void stagesel_syuren(void) {
                 effectState.messageIndex++;
                 GetSetWork(0x46, 0x18, (u8)effectState.messageIndex);
                 GetSetWork(0x46, 0x19, 7);
-                data_02171d58->shakeTimer = 9;
+                sselObjTable->shakeTimer = 9;
                 effectState.timer = 0;
                 taskSubStep = 4;
             } else {
                 effectState.messageIndex++;
                 GetSetWork(0x46, 0x18, (u8)effectState.messageIndex);
-                data_02171d58->shakeTimer = 9;
+                sselObjTable->shakeTimer = 9;
                 taskSubStep = 2;
             }
         }

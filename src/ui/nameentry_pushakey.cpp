@@ -37,7 +37,7 @@ void nameEntryUIView_pushAKey(void *self) {
         break;
     case 4:
         if ((s8)obj[0x42] > 0 && nameEntryUIView_checkSpace(self)) {
-            UIObject_movePos(&data_0217f36c, sTopPanelPos[0] << 12, (sTopPanelPos[1] - 0x20) << 12, sPanelMoveFrames, ANIMATION_CURVE_EASE_IN);
+            UIObject_movePos(&nameEntryListPanel, sTopPanelPos[0] << 12, (sTopPanelPos[1] - 0x20) << 12, sPanelMoveFrames, ANIMATION_CURVE_EASE_IN);
             obj[0x49] = 4;
             return;
         }

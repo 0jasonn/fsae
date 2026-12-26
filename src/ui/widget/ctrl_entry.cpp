@@ -22,14 +22,14 @@ typedef struct CtrlItemList {
 } CtrlItemList;
 
 // Ctrl_getItemEntry(list, index) (0x020b9fac, provisional name): returns the first child of item index of list, or
-// data_02126efc when that child has status 0, and whether the item has any children (count != 0)
+// ctrlEmptyItemText when that child has status 0, and whether the item has any children (count != 0)
 CtrlItemEntry Ctrl_getItemEntry(void *list, s16 index) {
     CtrlItem *item = ((CtrlItemList *)list)->items + index;
     CtrlItemEntry entry;
 
     entry.obj = item->first;
     if (*(u16 *)entry.obj == 0) {
-        entry.obj = data_02126efc;
+        entry.obj = ctrlEmptyItemText;
     }
     entry.flag = (item->count != 0) ? 1 : 0;
     return entry;

@@ -35,7 +35,7 @@ void ObjAffineSet(const void *src, void *dst) {
     index = args->angle >> 4;
     scaleX = args->scaleX << 4;
     scaleY = args->scaleY << 4;
-    MTX_Rot22_(mtx, data_020c91fc[index * 2], data_020c91fc[index * 2 + 1]);
+    MTX_Rot22_(mtx, sinCosTable[index * 2], sinCosTable[index * 2 + 1]);
     MTX_ScaleApply22(mtx, mtx, scaleX, scaleY);
     params->pa = mtx[0] >> 4;
     params->pb = mtx[1] >> 4;

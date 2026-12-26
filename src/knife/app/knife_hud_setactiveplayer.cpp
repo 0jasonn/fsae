@@ -20,8 +20,8 @@ void HudManager::setActivePlayer(int player) {
     if (previous == player) {
         return;
     }
-    idle = data_020ddd5c;
-    active = data_020ddd74;
+    idle = knifeHudIconIdlePositions;
+    active = knifeHudIconActivePositions;
     v->activePlayer = player;
     if (KnifeApp_isWirelessMode(KnifeApp_getInstance())) {
         Knife_Hud_HudManager_transferUnactiveEquipIconBasePalette(this, 0);

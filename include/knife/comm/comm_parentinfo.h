@@ -3,7 +3,7 @@
 
 #include "types.h"
 
-// Knife::Comm::ParentInfo (0xd0 bytes): a wireless parent found by a scan. The vtable is data_0211b0a4. Fields are named
+// Knife::Comm::ParentInfo (0xd0 bytes): a wireless parent found by a scan. The vtable is Knife_Comm_ParentInfo_vtable. Fields are named
 // by the functions below; the rest of the bss description is kept as bytes.
 namespace Knife {
 namespace Comm {
@@ -46,6 +46,6 @@ extern "C" {
 void *Knife_Comm_ParentInfo_ParentInfo(void *self);
 }
 
-extern char data_0211b0a4[]; // ParentInfo vtable (rodata)
+extern char Knife_Comm_ParentInfo_vtable[]; // ParentInfo vtable (rodata)
 
 #endif

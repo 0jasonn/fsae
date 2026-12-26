@@ -66,20 +66,20 @@ void Gz_Memory_GzAllocator_dealloc(Gz::Memory::GzAllocator *self, void *block) {
 
 // SetGlobalAllocator (0x0208e138): sets the global allocator
 void SetGlobalAllocator(void *allocator) {
-    data_021770a4 = (Gz::Memory::GzAllocator *)allocator;
+    gzGlobalAllocator = (Gz::Memory::GzAllocator *)allocator;
 }
 
 // GlobalAlloc (0x0208e148): allocates from the global allocator (alignment 4)
 void *GlobalAlloc(u32 size) {
-    return Gz_Memory_GzAllocator_alloc_08e0b0(data_021770a4, size);
+    return Gz_Memory_GzAllocator_alloc_08e0b0(gzGlobalAllocator, size);
 }
 
 // EL_GetGlobalAdr (0x0208e164): allocates from the global allocator with the given alignment
 void *EL_GetGlobalAdr(u32 offset, u32 size) {
-    return Gz_Memory_GzAllocator_alloc_08e0e0(data_021770a4, offset, size);
+    return Gz_Memory_GzAllocator_alloc_08e0e0(gzGlobalAllocator, offset, size);
 }
 
 // GlobalFree (0x0208e188): frees a block through the global allocator; declared in functions.h
 void GlobalFree(void *block) {
-    Gz_Memory_GzAllocator_dealloc(data_021770a4, block);
+    Gz_Memory_GzAllocator_dealloc(gzGlobalAllocator, block);
 }

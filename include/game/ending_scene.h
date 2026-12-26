@@ -1,7 +1,7 @@
 #ifndef GAME_ENDING_SCENE_H
 #define GAME_ENDING_SCENE_H
 
-// Declarations for the finale/staff roll scene functions (finale_init, demo_01). The scene slot table data_02134d30 is
+// Declarations for the finale/staff roll scene functions (finale_init, demo_01). The scene slot table npcWorks is
 // declared in engine/scene_slot.h.
 
 #include "engine/entity.h"

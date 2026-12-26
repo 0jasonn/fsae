@@ -46,7 +46,7 @@ void Ctrl_drawVisibleItems(void *self) {
     for (i = 0; i < count; i++) {
         rows[i].obj = (void *)items->texts[start + i];
         if (*(const u16 *)rows[i].obj == 0) {
-            rows[i].obj = data_02126efc;
+            rows[i].obj = ctrlEmptyItemText;
         }
         rows[i].flag = 0;
     }

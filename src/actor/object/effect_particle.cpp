@@ -1,6 +1,7 @@
 #include "engine/functions.h"
 #include "global.h"
 #include "actor/object/ss.h"
+#include "engine/objaffine.h"
 
 // effect_particle family (module effect_particle), 0x0206e93c .. 0x0206e9ac (dispatcher and init).
 // Address -> name: 0x0206e93c effect_particle, 0x0206e958 effect_particle_init
@@ -34,7 +35,6 @@ extern const ParticleTab10 particleXDivTable;     // particleXDivTable
 extern const ParticleTab10 particleYDivTable;     // particleYDivTable
 extern const ParticleTab12 particleXBaseTable;    // particleXBaseTable
 extern const ParticleTab12 particleYBaseTable;    // particleYBaseTable
-extern const s16 data_020c91fc[];
 
 void effect_particle_move(Entity *e) {
     int kind;
@@ -52,9 +52,9 @@ void effect_particle_move(Entity *e) {
     ParticleTab10 xDivTab = particleXDivTable;
     ParticleTab10 yDivTab = particleYDivTable;
 
-    e->x.HALF.HI = xBaseTab.v[kind] + 0x12 + data_020c91fc[off + 1] / xDivTab.v[kind];
+    e->x.HALF.HI = xBaseTab.v[kind] + 0x12 + sinCosTable[off + 1] / xDivTab.v[kind];
     kindForY = e->type2;
-    e->y.HALF.HI = yBaseTab.v[kindForY] + 8 + data_020c91fc[off] / yDivTab.v[kindForY];
+    e->y.HALF.HI = yBaseTab.v[kindForY] + 8 + sinCosTable[off] / yDivTab.v[kindForY];
     e->spriteSettings.draw = 1;
     e->y.HALF.HI += 9;
     UpdateAnimationSingleFrame(e);

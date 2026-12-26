@@ -5,67 +5,67 @@
 void DecNum_TwoExp(DecNum *result, s32 exponent) {
     switch (exponent) {
     case -64:
-        DecNum_FromString(result, data_020df9cc, -20);
+        DecNum_FromString(result, decnumPow2Neg64, -20);
         return;
     case -53:
-        DecNum_FromString(result, data_020df9fc, -16);
+        DecNum_FromString(result, decnumPow2Neg53, -16);
         return;
     case -32:
-        DecNum_FromString(result, data_020dfa24, -10);
+        DecNum_FromString(result, decnumPow2Neg32, -10);
         return;
     case -16:
-        DecNum_FromString(result, data_020dfa3c, -5);
+        DecNum_FromString(result, decnumPow2Neg16, -5);
         return;
     case -8:
-        DecNum_FromString(result, data_020dfa4c, -3);
+        DecNum_FromString(result, decnumPow2Neg8, -3);
         return;
     case -7:
-        DecNum_FromString(result, data_020dfa54, -3);
+        DecNum_FromString(result, decnumPow2Neg7, -3);
         return;
     case -6:
-        DecNum_FromString(result, data_020dfa5c, -2);
+        DecNum_FromString(result, decnumPow2Neg6, -2);
         return;
     case -5:
-        DecNum_FromString(result, data_020dfa64, -2);
+        DecNum_FromString(result, decnumPow2Neg5, -2);
         return;
     case -4:
-        DecNum_FromString(result, data_020dfa6c, -2);
+        DecNum_FromString(result, decnumPow2Neg4, -2);
         return;
     case -3:
-        DecNum_FromString(result, data_020dfa70, -1);
+        DecNum_FromString(result, decnumPow2Neg3, -1);
         return;
     case -2:
-        DecNum_FromString(result, data_020dfa74, -1);
+        DecNum_FromString(result, decnumPow2Neg2, -1);
         return;
     case -1:
-        DecNum_FromString(result, data_020dfa78, -1);
+        DecNum_FromString(result, decnumPow2Neg1, -1);
         return;
     case 0:
-        DecNum_FromString(result, data_020dfa7c, 0);
+        DecNum_FromString(result, decnumPow2Exp0, 0);
         return;
     case 1:
-        DecNum_FromString(result, data_020dfa80, 0);
+        DecNum_FromString(result, decnumPow2Exp1, 0);
         return;
     case 2:
-        DecNum_FromString(result, data_020dfa84, 0);
+        DecNum_FromString(result, decnumPow2Exp2, 0);
         return;
     case 3:
-        DecNum_FromString(result, data_020dfa88, 0);
+        DecNum_FromString(result, decnumPow2Exp3, 0);
         return;
     case 4:
-        DecNum_FromString(result, data_020dfa8c, 1);
+        DecNum_FromString(result, decnumPow2Exp4, 1);
         return;
     case 5:
-        DecNum_FromString(result, data_020dfa90, 1);
+        DecNum_FromString(result, decnumPow2Exp5, 1);
         return;
     case 6:
-        DecNum_FromString(result, data_020dfa94, 1);
+        DecNum_FromString(result, decnumPow2Exp6, 1);
         return;
     case 7:
-        DecNum_FromString(result, data_020dfa98, 2);
+        DecNum_FromString(result, decnumPow2Exp7, 2);
         return;
     case 8:
-        DecNum_FromString(result, data_020dfa9c, 2);
+        DecNum_FromString(result, decnumPow2Exp8, 2);
         return;
     }
     {
@@ -77,9 +77,9 @@ void DecNum_TwoExp(DecNum *result, s32 exponent) {
         if (exponent & 1) {
             square = *result;
             if (exponent > 0) {
-                DecNum_FromString(&half, data_020dfa80, 0);
+                DecNum_FromString(&half, decnumPow2Exp1, 0);
             } else {
-                DecNum_FromString(&half, data_020dfa78, -1);
+                DecNum_FromString(&half, decnumPow2Neg1, -1);
             }
             DecNum_Multiply(result, &square, &half);
         }

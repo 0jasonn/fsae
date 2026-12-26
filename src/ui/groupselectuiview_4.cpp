@@ -25,7 +25,7 @@ bool groupSelectUIView::getText(Knife::Message::Text *textHandle, u32 textId, Kn
 
     room = getRoomInfoFromTextID(textId);
     if (room == NULL) {
-        arg = *(const u16 **)(data_021263cc + 0x10);
+        arg = *(const u16 **)(groupSelRoomTextLayout + 0x10);
         text->str = (const u16 *)arg;
         text->kind = 6;
     } else if ((textId - 0x2328) & 1) {
@@ -36,7 +36,7 @@ bool groupSelectUIView::getText(Knife::Message::Text *textHandle, u32 textId, Kn
         if (index > 3) {
             index = 3;
         }
-        str = ((const u16 **)data_021263dc)[index];
+        str = ((const u16 **)groupSelRoomNames)[index];
         arg = (const void *)6;
         text->kind = 6;
         text->str = str;

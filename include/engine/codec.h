@@ -3,7 +3,7 @@
 
 #include "types.h"
 
-// Character codec record. data_020df74c[2] points at the record in the ROM data (data_020df708): entry 0 converts
+// Character codec record. codecList[2] points at the record in the ROM data (data_020df708): entry 0 converts
 // one character to a wide character, entry 1 stores one byte through a pointer.
 typedef s32 (*CodecConvertFn)(u16 *wide, const u8 *src, u32 count);
 typedef s32 (*CodecStoreFn)(u8 *target, s32 value);
@@ -17,7 +17,7 @@ typedef struct CodecOps {
     void *unk_14;
 } CodecOps;
 
-extern CodecOps *data_020df74c[];
+extern CodecOps *codecList[];
 
 #ifdef __cplusplus
 extern "C" {

@@ -3,6 +3,7 @@
 
 #include "types.h"
 #include "knife/comm/wm_work.h"
+#include "knife/comm/wireless_names.h"
 
 // Layouts of the SDK callback results the connect callbacks read (WMStartConnectCallback and WMStartMPCallback): the API
 // id and error code come first (WmCallbackHead), the event kind follows.
@@ -21,7 +22,6 @@ typedef struct WmStartMPResult {
     u16 kind;   // 0x04: 10 once the MP session is up
 } WmStartMPResult;
 
-extern char data_0211b284[]; // name passed to handleResult after WM_StartDataSharing
 
 extern "C" {
 void Knife_Comm_WirelessManager_callback_WM_StartConnect(void *result);

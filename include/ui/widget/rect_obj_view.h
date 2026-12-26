@@ -3,7 +3,7 @@
 
 #include "ui/widget/rect_flags.h"
 
-// RectObj record of rect_obj.cpp, with the field at +0x14 used by the RectObjLink classes (vtable data_02126d48, data_02126d84)
+// RectObj record of rect_obj.cpp, with the field at +0x14 used by the RectObjLink classes (vtable rectObjLinkVtable, rectObjLink2Vtable)
 
 #include "types.h"
 #include "ui/widget/tilebuf.h"

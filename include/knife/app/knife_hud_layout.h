@@ -9,7 +9,7 @@
 // Full layout of Knife::Hud::HudManager, for the functions that reach fields game/knife_hud.h does not name yet.
 // Used through a cast of `this`; game/knife_hud.h keeps the class definition.
 
-// Interpolation of VecFx32 (Knife::Interp<VecFx32>, 0x30 bytes): vtable (data_0211c6f8), start a, end b, current value,
+// Interpolation of VecFx32 (Knife::Interp<VecFx32>, 0x30 bytes): vtable (Knife_InterpVecFx32_vtable), start a, end b, current value,
 // time t (0x1000 = 1.0) and the interpolation function fn (NULL: no function, the value is b at t >= 1.0, else a)
 typedef struct KnifeHudInterp {
     void *vtbl;      // 0x00
@@ -57,21 +57,21 @@ typedef struct KnifeHudInterpInit {
     VecFx32 pos[2];
 } KnifeHudInterpInit;
 
-extern const KnifeHudInterpInit data_020ddd44;
-extern char data_0211c6e8[]; // HudManager vtable
-extern char data_0211c6f8[]; // Interp<VecFx32> vtable
+extern const KnifeHudInterpInit knifeHudInterpInit;
+extern char Knife_HudManager_vtable[]; // HudManager vtable
+extern char Knife_InterpVecFx32_vtable[]; // Interp<VecFx32> vtable
 
 // Equipment icon tables, indexed by item type.
 typedef struct KnifeHudEquipOffset {
     s8 x;
     s8 y;
 } KnifeHudEquipOffset;
-extern const u32 data_020ddc8c[];  // vertical offset of the blinking banner part, two phases
-extern const u32 data_020ddc94[];  // palette of the status-up icon, per kind
-extern const s8 data_020ddc84[];   // vertical bob of the arrow, five steps
-extern const u8 data_020ddca4[];
-extern const KnifeHudEquipOffset data_020ddcd8[];
-extern const u32 *const data_0211c700[];
+extern const u32 knifeHudBannerBlinkOffsets[];  // vertical offset of the blinking banner part, two phases
+extern const u32 knifeHudStatusIconPalettes[];  // palette of the status-up icon, per kind
+extern const s8 knifeHudArrowBobOffsets[];   // vertical bob of the arrow, five steps
+extern const u8 knifeHudEquipPalettes[];
+extern const KnifeHudEquipOffset knifeHudEquipOffsets[];
+extern const u32 *const knifeHudEquipGfxOffsets[];
 
 #include "engine/cockpit_state.h"
 

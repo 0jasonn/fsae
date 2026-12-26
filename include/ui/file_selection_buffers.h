@@ -11,8 +11,8 @@ struct FileSelectionBuffers {
     u8 *cells;
 };
 
-extern "C" FileSelectionBuffers data_02180d9c;
+extern "C" FileSelectionBuffers fileSelBuffers;
 // The bg2 pointer above through its own symbol, as the mode select code addresses it.
-extern "C" u8 *data_02180da0;
+extern "C" u8 *fileSelBg2Buffer;
 
 #endif

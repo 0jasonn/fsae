@@ -47,7 +47,7 @@ u32 CharCanvas_GetCharIndex1D(u32 cellX, u32 cellY, u32 widthCells, u32 heightCe
         {
             s32 widthLog = ClampLog2(widthCells);
             s32 heightLog = ClampLog2(heightCells);
-            const RecordShapeEntry *entry = &data_020df144.entry[heightLog][widthLog];
+            const RecordShapeEntry *entry = &recordShapeTable.entry[heightLog][widthLog];
 
             shiftX = entry->shape;
             shiftY = entry->size;

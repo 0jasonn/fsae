@@ -23,7 +23,7 @@ void savefile_error_init(void) {
     s32 state;
 
     Knife_Comm_WirelessManager_getInstance();
-    data_021870b0 = 0;
+    aButtonBlinkCount = 0;
     DispReset();
     ObjWorkPoolClear();
     ObjMoveInit();
@@ -55,31 +55,31 @@ void savefile_error_init(void) {
     GX_DispOn();
     *(u32 *)0x04001000 |= 0x10000;
     app = (u8 *)KnifeApp_getInstance();
-    *(u8 **)((u8 *)data_021271cc + 0x3c) = app + 0x1bc;
+    *(u8 **)((u8 *)bootErrorInfoFuncs + 0x3c) = app + 0x1bc;
     state = (s32)Knife_getSaveBuffer();
     switch (state) {
     case 0:
-        MIi_CpuClear16(5, (void *)data_021271cc[2], 0x600);
+        MIi_CpuClear16(5, (void *)bootErrorInfoFuncs[2], 0x600);
         taskSubStep = 0x14;
         effectState.timer = 8;
         break;
     case 3:
-        MIi_CpuClear16(5, (void *)data_021271cc[2], 0x600);
-        knife_MakeMsgScreen(0x7f3, data_021271d4);
+        MIi_CpuClear16(5, (void *)bootErrorInfoFuncs[2], 0x600);
+        knife_MakeMsgScreen(0x7f3, saveErrorMsgScreen);
         effectState.timer = 0xb4;
         taskSubStep = 0xa;
         break;
     case 4:
-        MIi_CpuClear16(5, (void *)data_021271cc[2], 0x600);
-        knife_MakeMsgScreen(0x7f1, data_021271d4);
+        MIi_CpuClear16(5, (void *)bootErrorInfoFuncs[2], 0x600);
+        knife_MakeMsgScreen(0x7f1, saveErrorMsgScreen);
         *(u32 *)0x04001000 = *(u32 *)0x04001000 & ~0x10000;
         ChangeSubTask(0);
         requestedSubTaskId = 0;
         taskSubStep = 0xff;
         break;
     case 1:
-        MIi_CpuClear16(5, (void *)data_021271cc[2], 0x600);
-        knife_MakeMsgScreen(0x7f3, data_021271d4);
+        MIi_CpuClear16(5, (void *)bootErrorInfoFuncs[2], 0x600);
+        knife_MakeMsgScreen(0x7f3, saveErrorMsgScreen);
         effectState.timer = 0xb4;
         taskSubStep = 0;
         break;
@@ -104,8 +104,8 @@ void savefile_error_move(void) {
             if ((keysPressed & 1) != 0) {
                 SoundReq(0x3e);
                 disp_A_button(0x140, 0x94);
-                MIi_CpuClear16(5, (void *)data_021271cc[2], 0x600);
-                knife_MakeMsgScreen(0x7f7, data_021271d4);
+                MIi_CpuClear16(5, (void *)bootErrorInfoFuncs[2], 0x600);
+                knife_MakeMsgScreen(0x7f7, saveErrorMsgScreen);
                 effectState.timer = 0x78;
                 taskSubStep++;
             }
@@ -141,8 +141,8 @@ void savefile_error_move(void) {
             if ((keysPressed & 1) != 0) {
                 SoundReq(0x3e);
                 disp_A_button(0x140, 0x94);
-                MIi_CpuClear16(5, (void *)data_021271cc[2], 0x600);
-                knife_MakeMsgScreen(0x7f7, data_021271d4);
+                MIi_CpuClear16(5, (void *)bootErrorInfoFuncs[2], 0x600);
+                knife_MakeMsgScreen(0x7f7, saveErrorMsgScreen);
                 effectState.timer = 0x78;
                 taskSubStep++;
             }

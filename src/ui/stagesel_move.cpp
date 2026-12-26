@@ -135,15 +135,15 @@ void stagesel_move(void) {
     if ((wait = effectState.scrollWork) != 0) {
         effectState.scrollWork = wait - 1;
     } else {
-        if (data_02171d58.charScrDelay != -1) {
-            if (++data_02171d58.charScrDelay == 0xc) {
+        if (sselObjTable.charScrDelay != -1) {
+            if (++sselObjTable.charScrDelay == 0xc) {
                 ssel_char_scr(KNIFE_CURSOR_INDEX());
-                data_02171d58.charScrDelay = -1;
+                sselObjTable.charScrDelay = -1;
             }
         }
         prev = ((s8 *)KnifeApp_getInstance())[0xcb0];
         dir = -1;
-        if (ObjAnimMoveLine(data_02171d58.cursor)) {
+        if (ObjAnimMoveLine(sselObjTable.cursor)) {
             keys = playerKeys[0];
             if ((up = keys & 0x40) && (keys & 0x10)) {
                 dir = 1;
@@ -314,7 +314,7 @@ void stagesel_move(void) {
             effect_char_load(KNIFE_CURSOR_INDEX(), 0);
             SoundReq(0x3d);
         }
-        if ((playerKeys[0] & 1) && (s8)data_02171d58.tutorialActive == 0) {
+        if ((playerKeys[0] & 1) && (s8)sselObjTable.tutorialActive == 0) {
             data_02134900 = 0;
             if (stagesel_save_tutorial() == 0) {
                 SoundReq(0x80010000);

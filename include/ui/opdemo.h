@@ -5,7 +5,7 @@
 #include "engine/functions.h"
 #include "game/keyread.h"
 
-void PutNPC(u8 index);                  // original PutNPC(unsigned char), frees an NPC slot from data_02134d30
+void PutNPC(u8 index);                  // original PutNPC(unsigned char), frees an NPC slot from npcWorks
 
 
 // Engine and player helpers that are not in engine/functions.h yet (see report).

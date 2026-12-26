@@ -5,7 +5,7 @@
 // Functions in this file (original names from the debug build): AtariMake
 
 // AtariMake() (0x02057344): builds the collision ("atari") attributes of both BG layers: every cell's attribute is
-// looked up through the layer's cell map from its screen entry (data_02171e0c maps a cell to its attribute), then the
+// looked up through the layer's cell map from its screen entry (cellAttrTable maps a cell to its attribute), then the
 // column at the map's right edge and column 0x3f, and the row at the map's bottom edge and row 0x3f, are walled off
 // with 0xff.
 void AtariMake(void) {
@@ -20,8 +20,8 @@ void AtariMake(void) {
     u16 n;
 
     for (n = 0; n < 0x1000; n++) {
-        *cellA++ = data_02171e0c[cellMapA[*screenA++]];
-        *cellB++ = data_02171e0c[cellMapB[*screenB++ & 0x7fff]];
+        *cellA++ = cellAttrTable[cellMapA[*screenA++]];
+        *cellB++ = cellAttrTable[cellMapB[*screenB++ & 0x7fff]];
     }
     cellA = bgBuffLayer1.attr + (mapState.limitX >> 4);
     cellB = bgBuffLayer2.attr + (mapState.limitX >> 4);

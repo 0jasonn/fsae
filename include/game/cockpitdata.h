@@ -11,8 +11,8 @@
 extern u16 playerKeysPrev[];
 // Per-type health (current) and per-type maximum (in hearts) bytes.
 // Cockpit tables used by the item code.
-extern u8 data_020cf81c[];
-extern u32 *data_020f253c[];
+extern u8 itemPaletteNos[];
+extern u32 *itemGfxOffsets[];
 
 // Background music and pinch warning check (cockpit module, defined in cockpit.cpp).
 void pinch_bgm_check(void);
@@ -23,8 +23,8 @@ extern s32 data_0212c7d4[];
 // Heart alarm and pinch state bytes.
 #include "engine/frame_counter.h"
 // Katti graphics tables.
-extern u32 data_020f2530[];
-extern u32 data_020f2524[];
+extern u32 kattiGfxResIds[];
+extern u32 kattiGfxOffsets[];
 
 // Adds delta to value and clamps to the limit (add_sub, defined in item_2.cpp).
 s32 add_sub(s32 value, s32 delta, s32 limit);
@@ -36,6 +36,6 @@ s32 add_sub(s32 value, s32 delta, s32 limit);
 // Cockpit graphics and object blocks used by the HUD code.
 #include "engine/display_state.h"
 #include "engine/hud_tile_obj.h"
-extern u16 data_020cf810[];
+extern u16 rupeeBonusBlinkAttrs[];
 
 #endif

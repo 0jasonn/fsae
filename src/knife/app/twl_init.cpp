@@ -20,17 +20,17 @@ void twlInit(void) {
     *(u32 *)0x02fffdf0 = *(u32 *)0x02fffdf0 | 0x80;
     *(u32 *)0x04004008 = (((*(u32 *)0x04004008) | 0x10) & ~0x8) | 0x7;
     TP_Init();
-    if (TP_GetUserInfo(&data_0212c57c) == 0) {
+    if (TP_GetUserInfo(&tpCalibrateParam) == 0) {
         OS_Terminate();
     }
-    TP_SetCalibrateParam(&data_0212c57c);
+    TP_SetCalibrateParam(&tpCalibrateParam);
     Irq_InitVBlank();
     twlInitVRAM();
     twlInitAgb();
     twlInitSubDisplay();
-    data_02171e20[3] = (u32)knifeExitCallback;
-    data_02171e20[4] = 0x64;
+    twlState[3] = (u32)knifeExitCallback;
+    twlState[4] = 0x64;
     func_0218a804(&data_02171e2c);
-    data_02171e20[1] = 0;
-    *(u8 *)&data_02171e20[2] = 0;
+    twlState[1] = 0;
+    *(u8 *)&twlState[2] = 0;
 }

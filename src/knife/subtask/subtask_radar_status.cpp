@@ -22,12 +22,12 @@ void GetSubtaskRadarStatus(SubtaskRadarStatus *out) {
     if (gameState.difficulty != 0) {
         mode = 2;
     }
-    out->stage = data_020de6c4[mode];
+    out->stage = radarStageNameIds[mode];
     out->area = gameState.phaseTimer;
     out->time = gameState.frameCount / 60;
-    out->power = data_0212c53c->nutBits.power;
-    out->defense = data_0212c53c->nutBits.defense;
-    out->speed = data_0212c53c->nutBits.speed;
+    out->power = localPlayerWork->nutBits.power;
+    out->defense = localPlayerWork->nutBits.defense;
+    out->speed = localPlayerWork->nutBits.speed;
     if (KnifeApp_isWirelessMode(KnifeApp_getInstance()) != 0) {
         out->kakera = gameState.kakeraCount[player];
     } else {

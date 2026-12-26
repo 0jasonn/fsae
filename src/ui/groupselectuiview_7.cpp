@@ -15,11 +15,11 @@ void groupSelectUIView::writeOamBuffer(RoomInfo *room, s32 index) {
     target = (TextRenderTarget *)Knife_Message_GetRenderTarget(room->paneNo);
     obj = &fileSelUIObjects[room->uiIndex];
     NNS_G2dArrangeOBJ2DRect(target->oamBase + (target->cellIndex << 3), target->widthCells, target->heightCells,
-                  ((s32 *)data_021263cc)[0] + (obj->pos.x >> 12), ((s32 *)data_021263cc)[1] + (obj->pos.y >> 12), 0, target->charOffset);
+                  ((s32 *)groupSelRoomTextLayout)[0] + (obj->pos.x >> 12), ((s32 *)groupSelRoomTextLayout)[1] + (obj->pos.y >> 12), 0, target->charOffset);
     target = (TextRenderTarget *)Knife_Message_GetRenderTarget(room->paneNo + 1);
     obj = &fileSelUIObjects[room->uiIndex];
     NNS_G2dArrangeOBJ2DRect(target->oamBase + (target->cellIndex << 3), target->widthCells, target->heightCells,
-                  ((s32 *)data_021263cc)[2] + (obj->pos.x >> 12), ((s32 *)data_021263cc)[3] + (obj->pos.y >> 12), 0, target->charOffset);
+                  ((s32 *)groupSelRoomTextLayout)[2] + (obj->pos.x >> 12), ((s32 *)groupSelRoomTextLayout)[3] + (obj->pos.y >> 12), 0, target->charOffset);
 }
 
 // Functions in this file (original names from the debug build):

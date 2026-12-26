@@ -2,7 +2,7 @@
 #include "game/triangle.h"
 #include "engine/irq.h"
 
-// make_circle_data(short, short, short), 0x0202b72c: fills the current span bank (data_021352a0, bank drawBufferIndex)
+// make_circle_data(short, short, short), 0x0202b72c: fills the current span bank (circleSpanBanks, bank drawBufferIndex)
 // for the rows around centerY: each step takes the next half width from triangleTable and writes the right and left
 // edge of the circle (clamped to 0..0xff) into the row below and the row above, skipping rows outside the 0xc0
 // visible lines. Then points the HBlank DMA source at the bank.
@@ -15,7 +15,7 @@ void make_circle_data(s16 centerX, s16 centerY, s16 count) {
     s16 left;
     s16 right;
 
-    rowDown = data_021352a0 + drawBufferIndex * 0x180 + centerY * 2;
+    rowDown = circleSpanBanks + drawBufferIndex * 0x180 + centerY * 2;
     rowUp = rowDown;
     upY = centerY;
     table = triangleTable;
@@ -43,5 +43,5 @@ void make_circle_data(s16 centerX, s16 centerY, s16 count) {
         rowDown += 2;
         centerY++;
     }
-    hblankDma.src = data_021352a0 + drawBufferIndex * 0x180 + 2;
+    hblankDma.src = circleSpanBanks + drawBufferIndex * 0x180 + 2;
 }

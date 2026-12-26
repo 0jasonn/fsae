@@ -657,19 +657,19 @@ extern u8 taskSubStep; // counter inside the current taskStep, cleared when the 
 // Data used by disp_A_button (the OAM buffer is objAffineSet, see include/game/scene_d.h)
 extern u8 objAffineSet[];
 void CommFrameUpdate(void);
-extern u32 data_0212c56c;
-extern u32 data_0212c570;
-extern u32 data_0212c528;
+extern u32 mdmaQueueWritePtr;
+extern u32 mdmaQueueEnd;
+extern u32 objOamWritePtr;
 extern u16 playerKeys[4];
-extern u8 data_0212ccb0[];
+extern u8 mdmaQueue[];
 extern u8 data_0212cdb0[];
 void shuffledata(u16 *list, u16 count);  // C++ linkage (original_names.tsv)
 extern u8 data_021180a8[];
 extern u8 data_0211857c[];
 int GetActTileAtEntity(Entity *e);
 int func_02085890(Entity *e, const u8 *table, u16 x, u16 y);
-extern u8 *data_02171e0c;     // pointer to a byte table indexed by a tile value
-extern u8 data_021348f4[];
+extern u8 *cellAttrTable;     // pointer to a byte table indexed by a tile value
+extern u8 bgScreenPageDirty[];
 void MultiSioInit(void);                 // original MultiSioInit()
 void func_0208309c(void);
 extern u8 data_0212caf0[];

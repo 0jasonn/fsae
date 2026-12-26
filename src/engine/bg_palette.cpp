@@ -8,7 +8,7 @@
 #include "global.h"
 #include "engine/bg_palette_api.h"
 
-extern "C" const u16 data_020df07c[];
+extern "C" const u16 bgExtPlttCntOffsets[];
 
 // Copies palette data with the DMA channel of the OAM ring, or with the CPU when it has none.
 static inline void CopyPalette(const void *src, void *dst, u32 size) {
@@ -60,12 +60,12 @@ void BgPalette_Load(s32 screen, u8 *palette, u8 *table) {
     }
 }
 
-// BgExtPalette_ResolveSlot (provisional name): the index of the value in data_020df07c; when that register offset is zero
+// BgExtPalette_ResolveSlot (provisional name): the index of the value in bgExtPlttCntOffsets; when that register offset is zero
 // the index is returned, otherwise index + 2 when bit 0x2000 of the halfword at the register is set.
 u32 BgExtPalette_ResolveSlot(u32 index) {
     u16 value;
 
-    value = data_020df07c[index];
+    value = bgExtPlttCntOffsets[index];
     if (value == 0) {
         return index;
     }

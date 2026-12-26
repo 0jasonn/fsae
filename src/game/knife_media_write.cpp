@@ -6,11 +6,11 @@
 #include "knife/app/knife_manual.h"
 #include "knife/app/knife_power.h"
 
-extern const char data_02115310[];
-extern const char data_0211532c[];
-extern const char data_02115340[];
-extern const char data_0211535c[];
-extern const char data_02115378[];
+extern const char saveAllSpaceCheckPath[];
+extern const char saveDirectoryPath[];
+extern const char saveAllWritePath[];
+extern const char saveBackupSpaceCheckPath[];
+extern const char saveBackupWritePath[];
 s32 Knife_checkFileSpace(s32 fileSize, const char *path);
 s32 NAND_CreateDirectory(const char *path);
 
@@ -23,13 +23,13 @@ s32 Knife_mediaWrite(void) {
     bootType = OS_GetBootType();
     if (bootType == 3) {
         manager->lockSleep();
-        result = Knife_checkFileSpace(0x800, data_02115310);
+        result = Knife_checkFileSpace(0x800, saveAllSpaceCheckPath);
         if (result != 0) {
             manager->unlockSleep();
             return result;
         }
-        NAND_CreateDirectory(data_0211532c);
-        result = NAND_SaveFile(data_02115340, (u8 *)KnifeApp_getInstance() + 0x4b0, 0x800);
+        NAND_CreateDirectory(saveDirectoryPath);
+        result = NAND_SaveFile(saveAllWritePath, (u8 *)KnifeApp_getInstance() + 0x4b0, 0x800);
         if (result != 0) {
             switch (result) {
             case 0xa:
@@ -42,12 +42,12 @@ s32 Knife_mediaWrite(void) {
                 break;
             }
         }
-        result = Knife_checkFileSpace(0x800, data_0211535c);
+        result = Knife_checkFileSpace(0x800, saveBackupSpaceCheckPath);
         if (result != 0) {
             manager->unlockSleep();
             return result;
         }
-        result = NAND_SaveFile(data_02115378, (u8 *)KnifeApp_getInstance() + 0x4b0, 0x800);
+        result = NAND_SaveFile(saveBackupWritePath, (u8 *)KnifeApp_getInstance() + 0x4b0, 0x800);
         if (result != 0) {
             switch (result) {
             case 0xa:

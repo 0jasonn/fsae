@@ -16,10 +16,10 @@ extern u8 floorPartsFlags;                 // 0x0216f820: cleared by parts_init;
 extern u8 floorUnk01;                      // 0x0216f821: cleared by FloorInit
 extern u16 currentPartId;                  // 0x0216f822: part id of the part being set (parts_set)
 extern u32 iroyukaIndex;                   // 0x0216f824: player index + 1 (ChangeIroyuka); UpdateIroyuka clears it
-extern u32 iroyukaCount;                   // 0x0216f828: number of entries of data_0216f934, counted up by FloorInit
-extern u16 data_0216f82c[4];               // cell per player
-extern void *data_0216f834[0x20];          // recent part entries (historyCheck), copied to data_0216f8b4
-extern void *data_0216f8b4[0x20];          // past part entries (pasthistoryCheck)
-extern IroyukaCellEntry data_0216f934[0x80];
+extern u32 iroyukaCount;                   // 0x0216f828: number of entries of iroyukaCells, counted up by FloorInit
+extern u16 floorPartCells[4];               // cell per player
+extern void *partHistory[0x20];          // recent part entries (historyCheck), copied to pastPartHistory
+extern void *pastPartHistory[0x20];          // past part entries (pasthistoryCheck)
+extern IroyukaCellEntry iroyukaCells[0x80];
 
 #endif

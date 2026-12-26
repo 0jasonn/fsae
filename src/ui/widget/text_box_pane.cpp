@@ -9,7 +9,7 @@ void *TextBox_init(void *selfv, const void *specv, const void *ctxv) {
     const PaneCtx *ctx = (const PaneCtx *)ctxv;
 
     Pane_init((Pane *)self, (const PaneSpec *)spec, (void *)ctxv);
-    self->vtable = data_02126b48;
+    self->vtable = textBoxVtable;
     const u8 *block = (const u8 *)ctx->textBlock + 0xc;
     self->contentWidth = 0;
     self->contentHeight = 0;

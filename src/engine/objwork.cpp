@@ -1,20 +1,19 @@
 #include "engine/functions.h"
+#include "engine/palette_buff.h"
 #include "engine/misc.h"
 #include "engine/objwork.h"
 #include "global.h"
 #include "types.h"
 #include "actor/object/putobj.h"
+#include "game/autoset.h"
 
 // Module objwork: ObjWorkPoolClear, ObjMoveInit, ObjMove, GetObjWork, GetObjWork2, GetObjWorkSp, GetEnemyWork,
 // GetTamaWork, GetTamaWork2, GetChildWork, PutObjWork, DeletePutWork, RegistObjWork, RotateObjWork, SearchWork,
 // SearchWorkNext.
 
 // Data used by the entity pool and its lists (declared here, not in a shared header yet)
-extern u8 data_02134890[];
-extern const u8 data_020d7c60[];
-extern const u8 data_020d7dc8[];
-extern u16 data_0213493c[];
-extern EntityFunc data_02103c50[];
+extern const u8 defaultHitbox[];
+extern EntityFunc objKindMoveFuncs[];
 void func_02084460(void);
 
 // Entities are 0x80 bytes apart in the pool
@@ -44,27 +43,27 @@ void ObjMoveInit(void) {
     objWorkSpCount = 0;
 }
 
-// Runs the per-kind update function of every entity in every list. data_0212c52c follows the walk so that an entity
+// Runs the per-kind update function of every entity in every list. objMoveNode follows the walk so that an entity
 // removed by its own update does not break the loop.
 void ObjMove(void) {
     EntityNode *node;
     EntityNode *end;
     EntityNode *list;
 
-    data_0213493c[0] = data_0213493c[1] = data_0213493c[2] = data_0213493c[3] = 0xffff;
+    playerPushCells[0] = playerPushCells[1] = playerPushCells[2] = playerPushCells[3] = 0xffff;
     list = objListHeads;
     end = objListHeads + 8;
     while (list < end) {
         node = list->next;
-        data_0212c52c = node;
+        objMoveNode = node;
         if (node != list) {
             do {
-                data_02103c50[((Entity *)node)->objKind]((Entity *)node);
-                if (node == data_0212c52c) {
+                objKindMoveFuncs[((Entity *)node)->objKind]((Entity *)node);
+                if (node == objMoveNode) {
                     func_02084460();
                 }
-                node = data_0212c52c->next;
-                data_0212c52c = node;
+                node = objMoveNode->next;
+                objMoveNode = node;
             } while (node != list);
         }
         if (list == &objListHeads[1]) {
@@ -93,7 +92,7 @@ Entity *GetObjWork(void) {
     return 0;
 }
 
-// Next free entity after start, searching up to data_02134890
+// Next free entity after start, searching up to &vblankCopyCount
 Entity *GetObjWork2(Entity *start) {
     u8 *p;
     u8 *end;
@@ -102,7 +101,7 @@ Entity *GetObjWork2(Entity *start) {
     if (p >= objWorkSpPool) {
         return 0;
     }
-    end = data_02134890;
+    end = &vblankCopyCount;
     if (p < end) {
         do {
             if (*(u32 *)p == 0) {
@@ -114,13 +113,13 @@ Entity *GetObjWork2(Entity *start) {
     return 0;
 }
 
-// First free entity of the special pool (objWorkSpPool..data_02134890)
+// First free entity of the special pool (objWorkSpPool..&vblankCopyCount)
 Entity *GetObjWorkSp(void) {
     u8 *p;
     u8 *end;
 
     p = objWorkSpPool;
-    end = data_02134890;
+    end = &vblankCopyCount;
     if (p < end) {
         do {
             if (*(u32 *)p == 0) {
@@ -188,7 +187,7 @@ Entity *GetChildWork(Entity *parent, u8 type, u8 type2) {
         child->type2 = type2;
         child->layer = parent->layer;
         child->areaIndex = parent->areaIndex;
-        RegistObjWork(data_020d7c60[kind], child);
+        RegistObjWork(objKindListNo[kind], child);
     }
     return child;
 }
@@ -266,8 +265,8 @@ void PutObjWork(Entity *e) {
     }
     ((EntityNode *)e)->prev->next = ((EntityNode *)e)->next;
     ((EntityNode *)e)->next->prev = ((EntityNode *)e)->prev;
-    if (e == (Entity *)data_0212c52c) {
-        data_0212c52c = ((EntityNode *)e)->prev;
+    if (e == (Entity *)objMoveNode) {
+        objMoveNode = ((EntityNode *)e)->prev;
     }
     e->spriteSettings.draw = 0;
     e->statusFlags = 0;
@@ -317,7 +316,7 @@ void RegistObjWork(int list, Entity *e) {
     head->prev->next = (EntityNode *)e;
     head->prev = (EntityNode *)e;
     if (e->hitbox == 0) {
-        e->hitbox = data_020d7dc8;
+        e->hitbox = defaultHitbox;
     }
     e->drawFlags.sortPriority = 2;
     if ((u8 *)e < objWorkSpPool) {

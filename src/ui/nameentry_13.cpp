@@ -6,6 +6,7 @@
 #include "types.h"
 #include "knife/subtask/subtask.h"
 #include "ui/widget/uiobject.h"
+#include "ui/shared_menu_state.h"
 
 // Functions in this file (provisional name for a func_ address):
 //   nameEntryUIView_cleanupText nameEntryUIView_cleanupText (0x020ae824): tail call to Knife_Message_CleanupTextRenderer (0x020a2d30)
@@ -20,8 +21,7 @@ void nameEntryUIView_cleanupText(void) {
 //   nameEntryUIView::getTextFromIndex(long) const (0x020ae908), nameEntryUIView_getSelectedText (0x020ae954, provisional name
 //   nameEntryUIView_getSelectedText: the text of the entry at the cursor index in offset 0x4a)
 
-extern u8 data_020debac[];
-extern u8 data_02125560[];
+extern u8 nameEntryTabPosY[];
 
 extern "C" {
 u16 nameEntryUIView_getTextFromIndex(void *self, s32 index);
@@ -40,12 +40,12 @@ UIPos2 nameEntryUIView_getPosFromSelIndex(void *self) {
     sel = (s8)obj[0x46];
     if (sel != 0) {
         idx = sel - 1;
-        pos.x = data_020deba8[idx].x + 0x14;
-        pos.y = *(s32 *)(data_020debac + idx * 8) + 8;
+        pos.x = nameEntryTabPos[idx].x + 0x14;
+        pos.y = *(s32 *)(nameEntryTabPosY + idx * 8) + 8;
     } else {
         idx = (s16)*(s16 *)(obj + 0x4a) + 6;
-        pos.x = *(s32 *)(data_02125560 + 0x10 + idx * 0x34) * 8 + 6;
-        pos.y = *(s32 *)(data_02125560 + 0x14 + idx * 0x34) * 8 + 6;
+        pos.x = *(s32 *)(nameEntryTextTargets + 0x10 + idx * 0x34) * 8 + 6;
+        pos.y = *(s32 *)(nameEntryTextTargets + 0x14 + idx * 0x34) * 8 + 6;
     }
     return pos;
 }
@@ -57,7 +57,7 @@ UIPos2 nameEntryUIView_getPosFromNameIndex(void *self) {
     UIPos2 pos;
 
     obj = (u8 *)self;
-    item = data_02125560 + (s32)(s8)obj[0x42] * 0x34;
+    item = nameEntryTextTargets + (s32)(s8)obj[0x42] * 0x34;
     pos.x = *(s32 *)(item + 0x10) * 8 + 8;
     pos.y = *(s32 *)(item + 0x14) * 8 + 8;
     return pos;
@@ -71,7 +71,7 @@ u16 nameEntryUIView_getTextFromIndex(void *self, s32 index) {
     const void *table;
 
     obj = (u8 *)self;
-    id = *(s32 *)(data_02125560 + index * 0x34) - 0x2328;
+    id = *(s32 *)(nameEntryTextTargets + index * 0x34) - 0x2328;
     if (index < 6) {
         return *(u16 *)(obj + 0x34 + index * 2);
     }
@@ -86,8 +86,8 @@ u16 nameEntryUIView_getSelectedText(void *self) {
 
 // nameEntryUIView::moveOut (0x020ae968): slides the two title objects, the list and the panel off the screen
 void nameEntryUIView_moveOut(void *self) {
-    UIObject_movePos(&data_0217fe14, (data_020de85c.x - 0x100) << 12, data_020de85c.y << 12, sViewMoveFrames, ANIMATION_CURVE_EASE_IN);
-    UIObject_movePos(&data_0217fe6c, (data_020de85c.x - 0x100) << 12, data_020de85c.y << 12, sViewMoveFrames, ANIMATION_CURVE_EASE_IN);
-    UIObject_movePos(&data_0217f36c, sTopPanelPos[0] << 12, (sTopPanelPos[1] - 0x20) << 12, sViewMoveFrames, ANIMATION_CURVE_EASE_IN);
+    UIObject_movePos(&fileSelTitleObjectA, (fileSelTitlePos.x - 0x100) << 12, fileSelTitlePos.y << 12, sViewMoveFrames, ANIMATION_CURVE_EASE_IN);
+    UIObject_movePos(&fileSelTitleObjectB, (fileSelTitlePos.x - 0x100) << 12, fileSelTitlePos.y << 12, sViewMoveFrames, ANIMATION_CURVE_EASE_IN);
+    UIObject_movePos(&nameEntryListPanel, sTopPanelPos[0] << 12, (sTopPanelPos[1] - 0x20) << 12, sViewMoveFrames, ANIMATION_CURVE_EASE_IN);
     UIObject_movePos(&fileSelListPanel, sListPanelPos[0] << 12, (sListPanelPos[1] + sListPanelHiddenY) << 12, sPanelMoveFrames, ANIMATION_CURVE_EASE_IN);
 }

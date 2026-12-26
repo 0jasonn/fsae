@@ -6,12 +6,12 @@
 #include "sdk/wm/wm_system.h"
 
 // WirelessManager singleton (0x020909c8) and its initializer with the allocator (0x02090a1c, 0x26c bytes). The object
-// lives in bss at data_021770e0, its guard word is at data_021770bc + 4 (bit 0 set once constructed), and its
+// lives in bss at wirelessManagerInstance, its guard word is at data_021770bc + 4 (bit 0 set once constructed), and its
 // destructor (0x020923b4) is registered with Chain_Push.
 
 extern u32 data_021770bc[]; // guard word at +4 (bss)
-extern u8 data_021770c4[];  // the handle passed to the exit registration (bss)
-extern u8 data_021770e0[];  // the WirelessManager object (bss)
+extern u8 wirelessManagerDtorNode[];  // the handle passed to the exit registration (bss)
+extern u8 wirelessManagerInstance[];  // the WirelessManager object (bss)
 
 extern "C" void Chain_Push(void *object, void *dtor, void *handle);
 extern "C" void Knife_Comm_ChildInfo_cleanup(void *self);
@@ -28,11 +28,11 @@ public:
 // call. The name is the dsd name for now; the original is a static local of WirelessManager::getInstance.
 void *Knife_Comm_WirelessManager_getInstance(void) {
     if ((data_021770bc[1] & 1) == 0) {
-        Knife_Comm_WirelessManager_WirelessManager(data_021770e0);
-        Chain_Push(data_021770e0, Knife_Comm_WirelessManager_dtor_WirelessManager_0923b4, data_021770c4);
+        Knife_Comm_WirelessManager_WirelessManager(wirelessManagerInstance);
+        Chain_Push(wirelessManagerInstance, Knife_Comm_WirelessManager_dtor_WirelessManager_0923b4, wirelessManagerDtorNode);
         data_021770bc[1] = data_021770bc[1] | 1;
     }
-    return data_021770e0;
+    return wirelessManagerInstance;
 }
 
 // WirelessManager::init(WirelessAllocator*, unsigned long) (0x02090a1c, no original name): stores the allocator, allocates

@@ -1,4 +1,5 @@
 #include "engine/functions.h"
+#include "engine/palette_buff.h"
 #include "game/dispctrl_api.h"
 #include "global.h"
 #include "types.h"
@@ -8,17 +9,16 @@
 //   DispCtrlClear (DispCtrlClear()), AssignObj (AssignObj(void*))
 
 #include "engine/display_state.h"
-extern u8 data_02134890[];    // end of the object range of AssignObj
 
-// DispCtrlClear (0x0202a700): clears the display block data_0212c568 points to and sets its displayFlags to 0x40.
+// DispCtrlClear (0x0202a700): clears the display block displayStatePtr points to and sets its displayFlags to 0x40.
 void DispCtrlClear(void) {
-    MemClearFast(data_0212c568, sizeof(DisplayState));
-    data_0212c568->displayFlags = 0x40;
+    MemClearFast(displayStatePtr, sizeof(DisplayState));
+    displayStatePtr->displayFlags = 0x40;
 }
 
-// AssignObj (0x0202a728): 1 when the pointer lies in the object range objWorkPool .. data_02134890, otherwise 0.
+// AssignObj (0x0202a728): 1 when the pointer lies in the object range objWorkPool .. &vblankCopyCount, otherwise 0.
 int AssignObj(void *ptr) {
-    if ((u8 *)ptr >= objWorkPool && (u8 *)ptr < data_02134890) {
+    if ((u8 *)ptr >= objWorkPool && (u8 *)ptr < &vblankCopyCount) {
         return 1;
     }
     return 0;

@@ -12,7 +12,7 @@
 #include "sdk/tp/tp.h"
 #include "sdk/os/os_irq_state.h"
 
-extern u8 data_021271ac[];
+extern u8 knifeManualResourceName[];
 
 // TODO(headers): this declaration of Knife_Comm_WirelessIcon_initialize_16x16_ColorMode differs from the shared one;
 // see the header restructure report.
@@ -21,12 +21,12 @@ extern "C" void Knife_Comm_WirelessIcon_initialize_16x16_ColorMode(void *icon, s
 // Functions in this file (original names from the debug build):
 //   Knife::i_initM2dLibrary (0x020c7da0)
 
-// 21-byte configuration block copied from rodata (data_020df1e8) into a local of i_initM2dLibrary
+// 21-byte configuration block copied from rodata (knifeManualM2dConfig) into a local of i_initM2dLibrary
 typedef struct KnifeM2dConfig {
     u8 bytes[21];
 } KnifeM2dConfig;
 
-extern const KnifeM2dConfig data_020df1e8;
+extern const KnifeM2dConfig knifeManualM2dConfig;
 
 namespace Knife {
 
@@ -37,11 +37,11 @@ void i_initM2dLibrary(void) {
     KnifeM2dConfig config;
     s32 i;
 
-    config = data_020df1e8;
+    config = knifeManualM2dConfig;
     for (i = 0; i < 3; i++) {
         slots[i] = (u8 *)data_02187070 + i * 8;
     }
-    Menu_CreateEntryDefault(&data_0218704c, data_02187050, &config, data_021271ac, slots);
+    Menu_CreateEntryDefault(&knifeManual, data_02187050, &config, knifeManualResourceName, slots);
 }
 
 }
@@ -54,12 +54,12 @@ extern "C" void Knife_ForwardMenuWrapper(void);
 
 // Knife_RunMenuWrapper (0x020c7e28): runs the menu wrapper of the manual mode
 void Knife_RunMenuWrapper(void) {
-    Menu_RunFromWrapper((MenuWrapper *)&data_0218704c);
+    Menu_RunFromWrapper((MenuWrapper *)&knifeManual);
 }
 
 // Knife_ForwardMenuWrapper (0x020c7e3c): forwards the manual wrapper to Menu_ReleaseWrapper
 void Knife_ForwardMenuWrapper(void) {
-    Menu_ReleaseWrapper((MenuWrapper *)&data_0218704c, data_02187050);
+    Menu_ReleaseWrapper((MenuWrapper *)&knifeManual, data_02187050);
 }
 
 // Functions in this file (original names from the debug build):
@@ -73,18 +73,18 @@ void i_postprocManual(void) {
     s32 i;
 
     for (i = 0; i < 3; i++) {
-        if (data_0218704c.blocks[i] != 0) {
-            i_deallocate(data_0218704c.blocks[i]);
-            data_0218704c.blocks[i] = 0;
+        if (knifeManual.blocks[i] != 0) {
+            i_deallocate(knifeManual.blocks[i]);
+            knifeManual.blocks[i] = 0;
         }
     }
-    if (data_0218704c.block14 != 0) {
-        i_deallocate(data_0218704c.block14);
-        data_0218704c.block14 = 0;
+    if (knifeManual.block14 != 0) {
+        i_deallocate(knifeManual.block14);
+        knifeManual.block14 = 0;
     }
     m4aEnterManualAlias();
     i_restoreGfxSettings();
-    MI_CpuFill8(&data_0218704c, 0, 0x40);
+    MI_CpuFill8(&knifeManual, 0, 0x40);
     ((PowerManager *)Knife_GetPowerManager())->unlockSleep();
 }
 
@@ -117,17 +117,17 @@ void i_restoreGfxSettings(void) {
     Vram_SetBankGroupA(4);
     GX_SetBankForSubOBJ(8);
     TP_Init();
-    if (TP_GetUserInfo(&data_0212c57c) == 0) {
+    if (TP_GetUserInfo(&tpCalibrateParam) == 0) {
         OS_Terminate();
     }
-    TP_SetCalibrateParam(&data_0212c57c);
+    TP_SetCalibrateParam(&tpCalibrateParam);
     app = (u8 *)KnifeApp_getInstance();
     Knife_Comm_WirelessIcon_initialize_16x16_ColorMode(app + 4, 1, 0xf);
     app[0x18] = 1;
     *(u32 *)(app + 0x10) = 0;
     *(u32 *)(app + 0x14) = 0;
     Irq_InitVBlank();
-    data_0212c524 = 0;
+    mainMasterBrightness = 0;
     DispReset();
     *(u16 *)0x05000000 = 0x6739;
     mainPaletteBuffer[0] = 0x6739;

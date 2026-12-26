@@ -3,7 +3,7 @@
 
 #include "engine/entity.h"
 
-// data_02171d10: save load state. +04 set once a file is in the save buffer, +08 its length.
+// saveLoadState: save load state. +04 set once a file is in the save buffer, +08 its length.
 typedef struct SaveLoadState {
     void *buffer;
     u32 loaded;
@@ -14,6 +14,6 @@ s8 ReadCartInfo(u32 *data);                 // ReadCartInfo(unsigned long*), 0x0
 s32 Knife_writeHeaderBlock(const u32 *data); // 0x02056174 (src/game/backup.cpp)
 void *Knife_getSaveBuffer(void);
 
-extern const u32 data_02117e50[4]; // default save header ("S4FT")
+extern const u32 defaultSaveSystemBlock[4]; // default save header ("S4FT")
 
 #endif

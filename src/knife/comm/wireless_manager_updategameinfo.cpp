@@ -30,7 +30,7 @@ BOOL Knife_Comm_WirelessManager_updateUserGameInfo(void *self) {
     paramD = wm->paramD;
     flag = isFlag != 0;
     paramA = wm->paramA;
-    if (!Knife_Comm_WirelessManager_handleResult(self, WM_SetGameInfo(Knife_Comm_WirelessManager_callback_WM_ClearFlag, &wm->gameInfo, paramA, 0x800602, paramD, flag), 0, data_0211b18c)) {
+    if (!Knife_Comm_WirelessManager_handleResult(self, WM_SetGameInfo(Knife_Comm_WirelessManager_callback_WM_ClearFlag, &wm->gameInfo, paramA, 0x800602, paramD, flag), 0, wmSetGameInfoName)) {
         return FALSE;
     }
     wm->callPending = 1;

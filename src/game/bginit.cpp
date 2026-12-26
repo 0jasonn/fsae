@@ -14,7 +14,7 @@ void BgInit(void) {
     bgBuffLayer1.disp->cnt = bgCntTable[0x10];
     bgBuffLayer2.disp = &displayState.bg[1];
     bgBuffLayer2.disp->cnt = bgCntTable[0x11];
-    slot = data_02134a68;
+    slot = bgAnmSlots;
     for (i = 0; i < 8; i++) {
         *slot = 0;
         slot += 2;

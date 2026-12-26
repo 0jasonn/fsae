@@ -20,7 +20,7 @@
 #include "game/demo_event_flags.h"
 typedef void (*FadeFunc)(BlendRequest *);
 extern FadeFunc const fadeModeTable[];        // fadeModeTable
-extern u32 data_02134910;
+extern u32 plttUploadFadedPendingMask;
 #include "engine/palette_buff.h"
 
 #include "engine/cockpit_state.h"

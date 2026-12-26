@@ -6,10 +6,10 @@
 
 // Kinomi HUD display (module kinomi, second file). Original name from the debug build: kinomi_disp().
 
-extern u16 data_020cf868[];
+extern u16 kinomiFrameTiles[];
 
 // Writes nine six-halfword rows (rows 5 to 13 of the screen block, 0x40 bytes apart, starting at block + 8) from the
-// table data_020cf868, then sets cockpitState.redraw.
+// table kinomiFrameTiles, then sets cockpitState.redraw.
 void kinomi_disp(void) {
     u8 *block;
     u16 *row;
@@ -18,7 +18,7 @@ void kinomi_disp(void) {
     u8 i;
 
     block = hudTileMap[cockpitState.bufferIndex];
-    table = data_020cf868;
+    table = kinomiFrameTiles;
     i = 0;
     do {
         index = ((i + 5) << 8) / 8;
@@ -41,11 +41,11 @@ void kinomi_disp(void) {
 void kinomi_write_sub(u16 *dst, u8 mode, u16 value);
 
 // kinomi_write (0x02027930): three kinomi tile pairs in the block selected by cockpitState.bufferIndex (0x800 bytes each). Each
-// pair takes its mode from one of the 2-bit nutBits fields of the current player (data_0212c53c).
+// pair takes its mode from one of the 2-bit nutBits fields of the current player (localPlayerWork).
 void kinomi_write(void) {
-    kinomi_write_sub((u16 *)(hudTileMap[cockpitState.bufferIndex] + 0x8e + 0x100), data_0212c53c->nutBits.power, 0x2e);
-    kinomi_write_sub((u16 *)(hudTileMap[cockpitState.bufferIndex] + 0x4e + 0x200), data_0212c53c->nutBits.defense, 0x102d);
-    kinomi_write_sub((u16 *)(hudTileMap[cockpitState.bufferIndex] + 0xe + 0x300), data_0212c53c->nutBits.speed, 0x202c);
+    kinomi_write_sub((u16 *)(hudTileMap[cockpitState.bufferIndex] + 0x8e + 0x100), localPlayerWork->nutBits.power, 0x2e);
+    kinomi_write_sub((u16 *)(hudTileMap[cockpitState.bufferIndex] + 0x4e + 0x200), localPlayerWork->nutBits.defense, 0x102d);
+    kinomi_write_sub((u16 *)(hudTileMap[cockpitState.bufferIndex] + 0xe + 0x300), localPlayerWork->nutBits.speed, 0x202c);
 }
 
 // Writes two tile words at dst: mode 0 blanks both with tile 0xc, mode 1 writes value then 0xc, any other mode writes

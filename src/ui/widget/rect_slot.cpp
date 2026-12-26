@@ -14,11 +14,11 @@ extern "C" void *RectObjLink2_init(void *self);
 // rect_slot: functions RectItem_allocArray (0x020b8e28), RectObjList_findHit2 (0x020b8e88), RectSlot_status (0x020b8ef8)
 // and RectSlot_init (0x020b8f0c), provisional names.
 
-extern u8 data_02126ec0[];
+extern u8 sliderVtable[];
 
 // Slot record: a RectObjF base (vtable, offsets, size, bounds, flags) plus the fields used here
 typedef struct RectSlot {
-    void *vtable;      // 0x00 (data_02126ec0)
+    void *vtable;      // 0x00 (sliderVtable)
     s16 offsetX;       // 0x04
     s16 offsetY;       // 0x06
     s16 sizeX;         // 0x08
@@ -92,12 +92,12 @@ s32 RectSlot_status(RectSlot *self) {
     return status;
 }
 
-// RectSlot_init(self) (0x020b8f0c, provisional name): RectObjLink2_init, then the vtable data_02126ec0, the offsets
+// RectSlot_init(self) (0x020b8f0c, provisional name): RectObjLink2_init, then the vtable sliderVtable, the offsets
 // and flags of the slot (the two -1 halfwords at +0x2a and +0x2c, the byte at +0x3c set to 1). Returns self.
 extern "C" void *RectSlot_init(RectSlot *self);
 void *RectSlot_init(RectSlot *self) {
     RectObjLink2_init(self);
-    self->vtable = data_02126ec0;
+    self->vtable = sliderVtable;
     self->textSources = NULL;
     self->itemCount = 0;
     self->scaled = 0;

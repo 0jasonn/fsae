@@ -47,7 +47,7 @@ public:
     virtual s32 getText(void *text, u32 textId, s32 language);
 };
 
-// Native class of the file select view, used to construct the local static object data_0217e684 in
+// Native class of the file select view, used to construct the local static object fileSelViewStorage in
 // fileSelUIViewCtrl_initialize (placement new; only the vtables are stored). The member functions are the extern "C"
 // functions of the same names.
 class fileSelUIView : public basedUIView, public KnifeTextProvider {

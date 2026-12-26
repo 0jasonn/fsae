@@ -51,7 +51,7 @@ typedef struct RadarBgBlock {
 } RadarBgBlock;
 
 extern u8 data_0217a2f8[];
-extern u8 *data_0212c55c;
+extern u8 *subtaskDataTable;
 
 
 extern "C" {

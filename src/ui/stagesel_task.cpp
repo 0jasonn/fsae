@@ -11,18 +11,18 @@ void StageSelTask(void) {
     int n;
     u8 *app;
 
-    data_02116728[taskStep]();
+    sselStateHandlers[taskStep]();
     if (taskStep >= 6 && taskStep <= 8) {
         comWork.send.stageFlag = 1;
     }
-    app = data_02171e1c;
+    app = sselCellBlock;
     n = gameState.playerCount - 2;
     if (n < 0) {
         n = 0;
     }
     u8 *block = app + *(u32 *)(app + 0x1a8);
     obj = app + *(u32 *)(block + (n + 0x34) * 4);
-    SselColorTable colors = data_020dc668;
+    SselColorTable colors = sselPlayerColors;
     obj[0x14] = colors.c[comWork.recv[1].bits.playerColor] | 0x80;
     if (n == 1) {
         obj[0x2d] = colors.c[comWork.recv[2].bits.playerColor] | 0x80;

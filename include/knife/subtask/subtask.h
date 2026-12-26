@@ -22,7 +22,7 @@ typedef struct NNSG2dCellAnimation {
 extern SubtaskStatusSlot data_0217d0ec[];
 extern SubtaskStatusSlot data_0217d104; // data_0217d0ec[1], reached through its own pool word
 extern SubtaskStatusSprite data_0217a41c[];
-extern u8 data_0212c4c0; // counts the vertical blanks of the subtask screen (subtask_vblank)
+extern u8 subtaskVBlankCount; // counts the vertical blanks of the subtask screen (subtask_vblank)
 
 // Object info block (OBJInfo, passed to subTask_free_objinfo). Only the pointer slots are named.
 typedef struct OBJInfo {

@@ -14,12 +14,12 @@ extern "C" s32 ResChunk_OpenTTLP(void *entry, void *owner);
 extern "C" s32 ResChunk_GetNRCS(void *entry, void *owner);
 
 // subTask_init_bg3 (0x0209c02c) and subTask_init_bg2 (0x0209c1d0): load the background chunks of the three
-// subtask slots (a, b, c) for the language data at data_0212c55c. Each slot keeps its base (the loaded block) and its
+// subtask slots (a, b, c) for the language data at subtaskDataTable. Each slot keeps its base (the loaded block) and its
 // chunk object in the block: slot b at 0x00/0x04, slot a at 0x08/0x0c, slot c at 0x10/0x14.
 
 extern u8 data_0217a318[];
 extern u8 data_0217a2f8[];
-extern void *data_0212c55c;
+extern void *subtaskDataTable;
 
 typedef struct SubtaskBgChunkBlock {
     void *bBase;     // 0x00
@@ -40,7 +40,7 @@ void subTask_init_bg3(int a, int b, int c) {
 
     if (a > -1) {
         blk = (SubtaskBgChunkBlock *)data_0217a318;
-        blk->aBase = (void *)((u8 *)data_0212c55c + _get_subtask_data(a));
+        blk->aBase = (void *)((u8 *)subtaskDataTable + _get_subtask_data(a));
         size = _get_subtask_data_size(a);
         mem = EL_GetGlobalAdr(size, 0x20);
         MI_CpuCopy8(blk->aBase, mem, size);
@@ -53,7 +53,7 @@ void subTask_init_bg3(int a, int b, int c) {
     }
     if (b > -1) {
         blk = (SubtaskBgChunkBlock *)data_0217a318;
-        blk->bBase = (void *)((u8 *)data_0212c55c + _get_subtask_data(b));
+        blk->bBase = (void *)((u8 *)subtaskDataTable + _get_subtask_data(b));
         size = _get_subtask_data_size(b);
         mem = EL_GetGlobalAdr(size, 0x20);
         MI_CpuCopy8(blk->bBase, mem, size);
@@ -67,7 +67,7 @@ void subTask_init_bg3(int a, int b, int c) {
     }
     if (c > -1) {
         blk = (SubtaskBgChunkBlock *)data_0217a318;
-        blk->cBase = (void *)((u8 *)data_0212c55c + _get_subtask_data(c));
+        blk->cBase = (void *)((u8 *)subtaskDataTable + _get_subtask_data(c));
         size = _get_subtask_data_size(c);
         mem = EL_GetGlobalAdr(size, 0x20);
         MI_CpuCopy8(blk->cBase, mem, size);
@@ -90,7 +90,7 @@ void subTask_init_bg2(int a, int b, int c) {
 
     if (a > -1) {
         blk = (SubtaskBgChunkBlock *)data_0217a2f8;
-        blk->aBase = (void *)((u8 *)data_0212c55c + _get_subtask_data(a));
+        blk->aBase = (void *)((u8 *)subtaskDataTable + _get_subtask_data(a));
         size = _get_subtask_data_size(a);
         mem = EL_GetGlobalAdr(size, 0x20);
         MI_CpuCopy8(blk->aBase, mem, size);
@@ -103,7 +103,7 @@ void subTask_init_bg2(int a, int b, int c) {
     }
     if (b > -1) {
         blk = (SubtaskBgChunkBlock *)data_0217a2f8;
-        blk->bBase = (void *)((u8 *)data_0212c55c + _get_subtask_data(b));
+        blk->bBase = (void *)((u8 *)subtaskDataTable + _get_subtask_data(b));
         size = _get_subtask_data_size(b);
         mem = EL_GetGlobalAdr(size, 0x20);
         MI_CpuCopy8(blk->bBase, mem, size);
@@ -115,7 +115,7 @@ void subTask_init_bg2(int a, int b, int c) {
     }
     if (c > -1) {
         blk = (SubtaskBgChunkBlock *)data_0217a2f8;
-        blk->cBase = (void *)((u8 *)data_0212c55c + _get_subtask_data(c));
+        blk->cBase = (void *)((u8 *)subtaskDataTable + _get_subtask_data(c));
         size = _get_subtask_data_size(c);
         mem = EL_GetGlobalAdr(size, 0x20);
         MI_CpuCopy8(blk->cBase, mem, size);

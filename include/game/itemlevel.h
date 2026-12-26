@@ -4,6 +4,6 @@
 #include "engine/functions.h"
 #include "engine/player.h"
 
-extern const u16 data_02117b20[]; // rupee thresholds per item level, 8 u16 per gameState.unk_01 row (stride 0x10)
+extern const u16 itemLevelThresholds[]; // rupee thresholds per item level, 8 u16 per gameState.unk_01 row (stride 0x10)
 
 #endif

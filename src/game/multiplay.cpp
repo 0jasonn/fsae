@@ -19,7 +19,7 @@ void multiplay_dummy(void) {
 
 // multiplay_init (0x02047490): resets the display and the multiplay work once the blend request is idle. Copies the
 // low two bits of each player's status word (comWork.recv[i].bits) into bits 2-3 of the player flag byte, clears the
-// player work, points data_0212c53c at the local player's slot and advances the state byte.
+// player work, points localPlayerWork at the local player's slot and advances the state byte.
 void multiplay_init(void) {
     int i;
     if (blendRequest.blendEnabled != 0) {
@@ -34,13 +34,13 @@ void multiplay_init(void) {
     }
     PlWorkClear();
     frameCounter.stopRequest = 0;
-    data_0212c53c = &playerWork[localPlayerIndex];
+    localPlayerWork = &playerWork[localPlayerIndex];
     taskStep++;
 }
 
 // multiplay_restart (0x02047564): starts the next floor of a multiplay game. The per-player state (counters, kakera,
 // held item, health, hearts and the packed power/defense/speed counters of the nut bits) is restored from the saved
-// record data_0212c5ec when a game is being continued (gameState.continueFlag) and saved into it otherwise; then the display,
+// record multiSaveBlock when a game is being continued (gameState.continueFlag) and saved into it otherwise; then the display,
 // work buffers and scene are reset and the multiplay state byte advances.
 void multiplay_restart(void) {
     int i;
@@ -54,31 +54,31 @@ void multiplay_restart(void) {
     gameState.currentBgmId = 0xffff;
     if (gameState.continueFlag != 0) {
         for (i = 0; i < 4; i++) {
-            gameState.playerCounters[i] = data_0212c5ec.counters[i];
-            gameState.kakeraCount[i] = data_0212c5ec.flag68[i];
-            gameState.heldItems[i] = data_0212c5ec.timer58[i];
-            gameState.health[i] = data_0212c5ec.timer60[i];
-            gameState.maxHearts[i] = data_0212c5ec.maxHearts[i];
-            playerWork[i].nutBits.power = data_0212c5ec.nutBits[i] & 3;
-            playerWork[i].nutBits.defense = (data_0212c5ec.nutBits[i] >> 2) & 3;
-            playerWork[i].nutBits.speed = (data_0212c5ec.nutBits[i] >> 4) & 3;
+            gameState.playerCounters[i] = multiSaveBlock.counters[i];
+            gameState.kakeraCount[i] = multiSaveBlock.flag68[i];
+            gameState.heldItems[i] = multiSaveBlock.timer58[i];
+            gameState.health[i] = multiSaveBlock.timer60[i];
+            gameState.maxHearts[i] = multiSaveBlock.maxHearts[i];
+            playerWork[i].nutBits.power = multiSaveBlock.nutBits[i] & 3;
+            playerWork[i].nutBits.defense = (multiSaveBlock.nutBits[i] >> 2) & 3;
+            playerWork[i].nutBits.speed = (multiSaveBlock.nutBits[i] >> 4) & 3;
         }
-        gameState.score = data_0212c5ec.score;
-        gameState.unk_50[0] = data_0212c5ec.unk_50;
+        gameState.score = multiSaveBlock.score;
+        gameState.unk_50[0] = multiSaveBlock.unk_50;
     } else {
         for (i = 0; i < 4; i++) {
-            data_0212c5ec.counters[i] = gameState.playerCounters[i];
-            data_0212c5ec.flag68[i] = gameState.kakeraCount[i];
-            data_0212c5ec.timer58[i] = gameState.heldItems[i];
-            data_0212c5ec.timer60[i] = gameState.health[i];
-            data_0212c5ec.maxHearts[i] = gameState.maxHearts[i];
-            data_0212c5ec.nutBits[i] = playerWork[i].nutBits.power | (playerWork[i].nutBits.defense << 2) | (playerWork[i].nutBits.speed << 4);
+            multiSaveBlock.counters[i] = gameState.playerCounters[i];
+            multiSaveBlock.flag68[i] = gameState.kakeraCount[i];
+            multiSaveBlock.timer58[i] = gameState.heldItems[i];
+            multiSaveBlock.timer60[i] = gameState.health[i];
+            multiSaveBlock.maxHearts[i] = gameState.maxHearts[i];
+            multiSaveBlock.nutBits[i] = playerWork[i].nutBits.power | (playerWork[i].nutBits.defense << 2) | (playerWork[i].nutBits.speed << 4);
         }
-        data_0212c5ec.score = gameState.score;
-        data_0212c5ec.unk_50 = gameState.unk_50[0];
+        multiSaveBlock.score = gameState.score;
+        multiSaveBlock.unk_50 = gameState.unk_50[0];
     }
-    data_0212c558 = data_0212c540.flags = 0;
-    data_0212c54c = 0;
+    affineSlotUsedMask = data_0212c540.flags = 0;
+    markerTarget = 0;
     DispReset();
     RandomSetInit();
     ClearWorkBuffer();

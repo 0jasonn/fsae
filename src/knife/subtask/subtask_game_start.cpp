@@ -77,11 +77,11 @@ void subTask_game_start_init(void) {
     u8 *requestFlag;
     s8 *modeFlag;
 
-    data_02186fdc = &data_02186fe0;
-    MI_CpuFill(&data_02186fe0, 0, 0x6c);
+    gameStartWorkPtr = &gameStartWork;
+    MI_CpuFill(&gameStartWork, 0, 0x6c);
     ((SubtaskPushStartWork *)screenResources.work)->frameCount = 0;
     subtask_init_hblank_raster(0);
-    requestFlag = &data_0217d30c;
+    requestFlag = &menuReturnFlag;
     if (*requestFlag == 1) {
         modeFlag = &gameStartMode;
         if (*modeFlag == 2) {
@@ -104,15 +104,15 @@ void subTask_game_start_init(void) {
     screenResources.gameStartScrollY = 0x40;
     screenResources.panelPos[3].x = 0;
     screenResources.panelPos[3].y = screenResources.gameStartScrollY;
-    data_02186fdc->cellCount = 4;
-    data_02186fdc->cells = (UIObject *)GlobalAlloc(data_02186fdc->cellCount * 0x58);
-    data_02186fdc->state = 0;
-    data_02186fdc->buffer600 = (u8 *)GlobalAlloc(0x600);
-    MIi_CpuClearFast(0, data_02186fdc->buffer600, 0x600);
-    DC_FlushRange(data_02186fdc->buffer600, 0x600);
-    subTaskSendScr(0, data_02186fdc->buffer600, 0, 0x600);
-    for (i = 0; i < data_02186fdc->cellCount; i++) {
-        UIObject_init(&data_02186fdc->cells[i], (u8)i);
+    gameStartWorkPtr->cellCount = 4;
+    gameStartWorkPtr->cells = (UIObject *)GlobalAlloc(gameStartWorkPtr->cellCount * 0x58);
+    gameStartWorkPtr->state = 0;
+    gameStartWorkPtr->buffer600 = (u8 *)GlobalAlloc(0x600);
+    MIi_CpuClearFast(0, gameStartWorkPtr->buffer600, 0x600);
+    DC_FlushRange(gameStartWorkPtr->buffer600, 0x600);
+    subTaskSendScr(0, gameStartWorkPtr->buffer600, 0, 0x600);
+    for (i = 0; i < gameStartWorkPtr->cellCount; i++) {
+        UIObject_init(&gameStartWorkPtr->cells[i], (u8)i);
     }
     *requestFlag = 0;
     ((SubtaskPushStartWork *)screenResources.work)->phase = 0;
@@ -128,21 +128,21 @@ void subTask_game_start_init(void) {
     *(s32 *)(app + 0x10) = 0;
     *(s32 *)(app + 0x14) = 0;
     cellIds = gameStart_cellIdTable;
-    initCellAnimation(data_02186fdc, 0x18, 0x19);
+    initCellAnimation(gameStartWorkPtr, 0x18, 0x19);
     for (j = 0; j < 4; j++) {
-        cell = &data_02186fdc->cells[j];
+        cell = &gameStartWorkPtr->cells[j];
         cell->cellResourceId = cellIds.ids[j];
         cell->scale = 0x1000;
         cell->cellPlayer = (u8 *)subTask_GetNewCellAnimation(&cell->cellIndex);
-        work = data_02186fdc;
+        work = gameStartWorkPtr;
         ResPlayer_Start(cell->cellPlayer, ResTable_GetEntry(*(u8 **)&work->unk_24[0], cell->cellResourceId), *(u8 **)&work->info.cellBank);
     }
-    data_02186fdc->cells[0].scale = 0;
-    *(s32 *)(data_02186fdc->cells[0].cellPlayer + 0x14) = 0;
-    ResPlayer_SeekAndRefresh(data_02186fdc->cells[0].cellPlayer, 0);
-    data_02186fdc->cells[1].scale = 0;
-    *(s32 *)(data_02186fdc->cells[1].cellPlayer + 0x14) = 0;
-    ResPlayer_SeekAndRefresh(data_02186fdc->cells[1].cellPlayer, 1);
+    gameStartWorkPtr->cells[0].scale = 0;
+    *(s32 *)(gameStartWorkPtr->cells[0].cellPlayer + 0x14) = 0;
+    ResPlayer_SeekAndRefresh(gameStartWorkPtr->cells[0].cellPlayer, 0);
+    gameStartWorkPtr->cells[1].scale = 0;
+    *(s32 *)(gameStartWorkPtr->cells[1].cellPlayer + 0x14) = 0;
+    ResPlayer_SeekAndRefresh(gameStartWorkPtr->cells[1].cellPlayer, 1);
 }
 
 // subTask_game_start_end (0x020c754c): frees the four subtask slots, the object info blocks and the two cell blocks
@@ -154,9 +154,9 @@ void subTask_game_start_end(void) {
         subTask_free_slot(i);
     }
     subTask_free_objinfo((OBJInfo *)screenObjInfo);
-    subTask_free_objinfo((OBJInfo *)data_02186fdc);
-    GlobalFree(data_02186fdc->cells);
-    GlobalFree(data_02186fdc->buffer600);
+    subTask_free_objinfo((OBJInfo *)gameStartWorkPtr);
+    GlobalFree(gameStartWorkPtr->cells);
+    GlobalFree(gameStartWorkPtr->buffer600);
     ClearCellDrawn();
 }
 
@@ -165,7 +165,7 @@ void subTask_game_start_end(void) {
 // line), and goes back to the opening when nothing was pressed for a while.
 
 #define WORK ((SubtaskPushStartWork *)screenResources.work)
-#define CELLS (data_02186fdc->cells)
+#define CELLS (gameStartWorkPtr->cells)
 
 static inline void placeCell(s32 i, s32 x, s32 y) {
     CELLS[i].durationFP = 0;
@@ -189,9 +189,9 @@ static inline void restartCell(s32 i, s32 sequence) {
 }
 
 void subTask_game_start(void) {
-    UIPos2 posA = data_020df1d0;
-    UIPos2 posB = data_020df1d8;
-    UIPos2 posC = data_020df1c8;
+    UIPos2 posA = gameStartLine1Pos;
+    UIPos2 posB = gameStartLine2Pos;
+    UIPos2 posC = gameStartCursorPos;
     u32 i;
     UIPos2 slidePos;
 
@@ -222,19 +222,19 @@ void subTask_game_start(void) {
             addOamUiObj(screenResources.work->oam, 0x10, &CELLS[2]);
         }
     }
-    for (i = 0; i < data_02186fdc->cellCount; i++) {
+    for (i = 0; i < gameStartWorkPtr->cellCount; i++) {
         UIObject_update(&CELLS[i]);
     }
-    if (data_02186fdc->state == 1) {
+    if (gameStartWorkPtr->state == 1) {
         s32 level = screenResources.brightness;
-        data_0212c524 = level;
+        mainMasterBrightness = level;
         if (level < 0x10) {
             return;
         }
         Knife::runManual();
         return;
     }
-    if (data_02186fdc->state == 2) {
+    if (gameStartWorkPtr->state == 2) {
         if (blendRequest.blendEnabled != 0) {
             return;
         }
@@ -253,17 +253,17 @@ void subTask_game_start(void) {
             restartCell(0, 0);
             restartCell(1, 1);
             SoundReq(0x3d);
-            data_02186fdc->idleTimer = 0;
+            gameStartWorkPtr->idleTimer = 0;
         } else if ((keysPressed & 0x80) != 0 && screenResources.gameStartChoice == 0) {
             screenResources.gameStartChoice = 1;
             restartCell(1, 0);
             restartCell(0, 1);
             SoundReq(0x3d);
-            data_02186fdc->idleTimer = 0;
+            gameStartWorkPtr->idleTimer = 0;
         }
     }
     UIPos2 slideFrom = {};
-    UIPos2 slideTo = data_020df1e0;
+    UIPos2 slideTo = gameStartSlideEndPos;
     if (screenResources.slots[0].frameCount != 0) {
         screenResources.sprites[0].animStep += 0xcc;
         if (screenResources.sprites[0].animStep >= 0x1000) {
@@ -271,7 +271,7 @@ void subTask_game_start(void) {
             if (screenResources.gameStartChoice == 0) {
                 ChangeSubTask(7);
             } else {
-                data_02186fdc->state = 1;
+                gameStartWorkPtr->state = 1;
                 SoundReq(0x80040000);
                 eff_white_out_init(0x1000);
             }
@@ -289,14 +289,14 @@ void subTask_game_start(void) {
     if (taskSubStep < 3) {
         return;
     }
-    data_02186fdc->idleTimer++;
-    if (data_02186fdc->idleTimer < data_021271a8) {
+    gameStartWorkPtr->idleTimer++;
+    if (gameStartWorkPtr->idleTimer < gameStartIdleLimit) {
         return;
     }
-    if (OpeningTaskCanPrepareFinalize() == 0 || data_02186fdc->state == 2) {
+    if (OpeningTaskCanPrepareFinalize() == 0 || gameStartWorkPtr->state == 2) {
         return;
     }
-    data_02186fdc->state = 2;
+    gameStartWorkPtr->state = 2;
     blendRequest.resetValue = -1;
     eff_white_out_init(0x444);
     FadeSet(3, 4);

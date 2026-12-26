@@ -3,7 +3,7 @@
 #include "engine/vblank_request.h"
 #include "knife/subtask/game_start.h"
 
-extern const s32 data_020df200[2];  // y offsets of the blinking part
+extern const s32 aButtonBlinkOffsetsY[2];  // y offsets of the blinking part
 
 // One OAM slot of the buffer: attributes 0 and 1 as one word, then attribute 2.
 typedef struct OamE {
@@ -24,9 +24,9 @@ void disp_A_button(s32 x, s32 y) {
     OamE *oam;
 
     oam = (OamE *)(objAffineSet + drawBufferIndex * 0x400 + 0x80);
-    counter = data_021870b0;
+    counter = aButtonBlinkCount;
     SetOam(&oam[0], x, y, 0x40000000, 0x5600);
-    SetOam(&oam[1], x - 1, y + data_020df200[counter / 15], 0x4000 | 0x80000000, 0x5604);
+    SetOam(&oam[1], x - 1, y + aButtonBlinkOffsetsY[counter / 15], 0x4000 | 0x80000000, 0x5604);
     SetOam(&oam[2], x - 1, y + 0x1f, 0x40004000, 0x560c);
-    data_021870b0 = (counter + 1) % 30;
+    aButtonBlinkCount = (counter + 1) % 30;
 }

@@ -5,7 +5,7 @@
 
 #define SOURCE(slider) (((CtrlSourcePool *)*(void **)((u8 *)(slider) + 0x1c))->source)
 
-extern const u16 data_02126ef4[]; // L"%u" format string in .data
+extern const u16 ctrlListNumberFormat[]; // L"%u" format string in .data
 
 // Ctrl_drawListRow (0x020b98f8): shows one entry in a row of a list pane: draws the entry number and the entry text into two
 // canvases laid out by the row, sets the flag of the row, selects it and records which item the row holds
@@ -28,7 +28,7 @@ void Ctrl_drawListRow(CtrlPanel *slider, const CtrlItemEntry &entry, s32 index) 
     numberPos[0] = 0;
     numberPos[1] = y;
     TclCanvas_initObj(&numberCanvas, 0, numberPos, numberSize, SOURCE(slider), 0);
-    Wstr_Snprintf(number, 10, data_02126ef4, index + 1);
+    Wstr_Snprintf(number, 10, ctrlListNumberFormat, index + 1);
     TclText_DrawBlockAligned(&numberCanvas.drawer, 0, 0, 0x20, 0x20, 1, 0x480, number, StepOf(&numberCanvas));
     textSize[0] = 0x14;
     textSize[1] = 4;

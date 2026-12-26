@@ -24,7 +24,7 @@ void Knife_Comm_WirelessManager_update_idle2parent(void *self) {
         if (wm->channel > 0) {
             ret = Knife_Comm_WirelessManager_handleResult(
                 self, WM_MeasureChannel((void *)Knife_Comm_WirelessManager_callback_WM_MeasureChannel, 0, 0, (u16)wm->channel, 0x14), 0,
-                data_0211b1e8);
+                wmMeasureChannelName);
             if (ret != 0) {
                 wm->timer = 0;
                 return;
@@ -34,7 +34,7 @@ void Knife_Comm_WirelessManager_update_idle2parent(void *self) {
         } else {
             ret = Knife_Comm_WirelessManager_handleResult(
                 self, WM_SetParentParameter((void *)Knife_Comm_WirelessManager_callback_WM_StepTimer2, (u8 *)self + 0x1a0), 0,
-                data_0211b1fc);
+                wmSetParentParameterName);
             if (ret != 0) {
                 wm->timer = 2;
                 return;
@@ -44,7 +44,7 @@ void Knife_Comm_WirelessManager_update_idle2parent(void *self) {
         }
     case 3:
         ret = Knife_Comm_WirelessManager_handleResult(
-            self, WM_StartParent((void *)Knife_Comm_WirelessManager_callback_WM_ChildEntry), 0, data_0211b214);
+            self, WM_StartParent((void *)Knife_Comm_WirelessManager_callback_WM_ChildEntry), 0, wmStartParentName);
         if (ret != 0) {
             wm->timer = 4;
             return;
@@ -55,7 +55,7 @@ void Knife_Comm_WirelessManager_update_idle2parent(void *self) {
         if (Knife_Comm_WirelessManager_allocMPBuffer(self) != 0) {
             ret = Knife_Comm_WirelessManager_handleResult(
                 self, WM_StartMP((void *)Knife_Comm_WirelessManager_callback_WM_StartMP, wm->recvBuf, (u16)wm->recvSize, wm->sendBuf, (u16)wm->sendSize, 1),
-                0, data_0211b224);
+                0, wmParentStartMpName);
             if (ret != 0) {
                 wm->timer = 6;
                 return;

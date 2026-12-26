@@ -9,6 +9,6 @@ typedef volatile u16 vu16;
 
 #include "engine/vblank_request.h"
 #include "engine/bg_buff.h"  // data_02158fa0 (its disp entry gives the screen base)
-extern u8 data_0213cfa0[];
+extern u8 bgScreenPages[];
 
 #endif

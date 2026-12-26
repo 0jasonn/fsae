@@ -8,7 +8,7 @@
 // They return the interpolated pair by value (ABI: the hidden result pointer is the first argument, the same as
 // UIObjectCalcFunc in ui/widget/uiobject.h).
 
-extern const s16 data_020c91fc[][2]; // easing table: the first value of each row is used by the ease curves
+extern const s16 sinCosTable[][2]; // easing table: the first value of each row is used by the ease curves
 
 // Linear interpolation of from and to by ratio (0x1000 is the end)
 UIPos2 calc_liner(const s32 *from, const s32 *to, s32 ratio) {
@@ -27,7 +27,7 @@ UIPos2 calc_easeIn(const s32 *from, const s32 *to, s32 ratio) {
     UIPos2 result;
     s32 weight;
 
-    weight = ratio + (((s16)data_020c91fc[(ratio << 3) >> 4][0] * (s16)-0x517) >> 12);
+    weight = ratio + (((s16)sinCosTable[(ratio << 3) >> 4][0] * (s16)-0x517) >> 12);
     weight >>= 3;
     result.x = (from[0] * (0x200 - weight) + to[0] * weight) >> 9;
     result.y = (from[1] * (0x200 - weight) + to[1] * weight) >> 9;
@@ -39,7 +39,7 @@ UIPos2 calc_easeOut(const s32 *from, const s32 *to, s32 ratio) {
     UIPos2 result;
     s32 weight;
 
-    weight = ratio + (((s16)data_020c91fc[(ratio << 3) >> 4][0] * (s16)0x517) >> 12);
+    weight = ratio + (((s16)sinCosTable[(ratio << 3) >> 4][0] * (s16)0x517) >> 12);
     weight >>= 3;
     result.x = (from[0] * (0x200 - weight) + to[0] * weight) >> 9;
     result.y = (from[1] * (0x200 - weight) + to[1] * weight) >> 9;

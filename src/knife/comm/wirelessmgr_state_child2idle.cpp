@@ -4,19 +4,16 @@
 #include "types.h"
 #include "knife/comm/wm_callbacks_api.h"
 #include "knife/comm/wm_connect_api.h"
+#include "knife/comm/wireless_names.h"
 
 // Knife::Comm::WirelessManager state update functions (plain names, self is the manager). The state machine is kept in
 // WirelessManagerWork: state (0x1cc4), timer (0x1cd8, the step inside a state) and the controller flag (0x1cdc).
 
-extern char data_0211b1a8[];
-extern char data_0211b1b4[];
-extern char data_0211b1c0[];
 
 extern "C" void Knife_Comm_WirelessManager_callback_WM_PowerOffStep(void *result);
 extern "C" void Knife_Comm_ChildInfo_cleanup(void *child);
 
 // update_child2idle: step 1 disconnects the child (WM_Disconnect) and step 3 returns to the off state.
-extern char data_0211b274[];
 extern "C" void Knife_Comm_WirelessManager_update_child2idle(void *self);
 void Knife_Comm_WirelessManager_update_child2idle(void *self) {
     WirelessManagerWork *w = (WirelessManagerWork *)self;
@@ -29,7 +26,7 @@ void Knife_Comm_WirelessManager_update_child2idle(void *self) {
     case 1:
         Knife_Comm_WirelessManager_deleteMPBuffer(self);
         code = WM_Disconnect((void *)Knife_Comm_WirelessManager_callback_WM_StepTimer4, 0);
-        if (Knife_Comm_WirelessManager_handleResult(self, code, 0, data_0211b274) != 0) {
+        if (Knife_Comm_WirelessManager_handleResult(self, code, 0, wmDisconnectName) != 0) {
             w->timer = 2;
         } else {
             Knife_Comm_WirelessManager_internalReset(self);

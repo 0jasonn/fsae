@@ -6,7 +6,7 @@
 // Map / collision-cell helpers (module map). Original names from the debug build.
 //   isAnkyo, PuyoAnkyo
 
-extern const u16 data_020cd724[];
+extern const u16 puyoAnkyoCellTable[];
 
 // Non-zero when the cell at (x, y) is not the 0x43 cell that PuyoAnkyo treats as a blocker.
 BOOL isAnkyo(u16 x, u16 y) {
@@ -14,7 +14,7 @@ BOOL isAnkyo(u16 x, u16 y) {
 }
 
 // Works out which of the four neighbours (left, right, up, down) are blockers and calls RewCellOne with the
-// matching entry of data_020cd724. Returns early when the cell itself is a blocker.
+// matching entry of puyoAnkyoCellTable. Returns early when the cell itself is a blocker.
 void PuyoAnkyo(u16 x, u16 y) {
     int bits;
 
@@ -25,5 +25,5 @@ void PuyoAnkyo(u16 x, u16 y) {
     bits |= isAnkyo((u16)(x + 1), y) << 1;
     bits |= isAnkyo((u16)(x + 0x40), y) << 2;
     bits |= isAnkyo((u16)(x - 1), y) << 3;
-    RewCellOne(data_020cd724[bits], x, y);
+    RewCellOne(puyoAnkyoCellTable[bits], x, y);
 }

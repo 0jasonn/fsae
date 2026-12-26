@@ -15,7 +15,7 @@ void *Knife_Comm_WirelessManager_WirelessManager(void *self) {
     WirelessManagerWork *wm;
 
     wm = (WirelessManagerWork *)self;
-    *(void **)self = data_0211b0c4;
+    *(void **)self = Knife_Comm_WirelessManager_vtable;
     Frame_LoopC7b8((u8 *)self + 0xd04, 16, 0xd0, (void *)Knife_Comm_ParentInfo_ParentInfo, (void *)Knife_Comm_WirelessManager_noop_020922ec);
     Frame_LoopC7b8((u8 *)self + 0x1a04, 15, 0x28, (void *)Knife_Comm_ChildInfo_ChildInfo, (void *)Knife_Comm_WirelessManager_noop_02092330);
     wm->allocator = NULL;

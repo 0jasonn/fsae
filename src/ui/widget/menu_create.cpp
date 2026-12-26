@@ -14,18 +14,18 @@
 #include "engine/rec_init_api.h"
 #include "engine/gx_misc_api.h"
 
-extern u8 data_02127110[];
-extern u8 data_02127114[];
-extern u8 data_02127120[];
-extern u8 data_0212712c[];
-extern u8 data_02127130[];
-extern u8 data_02127150[];
-extern u8 data_0212716c[];
-extern const u16 data_020deff8[];
-extern const u16 data_020deffc[];
+extern u8 menuScriptArchiveName[];
+extern u8 menuScriptArcPath[];
+extern u8 menuGpArcPath[];
+extern u8 menuImageArchiveName[];
+extern u8 menuSoundDataPath[];
+extern u8 menuWallpaperPath[];
+extern u8 menuUiTextLayoutName[];
+extern const u16 menuSubScrollArrowCells[];
+extern const u16 menuMainScrollArrowCells[];
 
 // Menu_Create (0x020bc99c, provisional name): creates the menu: mounts the script and image archives, builds the two views and their item lists and loads the
-// layout named by data_0212716c.
+// layout named by menuUiTextLayoutName.
 void Menu_Create(void *self, void *bufA, s32 bufB, s32 arg5, u16 arg6) {
     MenuWork *menu = (MenuWork *)self;
     void *pictures[3];
@@ -42,16 +42,16 @@ void Menu_Create(void *self, void *bufA, s32 bufB, s32 arg5, u16 arg6) {
     s16 size2[2];
 
     Menu_SetupDisplay();
-    menu->scriptMounted = NarcArchive_Mount(&menu->scriptArchive, data_02127110, (u8 *)bufA) != 0;
-    Rec_setName((u8 *)menu + 0x40500, data_02127114);
-    Rec_setName(menu->sub.resources, data_02127120);
-    menu->imageMounted = NarcArchive_Mount(&menu->imageArchive, data_0212712c, (u8 *)bufB) != 0;
+    menu->scriptMounted = NarcArchive_Mount(&menu->scriptArchive, menuScriptArchiveName, (u8 *)bufA) != 0;
+    Rec_setName((u8 *)menu + 0x40500, menuScriptArcPath);
+    Rec_setName(menu->sub.resources, menuGpArcPath);
+    menu->imageMounted = NarcArchive_Mount(&menu->imageArchive, menuImageArchiveName, (u8 *)bufB) != 0;
     Menu_SetTable(menu, (void *const *)arg5);
-    Menu_InitPool((MenuPool *)menu->soundPool, (s32)Ctrl_lookupEntry((s32)data_02127130));
+    Menu_InitPool((MenuPool *)menu->soundPool, (s32)Ctrl_lookupEntry((s32)menuSoundDataPath));
 
     holder.ptr = menu;
     Menu_SetWord((s32 *)menu->sub.list, (s32)menu);
-    Menu_SetWord18((MenuList *)menu->sub.list, (s32)Ctrl_lookupEntry((s32)data_02127150));
+    Menu_SetWord18((MenuList *)menu->sub.list, (s32)Ctrl_lookupEntry((s32)menuWallpaperPath));
     menu->sub.buffer = (u8 *)menu + 0x370;
     menu->sub.bufferWidth = 0x100;
     menu->sub.bufferHeight = 0x200;
@@ -69,7 +69,7 @@ void Menu_Create(void *self, void *bufA, s32 bufB, s32 arg5, u16 arg6) {
     menu->views[0] = (MenuView *)RectObjLink3_create(&holder);
     pos1[0] = 0xf9;
     pos1[1] = 0x69;
-    RectObjPair_initWithLinks((RectLinkPair *)menu->views[0], &holder, menu->subObjPool, pos1, 0xae, 0xae, data_020deff8);
+    RectObjPair_initWithLinks((RectLinkPair *)menu->views[0], &holder, menu->subObjPool, pos1, 0xae, 0xae, menuSubScrollArrowCells);
     items[0] = menu->titleBar;
     items[1] = menu->views[0];
     menu->subWidgets = RectObjLink2_create(&holder);
@@ -80,7 +80,7 @@ void Menu_Create(void *self, void *bufA, s32 bufB, s32 arg5, u16 arg6) {
     RectObjList_setItems(menu->subWidgets, &holder, items, 2, pos2, size1);
     Menu_LoadManual(menu, arg6);
 
-    NTFileHeader *file = (NTFileHeader *)((NTPGSource *)menu->sub.resources)->load(0x6e747067, (const char *)data_0212716c);
+    NTFileHeader *file = (NTFileHeader *)((NTPGSource *)menu->sub.resources)->load(0x6e747067, (const char *)menuUiTextLayoutName);
     layoutHolder.ptr = menu;
     layoutPtr = &layoutHolder;
     menu->listLayout = LobbyMsgObj_create(layoutPtr);
@@ -98,7 +98,7 @@ void Menu_Create(void *self, void *bufA, s32 bufB, s32 arg5, u16 arg6) {
     menu->views[1] = (MenuView *)RectObjLink3_create(&holder);
     pos3[0] = 0xf9;
     pos3[1] = -13;
-    RectObjPair_initWithLinks((RectLinkPair *)menu->views[1], &holder, menu->mainObjPool, pos3, 0x142, 0xae, data_020deffc);
+    RectObjPair_initWithLinks((RectLinkPair *)menu->views[1], &holder, menu->mainObjPool, pos3, 0x142, 0xae, menuMainScrollArrowCells);
     items2[0] = menu->listCtrl;
     items2[1] = menu->views[1];
     menu->mainWidgets = RectObjLink2_create(&holder);

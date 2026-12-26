@@ -22,7 +22,7 @@ extern "C" void Slots_ClearThreeAt8(void *block);
 // subtask layout, then for each of the four slots (c, d, a, b, in that code order) with an index above -1 loads its
 // data block into screenObjInfo and opens the chunk object of its kind. Finally it clears the two slot tables.
 
-extern void *data_0212c55c;
+extern void *subtaskDataTable;
 
 typedef struct SubtaskObjBlock {
     void *bBase;     // 0x00
@@ -49,7 +49,7 @@ void subTask_init_obj(int a, int b, int c, int d) {
     *dispcnt = *dispcnt & 0xffcfffef;
     blk = (SubtaskObjBlock *)screenObjInfo;
     if (c > -1) {
-        blk->cBase = (void *)((u8 *)data_0212c55c + _get_subtask_data(c));
+        blk->cBase = (void *)((u8 *)subtaskDataTable + _get_subtask_data(c));
         size = _get_subtask_data_size(c);
         mem = EL_GetGlobalAdr(size, 0x20);
         MI_CpuCopy8(blk->cBase, mem, size);
@@ -58,7 +58,7 @@ void subTask_init_obj(int a, int b, int c, int d) {
         ResChunk_OpenKBEC(blk->cBase, &blk->cObj);
     }
     if (d > -1) {
-        blk->dBase = (void *)((u8 *)data_0212c55c + _get_subtask_data(d));
+        blk->dBase = (void *)((u8 *)subtaskDataTable + _get_subtask_data(d));
         size = _get_subtask_data_size(d);
         mem = EL_GetGlobalAdr(size, 0x20);
         MI_CpuCopy8(blk->dBase, mem, size);
@@ -67,7 +67,7 @@ void subTask_init_obj(int a, int b, int c, int d) {
         Menu_ForwardC2cb4(blk->dBase, &blk->dObj);
     }
     if (a > -1) {
-        blk->aBase = (void *)((u8 *)data_0212c55c + _get_subtask_data(a));
+        blk->aBase = (void *)((u8 *)subtaskDataTable + _get_subtask_data(a));
         size = _get_subtask_data_size(a);
         mem = EL_GetGlobalAdr(size, 0x20);
         MI_CpuCopy8(blk->aBase, mem, size);
@@ -79,7 +79,7 @@ void subTask_init_obj(int a, int b, int c, int d) {
         subTaskSendObjChar(aObj->ptr, 0, aObj->size);
     }
     if (b > -1) {
-        blk->bBase = (void *)((u8 *)data_0212c55c + _get_subtask_data(b));
+        blk->bBase = (void *)((u8 *)subtaskDataTable + _get_subtask_data(b));
         size = _get_subtask_data_size(b);
         mem = EL_GetGlobalAdr(size, 0x20);
         MI_CpuCopy8(blk->bBase, mem, size);
