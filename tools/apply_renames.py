@@ -19,6 +19,7 @@ SYMBOLS = [CONFIG / "symbols.txt", CONFIG / "itcm/symbols.txt", CONFIG / "dtcm/s
 LCF = CONFIG / "linker_symbols.lcf"
 OTHER_CONFIG = [LCF, CONFIG / "function_sections.json", CONFIG / "arm9i_thumb_imports.json"]
 WORD = re.compile(r"[A-Za-z_]\w*")
+INCLUDE = re.compile(r"[ \t]*#[ \t]*include\b")
 COMMENT = re.compile(r"//[^\n]*|/\*.*?\*/", re.S)
 
 
@@ -45,7 +46,8 @@ def read_pairs(path):
 
 
 def renamer(pairs):
-    """Function that applies the renames to a text, to whole identifiers and inside mangled names."""
+    """Function that applies the renames to a text, to whole identifiers and inside mangled names. The file names of
+    #include lines stay: renaming a symbol does not rename the header called after it."""
     by_length = {f"{len(old)}{old}": f"{len(new)}{new}" for old, new in pairs.items()}
     embedded = re.compile(r"(?<!\d)(?:" + "|".join(map(re.escape, by_length)) + ")") if pairs else None
 
@@ -54,7 +56,7 @@ def renamer(pairs):
         if w in pairs:
             return pairs[w]
         return embedded.sub(lambda e: by_length[e.group(0)], w) if embedded and w.startswith("_Z") else w
-    return lambda text: WORD.sub(word, text)
+    return lambda text: "".join(line if INCLUDE.match(line) else WORD.sub(word, line) for line in text.splitlines(True))
 
 
 def source_files(wip):

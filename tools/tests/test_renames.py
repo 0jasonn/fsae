@@ -27,6 +27,8 @@ class ApplyRenamesTest(unittest.TestCase):
         self.assertEqual(rename("    bl _Z13func_02083d18P9OBJ_WORK_ii ; func_02083d18"),
                          "    bl _Z8MoveBackP9OBJ_WORK_ii ; MoveBack")
         self.assertEqual(rename("data_02000000[1] data_020000001 xdata_02000000"), "gFoo[1] data_020000001 xdata_02000000")
+        header = '#include "engine/data_02000000.h"\n'  # the header keeps its file name
+        self.assertEqual(rename(header + "data_02000000 = 1;\n"), header + "gFoo = 1;\n")
 
 
 class RenameFieldTest(unittest.TestCase):
