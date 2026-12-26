@@ -3,32 +3,13 @@
 
 #include "engine/functions.h"
 #include "knife/message/knife_canvas.h"
+#include "knife/message/text_tokenizer.h"
+#include "knife/message/tcl_layout.h"
 
 namespace Knife {
 namespace Message {
 
-// Voice of a speech tag (values not known yet)
-typedef enum Voice { VOICE_0, VOICE_1, VOICE_2, VOICE_3 } Voice;
-
-// Language of the message text (values not known yet; the game-over character table is indexed by 5 to 7)
-typedef enum Language { LANGUAGE_0, LANGUAGE_1, LANGUAGE_2, LANGUAGE_3, LANGUAGE_4, LANGUAGE_5, LANGUAGE_6, LANGUAGE_7 } Language;
-
-// Scene block pointed to by MessageTextRender::sceneInfo (+0x38). Only the bytes the tag handlers use are named.
-typedef struct MessageSceneInfo {
-    u8 unk_00[0x0d];
-    u8 voice;      // 0x0d: voice set by the speech tag
-    u8 unk_0e[0x25 - 0x0e];
-    u8 openMode;     // 0x25: 2 keeps a waiting message from closing in two steps
-    u8 unk_26[0xd1 - 0x26];
-    u8 waitMode;   // 0xd1: set to 2 or 6 by the sync tag and at the end of the message
-    u8 unk_d2[0xd6 - 0xd2];
-    u8 waitFlag;   // 0xd6: set by the wait tag when the value is 0xff
-    u8 unk_d7;
-    u8 colorReset; // 0xd8: cleared by the colour tag
-    u8 unk_d9[3];
-    u8 stepTimer;   // 0xdc
-    u8 waitCount;  // 0xdd: value of the wait tag
-} MessageSceneInfo;
+struct KNIFE_MSGSYS;
 
 // Text renderer of the message window (Knife::Message::MessageTextRender). Only the fields the
 // functions matched so far use are named; the rest is kept as bytes.
@@ -50,14 +31,14 @@ public:
     u8 unk_00[0x04];
     s16 offsetX;   // 0x04
     s16 offsetY;   // 0x06
-    u8 buffer[0x04];
+    void *buffer;  // 0x08: the buffer the text is drawn into
     NNSG2dCharCanvas canvas; // 0x0c: the text canvas (pBits, width and height in cells, colour depth)
-    u8 unk_24[0x34 - 0x24];
-    s8 lineHeight; // read with ldrsb
+    TclLayoutDrawer drawer; // 0x24: draws strings into the canvas
+    s8 lineHeight; // 0x34: read with ldrsb
     u8 glyphOffsetY;
     u8 textDrawn;
     u8 unk_37;
-    MessageSceneInfo *sceneInfo; // 0x38
+    KNIFE_MSGSYS *sceneInfo; // 0x38: the message box this renderer belongs to
 };
 
 }

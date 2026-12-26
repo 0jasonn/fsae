@@ -12,14 +12,14 @@ void Knife_Message_MessageTextRender_onReadPictTag(Knife::Message::MessageTextRe
     KNIFE_MSGSYS *msg;
 
     if (pictogram == 0x1c) {
-        Knife_msgFrameDma((KNIFE_MSGSYS *)self->sceneInfo, 0);
+        Knife_msgFrameDma(self->sceneInfo, 0);
         return;
     }
     cell = ((packed & 0xc0) << 6) | 0x400 | (packed & 0x3f);
-    msg = (KNIFE_MSGSYS *)self->sceneInfo;
+    msg = self->sceneInfo;
     msg->savedPalette = msg->palletBits | 0x80;
-    Knife_palletChange((KNIFE_MSGSYS *)self->sceneInfo, (u8)(((cell & 0xf000) >> 8) | 0x81));
-    ((KNIFE_MSGSYS *)self->sceneInfo)->isCharDrawn = 0;
+    Knife_palletChange(self->sceneInfo, (u8)(((cell & 0xf000) >> 8) | 0x81));
+    self->sceneInfo->isCharDrawn = 0;
     alt = (gameState.themeNo == 1 || gameState.themeNo == 4);
     if (alt) {
         sheet = KnifeApp_getZeldaResource_08ddcc(KnifeApp_getInstance(), 0x286);
@@ -41,10 +41,10 @@ void Knife_Message_MessageTextRender_onReadButtonTag(Knife::Message::MessageText
     KNIFE_MSGSYS *msg;
 
     cell = ((packed & 0xc0) << 6) | 0x400 | (packed & 0x3f);
-    msg = (KNIFE_MSGSYS *)self->sceneInfo;
+    msg = self->sceneInfo;
     msg->savedPalette = msg->palletBits | 0x80;
-    Knife_palletChange((KNIFE_MSGSYS *)self->sceneInfo, (u8)(((cell & 0xf000) >> 8) | 0x81));
-    ((KNIFE_MSGSYS *)self->sceneInfo)->isCharDrawn = 0;
+    Knife_palletChange(self->sceneInfo, (u8)(((cell & 0xf000) >> 8) | 0x81));
+    self->sceneInfo->isCharDrawn = 0;
     alt = (gameState.themeNo == 1 || gameState.themeNo == 4);
     if (alt) {
         sheet = KnifeApp_getZeldaResource_08ddcc(KnifeApp_getInstance(), 0x286);

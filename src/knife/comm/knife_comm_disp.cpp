@@ -36,18 +36,18 @@ void knife_commDispInit(KNIFE_MSGSYS *msg) {
         Knife_Message_MessageTextRender_initWithCanvas(msg->renderer, (void *)msgCharBuffer,
                                                        (void *)(pauseDialogBuffer + ((slot->tileY * 0x20 + 0x22) * 2)), 0x3090,
                                                        0, 0, frameSize, 0x20);
-        ((Knife::Message::MessageTextRender *)msg->renderer)->setSceneInfo(msg);
-        ((Knife::Message::MessageTextRender *)msg->renderer)->setField35(2);
-        ((Knife::Message::MessageTextRender *)msg->renderer)->setField34(0x10);
-        msg->renderer->canvasOps->clear(&msg->renderer->canvas, 0xf);
+        msg->renderer->setSceneInfo(msg);
+        msg->renderer->setField35(2);
+        msg->renderer->setField34(0x10);
+        msg->renderer->canvas.operations->clear(&msg->renderer->canvas, 0xf);
         knife_msgLineChange(msg, 0);
         msgId = messageRequest.msgId;
     } else {
         Knife_Message_MessageTextRender_initWithCanvas(msg->renderer, (void *)0x6014bc0, (void *)((u8 *)pauseDialogBuffer + 0x5c0), 0x305e,
                                                        0, 0, 0xa8, 0x10);
-        ((Knife::Message::MessageTextRender *)msg->renderer)->setSceneInfo(msg);
-        ((Knife::Message::MessageTextRender *)msg->renderer)->setField35(2);
-        msg->renderer->canvasOps->clear(&msg->renderer->canvas, 0xf);
+        msg->renderer->setSceneInfo(msg);
+        msg->renderer->setField35(2);
+        msg->renderer->canvas.operations->clear(&msg->renderer->canvas, 0xf);
         Knife_palletChange(msg, 0x71);
         msgId = msg->msgId;
     }
@@ -74,30 +74,12 @@ extern "C" void knife_commDispMove(KNIFE_MSGSYS *msg);
 extern u8 localPlayerIndex[];
 extern const s8 textSpeedStepTable[]; // step table of the text speed, indexed by the low nibble of speedSetting
 
-// Knife::Message::Token as the move function calls it: slot 2 gives the number of parts, slot 5 analyzes one part
-class MsgToken {
-public:
-    virtual void dtorSlot(void);
-    virtual void deletingDtorSlot(void);
-    virtual s32 getLength(void) const;
-    virtual BOOL isEOL(void) const;
-    virtual BOOL getText(void *out) const;
-    virtual void analyze(void *analyzer, int index) const;
-};
-
-// Token list of the message tokenizer (TextTokenizer: the list at +0x20, its count at +0x24)
-typedef struct MsgTokenList {
-    u8 unk_00[0x20];
-    MsgToken **tokens; // 0x20
-    s32 count;         // 0x24
-} MsgTokenList;
-
 // Moves the message text. The accumulator moveAccum is reduced by the speed (1, 2 or 5), then the steps of the speed
 // setting are added until it is positive; that many steps run, and each analyzes one part of the token list.
 void knife_commDispMove(KNIFE_MSGSYS *msg) {
     s16 steps;
-    MsgTokenList *tokenList;
-    MsgToken *token;
+    Knife::Message::TextTokenizer *tokenList;
+    Knife::Message::Token *token;
     void *instance;
     u8 playerIndex;
     u8 speed;
@@ -140,27 +122,27 @@ void knife_commDispMove(KNIFE_MSGSYS *msg) {
         msg->moveAccum += textSpeedStepTable[msg->speedSetting];
     } while (msg->moveAccum <= 0);
 
-    ((Knife::Message::MessageTextRender *)msg->renderer)->clearField36();
+    msg->renderer->clearField36();
     speed = 2;
     do {
-        tokenList = (MsgTokenList *)msg->tokenizer;
-        if (msg->tokenIndex == tokenList->count) {
+        tokenList = msg->tokenizer;
+        if (msg->tokenIndex == tokenList->tokenCount) {
             return;
         }
         token = tokenList->tokens[msg->tokenIndex];
         if (token->getLength() != 0) {
-            token->analyze(msg->renderer, msg->tokenSub);
+            token->analyze((Knife::Message::ITokenAnalyzer *)msg->renderer, msg->tokenSub);
             msg->tokenSub = msg->tokenSub + 1;
             if (msg->tokenSub == token->getLength()) {
                 msg->tokenSub = 0;
                 msg->tokenIndex = msg->tokenIndex + 1;
             }
         } else {
-            token->analyze(msg->renderer, 0);
+            token->analyze((Knife::Message::ITokenAnalyzer *)msg->renderer, 0);
             msg->tokenSub = 0;
             msg->tokenIndex = msg->tokenIndex + 1;
         }
-        if (((Knife::Message::MessageTextRender *)msg->renderer)->getField36() == 0) {
+        if (msg->renderer->getField36() == 0) {
             return;
         }
         if (msg->waitCount != 0 || msg->waitTimer != 0) {
@@ -285,8 +267,8 @@ void knife_commDispRoll(KNIFE_MSGSYS *msg) {
         if (msg->lineQueue[0] != 0) {
             return;
         }
-        msg->renderer->canvasOps->clear(&msg->renderer->canvas, 0xf);
-        ((Knife::Message::MessageTextRender *)msg->renderer)->setOffset(0, 0);
+        msg->renderer->canvas.operations->clear(&msg->renderer->canvas, 0xf);
+        msg->renderer->setOffset(0, 0);
     } else {
         if (msg->lineQueue[2] == 0) {
             knife_msgLineChange(msg, 2);

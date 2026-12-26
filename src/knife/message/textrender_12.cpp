@@ -24,15 +24,15 @@ s32 TextRenderer::getNumberOfTokens(void) const {
     if (tokenList != NULL) {
         return tokenListCount;
     }
-    return *(s32 *)(tokenizer + 0x24);
+    return tokenizer.tokenCount;
 }
 
 // TextRenderer::getToken(int) const (0x020a5354): the token at index of the token list, or of the tokenizer
-void *TextRenderer::getToken(s32 index) const {
+Token *TextRenderer::getToken(s32 index) const {
     if (tokenList != NULL) {
-        return ((void **)tokenList)[index];
+        return (Token *)tokenList[index];
     }
-    return ((void **)*(void **)(tokenizer + 0x20))[index];
+    return tokenizer.tokens[index];
 }
 
 // TextRenderer::resetContext() (0x020a536c): clears the counters of the current context

@@ -4,22 +4,10 @@
 #include "knife/message/rtinfo.h"
 #include "knife/message/pictogram.h"
 #include "engine/gz_memory.h"
+#include "knife/message/message_classes.h"
 
 namespace Knife {
 namespace Message {
-
-// Text renderer (see knife/message/textrender.h for the full layout): the fields set by SetupTextRenderer
-class TextRenderer {
-public:
-    BOOL initialize(u32 poolSize);
-    void setScreenBuffer(void *buffer, bool isObj, s32 index);
-
-    u8 unk_00[0x50];
-    s32 sceneArgs[4];  // 0x50
-    u8 unk_60[0x98 - 0x60];
-    s32 charSpacing;
-    s32 lineSpacing;
-};
 
 s32 i_InitRenderTarget(int index, RenderTarget *target, const TextRenderSceneInfo *info, Language language);
 s32 SetupTextRenderer(const TextRenderSceneInfo *info, Language language, IExTextGetter *getter);
@@ -34,7 +22,6 @@ typedef struct PictOamPair {
 } PictOamPair;
 extern const PictOamPair textRender_pictogramOamBuffers;
 
-extern Knife::Message::TextRenderer messageTextRenderer;
 extern Knife::Message::PictogramRenderer subPictogramRenderer;
 
 void Knife_Message_CleanupTextRenderer(void); // C++ linkage

@@ -21,10 +21,10 @@ static inline void uiObjectSetPixelY(UIObject *o, s32 y) { o->pos.y = y << 12; }
 static inline void addTextPaneOam(FileSelUIViewCtrl *ctrl, s32 pane) {
     u8 *cellBase;
     u32 cellIndex;
-    TextRenderTarget *target = (TextRenderTarget *)Knife_Message_GetRenderTarget(pane);
-    cellIndex = target->cellIndex;
-    cellBase = target->oamBase;
-    s32 objCount = ((Knife::Message::RenderTarget *)target)->getNumberOfUsingOBJ();
+    Knife::Message::RenderTarget *target = (Knife::Message::RenderTarget *)Knife_Message_GetRenderTarget(pane);
+    cellIndex = target->firstOamIndex;
+    cellBase = (u8 *)target->oamBase;
+    s32 objCount = target->getNumberOfUsingOBJ();
     fileSelUIViewCtrl_addOamEntry_0ad9a4(ctrl, cellBase + (cellIndex << 3), objCount);
 }
 // groupSelectUIView::update() (0x020b0014): state machine of the room list (see groupSelectUIView::state): slide in,

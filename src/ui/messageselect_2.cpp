@@ -9,22 +9,10 @@
 //   MessageSelect update (0x020a18c4)
 
 
-// Selection dialog (Knife::Message::selectionDialog) as MessageSelect update sees it
-typedef struct KnifeSelectMenu {
-    u8 state;      // 0x00: 0 idle, 1 counting down, 2 waiting for a key, 3 choice made
-    u8 unk_01;
-    u8 delayTimer;     // 0x02: count-down of state 1
-    u8 count;      // 0x03: number of entries
-    s8 selected;   // 0x04: selected entry
-    u8 unk_05;
-    u8 result;     // 0x06: the choice
-    s8 visible;    // 0x07: 1 while the dialog is shown
-} KnifeSelectMenu;
-
 // MessageSelect update (0x020a18c4): reads the keys (the player's own in a wireless session), moves the state on and
 // the selection with the up and down keys, and plays the cursor sound when the selection changes
 void Knife_Message_MessageSelect_update(void *self) {
-    KnifeSelectMenu *menu = (KnifeSelectMenu *)self;
+    KnifeMessageSelect *menu = (KnifeMessageSelect *)self;
     u16 keys;
     u8 oldSelected;
     void *app;
@@ -40,8 +28,8 @@ void Knife_Message_MessageSelect_update(void *self) {
     case 0:
         return;
     case 1:
-        menu->delayTimer--;
-        if (menu->delayTimer == 0) {
+        menu->inputDelay--;
+        if (menu->inputDelay == 0) {
             menu->state = 2;
         }
         break;

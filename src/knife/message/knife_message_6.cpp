@@ -1,6 +1,7 @@
 #include "engine/functions.h"
 #include "global.h"
 #include "knife/message/knife_message.h"
+#include "ui/message.h"
 
 // Functions in this file (original names from the debug build):
 

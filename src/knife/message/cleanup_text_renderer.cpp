@@ -1,7 +1,6 @@
 #include "knife/message/rtinfo.h"
 #include "knife/message/textrender.h"
 #include "knife/message/rendertarget_api.h"
-extern Knife::Message::TextRenderer messageTextRenderer;
 // Render-target elements occupy 0x68 bytes. The first vtable slot destroys one
 // element without freeing the array that owns it.
 struct TargetView {

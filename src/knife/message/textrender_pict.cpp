@@ -14,7 +14,7 @@ void Knife_Message_TextRender_onReadPictTag(KnifeTextRender *self, s32 pictogram
     } else {
         sheet = KnifeApp_getZeldaResource_08ddcc(KnifeApp_getInstance(), 0x1be);
     }
-    IconToCanvas(sheet + (((u32)cell << 24) >> 17), (const NNSG2dCharCanvas *)((u8 *)self + 4), self->startX, self->posY + self->offsetY);
+    IconToCanvas(sheet + (((u32)cell << 24) >> 17), &self->canvas, self->startX, self->posY + self->offsetY);
     self->startX = self->startX + 0x10;
 }
 
@@ -41,11 +41,11 @@ void Knife_Message_TextRender_onReadButtonTag(KnifeTextRender *self, s32 button)
     if (button == 4) {
         cell = 0x22;
     }
-    IconToCanvas(sheet + (((u32)cell << 24) >> 17), (const NNSG2dCharCanvas *)((u8 *)self + 4), self->startX, self->posY + self->offsetY);
+    IconToCanvas(sheet + (((u32)cell << 24) >> 17), &self->canvas, self->startX, self->posY + self->offsetY);
     if (self->startX > 0) {
         self->startX = (self->startX + 7) & 0xf8;
     }
-    map = (u16 *)(*(u8 **)((u8 *)self + 0x2c) + (((self->posY / 8) * 0x20 + self->startX / 8) << 1));
+    map = (u16 *)(self->screenBuffer + (((self->posY / 8) * 0x20 + self->startX / 8) << 1));
     for (row = 0; row < 2; row++) {
         map[row * 0x20] = (map[row * 0x20] & 0xfff) | (self->palette << 12);
         map[row * 0x20 + 1] = (map[row * 0x20 + 1] & 0xfff) | (self->palette << 12);

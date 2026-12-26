@@ -9,7 +9,7 @@ extern "C" void Knife_Message_TextRender_drawText(KnifeTextRender *self, const c
     u32 length = Str_Length((const u8 *)text);
     Codec_BytesToWide(buf, text, length);
     TclLayoutStep step = {0,0};
-    TclLayoutDrawer *drawer = (TclLayoutDrawer *)((u8 *)self + 0x1c);
+    TclLayoutDrawer *drawer = &self->drawer;
     TclFontRef *font = (TclFontRef *)drawer->source->data;
     switch (font->info->direction) {
     case 0: case 7: step.dx = 1; break;

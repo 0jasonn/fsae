@@ -21,7 +21,7 @@ int msgInit(void) {
     msg->state = 2;
     Knife_msgFrameDma(msg, msg->frameBank);
     statusUpdate((MSG_STATUS)one);
-    msg->renderer = (struct MsgRendererView *)((u8 *)KnifeApp_getInstance() + 0x108);
+    msg->renderer = (Knife::Message::MessageTextRender *)((u8 *)KnifeApp_getInstance() + 0x108);
     msg->tokenizer = (Knife::Message::TextTokenizer *)((u8 *)KnifeApp_getInstance() + 0x44);
     Knife_palletChange(msg, 0x71);
     guardFlags = *(u32 *)(msgWindowSerial + 4);

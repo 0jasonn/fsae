@@ -9,7 +9,6 @@
 #include "sdk/runtime/cxx_exception.h"
 using Knife::Message::Knife_Message_TextRenderer_TextRenderer;
 using Knife::Message::Knife_Message_TextRenderer_dtor_TextRenderer_0a4f80;
-extern Knife::Message::TextRenderer messageTextRenderer;
 extern "C" ChainNode messageTextRenderer_dtorNode;
 extern "C" ChainNode pictogramRenderers_dtorNode;
 extern "C" void __sinit_020df3e0(void) {

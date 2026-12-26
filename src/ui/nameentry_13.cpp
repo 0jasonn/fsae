@@ -44,8 +44,8 @@ UIPos2 nameEntryUIView_getPosFromSelIndex(void *self) {
         pos.y = *(s32 *)(nameEntryTabPosY + idx * 8) + 8;
     } else {
         idx = (s16)*(s16 *)(obj + 0x4a) + 6;
-        pos.x = *(s32 *)(nameEntryTextTargets + 0x10 + idx * 0x34) * 8 + 6;
-        pos.y = *(s32 *)(nameEntryTextTargets + 0x14 + idx * 0x34) * 8 + 6;
+        pos.x = nameEntryTextTargets[idx].column * 8 + 6;
+        pos.y = nameEntryTextTargets[idx].row * 8 + 6;
     }
     return pos;
 }
@@ -53,13 +53,13 @@ UIPos2 nameEntryUIView_getPosFromSelIndex(void *self) {
 // nameEntryUIView::getPosFromNameIndex (0x020ae8c0): screen position of the name entry at the index in offset 0x42
 UIPos2 nameEntryUIView_getPosFromNameIndex(void *self) {
     u8 *obj;
-    u8 *item;
+    UIViewTextTarget *item;
     UIPos2 pos;
 
     obj = (u8 *)self;
-    item = nameEntryTextTargets + (s32)(s8)obj[0x42] * 0x34;
-    pos.x = *(s32 *)(item + 0x10) * 8 + 8;
-    pos.y = *(s32 *)(item + 0x14) * 8 + 8;
+    item = &nameEntryTextTargets[(s8)obj[0x42]];
+    pos.x = item->column * 8 + 8;
+    pos.y = item->row * 8 + 8;
     return pos;
 }
 
@@ -71,7 +71,7 @@ u16 nameEntryUIView_getTextFromIndex(void *self, s32 index) {
     const void *table;
 
     obj = (u8 *)self;
-    id = *(s32 *)(nameEntryTextTargets + index * 0x34) - 0x2328;
+    id = nameEntryTextTargets[index].msgId - 0x2328;
     if (index < 6) {
         return *(u16 *)(obj + 0x34 + index * 2);
     }

@@ -16,15 +16,15 @@ void Knife_Message_TextRender_setupFromMsgScrn(KnifeTextRender *self, const Text
     self->offsetY = 0;
     self->colorMapIndex = info->colorMapIndex;
     self->selectCount = 0;
-    *(u8 **)((u8 *)self + 0x2c) = info->screenBuffer;
+    self->screenBuffer = info->screenBuffer;
     self->palette = info->palette;
     charInfo = info->charInfo;
-    Record_InitTable((u8 *)self + 4, info->charBase, width, height, 4);
+    Record_InitTable(&self->canvas, info->charBase, width, height, 4);
     font = KnifeApp_getField20Address(KnifeApp_getInstance());
-    *(void **)((u8 *)self + 0x1c) = (u8 *)self + 4;
-    *(void **)((u8 *)self + 0x20) = font;
-    *(u32 *)((u8 *)self + 0x24) = 1;
-    *(u32 *)((u8 *)self + 0x28) = 1;
+    self->drawer.renderer = &self->canvas;
+    self->drawer.source = (TclTextSource *)font;
+    self->drawer.charSpacing = 1;
+    self->drawer.lineSpacing = 1;
     TileMap_FillSequential(info->screenBuffer, width, height, 0, 0, 0x20, charInfo & 0x3ff, charInfo >> 12);
     Knife_Message_TextRender_setup(self);
 }
@@ -41,7 +41,7 @@ void Knife_Message_TextRender_setupCanvas(KnifeTextRender *self, const TextRende
     KnifeTextLengthAnalyzer analyzer;
 
     self->colorMapIndex = info->colorMapIndex;
-    *(u8 **)((u8 *)self + 0x2c) = info->screenBuffer;
+    self->screenBuffer = info->screenBuffer;
     self->selectCount = 0;
     if (info->centered != 0) {
         Knife_Message_TextRender_setField83(self, 1);
@@ -54,12 +54,12 @@ void Knife_Message_TextRender_setupCanvas(KnifeTextRender *self, const TextRende
     Knife_Message_TextRender_setCenteringParam(self, analyzer.lineIndex, analyzer.counts);
     width = (u32)info->widthPx >> 3;
     height = info->heightCells;
-    Record_InitTable((u8 *)self + 4, info->charBase, width, height, 4);
+    Record_InitTable(&self->canvas, info->charBase, width, height, 4);
     font = KnifeApp_getField20Address(KnifeApp_getInstance());
-    *(void **)((u8 *)self + 0x1c) = (u8 *)self + 4;
-    *(void **)((u8 *)self + 0x20) = font;
-    *(u32 *)((u8 *)self + 0x24) = 1;
-    *(u32 *)((u8 *)self + 0x28) = 1;
+    self->drawer.renderer = &self->canvas;
+    self->drawer.source = (TclTextSource *)font;
+    self->drawer.charSpacing = 1;
+    self->drawer.lineSpacing = 1;
     TileMap_FillSequential(info->screenBuffer, width, height, 0, 0, 0x20, first, palette);
     Knife_Message_TextRender_setup(self);
 }

@@ -9,16 +9,16 @@
 
 // groupSelectUIView::writeOamBuffer (0x020b0a6c): writes the OAM cells of the two panes of a room at its position
 void groupSelectUIView::writeOamBuffer(RoomInfo *room, s32 index) {
-    TextRenderTarget *target;
+    Knife::Message::RenderTarget *target;
     UIObject *obj;
 
-    target = (TextRenderTarget *)Knife_Message_GetRenderTarget(room->paneNo);
+    target = (Knife::Message::RenderTarget *)Knife_Message_GetRenderTarget(room->paneNo);
     obj = &fileSelUIObjects[room->uiIndex];
-    NNS_G2dArrangeOBJ2DRect(target->oamBase + (target->cellIndex << 3), target->widthCells, target->heightCells,
+    NNS_G2dArrangeOBJ2DRect(target->oamBase + target->firstOamIndex, target->widthCells, target->heightCells,
                   ((s32 *)groupSelRoomTextLayout)[0] + (obj->pos.x >> 12), ((s32 *)groupSelRoomTextLayout)[1] + (obj->pos.y >> 12), 0, target->charOffset);
-    target = (TextRenderTarget *)Knife_Message_GetRenderTarget(room->paneNo + 1);
+    target = (Knife::Message::RenderTarget *)Knife_Message_GetRenderTarget(room->paneNo + 1);
     obj = &fileSelUIObjects[room->uiIndex];
-    NNS_G2dArrangeOBJ2DRect(target->oamBase + (target->cellIndex << 3), target->widthCells, target->heightCells,
+    NNS_G2dArrangeOBJ2DRect(target->oamBase + target->firstOamIndex, target->widthCells, target->heightCells,
                   ((s32 *)groupSelRoomTextLayout)[2] + (obj->pos.x >> 12), ((s32 *)groupSelRoomTextLayout)[3] + (obj->pos.y >> 12), 0, target->charOffset);
 }
 

@@ -3,6 +3,7 @@
 #include "knife/message/knife_message.h"
 #include "types.h"
 #include "knife/message/knife_message_layout.h"
+#include "ui/message.h"
 
 // Functions in this file (original names from the debug build):
 //   MessageTextRender::onReadBlankTag (0x020a0dac)
@@ -31,7 +32,7 @@ void Knife_Message_MessageTextRender_onReadSizeTag(void) {
 
 // Functions in this file (original names from the debug build):
 //   Knife::Message::MessageTextRender::onReadColorTag (0x020a0dcc). changePalette (0x020a0dfc) follows in message_change_palette.cpp.
-// The method is not declared in game/knife_message.h yet, so it is written with C linkage taking the object first.
+// The method is not declared in knife/message/knife_message.h yet, so it is written with C linkage taking the object first.
 
 using Knife::Message::MessageTextRender;
 
@@ -44,6 +45,6 @@ void Knife_Message_MessageTextRender_onReadColorTag(MessageTextRender *self, s32
 
     index = msgColorTypeIndexTable[colorType];
     palette = msgColorPaletteTable[index];
-    ((KnifeMsgSceneLayout *)self->sceneInfo)->colorReset = 0;
+    self->sceneInfo->savedPalette = 0;
     Knife_Message_MessageTextRender_changePalette(self, palette);
 }

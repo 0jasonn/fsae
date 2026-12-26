@@ -8,21 +8,6 @@
 #include "ui/modeselui_view.h"
 #include "ui/file_selection_buffers.h"
 
-// One text target of a UI view (0x34 bytes): where the text is drawn in the cell buffer
-typedef struct UIViewTextTarget {
-    s32 msgId;       // 0x00
-    u8 unk_04[4];
-    u8 *cellBase;    // 0x08: cell buffer + cellIndex * 0x20
-    s32 cellIndex;   // 0x0c
-    s32 column;      // 0x10: first column of the text (cells)
-    s32 row;         // 0x14
-    s32 height;      // 0x18
-    u8 unk_1c[8];
-    s16 offsetX;     // 0x24: pixel offset inside the first cell
-    s16 offsetY;     // 0x26
-    u8 unk_28[0x0c];
-} UIViewTextTarget;
-
 extern "C" {
 u32 knife_GetFontStrWidth_04c2e0(s32 msgId, u8 flag, void *work);
 void modeSelUIView_setupTextRender(ModeSelUIView *self);

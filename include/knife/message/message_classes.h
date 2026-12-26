@@ -2,8 +2,7 @@
 #define KNIFE_MESSAGE_MESSAGE_CLASSES_H
 
 // Knife::Message classes used by the implementer E units (text renderer, text reader, selection dialog, pictogram).
-// Layouts follow the matched code; only the fields the functions use are named. The types here are file-independent
-// copies: include/game/textrender.h keeps its own partial TextRenderer.
+// Layouts follow the matched code; only the fields the functions use are named.
 
 #include "engine/functions.h"
 #include "knife/message/rendertarget_api.h"
@@ -25,6 +24,9 @@ public:
 // through the second). The tokenizer is embedded at +0x0c.
 class TextRenderer : public IAppInfoGetter, public ITokenAnalyzer {
 public:
+    BOOL initialize(u32 poolSize);                                                      // 0x020a4ff0
+    void finalize(void);                                                                // 0x020a507c
+    void setScreenBuffer(void *buffer, bool isObj, s32 index);                          // 0x020a511c
     s32 renderText(const RenderTarget *target, u32 textId, Language language);          // 0x020a5138
     s32 renderText(const RenderTarget *target, const u16 *str);                         // 0x020a5184
     s32 renderText(const RenderTarget *target, const Text *text);                       // 0x020a51c8
@@ -43,7 +45,7 @@ public:
     TextTokenizer tokenizer;   // 0x0c: 0x3c bytes
     void *pool;                // 0x48: memory pool of the tokenizer
     u32 poolSize;              // 0x4c
-    u8 sceneArgs[0x10];           // 0x50
+    s32 sceneArgs[4];          // 0x50: the arguments of the text on screen (Knife_Message_RedrawText)
     const RenderTarget *target; // 0x60: target of the current analyze
     PictogramRenderer *pictogramRenderers[2]; // 0x64
     void *screenBuffer[8];     // 0x6c
@@ -64,6 +66,8 @@ public:
 
 }
 }
+
+extern Knife::Message::TextRenderer messageTextRenderer;
 
 // Plain functions of the text renderer unit (no original C++ name in the debug build)
 extern "C" void Knife_Message_TextRenderer_onReadWaitTag(Knife::Message::TextRenderer *self);

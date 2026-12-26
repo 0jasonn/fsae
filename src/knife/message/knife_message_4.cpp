@@ -1,6 +1,7 @@
 #include "engine/functions.h"
 #include "global.h"
 #include "knife/message/knife_message.h"
+#include "ui/message.h"
 
 // Functions in this file (original names from the debug build, or guessed where the debug build has none):
 //   MessageTextRender::onReadWaitTag (0x020a0814), setOffset (0x020a082c), onReadAutoTag (0x020a0838)

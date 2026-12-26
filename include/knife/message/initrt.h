@@ -2,18 +2,10 @@
 #define KNIFE_MESSAGE_INITRT_H
 
 #include "knife/message/rtinfo.h"
+#include "knife/message/message_classes.h"
 
 namespace Knife {
 namespace Message {
-
-class TextRenderer {
-public:
-    u8 unk_00[0x50];
-    s32 sceneArgs[4]; // 0x50
-
-    s32 renderText(const RenderTarget *target, u32 textId, Language language);
-    s32 renderText(const RenderTarget *target, const Text *text);
-};
 
 s32 i_InitRenderTarget(int index, RenderTarget *target, const TextRenderSceneInfo *info, Language language);
 
@@ -25,7 +17,5 @@ void Knife_Message_TextRenderer_setField50_54(Knife::Message::RenderTarget *self
 void Knife_Message_TextRenderer_setField58(Knife::Message::RenderTarget *self, s32 value);
 s32 Knife_Message_i_IsExText(u32 textId);
 }
-
-extern Knife::Message::TextRenderer messageTextRenderer;
 
 #endif

@@ -32,17 +32,6 @@ typedef struct NameEntryUIViewCtrl {
     u16 selIndex;
 } NameEntryUIViewCtrl;
 
-// One of the 0x47 entries of nameEntryTextTargets (0x34 bytes each)
-typedef struct NameEntryItem {
-    u8 unk_00[8];
-    void *cellBase;
-    s32 cellIndex;
-    u8 unk_10[8];
-    s32 height;
-    s32 unk1c;
-    u8 unk_20[0x34 - 0x20];
-} NameEntryItem;
-
 extern "C" s32 nameEntryUIView_getText(void *self, KnifeMsgText *out, u32 index, s32 language);
 extern "C" void nameEntryUIView_initialize(NameEntryUIViewCtrl *self);
 
@@ -77,7 +66,7 @@ void nameEntryUIView_initialize(NameEntryUIViewCtrl *self) {
     u32 i;
     u8 *el;
     u32 value;
-    NameEntryItem *item;
+    UIViewTextTarget *item;
 
     basedUIView_initialize((basedUIView *)self);
     self->base.viewId = 5;
@@ -89,10 +78,10 @@ void nameEntryUIView_initialize(NameEntryUIViewCtrl *self) {
     off = 0;
     for (i = 0; i < 0x47; i++) {
         value = off + 0x240;
-        item = (NameEntryItem *)(nameEntryTextTargets + i * 0x34);
+        item = &nameEntryTextTargets[i];
         item->cellIndex = value;
         item->height = 2;
-        item->unk1c = 2;
+        item->unk_1c = 2;
         item->cellBase = el + (value << 5);
         off += 4;
     }

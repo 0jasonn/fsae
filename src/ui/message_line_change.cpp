@@ -1,5 +1,3 @@
-// Needs MessageTextRender::setOffset declared (long, long): this local copy of knife/message/knife_message.h changes
-// only that prototype (see the O2 report).
 #include "knife/message/knife_message.h"
 #include "engine/functions.h"
 #include "knife/message/knife_message.h"
@@ -20,14 +18,13 @@ void knife_msgLineChange(KNIFE_MSGSYS *msg, s32 lines) {
     } else {
         msg->lineIndex = 0;
     }
-    ((Knife::Message::MessageTextRender *)msg->renderer)->clearCanvasLine(msg->lineIndex * 2, 2, 0xf);
+    msg->renderer->clearCanvasLine(msg->lineIndex * 2, 2, 0xf);
     frameColor = msg->lineIndex == 0 ? 0x90 : 0xc8;
     boxWidth = messageRequest.width;
     if (msg->openMode != 2) {
         msg->lineQueue[lines] = frameColor;
         msg->lineQueue[lines + 1] = frameColor + boxWidth;
     }
-    ((Knife::Message::MessageTextRender *)msg->renderer)
-        ->setOffset(0, msg->lineIndex * ((Knife::Message::MessageTextRender *)msg->renderer)->lineHeight);
+    msg->renderer->setOffset(0, msg->lineIndex * msg->renderer->lineHeight);
     Knife_palletChange(msg, msg->palletBits | 0x40);
 }

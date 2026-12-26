@@ -23,9 +23,9 @@ extern "C" void *EL_GetGlobalAdr(u32 offset, u32 size);
 void *Knife_Message_TextRenderer_TextRenderer(void *self) {
     TextRenderer *renderer = (TextRenderer *)self;
 
-    renderer->vtbl = Knife_Message_TextRenderer_vtable;
-    renderer->vtbl2 = Knife_Message_TextRenderer_analyzerVtable;
-    Knife_Message_TextTokenizer_ctor_08e3b4(renderer->tokenizer);
+    *(void **)renderer = Knife_Message_TextRenderer_vtable;
+    *(void **)&(ITokenAnalyzer &)*renderer = Knife_Message_TextRenderer_analyzerVtable;
+    Knife_Message_TextTokenizer_ctor_08e3b4(&renderer->tokenizer);
     renderer->pool = NULL;
     renderer->initialized = 0;
     return self;
@@ -35,10 +35,10 @@ void *Knife_Message_TextRenderer_TextRenderer(void *self) {
 void *Knife_Message_TextRenderer_dtor_TextRenderer_0a4f80(void *self) {
     TextRenderer *renderer = (TextRenderer *)self;
 
-    renderer->vtbl = Knife_Message_TextRenderer_vtable;
-    renderer->vtbl2 = Knife_Message_TextRenderer_analyzerVtable;
+    *(void **)renderer = Knife_Message_TextRenderer_vtable;
+    *(void **)&(ITokenAnalyzer &)*renderer = Knife_Message_TextRenderer_analyzerVtable;
     renderer->finalize();
-    Knife_Message_TextTokenizer_dtor_TextTokenizer_08e3f8(renderer->tokenizer);
+    Knife_Message_TextTokenizer_dtor_TextTokenizer_08e3f8(&renderer->tokenizer);
     return self;
 }
 
@@ -47,10 +47,10 @@ extern "C" void *Knife_Message_TextRenderer_dtor_TextRenderer_0a4fb4(void *self)
 void *Knife_Message_TextRenderer_dtor_TextRenderer_0a4fb4(void *self) {
     TextRenderer *renderer = (TextRenderer *)self;
 
-    renderer->vtbl = Knife_Message_TextRenderer_vtable;
-    renderer->vtbl2 = Knife_Message_TextRenderer_analyzerVtable;
+    *(void **)renderer = Knife_Message_TextRenderer_vtable;
+    *(void **)&(ITokenAnalyzer &)*renderer = Knife_Message_TextRenderer_analyzerVtable;
     renderer->finalize();
-    Knife_Message_TextTokenizer_dtor_TextTokenizer_08e3f8(renderer->tokenizer);
+    Knife_Message_TextTokenizer_dtor_TextTokenizer_08e3f8(&renderer->tokenizer);
     operator delete(self);
     return self;
 }
@@ -71,7 +71,7 @@ BOOL TextRenderer::initialize(u32 size) {
     }
     poolSize = size;
     app = KnifeApp_getInstance();
-    if (Knife_Message_TextTokenizer_initialize(tokenizer, *(void **)((u8 *)app + 0x30), *(u32 *)((u8 *)app + 0x40), pool, poolSize) != 0) {
+    if (Knife_Message_TextTokenizer_initialize(&tokenizer, *(void **)((u8 *)app + 0x30), *(u32 *)((u8 *)app + 0x40), pool, poolSize) != 0) {
         initialized = 1;
         return TRUE;
     }
@@ -81,7 +81,7 @@ BOOL TextRenderer::initialize(u32 size) {
 
 // TextRenderer::finalize() (0x020a507c): frees the pool, clears the buffers and the context
 void TextRenderer::finalize(void) {
-    Knife_Message_TextTokenizer_finalize(tokenizer);
+    Knife_Message_TextTokenizer_finalize(&tokenizer);
     if (pool != NULL) {
         GlobalFree(pool);
         pool = NULL;
@@ -90,8 +90,8 @@ void TextRenderer::finalize(void) {
     MI_CpuFill8(sceneArgs, 0, 0x10);
     MI_CpuFill8(screenBuffer, 0, 0x20);
     target = 0;
-    mainPictogramRenderer = 0;
-    subPictogramRenderer = 0;
+    pictogramRenderers[0] = 0;
+    pictogramRenderers[1] = 0;
     charSpacing = 0;
     lineSpacing = 0;
     tokenList = NULL;

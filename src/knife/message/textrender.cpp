@@ -15,7 +15,7 @@ void Knife_Message_TextRender_setup(void *a) {
     if (self->centered == 0) {
         self->startX = 0;
     } else {
-        self->startX = ((self->widthCells << 3) - self->centering[self->centerIndex]) / 2;
+        self->startX = (((s32)self->canvas.width << 3) - self->centering[self->centerIndex]) / 2;
     }
     self->posY = self->offsetY;
 }
@@ -25,17 +25,6 @@ void Knife_Message_TextRender_setup(void *a) {
 
 extern u8 textRenderCanvas_opsTable[]; // table stored at +0x18 of the renderer
 extern u8 msgGlyphColorMapIndex[]; // word the plain text stores the flag byte into
-// Knife::Message::Text members used here (the class is in engine/text_tokenizer.h, which clashes with the game headers)
-namespace Knife {
-namespace Message {
-class Text {
-public:
-    void clear(void);
-    u32 readFirstCharacter(u32 *out) const;
-};
-}
-}
-
 // Copy of a Knife::Message::Text (three words)
 typedef struct KnifeMsgTextPlain {
     u32 a;
@@ -43,23 +32,9 @@ typedef struct KnifeMsgTextPlain {
     u32 c;
 } KnifeMsgTextPlain;
 
-// Text renderer fields used by onReadPlainText
-typedef struct KnifeTextRenderPlain {
-    u8 unk_00[0x04];
-    u8 sub[0x14];       // 0x04: object passed to NNS_G2dCharCanvasDrawChar
-    void *table;        // 0x18: set to textRenderCanvas_opsTable
-    u8 unk_1c[0x30 - 0x1c];
-    s16 posX;           // 0x30
-    s16 posY;           // 0x32
-    u8 unk_34[0x78 - 0x34];
-    u8 colorMapIndex;          // 0x78
-    u8 unk_79[0x84 - 0x79];
-    u8 textDrawn;          // 0x84: set to 1
-} KnifeTextRenderPlain;
-
 extern "C" void Knife_Message_TextRender_onReadPlainText(void *a, const void *text);
 void Knife_Message_TextRender_onReadPlainText(void *a, const void *text) {
-    KnifeTextRenderPlain *self = (KnifeTextRenderPlain *)a;
+    KnifeTextRender *self = (KnifeTextRender *)a;
     const KnifeMsgTextPlain *src = (const KnifeMsgTextPlain *)text;
     KnifeMsgTextPlain copy;
     s32 ch;
@@ -71,11 +46,11 @@ void Knife_Message_TextRender_onReadPlainText(void *a, const void *text) {
     copy.c = src->c;
     ch = ((const Knife::Message::Text *)&copy)->readFirstCharacter(0);
     field = KnifeApp_getField20Address(KnifeApp_getInstance());
-    self->table = textRenderCanvas_opsTable;
+    self->canvas.operations = (const NNSG2dCharCanvasOps *)textRenderCanvas_opsTable;
     *(u32 *)msgGlyphColorMapIndex = self->colorMapIndex;
-    advance = (s16)NNS_G2dCharCanvasDrawChar((u8 *)self + 4, field, self->posX, self->posY, 1, (u16)ch);
+    advance = (s16)NNS_G2dCharCanvasDrawChar(&self->canvas, field, self->startX, self->posY, 1, (u16)ch);
     self->textDrawn = 1;
-    self->posX = self->posX + advance;
+    self->startX = self->startX + advance;
 }
 
 // Advance to the next line and recalculate its horizontal starting position.
@@ -86,7 +61,7 @@ void Knife_Message_TextRender_onReadNewLine(void *a) {
     if (self->centered == 0) {
         self->startX = 0;
     } else {
-        self->startX = (self->widthCells * 8 - self->centering[self->centerIndex]) / 2;
+        self->startX = ((s32)self->canvas.width * 8 - self->centering[self->centerIndex]) / 2;
     }
     self->posY = self->posY + self->lineHeight;
 }

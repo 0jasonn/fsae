@@ -29,14 +29,15 @@ typedef struct WindowSlot {
 } WindowSlot;
 
 // Message box (messageBox) and telop box (telopBox), both 0xe8 bytes with the same layout
-// Original name Knife::Message::KNIFE_MSGSYS. The renderer and tokenizer types are defined in enemy/knife_msgsys.h.
-struct MsgRendererView;
+// Original name Knife::Message::KNIFE_MSGSYS. The renderer is defined in knife/message/knife_message.h,
+// the tokenizer in knife/message/text_tokenizer.h.
 namespace Knife {
 namespace Message {
 class TextTokenizer;
+class MessageTextRender;
 
 typedef struct KNIFE_MSGSYS {
-    /* 00 */ struct MsgRendererView *renderer;
+    /* 00 */ MessageTextRender *renderer;
     /* 04 */ TextTokenizer *tokenizer;
     /* 08 */ const void *appInfo; // IAppInfoGetter passed to the tokenizer
     // +0x0c..+0x24 is a copy of the 0x18-byte request (tlpInit copies telopRequest here; same layout as TelopWork and

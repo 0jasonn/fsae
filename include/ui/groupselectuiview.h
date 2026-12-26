@@ -18,6 +18,7 @@
 #include "ui/widget/uiobject.h"
 #include "knife/comm/wirelessmanager.h"
 #include "knife/message/rtinfo.h"
+#include "knife/message/rendertarget.h"
 
 // Text handle of Knife::Message::Text (handle, string and kind)
 typedef struct KnifeMsgText {
@@ -114,19 +115,6 @@ extern const RoomUiIndexTable groupSelRoomUiIndexTable;
 
 extern "C" u32 Knife_Message_getCESObject_021770b4(const void *a);
 extern "C" BOOL Knife_Comm_WirelessManager_requestEndScan(void *manager);
-
-// Text render target of a pane (Knife::Message render target, only the fields the room drawing reads)
-typedef struct TextRenderTarget {
-    u8 unk_00[0x24];
-    u8 *oamBase;     // 0x24: cell data, the cell of an entry is at cellBase + cellIndex * 8
-    u8 unk_28[0x2c - 0x28];
-    u32 charOffset;       // 0x2c: passed to NNS_G2dArrangeOBJ2DRect on the stack
-    u8 unk_30[0x38 - 0x30];
-    u32 widthCells;       // 0x38: size arguments of NNS_G2dArrangeOBJ2DRect
-    u32 heightCells;
-    u8 unk_40[0x44 - 0x40];
-    u32 cellIndex;    // 0x44: index of the cell of the entry
-} TextRenderTarget;
 
 extern "C" void *Knife_Message_GetRenderTarget(s32 pane);
 

@@ -8,7 +8,6 @@
 // Knife::Message::TextTokenizer, Knife::Message::Text and the enums used by the tag handlers (0x0208e4e0 to 0x02094000).
 // The virtual slots follow the vtable at Knife_Message_TextTokenizer_vtable in declaration order: slot 0 is onBegin, slot 1 onEnd, and so on up
 // to slot 22 (onReadError). Slots 23 and 24 are the dtors, which are not declared here (the ctor and dtors stay extern "C").
-// Replaces the partial class in engine/knife_tokenizer.h once integrated.
 
 extern "C" {
 void Mem_Set(void *dst, u32 value, u32 size);  // MI_CpuFill-like fill (dsd name), zeroes the pool

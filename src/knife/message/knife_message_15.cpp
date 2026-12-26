@@ -1,6 +1,7 @@
 #include "engine/functions.h"
 #include "global.h"
 #include "knife/message/knife_message.h"
+#include "ui/message.h"
 
 // Functions in this file:
 //   MessageTextRender::onReadSyncTag (0x020a0844)
@@ -11,10 +12,10 @@
 void Knife_Message_MessageTextRender_onReadSyncTag(Knife::Message::MessageTextRender *self) {
     self->sceneInfo->waitFlag = 1;
     if (self->sceneInfo->openMode != 2 && msgSelectState[0] == 1) {
-        self->sceneInfo->waitMode = 6;
+        self->sceneInfo->subState = 6;
         msgSelectState[8] = msgSelectState[0] = 2;
     } else {
-        self->sceneInfo->waitMode = 2;
+        self->sceneInfo->subState = 2;
     }
 }
 

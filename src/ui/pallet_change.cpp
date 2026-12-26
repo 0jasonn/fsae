@@ -2,8 +2,6 @@
 #include "knife/message/knife_message.h"
 #include "ui/message.h"
 
-#define REND(m) ((Knife::Message::MessageTextRender *)(m)->renderer)
-
 // Knife_palletChange(msg, value) (0x0204a69c): sets the palette of the text that is drawn next. When the palette group
 // changes, the renderer first moves on to the next cell boundary; the attribute cells from there to the end of the row
 // take the new palette bits, in both rows of the text line
@@ -14,7 +12,7 @@ void Knife_palletChange(KNIFE_MSGSYS *msg, u8 value) {
     u8 *cells;
 
     if ((msg->palletBits & 0x30) != (value & 0x70)) {
-        renderer = REND(msg);
+        renderer = msg->renderer;
         msg->palletBits = value & 0x3f;
         if (renderer->offsetX - msg->isCharDrawn > 0) {
             renderer->offsetX = (renderer->offsetX + 7) & 0xf8;
@@ -23,7 +21,7 @@ void Knife_palletChange(KNIFE_MSGSYS *msg, u8 value) {
         msg->palletBits = value & 0x3f;
     }
     msg->textColor = value & 0xf;
-    column = REND(msg)->offsetX / 8;
+    column = msg->renderer->offsetX / 8;
     count = 0x1e - column;
     if (msg->openMode == 2) {
         cells = &msg->cellRows[0][column];

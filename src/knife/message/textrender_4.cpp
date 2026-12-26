@@ -22,9 +22,9 @@ void Knife_Message_TextRender_setField83(void *a, u8 value) {
     self->centered = value;
 }
 
-// TextRender::clearCanvas(int) (0x020a164c): clears the canvas with the low four bits of mode through the hook
+// TextRender::clearCanvas(int) (0x020a164c): clears the canvas with the low four bits of mode
 void Knife_Message_TextRender_clearCanvas(void *a, s32 mode) {
     KnifeTextRender *self = (KnifeTextRender *)a;
 
-    self->hook->clear((void *)&self->canvas, mode & 0xf);
+    self->canvas.operations->clear(&self->canvas, mode & 0xf);
 }
