@@ -10,7 +10,7 @@ extern u8 data_020cf82d[];    // kakera_write source bytes, four per fill level
 // Draws the kakera frame (two rows of three tiles) and then the filled pieces for the current fill level.
 #pragma opt_propagation off
 void kakera_disp(void) {
-    u16 *block = (u16 *)(data_021361a0[cockpitState.bufferIndex]);
+    u16 *block = (u16 *)(hudTileMap[cockpitState.bufferIndex]);
     u16 *src = data_020cf85a;
     u16 *row = block + 0xb4;
     u32 level;

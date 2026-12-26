@@ -122,7 +122,7 @@ void wanwan_move(Entity *e) {
         UpdateAnimationSingleFrame(e);
         if (e->timer-- == 0) {
             e->timer = 0x78;
-            end = (Entity *)&data_0212c6b0[4];
+            end = (Entity *)&objListHeads[4];
             node = (Entity *)((EntityNode *)end)->next;
             while (node != end) {
                 if (node != WANWAN_V(e)->target && func_02085a88(e, node, 0x30, 0x30) != 0 &&

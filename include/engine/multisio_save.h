@@ -3,7 +3,7 @@
 
 #include "types.h"
 
-// Save slot (data_021350b0, 3 slots of 0x50 bytes): the file entry that the fs* functions read and clear, and the send
+// Save slot (saveSlots, 3 slots of 0x50 bytes): the file entry that the fs* functions read and clear, and the send
 // table entry selected by multiSioSelect.index. Sub-symbols: data_021350b4..b6 (+0x04..+0x06), data_021350b8 (str08),
 // data_021350c8 (w18), data_021350dc/dd (unk_2c/unk_2d), data_021350f7 (status), data_021350f8 (b48).
 typedef struct MultiSioEntry {
@@ -29,10 +29,10 @@ typedef struct MultiSioEntry {
     /* 48 */ u8 b48;
     /* 49 */ u8 unk_49[0x50 - 0x49];
 } MultiSioEntry;
-extern MultiSioEntry data_021350b0[3];
+extern MultiSioEntry saveSlots[3];
 
 // System save block (multiSioSelect, 0x10 bytes): the slot 7 area that Knife_WriteToMedia writes before every slot.
-// index selects the entry of the send table data_021350b0 (and the name plate shown for the local player).
+// index selects the entry of the send table saveSlots (and the name plate shown for the local player).
 typedef struct MultiSioSelect {
     /* 00 */ u8 unk_00[4];
     /* 04 */ u8 index;

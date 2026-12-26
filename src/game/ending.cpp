@@ -44,13 +44,13 @@ void ending_init(void) {
         return;
     }
     *(u16 *)0x05000000 = 0;
-    data_021355a0[0] = 0;
+    mainPaletteBuffer[0] = 0;
     SoundReq(0x80010000);
     MIi_CpuClearFast(0xc0, (void *)0x07000000, 0x400);
     MIi_CpuClearFast(0xc0, objAffineSet, 0x800);
     MIi_CpuClearFast(0, data_0212ccb0, 0x200);
     cockpitState.mode = 0;
-    MIi_CpuClearFast(0, data_021361a0, 0x1000);
+    MIi_CpuClearFast(0, hudTileMap, 0x1000);
     func_02026774();
     ObjWorkPoolClear();
     ObjMoveInit();
@@ -403,7 +403,7 @@ void ending_scene_01(void) {
         }
         DispReset();
         *(u16 *)0x05000000 = 0;
-        data_021355a0[0] = 0;
+        mainPaletteBuffer[0] = 0;
         ObjWorkPoolClear();
         ObjMoveInit();
         effectState.phase = 0;
@@ -444,7 +444,7 @@ void ending_scene_02(void) {
         }
         DispReset();
         *(u16 *)0x05000000 = 0;
-        data_021355a0[0] = 0;
+        mainPaletteBuffer[0] = 0;
         ObjWorkPoolClear();
         ObjMoveInit();
         dispcnt = *(u32 *)0x04000000;
@@ -684,8 +684,8 @@ void demo_01(void) {
         if (effectState.timer != 0) {
             break;
         }
-        MIi_CpuClearFast(0, data_021355a0, 0x280);
-        MIi_CpuClearFast(0, &data_021355a0[0x150], 0x160);
+        MIi_CpuClearFast(0, mainPaletteBuffer, 0x280);
+        MIi_CpuClearFast(0, &mainPaletteBuffer[0x150], 0x160);
         MIi_CpuClearFast(0, data_0216fd04, 0x400);
         blendRequest.resetValue = -1;
         PaletteFade_ClearBufferFlag();
@@ -716,7 +716,7 @@ void finale_end(void) {
     }
     DispReset();
     *(u16 *)0x05000000 = 0;
-    data_021355a0[0] = 0;
+    mainPaletteBuffer[0] = 0;
     func_02082c54(0);
     finalizeVirtualScreenData();
     ObjWorkPoolClear();

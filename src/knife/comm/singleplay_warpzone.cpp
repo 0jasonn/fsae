@@ -34,8 +34,8 @@ BOOL Knife_Single_SinglePlay_UpdateWarpZoneCheck(void *self, SpWorkPair *pair) {
         work->unk_05[1] = work->unk_05[1] + 1;
         if (work->unk_05[1] > data_0211b298[0]) {
             work->unk_05[1] = data_0211b298[0];
-            node = data_0212c6b0[6].next;
-            end = &data_0212c6b0[6];
+            node = objListHeads[6].next;
+            end = &objListHeads[6];
             count = 0;
             for (; node != end; node = node->next) {
                 want = work->unk_09;

@@ -3,6 +3,7 @@
 
 #include "engine/functions.h"
 #include "actor/object/setcommon.h"
+#include "game/area_origin.h"
 
 // Actor fields of the Set22 family (file-local overlay, offsets from the original code).
 typedef struct Vars_Set22 {
@@ -16,8 +17,6 @@ typedef struct Vars_Set22 {
 } Vars_Set22;
 
 extern const EntityFunc set22_stateTable[]; // indexed by e->action, was set22_stateTable
-extern u16 data_0213492c[];                 // (x, y) u16 pairs per area, see enemy/em12.h
-extern u16 em12_spawnOffsetY[];             // y offset per area (same table as data_0213492c[1 + 2 * area])
 extern const u32 flagBits[];                  // area mask bit per type
 u16 *setinfo(Entity *e, u16 *script); // 0x02066020, original setinfo(OBJ_WORK_*, unsigned short*) (C++ linkage)
 

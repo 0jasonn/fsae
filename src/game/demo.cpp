@@ -31,7 +31,7 @@ void DemoTask(void) {
         MemClearFast(&effectState, 0x28);
         effectState.timer = 0xf0;
         *(u16 *)0x05000000 = 0;
-        data_021355a0[0] = 0;
+        mainPaletteBuffer[0] = 0;
         FadeSet(0, 8);
         GX_DispOn();
         dispCnt = (u32 *)0x04001000;
@@ -78,6 +78,6 @@ int demoWaitCk(void) {
 
 // DemoBgBuffClear (0x0202a92c): clears the two neighbour grids (0xb004 bytes each).
 void DemoBgBuffClear(void) {
-    OSi_CpuClear32(0, &data_02158fa0, sizeof(BG_BUFF_));
-    OSi_CpuClear32(0, &data_02163fa4, sizeof(BG_BUFF_));
+    OSi_CpuClear32(0, &bgBuffLayer1, sizeof(BG_BUFF_));
+    OSi_CpuClear32(0, &bgBuffLayer2, sizeof(BG_BUFF_));
 }

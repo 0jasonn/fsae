@@ -46,7 +46,7 @@ void set19_wait(Entity *e) {
     area = e->areaIndex;
     em12_typeMasks[area] |= flagBits[e->type];
     if (e->type2 != 0) {
-        MultiEventSet((u16 *)GetInfoAdrs(area, e->type2), (u8)data_0213492c[area * 2], (u8)em12_spawnOffsetY[area * 2], area);
+        MultiEventSet((u16 *)GetInfoAdrs(area, e->type2), (u8)areaOrigins[area * 2], (u8)areaOriginsY[area * 2], area);
     }
     PutObjWork(e);
 }

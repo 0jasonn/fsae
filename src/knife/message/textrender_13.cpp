@@ -35,7 +35,7 @@ void Knife_Message_TextRenderer_getPlayerName(Knife::Message::TextRenderer *self
             return;
         }
     } else if (index == 0) {
-        name = data_021350b0[multiSioSelect.index].str08;
+        name = saveSlots[multiSioSelect.index].str08;
         out->ces = (Knife::Message::ICharacterEncodingScheme *)Knife_Message_getCESObject_021770b4();
         out->data = name;
         out->size = Wstr_Length(name) << 1;

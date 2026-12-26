@@ -3,6 +3,7 @@
 
 #include "engine/objwork.h"
 #include "actor/object/setcommon.h"
+#include "game/area_origin.h"
 
 // Matsuri (festival) actor. Table names are provisional, see scratch/agentF/renames.txt.
 extern const EntityFunc matsuri_actions[]; // matsuri_actions, indexed by e->action
@@ -22,7 +23,5 @@ typedef struct Vars_Matsuri {
 
 extern u8 data_0212c4f4;      // spawn limit, children are not spawned while it is 0x70 or more
 extern const u32 flagBits[];  // 4-byte flag table indexed by e->type
-extern u16 data_0213492c[];   // (x, y) u16 pairs per area (same table as enemy/em12.h), x half
-extern u16 em12_spawnOffsetY[]; // y half of the same pairs (0x0213492e)
 
 #endif

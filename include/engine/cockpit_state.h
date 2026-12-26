@@ -4,12 +4,12 @@
 #include "types.h"
 
 // Cockpit (HUD) block (cockpitState, 0x30 bytes up to mapState). CockpitInit() clears all 0x30 bytes. The HUD tile map is
-// double buffered in data_021361a0: bufferIndex selects the 0x800-byte page being drawn, Cockpit flips it each frame.
+// double buffered in hudTileMap: bufferIndex selects the 0x800-byte page being drawn, Cockpit flips it each frame.
 typedef struct CockpitState {
     /* 00 */ u8 mode;        // 0 off (CockpitOff, ending, opening), 1 HUD active (CockpitInit, cockpit_14), 2 set on a warp
     /* 01 */ u8 unk_01;      // cleared by CockpitOff
     /* 02 */ u8 redraw;      // nonzero requests a full redraw/transfer of the HUD page
-    /* 03 */ u8 bufferIndex; // HUD page (0 or 1) in data_021361a0, 0x800 bytes each
+    /* 03 */ u8 bufferIndex; // HUD page (0 or 1) in hudTileMap, 0x800 bytes each
     /* 04 */ u8 clearMask;   // pages still to be cleared (CockpitOff sets 3)
     /* 05 */ u8 mapStep;     // map mode step; nonzero also makes bg_trans_body draw kakera and kinomi
     /* 06 */ u8 unk_06;
@@ -37,6 +37,6 @@ extern CockpitState cockpitState; // 0x0212c618
 
 // HUD/message BG tile map (0x1000 bytes): two 0x800-byte pages (32x32 u16 entries), page cockpitState.bufferIndex is
 // the one being drawn. The message windows draw into the same pages. (dsd's data_021369a0 is page 1.)
-extern u8 data_021361a0[2][0x800];
+extern u8 hudTileMap[2][0x800];
 
 #endif

@@ -13595,7 +13595,7 @@ data_0212c660 kind:bss addr:0x0212c660
 data_0212c662 kind:bss addr:0x0212c662
 data_0212c668 kind:bss addr:0x0212c668
 irqState kind:bss addr:0x0212c67c
-data_0212c6b0 kind:bss addr:0x0212c6b0
+objListHeads kind:bss addr:0x0212c6b0
 data_0212c6b8 kind:bss addr:0x0212c6b8
 data_0212c6c0 kind:bss addr:0x0212c6c0
 data_0212c6d0 kind:bss addr:0x0212c6d0
@@ -13730,8 +13730,8 @@ data_0213491c kind:bss addr:0x0213491c
 data_02134920 kind:bss addr:0x02134920
 demoEventFlags kind:bss addr:0x02134924
 data_02134928 kind:bss addr:0x02134928
-data_0213492c kind:bss addr:0x0213492c
-em12_spawnOffsetY kind:bss addr:0x0213492e
+areaOrigins kind:bss addr:0x0213492c
+areaOriginsY kind:bss addr:0x0213492e
 data_02134934 kind:bss addr:0x02134934
 data_0213493c kind:bss addr:0x0213493c
 data_02134944 kind:bss addr:0x02134944
@@ -13767,7 +13767,7 @@ data_02134dd0 kind:bss addr:0x02134dd0
 data_02134e70 kind:bss addr:0x02134e70
 data_02134f30 kind:bss addr:0x02134f30
 data_02134ff0 kind:bss addr:0x02134ff0
-data_021350b0 kind:bss addr:0x021350b0
+saveSlots kind:bss addr:0x021350b0
 data_021350b4 kind:bss addr:0x021350b4
 data_021350b5 kind:bss addr:0x021350b5
 data_021350b6 kind:bss addr:0x021350b6
@@ -13781,12 +13781,12 @@ vgroupSlots kind:bss addr:0x021351a0
 vgroupLines kind:bss addr:0x021351c0
 vgroupSlotsEnd kind:bss addr:0x0213524c
 data_021352a0 kind:bss addr:0x021352a0
-data_021355a0 kind:bss addr:0x021355a0
+mainPaletteBuffer kind:bss addr:0x021355a0
 data_02135640 kind:bss addr:0x02135640
 data_02135840 kind:bss addr:0x02135840
 data_021359a0 kind:bss addr:0x021359a0
-data_02135da0 kind:bss addr:0x02135da0
-data_021361a0 kind:bss addr:0x021361a0
+fadedPaletteBuffer kind:bss addr:0x02135da0
+hudTileMap kind:bss addr:0x021361a0
 data_021369a0 kind:bss addr:0x021369a0
 data_021371a0 kind:bss addr:0x021371a0
 triangleTable kind:bss addr:0x021387a0
@@ -13820,7 +13820,7 @@ data_02150343 kind:bss addr:0x02150343
 data_02150c16 kind:bss addr:0x02150c16
 data_02150fa0 kind:bss addr:0x02150fa0
 data_02150fdd kind:bss addr:0x02150fdd
-data_02158fa0 kind:bss addr:0x02158fa0
+bgBuffLayer1 kind:bss addr:0x02158fa0
 data_02158fa4 kind:bss addr:0x02158fa4
 data_0215afa4 kind:bss addr:0x0215afa4
 data_0215afe3 kind:bss addr:0x0215afe3
@@ -13835,7 +13835,7 @@ data_02160001 kind:bss addr:0x02160001
 data_02160004 kind:bss addr:0x02160004
 data_02160c06 kind:bss addr:0x02160c06
 data_02161c1e kind:bss addr:0x02161c1e
-data_02163fa4 kind:bss addr:0x02163fa4
+bgBuffLayer2 kind:bss addr:0x02163fa4
 data_02163fa8 kind:bss addr:0x02163fa8
 data_02165fa8 kind:bss addr:0x02165fa8
 data_02165fe7 kind:bss addr:0x02165fe7

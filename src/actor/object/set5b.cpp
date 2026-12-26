@@ -1,6 +1,7 @@
 #include "engine/functions.h"
 #include "global.h"
 #include "actor/object/pot.h"
+#include "game/area_origin.h"
 
 // Set5b actor (module set5b). Address -> name:
 //   0x0205f928 Set5b (name from symbols.txt)
@@ -12,8 +13,6 @@ typedef struct Vars_Set5b {
     /* 60 */ u32 typeMask;
 } Vars_Set5b;
 
-extern u16 data_0213492c[]; // per-area offset, read at [area * 2]
-extern u16 em12_spawnOffsetY[]; // per-area offset, read at [area * 2]
 #include "engine/em12_type_masks.h"
 
 void Set5b(Entity *e) {
@@ -29,7 +28,7 @@ void Set5b(Entity *e) {
     if (v->typeMask != (v->typeMask & em12_typeMasks[area])) {
         return;
     }
-    MultiEventSet((u16 *)GetInfoAdrs(area, e->type2), (u8)data_0213492c[area * 2],
-                  (u8)em12_spawnOffsetY[area * 2], area);
+    MultiEventSet((u16 *)GetInfoAdrs(area, e->type2), (u8)areaOrigins[area * 2],
+                  (u8)areaOriginsY[area * 2], area);
     PutObjWork(e);
 }

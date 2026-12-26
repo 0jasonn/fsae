@@ -18,20 +18,20 @@ void MultiSioSendDataSet(void *a) {
     packet = (ComPacket *)a;
     manager = func_020909c8();
     instance = KnifeApp_getInstance();
-    func_0200a3c8(packet->name, data_021350b0[multiSioSelect.index].str08);
+    func_0200a3c8(packet->name, saveSlots[multiSioSelect.index].str08);
     packet->bits.b0 = subtask_getFlag(localPlayerIndex);
-    packet->bits.b2 = (data_021350b0[multiSioSelect.index].word00 & 2) != 0;
-    packet->bits.b3 = (data_021350b0[multiSioSelect.index].word00 & 1) != 0;
-    packet->bits.b4 = (data_021350b0[multiSioSelect.index].word00 & 0x200) != 0;
-    packet->bits.b5 = (data_021350b0[multiSioSelect.index].word00 & 0x400) != 0;
-    packet->bits.b6 = (data_021350b0[multiSioSelect.index].word00 & 0x1000) != 0;
-    packet->bits.b7 = data_021350b0[multiSioSelect.index].b05 >> 2;
-    packet->bits.b9 = data_021350b0[multiSioSelect.index].b05;
-    packet->bits.b11 = data_021350b0[multiSioSelect.index].b05 >> 4;
-    packet->bits.b13 = data_021350b0[multiSioSelect.index].h06;
-    packet->bits.b23 = data_021350b0[multiSioSelect.index].b48;
+    packet->bits.b2 = (saveSlots[multiSioSelect.index].word00 & 2) != 0;
+    packet->bits.b3 = (saveSlots[multiSioSelect.index].word00 & 1) != 0;
+    packet->bits.b4 = (saveSlots[multiSioSelect.index].word00 & 0x200) != 0;
+    packet->bits.b5 = (saveSlots[multiSioSelect.index].word00 & 0x400) != 0;
+    packet->bits.b6 = (saveSlots[multiSioSelect.index].word00 & 0x1000) != 0;
+    packet->bits.b7 = saveSlots[multiSioSelect.index].b05 >> 2;
+    packet->bits.b9 = saveSlots[multiSioSelect.index].b05;
+    packet->bits.b11 = saveSlots[multiSioSelect.index].b05 >> 4;
+    packet->bits.b13 = saveSlots[multiSioSelect.index].h06;
+    packet->bits.b23 = saveSlots[multiSioSelect.index].b48;
     packet->bits.b30 = 0;
-    packet->rupees = data_021350b0[multiSioSelect.index].w18;
+    packet->rupees = saveSlots[multiSioSelect.index].w18;
 
     if (KnifeApp_isWirelessMode(instance) == 0) {
         ((u8 *)multiSioWork.bufA)[0] = multiSioWork.unk_0b;

@@ -225,13 +225,13 @@
     .extern data_021348dc
     .extern data_021348f4
     .extern data_0213490c
-    .extern data_0213492c
+    .extern areaOrigins
     .extern data_02134944
     .extern data_02140fa0
     .extern data_02148fa0
-    .extern data_02158fa0
+    .extern bgBuffLayer1
     .extern data_0215afa4
-    .extern data_02163fa4
+    .extern bgBuffLayer2
     .extern data_02163fa8
     .extern data_02165fa8
     .extern data_02171e08
@@ -2196,9 +2196,9 @@ func_0208abb0:
     .word data_021348f4 ; 0208ad80
     .word drawBufferIndex ; 0208ad84
     .word data_0211a45c ; 0208ad88
-    .word data_02158fa0 ; 0208ad8c
-    .word data_02163fa4 ; 0208ad90
-    .word data_02158fa0 ; 0208ad94
+    .word bgBuffLayer1 ; 0208ad8c
+    .word bgBuffLayer2 ; 0208ad90
+    .word bgBuffLayer1 ; 0208ad94
     .word data_0212c650 ; 0208ad98
     .word data_0211a49c ; 0208ad9c
     .word 0x0208ad6b ; 0208ada0
@@ -2377,11 +2377,11 @@ func_0208aea0:
 .L_0208aed8:
     .word data_0212c568 ; 0208aed8
 .L_0208aedc:
-    .word data_02158fa0 ; 0208aedc
+    .word bgBuffLayer1 ; 0208aedc
     .size func_0208ada4, . - func_0208ada4
-    .word data_02158fa0 ; 0208aee0
+    .word bgBuffLayer1 ; 0208aee0
     .word 0x00008000 ; 0208aee4
-    .word data_02158fa0 ; 0208aee8
+    .word bgBuffLayer1 ; 0208aee8
     .word 0x00002000 ; 0208aeec
     .word mapState ; 0208aef0
     .word data_0212c650 ; 0208aef4

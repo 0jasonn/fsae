@@ -52,8 +52,8 @@ int sbRegistSub(u16 *key, u8 kind, STOPBLOCK_WORK_ *begin, STOPBLOCK_WORK_ *end)
     keyLo = key[1] & 0xff;
     for (block = begin; block < end; block++) {
         if (block->key == 0) {
-            rowBits = (u16)((key[3] & 0x3ff) + em12_spawnOffsetY[kind * 2]);
-            colBits = (u16)((key[2] & 0x3ff) + data_0213492c[kind * 2]);
+            rowBits = (u16)((key[3] & 0x3ff) + areaOriginsY[kind * 2]);
+            colBits = (u16)((key[2] & 0x3ff) + areaOrigins[kind * 2]);
             block->key = (colBits >> 4) | ((rowBits >> 4) << 6);
             if (key[2] & 0xc00) {
                 block->key |= (key[2] & 0xc00) << 4;

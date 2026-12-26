@@ -10,7 +10,7 @@ typedef struct DispBg {
     /* 02 */ u16 scrollX;      // BGxHOFS
     /* 04 */ u16 scrollY;      // BGxVOFS
     /* 06 */ u16 transRequest; // nonzero: transfer buffer in VBlank
-    /* 08 */ void *buffer;     // source of the transfer (e.g. a page of data_021361a0)
+    /* 08 */ void *buffer;     // source of the transfer (e.g. a page of hudTileMap)
 } DispBg;
 
 // Display shadow (displayState, 0x6c bytes): display control flags and BG/window/blend register mirrors that are copied

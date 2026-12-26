@@ -53,7 +53,7 @@ void sr_makemap(void) {
     LoadJyouchuu();
     CockpitInit();
     CheckPlsSet();
-    MIi_CpuClearFast(0, data_021361a0, 0x1000);
+    MIi_CpuClearFast(0, hudTileMap, 0x1000);
     CgLoad(2);
     CgLoad(8);
     DataLoad(9);
@@ -229,13 +229,13 @@ void sr_main(void) {
                 }
             }
         } else if (PM_GetExitFactor() == 0) {
-            for (cur = (Entity *)data_0212c6b0[4].next; cur != (Entity *)&data_0212c6b0[4]; cur = (Entity *)((EntityNode *)cur)->next) {
+            for (cur = (Entity *)objListHeads[4].next; cur != (Entity *)&objListHeads[4]; cur = (Entity *)((EntityNode *)cur)->next) {
                 if (cur->objKind == 3 && cur->objId == 9) {
                     em09_kuttsuki_reset(cur);
                     cur->health = 0;
                 }
             }
-            for (cur = (Entity *)data_0212c6b0[6].next; cur != (Entity *)&data_0212c6b0[6]; cur = (Entity *)((EntityNode *)cur)->next) {
+            for (cur = (Entity *)objListHeads[6].next; cur != (Entity *)&objListHeads[6]; cur = (Entity *)((EntityNode *)cur)->next) {
                 if (cur->objKind == 6 && cur->objId == 0x3d) {
                     set3d_setWaitOne(cur);
                 }

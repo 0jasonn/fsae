@@ -51,7 +51,7 @@ void comerror_init(void) {
     DataLoad(dataId);
     DataLoad(1);
     *(u16 *)0x05000000 = 0;
-    data_021355a0[0] = 0;
+    mainPaletteBuffer[0] = 0;
     func_020827a8(8);
     *(u8 **)(data_020f25a8 + 0x40) = (u8 *)KnifeApp_getInstance() + 0x1bc;
     knife_MakeMsgScreen(0x7f0 - dataId, data_020f25b4);
@@ -85,7 +85,7 @@ void comerror_move(void) {
     case 0:
         ((Knife::Hud::HudManager *)(app + 0x1f8))->update(drawBufferIndex);
         *(u16 *)0x05000000 = 0;
-        data_021355a0[0] = 0;
+        mainPaletteBuffer[0] = 0;
         displayState.displayFlags = displayState.displayFlags & 0xfeff;
         if (effectState.timer != 0) {
             effectState.timer = effectState.timer - 1;
@@ -106,7 +106,7 @@ void comerror_move(void) {
         }
         DispReset();
         *(u16 *)0x05000000 = 0x6739;
-        data_021355a0[0] = 0x6739;
+        mainPaletteBuffer[0] = 0x6739;
         ObjMoveInit();
         ObjWorkPoolClear();
         Task_Chain(7);

@@ -20,10 +20,6 @@ void taimatsu_puzzle_00(Entity *e) {
     taimatsu00_actions[e->action](e);
 }
 
-typedef struct AreaOffset {
-    u16 x;
-    u16 y;
-} AreaOffset;
 
 // tp00_init, 0x02059694: packs the 12 torch positions (the area offset plus the table pair, in cells) into the actor's
 // word list and links the child object created for the puzzle.
@@ -31,8 +27,8 @@ void tp00_init(Entity *e) {
     Entity *child;
     u8 i;
     for (i = 0; i < 12; i++) {
-        s32 xSum = ((AreaOffset *)data_0213492c)[e->areaIndex].x + taimatsu_pairTable[i * 2];
-        s32 ySum = ((AreaOffset *)data_0213492c)[e->areaIndex].y + taimatsu_pairTable[i * 2 + 1];
+        s32 xSum = ((AreaOffset *)areaOrigins)[e->areaIndex].x + taimatsu_pairTable[i * 2];
+        s32 ySum = ((AreaOffset *)areaOrigins)[e->areaIndex].y + taimatsu_pairTable[i * 2 + 1];
         VTP00(e)->packed[i] = (xSum >> 4) | ((ySum >> 4) << 6);
     }
     child = GetChildWork(e, 1, 0);

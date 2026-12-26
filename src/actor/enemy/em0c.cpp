@@ -34,12 +34,12 @@ void em0c_init(Entity *e) {
     const u8 *info = GetInfoAdrs(e->areaIndex, (y >> 6) & 0x3f);
     s32 infoIndex = (e->y.HALF.HI & 0x3f) * 6;
     const u8 *entry = info + infoIndex;
-    e->x.HALF.HI = (entry[0] << 4) + 8 + data_0213492c[e->areaIndex * 2];
-    e->y.HALF.HI = (entry[1] << 4) + 8 + em12_spawnOffsetY[e->areaIndex * 2];
+    e->x.HALF.HI = (entry[0] << 4) + 8 + areaOrigins[e->areaIndex * 2];
+    e->y.HALF.HI = (entry[1] << 4) + 8 + areaOriginsY[e->areaIndex * 2];
     func_0208ae30(e);
 
-    sensor->boxX = data_0213492c[e->areaIndex * 2] + (entry[2] << 4);
-    sensor->boxY = em12_spawnOffsetY[e->areaIndex * 2] + (entry[3] << 4);
+    sensor->boxX = areaOrigins[e->areaIndex * 2] + (entry[2] << 4);
+    sensor->boxY = areaOriginsY[e->areaIndex * 2] + (entry[3] << 4);
     sensor->boxWidth = (entry[4] << 4) + 0x10;
     sensor->boxHeight = (entry[5] << 4) + 0x10;
 

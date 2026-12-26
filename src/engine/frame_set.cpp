@@ -18,8 +18,8 @@ void FrameSet(u16 frame) {
 
     MemClearFast(work, 0x4000);
     MapLoad(data_020d7680[frame], 0);
-    BlockCopy(data_02158fa0.screen, work, (u16)(mapState.limitX >> 4), (u16)((mapState.limitY >> 4) | 0x8000));
-    BlockCopy(data_02163fa4.screen, work + 0x1000, (u16)(mapState.limitX >> 4), (u16)((mapState.limitY >> 4) | 0x8000));
+    BlockCopy(bgBuffLayer1.screen, work, (u16)(mapState.limitX >> 4), (u16)((mapState.limitY >> 4) | 0x8000));
+    BlockCopy(bgBuffLayer2.screen, work + 0x1000, (u16)(mapState.limitX >> 4), (u16)((mapState.limitY >> 4) | 0x8000));
     AtariMake();
 }
 
@@ -36,8 +36,8 @@ void PartsSet(u16 part, u16 cellX, u16 cellY) {
     y = data_020d8168[part * 2 + 1] >> 4;
     MapLoad(map, 1);
     offset = cellX + cellY * 0x40;
-    BlockCopy(data_02158fa0.screen + offset, work, x, (u16)(y | 0x8000));
-    BlockCopy(data_02163fa4.screen + offset, work + 0x400, x, (u16)(y | 0x8000));
+    BlockCopy(bgBuffLayer1.screen + offset, work, x, (u16)(y | 0x8000));
+    BlockCopy(bgBuffLayer2.screen + offset, work + 0x400, x, (u16)(y | 0x8000));
     AtariMake();
 }
 
@@ -53,10 +53,10 @@ extern u8 data_02148fa0[];
 #include "engine/em2f_map_flag.h"
 
 void MultiRoomSet(void) {
-    MIi_CpuCopy32(data_02158fa0.screen, data_02158fa0.screenSave, 0x2000);
-    MIi_CpuCopy32(data_02163fa4.screen, data_02163fa4.screenSave, 0x2000);
-    MakeMapScreen(data_02140fa0, &data_02158fa0);
-    MakeMapScreen(data_02148fa0, &data_02163fa4);
-    MIi_CpuCopyFast(&data_021355a0[0x50], &data_021355a0[0x150], 0x20);
+    MIi_CpuCopy32(bgBuffLayer1.screen, bgBuffLayer1.screenSave, 0x2000);
+    MIi_CpuCopy32(bgBuffLayer2.screen, bgBuffLayer2.screenSave, 0x2000);
+    MakeMapScreen(data_02140fa0, &bgBuffLayer1);
+    MakeMapScreen(data_02148fa0, &bgBuffLayer2);
+    MIi_CpuCopyFast(&mainPaletteBuffer[0x50], &mainPaletteBuffer[0x150], 0x20);
     em2f_mapFlag |= 0x200000;
 }

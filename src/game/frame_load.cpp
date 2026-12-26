@@ -19,7 +19,7 @@ void FrameLoad_Select(void) {
         CgLoad(2);
         DataLoad(0x10);
         *(u16 *)0x05000000 = 0;
-        data_021355a0[0] = 0;
+        mainPaletteBuffer[0] = 0;
     }
     gameState.active = (frame->roomNo == 4) ? 1 : 0;
     data_02134968[0] = frame->infoRows;
@@ -27,10 +27,10 @@ void FrameLoad_Select(void) {
     MPlayerSet(frame);
     MultiRoomInit(frame->roomNo);
     FrameSet(frame->frameNo);
-    data_0213492c[1] = 0;
-    data_0213492c[0] = data_0213492c[1];
-    data_0213492c[2] = frame->unk_02[2] << 4;
-    data_0213492c[3] = frame->unk_02[3] << 4;
+    areaOrigins[1] = 0;
+    areaOrigins[0] = areaOrigins[1];
+    areaOrigins[2] = frame->unk_02[2] << 4;
+    areaOrigins[3] = frame->unk_02[3] << 4;
     if (GetInfoAdrs(0, 0) != 0) {
         MultiEventSet((u16 *)GetInfoAdrs(0, 0), 0, 0, 0);
     }

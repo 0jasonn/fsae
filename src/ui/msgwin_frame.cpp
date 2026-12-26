@@ -69,7 +69,7 @@ void dispString(void) {
     if (width == 0 || (height = slot->height) == 0) {
         return;
     }
-    tiles = (u16 *)(data_021361a0[bank] + ((slot->tileX + (slot->tileY << 5) + 1) << 1));
+    tiles = (u16 *)(hudTileMap[bank] + ((slot->tileX + (slot->tileY << 5) + 1) << 1));
     row = (4 - height) / 2;
     for (int y = 0; y < height; y++) {
         u16 charIndex = messageBox.lineQueue[row];

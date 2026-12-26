@@ -21,7 +21,7 @@ void deleteWindow(void) {
     if (slot->active != 0) {
         slot->active = 0;
         int firstRow = slot->tileY;
-        tiles = (u16 *)(data_021361a0[slotIndex] + firstRow * 0x40);
+        tiles = (u16 *)(hudTileMap[slotIndex] + firstRow * 0x40);
         row = 0x18 - firstRow;
         do {
             for (col = 0; col < 0x18; col++) {
@@ -36,7 +36,7 @@ void deleteWindow(void) {
     slot = &data_0216eff0[slotIndex];
     if (slot->active != 0) {
         slot->active = 0;
-        tiles = (u16 *)(data_021361a0[slotIndex] + ((slot->tileX + slot->tileY * 0x20) << 1));
+        tiles = (u16 *)(hudTileMap[slotIndex] + ((slot->tileX + slot->tileY * 0x20) << 1));
         row = slot->height + 2;
         do {
             for (col = 0; col < slot->width + 2; col++) {
@@ -84,7 +84,7 @@ void telopWindow(void) {
     if (telopWindowSlots[slotIndex].active == 0) {
         return;
     }
-    tiles = (u16 *)(data_021361a0[slotIndex] + 0x5c0);
+    tiles = (u16 *)(hudTileMap[slotIndex] + 0x5c0);
     mode = telopWindowSlots[slotIndex].height;
     telopFrame(mode, tiles);
     tiles += 2;
@@ -234,7 +234,7 @@ void createWindow(void) {
     attr = (u16)((((u32)messageBox.layoutFlags << 24) >> 30) << 12 | 0x88);
     slotIndex = cockpitState.bufferIndex;
     slot = &data_0216efe0[slotIndex];
-    tiles = data_021361a0[slotIndex] + ((slot->tileX + (slot->tileY << 5)) << 1);
+    tiles = hudTileMap[slotIndex] + ((slot->tileX + (slot->tileY << 5)) << 1);
     MessageFrameDisp((u16 *)tiles, slot->width, slot->height, attr);
     dispString();
     dispEnqCursor();

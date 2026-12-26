@@ -27,8 +27,8 @@ void plhikiyose(Entity *e) {
             hikiyoseSet(e, playerWork[0].entity, e->speed);
         }
     }
-    end = (Entity *)&data_0212c6b0[2];
-    node = (Entity *)data_0212c6b0[2].next;
+    end = (Entity *)&objListHeads[2];
+    node = (Entity *)objListHeads[2].next;
     if (node == NULL || end == node) {
         return;
     }

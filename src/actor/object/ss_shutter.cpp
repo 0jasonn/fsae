@@ -54,6 +54,6 @@ void ss_wait(Entity *e) {
     e->action = 1;
     e->subtimer = func_02083d4c(SHUTTER_CELL(e), e->layer);
     area = e->areaIndex;
-    MultiEventSet((u16 *)GetInfoAdrs(area, (u8)v->linkWord), (u8)data_0213492c[area * 2],
-                  (u8)em12_spawnOffsetY[area * 2], area);
+    MultiEventSet((u16 *)GetInfoAdrs(area, (u8)v->linkWord), (u8)areaOrigins[area * 2],
+                  (u8)areaOriginsY[area * 2], area);
 }

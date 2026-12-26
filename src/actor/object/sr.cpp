@@ -52,8 +52,8 @@ void setupRupeeRush(int reuseEnemy) {
             cell = getRupeeRushDiceIndex();
             obj->x.HALF.HI = (rupeeRushCell[cell * 2] << 4) + 7;
             obj->y.HALF.HI = (rupeeRushCell[cell * 2 + 1] << 4) + 7;
-            cur = (Entity *)data_0212c6b0[4].next;
-            while (cur != (Entity *)&data_0212c6b0[4]) {
+            cur = (Entity *)objListHeads[4].next;
+            while (cur != (Entity *)&objListHeads[4]) {
                 if (cur != obj && cur->objKind == 3 && cur->objId == 9 && cur->x.HALF.HI == obj->x.HALF.HI &&
                     cur->y.HALF.HI == obj->y.HALF.HI) {
                     found = 1;
@@ -94,7 +94,7 @@ void sr_init(void) {
     }
     DispReset();
     *(u16 *)0x05000000 = 0;
-    data_021355a0[0] = 0;
+    mainPaletteBuffer[0] = 0;
     ObjMoveInit();
     ObjWorkPoolClear();
     CheckInit();

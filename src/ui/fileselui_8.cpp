@@ -19,7 +19,7 @@ s32 fileSelUIView_getText(void *self, void *text, u32 textId, s32 language) {
     FileSelText *msg = (FileSelText *)text;
 
     msg->handle = (u32)Knife_Message_getCESObject_021770b4();
-    msg->str = (u8 *)data_021350b0[textId - 9000].str08;
+    msg->str = (u8 *)saveSlots[textId - 9000].str08;
     msg->kind = 0x10;
     return 1;
 }

@@ -25,7 +25,7 @@ void dispEnqCursor(void) {
     }
     bank = cockpitState.bufferIndex;
     slot = &data_0216efe0[bank];
-    tiles = (u16 *)data_021361a0[bank] + WindowSlot_getTileIndex(slot);
+    tiles = (u16 *)hudTileMap[bank] + WindowSlot_getTileIndex(slot);
     pos = data_0217d35c[(u8)choice] + (data_0217d360[(u8)choice] << 5) + 0x21;
     (tiles + pos)[0] = 0x8d;
     (tiles + pos)[0x20] = 0x8e;
@@ -48,7 +48,7 @@ void dispCursor(void) {
     }
     bank = cockpitState.bufferIndex;
     pos = (data_0216efe0[bank].width - 2) + ((data_0216efe0[bank].height + 1) << 5);
-    tiles = (u16 *)(data_021361a0[bank]);
+    tiles = (u16 *)(hudTileMap[bank]);
     tiles += data_0216efe0[bank].tileX + (data_0216efe0[bank].tileY << 5);
     u8 *dst = (u8 *)tiles;
     dst += pos << 1;

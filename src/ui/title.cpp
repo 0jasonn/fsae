@@ -58,7 +58,7 @@ void title_init(void) {
     displayState.blendCnt = 0x3c64;
     displayState.bg[0].scrollY = zero;
     displayState.bg[0].cnt = 0x114;
-    displayState.bg[0].buffer = data_021361a0;
+    displayState.bg[0].buffer = hudTileMap;
     displayState.bg[1].scrollX = 0xfff8;
     displayState.bg[1].scrollY = 0xfff0;
     displayState.bg[1].cnt = 0x220 - loadSlot;
@@ -135,7 +135,7 @@ typedef struct TitleConnectInfo {
 
 // The save index is read through a cast pointer: mwcc then reloads it after every store into the (address-taken)
 // connect data, as the original does; a plain multiSioSelect.index is loaded once.
-#define SELECTED_ENTRY (data_021350b0[((MultiSioSelect *)&multiSioSelect)->index])
+#define SELECTED_ENTRY (saveSlots[((MultiSioSelect *)&multiSioSelect)->index])
 
 // title_machiuke() (0x02052b3c): the title screen waiting for the other players. B leaves the screen (after a short
 // guard time following a held A or B). Offline, once the link has been up for two seconds A or START starts the game.
@@ -328,7 +328,7 @@ void title_timeout(void) {
     }
     DispReset();
     *(u16 *)0x05000000 = 0x6739;
-    data_021355a0[0] = 0x6739;
+    mainPaletteBuffer[0] = 0x6739;
     OpeningTaskFinalzie();
     Task_Chain(7);
 }
@@ -339,7 +339,7 @@ void title_back(void) {
     }
     DispReset();
     *(u16 *)0x05000000 = 0x6739;
-    data_021355a0[0] = 0x6739;
+    mainPaletteBuffer[0] = 0x6739;
     ObjMoveInit();
     ObjWorkPoolClear();
     OpeningTaskFinalzie();
@@ -350,9 +350,9 @@ void knife_title_dialogDisp(s32 index) {
     knife_title_dialogDelete();
     *(u8 **)((u8 *)&titleDialogBlock + 0xe8) = (u8 *)KnifeApp_getInstance() + 0x1bc;
     *(u8 **)((u8 *)&titleDialogBlock + 0xb8) = titleDialogBuffer;
-    *(u8 **)((u8 *)&titleDialogBlock + 0xb4) = data_021361a0[cockpitState.bufferIndex];
-    OSi_CpuClear32(0, data_021361a0[0], 0x800);
-    OSi_CpuClear32(0, data_021361a0[1], 0x800);
+    *(u8 **)((u8 *)&titleDialogBlock + 0xb4) = hudTileMap[cockpitState.bufferIndex];
+    OSi_CpuClear32(0, hudTileMap[0], 0x800);
+    OSi_CpuClear32(0, hudTileMap[1], 0x800);
     knife_MakeMsgScreen((u16)index, titleDialogData);
     getDialogXYZWH(data_0216fcfc, data_0216fcfd, data_0216fcfe, data_0216fcff, (u16)index, titleDialogData);
     func_020845b0(0x6014800, titleDialogBuffer, 0x1780);
@@ -360,7 +360,7 @@ void knife_title_dialogDisp(s32 index) {
 }
 
 void knife_title_dialogDelete(void) {
-    u8 *tileMap = data_021361a0[cockpitState.bufferIndex];
+    u8 *tileMap = hudTileMap[cockpitState.bufferIndex];
     s32 height = ((s8 *)&paletteFade)[7];
     u32 row;
     u32 col;

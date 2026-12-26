@@ -36,8 +36,8 @@ void ObjMoveInit(void) {
     EntityNode *end;
     EntityNode *node;
 
-    node = data_0212c6b0;
-    end = data_0212c6b0 + 8;
+    node = objListHeads;
+    end = objListHeads + 8;
     if (node < end) {
         do {
             node->next = node;
@@ -58,8 +58,8 @@ void ObjMove(void) {
     EntityNode *list;
 
     data_0213493c[0] = data_0213493c[1] = data_0213493c[2] = data_0213493c[3] = 0xffff;
-    list = data_0212c6b0;
-    end = data_0212c6b0 + 8;
+    list = objListHeads;
+    end = objListHeads + 8;
     while (list < end) {
         node = list->next;
         data_0212c52c = node;
@@ -73,7 +73,7 @@ void ObjMove(void) {
                 data_0212c52c = node;
             } while (node != list);
         }
-        if (list == &data_0212c6b0[1]) {
+        if (list == &objListHeads[1]) {
             AfterPlayer();
         }
         list++;
@@ -317,7 +317,7 @@ void DeletePutWork(void) {
 void RegistObjWork(int list, Entity *e) {
     EntityNode *head;
 
-    head = &data_0212c6b0[list];
+    head = &objListHeads[list];
     ((EntityNode *)e)->next = head;
     ((EntityNode *)e)->prev = head->prev;
     head->prev->next = (EntityNode *)e;
@@ -338,7 +338,7 @@ void RotateObjWork(u8 list) {
     EntityNode *head;
     EntityNode *node;
 
-    head = &data_0212c6b0[list];
+    head = &objListHeads[list];
     node = head->next;
     if (node == head->prev) {
         return;
@@ -358,7 +358,7 @@ Entity *SearchWork(s32 id, s32 list) {
     EntityNode *head;
     EntityNode *node;
 
-    head = &data_0212c6b0[list];
+    head = &objListHeads[list];
     node = head->next;
     while (node != head) {
         if (((Entity *)node)->objId == id) {
@@ -375,7 +375,7 @@ Entity *SearchWorkNext(Entity *start, s32 list) {
     EntityNode *node;
     u8 id;
 
-    head = &data_0212c6b0[list];
+    head = &objListHeads[list];
     node = ((EntityNode *)start)->next;
     if (node != head) {
         id = start->objId;

@@ -106,8 +106,8 @@ s8 subtask_getFlag(u32 index); // C++ symbol _Z15subtask_getFlagm
 extern "C" void Knife_Hud_HudManager_getPlayerPos(const Knife::Hud::HudManager *self, int player, VecFx32 *pos);
 void Knife_Hud_HudManager_getPlayerPos(const Knife::Hud::HudManager *self, int player, VecFx32 *pos) {
     PlayerData *pl = &playerWork[player];
-    s16 scrollX = data_02158fa0.disp->scrollX;
-    s16 scrollY = data_02158fa0.disp->scrollY;
+    s16 scrollX = bgBuffLayer1.disp->scrollX;
+    s16 scrollY = bgBuffLayer1.disp->scrollY;
 
     pos->x = (pl->entity->x.HALF.HI - scrollX) << 12;
     pos->y = (pl->entity->y.HALF.HI + pl->entity->z.HALF.HI - scrollY) << 12;

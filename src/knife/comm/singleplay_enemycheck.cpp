@@ -83,8 +83,8 @@ BOOL Knife_Single_SinglePlay_UpdateEnemyCheck(void *self, SpWorkPair *pair) {
         if (work->unk_0a <= 2 || (work->unk_0a > 0xc && work->unk_0a <= 0xf && pair->nearFlag != 0)) {
             found = 0;
             if (gameState.unk_01 == 2 && gameState.periodicFlag != 0) {
-                node = (Entity *)data_0212c6b0[4].next;
-                while (node != (Entity *)&data_0212c6b0[4]) {
+                node = (Entity *)objListHeads[4].next;
+                while (node != (Entity *)&objListHeads[4]) {
                     if (node->objId == 0x30 && node->type == 0 && Em30CheckAttack(node)) {
                         if (abs_s32(node->x.HALF.HI - pair->entity0->x.HALF.HI) <= *(s16 *)(data_0211b298 + 0x26) &&
                             abs_s32(node->y.HALF.HI - pair->entity0->y.HALF.HI) <= *(s16 *)(data_0211b298 + 0x24)) {
@@ -97,8 +97,8 @@ BOOL Knife_Single_SinglePlay_UpdateEnemyCheck(void *self, SpWorkPair *pair) {
                     node = (Entity *)((EntityNode *)node)->next;
                 }
             } else {
-                node = (Entity *)data_0212c6b0[4].next;
-                while (node != (Entity *)&data_0212c6b0[4]) {
+                node = (Entity *)objListHeads[4].next;
+                while (node != (Entity *)&objListHeads[4]) {
                     if (node->objId == 8 && node->action == 3) {
                         VecFx32 posA = {0, 0, 0};
                         posA.x = pair->entity0->x.HALF.HI << 12;

@@ -34,7 +34,7 @@ void yousei_init(void) {
     SoundReq(0x80010000);
     DispReset();
     *(u16 *)0x05000000 = 0;
-    data_021355a0[0] = 0;
+    mainPaletteBuffer[0] = 0;
     ComRequest(5);
     ObjWorkPoolClear();
     ObjMoveInit();
@@ -56,7 +56,7 @@ void yousei_init(void) {
     }
     DataLoad((u16)dataId);
     DataLoad(1);
-    hud = (u8 *)data_021361a0;
+    hud = (u8 *)hudTileMap;
     MIi_CpuClear16(0, hud, 0x1000);
     MIi_CpuClearFast(0, (void *)0x06000000, 0x800);
     demolink_set();

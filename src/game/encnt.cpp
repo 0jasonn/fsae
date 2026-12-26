@@ -117,8 +117,8 @@ BOOL area_check(u8 area) {
         return 0;
     }
     for (; trigger->x != 0xff; trigger++) {
-        x = data_0213492c[area].x + trigger->x * 16;
-        y = data_0213492c[area].y + trigger->y * 16;
+        x = ((AreaOffset *)areaOrigins)[area].x + trigger->x * 16;
+        y = ((AreaOffset *)areaOrigins)[area].y + trigger->y * 16;
         x = player->x.HALF.HI - (s16)x;
         y = player->y.HALF.HI - (s16)y;
         w = trigger->width << 4;
@@ -151,7 +151,7 @@ void encnt_setinit(void) {
     encntState.kind = (encntState.table[index + 1] & 0xf000) >> 12;
     encntState.timerReload = (Random() & 1) + 3;
     retry = 0;
-    for (head = data_0212c6b0; head < data_0212c6b0 + 8; head++) {
+    for (head = objListHeads; head < objListHeads + 8; head++) {
         for (node = head->next; node != head; node = node->next) {
             if (((Entity *)node)->objKind == 3 && ((Entity *)node)->objId == encntState.posA) {
                 if (retry++ > 8) {
@@ -205,7 +205,7 @@ void housha0(EncntEntry *e, u16 index) {
     x = (e->x + (trigTable[e->angle * 8] >> 4)) & 0x3ff;
     y = (e->y + (trigTable[e->angle * 8 + 0x40] >> 4)) & 0x3ff;
     cell = (x - mapState.originX) >> 4 | ((y - mapState.originY) >> 4) << 6;
-    if (data_02158fa0.attr[cell] != 0 || data_02163fa4.attr[cell] != 0) {
+    if (bgBuffLayer1.attr[cell] != 0 || bgBuffLayer2.attr[cell] != 0) {
         e->taken = 1;
     } else {
         e->x = x;
@@ -267,11 +267,11 @@ void housha0att(EncntEntry *e, u16 index) {
     y = (e->y + (trigTable[e->angle * 8 + 0x40] >> 4)) & 0x3ff;
     cell = (x - mapState.originX) >> 4 | ((y - mapState.originY) >> 4) << 6;
     blocked = 0;
-    if (data_02158fa0.attr[cell] != 0 || data_02163fa4.attr[cell] != 0) {
+    if (bgBuffLayer1.attr[cell] != 0 || bgBuffLayer2.attr[cell] != 0) {
         blocked = 2;
     }
     for (i = 0; i < 4; i++) {
-        if (data_02158fa0.attr[cell + cellDeltaTable[i]] != 0 || data_02163fa4.attr[cell + cellDeltaTable[i]] != 0) {
+        if (bgBuffLayer1.attr[cell + cellDeltaTable[i]] != 0 || bgBuffLayer2.attr[cell + cellDeltaTable[i]] != 0) {
             blocked++;
         }
     }
@@ -363,7 +363,7 @@ void encnt_poscheck(void) {
                 entry->x = (entry->x & 0x3f0) + 8;
                 entry->y = (entry->y & 0x3f0) + 8;
                 cell = ((entry->x - mapState.originX) >> 4) | (((entry->y - mapState.originY) >> 4) << 6);
-                if (data_02158fa0.attr[cell] != 0 || data_02163fa4.attr[cell] != 0) {
+                if (bgBuffLayer1.attr[cell] != 0 || bgBuffLayer2.attr[cell] != 0) {
                     entry->taken = 1;
                 }
             case 3:

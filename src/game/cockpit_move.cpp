@@ -305,13 +305,13 @@ void rupee_disp(void) {
             digits = 5;
         }
     }
-    page = (u16 *)data_021361a0[cockpitState.bufferIndex];
+    page = (u16 *)hudTileMap[cockpitState.bufferIndex];
     q = page + 0x2d8;
     q[0] = 0;
     q[0x20] = 0;
     q[1] = 0;
     q[0x21] = 0;
-    page = (u16 *)data_021361a0[cockpitState.bufferIndex] + (0x1d - digits) + 0x2c0;
+    page = (u16 *)hudTileMap[cockpitState.bufferIndex] + (0x1d - digits) + 0x2c0;
     base = cockpitState.unk_0d == 0 ? 0x201c : data_020cf810[data_0212c4a0.frame / 8];
     base1 = base + 1;
     base2 = base1 + 1;
@@ -319,7 +319,7 @@ void rupee_disp(void) {
     page[1] = base1;
     page[0x20] = base2;
     page[0x21] = base2 + 1;
-    cockpit_write_rupee((u16 *)data_021361a0[cockpitState.bufferIndex] + 0x2de, rupees, digits, 0x3000);
+    cockpit_write_rupee((u16 *)hudTileMap[cockpitState.bufferIndex] + 0x2de, rupees, digits, 0x3000);
 }
 
 // addrupee_disp (0x020274d0): draws the rupee gain/loss counters next to the rupee count (cockpitState +0x14..+0x23).
@@ -340,7 +340,7 @@ void addrupee_disp(void) {
             return;
         }
     }
-    p = (u16 *)data_021361a0[cockpitState.bufferIndex] + 0x29a;
+    p = (u16 *)hudTileMap[cockpitState.bufferIndex] + 0x29a;
     for (i = 0; i < 6; i++, p++) {
         p[0] = 0;
         p[0x20] = 0;
@@ -366,8 +366,8 @@ void addrupee_disp(void) {
             digits = 4;
         }
     }
-    cockpit_write_rupee((u16 *)data_021361a0[cockpitState.bufferIndex] + 0x29e, value, digits, flags);
-    page = (u16 *)data_021361a0[cockpitState.bufferIndex] + (0x1e - digits) + 0x280;
+    cockpit_write_rupee((u16 *)hudTileMap[cockpitState.bufferIndex] + 0x29e, value, digits, flags);
+    page = (u16 *)hudTileMap[cockpitState.bufferIndex] + (0x1e - digits) + 0x280;
     if (cockpitState.rupeeShown > 0) {
         page[0] = 0x1030;
         page[0x20] = 0x1050;

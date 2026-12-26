@@ -87,7 +87,7 @@ void CockpitOn(void) {
     func_02027778();
     bg_trans_body();
     cockpitState.transMask = 1 << cockpitState.bufferIndex;
-    MIi_CpuCopyFast(data_021361a0[cockpitState.bufferIndex], data_021361a0[cockpitState.bufferIndex ^ 1], 0x140);
+    MIi_CpuCopyFast(hudTileMap[cockpitState.bufferIndex], hudTileMap[cockpitState.bufferIndex ^ 1], 0x140);
     CockpitUpdate();
 }
 
@@ -105,7 +105,7 @@ void CockpitScreenSwap(void) {
     }
     cockpitState.redraw = 0;
     displayState.bg[0].transRequest = 1;
-    displayState.bg[0].buffer = data_021361a0[cockpitState.bufferIndex];
+    displayState.bg[0].buffer = hudTileMap[cockpitState.bufferIndex];
     cockpitState.bufferIndex ^= 1;
 }
 
@@ -132,7 +132,7 @@ void CockpitRecovery(u8 kind, u8 amount) {
 void cockpit_load(void) {
     DataLoad(1);
     func_02027778();
-    MIi_CpuCopyFast(data_021361a0[0], data_021361a0[1], 0x800);
+    MIi_CpuCopyFast(hudTileMap[0], hudTileMap[1], 0x800);
 }
 
 // Sets the same two-bit setting in both HUD tile objects (data_0212c4a0, see CockpitInit in cockpit_11.cpp).
@@ -141,7 +141,7 @@ void cockpit_obj_set(u8 index) {
     data_0212c4a0.entries[0].setting = data_0212c4a0.entries[1].setting;
 }
 
-#define HUD_PAGE ((u16 *)data_021361a0[cockpitState.bufferIndex])
+#define HUD_PAGE ((u16 *)hudTileMap[cockpitState.bufferIndex])
 
 // fill_rect(x, y, width, height) (0x0202688c): fills a rectangle of the HUD tile map (32 tiles per row) of the current
 // page with tile 10 and draws the frame of border tiles around it.
@@ -192,7 +192,7 @@ void mapmode_move(void) {
         cockpitState.clearMask = 1 << (cockpitState.bufferIndex ^ 1);
         displayState.blendCnt = 0;
         displayState.displayFlags &= ~0x4000;
-        MIi_CpuClearFast(0, data_021361a0[cockpitState.bufferIndex] + 0x140, 0x280);
+        MIi_CpuClearFast(0, hudTileMap[cockpitState.bufferIndex] + 0x140, 0x280);
         func_02026774();
     } else {
         switch (cockpitState.mapStep) {
@@ -230,7 +230,7 @@ void Cockpit(void) {
             mapmode_move();
         } else if (cockpitState.clearMask != 0 && (cockpitState.clearMask & (1 << cockpitState.bufferIndex))) {
             cockpit_obj_set(2);
-            MIi_CpuClearFast(0, data_021361a0[cockpitState.bufferIndex], 0x800);
+            MIi_CpuClearFast(0, hudTileMap[cockpitState.bufferIndex], 0x800);
             cockpitState.clearMask &= (u8)~(1 << cockpitState.bufferIndex);
             cockpitState.redraw = 1;
         }
@@ -239,7 +239,7 @@ void Cockpit(void) {
         if (cockpitState.mapStep == 0) {
             if (cockpitState.clearMask != 0) {
                 if (cockpitState.clearMask & (1 << cockpitState.bufferIndex)) {
-                    MIi_CpuClearFast(0, data_021361a0[cockpitState.bufferIndex] + 0x140, 0x280);
+                    MIi_CpuClearFast(0, hudTileMap[cockpitState.bufferIndex] + 0x140, 0x280);
                     cockpitState.clearMask = 0;
                     cockpitState.redraw = 1;
                 }

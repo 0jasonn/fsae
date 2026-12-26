@@ -53,10 +53,10 @@ void em26_init(Entity *e) {
     if (V(e)->resetTimer == 0) {
         V(e)->resetVal2 = ((e->x.HALF.HI & 0x3f) << 4) + 0x10;
         V(e)->resetVal3 = ((e->y.HALF.HI & 0x3f) << 4) + 0x10;
-        V(e)->resetVal0 = data_0213492c[e->areaIndex * 2] + ((e->x.HALF.HI & 0xfc0) >> 2);
-        V(e)->resetVal1 = em12_spawnOffsetY[e->areaIndex * 2] + ((e->y.HALF.HI & 0xfc0) >> 2);
-        e->x.HALF.HI = e->type2 * 16 + 8 + data_0213492c[e->areaIndex * 2];
-        e->y.HALF.HI = e->timer * 16 + 8 + em12_spawnOffsetY[e->areaIndex * 2];
+        V(e)->resetVal0 = areaOrigins[e->areaIndex * 2] + ((e->x.HALF.HI & 0xfc0) >> 2);
+        V(e)->resetVal1 = areaOriginsY[e->areaIndex * 2] + ((e->y.HALF.HI & 0xfc0) >> 2);
+        e->x.HALF.HI = e->type2 * 16 + 8 + areaOrigins[e->areaIndex * 2];
+        e->y.HALF.HI = e->timer * 16 + 8 + areaOriginsY[e->areaIndex * 2];
         func_0208ae30(e);
     }
     V(e)->homeX = e->x.HALF.HI;

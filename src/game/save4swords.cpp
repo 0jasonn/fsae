@@ -14,7 +14,7 @@ s32 Save4Swords(u8 slot) {
     MultiSioEntry *save;
     GameSlot *gs;
     GameSlotWord *word;
-    save = &data_021350b0[multiSioSelect.index];
+    save = &saveSlots[multiSioSelect.index];
     gs = &gameState.slots[slot];
     word = &gameState.slotWords[slot];
 

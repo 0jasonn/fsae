@@ -17,7 +17,7 @@ void kinomi_disp(void) {
     s32 index;
     u8 i;
 
-    block = data_021361a0[cockpitState.bufferIndex];
+    block = hudTileMap[cockpitState.bufferIndex];
     table = data_020cf868;
     i = 0;
     do {
@@ -43,9 +43,9 @@ void kinomi_write_sub(u16 *dst, u8 mode, u16 value);
 // kinomi_write (0x02027930): three kinomi tile pairs in the block selected by cockpitState.bufferIndex (0x800 bytes each). Each
 // pair takes its mode from one of the 2-bit nutBits fields of the current player (data_0212c53c).
 void kinomi_write(void) {
-    kinomi_write_sub((u16 *)(data_021361a0[cockpitState.bufferIndex] + 0x8e + 0x100), data_0212c53c->nutBits.b0, 0x2e);
-    kinomi_write_sub((u16 *)(data_021361a0[cockpitState.bufferIndex] + 0x4e + 0x200), data_0212c53c->nutBits.b2, 0x102d);
-    kinomi_write_sub((u16 *)(data_021361a0[cockpitState.bufferIndex] + 0xe + 0x300), data_0212c53c->nutBits.b4, 0x202c);
+    kinomi_write_sub((u16 *)(hudTileMap[cockpitState.bufferIndex] + 0x8e + 0x100), data_0212c53c->nutBits.b0, 0x2e);
+    kinomi_write_sub((u16 *)(hudTileMap[cockpitState.bufferIndex] + 0x4e + 0x200), data_0212c53c->nutBits.b2, 0x102d);
+    kinomi_write_sub((u16 *)(hudTileMap[cockpitState.bufferIndex] + 0xe + 0x300), data_0212c53c->nutBits.b4, 0x202c);
 }
 
 // Writes two tile words at dst: mode 0 blanks both with tile 0xc, mode 1 writes value then 0xc, any other mode writes

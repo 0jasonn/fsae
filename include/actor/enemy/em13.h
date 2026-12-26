@@ -4,6 +4,7 @@
 #include "engine/player.h"
 
 #include "engine/map_state.h"
+#include "game/area_origin.h"
 
 // Actor-specific fields of em13 (Wizzrobe family). Offsets are those of Entity.
 typedef struct Vars_em13 {
@@ -26,8 +27,6 @@ extern const EntityFunc em13_actionTable[];
 extern const u8 em13_hitbox[];
 extern const s8 wizWarpOffsets[];
 extern const s16 em13_randomCellOffsets[];
-extern u16 data_0213492c[];   // spawn offset x per area (shared, declared in enemy/em12.h)
-extern u16 em12_spawnOffsetY[];  // spawn offset y per area (em12_spawnOffsetY)
 
 void WizVanishInit(Entity *e);
 void WizWarpVanish(Entity *e);

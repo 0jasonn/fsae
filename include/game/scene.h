@@ -3,6 +3,7 @@
 
 #include "engine/misc.h"
 #include "game/pause_req.h"
+#include "game/area_origin.h"
 
 // Pairs of u16 (x and y bounds) indexed by player or effect number
 extern const u16 data_02104a30[][2];
@@ -22,7 +23,6 @@ extern const u8 spawnList_0534e0_mid[];
 extern const u8 spawnList_0534e0_high[];
 extern const u8 spawnList_kazan2a1_set[];
 extern const u8 spawnList_kazan2a1_clear[];
-extern u16 data_0213492c[];
 extern const u16 data_02109484[];
 extern const u16 data_0210948c[];
 extern const u16 data_02109494[];

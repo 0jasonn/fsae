@@ -21,7 +21,7 @@ void ScrollMove(void) {
 
 int GetBgBuffAdrs(int a) {
     if (((u32)a >> 14) == 2) {
-        return (int)&data_02163fa4;
+        return (int)&bgBuffLayer2;
     }
-    return (int)&data_02158fa0;
+    return (int)&bgBuffLayer1;
 }

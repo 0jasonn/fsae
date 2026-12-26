@@ -16,9 +16,9 @@ void matsuri_init(Entity *e) {
     VMATSURI(e)->typeBits = ParseTypeBits(e->type);
     e->action++;
     bits = (u32)GetInfoAdrs(e->areaIndex, e->timer);
-    VMATSURI(e)->baseX = data_0213492c[e->areaIndex * 2] + ((bits & 0xff) << 4);
+    VMATSURI(e)->baseX = areaOrigins[e->areaIndex * 2] + ((bits & 0xff) << 4);
     bits = bits >> 8;
-    VMATSURI(e)->baseY = em12_spawnOffsetY[e->areaIndex * 2] + ((bits & 0xff) << 4);
+    VMATSURI(e)->baseY = areaOriginsY[e->areaIndex * 2] + ((bits & 0xff) << 4);
     bits = bits >> 8;
     VMATSURI(e)->rangeX = bits & 0xff;
     bits = bits >> 8;

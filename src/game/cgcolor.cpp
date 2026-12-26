@@ -26,7 +26,7 @@ void SetCgColor(u32 index, u32 color) {
     if (table != NULL) {
         color = table[color & 0x1f] | table[((color & 0x3e0) >> 5) + 0x20] | table[((color & 0x7c00) >> 10) + 0x40];
     }
-    data_021355a0[index] = color;
+    mainPaletteBuffer[index] = color;
     em2f_mapFlag |= 1 << (index >> 4);
 }
 

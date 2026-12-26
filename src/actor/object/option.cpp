@@ -419,7 +419,7 @@ void optionGuide(Entity *e) {
     if (slot >= 3) {
         return;
     }
-    if (data_021350b0[slot].status <= 0) {
+    if (saveSlots[slot].status <= 0) {
         return;
     }
     e->y.HALF.HI = data_020d8a74[slot];

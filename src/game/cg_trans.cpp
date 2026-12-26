@@ -21,10 +21,10 @@ void CgTrans(void) {
     u8 i;
 
     if (mask != 0) {
-        source = data_02135da0;
+        source = fadedPaletteBuffer;
     } else {
         mask = data_02134918;
-        source = data_021355a0;
+        source = mainPaletteBuffer;
     }
     if (mask != 0) {
         size = 0x20;

@@ -60,7 +60,7 @@ void nameEntryUIView_entryCheck(void *self) {
         goto copyDone;
     }
     {
-        slot = &data_021350b0[selectedSlot];
+        slot = &saveSlots[selectedSlot];
         do {
             slot->str08[i] = *(u16 *)(obj + 0x34 + i * 2);
             i++;
@@ -90,7 +90,7 @@ void nameEntryUIView_entry_regist(void *self) {
         return;
     }
     subtask_dialogDelete();
-    if (data_021350b0[sel].status != 0) {
+    if (saveSlots[sel].status != 0) {
         clearSaveData(sel);
         subtask_dialogCreate(6, 0, 0, 0);
         obj[0x49] = 6;

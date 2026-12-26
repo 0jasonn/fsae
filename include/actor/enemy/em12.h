@@ -3,6 +3,7 @@
 
 #include "engine/entity.h"
 #include "engine/player.h"
+#include "game/area_origin.h"
 
 // Em12 actor fields (file-local overlay for src/enemy/em12.c)
 typedef union Em12Word70 {
@@ -32,8 +33,6 @@ typedef struct Vars_Em12 {
 #include "engine/map_state.h"
 #include "engine/frame_counter.h"
 #include "engine/em12_type_masks.h"
-extern u16 data_0213492c[];
-extern u16 em12_spawnOffsetY[];
 extern const u8 em12_hitbox[];
 extern const s8 em12_kemuriOffsets[];
 extern const s8 em12_walkOffsets[];

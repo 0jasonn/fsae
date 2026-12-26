@@ -17,8 +17,8 @@ void MapLoad(u32 *entries, u8 mode) {
     void *src;
 
     if (mode == 0) {
-        MemClearFast(data_02163fa4.screen, 0x2000);
-        MemClearFast(data_02163fa4.attr, 0x1000);
+        MemClearFast(bgBuffLayer2.screen, 0x2000);
+        MemClearFast(bgBuffLayer2.attr, 0x1000);
     }
     entry = entries;
     do {

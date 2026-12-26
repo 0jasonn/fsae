@@ -9,7 +9,7 @@
 // stagesel_save (0x0207aeec): stores the flags and the slot word of one player in the save entry of the selected file
 // and writes the file.
 int stagesel_save(u8 player) {
-    MultiSioEntry *entry = &data_021350b0[multiSioSelect.index];
+    MultiSioEntry *entry = &saveSlots[multiSioSelect.index];
     PlayerFlags *src = &enemyTypeFlags[player];
 
     entry->word00 = src->flags;

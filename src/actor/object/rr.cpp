@@ -1,5 +1,6 @@
 #include "engine/functions.h"
 #include "global.h"
+#include "game/area_origin.h"
 
 // Rr (rupee rush) actor (module rr). Address -> name:
 //   0x02074cf8 rr_main (provisional name; dispatches on e->action)
@@ -12,8 +13,6 @@ extern const EntityFunc rr_actions[];         // rr_actions, indexed by e->actio
 extern const u8 setRupee_kindTable[];         // setRupee_kindTable, indexed by the kind index
 #include "engine/em12_type_masks.h"
 extern const u32 flagBits[];                  // indexed by e->type2
-extern u16 data_0213492c[];                   // per area x offset, u16 pairs
-extern u16 em12_spawnOffsetY[];               // per area y offset, u16 pairs
 
 void setRupee(Entity *e, u16 x, u16 y);
 
@@ -78,8 +77,8 @@ void rr_move(Entity *e) {
         return;
     }
     e->timer = e->subtimer;
-    x = (u16)((v->cursor[0] << 4 | 8) + data_0213492c[e->areaIndex * 2]);
-    y = (u16)((v->cursor[1] << 4 | 8) + em12_spawnOffsetY[e->areaIndex * 2]);
+    x = (u16)((v->cursor[0] << 4 | 8) + areaOrigins[e->areaIndex * 2]);
+    y = (u16)((v->cursor[1] << 4 | 8) + areaOriginsY[e->areaIndex * 2]);
     setRupee(e, x, y);
     v->cursor += 2;
 }

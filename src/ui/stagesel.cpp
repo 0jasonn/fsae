@@ -46,7 +46,7 @@ void sr_exit(void) {
     }
     DispReset();
     *(u16 *)0x05000000 = 0;
-    data_021355a0[0] = 0;
+    mainPaletteBuffer[0] = 0;
     ObjWorkPoolClear();
     ObjMoveInit();
     EndingFinish();

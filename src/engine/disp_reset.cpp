@@ -23,7 +23,7 @@ void DispReset(void) {
     MIi_CpuClearFast(0xc0, (void *)0x07000000, 0x400);
     MIi_CpuClearFast(0xc0, objAffineSet, 0x800);
     MIi_CpuClearFast(zero, data_0212ccb0, 0x200);
-    MIi_CpuClearFast(zero, data_021361a0, 0x1000);
+    MIi_CpuClearFast(zero, hudTileMap, 0x1000);
     if (hblankDma.enabled != 0) {
         MI_StopDma(zero);
         hblankDma.enabled = zero;

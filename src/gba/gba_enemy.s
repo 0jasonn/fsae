@@ -221,13 +221,13 @@
     .extern data_021348dc
     .extern data_021348f4
     .extern data_0213490c
-    .extern data_0213492c
+    .extern areaOrigins
     .extern data_02134944
     .extern data_02140fa0
     .extern data_02148fa0
-    .extern data_02158fa0
+    .extern bgBuffLayer1
     .extern data_0215afa4
-    .extern data_02163fa4
+    .extern bgBuffLayer2
     .extern data_02163fa8
     .extern data_02165fa8
     .extern data_02171e08
@@ -1852,7 +1852,7 @@ _Z13func_02085024P9OBJ_WORK_PKth:
     mov r0, #0x0 ; 020850b0 movs r0, #0x0
     pop {r4, r5, r6, r7, pc} ; 020850b2 pop {r4, r5, r6, r7, pc}
 .L_020850b4:
-    .word data_0213492c ; 020850b4
+    .word areaOrigins ; 020850b4
 .L_020850b8:
     .word 0xffff ; 020850b8
 .L_020850bc:

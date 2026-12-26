@@ -97,15 +97,15 @@ void make_cockpit(void) {
 
     cockpitState.redraw = 1;
     cockpitState.bufferIndex = 0;
-    MIi_CpuClearFast(0, data_021361a0, 0x1000);
+    MIi_CpuClearFast(0, hudTileMap, 0x1000);
     tile = 0x201c;
-    icon = (u16 *)data_021361a0[cockpitState.bufferIndex] + 0x2d8;
+    icon = (u16 *)hudTileMap[cockpitState.bufferIndex] + 0x2d8;
     icon[0] = tile;
     score = gameState.score;
     icon[1] = tile + 1;
     icon[0x20] = tile + 2;
     icon[0x21] = tile + 3;
-    ranking_write_rupee((u16 *)data_021361a0[cockpitState.bufferIndex] + 0x2de, score >= 99999 ? 99999 : score, 5,
+    ranking_write_rupee((u16 *)hudTileMap[cockpitState.bufferIndex] + 0x2de, score >= 99999 ? 99999 : score, 5,
                         0x3000);
     func_02026774();
 }
@@ -149,7 +149,7 @@ void ranking_init(void) {
     }
     DispReset();
     *(u16 *)0x05000000 = 0x6739;
-    data_021355a0[0] = 0x6739;
+    mainPaletteBuffer[0] = 0x6739;
     ObjWorkPoolClear();
     ObjMoveInit();
     VGroupInit();
@@ -163,7 +163,7 @@ void ranking_init(void) {
     }
     CgLoad(0x14);
     *(u16 *)0x05000000 = 0x6739;
-    data_021355a0[0] = 0x6739;
+    mainPaletteBuffer[0] = 0x6739;
     DataLoad(1);
     DataLoad(0x23);
     DataLoad(gameState.playerCount + 0x22);

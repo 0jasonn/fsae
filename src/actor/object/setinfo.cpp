@@ -28,8 +28,8 @@ u16 *setinfo(Entity *e, u16 *script) {
             break;
         }
         ObjPosCopy(e, child);
-        child->x.HALF.HI = data_0213492c[e->areaIndex * 2] + ((((u32)*cursor << 26) >> 22) + 8);
-        child->y.HALF.HI = (((*cursor & 0xfc0) >> 2) + 8) + em12_spawnOffsetY[e->areaIndex * 2];
+        child->x.HALF.HI = areaOrigins[e->areaIndex * 2] + ((((u32)*cursor << 26) >> 22) + 8);
+        child->y.HALF.HI = (((*cursor & 0xfc0) >> 2) + 8) + areaOriginsY[e->areaIndex * 2];
         child->type = opcode;
         break;
     case 0xa:

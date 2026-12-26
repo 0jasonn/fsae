@@ -24,7 +24,7 @@ void fileSelUIView_errorFileInit(void *self) {
     MultiSioEntry *entry;
     s8 state;
 
-    base = data_021350b0;
+    base = saveSlots;
     for (i = 0; i < 3; i++) {
         entry = &base[i];
         state = entry->status;
@@ -73,7 +73,7 @@ void fileSelUIView_updateFileselScreen(FileSelUIView *self) {
             top = slot * 6 + 4;
             set_bg_char_16_16(data_0217a23c.work->bgBuffer, 0x13, top, 3, 0x78);
             set_bg_char_8_8(data_0217a23c.work->bgBuffer, 0x15, slot * 6 + 5, 1, 0x55);
-            file = &data_021350b0[slot];
+            file = &saveSlots[slot];
             values[0] = file->w18;
             values[1] = file->h06;
             if (file->word00 & 2) {

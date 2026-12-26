@@ -16,12 +16,12 @@ void fsCopyFile(u8 srcSlot, u8 dstSlot) {
     dstSlot &= 7;
     fsSaveBegin();
     fsUpdateStatus(srcSlot);
-    if (data_021350b0[srcSlot].status == 0) {
-        Knife_writeMediaFlagged(dstSlot, (const u32 *)&data_021350b0[srcSlot]);
+    if (saveSlots[srcSlot].status == 0) {
+        Knife_writeMediaFlagged(dstSlot, (const u32 *)&saveSlots[srcSlot]);
     }
     fsUpdateStatus(dstSlot);
-    if (data_021350b0[dstSlot].status != 0) {
-        data_021350b0[dstSlot].status = 7;
+    if (saveSlots[dstSlot].status != 0) {
+        saveSlots[dstSlot].status = 7;
     }
     fsSaveEnd();
 }

@@ -48,16 +48,16 @@ void GetSubtaskPlayerStatus(int playerIndex, SUBTASK_PLAYER_WORK *status) {
             return;
         }
         status->flag = subtask_getFlag(playerIndex);
-        status->bit4 = (data_021350b0[multiSioSelect.index].word00 & 2) != 0;
-        status->bit5 = (data_021350b0[multiSioSelect.index].word00 & 1) != 0;
-        status->bit6 = (data_021350b0[multiSioSelect.index].word00 & 0x200) != 0;
-        status->bit7 = (data_021350b0[multiSioSelect.index].word00 & 0x400) != 0;
-        status->bit8 = (data_021350b0[multiSioSelect.index].word00 & 0x1000) != 0;
-        status->field9 = data_021350b0[multiSioSelect.index].b05 >> 2;
-        status->field11 = data_021350b0[multiSioSelect.index].b05;
-        status->field13 = data_021350b0[multiSioSelect.index].b05 >> 4;
-        status->medalValue = data_021350b0[multiSioSelect.index].h06;
-        status->ruppyValue = data_021350b0[multiSioSelect.index].w18;
+        status->bit4 = (saveSlots[multiSioSelect.index].word00 & 2) != 0;
+        status->bit5 = (saveSlots[multiSioSelect.index].word00 & 1) != 0;
+        status->bit6 = (saveSlots[multiSioSelect.index].word00 & 0x200) != 0;
+        status->bit7 = (saveSlots[multiSioSelect.index].word00 & 0x400) != 0;
+        status->bit8 = (saveSlots[multiSioSelect.index].word00 & 0x1000) != 0;
+        status->field9 = saveSlots[multiSioSelect.index].b05 >> 2;
+        status->field11 = saveSlots[multiSioSelect.index].b05;
+        status->field13 = saveSlots[multiSioSelect.index].b05 >> 4;
+        status->medalValue = saveSlots[multiSioSelect.index].h06;
+        status->ruppyValue = saveSlots[multiSioSelect.index].w18;
         status->floatValue = func_0200dd38(floatValue);
     }
 }

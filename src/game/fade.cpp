@@ -109,8 +109,8 @@ void MakeFadeBuff256(u32 weight) {
     s32 color;
     u32 b;
 
-    src = data_021355a0;
-    dst = data_02135da0;
+    src = mainPaletteBuffer;
+    dst = fadedPaletteBuffer;
     color = blendRequest.blendColor;
     for (i = 0; i < 0x20; i++) {
         if (blendRequest.resetValue & (1 << i)) {

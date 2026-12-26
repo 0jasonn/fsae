@@ -84,7 +84,7 @@ void pause_return(void) {
     }
     DispReset();
     *(u16 *)0x05000000 = 0x6739;
-    data_021355a0[0] = 0x6739;
+    mainPaletteBuffer[0] = 0x6739;
     ObjWorkPoolClear();
     ObjMoveInit();
     MessageInitialize();
@@ -172,7 +172,7 @@ void pause_retry(void) {
     }
     DispReset();
     *(u16 *)0x05000000 = 0;
-    data_021355a0[0] = 0;
+    mainPaletteBuffer[0] = 0;
     ObjWorkPoolClear();
     ObjMoveInit();
     MessageInitialize();

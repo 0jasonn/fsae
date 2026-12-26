@@ -38,7 +38,7 @@ void terminateInfo_init(void) {
     DataLoad(0x1b);
     SetCgColor(0, 0);
     *(u16 *)0x05000000 = 0;
-    data_021355a0[0] = 0;
+    mainPaletteBuffer[0] = 0;
     dispcnt = (u32 *)0x04001000;
     *dispcnt = *dispcnt & ~0x1f00;
     func_020827a8(8);

@@ -47,7 +47,7 @@ void multiplay_gameover(void) {
         }
         DispReset();
         *(u16 *)0x05000000 = 0;
-        data_021355a0[0] = 0;
+        mainPaletteBuffer[0] = 0;
         ObjWorkPoolClear();
         ObjMoveInit();
         VGroupInit();
@@ -58,7 +58,7 @@ void multiplay_gameover(void) {
         CgLoad(0x15);
         DataLoad(0x1b);
         *(u16 *)0x05000000 = 0;
-        data_021355a0[0] = 0;
+        mainPaletteBuffer[0] = 0;
         displayState.displayFlags = 0x1240;
         displayState.bg[1].cnt = *(u16 *)(data_020ce4d0 + 0x2a);
         displayState.bg[1].scrollY = 0;

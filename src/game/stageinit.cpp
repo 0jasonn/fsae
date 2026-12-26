@@ -48,9 +48,9 @@ void Init_Kazan2A1(void) {
     }
 }
 
-// Converts the two points in pos (x0, y0, x1, y1) to tile indices, offset by data_0213492c, and writes them
+// Converts the two points in pos (x0, y0, x1, y1) to tile indices, offset by areaOrigins, and writes them
 // to the two layers with func_02083694.
 void Scene_StoreTileIndices(const u16 *pos, u32 layer0, u32 layer1) {
-    func_02083694(layer0, (u16)(((pos[0] + data_0213492c[2]) >> 4) | (((pos[1] + data_0213492c[3]) >> 4) << 6)), 0x4000);
-    func_02083694(layer1, (u16)(((pos[2] + data_0213492c[2]) >> 4) | (((pos[3] + data_0213492c[3]) >> 4) << 6)), 0x4000);
+    func_02083694(layer0, (u16)(((pos[0] + areaOrigins[2]) >> 4) | (((pos[1] + areaOrigins[3]) >> 4) << 6)), 0x4000);
+    func_02083694(layer1, (u16)(((pos[2] + areaOrigins[2]) >> 4) | (((pos[3] + areaOrigins[3]) >> 4) << 6)), 0x4000);
 }

@@ -13,8 +13,8 @@ extern "C" void fsCreateFile(u8 slot);
 // fsCreateFile(unsigned char) (0x020a7480, invented name): sets the two flags of a slot, writes the file with the 0x80
 // bit set and updates the status
 void fsCreateFile(u8 slot) {
-    data_021350b0[slot].unk_2c = 1;
-    data_021350b0[slot].unk_2d = 1;
+    saveSlots[slot].unk_2c = 1;
+    saveSlots[slot].unk_2d = 1;
     fsSaveBegin();
     slot |= 0x80;
     Save4SwordsFile(slot);

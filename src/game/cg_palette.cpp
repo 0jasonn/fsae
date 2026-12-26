@@ -20,7 +20,7 @@ void CgPalletSet(u16 *source, u32 slot, u32 count) {
     }
     em2f_mapFlag |= mask;
     table = data_020f2a18;
-    dest = data_021355a0 + slot * 16;
+    dest = mainPaletteBuffer + slot * 16;
     bytes = count * 32;
     if (table != NULL) {
         do {

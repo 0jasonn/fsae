@@ -51,13 +51,13 @@ void stagesel_exit(void) {
         DispReset();
         zero = 0;
         *(u16 *)0x05000000 = zero;
-        data_021355a0[0] = zero;
+        mainPaletteBuffer[0] = zero;
         ObjMoveInit();
         ObjWorkPoolClear();
         func_0202809c();
         ZeldaFadeFinish();
         *(u16 *)0x05000000 = zero;
-        data_021355a0[0] = zero;
+        mainPaletteBuffer[0] = zero;
         gameState.unk_01 = data_02116720[((u8 *)KnifeApp_getInstance())[0xcb0]];
         if (((u8 *)KnifeApp_getInstance())[0xcb0] == 0) {
             zero = 1;

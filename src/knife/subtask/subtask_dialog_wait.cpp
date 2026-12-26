@@ -26,7 +26,7 @@ BOOL subtask_dialogWaitSend(void *view) {
     }
     if (status == 2) {
         index = data_021806f0[0x53d];
-        if (((Knife::Comm::WirelessManager *)(obj))->startParent(4, 0x34, data_021350b0[index].str08, 0xe) != 0) {
+        if (((Knife::Comm::WirelessManager *)(obj))->startParent(4, 0x34, saveSlots[index].str08, 0xe) != 0) {
             return 1;
         }
         SoundReq(0x40);

@@ -1,7 +1,7 @@
 // N3 (round 15): not retried; still 4 diff lines (product/entry register pair).
 // O1 r2: unchanged at 4 lines; entry pointer forms (data + idx, (*entry).word00, *(u32 *)entry, CSE-only) tried: product/entry register pair stays swapped (same coalescing pattern as rupee_disp).
 // O1 (backlog): still 4 lines. All 20 orders of tag/entry/value/saveWord, entry->word00, u32* views: the add (entry) lands in r2 and the product in r0; ROM the reverse.
-// r8: permuter 3 rounds x 4 x 250 (4), dls.py over decls + first statements (500 evals), 6 hand forms. Using data_021350b0[idx].word04 instead of entry->word04 puts smulbb in r2 as the ROM does (3 diff lines) but then entry is dead, the pool gets a second base word and the load is [r0, r2] instead of [r0, #4].
+// r8: permuter 3 rounds x 4 x 250 (4), dls.py over decls + first statements (500 evals), 6 hand forms. Using saveSlots[idx].word04 instead of entry->word04 puts smulbb in r2 as the ROM does (3 diff lines) but then entry is dead, the pool gets a second base word and the load is [r0, r2] instead of [r0, #4].
 // com_savedata 0x020284fc (r17): 4 diff lines with the modern headers (game/com_savedata.h, knife/comm/com.h, knife/comm/comm.h; CommErrorCheck is declared int in actor/enemy/commerror.h and void in comm.h, do not include both). Only the first block differs: ROM smulbb dest r2 / entry r0, ours r0 / r2.
 #include "engine/functions.h"
 #include "game/com_savedata.h"
@@ -22,11 +22,11 @@ void com_savedata(void) {
         return;
     }
     comWork.send.tag = 0x30;
-    entry = &data_021350b0[multiSioSelect.index];
-    comWork.send.value = data_021350b0[multiSioSelect.index].word00;
+    entry = &saveSlots[multiSioSelect.index];
+    comWork.send.value = saveSlots[multiSioSelect.index].word00;
     comWork.send.saveWord = entry->word04;
     if (KnifeApp_isWirelessMode(KnifeApp_getInstance()) == 0) {
-        flag = data_021350b0[multiSioSelect.index].b48;
+        flag = saveSlots[multiSioSelect.index].b48;
         if (comWork.status & 1) {
             setKnifeSaveData4S(0, comWork.send.value, comWork.send.saveWord, flag);
         }

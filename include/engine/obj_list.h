@@ -12,7 +12,7 @@ typedef struct EntityNode {
 
 // The 8 object list heads, one per object group (0x0212c6b0..0x0212c6f0, followed by data_0212c6f0, a DisplayState).
 // The symbols data_0212c6b8, data_0212c6c0 and data_0212c6d0 are heads 1, 2 and 4 of this array.
-extern EntityNode data_0212c6b0[8];
+extern EntityNode objListHeads[8];
 extern u8 objActionsFrozen; // nonzero: actors skip their action and only draw (map load, stage end, pause retry)
 extern EntityNode *data_0212c52c;   // node being updated by ObjMove; PutObjWork steps it back when it unlinks that node
 

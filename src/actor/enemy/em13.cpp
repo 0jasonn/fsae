@@ -35,9 +35,9 @@ void em13_init(Entity *e) {
     if (e->x.HALF.HI == 0 && e->y.HALF.HI == 0) {
         e->type2 = 2;
     } else {
-        V(e)->cellX = ((e->x.HALF.HI & 0xfc0) >> 2) + mapState.originX + data_0213492c[e->areaIndex * 2];
+        V(e)->cellX = ((e->x.HALF.HI & 0xfc0) >> 2) + mapState.originX + areaOrigins[e->areaIndex * 2];
         V(e)->subX = ((((u32)e->x.HALF.HI) << 26) >> 22) + 0x10;
-        V(e)->cellY = ((e->y.HALF.HI & 0xfc0) >> 2) + mapState.originY + em12_spawnOffsetY[e->areaIndex * 2];
+        V(e)->cellY = ((e->y.HALF.HI & 0xfc0) >> 2) + mapState.originY + areaOriginsY[e->areaIndex * 2];
         V(e)->subY = ((((u32)e->y.HALF.HI) << 26) >> 22) + 0x10;
         e->x.HALF.HI = V(e)->cellX + (V(e)->subX >> 1);
         e->y.HALF.HI = V(e)->cellY + (V(e)->subY >> 1);

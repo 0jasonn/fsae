@@ -16,7 +16,7 @@ void kakera_write(const u8 *kakera) {
     u8 index;
     const u16 *pattern;
 
-    dst = (u16 *)(data_021361a0[cockpitState.bufferIndex] + 0x1a8);
+    dst = (u16 *)(hudTileMap[cockpitState.bufferIndex] + 0x1a8);
     count = 4;
     do {
         index = *kakera++;

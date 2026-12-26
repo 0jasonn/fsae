@@ -3,6 +3,7 @@
 
 #include "engine/player.h"
 #include "actor/object/frontcheck.h" // cellDeltaTable
+#include "game/area_origin.h"
 
 // One record per spawn slot (encntEntries).
 typedef struct ENCNT_ { // original name ENCNT_
@@ -75,11 +76,6 @@ extern u8 encntSpawnCount;
 #include "engine/data_0212c540.h"
 extern u16 playerKeysPrev[4];
 
-typedef struct AreaRect {
-    u16 x;
-    u16 y;
-} AreaRect;
-extern AreaRect data_0213492c[];
 extern const u8 data_020f279c[];
 
 typedef void (*EncntPosFunc)(EncntEntry *entry, u16 index);

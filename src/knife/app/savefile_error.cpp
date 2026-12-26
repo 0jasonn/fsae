@@ -40,11 +40,11 @@ void savefile_error_init(void) {
     SetCgColor(0, 0);
     pal = (u16 *)0x05000000;
     *pal = 0;
-    data_021355a0[0] = 0;
+    mainPaletteBuffer[0] = 0;
     subTask_init_vram(1);
     *(u32 *)0x04001000 = *(u32 *)0x04001000 & ~0x1f00;
     pal[0x200] = 0;
-    data_021355a0[0] = 0;
+    mainPaletteBuffer[0] = 0;
     eff_fade_in_init(0x888);
     DispBg_set(&displayState.bg[0], ((const u16 *)data_020ce4d0)[0x12]);
     displayState.displayFlags = 0x1340;

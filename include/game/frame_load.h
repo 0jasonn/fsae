@@ -4,6 +4,7 @@
 // Multiplayer frame / room setup (frame_load, parts, history and the frame tables).
 #include "engine/functions.h"
 #include "actor/enemy/demo_loader.h"
+#include "game/area_origin.h"
 
 // Entry of the frame tables (bgmIndexTable[unk_01], returned by frame_select()): the frame record and a flag word for
 // parts_set.
@@ -18,7 +19,6 @@ extern FrameEntry *bgmIndexTable[8];
 extern FrameEntry *data_02103d68[];
 extern u16 data_02103d78[];
 
-extern u16 data_0213492c[];   // area origin: [0] and [1] cleared, [2] and [3] hold the frame's start cell * 16
 #include "engine/palette_buff.h"
 
 // Part record returned by parts_select (first word of a frame table entry).

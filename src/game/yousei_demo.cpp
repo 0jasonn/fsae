@@ -306,7 +306,7 @@ void yousei_end(void) {
     }
     DispReset();
     *(u16 *)0x5000000 = 0x6739;
-    data_021355a0[0] = 0x6739;
+    mainPaletteBuffer[0] = 0x6739;
     ObjWorkPoolClear();
     ObjMoveInit();
     MessageInitialize();

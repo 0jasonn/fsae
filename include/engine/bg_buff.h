@@ -4,8 +4,8 @@
 #include "types.h"
 #include "engine/display_state.h"
 
-// Background layer buffer (original BG_BUFF_, 0xb004 bytes). There are two, back to back: data_02158fa0 (its display
-// entry is displayState.bg[2]) and data_02163fa4 (displayState.bg[1]); GetBgBuffAdrs picks one by layer and
+// Background layer buffer (original BG_BUFF_, 0xb004 bytes). There are two, back to back: bgBuffLayer1 (its display
+// entry is displayState.bg[2]) and bgBuffLayer2 (displayState.bg[1]); GetBgBuffAdrs picks one by layer and
 // DemoBgBuffClear clears both. The map is 64x64 cells, a cell index is x | y << 6.
 // dsd also has symbols inside both buffers (data_02158fa4/data_02163fa8 screen, data_0215afa4/data_02165fa8 attr,
 // data_0215bfa4/data_02166fa8 screenSave, data_0215dfa4/data_02168fa8 cellMap, data_0215efa4 cellIndex).
@@ -19,8 +19,8 @@ typedef struct BG_BUFF_ {
     /* 7004 */ u8 unk_7004[0xb004 - 0x7004];
 } BG_BUFF_;
 
-extern BG_BUFF_ data_02158fa0; // 0x02158fa0
-extern BG_BUFF_ data_02163fa4; // 0x02163fa4
+extern BG_BUFF_ bgBuffLayer1; // 0x02158fa0
+extern BG_BUFF_ bgBuffLayer2; // 0x02163fa4
 
 extern "C" void Change_Buffer(void);
 

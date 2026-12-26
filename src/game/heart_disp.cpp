@@ -14,7 +14,7 @@ void heart_disp(void) {
     s16 health;
     u16 *map;
 
-    map = (u16 *)data_021361a0[cockpitState.bufferIndex];
+    map = (u16 *)hudTileMap[cockpitState.bufferIndex];
     health = cockpitState.hearts;
     row = map + 0x21;
     for (i = 0; i < cockpitState.heartKind; i++) {
@@ -37,7 +37,7 @@ void heart_disp(void) {
             row = map + 0x41;
         }
     }
-    row = (u16 *)data_021361a0[cockpitState.bufferIndex];
+    row = (u16 *)hudTileMap[cockpitState.bufferIndex];
     row[0x20] = 0x15;
     if (cockpitState.heartKind > 10) {
         row[0x40] = 0x15;

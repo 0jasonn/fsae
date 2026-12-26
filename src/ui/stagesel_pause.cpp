@@ -145,7 +145,7 @@ void ssel_pause_return_to_title(void) {
         }
         DispReset();
         *(u16 *)0x05000000 = 0x6739;
-        data_021355a0[0] = 0x6739;
+        mainPaletteBuffer[0] = 0x6739;
         MessageInitialize();
         TelopInitialize();
         ComInitState();

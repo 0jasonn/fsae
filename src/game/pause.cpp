@@ -84,8 +84,8 @@ int pause_dialogUpdate(void) {
     u32 row;
     u32 col;
     Knife_Message_selectionDialog_getFrameSize(pauseDialogWindow, &frameX, &frameY, &frameW, &frameH);
-    bgA = (u16 *)(data_021361a0[0] + frameY * 0x40);
-    bgB = (u16 *)(data_021361a0[1] + frameY * 0x40);
+    bgA = (u16 *)(hudTileMap[0] + frameY * 0x40);
+    bgB = (u16 *)(hudTileMap[1] + frameY * 0x40);
     for (row = 0; row < (u32)frameH; row++) {
         for (col = 0; col < 0x20; col++) {
             bgA[row * 0x20 + col] = 0;
@@ -100,7 +100,7 @@ int pause_dialogUpdate(void) {
         u32 copyCol;
         u16 *dst;
         src = (u16 *)(pauseDialogBuffer + frameY * 0x40);
-        dst = (u16 *)(data_021361a0[cockpitState.bufferIndex] + frameY * 0x40);
+        dst = (u16 *)(hudTileMap[cockpitState.bufferIndex] + frameY * 0x40);
         for (copyRow = 0; copyRow < (u32)frameH; copyRow++) {
             for (copyCol = 0; copyCol < 0x20; copyCol++) {
                 dst[copyRow * 0x20 + copyCol] = src[copyRow * 0x20 + copyCol];

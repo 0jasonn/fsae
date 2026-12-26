@@ -19,7 +19,7 @@ s32 fileSelUIView_checkSaveStatus(void *self) {
 
     result = 0;
     for (i = 0; i < 3; i++) {
-        entry = &data_021350b0[i];
+        entry = &saveSlots[i];
         switch (entry->status) {
         case 3:
         case 4:

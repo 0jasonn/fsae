@@ -12,7 +12,7 @@ BOOL DoorTypeCheck(Entity *e) {
     s16 offset;
 
     offset = cellDeltaTable[e->type2 & 3];
-    return data_02163fa4.attr[(u16)(VARS(Vars_Door, e)->cell + offset)] != 0x18;
+    return bgBuffLayer2.attr[(u16)(VARS(Vars_Door, e)->cell + offset)] != 0x18;
 }
 
 void doorCheck(Entity *e) {

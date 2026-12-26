@@ -27,7 +27,7 @@ void multiplay_init(void) {
     }
     DispReset();
     *(u16 *)0x05000000 = 0;
-    data_021355a0[0] = 0;
+    mainPaletteBuffer[0] = 0;
     MultiWorkInit();
     for (i = 0; i < 4; i++) {
         playerWork[i].paletteBits.color = comWork.recv[i].bits.b0;
@@ -85,7 +85,7 @@ void multiplay_restart(void) {
     Scene_ResetOverlayState();
     MessageInitialize();
     TelopInitialize();
-    MIi_CpuClearFast(0, data_021361a0, 0x1000);
+    MIi_CpuClearFast(0, hudTileMap, 0x1000);
     CalcHeartLevel();
     StopBlockInit();
     PlWorkReset();
