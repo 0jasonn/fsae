@@ -12,13 +12,13 @@ static inline void loadRadarScreen(BGInfo *info, s32 id) {
     s32 size;
     void *mem;
 
-    info->scrBuf = subtaskDataTable + _get_subtask_data(id);
+    info->scrBuf = (u8 *)subtaskDataTable + _get_subtask_data(id);
     size = _get_subtask_data_size(id);
     mem = EL_GetGlobalAdr(size, 0x20);
     MI_CpuCopy8(info->scrBuf, mem, size);
     info->scrBuf = mem;
     DC_FlushRange(mem, size);
-    ResChunk_GetNRCS(info->scrBuf, &info->scrChunk);
+    NNS_G2dGetUnpackedScreenData(info->scrBuf, &info->scrChunk);
 }
 
 static inline void drawRadarStatus(SubtaskRadarStatus *status) {
@@ -47,11 +47,11 @@ void subTask_radar_init(void) {
     subTask_init_bg2_lang(3, 0);
     info = &screenResources.bg[2].info;
     loadRadarScreen(info, 0x24);
-    WORK->nrcsData = (u8 *)info->scrChunk + 0xc;
+    WORK->nrcsData = (u8 *)(info->scrChunk + 1);
     GetSubtaskRadarStatus(status);
     drawRadarStatus(status);
-    DC_FlushRange((u8 *)info->scrChunk + 0xc, ((u32 *)info->scrChunk)[2]);
-    GXS_LoadBG2Scr((u8 *)info->scrChunk + 0xc, 0, ((u32 *)info->scrChunk)[2]);
+    DC_FlushRange((u8 *)(info->scrChunk + 1), ((u32 *)info->scrChunk)[2]);
+    GXS_LoadBG2Scr((u8 *)(info->scrChunk + 1), 0, ((u32 *)info->scrChunk)[2]);
     MI_WaitDma(OamRing_dmaNo);
     subTask_init_obj(-1, 0x28, -1, -1);
     subTask_init_obj_lang(4, 0);

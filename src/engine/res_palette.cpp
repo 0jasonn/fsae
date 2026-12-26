@@ -1,5 +1,5 @@
 #include "engine/res_player_api.h"
-#include "engine/slots_api.h"
+#include "engine/nns_g2d.h"
 #include "sdk/gx/gx_load.h"
 #include "sdk/os/dc_cache.h"
 
@@ -34,5 +34,5 @@ extern "C" void NNS_G2dLoadPalette(const NNSG2dPaletteData *res, u32 offset, u32
     }
     slot->fmt = res->fmt;
     slot->bExtendedPlt = res->bExtendedPlt;
-    Slots_SetAt8((u8 *)slot, target, offset);
+    NNS_G2dSetImagePaletteLocation(slot, target, offset);
 }

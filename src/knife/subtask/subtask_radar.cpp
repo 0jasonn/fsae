@@ -17,7 +17,7 @@ void subTask_radar_end(void) {
     for (i = 0; i < 4; i++) {
         subTask_free_slot(i);
     }
-    subTask_free_objinfo((OBJInfo *)screenObjInfo);
+    subTask_free_objinfo(&screenObjInfo);
     if (gameState.continueFlag == 0 && frameCounter.pauseRequest == 0) {
         eff_fade_out_init(0x1000);
     }

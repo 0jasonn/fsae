@@ -31,7 +31,7 @@ void subTask_ending_end(void) {
     for (i = 0; i < 4; i++) {
         subTask_free_slot(i);
     }
-    subTask_free_objinfo((OBJInfo *)screenObjInfo);
+    subTask_free_objinfo(&screenObjInfo);
     eff_fade_out_init(0x1000);
 }
 

@@ -12,7 +12,7 @@
 // does not fit in the OAM drops out in turn) and the goal marker.
 void subTask_radar(void) {
     SubtaskRadarStatus *status = &((SubtaskRadarBlock *)((u8 *)subTaskWork + 0xb4))->status;
-    RadarBgBlock *bg = (RadarBgBlock *)&screenResources.bg[2];
+    BGInfo *bg = &screenResources.bg[2].info;
     s32 i;
     s32 index;
     s32 x;
@@ -20,14 +20,14 @@ void subTask_radar(void) {
     s32 first;
 
     GetSubtaskRadarStatus(status);
-    ((SubtaskRadarWork *)subTaskWork)->nrcsData = bg->cObj + 0xc;
+    ((SubtaskRadarWork *)subTaskWork)->nrcsData = bg->scrChunk + 1;
     draw_radar_time(status->time, ((SubtaskRadarWork *)subTaskWork)->nrcsData);
     draw_radar_power(status->power, ((SubtaskRadarWork *)subTaskWork)->nrcsData);
     draw_radar_defense(status->defense, ((SubtaskRadarWork *)subTaskWork)->nrcsData);
     draw_radar_speed(status->speed, ((SubtaskRadarWork *)subTaskWork)->nrcsData);
     draw_radar_kakera(status->kakera, ((SubtaskRadarWork *)subTaskWork)->nrcsData);
-    DC_FlushRange(((SubtaskRadarWork *)subTaskWork)->nrcsData, *(s32 *)(bg->cObj + 8));
-    GXS_LoadBG2Scr(((SubtaskRadarWork *)subTaskWork)->nrcsData, 0, *(s32 *)(bg->cObj + 8));
+    DC_FlushRange(((SubtaskRadarWork *)subTaskWork)->nrcsData, bg->scrChunk->szByte);
+    GXS_LoadBG2Scr(((SubtaskRadarWork *)subTaskWork)->nrcsData, 0, bg->scrChunk->szByte);
     MI_WaitDma(OamRing_dmaNo);
     if (taskId != 2) {
         return;

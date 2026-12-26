@@ -6,7 +6,7 @@
 #include "types.h"
 
 extern "C" {
-void ResTable_RelocateKbec(u8 *body);
+void NNS_G2dUnpackNCE(u8 *body);
 }
 
 #endif

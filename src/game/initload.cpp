@@ -20,5 +20,5 @@ void initScrWithLoad(BGInfo *bg, u32 unused, s32 index) {
     bg->scrBuf = buf;
     data = getResourceData(id, kind);
     MIi_CpuCopyFast(data, buf, size);
-    ResChunk_GetNRCS(bg->scrBuf, &bg->scrChunk);
+    NNS_G2dGetUnpackedScreenData(bg->scrBuf, &bg->scrChunk);
 }

@@ -7,7 +7,7 @@
 
 extern "C" {
 u8 *ResTable_GetEnd(u8 *table);
-u8 *ResTable_GetEntry(u8 *table, u32 index);
+u8 *NNS_G2dGetAnimSequenceByIdx(u8 *table, u32 index);
 void *ResTable_LookupFrom8(u8 *table);
 }
 

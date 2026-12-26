@@ -8,7 +8,7 @@ namespace Hud {
 // HudManager::setActivePlayer(int) (0x0209e31c): a negative player means none. Moves the two equip icons between
 // their idle and active positions, or swings them for the new player, and sends the palette of the unactive icon.
 void HudManager::setActivePlayer(int player) {
-    KnifeHudVars *v = (KnifeHudVars *)this;
+    Knife::Hud::HudManager *v = this;
     s32 previous;
     EquipIconPositions idle;
     EquipIconPositions active;

@@ -4,6 +4,7 @@
 #include "ui/widget/pane.h"
 #include "ui/widget/tile_row_api.h"
 #include "ui/widget/texel_picker.h"
+#include "ui/widget/tilebuf.h"
 
 // Recognize standard non-allocating placement construction in the caller's buffer.
 #pragma use_simple_stdpnew on
@@ -22,9 +23,9 @@ u16 *TileBuffer_getRow(void *self, u32 index) {
     s16 rowWidth;
     u16 *base;
 
-    base = *(u16 **)((u8 *)self + 0x10);
-    rowWidth = *(s16 *)((u8 *)self + 0x14);
-    rowCount = *(s16 *)((u8 *)self + 0x16);
+    base = ((TileBuffer *)self)->tiles;
+    rowWidth = ((TileBuffer *)self)->width;
+    rowCount = ((TileBuffer *)self)->height;
     return base + rowWidth * (index & (rowCount - 1));
 }
 

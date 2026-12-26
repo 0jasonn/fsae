@@ -40,7 +40,7 @@ typedef struct LobbyState {
     s8 step;                // 0x39: stage mode, switched on by update_change_stage
     s8 localPlayerIndex;       // 0x3a: 0 on the wireless parent
     s8 playerCount;           // 0x3b: number of players in the group
-    u8 objInfo[0x9c - 0x3c];
+    OBJInfo objInfo;          // 0x3c
     u16 taskRequest;               // 0x9c: set to 0x8007 by update_change_filesel
     u16 updateCounter;        // 0x9e
     u16 linkLevel;            // 0xa0

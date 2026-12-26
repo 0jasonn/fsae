@@ -18,7 +18,7 @@ void Knife_Hud_HudManager_updateCall(Knife::Hud::HudManager *self, s32 mode) {
     GXOamAttr *entry2;
     const KnifeHudCallArrow *arrow;
     s32 clamped;
-    KnifeHudVars *hud;
+    Knife::Hud::HudManager *hud;
     s32 x;
     s32 y;
     s32 blink;
@@ -26,7 +26,7 @@ void Knife_Hud_HudManager_updateCall(Knife::Hud::HudManager *self, s32 mode) {
     s32 player;
     s32 dir;
 
-    hud = (KnifeHudVars *)self;
+    hud = (Knife::Hud::HudManager *)self;
     oam = (GXOamAttr *)(objAffineSet + mode * 0x400);
     for (player = 0; player < 4; player++) {
         if (hud->callAnim[player] < 0) {
@@ -100,7 +100,7 @@ void Knife_Hud_HudManager_updateCall(Knife::Hud::HudManager *self, s32 mode) {
 // it that way). State 2: draws the banner characters (records at 0x178, ended by a negative glyph) and lets each one
 // drop in and bounce. State 3: the animated banner of the other mode. Then sends the two HUD palettes.
 void Knife_Hud_HudManager_updateGameOver(Knife::Hud::HudManager *self, s32 mode) {
-    KnifeHudVars *v = (KnifeHudVars *)self;
+    Knife::Hud::HudManager *v = self;
     s32 i;
     s32 type;
     GXOamAttr *oam;

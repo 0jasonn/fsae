@@ -74,7 +74,7 @@ void ResPlayer_Refresh(u8 *player) {
     }
     entry = (u8 *)ResRef_GetWord(player);
     table = *(u8 **)(player + 0x34);
-    *(u8 **)(player + 0x30) = ResTable_GetEntryAt(table, *(u16 *)entry);
+    *(u8 **)(player + 0x30) = NNS_G2dGetCellDataByIdx(table, *(u16 *)entry);
     mode = (u8)*(u32 *)(*(u8 **)(player + 0x1c) + 4);
     draw = player + 0x3c;
     ResDraw_SetModeAndReset(draw, 1);

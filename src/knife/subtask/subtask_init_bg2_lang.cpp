@@ -2,47 +2,34 @@
 #include "global.h"
 #include "types.h"
 #include "engine/screen_globals.h"
+#include "knife/subtask/subtask_data.h"
 
 // subTask_init_bg2_lang (0x0209c384): the background version of subTask_init_obj_lang. The block screenResources.bg[2] holds
 // the source pointer (0x18) and the chunk object (0x1c); the chunk is sent as background character data (index 2).
 
-extern s32 subtaskLangData;
 
-extern "C" s32 ResChunk_OpenRACH2(void *entry, void *owner);
 s32 _get_subtask_data_lang(s32 index);
 s32 _get_subtask_data_size_lang(s32 index);
 
-typedef struct SubtaskLangBgBlock {
-    u8 unk_00[0x18];
-    void *base;             // 0x18: source, then the new buffer
-    void *obj;              // 0x1c: the chunk object opened by ResChunk_OpenRACH2
-} SubtaskLangBgBlock;
-
-typedef struct SubtaskBgChunkObj {
-    u8 unk_00[0x10];
-    u32 size;               // 0x10
-    void *ptr;              // 0x14
-} SubtaskBgChunkObj;
-
 extern "C" void subTask_init_bg2_lang(int a, int b);
 void subTask_init_bg2_lang(int a, int b) {
-    SubtaskLangBgBlock *blk;
-    SubtaskBgChunkObj *obj;
+    ScreenBgSlot *bg;
+    NNSG2dCharacterData *obj;
     s32 size;
     void *mem;
 
     if (a <= -1) {
         return;
     }
-    blk = (SubtaskLangBgBlock *)&screenResources.bg[2];
-    blk->base = (void *)(subtaskLangData + _get_subtask_data_lang(a));
+    bg = &screenResources.bg[2];
+    bg->langCharBuf = (void *)((s32)subtaskLangData + _get_subtask_data_lang(a));
     size = _get_subtask_data_size_lang(a);
     mem = EL_GetGlobalAdr(size, 0x20);
-    MI_CpuCopy8(blk->base, mem, size);
-    blk->base = mem;
-    ResChunk_OpenRACH2(mem, &blk->obj);
-    obj = (SubtaskBgChunkObj *)blk->obj;
-    DC_FlushRange(obj->ptr, obj->size);
-    obj = (SubtaskBgChunkObj *)blk->obj;
-    subTaskSendBgChar(2, obj->ptr, b, obj->size);
+    MI_CpuCopy8(bg->langCharBuf, mem, size);
+    bg->langCharBuf = mem;
+    NNS_G2dGetUnpackedBGCharacterData(mem, &bg->langCharChunk);
+    obj = bg->langCharChunk;
+    DC_FlushRange(obj->pRawData, obj->szByte);
+    obj = bg->langCharChunk;
+    subTaskSendBgChar(2, obj->pRawData, b, obj->szByte);
 }

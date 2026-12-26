@@ -20,9 +20,9 @@ void initBgCharWithLoadVram(BGInfo *bg, u32 layer, s32 index, u32 offset, u32 fr
     bg->charBuf = buf;
     data = getResourceData(id, kind);
     MIi_CpuCopyFast(data, buf, size);
-    ResChunk_OpenRACH2(bg->charBuf, &bg->charChunk);
-    DC_FlushRange(((ResChunkRACH *)bg->charChunk)->data, ((ResChunkRACH *)bg->charChunk)->size);
-    subTaskSendBgChar((s16)layer, ((ResChunkRACH *)bg->charChunk)->data, offset, ((ResChunkRACH *)bg->charChunk)->size);
+    NNS_G2dGetUnpackedBGCharacterData(bg->charBuf, &bg->charChunk);
+    DC_FlushRange(bg->charChunk->pRawData, bg->charChunk->szByte);
+    subTaskSendBgChar((s16)layer, bg->charChunk->pRawData, offset, bg->charChunk->szByte);
     if ((freeFlag & 1) == 0) {
         return;
     }

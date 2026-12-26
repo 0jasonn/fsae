@@ -7,122 +7,106 @@
 #include "sdk/gx/gx_load.h"
 #include "engine/screen_globals.h"
 
-// TODO(headers): this declaration of ResChunk_OpenRACH2 differs from the shared one; see the header restructure report.
-extern "C" s32 ResChunk_OpenRACH2(void *entry, void *owner);
-// TODO(headers): this declaration of ResChunk_OpenTTLP differs from the shared one; see the header restructure report.
-extern "C" s32 ResChunk_OpenTTLP(void *entry, void *owner);
-// TODO(headers): this declaration of ResChunk_GetNRCS differs from the shared one; see the header restructure report.
-extern "C" s32 ResChunk_GetNRCS(void *entry, void *owner);
 
-// subTask_init_bg3 (0x0209c02c) and subTask_init_bg2 (0x0209c1d0): load the background chunks of the three
-// subtask slots (a, b, c) for the language data at subtaskDataTable. Each slot keeps its base (the loaded block) and its
-// chunk object in the block: slot b at 0x00/0x04, slot a at 0x08/0x0c, slot c at 0x10/0x14.
+// subTask_init_bg3 (0x0209c02c) and subTask_init_bg2 (0x0209c1d0): load the character, palette and screen files (ids in
+// subtaskDataTable, -1 for none) of one background, keep them in its BGInfo and send them to VRAM.
 
-extern void *subtaskDataTable;
 
-typedef struct SubtaskBgChunkBlock {
-    void *bBase;     // 0x00
-    void *bObj;      // 0x04
-    void *aBase;     // 0x08
-    void *aObj;      // 0x0c
-    void *cBase;     // 0x10
-    void *cObj;      // 0x14
-} SubtaskBgChunkBlock;
-
-extern "C" void subTask_init_bg3(int a, int b, int c);
-void subTask_init_bg3(int a, int b, int c) {
-    SubtaskBgChunkBlock *blk;
-    SubtaskRachChunk *aObj;
-    SubtaskNrcsChunk *obj;
+extern "C" void subTask_init_bg3(int charId, int palId, int scrId);
+void subTask_init_bg3(int charId, int palId, int scrId) {
+    BGInfo *bg;
+    NNSG2dCharacterData *charData;
+    NNSG2dPaletteData *palData;
+    NNSG2dScreenData *scrData;
     s32 size;
     void *mem;
 
-    if (a > -1) {
-        blk = (SubtaskBgChunkBlock *)&screenResources.bg[3];
-        blk->aBase = (void *)((u8 *)subtaskDataTable + _get_subtask_data(a));
-        size = _get_subtask_data_size(a);
+    if (charId > -1) {
+        bg = &screenResources.bg[3].info;
+        bg->charBuf = (void *)((u8 *)subtaskDataTable + _get_subtask_data(charId));
+        size = _get_subtask_data_size(charId);
         mem = EL_GetGlobalAdr(size, 0x20);
-        MI_CpuCopy8(blk->aBase, mem, size);
-        blk->aBase = mem;
-        ResChunk_OpenRACH2(mem, &blk->aObj);
-        aObj = (SubtaskRachChunk *)blk->aObj;
-        DC_FlushRange(aObj->ptr, aObj->size);
-        aObj = (SubtaskRachChunk *)blk->aObj;
-        subTaskSendBgChar(3, aObj->ptr, 0, aObj->size);
+        MI_CpuCopy8(bg->charBuf, mem, size);
+        bg->charBuf = mem;
+        NNS_G2dGetUnpackedBGCharacterData(mem, &bg->charChunk);
+        charData = bg->charChunk;
+        DC_FlushRange(charData->pRawData, charData->szByte);
+        charData = bg->charChunk;
+        subTaskSendBgChar(3, charData->pRawData, 0, charData->szByte);
     }
-    if (b > -1) {
-        blk = (SubtaskBgChunkBlock *)&screenResources.bg[3];
-        blk->bBase = (void *)((u8 *)subtaskDataTable + _get_subtask_data(b));
-        size = _get_subtask_data_size(b);
+    if (palId > -1) {
+        bg = &screenResources.bg[3].info;
+        bg->palBuf = (void *)((u8 *)subtaskDataTable + _get_subtask_data(palId));
+        size = _get_subtask_data_size(palId);
         mem = EL_GetGlobalAdr(size, 0x20);
-        MI_CpuCopy8(blk->bBase, mem, size);
-        blk->bBase = mem;
+        MI_CpuCopy8(bg->palBuf, mem, size);
+        bg->palBuf = mem;
         DC_FlushRange(mem, size);
-        ResChunk_OpenTTLP(blk->bBase, &blk->bObj);
+        NNS_G2dGetUnpackedPaletteData(bg->palBuf, &bg->palChunk);
         GXS_BeginLoadBGExtPltt();
-        obj = (SubtaskNrcsChunk *)blk->bObj;
-        GXS_LoadBGExtPltt(obj->ptr, 0x6000, obj->size);
+        palData = bg->palChunk;
+        GXS_LoadBGExtPltt(palData->pRawData, 0x6000, palData->szByte);
         GXS_EndLoadBGExtPltt();
     }
-    if (c > -1) {
-        blk = (SubtaskBgChunkBlock *)&screenResources.bg[3];
-        blk->cBase = (void *)((u8 *)subtaskDataTable + _get_subtask_data(c));
-        size = _get_subtask_data_size(c);
+    if (scrId > -1) {
+        bg = &screenResources.bg[3].info;
+        bg->scrBuf = (void *)((u8 *)subtaskDataTable + _get_subtask_data(scrId));
+        size = _get_subtask_data_size(scrId);
         mem = EL_GetGlobalAdr(size, 0x20);
-        MI_CpuCopy8(blk->cBase, mem, size);
-        blk->cBase = mem;
-        ResChunk_GetNRCS(mem, &blk->cObj);
-        obj = (SubtaskNrcsChunk *)blk->cObj;
-        DC_FlushRange((u8 *)obj + 0xc, obj->size);
-        obj = (SubtaskNrcsChunk *)blk->cObj;
-        subTaskSendScr(3, (u8 *)obj + 0xc, 0, obj->size);
+        MI_CpuCopy8(bg->scrBuf, mem, size);
+        bg->scrBuf = mem;
+        NNS_G2dGetUnpackedScreenData(mem, &bg->scrChunk);
+        scrData = bg->scrChunk;
+        DC_FlushRange(scrData + 1, scrData->szByte);
+        scrData = bg->scrChunk;
+        subTaskSendScr(3, scrData + 1, 0, scrData->szByte);
     }
 }
 
-extern "C" void subTask_init_bg2(int a, int b, int c);
-void subTask_init_bg2(int a, int b, int c) {
-    SubtaskBgChunkBlock *blk;
-    SubtaskRachChunk *aObj;
-    SubtaskNrcsChunk *obj;
+extern "C" void subTask_init_bg2(int charId, int palId, int scrId);
+void subTask_init_bg2(int charId, int palId, int scrId) {
+    BGInfo *bg;
+    NNSG2dCharacterData *charData;
+    NNSG2dScreenData *scrData;
     s32 size;
     void *mem;
 
-    if (a > -1) {
-        blk = (SubtaskBgChunkBlock *)&screenResources.bg[2];
-        blk->aBase = (void *)((u8 *)subtaskDataTable + _get_subtask_data(a));
-        size = _get_subtask_data_size(a);
+    if (charId > -1) {
+        bg = &screenResources.bg[2].info;
+        bg->charBuf = (void *)((u8 *)subtaskDataTable + _get_subtask_data(charId));
+        size = _get_subtask_data_size(charId);
         mem = EL_GetGlobalAdr(size, 0x20);
-        MI_CpuCopy8(blk->aBase, mem, size);
-        blk->aBase = mem;
-        ResChunk_OpenRACH2(mem, &blk->aObj);
-        aObj = (SubtaskRachChunk *)blk->aObj;
-        DC_FlushRange(aObj->ptr, aObj->size);
-        aObj = (SubtaskRachChunk *)blk->aObj;
-        subTaskSendBgChar(2, aObj->ptr, 0, aObj->size);
+        MI_CpuCopy8(bg->charBuf, mem, size);
+        bg->charBuf = mem;
+        NNS_G2dGetUnpackedBGCharacterData(mem, &bg->charChunk);
+        charData = bg->charChunk;
+        DC_FlushRange(charData->pRawData, charData->szByte);
+        charData = bg->charChunk;
+        subTaskSendBgChar(2, charData->pRawData, 0, charData->szByte);
     }
-    if (b > -1) {
-        blk = (SubtaskBgChunkBlock *)&screenResources.bg[2];
-        blk->bBase = (void *)((u8 *)subtaskDataTable + _get_subtask_data(b));
-        size = _get_subtask_data_size(b);
+    if (palId > -1) {
+        bg = &screenResources.bg[2].info;
+        bg->palBuf = (void *)((u8 *)subtaskDataTable + _get_subtask_data(palId));
+        size = _get_subtask_data_size(palId);
         mem = EL_GetGlobalAdr(size, 0x20);
-        MI_CpuCopy8(blk->bBase, mem, size);
-        blk->bBase = mem;
-        ResChunk_OpenTTLP(blk->bBase, &blk->bObj);
-        *(u16 *)((SubtaskNrcsChunk *)blk->bObj)->ptr = 0;
-        DC_FlushRange(((SubtaskNrcsChunk *)blk->bObj)->ptr, 0x200);
-        subTaskSendBgPlt(((SubtaskNrcsChunk *)blk->bObj)->ptr, 0, 0x200);
+        MI_CpuCopy8(bg->palBuf, mem, size);
+        bg->palBuf = mem;
+        NNS_G2dGetUnpackedPaletteData(bg->palBuf, &bg->palChunk);
+        *(u16 *)bg->palChunk->pRawData = 0;
+        DC_FlushRange(bg->palChunk->pRawData, 0x200);
+        subTaskSendBgPlt(bg->palChunk->pRawData, 0, 0x200);
     }
-    if (c > -1) {
-        blk = (SubtaskBgChunkBlock *)&screenResources.bg[2];
-        blk->cBase = (void *)((u8 *)subtaskDataTable + _get_subtask_data(c));
-        size = _get_subtask_data_size(c);
+    if (scrId > -1) {
+        bg = &screenResources.bg[2].info;
+        bg->scrBuf = (void *)((u8 *)subtaskDataTable + _get_subtask_data(scrId));
+        size = _get_subtask_data_size(scrId);
         mem = EL_GetGlobalAdr(size, 0x20);
-        MI_CpuCopy8(blk->cBase, mem, size);
-        blk->cBase = mem;
-        ResChunk_GetNRCS(mem, &blk->cObj);
-        obj = (SubtaskNrcsChunk *)blk->cObj;
-        DC_FlushRange((u8 *)obj + 0xc, obj->size);
-        obj = (SubtaskNrcsChunk *)blk->cObj;
-        subTaskSendScr(2, (u8 *)obj + 0xc, 0, obj->size);
+        MI_CpuCopy8(bg->scrBuf, mem, size);
+        bg->scrBuf = mem;
+        NNS_G2dGetUnpackedScreenData(mem, &bg->scrChunk);
+        scrData = bg->scrChunk;
+        DC_FlushRange(scrData + 1, scrData->szByte);
+        scrData = bg->scrChunk;
+        subTaskSendScr(2, scrData + 1, 0, scrData->szByte);
     }
 }

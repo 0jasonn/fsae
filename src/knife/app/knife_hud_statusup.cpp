@@ -42,7 +42,7 @@ static inline void KnifeHudInterp_setTime(KnifeHudInterp *interp, s32 t) {
 // the player, hidden off screen, while the player is in motion 0xa9 and while the HUD is blanked. The marker lives
 // 0xb4 frames and rises through its interpolation.
 void Knife_Hud_HudManager_updateStatusUp(Knife::Hud::HudManager *self, s32 mode) {
-    KnifeHudVars *v = (KnifeHudVars *)self;
+    Knife::Hud::HudManager *v = self;
     KnifeHudOamEntry *oam = (KnifeHudOamEntry *)objAffineSet + mode * 128;
     s32 i;
     KnifeHudStatusUpMarker *marker;

@@ -18,9 +18,9 @@ void initBgWithLoadVram(BGInfo *bg, u32 layer, s32 charIndex, s32 palIndex, s32 
         size = getResourceSize(id, kind);
         bg->palBuf = EL_GetGlobalAdr(size, 0x20);
         MI_CpuCopy8(getResourceData(id, kind), bg->palBuf, size);
-        ResChunk_OpenTTLP(bg->palBuf, &bg->palChunk);
-        DC_FlushRange(((ResChunkTTLP *)bg->palChunk)->data, ((ResChunkTTLP *)bg->palChunk)->size);
-        subTaskSendBgPlt(((ResChunkTTLP *)bg->palChunk)->data, 0, ((ResChunkTTLP *)bg->palChunk)->size);
+        NNS_G2dGetUnpackedPaletteData(bg->palBuf, &bg->palChunk);
+        DC_FlushRange(bg->palChunk->pRawData, bg->palChunk->szByte);
+        subTaskSendBgPlt(bg->palChunk->pRawData, 0, bg->palChunk->szByte);
         if ((flags & 2) != 0) {
             GlobalFree(bg->palBuf);
             bg->palBuf = 0;
@@ -39,9 +39,9 @@ void initBgWithLoadVram(BGInfo *bg, u32 layer, s32 charIndex, s32 palIndex, s32 
         buf = EL_GetGlobalAdr(size, 0x20);
         bg->scrBuf = buf;
         MIi_CpuCopyFast(getResourceData(id, kind), buf, size);
-        ResChunk_GetNRCS(bg->scrBuf, &bg->scrChunk);
-        DC_FlushRange((u8 *)bg->scrChunk + 0xc, ((ResChunkTTLP *)bg->scrChunk)->size);
-        subTaskSendBgChar((s16)layer, (u8 *)bg->scrChunk + 0xc, 0, ((ResChunkTTLP *)bg->scrChunk)->size);
+        NNS_G2dGetUnpackedScreenData(bg->scrBuf, &bg->scrChunk);
+        DC_FlushRange((u8 *)(bg->scrChunk + 1), bg->scrChunk->szByte);
+        subTaskSendBgChar((s16)layer, (u8 *)(bg->scrChunk + 1), 0, bg->scrChunk->szByte);
         if ((flags & 4) != 0) {
             GlobalFree(bg->scrBuf);
             bg->scrBuf = 0;

@@ -128,14 +128,14 @@ void subTask_game_start_init(void) {
     *(s32 *)(app + 0x10) = 0;
     *(s32 *)(app + 0x14) = 0;
     cellIds = gameStart_cellIdTable;
-    initCellAnimation(gameStartWorkPtr, 0x18, 0x19);
+    initCellAnimation(&gameStartWorkPtr->info, 0x18, 0x19);
     for (j = 0; j < 4; j++) {
         cell = &gameStartWorkPtr->cells[j];
         cell->cellResourceId = cellIds.ids[j];
         cell->scale = 0x1000;
         cell->cellPlayer = (u8 *)subTask_GetNewCellAnimation(&cell->cellIndex);
         work = gameStartWorkPtr;
-        ResPlayer_Start(cell->cellPlayer, ResTable_GetEntry(*(u8 **)&work->unk_24[0], cell->cellResourceId), *(u8 **)&work->info.cellBank);
+        ResPlayer_Start(cell->cellPlayer, NNS_G2dGetAnimSequenceByIdx(work->info.animBank, cell->cellResourceId), work->info.cellBank);
     }
     gameStartWorkPtr->cells[0].scale = 0;
     *(s32 *)(gameStartWorkPtr->cells[0].cellPlayer + 0x14) = 0;
@@ -153,8 +153,8 @@ void subTask_game_start_end(void) {
     for (i = 0; i < 4; i++) {
         subTask_free_slot(i);
     }
-    subTask_free_objinfo((OBJInfo *)screenObjInfo);
-    subTask_free_objinfo((OBJInfo *)gameStartWorkPtr);
+    subTask_free_objinfo(&screenObjInfo);
+    subTask_free_objinfo(&gameStartWorkPtr->info);
     GlobalFree(gameStartWorkPtr->cells);
     GlobalFree(gameStartWorkPtr->buffer600);
     ClearCellDrawn();

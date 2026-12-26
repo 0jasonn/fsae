@@ -22,9 +22,9 @@ typedef struct KnbaBankHeader {
 
 #define UNPACK(T, ptr, base) ((T)((u32)(base) + (u32)(ptr)))
 
-// ResChunk_RelocateKNBA (0x020c2cc0, provisional name): turns the offsets of the animation bank (sequences, their
+// NNS_G2dUnpackNAN (0x020c2cc0, NitroSystem library): turns the offsets of the animation bank (sequences, their
 // frames and the extended attribute data) into pointers.
-void ResChunk_RelocateKNBA(u8 *body) {
+void NNS_G2dUnpackNAN(u8 *body) {
     ResAnimSequence *sequence;
     u8 *extension;
     u32 extensionOffset;

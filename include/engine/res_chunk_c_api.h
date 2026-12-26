@@ -6,7 +6,7 @@
 #include "engine/entity.h"
 
 extern "C" {
-u8 *ResTable_GetEntryAt(u8 *table, u32 index);
+u8 *NNS_G2dGetCellDataByIdx(u8 *table, u32 index);
 }
 
 #endif

@@ -50,7 +50,7 @@ BOOL NftrFont_Init(u8 *obj, u8 *self) {
         }
     }
     NftrFont_Relocate(obj);
-    block = (u8 *)ResChunk_Find(obj, 0x46494e46);
+    block = (u8 *)NNS_G2dFindBinaryBlock(obj, 0x46494e46);
     if (block == 0) {
         *(u8 **)self = 0;
         return 0;

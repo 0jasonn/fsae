@@ -1,6 +1,6 @@
 #include "engine/functions.h"
 #include "global.h"
-#include "engine/slots_api.h"
+#include "engine/nns_g2d.h"
 
 // Cursor_GetSpan (Cursor_GetSpan, provisional name): when the count at +8 is at most the last index at +6 plus one and the
 // halfword at +4 is not above the last index, returns last - count + 1; otherwise 0.
@@ -24,31 +24,30 @@ u16 Cursor_GetSpan(u8 *self) {
     return 0;
 }
 
-// Slots_ClearThree (Slots_ClearThree, provisional name): sets the three slots of the array to -1.
-void Slots_ClearThree(s32 *slots) {
+// NNS_G2dInitImageProxy (0x020c3d44): marks the image as not loaded in any VRAM
+void NNS_G2dInitImageProxy(NNSG2dImageProxy *image) {
     s32 i;
 
     for (i = 0; i < 3; i++) {
-        slots[i] = -1;
+        image->baseAddrOfVram[i] = -1;
     }
 }
 
-// Slots_Set (Slots_Set, provisional name): slots[index] = value.
-void Slots_Set(s32 *slots, u32 index, u32 value) {
-    slots[index] = value;
+// NNS_G2dSetImageLocation: records the VRAM address of the image for an engine
+void NNS_G2dSetImageLocation(NNSG2dImageProxy *image, u32 type, u32 addr) {
+    image->baseAddrOfVram[type] = addr;
 }
 
-// Slots_ClearThreeAt8 (Slots_ClearThreeAt8, provisional name): sets the three words starting at +8 to -1.
-extern "C" void Slots_ClearThreeAt8(u8 *self);
-void Slots_ClearThreeAt8(u8 *self) {
+// NNS_G2dInitImagePaletteProxy: marks the palette as not loaded in any VRAM
+void NNS_G2dInitImagePaletteProxy(NNSG2dImagePaletteProxy *palette) {
     s32 i;
 
     for (i = 0; i < 3; i++) {
-        *(s32 *)(self + 8 + i * 4) = -1;
+        palette->baseAddrOfVram[i] = -1;
     }
 }
 
-// Slots_SetAt8 (Slots_SetAt8, provisional name): the word at +8 + index * 4 is set to value.
-void Slots_SetAt8(u8 *self, u32 index, u32 value) {
-    *(u32 *)(self + 8 + index * 4) = value;
+// NNS_G2dSetImagePaletteLocation: records the VRAM address of the palette for an engine
+void NNS_G2dSetImagePaletteLocation(NNSG2dImagePaletteProxy *palette, u32 type, u32 addr) {
+    palette->baseAddrOfVram[type] = addr;
 }

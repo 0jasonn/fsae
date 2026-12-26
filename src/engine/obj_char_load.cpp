@@ -1,7 +1,6 @@
 #include "engine/functions.h"
 #include "global.h"
-#include "engine/obj_char_load.h"
-#include "engine/slots_api.h"
+#include "engine/nns_g2d.h"
 #include "sdk/gx/gx_load.h"
 #include "sdk/os/dc_cache.h"
 
@@ -24,11 +23,8 @@ static inline s32 SizeClass(s32 size) {
 #pragma opt_propagation off
 // ObjChar_Load (provisional name): loads a character block into texture VRAM or the main or sub OBJ VRAM and fills in
 // the record with its size, mapping mode and VRAM offset.
-// The name ObjChar_Load is provisional.
-void ObjChar_Load(void *dataBlock, s32 vramOffset, s32 target, s32 *entryBlock) {
-    ObjCharData *data = (ObjCharData *)dataBlock;
-    ObjCharEntry *entry = (ObjCharEntry *)entryBlock;
-    u32 mapping = data->mappingBits;
+void ObjChar_Load(const NNSG2dCharacterData *data, u32 vramOffset, u32 target, NNSG2dImageProxy *image) {
+    u32 mapping = data->mapingType;
     u32 zero = 0;
 
     if (target != 0) {
@@ -41,40 +37,40 @@ void ObjChar_Load(void *dataBlock, s32 vramOffset, s32 target, s32 *entryBlock) 
             break;
         }
     }
-    DC_FlushRange(data->data, data->size);
+    DC_FlushRange(data->pRawData, data->szByte);
     switch (target) {
     case 0:
         GX_BeginLoadTex();
-        GX_LoadTex(data->data, vramOffset, data->size);
+        GX_LoadTex(data->pRawData, vramOffset, data->szByte);
         GX_EndLoadTex();
         break;
     case 1:
-        GX_LoadOBJ(data->data, vramOffset, data->size);
+        GX_LoadOBJ(data->pRawData, vramOffset, data->szByte);
         break;
     case 2:
-        GXS_LoadOBJ(data->data, vramOffset, data->size);
+        GXS_LoadOBJ(data->pRawData, vramOffset, data->szByte);
         break;
     }
-    if (data->mappingBits == 0) {
-        s32 h = SizeClass(data->heightPx);
-        s32 w = data->widthPx;
-        entry->sizeClassHeight = h;
-        entry->sizeClassWidth = SizeClass(w);
+    if (data->mapingType == 0) {
+        s32 sizeS = SizeClass(data->W);
+        s32 height = data->H;
+        image->attr.sizeS = sizeS;
+        image->attr.sizeT = SizeClass(height);
     } else {
-        s32 h = data->heightPx;
-        s32 w = data->widthPx;
-        entry->sizeClassHeight = h;
-        entry->sizeClassWidth = w;
+        s32 width = data->W;
+        s32 height = data->H;
+        image->attr.sizeS = width;
+        image->attr.sizeT = height;
     }
     {
         u32 unk = data->pixelFmt;
         u32 flag = 1;
-        u32 bits = data->mappingBits;
-        entry->fmt = unk;
-        entry->bExtendedPlt = zero;
-        entry->loaded = flag;
-        entry->mappingBits = bits;
+        u32 bits = data->mapingType;
+        image->attr.fmt = unk;
+        image->attr.bExtendedPlt = zero;
+        image->attr.plttUse = flag;
+        image->attr.mappingType = bits;
     }
-    Slots_Set(entry->slots, target, vramOffset);
+    NNS_G2dSetImageLocation(image, target, vramOffset);
 }
 #pragma opt_propagation reset

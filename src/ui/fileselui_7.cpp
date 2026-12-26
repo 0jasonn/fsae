@@ -62,8 +62,8 @@ void fileSelUIView_updateFileselScreen(FileSelUIView *self) {
         return;
     }
     self->needsRedraw = 0;
-    MI_CpuCopy8((u8 *)screenResources.bg[1].info.scrChunk + 0xc, (u8 *)fileSelCtrl.bg1ScreenBuffer, 0x600);
-    MI_CpuCopy8((u8 *)screenResources.bg[2].info.scrChunk + 0xc, (u8 *)fileSelCtrl.bg2ScreenBuffer, 0x600);
+    MI_CpuCopy8((u8 *)(screenResources.bg[1].info.scrChunk + 1), (u8 *)fileSelCtrl.bg1ScreenBuffer, 0x600);
+    MI_CpuCopy8((u8 *)(screenResources.bg[2].info.scrChunk + 1), (u8 *)fileSelCtrl.bg2ScreenBuffer, 0x600);
     screenResources.work->bgBuffer = (u8 *)fileSelCtrl.bg1ScreenBuffer;
     buffer = (u8 *)fileSelCtrl.bg2ScreenBuffer;
     for (slot = 0; slot < 3; slot++) {

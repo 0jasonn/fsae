@@ -6,9 +6,9 @@
 // (dstX, dstY) of the destination (dstWidth x dstHeight tiles). The rectangle is clipped on both sides to the destination
 // and to the block (widthPx / heightPx in pixels, 8 pixels a tile). flag06 of the block selects the copy routine:
 // 0 BgRect_CopyText, 1 BgRect_Copy8, 2 BgRect_Copy16; other values copy nothing.
-extern "C" void BgRect_ClipCopy(u8 *dstVram, BgLoadInfo *src, s32 srcX, s32 srcY, s32 dstX, s32 dstY, s32 dstWidth,
+extern "C" void BgRect_ClipCopy(u8 *dstVram, NNSG2dScreenData *src, s32 srcX, s32 srcY, s32 dstX, s32 dstY, s32 dstWidth,
                                 s32 dstHeight, s32 width, s32 height);
-void BgRect_ClipCopy(u8 *dstVram, BgLoadInfo *src, s32 srcX, s32 srcY, s32 dstX, s32 dstY, s32 dstWidth,
+void BgRect_ClipCopy(u8 *dstVram, NNSG2dScreenData *src, s32 srcX, s32 srcY, s32 dstX, s32 dstY, s32 dstWidth,
                          s32 dstHeight, s32 width, s32 height) {
     if (dstX < 0) {
         dstX = -dstX;
@@ -40,16 +40,16 @@ void BgRect_ClipCopy(u8 *dstVram, BgLoadInfo *src, s32 srcX, s32 srcY, s32 dstX,
         height -= srcY;
         srcY = 0;
     }
-    if (srcX + width > (s32)((u32)src->widthPx >> 3)) {
-        width -= srcX + width - (s32)((u32)src->widthPx >> 3);
+    if (srcX + width > (s32)((u32)src->screenWidth >> 3)) {
+        width -= srcX + width - (s32)((u32)src->screenWidth >> 3);
     }
-    if (srcY + height > (s32)((u32)src->heightPx >> 3)) {
-        height -= srcY + height - (s32)((u32)src->heightPx >> 3);
+    if (srcY + height > (s32)((u32)src->screenHeight >> 3)) {
+        height -= srcY + height - (s32)((u32)src->screenHeight >> 3);
     }
     if (width <= 0 || height <= 0) {
         return;
     }
-    switch (src->flag06) {
+    switch (src->screenFormat) {
     case 0:
         BgRect_CopyText(dstVram, src, srcX, srcY, dstX, dstY, dstWidth, dstHeight, width, height);
         break;

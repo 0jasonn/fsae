@@ -14,7 +14,7 @@ void subTask_wall_paper_end(void) {
         subTask_free_slot(i);
     }
     ClearCellDrawn();
-    subTask_free_objinfo((OBJInfo *)screenObjInfo);
+    subTask_free_objinfo(&screenObjInfo);
     Knife_Message_CleanupTextRenderer();
     subTaskSendStop();
     if (screenFlags.lobbyResult == 1 && (s8)screenFlags.lobbyNextScreen == 2) {

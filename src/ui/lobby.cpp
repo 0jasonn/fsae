@@ -57,7 +57,7 @@ void subTask_lobby_init(void) {
     s32 zero;
     s32 slotCount;
     UIObject *object;
-    u8 *source;
+    OBJInfo *source;
     s32 k;
     s32 language;
     u32 scrIndex;
@@ -107,7 +107,7 @@ void subTask_lobby_init(void) {
     subTask_init_obj_lang(1, 0x2000);
     {
         LobbyCellTable cells = lobbyCellTable;
-        initCellAnimation((SubtaskRadarBlock *)((u8 *)lobbyState + 0x3c), 0x18, 0x19);
+        initCellAnimation(&lobbyState->objInfo, 0x18, 0x19);
         for (slotCount = 0; slotCount < 0x20; slotCount++) {
             object = (UIObject *)(lobbyState->objects + slotCount * 0x58);
             if (cells.entry[slotCount].id < 0) {
@@ -115,15 +115,15 @@ void subTask_lobby_init(void) {
             } else {
                 if (cells.entry[slotCount].id & 0x80) {
                     object->cellResourceId = cells.entry[slotCount].id & 0x7f;
-                    source = screenObjInfo;
+                    source = &screenObjInfo;
                 } else {
                     object->cellResourceId = cells.entry[slotCount].id;
-                    source = (u8 *)lobbyState + 0x3c;
+                    source = &lobbyState->objInfo;
                 }
                 object->scale = cells.entry[slotCount].scale;
                 object->cellPlayer = (u8 *)subTask_GetNewCellAnimation(&object->cellIndex);
-                ResPlayer_Start(object->cellPlayer, ResTable_GetEntry(*(u8 **)(source + 0x24), object->cellResourceId),
-                                *(u8 **)(source + 0x1c));
+                ResPlayer_Start(object->cellPlayer, NNS_G2dGetAnimSequenceByIdx(source->animBank, object->cellResourceId),
+                                source->cellBank);
             }
         }
     }
@@ -143,7 +143,7 @@ void subTask_lobby_init(void) {
         screenResources.panelPos[n].y = LOBBY_OBJECTS[28 + n].pos.y >> 12;
     }
     language = KnifeApp_getCurrentLanguage(KnifeApp_getInstance());
-    *(u8 **)((u8 *)lobbyTextSceneInfo + 0x38) = (u8 *)screenResources.bg[1].info.scrChunk + 0xc;
+    *(u8 **)((u8 *)lobbyTextSceneInfo + 0x38) = (u8 *)(screenResources.bg[1].info.scrChunk + 1);
     Knife::Message::SetupTextRenderer((const Knife::Message::TextRenderSceneInfo *)lobbyTextSceneInfo,
                                       (Knife::Message::Language)language, 0);
     Knife_Message_setPendingPtr(0xde);
@@ -199,8 +199,8 @@ void subTask_lobby_end(void) {
     for (slot = 0; slot < 4; slot++) {
         subTask_free_slot(slot);
     }
-    subTask_free_objinfo((OBJInfo *)screenObjInfo);
-    subTask_free_objinfo((OBJInfo *)((u8 *)lobbyState + 0x3c));
+    subTask_free_objinfo(&screenObjInfo);
+    subTask_free_objinfo(&lobbyState->objInfo);
     ClearCellDrawn();
     Knife_Message_CleanupTextRenderer();
     if (lobbyState->phase != 8 && lobbyState->phase != 7) {
@@ -1268,9 +1268,9 @@ static inline LobbyState *currentLobby(void) {
 void subtask_draw_status_clear(void) {
     if (!KnifeApp_isWirelessMode(KnifeApp_getInstance())) return;
     LobbyState *lobby = currentLobby();
-    MIi_CpuCopyFast((u8 *)screenResources.bg[1].info.scrChunk + 12, lobby->bg1ScreenBuffer, 0x600);
+    MIi_CpuCopyFast((u8 *)(screenResources.bg[1].info.scrChunk + 1), lobby->bg1ScreenBuffer, 0x600);
     lobby = currentLobby();
-    MIi_CpuCopyFast((u8 *)screenResources.bg[2].info.scrChunk + 12, lobby->bg2ScreenBuffer, 0x600);
+    MIi_CpuCopyFast((u8 *)(screenResources.bg[2].info.scrChunk + 1), lobby->bg2ScreenBuffer, 0x600);
     lobby = currentLobby();
     u8 *bufferA = (u8 *)lobby->bg1ScreenBuffer;
     u8 *bufferB = (u8 *)lobby->bg2ScreenBuffer;
@@ -1316,8 +1316,8 @@ static inline u8 LinkObjectIndex(const SubtaskStatusDrawArgs *args, s32 i) {
 }
 
 void subtask_draw_status(const SubtaskStatusDrawArgs *args) {
-    MIi_CpuCopyFast((u8 *)screenResources.bg[1].info.scrChunk + 0xc, lobbyState->bg1ScreenBuffer, 0x600);
-    MIi_CpuCopyFast((u8 *)screenResources.bg[2].info.scrChunk + 0xc, lobbyState->bg2ScreenBuffer, 0x600);
+    MIi_CpuCopyFast((u8 *)(screenResources.bg[1].info.scrChunk + 1), lobbyState->bg1ScreenBuffer, 0x600);
+    MIi_CpuCopyFast((u8 *)(screenResources.bg[2].info.scrChunk + 1), lobbyState->bg2ScreenBuffer, 0x600);
     s32 x;
     u8 *bg;
     s32 single;

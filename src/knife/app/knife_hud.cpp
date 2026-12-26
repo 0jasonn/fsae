@@ -16,7 +16,7 @@ extern "C" Knife::Hud::HudManager *Knife_Hud_HudManager_dtor_HudManager_09e054(K
 
 // HudManager::HudManager() (0x0209df50, name invented): vtable, the two arrays of interpolations and markers, then finalize
 Knife::Hud::HudManager *Knife_Hud_HudManager_ctor(Knife::Hud::HudManager *self) {
-    KnifeHudVars *v = (KnifeHudVars *)self;
+    Knife::Hud::HudManager *v = self;
 
     v->vtbl = Knife_HudManager_vtable;
     __cxa_vec_ctor(&v->interp, 2, sizeof(KnifeHudInterp), (void *)Knife_Interp_VecFx32__Interp, (void *)Knife_Interp_VecFx32_emptyDtor);
@@ -49,7 +49,7 @@ void Knife_Hud_HudManager_StatusUpMarker_emptyDtor(void *self) {
 
 // HudManager::~HudManager() (0x0209e004): finalize, then the two arrays are destroyed
 Knife::Hud::HudManager *Knife_Hud_HudManager_dtor_HudManager_09e004(Knife::Hud::HudManager *self) {
-    KnifeHudVars *v = (KnifeHudVars *)self;
+    Knife::Hud::HudManager *v = self;
 
     v->vtbl = Knife_HudManager_vtable;
     self->finalize();
@@ -60,7 +60,7 @@ Knife::Hud::HudManager *Knife_Hud_HudManager_dtor_HudManager_09e004(Knife::Hud::
 
 // HudManager::~HudManager() (0x0209e054): the deleting destructor, the same as 0x0209e004 and then operator delete
 Knife::Hud::HudManager *Knife_Hud_HudManager_dtor_HudManager_09e054(Knife::Hud::HudManager *self) {
-    KnifeHudVars *v = (KnifeHudVars *)self;
+    Knife::Hud::HudManager *v = self;
 
     v->vtbl = Knife_HudManager_vtable;
     self->finalize();
@@ -85,7 +85,7 @@ void HudManager::initialize(void) {
 // HudManager::finalize (0x0209e0c4): resets the interpolations, the per-player values, the status-up markers, the
 // call animations, the game-over state and the record table
 void HudManager::finalize(void) {
-    KnifeHudVars *v = (KnifeHudVars *)this;
+    Knife::Hud::HudManager *v = this;
     KnifeHudInterpInit init = knifeHudInterpInit;
     s32 i;
 

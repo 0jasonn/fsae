@@ -15,10 +15,9 @@
 #include "engine/gz_memory.h"
 #include "sdk/gx/vram_bank_bits_api.h"
 
-// Work block of the game start subtask. The first 0x24 bytes are an OBJInfo (freed by subTask_free_objinfo).
+// Work block of the game start subtask. It starts with its object resources.
 typedef struct GameStartWork {
     /* 00 */ OBJInfo info;
-    /* 24 */ u8 unk_24[0x3c];
     /* 60 */ UIObject *cells; // cellCount objects
     /* 64 */ s8 cellCount;
     /* 65 */ s8 state; // 0 = running, 1 = manual selected, 2 = leaving to the opening

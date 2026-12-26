@@ -4,15 +4,15 @@
 #include "engine/bg_char.h"
 #include "sdk/mi/mi_dma.h"
 
-extern "C" void BgRect_ClipCopy(u8 *dstVram, BgLoadInfo *src, s32 srcX, s32 srcY, s32 dstX, s32 dstY, s32 dstWidth,
+extern "C" void BgRect_ClipCopy(u8 *dstVram, NNSG2dScreenData *src, s32 srcX, s32 srcY, s32 dstX, s32 dstY, s32 dstWidth,
                                 s32 dstHeight, s32 width, s32 height);
 extern "C" s32 OamRing_dmaNo;
 
 // BgChar_Load (provisional name): copies the character data to the character base of the BG of the screen (screen 0..3 main
 // engine, 4..7 sub engine), starting after rect->widthTiles * rect->heightTiles tiles of 0x40 bytes (colour mode 4) or
 // 0x20 bytes. The DMA channel OamRing_dmaNo is used when it holds 0..3, otherwise a CPU copy.
-extern "C" void BgChar_Load(s32 screen, BgCharData *charData, BgCharRect *rect);
-void BgChar_Load(s32 screen, BgCharData *charData, BgCharRect *rect) {
+extern "C" void BgChar_Load(s32 screen, NNSG2dCharacterData *charData, BgCharRect *rect);
+void BgChar_Load(s32 screen, NNSG2dCharacterData *charData, BgCharRect *rect) {
     u32 dstOffset;
     u32 vramBase;
     u32 charBlock;
@@ -26,12 +26,12 @@ void BgChar_Load(s32 screen, BgCharData *charData, BgCharRect *rect) {
     dstOffset = 0;
     if (rect != NULL) {
         tileCount = rect->widthTiles * rect->heightTiles;
-        dstOffset = tileCount * (charData->colorMode == 4 ? 0x40 : 0x20);
+        dstOffset = tileCount * (charData->pixelFmt == 4 ? 0x40 : 0x20);
     }
-    DC_FlushRange(charData->data, charData->size);
-    size = charData->size;
+    DC_FlushRange(charData->pRawData, charData->szByte);
+    size = charData->szByte;
     bgCnt = *bgCntRegs[screen];
-    src = charData->data;
+    src = charData->pRawData;
     charBlock = (bgCnt & 0x3c) >> 2;
     if (screen > 3) {
         vramBase = 0x06200000;
@@ -52,8 +52,8 @@ void BgChar_Load(s32 screen, BgCharData *charData, BgCharRect *rect) {
 
 // BgScreen_Load (provisional name): copies the BG map of info to the screen base of the BG of the screen, clipped to the
 // size of the BG in tiles and to the size of the map. The data of info is flushed from the cache first.
-extern "C" void BgScreen_Load(s32 screen, BgLoadInfo *info);
-void BgScreen_Load(s32 screen, BgLoadInfo *info) {
+extern "C" void BgScreen_Load(s32 screen, NNSG2dScreenData *info);
+void BgScreen_Load(s32 screen, NNSG2dScreenData *info) {
     u32 screenBlock;
     u32 vramBase;
     u16 bgCnt;
@@ -73,8 +73,8 @@ void BgScreen_Load(s32 screen, BgLoadInfo *info) {
         vramBase = 0x06000000 + ((*(u32 *)0x04000000 & 0x38000000) >> 0x1b) * 0x10000;
     }
     dst = (u8 *)vramBase + screenBlock * 0x800;
-    widthTiles = (u32)info->widthPx >> 3;
-    heightTiles = (u32)info->heightPx >> 3;
+    widthTiles = (u32)info->screenWidth >> 3;
+    heightTiles = (u32)info->screenHeight >> 3;
     BgScreen_GetTileDimensions((u32 *)&rawW, (u32 *)&rawH, screen);
     sizeW = widthTiles;
     if (rawW <= widthTiles) {
@@ -84,6 +84,6 @@ void BgScreen_Load(s32 screen, BgLoadInfo *info) {
     if (rawH <= heightTiles) {
         sizeH = rawH;
     }
-    DC_FlushRange((u8 *)info + 0xc, info->dataSize);
+    DC_FlushRange((u8 *)info + 0xc, info->szByte);
     BgRect_ClipCopy(dst, info, 0, 0, 0, 0, rawW, rawH, sizeW, sizeH);
 }

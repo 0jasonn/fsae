@@ -5,7 +5,7 @@
 // initObjWithLoadVram (0x020ac6b0): loads the object character data (index1; size1 -1 takes the chunk size) and the
 // object palette data (index2; size2 -1 takes the chunk size) and sends them to VRAM
 #pragma opt_propagation off
-void initObjWithLoadVram(ObjLoadBlock *obj, s32 index1, u32 size1, s32 index2, u32 size2) {
+void initObjWithLoadVram(OBJInfo *obj, s32 index1, u32 size1, s32 index2, u32 size2) {
     u32 size;
     u8 kind;
     u32 id;
@@ -17,14 +17,14 @@ void initObjWithLoadVram(ObjLoadBlock *obj, s32 index1, u32 size1, s32 index2, u
         id = (u32)index1 & 0x7fffffff;
         size = getResourceSize(id, kind);
         buf = EL_GetGlobalAdr(size, 0x20);
-        obj->buf1 = buf;
+        obj->charBuf = buf;
         MIi_CpuCopyFast(getResourceData(id, kind), buf, size);
-        ResChunk_OpenRACH(obj->buf1, &obj->chunk1);
+        NNS_G2dGetUnpackedCharacterData(obj->charBuf, &obj->charChunk);
         if (size1 == -1) {
-            size1 = ((ResChunkRACH *)obj->chunk1)->size;
+            size1 = obj->charChunk->szByte;
         }
-        DC_FlushRange(((ResChunkRACH *)obj->chunk1)->data, size1);
-        subTaskSendObjChar(((ResChunkRACH *)obj->chunk1)->data, 0, size1);
+        DC_FlushRange(obj->charChunk->pRawData, size1);
+        subTaskSendObjChar(obj->charChunk->pRawData, 0, size1);
     }
     if (index2 != -1) {
         u32 id; // a local of this block gives the original's registers
@@ -32,14 +32,14 @@ void initObjWithLoadVram(ObjLoadBlock *obj, s32 index1, u32 size1, s32 index2, u
         kind = (u8)((u32)index2 >> 31);
         id = (u32)index2 & 0x7fffffff;
         size = getResourceSize(id, kind);
-        obj->buf0 = EL_GetGlobalAdr(size, 0x20);
-        MI_CpuCopy8(getResourceData(id, kind), obj->buf0, size);
-        ResChunk_OpenTTLP(obj->buf0, &obj->chunk0);
+        obj->palBuf = EL_GetGlobalAdr(size, 0x20);
+        MI_CpuCopy8(getResourceData(id, kind), obj->palBuf, size);
+        NNS_G2dGetUnpackedPaletteData(obj->palBuf, &obj->palChunk);
         if (length == -1) {
-            length = ((ResChunkTTLP *)obj->chunk0)->size;
+            length = obj->palChunk->szByte;
         }
-        DC_FlushRange(((ResChunkTTLP *)obj->chunk0)->data, length);
-        subTaskSendObjPlt(((ResChunkTTLP *)obj->chunk0)->data, 0, length);
+        DC_FlushRange(obj->palChunk->pRawData, length);
+        subTaskSendObjPlt(obj->palChunk->pRawData, 0, length);
     }
 }
 #pragma opt_propagation reset

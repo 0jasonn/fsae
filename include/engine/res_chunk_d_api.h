@@ -6,10 +6,10 @@
 #include "engine/entity.h"
 
 extern "C" {
-void *ResChunk_Find(u8 *base, u32 magic);
-void ResChunk_RelocOff0c(u8 *self);
-void ResChunk_RelocOff14(u8 *self);
-void ResChunk_RelocOff14b(u8 *self);
+void *NNS_G2dFindBinaryBlock(u8 *base, u32 magic);
+void NNS_G2dUnpackNCL(u8 *self);
+void NNS_G2dUnpackNCG(u8 *self);
+void NNS_G2dUnpackBGNCG(u8 *self);
 }
 
 #endif

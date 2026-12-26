@@ -1,95 +1,70 @@
 #include "engine/functions.h"
-#include "engine/slots_api.h"
+#include "engine/nns_g2d.h"
 #include "knife/subtask/subtask_data.h"
 #include "global.h"
 #include "types.h"
 #include "knife/subtask/subtask_init_bg.h"
 #include "engine/screen_globals.h"
 
-// TODO(headers): this declaration of ResChunk_OpenTTLP differs from the shared one; see the header restructure report.
-extern "C" s32 ResChunk_OpenTTLP(void *entry, void *owner);
-// TODO(headers): this declaration of ResChunk_OpenKBEC differs from the shared one; see the header restructure report.
-extern "C" s32 ResChunk_OpenKBEC(void *entry, void *owner);
-// TODO(headers): this declaration of ResChunk_OpenRACH differs from the shared one; see the header restructure report.
-extern "C" s32 ResChunk_OpenRACH(void *entry, void *owner);
-// TODO(headers): this declaration of Menu_ForwardC2cb4 differs from the shared one; see the header restructure report.
-extern "C" s32 Menu_ForwardC2cb4(void *entry, void *owner);
-// TODO(headers): this declaration of Slots_ClearThreeAt8 differs from the shared one;
-// see the header restructure report.
-extern "C" void Slots_ClearThreeAt8(void *block);
 
 // subTask_init_obj(int, int, int, int) (0x0209c41c): switches the sub display control register (0x04001000) to the
-// subtask layout, then for each of the four slots (c, d, a, b, in that code order) with an index above -1 loads its
-// data block into screenObjInfo and opens the chunk object of its kind. Finally it clears the two slot tables.
+// subtask layout, then loads the cell, animation, character and palette files with an id above -1 into
+// screenObjInfo and sends the last two to VRAM. Finally it resets the two VRAM proxies.
 
-extern void *subtaskDataTable;
 
-typedef struct SubtaskObjBlock {
-    void *bBase;     // 0x00
-    void *bObj;      // 0x04
-    void *aBase;     // 0x08
-    void *aObj;      // 0x0c
-    u8 unk_10[0x8];
-    void *cBase;     // 0x18
-    void *cObj;      // 0x1c
-    void *dBase;     // 0x20
-    void *dObj;      // 0x24
-    u8 unk_28[0x24]; // 0x28: cleared by Slots_ClearThree
-} SubtaskObjBlock;
-
-void subTask_init_obj(int a, int b, int c, int d) {
-    SubtaskObjBlock *blk;
-    SubtaskRachChunk *aObj;
-    SubtaskNrcsChunk *obj;
+void subTask_init_obj(int charId, int palId, int cellId, int animId) {
+    OBJInfo *info;
+    NNSG2dCharacterData *charData;
+    NNSG2dPaletteData *palData;
     s32 size;
     void *mem;
     u32 *dispcnt;
 
     dispcnt = (u32 *)0x04001000;
     *dispcnt = *dispcnt & 0xffcfffef;
-    blk = (SubtaskObjBlock *)screenObjInfo;
-    if (c > -1) {
-        blk->cBase = (void *)((u8 *)subtaskDataTable + _get_subtask_data(c));
-        size = _get_subtask_data_size(c);
+    info = &screenObjInfo;
+    if (cellId > -1) {
+        info->cellBuf = (void *)((u8 *)subtaskDataTable + _get_subtask_data(cellId));
+        size = _get_subtask_data_size(cellId);
         mem = EL_GetGlobalAdr(size, 0x20);
-        MI_CpuCopy8(blk->cBase, mem, size);
-        blk->cBase = mem;
+        MI_CpuCopy8(info->cellBuf, mem, size);
+        info->cellBuf = mem;
         DC_FlushRange(mem, size);
-        ResChunk_OpenKBEC(blk->cBase, &blk->cObj);
+        NNS_G2dGetUnpackedCellBank(info->cellBuf, &info->cellBank);
     }
-    if (d > -1) {
-        blk->dBase = (void *)((u8 *)subtaskDataTable + _get_subtask_data(d));
-        size = _get_subtask_data_size(d);
+    if (animId > -1) {
+        info->animBuf = (void *)((u8 *)subtaskDataTable + _get_subtask_data(animId));
+        size = _get_subtask_data_size(animId);
         mem = EL_GetGlobalAdr(size, 0x20);
-        MI_CpuCopy8(blk->dBase, mem, size);
-        blk->dBase = mem;
+        MI_CpuCopy8(info->animBuf, mem, size);
+        info->animBuf = mem;
         DC_FlushRange(mem, size);
-        Menu_ForwardC2cb4(blk->dBase, &blk->dObj);
+        NNS_G2dGetUnpackedAnimBank(info->animBuf, &info->animBank);
     }
-    if (a > -1) {
-        blk->aBase = (void *)((u8 *)subtaskDataTable + _get_subtask_data(a));
-        size = _get_subtask_data_size(a);
+    if (charId > -1) {
+        info->charBuf = (void *)((u8 *)subtaskDataTable + _get_subtask_data(charId));
+        size = _get_subtask_data_size(charId);
         mem = EL_GetGlobalAdr(size, 0x20);
-        MI_CpuCopy8(blk->aBase, mem, size);
-        blk->aBase = mem;
-        ResChunk_OpenRACH(mem, &blk->aObj);
-        aObj = (SubtaskRachChunk *)blk->aObj;
-        DC_FlushRange(aObj->ptr, aObj->size);
-        aObj = (SubtaskRachChunk *)blk->aObj;
-        subTaskSendObjChar(aObj->ptr, 0, aObj->size);
+        MI_CpuCopy8(info->charBuf, mem, size);
+        info->charBuf = mem;
+        NNS_G2dGetUnpackedCharacterData(mem, &info->charChunk);
+        charData = info->charChunk;
+        DC_FlushRange(charData->pRawData, charData->szByte);
+        charData = info->charChunk;
+        subTaskSendObjChar(charData->pRawData, 0, charData->szByte);
     }
-    if (b > -1) {
-        blk->bBase = (void *)((u8 *)subtaskDataTable + _get_subtask_data(b));
-        size = _get_subtask_data_size(b);
+    if (palId > -1) {
+        info->palBuf = (void *)((u8 *)subtaskDataTable + _get_subtask_data(palId));
+        size = _get_subtask_data_size(palId);
         mem = EL_GetGlobalAdr(size, 0x20);
-        MI_CpuCopy8(blk->bBase, mem, size);
-        blk->bBase = mem;
-        ResChunk_OpenTTLP(mem, &blk->bObj);
-        obj = (SubtaskNrcsChunk *)blk->bObj;
-        DC_FlushRange(obj->ptr, obj->size);
-        obj = (SubtaskNrcsChunk *)blk->bObj;
-        subTaskSendObjPlt(obj->ptr, 0, obj->size);
+        MI_CpuCopy8(info->palBuf, mem, size);
+        info->palBuf = mem;
+        NNS_G2dGetUnpackedPaletteData(mem, &info->palChunk);
+        palData = info->palChunk;
+        DC_FlushRange(palData->pRawData, palData->szByte);
+        palData = info->palChunk;
+        subTaskSendObjPlt(palData->pRawData, 0, palData->szByte);
     }
-    Slots_ClearThree((s32 *)((u8 *)blk + 0x28));
-    Slots_ClearThreeAt8((u8 *)blk + 0x4c);
+    NNS_G2dInitImageProxy(&info->image);
+    NNS_G2dInitImagePaletteProxy(&info->imagePalette);
 }

@@ -27,7 +27,7 @@ void Ctrl_loadBgResources(void) {
     handle = 0;
     STD_TSNPrintf(name, 0x40, ctrlColorPalettePathFormat, OS_getOwnerFlag());
     Ctrl_findEntryD(&handle, name);
-    Slots_ClearThreeAt8(&block);
+    NNS_G2dInitImagePaletteProxy(&block);
     NNS_G2dLoadPalette(handle, 0, 1, &block);
     NNS_G2dLoadPalette(handle, 0, 2, &block);
     Ctrl_findEntryC(&entry14, ctrlBgCharPath);

@@ -1,5 +1,5 @@
 #include "engine/functions.h"
-#include "engine/slots_api.h"
+#include "engine/nns_g2d.h"
 #include "game/bg_info.h"
 #include "knife/app/knife_app.h"
 #include "ui/widget/ctrl_loadbg.h"
@@ -40,12 +40,12 @@ static inline UIObject *getObject(UIObject *objects, u8 n) {
     return &objects[n];
 }
 // Sets a file select UI object to its cell animation resource and starts it
-static inline void setupCellObject(UIObject *object, u16 cellId, u8 *block) {
+static inline void setupCellObject(UIObject *object, u16 cellId, OBJInfo *info) {
     object->cellResourceId = cellId;
     object->scale = 0x1000;
     object->cellPlayer = (u8 *)subTask_GetNewCellAnimation(&object->cellIndex);
-    ResPlayer_Start(object->cellPlayer, ResTable_GetEntry(*(u8 **)(block + 0x24), object->cellResourceId),
-                    *(u8 **)(block + 0x1c));
+    ResPlayer_Start(object->cellPlayer, NNS_G2dGetAnimSequenceByIdx(info->animBank, object->cellResourceId),
+                    info->cellBank);
 }
 
 // fileSelUIViewCtrl::initialize() (0x020ad070): constructs the two local static views, loads the screen resources and
@@ -83,30 +83,30 @@ void fileSelUIViewCtrl_initialize(FileSelUIViewCtrl *self) {
     MI_CpuFill8(self->slotsB, zero, 0x80);
     fileSelUIViewCtrl_initVram(self);
     res = (u8 *)&screenResources;
-    self->screenResources = res;
-    initBgWithLoadVram((BGInfo *)((u8 *)self->screenResources + 0x9c), 1, 0x12, 0x13, -1, zero);
-    initBgCharWithLoadVram((BGInfo *)&self->slotsB[1], 1, 0x80000000, 0x2000, zero);
-    initBgWithLoadVram((BGInfo *)((u8 *)self->screenResources + 0xbc), 2, -1, -1, -1, zero);
-    initScrWithLoad((BGInfo *)((u8 *)self->screenResources + 0x9c), 1, 0x21);
-    initScrWithLoad((BGInfo *)((u8 *)self->screenResources + 0xbc), 2, 0x22);
+    self->screenResources = (ScreenResources *)res;
+    initBgWithLoadVram(&self->screenResources->bg[1].info, 1, 0x12, 0x13, -1, zero);
+    initBgCharWithLoadVram(&self->slotsB[1].info, 1, 0x80000000, 0x2000, zero);
+    initBgWithLoadVram(&self->screenResources->bg[2].info, 2, -1, -1, -1, zero);
+    initScrWithLoad(&self->screenResources->bg[1].info, 1, 0x21);
+    initScrWithLoad(&self->screenResources->bg[2].info, 2, 0x22);
     self->bg1ScreenBuffer = EL_GetGlobalAdr(*(u32 *)(*(u8 **)(res + 0xb0) + 8), 4);
     self->bg2ScreenBuffer = EL_GetGlobalAdr(*(u32 *)(*(u8 **)(res + 0xd0) + 8), 4);
-    initScrWithLoad((BGInfo *)&self->slotsA[1], 1, 0x80000005);
-    initScrWithLoad((BGInfo *)&self->slotsA[2], 2, 0x29);
+    initScrWithLoad(&self->slotsA[1].info, 1, 0x80000005);
+    initScrWithLoad(&self->slotsA[2].info, 2, 0x29);
     dispcnt = (u32 *)0x04001000;
     *dispcnt &= 0xffcfffef;
-    initObjWithLoadVram((ObjLoadBlock *)screenObjInfo, 0x80000002, -1, 0x1f, 0x1f4);
-    initCellAnimation(screenObjInfo, 0x1d, 0x1e);
-    initObjWithLoadVram((ObjLoadBlock *)self->objInfo, 0x17, 0x2000, -1, 0);
-    initCellAnimation(self->objInfo, 0x1b, 0x1c);
+    initObjWithLoadVram(&screenObjInfo, 0x80000002, -1, 0x1f, 0x1f4);
+    initCellAnimation(&screenObjInfo, 0x1d, 0x1e);
+    initObjWithLoadVram(&self->objInfo, 0x17, 0x2000, -1, 0);
+    initCellAnimation(&self->objInfo, 0x1b, 0x1c);
     *dispcnt = (*dispcnt & ~0x1f00) | 0x1900;
     // one pointer to the shared object block serves both calls and the second loop below
-    u8 *sharedCells = screenObjInfo;
-    Slots_ClearThree((s32 *)((u32)sharedCells + 0x28));
-    Slots_ClearThreeAt8((void *)((u32)sharedCells + 0x4c));
+    OBJInfo *sharedCells = &screenObjInfo;
+    NNS_G2dInitImageProxy((NNSG2dImageProxy *)((u32)sharedCells + 0x28));
+    NNS_G2dInitImagePaletteProxy((NNSG2dImagePaletteProxy *)((u32)sharedCells + 0x4c));
     ClearCellDrawn();
     for (i = zero; i < 3; i++) {
-        setupCellObject(getObject(self->uiObjects, objIndex), zero, self->objInfo);
+        setupCellObject(getObject(self->uiObjects, objIndex), zero, &self->objInfo);
         objIndex++;
         self->uiObjectCount++;
     }

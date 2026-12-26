@@ -40,7 +40,7 @@ void subTask_gameover_end(void) {
     for (i = 0; i < 4; i++) {
         subTask_free_slot(i);
     }
-    subTask_free_objinfo((OBJInfo *)screenObjInfo);
+    subTask_free_objinfo(&screenObjInfo);
     if (screenFlags.lobbyResult == 1 && (s8)screenFlags.lobbyNextScreen == 2) {
         return;
     }

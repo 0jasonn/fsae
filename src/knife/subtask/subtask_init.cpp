@@ -16,8 +16,6 @@
 // language (ten entries, "./subtask_<region>_<lang>.cmp"), decompresses it into a new global buffer and keeps the
 // buffer in subtaskLangData.
 
-extern void *subtaskLangData;
-
 void subTaskInit_lang(int language) {
     u32 size;
     void *file;
@@ -62,7 +60,7 @@ void subTaskInit_lang(int language) {
     block = EL_GetGlobalAdr(*(u32 *)file >> 8, 4);
     MI_UncompressLZ16(file, block);
     GlobalFree(file);
-    subtaskLangData = block;
+    subtaskLangData = (s32 *)block;
 }
 
 // subTaskInit (0x0209bcf4): clears the subtask buffers and the two backdrop colours, sets up the status work block in
@@ -104,7 +102,7 @@ void subTaskInit(void) {
     block = EL_GetGlobalAdr(*(u32 *)file >> 8, 4);
     MI_UncompressLZ16(file, block);
     GlobalFree(file);
-    subtaskDataTable = (u8 *)block;
+    subtaskDataTable = (s32 *)block;
     subtaskLangData = 0;
     subTaskInit_lang(KnifeApp_getCurrentLanguage(KnifeApp_getInstance()));
     InitOamManager((NNSG2dOamManagerInstance *)&screenResources);

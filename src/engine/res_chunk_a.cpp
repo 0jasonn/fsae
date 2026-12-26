@@ -14,18 +14,18 @@ void ObjRes_Init(u8 *self, u32 a, u32 b) {
     *(u32 *)(self + 0xc) = 0;
 }
 
-// ResChunk_OpenKNBA (ResChunk_OpenKNBA, provisional name): finds the KNBA chunk in base, runs ResChunk_RelocateKNBA on its body and
+// ResChunk_OpenKNBA (ResChunk_OpenKNBA, provisional name): finds the KNBA chunk in base, runs NNS_G2dUnpackNAN on its body and
 // stores the body in *out. Returns 1 when the chunk exists, otherwise stores 0 and returns 0.
 extern "C" s32 ResChunk_OpenKNBA(u8 *base, u8 **out);
 s32 ResChunk_OpenKNBA(u8 *base, u8 **out) {
     u8 *chunk;
 
-    chunk = (u8 *)ResChunk_Find(base, 0x41424e4b);
+    chunk = (u8 *)NNS_G2dFindBinaryBlock(base, 0x41424e4b);
     if (chunk == 0) {
         *out = 0;
         return 0;
     }
-    ResChunk_RelocateKNBA(chunk + 8);
+    NNS_G2dUnpackNAN(chunk + 8);
     *out = chunk + 8;
     return 1;
 }

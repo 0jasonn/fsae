@@ -41,17 +41,12 @@ struct FillSource {
     s16 bottom;    // 0x1c
 };
 
-// The tile buffer keeps its bounds at +8 (see TileBuffer_fillRect)
-struct TileBufferBounds {
-    u8 unk_00[8];
-    Rect bounds; // 0x08
-};
 }
 
 // lobby_fillTileRows(self, buffer) (0x020b5264, provisional name): fills the rows of the buffer above the lower edge of
 // self with its tile
 void lobby_fillTileRows(void *self, const void *arg) {
-    const TileBufferBounds *buffer;
+    const TileBuffer *buffer;
     s16 y;
     u16 *row;
     u16 tile;
@@ -59,7 +54,7 @@ void lobby_fillTileRows(void *self, const void *arg) {
     const FillSource *source;
     s16 x;
     source = (const FillSource *)self;
-    buffer = (const TileBufferBounds *)arg;
+    buffer = (const TileBuffer *)arg;
 
     tile = source->tile | 0x8000;
     end = source->bottom;

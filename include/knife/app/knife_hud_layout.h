@@ -6,51 +6,7 @@
 #include "knife/app/knife_interp.h"
 #include "knife/app/knife_hud.h"
 
-// Full layout of Knife::Hud::HudManager, for the functions that reach fields game/knife_hud.h does not name yet.
-// Used through a cast of `this`; game/knife_hud.h keeps the class definition.
-
-// Interpolation of VecFx32 (Knife::Interp<VecFx32>, 0x30 bytes): vtable (Knife_InterpVecFx32_vtable), start a, end b, current value,
-// time t (0x1000 = 1.0) and the interpolation function fn (NULL: no function, the value is b at t >= 1.0, else a)
-typedef struct KnifeHudInterp {
-    void *vtbl;      // 0x00
-    VecFx32 a;       // 0x04
-    VecFx32 b;       // 0x10
-    VecFx32 value;   // 0x1c
-    s32 t;           // 0x28
-    void *fn;        // 0x2c
-} KnifeHudInterp;
-
-// Status-up marker (0x38 bytes, four at +0x80): two words, then an interpolation at +0x08
-typedef struct KnifeHudStatusUpMarker {
-    s32 kind;
-    s32 timer;
-    KnifeHudInterp interp; // 0x08
-} KnifeHudStatusUpMarker;
-
-// Entry of the 16-entry record table at +0x178 (0x14 bytes)
-typedef struct KnifeHudRecord {
-    s32 glyphNo; // 0xff ... set to -1 by finalize
-    s32 x;
-    s32 y;
-    s32 speedY;
-    s32 delayTimer;
-} KnifeHudRecord;
-
-// HudManager with every field the functions of knife_hud_7.cpp and knife_hud_8.cpp use
-typedef struct KnifeHudVars {
-    void *vtbl;                              // 0x00
-    u8 initialized;                          // 0x04
-    u8 unk_05[3];
-    s32 activePlayer;                        // 0x08: 0xff while no player is active
-    KnifeHudInterp interp[2];                // 0x0c: two interpolations (0x30 each)
-    s32 interpStep;                             // 0x6c: 0x199 after finalize
-    s32 equipItems[4];                          // 0x70: one value per player (0xff after finalize)
-    KnifeHudStatusUpMarker statusUp[4];      // 0x80
-    s32 callAnim[4];                         // 0x160
-    s32 gameOverState;                            // 0x170
-    s32 gameOverTimer;
-    KnifeHudRecord records[16];              // 0x178
-} KnifeHudVars;
+// Tables and inline helpers of the HUD manager (the class is in knife/app/knife_hud.h).
 
 // Initial values of the two interpolations, copied from the ROM by finalize (two VecFx32)
 typedef struct KnifeHudInterpInit {

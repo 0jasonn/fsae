@@ -215,7 +215,7 @@ s32 subtask_draw_status_wallpaper(s32 layoutMode, s32 drawMode) {
     SubtaskStatusSprite *sprite;
 
     linkedCount = 0;
-    screenResources.work->bgBuffer = (u8 *)screenResources.bg[1].info.scrChunk + 0xc;
+    screenResources.work->bgBuffer = (u8 *)(screenResources.bg[1].info.scrChunk + 1);
     paletteBuffer = (u8 *)screenResources.bg[2].info.scrChunk;
     solo = FALSE;
     if (!KnifeApp_isWirelessMode(KnifeApp_getInstance())) {
@@ -265,10 +265,10 @@ s32 subtask_draw_status_wallpaper(s32 layoutMode, s32 drawMode) {
         if (layoutMode == 0 && status.linkOk != 0) {
             if (solo) {
                 subtask_draw_player_status(screenResources.work->bgBuffer,
-                                           (u8 *)screenResources.bg[2].info.scrChunk + 0xc, &status, offset, 3);
+                                           (u8 *)(screenResources.bg[2].info.scrChunk + 1), &status, offset, 3);
             } else {
                 subtask_draw_player_status(screenResources.work->bgBuffer,
-                                           (u8 *)screenResources.bg[2].info.scrChunk + 0xc, &status, offset,
+                                           (u8 *)(screenResources.bg[2].info.scrChunk + 1), &status, offset,
                                            (u16)(status.playerColor + 5));
             }
         }

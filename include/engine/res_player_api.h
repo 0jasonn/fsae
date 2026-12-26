@@ -5,19 +5,7 @@
 
 #include "engine/entity.h"
 #include "sdk/gx/gx_types.h"
-
-typedef struct NNSG2dPaletteData {
-    GXTexFmt fmt;
-    BOOL bExtendedPlt;
-    u32 szByte;
-    void *pRawData;
-} NNSG2dPaletteData;
-
-typedef struct NNSG2dImagePaletteProxy {
-    GXTexFmt fmt;
-    BOOL bExtendedPlt;
-    u32 baseAddrOfVram[3];
-} NNSG2dImagePaletteProxy;
+#include "engine/nns_g2d.h"
 
 extern "C" {
 void NNS_G2dLoadPalette(const NNSG2dPaletteData *res, u32 offset, u32 target, NNSG2dImagePaletteProxy *slot);

@@ -24,19 +24,6 @@ extern SubtaskStatusSlot data_0217d104; // data_0217d0ec[1], reached through its
 extern SubtaskStatusSprite data_0217a41c[];
 extern u8 subtaskVBlankCount; // counts the vertical blanks of the subtask screen (subtask_vblank)
 
-// Object info block (OBJInfo, passed to subTask_free_objinfo). Only the pointer slots are named.
-typedef struct OBJInfo {
-    void *palBuf;
-    u32 palChunk;
-    void *charBuf;
-    u32 charChunk;
-    void *langCharBuf;
-    u32 langCharChunk;
-    void *cellBuf;
-    u32 cellBank;
-    void *animBuf;
-} OBJInfo;
-
 // Calls into the rest of the ARM9 image that engine/functions.h does not declare yet (original C++ signatures).
 void set_bg_char_8_16(u8 *buf, s32 x, s32 y, u16 palette, u16 charSize);
 void set_bg_char_16_16(u8 *buf, s32 x, s32 y, u16 palette, u16 charSize);

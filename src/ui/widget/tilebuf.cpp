@@ -17,7 +17,7 @@ void TileBuffer_fillRect(void *self, s16 *pos, s16 *size, u16 value) {
     sizeCopy.y = size[1];
     posCopy.x = pos[0];
     posCopy.y = pos[1];
-    ClipRectToBounds(&clip, &posCopy, &sizeCopy, (const Rect *)((u8 *)self + 8));
+    ClipRectToBounds(&clip, &posCopy, &sizeCopy, &((TileBuffer *)self)->bounds);
     width = clip.right - clip.left;
     if (width != 0) {
         for (row = clip.top; row < clip.bottom; row++) {

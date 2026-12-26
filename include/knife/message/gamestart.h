@@ -9,6 +9,7 @@
 #include "engine/res_player_api.h"
 #include "engine/res_chunk_b_api.h"
 #include "game/eff.h"
+#include "game/bg_info.h"
 
 // u8 index tables of the start screen cells
 typedef struct StartCellIds {
@@ -25,7 +26,6 @@ void subtask_init_hblank_raster(s32 mode);
 void subTask_game_start_init_vram(s32 mode);
 void subTask_init_bg3(int a, int b, int c);
 void subTask_init_obj_lang(int a, int b);
-void initCellAnimation(void *obj, s32 index1, s32 index2);
 void ResPlayer_SeekAndRefresh(void *entry, s32 value);
 void subTask_game_start_init(void);
 }

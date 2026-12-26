@@ -4,7 +4,7 @@
 #include "sdk/mi/mi_memory.h"
 
 extern "C" void BgChar_Load(s32 screen, void *charData, void *rect);
-extern "C" void BgScreen_Load(s32 screen, BgLoadInfo *info);
+extern "C" void BgScreen_Load(s32 screen, NNSG2dScreenData *info);
 
 // Index of the screen entry of tile (x, y) in a tiled BG map of width x height tiles, which is stored as 32 x 32 tile
 // screen blocks; the blocks of the last column and row are only as large as what is left of the map.
@@ -24,15 +24,15 @@ static inline s32 BgScreenIndex(int x, int width, int y, int height) {
 // BgRect_CopyText (0x020c491c): copies a width x height rectangle of screen entries from the map of the BG load block to
 // the map in dstVram, entry by entry, for maps made of several screen blocks.
 // The name BgRect_CopyText is provisional.
-void BgRect_CopyText(u8 *dstVram, BgLoadInfo *src, s32 srcX, s32 srcY, s32 dstX, s32 dstY, s32 dstWidth,
+void BgRect_CopyText(u8 *dstVram, NNSG2dScreenData *src, s32 srcX, s32 srcY, s32 dstX, s32 dstY, s32 dstWidth,
     s32 dstHeight, s32 width, s32 height) {
     s32 yEnd = srcY + height;
     const u16 *srcData = (const u16 *)(src + 1);
     s32 dy;
     s32 sy;
     s32 xEnd = srcX + width;
-    s32 srcW = (u32)src->widthPx >> 3;
-    s32 srcH = (u32)src->heightPx >> 3;
+    s32 srcW = (u32)src->screenWidth >> 3;
+    s32 srcH = (u32)src->screenHeight >> 3;
 
     for (sy = srcY, dy = dstY; sy < yEnd; sy++, dy++) {
         s32 x = srcX;
@@ -50,7 +50,7 @@ void BgRect_CopyText(u8 *dstVram, BgLoadInfo *src, s32 srcX, s32 srcY, s32 dstX,
 // BgRect_Copy8 (provisional name): copies height rows of width bytes from the BG load block into dstVram. Source rows
 // are widthPx >> 3 bytes apart and destination rows are dstWidth bytes apart; the copy starts at (dstX, dstY) in the
 // destination and at (srcX, srcY) in the source.
-void BgRect_Copy8(u8 *dstVram, BgLoadInfo *src, s32 srcX, s32 srcY, int dstX, int dstY, int dstWidth, s32 width,
+void BgRect_Copy8(u8 *dstVram, NNSG2dScreenData *src, s32 srcX, s32 srcY, int dstX, int dstY, int dstWidth, s32 width,
                    s32 height) {
     u32 stride;
     s32 row;
@@ -61,7 +61,7 @@ void BgRect_Copy8(u8 *dstVram, BgLoadInfo *src, s32 srcX, s32 srcY, int dstX, in
     u8 *dstPtr;
     u32 copyBytes;
 
-    stride = (src++)->widthPx;
+    stride = (src++)->screenWidth;
     dstOffset = dstY * dstWidth + dstX;
     row = srcY;
     stride >>= 3;
@@ -80,7 +80,7 @@ void BgRect_Copy8(u8 *dstVram, BgLoadInfo *src, s32 srcX, s32 srcY, int dstX, in
 // BgRect_Copy16 (provisional name): copies rowCount rows of copyCount halfwords from the BG load block into dstBase. Source
 // rows are widthPx >> 3 halfwords apart and destination rows are dstPitch halfwords apart; the copy starts at (dstX, dstY)
 // in the destination and at row srcRow of the source.
-void BgRect_Copy16(u16 *dstBase, BgLoadInfo *src, u32 srcOffset, s32 srcRow, u32 dstX, u32 dstY, u32 dstPitch,
+void BgRect_Copy16(u16 *dstBase, NNSG2dScreenData *src, u32 srcOffset, s32 srcRow, u32 dstX, u32 dstY, u32 dstPitch,
                        u32 copyCount, s32 rowCount) {
     u32 stride;
     s32 row;
@@ -90,7 +90,7 @@ void BgRect_Copy16(u16 *dstBase, BgLoadInfo *src, u32 srcOffset, s32 srcRow, u32
     u16 *srcPtr;
     u16 *dstPtr;
 
-    stride = (src++)->widthPx;
+    stride = (src++)->screenWidth;
     dstOffset = dstY * dstPitch + dstX;
     row = srcRow;
     stride >>= 3;
@@ -108,8 +108,8 @@ void BgRect_Copy16(u16 *dstBase, BgLoadInfo *src, u32 srcOffset, s32 srcRow, u32
 
 // BgLoad_Resources (provisional name): loads the palette when both the palette and the load block are given, the character
 // data when charData is given, and the BG screen when the load block is given.
-extern "C" void BgLoad_Resources(s32 screen, BgLoadInfo *info, void *charData, u8 *palette, void *rect, u8 *loadTable);
-void BgLoad_Resources(s32 screen, BgLoadInfo *info, void *charData, u8 *palette, void *rect, u8 *loadTable) {
+extern "C" void BgLoad_Resources(s32 screen, NNSG2dScreenData *info, void *charData, u8 *palette, void *rect, u8 *loadTable);
+void BgLoad_Resources(s32 screen, NNSG2dScreenData *info, void *charData, u8 *palette, void *rect, u8 *loadTable) {
     if (palette != NULL && info != NULL) {
         BgPalette_LoadAuto(screen, palette, (u8 *)info, loadTable);
     }

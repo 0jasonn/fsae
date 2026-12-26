@@ -40,7 +40,7 @@ void HudManager::setStateOne(void) {
 // banner (per language) is looked up in the glyph table of the char data type (index -1 when missing), gets its x
 // position and a start delay spread over 0x78 frames, then the game-over state becomes 2.
 void Knife_Hud_HudManager_startGameOverAnim(Knife::Hud::HudManager *self) {
-    KnifeHudVars *hud = (KnifeHudVars *)self;
+    Knife::Hud::HudManager *hud = (Knife::Hud::HudManager *)self;
     s32 language = KnifeApp_getCurrentLanguage(KnifeApp_getInstance());
     s32 type = self->getGameOverCharDataType((Knife::Message::Language)language);
     const KnifeHudBannerChars *chars = &knifeHud_gameOverCharsTable[language];
@@ -188,7 +188,7 @@ void Knife_Hud_HudManager_transferUnactiveEquipIconBasePalette(Knife::Hud::HudMa
 // Knife_Hud_HudManager_updateEquipIcon (0x0209ede0): writes the equipment icons of the wireless or single play HUD,
 // then advances the two interpolations
 void Knife_Hud_HudManager_updateEquipIcon(Knife::Hud::HudManager *self, s32 mode) {
-    KnifeHudVars *v = (KnifeHudVars *)self;
+    Knife::Hud::HudManager *v = self;
     s32 i;
 
     if (KnifeApp_isWirelessMode(KnifeApp_getInstance())) {
@@ -218,7 +218,7 @@ static inline int KnifeHud_isWideLanguage(void) {
 // Knife_Hud_HudManager_updateEquipIcon_single (0x0209eef4): writes the two equipment icons of the single play HUD
 // (icon, frame and shadow), and the button marker of the active one.
 extern "C" void Knife_Hud_HudManager_updateEquipIcon_single(Knife::Hud::HudManager *self, s32 mode) {
-    const KnifeHudVars *v = (const KnifeHudVars *)self;
+    const Knife::Hud::HudManager *v = self;
     if (v->activePlayer >= 2) {
         return;
     }
@@ -281,7 +281,7 @@ static inline u16 KnifeHud_attr2(int name, int palette) {
 // Knife_Hud_HudManager_updateEquipIcon_wireless (0x0209f174): the icon of the equipment item of the local player in the
 // wireless HUD (icon, its two frames and the button marker).
 extern "C" void Knife_Hud_HudManager_updateEquipIcon_wireless(Knife::Hud::HudManager *self, s32 mode) {
-    KnifeHudVars *v;
+    Knife::Hud::HudManager *v;
     KnifeHudOamEntry *oam;
     s32 slot;
     u8 *resource;
@@ -291,7 +291,7 @@ extern "C" void Knife_Hud_HudManager_updateEquipIcon_wireless(Knife::Hud::HudMan
     u16 palette;
     int tile;
 
-    v = (KnifeHudVars *)self;
+    v = self;
     oam = (KnifeHudOamEntry *)objAffineSet + mode * 128;
     slot = localPlayerIndex;
     item = v->equipItems[0];

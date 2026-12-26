@@ -5,6 +5,7 @@
 // fields without a name yet goes through (u8 *)&.
 
 #include "types.h"
+#include "engine/nns_g2d.h"
 
 struct LobbyState;
 struct SubtaskStatusWork;
@@ -36,18 +37,35 @@ typedef struct SubtaskStatusSprite {
 
 // Background layer block (BGInfo): palette, character and screen buffers, each with its resource chunk
 typedef struct BGInfo {
-    void *palBuf;    // 0x00: palette data (initBgWithLoadVram)
-    void *palChunk;  // 0x04: ResChunkTTLP
-    void *charBuf;   // 0x08: character data (initBgCharWithLoadVram)
-    void *charChunk; // 0x0c: ResChunkRACH
-    void *scrBuf;    // 0x10: screen data (initScrWithLoad)
-    void *scrChunk;  // 0x14: ResChunkTTLP
+    void *palBuf;                   // 0x00: palette file (initBgWithLoadVram)
+    NNSG2dPaletteData *palChunk;    // 0x04
+    void *charBuf;                  // 0x08: character file (initBgCharWithLoadVram)
+    NNSG2dCharacterData *charChunk; // 0x0c
+    void *scrBuf;                   // 0x10: screen file (initScrWithLoad)
+    NNSG2dScreenData *scrChunk;     // 0x14
 } BGInfo;
+
+// Object resources of a screen (OBJInfo): the files with their data blocks, and where they lie in VRAM
+typedef struct OBJInfo {
+    void *palBuf;                       // 0x00: palette file (initObjWithLoadVram, subTask_init_obj)
+    NNSG2dPaletteData *palChunk;        // 0x04
+    void *charBuf;                      // 0x08: character file
+    NNSG2dCharacterData *charChunk;     // 0x0c
+    void *langCharBuf;                  // 0x10: character file of the language (subTask_init_obj_lang)
+    NNSG2dCharacterData *langCharChunk; // 0x14
+    void *cellBuf;                      // 0x18: cell file (initCellAnimation)
+    u8 *cellBank;                       // 0x1c: cell bank, passed to ResPlayer_Start
+    void *animBuf;                      // 0x20: animation file
+    u8 *animBank;                       // 0x24: animation bank, the sequences are looked up in it
+    NNSG2dImageProxy image;             // 0x28
+    NNSG2dImagePaletteProxy imagePalette; // 0x4c
+} OBJInfo;
 
 // One background of the subtask screens
 typedef struct ScreenBgSlot {
     BGInfo info;
-    u32 unk_18[2];
+    void *langCharBuf;                  // 0x18: character file of the language (subTask_init_bg2_lang)
+    NNSG2dCharacterData *langCharChunk; // 0x1c
 } ScreenBgSlot;
 
 // One transfer that subtask_vblank still has to do: size, VRAM offset and source
@@ -63,7 +81,7 @@ typedef struct ScreenTransfer {
 // chunks of the second and third background)
 typedef struct ScreenResources {
     u8 oamRing[0x1c];
-    u8 objInfo[0x7c - 0x1c];      // 0x001c: OBJInfo (also screenObjInfo)
+    OBJInfo objInfo;              // 0x001c: also screenObjInfo
     ScreenBgSlot bg[4];           // 0x007c: the backgrounds, one BGInfo each
     s32 titleTimer;               // 0x00fc: frames since the title screen came up (subtask_title.cpp)
     u8 unk_0100[0x1e0 - 0x100];
@@ -128,6 +146,6 @@ typedef struct ScreenFlags {
 
 extern ScreenResources screenResources;
 extern ScreenFlags screenFlags;
-extern u8 screenObjInfo[]; // = screenResources.objInfo
+extern OBJInfo screenObjInfo; // = screenResources.objInfo
 
 #endif

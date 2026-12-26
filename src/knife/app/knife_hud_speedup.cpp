@@ -10,7 +10,7 @@
 // HudManager::startPowerUpAnim (0x0209e794): starts the status-up marker of a player, sliding between the two
 // power-up positions.
 void Knife_Hud_HudManager_startPowerUpAnim(void *hud, s32 player) {
-    KnifeHudVars *v = (KnifeHudVars *)hud;
+    Knife::Hud::HudManager *v = (Knife::Hud::HudManager *)hud;
 
     v->statusUp[player].kind = 1;
     v->statusUp[player].timer = 0;
@@ -21,7 +21,7 @@ void Knife_Hud_HudManager_startPowerUpAnim(void *hud, s32 player) {
 
 // HudManager::startDefenceUpAnim (0x0209e8cc): the same between the two defence-up positions.
 void Knife_Hud_HudManager_startDefenceUpAnim(void *hud, s32 player) {
-    KnifeHudVars *v = (KnifeHudVars *)hud;
+    Knife::Hud::HudManager *v = (Knife::Hud::HudManager *)hud;
 
     v->statusUp[player].kind = 2;
     v->statusUp[player].timer = 0;
@@ -33,7 +33,7 @@ void Knife_Hud_HudManager_startDefenceUpAnim(void *hud, s32 player) {
 // HudManager::startSpeedUpAnim (0x0209ea04): starts the status-up marker of a player, sliding between the two
 // speed-up positions.
 void Knife_Hud_HudManager_startSpeedUpAnim(void *hud, s32 player) {
-    KnifeHudVars *v = (KnifeHudVars *)hud;
+    Knife::Hud::HudManager *v = (Knife::Hud::HudManager *)hud;
 
     v->statusUp[player].kind = 3;
     v->statusUp[player].timer = 0;

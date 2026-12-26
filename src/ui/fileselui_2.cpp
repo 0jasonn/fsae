@@ -27,14 +27,14 @@ void fileSelUIViewCtrl_deserialize(FileSelUIViewCtrl *self, u8 **buf) {
 #define FILESEL_FREE(ptr)         if ((ptr) != NULL) {              GlobalFree(ptr);           (ptr) = NULL;             }
 
 // Frees the four buffers of a slot
-#define FILESEL_FREE_SLOT(slot)            FILESEL_FREE((slot)->buf00);           FILESEL_FREE((slot)->buf08);           FILESEL_FREE((slot)->buf10);           FILESEL_FREE((slot)->buf18);
+#define FILESEL_FREE_SLOT(slot)            FILESEL_FREE((slot)->info.palBuf);           FILESEL_FREE((slot)->info.charBuf);           FILESEL_FREE((slot)->info.scrBuf);           FILESEL_FREE((slot)->langCharBuf);
 
 // fileSelUIViewCtrl::finalize (0x020ad710): releases the objects and buffers of the screen
 void fileSelUIViewCtrl_finalize(FileSelUIViewCtrl *self) {
     u32 i;
     void *oam;
-    void *obj;
-    FileSelSlot *slot;
+    ScreenResources *obj;
+    ScreenBgSlot *slot;
 
     oam = self->oamBuffer;
     obj = self->screenResources;
@@ -42,8 +42,8 @@ void fileSelUIViewCtrl_finalize(FileSelUIViewCtrl *self) {
         GlobalFree(oam);
         self->oamBuffer = NULL;
     }
-    subTask_free_objinfo((OBJInfo *)((u8 *)obj + 0x1c));
-    subTask_free_objinfo((OBJInfo *)self->objInfo);
+    subTask_free_objinfo(&obj->objInfo);
+    subTask_free_objinfo(&self->objInfo);
     FILESEL_FREE(self->bg1ScreenBuffer);
     FILESEL_FREE(self->bg2ScreenBuffer);
     FILESEL_FREE(self->bgCharBuffer);

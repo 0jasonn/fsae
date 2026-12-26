@@ -3,11 +3,39 @@
 
 #include "engine/functions.h"
 #include "knife/message/knife_message.h"
+#include "sdk/fx/fx.h"
+
+// Interpolation of VecFx32 (Knife::Interp<VecFx32>, 0x30 bytes): vtable (Knife_InterpVecFx32_vtable), start a, end b, current value,
+// time t (0x1000 = 1.0) and the interpolation function fn (NULL: no function, the value is b at t >= 1.0, else a)
+typedef struct KnifeHudInterp {
+    void *vtbl;      // 0x00
+    VecFx32 a;       // 0x04
+    VecFx32 b;       // 0x10
+    VecFx32 value;   // 0x1c
+    s32 t;           // 0x28
+    void *fn;        // 0x2c
+} KnifeHudInterp;
+
+// Status-up marker (0x38 bytes, four at +0x80): two words, then an interpolation at +0x08
+typedef struct KnifeHudStatusUpMarker {
+    s32 kind;
+    s32 timer;
+    KnifeHudInterp interp; // 0x08
+} KnifeHudStatusUpMarker;
+
+// Entry of the 16-entry record table at +0x178 (0x14 bytes)
+typedef struct KnifeHudRecord {
+    s32 glyphNo; // 0xff ... set to -1 by finalize
+    s32 x;
+    s32 y;
+    s32 speedY;
+    s32 delayTimer;
+} KnifeHudRecord;
 
 namespace Knife {
 namespace Hud {
 
-// HUD manager (Knife::Hud::HudManager). Only the fields used by the functions matched so far are named.
+// HUD manager (Knife::Hud::HudManager)
 class HudManager {
 public:
     void initialize(void);
@@ -24,13 +52,18 @@ public:
     int getPlayerDir(int player) const;
     BOOL getGameOverCharDataType(Knife::Message::Language language) const;
 
-    u8 vtbl[0x04];
-    u8 initialized;       // 0x04: set by initialize
-    u8 unk_05[0x70 - 0x05];
-    int equipItems[4];       // 0x70: one value per player
-    u8 unk_80[0x160 - 0x80];
-    int callAnim[4];      // 0x160: call animation state per player
-    int gameOverState;         // 0x170: game-over state (0 none, 1 and 3 used by the game-over sequence)
+    void *vtbl;                         // 0x00
+    u8 initialized;                     // 0x04: set by initialize
+    u8 unk_05[3];
+    s32 activePlayer;                   // 0x08: 0xff while no player is active
+    KnifeHudInterp interp[2];           // 0x0c: positions of the two equipment icons
+    s32 interpStep;                     // 0x6c: 0x199 after finalize
+    s32 equipItems[4];                  // 0x70: one value per player (0xff after finalize)
+    KnifeHudStatusUpMarker statusUp[4]; // 0x80
+    s32 callAnim[4];                    // 0x160: call animation state per player
+    s32 gameOverState;                  // 0x170: 0 none, 1 and 3 used by the game-over sequence
+    s32 gameOverTimer;
+    KnifeHudRecord records[16];         // 0x178: characters of the game-over banner
 };
 
 }

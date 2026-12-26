@@ -10,18 +10,6 @@
 #include "ui/oam_entry.h"
 #include "sdk/gx/vram_bank_bits_api.h"
 
-// One of the two slot tables of fileSelUIViewCtrl: four pointers to buffers, freed by finalize
-typedef struct FileSelSlot {
-    /* 00 */ void *buf00;
-    /* 04 */ u8 unk_04[4];
-    /* 08 */ void *buf08;
-    /* 0c */ u8 unk_0c[4];
-    /* 10 */ void *buf10;
-    /* 14 */ u8 unk_14[4];
-    /* 18 */ void *buf18;
-    /* 1c */ u8 unk_1c[4];
-} FileSelSlot;
-
 typedef struct FileSelUIViewCtrl {
     /* 000 */ basedUIView base;
     /* 030 */ u8 unk_030[0x3c - 0x30];
@@ -34,13 +22,13 @@ typedef struct FileSelUIViewCtrl {
     /* 253d */ u8 selectedSlot; // saved by serialize
     /* 253e */ u8 pendingFlag; // bit 7: a request for ChangeSubTask, cleared by update
     /* 253f */ u8 unk_253f;
-    /* 2540 */ void *screenResources; // object whose field at 0x1c is released by finalize
+    /* 2540 */ ScreenResources *screenResources;
     /* 2544 */ void *oamBuffer; // first argument of addOamUiObj, freed by finalize
-    /* 2548 */ u8 objInfo[0x25a8 - 0x2548]; // embedded object, released by subTask_free_objinfo
+    /* 2548 */ OBJInfo objInfo;
     /* 25a8 */ u16 oamCount; // number of OAM entries added so far
     /* 25aa */ u8 unk_25aa[2];
-    /* 25ac */ FileSelSlot slotsA[4];
-    /* 262c */ FileSelSlot slotsB[4];
+    /* 25ac */ ScreenBgSlot slotsA[4];
+    /* 262c */ ScreenBgSlot slotsB[4];
     /* 26ac */ void *bg1ScreenBuffer;
     /* 26b0 */ void *bg2ScreenBuffer;
     /* 26b4 */ void *bgCharBuffer;
