@@ -20,7 +20,7 @@ public:
 
     /* 04 */ u8 active; // set to 1 by initialize, cleared by finalize
     /* 08 */ s32 sleepLockCount; // raised by lockSleep, lowered by unlockSleep
-    /* 0c */ u8 unk_0c; // set to 1 by finalize
+    /* 0c */ u8 lcdOnRequested; // set to 1 by finalize
     /* 0d */ u8 unk_0d[4]; // cleared by finalize
 };
 

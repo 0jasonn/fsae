@@ -33,10 +33,10 @@ void set23_init(Entity *e) {
     }
     VARS(Vars_Set23, e)->typeBits = ParseTypeBits(e->type);
     InitAnimationForceUpdate(e, e->animationState);
-    if (gameState.unk_01 >= 5) {
-        GetVGroup(e, set23_valueTable[bgmIndexTable[gameState.unk_01][gameState.unk_48].frame->roomNo]);
+    if (gameState.stageNo >= 5) {
+        GetVGroup(e, set23_valueTable[bgmIndexTable[gameState.stageNo][gameState.floorNo].frame->roomNo]);
     } else {
-        GetVGroup(e, set23_kindTable[gameState.unk_01]);
+        GetVGroup(e, set23_kindTable[gameState.stageNo]);
     }
 }
 

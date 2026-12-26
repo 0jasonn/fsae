@@ -23,7 +23,7 @@ void Text::clear(void) {
 }
 
 Knife::Message::Text *Knife_Message_Text_Text(Knife::Message::Text *self, const u16 *str) {
-    self->ces = (Knife::Message::ICharacterEncodingScheme *)data_021770b4;
+    self->ces = (Knife::Message::ICharacterEncodingScheme *)cesObjectUtf16Le;
     self->data = str;
     self->size = Wstr_Length(str) << 1;
     return self;

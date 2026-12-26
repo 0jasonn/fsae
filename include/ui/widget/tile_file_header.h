@@ -14,6 +14,6 @@ typedef struct NTFileHeader {
     u16 blockCount;    // 0x0e
 } NTFileHeader;
 
-extern "C" BOOL func_020b7378(void *entry, u32 tag);
+extern "C" BOOL NTFileHeader_check(void *entry, u32 tag);
 
 #endif

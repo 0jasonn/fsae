@@ -11,4 +11,6 @@ void SoundVSyncOff_rev01(void);
 void SoundVSyncOn_rev01(void);
 }
 
+extern "C" u16 m4aMusicGetVolume(void);
+
 #endif

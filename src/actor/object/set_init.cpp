@@ -34,7 +34,7 @@ void SetInit(Entity *e) {
             e->spriteSettings.basePalette = colorInfo;
             e->spriteSettings.palette = e->spriteSettings.basePalette;
         }
-        if (gameState.unk_8e == 2) {
+        if (gameState.themeNo == 2) {
             if (e->objId == 0 || e->objId == 0xb) {
                 switch (e->type) {
                 case 1:
@@ -66,7 +66,7 @@ void SetInit(Entity *e) {
                     break;
                 }
             }
-        } else if (gameState.unk_8e == 3 && e->objId == 1 && e->tileLo != 0x60 && (e->type == 3 || e->type == 0x17)) {
+        } else if (gameState.themeNo == 3 && e->objId == 1 && e->tileLo != 0x60 && (e->type == 3 || e->type == 0x17)) {
             e->spriteSettings.basePalette = 5;
             e->spriteSettings.palette = e->spriteSettings.basePalette;
         }

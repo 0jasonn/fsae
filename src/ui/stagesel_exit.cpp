@@ -58,14 +58,14 @@ void stagesel_exit(void) {
         ZeldaFadeFinish();
         *(u16 *)0x05000000 = zero;
         mainPaletteBuffer[0] = zero;
-        gameState.unk_01 = data_02116720[((u8 *)KnifeApp_getInstance())[0xcb0]];
+        gameState.stageNo = data_02116720[((u8 *)KnifeApp_getInstance())[0xcb0]];
         if (((u8 *)KnifeApp_getInstance())[0xcb0] == 0) {
             zero = 1;
         }
         gameState.active = zero;
-        if (gameState.unk_01 == 2 && effectState.stepIndex >= 1) {
+        if (gameState.stageNo == 2 && effectState.stepIndex >= 1) {
             Task_Chain(3);
-        } else if ((u8)(gameState.unk_01 + 0xfb) <= 1) {
+        } else if ((u8)(gameState.stageNo + 0xfb) <= 1) {
             Task_Chain(3);
         } else {
             Task_Chain(2);

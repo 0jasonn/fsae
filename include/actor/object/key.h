@@ -9,4 +9,6 @@ typedef struct Vars_Key {
     /* 60 */ u8 posIndex; // index into trigTable for the position on the key's circle
 } Vars_Key;
 
+extern s16 key_initTable[]; // shared by the key, silver door and lever init, [type][3] flat
+
 #endif

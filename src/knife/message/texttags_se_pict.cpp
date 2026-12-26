@@ -11,7 +11,7 @@ namespace Message {
 void TextTokenizer::onReadTextSETag(Voice voice) {
     u8 *token = NULL;
 
-    if (allocValueToken(this, data_0211ae3c, &token)) {
+    if (allocValueToken(this, Knife_Message_TextSETagToken_vtable, &token)) {
         *(s32 *)(token + 4) = voice;
         return;
     }
@@ -22,7 +22,7 @@ void TextTokenizer::onReadTextSETag(Voice voice) {
 void TextTokenizer::onReadPictTag(Pictogram pictogram) {
     u8 *token = NULL;
 
-    if (allocValueToken(this, data_0211ae5c, &token)) {
+    if (allocValueToken(this, Knife_Message_PictTagToken_vtable, &token)) {
         *(s32 *)(token + 4) = pictogram;
         return;
     }

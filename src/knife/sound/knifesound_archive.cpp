@@ -12,17 +12,17 @@
 
 // knifesound_archive.cpp: 0x0208bcd4 .. 0x0208beac, 12 functions. Address -> name:
 //   0x0208bcd4 Knife_Sound_Archive_ctor, 0x0208bce4 knifeSoundNop0, 0x0208bce8 Knife_Sound_Archive_dtor_Archive,
-//   0x0208bcfc knifeSoundNop1, 0x0208bd00 Knife_Sound_Archive_apply, 0x0208bd24 knifeSoundForwardHandle,
+//   0x0208bcfc knifeSoundNop1, 0x0208bd00 Knife_Sound_Archive_apply, 0x0208bd24 knifeSoundSetupPlayers,
 //   0x0208bd34 Knife_Sound_ArchivePlayer_startSequenceArchive, 0x0208bda8 Knife_Sound_ArchivePlayer_startSequence,
 //   0x0208bdec knifeSoundClearWord, 0x0208bdf8 knifeSoundSetWordReturnOne,
 //   0x0208be04 Knife_Sound_DataManager_loadGroup, 0x0208be58 Knife_Sound_DataManager_loadSequence
 
 // Knife::Sound base constructor (0x0208bcd4, 12 bytes with its literal; 0x0208bcd8 is inside it, not a function of its own):
-// writes the base vtable (data_0211aad8) to the first word of the object
-extern u8 data_0211aad8[];
+// writes the base vtable (Knife_Sound_Archive_vtable) to the first word of the object
+extern u8 Knife_Sound_Archive_vtable[];
 
 void Knife_Sound_Archive_ctor(void *self) {
-    *(void **)self = data_0211aad8;
+    *(void **)self = Knife_Sound_Archive_vtable;
 }
 
 // Knife::Sound leaf and archive destructor (0x0208bce4 .. 0x0208bcfc).
@@ -41,7 +41,7 @@ void *Knife_Sound_Archive_dtor_Archive(void *self) {
 // Knife::Sound leaf slot functions (the one-instruction bodies of the Handle and Archive classes). They take the object
 // as self; the vtable pointer is written by the constructors, which are not in this unit.
 //   0x0208bcd8 knifeSoundSetVtbl, 0x0208bce4 knifeSoundNop0, 0x0208bcfc knifeSoundNop1,
-//   0x0208bd00 Knife_Sound_Archive_apply, 0x0208bd24 knifeSoundForwardHandle, 0x0208bdec knifeSoundClearWord,
+//   0x0208bd00 Knife_Sound_Archive_apply, 0x0208bd24 knifeSoundSetupPlayers, 0x0208bdec knifeSoundClearWord,
 //   0x0208bdf8 knifeSoundSetWordReturnOne, 0x0208becc knifeSoundNop2, 0x0208bee4 knifeSoundNop3,
 //   0x0208bee8 knifeSoundReturnZero, 0x0208bef0 knifeSoundGetFlag0e
 
@@ -58,8 +58,7 @@ void Knife_Sound_Archive_apply(void *self) {
 }
 
 // 0x0208bd24: passes the first word of the second argument to SndState_SetupPlayers (tail call)
-extern "C" void knifeSoundForwardHandle(void *unused, void **handle);
-void knifeSoundForwardHandle(void *unused, void **handle) {
+void knifeSoundSetupPlayers(void *unused, void **handle) {
     SndState_SetupPlayers(*handle);
 }
 
@@ -112,27 +111,27 @@ int knifeSoundSetWordReturnOne(void *self, u32 value) {
 // Knife::Sound::DataManager loaders (0x0208be04, 0x0208be58). The manager's first word is the archive; the heap's
 // first word is passed on to the sound system.
 //   0x0208be04 Knife_Sound_DataManager_loadGroup, 0x0208be58 Knife_Sound_DataManager_loadSequence
-extern const char data_0211ab2c[];
-extern const char data_0211ab34[];
-extern const char data_0211aaf2[];
-extern const char data_0211ab44[];
-extern const char data_0211ab4c[];
-extern const char data_0211aafc[];
+extern const char dataManager_loadGroupExprText[];
+extern const char dataManager_loadGroupFileName[];
+extern const char dataManager_loadGroupFuncName[];
+extern const char dataManager_loadSequenceExprText[];
+extern const char dataManager_loadSequenceFileName[];
+extern const char dataManager_loadSequenceFuncName[];
 
 // Loads group into the archive, after checking that the manager has one
 void Knife_Sound_DataManager_loadGroup(void *manager, s32 group, void *heap) {
     if (*(void **)manager == NULL) {
-        Engine_AssertFail(data_0211ab2c, data_0211ab34, data_0211aaf2, 0x2b);
+        Engine_AssertFail(dataManager_loadGroupExprText, dataManager_loadGroupFileName, dataManager_loadGroupFuncName, 0x2b);
     }
     Knife_Sound_Archive_apply(*(void **)manager);
-    SSP_GetDateTime(group, *(s32 *)heap);
+    NNS_SndArcLoadGroup(group, *(s32 *)heap);
 }
 
 // Loads the sequence into the archive, after checking that the manager has one; returns the sound system's result
 s32 Knife_Sound_DataManager_loadSequence(void *manager, s32 seq, void *heap) {
     if (*(void **)manager == NULL) {
-        Engine_AssertFail(data_0211ab44, data_0211ab4c, data_0211aafc, 0x32);
+        Engine_AssertFail(dataManager_loadSequenceExprText, dataManager_loadSequenceFileName, dataManager_loadSequenceFuncName, 0x32);
     }
     Knife_Sound_Archive_apply(*(void **)manager);
-    return SndSys_CheckValue((void *)seq, *(s32 *)heap);
+    return NNS_SndArcLoadSeq((void *)seq, *(s32 *)heap);
 }

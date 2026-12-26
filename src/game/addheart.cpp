@@ -65,11 +65,11 @@ s32 AddHeart(Entity *e, s32 amount) {
     }
 
     if (amount < 0) {
-        gameState.unk_24 = 0;
+        gameState.rupeeBonusFlags = 0;
     } else {
         allOk = 1;
         SoundReqClipped(e, 7);
-        if (gameState.unk_24 == 0) {
+        if (gameState.rupeeBonusFlags == 0) {
             count = gameState.playerCount;
             for (i = 0; i < count; i++) {
                 if (gameState.health[i] != gameState.maxHearts[i] * 8) {
@@ -78,7 +78,7 @@ s32 AddHeart(Entity *e, s32 amount) {
                 }
             }
             if (allOk != 0 && KnifeApp_isWirelessMode(app) != 0) {
-                gameState.unk_24 = 1;
+                gameState.rupeeBonusFlags = 1;
                 SoundReq(0x3e);
                 TelopRequest(0x3e9);
             }

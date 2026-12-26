@@ -71,7 +71,7 @@ void Tama09(Entity *e) {
 
 // Runs the state table entry of the actor and removes it when its parent is gone (health 0)
 void tama09_dispatch(Entity *e) {
-    data_020dcf90[e->action](e);
+    tama10_actions[e->action](e);
     if (e->parent->health != 0) {
         return;
     }

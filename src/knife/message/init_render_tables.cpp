@@ -1,13 +1,13 @@
 #pragma define_section init ".init" RX
 #pragma section init begin
 #include "types.h"
-extern u8 data_0211b040[], data_0211b028[], data_0211affc[], data_0211afe8[], data_0211b010[];
-extern void *data_021770a8[];
+extern u8 Knife_Message_CES_ASCII_vtable[], Knife_Message_CES_ISO8859_1_vtable[], Knife_Message_CES_UTF8_vtable[], Knife_Message_CES_UTF16LE_vtable[], Knife_Message_CES_UTF32LE_vtable[];
+extern void *cesSchemeObjects[];
 extern "C" void __sinit_020df398(void) {
-    data_021770a8[2] = data_0211b040;
-    data_021770a8[0] = data_0211b028;
-    data_021770a8[1] = data_0211affc;
-    data_021770a8[3] = data_0211afe8;
-    data_021770a8[4] = data_0211b010;
+    cesSchemeObjects[2] = Knife_Message_CES_ASCII_vtable;
+    cesSchemeObjects[0] = Knife_Message_CES_ISO8859_1_vtable;
+    cesSchemeObjects[1] = Knife_Message_CES_UTF8_vtable;
+    cesSchemeObjects[3] = Knife_Message_CES_UTF16LE_vtable;
+    cesSchemeObjects[4] = Knife_Message_CES_UTF32LE_vtable;
 }
 #pragma section init end

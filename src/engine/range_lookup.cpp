@@ -29,7 +29,7 @@ void RangeLookup_Resolve(u32 key, RangeLookup *out) {
     if (entry->lenFlags & 1) {
         out->data = (u8 *)entry + 8;
     } else {
-        out->data = entry->unk_08;
+        out->data = entry->data;
     }
     out->base = entry->start;
     offset = key - entry->start;

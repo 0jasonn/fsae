@@ -2,12 +2,11 @@
 #include "global.h"
 #include "knife/message/pictogram_noop_api.h"
 #include "knife/message/rtinfo.h"
+#include "knife/message/rendertarget_api.h"
 
 // Functions in this file (original names from the debug build):
 //   GetRenderTarget(int) (0x020a2efc)
 
-extern u8 data_02124984[];  // RenderTarget vtable
-extern u8 data_0217d650[];  // render target array, 0x208 bytes per entry, 2 entries
 extern "C" void Frame_LoopC868(void *array, s32 count, u32 size, void *dtor);
 
 // RenderTarget::GetRenderTarget(int) (0x020a2efc): the entry of the pool, or NULL while the pool is empty

@@ -10,10 +10,10 @@
 
 extern "C" {
 void GX_SetBankForOBJExtPltt(s32 banks);
-void func_020bdb34(void);
+void Menu_SetupDisplay(void);
 }
 
-extern "C" void func_020bdb34(void) {
+extern "C" void Menu_SetupDisplay(void) {
     REG16(0x04000304) = REG16(0x04000304) & ~0x8000;
     GX_SetGraphicsMode(1, 3, 0);
     GXS_SetGraphicsMode(3);

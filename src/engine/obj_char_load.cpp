@@ -67,11 +67,11 @@ void ObjChar_Load(void *dataBlock, s32 vramOffset, s32 target, s32 *entryBlock) 
         entry->sizeClassWidth = w;
     }
     {
-        u32 unk = data->unk_04;
+        u32 unk = data->pixelFmt;
         u32 flag = 1;
         u32 bits = data->mappingBits;
-        entry->unk_14 = unk;
-        entry->unk_18 = zero;
+        entry->fmt = unk;
+        entry->bExtendedPlt = zero;
         entry->loaded = flag;
         entry->mappingBits = bits;
     }

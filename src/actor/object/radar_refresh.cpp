@@ -14,10 +14,10 @@ void radarRefresh(void) {
     }
     i = 0;
     if ((frameCounter.frame & 0x1f) == 0) {
-        gameState.unk_6c = (gameState.unk_6c + 1) & 3;
+        gameState.radarStartIndex = (gameState.radarStartIndex + 1) & 3;
     }
     do {
-        u8 index = (gameState.unk_6c + i) & 3;
+        u8 index = (gameState.radarStartIndex + i) & 3;
         Entity *object = gameState.radarChild[index];
         if (object != NULL) {
             object->spriteSettings.draw = 2;

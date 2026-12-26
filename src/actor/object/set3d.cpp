@@ -6,13 +6,13 @@
 //   0x0205ceec Set3d (original name)
 //   (set3d_init at 0x0205cfac is in scratch/agentF/nonmatching; set3dyure at 0x0205d940 is too)
 
-extern const EntityFunc data_020d8c24[]; // state table indexed by e->action
+extern const EntityFunc set3d_actions[]; // state table indexed by e->action
 
 void Set3d(Entity *e) {
     u32 drawList;
     u32 oamPriority;
 
-    data_020d8c24[e->action](e);
+    set3d_actions[e->action](e);
     if (e->type == 0) {
         drawList = e->spriteSettings.drawList;
         oamPriority = e->spriteSettings.oamPriority;

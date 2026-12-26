@@ -40,7 +40,7 @@ typedef struct Vars_Timer {
 
 typedef struct UnkStruct_021348cc {
     s32 claimed;
-    s32 unk_4;
+    s32 lastControlledPlayer;
 } UnkStruct_021348cc;
 extern UnkStruct_021348cc em28_claim;
 extern const u8 em28_hitbox[];

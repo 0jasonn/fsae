@@ -42,7 +42,7 @@ namespace Message {
 // (anything else terminates the program)
 s32 RenderTarget::getNumberOfUsingOBJ(void) const {
     if (mode % 10 == 4) {
-        return CharCanvas_CalcObjCount(unk_38, unk_3c);
+        return CharCanvas_CalcObjCount(widthCells, heightCells);
     }
     OS_Terminate();
     return 0;

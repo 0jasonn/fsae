@@ -7,7 +7,7 @@ void _ZN5Knife12PowerManagerC1Ev(Knife::PowerManager *self) {
     *(void **)self = data_021271c4;
     self->active = 0;
     self->sleepLockCount = 0;
-    self->unk_0c = 1;
+    self->lcdOnRequested = 1;
     self->unk_0d[0] = 0;
     self->unk_0d[1] = 0;
     self->unk_0d[2] = 0;

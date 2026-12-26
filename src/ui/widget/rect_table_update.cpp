@@ -10,14 +10,14 @@ typedef struct RectTableRecord {
     s32 valueB;        // 0x20
     s32 index;         // 0x24
     u8 useB;           // 0x28
-    u8 flag29;         // 0x29
+    u8 selected;         // 0x29
 } RectTableRecord;
 
 // RectObj_updateTable (0x020bba88): if the object is inside its bounds (RectObj_updateBoundsCheck), works out the
 // kind of the object from its flags, then writes its position into the owner's table: the item at +0x24 when set,
 // and the value at +0x14 or +0x20 (selected by +0x28).
-extern "C" void func_020bba88(void *selfv, void *ctx, s16 *pos);
-void func_020bba88(void *selfv, void *ctx, s16 *pos) {
+extern "C" void RectSlot2_updateAndCall(void *selfv, void *ctx, s16 *pos);
+void RectSlot2_updateAndCall(void *selfv, void *ctx, s16 *pos) {
     RectTableRecord *self = (RectTableRecord *)selfv;
     s16 localPos[2];
     s32 kind;
@@ -29,12 +29,12 @@ void func_020bba88(void *selfv, void *ctx, s16 *pos) {
         return;
     }
     kind = 0;
-    if (self->base.unk_18 != 0) {
+    if (self->base.count != 0) {
         kind = 1;
     } else if (!((RectFlagBits *)&self->base.flags)->unk_bit1) {
         if (((RectFlagBits *)&self->base.flags)->hit) {
             kind = 1;
-        } else if (self->flag29 != 0) {
+        } else if (self->selected != 0) {
             kind = 3;
         }
     } else {
@@ -43,7 +43,7 @@ void func_020bba88(void *selfv, void *ctx, s16 *pos) {
     if (self->useB != 0) {
         value = self->valueB;
     } else {
-        value = self->base.unk_14;
+        value = self->base.slotIndex;
     }
     if (self->index != -1) {
         Table_setValueB(*(u8 **)ctx, self->index, kind);

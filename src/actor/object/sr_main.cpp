@@ -45,7 +45,7 @@
 // the cockpit BG buffer, starts the treasure box and rupee rush, and fades in.
 void sr_makemap(void) {
     gameState.gameMode = 2;
-    gameState.unk_01 = 2;
+    gameState.stageNo = 2;
     gameState.periodicFlag = 1;
     randomSeed = savedRandomSeed;
     BgInit();
@@ -112,7 +112,7 @@ void sr_start(void) {
         taskStep++;
         taskSubStep = zero;
         if (KnifeApp_isWirelessMode(KnifeApp_getInstance()) == 0) {
-            gameState.unk_6d |= 2;
+            gameState.radarFlags |= 2;
             GetSetWork(0x10, 0, 0);
             GetSetWorkSp(0x2e, 0, 0xf0);
         }
@@ -228,7 +228,7 @@ void sr_main(void) {
                     }
                 }
             }
-        } else if (PM_GetExitFactor() == 0) {
+        } else if (subTask_staffroll_isReady() == 0) {
             for (cur = (Entity *)objListHeads[4].next; cur != (Entity *)&objListHeads[4]; cur = (Entity *)((EntityNode *)cur)->next) {
                 if (cur->objKind == 3 && cur->objId == 9) {
                     em09_kuttsuki_reset(cur);

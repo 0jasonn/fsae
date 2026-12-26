@@ -56,7 +56,7 @@ void LetterChar(LC_INFO *info) {
             NNSi_G2dBitReaderRead(&reader, bit % 8);
             for (pos = xStart; pos < xEnd; pos += 4) {
                 if (NNSi_G2dBitReaderRead(&reader, glyphDepth) != 0) {
-                    u32 value = color + data_0211ed0c[*(u32 *)&data_0217d350[4]][4];
+                    u32 value = color + glyphColorMapTable[*(u32 *)&msgSelectState[4]][4];
                     word = (word & ~(0xf << pos)) | (value << pos);
                 }
             }

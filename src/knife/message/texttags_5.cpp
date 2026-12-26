@@ -27,7 +27,7 @@ void TextTokenizer::onReadRubyEndTag(void) {
         poolUsed += 4;
         token = top - 4;
         if (token != NULL) {
-            *(void **)token = data_0211af5c;
+            *(void **)token = Knife_Message_RubyEndTagToken_vtable;
         }
         ok = 1;
         tokens[tokenCount] = (Token *)token;

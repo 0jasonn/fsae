@@ -26,4 +26,6 @@ extern "C" s32 Knife_Message_RedrawText(s32 index, const s32 *args);
 // Stores an explicit token list and count, then analyzes (textrender_5.cpp)
 extern "C" s32 Knife_Message_TextRenderer_setTokenListAndAnalyze(Knife::Message::TextRenderer *self, const Knife::Message::RenderTarget *target, void **list, s32 count);
 
+extern u8 Knife_Message_RenderTarget_vtable[]; // vtable of RenderTarget (PictogramRenderer uses it too)
+
 #endif

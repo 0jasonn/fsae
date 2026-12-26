@@ -45,10 +45,10 @@ void body_init(Entity *e) {
     set58_bodyState[0x35] = 0xff;
     set58_bodyState[0x36] = 0;
     e->timer = 0;
-    V58(e)->unk_7c = 0x122;
+    V58(e)->countdown = 0x122;
     em12_typeMasks[0] = 0;
     if (e->type == 0xb) {
-        CgLoad(set58_cgIdsA[gameState.unk_01]);
+        CgLoad(set58_cgIdsA[gameState.stageNo]);
         return;
     }
     if (allPlayersClearedDifficulty2() != 0) {
@@ -59,7 +59,7 @@ void body_init(Entity *e) {
         ObjPosCopyOfs32(e, child, 0, 0);
         PutObjWork(e);
     } else {
-        CgLoad(set58_cgIdsB[gameState.unk_01]);
+        CgLoad(set58_cgIdsB[gameState.stageNo]);
     }
 }
 
@@ -71,10 +71,10 @@ void body_sazanami(Entity *e) {
     if (!(em12_typeMasks[0] & 0x10)) {
         return;
     }
-    if (V58(e)->unk_7c != 0) {
-        V58(e)->unk_7c--;
+    if (V58(e)->countdown != 0) {
+        V58(e)->countdown--;
     }
-    switch (V58(e)->unk_7c) {
+    switch (V58(e)->countdown) {
         case 0:
             e->action = 2;
             return;
@@ -170,10 +170,10 @@ void body_move(Entity *e) {
                 e->subtimer = 1;
             }
         }
-        if (V58(e)->unk_7c == 0) {
+        if (V58(e)->countdown == 0) {
             if (allPlayersClearedDifficulty2() != 0) {
                 em12_typeMasks[0] |= 0x20;
-                V58(e)->unk_7c = 1;
+                V58(e)->countdown = 1;
             }
         }
     }
@@ -526,7 +526,7 @@ void kougyoku_init(Entity *e) {
     e->direction = 0x10;
     rank = RankCheck();
     if (rank == 3) {
-        rank = (u8)(rank + gameState.unk_01);
+        rank = (u8)(rank + gameState.stageNo);
     }
     e->spriteSettings.basePalette = set58_kougyokuTable[rank];
     e->spriteSettings.palette = e->spriteSettings.basePalette;

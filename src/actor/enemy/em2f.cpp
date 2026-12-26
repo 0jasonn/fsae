@@ -48,7 +48,7 @@ void em2f_init(Entity *e) {
     InitAnimationForceUpdate(e, 0);
     BindPlayers();
     SoundReq(0x80080000);
-    gameState.unk_26 = 0xffff;
+    gameState.currentBgmId = 0xffff;
 }
 
 void em2f_initWait(Entity *e) {
@@ -448,7 +448,7 @@ void em2f_stormSmashInit(Entity *e) {
 void em2f_stormSmash(Entity *e) {
     u16 index;
     UpdateAnimationSingleFrame(e);
-    V(e)->unk_73 += (u8)(s8)V(e)->stormDir;
+    V(e)->stormAngle += (u8)(s8)V(e)->stormDir;
     index = V(e)->attackCounter;
     if (index < 0x20) {
         V(e)->attackCounter = index + 1;

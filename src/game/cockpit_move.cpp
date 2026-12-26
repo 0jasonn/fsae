@@ -169,9 +169,9 @@ void rupeeUpdate(void) {
     s32 current;
     u8 value;
 
-    value = gameState.unk_24 & 0x7f;
-    if (cockpitState.unk_0d != value) {
-        cockpitState.unk_0d = value;
+    value = gameState.rupeeBonusFlags & 0x7f;
+    if (cockpitState.rupeeBonus != value) {
+        cockpitState.rupeeBonus = value;
         cockpitState.redraw = 1;
     }
     target = (s32)gameState.score;
@@ -312,7 +312,7 @@ void rupee_disp(void) {
     q[1] = 0;
     q[0x21] = 0;
     page = (u16 *)hudTileMap[cockpitState.bufferIndex] + (0x1d - digits) + 0x2c0;
-    base = cockpitState.unk_0d == 0 ? 0x201c : data_020cf810[data_0212c4a0.frame / 8];
+    base = cockpitState.rupeeBonus == 0 ? 0x201c : data_020cf810[data_0212c4a0.frame / 8];
     base1 = base + 1;
     base2 = base1 + 1;
     page[0] = base;

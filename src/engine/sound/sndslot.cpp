@@ -4,8 +4,8 @@
 #include "engine/sound/sndslot.h"
 #include "engine/sound/sndvoice.h"
 
-// Functions in this file (provisional names; the sound slots are 0x44-byte records at data_02183ec4, the lists are
-// 0x24-byte heads at data_02184304):
+// Functions in this file (provisional names; the sound slots are 0x44-byte records at sndVoiceTable, the lists are
+// 0x24-byte heads at sndPlayerTable):
 //   SndSlot_ReleaseFirst (SndSlot_ReleaseFirst), SndSlot_ReleaseAll (SndSlot_ReleaseAll), SndSlot_ResetFirst (SndSlot_ResetFirst)
 
 
@@ -26,7 +26,7 @@ void SndSlot_ReleaseAll(s32 arg) {
     u8 *slot;
 
     for (i = 0; i < 16; i++) {
-        slot = data_02183ec4 + i * 0x44;
+        slot = sndVoiceTable + i * 0x44;
         if (slot[0x2c] != 0) {
             SndVoice_Setup(slot, arg);
         }

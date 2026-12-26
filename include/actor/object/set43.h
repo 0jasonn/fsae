@@ -22,7 +22,7 @@ typedef struct Vars_Set43 {
 } Vars_Set43;
 
 extern const EntityFunc set43Table[]; // set43Table, indexed by action
-extern const u16 data_020dab6c[];     // speed per direction, indexed by (type >> 4) & 3
+extern const u16 set43_speeds[];     // speed per direction, indexed by (type >> 4) & 3
 #include "engine/frame_counter.h"
 #include "engine/em12_type_masks.h"
 int switchcheck(Entity *e);

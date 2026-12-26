@@ -14,12 +14,12 @@ void groupSelectUIView::writeOamBuffer(RoomInfo *room, s32 index) {
 
     target = (TextRenderTarget *)Knife_Message_GetRenderTarget(room->paneNo);
     obj = &fileSelUIObjects[room->uiIndex];
-    NNS_G2dArrangeOBJ2DRect(target->cellBase + (target->cellIndex << 3), target->unk_38, target->unk_3c,
-                  ((s32 *)data_021263cc)[0] + (obj->pos.x >> 12), ((s32 *)data_021263cc)[1] + (obj->pos.y >> 12), 0, target->unk_2c);
+    NNS_G2dArrangeOBJ2DRect(target->oamBase + (target->cellIndex << 3), target->widthCells, target->heightCells,
+                  ((s32 *)data_021263cc)[0] + (obj->pos.x >> 12), ((s32 *)data_021263cc)[1] + (obj->pos.y >> 12), 0, target->charOffset);
     target = (TextRenderTarget *)Knife_Message_GetRenderTarget(room->paneNo + 1);
     obj = &fileSelUIObjects[room->uiIndex];
-    NNS_G2dArrangeOBJ2DRect(target->cellBase + (target->cellIndex << 3), target->unk_38, target->unk_3c,
-                  ((s32 *)data_021263cc)[2] + (obj->pos.x >> 12), ((s32 *)data_021263cc)[3] + (obj->pos.y >> 12), 0, target->unk_2c);
+    NNS_G2dArrangeOBJ2DRect(target->oamBase + (target->cellIndex << 3), target->widthCells, target->heightCells,
+                  ((s32 *)data_021263cc)[2] + (obj->pos.x >> 12), ((s32 *)data_021263cc)[3] + (obj->pos.y >> 12), 0, target->charOffset);
 }
 
 // Functions in this file (original names from the debug build):
@@ -36,7 +36,7 @@ void groupSelectUIView::removeRoomPane(RoomInfo *room) {
         if (rooms[i] == room) {
             found = i;
             room->active = 0;
-            room->unk_0c = 0;
+            room->isSeen = 0;
             SoundReq(0x44);
             break;
         }

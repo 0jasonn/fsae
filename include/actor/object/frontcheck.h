@@ -13,9 +13,9 @@ typedef struct DirDelta {
     s16 y;
 } DirDelta;
 
-extern const DirDelta data_020cd6c4[];  // pixel offset in front of an actor per direction
+extern const DirDelta frontCheck_offsets[];  // pixel offset in front of an actor per direction
 extern const s16 cellDeltaTable[];      // cell index step per direction (up, right, down, left), 0x020cf91c; owner header
-extern const u16 data_020cd6b0[];       // map words written when a pushed block starts to slide
+extern const u16 frontCheck_blockMapWords[];       // map words written when a pushed block starts to slide
 
 extern "C" {
 BOOL TryUsingKey(Entity *e);

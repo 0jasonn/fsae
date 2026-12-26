@@ -38,7 +38,6 @@ extern const u8 em2b_hitbox[];   // em2b_hitbox
 extern const u8 em1c_charAnimTable[];   // em1c_charAnimTable
 extern const u8 em16_timerTable[];   // em16_timerTable
 extern const s8 getdir_offsetTable[];   // getdir_offsetTable
-extern const u8 data_020d3224[];   // em27 hitbox
 extern u32 data_02134a68[];        // background animation slots (8 x 8 bytes)
 
 

@@ -11,11 +11,11 @@
 void Knife_Message_TextReader_readParam_Str(void *self, void *out) {
     KnifeTextReader *reader = (KnifeTextReader *)self;
     Knife::Message::Text *text = (Knife::Message::Text *)out;
-    Knife::Message::Text *source = (Knife::Message::Text *)&reader->unk_0c;
+    Knife::Message::Text *source = (Knife::Message::Text *)&reader->remaining;
     u32 length;
     u32 code;
 
-    if (reader->unk_05 != 0) {
+    if (reader->error != 0) {
         text->ces = NULL;
         text->data = NULL;
         text->size = 0;
@@ -27,7 +27,7 @@ void Knife_Message_TextReader_readParam_Str(void *self, void *out) {
     for (;;) {
         code = source->readFirstCharacterAndStep(&length);
         if (code == 0x7f) {
-            reader->unk_05 = 1;
+            reader->error = 1;
             text->ces = NULL;
             text->data = NULL;
             text->size = 0;
@@ -45,7 +45,7 @@ void Knife_Message_TextReader_readParam_Str(void *self, void *out) {
             reader->paramPos -= 1;
             return;
         }
-        reader->unk_05 = 1;
+        reader->error = 1;
         text->ces = NULL;
         text->data = NULL;
         text->size = 0;

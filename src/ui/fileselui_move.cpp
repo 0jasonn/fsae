@@ -122,7 +122,7 @@ void fileSelUIView_move(void *self, s32 mode) {
         x = (data_020de85c.x - 0x100) << 12;
         UIObject_movePos(&data_0217fe14, x, CTRL->uiObjects[55].pos.y, frames, ANIMATION_CURVE_EASE_IN);
         UIObject_movePos(&data_0217fe6c, x, CTRL->uiObjects[56].pos.y, frames, ANIMATION_CURVE_EASE_IN);
-        UIObject_movePos(&data_0217ec8c, sTopPanelPos[0] << 12, (sTopPanelPos[1] + sTopPanelHiddenY) << 12,
+        UIObject_movePos(&fileSelTopPanel, sTopPanelPos[0] << 12, (sTopPanelPos[1] + sTopPanelHiddenY) << 12,
                          sPanelLeaveFrames, ANIMATION_CURVE_EASE_IN);
         UIObject_movePos(&fileSelListPanel, sListPanelPos[0] << 12, (sListPanelPos[1] + sListPanelHiddenY) << 12,
                          sPanelLeaveFrames, ANIMATION_CURVE_EASE_IN);

@@ -31,18 +31,18 @@ typedef struct SliderItem {
 // and the flag byte at +0x3c
 typedef struct SliderIndex {
     u8 unk_00[0x20];
-    u16 unk_20;        // 0x20
+    u16 itemCount;        // 0x20
     s16 unk_22;        // 0x22
     u16 count;         // 0x24
     s16 unk_26;        // 0x26
-    s16 unk_28;        // 0x28
+    s16 pageCount;        // 0x28
     s16 index;         // 0x2a
-    s16 unk_2c;        // 0x2c
+    s16 heldChild;        // 0x2c
     u8 unk_2e[2];
     SliderItem **items;  // 0x30
     u8 unk_34[6];
     s16 unk_3a;        // 0x3a
-    u8 flag;           // 0x3c
+    u8 enabled;           // 0x3c
 } SliderIndex;
 
 // Set the item count, reset the page and selection state, and initialize each visible row.
@@ -50,12 +50,12 @@ void Slider_setupItems(void *selfv, s32 value) {
     SliderIndex *self = (SliderIndex *)selfv;
     s32 i;
 
-    self->unk_20 = value;
-    self->unk_28 = (s16)_s32_div_f(self->unk_20 + self->count - 1, self->count);
+    self->itemCount = value;
+    self->pageCount = (s16)_s32_div_f(self->itemCount + self->count - 1, self->count);
     RectGroup_updateItems(self);
     Slider_setPosition(self, 0);
     self->index = -1;
-    self->unk_2c = -1;
+    self->heldChild = -1;
     for (i = 0; i < (u16)(self->count + 1); i++) {
         self->items[i]->index = 0;
         SLIDER_ITEM_CALL(self->items[i], 0);
@@ -67,11 +67,11 @@ void Slider_setupItems(void *selfv, s32 value) {
 s32 Slider_setIndex(void *selfv, s32 value) {
     SliderIndex *self = (SliderIndex *)selfv;
     if (self->index == value) {
-        if (self->flag != 0) {
+        if (self->enabled != 0) {
             return 0;
         }
     }
-    self->flag = 1;
+    self->enabled = 1;
     SliderRing_setSelectedChild(self, 0);
     self->index = value;
     SliderRing_setSelectedChild(self, 1);

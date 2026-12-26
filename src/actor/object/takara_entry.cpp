@@ -2,7 +2,6 @@
 #include "global.h"
 #include "game/takara.h"
 
-extern TakaraEntry data_02134c30[32];
 #include "engine/map_state.h"
 
 // Registers e in the first free treasure entry, keyed by its cell (row in bits 6 and up, column below). Returns nothing.
@@ -12,7 +11,7 @@ void takaraAddEntry(Entity *e, u8 handlerIndex) {
     TakaraEntry *entry;
     int i;
 
-    entry = data_02134c30;
+    entry = takaraEntries;
     for (i = 0; i < 32; i++) {
         if (entry->id == 0xffff) {
             entry->id = ((e->x.HALF.HI - mapState.originX) >> 4) | (((e->y.HALF.HI - mapState.originY) >> 4) << 6);

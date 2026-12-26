@@ -23,7 +23,7 @@ static inline void addTextPaneOam(FileSelUIViewCtrl *ctrl, s32 pane) {
     u32 cellIndex;
     TextRenderTarget *target = (TextRenderTarget *)Knife_Message_GetRenderTarget(pane);
     cellIndex = target->cellIndex;
-    cellBase = target->cellBase;
+    cellBase = target->oamBase;
     s32 objCount = ((Knife::Message::RenderTarget *)target)->getNumberOfUsingOBJ();
     fileSelUIViewCtrl_addOamEntry_0ad9a4(ctrl, cellBase + (cellIndex << 3), objCount);
 }
@@ -186,8 +186,8 @@ void groupSelectUIView::update(void) {
             return;
         }
         if (waitFrames > 0x3c) {
-            posX = data_020de854[0] << 12;
-            posY = data_020de854[1] << 12;
+            posX = uiWaitDialog_position[0] << 12;
+            posY = uiWaitDialog_position[1] << 12;
             CTRL->uiObjects[0x35].durationFP = 0;
             CTRL->uiObjects[0x35].pos.x = posX;
             CTRL->uiObjects[0x35].pos.y = posY;

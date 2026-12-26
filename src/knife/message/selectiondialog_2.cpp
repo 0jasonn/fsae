@@ -15,8 +15,8 @@ extern u8 pauseDialogBuffer[];
 // animation time, and its position. Flag 0x10 centres the frame on the middle of the screen; flag 1 gives x.
 void Knife_Message_selectionDialog_getFrameSize(void *a, s32 *x, s32 *y, s32 *z, s32 *w) {
     KnifeSelectDialog *self = (KnifeSelectDialog *)a;
-    s16 cols = ScaleSize(self->unk_70, self->timer);
-    s16 rows = ScaleSize(self->unk_72, self->timer);
+    s16 cols = ScaleSize(self->widthCells, self->timer);
+    s16 rows = ScaleSize(self->heightCells, self->timer);
 
     if (cols < 3) {
         cols = 2;
@@ -27,7 +27,7 @@ void Knife_Message_selectionDialog_getFrameSize(void *a, s32 *x, s32 *y, s32 *z,
     if (self->msgScrn[0x13] & 0x10) {
         *y = 12 - HalfCells(rows);
     } else {
-        *y = self->offsetY + (self->unk_72 - rows) / 2;
+        *y = self->offsetY + (self->heightCells - rows) / 2;
     }
     if (self->msgScrn[0x13] & 0x01) {
         *x = 16 - HalfCells((cols + 1) & 0xfe);
@@ -73,8 +73,8 @@ BOOL Knife_Message_selectionDialog_update_open(void *a) {
 // through MessageFrameDisp and the rows below it filled with the base tile plus 7
 void Knife_Message_selectionDialog_dispFrame(void *a) {
     KnifeSelectDialog *self = (KnifeSelectDialog *)a;
-    s16 cols = ScaleSize(self->unk_70, self->timer);
-    s16 rows = ScaleSize(self->unk_72, self->timer);
+    s16 cols = ScaleSize(self->widthCells, self->timer);
+    s16 rows = ScaleSize(self->heightCells, self->timer);
     u16 *tiles;
 
     if (cols < 3) {
@@ -87,7 +87,7 @@ void Knife_Message_selectionDialog_dispFrame(void *a) {
     if (self->msgScrn[0x13] & 0x10) {
         tiles += (12 - HalfCells(rows)) * 32;
     } else {
-        tiles += ((self->unk_72 - rows) / 2) * 32;
+        tiles += ((self->heightCells - rows) / 2) * 32;
     }
     if (self->msgScrn[0x13] & 0x01) {
         cols = (s16)((cols + 1) & 0xfe);

@@ -10,8 +10,8 @@
 namespace Knife {
 namespace Message {
 
-extern "C" u8 data_021249ac[]; // vtable of TextRenderer
-extern "C" u8 data_02124a0c[]; // vtable of the second base
+extern "C" u8 Knife_Message_TextRenderer_vtable[]; // vtable of TextRenderer
+extern "C" u8 Knife_Message_TextRenderer_analyzerVtable[]; // vtable of the second base
 extern "C" void *Knife_Message_TextTokenizer_ctor_08e3b4(void *self);
 extern "C" void *Knife_Message_TextTokenizer_dtor_TextTokenizer_08e3f8(void *self);
 extern "C" void Knife_Message_TextTokenizer_finalize(void *self);
@@ -23,8 +23,8 @@ extern "C" void *EL_GetGlobalAdr(u32 offset, u32 size);
 void *Knife_Message_TextRenderer_TextRenderer(void *self) {
     TextRenderer *renderer = (TextRenderer *)self;
 
-    renderer->vtbl = data_021249ac;
-    renderer->vtbl2 = data_02124a0c;
+    renderer->vtbl = Knife_Message_TextRenderer_vtable;
+    renderer->vtbl2 = Knife_Message_TextRenderer_analyzerVtable;
     Knife_Message_TextTokenizer_ctor_08e3b4(renderer->tokenizer);
     renderer->pool = NULL;
     renderer->initialized = 0;
@@ -35,8 +35,8 @@ void *Knife_Message_TextRenderer_TextRenderer(void *self) {
 void *Knife_Message_TextRenderer_dtor_TextRenderer_0a4f80(void *self) {
     TextRenderer *renderer = (TextRenderer *)self;
 
-    renderer->vtbl = data_021249ac;
-    renderer->vtbl2 = data_02124a0c;
+    renderer->vtbl = Knife_Message_TextRenderer_vtable;
+    renderer->vtbl2 = Knife_Message_TextRenderer_analyzerVtable;
     renderer->finalize();
     Knife_Message_TextTokenizer_dtor_TextTokenizer_08e3f8(renderer->tokenizer);
     return self;
@@ -47,8 +47,8 @@ extern "C" void *Knife_Message_TextRenderer_dtor_TextRenderer_0a4fb4(void *self)
 void *Knife_Message_TextRenderer_dtor_TextRenderer_0a4fb4(void *self) {
     TextRenderer *renderer = (TextRenderer *)self;
 
-    renderer->vtbl = data_021249ac;
-    renderer->vtbl2 = data_02124a0c;
+    renderer->vtbl = Knife_Message_TextRenderer_vtable;
+    renderer->vtbl2 = Knife_Message_TextRenderer_analyzerVtable;
     renderer->finalize();
     Knife_Message_TextTokenizer_dtor_TextTokenizer_08e3f8(renderer->tokenizer);
     operator delete(self);
@@ -87,20 +87,20 @@ void TextRenderer::finalize(void) {
         pool = NULL;
     }
     poolSize = 0;
-    MI_CpuFill8(unk_50, 0, 0x10);
+    MI_CpuFill8(sceneArgs, 0, 0x10);
     MI_CpuFill8(screenBuffer, 0, 0x20);
-    unk_60 = 0;
-    unk_64 = 0;
-    unk_68 = 0;
-    unk_98 = 0;
-    unk_9c = 0;
+    target = 0;
+    mainPictogramRenderer = 0;
+    subPictogramRenderer = 0;
+    charSpacing = 0;
+    lineSpacing = 0;
     tokenList = NULL;
     tokenListCount = 0;
-    flag94 = 0;
-    flag95 = 0;
-    unk_a0 = 0;
-    unk_a8 = 0;
-    unk_ac = 0;
+    countingLines = 0;
+    measuringWidth = 0;
+    lineCount = 0;
+    lineWidth = 0;
+    maxLineWidth = 0;
     resetContext();
     initialized = 0;
 }

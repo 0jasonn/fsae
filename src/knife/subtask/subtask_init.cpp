@@ -86,15 +86,15 @@ void subTaskInit(void) {
         SUBTASK_PLAYER_WORK *status = &(*workPtr)->status[i];
         status->linkOk = 0;
         screenResources.linkShown[i] = status->linkOk;
-        status->flag = i;
-        status->bit4 = 0;
-        status->bit5 = 0;
-        status->bit6 = 0;
-        status->bit7 = 0;
-        status->bit8 = 0;
-        status->field9 = 0;
-        status->field11 = 0;
-        status->field13 = 0;
+        status->playerColor = i;
+        status->daikaitengiri = 0;
+        status->mastersword = 0;
+        status->kazenosinden = 0;
+        status->tokinoshinden = 0;
+        status->shuurenjo = 0;
+        status->moriKey = 0;
+        status->iceKey = 0;
+        status->fireKey = 0;
         status->medalValue = 0;
         status->ruppyValue = 0;
     }

@@ -59,7 +59,7 @@ void em23_init(Entity *e) {
     e->action = 1;
     e->subtimer = Random();
     e->spriteSettings.draw = 1;
-    e->hitbox = data_020d2d98;
+    e->hitbox = em23_hitbox;
     e->direction = Random() & 0x1f;
     if (VARS(Vars_em23, e)->respawnDelay != 0) {
         VARS(Vars_em23, e)->respawnDelay = 0x258;

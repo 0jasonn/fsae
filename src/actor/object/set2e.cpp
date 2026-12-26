@@ -49,7 +49,7 @@ void set2e_move(Entity *e) {
 
     e->x.HALF.HI = target->x.HALF.HI;
     e->y.HALF.HI = target->y.HALF.HI;
-    e->z.HALF.HI = target->z.HALF.HI + data_020d8a34[e->subtimer & 7];
+    e->z.HALF.HI = target->z.HALF.HI + set2e_floatOffsets[e->subtimer & 7];
     if (e->type == 1) {
         e->z.HALF.HI -= 8;
     }
@@ -58,7 +58,7 @@ void set2e_move(Entity *e) {
     }
     app = KnifeApp_getInstance();
     if (cockpitState.mode != 0 && playerWork[e->contactedEntity->type].motionId != 0xa9 &&
-        !(gameState.unk_6d & 8)) {
+        !(gameState.radarFlags & 8)) {
         e->spriteSettings.draw = 1;
     } else {
         e->spriteSettings.draw = 0;
@@ -84,13 +84,13 @@ void set2e_move(Entity *e) {
         }
         if (e->timer == 0) {
             PutObjWork(e);
-            gameState.unk_6d &= 0xfd;
+            gameState.radarFlags &= 0xfd;
             return;
         }
-        if (!(gameState.unk_6d & 2)) {
+        if (!(gameState.radarFlags & 2)) {
             PutObjWork(e);
         }
-    } else if (gameState.unk_6d & 1) {
+    } else if (gameState.radarFlags & 1) {
         PutObjWork(e);
     }
 }

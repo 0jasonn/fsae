@@ -35,8 +35,8 @@ extern const u8 data_020d851c[];
 extern const u8 data_020d8524[];
 extern u8 data_02171d01[];
 extern const VoidFunc data_020d85b0[];
-extern const EntityFunc data_02115398[];
-extern const EntityFunc data_020d8860[];
+extern const EntityFunc set0b_actions[];
+extern const EntityFunc set0c_actions[];
 #include "engine/palette_buff.h"
 #include "engine/blend_request.h"
 #include "sdk/fs/fs_api.h"
@@ -46,8 +46,8 @@ extern const EntityFunc data_020d8860[];
 
 // Save media (backup) layer, see src/game/backup*.cpp
 typedef struct SaveEepInfo {
-    /* 00 */ u8 unk_00[2];
-    /* 02 */ u16 unk_02; // read by DeleteSaveFile
+    /* 00 */ u8 dataSize[2];
+    /* 02 */ u16 headerOffset; // read by DeleteSaveFile
     /* 04 */ u8 unk_04[8];
 } SaveEepInfo; // 0x0c bytes, one per slot
 extern const SaveEepInfo data_020d8550[];

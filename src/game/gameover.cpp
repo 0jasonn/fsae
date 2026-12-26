@@ -69,15 +69,15 @@ void subTask_gameover(void) {
         if (player != skipPlayer) {
             s32 left = 0x80 - (playerCount - 2) * 0x19;
             const ComPacket *recv = &comWork.recv[player];
-            u32 color = recv->bits.b0;
+            u32 color = recv->bits.playerColor;
             s32 x = left + drawn * 0x32;
             s32 charNo = 0;
             s32 palette = color + 7;
 
-            if (gameState.unk_8e == 1 || gameState.unk_8e == 4) {
+            if (gameState.themeNo == 1 || gameState.themeNo == 4) {
                 charNo = 8;
                 palette = color + 3;
-            } else if (gameState.unk_8e == 2) {
+            } else if (gameState.themeNo == 2) {
                 charNo = 0x10;
                 palette = color + 0xb;
             }

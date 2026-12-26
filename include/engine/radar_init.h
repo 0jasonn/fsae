@@ -24,8 +24,8 @@ typedef struct SubtaskRadarStatus {
         s32 y;
     } pos[4];        // 0x30: player positions on the radar (map coordinates / 7)
     s32 present[4];  // 0x50: 1 when the player is in the game
-    s32 unk_60;      // 0x60: goal x (target / 7)
-    s32 unk_64;      // 0x64: goal y
+    s32 goalX;      // 0x60: goal x (target / 7)
+    s32 goalY;      // 0x64: goal y
 } SubtaskRadarStatus;
 
 // Work block of the subtask screens at subTaskWork as the radar screen uses it

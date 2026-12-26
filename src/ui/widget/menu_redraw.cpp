@@ -31,12 +31,12 @@ extern "C" void Menu_Redraw(MenuWork *menu) {
     s16 outA[2];
     s16 outB[2];
 
-    func_020bed14((u8 *)menu + 0xfc);
+    Menu_UpdatePool((u8 *)menu + 0xfc);
     changed = 0;
-    if (MenuList_updateScroll(&menu->sub.unk_370, &changed) != 0) {
-        RectObjPair_updateFlags(menu->unk_360, menu->sub.scroll38c);
+    if (MenuList_updateScroll(&menu->sub.list, &changed) != 0) {
+        RectObjPair_updateFlags(menu->scrollButtons, menu->sub.viewTop);
         for (i = 0; i < 2; i++) {
-            RectObjPair_setValue(menu->views[i], menu->sub.scroll38c);
+            RectObjPair_setValue(menu->views[i], menu->sub.viewTop);
         }
     }
     if (changed != 0) {
@@ -46,10 +46,10 @@ extern "C" void Menu_Redraw(MenuWork *menu) {
     DC_FlushRange((u8 *)menu + 0x370, 0x40000);
     value340 = *(s32 *)((u8 *)menu + 0x340);
     value344 = *(s32 *)((u8 *)menu + 0x344);
-    RectObjPair_countDownBoth(menu->unk_360);
+    RectObjPair_countDownBoth(menu->scrollButtons);
     RectObjPair_updateChildren(menu->views[0], *(s32 *)((u8 *)menu + 0x344));
     RectObjPair_updateChildren(menu->views[1], *(s32 *)((u8 *)menu + 0x340));
-    Ctrl_updateScroll((CtrlScrollObj *)menu->unk_358);
+    Ctrl_updateScroll((CtrlScrollObj *)menu->listCtrl);
     outA[0] = 0;
     outA[1] = 0;
     ((MenuVirtualObj *)*(void **)((u8 *)menu + 0x34c))->slot1(&value344, outA);

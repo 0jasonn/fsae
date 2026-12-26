@@ -10,7 +10,7 @@ int msgInit(void) {
     s32 one;
 
     MemClearFast(data_0216efe0, 0x10);
-    MemClearFast(data_0217d358, 0x14);
+    MemClearFast(msgChoiceBlock, 0x14);
     MemClearFast(msg, 0xe8);
     MIi_CpuCopy32(&messageRequest, &msg->windowPhase, 0x18);
     msg->layoutFlags = (msg->layoutFlags & ~0xf) | 1;

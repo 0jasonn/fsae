@@ -27,8 +27,8 @@ const u8 *Exception_FindHandler(RecordCursor *self, RangeLookup *lookup, u32 *ou
             goto done;
         case 15:
             next = ReadPackedU32(context.lookup.item + 1, &specification.count);
-            next = ReadPackedU32(next, &specification.unk_04);
-            specification.data = (u8 *)ReadPackedS32(next, &specification.unk_08);
+            next = ReadPackedU32(next, &specification.pcOffset);
+            specification.data = (u8 *)ReadPackedS32(next, &specification.cinfoRef);
             if (WordTable_Scan(*(void **)self, &specification) == 0) {
                 Exception_HandleUnexpected(self, lookup, &specification, context.lookup.item);
             }

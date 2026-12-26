@@ -11,7 +11,7 @@ typedef struct Vars_Set34 {
     /* 7b */ u8 cellMode;   // BG_BUFF_.attr byte of the cell, passed to SetCollisionData by set34_move
 } Vars_Set34;
 
-extern const u8 *const data_020da940[]; // hitboxes, indexed by type
+extern const u8 *const set34_hitboxes[]; // hitboxes, indexed by type
 
 void set34_init(Entity *e);
 

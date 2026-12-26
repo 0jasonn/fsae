@@ -41,7 +41,7 @@ u8 ClearKeyCheck(void) {
 
 extern u8 data_021036a8[]; // (mask, shift) pairs: bit field of GameSlot::fieldBits that belongs to each stage group
 
-// Raises the clear key level of the current stage group (GameState::unk_01 < 5) in every player's field bits to at least
+// Raises the clear key level of the current stage group (GameState::stageNo < 5) in every player's field bits to at least
 // `level`.
 void ClearKeyUpdate(u8 level) {
     u8 mask;
@@ -49,11 +49,11 @@ void ClearKeyUpdate(u8 level) {
     u8 value;
     u8 i;
 
-    if (gameState.unk_01 >= 5) {
+    if (gameState.stageNo >= 5) {
         return;
     }
-    shift = data_021036a8[gameState.unk_01 * 2 + 1];
-    mask = data_021036a8[gameState.unk_01 * 2];
+    shift = data_021036a8[gameState.stageNo * 2 + 1];
+    mask = data_021036a8[gameState.stageNo * 2];
     value = level << shift;
     for (i = 0; i < gameState.playerCount; i++) {
         u8 bits = gameState.slots[i].fieldBits;

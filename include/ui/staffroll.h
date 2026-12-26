@@ -5,7 +5,7 @@
 
 extern "C" {
 extern "C" void StaffrollLoad(void);
-s32 PM_GetExitFactor(void); // 0x020ae2e4, src/ui/staffroll.cpp
+s32 subTask_staffroll_isReady(void); // 0x020ae2e4, src/ui/staffroll.cpp
 }
 
 #endif

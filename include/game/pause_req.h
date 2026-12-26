@@ -12,13 +12,13 @@ typedef struct PauseState {
     /* 04 */ u8 unk_04;
     /* 05 */ u8 pauseBlocked; // Scene_SetFlag5/Scene_ClearFlag5; nonzero makes pause_init return at once
     /* 06 */ u16 textId;      // message of the pause window (pause_start: 0x7d6 wireless, 0x9ca otherwise)
-    /* 08 */ u16 unk_08;
-    /* 0a */ u8 unk_0a;       // cleared by pause_start, passed to the pause window setup
-    /* 0b */ u8 unk_0b;
+    /* 08 */ u16 confirmTextId;
+    /* 0a */ u8 selection;       // cleared by pause_start, passed to the pause window setup
+    /* 0b */ u8 confirmSelection;
     /* 0c */ u8 unk_0c;       // pause_start: 8 wireless, 7 otherwise; passed to the pause window setup
     /* 0d */ u8 unk_0d;
     /* 0e */ u8 resetFlag;    // cleared by pause_start and pause_exit
-    /* 0f */ u8 unk_0f;       // set when the wireless session is being closed
+    /* 0f */ u8 closingLink;       // set when the wireless session is being closed
     /* 10 */ u8 unk_10[0x20 - 0x10];
 } PauseState;
 

@@ -31,7 +31,7 @@ s32 Save4Swords(u8 slot) {
         }
     }
     for (u8 i = 0; i < gameState.playerCount; i++) {
-        if (gameState.unk_01 == 2) {
+        if (gameState.stageNo == 2) {
             gameState.slots[i].flags |= 8;
             gameState.slots[i].flags |= 0x400;
         }
@@ -84,7 +84,7 @@ s32 Save4Swords(u8 slot) {
     if (save->w18 > 9999999) {
         save->w18 = 9999999;
     }
-    save->total += gameState.unk_20;
+    save->total += gameState.totalFrameCount;
     save->playTime += gameState.phaseTimer;
     if (save->bestScore < gameState.score) {
         save->bestScore = gameState.score;

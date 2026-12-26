@@ -4,7 +4,6 @@
 
 #include "engine/com_work.h"
 #include "knife/comm/wireless_manager.h"
-extern const u16 data_020de6f8[]; // empty string
 
 #define BG_CNT(addr) (*(volatile u16 *)(addr))
 
@@ -42,6 +41,6 @@ void Knife_Message_TextRenderer_getPlayerName(Knife::Message::TextRenderer *self
         return;
     }
     out->ces = (Knife::Message::ICharacterEncodingScheme *)Knife_Message_getCESObject_021770b4();
-    out->data = data_020de6f8;
+    out->data = textRenderer_emptyText;
     out->size = 0;
 }

@@ -1,8 +1,7 @@
-#include "types.h"
+#include "ui/widget/menu_update_backgrounds.h"
 
 // Provisional ring-buffer view. Split each write at the 0x100-row boundary.
-extern "C" void func_020bc43c(void *owner, const s16 *pos, void (*writeSpan)(void *, s32, s32));
-void func_020bc43c(void *owner, const s16 *pos, void (*writeSpan)(void *, s32, s32)) {
+void MenuList_writeRows(void *owner, const s16 *pos, MenuSpanCallback writeSpan) {
     u8 *self = (u8 *)owner;
     s16 start = *(s16 *)(self + 0x1c);
     s16 end = *(s16 *)(self + 0x20);

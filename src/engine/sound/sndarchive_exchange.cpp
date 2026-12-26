@@ -19,19 +19,19 @@ void NNS_SndArcInitOnMemory(SndArchive *archive, void *image) {
     archive->data18 = SndArchive_Resolve(image, archive->offset18);
     archive->block = (SndArchiveBlock *)SndArchive_Resolve(image, archive->offset20);
     archive->data10 = SndArchive_Resolve(image, archive->offset10);
-    archive->unk9c = 0;
+    archive->loadBlockList = 0;
     for (i = 0; i < archive->block->count; i++) {
         SndArchiveEntry *entry = &archive->block->entries[i];
         void **data = &entry->data;
         // the offset is read back from the data word (2 words behind the start of the entry)
         *data = SndArchive_Resolve(image, ((SndArchiveEntry *)(data - 2))->offset);
     }
-    archive->unk30 = 0;
-    data_021848b0.current = (u8 *)archive;
+    archive->fileOpen = 0;
+    sndArcState.current = (u8 *)archive;
 }
 
 extern "C" u8 *NNS_SndArcSetCurrent(u8 *archive) {
-    u8 *previous = data_021848b0.current;
-    data_021848b0.current = archive;
+    u8 *previous = sndArcState.current;
+    sndArcState.current = archive;
     return previous;
 }

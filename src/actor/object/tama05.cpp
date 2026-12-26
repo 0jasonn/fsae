@@ -10,7 +10,7 @@
 void tama05_init(Entity *e) {
     e->spriteSettings.draw = 1;
     e->animationState = ((e->direction + 4) & 0x18) >> 3;
-    e->hitbox = data_020dccc4;
+    e->hitbox = tama05_hitbox;
     if (e->type == 3) {
         e->groundFxOffsetY = 6;
         e->z.HALF.HI = -4;
@@ -18,7 +18,7 @@ void tama05_init(Entity *e) {
     }
     if (e->type2 == 0) {
         e->action = 1;
-        ObjPosCopyOfs32(e->parent, e, 0, data_020dccb8[e->animationState] << 16);
+        ObjPosCopyOfs32(e->parent, e, 0, tama05_yOffsets[e->animationState] << 16);
         InitAnimationForceUpdate(e, e->animationState);
     } else {
         hasshaSet(e);
@@ -30,7 +30,7 @@ void tama05_init(Entity *e) {
 void tama05_wait(Entity *e) {
     Entity *tama;
     UpdateAnimationSingleFrame(e);
-    ObjPosCopyOfs32(e->parent, e, 0, data_020dccb8[e->animationState] << 16);
+    ObjPosCopyOfs32(e->parent, e, 0, tama05_yOffsets[e->animationState] << 16);
     if ((e->parent->frame & 1) == 0) {
         return;
     }
@@ -56,7 +56,7 @@ void tama05_move(Entity *e) {
     func_0208b644(e);
     UpdateCollisionLayer(e);
     if (e->type != 3) {
-        if ((e->wallFlags & data_02117ba8[e->direction >> 3]) != 0) {
+        if ((e->wallFlags & tama05_wallMasks[e->direction >> 3]) != 0) {
             PutObjWork(e);
         }
         return;

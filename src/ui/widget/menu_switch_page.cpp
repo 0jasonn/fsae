@@ -16,7 +16,7 @@ extern "C" void RectObjPair_setValue(void *obj, s32 value);
 
 void Menu_SetBrightness(MenuWork *menu, s32 level);
 
-extern "C" void func_020bdd60(MenuWork *menu, const void *key, void *source, s32 reverse) {
+extern "C" void Menu_SwitchPage(MenuWork *menu, const void *key, void *source, s32 reverse) {
     s32 i;
     s32 level;
     s32 offset;
@@ -36,12 +36,12 @@ extern "C" void func_020bdd60(MenuWork *menu, const void *key, void *source, s32
         if (reverse != 0) {
             offset = -offset;
         }
-        func_020bd128(menu, (s16)offset);
+        Menu_UpdateBackgrounds(menu, (s16)offset);
     }
 
     Menu_ClearSlots(menu);
-    *(s16 *)((u8 *)menu->unk_360 + 0x1c) = 0;
-    RectObjPair_updateFlags(menu->unk_360, 0);
+    *(s16 *)((u8 *)menu->scrollButtons + 0x1c) = 0;
+    RectObjPair_updateFlags(menu->scrollButtons, 0);
     for (j = 0; j < 2; j++) {
         *(s16 *)((u8 *)menu->views[j] + 0x1a) = 0;
         RectObjPair_setValue(menu->views[j], 0);
@@ -50,22 +50,22 @@ extern "C" void func_020bdd60(MenuWork *menu, const void *key, void *source, s32
     resource = ((NTPGSource *)source)->load(0x6e747067, (const char *)key);
     if (resource != NULL) {
         holder = menu;
-        menu->sub.unk_39c = (s32)LobbyMsgObj_create(&holder);
-        Layout_build((NTPGLayout *)menu->sub.unk_39c, &holder, (NTFileHeader *)resource, (NTPGSource *)source);
-        *(u16 *)((u8 *)menu->sub.unk_39c + 0x1c) = 0xae;
-        Menu_SetActive((MenuList *)&menu->sub.unk_370, menu->sub.unk_39c);
-        *(s16 *)((u8 *)menu->unk_360 + 0x1c) =
-            (*(s16 **)&menu->sub.unk_370[4])[5];
-        RectObjPair_updateFlags(menu->unk_360, menu->sub.scroll38c);
+        menu->sub.pageLayout = (s32)LobbyMsgObj_create(&holder);
+        Layout_build((NTPGLayout *)menu->sub.pageLayout, &holder, (NTFileHeader *)resource, (NTPGSource *)source);
+        *(u16 *)((u8 *)menu->sub.pageLayout + 0x1c) = 0xae;
+        Menu_SetActive((MenuList *)&menu->sub.list, menu->sub.pageLayout);
+        *(s16 *)((u8 *)menu->scrollButtons + 0x1c) =
+            (*(s16 **)&menu->sub.list[4])[5];
+        RectObjPair_updateFlags(menu->scrollButtons, menu->sub.viewTop);
         for (j = 0; j < 2; j++) {
             *(s16 *)((u8 *)menu->views[j] + 0x1a) =
-                (*(s16 **)&menu->sub.unk_370[4])[5];
-            RectObjPair_setValue(menu->views[j], menu->sub.scroll38c);
+                (*(s16 **)&menu->sub.list[4])[5];
+            RectObjPair_setValue(menu->views[j], menu->sub.viewTop);
         }
     }
 
     OS_WaitVBlankIntr();
-    Gx_loadPalette(*(u16 *)((u8 *)menu->sub.unk_39c + 0xc));
+    Gx_loadPalette(*(u16 *)((u8 *)menu->sub.pageLayout + 0xc));
     i = 13;
     while (i > 0) {
         i--;
@@ -80,9 +80,9 @@ extern "C" void func_020bdd60(MenuWork *menu, const void *key, void *source, s32
         if (reverse != 0) {
             offset = -offset;
         }
-        func_020bd128(menu, (s16)offset);
+        Menu_UpdateBackgrounds(menu, (s16)offset);
     }
-    if (menu->unk_358->flagAd == 0) {
+    if (menu->listCtrl->isListOpen == 0) {
         Gx_setBlendAlpha();
     }
 }

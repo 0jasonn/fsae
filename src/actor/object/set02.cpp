@@ -4,6 +4,7 @@
 #include "engine/irq.h"
 #include "engine/display_state.h"
 #include "engine/effect_state.h"
+#include "engine/language.h"
 
 // Set02 actor (module set02). Address -> name:
 //   0x0205a090 Set02 (original name)
@@ -43,8 +44,7 @@ void set02_init(Entity *e) {
     }
 }
 
-extern u8 data_021348d8;   // flag, nonzero: the actor is placed low and does not get the x offset
-extern const s8 data_0211565c[]; // vertical bob table, indexed by timer & 0xf
+extern const s8 set02_bobOffsets[]; // vertical bob table, indexed by timer & 0xf
 
 void set02_move(Entity *e) {
     switch (e->type) {
@@ -58,7 +58,7 @@ void set02_move(Entity *e) {
     case 1:
         e->x.HALF.HI = 0x58 - displayState.bg[0].scrollX;
         e->y.HALF.HI = 0x3c - displayState.bg[0].scrollY;
-        if (data_021348d8 == 0) {
+        if (languageIndex == 0) {
             e->x.HALF.HI += 3;
         }
         if (effectState.restoreFlag != 0) {
@@ -104,13 +104,13 @@ void set02_move(Entity *e) {
             e->spriteSettings.draw = 0;
             e->x.HALF.HI = 0x100;
         }
-        e->y.HALF.HI = e->subtimer + data_0211565c[e->timer & 0xf];
+        e->y.HALF.HI = e->subtimer + set02_bobOffsets[e->timer & 0xf];
         if ((frameState.frameCount & 0x1f) == 0) {
             e->timer++;
         }
         break;
     case 22:
-        if (data_021348d8 != 0) {
+        if (languageIndex != 0) {
             e->y.HALF.HI = 9;
         }
         if (effectState.restoreFlag != 0) {

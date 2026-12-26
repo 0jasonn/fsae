@@ -21,7 +21,7 @@ typedef struct CtrlSetList {
 } CtrlSetList;
 
 // Ctrl_setItemList(self, list) (0x020ba948, provisional name): stores list at +0x14, sets up slider A for its count, then
-// resets slider A to index 0 and calls Ctrl_selectCurrentItem when the list is not empty, otherwise calls func_020bb148; finally
+// resets slider A to index 0 and calls Ctrl_selectCurrentItem when the list is not empty, otherwise calls Ctrl_setupSliderB; finally
 // calls CtrlSelect_updateMoveFlags
 extern "C" void Ctrl_setItemList(void *selfv, CtrlSetItems *list);
 void Ctrl_setItemList(void *selfv, CtrlSetItems *list) {
@@ -34,7 +34,7 @@ void Ctrl_setItemList(void *selfv, CtrlSetItems *list) {
         Ctrl_setSliderIndexA(self, 0);
         Ctrl_selectCurrentItem(self, 1);
     } else {
-        func_020bb148(self);
+        Ctrl_setupSliderB(self);
     }
     CtrlSelect_updateMoveFlags(self);
 }

@@ -13,6 +13,6 @@ void tama07_remove(Entity *e);  // _Z13tama07_removeP9OBJ_WORK_, src/object/tama
 
 // Per-type tables (records of 0x94 bytes, indexed by child->type * 0x94; the same arrays as hitdecls.h)
 extern u8 data_0212ceb8[];
-extern u8 data_020dcec0[];    // +-1 steps for the child's base direction, indexed by Random() & 1
+extern u8 tama07_releaseDirJitter[];    // +-1 steps for the child's base direction, indexed by Random() & 1
 
 #endif

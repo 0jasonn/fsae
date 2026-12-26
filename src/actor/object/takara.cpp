@@ -16,15 +16,15 @@
 
 // takara_resetFlags, 0x0207bcd4. Clears the opened-chest flags and the 0x80-byte chest table.
 void takara_resetFlags(void) {
-    data_0213491c = 0;
-    OSi_CpuClear32(0xffffffff, data_02134c30, 0x80);
+    takara_openedBits = 0;
+    OSi_CpuClear32(0xffffffff, takaraEntries, 0x80);
 }
 
 // TakaraOpen, 0x0207bd00. Opens the chest with this id: the first time, plays the sound, sets its flag, runs the
 // handler of its table entry and, if the cell reports the expected state, rewrites the cell.
 void TakaraOpen(Entity *e, u16 id, u16 key) {
     u8 index = 0;
-    TakaraEntry *entry = data_02134c30;
+    TakaraEntry *entry = takaraEntries;
     do {
         if (entry->id == id) {
             break;
@@ -32,25 +32,25 @@ void TakaraOpen(Entity *e, u16 id, u16 key) {
         index = index + 1;
         entry++;
     } while (index < 0x20);
-    if (entry == &data_02134c30[0x20]) {
+    if (entry == &takaraEntries[0x20]) {
         return;
     }
-    if ((data_0213491c & flagBits[index]) != 0) {
+    if ((takara_openedBits & flagBits[index]) != 0) {
         return;
     }
     SoundReq(0x21);
-    data_0213491c = data_0213491c | flagBits[index];
+    takara_openedBits = takara_openedBits | flagBits[index];
     GetCellKind(id, key);
-    data_02116800[entry->handlerIndex & 0x1f](entry, e, id);
+    takara_openHandlers[entry->handlerIndex & 0x1f](entry, e, id);
     if (GetCellKind(id, key) != 0x107) {
         return;
     }
     RewCell(0x108, id, key);
 }
 
-extern const u8 data_02117a88[][4]; // chest record table: set kind, set id, set type, value written to +0x7e
-extern const u8 data_02117abc[4];   // record of kind 0x11 (first choice)
-extern const u8 data_02117aa0[4];   // record of kind 0x11 (second choice)
+extern const u8 takara_kindRecords[][4]; // chest record table: set kind, set id, set type, value written to +0x7e
+extern const u8 takara_kind11Record[4];   // record of kind 0x11 (first choice)
+extern const u8 takara_kind11AltRecord[4];   // record of kind 0x11 (second choice)
 extern u32 data_0212c54c;           // the one existing kind 0x0f chest (0 when none)
 void haneSet(Entity *e);
 
@@ -58,7 +58,7 @@ void haneSet(Entity *e);
 // in bits 0-5). Kind 0x0e is a hane-set object, 0x0f the single special chest, 0x11 picks one of two records at random;
 // every other kind spawns the set work of its record.
 void set_takara2(u8 kind, u16 value, Entity *e) {
-    const u8 *record = data_02117a88[kind];
+    const u8 *record = takara_kindRecords[kind];
     Entity *obj;
     u32 roll;
 
@@ -100,9 +100,9 @@ void set_takara2(u8 kind, u16 value, Entity *e) {
         return;
     case 0x11:
         roll = Random();
-        record = data_02117abc;
-        if (Set_Kind11Threshold[gameState.unk_01] < (roll & 0x1f)) {
-            record = data_02117aa0;
+        record = takara_kind11Record;
+        if (Set_Kind11Threshold[gameState.stageNo] < (roll & 0x1f)) {
+            record = takara_kind11AltRecord;
         }
         break;
     }
@@ -131,7 +131,7 @@ void takara_setFromWork(Entity *work, Entity *target, u16 value) {
 
 // takara_spawnRandom, 0x0207c014. Picks a random chest kind for the type of e and sets it up.
 void takara_spawnRandom(int unused, Entity *e, u16 value) {
-    u8 kind = GetRandomTakara(data_02117a68, e->type);
+    u8 kind = GetRandomTakara(takara_kindLists, e->type);
     set_takara2(kind, value, e);
 }
 
@@ -149,7 +149,7 @@ void takara_setWithFlag(TakaraEntry *entry, Entity *e, u16 value) {
         set_takara2(0x10, value, e);
         gameState.unk_49[3] &= ~mask;
     } else {
-        u8 kind = GetRandomTakara(data_02117a48, e->type);
+        u8 kind = GetRandomTakara(takara_kindListsFlag, e->type);
         set_takara2(kind, value, e);
     }
 }
@@ -163,7 +163,7 @@ void takara_nop(void) {
 
 // takara_spawnRandom2, 0x0207c0cc. Like takara_spawnRandom, with the second random table.
 void takara_spawnRandom2(int unused, Entity *e, u16 value) {
-    u8 kind = GetRandomTakara(data_02117a28, e->type);
+    u8 kind = GetRandomTakara(takara_kindLists2, e->type);
     set_takara2(kind, value, e);
 }
 
@@ -181,7 +181,7 @@ void takara_setWithFlagB(TakaraEntry *entry, Entity *e, u16 value) {
         set_takara2(0x10, value, e);
         gameState.unk_49[3] &= ~mask;
     } else {
-        u8 kind = GetRandomTakara(data_02117a28, e->type);
+        u8 kind = GetRandomTakara(takara_kindLists2, e->type);
         set_takara2(kind, value, e);
     }
 }
@@ -197,7 +197,7 @@ void takara_spawnChance(int unused, Entity *e, u16 value) {
         return;
     }
     {
-        u8 kind = GetRandomTakara(data_02117a68, e->type);
+        u8 kind = GetRandomTakara(takara_kindLists, e->type);
         set_takara2(kind, value, e);
     }
 }

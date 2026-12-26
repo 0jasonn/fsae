@@ -9,8 +9,8 @@
 extern "C" {
 }
 
-extern const u8 data_020dcc80[]; // hitbox of the tama04 family
-extern const EntityFunc data_020dccfc[]; // action table of the Tama05 dispatcher, indexed by e->action
+extern const u8 tama04_hitbox[]; // hitbox of the tama04 family
+extern const EntityFunc tama05_actions[]; // action table of the Tama05 dispatcher, indexed by e->action
 
 void tama04_hajikiInit(Entity *e);
 

@@ -35,7 +35,7 @@ int FrontCheck(Entity *e, PlayerData *player) {
     u8 blocked2;
 
     buf = (BG_BUFF_ *)GetBgBuffAdrs(e->layer);
-    delta = (const DirDelta *)((u8 *)data_020cd6c4 + ((e->animationState & 6) << 1));
+    delta = (const DirDelta *)((u8 *)frontCheck_offsets + ((e->animationState & 6) << 1));
     cell = (u16)(((e->x.HALF.HI + delta->x - mapState.originX) >> 4)
                  | (((e->y.HALF.HI + delta->y - mapState.originY) >> 4) << 6));
     kind = GetCellKind(cell, e->layer);
@@ -178,7 +178,7 @@ int FrontCheck(Entity *e, PlayerData *player) {
         if (blocked2 != 0 || attr2 != 0) {
             break;
         }
-        buf->screen[cell] = *(const u16 *)((const u8 *)data_020cd6b0 + (e->animationState & ~1));
+        buf->screen[cell] = *(const u16 *)((const u8 *)frontCheck_blockMapWords + (e->animationState & ~1));
         player->state = 0x10;
         player->stateTimer = 0x20;
         player->statusFlags |= 1;

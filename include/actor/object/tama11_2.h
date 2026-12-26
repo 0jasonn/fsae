@@ -3,10 +3,10 @@
 
 #include "engine/functions.h"
 
-// State table of the Tama11 dispatcher, indexed by e->action (data_020dcfd4)
-extern const EntityFunc data_020dcfd4[];
-// hitbox of the tama11 actor (data_020dcfcc)
-extern const u8 data_020dcfcc[];
+// State table of the Tama11 dispatcher, indexed by e->action (tama11_actions)
+extern const EntityFunc tama11_actions[];
+// hitbox of the tama11 actor (tama11_hitbox)
+extern const u8 tama11_hitbox[];
 
 void tama11_init(Entity *e); // 0x0207fe64
 

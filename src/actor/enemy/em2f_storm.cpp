@@ -14,7 +14,7 @@ void stormGetTama(Entity *e) {
     const u8 *bits;
     Entity *tama;
     rnd = Random();
-    bits = (rnd % 3) + (gufuVitalCheck(e) << 2) + data_020d1458;
+    bits = (rnd % 3) + (gufuVitalCheck(e) << 2) + em2f_stormPlayerBits;
     for (i = 0; i < 8; i++) {
         tama = GetTamaWork(0x10);
         if (tama != NULL) {
@@ -39,7 +39,7 @@ void getStormMoveInfo(Entity *e) {
 // from the rising part of the sine table; the counter wraps at 0x80.
 void stormMove(Entity *e) {
     s32 index;
-    V(e)->unk_73 += (u8)(s8)V(e)->stormDir;
+    V(e)->stormAngle += (u8)(s8)V(e)->stormDir;
     index = V(e)->attackCounter;
     V(e)->stormTimer = ((trigTable[index] << 5) >> 8) + 0x20;
     V(e)->attackCounter = (index + 1) & 0x7f;

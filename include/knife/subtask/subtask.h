@@ -26,15 +26,15 @@ extern u8 data_0212c4c0; // counts the vertical blanks of the subtask screen (su
 
 // Object info block (OBJInfo, passed to subTask_free_objinfo). Only the pointer slots are named.
 typedef struct OBJInfo {
-    void *block00;
-    u32 unk_04;
-    void *block08;
-    u32 unk_0c;
-    void *block10;
-    u32 unk_14;
-    void *block18;
-    u32 unk_1c;
-    void *block20;
+    void *palBuf;
+    u32 palChunk;
+    void *charBuf;
+    u32 charChunk;
+    void *langCharBuf;
+    u32 langCharChunk;
+    void *cellBuf;
+    u32 cellBank;
+    void *animBuf;
 } OBJInfo;
 
 // Calls into the rest of the ARM9 image that engine/functions.h does not declare yet (original C++ signatures).

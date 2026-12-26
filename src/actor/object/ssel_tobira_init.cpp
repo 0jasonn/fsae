@@ -6,14 +6,14 @@
 typedef struct SselTobiraPos {
     u16 v[3];
 } SselTobiraPos;
-extern const SselTobiraPos data_020dade0; // y position per door
-extern const SselTobiraPos data_020dade8; // x position per door
+extern const SselTobiraPos sselTobira_yPositions; // y position per door
+extern const SselTobiraPos sselTobira_xPositions; // x position per door
 
 // ssel_tobira_init (0x0206f190): stage select door. Places it and picks its animation from the flags of the players; the
 // third door depends on the keys and on what all players have reached.
 void ssel_tobira_init(Entity *e) {
-    SselTobiraPos xTable = data_020dade8;
-    SselTobiraPos yTable = data_020dade0;
+    SselTobiraPos xTable = sselTobira_xPositions;
+    SselTobiraPos yTable = sselTobira_yPositions;
     int offset = 0;
     int n = 0;
     e->action++;

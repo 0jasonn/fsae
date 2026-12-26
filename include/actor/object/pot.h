@@ -22,7 +22,7 @@ typedef struct Vars_Pot {
     };
     /* 6a */ u8 savedCellState; // state byte of that cell, written back with savedCell
     /* 6c */ u8 unk_6c[2];
-    /* 6e */ u16 objSize; // GX_GetSizeOfOBJ() taken when the pot is lifted
+    /* 6e */ u16 objSize; // m4aMusicGetVolume() taken when the pot is lifted
 } Vars_Pot;
 
 extern const u8 pot_hitbox[];         // hitbox of a pot (pot_hitbox)
@@ -37,7 +37,6 @@ void pot_ware(Entity *e);   // 0x0205ee7c
 void pot_remove(Entity *e); // 0x0205eefc
 void pot_clash(Entity *e, Entity *other);
 void throw_holdoff(Entity *e); // 0x0205f0e0 (pot_4.cpp)
-extern "C" u16 GX_GetSizeOfOBJ(void);
 extern "C" void m4aMusicSetVolume(u16 a, u16 b); // 0x0208d944
 void kanaamiRew(Entity *e, u16 index); // 0x0205e758 (set4e_2.cpp)
 void set4e_move(Entity *e); // 0x0205e714 (set4e_2.cpp)
@@ -45,7 +44,7 @@ void set4e_move(Entity *e); // 0x0205e714 (set4e_2.cpp)
 void MultiEventSet(u16 *a, u8 b, u8 c, u8 d); // 0x0204602c, not yet in functions.h
 void set5c_event_check(Entity *e);
 void zelda_disp(Entity *e);
-extern const EntityFunc data_020d9028[]; // set5c update state table indexed by e->action
+extern const EntityFunc set5d_actions[]; // set5c update state table indexed by e->action
 extern const s16 trigTable[]; // sine table (trigTable)
 #include "engine/effect_state.h"
 #include "engine/em12_type_masks.h"

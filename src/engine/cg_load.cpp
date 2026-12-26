@@ -30,10 +30,10 @@ void CgLoad(u32 a) {
         cgId = word & 0xff;
         slot = entry[2];
         origId = cgId;
-        if (gameState.unk_8e >= 6) {
+        if (gameState.themeNo >= 6) {
             for (k = 0; k < 0x1e; k += 5) {
                 if (cgId == data_020cf97a[k]) {
-                    cgId = data_020cf97a[k + gameState.unk_8e - 5];
+                    cgId = data_020cf97a[k + gameState.themeNo - 5];
                     break;
                 }
             }

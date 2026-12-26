@@ -37,18 +37,18 @@ public:
     s32 charOffset;               // 0x2c: first character (in tiles when no area is given)
     s32 cellX;                    // 0x30: passed to the screen queries
     s32 cellY;                    // 0x34
-    s32 unk_38;                   // 0x38: width in cells (first argument of the OBJ count query)
-    s32 unk_3c;                   // 0x3c: height in cells (second argument of the OBJ count query)
-    s32 unk_40;                   // 0x40: OBJ attribute (0 for BG)
-    s32 unk_44;                   // 0x44: OBJ attribute (0 for BG)
+    s32 widthCells;                   // 0x38: width in cells (first argument of the OBJ count query)
+    s32 heightCells;                   // 0x3c: height in cells (second argument of the OBJ count query)
+    s32 objPriority;                   // 0x40: OBJ attribute (0 for BG)
+    s32 firstOamIndex;                   // 0x44: OBJ attribute (0 for BG)
     u8 color256;                  // 0x48: 8 bit characters
     u8 unk_49[3];
     s32 extra;                    // 0x4c
-    s32 unk_50;                   // 0x50: pictogram x offset (OBJ targets)
-    s32 unk_54;                   // 0x54: pictogram y offset
-    s32 unk_58;                   // 0x58: pictogram attribute
-    s16 unk_5c;                   // 0x5c: text start x
-    s16 unk_5e;                   // 0x5e: text start y
+    s32 pictogramOffsetX;                   // 0x50: pictogram x offset (OBJ targets)
+    s32 pictogramOffsetY;                   // 0x54: pictogram y offset
+    s32 pictogramPriority;                   // 0x58: pictogram attribute
+    s16 textStartX;                   // 0x5c: text start x
+    s16 textStartY;                   // 0x5e: text start y
     PaletteSetting palette;    // 0x60
 };
 

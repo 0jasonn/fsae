@@ -15,11 +15,11 @@ void Knife_Message_TextRender_setCenteringParam(void *a, s32 count, const u16 *v
     }
 }
 
-// Sets flag83 (0x020a1644, name invented)
+// setField83: sets centered (0x020a1644, name invented)
 void Knife_Message_TextRender_setField83(void *a, u8 value) {
     KnifeTextRender *self = (KnifeTextRender *)a;
 
-    self->flag83 = value;
+    self->centered = value;
 }
 
 // TextRender::clearCanvas(int) (0x020a164c): clears the canvas with the low four bits of mode through the hook

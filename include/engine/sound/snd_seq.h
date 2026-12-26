@@ -29,8 +29,8 @@ typedef struct SndVoiceFull {
     /* 3c */ u8 track;
     /* 3d */ u8 priority;
     /* 3e */ s16 volume; // last volume set on the track
-    /* 40 */ u8 unk_40; // index of a level table entry
-    /* 41 */ u8 unk_41; // index of a level table entry
+    /* 40 */ u8 initialVolume; // index of a level table entry
+    /* 41 */ u8 externalVolume; // index of a level table entry
 } SndVoiceFull;
 
 // Reference to a sound voice: its first word is the voice (the voice's link word points back here).
@@ -49,8 +49,8 @@ void SndVoice_InsertSorted(SndList *list, SndVoice *voice);
 void Menu_ReleaseRef(void * volatile *ref);
 void SndVoice_Stop(SndVoice *voice);
 SndVoice *SndVoice_Allocate(s32 priority);
-extern SndListLinks data_02183eac;
-extern s16 data_020cd280[];
+extern SndListLinks sndVoiceFreeList;
+extern s16 sndDecibelSquareTable[];
 void SndList_InsertBefore(SndListLinks *list, u8 *before, void *node);
 void SndVoice_SetPriority(SndVoice *voice, u8 priority);
 #ifdef __cplusplus

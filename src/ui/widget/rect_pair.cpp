@@ -21,7 +21,7 @@ typedef struct RectPair {
     s16 limit;             // 0x1a
     s16 offset;            // 0x1c
     s16 value;             // 0x1e
-    s16 unk_20;            // 0x20
+    s16 scrollY;            // 0x20
 } RectPair;
 
 extern "C" void RectObjList_countDown(void *self);
@@ -44,11 +44,11 @@ extern "C" void RectObjPair_updateFlags(RectPair *self, s32 value);
 void RectObjPair_updateFlags(RectPair *self, s32 value) {
     RectPairChild *child;
 
-    self->unk_20 = value;
+    self->scrollY = value;
     child = self->children[1];
-    child->flags.unk_bit1 = (self->unk_20 <= 0);
+    child->flags.unk_bit1 = (self->scrollY <= 0);
     child = self->children[0];
-    child->flags.unk_bit1 = (self->unk_20 + self->value >= self->offset);
+    child->flags.unk_bit1 = (self->scrollY + self->value >= self->offset);
 }
 
 // RectObjPair_countDownBoth(self) (0x020b8760, provisional name): counts down both children (child 1 first)

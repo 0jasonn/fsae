@@ -123,7 +123,7 @@ void subtask_draw_fire_key(s32 x, s32 y, u32 mode, u8 *buf) {
     }
 }
 
-extern u8 data_0217d1b4[];
+extern u8 subtaskPlayerColors[];
 
 // Write attr0 and attr1 together, followed by the tile, priority and palette in attr2.
 BOOL subtask_draw_oam(s32 x, s32 y, s32 charNo, s32 palette, GXOamShape shape, GXOamAttr *attr) {
@@ -168,12 +168,12 @@ void subtask_redraw_text(s32 index) {
 
 // subtask_setFlag (0x0209cf78): stores a byte in the subtask flag table.
 void subtask_setFlag(u32 index, s8 value) {
-    data_0217d1b4[index] = value;
+    subtaskPlayerColors[index] = value;
 }
 
 // subtask_getFlag (0x0209cf88): reads a signed byte from the subtask flag table.
 s8 subtask_getFlag(u32 index) {
-    return (s8)data_0217d1b4[index];
+    return (s8)subtaskPlayerColors[index];
 }
 
 // subtask_draw_player_status (0x0209cf98): draws the player's counters and item icons. buf1 is the BG character
@@ -185,15 +185,15 @@ void subtask_draw_player_status(u8 *buf1, u8 *buf2, SUBTASK_PLAYER_WORK *pw, s32
     set_bg_char_16_16(buf1, 0x13, index + 4, 3, 0x78);
     set_bg_char_8_8(buf1, 0x15, index + 5, 1, 0x55);
     subtask_draw_medal(0x16, index + 5, pw->medalValue, buf1);
-    subtask_draw_daikaitengiri(8, index + 6, pw->bit4, buf1);
-    subtask_draw_mastersword(0xa, index + 6, pw->bit5, buf1);
-    subtask_draw_kazenosinden(2, index + 5, pw->bit6, buf1);
-    subtask_draw_tokinoshinden(0xd, index + 6, pw->bit7, buf1);
-    subtask_draw_shuurenjo(0xf, index + 6, pw->bit8, buf1);
+    subtask_draw_daikaitengiri(8, index + 6, pw->daikaitengiri, buf1);
+    subtask_draw_mastersword(0xa, index + 6, pw->mastersword, buf1);
+    subtask_draw_kazenosinden(2, index + 5, pw->kazenosinden, buf1);
+    subtask_draw_tokinoshinden(0xd, index + 6, pw->tokinoshinden, buf1);
+    subtask_draw_shuurenjo(0xf, index + 6, pw->shuurenjo, buf1);
     keyRow = index + 4;
-    subtask_draw_mori_key(0x1a, keyRow, pw->field9, buf1);
-    subtask_draw_ice_key(0x1b, keyRow, pw->field11, buf1);
-    subtask_draw_fire_key(0x1c, keyRow, pw->field13, buf1);
+    subtask_draw_mori_key(0x1a, keyRow, pw->moriKey, buf1);
+    subtask_draw_ice_key(0x1b, keyRow, pw->iceKey, buf1);
+    subtask_draw_fire_key(0x1c, keyRow, pw->fireKey, buf1);
     set_bg_pal_xywh(buf2, 2, index + 4, 0x1c, 4, palette);
 }
 
@@ -241,7 +241,7 @@ s32 subtask_draw_status_wallpaper(s32 layoutMode, s32 drawMode) {
             set_bg_NULL_xywh(paletteBuffer + 0xc, 2, row + 4, 0x1c, 4);
             continue;
         }
-        slot->spriteIndex = status.flag;
+        slot->spriteIndex = status.playerColor;
         linkedCount++;
         offset = i * 4;
         if (screenResources.linkShown[i] == 0) {
@@ -269,7 +269,7 @@ s32 subtask_draw_status_wallpaper(s32 layoutMode, s32 drawMode) {
             } else {
                 subtask_draw_player_status(screenResources.work->bgBuffer,
                                            (u8 *)screenResources.bg[2].info.scrChunk + 0xc, &status, offset,
-                                           (u16)(status.flag + 5));
+                                           (u16)(status.playerColor + 5));
             }
         }
         if (status.isLocal != 0) {
@@ -318,7 +318,7 @@ s32 subtask_draw_status_wallpaper(s32 layoutMode, s32 drawMode) {
                 SubtaskStatusSlot *other = &screenResources.slots[1];
 
                 GetSubtaskPlayerStatus(1, &status);
-                other->spriteIndex = status.flag;
+                other->spriteIndex = status.playerColor;
                 count = subtask_draw_oam_link(slot->x + 0xa000, 0x30000,
                                               screenResources.sprites[other->spriteIndex].anim,
                                               screenResources.work->oam, 0);

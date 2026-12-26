@@ -226,8 +226,8 @@ void gufu_body_right(Entity *e) {
         ObjAnimMoveSet(e, pos, 0x1e);
         playerWork[0].state = 9;
         MessageRequest(7);
-        messageRequest.unk_03 = (messageRequest.unk_03 & ~0x1f) | 1;
-        messageRequest.unk_04 = (messageRequest.unk_04 & ~0x1f) | 0x10;
+        messageRequest.originBits = (messageRequest.originBits & ~0x1f) | 1;
+        messageRequest.drawFlags = (messageRequest.drawFlags & ~0x1f) | 0x10;
         SoundReq(0x202);
         e->subAction++;
         return;

@@ -65,7 +65,7 @@ void set42_wait(Entity *e) {
 
 void set42_move(Entity *e) {
     if (e->timer == 0) {
-        gameState.unk_6e = 4;
+        gameState.clearState = 4;
     } else {
         e->timer--;
     }

@@ -95,7 +95,7 @@ MenuPoolEntry *Menu_AllocPoolEntry(MenuPool *pool, s32 flag) {
     zero = 0;
     for (i = 0; i < 16; i++) {
         index = Menu_WrapInto(pool, pool->current + i, zero, 0x10);
-        if (pool->entries[index].unk_00 == 0) {
+        if (pool->entries[index].handle == 0) {
             pool->current = index;
             return &pool->entries[index];
         }

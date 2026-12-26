@@ -70,7 +70,7 @@ void tama10_move(Entity *e) {
     e->x.HALF.HI = parent->x.HALF.HI + ((VARS(Vars_Tama10Parent, parent)->moveScale * trigTable[angle]) >> 8);
     e->y.HALF.HI = parent->y.HALF.HI - ((VARS(Vars_Tama10Parent, parent)->moveScale * trigTable[angle + 0x40]) >> 8);
     e->timer--;
-    e->z.HALF.HI = data_02117bb0[((u8)e->timer >> 3) & 3];
+    e->z.HALF.HI = tama10_bobHeights[((u8)e->timer >> 3) & 3];
     if (VARS(Vars_Tama10Parent, parent)->parentState != 0xff) {
         return;
     }

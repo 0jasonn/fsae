@@ -34,26 +34,26 @@ void *SndList_GetEntry(void *owner, s32 index) {
     return entry;
 }
 
-// SndList_Clear: clears the list.
-void SndList_Clear(SndList *list) {
+// SndFader_Init: clears the list.
+void SndFader_Init(SndList *list) {
     list->last = 0;
     list->first = 0;
     list->capacity = 0;
     *(u32 *)&list->count = 0;
 }
 
-// SndList_Setup: sets the list up with the given last node and capacity. The first node is the position the list
+// SndFader_Set: sets the list up with the given last node and capacity. The first node is the position the list
 // has before the fields are written.
-void SndList_Setup(SndList *list, u8 *last, u32 capacity) {
-    list->first = SndList_GetCurrent(list);
+void SndFader_Set(SndList *list, u8 *last, u32 capacity) {
+    list->first = SndFader_Get(list);
     list->last = last;
     list->capacity = capacity;
     *(u32 *)&list->count = 0;
 }
 
-// SndList_GetCurrent: the node at the list's current position: last when the count has reached the capacity, otherwise the
+// SndFader_Get: the node at the list's current position: last when the count has reached the capacity, otherwise the
 // first node advanced by count / capacity of the span from first to last.
-u8 *SndList_GetCurrent(SndList *list) {
+u8 *SndFader_Get(SndList *list) {
     s32 count;
     s32 capacity;
     u8 *first;
@@ -67,8 +67,8 @@ u8 *SndList_GetCurrent(SndList *list) {
     return first + (count * ((s32)list->last - (s32)first)) / capacity;
 }
 
-// SndList_Advance: advances the count when it is below the capacity.
-void SndList_Advance(SndList *list) {
+// SndFader_Update: advances the count when it is below the capacity.
+void SndFader_Update(SndList *list) {
     s32 count;
 
     count = *(s32 *)&list->count;
@@ -77,8 +77,8 @@ void SndList_Advance(SndList *list) {
     }
 }
 
-// SndList_IsFull: returns 1 when the count has reached the capacity.
-s32 SndList_IsFull(SndList *list) {
+// SndFader_IsFinished: returns 1 when the count has reached the capacity.
+s32 SndFader_IsFinished(SndList *list) {
     return *(s32 *)&list->count >= (s32)list->capacity;
 }
 

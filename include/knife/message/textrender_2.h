@@ -10,4 +10,6 @@ void *Knife_Message_getCESObject_021770b4(void);
 void Knife_Message_TextRenderer_getPlayerName(Knife::Message::TextRenderer *self, s32 index, Knife::Message::Text *out);
 }
 
+extern const u16 textRenderer_emptyText[]; // empty string
+
 #endif

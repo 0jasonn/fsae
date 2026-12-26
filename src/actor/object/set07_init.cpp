@@ -19,7 +19,7 @@ void set07_init(Entity *e) {
     cell = (u16)(((e->x.HALF.HI - mapState.originX) >> 4) | ((e->y.HALF.HI - mapState.originY) >> 4 << 6));
     e->x.HALF.HI += offset;
     e->y.HALF.HI += offset;
-    e->hitbox = data_020d92a8[e->type];
+    e->hitbox = set07_hitboxes[e->type];
     if (e->type != 1) {
         InitAnimationForceUpdate(e, 0);
     } else {

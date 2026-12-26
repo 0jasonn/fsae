@@ -64,7 +64,7 @@ extern "C" void Slider_init(Slider *self, void *holder, void *owner, s32 value, 
     self->posY = y;
     self->sizeX = 0x100;
     self->sizeY = 0xc0;
-    self->unk_1c = value;
+    self->textSources = value;
     {
         u16 n = spec->count;
         self->step = n;

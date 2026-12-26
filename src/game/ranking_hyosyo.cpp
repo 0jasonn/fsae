@@ -30,7 +30,7 @@ void make_hyosyo(void) {
     u8 keyPlayer;
     u8 keyRank;
     u16 keyScore;
-    RankingEntry *rk = data_02171d00;
+    RankingEntry *rk = rankingEntries;
 
     for (i = 8; i < 0x10; i++) {
         vgroupSlots[i].state = 0xff;
@@ -160,7 +160,7 @@ void ranking_exit(void) {
         SetCgColor(0, 0);
         *(u8 **)((u8 *)rankingStepTable + 0x64) = (u8 *)KnifeApp_getInstance() + 0x44;
         screen = msgScreen;
-        MIi_CpuCopy32(data_02115298, screen, 0x38);
+        MIi_CpuCopy32(rankingMsgScreenTemplate, screen, 0x38);
         saveResult = Save4Swords(localPlayerIndex);
         if (saveResult == 0) {
             msgScreen[0x12] = 0x23;
@@ -216,7 +216,7 @@ void CalcRanking(void) {
     RankingEntry *rk;
 
     ranking_noop();
-    rk = data_02171d00; // local pointer: keeps the table address loads after the call
+    rk = rankingEntries; // local pointer: keeps the table address loads after the call
     for (i = 0; i < gameState.playerCount; i++) {
         rk[i].playerIndex = i;
         rk[i].rank = 0;
@@ -270,7 +270,7 @@ void CalcRanking(void) {
 }
 
 // Ranking table accessors. Address -> name:
-//   0x0205610c ranking_getKey (provisional, reads the sort key byte of entry 'index' of data_02171d00)
+//   0x0205610c ranking_getKey (provisional, reads the sort key byte of entry 'index' of rankingEntries)
 //   0x0205611c ranking_noop (provisional, empty function)
 
 u8 ranking_getKey(u8 index) {

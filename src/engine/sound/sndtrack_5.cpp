@@ -11,7 +11,7 @@ void SndTrack_UpdateAll(void) {
     s32 levelA;
 
     for (i = 0; i < 4; i++) {
-        track = (SndTrackPlay *)&data_02184920[i];
+        track = (SndTrackPlay *)&sndTrackTable[i];
         if (((s32)(track->flags << 31) >> 31) == 0) {
             continue;
         }
@@ -27,9 +27,9 @@ void SndTrack_UpdateAll(void) {
         if (((s32)(track->flags << 30) >> 31) == 0) {
             continue;
         }
-        SndList_Advance(&track->list);
-        levelA = data_020cd280[track->levelIndexA];
-        volume = data_020cd280[track->levelIndexB] + (data_020cd280[(s32)SndList_GetCurrent(&track->list) >> 8] - -levelA);
+        SndFader_Update(&track->list);
+        levelA = sndDecibelSquareTable[track->levelIndexA];
+        volume = sndDecibelSquareTable[track->levelIndexB] + (sndDecibelSquareTable[(s32)SndFader_Get(&track->list) >> 8] - -levelA);
         if (volume != track->lastVolume) {
             SndEntry_ApplyVolumes((SndEntry *)track, volume);
             track->lastVolume = volume;
@@ -37,7 +37,7 @@ void SndTrack_UpdateAll(void) {
         if (((s32)(track->flags << 28) >> 31) == 0) {
             continue;
         }
-        if (SndList_IsFull(&track->list) == 0) {
+        if (SndFader_IsFinished(&track->list) == 0) {
             continue;
         }
         ((void (*)(SndTrackPlay *))SndTrack_Finish)(track);

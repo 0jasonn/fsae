@@ -34,7 +34,7 @@ void tama11_throw_init(Entity *e) {
         e->spriteSettings.draw = 1;
         e->spriteSettings.tileHi = 3;
         InitAnimationForceUpdate(e, params[index * 4]);
-        if (gameState.unk_8e == 3 && e->subtimer == 0) {
+        if (gameState.themeNo == 3 && e->subtimer == 0) {
             e->spriteSettings.basePalette = 5;
             e->spriteSettings.palette = e->spriteSettings.basePalette;
         }

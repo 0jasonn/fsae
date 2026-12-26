@@ -22,18 +22,18 @@ typedef struct KnifeHudInterp {
 
 // Status-up marker (0x38 bytes, four at +0x80): two words, then an interpolation at +0x08
 typedef struct KnifeHudStatusUpMarker {
-    s32 unk_00;
-    s32 unk_04;
+    s32 kind;
+    s32 timer;
     KnifeHudInterp interp; // 0x08
 } KnifeHudStatusUpMarker;
 
 // Entry of the 16-entry record table at +0x178 (0x14 bytes)
 typedef struct KnifeHudRecord {
-    s32 unk_00; // 0xff ... set to -1 by finalize
-    s32 unk_04;
-    s32 unk_08;
-    s32 unk_0c;
-    s32 unk_10;
+    s32 glyphNo; // 0xff ... set to -1 by finalize
+    s32 x;
+    s32 y;
+    s32 speedY;
+    s32 delayTimer;
 } KnifeHudRecord;
 
 // HudManager with every field the functions of knife_hud_7.cpp and knife_hud_8.cpp use
@@ -43,12 +43,12 @@ typedef struct KnifeHudVars {
     u8 unk_05[3];
     s32 activePlayer;                        // 0x08: 0xff while no player is active
     KnifeHudInterp interp[2];                // 0x0c: two interpolations (0x30 each)
-    s32 field6c;                             // 0x6c: 0x199 after finalize
-    s32 field70[4];                          // 0x70: one value per player (0xff after finalize)
+    s32 interpStep;                             // 0x6c: 0x199 after finalize
+    s32 equipItems[4];                          // 0x70: one value per player (0xff after finalize)
     KnifeHudStatusUpMarker statusUp[4];      // 0x80
     s32 callAnim[4];                         // 0x160
-    s32 state170;                            // 0x170
-    s32 unk_174;
+    s32 gameOverState;                            // 0x170
+    s32 gameOverTimer;
     KnifeHudRecord records[16];              // 0x178
 } KnifeHudVars;
 

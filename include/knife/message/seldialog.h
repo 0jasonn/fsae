@@ -8,7 +8,7 @@
 typedef struct SelDialogCharTable {
     u32 v[16];
 } SelDialogCharTable;
-extern const SelDialogCharTable data_020de634;
+extern const SelDialogCharTable selectDialog_fillColorTable;
 
 extern "C" {
 u32 knife_GetFontStrWidth_04c2e0(s32 msgId, u8 flag, void *work);

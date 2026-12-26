@@ -37,7 +37,7 @@ public:
         u8 sortKey;     // 0x09: sort key of the room, largest first in roomSort
         u8 nameIndex;   // 0x0a: picks one of four name strings in getText
         u8 unk_0b;      // 0x0b
-        u8 unk_0c;      // 0x0c: set to 1 by addRoomPane
+        u8 isSeen;      // 0x0c: set to 1 by addRoomPane
         u8 unk_0d;
         u16 name[7];    // 0x0e: name of the room, 14 bytes
         u32 state;      // 0x1c: getNumOfRoom counts the leading rooms whose state is above 8
@@ -118,12 +118,12 @@ extern "C" BOOL Knife_Comm_WirelessManager_requestEndScan(void *manager);
 // Text render target of a pane (Knife::Message render target, only the fields the room drawing reads)
 typedef struct TextRenderTarget {
     u8 unk_00[0x24];
-    u8 *cellBase;     // 0x24: cell data, the cell of an entry is at cellBase + cellIndex * 8
+    u8 *oamBase;     // 0x24: cell data, the cell of an entry is at cellBase + cellIndex * 8
     u8 unk_28[0x2c - 0x28];
-    u32 unk_2c;       // 0x2c: passed to NNS_G2dArrangeOBJ2DRect on the stack
+    u32 charOffset;       // 0x2c: passed to NNS_G2dArrangeOBJ2DRect on the stack
     u8 unk_30[0x38 - 0x30];
-    u32 unk_38;       // 0x38: size arguments of NNS_G2dArrangeOBJ2DRect
-    u32 unk_3c;
+    u32 widthCells;       // 0x38: size arguments of NNS_G2dArrangeOBJ2DRect
+    u32 heightCells;
     u8 unk_40[0x44 - 0x40];
     u32 cellIndex;    // 0x44: index of the cell of the entry
 } TextRenderTarget;

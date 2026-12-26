@@ -51,5 +51,5 @@ void fileSelUIViewCtrl_addOamEntry_0ad9a4(FileSelUIViewCtrl *self, const void *e
     if ((s32)bottom < 0 || count <= 0) {
         return;
     }
-    OamRing_Push((OamRing *)self->unk_2540, (const OamRecord *)entries, (u16)count);
+    OamRing_Push((OamRing *)self->screenResources, (const OamRecord *)entries, (u16)count);
 }

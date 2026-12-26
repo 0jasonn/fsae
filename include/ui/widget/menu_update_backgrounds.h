@@ -4,8 +4,11 @@
 #include "engine/entity.h"
 #include "ui/widget/menu.h"
 
+typedef void (*MenuSpanCallback)(void *dst, s32 offset, s32 size);
+
 extern "C" {
-void func_020bd128(MenuWork *menu, s32 a);
+void Menu_UpdateBackgrounds(MenuWork *menu, s32 a);
+void MenuList_writeRows(void *owner, const s16 *pos, MenuSpanCallback writeSpan);
 }
 
 #endif

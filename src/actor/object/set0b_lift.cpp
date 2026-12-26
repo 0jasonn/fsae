@@ -15,5 +15,5 @@ void set0b_lift(Entity *e) {
 }
 
 void Set0c(Entity *e) {
-    data_020d8860[e->action](e);
+    set0c_actions[e->action](e);
 }

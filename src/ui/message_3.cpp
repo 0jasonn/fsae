@@ -1,6 +1,7 @@
 #include "engine/functions.h"
 #include "engine/entity.h"
 #include "global.h"
+#include "knife/message/knife_message.h"
 #include "ui/message.h"
 #include "types.h"
 #include "engine/message_request.h"
@@ -9,14 +10,13 @@
 //   MessageInitialize -> MessageInitialize
 //   TelopInitialize -> TelopInitialize
 
-extern u8 data_0217d350[];
 
 void MessageInitialize(void) {
     MemClearFast(&messageRequest, 0x18);
     MemClearFast(&messageBox, 0xe8);
     MemClearFast(data_0216efe0, 0x10);
     MemClearFast(data_0216eff0, 0x10);
-    MemClearFast(data_0217d350, 4);
+    MemClearFast(msgSelectState, 4);
     data_0216efbc[0] = 0;
 }
 

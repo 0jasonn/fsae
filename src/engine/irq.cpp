@@ -33,12 +33,12 @@ extern void OS_SetIrqFunction(u32 mask, void (*func)(void));
 
 // Track id from the game state
 void LoadTokiWave(void) {
-    m4aLoadWaveData(tokiWaveLockIds[gameState.unk_48]);
-    m4aLockWaveData(tokiWaveLockIds[gameState.unk_48]);
+    m4aLoadWaveData(tokiWaveLockIds[gameState.floorNo]);
+    m4aLockWaveData(tokiWaveLockIds[gameState.floorNo]);
 }
 
 void UnlockTokiWave(void) {
-    m4aUnlockWaveData(tokiWaveUnlockIds[gameState.unk_48]);
+    m4aUnlockWaveData(tokiWaveUnlockIds[gameState.floorNo]);
 }
 
 void Irq_InitVBlank(void) {

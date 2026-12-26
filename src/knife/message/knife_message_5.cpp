@@ -42,8 +42,8 @@ void Knife_Message_MessageTextRender_onReadColorTag(MessageTextRender *self, s32
     u8 index;
     u8 palette;
 
-    index = data_020de45c[colorType];
-    palette = data_020de470[index];
+    index = msgColorTypeIndexTable[colorType];
+    palette = msgColorPaletteTable[index];
     ((KnifeMsgSceneLayout *)self->sceneInfo)->colorReset = 0;
     Knife_Message_MessageTextRender_changePalette(self, palette);
 }

@@ -12,12 +12,12 @@
 
 // Main of em0e: runs the handler of the entity's type.
 void Em0e(Entity *e) {
-    data_020cfec8[e->type](e);
+    em0e_typeActions[e->type](e);
 }
 
 // State handler of the type 0 variant: runs the handler of the current action.
 void em0e_type0(Entity *e) {
-    data_020cfe94[e->action](e);
+    em0e_type0Actions[e->action](e);
 }
 
 // Hitbox pointers and the action tables of this actor (dsd names: em0e_template, em0e_type1_actions, ...)

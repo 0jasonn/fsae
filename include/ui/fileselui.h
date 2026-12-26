@@ -29,20 +29,20 @@ typedef struct FileSelUIViewCtrl {
     /* 434 */ basedUIView *rootView; // plain basedUIView (data_0217e61c), initialized by initialize
     /* 438 */ basedUIView *fileView; // the fileSelUIView (data_0217e684), root of the controller
     /* 43c */ UIObject uiObjects[0x60]; // one per file entry, 0x58 bytes each
-    /* 253c */ u8 unk_253c; // cleared by fileSelUIViewCtrl_initUIObject, saved by serialize
-    /* 253d */ u8 unk_253d; // saved by serialize
+    /* 253c */ u8 uiObjectCount; // cleared by fileSelUIViewCtrl_initUIObject, saved by serialize
+    /* 253d */ u8 selectedSlot; // saved by serialize
     /* 253e */ u8 pendingFlag; // bit 7: a request for ChangeSubTask, cleared by update
     /* 253f */ u8 unk_253f;
-    /* 2540 */ void *unk_2540; // object whose field at 0x1c is released by finalize
+    /* 2540 */ void *screenResources; // object whose field at 0x1c is released by finalize
     /* 2544 */ void *oamBuffer; // first argument of addOamUiObj, freed by finalize
-    /* 2548 */ u8 unk_2548[0x25a8 - 0x2548]; // embedded object, released by subTask_free_objinfo
+    /* 2548 */ u8 objInfo[0x25a8 - 0x2548]; // embedded object, released by subTask_free_objinfo
     /* 25a8 */ u16 oamCount; // number of OAM entries added so far
     /* 25aa */ u8 unk_25aa[2];
     /* 25ac */ FileSelSlot slotsA[4];
     /* 262c */ FileSelSlot slotsB[4];
-    /* 26ac */ void *unk_26ac;
-    /* 26b0 */ void *unk_26b0;
-    /* 26b4 */ void *unk_26b4;
+    /* 26ac */ void *bg1ScreenBuffer;
+    /* 26b0 */ void *bg2ScreenBuffer;
+    /* 26b4 */ void *bgCharBuffer;
 } FileSelUIViewCtrl;
 
 extern "C" {

@@ -117,22 +117,22 @@ static inline void PauseStart_Open(PauseState *state, u8 index) {
     state->count++;
     state->mode = 0x1e;
     state->resetFlag = 0;
-    state->unk_0a = 0;
+    state->selection = 0;
     if (index == localPlayerIndex) {
         if (KnifeApp_isWirelessMode(KnifeApp_getInstance())) {
             state->textId = 0x7d6;
-            state->unk_0a = 0;
+            state->selection = 0;
             state->unk_0c = 8;
         } else {
             state->textId = 0x9ca;
-            state->unk_0a = 0;
+            state->selection = 0;
             state->unk_0c = 7;
         }
-        pause_dialogDisp(pauseState.textId, pauseState.unk_0c, pauseState.unk_0a);
+        pause_dialogDisp(pauseState.textId, pauseState.unk_0c, pauseState.selection);
         messageRequest.unk_01[1] = (messageRequest.unk_01[1] & ~0x30) | 0x30;
         messageRequest.unk_01[1] = (messageRequest.unk_01[1] & ~0xc0) | 0x40;
-        messageRequest.unk_03 = (messageRequest.unk_03 & ~0x1f) | 7;
-        messageRequest.unk_04 = (messageRequest.unk_04 & ~0x1f) | 0xa;
+        messageRequest.originBits = (messageRequest.originBits & ~0x1f) | 7;
+        messageRequest.drawFlags = (messageRequest.drawFlags & ~0x1f) | 0xa;
         messageRequest.width = 0x10;
     } else {
         TelopRequest(0x83f7);

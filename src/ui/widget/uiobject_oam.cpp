@@ -23,7 +23,7 @@ u32 addOamUiObj(GXOamAttr *oam, u32 size, UIObject *obj) {
         GXOamAttr *entry = &oam[i];
         entry->attr2 = (entry->attr2 & ~0xc00) | (obj->active << 10);
     }
-    UiOamSizeTable table = data_020dea58;
+    UiOamSizeTable table = uiObject_oamSizeTable;
     const UiOamWord *first = (const UiOamWord *)oam;
     u32 index = first->shape * 4 + first->size;
     const UiOamSize *sizes = table.entry;

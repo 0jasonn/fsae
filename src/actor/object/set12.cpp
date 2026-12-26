@@ -45,8 +45,8 @@ void set12_init(Entity *e) {
     e->speed = (e->type2 + 1) << 6;
     VARS(Vars_Set12, e)->homeX = e->x.HALF.HI;
     VARS(Vars_Set12, e)->homeY = e->y.HALF.HI;
-    if (gameState.unk_01 >= 5) {
-        info = (const u8 *)bgmIndexTable[gameState.unk_01][gameState.unk_48].frame;
+    if (gameState.stageNo >= 5) {
+        info = (const u8 *)bgmIndexTable[gameState.stageNo][gameState.floorNo].frame;
         table = set12_vgroupIdsB;
         e->spriteSettings.basePalette = table[info[1] * 2 + 1];
         e->spriteSettings.palette = e->spriteSettings.basePalette;
@@ -54,7 +54,7 @@ void set12_init(Entity *e) {
     } else {
         info = (const u8 *)&gameState;
         table = set12_vgroupIdsA;
-        e->spriteSettings.basePalette = table[gameState.unk_01 * 2 + 1];
+        e->spriteSettings.basePalette = table[gameState.stageNo * 2 + 1];
         e->spriteSettings.palette = e->spriteSettings.basePalette;
         GetVGroup(e, table[info[1] * 2]);
     }

@@ -7,7 +7,7 @@
 // Actor fields of the Set36 family, file-local.
 typedef struct Vars_Set36 {
     /* 00 */ u8 unk_00[0x78];
-    /* 78 */ u8 unk_78;     // count of blinks left
+    /* 78 */ u8 repeatCount;     // count of blinks left
     /* 79 */ u8 unk_79;
     /* 7a */ u8 unk_7a;
     /* 7b */ u8 unk_7b;

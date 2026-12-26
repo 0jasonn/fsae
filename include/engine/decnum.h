@@ -5,7 +5,7 @@
 #include "types.h"
 
 typedef struct DecNum {
-    u16 unk_00;
+    u16 sign;
     s16 exponent;      // 0x02
     u8 count;          // 0x04: number of digits
     u8 digits[0x21];   // 0x05: digits, most significant first (0x26 bytes in all)

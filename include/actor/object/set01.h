@@ -11,12 +11,12 @@ typedef struct Vars_Set01 {
 #define VSET01(e) VARS(Vars_Set01, e)
 
 extern const EntityFunc set01_actions[]; // set01_actions, indexed by e->action
-extern const u8 data_020d410c[];          // indexed by e->type
-extern const u8 *const *const data_020f26dc[]; // indexed by data_020d410c[type], then gameState.itemLevel[timer], then random
+extern const u8 set01_dropTableByType[];          // indexed by e->type
+extern const u8 *const *const set01_dropTables[]; // indexed by set01_dropTableByType[type], then gameState.itemLevel[timer], then random
 
-extern const u8 data_020d88c4[];  // spawn table: 8 entries per row, indexed by timer parity and stage level
-extern const u8 data_021154f0[];  // 4 entries, z velocity (<< 12) of the spawned children
-extern const u16 data_020d8884[]; // (x, y) pairs for the child markers
+extern const u8 set01_bossDropTypes[];  // spawn table: 8 entries per row, indexed by timer parity and stage level
+extern const u8 set01_bossDropZVelocities[];  // 4 entries, z velocity (<< 12) of the spawned children
+extern const u16 set01_bossChildPositions[]; // (x, y) pairs for the child markers
 
 extern "C" {
 void set01_spawnRandom(Entity *e);

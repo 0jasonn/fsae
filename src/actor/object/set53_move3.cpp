@@ -160,7 +160,7 @@ void set53_move3(Entity *e) {
     }
     if (!(e->animationState & 1)) {
         piece = NULL;
-        switch ((u8)GetActTileRelativeToEntity(e, data_020db854[e->animationState], data_020db854[e->animationState + 1])) {
+        switch ((u8)GetActTileRelativeToEntity(e, set53_probeOffsets[e->animationState], set53_probeOffsets[e->animationState + 1])) {
         case 0x5d:
             if (!drifted) {
                 piece = GetSetWork(0x54, 0, 0);
@@ -183,11 +183,11 @@ void set53_move3(Entity *e) {
             break;
         }
         if (piece != NULL) {
-            piece->x.HALF.HI = e->x.HALF.HI + data_020db854[e->animationState];
-            piece->y.HALF.HI = e->y.HALF.HI + data_020db854[e->animationState + 1];
+            piece->x.HALF.HI = e->x.HALF.HI + set53_probeOffsets[e->animationState];
+            piece->y.HALF.HI = e->y.HALF.HI + set53_probeOffsets[e->animationState + 1];
         }
-        dx = data_020db854[e->animationState ^ 4];
-        dy = data_020db854[(e->animationState ^ 4) + 1];
+        dx = set53_probeOffsets[e->animationState ^ 4];
+        dy = set53_probeOffsets[(e->animationState ^ 4) + 1];
         switch ((u8)GetActTileRelativeToEntity(e, dx, dy)) {
         case 0x5e:
             piece = GetSetWork(0x54, 4, 0);
@@ -220,9 +220,9 @@ void set53_move3(Entity *e) {
         }
     }
     if (e->animationState & 0xfb) {
-        e->hitbox = data_020db85c;
+        e->hitbox = set53_hitboxHorizontal;
     } else {
-        e->hitbox = data_020db864;
+        e->hitbox = set53_hitboxVertical;
     }
     if (!(e->animationState & 1)) {
         if (e->animationState & 2) {
@@ -263,9 +263,9 @@ void set53_fall(Entity *e) {
     e->y.HALF.HI = v->savedY;
     e->animationState = v->savedDirection;
     if (e->animationState & 0xfb) {
-        e->hitbox = data_020db85c;
+        e->hitbox = set53_hitboxHorizontal;
     } else {
-        e->hitbox = data_020db864;
+        e->hitbox = set53_hitboxVertical;
     }
     v->speed = 0;
     v->cell = GetCellKindAtEntity(e);

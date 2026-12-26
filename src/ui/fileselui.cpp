@@ -19,7 +19,7 @@
 void fileSelUIViewCtrl_initUIObject(FileSelUIViewCtrl *self) {
     u32 i;
 
-    self->unk_253c = 0;
+    self->uiObjectCount = 0;
     MI_CpuFill8(self->uiObjects, 0, 0x2100);
     for (i = 0; i < 0x60; i++) {
         UIObject_init(&self->uiObjects[i], (u8)i);
@@ -75,29 +75,29 @@ void fileSelUIViewCtrl_initialize(FileSelUIViewCtrl *self) {
     objIndex = 0;
     self->pendingFlag = zero;
     self->oamBuffer = EL_GetGlobalAdr(0x200, 4);
-    self->unk_26b4 = EL_GetGlobalAdr(0x8000, 0x20);
+    self->bgCharBuffer = EL_GetGlobalAdr(0x8000, 0x20);
     fileSelUIViewCtrl_initUIObject(self);
     MI_CpuFill8(data_0217a2b8, zero, 0x80);
     MI_CpuFill8(self->slotsA, zero, 0x80);
     MI_CpuFill8(self->slotsB, zero, 0x80);
     fileSelUIViewCtrl_initVram(self);
     res = (u8 *)&screenResources;
-    self->unk_2540 = res;
-    initBgWithLoadVram((BGInfo *)((u8 *)self->unk_2540 + 0x9c), 1, 0x12, 0x13, -1, zero);
+    self->screenResources = res;
+    initBgWithLoadVram((BGInfo *)((u8 *)self->screenResources + 0x9c), 1, 0x12, 0x13, -1, zero);
     initBgCharWithLoadVram((BGInfo *)&self->slotsB[1], 1, 0x80000000, 0x2000, zero);
-    initBgWithLoadVram((BGInfo *)((u8 *)self->unk_2540 + 0xbc), 2, -1, -1, -1, zero);
-    initScrWithLoad((BGInfo *)((u8 *)self->unk_2540 + 0x9c), 1, 0x21);
-    initScrWithLoad((BGInfo *)((u8 *)self->unk_2540 + 0xbc), 2, 0x22);
-    self->unk_26ac = EL_GetGlobalAdr(*(u32 *)(*(u8 **)(res + 0xb0) + 8), 4);
-    self->unk_26b0 = EL_GetGlobalAdr(*(u32 *)(*(u8 **)(res + 0xd0) + 8), 4);
+    initBgWithLoadVram((BGInfo *)((u8 *)self->screenResources + 0xbc), 2, -1, -1, -1, zero);
+    initScrWithLoad((BGInfo *)((u8 *)self->screenResources + 0x9c), 1, 0x21);
+    initScrWithLoad((BGInfo *)((u8 *)self->screenResources + 0xbc), 2, 0x22);
+    self->bg1ScreenBuffer = EL_GetGlobalAdr(*(u32 *)(*(u8 **)(res + 0xb0) + 8), 4);
+    self->bg2ScreenBuffer = EL_GetGlobalAdr(*(u32 *)(*(u8 **)(res + 0xd0) + 8), 4);
     initScrWithLoad((BGInfo *)&self->slotsA[1], 1, 0x80000005);
     initScrWithLoad((BGInfo *)&self->slotsA[2], 2, 0x29);
     dispcnt = (u32 *)0x04001000;
     *dispcnt &= 0xffcfffef;
     initObjWithLoadVram((ObjLoadBlock *)screenObjInfo, 0x80000002, -1, 0x1f, 0x1f4);
     initCellAnimation(screenObjInfo, 0x1d, 0x1e);
-    initObjWithLoadVram((ObjLoadBlock *)self->unk_2548, 0x17, 0x2000, -1, 0);
-    initCellAnimation(self->unk_2548, 0x1b, 0x1c);
+    initObjWithLoadVram((ObjLoadBlock *)self->objInfo, 0x17, 0x2000, -1, 0);
+    initCellAnimation(self->objInfo, 0x1b, 0x1c);
     *dispcnt = (*dispcnt & ~0x1f00) | 0x1900;
     // one pointer to the shared object block serves both calls and the second loop below
     u8 *sharedCells = screenObjInfo;
@@ -105,18 +105,18 @@ void fileSelUIViewCtrl_initialize(FileSelUIViewCtrl *self) {
     Slots_ClearThreeAt8((void *)((u32)sharedCells + 0x4c));
     ClearCellDrawn();
     for (i = zero; i < 3; i++) {
-        setupCellObject(getObject(self->uiObjects, objIndex), zero, self->unk_2548);
+        setupCellObject(getObject(self->uiObjects, objIndex), zero, self->objInfo);
         objIndex++;
-        self->unk_253c++;
+        self->uiObjectCount++;
     }
     for (j = zero; j < 0x33; j++) {
         setupCellObject(getObject(self->uiObjects, objIndex), idTable.id[j], sharedCells);
         objIndex++;
-        self->unk_253c++;
+        self->uiObjectCount++;
     }
     for (k = 0; k < 4; k++) {
         self->uiObjects[(u8)(k + 0x36)].unk_02[0] = (u8)k + 1;
-        self->unk_253c++;
+        self->uiObjectCount++;
     }
     *(u32 *)(data_0217f6f0 + 0x808) = 0x40000;
     Knife_Message_setPendingPtr(0xde);
@@ -133,7 +133,7 @@ void fileSelUIViewCtrl_initialize(FileSelUIViewCtrl *self) {
     }
     basedUIView_setRootView(&self->base, self->fileView);
     self->unk_430 = (u8 *)&self->base.stackIndex + 1;
-    data_021348fc = 0;
+    itemget_shownMessageBits = 0;
 }
 
 #pragma use_simple_stdpnew reset

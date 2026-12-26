@@ -19,7 +19,7 @@ s32 convertToFullWidth(s32 character) {
     }
     if (character >= 0x20) {
         index = character - 0x20;
-        return data_020dd9d4[index];
+        return fullWidthFormTable[index];
     }
     return character;
 }

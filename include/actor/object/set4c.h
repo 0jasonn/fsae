@@ -12,9 +12,9 @@ typedef struct Vars_Set4c {
     /* 7e */ u16 timer;        // countdown of the wait state
 } Vars_Set4c;
 
-extern const EntityFunc data_020d8db0[]; // state table indexed by e->action
-extern const u16 data_020d8dbc[];        // (active, rest) frame counts per low nibble of type2
-extern const void *const data_020d8dc8[]; // hitbox per type
+extern const EntityFunc set4c_actions[]; // state table indexed by e->action
+extern const u16 set4c_frameCounts[];        // (active, rest) frame counts per low nibble of type2
+extern const void *const set4c_hitboxes[]; // hitbox per type
 
 void Set4c(Entity *e);       // 0x0205e3b8
 void set4c_init(Entity *e);  // 0x0205e3d4

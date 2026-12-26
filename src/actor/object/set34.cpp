@@ -24,7 +24,7 @@ void set34_init(Entity *e) {
     BG_BUFF_ *bg;
 
     e->statusFlags |= 0x10;
-    e->hitbox = data_020da940[e->type];
+    e->hitbox = set34_hitboxes[e->type];
     v->cellIndex = MAP_CELL_INDEX(e->x.HALF.HI - e->type * 8, e->y.HALF.HI - e->type * 8);
     bg = (BG_BUFF_ *)GetBgBuffAdrs(e->layer);
     v->cellMode = bg->attr[v->cellIndex];

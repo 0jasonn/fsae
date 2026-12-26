@@ -33,7 +33,7 @@ typedef struct DISP_CTRL_ {
     /* 5e */ u16 win1V;      // WIN1V (guess)
     /* 60 */ u16 winIn;      // WININ
     /* 62 */ u16 winOut;     // WINOUT
-    /* 64 */ u16 unk_64;     // MOSAIC slot (guess)
+    /* 64 */ u16 mosaic;     // MOSAIC slot (guess)
     /* 66 */ u16 blendCnt;   // BLDCNT
     /* 68 */ u16 blendAlpha; // BLDALPHA (EVA | EVB << 8)
     /* 6a */ u16 blendY;     // BLDY, 0..0x10 (brightness fade)

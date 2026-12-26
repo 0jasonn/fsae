@@ -10,7 +10,7 @@ void em31_init(Entity *e) {
     e->spriteSettings.draw = 1;
     e->groundFxOffsetY = 4;
     e->z.HALF.HI = -2;
-    e->hitbox = data_020d35f4;
+    e->hitbox = em31_hitbox;
     if (e->type != 0) {
         e->spriteSettings.shadowType = 1;
     }
@@ -20,7 +20,7 @@ void em31_init(Entity *e) {
         e->direction = CalculateDirectionTo(e->x.HALF.HI, e->y.HALF.HI, (first & 0x1f) + 0x1d8, (second & 0x1f) + 0x1e8);
     }
     if (e->speed == 0) {
-        e->speed = data_020d35ec[Random() & 3];
+        e->speed = em31_speeds[Random() & 3];
     }
     Enemy_StartScript(e);
     if (e->direction & 0xf) {

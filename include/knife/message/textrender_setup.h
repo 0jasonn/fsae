@@ -11,9 +11,9 @@ typedef struct TextRenderMsgScrn {
     u8 unk_08[8];
     u16 charInfo;       // 0x10: bits 0 to 9 first character, bits 12 and up palette
     u8 unk_12[3];
-    u8 unk_15;          // 0x15
+    u8 centered;          // 0x15
     u8 unk_16[2];
-    u8 unk_18;          // 0x18
+    u8 colorMapIndex;          // 0x18
     u8 palette;         // 0x19
     u8 unk_1a;
     u8 widthPx;         // 0x1b

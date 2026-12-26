@@ -189,7 +189,7 @@ void kenhikari_init(Entity *e) {
     VARS(Vars_Kenhikari, e)->moveCounter = 0;
     VARS(Vars_Kenhikari, e)->angleA = 0;
     VARS(Vars_Kenhikari, e)->angleB = 0;
-    VARS(Vars_Kenhikari, e)->unk_6a = 0;
+    VARS(Vars_Kenhikari, e)->angleC = 0;
     VARS(Vars_Kenhikari, e)->phase = 0;
     InitAnimationForceUpdate(e, e->type2 + 4);
 }
@@ -257,10 +257,10 @@ void kenhikari_move(Entity *e) {
         v->angleA = 0x8000;
     }
     v->angleB += (u16)_s32_div_f(0x10000, e->subtimer);
-    v->unk_6a += (u16)_s32_div_f(0x20000, e->subtimer);
+    v->angleC += (u16)_s32_div_f(0x20000, e->subtimer);
     e->timer--;
     if (e->timer == 0) {
         v->angleB = 0;
-        v->unk_6a = 0;
+        v->angleC = 0;
     }
 }

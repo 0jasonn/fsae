@@ -8,10 +8,10 @@
 
 // Item of a list of children (0x18 bytes).
 typedef struct CtrlRingItem {
-    void *unk_00;
+    void *pageName;
     void *first;      // 0x04: first child, which starts with a u16 status
-    void *unk_08;
-    void **unk_0c;
+    void *heading;
+    void **subPageNames;
     void **children;  // 0x10
     u16 count;        // 0x14
 } CtrlRingItem;

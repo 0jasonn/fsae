@@ -48,7 +48,7 @@ void set53_move2(Entity *e) {
         if (rider != NULL) {
             if (playerWork[rider->type].jumpStatus != 0) {
                 if (playerWork[rider->type].jumpStatus & 0x80) {
-                    int target = e->x.HALF.HI + data_020db878[e->animationState][i];
+                    int target = e->x.HALF.HI + set53_riderXOffsets[e->animationState][i];
                     if (rider->x.HALF.HI != target) {
                         if (rider->x.HALF.HI > target) {
                             rider->x.HALF.HI--;
@@ -56,7 +56,7 @@ void set53_move2(Entity *e) {
                             rider->x.HALF.HI++;
                         }
                     }
-                    target = e->y.HALF.HI + data_020db888[e->animationState][i];
+                    target = e->y.HALF.HI + set53_riderYOffsets[e->animationState][i];
                     if (rider->y.HALF.HI != target) {
                         if (rider->y.HALF.HI > target) {
                             rider->y.HALF.HI--;
@@ -71,8 +71,8 @@ void set53_move2(Entity *e) {
                     facing ^= 4;
                 }
                 if ((playerWork[rider->type].inputDirection & 0x80) || playerWork[rider->type].inputDirection == facing << 2) {
-                    rider->x.HALF.HI = e->x.HALF.HI + data_020db878[e->animationState][i];
-                    rider->y.HALF.HI = e->y.HALF.HI + data_020db888[e->animationState][i];
+                    rider->x.HALF.HI = e->x.HALF.HI + set53_riderXOffsets[e->animationState][i];
+                    rider->y.HALF.HI = e->y.HALF.HI + set53_riderYOffsets[e->animationState][i];
                     rider->animationState = facing;
                     playerWork[rider->type].itemsBlocked = 0x80;
                 } else {
@@ -122,5 +122,5 @@ void set53_move2(Entity *e) {
         rider = v->rider1;
         rowFlag = &e->parent->subtimer;
     }
-    e->frameIndex = data_020db8cc[e->animationState][1];
+    e->frameIndex = set53_rowFrames[e->animationState][1];
 }

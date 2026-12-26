@@ -20,7 +20,7 @@ void TextTokenizer::onReadNewLine(void) {
         poolUsed += 4;
         token = top - 4;
         if (token != NULL) {
-            *(void **)token = data_0211ae1c;
+            *(void **)token = Knife_Message_NewLineToken_vtable;
         }
         ok = 1;
         tokens[tokenCount] = (Token *)token;

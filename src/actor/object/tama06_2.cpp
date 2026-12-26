@@ -8,7 +8,7 @@
 
 // tama06_type1, 0x0207f120. Runs the action of the current state.
 void tama06_type1(Entity *e) {
-    data_020dce04[e->action](e);
+    tama06_type1Actions[e->action](e);
 }
 
 // tama06_type1_init, 0x0207f13c. Starts action 1 with z -4 and the sprite priority 3, then moves the piece.
@@ -27,17 +27,17 @@ void tama06_type1_move(Entity *e) {
     Entity *parent;
     parent = e->parent;
     if (parent->action != 4) {
-        e->x.HALF.HI = parent->x.HALF.HI + data_020dce74[parent->frame + parent->animationState * 8];
-        e->y.HALF.HI = parent->y.HALF.HI + data_020dce74[parent->frame + parent->animationState * 8 + 1];
+        e->x.HALF.HI = parent->x.HALF.HI + tama06_type1Offsets[parent->frame + parent->animationState * 8];
+        e->y.HALF.HI = parent->y.HALF.HI + tama06_type1Offsets[parent->frame + parent->animationState * 8 + 1];
     } else {
-        e->x.HALF.HI = parent->x.HALF.HI + data_020dce3c[parent->animationState * 6 + (parent->frame & 0xf)];
-        e->y.HALF.HI = parent->y.HALF.HI + data_020dce3c[parent->animationState * 6 + (parent->frame & 0xf) + 1];
+        e->x.HALF.HI = parent->x.HALF.HI + tama06_type1ActionOffsets[parent->animationState * 6 + (parent->frame & 0xf)];
+        e->y.HALF.HI = parent->y.HALF.HI + tama06_type1ActionOffsets[parent->animationState * 6 + (parent->frame & 0xf) + 1];
     }
 }
 
 // tama06_type2, 0x0207f230. Runs the action of the current state.
 void tama06_type2(Entity *e) {
-    data_020dce14[e->action](e);
+    tama06_type2Actions[e->action](e);
 }
 
 // tama06_type2_init, 0x0207f24c. Same start as tama06_type1_init, then moves the piece as a type 2.
@@ -79,7 +79,7 @@ void tama06_type2_move(Entity *e) {
 // type0PosSet, 0x0207f31c. Places the piece at the parent's position moved by the direction's scale and sine/cosine.
 void type0PosSet(Entity *e) {
     s32 scale;
-    scale = data_020dce54[e->direction];
+    scale = tama06_radiusByDirection[e->direction];
     e->x.HALF.HI = e->parent->x.HALF.HI + ((scale * trigTable[e->direction * 8]) >> 8);
     e->y.HALF.HI = e->parent->y.HALF.HI - 8 - ((scale * trigTable[e->direction * 8 + 0x40]) >> 8);
 }
@@ -93,7 +93,7 @@ void type0PosSetR(Entity *e, u8 radius) {
     s32 product;
     s8 scaledRadius;
 
-    scale = data_020dce54[e->direction];
+    scale = tama06_radiusByDirection[e->direction];
     product = scale * radius;
     scaledRadius = product / 16;
     e->x.HALF.HI = e->parent->x.HALF.HI + ((scaledRadius * trigTable[e->direction * 8]) >> 8);
@@ -102,8 +102,8 @@ void type0PosSetR(Entity *e, u8 radius) {
 
 // type0WaitPosSet, 0x0207f3f0. Places the piece at the parent's position plus the offset of its animation.
 void type0WaitPosSet(Entity *e) {
-    e->x.HALF.HI = e->parent->x.HALF.HI + data_020dce0c[e->parent->animationState * 2];
-    e->y.HALF.HI = e->parent->y.HALF.HI + data_020dce0c[e->parent->animationState * 2 + 1];
+    e->x.HALF.HI = e->parent->x.HALF.HI + tama06_waitOffsets[e->parent->animationState * 2];
+    e->y.HALF.HI = e->parent->y.HALF.HI + tama06_waitOffsets[e->parent->animationState * 2 + 1];
 }
 
 // type0AttackPosSet, 0x0207f434. Moves the piece by how far the parent moved since the last call, then saves the

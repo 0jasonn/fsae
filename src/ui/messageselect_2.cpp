@@ -13,7 +13,7 @@
 typedef struct KnifeSelectMenu {
     u8 state;      // 0x00: 0 idle, 1 counting down, 2 waiting for a key, 3 choice made
     u8 unk_01;
-    u8 unk_02;     // 0x02: count-down of state 1
+    u8 delayTimer;     // 0x02: count-down of state 1
     u8 count;      // 0x03: number of entries
     s8 selected;   // 0x04: selected entry
     u8 unk_05;
@@ -40,8 +40,8 @@ void Knife_Message_MessageSelect_update(void *self) {
     case 0:
         return;
     case 1:
-        menu->unk_02--;
-        if (menu->unk_02 == 0) {
+        menu->delayTimer--;
+        if (menu->delayTimer == 0) {
             menu->state = 2;
         }
         break;

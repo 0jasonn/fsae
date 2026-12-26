@@ -157,8 +157,8 @@ void ranking_init(void) {
     MemClearFast(&effectState, 0x28);
     ranking_noop();
     soundReqBlocked = 0;
-    if (gameState.unk_01 == 5) {
-        gameState.unk_8e = 0;
+    if (gameState.stageNo == 5) {
+        gameState.themeNo = 0;
         CgLoad(2);
     }
     CgLoad(0x14);

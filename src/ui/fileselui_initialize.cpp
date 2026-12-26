@@ -29,18 +29,18 @@ void fileSelUIView_initialize(FileSelUIView *self) {
         data_0217e2d4.fileSelectMode |= 1;
     }
     basedUIView_initialize(&self->base);
-    self->objA = &data_0217e2d4.fileSelectBase;
-    self->objB = &data_0217e434;
-    self->objC = &data_0217e384;
-    self->base.unk_04 = 0;
-    self->objA->vfunc0();
-    self->objB->vfunc0();
-    self->objC->vfunc0();
-    self->flag40 = multiSioSelect.index;
-    self->flag41 = 0;
-    self->value48 = 0;
-    self->flag43 = 0;
+    self->baseView = &data_0217e2d4.fileSelectBase;
+    self->modeSelView = &data_0217e434;
+    self->nameEntryView = &data_0217e384;
+    self->base.viewId = 0;
+    self->baseView->vfunc0();
+    self->modeSelView->vfunc0();
+    self->nameEntryView->vfunc0();
+    self->cursor = multiSioSelect.index;
+    self->state = 0;
+    self->savedStateCount = 0;
+    self->needsRedraw = 0;
     SoundReq(0x193);
     fsLoadFiles();
-    basedUIView_setRootView(&self->base, self->objA);
+    basedUIView_setRootView(&self->base, self->baseView);
 }

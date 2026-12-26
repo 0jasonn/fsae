@@ -13,7 +13,7 @@ typedef struct Vars_Set08 {
 } Vars_Set08;
 
 #include "engine/map_state.h"
-extern const EntityFunc data_020d92c0[]; // indexed by e->action
+extern const EntityFunc set08_actions[]; // indexed by e->action
 #include "engine/em12_type_masks.h"
 #include "actor/object/door.h"
 
@@ -22,7 +22,7 @@ void rewHalf(Entity *e);
 void set6b_rewDoor(Entity *e);
 
 void Set08(Entity *e) {
-    data_020d92c0[e->action](e);
+    set08_actions[e->action](e);
 }
 
 void set08_init(Entity *e) {
@@ -83,7 +83,7 @@ void srchDoor(Entity *e) {
     }
     cell = VARS(Vars_Door, e)->cell;
     step = cellDeltaTable[kind];
-    entry = &data_020d9324[kind];
+    entry = &door_searchCellKinds[kind];
     cell += step * 3;
     for (i = 0; i < 8; i++) {
         int found = GetCellKind(cell, e->layer);

@@ -12,7 +12,7 @@ typedef union Em12Word70 {
         u8 flag;   // set and cleared by em12_move / em12_return
         u8 inArea; // 0xff while a player stands inside the area box
         u8 walkState; // bit flags set by igoalWalk
-        u8 unk_73;
+        u8 resumeDirection;
     } b;
 } Em12Word70;
 
@@ -36,7 +36,7 @@ typedef struct Vars_Em12 {
 extern const u8 em12_hitbox[];
 extern const s8 em12_kemuriOffsets[];
 extern const s8 em12_walkOffsets[];
-extern const u16 data_020d2144[];
+extern const u16 em12_avoidCellKinds[];
 extern u16 playerKeysPrev[4];
 extern const u8 em12_colorByPlayer[];
 

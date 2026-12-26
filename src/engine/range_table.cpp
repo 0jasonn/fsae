@@ -6,7 +6,7 @@
 typedef struct RangeEntry {
     u32 start;
     u32 lenFlags;
-    u32 unk_08;
+    u32 data;
 } RangeEntry;
 
 extern "C" void *RangeTable_Find(RangeEntry *table, s32 count, u32 key);

@@ -5,7 +5,7 @@
 #include "ui/widget/menu.h"
 
 extern "C" {
-s32 func_020be5a4(MenuList *list, s32 delta);
+s32 MenuList_scrollBy(MenuList *list, s32 delta);
 }
 
 #endif

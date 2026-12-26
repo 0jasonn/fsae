@@ -5,10 +5,10 @@
 //   0x0205e18c Set4a (original name), 0x0205e1a8 set4a_init
 //   (set4a_init at 0x0205e1a8 is in scratch/agentF/nonmatching; set4a_move at 0x0205e204 is in the next unit)
 
-extern const EntityFunc data_020d8d08[]; // state table indexed by e->action
+extern const EntityFunc set4a_actions[]; // state table indexed by e->action
 
 void Set4a(Entity *e) {
-    data_020d8d08[e->action](e);
+    set4a_actions[e->action](e);
 }
 
 // Set4a actor (module set4a), third unit: set4a_init (0x0205e1a8), between Set4a and set4a_move.
@@ -27,13 +27,13 @@ void set4a_init(Entity *e) {
 //   0x0205e204 set4a_move (original name)
 //   (set4a_init at 0x0205e1a8 is in scratch/agentF/nonmatching)
 
-extern const s8 data_020d8d00[]; // (dx, dy) pairs for the four directions, indexed by animation state
+extern const s8 set4a_probeOffsets[]; // (dx, dy) pairs for the four directions, indexed by animation state
 #include "engine/frame_counter.h"
 
 void set4a_move(Entity *e) {
     s32 hitResult;
 
-    hitResult = GetCollisionDataRelativeToEntity(e, data_020d8d00[e->animationState], data_020d8d00[e->animationState + 1]);
+    hitResult = GetCollisionDataRelativeToEntity(e, set4a_probeOffsets[e->animationState], set4a_probeOffsets[e->animationState + 1]);
     if (hitResult != 0 && (u32)hitResult < 0x20) {
         PutObjWork(e);
         return;

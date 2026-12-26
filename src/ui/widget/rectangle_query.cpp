@@ -1,5 +1,5 @@
 #include "ui/widget/rectangle_query.h"
-extern "C" WindowExtents func_020b6430(Pane *self, u8 count, PaneItem *parts) {
+extern "C" WindowExtents Window_calcFrameExtents(Pane *self, u8 count, PaneItem *parts) {
     WindowExtents result = {0, 0, 0, 0};
     switch (count) {
     case 1: {

@@ -7,10 +7,10 @@
 
 // Item of a list of children (0x18 bytes, the same record as RectItem in ui/widget/rect_item.h)
 typedef struct CtrlItem {
-    void *unk_00;      // 0x00
+    void *pageName;      // 0x00
     void *first;       // 0x04: first child, which starts with a u16 status
-    void *unk_08;      // 0x08
-    void **unk_0c;     // 0x0c
+    void *heading;      // 0x08
+    void **subPageNames;     // 0x0c
     void **children;   // 0x10
     u16 count;         // 0x14
 } CtrlItem;

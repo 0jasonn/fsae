@@ -16,19 +16,19 @@ void Knife_palletChange(KNIFE_MSGSYS *msg, u8 value) {
     if ((msg->palletBits & 0x30) != (value & 0x70)) {
         renderer = REND(msg);
         msg->palletBits = value & 0x3f;
-        if (renderer->offsetX - msg->unk_d9 > 0) {
+        if (renderer->offsetX - msg->isCharDrawn > 0) {
             renderer->offsetX = (renderer->offsetX + 7) & 0xf8;
         }
     } else {
         msg->palletBits = value & 0x3f;
     }
-    msg->unk_2b[0] = value & 0xf;
+    msg->textColor[0] = value & 0xf;
     column = REND(msg)->offsetX / 8;
     count = 0x1e - column;
     if (msg->openMode == 2) {
         cells = &msg->cellRows[0][column];
     } else {
-        cells = &msg->cellRows[msg->unk_e1[0] << 1][column];
+        cells = &msg->cellRows[msg->lineIndex[0] << 1][column];
     }
     if (count < 0) {
         count = 0;

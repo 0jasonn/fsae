@@ -21,7 +21,7 @@ void *Knife_Message_TextTokenizer_ctor_08e3b4(void *self) {
     u8 *tokenizer;
 
     tokenizer = (u8 *)self;
-    *(void **)tokenizer = data_0211af7c;
+    *(void **)tokenizer = Knife_Message_TextTokenizer_vtable;
     Knife_Message_KMsgFileReader_dtor_KMsgFileReader_08e1a4((Knife::Message::KMsgFileReader *)(tokenizer + 0x4));
     *(u32 *)(tokenizer + 0x14) = 0;
     *(u32 *)(tokenizer + 0x18) = 0;

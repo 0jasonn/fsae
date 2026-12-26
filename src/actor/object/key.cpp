@@ -5,7 +5,6 @@
 extern EntityFunc plateTable[];        // plateTable
 extern EntityFunc kumo0Table[];        // kumo0Table
 extern EntityFunc keyKazanTable[];     // keyKazanTable
-extern s16 data_02115c78[];           // shared with door_silver_init, [type][3] flat
 extern s16 kumo0InitTable[];          // kumo0InitTable, [type][3] flat
 extern const u8 key_frameIndexByType[];         // key_frameIndexByType, indexed by type2
 extern u8 keyInitBankTable[];          // keyInitBankTable, indexed by type2
@@ -27,7 +26,7 @@ void key_silver(Entity *e) {
     e->spriteSettings.draw = 2;
     e->spriteSettings.oamPriority = 0;
     e->spriteSettings.drawList = 1;
-    pos = data_02115c78 + e->type * 3;
+    pos = key_initTable + e->type * 3;
     e->x.HALF.HI = pos[0];
     e->y.HALF.HI = pos[1];
     e->frameIndex = pos[2];
@@ -48,7 +47,7 @@ void key_plate_init(Entity *e) {
     e->spriteSettings.oamPriority = 0;
     e->spriteSettings.drawList = 0;
     e->spriteSettings.draw = 2;
-    pos = data_02115c78 + e->type * 3;
+    pos = key_initTable + e->type * 3;
     e->x.HALF.HI = pos[0];
     e->y.HALF.HI = pos[1];
     e->frameIndex = pos[2];

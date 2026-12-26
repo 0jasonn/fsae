@@ -10,8 +10,8 @@
 namespace Knife {
 namespace Message {
 
-extern "C" u8 data_021249ac[]; // vtable of TextRenderer
-extern "C" u8 data_02124a0c[]; // vtable of the second base
+extern "C" u8 Knife_Message_TextRenderer_vtable[]; // vtable of TextRenderer
+extern "C" u8 Knife_Message_TextRenderer_analyzerVtable[]; // vtable of the second base
 extern "C" void *Knife_Message_TextTokenizer_ctor_08e3b4(void *self);
 extern "C" void *Knife_Message_TextTokenizer_dtor_TextTokenizer_08e3f8(void *self);
 extern "C" void Knife_Message_TextTokenizer_finalize(void *self);
@@ -37,10 +37,10 @@ void *TextRenderer::getToken(s32 index) const {
 
 // TextRenderer::resetContext() (0x020a536c): clears the counters of the current context
 void TextRenderer::resetContext(void) {
-    unk_a4 = 0;
-    unk_b4 = 0;
-    unk_b0 = 0;
-    unk_b8 = 0;
+    currentLine = 0;
+    posY = 0;
+    posX = 0;
+    colorIndex = 0;
 }
 
 }

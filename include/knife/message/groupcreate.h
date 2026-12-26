@@ -11,20 +11,20 @@
 #include "game/clamp_api.h"
 #include "game/keyread.h"
 
-// The two OAM entry indices per list row of groupCreateUIView_update (rodata data_020de77c): [row][selected ? 0 : 1]
+// The two OAM entry indices per list row of groupCreateUIView_update (rodata groupCreate_oamRowTable): [row][selected ? 0 : 1]
 typedef struct GroupCreateOamRows {
     u8 index[2][2];
 } GroupCreateOamRows;
 
-// Screen position of the cursor for each choice (rodata data_020de8ac, 8 bytes per choice)
+// Screen position of the cursor for each choice (rodata groupCreate_cursorPosTable, 8 bytes per choice)
 typedef struct GroupCreateCursorPos {
     s32 x;
     s32 y;
 } GroupCreateCursorPos;
 
-extern const GroupCreateOamRows data_020de77c;
-extern const GroupCreateCursorPos data_020de8ac[];
-extern const s32 data_020de854[]; // position of the wait dialog object (x, y in pixels)
+extern const GroupCreateOamRows groupCreate_oamRowTable;
+extern const GroupCreateCursorPos groupCreate_cursorPosTable[];
+extern const s32 uiWaitDialog_position[]; // position of the wait dialog object (x, y in pixels)
 
 extern u32 opTitleState;
 #include "engine/effect_state.h"

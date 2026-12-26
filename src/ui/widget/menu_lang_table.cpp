@@ -29,9 +29,9 @@ static inline u32 LangBlock_getTag(const s8 *tag) {
     return (tag[0] << 24) | (tag[1] << 16) | (tag[2] << 8) | tag[3];
 }
 
-// func_020bf09c(out, name, source) (0x020bf09c): finds the 'mtl1' block of the 'NTLI' file of that name (version 2.0)
+// Menu_FindLangTable(out, name, source) (0x020bf09c): finds the 'mtl1' block of the 'NTLI' file of that name (version 2.0)
 // and returns its table; 0 when the file or the block is missing
-s32 func_020bf09c(void *out, void *name, void *source) {
+s32 Menu_FindLangTable(void *out, void *name, void *source) {
     NTFileHeader *header;
     LangBlock *block;
     s32 i;
@@ -40,7 +40,7 @@ s32 func_020bf09c(void *out, void *name, void *source) {
     if (header == NULL) {
         return 0;
     }
-    if (func_020b7378(header, 0x4e544c49) == FALSE) {
+    if (NTFileHeader_check(header, 0x4e544c49) == FALSE) {
         return 0;
     }
     {

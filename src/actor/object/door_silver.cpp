@@ -4,6 +4,7 @@
 #include "engine/effect_state.h"
 #include "actor/object/door_silver.h"
 #include "actor/object/zeldafade.h"
+#include "actor/object/key.h"
 
 // Silver door actor (module door_silver), 0x02069270 .. 0x0206942c. Address -> name:
 //   0x02069270 Set31 (per-type dispatch), 0x0206928c door_silver (action dispatch)
@@ -11,8 +12,7 @@
 //   0x020693fc door_silver_fade
 
 // Start positions of the silver doors: three s16 per door type (x, y, value stored in frameIndex). Shared with key.cpp.
-extern s16 data_02115c78[];
-extern const u8 data_02115be2[]; // (x, y) pairs indexed by type2
+extern const u8 door_silver_positions[]; // (x, y) pairs indexed by type2
 extern EntityFunc set31TypeTable[];
 extern EntityFunc doorSilverTable[];
 
@@ -31,7 +31,7 @@ void door_silver_init(Entity *e) {
     e->spriteSettings.oamPriority = 2;
     e->spriteSettings.drawList = 2;
     e->spriteSettings.draw = 2;
-    s16 *row = &data_02115c78[e->type * 3];
+    s16 *row = &key_initTable[e->type * 3];
     e->x.HALF.HI = row[0];
     e->y.HALF.HI = row[1];
     e->frameIndex = row[2];
@@ -63,8 +63,8 @@ void door_silver_vanish(Entity *e) {
     e->action++;
     *(u32 *)&e->spriteSettings &= ~0xc00;
     e->spriteSettings.draw = 0;
-    e->x.HALF.HI = data_02115be2[e->type2 * 2];
-    e->y.HALF.HI = data_02115be2[e->type2 * 2 + 1];
+    e->x.HALF.HI = door_silver_positions[e->type2 * 2];
+    e->y.HALF.HI = door_silver_positions[e->type2 * 2 + 1];
     effectState.progress = 4;
 }
 

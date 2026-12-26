@@ -27,11 +27,11 @@ void set59_init(Entity *e) {
     e->spriteSettings.drawList = 0;
     rank = RankCheck();
     if (rank == 3) {
-        rank = (u8)(rank + gameState.unk_01);
+        rank = (u8)(rank + gameState.stageNo);
     }
     e->spriteSettings.basePalette = GetObjColor((u8)set59_colorTable[rank]);
     e->spriteSettings.palette = e->spriteSettings.basePalette;
-    InitAnimationForceUpdate(e, gameState.unk_01);
+    InitAnimationForceUpdate(e, gameState.stageNo);
 }
 
 void set59_move(Entity *e) {

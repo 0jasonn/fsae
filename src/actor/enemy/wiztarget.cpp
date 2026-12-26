@@ -7,7 +7,7 @@
 // Functions in this file (module wiz, the Wizzrobe target choice):
 //   WizGetTarget (0x0203ca40)
 
-extern const u8 data_020d2400[]; // three rows of eight choices (one row per player count), indexed by (count - 1) * 8
+extern const u8 wiz_targetChoices[]; // three rows of eight choices (one row per player count), indexed by (count - 1) * 8
 
 // WizGetTarget(OBJ_WORK_*): sorts the players by health (bubble passes depending on the player count), picks one of
 // them with a random choice, falls back to the aim player when it is dead or flagged, and turns the actor towards it.
@@ -41,7 +41,7 @@ pass2:
 pass1:
     if (a->health > b->health) { swap = a; a = b; b = swap; }
 choose:
-    choice = data_020d2400[(gameState.playerCount - 1) * 8 + (Random() & 7)];
+    choice = wiz_targetChoices[(gameState.playerCount - 1) * 8 + (Random() & 7)];
     if (choice == 1) {
         goto pickB;
     }

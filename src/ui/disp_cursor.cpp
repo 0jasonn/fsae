@@ -16,10 +16,10 @@ void dispEnqCursor(void) {
     u16 *tiles;
     const WindowSlot *slot;
 
-    if (data_0217d358[0] < 2) {
+    if (msgChoiceBlock[0] < 2) {
         return;
     }
-    choice = data_0217d358[3];
+    choice = msgChoiceBlock[3];
     if (data_0217d360[choice] > 2) {
         return;
     }

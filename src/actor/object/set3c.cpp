@@ -18,8 +18,8 @@ typedef struct Vars_Set3c {
 #include "engine/em12_type_masks.h"
 extern const u32 flagBits[];         // flag bit for each type2
 extern const s16 trigTable[];        // sine table, the cosine is 0x40 entries later
-extern const EntityFunc data_020d8c18[]; // state table indexed by e->action
-extern const u8 data_020d8c04[];     // hitbox of the set3c actor
+extern const EntityFunc set3c_actions[]; // state table indexed by e->action
+extern const u8 set3c_hitbox[];     // hitbox of the set3c actor
 
 void Set3c(Entity *e) {
     if (HandleTileHazard(e)) {
@@ -29,7 +29,7 @@ void Set3c(Entity *e) {
         em12_typeMasks[e->areaIndex] |= flagBits[e->type2];
         return;
     }
-    data_020d8c18[e->action](e);
+    set3c_actions[e->action](e);
 }
 
 void set3c_init(Entity *e) {
@@ -48,7 +48,7 @@ void set3c_init(Entity *e) {
     e->attackKnockback = 8;
     e->hurtType = 0x38;
     e->collisionMask = 0x21ff;
-    e->hitbox = data_020d8c04;
+    e->hitbox = set3c_hitbox;
     InitAnimationForceUpdate(e, 0);
     vars->lastDirection = e->direction;
 }

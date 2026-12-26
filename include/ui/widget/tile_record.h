@@ -10,11 +10,11 @@
 typedef struct TileMap {
     void *vtable;       // 0x00
     u8 *base;           // 0x04
-    u32 unk_08;         // 0x08
+    u32 palette;         // 0x08
     u16 width;          // 0x0c
     u16 height;         // 0x0e
     u32 stride;         // 0x10
-    u8 unk_14;          // 0x14
+    u8 color0Transparent;          // 0x14
 } TileMap;
 
 typedef struct TileRecord {

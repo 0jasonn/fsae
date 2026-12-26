@@ -11,7 +11,7 @@ namespace Message {
 void TextTokenizer::onReadButtonTag(Button button) {
     u8 *token = NULL;
 
-    if (allocValueToken(this, data_0211ae7c, &token)) {
+    if (allocValueToken(this, Knife_Message_ButtonTagToken_vtable, &token)) {
         *(s32 *)(token + 4) = button;
         return;
     }

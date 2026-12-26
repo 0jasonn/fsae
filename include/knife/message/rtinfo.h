@@ -16,12 +16,12 @@ typedef struct RenderTargetDesc {
     u32 textId;       // 0x00
     s32 kind;         // 0x04: 4 and 0x0e draw OBJ text, below 10 the main screen
     void *area;       // 0x08
-    s32 v0c;
-    s32 v10;
-    s32 v14;
-    s32 v18;
-    s32 v1c;
-    s32 v20;
+    s32 charOffset;
+    s32 cellX;
+    s32 cellY;
+    s32 widthCells;
+    s32 heightCells;
+    s32 paletteNo;
     s16 posX;         // 0x24
     s16 posY;         // 0x26
     s32 v28;
@@ -48,8 +48,8 @@ typedef struct TextRenderSceneInfo {
     s32 pictSubFirst;             // 0x42c
     s32 pictSubCount;             // 0x430
     s32 rendererArgs[4];          // 0x434: stored in the text renderer at +0x50
-    s32 renderer98;               // 0x444
-    s32 renderer9c;               // 0x448
+    s32 charSpacing;               // 0x444
+    s32 lineSpacing;               // 0x448
     s32 targetCount;              // 0x44c
     RenderTargetDesc *targets;    // 0x450
 } TextRenderSceneInfo;
@@ -70,6 +70,6 @@ typedef struct ExTextState {
 } ExTextState;
 extern ExTextState exTextState; // set by SetupTextRenderer, read by RedrawText
 
-extern const Knife::Message::TextRenderSceneInfo *data_02124970; // the scene set up by SetupTextRenderer
+extern const Knife::Message::TextRenderSceneInfo *textRenderSceneInfo; // the scene set up by SetupTextRenderer
 
 #endif

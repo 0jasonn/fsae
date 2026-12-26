@@ -24,7 +24,7 @@ void set29_init(Entity *e) {
     u16 *cells = (u16 *)GetBgBuffAdrs(e->layer);
     u16 *p;
     u16 index = ((e->x.HALF.HI - mapState.originX) >> 4) | (((e->y.HALF.HI - mapState.originY) >> 4) << 6);
-    if (gameState.active == 0 && gameState.unk_01 != 5 && gameState.unk_01 != 6) {
+    if (gameState.active == 0 && gameState.stageNo != 5 && gameState.stageNo != 6) {
         if (test(e, index, *(cells + *(cells + index + 2) + 0x2802)) != 0) {
             PutObjWork(e);
             return;

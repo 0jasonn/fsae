@@ -92,20 +92,20 @@ void HudManager::finalize(void) {
     v->activePlayer = 0xff;
     KnifeHudInterp_set(&v->interp[0], init.pos[0], init.pos[0], 0x1000);
     KnifeHudInterp_set(&v->interp[1], init.pos[1], init.pos[1], 0x1000);
-    v->field6c = 0x199;
+    v->interpStep = 0x199;
     for (i = 0; i < 4; i++) {
-        v->field70[i] = 0xff;
-        v->statusUp[i].unk_00 = 0;
-        v->statusUp[i].unk_04 = 0;
+        v->equipItems[i] = 0xff;
+        v->statusUp[i].kind = 0;
+        v->statusUp[i].timer = 0;
         v->callAnim[i] = -1;
     }
-    v->state170 = 0;
+    v->gameOverState = 0;
     for (i = 0; i < 16; i++) {
-        v->records[i].unk_00 = -1;
-        v->records[i].unk_04 = 0;
-        v->records[i].unk_08 = 0;
-        v->records[i].unk_0c = 0;
-        v->records[i].unk_10 = 0;
+        v->records[i].glyphNo = -1;
+        v->records[i].x = 0;
+        v->records[i].y = 0;
+        v->records[i].speedY = 0;
+        v->records[i].delayTimer = 0;
     }
     v->initialized = 0;
 }

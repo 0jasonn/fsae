@@ -15,14 +15,14 @@ void FrameLoad_Select(void) {
     frame = entry->frame;
     partsFlags = entry->flags;
     GameState_SetTrackVariant();
-    if (gameState.unk_8e != 0) {
+    if (gameState.themeNo != 0) {
         CgLoad(2);
         DataLoad(0x10);
         *(u16 *)0x05000000 = 0;
         mainPaletteBuffer[0] = 0;
     }
     gameState.active = (frame->roomNo == 4) ? 1 : 0;
-    data_02134968[0] = frame->infoRows;
+    areaInfoTables[0] = frame->infoRows;
     gameState.unk_49[3] = frame->unk_02[1];
     MPlayerSet(frame);
     MultiRoomInit(frame->roomNo);
@@ -40,7 +40,7 @@ void FrameLoad_Select(void) {
     if (GetInfoAdrs(0, 3) != 0) {
         takara_set((u8 *)GetInfoAdrs(0, 3), frame, 0);
     }
-    if (gameState.unk_01 < 5) {
+    if (gameState.stageNo < 5) {
         parts_set(frame, partsFlags);
     }
 }

@@ -52,7 +52,7 @@ void TextTokenizer::onReadCenterTag(void) {
         poolUsed += 4;
         token = top - 4;
         if (token != NULL) {
-            *(void **)token = data_0211aebc;
+            *(void **)token = Knife_Message_CenterTagToken_vtable;
         }
         ok = 1;
         tokens[tokenCount] = (Token *)token;
@@ -80,7 +80,7 @@ void TextTokenizer::onReadRightTag(void) {
         poolUsed += 4;
         token = top - 4;
         if (token != NULL) {
-            *(void **)token = data_0211aedc;
+            *(void **)token = Knife_Message_RightTagToken_vtable;
         }
         ok = 1;
         tokens[tokenCount] = (Token *)token;

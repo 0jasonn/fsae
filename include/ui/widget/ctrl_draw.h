@@ -34,7 +34,7 @@ extern "C" {
 // Builds a canvas over a tile map area in main (second = 0) or sub VRAM: tile position, tile size, character source
 // and character spacing
 void Ctrl_drawListRows(CtrlPanel *slider, const CtrlItemEntry *entries, s32 count, s16 start);
-TclCanvas *func_020bbdd8(TclCanvas *self, s32 second, s16 *tilePos, const s16 *tileSize, TclTextSource *source, s16 spacing);
+TclCanvas *TclCanvas_initObj(TclCanvas *self, s32 second, s16 *tilePos, const s16 *tileSize, TclTextSource *source, s16 spacing);
 }
 
 // Step of the text for the writing direction of the font (0 and 7: right, 1 and 2: down, 3 and 4: left, 5 and 6: up)

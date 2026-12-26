@@ -55,7 +55,7 @@ void Knife_Hud_HudManager_updateStatusUp(Knife::Hud::HudManager *self, s32 mode)
 
     for (i = 0; i < 4; i++) {
         marker = &v->statusUp[i];
-        if (marker->unk_00 == 0) {
+        if (marker->kind == 0) {
             continue;
         }
         if (KnifeApp_isWirelessMode(KnifeApp_getInstance())) {
@@ -65,7 +65,7 @@ void Knife_Hud_HudManager_updateStatusUp(Knife::Hud::HudManager *self, s32 mode)
             icon = &oam[i * 2 + 7];
             arrow = &oam[i * 2 + 8];
         }
-        attr2 = marker->unk_00 + 0x3d8;
+        attr2 = marker->kind + 0x3d8;
         VecFx32 pos;
         VecFx32 sum;
         Knife_Hud_HudManager_getPlayerPos(self, i, &pos);
@@ -82,17 +82,17 @@ void Knife_Hud_HudManager_updateStatusUp(Knife::Hud::HudManager *self, s32 mode)
         hide = (playerWork[i].motionId == 0xa9 || frameCounter.playersBoundPrev != 0 || frameCounter.pauseRequest != 0)
                        ? 0x200
                        : hide;
-        KnifeHud_setStatusIcon(icon, x, y, hide, attr2, data_020ddc94[marker->unk_00]);
-        arrow->attr01 = hide | KnifeHud_attr01(x + 8, y + data_020ddc84[(marker->unk_04 / 4) % 5]);
+        KnifeHud_setStatusIcon(icon, x, y, hide, attr2, data_020ddc94[marker->kind]);
+        arrow->attr01 = hide | KnifeHud_attr01(x + 8, y + data_020ddc84[(marker->timer / 4) % 5]);
         arrow->attr2 = 0x77d8;
-        marker->unk_04++;
-        if (marker->unk_04 > 0xb4) {
-            marker->unk_00 = 0;
-            marker->unk_04 = 0;
+        marker->timer++;
+        if (marker->timer > 0xb4) {
+            marker->kind = 0;
+            marker->timer = 0;
         }
-        KnifeHudInterp_setTime(&marker->interp, (marker->unk_04 * 0x1000) / 10);
+        KnifeHudInterp_setTime(&marker->interp, (marker->timer * 0x1000) / 10);
         if (localPlayerIndex == i) {
-            gameState.unk_6d |= 4;
+            gameState.radarFlags |= 4;
         }
     }
 }

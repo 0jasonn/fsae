@@ -69,19 +69,19 @@ void RectObjPair_updateChildren(RectObjPair *self, void *arg) {
 // RectItem_clear(self) (0x020b89e4, provisional name): all pointers and the count to zero
 extern "C" void RectItem_clear(RectItem *self);
 void RectItem_clear(RectItem *self) {
-    self->unk_00 = NULL;
-    self->unk_04 = NULL;
-    self->unk_08 = NULL;
-    self->block0c = NULL;
-    self->block10 = NULL;
+    self->pageName = NULL;
+    self->title = NULL;
+    self->heading = NULL;
+    self->subPageNames = NULL;
+    self->subTitles = NULL;
     self->count = 0;
 }
 
 // RectItem_releaseBlocks(self, holder) (0x020b8a04, provisional name): frees both pointer arrays of the item
 extern "C" void RectItem_releaseBlocks(RectItem *self, void *holder);
 void RectItem_releaseBlocks(RectItem *self, void *holder) {
-    RectItem_freeBlock2(holder, self->block0c);
-    RectItem_freeBlock(holder, self->block10);
+    RectItem_freeBlock2(holder, self->subPageNames);
+    RectItem_freeBlock(holder, self->subTitles);
 }
 
 // RectItem_freeBlock(holder, block) (0x020b8a2c, provisional name): frees block when it is not NULL

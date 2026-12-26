@@ -39,7 +39,7 @@ void make_item_char(void) {
     if (cockpitState.item == 0) {
         return;
     }
-    useAltResource = gameState.unk_8e == 1 || gameState.unk_8e == 4;
+    useAltResource = gameState.themeNo == 1 || gameState.themeNo == 4;
     if (useAltResource) {
         graphics = KnifeApp_getZeldaResource_08ddcc(KnifeApp_getInstance(), 0x287);
     } else {
@@ -56,7 +56,7 @@ void make_item_char_2p(void) {
     if (cockpitState.item2p == 0) {
         return;
     }
-    useAltResource = gameState.unk_8e == 1 || gameState.unk_8e == 4;
+    useAltResource = gameState.themeNo == 1 || gameState.themeNo == 4;
     if (useAltResource) {
         graphics = KnifeApp_getZeldaResource_08ddcc(KnifeApp_getInstance(), 0x287);
     } else {

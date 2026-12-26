@@ -12,7 +12,7 @@ void Engine_AssertFail(const char *file, const char *expr, const char *msg, s32 
 void *Knife_Sound_System_createHandle(void);
 void Knife_Sound_System_releaseHandle(void *handle);
 void *Knife_Sound_SequenceHandle_getPlayerField(void *handle);
-BOOL SSP_GetDateTime(u32 id, u32 value);
+BOOL NNS_SndArcLoadGroup(u32 id, u32 value);
 }
 
 // Functions defined in this module
@@ -22,5 +22,7 @@ void *Knife_Sound_ArchivePlayer_startSequence(void *self, s32 a, s32 b);
 void Knife_Sound_DataManager_loadGroup(void *manager, s32 group, void *heap);
 s32 Knife_Sound_DataManager_loadSequence(void *manager, s32 seq, void *heap);
 }
+
+extern "C" void knifeSoundSetupPlayers(void *unused, void **handle);
 
 #endif

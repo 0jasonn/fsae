@@ -7,9 +7,9 @@
 void hasshaSet(Entity *e) {
     e->action = 2;
     e->statusFlags |= 0x80;
-    e->x.HALF.HI += data_020dccbc[e->animationState * 2];
-    e->y.HALF.HI += data_020dccbc[e->animationState * 2 + 1];
+    e->x.HALF.HI += tama05_hasshaOffsets[e->animationState * 2];
+    e->y.HALF.HI += tama05_hasshaOffsets[e->animationState * 2 + 1];
     e->parent = NULL;
     InitAnimationForceUpdate(e, e->animationState + 4);
-    EnqueueSFX(data_020dcccc[e->type]);
+    EnqueueSFX(tama05_hasshaSounds[e->type]);
 }

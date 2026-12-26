@@ -17,9 +17,9 @@ void LoadJyouchuu(void) {
     u8 state;
     FRAME_INFO_ *frame;
 
-    state = gameState.unk_01;
+    state = gameState.stageNo;
     if (state >= 5) {
-        frame = bgmIndexTable[state][gameState.unk_48].frame;
+        frame = bgmIndexTable[state][gameState.floorNo].frame;
         DataLoad(data_020d7da8[frame->roomNo]);
     } else {
         DataLoad(data_020d7d84[state]);

@@ -17,13 +17,13 @@ void zfade_move(Entity *e) {
     }
     if (v->phase < 0) {
         MakeTriangleWindow(e->x.HALF.HI, e->y.HALF.HI, 0, 0);
-        data_02171d1c = 1;
+        zeldaFadeFlag = 1;
         PutObjWork(e);
         return;
     }
     if (v->phase > 500) {
         MakeTriangleWindow(e->x.HALF.HI, e->y.HALF.HI, 500, 0);
-        data_02171d1c = 1;
+        zeldaFadeFlag = 1;
         PutObjWork(e);
         return;
     }

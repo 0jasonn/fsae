@@ -8,9 +8,9 @@ typedef struct TileMapSize {
     s16 height;
 } TileMapSize;
 
-// func_020be8e8(list, view) (0x020be8e8): below the list's last item (at least 0xae lines down) fills the view with copies
+// MenuList_fillBelowContent(list, view) (0x020be8e8): below the list's last item (at least 0xae lines down) fills the view with copies
 // of the list's background tile map, starting at the first row that is still inside the view.
-void func_020be8e8(MenuList *list, const MenuViewState *view) {
+void MenuList_fillBelowContent(MenuList *list, const MenuViewState *view) {
     void *map;
     s16 x;
     s16 bounds[4];
@@ -27,15 +27,15 @@ void func_020be8e8(MenuList *list, const MenuViewState *view) {
     if (view->fill[3] < y) {
         return;
     }
-    map = &list->unk_18;
-    tileHeight = ((TileMapSize *)list->unk_18)->height;
-    tileWidth = ((TileMapSize *)list->unk_18)->width;
+    map = &list->backgroundMap;
+    tileHeight = ((TileMapSize *)list->backgroundMap)->height;
+    tileWidth = ((TileMapSize *)list->backgroundMap)->width;
     if (view->fill[1] > y) {
         s16 delta = view->fill[1] - y;
         y = (delta & ~0xf) + y;
     }
     for (; y < view->fill[3]; y += tileHeight) {
-        for (x = 0; x < list->unk_0c; x += tileWidth) {
+        for (x = 0; x < list->viewWidth; x += tileWidth) {
             pos[0] = x;
             pos[1] = y;
             TileBuffer_blitMap((void *)view, pos, (void **)&map);

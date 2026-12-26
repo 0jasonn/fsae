@@ -11,14 +11,12 @@
 // Tama0a actor family. Address -> name (original names from symbols.txt):
 //   0x0207c974 Tama0a, 0x0207c9a8 tama0a_init, 0x0207ca34 tama0a_move, 0x0207cb1c Tama0b
 
-extern const EntityFunc data_020dc9ec[]; // Tama0a action table, indexed by e->action
-extern const EntityFunc data_020dca78[]; // Tama0b action table for type != 0
-extern const EntityFunc data_020dca60[]; // Tama0b action table for type 0
+extern const EntityFunc tama0a_actions[]; // Tama0a action table, indexed by e->action
 
 // Tama0a, 0x0207c974. Runs the action while the parent is alive (its health byte is nonzero), otherwise removes it.
 void Tama0a(Entity *e) {
     if (e->parent->health != 0) {
-        data_020dc9ec[e->action](e);
+        tama0a_actions[e->action](e);
     } else {
         PutObjWork(e);
     }
@@ -75,9 +73,9 @@ void tama0a_move(Entity *e) {
 // Tama0b, 0x0207cb1c. Runs the action of the table for its type.
 void Tama0b(Entity *e) {
     if (e->type != 0) {
-        data_020dca78[e->action](e);
+        tama0a_type1Actions[e->action](e);
     } else {
-        data_020dca60[e->action](e);
+        tama0a_type0Actions[e->action](e);
     }
 }
 
@@ -89,7 +87,7 @@ void tama0a_type0_init(Entity *e) {
     e->groundFxOffsetY = 2;
     e->y.WORD += 1;
     e->z.HALF.HI -= 0x1a;
-    e->hitbox = data_020dca68;
+    e->hitbox = tama0a_type0Hitbox;
     e->drawFlags.sortPriority = 3;
     if (e->type2 != 0) {
         e->speed = 0x1c0;
@@ -143,7 +141,7 @@ void tama0a_type1_init(Entity *e) {
         e->timer = 5;
     }
     e->spriteSettings.draw = 1;
-    e->hitbox = data_020dca70;
+    e->hitbox = tama0a_type1Hitbox;
     InitAnimationForceUpdate(e, 1);
 }
 
@@ -170,9 +168,9 @@ void tama0a_type1_move(Entity *e) {
     PutObjWork(e);
 }
 
-extern const EntityFunc data_020dcabc[]; // Tama0c action table, indexed by e->action
+extern const EntityFunc tama0c_actions[]; // Tama0c action table, indexed by e->action
 
 // Tama0c, 0x0207cd98. Runs the action of the current state.
 void Tama0c(Entity *e) {
-    data_020dcabc[e->action](e);
+    tama0c_actions[e->action](e);
 }

@@ -18,7 +18,7 @@ void PowerManager::initialize(void) {
 void PowerManager::finalize(void) {
     active = 0;
     sleepLockCount = 0;
-    unk_0c = 1;
+    lcdOnRequested = 1;
     unk_0d[0] = 0;
     unk_0d[1] = 0;
     unk_0d[2] = 0;

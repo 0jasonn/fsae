@@ -18,7 +18,7 @@ typedef struct ENCNT_ { // original name ENCNT_
 // encntState is one object whose slot records start at +0x18 (the symbol encntEntries at 0x02134b60 is that sub-object).
 // With the records inside the struct the compiler re-reads limit/kind after each store, as the original does
 // (encnt_setinit, encnt_poscheck, encnt_setem).
-// One encounter record (data_020f273c, 12 bytes); nextset copies the current one to encntState+0x5c.
+// One encounter record (encntRecordTable, 12 bytes); nextset copies the current one to encntState+0x5c.
 typedef struct RecordEntry {
     u16 a;
     u16 b;
@@ -28,7 +28,7 @@ typedef struct RecordEntry {
     u8 f;
     u8 g;
 } RecordEntry;
-extern const RecordEntry data_020f273c[8];
+extern const RecordEntry encntRecordTable[8];
 
 // Encounter state (encntState, 0x68 bytes), used by the encnt_* functions at 0x02043760 and their helpers.
 typedef struct EncntState {
@@ -76,14 +76,14 @@ extern u8 encntSpawnCount;
 #include "engine/data_0212c540.h"
 extern u16 playerKeysPrev[4];
 
-extern const u8 data_020f279c[];
+extern const u8 encntSpawnTables[];
 
 typedef void (*EncntPosFunc)(EncntEntry *entry, u16 index);
 extern const EncntPosFunc encntPosFuncs[];
 
 extern const s16 trigTable[];       // direction table, 8 steps per direction, quarter-wave offset at +0x40
 #include "engine/bg_buff.h"           // occupancy grids: data_02158fa0.attr, data_02163fa4.attr
-extern const s8 data_020d4170[];        // step table, x and y per entry
+extern const s8 encntStepOffsets[];        // step table, x and y per entry
 
 #include "engine/map_state.h"
 

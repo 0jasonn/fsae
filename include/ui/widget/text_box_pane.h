@@ -7,23 +7,23 @@ typedef struct TextBoxSpec {
     u8 header[8];
     s16 x, y, w, h;
     u16 textIndex;
-    u16 field12;
-    s16 field14, field16, field18, field1a;
-    u16 field1c;
-    u8 field1e, flags;
-    s16 field20, field22, field24, field26;
+    u16 lineCount;
+    s16 field14, fontIndex, charSpacing, lineGap;
+    u16 color;
+    u8 align, flags;
+    s16 marginLeft, marginRight, marginTop, marginBottom;
     u8 entries[1];
 } TextBoxSpec;
 
 typedef struct TextBoxPane : PaneBase {
     const void *text;
-    s16 field24, field26;
-    u16 field28;
-    s16 field2a, field2c, field2e, field30;
+    s16 contentWidth, contentHeight;
+    u16 color;
+    s16 field2a, fontIndex, lineGap, charSpacing;
     const void *entries;
-    u16 field38;
-    u8 field3a;
-    s16 field3c, field3e, field40, field42;
+    u16 lineCount;
+    u8 align;
+    s16 marginLeft, marginRight, marginTop, marginBottom;
     struct { u8 mode : 2; u8 reserved : 6; } flags;
 } TextBoxPane;
 extern u8 data_02126b48[];

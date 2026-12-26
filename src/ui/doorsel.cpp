@@ -46,12 +46,12 @@ void doorsel_init(void) {
     ObjMoveInit();
     DemoBgBuffClear();
     MIi_CpuClear16(0, &effectState, 0x28);
-    gameState.unk_8e = 0;
+    gameState.themeNo = 0;
     for (i = 0; i < 4; i++) {
-        playerWork[i].paletteBits.color = comWork.recv[i].bits.b0;
+        playerWork[i].paletteBits.color = comWork.recv[i].bits.playerColor;
     }
     CgLoad(2);
-    switch (gameState.unk_01) {
+    switch (gameState.stageNo) {
     case 2:
         CgLoad(0x23);
         DataLoad(0xc);
@@ -78,7 +78,7 @@ void doorsel_init(void) {
     mapState.scrollX = 0;
     SetTblSetWorks(data_020cfc3c);
     effectState.selection = 0;
-    switch (gameState.unk_01) {
+    switch (gameState.stageNo) {
     case 2:
         effectState.entryCount = ClearKeyCheck();
         break;
@@ -354,7 +354,7 @@ void doorsel_dooropen(void) {
     case 0:
         SoundReq(0x3e);
         effectState.timer = 0x1e;
-        if (gameState.unk_01 != 5 && gameState.unk_01 != 6) {
+        if (gameState.stageNo != 5 && gameState.stageNo != 6) {
             taskSubStep = taskSubStep + 1;
         } else {
             effectState.progress = 2;
@@ -434,7 +434,7 @@ void doorsel_dooropen(void) {
 }
 
 // doorsel_exit (0x0202b470): leaves the door select screen once the fade has finished. In the two story modes
-// (gameState.unk_01 5 and 6) the selection decides the next step (gameState.unk_48), otherwise it sets gameState byte 3
+// (gameState.stageNo 5 and 6) the selection decides the next step (gameState.floorNo), otherwise it sets gameState byte 3
 // from doorsel_difficultyBySelection. effectState.selection is the selection.
 void doorsel_exit(void) {
     if (CommFrameSync() == 0) {
@@ -449,18 +449,18 @@ void doorsel_exit(void) {
         ObjMoveInit();
         ObjWorkPoolClear();
         ComFinishNoResult();
-        if (gameState.unk_01 != 5 && gameState.unk_01 != 6) {
+        if (gameState.stageNo != 5 && gameState.stageNo != 6) {
             gameState.difficulty = doorsel_difficultyBySelection[effectState.selection];
         } else {
             switch (effectState.selection) {
             case 0:
-                gameState.unk_48 = 0;
+                gameState.floorNo = 0;
                 break;
             case 1:
-                gameState.unk_48 = 2;
+                gameState.floorNo = 2;
                 break;
             case 2:
-                gameState.unk_48 = 1;
+                gameState.floorNo = 1;
                 break;
             }
         }

@@ -36,7 +36,7 @@ void AddRupee(Entity *e, s32 delta) {
     u8 tries;
     u16 remaining;
     amount = (delta < 0 && (s32)gameState.score + delta < 0) ? -gameState.score : delta;
-    if (gameState.unk_24 != 0 && (gameState.unk_24 & 0x80) == 0 && delta > 0) {
+    if (gameState.rupeeBonusFlags != 0 && (gameState.rupeeBonusFlags & 0x80) == 0 && delta > 0) {
         delta = (s16)(delta << 1);
         amount = delta;
         SoundReq(0x8f);
@@ -72,8 +72,8 @@ void AddRupee(Entity *e, s32 delta) {
         do {
             tries = 4;
             do {
-                gameState.unk_25 = (gameState.unk_25 + 1) & 3;
-                idx = gameState.unk_25;
+                gameState.rupeeTakeIndex = (gameState.rupeeTakeIndex + 1) & 3;
+                idx = gameState.rupeeTakeIndex;
                 if (gameState.playerCounters[idx] != 0) {
                     gameState.playerCounters[idx]--;
                     break;
@@ -145,13 +145,13 @@ void AddRupeeKakera(Entity *e) {
     }
 }
 
-// Turns four kakera of the entity's player (GameState::kakeraCount) into rupees: 250 with the unk_24 flag, otherwise 500.
+// Turns four kakera of the entity's player (GameState::kakeraCount) into rupees: 250 with the rupeeBonusFlags flag, otherwise 500.
 void AddKakeraFull(Entity *e) {
     s32 amount;
 
     if (gameState.kakeraCount[e->type] >= 4) {
         gameState.kakeraCount[e->type] -= 4;
-        amount = gameState.unk_24 != 0 ? 250 : 500;
+        amount = gameState.rupeeBonusFlags != 0 ? 250 : 500;
         AddRupee(e, (s16)amount);
         SoundReq(0xf);
         if (gameState.kakeraCount[e->type] >= 4) {

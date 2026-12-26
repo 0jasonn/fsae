@@ -3,7 +3,7 @@
 
 #include "engine/functions.h"
 
-extern const u8 data_020d2d98[]; // hitbox of em23
+extern const u8 em23_hitbox[]; // hitbox of em23
 
 // Actor-specific fields of em23 (Offsets are those of Entity).
 typedef struct Vars_em23 {

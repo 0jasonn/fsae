@@ -12,7 +12,7 @@ typedef struct SetMoveVars {
     u32 followFlags; // low 2 bits: player index to follow, bit 7: follow the player
 } SetMoveVars;
 
-extern const EntityFunc data_020d85b8[];
+extern const EntityFunc setMoveTable[];
 
 void SetMove(Entity *e) {
     Entity *player;
@@ -23,7 +23,7 @@ void SetMove(Entity *e) {
     if (e->iframes != 0) {
         e->iframes++;
     }
-    data_020d85b8[e->objId](e);
+    setMoveTable[e->objId](e);
     if (e->objId == 0xf && e->type == 0x18 && (VARS(SetMoveVars, e)->followFlags & 0x80) != 0) {
         player = playerWork[VARS(SetMoveVars, e)->followFlags & 3].entity;
         e->x.HALF.HI = player->x.HALF.HI;

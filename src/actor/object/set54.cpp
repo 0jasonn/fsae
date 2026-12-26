@@ -66,7 +66,7 @@ void set54_open(Entity *e) {
     }
     e->timer = 4;
     e->action = 2;
-    if (gameState.unk_01 == 1) {
+    if (gameState.stageNo == 1) {
         table = set54_openTableG1 + ((e->type & 3) * 6 + e->type2);
     } else {
         table = set54_openTableG0 + ((e->type & 3) * 6 + e->type2);
@@ -83,7 +83,7 @@ void set54_move(Entity *e) {
     if (e->timer != 0) {
         return;
     }
-    if (gameState.unk_01 == 1) {
+    if (gameState.stageNo == 1) {
         if (e->type & 4) {
             table = set54_moveTableG1B + ((e->type & 3) * 6 + e->type2);
         } else {

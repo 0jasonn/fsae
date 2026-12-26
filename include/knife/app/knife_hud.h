@@ -24,13 +24,13 @@ public:
     int getPlayerDir(int player) const;
     BOOL getGameOverCharDataType(Knife::Message::Language language) const;
 
-    u8 unk_00[0x04];
+    u8 vtbl[0x04];
     u8 initialized;       // 0x04: set by initialize
     u8 unk_05[0x70 - 0x05];
-    int field70[4];       // 0x70: one value per player
+    int equipItems[4];       // 0x70: one value per player
     u8 unk_80[0x160 - 0x80];
     int callAnim[4];      // 0x160: call animation state per player
-    int state170;         // 0x170: game-over state (0 none, 1 and 3 used by the game-over sequence)
+    int gameOverState;         // 0x170: game-over state (0 none, 1 and 3 used by the game-over sequence)
 };
 
 }

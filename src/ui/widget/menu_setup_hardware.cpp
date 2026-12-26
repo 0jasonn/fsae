@@ -29,11 +29,11 @@ extern "C" void Menu_setupHardware(void *self, const void *param) {
         func_0218a860(1);
     }
     vblank = GX_VBlankIntr(1);
-    menu->sub.flag623 = (vblank != 0) ? 1 : 0;
+    menu->sub.wasVBlankIntrOn = (vblank != 0) ? 1 : 0;
     GX_Init();
     if (Ctrl_isSlotGroup() == 0) {
         GX_SetDefaultDMA(3);
-        menu->sub.flag622 = 1;
+        menu->sub.isDmaSet = 1;
     }
     GX_DispOff();
     *(volatile u32 *)0x04001000 &= ~0x10000;

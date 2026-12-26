@@ -12,10 +12,10 @@ void Em0c(Entity *e) {
     if (data_0212c540.unk_2 > 1) {
         func_02084700(e);
     }
-    data_020cfe10[e->action](e);
+    em0c_actions[e->action](e);
 }
 
-extern const u8 data_020cfe0c[]; // em0c timer table, indexed by the low nibble of the placed timer byte
+extern const u8 em0c_timers[]; // em0c timer table, indexed by the low nibble of the placed timer byte
 
 // em0c_init(OBJ_WORK_*), 0x0202c5fc: the placed timer byte holds the type (high nibble) and an index into the timer
 // table (low nibble); the low six bits of the placed x are the direction and those of the placed y select the entry in
@@ -28,7 +28,7 @@ void em0c_init(Entity *e) {
     sensor->typeBits = ParseTypeBits(e->type);
     sensor->typeBits2 = ParseTypeBits(e->type2);
     e->type = (e->timer >> 4) & 0xf;
-    e->timer = data_020cfe0c[e->timer & 0xf];
+    e->timer = em0c_timers[e->timer & 0xf];
     e->direction = e->x.HALF.HI & 0x3f;
     y = e->y.HALF.HI;
     const u8 *info = GetInfoAdrs(e->areaIndex, (y >> 6) & 0x3f);

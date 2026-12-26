@@ -16,17 +16,17 @@ void Enemy_StartScript(Entity *e) {
 }
 
 // Encnt_Reset (0x0204363c, called by makemap_30): clears the encounter state and picks a random encounter record from
-// the row of data_020f270c that belongs to the difficulty (mode 2) or the level, then copies the record's fields.
+// the row of encntRecordChoices that belongs to the difficulty (mode 2) or the level, then copies the record's fields.
 // The record assignment is written in both branches (the compiler merges the tails); with one assignment after the
 // if/else the stored pointer is forwarded and the index multiply becomes smulbb instead of the ROM's mla + reload.
 void Encnt_Reset(void) {
     MemClearFast(&encntState, 0x68);
     encntState.state = 0;
     encntSharedState[0] = 0;
-    if (gameState.unk_01 == 2) {
-        encntState.record = &data_020f273c[data_020f270c[(gameState.difficulty + 3) * 8 + (Random() & 7)]];
+    if (gameState.stageNo == 2) {
+        encntState.record = &encntRecordTable[encntRecordChoices[(gameState.difficulty + 3) * 8 + (Random() & 7)]];
     } else {
-        encntState.record = &data_020f273c[data_020f270c[(gameState.level - 1) * 8 + (Random() & 7)]];
+        encntState.record = &encntRecordTable[encntRecordChoices[(gameState.level - 1) * 8 + (Random() & 7)]];
     }
     encntState.timerBase = encntState.record->a;
     encntState.recB = encntState.record->b;
@@ -124,9 +124,9 @@ BOOL area_check(u8 area) {
         w = trigger->width << 4;
         h = trigger->height << 4;
         if (x < w && y < h) {
-            id = trigger->spawnId[gameState.unk_01 == 2 ? gameState.difficulty : gameState.level - 1];
+            id = trigger->spawnId[gameState.stageNo == 2 ? gameState.difficulty : gameState.level - 1];
             if (id != 0) {
-                encntState.table = (const u16 *)(data_020f279c + id * 16);
+                encntState.table = (const u16 *)(encntSpawnTables + id * 16);
                 return 1;
             }
         }
@@ -317,8 +317,8 @@ void plfrontinit(EncntEntry *e, u16 index) {
         e->angle = (player->direction + 4) & 0x18;
     }
     step = (e->angle + index) * 2;
-    e->x += (u16)data_020d4170[step];
-    e->y += (u16)data_020d4170[step + 1];
+    e->x += (u16)encntStepOffsets[step];
+    e->y += (u16)encntStepOffsets[step + 1];
 }
 
 // plbackinit (0x02043fec): the same for a slot behind the player (the opposite angle, ^ 0x10).
@@ -334,8 +334,8 @@ void plbackinit(EncntEntry *e, u16 index) {
         e->angle = ((player->direction + 4) & 0x18) ^ 0x10;
     }
     step = (e->angle + index) * 2;
-    e->x += (u16)data_020d4170[step];
-    e->y += (u16)data_020d4170[step + 1];
+    e->x += (u16)encntStepOffsets[step];
+    e->y += (u16)encntStepOffsets[step + 1];
 }
 
 // encnt_poscheck (0x0204406c): marks the spawn slots that are blocked by the map grid or too close to the player.

@@ -14,14 +14,14 @@ typedef struct KnifeMessageSelectItem {
 
 // Select list state (Knife::Message::MessageSelect). Only the fields the functions matched so far use are named.
 typedef struct KnifeMessageSelect {
-    u8 flag0;                       // 0x00: 1 once set up
+    u8 state;                       // 0x00: 1 once set up
     u8 cursor;                      // 0x01
     u8 maxItems;                    // 0x02: 10 after setup
     u8 count;                       // 0x03: number of items
-    u8 unk_04;
+    u8 selected;
     u8 mode;                        // 0x05: third argument of setup
-    u8 unk_06;
-    u8 flag7;                       // 0x07: 1 after init
+    u8 result;
+    u8 visible;                       // 0x07: 1 after init
     KnifeMessageSelectItem items[0x10]; // 0x08
 } KnifeMessageSelect;
 
@@ -29,14 +29,14 @@ typedef struct KnifeMessageSelect {
 void Knife_Message_MessageSelect_init(void *a) {
     KnifeMessageSelect *self = (KnifeMessageSelect *)a;
 
-    self->flag0 = 0;
+    self->state = 0;
     self->count = 0;
     self->mode = 0;
     self->cursor = 0;
-    self->unk_04 = 0;
-    self->unk_06 = 0;
+    self->selected = 0;
+    self->result = 0;
     self->maxItems = 0;
-    self->flag7 = 1;
+    self->visible = 1;
 }
 
 // MessageSelect::setup() (0x020a1864): sets up the list with count choices read from pairs of bytes (value, label)
@@ -44,13 +44,13 @@ void Knife_Message_MessageSelect_setup(void *a, u8 count, const u8 *items, s32 m
     KnifeMessageSelect *self = (KnifeMessageSelect *)a;
     u32 i;
 
-    self->flag0 = 1;
+    self->state = 1;
     self->count = count;
     self->mode = mode;
     self->maxItems = 10;
     self->cursor = 0;
-    self->unk_04 = 0;
-    self->unk_06 = 0;
+    self->selected = 0;
+    self->result = 0;
     for (i = 0; i < self->count; i++) {
         self->items[i].value = items[i * 2];
         self->items[i].label = items[i * 2 + 1];

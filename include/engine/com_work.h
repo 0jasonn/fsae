@@ -3,19 +3,19 @@
 
 #include "types.h"
 
-// Packed status word of a player record (ComPacket +0x24), read by GetSubtaskPlayerStatus (multiplay_init copies b0).
+// Packed status word of a player record (ComPacket +0x24), read by GetSubtaskPlayerStatus (multiplay_init copies playerColor).
 typedef struct ComPacketBits {
-    u32 b0 : 2;
-    u32 b2 : 1;
-    u32 b3 : 1;
-    u32 b4 : 1;
-    u32 b5 : 1;
-    u32 b6 : 1;
-    u32 b7 : 2;
-    u32 b9 : 2;
-    u32 b11 : 2;
-    u32 b13 : 10; // medal value
-    u32 b23 : 7;
+    u32 playerColor : 2;
+    u32 daikaitengiri : 1;
+    u32 mastersword : 1;
+    u32 kazenosinden : 1;
+    u32 tokinoshinden : 1;
+    u32 shuurenjo : 1;
+    u32 moriKey : 2;
+    u32 iceKey : 2;
+    u32 fireKey : 2;
+    u32 medalValue : 10; // medal value
+    u32 stageProgress : 7;
     u32 b30 : 2;
 } ComPacketBits;
 

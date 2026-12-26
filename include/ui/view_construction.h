@@ -30,9 +30,9 @@ public:
 
     basedUIView *rootView;
     basedUIView *secondView;
-    s32 unk_38;
+    s32 entryCount;
     u8 unk_3c[0x5d - 0x3c];
-    u8 unk_5d;
+    u8 cursor;
 };
 
 // Native construction types of the file select child views (local static objects of fileSelUIView_initialize)

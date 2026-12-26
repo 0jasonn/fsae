@@ -7,12 +7,12 @@
 
 // Tama08, 0x0207f84c. Runs the state table entry that func_02085294 picks.
 void Tama08(Entity *e) {
-    data_020dcf74[func_02085294()](e);
+    tama08_actions[func_02085294()](e);
 }
 
 // tama08_normal, 0x0207f874. Runs the action of the current state.
 void tama08_normal(Entity *e) {
-    data_020dcf60[e->action](e);
+    tama08_normalActions[e->action](e);
 }
 
 // tama08_damage, 0x0207f890. A contact with exactly 0x80 removes the actor; otherwise it is bounced: action 4, the
@@ -45,14 +45,14 @@ void tama08_init(Entity *e) {
             *(u32 *)&e->spriteSettings = spriteWord;
         }
         e->animationState = 1;
-        e->hitbox = data_020dcf50;
+        e->hitbox = tama08_hitboxHorizontal;
     } else {
         if ((e->direction & 0x10) != 0) {
             spriteWord = spriteWord | 8;
             *(u32 *)&e->spriteSettings = spriteWord;
         }
         e->animationState = 2;
-        e->hitbox = data_020dcf58;
+        e->hitbox = tama08_hitboxVertical;
     }
     InitAnimationForceUpdate(e, e->animationState);
 }

@@ -8,7 +8,7 @@
 // Rader (radar) parent and child actors (module rader). Address -> name:
 //   0x0206305c Set10, 0x020630b0 raderParent (original names)
 
-extern const EntityFunc data_02115a5c[]; // indexed by e->action (parent)
+extern const EntityFunc rp_actions[]; // indexed by e->action (parent)
 
 void raderChild(Entity *e);
 void raderParent(Entity *e);
@@ -24,7 +24,7 @@ void Set10(Entity *e) {
 }
 
 void raderParent(Entity *e) {
-    data_02115a5c[e->action](e);
+    rp_actions[e->action](e);
 }
 
 // Rader parent, third unit (module rader). Address -> name:
@@ -82,20 +82,20 @@ void rp_main(Entity *e) {
         me = *Knife_Single_SinglePlay_GetInstance();
     }
     if (playerKeys[me] & 4) {
-        gameState.unk_6d = (gameState.unk_6d ^ 1) & 0xd;
-        if (!(gameState.unk_6d & 1)) {
+        gameState.radarFlags = (gameState.radarFlags ^ 1) & 0xd;
+        if (!(gameState.radarFlags & 1)) {
             GetSetWorkSp(0x2e, 0, 0);
         }
     } else if ((Knife_Single_SinglePlay_GetInstance()[7] & 1) ||
-               ((gameState.unk_6d & 1) && (Knife_Single_SinglePlay_GetInstance()[7] & 2))) {
-        if (gameState.unk_6d & 1) {
-            gameState.unk_6d |= 2;
+               ((gameState.radarFlags & 1) && (Knife_Single_SinglePlay_GetInstance()[7] & 2))) {
+        if (gameState.radarFlags & 1) {
+            gameState.radarFlags |= 2;
             GetSetWorkSp(0x2e, 0, 0xff);
         } else {
             GetSetWorkSp(0x2e, 0, 0);
         }
     }
-    gameState.unk_6d = (gameState.unk_6d & ~0xc) | (((gameState.unk_6d & 0xc) << 1) & 0xc);
+    gameState.radarFlags = (gameState.radarFlags & ~0xc) | (((gameState.radarFlags & 0xc) << 1) & 0xc);
     for (j = 0; j < 8; j++) {
         v->sideCount[j] = 0;
     }

@@ -3,8 +3,8 @@
 
 #include "engine/functions.h"
 
-// Hitboxes of the set53 fall (data_020db85c for states with bits other than 2 set, data_020db864 otherwise)
-extern const u8 data_020db85c[];
-extern const u8 data_020db864[];
+// Hitboxes of the set53 fall (set53_hitboxHorizontal for states with bits other than 2 set, set53_hitboxVertical otherwise)
+extern const u8 set53_hitboxHorizontal[];
+extern const u8 set53_hitboxVertical[];
 
 #endif

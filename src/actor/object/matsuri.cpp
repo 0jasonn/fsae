@@ -73,7 +73,7 @@ void matsuri_move(Entity *e) {
         if (Random() & 7) {
             return;
         }
-        if (data_0212c4f4 >= 0x70) {
+        if (objWorkCount >= 0x70) {
             return;
         }
         child = GetSetWork(0, (u8)e->y.HALF.HI, 1);

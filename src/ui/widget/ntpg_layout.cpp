@@ -57,7 +57,7 @@ BOOL Layout_build(NTPGLayout *self, void *holder, NTFileHeader *resource, NTPGSo
     s32 j;
     Pane *pane;
 
-    if (!func_020b7378(resource, 0x4e545047)) {
+    if (!NTFileHeader_check(resource, 0x4e545047)) {
         return FALSE;
     }
     {

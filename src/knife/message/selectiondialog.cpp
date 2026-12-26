@@ -18,15 +18,15 @@ void Knife_Message_selectionDialog_clear(void *a) {
 void Knife_Message_selectionDialog_initWithMsgScrn(void *a, const void *msgScrn) {
     KnifeSelectDialog *self = (KnifeSelectDialog *)a;
 
-    self->unk_64 = 0;
+    self->msgId = 0;
     self->state = 2;
-    self->unk_70 = 1;
-    self->unk_72 = 1;
+    self->widthCells = 1;
+    self->heightCells = 1;
     self->timer = 0;
     self->speed = 0x200;
-    self->unk_78 = 0;
-    self->unk_68 = 0;
-    self->unk_6a = 0;
+    self->fillColor = 0;
+    self->initialSelection = 0;
+    self->highlightPalette = 0;
     Knife_Message_MessageSelect_init(self);
     MIi_CpuCopy32(msgScrn, self->msgScrn, 0x38);
 }

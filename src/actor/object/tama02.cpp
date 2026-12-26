@@ -8,7 +8,6 @@
 //   0x0207e0b4 Tama02, 0x0207e15c tama02_init, 0x0207e220 tama02_move, 0x0207e51c tama02_tobashi,
 //   0x0207e560 tobashiInit
 
-extern const EntityFunc data_020dcb98[]; // action table of the tama02 family
 
 #define PARTNER(e) (VARS(Vars_Tama02, e)->partner)
 
@@ -22,7 +21,7 @@ void Tama02(Entity *e);
 }
 
 void Tama02(Entity *e) {
-    data_020dcb98[e->action](e);
+    tama02_actions[e->action](e);
     if (e->health == 0 || PARTNER_LINK(PARTNER(e)) == 0) {
         if (PARTNER_LINK(PARTNER(e)) != 0) {
             if (PARTNER(e)->objKind == 1) {
@@ -67,7 +66,7 @@ void tama02_init(Entity *e) {
 }
 
 extern const s16 trigTable[];
-extern const u16 data_020dcba4[];
+extern const u16 tama02_swingRadii[];
 
 void tama02_move(Entity *e) {
     if (VARS(Vars_Tama02, e)->partner->objKind == 1) {
@@ -84,13 +83,13 @@ void tama02_move(Entity *e) {
     e->direction = e->direction - 8;
     if ((VARS(Vars_Tama02Parent, e->parent)->flags & 1) || VARS(Vars_Tama02, e)->partner->objKind != 1) {
         e->z.WORD -= 0x8000;
-        e->x.WORD = e->child->x.WORD + (trigTable[e->direction] << 8) * data_020dcba4[(((-e->z.HALF.HI) >> 2) * 2)];
-        e->y.WORD = e->child->y.WORD - (trigTable[e->direction + 0x40] << 8) * data_020dcba4[(((-e->z.HALF.HI) >> 2) * 2) + 1] - 6;
+        e->x.WORD = e->child->x.WORD + (trigTable[e->direction] << 8) * tama02_swingRadii[(((-e->z.HALF.HI) >> 2) * 2)];
+        e->y.WORD = e->child->y.WORD - (trigTable[e->direction + 0x40] << 8) * tama02_swingRadii[(((-e->z.HALF.HI) >> 2) * 2) + 1] - 6;
         if (VARS(Vars_Tama02Parent, e->parent)->flags & 1) {
             if (e->z.HALF.HI < -0x58) {
                 tobashiInit(e);
             }
-        } else if (data_020dcb94[VARS(Vars_Tama02Parent, e->parent)->parentKind] > e->z.HALF.HI) {
+        } else if (tama02_tobashiHeights[VARS(Vars_Tama02Parent, e->parent)->parentKind] > e->z.HALF.HI) {
             tobashiInit(e);
         }
         if (VARS(Vars_Tama02, e)->partner->objKind != 1) {
@@ -100,7 +99,7 @@ void tama02_move(Entity *e) {
         VARS(Vars_Tama02, e)->resetTimer--;
         if (VARS(Vars_Tama02, e)->resetTimer == 0) {
             VARS(Vars_Tama02, e)->resetTimer = (Random() & 0xf) + 0x18;
-            DropRupeeDir(VARS(Vars_Tama02, e)->partner->type, data_02117ba0[Random() & 7], ((e->direction + 4) >> 3) & 0x1f);
+            DropRupeeDir(VARS(Vars_Tama02, e)->partner->type, tama02_dropRupees[Random() & 7], ((e->direction + 4) >> 3) & 0x1f);
         }
     } else {
         VARS(Vars_Tama02, e)->partner->timer = 0xff;
@@ -127,8 +126,8 @@ void tama02_move(Entity *e) {
             tobashiInit(e);
             return;
         }
-        e->x.WORD = e->child->x.WORD + (trigTable[e->direction] << 8) * data_020dcba4[(((-e->z.HALF.HI) >> 2) * 2)];
-        e->y.WORD = e->child->y.WORD - (trigTable[e->direction + 0x40] << 8) * data_020dcba4[(((-e->z.HALF.HI) >> 2) * 2) + 1] - 6;
+        e->x.WORD = e->child->x.WORD + (trigTable[e->direction] << 8) * tama02_swingRadii[(((-e->z.HALF.HI) >> 2) * 2)];
+        e->y.WORD = e->child->y.WORD - (trigTable[e->direction + 0x40] << 8) * tama02_swingRadii[(((-e->z.HALF.HI) >> 2) * 2) + 1] - 6;
     }
 }
 
@@ -153,7 +152,7 @@ void tobashiInit(Entity *e) {
     s32 threshold;
     e->action = 2;
     e->direction = (u8)(((s32)(u8)(e->direction - 0x40)) >> 3);
-    threshold = (s32)data_020dcb94[VARS(Vars_Tama02Parent, e->parent)->parentKind] + 4;
+    threshold = (s32)tama02_tobashiHeights[VARS(Vars_Tama02Parent, e->parent)->parentKind] + 4;
     if (threshold > e->z.HALF.HI) {
         e->type2 = 1;
         e->zVelocity = 0x1c000;

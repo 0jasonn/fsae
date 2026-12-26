@@ -29,8 +29,8 @@ s32 RectObjList_handleInput(void *obj, MenuEventB *event, const MenuInput *input
         return ret;
     }
     event->kind = 0;
-    if (input->flag4) {
-        if (input->flag5) {
+    if (input->touching) {
+        if (input->pressed) {
             s16 searchPos[2];
             searchPos[0] = input->x;
             searchPos[1] = input->y;
@@ -57,7 +57,7 @@ s32 RectObjList_handleInput(void *obj, MenuEventB *event, const MenuInput *input
             }
         }
     } else {
-        if (input->flag6 && self->hitIndex != -1) {
+        if (input->released && self->hitIndex != -1) {
             ((RectHitItem *)self->items[self->hitIndex])->flags.hit = FALSE;
             self->hitIndex = -1;
             ret = TRUE;

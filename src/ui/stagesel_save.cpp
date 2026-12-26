@@ -13,7 +13,7 @@ int stagesel_save(u8 player) {
     PlayerFlags *src = &enemyTypeFlags[player];
 
     entry->word00 = src->flags;
-    entry->b05 = src->unk_05;
+    entry->b05 = src->fieldBits;
     entry->h06 = src->counter;
     MIi_CpuCopy32(&gameState.slotWords[player], &entry->b48, 4);
     return Save4SwordsFile(multiSioSelect.index);

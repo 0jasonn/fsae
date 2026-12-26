@@ -22,7 +22,7 @@ void tama11_init(Entity *e) {
     e->spriteSettings.draw = 1;
     VARS(Tama11Vars, e)->fiveMoveTimer = 5;
     e->groundFxOffsetY = 8;
-    e->hitbox = data_020dcfcc;
+    e->hitbox = tama11_hitbox;
     InitAnimationForceUpdate(e, 0);
     e->spriteSettings.oamPriority = 1;
     e->spriteSettings.drawList = e->spriteSettings.oamPriority;

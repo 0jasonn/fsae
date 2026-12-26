@@ -12,7 +12,7 @@
 //   0x020906cc WaveHandle::setPause
 
 // Knife::Sound::WaveHandle constructor (0x020904b0, no name in the debug build): runs the Handle constructor, then sets
-// the vtable (data_0211b080), clears the sound pointer at +0x18 and the bytes at +0x1e and +0x1f. Written as a plain
+// the vtable (Knife_Sound_WaveHandle_vtable), clears the sound pointer at +0x18 and the bytes at +0x1e and +0x1f. Written as a plain
 // function taking self, returning self.
 
 // The WaveHandle fields the constructor sets (0x20 bytes, the Handle part comes first)
@@ -26,14 +26,14 @@ typedef struct WaveHandleFields {
     u8 flag_1f;             // 0x1f: cleared by finalize too
 } WaveHandleFields;
 
-extern char data_0211b080[]; // WaveHandle vtable (rodata)
+extern char Knife_Sound_WaveHandle_vtable[]; // WaveHandle vtable (rodata)
 
 void *Knife_Sound_WaveHandle_WaveHandle(void *self) {
     WaveHandleFields *wave;
 
     wave = (WaveHandleFields *)self;
     Knife_Sound_Handle_Handle(self);
-    wave->vtbl = (void *)data_0211b080;
+    wave->vtbl = (void *)Knife_Sound_WaveHandle_vtable;
     wave->sound = NULL;
     wave->unk_1e = 0;
     wave->flag_1f = 0;

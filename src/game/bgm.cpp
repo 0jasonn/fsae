@@ -14,26 +14,26 @@ extern const u32 bgmVariantTracks[];
 void BgmSet(void) {
     u32 trackId;
     u16 current;
-    if (gameState.unk_6e >= 2) {
+    if (gameState.clearState >= 2) {
         return;
     }
     if (gameState.periodicFlag != 0) {
         return;
     }
-    current = gameState.unk_26;
+    current = gameState.currentBgmId;
     if (current == 0x1a1) {
         return;
     }
-    if (gameState.unk_01 >= 5) {
-        if (gameState.unk_01 == 5) {
-            trackId = bgmSpecialTracks[gameState.unk_48];
+    if (gameState.stageNo >= 5) {
+        if (gameState.stageNo == 5) {
+            trackId = bgmSpecialTracks[gameState.floorNo];
         } else {
-            trackId = bgmVariantTracks[bgmIndexTable[gameState.gameMode][gameState.unk_48].frame->roomNo];
+            trackId = bgmVariantTracks[bgmIndexTable[gameState.gameMode][gameState.floorNo].frame->roomNo];
         }
     } else {
         trackId = bgmGameModeTracks[gameState.gameMode];
     }
-    if (gameState.unk_24 != 0) {
+    if (gameState.rupeeBonusFlags != 0) {
         trackId = 0x1a9;
     }
     if (gameState.unk_50[1] != 0) {
@@ -47,44 +47,44 @@ void BgmSet(void) {
     } else {
         trackId = (u16)trackId;
     }
-    gameState.unk_26 = (u16)trackId;
+    gameState.currentBgmId = (u16)trackId;
     SoundReq(trackId);
 }
 
 void GameState_SetTrackVariant(void) {
     u8 key;
-    gameState.unk_8e = 0;
-    if (gameState.unk_01 < 5) {
+    gameState.themeNo = 0;
+    if (gameState.stageNo < 5) {
         return;
     }
-    key = bgmIndexTable[gameState.unk_01][gameState.unk_48].frame->roomNo;
+    key = bgmIndexTable[gameState.stageNo][gameState.floorNo].frame->roomNo;
     switch (key) {
         case 7:
-            gameState.unk_8e = 1;
+            gameState.themeNo = 1;
             break;
         case 8:
-            gameState.unk_8e = 2;
+            gameState.themeNo = 2;
             break;
         case 6:
-            gameState.unk_8e = 3;
+            gameState.themeNo = 3;
             break;
         case 9:
-            gameState.unk_8e = 4;
+            gameState.themeNo = 4;
             break;
         case 10:
-            gameState.unk_8e = 5;
+            gameState.themeNo = 5;
             break;
         case 11:
-            gameState.unk_8e = 6;
+            gameState.themeNo = 6;
             break;
         case 12:
-            gameState.unk_8e = 7;
+            gameState.themeNo = 7;
             break;
         case 13:
-            gameState.unk_8e = 8;
+            gameState.themeNo = 8;
             break;
         case 14:
-            gameState.unk_8e = 9;
+            gameState.themeNo = 9;
             break;
         default:
             break;

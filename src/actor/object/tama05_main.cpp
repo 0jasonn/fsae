@@ -2,8 +2,8 @@
 #include "engine/player.h"
 #include "ui/stagesel_common.h"
 #include "global.h"
+#include "actor/object/tama04_2.h"
 
-extern const EntityFunc data_020dccfc[]; // action table of the tama05 family
 
 // Tama05 (0x0207e76c): a contact with bit 7 set removes the actor; when the toucher is a player with status bit 0x80
 // (or a type 3 actor with a different contact value) the actor first moves a hit effect onto itself. Otherwise the
@@ -26,7 +26,7 @@ void Tama05(Entity *e) {
         return;
     }
     if (e->parent == NULL || e->parent->health != 0) {
-        data_020dccfc[e->action](e);
+        tama05_actions[e->action](e);
     } else {
         PutObjWork(e);
     }

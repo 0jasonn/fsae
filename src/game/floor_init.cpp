@@ -53,36 +53,36 @@ void FloorInit(void) {
     u16 kind;
     floorUnk01 = 0;
     em12_typeMasks[0] = em12_typeMasks[1] = em12_typeMasks[2] = em12_typeMasks[3] = em12_typeMasks[4] = 0;
-    data_021348e8 = 0;
+    itemRegistCount = 0;
     for (i = 0; i < 8; i++) {
-        data_02134934[i] = 0;
+        itemRegistIds[i] = 0;
     }
     for (i = 0; i < 4; i++) {
-        data_021348f8[i] = 0;
+        multiEventTypes[i] = 0;
     }
     for (i = 0; i < 5; i++) {
-        data_02134968[i] = 0;
+        areaInfoTables[i] = 0;
     }
     data_0216f82c[0] = data_0216f82c[1] = data_0216f82c[2] = data_0216f82c[3] = 0;
     takara_resetFlags();
-    if (gameState.unk_8c == 0) {
+    if (gameState.continueFlag == 0) {
         parts_init();
     }
     FrameLoad_Select();
     MultiRoomSet();
-    gameState.gameMode = gameState.active != 0 ? 4 : gameState.unk_01;
+    gameState.gameMode = gameState.active != 0 ? 4 : gameState.stageNo;
     if (floorUnk01 != 0) {
         data_021348f4[drawBufferIndex] = 1;
         func_0208309c();
         return;
     }
     for (i = 0; i < 4; i++) {
-        if (data_021348f8[i] != 0) {
+        if (multiEventTypes[i] != 0) {
             resource = KnifeApp_getZeldaResource_08ddcc(KnifeApp_getInstance(), 0xa3);
-            QueueDma(0x600c240 + (i << 6), resource + (data_02103cdc[data_021348f8[i]] << 6), 0x40);
+            QueueDma(0x600c240 + (i << 6), resource + (data_02103cdc[multiEventTypes[i]] << 6), 0x40);
         }
     }
-    if (gameState.unk_01 != 1) {
+    if (gameState.stageNo != 1) {
         resource = KnifeApp_getZeldaResource_08ddcc(KnifeApp_getInstance(), 0xa4);
         MIi_CpuCopyFast(resource + (playerWork[localPlayerIndex].paletteBits.color << 7), (void *)0x600cc00, 0x40);
         MIi_CpuCopyFast(resource + (playerWork[localPlayerIndex].paletteBits.color << 7) + 0x40, (void *)0x600d000, 0x40);
@@ -157,7 +157,7 @@ void FloorInit(void) {
 
 // Sets the pending iroyuka index (value + 1) when the game state is not 1 and there are cell entries
 void ChangeIroyuka(u8 value) {
-    if (gameState.unk_01 != 1 && iroyukaCount != 0) {
+    if (gameState.stageNo != 1 && iroyukaCount != 0) {
         iroyukaIndex = value + 1;
     }
 }
@@ -206,8 +206,8 @@ extern "C" void YouseiDemoLoad(void);
 void YouseiDemoLoad(void) {
     FRAME_INFO_ *frame;
 
-    frame = youseiFrameTable[gameState.unk_01];
-    data_02134968[0] = frame->infoRows;
+    frame = youseiFrameTable[gameState.stageNo];
+    areaInfoTables[0] = frame->infoRows;
     MultiRoomInit(frame->roomNo);
     FrameSet(frame->frameNo);
     if (GetInfoAdrs(0, 0) != 0) {
@@ -219,7 +219,7 @@ void YouseiDemoLoad(void) {
 }
 
 void StaffrollLoad(void) {
-    data_02134968[0] = staffrollFrameInfo.infoRows;
+    areaInfoTables[0] = staffrollFrameInfo.infoRows;
     MPlayerSet(&staffrollFrameInfo);
     MultiRoomInit(staffrollFrameInfo.roomNo);
     FrameSet(staffrollFrameInfo.frameNo);
@@ -237,7 +237,7 @@ void StaffrollLoad(void) {
 const u8 *GetInfoAdrs(u8 area, u8 kind) {
     const u32 *row;
 
-    row = (const u32 *)data_02134968[area];
+    row = (const u32 *)areaInfoTables[area];
     if (row == 0) {
         return 0;
     }
@@ -263,7 +263,7 @@ void parts_init(void) {
         data_021349e8[i] = value;
         data_02134a28[i] = value;
     }
-    if (gameState.unk_01 != 5 && gameState.unk_01 != 6) {
+    if (gameState.stageNo != 5 && gameState.stageNo != 6) {
         for (i = 0x3f; i != 0; i--) {
             other = Random() % i;
             swap = data_021349e8[i];
@@ -288,7 +288,6 @@ void parts_init(void) {
     floorPartsFlags = 0;
 }
 
-extern TakaraEntry data_02134c30[32];
 extern "C" void takara_set(u8 *records, FRAME_INFO_ *frame, u8 kind);
 
 void takara_set(u8 *records, FRAME_INFO_ *frame, u8 kind) {
@@ -301,7 +300,7 @@ void takara_set(u8 *records, FRAME_INFO_ *frame, u8 kind) {
 
     frameOffsets = (u8 *)frame + (kind - 1) * 2;
     kindBits = (kind << 5) & 0xe0;
-    entry = data_02134c30;
+    entry = takaraEntries;
     for (i = 0; i < 0x20 && records[0] != 0xff; i++, entry++) {
         if (entry->id == 0xffff) {
             x = records[0];
@@ -399,16 +398,16 @@ PartRecord *parts_select(FRAME_INFO_ *frame, u32 flags) {
     PartRecord *part;
 
     mapLevel = get_maplevel();
-    if (gameState.unk_8c != 0 && gameState.unk_8f == 0) {
-        mode = gameState.unk_8d;
+    if (gameState.continueFlag != 0 && gameState.unk_8f == 0) {
+        mode = gameState.savedMapLevel;
         styleBit = flags & 0x1f;
         while (TRUE) {
-            if (data_021349e8[gameState.unk_49[2]] >= data_02103d48[gameState.unk_01]) {
+            if (data_021349e8[gameState.unk_49[2]] >= data_02103d48[gameState.stageNo]) {
                 do {
                     gameState.unk_49[2] = (gameState.unk_49[2] + 1) & 0x3f;
-                } while (data_021349e8[gameState.unk_49[2]] >= data_02103d48[gameState.unk_01]);
+                } while (data_021349e8[gameState.unk_49[2]] >= data_02103d48[gameState.stageNo]);
             }
-            entry = &data_02103d88[gameState.unk_01][data_021349e8[gameState.unk_49[2]]];
+            entry = &data_02103d88[gameState.stageNo][data_021349e8[gameState.unk_49[2]]];
             entryFlags = entry->flags;
             if (mode != entryFlags >> 30) {
                 continue;
@@ -427,19 +426,19 @@ PartRecord *parts_select(FRAME_INFO_ *frame, u32 flags) {
     while (TRUE) {
         cursor = (gameState.unk_49[2] + 1) & 0x3f;
         gameState.unk_49[2] = cursor;
-        if (data_021349e8[cursor] >= data_02103d48[gameState.unk_01]) {
+        if (data_021349e8[cursor] >= data_02103d48[gameState.stageNo]) {
             continue;
         }
-        entry = &data_02103d88[gameState.unk_01][data_021349e8[cursor]];
+        entry = &data_02103d88[gameState.stageNo][data_021349e8[cursor]];
         if (mapLevel != entry->flags >> 30) {
             continue;
         }
-        gameState.unk_8d = mapLevel;
+        gameState.savedMapLevel = mapLevel;
         if ((entry->flags & (1 << styleBit)) == 0) {
             part = entry->part;
             if (part->playerCount == gameState.playerCount) {
                 if (KnifeApp_isWirelessMode(KnifeApp_getInstance()) == 0) {
-                    if (checkSingleErrorParts(gameState.unk_01, part->partId) != 0) {
+                    if (checkSingleErrorParts(gameState.stageNo, part->partId) != 0) {
                         if (historyCheck(entry) != 0) {
                             return part;
                         }
@@ -462,7 +461,7 @@ u8 get_maplevel(void) {
     u32 value;
     const u8 *row;
 
-    if (gameState.unk_01 == 2) {
+    if (gameState.stageNo == 2) {
         value = gameState.difficulty + 3;
         row = data_02103dc4 + value * 8;
     } else {
@@ -481,18 +480,18 @@ void parts_set(FRAME_INFO_ *frame, u32 flags) {
     PartRecord *part;
 
     cursor = gameState.unk_49[2];
-    if (gameState.unk_8c == 0) {
+    if (gameState.continueFlag == 0) {
         for (i = 0; i < 0x20; i++) {
             data_0216f8b4[i] = data_0216f834[i];
         }
     }
     for (i = 0; i < frame->unk_02[0]; i++) {
         part = parts_select(frame, flags);
-        if (i == 0 && gameState.unk_8c == 0) {
+        if (i == 0 && gameState.continueFlag == 0) {
             cursor = gameState.unk_49[2];
         }
         currentPartId = part->partId;
-        data_02134968[i + 1] = part->infoRows;
+        areaInfoTables[i + 1] = part->infoRows;
         PartsSet(part->partId, frame->unk_02[2 + i * 2], frame->unk_02[3 + i * 2]);
         if (GetInfoAdrs(i + 1, 0) != 0) {
             MultiEventSet((u16 *)GetInfoAdrs(i + 1, 0), frame->unk_02[2 + i * 2], frame->unk_02[3 + i * 2], i + 1);

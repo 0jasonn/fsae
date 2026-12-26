@@ -22,7 +22,7 @@ static inline BOOL allocRubyToken(TextTokenizer *self, u8 **out) {
     self->poolUsed += 0x10;
     token = top - 0x10;
     if (token != NULL) {
-        *(void **)token = data_0211af3c;
+        *(void **)token = Knife_Message_RubyBeginTagToken_vtable;
         ((Text *)(token + 4))->clear();
         *(s32 *)(token + 4) = 0;
         *(s32 *)(token + 8) = 0;

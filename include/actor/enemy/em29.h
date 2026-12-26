@@ -11,7 +11,7 @@ typedef struct Vars_020417e8 {
     /* 6e */ u16 cycleTimer;       // counts down from 0x1e
     /* 70 */ u16 subPosX;          // scroll position, stepped by 8 per frame
     /* 72 */ u16 subPosY;          // scroll position, stepped by 8 per frame
-    /* 74 */ u8 unk_74[2];
+    /* 74 */ u8 bossDropCount[2];
     /* 76 */ u16 phaseTimer;       // counts down from 0x12c in the parts sequence
     /* 78 */ u8 orbitOffsets[8];   // packed offsets: low nibble x, high nibble y, 0x88 = no offset
 } Vars_020417e8;
@@ -77,7 +77,7 @@ extern u16 scrollArgs[3];        // scroll arguments for ObjAffineSet2
 
 extern const u8 em30_type1Hitbox[];
 extern const u8 em30_type2Hitbox[];
-extern const u8 data_020d34da[];
+extern const u8 em30_type3Hitbox[];
 extern const u8 em30_randRangeByPlayers[];
 extern const u32 flagBits[];
 extern const u8 em30_spriteTable[];
@@ -85,11 +85,11 @@ extern const u8 em31_typeFx[];
 extern const u8 em31_randomFx[];
 extern const EntityFunc em31_stateTable[];
 extern const EntityFunc em31_handlerTable[];
-extern const u16 data_020d35ec[];
+extern const u16 em31_speeds[];
 extern const u16 *encntScripts[];
 extern u8 encntSharedState[];
-extern const u8 data_020f270c[];
-extern const void *data_020d35f4[];
+extern const u8 encntRecordChoices[];
+extern const void *em31_hitbox[];
 
 
 #endif

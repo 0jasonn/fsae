@@ -15,14 +15,14 @@
 //   0x020246b4 boots_plsync
 //   0x020247b4 boots_nop
 
-extern const EntityFunc data_020ce524[]; // state handlers, indexed by e->action
+extern const EntityFunc boots_actions[]; // state handlers, indexed by e->action
 
 void boots_move(Entity *e);
 
 // Boots main: runs the state handler while the game is not frozen, then the common object update.
 void Boots(Entity *e) {
     if (objActionsFrozen == 0) {
-        data_020ce524[e->action](e);
+        boots_actions[e->action](e);
     }
     DrawEntity(e);
 }
@@ -89,8 +89,8 @@ void boots_move(Entity *e) {
 
 // boots_plsync (0x020246b4): copies the template's sprite flip to the boots, inverted when bit 1 of animationState is set.
 
-extern const s8 data_020ce52c[];           // hitbox offsets, four bytes per pair of animation states
-extern const s8 data_020ce51c[];           // (x, y) offsets per animation state, pairs of signed bytes
+extern const s8 boots_hitboxRects[];           // hitbox offsets, four bytes per pair of animation states
+extern const s8 boots_cellCheckOffsets[];           // (x, y) offsets per animation state, pairs of signed bytes
 
 void boots_plsync(Entity *e, Entity *tmpl) {
     s8 *hitbox;
@@ -104,12 +104,12 @@ void boots_plsync(Entity *e, Entity *tmpl) {
     } else {
         e->frameIndex = 0xff;
     }
-    ((s8 *)e->hitbox)[0] = data_020ce52c[(e->animationState >> 1) * 4];
-    ((s8 *)e->hitbox)[1] = data_020ce52c[(e->animationState >> 1) * 4 + 1];
-    ((s8 *)e->hitbox)[6] = data_020ce52c[(e->animationState >> 1) * 4 + 2];
-    ((s8 *)e->hitbox)[7] = data_020ce52c[(e->animationState >> 1) * 4 + 3];
+    ((s8 *)e->hitbox)[0] = boots_hitboxRects[(e->animationState >> 1) * 4];
+    ((s8 *)e->hitbox)[1] = boots_hitboxRects[(e->animationState >> 1) * 4 + 1];
+    ((s8 *)e->hitbox)[6] = boots_hitboxRects[(e->animationState >> 1) * 4 + 2];
+    ((s8 *)e->hitbox)[7] = boots_hitboxRects[(e->animationState >> 1) * 4 + 3];
     anim = e->animationState & 0xe;
-    func_0208a224(e, 0, data_020ce51c[anim], data_020ce51c[anim + 1]);
+    func_0208a224(e, 0, boots_cellCheckOffsets[anim], boots_cellCheckOffsets[anim + 1]);
 }
 
 // Empty action of the boots object (entry of its action table at 0x021165b4), directly after boots_plsync.

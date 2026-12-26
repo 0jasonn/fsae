@@ -12,7 +12,7 @@ typedef struct Vars_Set48Switch {
     /* 7c */ u32 selectMask; // ParseTypeBits(type2): flag bits this switch may set when hit
 } Vars_Set48Switch;
 
-extern const u8 data_020db0bc[];     // hitbox of the switch
+extern const u8 set48_hitbox[];     // hitbox of the switch
 
 void set48_init(Entity *e);
 

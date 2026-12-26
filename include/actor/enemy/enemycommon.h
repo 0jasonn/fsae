@@ -18,15 +18,15 @@ extern const u16 *const enemyInitIndirect[];
 
 
 // Data and helpers used by the enemy registration code
-extern const u8 data_020d41b0[];                 // boss drop table, 4 bytes per row
-extern u8 data_021348e8;                         // registered item count, see ItemRegist
-extern u8 data_02134934[8];                      // registered item ids
-extern u8 data_021348f8[4];                      // 4-entry table written by MultiEventSet
+extern const u8 emBossDropTable[];                 // boss drop table, 4 bytes per row
+extern u8 itemRegistCount;                         // registered item count, see ItemRegist
+extern u8 itemRegistIds[8];                      // registered item ids
+extern u8 multiEventTypes[4];                      // 4-entry table written by MultiEventSet
 
 typedef struct ParseTypeTable {
     u32 bits[8];
 } ParseTypeTable;
-extern const ParseTypeTable data_020d42b4;       // copied to the stack by ParseTypeBits
+extern const ParseTypeTable parseTypeBitsTable;       // copied to the stack by ParseTypeBits
 
 s32 RegistStopBlock(u16 *list, u8 a);
 u8 *Cockpit_GetGfxAddr(s32 index);  // src/game/item.cpp
@@ -37,11 +37,11 @@ extern const u8 nativeInitListB[];   // nativeInitListB
 extern const u8 nativeInitListD[];   // nativeInitListD
 extern const u8 nativeInitListA[];   // nativeInitListA
 extern const u8 nativeInitListC[];   // nativeInitListC
-extern const u8 data_020f3a8e[];
-extern const u8 data_020f3a91[];
-extern const u8 data_020f3a94[];
-extern const u8 data_020f3a99[];
-extern const u8 data_020f3a9e[];
+extern const u8 nativeInitListF[];
+extern const u8 nativeInitListG[];
+extern const u8 nativeInitListH[];
+extern const u8 nativeInitListI[];
+extern const u8 nativeInitListJ[];
 
 // Spawns a child actor of e at the given position offsets (dsd name ObjPosCopyOfs32)
 void ObjPosCopyOfs32(Entity *child, Entity *e, s32 a, s32 b);

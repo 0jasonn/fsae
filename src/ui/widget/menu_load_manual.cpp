@@ -20,7 +20,7 @@ public:
     virtual void *mount(u32 tag, s32 lang, const char *path) = 0;
 };
 
-// The table func_020bf09c finds in the "langs" resource
+// The table Menu_FindLangTable finds in the "langs" resource
 typedef struct LangEntry {
     u32 unk_00;
     const u16 *codes;
@@ -38,7 +38,7 @@ void Menu_LoadManual(void *menu, s32 lang) {
         lang = data_020df004[ownerInfo.language];
     }
     if (((ArcResource *)((u8 *)menu + 0x40500))->mount(0x6e746d63, lang, (const char *)data_02127178) == NULL) {
-        func_020bf09c(&entry, (void *)data_02127180, (u8 *)menu + 0x40500);
+        Menu_FindLangTable(&entry, (void *)data_02127180, (u8 *)menu + 0x40500);
         lang = entry.codes[0];
     }
     ((ArcResource *)((u8 *)menu + 0x40500))->setLanguage(lang);

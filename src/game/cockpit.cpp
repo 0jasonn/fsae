@@ -188,7 +188,7 @@ void fill_rect(u8 x, u8 y, u8 width, u8 height) {
 // (3 and 4 draw the frame and the key counters, 5 puts the map markers), otherwise it closes the map and redraws.
 void mapmode_move(void) {
     if (!(playerKeysPrev[localPlayerIndex] & 0x400) || (u8)(messageRequest.phase & 0x7f) != 0 || frameCounter.pauseRequest != 0 ||
-        gameState.unk_6e >= 2 || cockpitState.mode != 1) {
+        gameState.clearState >= 2 || cockpitState.mode != 1) {
         cockpitState.mapStep = 0;
         cockpitState.clearMask = 1 << (cockpitState.bufferIndex ^ 1);
         displayState.blendCnt = 0;

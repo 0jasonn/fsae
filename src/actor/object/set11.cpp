@@ -11,7 +11,7 @@
 //   0x020637c8 set11_break (original name)
 
 void Set11(Entity *e) {
-    data_020d9f70[e->action](e);
+    set11_actions[e->action](e);
 }
 
 // set11_init, 0x020635d8: shows the actor, sets its hitbox and status, starts the first action, resets the
@@ -23,7 +23,7 @@ void set11_init(Entity *e) {
     *(u8 *)&e->attackKnockback = 0xf4;
     e->hurtType = 0x35;
     e->hitType = 0xd;
-    e->hitbox = data_020d9f66;
+    e->hitbox = set11_hitbox;
     e->collisionMask = 0x7ff;
     e->action++;
     AllocAffineSlot(e);

@@ -5,7 +5,7 @@
 #include "knife/message/text_tokenizer.h"
 
 // Tag tokens of the message text (Knife::Message::*TagToken and PlainTextToken), 0x0208f434 to 0x0208f9c8.
-// Each token is its vtable pointer followed by the tag value. The vtables (data_0211ad5c, data_0211ad7c, ...)
+// Each token is its vtable pointer followed by the tag value. The vtables (Knife_Message_TerminateToken_vtable, Knife_Message_PlainTextToken_vtable, ...)
 // give the slots: 0 dtorSlot, 1 the deleting dtor, 2 getLength, 3 isEOL, 4 getText, 5 analyze.
 // The ruby tokens and TerminateToken are declared in engine/text_tokenizer.h.
 //

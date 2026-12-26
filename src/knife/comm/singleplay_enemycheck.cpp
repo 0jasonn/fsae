@@ -82,7 +82,7 @@ BOOL Knife_Single_SinglePlay_UpdateEnemyCheck(void *self, SpWorkPair *pair) {
     } else {
         if (work->partnerState <= 2 || (work->partnerState > 0xc && work->partnerState <= 0xf && pair->nearFlag != 0)) {
             found = 0;
-            if (gameState.unk_01 == 2 && gameState.periodicFlag != 0) {
+            if (gameState.stageNo == 2 && gameState.periodicFlag != 0) {
                 node = (Entity *)objListHeads[4].next;
                 while (node != (Entity *)&objListHeads[4]) {
                     if (node->objId == 0x30 && node->type == 0 && Em30CheckAttack(node)) {

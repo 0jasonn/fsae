@@ -21,7 +21,7 @@ static inline void showObject(UIObject *obj, s32 x, s32 y) {
 }
 
 static inline void finishRemove(ModeSelUIView *self, s32 x, s32 y, s32 duration) {
-    self->unk_60 = 0x835;
+    self->pendingMessageId = 0x835;
     UIObject_movePos(&fileSelListPanel, x, y, duration, ANIMATION_CURVE_EASE_OUT);
 }
 
@@ -29,17 +29,17 @@ static inline void setRowVisible(u8 index, u8 visible) {
     fileSelUIObjects[index].unk_02[1] = visible;
 }
 
-// modeSelUIView::updateRemove() (0x020aa4ac): the confirmation screen for removing a file (unk_5d is the state,
-// unk_5b the cursor on yes / no, unk_5e a frame timer)
+// modeSelUIView::updateRemove() (0x020aa4ac): the confirmation screen for removing a file (step is the state,
+// cursor the cursor on yes / no, timer a frame timer)
 s32 modeSelUIView_updateRemove(void *selfPtr) {
     ModeSelUIView *self = (ModeSelUIView *)selfPtr;
     ModeSelPairs pairs = data_020de784;
     ModeSelIndexTable labels = data_020de7b0;
     s32 next = 0;
-    s8 oldCursor = self->unk_5b;
+    s8 oldCursor = self->cursor;
     u32 i;
 
-    switch (self->unk_5d) {
+    switch (self->step) {
     case 0:
         for (i = 0; i < 2; i++) {
             UIObject *obj = &fileSelUIObjects[pairs.pair[i][0]];
@@ -59,8 +59,8 @@ s32 modeSelUIView_updateRemove(void *selfPtr) {
         UIObject_movePos(&data_0217f5d4, sTopPanelPos[0] << 12, sTopPanelPos[1] << 12, sPanelMoveFrames, ANIMATION_CURVE_EASE_OUT);
         UIObject_movePos(&fileSelListPanel, sListPanelPos[0] << 12, sListPanelPos[1] << 12, sPanelMoveFrames, ANIMATION_CURVE_EASE_OUT);
         knife_title_dialogDisp(0x838);
-        self->unk_5d = 5;
-        self->unk_5b = 0;
+        self->step = 5;
+        self->cursor = 0;
         break;
     case 5:
         if (UIObject_getDurationRatio(&fileSelUIObjects[pairs.pair[0][0]]) != 0x1000) {
@@ -68,21 +68,21 @@ s32 modeSelUIView_updateRemove(void *selfPtr) {
         }
         switch (keysPressed) {
         case 2:
-            self->unk_5d = 0x14;
+            self->step = 0x14;
             break;
         case 0x20:
-            self->unk_5b--;
+            self->cursor--;
             break;
         case 0x10:
-            self->unk_5b++;
+            self->cursor++;
             break;
         case 1:
-            if (self->unk_5b == 0) {
-                self->unk_5d = 0x14;
-            } else if (self->unk_5b == 1) {
+            if (self->cursor == 0) {
+                self->step = 0x14;
+            } else if (self->cursor == 1) {
                 *(u32 *)0x04001000 = (*(u32 *)0x04001000 & ~0x1f00) | 0x1900;
-                self->unk_5d = 0xf;
-                self->unk_5e = 0x3c;
+                self->step = 0xf;
+                self->timer = 0x3c;
                 subtask_dialogCreate(7, 0, 0, 0);
                 for (s32 j = 0; j < 2; j++) {
                     setRowVisible(pairs.pair[j][0], 0);
@@ -98,35 +98,35 @@ s32 modeSelUIView_updateRemove(void *selfPtr) {
             }
             break;
         }
-        clamp_s8(self->unk_5b, 0, 1);
-        if (oldCursor != self->unk_5b) {
+        clamp_s8(self->cursor, 0, 1);
+        if (oldCursor != self->cursor) {
             SoundReq(0x3d);
         }
         CTRL->uiObjects[3].durationFP = 0;
-        CTRL->uiObjects[3].pos.x = data_020de86c[self->unk_5b].x << 12;
-        CTRL->uiObjects[3].pos.y = data_020de86c[self->unk_5b].y << 12;
+        CTRL->uiObjects[3].pos.x = data_020de86c[self->cursor].x << 12;
+        CTRL->uiObjects[3].pos.y = data_020de86c[self->cursor].y << 12;
         fileSelUIViewCtrl_addOamEntry_0ad964(CTRL, 3);
         break;
     case 0xf:
-        if (self->unk_5e == 0x1e) {
+        if (self->timer == 0x1e) {
             fsDeleteFile(data_021806f0[0x53d]);
         }
-        if (--self->unk_5e == 0) {
-            self->unk_5e = 2;
-            self->unk_5d = 0x10;
+        if (--self->timer == 0) {
+            self->timer = 2;
+            self->step = 0x10;
             subtask_dialogDelete();
         }
         break;
     case 0x10:
-        if (--self->unk_5e == 0) {
+        if (--self->timer == 0) {
             FileSelUIView *view = (FileSelUIView *)self->base.parent;
 
             basedUIView_pop_view(&view->base);
-            view->flag42 = 0;
-            view->flag43 = 1;
-            view->flag40 = 0;
+            view->isListHidden = 0;
+            view->needsRedraw = 1;
+            view->cursor = 0;
             view->base.enter();
-            self->unk_5b = 0;
+            self->cursor = 0;
         }
         break;
     case 0x14:
@@ -141,7 +141,7 @@ s32 modeSelUIView_updateRemove(void *selfPtr) {
         UIObject_movePos(&fileSelListPanel, sListPanelPos[0] << 12, (sListPanelPos[1] + sListPanelHiddenY) << 12, sPanelLeaveFrames,
                          ANIMATION_CURVE_EASE_IN);
         SoundReq(0x44);
-        self->unk_5d = 0x19;
+        self->step = 0x19;
         break;
     case 0x19:
         if (UIObject_getDurationRatio(&fileSelUIObjects[pairs.pair[0][0]]) == 0x1000) {
@@ -151,7 +151,7 @@ s32 modeSelUIView_updateRemove(void *selfPtr) {
         break;
     }
     for (s32 n = 0; n < 2; n++) {
-        if (self->unk_5b == n) {
+        if (self->cursor == n) {
             fileSelUIViewCtrl_addOamEntry_0ad964(CTRL, pairs.pair[n][0]);
         } else {
             fileSelUIViewCtrl_addOamEntry_0ad964(CTRL, pairs.pair[n][1]);

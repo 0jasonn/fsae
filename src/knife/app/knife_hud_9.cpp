@@ -23,7 +23,7 @@ void HudManager::update(int mode) {
         *(u32 *)(base + i * 8) = 0x10002f0;
         *(u16 *)(base + i * 8 + 4) = 0;
     }
-    if (v->state170 == 0) {
+    if (v->gameOverState == 0) {
         if (cockpitState.mode == 0) {
             return;
         }
@@ -31,7 +31,7 @@ void HudManager::update(int mode) {
         Knife_Hud_HudManager_updateStatusUp(this, mode);
         Knife_Hud_HudManager_updateCall(this, mode);
     } else {
-        if ((u32)(v->state170 - 2) > 1) {
+        if ((u32)(v->gameOverState - 2) > 1) {
             return;
         }
         Knife_Hud_HudManager_updateGameOver(this, mode);

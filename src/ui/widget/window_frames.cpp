@@ -53,7 +53,7 @@ void Window_drawSingleFrame(Pane *self, void *buffer, const s16 *ofs, const Pane
         partSize.y = size[1];
         partPos.x = pos[0];
         partPos.y = pos[1];
-        func_020b786c(buffer, partPos, partSize, &items[0].source, partBase, scale);
+        TileBuffer_blitMapRect(buffer, partPos, partSize, &items[0].source, partBase, scale);
     }
     Pane_calcRightRect(pos, size, ofs, &self->sizeX, extents);
     {
@@ -68,7 +68,7 @@ void Window_drawSingleFrame(Pane *self, void *buffer, const s16 *ofs, const Pane
         partSize.y = size[1];
         partPos.x = pos[0];
         partPos.y = pos[1];
-        func_020b786c(buffer, partPos, partSize, &items[0].source, partBase, scale);
+        TileBuffer_blitMapRect(buffer, partPos, partSize, &items[0].source, partBase, scale);
     }
     Pane_calcRectSum(pos, size, ofs, &self->sizeX, extents);
     {
@@ -83,7 +83,7 @@ void Window_drawSingleFrame(Pane *self, void *buffer, const s16 *ofs, const Pane
         partSize.y = size[1];
         partPos.x = pos[0];
         partPos.y = pos[1];
-        func_020b786c(buffer, partPos, partSize, &items[0].source, partBase, scale);
+        TileBuffer_blitMapRect(buffer, partPos, partSize, &items[0].source, partBase, scale);
     }
     Pane_calcRectOffset(pos, size, ofs, &self->sizeX, extents);
     {
@@ -98,7 +98,7 @@ void Window_drawSingleFrame(Pane *self, void *buffer, const s16 *ofs, const Pane
         partSize.y = size[1];
         partPos.x = pos[0];
         partPos.y = pos[1];
-        func_020b786c(buffer, partPos, partSize, &items[0].source, partBase, scale);
+        TileBuffer_blitMapRect(buffer, partPos, partSize, &items[0].source, partBase, scale);
     }
 }
 
@@ -138,7 +138,7 @@ void Window_drawQuadFrame(Pane *self, void *buffer, const s16 *ofs, const PaneIt
         partSize.y = size[1];
         partPos.x = pos[0];
         partPos.y = pos[1];
-        func_020b786c(buffer, partPos, partSize, &items[0].source, partBase, scale);
+        TileBuffer_blitMapRect(buffer, partPos, partSize, &items[0].source, partBase, scale);
     }
     Pane_calcRightRect(pos, size, ofs, &self->sizeX, extents);
     {
@@ -155,7 +155,7 @@ void Window_drawQuadFrame(Pane *self, void *buffer, const s16 *ofs, const PaneIt
         partSize.y = size[1];
         partPos.x = pos[0];
         partPos.y = pos[1];
-        func_020b786c(buffer, partPos, partSize, &items[1].source, partBase, scale);
+        TileBuffer_blitMapRect(buffer, partPos, partSize, &items[1].source, partBase, scale);
     }
     Pane_calcRectSum(pos, size, ofs, &self->sizeX, extents);
     {
@@ -172,7 +172,7 @@ void Window_drawQuadFrame(Pane *self, void *buffer, const s16 *ofs, const PaneIt
         partSize.y = size[1];
         partPos.x = pos[0];
         partPos.y = pos[1];
-        func_020b786c(buffer, partPos, partSize, &items[3].source, partBase, scale);
+        TileBuffer_blitMapRect(buffer, partPos, partSize, &items[3].source, partBase, scale);
     }
     Pane_calcRectOffset(pos, size, ofs, &self->sizeX, extents);
     {
@@ -189,6 +189,6 @@ void Window_drawQuadFrame(Pane *self, void *buffer, const s16 *ofs, const PaneIt
         partSize.y = size[1];
         partPos.x = pos[0];
         partPos.y = pos[1];
-        func_020b786c(buffer, partPos, partSize, &items[2].source, partBase, scale);
+        TileBuffer_blitMapRect(buffer, partPos, partSize, &items[2].source, partBase, scale);
     }
 }

@@ -7,7 +7,7 @@
 // Reader state of the tag parameters (the layout is the one of textreader.cpp)
 typedef struct KnifeTextReaderParams {
     void *vtbl;         // 0x00
-    u8 unk_04;
+    u8 terminated;
     u8 failed;          // 0x05: set once a read ran past the end of the parameters
     u8 unk_06[0x10 - 0x06];
     u8 *paramPtr;       // 0x10: next parameter bytes

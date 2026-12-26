@@ -12,7 +12,7 @@ typedef struct Vars_ThrowOwner {
     /* 71 */ u8 liftState; // nonzero while the player still holds a lifted object (guess)
 } Vars_ThrowOwner;
 
-extern const s8 data_020dd038[]; // (dx, dy) of the cell in front, per direction / 4
+extern const s8 throw_probeOffsets[]; // (dx, dy) of the cell in front, per direction / 4
 
 
 #endif

@@ -9,12 +9,12 @@ typedef struct Vars_02036ca4 {
     /* 70 */ u8 subPhase;
     /* 71 */ u8 tsubomiSlot;
     /* 72 */ u8 stormTimer;
-    /* 73 */ u8 unk_73;
+    /* 73 */ u8 stormAngle;
     /* 74 */ const u16 *pathCursor; // path
     /* 78 */ u16 targetX; // target x
     /* 7a */ u16 targetY; // target y
     /* 7c */ u8 attackSeed; // attack history
-    /* 7d */ u8 stormDir;  // +1 or 0xff (-1): swing direction added to unk_73
+    /* 7d */ u8 stormDir;  // +1 or 0xff (-1): swing direction added to stormAngle
     /* 7e */ u8 pathWait;
 } Vars_02036ca4;
 #define V(e) VARS(Vars_02036ca4, e)
@@ -35,7 +35,7 @@ extern const u8 em2f_fiveAttackCounts[];
 extern const u8 em2f_slotNext[][8];
 extern const u16 *const em2f_tsubomiPaths[];
 extern const u8 em2f_moveGateMasks[];
-extern const u8 data_020d1458[];
+extern const u8 em2f_stormPlayerBits[];
 extern const u16 *const em2f_stormPaths[];
 extern const u16 *const em2f_fivePaths[];
 extern const u8 em2f_vitalThresholds[][2];

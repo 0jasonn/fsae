@@ -15,7 +15,7 @@ u8 *SndState_LookupAt08(s32 index) {
     u8 *table;
     u32 offset;
 
-    state = data_021848b0.current;
+    state = sndArcState.current;
     block = *(u8 **)(state + 0x98);
     offset = *(u32 *)(block + 8);
     if (offset == 0) {
@@ -49,7 +49,7 @@ u8 *SndState_LookupAt0c(s32 index) {
     u8 *block;
     u32 offset;
 
-    state = data_021848b0.current;
+    state = sndArcState.current;
     table = *(u8 **)(state + 0x98);
     offset = *(u32 *)(table + 0xc);
     if (offset == 0) {
@@ -83,7 +83,7 @@ u8 *SndState_LookupAt10(s32 index) {
     u8 *block;
     u32 offset;
 
-    state = data_021848b0.current;
+    state = sndArcState.current;
     table = *(u8 **)(state + 0x98);
     offset = *(u32 *)(table + 0x10);
     if (offset == 0) {
@@ -117,7 +117,7 @@ u8 *SndState_LookupAt14(s32 index) {
     u8 *block;
     u32 offset;
 
-    state = data_021848b0.current;
+    state = sndArcState.current;
     table = *(u8 **)(state + 0x98);
     offset = *(u32 *)(table + 0x14);
     if (offset == 0) {
@@ -151,7 +151,7 @@ u8 *SndState_LookupAt18(s32 index) {
     u8 *block;
     u32 offset;
 
-    state = data_021848b0.current;
+    state = sndArcState.current;
     table = *(u8 **)(state + 0x98);
     offset = *(u32 *)(table + 0x18);
     if (offset == 0) {
@@ -186,7 +186,7 @@ u8 *SndState_LookupAt1c(s32 index) {
     u8 *block;
     u32 offset;
 
-    state = data_021848b0.current;
+    state = sndArcState.current;
     table = *(u8 **)(state + 0x98);
     offset = *(u32 *)(table + 0x1c);
     if (offset == 0) {

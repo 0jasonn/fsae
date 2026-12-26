@@ -42,11 +42,11 @@ void em1c_init(Entity *e) {
     e->direction = Random() & 0x18;
     vars->grabbed = NULL;
     em1c_sharedState.timer = 0;
-    em1c_sharedState.unk_00 = 0;
+    em1c_sharedState.lastControlledPlayer = 0;
 }
 
-extern const u8 data_020d04ec[];   // lengths indexed by timer >> 4
-extern const u8 data_020d04f4[];   // timers indexed by Random() & 3
+extern const u8 em1c_searchRanges[];   // lengths indexed by timer >> 4
+extern const u8 em1c_moveTimes[];   // timers indexed by Random() & 3
 
 // Wait: counts the shared timer and the own timer down. When the timer ends the actor picks a new timer and direction;
 // while it waits it looks for an object to hold (and keeps the shared state updated when the Knife state changes).
@@ -56,8 +56,8 @@ void em1c_wait(Entity *e) {
     charMove(e, 0);
     app = KnifeApp_getInstance();
     if (KnifeApp_isWirelessMode(app) == 0) {
-        if (em1c_sharedState.unk_00 != *Knife_Single_SinglePlay_GetInstance()) {
-            em1c_sharedState.unk_00 = *Knife_Single_SinglePlay_GetInstance();
+        if (em1c_sharedState.lastControlledPlayer != *Knife_Single_SinglePlay_GetInstance()) {
+            em1c_sharedState.lastControlledPlayer = *Knife_Single_SinglePlay_GetInstance();
             em1c_sharedState.timer = 0x5a;
         }
     }
@@ -67,7 +67,7 @@ void em1c_wait(Entity *e) {
     e->timer -= 1;
     if (e->timer == 0) {
         e->action = 2;
-        e->timer = data_020d04f4[Random() & 3];
+        e->timer = em1c_moveTimes[Random() & 3];
         if (VARS(Vars_Em1c, e)->grabbed != NULL) {
             e->direction = (GetDirectionToEntity(e, VARS(Vars_Em1c, e)->grabbed) + 4) & 0x18;
             return;
@@ -76,7 +76,7 @@ void em1c_wait(Entity *e) {
         return;
     }
     if (KnifeApp_isWirelessMode(app) == 0) {
-        u8 size = data_020d04ec[e->timer >> 4];
+        u8 size = em1c_searchRanges[e->timer >> 4];
         VARS(Vars_Em1c, e)->grabbed = FindTargetInRange(e, size, size);
         if (VARS(Vars_Em1c, e)->grabbed == NULL || em1c_sharedState.timer == 0) {
             VARS(Vars_Em1c, e)->grabbed = playerWork[*Knife_Single_SinglePlay_GetInstance()].entity;
@@ -89,7 +89,7 @@ void em1c_wait(Entity *e) {
         return;
     }
     {
-        u8 size = data_020d04ec[e->timer >> 4];
+        u8 size = em1c_searchRanges[e->timer >> 4];
         Entity *found = FindTargetInRange(e, size, size);
         VARS(Vars_Em1c, e)->grabbed = found;
         if (found == NULL) {
@@ -106,8 +106,8 @@ void em1c_move(Entity *e) {
 
     app = KnifeApp_getInstance();
     if (KnifeApp_isWirelessMode(app) == 0) {
-        if (em1c_sharedState.unk_00 != *Knife_Single_SinglePlay_GetInstance()) {
-            em1c_sharedState.unk_00 = *Knife_Single_SinglePlay_GetInstance();
+        if (em1c_sharedState.lastControlledPlayer != *Knife_Single_SinglePlay_GetInstance()) {
+            em1c_sharedState.lastControlledPlayer = *Knife_Single_SinglePlay_GetInstance();
             em1c_sharedState.timer = 0x5a;
         }
     }

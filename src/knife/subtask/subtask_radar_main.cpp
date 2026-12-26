@@ -61,8 +61,8 @@ void subTask_radar(void) {
             break;
         }
     }
-    if (status->unk_60 != 0 || status->unk_64 != 0) {
-        draw_radar_goal_pos(status->unk_60, status->unk_64);
+    if (status->goalX != 0 || status->goalY != 0) {
+        draw_radar_goal_pos(status->goalX, status->goalY);
     }
     data_0217e2cc[1] = (data_0217e2cc[1] + 1) % 24;
 }

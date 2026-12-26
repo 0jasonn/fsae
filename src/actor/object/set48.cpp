@@ -40,7 +40,7 @@ void set48_init(Entity *e) {
         palette = 0x8000;
     }
     e->spriteSettings.palette = palette;
-    e->hitbox = data_020db0bc;
+    e->hitbox = set48_hitbox;
     e->hitType = 0x39;
     e->collisionMask = 0x21aa;
     e->statusFlags = 0x99;

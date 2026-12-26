@@ -20,7 +20,7 @@ void set38_init(Entity *e) {
         child = GetSetWork(0x38, 0, 1);
         if (child != NULL) {
             ObjPosCopy(e, child);
-            data_02134920 = child;
+            set38_child = child;
             e->child = child;
             child->parent = e;
         } else {
@@ -52,7 +52,7 @@ void set38_move(Entity *e) {
     Entity *link;
 
     if (e->type == 0) {
-        if (data_02134920 != NULL && e->child == data_02134920) {
+        if (set38_child != NULL && e->child == set38_child) {
             em12_typeMasks[e->areaIndex] |= v->typeMask;
             return;
         }
@@ -62,11 +62,11 @@ void set38_move(Entity *e) {
         }
         link = playerWork[e->interactPlayer - 1].entity;
         if (AssignObj(VARS(Vars_Carrier, link)->carried) != 0) {
-            if (VARS(Vars_Carrier, link)->carried->child == data_02134920) {
-                data_02134920->action = 3;
-                data_02134920->timer = 2;
-                e->child = data_02134920;
-                data_02134920->parent = e;
+            if (VARS(Vars_Carrier, link)->carried->child == set38_child) {
+                set38_child->action = 3;
+                set38_child->timer = 2;
+                e->child = set38_child;
+                set38_child->parent = e;
                 func_02085fd0(e);
             }
         }

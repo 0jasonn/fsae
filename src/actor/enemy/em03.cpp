@@ -33,7 +33,7 @@ void em03_damage(Entity *e) {
     }
     if (e->contactFlags == 0x80) {
         attacker = e->contactedEntity;
-        e->collisionMask = data_020d1820[attacker->type];
+        e->collisionMask = em03_collisionMaskByPlayer[attacker->type];
         e->action = 6;
         e->timer = 0xf0;
         e->groundFxOffsetY = 0;
@@ -143,8 +143,8 @@ void em03_kuttsuki(Entity *e) {
         data_0212ceca[child->type * 0x94] |= 0x80;
         data_0212cee4[child->type * 0x94] = 1;
         ObjPosCopy(child, e);
-        e->x.HALF.HI += data_020d1844[(frameCounter.frame & 0x1c) >> 1];
-        e->y.HALF.HI += data_020d1844[((frameCounter.frame & 0x1c) >> 1) + 1];
+        e->x.HALF.HI += em03_kuttsukiOffsets[(frameCounter.frame & 0x1c) >> 1];
+        e->y.HALF.HI += em03_kuttsukiOffsets[((frameCounter.frame & 0x1c) >> 1) + 1];
         e->drawFlags.sortPriority = 3;
     } else if (data_0212ceb2[e->type2 * 0x94] == 0) {
         e->action++;

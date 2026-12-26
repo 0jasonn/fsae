@@ -1,6 +1,7 @@
 #include "engine/functions.h"
 #include "global.h"
 #include "actor/object/moji.h"
+#include "engine/language.h"
 
 // Set50 actor and its moji children (module set50), 0x0207005c .. 0x020701b8. Address -> name:
 //   0x0207005c Set50 (original name)
@@ -16,9 +17,8 @@ typedef struct Vars_Set50 {
 
 extern const EntityFunc set50_actionsType0[]; // indexed by e->action, used when e->type == 0
 extern const EntityFunc set50_actionsType1[]; // indexed by e->action, used for other types
-extern const u8 set50_spawnBaseTable[]; // indexed by data_021348d8
+extern const u8 set50_spawnBaseTable[]; // indexed by languageIndex
 extern const u16 set50_spawnTotalTable[]; // indexed by spawnBase
-extern u8 data_021348d8;
 
 void Set50(Entity *e) {
     if (e->type == 0) {
@@ -31,7 +31,7 @@ void Set50(Entity *e) {
 void set50_init(Entity *e) {
     e->action = 1;
     e->timer = 0x3c;
-    VARS(Vars_Set50, e)->spawnBase = set50_spawnBaseTable[data_021348d8];
+    VARS(Vars_Set50, e)->spawnBase = set50_spawnBaseTable[languageIndex];
     VARS(Vars_Set50, e)->spawnTotal = set50_spawnTotalTable[VARS(Vars_Set50, e)->spawnBase];
 }
 

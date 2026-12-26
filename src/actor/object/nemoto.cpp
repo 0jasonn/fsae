@@ -18,7 +18,7 @@ void nemoto_init(Entity *e) {
 // Calls nemoto_setdist (0x0206c328, nemoto_2.cpp).
 
 extern const s16 trigTable[];        // sine table, sin at [dir * 8], cos at [dir * 8 + 0x40]
-extern const u8 data_020daa0f[];     // direction index per e->type (data_020daa0f)
+extern const u8 nemoto_leverDirs[];     // direction index per e->type (nemoto_leverDirs)
 void nemoto_setdist(Entity *e);
 
 typedef struct Vars_NemotoLever {
@@ -42,7 +42,7 @@ void nemoto_leverMove(Entity *e) {
     s32 cosValue;
 
     player = playerWork[e->type2].entity;
-    dir = data_020daa0f[e->type];
+    dir = nemoto_leverDirs[e->type];
     if (v->progress > v->target) {
         oldX = player->x.HALF.HI;
         oldY = player->y.HALF.HI;

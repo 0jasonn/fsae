@@ -73,10 +73,10 @@ s32 Ctrl_handleTouch(CtrlTouchObj *self, CtrlTouchResult *result, const CtrlTouc
                 result->action = Ctrl_advanceSelection(self);
                 break;
             case 7:
-                func_020bb788(self, 0);
+                Ctrl_setMode(self, 0);
                 break;
             case 8:
-                func_020bb788(self, 1);
+                Ctrl_setMode(self, 1);
                 break;
             }
         }

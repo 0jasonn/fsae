@@ -14,9 +14,9 @@ typedef struct SliderCtrl {
     void *sliderA;     // 0x5c
     void *sliderB;     // 0x60
     u8 unk_64[8];
-    void *unk_6c;      // 0x6c
+    void *listButton;      // 0x6c
     u8 unk_70[0x3d];
-    u8 flag;           // 0xad
+    u8 isListOpen;           // 0xad
 } SliderCtrl;
 
 // Ctrl_getSliderIndexA(self) (0x020bac20, provisional name): the index of the slider at +0x5c
@@ -26,12 +26,12 @@ s32 Ctrl_getSliderIndexA(SliderCtrl *self) {
 }
 
 // Ctrl_setSliderIndexA(self, value) (0x020bac2c, provisional name): sets the index of the slider at +0x5c, and when it
-// changed, its position, then calls func_020bb148
+// changed, its position, then calls Ctrl_setupSliderB
 extern "C" void Ctrl_setSliderIndexA(SliderCtrl *self, s32 value);
 void Ctrl_setSliderIndexA(SliderCtrl *self, s32 value) {
     if (Slider_setIndex(self->sliderA, value) != 0) {
         Slider_setPositionFromIndex(self->sliderA);
-        func_020bb148(self);
+        Ctrl_setupSliderB(self);
     }
 }
 
@@ -56,6 +56,6 @@ void Ctrl_setSliderIndexB(SliderCtrl *self, s32 value) {
 // then calls RectSlot2_setFlag with the pointer at +0x6c and 1 when that byte is zero, otherwise 0
 void Ctrl_setFlagAndUpdate(void *selfv, s32 value) {
     SliderCtrl *self = (SliderCtrl *)selfv;
-    self->flag = (u8)value;
-    RectSlot2_setFlag(self->unk_6c, ((value & 0xff) == 0) ? 1 : 0);
+    self->isListOpen = (u8)value;
+    RectSlot2_setFlag(self->listButton, ((value & 0xff) == 0) ? 1 : 0);
 }

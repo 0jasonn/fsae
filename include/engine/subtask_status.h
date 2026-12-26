@@ -9,15 +9,15 @@
 typedef struct SUBTASK_PLAYER_WORK {
     u32 linkOk : 1;
     u32 isLocal : 1;
-    u32 flag : 2;
-    u32 bit4 : 1;
-    u32 bit5 : 1;
-    u32 bit6 : 1;
-    u32 bit7 : 1;
-    u32 bit8 : 1;
-    u32 field9 : 2;
-    u32 field11 : 2;
-    u32 field13 : 2;
+    u32 playerColor : 2;
+    u32 daikaitengiri : 1;
+    u32 mastersword : 1;
+    u32 kazenosinden : 1;
+    u32 tokinoshinden : 1;
+    u32 shuurenjo : 1;
+    u32 moriKey : 2;
+    u32 iceKey : 2;
+    u32 fireKey : 2;
     u32 unk_04;
     u32 medalValue;
     u32 ruppyValue;

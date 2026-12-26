@@ -16,7 +16,7 @@ void SndVoice_Setup(SndVoice *voice, s32 flag) {
         SndVoice_Stop(voice);
         return;
     }
-    SndList_Setup(&v->subList, 0, flag);
+    SndFader_Set(&v->subList, 0, flag);
     SndVoice_SetPriority(voice, 0);
     v->state = 2;
 }
@@ -39,14 +39,14 @@ SndRecord *SndVoicePool_Acquire(s32 group, SndVoiceOwner *owner) {
     u8 *pool;
     SndVoiceFull *node;
 
-    pool = (u8 *)data_02184304 + group * 0x24;
+    pool = (u8 *)sndPlayerTable + group * 0x24;
     node = (SndVoiceFull *)LinkList_Next((SndList *)(pool + 0xc), 0);
     if (node == 0) {
         return 0;
     }
     LinkList_Remove((SndList *)(pool + 0xc), node);
     node->owner = owner;
-    owner->unk_08 = (u32)node;
+    owner->heapEntry = (u32)node;
     SndRecord_Clear(node->record);
     return node->record;
 }
@@ -60,10 +60,10 @@ void SndVoice_Reset(SndVoice *voice) {
     v->startPending = 0;
     v->unk_34 = 0;
     v->volume = 0;
-    v->unk_40 = 0x7f;
-    v->unk_41 = 0x7f;
-    SndList_Clear(&v->subList);
-    SndList_Setup(&v->subList, (u8 *)0x7f00, 1);
+    v->initialVolume = 0x7f;
+    v->externalVolume = 0x7f;
+    SndFader_Init(&v->subList);
+    SndFader_Set(&v->subList, (u8 *)0x7f00, 1);
 }
 
 // SndVoice_InsertSorted: queues a voice into a list before the first node of a lower priority (the node's priority
@@ -86,14 +86,14 @@ void SndVoice_InsertSorted(SndList *list, SndVoice *voice) {
 void SndVoice_InsertGlobal(SndVoice *voice) {
     u8 *node;
 
-    node = LinkList_Next(&data_02183eb8, 0);
+    node = LinkList_Next(&sndVoiceActiveList, 0);
     while (node != 0) {
         if (voice->priority < ((SndVoice *)node)->priority) {
             break;
         }
-        node = LinkList_Next(&data_02183eb8, node);
+        node = LinkList_Next(&sndVoiceActiveList, node);
     }
-    SndList_InsertBefore(&data_02183eb8, node, voice);
+    SndList_InsertBefore(&sndVoiceActiveList, node, voice);
 }
 
 // SndVoice_Stop: lowers the volume of a voice in state 2, stops its sequence and releases it.
@@ -112,15 +112,15 @@ void SndVoice_Stop(SndVoice *voice) {
 SndVoice *SndVoice_Allocate(s32 priority) {
     SndVoiceFull *node;
 
-    node = (SndVoiceFull *)LinkList_Next(&data_02183eac, 0);
+    node = (SndVoiceFull *)LinkList_Next(&sndVoiceFreeList, 0);
     if (node == 0) {
-        node = (SndVoiceFull *)LinkList_Next(&data_02183eb8, 0);
+        node = (SndVoiceFull *)LinkList_Next(&sndVoiceActiveList, 0);
         if (priority < node->priority) {
             return 0;
         }
         SndVoice_Stop((SndVoice *)node);
     }
-    LinkList_Remove(&data_02183eac, node);
+    LinkList_Remove(&sndVoiceFreeList, node);
     node->priority = priority;
     SndVoice_InsertGlobal((SndVoice *)node);
     return (SndVoice *)node;
@@ -147,8 +147,8 @@ void SndVoice_Release(SndVoice *voice) {
         *(u32 *)((u8 *)v->record + 0xc) = 0;
         v->record = 0;
     }
-    LinkList_Remove(&data_02183eb8, v);
-    SndList_Append(&data_02183eac, (u8 *)v);
+    LinkList_Remove(&sndVoiceActiveList, v);
+    SndList_Append(&sndVoiceFreeList, (u8 *)v);
     v->state = 0;
 }
 
@@ -161,10 +161,10 @@ void SndVoicePool_DisposeHeap(SndVoice *voice) {
     }
     SndRecord_Free(voice->record);
     if (voice->owner != 0) {
-        voice->owner->unk_08 = 0;
+        voice->owner->heapEntry = 0;
         return;
     }
-    LinkList_Remove(data_02184304 + voice->index * 0x24 + 0xc, voice);
+    LinkList_Remove(sndPlayerTable + voice->index * 0x24 + 0xc, voice);
 }
 
 // SndVoice_SetPriority: takes the voice out of its own list and the global list, stores the priority, then puts it
@@ -178,7 +178,7 @@ void SndVoice_SetPriority(SndVoice *voice, u8 priority) {
         LinkList_Remove(list, voice);
         voice->list = 0;
     }
-    LinkList_Remove(&data_02183eb8, voice);
+    LinkList_Remove(&sndVoiceActiveList, voice);
     voice->priority = priority;
     if (list != 0) {
         SndVoice_InsertSorted(list, voice);
@@ -191,6 +191,6 @@ void SndVoice_ReleaseChannel(SndVoice *voice) {
     if (voice->channelMask != 0) {
         SndChannel_Unlock(voice->channelMask);
         voice->channelMask = 0;
-        voice->unk_50 = 0;
+        voice->channelCount = 0;
     }
 }

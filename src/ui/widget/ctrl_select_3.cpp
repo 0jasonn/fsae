@@ -24,7 +24,7 @@ s32 Ctrl_retreatSelection(void *selfv) {
     s32 sliderBIndex;
     s16 prevIndex;
 
-    if (self->flagAd != 0) {
+    if (self->isListOpen != 0) {
         return result;
     }
     index = self->sliderA->index;
@@ -51,7 +51,7 @@ done:
     if (result != 0) {
         RectFlagPair_setFlag(self, 0);
         CtrlSelect_updateMoveFlags(self);
-        *(u16 *)(self->unk_70 + 0x18) = 10;
+        *(u16 *)(self->prevButton + 0x18) = 10;
         Menu_AcquirePoolEntry(self->pool, 2, 0x80);
     } else {
         Menu_AcquirePoolEntry(self->pool, 5, 0x80);

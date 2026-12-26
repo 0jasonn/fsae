@@ -23,8 +23,8 @@ typedef struct Vars_Set69Type1 {
 } Vars_Set69Type1;
 
 extern const EntityFunc set69_type1Actions[]; // set69_type1Actions, indexed by e->action
-extern const s8 data_020dc044[];              // two y offsets used by type1_suikomare
-extern u32 data_020d70ec[];                   // map load block passed to MapLoad by type0_bgreset
+extern const s8 set69_suikomareShake[];              // two y offsets used by type1_suikomare
+extern u32 set69_bgResetMap[];                   // map load block passed to MapLoad by type0_bgreset
 #include "engine/blend_request.h"
 #include "engine/em2f_map_flag.h"
 extern KnifeObjAffineSrcData scrollArgs;     // scale x, scale y, angle for ObjAffineSet2 (scrollArgs, bss)

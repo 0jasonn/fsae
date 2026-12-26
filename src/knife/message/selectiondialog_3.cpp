@@ -64,7 +64,7 @@ BOOL Knife_Message_selectionDialog_update_move(void *a) {
     Knife_Message_MessageSelect_update(self);
     if (self->selectState != 3) {
         s32 attr;
-        s32 pal = self->unk_6a;
+        s32 pal = self->highlightPalette;
         if (self->unk_69 != 0) {
             attr = *(u16 *)&self->msgScrn[0x10] & 0x3ff;
         } else {

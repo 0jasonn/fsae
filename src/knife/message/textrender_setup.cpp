@@ -12,12 +12,12 @@ void Knife_Message_TextRender_setupFromMsgScrn(KnifeTextRender *self, const Text
 
     void *font;
 
-    self->unk_76 = 0x10;
-    self->unk_77 = 0;
-    self->unk_78 = info->unk_18;
+    self->lineHeight = 0x10;
+    self->offsetY = 0;
+    self->colorMapIndex = info->colorMapIndex;
     self->selectCount = 0;
     *(u8 **)((u8 *)self + 0x2c) = info->screenBuffer;
-    self->unk_82 = info->palette;
+    self->palette = info->palette;
     charInfo = info->charInfo;
     Record_InitTable((u8 *)self + 4, info->charBase, width, height, 4);
     font = KnifeApp_getField20Address(KnifeApp_getInstance());
@@ -40,15 +40,15 @@ void Knife_Message_TextRender_setupCanvas(KnifeTextRender *self, const TextRende
     void *font;
     KnifeTextLengthAnalyzer analyzer;
 
-    self->unk_78 = info->unk_18;
+    self->colorMapIndex = info->colorMapIndex;
     *(u8 **)((u8 *)self + 0x2c) = info->screenBuffer;
     self->selectCount = 0;
-    if (info->unk_15 != 0) {
+    if (info->centered != 0) {
         Knife_Message_TextRender_setField83(self, 1);
     } else {
         Knife_Message_TextRender_setField83(self, 0);
     }
-    self->unk_82 = info->palette;
+    self->palette = info->palette;
     Knife_Message_TextLengthAnalyzer_TextLengthAnalyzer(&analyzer);
     KnifeApp_MessageRequest(KnifeApp_getInstance(), index, info->appWork, &analyzer, 0);
     Knife_Message_TextRender_setCenteringParam(self, analyzer.lineIndex, analyzer.counts);

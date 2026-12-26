@@ -76,10 +76,10 @@ void set33_throw(Entity *e) {
     YureSet(0x1e, e->type);
 }
 
-extern const s8 data_020da86a[];
-extern const s8 data_020da872[];
-extern const s8 data_020da87c[];
-extern const u16 data_020da8d4[];
+extern const s8 set33_breakOffsets0[];
+extern const s8 set33_breakOffsets1[];
+extern const s8 set33_breakOffsets2[];
+extern const u16 set33_breakItemTypes[];
 
 void breakset(Entity *e) {
     Entity *spawn;
@@ -93,7 +93,7 @@ void breakset(Entity *e) {
             ObjPosCopy(e, spawn);
         }
         count = 3;
-        offsets = data_020da86a;
+        offsets = set33_breakOffsets0;
         SoundReqClipped(e, 0x6b);
         break;
     case 1:
@@ -106,7 +106,7 @@ void breakset(Entity *e) {
             ObjPosCopyOfs32(e, spawn, zero, zero - 0x80000);
         }
         count = 4;
-        offsets = data_020da872;
+        offsets = set33_breakOffsets1;
         SoundReqClipped(e, 0x6c);
         break;
     case 2:
@@ -127,12 +127,12 @@ void breakset(Entity *e) {
             ObjPosCopyOfs32(e, spawn, 0x100000, 0x100000);
         }
         count = 5;
-        offsets = data_020da87c;
+        offsets = set33_breakOffsets2;
         SoundReqClipped(e, 0x6d);
         break;
     }
     for (; count >= 0; count--) {
-        spawn = GetSetWork(zero, (u8)data_020da8d4[Random() & 0x1f], 1);
+        spawn = GetSetWork(zero, (u8)set33_breakItemTypes[Random() & 0x1f], 1);
         if (spawn != NULL) {
             spawn->direction = (Random() & 0x1f) | 0x80;
             ObjPosCopyOfs32(e, spawn, offsets[count * 2] << 16, offsets[count * 2 + 1] << 16);

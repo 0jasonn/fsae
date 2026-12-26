@@ -2,38 +2,23 @@
 #include "global.h"
 #include "engine/sound/sndsys_api.h"
 #include "sdk/snd/snd_command.h"
+#include "engine/sound/sndstop.h"
 
 extern "C" {
 void OSi_CpuClear32(u32 value, void *dst, u32 size);
 }
 
-// Global stop state at data_0218485c (provisional): active flag at +0, two buffers with their size, two timer values
-// and a channel index.
-typedef struct SndStopState {
-    /* 00 */ s32 active;
-    /* 04 */ u8 unk_04[0x0c - 0x04];
-    /* 0c */ void *bufferA;
-    /* 10 */ void *bufferB;
-    /* 14 */ u32 bufferSize;
-    /* 18 */ u8 unk_18[0x1c - 0x18];
-    /* 1c */ s32 unk_1c;
-    /* 20 */ u8 unk_20[0x24 - 0x20];
-    /* 24 */ u32 timerA;
-    /* 28 */ u32 timerB;
-    /* 2c */ s32 channelIndex;
-} SndStopState;
 
-extern "C" SndStopState data_0218485c;
 
-// SndSys_StopActiveTimer: when the stop state is active, stops its timer (the channel's bit, or none when the index is
+// SndSys_StopActiveTimer: when the capture state is active, stops its timer (the channel's bit, or none when the index is
 // negative), then flushes the command queue and waits for the last command.
 void SndSys_StopActiveTimer(void) {
-    SndStopState *state;
+    SndCaptureState *state;
     s32 index;
     u32 mask;
     u32 tag;
 
-    state = &data_0218485c;
+    state = &sndCaptureState;
     if (state->active == 0) {
         return;
     }
@@ -45,14 +30,14 @@ void SndSys_StopActiveTimer(void) {
     SND_WaitForCommandProc(tag);
 }
 
-// SndSys_StartActiveTimer: when the stop state is active, clears and flushes its two buffers, then starts its timer on the
+// SndSys_StartActiveTimer: when the capture state is active, clears and flushes its two buffers, then starts its timer on the
 // channel's bit (or none when the index is negative).
 extern "C" void SndSys_StartActiveTimer(void);
 void SndSys_StartActiveTimer(void) {
-    SndStopState *state;
+    SndCaptureState *state;
     u32 mask;
 
-    state = &data_0218485c;
+    state = &sndCaptureState;
     if (state->active == 0) {
         return;
     }

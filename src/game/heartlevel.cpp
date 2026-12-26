@@ -50,6 +50,6 @@ void CalcHeartLevel(void) {
         tier = 3;
     }
 
-    row = data_02117a0c[gameState.unk_01] + level * 4;
+    row = data_02117a0c[gameState.stageNo] + level * 4;
     gameState.unk_49[4] = row[tier];
 }

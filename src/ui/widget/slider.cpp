@@ -36,7 +36,7 @@ void SliderRing_setSelectedChild(void *selfv, s32 selected) {
     s32 firstIndex;
     s32 slot;
 
-    if (self->selectedIndex == -1 || self->unk_3c == 0) {
+    if (self->selectedIndex == -1 || self->enabled == 0) {
         return;
     }
     firstIndex = self->scaled;

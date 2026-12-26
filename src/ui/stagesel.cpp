@@ -15,7 +15,7 @@
 // Shared object pointer table (data_02171d58); only the pointers used by the stage select code are named
 typedef struct SselObjTable {
     /* 00 */ u8 unk_00[8];
-    /* 08 */ Entity *unk_08;
+    /* 08 */ Entity *cursor;
     /* 0c */ Entity *unk_0c;
     /* 10 */ u8 unk_10[4];
     /* 14 */ Entity *pleaseWait;
@@ -59,7 +59,7 @@ void stagesel_dialogDisp(u8 index, u32 unused) {
     u8 msgScreen[0x38];
     u16 *palette;
 
-    data_02116720.unk_44 = 0x1001;
+    data_02116720.charInfo = 0x1001;
     data_02116720.bgVramBase = 0x06000000;
     data_02116720.msgScrn = (u8 *)KnifeApp_getInstance() + 0x1bc;
     MI_CpuCopy(data_02116754, msgScreen, 0x38);
@@ -114,10 +114,10 @@ void ssel_pause_dialogDisp(u32 index, s32 unused, u8 value) {
     u16 *palette;
 
     MI_CpuFill(pauseDialogBuffer, 0, 0x800);
-    data_02116720.unk_7c = 0x1091;
+    data_02116720.pauseCharInfo = 0x1091;
     data_02116720.dialogBuffer = pauseDialogBuffer;
     data_02116720.msgScrnPause = (u8 *)KnifeApp_getInstance() + 0x1bc;
-    data_02116720.unk_7e = 0x17;
+    data_02116720.pauseStyleFlags = 0x17;
     layoutBase = 0xe5f;
     data_02116720.unk_78 = 0;
     palette = (u16 *)0x05000000;

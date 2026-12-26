@@ -7,7 +7,7 @@
 
 typedef struct Vars_Set58 {
     /* 00 */ u8 unk_00[0x7c];
-    /* 7c */ u16 unk_7c;
+    /* 7c */ u16 countdown;
 } Vars_Set58;
 #define V58(e) VARS(Vars_Set58, e)
 

@@ -8,14 +8,14 @@ typedef struct Vars_Set65 {
 } Vars_Set65;
 
 // Message of the parent's state 1 to 4, in wireless mode and otherwise
-extern const u16 data_020dbf24[4];
-extern const u16 data_020dbf2c[4];
+extern const u16 set65_telopIdsWireless[4];
+extern const u16 set65_telopIds[4];
 
 static inline u16 Set65_getTelopId(const Entity *e) {
     if (KnifeApp_isWirelessMode(KnifeApp_getInstance()) != 0) {
-        return data_020dbf24[e->parent->type - 1];
+        return set65_telopIdsWireless[e->parent->type - 1];
     }
-    return data_020dbf2c[e->parent->type - 1];
+    return set65_telopIds[e->parent->type - 1];
 }
 
 // Set65 (0x02074ee0): shows the telop of the parent's current state, again every 0x708 frames, and catches the free

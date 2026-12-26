@@ -16,10 +16,21 @@ typedef struct Vars_Zfade {
     /* 7e */ s16 phase;      // counts from the start value, 0x1f4 is the upper limit
 } Vars_Zfade;
 
-// zeldaFadeTable: ten halfwords per fade type: [2] start/duration, [3] velocity, [4] accel, [5] accumulator, [6] vel2,
-// [7] accel2, [8] and [9] the two arguments of InitCircleWindow.
-extern u16 zeldaFadeTable[];
-extern u8 data_02171d1c;                      // 1 while no fade partner is active
+// Zelda fade parameters, one record per fade type (e->type of the fade window).
+typedef struct ZeldaFadeEntry {
+    /* 00 */ u16 paletteA;
+    /* 02 */ u16 paletteB;
+    /* 04 */ u16 start;      // start value of the phase and the duration
+    /* 06 */ u16 velocity;   // initial velocity
+    /* 08 */ u16 accel;      // velocity change per frame
+    /* 0a */ u16 accumInit;  // initial accumulator
+    /* 0c */ u16 vel2Init;   // initial second velocity
+    /* 0e */ u16 accel2Init; // second velocity change per frame
+    /* 10 */ u16 windowA;    // first argument of InitCircleWindow, high byte taken from displayState
+    /* 12 */ u16 windowB;
+} ZeldaFadeEntry;
+extern ZeldaFadeEntry zeldaFadeTable[];
+extern u8 zeldaFadeFlag;                      // 1 while no fade partner is active
 extern const EntityFunc zfade_typeHandlers[]; // indexed by e->type
 
 void zfade_init(Entity *e);     // 0x0205b768

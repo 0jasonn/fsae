@@ -19,11 +19,11 @@ typedef struct ModeSelNeighbors {
     s8 next[12];
 } ModeSelNeighbors;
 
-extern const ModeSelIndexTable data_020de798; // oam entry pairs {highlighted, normal}
-extern const ModeSelIndexTable data_020de7a0; // UIObject pairs (visibility flag of the item and its label)
-extern const ModeSelNeighbors data_020de7d8;
-extern const ModeSelPoint data_020de8e4[]; // cursor position of each item
-extern UIObject data_0217ec8c;     // uiObjects[4] of the file select controller
+extern const ModeSelIndexTable modeSel_oamPairTable; // oam entry pairs {highlighted, normal}
+extern const ModeSelIndexTable modeSel_objectPairTable; // UIObject pairs (visibility flag of the item and its label)
+extern const ModeSelNeighbors modeSel_neighborTable;
+extern const ModeSelPoint modeSel_cursorPosTable[]; // cursor position of each item
+extern UIObject fileSelTopPanel;     // uiObjects[4] of the file select controller
 extern u8 data_02180c2d;           // the focused file slot
 
 extern "C" {

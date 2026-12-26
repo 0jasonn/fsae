@@ -83,7 +83,7 @@ void subTask_game_start_init(void) {
     subtask_init_hblank_raster(0);
     requestFlag = &data_0217d30c;
     if (*requestFlag == 1) {
-        modeFlag = &data_0217d30d;
+        modeFlag = &gameStartMode;
         if (*modeFlag == 2) {
             subTask_game_start_init_vram(0);
             subTask_init_bg3(0xf, 0x10, 0x11);
@@ -127,7 +127,7 @@ void subTask_game_start_init(void) {
     app = (u8 *)KnifeApp_getInstance();
     *(s32 *)(app + 0x10) = 0;
     *(s32 *)(app + 0x14) = 0;
-    cellIds = data_020df1c4;
+    cellIds = gameStart_cellIdTable;
     initCellAnimation(data_02186fdc, 0x18, 0x19);
     for (j = 0; j < 4; j++) {
         cell = &data_02186fdc->cells[j];
@@ -135,7 +135,7 @@ void subTask_game_start_init(void) {
         cell->scale = 0x1000;
         cell->cellPlayer = (u8 *)subTask_GetNewCellAnimation(&cell->cellIndex);
         work = data_02186fdc;
-        ResPlayer_Start(cell->cellPlayer, ResTable_GetEntry(*(u8 **)&work->unk_24[0], cell->cellResourceId), *(u8 **)&work->info.unk_1c);
+        ResPlayer_Start(cell->cellPlayer, ResTable_GetEntry(*(u8 **)&work->unk_24[0], cell->cellResourceId), *(u8 **)&work->info.cellBank);
     }
     data_02186fdc->cells[0].scale = 0;
     *(s32 *)(data_02186fdc->cells[0].cellPlayer + 0x14) = 0;

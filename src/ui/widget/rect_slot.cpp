@@ -27,22 +27,22 @@ typedef struct RectSlot {
     s16 boundY;        // 0x0e
     u8 flags;          // 0x10
     u8 unk_11[3];
-    void *unk_14;      // 0x14
-    u16 unk_18;        // 0x18
+    void *children;      // 0x14
+    u16 childCount;        // 0x18
     u8 unk_1a[2];
-    void *unk_1c;      // 0x1c
-    s16 unk_20;        // 0x20
-    s16 unk_22;        // 0x22
-    s16 unk_24;        // 0x24
-    s16 unk_26;        // 0x26
-    s16 unk_28;        // 0x28
-    s16 unk_2a;        // 0x2a
-    s16 unk_2c;        // 0x2c
-    s32 unk_30;        // 0x30
+    void *textSources;      // 0x1c
+    s16 itemCount;        // 0x20
+    s16 scaled;        // 0x22
+    s16 step;        // 0x24
+    s16 position;        // 0x26
+    s16 count;        // 0x28
+    s16 selectedIndex;        // 0x2a
+    s16 heldChild;        // 0x2c
+    s32 rows;        // 0x30
     u8 unk_34[4];
-    s16 unk_38;        // 0x38
-    s16 unk_3a;        // 0x3a
-    u8 unk_3c;         // 0x3c
+    s16 scroll;        // 0x38
+    s16 result;        // 0x3a
+    u8 enabled;         // 0x3c
 } RectSlot;
 
 // RectItem_allocArray(holder, count) (0x020b8e28, provisional name): allocates count items (at least one) from the heap
@@ -98,17 +98,17 @@ extern "C" void *RectSlot_init(RectSlot *self);
 void *RectSlot_init(RectSlot *self) {
     RectObjLink2_init(self);
     self->vtable = data_02126ec0;
-    self->unk_1c = NULL;
-    self->unk_20 = 0;
-    self->unk_22 = 0;
-    self->unk_24 = 0;
-    self->unk_26 = 0;
-    self->unk_28 = 0;
-    self->unk_2a = -1;
-    self->unk_2c = -1;
-    self->unk_30 = 0;
-    self->unk_38 = 0;
-    self->unk_3a = 0;
-    self->unk_3c = 1;
+    self->textSources = NULL;
+    self->itemCount = 0;
+    self->scaled = 0;
+    self->step = 0;
+    self->position = 0;
+    self->count = 0;
+    self->selectedIndex = -1;
+    self->heldChild = -1;
+    self->rows = 0;
+    self->scroll = 0;
+    self->result = 0;
+    self->enabled = 1;
     return self;
 }

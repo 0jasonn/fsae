@@ -7,7 +7,7 @@ typedef struct MenuSoundObj {
     /* 00 */ u8 unk_00[0x34];
     /* 34 */ u16 state;
     /* 36 */ u16 unk_36;
-    /* 38 */ u16 value38;
+    /* 38 */ u16 seqNo;
     /* 3a */ u16 value3a;
     /* 3c */ u8 player;
 } MenuSoundObj;
@@ -19,7 +19,7 @@ typedef struct MenuSoundObj {
 void MenuSound_SetFade(void * volatile *ref, u16 value) {
     if (*ref != 0) {
         ((MenuSoundObj *)*ref)->state = 1;
-        ((MenuSoundObj *)*ref)->value38 = value;
+        ((MenuSoundObj *)*ref)->seqNo = value;
     }
 }
 
@@ -27,7 +27,7 @@ void MenuSound_SetFade(void * volatile *ref, u16 value) {
 void MenuSound_SetFadeTimes(void * volatile *ref, u16 value, u16 value2) {
     if (*ref != 0) {
         ((MenuSoundObj *)*ref)->state = 2;
-        ((MenuSoundObj *)*ref)->value38 = value;
+        ((MenuSoundObj *)*ref)->seqNo = value;
         ((MenuSoundObj *)*ref)->value3a = value2;
     }
 }

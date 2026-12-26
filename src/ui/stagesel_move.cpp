@@ -135,15 +135,15 @@ void stagesel_move(void) {
     if ((wait = effectState.scrollWork) != 0) {
         effectState.scrollWork = wait - 1;
     } else {
-        if (data_02171d58.unk_10 != -1) {
-            if (++data_02171d58.unk_10 == 0xc) {
+        if (data_02171d58.charScrDelay != -1) {
+            if (++data_02171d58.charScrDelay == 0xc) {
                 ssel_char_scr(KNIFE_CURSOR_INDEX());
-                data_02171d58.unk_10 = -1;
+                data_02171d58.charScrDelay = -1;
             }
         }
         prev = ((s8 *)KnifeApp_getInstance())[0xcb0];
         dir = -1;
-        if (ObjAnimMoveLine(data_02171d58.unk_08)) {
+        if (ObjAnimMoveLine(data_02171d58.cursor)) {
             keys = playerKeys[0];
             if ((up = keys & 0x40) && (keys & 0x10)) {
                 dir = 1;

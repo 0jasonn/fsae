@@ -25,7 +25,7 @@ void MessageTextRender::setOffset(s32 x, s32 y) {
 
 // MessageTextRender::onReadAutoTag (0x020a0838): stores the byte at +0xdc of the scene block
 void MessageTextRender::onReadAutoTag(u8 value) {
-    sceneInfo->field_dc = value;
+    sceneInfo->stepTimer = value;
 }
 
 }

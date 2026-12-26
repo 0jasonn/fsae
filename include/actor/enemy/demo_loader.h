@@ -23,7 +23,7 @@ void MultiRoomSet(void);                                  // original MultiRoomS
 
 extern FRAME_INFO_ staffrollFrameInfo;                   // ROM frame record used by StaffrollLoad (staffrollFrameInfo)
 extern FRAME_INFO_ *youseiFrameTable[];                  // frame record table indexed by gameState.unk_01 (youseiFrameTable)
-extern const u32 *data_02134968[];                        // info table, one row pointer per area (see src/engine/info.cpp)
+extern const u32 *areaInfoTables[];                        // info table, one row pointer per area (see src/engine/info.cpp)
 #include "engine/vblank_request.h"
 
 #endif

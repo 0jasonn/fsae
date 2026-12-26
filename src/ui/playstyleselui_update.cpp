@@ -7,11 +7,11 @@
 #define CTRL (&fileSelCtrl)
 
 
-// playStyleSelUIView::update() (0x020ab190): state machine of the play style select screen (unk_5e is the state):
+// playStyleSelUIView::update() (0x020ab190): state machine of the play style select screen:
 // 0/1 slide in, 2 choose (single player / wireless), 3 pop the view, 4 wait for the wireless link and push the second
 // view, 5 wait for the exchange request and start the save data exchange, 6 wait for its end, 7 countdown
 void playStyleSelUIView_update(PlayStyleSelUIView *self) {
-    PlayStyleOamRows oamRows = data_020de780;
+    PlayStyleOamRows oamRows = playStyleSel_oamRowTable;
     void *wirelessManager = Knife_Comm_WirelessManager_getInstance();
     s32 wirelessState = ((Knife::Comm::WirelessManager *)(wirelessManager))->getState();
     s32 i;
@@ -20,30 +20,30 @@ void playStyleSelUIView_update(PlayStyleSelUIView *self) {
     s32 sel;
     volatile u32 *dispcnt;
 
-    switch (self->unk_5e) {
+    switch (self->state) {
     case 0:
         playStyleSelUIView_clearScreen(self);
         playStyleSelUIView_move_in(self);
-        self->unk_5e = 2;
+        self->state = 2;
         break;
     case 1:
         playStyleSelUIView_move_in_return(self);
-        self->unk_5e = 2;
+        self->state = 2;
         break;
     case 2:
         dispcnt = (volatile u32 *)0x04001000;
         *dispcnt = (*dispcnt & ~0x1f00) | 0x1900;
-        if (UIObject_getDurationRatio(&data_0217f1b4) == 0x1000) {
-            oldChoice = (s8)self->unk_5d;
+        if (UIObject_getDurationRatio(&playStyleSel_row0Object0) == 0x1000) {
+            oldChoice = (s8)self->cursor;
             switch (keysPressed) {
             case 0x80:
-                self->unk_5d = oldChoice + 1;
+                self->cursor = oldChoice + 1;
                 break;
             case 0x40:
-                self->unk_5d = oldChoice - 1;
+                self->cursor = oldChoice - 1;
                 break;
             case 2:
-                self->unk_5e = 3;
+                self->state = 3;
                 playStyleSelUIView_move_out_return(self);
                 SoundReq(0x44);
                 break;
@@ -51,9 +51,9 @@ void playStyleSelUIView_update(PlayStyleSelUIView *self) {
                 if (oldChoice == 0) {
                     if (wirelessState == 0) {
                         Knife_Comm_WirelessManager_turnOn(wirelessManager, 0);
-                        self->unk_5e = 4;
-                        sel = (s8)self->unk_5d;
-                        sel = (s8)self->unk_5d;
+                        self->state = 4;
+                        sel = (s8)self->cursor;
+                        sel = (s8)self->cursor;
                     slot = self->entryCount;
                         self->entryCount = slot + 1;
                         self->entries[slot] = sel;
@@ -61,9 +61,9 @@ void playStyleSelUIView_update(PlayStyleSelUIView *self) {
                         SoundReq(0x3e);
                     }
                 } else if (oldChoice == 1) {
-                    self->unk_5e = 5;
+                    self->state = 5;
                     MachiukeStart();
-                    sel = (s8)self->unk_5d;
+                    sel = (s8)self->cursor;
                     slot = self->entryCount;
                     self->entryCount = slot + 1;
                     self->entries[slot] = sel;
@@ -73,26 +73,26 @@ void playStyleSelUIView_update(PlayStyleSelUIView *self) {
                 break;
             }
             if (OS_IsAvailableWireless() != 0) {
-                clamp_s8((signed char &)self->unk_5d, 0, 1);
+                clamp_s8((signed char &)self->cursor, 0, 1);
             } else {
-                clamp_s8((signed char &)self->unk_5d, 1, 1);
+                clamp_s8((signed char &)self->cursor, 1, 1);
             }
-            if (oldChoice != (s8)self->unk_5d) {
+            if (oldChoice != (s8)self->cursor) {
                 SoundReq(0x3d);
             }
             CTRL->uiObjects[3].durationFP = 0;
-            CTRL->uiObjects[3].pos.x = data_020de88c[(s8)self->unk_5d].x << 12;
-            CTRL->uiObjects[3].pos.y = data_020de88c[(s8)self->unk_5d].y << 12;
+            CTRL->uiObjects[3].pos.x = playStyleSel_cursorPosTable[(s8)self->cursor].x << 12;
+            CTRL->uiObjects[3].pos.y = playStyleSel_cursorPosTable[(s8)self->cursor].y << 12;
             fileSelUIViewCtrl_addOamEntry_0ad964(CTRL, 3);
         }
         break;
     case 3:
-        if (UIObject_getDurationRatio(&data_0217f1b4) == 0x1000) {
+        if (UIObject_getDurationRatio(&playStyleSel_row0Object0) == 0x1000) {
             basedUIView_pop_view(&fileSelCtrl.base);
         }
         break;
     case 4:
-        if (UIObject_getDurationRatio(&data_0217f1b4) == 0x1000 && wirelessState == 2) {
+        if (UIObject_getDurationRatio(&playStyleSel_row0Object0) == 0x1000 && wirelessState == 2) {
             basedUIView_push_view(&fileSelCtrl.base, self->secondView);
         }
         break;
@@ -100,24 +100,24 @@ void playStyleSelUIView_update(PlayStyleSelUIView *self) {
         if (ComGetStatus() & 0x40) {
             gameState.playerCount = CountBits(ComGetStatus() & 0xf);
             exchange_savedata();
-            self->unk_5e = 6;
+            self->state = 6;
         }
         break;
     case 6:
         if (is_exchange_savedata_end()) {
             ComFinishNoResult();
-            self->unk_5c = 1;
-            self->unk_5e = 7;
+            self->timer = 1;
+            self->state = 7;
         }
         break;
     case 7:
-        if (--self->unk_5c == 0) {
+        if (--self->timer == 0) {
             data_021806f0[0x53e] = 0x84;
         }
         break;
     }
     for (i = 0; i < 2; i++) {
-        if ((s8)self->unk_5d == i) {
+        if ((s8)self->cursor == i) {
             fileSelUIViewCtrl_addOamEntry_0ad964(CTRL, oamRows.index[i][0]);
         } else {
             fileSelUIViewCtrl_addOamEntry_0ad964(CTRL, oamRows.index[i][1]);

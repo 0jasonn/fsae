@@ -32,7 +32,7 @@ s32 SndState_StartEntry2(void * volatile *ref, s32 pool, s32 id, s32 priority, M
     }
     SndVoice_PrepareSeq((SndVoice *)voice, (u8 *)data + data->dataOffset, zero, seq);
     Menu_SetRefByte40(ref, entry->byte6);
-    SndRef_setPriority(ref, entry->byte7);
+    SndRef_setPriority(ref, entry->priority);
     MenuSound_SetFade(ref, index);
     return 1;
 }
@@ -57,7 +57,7 @@ s32 SndState_StartEntryOwned(void * volatile *ref, s32 pool, s32 id, s32 priorit
     }
     SndVoice_PrepareSeq((SndVoice *)voice, (u8 *)data + data->dataOffset, *(s32 *)entry, seq);
     Menu_SetRefByte40(ref, entry->byte6);
-    SndRef_setPriority(ref, entry->byte7);
+    SndRef_setPriority(ref, entry->priority);
     MenuSound_SetFadeTimes(ref, fadeIn, fadeOut);
     return 1;
 }

@@ -11,7 +11,7 @@ void set57_init(Entity *e) {
     e->action = 1;
     e->drawFlags.sortPriority = 0;
     e->spriteSettings.palette = set57_paletteIndex[e->type];
-    if (gameState.unk_01 == 2) {
+    if (gameState.stageNo == 2) {
         e->spriteSettings.draw = 1;
         e->x.HALF.HI += 4;
         e->y.HALF.HI -= 2;

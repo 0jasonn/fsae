@@ -38,9 +38,9 @@ void namePlate_init(Entity *e) {
     }
 }
 
-extern const u8 data_020d8aa4[];  // animation flags, indexed by timer * 3 + type2
-extern const u16 data_020d8bae[]; // bounds for the appear animation, 4 bytes per mask
-extern const u16 data_020d8ae0[]; // bounds for the move animation, 4 bytes per index
+extern const u8 namePlate_appearFrames[];  // animation flags, indexed by timer * 3 + type2
+extern const u16 namePlate_appearPositions[]; // bounds for the appear animation, 4 bytes per mask
+extern const u16 namePlate_movePositions[]; // bounds for the move animation, 4 bytes per index
 extern const u8 namePlateSetTable[]; // namePlateSetTable, table passed to SetTblSetWorks
 
 void namePlate_appear(Entity *e) {
@@ -55,7 +55,7 @@ void namePlate_appear(Entity *e) {
             { int base = (multiSioSelect.index + 1) * 3; vars->hideMask = base + e->type2; }
         }
         if (vars->hideMask != 0xff) {
-            ObjAnimMoveSet(e, &data_020d8bae[vars->hideMask * 2], data_020d8aa4[e->timer * 3 + e->type2]);
+            ObjAnimMoveSet(e, &namePlate_appearPositions[vars->hideMask * 2], namePlate_appearFrames[e->timer * 3 + e->type2]);
             e->timer++;
         } else {
             e->action++;
@@ -109,7 +109,7 @@ void namePlate_move(Entity *e) {
     }
     if (target != VARS(Vars_NamePlate, e)->hideMask) {
         VARS(Vars_NamePlate, e)->hideMask = target;
-        ObjAnimMoveSet(e, &data_020d8ae0[target * 2], 8);
+        ObjAnimMoveSet(e, &namePlate_movePositions[target * 2], 8);
     }
 }
 

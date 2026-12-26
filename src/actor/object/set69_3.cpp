@@ -33,8 +33,8 @@ void type0_wait5(Entity *e) {
         }
         e->subAction = 0;
         MessageRequest(0x1f4);
-        messageRequest.unk_03 = (messageRequest.unk_03 & ~0x1f) | 1;
-        messageRequest.unk_04 = (messageRequest.unk_04 & ~0x1f) | 7;
+        messageRequest.originBits = (messageRequest.originBits & ~0x1f) | 1;
+        messageRequest.drawFlags = (messageRequest.drawFlags & ~0x1f) | 7;
         spawn = GetSetWork(0x68, 0, 0);
         if (spawn != NULL) {
             ObjPosCopyOfs32(e, spawn, 0, -0x240000);
@@ -82,7 +82,7 @@ void type0_suikomi(Entity *e) {
 void type0_bgreset(Entity *e) {
     e->timer--;
     if (e->timer == 5) {
-        MapLoad(data_020d70ec, 1);
+        MapLoad(set69_bgResetMap, 1);
         em2f_mapFlag = 0;
         return;
     }
@@ -207,7 +207,7 @@ void type1_suikomare(Entity *e) {
             SoundReq(0x81);
         }
         if (e->timer & 1) {
-            e->y.HALF.HI += data_020dc044[(e->timer >> 1) & 1];
+            e->y.HALF.HI += set69_suikomareShake[(e->timer >> 1) & 1];
         }
         if ((e->timer & 0xf) == 0) {
             v->scaleY--;

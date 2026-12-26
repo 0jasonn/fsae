@@ -28,49 +28,49 @@ void pause_move(void) {
         pause_dialogUpdate();
         if (pauseState.resetFlag == 0) {
             if (Knife_Message_selectionDialog_getResult(pauseDialogWindow) == 2) {
-                pauseState.unk_0a = zero;
+                pauseState.selection = zero;
             } else if (Knife_Message_selectionDialog_getResult(pauseDialogWindow) == 1) {
-                pauseState.unk_0a = ((s8 *)pauseDialogWindow)[4];
+                pauseState.selection = ((s8 *)pauseDialogWindow)[4];
                 if (KnifeApp_isWirelessMode(KnifeApp_getInstance())) {
                     switch (((s8 *)pauseDialogWindow)[4]) {
                     case 1:
-                        pauseState.unk_08 = 0x8fc;
-                        pauseState.unk_0b = zero;
+                        pauseState.confirmTextId = 0x8fc;
+                        pauseState.confirmSelection = zero;
                         pauseState.unk_0d = 4;
                         break;
                     case 2:
-                        pauseState.unk_08 = 0x8fd;
-                        pauseState.unk_0b = zero;
+                        pauseState.confirmTextId = 0x8fd;
+                        pauseState.confirmSelection = zero;
                         pauseState.unk_0d = mode;
                         break;
                     default:
-                        pauseState.unk_08 = zero;
+                        pauseState.confirmTextId = zero;
                         break;
                     }
                 } else {
                     switch (((s8 *)pauseDialogWindow)[4]) {
                     case 1:
-                        pauseState.unk_08 = 0x902;
-                        pauseState.unk_0b = zero;
+                        pauseState.confirmTextId = 0x902;
+                        pauseState.confirmSelection = zero;
                         pauseState.unk_0d = mode;
                         break;
                     case 2:
-                        pauseState.unk_08 = 0x8fc;
-                        pauseState.unk_0b = zero;
+                        pauseState.confirmTextId = 0x8fc;
+                        pauseState.confirmSelection = zero;
                         pauseState.unk_0d = 4;
                         break;
                     case 3:
-                        pauseState.unk_08 = 0x8fe;
-                        pauseState.unk_0b = zero;
+                        pauseState.confirmTextId = 0x8fe;
+                        pauseState.confirmSelection = zero;
                         pauseState.unk_0d = 4;
                         break;
                     default:
-                        pauseState.unk_08 = zero;
+                        pauseState.confirmTextId = zero;
                         break;
                     }
                 }
-                if (pauseState.unk_08 != 0) {
-                    pause_dialogDisp(pauseState.unk_08, pauseState.unk_0d, pauseState.unk_0b);
+                if (pauseState.confirmTextId != 0) {
+                    pause_dialogDisp(pauseState.confirmTextId, pauseState.unk_0d, pauseState.confirmSelection);
                     pauseState.resetFlag++;
                     pauseState.mode = mode;
                 }
@@ -78,11 +78,11 @@ void pause_move(void) {
         } else {
             if (Knife_Message_selectionDialog_getResult(pauseDialogWindow) == 2) {
                 pauseState.resetFlag--;
-                pause_dialogDisp(pauseState.textId, pauseState.unk_0c, pauseState.unk_0a);
+                pause_dialogDisp(pauseState.textId, pauseState.unk_0c, pauseState.selection);
                 pauseState.mode = mode;
             } else if (Knife_Message_selectionDialog_getResult(pauseDialogWindow) == 1 && ((s8 *)pauseDialogWindow)[4] == 0) {
                 pauseState.resetFlag--;
-                pause_dialogDisp(pauseState.textId, pauseState.unk_0c, pauseState.unk_0a);
+                pause_dialogDisp(pauseState.textId, pauseState.unk_0c, pauseState.selection);
                 pauseState.mode = mode;
             }
         }
@@ -99,7 +99,7 @@ void pause_move(void) {
         return;
     }
     if ((frameCounter.pauseRequest & 3) == localPlayerIndex) {
-        option = lists[KnifeApp_isWirelessMode(KnifeApp_getInstance()) & 1][pauseState.unk_0a];
+        option = lists[KnifeApp_isWirelessMode(KnifeApp_getInstance()) & 1][pauseState.selection];
         if (option == 1) {
             keysHeld |= 0xd0;
         } else if (option == 2) {

@@ -66,9 +66,9 @@ void stagesel_scroll(void) {
     displayState.bg[2].scrollY = displayState.bg[3].scrollY;
     displayState.bg[1].scrollY = displayState.bg[2].scrollY;
     shake = *(const SselShakeTable *)data_020dc67c;
-    if (data_02171d58->unk_18 != 0) {
-        displayState.bg[3].scrollY += shake.offsets[data_02171d58->unk_18];
-        data_02171d58->unk_18--;
+    if (data_02171d58->shakeTimer != 0) {
+        displayState.bg[3].scrollY += shake.offsets[data_02171d58->shakeTimer];
+        data_02171d58->shakeTimer--;
         displayState.bg[2].scrollY = displayState.bg[3].scrollY;
         displayState.bg[1].scrollY = displayState.bg[2].scrollY;
     }

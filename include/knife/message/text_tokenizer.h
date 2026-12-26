@@ -6,18 +6,18 @@
 #include "engine/engine_bytes_api.h"
 
 // Knife::Message::TextTokenizer, Knife::Message::Text and the enums used by the tag handlers (0x0208e4e0 to 0x02094000).
-// The virtual slots follow the vtable at data_0211af7c in declaration order: slot 0 is onBegin, slot 1 onEnd, and so on up
+// The virtual slots follow the vtable at Knife_Message_TextTokenizer_vtable in declaration order: slot 0 is onBegin, slot 1 onEnd, and so on up
 // to slot 22 (onReadError). Slots 23 and 24 are the dtors, which are not declared here (the ctor and dtors stay extern "C").
 // Replaces the partial class in engine/knife_tokenizer.h once integrated.
 
 extern "C" {
 void Mem_Set(void *dst, u32 value, u32 size);  // MI_CpuFill-like fill (dsd name), zeroes the pool
-extern char data_0211ad5c[]; // TerminateToken vtable (4-byte token: just the vtable pointer)
-extern char data_021770b4[]; // default character encoding scheme object (UTF-16LE), bss
-extern char data_021770b8[]; // second static character encoding scheme object, bss
-extern const u16 data_020dd9d4[]; // full-width forms of the characters 0x20 to 0x7e
-extern char data_0211ad7c[]; // PlainTextToken vtable
-extern char data_0211ae1c[]; // NewLineToken vtable (4 bytes)
+extern char Knife_Message_TerminateToken_vtable[]; // TerminateToken vtable (4-byte token: just the vtable pointer)
+extern char cesObjectUtf16Le[]; // default character encoding scheme object (UTF-16LE), bss
+extern char cesObjectUtf32Le[]; // second static character encoding scheme object, bss
+extern const u16 fullWidthFormTable[]; // full-width forms of the characters 0x20 to 0x7e
+extern char Knife_Message_PlainTextToken_vtable[]; // PlainTextToken vtable
+extern char Knife_Message_NewLineToken_vtable[]; // NewLineToken vtable (4 bytes)
 }
 
 namespace Knife {
@@ -150,7 +150,7 @@ public:
     u32 convert(void *out, u32 outSize, s32 character) const;
 };
 
-// Table of the default schemes by language (10 entries, rodata at data_0211b050)
+// Table of the default schemes by language (10 entries, rodata at cesDefaultByLanguageTable)
 typedef struct CESTable {
     ICharacterEncodingScheme *entries[10];
 } CESTable;
@@ -244,7 +244,7 @@ public:
 }
 
 extern "C" {
-extern const Knife::Message::CESTable data_0211b050; // default schemes by language (rodata)
+extern const Knife::Message::CESTable cesDefaultByLanguageTable; // default schemes by language (rodata)
 }
 
 #endif

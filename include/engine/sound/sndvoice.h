@@ -7,10 +7,10 @@
 #include "engine/sound/sndrecord.h"
 
 // Sound voice (provisional name): one playing sound with a record heap, a priority and a channel mask. The voice
-// table at data_02184304 has 0x24-byte entries, each with a list at +0xc; a voice selects its entry by index at +0x10.
+// table at sndPlayerTable has 0x24-byte entries, each with a list at +0xc; a voice selects its entry by index at +0x10.
 typedef struct SndVoiceOwner {
     u8 unk_00[0x8];
-    u32 unk_08;
+    u32 heapEntry;
 } SndVoiceOwner;
 
 typedef struct SndVoice {
@@ -23,15 +23,15 @@ typedef struct SndVoice {
     /* 3d */ u8 priority;
     /* 3e */ u8 unk_3e[0x4c - 0x3e];
     /* 4c */ u32 channelMask;
-    /* 50 */ u32 unk_50;
+    /* 50 */ u32 channelCount;
 } SndVoice;
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-extern u8 data_02184304[];
-extern u8 data_02183ec4[];
-extern SndListLinks data_02183eb8;
+extern u8 sndPlayerTable[];
+extern u8 sndVoiceTable[];
+extern SndListLinks sndVoiceActiveList;
 void SndRecord_Free(SndRecord *record);
 void SndChannel_Unlock(u32 mask);
 void LinkList_Remove(void *list, void *node);

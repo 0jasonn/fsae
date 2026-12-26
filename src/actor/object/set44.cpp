@@ -27,10 +27,10 @@ void set44_init(Entity *e) {
     e->hitbox = set44Hitbox;
     nemoto_writecell(e);
     InitAnimationForceUpdate(e, 0);
-    if (gameState.unk_01 >= 5) {
-        GetVGroup(e, set44VgroupTable[bgmIndexTable[gameState.unk_01][gameState.unk_48].frame->roomNo]);
+    if (gameState.stageNo >= 5) {
+        GetVGroup(e, set44VgroupTable[bgmIndexTable[gameState.stageNo][gameState.floorNo].frame->roomNo]);
     } else {
-        GetVGroup(e, set44VgroupIds[gameState.unk_01]);
+        GetVGroup(e, set44VgroupIds[gameState.stageNo]);
     }
 }
 

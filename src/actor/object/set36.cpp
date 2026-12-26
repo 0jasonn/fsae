@@ -36,7 +36,7 @@ void set36_move(Entity *e) {
     }
     SetTileIndex(0x4000, v->mapPos, e->layer);
     e->action = 2;
-    v->unk_78 = 0;
+    v->repeatCount = 0;
     v->unk_7a = 0;
     v->timer = 0x3c;
     EnqueueSFX(0x98);
@@ -56,14 +56,14 @@ void set36_fever(Entity *e) {
         UpdateAnimationSingleFrame(e);
         return;
     }
-    if (v->unk_78 != 0) {
-        v->unk_78--;
+    if (v->repeatCount != 0) {
+        v->repeatCount--;
         v->timer = 0x20;
         return;
     }
     // The ROM carries this second test of the same count (it can never be true after the first).
-    if (v->unk_78 != 0) {
-        v->unk_78 = 4;
+    if (v->repeatCount != 0) {
+        v->repeatCount = 4;
         v->timer = 0x20;
         return;
     }

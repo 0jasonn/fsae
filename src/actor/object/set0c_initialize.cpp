@@ -7,9 +7,9 @@ void set0c_init(Entity *e) {
     s32 y = (e->y.HALF.HI - mapState.originY) >> 4;
     VS0C(e)->cell = x | (y << 6);
     if (e->type2 & 2) {
-        e->hitbox = data_020d8858;
+        e->hitbox = set0c_hitboxType2;
     } else {
-        e->hitbox = data_020d8850;
+        e->hitbox = set0c_hitbox;
     }
 }
 

@@ -177,7 +177,7 @@
     .extern data_0211a458
     .extern data_0211a45c
     .extern data_0211a49c
-    .extern data_0211a4c4
+    .extern set00_itemInfoTable
     .extern data_0211a4fc
     .extern data_0211a500
     .extern data_0211a51c

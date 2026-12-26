@@ -42,16 +42,16 @@ void com_savedata(void) {
         ComFinish(1);
     } else if (CommStatusSync(0x30) != 0) {
         if (comWork.status & 1) {
-            setKnifeSaveData4S(0, comWork.recv[0].value, comWork.recv[0].saveWord, comWork.recv[0].bits.b23);
+            setKnifeSaveData4S(0, comWork.recv[0].value, comWork.recv[0].saveWord, comWork.recv[0].bits.stageProgress);
         }
         if (comWork.status & 2) {
-            setKnifeSaveData4S(1, comWork.recv[1].value, comWork.recv[1].saveWord, comWork.recv[1].bits.b23);
+            setKnifeSaveData4S(1, comWork.recv[1].value, comWork.recv[1].saveWord, comWork.recv[1].bits.stageProgress);
         }
         if (comWork.status & 4) {
-            setKnifeSaveData4S(2, comWork.recv[2].value, comWork.recv[2].saveWord, comWork.recv[2].bits.b23);
+            setKnifeSaveData4S(2, comWork.recv[2].value, comWork.recv[2].saveWord, comWork.recv[2].bits.stageProgress);
         }
         if (comWork.status & 8) {
-            setKnifeSaveData4S(3, comWork.recv[3].value, comWork.recv[3].saveWord, comWork.recv[3].bits.b23);
+            setKnifeSaveData4S(3, comWork.recv[3].value, comWork.recv[3].saveWord, comWork.recv[3].bits.stageProgress);
         }
         ComFinish(1);
     }

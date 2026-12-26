@@ -11,7 +11,7 @@ namespace Message {
 void TextTokenizer::onReadWaitTag(s32 value) {
     u8 *token = NULL;
 
-    if (allocValueToken(this, data_0211ad9c, &token)) {
+    if (allocValueToken(this, Knife_Message_WaitTagToken_vtable, &token)) {
         *(s32 *)(token + 4) = value;
         return;
     }
@@ -22,7 +22,7 @@ void TextTokenizer::onReadWaitTag(s32 value) {
 void TextTokenizer::onReadAutoTag(s32 value) {
     u8 *token = NULL;
 
-    if (allocValueToken(this, data_0211adbc, &token)) {
+    if (allocValueToken(this, Knife_Message_AutoTagToken_vtable, &token)) {
         *(s32 *)(token + 4) = value;
         return;
     }

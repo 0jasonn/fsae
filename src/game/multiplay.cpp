@@ -30,7 +30,7 @@ void multiplay_init(void) {
     mainPaletteBuffer[0] = 0;
     MultiWorkInit();
     for (i = 0; i < 4; i++) {
-        playerWork[i].paletteBits.color = comWork.recv[i].bits.b0;
+        playerWork[i].paletteBits.color = comWork.recv[i].bits.playerColor;
     }
     PlWorkClear();
     frameCounter.stopRequest = 0;
@@ -40,19 +40,19 @@ void multiplay_init(void) {
 
 // multiplay_restart (0x02047564): starts the next floor of a multiplay game. The per-player state (counters, kakera,
 // held item, health, hearts and the packed power/defense/speed counters of the nut bits) is restored from the saved
-// record data_0212c5ec when a game is being continued (gameState.unk_8c) and saved into it otherwise; then the display,
+// record data_0212c5ec when a game is being continued (gameState.continueFlag) and saved into it otherwise; then the display,
 // work buffers and scene are reset and the multiplay state byte advances.
 void multiplay_restart(void) {
     int i;
 
     gameState.keys[0] = gameState.keys[1] = gameState.keys[2] = gameState.keys[3] = 0;
     gameState.targetX = gameState.targetY = 0;
-    gameState.unk_6e = 1;
-    gameState.unk_6d &= 1;
+    gameState.clearState = 1;
+    gameState.radarFlags &= 1;
     gameState.frameCount = 0;
     gameState.unk_50[2] = 0;
-    gameState.unk_26 = 0xffff;
-    if (gameState.unk_8c != 0) {
+    gameState.currentBgmId = 0xffff;
+    if (gameState.continueFlag != 0) {
         for (i = 0; i < 4; i++) {
             gameState.playerCounters[i] = data_0212c5ec.counters[i];
             gameState.kakeraCount[i] = data_0212c5ec.flag68[i];

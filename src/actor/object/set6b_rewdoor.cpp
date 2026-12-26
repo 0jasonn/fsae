@@ -10,8 +10,8 @@ void set6b_rewDoor(Entity *e) {
     int cell;
     const FRAME_INFO_ *frame;
 
-    if (gameState.unk_01 == 6) {
-        frame = bgmIndexTable[gameState.unk_01][gameState.unk_48].frame;
+    if (gameState.stageNo == 6) {
+        frame = bgmIndexTable[gameState.stageNo][gameState.floorNo].frame;
         if (e->type2 & 4) {
             list = rewDoorListsBgmB[frame->roomNo] + (VS(e)->listSet * 0x18 + (e->type2 & 3) * 6);
         } else {
@@ -19,9 +19,9 @@ void set6b_rewDoor(Entity *e) {
         }
     } else {
         if (e->type2 & 4) {
-            list = rewDoorListsPickB[gameState.unk_01] + (VS(e)->listSet * 0x18 + (e->type2 & 3) * 6);
+            list = rewDoorListsPickB[gameState.stageNo] + (VS(e)->listSet * 0x18 + (e->type2 & 3) * 6);
         } else {
-            list = rewDoorListsPickA[gameState.unk_01] + (VS(e)->listSet * 0x18 + (e->type2 & 3) * 6);
+            list = rewDoorListsPickA[gameState.stageNo] + (VS(e)->listSet * 0x18 + (e->type2 & 3) * 6);
         }
     }
     cell = VS(e)->cellA;

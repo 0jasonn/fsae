@@ -8,7 +8,7 @@
 #include "knife/comm/commupdatejoy.h"
 #undef data_02171d58
 
-// Unsized on purpose, as in stagesel_scroll.cpp: with the sized declaration mwcc reorders the store of unk_18.
+// Unsized on purpose, as in stagesel_scroll.cpp: with the sized declaration mwcc reorders the store of shakeTimer.
 extern SselObjTable data_02171d58[];
 
 // stagesel_syuren, 0x0207a3e4. Runs the training message on the stage select screen: loads its pictures, shows the
@@ -49,7 +49,7 @@ void stagesel_syuren(void) {
             effectState.timer = 0;
             taskSubStep++;
             GetSetWork(0x46, 0x18, 0);
-            data_02171d58->unk_18 = 9;
+            data_02171d58->shakeTimer = 9;
         }
         break;
     case 2:
@@ -73,13 +73,13 @@ void stagesel_syuren(void) {
                 effectState.messageIndex++;
                 GetSetWork(0x46, 0x18, (u8)effectState.messageIndex);
                 GetSetWork(0x46, 0x19, 7);
-                data_02171d58->unk_18 = 9;
+                data_02171d58->shakeTimer = 9;
                 effectState.timer = 0;
                 taskSubStep = 4;
             } else {
                 effectState.messageIndex++;
                 GetSetWork(0x46, 0x18, (u8)effectState.messageIndex);
-                data_02171d58->unk_18 = 9;
+                data_02171d58->shakeTimer = 9;
                 taskSubStep = 2;
             }
         }

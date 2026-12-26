@@ -22,7 +22,7 @@ extern "C" void Knife_Message_TextRenderer_onReadNewLine(Knife::Message::TextRen
 
 // TextRenderer::onReadColorTag(ColorType) (0x020a611c): stores the colour only when the text is drawn
 void Knife_Message_TextRenderer_onReadColorTag(Knife::Message::TextRenderer *self, s32 color) {
-    if (self->flag94 == 0 && self->flag95 == 0) {
-        self->unk_b8 = color;
+    if (self->countingLines == 0 && self->measuringWidth == 0) {
+        self->colorIndex = color;
     }
 }

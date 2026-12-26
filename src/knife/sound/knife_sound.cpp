@@ -128,7 +128,7 @@ bool Knife_Sound_Heap_initialize(KnifeSoundHeap *self, void *memory, u32 size) {
 extern "C" KnifeSoundMemoryArchive *Knife_Sound_MemoryArchive_ctor(KnifeSoundMemoryArchive *self);
 KnifeSoundMemoryArchive *Knife_Sound_MemoryArchive_ctor(KnifeSoundMemoryArchive *self) {
     Knife_Sound_Archive_ctor(self);
-    self->vtbl = data_0211ab88;
+    self->vtbl = Knife_Sound_MemoryArchive_vtable;
     return self;
 }
 
@@ -153,7 +153,7 @@ bool Knife_Sound_MemoryArchive_initialize(KnifeSoundMemoryArchive *self, void *d
 
 KnifeSoundSequenceHandle *Knife_Sound_SequenceHandle_ctor(KnifeSoundSequenceHandle *self) {
     Knife_Sound_Handle_Handle(self);
-    *(void **)self = data_0211ab98;
+    *(void **)self = Knife_Sound_SequenceHandle_vtable;
     return self;
 }
 
@@ -220,8 +220,8 @@ void Knife_Sound_SequenceHandle_fwdPlayer_08c518(KnifeSoundSequenceHandle *self)
 extern "C" void Knife_Sound_System_initialize(void);
 void Knife_Sound_System_initialize(void) {
     SndSys_Init();
-    Knife_Sound_WaveHandle_setFlagByte(&data_02171e74[0], 0);
-    Knife_Sound_WaveHandle_setFlagByte(&data_02171e74[1], 1);
+    Knife_Sound_WaveHandle_setFlagByte(&knifeSoundWaveHandleTable[0], 0);
+    Knife_Sound_WaveHandle_setFlagByte(&knifeSoundWaveHandleTable[1], 1);
 }
 
 // Knife_Sound_System_update (0x0208c554): per-frame update of the sequence handle factory and the two wave handles,
@@ -232,20 +232,20 @@ extern "C" void Knife_Sound_System_update(void) { // C linkage: engine/sound/m4a
     Knife::Sound::WaveHandle *wave;
     s32 channel;
 
-    Knife_Sound_HandleFactory_update(&data_02171f74);
+    Knife_Sound_HandleFactory_update(&knifeSoundHandleFactory);
     for (i = 0; i < 2; i++) {
-        Knife_Sound_Handle_update(&data_02171e74[i]);
+        Knife_Sound_Handle_update(&knifeSoundWaveHandleTable[i]);
     }
     SndSys_Shutdown();
     for (j = 0; j < 2; j++) {
-        wave = (Knife::Sound::WaveHandle *)&data_02171e74[j];
+        wave = (Knife::Sound::WaveHandle *)&knifeSoundWaveHandleTable[j];
         if (!wave->Knife::Sound::WaveHandle::isValid()) {
             wave->finalize();
         }
     }
     if (SndSys_SwapDriverBuffer()) {
         for (channel = 0; channel < 16; channel++) {
-            SndSys_ReadChannelInfoCurrent(channel, data_02171eb4 + channel * 0xc);
+            SndSys_ReadChannelInfoCurrent(channel, knifeSoundChannelInfoTable + channel * 0xc);
         }
     }
 }
@@ -256,9 +256,9 @@ extern "C" void Knife_Sound_System_update(void) { // C linkage: engine/sound/m4a
 extern "C" void Knife_Sound_System_pause(s32 pause);
 void Knife_Sound_System_pause(s32 pause) {
     int i;
-    Knife_Sound_HandleFactory_pause(&data_02171f74, pause);
+    Knife_Sound_HandleFactory_pause(&knifeSoundHandleFactory, pause);
     for (i = 0; i < 2; i++) {
-        Knife_Sound_Handle_pause(&data_02171e74[i], pause);
+        Knife_Sound_Handle_pause(&knifeSoundWaveHandleTable[i], pause);
     }
 }
 
@@ -269,24 +269,24 @@ void Knife_Sound_System_fwd_08c630(void) {
 
 extern "C" KnifeSoundSequenceHandle *Knife_Sound_System_createHandle(void);
 KnifeSoundSequenceHandle *Knife_Sound_System_createHandle(void) {
-    return Knife_Sound_HandleFactory_create(&data_02171f74);
+    return Knife_Sound_HandleFactory_create(&knifeSoundHandleFactory);
 }
 
 extern "C" void Knife_Sound_System_releaseHandle(KnifeSoundSequenceHandle *handle);
 void Knife_Sound_System_releaseHandle(KnifeSoundSequenceHandle *handle) {
-    Knife_Sound_HandleFactory_release(&data_02171f74, handle);
+    Knife_Sound_HandleFactory_release(&knifeSoundHandleFactory, handle);
 }
 
 extern "C" KnifeSoundSequenceHandle *Knife_Sound_System_findHandle(u32 id);
 KnifeSoundSequenceHandle *Knife_Sound_System_findHandle(u32 id) {
-    return Knife_Sound_HandleFactory_find(&data_02171f74, id);
+    return Knife_Sound_HandleFactory_find(&knifeSoundHandleFactory, id);
 }
 
 extern "C" KnifeSoundWaveHandle *Knife_Sound_System_getWaveHandle(s32 index);
 KnifeSoundWaveHandle *Knife_Sound_System_getWaveHandle(s32 index) {
-    return &data_02171e74[index];
+    return &knifeSoundWaveHandleTable[index];
 }
 
 void Knife_Sound_System_destroyWaveHandles(void) {
-    Frame_LoopC868(data_02171e74, 2, sizeof(KnifeSoundWaveHandle), (void *)Knife_Sound_WaveHandle_dtor_WaveHandle_0904e0);
+    Frame_LoopC868(knifeSoundWaveHandleTable, 2, sizeof(KnifeSoundWaveHandle), (void *)Knife_Sound_WaveHandle_dtor_WaveHandle_0904e0);
 }

@@ -31,7 +31,7 @@ void Menu_InitPool(MenuPool *pool, s32 value) {
     u32 i;
 
     SndSys_Init(pool);
-    NNS_SndArcInitOnMemory((SndArchive *)&pool->unk_10, (void *)value);
+    NNS_SndArcInitOnMemory((SndArchive *)&pool->archive, (void *)value);
     SndState_SetupPlayers(0);
     for (i = 0; i < 16; i++) {
         Menu_ClearRef(&pool->entries[i]);

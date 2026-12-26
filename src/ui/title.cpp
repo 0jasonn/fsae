@@ -225,19 +225,19 @@ void title_machiuke(void) {
                     state = ((Knife::Comm::WirelessManager *)(manager))->getState();
                 }
                 Str_CopyWide(info.name, SELECTED_ENTRY.str08);
-                info.bits.b0 = 0;
-                info.bits.b2 = (SELECTED_ENTRY.word00 & 2) != 0;
-                info.bits.b3 = (SELECTED_ENTRY.word00 & 1) != 0;
-                info.bits.b4 = (SELECTED_ENTRY.word00 & 0x200) != 0;
-                info.bits.b5 = (SELECTED_ENTRY.word00 & 0x400) != 0;
-                info.bits.b6 = (SELECTED_ENTRY.word00 & 0x1000) != 0;
-                info.bits.b7 = SELECTED_ENTRY.b05 >> 2;
-                info.bits.b9 = SELECTED_ENTRY.b05;
-                info.bits.b11 = SELECTED_ENTRY.b05 >> 4;
-                info.bits.b13 = SELECTED_ENTRY.h06;
+                info.bits.playerColor = 0;
+                info.bits.daikaitengiri = (SELECTED_ENTRY.word00 & 2) != 0;
+                info.bits.mastersword = (SELECTED_ENTRY.word00 & 1) != 0;
+                info.bits.kazenosinden = (SELECTED_ENTRY.word00 & 0x200) != 0;
+                info.bits.tokinoshinden = (SELECTED_ENTRY.word00 & 0x400) != 0;
+                info.bits.shuurenjo = (SELECTED_ENTRY.word00 & 0x1000) != 0;
+                info.bits.moriKey = SELECTED_ENTRY.b05 >> 2;
+                info.bits.iceKey = SELECTED_ENTRY.b05;
+                info.bits.fireKey = SELECTED_ENTRY.b05 >> 4;
+                info.bits.medalValue = SELECTED_ENTRY.h06;
                 info.value = SELECTED_ENTRY.w18;
                 info.bits.b30 = 0;
-                info.bits.b23 = SELECTED_ENTRY.b48;
+                info.bits.stageProgress = SELECTED_ENTRY.b48;
                 if (!((Knife::Comm::WirelessManager *)(manager))->connect((const Knife::Comm::ParentInfo *)parent, 0x34, &info)) {
                     SoundReq(0x40);
                 } else {

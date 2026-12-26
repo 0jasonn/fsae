@@ -20,25 +20,25 @@ s32 i_InitRenderTarget(int index, RenderTarget *target, const TextRenderSceneInf
             oam = info->oamSub;
             palette = (const PaletteSetting *)info->objPaletteSub;
         }
-        if (!target->initialize_forOBJ(desc->area, oam, isMain, desc->v0c, desc->v10, desc->v14, desc->v18, desc->v1c, desc->v28, desc->v2c, desc->v30 != 0, desc->v20, palette)) {
+        if (!target->initialize_forOBJ(desc->area, oam, isMain, desc->charOffset, desc->cellX, desc->cellY, desc->widthCells, desc->heightCells, desc->v28, desc->v2c, desc->v30 != 0, desc->paletteNo, palette)) {
             return 0;
         }
         s16 posY = desc->posY;
         s16 posX = desc->posX;
-        target->unk_5c = posX;
-        target->unk_5e = posY;
+        target->textStartX = posX;
+        target->textStartY = posY;
     } else {
         palette = (const PaletteSetting *)info->bgPaletteMain;
         if (!isMain) {
             palette = (const PaletteSetting *)info->bgPaletteSub;
         }
-        if (!target->initialize_forBG(desc->area, isMain, desc->kind % 10, desc->v0c, desc->v10, desc->v14, desc->v18, desc->v1c, desc->v20, palette)) {
+        if (!target->initialize_forBG(desc->area, isMain, desc->kind % 10, desc->charOffset, desc->cellX, desc->cellY, desc->widthCells, desc->heightCells, desc->paletteNo, palette)) {
             return 0;
         }
         s16 posY = desc->posY;
         s16 posX = desc->posX;
-        target->unk_5c = posX;
-        target->unk_5e = posY;
+        target->textStartX = posX;
+        target->textStartY = posY;
         Knife_Message_TextRenderer_setField50_54(target, desc->v28, desc->v2c);
         Knife_Message_TextRenderer_setField58(target, desc->v30);
     }
@@ -47,9 +47,9 @@ s32 i_InitRenderTarget(int index, RenderTarget *target, const TextRenderSceneInf
         if (!exTextState.getter->getText(&text, desc->textId, language)) {
             return 0;
         }
-        return data_0217d594.renderText(target, &text);
+        return messageTextRenderer.renderText(target, &text);
     }
-    return data_0217d594.renderText(target, desc->textId, language);
+    return messageTextRenderer.renderText(target, desc->textId, language);
 }
 
 }

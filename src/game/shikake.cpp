@@ -39,7 +39,7 @@ BOOL shikake_req_check(SHIKAKEWORK *req) {
     }
     record = data_02134e70;
     for (i = 0; i < data_021348f0; i++, record++) {
-        if (req->key == record->key && req->unk_00 != record->unk_00 && req->type == record->type) {
+        if (req->key == record->key && req->shape != record->shape && req->type == record->type) {
             return 0;
         }
     }
@@ -236,7 +236,7 @@ void shikake_bigblock(u32 *record) {
     found = 0;
     rec = data_02134e70;
     for (i = 0; i < data_021348f0; i++, rec++) {
-        if (kind == rec->unk_00 && cell == rec->key) {
+        if (kind == rec->shape && cell == rec->key) {
             found = 1;
             break;
         }
@@ -287,8 +287,8 @@ void shikake_bigblock(u32 *record) {
         }
     } else if (data_021348f0 < 8) {
         rec = &data_02134e70[data_021348f0++];
-        rec->unk_00 = kind;
-        rec->unk_01 = dir;
+        rec->shape = kind;
+        rec->pushDir = dir;
         rec->state = count;
         rec->type = zero;
         rec->layer = layer;
@@ -462,7 +462,7 @@ void shikake_slideblock(u32 *record) {
     found = 0;
     rec = data_02134e70;
     for (i = 0; i < data_021348f0; i++, rec++) {
-        if (kind == rec->unk_00 && cell == rec->key) {
+        if (kind == rec->shape && cell == rec->key) {
             found = 1;
             break;
         }
@@ -513,8 +513,8 @@ void shikake_slideblock(u32 *record) {
         }
     } else if (data_021348f0 < 8) {
         rec = &data_02134e70[data_021348f0++];
-        rec->unk_00 = kind;
-        rec->unk_01 = dir;
+        rec->shape = kind;
+        rec->pushDir = dir;
         rec->state = count;
         rec->type = zero;
         rec->layer = layer;

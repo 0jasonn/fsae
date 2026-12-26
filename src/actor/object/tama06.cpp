@@ -9,7 +9,7 @@
 // parent's layer and sprite priority bits, and sets the sprite flag depending on the child and the frame counter.
 void Tama06(Entity *e) {
     if (e->parent->health != 0) {
-        data_020dce2c[e->type](e);
+        tama06_typeActions[e->type](e);
         e->spriteSettings.oamPriority = e->parent->spriteSettings.oamPriority;
         e->spriteSettings.drawList = 1;
         e->layer = e->parent->layer;
@@ -28,7 +28,7 @@ void Tama06(Entity *e) {
 
 // tama06_type0, 0x0207eba0. Runs the action of the current state.
 void tama06_type0(Entity *e) {
-    data_020dce94[e->action](e);
+    tama06_type0Actions[e->action](e);
 }
 
 // tama06_init, 0x0207ebbc. Makes the three pieces (kinds 1 to 3) as objects linked to this actor and registers them.
@@ -75,7 +75,7 @@ void tama06_init(Entity *e) {
     e->groundFxOffsetY = 8;
     e->z.HALF.HI = 8 - 12;
     e->spriteSettings.draw = 1;
-    e->hitbox = data_020dce1c;
+    e->hitbox = tama06_hitbox;
     e->drawFlags.sortPriority = 3;
     e->statusFlags = e->statusFlags | 0x80;
     UpdateSpriteForCollisionLayer(e);
@@ -108,7 +108,7 @@ void tama06_attackInit(Entity *e) {
     type0AttackPosSet(e);
     {
         Entity *parent = e->parent;
-        const s8 *offset = data_020dce24 + parent->animationState * 2;
+        const s8 *offset = tama06_attackTargetOffsets + parent->animationState * 2;
         targetX = parent->x.HALF.HI + offset[0];
         targetY = parent->y.HALF.HI + offset[1];
     }

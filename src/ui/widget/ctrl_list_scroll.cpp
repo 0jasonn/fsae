@@ -8,10 +8,10 @@ static inline BOOL IsSelected(const CtrlPanel *pane, s32 item) {
     return HasSelection(pane) && item == pane->selectedIndex;
 }
 
-// func_020b9df0 (0x020b9df0): one step of the list scroll animation. Moves the scroll offset up to 0xc pixels towards its
+// Ctrl_stepListScroll (0x020b9df0): one step of the list scroll animation. Moves the scroll offset up to 0xc pixels towards its
 // target, then places the row panels, marks the selected one and redraws the rows that show a new item. The rows are 0x17
 // pixels high. Returns 0 when the list is already at its target.
-s32 func_020b9df0(CtrlPanel *self, CtrlItemEntry (*getter)(void *, s16), void *itemList) {
+s32 Ctrl_stepListScroll(CtrlPanel *self, CtrlItemEntry (*getter)(void *, s16), void *itemList) {
     if (self->rangeCurrent == self->rangeTarget) {
         return 0;
     }

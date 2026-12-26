@@ -44,7 +44,7 @@ void DispCtrlSet(void) {
     reg[0x46 / 2] = block->win1V;
     reg[0x48 / 2] = block->winIn;
     reg[0x4a / 2] = block->winOut;
-    reg[0x4c / 2] = block->unk_64;
+    reg[0x4c / 2] = block->mosaic;
     reg[0x50 / 2] = block->blendCnt;
     reg[0x52 / 2] = block->blendAlpha;
     reg[0x54 / 2] = block->blendY;

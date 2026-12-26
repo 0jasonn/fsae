@@ -209,7 +209,7 @@ void em2c_type1_init_033744(Entity *e) {
     e->direction = ((V(e)->side ^ 1) << 4) + 8;
     e->x.HALF.HI = e->x.HALF.HI + em2c_restXOffsets[V(e)->side];
     e->carryFlags = 1;
-    e->hitbox = data_020d0ef2;
+    e->hitbox = em2c_leverHitbox;
     e->drawFlags.sortPriority = 0;
     if (em2c_leverTimers[V(e)->side] != 0) {
         em2c_leverTimers[V(e)->side] = 0;
@@ -231,7 +231,7 @@ void type1_appear(Entity *e) {
         e->action = 3;
         e->speed = 0x20;
         V(e)->homeX = e->x.HALF.HI;
-        V(e)->unk_73 = 0;
+        V(e)->countedPushProgress = 0;
         V(e)->pushProgress = 0;
     }
     if (em2c_leverTimers[V(e)->side] != 0) {
@@ -476,10 +476,10 @@ void em2c_setdist(Entity *e) {
         V(e)->pushProgress = V(e)->homeX - e->x.HALF.HI;
     }
     if (e->parent->action == 4) {
-        VL(V(e)->lockEntity)->lockValue -= (u16)((V(e)->pushProgress - V(e)->unk_73) >> 2);
-        V(e)->unk_73 = V(e)->pushProgress & 0xfffc;
+        VL(V(e)->lockEntity)->lockValue -= (u16)((V(e)->pushProgress - V(e)->countedPushProgress) >> 2);
+        V(e)->countedPushProgress = V(e)->pushProgress & 0xfffc;
     } else {
-        VL(V(e)->lockEntity)->lockValue -= (u16)((V(e)->pushProgress - V(e)->unk_73) >> 3);
-        V(e)->unk_73 = V(e)->pushProgress & 0xfff8;
+        VL(V(e)->lockEntity)->lockValue -= (u16)((V(e)->pushProgress - V(e)->countedPushProgress) >> 3);
+        V(e)->countedPushProgress = V(e)->pushProgress & 0xfff8;
     }
 }

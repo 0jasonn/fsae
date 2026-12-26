@@ -12,18 +12,18 @@
 typedef struct FileSelUIView {
     /* 00 */ basedUIView base;
     /* 30 */ u8 unk_30[0x34 - 0x30];
-    /* 34 */ basedUIView *objA; // child views, serialized through vtable slot 5 (deserialize: slot 6)
-    /* 38 */ basedUIView *objB;
-    /* 3c */ basedUIView *objC;
-    /* 40 */ u8 flag40;
-    /* 41 */ u8 flag41;
-    /* 42 */ u8 flag42;
-    /* 43 */ u8 flag43;
+    /* 34 */ basedUIView *baseView; // child views, serialized through vtable slot 5 (deserialize: slot 6)
+    /* 38 */ basedUIView *modeSelView;
+    /* 3c */ basedUIView *nameEntryView;
+    /* 40 */ u8 cursor;
+    /* 41 */ u8 state;
+    /* 42 */ u8 isListHidden;
+    /* 43 */ u8 needsRedraw;
     /* 44 */ u8 unk_44;
     /* 45 */ u8 timer; // frame counter of the error and wait states of update
     /* 46 */ u8 unk_46[0x48 - 0x46];
-    /* 48 */ u32 value48;
-    /* 4c */ u8 block4c[0x20];
+    /* 48 */ u32 savedStateCount;
+    /* 4c */ u8 savedStates[0x20];
 } FileSelUIView;
 
 extern "C" {

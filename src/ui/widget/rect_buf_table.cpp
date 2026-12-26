@@ -20,8 +20,8 @@ typedef struct RectBufTableEntry {
 typedef struct RectBufTable {
     u8 unk_00[0x18];
     u8 unk_18[0x2c00];
-    u8 unk_2c18[0x1c];
-    u8 unk_2c34[0x400];
+    u8 oamRing[0x1c];
+    u8 oam[0x400];
 } RectBufTable;
 
 extern "C" s32 Cursor_GetSpan(void *dst);
@@ -41,11 +41,11 @@ BOOL RectBufTable_setup(RectBufTable *self, s32 index, s32 arg2, s32 arg3) {
         limit = entry->limit;
         pair[0] = arg2;
         pair[1] = arg3;
-        count = NNS_G2dMakeCellToOams((GXOamAttr *)self->unk_2c34, 0x80, (const NNSG2dCellData *)limit, NULL,
+        count = NNS_G2dMakeCellToOams((GXOamAttr *)self->oam, 0x80, (const NNSG2dCellData *)limit, NULL,
                                 (const NNSG2dFVec2 *)pair, 0, 0);
-        capacity = Cursor_GetSpan(self->unk_2c18);
+        capacity = Cursor_GetSpan(self->oamRing);
         if (count < capacity) {
-            OamRing_Push((OamRing *)self->unk_2c18, (const OamRecord *)self->unk_2c34, count);
+            OamRing_Push((OamRing *)self->oamRing, (const OamRecord *)self->oam, count);
             return TRUE;
         }
     }

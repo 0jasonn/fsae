@@ -1,32 +1,32 @@
 #include "ui/widget/menu_scroll_delta.h"
 
 // Provisional scroll-state fields follow MenuList; each requested step is clamped to 64 pixels.
-extern "C" s32 func_020be5a4(MenuList *list, s32 delta) {
+extern "C" s32 MenuList_scrollBy(MenuList *list, s32 delta) {
     s32 changed = 0;
 
-    if (list->active != 0 && list->unk_20 < list->unk_22) {
+    if (list->active != 0 && list->drawnTop < list->drawnBottom) {
         s32 count = Menu_CountItems(list);
-        if (count > list->unk_0e) {
+        if (count > list->viewHeight) {
             if (delta < 0) {
                 s32 step = delta < -0x40 ? -0x40 : delta;
-                s32 start = list->unk_20 + step;
+                s32 start = list->drawnTop + step;
                 if (start <= 0)
                     start = 0;
-                list->unk_1c = start;
-                if (list->unk_1c != list->unk_20) {
-                    list->unk_1e = list->unk_1c + list->unk_0e;
+                list->viewTop = start;
+                if (list->viewTop != list->drawnTop) {
+                    list->viewBottom = list->viewTop + list->viewHeight;
                     changed = 1;
                 }
             }
 
             if (delta > 0) {
                 s32 step = delta > 0x40 ? 0x40 : delta;
-                s32 end = list->unk_22 + step;
+                s32 end = list->drawnBottom + step;
                 if (count <= end)
                     end = count;
-                list->unk_1e = end;
-                if (list->unk_1e != list->unk_22) {
-                    list->unk_1c = list->unk_1e - list->unk_0e;
+                list->viewBottom = end;
+                if (list->viewBottom != list->drawnBottom) {
+                    list->viewTop = list->viewBottom - list->viewHeight;
                     changed = 1;
                 }
             }

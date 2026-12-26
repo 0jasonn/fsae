@@ -82,7 +82,7 @@ void set3d_possess(Entity *e) {
     void *app;
 
     app = KnifeApp_getInstance();
-    if (gameState.unk_6e < 2) {
+    if (gameState.clearState < 2) {
         if (--VARS(Vars_Set3d, e)->stalkTimer == 0) {
             if (playerWork[e->type2].callState == 0 && playerWork[e->type2].entity->health != 0) {
                 u32 elapsed;
@@ -97,15 +97,15 @@ void set3d_possess(Entity *e) {
                     }
                 }
                 if (gameState.playerCounters[e->type2] < threshold) {
-                    VARS(Vars_Set3d, e)->unk_75++;
+                    VARS(Vars_Set3d, e)->shortDropCount++;
                 } else {
-                    VARS(Vars_Set3d, e)->unk_75 = 0;
+                    VARS(Vars_Set3d, e)->shortDropCount = 0;
                 }
                 DropRupeeDir(e->type2, threshold, Random() & 0x1f);
                 VARS(Vars_Set3d, e)->stalkTimer = 0x5a;
-                VARS(Vars_Set3d, e)->unk_74++;
+                VARS(Vars_Set3d, e)->rupeeDropCount++;
                 if (KnifeApp_isWirelessMode(app) == 0) {
-                    if (VARS(Vars_Set3d, e)->unk_74 >= 3) {
+                    if (VARS(Vars_Set3d, e)->rupeeDropCount >= 3) {
                         VARS(Vars_Set3d, e)->waitCount = 0;
                     }
                 }
@@ -160,7 +160,7 @@ void set3d_possess(Entity *e) {
         VARS(Vars_Set3d, e)->timer64 = 0x78;
         SoundReq(0x5f);
         TelopRequest(0x5f + 0x3f0);
-        VARS(Vars_Set3d, e)->unk_75 = 0;
+        VARS(Vars_Set3d, e)->shortDropCount = 0;
     } else {
         if (playerWork[e->type2].entity->animIndex != 0xae) {
             if ((e->contactFlags & 0x80) == 0) {
@@ -177,13 +177,13 @@ void set3d_possess(Entity *e) {
             e->type2 = e->contactedEntity->type;
             e->statusFlags = 0;
             e->speed = 0xaa;
-            VARS(Vars_Set3d, e)->unk_75 = 0;
+            VARS(Vars_Set3d, e)->shortDropCount = 0;
             VARS(Vars_Set3d, e)->timer64 = 0x78;
             SoundReq(0x5f);
             TelopRequest(0x5f + 0x3f0);
             return;
         } else {
-            if (e->action == 3 && KnifeApp_isWirelessMode(app) != 0 && VARS(Vars_Set3d, e)->unk_75 >= 3) {
+            if (e->action == 3 && KnifeApp_isWirelessMode(app) != 0 && VARS(Vars_Set3d, e)->shortDropCount >= 3) {
                 u32 elapsed;
                 u32 i;
                 u32 threshold;
@@ -194,7 +194,7 @@ void set3d_possess(Entity *e) {
                 listB[2] = e->type2;
                 listB[3] = e->type2;
                 elapsed = (u16)(0xa8c - VARS(Vars_Set3d, e)->waitCount);
-                VARS(Vars_Set3d, e)->unk_75 = 3;
+                VARS(Vars_Set3d, e)->shortDropCount = 3;
                 count = 0;
                 threshold = elapsed < 0x708 ? 1 : (elapsed < 0x960 ? 5 : 0x14);
                 for (i = 0; i < gameState.playerCount; i++) {
@@ -214,7 +214,7 @@ void set3d_possess(Entity *e) {
                 VARS(Vars_Set3d, e)->timer64 = 0x78;
                 SoundReq(0x5f);
                 TelopRequest(0x5f + 0x3f0);
-                VARS(Vars_Set3d, e)->unk_75 = 0;
+                VARS(Vars_Set3d, e)->shortDropCount = 0;
                 return;
             }
             if (KnifeApp_isWirelessMode(app) != 0) {
@@ -231,7 +231,7 @@ void set3d_possess(Entity *e) {
             VARS(Vars_Set3d, e)->timer64 = 0x78;
             SoundReq(0x5f);
             TelopRequest(0x5f + 0x3f0);
-            VARS(Vars_Set3d, e)->unk_75 = 0;
+            VARS(Vars_Set3d, e)->shortDropCount = 0;
             return;
         }
     }

@@ -3,7 +3,7 @@
 
 #include "types.h"
 
-// Knife::Message::KMsgFileReader (vtable data_0211ad2c): reads a KMSG text file. The three pointer words after the
+// Knife::Message::KMsgFileReader (vtable Knife_Message_KMsgFileReader_vtable): reads a KMSG text file. The three pointer words after the
 // vtable are cleared by finalize.
 namespace Knife {
 namespace Message {
@@ -35,8 +35,8 @@ extern "C" {
 void *gz_Knife_Message_KMsgFileReader_dtor_KMsgFileReader_08e1c4(void *self);
 void *Knife_Message_TextTokenizer_dtor_TextTokenizer_08e3f8(void *self);
 void Knife_Message_TextTokenizer_finalize(void *self);
-extern char data_0211ad2c[]; // KMsgFileReader vtable
-extern char data_0211af7c[]; // TextTokenizer vtable
+extern char Knife_Message_KMsgFileReader_vtable[]; // KMsgFileReader vtable
+extern char Knife_Message_TextTokenizer_vtable[]; // TextTokenizer vtable
 }
 
 #endif

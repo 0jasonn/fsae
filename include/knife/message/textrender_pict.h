@@ -10,13 +10,13 @@
 typedef struct PictogramTable {
     u16 entry[0x1f];
 } PictogramTable;
-extern const PictogramTable data_020de5f4;
+extern const PictogramTable textRender_pictogramIconTable;
 
 // Button table: one entry per button (same packing as the pictogram table)
 typedef struct ButtonTable {
     u16 entry[14];
 } ButtonTable;
-extern const ButtonTable data_020de5d8;
+extern const ButtonTable textRender_buttonIconTable;
 
 extern "C" {
 void Knife_Message_TextRender_onReadPictTag(KnifeTextRender *self, s32 pictogram);

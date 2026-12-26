@@ -36,5 +36,5 @@ extern "C" void Picture_visit(Pane *self, void *buffer) {
     size.y = picture.h;
     ofs.x = self->ofsX;
     ofs.y = self->ofsY;
-    func_020b786c(buffer, ofs, size, (u32 **)&self->items, base, scale);
+    TileBuffer_blitMapRect(buffer, ofs, size, (u32 **)&self->items, base, scale);
 }

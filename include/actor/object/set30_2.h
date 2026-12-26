@@ -10,8 +10,8 @@ u8 motiagecheck(Entity *e);
 extern const u32 flagBits[];
 #include "engine/em12_type_masks.h"
 extern const u8 set30Hitbox[];
-extern const u16 data_020da714[]; // vgroup ids per stage, three per type2
-extern const u16 data_020da754[]; // vgroup ids per bgm record row, three per type2
+extern const u16 set30_vgroupsByStage[]; // vgroup ids per stage, three per type2
+extern const u16 set30_vgroupsByRoom[]; // vgroup ids per bgm record row, three per type2
 
 // Actor fields of the Set30 family, file-local.
 typedef struct Vars_Set30 {

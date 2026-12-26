@@ -1,6 +1,7 @@
 #include "engine/functions.h"
 #include "actor/enemy/em26.h"
 #include "global.h"
+#include "actor/enemy/em27.h"
 
 // Actor em27: Em27, em27_normal, em27_damage, em27_die, em27_init, em27_move, cbubbleReset, Em28.
 
@@ -29,7 +30,7 @@ void em27_init(Entity *e) {
     e->spriteSettings.draw = 1;
     e->spriteSettings.shadowType = 1;
     e->z.HALF.HI = -2;
-    e->hitbox = data_020d3224;
+    e->hitbox = em27_hitbox;
     V(e)->lifeTimer = 0x12c;
     InitAnimationForceUpdate(e, 1);
 }
@@ -58,5 +59,5 @@ void cbubbleReset(Entity *e) {
 }
 
 void Em28(Entity *e) {
-    EnemyFunctionHandler(e, em27_handlerTable);
+    EnemyFunctionHandler(e, em28_actions);
 }

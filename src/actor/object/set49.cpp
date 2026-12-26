@@ -59,15 +59,15 @@ void set49_move(Entity *e) {
     u8 room;
     int dir;
 
-    if (gameState.unk_01 >= 5) {
+    if (gameState.stageNo >= 5) {
         dir = e->type & 3;
-        room = bgmIndexTable[gameState.unk_01][gameState.unk_48].frame->roomNo;
+        room = bgmIndexTable[gameState.stageNo][gameState.floorNo].frame->roomNo;
         listA = set49CellListsB[room] + dir * 6;
         listB = set49CellListsB[room + 15] + e->type * 3;
     } else {
         dir = e->type & 3;
-        listA = set49CellListsA[gameState.unk_01] + dir * 6;
-        listB = set49CellListsA[gameState.unk_01 + 7] + e->type * 3;
+        listA = set49CellListsA[gameState.stageNo] + dir * 6;
+        listB = set49CellListsA[gameState.stageNo + 7] + e->type * 3;
     }
     switch (dir) {
     case 0:

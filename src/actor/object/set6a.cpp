@@ -17,7 +17,7 @@ typedef struct Vars_Set6a {
     /* 7c */ Entity *next; // link used to keep the set on a stack of set entities
 } Vars_Set6a;
 
-extern const EntityFunc data_020d91e4[]; // indexed by e->action
+extern const EntityFunc set6a_actions[]; // indexed by e->action
 #include "engine/effect_state.h"
 #include "engine/em12_type_masks.h"
 extern u32 flagBits[]; // one mask per type2
@@ -32,7 +32,7 @@ void Set6a(Entity *e) {
     if (effectState.subPhase != 0 && e->objId != 0x72) {
         return;
     }
-    data_020d91e4[e->action](e);
+    set6a_actions[e->action](e);
 }
 
 void set6a_init(Entity *e) {

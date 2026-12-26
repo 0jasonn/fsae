@@ -15,7 +15,7 @@
 void Em18(Entity *e) {
     if (e->type != 0) {
         func_02084700(e);
-        data_020d2968[GetNextFunction(e)](e);
+        em18_actions[GetNextFunction(e)](e);
         ResolveCollisionLayer(e);
         e->spriteSettings.oamPriority = 1;
         e->spriteSettings.drawList = 1;
@@ -30,7 +30,7 @@ void em18_normal(Entity *e) {
 
 // Knockback: passes the entity to the generic knockback with the em18 table.
 void em18_knockback(Entity *e) {
-    GenericKnockback(e, data_020d2968);
+    GenericKnockback(e, em18_actions);
 }
 
 void em18_die(Entity *e) {

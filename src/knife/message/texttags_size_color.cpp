@@ -37,7 +37,7 @@ static inline BOOL allocValueToken(TextTokenizer *self, const char *vtable, u8 *
 void TextTokenizer::onReadSizeTag(s32 value) {
     u8 *token = NULL;
 
-    if (allocValueToken(this, data_0211aefc, &token)) {
+    if (allocValueToken(this, Knife_Message_SizeTagToken_vtable, &token)) {
         *(s32 *)(token + 4) = value;
         return;
     }
@@ -49,7 +49,7 @@ void TextTokenizer::onReadSizeTag(s32 value) {
 void TextTokenizer::onReadColorTag(ColorType color) {
     u8 *token = NULL;
 
-    if (allocValueToken(this, data_0211af1c, &token)) {
+    if (allocValueToken(this, Knife_Message_ColorTagToken_vtable, &token)) {
         *(s32 *)(token + 4) = color;
         return;
     }

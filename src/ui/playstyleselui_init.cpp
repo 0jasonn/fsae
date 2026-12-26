@@ -30,18 +30,18 @@ void playStyleSelUIView_initialize(PlayStyleSelUIView *self) {
         data_0217e2d4.playStyleChild |= 1;
     }
     basedUIView_initialize(&self->base);
-    self->base.unk_04 = 2;
+    self->base.viewId = 2;
     self->rootView = &data_0217e2d4.playStyleBase;
     self->secondView = &data_0217e498;
     self->rootView->vfunc0();
     self->secondView->vfunc0();
     basedUIView_setRootView(&self->base, self->rootView);
     self->entryCount = 0;
-    self->unk_5d = 0;
+    self->cursor = 0;
 }
 
 // playStyleSelUIView viewWillApper (0x020aac30): a pending selection with code 3 or 4 pushes the second view and returns;
-// otherwise the pending flag clears, the saved entry is popped (or unk_5e cleared), and the title dialog is shown
+// otherwise the pending flag clears, the saved entry is popped (or state cleared), and the title dialog is shown
 void playStyleSelUIView_viewWillApper(PlayStyleSelUIView *self) {
     u8 *pending = &data_0217d30c;
     s32 isEmpty;
@@ -58,14 +58,14 @@ void playStyleSelUIView_viewWillApper(PlayStyleSelUIView *self) {
     }
     isEmpty = (self->entryCount == 0);
     if (isEmpty) {
-        self->unk_5e = 0;
+        self->state = 0;
     } else {
-        self->unk_5e = 1;
+        self->state = 1;
         self->entryCount--;
-        self->unk_5d = (u8)self->entries[self->entryCount];
+        self->cursor = (u8)self->entries[self->entryCount];
     }
     if (OS_IsAvailableWireless() == 0) {
-        self->unk_5d = 1;
+        self->cursor = 1;
         knife_title_dialogDisp(0x7ef);
         return;
     }

@@ -22,10 +22,10 @@ void set3d_init(Entity *e) {
         e->hitType = 1;
         e->hurtType = 0x3f;
         e->statusFlags = 0xd9;
-        e->hitbox = data_02115864;
+        e->hitbox = set3d_hitbox;
         SoundReq(0x5f);
-        v->unk_74 = 0;
-        v->unk_75 = 0;
+        v->rupeeDropCount = 0;
+        v->shortDropCount = 0;
     } else {
         e->frameIndex = 1;
         e->spriteSettings.drawList = 1;

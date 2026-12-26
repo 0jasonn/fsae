@@ -5,7 +5,7 @@
 // setupTreasureBox (0x02077368): shuffles the 12 chest slots (128 random swaps), picks two distinct random positions
 // of the shuffled list for the special chests, and creates the 12 chest objects (two chests per work type slot).
 void setupTreasureBox(void) {
-    TreasureOrder order = data_020dc65c;
+    TreasureOrder order = treasureBox_initialOrder;
     int swap;
     for (swap = 0; swap < 0x80; swap++) {
         u32 first = Random() % 12;
@@ -26,8 +26,8 @@ void setupTreasureBox(void) {
         Entity *chest = GetSetWork(12, (u8)((s32)slot / 2), 1);
         if (chest != NULL) {
             u8 cell = order.slot[slot];
-            chest->x.HALF.HI = data_020dc623[cell * 2] << 4;
-            chest->y.HALF.HI = data_020dc623[cell * 2 + 1] << 4;
+            chest->x.HALF.HI = treasureBox_cells[cell * 2] << 4;
+            chest->y.HALF.HI = treasureBox_cells[cell * 2 + 1] << 4;
             chest->direction = 0xff;
             chest->layer = 0x4000;
             chest->areaIndex = 0;

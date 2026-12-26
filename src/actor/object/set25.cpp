@@ -124,7 +124,7 @@ void kudakeSet(Entity *e) {
     type = e->type;
     roll = Random();
     roll2 = Random();
-    base = data_020da41c[type] + (roll % (type + 2)) * 16;
+    base = set25_kudakeXOffsets[type] + (roll % (type + 2)) * 16;
     offset = base + (roll2 & 7) - 4;
     roll = Random();
     ObjPosCopyOfs32(e, set, (s16)offset << 16, (s16)((roll & 0x1f) - 0x10) << 16);
@@ -145,7 +145,7 @@ void vitaldec(Entity *e, u8 *timer) {
     if (other->hurtType >= 0x24) {
         return;
     }
-    damage = data_020da4ec[other->hurtType];
+    damage = set25_damageByHurtType[other->hurtType];
     if (damage == 0) {
         return;
     }
@@ -362,25 +362,25 @@ void breakSmokeSet(Entity *e) {
 
     piece = GetSetWork(15, 2, 0);
     if (piece != NULL) {
-        piece->x.HALF.HI = e->x.HALF.HI - data_020da420[e->timer >> 1];
+        piece->x.HALF.HI = e->x.HALF.HI - set25_smokeXOffsets[e->timer >> 1];
         piece->y.HALF.HI = e->y.HALF.HI - 0x14;
         piece->layer = e->layer;
     }
     piece = GetSetWork(15, 2, 0);
     if (piece != NULL) {
-        piece->x.HALF.HI = e->x.HALF.HI + data_020da420[e->timer >> 1];
+        piece->x.HALF.HI = e->x.HALF.HI + set25_smokeXOffsets[e->timer >> 1];
         piece->y.HALF.HI = e->y.HALF.HI - 0x14;
         piece->layer = e->layer;
     }
     piece = GetSetWork(15, 2, 0);
     if (piece != NULL) {
-        piece->x.HALF.HI = e->x.HALF.HI - data_020da420[e->timer >> 1];
+        piece->x.HALF.HI = e->x.HALF.HI - set25_smokeXOffsets[e->timer >> 1];
         piece->y.HALF.HI = e->y.HALF.HI + 0x14;
         piece->layer = e->layer;
     }
     piece = GetSetWork(15, 2, 0);
     if (piece != NULL) {
-        piece->x.HALF.HI = e->x.HALF.HI + data_020da420[e->timer >> 1];
+        piece->x.HALF.HI = e->x.HALF.HI + set25_smokeXOffsets[e->timer >> 1];
         piece->y.HALF.HI = e->y.HALF.HI + 0x14;
         piece->layer = e->layer;
     }

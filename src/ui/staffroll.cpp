@@ -61,13 +61,13 @@ void subTask_staffroll_init(void) {
     BgScr_CopyBG1(screen, 0, 0x800);
     MI_WaitDma(OamRing_dmaNo);
     subTask_setupBuffer(0);
-    ((Knife::Message::TextRenderer *)data_02180e24)->initialize(0x400);
-    ((Knife::Message::TextRenderer *)data_02180e24)->unk_98 = 0;
-    ((Knife::Message::TextRenderer *)data_02180e24)->unk_9c = 0;
+    ((Knife::Message::TextRenderer *)staffRollTextRenderer)->initialize(0x400);
+    ((Knife::Message::TextRenderer *)staffRollTextRenderer)->charSpacing = 0;
+    ((Knife::Message::TextRenderer *)staffRollTextRenderer)->lineSpacing = 0;
     for (i = 0; i < 0x10; i++) {
-        ((Knife::Message::RenderTarget *)data_02180fe0)[i].initialize_forBG(
-            0, 0, 1, i << 6, 0, i * 2, 0x20, 2, i, (const Knife::Message::PaletteSetting *)data_021250c8);
-        ((Knife::Message::TextRenderer *)data_02180e24)->renderText(&((Knife::Message::RenderTarget *)data_02180fe0)[i], data_021250d0);
+        ((Knife::Message::RenderTarget *)staffRollRenderTargets)[i].initialize_forBG(
+            0, 0, 1, i << 6, 0, i * 2, 0x20, 2, i, (const Knife::Message::PaletteSetting *)staffRoll_paletteSetting);
+        ((Knife::Message::TextRenderer *)staffRollTextRenderer)->renderText(&((Knife::Message::RenderTarget *)staffRollRenderTargets)[i], staffRoll_initialText);
     }
     app = (u8 *)KnifeApp_getInstance();
     sStaffRollPoolSize = *(s32 *)(app + 0x5c);
@@ -102,7 +102,7 @@ void subTask_staffroll_release(void) {
     }
 
     SetResourceCallback((void *)zero);
-    ((Knife::Message::TextRenderer *)data_02180e24)->finalize();
+    ((Knife::Message::TextRenderer *)staffRollTextRenderer)->finalize();
     staffRollPool = *(void **)((u8 *)KnifeApp_getInstance() + 0x58);
     app = KnifeApp_getInstance();
     ((Knife::Message::TextTokenizer *)((u8 *)app + 0x44))
@@ -127,7 +127,7 @@ extern "C" void subtask_resourceCtrlCallback(void) {
     Knife::Message::Token *tokens[0x20];
 
     for (i = 0; i < 16; i++) {
-        MIi_CpuCopyFast(data_02180ee0 + i * 0x10, (void *)(0x5000410 + i * 0x20), 0x10);
+        MIi_CpuCopyFast(staffRollPaletteRows + i * 0x10, (void *)(0x5000410 + i * 0x20), 0x10);
     }
     if (sStaffRollReady == 0) {
         return;
@@ -150,12 +150,12 @@ extern "C" void subtask_resourceCtrlCallback(void) {
             }
             i++;
         } while (i < 0x20);
-        Knife_Message_TextRenderer_setTokenListAndAnalyze((Knife::Message::TextRenderer *)data_02180e24,
-                                                          (Knife::Message::RenderTarget *)(data_02180fe0 + target * 0x68),
+        Knife_Message_TextRenderer_setTokenListAndAnalyze((Knife::Message::TextRenderer *)staffRollTextRenderer,
+                                                          (Knife::Message::RenderTarget *)(staffRollRenderTargets + target * 0x68),
                                                           (void **)tokens, i);
     } else {
-        ((Knife::Message::TextRenderer *)data_02180e24)->renderText(
-            (Knife::Message::RenderTarget *)(data_02180fe0 + target * 0x68), data_021250d4);
+        ((Knife::Message::TextRenderer *)staffRollTextRenderer)->renderText(
+            (Knife::Message::RenderTarget *)(staffRollRenderTargets + target * 0x68), staffRoll_endText);
         sStaffRollReady = i;
     }
     sStaffRollPending = 0;
@@ -204,7 +204,7 @@ void subTask_staffroll(void) {
         }
         color = level | (u16)(level << 5) | (u16)(level << 10);
         for (col = 0; col < 8; col++) {
-            ((u16 *)data_02180ee0)[row * 8 + col] = color;
+            ((u16 *)staffRollPaletteRows)[row * 8 + col] = color;
         }
     }
 }
@@ -234,12 +234,12 @@ void subTask_staffroll_start_finale(void) {
     *reg = (*reg & ~0x1f00) | 0x1000;
 }
 
-// PM_GetExitFactor (0x020ae2e4): returns the ready flag of the staff roll
-s32 PM_GetExitFactor(void) {
+// subTask_staffroll_isReady (0x020ae2e4): returns the ready flag of the staff roll
+s32 subTask_staffroll_isReady(void) {
     return sStaffRollReady;
 }
 
-// subTask_staffroll_setupObj (0x020ae2f4): registers the object of this screen with the task helper
-void subTask_staffroll_setupObj(void) {
-    Frame_LoopC868(data_02180fe0, 0x10, 0x68, (void *)Knife_Message_RenderTarget_dtor_RenderTarget_0a2dd4);
+// subTask_staffroll_destroyRenderTargets (0x020ae2f4): registers the object of this screen with the task helper
+void subTask_staffroll_destroyRenderTargets(void) {
+    Frame_LoopC868(staffRollRenderTargets, 0x10, 0x68, (void *)Knife_Message_RenderTarget_dtor_RenderTarget_0a2dd4);
 }

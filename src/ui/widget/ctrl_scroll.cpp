@@ -92,7 +92,7 @@ void Ctrl_updateScroll(CtrlScrollObj *self) {
         }
         self->offsetCurrent += step;
     }
-    if (func_020b9df0(self->listPane, Ctrl_getItemEntry, self->itemList) && self->selected) {
+    if (Ctrl_stepListScroll(self->listPane, Ctrl_getItemEntry, self->itemList) && self->selected) {
         flag = 1;
         if (self->listPane->rangeCurrent != self->listPane->rangeTarget) {
             flag = 0;
@@ -100,8 +100,8 @@ void Ctrl_updateScroll(CtrlScrollObj *self) {
         self->cursor->setSelected(flag);
         self->sidePane->setSelected(flag);
     }
-    RectObjList_countDown(self->timer68);
-    RectObjList_countDown(self->timer6c);
-    RectObjList_countDown(self->timer70);
-    RectObjList_countDown(self->timer74);
+    RectObjList_countDown(self->closeButton);
+    RectObjList_countDown(self->listButton);
+    RectObjList_countDown(self->prevButton);
+    RectObjList_countDown(self->nextButton);
 }

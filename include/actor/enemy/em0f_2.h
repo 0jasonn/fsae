@@ -20,7 +20,7 @@ typedef struct Vars_Em0f {
     /* 77 */ u8 darumaTimer;         // frames of the daruma wait, then the phase-2 steps
     /* 78 */ u8 unk_78[4];
     /* 7c */ u8 tatsumakiCount;      // whirlwind children spawned by em0f_setTatsumaki
-    /* 7d */ u8 unk_7d;              // set by vacuumSet, cleared by em0f_vacuum
+    /* 7d */ u8 vacuuming;              // set by vacuumSet, cleared by em0f_vacuum
     /* 7e */ u8 unk_7e;              // checked by em0f_vacuum
     /* 7f */ u8 darumaMode;          // non-zero: darumaMgr takes over the update
 } Vars_Em0f;

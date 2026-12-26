@@ -9,13 +9,13 @@
 #include "knife/message/textrender.h"
 #include "engine/gz_memory.h"
 
-extern u8 data_02180e24[];
-extern u8 data_02180fe0[];
-extern u8 data_02180ee0[]; // 16 palette rows of 0x10 bytes
-extern const u16 data_021250d4[];
+extern u8 staffRollTextRenderer[];
+extern u8 staffRollRenderTargets[];
+extern u8 staffRollPaletteRows[]; // 16 palette rows of 0x10 bytes
+extern const u16 staffRoll_endText[];
 #include "engine/screen_globals.h"
-extern const u16 data_021250c8[];
-extern const u16 data_021250d0[];
+extern const u16 staffRoll_paletteSetting[];
+extern const u16 staffRoll_initialText[];
 extern s32 OamRing_dmaNo;
 
 extern "C" {

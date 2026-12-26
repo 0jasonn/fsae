@@ -10,15 +10,9 @@
 // SearchWorkNext.
 
 // Data used by the entity pool and its lists (declared here, not in a shared header yet)
-extern u8 data_0212f890[];
-extern u8 data_02134290[];
 extern u8 data_02134890[];
-extern u8 data_021348d4;
-extern u8 data_0212c4f4;
-extern u8 data_0212c4cc;
 extern const u8 data_020d7c60[];
 extern const u8 data_020d7dc8[];
-extern u8 data_02134dd0[];
 extern u16 data_0213493c[];
 extern EntityFunc data_02103c50[];
 void func_02084460(void);
@@ -28,7 +22,7 @@ void func_02084460(void);
 
 // Clears the whole entity pool (0x5000 bytes)
 void ObjWorkPoolClear(void) {
-    OSi_CpuClear32(0, data_0212f890, 0x5000);
+    OSi_CpuClear32(0, objWorkPool, 0x5000);
 }
 
 // Resets every list head to point at itself and clears the three list counters
@@ -45,9 +39,9 @@ void ObjMoveInit(void) {
             node++;
         } while (node < end);
     }
-    data_0212c4f4 = 0;
-    data_021348d4 = 0;
-    data_0212c4cc = 0;
+    objWorkCount = 0;
+    putWorkCount = 0;
+    objWorkSpCount = 0;
 }
 
 // Runs the per-kind update function of every entity in every list. data_0212c52c follows the walk so that an entity
@@ -86,8 +80,8 @@ Entity *GetObjWork(void) {
     u8 *p;
     u8 *end;
 
-    p = data_0212f890;
-    end = data_02134290;
+    p = objWorkPool;
+    end = objWorkSpPool;
     if (p < end) {
         do {
             if (*(u32 *)p == 0) {
@@ -105,7 +99,7 @@ Entity *GetObjWork2(Entity *start) {
     u8 *end;
 
     p = (u8 *)start + ENTITY_POOL_STRIDE;
-    if (p >= data_02134290) {
+    if (p >= objWorkSpPool) {
         return 0;
     }
     end = data_02134890;
@@ -120,12 +114,12 @@ Entity *GetObjWork2(Entity *start) {
     return 0;
 }
 
-// First free entity of the special pool (data_02134290..data_02134890)
+// First free entity of the special pool (objWorkSpPool..data_02134890)
 Entity *GetObjWorkSp(void) {
     u8 *p;
     u8 *end;
 
-    p = data_02134290;
+    p = objWorkSpPool;
     end = data_02134890;
     if (p < end) {
         do {
@@ -281,11 +275,11 @@ void PutObjWork(Entity *e) {
     e->knockbackDuration = 0;
     e->health = 0;
     ((EntityNode *)e)->next = NULL;
-    data_02134dd0[data_021348d4++] = (u32)((u8 *)e - data_0212f890) >> 7;
-    if ((u8 *)e < data_02134290) {
-        data_0212c4f4 -= 1;
+    putWorkSlots[putWorkCount++] = (u32)((u8 *)e - objWorkPool) >> 7;
+    if ((u8 *)e < objWorkSpPool) {
+        objWorkCount -= 1;
     } else {
-        data_0212c4cc -= 1;
+        objWorkSpCount -= 1;
     }
 }
 
@@ -294,23 +288,23 @@ void PutObjWork(Entity *e) {
 // Entities are 0x80 bytes apart in the pool
 #define ENTITY_POOL_STRIDE 0x80
 
-// Frees every entity whose index is listed in data_02134dd0 (count in data_021348d4)
+// Frees every entity whose index is listed in putWorkSlots (count in putWorkCount)
 void DeletePutWork(void) {
     u8 *table;
     u8 count;
 
-    table = data_02134dd0;
-    count = data_021348d4;
-    data_021348d4 = count - 1;
+    table = putWorkSlots;
+    count = putWorkCount;
+    putWorkCount = count - 1;
     if (count != 0) {
         do {
-            OSi_CpuClear32(0, data_0212f890 + (*table << 7), 0x80);
+            OSi_CpuClear32(0, objWorkPool + (*table << 7), 0x80);
             table++;
-            count = data_021348d4;
-            data_021348d4 = count - 1;
+            count = putWorkCount;
+            putWorkCount = count - 1;
         } while (count != 0);
     }
-    data_021348d4 = 0;
+    putWorkCount = 0;
 }
 
 // Appends e to the end of a list and counts it in the matching counter
@@ -326,10 +320,10 @@ void RegistObjWork(int list, Entity *e) {
         e->hitbox = data_020d7dc8;
     }
     e->drawFlags.sortPriority = 2;
-    if ((u8 *)e < data_02134290) {
-        data_0212c4f4++;
+    if ((u8 *)e < objWorkSpPool) {
+        objWorkCount++;
     } else {
-        data_0212c4cc++;
+        objWorkSpCount++;
     }
 }
 
@@ -345,10 +339,10 @@ void RotateObjWork(u8 list) {
     }
     node->prev->next = node->next;
     node->next->prev = node->prev;
-    if ((u8 *)node < data_02134290) {
-        data_0212c4f4--;
+    if ((u8 *)node < objWorkSpPool) {
+        objWorkCount--;
     } else {
-        data_0212c4cc--;
+        objWorkSpCount--;
     }
     RegistObjWork(list, (Entity *)node);
 }

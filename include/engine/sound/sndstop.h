@@ -7,9 +7,9 @@
 #include "engine/sound/sndlist.h"
 #include "sdk/os/os_message.h"
 
-// Global stop state at data_0218485c (fuller layout than the one in src/engine/sndsys_6.cpp). mode is 0 or 1; the
+// Sound capture state at sndCaptureState. mode is 0 or 1; the
 // list at +0x3c holds the volume curve, its current value is the volume (value >> 8) applied to the timer channel.
-typedef struct SndStopState {
+typedef struct SndCaptureState {
     /* 00 */ s32 active;
     /* 04 */ s32 mode;
     /* 08 */ u8 unk_08[0x0c - 0x08];
@@ -26,18 +26,18 @@ typedef struct SndStopState {
     /* 3c */ SndList curve;
     /* 4c */ u32 fullCheck;
     /* 50 */ s32 volume;
-} SndStopState;
+} SndCaptureState;
 
-// data_0218481c (0x40 bytes): a message queue, followed by 0x20 bytes the decompiled code does not touch (likely its
+// sndCaptureMessageQueue (0x40 bytes): a message queue, followed by 0x20 bytes the decompiled code does not touch (likely its
 // message buffer).
 typedef struct SndStopMessageQueue {
     OsMessageQueue queue; // 0x00
-    u8 unk_20[0x20];      // 0x20
+    u8 messageBuffer[0x20];      // 0x20
 } SndStopMessageQueue;
 
 extern "C" {
-extern SndStopState data_0218485c;
-extern SndStopMessageQueue data_0218481c;
+extern SndCaptureState sndCaptureState;
+extern SndStopMessageQueue sndCaptureMessageQueue;
 }
 
 extern "C" void SndCapture_Update(void);

@@ -9,7 +9,7 @@ typedef struct Vars_Set07 {
     /* 60 */ u32 cellId; // cell id written back to the block's top-left map cell by writeCell
 } Vars_Set07;
 
-extern const u8 *const data_020d92a8[]; // hitbox per block size (type)
+extern const u8 *const set07_hitboxes[]; // hitbox per block size (type)
 
 void set07_init(Entity *e);                  // 0x020614b0
 void set07_move(Entity *e);                  // 0x020617e4

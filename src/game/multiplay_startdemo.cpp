@@ -38,8 +38,8 @@ void multiplay_startdemo(void) {
         MakeTriangleWindow(0x80, 0x60, 1, 0);
         FadeClear();
         GetSetWork(0x10, 0, 0);
-        if (gameState.unk_6d & 1) {
-            gameState.unk_6d |= 2;
+        if (gameState.radarFlags & 1) {
+            gameState.radarFlags |= 2;
             GetSetWorkSp(0x2e, 0, 0xf0);
         } else {
             GetSetWorkSp(0x2e, 0, 0);

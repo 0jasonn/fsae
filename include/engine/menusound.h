@@ -8,7 +8,7 @@
 typedef struct MenuSoundEntry {
     u8 unk_00[6];
     u8 byte6;
-    u8 byte7;
+    u8 priority;
 } MenuSoundEntry;
 
 // Result record of the sound data lookups: +0x18 is the offset of the sequence data from the record

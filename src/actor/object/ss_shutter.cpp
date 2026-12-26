@@ -3,13 +3,13 @@
 #include "actor/object/pot.h"
 
 // Shutter actor (module ss). Address -> name:
-//   0x02067bdc shutter_set (original name, state table data_02115b1c indexed by e->action)
+//   0x02067bdc shutter_set (original name, state table ss_actions indexed by e->action)
 //   (ss_init at 0x02067bf8 is parked in scratch/agentC/nonmatching)
 
-extern EntityFunc data_02115b1c[]; // state table indexed by e->action
+extern EntityFunc ss_actions[]; // state table indexed by e->action
 
 void shutter_set(Entity *e) {
-    data_02115b1c[e->action](e);
+    ss_actions[e->action](e);
 }
 
 // Shutter actor (module ss): ss_init 0x02067bf8, ss_check 0x02067c4c, ss_wait 0x02067cc0.

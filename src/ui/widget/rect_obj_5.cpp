@@ -15,7 +15,7 @@ extern "C" void Table_setValueA(void *arg, s32 value, s32 scale);
 // RectObjLink_callB(self, arg) (0x020b8004, provisional name): Table_setValueA(arg, field at +0x14, 0x1000)
 extern "C" void RectObjLink_callB(RectObjF *self, void *arg);
 void RectObjLink_callB(RectObjF *self, void *arg) {
-    Table_setValueA(arg, self->unk_14, 0x1000);
+    Table_setValueA(arg, self->slotIndex, 0x1000);
 }
 
 // RectObjLink2_init(self) (0x020b8020, provisional name): RectObj_init with the vtable data_02126d84, the field at +0x14
@@ -24,8 +24,8 @@ extern "C" void *RectObjLink2_init(RectObjF *self);
 void *RectObjLink2_init(RectObjF *self) {
     RectObj_init(self);
     self->vtable = data_02126d84;
-    self->unk_14 = 0;
-    self->unk_18 = 0;
+    self->slotIndex = 0;
+    self->count = 0;
     return self;
 }
 
@@ -34,7 +34,7 @@ extern "C" void *RectObjLink2_initCopy(RectObjF *self);
 void *RectObjLink2_initCopy(RectObjF *self) {
     RectObj_init(self);
     self->vtable = data_02126d84;
-    self->unk_14 = 0;
-    self->unk_18 = 0;
+    self->slotIndex = 0;
+    self->count = 0;
     return self;
 }

@@ -9,6 +9,7 @@
 #include "engine/bg_buff.h"
 #include "actor/object/setdisp.h"
 #include "actor/object/pot_puton.h"
+#include "engine/sound/m4a_vsync_api.h"
 
 // Pot actor states (module pot). Address -> name:
 //   0x0205ee78 Throw_NoOp (empty state handler)
@@ -38,7 +39,7 @@ void pot_ware(Entity *e) {
     *(u32 *)&e->spriteSettings |= 0x1000000;
     e->child->groundFxOffsetY = 0;
     e->groundFxOffsetY = 0;
-    VARS(Vars_Pot, e)->objSize = GX_GetSizeOfOBJ();
+    VARS(Vars_Pot, e)->objSize = m4aMusicGetVolume();
     m4aMusicSetVolume(10, 0x40);
     e->unk_6b = 1;
 }

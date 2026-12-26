@@ -18,7 +18,7 @@ extern u8 data_02126f60[];
 typedef struct RectSlot3 {
     void *vtable;      // 0x00
     u8 unk_04[0x1c];
-    s32 unk_20;        // 0x20
+    s32 text;        // 0x20
     u8 unk_24[4];
     s32 unk_28;        // 0x28 (byte access in RectSlot2_setFlag)
     s32 unk_2c;

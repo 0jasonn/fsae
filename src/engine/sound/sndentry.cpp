@@ -29,7 +29,7 @@ typedef struct SndVolumeDesc {
     /* 04 */ s32 offset;
 } SndVolumeDesc;
 
-extern "C" SndVolumeDesc data_02184794[];
+extern "C" SndVolumeDesc sndChannelVolumeTable[];
 
 // SndEntry_ApplyVolumes: stores the volume base and sets the volume of each of the entry's channels from the base plus the
 // channel's offset.
@@ -41,15 +41,15 @@ void SndEntry_ApplyVolumes(SndEntry *entry, s32 volumeBase) {
     entry->volumeBase = volumeBase;
     for (i = 0; i < entry->channelCount; i++) {
         channel = entry->channels[i];
-        volume = SND_CalcChannelVolume(entry->volumeBase + data_02184794[channel].offset);
+        volume = SND_CalcChannelVolume(entry->volumeBase + sndChannelVolumeTable[channel].offset);
         SND_SetChannelVolume(1 << channel, volume & 0xff, volume >> 8);
     }
 }
 
 extern "C" {
-extern u8 data_02184788[]; // list that released entries are removed from
+extern u8 sndEntryActiveList[]; // list that released entries are removed from
 extern u32 data_02184814;
-extern u32 data_0218485c;
+extern u32 sndCaptureState;
 }
 
 // SndEntry_Stop: stops a started entry (timer off, hooks removed, flags cleared, command queue flushed) and then
@@ -73,7 +73,7 @@ void SndEntry_Stop(SndEntry *entry) {
 // flag.
 void SndEntry_Release(SndEntry *entry) {
     SndChannel_ClearWord4(entry->channelIndex);
-    LinkList_Remove(data_02184788, entry);
+    LinkList_Remove(sndEntryActiveList, entry);
     entry->flags &= ~1;
 }
 
@@ -81,5 +81,5 @@ void SndEntry_Release(SndEntry *entry) {
 extern "C" void SndSys_ClearWords(void);
 void SndSys_ClearWords(void) {
     data_02184814 = 0;
-    data_0218485c = 0;
+    sndCaptureState = 0;
 }

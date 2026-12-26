@@ -9,8 +9,8 @@
 // the floor bit is set and, with all three floors cleared, every slot gets flag 2.
 void ClearNewStageUpdate(void) {
     int i;
-    if (gameState.unk_01 == 5) {
-        u8 stage = gameState.unk_48 % 3 + 1;
+    if (gameState.stageNo == 5) {
+        u8 stage = gameState.floorNo % 3 + 1;
         u8 progress = gameState.slotWords[0].stageProgress;
         if ((u8)(progress & 3) < stage) {
             progress = progress & 0xfc;
@@ -22,8 +22,8 @@ void ClearNewStageUpdate(void) {
         for (i = 0; i < gameState.playerCount; i++) {
             gameState.slots[i].flags |= 1;
         }
-    } else if (gameState.unk_01 == 6) {
-        int floor = gameState.unk_48 % 3;
+    } else if (gameState.stageNo == 6) {
+        int floor = gameState.floorNo % 3;
         u8 bits = gameState.slotWords[0].stageProgress | (u8)(1 << (floor + 4));
         gameState.slotWords[0].stageProgress = bits;
         if ((bits & 0xf0) != 0x70 || floor + 1 != 3) {

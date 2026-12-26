@@ -6,7 +6,7 @@
 #include "engine/entity.h"
 
 extern "C" {
-void *Knife_Message_PictogramRenderer_PictogramRenderer(void *self);
+void *Knife_Message_RenderTarget_RenderTarget(void *self);
 }
 
 #endif

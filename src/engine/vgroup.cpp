@@ -47,7 +47,7 @@ void VGroupManager(void) {
         request = (u32 *)vgroupQueue[slot];
         id = (s16)(request[0] & 0xffffff);
         size = 0;
-        if (gameState.unk_8e >= 6) {
+        if (gameState.themeNo >= 6) {
             switch (id - 0xd9) {
             case 0:
             case 7:

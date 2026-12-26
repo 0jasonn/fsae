@@ -10,16 +10,16 @@ void Knife_Message_TextReader_readTag(KnifeTextReader *reader, Knife::Message::T
     param[3].text.clear();
     if ((u32)reader->paramPtr & 1) ++reader->paramPtr;
     u32 tag = Knife_Message_TextReader_readParam_U16(reader);
-    if (reader->unk_05) return;
+    if (reader->error) return;
     s32 format;
     if (tag >= 20) format = -1;
-    else format = data_020de674[tag];
+    else format = textReader_tagParamFormatTable[tag];
     Knife_Message_TextReader_readParams(reader, format, param);
-    if (reader->unk_05) return;
+    if (reader->error) return;
     switch (tag) {
-    case 0: reader->unk_04 = 1; return;
+    case 0: reader->terminated = 1; return;
     case 1:
-        if (reader->unk_08) { reader->unk_05 = 1; return; }
+        if (reader->insideRuby) { reader->error = 1; return; }
         listener->onReadNewLine(); return;
     case 2: listener->onReadWaitTag(param[0].value); return;
     case 3: listener->onReadAutoTag(param[0].value); return;
@@ -37,8 +37,8 @@ void Knife_Message_TextReader_readTag(KnifeTextReader *reader, Knife::Message::T
     case 15: listener->onReadRightTag(); return;
     case 16: listener->onReadSizeTag(param[0].value); return;
     case 17: listener->onReadColorTag((Knife::Message::ColorType)param[0].value); return;
-    case 18: reader->unk_08 = 1; listener->onReadRubyBeginTag(&param[0].text); return;
-    case 19: listener->onReadRubyEndTag(); reader->unk_08 = 0; return;
-    default: reader->unk_05 = 1; listener->onReadError(); return;
+    case 18: reader->insideRuby = 1; listener->onReadRubyBeginTag(&param[0].text); return;
+    case 19: listener->onReadRubyEndTag(); reader->insideRuby = 0; return;
+    default: reader->error = 1; listener->onReadError(); return;
     }
 }

@@ -13,20 +13,20 @@ void fileSelUIView_viewWillApper(FileSelUIView *self) {
     u8 *sendEntry;
 
     if (((u8 *)&screenFlags)[0xd0] != 0) {
-        ((basedUIView *)self->objB)->enter();
+        ((basedUIView *)self->modeSelView)->enter();
         return;
     }
-    s32 empty = (self->value48 == 0);
+    s32 empty = (self->savedStateCount == 0);
 
     if (empty) {
-        self->flag41 = 0;
+        self->state = 0;
     } else {
-        self->value48--;
-        self->flag41 = (u8)((u32 *)self->block4c)[self->value48];
+        self->savedStateCount--;
+        self->state = (u8)((u32 *)self->savedStates)[self->savedStateCount];
         sendEntry = *(u8 **)(((u8 *)&screenResources) + 0xa8);
         subTaskSendBgChar(1, *(void **)(sendEntry + 0x14), 0, *(u32 *)(sendEntry + 0x10));
     }
-    self->flag43 = 1;
+    self->needsRedraw = 1;
     fileSelUIView_setupTextRender(self);
     ((basedUIView *)self->base.viewStack[self->base.stackIndex])->enter();
 }

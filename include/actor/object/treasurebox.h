@@ -5,12 +5,12 @@
 
 extern "C" void takaraAddEntry(Entity *e, u8 handlerIndex); // 0x020772f0, defined in actor/object/takara_entry.cpp
 
-// Order of the 12 chest slots before shuffling (data_020dc65c) and the (x, y) cell pairs of the slots (data_020dc623).
+// Order of the 12 chest slots before shuffling (treasureBox_initialOrder) and the (x, y) cell pairs of the slots (treasureBox_cells).
 typedef struct TreasureOrder {
     u8 slot[12];
 } TreasureOrder;
-extern const TreasureOrder data_020dc65c;
-extern const u8 data_020dc623[];
+extern const TreasureOrder treasureBox_initialOrder;
+extern const u8 treasureBox_cells[];
 #include "engine/em12_type_masks.h"
 
 #endif

@@ -11,14 +11,14 @@ void set01_boss2(Entity *e) {
 
     if (e->timer != 0) {
         e->timer--;
-        row = data_020d88c4 + ((VSET01(e)->stageLevel << 4) + ((e->timer & 1) << 3));
+        row = set01_bossDropTypes + ((VSET01(e)->stageLevel << 4) + ((e->timer & 1) << 3));
         index = Random() & 7;
         for (i = 0; i < 8; i++) {
             child = GetSetWork(0, row[index], 1);
             if (child != NULL) {
                 child->direction = (((i * 2) + (e->timer << 4)) & 0x1f) | 0x80;
                 child->speed = 0x60;
-                child->zVelocity = data_021154f0[Random() & 3] << 12;
+                child->zVelocity = set01_bossDropZVelocities[Random() & 3] << 12;
                 ObjPosCopy(e, child);
             }
             index = (index + 1) & 7;
@@ -37,15 +37,15 @@ void set01_boss2(Entity *e) {
         child = GetSetWork(0x66, 0, 0);
     }
     if (child != NULL) {
-        child->x.HALF.HI = data_020d8884[gameState.unk_01 * 2];
-        child->y.HALF.HI = data_020d8884[gameState.unk_01 * 2 + 1];
+        child->x.HALF.HI = set01_bossChildPositions[gameState.stageNo * 2];
+        child->y.HALF.HI = set01_bossChildPositions[gameState.stageNo * 2 + 1];
         child->layer = 0x4000;
     }
     for (i = 0; i < 4; i++) {
         child = GetSetWork(0, 7, 1);
         if (child != NULL) {
-            child->x.HALF.HI = data_020d8884[gameState.unk_01 * 2];
-            child->y.HALF.HI = data_020d8884[gameState.unk_01 * 2 + 1];
+            child->x.HALF.HI = set01_bossChildPositions[gameState.stageNo * 2];
+            child->y.HALF.HI = set01_bossChildPositions[gameState.stageNo * 2 + 1];
             child->layer = 0x4000;
         }
     }

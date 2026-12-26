@@ -26,22 +26,22 @@ void fade_native_init_046538(u8 param) {
     u32 m = Random() % 3;
     switch (m) {
     case 0:
-        RandomBlockSet(data_020f3a9e, param);
-        RandomBlockSet(data_020f3a94, param);
+        RandomBlockSet(nativeInitListJ, param);
+        RandomBlockSet(nativeInitListH, param);
         break;
     case 1:
-        RandomBlockSet(data_020f3a9e, param);
-        RandomBlockSet(data_020f3a99, param);
+        RandomBlockSet(nativeInitListJ, param);
+        RandomBlockSet(nativeInitListI, param);
         break;
     case 2:
-        RandomBlockSet(data_020f3a94, param);
-        RandomBlockSet(data_020f3a99, param);
+        RandomBlockSet(nativeInitListH, param);
+        RandomBlockSet(nativeInitListI, param);
         break;
     }
     if (Random() & 1) {
-        RandomBlockSet(data_020f3a8e, param);
+        RandomBlockSet(nativeInitListF, param);
     } else {
-        RandomBlockSet(data_020f3a91, param);
+        RandomBlockSet(nativeInitListG, param);
     }
 }
 

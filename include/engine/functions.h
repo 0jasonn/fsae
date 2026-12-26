@@ -128,7 +128,7 @@ s32 Knife_Message_TextRenderer_getBgMode(s32 isBg);                  // 0x020a58
 void TileMap_FillSequentialLinear(u16 *dst, s32 width, s32 height, s32 pitch, s32 tile, s32 palette);
 void Knife_Message_TextRenderer_finalize(void *self);  // 0x020a507c
 void Menu_ReadKeys(void *obj);
-void func_020bed14(void *obj);
+void Menu_UpdatePool(void *obj);
 s32 MenuList_updateScroll(void *obj, u8 *flag);
 void Menu_SyncScrollRect(void *obj);
 void KnifeApp_MessageRequest(void *self, s32 index, void *tokenizer, void *analyzer, s32 flag);
@@ -162,8 +162,8 @@ u8 ObjGetDir2(Entity *e, Entity *target, s32 a, s32 b); // 0x0204fdfc, unmangled
 void func_0208a224(Entity *e, u32 a, s32 x, s32 y); // thumb, 0x0208a224
 s32 Entries_ProcessAll(void);
 void Ctrl_drawVisibleItems(void *self);
-void func_020bb148(void *self);
-s32 func_020bf09c(void *out, void *name, void *source); // menu_lang_table.cpp
+void Ctrl_setupSliderB(void *self);
+s32 Menu_FindLangTable(void *out, void *name, void *source); // menu_lang_table.cpp
 #ifdef __cplusplus
 }
 #endif

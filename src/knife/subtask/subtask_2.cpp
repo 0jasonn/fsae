@@ -33,25 +33,25 @@ void subTask_free_slot(s32 index) {
 
 // subTask_free_objinfo (0x0209d714)
 void subTask_free_objinfo(OBJInfo *info) {
-    if (info->block00 != 0) {
-        GlobalFree(info->block00);
-        info->block00 = 0;
+    if (info->palBuf != 0) {
+        GlobalFree(info->palBuf);
+        info->palBuf = 0;
     }
-    if (info->block08 != 0) {
-        GlobalFree(info->block08);
-        info->block08 = 0;
+    if (info->charBuf != 0) {
+        GlobalFree(info->charBuf);
+        info->charBuf = 0;
     }
-    if (info->block10 != 0) {
-        GlobalFree(info->block10);
-        info->block10 = 0;
+    if (info->langCharBuf != 0) {
+        GlobalFree(info->langCharBuf);
+        info->langCharBuf = 0;
     }
-    if (info->block18 != 0) {
-        GlobalFree(info->block18);
-        info->block18 = 0;
-        info->unk_1c = 0;
+    if (info->cellBuf != 0) {
+        GlobalFree(info->cellBuf);
+        info->cellBuf = 0;
+        info->cellBank = 0;
     }
-    if (info->block20 != 0) {
-        GlobalFree(info->block20);
-        info->block20 = 0;
+    if (info->animBuf != 0) {
+        GlobalFree(info->animBuf);
+        info->animBuf = 0;
     }
 }

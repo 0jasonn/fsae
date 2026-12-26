@@ -10,9 +10,9 @@
 // sync into wait mode 6
 void Knife_Message_MessageTextRender_onReadSyncTag(Knife::Message::MessageTextRender *self) {
     self->sceneInfo->waitFlag = 1;
-    if (self->sceneInfo->mode25 != 2 && data_0217d350[0] == 1) {
+    if (self->sceneInfo->openMode != 2 && msgSelectState[0] == 1) {
         self->sceneInfo->waitMode = 6;
-        data_0217d350[8] = data_0217d350[0] = 2;
+        msgSelectState[8] = msgSelectState[0] = 2;
     } else {
         self->sceneInfo->waitMode = 2;
     }

@@ -23,7 +23,7 @@ typedef struct Vars_Set03 {
 } Vars_Set03;
 
 extern const EntityFunc set03_actions[]; // set03_actions, indexed by e->action
-extern const u8 data_020d8a5c[];          // hitbox of the switch
+extern const u8 set03_hitbox[];          // hitbox of the switch
 extern const u32 flagBits[];             // flagBits, indexed by e->type
 
 // Cell of player k (its entity, 3 pixels below the feet).
@@ -44,7 +44,7 @@ void Set03(Entity *e) {
 void set03_init(Entity *e) {
     e->action++;
     e->statusFlags = 0;
-    e->hitbox = data_020d8a5c;
+    e->hitbox = set03_hitbox;
     VARS(Vars_Set03, e)->cell = ((e->x.HALF.HI - mapState.originX) >> 4) | (((e->y.HALF.HI - mapState.originY) >> 4) << 6);
     VARS(Vars_Set03, e)->cellKind = GetCellKind(VARS(Vars_Set03, e)->cell, e->layer);
     VARS(Vars_Set03, e)->cellPlain = (e->x.HALF.HI >> 4) | (((e->y.HALF.HI) >> 4) << 6);

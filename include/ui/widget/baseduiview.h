@@ -20,7 +20,7 @@ public:
     virtual void serialize(u8 **buf); // vtable slot 5
     virtual void deserialize(u8 **buf); // vtable slot 6
 
-    /* 04 */ u32 unk_04; // set to 7 by basedUIView_initialize, serialized
+    /* 04 */ u32 viewId; // set to 7 by basedUIView_initialize, serialized
     /* 08 */ basedUIView *parent;
     /* 0c */ basedUIView *viewStack[8];
     /* 2c */ s8 stackIndex; // index of the top view in viewStack

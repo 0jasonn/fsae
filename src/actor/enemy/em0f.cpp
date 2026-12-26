@@ -41,7 +41,7 @@ void em0f_damage(Entity *e) {
         vars->tatsumakiCount--;
         vars->darumaMode = 7;
         e->zVelocity = 0x8000;
-        vars->unk_7d = 0;
+        vars->vacuuming = 0;
         InitAnimationForceUpdate(e, 0);
         EnqueueSFX(0x80);
     }
@@ -293,7 +293,7 @@ void em0f_vacuum(Entity *e) {
         return;
     }
     e->action = 0xc;
-    vars->unk_7d = 0;
+    vars->vacuuming = 0;
     InitAnimationForceUpdate(e, 0);
 }
 
@@ -444,7 +444,7 @@ void vacuumSet(Entity *e) {
     Vars_Em0f *vars = VARS(Vars_Em0f, e);
 
     e->action = 0xa;
-    vars->unk_7d = 1;
+    vars->vacuuming = 1;
     vars->attackMode = (vars->attackMode & 0xf) + 0x20;
     InitAnimationForceUpdate(e, 1);
 }

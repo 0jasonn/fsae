@@ -6,10 +6,10 @@
 
 // Range tree (provisional). A node has its key at +0, a child list at +0xc (the child list shares its words with the
 // bounds, so the bounds are read by offset), the range [lo, hi) at +0x18 and +0x1c and a flags word at +0x20. The root
-// list is data_02186000, its flag word data_02185ffc says whether the root has been initialised.
+// list is sndHeapRootList, its flag word sndHeapRootListInitialized says whether the root has been initialised.
 extern "C" {
-extern SndList data_02186000;
-extern u32 data_02185ffc;
+extern SndList sndHeapRootList;
+extern u32 sndHeapRootListInitialized;
 }
 
 // SndRangeTree_Find: returns the deepest node whose range contains value (searching the children of each matching node),
@@ -41,8 +41,8 @@ SndList *SndRangeTree_ParentList(u8 *node) {
     u8 *found;
     SndList *parent;
 
-    found = SndRangeTree_Find(&data_02186000, (u32)node);
-    parent = &data_02186000;
+    found = SndRangeTree_Find(&sndHeapRootList, (u32)node);
+    parent = &sndHeapRootList;
     if (found != 0) {
         parent = (SndList *)(found + 0xc);
     }
@@ -64,9 +64,9 @@ void SndHeap_InitHead(void *obj, u32 tag, void *start, void *end, u16 flag) {
     *(u32 *)(node + 0x1c) = (u32)end;
     *(u32 *)(node + 0x20) = bits;
     SndList_Init((SndList *)(node + 0xc), 4);
-    if (data_02185ffc == 0) {
-        SndList_Init(&data_02186000, 4);
-        data_02185ffc = 1;
+    if (sndHeapRootListInitialized == 0) {
+        SndList_Init(&sndHeapRootList, 4);
+        sndHeapRootListInitialized = 1;
     }
     SndList_Append(SndRangeTree_ParentList(node), node);
 }

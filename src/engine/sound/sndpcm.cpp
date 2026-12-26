@@ -31,7 +31,7 @@ s32 SndPcmPlayer_Start(SndPcmPlayer *self, s32 format, const void *data, s32 rep
     SND_SetupChannelPcm(self->channel, format, data, repeat ? 1 : 2, start, words, volume, 0, (s32)timer, pan);
     SND_StartTimer(1 << self->channel, 0, 0, 0);
     self->playing = 1;
-    self->unk_0c = 0;
+    self->finished = 0;
     self->tag = SND_GetCurrentCommandTag();
     self->rate = rate;
     return 1;

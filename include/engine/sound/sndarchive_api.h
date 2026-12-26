@@ -25,12 +25,12 @@ typedef struct SndArchive {
     u32 unk1c;
     u32 offset20;
     u8 header24[0x0c];
-    u32 unk30;
+    u32 fileOpen;
     u8 unk34[0x5c];
     SndArchiveBlock *block;
     void *data10;
     void *data18;
-    u32 unk9c;
+    u32 loadBlockList;
 } SndArchive;
 
 typedef struct SndArchiveGlobals {
@@ -38,7 +38,7 @@ typedef struct SndArchiveGlobals {
     s32 hdr[15];
 } SndArchiveGlobals;
 
-extern SndArchiveGlobals data_021848b0;
+extern SndArchiveGlobals sndArcState;
 
 extern "C" {
 void NNS_SndArcInitOnMemory(SndArchive *archive, void *image); // NNS_SndArcInitOnMemory

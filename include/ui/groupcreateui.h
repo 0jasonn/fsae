@@ -14,10 +14,10 @@ typedef struct GroupCreateUIView {
     /* 34 */ basedUIView *secondView; // data_0217e4fc object
     /* 38 */ s32 entryCount;
     /* 3c */ s32 entries[8];
-    /* 5c */ s16 unk_5c;
-    /* 5e */ s8 unk_5e;
-    /* 5f */ u8 unk_5f;
-    /* 60 */ u8 unk_60;
+    /* 5c */ s16 timer;
+    /* 5e */ s8 cursor;
+    /* 5f */ u8 state;
+    /* 60 */ u8 hasConnectError;
 } GroupCreateUIView;
 
 extern "C" {

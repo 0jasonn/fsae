@@ -38,7 +38,7 @@ static inline void Window_visitQuadFrame(Pane *self, void *arg, WindowExtents *e
 // Window_visit(self, buffer) (provisional): visit of Window. Draws the content, then the frame selected by the item count,
 // each at the offset of the pane
 extern "C" void Window_visit(Pane *self, void *arg) {
-    WindowExtents extents = func_020b6430(self, self->itemCount, (PaneItem *)self->items);
+    WindowExtents extents = Window_calcFrameExtents(self, self->itemCount, (PaneItem *)self->items);
     Window_drawContent(self, arg, &extents);
     switch (self->itemCount) {
     case 1:
@@ -58,7 +58,7 @@ static inline void setPair(s16 *v, s16 first, s16 second) {
 // Window_fillContent(self, buffer, ofs, extents) (0x020b5e48, provisional name): slot 4 of the Window vtable
 // (drawContent). Fills the pane rectangle inside the frame extents with the tile of the window
 extern "C" void Window_fillContent(Pane *self, void *buffer, const s16 *ofs, const s16 *extents) {
-    u16 tile = self->id1e;
+    u16 tile = self->fillColor;
     s16 pos[2];
     s16 size[2];
 

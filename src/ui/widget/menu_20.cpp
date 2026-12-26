@@ -19,28 +19,28 @@ s32 Menu_DispatchKeys(MenuWork *menu) {
     s32 result;
     u16 keys;
 
-    if (Ctrl_isReady(menu->unk_358) != 0) {
+    if (Ctrl_isReady(menu->listCtrl) != 0) {
         return 0;
     }
     result = 0;
     keys = *(u16 *)((u8 *)menu + 0x403a0);
     if (keys & 0x20) {
-        if (Ctrl_retreatSelection(menu->unk_358) != 0) {
+        if (Ctrl_retreatSelection(menu->listCtrl) != 0) {
             Menu_SetCursorPos(menu);
             result = 1;
         }
     } else if (keys & 0x10) {
-        if (Ctrl_advanceSelection(menu->unk_358) != 0) {
+        if (Ctrl_advanceSelection(menu->listCtrl) != 0) {
             Menu_SetCursorPos(menu);
             result = 1;
         }
     } else if (keys & 0x4) {
-        result = Ctrl_tryChange(menu->unk_358, &step);
+        result = Ctrl_tryChange(menu->listCtrl, &step);
         if (result != 0) {
             Menu_Step(menu, step);
         }
     } else if (keys & 0x1) {
-        Menu_UpdateView(menu, Ctrl_updateAd(menu->unk_358));
+        Menu_UpdateView(menu, Ctrl_updateAd(menu->listCtrl));
         result = 1;
     } else if (keys & 0x8) {
         Menu_Finish(menu);
@@ -58,7 +58,7 @@ void Menu_Step(MenuWork *menu, s32 flag) {
         Menu_Begin(menu);
         return;
     }
-    result = Ctrl_getSliderIndexA(menu->unk_358);
+    result = Ctrl_getSliderIndexA(menu->listCtrl);
     if (result == -1) {
         return;
     }
@@ -67,8 +67,8 @@ void Menu_Step(MenuWork *menu, s32 flag) {
 
 // Marks the menu as finished (the flag at sub+0x621) and tells the object at 0x358.
 void Menu_Finish(MenuWork *menu) {
-    Ctrl_setCounterA(menu->unk_358);
-    menu->sub.unk_621 = 1;
+    Ctrl_setCounterA(menu->listCtrl);
+    menu->sub.isFinished = 1;
 }
 
 // Copies the three table pointers into the menu and points the sub-object at them.
@@ -76,9 +76,9 @@ void Menu_SetTable(MenuWork *menu, void *const *table) {
     s32 i;
 
     for (i = 0; i < 3; i++) {
-        menu->unk_0f0[i] = table[i];
+        menu->textSources[i] = table[i];
     }
-    menu->sub.unk_378 = menu->unk_0f0;
+    menu->sub.textSources = menu->textSources;
 }
 
 // Clears video memory before the menu starts. The caller's menu argument is unused here.

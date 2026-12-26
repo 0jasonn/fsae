@@ -13,10 +13,10 @@ extern u8 data_02126f38[];
 typedef struct RectSlot2 {
     void *vtable;      // 0x00
     u8 unk_04[0x1c];
-    s32 unk_20;        // 0x20
-    s32 unk_24;        // 0x24
-    u8 unk_28;         // 0x28
-    u8 unk_29;         // 0x29
+    s32 valueB;        // 0x20
+    s32 index;        // 0x24
+    u8 useB;         // 0x28
+    u8 selected;         // 0x29
 } RectSlot2;
 
 // RectSlot2_init(self) (0x020bba00, provisional name): RectObjList_init, the vtable data_02126f38, the words -1 at +0x20
@@ -25,9 +25,9 @@ extern "C" void *RectSlot2_init(RectSlot2 *self);
 void *RectSlot2_init(RectSlot2 *self) {
     RectObjList_init(self);
     self->vtable = data_02126f38;
-    self->unk_20 = -1;
-    self->unk_24 = -1;
-    self->unk_28 = 0;
-    self->unk_29 = 0;
+    self->valueB = -1;
+    self->index = -1;
+    self->useB = 0;
+    self->selected = 0;
     return self;
 }

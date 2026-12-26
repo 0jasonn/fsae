@@ -1,7 +1,7 @@
 #include "engine/functions.h"
 
-extern const EntityFunc data_020dcb74[];
-extern const EntityFunc data_020dcb88[];
+extern const EntityFunc tama01_hitbox[];
+extern const EntityFunc tama01_actions[];
 
 // Tama01 actor family. Address -> name (original names from symbols.txt):
 //   0x0207df5c Tama01, 0x0207df98 tama01_init, 0x0207dfd8 tama01_move0, 0x0207e04c tama01_move1
@@ -12,7 +12,7 @@ void Tama01(Entity *e) {
         PutObjWork(e);
         return;
     }
-    data_020dcb88[e->action](e);
+    tama01_actions[e->action](e);
 }
 
 // tama01_init, 0x0207df98. Advances the action, sets the timer to 8 and the first animation.
@@ -20,7 +20,7 @@ void tama01_init(Entity *e) {
     e->action = e->action + 1;
     e->timer = 8;
     e->spriteSettings.draw = 1;
-    e->hitbox = data_020dcb74;
+    e->hitbox = tama01_hitbox;
     InitAnimationForceUpdate(e, 0);
 }
 

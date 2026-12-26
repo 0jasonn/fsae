@@ -27,14 +27,14 @@ void Ctrl_drawListRow(CtrlPanel *slider, const CtrlItemEntry &entry, s32 index) 
     numberSize[1] = 4;
     numberPos[0] = 0;
     numberPos[1] = y;
-    func_020bbdd8(&numberCanvas, 0, numberPos, numberSize, SOURCE(slider), 0);
+    TclCanvas_initObj(&numberCanvas, 0, numberPos, numberSize, SOURCE(slider), 0);
     Wstr_Snprintf(number, 10, data_02126ef4, index + 1);
     TclText_DrawBlockAligned(&numberCanvas.drawer, 0, 0, 0x20, 0x20, 1, 0x480, number, StepOf(&numberCanvas));
     textSize[0] = 0x14;
     textSize[1] = 4;
     textPos[0] = 0x10;
     textPos[1] = y;
-    func_020bbdd8(&textCanvas, 0, textPos, textSize, SOURCE(slider), 0);
+    TclCanvas_initObj(&textCanvas, 0, textPos, textSize, SOURCE(slider), 0);
     text = (const u16 *)entry.obj;
     TclText_DrawBlock(&textCanvas.drawer, 0, 0x10, 1, 0x20a, text, StepOf(&textCanvas));
     RectSlot2_setFlag(slider->rows[slot], entry.flag);
@@ -65,7 +65,7 @@ void Ctrl_drawListRows(CtrlPanel *slider, const CtrlItemEntry *entries, s32 coun
             textSize[1] = 4;
             textPos[0] = 0;
             textPos[1] = slot * 3 + 0x12;
-            func_020bbdd8(&canvas, 0, textPos, textSize, SOURCE(slider), 0);
+            TclCanvas_initObj(&canvas, 0, textPos, textSize, SOURCE(slider), 0);
             text = (const u16 *)entries[i].obj;
             TclText_DrawBlock(&canvas.drawer, 0, 0x10, 1, 0x20a, text, StepOf(&canvas));
             RectSlot2_setFlag(slider->rows[slot], entries[i].flag);

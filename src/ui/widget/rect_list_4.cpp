@@ -53,8 +53,8 @@ u32 *Group_allocU32Array(void *holder, s32 count) {
 // Group_release(self, holder) (0x020b931c, provisional name): frees the two blocks, then releases the list
 extern "C" void Group_release(RectGroup *self, void *holder);
 void Group_release(RectGroup *self, void *holder) {
-    Group_freeBlock2(holder, self->block34);
-    Group_freeBlock(holder, self->block30);
+    Group_freeBlock2(holder, self->rowItems);
+    Group_freeBlock(holder, self->rows);
     RectObjList_releaseItems(self, holder);
 }
 

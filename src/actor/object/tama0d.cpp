@@ -9,7 +9,7 @@
 void Tama0d(Entity *e) {
     if ((e->contactFlags & 0x80) != 0 && e->contactFlags >= 0x84) {
         Entity *child;
-        u8 kind = data_020dcad9[Random() & 0xf];
+        u8 kind = tama0d_dropItems[Random() & 0xf];
         if (kind != 0xff) {
             child = GetSetWork(0, kind, 1);
             if (child != 0) {
@@ -22,7 +22,7 @@ void Tama0d(Entity *e) {
         }
         PutObjWork(e);
     } else {
-        data_020dcaec[e->action](e);
+        tama0d_actions[e->action](e);
     }
 }
 
@@ -36,9 +36,9 @@ void tama0d_init(Entity *e) {
     e->spriteSettings.draw = 1;
     e->spriteSettings.shadowType = 1;
     e->zVelocity = 0x30000;
-    e->speed = data_020dcac8[Random() & 3];
+    e->speed = tama0d_speeds[Random() & 3];
     e->drawFlags.sortPriority = 3;
-    e->hitbox = data_020dcad0;
+    e->hitbox = tama0d_hitbox;
     InitAnimationForceUpdate(e, 0xa);
 }
 

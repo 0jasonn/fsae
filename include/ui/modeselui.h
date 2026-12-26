@@ -61,7 +61,7 @@ typedef struct ModeSelWork {
 extern "C" {
 void modeSelUIView_updateCopyFileselScreen(ModeSelUIView *self);
 void modeSelUIView_vfunc2(void *self);
-void func_020a94a4(void *self);
+void modeSelUIView_moveOut(void *self);
 }
 
 #endif

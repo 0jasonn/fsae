@@ -10,11 +10,11 @@
 // Menu_CopyViewState (0x020be70c): fills the view state of dst from the list (the rectangle through Menu_GetRect).
 void Menu_CopyViewState(MenuList *list, MenuViewState *dst) {
     Menu_GetRect((s16 *)dst, list->active);
-    dst->unk_10 = list->unk_10;
-    dst->unk_14 = list->unk_14;
-    dst->unk_16 = list->unk_16;
-    dst->unk_18 = list->unk_08;
-    dst->unk_1c = list->active;
+    dst->buffer = list->buffer;
+    dst->bufferWidth = list->bufferWidth;
+    dst->bufferHeight = list->bufferHeight;
+    dst->textSources = list->textSources;
+    dst->layout = list->active;
 }
 
 // Menu_SyncListRect (0x020be750): when the list is active, reads its rectangle (Work21_clear), copies the view state
@@ -39,7 +39,7 @@ typedef struct ListScrollScratch {
 
 // Menu_SyncScrollRect (0x020be798, provisional name): when the list is active, takes its view state, then fills the
 // second rectangle at +8 (x = 0, then top, width and height) from the two scroll ranges of the list
-// (unk_1c..unk_20 and unk_1e..unk_22). The result is passed to lobby_stepAndCall, then func_020be8e8 runs.
+// (viewTop..drawnTop and viewBottom..drawnBottom). The result is passed to lobby_stepAndCall, then MenuList_fillBelowContent runs.
 #pragma opt_propagation off
 void Menu_SyncScrollRect(void *obj) {
     MenuList *list = (MenuList *)obj;
@@ -58,26 +58,26 @@ void Menu_SyncScrollRect(void *obj) {
     top = 0;
     width = 0;
     height = 0;
-    if (list->unk_20 == list->unk_1c) {
-        if (list->unk_22 < list->unk_1e) {
-            top = list->unk_22;
-            height = list->unk_1e;
-            width = list->unk_0c;
+    if (list->drawnTop == list->viewTop) {
+        if (list->drawnBottom < list->viewBottom) {
+            top = list->drawnBottom;
+            height = list->viewBottom;
+            width = list->viewWidth;
         }
-    } else if (list->unk_20 < list->unk_1c) {
-        height = list->unk_1e;
-        width = list->unk_0c;
-        top = list->unk_22;
+    } else if (list->drawnTop < list->viewTop) {
+        height = list->viewBottom;
+        width = list->viewWidth;
+        top = list->drawnBottom;
     } else {
-        width = list->unk_0c;
-        height = list->unk_20;
-        top = list->unk_1c;
+        width = list->viewWidth;
+        height = list->drawnTop;
+        top = list->viewTop;
     }
     scratch.state.fill[0] = left;
     scratch.state.fill[1] = top;
     scratch.state.fill[2] = width;
     scratch.state.fill[3] = height;
     lobby_stepAndCall((void *)list->active, &scratch.state);
-    func_020be8e8(list, &scratch.state);
+    MenuList_fillBelowContent(list, &scratch.state);
 }
 #pragma opt_propagation reset

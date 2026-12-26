@@ -3,6 +3,6 @@
 
 #include "types.h"
 
-extern u32 data_021348fc; // one bit per item whose message was already shown; cleared by the file select screen
+extern u32 itemget_shownMessageBits; // one bit per item whose message was already shown; cleared by the file select screen
 
 #endif

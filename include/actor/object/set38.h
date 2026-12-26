@@ -19,7 +19,7 @@ typedef struct Vars_Carrier {
 extern const EntityFunc set38Table[];     // set38Table, indexed by action
 extern const EntityFunc set38LiftTable[]; // set38LiftTable, indexed by subAction
 extern const u8 set38Hitbox[];            // set38Hitbox
-extern Entity *data_02134920;             // Set38 child currently linked to the player (shared global)
+extern Entity *set38_child;             // Set38 child currently linked to the player (shared global)
 extern const u32 flagBits[];              // flagBits, one mask per type & 0x1f
 #include "engine/em12_type_masks.h"
 

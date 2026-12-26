@@ -14,7 +14,7 @@ typedef struct Vars_Em1c {
 
 // Shared state (em1c_sharedState): two words, both cleared by em1c_init.
 typedef struct Em1cSharedState {
-    /* 00 */ u32 unk_00;
+    /* 00 */ u32 lastControlledPlayer;
     /* 04 */ u32 timer;
 } Em1cSharedState;
 extern Em1cSharedState em1c_sharedState;

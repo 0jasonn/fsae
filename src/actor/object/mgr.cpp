@@ -1,5 +1,6 @@
 #include "engine/functions.h"
 #include "global.h"
+#include "actor/object/object_handlers.h"
 
 // Manager set helpers (module mgr). Address -> name:
 //   0x020610b8 getDebu (original name)
@@ -16,11 +17,10 @@ typedef struct Vars_Mgr {
     /* 7a */ u16 counter7a; // counts the scripts started for objId != 0x72
 } Vars_Mgr;
 
-extern const u16 data_020d91f4[]; // spawn offsets, pairs of (x, y)
-extern const u8 data_020d91d4[]; // random type table, 16 entries
-extern const u16 *data_02103814[]; // script entry points, indexed by the function's index
-extern const u16 *data_02103834[]; // per-command entry lists, 4 u16 each, terminated by 0xffff
-extern const EntityFunc data_02115a4c[]; // indexed by e->action
+extern const u16 mgr_debuPositions[]; // spawn offsets, pairs of (x, y)
+extern const u8 mgr_randomTypes[]; // random type table, 16 entries
+extern const u16 *mgr_scripts[]; // script entry points, indexed by the function's index
+extern const u16 *mgr_spawnLists[]; // per-command entry lists, 4 u16 each, terminated by 0xffff
 
 void mgrMove(Entity *e);
 u8 getRandomType(void);
@@ -35,8 +35,8 @@ void getDebu(Entity *e) {
     }
     enemy->type = getRandomType();
     index = Random() & 0x3e;
-    enemy->x.HALF.HI = data_020d91f4[index];
-    enemy->y.HALF.HI = data_020d91f4[index + 1];
+    enemy->x.HALF.HI = mgr_debuPositions[index];
+    enemy->y.HALF.HI = mgr_debuPositions[index + 1];
     enemy->direction = 0xff;
     enemy->layer = 0x4000;
 }
@@ -55,7 +55,7 @@ void getMgrInfo(Entity *e) {
             index = Random() % 7;
         }
     }
-    VARS(Vars_Mgr, e)->statePtr = data_02103814[index];
+    VARS(Vars_Mgr, e)->statePtr = mgr_scripts[index];
     mgrMove(e);
 }
 
@@ -75,7 +75,7 @@ void mgrMove(Entity *e) {
     if (cmd[0] & 0x8000) {
         VARS(Vars_Mgr, e)->waitTimer = cmd[0] & 0x7fff;
     } else {
-        list = data_02103834[cmd[0]];
+        list = mgr_spawnLists[cmd[0]];
         if (list[0] != 0xffff) {
             do {
                 enemy = GetEnemyWork(0x31);
@@ -97,5 +97,5 @@ void mgrMove(Entity *e) {
 }
 
 u8 getRandomType(void) {
-    return data_020d91d4[Random() & 0xf];
+    return mgr_randomTypes[Random() & 0xf];
 }

@@ -12,10 +12,10 @@ BOOL isBossFloor(void) {
 }
 
 void shuffleStage(void) {
-    u8 oldIndex = gameState.unk_01;
+    u8 oldIndex = gameState.stageNo;
     u8 newIndex;
     do {
         newIndex = Random() & 3;
-        gameState.unk_01 = newIndex;
+        gameState.stageNo = newIndex;
     } while (newIndex == oldIndex);
 }

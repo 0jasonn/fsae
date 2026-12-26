@@ -31,29 +31,29 @@ typedef struct LobbyState {
     s8 phase;                 // 0x28: lobby phase (8 when the connection is done)
     u8 unk_29;
     s16 timer;                // 0x2a: counts down in update_change_filesel, set to 2 by connectCheck
-    u8 unk_2c[0x2e - 0x2c];
+    u8 messageId[0x2e - 0x2c];
     u16 recvBits;             // 0x2e: one nibble per player, see lobby_setRecvParam
     u16 recvBits2;            // 0x30: second receive word, latched by lobby_latchRecvBits
     u8 unk_32[0x34 - 0x32];
     u8 *objects;              // 0x34: UI objects of the lobby (+0x58, +0x108 and +0x160 are used by update_colcancel_req_wait)
     s8 objectCount;           // 0x38: number of objects updated per frame
-    s8 unk_39;                // 0x39: stage mode, switched on by update_change_stage
+    s8 step;                // 0x39: stage mode, switched on by update_change_stage
     s8 isParent;              // 0x3a: nonzero when the device is the wireless parent
     s8 playerCount;           // 0x3b: number of players in the group
-    u8 unk_3c[0x9c - 0x3c];
-    u16 unk_9c;               // 0x9c: set to 0x8007 by update_change_filesel
+    u8 objInfo[0x9c - 0x3c];
+    u16 taskRequest;               // 0x9c: set to 0x8007 by update_change_filesel
     u16 updateCounter;        // 0x9e
     u16 linkLevel;            // 0xa0
     u8 unk_a2[0xa4 - 0xa2];
-    s8 unk_a4;                // 0xa4: signed, read as a flag by connectCheck
-    s8 unk_a5;
-    s8 unk_a6;
-    s8 unk_a7;
+    s8 isHost;                // 0xa4: signed, read as a flag by connectCheck
+    s8 isQuitConfirm;
+    s8 isStartRequested;
+    s8 startDelayCount;
     u8 unk_a8[0xac - 0xa8];
     s8 panelMode[4];          // 0xac
-    void *unk_b0;             // 0xb0: blocks freed by subTask_lobby_end
-    void *unk_b4;             // 0xb4
-    void *unk_b8;             // 0xb8
+    void *bg1ScreenBuffer;             // 0xb0: blocks freed by subTask_lobby_end
+    void *bg2ScreenBuffer;             // 0xb4
+    void *dialogCharBuffer;             // 0xb8
 } LobbyState;
 
 // Cell animation entry of one lobby object: resource id (negative: a text object, bit 7: cells of screenObjInfo) and
@@ -106,7 +106,7 @@ extern "C" s32 getReciveParam(s32 index);
 extern "C" {
 void lobby_freeBlock(void *heap, void *block);
 // Latches the received lobby bits (playerIndex is not used)
-void func_020b2614(s32 playerIndex, u8 *out);
+void lobby_latchRecvBits(s32 playerIndex, u8 *out);
 void lobby_msgObj_release(void *obj, void *heap);
 void lobby_releaseObj(void *holder, void *obj);
 s32 lobby_selection_dialogUpdate(void);

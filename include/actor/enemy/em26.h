@@ -7,7 +7,7 @@
 
 typedef struct Vars_020407c8 {
     /* 00 */ u8 unk_00[0x64];
-    /* 64 */ Entity *unk_64;
+    /* 64 */ Entity *target;
     /* 68 */ u8 unk_68[0x8];
     /* 70 */ u16 homeX;
     /* 72 */ u16 homeY;
@@ -22,14 +22,13 @@ typedef struct Vars_020407c8 {
 
 extern const EntityFunc em26_mainTable[];
 extern const EntityFunc em26_normalTable[];
-extern const u8 data_020d31a0[];
+extern const u8 em26_hitbox[];
 extern const EntityFunc em27_mainTable[];
 extern const EntityFunc em27_normalTable[];
-extern const u8 data_020d3224[];
 
 typedef struct UnkStruct_021348cc {
     s32 claimed;
-    s32 unk_4;
+    s32 lastControlledPlayer;
 } UnkStruct_021348cc;
 extern UnkStruct_021348cc em28_claim;
 

@@ -9,14 +9,13 @@
 using Knife::Message::Knife_Message_TextRenderer_TextRenderer;
 using Knife::Message::Knife_Message_TextRenderer_dtor_TextRenderer_0a4f80;
 void Frame_LoopC7b8(void *, s32, u32, void *, void *);
-extern Knife::Message::TextRenderer data_0217d594;
-extern Knife::Message::PictogramRenderer data_0217d650;
-extern "C" ChainNode data_0217d588;
-extern "C" ChainNode data_0217d57c;
+extern Knife::Message::TextRenderer messageTextRenderer;
+extern "C" ChainNode messageTextRenderer_dtorNode;
+extern "C" ChainNode pictogramRenderers_dtorNode;
 extern "C" void __sinit_020df3e0(void) {
-    Knife_Message_TextRenderer_TextRenderer(&data_0217d594);
-    Chain_Push((u32)&data_0217d594, (u32)Knife_Message_TextRenderer_dtor_TextRenderer_0a4f80, &data_0217d588);
-    Frame_LoopC7b8(&data_0217d650, 2, sizeof(Knife::Message::PictogramRenderer), (void *)Knife_Message_PictogramRenderer_initGlobal, (void *)Knife_Message_PictogramRenderer_noop);
-    Chain_Push(0, (u32)Knife_Message_i_FinalizeRenderTargets, &data_0217d57c);
+    Knife_Message_TextRenderer_TextRenderer(&messageTextRenderer);
+    Chain_Push((u32)&messageTextRenderer, (u32)Knife_Message_TextRenderer_dtor_TextRenderer_0a4f80, &messageTextRenderer_dtorNode);
+    Frame_LoopC7b8(&mainPictogramRenderer, 2, sizeof(Knife::Message::PictogramRenderer), (void *)Knife_Message_PictogramRenderer_initGlobal, (void *)Knife_Message_PictogramRenderer_noop);
+    Chain_Push(0, (u32)Knife_Message_i_FinalizeRenderTargets, &pictogramRenderers_dtorNode);
 }
 #pragma section init end

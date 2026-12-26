@@ -12,9 +12,9 @@ void Knife_Message_TextRender_onReadBlankTag(void *a, s32 value) {
     self->startX = self->startX + (s16)value;
 }
 
-// TextRender::onReadCenterTag() (0x020a15f4): sets flag83 to 1
+// TextRender::onReadCenterTag() (0x020a15f4): sets centered to 1
 void Knife_Message_TextRender_onReadCenterTag(void *a) {
     KnifeTextRender *self = (KnifeTextRender *)a;
 
-    self->flag83 = 1;
+    self->centered = 1;
 }

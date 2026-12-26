@@ -67,7 +67,7 @@ void set51_move(Entity *e) {
         contact = e->contactedEntity;
         e->x.HALF.HI = contact->x.HALF.HI;
         e->y.HALF.HI = contact->y.HALF.HI;
-        e->z.HALF.HI = contact->z.HALF.HI + data_020d8a34[e->subtimer & 7];
+        e->z.HALF.HI = contact->z.HALF.HI + set2e_floatOffsets[e->subtimer & 7];
         if ((frameState.frameCount & 1) != 0) {
             e->subtimer++;
         }

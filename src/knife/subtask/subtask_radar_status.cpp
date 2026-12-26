@@ -51,6 +51,6 @@ void GetSubtaskRadarStatus(SubtaskRadarStatus *out) {
             }
         }
     }
-    out->unk_60 = (gameState.targetX * 0x90) / 0x3f0;
-    out->unk_64 = (gameState.targetY * 0x90) / 0x3f0;
+    out->goalX = (gameState.targetX * 0x90) / 0x3f0;
+    out->goalY = (gameState.targetY * 0x90) / 0x3f0;
 }

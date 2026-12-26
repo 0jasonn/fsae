@@ -9,13 +9,13 @@ typedef struct HudTileEntry {
     u32 setting : 2;     // bits 8-9: cockpit_obj_set writes the same value to both entries
     u32 unk_00b : 6;
     u32 sizeHi : 9;
-    u32 unk_00c : 5;
+    u32 rsParam : 5;
     u32 mode : 2;
     /* 04 */ union {
         u16 tileWord;    // make_item_color rewrites the palette bank (bits 12..15) of the whole word
         struct {
             u16 tile : 10;
-            u16 unk_04b : 2;
+            u16 priority : 2;
             u16 palette : 4;
         };
     };

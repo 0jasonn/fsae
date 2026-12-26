@@ -8,15 +8,15 @@ void Menu_ClearSlots(MenuWork *menu) {
     s32 i;
 
     for (i = 0; i < 3; i++) {
-        menu->sub.unk_616[i] = 0;
+        menu->sub.dragDeltas[i] = 0;
     }
-    menu->sub.unk_61c = 0;
+    menu->sub.flingVelocity = 0;
 }
 
 // Sets the blend brightness of the main screen (0x04000050) and the sub screen (0x04001050). The main screen is
 // skipped when the object at 0x358 has its flag byte set.
 void Menu_SetBrightness(MenuWork *menu, s32 value) {
-    if (menu->unk_358->flagAd == 0) {
+    if (menu->listCtrl->isListOpen == 0) {
         G2x_SetBlendBrightness_(0x4000050, 0x28, value);
     }
     G2x_SetBlendBrightness_(0x4001050, 0x28, value);
@@ -32,7 +32,7 @@ void Menu_SetBlendLevel(MenuWork *menu, s32 level) {
     u8 flag;
 
     target = 0;
-    flag = menu->unk_358->flagAd;
+    flag = menu->listCtrl->isListOpen;
     fade = 0x100;
     if (level > 0) {
         fade = 0x100 - level;
@@ -55,12 +55,12 @@ void Menu_UpdateView(MenuWork *menu, s32 flag) {
     s16 pos[2];
     s32 value;
 
-    view = menu->unk_364;
+    view = menu->subScrollArrows;
     value = flag ? 0xae : 0x142;
     pos[0] = view->posX;
     pos[1] = value / 2 + 0x12;
     view->SetPos(pos);
-    RectObjPair_setOffsets(menu->unk_364, value);
+    RectObjPair_setOffsets(menu->subScrollArrows, value);
 }
 
 // Reads the rectangle (x, y, width, height) of the screen area into rect.
@@ -76,22 +76,22 @@ void Menu_GetRect(s16 *rect, s32 src) {
 
 // Clears the list state.
 void Menu_ClearList(MenuList *list) {
-    list->unk_00 = 0;
+    list->menu = 0;
     list->active = 0;
-    list->unk_08 = 0;
-    list->unk_0c = 0;
-    list->unk_0e = 0;
-    list->unk_10 = 0;
-    list->unk_14 = 0;
-    list->unk_16 = 0;
-    list->unk_18 = 0;
-    list->unk_1c = 0;
-    list->unk_1e = 0;
-    list->unk_20 = 0;
-    list->unk_22 = 0;
-    list->unk_24 = 0;
-    list->unk_26 = 0;
-    list->unk_28 = 0;
+    list->textSources = 0;
+    list->viewWidth = 0;
+    list->viewHeight = 0;
+    list->buffer = 0;
+    list->bufferWidth = 0;
+    list->bufferHeight = 0;
+    list->backgroundMap = 0;
+    list->viewTop = 0;
+    list->viewBottom = 0;
+    list->drawnTop = 0;
+    list->drawnBottom = 0;
+    list->targetTop = 0;
+    list->tickTop = 0;
+    list->scrollStarted = 0;
 }
 
 // Empty hook (no work).
@@ -114,10 +114,10 @@ void Menu_SetActive(MenuList *list, s32 value) {
 
 // Resets the scroll position of the list.
 void Menu_ResetScroll(MenuList *list) {
-    list->unk_20 = 0;
+    list->drawnTop = 0;
     Menu_SyncScroll(list);
-    list->unk_1c = list->unk_20;
-    list->unk_1e = list->unk_20 + list->unk_0e;
-    list->unk_24 = list->unk_20;
+    list->viewTop = list->drawnTop;
+    list->viewBottom = list->drawnTop + list->viewHeight;
+    list->targetTop = list->drawnTop;
 }
 

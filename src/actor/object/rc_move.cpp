@@ -4,7 +4,7 @@
 #include "actor/object/rc_yuka.h"
 #include "engine/map_state.h"
 
-extern const s16 data_020d9f50[]; // child target positions, pairs of (x, y)
+extern const s16 rc_targetPositions[]; // child target positions, pairs of (x, y)
 
 void rc_move(Entity *e) {
     Entity *child;
@@ -23,8 +23,8 @@ void rc_move(Entity *e) {
     if (value != 0xff) {
         if (value & 1) {
             int i = value & 0xe;
-            e->x.HALF.HI = data_020d9f50[i];
-            e->y.HALF.HI = data_020d9f50[i + 1];
+            e->x.HALF.HI = rc_targetPositions[i];
+            e->y.HALF.HI = rc_targetPositions[i + 1];
         } else {
             switch (value) {
             case 0:

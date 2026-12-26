@@ -4,12 +4,12 @@
 
 extern "C" void TextStream_ReadU16(void);
 extern "C" u32 TextBox_LookupEntry(u8 *entry, u32 value);
-extern "C" u32 data_020df104[];
+extern "C" u32 textBox_charReaderTable[];
 
-// TextBox_SetKindHandler (provisional name): TextBox_Init-style call on the record, then the handler at data_020df104 indexed by the kind byte at +7 of the info record at +0.
+// TextBox_SetKindHandler (provisional name): TextBox_Init-style call on the record, then the handler at textBox_charReaderTable indexed by the kind byte at +7 of the info record at +0.
 void TextBox_SetKindHandler(u8 *self, u8 *arg) {
     NftrFont_Init(arg, self);
-    *(u32 *)(self + 4) = data_020df104[*(u8 *)(*(u8 **)self + 7)];
+    *(u32 *)(self + 4) = textBox_charReaderTable[*(u8 *)(*(u8 **)self + 7)];
 }
 
 // TextBox_SetDefaultHandler (provisional name): the same record call, then the default handler TextStream_ReadU16 at +4.

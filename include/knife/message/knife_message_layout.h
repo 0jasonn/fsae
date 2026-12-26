@@ -20,7 +20,7 @@ typedef struct KnifeMsgSceneLayout {
     u8 rowStep;       // 0xe1: row step of the second table, doubled
 } KnifeMsgSceneLayout;
 
-extern const u8 data_020de45c[]; // colour tag table 1 (index: colour type)
-extern const u8 data_020de470[]; // colour tag table 2 (index: table 1 value)
+extern const u8 msgColorTypeIndexTable[]; // colour tag table 1 (index: colour type)
+extern const u8 msgColorPaletteTable[]; // colour tag table 2 (index: table 1 value)
 
 #endif

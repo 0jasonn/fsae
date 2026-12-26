@@ -26,12 +26,12 @@ void groupCreateUIView_initialize(GroupCreateUIView *self) {
     self->secondView = (basedUIView *)(UIView *)&data_0217e4fc;
     self->rootView->vfunc0();
     self->secondView->vfunc0();
-    self->base.unk_04 = 3;
+    self->base.viewId = 3;
     basedUIView_setRootView(&self->base, self->rootView);
-    self->unk_5e = 0;
-    self->unk_60 = 0;
-    self->unk_5c = 0;
-    self->unk_5f = 0;
+    self->cursor = 0;
+    self->hasConnectError = 0;
+    self->timer = 0;
+    self->state = 0;
     self->entryCount = 0;
 }
 

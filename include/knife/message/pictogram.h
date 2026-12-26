@@ -33,7 +33,7 @@ public:
     s32 renderPictogram(PictogramID id, int x, int y, int priority);
     s32 findEmptyIndex(void) const;
 
-    u8 unk_00[0x04];
+    u8 vtbl[0x04];
     GXOamAttr *oam;        // 0x04: OAM buffer, one entry per pictogram
     s32 count;             // 0x08: number of pictograms (at most 0x80)
     PictCharInfo charInfo; // 0x0c
@@ -42,5 +42,7 @@ public:
 
 }
 }
+
+extern Knife::Message::PictogramRenderer mainPictogramRenderer; // the first of the two pictogram renderers (main, sub)
 
 #endif

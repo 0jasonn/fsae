@@ -8,15 +8,15 @@
 // Functions in this file (original names from the debug build, or renames for the func_ names):
 //   set5c_changeiroankyo, set5c_returnZero -> set5c_returnZero
 
-// Four cell tables: data_020d7d7c holds the key, data_0216f82c the cell that is rewritten for that key
-extern const u16 data_020d7d7c[];
+// Four cell tables: set5c_iroankyoKeys holds the key, data_0216f82c the cell that is rewritten for that key
+extern const u16 set5c_iroankyoKeys[];
 
 // Rewrites the cell of every table entry whose key matches b
 void set5c_changeiroankyo(u16 cell, u16 key) {
     s32 i;
 
     for (i = 0; i < 4; i++) {
-        if (key == data_020d7d7c[i]) {
+        if (key == set5c_iroankyoKeys[i]) {
             RewCellOne(data_0216f82c[i], cell, 0x4000);
         }
     }

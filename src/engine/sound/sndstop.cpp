@@ -11,26 +11,26 @@ void SndChannel_ClearWord4(u32 index);
 void SndCapture_Stop(void);
 }
 
-// SndCapture_Update: while the stop state is active in mode 0, advances the volume curve and, when the curve is
+// SndCapture_Update: while the capture state is active in mode 0, advances the volume curve and, when the curve is
 // full (if fullCheck is set), finishes the stop. Otherwise the timer channel gets the new volume when it changed.
 // The name SndCapture_Update is provisional.
 void SndCapture_Update(void) {
-    SndStopState *state;
+    SndCaptureState *state;
     s32 volume;
 
-    state = &data_0218485c;
+    state = &sndCaptureState;
     if (state->active == 0) {
         return;
     }
     if (state->mode != 0) {
         return;
     }
-    SndList_Advance(&state->curve);
-    if (state->fullCheck != 0 && SndList_IsFull(&state->curve) != 0) {
+    SndFader_Update(&state->curve);
+    if (state->fullCheck != 0 && SndFader_IsFinished(&state->curve) != 0) {
         SndCapture_Stop();
         return;
     }
-    volume = (s32)SndList_GetCurrent(&state->curve) >> 8;
+    volume = (s32)SndFader_Get(&state->curve) >> 8;
     if (volume == state->volume) {
         return;
     }
@@ -38,16 +38,16 @@ void SndCapture_Update(void) {
     state->volume = volume;
 }
 
-// SndCapture_Stop: stops the stop state's timer (on its channel when the index is not negative), drains the message
+// SndCapture_Stop: stops the capture state's timer (on its channel when the index is not negative), drains the message
 // queue, releases the channel bits and clears the active flag. Mode 1 also resets the output selector.
 // The name SndCapture_Stop is provisional.
 void SndCapture_Stop(void) {
-    SndStopState *state;
+    SndCaptureState *state;
     u32 mask;
     u32 tag;
     s32 hasChannel;
 
-    state = &data_0218485c;
+    state = &sndCaptureState;
     if (state->active == 0) {
         return;
     }
@@ -58,7 +58,7 @@ void SndCapture_Stop(void) {
         tag = SND_GetCurrentCommandTag();
         SND_FlushCommand(1);
         SND_WaitForCommandProc(tag);
-        while (OS_ReceiveMessage(&data_0218481c.queue, NULL, 0) != 0) {
+        while (OS_ReceiveMessage(&sndCaptureMessageQueue.queue, NULL, 0) != 0) {
         }
     }
     if (state->timerB != 0) {

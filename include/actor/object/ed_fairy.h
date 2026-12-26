@@ -10,7 +10,7 @@ typedef struct Vars_EdFairy {
     /* 62 */ s16 homeY;
 } Vars_EdFairy;
 
-extern const u16 data_021159b8[]; // (x, y) per type2 (start points of the ending fairies)
+extern const u16 ed_fairy_positions[]; // (x, y) per type2 (start points of the ending fairies)
 
 void ed_fairy(Entity *e);      // 0x0205f78c
 void ed_fairy_init(Entity *e); // 0x0205f7a8

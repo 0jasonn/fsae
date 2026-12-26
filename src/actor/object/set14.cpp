@@ -96,8 +96,8 @@ u8 plkaiten(Entity *e, Entity *other) {
                     other->spriteSettings.flipX = 0;
                 }
             }
-            x = (s16)(e->x.HALF.HI + data_020da10c[turn[type]]);
-            y = (s16)(e->y.HALF.HI + data_020da10c[turn[type] + 1]);
+            x = (s16)(e->x.HALF.HI + set14_kaitenOffsets[turn[type]]);
+            y = (s16)(e->y.HALF.HI + set14_kaitenOffsets[turn[type] + 1]);
             if (GetCollisionDataAtWorldCoords(x, y, e->layer) != 0xf) {
                 other->x.HALF.HI = x;
                 other->y.HALF.HI = y;

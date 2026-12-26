@@ -55,7 +55,7 @@ int main(void) {
     commClosing = 0;
     s32 backup = BackupMediaInitialize();
     if (backup == 1) ZeldaRamInitialize();
-    data_021348d8 = GetOwnerLanguageCode();
+    languageIndex = GetOwnerLanguageCode();
     subTaskInit();
     KnifeApp_loadAllResource(KnifeApp_getInstance());
     Knife_objvram_init();
@@ -96,7 +96,7 @@ int main(void) {
                 localPlayerIndex = 0;
             } else {
                 data_0212c4c4 = localPlayerIndex;
-                data_0212c4d8 = comWork.recv[localPlayerIndex].bits.b0;
+                data_0212c4d8 = comWork.recv[localPlayerIndex].bits.playerColor;
             }
         }
         Knife_Comm_WirelessIcon_updateObj((WirelessIcon *)((u8 *)KnifeApp_getInstance() + 4),

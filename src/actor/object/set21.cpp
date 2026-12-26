@@ -7,14 +7,14 @@
 #include "actor/object/set21_2.h"
 
 // Set21 actor, dispatcher (module set21). Address -> name:
-//   0x02065a78 Set21 (state table data_02115ad0 indexed by e->action)
+//   0x02065a78 Set21 (state table set21_actions indexed by e->action)
 //   0x02065a94 set21_init
 //   0x02065c40 set21_move
 
-extern EntityFunc data_02115ad0[]; // state table indexed by e->action
+extern EntityFunc set21_actions[]; // state table indexed by e->action
 
 void Set21(Entity *e) {
-    data_02115ad0[e->action](e);
+    set21_actions[e->action](e);
 }
 
 void set21_init(Entity *e) {
@@ -24,7 +24,7 @@ void set21_init(Entity *e) {
 
     e->spriteSettings.draw = 1;
     e->spriteIndex = 0xb;
-    e->hitbox = data_02115ad8;
+    e->hitbox = set21_hitbox;
     e->spriteSettings.palette = Cockpit_GetTableByte(e->type);
     if (e->type2 != 0) {
         if (e->type == 0xff) {

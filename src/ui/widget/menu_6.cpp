@@ -7,12 +7,12 @@ void Menu_Reset(MenuWork *menu) {
     void *self;
     s32 pending;
 
-    pending = menu->sub.unk_39c;
+    pending = menu->sub.pageLayout;
     if (pending == 0) {
         return;
     }
     self = menu;
     Ctrl_freeVirtualBlock(&self, pending);
-    menu->sub.unk_39c = 0;
-    Menu_SetActive((MenuList *)menu->sub.unk_370, 0);
+    menu->sub.pageLayout = 0;
+    Menu_SetActive((MenuList *)menu->sub.list, 0);
 }

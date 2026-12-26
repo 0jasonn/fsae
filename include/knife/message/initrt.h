@@ -26,6 +26,6 @@ void Knife_Message_TextRenderer_setField58(Knife::Message::RenderTarget *self, s
 s32 Knife_Message_i_IsExText(u32 textId);
 }
 
-extern Knife::Message::TextRenderer data_0217d594;
+extern Knife::Message::TextRenderer messageTextRenderer;
 
 #endif

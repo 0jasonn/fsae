@@ -45,7 +45,7 @@ void fileSelUIView_errorFileInit(void *self) {
 // entries, the frames and values of the three files, the palette of the selected row, then sends both screens and the
 // text characters to VRAM.
 void fileSelUIView_updateFileselScreen(FileSelUIView *self) {
-    FileSelDrawTable table = data_020de7e4;
+    FileSelDrawTable table = fileSel_slotDrawTable;
     MultiSioEntry *file;
     u8 *buffer;
     u32 slot;
@@ -58,14 +58,14 @@ void fileSelUIView_updateFileselScreen(FileSelUIView *self) {
             fileSelUIViewCtrl_addOamEntry_0ad964(&fileSelCtrl, slot);
         }
     }
-    if (self->flag43 == 0) {
+    if (self->needsRedraw == 0) {
         return;
     }
-    self->flag43 = 0;
-    MI_CpuCopy8((u8 *)screenResources.bg[1].info.scrChunk + 0xc, (u8 *)fileSelCtrl.unk_26ac, 0x600);
-    MI_CpuCopy8((u8 *)screenResources.bg[2].info.scrChunk + 0xc, (u8 *)fileSelCtrl.unk_26b0, 0x600);
-    screenResources.work->bgBuffer = (u8 *)fileSelCtrl.unk_26ac;
-    buffer = (u8 *)fileSelCtrl.unk_26b0;
+    self->needsRedraw = 0;
+    MI_CpuCopy8((u8 *)screenResources.bg[1].info.scrChunk + 0xc, (u8 *)fileSelCtrl.bg1ScreenBuffer, 0x600);
+    MI_CpuCopy8((u8 *)screenResources.bg[2].info.scrChunk + 0xc, (u8 *)fileSelCtrl.bg2ScreenBuffer, 0x600);
+    screenResources.work->bgBuffer = (u8 *)fileSelCtrl.bg1ScreenBuffer;
+    buffer = (u8 *)fileSelCtrl.bg2ScreenBuffer;
     for (slot = 0; slot < 3; slot++) {
         MI_CpuFill8(values, 0, sizeof(values));
         if (fsFileCheck(slot)) {
@@ -116,15 +116,15 @@ void fileSelUIView_updateFileselScreen(FileSelUIView *self) {
                 set_bg_char_8_8(buffer, column + 0x1a, slot * 6 + 5, 4, 0x22);
             }
         }
-        if ((s8)self->flag40 == slot) {
+        if ((s8)self->cursor == slot) {
             set_bg_pal_xywh(buffer, 2, top, 0x1c, 4, 4);
-        } else if (self->base.viewStack[self->base.stackIndex]->unk_04 == 1) {
+        } else if (self->base.viewStack[self->base.stackIndex]->viewId == 1) {
             set_bg_NULL_xywh(buffer, 2, slot * 6 + 4, 0x1c, 4);
             set_bg_NULL_xywh(screenResources.work->bgBuffer, 2, slot * 6 + 4, 0x1c, 4);
         } else {
             set_bg_pal_xywh(buffer, 2, top, 0x1c, 4, 3);
         }
-        if ((s8)self->flag40 == slot || self->base.viewStack[self->base.stackIndex]->unk_04 != 1) {
+        if ((s8)self->cursor == slot || self->base.viewStack[self->base.stackIndex]->viewId != 1) {
             subtask_redraw_text(slot);
         }
     }
@@ -132,6 +132,6 @@ void fileSelUIView_updateFileselScreen(FileSelUIView *self) {
     DC_FlushRange(buffer, 0x600);
     subTaskSendScr(1, screenResources.work->bgBuffer, 0, 0x600);
     subTaskSendScr(2, buffer, 0, 0x600);
-    DC_FlushRange((u8 *)fileSelCtrl.unk_26b4 + 0x6400, 0xa80);
-    subTaskSendBgChar(1, (u8 *)fileSelCtrl.unk_26b4 + 0x6400, 0x6400, 0xa80);
+    DC_FlushRange((u8 *)fileSelCtrl.bgCharBuffer + 0x6400, 0xa80);
+    subTaskSendBgChar(1, (u8 *)fileSelCtrl.bgCharBuffer + 0x6400, 0x6400, 0xa80);
 }

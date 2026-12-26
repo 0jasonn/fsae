@@ -70,7 +70,7 @@ s32 script_request(NPC_WORK_ *npc) {
 
 // Sets the sequence number and steps over the opcode
 s32 script_seqset(NPC_WORK_ *npc) {
-    npc->unk_00 = npc->script[1];
+    npc->seqNo = npc->script[1];
     npc->script += 2;
     return 0;
 }
@@ -78,8 +78,8 @@ s32 script_seqset(NPC_WORK_ *npc) {
 // Shows a message (id in the argument) and steps over the opcode
 s32 script_message(NPC_WORK_ *npc) {
     MessageRequest(npc->script[1]);
-    messageRequest.unk_03 = (messageRequest.unk_03 & ~0x1f) | 1;
-    messageRequest.unk_04 = (messageRequest.unk_04 & ~0x1f) | ((u8)npc->script[2] & 0x1f);
+    messageRequest.originBits = (messageRequest.originBits & ~0x1f) | 1;
+    messageRequest.drawFlags = (messageRequest.drawFlags & ~0x1f) | ((u8)npc->script[2] & 0x1f);
     npc->script += 3;
     return 0;
 }

@@ -7,15 +7,15 @@
 void *ResPlayerPool_init(void *self) {
     ResPlayerPool *pool = (ResPlayerPool *)self;
     u8 zero = 0;
-    pool->unk_00 = zero;
-    pool->unk_04 = zero;
-    pool->unk_08 = zero;
+    pool->menu = zero;
+    pool->cellFile = zero;
+    pool->animFile = zero;
     pool->cursorTable = (u8 *)zero;
     pool->entryTable = (u8 *)zero;
     pool->count = zero;
     Mem_Set(pool->slots, zero, sizeof(pool->slots));
     u32 n = 7;
-    u8 *p = &pool->unk_2c18[0][0];
+    u8 *p = &pool->oamRing[0][0];
     do {
         p[0] = zero;
         p[1] = zero;

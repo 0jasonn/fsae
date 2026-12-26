@@ -50,7 +50,7 @@ void Knife_InitialSaveFile(u8 slot) {
         return;
     }
     info = getEepInfo((u8)(slot | 4));
-    writeToSaveBuffer(name, info->unk_02, 8);
+    writeToSaveBuffer(name, info->headerOffset, 8);
 }
 
 // Provisional name. Program successive eight-byte blocks from the buffer.

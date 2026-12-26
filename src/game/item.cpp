@@ -13,7 +13,7 @@ u8 *Cockpit_GetGfxAddr(s32 index) {
     u8 *block;
     s32 isBig = 1;
 
-    if (gameState.unk_8e != 1 && gameState.unk_8e != 4) {
+    if (gameState.themeNo != 1 && gameState.themeNo != 4) {
         isBig = 0;
     }
     if (isBig) {

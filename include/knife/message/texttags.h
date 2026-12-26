@@ -7,21 +7,21 @@
 // Declarations used by the TextTokenizer tag handlers (src/wip/D/texttags*.cpp and the parked attempts in scratch/agentD/nonmatching).
 
 extern "C" {
-extern char data_0211ad3c[];   // SelectTagToken vtable (4 bytes)
-extern char data_0211ad9c[];   // WaitTagToken vtable
-extern char data_0211adbc[];   // AutoTagToken vtable
-extern char data_0211addc[];   // SyncTagToken vtable (4 bytes)
-extern char data_0211adfc[];   // NextTagToken vtable
-extern char data_0211ae3c[];   // TextSETagToken vtable
-extern char data_0211ae5c[];   // PictTagToken vtable
-extern char data_0211ae7c[];   // ButtonTagToken vtable
-extern char data_0211ae9c[];   // BlankTagToken vtable
-extern char data_0211aebc[];   // CenterTagToken vtable (4 bytes)
-extern char data_0211aedc[];   // RightTagToken vtable (4 bytes)
-extern char data_0211aefc[];   // SizeTagToken vtable
-extern char data_0211af1c[];   // ColorTagToken vtable
-extern char data_0211af3c[];   // RubyBeginTagToken vtable (16 bytes)
-extern char data_0211af5c[];   // RubyEndTagToken vtable (4 bytes)
+extern char Knife_Message_SelectTagToken_vtable[];   // SelectTagToken vtable (4 bytes)
+extern char Knife_Message_WaitTagToken_vtable[];   // WaitTagToken vtable
+extern char Knife_Message_AutoTagToken_vtable[];   // AutoTagToken vtable
+extern char Knife_Message_SyncTagToken_vtable[];   // SyncTagToken vtable (4 bytes)
+extern char Knife_Message_NextTagToken_vtable[];   // NextTagToken vtable
+extern char Knife_Message_TextSETagToken_vtable[];   // TextSETagToken vtable
+extern char Knife_Message_PictTagToken_vtable[];   // PictTagToken vtable
+extern char Knife_Message_ButtonTagToken_vtable[];   // ButtonTagToken vtable
+extern char Knife_Message_BlankTagToken_vtable[];   // BlankTagToken vtable
+extern char Knife_Message_CenterTagToken_vtable[];   // CenterTagToken vtable (4 bytes)
+extern char Knife_Message_RightTagToken_vtable[];   // RightTagToken vtable (4 bytes)
+extern char Knife_Message_SizeTagToken_vtable[];   // SizeTagToken vtable
+extern char Knife_Message_ColorTagToken_vtable[];   // ColorTagToken vtable
+extern char Knife_Message_RubyBeginTagToken_vtable[];   // RubyBeginTagToken vtable (16 bytes)
+extern char Knife_Message_RubyEndTagToken_vtable[];   // RubyEndTagToken vtable (4 bytes)
 
 // Message formatting (0x0208fd50, message_localize.cpp; plain name in symbols.txt, so C linkage)
 u32 Knife_Message_localizeValue(void *out, u32 outSize, const Knife::Message::ICharacterEncodingScheme *ces,

@@ -18,7 +18,7 @@ void MultiRoomInit(u16 room) {
     targetX = target->x.HALF.HI;
     targetY = target->y.HALF.HI;
     mapState.unk_14 = 0;
-    mapState.unk_12 = 0xe;
+    mapState.spawnLayer = 0xe;
     target->layer = 0xe;
     mapState.limitX = 0x3f0;
     mapState.limitY = 0x3f0;
@@ -48,11 +48,11 @@ void MultiRoomInit(u16 room) {
     layerCells[0] = 0;
     MIi_CpuClear16(0xffff, layerCells2, 0x1000);
     layerCells2[0] = 0;
-    MapLoad(data_020d7110[room], 1);
+    MapLoad(multiRoom_maps[room], 1);
     DataLoad(0x1e);
     bg2StSet();
-    if (data_020d714c[room] != 0) {
-        BgAnmInit(data_020d714c[room]);
+    if (multiRoom_bgAnms[room] != 0) {
+        BgAnmInit(multiRoom_bgAnms[room]);
     }
 
     for (i = 0; i < 0x800; i++) {

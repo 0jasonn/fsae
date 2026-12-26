@@ -43,23 +43,23 @@ public:
     TextTokenizer tokenizer;   // 0x0c: 0x3c bytes
     void *pool;                // 0x48: memory pool of the tokenizer
     u32 poolSize;              // 0x4c
-    u8 unk_50[0x10];           // 0x50
+    u8 sceneArgs[0x10];           // 0x50
     const RenderTarget *target; // 0x60: target of the current analyze
     PictogramRenderer *pictogramRenderers[2]; // 0x64
     void *screenBuffer[8];     // 0x6c
     void **tokenList;          // 0x8c: token list when set, otherwise the tokenizer's list
     s32 tokenListCount;        // 0x90
-    u8 flag94;                 // 0x94
-    u8 flag95;                 // 0x95
-    s32 unk_98;                // 0x98
-    s32 unk_9c;                // 0x9c
-    s32 unk_a0;                // 0xa0
-    s32 unk_a4;                // 0xa4: cleared by resetContext
-    s32 unk_a8;                // 0xa8
-    s32 unk_ac;                // 0xac
-    s32 unk_b0;                // 0xb0: cleared by resetContext
-    s32 unk_b4;                // 0xb4: cleared by resetContext
-    s32 unk_b8;                // 0xb8: cleared by resetContext
+    u8 countingLines;                 // 0x94
+    u8 measuringWidth;                 // 0x95
+    s32 charSpacing;                // 0x98
+    s32 lineSpacing;                // 0x9c
+    s32 lineCount;                // 0xa0
+    s32 currentLine;                // 0xa4: cleared by resetContext
+    s32 lineWidth;                // 0xa8
+    s32 maxLineWidth;                // 0xac
+    s32 posX;                // 0xb0: cleared by resetContext
+    s32 posY;                // 0xb4: cleared by resetContext
+    s32 colorIndex;                // 0xb8: cleared by resetContext
 };
 
 }

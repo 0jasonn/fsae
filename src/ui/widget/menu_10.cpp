@@ -6,16 +6,16 @@
 void Menu_ClearCells(MenuCellWork *work) {
     s32 i;
 
-    work->flag48 = 0;
-    work->flag49 = 0;
-    work->flag4a = 0;
-    work->h4c = 0;
-    work->h4e = 0;
+    work->touchedCount = 0;
+    work->untouchedCount = 0;
+    work->touching = 0;
+    work->lastX = 0;
+    work->lastY = 0;
     for (i = 0; i < 9; i++) {
-        work->cells[i].f4 = 0;
-        work->cells[i].f6 = 0;
-        work->cells[i].f0 = 0;
-        work->cells[i].f2 = 0;
+        work->samples[i].touch = 0;
+        work->samples[i].validity = 0;
+        work->samples[i].x = 0;
+        work->samples[i].y = 0;
     }
 }
 

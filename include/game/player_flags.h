@@ -10,7 +10,7 @@
 typedef struct PlayerFlags {
     /* 00 */ u32 flags;
     /* 04 */ u8 unk_04;
-    /* 05 */ u8 unk_05;
+    /* 05 */ u8 fieldBits;
     /* 06 */ union {
         u16 counter;
         u16 unk_06; // stage-select name for the same field

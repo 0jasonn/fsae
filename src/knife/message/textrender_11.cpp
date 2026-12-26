@@ -10,8 +10,8 @@
 namespace Knife {
 namespace Message {
 
-extern "C" u8 data_021249ac[]; // vtable of TextRenderer
-extern "C" u8 data_02124a0c[]; // vtable of the second base
+extern "C" u8 Knife_Message_TextRenderer_vtable[]; // vtable of TextRenderer
+extern "C" u8 Knife_Message_TextRenderer_analyzerVtable[]; // vtable of the second base
 extern "C" void *Knife_Message_TextTokenizer_ctor_08e3b4(void *self);
 extern "C" void *Knife_Message_TextTokenizer_dtor_TextTokenizer_08e3f8(void *self);
 extern "C" void Knife_Message_TextTokenizer_finalize(void *self);

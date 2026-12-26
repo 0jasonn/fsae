@@ -13,9 +13,9 @@
 
 typedef struct Vars_Tame {
     /* 00 */ u8 unk_00[0x64];
-    /* 64 */ u16 unk_64;
+    /* 64 */ u16 moveStep;
     /* 66 */ u8 unk_66[4];
-    /* 6a */ u16 unk_6a;
+    /* 6a */ u16 effectCounter;
 } Vars_Tame;
 
 extern const EntityFunc tame_actions[]; // indexed by e->action
@@ -35,8 +35,8 @@ void tame_init(Entity *e) {
     e->animationState = tmpl->animationState >> 1;
     e->direction = ((e->animationState + 1) & 3) << 3;
     e->subtimer = 6;
-    VARS(Vars_Tame, e)->unk_64 = 0;
-    VARS(Vars_Tame, e)->unk_6a = 0;
+    VARS(Vars_Tame, e)->moveStep = 0;
+    VARS(Vars_Tame, e)->effectCounter = 0;
     e->speed = 0x140;
     e->tileLo = 0x3c;
     e->spriteSettings.tileHi = 3;
@@ -63,8 +63,8 @@ typedef struct Vars_TameMove {
     /* 6a */ u16 effectCounter; // counts the effects spawned at the end of the timer
 } Vars_TameMove;
 
-extern const s8 data_020db580[];
-extern const s8 data_020db588[];
+extern const s8 tame_offsetsType0[];
+extern const s8 tame_offsetsType1[];
 
 // tame_move, 0x020702c8. Follows the player slot of e->type (stride 0x94): copies its height and its sprite layer,
 // then offsets the position from the player by the animation table and runs the timer effects.
@@ -84,7 +84,7 @@ void tame_move(Entity *e) {
     if (e->type2 != 0) {
         if (playerWork[e->type].tameState >= 0x14) {
             e->spriteSettings.draw = 1;
-            offsets = data_020db588;
+            offsets = tame_offsetsType1;
             kind = playerWork[e->type].tameState;
         } else {
             if (playerWork[e->type].tameState != 0) {
@@ -96,7 +96,7 @@ void tame_move(Entity *e) {
         }
     } else {
         if ((playerWork[e->type].actionFlags & 1) != 0) {
-            offsets = data_020db580;
+            offsets = tame_offsetsType0;
             kind = playerWork[e->type].actionFlags;
         } else {
             PutObjWork(e);

@@ -53,7 +53,7 @@ void set01_spawnRandom(Entity *e) {
     if (e->frame == 0x80) {
         if (e->timer < 4) {
             u8 randomIndex = Random() & 0x1f;
-            u8 slot = data_020f26dc[data_020d410c[e->type]][gameState.itemLevel[e->timer]][randomIndex];
+            u8 slot = set01_dropTables[set01_dropTableByType[e->type]][gameState.itemLevel[e->timer]][randomIndex];
             if (slot != 0xff && e->type2 == 0) {
                 Entity *child = GetSetWork(0, slot, 1);
                 if (child != NULL) {
@@ -68,7 +68,7 @@ void set01_spawnRandom(Entity *e) {
 // Set01 actor, second unit (module set01). Address -> name:
 //   0x02058f18 set01_boss (original name)
 
-extern const s8 data_021154f4[]; // (dx, dy) pairs, indexed by subtimer, moved to the child each frame
+extern const s8 set01_bossEffectOffsets[]; // (dx, dy) pairs, indexed by subtimer, moved to the child each frame
 
 void set01_boss(Entity *e) {
     Entity *child;
@@ -86,7 +86,7 @@ void set01_boss(Entity *e) {
             SoundReq(0x10);
             PutObjWork(e->child);
         }
-        ObjPosCopyOfs32(e, child, data_021154f4[e->subtimer * 2] << 16, data_021154f4[e->subtimer * 2 + 1] << 16);
+        ObjPosCopyOfs32(e, child, set01_bossEffectOffsets[e->subtimer * 2] << 16, set01_bossEffectOffsets[e->subtimer * 2 + 1] << 16);
     } else {
         e->timer--;
     }

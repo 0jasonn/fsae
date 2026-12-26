@@ -19,33 +19,33 @@ extern "C" void RectFlagPair_setFlag(void *self, s32 flag);
 // Controller record of this unit
 typedef struct CtrlFlags {
     u8 unk_00[0x1c];
-    void *unk_1c;     // 0x1c
+    void *soundPool;     // 0x1c
     u8 unk_20[6];
-    s16 unk_26;       // 0x26
+    s16 openPanelY;       // 0x26
     u8 unk_28[0x34];
-    void *unk_5c;     // 0x5c
-    void *unk_60;     // 0x60
+    void *sliderA;     // 0x5c
+    void *sliderB;     // 0x60
     u8 unk_64[4];
-    void *unk_68;     // 0x68
-    void *unk_6c;     // 0x6c
+    void *closeButton;     // 0x68
+    void *listButton;     // 0x6c
     u8 unk_70[0x2a];
-    s16 unk_9a;       // 0x9a
+    s16 sideTargetX;       // 0x9a
     u8 unk_9c[0x10];
-    u8 flagAc;        // 0xac
-    u8 flagAd;        // 0xad
+    u8 isGuideShown;        // 0xac
+    u8 isListOpen;        // 0xad
 } CtrlFlags;
 
 // Record of the pointer at +0x5c (the slider): two halfwords at +0x38 and +0x3a
 typedef struct CtrlSlider {
     u8 unk_00[0x38];
-    s16 unk_38;       // 0x38
-    s16 unk_3a;       // 0x3a
+    s16 rangeCurrent;       // 0x38
+    s16 rangeTarget;       // 0x3a
 } CtrlSlider;
 
 // Record of the pointer at +0x60: a halfword at +4
 typedef struct CtrlRef {
     u8 unk_00[4];
-    s16 unk_04;       // 0x04
+    s16 x;       // 0x04
 } CtrlRef;
 
 
@@ -53,9 +53,9 @@ typedef struct CtrlRef {
 // Menu_AcquirePoolEntry on the pointer at +0x1c with 2 and 0x80; returns flagAc
 extern "C" u8 Ctrl_updateAc(CtrlFlags *self);
 u8 Ctrl_updateAc(CtrlFlags *self) {
-    RectFlagPair_setFlag(self, (self->flagAc == 0) ? 1 : 0);
-    Menu_AcquirePoolEntry(self->unk_1c, 2, 0x80);
-    return self->flagAc;
+    RectFlagPair_setFlag(self, (self->isGuideShown == 0) ? 1 : 0);
+    Menu_AcquirePoolEntry(self->soundPool, 2, 0x80);
+    return self->isGuideShown;
 }
 
 // Ctrl_tryChange(self, out) (0x020bb698, provisional name): returns 0 when Ctrl_isReady (self, out) reports a change,
@@ -74,18 +74,18 @@ s32 Ctrl_tryChange(CtrlFlags *self, u8 *out) {
 // returns flagAd
 extern "C" u8 Ctrl_updateAd(CtrlFlags *self);
 u8 Ctrl_updateAd(CtrlFlags *self) {
-    Ctrl_setFlagAndUpdate((void *)self, (self->flagAd == 0) ? 1 : 0);
-    ((s16 *)self->unk_6c)[0x18 / 2] = 10;
-    Menu_AcquirePoolEntry(self->unk_1c, 8, 0x80);
-    return self->flagAd;
+    Ctrl_setFlagAndUpdate((void *)self, (self->isListOpen == 0) ? 1 : 0);
+    ((s16 *)self->listButton)[0x18 / 2] = 10;
+    Menu_AcquirePoolEntry(self->soundPool, 8, 0x80);
+    return self->isListOpen;
 }
 
 // Ctrl_setCounterA(self) (0x020bb70c, provisional name): the halfword at +0x18 of the pointer at +0x68 set to 10, then
 // Menu_AcquirePoolEntry on the pointer at +0x1c with 4 and 0x80
 extern "C" void Ctrl_setCounterA(CtrlFlags *self);
 void Ctrl_setCounterA(CtrlFlags *self) {
-    ((s16 *)self->unk_68)[0x18 / 2] = 10;
-    Menu_AcquirePoolEntry(self->unk_1c, 4, 0x80);
+    ((s16 *)self->closeButton)[0x18 / 2] = 10;
+    Menu_AcquirePoolEntry(self->soundPool, 4, 0x80);
 }
 
 // Ctrl_isReady(self) (0x020bb730, provisional name): 0 when the halfword at +0x26 is in 1..0x95 and the flag is set,
@@ -96,7 +96,7 @@ s32 Ctrl_isReady(void *selfObj) {
     s32 result = 1;
     s32 flag = 1;
     s32 inRange = 0;
-    s16 pos = self->unk_26;
+    s16 pos = self->openPanelY;
 
     if (pos > 0) {
         if (pos < 0x96) {
@@ -104,12 +104,12 @@ s32 Ctrl_isReady(void *selfObj) {
         }
     }
     if (inRange == 0) {
-        if (self->unk_9a == ((CtrlRef *)self->unk_60)->unk_04) {
+        if (self->sideTargetX == ((CtrlRef *)self->sliderB)->x) {
             flag = 0;
         }
     }
     if (flag == 0) {
-        if (((CtrlSlider *)self->unk_5c)->unk_38 == ((CtrlSlider *)self->unk_5c)->unk_3a) {
+        if (((CtrlSlider *)self->sliderA)->rangeCurrent == ((CtrlSlider *)self->sliderA)->rangeTarget) {
             result = 0;
         }
     }

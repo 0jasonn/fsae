@@ -6,8 +6,8 @@
 
 // One 0x18-byte shikake record (data_02134e70 is an array of them). Fields not yet understood are unk_*.
 typedef struct SHIKAKEWORK_ {
-    /* 00 */ u8 unk_00; // shape of the block: 1-4 big block (shikake_bigblock), 5-8 sliding block (shikake_slideblock)
-    /* 01 */ u8 unk_01; // direction of the push (0, 2, 4 or 6)
+    /* 00 */ u8 shape; // shape of the block: 1-4 big block (shikake_bigblock), 5-8 sliding block (shikake_slideblock)
+    /* 01 */ u8 pushDir; // direction of the push (0, 2, 4 or 6)
     /* 02 */ u8 state; // number of parts the record waits for (the cell count of the block); 1 is checked by shikake_req_check
     /* 03 */ u8 type; // number of parts that have reported in so far
     /* 04 */ u16 layer; // map layer bits (record word & 0xc000)

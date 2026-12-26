@@ -2,6 +2,7 @@
 #include "global.h"
 #include "types.h"
 #include "engine/player.h"
+#include "engine/language.h"
 
 // TODO(headers): this declaration of MI_UncompressLZ16 differs from the shared one; see the header restructure report.
 extern "C" void MI_UncompressLZ16(const void *src, void *dst, u32 flags); // flags: the entry word, bit 31 set
@@ -10,7 +11,7 @@ extern "C" void MI_UncompressLZ16(const void *src, void *dst, u32 flags); // fla
 //
 // The entry list at data_0210392c[index] holds 12-byte entries {key, dest, flags}. The key carries the resource id in
 // its low 24 bits and the kind in bits 24..27; bit 31 of flags marks LZ compressed data, and bit 7 of the key's high
-// byte continues the list. Kinds 10..15 are tested against the flag byte data_021348d8.
+// byte continues the list. Kinds 10..15 are tested against the flag byte languageIndex.
 
 typedef struct DataLoadEntry {
     u32 key;
@@ -21,7 +22,6 @@ typedef struct DataLoadEntry {
 extern const u32 data_0210392c[];
 extern const u16 data_020cf924[];
 extern const u16 data_020cf948[];
-extern u8 data_021348d8;
 
 // DataLoad (0x02029fe8)
 void DataLoad(u16 index) {
@@ -45,12 +45,12 @@ void DataLoad(u16 index) {
         case 13:
             return;
         case 14:
-            if (data_021348d8 >= 1) {
+            if (languageIndex >= 1) {
                 send = 1;
             }
             break;
         case 15:
-            if (data_021348d8 != 0) {
+            if (languageIndex != 0) {
                 send = 1;
             }
             break;
@@ -58,7 +58,7 @@ void DataLoad(u16 index) {
             send = 1;
             break;
         default:
-            if (kind == data_021348d8) {
+            if (kind == languageIndex) {
                 send = 1;
             }
             break;
@@ -66,7 +66,7 @@ void DataLoad(u16 index) {
 
         if (send != 0) {
             id = entry->key & 0xffffff;
-            state = gameState.unk_8e;
+            state = gameState.themeNo;
             if (state >= 6) {
                 for (row = 0; row < 0x19; row += 5) {
                     if (id == data_020cf948[row]) {

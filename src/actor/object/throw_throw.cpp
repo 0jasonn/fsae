@@ -33,7 +33,7 @@ void throw_throw_080560(Entity *e) {
         if (thrown->objKind == 1 || thrown->objKind == 3) {
             LinearMoveUpdate(e);
             if (thrown->objKind == 1) {
-                if (GetActTileRelativeToEntity(e, data_020dd038[e->direction >> 2], data_020dd038[(e->direction >> 2) + 1]) == 0x2d) {
+                if (GetActTileRelativeToEntity(e, throw_probeOffsets[e->direction >> 2], throw_probeOffsets[(e->direction >> 2) + 1]) == 0x2d) {
                     e->direction = 0xff;
                 }
                 if (GetActTileRelativeToEntity(thrown, 0, 0) == 6) {
@@ -46,7 +46,7 @@ void throw_throw_080560(Entity *e) {
                     }
                 }
             }
-        } else if (GetActTileRelativeToEntity(e, data_020dd038[e->direction >> 2], data_020dd038[(e->direction >> 2) + 1]) == 0x47) {
+        } else if (GetActTileRelativeToEntity(e, throw_probeOffsets[e->direction >> 2], throw_probeOffsets[(e->direction >> 2) + 1]) == 0x47) {
             MoveDir(e);
         } else if (!Check1BlockOshiYoyaku((e->x.HALF.HI >> 4) | (((e->y.HALF.HI + 6) >> 4) << 6), e->layer)) {
             kind = GetCollisionDataAtEntity(e);

@@ -3,7 +3,7 @@
 
 // SndBank_AcquireWaveArc (0x020c1268): returns the wave archive of the table entry when it is cached. Otherwise it
 // reads the archive header to learn the entry count, makes a record in the heap, reads the archive into it, copies
-// (the header buffer is addressed once through data_021848b0.hdr and once as data_021848b4: two literals in the ROM)
+// (the header buffer is addressed once through sndArcState.hdr and once as data_021848b4: two literals in the ROM)
 // the entry block behind the entries, clears it, flushes the cache and (when flag is set) caches the result.
 void *SndBank_AcquireWaveArc(s32 index, void *record, s32 flag) {
     void *data;
@@ -15,7 +15,7 @@ void *SndBank_AcquireWaveArc(s32 index, void *record, s32 flag) {
     arc = (SndWaveArc *)SndTable_GetWord14(index);
     if (arc == 0) {
         data = 0;
-        if (SndTable_ReadBlock(index, data_021848b0.hdr, 0x3c, 0) != 0x3c) {
+        if (SndTable_ReadBlock(index, sndArcState.hdr, 0x3c, 0) != 0x3c) {
             return 0;
         }
         entrySize = data_021848b4[0x38 / 4] << 2;

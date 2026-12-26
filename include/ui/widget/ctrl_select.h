@@ -39,45 +39,45 @@ typedef struct CtrlSelectObj {
     /* 10 */ CtrlFlags10 flags10;
     /* 11 */ u8 unk_11[0x14 - 0x11];
     /* 14 */ CtrlRingItemList *itemList;
-    /* 18 */ void *unk_18;
+    /* 18 */ void *objPool;
     /* 1c */ void *pool;
     /* 20 */ u8 subA[0x2e - 0x20]; // embedded object, its first word is the vtable
-    /* 2e */ s16 unk_2e;
+    /* 2e */ s16 openPanelBoundY;
     /* 30 */ u8 subA2[0x3c - 0x30];
     /* 3c */ u8 subB[0x5c - 0x3c]; // embedded object, its first word is the vtable
     /* 5c */ CtrlSliderWin *sliderA;
     /* 60 */ CtrlSliderWin *sliderB;
     /* 64 */ u8 unk_64[0x70 - 0x64];
-    /* 70 */ u8 *unk_70;
-    /* 74 */ u8 *unk_74;
+    /* 70 */ u8 *prevButton;
+    /* 74 */ u8 *nextButton;
     /* 78 */ u8 unk_78[0x88 - 0x78];
     /* 88 */ void *cursor;
-    /* 8c */ void *unk_8c;
-    /* 90 */ void *unk_90;
+    /* 8c */ void *showListButton;
+    /* 90 */ void *showSubListButton;
     /* 94 */ u8 unk_94[0x9a - 0x94];
     /* 9a */ s16 sideTargetX;
     /* 9c */ u16 mode;
     /* 9e */ u8 unk_9e[0xa2 - 0x9e];
-    /* a2 */ s16 unkA2;
-    /* a4 */ s16 unkA4;
-    /* a6 */ s16 unkA6;
+    /* a2 */ s16 bg0Y;
+    /* a4 */ s16 bg1X;
+    /* a6 */ s16 bg1Y;
     /* a8 */ u8 unk_a8[0xaa - 0xa8];
-    /* aa */ s16 unkAA;
+    /* aa */ s16 bg2Y;
     /* ac */ u8 unk_ac;
-    /* ad */ u8 flagAd;
+    /* ad */ u8 isListOpen;
     /* ae */ u8 selected;
 } CtrlSelectObj;
 
 extern "C" {
 void RectObjLink_callA(void *obj, void *arg, s32 value);
-void func_020bb788(void *self, u16 mode);
+void Ctrl_setMode(void *self, u16 mode);
 void Ctrl_selectCurrentItem(void *self, s32 flag);
 void Ctrl_setSliderIndexA(void *self, s32 value);
 void Ctrl_setSliderIndexB(void *self, s32 value);
 void RectFlagPair_setFlag(void *self, s32 flag);
 s32 Ctrl_advanceSelection(void *self);
 void Ctrl_updatePosition(void *self, const s16 *delta);
-void func_020ba84c(CtrlSelectObj *self, s32 arg, const s16 *pos);
+void Ctrl_update(CtrlSelectObj *self, s32 arg, const s16 *pos);
 s32 Ctrl_retreatSelection(void *self);
 s32 RectSlot_status(void *self);
 }

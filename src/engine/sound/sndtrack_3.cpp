@@ -6,7 +6,7 @@
 #include "engine/sound/sndvoice.h"
 
 extern "C" {
-extern SndList data_021848fc; // pending list that matched nodes are queued on
+extern SndList sndTrackFreeCommandList; // pending list that matched nodes are queued on
 void SndPending_AppendLocked(u8 *node);
 }
 
@@ -50,6 +50,6 @@ void SndPending_AppendLocked(u8 *node) {
     u32 irq;
 
     irq = OS_DisableInterrupts();
-    SndList_Append(&data_021848fc, node);
+    SndList_Append(&sndTrackFreeCommandList, node);
     OS_RestoreInterrupts(irq);
 }

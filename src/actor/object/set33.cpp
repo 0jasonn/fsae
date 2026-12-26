@@ -36,10 +36,10 @@ void set33_init(Entity *e) {
     e->y.HALF.HI += (s16)((e->type + 1) * 8);
     direction = e->direction ^ 0x10;
     e->direction ^= 0x10;
-    e->speed = data_020da858[e->type];
+    e->speed = set33_speeds[e->type];
     index = ((u8)direction >> 2) + e->type * 8;
-    VARS(Vars_Set33, e)->savedX = e->x.HALF.HI + data_020da89c[(e->direction >> 2) + e->type * 8];
-    VARS(Vars_Set33, e)->savedY = e->y.HALF.HI + data_020da89c[index + 1];
+    VARS(Vars_Set33, e)->savedX = e->x.HALF.HI + set33_landOffsets[(e->direction >> 2) + e->type * 8];
+    VARS(Vars_Set33, e)->savedY = e->y.HALF.HI + set33_landOffsets[index + 1];
     e->action = 1;
     e->subtimer = 0x10;
     if (e->type != 0) {
@@ -47,7 +47,7 @@ void set33_init(Entity *e) {
     } else {
         InitAnimationForceUpdate(e, 1);
     }
-    GetVGroup(e, data_020da84c[e->type]);
+    GetVGroup(e, set33_vgroups[e->type]);
     if ((e->layer >> 14) != 2) {
         switch (e->type) {
         case 0:

@@ -53,11 +53,11 @@ void effect_mori_wait(Entity *e) {
 
 // The spawn table is read through a non-const view here: a const declaration lets mwcc hoist the record loads above
 // the stores into the bird.
-extern BirdRecord data_02116104[]; // birdRecords
+extern BirdRecord effect_mori_birdRecords[]; // birdRecords
 
 // Spawns one bird from a random record of the table and turns its heading by a random step of -2..+2.
 void birdSet(Entity *e) {
-    BirdRecord *record = &data_02116104[Random() & 3];
+    BirdRecord *record = &effect_mori_birdRecords[Random() & 3];
     Entity *bird = GetSetWork(0x46, 0xb, e->type2);
 
     if (bird == NULL) {

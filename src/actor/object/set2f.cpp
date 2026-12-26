@@ -11,7 +11,6 @@
 //   0x0205b024 rewlever (original name)
 
 extern const EntityFunc set2f_actions[]; // set2f_actions, indexed by e->action
-extern const u8 data_020d8a54[];         // hitbox of the lever
 extern const u32 flagBits[];             // flagBits, indexed by e->type
 
 void rewlever(Entity *e);
@@ -29,7 +28,7 @@ void set2f_init(Entity *e) {
     e->hitType = 0x39;
     e->collisionMask = 0x20aa;
     e->hurtType = 0x3f;
-    e->hitbox = data_020d8a54;
+    e->hitbox = set2f_hitbox;
     if (e->type2 == 0) {
         if ((em12_typeMasks[e->areaIndex] & flagBits[e->type]) != 0) {
             e->type2 = 1;

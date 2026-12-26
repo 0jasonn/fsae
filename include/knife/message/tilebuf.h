@@ -27,7 +27,7 @@ typedef struct TileSize {
     u16 h;
 } TileSize;
 
-extern const TileMapVtbl data_02126c18;
+extern const TileMapVtbl tileBuffer_tileMapVtable;
 
 // Virtual interface of a tile map object (slot 0 = getCell, defined elsewhere)
 class TileMapObj {

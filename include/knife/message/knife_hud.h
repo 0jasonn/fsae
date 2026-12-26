@@ -14,8 +14,8 @@ typedef struct KnifeHudBannerChars {
 // One entry of a glyph lookup table: the character code (0 ends the table) and two words
 typedef struct KnifeHudGlyphEntry {
     u32 code;
-    s32 unk_04;
-    s32 unk_08;
+    s32 charName;
+    s32 shape;
 } KnifeHudGlyphEntry;
 
 // Glyph table per char data type (16 entries of 12 bytes)
@@ -48,12 +48,12 @@ typedef struct KnifeHudArrowOffset {
     s32 y;
 } KnifeHudArrowOffset;
 
-extern const KnifeHudCallArrow data_020de04c[4];
-extern const KnifeHudArrowOffset data_020ddcb8[4];
+extern const KnifeHudCallArrow knifeHud_callArrowTable[4];
+extern const KnifeHudArrowOffset knifeHud_arrowOffsetTable[4];
 
-extern const KnifeHudBannerChars data_020ddd8c[];
-extern const KnifeHudGlyphTable data_020ddecc[];
-extern const KnifeHudBannerX data_020de1dc[];
+extern const KnifeHudBannerChars knifeHud_gameOverCharsTable[];
+extern const KnifeHudGlyphTable knifeHud_bannerGlyphTable[];
+extern const KnifeHudBannerX knifeHud_gameOverCharXTable[];
 
 extern "C" {
 void Knife_Hud_HudManager_startGameOverAnim(Knife::Hud::HudManager *self);

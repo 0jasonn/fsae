@@ -37,7 +37,7 @@ static inline BOOL allocValueToken(TextTokenizer *self, const char *vtable, u8 *
 void TextTokenizer::onReadBlankTag(s32 value) {
     u8 *token = NULL;
 
-    if (allocValueToken(this, data_0211ae9c, &token)) {
+    if (allocValueToken(this, Knife_Message_BlankTagToken_vtable, &token)) {
         *(s32 *)(token + 4) = value;
         return;
     }

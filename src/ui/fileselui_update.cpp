@@ -13,9 +13,9 @@
 
 #define CTRL (&fileSelCtrl)
 
-// fileSelUIView::update() (0x020a8198): the file select screen (flag41 is the state): 0 and 1 move the objects in, 5
+// fileSelUIView::update() (0x020a8198): the file select screen: 0 and 1 move the objects in, 5
 // waits for the move and moves the list panel, 6 checks the save status, 10 lets the player choose a file (the
-// cursor is flag40), 0xf and 0x10 wait for the move out, 0x1e and 0x1f show the error of a broken file.
+// cursor is the selected row), 0xf and 0x10 wait for the move out, 0x1e and 0x1f show the error of a broken file.
 void fileSelUIView_update(FileSelUIView *self) {
     u32 i;
     s32 row;
@@ -32,16 +32,16 @@ void fileSelUIView_update(FileSelUIView *self) {
     s32 curve;
 
     self->base.viewStack[self->base.stackIndex]->vfunc1();
-    switch (self->flag41) {
+    switch (self->state) {
     case 0:
         fileSelUIView_moveIn(self);
-        self->flag41 = 5;
+        self->state = 5;
         knife_title_dialogDisp(0x834);
         break;
     case 1:
         fileSelUIView_moveOut(self);
-        self->flag41 = 5;
-        if (self->base.viewStack[self->base.stackIndex]->unk_04 != 1) {
+        self->state = 5;
+        if (self->base.viewStack[self->base.stackIndex]->viewId != 1) {
             knife_title_dialogDisp(0x834);
         }
         break;
@@ -49,50 +49,50 @@ void fileSelUIView_update(FileSelUIView *self) {
         dispcnt = (volatile u32 *)0x04001000;
         *dispcnt = (*dispcnt & ~0x1f00) | 0x1f00;
         if (UIObject_getDurationRatio(&data_0217fe14) == 0x1000) {
-            UIObject_movePos(&data_0217ec8c, sTopPanelPos[0] << 12, sTopPanelPos[1] << 12, sPanelMoveFrames, ANIMATION_CURVE_EASE_OUT);
+            UIObject_movePos(&fileSelTopPanel, sTopPanelPos[0] << 12, sTopPanelPos[1] << 12, sPanelMoveFrames, ANIMATION_CURVE_EASE_OUT);
             UIObject_movePos(&fileSelListPanel, sListPanelPos[0] << 12, sListPanelPos[1] << 12, sPanelMoveFrames, ANIMATION_CURVE_EASE_OUT);
-            self->flag41 = 6;
+            self->state = 6;
         }
         break;
     case 6:
-        if (UIObject_getDurationRatio(&data_0217ec8c) == 0x1000) {
-            self->flag41 = 10;
+        if (UIObject_getDurationRatio(&fileSelTopPanel) == 0x1000) {
+            self->state = 10;
             if (fileSelUIView_checkSaveStatus(self) != 0) {
-                self->flag41 = 0x1e;
+                self->state = 0x1e;
                 self->timer = 0xb4;
             }
         }
         break;
     case 10:
-        if (self->base.viewStack[self->base.stackIndex]->unk_04 != 1) {
-            oldCursor = (s8)self->flag40;
+        if (self->base.viewStack[self->base.stackIndex]->viewId != 1) {
+            oldCursor = (s8)self->cursor;
             switch (keysPressed) {
             case 0x80:
-                self->flag43 = 1;
-                self->flag40 = oldCursor + 1;
+                self->needsRedraw = 1;
+                self->cursor = oldCursor + 1;
                 break;
             case 0x40:
-                self->flag43 = 1;
-                self->flag40 = oldCursor - 1;
+                self->needsRedraw = 1;
+                self->cursor = oldCursor - 1;
                 break;
             case 2:
                 fileSelUIView_moveOutReturn(self);
                 SoundReq(0x44);
-                self->flag41 = 0xf;
+                self->state = 0xf;
                 break;
             case 1:
                 SoundReq(0x3e);
-                data_021806f0[0x53d] = self->flag40;
-                multiSioSelect.index = self->flag40;
-                if (fsFileCheck(self->flag40) != 0) {
-                    slotOffset = (s8)self->flag40 * 0x30;
+                data_021806f0[0x53d] = self->cursor;
+                multiSioSelect.index = self->cursor;
+                if (fsFileCheck(self->cursor) != 0) {
+                    slotOffset = (s8)self->cursor * 0x30;
                     frames = sViewMoveFrames;
                     i = 0;
-                    self->flag43 = 1;
+                    self->needsRedraw = 1;
                     UIObject_movePos(&data_0217fe14, 0, slotOffset << 12, frames, ANIMATION_CURVE_EASE_OUT);
                     UIObject_movePos(&data_0217fe6c, 0, slotOffset << 12, frames, ANIMATION_CURVE_EASE_OUT);
-                    UIObject_movePos(&data_0217ec34, data_020de914[(s8)self->flag40][0] << 12,
-                                     (data_020de918[(s8)self->flag40][0] - slotOffset) << 12, frames, ANIMATION_CURVE_EASE_OUT);
+                    UIObject_movePos(&data_0217ec34, data_020de914[(s8)self->cursor][0] << 12,
+                                     (data_020de918[(s8)self->cursor][0] - slotOffset) << 12, frames, ANIMATION_CURVE_EASE_OUT);
                     for (i = 0; i < 3; i++) {
                         UIObject_movePos(&fileSelUIObjects[(u8)i], data_020de8fc[i].x << 12, (data_020de8fc[i].y - slotOffset) << 12, frames,
                                          ANIMATION_CURVE_EASE_OUT);
@@ -102,30 +102,30 @@ void fileSelUIView_update(FileSelUIView *self) {
                         UIObject_movePos(&fileSelUIObjects[rows.ids[i * 2 + 1]], tx, ty, frames, ANIMATION_CURVE_EASE_OUT);
                     }
                     for (i = 0; i < 3; i++) {
-                        if (i != (s8)self->flag40) {
+                        if (i != (s8)self->cursor) {
                             fileSelUIObjects[(u8)i].unk_02[1] = 0;
                             fileSelUIObjects[rows.ids[i * 2]].unk_02[1] = 0;
                             fileSelUIObjects[rows.ids[i * 2 + 1]].unk_02[1] = 0;
                         }
                     }
-                    basedUIView_push_view((basedUIView *)self, self->objB);
+                    basedUIView_push_view((basedUIView *)self, self->modeSelView);
                 } else {
-                    self->flag41 = 0x10;
+                    self->state = 0x10;
                     CARD_LockBackup(self);
-                    UIObject_movePos(&data_0217ec8c, sTopPanelPos[0] << 12, (sTopPanelPos[1] + sTopPanelHiddenY) << 12, sPanelLeaveFrames,
+                    UIObject_movePos(&fileSelTopPanel, sTopPanelPos[0] << 12, (sTopPanelPos[1] + sTopPanelHiddenY) << 12, sPanelLeaveFrames,
                                      ANIMATION_CURVE_EASE_IN);
                     UIObject_movePos(&fileSelListPanel, sListPanelPos[0] << 12, (sListPanelPos[1] + sListPanelHiddenY) << 12, sPanelLeaveFrames,
                                      ANIMATION_CURVE_EASE_IN);
                 }
                 break;
             }
-            clamp_s8((signed char &)self->flag40, 0, 2);
-            if (oldCursor != (s8)self->flag40) {
+            clamp_s8((signed char &)self->cursor, 0, 2);
+            if (oldCursor != (s8)self->cursor) {
                 SoundReq(0x3d);
             }
             CTRL->uiObjects[3].durationFP = 0;
-            CTRL->uiObjects[3].pos.x = data_020de914[(s8)self->flag40][0] << 12;
-            CTRL->uiObjects[3].pos.y = data_020de918[(s8)self->flag40][0] << 12;
+            CTRL->uiObjects[3].pos.x = data_020de914[(s8)self->cursor][0] << 12;
+            CTRL->uiObjects[3].pos.y = data_020de918[(s8)self->cursor][0] << 12;
             fileSelUIViewCtrl_addOamEntry_0ad964(CTRL, 3);
         }
         break;
@@ -139,21 +139,21 @@ void fileSelUIView_update(FileSelUIView *self) {
         break;
     case 0x10:
         if (fileSelUIView_moveOut_wait(self)) {
-            ((u32 *)self->block4c)[self->value48++] = 1;
-            basedUIView_push_view(&fileSelCtrl.base, self->objC);
+            ((u32 *)self->savedStates)[self->savedStateCount++] = 1;
+            basedUIView_push_view(&fileSelCtrl.base, self->nameEntryView);
         }
         break;
     case 0x1e:
         CTRL->uiObjects[53].durationFP = 0;
-        CTRL->uiObjects[53].pos.x = data_020de854[0] << 12;
-        CTRL->uiObjects[53].pos.y = data_020de854[1] << 12;
+        CTRL->uiObjects[53].pos.x = uiWaitDialog_position[0] << 12;
+        CTRL->uiObjects[53].pos.y = uiWaitDialog_position[1] << 12;
         if (self->timer == 0) {
             fileSelUIViewCtrl_addOamEntry_0ad964(CTRL, 0x35);
             if (keysPressed & 1) {
                 subtask_dialogDelete();
                 subtask_dialogCreate(0xf, 0, 0, 0);
                 self->timer = 0x3c;
-                self->flag41 = 0x1f;
+                self->state = 0x1f;
             }
         } else {
             self->timer--;
@@ -166,18 +166,18 @@ void fileSelUIView_update(FileSelUIView *self) {
         if (self->timer != 0) {
             self->timer--;
         } else {
-            self->flag41 = 6;
+            self->state = 6;
             subtask_dialogDelete();
         }
         break;
     }
     fileSelUIViewCtrl_addOamEntry_0ad964(CTRL, 4);
-    if (self->flag42 != 0) {
+    if (self->isListHidden != 0) {
         return;
     }
     fileSelUIView_updateFileselScreen(self);
     for (row = 0; row < 3; row++) {
-        if ((s8)self->flag40 == row) {
+        if ((s8)self->cursor == row) {
             fileSelUIViewCtrl_addOamEntry_0ad964(CTRL, rows.ids[row * 2]);
         } else {
             fileSelUIViewCtrl_addOamEntry_0ad964(CTRL, rows.ids[row * 2 + 1]);

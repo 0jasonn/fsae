@@ -14,17 +14,17 @@ s32 Knife_Message_RedrawText(s32 index, const s32 *args) {
     }
     if (args != 0) {
         for (i = 0; i < 4; i++) {
-            data_0217d594.sceneArgs[i] = args[i];
+            messageTextRenderer.sceneArgs[i] = args[i];
         }
     }
-    textId = data_02124970->targets[index].textId;
+    textId = textRenderSceneInfo->targets[index].textId;
     if (Knife_Message_i_IsExText(textId) && exTextState.getter != 0) {
         text.clear();
         if (!exTextState.getter->getText(&text, textId, exTextState.language)) {
             return 0;
         }
-        return data_0217d594.renderText((const Knife::Message::RenderTarget *)(exTextState.targets + index * 0x68), &text);
+        return messageTextRenderer.renderText((const Knife::Message::RenderTarget *)(exTextState.targets + index * 0x68), &text);
     }
-    return data_0217d594.renderText((const Knife::Message::RenderTarget *)(exTextState.targets + index * 0x68), textId,
+    return messageTextRenderer.renderText((const Knife::Message::RenderTarget *)(exTextState.targets + index * 0x68), textId,
                                     exTextState.language);
 }

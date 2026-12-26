@@ -13,17 +13,17 @@
 
 typedef struct ModeSelUIView {
     /* 00 */ basedUIView base;
-    /* 30 */ s32 unk_30; // cleared at the end of initialize
+    /* 30 */ s32 savedPosYCount; // cleared at the end of initialize
     /* 34 */ s32 savedPosY[8]; // y positions of the two title objects, pushed by the copy screen (count at 0x30) and restored when it ends
     /* 54 */ basedUIView *child; // the playStyleSelUIView object (data_0217e3d4)
     /* 58 */ u8 fileSlots[2]; // copy screen: save slot of each listed target
     /* 5a */ u8 fileCount; // copy screen: number of listed targets
-    /* 5b */ s8 unk_5b; // cursor on yes / no
-    /* 5c */ u8 unk_5c;
-    /* 5d */ u8 unk_5d;
-    /* 5e */ u8 unk_5e;
-    /* 5f */ u8 unk_5f;
-    /* 60 */ u16 unk_60;
+    /* 5b */ s8 cursor; // cursor on yes / no
+    /* 5c */ u8 state;
+    /* 5d */ u8 step;
+    /* 5e */ u8 timer;
+    /* 5f */ u8 needsRedraw;
+    /* 60 */ u16 pendingMessageId;
 } ModeSelUIView;
 
 extern "C" {
@@ -37,7 +37,7 @@ s32 modeSelUIView_updateMain(void *self);
 s32 modeSelUIView_updateDisapper(void *self);
 s32 modeSelUIView_updateCopy(void *self);
 s32 modeSelUIView_updateRemove(void *self);
-void func_020a9494(void *self);
+void modeSelUIView_moveIn(void *self);
 #include "engine/screen_globals.h"
 extern u8 data_02124af8[];
 }

@@ -32,12 +32,12 @@ void random_ochiba_set(u16 key, u16 index) {
     FRAME_INFO_ *frame;
     u16 tile;
 
-    state = gameState.unk_01;
+    state = gameState.stageNo;
     if (state != 3) {
         if (state < 5) {
             return;
         }
-        frame = bgmIndexTable[state][gameState.unk_48].frame;
+        frame = bgmIndexTable[state][gameState.floorNo].frame;
         if (frame->roomNo != 2 && frame->roomNo != 0xc) {
             return;
         }
@@ -60,7 +60,7 @@ void random_rupeemizu_set(u16 key, u16 index) {
     FRAME_INFO_ *frame;
     u16 tile;
 
-    state = gameState.unk_01;
+    state = gameState.stageNo;
     if (state == 3 || state == 0) {
         if (key == 0x82) {
             tile = (Random() & 0xff) < 0x7f ? 0x81 : 0x80;
@@ -71,7 +71,7 @@ void random_rupeemizu_set(u16 key, u16 index) {
     if (state < 5) {
         return;
     }
-    frame = bgmIndexTable[state][gameState.unk_48].frame;
+    frame = bgmIndexTable[state][gameState.floorNo].frame;
     if (frame->roomNo != 2 && frame->roomNo != 1 && frame->roomNo != 8 && frame->roomNo != 9 && frame->roomNo != 0xc) {
         if (frame->roomNo != 0xb) {
             return;

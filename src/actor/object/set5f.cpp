@@ -17,8 +17,8 @@ extern const EntityFunc set5f_type0Actions[]; // set5f_type0Actions, indexed by 
 extern s16 scrollArgs[3];
 extern const s16 trigTable[];
 extern const s16 data_020d7f58[];
-extern const s8 data_020d90ac[];
-extern const s8 data_020d90c0[];
+extern const s8 set5f_kudakeShake[];
+extern const s8 set5f_kudakeEffectOffsets[];
 
 void set5f_plset(Entity *e);
 
@@ -98,8 +98,8 @@ void type0_meswait(Entity *e) {
         e->subAction = 0;
         MessageRequest(VARS(Vars_Set5f, e)->messageId);
         if (e->action == 3) {
-            messageRequest.unk_03 = (messageRequest.unk_03 & ~0x1f) | 1;
-            messageRequest.unk_04 = (messageRequest.unk_04 & ~0x1f) | 5;
+            messageRequest.originBits = (messageRequest.originBits & ~0x1f) | 1;
+            messageRequest.drawFlags = (messageRequest.drawFlags & ~0x1f) | 5;
         }
         SoundReq(0x203);
         return;
@@ -191,7 +191,7 @@ void type0_kudake(Entity *e) {
         return;
     }
     if (e->timer & 1) {
-        e->child->x.HALF.HI += data_020d90ac[(e->timer & 6) >> 1];
+        e->child->x.HALF.HI += set5f_kudakeShake[(e->timer & 6) >> 1];
     }
     if (e->timer & 7) {
         return;
@@ -200,7 +200,7 @@ void type0_kudake(Entity *e) {
     if (target == NULL) {
         return;
     }
-    ObjPosCopyOfs32(e, target, data_020d90c0[e->timer >> 2] << 16, data_020d90c0[(e->timer >> 2) + 1] << 16);
+    ObjPosCopyOfs32(e, target, set5f_kudakeEffectOffsets[e->timer >> 2] << 16, set5f_kudakeEffectOffsets[(e->timer >> 2) + 1] << 16);
 }
 
 void type0_plBackJump(Entity *e) {

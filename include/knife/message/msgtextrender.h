@@ -40,12 +40,12 @@
 typedef struct MsgPictogramTable {
     u16 entry[0x1f];
 } MsgPictogramTable;
-extern const MsgPictogramTable data_020de58c;
+extern const MsgPictogramTable msgPictogramIconTable;
 
 typedef struct MsgButtonTable {
     u16 entry[14];
 } MsgButtonTable;
-extern const MsgButtonTable data_020de570;
+extern const MsgButtonTable msgButtonIconTable;
 
 extern "C" {
 void Knife_Message_MessageTextRender_onReadNewLine(Knife::Message::MessageTextRender *self);
@@ -53,5 +53,8 @@ void Knife_Message_MessageTextRender_onReadPlainText(Knife::Message::MessageText
 void Knife_Message_MessageTextRender_onReadPictTag(Knife::Message::MessageTextRender *self, s32 pictogram);
 void Knife_Message_MessageTextRender_onReadButtonTag(Knife::Message::MessageTextRender *self, s32 button);
 }
+
+extern char msgCanvas_opsTable[]; // glyph drawing table of the renderer
+extern const u32 msgVoiceSoundTable[]; // sound request of each voice
 
 #endif

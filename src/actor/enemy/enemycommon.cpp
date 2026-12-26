@@ -256,7 +256,7 @@ void EmBossDropRupee(Entity *e, u8 kind, s16 offsetX, s16 offsetY) {
     if (kind > 7) {
         kind = 7;
     }
-    row = &data_020d41b0[kind * 4];
+    row = &emBossDropTable[kind * 4];
     column = Random() & 3;
     dropDirection = ((e->knockbackDirection ^ 0x10) - 3) & 0x1f;
     for (i = 0; i < 4; i++) {
@@ -286,11 +286,11 @@ void MultiEventSet(u16 *list, u8 a, u8 b, u8 c) {
                     if (e->objKind == 6) {
                         if (e->objId != 0x21) {
                             if (e->objId == 0x2d) {
-                                data_021348f8[e->timer & 3] = e->type2;
+                                multiEventTypes[e->timer & 3] = e->type2;
                             }
                         } else {
                             e->tileLo = ItemRegist(e->type);
-                            data_021348f8[e->timer & 3] = e->type;
+                            multiEventTypes[e->timer & 3] = e->type;
                         }
                     }
                 }
@@ -300,8 +300,8 @@ void MultiEventSet(u16 *list, u8 a, u8 b, u8 c) {
     } while (list[0] != 0xffff);
 }
 
-// ParseTypeBits (0x020460e8): the bit for a type code, taken from the table in data_020d42b4.
+// ParseTypeBits (0x020460e8): the bit for a type code, taken from the table in parseTypeBitsTable.
 u32 ParseTypeBits(u8 type) {
-    ParseTypeTable table = data_020d42b4;
+    ParseTypeTable table = parseTypeBitsTable;
     return table.bits[(type & 0xe0) >> 5] << (type & 0x1f);
 }

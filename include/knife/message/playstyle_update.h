@@ -11,19 +11,19 @@
 #include "game/keyread.h"
 
 
-// The two OAM entry indices per list row of playStyleSelUIView_update (rodata data_020de780): [row][selected ? 0 : 1]
+// The two OAM entry indices per list row of playStyleSelUIView_update (rodata playStyleSel_oamRowTable): [row][selected ? 0 : 1]
 typedef struct PlayStyleOamRows {
     u8 index[2][2];
 } PlayStyleOamRows;
 
-// Screen position of the cursor for each choice (rodata data_020de88c, 8 bytes per choice)
+// Screen position of the cursor for each choice (rodata playStyleSel_cursorPosTable, 8 bytes per choice)
 typedef struct PlayStyleCursorPos {
     s32 x;
     s32 y;
 } PlayStyleCursorPos;
 
-extern const PlayStyleOamRows data_020de780;
-extern const PlayStyleCursorPos data_020de88c[];
+extern const PlayStyleOamRows playStyleSel_oamRowTable;
+extern const PlayStyleCursorPos playStyleSel_cursorPosTable[];
 
 void MachiukeStart(void);
 

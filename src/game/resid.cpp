@@ -24,7 +24,7 @@ u16 GetResTranslateID(u16 id, const void *tableData, s32 count) {
     for (i = 0; i < count; i++) {
         entry = &table[i];
         if (id == entry->id) {
-            state = gameState.unk_8e;
+            state = gameState.themeNo;
             if (state == 1) {
                 return entry->value[0];
             }

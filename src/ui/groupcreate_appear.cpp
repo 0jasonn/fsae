@@ -14,7 +14,7 @@ void groupCreateUIView_viewWillApper(GroupCreateUIView *self) {
         }
         s8 *state = &data_0217d30e;
         if (*state == -1) {
-            self->unk_60 = 1;
+            self->hasConnectError = 1;
             *state = 0;
         }
         *pending = 0;
@@ -25,9 +25,9 @@ void groupCreateUIView_viewWillApper(GroupCreateUIView *self) {
         self->entryCount--;
         entry = self->entries[self->entryCount];
     }
-    self->unk_5c = 0;
-    if (self->unk_60) self->unk_5f = 7;
-    else if (entry) self->unk_5f = 1;
-    else self->unk_5f = 0;
+    self->timer = 0;
+    if (self->hasConnectError) self->state = 7;
+    else if (entry) self->state = 1;
+    else self->state = 0;
     knife_title_dialogDisp(0x83c);
 }

@@ -1,7 +1,7 @@
 #include "ui/widget/ctrl_select.h"
 
 // Refresh the second slider after the first slider's selected item changes.
-void func_020bb148(void *selfv) {
+void Ctrl_setupSliderB(void *selfv) {
     CtrlSelectObj *self = (CtrlSelectObj *)selfv;
     s32 count = 0;
     s32 reset = 0;
@@ -10,7 +10,7 @@ void func_020bb148(void *selfv) {
     if (index != -1) {
         CtrlRingItem *item = self->itemList->items + index;
         count = item->count;
-        if (count && !item->unk_00) {
+        if (count && !item->pageName) {
             reset = 1;
         }
     }

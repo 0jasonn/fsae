@@ -29,7 +29,7 @@ void Ctrl_setRowLabel(void *obj, s32 textPtr, s32 number) {
     tileSize[1] = 2;
     tilePos[0] = x;
     tilePos[1] = x;
-    func_020bbdd8(&canvas, 1, tilePos, tileSize, self->pool->source, 0);
+    TclCanvas_initObj(&canvas, 1, tilePos, tileSize, self->pool->source, 0);
     if (number != 0xffff) {
         Wstr_Snprintf(digits, 10, data_02126f94, number + 1);
         TclText_DrawBlockAligned(&canvas.drawer, 0, 0, 0x12, 0x10, 1, 0x480, digits, StepOf(&canvas));

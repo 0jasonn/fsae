@@ -76,13 +76,13 @@ s32 TextRenderer::analyzeAllTokens(const RenderTarget *newTarget) {
     countTotalLines();
     count = getNumberOfTokens();
     resetContext();
-    unk_ac = 0;
-    unk_b0 = newTarget->unk_5c;
-    unk_b4 = newTarget->unk_5e;
+    maxLineWidth = 0;
+    posX = newTarget->textStartX;
+    posY = newTarget->textStartY;
     if (count > 0) {
         for (i = 0; i < count; i++) {
-            if (lastLine != unk_a4) {
-                lastLine = unk_a4;
+            if (lastLine != currentLine) {
+                lastLine = currentLine;
                 calcCurrentLineWidth(i);
             }
             Token *token = getToken(i);

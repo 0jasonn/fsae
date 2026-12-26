@@ -32,9 +32,9 @@ u32 RecordCursor_FindActiveCatch(RecordCursor *self, RangeLookup *lookup) {
                 u32 off = offset;
                 record = base + off;
                 self->cached = *(u32 *)(record + 4);
-                self->unk_04 = *(u32 *)(base + off);
+                self->object = *(u32 *)(base + off);
             }
-            self->unk_08 = 0;
+            self->destructor = 0;
             self->result = (u32)record;
             return (u32)record;
         }

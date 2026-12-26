@@ -28,25 +28,25 @@ void RectItem_init(RectItem *item, TextItemRecord *record, const TextChunk *name
     s32 index;
     s32 i;
 
-    item->unk_00 = record->nameIndex != 0xffff ? ChunkString(names, record->nameIndex) : NULL;
+    item->pageName = record->nameIndex != 0xffff ? ChunkString(names, record->nameIndex) : NULL;
     {
         u16 title = record->titleIndex;
         u16 help = record->helpIndex;
         u16 count = record->count;
         item->count = count;
-        item->unk_04 = ChunkString(texts, title);
-        item->unk_08 = ChunkString(texts, help);
+        item->title = ChunkString(texts, title);
+        item->heading = ChunkString(texts, help);
     }
-    item->block0c = RectItem_allocPtrArray2(holder, item->count);
-    item->block10 = RectItem_allocPtrArray(holder, item->count);
+    item->subPageNames = RectItem_allocPtrArray2(holder, item->count);
+    item->subTitles = RectItem_allocPtrArray(holder, item->count);
     index = record->firstName;
     for (i = 0; i < item->count; i++) {
-        item->block0c[i] = ChunkString(names, index);
+        item->subPageNames[i] = ChunkString(names, index);
         index++;
     }
     index = record->firstText;
     for (i = 0; i < item->count; i++) {
-        item->block10[i] = ChunkString(texts, index);
+        item->subTitles[i] = ChunkString(texts, index);
         index++;
     }
 }
@@ -147,7 +147,7 @@ s32 RectSpan_loadItems(RectSpan *self, void *result, s32 holder) {
     s32 j;
 
     header = (NTFileHeader *)result;
-    if (func_020b7378(header, 0x4e544d43) == FALSE) {
+    if (NTFileHeader_check(header, 0x4e544d43) == FALSE) {
         return 0;
     }
     {

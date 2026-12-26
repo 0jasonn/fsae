@@ -19,17 +19,17 @@ void MultiSioSendDataSet(void *a) {
     manager = Knife_Comm_WirelessManager_getInstance();
     instance = KnifeApp_getInstance();
     Str_CopyWide(packet->name, saveSlots[multiSioSelect.index].str08);
-    packet->bits.b0 = subtask_getFlag(localPlayerIndex);
-    packet->bits.b2 = (saveSlots[multiSioSelect.index].word00 & 2) != 0;
-    packet->bits.b3 = (saveSlots[multiSioSelect.index].word00 & 1) != 0;
-    packet->bits.b4 = (saveSlots[multiSioSelect.index].word00 & 0x200) != 0;
-    packet->bits.b5 = (saveSlots[multiSioSelect.index].word00 & 0x400) != 0;
-    packet->bits.b6 = (saveSlots[multiSioSelect.index].word00 & 0x1000) != 0;
-    packet->bits.b7 = saveSlots[multiSioSelect.index].b05 >> 2;
-    packet->bits.b9 = saveSlots[multiSioSelect.index].b05;
-    packet->bits.b11 = saveSlots[multiSioSelect.index].b05 >> 4;
-    packet->bits.b13 = saveSlots[multiSioSelect.index].h06;
-    packet->bits.b23 = saveSlots[multiSioSelect.index].b48;
+    packet->bits.playerColor = subtask_getFlag(localPlayerIndex);
+    packet->bits.daikaitengiri = (saveSlots[multiSioSelect.index].word00 & 2) != 0;
+    packet->bits.mastersword = (saveSlots[multiSioSelect.index].word00 & 1) != 0;
+    packet->bits.kazenosinden = (saveSlots[multiSioSelect.index].word00 & 0x200) != 0;
+    packet->bits.tokinoshinden = (saveSlots[multiSioSelect.index].word00 & 0x400) != 0;
+    packet->bits.shuurenjo = (saveSlots[multiSioSelect.index].word00 & 0x1000) != 0;
+    packet->bits.moriKey = saveSlots[multiSioSelect.index].b05 >> 2;
+    packet->bits.iceKey = saveSlots[multiSioSelect.index].b05;
+    packet->bits.fireKey = saveSlots[multiSioSelect.index].b05 >> 4;
+    packet->bits.medalValue = saveSlots[multiSioSelect.index].h06;
+    packet->bits.stageProgress = saveSlots[multiSioSelect.index].b48;
     packet->bits.b30 = 0;
     packet->rupees = saveSlots[multiSioSelect.index].w18;
 

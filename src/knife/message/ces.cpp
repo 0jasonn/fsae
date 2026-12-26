@@ -34,7 +34,7 @@ u32 ICharacterEncodingScheme::getLength(const void *data, u32 size) const {
 const ICharacterEncodingScheme *getDefaultCES(Language language) {
     CESTable table;
 
-    table = data_0211b050;
+    table = cesDefaultByLanguageTable;
     if (language < 0 || language >= 10) {
         return NULL;
     }
@@ -44,12 +44,12 @@ const ICharacterEncodingScheme *getDefaultCES(Language language) {
 }
 }
 
-// Getter of the static scheme at data_021770b4 (0x0208fc6c)
+// Getter of the static scheme at cesObjectUtf16Le (0x0208fc6c)
 void *Knife_Message_getCESObject_021770b4(void) {
-    return data_021770b4;
+    return cesObjectUtf16Le;
 }
 
-// Getter of the static scheme at data_021770b8 (0x0208fc78)
+// Getter of the static scheme at cesObjectUtf32Le (0x0208fc78)
 void *Knife_Message_getCESObject_021770b8(void) {
-    return data_021770b8;
+    return cesObjectUtf32Le;
 }

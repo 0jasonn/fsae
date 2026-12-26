@@ -31,14 +31,14 @@ s32 TextRenderer::renderBGText(const RenderTarget *target) {
     screen = Knife_Message_TextRenderer_getScreenAddress(this, isBg, index, bgMode, x, y);
 
     if (kind == 0) {
-        TileMap_FillSequential(buffer, target->unk_38, target->unk_3c, target->cellX, target->cellY, width / 8, target->charOffset,
+        TileMap_FillSequential(buffer, target->widthCells, target->heightCells, target->cellX, target->cellY, width / 8, target->charOffset,
                                target->extra);
         return 1;
     } else if (kind == 1) {
-        TileMap_FillSequential8(screen, target->unk_38, target->unk_3c, width / 8, target->charOffset);
+        TileMap_FillSequential8(screen, target->widthCells, target->heightCells, width / 8, target->charOffset);
         return 1;
     } else if (kind == 2) {
-        TileMap_FillSequentialLinear((u16 *)screen, target->unk_38, target->unk_3c, width / 8, target->charOffset, target->extra);
+        TileMap_FillSequentialLinear((u16 *)screen, target->widthCells, target->heightCells, width / 8, target->charOffset, target->extra);
         return 1;
     }
     OS_Terminate();

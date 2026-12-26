@@ -32,7 +32,7 @@ void makemap_00(void) {
     for (i = 0; i < 4; i++) {
         playerWork[i].heldItem = gameState.heldItems[i];
     }
-    gameState.unk_8e = 0;
+    gameState.themeNo = 0;
     CgLoad(2);
     DataLoad(0x10);
     *(u16 *)0x05000000 = 0;
@@ -80,7 +80,7 @@ void makemap_30(void) {
     displayState.displayFlags = 0;
     randomSeed = savedRandomSeed;
     FloorInit();
-    if (gameState.unk_01 == 5) {
+    if (gameState.stageNo == 5) {
         LoadTokiWave();
     }
     AutoSet();
@@ -99,5 +99,5 @@ void makemap_30(void) {
     displayState.displayFlags = 0;
     taskSubStep = 0;
     taskStep++;
-    gameState.unk_8c = 0;
+    gameState.continueFlag = 0;
 }

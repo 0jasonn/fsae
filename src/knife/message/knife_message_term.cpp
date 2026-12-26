@@ -8,5 +8,5 @@ void Knife_Message_MessageTextRender_onTerminate(void *a) {
     Knife::Message::MessageTextRender *self = (Knife::Message::MessageTextRender *)a;
     Knife::Message::MessageSceneInfo *scene = self->sceneInfo;
 
-    if (scene->mode25 != 2 && data_0217d350[0] == 1) { scene->waitMode = 6; data_0217d350[8] = data_0217d350[0] = 2; } else scene->waitMode = 2;
+    if (scene->openMode != 2 && msgSelectState[0] == 1) { scene->waitMode = 6; msgSelectState[8] = msgSelectState[0] = 2; } else scene->waitMode = 2;
 }

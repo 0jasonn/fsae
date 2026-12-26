@@ -24,7 +24,7 @@ void TextTokenizer::onEnd(bool, bool) {
         poolUsed += 4;
         token = top - 4;
         if (token != NULL) {
-            *(void **)token = data_0211ad5c;
+            *(void **)token = Knife_Message_TerminateToken_vtable;
         }
         ok = 1;
         tokens[tokenCount] = (Token *)token;
@@ -51,7 +51,7 @@ static inline BOOL allocPlainTextToken(TextTokenizer *self, PlainTextToken **out
     self->poolUsed += 0x14;
     token = (PlainTextToken *)(top - 0x14);
     if (token != NULL) {
-        token->vtbl = data_0211ad7c;
+        token->vtbl = Knife_Message_PlainTextToken_vtable;
         token->text.clear();
         token->text.ces = 0;
         token->text.data = 0;

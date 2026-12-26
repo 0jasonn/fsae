@@ -7,7 +7,7 @@
 
 // Tama07, 0x0207f488. Runs the state table entry that func_02085294 picks.
 void Tama07(Entity *e) {
-    data_020dcf28[func_02085294()](e);
+    tama07_actions[func_02085294()](e);
 }
 
 // tama07_normal, 0x0207f4b0. Drops the link to the parent once the parent is dead, then runs the action.
@@ -17,7 +17,7 @@ void tama07_normal(Entity *e) {
             e->parent = 0;
         }
     }
-    data_020dced4[e->action](e);
+    tama07_normalActions[e->action](e);
 }
 
 // tama07_damage, 0x0207f4e8. While the contact flags are 0x83 or less the actor is caught by the contacted actor (it
@@ -50,9 +50,9 @@ void tama07_init(Entity *e) {
     e->spriteSettings.shadowType = 1;
     // the (u16) cast keeps the shifted direction in its own register
     e->animationState = (u16)(e->direction >> 3);
-    e->x.HALF.HI = e->x.HALF.HI + data_020dcf18[(u8)(e->direction >> 3) * 2];
-    e->y.HALF.HI = e->y.HALF.HI + data_020dcf18[(u8)(e->direction >> 3) * 2 + 1];
+    e->x.HALF.HI = e->x.HALF.HI + tama07_startOffsets[(u8)(e->direction >> 3) * 2];
+    e->y.HALF.HI = e->y.HALF.HI + tama07_startOffsets[(u8)(e->direction >> 3) * 2 + 1];
     e->z.HALF.HI = e->z.HALF.HI - 4;
-    e->hitbox = data_020dcec2;
+    e->hitbox = tama07_hitbox;
     InitAnimationForceUpdate(e, (u8)(e->direction >> 3));
 }

@@ -3,9 +3,9 @@
 #include "ui/widget/rect_list.h"
 #include "ui/widget/slider.h"
 
-// func_020b9d58(self, pos) (0x020b9d58): index of the first of the slider's children (step + 5) that RectObj_hitTest accepts at
+// Slider_findHitChild(self, pos) (0x020b9d58): index of the first of the slider's children (step + 5) that RectObj_hitTest accepts at
 // pos, or -1 when none does. Same loop as RectObjList_findHit. The const self matters for the order of the items load.
-s32 func_020b9d58(const Slider *self, s16 *pos) {
+s32 Slider_findHitChild(const Slider *self, s16 *pos) {
     s16 point[2];
     s16 i;
 

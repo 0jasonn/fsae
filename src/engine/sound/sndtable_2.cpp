@@ -13,7 +13,7 @@ extern "C" u32 SndTable_GetWord14(s32 index);
 u32 SndTable_GetWord14(s32 index) {
     u8 *table;
 
-    table = *(u8 **)(data_021848b0.current + 0x90);
+    table = *(u8 **)(sndArcState.current + 0x90);
     if ((u32)index >= *(u32 *)(table + 8)) {
         return 0;
     }
@@ -25,6 +25,6 @@ extern "C" void SndTable_SetWord14(s32 index, u32 value);
 void SndTable_SetWord14(s32 index, u32 value) {
     u8 *table;
 
-    table = *(u8 **)(data_021848b0.current + 0x90);
+    table = *(u8 **)(sndArcState.current + 0x90);
     *(u32 *)(table + index * 16 + 0x14) = value;
 }

@@ -32,7 +32,7 @@ void set43_init(Entity *e) {
     bg = (BG_BUFF_ *)GetBgBuffAdrs(e->layer);
     v->cellAttr = &bg->attr[MAP_CELL_INDEX(e->x.HALF.HI, e->y.HALF.HI)];
     v->limit = (e->type >> 4) & 3;
-    e->speed = data_020dab6c[v->limit];
+    e->speed = set43_speeds[v->limit];
     if ((e->type & 8) == 0) {
         e->action = 2;
     } else {

@@ -15,7 +15,7 @@
 void Tama11(Entity *e) {
     Entity *parent;
 
-    data_020dcfd4[e->action](e);
+    tama11_actions[e->action](e);
     parent = e->parent;
     if (parent == NULL || e->health == 0) {
         return;

@@ -402,7 +402,7 @@ void em30_type3(Entity *e) {
         e->groundFxOffsetY = 8;
         e->drawFlags.shadowMode = 3;
         e->statusFlags |= 0x80;
-        e->hitbox = data_020d34da;
+        e->hitbox = em30_type3Hitbox;
         InitAnimationForceUpdate(e, 6);
     }
     e->spriteSettings.oamPriority = 1;
@@ -562,7 +562,7 @@ void damageCheck(Entity *e) {
         e->parent->health = 0;
     }
     e->knockbackDirection = 0;
-    EmBossDropRupee(e, W(e)->unk_74[0]++, 0, 8);
+    EmBossDropRupee(e, W(e)->bossDropCount[0]++, 0, 8);
     EnqueueSFX(0x2d);
 }
 

@@ -25,7 +25,7 @@ void fileSelUIViewCtrl_update(FileSelUIViewCtrl *self) {
         *(s32 *)(((u8 *)&screenResources) + i * 8 + 0x3000 + 0xd8) = o->pos.x >> 12;
         *(s32 *)(((u8 *)&screenResources) + i * 8 + 0x3000 + 0xdc) = o->pos.y >> 12;
     }
-    for (i = 0; i < self->unk_253c; i++) {
+    for (i = 0; i < self->uiObjectCount; i++) {
         UIObject_update(&self->uiObjects[i]);
     }
 }

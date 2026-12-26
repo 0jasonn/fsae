@@ -57,7 +57,7 @@ typedef struct PaneBase {
     u16 childCapacity;        // 0x1a
     u8 flag1c;                // 0x1c
     u8 unk_1d[1];
-    u16 id1e;                 // 0x1e: Window only
+    u16 fillColor;                 // 0x1e: Window only
 } PaneBase;
 
 struct Pane : PaneBase {

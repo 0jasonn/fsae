@@ -78,7 +78,7 @@ extern "C" void *RectObjLink_init(RectObjF *self);
 void *RectObjLink_init(RectObjF *self) {
     RectObj_init(self);
     self->vtable = data_02126d48;
-    self->unk_14 = -1;
+    self->slotIndex = -1;
     return self;
 }
 
@@ -87,7 +87,7 @@ extern "C" void *RectObjLink_initCopy(RectObjF *self);
 void *RectObjLink_initCopy(RectObjF *self) {
     RectObj_init(self);
     self->vtable = data_02126d48;
-    self->unk_14 = -1;
+    self->slotIndex = -1;
     return self;
 }
 
@@ -99,7 +99,7 @@ void RectObjLink_setGeometry(RectObjF *self, s16 *pos, s16 *size, s32 value) {
     self->offsetY = pos[1];
     self->sizeX = size[0];
     self->sizeY = size[1];
-    self->unk_14 = value;
+    self->slotIndex = value;
 }
 
 // RectObjLink_updateAndCall(self, owner, pos) (0x020b7fa0, provisional name): when RectObj_updateBoundsCheck is TRUE,
@@ -113,5 +113,5 @@ void RectObjLink_updateAndCall(RectObjF *self, void **owner, s16 *pos) {
     if (RectObj_updateBoundsCheck(self, point) == FALSE) {
         return;
     }
-    RectBufTable_setup(*owner, self->unk_14, self->boundX << 12, self->boundY << 12);
+    RectBufTable_setup(*owner, self->slotIndex, self->boundX << 12, self->boundY << 12);
 }

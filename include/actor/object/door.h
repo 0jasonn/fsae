@@ -20,7 +20,7 @@ typedef struct SrchEntry {
     u16 fourth;
 } SrchEntry;
 
-extern const SrchEntry data_020d9324[]; // cells to look for, per kind
+extern const SrchEntry door_searchCellKinds[]; // cells to look for, per kind
 
 void srchDoor(Entity *e);   // 0x02061d0c
 BOOL DoorTypeCheck(Entity *e);

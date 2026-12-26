@@ -30,11 +30,11 @@ typedef struct SselObjTable {
     /* 01 */ u8 tutorialActive; // nonzero while the tutorial save dialog runs
     /* 02 */ u8 tutorialTimer; // frames left before the tutorial save dialog closes
     /* 03 */ u8 unk_03[5];
-    /* 08 */ Entity *unk_08;
+    /* 08 */ Entity *cursor;
     /* 0c */ Entity *unk_0c;
-    /* 10 */ s32 unk_10;
+    /* 10 */ s32 charScrDelay;
     /* 14 */ Entity *pleaseWait;
-    /* 18 */ u32 unk_18;
+    /* 18 */ u32 shakeTimer;
     /* 1c */ Entity *unk_1c;
     /* 20 */ u32 loadFlags; // bit 0: the character graphics pointers are set up
 } SselObjTable;
@@ -51,29 +51,28 @@ typedef struct SselScrollPair {
 } SselScrollPair;
 extern const SselScrollPair data_020dc67c[5];
 
-extern const u8 data_020dc704[];
-extern const EntityFunc data_020dca78[];
-extern const EntityFunc data_020dca60[];
-extern const u8 data_020dca68[];
-extern const u8 data_020dca70[];
-extern const u8 data_020dcad9[];
-extern const u8 data_020dcad0[];
-extern const u16 data_020dcac8[];
-extern const u8 data_020dcb08[];
-extern const u8 data_020dcb00[];
-extern const u8 data_020dcab4[];
-extern const EntityFunc data_020dcaec[];
+extern const u8 sword_swingSoundIds[];
+extern const EntityFunc tama0a_type1Actions[];
+extern const EntityFunc tama0a_type0Actions[];
+extern const u8 tama0a_type0Hitbox[];
+extern const u8 tama0d_dropItems[];
+extern const u8 tama0d_hitbox[];
+extern const u16 tama0d_speeds[];
+extern const u8 tama0e_hitbox[];
+extern const u8 tama0e_dropItems[];
+extern const u8 tama0c_hitbox[];
+extern const EntityFunc tama0d_actions[];
 void func_0208b628(Entity *e);
 void SKemuriSet(Entity *e);
 extern u8 data_0212ceb4[];
 extern u8 data_0212cebf[];
-extern const u8 data_020dc707[];
+extern const u8 sword_swingSoundWeights[];
 void tama00_hajikiInit(Entity *e);
 void tama04_hajikiInit(Entity *e);
 extern "C" void kabutowari(Entity *e); // 0x0207b400, src/actor/object/kabuto_2.cpp (plain symbol)
 u8 GetRandomTakara(u8 **list, u8 type);
 void set_takara2(u8 kind, u16 value, Entity *e);
-extern const EntityFunc data_020dc71c[]; // sword action table, indexed by e->action
+extern const EntityFunc sword_actions[]; // sword action table, indexed by e->action
 #include "engine/palette_buff.h"
 #include "engine/effect_state.h"
 #include "engine/com_work.h"
@@ -96,13 +95,12 @@ extern const u32 data_021167c4[]; // pairs of (source, size) for the character g
 
 #include "game/takara.h" // TakaraEntry
 typedef void (*TakaraHandler)(TakaraEntry *entry, Entity *e, u16 id);
-extern TakaraEntry data_02134c30[32];
-extern const TakaraHandler data_02116800[];
+extern const TakaraHandler takara_openHandlers[];
 extern const u32 flagBits[];
-extern u32 data_0213491c;
-extern u8 *data_02117a68[];
-extern u8 *data_02117a48[];
-extern u8 *data_02117a28[];
+extern u32 takara_openedBits;
+extern u8 *takara_kindLists[];
+extern u8 *takara_kindListsFlag[];
+extern u8 *takara_kindLists2[];
 extern u32 data_0212c54c;
 extern s32 data_0212c7d4[];
 extern u8 data_02117b20[];

@@ -51,7 +51,7 @@ void draw_radar_player_pos(s32 player, s32 x, s32 y, s32 slot, bool isLocal) {
     ComPacket *rec;
 
     rec = &comWork.recv[player];
-    color = rec->bits.b0;
+    color = rec->bits.playerColor;
     if (slot >= 0) {
         ringWork = (RadarWork **)&subTaskWork;
         shape = (GXOamShape)0x80000000;

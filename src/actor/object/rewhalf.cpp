@@ -7,11 +7,11 @@ void rewHalf(Entity *e) {
     const u16 *list;
     int cell;
 
-    if (gameState.unk_01 == 6) {
-        list = rewHalfListsBgm[bgmIndexTable[gameState.unk_01][gameState.unk_48].frame->roomNo]
+    if (gameState.stageNo == 6) {
+        list = rewHalfListsBgm[bgmIndexTable[gameState.stageNo][gameState.floorNo].frame->roomNo]
                + (VS(e)->listSet * 0x18 + (e->type2 & 3) * 6);
     } else {
-        list = rewHalfListsPick[gameState.unk_01] + (VS(e)->listSet * 0x18 + (e->type2 & 3) * 6);
+        list = rewHalfListsPick[gameState.stageNo] + (VS(e)->listSet * 0x18 + (e->type2 & 3) * 6);
     }
     cell = VS(e)->cellA;
     switch (e->type2 & 3) {

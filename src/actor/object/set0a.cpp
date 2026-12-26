@@ -12,7 +12,7 @@
 //   0x02057d58 set0a_moveset
 //   0x02057dec set0a_setenemy
 
-extern const EntityFunc data_020d8794[];
+extern const EntityFunc set0a_actions[];
 extern u8 encntSharedState;
 
 void Set0a(Entity *e) {
@@ -20,7 +20,7 @@ void Set0a(Entity *e) {
         PutObjWork(e);
         return;
     }
-    data_020d8794[e->action](e);
+    set0a_actions[e->action](e);
 }
 
 void set0a_init(Entity *e) {
@@ -39,7 +39,7 @@ void set0a_wait(Entity *e) {
     set0a_moveset(e);
 }
 
-extern const u8 data_020d87a0[];
+extern const u8 set0a_kindBits[];
 
 void set0a_move(Entity *e) {
     UpdateAnimationSingleFrame(e);
@@ -69,7 +69,7 @@ void set0a_moveset(Entity *e) {
             e->spriteSettings.draw = 1;
         }
     }
-    if (ReadBit(data_020d87a0, VARS(SetVars, e)->setKind)) {
+    if (ReadBit(set0a_kindBits, VARS(SetVars, e)->setKind)) {
         e->subtimer = 1;
         e->tileLo = 0xf4;
         e->spriteSettings.palette = 1;

@@ -8,8 +8,8 @@
 // +0x3b) holds the frame flags.
 void Knife_Message_selectionDialog_clearFrame(void *a) {
     KnifeSelectDialog *self = (KnifeSelectDialog *)a;
-    s16 cols = ScaleSize(self->unk_70, self->timer);
-    s16 rows = ScaleSize(self->unk_72, self->timer);
+    s16 cols = ScaleSize(self->widthCells, self->timer);
+    s16 rows = ScaleSize(self->heightCells, self->timer);
     u16 *tiles;
 
     if (cols < 3) {
@@ -22,7 +22,7 @@ void Knife_Message_selectionDialog_clearFrame(void *a) {
     if (self->msgScrn[0x13] & 0x10) {
         tiles += (12 - HalfCells(rows)) * 32;
     } else {
-        tiles += ((self->unk_72 - rows) / 2) * 32;
+        tiles += ((self->heightCells - rows) / 2) * 32;
     }
     if (self->msgScrn[0x13] & 0x01) {
         cols = (s16)((cols + 1) & 0xfe);

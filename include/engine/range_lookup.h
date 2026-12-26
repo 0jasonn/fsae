@@ -6,8 +6,8 @@
 // Entry of a sorted range table (same layout as RangeEntry in src/engine/range_table.cpp).
 typedef struct RangeEntry {
     u32 start;
-    u32 lenFlags;      // bit 0 is a flag: the data follows the entry when set, otherwise it is at unk_08
-    u8 *unk_08;
+    u32 lenFlags;      // bit 0 is a flag: the data follows the entry when set, otherwise it is at data
+    u8 *data;
 } RangeEntry;
 
 // Lookup record filled by RangeLookup_Resolve. The caller presets table and tableEnd.

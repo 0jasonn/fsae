@@ -51,10 +51,10 @@ typedef struct CtrlScrollObj {
     /* 5c */ CtrlPanel *listPane;
     /* 60 */ CtrlPanel *sidePane;
     /* 64 */ u8 unk_64[0x68 - 0x64];
-    /* 68 */ void *timer68;
-    /* 6c */ void *timer6c;
-    /* 70 */ void *timer70;
-    /* 74 */ void *timer74;
+    /* 68 */ void *closeButton;
+    /* 6c */ void *listButton;
+    /* 70 */ void *prevButton;
+    /* 74 */ void *nextButton;
     /* 78 */ u8 unk_78[0x88 - 0x78];
     /* 88 */ CtrlPanel *cursor;
     /* 8c */ u8 unk_8c[0x9a - 0x8c];
@@ -78,7 +78,7 @@ void Ctrl_updateScroll(CtrlScrollObj *self);
 void Ctrl_setStateValue(void *self);
 void RectObjList_countDown(void *list);
 CtrlItemEntry Ctrl_getItemEntry(void *list, s16 index);
-s32 func_020b9df0(CtrlPanel *slider, CtrlItemEntry (*getter)(void *, s16), void *itemList);
+s32 Ctrl_stepListScroll(CtrlPanel *slider, CtrlItemEntry (*getter)(void *, s16), void *itemList);
 void Ctrl_drawListRow(CtrlPanel *slider, const CtrlItemEntry &entry, s32 index);
 }
 

@@ -21,7 +21,7 @@ void set6b_setenemy(Entity *e, u8 index) {
     Entity *obj;
     s32 slot;
 
-    slot = func_02084634(VARS(Vars_Set09, e)->unk_64);
+    slot = func_02084634(VARS(Vars_Set09, e)->usedSlotBits);
     obj = GetObjWork();
     if (obj == NULL) {
         return;
@@ -39,5 +39,5 @@ void set6b_setenemy(Entity *e, u8 index) {
     obj->objId = 0x0a;
     obj->subtimer = index;
     VARS(Vars_Set09, e)->spawnCount = VARS(Vars_Set09, e)->spawnCount + 1;
-    VARS(Vars_Set09, e)->unk_64 = VARS(Vars_Set09, e)->unk_64 | (u16)flagBits[slot];
+    VARS(Vars_Set09, e)->usedSlotBits = VARS(Vars_Set09, e)->usedSlotBits | (u16)flagBits[slot];
 }

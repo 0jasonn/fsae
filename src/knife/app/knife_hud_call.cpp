@@ -72,13 +72,13 @@ void Knife_Hud_HudManager_updateCall(Knife::Hud::HudManager *self, s32 mode) {
             effect = (GXOamEffect)0x200;
             y -= 4;
         } else {
-            effect = data_020de04c[dir].part[0].effect;
-            x += data_020ddcb8[dir].x;
-            y += data_020ddcb8[dir].y;
+            effect = knifeHud_callArrowTable[dir].part[0].effect;
+            x += knifeHud_arrowOffsetTable[dir].x;
+            y += knifeHud_arrowOffsetTable[dir].y;
         }
         if (frameCounter.playersBoundPrev == 0 && frameCounter.pauseRequest == 0) {
             s32 frame = blink * 2;
-            arrow = &data_020de04c[dir];
+            arrow = &knifeHud_callArrowTable[dir];
             G2_SetOBJAttr(entry0, x + arrow->part[0].dx, y + arrow->part[0].dy, 1, GX_OAM_MODE_NORMAL, 0,
                           effect, arrow->part[0].shape, GX_OAM_COLORMODE_16,
                           arrow->part[0].charName, 7, 0);
@@ -106,33 +106,33 @@ void Knife_Hud_HudManager_updateGameOver(Knife::Hud::HudManager *self, s32 mode)
     GXOamAttr *oam;
     s32 counter;
 
-    if (v->state170 == 2) {
+    if (v->gameOverState == 2) {
         type = self->getGameOverCharDataType(
             (Knife::Message::Language)KnifeApp_getCurrentLanguage(KnifeApp_getInstance()));
-        for (i = 0; v->records[i].unk_00 >= 0; i++) {
+        for (i = 0; v->records[i].glyphNo >= 0; i++) {
             GXOamAttr *entry = &((GXOamAttr *)(objAffineSet + mode * 0x400))[i];
-            s32 y = v->records[i].unk_08 / 0x1000 + 0x20;
-            s32 glyph = v->records[i].unk_00;
-            G2_SetOBJAttr(entry, v->records[i].unk_04 / 0x1000, y, 1, GX_OAM_MODE_NORMAL, 0, (GXOamEffect)0,
-                          (GXOamShape)data_020ddecc[type].entry[glyph].unk_08, GX_OAM_COLORMODE_16,
-                          data_020ddecc[type].entry[glyph].unk_04 + 0x180, 0, 0);
-            if (v->records[i].unk_10 > 0) {
-                v->records[i].unk_10--;
+            s32 y = v->records[i].y / 0x1000 + 0x20;
+            s32 glyph = v->records[i].glyphNo;
+            G2_SetOBJAttr(entry, v->records[i].x / 0x1000, y, 1, GX_OAM_MODE_NORMAL, 0, (GXOamEffect)0,
+                          (GXOamShape)knifeHud_bannerGlyphTable[type].entry[glyph].shape, GX_OAM_COLORMODE_16,
+                          knifeHud_bannerGlyphTable[type].entry[glyph].charName + 0x180, 0, 0);
+            if (v->records[i].delayTimer > 0) {
+                v->records[i].delayTimer--;
             } else {
-                v->records[i].unk_08 += v->records[i].unk_0c;
-                v->records[i].unk_0c += 0x19a;
-                if (v->records[i].unk_08 > 0) {
-                    v->records[i].unk_08 = -v->records[i].unk_08;
-                    v->records[i].unk_0c = FX_Mul(v->records[i].unk_0c, -0xa66);
-                    if ((v->records[i].unk_0c < 0 ? -v->records[i].unk_0c : v->records[i].unk_0c) < 0x1000) {
-                        v->records[i].unk_08 = 0;
-                        v->records[i].unk_0c = 0;
+                v->records[i].y += v->records[i].speedY;
+                v->records[i].speedY += 0x19a;
+                if (v->records[i].y > 0) {
+                    v->records[i].y = -v->records[i].y;
+                    v->records[i].speedY = FX_Mul(v->records[i].speedY, -0xa66);
+                    if ((v->records[i].speedY < 0 ? -v->records[i].speedY : v->records[i].speedY) < 0x1000) {
+                        v->records[i].y = 0;
+                        v->records[i].speedY = 0;
                     }
                 }
             }
         }
-    } else if (v->state170 == 3) {
-        counter = v->unk_174;
+    } else if (v->gameOverState == 3) {
+        counter = v->gameOverTimer;
         oam = (GXOamAttr *)(objAffineSet + mode * 0x400);
         G2_SetOBJAttr(&oam[16], 0xe0, 0x94, 1, GX_OAM_MODE_NORMAL, 0, (GXOamEffect)0, (GXOamShape)0x40000000,
                       GX_OAM_COLORMODE_16, 0x200, 5, 0);
@@ -140,7 +140,7 @@ void Knife_Hud_HudManager_updateGameOver(Knife::Hud::HudManager *self, s32 mode)
                       (GXOamShape)0x80004000, GX_OAM_COLORMODE_16, 0x204, 5, 0);
         G2_SetOBJAttr(&oam[18], 0xdf, 0xb3, 1, GX_OAM_MODE_NORMAL, 0, (GXOamEffect)0, (GXOamShape)0x40004000,
                       GX_OAM_COLORMODE_16, 0x20c, 5, 0);
-        v->unk_174 = (counter + 1) % 30;
+        v->gameOverTimer = (counter + 1) % 30;
     }
     CgPalletSet((u16 *)KnifeApp_getZeldaResource_08ddcc(KnifeApp_getInstance(), 0x36), 0x10, 1);
     CgPalletSet((u16 *)KnifeApp_getZeldaResource_08ddcc(KnifeApp_getInstance(), 0x5f), 0x15, 1);

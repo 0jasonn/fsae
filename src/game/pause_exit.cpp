@@ -79,7 +79,7 @@ void pause_return(void) {
     if (blendRequest.blendEnabled != 0) {
         return;
     }
-    if (gameState.unk_01 == 5) {
+    if (gameState.stageNo == 5) {
         UnlockTokiWave();
     }
     DispReset();
@@ -111,7 +111,7 @@ void pause_return_to_title(void) {
             return;
         }
         one = 1;
-        pauseState.unk_0f = one;
+        pauseState.closingLink = one;
         switch (state) {
         case 0:
             break;
@@ -132,7 +132,7 @@ void pause_return_to_title(void) {
             return;
         }
     }
-    if (gameState.unk_01 == 5) {
+    if (gameState.stageNo == 5) {
         UnlockTokiWave();
     }
     ObjWorkPoolClear();
@@ -141,7 +141,7 @@ void pause_return_to_title(void) {
     TelopInitialize();
     ComInitState();
     commClosing = 0;
-    if (pauseState.unk_0f == 0) {
+    if (pauseState.closingLink == 0) {
         Task_Chain(7);
         subTask_game_start_reload();
         ChangeSubTask(3);
@@ -178,7 +178,7 @@ void pause_retry(void) {
     MessageInitialize();
     TelopInitialize();
     MemClearFast(&pauseState, sizeof(pauseState));
-    gameState.unk_8c = 1;
+    gameState.continueFlag = 1;
     objActionsFrozen = 1;
     data_0212c520 = 1;
     taskStep = 1;

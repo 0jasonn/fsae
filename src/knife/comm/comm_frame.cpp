@@ -102,7 +102,7 @@ void CommFrameUpdate(void) {
             packet->keySlot = data_0212c538;
             packet->keys = 0;
         }
-        packet->bits.b0 = subtask_getFlag(1);
+        packet->bits.playerColor = subtask_getFlag(1);
     }
     comWork.next.keySlot = data_0212c538;
     data_0212c538++;

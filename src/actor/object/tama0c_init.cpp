@@ -10,7 +10,7 @@ void tama0c_init(Entity *e) {
     e->spriteSettings.draw = 1;
     e->groundFxOffsetY = 4;
     e->z.HALF.HI = -0x3c;
-    e->hitbox = data_020dcab4;
+    e->hitbox = tama0c_hitbox;
     e->layer = 0x4000;
     e->tileLo = 0x80;
     InitAnimationForceUpdate(e, 7);

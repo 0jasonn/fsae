@@ -90,7 +90,7 @@ void multiplay_main(void) {
         if ((frameCounter.frame & 0xff) == 0) {
             CalcItemLevel();
         }
-        gameState.unk_6f = 0;
+        gameState.warpPlayerMask = 0;
         frameCounter.frame++;
         Encounter();
         objMoveFunc();
@@ -113,7 +113,7 @@ void multiplay_main(void) {
             taskSubStep = 0;
             objActionsFrozen = 1;
             frameCounter.timer = 0xb4;
-            if (gameState.unk_01 == 5) {
+            if (gameState.stageNo == 5) {
                 UnlockTokiWave();
             }
             return;
@@ -125,7 +125,7 @@ void multiplay_main(void) {
             SoundReq(0x80040000);
             SoundInit();
             cockpitState.mode = 2;
-            gameState.unk_6e = 2;
+            gameState.clearState = 2;
             data_0212c520 = 1;
             taskStep++;
             taskSubStep = 0;
@@ -153,7 +153,7 @@ BOOL warp_check(void) {
         }
         return FALSE;
     }
-    return (ComGetStatus() & 0xf) == gameState.unk_6f;
+    return (ComGetStatus() & 0xf) == gameState.warpPlayerMask;
 }
 
 void time_bonus(void) {
@@ -248,7 +248,7 @@ void multiplay_warp(void) {
         if (frameCounter.timer-- == 0) {
             bonus = get_time_bonus();
             frameCounter.timer = 0x3c;
-            gameState.unk_24 |= 0x80;
+            gameState.rupeeBonusFlags |= 0x80;
             if (KnifeApp_isWirelessMode(KnifeApp_getInstance())) {
                 for (i = 0; i < gameState.playerCount; i++) {
                     AddRupee(playerWork[i].entity, (s16)bonus);
@@ -256,16 +256,16 @@ void multiplay_warp(void) {
             } else {
                 AddRupee(playerWork[0].entity, (s16)bonus);
             }
-            gameState.unk_24 &= 0x7f;
+            gameState.rupeeBonusFlags &= 0x7f;
             if (KnifeApp_isWirelessMode(KnifeApp_getInstance())) {
                 if (gameState.active != 0 && gameState.phaseFlags == 0x4f) {
                     GetSetWork(0x51, 0, 0);
                 } else if (gameState.difficulty == 2 && gameState.phaseTimer < 0xb) {
                     GetSetWork(0x51, 0, 0);
-                } else if (gameState.periodicFlag == 0 && gameState.active == 0 && gameState.unk_01 != 5
-                           && gameState.unk_01 != 6) {
+                } else if (gameState.periodicFlag == 0 && gameState.active == 0 && gameState.stageNo != 5
+                           && gameState.stageNo != 6) {
                     GetSetWork(0x51, 0, 0);
-                } else if ((u8)(gameState.unk_01 + 0xfb) <= 1 && gameState.phaseTimer < 2) {
+                } else if ((u8)(gameState.stageNo + 0xfb) <= 1 && gameState.phaseTimer < 2) {
                     GetSetWork(0x51, 0, 0);
                 }
             }
@@ -274,15 +274,15 @@ void multiplay_warp(void) {
         break;
     case 3:
         if (frameCounter.timer-- == 0) {
-            gameState.unk_6e = 3;
+            gameState.clearState = 3;
             taskSubStep++;
-            if (gameState.unk_01 == 5) {
+            if (gameState.stageNo == 5) {
                 UnlockTokiWave();
             }
         }
         break;
     case 4:
-        if (gameState.unk_6e == 4) {
+        if (gameState.clearState == 4) {
             SoundReq(0x1a);
             for (i = 0; i < gameState.playerCount; i++) {
                 if (playerWork[i].entity != NULL) {
@@ -294,7 +294,7 @@ void multiplay_warp(void) {
         break;
     case 5:
         if (blendRequest.blendEnabled == 0) {
-            gameState.unk_6e = 5;
+            gameState.clearState = 5;
             FadeSet(1, 8);
             taskSubStep++;
         }
@@ -302,7 +302,7 @@ void multiplay_warp(void) {
     case 6:
         next = 6;
         if (blendRequest.blendEnabled == 0) {
-            gameState.unk_20 += gameState.frameCount;
+            gameState.totalFrameCount += gameState.frameCount;
             if (gameState.phaseFlags == 0x80) {
                 next = 5;
                 Task_Chain(next);
@@ -314,8 +314,8 @@ void multiplay_warp(void) {
                 if (gameState.gameMode == 2 || gameState.active != 0) {
                     Task_Chain(6);
                     next = 5;
-                } else if (gameState.unk_01 >= 5) {
-                    if ((u8)(gameState.unk_01 + 0xfb) <= 1) {
+                } else if (gameState.stageNo >= 5) {
+                    if ((u8)(gameState.stageNo + 0xfb) <= 1) {
                         ClearNewStageUpdate();
                         Task_Chain(next);
                         next = 5;

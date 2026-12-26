@@ -30,12 +30,12 @@ namespace Message {
 
 // MessageTextRender::setField35 (0x020a0564): stores the byte at +0x35
 void MessageTextRender::setField35(u8 value) {
-    field35 = value;
+    glyphOffsetY = value;
 }
 
 // MessageTextRender::setField34 (0x020a056c): stores the byte at +0x34
 void MessageTextRender::setField34(u8 value) {
-    field34 = value;
+    lineHeight = value;
 }
 
 }
@@ -56,9 +56,9 @@ typedef struct MessageTextRenderFields {
     u8 canvas[0x10];   // 0x0c: the text canvas
     u8 unk_1c[0x24 - 0x1c];
     void *canvasRef;   // 0x24: points at the canvas
-    void *field20;     // 0x28: field 20 of the application
-    s32 unk_2c;        // 0x2c: set to 1 here
-    s32 unk_30;        // 0x30: set to 1 here
+    void *font;     // 0x28: field 20 of the application
+    s32 charSpacing;        // 0x2c: set to 1 here
+    s32 lineSpacing;        // 0x30: set to 1 here
 } MessageTextRenderFields;
 
 // MessageTextRender::initWithCanvas(void*, void*, unsigned short, unsigned long, unsigned long, unsigned long, unsigned long)
@@ -67,10 +67,10 @@ void Knife_Message_MessageTextRender_initWithCanvas(void *a, void *bits, void *b
     MessageTextRenderFields *self = (MessageTextRenderFields *)a;
 
     Record_InitTable(self->canvas, bits, width >> 3, height >> 3, 4);
-    self->field20 = KnifeApp_getField20Address(KnifeApp_getInstance());
+    self->font = KnifeApp_getField20Address(KnifeApp_getInstance());
     self->canvasRef = self->canvas;
-    self->unk_2c = 1;
-    self->unk_30 = 1;
+    self->charSpacing = 1;
+    self->lineSpacing = 1;
     TileMap_FillSequential(buffer, width >> 3, height >> 3, x >> 3, y >> 3, 0x20, palette & 0x3ff, 0);
     self->buffer = buffer;
     self->offsetX = 0;
@@ -85,12 +85,12 @@ namespace Message {
 
 // MessageTextRender::clearField36 (0x020a0624): clears the byte at +0x36
 void MessageTextRender::clearField36(void) {
-    field36 = 0;
+    textDrawn = 0;
 }
 
 // MessageTextRender::getField36 (0x020a0630): reads the byte at +0x36
 u8 MessageTextRender::getField36(void) const {
-    return field36;
+    return textDrawn;
 }
 
 // MessageTextRender::setSceneInfo (0x020a0638): stores the scene block pointer at +0x38

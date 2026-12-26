@@ -16,11 +16,11 @@ typedef struct Vars_Set3d {
     /* 68 */ u32 waitCount;
     /* 6c */ u32 stalkTimer;  // 0x5a when the stalking body reaches its player (set3d_stalk)
     /* 70 */ u8 unk_70[4];
-    /* 74 */ u8 unk_74;
-    /* 75 */ u8 unk_75;
+    /* 74 */ u8 rupeeDropCount;
+    /* 75 */ u8 shortDropCount;
 } Vars_Set3d;
 
-extern const u8 data_02115864[]; // hitbox of the hunting body
+extern const u8 set3d_hitbox[]; // hitbox of the hunting body
 
 void set3d_init(Entity *e); // 0x0205cfac
 

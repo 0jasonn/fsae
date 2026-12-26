@@ -8,17 +8,17 @@
 // Tama00 actor family. Address -> name (original names from symbols.txt):
 //   0x0207c7c8 Tama00, 0x0207c7f0 tama00_normal, 0x0207c80c tama00_damage
 
-extern const EntityFunc data_020dc9c4[]; // Tama00 action table (indexed by the value of func_02085294)
-extern const EntityFunc data_020dc970[]; // tama00_normal action table, indexed by e->action
+extern const EntityFunc tama00_actions[]; // Tama00 action table (indexed by the value of func_02085294)
+extern const EntityFunc tama00_normalActions[]; // tama00_normal action table, indexed by e->action
 
 // Tama00, 0x0207c7c8. Runs the state of the kind returned by func_02085294.
 void Tama00(Entity *e) {
-    data_020dc9c4[func_02085294()](e);
+    tama00_actions[func_02085294()](e);
 }
 
 // tama00_normal, 0x0207c7f0. Runs the current action.
 void tama00_normal(Entity *e) {
-    data_020dc970[e->action](e);
+    tama00_normalActions[e->action](e);
 }
 
 // tama00_damage, 0x0207c80c. Removes the object when it is marked as dead (contact flag 0x80), otherwise starts the
@@ -32,7 +32,7 @@ void tama00_damage(Entity *e) {
     tama00_hajikiInit(e);
 }
 
-extern const u8 data_020dc968[]; // hitbox of the tama00 actor
+extern const u8 tama00_hitbox[]; // hitbox of the tama00 actor
 
 // Tama00 projectile, init. Address -> name:
 //   0x0207c834 tama00_init (original name)
@@ -55,7 +55,7 @@ void tama00_init(Entity *e) {
     e->groundFxOffsetY = 2;
     e->animIndex = 0;
     *(u32 *)&e->spriteSettings = newSettings;
-    e->hitbox = data_020dc968;
+    e->hitbox = tama00_hitbox;
     anim = (u8)(anim >> 4);
     InitAnimationForceUpdate(e, anim);
 }

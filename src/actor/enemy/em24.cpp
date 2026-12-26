@@ -17,7 +17,7 @@ void fuwafuwa(Entity *e) {
 }
 
 void Em24(Entity *e) {
-    EnemyFunctionHandler(e, em24_initStateTable);
+    EnemyFunctionHandler(e, em24_actions);
     swordset(e);
 }
 
@@ -35,7 +35,7 @@ void em24_damage(Entity *e) {
         e->action = 3;
         charset(e, 0xc);
     }
-    GenericKnockback(e, em24_initStateTable);
+    GenericKnockback(e, em24_actions);
 }
 
 void em24_init(Entity *e) {
@@ -238,7 +238,7 @@ void em24_kemuriSet(Entity *e) {
 }
 
 void Em25(Entity *e) {
-    EnemyFunctionHandler(e, em24_stateTable);
+    EnemyFunctionHandler(e, em25_actions);
 }
 
 void em25_normal(Entity *e) {
@@ -250,5 +250,5 @@ void em25_damage(Entity *e) {
         e->action = 3;
         charset(e, 0xc);
     }
-    GenericKnockback(e, em24_stateTable);
+    GenericKnockback(e, em25_actions);
 }

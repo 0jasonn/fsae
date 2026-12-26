@@ -24,8 +24,8 @@ void Menu_Init(MenuWork *menu) {
     value = RectSpan_create(&ref);
     *(s32 *)((u8 *)menu + 0x348) = value;
     RectSpan_callAndMore(value, data_02127178, (u8 *)menu + 0x40500, &ref);
-    Ctrl_setItemList(menu->unk_358, *(s32 *)((u8 *)menu + 0x348));
-    if (Ctrl_getSliderIndexA(menu->unk_358) != -1) {
+    Ctrl_setItemList(menu->listCtrl, *(s32 *)((u8 *)menu + 0x348));
+    if (Ctrl_getSliderIndexA(menu->listCtrl) != -1) {
         Menu_SetCursorPos(menu);
     } else {
         Menu_Begin(menu);

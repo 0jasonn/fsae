@@ -36,19 +36,19 @@ static inline void setRowVisible(u8 index, u8 visible) {
 }
 
 static inline void pushPosY(ModeSelUIView *self, s32 y) {
-    self->savedPosY[self->unk_30++] = y;
+    self->savedPosY[self->savedPosYCount++] = y;
 }
 
 s32 modeSelUIView_updateCopy(void *selfPtr) {
     ModeSelUIView *self = (ModeSelUIView *)selfPtr;
     ModeSelIndexTable rows = data_020de7a8;
-    s8 oldChoice = self->unk_5b;
+    s8 oldChoice = self->cursor;
     s32 i;
     s32 count;
 
-    switch (self->unk_5d) {
+    switch (self->step) {
     case 0:
-        ((FileSelUIView *)self->base.parent)->flag42 = 1;
+        ((FileSelUIView *)self->base.parent)->isListHidden = 1;
         pushPosY(self, CTRL->uiObjects[55].pos.y);
         pushPosY(self, CTRL->uiObjects[56].pos.y);
         CTRL->uiObjects[30].unk_02[1] = 1;
@@ -59,7 +59,7 @@ s32 modeSelUIView_updateCopy(void *selfPtr) {
                          sPanelMoveFrames, ANIMATION_CURVE_EASE_OUT);
         UIObject_movePos(&fileSelListPanel, sListPanelPos[0] << 12, sListPanelPos[1] << 12,
                          sPanelMoveFrames, ANIMATION_CURVE_EASE_OUT);
-        self->unk_5b = 0;
+        self->cursor = 0;
         self->fileCount = 3 - fsFileCount();
         for (i = 0, count = 0; i < 3; i++) {
             if (fsFileCheck((u8)i) == 0) {
@@ -71,19 +71,19 @@ s32 modeSelUIView_updateCopy(void *selfPtr) {
                 count++;
             }
         }
-        self->unk_5d = 5;
+        self->step = 5;
         knife_title_dialogDisp(0x836);
         modeSelUIView_setupTextRender(self);
-        self->unk_5f = 1;
+        self->needsRedraw = 1;
         break;
     case 5:
         if (UIObject_getDurationRatio(&data_0217f57c) == 0x1000) {
             switch (keysPressed) {
             case 0x40:
-                self->unk_5b--;
+                self->cursor--;
                 break;
             case 0x80:
-                self->unk_5b++;
+                self->cursor++;
                 break;
             case 2:
                 SoundReq(0x44);
@@ -95,11 +95,11 @@ s32 modeSelUIView_updateCopy(void *selfPtr) {
                     setRowVisible(rows.ids[k * 2], 0);
                     setRowVisible(rows.ids[k * 2 + 1], 0);
                 }
-                self->unk_5d = 0xf;
+                self->step = 0xf;
                 break;
             case 1:
-                self->unk_5d = 10;
-                self->unk_5e = 0x3c;
+                self->step = 10;
+                self->timer = 0x3c;
                 subtask_dialogCreate(3, 0, 0, 0);
                 *(u32 *)0x04001000 = (*(u32 *)0x04001000 & ~0x1f00) | 0x1900;
                 CTRL->uiObjects[30].unk_02[1] = 0;
@@ -109,26 +109,26 @@ s32 modeSelUIView_updateCopy(void *selfPtr) {
                 }
                 break;
             }
-            clamp_s8(self->unk_5b, 0, self->fileCount - 1);
-            if (self->unk_5b != oldChoice) {
-                self->unk_5f = 1;
+            clamp_s8(self->cursor, 0, self->fileCount - 1);
+            if (self->cursor != oldChoice) {
+                self->needsRedraw = 1;
                 SoundReq(0x3d);
             }
             CTRL->uiObjects[3].durationFP = 0;
-            CTRL->uiObjects[3].pos.x = data_020de914[self->unk_5b][0] << 12;
-            CTRL->uiObjects[3].pos.y = data_020de918[self->unk_5b][0] << 12;
+            CTRL->uiObjects[3].pos.x = data_020de914[self->cursor][0] << 12;
+            CTRL->uiObjects[3].pos.y = data_020de918[self->cursor][0] << 12;
             fileSelUIViewCtrl_addOamEntry_0ad964(CTRL, 3);
         }
         break;
     case 10:
         CTRL->uiObjects[23].unk_02[1] = 0;
-        if (self->unk_5e == 0x1e) {
+        if (self->timer == 0x1e) {
             fsCopyFile(data_021806f0[0x53d], self->fileSlots[oldChoice]);
         }
-        if (--self->unk_5e == 0) {
+        if (--self->timer == 0) {
             // drop the two saved positions
-            self->unk_30--;
-            self->unk_30--;
+            self->savedPosYCount--;
+            self->savedPosYCount--;
             CTRL->uiObjects[23].unk_02[1] = 1;
             CTRL->uiObjects[55].durationFP = 0;
             CTRL->uiObjects[55].pos.x = data_020de85c.x << 12;
@@ -138,11 +138,11 @@ s32 modeSelUIView_updateCopy(void *selfPtr) {
             CTRL->uiObjects[56].pos.y = data_020de85c.y << 12;
             FileSelUIView *parent = (FileSelUIView *)self->base.parent;
             basedUIView_pop_view(&parent->base);
-            parent->flag42 = 0;
-            parent->flag43 = 1;
-            parent->flag40 = 0;
+            parent->isListHidden = 0;
+            parent->needsRedraw = 1;
+            parent->cursor = 0;
             parent->base.enter();
-            self->unk_5b = 0;
+            self->cursor = 0;
             subtask_dialogDelete();
             return 0;
         }
@@ -151,16 +151,16 @@ s32 modeSelUIView_updateCopy(void *selfPtr) {
         if (UIObject_getDurationRatio(&data_0217f57c) == 0x1000) {
             UIObject_movePos(&fileSelListPanel, sListPanelPos[0] << 12, sListPanelPos[1] << 12,
                              sPanelMoveFrames, ANIMATION_CURVE_EASE_OUT);
-            CTRL->uiObjects[56].pos.y = self->savedPosY[--self->unk_30];
-            CTRL->uiObjects[55].pos.y = self->savedPosY[--self->unk_30];
+            CTRL->uiObjects[56].pos.y = self->savedPosY[--self->savedPosYCount];
+            CTRL->uiObjects[55].pos.y = self->savedPosY[--self->savedPosYCount];
             s32 y = -CTRL->uiObjects[56].pos.y >> 12;
-            ((FileSelUIView *)self->base.parent)->flag42 = 0;
+            ((FileSelUIView *)self->base.parent)->isListHidden = 0;
             fileSelUIView_resetFileTagPos((FileSelUIView *)self->base.parent, 0, y);
             fileSelUIView_resetLinkPos((FileSelUIView *)self->base.parent, 0, y);
-            ((FileSelUIView *)self->base.parent)->flag43 = 1;
+            ((FileSelUIView *)self->base.parent)->needsRedraw = 1;
             fileSelUIView_setupTextRender((FileSelUIView *)self->base.parent);
-            func_020a9494(self);
-            self->unk_60 = 0x835;
+            modeSelUIView_moveIn(self);
+            self->pendingMessageId = 0x835;
             return 2;
         }
         break;
@@ -170,7 +170,7 @@ s32 modeSelUIView_updateCopy(void *selfPtr) {
     modeSelUIView_updateCopyFileselScreen(self);
     for (s32 n = 0; n < self->fileCount; n++) {
         u8 slot = self->fileSlots[n];
-        if (self->unk_5b == n) {
+        if (self->cursor == n) {
             fileSelUIViewCtrl_addOamEntry_0ad964(CTRL, rows.ids[slot * 2]);
         } else {
             fileSelUIViewCtrl_addOamEntry_0ad964(CTRL, rows.ids[slot * 2 + 1]);

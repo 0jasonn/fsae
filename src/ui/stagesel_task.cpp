@@ -23,13 +23,13 @@ void StageSelTask(void) {
     u8 *block = app + *(u32 *)(app + 0x1a8);
     obj = app + *(u32 *)(block + (n + 0x34) * 4);
     SselColorTable colors = data_020dc668;
-    obj[0x14] = colors.c[comWork.recv[1].bits.b0] | 0x80;
+    obj[0x14] = colors.c[comWork.recv[1].bits.playerColor] | 0x80;
     if (n == 1) {
-        obj[0x2d] = colors.c[comWork.recv[2].bits.b0] | 0x80;
+        obj[0x2d] = colors.c[comWork.recv[2].bits.playerColor] | 0x80;
     }
     if (n == 2) {
-        obj[0x2d] = colors.c[comWork.recv[2].bits.b0] | 0x80;
-        obj[0x32] = colors.c[comWork.recv[3].bits.b0] | 0x80;
+        obj[0x2d] = colors.c[comWork.recv[2].bits.playerColor] | 0x80;
+        obj[0x32] = colors.c[comWork.recv[3].bits.playerColor] | 0x80;
     }
 }
 #pragma opt_propagation reset

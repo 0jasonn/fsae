@@ -16,7 +16,7 @@ typedef struct SndTrackPlay {
     /* 11c */ s32 seq;          // zero: nothing to play
     /* 120 */ s32 startData;    // nonzero: ready to start
     /* 124 */ u8 unk_124[0x15c - 0x124];
-    /* 15c */ s32 levelIndexA;  // index into the level table data_020cd280
+    /* 15c */ s32 levelIndexA;  // index into the level table sndDecibelSquareTable
     /* 160 */ s32 levelIndexB;
     /* 164 */ s32 lastVolume;
     /* 168 */ u8 unk_168[0x17c - 0x168];

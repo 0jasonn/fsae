@@ -19,7 +19,7 @@ typedef struct CockpitState {
     /* 0a */ u8 kakeraCount; // copy of gameState.kakeraCount[local player] (kakera count)
     /* 0b */ u8 transMask;   // bitmask of pages already transferred by cockpit_bg_trans
     /* 0c */ u8 item;        // first player's item index (0 none, 0xff unset)
-    /* 0d */ u8 unk_0d;      // copy of gameState.unk_24 & 0x7f, a change requests a redraw
+    /* 0d */ u8 rupeeBonus;      // copy of gameState.unk_24 & 0x7f, a change requests a redraw
     /* 0e */ u8 itemState;   // item 7 uses colour 4 when this is 2
     /* 0f */ u8 unk_0f;
     /* 10 */ s32 rupees;     // displayed rupee count, moved towards gameState.score by rupeeUpdate

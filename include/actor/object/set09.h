@@ -6,7 +6,7 @@
 typedef struct Vars_Set09 {
     /* 00 */ u8 unk_00[0x62];
     /* 62 */ u16 spawnCount; // number of spawned objects, incremented by set6b_setenemy
-    /* 64 */ u16 unk_64;     // bit word, OR-ed with flagBits[slot]; passed to CountBits / func_02084634
+    /* 64 */ u16 usedSlotBits;     // bit word, OR-ed with flagBits[slot]; passed to CountBits / func_02084634
     /* 66 */ u8 unk_66[2];
     /* 68 */ u32 typeBits;   // bits from ParseTypeBits(type), tested against em12_typeMasks[areaIndex]
     /* 6c */ u8 unk_6c[4];

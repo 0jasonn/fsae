@@ -18,8 +18,8 @@ typedef struct Vars_Bomb {
     u16 fireTimer; // 0x64: non-zero while the bomb is being set off (bombFire runs instead of the state handler)
 } Vars_Bomb;
 
-extern const EntityFunc data_020ce50c[]; // state handlers, indexed by e->action
-extern const u8 data_020ce4fc[]; // hitbox of the bomb after it was set off
+extern const EntityFunc bomb_actions[]; // state handlers, indexed by e->action
+extern const u8 bomb_explodeHitbox[]; // hitbox of the bomb after it was set off
 extern KnifeObjAffineSrcData scrollArgs;
 extern const u8 bomb_hitbox[]; // hitbox of a bomb (bomb_hitbox) // affine source for the flash: scale 0x100, 0x100, angle 0
 
@@ -32,7 +32,7 @@ void Bomb(Entity *e) {
         if (VARS(Vars_Bomb, e)->fireTimer != 0) {
             bombFire(e);
         } else {
-            data_020ce50c[e->action](e);
+            bomb_actions[e->action](e);
             UpdateAnimationSingleFrame(e);
             if (e->action != 3) {
                 if (e->timer != 0) {
@@ -56,7 +56,7 @@ void Bomb(Entity *e) {
                             }
                             FreeAffineSlot(e);
                             e->action = 3;
-                            e->hitbox = data_020ce4fc;
+                            e->hitbox = bomb_explodeHitbox;
                             e->groundFxOffsetY = 0;
                             e->timer = 0xf;
                             e->spriteSettings.draw = 0;

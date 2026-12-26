@@ -7,8 +7,8 @@
 // Packed-record cursor and saved register state used by the record interpreter.
 typedef struct RecordCursor {
     u32 cached;        // 0x00: nonzero when the record is already loaded
-    u32 unk_04;
-    u32 unk_08;
+    u32 object;
+    u32 destructor;
     u32 result;        // 0x0c: value returned by the table lookup, 0 when none
     u32 key;           // 0x10: key for the range table
     u32 top;           // 0x14: saved stack top
@@ -37,8 +37,8 @@ typedef struct RecordLookupContext {
 // Decoded exception specification record: the permitted types (count entries at data) of a throw() list.
 typedef struct WordTable {
     u32 count;
-    u32 unk_04;
-    u32 unk_08;
+    u32 pcOffset;
+    u32 cinfoRef;
     u8 *data;
 } WordTable;
 

@@ -29,7 +29,7 @@ void TileBuffer_blitMap(void *self, s16 *pos, void **src) {
     if ((s16)(clip.right - clip.left) == 0) {
         return;
     }
-    map.vtbl = &data_02126c18;
+    map.vtbl = &tileBuffer_tileMapVtable;
     map.unk_04 = 0;
     map.unk_08 = 0;
     map.unk_0c = 0;
@@ -77,10 +77,10 @@ static inline u16 TileMap_getCell(TileMapWork *map, Point pos) {
     return ((TileMapObj *)map)->getCell((s16 *)&pos);
 }
 
-// func_020b786c (0x020b786c): draws a tile map source into the rectangle ofs, size of the tile buffer. The scale record gives the
+// TileBuffer_blitMapRect (0x020b786c): draws a tile map source into the rectangle ofs, size of the tile buffer. The scale record gives the
 // source axis that follows the columns and the step along each source axis; base is the source position of the first tile and
 // positions outside the source are clamped to its edge. Tiles without bit 15 are skipped.
-void func_020b786c(void *buffer, const Point &ofs, const Point &size, u32 *const *items, const Point &base,
+void TileBuffer_blitMapRect(void *buffer, const Point &ofs, const Point &size, u32 *const *items, const Point &base,
                    const PaneScaleParam *scale) {
     Rect clip;
     TileSize tileSize;
@@ -115,7 +115,7 @@ void func_020b786c(void *buffer, const Point &ofs, const Point &size, u32 *const
     cell[0] = 0;
     cell[1] = 0;
 
-    map.vtbl = &data_02126c18;
+    map.vtbl = &tileBuffer_tileMapVtable;
     map.unk_04 = 0;
     map.unk_08 = 0;
     map.unk_0c = 0;

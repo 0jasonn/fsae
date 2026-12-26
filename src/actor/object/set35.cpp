@@ -2,6 +2,7 @@
 #include "engine/player.h"
 #include "engine/frame_counter.h"
 #include "global.h"
+#include "engine/objwork.h"
 
 // Set35 actor (module set35), 0x0206b068 .. 0x0206b34c. Address -> name:
 //   0x0206b068 set35 (action dispatch), 0x0206b084 set35_init, 0x0206b124 set35_move (original name)
@@ -9,8 +10,7 @@
 extern EntityFunc set35Table[];        // set35Table, indexed by action
 extern const u8 set35Hitbox[];         // set35Hitbox
 extern u16 playerKeysPrev[];       // per-player flag halfwords, bit 12 tested
-extern u8 data_0212c4f4;          // counter compared against 0x70 before the spawn
-extern const s8 data_02115d38[];  // direction jitter table, indexed by Random() & 7
+extern const s8 set35_knockbackJitter[];  // direction jitter table, indexed by Random() & 7
 
 // Actor fields of the Set35 family, file-local.
 typedef struct Vars_Set35 {
@@ -59,11 +59,11 @@ void set35_move(Entity *e) {
             timerStart = 0x1e;
             e->timer = timerStart;
             contacted = e->contactedEntity;
-            contacted->knockbackDirection = (contacted->knockbackDirection + data_02115d38[Random() & 7]) & 0x1f;
+            contacted->knockbackDirection = (contacted->knockbackDirection + set35_knockbackJitter[Random() & 7]) & 0x1f;
             e->attackKnockback = (s8)(timerStart - 0x2e - (Random() & 7));
             e->iframes = 0xfc;
             if (!(playerKeysPrev[e->contactedEntity->type] & 0x1000) && e->type == 1) {
-                if (data_0212c4f4 < 0x70) {
+                if (objWorkCount < 0x70) {
                     s32 kind = 1;
                     e->type2 = 1;
                     if (v->frameTicks >= 0x12c) {

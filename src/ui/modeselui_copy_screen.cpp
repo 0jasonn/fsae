@@ -19,10 +19,10 @@ void modeSelUIView_updateCopyFileselScreen(ModeSelUIView *self) {
     u8 **bg1Ref;
     u8 **bg2Ref;
 
-    if (self->unk_5f == 0) {
+    if (self->needsRedraw == 0) {
         return;
     }
-    self->unk_5f = 0;
+    self->needsRedraw = 0;
     resources = &screenResources;
     bg1Ref = (u8 **)&data_02180d9c.bg1;
     bg2Ref = &data_02180da0;
@@ -41,7 +41,7 @@ void modeSelUIView_updateCopyFileselScreen(ModeSelUIView *self) {
             set_bg_char_8_8(buffer, column + 0x1a, (slot * 6) + 4, 4, 2);
             set_bg_char_8_8(buffer, column + 0x1a, (slot * 6) + 5, 4, 0x22);
         }
-        if (self->unk_5b == slot) {
+        if (self->cursor == slot) {
             set_bg_pal_xywh(buffer, 2, (slot * 6) + 4, 0x1c, 4, 4);
         } else {
             set_bg_pal_xywh(buffer, 2, (slot * 6) + 4, 0x1c, 4, 3);

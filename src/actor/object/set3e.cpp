@@ -11,14 +11,14 @@
 
 typedef struct Vars_Set3e {
     /* 00 */ u8 unk_00[0x64];
-    /* 64 */ u16 unk_64;
+    /* 64 */ u16 rewId;
 } Vars_Set3e;
 
-extern const EntityFunc data_020d8c50[]; // state table indexed by e->action
-extern const u8 data_020d8c48[];         // hitbox of the set3e actor
+extern const EntityFunc set3e_actions[]; // state table indexed by e->action
+extern const u8 set3e_hitbox[];         // hitbox of the set3e actor
 
 void Set3e(Entity *e) {
-    data_020d8c50[e->action](e);
+    set3e_actions[e->action](e);
 }
 
 // Set3e actor, init (0x0205d9f0). The cell index is written x term first (see ss_3.cpp).
@@ -32,13 +32,13 @@ void set3e_init(Entity *e) {
     e->action = 1;
     e->spriteIndex = 0xb;
     e->tileLo = 0xe0;
-    e->hitbox = data_020d8c48;
+    e->hitbox = set3e_hitbox;
     e->spriteSettings.tileHi = 2;
     e->spriteSettings.draw = 1;
     ResolveCollisionLayer(e);
     e->speed = 0x180;
     background = (BG_BUFF_ *)GetBgBuffAdrs(e->layer);
-    VARS(Vars_Set3e, e)->unk_64 = GetCellKindAtEntity(e);
+    VARS(Vars_Set3e, e)->rewId = GetCellKindAtEntity(e);
     dy = e->y.HALF.HI - mapState.originY;
     dx = e->x.HALF.HI - mapState.originX;
     cell = (dx >> 4) | ((dy >> 4) << 6);
@@ -59,7 +59,7 @@ typedef struct Vars_Set3eWait {
     /* 64 */ u16 rewId; // first argument of RewCell
 } Vars_Set3eWait;
 
-extern const s8 data_020d8c40[]; // (dx, dy) pairs for the four directions, indexed by direction >> 2
+extern const s8 set3e_dirOffsets[]; // (dx, dy) pairs for the four directions, indexed by direction >> 2
 extern const u8 pot_moveCheckTable[];
 
 void set3e_wait(Entity *e) {
@@ -80,8 +80,8 @@ void set3e_wait(Entity *e) {
         index = code - 0x400f;
         e->direction = index << 3;
         e->animationState = index;
-        x = e->x.HALF.HI + data_020d8c40[(u8)e->direction >> 2];
-        y = e->y.HALF.HI + data_020d8c40[((u8)e->direction >> 2) + 1];
+        x = e->x.HALF.HI + set3e_dirOffsets[(u8)e->direction >> 2];
+        y = e->y.HALF.HI + set3e_dirOffsets[((u8)e->direction >> 2) + 1];
         if (func_02085890(e, pot_moveCheckTable, x, y) == 0) {
             cell = ((e->x.HALF.HI - mapState.originX) >> 4) | (((e->y.HALF.HI - mapState.originY) >> 4) << 6);
             RewCell(VARS(Vars_Set3eWait, e)->rewId, (u16)cell, e->layer);

@@ -27,7 +27,7 @@ void TextTokenizer::onReadSelectTag(void) {
         poolUsed += 4;
         token = top - 4;
         if (token != NULL) {
-            *(void **)token = data_0211ad3c;
+            *(void **)token = Knife_Message_SelectTagToken_vtable;
         }
         ok = 1;
         tokens[tokenCount] = (Token *)token;

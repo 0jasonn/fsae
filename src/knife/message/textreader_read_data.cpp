@@ -8,24 +8,24 @@
 extern "C" BOOL Knife_Message_TextReader_readData(void *self, const Knife::Message::Text *text, void *listener) {
     KnifeTextReader *reader = (KnifeTextReader *)self;
     Knife::Message::TextTokenizer *tokenizer = (Knife::Message::TextTokenizer *)listener;
-    Knife::Message::Text *remaining = (Knife::Message::Text *)&reader->unk_0c;
+    Knife::Message::Text *remaining = (Knife::Message::Text *)&reader->remaining;
     Knife::Message::Text source;
     Knife::Message::Text word;
     u32 consumed;
     u32 ch;
     s32 result = 0;
 
-    if (reader->unk_06 != 0 || text == NULL || tokenizer == NULL) {
+    if (reader->reading != 0 || text == NULL || tokenizer == NULL) {
         return 0;
     }
     Knife_Message_TextReader_cleanup(self);
     source.data = remaining->data = text->data;
-    reader->unk_06 = 1;
+    reader->reading = 1;
     source.size = remaining->size = text->size;
     remaining->ces = text->ces;
     word.set(remaining->ces, NULL, 0);
     tokenizer->onBegin((Knife::Message::TextReader *)self, text);
-    while (reader->unk_04 == 0 && reader->unk_07 == 0 && remaining->size != 0) {
+    while (reader->terminated == 0 && reader->cancelled == 0 && remaining->size != 0) {
         ch = remaining->readFirstCharacter(&consumed);
         if (ch == 0) {
             break;
@@ -39,7 +39,7 @@ extern "C" BOOL Knife_Message_TextReader_readData(void *self, const Knife::Messa
                 word.size = 0;
             }
             Knife_Message_TextReader_readTag(reader, tokenizer);
-            if (reader->unk_05 != 0) {
+            if (reader->error != 0) {
                 break;
             }
         } else {
@@ -53,9 +53,9 @@ extern "C" BOOL Knife_Message_TextReader_readData(void *self, const Knife::Messa
         }
     }
     // The flags are passed on as they are stored (bool parameters).
-    tokenizer->onEnd(*(bool *)&reader->unk_05, *(bool *)&reader->unk_07);
+    tokenizer->onEnd(*(bool *)&reader->error, *(bool *)&reader->cancelled);
     result = (u8 *)remaining->data - *(u8 **)&source.data;
-    if (reader->unk_05 != 0) {
+    if (reader->error != 0) {
         result = 0;
     }
     Knife_Message_TextReader_cleanup(self);

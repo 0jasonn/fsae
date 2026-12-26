@@ -43,7 +43,7 @@ void groupSelectUIView::addRoomPane(const u8 *id, const u16 *name, u32 nameBytes
             room->id[4] == id[4] && room->id[5] == id[5];
         if (same) {
             room->sortKey = sortKey;
-            room->unk_0c = 1;
+            room->isSeen = 1;
             room->state++;
             if (room->nameIndex != nameIndex) {
                 room->nameIndex = nameIndex;
@@ -69,7 +69,7 @@ void groupSelectUIView::addRoomPane(const u8 *id, const u16 *name, u32 nameBytes
             slot->uiIndex = uiIndex.uiIndex[i];
             slot->unk_0b = 0;
             slot->paneNo = i * 2;
-            slot->unk_0c = 1;
+            slot->isSeen = 1;
             slot->state = 0;
             redrawText(slot, roomCount);
             index = roomCount;

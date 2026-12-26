@@ -6,11 +6,11 @@
 //   0x0205dc90 Set3f (original name), 0x0205dcac set3f_init, 0x0205dcec set3f_nop (renamed from set3f_nop),
 //   0x0205dcf0 set3f_typeDispatch (renamed from set3f_typeDispatch)
 
-extern const EntityFunc data_020d8c6c[]; // state table indexed by e->action
-extern const EntityFunc data_020d8c8c[]; // state table indexed by e->type
+extern const EntityFunc set3f_actions[]; // state table indexed by e->action
+extern const EntityFunc set3f_typeActions[]; // state table indexed by e->type
 
 void Set3f(Entity *e) {
-    data_020d8c6c[e->action](e);
+    set3f_actions[e->action](e);
 }
 
 void set3f_init(Entity *e) {
@@ -25,5 +25,5 @@ void set3f_nop(Entity *e) {
 }
 
 void set3f_typeDispatch(Entity *e) {
-    data_020d8c8c[e->type](e);
+    set3f_typeActions[e->type](e);
 }

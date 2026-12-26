@@ -6,7 +6,7 @@
 
 // Callees and tables of the set21 init that engine/functions.h does not declare yet.
 extern "C" void func_02085fac(Entity *e);     // thumb, no original name
-extern const u8 data_02115ad8[];              // hitbox table of the set21 actor (data_02115ad8)
+extern const u8 set21_hitbox[];              // hitbox table of the set21 actor (set21_hitbox)
 // Actor fields of the Set21 item-carrier (file-local overlay).
 typedef struct Vars_Set21 {
     /* 00 */ u8 unk_00[0x7c];

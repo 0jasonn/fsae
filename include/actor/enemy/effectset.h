@@ -3,8 +3,8 @@
 
 #include "engine/functions.h"
 
-// Per-type byte table in ROM (data_020d2980), indexed by e->type, passed to GetSetWork.
-extern const u8 data_020d2980[];
+// Per-type byte table in ROM (effectset_effectTypes), indexed by e->type, passed to GetSetWork.
+extern const u8 effectset_effectTypes[];
 
 // Spawns the effect actor of this entity's type at its position.
 void effectset(Entity *e);

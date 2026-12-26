@@ -32,11 +32,11 @@ s32 Slider_handleInput(Slider *self, SliderEvent *event, const MenuInput *input)
     if (self->flags.frozen != 0 || self->scroll != self->result) {
         return 0;
     }
-    if (input->flag4 != 0) {
-        if (input->flag5 != 0) {
+    if (input->touching != 0) {
+        if (input->pressed != 0) {
             pos[0] = input->x;
             pos[1] = input->y;
-            idx = func_020b9d58(self, pos);
+            idx = Slider_findHitChild(self, pos);
             if (idx != -1) {
                 child = self->children[idx];
                 ret = 1;
@@ -56,7 +56,7 @@ s32 Slider_handleInput(Slider *self, SliderEvent *event, const MenuInput *input)
             RectObj_updateHitFlag(self->children[self->heldChild], hitPos);
         }
     } else {
-        if (input->flag6 != 0) {
+        if (input->released != 0) {
             sel = self->heldChild;
             if (sel != -1) {
                 self->heldChild = -1;

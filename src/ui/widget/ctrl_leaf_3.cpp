@@ -8,14 +8,14 @@
 
 typedef struct CtrlLeafFlags {
     u8 unk_00[0xad];
-    u8 flagAd;         // 0xad
+    u8 isListOpen;         // 0xad
 } CtrlLeafFlags;
 
 s32 Ctrl_getFlagAdValue(void *obj) {
     CtrlLeafFlags *self = (CtrlLeafFlags *)obj;
 
     s32 value = 0x94;
-    if (self->flagAd != 0) {
+    if (self->isListOpen != 0) {
         value = 0;
     }
     return value;

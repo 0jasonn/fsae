@@ -9,8 +9,8 @@ typedef struct RectGroup {
     u8 unk_18[0x10];
     u16 count;     // 0x28
     u8 unk_2a[6];
-    void *block30; // 0x30
-    void *block34; // 0x34
+    void *rows; // 0x30
+    void *rowItems; // 0x34
 } RectGroup;
 
 #endif

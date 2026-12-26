@@ -14,10 +14,10 @@
 //   0x0205e078 warphole_wait2
 //   0x0205e114 warphole_exit
 
-extern const EntityFunc data_020d8cb0[]; // state table indexed by e->action
+extern const EntityFunc warphole_actions[]; // state table indexed by e->action
 
 void warphole(Entity *e) {
-    data_020d8cb0[e->action](e);
+    warphole_actions[e->action](e);
 }
 
 // warphole_init, 0x0205de50. Starts the warp hole hidden from the sprite layers; while the game state is active it
@@ -45,7 +45,7 @@ void warphole_wait(Entity *e) {
             return;
         }
         resource = KnifeApp_getZeldaResource_08ddcc(KnifeApp_getInstance(), 0x9a);
-        kind = gameState.unk_01;
+        kind = gameState.stageNo;
         if (kind >= 5) {
             if (kind == 5) {
                 QueueDma(0x6400000 + ((e->vgroupIndex + 1) << 9), resource + 0x400, 0x100);
@@ -66,7 +66,7 @@ void warphole_move(Entity *e) {
     u8 playerMask;
 
     UpdateAnimationSingleFrame(e);
-    if (gameState.unk_6e >= 2) {
+    if (gameState.clearState >= 2) {
         e->action = e->action + 1;
         return;
     }
@@ -76,11 +76,11 @@ void warphole_move(Entity *e) {
     }
     if (CountBits(playerMask) == 1) {
         if (e->type2 != gameState.phaseFlags) {
-            gameState.unk_6f = 0;
+            gameState.warpPlayerMask = 0;
             gameState.phaseFlags = e->type2;
         }
-        gameState.unk_6f |= playerMask;
-        Knife_Single_SinglePlay_SetWarpInfo(Knife_Single_SinglePlay_GetInstance(), gameState.unk_6f, gameState.phaseFlags);
+        gameState.warpPlayerMask |= playerMask;
+        Knife_Single_SinglePlay_SetWarpInfo(Knife_Single_SinglePlay_GetInstance(), gameState.warpPlayerMask, gameState.phaseFlags);
         if (e->subtimer == 0) {
             EnqueueSFX(0x18);
             e->spriteSettings.palette = 1;
@@ -104,7 +104,7 @@ void warphole_wait2(Entity *e) {
     u8 flag;
     Entity *target;
 
-    if (gameState.unk_6e >= 3 && gameState.phaseFlags == e->type2) {
+    if (gameState.clearState >= 3 && gameState.phaseFlags == e->type2) {
         flag = 0;
         e->action = e->action + 1;
         e->spriteSettings.palette = 1;

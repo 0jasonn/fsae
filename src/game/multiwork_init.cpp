@@ -9,7 +9,7 @@ static inline void SetStartValues(u8 mode) {
     gameState.heldItems[0] = gameState.heldItems[1] = gameState.heldItems[2] = gameState.heldItems[3] = 9;
     gameState.health[0] = gameState.health[1] = gameState.health[2] = gameState.health[3] = 0x28;
     gameState.maxHearts[0] = gameState.maxHearts[1] = gameState.maxHearts[2] = gameState.maxHearts[3] = 6;
-    gameState.unk_26 = 0xffff;
+    gameState.currentBgmId = 0xffff;
 }
 
 // MultiWorkInit() (0x02049654): resets the game state block for a new run, keeping the header word, the enemy type
@@ -24,9 +24,9 @@ void MultiWorkInit(void) {
     u8 savedFloor;
 
     savedHeader = *(u32 *)&gameState;
-    savedUnk8e = gameState.unk_8e;
-    if ((u8)(gameState.unk_01 + 0xfb) <= 1) {
-        savedFloor = gameState.unk_48;
+    savedUnk8e = gameState.themeNo;
+    if ((u8)(gameState.stageNo + 0xfb) <= 1) {
+        savedFloor = gameState.floorNo;
     }
     MIi_CpuCopy32(gameState.slotWords, savedSlotWords, 0x10);
     MIi_CpuCopy32(gameState.slots, savedFlags, 0x20);
@@ -34,16 +34,16 @@ void MultiWorkInit(void) {
     *(u32 *)&gameState = savedHeader;
     MIi_CpuCopy32(savedFlags, gameState.slots, 0x20);
     gameState.level = ClearKeyLevelCheck();
-    SetStartValues(gameState.active != 0 ? 4 : gameState.unk_01);
+    SetStartValues(gameState.active != 0 ? 4 : gameState.stageNo);
     if (gameState.difficulty != 0) {
-        gameState.unk_01 = Random() & 3;
+        gameState.stageNo = Random() & 3;
     }
     MIi_CpuCopy32(savedSlotWords, gameState.slotWords, 0x10);
-    gameState.unk_8e = savedUnk8e;
-    if ((u8)(gameState.unk_01 + 0xfb) <= 1) {
-        gameState.unk_48 = savedFloor;
+    gameState.themeNo = savedUnk8e;
+    if ((u8)(gameState.stageNo + 0xfb) <= 1) {
+        gameState.floorNo = savedFloor;
     }
-    gameState.unk_6d = 1;
+    gameState.radarFlags = 1;
     for (i = 0; i < 4; i++) {
         data_0212c5ec.counters[i] = 0;
         data_0212c5ec.flag68[i] = 0;

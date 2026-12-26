@@ -81,7 +81,7 @@ void nameEntryUIView_initialize(NameEntryUIViewCtrl *self) {
     NameEntryItem *item;
 
     basedUIView_initialize((basedUIView *)self);
-    self->base.unk_04 = 5;
+    self->base.viewId = 5;
     self->unk_49 = 0;
     self->unk_4a = 0;
     self->unk_47 = 0;

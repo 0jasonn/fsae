@@ -1,7 +1,7 @@
 #include "ui/widget/tile_file_header.h"
 
 // Check the four-byte file tag and the following byte-order marker.
-BOOL func_020b7378(void *entry, u32 tag) {
+BOOL NTFileHeader_check(void *entry, u32 tag) {
     s8 *bytes;
     s32 entryTag;
 

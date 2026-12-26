@@ -46,7 +46,7 @@ extern "C" void initBgWithLoadVram(BGInfo *bg, u32 layer, s32 charIndex, s32 pal
 extern "C" void initBgCharWithLoadVram(BGInfo *bg, u32 layer, s32 index, u32 offset, u32 freeFlag);
 
 extern "C" s32 Knife_Message_i_IsExText(u32 textId);             // 0x020a3134
-extern u8 data_0217d594[];    // text renderer of the redraw (bss), +0x50 four arguments
+extern u8 messageTextRenderer[];    // text renderer of the redraw (bss), +0x50 four arguments
 
 extern u8 data_02117e60[]; // word written by subtask_dialogDelete
 

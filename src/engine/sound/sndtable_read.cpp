@@ -17,7 +17,7 @@ s32 SndTable_ReadBlock(s32 index, void *payload, s32 size, s32 offset) {
     s32 read;
     u8 *dst;
 
-    state = data_021848b0.current;
+    state = sndArcState.current;
     table = *(u8 **)(state + 0x90);
     if ((u32)index >= *(u32 *)(table + 0x8)) {
         return -1;

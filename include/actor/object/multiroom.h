@@ -8,8 +8,8 @@
 #include "engine/bg_buff.h" // layer buffers data_02158fa0, data_02163fa4
 
 #include "game/triangle.h"          // triangleTable, cleared by MultiRoomInit
-extern u32 *const data_020d7110[];       // per-room map data
-extern u16 *const data_020d714c[];       // per-room background animation, may be null
+extern u32 *const multiRoom_maps[];       // per-room map data
+extern u16 *const multiRoom_bgAnms[];       // per-room background animation, may be null
 
 void BgAnmInit(u16 *a);                  // 0x02023cc0
 void MultiRoomInit(u16 room);            // 0x02056f4c

@@ -5,7 +5,7 @@
 #include "ui/widget/menu.h"
 
 extern "C" {
-s32 func_020bd830(MenuWork *menu);
+s32 Menu_HandleScrollKeys(MenuWork *menu);
 }
 
 #endif

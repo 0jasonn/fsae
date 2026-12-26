@@ -11,7 +11,7 @@ namespace Message {
 void TextTokenizer::onReadNextTag(u32 value) {
     u8 *token = NULL;
 
-    if (allocValueToken(this, data_0211adfc, &token)) {
+    if (allocValueToken(this, Knife_Message_NextTagToken_vtable, &token)) {
         *(s32 *)(token + 4) = value;
         return;
     }

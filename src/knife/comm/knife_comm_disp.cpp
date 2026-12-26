@@ -103,12 +103,12 @@ void knife_commDispMove(KNIFE_MSGSYS *msg) {
     u8 speed;
     u8 frameState;
 
-    if (msg->unk_dd != 0) {
-        msg->unk_dd--;
+    if (msg->waitCount != 0) {
+        msg->waitCount--;
         return;
     }
-    if (msg->unk_de != 0) {
-        msg->unk_de--;
+    if (msg->voiceTimer != 0) {
+        msg->voiceTimer--;
     }
     instance = KnifeApp_getInstance();
     playerIndex = localPlayerIndex[0];
@@ -163,7 +163,7 @@ void knife_commDispMove(KNIFE_MSGSYS *msg) {
         if (((Knife::Message::MessageTextRender *)msg->renderer)->getField36() == 0) {
             return;
         }
-        if (msg->unk_dd != 0 || msg->waitTimer != 0) {
+        if (msg->waitCount != 0 || msg->waitTimer != 0) {
             return;
         }
         if (msg->noTelopWait != 0) {
@@ -184,7 +184,7 @@ void knife_commDispWait(KNIFE_MSGSYS *msg) {
 
     if (msg->openMode != 2) {
         statusUpdate((MSG_STATUS)6);
-        if (msg->unk_d6 != 0) {
+        if (msg->waitFlag != 0) {
             return;
         }
         instance = KnifeApp_getInstance();
@@ -271,7 +271,7 @@ void knife_commDispLF(KNIFE_MSGSYS *msg) {
 }
 
 // Roll: scrolls the text up by one row (the cell rows and the line queue shift; the top row is cleared) when the line
-// change is requested through openMode 2. Otherwise it asks for a line change and moves the scroll bars of data_0217d358.
+// change is requested through openMode 2. Otherwise it asks for a line change and moves the scroll bars of msgChoiceBlock.
 void knife_commDispRoll(KNIFE_MSGSYS *msg) {
     if (msg->openMode == 2) {
         MIi_CpuCopy16(msg->cellRows[1], msg->cellRows[0], 0x1e);
@@ -292,20 +292,19 @@ void knife_commDispRoll(KNIFE_MSGSYS *msg) {
             knife_msgLineChange(msg, 2);
         }
         msg->lineChangeReq = 1;
-        data_0217d358[8] -= 2;
-        data_0217d358[9] -= 2;
-        data_0217d358[10] -= 2;
-        data_0217d358[11] -= 2;
+        msgChoiceBlock[8] -= 2;
+        msgChoiceBlock[9] -= 2;
+        msgChoiceBlock[10] -= 2;
+        msgChoiceBlock[11] -= 2;
     }
     Knife_palletChange(msg, msg->palletBits | 0x40);
     msg->subState = 1;
 }
 
-extern u8 data_0217d358[];           // choice block of the message box, cleared by MemClearFast
 extern u8 knifeChoiceMsgIds[];       // message id low byte for each choice state (knifeChoiceMsgIds)
 extern u8 *const knifeChoiceRows[];  // rows of direction states for each entry count (knifeChoiceRows)
 
-// Choice block of the message box (data_0217d358): the entry count, the current state, and the entry values
+// Choice block of the message box (msgChoiceBlock): the entry count, the current state, and the entry values
 typedef struct KnifeChoiceBlock {
     u8 unk_00[2];
     s8 count;     // 0x02: number of entries
@@ -317,7 +316,7 @@ typedef struct KnifeChoiceBlock {
 // Enqueues the choice of the message box: the A or B keys select the message of the current state, the direction keys
 // move to the next state of the row table. The block is saved and cleared when the choice is taken.
 void knife_commDispEnq(KNIFE_MSGSYS *msg) {
-    KnifeChoiceBlock *choice = (KnifeChoiceBlock *)data_0217d358;
+    KnifeChoiceBlock *choice = (KnifeChoiceBlock *)msgChoiceBlock;
     void *instance;
     u8 playerIndex;
     u16 keys;
@@ -348,11 +347,11 @@ void knife_commDispEnq(KNIFE_MSGSYS *msg) {
             msg->msgId = newMsgId;
             Knife_MsgReadPtrFromID(&msg->datRead, newMsgId);
             msg->subState = 1;
-            msg->unk_df = 3;
+            msg->lineState = 3;
         }
-        data_0217d350[1] = ((KnifeChoiceBlock *)data_0217d358)->state;
-        data_0217d350[0] = 3;
-        MemClearFast(data_0217d358, 0x14);
+        msgSelectState[1] = ((KnifeChoiceBlock *)msgChoiceBlock)->state;
+        msgSelectState[0] = 3;
+        MemClearFast(msgChoiceBlock, 0x14);
         return;
     }
 

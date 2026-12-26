@@ -49,7 +49,7 @@ void stagesel_init0(void) {
         DispReset();
         CgLoad(0xf);
         DataLoad(loadIndex);
-        data_02171d58.unk_10 = loadIndex - 0x15;
+        data_02171d58.charScrDelay = loadIndex - 0x15;
         ssel_char_scr(((u8 *)KnifeApp_getInstance())[0xcb0]);
         SetCgColor(0, 0x6739);
         ObjWorkPoolClear();
@@ -57,7 +57,7 @@ void stagesel_init0(void) {
         MessageInitialize();
         taskSubStep++;
         data_02171d58.pleaseWait = 0;
-        data_02171d58.unk_18 = 0;
+        data_02171d58.shakeTimer = 0;
         effectState.timer = 0xa;
         effectState.messageIndex = 0;
         data_02171d58.tutorialActive = 0;
@@ -138,7 +138,7 @@ void stagesel_init(void) {
     mapState.scrollX = mapState.scrollY;
     data_02171d58.unk_0c = 0;
     data_02171d58.unk_1c = 0;
-    data_02171d58.unk_08 = 0;
+    data_02171d58.cursor = 0;
     displayState.blendCnt = 0x3fbf;
     displayState.blendAlpha = 0x70c;
     ZeldaFadeSet(0, 1);
@@ -280,7 +280,7 @@ void effect_char_load(u8 index, int mode) {
     }
     case 4:
         if ((enemyTypeFlags[localPlayerIndex].flags & 0x800) != 0) {
-            data_02171d58.unk_10 = 0;
+            data_02171d58.charScrDelay = 0;
             GetSetWork(0x46, 0x16, index);
             GetSetWork(0x46, 0x21, 0);
         }
@@ -319,7 +319,7 @@ void start_select(int mode) {
     GetSetWork(0x46, 6, *((u8 *)KnifeApp_getInstance() + 0xcb0));
     cursor = GetSetWork(0x46, 7, 0);
     mapState.target = cursor;
-    data_02171d58.unk_08 = cursor;
+    data_02171d58.cursor = cursor;
     taskSubStep = 0;
     taskStep = 4;
     if (localPlayerIndex != 0) {

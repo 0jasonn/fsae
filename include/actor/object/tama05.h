@@ -10,11 +10,11 @@ extern "C" {
 void func_0208b644(Entity *e); // label, thumb
 }
 
-extern const u8 data_020dccc4[]; // hitbox of tama05
-extern const s8 data_020dccb8[]; // signed offset table indexed by animationState
-extern const u16 data_02117ba8[]; // wall mask table indexed by direction >> 3
-extern const s8 data_020dccbc[]; // (dx, dy) pairs indexed by 2 * animationState
-extern const u16 data_020dcccc[]; // sound id indexed by type
+extern const u8 tama05_hitbox[]; // hitbox of tama05
+extern const s8 tama05_yOffsets[]; // signed offset table indexed by animationState
+extern const u16 tama05_wallMasks[]; // wall mask table indexed by direction >> 3
+extern const s8 tama05_hasshaOffsets[]; // (dx, dy) pairs indexed by 2 * animationState
+extern const u16 tama05_hasshaSounds[]; // sound id indexed by type
 
 void hasshaSet(Entity *e); // original name hasshaSet(OBJ_WORK_*)
 void prtInfoDel(Entity *e); // original name prtInfoDel(OBJ_WORK_*)

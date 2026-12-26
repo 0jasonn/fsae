@@ -65,8 +65,8 @@ void set53_row(Entity *e) {
         e->animationState = hull->animationState;
         rowFlag = &e->timer;
         for (i = 0; i < 2; i++) {
-            rider->x.HALF.HI = e->x.HALF.HI + data_020db878[e->animationState][i];
-            rider->y.HALF.HI = e->y.HALF.HI + data_020db888[e->animationState][i];
+            rider->x.HALF.HI = e->x.HALF.HI + set53_riderXOffsets[e->animationState][i];
+            rider->y.HALF.HI = e->y.HALF.HI + set53_riderYOffsets[e->animationState][i];
             facing = e->animationState;
             if (i == 0) {
                 facing ^= 4;
@@ -75,7 +75,7 @@ void set53_row(Entity *e) {
                 if ((playerWork[rider->type].inputDirection & 0x80) || playerWork[rider->type].inputDirection == facing << 2) {
                     rider->animationState = facing;
                     playerWork[rider->type].itemsBlocked = 0x80;
-                    playerWork[rider->type].motionId = *rowFlag + data_020db898[rider->animationState];
+                    playerWork[rider->type].motionId = *rowFlag + set53_riderMotionIds[rider->animationState];
                     rider->drawFlags.sortPriority = 3;
                 } else {
                     rider->drawFlags.sortPriority = 2;
@@ -101,7 +101,7 @@ void set53_row(Entity *e) {
                 EnqueueSFX(0x97);
             }
         }
-        e->frameIndex = data_020db8cc[e->animationState][e->timer | (e->subtimer << 2)];
+        e->frameIndex = set53_rowFrames[e->animationState][e->timer | (e->subtimer << 2)];
         e->frameFlip = e->parent->frameFlip;
         if (v->strokeTimer == 0) {
             return;

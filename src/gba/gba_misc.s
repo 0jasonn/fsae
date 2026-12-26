@@ -182,7 +182,7 @@
     .extern data_0211a458
     .extern data_0211a45c
     .extern data_0211a49c
-    .extern data_0211a4c4
+    .extern set00_itemInfoTable
     .extern data_0211a4fc
     .extern data_0211a500
     .extern data_0211a51c
@@ -3004,7 +3004,7 @@ func_0208afb8:
 .L_0208b3a0:
     .word 0xc000 ; 0208b3a0
 .L_0208b3a4:
-    .word data_0211a4c4 ; 0208b3a4
+    .word set00_itemInfoTable ; 0208b3a4
     .size func_0208afb8, . - func_0208afb8
     .word 0x00002800 ; 0208b3a8
     .word 0x0000e000 ; 0208b3ac

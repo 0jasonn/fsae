@@ -26,16 +26,16 @@ void GetSubtaskPlayerStatus(int playerIndex, SUBTASK_PLAYER_WORK *status) {
             return;
         }
         member = &comWork.recv[playerIndex];
-        status->flag = member->bits.b0;
-        status->bit4 = member->bits.b2;
-        status->bit5 = member->bits.b3;
-        status->bit6 = member->bits.b4;
-        status->bit7 = member->bits.b5;
-        status->bit8 = member->bits.b6;
-        status->field9 = member->bits.b7;
-        status->field11 = member->bits.b9;
-        status->field13 = member->bits.b11;
-        status->medalValue = member->bits.b13;
+        status->playerColor = member->bits.playerColor;
+        status->daikaitengiri = member->bits.daikaitengiri;
+        status->mastersword = member->bits.mastersword;
+        status->kazenosinden = member->bits.kazenosinden;
+        status->tokinoshinden = member->bits.tokinoshinden;
+        status->shuurenjo = member->bits.shuurenjo;
+        status->moriKey = member->bits.moriKey;
+        status->iceKey = member->bits.iceKey;
+        status->fireKey = member->bits.fireKey;
+        status->medalValue = member->bits.medalValue;
         status->ruppyValue = member->rupees;
         status->floatValue = member->stageFlag;
     } else {
@@ -47,15 +47,15 @@ void GetSubtaskPlayerStatus(int playerIndex, SUBTASK_PLAYER_WORK *status) {
         if (!status->linkOk) {
             return;
         }
-        status->flag = subtask_getFlag(playerIndex);
-        status->bit4 = (saveSlots[multiSioSelect.index].word00 & 2) != 0;
-        status->bit5 = (saveSlots[multiSioSelect.index].word00 & 1) != 0;
-        status->bit6 = (saveSlots[multiSioSelect.index].word00 & 0x200) != 0;
-        status->bit7 = (saveSlots[multiSioSelect.index].word00 & 0x400) != 0;
-        status->bit8 = (saveSlots[multiSioSelect.index].word00 & 0x1000) != 0;
-        status->field9 = saveSlots[multiSioSelect.index].b05 >> 2;
-        status->field11 = saveSlots[multiSioSelect.index].b05;
-        status->field13 = saveSlots[multiSioSelect.index].b05 >> 4;
+        status->playerColor = subtask_getFlag(playerIndex);
+        status->daikaitengiri = (saveSlots[multiSioSelect.index].word00 & 2) != 0;
+        status->mastersword = (saveSlots[multiSioSelect.index].word00 & 1) != 0;
+        status->kazenosinden = (saveSlots[multiSioSelect.index].word00 & 0x200) != 0;
+        status->tokinoshinden = (saveSlots[multiSioSelect.index].word00 & 0x400) != 0;
+        status->shuurenjo = (saveSlots[multiSioSelect.index].word00 & 0x1000) != 0;
+        status->moriKey = saveSlots[multiSioSelect.index].b05 >> 2;
+        status->iceKey = saveSlots[multiSioSelect.index].b05;
+        status->fireKey = saveSlots[multiSioSelect.index].b05 >> 4;
         status->medalValue = saveSlots[multiSioSelect.index].h06;
         status->ruppyValue = saveSlots[multiSioSelect.index].w18;
         status->floatValue = func_0200dd38(floatValue);

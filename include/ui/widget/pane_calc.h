@@ -23,7 +23,7 @@ void Pane_calcScaledBase(s16 *out, const s16 *scale, const PaneScaleParam *param
 void Pane_calcScaledX(s16 *out, const s16 *a, const s16 *scale, const PaneScaleParam *param);
 void Pane_calcScaledY(s16 *out, const s16 *a, const s16 *scale, const PaneScaleParam *param);
 // Draws the tile map source of items into the tile buffer, repeated or clamped as the scale record says
-void func_020b786c(void *buffer, const Point &ofs, const Point &size, u32 *const *items, const Point &base,
+void TileBuffer_blitMapRect(void *buffer, const Point &ofs, const Point &size, u32 *const *items, const Point &base,
                    const PaneScaleParam *scale);
 }
 

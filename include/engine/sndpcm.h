@@ -9,7 +9,7 @@ typedef struct SndPcmPlayer {
     /* 00 */ s32 channel;
     /* 04 */ s32 rate;
     /* 08 */ s32 playing;
-    /* 0c */ s32 unk_0c;
+    /* 0c */ s32 finished;
     /* 10 */ u32 tag;
 } SndPcmPlayer;
 

@@ -10,7 +10,7 @@ void Set_TrySpawnChild(Entity *parent, u8 tableIndex, Entity *target) {
     const u8 *record;
     Entity *child;
 
-    if (data_0212c4f4 > 0x70) {
+    if (objWorkCount > 0x70) {
         return;
     }
     if (GetCollisionDataAtEntity(parent) != 0) {
@@ -28,7 +28,7 @@ void Set_TrySpawnChild(Entity *parent, u8 tableIndex, Entity *target) {
         typeIndex = 5;
     }
     roll = Random() & 0x1f;
-    kind = Set_KindTables[tableIndex][gameState.unk_01][typeIndex][roll];
+    kind = Set_KindTables[tableIndex][gameState.stageNo][typeIndex][roll];
     record = &Set_KindRecords[kind * 4];
 
     switch (kind) {
@@ -47,7 +47,7 @@ void Set_TrySpawnChild(Entity *parent, u8 tableIndex, Entity *target) {
         RegistObjWork(2, child);
         return;
     case 0x11:
-        if (Set_Kind11Threshold[gameState.unk_01] >= (Random() & 0x1f)) {
+        if (Set_Kind11Threshold[gameState.stageNo] >= (Random() & 0x1f)) {
             record = Set_Record11Hit;
         } else {
             record = Set_Record11Miss;

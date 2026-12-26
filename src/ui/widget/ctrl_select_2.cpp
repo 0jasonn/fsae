@@ -16,7 +16,7 @@ s32 Ctrl_advanceSelection(void *selfv) {
     s32 result = 0;
     s32 index;
 
-    if (self->flagAd != 0) {
+    if (self->isListOpen != 0) {
         return result;
     }
     index = self->sliderA->index;
@@ -34,7 +34,7 @@ s32 Ctrl_advanceSelection(void *selfv) {
     if (result != 0) {
         RectFlagPair_setFlag(self, 0);
         CtrlSelect_updateMoveFlags(self);
-        *(u16 *)(self->unk_74 + 0x18) = 10;
+        *(u16 *)(self->nextButton + 0x18) = 10;
         Menu_AcquirePoolEntry(self->pool, 2, 0x80);
     } else {
         Menu_AcquirePoolEntry(self->pool, 5, 0x80);

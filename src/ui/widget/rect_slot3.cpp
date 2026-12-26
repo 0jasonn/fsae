@@ -15,7 +15,7 @@ extern "C" void *RectSlot3_init(RectSlot3 *self);
 void *RectSlot3_init(RectSlot3 *self) {
     RectObjLink_init(self);
     self->vtable = data_02126f60;
-    self->unk_20 = 0;
+    self->text = 0;
     return self;
 }
 

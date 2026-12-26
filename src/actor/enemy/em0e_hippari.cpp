@@ -96,7 +96,7 @@ void em0e_type2_init(Entity *e) {
     VARS(Vars_Em0e, e)->lastHealth = e->health;
     e->action++;
     e->timer = 1;
-    VARS(Vars_Em0e, e)->unk_71 = 0x20;
+    VARS(Vars_Em0e, e)->breakDistance = 0x20;
     InitAnimationForceUpdate(e, 0);
 }
 
@@ -121,7 +121,7 @@ void em0e_type2_move(Entity *e) {
 // The first four bytes of em0e_template are the s8 x offsets of the dizzy shake (read as s8 here).
 
 // Dizzy state of the type 2 group: while the part is carried (partFlags set) it follows hippariCheck and is
-// released when its two pieces are pulled unk_71 apart; otherwise it shakes for the last 0x3c frames of the timeout
+// released when its two pieces are pulled breakDistance apart; otherwise it shakes for the last 0x3c frames of the timeout
 // and then returns to the previous action. The pieces are scaled by the pull distance; when released, both pulling
 // players are freed.
 void type2_piyori(Entity *e) {
@@ -156,7 +156,7 @@ void type2_piyori(Entity *e) {
         if (offset != 0) {
             e->groundFxOffsetY = 0;
         }
-        if (vars->unk_71 <= offset) {
+        if (vars->breakDistance <= offset) {
             e->health = 0;
             EnqueueSFX(0x22e);
         }
@@ -259,8 +259,8 @@ void hippariCheck(Entity *e) {
             old = puller1->x.HALF.HI;
             LinearMoveDirection(puller1, 0x40, 0x18);
             e->x.HALF.HI += (s16)(puller1->x.HALF.HI - old);
-            if (vars->unk_70 != 0) {
-                vars->unk_70 = 0;
+            if (vars->bothPullFlags != 0) {
+                vars->bothPullFlags = 0;
                 EnqueueSFX(0x96);
             }
             return;
@@ -277,8 +277,8 @@ void hippariCheck(Entity *e) {
         if (KnifeApp_isWirelessMode(app) == 0 && mode != 4) {
             puller1->knockbackDuration = 0;
         }
-        if (vars->unk_70 != 0) {
-            vars->unk_70 = 0;
+        if (vars->bothPullFlags != 0) {
+            vars->bothPullFlags = 0;
             EnqueueSFX(0x96);
         }
         return;
@@ -287,8 +287,8 @@ void hippariCheck(Entity *e) {
             old = puller2->x.HALF.HI;
             LinearMoveDirection(puller2, 0x40, 8);
             e->x.HALF.HI += (s16)(puller2->x.HALF.HI - old);
-            if (vars->unk_70 != 0) {
-                vars->unk_70 = 0;
+            if (vars->bothPullFlags != 0) {
+                vars->bothPullFlags = 0;
                 EnqueueSFX(0x96);
             }
             return;
@@ -305,8 +305,8 @@ void hippariCheck(Entity *e) {
         if (KnifeApp_isWirelessMode(app) == 0 && mode != 0x40) {
             puller2->knockbackDuration = 0;
         }
-        if (vars->unk_70 != 0) {
-            vars->unk_70 = 0;
+        if (vars->bothPullFlags != 0) {
+            vars->bothPullFlags = 0;
             EnqueueSFX(0x96);
         }
         return;
@@ -320,8 +320,8 @@ void hippariCheck(Entity *e) {
         old = vars->motiage1->x.HALF.HI;
         LinearMoveDirection(vars->motiage1, 0x20, 0x18);
         puller2->x.HALF.HI += (s16)(vars->motiage1->x.HALF.HI - old);
-        if (vars->unk_70 != 0) {
-            vars->unk_70 = 0;
+        if (vars->bothPullFlags != 0) {
+            vars->bothPullFlags = 0;
             EnqueueSFX(0x96);
         }
         return;
@@ -339,8 +339,8 @@ void hippariCheck(Entity *e) {
             puller2->x.HALF.HI += (s16)(vars->motiage1->x.HALF.HI - old);
             e->x.HALF.HI = (vars->motiage1->x.HALF.HI + vars->body0->x.HALF.HI) >> 1;
         }
-        if (vars->unk_70 != 0) {
-            vars->unk_70 = 0;
+        if (vars->bothPullFlags != 0) {
+            vars->bothPullFlags = 0;
             EnqueueSFX(0x96);
         }
         return;
@@ -358,8 +358,8 @@ void hippariCheck(Entity *e) {
             puller1->x.HALF.HI += (s16)(vars->body0->x.HALF.HI - old);
             e->x.HALF.HI = (vars->motiage1->x.HALF.HI + vars->body0->x.HALF.HI) >> 1;
         }
-        if (vars->unk_70 != 0) {
-            vars->unk_70 = 0;
+        if (vars->bothPullFlags != 0) {
+            vars->bothPullFlags = 0;
             EnqueueSFX(0x96);
         }
         return;
@@ -374,8 +374,8 @@ void hippariCheck(Entity *e) {
         delta -= old;
         vars->motiage1->x.HALF.HI += delta;
         e->x.HALF.HI = (vars->body0->x.HALF.HI + vars->motiage1->x.HALF.HI) / 2;
-        if ((vars->unk_70 & 4) == 0) {
-            vars->unk_70 |= 4;
+        if ((vars->bothPullFlags & 4) == 0) {
+            vars->bothPullFlags |= 4;
             EnqueueSFX(0x55);
         }
         return;

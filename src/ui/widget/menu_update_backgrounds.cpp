@@ -6,12 +6,9 @@
 #include "sdk/fx/fx.h"
 #include "sdk/gx/g2.h"
 
-typedef void (*MenuSpanCallback)(void *dst, s32 offset, s32 size);
-extern "C" void func_020bc43c(void *owner, const s16 *pos, MenuSpanCallback writeSpan);
-
 void Menu_SetBlendLevel(MenuWork *menu, s32 level);
 
-extern "C" void func_020bd128(MenuWork *menu, s32 offset) {
+extern "C" void Menu_UpdateBackgrounds(MenuWork *menu, s32 offset) {
     s32 zero;
     s32 y;
     s32 secondY;
@@ -22,9 +19,9 @@ extern "C" void func_020bd128(MenuWork *menu, s32 offset) {
 
     Ctrl_updateSlotsA(*(void **)((u8 *)menu + 0x340));
     Ctrl_updateSlotsA(*(void **)((u8 *)menu + 0x344));
-    Menu_applyBgScroll((MenuScrollObj *)menu->unk_358);
+    Menu_applyBgScroll((MenuScrollObj *)menu->listCtrl);
     MTX_Identity22_(&matrix);
-    scroll = menu->sub.scroll38c;
+    scroll = menu->sub.viewTop;
     zero = 0;
     y = scroll - 0x12;
     G2x_SetBGyAffine_(0x04001030, &matrix, zero, zero, offset, y);
@@ -32,14 +29,14 @@ extern "C" void func_020bd128(MenuWork *menu, s32 offset) {
     G2x_SetBGyAffine_(0x04000030, &matrix, zero, zero, offset, secondY);
     if (offset == 0) {
         if (((*(volatile u32 *)0x04001000 & 0xe000) >> 13) != 0) {
-            if (menu->unk_358->flagAd == 0) {
+            if (menu->listCtrl->isListOpen == 0) {
                 *(volatile u32 *)0x04000000 &= ~0xe000;
             }
             *(volatile u32 *)0x04001000 &= ~0xe000;
         }
     } else {
         if (((*(volatile u32 *)0x04001000 & 0xe000) >> 13) == 0) {
-            if (menu->unk_358->flagAd == 0) {
+            if (menu->listCtrl->isListOpen == 0) {
                 *(volatile u32 *)0x04000000 = (*(volatile u32 *)0x04000000 & ~0xe000) | 0x2000;
             }
             *(volatile u32 *)0x04001000 = (*(volatile u32 *)0x04001000 & ~0xe000) | 0x2000;
@@ -48,10 +45,10 @@ extern "C" void func_020bd128(MenuWork *menu, s32 offset) {
     }
     first[0] = 0;
     first[1] = 0xae;
-    func_020bc43c(&menu->sub.unk_370, first, Menu_Bg3WriteA);
+    MenuList_writeRows(&menu->sub.list, first, Menu_Bg3WriteA);
     second[0] = 0xae;
     second[1] = 0x142;
-    func_020bc43c(&menu->sub.unk_370, second, Menu_Bg3WriteB);
-    *(s16 *)&menu->sub.unk_38e[2] = menu->sub.scroll38c;
+    MenuList_writeRows(&menu->sub.list, second, Menu_Bg3WriteB);
+    *(s16 *)&menu->sub.unk_38e[2] = menu->sub.viewTop;
     *(s16 *)&menu->sub.unk_38e[4] = *(s16 *)&menu->sub.unk_38e[0];
 }

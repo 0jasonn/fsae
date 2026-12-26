@@ -10,7 +10,7 @@
 // Actor em28: em28_normal, em28_damage, em28_init, em28_getdir, em28_move, em28_wait, em28_dushInit, em28_dush,
 // em28_attack, em28_attackwait, plCheck, dushInit, bgcheck, getDushDir, swordMgr.
 
-extern const EntityFunc data_020d334c[]; // per action function table of em28
+extern const EntityFunc em28_normalActions[]; // per action function table of em28
 
 // em28_normal (0x02040f34): counts the idle timer, starts a dash when a player is ready, runs the action function,
 // updates the sword and claims the shared player slot in em28_claim when the game is not in wireless mode.
@@ -29,14 +29,14 @@ void em28_normal(Entity *e) {
         EmMagneMove(e, 0x80);
     }
 
-    data_020d334c[e->action](e);
+    em28_normalActions[e->action](e);
     swordMgr(e);
 
     if (KnifeApp_isWirelessMode(KnifeApp_getInstance()) == 0) {
-        if (em28_claim.unk_4 != *Knife_Single_SinglePlay_GetInstance()) {
+        if (em28_claim.lastControlledPlayer != *Knife_Single_SinglePlay_GetInstance()) {
             u8 fresh = *Knife_Single_SinglePlay_GetInstance();
             em28_claim.claimed = 0x78;
-            em28_claim.unk_4 = fresh;
+            em28_claim.lastControlledPlayer = fresh;
         }
     }
 
@@ -55,7 +55,7 @@ void em28_damage(Entity *e) {
             V(e)->target = playerWork[e->contactedEntity->type].entity;
         }
     }
-    GenericKnockback(e, em27_handlerTable);
+    GenericKnockback(e, em28_actions);
 }
 
 void em28_init(Entity *e) {
@@ -72,7 +72,7 @@ void em28_init(Entity *e) {
     e->hitbox = em28_hitbox;
     e->timer = 0x64;
     em28_claim.claimed = 0;
-    em28_claim.unk_4 = 0;
+    em28_claim.lastControlledPlayer = 0;
     InitAnimationForceUpdate(e, 0);
 }
 

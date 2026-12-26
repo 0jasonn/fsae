@@ -22,7 +22,7 @@ void Set30(Entity *e) {
 }
 
 // set30_init (0x02068e18): sets up the actor (type2 keeps its low two bits, bit 7 becomes typeFlag) and picks its
-// vgroup from the per-stage table (data_020da714) or, from stage 5 on, from the current frame's roomNo (data_020da754).
+// vgroup from the per-stage table (set30_vgroupsByStage) or, from stage 5 on, from the current frame's roomNo (set30_vgroupsByRoom).
 void set30_init(Entity *e) {
     if ((e->type2 & 0x7f) == 3) {
         e->type2 = (e->type2 & 0x80) | (gameState.playerCount - 2);
@@ -37,14 +37,14 @@ void set30_init(Entity *e) {
     e->type2 = e->type2 & 3;
     e->spriteSettings.drawList = 2;
     if (gameState.active != 0) {
-        GetVGroup(e, data_020da714[e->type2 + 0xc]);
+        GetVGroup(e, set30_vgroupsByStage[e->type2 + 0xc]);
         return;
     }
-    if (gameState.unk_01 >= 5) {
-        const FRAME_INFO_ *frame = bgmIndexTable[gameState.unk_01][gameState.unk_48].frame;
-        GetVGroup(e, data_020da754[e->type2 + frame->roomNo * 3]);
+    if (gameState.stageNo >= 5) {
+        const FRAME_INFO_ *frame = bgmIndexTable[gameState.stageNo][gameState.floorNo].frame;
+        GetVGroup(e, set30_vgroupsByRoom[e->type2 + frame->roomNo * 3]);
     } else {
-        GetVGroup(e, data_020da714[e->type2 + gameState.unk_01 * 3]);
+        GetVGroup(e, set30_vgroupsByStage[e->type2 + gameState.stageNo * 3]);
     }
 }
 

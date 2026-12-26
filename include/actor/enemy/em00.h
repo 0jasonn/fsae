@@ -5,26 +5,26 @@
 #include "engine/functions.h"
 #include "game/cockpitdata.h"
 
-extern EntityFunc data_020cfcac[];
-extern u8 data_020cfd14[];
-extern u8 data_020cfc74[];
-extern u8 data_020cfc6c[];
-extern s8 data_020cfc7c[];
-extern u8 data_020cfc70[];
-extern EntityFunc data_020cfddc[];
+extern EntityFunc em00_normalActions[];
+extern u8 em00_actions[];
+extern u8 em00_hitbox[];
+extern u8 em00_waitTimes[];
+extern s8 em00_tamaOffsets[];
+extern u8 em00_moveTimes[];
+extern EntityFunc em0b_actions[];
 extern u8 em2b_hitbox[];
-extern s8 data_020cfdfc[];
-extern EntityFunc data_020cfe10[];
+extern s8 em0b_trapCheckOffsets[];
+extern EntityFunc em0c_actions[];
 #include "engine/em12_type_masks.h"
-extern EntityFunc data_020cfec8[];
-extern EntityFunc data_020cfe94[];
+extern EntityFunc em0e_typeActions[];
+extern EntityFunc em0e_type0Actions[];
 
 BOOL trapAttBitCheck(Entity *e); // original trapAttBitCheck(OBJ_WORK_*), defined later in the E units
 
-extern EntityFunc data_020cfd70[];
-extern EntityFunc data_020cfd5c[];
+extern EntityFunc em0a_actions[];
+extern EntityFunc em0a_normalActions[];
 #include "engine/data_0212c540.h"
-extern u8 data_020cfd54[];
+extern u8 em0a_hitbox[];
 
 void getmoveinfo(Entity *e);
 

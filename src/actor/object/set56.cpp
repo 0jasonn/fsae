@@ -7,14 +7,14 @@
 //   0x02072638 knife_event_check (original name event_check)
 //   0x02072684 link_disp (original name) is in scratch/agentD/nonmatching (near miss)
 
-extern const EntityFunc data_02116500[]; // indexed by e->action
+extern const EntityFunc link_actions[]; // indexed by e->action
 
 void knife_event_check(Entity *e);
 void link_disp(Entity *e);
 
 void Set56(Entity *e) {
     knife_event_check(e);
-    data_02116500[e->action](e);
+    link_actions[e->action](e);
     link_disp(e);
 }
 

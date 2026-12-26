@@ -88,7 +88,7 @@ void set5c_vanish(Entity *e) {
 
 void set5c_update(Entity *e) {
     set5c_event_check(e);
-    data_020d9028[e->action](e);
+    set5d_actions[e->action](e);
     zelda_disp(e);
 }
 

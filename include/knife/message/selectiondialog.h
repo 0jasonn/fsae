@@ -21,19 +21,19 @@ typedef struct KnifeSelectDialog {
     KnifeSelectEntry entries[4]; // 0x08
     u8 msgScrn[0x38];   // 0x28: copy of the message screen info
     u16 *entryTiles;    // 0x60: tile buffer the entries are written to
-    u16 unk_64;
+    u16 msgId;
     s8 visibleRequest; // 0x66: requested visibility (setVisible)
     s8 state;           // 0x67: 0 idle, 6 finished, others while open or closing
-    u8 unk_68;
+    u8 initialSelection;
     u8 unk_69;
-    u8 unk_6a;
+    u8 highlightPalette;
     u8 unk_6b[0x6e - 0x6b];
     s16 offsetY;        // 0x6e: y of the frame (tiles)
-    s16 unk_70;
-    s16 unk_72;
+    s16 widthCells;
+    s16 heightCells;
     s16 timer;          // 0x74: animation time, 0x1000 when complete
     s16 speed;          // 0x76
-    u32 unk_78;
+    u32 fillColor;
 } KnifeSelectDialog;
 
 // Half the frame size with its border, in tiles

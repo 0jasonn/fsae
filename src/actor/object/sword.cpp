@@ -16,7 +16,7 @@
 // common update.
 void Sword(Entity *e) {
     if (objActionsFrozen == 0) {
-        data_020dc71c[e->action](e);
+        sword_actions[e->action](e);
     }
     DrawEntity(e);
 }
@@ -56,7 +56,7 @@ void sword_init(Entity *e) {
         } else {
             e->attackDamage = playerWork[e->type].nutBits.power * 2 + 4;
             sword_move(e);
-            SoundReqClipped(playerWork[e->type].entity, data_020dc704[func_02085620((u32)data_020dc707)]);
+            SoundReqClipped(playerWork[e->type].entity, sword_swingSoundIds[func_02085620((u32)sword_swingSoundWeights)]);
         }
         AddCheckSlot(e);
     } else {
@@ -185,8 +185,8 @@ clear_c3:
     PutObjWork(e);
 }
 
-extern const s8 data_020dc70a[];
-extern const s8 data_020dc77c[];
+extern const s8 sword_clashOffsets[];
+extern const s8 sword_hitboxRects[];
 
 void sword_plsync(Entity *e, Entity *other) {
     u16 idx;
@@ -223,8 +223,8 @@ void sword_plsync(Entity *e, Entity *other) {
                     w->objKind = 6;
                     w->objId = 0xf;
                     w->type = 0x10;
-                    w->x.HALF.HI = e->x.HALF.HI + data_020dc70a[e->animationState];
-                    w->y.HALF.HI = e->y.HALF.HI + data_020dc70a[e->animationState + 1];
+                    w->x.HALF.HI = e->x.HALF.HI + sword_clashOffsets[e->animationState];
+                    w->y.HALF.HI = e->y.HALF.HI + sword_clashOffsets[e->animationState + 1];
                     w->z.WORD = e->z.WORD;
                     RegistObjWork(6, w);
                 }
@@ -264,10 +264,10 @@ void sword_plsync(Entity *e, Entity *other) {
         }
     }
     idx = (other->frameIndex - 0x25) << 2;
-    ((s8 *)e->hitbox)[0] = data_020dc77c[idx];
-    ((s8 *)e->hitbox)[1] = data_020dc77c[idx + 1];
-    ((s8 *)e->hitbox)[6] = data_020dc77c[idx + 2];
-    ((s8 *)e->hitbox)[7] = data_020dc77c[idx + 3];
+    ((s8 *)e->hitbox)[0] = sword_hitboxRects[idx];
+    ((s8 *)e->hitbox)[1] = sword_hitboxRects[idx + 1];
+    ((s8 *)e->hitbox)[6] = sword_hitboxRects[idx + 2];
+    ((s8 *)e->hitbox)[7] = sword_hitboxRects[idx + 3];
     if (e->spriteSettings.flipX) {
         ((s8 *)e->hitbox)[0] = -((s8 *)e->hitbox)[0];
     }
@@ -330,12 +330,12 @@ void swordEvent(Entity *e) {
     beforeTile = afterTile = 0;
     if (idx >= 0xb) {
         u8 k = (idx - 0xb) & 1;
-        dx = data_020dc728[k * 4];
+        dx = sword_eventOffsets[k * 4];
         idx = 1;
-        dy = data_020dc728[k * 4 + 1];
+        dy = sword_eventOffsets[k * 4 + 1];
     }
-    dx = dx + data_020dc728[idx * 2];
-    dy = dy + data_020dc728[idx * 2 + 1];
+    dx = dx + sword_eventOffsets[idx * 2];
+    dy = dy + sword_eventOffsets[idx * 2 + 1];
     if (3 > idx) {
         if (((SwordFlipView *)&owner->spriteSettings)->flipX) {
             dx = -dx;
@@ -345,17 +345,17 @@ void swordEvent(Entity *e) {
         if (idx >= 3) {
             beforeTile = ((u32)(e->y.HALF.HI + dy) << 12) >> 16;
             if (idx < 5) {
-                dy = dy - data_021167fc;
+                dy = dy - sword_sweepStep;
             } else {
-                dy = dy + data_021167fc;
+                dy = dy + sword_sweepStep;
             }
             afterTile = ((u32)(e->y.HALF.HI + dy) << 12) >> 16;
         } else if (frame >= 0xc) {
             beforeTile = (u16)((e->x.HALF.HI + dx) >> 4);
             if (((SwordFlipView *)&owner->spriteSettings)->flipX) {
-                dx += data_021167fc;
+                dx += sword_sweepStep;
             } else {
-                dx -= data_021167fc;
+                dx -= sword_sweepStep;
             }
             afterTile = (u16)((e->x.HALF.HI + dx) >> 4);
         }
@@ -403,8 +403,8 @@ void swordEvent(Entity *e) {
     effect->objKind = 6;
     effect->objId = 0xf;
     effect->type = 0x1a;
-    effect->x.HALF.HI = e->x.HALF.HI + data_020dc712[e->animationState];
-    effect->y.HALF.HI = e->y.HALF.HI + data_020dc712[e->animationState + 1];
+    effect->x.HALF.HI = e->x.HALF.HI + sword_hitEffectOffsets[e->animationState];
+    effect->y.HALF.HI = e->y.HALF.HI + sword_hitEffectOffsets[e->animationState + 1];
     effect->z.WORD = e->z.WORD;
     RegistObjWork(6, effect);
 }

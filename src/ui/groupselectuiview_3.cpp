@@ -35,7 +35,7 @@ void groupSelectUIView::updateScan(void) {
 
     manager = Knife_Comm_WirelessManager_getInstance();
     for (i = 0; i < roomCount; i++) {
-        rooms[i]->unk_0c = 0;
+        rooms[i]->isSeen = 0;
     }
     scanCount = Knife_Comm_WirelessManager_getMaxParents(manager);
     for (scanIndex = 0; scanIndex < scanCount; scanIndex++) {
@@ -48,7 +48,7 @@ void groupSelectUIView::updateScan(void) {
         }
     }
     for (i = 0; i < roomCount; i++) {
-        if (rooms[i]->unk_0c == 0) {
+        if (rooms[i]->isSeen == 0) {
             removeRoomPane(rooms[i]);
         }
     }

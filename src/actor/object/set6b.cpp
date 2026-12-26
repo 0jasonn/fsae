@@ -1,18 +1,18 @@
 #include "engine/functions.h"
 #include "global.h"
+#include "actor/object/object_handlers.h"
 
 // Set6b actor (module set6b). Address -> name:
-//   0x0206127c Set6b (provisional: dispatches e->action through data_02115a4c)
+//   0x0206127c Set6b (provisional: dispatches e->action through set6b_actions)
 //   0x02061298 set6b_init
 //   0x02061330 set6b_wait
 //   0x020613b4 set6b_move
 //   0x0206140c set6b_tidimu (original name)
 
-extern const EntityFunc data_02115a4c[]; // indexed by e->action
 extern s16 scrollArgs[3];
 
 void Set6b(Entity *e) {
-    data_02115a4c[e->action](e);
+    set6b_actions[e->action](e);
 }
 
 void set6b_init(Entity *e) {

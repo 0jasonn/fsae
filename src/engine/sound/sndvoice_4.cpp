@@ -19,13 +19,13 @@ void SndVoice_UpdateList(void) {
     s32 levelA;
 
     status = SND_GetPlayerStatus();
-    voice = (SndVoiceFull *)LinkList_Next(&data_02183eb8, 0);
+    voice = (SndVoiceFull *)LinkList_Next(&sndVoiceActiveList, 0);
     if (voice == 0) {
         return;
     }
     minVolume = -0x8000;
     do {
-        next = (SndVoiceFull *)LinkList_Next(&data_02183eb8, (u8 *)voice);
+        next = (SndVoiceFull *)LinkList_Next(&sndVoiceActiveList, (u8 *)voice);
         if (voice->finished == 0) {
             if (SND_IsFinishedCommandTag(voice->commandTag) != 0) {
                 voice->finished = 1;
@@ -34,11 +34,11 @@ void SndVoice_UpdateList(void) {
         if (voice->finished != 0 && (status & (1 << voice->track)) == 0) {
             SndVoice_Release((SndVoice *)voice);
         } else {
-            SndList_Advance(&voice->subList);
-            levelB = data_020cd280[voice->unk_41];
-            levelC = data_020cd280[voice->unk_40];
-            levelA = data_020cd280[*((u8 *)voice->list + 0x20)];
-            volume = data_020cd280[(s32)SndList_GetCurrent(&voice->subList) >> 8];
+            SndFader_Update(&voice->subList);
+            levelB = sndDecibelSquareTable[voice->externalVolume];
+            levelC = sndDecibelSquareTable[voice->initialVolume];
+            levelA = sndDecibelSquareTable[*((u8 *)voice->list + 0x20)];
+            volume = sndDecibelSquareTable[(s32)SndFader_Get(&voice->subList) >> 8];
             volume += levelA + (levelC + levelB);
             if (volume < minVolume) {
                 volume = minVolume;
@@ -49,7 +49,7 @@ void SndVoice_UpdateList(void) {
                 SND_SetPlayerVolume(voice->track, volume);
                 voice->volume = volume;
             }
-            if (voice->state == 2 && SndList_IsFull(&voice->subList) != 0) {
+            if (voice->state == 2 && SndFader_IsFinished(&voice->subList) != 0) {
                 SndVoice_Stop((SndVoice *)voice);
             }
             if (voice->startPending != 0) {
@@ -69,7 +69,7 @@ SndVoice *SndVoicePool_Start(SndVoiceRef *ref, s32 pool, s32 priority) {
     u8 *entry;
     SndVoice *voice;
 
-    entry = (u8 *)data_02184304 + pool * 0x24;
+    entry = (u8 *)sndPlayerTable + pool * 0x24;
     if (ref->voice != 0) {
         Menu_ReleaseRef((void * volatile *)ref);
     }

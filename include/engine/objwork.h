@@ -17,4 +17,11 @@ Entity *GetObjWork2(Entity *e);
 Entity *GetChildWork(Entity *parent, u8 type, u8 type2);
 void RotateObjWork(u8 list);
 
+extern u8 putWorkSlots[];  // free pool slot stack
+extern u8 putWorkCount;    // free pool slot count
+extern u8 objWorkPool[];   // object pool
+extern u8 objWorkSpPool[]; // end of the enemy part of the pool
+extern u8 objWorkCount;    // spawn limit, children are not spawned while it is 0x70 or more
+extern u8 objWorkSpCount;
+
 #endif

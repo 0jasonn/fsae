@@ -36,7 +36,7 @@ public:
 };
 
 // Knife::File::System (data_02172138): the loader state. queue is the sentinel of the list of entities waiting to be
-// read. The thread stack (0x4000 bytes) follows the thread object and ends at data_02176238.
+// read. The thread stack (0x4000 bytes) follows the thread object and ends at m4aSoundWork.
 class System {
 public:
     static void threadFunction(void *arg);
@@ -69,7 +69,7 @@ public:
     char name[0x1b];
 };
 
-// data_02176238: the sound globals of the m4a code (src/engine/sound/m4a.cpp) with the file records at 0x1c
+// m4aSoundWork: the sound globals of the m4a code (src/engine/sound/m4a.cpp) with the file records at 0x1c
 class FileTable {
 public:
     u8 flags;           // 0x00: bit 0: a pause is pending
@@ -116,7 +116,7 @@ u32 Knife_File_Entity_getField54(Knife::File::Entity *self);
 u8 Knife_File_Entity_isReadDone(Knife::File::Entity *self);
 extern char data_0211abcc[]; // vtable the List dtors leave behind
 extern Knife::File::System data_02172138;
-extern Knife::File::FileTable data_02176238;
+extern Knife::File::FileTable m4aSoundWork;
 extern Knife::File::Entity *data_02176278[16];
 extern Knife::File::SlotInfo data_021762b8[16];
 }

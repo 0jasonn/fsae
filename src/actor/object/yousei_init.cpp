@@ -18,7 +18,7 @@
 #include "engine/task_state.h"
 #include "engine/sound/sound_req.h"
 
-extern const u8 data_02117e0c[]; // data id of the fairy demo by gameState.unk_01
+extern const u8 yousei_dataIdByStage[]; // data id of the fairy demo by gameState.stageNo
 
 // yousei_init (0x02081d3c): sets up the fairy demo scene: clears the object, background and message state, loads
 // the demo data and resets the display shadow and the effect state.
@@ -53,7 +53,7 @@ void yousei_init(void) {
     if (allPlayersClearedDifficulty2() != 0) {
         dataId = 0x2a;
     } else {
-        dataId = data_02117e0c[gameState.unk_01];
+        dataId = yousei_dataIdByStage[gameState.stageNo];
     }
     DataLoad((u16)dataId);
     DataLoad(1);

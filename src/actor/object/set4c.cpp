@@ -9,7 +9,7 @@
 //   0x0205e4d0 set4c_move (original name)
 
 void Set4c(Entity *e) {
-    data_020d8db0[e->action](e);
+    set4c_actions[e->action](e);
 }
 
 // set4c_init, 0x0205e3d4: sets the status, damage and hitbox of its type and loads the rest/active frame counts
@@ -23,10 +23,10 @@ void set4c_init(Entity *e) {
     e->hurtType = 0x24;
     e->attackKnockback = 6;
     e->attackDamage = 4;
-    e->hitbox = data_020d8dc8[e->type];
-    v->activeFrames = data_020d8dbc[(e->type2 & 0xf) * 2];
+    e->hitbox = set4c_hitboxes[e->type];
+    v->activeFrames = set4c_frameCounts[(e->type2 & 0xf) * 2];
     v->timer = (e->type2 >> 4) * 0x3c;
-    v->restFrames = data_020d8dbc[(e->type2 & 0xf) * 2 + 1];
+    v->restFrames = set4c_frameCounts[(e->type2 & 0xf) * 2 + 1];
     if (v->timer == 0) {
         v->timer = 1;
     }

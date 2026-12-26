@@ -30,7 +30,7 @@ BOOL HudManager::isJustStartedCallAnim(int player) const {
 
 // HudManager::setStateOne (0x0209eb70, name guessed): sets the game-over state to 1
 void HudManager::setStateOne(void) {
-    state170 = 1;
+    gameOverState = 1;
 }
 
 }
@@ -43,31 +43,31 @@ void Knife_Hud_HudManager_startGameOverAnim(Knife::Hud::HudManager *self) {
     KnifeHudVars *hud = (KnifeHudVars *)self;
     s32 language = KnifeApp_getCurrentLanguage(KnifeApp_getInstance());
     s32 type = self->getGameOverCharDataType((Knife::Message::Language)language);
-    const KnifeHudBannerChars *chars = &data_020ddd8c[language];
+    const KnifeHudBannerChars *chars = &knifeHud_gameOverCharsTable[language];
     s32 found;
     s32 count = 0;
     s32 i;
 
     while (chars->ch[count] != 0) {
         found = -1;
-        for (i = 0; data_020ddecc[type].entry[i].code != 0; i++) {
-            if (chars->ch[count] == data_020ddecc[type].entry[i].code) {
+        for (i = 0; knifeHud_bannerGlyphTable[type].entry[i].code != 0; i++) {
+            if (chars->ch[count] == knifeHud_bannerGlyphTable[type].entry[i].code) {
                 found = i;
                 break;
             }
         }
-        hud->records[count].unk_00 = found;
-        hud->records[count].unk_04 = data_020de1dc[language].x[count] << 12;
-        hud->records[count].unk_08 = -0x50000;
-        hud->records[count].unk_0c = 0;
-        hud->records[count].unk_10 = 0;
+        hud->records[count].glyphNo = found;
+        hud->records[count].x = knifeHud_gameOverCharXTable[language].x[count] << 12;
+        hud->records[count].y = -0x50000;
+        hud->records[count].speedY = 0;
+        hud->records[count].delayTimer = 0;
         count++;
     }
-    hud->records[count].unk_00 = -1;
+    hud->records[count].glyphNo = -1;
     for (i = 0; i < count; i++) {
-        hud->records[i].unk_10 = i * 0x78 / count;
+        hud->records[i].delayTimer = i * 0x78 / count;
     }
-    hud->state170 = 2;
+    hud->gameOverState = 2;
 }
 
 // Functions in this file (names guessed from the stored state, the debug build has none, except isGameoverMode):
@@ -78,17 +78,17 @@ namespace Hud {
 
 // HudManager::setStateThree (0x0209ecbc, name guessed): sets the game-over state to 3
 void HudManager::setStateThree(void) {
-    state170 = 3;
+    gameOverState = 3;
 }
 
 // HudManager::setStateNone (0x0209ecc8, name guessed): clears the game-over state
 void HudManager::setStateNone(void) {
-    state170 = 0;
+    gameOverState = 0;
 }
 
 // HudManager::isGameoverMode() const (0x0209ecd4): true while the game-over state is set
 BOOL HudManager::isGameoverMode(void) const {
-    return state170 != 0;
+    return gameOverState != 0;
 }
 
 }
@@ -174,7 +174,7 @@ void Knife_Hud_HudManager_transferUnactiveEquipIconBasePalette(Knife::Hud::HudMa
     u8 language;
 
     flag = subtask_getFlag(player);
-    language = gameState.unk_8e;
+    language = gameState.themeNo;
     row = 0x78;
     if (language == 1 || language == 4) {
         row = 0x7c;
@@ -197,7 +197,7 @@ void Knife_Hud_HudManager_updateEquipIcon(Knife::Hud::HudManager *self, s32 mode
         Knife_Hud_HudManager_updateEquipIcon_single(self, mode);
     }
     for (i = 0; i < 2; i++) {
-        KnifeHudInterp_step(&v->interp[i], v->field6c);
+        KnifeHudInterp_step(&v->interp[i], v->interpStep);
     }
 }
 
@@ -212,7 +212,7 @@ static inline void KnifeHud_setOam(KnifeHudOamEntry *oam, u32 attr01, u16 attr2)
 }
 
 static inline int KnifeHud_isWideLanguage(void) {
-    return gameState.unk_8e == 1 || gameState.unk_8e == 4;
+    return gameState.themeNo == 1 || gameState.themeNo == 4;
 }
 
 // Knife_Hud_HudManager_updateEquipIcon_single (0x0209eef4): writes the two equipment icons of the single play HUD
@@ -238,7 +238,7 @@ extern "C" void Knife_Hud_HudManager_updateEquipIcon_single(Knife::Hud::HudManag
     u32 frameAttr2;
 
     for (int i = 0; i < 2; i++) {
-        item = v->field70[i];
+        item = v->equipItems[i];
         if (item >= 0xff) {
             continue;
         }
@@ -294,7 +294,7 @@ extern "C" void Knife_Hud_HudManager_updateEquipIcon_wireless(Knife::Hud::HudMan
     v = (KnifeHudVars *)self;
     oam = (KnifeHudOamEntry *)objAffineSet + mode * 128;
     slot = localPlayerIndex;
-    item = v->field70[0];
+    item = v->equipItems[0];
     if (item >= 0xff) {
         return;
     }

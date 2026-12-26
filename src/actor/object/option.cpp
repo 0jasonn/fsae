@@ -126,8 +126,8 @@ void copy_appear(Entity *e) {
             row = 2;
             break;
         }
-        v->animBounds[1] = data_020d8ac8[row][e->type2 * 2];
-        v->patBase = data_020d8ac8[row][e->type2 * 2 + 1];
+        v->animBounds[1] = option_copyAppearTable[row][e->type2 * 2];
+        v->patBase = option_copyAppearTable[row][e->type2 * 2 + 1];
         v->animBounds[0] = e->x.HALF.HI;
         ObjAnimMoveSet(e, v->animBounds, 0x14);
     } else if (ObjAnimMoveLine(e) != 0) {
@@ -195,7 +195,7 @@ void mode_out(Entity *e) {
         displayState.bg[0].scrollY += 2;
     } else {
         void *instance = KnifeApp_getInstance();
-        u8 *resource = KnifeApp_getZeldaResource_08ddcc(instance, data_02171d20[effectState.panelPhase]);
+        u8 *resource = KnifeApp_getZeldaResource_08ddcc(instance, option_resourceIds[effectState.panelPhase]);
         MI_UncompressLZ16(resource, (void *)0x0600e000);
         e->action = 3;
     }
@@ -232,7 +232,7 @@ void change_panel(Entity *e) {
     if (e->action == 0) {
         e->action = 1;
         e->spriteSettings.draw = 2;
-        if (data_021348d8 == 0) {
+        if (languageIndex == 0) {
             e->frameIndex = 9;
             e->tileLo = e->type2 << 3;
         } else {
@@ -294,7 +294,7 @@ void langStar(Entity *e) {
         e->x.HALF.HI = e->type2 * 0xb0 + 0x20;
         InitAnimationForceUpdate(e, 2);
     }
-    e->y.HALF.HI = (data_021348d8 - 1) * 0x1c - 2;
+    e->y.HALF.HI = (languageIndex - 1) * 0x1c - 2;
     UpdateAnimationSingleFrame(e);
 }
 
@@ -310,7 +310,7 @@ void star_adjust(Entity *e, s16 a, s16 b) {
 }
 
 // langCursor, 0x0205c7b0: the language selection cursor. On the first frame it places itself on the line of its type2;
-// afterwards it uses palette 2 while its line is the selected one (data_021348d8) and palette 1 otherwise.
+// afterwards it uses palette 2 while its line is the selected one (languageIndex) and palette 1 otherwise.
 void langCursor(Entity *e) {
     if (e->action == 0) {
         e->action = 1;
@@ -322,13 +322,13 @@ void langCursor(Entity *e) {
         e->y.HALF.HI = (e->type2 - 1) * 0x1c - 2;
         e->frameIndex = 0xb;
     }
-    e->spriteSettings.palette = (e->type2 == data_021348d8) ? 2 : 1;
+    e->spriteSettings.palette = (e->type2 == languageIndex) ? 2 : 1;
 }
 
 // option_dialog, 0x0205c84c: the option panel dialog actor; reads effectState directly (a cached EffectState* swapped r4/r5).
 
-extern const u16 data_020d8a98[]; // (x, y) per slot
-extern const u16 data_020d8a9a[]; // the y halfwords of data_020d8a98
+extern const u16 option_dialogStartPositions[]; // (x, y) per slot
+extern const u16 data_020d8a9a[]; // the y halfwords of option_dialogStartPositions
 
 void option_dialog(Entity *e) {
     switch (e->type2) {
@@ -353,9 +353,9 @@ void option_dialog(Entity *e) {
         e->spriteSettings.oamPriority = 1;
         e->spriteSettings.draw = 2;
         e->spriteSettings.drawList = 2;
-        e->x.HALF.HI = data_020d8a98[effectState.slotB * 2];
+        e->x.HALF.HI = option_dialogStartPositions[effectState.slotB * 2];
         e->y.HALF.HI = data_020d8a9a[effectState.slotB * 2];
-        ObjAnimMoveSet(e, data_020d8a8c[effectState.slotB], 0x10);
+        ObjAnimMoveSet(e, option_dialogPositions[effectState.slotB], 0x10);
         // falls through: the first frame already advances the move
     case 1:
         if (ObjAnimMoveLine(e)) {
@@ -368,7 +368,7 @@ void option_dialog(Entity *e) {
             return;
         }
         e->action = 3;
-        ObjAnimMoveSet(e, &data_020d8a98[effectState.slotB * 2], 10);
+        ObjAnimMoveSet(e, &option_dialogStartPositions[effectState.slotB * 2], 10);
         SoundReq(0x44);
         break;
     default:
@@ -380,7 +380,7 @@ void option_dialog(Entity *e) {
 }
 
 // Per-slot dialog position {x, y} and animation bounds; the slot is effectState.slotB or effectState.panelState
-extern const u8 data_020d8a74[];
+extern const u8 option_guideY[];
 
 // No-op action slot
 void option_nop(void) {
@@ -406,7 +406,7 @@ void optionGuide(Entity *e) {
 
     if (e->type2 != 0) {
         slot = effectState.panelState;
-        e->y.HALF.HI = data_020d8a8c[slot][1] + 0x10;
+        e->y.HALF.HI = option_dialogPositions[slot][1] + 0x10;
         if (effectState.panelMode == 2) {
             e->spriteSettings.draw = 2;
         }
@@ -422,6 +422,6 @@ void optionGuide(Entity *e) {
     if (saveSlots[slot].status <= 0) {
         return;
     }
-    e->y.HALF.HI = data_020d8a74[slot];
+    e->y.HALF.HI = option_guideY[slot];
     e->spriteSettings.draw = 2;
 }

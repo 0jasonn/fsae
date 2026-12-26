@@ -10,7 +10,7 @@ void Knife_Message_TextRender_onReadSelectTag(void *a) {
     KnifeTextRender *self = (KnifeTextRender *)a;
 
     self->selectTable[self->selectCount * 2] = self->startX / 8;
-    self->selectTable[self->selectCount * 2 + 1] = self->unk_32 / 8;
+    self->selectTable[self->selectCount * 2 + 1] = self->posY / 8;
     self->selectCount = self->selectCount + 1;
 }
 

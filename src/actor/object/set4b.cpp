@@ -7,10 +7,10 @@
 //   (set4b_init at 0x0205e29c is in scratch/agentF/nonmatching)
 //   (set4b_move at 0x0205e300 is in the next unit)
 
-extern const EntityFunc data_02115898[]; // state table indexed by e->action
+extern const EntityFunc set4b_actions[]; // state table indexed by e->action
 
 void Set4b(Entity *e) {
-    data_02115898[e->action](e);
+    set4b_actions[e->action](e);
 }
 
 // Set4b actor (module set4b), third unit: set4b_init (0x0205e29c), between Set4b and its state functions.

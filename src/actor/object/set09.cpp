@@ -15,12 +15,12 @@
 //   0x02062e14 set09_wait2 (original name)
 //   0x02062e30 set09_swon
 
-extern const EntityFunc data_020d9f38[]; // indexed by e->action
+extern const EntityFunc set09_actions[]; // indexed by e->action
 void BgmSet(void);
 void set6b_setenemy(Entity *e, u8 index);
 
 void Set09(Entity *e) {
-    data_020d9f38[e->action](e);
+    set09_actions[e->action](e);
 }
 
 void set09_init(Entity *e) {
@@ -63,7 +63,7 @@ void set09_wait(Entity *e) {
     if (e->unk_16 != 0) {
         if (e->objId != 0x70 && e->objId != 0x71) {
             SoundReq(0x1a1);
-            gameState.unk_26 = 0x1a1;
+            gameState.currentBgmId = 0x1a1;
         }
         if (e->objId == 9) {
             u8 count52 = gameState.unk_50[2];
@@ -74,7 +74,7 @@ void set09_wait(Entity *e) {
 }
 
 void set09_initset(Entity *e) {
-    if (CountBits(VARS(Vars_Set09, e)->unk_64) >= e->timer) {
+    if (CountBits(VARS(Vars_Set09, e)->usedSlotBits) >= e->timer) {
         e->action = 3;
         return;
     }
@@ -82,7 +82,7 @@ void set09_initset(Entity *e) {
 }
 
 void set09_move(Entity *e) {
-    if (CountBits(VARS(Vars_Set09, e)->unk_64) < e->timer) {
+    if (CountBits(VARS(Vars_Set09, e)->usedSlotBits) < e->timer) {
         set6b_setenemy(e, 0x5a);
     }
     if (e->x.HALF.HI == 0) {
@@ -122,8 +122,8 @@ void set09_swon(Entity *e) {
                 gameState.unk_50[2]--;
             }
         }
-        if ((e->objId == 9 && gameState.unk_50[2] == 0) || (e->objId == 0x71 && gameState.unk_26 == 0x1a1)) {
-            gameState.unk_26 = 0;
+        if ((e->objId == 9 && gameState.unk_50[2] == 0) || (e->objId == 0x71 && gameState.currentBgmId == 0x1a1)) {
+            gameState.currentBgmId = 0;
             BgmSet();
         }
     }

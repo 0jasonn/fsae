@@ -1,8 +1,8 @@
 #include "engine/functions.h"
 #include "global.h"
 #include "engine/irq.h"
+#include "actor/object/key.h"
 
-extern s16 data_02115c78[];            // shared with door_silver_init, [type][3] flat
 #include "engine/effect_state.h"
 
 // lever, 0x020699a4
@@ -17,7 +17,7 @@ void lever(Entity *e) {
         e->spriteSettings.drawList = 0;
         e->spriteSettings.draw = 2;
         e->spriteSettings.palette = 5;
-        pos = data_02115c78 + e->type * 3;
+        pos = key_initTable + e->type * 3;
         e->x.HALF.HI = pos[0];
         e->y.HALF.HI = pos[1];
         InitAnimationForceUpdate(e, 2);
@@ -43,7 +43,7 @@ void abutton(Entity *e) {
         e->spriteSettings.draw = 2;
         e->spriteSettings.tileHi = 2;
         e->spriteSettings.palette = 5;
-        pos = data_02115c78 + e->type * 3;
+        pos = key_initTable + e->type * 3;
         e->x.HALF.HI = pos[0];
         e->y.HALF.HI = pos[1];
         InitAnimationForceUpdate(e, 0);
@@ -69,7 +69,7 @@ void pwait(Entity *e) {
         e->spriteSettings.drawList = 0;
         e->spriteSettings.tileHi = 3;
         e->spriteSettings.palette = 1;
-        pos = data_02115c78 + e->type * 3;
+        pos = key_initTable + e->type * 3;
         e->x.HALF.HI = pos[0];
         e->y.HALF.HI = pos[1];
     }

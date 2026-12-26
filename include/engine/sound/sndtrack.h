@@ -5,8 +5,8 @@
 #include "global.h"
 #include "engine/sound/sndlist.h"
 
-// Sound track (provisional name). The table data_02184920 holds four 0x17c-byte tracks. flags at +0x118: bit 0 =
-// active, bit 1 = running (its list is set up by SndTrack_Update), bit 3 = list set up.
+// Sound track (provisional name). The table sndTrackTable holds four 0x17c-byte tracks. flags at +0x118: bit 0 =
+// active, bit 1 = running (its list is set up by SndTrack_FadeOut), bit 3 = list set up.
 typedef struct SndTrack {
     /* 00 */ u8 unk_00[0x4c];
     /* 4c */ u32 channelMask;
@@ -26,9 +26,9 @@ typedef struct SndTrack {
 } SndTrack;
 
 extern "C" {
-extern SndTrack data_02184920[4];
-extern SndList data_02185ff0;
-extern u32 data_021848f0[];
+extern SndTrack sndTrackTable[4];
+extern SndList sndTrackCommandList;
+extern u32 sndTrackThreadState[];
 void SndTrack_Finish(SndTrack *track, s32 unused);
 void SndList_MoveMatching(SndList *list, s32 key);
 void SndTrack_ReleaseCounted(SndTrack *track);
@@ -36,7 +36,7 @@ void SndTrack_Reset(SndTrack *track);
 }
 
 extern "C" void SndTrack_StopAll(s32 count);
-extern "C" void SndTrack_Update(SndTrack *track, s32 count);
+extern "C" void SndTrack_FadeOut(SndTrack *track, s32 count);
 extern "C" void SndTrack_Reset(SndTrack *track);
 extern "C" void SndTrack_Stop(SndTrack *track);
 extern "C" void SndTrack_Finish(SndTrack *track, s32 unused);

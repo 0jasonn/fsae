@@ -48,7 +48,7 @@ void em26_init(Entity *e) {
     e->z.HALF.HI = -1;
     e->groundFxOffsetY = 3;
     e->spriteSettings.shadowType = 1;
-    e->hitbox = data_020d31a0;
+    e->hitbox = em26_hitbox;
     V(e)->lifeTimer = 0x384;
     if (V(e)->resetTimer == 0) {
         V(e)->resetVal2 = ((e->x.HALF.HI & 0x3f) << 4) + 0x10;
@@ -90,7 +90,7 @@ void em26_wait(Entity *e) {
     if (playerKeysPrev[target->type] & 0x1000) {
         return;
     }
-    V(e)->unk_64 = target;
+    V(e)->target = target;
     e->action = 2;
     e->spriteSettings.draw = 1;
     e->statusFlags |= 0x80;
@@ -141,7 +141,7 @@ void em26_div(Entity *e) {
     PutObjWork(e);
 }
 
-extern const s8 data_020d319c[]; // two direction offsets, picked by the low bit of the timer
+extern const s8 em26_jumpDirOffsets[]; // two direction offsets, picked by the low bit of the timer
 
 // Actor field at 0x64: the player the actor jumps towards
 typedef struct Vars_JumpTarget {
@@ -164,7 +164,7 @@ void jumpInit(Entity *e) {
         dir = GetDirectionToEntity(e, VJT(e)->target);
         timer = e->timer;
         e->timer = timer + 1;
-        e->direction = (data_020d319c[timer & 1] + dir) & 0x1f;
+        e->direction = (em26_jumpDirOffsets[timer & 1] + dir) & 0x1f;
     } else {
         found = -1;
         if (VJT(e)->target->health == 0) {
@@ -182,7 +182,7 @@ void jumpInit(Entity *e) {
     dir = GetDirectionToEntity(e, VJT(e)->target);
     timer = e->timer;
     e->timer = timer + 1;
-    e->direction = (data_020d319c[timer & 1] + dir) & 0x1f;
+    e->direction = (em26_jumpDirOffsets[timer & 1] + dir) & 0x1f;
     e->zVelocity = 0x1c000;
     EnqueueSFX(0x31);
 }
@@ -208,7 +208,7 @@ void childInit(Entity *parent, Entity *child) {
     child->objKind = 3;
     child->objId = 0x27;
     child->iframes = 0xf8;
-    V(child)->unk_64 = V(parent)->unk_64;
+    V(child)->target = V(parent)->target;
     V(child)->homeX = V(parent)->homeX;
     V(child)->homeY = V(parent)->homeY;
     V(child)->resetVal0 = V(parent)->resetVal0;

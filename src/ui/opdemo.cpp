@@ -71,8 +71,8 @@ void op_scene_00(void) {
             return;
         }
         MessageRequest(1);
-        messageRequest.unk_03 = (messageRequest.unk_03 & ~0x1f) | 1;
-        messageRequest.unk_04 = (messageRequest.unk_04 & ~0x1f) | 0x10;
+        messageRequest.originBits = (messageRequest.originBits & ~0x1f) | 1;
+        messageRequest.drawFlags = (messageRequest.drawFlags & ~0x1f) | 0x10;
         data_02134d30[0].entity->animationState = 4;
         effectState.phase++;
         return;
@@ -97,8 +97,8 @@ void op_scene_00(void) {
         data_02134d30[0].entity->animationState = 6;
         playerWork[0].entity->animationState = 2;
         MessageRequest(2);
-        messageRequest.unk_03 = (messageRequest.unk_03 & ~0x1f) | 1;
-        messageRequest.unk_04 = (messageRequest.unk_04 & ~0x1f) | 0x10;
+        messageRequest.originBits = (messageRequest.originBits & ~0x1f) | 1;
+        messageRequest.drawFlags = (messageRequest.drawFlags & ~0x1f) | 0x10;
         return;
     case 7:
         if ((messageRequest.phase & 0x7f) != 6) {
@@ -114,8 +114,8 @@ void op_scene_00(void) {
             return;
         }
         MessageRequest(3);
-        messageRequest.unk_03 = (messageRequest.unk_03 & ~0x1f) | 1;
-        messageRequest.unk_04 = (messageRequest.unk_04 & ~0x1f) | 0x10;
+        messageRequest.originBits = (messageRequest.originBits & ~0x1f) | 1;
+        messageRequest.drawFlags = (messageRequest.drawFlags & ~0x1f) | 0x10;
         SoundReq(0x80040008);
         effectState.phase++;
         return;
@@ -252,8 +252,8 @@ void op_scene_01(void) {
             }
             effectState.phase++;
             MessageRequest(4);
-            messageRequest.unk_03 = (messageRequest.unk_03 & ~0x1f) | 1;
-            messageRequest.unk_04 = (messageRequest.unk_04 & ~0x1f) | 0x10;
+            messageRequest.originBits = (messageRequest.originBits & ~0x1f) | 1;
+            messageRequest.drawFlags = (messageRequest.drawFlags & ~0x1f) | 0x10;
             return;
         case 9:
             if ((messageRequest.phase & 0x7f) != 6) {
@@ -307,8 +307,8 @@ void gufu_scene_02(void) {
             return;
         }
         MessageRequest(5);
-        messageRequest.unk_03 = (messageRequest.unk_03 & ~0x1f) | 1;
-        messageRequest.unk_04 = (messageRequest.unk_04 & ~0x1f) | 0x10;
+        messageRequest.originBits = (messageRequest.originBits & ~0x1f) | 1;
+        messageRequest.drawFlags = (messageRequest.drawFlags & ~0x1f) | 0x10;
         effectState.phase++;
         return;
     case 5:
@@ -326,8 +326,8 @@ void gufu_scene_02(void) {
             return;
         }
         MessageRequest(6);
-        messageRequest.unk_03 = (messageRequest.unk_03 & ~0x1f) | 1;
-        messageRequest.unk_04 = (messageRequest.unk_04 & ~0x1f) | 0x10;
+        messageRequest.originBits = (messageRequest.originBits & ~0x1f) | 1;
+        messageRequest.drawFlags = (messageRequest.drawFlags & ~0x1f) | 0x10;
         effectState.phase++;
         return;
     case 7:
@@ -472,8 +472,8 @@ void scene_04(void) {
                 return;
             }
             MessageRequest(8);
-            messageRequest.unk_03 = (messageRequest.unk_03 & ~0x1f) | 1;
-            messageRequest.unk_04 = (messageRequest.unk_04 & ~0x1f) | 0x10;
+            messageRequest.originBits = (messageRequest.originBits & ~0x1f) | 1;
+            messageRequest.drawFlags = (messageRequest.drawFlags & ~0x1f) | 0x10;
             effectState.phase++;
             return;
         case 3:
@@ -487,8 +487,8 @@ void scene_04(void) {
                 return;
             }
             MessageRequest(9);
-            messageRequest.unk_03 = (messageRequest.unk_03 & ~0x1f) | 1;
-            messageRequest.unk_04 = (messageRequest.unk_04 & ~0x1f) | 0x10;
+            messageRequest.originBits = (messageRequest.originBits & ~0x1f) | 1;
+            messageRequest.drawFlags = (messageRequest.drawFlags & ~0x1f) | 0x10;
             effectState.phase++;
             return;
         case 4:
@@ -753,8 +753,8 @@ void fairy_set(u8 slot, u8 index, u8 flags) {
 
 void fairy_talkset(u8 slot, u16 effectId) {
     MessageRequest(effectId);
-    messageRequest.unk_03 = (messageRequest.unk_03 & ~0x1f) | 1;
-    messageRequest.unk_04 = (messageRequest.unk_04 & ~0x1f) | 0x10;
+    messageRequest.originBits = (messageRequest.originBits & ~0x1f) | 1;
+    messageRequest.drawFlags = (messageRequest.drawFlags & ~0x1f) | 0x10;
     effectState.activeSlot = slot;
     data_02134d30[slot].entity->action = 3;
 }

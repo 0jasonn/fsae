@@ -163,7 +163,7 @@ void System::initialize(u32 flags) {
     OS_EnableIrqMask((flags & 0x10 ? 0x10000000 : 0x100) << (flags & 3));
     OS_InitMutex(&data_02172138.mutex);
     OS_InitEvent(&data_02172138.event);
-    OS_CreateThread(&data_02172138.thread, System::threadFunction, 0, &data_02176238, 0x4000,
+    OS_CreateThread(&data_02172138.thread, System::threadFunction, 0, &m4aSoundWork, 0x4000,
                     Obj_GetField70(OSi_ThreadInfo.current));
     OS_WakeupThreadDirect(&data_02172138.thread);
     Stub_EmptyC();
@@ -214,7 +214,7 @@ void System::allocGroup(u16 group) {
 
     for (i = 0; i < 2; i++) {
         index = (u16)(i + group * 2);
-        record = &data_02176238.records[index];
+        record = &m4aSoundWork.records[index];
         if (record->valid != 0) {
             if (data_021762b8[index].waveData == NULL && data_02176278[index] == NULL) {
                 data_02176278[index] = alloc(record->name);
@@ -274,7 +274,7 @@ void m4aReleaseWaveData(s32 index, s32 which) {
     s32 slot;
 
     slot = which + index * 2;
-    if (data_02176238.records[slot].valid == 0) {
+    if (m4aSoundWork.records[slot].valid == 0) {
         return;
     }
     if (data_021762b8[slot].waveData == NULL) {

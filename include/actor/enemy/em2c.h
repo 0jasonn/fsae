@@ -23,7 +23,7 @@ typedef struct Vars_02033708 {
     /* 00 */ u8 unk_00[0x70];
     /* 70 */ u16 homeX;
     /* 72 */ u8 pushProgress;
-    /* 73 */ u8 unk_73;
+    /* 73 */ u8 countedPushProgress;
     /* 74 */ u8 leverState;
     /* 75 */ u8 side; // 0 or 1
     /* 76 */ u8 lockBit;
@@ -35,7 +35,7 @@ typedef struct Vars_02033708 {
 
 extern const EntityFunc em2c_type1Actions[];
 extern const s8 em2c_restXOffsets[];
-extern const u8 data_020d0ef2[];
+extern const u8 em2c_leverHitbox[];
 extern const u32 flagBits[];
 extern const s8 em2c_liftOffsets[];
 extern const s8 em2c_fxXOffsets[];

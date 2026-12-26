@@ -21,7 +21,6 @@ typedef struct Vars_Matsuri {
 } Vars_Matsuri;
 #define VMATSURI(e) VARS(Vars_Matsuri, e)
 
-extern u8 data_0212c4f4;      // spawn limit, children are not spawned while it is 0x70 or more
 extern const u32 flagBits[];  // 4-byte flag table indexed by e->type
 
 #endif

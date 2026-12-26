@@ -91,12 +91,12 @@ u32 getRupeeLevel(void) {
 // rupee_error (0x02082094)
 void rupee_error(u16 message) {
     MessageRequest(message);
-    messageRequest.unk_03 = (messageRequest.unk_03 & ~0x1f) | 1;
-    messageRequest.unk_04 = (messageRequest.unk_04 & ~0x1f) | 0xe;
+    messageRequest.originBits = (messageRequest.originBits & ~0x1f) | 1;
+    messageRequest.drawFlags = (messageRequest.drawFlags & ~0x1f) | 0xe;
     goto_nextdemo();
 }
 
-extern const u16 data_02117e10[]; // message ids of the fairy demo, indexed by gameState.unk_01
+extern const u16 data_02117e10[]; // message ids of the fairy demo, indexed by gameState.stageNo
 
 
 // yousei_demo, 0x020820cc. Fairy demo after the stage: taskSubStep waits for the fairy, checks the
@@ -121,13 +121,13 @@ void yousei_demo(void) {
         if (effectState.timer != 0) {
             return;
         }
-        message = data_02117e10[gameState.unk_01];
+        message = data_02117e10[gameState.stageNo];
         if (allPlayersClearedDifficulty2() != 0) {
             message += 0x32;
         }
         MessageRequest(message);
-        messageRequest.unk_03 = (messageRequest.unk_03 & ~0x1f) | 1;
-        messageRequest.unk_04 = (messageRequest.unk_04 & ~0x1f) | 0xe;
+        messageRequest.originBits = (messageRequest.originBits & ~0x1f) | 1;
+        messageRequest.drawFlags = (messageRequest.drawFlags & ~0x1f) | 0xe;
         messageRequest.param = gameState.score;
         taskSubStep++;
         break;
@@ -196,8 +196,8 @@ void yousei_demo(void) {
         effectState.progress = ClearKeyCheck();
         ClearKeyUpdate(gameState.level);
         MessageRequest(RankCheck() + 0x131);
-        messageRequest.unk_03 = (messageRequest.unk_03 & ~0x1f) | 1;
-        messageRequest.unk_04 = (messageRequest.unk_04 & ~0x1f) | 0xe;
+        messageRequest.originBits = (messageRequest.originBits & ~0x1f) | 1;
+        messageRequest.drawFlags = (messageRequest.drawFlags & ~0x1f) | 0xe;
         taskSubStep++;
         break;
     case 4:
@@ -256,8 +256,8 @@ void yousei_demo(void) {
             break;
         }
         MessageRequest(message);
-        messageRequest.unk_03 = (messageRequest.unk_03 & ~0x1f) | 1;
-        messageRequest.unk_04 = (messageRequest.unk_04 & ~0x1f) | 0xe;
+        messageRequest.originBits = (messageRequest.originBits & ~0x1f) | 1;
+        messageRequest.drawFlags = (messageRequest.drawFlags & ~0x1f) | 0xe;
         goto_nextdemo();
         break;
     }

@@ -199,7 +199,7 @@ void op_init(void) {
     SoundReq(0x800b01ad);
     DispReset();
     ZeldaFadeFinish();
-    gameState.unk_8e = 0;
+    gameState.themeNo = 0;
     initializeVirtualScreenData();
     setupVirtualScreenCallback();
     ObjMoveInit();

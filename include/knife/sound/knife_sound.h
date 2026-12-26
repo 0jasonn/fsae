@@ -4,7 +4,7 @@
 #include "types.h"
 #include "sdk/runtime/cxx_exception.h"
 
-// Knife::Sound slot type (Knife::Sound::SequenceHandle, 0x1c bytes). Polymorphic: its vtable (data_0211ab98) is
+// Knife::Sound slot type (Knife::Sound::SequenceHandle, 0x1c bytes). Polymorphic: its vtable (Knife_Sound_SequenceHandle_vtable) is
 // slot 0/1 dtor, slot 2 isValid, slots 3-6 forward to the sequence player at +0x18. Only the call sites are
 // written here; the vtable itself lives in the ROM.
 typedef struct KnifeSoundSequenceHandle KnifeSoundSequenceHandle;
@@ -37,7 +37,7 @@ typedef struct KnifeSoundWaveHandle {
     /* 00 */ u8 unk_00[0x20];
 } KnifeSoundWaveHandle;
 
-// Knife::Sound::MemoryArchive: the vtable pointer is the first word, data_0211ab88 is its vtable
+// Knife::Sound::MemoryArchive: the vtable pointer is the first word, Knife_Sound_MemoryArchive_vtable is its vtable
 typedef struct KnifeSoundMemoryArchive {
     /* 00 */ void *vtbl;
     /* 04 */ u8 unk_04[0x10];
@@ -67,8 +67,8 @@ KnifeSoundSequenceHandle *Knife_Sound_SequenceHandle_dtor_SequenceHandle_08c45c(
 void SndVoiceRef_SetTempo(void *player);
 void Menu_SetRefByte41(void *player);
 void SndSlot_ResetFirst(void *player);
-extern char data_0211ab88[]; // MemoryArchive vtable
-extern char data_0211ab98[]; // SequenceHandle vtable
+extern char Knife_Sound_MemoryArchive_vtable[]; // MemoryArchive vtable
+extern char Knife_Sound_SequenceHandle_vtable[]; // SequenceHandle vtable
 s32 Knife_Sound_WaveHandle_isValid(void *handle);                           // Knife_Sound_WaveHandle_isValid
 void Knife_Sound_WaveHandle_finalize(void *handle);                          // Knife_Sound_WaveHandle_finalize
 void *Knife_Sound_WaveHandle_dtor_WaveHandle_0904e0(void *handle);           // Knife_Sound_WaveHandle_dtor_WaveHandle_0904e0
@@ -80,10 +80,10 @@ void SndSys_ReadChannelInfoCurrent(s32 index, void *entry);
 }
 
 extern "C" {
-extern u8 data_02176338[];
-extern KnifeSoundHandleFactory data_02171f74; // sound system's sequence handle factory
-extern KnifeSoundWaveHandle data_02171e74[2];
-extern u8 data_02171eb4[];
+extern u8 knifeSoundMemoryArchive[];
+extern KnifeSoundHandleFactory knifeSoundHandleFactory; // sound system's sequence handle factory
+extern KnifeSoundWaveHandle knifeSoundWaveHandleTable[2];
+extern u8 knifeSoundChannelInfoTable[];
 void Knife_Sound_StaticObject_clear(u32 *self);
 void Knife_Sound_StaticObject_dtor(void *self);
 void Knife_Sound_System_destroyWaveHandles(void);

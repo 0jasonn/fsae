@@ -3,7 +3,6 @@
 #include "knife/message/textrender_2.h"
 #include "knife/comm/multisio.h"
 
-extern const u16 data_020de6f8[]; // empty string
 
 #define BG_CNT(addr) (*(volatile u16 *)(addr))
 

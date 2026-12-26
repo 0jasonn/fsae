@@ -30,12 +30,12 @@ void HudManager::setActivePlayer(int player) {
     if (v->activePlayer < 0) {
         KnifeHudInterp_start(&v->interp[0], Knife::Interp_VecFx32_Linear, idle.pos[0], active.pos[0]);
         KnifeHudInterp_start(&v->interp[1], Knife::Interp_VecFx32_Linear, idle.pos[1], active.pos[1]);
-        v->field6c = 0x400;
+        v->interpStep = 0x400;
         Knife_Hud_HudManager_transferUnactiveEquipIconBasePalette(this, 1);
     } else if (previous < 0 && v->activePlayer >= 0) {
         KnifeHudInterp_start(&v->interp[0], Knife::Interp_VecFx32_Linear, active.pos[0], idle.pos[0]);
         KnifeHudInterp_start(&v->interp[1], Knife::Interp_VecFx32_Linear, active.pos[1], idle.pos[1]);
-        v->field6c = 0x400;
+        v->interpStep = 0x400;
         if (v->activePlayer < 2) {
             Knife_Hud_HudManager_transferUnactiveEquipIconBasePalette(this, 1 - v->activePlayer);
         }
@@ -51,7 +51,7 @@ void HudManager::setActivePlayer(int player) {
         }
         KnifeHudInterp_start(&v->interp[0], first, idle.pos[0], idle.pos[0]);
         KnifeHudInterp_start(&v->interp[1], second, idle.pos[1], idle.pos[1]);
-        v->field6c = 0x199;
+        v->interpStep = 0x199;
         if (v->activePlayer < 2) {
             Knife_Hud_HudManager_transferUnactiveEquipIconBasePalette(this, 1 - v->activePlayer);
         }

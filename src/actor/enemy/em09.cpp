@@ -195,7 +195,7 @@ void em09_init(Entity *e) {
     VBT(e)->savedPalette = e->spriteSettings.palette;
     e->spriteSettings.basePalette = em09_paletteByType[e->type];
     e->spriteSettings.palette = e->spriteSettings.basePalette;
-    if (gameState.unk_8e == 2) {
+    if (gameState.themeNo == 2) {
         altPalette = *(Tbl3 *)em09_altPaletteA;
         e->spriteSettings.basePalette = altPalette.v[e->type];
         e->spriteSettings.palette = e->spriteSettings.basePalette;
@@ -284,14 +284,14 @@ void em09_kuttsuki(Entity *e) {
     func_0208919c(e->child);
     playerWork[e->child->type].itemsBlocked |= 0x80;
     ObjPosCopyOfs32(e, e->child, 0, 1);
-    e->child->z.HALF.HI = data_020d1d96[e->frame & 7];
+    e->child->z.HALF.HI = em09_kuttsukiZ[e->frame & 7];
     e->child->groundFxOffsetY = 0;
     VBT(e)->latchTimer--;
     if (VBT(e)->latchTimer != 0) {
         return;
     }
     VBT(e)->latchTimer = 0x2d;
-    AddRupee(target, data_020d1d93[e->type]);
+    AddRupee(target, em09_rupeeByType[e->type]);
     SoundReq(0x95);
 }
 
@@ -309,7 +309,7 @@ void em09_type2_init(Entity *e) {
     Tbl3 altPalette;
     e->spriteSettings.basePalette = em09_paletteByType[e->type];
     e->spriteSettings.palette = e->spriteSettings.basePalette;
-    if (gameState.unk_8e == 2) {
+    if (gameState.themeNo == 2) {
         altPalette = *(Tbl3 *)em09_altPaletteB;
         e->spriteSettings.basePalette = altPalette.v[e->type];
         e->spriteSettings.palette = e->spriteSettings.basePalette;

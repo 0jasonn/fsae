@@ -24,7 +24,7 @@ typedef struct Slider {
     SliderChild **children; // 0x14
     u16 childCount;         // 0x18
     u8 unk_1a[2];
-    s32 unk_1c;             // 0x1c
+    s32 textSources;             // 0x1c
     u8 unk_20[2];
     s16 scaled;             // 0x22: position * step
     volatile u16 step;      // 0x24: also the visible row count, read again for ring indexing
@@ -37,7 +37,7 @@ typedef struct Slider {
     s16 *rowItems;          // 0x34: item shown by each row, 0xffff (-1) when none
     s16 scroll;             // 0x38: input is ignored until it reaches result
     s16 result;             // 0x3a
-    u8 unk_3c;              // 0x3c
+    u8 enabled;              // 0x3c
 } Slider;
 
 // What Slider_handleInput found in one frame
@@ -53,7 +53,7 @@ extern "C" {
 s32 Slider_handleInput(Slider *self, SliderEvent *event, const struct MenuInput *input);
 void SliderRing_setSelectedChild(void *self, s32 selected);
 s32 Slider_setPositionChecked(Slider *self, s16 position);
-s32 func_020b9d58(const Slider *self, s16 *pos); // rect_hit_rows.cpp: the child under pos, or -1
+s32 Slider_findHitChild(const Slider *self, s16 *pos); // rect_hit_rows.cpp: the child under pos, or -1
 }
 
 #endif

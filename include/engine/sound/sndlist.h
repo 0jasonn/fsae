@@ -28,23 +28,23 @@ s32 SndList_GetEntryCount(void *owner);
 #ifdef __cplusplus
 extern "C"
 #endif
-void SndList_Clear(SndList *list);
+void SndFader_Init(SndList *list);
 #ifdef __cplusplus
 extern "C"
 #endif
-void SndList_Setup(SndList *list, u8 *last, u32 capacity);
+void SndFader_Set(SndList *list, u8 *last, u32 capacity);
 #ifdef __cplusplus
 extern "C"
 #endif
-u8 *SndList_GetCurrent(SndList *list);
+u8 *SndFader_Get(SndList *list);
 #ifdef __cplusplus
 extern "C"
 #endif
-void SndList_Advance(SndList *list);
+void SndFader_Update(SndList *list);
 #ifdef __cplusplus
 extern "C"
 #endif
-s32 SndList_IsFull(SndList *list);
+s32 SndFader_IsFinished(SndList *list);
 #ifdef __cplusplus
 extern "C"
 #endif

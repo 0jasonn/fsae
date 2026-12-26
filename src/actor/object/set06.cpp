@@ -11,7 +11,7 @@
 //   0x02060ccc set06_die (original name)
 //   0x02060dbc posAdd (original name)
 
-extern const EntityFunc data_02115a20[]; // indexed by e->action
+extern const EntityFunc set06_actions[]; // indexed by e->action
 
 void posAdd(Entity *e, WWORK *offset);
 
@@ -20,11 +20,11 @@ void posAdd(Entity *e, WWORK *offset);
     ((u16)((((e)->x.HALF.HI - mapState.originX) >> 4) | ((((e)->y.HALF.HI - mapState.originY) >> 4) << 6)))
 
 void Set06(Entity *e) {
-    data_02115a20[e->action](e);
+    set06_actions[e->action](e);
 }
 
-extern s16 data_02115a2c[]; // forward offsets, (x, y) per i
-extern s16 data_02115a3c[]; // backward offsets, (x, y) per i
+extern s16 set06_forwardSteps[]; // forward offsets, (x, y) per i
+extern s16 set06_backwardSteps[]; // backward offsets, (x, y) per i
 
 // set06_init, 0x02060ab8: builds the type bit mask, picks the cell id, the move offsets for the i held in
 // the low bits of type2 and the number of steps from the next four bits.
@@ -47,10 +47,10 @@ void set06_init(Entity *e) {
     } else {
         v->cellId = (i & 2) ? 0x111 : 0x110;
     }
-    v->posStep.x = data_02115a2c[i];
-    v->posStep.y = data_02115a2c[i + 1];
-    v->posBack.x = data_02115a3c[i];
-    v->posBack.y = data_02115a3c[i + 1];
+    v->posStep.x = set06_forwardSteps[i];
+    v->posStep.y = set06_forwardSteps[i + 1];
+    v->posBack.x = set06_backwardSteps[i];
+    v->posBack.y = set06_backwardSteps[i + 1];
     e->unk_16 = ((e->type2 >> 2) & 0xf) + 1;
     e->timer = 8;
     e->subtimer = 0;

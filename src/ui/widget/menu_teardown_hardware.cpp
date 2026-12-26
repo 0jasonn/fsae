@@ -17,11 +17,11 @@ extern "C" void Menu_teardownHardware(MenuWork *menu) {
     SndSys_StopAll();
     GX_DispOff();
     *(volatile u32 *)0x04001000 &= ~0x00010000;
-    if (menu->sub.flag622 != 0) {
+    if (menu->sub.isDmaSet != 0) {
         GX_SetDefaultDMA(-1);
     }
     GX_Init();
-    if (menu->sub.flag623 != 0) {
+    if (menu->sub.wasVBlankIntrOn != 0) {
         GX_VBlankIntr(1);
     }
     if (menu->sub.flag624 == 0) {

@@ -23,9 +23,9 @@ void set53_init(Entity *e) {
     e->drawFlags.sortPriority = 1;
     e->timer = e->subtimer = 0xff;
     if (e->animationState & 0xfb) {
-        e->hitbox = data_020db85c;
+        e->hitbox = set53_hitboxHorizontal;
     } else {
-        e->hitbox = data_020db864;
+        e->hitbox = set53_hitboxVertical;
     }
     v->savedY = e->y.HALF.HI;
     v->savedDirection = e->animationState;

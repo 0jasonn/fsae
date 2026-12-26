@@ -19,8 +19,8 @@ typedef struct RectObjF {
     s16 boundY;        // 0x0e
     u8 flags;          // 0x10: bit 0 freezes the bounds, bit 2 is the hit flag (RectObj_updateHitFlag)
     u8 unk_11[3];
-    s32 unk_14;        // 0x14
-    u16 unk_18;        // 0x18: RectObjLink2 only
+    s32 slotIndex;        // 0x14
+    u16 count;        // 0x18: RectObjLink2 only
 } RectObjF;
 
 extern "C" BOOL RectObj_updateBoundsCheck(RectObjF *self, const s16 *pos);

@@ -70,16 +70,16 @@ s32 RenderTarget::initialize_forBG(void *area, bool main, int bgIndex, int charO
     this->charOffset = charOffset;
     this->cellX = cellX;
     this->cellY = cellY;
-    this->unk_38 = widthCells;
-    this->unk_3c = heightCells;
-    this->unk_40 = 0;
-    this->unk_44 = 0;
+    this->widthCells = widthCells;
+    this->heightCells = heightCells;
+    this->objPriority = 0;
+    this->firstOamIndex = 0;
     this->color256 = 0;
     this->extra = extra;
     this->palette = *palette;
-    this->unk_50 = 0;
-    this->unk_54 = 0;
-    this->unk_58 = 0;
+    this->pictogramOffsetX = 0;
+    this->pictogramOffsetY = 0;
+    this->pictogramPriority = 0;
     this->initialized = 1;
     return 1;
 }
@@ -139,16 +139,16 @@ s32 RenderTarget::initialize_forOBJ(void *area, GXOamAttr *oam, bool main, int c
     this->charOffset = charOffset;
     this->cellX = cellX;
     this->cellY = cellY;
-    this->unk_38 = widthCells;
-    this->unk_3c = heightCells;
-    this->unk_40 = attrA;
-    this->unk_44 = attrB;
+    this->widthCells = widthCells;
+    this->heightCells = heightCells;
+    this->objPriority = attrA;
+    this->firstOamIndex = attrB;
     this->color256 = color256;
     this->extra = extra;
     this->palette = *palette;
-    this->unk_50 = cellX;
-    this->unk_54 = cellY;
-    this->unk_58 = attrA;
+    this->pictogramOffsetX = cellX;
+    this->pictogramOffsetY = cellY;
+    this->pictogramPriority = attrA;
     this->initialized = 1;
     return 1;
 }

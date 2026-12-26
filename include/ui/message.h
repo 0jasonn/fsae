@@ -42,7 +42,7 @@ typedef struct KNIFE_MSGSYS {
     // +0x0c..+0x24 is a copy of the 0x18-byte request (tlpInit copies telopRequest here; same layout as TelopWork and
     // MessageRequestWork).
     /* 0c */ u8 windowPhase; // window opening progress, compared with 1 and 6 in Message (guess)
-    /* 0d */ u8 unk_0d;
+    /* 0d */ u8 voice;
     /* 0e */ union {
         u8 layoutFlags; // 1 after msgInit/tlpInit
         struct {
@@ -58,13 +58,13 @@ typedef struct KNIFE_MSGSYS {
     };
     /* 11 */ u8 sizeBits;   // low 5 bits: width step, bits 5-7: height step
     /* 12 */ u16 msgId;     // text id of the message
-    /* 14 */ u8 unk_14[0x24 - 0x14];
+    /* 14 */ u8 params[0x24 - 0x14];
     /* 24 */ u8 datRead;  // message data block given to Knife_MsgReadPtrFromID, which sets this to 1 and datId to the id
     /* 25 */ u8 openMode; // 2 while the message box is closing
     /* 26 */ u16 datId;   // text id stored by Knife_MsgReadPtrFromID
     /* 28 */ u8 unk_28[0x2a - 0x28];
     /* 2a */ u8 unk_2a; // set to 0xa0 by tlpInit
-    /* 2b */ u8 unk_2b[0x30 - 0x2b];
+    /* 2b */ u8 textColor[0x30 - 0x2b];
     /* 30 */ s16 tokenIndex;
     /* 32 */ s16 tokenSub;
     /* 34 */ u8 cellRows[4][0x1e]; // attribute cells of four text rows, 30 bytes each; shifted up by the roll
@@ -74,22 +74,22 @@ typedef struct KNIFE_MSGSYS {
     /* d1 */ u8 subState;  // index into the move table msgMoveTable
     /* d2 */ u8 waitTimer; // frames to wait before the state table runs again
     /* d3 */ u8 unk_d3[0xd6 - 0xd3];
-    /* d6 */ u8 unk_d6;     // nonzero makes the wait state return early
+    /* d6 */ u8 waitFlag;     // nonzero makes the wait state return early
     /* d7 */ u8 palletBits; // palette bits passed to Knife_palletChange with 0x40
-    /* d8 */ u8 unk_d8;    // bit 7: palette to restore after an icon, low 6 bits: that palette (MessageTextRender)
-    /* d9 */ u8 unk_d9;    // MessageTextRender: 1 after drawing a character, 0 after an icon
+    /* d8 */ u8 savedPalette;    // bit 7: palette to restore after an icon, low 6 bits: that palette (MessageTextRender)
+    /* d9 */ u8 isCharDrawn;    // MessageTextRender: 1 after drawing a character, 0 after an icon
     /* da */ s8 moveAccum; // text move accumulator: steps are added until it is positive
     /* db */ u8 unk_db;
     /* dc */ u8 stepTimer; // frames left in the wait state / until the line feed is finished
-    /* dd */ u8 unk_dd;
-    /* de */ s8 unk_de;
-    /* df */ u8 unk_df;
+    /* dd */ u8 waitCount;
+    /* de */ s8 voiceTimer;
+    /* df */ u8 lineState;
     /* e0 */ u8 lineChangeReq; // set when the line change has to run (knife_msgLineChange)
-    /* e1 */ u8 unk_e1[2];
+    /* e1 */ u8 lineIndex[2];
     /* e3 */ u8 windowMode;  // 1 while the window opens, 3 while it closes
     /* e4 */ u8 cursorState; // frames the line feed arrow has been shown; bit 4: cursor drawn (dispCursor)
     /* e5 */ s8 sizeStep;    // window size progress 0..8: msgOpen adds 1, msgClose subtracts 1
-    /* e6 */ u8 unk_e6;
+    /* e6 */ u8 loadedFrameBank;
     /* e7 */ u8 noTelopWait; // nonzero: the wait does not depend on the telop request
 } KNIFE_MSGSYS;
 } // namespace Message
@@ -99,9 +99,9 @@ typedef Knife::Message::KNIFE_MSGSYS KNIFE_MSGSYS;
 extern KNIFE_MSGSYS messageBox;
 extern KNIFE_MSGSYS telopBox;
 extern u8 data_0216efbc[0x34]; // sized: unsized, mwcc reorders msgInit's stores past it (block up to data_0216eff0)
-extern u8 data_0217d358[];
-extern u8 data_0217d35c[]; // data_0217d358 + 4: column of each choice, through its own symbol
-extern u8 data_0217d360[]; // data_0217d358 + 8: row of each choice, through its own symbol
+extern u8 msgChoiceBlock[];
+extern u8 data_0217d35c[]; // msgChoiceBlock + 4: column of each choice, through its own symbol
+extern u8 data_0217d360[]; // msgChoiceBlock + 8: row of each choice, through its own symbol
 extern u8 data_0216efc8[];
 extern u8 data_0216efd4[];
 extern u8 data_0211ed80[];

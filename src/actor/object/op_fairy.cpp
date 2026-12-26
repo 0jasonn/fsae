@@ -33,15 +33,15 @@ void op_fairy_init(Entity *e) {
     e->spriteSettings.oamPriority = 2;
     e->spriteSettings.drawList = 1;
     e->spriteSettings.palette = e->type2 + 0xd;
-    e->x.HALF.HI = data_02115990[e->type2];
+    e->x.HALF.HI = op_fairy_startX[e->type2];
     e->y.HALF.HI = 0;
     e->direction = Random() & 0x1f;
     e->speed = 0x20;
-    ObjAnimMoveSet(e, data_021159ac[e->type2], 0x78);
+    ObjAnimMoveSet(e, op_fairy_targets[e->type2], 0x78);
     InitAnimationForceUpdate(e, 0);
 }
 
-extern u8 data_0211598c[4]; // direction offsets, indexed by Random() & 3
+extern u8 op_fairy_dirJitter[4]; // direction offsets, indexed by Random() & 3
 
 // Opening fairy fields past the shared header
 typedef struct Vars_Fairy {
@@ -70,7 +70,7 @@ void fairy_fuwafuwa_05f560(Entity *e) {
     UpdateAnimationSingleFrame(e);
     if ((u16)(v->homeX - e->x.HALF.HI) > 0xc || (u16)(v->homeY - e->y.HALF.HI) > 0xc) {
         e->direction = CalculateDirectionTo(e->x.HALF.HI, e->y.HALF.HI, v->homeX, v->homeY);
-        e->direction = (e->direction + data_0211598c[Random() & 3]) & 0x1f;
+        e->direction = (e->direction + op_fairy_dirJitter[Random() & 3]) & 0x1f;
     }
     timer = e->timer;
     e->z.HALF.HI = (s16)(((s32)trigTable[timer + 0x40] << 2) >> 8);

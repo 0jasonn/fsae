@@ -2,6 +2,7 @@
 #define KNIFE_MESSAGE_SETUPRT_H
 
 #include "knife/message/rtinfo.h"
+#include "knife/message/pictogram.h"
 #include "engine/gz_memory.h"
 
 namespace Knife {
@@ -16,8 +17,8 @@ public:
     u8 unk_00[0x50];
     s32 sceneArgs[4];  // 0x50
     u8 unk_60[0x98 - 0x60];
-    s32 unk_98;
-    s32 unk_9c;
+    s32 charSpacing;
+    s32 lineSpacing;
 };
 
 s32 i_InitRenderTarget(int index, RenderTarget *target, const TextRenderSceneInfo *info, Language language);
@@ -31,11 +32,10 @@ typedef struct PictOamPair {
     GXOamAttr *main;
     GXOamAttr *sub;
 } PictOamPair;
-extern const PictOamPair data_02124974;
+extern const PictOamPair textRender_pictogramOamBuffers;
 
-extern Knife::Message::TextRenderer data_0217d594;
-extern Knife::Message::PictogramRenderer data_0217d650;
-extern Knife::Message::PictogramRenderer data_0217d858;
+extern Knife::Message::TextRenderer messageTextRenderer;
+extern Knife::Message::PictogramRenderer subPictogramRenderer;
 
 void Knife_Message_CleanupTextRenderer(void); // C++ linkage
 

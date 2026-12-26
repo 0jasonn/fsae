@@ -9,7 +9,7 @@ typedef struct Vars_Kenhikari {
     /* 64 */ u16 moveCounter; // 16-bit counter, indexes the sine table
     /* 66 */ u16 angleA;
     /* 68 */ u16 angleB;
-    /* 6a */ u16 unk_6a;      // accumulator advanced by 0x20000 / subtimer (kenhikari_move), cleared with angleB when the timer runs out
+    /* 6a */ u16 angleC;      // accumulator advanced by 0x20000 / subtimer (kenhikari_move), cleared with angleB when the timer runs out
     /* 6c */ u8 phase;        // 0 while approaching, 1 after the first stage
 } Vars_Kenhikari;
 

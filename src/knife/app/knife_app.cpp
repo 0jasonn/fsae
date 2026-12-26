@@ -8,6 +8,7 @@
 #include "knife/message/kmsgreader.h"
 #include "knife/comm/wireless_manager.h"
 #include "knife/message/text_tokenizer.h"
+#include "engine/language.h"
 
 using namespace Knife::Message;
 
@@ -36,21 +37,21 @@ extern "C" void *KnifeApp_getInstance(void);
 void *KnifeApp_getInstance(void) {
     u8 *app;
 
-    if ((data_021763dc & 1) == 0) {
-        app = (u8 *)data_021763ec;
-        Knife_Comm_WirelessIcon_WirelessIcon(data_021763f0);
-        Knife_Message_TextTokenizer_ctor_08e3b4(data_02176430);
-        *(void **)(app + 0x80) = data_0211ed90;
-        *(void **)(app + 0x108) = data_0211ed30;
-        *(void **)(app + 0x144) = data_0211ed30;
+    if ((knifeApp_instanceInitFlags & 1) == 0) {
+        app = (u8 *)knifeApp_instance;
+        Knife_Comm_WirelessIcon_WirelessIcon(knifeApp_instanceWirelessIcon);
+        Knife_Message_TextTokenizer_ctor_08e3b4(knifeApp_instanceTextTokenizer);
+        *(void **)(app + 0x80) = Knife_Message_TextRender_vtable;
+        *(void **)(app + 0x108) = Knife_Message_MessageTextRender_vtable;
+        *(void **)(app + 0x144) = Knife_Message_MessageTextRender_vtable;
         Knife_Message_TextTokenizer_ctor_08e3b4(app + 0x180);
         Knife_Message_TextTokenizer_ctor_08e3b4(app + 0x1bc);
         Knife_Hud_HudManager_ctor(app + 0x1f8);
         *(u32 *)(app + 0x30) = 0;
-        Chain_Push(app, (void *)KnifeApp_dtor_KnifeApp, data_021763e0);
-        data_021763dc |= 1;
+        Chain_Push(app, (void *)KnifeApp_dtor_KnifeApp, knifeApp_instanceDtorNode);
+        knifeApp_instanceInitFlags |= 1;
     }
-    return data_021763ec;
+    return knifeApp_instance;
 }
 
 // KnifeApp::~KnifeApp (0x0208daec) and KnifeApp::init (0x0208db24).
@@ -78,7 +79,7 @@ void KnifeApp::init(void) {
 }
 
 // KnifeApp::loadAllResource (0x0208db60): loads the three sound and resource files into their globals, the file chosen
-// by a byte in data_021348d8, the two Zelda resources and the text file, then starts the sound system.
+// by a byte in languageIndex, the two Zelda resources and the text file, then starts the sound system.
 // The three local tables are copies of rodata tables (paths, destinations and the nine file names).
 typedef struct KnifeAppPathTable {
     const char *paths[3];
@@ -95,7 +96,6 @@ typedef struct KnifeAppNameTable {
 extern KnifeAppPathTable data_0211ac2c;
 extern KnifeAppDestTable data_0211ac20;
 extern KnifeAppNameTable data_0211acf8;
-extern u8 data_021348d8[];
 extern void *data_02171e10;
 
 void KnifeApp_loadAllResource(void *self) {
@@ -112,13 +112,13 @@ void KnifeApp_loadAllResource(void *self) {
         *dests.dests[i] = loadFile(&size, paths.paths[i], 0x20);
     }
     names = data_0211acf8;
-    data_02171e18 = (u8 *)loadFile(&size, names.names[data_021348d8[0]], 0x20);
+    data_02171e18 = (u8 *)loadFile(&size, names.names[languageIndex], 0x20);
     id = 0x27e;
     data_02171e10 = KnifeApp_getZeldaResource_08ddcc(self, id);
     data_02171e0c = KnifeApp_getZeldaResource_08ddcc(self, id + 1);
     KnifeApp_loadField20(self);
     {
-        void *buffer = loadFile(&size, (const char *)data_0211ad1c, 0x20);
+        void *buffer = loadFile(&size, (const char *)knifeApp_messageFilePath, 0x20);
         KnifeApp_TextTokenizer_initWithData(self, buffer, size);
     }
     m4aSoundInit();
@@ -265,11 +265,10 @@ void KnifeApp_MessageRequest(void *self, s32 textId, void *tokenizer, void *anal
 }
 
 // KnifeApp::getCurrentLanguage (0x0208dfa4): the language entry of the table at data_020dd9ac, chosen by the byte at
-// data_021348d8
+// languageIndex
 extern s32 data_020dd9ac[];
-extern u8 data_021348d8[];
 s32 KnifeApp_getCurrentLanguage(void *self) {
-    return data_020dd9ac[data_021348d8[0]];
+    return data_020dd9ac[languageIndex];
 }
 
 // KnifeApp_getField20Address (0x0208dfc0): the address of the 0x20 field of the application object

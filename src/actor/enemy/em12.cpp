@@ -56,7 +56,7 @@ void em12_init(Entity *e) {
     e->y.HALF.HI = mapState.originY + (e->timer << 4) + areaOriginsY[e->areaIndex * 2];
     V(e)->homeY = e->y.HALF.HI;
     ResolveCollisionLayer(e);
-    e->spriteSettings.basePalette = GetObjColor(em12_colorByPlayer[gameState.unk_01]);
+    e->spriteSettings.basePalette = GetObjColor(em12_colorByPlayer[gameState.stageNo]);
     e->spriteSettings.palette = e->spriteSettings.basePalette;
 }
 
@@ -363,11 +363,11 @@ void igoalGetDir(Entity *e) {
     if (V(e)->w70.b.walkState != 0) {
     if (V(e)->w70.b.walkState == 1) {
         e->direction = CalculateDirectionTo(e->x.HALF.HI, e->y.HALF.HI, V(e)->homeX, V(e)->homeY);
-        V(e)->w70.b.unk_73 = (e->direction + 4) & 0x18;
-        if (V(e)->w70.b.unk_73 < e->direction) {
-            e->direction = (V(e)->w70.b.unk_73 + 8) & 0x18;
+        V(e)->w70.b.resumeDirection = (e->direction + 4) & 0x18;
+        if (V(e)->w70.b.resumeDirection < e->direction) {
+            e->direction = (V(e)->w70.b.resumeDirection + 8) & 0x18;
         } else {
-            e->direction = (V(e)->w70.b.unk_73 - 8) & 0x18;
+            e->direction = (V(e)->w70.b.resumeDirection - 8) & 0x18;
         }
         V(e)->w70.b.walkState |= 0x80;
     } else {
@@ -382,7 +382,7 @@ void igoalGetDir(Entity *e) {
         if (bits != 0) {
             V(e)->w70.b.walkState = (flags & 0x87) | (bits >> 1);
             if (V(e)->w70.b.walkState & 0x10) {
-                e->direction = V(e)->w70.b.unk_73;
+                e->direction = V(e)->w70.b.resumeDirection;
                 return;
             }
             if (V(e)->w70.b.walkState & 8) {
@@ -393,9 +393,9 @@ void igoalGetDir(Entity *e) {
     }
 
     {
-        idx = V(e)->w70.b.unk_73 >> 1;
+        idx = V(e)->w70.b.resumeDirection >> 1;
         work = 1;
-        list = data_020d2144;
+        list = em12_avoidCellKinds;
         cellA = GetCellKindAtWorldCoords((s16)(e->x.HALF.HI + em12_walkOffsets[idx]), (s16)(e->y.HALF.HI + em12_walkOffsets[idx + 1]), e->layer);
         cellB = GetCellKindAtWorldCoords((s16)(e->x.HALF.HI + em12_walkOffsets[idx + 2]), (s16)(e->y.HALF.HI + em12_walkOffsets[idx + 3]), e->layer);
     }

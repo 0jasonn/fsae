@@ -6,13 +6,11 @@
 // Functions in this file (original names from the debug build):
 //   RenderTarget::~RenderTarget() (0x020a2dd4, base destructor)
 
-extern u8 data_02124984[];  // RenderTarget vtable
-extern u8 data_0217d650[];  // render target array, 0x208 bytes per entry, 2 entries
 extern "C" void Frame_LoopC868(void *array, s32 count, u32 size, void *dtor);
 
 // RenderTarget::~RenderTarget() (0x020a2dd4): sets the vtable, finalizes and returns the object
 void *Knife_Message_RenderTarget_dtor_RenderTarget_0a2dd4(void *self) {
-    *(u8 **)self = data_02124984;
+    *(u8 **)self = Knife_Message_RenderTarget_vtable;
     Knife_Message_RenderTarget_finalize(self);
     return self;
 }

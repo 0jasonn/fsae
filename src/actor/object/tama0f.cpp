@@ -11,13 +11,13 @@
 //   0x0207d1f4 tama0f_contact, 0x0207d3cc tama0f_init, 0x0207d794 tama0f_storm, 0x0207db04 tama0f_fireshot,
 //   0x0207db90 tama0f_post, 0x0207dc3c tama0f_break, 0x0207de68 tama0f_demo, 0x0207df44 tama0f_ruppyset
 
-extern const EntityFunc data_020dcb48[];
+extern const EntityFunc tama0f_actions[];
 
 // tama0f_contact (0x0207d1f4): runs the action, then handles a contact (bit 7 of contactFlags) for a non-zero type2.
 // Contact kind 0 attaches a work object to the touching player (status bit 0x400); kind 1 spawns rupees by type2;
 // kinds 4, 8 and 12 spawn rupees, an item, or damage the actor depending on type2.
 void tama0f_contact(Entity *e) {
-    data_020dcb48[e->action](e);
+    tama0f_actions[e->action](e);
     if (e->type2 == 0) {
         return;
     }
@@ -82,10 +82,10 @@ void tama0f_contact(Entity *e) {
 }
 
 typedef struct TamaTelopIds { u16 ids[3]; } TamaTelopIds;
-extern const TamaTelopIds data_020dcb60;
-extern const TamaTelopIds data_020dcb68;
-extern const u8 data_020dcb1b[];
-extern const void *data_02117b90[]; // writable .data table; a const array makes mwcc drop a store tama0f_init keeps
+extern const TamaTelopIds tama0f_telopIdsWireless;
+extern const TamaTelopIds tama0f_telopIds;
+extern const u8 tama0f_animByType[];
+extern const void *tama0f_hitboxes[]; // writable .data table; a const array makes mwcc drop a store tama0f_init keeps
 
 extern "C" void tama0f_init(Entity *e);
 
@@ -118,8 +118,8 @@ void tama0f_init(Entity *e) {
         e->drawFlags.shadowMode = 1;
         e->spriteSettings.shadowType = 0;
         if ((Random() & 3) == 0 && e->parent != 0) {
-            TamaTelopIds listA = data_020dcb60;
-            TamaTelopIds listB = data_020dcb68;
+            TamaTelopIds listA = tama0f_telopIdsWireless;
+            TamaTelopIds listB = tama0f_telopIds;
             u16 telopId;
             if (KnifeApp_isWirelessMode(KnifeApp_getInstance()) != 0) {
                 telopId = listA.ids[VARS(Vars_TamaParent, e->parent)->itemIndex];
@@ -172,10 +172,10 @@ void tama0f_init(Entity *e) {
     default:
         break;
     }
-    InitAnimationForceUpdate(e, data_020dcb1b[e->type2]);
+    InitAnimationForceUpdate(e, tama0f_animByType[e->type2]);
     e->action = e->type2 + 1;
     e->spriteSettings.draw = 1;
-    e->hitbox = data_02117b90[e->type2];
+    e->hitbox = tama0f_hitboxes[e->type2];
     e->layer = 0x4000;
     e->tileLo = 0x80;
     e->z.WORD = -1;
@@ -370,10 +370,10 @@ void tama0f_post(Entity *e) {
 
 // tama0f_break (0x0207dc3c). Needs #pragma opt_loop_invariants off (found by bf.py; fixes the register roles of the loop constants).
 
-extern const u8 data_020dcb10[];
-extern const u8 data_020dcb13[];
-extern const u8 data_020dcb17[];
-extern const u16 data_020dcb28[];
+extern const u8 tama0f_wallDropWeights[];
+extern const u8 tama0f_pinchDropWeights[];
+extern const u8 tama0f_dropItems[];
+extern const u16 tama0f_wallMasks[];
 
 #pragma opt_loop_invariants off
 void tama0f_break(Entity *e) {
@@ -407,15 +407,15 @@ void tama0f_break(Entity *e) {
         }
         if ((e->subtimer & 0xa) == 0xa) {
             e->health = 0;
-            pick = func_02085620((u32)data_020dcb13);
+            pick = func_02085620((u32)tama0f_pinchDropWeights);
         } else if ((e->subtimer & 5) == 5) {
             e->health = 0;
-            pick = func_02085620((u32)data_020dcb13);
+            pick = func_02085620((u32)tama0f_pinchDropWeights);
         } else {
             for (i = 0; i < 4; i++) {
-                if ((e->subtimer & (1 << i)) && (e->wallFlags & data_020dcb28[i])) {
+                if ((e->subtimer & (1 << i)) && (e->wallFlags & tama0f_wallMasks[i])) {
                     e->health = 0;
-                    pick = func_02085620((u32)data_020dcb10);
+                    pick = func_02085620((u32)tama0f_wallDropWeights);
                 }
             }
         }
@@ -423,7 +423,7 @@ void tama0f_break(Entity *e) {
             return;
         }
         e->statusFlags = 0;
-        tama0f_ruppyset(e, data_020dcb17[pick]);
+        tama0f_ruppyset(e, tama0f_dropItems[pick]);
         InitAnimationForceUpdate(e, 10);
         EnqueueSFX(0xac);
     } else if (e->animIndex == 10) {

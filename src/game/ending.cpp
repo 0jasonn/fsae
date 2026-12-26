@@ -160,8 +160,8 @@ void ending_scene_00(void) {
         }
         effectState.phase = phase + 1;
         MessageRequest(0x1f6);
-        messageRequest.unk_03 = (messageRequest.unk_03 & ~0x1f) | 1;
-        messageRequest.unk_04 = messageRequest.unk_04 & ~0x1f;
+        messageRequest.originBits = (messageRequest.originBits & ~0x1f) | 1;
+        messageRequest.drawFlags = messageRequest.drawFlags & ~0x1f;
         break;
     case 3:
         if ((messageRequest.phase & 0x7f) != 6) {
@@ -200,8 +200,8 @@ void ending_scene_00(void) {
         }
         effectState.phase = phase + 1;
         MessageRequest(0x1f8);
-        messageRequest.unk_03 = (messageRequest.unk_03 & ~0x1f) | 1;
-        messageRequest.unk_04 = messageRequest.unk_04 & ~0x1f;
+        messageRequest.originBits = (messageRequest.originBits & ~0x1f) | 1;
+        messageRequest.drawFlags = messageRequest.drawFlags & ~0x1f;
         break;
     case 8:
         if ((messageRequest.phase & 0x7f) != 6) {
@@ -233,8 +233,8 @@ void ending_scene_00(void) {
         }
         effectState.phase = phase + 1;
         MessageRequest(0x1fa);
-        messageRequest.unk_03 = (messageRequest.unk_03 & ~0x1f) | 1;
-        messageRequest.unk_04 = messageRequest.unk_04 & ~0x1f;
+        messageRequest.originBits = (messageRequest.originBits & ~0x1f) | 1;
+        messageRequest.drawFlags = messageRequest.drawFlags & ~0x1f;
         messageRequest.param = gameState.playerCount;
         break;
     case 12:
@@ -362,8 +362,8 @@ void ending_scene_01(void) {
         }
         effectState.phase = phase + 1;
         MessageRequest(0x1fc);
-        messageRequest.unk_03 = (messageRequest.unk_03 & ~0x1f) | 1;
-        messageRequest.unk_04 = messageRequest.unk_04 & ~0x1f;
+        messageRequest.originBits = (messageRequest.originBits & ~0x1f) | 1;
+        messageRequest.drawFlags = messageRequest.drawFlags & ~0x1f;
         break;
     case 7:
         if ((messageRequest.phase & 0x7f) != 6) {

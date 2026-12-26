@@ -8,7 +8,7 @@
 
 // basedUIView::initialize (0x020acd98): empty stack, no parent
 void basedUIView_initialize(basedUIView *self) {
-    self->unk_04 = 7;
+    self->viewId = 7;
     self->parent = NULL;
     self->stackIndex = 0;
 }
@@ -39,13 +39,13 @@ void basedUIView_pop_view(basedUIView *self) {
     self->viewStack[self->stackIndex]->enter();
 }
 
-// basedUIView::serialize (0x020ace9c): writes unk_04, parent, stackIndex and the views below the top to the buffer
+// basedUIView::serialize (0x020ace9c): writes viewId, parent, stackIndex and the views below the top to the buffer
 void basedUIView_serialize(basedUIView *self, u8 **buf) {
     u32 i;
     u32 parent;
     void *entry;
 
-    MI_CpuCopy(&self->unk_04, *buf, 4);
+    MI_CpuCopy(&self->viewId, *buf, 4);
     *buf += 4;
     parent = (u32)self->parent;
     MI_CpuCopy(&parent, *buf, 4);
@@ -65,7 +65,7 @@ void basedUIView_deserialize(basedUIView *self, u8 **buf) {
     u32 parent;
     void *entry;
 
-    MI_CpuCopy(*buf, &self->unk_04, 4);
+    MI_CpuCopy(*buf, &self->viewId, 4);
     *buf += 4;
     MI_CpuCopy(*buf, &parent, 4);
     *buf += 4;

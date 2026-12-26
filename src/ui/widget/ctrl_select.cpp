@@ -12,7 +12,7 @@
 // Ctrl_selectCurrentItem(self, flag) (0x020bb898, provisional name): when the current index is inside the visible window
 // and its item has children, moves the cursor view to that row and selects it. The mode is 1 when flag is 0 and 0 when
 // it is not; with nothing selected it is 2. Then the cursor and the second slider get the selected flag and the mode is
-// passed to Ctrl_setMode (func_020bb788).
+// passed to Ctrl_setMode (Ctrl_setMode).
 void Ctrl_selectCurrentItem(void *selfv, s32 flag) {
     CtrlSelectObj *self = (CtrlSelectObj *)selfv;
     CtrlSliderWin *slider;
@@ -36,7 +36,7 @@ void Ctrl_selectCurrentItem(void *selfv, s32 flag) {
                 pos[0] = ((s16 *)self->cursor)[2];
                 pos[1] = (s16)((rel + 1) * 0x17);
                 ((void (*)(void *, s16 *))CTRL_VSLOT(self->cursor, 2))(self->cursor, pos);
-                RectObjLink_callA(self->cursor, self->unk_18, sel);
+                RectObjLink_callA(self->cursor, self->objPool, sel);
                 self->selected = 1;
                 if (flag == 0) {
                     sel = 1;
@@ -47,5 +47,5 @@ void Ctrl_selectCurrentItem(void *selfv, s32 flag) {
     }
     ((void (*)(void *, s32))CTRL_VSLOT(self->cursor, 4))(self->cursor, self->selected);
     ((void (*)(void *, s32))CTRL_VSLOT(self->sliderB, 4))(self->sliderB, self->selected);
-    func_020bb788(self, mode);
+    Ctrl_setMode(self, mode);
 }

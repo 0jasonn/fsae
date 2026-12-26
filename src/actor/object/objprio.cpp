@@ -59,7 +59,7 @@ int ObjLiftPrioCheck(Entity *e) {
         if (cell != 0) {
             OBJ_LIFT_ACCEPT();
         }
-        if (gameState.unk_01 == 5) {
+        if (gameState.stageNo == 5) {
             cell = GetCellKindAtWorldCoords(e->x.HALF.HI, e->y.HALF.HI, e->layer);
             if (cell == 0x264 || cell == 0x273) {
                 OBJ_LIFT_ACCEPT();
