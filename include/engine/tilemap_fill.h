@@ -7,6 +7,6 @@
 #ifdef __cplusplus
 extern "C"
 #endif
-void func_020c60b8(void *dest, s32 width, s32 height, s32 stride, u32 tile);
+void TileMap_FillSequential8(void *dest, s32 width, s32 height, s32 stride, u32 tile);
 
 #endif

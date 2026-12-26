@@ -1,6 +1,6 @@
 #include "knife/message/rendertarget_api.h"
 
-extern "C" s32 func_020c61f4(s32 width, s32 height) {
+extern "C" s32 CharCanvas_CalcObjCount(s32 width, s32 height) {
     u32 columns = (u32)width;
     u32 rows = (u32)height;
     u32 fullColumns = columns >> 3;

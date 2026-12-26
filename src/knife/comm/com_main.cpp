@@ -7,7 +7,7 @@
 
 // Functions in this file (module com, original names from the debug build):
 //   ComGetStatus, MachiukeStart (MachiukeStart()), MachiukeStop (MachiukeStop()),
-//   ComMain (ComMain()), ComUpdate (ComUpdate()), func_020281a8 and func_020281ac (empty functions),
+//   ComMain (ComMain()), ComUpdate (ComUpdate()), ComIdle and func_020281ac (empty functions),
 //   cockpit_error_check (error_check())
 
 extern u32 data_0212c544;
@@ -50,7 +50,8 @@ void ComUpdate(void) {
 
 // Empty functions (dsd names kept, plain symbols).
 
-void func_020281a8(void) {
+// The name ComIdle is provisional.
+void ComIdle(void) {
 }
 
 void func_020281ac(void) {

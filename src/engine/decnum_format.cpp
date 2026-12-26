@@ -27,11 +27,11 @@ void DecNum_FromDouble(DecNum *out, f64 value) {
         out->digits[0] = 0;
         return;
     }
-    if (func_02005bcc(value) <= 2) {
+    if (Fp_Classify(value) <= 2) {
         *(u8 *)out = sign;
         out->exponent = 0;
         out->count = 1;
-        out->digits[0] = func_02005bcc(value) == 1 ? 'N' : 'I';
+        out->digits[0] = Fp_Classify(value) == 1 ? 'N' : 'I';
         return;
     }
     if (sign) {
@@ -48,7 +48,8 @@ void DecNum_FromDouble(DecNum *out, f64 value) {
 }
 
 // Convert, round to the requested precision, then encode the digits as characters.
-extern "C" void func_0200acf8(const DecNumFormat *format, f64 value, DecNum *out) {
+// The name DecNum_Format is provisional.
+extern "C" void DecNum_Format(const DecNumFormat *format, f64 value, DecNum *out) {
     s32 precision = format->precision;
     s32 i;
 

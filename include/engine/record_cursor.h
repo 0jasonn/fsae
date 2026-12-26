@@ -56,14 +56,14 @@ void RecordCursor_Fetch(RecordCursor *self);
 void PackedRec_Parse(RecordCursor *self, RangeLookup *src);
 u32 Slot_RestoreFromStack(RecordCursor *self, RangeLookup *lookup); // the second argument is not read
 void Node_Write(void *self, u32 offset, u32 extra);
-u32 func_0200bf48(RecordCursor *self, RangeLookup *lookup);
+u32 RecordCursor_FindActiveCatch(RecordCursor *self, RangeLookup *lookup);
 const u8 *Exception_FindHandler(RecordCursor *self, RangeLookup *lookup, u32 *out);
 const u8 *ReadPackedS32(const u8 *src, u32 *out);
 u8 Info_GetKind5(void *self);
 u32 RangeLookup_Step(RecordLookupContext *self);
 s32 WordTable_Scan(void *self, WordTable *table);
-void func_0200c11c(RecordCursor *context, RangeLookup *lookup, WordTable *table, const u8 *src);
-void func_0200b714(RecordCursor *self, RangeLookup *lookup, const u8 *src);
+void Exception_HandleUnexpected(RecordCursor *context, RangeLookup *lookup, WordTable *table, const u8 *src);
+void Exception_UnwindStack(RecordCursor *self, RangeLookup *lookup, const u8 *src);
 #ifdef __cplusplus
 }
 #endif

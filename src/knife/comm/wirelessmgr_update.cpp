@@ -23,7 +23,7 @@ void Knife_Comm_WirelessManager_update(void *self) {
         wm->state = 15;
         wm->timer = 0;
     }
-    wm->unk_1cdd = 0;
+    wm->noDataFlag = 0;
     switch (wm->state) {
     case 0: Knife_Comm_WirelessManager_update_empty0(self); break;
     case 1: Knife_Comm_WirelessManager_update_off2idle(self); break;

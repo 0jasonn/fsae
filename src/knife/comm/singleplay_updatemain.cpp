@@ -15,9 +15,9 @@ void Knife_Single_SinglePlay_Update(void *self, PlayerData *player0, PlayerData 
         player0->entity->y.HALF.HI -= player0->yOffset;
         player1->entity->y.HALF.HI -= player1->yOffset;
     }
-    pair.unk_1c = *(u16 *)((u8 *)self + 0x14);
-    pair.unk_18 = held;
-    pair.unk_1a = pressed;
+    pair.prevKeysOn = *(u16 *)((u8 *)self + 0x14);
+    pair.heldKeys = held;
+    pair.pressedKeys = pressed;
     *(u16 *)((u8 *)self + 0x14) = 0;
     *(u16 *)((u8 *)self + 0x16) = 0;
     ((SinglePlayWork *)self)->formationChanging = 0;
@@ -49,8 +49,8 @@ void Knife_Single_SinglePlay_Update(void *self, PlayerData *player0, PlayerData 
                 }
             }
         }
-        ((SinglePlayWork *)self)->unk_10[0] = player0->entity->action;
-        ((SinglePlayWork *)self)->unk_10[1] = player1->entity->action;
+        ((SinglePlayWork *)self)->prevActions[0] = player0->entity->action;
+        ((SinglePlayWork *)self)->prevActions[1] = player1->entity->action;
     }
 
     if (((SinglePlayWork *)self)->contChanging != 0) {
@@ -65,15 +65,15 @@ void Knife_Single_SinglePlay_Update(void *self, PlayerData *player0, PlayerData 
         Knife_Single_SinglePlay_UpdateWaitPartner(self, pair.player0, pair.player1);
     }
 
-    ((SinglePlayWork *)self)->unk_0d[0] = 0;
-    ((SinglePlayWork *)self)->unk_2e = 0;
-    ((SinglePlayWork *)self)->unk_2c = 0;
-    ((SinglePlayWork *)self)->unk_30 = NULL;
-    ((SinglePlayWork *)self)->unk_12 = 0;
+    ((SinglePlayWork *)self)->playerMask[0] = 0;
+    ((SinglePlayWork *)self)->objMoveY = 0;
+    ((SinglePlayWork *)self)->objMoveX = 0;
+    ((SinglePlayWork *)self)->moveObj = NULL;
+    ((SinglePlayWork *)self)->objMoveMask = 0;
     if (player0->entity != NULL && player1->entity != NULL) {
         player0->entity->y.HALF.HI += player0->yOffset;
         player1->entity->y.HALF.HI += player1->yOffset;
     }
-    ((SinglePlayWork *)self)->unk_1a &= held;
-    *(u16 *)((u8 *)self + 0x16) |= ((SinglePlayWork *)self)->unk_1a;
+    ((SinglePlayWork *)self)->lockedKeys &= held;
+    *(u16 *)((u8 *)self + 0x16) |= ((SinglePlayWork *)self)->lockedKeys;
 }

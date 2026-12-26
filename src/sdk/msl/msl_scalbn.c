@@ -4,7 +4,7 @@
 
 f64 func_0200aeac(f64 value, s32 shift) {
     typedef union F64Words { f64 d; struct { u32 lo, hi; } words; } F64Words;
-    if (func_02005bcc(value) <= 2 || value == 0.0) return value;
+    if (Fp_Classify(value) <= 2 || value == 0.0) return value;
     u32 lo = ((F64Words *)&value)->words.lo;
     s32 exponent = (s32)(((F64Words *)&value)->words.hi & 0x7ff00000) >> 20;
     if (exponent == 0) {

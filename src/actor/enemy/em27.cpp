@@ -2,7 +2,7 @@
 #include "actor/enemy/em26.h"
 #include "global.h"
 
-// Actor em27: Em27, em27_normal, func_02040e18, em27_die, em27_init, em27_move, cbubbleReset, func_02040f20.
+// Actor em27: Em27, em27_normal, em27_damage, em27_die, em27_init, em27_move, cbubbleReset, Em28.
 
 void Em27(Entity *e) {
     func_02084700(e);
@@ -13,7 +13,7 @@ void em27_normal(Entity *e) {
     em27_normalTable[e->action](e);
 }
 
-void func_02040e18(Entity *e) {
+void em27_damage(Entity *e) {
     GenericKnockback(e, em27_mainTable);
 }
 
@@ -57,6 +57,6 @@ void cbubbleReset(Entity *e) {
     BubbleReset(e);
 }
 
-void func_02040f20(Entity *e) {
+void Em28(Entity *e) {
     EnemyFunctionHandler(e, em27_handlerTable);
 }

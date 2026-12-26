@@ -224,7 +224,7 @@ void title_machiuke(void) {
                     Knife_Comm_WirelessManager_update(manager);
                     state = ((Knife::Comm::WirelessManager *)(manager))->getState();
                 }
-                func_0200a3c8(info.name, SELECTED_ENTRY.str08);
+                Str_CopyWide(info.name, SELECTED_ENTRY.str08);
                 info.bits.b0 = 0;
                 info.bits.b2 = (SELECTED_ENTRY.word00 & 2) != 0;
                 info.bits.b3 = (SELECTED_ENTRY.word00 & 1) != 0;

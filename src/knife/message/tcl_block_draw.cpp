@@ -42,13 +42,14 @@ typedef struct TclTween {
 } TclTween;
 
 extern "C" {
-void func_020b6f4c(TclBlock *self, TclText *run, TclTween *tween, void *ctx);
+void TextBox_initCanvas(TclBlock *self, TclText *run, TclTween *tween, void *ctx);
 }
 
-// func_020b6d74 (0x020b6d74): draws the lines of a text block: sets up the run state, works out where the content
+// TclBlock_DrawLines (0x020b6d74): draws the lines of a text block: sets up the run state, works out where the content
 // starts from the block size, margins and alignment, then runs every line that is not clipped away
 #pragma opt_loop_invariants off
-extern "C" void func_020b6d74(TclBlock *self, void *ctx) {
+// The name TclBlock_DrawLines is provisional.
+extern "C" void TclBlock_DrawLines(TclBlock *self, void *ctx) {
     s16 clip[4];
     s16 pos[2];
     s16 size[2];
@@ -65,7 +66,7 @@ extern "C" void func_020b6d74(TclBlock *self, void *ctx) {
     if (self->text == NULL) {
         return;
     }
-    func_020b6f4c(self, &run, &tween, ctx);
+    TextBox_initCanvas(self, &run, &tween, ctx);
     innerHeight = self->height - (self->marginTop + self->marginBottom);
     innerWidth = self->width - (self->marginLeft + self->marginRight);
     y = self->top + self->marginTop + ((innerHeight - self->contentHeight) * TextBox_getVerticalAlignment(self)) / 2;

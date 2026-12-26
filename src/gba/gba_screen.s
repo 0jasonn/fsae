@@ -242,7 +242,7 @@
     .extern flagBits
     .extern frameCounter
     .extern frameState
-    .extern func_0207c648
+    .extern TamaInit
     .extern func_02083c08
     .extern func_02083c64
     .extern GetActTileAtWorldCoords

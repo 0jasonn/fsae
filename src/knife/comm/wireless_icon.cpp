@@ -47,7 +47,7 @@ WirelessIcon *Knife_Comm_WirelessIcon_dtor_WirelessIcon(WirelessIcon *self) {
 extern "C" void Knife_Comm_WirelessIcon_initialize_16x16_ColorMode(WirelessIcon *self, u32 colorType, s32 paletteNo);
 void Knife_Comm_WirelessIcon_initialize_16x16_ColorMode(WirelessIcon *self, u32 colorType, s32 paletteNo) {
     Knife_Comm_WirelessIcon_finalize(self);
-    self->unk_05 = 0;
+    self->colorMode = 0;
     self->unk_06 = 0;
     self->paletteNo = paletteNo;
     self->colorType = colorType;
@@ -57,12 +57,12 @@ void Knife_Comm_WirelessIcon_initialize_16x16_ColorMode(WirelessIcon *self, u32 
 // WirelessIcon::finalize() (0x0209a6a8): clears the state fields.
 void Knife_Comm_WirelessIcon_finalize(WirelessIcon *self) {
     self->enabled = 0;
-    self->unk_05 = 0;
+    self->colorMode = 0;
     self->unk_06 = 0;
     self->paletteNo = 0;
     self->charNo = 0;
-    self->unk_0c = 0;
-    self->unk_14 = 0;
+    self->x = 0;
+    self->visible = 0;
 }
 
 extern const u16 data_020ddb80[][8]; // per color type: 8 palette colors (label, then the four bar colors)
@@ -94,7 +94,7 @@ BOOL Knife_Comm_WirelessIcon_updateObj(const WirelessIcon *self, GXOamAttr *attr
     manager = Knife_Comm_WirelessManager_getInstance();
     state = ((const Knife::Comm::WirelessManager *)manager)->getState();
     active = 0;
-    if (self->unk_14 != 0 && state != 0) {
+    if (self->visible != 0 && state != 0) {
         active = 1;
     }
     if (self->enabled == 0) {
@@ -104,13 +104,13 @@ BOOL Knife_Comm_WirelessIcon_updateObj(const WirelessIcon *self, GXOamAttr *attr
     if (linkLevel < 0) {
         linkLevel = 0;
     }
-    u32 color = self->unk_05 != 0;
+    u32 color = self->colorMode != 0;
     s32 x;
     s32 y;
     s32 palette;
     palette = self->paletteNo;
     y = self->charNo;
-    x = self->unk_0c;
+    x = self->x;
     G2_SetOBJAttr(attr, x, y, 0, 0, 0, active ? 0 : 0x200, 0x40000000, color, prio, palette, 0);
     s32 barIndex = linkLevel + 2;
     pal[0] = data_020ddb80[self->colorType][0];

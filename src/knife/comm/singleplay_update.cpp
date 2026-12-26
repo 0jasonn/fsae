@@ -36,11 +36,11 @@ void Knife_Single_SinglePlay_UpdatePause(void *self, PlayerData *player0, Player
         Knife_Single_SinglePlay_UpdateWaitPartner(self, pair.player0, pair.player1);
     }
 
-    ((SinglePlayWork *)self)->unk_0d[0] = 0;
-    ((SinglePlayWork *)self)->unk_2e = 0;
-    ((SinglePlayWork *)self)->unk_2c = 0;
-    ((SinglePlayWork *)self)->unk_30 = NULL;
-    ((SinglePlayWork *)self)->unk_12 = 0;
-    ((SinglePlayWork *)self)->unk_1a = 0;
+    ((SinglePlayWork *)self)->playerMask[0] = 0;
+    ((SinglePlayWork *)self)->objMoveY = 0;
+    ((SinglePlayWork *)self)->objMoveX = 0;
+    ((SinglePlayWork *)self)->moveObj = NULL;
+    ((SinglePlayWork *)self)->objMoveMask = 0;
+    ((SinglePlayWork *)self)->lockedKeys = 0;
     *(u16 *)((u8 *)self + 0x16) = 0;
 }

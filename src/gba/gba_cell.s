@@ -236,7 +236,7 @@
     .extern flagBits
     .extern frameCounter
     .extern frameState
-    .extern func_0207c648
+    .extern TamaInit
     .extern func_02083184
     .extern func_02083188
     .extern func_02083348

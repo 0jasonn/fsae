@@ -63,7 +63,7 @@ void SoundReq(u32 request) {
             break;
         case 0x800b0000:
             state->currentSong = request;
-            func_0208d260(state->currentSong);
+            m4aSongNumLoadAndStart(state->currentSong);
             if (state->enabled != 0) {
                 volumeSet(request);
             } else {
@@ -91,7 +91,7 @@ void SoundReq(u32 request) {
     } else if (request != 0) {
         if (request >= 0x190 && request <= 0x1f3) {
             state->currentSong = (u16)request;
-            func_0208d260((u16)request);
+            m4aSongNumLoadAndStart((u16)request);
         } else {
             m4aSongNumStart((u16)request);
         }

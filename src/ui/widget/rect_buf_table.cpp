@@ -27,7 +27,7 @@ typedef struct RectBufTable {
 extern "C" s32 Cursor_GetSpan(void *dst);
 
 // RectBufTable_setup(self, index, arg2, arg3) (0x020bc2d0, provisional name): looks up the table entry for index, and if
-// it has a limit fills the pair (arg2, arg3) with func_020c40a4 into the second block, then copies count bytes from
+// it has a limit fills the pair (arg2, arg3) with NNS_G2dMakeCellToOams into the second block, then copies count bytes from
 // the second block to the first when count is below the capacity Cursor_GetSpan returns. Returns TRUE when it copied
 BOOL RectBufTable_setup(RectBufTable *self, s32 index, s32 arg2, s32 arg3) {
     RectBufTableEntry *entry;
@@ -41,7 +41,7 @@ BOOL RectBufTable_setup(RectBufTable *self, s32 index, s32 arg2, s32 arg3) {
         limit = entry->limit;
         pair[0] = arg2;
         pair[1] = arg3;
-        count = func_020c40a4((GXOamAttr *)self->unk_2c34, 0x80, (const NNSG2dCellData *)limit, NULL,
+        count = NNS_G2dMakeCellToOams((GXOamAttr *)self->unk_2c34, 0x80, (const NNSG2dCellData *)limit, NULL,
                                 (const NNSG2dFVec2 *)pair, 0, 0);
         capacity = Cursor_GetSpan(self->unk_2c18);
         if (count < capacity) {

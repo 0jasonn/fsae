@@ -57,7 +57,7 @@ void ending_init(void) {
     VGroupInit();
     InitObjColor();
     MessageInitialize();
-    func_0204f978();
+    ClearNPC();
     PlWorkClear();
     MIi_CpuClear16(0, &effectState, 0x28);
     DataLoad(8);
@@ -498,7 +498,7 @@ void finale_init(void) {
     InitObjColor();
     demoEventFlags = 0;
     MessageInitialize();
-    func_0204f978();
+    ClearNPC();
     MIi_CpuClear16(0, &effectState, 0x28);
     PlWorkClear();
     CgLoad(0x17);
@@ -717,7 +717,7 @@ void finale_end(void) {
     DispReset();
     *(u16 *)0x05000000 = 0;
     mainPaletteBuffer[0] = 0;
-    func_02082c54(0);
+    SetResourceCallback(0);
     finalizeVirtualScreenData();
     ObjWorkPoolClear();
     ObjMoveInit();

@@ -107,7 +107,7 @@ void m4aSoundMain(void) {
     if (data_02176238.flags & 1) {
         if (Menu_GetSlotWord(0xb) == 0) {
             pause = 0;
-            func_020bf8fc(pause, pause);
+            SndVoicePool_SetPaused(pause, pause);
             pauseWavePlayer(pause);
             data_02176238.flags &= 0xfe;
         }
@@ -132,7 +132,7 @@ void m4aSoundMain(void) {
     Knife_Sound_Handle_pause(handle, 0);
 }
 
-// m4aSongNumStart (0x0208d118): starts the song with the given number. Numbers 0x190 to 0x1f3 go to func_0208d260. The
+// m4aSongNumStart (0x0208d118): starts the song with the given number. Numbers 0x190 to 0x1f3 go to m4aSongNumLoadAndStart. The
 // other numbers index the loaded-song bitmap; a loaded song is played through the handle that already exists, otherwise
 // a new sequence handle is created and tagged with the number.
 void m4aSongNumStart(u16 songNum) {
@@ -144,7 +144,7 @@ void m4aSongNumStart(u16 songNum) {
     if (songNum >= 0x1f5) {
         index = songNum - 0x12d;
     } else if (songNum >= 0x190 && songNum <= 0x1f3) {
-        func_0208d260(songNum);
+        m4aSongNumLoadAndStart(songNum);
         return;
     } else {
         if (songNum >= 0xc9) {
@@ -183,10 +183,11 @@ void m4aSongNumStart(u16 songNum) {
     }
 }
 
-// func_0208d260 (0x0208d260): starts the song with the given number. Numbers below 0x1ea are sequences. The others are
+// m4aSongNumLoadAndStart (0x0208d260): starts the song with the given number. Numbers below 0x1ea are sequences. The others are
 // streamed waves: the file group of the wave is loaded first, then one wave handle plays it, or two for a stereo song
 // (left and right).
-void func_0208d260(u32 songNum) {
+// The name m4aSongNumLoadAndStart is provisional.
+void m4aSongNumLoadAndStart(u32 songNum) {
     if (songNum < 0x1ea) {
         void *handle;
         s32 index = songNum - 0x190;
@@ -209,7 +210,7 @@ void func_0208d260(u32 songNum) {
         }
         ((KnifeSoundSequenceHandle *)handle)->id = songNum;
         if (loaded) {
-            func_020bf8fc(0, 1);
+            SndVoicePool_SetPaused(0, 1);
             data_02176238.flags |= 1;
         }
         if (Knife_Sound_SequenceHandle_getPlayerNumber(handle) == 0) {
@@ -296,8 +297,9 @@ extern "C" void Knife_Sound_System_pause(s32 pause);
 void SoundNop_0208d5d0(void) {
 }
 
-// func_0208d5d4 (0x0208d5d4): does nothing; declared in functions.h
-void func_0208d5d4(void) {
+// m4aSoundVSync (0x0208d5d4): does nothing; declared in functions.h
+// The name m4aSoundVSync is provisional.
+void m4aSoundVSync(void) {
 }
 
 // SoundVSyncOff_rev01 (0x0208d5d8): pauses the sound system and the wave player

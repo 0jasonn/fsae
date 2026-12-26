@@ -56,7 +56,7 @@ void knife_native_init_0538e8(u8 param) {
 // Clears the pause state and the pause dialog window
 void Scene_ResetOverlayState(void) {
     MemClearFast(&pauseState, sizeof(pauseState));
-    func_020a1a1c(pauseDialogWindow);
+    Knife_Message_selectionDialog_clear(pauseDialogWindow);
     frameCounter.pauseRequest = 0;
 }
 

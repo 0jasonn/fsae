@@ -7,7 +7,7 @@
 // WirelessManager::getFrameFlag (0x020921b0, no original name): the byte at 0x1cdd that update clears each frame.
 extern "C" u8 Knife_Comm_WirelessManager_getFrameFlag(void *self);
 u8 Knife_Comm_WirelessManager_getFrameFlag(void *self) {
-    return ((WirelessManagerWork *)self)->unk_1cdd;
+    return ((WirelessManagerWork *)self)->noDataFlag;
 }
 
 int Knife_Comm_WirelessManager_getAID(void *self) {
@@ -34,7 +34,7 @@ u16 Knife_Comm_WirelessManager_getConnectedAIDs(const void *self) {
         return WM_GetConnectedAIDs() | 1;
     }
     if (state == 11) {
-        return *(const u16 *)manager->unk_1cde;
+        return *(const u16 *)manager->connectedAids;
     }
     return 0;
 }

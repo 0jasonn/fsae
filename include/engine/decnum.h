@@ -43,12 +43,12 @@ extern const u8 data_020dfa9c[];
 #ifdef __cplusplus
 extern "C" {
 #endif
-void func_0200a75c(DecNum *self, const u8 *text, s32 exponent);
+void DecNum_FromString(DecNum *self, const u8 *text, s32 exponent);
 void DecNum_FromU64(DecNum *self, u64 value);
 void DecNum_FromDouble(DecNum *out, f64 value);
 void DecNum_Multiply(DecNum *result, const DecNum *x, const DecNum *y);
 void DecNum_TwoExp(DecNum *out, s32 exponent);
-void func_0200acf8(const DecNumFormat *format, f64 value, DecNum *out);
+void DecNum_Format(const DecNumFormat *format, f64 value, DecNum *out);
 s32 DecNum_RoundDir(DecNum *self, s32 keep);
 void DecNum_Increment(DecNum *self, s32 keep);
 void DecNum_Truncate(DecNum *self, s32 keep);

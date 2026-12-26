@@ -15,27 +15,27 @@ typedef struct SpWorkPair {
     void *data1;            // 0x0c
     Entity *entity0;        // 0x10: player0->entity
     Entity *entity1;        // 0x14: player1->entity
-    u16 unk_18;             // 0x18
-    u16 unk_1a;             // 0x1a
-    u16 unk_1c;             // 0x1c
-    u16 unk_1e;             // 0x1e
-    u16 unk_20;             // 0x20
-    u16 unk_22;             // 0x22
+    u16 heldKeys;             // 0x18
+    u16 pressedKeys;             // 0x1a
+    u16 prevKeysOn;             // 0x1c
+    u16 followKeys;             // 0x1e
+    u16 targetX;             // 0x20
+    u16 targetY;             // 0x22
     s16 diffX;              // 0x24: entity0 x minus entity1 x (negated by PlayerChange)
     s16 diffY;              // 0x26
     s16 distX;              // 0x28: absolute diffX
     s16 distY;              // 0x2a: absolute diffY
-    u16 unk_2c;             // 0x2c
-    u16 unk_2e;             // 0x2e
-    u16 unk_30;             // 0x30
-    u16 unk_32;             // 0x32
-    u16 unk_34;             // 0x34
-    u16 unk_36;             // 0x36
-    u8 unk_38;              // 0x38
+    u16 targetDiffX;             // 0x2c
+    u16 targetDiffY;             // 0x2e
+    u16 targetDistX;             // 0x30
+    u16 targetDistY;             // 0x32
+    u16 nearRangeX;             // 0x34
+    u16 nearRangeY;             // 0x36
+    u8 moveMode;              // 0x38
     u8 unk_39;              // 0x39
     u8 nearFlag;            // 0x3a: set when both distances are below 0x20
-    u8 unk_3b;              // 0x3b
-    u8 unk_3c;              // 0x3c
+    u8 logAdded;              // 0x3b
+    u8 speedDiffers;              // 0x3c
 } SpWorkPair;
 
 extern u8 data_0212cb60[];
@@ -51,25 +51,25 @@ void Knife_Single_SinglePlay_SinglePlayWork_SinglePlayWork(void *self) {
     w->data1 = NULL;
     w->entity0 = NULL;
     w->entity1 = NULL;
-    w->unk_18 = 0;
-    w->unk_1c = 0;
-    w->unk_1e = 0;
-    w->unk_20 = 0;
-    w->unk_22 = 0;
+    w->heldKeys = 0;
+    w->prevKeysOn = 0;
+    w->followKeys = 0;
+    w->targetX = 0;
+    w->targetY = 0;
     w->diffX = 0;
     w->diffY = 0;
     w->distX = 0;
     w->distY = 0;
-    w->unk_2c = 0;
-    w->unk_2e = 0;
-    w->unk_30 = 0;
-    w->unk_32 = 0;
-    w->unk_34 = 0;
-    w->unk_36 = 0;
-    w->unk_38 = 0;
+    w->targetDiffX = 0;
+    w->targetDiffY = 0;
+    w->targetDistX = 0;
+    w->targetDistY = 0;
+    w->nearRangeX = 0;
+    w->nearRangeY = 0;
+    w->moveMode = 0;
     w->unk_39 = 0;
     w->nearFlag = 0;
-    w->unk_3b = 0;
-    w->unk_3c = 0;
+    w->logAdded = 0;
+    w->speedDiffers = 0;
 }
 

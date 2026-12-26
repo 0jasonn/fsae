@@ -6,7 +6,7 @@
 extern "C" u8 *SndState_LookupAt1c(u32 id);
 
 // SndState_RunEntries (provisional name, SndState_RunEntries): walks the entry table of id (count at +0, 8-byte entries from +4)
-// and dispatches each entry by its kind byte (0 func_020c0d6c, 1 func_020c0e50, 2 func_020c0f90, 3 SndState_AcquireAt0c). The first
+// and dispatches each entry by its kind byte (0 SndState_AcquireSeq, 1 SndState_AcquireBank, 2 SndState_AcquireWaveArc, 3 SndState_AcquireAt0c). The first
 // nonzero result is returned; 1 when the table is missing, 0 when no entry reports one.
 s32 SndState_RunEntries(u32 id, u32 a1) {
     u8 *table;
@@ -24,7 +24,7 @@ s32 SndState_RunEntries(u32 id, u32 a1) {
             entry = table + 4 + i * 8;
             switch (entry[0]) {
             case 0:
-                result = func_020c0d6c(*(u32 *)(entry + 4), entry[1], (void *)a1, 1, 0);
+                result = SndState_AcquireSeq(*(u32 *)(entry + 4), entry[1], (void *)a1, 1, 0);
                 if (result != 0) {
                     return result;
                 }
@@ -36,13 +36,13 @@ s32 SndState_RunEntries(u32 id, u32 a1) {
                 }
                 break;
             case 1:
-                result = func_020c0e50(*(u32 *)(entry + 4), entry[1], (void *)a1, 1, 0);
+                result = SndState_AcquireBank(*(u32 *)(entry + 4), entry[1], (void *)a1, 1, 0);
                 if (result != 0) {
                     return result;
                 }
                 break;
             case 2:
-                result = func_020c0f90(*(u32 *)(entry + 4), entry[1], (void *)a1, 1, 0);
+                result = SndState_AcquireWaveArc(*(u32 *)(entry + 4), entry[1], (void *)a1, 1, 0);
                 if (result != 0) {
                     return result;
                 }

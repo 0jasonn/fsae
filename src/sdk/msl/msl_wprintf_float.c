@@ -26,7 +26,7 @@ u16 *wfloat2str(f64 num, u16 *end, WPrintFormat format) {
     }
     form.style = 0;
     form.digits = 32;
-    func_0200acf8((DecNumFormat *)&form, num, (DecNum *)&dec);
+    DecNum_Format((DecNumFormat *)&form, num, (DecNum *)&dec);
     q = dec.text + dec.length;
     while (dec.length > 1 && *--q == '0') {
         dec.length--;
@@ -40,16 +40,16 @@ u16 *wfloat2str(f64 num, u16 *end, WPrintFormat format) {
         if (num < 0.0) {
             p = (u8 *)(end - 5);
             if (MSL_ISWUPPER(format.conversionChar)) {
-                func_0200a3c8((u16 *)p, data_020df974);
+                Str_CopyWide((u16 *)p, data_020df974);
             } else {
-                func_0200a3c8((u16 *)p, data_020df980);
+                Str_CopyWide((u16 *)p, data_020df980);
             }
         } else {
             p = (u8 *)(end - 4);
             if (MSL_ISWUPPER(format.conversionChar)) {
-                func_0200a3c8((u16 *)p, data_020df98c);
+                Str_CopyWide((u16 *)p, data_020df98c);
             } else {
-                func_0200a3c8((u16 *)p, data_020df994);
+                Str_CopyWide((u16 *)p, data_020df994);
             }
         }
         return (u16 *)p;
@@ -57,16 +57,16 @@ u16 *wfloat2str(f64 num, u16 *end, WPrintFormat format) {
         if (dec.sign) {
             p = (u8 *)(end - 5);
             if (MSL_ISWUPPER(format.conversionChar)) {
-                func_0200a3c8((u16 *)p, data_020df99c);
+                Str_CopyWide((u16 *)p, data_020df99c);
             } else {
-                func_0200a3c8((u16 *)p, data_020df9a8);
+                Str_CopyWide((u16 *)p, data_020df9a8);
             }
         } else {
             p = (u8 *)(end - 4);
             if (MSL_ISWUPPER(format.conversionChar)) {
-                func_0200a3c8((u16 *)p, data_020df9b4);
+                Str_CopyWide((u16 *)p, data_020df9b4);
             } else {
-                func_0200a3c8((u16 *)p, data_020df9bc);
+                Str_CopyWide((u16 *)p, data_020df9bc);
             }
         }
         return (u16 *)p;
@@ -225,6 +225,6 @@ u16 *wfloat2str(f64 num, u16 *end, WPrintFormat format) {
         break;
     }
     out = end - Str_Length(p) - 1;
-    func_02005cc0(out, p, Str_Length(p));
+    Codec_BytesToWide(out, p, Str_Length(p));
     return out;
 }

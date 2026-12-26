@@ -5,9 +5,9 @@
 
 // Unnamed stubs (owner not identified): empty slots or a single store, dsd names kept.
 
-void func_020a0ed4(void) {
+void Knife_Message_MessageTextRender_onReadRubyBeginTag(void) {
 }
 
-void func_020a0ed8(void) {
+void Knife_Message_MessageTextRender_onReadRubyEndTag(void) {
 }
 

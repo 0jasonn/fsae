@@ -7,7 +7,7 @@ extern "C" void TileMap_FillSequential(void *screen, s32 width, s32 height, s32 
     u16 *map = (u16 *)screen;
 
     if (pitch <= 0x20) {
-        func_020c6198(map + (pitch * y + x), width, height, pitch, tile, palette);
+        TileMap_FillSequentialLinear(map + (pitch * y + x), width, height, pitch, tile, palette);
     } else {
         s32 endCol = x + width;
         s32 endRow = y + height;
@@ -32,7 +32,7 @@ extern "C" void TileMap_FillSequential(void *screen, s32 width, s32 height, s32 
 }
 
 // Writes sequential tile values into rows of an 8-bit map via halfword stores.
-extern "C" void func_020c60b8(void *buffer, s32 width, s32 height, s32 stride, u32 tile) {
+extern "C" void TileMap_FillSequential8(void *buffer, s32 width, s32 height, s32 stride, u32 tile) {
     u8 *dest = (u8 *)buffer;
     BOOL leadOdd = ((u32)dest & 1) == 1;
     BOOL oddWidth = (width % 2) == 1;

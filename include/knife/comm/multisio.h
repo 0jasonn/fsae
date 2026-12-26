@@ -10,19 +10,19 @@
 typedef struct MultiSioWork {
     /* 00 */ u8 started;
     /* 01 */ u8 phase;
-    /* 02 */ u8 unk_02;
-    /* 03 */ u8 unk_03;
+    /* 02 */ u8 linkedPlayers;
+    /* 03 */ u8 recvPlayers;
     /* 04 */ u8 sendFlag;
-    /* 05 */ u8 unk_05;
+    /* 05 */ u8 recvFlag;
     /* 06 */ u8 linkFlag;
-    /* 07 */ u8 unk_07;
-    /* 08 */ u8 unk_08;
-    /* 09 */ u8 unk_09;
+    /* 07 */ u8 errorFlag;
+    /* 08 */ u8 connectCount;
+    /* 09 */ u8 idleCount;
     /* 0a */ u8 unk_0a;
-    /* 0b */ u8 unk_0b;
+    /* 0b */ u8 frameCount;
     /* 0c */ u8 unk_0c[8];
-    /* 14 */ u32 unk_14;
-    /* 18 */ u32 unk_18;
+    /* 14 */ u32 sendPos;
+    /* 18 */ u32 recvPos;
     /* 1c */ void *bufA;      // points to 0x30
     /* 20 */ void *bufB;      // points to 0x4c
     /* 24 */ void *bufC;      // points to 0x68
@@ -62,7 +62,7 @@ typedef union MultiSioFlags {
 
 // Timer / SIO register shadow words (0x02171e3c): +0x08 control, +0x0a count, +0x1e
 typedef struct MultiSioRegs {
-    /* 00 */ u8 unk_00[8];
+    /* 00 */ u8 recvData[8];
     union {
         struct {
     /* 08 */ u16 timerCtrl;

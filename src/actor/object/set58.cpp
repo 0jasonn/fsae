@@ -51,7 +51,7 @@ void body_init(Entity *e) {
         CgLoad(set58_cgIdsA[gameState.unk_01]);
         return;
     }
-    if (func_02081b64() != 0) {
+    if (allPlayersClearedDifficulty2() != 0) {
         Entity *child = GetSetWork(0x58, 0xb, 0);
         if (child == NULL) {
             return;
@@ -140,7 +140,7 @@ void body_appearwait(Entity *e) {
         e->timer--;
         return;
     }
-    if (func_02081b64() != 0) {
+    if (allPlayersClearedDifficulty2() != 0) {
         e->action = 5;
         e->timer = 0x78;
         e->subtimer = 0;
@@ -171,7 +171,7 @@ void body_move(Entity *e) {
             }
         }
         if (V58(e)->unk_7c == 0) {
-            if (func_02081b64() != 0) {
+            if (allPlayersClearedDifficulty2() != 0) {
                 em12_typeMasks[0] |= 0x20;
                 V58(e)->unk_7c = 1;
             }
@@ -270,7 +270,7 @@ void youseidama_init(Entity *e) {
         e->subtimer = 0;
         e->spriteSettings.draw = 1;
     }
-    if (func_02081b64() == 0) {
+    if (allPlayersClearedDifficulty2() == 0) {
         return;
     }
     e->spriteSettings.palette = e->spriteSettings.palette + 1;
@@ -285,7 +285,7 @@ void youseidama_up(Entity *e) {
     e->z.WORD -= 0x8000;
     if (e->z.HALF.HI == -20) {
         e->action = 2;
-        SoundReq(func_02081b64() != 0 ? 0x23a : 0x214);
+        SoundReq(allPlayersClearedDifficulty2() != 0 ? 0x23a : 0x214);
         return;
     }
     if (e->z.HALF.HI != -10 || e->subtimer != 0) {
@@ -325,7 +325,7 @@ void aura_init(Entity *e) {
     set58_actionInit(e);
     e->drawFlags.sortPriority = 0;
     e->spriteSettings.draw = 1;
-    if (func_02081b64() == 0) {
+    if (allPlayersClearedDifficulty2() == 0) {
         return;
     }
     e->spriteSettings.palette = e->spriteSettings.palette + 1;
@@ -437,7 +437,7 @@ void hikari_init(Entity *e) {
     e->timer = 0x78;
     e->spriteSettings.draw = 1;
     e->drawFlags.sortPriority = 1;
-    if (func_02081b64() != 0) {
+    if (allPlayersClearedDifficulty2() != 0) {
         e->spriteSettings.palette = e->spriteSettings.palette + 1;
     }
     SoundReq(0x212);
@@ -641,7 +641,7 @@ void kougyoku2_fairy_init(Entity *e) {
     e->direction = Random() & 0x1f;
     e->speed = 0x20;
     set58_actionInit(e);
-    if (func_02081b64() != 0) {
+    if (allPlayersClearedDifficulty2() != 0) {
         e->spriteSettings.palette = e->spriteSettings.palette + 1;
     }
 }

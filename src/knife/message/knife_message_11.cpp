@@ -5,11 +5,11 @@
 
 // Unnamed stubs (owner not identified): empty slots or a single store, dsd names kept.
 
-void func_020a1100(void *self, u8 value) {
+void Knife_Message_TextRender_setOffsetY(void *self, u8 value) {
     *((u8 *)self + 0x77) = value;
 }
 
-void func_020a1108(void *self, u8 value) {
+void Knife_Message_TextRender_setLineHeight(void *self, u8 value) {
     *((u8 *)self + 0x76) = value;
 }
 

@@ -78,7 +78,7 @@ void SndVoice_InsertSorted(SndList *list, SndVoice *voice) {
         }
         node = LinkList_Next(list, node);
     }
-    func_020c1fa0(list, node, voice);
+    SndList_InsertBefore(list, node, voice);
     voice->list = list;
 }
 
@@ -93,7 +93,7 @@ void SndVoice_InsertGlobal(SndVoice *voice) {
         }
         node = LinkList_Next(&data_02183eb8, node);
     }
-    func_020c1fa0(&data_02183eb8, node, voice);
+    SndList_InsertBefore(&data_02183eb8, node, voice);
 }
 
 // SndVoice_Stop: lowers the volume of a voice in state 2, stops its sequence and releases it.
@@ -152,10 +152,10 @@ void SndVoice_Release(SndVoice *voice) {
     v->state = 0;
 }
 
-// func_020c0058: frees the voice's record and takes the voice out of its table list. A voice with an owner only
+// SndVoicePool_DisposeHeap: frees the voice's record and takes the voice out of its table list. A voice with an owner only
 // clears the owner's word at +8 instead.
-extern "C" void func_020c0058(SndVoice *voice);
-void func_020c0058(SndVoice *voice) {
+// The name SndVoicePool_DisposeHeap is provisional.
+void SndVoicePool_DisposeHeap(SndVoice *voice) {
     if (voice->record == 0) {
         return;
     }

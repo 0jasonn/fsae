@@ -27,7 +27,7 @@ s32 TextRenderer::renderBGText(const RenderTarget *target) {
     bgMode = Knife_Message_TextRenderer_getBgMode(isBg);
     kind = Knife_Message_TextRenderer_getTableValue(index, bgMode);
     width = Knife_Message_TextRenderer_getScreenWidth(isBg, index);
-    buffer = func_020a59ac(this, isBg, index);
+    buffer = Knife_Message_TextRenderer_getScreenBuffer(this, isBg, index);
     screen = Knife_Message_TextRenderer_getScreenAddress(this, isBg, index, bgMode, x, y);
 
     if (kind == 0) {
@@ -35,10 +35,10 @@ s32 TextRenderer::renderBGText(const RenderTarget *target) {
                                target->extra);
         return 1;
     } else if (kind == 1) {
-        func_020c60b8(screen, target->unk_38, target->unk_3c, width / 8, target->charOffset);
+        TileMap_FillSequential8(screen, target->unk_38, target->unk_3c, width / 8, target->charOffset);
         return 1;
     } else if (kind == 2) {
-        func_020c6198((u16 *)screen, target->unk_38, target->unk_3c, width / 8, target->charOffset, target->extra);
+        TileMap_FillSequentialLinear((u16 *)screen, target->unk_38, target->unk_3c, width / 8, target->charOffset, target->extra);
         return 1;
     }
     OS_Terminate();

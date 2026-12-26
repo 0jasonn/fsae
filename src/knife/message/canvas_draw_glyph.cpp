@@ -7,9 +7,9 @@
 
 #define FONT_BITMAP(font) (((const NNSG2dFontResource *)(font)->data)->bitmap)
 
-// func_020c53b4 (0x020c53b4): draws the part of one glyph that falls into the character cell at info->dst; pixel value 0 is
+// CharCanvas_LetterChar (0x020c53b4): draws the part of one glyph that falls into the character cell at info->dst; pixel value 0 is
 // transparent, the others get the colour base added. The twin of LetterChar.
-void func_020c53b4(LC_INFO *info) {
+void CharCanvas_LetterChar(LC_INFO *info) {
     int bit;
     const u8 *glyph;
     int glyphDepth;
@@ -95,8 +95,8 @@ void func_020c53b4(LC_INFO *info) {
     }
 }
 
-// func_020c55e8 (0x020c55e8): draws one glyph on a canvas with linear layout, clipped to the canvas, cell by cell.
-void func_020c55e8(const NNSG2dCharCanvas *canvas, const NNSG2dFont *font, s32 x, s32 y, s32 color,
+// CharCanvas_DrawGlyphLine (0x020c55e8): draws one glyph on a canvas with linear layout, clipped to the canvas, cell by cell.
+void CharCanvas_DrawGlyphLine(const NNSG2dCharCanvas *canvas, const NNSG2dFont *font, s32 x, s32 y, s32 color,
                    const NNSG2dGlyph *glyph) {
     s32 pixelX;
     s32 minX;
@@ -166,16 +166,16 @@ void func_020c55e8(const NNSG2dCharCanvas *canvas, const NNSG2dFont *font, s32 x
         for (; pixelX > minX; pixelX -= 8) {
             info.dst = cell;
             info.x = pixelX;
-            func_020c53b4(&info);
+            CharCanvas_LetterChar(&info);
             cell += charBytes;
         }
         cell += rowSkip;
     }
 }
 
-// func_020c577c (0x020c577c): draws one glyph on a canvas with block layout, clipped to the canvas, cell by cell.
+// CharCanvas_DrawGlyph1D (0x020c577c): draws one glyph on a canvas with block layout, clipped to the canvas, cell by cell.
 #pragma opt_lifetimes off
-void func_020c577c(const NNSG2dCharCanvas *canvas, const NNSG2dFont *font, s32 x, s32 y, s32 color,
+void CharCanvas_DrawGlyph1D(const NNSG2dCharCanvas *canvas, const NNSG2dFont *font, s32 x, s32 y, s32 color,
                    const NNSG2dGlyph *glyph) {
     s32 pixelX;
     s32 charBytes;
@@ -248,11 +248,11 @@ void func_020c577c(const NNSG2dCharCanvas *canvas, const NNSG2dFont *font, s32 x
             pixelX = x;
             while (pixelX > minX) {
                 {
-                    u32 cell = func_020c5180(cellX, top, widthCells, heightCells, shiftX, shiftY);
+                    u32 cell = CharCanvas_GetCharIndex1D(cellX, top, widthCells, heightCells, shiftX, shiftY);
                     info.dst = bits + cell * charBytes;
                 }
                 info.x = pixelX;
-                func_020c53b4(&info);
+                CharCanvas_LetterChar(&info);
                 cellX++;
                 pixelX -= 8;
             }

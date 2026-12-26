@@ -8,10 +8,10 @@ extern "C" {
 u32 SndTable_GetWord14(s32 index);
 }
 
-// func_020c0d6c: looks the index up in the 08 table (returns 2 when there is no entry). A non-zero result of
-// func_020c0e50 is returned. Otherwise flag bit 0 selects SndBank_AcquireSeqData (6 when it fails) over the table word
+// SndState_AcquireSeq: looks the index up in the 08 table (returns 2 when there is no entry). A non-zero result of
+// SndState_AcquireBank is returned. Otherwise flag bit 0 selects SndBank_AcquireSeqData (6 when it fails) over the table word
 // stored for the entry. The result goes to out when it is not null.
-s32 func_020c0d6c(s32 index, u32 flags, void *record, s32 flag, MenuSoundData **out) {
+s32 SndState_AcquireSeq(s32 index, u32 flags, void *record, s32 flag, MenuSoundData **out) {
     u8 *entry;
     s32 status;
     void *result;
@@ -20,7 +20,7 @@ s32 func_020c0d6c(s32 index, u32 flags, void *record, s32 flag, MenuSoundData **
     if (entry == 0) {
         return 2;
     }
-    status = func_020c0e50(*(u16 *)(entry + 0x4), flags, record, flag, 0);
+    status = SndState_AcquireBank(*(u16 *)(entry + 0x4), flags, record, flag, 0);
     if (status != 0) {
         return status;
     }

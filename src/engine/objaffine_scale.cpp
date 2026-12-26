@@ -14,16 +14,17 @@ typedef struct ObjAffineParams {
     /* 1e */ u16 pd;
 } ObjAffineParams;
 
-// Input of func_02083000: a scale x, a scale y and an angle (u16, 0x10000 is a full turn)
+// Input of ObjAffineSet: a scale x, a scale y and an angle (u16, 0x10000 is a full turn)
 typedef struct AffineScaleArgs {
     /* 00 */ s16 scaleX;
     /* 02 */ s16 scaleY;
     /* 04 */ u16 angle;
 } AffineScaleArgs;
 
-// func_02083000 (0x02083000): builds the 2x2 matrix of a rotation by angle with the scale applied and stores its entries
+// ObjAffineSet (0x02083000): builds the 2x2 matrix of a rotation by angle with the scale applied and stores its entries
 // (>> 4) into the affine parameters of dst
-void func_02083000(const void *src, void *dst) {
+// The name ObjAffineSet is provisional.
+void ObjAffineSet(const void *src, void *dst) {
     const AffineScaleArgs *args = (const AffineScaleArgs *)src;
     ObjAffineParams *params = (ObjAffineParams *)dst;
     s32 mtx[4];

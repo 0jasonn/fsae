@@ -7,9 +7,8 @@
 // Knife file loader (module knife_file). Address -> name:
 //   0x0208c6b4 to 0x0208c7ac: Knife::File::Entity constructor, destructors, field accessors and sync
 //   0x0208c7ac to 0x0208cb74: Knife::File::Entity::read, the List dtors and the Knife::File::System loader
-//   0x0208cb74 to 0x0208cda4: func_0208cb74, the m4a wave data registry (Lock/Unlock/Regist/ReleaseWaveData) and
+//   0x0208cb74 to 0x0208cda4: m4aLoadWaveData, the m4a wave data registry (Lock/Unlock/Regist/ReleaseWaveData) and
 //   m4aLoadingCheck
-// func_0208cb74 keeps its name because functions.h declares it.
 // The List dtors stay plain extern "C" functions: their D0/D1 mangled names cannot be resolved to symbols.txt yet.
 
 // Knife::File::Entity constructor, destructors, the field accessors and sync (0x0208c6b4 to 0x0208c7ac).
@@ -227,8 +226,9 @@ void System::allocGroup(u16 group) {
 }
 }
 
-// func_0208cb74 (0x0208cb74): the group ID starts at 0x1ea; declared in functions.h
-void func_0208cb74(u16 id) {
+// m4aLoadWaveData (0x0208cb74): the group ID starts at 0x1ea; declared in functions.h
+// The name m4aLoadWaveData is provisional.
+void m4aLoadWaveData(u16 id) {
     ((void (*)(u16))Knife::File::System::allocGroup)((u16)(id - 0x1ea));
 }
 

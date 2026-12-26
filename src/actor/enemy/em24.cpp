@@ -7,7 +7,7 @@
 
 // Actor em24: fuwafuwa, Em24, em24_normal, em24_damage, em24_init, em24_wait, em24_move, em24_fugofugo, em24_aimInit,
 // em24_aimMove, em24_attackInit, em24_attack, swordset, charset, em24_waitSet, moveSet, aimSet, em24_crossCheck,
-// em24_kemuriSet, func_0204048c, em25_normal, em25_damage.
+// em24_kemuriSet, Em25, em25_normal, em25_damage.
 
 void fuwafuwa(Entity *e) {
     s32 phase = (frameCounter.frame + e->subtimer) & 0xf;
@@ -237,7 +237,7 @@ void em24_kemuriSet(Entity *e) {
     ObjPosCopyOfs32(e, smoke, (s32)offset[0] << 16, (s32)offset[1] << 16);
 }
 
-void func_0204048c(Entity *e) {
+void Em25(Entity *e) {
     EnemyFunctionHandler(e, em24_stateTable);
 }
 

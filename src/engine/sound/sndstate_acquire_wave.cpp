@@ -10,7 +10,7 @@ u32 SndTable_GetWord14(s32 index);
 }
 
 // Resolve the state entry, acquire a wave or wave archive when requested, and optionally return the resolved table word.
-s32 func_020c0f90(s32 index, u32 flags, void *record, s32 flag, void **out) {
+s32 SndState_AcquireWaveArc(s32 index, u32 flags, void *record, s32 flag, void **out) {
     SndStateAcquireDescriptor *descriptor;
     void *result;
 

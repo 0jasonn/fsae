@@ -13,7 +13,7 @@ typedef struct SndStateBankEntry {
 } SndStateBankEntry;
 
 // Resolve a bank descriptor and process its four wave slots. Errors from nested lookups are returned unchanged.
-s32 func_020c0e50(s32 index, u32 flags, void *record, s32 flag, MenuSoundData **out) {
+s32 SndState_AcquireBank(s32 index, u32 flags, void *record, s32 flag, MenuSoundData **out) {
     SndStateBankEntry *stateEntry;
     MenuSoundData *bank;
     void *wave;
@@ -40,12 +40,12 @@ s32 func_020c0e50(s32 index, u32 flags, void *record, s32 flag, MenuSoundData **
             if (descriptor == 0) {
                 return 5;
             }
-            result = func_020c0f90(stateEntry->waveIndices[slot], flags, record, flag, &wave);
+            result = SndState_AcquireWaveArc(stateEntry->waveIndices[slot], flags, record, flag, &wave);
             if (result != 0) {
                 return result;
             }
             if ((descriptor->kind & 1) != 0 && (flags & 4) != 0) {
-                if (!func_020c15a0(wave, bank, slot, descriptor->index, record)) {
+                if (!SndBank_LoadUsedWaveData(wave, bank, slot, descriptor->index, record)) {
                     return 9;
                 }
             }

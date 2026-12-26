@@ -22,7 +22,7 @@ static inline KindList SidewaysKinds() {
 }
 
 // Knife_Single_SinglePlay_UpdateWallCheck(self, pair) (0x02095ca4): reads the map cell in front of the leader (and the
-// objects in it) and sets the partner state sp->unk_0a: 1 for a wall, 6 / 7 / 10 / 11 for special cells, 8 / 9 for the side
+// objects in it) and sets the partner state sp->partnerState: 1 for a wall, 6 / 7 / 10 / 11 for special cells, 8 / 9 for the side
 // on which the partner has to pass.
 BOOL Knife_Single_SinglePlay_UpdateWallCheck(void *self, SpWorkPair *pair) {
     s32 j;
@@ -33,7 +33,7 @@ BOOL Knife_Single_SinglePlay_UpdateWallCheck(void *self, SpWorkPair *pair) {
     u8 i;
     s32 cell;
 
-    state = sp->unk_0a;
+    state = sp->partnerState;
     if (state <= 2 || (state >= 6 && state <= 11)) {
         if (pair->nearFlag != 0) {
             index = pair->entity0->animationState & 6;
@@ -43,10 +43,10 @@ BOOL Knife_Single_SinglePlay_UpdateWallCheck(void *self, SpWorkPair *pair) {
             }
             switch (cell) {
             case 0x3d:
-                sp->unk_0a = 6;
+                sp->partnerState = 6;
                 break;
             case 0x27:
-                sp->unk_0a = 7;
+                sp->partnerState = 7;
                 break;
             case 0x52:
                 dir = pair->diffX > 0;
@@ -57,7 +57,7 @@ BOOL Knife_Single_SinglePlay_UpdateWallCheck(void *self, SpWorkPair *pair) {
                     }
                     dir = dir & 0xff;
                 }
-                sp->unk_0a = dir + 10;
+                sp->partnerState = dir + 10;
                 break;
             default:
                 i = 0;
@@ -76,49 +76,49 @@ BOOL Knife_Single_SinglePlay_UpdateWallCheck(void *self, SpWorkPair *pair) {
                 }
                 if (cell == 0x10d) {
                     if (pair->player0->floorIgnoreTimer != 0) {
-                        if (sp->unk_30 != NULL) {
-                            sp->unk_0a = 1;
-                            if (((Entity *)sp->unk_30)->objId == 0x16) {
+                        if (sp->moveObj != NULL) {
+                            sp->partnerState = 1;
+                            if (((Entity *)sp->moveObj)->objId == 0x16) {
                                 KindList listA = SidewaysKinds();
                                 KindList listB = UpDownKinds();
                                 s32 found;
                                 const u8 *list = pair->entity0->animationState & 2 ? listA.kinds : listB.kinds;
 
                                 for (found = 0; found < 3; found++, list++) {
-                                    if (*list == ((Entity *)sp->unk_30)->type) {
+                                    if (*list == ((Entity *)sp->moveObj)->type) {
                                         break;
                                     }
                                 }
                                 if (found >= 3) {
                                     if (pair->entity0->animationState & 2) {
-                                        if (((Entity *)sp->unk_30)->y.HALF.HI > pair->entity0->y.HALF.HI) {
-                                            sp->unk_0a = 8;
+                                        if (((Entity *)sp->moveObj)->y.HALF.HI > pair->entity0->y.HALF.HI) {
+                                            sp->partnerState = 8;
                                         } else {
-                                            sp->unk_0a = 9;
+                                            sp->partnerState = 9;
                                         }
                                     } else {
-                                        if (((Entity *)sp->unk_30)->x.HALF.HI > pair->entity0->x.HALF.HI) {
-                                            sp->unk_0a = 8;
+                                        if (((Entity *)sp->moveObj)->x.HALF.HI > pair->entity0->x.HALF.HI) {
+                                            sp->partnerState = 8;
                                         } else {
-                                            sp->unk_0a = 9;
+                                            sp->partnerState = 9;
                                         }
                                     }
                                     if (pair->entity0->animationState & 4) {
-                                        sp->unk_0a = ((sp->unk_0a - 8) ^ 1) + 8;
+                                        sp->partnerState = ((sp->partnerState - 8) ^ 1) + 8;
                                     }
-                                    sp->unk_24 = *(u16 *)(data_0211b298 + 0xa);
+                                    sp->stateArg0 = *(u16 *)(data_0211b298 + 0xa);
                                 }
                             } else {
-                                sp->unk_0a = 8;
-                                sp->unk_24 = 1;
+                                sp->partnerState = 8;
+                                sp->stateArg0 = 1;
                             }
-                            if (sp->unk_0a != 1) {
-                                sp->unk_26 = pair->entity0->animationState;
+                            if (sp->partnerState != 1) {
+                                sp->stateArg1 = pair->entity0->animationState;
                             } else {
                                 ((Knife::Single::SinglePlay::SinglePlayLogList *)((u8 *)sp + 0x34))->UpdateCurrentLogDistance(0x12);
                             }
                         } else {
-                            sp->unk_0a = 1;
+                            sp->partnerState = 1;
                             ((Knife::Single::SinglePlay::SinglePlayLogList *)((u8 *)sp + 0x34))->UpdateCurrentLogDistance(0x12);
                         }
                     } else {
@@ -130,27 +130,27 @@ BOOL Knife_Single_SinglePlay_UpdateWallCheck(void *self, SpWorkPair *pair) {
                                                  (s16)(data_020ddad4[index2] + (i * data_020ddae4[index] + data_020ddac4[index])),
                                                  (s16)(data_020ddad4[index2 + 1] + (i * data_020ddae4[index + 1] + data_020ddac4[index + 1]) + 3));
                             if (cell == 0x10d) {
-                                sp->unk_0a = (j ^ 1) + 8;
-                                sp->unk_24 = 1;
-                                sp->unk_26 = pair->entity0->animationState;
+                                sp->partnerState = (j ^ 1) + 8;
+                                sp->stateArg0 = 1;
+                                sp->stateArg1 = pair->entity0->animationState;
                                 break;
                             }
                         }
                     }
                 } else {
-                    state = sp->unk_0a;
+                    state = sp->partnerState;
                     if (state >= 8 && state <= 9) {
-                        sp->unk_24 = sp->unk_24 - 1;
-                        if (sp->unk_26 != pair->entity0->animationState) {
-                            sp->unk_24 = 0;
+                        sp->stateArg0 = sp->stateArg0 - 1;
+                        if (sp->stateArg1 != pair->entity0->animationState) {
+                            sp->stateArg0 = 0;
                         }
-                        if (sp->unk_24 == 0) {
-                            sp->unk_0a = 1;
+                        if (sp->stateArg0 == 0) {
+                            sp->partnerState = 1;
                             ((Knife::Single::SinglePlay::SinglePlayLogList *)((u8 *)sp + 0x34))->UpdateCurrentLogDistance(0x12);
                         }
                     } else if (state >= 6 && state <= 11) {
                         if (state != 6 || (pair->player1->pushTimer & 0x7f) == 0) {
-                            sp->unk_0a = 1;
+                            sp->partnerState = 1;
                             ((Knife::Single::SinglePlay::SinglePlayLogList *)((u8 *)sp + 0x34))->UpdateCurrentLogDistance(0x12);
                         }
                     }

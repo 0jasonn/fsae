@@ -48,7 +48,7 @@ void SndVoice_SetPaused(SndVoice *voice, s32 paused);
 #ifdef __cplusplus
 extern "C"
 #endif
-void func_020c0058(SndVoice *voice);
+void SndVoicePool_DisposeHeap(SndVoice *voice);
 #ifdef __cplusplus
 extern "C"
 #endif

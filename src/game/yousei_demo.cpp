@@ -122,7 +122,7 @@ void yousei_demo(void) {
             return;
         }
         message = data_02117e10[gameState.unk_01];
-        if (func_02081b64() != 0) {
+        if (allPlayersClearedDifficulty2() != 0) {
             message += 0x32;
         }
         MessageRequest(message);
@@ -145,7 +145,7 @@ void yousei_demo(void) {
         }
         if (getRupeeLevel() == 0) {
             u16 message = 0x131;
-            if (func_02081b64() != 0) {
+            if (allPlayersClearedDifficulty2() != 0) {
                 message += 0x32;
             }
             rupee_error(message);
@@ -181,7 +181,7 @@ void yousei_demo(void) {
         case 3:
             if (ClearKeyCheck() == 3) {
                 u16 message = 0x13d;
-                if (func_02081b64() != 0) {
+                if (allPlayersClearedDifficulty2() != 0) {
                     message += 0x32;
                 }
                 rupee_error(message);
@@ -247,7 +247,7 @@ void yousei_demo(void) {
         case 3:
             if (effectState.progress == 3) {
                 message = 0x13d;
-                if (func_02081b64() != 0) {
+                if (allPlayersClearedDifficulty2() != 0) {
                     message += 0x32;
                 }
             } else {
@@ -291,7 +291,7 @@ void yousei_exit(void) {
             taskStep = 4;
             FadeSet(3, 2);
             SoundReq(2 + 0x210);
-            if (func_02081b64() != 0) {
+            if (allPlayersClearedDifficulty2() != 0) {
                 SoundReq(3 + 0x238);
             }
         }

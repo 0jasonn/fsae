@@ -3,9 +3,10 @@
 #include "engine/range_lookup.h"
 #include "engine/record_cursor.h"
 
-// func_0200bf48 (0x0200bf48): loads the record of the cursor. Works on copies of the lookup and the cursor, steps
+// RecordCursor_FindActiveCatch (0x0200bf48): loads the record of the cursor. Works on copies of the lookup and the cursor, steps
 // through the lookup until kind 13 gives the record offset, and returns the record address (0 for the other ends).
-u32 func_0200bf48(RecordCursor *self, RangeLookup *lookup) {
+// The name RecordCursor_FindActiveCatch is provisional.
+u32 RecordCursor_FindActiveCatch(RecordCursor *self, RangeLookup *lookup) {
     u32 offset;
     RecordLookupContext context;
     u32 kind;

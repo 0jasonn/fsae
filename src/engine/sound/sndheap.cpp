@@ -16,7 +16,7 @@ void *SndHeap_Create(u32 base, u32 size, u16 tag) {
     if (start > end || end - start < 0x4c) {
         return 0;
     }
-    return func_020c2264((u8 *)start, (u8 *)end, tag);
+    return SndHeap_InitExp((u8 *)start, (u8 *)end, tag);
 }
 
 // Allocates from the heap: a zero flag takes the block from the low end, a negative flag from the high end (its
@@ -28,9 +28,9 @@ void *SndHeap_Allocate(u32 *heap, u32 size, s32 flag) {
     }
     size = (size + 3) & ~3;
     if (flag >= 0) {
-        return func_020c2440((ExpHeap *)heap, size, flag);
+        return ExpHeap_AllocLow((ExpHeap *)heap, size, flag);
     }
-    return func_020c24f4((ExpHeap *)heap, size, -flag);
+    return ExpHeap_AllocHigh((ExpHeap *)heap, size, -flag);
 }
 
 // Frees a block given its user pointer: the block header is 0x10 bytes before it. The block's bounds are decoded
@@ -43,7 +43,7 @@ void SndHeap_Free(u32 *heap, u8 *block) {
     node = (ExpHeapBlock *)block - 1;
     SndRangeTree_DecodeBounds(&bounds, node);
     SndRangeTree_UnlinkChild(&((ExpHeap *)heap)->info.usedList, node);
-    func_020c25a4(&((ExpHeap *)heap)->info, &bounds);
+    ExpHeap_FreeRegion(&((ExpHeap *)heap)->info, &bounds);
 }
 
 // Initialises a region through SndHeap_InitHead (tag 'HMRF'), then copies the bounds at +0x18 and +0x1c into the words at

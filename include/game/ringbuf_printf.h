@@ -17,8 +17,8 @@ typedef struct RingBufOutputLock {
 extern "C" {
 #endif
 s32 RingBuf_Printf(const char *fmt, ...);              // RingBuf_Printf
-s32 func_020083d0(void *stream, s32 mode); // query or establish the stream orientation
-s32 func_02007638(void *writer, void *ctx, const u8 *fmt, void *args, s32 flags);   // vprintf core; shared header lacks the fifth parameter
+s32 fwide(void *stream, s32 mode); // query or establish the stream orientation
+s32 __pformatter(void *writer, void *ctx, const u8 *fmt, void *args, s32 flags);   // vprintf core; shared header lacks the fifth parameter
 #ifdef __cplusplus
 }
 #endif

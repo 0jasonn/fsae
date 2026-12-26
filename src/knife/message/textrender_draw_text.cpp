@@ -7,7 +7,7 @@ extern "C" void Knife_Message_TextRender_drawText(KnifeTextRender *self, const c
     u16 buf[0x100];
     MI_CpuFill(buf, 0, sizeof(buf));
     u32 length = Str_Length((const u8 *)text);
-    func_02005cc0(buf, text, length);
+    Codec_BytesToWide(buf, text, length);
     TclLayoutStep step = {0,0};
     TclLayoutDrawer *drawer = (TclLayoutDrawer *)((u8 *)self + 0x1c);
     TclFontRef *font = (TclFontRef *)drawer->source->data;

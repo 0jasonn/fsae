@@ -19,9 +19,10 @@ extern s16 demolinkPosTable[];
 #include "engine/map_state.h"
 
 
-// func_02081b64 (0x02081b64): true when every player in the game state has bit 9 set in its status word.
+// allPlayersClearedDifficulty2 (0x02081b64): true when every player in the game state has bit 9 set in its status word.
 // Unmangled: implementer D's set58 calls it through extern "C".
-int func_02081b64(void) {
+// The name allPlayersClearedDifficulty2 is provisional.
+int allPlayersClearedDifficulty2(void) {
     s32 i;
     s32 count;
 

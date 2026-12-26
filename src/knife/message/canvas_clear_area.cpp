@@ -2,8 +2,8 @@
 #include "types.h"
 #include "knife/message/canvas_cells.h"
 
-// func_020c5a54 (provisional name): clearArea of the linear layout canvases: fills the rectangle cell by cell.
-void func_020c5a54(const NNSG2dCharCanvas *canvas, u32 color, s32 x, s32 y, s32 width, s32 height) {
+// CharCanvas_ClearAreaLine (provisional name): clearArea of the linear layout canvases: fills the rectangle cell by cell.
+void CharCanvas_ClearAreaLine(const NNSG2dCharCanvas *canvas, u32 color, s32 x, s32 y, s32 width, s32 height) {
     s32 cy;
     s32 xEnd;
     s32 cx;
@@ -42,8 +42,8 @@ void func_020c5a54(const NNSG2dCharCanvas *canvas, u32 color, s32 x, s32 y, s32 
     }
 }
 
-// func_020c5bec (provisional name): clearArea of the block layout canvases: fills the rectangle cell by cell.
-void func_020c5bec(const NNSG2dCharCanvas *canvas, u32 color, s32 x, s32 y, s32 width, s32 height) {
+// CharCanvas_ClearArea1D (provisional name): clearArea of the block layout canvases: fills the rectangle cell by cell.
+void CharCanvas_ClearArea1D(const NNSG2dCharCanvas *canvas, u32 color, s32 x, s32 y, s32 width, s32 height) {
     s32 charBytes;
     s32 cx;
     s32 countY;
@@ -86,7 +86,7 @@ void func_020c5bec(const NNSG2dCharCanvas *canvas, u32 color, s32 x, s32 y, s32 
         countY = (yEnd - cy > 8 ? 8 : yEnd - cy) - startY;
         column = column0;
         for (cx = cx0; cx < cxEnd; cx += 8) {
-            u32 index = func_020c5180(column, row, canvasWidth, canvasHeight, shiftX, shiftY);
+            u32 index = CharCanvas_GetCharIndex1D(column, row, canvasWidth, canvasHeight, shiftX, shiftY);
             s32 startX = cx < x ? x - cx : 0;
             s32 endX = (xEnd - cx > 8 ? 8 : xEnd - cx);
             CanvasCell_FillRect(bits + charBytes * index, startX, startY, endX - startX, countY, color, depth);

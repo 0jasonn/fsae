@@ -41,7 +41,7 @@ public:
     u8 getField36(void) const;
     void setSceneInfo(void *info);
     void setOffset(s32 x, s32 y); // (long, long): knife_msgLineChange passes the smulbb product without truncation
-    void setSceneField_dc(u8 value);
+    void onReadAutoTag(u8 value);
     void onReadWaitTag(int value);
     void onReadBlankTag(int value);
     void onReadSelectTag(void);
@@ -66,41 +66,41 @@ public:
 extern "C" {
 void Knife_Message_KnifeInfoGetter_noop(void *a);
 void Knife_Message_MessageTextRender_initWithCanvas(void *self, void *a, void *b, u16 c, u32 d, u32 e, u32 f, u32 g);
-void Knife_Message_MessageTextRender_onReadNop(void *a);
+void Knife_Message_MessageTextRender_onReadNextTag(void *a);
 void Knife_Message_MessageTextRender_onReadSyncTag(Knife::Message::MessageTextRender *self);
 extern u8 data_0217d350[]; // select and sync state: 1 while a message waits for the window to close, 2 after it
-void func_020a0dc0(void);
-void func_020a0dc4(void);
-void func_020a0dc8(void);
-void func_020a0ed4(void);
-void func_020a0ed8(void);
-void func_020a1100(void *self, u8 value);
-void func_020a1108(void *self, u8 value);
-void func_020a1330(void);
-void func_020a1334(void);
-void func_020a1338(void);
-void func_020a133c(void);
-void func_020a1600(void);
-void func_020a1604(void);
-void func_020a1608(void);
-void func_020a160c(void);
-void func_020a1610(void);
-void func_020a237c(void);
-void func_020a2380(void);
-void func_020a2384(void);
-void func_020a2388(void);
-void func_020a238c(void);
-void func_020a2390(void);
-void func_020a2394(void);
-void func_020a2398(void);
-void func_020a239c(void);
-void func_020a23a0(void);
-void func_020a23a4(void);
-void func_020a23a8(void);
-void func_020a23ac(void);
-void func_020a23b0(void);
-void func_020a23b4(void);
-void func_020a23b8(void);
+void Knife_Message_MessageTextRender_onReadCenterTag(void);
+void Knife_Message_MessageTextRender_onReadRightTag(void);
+void Knife_Message_MessageTextRender_onReadSizeTag(void);
+void Knife_Message_MessageTextRender_onReadRubyBeginTag(void);
+void Knife_Message_MessageTextRender_onReadRubyEndTag(void);
+void Knife_Message_TextRender_setOffsetY(void *self, u8 value);
+void Knife_Message_TextRender_setLineHeight(void *self, u8 value);
+void Knife_Message_TextRender_onReadWaitTag(void);
+void Knife_Message_TextRender_onReadAutoTag(void);
+void Knife_Message_TextRender_onReadSyncTag(void);
+void Knife_Message_TextRender_onReadNextTag(void);
+void Knife_Message_TextRender_onReadRightTag(void);
+void Knife_Message_TextRender_onReadSizeTag(void);
+void Knife_Message_TextRender_onReadColorTag(void);
+void Knife_Message_TextRender_onReadRubyBeginTag(void);
+void Knife_Message_TextRender_onReadRubyEndTag(void);
+void Knife_Message_TextRender_onTerminate(void);
+void Knife_Message_TextLengthAnalyzer_onReadRubyEndTag(void);
+void Knife_Message_TextLengthAnalyzer_onReadRubyBeginTag(void);
+void Knife_Message_TextLengthAnalyzer_onReadColorTag(void);
+void Knife_Message_TextLengthAnalyzer_onReadSizeTag(void);
+void Knife_Message_TextLengthAnalyzer_onReadRightTag(void);
+void Knife_Message_TextLengthAnalyzer_onReadCenterTag(void);
+void Knife_Message_TextLengthAnalyzer_onReadBlankTag(void);
+void Knife_Message_TextLengthAnalyzer_onReadButtonTag(void);
+void Knife_Message_TextLengthAnalyzer_onReadPictTag(void);
+void Knife_Message_TextLengthAnalyzer_onReadTextSETag(void);
+void Knife_Message_TextLengthAnalyzer_onReadSelectTag(void);
+void Knife_Message_TextLengthAnalyzer_onReadNextTag(void);
+void Knife_Message_TextLengthAnalyzer_onReadSyncTag(void);
+void Knife_Message_TextLengthAnalyzer_onReadAutoTag(void);
+void Knife_Message_TextLengthAnalyzer_onReadWaitTag(void);
 }
 
 extern "C" void Knife_Message_MessageTextRender_changePalette(Knife::Message::MessageTextRender *self, u8 palette); // 0x020a0dfc

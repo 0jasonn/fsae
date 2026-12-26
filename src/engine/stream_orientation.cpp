@@ -9,7 +9,7 @@ struct StreamOrientation {
         u32 rest : 20;
     } flags;
 };
-extern "C" s32 func_020083d0(void *object, s32 mode) {
+extern "C" s32 fwide(void *object, s32 mode) {
     StreamOrientation *stream = (StreamOrientation *)object;
     if (!stream || !stream->flags.mode) {
         return 0;

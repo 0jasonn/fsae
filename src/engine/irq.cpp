@@ -33,7 +33,7 @@ extern void OS_SetIrqFunction(u32 mask, void (*func)(void));
 
 // Track id from the game state
 void LoadTokiWave(void) {
-    func_0208cb74(tokiWaveLockIds[gameState.unk_48]);
+    m4aLoadWaveData(tokiWaveLockIds[gameState.unk_48]);
     m4aLockWaveData(tokiWaveLockIds[gameState.unk_48]);
 }
 
@@ -61,7 +61,7 @@ void VBlankIntr(void) {
 
     CP_SaveContext(context);
     MultiSioVSync();
-    func_0208d5d4();
+    m4aSoundVSync();
     if (frameState.transferLock == 0 && frameReady != 0) {
         index = drawBufferIndex ^ 1;
         if (data_021348f4[index] != 0) {

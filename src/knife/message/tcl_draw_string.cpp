@@ -1,9 +1,9 @@
 #include "engine/functions.h"
 #include "knife/message/tcl_layout.h"
 
-// func_020c6828 (0x020c6828): draws the characters of text up to a 0 or a newline, moving by the advance plus the
+// TclText_DrawLine (0x020c6828): draws the characters of text up to a 0 or a newline, moving by the advance plus the
 // character spacing along step for each one; next receives the position after a newline, or NULL
-void func_020c6828(const TclLayoutDrawer *self, s32 x, s32 y, s32 palette, const u16 *text, const u16 **next, TclLayoutStep step) {
+void TclText_DrawLine(const TclLayoutDrawer *self, s32 x, s32 y, s32 palette, const u16 *text, const u16 **next, TclLayoutStep step) {
     TclTextSource *source = self->source;
     const u16 *cursor = text;
     u16 (*readChar)(const u16 **cursor) = source->readChar;

@@ -18,7 +18,7 @@ void Knife_Single_SinglePlay_SetObjMoveReqFlag(void *self, Entity *obj, u32 mask
             Knife_Single_SinglePlay_SetObjMoveReqNo(self, obj, i, delta, dir);
         }
     }
-    if (work->unk_30 == obj || work->unk_30 == NULL) {
-        work->unk_12 = mask;
+    if (work->moveObj == obj || work->moveObj == NULL) {
+        work->objMoveMask = mask;
     }
 }

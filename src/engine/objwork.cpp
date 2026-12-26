@@ -256,9 +256,9 @@ void PutObjWork(Entity *e) {
         }
         break;
     case 4:
-        row = data_020dd0d0 + e->objId * 8;
+        row = tamaInitTable + e->objId * 8;
         if (row[0] == 0xffff) {
-            sub = data_020dd068[row[1]];
+            sub = tamaInitSubTables[row[1]];
             value = ((const u16 *)((const u8 *)sub + e->type * 0x10))[1];
             if (!(value & 0x8000)) {
                 PutObjColor(value);

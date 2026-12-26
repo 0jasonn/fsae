@@ -28,7 +28,7 @@ void Knife_Single_SinglePlay_SetContNoDirect(void *self, u8 no) {
     sp = (SinglePlayWork *)self;
     if (sp->contNo != no) {
         sp->flags07 = sp->flags07 | 1;
-        sp->unk_1a = (keysHeld & ~keysPressed) & 0x803;
+        sp->lockedKeys = (keysHeld & ~keysPressed) & 0x803;
     }
     changing = sp->contChanging;
     sp->contNo = no;

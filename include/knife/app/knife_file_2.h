@@ -54,7 +54,7 @@ public:
     OsThread thread;    // 0x40
 };
 
-// One record of the file table, 0x30 bytes each: how the wave of the file is played (func_0208d260), valid flag at 0x14,
+// One record of the file table, 0x30 bytes each: how the wave of the file is played (m4aSongNumLoadAndStart), valid flag at 0x14,
 // file name at 0x15
 class FileRecord {
 public:

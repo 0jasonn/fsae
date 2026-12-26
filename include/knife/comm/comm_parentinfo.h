@@ -35,7 +35,7 @@ public:
     u8 userGameInfo[0xc4 - 0x5c]; // 0x5c: user game info
     u8 emptyFlag;              // 0xc4: set by cleanup, cleared by a valid scan result
     u8 unk_c5[3];
-    s32 field_c8;              // 0xc8
+    s32 linkLevel;              // 0xc8
     s32 ttl;                   // 0xcc: time to live, decremented by decrementTTL
 };
 

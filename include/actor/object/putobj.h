@@ -15,8 +15,8 @@ typedef struct PutObjOwner {
 } PutObjOwner;
 
 extern const u32 flagBits[];
-extern const u16 data_020dd0d0[];
-extern const u16 *const data_020dd068[];
+extern const u16 tamaInitTable[];
+extern const u16 *const tamaInitSubTables[];
 
 extern u8 data_02134dd0[];         // free pool slot stack
 extern u8 data_021348d4;           // free pool slot count

@@ -58,7 +58,7 @@ extern const u16 data_020c8e7c[];
 #define MSL_ISWUPPER(c) ((c) >= 0x80 ? 0 : (data_020c8e7c[c] & 0x200))
 #define MSL_ISDIGIT(c) ((u32)(c) < 0x80 ? (data_020c8d7c[c] & 8) : 0)
 
-// Decimal record filled in by the double to decimal conversion (func_0200acf8): sign, exponent and a digit string whose
+// Decimal record filled in by the double to decimal conversion (DecNum_Format): sign, exponent and a digit string whose
 // first character is '0' (zero), 'I' (infinity), 'N' (not a number) or the first digit.
 typedef struct MslDecimal {
     u8 sign;       // 0x00

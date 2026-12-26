@@ -24,23 +24,23 @@ static inline void SpreadColorInPlace(u32 &color, s32 bpp) {
 extern "C" {
 // Character index of the cell (cellX, cellY) in a canvas of widthCells x heightCells cells whose blocks are
 // 1 << shiftX cells wide and 1 << shiftY cells high.
-u32 func_020c5180(u32 cellX, u32 cellY, u32 widthCells, u32 heightCells, u32 shiftX, u32 shiftY);
+u32 CharCanvas_GetCharIndex1D(u32 cellX, u32 cellY, u32 widthCells, u32 heightCells, u32 shiftX, u32 shiftY);
 // Fills the rectangle (startX, startY, countX, countY) of one cell with the fill word (canvasDepth 4 or 8).
 void CanvasCell_FillRect(u8 *dst, s32 startX, s32 startY, s32 countX, s32 countY, u32 fill, s32 canvasDepth);
 // Blits one glyph clipped to the cell that starts at info->dst (the twin of LetterChar).
-void func_020c53b4(LC_INFO *info);
+void CharCanvas_LetterChar(LC_INFO *info);
 // Fills the whole canvas with a colour (canvas_clear.cpp).
 void Plane_ClearFill(const NNSG2dCharCanvas *canvas, u32 color);
 // The same for a linear layout canvas, row by row.
-void func_020c59d4(const NNSG2dCharCanvas *canvas, u32 color);
+void CharCanvas_ClearLine(const NNSG2dCharCanvas *canvas, u32 color);
 // Linear layout: stride in cells is stored at canvas +0x10.
-void func_020c55e8(const NNSG2dCharCanvas *canvas, const NNSG2dFont *font, s32 x, s32 y, s32 color,
+void CharCanvas_DrawGlyphLine(const NNSG2dCharCanvas *canvas, const NNSG2dFont *font, s32 x, s32 y, s32 color,
                    const NNSG2dGlyph *glyph);
-void func_020c5a54(const NNSG2dCharCanvas *canvas, u32 color, s32 x, s32 y, s32 width, s32 height);
+void CharCanvas_ClearAreaLine(const NNSG2dCharCanvas *canvas, u32 color, s32 x, s32 y, s32 width, s32 height);
 // Block layout: the first two bytes at +0x10 give the horizontal and vertical block shifts.
-void func_020c577c(const NNSG2dCharCanvas *canvas, const NNSG2dFont *font, s32 x, s32 y, s32 color,
+void CharCanvas_DrawGlyph1D(const NNSG2dCharCanvas *canvas, const NNSG2dFont *font, s32 x, s32 y, s32 color,
                    const NNSG2dGlyph *glyph);
-void func_020c5bec(const NNSG2dCharCanvas *canvas, u32 color, s32 x, s32 y, s32 width, s32 height);
+void CharCanvas_ClearArea1D(const NNSG2dCharCanvas *canvas, u32 color, s32 x, s32 y, s32 width, s32 height);
 }
 
 #endif

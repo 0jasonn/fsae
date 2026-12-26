@@ -6,7 +6,7 @@ struct SoundGroup {
     u32 field1c;
     u8 field20;
 };
-extern "C" void func_020bfa68(void) {
+extern "C" void SndVoice_InitAll(void) {
     s32 i;
     SndVoiceFull *voice;
     SoundGroup *group;

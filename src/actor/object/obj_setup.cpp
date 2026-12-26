@@ -5,17 +5,18 @@
 
 typedef int (*GetVGroupResultFunc)(Entity *, u16);
 
-// func_0207c648 (0x0207c648): object setup from the data_020dd0d0 record table; returns 1 when the graphics group
+// TamaInit (0x0207c648): object setup from the tamaInitTable record table; returns 1 when the graphics group
 // could not be taken
-extern "C" int func_0207c648(Entity *e) {
+// The name TamaInit is provisional.
+extern "C" int TamaInit(Entity *e) {
     const u16 *rec;
 
     if (e->flags & 1) {
         return 0;
     }
-    rec = data_020dd0d0 + e->objId * 8;
+    rec = tamaInitTable + e->objId * 8;
     if (rec[0] == 0xffff) {
-        rec = data_020dd068[rec[1]] + e->type * 8;
+        rec = tamaInitSubTables[rec[1]] + e->type * 8;
     }
     if (rec[0] != 0) {
         if (rec[0] & 0x8000) {

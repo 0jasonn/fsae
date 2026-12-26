@@ -6,8 +6,8 @@
 
 extern "C" {
 void SndSlot_ReleaseAll(s32 arg);
-void func_020c0350(void);
-void func_020c1a38(s32 value);
+void SndCapture_Stop(void);
+void SndTrack_StopAll(s32 value);
 }
 
 // Sound driver state at data_02181964 (the same object as SndSysState in sndsys.cpp).
@@ -29,8 +29,8 @@ void SndSys_StopAll(void) {
     u32 tag;
 
     SndSlot_ReleaseAll(0);
-    func_020c1a38(0);
-    func_020c0350();
+    SndTrack_StopAll(0);
+    SndCapture_Stop();
     SNDi_SetSurroundDecay(0);
     SND_StopTimer(0xffff, 0xffff, 0xffff, 0);
     tag = SND_GetCurrentCommandTag();

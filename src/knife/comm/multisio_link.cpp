@@ -32,11 +32,11 @@ u32 MultiSioRecvDataCheck(void *recvData) {
         tmp = multiSioWork.bufE;
         multiSioWork.bufE = multiSioWork.bufD;
         multiSioWork.bufD = tmp;
-        recvFlag = multiSioWork.unk_05;
-        multiSioWork.unk_05 = 0;
+        recvFlag = multiSioWork.recvFlag;
+        multiSioWork.recvFlag = 0;
         ime = REG_IME;
         REG_IME = 1;
-        multiSioWork.unk_03 = 0;
+        multiSioWork.recvPlayers = 0;
         if (recvFlag != 0) {
             for (index = 0; index < 4; index++) {
                 packetOrMask = (u32)((u16 *)multiSioWork.bufE + (u32)(index * 0x1c) / 2);
@@ -46,13 +46,13 @@ u32 MultiSioRecvDataCheck(void *recvData) {
                 }
                 if ((s16)sum == -15) {
                     MIi_CpuCopy32((u16 *)packetOrMask + 2, (u8 *)recvData + index * 0x14, 0x14);
-                    multiSioWork.unk_03 |= (u8)(1 << index);
+                    multiSioWork.recvPlayers |= (u8)(1 << index);
                 }
                 OSi_CpuClear32(0, (u16 *)packetOrMask + 2, 0x14);
             }
         }
-        multiSioWork.unk_02 |= multiSioWork.unk_03;
-        return multiSioWork.unk_03;
+        multiSioWork.linkedPlayers |= multiSioWork.recvPlayers;
+        return multiSioWork.recvPlayers;
     }
     switch (((Knife::Comm::WirelessManager *)(manager))->getState()) {
     case 8:
@@ -96,7 +96,7 @@ void MultiSioVSync(void) {
         if (multiSioWork.sendFlag == 0 || multiSioWork.phase == 0 || multiSioWork.linkFlag == 0) {
             return;
         }
-        multiSioWork.unk_18 = -1;
+        multiSioWork.recvPos = -1;
         swap = multiSioWork.bufD;
         multiSioWork.bufD = multiSioWork.bufC;
         multiSioWork.bufC = swap;
@@ -104,13 +104,13 @@ void MultiSioVSync(void) {
         multiSioWork.bufB = multiSioWork.bufA;
         multiSioWork.bufA = swap;
         multiSioWork.sendFlag = 0;
-        multiSioWork.unk_14 = 0;
-        multiSioWork.unk_07 = (u32)(multiSioRegs.timerCtrl << 25) >> 31;
+        multiSioWork.sendPos = 0;
+        multiSioWork.errorFlag = (u32)(multiSioRegs.timerCtrl << 25) >> 31;
         multiSioRegs.timerCount = 0xfefe;
         *(vu16 *)&multiSioRegs.timerCtrl |= 0x80;
         *(vu16 *)0x0400010e = 0xc0;
-    } else if (multiSioWork.unk_09 < 4) {
-        multiSioWork.unk_09++;
+    } else if (multiSioWork.idleCount < 4) {
+        multiSioWork.idleCount++;
     } else {
         savedIme = REG_IME;
         REG_IME = 0;
@@ -133,11 +133,11 @@ void MultiSioIntr(void) {
     if (((WirelessManagerWork *)Knife_Comm_WirelessManager_getInstance())->allocator != NULL) {
         return;
     }
-    *(u64 *)recv = *(u64 *)multiSioRegs.unk_00;
-    multiSioWork.unk_07 = (u32)(multiSioRegs.timerCtrl << 25) >> 31;
-    if (recv[0] == 0xfefe && (s32)multiSioWork.unk_18 > 0xb) {
+    *(u64 *)recv = *(u64 *)multiSioRegs.recvData;
+    multiSioWork.errorFlag = (u32)(multiSioRegs.timerCtrl << 25) >> 31;
+    if (recv[0] == 0xfefe && (s32)multiSioWork.recvPos > 0xb) {
         void *swap;
-        multiSioWork.unk_18 = -1;
+        multiSioWork.recvPos = -1;
         swap = multiSioWork.bufD;
         multiSioWork.bufD = multiSioWork.bufC;
         multiSioWork.bufC = swap;
@@ -146,7 +146,7 @@ void MultiSioIntr(void) {
             multiSioWork.bufB = multiSioWork.bufA;
             multiSioWork.bufA = swap;
             multiSioWork.sendFlag = 0;
-            multiSioWork.unk_14 = 0;
+            multiSioWork.sendPos = 0;
         }
         savedIme = REG_IME;
         REG_IME = 0;
@@ -154,29 +154,29 @@ void MultiSioIntr(void) {
         savedIme = REG_IME;
         REG_IME = 1;
     }
-    if ((s32)multiSioWork.unk_14 <= 0xb) {
-        *(vu16 *)&multiSioRegs.timerCount = ((u16 *)multiSioWork.bufB)[multiSioWork.unk_14];
+    if ((s32)multiSioWork.sendPos <= 0xb) {
+        *(vu16 *)&multiSioRegs.timerCount = ((u16 *)multiSioWork.bufB)[multiSioWork.sendPos];
     }
-    if ((s32)multiSioWork.unk_14 < 0xd) {
-        multiSioWork.unk_14++;
+    if ((s32)multiSioWork.sendPos < 0xd) {
+        multiSioWork.sendPos++;
     }
-    if ((s32)multiSioWork.unk_18 >= 0) {
+    if ((s32)multiSioWork.recvPos >= 0) {
         for (i = 0; i < 4; i++) {
-            ((u16 *)multiSioWork.bufC + (u32)(i * 0x1c) / 2)[multiSioWork.unk_18] = recv[i];
+            ((u16 *)multiSioWork.bufC + (u32)(i * 0x1c) / 2)[multiSioWork.recvPos] = recv[i];
         }
-        if (multiSioWork.unk_18 == 0xb) {
-            multiSioWork.unk_05 = 1;
+        if (multiSioWork.recvPos == 0xb) {
+            multiSioWork.recvFlag = 1;
         }
     }
-    if ((s32)multiSioWork.unk_18 < 0xc) {
-        multiSioWork.unk_18++;
+    if ((s32)multiSioWork.recvPos < 0xc) {
+        multiSioWork.recvPos++;
     }
     if (multiSioWork.started != 0) {
         *(vu16 *)0x0400010e = 0;
     }
-    if ((s32)multiSioWork.unk_14 < 0xd && multiSioWork.started != 0) {
+    if ((s32)multiSioWork.sendPos < 0xd && multiSioWork.started != 0) {
         *(vu16 *)&multiSioRegs.timerCtrl |= 0x80;
         *(vu16 *)0x0400010e = 0xc0;
     }
-    multiSioWork.unk_09 = 0;
+    multiSioWork.idleCount = 0;
 }

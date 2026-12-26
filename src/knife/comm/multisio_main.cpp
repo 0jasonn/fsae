@@ -26,7 +26,7 @@ u32 MultiSioMain(void *recvData, bool keepLink) {
         snap = multiSioRegs.sioCnt;
         switch (multiSioWork.phase) {
         case 0:
-            if (multiSioWork.unk_18 == 0xd) {
+            if (multiSioWork.recvPos == 0xd) {
                 if (!snap.sd) {
                     break;
                 }
@@ -41,9 +41,9 @@ u32 MultiSioMain(void *recvData, bool keepLink) {
             }
             multiSioWork.phase = 1;
         case 1:
-            if (multiSioWork.unk_02 != 0) {
-                if (multiSioWork.unk_08 < 8) {
-                    multiSioWork.unk_08++;
+            if (multiSioWork.linkedPlayers != 0) {
+                if (multiSioWork.connectCount < 8) {
+                    multiSioWork.connectCount++;
                 } else {
                     multiSioWork.phase = 2;
                 }
@@ -52,10 +52,10 @@ u32 MultiSioMain(void *recvData, bool keepLink) {
             MultiSioRecvDataCheck(recvData);
             break;
         }
-        multiSioWork.unk_0b++;
-        return multiSioWork.unk_03 | (multiSioWork.started == 8) << 7 | multiSioWork.unk_02 << 8
-            | (multiSioWork.unk_07 != 0) << 12 | (snap.id >= 4) << 13
-            | (multiSioWork.unk_08 >> 3) << 15;
+        multiSioWork.frameCount++;
+        return multiSioWork.recvPlayers | (multiSioWork.started == 8) << 7 | multiSioWork.linkedPlayers << 8
+            | (multiSioWork.errorFlag != 0) << 12 | (snap.id >= 4) << 13
+            | (multiSioWork.connectCount >> 3) << 15;
     }
     state = ((Knife::Comm::WirelessManager *)manager)->getState();
     if (state == 8) {

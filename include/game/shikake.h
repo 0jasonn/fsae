@@ -6,7 +6,7 @@
 
 // One 0x18-byte shikake record (data_02134e70 is an array of them). Fields not yet understood are unk_*.
 typedef struct SHIKAKEWORK_ {
-    /* 00 */ u8 unk_00; // shape of the block: 1-4 big block (shikake_bigblock), 5-8 sliding block (func_020227b4)
+    /* 00 */ u8 unk_00; // shape of the block: 1-4 big block (shikake_bigblock), 5-8 sliding block (shikake_slideblock)
     /* 01 */ u8 unk_01; // direction of the push (0, 2, 4 or 6)
     /* 02 */ u8 state; // number of parts the record waits for (the cell count of the block); 1 is checked by shikake_req_check
     /* 03 */ u8 type; // number of parts that have reported in so far
@@ -21,7 +21,7 @@ extern u8 data_02134bb0[];
 extern SHIKAKEWORK data_02134e70[8];
 
 void shikake_bigblock(u32 *record); // 0x02022110 (src/game/shikake_2.cpp)
-void func_020227b4(u32 *record); // 0x020227b4 (src/game/shikake_2.cpp)
+void shikake_slideblock(u32 *record); // 0x020227b4 (src/game/shikake_2.cpp)
 void ShikakeInit(void);
 BOOL shikake_req_check(SHIKAKEWORK *req); // original shikake_req_check(SHIKAKEWORK_*), C++ linkage
 BOOL shikake_playercheck(SHIKAKEWORK *req); // 0x020220c0, original shikake_playercheck(SHIKAKEWORK_*), C++ linkage

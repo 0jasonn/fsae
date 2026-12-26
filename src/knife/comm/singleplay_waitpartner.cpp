@@ -11,10 +11,10 @@ void Knife_Single_SinglePlay_UpdateWaitPartner(void *self, PlayerData *player0, 
 
     player1->nutBits.speedShift = 0;
     player0->nutBits.speedShift = player1->nutBits.speedShift;
-    ((SinglePlayWork *)self)->unk_05[0] = 0;
-    ((SinglePlayWork *)self)->unk_05[1] = 0;
-    ((SinglePlayWork *)self)->unk_08 = 0;
-    ((SinglePlayWork *)self)->unk_09 = 0;
+    ((SinglePlayWork *)self)->warpCounts[0] = 0;
+    ((SinglePlayWork *)self)->warpCounts[1] = 0;
+    ((SinglePlayWork *)self)->warpPlayerMask = 0;
+    ((SinglePlayWork *)self)->warpId = 0;
     ((SinglePlayWork *)self)->unk_0c = 0;
     if (frameCounter.pauseRequest != 0) {
         return;

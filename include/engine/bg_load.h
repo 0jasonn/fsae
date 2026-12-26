@@ -17,7 +17,7 @@ typedef struct BgLoadInfo {
 
 extern "C" {
 // Rectangle copies of BgRect_ClipCopy, one per BG format.
-void func_020c491c(u8 *dstVram, BgLoadInfo *src, s32 srcX, s32 srcY, s32 dstX, s32 dstY, s32 dstWidth,
+void BgRect_CopyText(u8 *dstVram, BgLoadInfo *src, s32 srcX, s32 srcY, s32 dstX, s32 dstY, s32 dstWidth,
     s32 dstHeight, s32 width, s32 height);
 void BgRect_Copy8(u8 *dstVram, BgLoadInfo *src, s32 srcX, s32 srcY, int dstX, int dstY, int dstWidth,
     s32 width, s32 height);

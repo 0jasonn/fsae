@@ -22,9 +22,10 @@ static inline s32 SizeClass(s32 size) {
 }
 
 #pragma opt_propagation off
-// func_020c3b94 (provisional name): loads a character block into texture VRAM or the main or sub OBJ VRAM and fills in
+// ObjChar_Load (provisional name): loads a character block into texture VRAM or the main or sub OBJ VRAM and fills in
 // the record with its size, mapping mode and VRAM offset.
-void func_020c3b94(void *dataBlock, s32 vramOffset, s32 target, s32 *entryBlock) {
+// The name ObjChar_Load is provisional.
+void ObjChar_Load(void *dataBlock, s32 vramOffset, s32 target, s32 *entryBlock) {
     ObjCharData *data = (ObjCharData *)dataBlock;
     ObjCharEntry *entry = (ObjCharEntry *)entryBlock;
     u32 mapping = data->mappingBits;

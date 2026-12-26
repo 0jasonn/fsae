@@ -15,8 +15,8 @@ u32 __fwrite(const void *ptr, u32 size, u32 count, MslFile *file) {
     s32 numBytes;
     u32 alwaysBuffer;
 
-    if (func_020083d0(file, 0) == 0) {
-        func_020083d0(file, -1);
+    if (fwide(file, 0) == 0) {
+        fwide(file, -1);
     }
     bytesToGo = size * count;
     if (bytesToGo == 0 || file->state.error != 0 || file->mode.fileKind == 0) {

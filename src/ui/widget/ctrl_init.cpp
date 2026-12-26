@@ -28,7 +28,7 @@ typedef struct CtrlInit {
 } CtrlInit;
 
 // Ctrl_initA(self, arg) (0x020bc0e4, provisional name): stores arg, clears 0x80 bytes of the block at +0x2c18 (flag 0),
-// finds the entries A (+0xc) and B (+0x10) and the record C, clears three slots and calls func_020c3b94 with mode 1
+// finds the entries A (+0xc) and B (+0x10) and the record C, clears three slots and calls ObjChar_Load with mode 1
 void Ctrl_initA(void *selfv, void *arg) {
     CtrlInit *self = (CtrlInit *)selfv;
     void *record;
@@ -40,7 +40,7 @@ void Ctrl_initA(void *selfv, void *arg) {
     self->entryB = Ctrl_findEntryB((u8 *)self + 0x10, data_0212706c);
     Ctrl_findEntryC(&record, data_02127088);
     Slots_ClearThree(slots);
-    func_020c3b94(record, 0, 1, slots);
+    ObjChar_Load(record, 0, 1, slots);
 }
 
 // Ctrl_initB(self, arg) (0x020bc170, provisional name): as Ctrl_initA with clear flag 1, other tables and mode 2
@@ -55,5 +55,5 @@ void Ctrl_initB(void *selfv, void *arg) {
     self->entryB = Ctrl_findEntryB((u8 *)self + 0x10, data_021270c8);
     Ctrl_findEntryC(&record, data_021270ec);
     Slots_ClearThree(slots);
-    func_020c3b94(record, 0, 2, slots);
+    ObjChar_Load(record, 0, 2, slots);
 }

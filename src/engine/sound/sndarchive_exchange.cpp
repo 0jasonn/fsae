@@ -10,9 +10,9 @@ static inline void *SndArchive_Resolve(void *base, u32 offset) {
     return (u8 *)base + offset;
 }
 
-// func_020c050c (0x020c050c, NNS_SndArcInitOnMemory of the NITRO-System library): sets up archive for a complete sound
+// NNS_SndArcInitOnMemory (0x020c050c, NNS_SndArcInitOnMemory of the NITRO-System library): sets up archive for a complete sound
 // archive that is already in memory and makes it the current one
-void func_020c050c(SndArchive *archive, void *image) {
+void NNS_SndArcInitOnMemory(SndArchive *archive, void *image) {
     u32 i;
 
     MIi_CpuCopy32(image, archive, 0x30);

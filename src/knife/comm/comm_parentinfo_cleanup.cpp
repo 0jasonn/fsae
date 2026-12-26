@@ -14,7 +14,7 @@ namespace Comm {
 void ParentInfo::cleanup(void) {
     emptyFlag = 1;
     MI_CpuFill8((u8 *)this + 0x4, 0, 0xc0);
-    field_c8 = 0;
+    linkLevel = 0;
     ttl = 0;
 }
 

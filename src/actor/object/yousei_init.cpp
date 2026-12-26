@@ -50,7 +50,7 @@ void yousei_init(void) {
     MessageInitialize();
     CgLoad(2);
     DataLoad(0x10);
-    if (func_02081b64() != 0) {
+    if (allPlayersClearedDifficulty2() != 0) {
         dataId = 0x2a;
     } else {
         dataId = data_02117e0c[gameState.unk_01];

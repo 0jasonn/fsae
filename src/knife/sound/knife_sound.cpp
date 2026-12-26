@@ -127,7 +127,7 @@ bool Knife_Sound_Heap_initialize(KnifeSoundHeap *self, void *memory, u32 size) {
 
 extern "C" KnifeSoundMemoryArchive *Knife_Sound_MemoryArchive_ctor(KnifeSoundMemoryArchive *self);
 KnifeSoundMemoryArchive *Knife_Sound_MemoryArchive_ctor(KnifeSoundMemoryArchive *self) {
-    func_0208bcd4(self);
+    Knife_Sound_Archive_ctor(self);
     self->vtbl = data_0211ab88;
     return self;
 }
@@ -147,7 +147,7 @@ KnifeSoundMemoryArchive *Knife_Sound_MemoryArchive_dtor_MemoryArchive_08c40c(Kni
 
 extern "C" bool Knife_Sound_MemoryArchive_initialize(KnifeSoundMemoryArchive *self, void *data);
 bool Knife_Sound_MemoryArchive_initialize(KnifeSoundMemoryArchive *self, void *data) {
-    func_020c050c((SndArchive *)((u8 *)self + 4), data);
+    NNS_SndArcInitOnMemory((SndArchive *)((u8 *)self + 4), data);
     return TRUE;
 }
 

@@ -11,7 +11,7 @@ void Knife_Comm_ParentInfo_setBssDesc(void *self, const WMBssDesc *bssDesc, s32 
 
     info->cleanup();
     *(WMBssDesc *)((u8 *)self + 4) = *bssDesc;
-    info->field_c8 = level;
+    info->linkLevel = level;
     info->ttl = 0xb4;
     info->emptyFlag = 0;
 }

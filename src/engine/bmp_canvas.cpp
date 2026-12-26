@@ -2,7 +2,7 @@
 #include "knife/message/tcl_text.h"
 #include "ui/widget/tilebuf.h"
 
-// bmp_canvas: functions func_020b64fc (0x020b64fc), BmpCanvas_Clear (0x020b6868), BmpCanvas_ClearArea (0x020b686c),
+// bmp_canvas: functions BmpCanvas_DrawGlyph (0x020b64fc), BmpCanvas_Clear (0x020b6868), BmpCanvas_ClearArea (0x020b686c),
 // CharCanvas_Init (0x020b6870) and BmpCanvas_Init (0x020b6898), provisional names. The first three are slots 0 to 2 of the
 // operations data_020deed4.
 
@@ -41,10 +41,10 @@ static inline void clipRect(Rect *clip, const Point &pos, const Point &size, con
     ClipRectToBounds(clip, &pos, &size, bounds);
 }
 
-// func_020b64fc (0x020b64fc): draws one glyph into a 16-bit bitmap. The highest pixel value is the plain colour, 0 is
+// BmpCanvas_DrawGlyph (0x020b64fc): draws one glyph into a 16-bit bitmap. The highest pixel value is the plain colour, 0 is
 // transparent and the levels between (font smoothing) mix the colour with the pixel below. The bitmap height is a power of
 // two: rows wrap around.
-void func_020b64fc(const NNSG2dCharCanvas *canvas, const NNSG2dFont *font, s32 x, s32 y, s32 color,
+void BmpCanvas_DrawGlyph(const NNSG2dCharCanvas *canvas, const NNSG2dFont *font, s32 x, s32 y, s32 color,
                    const NNSG2dGlyph *glyph) {
     Rect clip;
     clipRect(&clip, Point(x, y), Point(glyph->width->width, FONT_BITMAP(font)->cellHeight),

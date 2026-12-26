@@ -59,7 +59,7 @@ typedef struct EntityHead {
     /* 54 */ Entity *parent;
     /* 58 */ Entity *child;
     /* 5c */ u16 collisionMask;
-    /* 5e */ u8 unk_5e;
+    /* 5e */ u8 drawFlags;
     /* 5f */ u8 shadowSlot;
     /* 60 */ u32 rest[8];
 } EntityHead;
@@ -68,7 +68,7 @@ typedef struct EntityHead {
 typedef struct SinglePlayWarpHead {
     /* 00 */ u8 contNo;
     /* 01 */ u8 unk_01[4];
-    /* 05 */ u8 unk_05;
+    /* 05 */ u8 stopWarpCount;
     /* 06 */ u8 unk_06[6];
     /* 0c */ u8 unk_0c;
     /* 0d */ u8 playerMask;

@@ -29,7 +29,7 @@ typedef struct WirelessManagerWork {
     u8 unk_1d4[0xcc0 - 0x1d4];
     WmScanExParam scanParam;               // 0xcc0: parameter block of WM_StartScanEx
     Knife::Comm::ParentInfo parents[16];   // 0xd04: the 16 parent entries found by scanning (0xd0 bytes each)
-    u8 unk_1a04[0x1c5c - 0x1a04];
+    u8 children[0x1c5c - 0x1a04];
     u32 slots[16];                         // 0x1c5c: 16 words
     void *allocator;                       // 0x1c9c: the allocator given to init (WmAllocatorIface, non-NULL once initialized)
     void *buf1;                            // 0x1ca0: 0xf00-byte buffer
@@ -44,7 +44,7 @@ typedef struct WirelessManagerWork {
     s32 channel;                           // 0x1cbc: channel index used by stepNextChannel
     s32 bestLevel;                         // 0x1cc0: best measured level (MeasureChannel callback)
     s32 state;                             // 0x1cc4: the state machine index (0 to 15)
-    s32 maxLevel;                          // 0x1cc8: the largest field_c8 of the parent entries
+    s32 maxLevel;                          // 0x1cc8: the largest linkLevel of the parent entries
     u8 entryFlag;                          // 0x1ccc: the flag given to setEntry (also set from isFlag when connecting)
     u8 unk_1ccd;
     u16 channelMask;                       // 0x1cce: allowed channels (set by the enable callback)
@@ -53,8 +53,8 @@ typedef struct WirelessManagerWork {
     s32 timer2;                            // 0x1cd4
     s32 timer;                             // 0x1cd8: the step inside a state
     u8 callPending;                        // 0x1cdc: an SDK call is pending (set after a started call, cleared by its callback; Knife_Comm_WirelessManager_isCallPending returns it)
-    u8 unk_1cdd;                           // 0x1cdd: frame flag
-    u8 unk_1cde[0x1ce0 - 0x1cde];
+    u8 noDataFlag;                           // 0x1cdd: frame flag
+    u8 connectedAids[0x1ce0 - 0x1cde];
     u16 linkValue;                         // 0x1ce0
     u8 unk_1ce2[2];
     s32 connectPhase;                      // 0x1ce4: connect phase (StartConnect and StartMP callbacks)

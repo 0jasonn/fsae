@@ -5,10 +5,10 @@
 #include "sdk/gx/g2.h"
 
 // Functions in this file (plain names from the debug build, C linkage; the first argument is the TextRenderer):
-//   func_020a59ac (0x020a59ac): screen buffer of the BG (isBg) or OBJ layer at index, from the screen buffer list or the
+//   Knife_Message_TextRenderer_getScreenBuffer (0x020a59ac): screen buffer of the BG (isBg) or OBJ layer at index, from the screen buffer list or the
 //   G2 / G2S screen pointer of that layer
 
-extern "C" void *func_020a59ac(Knife::Message::TextRenderer *self, s32 isBg, s32 index) {
+extern "C" void *Knife_Message_TextRenderer_getScreenBuffer(Knife::Message::TextRenderer *self, s32 isBg, s32 index) {
     s32 layer = (isBg ? 0 : 4) + index;
     void *buffer = self->screenBuffer[layer];
 

@@ -20,7 +20,7 @@ typedef struct NNSG2dImagePaletteProxy {
 } NNSG2dImagePaletteProxy;
 
 extern "C" {
-void func_020c3dac(const NNSG2dPaletteData *res, u32 offset, u32 target, NNSG2dImagePaletteProxy *slot);
+void NNS_G2dLoadPalette(const NNSG2dPaletteData *res, u32 offset, u32 target, NNSG2dImagePaletteProxy *slot);
 void ResDraw_Reset(u8 *draw);
 void ResDraw_SetModeAndReset(u8 *draw, u32 mode);
 void ResDraw_SetPos(u8 *draw, u32 x, u32 y);

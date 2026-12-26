@@ -30,7 +30,7 @@ const u8 *Exception_FindHandler(RecordCursor *self, RangeLookup *lookup, u32 *ou
             next = ReadPackedU32(next, &specification.unk_04);
             specification.data = (u8 *)ReadPackedS32(next, &specification.unk_08);
             if (WordTable_Scan(*(void **)self, &specification) == 0) {
-                func_0200c11c(self, lookup, &specification, context.lookup.item);
+                Exception_HandleUnexpected(self, lookup, &specification, context.lookup.item);
             }
             break;
         case 1:

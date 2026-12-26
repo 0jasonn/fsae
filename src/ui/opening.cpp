@@ -96,7 +96,7 @@ void title_resourceCtrlCallback(DISP_CTRL_ *ctrl) {
 void setupVirtualScreenCallback(void) {
     s32 copySize;
     void *copySource;
-    func_02082c54((void *)title_resourceCtrlCallback);
+    SetResourceCallback((void *)title_resourceCtrlCallback);
     paletteFade.fadeLevel = 0xffff;
     Vram_ResetMainBankB();
     copySource = KnifeApp_getZeldaResource_08dde0(KnifeApp_getInstance(), &copySize, 0x3b);
@@ -116,7 +116,7 @@ void OpeningTaskFinalzie(void) {
     u32 mode = titleDialogBlock;
 
     *(volatile u32 *)0x04000000 = (*(volatile u32 *)0x04000000 & ~0x00300010) | mode;
-    func_02082c54(NULL);
+    SetResourceCallback(NULL);
     Vram_ResetMainBankA();
     Vram_ResetMainBankB();
     finalizeVirtualScreenData();
@@ -208,7 +208,7 @@ void op_init(void) {
     InitObjColor();
     DemoBgBuffClear();
     MessageInitialize();
-    func_0204f978();
+    ClearNPC();
     MIi_CpuClear16(0, &effectState, 0x28);
     PlWorkClear();
     PlWorkColorReset();

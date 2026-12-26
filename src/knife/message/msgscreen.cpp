@@ -78,9 +78,9 @@ u32 knife_MakeMsgScreen(u16 msgId, const void *src) {
             scrn.widthPx = cols << 3;
         }
         app = (u8 *)KnifeApp_getInstance();
-        func_020a1100(app + 0x80, 2);
+        Knife_Message_TextRender_setOffsetY(app + 0x80, 2);
         app = (u8 *)KnifeApp_getInstance();
-        func_020a1108(app + 0x80, 0x10);
+        Knife_Message_TextRender_setLineHeight(app + 0x80, 0x10);
         Knife_Message_TextRender_setupCanvas((KnifeTextRender *)((u8 *)KnifeApp_getInstance() + 0x80), (const TextRenderMsgScrn *)&scrn, msgId);
         {
             u32 pal = msgFramePalette[scrn.paletteSel] & 0xf;

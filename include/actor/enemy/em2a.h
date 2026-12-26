@@ -5,7 +5,7 @@
 
 typedef struct Vars_Boss {
     /* 00 */ u8 unk_00[0x60];
-    /* 60 */ Entity *linked; // boss counter entity (em02_div) or PlayerData (func_02030ae4)
+    /* 60 */ Entity *linked; // boss counter entity (em02_div) or PlayerData (em2a_setPlayerState)
     /* 64 */ PlayerData *playerData;
     /* 68 */ u8 unk_68[8];
     /* 70 */ u16 waitTimer;

@@ -27,7 +27,7 @@ s32 Codec_StoreChar(u8 *target, s32 value);
 u32 Codec_WideToBytes(u8 *dst, const u16 *src, u32 max);
 s32 Codec_ByteToWide(u16 *wide, const u8 *src, u32 count);
 // The destination stores wide code units and must have halfword alignment.
-s32 func_02005cc0(void *dst, const void *src, u32 max);
+s32 Codec_BytesToWide(void *dst, const void *src, u32 max);
 #ifdef __cplusplus
 }
 #endif

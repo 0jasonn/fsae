@@ -22,7 +22,7 @@ void RecordCursor_Fetch(RecordCursor *self) {
     if (self->cached != 0) {
         self->result = 0;
     } else {
-        self->result = func_0200bf48(self, &lookup);
+        self->result = RecordCursor_FindActiveCatch(self, &lookup);
         if (self->result == 0) {
             CallHook_0200c55c();
         }
@@ -32,7 +32,7 @@ void RecordCursor_Fetch(RecordCursor *self) {
     header = src[1] | (src[2] << 8) | (src[3] << 16) | (src[4] << 24);
     next = ReadPackedU32(src + 5, &valueOne);
     ReadPackedS32(next, &entryOffset);
-    func_0200b714(self, &lookup, src);
+    Exception_UnwindStack(self, &lookup, src);
     Node_Write(self, entryOffset, valueZero);
     Ctx_RestoreRegsJump(self, (u32)&lookup, (void (*)(void))(lookup.base + valueOne));
 }

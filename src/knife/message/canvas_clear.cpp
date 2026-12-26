@@ -26,8 +26,8 @@ static inline void ClearLinearRows(const NNSG2dCharCanvas *canvas, u32 data) {
     }
 }
 
-// func_020c59d4 (0x020c59d4): clear operation of the linear layout canvases.
-void func_020c59d4(const NNSG2dCharCanvas *canvas, u32 color) {
+// CharCanvas_ClearLine (0x020c59d4): clear operation of the linear layout canvases.
+void CharCanvas_ClearLine(const NNSG2dCharCanvas *canvas, u32 color) {
     SpreadColorInPlace(color, canvas->colorDepth);
     ClearLinearRows(canvas, color);
 }

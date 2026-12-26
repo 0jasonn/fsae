@@ -30,7 +30,7 @@ void Knife_Comm_WirelessManager_update_parent(void *self) {
             return;
         }
         if (result == 5) {
-            wm->unk_1cdd = 1;
+            wm->noDataFlag = 1;
             return;
         }
         wm->linkValue = *(u16 *)((u8 *)self + 0xac2);

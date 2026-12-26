@@ -20,13 +20,13 @@ void MessageTextRender::onReadBlankTag(int value) {
 
 // Unnamed stubs (owner not identified): empty slots or a single store, dsd names kept.
 
-void func_020a0dc0(void) {
+void Knife_Message_MessageTextRender_onReadCenterTag(void) {
 }
 
-void func_020a0dc4(void) {
+void Knife_Message_MessageTextRender_onReadRightTag(void) {
 }
 
-void func_020a0dc8(void) {
+void Knife_Message_MessageTextRender_onReadSizeTag(void) {
 }
 
 // Functions in this file (original names from the debug build):

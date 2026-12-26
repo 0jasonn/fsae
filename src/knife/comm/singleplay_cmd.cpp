@@ -39,7 +39,7 @@ BOOL Knife_Single_SinglePlay_CheckCommand(void *self, PlayerData *player0, Playe
             otherEntity->action == 0xf) {
             return FALSE;
         }
-        if (contEntity->action == 2 || otherEntity->action == 2 || work->unk_10[0] == 2 || work->unk_10[1] == 2) {
+        if (contEntity->action == 2 || otherEntity->action == 2 || work->prevActions[0] == 2 || work->prevActions[1] == 2) {
             return FALSE;
         }
         if (contEntity->action == 3 || otherEntity->action == 3 || contEntity->action == 0x11 || otherEntity->action == 0x11 || contEntity->action == 0x12 ||
@@ -111,7 +111,7 @@ BOOL Knife_Single_SinglePlay_CheckCommand(void *self, PlayerData *player0, Playe
         if (player0->motionId == 0x2c1 || player1->motionId == 0x2c1) {
             return FALSE;
         }
-        if (contEntity->action == 2 || otherEntity->action == 2 || work->unk_10[0] == 2 || work->unk_10[1] == 2) {
+        if (contEntity->action == 2 || otherEntity->action == 2 || work->prevActions[0] == 2 || work->prevActions[1] == 2) {
             return FALSE;
         }
         if (contEntity->action == 3 || otherEntity->action == 3 || contEntity->action == 0x11 || otherEntity->action == 0x11 || contEntity->action == 0x12 ||

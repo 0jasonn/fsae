@@ -153,7 +153,7 @@ s32 subtask_draw_oam_link(s32 x, s32 y, NNSG2dCellAnimation *anim, GXOamAttr *at
 
     pos[0] = x;
     pos[1] = y;
-    count = func_020c40a4(attr, 4, (const NNSG2dCellData *)anim->cellRef, NULL, (const NNSG2dFVec2 *)pos, 0, 0);
+    count = NNS_G2dMakeCellToOams(attr, 4, (const NNSG2dCellData *)anim->cellRef, NULL, (const NNSG2dFVec2 *)pos, 0, 0);
     ResPlayer_AdvanceAndRefresh(anim, c);
     for (i = 0; i < count; i++) {
         attr[i].attr2 = (attr[i].attr2 & ~0xc00) | 0x400;

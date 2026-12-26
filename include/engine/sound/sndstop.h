@@ -40,7 +40,7 @@ extern SndStopState data_0218485c;
 extern SndStopMessageQueue data_0218481c;
 }
 
-extern "C" void func_020c02d0(void);
-extern "C" void func_020c0350(void);
+extern "C" void SndCapture_Update(void);
+extern "C" void SndCapture_Stop(void);
 
 #endif

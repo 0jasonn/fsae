@@ -18,7 +18,7 @@ void MultiSioSendDataSet(void *a) {
     packet = (ComPacket *)a;
     manager = Knife_Comm_WirelessManager_getInstance();
     instance = KnifeApp_getInstance();
-    func_0200a3c8(packet->name, saveSlots[multiSioSelect.index].str08);
+    Str_CopyWide(packet->name, saveSlots[multiSioSelect.index].str08);
     packet->bits.b0 = subtask_getFlag(localPlayerIndex);
     packet->bits.b2 = (saveSlots[multiSioSelect.index].word00 & 2) != 0;
     packet->bits.b3 = (saveSlots[multiSioSelect.index].word00 & 1) != 0;
@@ -34,8 +34,8 @@ void MultiSioSendDataSet(void *a) {
     packet->rupees = saveSlots[multiSioSelect.index].w18;
 
     if (KnifeApp_isWirelessMode(instance) == 0) {
-        ((u8 *)multiSioWork.bufA)[0] = multiSioWork.unk_0b;
-        ((u8 *)multiSioWork.bufA)[1] = multiSioWork.unk_02 ^ multiSioWork.unk_03;
+        ((u8 *)multiSioWork.bufA)[0] = multiSioWork.frameCount;
+        ((u8 *)multiSioWork.bufA)[1] = multiSioWork.linkedPlayers ^ multiSioWork.recvPlayers;
         *(u16 *)((u8 *)multiSioWork.bufA + 2) = 0;
         MIi_CpuCopy32(packet, (u8 *)multiSioWork.bufA + 4, 0x14);
         sum = 0;

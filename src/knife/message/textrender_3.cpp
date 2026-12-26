@@ -2,8 +2,8 @@
 #include "global.h"
 #include "knife/message/textrender.h"
 
-// Functions in this file (original names from the debug build, or invented where marked):
-//   TextRender::onReadBlankTag(int) (0x020a15e0), setFlag83On (0x020a15f4, name invented)
+// Functions in this file:
+//   TextRender::onReadBlankTag(int) (0x020a15e0), onReadCenterTag (0x020a15f4) (named after its vtable slot, the debug build has no name)
 
 // TextRender::onReadBlankTag(int) (0x020a15e0): moves the start x by the (signed 16-bit) value
 void Knife_Message_TextRender_onReadBlankTag(void *a, s32 value) {
@@ -12,8 +12,8 @@ void Knife_Message_TextRender_onReadBlankTag(void *a, s32 value) {
     self->startX = self->startX + (s16)value;
 }
 
-// Sets flag83 to 1 (0x020a15f4, name invented)
-void Knife_Message_TextRender_setFlag83On(void *a) {
+// TextRender::onReadCenterTag() (0x020a15f4): sets flag83 to 1
+void Knife_Message_TextRender_onReadCenterTag(void *a) {
     KnifeTextRender *self = (KnifeTextRender *)a;
 
     self->flag83 = 1;

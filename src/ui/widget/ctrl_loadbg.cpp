@@ -28,8 +28,8 @@ void Ctrl_loadBgResources(void) {
     func_0201dc94(name, 0x40, data_02126f9c, OS_getOwnerFlag());
     Ctrl_findEntryD(&handle, name);
     Slots_ClearThreeAt8(&block);
-    func_020c3dac(handle, 0, 1, &block);
-    func_020c3dac(handle, 0, 2, &block);
+    NNS_G2dLoadPalette(handle, 0, 1, &block);
+    NNS_G2dLoadPalette(handle, 0, 2, &block);
     Ctrl_findEntryC(&entry14, data_02126fc4);
     Ctrl_findEntryE(&entry10, data_02126fe4);
     BgLoad_Resources(0, entry10, entry14, (s32)handle, 0, 0);

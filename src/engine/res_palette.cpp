@@ -3,7 +3,7 @@
 #include "sdk/gx/gx_load.h"
 #include "sdk/os/dc_cache.h"
 
-extern "C" void func_020c3dac(const NNSG2dPaletteData *res, u32 offset, u32 target, NNSG2dImagePaletteProxy *slot) {
+extern "C" void NNS_G2dLoadPalette(const NNSG2dPaletteData *res, u32 offset, u32 target, NNSG2dImagePaletteProxy *slot) {
     void *data = res->pRawData;
     u32 size = res->szByte;
     DC_FlushRange(data, size);

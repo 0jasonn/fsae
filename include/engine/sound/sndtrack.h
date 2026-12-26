@@ -35,7 +35,7 @@ void SndTrack_ReleaseCounted(SndTrack *track);
 void SndTrack_Reset(SndTrack *track);
 }
 
-extern "C" void func_020c1a38(s32 count);
+extern "C" void SndTrack_StopAll(s32 count);
 extern "C" void SndTrack_Update(SndTrack *track, s32 count);
 extern "C" void SndTrack_Reset(SndTrack *track);
 extern "C" void SndTrack_Stop(SndTrack *track);

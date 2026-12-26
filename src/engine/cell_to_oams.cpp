@@ -1,4 +1,4 @@
-// func_020c40a4 (0x020c40a4, size 0x364), NNS_G2dMakeCellToOams of the NITRO-System 2D library.
+// NNS_G2dMakeCellToOams (0x020c40a4, size 0x364), NNS_G2dMakeCellToOams of the NITRO-System 2D library.
 #include "engine/cell_to_oams.h"
 #include "global.h"
 #include "types.h"
@@ -104,7 +104,7 @@ static inline void AdjustCenter(NNSG2dFVec2 *pos, const MtxFx22 *mtx, const GXOa
 
 // NNS_G2dMakeCellToOams (0x020c40a4): writes the OBJs of a cell as OAM entries. With a matrix, the positions are transformed
 // and the entries become affine OBJs that use the parameters at affineIndex; baseTrans moves the whole cell.
-u16 func_020c40a4(GXOamAttr *dstOams, u16 numDstOams, const NNSG2dCellData *cell, const MtxFx22 *mtx,
+u16 NNS_G2dMakeCellToOams(GXOamAttr *dstOams, u16 numDstOams, const NNSG2dCellData *cell, const MtxFx22 *mtx,
                   const NNSG2dFVec2 *baseTrans, u16 affineIndex, BOOL doubleAffine) {
     u16 numOams = numDstOams < cell->numOAMAttrs ? numDstOams : cell->numOAMAttrs;
     u16 i;

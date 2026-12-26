@@ -5,15 +5,15 @@
 
 // Unnamed stubs (owner not identified): empty slots or a single store, dsd names kept.
 
-void func_020a1330(void) {
+void Knife_Message_TextRender_onReadWaitTag(void) {
 }
 
-void func_020a1334(void) {
+void Knife_Message_TextRender_onReadAutoTag(void) {
 }
 
-void func_020a1338(void) {
+void Knife_Message_TextRender_onReadSyncTag(void) {
 }
 
-void func_020a133c(void) {
+void Knife_Message_TextRender_onReadNextTag(void) {
 }
 

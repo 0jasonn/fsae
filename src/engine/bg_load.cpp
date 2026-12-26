@@ -21,9 +21,10 @@ static inline s32 BgScreenIndex(int x, int width, int y, int height) {
     return xBlock * (blockH * 32) + yBlock * (width * 32) + blockW * yChar + xChar;
 }
 
-// func_020c491c (0x020c491c): copies a width x height rectangle of screen entries from the map of the BG load block to
+// BgRect_CopyText (0x020c491c): copies a width x height rectangle of screen entries from the map of the BG load block to
 // the map in dstVram, entry by entry, for maps made of several screen blocks.
-void func_020c491c(u8 *dstVram, BgLoadInfo *src, s32 srcX, s32 srcY, s32 dstX, s32 dstY, s32 dstWidth,
+// The name BgRect_CopyText is provisional.
+void BgRect_CopyText(u8 *dstVram, BgLoadInfo *src, s32 srcX, s32 srcY, s32 dstX, s32 dstY, s32 dstWidth,
     s32 dstHeight, s32 width, s32 height) {
     s32 yEnd = srcY + height;
     const u16 *srcData = (const u16 *)(src + 1);

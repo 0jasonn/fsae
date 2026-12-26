@@ -8,7 +8,7 @@ void SndTable_SetWord4(s32 index, s32 value);
 }
 
 // Initialize the 32 slot table entries, and start every configured slot when a record is supplied.
-BOOL func_020c1660(void *record) {
+BOOL SndState_SetupPlayers(void *record) {
     s32 slot;
     u8 *entry;
     s32 i;

@@ -5,18 +5,18 @@
 
 // Unnamed stubs (owner not identified): empty slots or a single store, dsd names kept.
 
-void func_020a1600(void) {
+void Knife_Message_TextRender_onReadRightTag(void) {
 }
 
-void func_020a1604(void) {
+void Knife_Message_TextRender_onReadSizeTag(void) {
 }
 
-void func_020a1608(void) {
+void Knife_Message_TextRender_onReadColorTag(void) {
 }
 
-void func_020a160c(void) {
+void Knife_Message_TextRender_onReadRubyBeginTag(void) {
 }
 
-void func_020a1610(void) {
+void Knife_Message_TextRender_onReadRubyEndTag(void) {
 }
 

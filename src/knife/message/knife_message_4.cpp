@@ -3,7 +3,7 @@
 #include "knife/message/knife_message.h"
 
 // Functions in this file (original names from the debug build, or guessed where the debug build has none):
-//   MessageTextRender::onReadWaitTag (0x020a0814), setOffset (0x020a082c), setSceneField_dc (0x020a0838)
+//   MessageTextRender::onReadWaitTag (0x020a0814), setOffset (0x020a082c), onReadAutoTag (0x020a0838)
 
 namespace Knife {
 namespace Message {
@@ -23,8 +23,8 @@ void MessageTextRender::setOffset(s32 x, s32 y) {
     offsetY = y;
 }
 
-// MessageTextRender::setSceneField_dc (0x020a0838): stores the byte at +0xdc of the scene block
-void MessageTextRender::setSceneField_dc(u8 value) {
+// MessageTextRender::onReadAutoTag (0x020a0838): stores the byte at +0xdc of the scene block
+void MessageTextRender::onReadAutoTag(u8 value) {
     sceneInfo->field_dc = value;
 }
 

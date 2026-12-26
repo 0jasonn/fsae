@@ -31,7 +31,7 @@ void TclText_DrawLines(const TclLayoutDrawer *self, s32 x, s32 y, s32 width, s32
                 lineX += offset * step.dx;
                 lineY += offset * step.dy;
             }
-            func_020c6828(self, lineX, lineY, palette, cursor, &cursor, step);
+            TclText_DrawLine(self, lineX, lineY, palette, cursor, &cursor, step);
             line++;
         } while (cursor != NULL);
     }

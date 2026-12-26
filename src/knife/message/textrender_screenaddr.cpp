@@ -17,7 +17,7 @@ extern "C" void *Knife_Message_TextRenderer_getScreenAddress(const Knife::Messag
     s32 width;
 
     table = Knife_Message_TextRenderer_getTableValue(index, bgMode);
-    screen = (u8 *)func_020a59ac((Knife::Message::TextRenderer *)self, isBg, index);
+    screen = (u8 *)Knife_Message_TextRenderer_getScreenBuffer((Knife::Message::TextRenderer *)self, isBg, index);
     width = Knife_Message_TextRenderer_getScreenWidth(isBg, index);
     switch (table) {
     case 0:

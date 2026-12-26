@@ -3,7 +3,7 @@
 #include "engine/sound/sndbank_wave_api.h"
 
 // Scan the bank's instrument data and assign the matching wave archive data.
-BOOL func_020c15a0(void *table, void *bank, u32 archiveIndex, s32 fileIndex, void *record) {
+BOOL SndBank_LoadUsedWaveData(void *table, void *bank, u32 archiveIndex, s32 fileIndex, void *record) {
     SndInstDataPosition firstPosition;
     SndInstDataPosition position;
     SndInstDataEntry entry;

@@ -3,7 +3,7 @@
 #include "global.h"
 #include "types.h"
 
-// Output context for func_02007638: a leading word, then the RingBuf that RingBuf_Write fills.
+// Output context for __pformatter: a leading word, then the RingBuf that RingBuf_Write fills.
 typedef struct StrFormatCtx {
     u32 unk_00;
     RingBuf buf;
@@ -19,7 +19,7 @@ s32 Str_VSnprintf(u8 *dst, u32 size, const u8 *fmt, void *args) {
     ctx.buf.size = size;
     ctx.buf.pos = 0;
     ctx.unk_00 = 0;
-    length = func_02007638(RingBuf_Write, &ctx.buf, fmt, args);
+    length = __pformatter(RingBuf_Write, &ctx.buf, fmt, args);
     if (dst == NULL) {
         return length;
     }

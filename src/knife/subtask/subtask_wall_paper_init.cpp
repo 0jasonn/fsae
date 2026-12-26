@@ -68,7 +68,7 @@ void subTask_wall_paper_init(void) {
         SetSlotPos(slot, 0x2c, i * 0x20 + 0x30);
         sprite->baseChar = i;
         sprite->animStep = 0x1000;
-        sprite->anim = (NNSG2dCellAnimation *)subTask_GetNewCellAnimation((s32 *)&sprite->unk_04);
+        sprite->anim = (NNSG2dCellAnimation *)subTask_GetNewCellAnimation((s32 *)&sprite->cellAnimIndex);
         ResPlayer_Start((u8 *)sprite->anim, ResTable_GetEntry(cellInfo->cellChunk, sprite->baseChar),
                         cellInfo->animChunk);
     }

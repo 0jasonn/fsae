@@ -77,7 +77,7 @@ void subTask_lobby_init(void) {
     lobbyState->unk_b4 = EL_GetGlobalAdr(0x600, 0x20);
     lobbyState->unk_b8 = EL_GetGlobalAdr(0x5000, 0x20);
     MIi_CpuClearFast(0, pauseDialogBuffer, 0x600);
-    func_020a1a1c(pauseDialogWindow);
+    Knife_Message_selectionDialog_clear(pauseDialogWindow);
     for (i = 0; i < 4; i++) {
         lobbyState->palette[i] = 3;
     }
@@ -1220,8 +1220,8 @@ s32 update_change_stage(void) {
         break;
     case 5:
         lobbyState->timer--;
-        screenFlags.unk_f0 = 0;
-        screenFlags.unk_f4 = lobbyState->timer;
+        screenFlags.bg3OfsX = 0;
+        screenFlags.bg3OfsY = lobbyState->timer;
         if (lobbyState->timer == 0) {
             lobbyState->timer = 0x3c;
             lobbyState->unk_39 = 10;

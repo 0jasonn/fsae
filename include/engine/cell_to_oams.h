@@ -30,7 +30,7 @@ extern const u16 data_020df054[][4]; // sprite widths, [shape][size]
 extern const u16 data_020df03c[][4]; // sprite heights, [shape][size]
 
 // NNS_G2dMakeCellToOams (0x020c40a4): returns the number of OAM entries written
-u16 func_020c40a4(GXOamAttr *dstOams, u16 numDstOams, const NNSG2dCellData *cell, const MtxFx22 *mtx,
+u16 NNS_G2dMakeCellToOams(GXOamAttr *dstOams, u16 numDstOams, const NNSG2dCellData *cell, const MtxFx22 *mtx,
                   const NNSG2dFVec2 *baseTrans, u16 affineIndex, BOOL doubleAffine);
 #ifdef __cplusplus
 }

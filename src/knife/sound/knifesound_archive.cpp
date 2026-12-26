@@ -1,6 +1,7 @@
 #include "engine/functions.h"
 #include "global.h"
 #include "types.h"
+#include "knife/sound/knife_sound.h"
 #include "knife/sound/knifesound_archive.h"
 #include "knife/sound/knifesound_stub_api.h"
 #include "engine/sound/sndstate_start_api.h"
@@ -10,7 +11,7 @@
 #include "engine/sound/sndarchive_api.h"
 
 // knifesound_archive.cpp: 0x0208bcd4 .. 0x0208beac, 12 functions. Address -> name:
-//   0x0208bcd4 func_0208bcd4, 0x0208bce4 knifeSoundNop0, 0x0208bce8 Knife_Sound_Archive_dtor_Archive,
+//   0x0208bcd4 Knife_Sound_Archive_ctor, 0x0208bce4 knifeSoundNop0, 0x0208bce8 Knife_Sound_Archive_dtor_Archive,
 //   0x0208bcfc knifeSoundNop1, 0x0208bd00 Knife_Sound_Archive_apply, 0x0208bd24 knifeSoundForwardHandle,
 //   0x0208bd34 Knife_Sound_ArchivePlayer_startSequenceArchive, 0x0208bda8 Knife_Sound_ArchivePlayer_startSequence,
 //   0x0208bdec knifeSoundClearWord, 0x0208bdf8 knifeSoundSetWordReturnOne,
@@ -20,8 +21,7 @@
 // writes the base vtable (data_0211aad8) to the first word of the object
 extern u8 data_0211aad8[];
 
-extern "C" void func_0208bcd4(void *self);
-void func_0208bcd4(void *self) {
+void Knife_Sound_Archive_ctor(void *self) {
     *(void **)self = data_0211aad8;
 }
 
@@ -57,10 +57,10 @@ void Knife_Sound_Archive_apply(void *self) {
     NNS_SndArcSetCurrent((u8 *)self + 4);
 }
 
-// 0x0208bd24: passes the first word of the second argument to func_020c1660 (tail call)
+// 0x0208bd24: passes the first word of the second argument to SndState_SetupPlayers (tail call)
 extern "C" void knifeSoundForwardHandle(void *unused, void **handle);
 void knifeSoundForwardHandle(void *unused, void **handle) {
-    func_020c1660(*handle);
+    SndState_SetupPlayers(*handle);
 }
 
 // Knife::Sound::ArchivePlayer sequence starters (0x0208bd34, 0x0208bda8). Each takes a new sequence handle from the

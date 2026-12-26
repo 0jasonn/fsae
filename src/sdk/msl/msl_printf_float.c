@@ -28,7 +28,7 @@ u8 *float2str(f64 num, u8 *end, PrintFormat format) {
     }
     form.style = 0;
     form.digits = 32;
-    func_0200acf8((DecNumFormat *)&form, num, (DecNum *)&dec);
+    DecNum_Format((DecNumFormat *)&form, num, (DecNum *)&dec);
     q = dec.text + dec.length;
     while (dec.length > 1 && *--q == '0') {
         dec.length--;

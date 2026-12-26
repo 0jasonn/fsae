@@ -41,7 +41,7 @@ typedef struct SndArchiveGlobals {
 extern SndArchiveGlobals data_021848b0;
 
 extern "C" {
-void func_020c050c(SndArchive *archive, void *image); // NNS_SndArcInitOnMemory
+void NNS_SndArcInitOnMemory(SndArchive *archive, void *image); // NNS_SndArcInitOnMemory
 u8 *NNS_SndArcGetCurrent(void);
 u8 *NNS_SndArcSetCurrent(u8 *archive);
 }

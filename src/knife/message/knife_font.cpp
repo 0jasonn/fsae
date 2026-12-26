@@ -24,6 +24,6 @@ s32 knife_GetFontStrWidth_04c34c(const char *text, s32 length) {
 
     MI_CpuFill(buf, 0, 0x200);
     textLen = Str_Length((const u8 *)text);
-    func_02005cc0(buf, text, textLen);
+    Codec_BytesToWide(buf, text, textLen);
     return TextBox_MeasureWidth(KnifeApp_getField20Address(KnifeApp_getInstance()), length, buf);
 }

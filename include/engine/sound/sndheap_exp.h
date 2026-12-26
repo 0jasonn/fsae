@@ -49,12 +49,12 @@ ExpHeapBlock *SndRangeTree_InitNode(ExpHeapRegion *region, u16 signature);
 // Sets up the head common to every heap kind (sndrange.cpp)
 void SndHeap_InitHead(void *obj, u32 tag, void *start, void *end, u16 flag);
 // Expandable heap (sndheap_exp_create.cpp, sndheap_exp_alloc.cpp)
-void *func_020c2264(u8 *start, u8 *end, u16 flag);
+void *SndHeap_InitExp(u8 *start, u8 *end, u16 flag);
 void *SndHeap_InitRegion(u32 *heap, u32 a, u16 b);
 void *ExpHeap_AllocUsedBlock(ExpHeapInfo *info, ExpHeapBlock *freeBlock, u8 *block, u32 size, u16 direction);
-void *func_020c2440(ExpHeap *heap, u32 size, s32 align);
-void *func_020c24f4(ExpHeap *heap, u32 size, s32 align);
-BOOL func_020c25a4(ExpHeapInfo *info, ExpHeapRegion *region);
+void *ExpHeap_AllocLow(ExpHeap *heap, u32 size, s32 align);
+void *ExpHeap_AllocHigh(ExpHeap *heap, u32 size, s32 align);
+BOOL ExpHeap_FreeRegion(ExpHeapInfo *info, ExpHeapRegion *region);
 }
 
 #endif

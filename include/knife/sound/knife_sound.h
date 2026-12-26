@@ -61,7 +61,7 @@ void Knife_Sound_Handle_pause(void *handle, s32 pause);                     // K
 void Knife_Sound_Handle_Handle(void *handle);                               // Knife_Sound_Handle_Handle
 void knifeSoundNop3(void *handle);                                                // base dtor of Handle
 void *SndHeap_CreateRecord(void *base, u32 size);
-void func_0208bcd4(void *self);                                              // base ctor, sets the base vtable
+void Knife_Sound_Archive_ctor(void *self);                                              // base ctor, sets the base vtable
 void knifeSoundNop1(void *self);                                              // base dtor, empty
 KnifeSoundSequenceHandle *Knife_Sound_SequenceHandle_dtor_SequenceHandle_08c45c(KnifeSoundSequenceHandle *self); // Knife_Sound_SequenceHandle_dtor_SequenceHandle_08c45c
 void SndVoiceRef_SetTempo(void *player);

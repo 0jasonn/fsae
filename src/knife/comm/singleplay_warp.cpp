@@ -60,7 +60,7 @@ BOOL Knife_Single_SinglePlay_WarpPartner(void *self, PlayerData *player0, Player
     e1->y.HALF.HI += 1;
     KemuriSet(e1);
     e1->y.HALF.HI -= 1;
-    sp->unk_05 = zero;
+    sp->stopWarpCount = zero;
     player1->swimState = zero;
     if (player0->swimState != 0) {
         player1->statusFlags &= 0xff7f;
@@ -117,7 +117,7 @@ BOOL Knife_Single_SinglePlay_WarpPartnerToTarget(void *self, PlayerData *player0
     e1->y.HALF.HI = y + 1;
     KemuriSet(e1);
     e1->y.HALF.HI -= 1;
-    sp->unk_05 = 0;
+    sp->stopWarpCount = 0;
     player1->swimState = 0;
     if (player0->swimState != 0) {
         player1->statusFlags &= 0xff7f;

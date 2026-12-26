@@ -2,7 +2,7 @@
 #include "engine/str_api.h"
 #include "types.h"
 
-extern "C" s32 func_02005cc0(void *output, const void *input, u32 max) {
+extern "C" s32 Codec_BytesToWide(void *output, const void *input, u32 max) {
     u16 *dst = (u16 *)output;
     const u8 *src = (const u8 *)input;
     u32 count;

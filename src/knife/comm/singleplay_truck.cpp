@@ -19,7 +19,7 @@ BOOL Knife_Single_SinglePlay_UpdateTruck(void *self, SpWorkPair *pair) {
             if (sp->contNo != 0) {
                 sp->contNo = 0;
                 sp->flags07 = sp->flags07 | 1;
-                sp->unk_1a = (pair->unk_18 & ~pair->unk_1a) & 0x803;
+                sp->lockedKeys = (pair->heldKeys & ~pair->pressedKeys) & 0x803;
                 pair->player0->unk_3d = 0;
                 sp->contChanging += 2;
                 if (sp->contChanging >= 5) {
@@ -27,14 +27,14 @@ BOOL Knife_Single_SinglePlay_UpdateTruck(void *self, SpWorkPair *pair) {
                 }
                 Knife_Single_SinglePlay_InitializeFormation(self);
             }
-            sp->unk_05[0] = 0;
-            sp->keysOn |= pair->unk_18 & 0xf1;
+            sp->warpCounts[0] = 0;
+            sp->keysOn |= pair->heldKeys & 0xf1;
             sp->unk_0c = 0;
-            sp->unk_0a = 5;
+            sp->partnerState = 5;
             return TRUE;
         }
         if (player0->inputDirection == 0xff && player0->jumpStatus == 0) {
-            if (pair->nearFlag != 0 || sp->unk_0a == 5) {
+            if (pair->nearFlag != 0 || sp->partnerState == 5) {
                 entity = pair->entity0;
                 index = entity->animationState >> 1;
                 s16 y = entity->y.HALF.HI;
@@ -43,15 +43,15 @@ BOOL Knife_Single_SinglePlay_UpdateTruck(void *self, SpWorkPair *pair) {
                 s32 dx = data_0211b2e4[index * 2];
                 s32 ny = y + dy;
                 s32 nx = x + dx;
-                pair->unk_20 = nx;
-                pair->unk_22 = ny;
-                pair->unk_38 = 5;
-                sp->unk_0a = 5;
+                pair->targetX = nx;
+                pair->targetY = ny;
+                pair->moveMode = 5;
+                sp->partnerState = 5;
             }
         }
     } else {
-        if (sp->unk_0a == 5) {
-            sp->unk_0a = 0x13;
+        if (sp->partnerState == 5) {
+            sp->partnerState = 0x13;
             _ZN5Knife6Single10SinglePlay17SinglePlayLogList10InitializeEv((u8 *)sp + 0x34);
         }
     }

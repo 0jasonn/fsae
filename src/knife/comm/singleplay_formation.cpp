@@ -16,19 +16,19 @@ BOOL Knife_Single_SinglePlay_UpdateFormationMode2p(void *self, SpWorkPair *pair)
     SinglePlayWork *sp;
 
     sp = (SinglePlayWork *)self;
-    switch (sp->unk_0a) {
+    switch (sp->partnerState) {
     case 0:
         if (pair->nearFlag == 0 || pair->entity1->action == 6) {
             goto palette;
         }
         if (pair->entity0->action == 6 && pair->entity0->subAction == 0) {
-            sp->unk_24 = *(u16 *)(data_0211b298 + 0x32);
-            sp->unk_0a = 0x11;
-            sp->unk_26 = pair->entity0->animationState;
+            sp->stateArg0 = *(u16 *)(data_0211b298 + 0x32);
+            sp->partnerState = 0x11;
+            sp->stateArg1 = pair->entity0->animationState;
         } else if (pair->player0->state == 6) {
-            sp->unk_24 = *(u16 *)(data_0211b298 + 0x32);
-            sp->unk_0a = 0x12;
-            sp->unk_26 = pair->entity0->animationState;
+            sp->stateArg0 = *(u16 *)(data_0211b298 + 0x32);
+            sp->partnerState = 0x12;
+            sp->stateArg1 = pair->entity0->animationState;
         } else {
             goto palette;
         }
@@ -42,17 +42,17 @@ BOOL Knife_Single_SinglePlay_UpdateFormationMode2p(void *self, SpWorkPair *pair)
         }
         sp->contNo = 0;
         sp->flags07 |= 1;
-        sp->unk_1a = (pair->unk_18 & ~pair->unk_1a) & 0x803;
+        sp->lockedKeys = (pair->heldKeys & ~pair->pressedKeys) & 0x803;
         Knife_Single_SinglePlay_SinglePlayWork_PlayerChange(pair);
         Knife_Single_SinglePlay_InitializeFormation(self);
-        pair->unk_20 = pair->entity1->x.HALF.HI;
-        pair->unk_22 = pair->entity1->y.HALF.HI;
-        pair->unk_1e = 0;
+        pair->targetX = pair->entity1->x.HALF.HI;
+        pair->targetY = pair->entity1->y.HALF.HI;
+        pair->followKeys = 0;
         break;
     case 0x11:
     case 0x12:
         if (pair->nearFlag == 0) {
-            sp->unk_0a = 1;
+            sp->partnerState = 1;
             _ZN5Knife6Single10SinglePlay17SinglePlayLogList10InitializeEv((u8 *)self + 0x34);
         }
         break;

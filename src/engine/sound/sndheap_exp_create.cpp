@@ -2,7 +2,7 @@
 #include "engine/sound/sndheap_exp.h"
 
 // Initialises an expandable heap over [start, end): the whole area becomes one free block.
-void *func_020c2264(u8 *start, u8 *end, u16 flag) {
+void *SndHeap_InitExp(u8 *start, u8 *end, u16 flag) {
     ExpHeap *heap = (ExpHeap *)start;
     ExpHeapInfo *info = &heap->info;
     ExpHeapRegion region;

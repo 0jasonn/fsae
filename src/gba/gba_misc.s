@@ -241,7 +241,7 @@
     .extern flagBits
     .extern frameCounter
     .extern frameState
-    .extern func_0207c648
+    .extern TamaInit
     .extern func_02083184
     .extern func_02083188
     .extern func_02083348
@@ -3276,7 +3276,7 @@ func_0208b5bc:
     ldr r2, .L_0208b708 ; 0208b5ca ldr r2, .L_0208b708
     mov lr, r2 ; 0208b5cc mov lr, r2
     bx r1 ; 0208b5ce bx r1
-    blx func_0207c648 ; 0208b5d0 blx func_0207c648
+    blx TamaInit ; 0208b5d0 blx TamaInit
     cmp r0, #0x0 ; 0208b5d4 cmp r0, #0x0
     beq .L_0208b5c0 ; 0208b5d6 beq #0x208b5c0
     add r0, r4, #0x0 ; 0208b5d8 adds r0, r4, #0x0

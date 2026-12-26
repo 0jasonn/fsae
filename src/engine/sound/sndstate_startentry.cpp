@@ -22,15 +22,15 @@ s32 SndState_StartEntry2(void * volatile *ref, s32 pool, s32 id, s32 priority, M
     }
     record = SndVoicePool_Acquire(pool, voice);
     zero = 0;
-    if (func_020c0e50(id, 6, record, zero, &seq) != 0) {
+    if (SndState_AcquireBank(id, 6, record, zero, &seq) != 0) {
         ((void (*)(s32))Menu_ForwardBfd1c)((s32)voice);
         return zero;
     }
-    if (func_020c0d6c(index, 1, record, zero, &data) != 0) {
+    if (SndState_AcquireSeq(index, 1, record, zero, &data) != 0) {
         ((void (*)(s32))Menu_ForwardBfd1c)((s32)voice);
         return zero;
     }
-    func_020bfd28((SndVoice *)voice, (u8 *)data + data->dataOffset, zero, seq);
+    SndVoice_PrepareSeq((SndVoice *)voice, (u8 *)data + data->dataOffset, zero, seq);
     Menu_SetRefByte40(ref, entry->byte6);
     SndRef_setPriority(ref, entry->byte7);
     MenuSound_SetFade(ref, index);
@@ -51,11 +51,11 @@ s32 SndState_StartEntryOwned(void * volatile *ref, s32 pool, s32 id, s32 priorit
     }
     record = SndVoicePool_Acquire(pool, voice);
     zero = 0;
-    if (func_020c0e50(id, 6, record, zero, &seq) != 0) {
+    if (SndState_AcquireBank(id, 6, record, zero, &seq) != 0) {
         ((void (*)(s32))Menu_ForwardBfd1c)((s32)voice);
         return zero;
     }
-    func_020bfd28((SndVoice *)voice, (u8 *)data + data->dataOffset, *(s32 *)entry, seq);
+    SndVoice_PrepareSeq((SndVoice *)voice, (u8 *)data + data->dataOffset, *(s32 *)entry, seq);
     Menu_SetRefByte40(ref, entry->byte6);
     SndRef_setPriority(ref, entry->byte7);
     MenuSound_SetFadeTimes(ref, fadeIn, fadeOut);

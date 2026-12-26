@@ -62,7 +62,7 @@ void *ExpHeap_AllocUsedBlock(ExpHeapInfo *info, ExpHeapBlock *freeBlock, u8 *blo
 #pragma opt_propagation reset
 
 // Allocates from the low end: takes the best (or first) free block that fits size after aligning its payload.
-void *func_020c2440(ExpHeap *heap, u32 size, s32 align) {
+void *ExpHeap_AllocLow(ExpHeap *heap, u32 size, s32 align) {
     ExpHeapBlock *block;
     BOOL firstFit = (u16)(heap->info.feature & 1) == 0;
     ExpHeapBlock *found = 0;
@@ -90,7 +90,7 @@ void *func_020c2440(ExpHeap *heap, u32 size, s32 align) {
 }
 
 // Allocates from the high end, scanning the free list from the tail.
-void *func_020c24f4(ExpHeap *heap, u32 size, s32 align) {
+void *ExpHeap_AllocHigh(ExpHeap *heap, u32 size, s32 align) {
     ExpHeapBlock *block;
     BOOL firstFit = (u16)(heap->info.feature & 1) == 0;
     ExpHeapBlock *found = 0;
@@ -142,7 +142,7 @@ static inline ExpHeapBlock *FindPrevFree(ExpHeapInfo *info, const ExpHeapRegion 
 }
 
 // Returns a region to the free list, merging it with the adjacent free blocks.
-BOOL func_020c25a4(ExpHeapInfo *info, ExpHeapRegion *region) {
+BOOL ExpHeap_FreeRegion(ExpHeapInfo *info, ExpHeapRegion *region) {
     ExpHeapRegion freeRegion = *region;
     ExpHeapBlock *prevFree;
 

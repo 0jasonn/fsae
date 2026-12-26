@@ -20,7 +20,7 @@ void ShikakeMove(void) {
             shikake_bigblock((u32 *)record);
             break;
         case 2:
-            func_020227b4((u32 *)record);
+            shikake_slideblock((u32 *)record);
             break;
         }
     }
@@ -304,7 +304,8 @@ void shikake_bigblock(u32 *record) {
 
 // Block of cells that slides on its own (types 0x27 to 0x29 of the cell class): looks for the origin cell of the block
 // from the hit cell, registers it with the record table and makes the sliding block object once every part has reported.
-void func_020227b4(u32 *record) {
+// The name shikake_slideblock is provisional.
+void shikake_slideblock(u32 *record) {
     u8 dir;
     u8 count;
     u8 kind;

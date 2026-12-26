@@ -20,10 +20,10 @@ typedef struct MenuSoundData {
 extern "C" {
 void *SndVoicePool_Start(void * volatile *ref, s32 pool, s32 priority);
 void *SndVoicePool_Acquire(s32 pool, void *voice);
-s32 func_020c0d6c(s32 index, u32 flags, void *record, s32 flag, MenuSoundData **out);
-s32 func_020c0e50(s32 index, u32 flags, void *record, s32 flag, MenuSoundData **out);
+s32 SndState_AcquireSeq(s32 index, u32 flags, void *record, s32 flag, MenuSoundData **out);
+s32 SndState_AcquireBank(s32 index, u32 flags, void *record, s32 flag, MenuSoundData **out);
 s32 SndState_AcquireAt0c(s32 index, u32 flags, void *record, s32 flag, MenuSoundData **out);
-void func_020bfd28(SndVoice *voice, const void *data, u32 offset, const void *bank);
+void SndVoice_PrepareSeq(SndVoice *voice, const void *data, u32 offset, const void *bank);
 void SndRef_setPriority(void * volatile *ref, u8 value);
 void MenuSound_SetFadeTimes(void * volatile *ref, s32 fadeIn, s32 fadeOut);
 void MenuSound_SetFade(void * volatile *ref, s32 value); // the ROM callers pass a full word (menu_api.h has u16)

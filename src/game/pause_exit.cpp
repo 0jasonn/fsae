@@ -231,14 +231,14 @@ void Entity_InitSpriteColor(Entity *e) {
     scrollArgs[0] = 0x100;
     scrollArgs[1] = 0x100;
     scrollArgs[2] = 0;
-    func_02083000(scrollArgs, objAffineSet + (((*(u32 *)&e->spriteSettings) << 2) >> 27) * 0x20);
-    func_02083000(scrollArgs, objAffineSetAlt + (((*(u32 *)&e->spriteSettings) << 2) >> 27) * 0x20);
+    ObjAffineSet(scrollArgs, objAffineSet + (((*(u32 *)&e->spriteSettings) << 2) >> 27) * 0x20);
+    ObjAffineSet(scrollArgs, objAffineSetAlt + (((*(u32 *)&e->spriteSettings) << 2) >> 27) * 0x20);
 }
 
 void KobitoDemo(Entity *e) {
     scrollArgs[0] = *(u32 *)&e->unk_6c[0xc];
     scrollArgs[1] = *(u32 *)&e->unk_6c[0x10];
     scrollArgs[2] = 0;
-    func_02083000(scrollArgs, objAffineSet + e->spriteSettings.affineSlot * 0x20);
-    func_02083000(scrollArgs, objAffineSetAlt + e->spriteSettings.affineSlot * 0x20);
+    ObjAffineSet(scrollArgs, objAffineSet + e->spriteSettings.affineSlot * 0x20);
+    ObjAffineSet(scrollArgs, objAffineSetAlt + e->spriteSettings.affineSlot * 0x20);
 }

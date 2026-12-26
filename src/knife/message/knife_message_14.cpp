@@ -5,51 +5,51 @@
 
 // Unnamed stubs (owner not identified): empty slots or a single store, dsd names kept.
 
-void func_020a237c(void) {
+void Knife_Message_TextRender_onTerminate(void) {
 }
 
-void func_020a2380(void) {
+void Knife_Message_TextLengthAnalyzer_onReadRubyEndTag(void) {
 }
 
-void func_020a2384(void) {
+void Knife_Message_TextLengthAnalyzer_onReadRubyBeginTag(void) {
 }
 
-void func_020a2388(void) {
+void Knife_Message_TextLengthAnalyzer_onReadColorTag(void) {
 }
 
-void func_020a238c(void) {
+void Knife_Message_TextLengthAnalyzer_onReadSizeTag(void) {
 }
 
-void func_020a2390(void) {
+void Knife_Message_TextLengthAnalyzer_onReadRightTag(void) {
 }
 
-void func_020a2394(void) {
+void Knife_Message_TextLengthAnalyzer_onReadCenterTag(void) {
 }
 
-void func_020a2398(void) {
+void Knife_Message_TextLengthAnalyzer_onReadBlankTag(void) {
 }
 
-void func_020a239c(void) {
+void Knife_Message_TextLengthAnalyzer_onReadButtonTag(void) {
 }
 
-void func_020a23a0(void) {
+void Knife_Message_TextLengthAnalyzer_onReadPictTag(void) {
 }
 
-void func_020a23a4(void) {
+void Knife_Message_TextLengthAnalyzer_onReadTextSETag(void) {
 }
 
-void func_020a23a8(void) {
+void Knife_Message_TextLengthAnalyzer_onReadSelectTag(void) {
 }
 
-void func_020a23ac(void) {
+void Knife_Message_TextLengthAnalyzer_onReadNextTag(void) {
 }
 
-void func_020a23b0(void) {
+void Knife_Message_TextLengthAnalyzer_onReadSyncTag(void) {
 }
 
-void func_020a23b4(void) {
+void Knife_Message_TextLengthAnalyzer_onReadAutoTag(void) {
 }
 
-void func_020a23b8(void) {
+void Knife_Message_TextLengthAnalyzer_onReadWaitTag(void) {
 }
 

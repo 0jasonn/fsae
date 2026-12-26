@@ -87,7 +87,7 @@ void subTask_staffroll_init(void) {
     sStaffRollFadeStep = 0;
     sStaffRollFade = 0;
     *(s32 *)(((u8 *)&screenFlags) + 0xf8) = 0;
-    func_02082c54((void *)subtask_resourceCtrlCallback);
+    SetResourceCallback((void *)subtask_resourceCtrlCallback);
 }
 
 // Restores the previous tokenizer pool and frees the staff-roll pool.
@@ -101,7 +101,7 @@ void subTask_staffroll_release(void) {
         return;
     }
 
-    func_02082c54((void *)zero);
+    SetResourceCallback((void *)zero);
     ((Knife::Message::TextRenderer *)data_02180e24)->finalize();
     staffRollPool = *(void **)((u8 *)KnifeApp_getInstance() + 0x58);
     app = KnifeApp_getInstance();
@@ -135,7 +135,7 @@ extern "C" void subtask_resourceCtrlCallback(void) {
     i = 0;
     screenFlags.xBase = i;
     packed = sStaffRollScroll >> 8;
-    screenFlags.unk_e4 = packed + 0x20;
+    screenFlags.yBase = packed + 0x20;
     if (sStaffRollPending == 0) {
         return;
     }

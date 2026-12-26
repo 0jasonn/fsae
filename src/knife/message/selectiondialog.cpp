@@ -4,13 +4,13 @@
 #include "knife/message/selectiondialog.h"
 
 // Functions in this file (original names from the debug build):
-//   func_020a1a1c (0x020a1a1c, C++ symbol _Z13func_020a1a1cPv, declared in functions.h), selectionDialog::initWithMsgScrn (0x020a1a30)
+//   Knife_Message_selectionDialog_clear (0x020a1a1c, C++ symbol _Z35Knife_Message_selectionDialog_clearPv, declared in functions.h), selectionDialog::initWithMsgScrn (0x020a1a30)
 
 extern "C" void SoundReq(u32 sound);
 extern u8 pauseDialogBuffer[];
 
-// func_020a1a1c (0x020a1a1c, C++ symbol _Z13func_020a1a1cPv, declared in functions.h): clears 0x7c bytes at a
-void func_020a1a1c(void *a) {
+// Knife_Message_selectionDialog_clear (0x020a1a1c, C++ symbol _Z35Knife_Message_selectionDialog_clearPv, declared in functions.h): clears 0x7c bytes at a
+void Knife_Message_selectionDialog_clear(void *a) {
     MI_CpuFill8(a, 0, 0x7c);
 }
 

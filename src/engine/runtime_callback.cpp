@@ -1,12 +1,13 @@
 #include "types.h"
 
-extern "C" void (*data_021277b0)(void *, void *, s32);
+extern "C" void (*__msl_constraint_handler)(void *, void *, s32);
 extern void Stub_02008138(void);
 
 // The callers pass three arguments and discard the result. Parameter types are provisional.
-extern "C" void func_02008110(void *a, void *b, s32 c) {
-    if (data_021277b0 != NULL) {
-        data_021277b0(a, b, c);
+// The name __msl_runtime_constraint_violation_s is provisional.
+extern "C" void __msl_runtime_constraint_violation_s(void *a, void *b, s32 c) {
+    if (__msl_constraint_handler != NULL) {
+        __msl_constraint_handler(a, b, c);
     } else {
         Stub_02008138();
     }

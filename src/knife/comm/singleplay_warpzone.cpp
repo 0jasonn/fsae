@@ -24,21 +24,21 @@ BOOL Knife_Single_SinglePlay_UpdateWarpZoneCheck(void *self, SpWorkPair *pair) {
     u8 want;
     u8 kind;
 
-    if (CountBits(work->unk_08) != 0 && (work->unk_08 & (1 << work->contNo))) {
-        if (CountBits(work->unk_08) >= 2) {
-            work->unk_08 = zero;
-            work->unk_09 = zero;
+    if (CountBits(work->warpPlayerMask) != 0 && (work->warpPlayerMask & (1 << work->contNo))) {
+        if (CountBits(work->warpPlayerMask) >= 2) {
+            work->warpPlayerMask = zero;
+            work->warpId = zero;
             work->unk_0c = zero;
             return TRUE;
         }
-        work->unk_05[1] = work->unk_05[1] + 1;
-        if (work->unk_05[1] > data_0211b298[0]) {
-            work->unk_05[1] = data_0211b298[0];
+        work->warpCounts[1] = work->warpCounts[1] + 1;
+        if (work->warpCounts[1] > data_0211b298[0]) {
+            work->warpCounts[1] = data_0211b298[0];
             node = objListHeads[6].next;
             end = &objListHeads[6];
             count = 0;
             for (; node != end; node = node->next) {
-                want = work->unk_09;
+                want = work->warpId;
                 kind = 4;
                 if (want == 0xff) {
                     kind = 0x66;
@@ -59,20 +59,20 @@ BOOL Knife_Single_SinglePlay_UpdateWarpZoneCheck(void *self, SpWorkPair *pair) {
                                    abs_s32(candidates[i]->y.HALF.HI - pair->entity0->y.HALF.HI);
                 }
                 if (distances[0] > distances[1]) {
-                    pair->unk_20 = candidates[0]->x.HALF.HI;
-                    pair->unk_22 = candidates[0]->y.HALF.HI;
+                    pair->targetX = candidates[0]->x.HALF.HI;
+                    pair->targetY = candidates[0]->y.HALF.HI;
                 } else {
-                    pair->unk_20 = candidates[1]->x.HALF.HI;
-                    pair->unk_22 = candidates[1]->y.HALF.HI;
+                    pair->targetX = candidates[1]->x.HALF.HI;
+                    pair->targetY = candidates[1]->y.HALF.HI;
                 }
-                pair->unk_38 = 3;
+                pair->moveMode = 3;
                 break;
             }
         }
     } else {
-        work->unk_05[1] = zero;
+        work->warpCounts[1] = zero;
     }
-    work->unk_08 = 0;
-    work->unk_09 = 0;
+    work->warpPlayerMask = 0;
+    work->warpId = 0;
     return FALSE;
 }

@@ -15,27 +15,27 @@ typedef struct SpWorkPair {
     void *data1;            // 0x0c
     Entity *entity0;        // 0x10
     Entity *entity1;        // 0x14
-    u16 unk_18;
-    u16 unk_1a;
-    u16 unk_1c;
-    u16 unk_1e;
-    s16 unk_20;
-    s16 unk_22;
+    u16 heldKeys;
+    u16 pressedKeys;
+    u16 prevKeysOn;
+    u16 followKeys;
+    s16 targetX;
+    s16 targetY;
     s16 diffX;              // 0x24
     s16 diffY;              // 0x26
     s16 distX;              // 0x28
     s16 distY;              // 0x2a
-    s16 unk_2c;
-    s16 unk_2e;
-    s16 unk_30;
-    s16 unk_32;
-    s16 unk_34;
-    s16 unk_36;
-    u8 unk_38;
+    s16 targetDiffX;
+    s16 targetDiffY;
+    s16 targetDistX;
+    s16 targetDistY;
+    s16 nearRangeX;
+    s16 nearRangeY;
+    u8 moveMode;
     u8 unk_39;
     u8 nearFlag;            // 0x3a
-    u8 unk_3b;
-    u8 unk_3c;
+    u8 logAdded;
+    u8 speedDiffers;
 } SpWorkPair;
 
 // data_0211b298, the rodata block of tuning values, is declared by each user: the partner update must read it as const

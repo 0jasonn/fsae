@@ -29,7 +29,7 @@ typedef struct SubtaskStatusSlot {
 typedef struct SubtaskStatusSprite {
     u16 baseChar;     // 0x00: first character number of the colour
     u16 unk_02;
-    u32 unk_04;
+    u32 cellAnimIndex;
     s32 animStep;     // 0x08: step passed to ResPlayer_AdvanceAndRefresh
     struct NNSG2dCellAnimation *anim; // 0x0c: cell animation of the link marker
 } SubtaskStatusSprite;
@@ -62,7 +62,7 @@ typedef struct ScreenTransfer {
 // symbols. The OAM manager is at 0x00, palette sources are at 0xb0 and 0xd0 (the screen
 // chunks of the second and third background)
 typedef struct ScreenResources {
-    u8 unk_0000[0x1c];
+    u8 oamRing[0x1c];
     u8 objInfo[0x7c - 0x1c];      // 0x001c: OBJInfo (also screenObjInfo)
     ScreenBgSlot bg[4];           // 0x007c: the backgrounds, one BGInfo each (also data_0217a2b8, 2d8, 2f8, 318)
     u8 unk_00fc[0x1e0 - 0xfc];
@@ -103,10 +103,10 @@ typedef struct ScreenResources {
 typedef struct ScreenFlags {
     u8 unk_00[0xe0];
     s32 xBase; // 0xe0: horizontal offset of the status screen
-    s32 unk_e4; // 0xe4: set by subtask_resourceCtrlCallback
+    s32 yBase; // 0xe4: set by subtask_resourceCtrlCallback
     u8 unk_e8[0xf0 - 0xe8];
-    s32 unk_f0; // 0xf0: cleared by update_change_stage
-    s32 unk_f4; // 0xf4: set to the lobby timer by update_change_stage
+    s32 bg3OfsX; // 0xf0: cleared by update_change_stage
+    s32 bg3OfsY; // 0xf4: set to the lobby timer by update_change_stage
 } ScreenFlags;
 
 extern ScreenResources screenResources;

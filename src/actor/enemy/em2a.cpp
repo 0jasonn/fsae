@@ -4,7 +4,7 @@
 #include "actor/object/em2a_core.h"
 #include "engine/local_player_index.h"
 
-// Actor em2a: em02_div, func_02030ae4, Em2a, em2a_init, em2a_demowait, em2a_jumpmove2, em2a_move2land, em2a_move,
+// Actor em2a: em02_div, em2a_setPlayerState, Em2a, em2a_init, em2a_demowait, em2a_jumpmove2, em2a_move2land, em2a_move,
 // em2a_move3, em2a_move3wait, em2a_boyon, em2a_buttobi, em2a_buttobiwait, em2a_ice, em2a_coreapperwait,
 // em2a_coreapper, em2a_coredemomove, em2a_corewait, em2a_coremove, em2a_biribiri, em2a_core, em2a_shadowinit,
 // shadowmoveset, em2a_shadowmove, coreSync, coreSet, shadowSet, nearplcheck, jumpefectSet, bigjumpinit, lifeset,
@@ -41,7 +41,8 @@ void em02_div(Entity *e) {
     PutObjWork(e);
 }
 
-void func_02030ae4(int index) {
+// The name em2a_setPlayerState is provisional.
+void em2a_setPlayerState(int index) {
     playerWork[index].state = 6;
     playerWork[index].stateTimer = 1;
     PlayerData *other = NULL;
@@ -186,7 +187,7 @@ void em2a_demowait(Entity *e) {
     }
     switch (e->contactFlags & 0x7f) {
         case 0x10:
-            func_02030ae4(e->contactedEntity->type);
+            em2a_setPlayerState(e->contactedEntity->type);
         case 4:
         case 8:
         case 0xc:
@@ -461,7 +462,7 @@ void em2a_ice(Entity *e) {
     if (e->contactFlags & 0x80) {
         switch (e->contactFlags & 0x7f) {
             case 0x10:
-                func_02030ae4(e->contactedEntity->type);
+                em2a_setPlayerState(e->contactedEntity->type);
             case 4:
             case 8:
             case 0xc:

@@ -26,7 +26,7 @@ typedef struct ObjCharEntry {
     /* 20 */ u32 mappingBits;
 } ObjCharEntry;
 
-// func_020c3b94(void *data, s32 vramOffset, s32 target, s32 *entry) is declared in engine/functions.h: data is an ObjCharData,
+// ObjChar_Load(void *data, s32 vramOffset, s32 target, s32 *entry) is declared in engine/functions.h: data is an ObjCharData,
 // entry an ObjCharEntry; target 0 = texture, 1 = main OBJ, 2 = sub OBJ.
 
 #endif

@@ -10,7 +10,7 @@ static inline s32 ClampLog2(s32 cells) {
 
 // The canvas is split into an area of whole blocks and, to its right and below it, strips too narrow for the
 // block shape. Each strip is handled by another pass with the block shape that fits it.
-u32 func_020c5180(u32 cellX, u32 cellY, u32 widthCells, u32 heightCells, u32 shiftX, u32 shiftY) {
+u32 CharCanvas_GetCharIndex1D(u32 cellX, u32 cellY, u32 widthCells, u32 heightCells, u32 shiftX, u32 shiftY) {
     u32 fullHeight;
     u32 fullWidth;
     u32 offset = 0;

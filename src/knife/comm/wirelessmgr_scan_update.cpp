@@ -5,7 +5,7 @@
 #include "knife/comm/wireless_scan.h"
 
 // Knife::Comm::WirelessManager::update_scan() (0x02092ad8): state 5 (scanning). Unless a scan call is pending (timer 1) it
-// takes the largest field_c8 of the 16 parent entries, then either ends the scan (when requestEndScan set the flag; state 6)
+// takes the largest linkLevel of the 16 parent entries, then either ends the scan (when requestEndScan set the flag; state 6)
 // or starts the next one with WM_StartScanEx (state 5, timer 1). A failing call resets the manager.
 void Knife_Comm_WirelessManager_update_scan(void *self) {
     WirelessManagerWork *wm = (WirelessManagerWork *)self;
@@ -17,8 +17,8 @@ void Knife_Comm_WirelessManager_update_scan(void *self) {
     }
     wm->maxLevel = i = 0;
     for (; i < 16; i++) {
-        if (wm->maxLevel < wm->parents[i].field_c8) {
-            wm->maxLevel = wm->parents[i].field_c8;
+        if (wm->maxLevel < wm->parents[i].linkLevel) {
+            wm->maxLevel = wm->parents[i].linkLevel;
         }
     }
     i = 0;

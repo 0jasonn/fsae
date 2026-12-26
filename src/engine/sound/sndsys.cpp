@@ -10,11 +10,11 @@
 
 extern "C" {
 void SndSys_ExitStopTimer(void);
-void func_020bfa68(void);
+void SndVoice_InitAll(void);
 void SndChannel_Reset(void);
 void SndVoice_UpdateList(void);
 void SndSys_ClearWords(void);
-void func_020c02d0(void);
+void SndCapture_Update(void);
 void SndTrack_UpdateAll(void);
 }
 void Menu_ForwardBf40c(s32 a, s32 b, s32 c, s32 d); // C++, src/game/menu_16.cpp
@@ -53,7 +53,7 @@ void SndSys_Init(void) {
     PM_AppendPostExitCallback(data_02181984);
     SndChannel_Reset();
     SndSys_ClearWords();
-    func_020bfa68();
+    SndVoice_InitAll();
     data_02181964.status = -1;
     data_02181964.initialized = 1;
 }
@@ -65,7 +65,7 @@ void SndSys_Shutdown(void) {
     while (SND_RecvCommandReply(0) != 0) {
     }
     SndVoice_UpdateList();
-    func_020c02d0();
+    SndCapture_Update();
     SndTrack_UpdateAll();
     SND_FlushCommand(0);
 }

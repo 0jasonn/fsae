@@ -21,8 +21,8 @@ void Knife_Message_selectionDialog_dispMessage(void *dialog) {
         info.widthPx = self->unk_70 << 3;
     }
     app = (u8 *)KnifeApp_getInstance();
-    func_020a1100(app + 0x80, 2);
-    func_020a1108(app + 0x80, 0x10);
+    Knife_Message_TextRender_setOffsetY(app + 0x80, 2);
+    Knife_Message_TextRender_setLineHeight(app + 0x80, 0x10);
     Knife_Message_TextRender_setupCanvas((KnifeTextRender *)(app + 0x80), &info, self->unk_64);
     Knife_Message_TextRender_clearCanvas(app + 0x80, self->unk_78);
     KnifeApp_MessageRequest(KnifeApp_getInstance(), self->unk_64, info.appWork, app + 0x80, 0);

@@ -5,7 +5,7 @@
 #include "engine/sound/sndrecord.h"
 
 extern "C" {
-void func_020c0058(void);
+void SndVoicePool_DisposeHeap(void);
 extern u8 data_02184304[]; // slot table, 0x24 bytes per slot
 }
 
@@ -18,13 +18,13 @@ typedef struct SndStartEntry {
     /* 14 */ u8 unk_14[4];
 } SndStartEntry;
 
-// SndSys_StartSlot: creates an entry (callback func_020c0058), fills in the slot index, takes a handle from
+// SndSys_StartSlot: creates an entry (callback SndVoicePool_DisposeHeap), fills in the slot index, takes a handle from
 // SndHeap_CreateRecord and registers the entry in slot slotIndex of data_02184304. Returns 1 on success, 0 otherwise.
 s32 SndSys_StartSlot(s32 slotIndex, void *record, u32 size) {
     SndStartEntry *entry;
     void *handle;
 
-    entry = (SndStartEntry *)NNS_SndHeapAlloc(record, size + 0x14, (void *)func_020c0058, 0, 0);
+    entry = (SndStartEntry *)NNS_SndHeapAlloc(record, size + 0x14, (void *)SndVoicePool_DisposeHeap, 0, 0);
     if (entry == 0) {
         return 0;
     }

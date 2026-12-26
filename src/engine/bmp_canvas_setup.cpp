@@ -23,7 +23,8 @@ struct CanvasInfoView {
     u8 unknown20;
 };
 
-extern "C" void func_020b6f4c(CanvasOwnerView *owner, void *accessor, NNSG2dCharCanvas *canvas, const CanvasInfoView *info) {
+// The name TextBox_initCanvas is provisional.
+extern "C" void TextBox_initCanvas(CanvasOwnerView *owner, void *accessor, NNSG2dCharCanvas *canvas, const CanvasInfoView *info) {
     BmpCanvas_Init(canvas, info->pixels, info->width, info->height, 0x10, &info->clip);
     void *entry = Level_getEntry((void *)info, owner->level);
     TCLi_InitAccessor(accessor, (u32)canvas, (u32)entry, owner->y, owner->x);

@@ -10,7 +10,7 @@
 s32 RingBuf_Printf(const char *fmt, ...) {
     s32 result;
 
-    if (func_020083d0(data_020df628, -1) >= 0) {
+    if (fwide(data_020df628, -1) >= 0) {
         return -1;
     }
     if (OS_TryLockMutex(&data_02127420.mutex) == 0) {
@@ -25,7 +25,7 @@ s32 RingBuf_Printf(const char *fmt, ...) {
             Task_LockDepth[3] = 1;
         }
     }
-    result = func_02007638((void *)Sub_CallChecked, data_020df628, (const u8 *)fmt, (u8 *)(((u32)&fmt) & ~3) + 4, 0);
+    result = __pformatter((void *)Sub_CallChecked, data_020df628, (const u8 *)fmt, (u8 *)(((u32)&fmt) & ~3) + 4, 0);
     Task_LockDepth[3] -= 1;
     if (Task_LockDepth[3] == 0) {
         OS_UnlockMutex(&data_02127420.mutex);
