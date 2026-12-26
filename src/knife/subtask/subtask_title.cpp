@@ -10,7 +10,6 @@
 // subtask title and push start functions, 0x0209c6c0 to 0x0209c88c.
 
 extern u8 data_0217c23c[];
-extern u8 data_0217a258[];
 
 // subTask_empty_0 (0x0209c6c0): empty function, a table entry
 void subTask_empty_0(void) {
@@ -31,7 +30,7 @@ void subTask_nop(void) {
 void subTask_title_init(void) {
     u8 *app;
 
-    *(s32 *)(((u8 *)&data_0217a23c) + 0xfc) = 0;
+    *(s32 *)(((u8 *)&screenResources) + 0xfc) = 0;
     subTask_init_vram(0);
     subTask_init_bg3(12, 13, 14);
     subTask_setupBuffer(0);
@@ -51,11 +50,11 @@ void subTask_title_end(void) {
 
 // subTask_title() (0x0209c770): counts up to 0x5a, then moves to subtask 2
 void subTask_title(void) {
-    s32 timer = *(s32 *)(((u8 *)&data_0217a23c) + 0xfc);
+    s32 timer = *(s32 *)(((u8 *)&screenResources) + 0xfc);
 
     if (timer <= 0x5a) {
         timer++;
-        *(s32 *)(((u8 *)&data_0217a23c) + 0xfc) = timer;
+        *(s32 *)(((u8 *)&screenResources) + 0xfc) = timer;
         return;
     }
     func_020827a8(2);
@@ -66,7 +65,7 @@ void subTask_push_start_init(void) {
     u8 *work;
     u8 *app;
 
-    work = *(u8 **)(((u8 *)&data_0217d23c) + 0x10c);
+    work = *(u8 **)(((u8 *)&screenFlags) + 0x10c);
     *(s32 *)(work + 0x51c) = 0;
     subTask_init_vram(0);
     subTask_init_bg3(15, 16, 17);
@@ -91,5 +90,5 @@ void subTask_push_start_end(void) {
     for (i = 0; i < 4; i++) {
         subTask_free_slot(i);
     }
-    subTask_free_objinfo((OBJInfo *)data_0217a258);
+    subTask_free_objinfo((OBJInfo *)screenObjInfo);
 }

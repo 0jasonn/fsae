@@ -18,7 +18,7 @@ s32 i_preprocManual(void) {
     GX_DispOff();
     *(volatile u32 *)0x04001000 &= ~0x10000;
     data_0212c524 = 0;
-    *(u32 *)(((u8 *)&data_0217d23c) + 0xf8) = 0;
+    *(u32 *)(((u8 *)&screenFlags) + 0xf8) = 0;
     GXx_SetMasterBrightness_((void *)0x0400006c, 0);
     GXx_SetMasterBrightness_((void *)0x0400106c, 0);
     OS_SetIrqFunction(1, i_VBlankIntr_OnManual);

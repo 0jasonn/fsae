@@ -84,7 +84,7 @@ void groupSelectUIView::addRoomPane(const u8 *id, const u16 *name, u32 nameBytes
 
 // The object that shows a room
 static inline UIObject *RoomInfo_getObject(const groupSelectUIView::RoomInfo *room) {
-    return &data_0217eb2c[room->uiIndex];
+    return &fileSelUIObjects[room->uiIndex];
 }
 
 // Puts the object at a position (20.12 fixed point)

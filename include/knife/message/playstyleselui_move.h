@@ -3,7 +3,7 @@
 
 // playStyleSelUIView move functions (0x020aad08 to 0x020ab098, src/wip/E/playstyleselui_move.cpp). Each one sets the
 // durationFP and start position of the five UIObjects of the play style list (data_0217f1b4, data_0217f20c,
-// data_0217f264, data_0217f2bc and data_0217f314, stride 0x58 inside the file select controller block data_0217e6f0)
+// data_0217f264, data_0217f2bc and fileSelListPanel, stride 0x58 inside the file select controller block fileSelCtrl)
 // and starts their move with UIObject_movePos.
 
 #include "ui/playstyleselui.h"

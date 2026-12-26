@@ -6,7 +6,7 @@
 #include "engine/screen_globals.h"
 
 // Read-modify-write of a sub screen BG control register. The old value goes through a local, which the matched code
-// needs: with a single expression the address of data_0217d23c is materialised one statement later.
+// needs: with a single expression the address of screenFlags is materialised one statement later.
 static inline void setBgControl(volatile u16 *reg, int bits) {
     u16 old = *reg;
     *reg = (old & 0x43) | bits; // keeps the priority and mosaic bits
@@ -35,8 +35,8 @@ void fileSelUIViewCtrl_initVram(FileSelUIViewCtrl *self) {
     setBgPriority((volatile u16 *)0x0400100a, 1);
     setBgPriority((volatile u16 *)0x0400100c, 2);
     setBgPriority((volatile u16 *)0x0400100e, 3);
-    *(u32 *)((u8 *)&data_0217d23c + 0xfc) = 4;
-    *(u32 *)((u8 *)&data_0217d23c + 0x100) = 8;
-    *(u32 *)((u8 *)&data_0217d23c + 0x104) = 0xa;
-    *(u32 *)((u8 *)&data_0217d23c + 0x108) = 6;
+    *(u32 *)((u8 *)&screenFlags + 0xfc) = 4;
+    *(u32 *)((u8 *)&screenFlags + 0x100) = 8;
+    *(u32 *)((u8 *)&screenFlags + 0x104) = 0xa;
+    *(u32 *)((u8 *)&screenFlags + 0x108) = 6;
 }

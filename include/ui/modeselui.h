@@ -9,6 +9,7 @@
 #include "game/setbg.h"
 #include "ui/widget/uiobject.h"
 #include "knife/subtask/subtask_work.h"
+#include "ui/view_motion.h"
 
 // Six UIObject / OAM indices of the mode select screen (three pairs)
 typedef struct ModeSelIndexTable {
@@ -36,10 +37,8 @@ extern const s32 data_020de914[][2];          // x of the cursor for each copy t
 extern const s32 data_020de918[][2];          // y of the cursor for each copy target (same stride as data_020de914)
 extern const ModeSelIndexTable data_020de7c0; // label UIObject pairs
 extern const ModeSelPoint data_020de85c;      // off screen position of the two title objects
-extern const s32 data_020de848;               // frames of a move (20)
 extern const ModeSelPoint data_020de8fc[];    // targets of the first three label objects
 extern const ModeSelPoint data_020de92c[3];   // targets of the other label objects
-extern UIObject data_0217eb2c[];              // UIObjects of the file select controller
 extern const ModeSelPoint data_020de86c[2];   // cursor position of the yes and no choices of the remove screen
 extern const ModeSelPoint data_020de8bc[2];   // target of the yes and no rows of the remove screen
 extern UIObject data_0217ec34;                    // uiObjects[3], the cursor
@@ -51,7 +50,7 @@ extern s32 data_0217fea0;                     // data_0217fe6c.pos.y, reached th
 extern UIObject data_0217fe6c;
 extern UIObject data_0217eef4;
 
-// Work block of the subtask screens (pointer at data_0217d348): the BG screen buffer at 0x934
+// Work block of the subtask screens (pointer at subTaskWork): the BG screen buffer at 0x934
 typedef struct ModeSelWork {
     u8 unk_00[0x934];
     u8 *bgBuffer; // 0x934

@@ -86,8 +86,8 @@ u16 nameEntryUIView_getSelectedText(void *self) {
 
 // nameEntryUIView::moveOut (0x020ae968): slides the two title objects, the list and the panel off the screen
 void nameEntryUIView_moveOut(void *self) {
-    UIObject_movePos(&data_0217fe14, (data_020de85c.x - 0x100) << 12, data_020de85c.y << 12, data_020de838, ANIMATION_CURVE_EASE_IN);
-    UIObject_movePos(&data_0217fe6c, (data_020de85c.x - 0x100) << 12, data_020de85c.y << 12, data_020de838, ANIMATION_CURVE_EASE_IN);
-    UIObject_movePos(&data_0217f36c, data_020de864[0] << 12, (data_020de864[1] - 0x20) << 12, data_020de838, ANIMATION_CURVE_EASE_IN);
-    UIObject_movePos(&data_0217f314, sListPanelPos[0] << 12, (sListPanelPos[1] + data_020de840) << 12, data_020de83c, ANIMATION_CURVE_EASE_IN);
+    UIObject_movePos(&data_0217fe14, (data_020de85c.x - 0x100) << 12, data_020de85c.y << 12, sViewMoveFrames, ANIMATION_CURVE_EASE_IN);
+    UIObject_movePos(&data_0217fe6c, (data_020de85c.x - 0x100) << 12, data_020de85c.y << 12, sViewMoveFrames, ANIMATION_CURVE_EASE_IN);
+    UIObject_movePos(&data_0217f36c, sTopPanelPos[0] << 12, (sTopPanelPos[1] - 0x20) << 12, sViewMoveFrames, ANIMATION_CURVE_EASE_IN);
+    UIObject_movePos(&fileSelListPanel, sListPanelPos[0] << 12, (sListPanelPos[1] + sListPanelHiddenY) << 12, sPanelMoveFrames, ANIMATION_CURVE_EASE_IN);
 }

@@ -2,6 +2,7 @@
 #include "ui/nameentryui.h"
 #include "global.h"
 #include "types.h"
+#include "ui/shared_menu_state.h"
 
 // Functions in this file (provisional name for a func_ address):
 //   nameEntryUIView_clampGroup nameEntryUIView_clampGroup (0x020af380)
@@ -42,7 +43,6 @@ void subtask_dialogDelete(void);
 extern "C" void clearSaveData(s32 a);
 }
 
-extern u8 data_021806f0[];
 #include "engine/multisio_save.h"
 #include "knife/subtask/subtask_dialog.h"
 

@@ -13,7 +13,7 @@ static inline u32 PackOfs(s32 x, s32 y) {
 // Sets up the sub screen for the lobby: clears the work counters, scrolls BG1 and BG2, assigns VRAM banks and
 // configures the four backgrounds.
 void subTask_lobby_init_vram(void) {
-    SubtaskPushStartWork **work = (SubtaskPushStartWork **)&data_0217d348;
+    SubtaskPushStartWork **work = (SubtaskPushStartWork **)&subTaskWork;
     s32 zero = 0;
     s32 *px;
     s32 *py;
@@ -42,8 +42,8 @@ void subTask_lobby_init_vram(void) {
     *(volatile u16 *)0x0400100a = (*(volatile u16 *)0x0400100a & ~3) | 1;
     *(volatile u16 *)0x0400100c = (*(volatile u16 *)0x0400100c & ~3) | 2;
     *(volatile u16 *)0x0400100e = (*(volatile u16 *)0x0400100e & ~3) | 3;
-    *(u32 *)(((u8 *)&data_0217d23c) + 0xfc) = 4;
-    *(u32 *)(((u8 *)&data_0217d23c) + 0x100) = 0x3e;
-    *(u32 *)(((u8 *)&data_0217d23c) + 0x104) = 0xa;
-    *(u32 *)(((u8 *)&data_0217d23c) + 0x108) = 6;
+    *(u32 *)(((u8 *)&screenFlags) + 0xfc) = 4;
+    *(u32 *)(((u8 *)&screenFlags) + 0x100) = 0x3e;
+    *(u32 *)(((u8 *)&screenFlags) + 0x104) = 0xa;
+    *(u32 *)(((u8 *)&screenFlags) + 0x108) = 6;
 }

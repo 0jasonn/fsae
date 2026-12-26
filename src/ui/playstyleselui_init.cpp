@@ -47,11 +47,11 @@ void playStyleSelUIView_viewWillApper(PlayStyleSelUIView *self) {
     s32 isEmpty;
 
     if (*pending != 0) {
-        s8 codeSigned = (s8)(((s8 *)((u8 *)&data_0217d23c))[0xd1] - 3);
+        s8 codeSigned = (s8)(((s8 *)((u8 *)&screenFlags))[0xd1] - 3);
         u8 code = (u8)codeSigned;
 
         if (code <= 1) {
-            basedUIView_push_view(&data_0217e6f0.base, self->secondView);
+            basedUIView_push_view(&fileSelCtrl.base, self->secondView);
             return;
         }
         *pending = 0;

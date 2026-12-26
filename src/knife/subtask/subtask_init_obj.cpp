@@ -4,6 +4,7 @@
 #include "global.h"
 #include "types.h"
 #include "knife/subtask/subtask_init_bg.h"
+#include "engine/screen_globals.h"
 
 // TODO(headers): this declaration of ResChunk_OpenTTLP differs from the shared one; see the header restructure report.
 extern "C" s32 ResChunk_OpenTTLP(void *entry, void *owner);
@@ -19,9 +20,8 @@ extern "C" void Slots_ClearThreeAt8(void *block);
 
 // subTask_init_obj(int, int, int, int) (0x0209c41c): switches the sub display control register (0x04001000) to the
 // subtask layout, then for each of the four slots (c, d, a, b, in that code order) with an index above -1 loads its
-// data block into data_0217a258 and opens the chunk object of its kind. Finally it clears the two slot tables.
+// data block into screenObjInfo and opens the chunk object of its kind. Finally it clears the two slot tables.
 
-extern u8 data_0217a258[];
 extern void *data_0212c55c;
 
 typedef struct SubtaskObjBlock {
@@ -47,7 +47,7 @@ void subTask_init_obj(int a, int b, int c, int d) {
 
     dispcnt = (u32 *)0x04001000;
     *dispcnt = *dispcnt & 0xffcfffef;
-    blk = (SubtaskObjBlock *)data_0217a258;
+    blk = (SubtaskObjBlock *)screenObjInfo;
     if (c > -1) {
         blk->cBase = (void *)((u8 *)data_0212c55c + _get_subtask_data(c));
         size = _get_subtask_data_size(c);

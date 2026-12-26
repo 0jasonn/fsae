@@ -40,16 +40,16 @@ void nameEntryUIView_update(void *self) {
         ((UIObject *)(data_0217f6f0 + 0x6cc))[2].durationFP = 0;
         ((UIObject *)(data_0217f6f0 + 0x6cc))[2].pos.x = (data_020de85c.x - 0x100) << 12;
         ((UIObject *)(data_0217f6f0 + 0x6cc))[2].pos.y = data_020de85c.y << 12;
-        UIObject_movePos(&data_0217fe14, data_020de85c.x << 12, data_020de85c.y << 12, data_020de838, ANIMATION_CURVE_EASE_OUT);
-        UIObject_movePos(&data_0217fe6c, data_020de85c.x << 12, data_020de85c.y << 12, data_020de838, ANIMATION_CURVE_EASE_OUT);
-        data_0217e6f0.uiObjects[24].durationFP = 0;
-        data_0217e6f0.uiObjects[24].pos.x = data_020de864[0] << 12;
-        data_0217e6f0.uiObjects[24].pos.y = (data_020de864[1] - 0x20) << 12;
-        UIObject_movePos(&data_0217f36c, data_020de864[0] << 12, data_020de864[1] << 12, data_020de83c, ANIMATION_CURVE_EASE_OUT);
-        data_0217e6f0.uiObjects[23].durationFP = 0;
-        data_0217e6f0.uiObjects[23].pos.x = sListPanelPos[0] << 12;
-        data_0217e6f0.uiObjects[23].pos.y = (sListPanelPos[1] + data_020de840) << 12;
-        UIObject_movePos(&data_0217f314, sListPanelPos[0] << 12, sListPanelPos[1] << 12, data_020de83c, ANIMATION_CURVE_EASE_OUT);
+        UIObject_movePos(&data_0217fe14, data_020de85c.x << 12, data_020de85c.y << 12, sViewMoveFrames, ANIMATION_CURVE_EASE_OUT);
+        UIObject_movePos(&data_0217fe6c, data_020de85c.x << 12, data_020de85c.y << 12, sViewMoveFrames, ANIMATION_CURVE_EASE_OUT);
+        fileSelCtrl.uiObjects[24].durationFP = 0;
+        fileSelCtrl.uiObjects[24].pos.x = sTopPanelPos[0] << 12;
+        fileSelCtrl.uiObjects[24].pos.y = (sTopPanelPos[1] - 0x20) << 12;
+        UIObject_movePos(&data_0217f36c, sTopPanelPos[0] << 12, sTopPanelPos[1] << 12, sPanelMoveFrames, ANIMATION_CURVE_EASE_OUT);
+        fileSelCtrl.uiObjects[23].durationFP = 0;
+        fileSelCtrl.uiObjects[23].pos.x = sListPanelPos[0] << 12;
+        fileSelCtrl.uiObjects[23].pos.y = (sListPanelPos[1] + sListPanelHiddenY) << 12;
+        UIObject_movePos(&fileSelListPanel, sListPanelPos[0] << 12, sListPanelPos[1] << 12, sPanelMoveFrames, ANIMATION_CURVE_EASE_OUT);
         obj[0x49] = 2;
         break;
     case 2:
@@ -60,7 +60,7 @@ void nameEntryUIView_update(void *self) {
         break;
     case 3:
         if (UIObject_getDurationRatio(&data_0217f36c) == 0x1000) {
-            basedUIView_pop_view(&data_0217e6f0.base);
+            basedUIView_pop_view(&fileSelCtrl.base);
             return;
         }
         break;
@@ -83,12 +83,12 @@ void nameEntryUIView_update(void *self) {
     case 7:
         if (UIObject_getDurationRatio(&data_0217f36c) == 0x1000) {
             data_021806f0[0x53d] = 0;
-            basedUIView_pop_view(&data_0217e6f0.base);
+            basedUIView_pop_view(&fileSelCtrl.base);
         }
         break;
     }
-    fileSelUIViewCtrl_addOamEntry_0ad964(&data_0217e6f0, 0x18);
-    fileSelUIViewCtrl_addOamEntry_0ad964(&data_0217e6f0, 0x17);
+    fileSelUIViewCtrl_addOamEntry_0ad964(&fileSelCtrl, 0x18);
+    fileSelUIViewCtrl_addOamEntry_0ad964(&fileSelCtrl, 0x17);
     cellBufferRef = &data_02180d9c.cells;
     DC_FlushRange(*cellBufferRef + 0x4800, 0x2800);
     subTaskSendBgChar(1, *cellBufferRef + 0x4800, 0x4800, 0x2800);

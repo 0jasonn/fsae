@@ -13,11 +13,11 @@ void groupSelectUIView::writeOamBuffer(RoomInfo *room, s32 index) {
     UIObject *obj;
 
     target = (TextRenderTarget *)Knife_Message_GetRenderTarget(room->paneNo);
-    obj = &data_0217eb2c[room->uiIndex];
+    obj = &fileSelUIObjects[room->uiIndex];
     NNS_G2dArrangeOBJ2DRect(target->cellBase + (target->cellIndex << 3), target->unk_38, target->unk_3c,
                   ((s32 *)data_021263cc)[0] + (obj->pos.x >> 12), ((s32 *)data_021263cc)[1] + (obj->pos.y >> 12), 0, target->unk_2c);
     target = (TextRenderTarget *)Knife_Message_GetRenderTarget(room->paneNo + 1);
-    obj = &data_0217eb2c[room->uiIndex];
+    obj = &fileSelUIObjects[room->uiIndex];
     NNS_G2dArrangeOBJ2DRect(target->cellBase + (target->cellIndex << 3), target->unk_38, target->unk_3c,
                   ((s32 *)data_021263cc)[2] + (obj->pos.x >> 12), ((s32 *)data_021263cc)[3] + (obj->pos.y >> 12), 0, target->unk_2c);
 }
@@ -47,9 +47,9 @@ void groupSelectUIView::removeRoomPane(RoomInfo *room) {
     for (i = found; i < roomCount - 1; i++) {
         moved = rooms[i + 1];
         rooms[i] = moved;
-        data_0217eb2c[moved->uiIndex].durationFP = 0;
-        data_0217eb2c[moved->uiIndex].pos.x = 0x80000;
-        data_0217eb2c[moved->uiIndex].pos.y = (i * 0x28 + 0x30) << 12;
+        fileSelUIObjects[moved->uiIndex].durationFP = 0;
+        fileSelUIObjects[moved->uiIndex].pos.x = 0x80000;
+        fileSelUIObjects[moved->uiIndex].pos.y = (i * 0x28 + 0x30) << 12;
         writeOamBuffer(moved, i);
     }
     roomCount--;

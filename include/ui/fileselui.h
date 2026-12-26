@@ -58,11 +58,11 @@ void fileSelUIViewCtrl_addOamEntry_0ad9a4(FileSelUIViewCtrl *self, const void *e
 void fileSelUIViewCtrl_finalize(FileSelUIViewCtrl *self);
 void UIObject_update(UIObject *self);
 void Knife_Message_setPendingPtr(u32 a);
-extern u8 data_0217a258[];
 void fileSelUIViewCtrl_finalize(FileSelUIViewCtrl *self);
 void Vram_SetBankGroupB(u32 a);
 #include "engine/screen_globals.h"
-extern FileSelUIViewCtrl data_0217e6f0; // the file select controller
+extern FileSelUIViewCtrl fileSelCtrl; // the file select controller
+extern UIObject fileSelUIObjects[]; // = fileSelCtrl.uiObjects
 
 
 // Cell animation resource ids of the 0x33 file select UI objects that follow the first three (rodata data_020de964)

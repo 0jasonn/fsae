@@ -13,10 +13,10 @@ void *subTask_GetNewCellAnimation(s32 *outIndex) {
 
     do {
         // The occupancy array starts 0x2e30 bytes into the subtask work block.
-        if (data_0217a23c.cellDrawn[index] == 0) {
+        if (screenResources.cellDrawn[index] == 0) {
             result += index * 0x58;
             *outIndex = index;
-            data_0217a23c.cellDrawn[index] = 1;
+            screenResources.cellDrawn[index] = 1;
             break;
         }
         index++;

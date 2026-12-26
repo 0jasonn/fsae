@@ -11,7 +11,7 @@
 #include "ui/fileselui_view.h"
 #include "ui/shared_menu_state.h"
 
-#define CTRL (&data_0217e6f0)
+#define CTRL (&fileSelCtrl)
 
 static inline void showObject(UIObject *obj, s32 x, s32 y) {
     obj->unk_02[1] = 1;
@@ -22,11 +22,11 @@ static inline void showObject(UIObject *obj, s32 x, s32 y) {
 
 static inline void finishRemove(ModeSelUIView *self, s32 x, s32 y, s32 duration) {
     self->unk_60 = 0x835;
-    UIObject_movePos(&data_0217f314, x, y, duration, ANIMATION_CURVE_EASE_OUT);
+    UIObject_movePos(&fileSelListPanel, x, y, duration, ANIMATION_CURVE_EASE_OUT);
 }
 
 static inline void setRowVisible(u8 index, u8 visible) {
-    data_0217eb2c[index].unk_02[1] = visible;
+    fileSelUIObjects[index].unk_02[1] = visible;
 }
 
 // modeSelUIView::updateRemove() (0x020aa4ac): the confirmation screen for removing a file (unk_5d is the state,
@@ -42,28 +42,28 @@ s32 modeSelUIView_updateRemove(void *selfPtr) {
     switch (self->unk_5d) {
     case 0:
         for (i = 0; i < 2; i++) {
-            UIObject *obj = &data_0217eb2c[pairs.pair[i][0]];
+            UIObject *obj = &fileSelUIObjects[pairs.pair[i][0]];
             obj->unk_02[1] = 1;
             obj->durationFP = 0;
             obj->pos.x = data_020de8bc[i].x << 12;
             obj->pos.y = (data_020de8bc[i].y + 0x40) << 12;
-            UIObject_movePos(obj, data_020de8bc[i].x << 12, data_020de8bc[i].y << 12, data_020de83c, ANIMATION_CURVE_EASE_OUT);
-            obj = &data_0217eb2c[pairs.pair[i][1]];
+            UIObject_movePos(obj, data_020de8bc[i].x << 12, data_020de8bc[i].y << 12, sPanelMoveFrames, ANIMATION_CURVE_EASE_OUT);
+            obj = &fileSelUIObjects[pairs.pair[i][1]];
             obj->unk_02[1] = 1;
             obj->durationFP = 0;
             obj->pos.x = data_020de8bc[i].x << 12;
             obj->pos.y = (data_020de8bc[i].y + 0x40) << 12;
-            UIObject_movePos(obj, data_020de8bc[i].x << 12, data_020de8bc[i].y << 12, data_020de83c, ANIMATION_CURVE_EASE_OUT);
+            UIObject_movePos(obj, data_020de8bc[i].x << 12, data_020de8bc[i].y << 12, sPanelMoveFrames, ANIMATION_CURVE_EASE_OUT);
         }
-        showObject(&CTRL->uiObjects[31], data_020de864[0], data_020de864[1] + data_020de834);
-        UIObject_movePos(&data_0217f5d4, data_020de864[0] << 12, data_020de864[1] << 12, data_020de83c, ANIMATION_CURVE_EASE_OUT);
-        UIObject_movePos(&data_0217f314, sListPanelPos[0] << 12, sListPanelPos[1] << 12, data_020de83c, ANIMATION_CURVE_EASE_OUT);
+        showObject(&CTRL->uiObjects[31], sTopPanelPos[0], sTopPanelPos[1] + sTopPanelHiddenY);
+        UIObject_movePos(&data_0217f5d4, sTopPanelPos[0] << 12, sTopPanelPos[1] << 12, sPanelMoveFrames, ANIMATION_CURVE_EASE_OUT);
+        UIObject_movePos(&fileSelListPanel, sListPanelPos[0] << 12, sListPanelPos[1] << 12, sPanelMoveFrames, ANIMATION_CURVE_EASE_OUT);
         knife_title_dialogDisp(0x838);
         self->unk_5d = 5;
         self->unk_5b = 0;
         break;
     case 5:
-        if (UIObject_getDurationRatio(&data_0217eb2c[pairs.pair[0][0]]) != 0x1000) {
+        if (UIObject_getDurationRatio(&fileSelUIObjects[pairs.pair[0][0]]) != 0x1000) {
             break;
         }
         switch (keysPressed) {
@@ -131,22 +131,22 @@ s32 modeSelUIView_updateRemove(void *selfPtr) {
         break;
     case 0x14:
         for (u32 m = 0; m < 2; m++) {
-            UIObject_movePos(&data_0217eb2c[pairs.pair[m][0]], data_020de8bc[m].x << 12, (data_020de8bc[m].y + 0x40) << 12,
-                             data_020de844, ANIMATION_CURVE_EASE_IN);
-            UIObject_movePos(&data_0217eb2c[pairs.pair[m][1]], data_020de8bc[m].x << 12, (data_020de8bc[m].y + 0x40) << 12,
-                             data_020de844, ANIMATION_CURVE_EASE_IN);
+            UIObject_movePos(&fileSelUIObjects[pairs.pair[m][0]], data_020de8bc[m].x << 12, (data_020de8bc[m].y + 0x40) << 12,
+                             sPanelLeaveFrames, ANIMATION_CURVE_EASE_IN);
+            UIObject_movePos(&fileSelUIObjects[pairs.pair[m][1]], data_020de8bc[m].x << 12, (data_020de8bc[m].y + 0x40) << 12,
+                             sPanelLeaveFrames, ANIMATION_CURVE_EASE_IN);
         }
-        UIObject_movePos(&data_0217f5d4, data_020de864[0] << 12, (data_020de864[1] + data_020de834) << 12, data_020de844,
+        UIObject_movePos(&data_0217f5d4, sTopPanelPos[0] << 12, (sTopPanelPos[1] + sTopPanelHiddenY) << 12, sPanelLeaveFrames,
                          ANIMATION_CURVE_EASE_IN);
-        UIObject_movePos(&data_0217f314, sListPanelPos[0] << 12, (sListPanelPos[1] + data_020de840) << 12, data_020de844,
+        UIObject_movePos(&fileSelListPanel, sListPanelPos[0] << 12, (sListPanelPos[1] + sListPanelHiddenY) << 12, sPanelLeaveFrames,
                          ANIMATION_CURVE_EASE_IN);
         SoundReq(0x44);
         self->unk_5d = 0x19;
         break;
     case 0x19:
-        if (UIObject_getDurationRatio(&data_0217eb2c[pairs.pair[0][0]]) == 0x1000) {
+        if (UIObject_getDurationRatio(&fileSelUIObjects[pairs.pair[0][0]]) == 0x1000) {
             next = 1;
-            finishRemove(self, sListPanelPos[0] << 12, sListPanelPos[1] << 12, data_020de83c);
+            finishRemove(self, sListPanelPos[0] << 12, sListPanelPos[1] << 12, sPanelMoveFrames);
         }
         break;
     }

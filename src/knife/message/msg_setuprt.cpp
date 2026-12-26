@@ -17,7 +17,7 @@ s32 SetupTextRenderer(const TextRenderSceneInfo *info, Language language, IExTex
     if (!data_0217d594.initialize(info->poolSize)) {
         return 0;
     }
-    data_0217d56c.getter = getter;
+    exTextState.getter = getter;
     data_0217d650.assignOam(oam.main + info->pictMainFirst, info->pictMainCount);
     data_0217d650.setCharInfo(&info->pictMain);
     data_0217d650.clearAllPictogram();
@@ -35,25 +35,25 @@ s32 SetupTextRenderer(const TextRenderSceneInfo *info, Language language, IExTex
     }
     data_0217d594.unk_98 = info->renderer98;
     data_0217d594.unk_9c = info->renderer9c;
-    data_0217d56c.count = info->targetCount;
-    data_0217d56c.targets = (u8 *)func_0208e148(info->targetCount * 0x68);
-    if (data_0217d56c.targets == NULL) {
+    exTextState.count = info->targetCount;
+    exTextState.targets = (u8 *)func_0208e148(info->targetCount * 0x68);
+    if (exTextState.targets == NULL) {
         OS_Terminate();
         Knife_Message_CleanupTextRenderer();
         return 0;
     }
-    for (targetIndex = 0; targetIndex < data_0217d56c.count; targetIndex++) {
-        RenderTarget *target = (RenderTarget *)(data_0217d56c.targets + targetIndex * 0x68);
+    for (targetIndex = 0; targetIndex < exTextState.count; targetIndex++) {
+        RenderTarget *target = (RenderTarget *)(exTextState.targets + targetIndex * 0x68);
         if (target != NULL) {
             Knife_Message_PictogramRenderer_PictogramRenderer(target);
         }
-        if (!i_InitRenderTarget(targetIndex, (RenderTarget *)(data_0217d56c.targets + targetIndex * 0x68), info, language)) {
+        if (!i_InitRenderTarget(targetIndex, (RenderTarget *)(exTextState.targets + targetIndex * 0x68), info, language)) {
             Knife_Message_CleanupTextRenderer();
             return 0;
         }
     }
     data_02124970 = info;
-    data_0217d56c.language = language;
+    exTextState.language = language;
     return 1;
 }
 

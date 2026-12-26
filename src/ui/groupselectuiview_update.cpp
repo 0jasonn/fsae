@@ -9,7 +9,7 @@
 #include "knife/comm/wireless_manager.h"
 #include "knife/comm/comm_parentinfo.h"
 
-#define CTRL (&data_0217e6f0)
+#define CTRL (&fileSelCtrl)
 
 // Whole-pixel accessors of a UIObject position (the position is kept in 20.12 fixed point); inlined by mwcc, which
 // keeps the shift pair instead of folding it into a mask
@@ -162,7 +162,7 @@ void groupSelectUIView::update(void) {
         moveFrames--;
         if (moveFrames == 0) {
             clearRoom();
-            basedUIView_pop_view(&data_0217e6f0.base);
+            basedUIView_pop_view(&fileSelCtrl.base);
             return;
         }
         for (i = 0; i < roomCount; i++) {
@@ -232,13 +232,13 @@ void groupSelectUIView::update(void) {
         if (selectedRoom == j) {
             fileSelUIViewCtrl_addOamEntry_0ad964(CTRL, rooms[j]->uiIndex);
         } else {
-            obj = &data_0217eb2c[rooms[j]->uiIndex];
-            next = &data_0217eb2c[(u8)(rooms[j]->uiIndex + 1)];
+            obj = &fileSelUIObjects[rooms[j]->uiIndex];
+            next = &fileSelUIObjects[(u8)(rooms[j]->uiIndex + 1)];
             posX = uiObjectPixelX(obj);
             posY = uiObjectPixelY(obj);
             next->durationFP = 0;
-            uiObjectSetPixelX(&data_0217eb2c[(u8)(rooms[j]->uiIndex + 1)], posX);
-            uiObjectSetPixelY(&data_0217eb2c[(u8)(rooms[j]->uiIndex + 1)], posY);
+            uiObjectSetPixelX(&fileSelUIObjects[(u8)(rooms[j]->uiIndex + 1)], posX);
+            uiObjectSetPixelY(&fileSelUIObjects[(u8)(rooms[j]->uiIndex + 1)], posY);
             fileSelUIViewCtrl_addOamEntry_0ad964(CTRL, (u8)(rooms[j]->uiIndex + 1));
         }
     }

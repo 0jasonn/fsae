@@ -60,7 +60,7 @@ u32 addOamUiObj(GXOamAttr *oam, u32 size, UIObject *obj) {
         }
     }
     if (count != 0) {
-        OamRing_Push((OamRing *)&data_0217a23c, (const OamRecord *)oam, (s32)count);
+        OamRing_Push((OamRing *)&screenResources, (const OamRecord *)oam, (s32)count);
     }
     return count;
 }

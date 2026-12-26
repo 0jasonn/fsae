@@ -30,7 +30,7 @@ void fileSelUIView_viewDidDisapper(void *a) {
     Knife_Message_CleanupTextRenderer();
 }
 
-// The two tag objects (indices into data_0217eb2c) of each of the three file slots (rodata)
+// The two tag objects (indices into fileSelUIObjects) of each of the three file slots (rodata)
 typedef struct FileTagSlotPairs {
     u8 slot[3][2];
 } FileTagSlotPairs;
@@ -50,7 +50,7 @@ void fileSelUIView_resetFileTagPos(FileSelUIView *self, s32 x, s32 y) {
     u32 i;
 
     for (i = 0; i < 3; i++) {
-        SetPosNow(&data_0217eb2c[pairs.slot[i][0]], (x + data_020de92c[i].x) << 12, (y + data_020de92c[i].y) << 12);
-        SetPosNow(&data_0217eb2c[pairs.slot[i][1]], (x + data_020de92c[i].x) << 12, (y + data_020de92c[i].y) << 12);
+        SetPosNow(&fileSelUIObjects[pairs.slot[i][0]], (x + data_020de92c[i].x) << 12, (y + data_020de92c[i].y) << 12);
+        SetPosNow(&fileSelUIObjects[pairs.slot[i][1]], (x + data_020de92c[i].x) << 12, (y + data_020de92c[i].y) << 12);
     }
 }

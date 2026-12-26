@@ -7,7 +7,7 @@
 #include "sdk/os/os_irq.h"
 #include "knife/subtask/subtask_work.h"
 
-// Work block of the subtask screens (pointer at data_0217d348) as the HBlank raster setup uses it: one s32 scroll offset
+// Work block of the subtask screens (pointer at subTaskWork) as the HBlank raster setup uses it: one s32 scroll offset
 // per scanline (256 of them) at 0x534.
 typedef struct SubtaskRasterWork {
     u8 unk_000[0x534];

@@ -17,7 +17,7 @@
 #include "ui/setuptext.h"
 #include "ui/shared_menu_state.h"
 
-#define CTRL (&data_0217e6f0)
+#define CTRL (&fileSelCtrl)
 
 static inline void setPosNow(UIObject *obj, s32 x, s32 y) {
     obj->durationFP = 0;
@@ -32,7 +32,7 @@ static inline void setPosPoint(UIObject *obj, const ModeSelPoint *point) {
 }
 
 static inline void setRowVisible(u8 index, u8 visible) {
-    data_0217eb2c[index].unk_02[1] = visible;
+    fileSelUIObjects[index].unk_02[1] = visible;
 }
 
 static inline void pushPosY(ModeSelUIView *self, s32 y) {
@@ -54,20 +54,20 @@ s32 modeSelUIView_updateCopy(void *selfPtr) {
         CTRL->uiObjects[30].unk_02[1] = 1;
         setPosPoint(&CTRL->uiObjects[55], &data_020de85c);
         setPosPoint(&CTRL->uiObjects[56], &data_020de85c);
-        setPosNow(&CTRL->uiObjects[30], data_020de864[0] << 12, (data_020de864[1] + data_020de834) << 12);
-        UIObject_movePos(&data_0217f57c, data_020de864[0] << 12, data_020de864[1] << 12,
-                         data_020de83c, ANIMATION_CURVE_EASE_OUT);
-        UIObject_movePos(&data_0217f314, sListPanelPos[0] << 12, sListPanelPos[1] << 12,
-                         data_020de83c, ANIMATION_CURVE_EASE_OUT);
+        setPosNow(&CTRL->uiObjects[30], sTopPanelPos[0] << 12, (sTopPanelPos[1] + sTopPanelHiddenY) << 12);
+        UIObject_movePos(&data_0217f57c, sTopPanelPos[0] << 12, sTopPanelPos[1] << 12,
+                         sPanelMoveFrames, ANIMATION_CURVE_EASE_OUT);
+        UIObject_movePos(&fileSelListPanel, sListPanelPos[0] << 12, sListPanelPos[1] << 12,
+                         sPanelMoveFrames, ANIMATION_CURVE_EASE_OUT);
         self->unk_5b = 0;
         self->fileCount = 3 - fsFileCount();
         for (i = 0, count = 0; i < 3; i++) {
             if (fsFileCheck((u8)i) == 0) {
                 self->fileSlots[count] = i;
-                setPosNow(&data_0217eb2c[rows.ids[i * 2]], data_020de92c[count].x << 12, data_020de92c[count].y << 12);
-                setPosNow(&data_0217eb2c[rows.ids[i * 2 + 1]], data_020de92c[count].x << 12, data_020de92c[count].y << 12);
-                data_0217eb2c[rows.ids[i * 2]].unk_02[1] = 1;
-                data_0217eb2c[rows.ids[i * 2 + 1]].unk_02[1] = 1;
+                setPosNow(&fileSelUIObjects[rows.ids[i * 2]], data_020de92c[count].x << 12, data_020de92c[count].y << 12);
+                setPosNow(&fileSelUIObjects[rows.ids[i * 2 + 1]], data_020de92c[count].x << 12, data_020de92c[count].y << 12);
+                fileSelUIObjects[rows.ids[i * 2]].unk_02[1] = 1;
+                fileSelUIObjects[rows.ids[i * 2 + 1]].unk_02[1] = 1;
                 count++;
             }
         }
@@ -87,10 +87,10 @@ s32 modeSelUIView_updateCopy(void *selfPtr) {
                 break;
             case 2:
                 SoundReq(0x44);
-                UIObject_movePos(&data_0217f57c, data_020de864[0] << 12, (data_020de864[1] + data_020de834) << 12,
-                                 data_020de844, ANIMATION_CURVE_EASE_IN);
-                UIObject_movePos(&data_0217f314, sListPanelPos[0] << 12, (sListPanelPos[1] + data_020de840) << 12,
-                                 data_020de844, ANIMATION_CURVE_EASE_IN);
+                UIObject_movePos(&data_0217f57c, sTopPanelPos[0] << 12, (sTopPanelPos[1] + sTopPanelHiddenY) << 12,
+                                 sPanelLeaveFrames, ANIMATION_CURVE_EASE_IN);
+                UIObject_movePos(&fileSelListPanel, sListPanelPos[0] << 12, (sListPanelPos[1] + sListPanelHiddenY) << 12,
+                                 sPanelLeaveFrames, ANIMATION_CURVE_EASE_IN);
                 for (s32 k = 0; k < 3; k++) {
                     setRowVisible(rows.ids[k * 2], 0);
                     setRowVisible(rows.ids[k * 2 + 1], 0);
@@ -149,8 +149,8 @@ s32 modeSelUIView_updateCopy(void *selfPtr) {
         break;
     case 0xf:
         if (UIObject_getDurationRatio(&data_0217f57c) == 0x1000) {
-            UIObject_movePos(&data_0217f314, sListPanelPos[0] << 12, sListPanelPos[1] << 12,
-                             data_020de83c, ANIMATION_CURVE_EASE_OUT);
+            UIObject_movePos(&fileSelListPanel, sListPanelPos[0] << 12, sListPanelPos[1] << 12,
+                             sPanelMoveFrames, ANIMATION_CURVE_EASE_OUT);
             CTRL->uiObjects[56].pos.y = self->savedPosY[--self->unk_30];
             CTRL->uiObjects[55].pos.y = self->savedPosY[--self->unk_30];
             s32 y = -CTRL->uiObjects[56].pos.y >> 12;

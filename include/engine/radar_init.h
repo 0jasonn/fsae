@@ -28,7 +28,7 @@ typedef struct SubtaskRadarStatus {
     s32 unk_64;      // 0x64: goal y
 } SubtaskRadarStatus;
 
-// Work block of the subtask screens at data_0217d348 as the radar screen uses it
+// Work block of the subtask screens at subTaskWork as the radar screen uses it
 typedef struct SubtaskRadarWork {
     u8 unk_000[0x4b4];
     SubtaskRadarStatus status; // 0x4b4

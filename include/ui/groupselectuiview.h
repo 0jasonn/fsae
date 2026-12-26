@@ -2,7 +2,7 @@
 #define UI_GROUPSELECTUIVIEW_H
 
 // groupSelectUIView: the room list of the multiplayer group select screen. The list has four room slots inside the
-// view (0x20 bytes each, from 0x34). Each room has a UIObject in data_0217eb2c (indexed by RoomInfo::uiIndex) that
+// view (0x20 bytes each, from 0x34). Each room has a UIObject in fileSelUIObjects (indexed by RoomInfo::uiIndex) that
 // slides in and out of the screen with the list.
 //
 // Working copy of include/game/groupselectuiview.h for the implementer F round 16. It adds the members that the
@@ -31,7 +31,7 @@ public:
     // One room slot (0x20 bytes). The first six bytes are the id of the room.
     struct RoomInfo {
         u8 id[6];       // 0x00: id of the room, compared with the arguments of addRoomPane
-        u8 uiIndex;     // 0x06: index of the room's UIObject in data_0217eb2c
+        u8 uiIndex;     // 0x06: index of the room's UIObject in fileSelUIObjects
         u8 paneNo;      // 0x07: text pane of the room (two per room), see getRoomInfoFromTextID
         u8 active;      // 0x08: set when the slot holds a room, cleared by clearRoom
         u8 sortKey;     // 0x09: sort key of the room, largest first in roomSort
@@ -87,10 +87,9 @@ public:
 };
 
 // Group select data (bss). data_0217f6dc is the slide object of the room list (a UIObject, its fields from 0x14 on
-// overlap data_0217f6f0, which the move_in stores address directly). data_0217f314 is the list panel object.
+// overlap data_0217f6f0, which the move_in stores address directly). fileSelListPanel is the list panel object.
 extern u8 data_0217f6dc[];
 extern u8 data_0217f6f0[0x7d4];
-extern UIObject data_0217eb2c[]; // one UIObject per room, stride 0x58
 extern u8 data_021263cc[];       // text table, the pointer at 0x10 is the string of the room not found
 extern u8 data_021263dc[];       // four string pointers for the room names
 extern u8 data_021265e0[];       // Knife::Message::TextRenderSceneInfo of the group select text, message data at +0x48

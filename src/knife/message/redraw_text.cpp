@@ -9,7 +9,7 @@ s32 Knife_Message_RedrawText(s32 index, const s32 *args) {
     u32 textId;
     s32 i;
 
-    if (data_0217d56c.targets == 0) {
+    if (exTextState.targets == 0) {
         return 0;
     }
     if (args != 0) {
@@ -18,13 +18,13 @@ s32 Knife_Message_RedrawText(s32 index, const s32 *args) {
         }
     }
     textId = data_02124970->targets[index].textId;
-    if (Knife_Message_i_IsExText(textId) && data_0217d56c.getter != 0) {
+    if (Knife_Message_i_IsExText(textId) && exTextState.getter != 0) {
         text.clear();
-        if (!data_0217d56c.getter->getText(&text, textId, data_0217d56c.language)) {
+        if (!exTextState.getter->getText(&text, textId, exTextState.language)) {
             return 0;
         }
-        return data_0217d594.renderText((const Knife::Message::RenderTarget *)(data_0217d56c.targets + index * 0x68), &text);
+        return data_0217d594.renderText((const Knife::Message::RenderTarget *)(exTextState.targets + index * 0x68), &text);
     }
-    return data_0217d594.renderText((const Knife::Message::RenderTarget *)(data_0217d56c.targets + index * 0x68), textId,
-                                    data_0217d56c.language);
+    return data_0217d594.renderText((const Knife::Message::RenderTarget *)(exTextState.targets + index * 0x68), textId,
+                                    exTextState.language);
 }

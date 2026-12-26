@@ -51,10 +51,10 @@ void subTask_staffroll_init(void) {
     subTaskSetBG1Offset_reset();
     subTaskSetBG2Offset_reset();
     subTaskSetBG3Offset_reset();
-    *(s32 *)(((u8 *)&data_0217d23c) + 0xfc) = 0;
-    *(s32 *)(((u8 *)&data_0217d23c) + 0x100) = 0;
-    *(s32 *)(((u8 *)&data_0217d23c) + 0x104) = 0x1f;
-    *(s32 *)(((u8 *)&data_0217d23c) + 0x108) = 0x1f;
+    *(s32 *)(((u8 *)&screenFlags) + 0xfc) = 0;
+    *(s32 *)(((u8 *)&screenFlags) + 0x100) = 0;
+    *(s32 *)(((u8 *)&screenFlags) + 0x104) = 0x1f;
+    *(s32 *)(((u8 *)&screenFlags) + 0x108) = 0x1f;
     MI_CpuFill(screen, 0, 0x800);
     DC_FlushRange(screen, 0x800);
     BgScr_CopyBG0(screen, 0, 0x800);
@@ -86,7 +86,7 @@ void subTask_staffroll_init(void) {
     sStaffRollReady = 1;
     sStaffRollFadeStep = 0;
     sStaffRollFade = 0;
-    *(s32 *)(((u8 *)&data_0217d23c) + 0xf8) = 0;
+    *(s32 *)(((u8 *)&screenFlags) + 0xf8) = 0;
     func_02082c54((void *)subtask_resourceCtrlCallback);
 }
 
@@ -133,9 +133,9 @@ extern "C" void subtask_resourceCtrlCallback(void) {
         return;
     }
     i = 0;
-    data_0217d23c.xBase = i;
+    screenFlags.xBase = i;
     packed = sStaffRollScroll >> 8;
-    data_0217d23c.unk_e4 = packed + 0x20;
+    screenFlags.unk_e4 = packed + 0x20;
     if (sStaffRollPending == 0) {
         return;
     }
@@ -179,7 +179,7 @@ void subTask_staffroll(void) {
         if (pos >= 0x40 || pos == 0 || pos <= -0x40) {
             sStaffRollFadeStep = 0;
         }
-        *(s32 *)((u8 *)&data_0217d23c + 0xf8) = pos >> 2;
+        *(s32 *)((u8 *)&screenFlags + 0xf8) = pos >> 2;
     }
     if (sStaffRollReady == 0) {
         return;
@@ -221,7 +221,7 @@ void subTask_staffroll_cutout(void) {
 
     zero = 0;
     sStaffRollFadeStep = zero;
-    *(s32 *)(((u8 *)&data_0217d23c) + 0xf8) = zero - 0x10;
+    *(s32 *)(((u8 *)&screenFlags) + 0xf8) = zero - 0x10;
 }
 #pragma opt_propagation reset
 

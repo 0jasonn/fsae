@@ -35,7 +35,7 @@ extern const UIPos2 data_020df1d8; // second line (object 1)
 extern const UIPos2 data_020df1e0; // end of the slide that takes the two lines off the screen
 extern const u32 data_021271a8;    // frames without input before the opening starts again
 
-// Object at the pointer data_0217d348 (the OAM work block of the game over screen): the frame counter at +0x52c
+// Object at the pointer subTaskWork (the OAM work block of the game over screen): the frame counter at +0x52c
 // and a second counter at +0x530 are cleared on entry to the start subtask.
 
 // BG offset resets (C++ signatures in original_names.tsv)
@@ -49,7 +49,6 @@ void *func_0208e148(u32 size);
 // Calls made by the ending and error subtasks (original signatures in original_names.tsv)
 
 // Function tables of the boot and terminate error screens (indexed by the byte at taskStep)
-extern u8 data_0217a258[];
 extern VoidFunc data_021271cc[];
 extern u8 data_021271d4[]; // message screen block of the save data error screen (its first word is the screen buffer)
 extern VoidFunc data_0212720c[];

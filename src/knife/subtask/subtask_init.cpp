@@ -66,10 +66,10 @@ void subTaskInit_lang(int language) {
 }
 
 // subTaskInit (0x0209bcf4): clears the subtask buffers and the two backdrop colours, sets up the status work block in
-// DTCM (data_0217d348) with its four player entries, loads the common subtask file and then the language data and the
+// DTCM (subTaskWork) with its four player entries, loads the common subtask file and then the language data and the
 // OAM manager
 void subTaskInit(void) {
-    SubtaskStatusWork **workPtr; // data_0217d348 as the pointer to the status work
+    SubtaskStatusWork **workPtr; // subTaskWork as the pointer to the status work
     s32 i;
     u32 size;
     void *file;
@@ -77,15 +77,15 @@ void subTaskInit(void) {
 
     *(u16 *)0x05000000 = 0x7fff;
     *(u16 *)0x05000400 = 0x7fff;
-    MI_CpuFill8(&data_0217a23c, 0, 0x3110);
+    MI_CpuFill8(&screenResources, 0, 0x3110);
     OS_EnableDTCM();
     MI_CpuFill8(data_02fe00a8, 0, 0x948);
-    workPtr = (SubtaskStatusWork **)&data_0217d348;
+    workPtr = (SubtaskStatusWork **)&subTaskWork;
     *workPtr = (SubtaskStatusWork *)data_02fe00a8;
     for (i = 0; i < 4; i++) {
         SUBTASK_PLAYER_WORK *status = &(*workPtr)->status[i];
         status->linkOk = 0;
-        data_0217a23c.linkShown[i] = status->linkOk;
+        screenResources.linkShown[i] = status->linkOk;
         status->flag = i;
         status->bit4 = 0;
         status->bit5 = 0;
@@ -107,7 +107,7 @@ void subTaskInit(void) {
     data_0212c55c = (u8 *)block;
     data_0212c560 = 0;
     subTaskInit_lang(KnifeApp_getCurrentLanguage(KnifeApp_getInstance()));
-    InitOamManager((NNSG2dOamManagerInstance *)&data_0217a23c);
+    InitOamManager((NNSG2dOamManagerInstance *)&screenResources);
     subTaskId = 0x7f;
     func_020827a8(0);
 }

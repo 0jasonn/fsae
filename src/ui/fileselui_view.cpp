@@ -12,7 +12,7 @@
 void fileSelUIView_viewWillApper(FileSelUIView *self) {
     u8 *sendEntry;
 
-    if (((u8 *)&data_0217d23c)[0xd0] != 0) {
+    if (((u8 *)&screenFlags)[0xd0] != 0) {
         ((basedUIView *)self->objB)->enter();
         return;
     }
@@ -23,7 +23,7 @@ void fileSelUIView_viewWillApper(FileSelUIView *self) {
     } else {
         self->value48--;
         self->flag41 = (u8)((u32 *)self->block4c)[self->value48];
-        sendEntry = *(u8 **)(((u8 *)&data_0217a23c) + 0xa8);
+        sendEntry = *(u8 **)(((u8 *)&screenResources) + 0xa8);
         subTaskSendBgChar(1, *(void **)(sendEntry + 0x14), 0, *(u32 *)(sendEntry + 0x10));
     }
     self->flag43 = 1;

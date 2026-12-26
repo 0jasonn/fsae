@@ -3,9 +3,9 @@
 #include "ui/exchange_savedata_api.h"
 #include "knife/message/playstyle_update.h"
 #include "knife/comm/wireless_manager.h"
-#define CTRL (&data_0217e6f0)
+#include "ui/shared_menu_state.h"
+#define CTRL (&fileSelCtrl)
 
-extern u8 data_021806f0[];
 
 // playStyleSelUIView::update() (0x020ab190): state machine of the play style select screen (unk_5e is the state):
 // 0/1 slide in, 2 choose (single player / wireless), 3 pop the view, 4 wait for the wireless link and push the second
@@ -88,12 +88,12 @@ void playStyleSelUIView_update(PlayStyleSelUIView *self) {
         break;
     case 3:
         if (UIObject_getDurationRatio(&data_0217f1b4) == 0x1000) {
-            basedUIView_pop_view(&data_0217e6f0.base);
+            basedUIView_pop_view(&fileSelCtrl.base);
         }
         break;
     case 4:
         if (UIObject_getDurationRatio(&data_0217f1b4) == 0x1000 && wirelessState == 2) {
-            basedUIView_push_view(&data_0217e6f0.base, self->secondView);
+            basedUIView_push_view(&fileSelCtrl.base, self->secondView);
         }
         break;
     case 5:

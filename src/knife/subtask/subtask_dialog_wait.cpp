@@ -2,9 +2,9 @@
 #include "knife/comm/wirelessmanager.h"
 #include "knife/subtask/subtask_dialog.h"
 
-extern u8 data_021806f0[]; // the game state block of the subtask
 #include "engine/multisio_save.h"
 #include "knife/comm/wireless_manager.h"
+#include "ui/shared_menu_state.h"
 
 // subtask_dialogWaitSend (0x020abf5c): status 0 starts the request and waits until the status reaches 2; status 2
 // sends the entry (0x34 bytes at +8); anything else returns 0

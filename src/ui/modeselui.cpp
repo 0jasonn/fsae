@@ -12,8 +12,8 @@
 // modeSelUIView::viewWillApper() (0x020a8ff0): pushes the child view when the lobby flag is set, otherwise resets the
 // cursor and shows the mode select message
 void modeSelUIView_viewWillApper(ModeSelUIView *self) {
-    if (((u8 *)&data_0217d23c)[0xd0] != 0) {
-        basedUIView_push_view(&data_0217e6f0.base, self->child);
+    if (((u8 *)&screenFlags)[0xd0] != 0) {
+        basedUIView_push_view(&fileSelCtrl.base, self->child);
     } else {
         self->unk_5c = 1;
         self->unk_5d = 0;
@@ -56,21 +56,21 @@ s32 modeSelUIView_updateDisapper(void *selfPtr) {
     switch (self->unk_5d) {
     case 0:
         func_020a94a4(self);
-        UIObject_movePos(&data_0217fe14, data_020de85c.x << 12, data_020de85c.y << 12, data_020de848, ANIMATION_CURVE_EASE_IN);
-        UIObject_movePos(&data_0217fe6c, data_020de85c.x << 12, data_020de85c.y << 12, data_020de848, ANIMATION_CURVE_EASE_IN);
+        UIObject_movePos(&data_0217fe14, data_020de85c.x << 12, data_020de85c.y << 12, sViewLeaveFrames, ANIMATION_CURVE_EASE_IN);
+        UIObject_movePos(&data_0217fe6c, data_020de85c.x << 12, data_020de85c.y << 12, sViewLeaveFrames, ANIMATION_CURVE_EASE_IN);
         for (i = 0; i < 3; i++) {
-            UIObject_movePos(&data_0217eb2c[(u8)i], data_020de8fc[i].x << 12, data_020de8fc[i].y << 12, data_020de848, ANIMATION_CURVE_EASE_IN);
-            UIObject_movePos(&data_0217eb2c[labels[i * 2]], data_020de92c[i].x << 12, data_020de92c[i].y << 12, data_020de848, ANIMATION_CURVE_EASE_IN);
-            UIObject_movePos(&data_0217eb2c[labels[i * 2 + 1]], data_020de92c[i].x << 12, data_020de92c[i].y << 12, data_020de848, ANIMATION_CURVE_EASE_IN);
+            UIObject_movePos(&fileSelUIObjects[(u8)i], data_020de8fc[i].x << 12, data_020de8fc[i].y << 12, sViewLeaveFrames, ANIMATION_CURVE_EASE_IN);
+            UIObject_movePos(&fileSelUIObjects[labels[i * 2]], data_020de92c[i].x << 12, data_020de92c[i].y << 12, sViewLeaveFrames, ANIMATION_CURVE_EASE_IN);
+            UIObject_movePos(&fileSelUIObjects[labels[i * 2 + 1]], data_020de92c[i].x << 12, data_020de92c[i].y << 12, sViewLeaveFrames, ANIMATION_CURVE_EASE_IN);
         }
         self->unk_5d++;
         break;
     case 1:
         if (UIObject_getDurationRatio(&data_0217eef4) == 0x1000) {
             for (i = 0; i < 3; i++) {
-                data_0217eb2c[(u8)i].unk_02[1] = 1;
-                data_0217eb2c[labels[i * 2]].unk_02[1] = 1;
-                data_0217eb2c[labels[i * 2 + 1]].unk_02[1] = 1;
+                fileSelUIObjects[(u8)i].unk_02[1] = 1;
+                fileSelUIObjects[labels[i * 2]].unk_02[1] = 1;
+                fileSelUIObjects[labels[i * 2 + 1]].unk_02[1] = 1;
             }
             *((u8 *)self->base.parent + 0x43) = 1;
             basedUIView_pop_view(self->base.parent);
@@ -78,7 +78,7 @@ s32 modeSelUIView_updateDisapper(void *selfPtr) {
         }
         break;
     }
-    ctrl = &data_0217e6f0;
+    ctrl = &fileSelCtrl;
     for (j = 0; j < 3; j++) {
         if ((s8)self->unk_5b == j) {
             fileSelUIViewCtrl_addOamEntry_0ad964(ctrl, oamIds.ids[j * 2]);

@@ -55,24 +55,24 @@ void fileSelUIView_updateFileselScreen(FileSelUIView *self) {
 
     for (u32 slot = 0; slot < 3; slot++) {
         if (fsFileCheck(slot)) {
-            fileSelUIViewCtrl_addOamEntry_0ad964(&data_0217e6f0, slot);
+            fileSelUIViewCtrl_addOamEntry_0ad964(&fileSelCtrl, slot);
         }
     }
     if (self->flag43 == 0) {
         return;
     }
     self->flag43 = 0;
-    MI_CpuCopy8((u8 *)data_0217a23c.bg[1].info.scrChunk + 0xc, (u8 *)data_0217e6f0.unk_26ac, 0x600);
-    MI_CpuCopy8((u8 *)data_0217a23c.bg[2].info.scrChunk + 0xc, (u8 *)data_0217e6f0.unk_26b0, 0x600);
-    data_0217a23c.work->bgBuffer = (u8 *)data_0217e6f0.unk_26ac;
-    buffer = (u8 *)data_0217e6f0.unk_26b0;
+    MI_CpuCopy8((u8 *)screenResources.bg[1].info.scrChunk + 0xc, (u8 *)fileSelCtrl.unk_26ac, 0x600);
+    MI_CpuCopy8((u8 *)screenResources.bg[2].info.scrChunk + 0xc, (u8 *)fileSelCtrl.unk_26b0, 0x600);
+    screenResources.work->bgBuffer = (u8 *)fileSelCtrl.unk_26ac;
+    buffer = (u8 *)fileSelCtrl.unk_26b0;
     for (slot = 0; slot < 3; slot++) {
         MI_CpuFill8(values, 0, sizeof(values));
         if (fsFileCheck(slot)) {
             data_02124bb4[slot].msgId = slot + 0x2328;
             top = slot * 6 + 4;
-            set_bg_char_16_16(data_0217a23c.work->bgBuffer, 0x13, top, 3, 0x78);
-            set_bg_char_8_8(data_0217a23c.work->bgBuffer, 0x15, slot * 6 + 5, 1, 0x55);
+            set_bg_char_16_16(screenResources.work->bgBuffer, 0x13, top, 3, 0x78);
+            set_bg_char_8_8(screenResources.work->bgBuffer, 0x15, slot * 6 + 5, 1, 0x55);
             file = &saveSlots[slot];
             values[0] = file->w18;
             values[1] = file->h06;
@@ -100,7 +100,7 @@ void fileSelUIView_updateFileselScreen(FileSelUIView *self) {
             if ((file->b05 >> 4) & 3) {
                 values[9] = (file->b05 >> 4) & 3;
             }
-            bgBuffer = data_0217a23c.work->bgBuffer;
+            bgBuffer = screenResources.work->bgBuffer;
             for (u32 column = 0; column < 10; column++) {
                 table.entry[column].draw(table.entry[column].x, table.entry[column].y + slot * 6, values[column],
                                          bgBuffer);
@@ -120,7 +120,7 @@ void fileSelUIView_updateFileselScreen(FileSelUIView *self) {
             set_bg_pal_xywh(buffer, 2, top, 0x1c, 4, 4);
         } else if (self->base.viewStack[self->base.stackIndex]->unk_04 == 1) {
             set_bg_NULL_xywh(buffer, 2, slot * 6 + 4, 0x1c, 4);
-            set_bg_NULL_xywh(data_0217a23c.work->bgBuffer, 2, slot * 6 + 4, 0x1c, 4);
+            set_bg_NULL_xywh(screenResources.work->bgBuffer, 2, slot * 6 + 4, 0x1c, 4);
         } else {
             set_bg_pal_xywh(buffer, 2, top, 0x1c, 4, 3);
         }
@@ -128,10 +128,10 @@ void fileSelUIView_updateFileselScreen(FileSelUIView *self) {
             subtask_redraw_text(slot);
         }
     }
-    DC_FlushRange(data_0217a23c.work->bgBuffer, 0x600);
+    DC_FlushRange(screenResources.work->bgBuffer, 0x600);
     DC_FlushRange(buffer, 0x600);
-    subTaskSendScr(1, data_0217a23c.work->bgBuffer, 0, 0x600);
+    subTaskSendScr(1, screenResources.work->bgBuffer, 0, 0x600);
     subTaskSendScr(2, buffer, 0, 0x600);
-    DC_FlushRange((u8 *)data_0217e6f0.unk_26b4 + 0x6400, 0xa80);
-    subTaskSendBgChar(1, (u8 *)data_0217e6f0.unk_26b4 + 0x6400, 0x6400, 0xa80);
+    DC_FlushRange((u8 *)fileSelCtrl.unk_26b4 + 0x6400, 0xa80);
+    subTaskSendBgChar(1, (u8 *)fileSelCtrl.unk_26b4 + 0x6400, 0x6400, 0xa80);
 }

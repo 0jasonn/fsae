@@ -8,7 +8,6 @@
 //   subTask_radar_end (0x020a6f98)
 
 #include "engine/frame_counter.h"
-extern u8 data_0217a258[];
 
 // subTask_radar_end() (0x020a6f98): frees the four radar slots and the OBJInfo, and starts the fade out when the
 // game-state flags are clear
@@ -18,7 +17,7 @@ void subTask_radar_end(void) {
     for (i = 0; i < 4; i++) {
         subTask_free_slot(i);
     }
-    subTask_free_objinfo((OBJInfo *)data_0217a258);
+    subTask_free_objinfo((OBJInfo *)screenObjInfo);
     if (gameState.unk_8c == 0 && frameCounter.pauseRequest == 0) {
         eff_fade_out_init(0x1000);
     }

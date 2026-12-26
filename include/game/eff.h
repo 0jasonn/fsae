@@ -11,10 +11,10 @@ typedef struct EffWork {
     s32 speed;   // 0x0c: added to level every frame
 } EffWork;
 
-// Fixed point level word stored by the fade effects (level >> 12) and the state word in data_0217d23c + 0xf8.
+// Fixed point level word stored by the fade effects (level >> 12) and the state word in screenFlags + 0xf8.
 extern s32 data_0217d18c;
 extern u8 data_0217d190[];
-extern u8 data_0217c23c[0x1000]; // work area up to data_0217d23c (read up to the word at +0xfe0)
+extern u8 data_0217c23c[0x1000]; // work area up to screenFlags (read up to the word at +0xfe0)
 #include "engine/screen_globals.h"
 extern s32 data_0217d334;
 

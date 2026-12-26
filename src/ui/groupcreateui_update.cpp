@@ -5,7 +5,7 @@
 #include "knife/subtask/subtask_dialog.h"
 #include "ui/widget/baseduiview.h"
 
-#define CTRL (&data_0217e6f0)
+#define CTRL (&fileSelCtrl)
 
 // groupCreateUIView_update (0x020abb58): the per-frame state machine of the group creation view (unk_5f is the
 // state, unk_5e the cursor, unk_5c the wait timer of the error dialog)
@@ -80,7 +80,7 @@ void groupCreateUIView_update(GroupCreateUIView *self) {
     case 3:
         if (UIObject_getDurationRatio(&data_0217f41c) == 0x1000) {
             if (wirelessState == 0) {
-                basedUIView_pop_view(&data_0217e6f0.base);
+                basedUIView_pop_view(&fileSelCtrl.base);
             } else if (wirelessState != 3) {
                 Knife_Comm_WirelessManager_turnOff(manager);
             }
@@ -102,7 +102,7 @@ void groupCreateUIView_update(GroupCreateUIView *self) {
     case 6:
         if (UIObject_getDurationRatio(&data_0217f41c) == 0x1000) {
             self->entries[self->entryCount++] = 1;
-            basedUIView_push_view(&data_0217e6f0.base, self->secondView);
+            basedUIView_push_view(&fileSelCtrl.base, self->secondView);
         }
         break;
     case 7:

@@ -14,7 +14,7 @@ void modeSelUIView_updateCopyFileselScreen(ModeSelUIView *self) {
     u32 count;
     u32 column;
     s32 drawn;
-    ModeSelWork **work = (ModeSelWork **)&data_0217d348;
+    ModeSelWork **work = (ModeSelWork **)&subTaskWork;
     ScreenResources *resources;
     u8 **bg1Ref;
     u8 **bg2Ref;
@@ -23,7 +23,7 @@ void modeSelUIView_updateCopyFileselScreen(ModeSelUIView *self) {
         return;
     }
     self->unk_5f = 0;
-    resources = &data_0217a23c;
+    resources = &screenResources;
     bg1Ref = (u8 **)&data_02180d9c.bg1;
     bg2Ref = &data_02180da0;
     // palette sources of the two screens (ScreenResources + 0xb0 and + 0xd0), after their 0xc byte headers

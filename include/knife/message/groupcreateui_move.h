@@ -4,7 +4,7 @@
 // groupCreateUIView move functions (0x020ab6d0 to 0x020aba60, src/wip/E/groupcreateui_move.cpp). Same shape as the
 // playStyleSelUIView moves (playstyleselui_move.h): durationFP and the start position of four UIObjects of the
 // file select controller block (uiObjects[26] to [29], data_0217f41c, data_0217f474, data_0217f4cc, data_0217f524)
-// and the shared list object data_0217f314 (uiObjects[23]).
+// and the shared list object fileSelListPanel (uiObjects[23]).
 
 #include "engine/functions.h"
 #include "ui/fileselui.h"

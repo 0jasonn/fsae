@@ -12,7 +12,7 @@
 // Functions in this file (plain names from the debug build, C linkage):
 //   draw_radar_player_pos (0x020a6a50), draw_radar_goal_pos (0x020a6cc0)
 
-// Work block at data_0217d348 (the subtask screen work): the radar OAM buffer at +0x3e0 and its entry count at +0x460.
+// Work block at subTaskWork (the subtask screen work): the radar OAM buffer at +0x3e0 and its entry count at +0x460.
 typedef struct RadarWork {
     u8 unk_000[0x3e0];
     u8 oamBuf[0x80];   // 0x3e0: attribute entries written by subtask_draw_oam
@@ -28,7 +28,7 @@ static inline void GetSize(GXOamShape shape, u16 &width, u16 &height) {
     height = ObjH(shape);
 }
 static inline void PushOam(RadarWork **work, s32 count) {
-    OamRing_Push((OamRing *)&data_0217a23c, (const OamRecord *)((*work)->oamBuf), (u16)count);
+    OamRing_Push((OamRing *)&screenResources, (const OamRecord *)((*work)->oamBuf), (u16)count);
     (*work)->oamCount += count;
 }
 // Coordinate of the edge of a sprite centred on center
@@ -53,13 +53,13 @@ void draw_radar_player_pos(s32 player, s32 x, s32 y, s32 slot, bool isLocal) {
     rec = &comWork.recv[player];
     color = rec->bits.b0;
     if (slot >= 0) {
-        ringWork = (RadarWork **)&data_0217d348;
+        ringWork = (RadarWork **)&subTaskWork;
         shape = (GXOamShape)0x80000000;
         GetSize(shape, width, height);
         count = subtask_draw_oam(x + 0x38 - ((u32)width >> 1), y + 0x10 - ((u32)height >> 1), (slot / 6 % 4) * 4 + 0x40, 1, shape, (GXOamAttr *)((*ringWork)->oamBuf));
         PushOam(ringWork, count);
     }
-    work = (RadarWork **)&data_0217d348;
+    work = (RadarWork **)&subTaskWork;
     {
         shape = (GXOamShape)0;
         GetSize(shape, width, height);
@@ -93,7 +93,7 @@ void draw_radar_goal_pos(s32 x, s32 y) {
     width = data_020df054[(shape & 0xc000) >> 14][(shape & 0xc0000000) >> 30];
     height = data_020df03c[(shape & 0xc000) >> 14][(shape & 0xc0000000) >> 30];
     count = subtask_draw_oam(x + 0x38 - ((u32)width >> 1), y + 0x10 - ((u32)height >> 1), 0x24, shape, shape,
-                             (GXOamAttr *)(data_0217d348 + 0x3e0));
-    OamRing_Push((OamRing *)&data_0217a23c, (const OamRecord *)(data_0217d348 + 0x3e0), (u16)count);
-    ((RadarWork *)data_0217d348)->oamCount += count;
+                             (GXOamAttr *)(subTaskWork + 0x3e0));
+    OamRing_Push((OamRing *)&screenResources, (const OamRecord *)(subTaskWork + 0x3e0), (u16)count);
+    ((RadarWork *)subTaskWork)->oamCount += count;
 }

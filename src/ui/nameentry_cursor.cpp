@@ -9,7 +9,7 @@
 #include "ui/view_construction.h"
 #include "ui/view_motion.h"
 
-#define NAME_CTRL (&data_0217e6f0)
+#define NAME_CTRL (&fileSelCtrl)
 
 // nameEntryUIView_updateCursor (0x020aea40): the key handling of the name entry screen. Moves the cursor over the
 // character grid (5 rows by 13 columns) and the buttons of the bottom row, handles A, B, SELECT, L and R, then moves
@@ -144,13 +144,13 @@ void nameEntryUIView_updateCursor(void *selfPtr) {
                 self->row = 4;
             }
         }
-        if (UIObject_getDurationRatio(&data_0217f314) == 0x1000) {
+        if (UIObject_getDurationRatio(&fileSelListPanel) == 0x1000) {
             if (self->nameLength == 0) {
-                UIObject_movePos(&data_0217f314, sListPanelPos[0] << 12, sListPanelPos[1] << 12, data_020de83c,
+                UIObject_movePos(&fileSelListPanel, sListPanelPos[0] << 12, sListPanelPos[1] << 12, sPanelMoveFrames,
                                  ANIMATION_CURVE_EASE_OUT);
             } else {
-                UIObject_movePos(&data_0217f314, sListPanelPos[0] << 12,
-                                 (sListPanelPos[1] + data_020de840) << 12, data_020de83c, ANIMATION_CURVE_EASE_IN);
+                UIObject_movePos(&fileSelListPanel, sListPanelPos[0] << 12,
+                                 (sListPanelPos[1] + sListPanelHiddenY) << 12, sPanelMoveFrames, ANIMATION_CURVE_EASE_IN);
             }
         }
     }
@@ -164,7 +164,7 @@ void nameEntryUIView_updateCursor(void *selfPtr) {
             nameEntryUIView_updateScreen(self, 1);
         }
     }
-    if (self->cursorMove == 2 && UIObject_getDurationRatio(&data_0217eb2c[25]) == 0x1000) {
+    if (self->cursorMove == 2 && UIObject_getDurationRatio(&fileSelUIObjects[25]) == 0x1000) {
         self->cursorMove = 0;
         nameEntryUIView_updateScreen(self, 1);
     }
@@ -177,8 +177,8 @@ void nameEntryUIView_updateCursor(void *selfPtr) {
             s32 py = ty << 12;
             s32 px = target.x << 12;
             duration = dist / 768;
-            UIObject_movePos(&data_0217eb2c[25], px, py, duration, ANIMATION_CURVE_EASE_OUT);
-            UIObject_movePos(&data_0217eb2c[38], px, py, duration, ANIMATION_CURVE_EASE_OUT);
+            UIObject_movePos(&fileSelUIObjects[25], px, py, duration, ANIMATION_CURVE_EASE_OUT);
+            UIObject_movePos(&fileSelUIObjects[38], px, py, duration, ANIMATION_CURVE_EASE_OUT);
             self->cursorMove = 2;
         } else {
             NAME_CTRL->uiObjects[25].durationFP = 0;
@@ -189,7 +189,7 @@ void nameEntryUIView_updateCursor(void *selfPtr) {
             NAME_CTRL->uiObjects[38].pos.y = target.y << 12;
         }
     }
-    if (prevGroup != self->group && UIObject_getDurationRatio(&data_0217eb2c[25]) == 0x1000) {
+    if (prevGroup != self->group && UIObject_getDurationRatio(&fileSelUIObjects[25]) == 0x1000) {
         nameEntryUIView_updateScreen(self, 1);
     }
     if (self->group != 0) {

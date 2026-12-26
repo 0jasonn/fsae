@@ -11,7 +11,7 @@
 #include "ui/shared_menu_state.h"
 #include "ui/view_motion.h"
 
-#define CTRL (&data_0217e6f0)
+#define CTRL (&fileSelCtrl)
 
 // fileSelUIView::update() (0x020a8198): the file select screen (flag41 is the state): 0 and 1 move the objects in, 5
 // waits for the move and moves the list panel, 6 checks the save status, 10 lets the player choose a file (the
@@ -49,8 +49,8 @@ void fileSelUIView_update(FileSelUIView *self) {
         dispcnt = (volatile u32 *)0x04001000;
         *dispcnt = (*dispcnt & ~0x1f00) | 0x1f00;
         if (UIObject_getDurationRatio(&data_0217fe14) == 0x1000) {
-            UIObject_movePos(&data_0217ec8c, data_020de864[0] << 12, data_020de864[1] << 12, data_020de83c, ANIMATION_CURVE_EASE_OUT);
-            UIObject_movePos(&data_0217f314, sListPanelPos[0] << 12, sListPanelPos[1] << 12, data_020de83c, ANIMATION_CURVE_EASE_OUT);
+            UIObject_movePos(&data_0217ec8c, sTopPanelPos[0] << 12, sTopPanelPos[1] << 12, sPanelMoveFrames, ANIMATION_CURVE_EASE_OUT);
+            UIObject_movePos(&fileSelListPanel, sListPanelPos[0] << 12, sListPanelPos[1] << 12, sPanelMoveFrames, ANIMATION_CURVE_EASE_OUT);
             self->flag41 = 6;
         }
         break;
@@ -86,7 +86,7 @@ void fileSelUIView_update(FileSelUIView *self) {
                 multiSioSelect.index = self->flag40;
                 if (fsFileCheck(self->flag40) != 0) {
                     slotOffset = (s8)self->flag40 * 0x30;
-                    frames = data_020de838;
+                    frames = sViewMoveFrames;
                     i = 0;
                     self->flag43 = 1;
                     UIObject_movePos(&data_0217fe14, 0, slotOffset << 12, frames, ANIMATION_CURVE_EASE_OUT);
@@ -94,27 +94,27 @@ void fileSelUIView_update(FileSelUIView *self) {
                     UIObject_movePos(&data_0217ec34, data_020de914[(s8)self->flag40][0] << 12,
                                      (data_020de918[(s8)self->flag40][0] - slotOffset) << 12, frames, ANIMATION_CURVE_EASE_OUT);
                     for (i = 0; i < 3; i++) {
-                        UIObject_movePos(&data_0217eb2c[(u8)i], data_020de8fc[i].x << 12, (data_020de8fc[i].y - slotOffset) << 12, frames,
+                        UIObject_movePos(&fileSelUIObjects[(u8)i], data_020de8fc[i].x << 12, (data_020de8fc[i].y - slotOffset) << 12, frames,
                                          ANIMATION_CURVE_EASE_OUT);
                         ty = (data_020de92c[i].y - slotOffset) << 12;
                         tx = data_020de92c[i].x << 12;
-                        UIObject_movePos(&data_0217eb2c[rows.ids[i * 2]], tx, ty, frames, ANIMATION_CURVE_EASE_OUT);
-                        UIObject_movePos(&data_0217eb2c[rows.ids[i * 2 + 1]], tx, ty, frames, ANIMATION_CURVE_EASE_OUT);
+                        UIObject_movePos(&fileSelUIObjects[rows.ids[i * 2]], tx, ty, frames, ANIMATION_CURVE_EASE_OUT);
+                        UIObject_movePos(&fileSelUIObjects[rows.ids[i * 2 + 1]], tx, ty, frames, ANIMATION_CURVE_EASE_OUT);
                     }
                     for (i = 0; i < 3; i++) {
                         if (i != (s8)self->flag40) {
-                            data_0217eb2c[(u8)i].unk_02[1] = 0;
-                            data_0217eb2c[rows.ids[i * 2]].unk_02[1] = 0;
-                            data_0217eb2c[rows.ids[i * 2 + 1]].unk_02[1] = 0;
+                            fileSelUIObjects[(u8)i].unk_02[1] = 0;
+                            fileSelUIObjects[rows.ids[i * 2]].unk_02[1] = 0;
+                            fileSelUIObjects[rows.ids[i * 2 + 1]].unk_02[1] = 0;
                         }
                     }
                     basedUIView_push_view((basedUIView *)self, self->objB);
                 } else {
                     self->flag41 = 0x10;
                     CARD_LockBackup(self);
-                    UIObject_movePos(&data_0217ec8c, data_020de864[0] << 12, (data_020de864[1] + data_020de834) << 12, data_020de844,
+                    UIObject_movePos(&data_0217ec8c, sTopPanelPos[0] << 12, (sTopPanelPos[1] + sTopPanelHiddenY) << 12, sPanelLeaveFrames,
                                      ANIMATION_CURVE_EASE_IN);
-                    UIObject_movePos(&data_0217f314, sListPanelPos[0] << 12, (sListPanelPos[1] + data_020de840) << 12, data_020de844,
+                    UIObject_movePos(&fileSelListPanel, sListPanelPos[0] << 12, (sListPanelPos[1] + sListPanelHiddenY) << 12, sPanelLeaveFrames,
                                      ANIMATION_CURVE_EASE_IN);
                 }
                 break;
@@ -131,8 +131,8 @@ void fileSelUIView_update(FileSelUIView *self) {
         break;
     case 0xf:
         if (fileSelUIView_moveOut_wait(self)) {
-            ((u8 *)&data_0217d23c)[0xd0] = 1;
-            ((u8 *)&data_0217d23c)[0xd1] = 1;
+            ((u8 *)&screenFlags)[0xd0] = 1;
+            ((u8 *)&screenFlags)[0xd1] = 1;
             data_021806f0[0x53e] = 0x83;
             knife_title_dialogDelete();
         }
@@ -140,7 +140,7 @@ void fileSelUIView_update(FileSelUIView *self) {
     case 0x10:
         if (fileSelUIView_moveOut_wait(self)) {
             ((u32 *)self->block4c)[self->value48++] = 1;
-            basedUIView_push_view(&data_0217e6f0.base, self->objC);
+            basedUIView_push_view(&fileSelCtrl.base, self->objC);
         }
         break;
     case 0x1e:

@@ -215,16 +215,16 @@ s32 subtask_draw_status_wallpaper(s32 layoutMode, s32 drawMode) {
     SubtaskStatusSprite *sprite;
 
     linkedCount = 0;
-    data_0217a23c.work->bgBuffer = (u8 *)data_0217a23c.bg[1].info.scrChunk + 0xc;
-    paletteBuffer = (u8 *)data_0217a23c.bg[2].info.scrChunk;
+    screenResources.work->bgBuffer = (u8 *)screenResources.bg[1].info.scrChunk + 0xc;
+    paletteBuffer = (u8 *)screenResources.bg[2].info.scrChunk;
     solo = FALSE;
     if (!KnifeApp_isWirelessMode(KnifeApp_getInstance())) {
         solo = TRUE;
     }
     for (i = 0; i < 4; i++) {
-        slot = &data_0217a23c.slots[i];
-        SUBTASK_PLAYER_WORK &status = data_0217a23c.work->status[i];
-        sprite = &data_0217a23c.sprites[slot->spriteIndex];
+        slot = &screenResources.slots[i];
+        SUBTASK_PLAYER_WORK &status = screenResources.work->status[i];
+        sprite = &screenResources.sprites[slot->spriteIndex];
         GetSubtaskPlayerStatus(i, &status);
         if (!KnifeApp_isWirelessMode(KnifeApp_getInstance())) {
             if (i > 0) {
@@ -232,43 +232,43 @@ s32 subtask_draw_status_wallpaper(s32 layoutMode, s32 drawMode) {
             }
         }
         if (status.linkOk == 0) {
-            if (data_0217a23c.linkShown[i + 1] == 0) {
-                data_0217a23c.slideX[i] = 0xf0;
+            if (screenResources.linkShown[i + 1] == 0) {
+                screenResources.slideX[i] = 0xf0;
             }
             row = i * 4;
-            data_0217a23c.linkShown[i] = status.linkOk;
-            set_bg_NULL_xywh(data_0217a23c.work->bgBuffer, 2, row + 4, 0x1c, 4);
+            screenResources.linkShown[i] = status.linkOk;
+            set_bg_NULL_xywh(screenResources.work->bgBuffer, 2, row + 4, 0x1c, 4);
             set_bg_NULL_xywh(paletteBuffer + 0xc, 2, row + 4, 0x1c, 4);
             continue;
         }
         slot->spriteIndex = status.flag;
         linkedCount++;
         offset = i * 4;
-        if (data_0217a23c.linkShown[i] == 0) {
+        if (screenResources.linkShown[i] == 0) {
             subtask_redraw_text(i);
         }
-        data_0217a23c.linkShown[i] = status.linkOk;
+        screenResources.linkShown[i] = status.linkOk;
         {
-            s32 countdown = data_0217a23c.slideX[i];
+            s32 countdown = screenResources.slideX[i];
             if (countdown > 0) {
                 if (countdown > 0x40) {
-                    data_0217a23c.slideX[i] = countdown - 8;
+                    screenResources.slideX[i] = countdown - 8;
                 } else if (countdown > 0x20) {
-                    data_0217a23c.slideX[i] = countdown - 4;
+                    screenResources.slideX[i] = countdown - 4;
                 } else if (countdown > 0x10) {
-                    data_0217a23c.slideX[i] = countdown - 2;
+                    screenResources.slideX[i] = countdown - 2;
                 } else if (countdown > 0) {
-                    data_0217a23c.slideX[i] = countdown - 1;
+                    screenResources.slideX[i] = countdown - 1;
                 }
             }
         }
         if (layoutMode == 0 && status.linkOk != 0) {
             if (solo) {
-                subtask_draw_player_status(data_0217a23c.work->bgBuffer,
-                                           (u8 *)data_0217a23c.bg[2].info.scrChunk + 0xc, &status, offset, 3);
+                subtask_draw_player_status(screenResources.work->bgBuffer,
+                                           (u8 *)screenResources.bg[2].info.scrChunk + 0xc, &status, offset, 3);
             } else {
-                subtask_draw_player_status(data_0217a23c.work->bgBuffer,
-                                           (u8 *)data_0217a23c.bg[2].info.scrChunk + 0xc, &status, offset,
+                subtask_draw_player_status(screenResources.work->bgBuffer,
+                                           (u8 *)screenResources.bg[2].info.scrChunk + 0xc, &status, offset,
                                            (u16)(status.flag + 5));
             }
         }
@@ -278,7 +278,7 @@ s32 subtask_draw_status_wallpaper(s32 layoutMode, s32 drawMode) {
                 slot->blinkStep++;
             }
             if ((slot->blinkStep & 1) == 0) {
-                x = data_0217a23c.slideX[i] + (slot->x >> 12) - 12;
+                x = screenResources.slideX[i] + (slot->x >> 12) - 12;
                 y = slot->y >> 12;
                 charNo = sprite->baseChar + 7;
                 if (layoutMode != 0 && i != 0) {
@@ -290,50 +290,50 @@ s32 subtask_draw_status_wallpaper(s32 layoutMode, s32 drawMode) {
                         charNo = 0xb;
                     }
                 }
-                count = subtask_draw_oam_you(x, y, charNo, data_0217a23c.work->oam);
-                PushOam(data_0217a23c.work, count);
+                count = subtask_draw_oam_you(x, y, charNo, screenResources.work->oam);
+                PushOam(screenResources.work, count);
             }
         }
         if (!solo) {
             s32 y = i * 0x20 + 0x21;
-            s32 x = data_0217a23c.slideX[i];
+            s32 x = screenResources.slideX[i];
             s32 tile = i * 2 + 0x104;
             charNo = sprite->baseChar + 7;
             if (drawMode != 2 && i > 0) {
                 charNo = 0xb;
             }
-            s32 count = subtask_draw_oam(x + 0x11, y, tile, charNo, (GXOamShape)0x4000, data_0217a23c.work->oam);
-            PushOam(data_0217a23c.work, count);
+            s32 count = subtask_draw_oam(x + 0x11, y, tile, charNo, (GXOamShape)0x4000, screenResources.work->oam);
+            PushOam(screenResources.work, count);
         }
         if (drawMode == 2) {
-            s32 slide = data_0217a23c.slideX[i];
+            s32 slide = screenResources.slideX[i];
             s32 linkX = slot->x;
             s32 linkY = slot->y;
             if (solo) {
                 slide -= 6;
             }
-            s32 count = subtask_draw_oam_link(linkX + (slide << 12), linkY, sprite->anim, data_0217a23c.work->oam, 0);
-            PushOam(data_0217a23c.work, count);
+            s32 count = subtask_draw_oam_link(linkX + (slide << 12), linkY, sprite->anim, screenResources.work->oam, 0);
+            PushOam(screenResources.work, count);
             if (solo) {
-                SubtaskStatusSlot *other = &data_0217a23c.slots[1];
+                SubtaskStatusSlot *other = &screenResources.slots[1];
 
                 GetSubtaskPlayerStatus(1, &status);
                 other->spriteIndex = status.flag;
                 count = subtask_draw_oam_link(slot->x + 0xa000, 0x30000,
-                                              data_0217a23c.sprites[other->spriteIndex].anim,
-                                              data_0217a23c.work->oam, 0);
-                PushOam(data_0217a23c.work, count);
+                                              screenResources.sprites[other->spriteIndex].anim,
+                                              screenResources.work->oam, 0);
+                PushOam(screenResources.work, count);
             }
         }
     }
     if (drawMode == 2) {
         for (j = 0; j < 4; j++) {
-            sprite = &data_0217a23c.sprites[j];
+            sprite = &screenResources.sprites[j];
             ResPlayer_AdvanceAndRefresh(sprite->anim, sprite->animStep);
         }
     }
-    DC_FlushRange(data_0217a23c.work->bgBuffer, 0x600);
-    subTaskSendScr(1, data_0217a23c.work->bgBuffer, 0, 0x600);
+    DC_FlushRange(screenResources.work->bgBuffer, 0x600);
+    subTaskSendScr(1, screenResources.work->bgBuffer, 0, 0x600);
     DC_FlushRange(paletteBuffer + 0xc, 0x600);
     subTaskSendScr(2, paletteBuffer + 0xc, 0, 0x600);
     return linkedCount;

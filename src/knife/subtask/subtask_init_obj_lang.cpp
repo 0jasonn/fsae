@@ -1,12 +1,12 @@
 #include "engine/functions.h"
 #include "global.h"
 #include "types.h"
+#include "engine/screen_globals.h"
 
 // subTask_init_obj_lang (0x0209c62c): copies the language-specific data block into a new buffer, opens it as a
-// resource chunk and sends its object part. The block at data_0217a258 holds the source pointer and the buffer.
+// resource chunk and sends its object part. The block at screenObjInfo holds the source pointer and the buffer.
 
 extern s32 data_0212c560;
-extern u8 data_0217a258[];
 
 extern "C" s32 ResChunk_OpenRACH(void *entry, void *owner);
 s32 _get_subtask_data_lang(s32 index);
@@ -34,7 +34,7 @@ void subTask_init_obj_lang(int a, int b) {
     if (a <= -1) {
         return;
     }
-    blk = (SubtaskLangBlock *)data_0217a258;
+    blk = (SubtaskLangBlock *)screenObjInfo;
     blk->base = (void *)(data_0212c560 + _get_subtask_data_lang(a));
     size = _get_subtask_data_size_lang(a);
     mem = EL_GetGlobalAdr(size, 0x20);

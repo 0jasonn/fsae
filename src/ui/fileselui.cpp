@@ -81,7 +81,7 @@ void fileSelUIViewCtrl_initialize(FileSelUIViewCtrl *self) {
     MI_CpuFill8(self->slotsA, zero, 0x80);
     MI_CpuFill8(self->slotsB, zero, 0x80);
     fileSelUIViewCtrl_initVram(self);
-    res = (u8 *)&data_0217a23c;
+    res = (u8 *)&screenResources;
     self->unk_2540 = res;
     initBgWithLoadVram((BGInfo *)((u8 *)self->unk_2540 + 0x9c), 1, 0x12, 0x13, -1, zero);
     initBgCharWithLoadVram((BGInfo *)&self->slotsB[1], 1, 0x80000000, 0x2000, zero);
@@ -94,13 +94,13 @@ void fileSelUIViewCtrl_initialize(FileSelUIViewCtrl *self) {
     initScrWithLoad((BGInfo *)&self->slotsA[2], 2, 0x29);
     dispcnt = (u32 *)0x04001000;
     *dispcnt &= 0xffcfffef;
-    initObjWithLoadVram((ObjLoadBlock *)data_0217a258, 0x80000002, -1, 0x1f, 0x1f4);
-    initCellAnimation(data_0217a258, 0x1d, 0x1e);
+    initObjWithLoadVram((ObjLoadBlock *)screenObjInfo, 0x80000002, -1, 0x1f, 0x1f4);
+    initCellAnimation(screenObjInfo, 0x1d, 0x1e);
     initObjWithLoadVram((ObjLoadBlock *)self->unk_2548, 0x17, 0x2000, -1, 0);
     initCellAnimation(self->unk_2548, 0x1b, 0x1c);
     *dispcnt = (*dispcnt & ~0x1f00) | 0x1900;
     // one pointer to the shared object block serves both calls and the second loop below
-    u8 *sharedCells = data_0217a258;
+    u8 *sharedCells = screenObjInfo;
     Slots_ClearThree((s32 *)((u32)sharedCells + 0x28));
     Slots_ClearThreeAt8((void *)((u32)sharedCells + 0x4c));
     func_0209bee4();
@@ -125,9 +125,9 @@ void fileSelUIViewCtrl_initialize(FileSelUIViewCtrl *self) {
     app[5] = 0;
     self->rootView = &data_0217e604.rootView;
     self->fileView = (basedUIView *)(fileSelUIView *)data_0217e684;
-    if (((u8 *)&data_0217d23c)[0xd0] == 0 ||
-        ((s8)((u8 *)&data_0217d23c)[0xd1] != 3 && (s8)((u8 *)&data_0217d23c)[0xd1] != 2 &&
-         (s8)((u8 *)&data_0217d23c)[0xd1] != 4)) {
+    if (((u8 *)&screenFlags)[0xd0] == 0 ||
+        ((s8)((u8 *)&screenFlags)[0xd1] != 3 && (s8)((u8 *)&screenFlags)[0xd1] != 2 &&
+         (s8)((u8 *)&screenFlags)[0xd1] != 4)) {
         self->rootView->vfunc0();
         self->fileView->vfunc0();
     }

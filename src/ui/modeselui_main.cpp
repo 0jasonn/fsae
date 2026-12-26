@@ -13,7 +13,7 @@
 #include "ui/fileselui_move.h"
 #include "knife/subtask/subtask_dialog.h"
 
-#define CTRL (&data_0217e6f0)
+#define CTRL (&fileSelCtrl)
 
 static inline UIObject *getCtrlObject(FileSelUIViewCtrl *ctrl, s32 index) {
     return &ctrl->uiObjects[index];
@@ -39,7 +39,7 @@ s32 modeSelUIView_updateMain(void *arg) {
     switch (self->unk_5d) {
     case 0:
         for (j = 0; j < 3; j++) {
-            if (j == data_0217e6f0.unk_253d) {
+            if (j == fileSelCtrl.unk_253d) {
                 setObjectVisible(getCtrlObject(CTRL, rowsB.ids[j * 2]), 1);
                 setObjectVisible(getCtrlObject(CTRL, rowsB.ids[j * 2 + 1]), 1);
                 setObjectVisible(getCtrlObject(CTRL, (u8)j), 1);
@@ -92,9 +92,9 @@ s32 modeSelUIView_updateMain(void *arg) {
             SoundReq(0x3e);
             if ((s8)self->unk_5b == 0) {
                 func_020a94a4(self);
-                dur = data_020de844;
-                UIObject_movePos(&data_0217ec8c, data_020de864[0] << 12, (data_020de864[1] + data_020de834) << 12, dur, ANIMATION_CURVE_EASE_IN);
-                UIObject_movePos(&data_0217f314, sListPanelPos[0] << 12, (sListPanelPos[1] + data_020de840) << 12, dur, ANIMATION_CURVE_EASE_IN);
+                dur = sPanelLeaveFrames;
+                UIObject_movePos(&data_0217ec8c, sTopPanelPos[0] << 12, (sTopPanelPos[1] + sTopPanelHiddenY) << 12, dur, ANIMATION_CURVE_EASE_IN);
+                UIObject_movePos(&fileSelListPanel, sListPanelPos[0] << 12, (sListPanelPos[1] + sListPanelHiddenY) << 12, dur, ANIMATION_CURVE_EASE_IN);
                 CARD_LockBackup(self->base.parent);
                 {
                     FileSelUIView *parent = (FileSelUIView *)self->base.parent;
@@ -117,18 +117,18 @@ s32 modeSelUIView_updateMain(void *arg) {
                     break;
                 default:
                     func_020a94a4(self);
-                    dur = data_020de844;
-                    UIObject_movePos(&data_0217ec8c, data_020de864[0] << 12, (data_020de864[1] + data_020de834) << 12, dur, ANIMATION_CURVE_EASE_IN);
-                    UIObject_movePos(&data_0217f314, sListPanelPos[0] << 12, (sListPanelPos[1] + data_020de840) << 12, dur, ANIMATION_CURVE_EASE_IN);
+                    dur = sPanelLeaveFrames;
+                    UIObject_movePos(&data_0217ec8c, sTopPanelPos[0] << 12, (sTopPanelPos[1] + sTopPanelHiddenY) << 12, dur, ANIMATION_CURVE_EASE_IN);
+                    UIObject_movePos(&fileSelListPanel, sListPanelPos[0] << 12, (sListPanelPos[1] + sListPanelHiddenY) << 12, dur, ANIMATION_CURVE_EASE_IN);
                     self->unk_5d = 0x14;
                     break;
                 }
             } else if ((s8)self->unk_5b == 2) {
                 if (fsFileCount() != 0) {
                     func_020a94a4(self);
-                    dur = data_020de844;
-                    UIObject_movePos(&data_0217ec8c, data_020de864[0] << 12, (data_020de864[1] + data_020de834) << 12, dur, ANIMATION_CURVE_EASE_IN);
-                    UIObject_movePos(&data_0217f314, sListPanelPos[0] << 12, (sListPanelPos[1] + data_020de840) << 12, dur, ANIMATION_CURVE_EASE_IN);
+                    dur = sPanelLeaveFrames;
+                    UIObject_movePos(&data_0217ec8c, sTopPanelPos[0] << 12, (sTopPanelPos[1] + sTopPanelHiddenY) << 12, dur, ANIMATION_CURVE_EASE_IN);
+                    UIObject_movePos(&fileSelListPanel, sListPanelPos[0] << 12, (sListPanelPos[1] + sListPanelHiddenY) << 12, dur, ANIMATION_CURVE_EASE_IN);
                     self->unk_5d = 0xa;
                 } else {
                     subtask_dialogCreate(2, 0, 0, 0);

@@ -18,7 +18,7 @@ extern "C" void groupSelectUIView_viewWillApper(groupSelectUIView *self) {
 
     MI_CpuFill(self->slots, 0, sizeof(self->slots));
     u8 *pending = &data_0217d30c;
-    if (*pending == 2 && (s8)((u8 *)&data_0217d23c)[0xd2] == -1)
+    if (*pending == 2 && (s8)((u8 *)&screenFlags)[0xd2] == -1)
         self->scanFlag = 1;
     *pending = 0;
 

@@ -27,45 +27,45 @@ typedef void (*SubtaskCopyFunc)(void *src, s32 offset, s32 size);
 // subtask_vblank (0x0209aa58): writes the display values of the subtask screen to the registers of the sub engine and
 // does the transfers that were queued since the last vertical blank
 void subtask_vblank(void) {
-    GXx_SetMasterBrightness_((void *)0x0400106c, data_0217a23c.brightness);
-    G2x_SetBlendAlpha_((void *)0x04001050, data_0217a23c.blendPlane1, data_0217a23c.blendPlane2, data_0217a23c.blendEv1,
-                       data_0217a23c.blendEv2);
-    *(volatile u32 *)0x04001010 = BG_OFFSET(data_0217a23c.panelPos[0].x, data_0217a23c.panelPos[0].y);
-    *(volatile u32 *)0x04001014 = BG_OFFSET(data_0217a23c.panelPos[1].x, data_0217a23c.panelPos[1].y);
-    *(volatile u32 *)0x04001018 = BG_OFFSET(data_0217a23c.panelPos[2].x, data_0217a23c.panelPos[2].y);
-    *(volatile u32 *)0x0400101c = BG_OFFSET(data_0217a23c.panelPos[3].x, data_0217a23c.panelPos[3].y);
+    GXx_SetMasterBrightness_((void *)0x0400106c, screenResources.brightness);
+    G2x_SetBlendAlpha_((void *)0x04001050, screenResources.blendPlane1, screenResources.blendPlane2, screenResources.blendEv1,
+                       screenResources.blendEv2);
+    *(volatile u32 *)0x04001010 = BG_OFFSET(screenResources.panelPos[0].x, screenResources.panelPos[0].y);
+    *(volatile u32 *)0x04001014 = BG_OFFSET(screenResources.panelPos[1].x, screenResources.panelPos[1].y);
+    *(volatile u32 *)0x04001018 = BG_OFFSET(screenResources.panelPos[2].x, screenResources.panelPos[2].y);
+    *(volatile u32 *)0x0400101c = BG_OFFSET(screenResources.panelPos[3].x, screenResources.panelPos[3].y);
 
     SubtaskCopyFunc screenFuncs[4] = {BgScr_CopyBG0, BgScr_CopyBG1, BgScr_CopyBG2, BgScr_CopyBG3};
     SubtaskCopyFunc charFuncs[4] = {BgChar_CopyBG0, BgChar_CopyBG1, BgChar_CopyBG2, BgChar_CopyBG3};
 
-    for (u32 i = 0; i < data_0217a23c.objPaletteCount; i++) {
-        ScreenTransfer *entry = &data_0217a23c.objPalette[i];
+    for (u32 i = 0; i < screenResources.objPaletteCount; i++) {
+        ScreenTransfer *entry = &screenResources.objPalette[i];
         GXS_LoadOBJPltt(entry->src, entry->offset, entry->size);
     }
-    data_0217a23c.objPaletteCount = 0;
-    for (u32 i = 0; i < data_0217a23c.bgPaletteCount; i++) {
-        ScreenTransfer *entry = &data_0217a23c.bgPalette[i];
+    screenResources.objPaletteCount = 0;
+    for (u32 i = 0; i < screenResources.bgPaletteCount; i++) {
+        ScreenTransfer *entry = &screenResources.bgPalette[i];
         GXS_LoadBGPltt(entry->src, entry->offset, entry->size);
     }
-    data_0217a23c.bgPaletteCount = 0;
+    screenResources.bgPaletteCount = 0;
     for (u32 i = 0; i < 4; i++) {
-        ScreenTransfer *screen = &data_0217a23c.bgScreen[i];
+        ScreenTransfer *screen = &screenResources.bgScreen[i];
 
         if (screen->size != 0) {
             screenFuncs[i](screen->src, screen->offset, screen->size);
             screen->size = 0;
         }
-        for (u32 j = 0; j < data_0217a23c.bgCharCount[i]; j++) {
-            ScreenTransfer *entry = &data_0217a23c.bgChar[i][j];
+        for (u32 j = 0; j < screenResources.bgCharCount[i]; j++) {
+            ScreenTransfer *entry = &screenResources.bgChar[i][j];
             charFuncs[i](entry->src, entry->offset, entry->size);
             entry->size = 0;
         }
-        data_0217a23c.bgCharCount[i] = 0;
+        screenResources.bgCharCount[i] = 0;
     }
-    for (u32 i = 0; i < data_0217a23c.objCharCount; i++) {
-        ScreenTransfer *entry = &data_0217a23c.objChar[i];
+    for (u32 i = 0; i < screenResources.objCharCount; i++) {
+        ScreenTransfer *entry = &screenResources.objChar[i];
         GXS_LoadOBJ(entry->src, entry->offset, entry->size);
     }
-    data_0217a23c.objCharCount = 0;
+    screenResources.objCharCount = 0;
     data_0212c4c0++;
 }

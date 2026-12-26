@@ -2,6 +2,7 @@
 #include "global.h"
 #include "types.h"
 #include "ui/widget/baseduiview.h"
+#include "ui/shared_menu_state.h"
 
 // Functions in this file (original names from the debug build):
 //   nameEntryUIView::getText(Knife::Message::Text*, unsigned long, Knife::Message::Language) (0x020ae558),
@@ -12,7 +13,6 @@ u32 Knife_Message_getCESObject_021770b4(const void *a);
 const void *Knife_Comm_selectDataTable(s32 unused, s32 flag);
 }
 
-extern u8 data_021806f0[];
 extern u8 data_02125560[];
 
 // Knife::Message::Text: a text handle, the string and its kind

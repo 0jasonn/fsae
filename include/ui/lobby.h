@@ -56,7 +56,7 @@ typedef struct LobbyState {
     void *unk_b8;             // 0xb8
 } LobbyState;
 
-// Cell animation entry of one lobby object: resource id (negative: a text object, bit 7: cells of data_0217a258) and
+// Cell animation entry of one lobby object: resource id (negative: a text object, bit 7: cells of screenObjInfo) and
 // scale
 typedef struct LobbyCellEntry {
     s32 id;
@@ -85,7 +85,6 @@ extern u8 pauseDialogBuffer[];   // pauseDialogBuffer, screen block of the selec
 #include "engine/blend_request.h" // update_change_stage sets blendRequest.resetValue to -1
 #include "game/keyread.h"
 #include "knife/subtask/subtask_work.h"
-extern u8 data_0217a258[];   // OBJInfo block freed by subTask_lobby_end
 extern u8 data_02126a48[];   // vtable of the lobby message object (lobby_msgObj_init)
 
 extern const UIPos2 data_020ded84; // start position of the status marker (subtask_draw_status)

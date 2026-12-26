@@ -14,5 +14,5 @@ void eff_white_out_init(s32 speed) {
     work->kind = 6;
     work->level = 0;
     work->speed = speed;
-    *(s32 *)(((u8 *)&data_0217d23c) + 0xf8) = work->level >> 12;
+    *(s32 *)(((u8 *)&screenFlags) + 0xf8) = work->level >> 12;
 }

@@ -40,8 +40,8 @@ void subTask_gameover_end(void) {
     for (i = 0; i < 4; i++) {
         subTask_free_slot(i);
     }
-    subTask_free_objinfo((OBJInfo *)data_0217a258);
-    if (((u8 *)&data_0217d23c)[0xd0] == 1 && (s8)((u8 *)&data_0217d23c)[0xd1] == 2) {
+    subTask_free_objinfo((OBJInfo *)screenObjInfo);
+    if (((u8 *)&screenFlags)[0xd0] == 1 && (s8)((u8 *)&screenFlags)[0xd1] == 2) {
         return;
     }
     eff_fade_out_init(0x1000);
@@ -82,8 +82,8 @@ void subTask_gameover(void) {
                 palette = color + 0xb;
             }
             s32 count = subtask_draw_oam(x - 0x10, 0x68, charNo, palette, (GXOamShape)0x80000000,
-                                         data_0217a23c.work->oam);
-            PushOam(data_0217a23c.work, count);
+                                         screenResources.work->oam);
+            PushOam(screenResources.work, count);
             drawn++;
         }
     }

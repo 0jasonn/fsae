@@ -35,7 +35,6 @@ extern const PictOamPair data_02124974;
 extern Knife::Message::TextRenderer data_0217d594;
 extern Knife::Message::PictogramRenderer data_0217d650;
 extern Knife::Message::PictogramRenderer data_0217d858;
-extern ExTextState data_0217d56c;
 
 void Knife_Message_CleanupTextRenderer(void); // C++ linkage
 

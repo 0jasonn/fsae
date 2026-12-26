@@ -42,9 +42,9 @@ s32 i_InitRenderTarget(int index, RenderTarget *target, const TextRenderSceneInf
         Knife_Message_TextRenderer_setField50_54(target, desc->v28, desc->v2c);
         Knife_Message_TextRenderer_setField58(target, desc->v30);
     }
-    if (Knife_Message_i_IsExText(desc->textId) && data_0217d56c.getter != NULL) {
+    if (Knife_Message_i_IsExText(desc->textId) && exTextState.getter != NULL) {
         text.clear();
-        if (!data_0217d56c.getter->getText(&text, desc->textId, language)) {
+        if (!exTextState.getter->getText(&text, desc->textId, language)) {
             return 0;
         }
         return data_0217d594.renderText(target, &text);

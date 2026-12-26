@@ -7,7 +7,6 @@
 //   i_IsExText (0x020a3134), RenderTarget::~RenderTarget() (0x020a3160, deleting), Knife_Message_i_FinalizeRenderTargets (name invented)
 
 extern u8 data_02124984[];  // RenderTarget vtable
-extern u8 data_0217d56c[];  // render target pool: the array pointer is at +0x0c
 extern u8 data_0217d650[];  // render target array, 0x208 bytes per entry, 2 entries
 extern "C" void Frame_LoopC868(void *array, s32 count, u32 size, void *dtor);
 

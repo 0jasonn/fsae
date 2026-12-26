@@ -1,7 +1,6 @@
 #include "knife/message/rtinfo.h"
 #include "knife/message/textrender.h"
 #include "knife/message/rendertarget_api.h"
-extern ExTextState data_0217d56c;
 extern Knife::Message::TextRenderer data_0217d594;
 void func_0208e188(void *);
 // Render-target elements occupy 0x68 bytes. The first vtable slot destroys one
@@ -11,19 +10,19 @@ struct TargetView {
     u8 fields[0x64];
 };
 void Knife_Message_CleanupTextRenderer(void) {
-    if (data_0217d56c.targets) {
-        for (s32 i = 0; i < data_0217d56c.count; i++) {
-            TargetView *target = (TargetView *)data_0217d56c.targets + i;
+    if (exTextState.targets) {
+        for (s32 i = 0; i < exTextState.count; i++) {
+            TargetView *target = (TargetView *)exTextState.targets + i;
             Knife_Message_RenderTarget_finalize(target);
-            target = (TargetView *)data_0217d56c.targets + i;
+            target = (TargetView *)exTextState.targets + i;
             target->destroy();
         }
-        func_0208e188(data_0217d56c.targets);
-        data_0217d56c.targets = 0;
+        func_0208e188(exTextState.targets);
+        exTextState.targets = 0;
     }
-    data_0217d56c.count = 0;
+    exTextState.count = 0;
     data_0217d594.finalize();
     data_02124970 = 0;
-    data_0217d56c.language = (Knife::Message::Language)-1;
-    data_0217d56c.getter = 0;
+    exTextState.language = (Knife::Message::Language)-1;
+    exTextState.getter = 0;
 }

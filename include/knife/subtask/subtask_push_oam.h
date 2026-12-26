@@ -7,7 +7,7 @@
 
 // Queues the count sprites that were just drawn into the work block and counts them
 static inline void PushOam(SubtaskStatusWork *&work, s32 count) {
-    OamRing_Push((OamRing *)&data_0217a23c, (const OamRecord *)work->oam, (u16)count);
+    OamRing_Push((OamRing *)&screenResources, (const OamRecord *)work->oam, (u16)count);
     work->oamCount += count;
 }
 

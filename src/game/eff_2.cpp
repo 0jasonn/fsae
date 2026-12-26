@@ -14,5 +14,5 @@ void eff_fade_in_init(s32 speed) {
     work->kind = 4;
     work->level = -0x10000;
     work->speed = speed;
-    *(s32 *)(((u8 *)&data_0217d23c) + 0xf8) = work->level >> 12;
+    *(s32 *)(((u8 *)&screenFlags) + 0xf8) = work->level >> 12;
 }

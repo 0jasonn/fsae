@@ -34,9 +34,9 @@ void groupSelectUIView::roomSort(void) {
     }
     for (row = 0; row < getNumOfRoom(); row++) {
         room = rooms[row];
-        data_0217eb2c[room->uiIndex].durationFP = 0;
-        data_0217eb2c[room->uiIndex].pos.x = 0x80000;
-        data_0217eb2c[room->uiIndex].pos.y = (row * 0x28 + 0x30) << 12;
+        fileSelUIObjects[room->uiIndex].durationFP = 0;
+        fileSelUIObjects[room->uiIndex].pos.x = 0x80000;
+        fileSelUIObjects[room->uiIndex].pos.y = (row * 0x28 + 0x30) << 12;
         writeOamBuffer(room, row);
     }
 }

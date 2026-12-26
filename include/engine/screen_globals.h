@@ -58,12 +58,12 @@ typedef struct ScreenTransfer {
 } ScreenTransfer;
 
 // The one work block of the subtask screens: subTaskInit clears 0x3110 bytes from here. The original code has a single
-// struct, so data_0217d23c (ScreenFlags, at 0x3000) and data_0217d348 (work, at 0x310c) are parts of it with their own
+// struct, so screenFlags (ScreenFlags, at 0x3000) and subTaskWork (work, at 0x310c) are parts of it with their own
 // symbols. The OAM manager is at 0x00, palette sources are at 0xb0 and 0xd0 (the screen
 // chunks of the second and third background)
 typedef struct ScreenResources {
     u8 unk_0000[0x1c];
-    u8 objInfo[0x7c - 0x1c];      // 0x001c: OBJInfo (also data_0217a258)
+    u8 objInfo[0x7c - 0x1c];      // 0x001c: OBJInfo (also screenObjInfo)
     ScreenBgSlot bg[4];           // 0x007c: the backgrounds, one BGInfo each (also data_0217a2b8, 2d8, 2f8, 318)
     u8 unk_00fc[0x1e0 - 0xfc];
     SubtaskStatusSprite sprites[4]; // 0x01e0: sprite resources of the player colours (also data_0217a41c)
@@ -96,7 +96,7 @@ typedef struct ScreenResources {
     s32 blendPlane2;              // 0x3100
     s32 blendEv1;                 // 0x3104
     s32 blendEv2;                 // 0x3108
-    struct SubtaskStatusWork *work; // 0x310c: work block of the current subtask screen (also data_0217d348)
+    struct SubtaskStatusWork *work; // 0x310c: work block of the current subtask screen (also subTaskWork)
 } ScreenResources;
 
 // Also: lobby flags at 0xd0 to 0xd2, the scroll offset at 0xf8 and the wireless block pointer at 0x10c
@@ -109,7 +109,8 @@ typedef struct ScreenFlags {
     s32 unk_f4; // 0xf4: set to the lobby timer by update_change_stage
 } ScreenFlags;
 
-extern ScreenResources data_0217a23c;
-extern ScreenFlags data_0217d23c;
+extern ScreenResources screenResources;
+extern ScreenFlags screenFlags;
+extern u8 screenObjInfo[]; // = screenResources.objInfo
 
 #endif

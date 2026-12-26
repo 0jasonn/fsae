@@ -20,7 +20,7 @@ void subTask_push_start(void) {
         SUBTASK_DISPCNT = SUBTASK_DISPCNT & ~0x1f00;
         return;
     }
-    work = (SubtaskPushStartWork **)&data_0217d348;
+    work = (SubtaskPushStartWork **)&subTaskWork;
     if ((*work)->phase == 0) {
         if ((*work)->frameCount % 45 == 0) {
             (*work)->blinkCount++;

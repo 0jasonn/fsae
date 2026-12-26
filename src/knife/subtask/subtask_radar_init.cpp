@@ -6,7 +6,7 @@
 #include "knife/subtask/subtask_data.h"
 #include "knife/subtask/subtask.h"
 
-#define WORK ((SubtaskRadarWork *)data_0217a23c.work)
+#define WORK ((SubtaskRadarWork *)screenResources.work)
 
 static inline void loadRadarScreen(BGInfo *info, s32 id) {
     s32 size;
@@ -45,7 +45,7 @@ void subTask_radar_init(void) {
     subTask_init_bg3(0x26, -1, 0x25);
     subTask_init_bg2(-1, 0x27, -1);
     subTask_init_bg2_lang(3, 0);
-    info = &data_0217a23c.bg[2].info;
+    info = &screenResources.bg[2].info;
     loadRadarScreen(info, 0x24);
     WORK->nrcsData = (u8 *)info->scrChunk + 0xc;
     GetSubtaskRadarStatus(status);

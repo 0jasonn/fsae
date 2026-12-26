@@ -12,8 +12,8 @@ void groupSelectUIView::moveOutRoom(void) {
     UIObject *obj;
 
     for (i = 0; i < roomCount; i++) {
-        obj = &data_0217eb2c[rooms[i]->uiIndex];
-        UIObject_movePos(obj, -0x80000, obj->pos.y & -0x1000, data_020de848, ANIMATION_CURVE_EASE_IN);
+        obj = &fileSelUIObjects[rooms[i]->uiIndex];
+        UIObject_movePos(obj, -0x80000, obj->pos.y & -0x1000, sViewLeaveFrames, ANIMATION_CURVE_EASE_IN);
         writeOamBuffer(rooms[i], i);
     }
 }
@@ -24,8 +24,8 @@ void groupSelectUIView::moveReturnRoom(void) {
     UIObject *obj;
 
     for (i = 0; i < roomCount; i++) {
-        obj = &data_0217eb2c[rooms[i]->uiIndex];
-        UIObject_movePos(obj, 0x180000, obj->pos.y & -0x1000, data_020de848, ANIMATION_CURVE_EASE_IN);
+        obj = &fileSelUIObjects[rooms[i]->uiIndex];
+        UIObject_movePos(obj, 0x180000, obj->pos.y & -0x1000, sViewLeaveFrames, ANIMATION_CURVE_EASE_IN);
         writeOamBuffer(rooms[i], i);
     }
 }

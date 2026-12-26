@@ -1,9 +1,10 @@
 #include "engine/functions.h"
 #include "ui/widget/uiobject.h"
 #include "ui/modeselui_view.h"
+#include "ui/view_motion.h"
 
 // modeSelUIView_move (0x020a92e0): moves the three mode buttons and their labels in (step 0) or out (step 1). The
-// order table holds the indices of the six UI objects, in pairs per button; data_020de838/data_020de848 are the two
+// order table holds the indices of the six UI objects, in pairs per button; sViewMoveFrames/sViewLeaveFrames are the two
 // animation durations and data_020de8cc the x/y pairs of the button slots.
 
 typedef struct MoveOrder {
@@ -11,10 +12,7 @@ typedef struct MoveOrder {
 } MoveOrder;
 
 extern const MoveOrder data_020de790;
-extern const s32 data_020de838;
-extern const s32 data_020de848;
 extern const s32 data_020de8cc[6];
-extern UIObject data_0217eb2c[];
 
 void modeSelUIView_move(ModeSelUIView *self, s32 step) {
     MoveOrder order = data_020de790;
@@ -29,11 +27,11 @@ void modeSelUIView_move(ModeSelUIView *self, s32 step) {
     switch (step) {
     case 0: {
         s32 zero = 0;
-        duration = data_020de838;
+        duration = sViewMoveFrames;
 
         for (i = 0; i < 3; i++) {
-            b = &data_0217eb2c[order.ids[2 * i + 1]];
-            a = &data_0217eb2c[order.ids[2 * i]];
+            b = &fileSelUIObjects[order.ids[2 * i + 1]];
+            a = &fileSelUIObjects[order.ids[2 * i]];
             a->unk_02[1] = 1;
             b->unk_02[1] = 1;
             a->durationFP = zero;
@@ -50,11 +48,11 @@ void modeSelUIView_move(ModeSelUIView *self, s32 step) {
         break;
     }
     case 1: {
-        duration = data_020de848;
+        duration = sViewLeaveFrames;
         for (k = 0; k < 3; k++) {
             y = (data_020de8cc[k * 2 + 1] + 0x90) << 12;
-            b = &data_0217eb2c[order.ids[k * 2 + 1]];
-            a = &data_0217eb2c[order.ids[k * 2]];
+            b = &fileSelUIObjects[order.ids[k * 2 + 1]];
+            a = &fileSelUIObjects[order.ids[k * 2]];
             x = data_020de8cc[2 * k] << 12;
             UIObject_movePos(a, x, y, duration, ANIMATION_CURVE_EASE_IN);
             UIObject_movePos(b, x, y, duration, ANIMATION_CURVE_EASE_IN);

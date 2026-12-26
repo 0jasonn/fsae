@@ -10,7 +10,7 @@
 
 // Work block of the current subtask screen. Its type depends on the subtask (radar, raster, push start, lobby, mode
 // select, ...): users cast it to their own work struct.
-extern u8 *data_0217d348;
+extern u8 *subTaskWork;
 
 // Work area used while drawing the status screen.
 typedef struct SubtaskStatusWork {
@@ -25,7 +25,7 @@ typedef struct SubtaskStatusWork {
     u8 *bgBuffer;                  // 0x934: screen data the status panels are written to
 } SubtaskStatusWork;
 
-// Work block of the subtask screens (pointer at data_0217d348); only the fields used by these files are named.
+// Work block of the subtask screens (pointer at subTaskWork); only the fields used by these files are named.
 typedef struct SubtaskPushStartWork {
     u8 unk_00[0x51c];
     s32 phase;         // 0x51c: 0 while waiting for a press, then 1 and up

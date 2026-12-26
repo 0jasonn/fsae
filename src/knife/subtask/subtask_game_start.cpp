@@ -26,14 +26,14 @@
 
 // subTask_game_start_reload (0x020c70ac): sets the state bytes of the subtask (1 and 2)
 void subTask_game_start_reload(void) {
-    ((u8 *)&data_0217d23c)[0xd0] = 1;
-    ((u8 *)&data_0217d23c)[0xd1] = 2;
+    ((u8 *)&screenFlags)[0xd0] = 1;
+    ((u8 *)&screenFlags)[0xd1] = 2;
 }
 
 // subTask_game_start_init_vram (0x020c70c8): clears the work counters, resets the BG offsets, assigns the sub screen
 // VRAM banks and sets up the four sub screen backgrounds. With a nonzero mode the window values are the game start ones.
 void subTask_game_start_init_vram(s32 mode) {
-    SubtaskPushStartWork **work = (SubtaskPushStartWork **)&data_0217d348;
+    SubtaskPushStartWork **work = (SubtaskPushStartWork **)&subTaskWork;
 
     (*work)->frameCount = 0;
     (*work)->blinkCount = 0;
@@ -52,15 +52,15 @@ void subTask_game_start_init_vram(s32 mode) {
     *(volatile u16 *)0x0400100c = (*(volatile u16 *)0x0400100c & ~3) | 2;
     *(volatile u16 *)0x0400100e = (*(volatile u16 *)0x0400100e & ~3) | 3;
     if (mode == 0) {
-        *(u32 *)(((u8 *)&data_0217d23c) + 0xfc) = 4;
-        *(u32 *)(((u8 *)&data_0217d23c) + 0x100) = 0x3e;
-        *(u32 *)(((u8 *)&data_0217d23c) + 0x104) = 0xa;
-        *(u32 *)(((u8 *)&data_0217d23c) + 0x108) = 6;
+        *(u32 *)(((u8 *)&screenFlags) + 0xfc) = 4;
+        *(u32 *)(((u8 *)&screenFlags) + 0x100) = 0x3e;
+        *(u32 *)(((u8 *)&screenFlags) + 0x104) = 0xa;
+        *(u32 *)(((u8 *)&screenFlags) + 0x108) = 6;
     } else {
-        *(u32 *)(((u8 *)&data_0217d23c) + 0xfc) = 0;
-        *(u32 *)(((u8 *)&data_0217d23c) + 0x100) = 0;
-        *(u32 *)(((u8 *)&data_0217d23c) + 0x104) = 0x1f;
-        *(u32 *)(((u8 *)&data_0217d23c) + 0x108) = 0x1f;
+        *(u32 *)(((u8 *)&screenFlags) + 0xfc) = 0;
+        *(u32 *)(((u8 *)&screenFlags) + 0x100) = 0;
+        *(u32 *)(((u8 *)&screenFlags) + 0x104) = 0x1f;
+        *(u32 *)(((u8 *)&screenFlags) + 0x108) = 0x1f;
     }
 }
 
@@ -79,7 +79,7 @@ void subTask_game_start_init(void) {
 
     data_02186fdc = &data_02186fe0;
     MI_CpuFill(&data_02186fe0, 0, 0x6c);
-    ((SubtaskPushStartWork *)data_0217a23c.work)->frameCount = 0;
+    ((SubtaskPushStartWork *)screenResources.work)->frameCount = 0;
     subtask_init_hblank_raster(0);
     requestFlag = &data_0217d30c;
     if (*requestFlag == 1) {
@@ -101,9 +101,9 @@ void subTask_game_start_init(void) {
         GXx_SetMasterBrightness_((void *)0x0400106c, -0x10);
         *(u32 *)0x04001000 = (*(u32 *)0x04001000 & ~0x1f00) | 0x900;
     }
-    data_0217a23c.gameStartScrollY = 0x40;
-    data_0217a23c.panelPos[3].x = 0;
-    data_0217a23c.panelPos[3].y = data_0217a23c.gameStartScrollY;
+    screenResources.gameStartScrollY = 0x40;
+    screenResources.panelPos[3].x = 0;
+    screenResources.panelPos[3].y = screenResources.gameStartScrollY;
     data_02186fdc->cellCount = 4;
     data_02186fdc->cells = (UIObject *)func_0208e148(data_02186fdc->cellCount * 0x58);
     data_02186fdc->state = 0;
@@ -115,14 +115,14 @@ void subTask_game_start_init(void) {
         UIObject_init(&data_02186fdc->cells[i], (u8)i);
     }
     *requestFlag = 0;
-    ((SubtaskPushStartWork *)data_0217a23c.work)->phase = 0;
-    *(s32 *)((u8 *)data_0217a23c.work + 0x520) = 0;
-    *(s32 *)((u8 *)data_0217a23c.work + 0x524) = 0;
-    data_0217a23c.gameStartChoice = 0;
-    data_0217a23c.slots[0].frameCount = 0;
-    data_0217a23c.sprites[0].animStep = 0;
-    data_0217a23c.slots[0].x = 0;
-    data_0217a23c.slots[0].y = 0;
+    ((SubtaskPushStartWork *)screenResources.work)->phase = 0;
+    *(s32 *)((u8 *)screenResources.work + 0x520) = 0;
+    *(s32 *)((u8 *)screenResources.work + 0x524) = 0;
+    screenResources.gameStartChoice = 0;
+    screenResources.slots[0].frameCount = 0;
+    screenResources.sprites[0].animStep = 0;
+    screenResources.slots[0].x = 0;
+    screenResources.slots[0].y = 0;
     Knife_Message_setPendingPtr(0);
     app = (u8 *)KnifeApp_getInstance();
     *(s32 *)(app + 0x10) = 0;
@@ -153,7 +153,7 @@ void subTask_game_start_end(void) {
     for (i = 0; i < 4; i++) {
         subTask_free_slot(i);
     }
-    subTask_free_objinfo((OBJInfo *)data_0217a258);
+    subTask_free_objinfo((OBJInfo *)screenObjInfo);
     subTask_free_objinfo((OBJInfo *)data_02186fdc);
     func_0208e188(data_02186fdc->cells);
     func_0208e188(data_02186fdc->buffer600);
@@ -164,14 +164,14 @@ void subTask_game_start_end(void) {
 // moves the cursor with up and down, slides the lines away after A (then the next task, or the manual for the second
 // line), and goes back to the opening when nothing was pressed for a while.
 
-#define WORK ((SubtaskPushStartWork *)data_0217a23c.work)
+#define WORK ((SubtaskPushStartWork *)screenResources.work)
 #define CELLS (data_02186fdc->cells)
 
 static inline void placeCell(s32 i, s32 x, s32 y) {
     CELLS[i].durationFP = 0;
     CELLS[i].pos.x = x << 12;
     CELLS[i].pos.y = y << 12;
-    addOamUiObj(data_0217a23c.work->oam, 0x10, &CELLS[i]);
+    addOamUiObj(screenResources.work->oam, 0x10, &CELLS[i]);
 }
 
 static inline void placeCellOffset(s32 i, s32 x, s32 offset, const s32 &y) {
@@ -179,7 +179,7 @@ static inline void placeCellOffset(s32 i, s32 x, s32 offset, const s32 &y) {
     CELLS[i].durationFP = 0;
     CELLS[i].pos.x = x << 12;
     CELLS[i].pos.y = y << 12;
-    addOamUiObj(data_0217a23c.work->oam, 0x10, &CELLS[i]);
+    addOamUiObj(screenResources.work->oam, 0x10, &CELLS[i]);
 }
 
 static inline void restartCell(s32 i, s32 sequence) {
@@ -196,37 +196,37 @@ void subTask_game_start(void) {
     UIPos2 slidePos;
 
     if (Field_GetSigned5((u16 *)0x0400106c) == -1) {
-        if ((data_0217a23c.gameStartScrollY = 0) == 0) {
+        if ((screenResources.gameStartScrollY = 0) == 0) {
             *(u32 *)0x04001000 = (*(u32 *)0x04001000 & ~0x1f00) | 0x1900;
-            data_0217a23c.blendPlane1 = 0x10;
-            data_0217a23c.blendPlane2 = 8;
-            data_0217a23c.blendEv1 = WORK->phase;
-            data_0217a23c.blendEv2 = 0x1f;
+            screenResources.blendPlane1 = 0x10;
+            screenResources.blendPlane2 = 8;
+            screenResources.blendEv1 = WORK->phase;
+            screenResources.blendEv2 = 0x1f;
         }
     } else if (Field_GetSigned5((u16 *)0x0400106c) >= 0) {
         if (WORK->phase < 0x1f) {
             if (WORK->frameCount > 0x78 || taskSubStep >= 3) {
                 WORK->phase += 1;
             }
-            data_0217a23c.blendPlane1 = 0x10;
-            data_0217a23c.blendPlane2 = 8;
-            data_0217a23c.blendEv1 = WORK->phase;
-            data_0217a23c.blendEv2 = 0x1f - WORK->phase;
+            screenResources.blendPlane1 = 0x10;
+            screenResources.blendPlane2 = 8;
+            screenResources.blendEv1 = WORK->phase;
+            screenResources.blendEv2 = 0x1f - WORK->phase;
         }
-        placeCellOffset(0, posA.x, data_0217a23c.slots[0].x, posA.y);
-        placeCellOffset(1, posB.x, data_0217a23c.slots[0].x, posB.y);
-        if (data_0217a23c.sprites[0].animStep == 0 && taskSubStep >= 3) {
+        placeCellOffset(0, posA.x, screenResources.slots[0].x, posA.y);
+        placeCellOffset(1, posB.x, screenResources.slots[0].x, posB.y);
+        if (screenResources.sprites[0].animStep == 0 && taskSubStep >= 3) {
             placeCell(3, posC.x, posC.y);
             CELLS[2].pos.x = 0x2c000;
-            CELLS[2].pos.y = ((data_0217a23c.gameStartChoice << 6) + 0x40) << 12;
-            addOamUiObj(data_0217a23c.work->oam, 0x10, &CELLS[2]);
+            CELLS[2].pos.y = ((screenResources.gameStartChoice << 6) + 0x40) << 12;
+            addOamUiObj(screenResources.work->oam, 0x10, &CELLS[2]);
         }
     }
     for (i = 0; i < data_02186fdc->cellCount; i++) {
         UIObject_update(&CELLS[i]);
     }
     if (data_02186fdc->state == 1) {
-        s32 level = data_0217a23c.brightness;
+        s32 level = screenResources.brightness;
         data_0212c524 = level;
         if (level < 0x10) {
             return;
@@ -243,19 +243,19 @@ void subTask_game_start(void) {
         func_020827a8(2);
         return;
     }
-    if (WORK->phase >= 0x1f && data_0217a23c.sprites[0].animStep == 0 && taskSubStep >= 3) {
+    if (WORK->phase >= 0x1f && screenResources.sprites[0].animStep == 0 && taskSubStep >= 3) {
         if ((keysPressed & 1) != 0) {
-            data_0217a23c.slots[0].frameCount = 1;
+            screenResources.slots[0].frameCount = 1;
             CELLS[3].unk_02[1] = 0;
             SoundReq(0x3e);
-        } else if ((keysPressed & 0x40) != 0 && data_0217a23c.gameStartChoice > 0) {
-            data_0217a23c.gameStartChoice = 0;
+        } else if ((keysPressed & 0x40) != 0 && screenResources.gameStartChoice > 0) {
+            screenResources.gameStartChoice = 0;
             restartCell(0, 0);
             restartCell(1, 1);
             SoundReq(0x3d);
             data_02186fdc->idleTimer = 0;
-        } else if ((keysPressed & 0x80) != 0 && data_0217a23c.gameStartChoice == 0) {
-            data_0217a23c.gameStartChoice = 1;
+        } else if ((keysPressed & 0x80) != 0 && screenResources.gameStartChoice == 0) {
+            screenResources.gameStartChoice = 1;
             restartCell(1, 0);
             restartCell(0, 1);
             SoundReq(0x3d);
@@ -264,11 +264,11 @@ void subTask_game_start(void) {
     }
     UIPos2 slideFrom = {};
     UIPos2 slideTo = data_020df1e0;
-    if (data_0217a23c.slots[0].frameCount != 0) {
-        data_0217a23c.sprites[0].animStep += 0xcc;
-        if (data_0217a23c.sprites[0].animStep >= 0x1000) {
-            data_0217a23c.sprites[0].animStep = 0x1000;
-            if (data_0217a23c.gameStartChoice == 0) {
+    if (screenResources.slots[0].frameCount != 0) {
+        screenResources.sprites[0].animStep += 0xcc;
+        if (screenResources.sprites[0].animStep >= 0x1000) {
+            screenResources.sprites[0].animStep = 0x1000;
+            if (screenResources.gameStartChoice == 0) {
                 func_020827a8(7);
             } else {
                 data_02186fdc->state = 1;
@@ -276,14 +276,14 @@ void subTask_game_start(void) {
                 eff_white_out_init(0x1000);
             }
         }
-        slidePos = calc_easeOut(&slideFrom.x, &slideTo.x, data_0217a23c.sprites[0].animStep);
-        data_0217a23c.slots[0].x = slidePos.x;
-        data_0217a23c.slots[0].y = slidePos.y;
-        data_0217a23c.slots[0].x >>= 12;
-        data_0217a23c.slots[0].y >>= 12;
+        slidePos = calc_easeOut(&slideFrom.x, &slideTo.x, screenResources.sprites[0].animStep);
+        screenResources.slots[0].x = slidePos.x;
+        screenResources.slots[0].y = slidePos.y;
+        screenResources.slots[0].x >>= 12;
+        screenResources.slots[0].y >>= 12;
     }
     WORK->frameCount += 1;
-    if (data_0217a23c.slots[0].frameCount != 0) {
+    if (screenResources.slots[0].frameCount != 0) {
         return;
     }
     if (taskSubStep < 3) {
