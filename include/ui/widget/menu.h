@@ -189,7 +189,6 @@ s32 ScrollButton_handleInput(void *obj, MenuEventB *event, const MenuInput *inpu
 s32 ManualTocPanel_getSelectedChapter(void *obj);
 s32 ManualTocPanel_getSelectedSubPage(void *obj);
 void ManualTocPanel_pressCloseButton(void *obj);
-void Ctrl_freeVirtualBlock(void *self, s32 value);
 void Gx_setBrightnessPair(s32 value);
 void PageHeaderPanel_setText(void *obj, s32 a, s32 b);
 void Menu_SwitchPage(MenuWork *menu, const void *data, void *obj, s32 flag);

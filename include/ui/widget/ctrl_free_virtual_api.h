@@ -6,7 +6,8 @@
 #include "engine/entity.h"
 
 extern "C" {
-void Ctrl_freeVirtualBlockB(void *holder, void *block);
+void ScrollIndicator_delete(void *holder, void *block);
+void Page_delete(void *holder, void *block);
 }
 
 #endif

@@ -24,15 +24,19 @@ typedef struct NTPGLayout {
     void **resources;
 } NTPGLayout;
 
-// Resource provider of a layout: slot 2 finds a resource of a type by its name, slot 3 loads it
-class NTPGSource {
+// ntmv::m2d::ResourceAccessor (name from the ROM's type information): finds the files of a layout by type (a four
+// character code, the name of the directory) and name. Declared without definitions, so no vtable is emitted. The method
+// names are provisional; the functions of the only implementation, ArcResourceAccessor, are in src/engine/rec_*.cpp.
+class ResourceAccessor {
 public:
-    virtual void *classInfo(void);
-    virtual void release(void);
-    virtual void *find(u32 kind, const char *name);
-    virtual void *load(u32 kind, const char *name);
+    virtual void *dtor(void);
+    virtual void deletingDtor(void);
+    virtual void *findCommon(u32 type, const char *name);  // <root>/<type>/<name>
+    virtual void *find(u32 type, const char *name);        // in the directory of the variant when one is set
+    virtual void setVariant(u32 variant);                  // two character code
+    virtual BOOL exists(u32 type, u16 variant, const char *name);
 };
 
-extern "C" BOOL Layout_build(NTPGLayout *self, void *holder, NTFileHeader *resource, NTPGSource *source);
+extern "C" BOOL Layout_build(NTPGLayout *self, void *holder, NTFileHeader *resource, ResourceAccessor *source);
 
 #endif

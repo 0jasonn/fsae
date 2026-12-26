@@ -43,15 +43,15 @@ void Menu_Create(void *self, void *bufA, s32 bufB, s32 arg5, u16 arg6) {
 
     Menu_SetupDisplay();
     menu->scriptMounted = NarcArchive_Mount(&menu->scriptArchive, menuScriptArchiveName, (u8 *)bufA) != 0;
-    Rec_setName((u8 *)menu + 0x40500, menuScriptArcPath);
-    Rec_setName(menu->sub.resources, menuGpArcPath);
+    ArcResourceAccessor_attach((u8 *)menu + 0x40500, menuScriptArcPath);
+    ArcResourceAccessor_attach(menu->sub.resources, menuGpArcPath);
     menu->imageMounted = NarcArchive_Mount(&menu->imageArchive, menuImageArchiveName, (u8 *)bufB) != 0;
     Menu_SetTable(menu, (void *const *)arg5);
-    Menu_InitPool((MenuPool *)menu->soundPool, (s32)Ctrl_lookupEntry((s32)menuSoundDataPath));
+    Menu_InitPool((MenuPool *)menu->soundPool, (s32)MenuFile_get((s32)menuSoundDataPath));
 
     holder.ptr = menu;
     Menu_SetWord((s32 *)&menu->sub.list, (s32)menu);
-    Menu_SetWord18(&menu->sub.list, (s32)Ctrl_lookupEntry((s32)menuWallpaperPath));
+    Menu_SetWord18(&menu->sub.list, (s32)MenuFile_get((s32)menuWallpaperPath));
     menu->sub.list.buffer = (u8 *)menu + 0x370;
     menu->sub.list.bufferWidth = 0x100;
     menu->sub.list.bufferHeight = 0x200;
@@ -80,11 +80,11 @@ void Menu_Create(void *self, void *bufA, s32 bufB, s32 arg5, u16 arg6) {
     UIPanel_setChildren(menu->subWidgets, &holder, items, 2, pos2, size1);
     Menu_LoadManual(menu, arg6);
 
-    NTFileHeader *file = (NTFileHeader *)((NTPGSource *)menu->sub.resources)->load(0x6e747067, (const char *)menuUiTextLayoutName);
+    NTFileHeader *file = (NTFileHeader *)((ResourceAccessor *)menu->sub.resources)->find(0x6e747067, (const char *)menuUiTextLayoutName);
     layoutHolder.ptr = menu;
     layoutPtr = &layoutHolder;
     menu->listLayout = Page_create(layoutPtr);
-    Layout_build((NTPGLayout *)menu->listLayout, layoutPtr, file, (NTPGSource *)menu->sub.resources);
+    Layout_build((NTPGLayout *)menu->listLayout, layoutPtr, file, (ResourceAccessor *)menu->sub.resources);
 
     Pane **children = ((NTPGLayout *)menu->listLayout)->root->children;
     s32 i;

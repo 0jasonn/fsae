@@ -29,11 +29,11 @@ u16 *TileBuffer_getRow(void *self, u32 index) {
     return base + rowWidth * (index & (rowCount - 1));
 }
 
-// tile_row_2: function TileMap_setupFromSrc (0x020b7528), matching. It follows TileBuffer_getRow.
+// tile_row_2: function TexelPicker_create (0x020b7528), matching. It follows TileBuffer_getRow.
 
-// TileMap_setupFromSrc(self, src) (0x020b7528, provisional name): constructs the texel picker for the format of the
+// TexelPicker_create(self, src) (0x020b7528, provisional name): constructs the texel picker for the format of the
 // texture src in the buffer self (format 4: 256 colour palette, format 7: direct colour). Returns self.
-void *TileMap_setupFromSrc(void *self, void **src) {
+void *TexelPicker_create(void *self, void **src) {
     const TextureHandle *texture = (const TextureHandle *)src;
     u8 format = texture->resource->file->kind;
 

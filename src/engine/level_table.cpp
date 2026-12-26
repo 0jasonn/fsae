@@ -4,19 +4,19 @@
 #include "ui/widget/pane.h"
 #include "engine/level_table_api.h"
 
-// level_table: functions Level_getEntry (0x020b70c0) and Level_noop (0x020b70e4), both matching.
+// level_table: functions DrawInfo_getFont (0x020b70c0) and ResourceAccessor_dtor (0x020b70e4), both matching.
 
-// Level_getEntry(self, level) (0x020b70c0, provisional name): returns entry 2 of the table at +0x18 when level is below
-// 0x10, entry 1 when it is exactly 0x10 and entry 0 above it
-void *Level_getEntry(void *self, u32 level) {
+// DrawInfo_getFont(self, fontSize) (0x020b70c0, provisional name): the font for a text box: entry 2 of the font table
+// at +0x18 for sizes below 0x10, entry 1 for 0x10 and entry 0 above it
+void *DrawInfo_getFont(void *self, u32 fontSize) {
     u32 index;
     void **table;
 
     index = 1;
-    if (level < 0x10) {
+    if (fontSize < 0x10) {
         index = 2;
     } else {
-        if (level > 0x10) {
+        if (fontSize > 0x10) {
             index = 0;
         }
     }
@@ -24,15 +24,15 @@ void *Level_getEntry(void *self, u32 level) {
     return table[index];
 }
 
-// Level_noop(self) (0x020b70e4, provisional name): does nothing
-void Level_noop(void *self) {
+// ResourceAccessor_dtor(self) (0x020b70e4, provisional name): does nothing
+void ResourceAccessor_dtor(void *self) {
 }
 
-// level_table_2: function Level_deletingDtor (0x020b70e8), matching. It follows Level_noop, the empty destructor of the
-// Level class, and frees the block through operator delete.
+// level_table_2: function ResourceAccessor_deletingDtor (0x020b70e8), matching. It follows ResourceAccessor_dtor, the empty destructor of the
+// class ResourceAccessor, and frees the block through operator delete.
 
-// Level_deletingDtor(self) (0x020b70e8, provisional name): deleting destructor of the Level class, returns self
-void *Level_deletingDtor(void *self) {
+// ResourceAccessor_deletingDtor(self) (0x020b70e8, provisional name): deleting destructor of ResourceAccessor, returns self
+void *ResourceAccessor_deletingDtor(void *self) {
     operator delete(self);
     return self;
 }

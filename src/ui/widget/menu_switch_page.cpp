@@ -40,11 +40,11 @@ extern "C" void Menu_SwitchPage(MenuWork *menu, const void *key, void *source, s
         ScrollIndicator_setScroll(menu->views[j], 0);
     }
     Menu_Reset(menu);
-    resource = ((NTPGSource *)source)->load(0x6e747067, (const char *)key);
+    resource = ((ResourceAccessor *)source)->find(0x6e747067, (const char *)key);
     if (resource != NULL) {
         holder = menu;
         menu->sub.pageLayout = (s32)Page_create(&holder);
-        Layout_build((NTPGLayout *)menu->sub.pageLayout, &holder, (NTFileHeader *)resource, (NTPGSource *)source);
+        Layout_build((NTPGLayout *)menu->sub.pageLayout, &holder, (NTFileHeader *)resource, (ResourceAccessor *)source);
         *(u16 *)((u8 *)menu->sub.pageLayout + 0x1c) = 0xae;
         Menu_SetActive(&menu->sub.list, menu->sub.pageLayout);
         menu->scrollButtons->contentHeight =

@@ -5,71 +5,68 @@
 #include "engine/nns_g2d.h"
 #include "engine/fs_dirfile_api.h"
 
-// ctrl_find: functions Ctrl_findEntryA (0x020bbe50) to Ctrl_findEntryE (0x020bbf20), provisional names. Each looks the id
+// ctrl_find: functions MenuFile_getCellBank (0x020bbe50) to MenuFile_getScreenData (0x020bbf20), provisional names. Each looks the path
 // up with Fs_GetDirFileOffset and returns the entry when its check (a different function per entry) accepts it, otherwise 0.
 
-// Ctrl_findEntryA(self, id) (0x020bbe50, provisional name): the entry of id when NNS_G2dGetUnpackedCellBank accepts it
-extern "C" void *Ctrl_findEntryA(void *self, s32 id);
-void *Ctrl_findEntryA(void *self, s32 id) {
+// MenuFile_getCellBank(out, path) (0x020bbe50, provisional name): the file at path when NNS_G2dGetUnpackedCellBank accepts it
+void *MenuFile_getCellBank(void *out, const void *path) {
     void *entry;
 
-    entry = Fs_GetDirFileOffset((const void *)id);
+    entry = Fs_GetDirFileOffset(path);
     if (entry != NULL) {
-        if (NNS_G2dGetUnpackedCellBank(entry, (u8 **)self) != 0) {
+        if (NNS_G2dGetUnpackedCellBank(entry, (u8 **)out) != 0) {
             return entry;
         }
     }
     return NULL;
 }
 
-// Ctrl_findEntryB(self, id) (0x020bbe84, provisional name): the same with NNS_G2dGetUnpackedAnimBank
-extern "C" void *Ctrl_findEntryB(void *self, s32 id);
-void *Ctrl_findEntryB(void *self, s32 id) {
+// MenuFile_getAnimBank(out, path) (0x020bbe84, provisional name): the same with NNS_G2dGetUnpackedAnimBank
+void *MenuFile_getAnimBank(void *out, const void *path) {
     void *entry;
 
-    entry = Fs_GetDirFileOffset((const void *)id);
+    entry = Fs_GetDirFileOffset(path);
     if (entry != NULL) {
-        if (NNS_G2dGetUnpackedAnimBank(entry, (u8 **)self) != 0) {
+        if (NNS_G2dGetUnpackedAnimBank(entry, (u8 **)out) != 0) {
             return entry;
         }
     }
     return NULL;
 }
 
-// Ctrl_findEntryC(self, id) (0x020bbeb8, provisional name): the same with NNS_G2dGetUnpackedCharacterData
-extern "C" void *Ctrl_findEntryC(void *self, s32 id);
-void *Ctrl_findEntryC(void *self, s32 id) {
+// MenuFile_getCharacterData(out, path) (0x020bbeb8, provisional name): the same with NNS_G2dGetUnpackedCharacterData
+void *MenuFile_getCharacterData(void *out, const void *path) {
     void *entry;
 
-    entry = Fs_GetDirFileOffset((const void *)id);
+    entry = Fs_GetDirFileOffset(path);
     if (entry != NULL) {
-        if (NNS_G2dGetUnpackedCharacterData(entry, (NNSG2dCharacterData **)self) != 0) {
+        if (NNS_G2dGetUnpackedCharacterData(entry, (NNSG2dCharacterData **)out) != 0) {
             return entry;
         }
     }
     return NULL;
 }
 
-// Ctrl_findEntryD(self, id) (0x020bbeec, provisional name): the same with NNS_G2dGetUnpackedPaletteData
-void *Ctrl_findEntryD(void *self, s32 id) {
+// MenuFile_getPaletteData(out, path) (0x020bbeec, provisional name): the same with NNS_G2dGetUnpackedPaletteData
+void *MenuFile_getPaletteData(void *out, const void *path) {
     void *entry;
 
-    entry = Fs_GetDirFileOffset((const void *)id);
+    entry = Fs_GetDirFileOffset(path);
     if (entry != NULL) {
-        if (NNS_G2dGetUnpackedPaletteData(entry, (NNSG2dPaletteData **)self) != 0) {
+        if (NNS_G2dGetUnpackedPaletteData(entry, (NNSG2dPaletteData **)out) != 0) {
             return entry;
         }
     }
     return NULL;
 }
 
-// Ctrl_findEntryE(self, id) (0x020bbf20, provisional name): the same with NNS_G2dGetUnpackedScreenData
-void *Ctrl_findEntryE(void *self, s32 id) {
+// MenuFile_getScreenData(out, path) (0x020bbf20, provisional name): the same with NNS_G2dGetUnpackedScreenData
+void *MenuFile_getScreenData(void *out, const void *path) {
     void *entry;
 
-    entry = Fs_GetDirFileOffset((const void *)id);
+    entry = Fs_GetDirFileOffset(path);
     if (entry != NULL) {
-        if (NNS_G2dGetUnpackedScreenData(entry, (NNSG2dScreenData **)self) != 0) {
+        if (NNS_G2dGetUnpackedScreenData(entry, (NNSG2dScreenData **)out) != 0) {
             return entry;
         }
     }

@@ -49,7 +49,7 @@ static inline int NTPG_checkVersion(u8 major, u8 minor) {
 }
 
 // Layout_build (0x020b4f00, provisional name): builds the pane tree of a layout from the blocks of its 'NTPG' file
-BOOL Layout_build(NTPGLayout *self, void *holder, NTFileHeader *resource, NTPGSource *source) {
+BOOL Layout_build(NTPGLayout *self, void *holder, NTFileHeader *resource, ResourceAccessor *source) {
     s32 i;
     Pane *parent;
     const NTPGChunk *chunk;
@@ -87,7 +87,7 @@ BOOL Layout_build(NTPGLayout *self, void *holder, NTFileHeader *resource, NTPGSo
             self->resources = lobby_allocPtrArray(holder, self->resourceCount);
             entries = ((const NTPGCountChunk *)chunk)->entries;
             for (j = 0; j < self->resourceCount; j++) {
-                self->resources[j] = source->find(0x6e747466,
+                self->resources[j] = source->findCommon(0x6e747466,
                     NTPGStringBlock_get((const NTPGStringBlock *)ctx.nameBlock, entries[j].nameIndex));
             }
             ctx.table = (PaneTable *)&self->resourceCount;

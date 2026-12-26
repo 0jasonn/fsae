@@ -2,23 +2,23 @@
 #include "global.h"
 #include "types.h"
 #include "engine/rec_format_api.h"
+#include "engine/arc_resource_accessor.h"
 
-// rec_format_2: functions Rec_formatU32 (0x020b7268), Rec_formatHalfOrU32 (0x020b728c) and Rec_formatCond (0x020b72ec),
-// matching. They follow Rec_setName (0x020b7248, rec_init.cpp) and call the two formatters of rec_format.cpp.
-// The record layout (name at +4, output at +0x83, halfword at +0x102) is described in rec_format.cpp.
+// rec_format_2: functions ArcResourceAccessor_findCommon (0x020b7268), ArcResourceAccessor_find (0x020b728c) and ArcResourceAccessor_exists (0x020b72ec),
+// matching. They follow ArcResourceAccessor_attach (0x020b7248, rec_init.cpp) and call the two formatters of rec_format.cpp.
+// The record layout is in engine/arc_resource_accessor.h.
 
-extern "C" s32 Rec_formatStrU32(void *dst, s32 size, const u8 *name, u32 value, s32 arg);
-extern "C" s32 Rec_formatStrU32S16(void *dst, s32 size, const u8 *name, u32 value, u16 half, s32 arg);
 
-// Rec_formatCond(rec, value, half, arg) (0x020b72ec, provisional name): formats the record as Rec_formatStrU32S16 when
-// half is not zero and as Rec_formatStrU32 otherwise; returns whether the formatted length is not zero
-BOOL Rec_formatCond(void *self, u32 value, u16 half, s32 arg) {
-    s32 length;
+// ArcResourceAccessor_exists(rec, value, half, arg) (0x020b72ec, provisional name): looks up as ResourcePath_findVariant when
+// half is not zero and as ResourcePath_find otherwise; returns whether the file exists
+BOOL ArcResourceAccessor_exists(void *self, u32 value, u16 half, s32 arg) {
+    ArcResourceAccessor *accessor = (ArcResourceAccessor *)self;
+    s32 file;
 
     if (half != 0) {
-        length = Rec_formatStrU32S16((u8 *)self + 0x83, 0x7f, (u8 *)self + 4, value, half, arg);
+        file = ResourcePath_findVariant(accessor->path, sizeof(accessor->path), accessor->rootDir, value, half, arg);
     } else {
-        length = Rec_formatStrU32((u8 *)self + 0x83, 0x7f, (u8 *)self + 4, value, arg);
+        file = ResourcePath_find(accessor->path, sizeof(accessor->path), accessor->rootDir, value, arg);
     }
-    return length != 0;
+    return file != 0;
 }

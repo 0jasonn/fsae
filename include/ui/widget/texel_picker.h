@@ -3,8 +3,8 @@
 
 // Texel pickers of the layout library: they read single texels of a texture as direct colours. The class names are the
 // ones in the ROM's type information (N4ntmv3m2d6detail...: ntmv::m2d::detail). The base class has its vtable at 0x02126c18
-// (Rec_returnZero), DirectTexelPicker at 0x02126c3c (TileMap_getCell) and Palette256TexelPicker at 0x02126c30
-// (TileMap_getCellAttr); TileMap in tile_record.h is the same object as a plain struct.
+// (TexelPicker_pick), DirectTexelPicker at 0x02126c3c (DirectTexelPicker_pick) and Palette256TexelPicker at 0x02126c30
+// (Palette256TexelPicker_pick); TileMap in tile_record.h is the same object as a plain struct.
 
 #include "global.h"
 #include "types.h"

@@ -5,6 +5,7 @@
 #include "ui/widget/ctrl_init_api.h"
 #include "ui/widget/res_player_pool.h"
 #include "engine/nns_g2d.h"
+#include "ui/widget/ctrl_find_api.h"
 
 // ctrl_init: functions ResPlayerPool_setupMain (0x020bc0e4) and ResPlayerPool_setupSub (0x020bc170), provisional names. They differ in the
 // clear flag, the final mode and the three data tables.
@@ -16,9 +17,6 @@ extern u8 ctrlSubCellPath[];
 extern u8 ctrlSubAnimPath[];
 extern u8 ctrlSubCharPath[];
 
-extern "C" void *Ctrl_findEntryA(void *self, void *id);
-extern "C" void *Ctrl_findEntryB(void *self, void *id);
-extern "C" void *Ctrl_findEntryC(void *self, void *id);
 
 // ResPlayerPool_setupMain(self, arg) (0x020bc0e4, provisional name): stores arg, clears 0x80 bytes of the block at +0x2c18 (flag 0),
 // finds the entries A (+0xc) and B (+0x10) and the record C, resets an image proxy and calls ObjChar_Load with mode 1
@@ -29,9 +27,9 @@ void ResPlayerPool_setupMain(void *selfv, void *arg) {
 
     self->menu = (u32)arg;
     OamRing_Alloc((OamRing *)self->oamRing, 0, 0x80, 0);
-    self->cellFile = (u32)Ctrl_findEntryA(&self->cursorTable, ctrlMainCellPath);
-    self->animFile = (u32)Ctrl_findEntryB(&self->entryTable, ctrlMainAnimPath);
-    Ctrl_findEntryC(&record, ctrlMainCharPath);
+    self->cellFile = (u32)MenuFile_getCellBank(&self->cursorTable, ctrlMainCellPath);
+    self->animFile = (u32)MenuFile_getAnimBank(&self->entryTable, ctrlMainAnimPath);
+    MenuFile_getCharacterData(&record, ctrlMainCharPath);
     NNS_G2dInitImageProxy(&image);
     ObjChar_Load(record, 0, 1, &image);
 }
@@ -44,9 +42,9 @@ void ResPlayerPool_setupSub(void *selfv, void *arg) {
 
     self->menu = (u32)arg;
     OamRing_Alloc((OamRing *)self->oamRing, 0, 0x80, 1);
-    self->cellFile = (u32)Ctrl_findEntryA(&self->cursorTable, ctrlSubCellPath);
-    self->animFile = (u32)Ctrl_findEntryB(&self->entryTable, ctrlSubAnimPath);
-    Ctrl_findEntryC(&record, ctrlSubCharPath);
+    self->cellFile = (u32)MenuFile_getCellBank(&self->cursorTable, ctrlSubCellPath);
+    self->animFile = (u32)MenuFile_getAnimBank(&self->entryTable, ctrlSubAnimPath);
+    MenuFile_getCharacterData(&record, ctrlSubCharPath);
     NNS_G2dInitImageProxy(&image);
     ObjChar_Load(record, 0, 2, &image);
 }

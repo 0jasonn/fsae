@@ -6,7 +6,7 @@
 #include "engine/entity.h"
 
 extern "C" {
-void *Ctrl_lookupEntry(s32 id);
+void *MenuFile_get(s32 id);
 }
 
 #endif

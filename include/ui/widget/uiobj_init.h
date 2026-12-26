@@ -2,10 +2,10 @@
 #define UI_WIDGET_UIOBJ_INIT_H
 
 #include "types.h"
+#include "engine/packed_set_api.h"
 
 extern "C" {
-void *Obj_initVtableB(void *self);
-void *Obj_initVtableC(void *self);
+void *ArcResourceAccessor_ctor(void *self);
 }
 
 #endif

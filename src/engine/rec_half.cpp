@@ -3,10 +3,11 @@
 #include "types.h"
 #include "ui/widget/pane.h"
 #include "engine/rec_half_api.h"
+#include "engine/arc_resource_accessor.h"
 
-// rec_half: function Rec_setHalf102 (0x020b72e0), matching.
+// rec_half: function ArcResourceAccessor_setVariant (0x020b72e0), matching.
 
-// Rec_setHalf102(self, value) (0x020b72e0, provisional name): stores the halfword value at +0x102 of the record
-void Rec_setHalf102(void *self, u32 value) {
-    *(u16 *)((u8 *)self + 0x102) = value;
+// ArcResourceAccessor_setVariant(self, value) (0x020b72e0, provisional name): sets the two character code of the variant directory
+void ArcResourceAccessor_setVariant(void *self, u32 value) {
+    ((ArcResourceAccessor *)self)->variant = value;
 }

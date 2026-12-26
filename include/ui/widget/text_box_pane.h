@@ -8,7 +8,7 @@ typedef struct TextBoxSpec {
     s16 x, y, w, h;
     u16 textIndex;
     u16 lineCount;
-    s16 field14, fontIndex, charSpacing, lineGap;
+    s16 field14, fontSize, charSpacing, lineGap;
     u16 color;
     u8 align, flags;
     s16 marginLeft, marginRight, marginTop, marginBottom;
@@ -30,7 +30,7 @@ typedef struct TextBoxPane : PaneBase {
     /* 26 */ s16 contentHeight; // of all lines with the gaps
     /* 28 */ u16 color;
     /* 2a */ s16 field2a;
-    /* 2c */ s16 fontIndex;
+    /* 2c */ s16 fontSize;      // DrawInfo_getFont picks one of three fonts by it
     /* 2e */ s16 lineGap;
     /* 30 */ s16 charSpacing;
     /* 34 */ TextBoxLine *lines;

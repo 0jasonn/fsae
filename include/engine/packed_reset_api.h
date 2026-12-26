@@ -6,8 +6,8 @@
 #include "engine/entity.h"
 
 extern "C" {
-void *Packed_deletingDtor(void *self);
-void *Packed_resetSelf(void *self);
+void *ArcResourceAccessor_deletingDtor(void *self);
+void *ArcResourceAccessor_dtor(void *self);
 }
 
 #endif

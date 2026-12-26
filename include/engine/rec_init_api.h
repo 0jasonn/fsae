@@ -6,7 +6,7 @@
 #include "engine/entity.h"
 
 extern "C" {
-s32 Rec_setName(void *self, const void *name);
+s32 ArcResourceAccessor_attach(void *self, const void *name);
 }
 
 #endif

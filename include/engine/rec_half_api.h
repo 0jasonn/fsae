@@ -6,7 +6,7 @@
 #include "engine/entity.h"
 
 extern "C" {
-void Rec_setHalf102(void *self, u32 value);
+void ArcResourceAccessor_setVariant(void *self, u32 value);
 }
 
 #endif

@@ -16,10 +16,10 @@ MenuWork *Menu_releaseBlocks(MenuWork *menu) {
     Menu_Reset(menu);
     holder = menu;
     for (i = 0; i < 2; i++) {
-        Ctrl_freeVirtualBlockB(&holder, *(void **)((u8 *)menu + 0x34c + i * 4));
+        ScrollIndicator_delete(&holder, *(void **)((u8 *)menu + 0x34c + i * 4));
     }
     TocChapterList_delete(&holder, *(void **)((u8 *)menu + 0x348));
-    Ctrl_freeVirtualBlock(&holder, (s32)*(void **)((u8 *)menu + 0x35c));
+    Page_delete(&holder, *(void **)((u8 *)menu + 0x35c));
     ResPlayerPool_delete(&holder, *(void **)((u8 *)menu + 0x344));
     ResPlayerPool_delete(&holder, *(void **)((u8 *)menu + 0x340));
     if (menu->imageArchiveFile != NULL) {
@@ -28,8 +28,8 @@ MenuWork *Menu_releaseBlocks(MenuWork *menu) {
     if (menu->scriptArchiveFile != NULL) {
         Heap_VirtualFree(menu, menu->scriptArchiveFile);
     }
-    Packed_noop((u8 *)menu + 0x40500);
-    Packed_noop((u8 *)menu + 0x403f8);
+    ResourceAccessor_baseDtor((u8 *)menu + 0x40500);
+    ResourceAccessor_baseDtor((u8 *)menu + 0x403f8);
     ((void (*)(void *))Menu_NoOp)((u8 *)menu + 0x40370);
     ((void (*)(void *))Menu_NoOp2)((u8 *)menu + 0xfc);
     return menu;

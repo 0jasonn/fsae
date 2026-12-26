@@ -4,7 +4,7 @@
 #include "ui/widget/ctrl_free_api.h"
 #include "engine/heap_vcall.h"
 
-// ctrl_free: functions ResPlayerPool_delete (0x020bc78c) and Ctrl_freeVirtualBlock (0x020bc7b8), provisional names.
+// ctrl_free: functions ResPlayerPool_delete (0x020bc78c) and Page_delete (0x020bc7b8), provisional names.
 
 // ResPlayerPool_release is declared with no parameters in src/engine/ctrl_leaf.cpp; the call here passes (block, holder) and it ignores them
 extern "C" void ResPlayerPool_release(void *block, void *holder);

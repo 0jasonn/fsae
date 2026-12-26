@@ -4,7 +4,7 @@
 #include "ui/widget/ctrl_free_virtual_api.h"
 #include "engine/heap_vcall.h"
 
-// ctrl_free_virtual_2: function Ctrl_freeVirtualBlockB (0x020bc818), provisional name, the same code as Ctrl_freeVirtualBlock.
+// ctrl_free_virtual_2: function ScrollIndicator_delete (0x020bc818), provisional name, the same code as Page_delete.
 
 
 // Block with one virtual slot: slot 0 is called with (block, holder). Declared only, never constructed, so no vtable
@@ -14,9 +14,9 @@ public:
     virtual void destroy(void *holder);
 };
 
-// Ctrl_freeVirtualBlockB(holder, block) (0x020bc818, provisional name): does nothing for a NULL block; otherwise calls
+// ScrollIndicator_delete(holder, block) (0x020bc818, provisional name): does nothing for a NULL block; otherwise calls
 // the first virtual of block with holder and frees the block from the heap at the first word of holder
-void Ctrl_freeVirtualBlockB(void *holder, void *block) {
+void ScrollIndicator_delete(void *holder, void *block) {
     if (block == NULL) {
         return;
     }

@@ -2,27 +2,28 @@
 #include "global.h"
 #include "types.h"
 #include "engine/rec_format_api.h"
+#include "engine/arc_resource_accessor.h"
 
-// rec_format_2: functions Rec_formatU32 (0x020b7268), Rec_formatHalfOrU32 (0x020b728c) and Rec_formatCond (0x020b72ec),
-// matching. They follow Rec_setName (0x020b7248, rec_init.cpp) and call the two formatters of rec_format.cpp.
-// The record layout (name at +4, output at +0x83, halfword at +0x102) is described in rec_format.cpp.
+// rec_format_2: functions ArcResourceAccessor_findCommon (0x020b7268), ArcResourceAccessor_find (0x020b728c) and ArcResourceAccessor_exists (0x020b72ec),
+// matching. They follow ArcResourceAccessor_attach (0x020b7248, rec_init.cpp) and call the two formatters of rec_format.cpp.
+// The record layout is in engine/arc_resource_accessor.h.
 
-extern "C" s32 Rec_formatStrU32(void *dst, s32 size, const u8 *name, u32 value, s32 arg);
-extern "C" s32 Rec_formatStrU32S16(void *dst, s32 size, const u8 *name, u32 value, u16 half, s32 arg);
 
-// Rec_formatU32(rec, value, arg) (0x020b7268, provisional name): Rec_formatStrU32 on the record
-s32 Rec_formatU32(void *self, u32 value, s32 arg) {
-    return Rec_formatStrU32((u8 *)self + 0x83, 0x7f, (u8 *)self + 4, value, arg);
+// ArcResourceAccessor_findCommon(rec, value, arg) (0x020b7268, provisional name): ResourcePath_find on the root directory
+s32 ArcResourceAccessor_findCommon(void *self, u32 value, s32 arg) {
+    ArcResourceAccessor *accessor = (ArcResourceAccessor *)self;
+    return ResourcePath_find(accessor->path, sizeof(accessor->path), accessor->rootDir, value, arg);
 }
 
-// Rec_formatHalfOrU32(rec, value, arg) (0x020b728c, provisional name): Rec_formatStrU32S16 when the halfword at +0x102 is
-// not zero, Rec_formatStrU32 otherwise
-s32 Rec_formatHalfOrU32(void *self, u32 value, s32 arg) {
+// ArcResourceAccessor_find(rec, value, arg) (0x020b728c, provisional name): ResourcePath_findVariant when the variant is
+// not zero, ResourcePath_find otherwise
+s32 ArcResourceAccessor_find(void *self, u32 value, s32 arg) {
+    ArcResourceAccessor *accessor = (ArcResourceAccessor *)self;
     u16 half;
 
-    half = *(u16 *)((u8 *)self + 0x102);
+    half = accessor->variant;
     if (half != 0) {
-        return Rec_formatStrU32S16((u8 *)self + 0x83, 0x7f, (u8 *)self + 4, value, half, arg);
+        return ResourcePath_findVariant(accessor->path, sizeof(accessor->path), accessor->rootDir, value, half, arg);
     }
-    return Rec_formatStrU32((u8 *)self + 0x83, 0x7f, (u8 *)self + 4, value, arg);
+    return ResourcePath_find(accessor->path, sizeof(accessor->path), accessor->rootDir, value, arg);
 }

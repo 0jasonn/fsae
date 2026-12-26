@@ -4,11 +4,11 @@
 #include "ui/widget/pane.h"
 #include "ui/widget/tile_map.h"
 
-// tile_map: functions Rec_returnZero (0x020b7570), TileMap_init (0x020b7578) and TileMap_getCell (0x020b75d0).
-// tileMapVtable is the vtable of TileMap.
+// tile_map: functions TexelPicker_pick (0x020b7570), the constructor of DirectTexelPicker (0x020b7578) and DirectTexelPicker_pick (0x020b75d0).
+// TileMap is the plain struct form of the picker classes (ui/widget/texel_picker.h).
 
 
-// Rec_returnZero(self) (0x020b7570, provisional name): returns 0
-s32 Rec_returnZero(void *self) {
+// TexelPicker_pick(self) (0x020b7570, provisional name): returns 0
+s32 TexelPicker_pick(void *self) {
     return 0;
 }

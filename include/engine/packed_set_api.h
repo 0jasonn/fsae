@@ -6,10 +6,10 @@
 #include "engine/entity.h"
 
 extern "C" {
-void Obj_initVtableB(void *self);
-void Packed_noop(void *self);
-void Packed_setS16(void *self, s32 value);
-void Packed_setU32BE(void *self, u32 value);
+void ResourceAccessor_ctor(void *self);
+void ResourceAccessor_baseDtor(void *self);
+void ResourceVariant_toString(void *self, s32 value);
+void ResourceType_toString(void *self, u32 value);
 }
 
 #endif

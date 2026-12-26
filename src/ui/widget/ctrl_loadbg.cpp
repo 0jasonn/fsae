@@ -26,15 +26,15 @@ void Ctrl_loadBgResources(void) {
 
     handle = 0;
     STD_TSNPrintf(name, 0x40, ctrlColorPalettePathFormat, OS_getOwnerFlag());
-    Ctrl_findEntryD(&handle, name);
+    MenuFile_getPaletteData(&handle, name);
     NNS_G2dInitImagePaletteProxy(&block);
     NNS_G2dLoadPalette(handle, 0, 1, &block);
     NNS_G2dLoadPalette(handle, 0, 2, &block);
-    Ctrl_findEntryC(&entry14, ctrlBgCharPath);
-    Ctrl_findEntryE(&entry10, ctrlBg03ScreenPath);
+    MenuFile_getCharacterData(&entry14, ctrlBgCharPath);
+    MenuFile_getScreenData(&entry10, ctrlBg03ScreenPath);
     BgLoad_Resources(0, entry10, entry14, (s32)handle, 0, 0);
-    Ctrl_findEntryE(&entry0c, ctrlBg02ScreenPath);
+    MenuFile_getScreenData(&entry0c, ctrlBg02ScreenPath);
     BgLoad_Resources(1, entry0c, 0, 0, 0, 0);
-    Ctrl_findEntryE(&entry08, ctrlBg00ScreenPath);
+    MenuFile_getScreenData(&entry08, ctrlBg00ScreenPath);
     BgLoad_Resources(2, entry08, 0, 0, 0, 0);
 }

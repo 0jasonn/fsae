@@ -6,9 +6,9 @@
 #include "engine/entity.h"
 
 extern "C" {
-void *Level_deletingDtor(void *self);
-void *Level_getEntry(void *self, u32 level);
-void Level_noop(void *self);
+void *ResourceAccessor_deletingDtor(void *self);
+void *DrawInfo_getFont(void *self, u32 fontSize);
+void ResourceAccessor_dtor(void *self);
 }
 
 #endif

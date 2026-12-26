@@ -6,7 +6,7 @@
 #include "engine/entity.h"
 
 extern "C" {
-void TCLi_InitAccessor(void *self, u32 a, u32 b, u32 c, u32 d);
+void NNS_G2dTextCanvasInit(void *self, u32 canvas, u32 font, u32 hSpace, u32 vSpace);
 }
 
 #endif

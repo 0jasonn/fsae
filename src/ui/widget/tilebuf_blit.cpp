@@ -29,14 +29,14 @@ void TileBuffer_blitMap(void *self, s16 *pos, void **src) {
     if ((s16)(clip.right - clip.left) == 0) {
         return;
     }
-    map.vtbl = &tileBuffer_tileMapVtable;
+    map.vtbl = &texelPickerVtable;
     map.unk_04 = 0;
     map.unk_08 = 0;
     map.unk_0c = 0;
     map.unk_0e = 0;
     map.unk_10 = 0;
     map.unk_14 = 0;
-    mapPtr = (TileMapWork *)TileMap_setupFromSrc(&map, src);
+    mapPtr = (TileMapWork *)TexelPicker_create(&map, src);
     for (row = clip.top; row < clip.bottom; row++) {
         rowData = TileBuffer_getRow(self, (s16)(pos[1] + row));
         for (col = clip.left; col < clip.right; col++) {
@@ -73,7 +73,7 @@ static inline void TileSize_set(TileSize *size, u16 w, u16 h) {
     size->h = h;
 }
 
-static inline u16 TileMap_getCell(TileMapWork *map, Point pos) {
+static inline u16 DirectTexelPicker_pick(TileMapWork *map, Point pos) {
     return ((TileMapObj *)map)->getCell((s16 *)&pos);
 }
 
@@ -115,21 +115,21 @@ void TileBuffer_blitMapRect(void *buffer, const Point &ofs, const Point &size, u
     cell[0] = 0;
     cell[1] = 0;
 
-    map.vtbl = &tileBuffer_tileMapVtable;
+    map.vtbl = &texelPickerVtable;
     map.unk_04 = 0;
     map.unk_08 = 0;
     map.unk_0c = 0;
     map.unk_0e = 0;
     map.unk_10 = 0;
     map.unk_14 = 0;
-    mapPtr = (TileMapWork *)TileMap_setupFromSrc(&map, (void **)items);
+    mapPtr = (TileMapWork *)TexelPicker_create(&map, (void **)items);
     for (s16 row = clip.top; row < clip.bottom; row++, posB += stepB) {
         rowData = TileBuffer_getRow(buffer, (s16)(ofs.y + row));
         cell[b] = Tile_min(Tile_max(posB, 0), maxB);
         x = posA;
         for (col = clip.left; col < clip.right; col++) {
             cell[a] = Tile_min(Tile_max(x, 0), maxA);
-            u16 tile = TileMap_getCell(mapPtr, *(const Point *)cell);
+            u16 tile = DirectTexelPicker_pick(mapPtr, *(const Point *)cell);
             if (tile & 0x8000) {
                 rowData[ofs.x + col] = tile;
             }

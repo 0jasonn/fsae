@@ -2,8 +2,9 @@
 #include "global.h"
 #include "types.h"
 #include "engine/heap_vcall.h"
+#include "ui/widget/ctrl_free_virtual_api.h"
 
-// ctrl_free_virtual: function Ctrl_freeVirtualBlock (0x020bc7b8), provisional name.
+// ctrl_free_virtual: function Page_delete (0x020bc7b8), provisional name.
 
 
 // Block with one virtual slot: slot 0 is called with (block, holder). Declared only, never constructed, so no vtable
@@ -13,10 +14,9 @@ public:
     virtual void destroy(void *holder);
 };
 
-// Ctrl_freeVirtualBlock(holder, block) (0x020bc7b8, provisional name): does nothing for a NULL block; otherwise calls
+// Page_delete(holder, block) (0x020bc7b8, provisional name): does nothing for a NULL block; otherwise calls
 // the first virtual of block with holder and frees the block from the heap at the first word of holder
-extern "C" void Ctrl_freeVirtualBlock(void *holder, void *block);
-void Ctrl_freeVirtualBlock(void *holder, void *block) {
+void Page_delete(void *holder, void *block) {
     if (block == NULL) {
         return;
     }

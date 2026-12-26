@@ -7,7 +7,7 @@
 
 extern "C" {
 u16 *TileBuffer_getRow(void *self, u32 index);
-void *TileMap_setupFromSrc(void *self, void **src);
+void *TexelPicker_create(void *self, void **src);
 }
 
 #endif

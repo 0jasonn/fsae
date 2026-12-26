@@ -5,9 +5,9 @@
 #include "ui/widget/tile_record.h"
 
 extern "C" {
-s32 Rec_returnZero(void *self);
+s32 TexelPicker_pick(void *self);
 }
 
-extern u8 tileMapVtable[];
+extern u8 directTexelPickerVtable[];
 
 #endif

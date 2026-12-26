@@ -6,8 +6,12 @@
 #include "engine/entity.h"
 
 extern "C" {
-void *Ctrl_findEntryD(void *self, s32 id);
-void *Ctrl_findEntryE(void *self, s32 id);
+// Look a file of the menu archives up by its path and store its unpacked data in *out. Return the file, 0 on failure.
+void *MenuFile_getCellBank(void *out, const void *path);
+void *MenuFile_getAnimBank(void *out, const void *path);
+void *MenuFile_getCharacterData(void *out, const void *path);
+void *MenuFile_getPaletteData(void *out, const void *path);
+void *MenuFile_getScreenData(void *out, const void *path);
 }
 
 #endif
