@@ -13,6 +13,7 @@
 #include "engine/cockpit_state.h"
 #include "engine/palette_buff.h"
 #include "game/keyread.h"
+#include "engine/task_state.h"
 
 // Pause: pause_req, pause_req_wait, pause_dialogDisp, pause_dialogUpdate, pause_start, pause_wait.
 
@@ -152,7 +153,6 @@ extern u16 data_0212c520;
 
 extern u16 scrollArgs[];
 extern u8 objAffineSetAlt[];
-extern u8 data_0212c4e4;
 extern Entity *data_0212c534;
 extern u16 playerKeysPrev[];
 extern u8 plScratchBuffer[];

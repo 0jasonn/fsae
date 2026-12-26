@@ -2,7 +2,7 @@
 #include "game/multiplay.h"
 #include "game/keyclear_api.h"
 #include "game/trianglewin.h"
-#include "engine/data_0212c500.h"
+#include "engine/task_state.h"
 #include "engine/irq.h"
 #include "engine/display_state.h"
 #include "engine/vblank_request.h"

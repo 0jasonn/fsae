@@ -3,11 +3,11 @@
 #include "knife/subtask/subtask_work.h"
 #include "ui/opening_api.h"
 #include "game/keyread.h"
+#include "engine/task_state.h"
 
 // subTask_push_start() (0x0209c88c): the "push start" screen. A blink counter toggles the screen mode every 45 frames,
 // then after the first 30 frames the press sets the phase and the phase steps through the fade-out sequence.
 
-extern u8 data_0212c4e4;
 
 // Display control word (REG_DISPCNT). Bits 8 to 12 are the layer enables toggled by the blink.
 #define SUBTASK_DISPCNT (*(volatile u32 *)0x04001000)
@@ -16,7 +16,7 @@ extern u8 data_0212c4e4;
 void subTask_push_start(void) {
     SubtaskPushStartWork **work;
 
-    if (data_0212c4e4 == 0 || data_0212c4e4 == 0xb) {
+    if (taskId == 0 || taskId == 0xb) {
         SUBTASK_DISPCNT = SUBTASK_DISPCNT & ~0x1f00;
         return;
     }

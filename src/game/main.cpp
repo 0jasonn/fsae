@@ -142,9 +142,9 @@ int main(void) {
         ++frameState.frameCount;
         ComMain();
         BeforeTask();
-        data_02117ef0[data_0212c4e4]();
+        taskTable[taskId]();
         subTaskEffect();
-        data_02117e6c[data_0212c4d0]();
+        subTaskTable[subTaskId]();
         ComUpdate();
         Message();
         FadeMain();

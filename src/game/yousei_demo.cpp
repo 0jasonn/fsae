@@ -5,7 +5,7 @@
 #include "actor/object/zeldafade.h"
 #include "engine/display_state.h"
 #include "engine/effect_state.h"
-#include "engine/data_0212c500.h"
+#include "engine/task_state.h"
 #include "engine/message_request.h"
 #include "game/rupeelevel.h"
 #include "engine/disp_reset.h"

@@ -5,7 +5,7 @@
 #include "engine/irq.h"
 #include "global.h"
 #include "engine/misc.h"
-#include "engine/data_0212c500.h"
+#include "engine/task_state.h"
 #include "engine/palette_buff.h"
 #include "game/keyread.h"
 #include "engine/local_player_index.h"
@@ -28,7 +28,6 @@ extern u16 data_0212c520;
 
 extern u16 scrollArgs[];
 extern u8 objAffineSetAlt[];
-extern u8 data_0212c4e4;
 extern Entity *data_0212c534;
 extern u16 playerKeysPrev[];
 extern u8 plScratchBuffer[];

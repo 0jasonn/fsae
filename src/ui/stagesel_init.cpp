@@ -6,7 +6,7 @@
 #include "engine/local_player_index.h"
 #include "ui/stagesel_common.h"
 #include "knife/comm/commframe_sync.h"
-#include "engine/data_0212c500.h"
+#include "engine/task_state.h"
 #include "engine/data_0212c564.h"
 #include "engine/map_state.h"
 #include "engine/display_state.h"
@@ -63,7 +63,7 @@ void stagesel_init0(void) {
         data_02171d58.tutorialActive = 0;
         data_02171d58.tutorialTimer = 0;
         ComRequest(4);
-        if (data_0212c4d0 == 5) {
+        if (subTaskId == 5) {
             return;
         }
         func_020827a8(5);

@@ -1,6 +1,6 @@
 #include "engine/functions.h"
 #include "game/multiplay.h"
-#include "engine/data_0212c500.h"
+#include "engine/task_state.h"
 #include "global.h"
 #include "engine/disp_reset.h"
 #include "engine/local_player_index.h"

@@ -4,7 +4,7 @@
 #include "engine/misc.h"
 #include "knife/comm/wireless_manager.h"
 #include "knife/comm/wirelessmanager.h"
-#include "engine/data_0212c500.h"
+#include "engine/task_state.h"
 #include "engine/effect_state.h"
 #include "engine/display_state.h"
 #include "engine/player.h"

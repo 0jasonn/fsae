@@ -2,7 +2,7 @@
 #include "engine/data_0212c564.h"
 #include "global.h"
 #include "ui/doorsel.h"
-#include "engine/data_0212c500.h"
+#include "engine/task_state.h"
 #include "engine/disp_reset.h"
 #include "engine/player.h"
 #include "engine/misc.h"

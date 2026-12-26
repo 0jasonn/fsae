@@ -1,6 +1,6 @@
 #include "engine/functions.h"
 #include "actor/enemy/encnt.h"
-#include "engine/data_0212c500.h"
+#include "engine/task_state.h"
 #include "global.h"
 #include "game/bganm_api.h"
 #include "engine/scr.h"

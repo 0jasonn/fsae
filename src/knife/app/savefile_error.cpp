@@ -73,7 +73,7 @@ void savefile_error_init(void) {
         knife_MakeMsgScreen(0x7f1, data_021271d4);
         *(u32 *)0x04001000 = *(u32 *)0x04001000 & ~0x10000;
         func_020827a8(0);
-        data_0212c508 = 0;
+        requestedSubTaskId = 0;
         taskSubStep = 0xff;
         break;
     case 1:

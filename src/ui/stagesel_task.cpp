@@ -1,7 +1,7 @@
 #include "engine/functions.h"
 #include "global.h"
 #include "ui/stagesel_common.h"
-#include "engine/data_0212c500.h"
+#include "engine/task_state.h"
 
 // StageSelTask (0x0207852c): runs the state handler, then sets the colour byte of the cell entries of each player
 // from the flag bit that player sends

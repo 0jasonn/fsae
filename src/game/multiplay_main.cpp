@@ -8,7 +8,7 @@
 #include "game/mathutil.h"
 #include "knife/comm/commframe_sync.h"
 #include "knife/comm/commupdatejoy.h"
-#include "engine/data_0212c500.h"
+#include "engine/task_state.h"
 #include "game/warp.h"
 #include "game/time_bonus.h"
 #include "engine/blend_request.h"

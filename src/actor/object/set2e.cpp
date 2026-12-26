@@ -79,7 +79,7 @@ void set2e_move(Entity *e) {
             if (dx < 0x120 && dy < 0xe0) {
                 e->timer--;
             }
-        } else if (data_0212c4e4 == 0xa) {
+        } else if (taskId == 0xa) {
             e->timer--;
         }
         if (e->timer == 0) {

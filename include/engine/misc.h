@@ -6,6 +6,7 @@
 
 
 #include "engine/obj_list.h"
+#include "engine/task_state.h"
 
 // Palette fade state (guessed from use)
 typedef struct UnkStruct_0216fcf8 {
@@ -34,7 +35,6 @@ extern const VoidFunc data_02104a40[];
 extern const u16 mistStepTable[];
 extern const u32 titleDialogBlock;
 #include "engine/frame_counter.h"
-extern u8 data_0212c4bc;
 extern u8 data_0212c4f8;
 #include "engine/cockpit_state.h"
 extern s32 data_02134924;

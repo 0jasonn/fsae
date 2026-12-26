@@ -9,7 +9,7 @@
 #include "global.h"
 #include "engine/display_state.h"
 #include "engine/frame_counter.h"
-#include "engine/data_0212c500.h"
+#include "engine/task_state.h"
 #include "game/cockpit.h"
 #include "game/jyouchuu.h"
 #include "game/encnt.h"

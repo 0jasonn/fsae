@@ -3,7 +3,7 @@
 #include "game/multiplay_main.h"
 #include "engine/frame_counter.h"
 #include "engine/local_player_index.h"
-#include "engine/data_0212c500.h"
+#include "engine/task_state.h"
 #include "engine/data_0212c564.h"
 #include "engine/com_work.h"
 #include "game/trianglewin.h"

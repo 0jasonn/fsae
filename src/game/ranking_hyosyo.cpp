@@ -11,7 +11,7 @@
 #include "engine/vblank_request.h"
 #include "engine/disp_reset.h"
 #include "engine/data_0212c564.h"
-#include "engine/data_0212c500.h"
+#include "engine/task_state.h"
 #include "engine/local_player_index.h"
 #include "game/ranking.h"
 #include "global.h"

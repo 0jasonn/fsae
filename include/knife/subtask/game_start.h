@@ -4,7 +4,7 @@
 // Game start subtask (subTask_game_start_*, 0x020c70ac to 0x020c75a4). Provisional names for the work block
 // that data_02186fdc points at (its storage is data_02186fe0, 0x6c bytes).
 
-#include "engine/data_0212c500.h"
+#include "engine/task_state.h"
 #include "engine/display_state.h"
 #include "knife/subtask/subtask_bg_offset.h"
 #include "engine/entity.h"

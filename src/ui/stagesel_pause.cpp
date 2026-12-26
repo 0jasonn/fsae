@@ -14,7 +14,7 @@
 #include "knife/comm/wireless_manager.h"
 #include "knife/comm/wireless_manager_methods.h"
 #include "ui/stagesel.h"
-#include "engine/data_0212c500.h"
+#include "engine/task_state.h"
 #undef data_02171d58
 
 // Head of the stage select object table (data_02171d58): the flag byte and the u16 counter at +4. SselObjTable in

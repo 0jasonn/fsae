@@ -1,5 +1,5 @@
 #include "engine/functions.h"
-#include "engine/data_0212c500.h"
+#include "engine/task_state.h"
 #include "global.h"
 #include "knife/subtask/subtask_init.h"
 #include "game/eff.h"
@@ -23,7 +23,7 @@ void subTask_empty_1(void) {
 // subTask_nop() (0x0209c6c8)
 void subTask_nop(void) {
     if (*(s32 *)(data_0217c23c + 0xf50) <= 0) {
-        func_020827a8(data_0212c508);
+        func_020827a8(requestedSubTaskId);
     }
 }
 

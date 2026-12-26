@@ -1,6 +1,6 @@
 #include "engine/functions.h"
 #include "sdk/gx/gx.h"
-#include "engine/data_0212c500.h"
+#include "engine/task_state.h"
 #include "engine/palette_buff.h"
 #include "engine/effect_state.h"
 #include "engine/display_state.h"

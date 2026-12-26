@@ -9,7 +9,7 @@
 #include "global.h"
 #include "engine/irq.h"
 #include "game/scene.h"
-#include "engine/data_0212c500.h"
+#include "engine/task_state.h"
 #include "engine/data_0212c564.h"
 
 // Opening demo scenes: op_scene_00, op_scene_01, gufu_flash, gufu_scene_02, scene_03, fairy_talkmove, scene_04,

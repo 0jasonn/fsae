@@ -3,7 +3,7 @@
 #include "ui/stagesel_common.h"
 #include "actor/object/ss.h"
 #include "actor/object/zeldafade.h"
-#include "engine/data_0212c500.h"
+#include "engine/task_state.h"
 #include "engine/data_0212c564.h"
 #include "engine/display_state.h"
 #include "engine/local_player_index.h"

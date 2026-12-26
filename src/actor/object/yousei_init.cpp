@@ -14,7 +14,7 @@
 #include "game/yousei.h"
 #include "knife/comm/singleplay_init.h"
 #include "actor/enemy/em12.h"
-#include "engine/data_0212c500.h"
+#include "engine/task_state.h"
 
 extern u8 data_0212c4f8;      // nonzero blocks all sound requests
 extern const u8 data_02117e0c[]; // data id of the fairy demo by gameState.unk_01

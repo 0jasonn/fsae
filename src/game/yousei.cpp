@@ -7,7 +7,7 @@
 #include "knife/comm/commframe_sync.h"
 #include "knife/comm/commupdatejoy.h"
 #include "ui/doorsel.h"
-#include "engine/data_0212c500.h"
+#include "engine/task_state.h"
 #include "game/yousei.h"
 
 // yousei module (fairy demo), 0x02081b64 onward.

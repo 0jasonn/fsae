@@ -108,6 +108,6 @@ void subTaskInit(void) {
     data_0212c560 = 0;
     subTaskInit_lang(KnifeApp_getCurrentLanguage(KnifeApp_getInstance()));
     InitOamManager((NNSG2dOamManagerInstance *)&data_0217a23c);
-    data_0212c4d0 = 0x7f;
+    subTaskId = 0x7f;
     func_020827a8(0);
 }

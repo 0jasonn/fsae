@@ -2,7 +2,7 @@
 #include "global.h"
 #include "types.h"
 #include "knife/comm/comm.h"
-#include "engine/data_0212c500.h"
+#include "engine/task_state.h"
 
 // Functions in this file (module com, original names from the debug build): CommInfoTask (CommInfoTask())
 

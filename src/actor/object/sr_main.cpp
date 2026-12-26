@@ -2,7 +2,7 @@
 #include "actor/object/rupeerush_api.h"
 #include "engine/cockpit_state.h"
 #include "engine/com_work.h"
-#include "engine/data_0212c500.h"
+#include "engine/task_state.h"
 #include "engine/data_0212c564.h"
 #include "engine/display_state.h"
 #include "engine/effect_state.h"

@@ -11,7 +11,7 @@
 #include "game/pause_req.h"
 #include "knife/comm/comerror_work.h"
 #include "knife/comm/wireless_manager.h"
-#include "engine/data_0212c500.h"
+#include "engine/task_state.h"
 
 // Pause exit and return: pause_exit, pause_return, pause_return_to_title, pause_retry, keyDisable,
 // Entity_DispatchByUnk09, LinkControl, Entity_InitSpriteColor, KobitoDemo.
@@ -66,7 +66,6 @@ extern u16 data_0212c520;
 
 extern u16 scrollArgs[];
 extern u8 objAffineSetAlt[];
-extern u8 data_0212c4e4;
 extern Entity *data_0212c534;
 extern u16 playerKeysPrev[];
 extern u8 plScratchBuffer[];
@@ -160,7 +159,6 @@ extern u16 data_0212c520;
 
 extern u16 scrollArgs[];
 extern u8 objAffineSetAlt[];
-extern u8 data_0212c4e4;
 extern Entity *data_0212c534;
 extern u16 playerKeysPrev[];
 extern u8 plScratchBuffer[];
@@ -217,7 +215,7 @@ void LinkControl(Entity *e) {
 
     savedA = keysHeld;
     savedB = keysPressed;
-    mode = data_0212c4e4;
+    mode = taskId;
     data_0212c534 = e;
     if (mode == 2 || mode == 10) {
         keysHeld = playerKeysPrev[e->type];

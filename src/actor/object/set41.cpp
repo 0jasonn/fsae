@@ -4,7 +4,7 @@
 #include "actor/object/set41.h"
 #include "engine/local_player_index.h"
 #include "engine/player.h"
-#include "engine/data_0212c500.h"
+#include "engine/task_state.h"
 #include "engine/em12_type_masks.h"
 
 // Set41 family (module set41), 0x0206c398 .. 0x0206c704. Address -> name: 0x0206c398 Set41, 0x0206c3b4 set41_init, 0x0206c4c0 appear,

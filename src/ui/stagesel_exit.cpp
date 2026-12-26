@@ -1,7 +1,7 @@
 #include "game/player_flags.h"
 #include "engine/functions.h"
 #include "engine/misc.h"
-#include "engine/data_0212c500.h"
+#include "engine/task_state.h"
 #include "game/scene.h"
 #include "global.h"
 #include "types.h"
@@ -70,7 +70,7 @@ void stagesel_exit(void) {
         } else {
             Task_Chain(2);
         }
-        if (data_0212c4e4 != 3) {
+        if (taskId != 3) {
             func_020827a8(6);
         }
     }

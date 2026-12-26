@@ -23,7 +23,7 @@ void warpcenter(Entity *e) {
             return;
         }
     }
-    if (data_0212c4e4 == 2) {
+    if (taskId == 2) {
         lim = gameState.playerCount - 1;
     } else {
         lim = 3;

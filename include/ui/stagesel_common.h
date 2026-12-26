@@ -12,6 +12,7 @@
 #include "engine/multisio_save.h"
 #include "game/fs_api.h"
 #include "game/player_flags.h"
+#include "engine/task_state.h"
 
 extern "C" s32 WXC_GetStateCode(void);
 extern "C" {
@@ -50,7 +51,6 @@ typedef struct SselScrollPair {
 } SselScrollPair;
 extern const SselScrollPair data_020dc67c[5];
 
-extern u8 data_0212c4d0;
 extern u8 data_0212c4b8;
 extern const u8 data_020dc704[];
 extern const EntityFunc data_020dca78[];
@@ -75,7 +75,6 @@ extern "C" void kabutowari(Entity *e); // 0x0207b400, src/actor/object/kabuto_2.
 u8 GetRandomTakara(u8 **list, u8 type);
 void set_takara2(u8 kind, u16 value, Entity *e);
 extern const EntityFunc data_020dc71c[]; // sword action table, indexed by e->action
-extern u8 data_0212c4e4;
 #include "engine/palette_buff.h"
 #include "engine/effect_state.h"
 #include "engine/com_work.h"

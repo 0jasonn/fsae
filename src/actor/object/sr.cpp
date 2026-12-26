@@ -14,7 +14,7 @@
 #include "engine/blend_request.h"
 #include "engine/player.h"
 #include "engine/misc.h"
-#include "engine/data_0212c500.h"
+#include "engine/task_state.h"
 #include "global.h"
 #include "actor/object/sr_api.h"
 #include "engine/display_state.h"

@@ -9,7 +9,7 @@
 #include "engine/disp_reset.h"
 #include "engine/data_0212c564.h"
 #include "engine/local_player_index.h"
-#include "engine/data_0212c500.h"
+#include "engine/task_state.h"
 #include "engine/irq.h"
 #include "sdk/gx/gx.h"
 
@@ -190,7 +190,7 @@ void op_init(void) {
     if (blendRequest.blendEnabled != 0) {
         return;
     }
-    if (data_0212c4bc != 0) {
+    if (previousTaskId != 0) {
         GX_DispOff();
     }
     data_0212c4f8 = 0;

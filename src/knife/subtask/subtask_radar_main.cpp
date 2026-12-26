@@ -1,11 +1,10 @@
 #include "engine/functions.h"
 #include "global.h"
 #include "engine/cockpit_state.h"
-#include "engine/data_0212c500.h"
+#include "engine/task_state.h"
 #include "engine/radar_init.h"
 #include "knife/subtask/subtask_radar_api.h"
 
-extern u8 data_0212c4e4;      // scene mode, 2 while a stage runs
 
 // subTask_radar() (0x020a6ff0): updates and draws the radar screen. Redraws the numbers on the BG data, sends it to
 // the screen, and while a stage runs draws the player markers (the starting player rotates every frame so a marker that
@@ -29,7 +28,7 @@ void subTask_radar(void) {
     DC_FlushRange(((SubtaskRadarWork *)data_0217d348)->nrcsData, *(s32 *)(bg->cObj + 8));
     BgScr_CopyBG2(((SubtaskRadarWork *)data_0217d348)->nrcsData, 0, *(s32 *)(bg->cObj + 8));
     MI_WaitDma(OamRing_dmaNo);
-    if (data_0212c4e4 != 2) {
+    if (taskId != 2) {
         return;
     }
     if ((u8)(taskStep + 0xf7) > 1) {
