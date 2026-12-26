@@ -40,7 +40,7 @@ void CommFrameUpdate(void) {
         packet = &comWork.recv[1];
         sp = (SinglePlayWork *)Knife_Single_SinglePlay_GetInstance();
         prevCont = sp->contNo;
-        if ((data_0212c4e4 == 2 && data_0212c500 == 9) || (data_0212c4e4 == 10 && data_0212c500 == 4)) {
+        if ((data_0212c4e4 == 2 && taskStep == 9) || (data_0212c4e4 == 10 && taskStep == 4)) {
             if (((u8)(messageRequest.phase & 0x7f)) == 0 && frameCounter.playersBound == 0 && CommKeyCheck(8) == 0
                 && frameCounter.pauseRequest == 0) {
                 if (playerWork[sp->contNo].callState == 0) {

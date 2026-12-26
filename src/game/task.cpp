@@ -14,6 +14,6 @@ void Task_Chain(u8 a) {
     }
     data_0212c4bc = data_0212c4e4;
     data_0212c4e4 = a;
-    data_0212c4dc = 0;
-    data_0212c500 = 0;
+    taskSubStep = 0;
+    taskStep = 0;
 }

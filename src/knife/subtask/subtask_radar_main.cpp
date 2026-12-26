@@ -32,7 +32,7 @@ void subTask_radar(void) {
     if (data_0212c4e4 != 2) {
         return;
     }
-    if ((u8)(data_0212c500 + 0xf7) > 1) {
+    if ((u8)(taskStep + 0xf7) > 1) {
         return;
     }
     if (cockpitState.mode == 0) {

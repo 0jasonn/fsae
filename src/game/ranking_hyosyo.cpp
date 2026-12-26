@@ -78,7 +78,7 @@ void make_hyosyo(void) {
 // ranking_hyosyo() (0x02055b20): result presentation of the ranking scene: builds the player table and the layers, shows the
 // scores for a while, fades out and then either returns to the stage select or chains the next task.
 void ranking_hyosyo(void) {
-    u8 step = data_0212c4dc;
+    u8 step = taskSubStep;
     u8 zero = 0;
 
     switch (step) {
@@ -95,7 +95,7 @@ void ranking_hyosyo(void) {
         displayState.bg[3].scrollY = 0x130;
         mapState.scrollX = 0;
         mapState.scrollY = 0x130;
-        data_0212c4dc++;
+        taskSubStep++;
         if (KnifeApp_isWirelessMode(KnifeApp_getInstance()) != 0) {
             frameCounter.timer = (gameState.active != 0 || gameState.score == 0) ? 0x12c : 0x294;
         } else {
@@ -107,12 +107,12 @@ void ranking_hyosyo(void) {
         if (blendRequest.blendEnabled != 0) {
             return;
         }
-        data_0212c4dc = step + 1;
+        taskSubStep = step + 1;
         break;
     case 2:
         frameCounter.timer--;
         if (frameCounter.timer == 0) {
-            data_0212c4dc = step + 1;
+            taskSubStep = step + 1;
             SoundReq(0x80040000);
             FadeSet(1, 8);
         }
@@ -131,12 +131,12 @@ void ranking_hyosyo(void) {
         MIi_CpuClearFast(zero, (void *)0x06000000, 0x20000);
         if (gameState.active != 0) {
             Task_Chain(2);
-            data_0212c500 = 1;
+            taskStep = 1;
             gameState.phaseFlags = 0x28;
             GameState_UpdatePhase();
         } else {
-            data_0212c4dc = zero;
-            data_0212c500++;
+            taskSubStep = zero;
+            taskStep++;
         }
         break;
     }
@@ -153,7 +153,7 @@ void ranking_exit(void) {
     u16 msgLines;
     s32 saveResult;
 
-    switch (data_0212c4dc) {
+    switch (taskSubStep) {
     case 0:
         CgLoad(0x15);
         SetCgColor(0, 0);
@@ -177,7 +177,7 @@ void ranking_exit(void) {
         displayState.displayFlags |= 0x100;
         FadeSet(0, 8);
         effectState.timer = 0x78;
-        data_0212c4dc++;
+        taskSubStep++;
         break;
     case 1:
         if (blendRequest.blendEnabled != 0) {
@@ -188,7 +188,7 @@ void ranking_exit(void) {
             return;
         }
         FadeSet(3, 8);
-        data_0212c4dc++;
+        taskSubStep++;
         break;
     case 2:
         if (blendRequest.blendEnabled != 0) {

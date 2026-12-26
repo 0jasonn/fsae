@@ -27,7 +27,7 @@ extern struct {
 
 // Stage select pause: stagesel_message, ssel_pause_return_to_title, stagesel_dialog.
 
-// stagesel_message, 0x0207a790. Stage select message sequence: data_0212c4dc 0 opens the message, 1 waits for the
+// stagesel_message, 0x0207a790. Stage select message sequence: taskSubStep 0 opens the message, 1 waits for the
 // message frames to finish and then starts the selection. Runs once per frame.
 void stagesel_message(void) {
     SselMessageTimes times = data_020dc690;
@@ -37,10 +37,10 @@ void stagesel_message(void) {
     CommUpdateJoy();
     comWork.send.stageFlag = 1;
     del_please_wait();
-    switch (data_0212c4dc) {
+    switch (taskSubStep) {
     case 0:
         stagesel_dialogDisp((u8)effectState.messageIndex, 0);
-        data_0212c4dc++;
+        taskSubStep++;
         break;
     case 1:
         effectState.timer = effectState.timer + 1;
@@ -68,11 +68,11 @@ void stagesel_message(void) {
 
 void ssel_pause_return_to_title(void) {
     u8 one;
-    switch (data_0212c4dc) {
+    switch (taskSubStep) {
     case 0: {
         int result = stagesel_save(localPlayerIndex);
         if (result == 0) {
-            data_0212c4dc++;
+            taskSubStep++;
             return;
         }
         if ((u32)(result - 3) <= 1) {
@@ -80,7 +80,7 @@ void ssel_pause_return_to_title(void) {
             return;
         }
         stagesel_dialogDisp(0xb, 0);
-        data_0212c4dc = 0x64;
+        taskSubStep = 0x64;
         effectState.timer = 0x78;
         break;
     }
@@ -92,7 +92,7 @@ void ssel_pause_return_to_title(void) {
         FadeSet(3, eight);
         eff_white_out_init(eight + 0x880);
         data_02171d58.counter = zero;
-        data_0212c4dc++;
+        taskSubStep++;
         break;
     }
     case 2:
@@ -109,7 +109,7 @@ void ssel_pause_return_to_title(void) {
             CommFrameUpdate();
             effectState.timer++;
         } else {
-            data_0212c4dc++;
+            taskSubStep++;
         }
         break;
     case 3: {
@@ -154,7 +154,7 @@ void ssel_pause_return_to_title(void) {
             Task_Chain(7);
             subTask_game_start_reload();
             func_020827a8(3);
-            data_0212c4dc = 1;
+            taskSubStep = 1;
         } else {
             Task_Chain(0xc);
         }
@@ -166,12 +166,12 @@ void ssel_pause_return_to_title(void) {
             return;
         }
         stagesel_dialogDelete();
-        data_0212c4dc = 1;
+        taskSubStep = 1;
         break;
     }
 }
 
-// stagesel_dialog, 0x0207abb4. Stage select dialog, once per frame. data_0212c4dc 0 waits for the answer of the
+// stagesel_dialog, 0x0207abb4. Stage select dialog, once per frame. taskSubStep 0 waits for the answer of the
 // selection dialog (data_02171d7c), 1 waits for the confirmation in the pause dialog.
 void stagesel_dialog(void) {
     u16 value;
@@ -191,17 +191,17 @@ void stagesel_dialog(void) {
     data_0212c564();
     func_020830ec();
     CommFrameUpdate();
-    switch (data_0212c4dc) {
+    switch (taskSubStep) {
     case 0:
         if (Knife_Message_selectionDialog_getResult(data_02171d7c) == 2) {
-            data_0212c500 = 4;
+            taskStep = 4;
             return;
         }
         if (Knife_Message_selectionDialog_getResult(data_02171d7c) != 1) {
             return;
         }
         if ((s8)data_02171d7c[4] == 0) {
-            data_0212c500 = 4;
+            taskStep = 4;
             return;
         }
         if (KnifeApp_isWirelessMode(KnifeApp_getInstance()) != 0) {
@@ -209,12 +209,12 @@ void stagesel_dialog(void) {
         } else {
             ssel_pause_dialogDisp(0x8ff, 6, 0);
         }
-        data_0212c4dc = 1;
+        taskSubStep = 1;
         return;
     case 1:
         if (Knife_Message_selectionDialog_getResult(data_02171d7c) == 2) {
             ssel_pause_dialogDisp(0x901, 6, 0);
-            data_0212c4dc = 0;
+            taskSubStep = 0;
             return;
         }
         if (Knife_Message_selectionDialog_getResult(data_02171d7c) != 1) {
@@ -222,11 +222,11 @@ void stagesel_dialog(void) {
         }
         if ((s8)data_02171d7c[4] == 0) {
             ssel_pause_dialogDisp(0x901, 6, 0);
-            data_0212c4dc = 0;
+            taskSubStep = 0;
             return;
         }
-        data_0212c500 = 0xa;
-        data_0212c4dc = 0;
+        taskStep = 0xa;
+        taskSubStep = 0;
         SoundReq(0x80040000);
         return;
     }

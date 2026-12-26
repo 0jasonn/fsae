@@ -15,7 +15,7 @@ void terminateInfo_move(void) {
     u16 timer;
 
     app = (u8 *)KnifeApp_getInstance();
-    switch (data_0212c4dc) {
+    switch (taskSubStep) {
     case 0:
         if (blendRequest.blendEnabled != 0) {
             return;
@@ -34,7 +34,7 @@ void terminateInfo_move(void) {
                 SoundReq(0x3e);
                 FadeSet(3, 8);
                 eff_white_out_init(0x888);
-                data_0212c4dc++;
+                taskSubStep++;
                 block->timer = 4;
             }
         }
@@ -51,7 +51,7 @@ void terminateInfo_move(void) {
                 Task_Chain(7);
                 subTask_game_start_reload();
                 func_020827a8(3);
-                data_0212c4dc = 1;
+                taskSubStep = 1;
             }
         }
         break;

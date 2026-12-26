@@ -4,7 +4,7 @@
 #include "engine/data_0212c500.h"
 
 // comerror_wait (0x02028b58): phase 0 resets the screen and the object work and starts a 0x3c frame wait
-// (effectState.timer); phase 1 counts the wait down and when it runs out starts over and advances data_0212c500.
+// (effectState.timer); phase 1 counts the wait down and when it runs out starts over and advances taskStep.
 void comerror_wait(void) {
     void *knife;
     u8 state;
@@ -15,7 +15,7 @@ void comerror_wait(void) {
     CgLoad(0x15);
     *(u16 *)0x05000000 = 0;
     data_021355a0[0] = 0;
-    state = data_0212c4dc;
+    state = taskSubStep;
     switch (state) {
     case 0:
         DispReset();
@@ -30,15 +30,15 @@ void comerror_wait(void) {
         data_0212c4f8 = 0;
         SoundInit();
         SoundReq(0x80010000);
-        next = data_0212c4dc + 1;
+        next = taskSubStep + 1;
         effectState.timer = 0x3c;
-        data_0212c4dc = next;
+        taskSubStep = next;
         break;
     case 1:
         effectState.timer -= 1;
         if (effectState.timer == 0) {
-            data_0212c4dc = 0;
-            data_0212c500 += 1;
+            taskSubStep = 0;
+            taskStep += 1;
         }
         break;
     default:

@@ -49,61 +49,61 @@ void stagesel_move(void) {
         data_0212c564();
         func_020830ec();
         CommFrameUpdate();
-        data_0212c500 = 9;
-        data_0212c4dc = 0;
+        taskStep = 9;
+        taskSubStep = 0;
         ssel_char_scr(KNIFE_CURSOR_INDEX());
         return;
     }
     if (!(enemyTypeFlags[localPlayerIndex].flags & 0x100000) && (enemyTypeFlags[localPlayerIndex].flags & 0x40000)) {
         effectState.timer = 0;
-        data_0212c4dc = 0;
+        taskSubStep = 0;
         effectState.messageIndex = 3;
-        data_0212c500 = 8;
+        taskStep = 8;
         enemyTypeFlags[localPlayerIndex].flags |= 0x100000;
         CommFrameUpdate();
         return;
     }
     if (!(enemyTypeFlags[localPlayerIndex].flags & 0x200000) && (enemyTypeFlags[localPlayerIndex].flags & 0x80000)) {
         effectState.timer = 0;
-        data_0212c4dc = 0;
+        taskSubStep = 0;
         effectState.messageIndex = 3;
-        data_0212c500 = 8;
+        taskStep = 8;
         enemyTypeFlags[localPlayerIndex].flags |= 0x200000;
         CommFrameUpdate();
         return;
     }
     if (!(enemyTypeFlags[localPlayerIndex].flags & 0x10000) && (enemyTypeFlags[localPlayerIndex].flags & 0x2000)) {
         effectState.timer = 0;
-        data_0212c4dc = 0;
+        taskSubStep = 0;
         effectState.messageIndex = 4;
-        data_0212c500 = 8;
+        taskStep = 8;
         enemyTypeFlags[localPlayerIndex].flags |= 0x10000;
         CommFrameUpdate();
         return;
     }
     if (!(enemyTypeFlags[localPlayerIndex].flags & 0x20000) && (enemyTypeFlags[localPlayerIndex].flags & 0x4000)) {
         effectState.timer = 0;
-        data_0212c4dc = 0;
+        taskSubStep = 0;
         effectState.messageIndex = 4;
-        data_0212c500 = 8;
+        taskStep = 8;
         enemyTypeFlags[localPlayerIndex].flags |= 0x20000;
         CommFrameUpdate();
         return;
     }
     if (!(enemyTypeFlags[localPlayerIndex].flags & 0x10) && (enemyTypeFlags[localPlayerIndex].flags & 1)) {
         effectState.timer = 0;
-        data_0212c4dc = 0;
+        taskSubStep = 0;
         effectState.messageIndex = 6;
-        data_0212c500 = 8;
+        taskStep = 8;
         enemyTypeFlags[localPlayerIndex].flags |= 0x10;
         CommFrameUpdate();
         return;
     }
     if (!(enemyTypeFlags[localPlayerIndex].flags & 0x20) && (enemyTypeFlags[localPlayerIndex].flags & 2)) {
         effectState.timer = 0;
-        data_0212c4dc = 0;
+        taskSubStep = 0;
         effectState.messageIndex = 7;
-        data_0212c500 = 8;
+        taskStep = 8;
         enemyTypeFlags[localPlayerIndex].flags |= 0x20;
         CommFrameUpdate();
         return;
@@ -112,9 +112,9 @@ void stagesel_move(void) {
         ObjMoveInit();
         ObjWorkPoolClear();
         effectState.timer = 0;
-        data_0212c4dc = 0;
+        taskSubStep = 0;
         effectState.messageIndex = 0;
-        data_0212c500 = 6;
+        taskStep = 6;
         enemyTypeFlags[localPlayerIndex].flags |= 0xc00;
         func_020845b0(0x06404000, data_02150fa0, 0x4000);
         CommFrameUpdate();
@@ -124,9 +124,9 @@ void stagesel_move(void) {
         ObjMoveInit();
         ObjWorkPoolClear();
         effectState.timer = 0;
-        data_0212c4dc = 0;
+        taskSubStep = 0;
         effectState.messageIndex = 0;
-        data_0212c500 = 7;
+        taskStep = 7;
         func_020845b0(0x06404000, ((u8 (*)[0x4000])data_02150fa0)[1], 0x4000);
         enemyTypeFlags[localPlayerIndex].flags |= 0x9000;
         CommFrameUpdate();
@@ -323,7 +323,7 @@ void stagesel_move(void) {
                 displayState.blendCnt = 0x3fff;
                 ZeldaFadeFinish();
                 ZeldaFadeSet(mapState.target, 0);
-                data_0212c500++;
+                taskStep++;
                 ComRequest(5);
             }
         }

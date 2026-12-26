@@ -69,7 +69,7 @@ void comerror_init(void) {
     FadeSet(0, 8);
     ((Knife::Hud::HudManager *)((u8 *)KnifeApp_getInstance() + 0x1f8))->setStateOne();
     effectState.timer = 0xb4;
-    data_0212c500++;
+    taskStep++;
 }
 
 // comerror_move() (0x02028e70): per-frame update of the communication error screen. State 0 runs the countdown and
@@ -81,7 +81,7 @@ void comerror_move(void) {
     app = (u8 *)KnifeApp_getInstance();
     CgLoad(2);
     CgLoad(0x15);
-    switch (data_0212c4dc) {
+    switch (taskSubStep) {
     case 0:
         ((Knife::Hud::HudManager *)(app + 0x1f8))->update(data_0212c4c8);
         *(u16 *)0x05000000 = 0;
@@ -96,7 +96,7 @@ void comerror_move(void) {
         if (effectState.timer == 0 && (data_0212c510 & 1)) {
             SoundReq(0x3e);
             FadeSet(3, 8);
-            data_0212c4dc = data_0212c4dc + 1;
+            taskSubStep = taskSubStep + 1;
         }
         break;
     case 1:

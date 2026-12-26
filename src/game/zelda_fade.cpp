@@ -48,8 +48,8 @@ void zelda_fade(void) {
         gameState.unk_50[1] = zero;
         BgmSet();
         StopEffectWindow();
-        data_0212c500++;
-        data_0212c4dc = zero;
+        taskStep++;
+        taskSubStep = zero;
         frameCounter.frame = zero;
         gameState.periodicFlag &= 0x7f;
         comWork.send.tag = comWork.next.tag = zero;

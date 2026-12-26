@@ -42,7 +42,7 @@ extern const s8 *const data_0211525c[];
 extern const VoidFunc rankingStepTable[];
 
 void RankingTask(void) {
-    rankingStepTable[data_0212c500]();
+    rankingStepTable[taskStep]();
 }
 
 // ranking_player_set (0x02055194): puts the demo Link of every player on the ranking floor row (y 0x1d8) and
@@ -191,7 +191,7 @@ void ranking_init(void) {
     displayState.displayFlags = 0x1d40;
     effectState.removeFlag = 0;
     FadeSet(2, 4);
-    data_0212c500++;
+    taskStep++;
 }
 
 void ranking_scroll(void) {
@@ -231,13 +231,13 @@ void ranking_calc(void) {
     data_0212c564();
     ranking_scroll();
     func_020830ec();
-    step = data_0212c4dc;
+    step = taskSubStep;
     switch (step) {
     case 0:
         if (blendRequest.blendEnabled != 0) {
             break;
         }
-        data_0212c4dc = ++step;
+        taskSubStep = ++step;
         effectState.playerFlags = 0;
         effectState.finishedCount = 0;
         SoundReq(0x195);
@@ -262,7 +262,7 @@ void ranking_calc(void) {
             }
         }
         if (effectState.finishedCount == gameState.playerCount) {
-            data_0212c4dc++;
+            taskSubStep++;
             effectState.timer = 0xb4;
             SoundReq(0x196);
         }
@@ -272,15 +272,15 @@ void ranking_calc(void) {
         if (effectState.timer != 0) {
             break;
         }
-        data_0212c4dc = step + 1;
+        taskSubStep = step + 1;
         FadeSet(1, 8);
         break;
     case 3:
         if (blendRequest.blendEnabled != 0) {
             break;
         }
-        data_0212c500++;
-        data_0212c4dc = 0;
+        taskStep++;
+        taskSubStep = 0;
         break;
     }
 }

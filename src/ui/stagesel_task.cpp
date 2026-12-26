@@ -11,8 +11,8 @@ void StageSelTask(void) {
     int n;
     u8 *app;
 
-    data_02116728[data_0212c500]();
-    if (data_0212c500 >= 6 && data_0212c500 <= 8) {
+    data_02116728[taskStep]();
+    if (taskStep >= 6 && taskStep <= 8) {
         comWork.send.stageFlag = 1;
     }
     app = data_02171e1c;

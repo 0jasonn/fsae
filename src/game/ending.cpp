@@ -30,11 +30,11 @@ void nextset(void) {
 // Starts the task chain at 9 and moves the ending phase on to 2.
 void EndingFinish(void) {
     Task_Chain(9);
-    data_0212c500 = 2;
+    taskStep = 2;
 }
 
 void EndingTask(void) {
-    endingTasks[data_0212c500]();
+    endingTasks[taskStep]();
 }
 
 // ending_msgFinishWait (0x020446b4).
@@ -71,8 +71,8 @@ void ending_init(void) {
     Entity *linked = GetSetWork(0x69, 4, 0);
     linked->x.HALF.HI = 0x1f8;
     linked->y.HALF.HI = 0x1f8;
-    data_0212c500 = 1;
-    data_0212c4dc = 0;
+    taskStep = 1;
+    taskSubStep = 0;
     data_0212c564();
     em2f_mapFlag = 0;
     ComRequest(5);
@@ -108,9 +108,9 @@ void ending_rescue(void) {
     }
     CommUpdateJoy();
     effectState.frames++;
-    endingRescueTable[data_0212c4dc]();
+    endingRescueTable[taskSubStep]();
     data_0212c564();
-    if (data_0212c4dc < 2) {
+    if (taskSubStep < 2) {
         ScrollMove();
         BgAnm();
         func_0208309c();
@@ -283,7 +283,7 @@ void ending_scene_00(void) {
         if (effectState.timer != 0) {
             break;
         }
-        data_0212c4dc++;
+        taskSubStep++;
         effectState.phase = 0;
         em12_typeMasks[0] |= 4;
         break;
@@ -407,7 +407,7 @@ void ending_scene_01(void) {
         ObjWorkPoolClear();
         ObjMoveInit();
         effectState.phase = 0;
-        data_0212c4dc++;
+        taskSubStep++;
         break;
     }
 }
@@ -465,7 +465,7 @@ void bikkuri(void) {
 // ending_finale (0x02045060): runs the phase handler, then recolours a palette row once the flags allow it.
 void ending_finale(void) {
     u8 *palette;
-    endingFinaleTable[data_0212c4dc]();
+    endingFinaleTable[taskSubStep]();
     if (em12_typeMasks[0] & 0x10) {
         return;
     }
@@ -534,7 +534,7 @@ void finale_init(void) {
     npc->x.HALF.HI = 0x90;
     npc->y.HALF.HI = 0x110;
     em2f_mapFlag = 0;
-    data_0212c4dc++;
+    taskSubStep++;
     subTask_staffroll_start_finale();
     ComRequest(4);
 }
@@ -544,7 +544,7 @@ void finale_wait(void) {
     if (WXC_GetStateCode() != 1) {
         return;
     }
-    data_0212c4dc++;
+    taskSubStep++;
     ComRequest(5);
     effectState.frames = 0;
     blendRequest.resetValue = -1;
@@ -567,7 +567,7 @@ void finale_demo(void) {
     VGroupManager();
     key = 8;
     if (CommKeyCheck(key) != 0) {
-        data_0212c4dc++;
+        taskSubStep++;
         blendRequest.resetValue = key - 9;
         PaletteFade_ClearBufferFlag();
         subTask_staffroll_cutout();
@@ -693,7 +693,7 @@ void demo_01(void) {
         subTask_staffroll_setFlagOff();
         effectState.subPhase = 0;
         effectState.phase = 0;
-        data_0212c4dc++;
+        taskSubStep++;
         break;
     }
 }

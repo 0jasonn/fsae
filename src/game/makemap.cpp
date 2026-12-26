@@ -37,7 +37,7 @@ void makemap_00(void) {
     DataLoad(0x10);
     *(u16 *)0x05000000 = 0;
     data_021355a0[0] = 0;
-    data_0212c4dc++;
+    taskSubStep++;
     data_0216efa8 = 0;
     frameCounter.timer = 0xa;
     SetCgColor(0, 0);
@@ -61,7 +61,7 @@ void makemap_sync_0204794c(void) {
         break;
     case 2: {
         u8 zero = 0;
-        data_0212c4dc += 2;
+        taskSubStep += 2;
         data_0216efa8 = zero;
         effectState.entryCount = zero;
         break;
@@ -97,7 +97,7 @@ void makemap_30(void) {
     SetCgColor(0, 0);
     displayState.savedFlags = displayState.displayFlags;
     displayState.displayFlags = 0;
-    data_0212c4dc = 0;
-    data_0212c500++;
+    taskSubStep = 0;
+    taskStep++;
     gameState.unk_8c = 0;
 }

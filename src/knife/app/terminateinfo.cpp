@@ -12,9 +12,9 @@
 // Functions in this file (original names from the debug build):
 //   TerminateInfoInfoTask (0x020c8998), terminateInfo_init (0x020c89bc)
 
-// TerminateInfoInfoTask() (0x020c8998): calls the terminate handler for the state byte at data_0212c500
+// TerminateInfoInfoTask() (0x020c8998): calls the terminate handler for the state byte at taskStep
 void TerminateInfoInfoTask(void) {
-    data_0212720c[data_0212c500]();
+    data_0212720c[taskStep]();
 }
 
 // terminateInfo_init() (0x020c89bc): sets up the screen of the terminate information: VRAM, objects, the palette
@@ -56,6 +56,6 @@ void terminateInfo_init(void) {
     ((Knife::Hud::HudManager *)(app + 0x1f8))->setStateOne();
     effectState.timer = 0xb4;
     FadeSet(0, 8);
-    data_0212c500++;
-    data_0212c4dc = 0;
+    taskStep++;
+    taskSubStep = 0;
 }

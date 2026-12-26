@@ -71,8 +71,8 @@ void setupRupeeRush(int reuseEnemy) {
     KemuriSet(obj);
 }
 
-// Staffroll step machine (module sr): StaffrollTask runs the step at data_0212c500 of srStepTable, sr_wait waits for the
-// communication to report that the step is complete. data_0212c4dc is the phase inside the wait.
+// Staffroll step machine (module sr): StaffrollTask runs the step at taskStep of srStepTable, sr_wait waits for the
+// communication to report that the step is complete. taskSubStep is the phase inside the wait.
 //   StaffrollTask (0x02077810), sr_wait (0x0207790c).
 
 extern void (*srStepTable[])(void); // srStepTable: sr_init, sr_wait, sr_makemap, sr_start, sr_main, ...
@@ -84,10 +84,10 @@ void ComRequest(u8 request); // C++ name _Z10ComRequesth
 
 // StaffrollTask (0x02077810)
 void StaffrollTask(void) {
-    srStepTable[data_0212c500]();
+    srStepTable[taskStep]();
 }
 
-// sr_init, 0x02077834: first step of the sr scene (state data_0212c500): once no blend is running, resets the display,
+// sr_init, 0x02077834: first step of the sr scene (state taskStep): once no blend is running, resets the display,
 // the object system and the players, then moves on to the next step.
 void sr_init(void) {
     if (blendRequest.blendEnabled != 0) {
@@ -112,24 +112,24 @@ void sr_init(void) {
     data_0212c540.flags = data_0212c558 = 0;
     frameCounter.stopRequest = 0;
     displayState.displayFlags |= 0x1000;
-    data_0212c500++;
+    taskStep++;
 }
 
 // sr_wait, 0x0207790c: asks the communication layer to sync (request 4) and, once it reports state 1, advances the
 // scene step and restarts the object system.
 void sr_wait(void) {
-    switch (data_0212c4dc) {
+    switch (taskSubStep) {
     case 0:
         ComRequest(4);
-        data_0212c4dc++;
+        taskSubStep++;
         break;
     case 1:
         if (WXC_GetStateCode() != 1) {
             return;
         }
         data_0212c554 = data_0212c550;
-        data_0212c500++;
-        data_0212c4dc = 0;
+        taskStep++;
+        taskSubStep = 0;
         ObjWorkPoolClear();
         ObjMoveInit();
         displayState.displayFlags &= 0xefff;

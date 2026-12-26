@@ -29,7 +29,7 @@ extern u16 playerKeysPrev[];
 void yousei_fade(void) {
     u8 i;
 
-    switch (data_0212c4dc) {
+    switch (taskSubStep) {
     case 0:
         effectState.timer = effectState.timer - 1;
         if (effectState.timer != 0) {
@@ -39,14 +39,14 @@ void yousei_fade(void) {
         displayState.blendAlpha = 0x70c;
         ZeldaFadeSet(NULL, 1);
         displayState.displayFlags = displayState.displayFlags | 0x1700;
-        data_0212c4dc = data_0212c4dc + 1;
+        taskSubStep = taskSubStep + 1;
         return;
     case 1:
         if (ZeldaFadeFlagGet() == 0) {
             return;
         }
-        data_0212c500 = data_0212c500 + 1;
-        data_0212c4dc = 0;
+        taskStep = taskStep + 1;
+        taskSubStep = 0;
         for (i = 0; i < gameState.playerCount; i++) {
             playerWork[i].state = 3;
         }
@@ -99,16 +99,16 @@ void rupee_error(u16 message) {
 extern const u16 data_02117e10[]; // message ids of the fairy demo, indexed by gameState.unk_01
 
 
-// yousei_demo, 0x020820cc. Fairy demo after the stage: the sub-step data_0212c4dc waits for the fairy, checks the
+// yousei_demo, 0x020820cc. Fairy demo after the stage: taskSubStep waits for the fairy, checks the
 // rupee level and the clear keys of every player, and requests the matching message.
 void yousei_demo(void) {
     u8 i;
-    switch (data_0212c4dc) {
+    switch (taskSubStep) {
     case 0:
         if (playerWork[0].entity->action != 2) {
             return;
         }
-        data_0212c4dc++;
+        taskSubStep++;
         effectState.timer = 0x5a;
         em12_typeMasks[0] |= 0x10;
         break;
@@ -129,7 +129,7 @@ void yousei_demo(void) {
         messageRequest.unk_03 = (messageRequest.unk_03 & ~0x1f) | 1;
         messageRequest.unk_04 = (messageRequest.unk_04 & ~0x1f) | 0xe;
         messageRequest.param = gameState.score;
-        data_0212c4dc++;
+        taskSubStep++;
         break;
     }
     case 2:
@@ -137,7 +137,7 @@ void yousei_demo(void) {
             return;
         }
         Status_ArmIfEnabled();
-        data_0212c4dc++;
+        taskSubStep++;
         break;
     case 3:
         if (yousei_msgFinishWait() != 0) {
@@ -198,14 +198,14 @@ void yousei_demo(void) {
         MessageRequest(RankCheck() + 0x131);
         messageRequest.unk_03 = (messageRequest.unk_03 & ~0x1f) | 1;
         messageRequest.unk_04 = (messageRequest.unk_04 & ~0x1f) | 0xe;
-        data_0212c4dc++;
+        taskSubStep++;
         break;
     case 4:
         if ((messageRequest.phase & 0x7f) != 6) {
             return;
         }
         Status_ArmIfEnabled();
-        data_0212c4dc++;
+        taskSubStep++;
         break;
     case 5:
         if (yousei_msgFinishWait() != 0) {
@@ -221,14 +221,14 @@ void yousei_demo(void) {
             playerWork[i].state = 4;
             playerWork[i].stateTimer = 0x78;
         }
-        data_0212c4dc++;
+        taskSubStep++;
         break;
     case 6:
         if (playerWork[0].entity->action != 2) {
             return;
         }
         em12_typeMasks[0] |= 0x100;
-        data_0212c4dc++;
+        taskSubStep++;
         effectState.timer = 0x3c;
         break;
     case 7: {
@@ -264,12 +264,12 @@ void yousei_demo(void) {
     }
 }
 
-// yousei demo, from 0x02082598: goto_nextdemo sets the demo step to 3 and clears data_0212c4dc.
+// yousei demo, from 0x02082598: goto_nextdemo sets the demo step to 3 and clears taskSubStep.
 
 // goto_nextdemo (0x02082598)
 void goto_nextdemo(void) {
-    data_0212c500 = 3;
-    data_0212c4dc = 0;
+    taskStep = 3;
+    taskSubStep = 0;
 }
 
 // Yousei demo exit and end, 0x020825bc to 0x020826b0.
@@ -279,16 +279,16 @@ void goto_nextdemo(void) {
 
 // yousei_exit (0x020825bc)
 void yousei_exit(void) {
-    switch (data_0212c4dc) {
+    switch (taskSubStep) {
     case 0:
         if ((messageRequest.phase & 0x7f) == 6) {
             Status_ArmIfEnabled();
-            data_0212c4dc = data_0212c4dc + 1;
+            taskSubStep = taskSubStep + 1;
         }
         break;
     case 1:
         if (yousei_msgFinishWait() == 0) {
-            data_0212c500 = 4;
+            taskStep = 4;
             FadeSet(3, 2);
             SoundReq(2 + 0x210);
             if (func_02081b64() != 0) {

@@ -149,7 +149,7 @@ void pause_return_to_title(void) {
         Task_Chain(7);
         subTask_game_start_reload();
         func_020827a8(3);
-        data_0212c4dc = 1;
+        taskSubStep = 1;
     } else {
         Task_Chain(0xc);
     }
@@ -189,8 +189,8 @@ void pause_retry(void) {
     gameState.unk_8c = 1;
     data_0212c4b8 = 1;
     data_0212c520 = 1;
-    data_0212c500 = 1;
-    data_0212c4dc = 0;
+    taskStep = 1;
+    taskSubStep = 0;
 }
 
 void keyDisable(void) {

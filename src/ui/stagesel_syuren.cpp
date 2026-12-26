@@ -21,7 +21,7 @@ void stagesel_syuren(void) {
     CommUpdateJoy();
     comWork.send.stageFlag = 1;
     del_please_wait();
-    switch (data_0212c4dc) {
+    switch (taskSubStep) {
     case 0:
         if (effectState.timer == 0) {
             SoundReq(0x80020000);
@@ -40,14 +40,14 @@ void stagesel_syuren(void) {
         if (effectState.timer > 6) {
             effectState.timer = 0;
             effectState.messageIndex = 0;
-            data_0212c4dc++;
+            taskSubStep++;
         }
         break;
     case 1:
         effectState.timer++;
         if (effectState.timer == 0x1e) {
             effectState.timer = 0;
-            data_0212c4dc++;
+            taskSubStep++;
             GetSetWork(0x46, 0x18, 0);
             data_02171d58->unk_18 = 9;
         }
@@ -56,7 +56,7 @@ void stagesel_syuren(void) {
         effectState.timer++;
         if (effectState.timer == 9) {
             effectState.timer = 0;
-            data_0212c4dc++;
+            taskSubStep++;
         }
         break;
     case 3:
@@ -75,12 +75,12 @@ void stagesel_syuren(void) {
                 GetSetWork(0x46, 0x19, 7);
                 data_02171d58->unk_18 = 9;
                 effectState.timer = 0;
-                data_0212c4dc = 4;
+                taskSubStep = 4;
             } else {
                 effectState.messageIndex++;
                 GetSetWork(0x46, 0x18, (u8)effectState.messageIndex);
                 data_02171d58->unk_18 = 9;
-                data_0212c4dc = 2;
+                taskSubStep = 2;
             }
         }
         break;
@@ -95,7 +95,7 @@ void stagesel_syuren(void) {
         }
         if (effectState.timer == 0x78) {
             effectState.timer = 0;
-            data_0212c4dc = 5;
+            taskSubStep = 5;
             if (enemyTypeFlags[localPlayerIndex].counter >= 5) {
                 stagesel_dialogDisp(2, 0);
             } else {

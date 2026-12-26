@@ -40,10 +40,10 @@ void stagesel_loadsel(u16 index, int mode) {
     MI_UncompressLZ16(data, (void *)request.dstAddr);
 }
 
-// stagesel_init0, 0x0207868c. Stage select setup, run once per frame by the state in data_0212c4dc:
+// stagesel_init0, 0x0207868c. Stage select setup, run once per frame by the state in taskSubStep:
 // 0 loads the graphics, 1 waits for the wireless check, 2 waits for the partner and sets their player flags.
 void stagesel_init0(void) {
-    switch (data_0212c4dc) {
+    switch (taskSubStep) {
     case 0: {
         u16 loadIndex = 0x14;
         DispReset();
@@ -55,7 +55,7 @@ void stagesel_init0(void) {
         ObjWorkPoolClear();
         ObjMoveInit();
         MessageInitialize();
-        data_0212c4dc++;
+        taskSubStep++;
         data_02171d58.pleaseWait = 0;
         data_02171d58.unk_18 = 0;
         effectState.timer = 0xa;
@@ -74,13 +74,13 @@ void stagesel_init0(void) {
             return;
         }
         if (KnifeApp_isWirelessMode(KnifeApp_getInstance()) != 0) {
-            u8 next = data_0212c4dc + 1;
+            u8 next = taskSubStep + 1;
             effectState.timer = 0;
-            data_0212c4dc = next;
+            taskSubStep = next;
             ComRequest(5);
         } else {
-            data_0212c4dc = 0;
-            data_0212c500++;
+            taskSubStep = 0;
+            taskStep++;
         }
         return;
     }
@@ -104,10 +104,10 @@ void stagesel_init0(void) {
         if (timer <= 8) {
             return;
         }
-        partnerCount = data_0212c500;
+        partnerCount = taskStep;
         effectState.timer = 0;
-        data_0212c500 = partnerCount + 1;
-        data_0212c4dc = 0;
+        taskStep = partnerCount + 1;
+        taskSubStep = 0;
         return;
     }
     }
@@ -146,7 +146,7 @@ void stagesel_init(void) {
     GetSetWork(0x46, 1, 0);
     data_0212c564();
     func_020830ec();
-    data_0212c500++;
+    taskStep++;
     effectState.timer = 0x6a;
     effectState.scrollWork = 8;
     frameState.unk_05 = 1;
@@ -320,8 +320,8 @@ void start_select(int mode) {
     cursor = GetSetWork(0x46, 7, 0);
     mapState.target = cursor;
     data_02171d58.unk_08 = cursor;
-    data_0212c4dc = 0;
-    data_0212c500 = 4;
+    taskSubStep = 0;
+    taskStep = 4;
     if (localPlayerIndex != 0) {
         set_please_wait();
     } else {
@@ -367,7 +367,7 @@ void stagesel_demo(void) {
             data_02171d58.unk_1c = GetSetWork(0x46, 3, 0);
             mapState.target = GetSetWork(0x46, 4, 0);
             effectState.timer = 0x1e;
-            data_0212c500 = 3;
+            taskStep = 3;
         } else {
             ComRequest(5);
             start_select(0);

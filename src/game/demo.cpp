@@ -7,7 +7,7 @@
 #include "engine/display_state.h"
 #include "engine/bg_buff.h"
 
-// Demo module (demo): DemoTask runs the demo phase machine (phase byte data_0212c4dc), demoWaitCk counts down the
+// Demo module (demo): DemoTask runs the demo phase machine (phase byte taskSubStep), demoWaitCk counts down the
 // phase timer, DemoBgBuffClear clears the two neighbour grids.
 //   DemoTask (0x0202a78c), demoWaitCk (0x0202a8bc), DemoBgBuffClear (0x0202a92c)
 
@@ -22,7 +22,7 @@ extern u16 data_0212c510;               // nonzero ends the phase wait early
 void DemoTask(void) {
     u32 *dispCnt;
 
-    switch (data_0212c4dc) {
+    switch (taskSubStep) {
     case 0:
         displayState.displayFlags = 0x100;
         displayState.bg[0].cnt = 8;
@@ -36,7 +36,7 @@ void DemoTask(void) {
         GX_DispOn();
         dispCnt = (u32 *)0x04001000;
         *dispCnt |= 0x10000;
-        data_0212c4dc++;
+        taskSubStep++;
         break;
     case 1:
         MultiSioInit();
@@ -46,7 +46,7 @@ void DemoTask(void) {
         break;
     case 2:
         if (blendRequest.blendEnabled == 0) {
-            data_0212c4dc = 4;
+            taskSubStep = 4;
         }
         break;
     case 3:
@@ -70,7 +70,7 @@ int demoWaitCk(void) {
     }
     effectState.timer = effectState.timer - 1;
     if (data_0212c510 != 0 || effectState.timer == 0) {
-        data_0212c4dc++;
+        taskSubStep++;
         return 1;
     }
     return 0;

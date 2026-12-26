@@ -109,8 +109,8 @@ void multiplay_main(void) {
             func_0202809c();
             SoundReq(0x80040000);
             SoundInit();
-            data_0212c500 += 2;
-            data_0212c4dc = 0;
+            taskStep += 2;
+            taskSubStep = 0;
             data_0212c4b8 = 1;
             frameCounter.timer = 0xb4;
             if (gameState.unk_01 == 5) {
@@ -127,8 +127,8 @@ void multiplay_main(void) {
             cockpitState.mode = 2;
             gameState.unk_6e = 2;
             data_0212c520 = 1;
-            data_0212c500++;
-            data_0212c4dc = 0;
+            taskStep++;
+            taskSubStep = 0;
         }
         Random();
         data_0212c554 = data_0212c550;
@@ -208,20 +208,20 @@ void multiplay_warp(void) {
         playerKeys[i] = 0;
         playerKeysPrev[i] = playerKeys[i];
     }
-    switch (data_0212c4dc) {
+    switch (taskSubStep) {
     case 0:
         data_0212c540.flags = 1;
         frameCounter.timer = 0x3c;
-        data_0212c4dc++;
+        taskSubStep++;
         break;
     case 1:
         if (frameCounter.timer-- == 0) {
             frameCounter.timer = 0x3c;
             if (gameState.active != 0 && gameState.phaseTimer == 0) {
-                data_0212c4dc = 3;
+                taskSubStep = 3;
             } else {
                 time_bonus();
-                data_0212c4dc++;
+                taskSubStep++;
             }
         }
         sfx = multiplayWarpSfx;
@@ -269,13 +269,13 @@ void multiplay_warp(void) {
                     GetSetWork(0x51, 0, 0);
                 }
             }
-            data_0212c4dc++;
+            taskSubStep++;
         }
         break;
     case 3:
         if (frameCounter.timer-- == 0) {
             gameState.unk_6e = 3;
-            data_0212c4dc++;
+            taskSubStep++;
             if (gameState.unk_01 == 5) {
                 UnlockTokiWave();
             }
@@ -289,14 +289,14 @@ void multiplay_warp(void) {
                     playerWork[i].entity->spriteSettings.b0 = 0;
                 }
             }
-            data_0212c4dc++;
+            taskSubStep++;
         }
         break;
     case 5:
         if (blendRequest.blendEnabled == 0) {
             gameState.unk_6e = 5;
             FadeSet(1, 8);
-            data_0212c4dc++;
+            taskSubStep++;
         }
         break;
     case 6:
@@ -308,8 +308,8 @@ void multiplay_warp(void) {
                 Task_Chain(next);
                 func_020827a8(next);
             } else if (!GameState_UpdatePhase()) {
-                data_0212c500 = 1;
-                data_0212c4dc = 0;
+                taskStep = 1;
+                taskSubStep = 0;
             } else {
                 if (gameState.gameMode == 2 || gameState.active != 0) {
                     Task_Chain(6);

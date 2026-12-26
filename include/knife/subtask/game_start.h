@@ -48,7 +48,7 @@ void *func_0208e148(u32 size);
 
 // Calls made by the ending and error subtasks (original signatures in original_names.tsv)
 
-// Function tables of the boot and terminate error screens (indexed by the byte at data_0212c500)
+// Function tables of the boot and terminate error screens (indexed by the byte at taskStep)
 extern u8 data_0217a258[];
 extern VoidFunc data_021271cc[];
 extern u8 data_021271d4[]; // message screen block of the save data error screen (its first word is the screen buffer)

@@ -10,7 +10,7 @@
 extern s16 data_021349e6;
 
 void stagesel_tenku(void) {
-    switch (data_0212c4dc) {
+    switch (taskSubStep) {
     case 0:
         if (--effectState.timer == 0) {
             u8 i;
@@ -23,7 +23,7 @@ void stagesel_tenku(void) {
             if (i != count) {
                 SoundReq(0x20);
             }
-            data_0212c4dc++;
+            taskSubStep++;
         }
         break;
     case 1:
@@ -33,7 +33,7 @@ void stagesel_tenku(void) {
         } else {
             effectState.tenkuScroll = 0;
             displayState.displayFlags &= 0xbfff;
-            data_0212c4dc++;
+            taskSubStep++;
             effectState.timer = 0x1e;
         }
         break;
@@ -41,9 +41,9 @@ void stagesel_tenku(void) {
         if (--effectState.timer == 0) {
             if ((enemyTypeFlags[localPlayerIndex].flags & 0x400000) == 0) {
                 effectState.timer = 0;
-                data_0212c4dc = 0;
+                taskSubStep = 0;
                 effectState.messageIndex = 0;
-                data_0212c500 = 8;
+                taskStep = 8;
                 enemyTypeFlags[localPlayerIndex].flags |= 0x400000;
                 ComRequest(5);
             } else {

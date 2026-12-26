@@ -88,7 +88,7 @@ void button_init(Entity *e) {
 void button_move(Entity *e) {
     u8 value;
     if (localPlayerIndex == 0) {
-        if ((effectState.progress & 0x80) && data_0212c4dc == 4) {
+        if ((effectState.progress & 0x80) && taskSubStep == 4) {
             value = 2;
         } else {
             value = 0;
@@ -115,7 +115,7 @@ void oplogo_pwait(Entity *e) {
         e->spriteSettings.b16 = 7;
     } else {
         e->spriteSettings.b0 = 0;
-        if (data_0212c4dc != 4) {
+        if (taskSubStep != 4) {
             return;
         }
         if (localPlayerIndex == 0 && (effectState.progress & 0x80)) {
@@ -134,7 +134,7 @@ void oplogo_fadeOff(Entity *e) {
 void oplogo_info(Entity *e) {
     s16 offset = displayState.bg[0].scrollY;
     e->action = 1;
-    if (data_0212c4dc == 4) {
+    if (taskSubStep == 4) {
         if (offset < -0x90) {
             offset = offset + 8;
         }

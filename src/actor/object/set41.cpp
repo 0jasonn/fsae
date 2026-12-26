@@ -137,7 +137,7 @@ void set41_move(Entity *e) {
     if (data_02134900 == 0) {
         return;
     }
-    if (data_0212c500 != 9 || VARS(Vars_Set41Move, e)->messageId != 0x292) {
+    if (taskStep != 9 || VARS(Vars_Set41Move, e)->messageId != 0x292) {
         return;
     }
     MessageRequest(VARS(Vars_Set41Move, e)->messageId);

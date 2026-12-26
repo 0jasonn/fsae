@@ -15,7 +15,7 @@ void stagesel_omoide(void) {
     CommUpdateJoy();
     comWork.send.stageFlag = 1;
     del_please_wait();
-    switch (data_0212c4dc) {
+    switch (taskSubStep) {
     case 0:
         if (effectState.timer == 0) {
             SoundReq(0x80020000);
@@ -35,21 +35,21 @@ void stagesel_omoide(void) {
             GetSetWork(0x46, 0x1a, 0);
             effectState.timer = 0;
             effectState.messageIndex = 0;
-            data_0212c4dc++;
+            taskSubStep++;
         }
         break;
     case 1:
         effectState.timer++;
         if (effectState.timer == 0x1e) {
             effectState.timer = 0;
-            data_0212c4dc++;
+            taskSubStep++;
         }
         break;
     case 2:
         effectState.timer++;
         if (effectState.timer == 0x1e) {
             effectState.timer = 0;
-            data_0212c4dc++;
+            taskSubStep++;
         }
         break;
     case 3:
@@ -59,7 +59,7 @@ void stagesel_omoide(void) {
             if (effectState.messageIndex > 2) {
                 effectState.timer = 0;
                 effectState.messageIndex = 0;
-                data_0212c4dc++;
+                taskSubStep++;
             } else {
                 effectState.messageIndex++;
                 GetSetWork(0x46, 0x1b, (u8)effectState.messageIndex);
@@ -78,7 +78,7 @@ void stagesel_omoide(void) {
             }
             effectState.timer = 0;
             effectState.messageIndex = 0;
-            data_0212c4dc++;
+            taskSubStep++;
         }
         break;
     case 5:
@@ -86,7 +86,7 @@ void stagesel_omoide(void) {
         if (effectState.timer > 0x1e) {
             effectState.timer = 0;
             effectState.messageIndex = 0;
-            data_0212c4dc++;
+            taskSubStep++;
         }
         break;
     case 6:
@@ -97,7 +97,7 @@ void stagesel_omoide(void) {
             if (effectState.messageIndex > 5) {
                 effectState.timer = 0;
                 effectState.messageIndex = 0;
-                data_0212c4dc++;
+                taskSubStep++;
             }
         }
         break;
@@ -111,7 +111,7 @@ void stagesel_omoide(void) {
             GetSetWork(0x46, 0x1e, 0);
             effectState.timer = 0;
             effectState.messageIndex = 0;
-            data_0212c4dc++;
+            taskSubStep++;
         }
         break;
     case 8:
@@ -131,7 +131,7 @@ void stagesel_omoide(void) {
             GetSetWork(0x46, 0x1e, 1);
             effectState.timer = 0;
             effectState.messageIndex = 0;
-            data_0212c4dc++;
+            taskSubStep++;
         }
         break;
     case 9:
@@ -147,7 +147,7 @@ void stagesel_omoide(void) {
             GetSetWork(0x46, 0x1e, 2);
             effectState.timer = 0;
             effectState.messageIndex = 0;
-            data_0212c4dc++;
+            taskSubStep++;
         }
         break;
     case 10:
@@ -165,7 +165,7 @@ void stagesel_omoide(void) {
             }
             effectState.timer = 0;
             effectState.messageIndex = 0;
-            data_0212c4dc++;
+            taskSubStep++;
         }
         break;
     case 11:
@@ -175,14 +175,14 @@ void stagesel_omoide(void) {
             GetSetWork(0x46, 0x20, 0);
             effectState.timer = 0;
             effectState.messageIndex = 0;
-            data_0212c4dc++;
+            taskSubStep++;
         }
         break;
     case 12:
         G2x_SetBlendAlpha_((void *)0x04000050, 0x10, 0xe, 0, 0x10);
         effectState.messageIndex++;
         if (effectState.messageIndex >= 0x3c) {
-            data_0212c4dc++;
+            taskSubStep++;
             effectState.timer = 0;
             effectState.messageIndex = 0;
             ObjMoveInit();

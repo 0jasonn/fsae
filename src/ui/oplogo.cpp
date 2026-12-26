@@ -62,7 +62,7 @@ void oplogo_title_appear(Entity *e) {
 void oplogo_title_move(Entity *e) {
     Vars_Oplogo *v = VARS(Vars_Oplogo, e);
 
-    if (data_0212c4dc != 3) {
+    if (taskSubStep != 3) {
         return;
     }
     if ((Random() & 0x7f) == 0) {
@@ -221,7 +221,7 @@ void oplogo_sword_end(Entity *e) {
     FadeSet(2, 8);
     GetSetWork(0x28, 0, 0);
     PutObjWork(e);
-    data_0212c4dc++;
+    taskSubStep++;
     SoundReq(0x20a);
     SoundReq(0x1b2);
 }

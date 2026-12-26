@@ -135,7 +135,7 @@ void op_scene_00(void) {
             return;
         }
         effectState.phase = 0;
-        data_0212c4dc++;
+        taskSubStep++;
         blendRequest.blendColor = 0;
         blendRequest.resetValue = 0x20fff0;
         PaletteFade_ClearBufferFlag();
@@ -277,7 +277,7 @@ void op_scene_01(void) {
                 displayState.bg[2].scrollY = displayState.bg[3].scrollY;
             } else {
                 mapState.scrollY = 0x88;
-                data_0212c4dc++;
+                taskSubStep++;
                 effectState.phase = 4;
                 effectState.timer = 0x28;
             }
@@ -344,7 +344,7 @@ void gufu_scene_02(void) {
             return;
         }
         effectState.phase = 0;
-        data_0212c4dc++;
+        taskSubStep++;
         effectState.timer = 0x1e;
         return;
     }
@@ -412,8 +412,8 @@ void scene_03(void) {
             if (effectState.timer != 0) {
                 return;
             }
-            counter = data_0212c4dc;
-            data_0212c4dc = counter + 1;
+            counter = taskSubStep;
+            taskSubStep = counter + 1;
             effectState.phase = 0;
         }
         default:
@@ -576,7 +576,7 @@ void scene_04(void) {
             }
             effectState.phase = 0;
             effectState.timer = 0x78;
-            data_0212c4dc++;
+            taskSubStep++;
             return;
         default:
             return;
@@ -732,8 +732,8 @@ void scene_05(void) {
             SetCgColor(0, 0x6739);
             effectState.stepTimer = 0;
             effectState.stepIndex = 0xff;
-            data_0212c500 = 2;
-            data_0212c4dc = 0;
+            taskStep = 2;
+            taskSubStep = 0;
             data_0212c510 &= 0xfff7;
             return;
         default:
@@ -787,7 +787,7 @@ void opdemo_scroll(void) {
 
 void op_title(void) {
     effectState.progress = opTitleState & 0xf;
-    opTitleTable[data_0212c4dc]();
+    opTitleTable[taskSubStep]();
     data_0212c564();
     func_020830ec();
 }

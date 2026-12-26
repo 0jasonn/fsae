@@ -124,7 +124,7 @@ void OpeningTaskFinalzie(void) {
 
 void OpeningTask(void) {
     Random();
-    data_02104a24[data_0212c500]();
+    data_02104a24[taskStep]();
     mist_effect();
 }
 
@@ -264,8 +264,8 @@ void op_init(void) {
         spawned->x.HALF.HI = 0x80;
         spawned->y.HALF.HI = 0xf0;
     }
-    data_0212c500++;
-    if (data_0212c4dc != 0) {
+    taskStep++;
+    if (taskSubStep != 0) {
         op_demo_skip();
     } else {
         GX_DispOn();
@@ -322,7 +322,7 @@ void color_control(void) {
 }
 
 void op_demo_skip(void) {
-    if (data_0212c500 != 1) {
+    if (taskStep != 1) {
         return;
     }
     SoundReq(0x80010000);
@@ -330,18 +330,18 @@ void op_demo_skip(void) {
     PaletteFade_ClearBufferFlag();
     effectState.stepTimer = 0;
     effectState.stepIndex = 0xff;
-    data_0212c500 = 2;
-    data_0212c4dc = 0;
+    taskStep = 2;
+    taskSubStep = 0;
     SetCgColor(0, 0x6739);
     FadeSet(3, 0x20);
 }
 
 s32 is_op_demo_end(void) {
-    return data_0212c500 == 2;
+    return taskStep == 2;
 }
 
 void op_demo(void) {
-    data_02104a40[data_0212c4dc]();
+    data_02104a40[taskSubStep]();
     data_0212c564();
     func_020830ec();
     VGroupManager();

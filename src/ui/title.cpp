@@ -72,7 +72,7 @@ void title_init(void) {
     *(u32 *)&titleDialogBlock = *dispcnt & 0x300010;
     *dispcnt = (*dispcnt & 0xffcfffef) | 0x100010;
     effectState.messageIndex = zero;
-    data_0212c4dc++;
+    taskSubStep++;
     effectState.timer = 4;
 }
 
@@ -90,7 +90,7 @@ void title_wait(void) {
     blendRequest.resetValue = -1;
     PaletteFade_ClearBufferFlag();
     FadeSet(2, 8);
-    data_0212c4dc++;
+    taskSubStep++;
 }
 
 void Scene_NoOp(void) {
@@ -161,7 +161,7 @@ void title_machiuke(void) {
     }
     if (!KnifeApp_isWirelessMode(app)) {
         if (effectState.timer == 0 && (data_0212c510 & 2)) {
-            data_0212c4dc--;
+            taskSubStep--;
             MachiukeStop();
             MakeFadeBuff256(parentCount);
             title_MakeFadeBuff256(blendRequest.blendColor, parentCount);
@@ -178,7 +178,7 @@ void title_machiuke(void) {
             title_machiuke_joy();
             if (playerKeys[0] & 9) {
                 effectState.phase = parentCount;
-                data_0212c4dc++;
+                taskSubStep++;
                 gameState.playerCount = CountBits(func_020280e0() & 0xf);
                 func_0202809c();
                 blendRequest.resetValue = parentCount - 1;
@@ -204,7 +204,7 @@ void title_machiuke(void) {
             Knife_Comm_WirelessManager_update(manager);
             state = ((Knife::Comm::WirelessManager *)(manager))->getState();
         }
-        data_0212c4dc--;
+        taskSubStep--;
         MachiukeStop();
         MakeFadeBuff256(parentCount);
         title_MakeFadeBuff256(blendRequest.blendColor, parentCount);
@@ -262,7 +262,7 @@ void title_machiuke(void) {
             title_machiuke_joy();
             if (playerKeys[0] & 9) {
                 effectState.phase = 0;
-                data_0212c4dc++;
+                taskSubStep++;
                 if (state == 8) {
                     Knife_Comm_WirelessManager_setEntry(manager, FALSE);
                 }

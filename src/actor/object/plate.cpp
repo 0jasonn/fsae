@@ -7,11 +7,11 @@
 
 void plate_move(Entity *e) {
     plate_posY_set(e);
-    if (data_0212c4dc == 1) {
+    if (taskSubStep == 1) {
         if (VPLATE(e)->count < VPLATE(e)->limit) {
             VPLATE(e)->count++;
         }
-    } else if (data_0212c4dc >= 2) {
+    } else if (taskSubStep >= 2) {
         VPLATE(e)->count = VPLATE(e)->limit;
     }
     if (effectState.removeFlag != 0) {

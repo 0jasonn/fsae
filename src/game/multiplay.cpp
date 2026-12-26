@@ -14,7 +14,7 @@
 
 // Bumps the state byte; the multiplay dummy task only advances the phase counter.
 void multiplay_dummy(void) {
-    data_0212c500++;
+    taskStep++;
 }
 
 // multiplay_init (0x02047490): resets the display and the multiplay work once the blend request is idle. Copies the
@@ -35,7 +35,7 @@ void multiplay_init(void) {
     PlWorkClear();
     frameCounter.stopRequest = 0;
     data_0212c53c = &playerWork[localPlayerIndex];
-    data_0212c500++;
+    taskStep++;
 }
 
 // multiplay_restart (0x02047564): starts the next floor of a multiplay game. The per-player state (counters, kakera,
@@ -89,27 +89,27 @@ void multiplay_restart(void) {
     CalcHeartLevel();
     StopBlockInit();
     PlWorkReset();
-    data_0212c500++;
+    taskStep++;
     func_020827a8(6);
 }
 
 void multiplay_sync(void) {
-    switch (data_0212c4dc) {
+    switch (taskSubStep) {
     case 0:
         ComRequest(4);
-        data_0212c4dc++;
+        taskSubStep++;
         break;
     case 1:
         if (WXC_GetStateCode() != 1) {
             return;
         }
         data_0212c554 = data_0212c550;
-        data_0212c500++;
-        data_0212c4dc = 0;
+        taskStep++;
+        taskSubStep = 0;
         break;
     }
 }
 
 void multiplay_makemap(void) {
-    multiplayMakemapTable[data_0212c4dc]();
+    multiplayMakemapTable[taskSubStep]();
 }

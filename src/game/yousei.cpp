@@ -36,17 +36,17 @@ int func_02081b64(void) {
 
 // YouseiDemoTask (0x02081ba4)
 void YouseiDemoTask(void) {
-    switch (data_0212c500) {
+    switch (taskStep) {
     case 0:
     case 4:
-        yousei_demoTable[data_0212c500]();
+        yousei_demoTable[taskStep]();
         break;
     case 1:
     case 2:
     case 3:
         if (CommFrameSync() != 0) {
             CommUpdateJoy();
-            yousei_demoTable[data_0212c500]();
+            yousei_demoTable[taskStep]();
             ((void (*)(void))data_0212c564)();
             ScrollMove();
             BgAnm();

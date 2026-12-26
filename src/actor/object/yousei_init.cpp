@@ -71,8 +71,8 @@ void yousei_init(void) {
     displayState.blendCnt = 0;
     data_0212c558 = 0;
     SetCgColor(0, 0);
-    data_0212c500++;
-    data_0212c4dc = 0;
+    taskStep++;
+    taskSubStep = 0;
     em12_typeMasks[0] = 0;
     effectState.timer = 0x1e;
     SoundReq(0x800b0193);

@@ -34,7 +34,7 @@ void stagesel_save_tutorial_update(void) {
     displayState.blendCnt = 0x3fff;
     ZeldaFadeFinish();
     ZeldaFadeSet(mapState.target, 0);
-    data_0212c500++;
+    taskStep++;
     ComRequest(5);
 }
 

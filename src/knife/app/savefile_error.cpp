@@ -14,7 +14,7 @@
 #include "sdk/mi/mi_memory.h"
 
 // savefile_error_init() (0x020c84ac): sets up the screen of the save file error: VRAM, the object and sound
-// setup, the message screen for the state in data_0212c4dc and the fade, then advances the step byte
+// setup, the message screen for the state in taskSubStep and the fade, then advances the step byte
 void savefile_error_init(void) {
     u8 *app;
     u8 *cell;
@@ -59,14 +59,14 @@ void savefile_error_init(void) {
     switch (state) {
     case 0:
         MIi_CpuClear16(5, (void *)data_021271cc[2], 0x600);
-        data_0212c4dc = 0x14;
+        taskSubStep = 0x14;
         effectState.timer = 8;
         break;
     case 3:
         MIi_CpuClear16(5, (void *)data_021271cc[2], 0x600);
         knife_MakeMsgScreen(0x7f3, data_021271d4);
         effectState.timer = 0xb4;
-        data_0212c4dc = 0xa;
+        taskSubStep = 0xa;
         break;
     case 4:
         MIi_CpuClear16(5, (void *)data_021271cc[2], 0x600);
@@ -74,26 +74,26 @@ void savefile_error_init(void) {
         *(u32 *)0x04001000 = *(u32 *)0x04001000 & ~0x10000;
         func_020827a8(0);
         data_0212c508 = 0;
-        data_0212c4dc = 0xff;
+        taskSubStep = 0xff;
         break;
     case 1:
         MIi_CpuClear16(5, (void *)data_021271cc[2], 0x600);
         knife_MakeMsgScreen(0x7f3, data_021271d4);
         effectState.timer = 0xb4;
-        data_0212c4dc = 0;
+        taskSubStep = 0;
         break;
     default:
         break;
     }
     FadeSet(0, 8);
-    data_0212c500++;
+    taskStep++;
 }
 
 // savefile_error_move() (0x020c8724): per-frame handler of the save data error screen; the state byte is
-// data_0212c4dc.
+// taskSubStep.
 void savefile_error_move(void) {
     CgPalletSet((u16 *)KnifeApp_getZeldaResource_08ddcc(KnifeApp_getInstance(), 0x5f), 0x15, 1);
-    switch (data_0212c4dc) {
+    switch (taskSubStep) {
     case 0:
         if (blendRequest.blendEnabled != 0) {
             return;
@@ -106,7 +106,7 @@ void savefile_error_move(void) {
                 MIi_CpuClear16(5, (void *)data_021271cc[2], 0x600);
                 knife_MakeMsgScreen(0x7f7, data_021271d4);
                 effectState.timer = 0x78;
-                data_0212c4dc++;
+                taskSubStep++;
             }
         } else {
             effectState.timer--;
@@ -121,7 +121,7 @@ void savefile_error_move(void) {
         if (effectState.timer == 0) {
             FadeSet(1, 8);
             eff_fade_out_init(0x888);
-            data_0212c4dc++;
+            taskSubStep++;
         }
         break;
     case 2:
@@ -143,7 +143,7 @@ void savefile_error_move(void) {
                 MIi_CpuClear16(5, (void *)data_021271cc[2], 0x600);
                 knife_MakeMsgScreen(0x7f7, data_021271d4);
                 effectState.timer = 0x78;
-                data_0212c4dc++;
+                taskSubStep++;
             }
         } else {
             effectState.timer--;
@@ -159,7 +159,7 @@ void savefile_error_move(void) {
         if (effectState.timer == 0) {
             FadeSet(1, 8);
             eff_fade_out_init(0x888);
-            data_0212c4dc++;
+            taskSubStep++;
         }
         break;
     case 12:

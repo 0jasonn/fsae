@@ -71,8 +71,8 @@ void sr_makemap(void) {
     displayState.displayFlags &= ~0x200;
     displayState.bg[0].cnt = 0x1f04;
     displayState.blendAlpha = 0x10;
-    data_0212c500++;
-    data_0212c4dc = 0;
+    taskStep++;
+    taskSubStep = 0;
     setupTreasureBox();
     initRupeeRush();
     FadeSet(0, 8);
@@ -109,8 +109,8 @@ void sr_start(void) {
         MessageInitialize();
         TelopInitialize();
         MemClearFast(&effectState, 0x28);
-        data_0212c500++;
-        data_0212c4dc = zero;
+        taskStep++;
+        taskSubStep = zero;
         if (KnifeApp_isWirelessMode(KnifeApp_getInstance()) == 0) {
             gameState.unk_6d |= 2;
             GetSetWork(0x10, 0, 0);
@@ -245,8 +245,8 @@ void sr_main(void) {
         if (effectState.phase == 3) {
             gameState.frameCount++;
             if (gameState.frameCount > 0x3c) {
-                data_0212c500++;
-                data_0212c4dc = 0;
+                taskStep++;
+                taskSubStep = 0;
                 FadeSet(1, 2);
                 return;
             }

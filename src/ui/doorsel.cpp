@@ -27,14 +27,14 @@
 // ab_check, doorsel_select, doorsel_dooropen, doorsel_exit.
 
 // Door select module (doorsel): DoorSelTask runs the current door select step (table data_020f25f0, indexed by the
-// screen state data_0212c500).
+// screen state taskStep).
 //   DoorSelTask (0x0202a968)
 
 extern void (*const data_020f25f0[])(void);
 
 // DoorSelTask (0x0202a968): runs the current door select step, then the frame's shared update.
 void DoorSelTask(void) {
-    data_020f25f0[data_0212c500]();
+    data_020f25f0[taskStep]();
     data_0212c564();
     func_020830ec();
 }
@@ -97,16 +97,16 @@ void doorsel_init(void) {
     effectState.stepIndex = 2;
     displayState.displayFlags |= 0x1700;
     ZeldaFadeSet(NULL, 1);
-    data_0212c500++;
-    data_0212c4dc = 0;
+    taskStep++;
+    taskSubStep = 0;
 }
 
-// doorsel_sync (0x0202ab90): advances the door select step data_0212c500 and clears the sub-step data_0212c4dc.
+// doorsel_sync (0x0202ab90): advances taskStep and clears taskSubStep.
 //   doorsel_sync (0x0202ab90)
 
 void doorsel_sync(void) {
-    data_0212c500 = data_0212c500 + 1;
-    data_0212c4dc = 0;
+    taskStep = taskStep + 1;
+    taskSubStep = 0;
 }
 
 // Position table lookup by player count: tables hold one (x, y) pair per player, with the entries for 2, 3 and 4 players
@@ -132,7 +132,7 @@ extern s16 data_020f260c[];   // pairs of s16 positions for the door select spri
 void doorsel_appear(void) {
     u8 i;
 
-    switch (data_0212c4dc) {
+    switch (taskSubStep) {
     case 0:
         for (i = 0; i < gameState.playerCount; i++) {
             s16 *pos = GetTablePlNum(data_020f260c, i);
@@ -148,58 +148,58 @@ void doorsel_appear(void) {
             sprite->spriteSettings.b30 = 0;
             sprite->spriteSettings.b6 = 2;
         }
-        data_0212c4dc++;
+        taskSubStep++;
         effectState.timer = 0x40;
         break;
     case 1:
         for (i = 0; i < gameState.playerCount; i++) {
             DemoLinkWalkSet(i, 0x40, 0);
         }
-        data_0212c4dc++;
+        taskSubStep++;
         break;
     case 2:
         effectState.timer--;
         if (effectState.timer != 0) {
             return;
         }
-        data_0212c4dc = 0;
+        taskSubStep = 0;
         switch (effectState.entryCount) {
         default:
         case 1:
             keyClear();
-            data_0212c500 = 5;
+            taskStep = 5;
             break;
         case 2:
             keyClear();
-            data_0212c500 = 4;
+            taskStep = 4;
             break;
         case 3:
-            data_0212c500 = 3;
+            taskStep = 3;
             break;
         }
         break;
     }
 }
 
-// The shutter steps are kept in data_0212c4dc: 0 starts the shutter with a 30 frame timer, 1 counts it down and
-// closes, 2 runs the shutter frames until the display shadow reaches 0x60, then advances data_0212c500.
+// The shutter steps are kept in taskSubStep: 0 starts the shutter with a 30 frame timer, 1 counts it down and
+// closes, 2 runs the shutter frames until the display shadow reaches 0x60, then advances taskStep.
 // Timer: effectState.timer. Shadow: displayState.bg[1].scrollY.
 
 // doorsel_shutter (0x0202adc8)
 void doorsel_shutter(void) {
-    u8 step = data_0212c4dc;
+    u8 step = taskSubStep;
 
     switch (step) {
     case 0:
         effectState.timer = 0x1e;
-        data_0212c4dc = step + 1;
+        taskSubStep = step + 1;
         break;
     case 1:
         effectState.timer = effectState.timer - 1;
         if (effectState.timer != 0) {
             return;
         }
-        data_0212c4dc = step + 1;
+        taskSubStep = step + 1;
         keyClear();
         effectState.timer = 0;
         SoundReq(0x7c);
@@ -217,8 +217,8 @@ void doorsel_shutter(void) {
             displayState.bg[1].scrollY = 0x60;
         }
         if (displayState.bg[1].scrollY > 0x60) {
-            data_0212c500 = data_0212c500 + 1;
-            data_0212c4dc = 0;
+            taskStep = taskStep + 1;
+            taskSubStep = 0;
             SoundReq(0x7d);
         }
         CommFrameUpdate();
@@ -226,17 +226,17 @@ void doorsel_shutter(void) {
     }
 }
 
-// Button check of the door selection screen: A restarts the selection (state 5 for data_0212c500, effectState.progress set),
+// Button check of the door selection screen: A restarts the selection (state 5 for taskStep, effectState.progress set),
 // B counts the cancel, finishes the Zelda fade, plays 0x3f, starts a fade and sets the telop timer to 60 frames.
 void ab_check(void) {
     if (playerKeys[0] & 1) {
-        data_0212c500 = 5;
-        data_0212c4dc = 0;
+        taskStep = 5;
+        taskSubStep = 0;
         effectState.progress = 1;
         return;
     }
     if (playerKeys[0] & 2) {
-        data_0212c4dc++;
+        taskSubStep++;
         ZeldaFadeFinish();
         SoundReq(0x3f);
         FadeSet(3, 8);
@@ -244,7 +244,7 @@ void ab_check(void) {
     }
 }
 
-// Door select screen, selection step (0x0202af70). data_0212c4dc is the sub-step. effectState holds
+// Door select screen, selection step (0x0202af70). taskSubStep selects the action. effectState holds
 // the selected entry (selection), the number of entries (entryCount) and the timer.
 
 // doorsel_select (0x0202af70): step 0 sets up the sprite work of the screen, step 1 moves the cursor with left and right
@@ -254,9 +254,9 @@ void doorsel_select(void) {
     EffectState *state = &effectState;
     s32 selection;
 
-    switch (data_0212c4dc) {
+    switch (taskSubStep) {
     case 0:
-        data_0212c4dc = data_0212c4dc + 1;
+        taskSubStep = taskSubStep + 1;
         if (state->entryCount == 3) {
             displayState.displayFlags = displayState.displayFlags & 0xfdff;
         }
@@ -334,9 +334,9 @@ void doorsel_select(void) {
     }
 }
 
-// doorsel_dooropen(), 0x0202b18c: the door opening sequence after the selection. data_0212c4dc is the step (0..7),
+// doorsel_dooropen(), 0x0202b18c: the door opening sequence after the selection. taskSubStep is the step (0..7),
 // effectState holds the timer and the animation bytes (progress, stepTimer, stepIndex). The A button skips the
-// waiting steps 2..4. Step 3 goes through the state pointer: its byte stores make mwcc reload data_0212c4dc there,
+// waiting steps 2..4. Step 3 goes through the state pointer: its byte stores make mwcc reload taskSubStep there,
 // as in the ROM, while the other steps use effectState directly (their constants are stored one at a time).
 void doorsel_dooropen(void) {
     EffectState *state = &effectState;
@@ -346,26 +346,26 @@ void doorsel_dooropen(void) {
         return;
     }
     CommUpdateJoy();
-    if ((playerKeys[0] & 1) && data_0212c4dc >= 2 && data_0212c4dc <= 4) {
-        data_0212c4dc = 4;
+    if ((playerKeys[0] & 1) && taskSubStep >= 2 && taskSubStep <= 4) {
+        taskSubStep = 4;
         effectState.timer = 1;
     }
-    switch (data_0212c4dc) {
+    switch (taskSubStep) {
     case 0:
         SoundReq(0x3e);
         effectState.timer = 0x1e;
         if (gameState.unk_01 != 5 && gameState.unk_01 != 6) {
-            data_0212c4dc = data_0212c4dc + 1;
+            taskSubStep = taskSubStep + 1;
         } else {
             effectState.progress = 2;
             effectState.timer = 0x28;
-            data_0212c4dc = 5;
+            taskSubStep = 5;
         }
         break;
     case 1:
         effectState.timer = effectState.timer - 1;
         if (effectState.timer == 0) {
-            data_0212c4dc = data_0212c4dc + 1;
+            taskSubStep = taskSubStep + 1;
             SoundReq(0xf);
             for (i = 0; i < gameState.playerCount; i++) {
                 playerWork[i].state = 4;
@@ -381,7 +381,7 @@ void doorsel_dooropen(void) {
     case 2:
         effectState.timer = effectState.timer - 1;
         if (effectState.timer == 0) {
-            data_0212c4dc = data_0212c4dc + 1;
+            taskSubStep = taskSubStep + 1;
             effectState.stepIndex = 4;
         }
         break;
@@ -393,13 +393,13 @@ void doorsel_dooropen(void) {
         if (state->stepTimer < 8) {
             effectState.stepIndex = 0xc;
             state->timer = 0x78;
-            data_0212c4dc = data_0212c4dc + 1;
+            taskSubStep = taskSubStep + 1;
         }
         break;
     case 4:
         effectState.timer = effectState.timer - 1;
         if (effectState.timer == 0) {
-            data_0212c4dc = data_0212c4dc + 1;
+            taskSubStep = taskSubStep + 1;
             CgLoad(0x23);
             GetSetWork(0x31, (u8)(effectState.selection + 5), 0);
             effectState.progress = 2;
@@ -409,21 +409,21 @@ void doorsel_dooropen(void) {
     case 5:
         effectState.timer = effectState.timer - 1;
         if (effectState.timer == 0) {
-            data_0212c4dc = data_0212c4dc + 1;
+            taskSubStep = taskSubStep + 1;
             effectState.progress = 3;
         }
         break;
     case 6:
         if (effectState.progress == 4) {
-            data_0212c4dc = data_0212c4dc + 1;
+            taskSubStep = taskSubStep + 1;
             effectState.timer = 0x3c;
         }
         break;
     case 7:
         effectState.timer = effectState.timer - 1;
         if (effectState.timer == 0) {
-            data_0212c500 = data_0212c500 + 1;
-            data_0212c4dc = 0;
+            taskStep = taskStep + 1;
+            taskSubStep = 0;
             effectState.progress = 5;
             keyClear();
             return;

@@ -205,7 +205,7 @@ void subTask_game_start(void) {
         }
     } else if (Field_GetSigned5((u16 *)0x0400106c) >= 0) {
         if (WORK->phase < 0x1f) {
-            if (WORK->frameCount > 0x78 || data_0212c4dc >= 3) {
+            if (WORK->frameCount > 0x78 || taskSubStep >= 3) {
                 WORK->phase += 1;
             }
             data_0217a23c.blendPlane1 = 0x10;
@@ -215,7 +215,7 @@ void subTask_game_start(void) {
         }
         placeCellOffset(0, posA.x, data_0217a23c.slots[0].x, posA.y);
         placeCellOffset(1, posB.x, data_0217a23c.slots[0].x, posB.y);
-        if (data_0217a23c.sprites[0].animStep == 0 && data_0212c4dc >= 3) {
+        if (data_0217a23c.sprites[0].animStep == 0 && taskSubStep >= 3) {
             placeCell(3, posC.x, posC.y);
             CELLS[2].pos.x = 0x2c000;
             CELLS[2].pos.y = ((data_0217a23c.gameStartChoice << 6) + 0x40) << 12;
@@ -243,7 +243,7 @@ void subTask_game_start(void) {
         func_020827a8(2);
         return;
     }
-    if (WORK->phase >= 0x1f && data_0217a23c.sprites[0].animStep == 0 && data_0212c4dc >= 3) {
+    if (WORK->phase >= 0x1f && data_0217a23c.sprites[0].animStep == 0 && taskSubStep >= 3) {
         if ((data_0212c510 & 1) != 0) {
             data_0217a23c.slots[0].frameCount = 1;
             CELLS[3].unk_02[1] = 0;
@@ -286,7 +286,7 @@ void subTask_game_start(void) {
     if (data_0217a23c.slots[0].frameCount != 0) {
         return;
     }
-    if (data_0212c4dc < 3) {
+    if (taskSubStep < 3) {
         return;
     }
     data_02186fdc->idleTimer++;

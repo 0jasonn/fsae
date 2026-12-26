@@ -11,17 +11,17 @@
 // sync, then clears the frame counters, arms the shared enemy state, sets up the circle/triangle windows and the fade, spawns
 // the start actors and plays the start sound.
 void multiplay_startdemo(void) {
-    switch (data_0212c4dc) {
+    switch (taskSubStep) {
     case 0:
         ComRequest(4);
-        data_0212c4dc++;
+        taskSubStep++;
         break;
     case 1:
         if (WXC_GetStateCode() != 1) {
             break;
         }
-        data_0212c500++;
-        data_0212c4dc = 0;
+        taskStep++;
+        taskSubStep = 0;
         data_0212c4b8 = 0;
         data_0212c520 = 0;
         frameCounter.frame = 0;

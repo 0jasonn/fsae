@@ -24,13 +24,13 @@ void multiplay_gameover(void) {
     playerKeys[0] = playerKeys[1] = playerKeys[2] = playerKeys[3] = 0;
     playerKeysPrev[0] = playerKeysPrev[1] = playerKeysPrev[2] = playerKeysPrev[3] = 0;
     frameCounter.frame++;
-    switch (data_0212c4dc) {
+    switch (taskSubStep) {
     case 0:
         frameCounter.stopRequest &= 3;
         if (frameCounter.timer-- == 0) {
             FadeSet(1, 8);
             func_020827a8(8);
-            data_0212c4dc++;
+            taskSubStep++;
         }
         data_0212c564();
         ScrollMove();
@@ -85,7 +85,7 @@ void multiplay_gameover(void) {
         ((Knife::Hud::HudManager *)(app + 0x1f8))->setStateOne();
         Knife_Hud_HudManager_startGameOverAnim((Knife::Hud::HudManager *)(app + 0x1f8));
         frameCounter.timer = 0x1e0;
-        data_0212c4dc = data_0212c4dc + 1;
+        taskSubStep = taskSubStep + 1;
         data_0212c4f8 = 0;
         SoundReq(0x800b01a0);
         FadeSet(0, 8);
@@ -101,7 +101,7 @@ void multiplay_gameover(void) {
             frameCounter.timer--;
             if (frameCounter.timer == 0) {
                 FadeSet(3, 8);
-                data_0212c4dc = data_0212c4dc + 1;
+                taskSubStep = taskSubStep + 1;
             }
         }
         return;
