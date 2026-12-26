@@ -16,12 +16,12 @@ void Knife_Comm_WirelessManager_update(void *self) {
     if (wm->allocator == NULL) {
         return;
     }
-    if (wm->timer == -999) {
+    if (wm->stateStep == -999) {
         Knife_Comm_WirelessManager_internalReset(self);
     }
-    if (wm->timer == -1000) {
+    if (wm->stateStep == -1000) {
         wm->state = 15;
-        wm->timer = 0;
+        wm->stateStep = 0;
     }
     wm->noDataFlag = 0;
     switch (wm->state) {

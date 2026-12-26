@@ -8,7 +8,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-u64 Pair_GetIfEnabled(void);
+u64 OS_GetTitleIdFromDeliverArg(void);
 #ifdef __cplusplus
 }
 #endif

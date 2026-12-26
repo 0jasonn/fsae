@@ -6,6 +6,7 @@
 #include "engine/sound/sndslot.h"
 #include "knife/sound/knife_sound_4.h"
 #include "engine/sound/sndsys_api.h"
+#include "sdk/runtime/cxx_exception.h"
 
 // knife_sound.cpp: 0x0208c188 .. 0x0208c6b4, 35 functions. Address -> name:
 //   0x0208c188 Knife_Sound_HandleFactory_HandleFactory, 0x0208c1c8 Knife_Sound_HandleFactory_dtor_HandleFactory,
@@ -28,11 +29,10 @@
 //   0x0208c690 Knife_Sound_System_destroyWaveHandles
 
 // Knife::Sound::HandleFactory constructor (0x0208c188): builds the 16 sequence handles, then clears the used-slot mask
-void Frame_LoopC7b8(void *array, s32 count, u32 size, void *ctor, void *dtor);
 extern "C" KnifeSoundSequenceHandle *Knife_Sound_SequenceHandle_ctor(KnifeSoundSequenceHandle *self);
 extern "C" KnifeSoundHandleFactory *Knife_Sound_HandleFactory_HandleFactory(KnifeSoundHandleFactory *self);
 KnifeSoundHandleFactory *Knife_Sound_HandleFactory_HandleFactory(KnifeSoundHandleFactory *self) {
-    Frame_LoopC7b8(self, 16, sizeof(KnifeSoundSequenceHandle), (void *)Knife_Sound_SequenceHandle_ctor,
+    __cxa_vec_ctor(self, 16, sizeof(KnifeSoundSequenceHandle), (void *)Knife_Sound_SequenceHandle_ctor,
                   (void *)Knife_Sound_SequenceHandle_dtor_SequenceHandle_08c45c);
     self->usedFlags = 0;
     return self;
@@ -46,7 +46,7 @@ KnifeSoundHandleFactory *Knife_Sound_HandleFactory_HandleFactory(KnifeSoundHandl
 
 extern "C" KnifeSoundHandleFactory *Knife_Sound_HandleFactory_dtor_HandleFactory(KnifeSoundHandleFactory *self);
 KnifeSoundHandleFactory *Knife_Sound_HandleFactory_dtor_HandleFactory(KnifeSoundHandleFactory *self) {
-    Frame_LoopC868(self, 16, sizeof(KnifeSoundSequenceHandle), (void *)Knife_Sound_SequenceHandle_dtor_SequenceHandle_08c45c);
+    __cxa_vec_cleanup(self, 16, sizeof(KnifeSoundSequenceHandle), (void *)Knife_Sound_SequenceHandle_dtor_SequenceHandle_08c45c);
     return self;
 }
 
@@ -288,5 +288,5 @@ KnifeSoundWaveHandle *Knife_Sound_System_getWaveHandle(s32 index) {
 }
 
 void Knife_Sound_System_destroyWaveHandles(void) {
-    Frame_LoopC868(knifeSoundWaveHandleTable, 2, sizeof(KnifeSoundWaveHandle), (void *)Knife_Sound_WaveHandle_dtor_WaveHandle_0904e0);
+    __cxa_vec_cleanup(knifeSoundWaveHandleTable, 2, sizeof(KnifeSoundWaveHandle), (void *)Knife_Sound_WaveHandle_dtor_WaveHandle_0904e0);
 }

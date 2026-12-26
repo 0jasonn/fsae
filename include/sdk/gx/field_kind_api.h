@@ -8,7 +8,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-s32 Field_GetSigned5(u16 *field);
+s32 GXx_GetMasterBrightness_(u16 *field);
 #ifdef __cplusplus
 }
 #endif

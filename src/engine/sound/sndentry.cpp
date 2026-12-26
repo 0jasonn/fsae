@@ -11,8 +11,8 @@ void SndEntry_Start(SndEntry *entry) {
     if (((s32)(entry->flags << 30) >> 31) != 0) {
         return;
     }
-    PM_PrependPostExitCallback(entry->exitHookA);
-    PM_AppendPostExitCallback(entry->exitHookB);
+    PM_PrependPreSleepCallback(entry->exitHookA);
+    PM_AppendPostSleepCallback(entry->exitHookB);
     entry->flags |= 2;
 }
 
@@ -59,8 +59,8 @@ void SndEntry_Stop(SndEntry *entry) {
 
     if (((s32)(entry->flags << 30) >> 31) != 0) {
         SND_StopTimer(entry->timerValue, 0, 1 << entry->channelIndex, 0);
-        PmList_DeleteFirst(entry->exitHookA);
-        PmList_DeleteSecond(entry->exitHookB);
+        PM_DeletePreSleepCallback(entry->exitHookA);
+        PM_DeletePostSleepCallback(entry->exitHookB);
         entry->flags &= ~2;
         tag = SND_GetCurrentCommandTag();
         SND_FlushCommand(1);

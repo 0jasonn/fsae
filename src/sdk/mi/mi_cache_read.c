@@ -47,7 +47,7 @@ BOOL MI_ReadCache(MiCache *cache, void *buffer, u32 offset, u32 length) {
         OS_RestoreInterrupts(bak);
         if (bits != 0) {
             ret = FALSE;
-            func_02016788(cache, page, bits);
+            MIi_QueueCacheBlocks(cache, page, bits);
         }
         page += n;
     }

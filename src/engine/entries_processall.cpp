@@ -1,20 +1,18 @@
-#include "engine/functions.h"
-#include "engine/entry_update_api.h"
+#include "sdk/msl/msl_file.h"
 
-extern "C" EntryRec __files[3];
-
-s32 Entries_ProcessAll() {
+// Flushes every open stream; -1 when one of them failed.
+s32 __flush_all() {
     s32 result = 0;
     s32 index = 1;
-    EntryRec *entry = __files;
-    while (entry != NULL) {
-        if (entry->flags.mode != 0 && Entry_Update((u8 *)entry) != 0) {
+    MslFile *file = __files;
+    while (file != NULL) {
+        if (file->mode.fileKind != 0 && fflush(file) != 0) {
             result = -1;
         }
         if (index < 3) {
-            entry = &__files[index++];
+            file = &__files[index++];
         } else {
-            entry = NULL;
+            file = NULL;
         }
     }
     return result;

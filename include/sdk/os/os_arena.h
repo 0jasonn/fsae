@@ -25,15 +25,15 @@ typedef struct OsHeapInfo {
     OsHeapDesc *heaps;
 } OsHeapInfo;
 
-extern OsHeapInfo *data_02129b9c[9]; // heap info per arena (0x24 bytes)
+extern OsHeapInfo *OSiHeapInfo[9]; // heap info per arena (0x24 bytes)
 
-// Arena initialisation state (data_02129b94).
+// Arena initialisation state (OSi_ArenaState).
 typedef struct OsArenaState {
     /* 00 */ u32 initialized;        // set once OS_InitArena has run
     /* 04 */ u32 hasExtendedMemory;  // nonzero when the extended main memory arena is available
 } OsArenaState;
 
-extern OsArenaState data_02129b94;
+extern OsArenaState OSi_ArenaState;
 
 // Linker symbols: their addresses are the IRQ and system stack sizes (0x400 and 0).
 extern char SDK_IRQ_STACKSIZE[];
@@ -58,7 +58,7 @@ void *OS_AllocFromHeap(s32 id, s32 heap, u32 size);
 void OS_FreeToHeap(s32 id, s32 heap, void *ptr);
 BOOL OS_IsOnExtendedMainMemory(const void *address);
 BOOL OS_IsOnVram(const void *address);
-void func_0218a5b8(void);    // ARM9 external helper outside the linked image (called by OS_InitArenaEx)
+void OSi_SetMainExProtectionRegion(void);    // ARM9 external helper outside the linked image (called by OS_InitArenaEx)
 #ifdef __cplusplus
 }
 #endif

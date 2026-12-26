@@ -71,7 +71,7 @@ void Scene_ClearFlag5(void) {
 
 // Runs the handler of the current pause step
 void Pause(void) {
-    pauseHandlerTable[pauseState.count]();
+    pauseHandlerTable[pauseState.phase]();
 }
 
 // Checks the keys of every player for a pause request (pause_init, name guessed)

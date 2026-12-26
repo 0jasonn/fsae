@@ -11,19 +11,19 @@ void OS_Terminate(void) {
     void (*callback)(void *);
     u16 imeValue;
 
-    callback = data_02129cc0.callback;
+    callback = OSi_TerminateState.callback;
     if (callback != NULL) {
-        data_02129cc0.callback = NULL;
-        callback(data_02129cc0.callbackArg);
+        OSi_TerminateState.callback = NULL;
+        callback(OSi_TerminateState.callbackArg);
     }
-    if (data_02129cc0.terminating == 0) {
-        data_02129cc0.terminating = 1;
+    if (OSi_TerminateState.terminating == 0) {
+        OSi_TerminateState.terminating = 1;
         if (OS_GetProcMode() != 0x12) {
             imeValue = *(volatile u16 *)0x04000208;
             *(volatile u16 *)0x04000208 = 1;
             OS_EnableInterrupts();
         }
-        if (Engine_ReadWordA() != 0) {
+        if (FATFS_IsInitialized() != 0) {
             FATFS_UnmountAll();
         }
         OSi_SendToPxi(0x20);

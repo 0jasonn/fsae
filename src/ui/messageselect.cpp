@@ -16,7 +16,7 @@ typedef struct KnifeMessageSelectItem {
 typedef struct KnifeMessageSelect {
     u8 state;                       // 0x00: 1 once set up
     u8 cursor;                      // 0x01
-    u8 maxItems;                    // 0x02: 10 after setup
+    u8 inputDelay;                    // 0x02: 10 after setup
     u8 count;                       // 0x03: number of items
     u8 selected;
     u8 mode;                        // 0x05: third argument of setup
@@ -35,7 +35,7 @@ void Knife_Message_MessageSelect_init(void *a) {
     self->cursor = 0;
     self->selected = 0;
     self->result = 0;
-    self->maxItems = 0;
+    self->inputDelay = 0;
     self->visible = 1;
 }
 
@@ -47,7 +47,7 @@ void Knife_Message_MessageSelect_setup(void *a, u8 count, const u8 *items, s32 m
     self->state = 1;
     self->count = count;
     self->mode = mode;
-    self->maxItems = 10;
+    self->inputDelay = 10;
     self->cursor = 0;
     self->selected = 0;
     self->result = 0;

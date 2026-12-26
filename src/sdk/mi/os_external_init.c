@@ -2,6 +2,6 @@
 #include "sdk/os/os_init.h"
 
 // OSi_InitCommon calls this platform entry after CARD_Init.
-void func_0201556c(void) {
-    func_02189868();
+void MI_InitWramManager(void) {
+    MIi_InitWramManager_arm9i();
 }

@@ -169,8 +169,8 @@ s32 FS_DeleteFile(const char *path);
 s32 FS_GetPathInfo(const char *path, void *info);
 s32 FS_CreateDirectory(const char *path, u32 mode);
 s32 FS_DeleteDirectory(const char *path);
-s32 FsRomFile_LengthIsZero(FSFile *file, u32 *length);
-s32 FsRomFile_PositionIsZero(FSFile *file, u32 *position);
+s32 FSi_GetFileLengthIfProc(FSFile *file, u32 *length);
+s32 FSi_GetFilePositionIfProc(FSFile *file, u32 *position);
 s32 FSi_SeekFileIfProc(FSFile *file, s32 offset, s32 origin); // ROM FAT archive: seeks directly, returns 1 when it did
 #ifdef __cplusplus
 }

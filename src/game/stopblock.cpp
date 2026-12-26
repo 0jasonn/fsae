@@ -13,8 +13,8 @@
 
 // Clears both stop block work arrays (two tables of 0x30 four-byte records, stopBlocksA and stopBlocksB)
 void StopBlockInit(void) {
-    OSi_CpuClear32(0, stopBlocksA, 0xc0);
-    OSi_CpuClear32(0, stopBlocksB, 0xc0);
+    MIi_CpuClear32(0, stopBlocksA, 0xc0);
+    MIi_CpuClear32(0, stopBlocksB, 0xc0);
 }
 
 // RegistStopBlock (0x0204e744): registers a stop block whose key has kind 6 and low byte 0x5c (first table) or 8

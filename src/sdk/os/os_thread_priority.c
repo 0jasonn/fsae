@@ -15,7 +15,7 @@ BOOL OS_SetThreadPriority(OsThread *thread, u32 priority) {
         prev = cur;
         cur = cur->next;
     }
-    if (cur == 0 || cur == &data_02129948) {
+    if (cur == 0 || cur == &OSi_IdleThread) {
         OS_RestoreInterrupts(irq);
         return 0;
     }

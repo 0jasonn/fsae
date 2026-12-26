@@ -33,15 +33,15 @@ BOOL Knife::Comm::WirelessManager::connect(const ParentInfo *parent, unsigned lo
     }
     MI_CpuFill8((u8 *)wm + 0x1a0, 0, 0x40);
     wm->gameInfo.magic = 0x464e4b;
-    wm->gameInfo.value = parent->getMaxPlayers() - 1;
-    wm->gameInfo.linkLevel = parent->getCurrentPlayers() - 1;
+    wm->gameInfo.maxChildren = parent->getMaxPlayers() - 1;
+    wm->gameInfo.childCount = parent->getCurrentPlayers() - 1;
     MI_CpuCopy8(parent->getUserGameInfo(), (u8 *)wm + 0x28, parent->getUserGameInfoSize());
     WM_FIELD(wm, 0x1a0, const void *) = parent->getUserGameInfo();
-    wm->paramA = parent->getUserGameInfoSize();
+    wm->userGameInfoSize = parent->getUserGameInfoSize();
     WM_FIELD(wm, 0x1a8, u32) = *(const u32 *)((const u8 *)parent + 0x48);
     WM_FIELD(wm, 0x1ac, u16) = *(const u16 *)((const u8 *)parent + 0x4c);
-    wm->isFlag = (*((const u8 *)parent + 0x4f) & 1) ? 1 : 0;
-    wm->userValue = wm->gameInfo.value;
+    wm->entryEnabled = (*((const u8 *)parent + 0x4f) & 1) ? 1 : 0;
+    wm->maxChildren = wm->gameInfo.maxChildren;
     WM_FIELD(wm, 0x1b2, u16) = (*((const u8 *)parent + 0x4f) & 2) ? 1 : 0;
     WM_FIELD(wm, 0x1b4, u16) = 0;
     WM_FIELD(wm, 0x1b6, u16) = 0;
@@ -49,9 +49,9 @@ BOOL Knife::Comm::WirelessManager::connect(const ParentInfo *parent, unsigned lo
     wm->bestChannel = 0;
     WM_FIELD(wm, 0x1d4, u16) = *(const u16 *)((const u8 *)parent + 0x50);
     WM_FIELD(wm, 0x1d6, u16) = *(const u16 *)((const u8 *)parent + 0x52);
-    wm->timer2 = size + 4;
+    wm->childDataSize = size + 4;
     wm->state = 10;
-    wm->timer = 0;
+    wm->stateStep = 0;
     wm->callPending = 1;
     return TRUE;
 }

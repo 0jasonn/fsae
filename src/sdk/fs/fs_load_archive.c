@@ -17,5 +17,5 @@ s32 FS_LoadArchive(FSArchive *arc, u32 base, u32 fat, u32 fatSize, u32 fnt, u32 
     arc->ownContext.write = write ? write : (FSArchiveAccessFunc)FSi_WriteMemCallback;
     arc->ownContext.t.loadedTables = NULL;
     arc->ownContext.t.fatOriginal = fat;
-    return FS_MountArchive(arc, &arc->ownContext, &data_020c90fc);
+    return FS_MountArchive(arc, &arc->ownContext, &fsRomArchiveInterface);
 }

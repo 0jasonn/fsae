@@ -4,7 +4,7 @@
 
 typedef volatile u32 vu32;
 
-// MI DMA helpers: the Copy/Fill calls wait for the channel, program it through func_01ff8020 and wait for the end.
+// MI DMA helpers: the Copy/Fill calls wait for the channel, program it through MIi_DmaSetParameters and wait for the end.
 
 void MIi_DmaFill32(u32 dmaNo, void *dest, u32 data, u32 size, u32 flag) {
     volatile u32 *control;
@@ -16,9 +16,9 @@ void MIi_DmaFill32(u32 dmaNo, void *dest, u32 data, u32 size, u32 flag) {
     while (*control & 0x80000000) {
     }
     if (flag) {
-        func_01ff8020(dmaNo, data, (u32)dest, (size >> 2) | 0x85000000, 0x12);
+        MIi_DmaSetParameters(dmaNo, data, (u32)dest, (size >> 2) | 0x85000000, 0x12);
     } else {
-        func_01ff8020(dmaNo, data, (u32)dest, (size >> 2) | 0x05000000, 0x16);
+        MIi_DmaSetParameters(dmaNo, data, (u32)dest, (size >> 2) | 0x05000000, 0x16);
     }
     while (*control & 0x80000000) {
     }
@@ -35,9 +35,9 @@ void MIi_DmaCopy32(u32 dmaNo, const void *src, void *dest, u32 size, u32 flag) {
     while (*control & 0x80000000) {
     }
     if (flag) {
-        func_01ff8020(dmaNo, (u32)src, (u32)dest, (size >> 2) | 0x84000000, 2);
+        MIi_DmaSetParameters(dmaNo, (u32)src, (u32)dest, (size >> 2) | 0x84000000, 2);
     } else {
-        func_01ff8020(dmaNo, (u32)src, (u32)dest, (size >> 2) | 0x04000000, 6);
+        MIi_DmaSetParameters(dmaNo, (u32)src, (u32)dest, (size >> 2) | 0x04000000, 6);
     }
     while (*control & 0x80000000) {
     }
@@ -54,9 +54,9 @@ void MIi_DmaCopy16(u32 dmaNo, const void *src, void *dest, u32 size, u32 flag) {
     while (*control & 0x80000000) {
     }
     if (flag) {
-        func_01ff8020(dmaNo, (u32)src, (u32)dest, (size >> 1) | 0x80000000, 2);
+        MIi_DmaSetParameters(dmaNo, (u32)src, (u32)dest, (size >> 1) | 0x80000000, 2);
     } else {
-        func_01ff8020(dmaNo, (u32)src, (u32)dest, size >> 1, 6);
+        MIi_DmaSetParameters(dmaNo, (u32)src, (u32)dest, size >> 1, 6);
     }
     while (*control & 0x80000000) {
     }
@@ -75,15 +75,15 @@ void MIi_DmaCopy32Async(u32 dmaNo, const void *src, void *dest, u32 size, void (
     if (callback) {
         OSi_EnterDmaCallback(dmaNo, callback, argument);
         if (flag) {
-            func_01ff8020(dmaNo, (u32)src, (u32)dest, (size >> 2) | 0xc4000000, 0);
+            MIi_DmaSetParameters(dmaNo, (u32)src, (u32)dest, (size >> 2) | 0xc4000000, 0);
         } else {
-            func_01ff8020(dmaNo, (u32)src, (u32)dest, (size >> 2) | 0x44000000, 4);
+            MIi_DmaSetParameters(dmaNo, (u32)src, (u32)dest, (size >> 2) | 0x44000000, 4);
         }
     } else {
         if (flag) {
-            func_01ff8020(dmaNo, (u32)src, (u32)dest, (size >> 2) | 0x84000000, 0);
+            MIi_DmaSetParameters(dmaNo, (u32)src, (u32)dest, (size >> 2) | 0x84000000, 0);
         } else {
-            func_01ff8020(dmaNo, (u32)src, (u32)dest, (size >> 2) | 0x04000000, 4);
+            MIi_DmaSetParameters(dmaNo, (u32)src, (u32)dest, (size >> 2) | 0x04000000, 4);
         }
     }
 }

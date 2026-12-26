@@ -1,26 +1,9 @@
-#include "engine/functions.h"
-#include "global.h"
-#include "types.h"
+#include "sdk/msl/msl_file.h"
 
-// Snapshot record: value/lastValue/limit are the live counters, mask selects the bits compared against limit.
-typedef struct TimerSnapshot {
-    u8 unk_00[0x18];
-    u32 value;
-    u32 lastValue;
-    u32 limit;
-    u32 snapshot;
-    u32 delta;
-    u32 mask;
-    u8 unk_30[4];
-    u32 maskedValue;
-} TimerSnapshot;
-
-extern "C" void Timer_Snapshot(TimerSnapshot *rec);
-
-// Copies the previous value into snapshot, computes limit minus the masked value into delta, and saves the
-// current value.
-void Timer_Snapshot(TimerSnapshot *rec) {
-    rec->snapshot = rec->lastValue;
-    rec->delta = rec->limit - (rec->value & rec->mask);
-    rec->maskedValue = rec->value;
+// Prepares the buffer of the stream for the next transfer: the buffer pointer goes back to the start, and the length is
+// what is left of the buffer after the aligned file position.
+void __prep_buffer(MslFile *file) {
+    file->bufferPtr = file->buffer;
+    file->bufferLen = file->bufferSize - (file->position & file->bufferAlignmentMask);
+    file->bufferPos = file->position;
 }

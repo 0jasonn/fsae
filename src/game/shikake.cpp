@@ -34,12 +34,12 @@ BOOL shikake_req_check(SHIKAKEWORK *req) {
     SHIKAKEWORK *record;
     u8 i;
 
-    if (1 != req->state) {
+    if (1 != req->partsNeeded) {
         return 1;
     }
     record = shikakeWorks;
     for (i = 0; i < shikakeWorkCount; i++, record++) {
-        if (req->key == record->key && req->shape != record->shape && req->type == record->type) {
+        if (req->key == record->key && req->shape != record->shape && req->partsArrived == record->partsArrived) {
             return 0;
         }
     }
@@ -250,8 +250,8 @@ void shikake_bigblock(u32 *record) {
         } else if (rec->objs[3] == NULL) {
             rec->objs[3] = part;
         }
-        rec->type++;
-        if (rec->state != rec->type) {
+        rec->partsArrived++;
+        if (rec->partsNeeded != rec->partsArrived) {
             return;
         }
         if (!shikake_req_check(rec)) {
@@ -289,8 +289,8 @@ void shikake_bigblock(u32 *record) {
         rec = &shikakeWorks[shikakeWorkCount++];
         rec->shape = kind;
         rec->pushDir = dir;
-        rec->state = count;
-        rec->type = zero;
+        rec->partsNeeded = count;
+        rec->partsArrived = zero;
         rec->layer = layer;
         rec->key = cell;
         rec->objs[0] = part;
@@ -476,8 +476,8 @@ void shikake_slideblock(u32 *record) {
         } else if (rec->objs[3] == NULL) {
             rec->objs[3] = part;
         }
-        rec->type++;
-        if (rec->state != rec->type) {
+        rec->partsArrived++;
+        if (rec->partsNeeded != rec->partsArrived) {
             return;
         }
         if (!shikake_req_check(rec)) {
@@ -515,8 +515,8 @@ void shikake_slideblock(u32 *record) {
         rec = &shikakeWorks[shikakeWorkCount++];
         rec->shape = kind;
         rec->pushDir = dir;
-        rec->state = count;
-        rec->type = zero;
+        rec->partsNeeded = count;
+        rec->partsArrived = zero;
         rec->layer = layer;
         rec->key = cell;
         rec->objs[0] = part;

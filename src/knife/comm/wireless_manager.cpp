@@ -53,21 +53,21 @@ BOOL Knife_Comm_WirelessManager_init(void *self, void *allocatorPtr, u32 dmaNo) 
     if (wm->allocator != NULL) {
         return 0;
     }
-    wm->buf1 = allocator->allocate(0xf00, 0x20);
-    if (wm->buf1 == NULL) {
+    wm->wmWorkBuffer = allocator->allocate(0xf00, 0x20);
+    if (wm->wmWorkBuffer == NULL) {
         return 0;
     }
-    wm->buf2 = allocator->allocate(0x400, 0x20);
-    if (wm->buf1 == NULL) {
-        allocator->deallocate(wm->buf1);
-        wm->buf1 = NULL;
+    wm->scanBuffer = allocator->allocate(0x400, 0x20);
+    if (wm->wmWorkBuffer == NULL) {
+        allocator->deallocate(wm->wmWorkBuffer);
+        wm->wmWorkBuffer = NULL;
         return 0;
     }
-    if (WM_Init(wm->buf1, dmaNo) != 0) {
-        allocator->deallocate(wm->buf1);
-        allocator->deallocate(wm->buf2);
-        wm->buf1 = NULL;
-        wm->buf2 = NULL;
+    if (WM_Init(wm->wmWorkBuffer, dmaNo) != 0) {
+        allocator->deallocate(wm->wmWorkBuffer);
+        allocator->deallocate(wm->scanBuffer);
+        wm->wmWorkBuffer = NULL;
+        wm->scanBuffer = NULL;
         return 0;
     }
     wm->allocator = allocator;
@@ -78,7 +78,7 @@ BOOL Knife_Comm_WirelessManager_init(void *self, void *allocatorPtr, u32 dmaNo) 
     MI_CpuFill8(base + 0xa00, 0, 0xc0);
     MI_CpuFill8(base + 0xac0, 0, 0x200);
     MI_CpuFill8(base + 0xa0, 0, 0x100);
-    MI_CpuFill8(wm->buf2, 0, 0x400);
+    MI_CpuFill8(wm->scanBuffer, 0, 0x400);
     MI_CpuFill8(base + 0xcc0, 0, 0x44);
     MI_CpuFill8(base + 0x1c5c, 0, 0x40);
     base[0x1cb8] = 1;

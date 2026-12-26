@@ -5,10 +5,10 @@
 
 // Provisional name. Remove the callback record used by WMi_RegisterSleepCallback.
 void WMi_UnregisterSleepCallback(void) {
-    PmList_DeleteFirst(&wmState.sleepCallback);
+    PM_DeletePreSleepCallback(&wmState.sleepCallback);
 }
 
 // Provisional name. The registered callback terminates the program.
-void OSi_TerminateThunk(void) {
+void WmSleepCallback(void) {
     OS_Terminate();
 }

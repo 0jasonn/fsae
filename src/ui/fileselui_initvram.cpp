@@ -21,8 +21,8 @@ static inline void setBgPriority(volatile u16 *reg, int priority) {
 // screen data and sets the blend values in the screen flags block
 void fileSelUIViewCtrl_initVram(FileSelUIViewCtrl *self) {
     GXS_SetGraphicsMode(0);
-    Vram_SetBankGroupA(4);
-    Vram_SetBankGroupB(0x80);
+    GX_SetBankForSubBG(4);
+    GX_SetBankForSubBGExtPltt(0x80);
     setBgControl((volatile u16 *)0x0400100e, 0x1090);
     setBgControl((volatile u16 *)0x0400100c, 0x5100);
     setBgControl((volatile u16 *)0x0400100a, 0x5300);

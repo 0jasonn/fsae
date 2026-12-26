@@ -21,21 +21,21 @@
 
 void pause_req(u8 kind) {
     frameCounter.pauseRequest = kind | 0x80;
-    pauseState.mode = 3;
-    pauseState.kind = kind;
-    pauseState.count++;
+    pauseState.delayTimer = 3;
+    pauseState.requester = kind;
+    pauseState.phase++;
 }
 
-// pause_req_wait (0x02053aec): waits for the request delay (pauseState.mode) of a pause request to run out, then starts
+// pause_req_wait (0x02053aec): waits for the request delay (pauseState.delayTimer) of a pause request to run out, then starts
 // the pause (pause_start) unless the requesting player is holding the pause key or is down (iframes bit 7). Clears the
 // pause request when the pause phase is not 2.
 void pause_req_wait(void) {
-    pauseState.mode--;
-    if (pauseState.mode != 0) {
+    pauseState.delayTimer--;
+    if (pauseState.delayTimer != 0) {
         return;
     }
     if (KnifeApp_isWirelessMode(KnifeApp_getInstance())) {
-        u8 requester = pauseState.kind;
+        u8 requester = pauseState.requester;
         if (!(playerKeysPrev[requester] & 0x1000)) {
             if ((s8)playerWork[requester].entity->iframes >= 0) {
                 pause_start(requester);
@@ -48,9 +48,9 @@ void pause_req_wait(void) {
             }
         }
     }
-    if (pauseState.count != 2) {
+    if (pauseState.phase != 2) {
         frameCounter.pauseRequest = 0;
-        pauseState.count = 0;
+        pauseState.phase = 0;
     }
 }
 
@@ -114,9 +114,9 @@ int pause_dialogUpdate(void) {
 // arguments are read back from the global, so mwcc reloads them (as the ROM does) and keeps 0 in a register.
 static inline void PauseStart_Open(PauseState *state, u8 index) {
     frameCounter.pauseRequest = index | 0x80;
-    state->count++;
-    state->mode = 0x1e;
-    state->resetFlag = 0;
+    state->phase++;
+    state->delayTimer = 0x1e;
+    state->confirmLevel = 0;
     state->selection = 0;
     if (index == localPlayerIndex) {
         if (KnifeApp_isWirelessMode(KnifeApp_getInstance())) {
@@ -166,7 +166,7 @@ void pause_wait(void) {
     if ((frameCounter.pauseRequest & 3) == localPlayerIndex) {
         pause_dialogUpdate();
     }
-    if (--pauseState.mode == 0) {
-        pauseState.count++;
+    if (--pauseState.delayTimer == 0) {
+        pauseState.phase++;
     }
 }

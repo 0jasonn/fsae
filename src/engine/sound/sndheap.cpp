@@ -73,7 +73,7 @@ void *SndHeap_AllocLow(u32 *heap, u32 size, u32 align) {
     cleared = next - heap[0];
     flags = heap[-1] & 0xff;
     if (flags & 1) {
-        OSi_CpuClear32(0, (void *)heap[0], cleared);
+        MIi_CpuClear32(0, (void *)heap[0], cleared);
     }
     heap[0] = next;
     return (void *)start;
@@ -94,7 +94,7 @@ void *SndHeap_AllocHigh(u32 *heap, u32 size, u32 align) {
     cleared = heap[1] - start;
     flags = heap[-1] & 0xff;
     if (flags & 1) {
-        OSi_CpuClear32(0, (void *)start, cleared);
+        MIi_CpuClear32(0, (void *)start, cleared);
     }
     heap[1] = start;
     return (void *)start;

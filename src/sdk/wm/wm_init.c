@@ -12,7 +12,7 @@ int WM_Init(void *sysWork, u32 dmaNo) {
     s32 result = WmInitCore(sysWork, dmaNo, 0xf00);
 
     if (result == 0) {
-        wmState.work->unk_16 = 0;
+        wmState.work->scanOnlyFlag = 0;
     }
     return result;
 }

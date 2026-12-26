@@ -6,16 +6,16 @@
 
 // RTC_Init() (0x0201a354): one-time setup, then waits until the ARM7 side has its RTC callback ready and installs ours.
 void RTC_Init(void) {
-    if (data_02129d50.initialized != 0) {
+    if (rtcWork.initialized != 0) {
         return;
     }
-    data_02129d50.initialized = 1;
-    data_02129d50.busy = 0;
-    data_02129d50.callback = NULL;
-    data_02129d50.unk_20 = 0;
-    data_02129d50.timeBuffer = NULL;
-    data_02129d50.unk_10 = 0;
-    Engine_Relay0201a070();
+    rtcWork.initialized = 1;
+    rtcWork.busy = 0;
+    rtcWork.callback = NULL;
+    rtcWork.alarmCallback = 0;
+    rtcWork.timeBuffer = NULL;
+    rtcWork.secondBuffer = 0;
+    PXI_Init();
     while (!PXI_IsCallbackReady(5, 1)) {
     }
     PXI_SetFifoRecvCallback(5, RtcCommonCallback);
@@ -26,31 +26,31 @@ void RTC_Init(void) {
 s32 RTC_GetTimeAsync(void *time, RtcCallback callback, void *callbackArg) {
     u32 savedIrq = OS_DisableInterrupts();
 
-    if (data_02129d50.busy != 0) {
+    if (rtcWork.busy != 0) {
         OS_RestoreInterrupts(savedIrq);
         return 1;
     }
-    data_02129d50.busy = 1;
+    rtcWork.busy = 1;
     OS_RestoreInterrupts(savedIrq);
-    data_02129d50.command = 1;
-    data_02129d50.stage = 0;
-    data_02129d50.timeBuffer = time;
-    data_02129d50.callback = callback;
-    data_02129d50.callbackArg = callbackArg;
+    rtcWork.command = 1;
+    rtcWork.stage = 0;
+    rtcWork.timeBuffer = time;
+    rtcWork.callback = callback;
+    rtcWork.callbackArg = callbackArg;
     if (RTCi_ReadRawTimeAsync() != 0) {
         return 0;
     }
-    data_02129d50.busy = 0;
+    rtcWork.busy = 0;
     return 3;
 }
 
-// RTCi_SetRegAdjust(time) (0x0201a430): synchronous wrapper around RTC_GetTimeAsync.
-s32 RTCi_SetRegAdjust(void *time) {
+// RTC_GetTime(time) (0x0201a430): synchronous wrapper around RTC_GetTimeAsync.
+s32 RTC_GetTime(void *time) {
     s32 result = RTC_GetTimeAsync(time, RtcGetResultCallback, NULL);
 
-    data_02129d50.result = result;
+    rtcWork.result = result;
     if (result == 0) {
-        MicWaitBusy();
+        RTCi_WaitBusy();
     }
-    return data_02129d50.result;
+    return rtcWork.result;
 }

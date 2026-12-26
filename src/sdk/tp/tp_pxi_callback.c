@@ -30,27 +30,27 @@ void TPi_TpCallback(u32 tag, u32 data, s32 err) {
     u32 index;
 
     if (err != 0) {
-        data_0212b8e4.errorFlags |= (u16)(1 << command);
-        if (data_0212b8e4.callback != NULL) {
-            data_0212b8e4.callback(command, 4, 0);
+        tpState.errorFlags |= (u16)(1 << command);
+        if (tpState.callback != NULL) {
+            tpState.callback(command, 4, 0);
         }
         return;
     }
     if (command == 0x10) {
-        data_0212b8e4.latestIndex++;
-        if (data_0212b8e4.latestIndex >= data_0212b8e4.bufferSize) {
-            data_0212b8e4.latestIndex = 0;
+        tpState.latestIndex++;
+        if (tpState.latestIndex >= tpState.bufferSize) {
+            tpState.latestIndex = 0;
         }
-        index = data_0212b8e4.latestIndex;
+        index = tpState.latestIndex;
         samples[1].half[0] = TP_SHARED_SAMPLE[0];
         samples[1].half[1] = TP_SHARED_SAMPLE[1];
-        entry = &data_0212b8e4.buffer[index];
+        entry = &tpState.buffer[index];
         entry->x = samples[1].bits.x;
         entry->y = samples[1].bits.y;
         entry->touch = (u8)samples[1].bits.touch;
         entry->validity = (u8)samples[1].bits.validity;
-        if (data_0212b8e4.callback != NULL) {
-            data_0212b8e4.callback(command, 0, data_0212b8e4.latestIndex & 0xff);
+        if (tpState.callback != NULL) {
+            tpState.callback(command, 0, tpState.latestIndex & 0xff);
         }
         return;
     }
@@ -63,22 +63,22 @@ void TPi_TpCallback(u32 tag, u32 data, s32 err) {
         case 0:
             samples[0].half[0] = TP_SHARED_SAMPLE[0];
             samples[0].half[1] = TP_SHARED_SAMPLE[1];
-            data_0212b8e4.rawSample[0] = samples[0].bits.x;
-            data_0212b8e4.rawSample[1] = samples[0].bits.y;
-            data_0212b8e4.rawSample[2] = (u8)samples[0].bits.touch;
-            data_0212b8e4.rawSample[3] = (u8)samples[0].bits.validity;
-            data_0212b8e4.sampleState = 0;
+            tpState.rawSample[0] = samples[0].bits.x;
+            tpState.rawSample[1] = samples[0].bits.y;
+            tpState.rawSample[2] = (u8)samples[0].bits.touch;
+            tpState.rawSample[3] = (u8)samples[0].bits.validity;
+            tpState.sampleState = 0;
             break;
         case 1:
-            data_0212b8e4.sampleState = 2;
+            tpState.sampleState = 2;
             break;
         case 2:
-            data_0212b8e4.sampleState = 0;
+            tpState.sampleState = 0;
             break;
         }
-        data_0212b8e4.busyFlags &= (u16)~(1 << command);
-        if (data_0212b8e4.callback != NULL) {
-            data_0212b8e4.callback(command, 0, 0);
+        tpState.busyFlags &= (u16)~(1 << command);
+        if (tpState.callback != NULL) {
+            tpState.callback(command, 0, 0);
         }
         return;
     case 4:
@@ -90,10 +90,10 @@ void TPi_TpCallback(u32 tag, u32 data, s32 err) {
     case 3:
         result = 2;
     report:
-        data_0212b8e4.errorFlags |= (u16)(1 << command);
-        data_0212b8e4.busyFlags &= (u16)~(1 << command);
-        if (data_0212b8e4.callback != NULL) {
-            data_0212b8e4.callback(command, result & 0xff, 0);
+        tpState.errorFlags |= (u16)(1 << command);
+        tpState.busyFlags &= (u16)~(1 << command);
+        if (tpState.callback != NULL) {
+            tpState.callback(command, result & 0xff, 0);
         }
         return;
     default:

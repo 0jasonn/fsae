@@ -4,7 +4,7 @@
 void CARDi_ReadRomSyncCore(CardTaskWork *work) {
     CardTaskWork *cardWork;
 
-    data_0217e004.readFunction(0, work->destination, work->romAddress, work->transferSize);
+    cardRomState.readFunction(0, work->destination, work->romAddress, work->transferSize);
     CARDi_CheckPulledOutCore(CARDi_ReadRomIDCore());
     CARDi_RefreshRom(8);
     cardWork = (CardTaskWork *)&cardi_common;

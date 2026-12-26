@@ -19,7 +19,7 @@ u32 FSi_GetSpaceToCreateDirectoryEntries(const char *path, u32 clusterSize) {
     const char *colon;
     s32 spare;
     u32 nmask;
-    colon = STD_SearchString(path, data_020dfb50);
+    colon = STD_SearchString(path, fsStrColon);
     if (colon != NULL) {
         path = colon + 1;
     }

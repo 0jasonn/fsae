@@ -30,12 +30,12 @@ void PM_GoSleepMode(u32 trigger, u32 logic, u32 keyTrigger) {
     u32 backlightFlag;
     u32 wakeFlags;
 
-    PMi_ExecuteList(data_0212b920.preExitList);
+    PMi_ExecuteList(PMi_Work.preExitList);
     ime = REG_IME;
     REG_IME = 0;
     savedIrq = OS_DisableInterrupts();
     savedMask = OS_DisableIrqMask(0xffffffff);
-    OS_SetIrqMask((Engine_ReadHalfB() ? 8 : 0) | 0x40000);
+    OS_SetIrqMask((OS_IsTickAvailable() ? 8 : 0) | 0x40000);
     OS_RestoreInterrupts(savedIrq);
     REG_IME;
     REG_IME = imeOn;
@@ -62,17 +62,17 @@ void PM_GoSleepMode(u32 trigger, u32 logic, u32 keyTrigger) {
     PMi_WaitVBlank();
     PMi_WaitVBlank();
     PMi_PreSleepForDma();
-    data_0212b920.unk_08 = 0;
+    PMi_Work.sleepEndFlag = 0;
     sleepFlags = backlightBottom ? 0x80 : 0;
     backlightFlag = backlightTop ? 0x40 : 0;
     OS_SetIrqMask(0x40000);
     wakeFlags = trigger | backlightFlag;
     PMi_SendSleepStart((u16)(wakeFlags | sleepFlags), (u16)(logic | keyTrigger));
-    while (data_0212b920.unk_08 == 0) {
+    while (PMi_Work.sleepEndFlag == 0) {
         OS_Halt();
     }
     sleepFlags = 0;
-    OS_SetIrqMask((Engine_ReadHalfB() ? 8 : 0) | 0x40000);
+    OS_SetIrqMask((OS_IsTickAvailable() ? 8 : 0) | 0x40000);
     if (trigger & 8) {
         if (REG_IF & 0x100000) {
             forcePowerOff = 1;
@@ -80,10 +80,10 @@ void PM_GoSleepMode(u32 trigger, u32 logic, u32 keyTrigger) {
     }
     if (forcePowerOff == 0) {
         if (lcdPower == 1) {
-            while (func_0201d314(1, 1, 1, 1) != 1) {
+            while (PMi_SetLCDPower(1, 1, 1, 1) != 1) {
             }
         } else {
-            while (PMi_SetSoundVolume(1) != 0) {
+            while (PMi_SetLED(1) != 0) {
                 OS_SpinWaitSysCycles(0x51d23);
             }
         }
@@ -100,5 +100,5 @@ void PM_GoSleepMode(u32 trigger, u32 logic, u32 keyTrigger) {
     if (forcePowerOff) {
         PM_ForceToPowerOff();
     }
-    PMi_ExecuteList(data_0212b920.postExitList);
+    PMi_ExecuteList(PMi_Work.postExitList);
 }

@@ -8,8 +8,8 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-void Vram_SetBankGroupB(u32 mask);
-void Vram_SetBankGroupC(u32 mask);
+void GX_SetBankForSubBGExtPltt(u32 mask);
+void GX_SetBankForSubOBJExtPltt(u32 mask);
 #ifdef __cplusplus
 }
 #endif

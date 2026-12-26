@@ -4,7 +4,7 @@
 #include "types.h"
 #include "sdk/std/std_unicode.h"
 
-extern u8 data_020cd658[]; // the ranges of UTF-16 codes the table covers
+extern u8 stdUnicodeRangeTable[]; // the ranges of UTF-16 codes the table covers
 typedef struct StdRange {
     u32 start;
     s32 count;
@@ -51,21 +51,21 @@ s32 STD_ConvertStringUnicodeToSjis(char *dst, s32 *dstLength, const u16 *src, s3
                 s32 i;
                 s32 index = 0;
                 for (i = 0; i < 5; i++) {
-                    s32 diff = ch - ((const StdRange *)data_020cd658)[i].start;
+                    s32 diff = ch - ((const StdRange *)stdUnicodeRangeTable)[i].start;
                     if (diff < 0) {
                         break;
                     }
-                    if (diff < ((const StdRange *)data_020cd658)[i].count) {
+                    if (diff < ((const StdRange *)stdUnicodeRangeTable)[i].count) {
                         s32 n = index + diff;
-                        const u8 *p = (const u8 *)data_020dfbec + n * 2;
-                        out[0] = ((const u8 *)data_020dfbec)[n * 2];
+                        const u8 *p = (const u8 *)stdUnicodeToSjisTable + n * 2;
+                        out[0] = ((const u8 *)stdUnicodeToSjisTable)[n * 2];
                         if (out[0]) {
                             out[1] = p[1];
                             outCount = out[1] ? 2 : 1;
                         }
                         break;
                     }
-                    index += ((const StdRange *)data_020cd658)[i].count;
+                    index += ((const StdRange *)stdUnicodeRangeTable)[i].count;
                 }
             }
             if (outCount == 0) {

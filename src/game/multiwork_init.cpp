@@ -30,7 +30,7 @@ void MultiWorkInit(void) {
     }
     MIi_CpuCopy32(gameState.slotWords, savedSlotWords, 0x10);
     MIi_CpuCopy32(gameState.slots, savedFlags, 0x20);
-    OSi_CpuClear32(0, &gameState, 0xa0);
+    MIi_CpuClear32(0, &gameState, 0xa0);
     *(u32 *)&gameState = savedHeader;
     MIi_CpuCopy32(savedFlags, gameState.slots, 0x20);
     gameState.level = ClearKeyLevelCheck();
@@ -46,9 +46,9 @@ void MultiWorkInit(void) {
     gameState.radarFlags = 1;
     for (i = 0; i < 4; i++) {
         multiSaveBlock.counters[i] = 0;
-        multiSaveBlock.flag68[i] = 0;
-        multiSaveBlock.timer58[i] = 9;
-        multiSaveBlock.timer60[i] = 0x28;
+        multiSaveBlock.kakeraCount[i] = 0;
+        multiSaveBlock.heldItems[i] = 9;
+        multiSaveBlock.health[i] = 0x28;
         multiSaveBlock.maxHearts[i] = 6;
         multiSaveBlock.nutBits[i] = 0;
     }

@@ -8,8 +8,8 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-void Mutex_LockGlobal(void);
-void Mutex_UnlockGlobal(void);
+void SNDi_LockMutex(void);
+void SNDi_UnlockMutex(void);
 #ifdef __cplusplus
 }
 #endif

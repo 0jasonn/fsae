@@ -11,7 +11,7 @@
 
 // twlInit (0x020829d8)
 void twlInit(void) {
-    Os_InitCommonWrap();
+    OS_Init();
     Stub_EmptyB();
     GX_Init();
     GX_DispOff();

@@ -17,10 +17,10 @@ extern "C" void Knife_Comm_WirelessManager_update_scan2idle(void *self);
 void Knife_Comm_WirelessManager_update_scan2idle(void *self) {
     WirelessManagerWork *w = (WirelessManagerWork *)self;
 
-    if (w->timer != 0) {
-        if (w->timer == 1) {
+    if (w->stateStep != 0) {
+        if (w->stateStep == 1) {
             w->state = 2;
-            w->timer = 0;
+            w->stateStep = 0;
             w->callPending = 0;
         }
     }

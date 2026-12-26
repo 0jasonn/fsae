@@ -4,7 +4,7 @@
 #include "engine/record_cursor.h"
 
 // Array construction and destruction, including compiler-generated catch landing pads.
-void Frame_LoopC7b8(void *array, s32 count, u32 size, void *ctor, void *dtor) {
+void __cxa_vec_ctor(void *array, s32 count, u32 size, void *ctor, void *dtor) {
     typedef void (*Callback)(u32);
     Callback construct = (Callback)ctor;
     u32 start = (u32)array;
@@ -18,7 +18,7 @@ void Frame_LoopC7b8(void *array, s32 count, u32 size, void *ctor, void *dtor) {
                 --count;
             }
         } catch (...) {
-            func_0200c75c(start, cursor, size, (Callback)dtor);
+            __cxa_vec_partial_cleanup(start, cursor, size, (Callback)dtor);
             throw;
         }
     } else {
@@ -30,7 +30,7 @@ void Frame_LoopC7b8(void *array, s32 count, u32 size, void *ctor, void *dtor) {
     }
 }
 
-extern "C" void Frame_LoopC868(void *array, s32 count, u32 step, void *dtor) {
+extern "C" void __cxa_vec_cleanup(void *array, s32 count, u32 step, void *dtor) {
     typedef void (*Callback)(u32);
     Callback callback = (Callback)dtor;
     if (callback) {

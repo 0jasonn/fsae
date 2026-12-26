@@ -58,12 +58,12 @@ s32 FSi_ROMFAT_ReadDirectory(FSArchive *arc, FSFile *file, FsDirectoryEntryInfo 
                 }
             }
         }
-        info->unk_138[0] = zero;
-        info->unk_138[1] = zero;
-        info->unk_138[2] = zero;
-        info->unk_138[3] = zero;
-        info->unk_138[4] = zero;
-        info->unk_138[5] = zero;
+        info->modifiedTime[0] = zero;
+        info->modifiedTime[1] = zero;
+        info->modifiedTime[2] = zero;
+        info->modifiedTime[3] = zero;
+        info->modifiedTime[4] = zero;
+        info->modifiedTime[5] = zero;
     }
     return result;
 }

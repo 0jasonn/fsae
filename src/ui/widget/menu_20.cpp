@@ -83,9 +83,9 @@ void Menu_SetTable(MenuWork *menu, void *const *table) {
 
 // Clears video memory before the menu starts. The caller's menu argument is unused here.
 void Menu_ClearVram(MenuWork *menu) {
-    Vram_SetLcdcBits(0x1ff);
+    GX_SetBankForLCDC(0x1ff);
     MIi_CpuClearFast(0, (void *)0x6800000, 0xa4000);
-    Vram_DisableBankTail();
+    GX_DisableBankForLCDC();
     MIi_CpuClearFast(0xc0, (void *)0x7000000, 0x400);
     MIi_CpuClearFast(0, (void *)0x5000000, 0x400);
     MIi_CpuClearFast(0xc0, (void *)0x7000400, 0x400);

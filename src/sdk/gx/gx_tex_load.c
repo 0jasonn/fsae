@@ -8,25 +8,25 @@
 // Texture and texture palette upload helpers of the GX library (same scheme as the extended palette helpers).
 
 void GX_LoadTex(void *src, u32 offset, u32 size) {
-    u32 addr2 = data_02129844.texAddr2;
+    u32 addr2 = GXi_TexState.texAddr2;
     u32 dst;
     u32 firstSize;
     u32 base;
     s32 dmaNo;
 
     if (addr2 == 0) {
-        dst = data_02129844.texAddr + offset;
-    } else if (offset + size < data_02129844.texSplitSize) {
-        dst = data_02129844.texAddr + offset;
-    } else if (offset >= data_02129844.texSplitSize) {
-        dst = addr2 + offset - data_02129844.texSplitSize;
+        dst = GXi_TexState.texAddr + offset;
+    } else if (offset + size < GXi_TexState.texSplitSize) {
+        dst = GXi_TexState.texAddr + offset;
+    } else if (offset >= GXi_TexState.texSplitSize) {
+        dst = addr2 + offset - GXi_TexState.texSplitSize;
     } else {
-        firstSize = data_02129844.texSplitSize - offset;
-        base = data_02129844.texAddr;
+        firstSize = GXi_TexState.texSplitSize - offset;
+        base = GXi_TexState.texAddr;
         dmaNo = OamRing_dmaNo;
         if (dmaNo != -1 && firstSize > 0x30) {
             if ((u32)dmaNo > 3) {
-                DmaCopy32Fast((u32)(dmaNo - 4), src, (void *)(base + offset), firstSize);
+                MI_NDmaCopy((u32)(dmaNo - 4), src, (void *)(base + offset), firstSize);
             } else {
                 MIi_DmaCopy32((u32)dmaNo, src, (void *)(base + offset), firstSize, 1);
             }
@@ -36,7 +36,7 @@ void GX_LoadTex(void *src, u32 offset, u32 size) {
         dmaNo = OamRing_dmaNo;
         if (dmaNo != -1) {
             if ((u32)dmaNo > 3) {
-                DmaCopy32AsyncFast((u32)(dmaNo - 4), (u8 *)src + firstSize, (void *)addr2, size - firstSize, 0, 0);
+                MI_NDmaCopyAsync((u32)(dmaNo - 4), (u8 *)src + firstSize, (void *)addr2, size - firstSize, 0, 0);
                 return;
             }
             MIi_DmaCopy32Async((u32)dmaNo, (u8 *)src + firstSize, (void *)addr2, size - firstSize, 0, 0, 1);
@@ -48,7 +48,7 @@ void GX_LoadTex(void *src, u32 offset, u32 size) {
     dmaNo = OamRing_dmaNo;
     if (dmaNo != -1) {
         if ((u32)dmaNo > 3) {
-            DmaCopy32AsyncFast((u32)(dmaNo - 4), src, (void *)dst, size, 0, 0);
+            MI_NDmaCopyAsync((u32)(dmaNo - 4), src, (void *)dst, size, 0, 0);
             return;
         }
         MIi_DmaCopy32Async((u32)dmaNo, src, (void *)dst, size, 0, 0, 1);
@@ -61,27 +61,27 @@ void GX_EndLoadTex(void) {
     s32 dmaNo = OamRing_dmaNo;
     if (dmaNo != -1) {
         if ((u32)dmaNo > 3) {
-            DmaWaitFast((u32)(dmaNo - 4));
+            MI_WaitNDma((u32)(dmaNo - 4));
         } else {
             MI_WaitDma((u32)dmaNo);
         }
     }
-    GX_SetBankForTex(data_02129844.texBanks);
-    data_02129844.texBanks = data_02129844.texAddr = data_02129844.texAddr2 = data_02129844.texSplitSize = 0;
+    GX_SetBankForTex(GXi_TexState.texBanks);
+    GXi_TexState.texBanks = GXi_TexState.texAddr = GXi_TexState.texAddr2 = GXi_TexState.texSplitSize = 0;
 }
 
 void GX_BeginLoadTexPltt(void) {
-    s32 banks = Vram_ResetBankD();
-    data_02129844.texPlttBanks = banks;
-    data_02129844.texPlttAddr = data_020cd1fc[banks >> 4] << 12;
+    s32 banks = GX_ResetBankForTexPltt();
+    GXi_TexState.texPlttBanks = banks;
+    GXi_TexState.texPlttAddr = sTexPlttStartAddrTable[banks >> 4] << 12;
 }
 
 void GX_LoadTexPltt(void *src, u32 offset, u32 size) {
-    u32 base = data_02129844.texPlttAddr;
+    u32 base = GXi_TexState.texPlttAddr;
     s32 dmaNo = OamRing_dmaNo;
     if (dmaNo != -1) {
         if ((u32)dmaNo > 3) {
-            DmaCopy32AsyncFast((u32)(dmaNo - 4), src, (void *)(base + offset), size, 0, 0);
+            MI_NDmaCopyAsync((u32)(dmaNo - 4), src, (void *)(base + offset), size, 0, 0);
             return;
         }
         MIi_DmaCopy32Async((u32)dmaNo, src, (void *)(base + offset), size, 0, 0, 1);
@@ -94,11 +94,11 @@ void GX_EndLoadTexPltt(void) {
     s32 dmaNo = OamRing_dmaNo;
     if (dmaNo != -1) {
         if ((u32)dmaNo > 3) {
-            DmaWaitFast((u32)(dmaNo - 4));
+            MI_WaitNDma((u32)(dmaNo - 4));
         } else {
             MI_WaitDma((u32)dmaNo);
         }
     }
-    GX_SetBankForTexPltt(data_02129844.texPlttBanks);
-    data_02129844.texPlttAddr = data_02129844.texPlttBanks = 0;
+    GX_SetBankForTexPltt(GXi_TexState.texPlttBanks);
+    GXi_TexState.texPlttAddr = GXi_TexState.texPlttBanks = 0;
 }

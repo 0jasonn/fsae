@@ -11,14 +11,14 @@
 void *WmGetCommandBuffer4Arm7(void) {
     void *block;
 
-    if (!OS_ReceiveMessage(&data_0212b978, &block, 0)) {
+    if (!OS_ReceiveMessage(&wmBufMsgQueue, &block, 0)) {
         return NULL;
     }
     DC_InvalidateRange(block, 2);
     if (*(u16 *)block & 0x8000) {
         return block;
     }
-    OS_JamMessage(&data_0212b978, block, 1);
+    OS_JamMessage(&wmBufMsgQueue, block, 1);
     return NULL;
 }
 
@@ -43,7 +43,7 @@ u32 WMi_SendCommand(u32 command, u16 wordCount, ...) {
     }
     DC_StoreRange(buffer, 0x100);
     sent = PXI_SendWordByFifo(10, (u32)buffer, 0);
-    OS_SendMessage(&data_0212b978, buffer, 1);
+    OS_SendMessage(&wmBufMsgQueue, buffer, 1);
     result = 8;
     if (sent >= 0) {
         result = 2;
@@ -64,7 +64,7 @@ u32 WMi_SendCommandDirect(u16 *data, u32 size) {
     MI_CpuCopy8(data, buffer, size);
     DC_StoreRange(buffer, size);
     sent = PXI_SendWordByFifo(10, (u32)buffer, 0);
-    OS_SendMessage(&data_0212b978, buffer, 1);
+    OS_SendMessage(&wmBufMsgQueue, buffer, 1);
     result = 8;
     if (sent >= 0) {
         result = 2;

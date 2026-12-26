@@ -8,12 +8,12 @@ void Knife_Comm_WirelessManager_update_waitScan(void *self) {
     WirelessManagerWork *wm;
 
     wm = (WirelessManagerWork *)self;
-    if (wm->timer == 0) {
+    if (wm->stateStep == 0) {
         return;
     }
-    if (wm->timer == 1) {
+    if (wm->stateStep == 1) {
         wm->state = 5;
-        wm->timer = 0;
+        wm->stateStep = 0;
         wm->callPending = 0;
     }
 }

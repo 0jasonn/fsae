@@ -4,7 +4,7 @@
 #include "engine/entity.h"
 #include "sdk/os/os_mutex.h"
 
-extern OsMutex data_02129d94; // the SND library mutex
+extern OsMutex SNDi_Mutex; // the SND library mutex
 
 // One command record of the ARM9 to ARM7 sound command queue (0x18 bytes, 256 of them in the pool).
 typedef struct SndQueuedCommand {
@@ -13,7 +13,7 @@ typedef struct SndQueuedCommand {
     u32 arg[4];                    // 0x08
 } SndQueuedCommand;
 
-// State of the command queue (data_02129dac): free list, reserved (being built) list, and the lists already sent to
+// State of the command queue (sndCommandQueue): free list, reserved (being built) list, and the lists already sent to
 // the ARM7 and not yet reported back.
 typedef struct SndCommandQueue {
     SndQueuedCommand *freeList;    // 0x00
@@ -27,9 +27,9 @@ typedef struct SndCommandQueue {
     u32 sentTag;                   // 0x20: tag of the most recent flush
 } SndCommandQueue;
 
-extern SndCommandQueue data_02129dac;
-extern SndQueuedCommand *data_02129dd0[9];  // lists sent to the ARM7, a ring of nine
-extern SndQueuedCommand data_0212a080[256]; // command pool
+extern SndCommandQueue sndCommandQueue;
+extern SndQueuedCommand *sWaitingCommandListQueue[9];  // lists sent to the ARM7, a ring of nine
+extern SndQueuedCommand sCommandArray[256]; // command pool
 
 // TwlSDK sound library command front end. Every function here queues one command for the ARM7 sound driver.
 #ifdef __cplusplus

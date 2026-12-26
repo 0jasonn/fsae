@@ -8,9 +8,9 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-u32 Obj_CodeForArg(u32 unused, u32 arg);
-u32 Stub_ReturnFourA(void);
-u32 Stub_ReturnFourB(void);
+u32 FSi_EmptyArchiveProc(u32 unused, u32 arg);
+u32 FSi_EmptyReadCallback(void);
+u32 FSi_EmptyWriteCallback(void);
 #ifdef __cplusplus
 }
 #endif

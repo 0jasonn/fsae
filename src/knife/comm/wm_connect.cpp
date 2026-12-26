@@ -15,9 +15,9 @@ void Knife_Comm_WirelessManager_callback_WM_StepTimer5(void *result) {
         return;
     }
     if (((WmCallbackHead *)result)->errCode == 0) {
-        wm->timer = wm->timer + 1;
+        wm->stateStep = wm->stateStep + 1;
     } else {
-        wm->timer = -999;
+        wm->stateStep = -999;
     }
 }
 

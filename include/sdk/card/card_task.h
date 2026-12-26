@@ -33,8 +33,8 @@ typedef struct CardRomTransferCore {
     CardRomDmaTask task;      // 0x10: the transfer of CARDi_ReadRom
 } CardRomTransferCore;
 
-extern u8 data_0217da80[];
-extern CardRomTransferCore data_0217e004;
+extern u8 CARDi_CommandArea[];
+extern CardRomTransferCore cardRomState;
 extern CardEventListener *cardEventListeners; // head of the CARD event listener list (card_notify_event.c)
 
 #ifdef __cplusplus
@@ -42,7 +42,7 @@ extern "C" {
 #endif
 void CARDi_InitCommand(void);
 void CARDi_InitRom(void);
-void func_0218aa9c(void); // ARM9i CARD initialization helper
+void CARDi_CheckRomHashArena(void); // ARM9i CARD initialization helper
 void CARDi_EndTask(CardTaskWork *work);
 void CARDi_OnFifoRecv(u32 fifo, u32 data, s32 error);
 void *CARDi_GetDmaInterface(u32 mode);

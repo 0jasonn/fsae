@@ -3,7 +3,7 @@
 
 // Locks the banks in OSi_TryLockVram and maps them to the LCDC.
 u32 GX_TrySetBankForLCDC(u32 banks) {
-    if (!OSi_TryLockVram((u16)banks, data_02129826)) {
+    if (!OSi_TryLockVram((u16)banks, GXi_VRamLockId)) {
         return 0;
     }
     sVramState[0] |= (u16)banks;

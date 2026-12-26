@@ -31,10 +31,10 @@ u32 SND_GetCurrentCommandTag(void) {
     u32 irq = OS_DisableInterrupts();
     u32 tag;
 
-    if (data_02129dac.reserveHead == NULL) {
-        tag = data_02129dac.finishedCount;
+    if (sndCommandQueue.reserveHead == NULL) {
+        tag = sndCommandQueue.finishedCount;
     } else {
-        tag = data_02129dac.sentTag;
+        tag = sndCommandQueue.sentTag;
     }
     OS_RestoreInterrupts(irq);
     return tag;
@@ -44,7 +44,7 @@ u32 SND_GetCurrentCommandTag(void) {
 // modulo 2^32 (a tag counts as finished when it is at most 2^31 behind the finished counter).
 s32 SND_IsFinishedCommandTag(u32 tag) {
     u32 irq = OS_DisableInterrupts();
-    u32 finished = data_02129dac.finishedCount;
+    u32 finished = sndCommandQueue.finishedCount;
     s32 result;
 
     if (tag > finished) {
@@ -63,7 +63,7 @@ s32 SND_IsFinishedCommandTag(u32 tag) {
 // SND_CountFreeCommand() (0x0201b534): number of command records in the free list.
 s32 SND_CountFreeCommand(void) {
     u32 irq = OS_DisableInterrupts();
-    SndQueuedCommand *command = data_02129dac.freeList;
+    SndQueuedCommand *command = sndCommandQueue.freeList;
     s32 count = 0;
 
     while (command != NULL) {
@@ -77,7 +77,7 @@ s32 SND_CountFreeCommand(void) {
 // SND_CountReservedCommand() (0x0201b570): number of command records in the reserved list.
 s32 SND_CountReservedCommand(void) {
     u32 irq = OS_DisableInterrupts();
-    SndQueuedCommand *command = data_02129dac.reserveHead;
+    SndQueuedCommand *command = sndCommandQueue.reserveHead;
     s32 count = 0;
 
     while (command != NULL) {

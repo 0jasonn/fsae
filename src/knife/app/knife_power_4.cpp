@@ -40,7 +40,7 @@ void PowerManager::update(void) {
     if (view->lidJustClosed != 0) {
         m4aSoundResume();
         if (PM_GetLCDPower() == 1) {
-            view->lcdWasOn = Engine_ReadRomHalf() != 0;
+            view->lcdWasOn = GX_IsDispOn() != 0;
             PM_SetLCDPower(0);
         }
     }
@@ -69,7 +69,7 @@ void PowerManager::update(void) {
         if (PM_GetLCDPower() != 1) {
             return;
         }
-        view->lcdWasOn = Engine_ReadRomHalf() != 0;
+        view->lcdWasOn = GX_IsDispOn() != 0;
         PM_SetLCDPower(0);
     }
 }

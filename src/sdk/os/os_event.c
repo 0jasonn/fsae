@@ -33,13 +33,13 @@ u32 OS_WaitEventEx(OsEvent *event, u32 pattern, u32 mode, u32 clearBits) {
     switch (mode) {
     case 0:
         while ((event->flags & pattern) != pattern) {
-            Os_LinkThreadAndFlush(&event->queue);
+            OS_SleepThread(&event->queue);
         }
         result = event->flags;
         break;
     case 1:
         while ((event->flags & pattern) == 0) {
-            Os_LinkThreadAndFlush(&event->queue);
+            OS_SleepThread(&event->queue);
         }
         result = event->flags;
         break;

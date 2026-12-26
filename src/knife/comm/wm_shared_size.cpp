@@ -11,7 +11,7 @@ u32 WirelessManager::getSharedDataSize() const {
         return 0;
     }
 
-    return static_cast<u32>(timer2) - 4;
+    return static_cast<u32>(childDataSize) - 4;
 }
 
 }

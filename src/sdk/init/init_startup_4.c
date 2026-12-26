@@ -4,7 +4,7 @@
 // them there, so they must not refer to anything outside themselves.
 
 // Handshake with the other processor: counts the halfword at r0 up until the halfword at r1 changes, then once more.
-asm void func_02005008(void) {
+asm void INITi_SyncWithArm7(void) {
     nofralloc
     ldrh r2, [r1, #0x0]
     ldrh r3, [r0, #0x0]
@@ -21,7 +21,7 @@ L_02005010:
 
 // Clears (r0 = 0) or sets bit 0 of the clock register 0x04004004 and returns the old bit. When the bit changes, waits
 // until r1, lowered by 4 per iteration, is negative.
-asm void func_02005030(void) {
+asm void INITi_ChangeCpuClock(void) {
     nofralloc
     cmp r0, #0x0
     ldr r3, =0x4004004

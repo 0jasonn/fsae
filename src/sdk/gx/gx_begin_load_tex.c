@@ -3,9 +3,9 @@
 #include "sdk/gx/vrambank_api.h"
 
 void GX_BeginLoadTex(void) {
-    s32 banks = Vram_ResetBankC();
-    data_02129844.texBanks = banks;
-    data_02129844.texAddr = data_020cd20c[banks][0] << 12;
-    data_02129844.texAddr2 = data_020cd20e[banks][0] << 12;
-    data_02129844.texSplitSize = data_020cd210[banks][0] << 12;
+    s32 banks = GX_ResetBankForTex();
+    GXi_TexState.texBanks = banks;
+    GXi_TexState.texAddr = sTexStartAddrTable[banks][0] << 12;
+    GXi_TexState.texAddr2 = sTexStartAddr2Table[banks][0] << 12;
+    GXi_TexState.texSplitSize = sTexSplitSizeTable[banks][0] << 12;
 }

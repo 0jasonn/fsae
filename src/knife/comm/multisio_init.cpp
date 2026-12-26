@@ -12,7 +12,7 @@ void MultiSioInit(void) {
     multiSioRegs.timerCtrl = 0x2000;
     *(vu16 *)&multiSioRegs.timerCtrl |= 3 | 0x4000;
     *(vu16 *)&multiSioRegs.timerCtrl |= 8;
-    OSi_CpuClear32(0, &multiSioWork, 0x1b8);
+    MIi_CpuClear32(0, &multiSioWork, 0x1b8);
     multiSioWork.sendPos = 0xd;
     multiSioWork.recvPos = 0xd;
     multiSioWork.bufA = multiSioWork.subA;

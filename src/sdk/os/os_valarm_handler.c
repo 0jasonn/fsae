@@ -26,7 +26,7 @@ void OSi_VAlarmHandler(void) {
         u16 vcountReg = *(volatile u16 *)0x04000004;
         OSi_GetVFrame(((vcountReg >> 8) & 0xff | (vcountReg << 1) & 0x100) - 1);
     }
-    alarm = data_02129c7c.head;
+    alarm = OSi_VAlarmQueue.head;
     while (alarm != NULL) {
         currentLine = *(volatile u16 *)0x04000006;
         frame = OSi_GetVFrame(currentLine);
@@ -56,11 +56,11 @@ void OSi_VAlarmHandler(void) {
         case 2:
             OSi_DetachVAlarm(alarm);
         reinsert:
-            alarm->frame = data_02129c7c.frame + 1;
+            alarm->frame = OSi_VAlarmQueue.frame + 1;
             OSi_InsertVAlarm(alarm);
             break;
         }
-        alarm = data_02129c7c.head;
+        alarm = OSi_VAlarmQueue.head;
     }
 }
 
@@ -86,10 +86,10 @@ s32 OSi_GetVFrame(s32 vcount) {
     u32 irq;
 
     irq = OS_DisableInterrupts();
-    if (vcount < data_02129c7c.lastVCount) {
-        data_02129c7c.frame++;
+    if (vcount < OSi_VAlarmQueue.lastVCount) {
+        OSi_VAlarmQueue.frame++;
     }
-    data_02129c7c.lastVCount = vcount;
+    OSi_VAlarmQueue.lastVCount = vcount;
     OS_RestoreInterrupts(irq);
-    return data_02129c7c.frame;
+    return OSi_VAlarmQueue.frame;
 }

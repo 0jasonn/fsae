@@ -14,14 +14,14 @@ void Knife_Comm_WirelessManager_callback_WM_StepTimer(void *result) {
         return;
     }
     if (((WmCallbackHead *)result)->errCode == 0) {
-        wm->timer = wm->timer + 1;
+        wm->stateStep = wm->stateStep + 1;
     } else {
-        wm->timer = -999;
+        wm->stateStep = -999;
     }
 }
 
 // WirelessManager::callback_WM_MeasureChannel (0x020935d0): on success keeps the channel with the lowest level so far (in
-// bestLevel and bestChannel) and counts the timer up. An error sets the timer to -999.
+// lowestBusyLevel and bestChannel) and counts the timer up. An error sets the timer to -999.
 void Knife_Comm_WirelessManager_callback_WM_MeasureChannel(void *result) {
     WirelessManagerWork *wm;
     WmMeasureResult *measure;
@@ -32,13 +32,13 @@ void Knife_Comm_WirelessManager_callback_WM_MeasureChannel(void *result) {
     }
     measure = (WmMeasureResult *)result;
     if (measure->errCode == 0) {
-        if ((s32)measure->level < wm->bestLevel) {
-            wm->bestLevel = measure->level;
+        if ((s32)measure->level < wm->lowestBusyLevel) {
+            wm->lowestBusyLevel = measure->level;
             wm->bestChannel = measure->channel;
         }
-        wm->timer = wm->timer + 1;
+        wm->stateStep = wm->stateStep + 1;
     } else {
-        wm->timer = -999;
+        wm->stateStep = -999;
     }
 }
 
@@ -51,8 +51,8 @@ void Knife_Comm_WirelessManager_callback_WM_StepTimer2(void *result) {
         return;
     }
     if (((WmCallbackHead *)result)->errCode == 0) {
-        wm->timer = wm->timer + 1;
+        wm->stateStep = wm->stateStep + 1;
     } else {
-        wm->timer = -999;
+        wm->stateStep = -999;
     }
 }

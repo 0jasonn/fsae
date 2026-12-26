@@ -6,7 +6,7 @@
 #include "sdk/mi/mi_memory.h"
 
 // Starts multiplayer mode after validating its callback buffers (0x0201ff40).
-s32 func_0201ff40(void *callback, void *recvBuf, u16 recvBufSize, void *sendBuf, u16 sendBufSize, void *param) {
+s32 WMi_StartMP(void *callback, void *recvBuf, u16 recvBufSize, void *sendBuf, u16 sendBufSize, void *param) {
     u32 command[16];
     u8 *state;
     s32 status;
@@ -49,13 +49,13 @@ s32 func_0201ff40(void *callback, void *recvBuf, u16 recvBufSize, void *sendBuf,
     }
 
     WMi_SetCallbackTable(0xe, (WmCallback)callback);
-    OSi_CpuClear32(0, command, 0x40);
+    MIi_CpuClear32(0, command, 0x40);
     ((u16 *)command)[0] = 0xe;
     command[1] = (u32)recvBuf;
     command[2] = (u32)recvBufSize >> 1;
     command[3] = (u32)sendBuf;
     command[4] = sendBufSize;
-    OSi_CpuClear32(0, &command[5], 0x1c);
+    MIi_CpuClear32(0, &command[5], 0x1c);
     MIi_CpuCopy32(param, &command[12], 0x10);
 
     status = WMi_SendCommandDirect((u16 *)command, 0x40);

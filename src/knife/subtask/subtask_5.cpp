@@ -17,16 +17,16 @@ void subTask_setupBuffer(u32 mode) {
     DC_FlushRange(subtaskClearScreen, 0x800);
     switch (mode) {
     case 0:
-        BgScr_CopyBG0(subtaskClearScreen, 0, 0x800);
+        GXS_LoadBG0Scr(subtaskClearScreen, 0, 0x800);
         break;
     case 1:
-        BgScr_CopyBG1(subtaskClearScreen, 0, 0x800);
+        GXS_LoadBG1Scr(subtaskClearScreen, 0, 0x800);
         break;
     case 2:
-        BgScr_CopyBG2(subtaskClearScreen, 0, 0x800);
+        GXS_LoadBG2Scr(subtaskClearScreen, 0, 0x800);
         break;
     case 3:
-        BgScr_CopyBG3(subtaskClearScreen, 0, 0x800);
+        GXS_LoadBG3Scr(subtaskClearScreen, 0, 0x800);
         break;
     }
 }

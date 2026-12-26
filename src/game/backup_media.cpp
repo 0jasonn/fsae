@@ -60,7 +60,7 @@ s32 ReadFromMedia(u8 slot, u32 *data) {
             break;
         }
     }
-    OSi_CpuClear32(0, data, *(u16 *)info->dataSize);
+    MIi_CpuClear32(0, data, *(u16 *)info->dataSize);
     if (SAVE_LOAD_RESULT != 6) {
         SAVE_LOAD_RESULT = FSResultToKnifeFsResult(loadResult);
     }

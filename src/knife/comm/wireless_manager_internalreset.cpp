@@ -13,7 +13,7 @@ BOOL Knife_Comm_WirelessManager_internalReset(void *self) {
     if (wm->state < 2) {
         OS_Terminate();
         wm->state = 0xe;
-        wm->timer = 0;
+        wm->stateStep = 0;
         return FALSE;
     }
     if (wm->state == 8 || wm->state == 0xb) {
@@ -21,11 +21,11 @@ BOOL Knife_Comm_WirelessManager_internalReset(void *self) {
     }
     if (!Knife_Comm_WirelessManager_handleResult(self, WM_Reset(Knife_Comm_WirelessManager_callback_WM_Reset), 0, wmInternalResetName)) {
         wm->state = 0xe;
-        wm->timer = 0;
+        wm->stateStep = 0;
         return FALSE;
     }
     wm->state = 0xd;
-    wm->timer = 0;
+    wm->stateStep = 0;
     wm->callPending = 1;
     return TRUE;
 }

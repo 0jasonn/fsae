@@ -7,6 +7,7 @@
 #include "sdk/tp/tp.h"
 #include "global.h"
 #include "engine/narc_mount.h"
+#include "sdk/gx/gx_vramcnt.h"
 
 // Provisional module name for the unnamed UI state code at 0x020bcd34 onward (a guess from the state table and the
 // touch input handling; not confirmed against the debug names).
@@ -224,8 +225,6 @@ void Menu_Finish(MenuWork *menu);
 void Menu_UpdateView(MenuWork *menu, s32 flag);
 void Menu_Step(MenuWork *menu, s32 flag);
 void Menu_SetCursorPos(MenuWork *menu);
-void Vram_SetLcdcBits(s32 a);
-void Vram_DisableBankTail(void);
 void MIi_CpuClearFast(u32 value, void *dst, u32 size);
 void Menu_Run(MenuWork *menu);
 void Menu_CopyViewState(MenuList *list, MenuViewState *dst);

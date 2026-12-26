@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 s32 WM_StartMP(void *callback, void *recvBuf, u16 recvSize, void *sendBuf, u16 sendSize, u16 frequency);
-s32 func_0201ff40(void *callback, void *recvBuf, u16 recvBufSize, void *sendBuf, u16 sendBufSize, void *param);
+s32 WMi_StartMP(void *callback, void *recvBuf, u16 recvBufSize, void *sendBuf, u16 sendBufSize, void *param);
 #ifdef __cplusplus
 }
 #endif

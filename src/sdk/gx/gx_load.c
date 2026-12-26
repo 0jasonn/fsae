@@ -12,7 +12,7 @@ void GX_LoadBGPltt(void *src, s32 offset, s32 size) {
         if ((u32)size > 28) {
             if ((u32)dmaNo > 3) {
                 if ((((u32)src | (u32)(void *)(0x5000000 + offset) | (u32)size) & 3) == 0) {
-                    DmaCopy32Fast((u32)(dmaNo - 4), src, (void *)(0x5000000 + offset), size);
+                    MI_NDmaCopy((u32)(dmaNo - 4), src, (void *)(0x5000000 + offset), size);
                 } else {
                     MIi_CpuCopy16(src, (void *)(0x5000000 + offset), size);
                 }
@@ -32,7 +32,7 @@ void GXS_LoadBGPltt(void *src, s32 offset, s32 size) {
         if ((u32)size > 28) {
             if ((u32)dmaNo > 3) {
                 if ((((u32)src | (u32)(void *)(0x5000400 + offset) | (u32)size) & 3) == 0) {
-                    DmaCopy32Fast((u32)(dmaNo - 4), src, (void *)(0x5000400 + offset), size);
+                    MI_NDmaCopy((u32)(dmaNo - 4), src, (void *)(0x5000400 + offset), size);
                 } else {
                     MIi_CpuCopy16(src, (void *)(0x5000400 + offset), size);
                 }
@@ -52,7 +52,7 @@ void GX_LoadOBJPltt(void *src, s32 offset, s32 size) {
         if ((u32)size > 28) {
             if ((u32)dmaNo > 3) {
                 if ((((u32)src | (u32)(void *)(0x5000200 + offset) | (u32)size) & 3) == 0) {
-                    DmaCopy32Fast((u32)(dmaNo - 4), src, (void *)(0x5000200 + offset), size);
+                    MI_NDmaCopy((u32)(dmaNo - 4), src, (void *)(0x5000200 + offset), size);
                 } else {
                     MIi_CpuCopy16(src, (void *)(0x5000200 + offset), size);
                 }
@@ -72,7 +72,7 @@ void GXS_LoadOBJPltt(void *src, s32 offset, s32 size) {
         if ((u32)size > 28) {
             if ((u32)dmaNo > 3) {
                 if ((((u32)src | (u32)(void *)(0x5000600 + offset) | (u32)size) & 3) == 0) {
-                    DmaCopy32Fast((u32)(dmaNo - 4), src, (void *)(0x5000600 + offset), size);
+                    MI_NDmaCopy((u32)(dmaNo - 4), src, (void *)(0x5000600 + offset), size);
                 } else {
                     MIi_CpuCopy16(src, (void *)(0x5000600 + offset), size);
                 }
@@ -94,7 +94,7 @@ void GX_LoadOAM(const void *src, u32 offset, u32 size) {
     if (dmaNo != -1) {
         if ((u32)size > 48) {
             if ((u32)dmaNo > 3) {
-                DmaCopy32Fast((u32)(dmaNo - 4), src, dst, size);
+                MI_NDmaCopy((u32)(dmaNo - 4), src, dst, size);
                 return;
             }
             MIi_DmaCopy32((u32)dmaNo, src, dst, size, 1);
@@ -111,7 +111,7 @@ void GXS_LoadOAM(const void *src, u32 offset, u32 size) {
     if (dmaNo != -1) {
         if ((u32)size > 48) {
             if ((u32)dmaNo > 3) {
-                DmaCopy32Fast((u32)(dmaNo - 4), src, (void *)(0x7000400 + offset), size);
+                MI_NDmaCopy((u32)(dmaNo - 4), src, (void *)(0x7000400 + offset), size);
                 return;
             }
             MIi_DmaCopy32((u32)dmaNo, src, (void *)(0x7000400 + offset), size, 1);
@@ -130,7 +130,7 @@ void GX_LoadOBJ(void *src, s32 offset, s32 size) {
     if (dmaNo != -1) {
         if ((u32)size > 48) {
             if ((u32)dmaNo > 3) {
-                DmaCopy32Fast((u32)(dmaNo - 4), src, dst, size);
+                MI_NDmaCopy((u32)(dmaNo - 4), src, dst, size);
                 return;
             }
             MIi_DmaCopy32((u32)dmaNo, src, dst, size, 1);
@@ -149,7 +149,7 @@ void GXS_LoadOBJ(void *src, s32 offset, s32 size) {
     if (dmaNo != -1) {
         if ((u32)size > 48) {
             if ((u32)dmaNo > 3) {
-                DmaCopy32Fast((u32)(dmaNo - 4), src, dst, size);
+                MI_NDmaCopy((u32)(dmaNo - 4), src, dst, size);
                 return;
             }
             MIi_DmaCopy32((u32)dmaNo, src, dst, size, 1);

@@ -4,7 +4,7 @@
 // TwlSDK OS reset: receives the ARM7's reset command over PXI.
 #include "types.h"
 
-extern u16 data_02129c90; // set once OS_InitReset has run
+extern u16 OSi_IsResetInitialized; // set once OS_InitReset has run
 
 #ifdef __cplusplus
 extern "C" {

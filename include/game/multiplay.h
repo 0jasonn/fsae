@@ -21,9 +21,9 @@ typedef struct MultiFlagWord { u32 b0 : 2; u32 b2 : 2; u32 b4 : 2; u32 b6 : 2; }
 typedef struct MultiSaveBlock {
     /* 00 */ u32 score;             // gameState.score
     /* 04 */ u32 counters[4];       // gameState.playerCounters
-    /* 14 */ u8 flag68[4];          // gameState.kakeraCount
-    /* 18 */ u8 timer58[4];         // gameState.heldItems
-    /* 1c */ u8 timer60[4];         // gameState.health
+    /* 14 */ u8 kakeraCount[4];          // gameState.kakeraCount
+    /* 18 */ u8 heldItems[4];         // gameState.heldItems
+    /* 1c */ u8 health[4];         // gameState.health
     /* 20 */ u8 maxHearts[4];       // gameState.maxHearts
     /* 24 */ u8 nutBits[4];         // playerWork[i].nutBits power | defense << 2 | speed << 4, one byte per player
     /* 28 */ u8 unk_50;             // copy of gameState.unk_50[0]

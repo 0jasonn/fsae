@@ -16,7 +16,7 @@ BOOL Knife_Comm_WirelessManager_handleResult(void *self, s32 code, s32 flag, con
     }
     if (code == 8) {
         wm->state = 15;
-        wm->timer = 0;
+        wm->stateStep = 0;
         return 0;
     }
     if (code == 1) {
@@ -39,11 +39,11 @@ BOOL Knife_Comm_WirelessManager_checkCallbackResult(void *self, void *result) {
     head = (WmCallbackHead *)result;
     code = head->errCode;
     if (code == 6 || (u16)(code + 0xfffd) <= 1) {
-        wm->timer = -999;
+        wm->stateStep = -999;
         return 0;
     }
     if (code == 8) {
-        wm->timer = -1000;
+        wm->stateStep = -1000;
         return 0;
     }
     return 1;

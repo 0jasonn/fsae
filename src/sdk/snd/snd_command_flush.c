@@ -11,49 +11,49 @@ enum { SND_COMMAND_BLOCK = 1, SND_COMMAND_IMMEDIATE = 2 };
 BOOL SND_FlushCommand(u32 flags) {
     u32 irq;
     irq = OS_DisableInterrupts();
-    if (data_02129dac.reserveHead == NULL) {
+    if (sndCommandQueue.reserveHead == NULL) {
         OS_RestoreInterrupts(irq);
         return TRUE;
     }
-    if (data_02129dac.sentCount >= 8) {
+    if (sndCommandQueue.sentCount >= 8) {
         if (!(flags & SND_COMMAND_BLOCK)) {
             OS_RestoreInterrupts(irq);
             return FALSE;
         }
         do {
             SND_RecvCommandReply(SND_COMMAND_BLOCK);
-        } while (data_02129dac.sentCount >= 8);
-        if (data_02129dac.reserveHead == NULL) {
+        } while (sndCommandQueue.sentCount >= 8);
+        if (sndCommandQueue.reserveHead == NULL) {
             OS_RestoreInterrupts(irq);
             return TRUE;
         }
     }
-    DC_FlushRange(data_0212a080, 0x1800);
-    if (PXI_SendWordByFifo(7, (u32)data_02129dac.reserveHead, 0) < 0) {
+    DC_FlushRange(sCommandArray, 0x1800);
+    if (PXI_SendWordByFifo(7, (u32)sndCommandQueue.reserveHead, 0) < 0) {
         if (!(flags & SND_COMMAND_BLOCK)) {
             OS_RestoreInterrupts(irq);
             return FALSE;
         }
-        while (data_02129dac.sentCount >= 8 || PXI_SendWordByFifo(7, (u32)data_02129dac.reserveHead, 0) < 0) {
+        while (sndCommandQueue.sentCount >= 8 || PXI_SendWordByFifo(7, (u32)sndCommandQueue.reserveHead, 0) < 0) {
             OS_RestoreInterrupts(irq);
             SND_RecvCommandReply(0);
             irq = OS_DisableInterrupts();
-            DC_FlushRange(data_0212a080, 0x1800);
-            if (data_02129dac.reserveHead == NULL) {
+            DC_FlushRange(sCommandArray, 0x1800);
+            if (sndCommandQueue.reserveHead == NULL) {
                 OS_RestoreInterrupts(irq);
                 return TRUE;
             }
         }
     }
-    data_02129dd0[data_02129dac.sendIndex] = data_02129dac.reserveHead;
-    data_02129dac.sendIndex = data_02129dac.sendIndex + 1;
-    if (data_02129dac.sendIndex > 8) {
-        data_02129dac.sendIndex = 0;
+    sWaitingCommandListQueue[sndCommandQueue.sendIndex] = sndCommandQueue.reserveHead;
+    sndCommandQueue.sendIndex = sndCommandQueue.sendIndex + 1;
+    if (sndCommandQueue.sendIndex > 8) {
+        sndCommandQueue.sendIndex = 0;
     }
-    data_02129dac.reserveHead = NULL;
-    data_02129dac.reserveTail = NULL;
-    data_02129dac.sentCount++;
-    data_02129dac.sentTag++;
+    sndCommandQueue.reserveHead = NULL;
+    sndCommandQueue.reserveTail = NULL;
+    sndCommandQueue.sentCount++;
+    sndCommandQueue.sentTag++;
     OS_RestoreInterrupts(irq);
     if (flags & SND_COMMAND_IMMEDIATE) {
         RequestCommandProc();

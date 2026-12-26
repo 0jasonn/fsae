@@ -36,7 +36,7 @@ typedef struct WmWork {
     u32 *fifo9to7;                      // 0x00c: status + 0x800
     u32 *fifo7to9;                      // 0x010: fifo9to7 + 0x100
     u16 dmaNo;                          // 0x014
-    u16 unk_16;                         // 0x016: cleared by WM_Init
+    u16 scanOnlyFlag;                         // 0x016: cleared by WM_Init
     WmCallback callbackTable[0x2d];     // 0x018: per-command callbacks
     WmCallback portCallbackTable[16];   // 0x0cc: per-port receive callbacks
     void *portCallbackArgument[16];     // 0x10c
@@ -58,20 +58,20 @@ typedef struct WmState {
     WmWork *work;                // 0x04
     void (*sleepCallback)(void); // 0x08: 0x10-byte callback record handed to the PM list (dsd: data_0212b968)
     u32 sleepCallbackArg;        // 0x0c
-    u8 unk_10[8];                // 0x10
+    u8 sleepCallbackLink[8];                // 0x10
 } WmState;
 
 extern WmState wmState;
-extern struct OsMessageQueue data_0212b978; // queue of free command blocks (sdk/os/os_message.h)
-extern void *data_0212b998[10];             // storage of that queue
-extern WmCommandBuffer data_0212ba20[10];   // the command blocks
-extern u32 data_020f24c0; // next TGID: seeded from the RTC on first use (0x10000 means not seeded), then counts up
+extern struct OsMessageQueue wmBufMsgQueue; // queue of free command blocks (sdk/os/os_message.h)
+extern void *wmBufMsg[10];             // storage of that queue
+extern WmCommandBuffer wmFifoBuf[10];   // the command blocks
+extern u32 wmNextTgid; // next TGID: seeded from the RTC on first use (0x10000 means not seeded), then counts up
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 int WM_Init(void *sysWork, u32 dmaNo);
-s32 WM_CheckInitialized(void); // src/sdk/wm/wm_cmd.c: wrapper of NWMi_CheckInitialized
+s32 WMi_CheckNwmInitialized(void); // src/sdk/wm/wm_cmd.c: wrapper of NWMi_CheckInitialized
 s32 WM_Finish(void);
 void *WmGetCommandBuffer4Arm7(void);
 u32 WMi_SendCommand(u32 command, u16 wordCount, ...);
@@ -99,7 +99,7 @@ s32 WmInitCore(void *work, u32 dmaNo, u32 size);
 // Not decompiled yet.
 void WmReceiveFifo(u32 tag, u32 data, s32 err); // PXI receive callback of WM (tag 10)
 void *WmGetSharedDataAddress(void *base, u32 mask, void *shared, u32 index);
-extern u8 data_0212c420[];
+extern u8 wmGameInfoBuffer[];
 #ifdef __cplusplus
 }
 #endif

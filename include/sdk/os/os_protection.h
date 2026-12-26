@@ -4,7 +4,7 @@
 // TwlSDK OS CP15 helpers: DTCM and the protection unit (MPU) regions.
 #include "types.h"
 
-extern void (*data_020dfba4[8])(u32 value);  // Mpu_SetRegion0..7 (sdk/os/mpu_api.h), by region
+extern void (*OSi_ProtectionRegionSetterTable[8])(u32 value);  // Mpu_SetRegion0..7 (sdk/os/mpu_api.h), by region
 
 #ifdef __cplusplus
 extern "C" {

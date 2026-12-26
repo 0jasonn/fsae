@@ -1,5 +1,5 @@
-// ROUND 21 (T4): MATCHED, needs linker alias `FSi_ArchiveListHead = 0x02128924;` (declared in sdk/fs/fs_state.h by me, with data_02128934 as its own array: archiveNames left FsState).
-// Two things the ROM does: the list head is reached through a second literal-pool word (alias symbol), and the name table is its own symbol data_02128934 (r9). Local `dst`
+// ROUND 21 (T4): MATCHED, needs linker alias `FSi_ArchiveListHead = 0x02128924;` (declared in sdk/fs/fs_state.h by me, with fsArchiveNameTable as its own array: archiveNames left FsState).
+// Two things the ROM does: the list head is reached through a second literal-pool word (alias symbol), and the name table is its own symbol fsArchiveNameTable (r9). Local `dst`
 // makes the slot pointer share the register of the slot index. Declaration order link, current, dst, result, irqState, slot.
 #include "global.h"
 #include "types.h"
@@ -11,7 +11,7 @@
 #include "sdk/std/std_string.h"
 
 
-s32 func_0200fd08(FSArchive *arc, const char *name, u32 length) {
+s32 FS_RegisterArchiveName(FSArchive *arc, const char *name, u32 length) {
     FSArchive **link;
     FSArchive *current;
     char *dst;
@@ -23,7 +23,7 @@ s32 func_0200fd08(FSArchive *arc, const char *name, u32 length) {
     irqState = OS_DisableInterrupts();
     if (FS_FindArchive(name, length) == NULL) {
         link = &FSi_ArchiveListHead;
-        current = data_02128924.archiveList;
+        current = fsArchiveState.archiveList;
         if (current != NULL) {
             do {
                 link = &current->next;
@@ -38,8 +38,8 @@ s32 func_0200fd08(FSArchive *arc, const char *name, u32 length) {
             for (slot = 0;; slot++) {
                 if (slot >= 0x10) {
                     OS_Terminate();
-                } else if (data_02128934[slot][0] == 0) {
-                    dst = data_02128934[slot];
+                } else if (fsArchiveNameTable[slot][0] == 0) {
+                    dst = fsArchiveNameTable[slot];
                     STD_CopyLString(dst, name, length + 1);
                     arc->name.longName = dst;
                     break;

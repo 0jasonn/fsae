@@ -4,9 +4,9 @@
 #include "sdk/os/os_switch_api.h"
 #include "sdk/os/os_interrupts.h"
 
-// Os_IrqDisabledFlush() (0x02017b68): runs Os_ThreadSwitch with interrupts disabled.
+// OS_RescheduleThread() (0x02017b68): runs Os_ThreadSwitch with interrupts disabled.
 
-void Os_IrqDisabledFlush(void) {
+void OS_RescheduleThread(void) {
     u32 state;
 
     state = OS_DisableInterrupts();

@@ -4,7 +4,7 @@
 
 // Float (bits in r0) to unsigned 32-bit integer, saturating: negative values give 0 (-0.0 and small negatives) or
 // 0xffffffff (NaN), too large values give 0xffffffff. Hand-written assembly.
-asm u32 func_0200dd38(u32 value) {
+asm u32 _ffixu(u32 value) {
     nofralloc
     tst r0, #0x80000000
     bne @negative

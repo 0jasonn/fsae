@@ -4,8 +4,8 @@
 #define __HI(x) (*(1 + (s32 *)&x))
 #define __LO(x) (*(s32 *)&x)
 
-// func_0200adec (0x0200adec): frexp (fdlibm), splits x into a mantissa in [0.5, 1) and a power of two
-f64 func_0200adec(f64 x, s32 *exponent) {
+// frexp (0x0200adec): frexp (fdlibm), splits x into a mantissa in [0.5, 1) and a power of two
+f64 frexp(f64 x, s32 *exponent) {
     s32 hx, ix, lx;
 
     hx = __HI(x);

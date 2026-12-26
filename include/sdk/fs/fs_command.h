@@ -11,7 +11,7 @@ struct FSArchive;
 extern "C" {
 #endif
 // Default command handlers, indexed by command (FSi_TranslateCommand runs them when the archive has no hook for it).
-extern s32 (*const data_020c90c8[13])(struct FSFile *file);
+extern s32 (*const fsDefaultCommandTable[13])(struct FSFile *file);
 s32 FSi_IsEventCommand(u32 command);
 void FSi_EndCommand(FSFile *file, s32 result);
 s32 FSi_WaitForArchiveCompletion(FSFile *file, s32 result);

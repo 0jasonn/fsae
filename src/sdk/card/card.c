@@ -3,24 +3,24 @@
 #include "sdk/os/os_terminate.h"
 
 // NitroSDK CARD unit (plain names from the ROM). Functions in this file:
-//   CARDi_GetWorkPtr (0x020a3900), CARDi_GetWork (0x020a3910), CARDi_SetWorkPtr (0x020a3928),
+//   CARD_IsEnabled (0x020a3900), CARD_CheckEnabled (0x020a3910), CARD_Enable (0x020a3928),
 //   CARD_GetRomHeader (0x020a3938), CARD_GetOwnRomHeader (0x020a3944), CARD_GetOwnRomHeaderTWL (0x020a3950),
-//   CARD_LockRom (0x020a395c), G3C_Direct1 (0x020a39cc), CARDi_ReleaseLock (0x020a3a60),
+//   CARD_LockRom (0x020a395c), CARD_UnlockRom (0x020a39cc), CARDi_ReleaseLock (0x020a3a60),
 //   CARDi_GetAccessLevel (0x020a3ae0).
 
-void *CARDi_GetWorkPtr(void) {
-    return *(void **)data_0217da64;
+void *CARD_IsEnabled(void) {
+    return *(void **)CARDi_EnableFlag;
 }
 
 // Asserts that the CARD work pointer has been installed.
-void CARDi_GetWork(void) {
-    if (CARDi_GetWorkPtr() == NULL) {
+void CARD_CheckEnabled(void) {
+    if (CARD_IsEnabled() == NULL) {
         OS_Terminate();
     }
 }
 
-void CARDi_SetWorkPtr(void *work) {
-    *(void **)data_0217da64 = work;
+void CARD_Enable(void *work) {
+    *(void **)CARDi_EnableFlag = work;
 }
 
 void *CARD_GetRomHeader(void) {
@@ -44,11 +44,11 @@ void CARD_LockRom(u16 value) {
     OS_CreateVAlarm(&ev.alarm);
     ev.fn = (s32 (*)(void *))CARDi_LockBusCondition;
     ev.arg = &value;
-    CARDi_PeekEventListener(&ev);
+    CARDi_PollLockByVAlarm(&ev);
     OS_WaitEventEx(&ev.event, 1, 0, 1);
 }
 
-void G3C_Direct1(u16 value) {
+void CARD_UnlockRom(u16 value) {
     CardBus_Release(value);
     CARDi_ReleaseLock(value, 1);
 }

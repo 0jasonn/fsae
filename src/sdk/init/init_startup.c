@@ -32,7 +32,7 @@ asm void Entry(void) {
     cmp r2, #0x0
     moveq r2, #0x1
     streqh r2, [r1, #0x0]
-    ldr r1, =func_02005008
+    ldr r1, =INITi_SyncWithArm7
     ldr r2, =0x1ff8000
     add r3, r2, #0x28
 L_copy_first_block:
@@ -64,7 +64,7 @@ L_copy_second_block:
     blx r2
     bl INITi_IsRunOnTwl
     bne L_init_region
-    ldr r1, =func_02005030
+    ldr r1, =INITi_ChangeCpuClock
     ldr r2, =0x1ff8000
     add r2, r2, #0x1c
     mov r3, #0x34
@@ -117,7 +117,7 @@ L_init_region:
     ldr r1, =SDK_AUTOLOAD_DTCM_START
     add r1, r1, #0x3fc0
     add r1, r1, #0x3c
-    ldr r0, =func_01ff80f0
+    ldr r0, =OS_IrqHandler
     str r0, [r1, #0x0]
     bl INITi_IsRunOnTwl
     blne INITi_JumpToHaltLoop

@@ -47,23 +47,23 @@ void nameEntryUIView_entryCheck(void *self);
 void Slider_setupItems(void *slider, s32 count);
 u8 *Str_Copy(u8 *dst, const u8 *src);
 u8 *Str_CopyN(u8 *dst, const u8 *src, u32 count);
-s32 TaskSlot_Release(s32 slot);
+s32 raise(s32 slot);
 void SndRef_setPan(void * volatile *ref, u32 trackMask, s32 pan);
-void Task_Dispatch(s32 flag);
+void __exit(s32 flag);
 void bgTrans(void *bg);
 s32 RingBuf_Printf(const char *fmt, ...);
 const u8 *ReadPackedU32(const u8 *src, u32 *value);
 s32 Exception_CompareType(void *self, u32 value, u32 *out);
 
-void BgScr_CopyBG0(void *src, s32 offset, s32 size);
-void BgScr_CopyBG1(void *src, s32 offset, s32 size);
-void BgScr_CopyBG2(void *src, s32 offset, s32 size);
-void BgScr_CopyBG3Alt(void *src, s32 offset, s32 size);
-void BgScr_CopyBG3(void *src, s32 offset, s32 size);
-void BgChar_CopyBG0(void *src, s32 offset, s32 size);
-void BgChar_CopyBG1(void *src, s32 offset, s32 size);
-void BgChar_CopyBG2(void *src, s32 offset, s32 size);
-void BgChar_CopyBG3(void *src, s32 offset, s32 size);
+void GXS_LoadBG0Scr(void *src, s32 offset, s32 size);
+void GXS_LoadBG1Scr(void *src, s32 offset, s32 size);
+void GXS_LoadBG2Scr(void *src, s32 offset, s32 size);
+void GX_LoadBG3Scr(void *src, s32 offset, s32 size);
+void GXS_LoadBG3Scr(void *src, s32 offset, s32 size);
+void GXS_LoadBG0Char(void *src, s32 offset, s32 size);
+void GXS_LoadBG1Char(void *src, s32 offset, s32 size);
+void GXS_LoadBG2Char(void *src, s32 offset, s32 size);
+void GXS_LoadBG3Char(void *src, s32 offset, s32 size);
 s32 func_02084634(u16 a);
 int func_02084f2c(u16 cell, u16 layer, s32 flags);
 int func_02086120(Entity *e);
@@ -160,7 +160,6 @@ void func_0208a240(Entity *e, u16 kind, u16 x, u16 y); // thumb label, no origin
 int func_0208b668(Entity *e);
 u8 ObjGetDir2(Entity *e, Entity *target, s32 a, s32 b); // 0x0204fdfc, unmangled
 void func_0208a224(Entity *e, u32 a, s32 x, s32 y); // thumb, 0x0208a224
-s32 Entries_ProcessAll(void);
 void Ctrl_drawVisibleItems(void *self);
 void Ctrl_setupSliderB(void *self);
 s32 Menu_FindLangTable(void *out, void *name, void *source); // menu_lang_table.cpp

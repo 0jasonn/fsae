@@ -25,27 +25,27 @@ void SND_CommandInit(void) {
     SndQueuedCommand *command;
 
     InitPXI();
-    data_02129dac.freeList = data_0212a080;
+    sndCommandQueue.freeList = sCommandArray;
     for (i = 0; i < 255; i++) {
-        data_0212a080[i].next = &data_0212a080[i + 1];
+        sCommandArray[i].next = &sCommandArray[i + 1];
     }
-    data_0212a080[255].next = NULL;
-    data_02129dac.freeTail = &data_0212a080[255];
-    data_02129dac.reserveHead = NULL;
-    data_02129dac.reserveTail = NULL;
-    data_02129dac.sentCount = 0;
-    data_02129dac.recvIndex = 0;
-    data_02129dac.sendIndex = 0;
-    data_02129dac.sentTag = 1;
-    data_02129dac.finishedCount = 0;
-    data_0212b8e0 = &data_02129e00;
-    SNDi_InitSharedWork(&data_02129e00);
+    sCommandArray[255].next = NULL;
+    sndCommandQueue.freeTail = &sCommandArray[255];
+    sndCommandQueue.reserveHead = NULL;
+    sndCommandQueue.reserveTail = NULL;
+    sndCommandQueue.sentCount = 0;
+    sndCommandQueue.recvIndex = 0;
+    sndCommandQueue.sendIndex = 0;
+    sndCommandQueue.sentTag = 1;
+    sndCommandQueue.finishedCount = 0;
+    SNDi_SharedWork = &sndSharedWorkBuffer;
+    SNDi_InitSharedWork(&sndSharedWorkBuffer);
     command = (SndQueuedCommand *)SND_AllocCommand(SND_COMMAND_BLOCK);
     if (command == NULL) {
         return;
     }
     command->command = SND_COMMAND_SHARED_WORK;
-    command->arg[0] = (u32)data_0212b8e0;
+    command->arg[0] = (u32)SNDi_SharedWork;
     SND_PushCommand(command);
     SND_FlushCommand(SND_COMMAND_BLOCK);
 }

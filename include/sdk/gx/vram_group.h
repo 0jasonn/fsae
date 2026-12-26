@@ -6,7 +6,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-void Vram_SetBankGroupA(s32 group);
+void GX_SetBankForSubBG(s32 group);
 #ifdef __cplusplus
 }
 #endif

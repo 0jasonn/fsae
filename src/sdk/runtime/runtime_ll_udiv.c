@@ -21,7 +21,7 @@ asm void _ll_udiv(void) {
     orrs r5, r1, r3
     bne func_0200d7c4
     mov r1, r2
-    bl func_0200db5c
+    bl _u32_div_not_0_f
     cmp r4, #0x0
     movne r0, r1
     mov r1, #0x0

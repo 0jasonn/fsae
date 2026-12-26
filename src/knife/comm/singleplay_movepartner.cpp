@@ -32,7 +32,7 @@ void Knife_Single_SinglePlay_UpdateMovePartner(void *self, SpWorkPair *pair) {
             }
         } else {
             LOG->UpdateCurrentLogDistance(0x12);
-            pair->followKeys = LOG->GetCurrentLog()->kind;
+            pair->followKeys = LOG->GetCurrentLog()->heldKeys;
         }
         pair->logAdded = 1;
     }
@@ -47,7 +47,7 @@ void Knife_Single_SinglePlay_UpdateMovePartner(void *self, SpWorkPair *pair) {
         break;
     case 0:
         {
-            const SinglePlayLog *entry = &LOG->log[LOG->oldest];
+            const SinglePlayLog *entry = &LOG->log[LOG->newest];
             pair->targetX = entry->pos1.HALF.HI;
             pair->targetY = entry->pos2.HALF.HI;
         }

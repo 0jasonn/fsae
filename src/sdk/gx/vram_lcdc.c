@@ -6,7 +6,7 @@
 // GX_VRAMCNT_SetLCDC_ (0x02014858) with the same mask.
 
 // 0x0201500c
-void Vram_SetLcdcBits(u32 mask) {
+void GX_SetBankForLCDC(u32 mask) {
     sVramState[GX_VRAM_LCDC] |= (u16)mask;
     GX_VRAMCNT_SetLCDC_(mask);
 }

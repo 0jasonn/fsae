@@ -25,7 +25,7 @@ typedef UIPos2 (*UIObjectCalcFunc)(const s32 *from, const s32 *to, s32 ratio);
 
 typedef struct UIObject {
     /* 00 */ u8 kind; // set from the argument of UIObject_init
-    /* 01 */ u8 active; // set to 1 by UIObject_init
+    /* 01 */ u8 priority; // priority against the BG layers (OAM attribute 2), 1 from UIObject_init
     /* 02 */ u8 unk_02[3];
     /* 05 */ u8 frameCounter; // counts 0..0x77 and wraps, in UIObject_update
     /* 06 */ u8 unk_06[0x0a];

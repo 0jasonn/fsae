@@ -32,7 +32,7 @@ s32 FSi_TranslateCommand(FSFile *file, u32 command, s32 blocking) {
         if (command >= 0xd) {
             result = 4;
         } else {
-            result = data_020c90c8[command](file);
+            result = fsDefaultCommandTable[command](file);
         }
     }
     ret = result;

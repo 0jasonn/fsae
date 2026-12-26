@@ -6,7 +6,7 @@
 
 
 
-void Vram_SetBankGroupA(s32 mask) {
+void GX_SetBankForSubBG(s32 mask) {
     sVramState[GX_VRAM_LCDC] = (sVramState[GX_VRAM_LCDC] | sVramState[GX_VRAM_SUB_BG]) & ~mask;
     sVramState[GX_VRAM_SUB_BG] = mask;
     if (mask <= 0x80) {

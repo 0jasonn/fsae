@@ -18,7 +18,7 @@ void Knife_Comm_WirelessManager_update_off2idle(void *self) {
     WirelessManagerWork *w = (WirelessManagerWork *)self;
     u32 code;
 
-    switch (w->timer) {
+    switch (w->stateStep) {
     case 0:
     case 2:
     case 4:
@@ -26,17 +26,17 @@ void Knife_Comm_WirelessManager_update_off2idle(void *self) {
     case 1:
         code = WM_PowerOn((void *)Knife_Comm_WirelessManager_callback_WM_Enable);
         if (Knife_Comm_WirelessManager_handleResult(self, code, 0, wmPowerOnName) != 0) {
-            w->timer = 2;
+            w->stateStep = 2;
         }
         break;
     case 3:
         w->state = 2;
-        w->timer = 0;
+        w->stateStep = 0;
         w->callPending = 0;
         break;
     case 5:
         w->state = 0;
-        w->timer = 0;
+        w->stateStep = 0;
         w->callPending = 0;
         break;
     }
@@ -54,7 +54,7 @@ void Knife_Comm_WirelessManager_update_idle2off(void *self) {
     WirelessManagerWork *w = (WirelessManagerWork *)self;
     u32 code;
 
-    switch (w->timer) {
+    switch (w->stateStep) {
     case 0:
     case 2:
     case 4:
@@ -62,18 +62,18 @@ void Knife_Comm_WirelessManager_update_idle2off(void *self) {
     case 1:
         code = WM_PowerOff((void *)Knife_Comm_WirelessManager_callback_WM_PowerOffStep);
         if (Knife_Comm_WirelessManager_handleResult(self, code, 0, wmStatePowerOffName) != 0) {
-            w->timer = 2;
+            w->stateStep = 2;
         }
         break;
     case 3:
         code = WM_Disable((void *)Knife_Comm_WirelessManager_callback_WM_ResetStep);
         if (Knife_Comm_WirelessManager_handleResult(self, code, 0, wmDisableName) != 0) {
-            w->timer = 4;
+            w->stateStep = 4;
         }
         break;
     case 5:
         w->state = 0;
-        w->timer = 0;
+        w->stateStep = 0;
         w->callPending = 0;
         break;
     }

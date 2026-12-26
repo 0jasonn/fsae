@@ -2,9 +2,9 @@
 #include "sdk/os/os_terminate.h"
 
 // NitroSDK CARD unit (plain names from the ROM). Functions in this file:
-//   CARDi_GetWorkPtr (0x020a3900), CARDi_GetWork (0x020a3910), CARDi_SetWorkPtr (0x020a3928),
+//   CARD_IsEnabled (0x020a3900), CARD_CheckEnabled (0x020a3910), CARD_Enable (0x020a3928),
 //   CARD_GetRomHeader (0x020a3938), CARD_GetOwnRomHeader (0x020a3944), CARD_GetOwnRomHeaderTWL (0x020a3950),
-//   CARD_LockRom (0x020a395c), G3C_Direct1 (0x020a39cc), CARDi_ReleaseLock (0x020a3a60),
+//   CARD_LockRom (0x020a395c), CARD_UnlockRom (0x020a39cc), CARDi_ReleaseLock (0x020a3a60),
 //   CARDi_GetAccessLevel (0x020a3ae0).
 
 void CARDi_ReleaseLock(u32 owner, u32 level) {

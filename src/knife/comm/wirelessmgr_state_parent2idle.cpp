@@ -21,7 +21,7 @@ void Knife_Comm_WirelessManager_update_parent2idle(void *self) {
     s32 i;
     u8 *child;
 
-    switch (w->timer) {
+    switch (w->stateStep) {
     case 0:
     case 2:
         break;
@@ -29,7 +29,7 @@ void Knife_Comm_WirelessManager_update_parent2idle(void *self) {
         Knife_Comm_WirelessManager_deleteMPBuffer(self);
         code = WM_EndParent((void *)Knife_Comm_WirelessManager_callback_WM_StepTimer3);
         if (Knife_Comm_WirelessManager_handleResult(self, code, 0, wmEndParentName) != 0) {
-            w->timer = 2;
+            w->stateStep = 2;
         } else {
             Knife_Comm_WirelessManager_internalReset(self);
         }
@@ -41,7 +41,7 @@ void Knife_Comm_WirelessManager_update_parent2idle(void *self) {
             Knife_Comm_ChildInfo_cleanup(child + i * 0x28);
         }
         w->state = 2;
-        w->timer = 0;
+        w->stateStep = 0;
         w->callPending = 0;
         break;
     }

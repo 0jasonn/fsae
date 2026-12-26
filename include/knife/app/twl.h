@@ -10,6 +10,7 @@
 // registers knifeExitCallback as the exit callback (data_02171e2c).
 
 #include "types.h"
+#include "sdk/os/os_wrap_api.h"
 
 struct DISP_CTRL_;
 
@@ -33,7 +34,6 @@ extern u32 data_02171e2c;   // 16-byte exit-callback object at twlState + 0xc
 // Calls made by twlInit / knifeExitCallback (TwlSDK or dsd names, C linkage).
 extern "C" {
 void twlInit(void);                 // plain (unmangled) symbol in symbols.txt
-void Os_InitCommonWrap(void);
 void func_0218a804(void *exitInfo);  // target outside the ARM9 image (module:none in relocs.txt)
 }
 

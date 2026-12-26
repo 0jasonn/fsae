@@ -9,12 +9,12 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-u32 Vram_ResetMainBankA(void); // main BG extended palette
-u32 Vram_ResetMainBankB(void); // main OBJ extended palette
-u32 Vram_ResetBankC(void);     // texture
-u32 Vram_ResetBankD(void);     // texture palette
-u32 Vram_ResetSubBankA(void);  // sub BG extended palette
-u32 Vram_ResetSubBankB(void);  // sub OBJ extended palette
+u32 GX_ResetBankForBGExtPltt(void); // main BG extended palette
+u32 GX_ResetBankForOBJExtPltt(void); // main OBJ extended palette
+u32 GX_ResetBankForTex(void);     // texture
+u32 GX_ResetBankForTexPltt(void);     // texture palette
+u32 GX_ResetBankForSubBGExtPltt(void);  // sub BG extended palette
+u32 GX_ResetBankForSubOBJExtPltt(void);  // sub OBJ extended palette
 #ifdef __cplusplus
 }
 #endif

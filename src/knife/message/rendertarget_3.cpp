@@ -3,11 +3,11 @@
 #include "knife/message/pictogram.h"
 #include "knife/message/pictogram_noop_api.h"
 #include "knife/message/rendertarget_api.h"
+#include "sdk/runtime/cxx_exception.h"
 
 // Functions in this file (original names from the debug build, or invented where marked):
 //   i_IsExText (0x020a3134), RenderTarget::~RenderTarget() (0x020a3160, deleting), Knife_Message_i_FinalizeRenderTargets (name invented)
 
-extern "C" void Frame_LoopC868(void *array, s32 count, u32 size, void *dtor);
 
 // i_IsExText(unsigned long) (0x020a3134): true for the character codes 0x2328 to 0x270f
 extern "C" BOOL Knife_Message_i_IsExText(u32 code);
@@ -28,5 +28,5 @@ void *Knife_Message_RenderTarget_dtor_RenderTarget_0a3160(void *self) {
 
 // Knife_Message_i_FinalizeRenderTargets (name invented): destroys the two render targets of mainPictogramRenderer
 void Knife_Message_i_FinalizeRenderTargets(void) {
-    Frame_LoopC868(&mainPictogramRenderer, 2, 0x208, (void *)Knife_Message_PictogramRenderer_noop);
+    __cxa_vec_cleanup(&mainPictogramRenderer, 2, 0x208, (void *)Knife_Message_PictogramRenderer_noop);
 }

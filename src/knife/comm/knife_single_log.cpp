@@ -17,22 +17,22 @@ SinglePlayLog *Knife_Single_SinglePlay_SinglePlayLog_SinglePlayLog(SinglePlayLog
 
 // SinglePlayLog::Initialize() (0x0209fb8)
 void SinglePlayLog::Initialize(void) {
-    kind = 0;
+    heldKeys = 0;
     *(u32 *)&pos2 = 0;
     *(u32 *)&pos1 = 0;
-    c = 0;
-    e = 0;
-    d = 0;
+    speed = 0;
+    moveY = 0;
+    moveX = 0;
 }
 
 // SinglePlayLog::SetPos(POS const&, POS const&, unsigned short, long, long, long) (0x0209fd8)
 void SinglePlayLog::SetPos(const POS &a, const POS &b, u16 kind_, s32 c_, s32 d_, s32 e_) {
     *(u32 *)&pos1 = *(const u32 *)&a;
     *(u32 *)&pos2 = *(const u32 *)&b;
-    kind = kind_;
-    c = c_;
-    d = d_;
-    e = e_;
+    heldKeys = kind_;
+    speed = c_;
+    moveX = d_;
+    moveY = e_;
 }
 
 // SinglePlayLog::CheckEqualPos(POS const&, POS const&) const (0x0a008): nonzero unless both positions match
@@ -56,13 +56,13 @@ SinglePlayLogList *Knife_Single_SinglePlay_SinglePlayLogList_SinglePlayLogList(S
 
 // SinglePlayLogList::Initialize() (0x0a060)
 void SinglePlayLogList::Initialize(void) {
-    oldest = 0;
+    newest = 0;
     current = 0;
     unk_02[1] = 0;
     unk_02[0] = 0;
     distance = 0;
-    sumB = 0;
-    sumA = 0;
+    sumY = 0;
+    sumX = 0;
 }
 
 }
@@ -88,21 +88,21 @@ int Knife_Single_SinglePlay_SinglePlayLogList_SetLog_09a084(SinglePlayLogList *s
         s32 adjB;
         u8 prevIndex;
 
-        if (self->log[self->oldest].CheckEqualPos(a, b) != 0) {
+        if (self->log[self->newest].CheckEqualPos(a, b) != 0) {
             adjA = *(const s32 *)&a;
             adjB = *(const s32 *)&b;
-            self->sumA += sumAddA;
-            self->sumB += sumAddB;
-            adjA -= self->sumA << 8;
-            adjB -= self->sumB << 8;
-            if (self->log[self->oldest].CheckEqualPos(*(POS *)&adjA, *(POS *)&adjB) != 0) {
-                prevIndex = self->oldest;
-                self->oldest = (u8)(self->oldest + 1) % 128;
-                self->log[self->oldest].SetPos(a, b, kind, c, self->sumA, self->sumB);
+            self->sumX += sumAddA;
+            self->sumY += sumAddB;
+            adjA -= self->sumX << 8;
+            adjB -= self->sumY << 8;
+            if (self->log[self->newest].CheckEqualPos(*(POS *)&adjA, *(POS *)&adjB) != 0) {
+                prevIndex = self->newest;
+                self->newest = (u8)(self->newest + 1) % 128;
+                self->log[self->newest].SetPos(a, b, kind, c, self->sumX, self->sumY);
                 if (self->distance < (threshold << 12)) {
                     VecFx32 posA = {0, 0, 0};
-                    posA.x = *(const s32 *)&a / 16 - (self->sumA << 4);
-                    posA.y = *(const s32 *)&b / 16 - (self->sumB << 4);
+                    posA.x = *(const s32 *)&a / 16 - (self->sumX << 4);
+                    posA.y = *(const s32 *)&b / 16 - (self->sumY << 4);
                     VecFx32 posB = {0, 0, 0};
                     posB.x = *(s32 *)&self->log[prevIndex].pos1 / 16;
                     posB.y = *(s32 *)&self->log[prevIndex].pos2 / 16;
@@ -110,15 +110,15 @@ int Knife_Single_SinglePlay_SinglePlayLogList_SetLog_09a084(SinglePlayLogList *s
                 }
                 self->unk_02[0]++;
                 if (self->unk_02[0] >= 0x80) {
-                    if (self->oldest == self->current) {
+                    if (self->newest == self->current) {
                         ++self->current;
                         self->current %= 128;
                         self->unk_02[1] = self->current;
                     }
                     self->unk_02[0] = 0x80;
                 }
-                self->sumB = 0;
-                self->sumA = 0;
+                self->sumY = 0;
+                self->sumX = 0;
             } else {
                 return 0;
             }
@@ -126,7 +126,7 @@ int Knife_Single_SinglePlay_SinglePlayLogList_SetLog_09a084(SinglePlayLogList *s
             return 0;
         }
     } else {
-        self->log[self->oldest].SetPos(a, b, kind, c, sumAddA, sumAddB);
+        self->log[self->newest].SetPos(a, b, kind, c, sumAddA, sumAddB);
         self->unk_02[0]++;
     }
     return 1;
@@ -163,7 +163,7 @@ POS SinglePlayLogList::GetCurrentLogPos(void) const {
 POS SinglePlayLogList::GetNextLogPos(void) const {
     u8 index = current;
 
-    if (oldest != current) {
+    if (newest != current) {
         index = (current + 1) % 128;
     }
     return GetPosToInsert(index);
@@ -179,17 +179,17 @@ POS SinglePlayLogList::GetPrevLogPos(void) const {
 POS SinglePlayLogList::GetPosToInsert(u8 index) const {
     POS pos;
     u8 i;
-    s32 sumA = this->sumA;
-    s32 sumB = this->sumB;
+    s32 sumA = this->sumX;
+    s32 sumB = this->sumY;
 
     pos.x = *(s16 *)((u8 *)this + index * 0x18 + 0xa);
     pos.y = *(s16 *)((u8 *)this + index * 0x18 + 0xe);
-    if (oldest != index) {
+    if (newest != index) {
         i = (index + 1) % 128;
         for (;;) {
             sumA += *(s32 *)((u8 *)this + i * 0x18 + 0x14);
             sumB += *(s32 *)((u8 *)this + i * 0x18 + 0x18);
-            if (i == oldest) {
+            if (i == newest) {
                 break;
             }
             i = (i + 1) % 128;

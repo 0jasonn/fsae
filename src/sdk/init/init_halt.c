@@ -3,8 +3,8 @@
 // Thumb helpers next to the start-up code: a query of the DSi-mode platform support (the callee lies outside the ARM9
 // image) and the endless loop the start-up code ends in.
 #pragma thumb on
-s32 func_02005470(void *arg) {
-    if (func_02187338() != 0) {
+s32 FSi_OverrideRomArchive(void *arg) {
+    if (FSi_OverrideRomArchive_arm9i() != 0) {
         return 1;
     }
     return 0;

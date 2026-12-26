@@ -5,11 +5,11 @@
 #include "sdk/pxi/pxi_fifo.h"
 
 void OS_InitReset(void) {
-    if (data_02129c90 != 0) {
+    if (OSi_IsResetInitialized != 0) {
         return;
     }
-    data_02129c90 = 1;
-    Engine_Relay0201a070();
+    OSi_IsResetInitialized = 1;
+    PXI_Init();
     while (!PXI_IsCallbackReady(12, 1)) {
     }
     PXI_SetFifoRecvCallback(12, (PxiFifoCallbackFn)Os_TerminateByKind);

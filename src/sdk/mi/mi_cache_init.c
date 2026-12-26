@@ -31,8 +31,8 @@ void MI_InitCache(MiCache *cache, u32 blockSize, u8 *buffer, u32 bufferSize) {
 
 // Queues the blocks firstBlock + n (for every set bit n of mask) for loading. Blocks that are already queued are
 // skipped; when the free list is short the least recently used blocks of the used list are released first. Bits of
-// blocks that found no free block stay in the flag data_02129880.
-void func_02016788(MiCache *cache, u32 firstBlock, u32 mask) {
+// blocks that found no free block stay in the flag MIi_CacheShortageFlag.
+void MIi_QueueCacheBlocks(MiCache *cache, u32 firstBlock, u32 mask) {
     s32 diff;
     s32 missing;
     MiCacheBlock **link;
@@ -86,8 +86,8 @@ void func_02016788(MiCache *cache, u32 firstBlock, u32 mask) {
     }
     OS_RestoreInterrupts(irq);
     if (mask != 0) {
-        if (data_02129880 == 0) {
-            data_02129880 = 1;
+        if (MIi_CacheShortageFlag == 0) {
+            MIi_CacheShortageFlag = 1;
         }
     }
 }

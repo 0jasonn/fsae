@@ -9,12 +9,12 @@
 extern "C" u32 Fs_UnmountArchiveWrap(u32 archive);
 
 // Fs_ReleaseArchive (Fs_ReleaseArchive, provisional name): unmounts the archive. When the unmount succeeds it runs
-// func_0200fe08 on the archive and returns 1, otherwise 0.
+// FS_ReleaseArchiveName on the archive and returns 1, otherwise 0.
 s32 Fs_ReleaseArchive(void *archive) {
     if (Fs_UnmountArchiveWrap((u32)archive) == 0) {
         return 0;
     }
-    func_0200fe08((FSArchive *)archive);
+    FS_ReleaseArchiveName((FSArchive *)archive);
     return 1;
 }
 
@@ -31,7 +31,7 @@ s32 Fs_GetDirFileOffset(void *path) {
     FS_InitFile(&file);
     if (FS_FindDir(&file, (const char *)path)) {
         dir = (u8 *)file.arc;
-        fieldOffset = Obj_GetField24(&file);
+        fieldOffset = FS_GetFileImageTop(&file);
         offset = *(s32 *)(dir + 0x64) + fieldOffset;
         FS_CloseFile(&file);
     }

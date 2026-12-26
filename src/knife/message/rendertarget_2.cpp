@@ -3,11 +3,11 @@
 #include "knife/message/pictogram_noop_api.h"
 #include "knife/message/rtinfo.h"
 #include "knife/message/rendertarget_api.h"
+#include "sdk/runtime/cxx_exception.h"
 
 // Functions in this file (original names from the debug build):
 //   GetRenderTarget(int) (0x020a2efc)
 
-extern "C" void Frame_LoopC868(void *array, s32 count, u32 size, void *dtor);
 
 // RenderTarget::GetRenderTarget(int) (0x020a2efc): the entry of the pool, or NULL while the pool is empty
 extern "C" void *Knife_Message_GetRenderTarget(s32 index);

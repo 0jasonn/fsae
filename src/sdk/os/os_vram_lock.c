@@ -13,7 +13,7 @@ u32 OSi_TryLockVram(u16 banks, u16 lockId) {
     u32 clear;
 
     irq = OS_DisableInterrupts();
-    locked = banks & data_02129c94;
+    locked = banks & OSi_VramExclusive;
     for (;;) {
         bank = 31 - Bits_CountLeadingZeros(locked);
         if (bank < 0) {
@@ -21,7 +21,7 @@ u32 OSi_TryLockVram(u16 banks, u16 lockId) {
         }
         clear = ~(1 << bank);
         locked &= clear;
-        if (data_02129c98[bank] != lockId) {
+        if (OSi_VramLockId[bank] != lockId) {
             OS_RestoreInterrupts(irq);
             return 0;
         }
@@ -33,8 +33,8 @@ u32 OSi_TryLockVram(u16 banks, u16 lockId) {
             break;
         }
         pending &= ~(1 << bank);
-        data_02129c98[bank] = lockId;
-        data_02129c94 |= 1 << bank;
+        OSi_VramLockId[bank] = lockId;
+        OSi_VramExclusive |= 1 << bank;
     }
     OS_RestoreInterrupts(irq);
     return 1;
@@ -47,7 +47,7 @@ void OSi_UnlockVram(u16 banks, u16 lockId) {
     u32 clear;
 
     irq = OS_DisableInterrupts();
-    locked = banks & data_02129c94 & 0x1ff;
+    locked = banks & OSi_VramExclusive & 0x1ff;
     for (;;) {
         bank = 31 - Bits_CountLeadingZeros(locked);
         if (bank < 0) {
@@ -55,9 +55,9 @@ void OSi_UnlockVram(u16 banks, u16 lockId) {
         }
         clear = ~(1 << bank);
         locked &= clear;
-        if (data_02129c98[bank] == lockId) {
-            data_02129c98[bank] = 0;
-            data_02129c94 &= clear;
+        if (OSi_VramLockId[bank] == lockId) {
+            OSi_VramLockId[bank] = 0;
+            OSi_VramExclusive &= clear;
         }
     }
     OS_RestoreInterrupts(irq);

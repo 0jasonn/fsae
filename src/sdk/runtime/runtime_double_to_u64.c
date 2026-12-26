@@ -4,7 +4,7 @@
 
 // Double to unsigned 64-bit conversion (see runtime_math.h): the exponent is rebased to 1023 + 63, the 53-bit mantissa
 // is shifted right by the difference, and out-of-range inputs saturate.
-asm void func_0200dd78(void) {
+asm void _ll_ufrom_d(void) {
     nofralloc
     tst r1, #0x80000000
     bne @negative

@@ -6,7 +6,7 @@
 
 // WMi_RegisterSleepCallback() (0x0201f348): registers the WM sleep callback record with the PM post-exit hook list.
 void WMi_RegisterSleepCallback(void) {
-    wmState.sleepCallback = OSi_TerminateThunk;
+    wmState.sleepCallback = WmSleepCallback;
     wmState.sleepCallbackArg = 0;
-    WBT_MpChildSendHook(&wmState.sleepCallback, 1000);
+    PM_InsertPreSleepCallback(&wmState.sleepCallback, 1000);
 }

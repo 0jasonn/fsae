@@ -9,7 +9,7 @@ s32 FS_ReadFileAsync(FSFile *file, void *buffer, s32 length) {
     u32 position;
     FSFileCommand *command;
 
-    if (FsRomFile_PositionIsZero(file, &position) != 0 && FsRomFile_LengthIsZero(file, &fileLength) != 0) {
+    if (FSi_GetFilePositionIfProc(file, &position) != 0 && FSi_GetFileLengthIfProc(file, &fileLength) != 0) {
         if (position + length > fileLength) {
             length = fileLength - position;
         }
@@ -27,7 +27,7 @@ s32 FS_WriteFileAsync(FSFile *file, const void *buffer, u32 size) {
     u32 position;
     FSFileCommand *command;
 
-    if (FsRomFile_PositionIsZero(file, &position) != 0 && FsRomFile_LengthIsZero(file, &fileLength) != 0) {
+    if (FSi_GetFilePositionIfProc(file, &position) != 0 && FSi_GetFileLengthIfProc(file, &fileLength) != 0) {
         if (position + size > fileLength) {
             size = fileLength - position;
         }

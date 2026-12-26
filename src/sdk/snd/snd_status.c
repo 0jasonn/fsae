@@ -5,12 +5,12 @@
 
 // SND_GetPlayerStatus() (0x0201b79c): bit mask of the sequence players that are running, from the ARM7's shared block.
 u32 SND_GetPlayerStatus(void) {
-    DC_InvalidateRange(&data_0212b8e0->playerStatus, 4);
-    return data_0212b8e0->playerStatus;
+    DC_InvalidateRange(&SNDi_SharedWork->playerStatus, 4);
+    return SNDi_SharedWork->playerStatus;
 }
 
 // SND_GetChannelStatus() (0x0201b7c4): bit mask of the busy hardware channels.
 u16 SND_GetChannelStatus(void) {
-    DC_InvalidateRange(&data_0212b8e0->channelStatus, 2);
-    return data_0212b8e0->channelStatus;
+    DC_InvalidateRange(&SNDi_SharedWork->channelStatus, 2);
+    return SNDi_SharedWork->channelStatus;
 }

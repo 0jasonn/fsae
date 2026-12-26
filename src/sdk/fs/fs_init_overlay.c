@@ -8,18 +8,18 @@ void FSi_InitOverlay(void) {
     FsOverlayState *state;
 
     if (OS_GetBootType() == 2) {
-        data_0212941c.unk_08 = -1;
-        data_0212941c.unk_0c = 0;
-        data_0212941c.unk_10 = -1;
-        data_0212941c.unk_14 = 0;
+        fsOverlayState.ovt9Offset = -1;
+        fsOverlayState.ovt9Size = 0;
+        fsOverlayState.ovt7Offset = -1;
+        fsOverlayState.ovt7Size = 0;
     } else {
-        data_0212941c.unk_08 = 0;
-        data_0212941c.unk_0c = 0;
-        data_0212941c.unk_10 = 0;
-        data_0212941c.unk_14 = 0;
+        fsOverlayState.ovt9Offset = 0;
+        fsOverlayState.ovt9Size = 0;
+        fsOverlayState.ovt7Offset = 0;
+        fsOverlayState.ovt7Size = 0;
     }
-    state = &data_0212941c;
-    state->table = data_020c8f7c;
-    state->tableSize = 0x40;
-    state->romArchive = FS_FindArchive(data_020dfb54, 3);
+    state = &fsOverlayState;
+    state->digestKey = fsDefaultDigestKey;
+    state->digestKeyLength = 0x40;
+    state->romArchive = FS_FindArchive(fsStrOverlayRomName, 3);
 }

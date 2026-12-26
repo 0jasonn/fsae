@@ -28,8 +28,8 @@ void OS_GetLowEntropyData(void *buffer) {
     u16 vcount = *(volatile u16 *)0x04000006;
 
     out[0] = (u32)((vcount << 16) | OS_GetTickLo());
-    out[1] = (u32)(*(const u16 *)(macAddress + 4) << 16) ^ (u32)data_02129c68;
-    out[2] = (u32)(data_02129c68 >> 32) ^ *(const u32 *)macAddress ^ work->vblankCount;
+    out[1] = (u32)(*(const u16 *)(macAddress + 4) << 16) ^ (u32)OSi_TickCounter;
+    out[2] = (u32)(OSi_TickCounter >> 32) ^ *(const u32 *)macAddress ^ work->vblankCount;
     out[2] ^= *(volatile u32 *)0x04000600;
     out[3] = work->realTimeClock[0];
     out[4] = work->realTimeClock[1];

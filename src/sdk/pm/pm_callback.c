@@ -8,12 +8,12 @@ void PMi_RunCallback(u32 result) {
     PMiCallback callback;
     u32 arg;
 
-    arg = data_0212b920.callbackArg;
-    callback = data_0212b920.callback;
-    data_0212b920.busy = 0;
+    arg = PMi_Work.callbackArg;
+    callback = PMi_Work.callback;
+    PMi_Work.busy = 0;
     if (callback == NULL) {
         return;
     }
-    data_0212b920.callback = NULL;
+    PMi_Work.callback = NULL;
     callback(result, arg);
 }

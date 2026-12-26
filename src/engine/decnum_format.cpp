@@ -37,12 +37,12 @@ void DecNum_FromDouble(DecNum *out, f64 value) {
     if (sign) {
         value = 0.0 - value;
     }
-    value = func_0200adec(value, &binaryExponent);
+    value = frexp(value, &binaryExponent);
     fraction.value = value;
     significand = fraction.bits | 0x10000000000000ULL;
     shift = 53 - Bits_PopCount64((significand & (0 - significand)) - 1);
     DecNum_TwoExp(&power, binaryExponent - shift);
-    DecNum_FromU64(&integer, (u64)func_0200aeac(value, shift));
+    DecNum_FromU64(&integer, (u64)ldexp(value, shift));
     DecNum_Multiply(out, &integer, &power);
     *(u8 *)out = sign;
 }

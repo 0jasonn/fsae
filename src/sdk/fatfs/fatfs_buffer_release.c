@@ -12,7 +12,7 @@ FatfsRequest *FATFSi_AllocateEmergencyCommandBuffer(u32 command) {
     if (OS_GetProcMode() != 0x12) {
         return FATFSi_AllocateCommandBuffer(command);
     }
-    request = data_021277e0.emergencyBuffer;
+    request = FATFSi_Work.emergencyBuffer;
     request->command = command;
     request->result = 2;
     request->next = NULL;
@@ -21,7 +21,7 @@ FatfsRequest *FATFSi_AllocateEmergencyCommandBuffer(u32 command) {
 }
 
 void FATFSi_FreeCommandBuffer(FatfsRequest *request) {
-    if (request == data_021277e0.commandBuffer) {
-        OS_UnlockMutex(&data_021277e0.mutex);
+    if (request == FATFSi_Work.commandBuffer) {
+        OS_UnlockMutex(&FATFSi_Work.mutex);
     }
 }

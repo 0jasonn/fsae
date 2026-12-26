@@ -2,7 +2,7 @@
 #include "engine/fp_sign_api.h"
 
 
-f64 func_0200aeac(f64 value, s32 shift) {
+f64 ldexp(f64 value, s32 shift) {
     typedef union F64Words { f64 d; struct { u32 lo, hi; } words; } F64Words;
     if (Fp_Classify(value) <= 2 || value == 0.0) return value;
     u32 lo = ((F64Words *)&value)->words.lo;

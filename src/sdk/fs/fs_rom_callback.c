@@ -10,6 +10,6 @@ void FSi_OnRomReadDone(FSArchive *arc) {
 }
 
 s32 FSi_ReadRomCallback(FSArchive *arc, void *dst, u32 src, u32 length) {
-    CARDi_ReadRom(data_021297b8.dmaNo, src, dst, length, FSi_OnRomReadDone, arc, 1);
+    CARDi_ReadRom(fsRomState.dmaNo, src, dst, length, FSi_OnRomReadDone, arc, 1);
     return 0x100;
 }

@@ -3,6 +3,6 @@
 #include "sdk/os/ret_one_api.h"
 
 // Returns 1.
-u32 Stub_ReturnOne(void) {
+u32 OS_IsRunOnTwl(void) {
     return 1;
 }

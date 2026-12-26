@@ -49,23 +49,23 @@ BOOL Knife::Comm::WirelessManager::startParent(int maxPlayers, unsigned long chi
     mask = wm->channelMask;
     mask = 32 - CountLeadingZeros(~mask & (mask - 1));
     wm->channel = mask + 1;
-    wm->bestLevel = 100;
+    wm->lowestBusyLevel = 100;
     if (!Knife_Comm_WirelessManager_handleResult(self, WM_MeasureChannel((void *)Knife_Comm_WirelessManager_callback_WM_MeasureChannel, 0, 0, (u16)wm->channel, 0x14), 0, wmStartParentMeasureName)) {
         return FALSE;
     }
     wm->gameInfo.magic = 0x464e4b;
-    wm->gameInfo.value = maxPlayers - 1;
-    wm->gameInfo.linkLevel = 0;
+    wm->gameInfo.maxChildren = maxPlayers - 1;
+    wm->gameInfo.childCount = 0;
     if (userInfo != NULL) {
         MI_CpuCopy8(userInfo, (u8 *)wm + 0x28, userInfoSize);
     }
     MI_CpuFill8((u8 *)wm + 0x1a0, 0, 0x40);
     WM_FIELD(wm, 0x1a0, void *) = &wm->gameInfo;
-    wm->paramA = userInfoSize + 8;
+    wm->userGameInfoSize = userInfoSize + 8;
     WM_FIELD(wm, 0x1a8, u32) = 0x800602;
     WM_FIELD(wm, 0x1ac, u16) = tgid;
-    wm->isFlag = 1;
-    wm->userValue = maxPlayers - 1;
+    wm->entryEnabled = 1;
+    wm->maxChildren = maxPlayers - 1;
     WM_FIELD(wm, 0x1b2, u16) = 0;
     WM_FIELD(wm, 0x1b4, u16) = 0;
     WM_FIELD(wm, 0x1b6, u16) = 0;
@@ -73,11 +73,11 @@ BOOL Knife::Comm::WirelessManager::startParent(int maxPlayers, unsigned long chi
     wm->bestChannel = 0;
     WM_FIELD(wm, 0x1d4, u16) = childDataSize * maxPlayers + 4;
     WM_FIELD(wm, 0x1d6, u16) = childDataSize;
-    wm->paramD = tgid;
+    wm->tgid = tgid;
     wm->entryFlag = 1;
-    wm->timer2 = childDataSize;
+    wm->childDataSize = childDataSize;
     wm->state = 7;
-    wm->timer = 0;
+    wm->stateStep = 0;
     wm->callPending = 1;
     return TRUE;
 }

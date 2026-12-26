@@ -7,7 +7,7 @@
 // back.
 #include "types.h"
 
-// Extended palette load state (data_02129828, 0x1c bytes).
+// Extended palette load state (GXi_ExtPlttState, 0x1c bytes).
 typedef struct GxExtPlttState {
     /* 00 */ u32 subBgBanks;     // banks of the sub BG extended palette
     /* 04 */ u32 mainObjAddr;    // LCDC address of the main OBJ extended palette
@@ -18,7 +18,7 @@ typedef struct GxExtPlttState {
     /* 18 */ u32 subObjBanks;
 } GxExtPlttState;
 
-// Texture load state (data_02129844, 0x20 bytes).
+// Texture load state (GXi_TexState, 0x20 bytes).
 typedef struct GxTexState {
     /* 00 */ u32 unk_00;
     /* 04 */ u32 texAddr;        // LCDC address of the first run of texture banks
@@ -30,12 +30,12 @@ typedef struct GxTexState {
     /* 1c */ u32 texSplitSize;   // size of the first run
 } GxTexState;
 
-extern GxExtPlttState data_02129828;
-extern GxTexState data_02129844;
-extern u16 data_020cd1fc[];      // LCDC address >> 12 of the texture palette banks, by bank mask >> 4
-extern const u16 data_020cd20c[][3];      // texture bank address tables (GX_BeginLoadTex)
-extern const u16 data_020cd20e[][3];
-extern const u16 data_020cd210[][3];
+extern GxExtPlttState GXi_ExtPlttState;
+extern GxTexState GXi_TexState;
+extern u16 sTexPlttStartAddrTable[];      // LCDC address >> 12 of the texture palette banks, by bank mask >> 4
+extern const u16 sTexStartAddrTable[][3];      // texture bank address tables (GX_BeginLoadTex)
+extern const u16 sTexStartAddr2Table[][3];
+extern const u16 sTexSplitSizeTable[][3];
 
 #ifdef __cplusplus
 extern "C" {

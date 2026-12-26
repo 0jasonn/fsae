@@ -12,7 +12,7 @@ void Knife_Comm_WirelessManager_update_scan(void *self) {
     s32 i;
     s32 code;
 
-    if (wm->timer == 1) {
+    if (wm->stateStep == 1) {
         return;
     }
     wm->maxLevel = i = 0;
@@ -31,7 +31,7 @@ void Knife_Comm_WirelessManager_update_scan(void *self) {
         }
         wm->state = 6;
         wm->callPending = 1;
-        wm->timer = i;
+        wm->stateStep = i;
     } else {
         code = WM_StartScanEx((void *)Knife_Comm_WirelessManager_callback_WM_StartScanEx, &wm->scanParam);
         if (!Knife_Comm_WirelessManager_handleResult(self, code, i, wmRestartScanExName)) {
@@ -39,7 +39,7 @@ void Knife_Comm_WirelessManager_update_scan(void *self) {
             return;
         }
         wm->state = 5;
-        wm->timer = 1;
+        wm->stateStep = 1;
         wm->callPending = i;
     }
 }

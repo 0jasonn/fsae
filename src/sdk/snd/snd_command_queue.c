@@ -22,32 +22,32 @@ SndQueuedCommand *SND_RecvCommandReply(u32 flags) {
     SndQueuedCommand *last;
 
     if (flags & SND_COMMAND_BLOCK) {
-        while (data_02129dac.finishedCount == SNDi_GetFinishedCommandTag()) {
+        while (sndCommandQueue.finishedCount == SNDi_GetFinishedCommandTag()) {
             OS_RestoreInterrupts(irq);
             OS_SpinWaitSysCycles(50);
             irq = OS_DisableInterrupts();
         }
-    } else if (data_02129dac.finishedCount == SNDi_GetFinishedCommandTag()) {
+    } else if (sndCommandQueue.finishedCount == SNDi_GetFinishedCommandTag()) {
         OS_RestoreInterrupts(irq);
         return NULL;
     }
-    list = data_02129dd0[data_02129dac.recvIndex];
-    data_02129dac.recvIndex++;
-    if (data_02129dac.recvIndex > 8) {
-        data_02129dac.recvIndex = 0;
+    list = sWaitingCommandListQueue[sndCommandQueue.recvIndex];
+    sndCommandQueue.recvIndex++;
+    if (sndCommandQueue.recvIndex > 8) {
+        sndCommandQueue.recvIndex = 0;
     }
     last = list;
     while (last->next != NULL) {
         last = last->next;
     }
-    if (data_02129dac.freeTail != NULL) {
-        data_02129dac.freeTail->next = list;
+    if (sndCommandQueue.freeTail != NULL) {
+        sndCommandQueue.freeTail->next = list;
     } else {
-        data_02129dac.freeList = list;
+        sndCommandQueue.freeList = list;
     }
-    data_02129dac.freeTail = last;
-    data_02129dac.sentCount--;
-    data_02129dac.finishedCount++;
+    sndCommandQueue.freeTail = last;
+    sndCommandQueue.sentCount--;
+    sndCommandQueue.finishedCount++;
     OS_RestoreInterrupts(irq);
     return list;
 }
@@ -90,13 +90,13 @@ void SND_PushCommand(void *command) {
     SndQueuedCommand *newCommand = (SndQueuedCommand *)command;
     u32 irq = OS_DisableInterrupts();
 
-    if (data_02129dac.reserveTail == NULL) {
-        data_02129dac.reserveHead = newCommand;
-        data_02129dac.reserveTail = newCommand;
+    if (sndCommandQueue.reserveTail == NULL) {
+        sndCommandQueue.reserveHead = newCommand;
+        sndCommandQueue.reserveTail = newCommand;
         newCommand->next = NULL;
     } else {
-        data_02129dac.reserveTail->next = newCommand;
-        data_02129dac.reserveTail = newCommand;
+        sndCommandQueue.reserveTail->next = newCommand;
+        sndCommandQueue.reserveTail = newCommand;
         newCommand->next = NULL;
     }
     OS_RestoreInterrupts(irq);

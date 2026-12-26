@@ -19,24 +19,24 @@ void Knife_Comm_WirelessManager_update_parent(void *self) {
 
     WM_GetConnectedAIDs();
     wm = (WirelessManagerWork *)self;
-    switch (wm->timer) {
+    switch (wm->stateStep) {
     case 0:
         MI_CpuFill8((u8 *)self + 0x1c5c, 0, 0x40);
-        wm->linkValue = 0;
+        wm->receivedAidMask = 0;
         result = WM_StepDataSharing((u8 *)self + 0x1e0, (u8 *)self + 0xa0, (u8 *)self + 0xac0);
         ret = Knife_Comm_WirelessManager_handleResult(self, result, 0, wmParentDataSharingName);
         if (ret == 0) {
-            wm->timer = 1;
+            wm->stateStep = 1;
             return;
         }
         if (result == 5) {
             wm->noDataFlag = 1;
             return;
         }
-        wm->linkValue = *(u16 *)((u8 *)self + 0xac2);
+        wm->receivedAidMask = *(u16 *)((u8 *)self + 0xac2);
         for (i = 0; i < WM_FIELD(self, 0x1b0, u16) + 1; i++) {
-            if (wm->linkValue & (1 << i)) {
-                wm->slots[i] = (u32)WM_GetSharedDataAddress((u8 *)self + 0x1e0, (u8 *)self + 0xac0, i);
+            if (wm->receivedAidMask & (1 << i)) {
+                wm->sharedData[i] = (u32)WM_GetSharedDataAddress((u8 *)self + 0x1e0, (u8 *)self + 0xac0, i);
             }
         }
         return;

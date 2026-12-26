@@ -8,7 +8,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-u32 Obj_GetField24(void *file);
+u32 FS_GetFileImageTop(void *file);
 #ifdef __cplusplus
 }
 #endif

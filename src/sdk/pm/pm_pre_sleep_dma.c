@@ -12,7 +12,7 @@ void PMi_PreSleepForDma(void) {
     volatile u32 *control;
 
     for (dmaNo = 0; dmaNo <= 3; dmaNo++) {
-        data_0212b940[dmaNo] = *(volatile u32 *)(0x4000000 + dmaNo * 12 + 0xb8);
+        PMi_SavedDmaControl[dmaNo] = *(volatile u32 *)(0x4000000 + dmaNo * 12 + 0xb8);
         mode = *(volatile u32 *)(0x4000000 + dmaNo * 12 + 0xb8) & 0x38000000;
         control = (volatile u32 *)(0x4000000 + (dmaNo * 12 + 0xb8));
         switch (mode) {
@@ -32,6 +32,6 @@ void PMi_PreSleepForDma(void) {
             }
             break;
         }
-        func_0218a6b0(dmaNo);
+        PMi_PreSleepForNDma(dmaNo);
     }
 }

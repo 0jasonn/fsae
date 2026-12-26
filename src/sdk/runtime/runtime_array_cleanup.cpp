@@ -4,7 +4,7 @@
 #include "engine/record_cursor.h"
 
 // The original runtime retains these landing pads with an empty exception table.
-extern "C" void func_0200c75c(u32 start, u32 end, u32 step, void (*callback)(u32)) {
+extern "C" void __cxa_vec_partial_cleanup(u32 start, u32 end, u32 step, void (*callback)(u32)) {
     try {
         while (end > start) {
             end -= step;

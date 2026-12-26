@@ -5,7 +5,7 @@ s32 CARDi_WaitForTask(void *work, u32 flag, void (*callback)(void *), void *arg)
     CardLock *self = (CardLock *)work;
     u32 interruptState = OS_DisableInterrupts();
     while (self->flags & 4) {
-        Os_LinkThreadAndFlush(&self->waitQueue);
+        OS_SleepThread(&self->waitQueue);
     }
     if (flag) {
         self->completion = callback;

@@ -26,7 +26,7 @@ void pause_move(void) {
     lists[1] = multiList.ids;
     if ((frameCounter.pauseRequest & 3) == localPlayerIndex) {
         pause_dialogUpdate();
-        if (pauseState.resetFlag == 0) {
+        if (pauseState.confirmLevel == 0) {
             if (Knife_Message_selectionDialog_getResult(pauseDialogWindow) == 2) {
                 pauseState.selection = zero;
             } else if (Knife_Message_selectionDialog_getResult(pauseDialogWindow) == 1) {
@@ -71,24 +71,24 @@ void pause_move(void) {
                 }
                 if (pauseState.confirmTextId != 0) {
                     pause_dialogDisp(pauseState.confirmTextId, pauseState.unk_0d, pauseState.confirmSelection);
-                    pauseState.resetFlag++;
-                    pauseState.mode = mode;
+                    pauseState.confirmLevel++;
+                    pauseState.delayTimer = mode;
                 }
             }
         } else {
             if (Knife_Message_selectionDialog_getResult(pauseDialogWindow) == 2) {
-                pauseState.resetFlag--;
+                pauseState.confirmLevel--;
                 pause_dialogDisp(pauseState.textId, pauseState.unk_0c, pauseState.selection);
-                pauseState.mode = mode;
+                pauseState.delayTimer = mode;
             } else if (Knife_Message_selectionDialog_getResult(pauseDialogWindow) == 1 && ((s8 *)pauseDialogWindow)[4] == 0) {
-                pauseState.resetFlag--;
+                pauseState.confirmLevel--;
                 pause_dialogDisp(pauseState.textId, pauseState.unk_0c, pauseState.selection);
-                pauseState.mode = mode;
+                pauseState.delayTimer = mode;
             }
         }
     }
-    if (pauseState.mode != 0) {
-        pauseState.mode--;
+    if (pauseState.delayTimer != 0) {
+        pauseState.delayTimer--;
         return;
     }
     player = frameCounter.pauseRequest & 3;
@@ -111,8 +111,8 @@ void pause_move(void) {
         TelopClose();
         SoundReq(0x3e);
     }
-    pauseState.mode = 8;
-    pauseState.count++;
+    pauseState.delayTimer = 8;
+    pauseState.phase++;
 }
 #pragma opt_propagation reset
 #pragma opt_lifetimes reset

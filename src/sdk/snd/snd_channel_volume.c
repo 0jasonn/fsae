@@ -15,7 +15,7 @@ s32 SND_CalcChannelVolume(s32 value) {
         value = 0;
     }
     index = value + 723;
-    volume = data_020cd380[index];
+    volume = SNDi_ChannelVolumeTable[index];
     if (value < -240) {
         shift = 3;
     } else if (value < -120) {

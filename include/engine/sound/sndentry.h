@@ -7,7 +7,7 @@
 #include "global.h"
 
 // Sound entry (provisional layout from the sound code at 0x020c0130..0x020c02c0). The two hook fields are passed to
-// PM_PrependPostExitCallback and PM_AppendPostExitCallback. flags: bit 0 = release pending, bit 1 = started.
+// PM_PrependPreSleepCallback and PM_AppendPostSleepCallback. flags: bit 0 = release pending, bit 1 = started.
 typedef struct SndEntry {
     /* 00 */ u8 unk_00[0x8];
     /* 08 */ u8 exitHookA[0x10];

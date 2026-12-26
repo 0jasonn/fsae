@@ -2,6 +2,6 @@
 #include "types.h"
 #include "sdk/os/pair_block.h"
 
-void OS_DisableMainExArena(void) {
-    data_02129cac.flags = 0;
+void OS_SetDeliverArgStateInvalid(void) {
+    OSi_DeliverArgState.flags = 0;
 }

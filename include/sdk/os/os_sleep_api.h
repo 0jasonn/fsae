@@ -8,7 +8,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-void Os_SleepAlarm(u32 count);
+void OS_Sleep(u32 count);
 #ifdef __cplusplus
 }
 #endif

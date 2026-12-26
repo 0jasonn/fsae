@@ -117,7 +117,7 @@ void FSi_ExecuteSyncCommand(FSFile *file) {
 
     irqState = OS_DisableInterrupts();
     while ((file->stat & FS_FILE_STAT_READY) == 0 && (file->stat & FS_FILE_STAT_BUSY) != 0) {
-        Os_LinkThreadAndFlush(&file->queue);
+        OS_SleepThread(&file->queue);
     }
     OS_RestoreInterrupts(irqState);
     if ((((volatile FSFile *)file)->stat & FS_FILE_STAT_READY) != 0) {

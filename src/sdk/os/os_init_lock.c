@@ -17,7 +17,7 @@ void OS_InitLock(void) {
     lockArea = (u32 *)0x02ffffb0;
     lockArea[0] = 0xffffffff;
     lockArea[1] = 0xffff0000;
-    OSi_CpuClear32(0, lockArea + 4, 0x28);
+    MIi_CpuClear32(0, lockArea + 4, 0x28);
     *(volatile u16 *)0x04000204 |= 0x800;
     *(volatile u16 *)0x04000204 |= 0x80;
     OSi_SyncWithOtherProc(0, (OsSyncWork *)(lockArea + 0x10));

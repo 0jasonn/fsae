@@ -24,25 +24,25 @@ void TP_RequestAutoSamplingStartAsync(u32 vCount, u32 frequency, TpSample *buffe
     u32 savedIrq;
     u8 sent;
 
-    data_0212b8e4.buffer = buffer;
-    data_0212b8e4.latestIndex = 0;
-    data_0212b8e4.frequency = frequency;
-    data_0212b8e4.bufferSize = bufferSize;
+    tpState.buffer = buffer;
+    tpState.latestIndex = 0;
+    tpState.frequency = frequency;
+    tpState.bufferSize = bufferSize;
     for (i = 0; i < bufferSize; i++) {
-        data_0212b8e4.buffer[i].touch = 0;
+        tpState.buffer[i].touch = 0;
     }
     savedIrq = OS_DisableInterrupts();
     sent = TpSendAutoStart(vCount, frequency);
     if (!sent) {
         OS_RestoreInterrupts(savedIrq);
-        data_0212b8e4.errorFlags |= 2;
-        if (data_0212b8e4.callback != NULL) {
-            data_0212b8e4.callback(1, 4, 0);
+        tpState.errorFlags |= 2;
+        if (tpState.callback != NULL) {
+            tpState.callback(1, 4, 0);
         }
         return;
     }
-    data_0212b8e4.busyFlags |= 2;
-    data_0212b8e4.errorFlags &= ~2;
+    tpState.busyFlags |= 2;
+    tpState.errorFlags &= ~2;
     OS_RestoreInterrupts(savedIrq);
 }
 
@@ -56,17 +56,17 @@ void TP_RequestAutoSamplingStopAsync(void) {
     }
     if (sent == 0) {
         OS_RestoreInterrupts(savedIrq);
-        data_0212b8e4.errorFlags |= 4;
-        if (data_0212b8e4.callback != NULL) {
-            data_0212b8e4.callback(2, 4, 0);
+        tpState.errorFlags |= 4;
+        if (tpState.callback != NULL) {
+            tpState.callback(2, 4, 0);
         }
         return;
     }
-    data_0212b8e4.busyFlags |= 4;
-    data_0212b8e4.errorFlags &= ~4;
+    tpState.busyFlags |= 4;
+    tpState.errorFlags &= ~4;
     OS_RestoreInterrupts(savedIrq);
 }
 
 u32 TP_GetLatestIndexInAuto(void) {
-    return data_0212b8e4.latestIndex;
+    return tpState.latestIndex;
 }

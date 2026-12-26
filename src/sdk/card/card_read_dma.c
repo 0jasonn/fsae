@@ -4,7 +4,7 @@
 void CARDi_ReadRomWithDMA(void *taskPtr) {
     CardRomDmaTask *task = (CardRomDmaTask *)taskPtr;
     u32 interrupts = OS_DisableInterrupts();
-    data_0217e004.activeDmaTask = task;
+    cardRomState.activeDmaTask = task;
     OS_SetIrqFunction(0x80000, CARDi_DmaReadPageCallback);
     OS_ResetRequestIrqMask(0x80000);
     OS_EnableIrqMask(0x80000);

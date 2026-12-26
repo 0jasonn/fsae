@@ -8,7 +8,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-void Os_IrqDisabledFlush(void);
+void OS_RescheduleThread(void);
 #ifdef __cplusplus
 }
 #endif

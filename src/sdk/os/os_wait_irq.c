@@ -11,7 +11,7 @@ void OS_WaitIrq(u32 clear, u32 irqFlags) {
         OS_IRQ_CHECK_FLAG &= ~irqFlags;
     }
     while ((irqFlags & OS_IRQ_CHECK_FLAG) == 0) {
-        Os_LinkThreadAndFlush(&data_02fe00a0);
+        OS_SleepThread(&OSi_IrqThreadQueue);
     }
     OS_RestoreInterrupts(state);
 }

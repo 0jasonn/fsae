@@ -15,9 +15,9 @@
 // The OBJInfo of the subtask screens as the cell animations read it
 typedef struct SubtaskCellInfo {
     u8 unk_00[0x1c];
-    u8 *animChunk; // 0x1c: passed to ResPlayer_Start
+    u8 *cellBank; // 0x1c: passed to ResPlayer_Start
     void *cellData; // 0x20
-    u8 *cellChunk; // 0x24: table of the cell animations
+    u8 *animBank; // 0x24: table of the cell animations
 } SubtaskCellInfo;
 
 static inline void SetSlotPos(SubtaskStatusSlot *slot, s32 x, s32 y) {
@@ -69,8 +69,8 @@ void subTask_wall_paper_init(void) {
         sprite->baseChar = i;
         sprite->animStep = 0x1000;
         sprite->anim = (NNSG2dCellAnimation *)subTask_GetNewCellAnimation((s32 *)&sprite->cellAnimIndex);
-        ResPlayer_Start((u8 *)sprite->anim, ResTable_GetEntry(cellInfo->cellChunk, sprite->baseChar),
-                        cellInfo->animChunk);
+        ResPlayer_Start((u8 *)sprite->anim, ResTable_GetEntry(cellInfo->animBank, sprite->baseChar),
+                        cellInfo->cellBank);
     }
 
     s32 language = KnifeApp_getCurrentLanguage(KnifeApp_getInstance());

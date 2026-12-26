@@ -32,8 +32,8 @@ void subTask_lobby_init_vram(void) {
     *py = zero;
     *(volatile u32 *)0x04001018 = PackOfs(*px, *py);
     GXS_SetGraphicsMode(zero);
-    Vram_SetBankGroupA(4);
-    Vram_SetBankGroupB(0x80);
+    GX_SetBankForSubBG(4);
+    GX_SetBankForSubBGExtPltt(0x80);
     *(volatile u16 *)0x0400100e = (*(volatile u16 *)0x0400100e & 0x43) | 0x1090;
     *(volatile u16 *)0x0400100c = (*(volatile u16 *)0x0400100c & 0x43) | 0x5100;
     *(volatile u16 *)0x0400100a = (*(volatile u16 *)0x0400100a & 0x43) | 0x5300;

@@ -11,7 +11,7 @@ namespace SinglePlay {
 // becomes the current one.
 void SinglePlayLogList::UpdateCurrentLogDistance(s16 target) {
     unk_02[1] = current;
-    u16 index = oldest;
+    u16 index = newest;
     if (index == current) {
         ResetDistance();
         return;
@@ -20,8 +20,8 @@ void SinglePlayLogList::UpdateCurrentLogDistance(s16 target) {
     do {
         int prev = index;
         index = (u8)((index + 127) % 128);
-        s32 offsetX = log[prev].d * 16;
-        s32 offsetY = log[prev].e * 16;
+        s32 offsetX = log[prev].moveX * 16;
+        s32 offsetY = log[prev].moveY * 16;
         VecFx32 from = {0, 0, 0};
         from.x = log[prev].pos1.WORD / 16 - offsetX;
         from.y = log[prev].pos2.WORD / 16 - offsetY;
@@ -40,8 +40,8 @@ void SinglePlayLogList::ResetDistance(void) {
     currentPos.x = log[current].pos1.WORD / 16;
     currentPos.y = log[current].pos2.WORD / 16;
     VecFx32 oldestPos = {0, 0, 0};
-    oldestPos.x = log[oldest].pos1.WORD / 16;
-    oldestPos.y = log[oldest].pos2.WORD / 16;
+    oldestPos.x = log[newest].pos1.WORD / 16;
+    oldestPos.y = log[newest].pos2.WORD / 16;
     distance = VEC_Distance(&currentPos, &oldestPos);
 }
 

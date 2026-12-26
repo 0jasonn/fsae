@@ -21,7 +21,7 @@ void FATFSi_SetRequestBuffer(FatfsRequest *request, void (*callback)(FatfsReques
     request->threadHandle = FATFSi_GetThreadHandle();
     request->callback = callback;
     request->callbackArgument = argument;
-    request->nextRegistered = data_021277e0.registered;
-    data_021277e0.registered = request;
+    request->nextRegistered = FATFSi_Work.registered;
+    FATFSi_Work.registered = request;
     OS_RestoreInterrupts(irqState);
 }

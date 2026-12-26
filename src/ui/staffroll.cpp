@@ -39,8 +39,8 @@ void subTask_staffroll_init(void) {
     void *pool;
 
     GXS_SetGraphicsMode(0);
-    Vram_SetBankGroupA(4);
-    Vram_SetBankGroupB(0x80);
+    GX_SetBankForSubBG(4);
+    GX_SetBankForSubBGExtPltt(0x80);
     *(volatile u16 *)0x0400100a = (*(volatile u16 *)0x0400100a & 0x43) | 4;
     *(volatile u16 *)0x04001008 = (*(volatile u16 *)0x04001008 & 0x43) | 0x40c;
     *(volatile u16 *)0x04001008 = *(volatile u16 *)0x04001008 & ~3;
@@ -57,8 +57,8 @@ void subTask_staffroll_init(void) {
     *(s32 *)(((u8 *)&screenFlags) + 0x108) = 0x1f;
     MI_CpuFill(screen, 0, 0x800);
     DC_FlushRange(screen, 0x800);
-    BgScr_CopyBG0(screen, 0, 0x800);
-    BgScr_CopyBG1(screen, 0, 0x800);
+    GXS_LoadBG0Scr(screen, 0, 0x800);
+    GXS_LoadBG1Scr(screen, 0, 0x800);
     MI_WaitDma(OamRing_dmaNo);
     subTask_setupBuffer(0);
     ((Knife::Message::TextRenderer *)staffRollTextRenderer)->initialize(0x400);
@@ -241,5 +241,5 @@ s32 subTask_staffroll_isReady(void) {
 
 // subTask_staffroll_destroyRenderTargets (0x020ae2f4): registers the object of this screen with the task helper
 void subTask_staffroll_destroyRenderTargets(void) {
-    Frame_LoopC868(staffRollRenderTargets, 0x10, 0x68, (void *)Knife_Message_RenderTarget_dtor_RenderTarget_0a2dd4);
+    __cxa_vec_cleanup(staffRollRenderTargets, 0x10, 0x68, (void *)Knife_Message_RenderTarget_dtor_RenderTarget_0a2dd4);
 }

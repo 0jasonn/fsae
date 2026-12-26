@@ -18,7 +18,7 @@ void Knife_Comm_WirelessManager_update_idle2parent(void *self) {
     WirelessManagerWork *wm = (WirelessManagerWork *)self;
     s32 ret;
 
-    switch (wm->timer) {
+    switch (wm->stateStep) {
     case 1:
         Knife_Comm_WirelessManager_stepNextChannel(self);
         if (wm->channel > 0) {
@@ -26,7 +26,7 @@ void Knife_Comm_WirelessManager_update_idle2parent(void *self) {
                 self, WM_MeasureChannel((void *)Knife_Comm_WirelessManager_callback_WM_MeasureChannel, 0, 0, (u16)wm->channel, 0x14), 0,
                 wmMeasureChannelName);
             if (ret != 0) {
-                wm->timer = 0;
+                wm->stateStep = 0;
                 return;
             }
             Knife_Comm_WirelessManager_internalReset(self);
@@ -36,7 +36,7 @@ void Knife_Comm_WirelessManager_update_idle2parent(void *self) {
                 self, WM_SetParentParameter((void *)Knife_Comm_WirelessManager_callback_WM_StepTimer2, (u8 *)self + 0x1a0), 0,
                 wmSetParentParameterName);
             if (ret != 0) {
-                wm->timer = 2;
+                wm->stateStep = 2;
                 return;
             }
             Knife_Comm_WirelessManager_internalReset(self);
@@ -46,7 +46,7 @@ void Knife_Comm_WirelessManager_update_idle2parent(void *self) {
         ret = Knife_Comm_WirelessManager_handleResult(
             self, WM_StartParent((void *)Knife_Comm_WirelessManager_callback_WM_ChildEntry), 0, wmStartParentName);
         if (ret != 0) {
-            wm->timer = 4;
+            wm->stateStep = 4;
             return;
         }
         Knife_Comm_WirelessManager_internalReset(self);
@@ -57,7 +57,7 @@ void Knife_Comm_WirelessManager_update_idle2parent(void *self) {
                 self, WM_StartMP((void *)Knife_Comm_WirelessManager_callback_WM_StartMP, wm->recvBuf, (u16)wm->recvSize, wm->sendBuf, (u16)wm->sendSize, 1),
                 0, wmParentStartMpName);
             if (ret != 0) {
-                wm->timer = 6;
+                wm->stateStep = 6;
                 return;
             }
             Knife_Comm_WirelessManager_internalReset(self);
@@ -67,7 +67,7 @@ void Knife_Comm_WirelessManager_update_idle2parent(void *self) {
         return;
     case 7:
         wm->state = 8;
-        wm->timer = 0;
+        wm->stateStep = 0;
         wm->callPending = 0;
         return;
     }

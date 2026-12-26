@@ -25,9 +25,9 @@ void INITi_DoAutoload(void);
 
 // Reset code blocks that Entry copies to ITCM and runs (dsd names; r0 and r1 are their arguments), the IRQ handler Entry installs
 // (ITCM), and the build/module information block whose words 0xc and 0x10 are the BSS start and end.
-void func_02005008(void);
-void func_02005030(void);
-void func_01ff80f0(void);
+void INITi_SyncWithArm7(void);
+void INITi_ChangeCpuClock(void);
+void OS_IrqHandler(void);
 extern u32 BuildInfo[];
 #ifdef __cplusplus
 }

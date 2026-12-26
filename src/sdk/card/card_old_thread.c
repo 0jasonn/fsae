@@ -10,7 +10,7 @@ void CARDi_OldTypeTaskThread(void *unused) {
         u32 irq = OS_DisableInterrupts();
         for (;;) {
             if (work->flags & 8) break;
-            Os_LinkThreadAndFlush(queue);
+            OS_SleepThread(queue);
         }
         OS_RestoreInterrupts(irq);
         CARDi_ExecuteOldTypeTask(work->currentTask, async);

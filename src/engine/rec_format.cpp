@@ -6,7 +6,7 @@
 
 // rec_format: functions Rec_formatStrU32 (0x020b7154) and Rec_formatStrU32S16 (0x020b71ac), matching. The formatters of the record class of rec_init.cpp. The name is the string at +4, the output buffer is
 // the 0x7f bytes at +0x83, and the halfword at +0x102 selects the variant that also prints a packed halfword.
-// pathFormat3 and pathFormat4 are the format strings. func_0201dc94 is a printf wrapper and Fs_GetDirFileOffset returns
+// pathFormat3 and pathFormat4 are the format strings. STD_TSNPrintf is a printf wrapper and Fs_GetDirFileOffset returns
 // the length of the formatted string.
 
 extern u8 pathFormat3[];
@@ -21,7 +21,7 @@ s32 Rec_formatStrU32(void *dst, s32 size, const u8 *name, u32 value, s32 arg) {
     u8 packed[5];
 
     Packed_setU32BE(packed, value);
-    func_0201dc94(dst, size, pathFormat3, name, packed, arg);
+    STD_TSNPrintf(dst, size, pathFormat3, name, packed, arg);
     return Fs_GetDirFileOffset(dst);
 }
 
@@ -34,6 +34,6 @@ s32 Rec_formatStrU32S16(void *dst, s32 size, const u8 *name, u32 value, u16 half
 
     Packed_setU32BE(packed, value);
     Packed_setS16(packedHalf, half);
-    func_0201dc94(dst, size, pathFormat4, name, packed, packedHalf, arg);
+    STD_TSNPrintf(dst, size, pathFormat4, name, packed, packedHalf, arg);
     return Fs_GetDirFileOffset(dst);
 }

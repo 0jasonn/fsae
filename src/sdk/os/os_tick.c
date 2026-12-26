@@ -9,7 +9,7 @@ u64 OS_GetTick(void) {
     u32 irq;
     volatile u16 countLow;
     volatile u64 countHigh;
-    volatile OsTickState *tick = &data_02129c60;
+    volatile OsTickState *tick = &OSi_TickState;
 
     irq = OS_DisableInterrupts();
     countLow = *(volatile u16 *)0x04000100;

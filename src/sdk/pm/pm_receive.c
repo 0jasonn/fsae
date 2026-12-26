@@ -2,7 +2,7 @@
 #include "global.h"
 #include "types.h"
 
-void func_0218a76c(u32 command);
+void PMi_StartExit(u32 command);
 
 typedef struct PmCommandCallback {
     void (*callback)(u32 arg);
@@ -10,7 +10,7 @@ typedef struct PmCommandCallback {
 } PmCommandCallback;
 
 // PXI receive callback for power management commands (0x0201c958).
-void func_0201c958(u32 tag, u32 data, s32 err) {
+void PMi_CommonCallback(u32 tag, u32 data, s32 err) {
     u32 commandBits;
     s32 command;
     u16 payload;
@@ -28,8 +28,8 @@ void func_0201c958(u32 tag, u32 data, s32 err) {
 
     switch (command) {
     case 0x61:
-        if (data_0212b920.retValue != NULL) {
-            *data_0212b920.retValue = payload;
+        if (PMi_Work.retValue != NULL) {
+            *PMi_Work.retValue = payload;
         }
         payload = 0;
         break;
@@ -39,12 +39,12 @@ void func_0201c958(u32 tag, u32 data, s32 err) {
     case 0x62:
         break;
     case 0x63:
-        data_0212b920.unk_08 = 1;
+        PMi_Work.sleepEndFlag = 1;
         break;
     case 0x70:
         switch (payload) {
         case 0:
-            func_0218a76c(1);
+            PMi_StartExit(1);
             *(u32 *)0x02fff684 = 1;
             break;
         case 1:
@@ -57,7 +57,7 @@ void func_0201c958(u32 tag, u32 data, s32 err) {
             }
             break;
         case 5:
-            func_0218a76c(2);
+            PMi_StartExit(2);
             *(u32 *)0x02fff684 = 1;
             break;
         }

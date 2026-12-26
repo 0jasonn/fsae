@@ -15,7 +15,7 @@ s32 WmInitCore(void *work, u32 dmaNo, u32 size) {
     s32 j;
 
     irq = OS_DisableInterrupts();
-    if (WM_CheckInitialized() != 3) {
+    if (WMi_CheckNwmInitialized() != 3) {
         OS_RestoreInterrupts(irq);
         return 3;
     }
@@ -39,7 +39,7 @@ s32 WmInitCore(void *work, u32 dmaNo, u32 size) {
         OS_RestoreInterrupts(irq);
         return 6;
     }
-    Engine_Relay0201a070();
+    PXI_Init();
     if (!PXI_IsCallbackReady(10, 1)) {
         OS_RestoreInterrupts(irq);
         return 4;
@@ -59,11 +59,11 @@ s32 WmInitCore(void *work, u32 dmaNo, u32 size) {
         wmState.work->portCallbackTable[i] = NULL;
         wmState.work->portCallbackArgument[i] = NULL;
     }
-    OS_InitMessageQueue(&data_0212b978, data_0212b998, 10);
+    OS_InitMessageQueue(&wmBufMsgQueue, wmBufMsg, 10);
     for (j = 0; j < 10; j++) {
-        data_0212ba20[j].command = 0x8000;
-        DC_StoreRange(&data_0212ba20[j], 2);
-        OS_SendMessage(&data_0212b978, &data_0212ba20[j], 1);
+        wmFifoBuf[j].command = 0x8000;
+        DC_StoreRange(&wmFifoBuf[j], 2);
+        OS_SendMessage(&wmBufMsgQueue, &wmFifoBuf[j], 1);
     }
     PXI_SetFifoRecvCallback(10, WmReceiveFifo);
     wmState.initialized = 1;

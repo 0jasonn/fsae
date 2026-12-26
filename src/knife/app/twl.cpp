@@ -2,6 +2,7 @@
 #include "global.h"
 #include "knife/app/twl.h"
 #include "sdk/gx/vram_group.h"
+#include "sdk/gx/gx_vramcnt.h"
 
 // TWL boot code, 0x020828b8 to 0x020829d8.
 //   BeforeTask (0x020828b8): moves the pending flag of frameCounter into its second byte and clears the first.
@@ -10,8 +11,6 @@
 //   twlInitSubDisplay (0x02082994): sets up the sub display and the KnifeApp settings block.
 
 #include "engine/frame_counter.h"
-extern "C" void Vram_SetLcdcBits(u32 a);
-extern "C" void Vram_DisableBankTail(void);
 extern "C" void Knife_Comm_WirelessIcon_initialize_16x16_ColorMode(void *self, u32 a, u32 b);
 
 // BeforeTask (0x020828b8)
@@ -22,9 +21,9 @@ void BeforeTask(void) {
 
 // twlInitVRAM (0x020828d4)
 void twlInitVRAM(void) {
-    Vram_SetLcdcBits(0x1ff);
+    GX_SetBankForLCDC(0x1ff);
     MIi_CpuClearFast(0, (void *)0x6800000, 0xa4000);
-    Vram_DisableBankTail();
+    GX_DisableBankForLCDC();
     MIi_CpuClearFast(0xc0, (void *)0x7000000, 0x400);
     MIi_CpuClearFast(0, (void *)0x5000000, 0x400);
     MIi_CpuClearFast(0xc0, (void *)0x7000400, 0x400);
@@ -46,7 +45,7 @@ void twlInitAgb(void) {
 void twlInitSubDisplay(void) {
     u8 *app;
 
-    Vram_SetBankGroupA(4);
+    GX_SetBankForSubBG(4);
     GX_SetBankForSubOBJ(8);
     app = (u8 *)KnifeApp_getInstance();
     Knife_Comm_WirelessIcon_initialize_16x16_ColorMode(app + 4, 1, 0xf);

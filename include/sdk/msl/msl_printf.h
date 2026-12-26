@@ -51,12 +51,12 @@ enum {
 
 // Character class table of the MSL ctype (16-bit entries for the 128 ASCII characters, bit 3 = digit). The symbol
 // table labels this area as part of the thumb function func_020c8d20; it is data.
-extern const u16 data_020c8d7c[];
+extern const u16 __ctype_mapC[];
 // The wide-character class table (same layout).
-extern const u16 data_020c8e7c[];
-#define MSL_ISUPPER(c) ((c) < 0x80 ? (data_020c8d7c[c] & 0x200) : 0)
-#define MSL_ISWUPPER(c) ((c) >= 0x80 ? 0 : (data_020c8e7c[c] & 0x200))
-#define MSL_ISDIGIT(c) ((u32)(c) < 0x80 ? (data_020c8d7c[c] & 8) : 0)
+extern const u16 __wctype_mapC[];
+#define MSL_ISUPPER(c) ((c) < 0x80 ? (__ctype_mapC[c] & 0x200) : 0)
+#define MSL_ISWUPPER(c) ((c) >= 0x80 ? 0 : (__wctype_mapC[c] & 0x200))
+#define MSL_ISDIGIT(c) ((u32)(c) < 0x80 ? (__ctype_mapC[c] & 8) : 0)
 
 // Decimal record filled in by the double to decimal conversion (DecNum_Format): sign, exponent and a digit string whose
 // first character is '0' (zero), 'I' (infinity), 'N' (not a number) or the first digit.
@@ -83,29 +83,29 @@ typedef struct MslText4 {
 typedef struct MslText5 {
     char c[5];
 } MslText5;
-extern MslText5 data_020df914; // "-INF"
-extern MslText5 data_020df91c; // "-inf"
-extern MslText4 data_020df924; // "INF"
-extern MslText4 data_020df928; // "inf"
-extern MslText5 data_020df92c; // "-NAN"
-extern MslText5 data_020df934; // "-nan"
-extern MslText4 data_020df93c; // "NAN"
-extern MslText4 data_020df940; // "nan"
+extern MslText5 mslTextNegInfUpper; // "-INF"
+extern MslText5 mslTextNegInfLower; // "-inf"
+extern MslText4 mslTextInfUpper; // "INF"
+extern MslText4 mslTextInfLower; // "inf"
+extern MslText5 mslTextNegNanUpper; // "-NAN"
+extern MslText5 mslTextNegNanLower; // "-nan"
+extern MslText4 mslTextNanUpper; // "NAN"
+extern MslText4 mslTextNanLower; // "nan"
 
 // Wide-character texts of the special values (UTF-16, terminated): zero, infinity and not a number, each as
 // negative upper case, negative lower case, upper case, lower case.
-extern const u16 data_020df94c[]; // L"-0X0"
-extern const u16 data_020df958[]; // L"-0x0"
-extern const u16 data_020df964[]; // L"0X0"
-extern const u16 data_020df96c[]; // L"0x0"
-extern const u16 data_020df974[]; // L"-INF"
-extern const u16 data_020df980[]; // L"-inf"
-extern const u16 data_020df98c[]; // L"INF"
-extern const u16 data_020df994[]; // L"inf"
-extern const u16 data_020df99c[]; // L"-NAN"
-extern const u16 data_020df9a8[]; // L"-nan"
-extern const u16 data_020df9b4[]; // L"NAN"
-extern const u16 data_020df9bc[]; // L"nan"
+extern const u16 mslWideTextNegHexUpper[]; // L"-0X0"
+extern const u16 mslWideTextNegHexLower[]; // L"-0x0"
+extern const u16 mslWideTextHexUpper[]; // L"0X0"
+extern const u16 mslWideTextHexLower[]; // L"0x0"
+extern const u16 mslWideTextNegInfUpper[]; // L"-INF"
+extern const u16 mslWideTextNegInfLower[]; // L"-inf"
+extern const u16 mslWideTextInfUpper[]; // L"INF"
+extern const u16 mslWideTextInfLower[]; // L"inf"
+extern const u16 mslWideTextNegNanUpper[]; // L"-NAN"
+extern const u16 mslWideTextNegNanLower[]; // L"-nan"
+extern const u16 mslWideTextNanUpper[]; // L"NAN"
+extern const u16 mslWideTextNanLower[]; // L"nan"
 
 #ifdef __cplusplus
 extern "C" {

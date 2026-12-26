@@ -16,23 +16,23 @@ void *Knife_Comm_WirelessManager_WirelessManager(void *self) {
 
     wm = (WirelessManagerWork *)self;
     *(void **)self = Knife_Comm_WirelessManager_vtable;
-    Frame_LoopC7b8((u8 *)self + 0xd04, 16, 0xd0, (void *)Knife_Comm_ParentInfo_ParentInfo, (void *)Knife_Comm_WirelessManager_noop_020922ec);
-    Frame_LoopC7b8((u8 *)self + 0x1a04, 15, 0x28, (void *)Knife_Comm_ChildInfo_ChildInfo, (void *)Knife_Comm_WirelessManager_noop_02092330);
+    __cxa_vec_ctor((u8 *)self + 0xd04, 16, 0xd0, (void *)Knife_Comm_ParentInfo_ParentInfo, (void *)Knife_Comm_WirelessManager_noop_020922ec);
+    __cxa_vec_ctor((u8 *)self + 0x1a04, 15, 0x28, (void *)Knife_Comm_ChildInfo_ChildInfo, (void *)Knife_Comm_WirelessManager_noop_02092330);
     wm->allocator = NULL;
     return self;
 }
 
 // ~WirelessManager (0x020923b4): destroys the ChildInfo array and then the ParentInfo array. The dtors are empty.
 void *Knife_Comm_WirelessManager_dtor_WirelessManager_0923b4(void *self) {
-    Frame_LoopC868((u8 *)self + 0x1a04, 15, 0x28, (void *)Knife_Comm_WirelessManager_noop_02092330);
-    Frame_LoopC868((u8 *)self + 0xd04, 16, 0xd0, (void *)Knife_Comm_WirelessManager_noop_020922ec);
+    __cxa_vec_cleanup((u8 *)self + 0x1a04, 15, 0x28, (void *)Knife_Comm_WirelessManager_noop_02092330);
+    __cxa_vec_cleanup((u8 *)self + 0xd04, 16, 0xd0, (void *)Knife_Comm_WirelessManager_noop_020922ec);
     return self;
 }
 
 // Deleting destructor (0x020923fc): the same arrays, then the block is freed.
 void *Knife_Comm_WirelessManager_dtor_WirelessManager_0923fc(void *self) {
-    Frame_LoopC868((u8 *)self + 0x1a04, 15, 0x28, (void *)Knife_Comm_WirelessManager_noop_02092330);
-    Frame_LoopC868((u8 *)self + 0xd04, 16, 0xd0, (void *)Knife_Comm_WirelessManager_noop_020922ec);
+    __cxa_vec_cleanup((u8 *)self + 0x1a04, 15, 0x28, (void *)Knife_Comm_WirelessManager_noop_02092330);
+    __cxa_vec_cleanup((u8 *)self + 0xd04, 16, 0xd0, (void *)Knife_Comm_WirelessManager_noop_020922ec);
     operator delete(self);
     return self;
 }

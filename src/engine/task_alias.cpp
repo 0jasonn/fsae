@@ -4,7 +4,7 @@
 #include "engine/task_alias_api.h"
 #include "engine/task_state_api.h"
 
-// Tail call to Task_Start (the original jumps to it).
+// Tail call to abort (the original jumps to it).
 void Task_StartAlias(void) {
-    Task_Start();
+    abort();
 }

@@ -10,8 +10,8 @@ void PM_ForceToPowerOff(void) {
         OS_SpinWaitSysCycles(0x51d23);
     }
     OS_DisableInterrupts();
-    OS_StopTimer64();
-    func_021894e4();
+    MI_StopAllDma();
+    MI_StopAllNDma();
     while (1) {
         OS_Halt();
     }

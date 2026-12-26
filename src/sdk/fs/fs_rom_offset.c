@@ -5,6 +5,6 @@
 
 // The comparison result is not used: no offset is ever reported as unreadable.
 s32 FSi_IsUnreadableRomOffset(FSArchive *arc, u32 offset) {
-    STD_CompareString(FS_GetArchiveName(arc), data_020dfb70);
+    STD_CompareString(FS_GetArchiveName(arc), fsStrRomArchiveName);
     return 0;
 }

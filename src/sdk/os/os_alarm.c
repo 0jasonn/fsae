@@ -30,10 +30,10 @@ void OSi_SetTimer(OsAlarm *alarm) {
     OS_EnableIrqMask(0x10);
 }
 
-// Returns the initialised flag of the alarm queue (data_02129c70).
+// Returns the initialised flag of the alarm queue (OSi_AlarmQueue).
 
-u16 Engine_ReadHalfC(void) {
-    return data_02129c70.initialised;
+u16 OS_IsAlarmAvailable(void) {
+    return OSi_AlarmQueue.initialised;
 }
 
 void OS_CreateAlarm(OsAlarm *alarm) {
@@ -57,7 +57,7 @@ void OSi_InsertAlarm(void *alarmArg, u64 fire) {
         }
     }
     alarm->fire = fire;
-    for (next = data_02129c70.head; next != NULL; next = next->next) {
+    for (next = OSi_AlarmQueue.head; next != NULL; next = next->next) {
         if ((s64)(fire - next->fire) < 0) {
             alarm->prev = next->prev;
             next->prev = alarm;
@@ -67,21 +67,21 @@ void OSi_InsertAlarm(void *alarmArg, u64 fire) {
                 prev->next = alarm;
                 return;
             }
-            data_02129c70.head = alarm;
+            OSi_AlarmQueue.head = alarm;
             OSi_SetTimer(alarm);
             return;
         }
     }
     alarm->next = NULL;
-    prev = data_02129c70.tail;
-    data_02129c70.tail = alarm;
+    prev = OSi_AlarmQueue.tail;
+    OSi_AlarmQueue.tail = alarm;
     alarm->prev = prev;
     if (prev != NULL) {
         prev->next = alarm;
         return;
     }
-    data_02129c70.tail = alarm;
-    data_02129c70.head = alarm;
+    OSi_AlarmQueue.tail = alarm;
+    OSi_AlarmQueue.head = alarm;
     OSi_SetTimer(alarm);
 }
 
@@ -91,7 +91,7 @@ void OSi_InsertAlarm(void *alarmArg, u64 fire) {
 // handler at +0 with the argument at +4. This entry saves r1/r2 as low/high delay
 // words, r3 as the handler, and the final argument from [sp+0x18], matching a
 // CW ABI u64 second parameter.
-void func_0201918c(OsAlarm *alarm, u64 delay, void *callback, void *arg) {
+void OS_SetAlarm(OsAlarm *alarm, u64 delay, void *callback, void *arg) {
     u8 *bytes = (u8 *)alarm;
     u32 irq;
     u64 fire;
@@ -129,7 +129,7 @@ void OSi_ArrangeTimer(void) {
     OS_DisableIrqMask(0x10);
     OS_IRQ_CHECK_FLAG |= 0x10;
     now = OS_GetTick();
-    alarm = data_02129c70.head;
+    alarm = OSi_AlarmQueue.head;
     if (alarm == NULL) {
         return;
     }
@@ -138,9 +138,9 @@ void OSi_ArrangeTimer(void) {
         return;
     }
     next = alarm->next;
-    data_02129c70.head = next;
+    OSi_AlarmQueue.head = next;
     if (next == NULL) {
-        data_02129c70.tail = NULL;
+        OSi_AlarmQueue.tail = NULL;
     } else {
         next->prev = NULL;
     }
@@ -155,7 +155,7 @@ void OSi_ArrangeTimer(void) {
         alarm->handler = handler;
         OSi_InsertAlarm(alarm, 0);
     }
-    if (data_02129c70.head != NULL) {
-        OSi_SetTimer(data_02129c70.head);
+    if (OSi_AlarmQueue.head != NULL) {
+        OSi_SetTimer(OSi_AlarmQueue.head);
     }
 }

@@ -15,7 +15,7 @@ typedef struct OsAlarm {
     u64 start;               // 0x24: tick of the first period
 } OsAlarm;
 
-// data_02129c70: queue of armed alarms, sorted by fire time.
+// OSi_AlarmQueue: queue of armed alarms, sorted by fire time.
 typedef struct OsAlarmQueue {
     u16 initialised;         // 0x00
     u8 unk_02[2];            // 0x02
@@ -23,7 +23,7 @@ typedef struct OsAlarmQueue {
     OsAlarm *tail;           // 0x08
 } OsAlarmQueue;
 
-extern OsAlarmQueue data_02129c70;
+extern OsAlarmQueue OSi_AlarmQueue;
 
 #ifdef __cplusplus
 extern "C" {
@@ -33,7 +33,7 @@ void OSi_AlarmHandler(void);  // timer interrupt handler (hand-written ARM)
 void OSi_SetTimer(OsAlarm *alarm);
 void OSi_InsertAlarm(void *alarm, u64 fire); // an OsAlarm; src/sdk/os/os_alarm_set.c declares it with void *
 void OSi_ArrangeTimer(void);
-void func_0201918c(OsAlarm *alarm, u64 delay, void *callback, void *arg); // OS_SetAlarm (src/sdk/os/os_alarm_set.c)
+void OS_SetAlarm(OsAlarm *alarm, u64 delay, void *callback, void *arg); // OS_SetAlarm (src/sdk/os/os_alarm_set.c)
 #ifdef __cplusplus
 }
 #endif

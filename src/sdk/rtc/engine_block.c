@@ -2,8 +2,8 @@
 #include "types.h"
 #include "sdk/rtc/rtc.h"
 
-// Engine_GetBlockD54() (0x0201a468): returns the RTC work proper, which starts at the lock word (+4) of the library state
-// (dsd: data_02129d54).
-s32 *Engine_GetBlockD54(void) {
-    return &data_02129d50.busy;
+// RTCi_GetSysWork() (0x0201a468): returns the RTC work proper, which starts at the lock word (+4) of the library state
+// (dsd: rtcWorkLock).
+s32 *RTCi_GetSysWork(void) {
+    return &rtcWork.busy;
 }

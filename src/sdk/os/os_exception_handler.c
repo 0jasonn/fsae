@@ -1,13 +1,13 @@
 #include "sdk/os/os_exception.h"
 #include "sdk/os/os_protection.h"
 
-extern u8 data_02129bc4[];
-extern u8 data_02129bcc[];
+extern u8 OSi_UserExceptionHandlerArg[];
+extern u8 OSi_UserExceptionHandler[];
 
 // Exception vector handler and the context capture helpers: hand-written ARM in the SDK.
 asm void OSi_ExceptionHandler(void) {
     nofralloc
-    ldr ip, =data_02129bc0
+    ldr ip, =OSi_ExceptionState
     ldr ip, [ip, #0x0]
     cmp ip, #0x0
     movne lr, pc
@@ -27,7 +27,7 @@ L_02018db4:
     bne L_02018dc0
     bl OSi_GetAndDisplayContext
 L_02018dc0:
-    ldr ip, =data_02129bc0
+    ldr ip, =OSi_ExceptionState
     ldr ip, [ip, #0x0]
     cmp ip, #0x0
 L_02018dcc:
@@ -44,14 +44,14 @@ asm void OSi_GetAndDisplayContext(void) {
     nofralloc
     stmdb sp!, {r0, lr}
     bl OSi_SetExContext
-    bl func_02018e80
+    bl OSi_DisplayExContext
     ldmia sp!, {r0, lr}
     bx lr
 }
 
 asm void OSi_SetExContext(void) {
     nofralloc
-    ldr r1, =data_02129bf0
+    ldr r1, =OSi_ExContext
     str r0, [r1, #0x6c]
     ldr r0, [ip, #0x0]
     str r0, [r1, #0x4]
@@ -84,10 +84,10 @@ asm void OSi_SetExContext(void) {
     bx lr
 }
 
-asm void func_02018e80(void) {
+asm void OSi_DisplayExContext(void) {
     nofralloc
     stmdb sp!, {r3, lr}
-    ldr r0, =data_02129bc0
+    ldr r0, =OSi_ExceptionState
     ldr r0, [r0, #0xc]
     cmp r0, #0x0
     ldmeqia sp!, {r3, pc}
@@ -99,10 +99,10 @@ asm void func_02018e80(void) {
     mov sp, r0
     stmdb sp!, {r1, r2}
     bl OS_EnableProtectionUnit
-    ldr r0, =data_02129bf0
-    ldr r1, =data_02129bc4
+    ldr r0, =OSi_ExContext
+    ldr r1, =OSi_UserExceptionHandlerArg
     ldr r1, [r1, #0x0]
-    ldr ip, =data_02129bcc
+    ldr ip, =OSi_UserExceptionHandler
     ldr ip, [ip, #0x0]
     ldr lr, =L_return
     bx ip

@@ -8,6 +8,7 @@
 #include "ui/widget/baseduiview.h"
 #include "knife/subtask/subtask.h"
 #include "ui/oam_entry.h"
+#include "sdk/gx/vram_bank_bits_api.h"
 
 // One of the two slot tables of fileSelUIViewCtrl: four pointers to buffers, freed by finalize
 typedef struct FileSelSlot {
@@ -59,7 +60,6 @@ void fileSelUIViewCtrl_finalize(FileSelUIViewCtrl *self);
 void UIObject_update(UIObject *self);
 void Knife_Message_setPendingPtr(u32 a);
 void fileSelUIViewCtrl_finalize(FileSelUIViewCtrl *self);
-void Vram_SetBankGroupB(u32 a);
 #include "engine/screen_globals.h"
 extern FileSelUIViewCtrl fileSelCtrl; // the file select controller
 extern UIObject fileSelUIObjects[]; // = fileSelCtrl.uiObjects

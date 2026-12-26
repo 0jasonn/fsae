@@ -35,7 +35,7 @@ BOOL SndBank_LoadWaveData(void *table, s32 waveNo, s32 fileIndex, void *record) 
     if (SND_GetWaveDataAddress(waveArc, waveNo) != 0) {
         return 1;
     }
-    count = Obj_GetField38(waveArc);
+    count = SND_GetWaveDataCount(waveArc);
     index = waveArc->waveCount + waveNo;
     start = waveArc->waveAddress[index];
     if (waveNo < count - 1) {

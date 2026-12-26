@@ -63,7 +63,7 @@ typedef struct CtrlSelectObj {
     /* a6 */ s16 bg1Y;
     /* a8 */ u8 unk_a8[0xaa - 0xa8];
     /* aa */ s16 bg2Y;
-    /* ac */ u8 unk_ac;
+    /* ac */ u8 isGuideShown;
     /* ad */ u8 isListOpen;
     /* ae */ u8 selected;
 } CtrlSelectObj;

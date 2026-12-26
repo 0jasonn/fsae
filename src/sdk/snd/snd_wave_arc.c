@@ -11,11 +11,11 @@ void SND_AssignWaveArc(SndBank *bank, s32 slot, SndWaveArc *waveArc) {
     SndWaveArcLink *link;
     SndWaveArcLink *prev;
 
-    Mutex_LockGlobal();
+    SNDi_LockMutex();
     oldArc = bank->waveArcLink[slot].waveArc;
     if (oldArc != NULL) {
         if (waveArc == oldArc) {
-            Mutex_UnlockGlobal();
+            SNDi_UnlockMutex();
             return;
         }
         prev = oldArc->topLink;
@@ -38,7 +38,7 @@ void SND_AssignWaveArc(SndBank *bank, s32 slot, SndWaveArc *waveArc) {
     waveArc->topLink = &bank->waveArcLink[slot];
     bank->waveArcLink[slot].next = link;
     bank->waveArcLink[slot].waveArc = waveArc;
-    Mutex_UnlockGlobal();
+    SNDi_UnlockMutex();
     DC_StoreRange(bank, 0x3c);
     DC_StoreRange(waveArc, 0x3c);
 }
@@ -51,7 +51,7 @@ void SND_DestroyBank(SndBank *bank) {
     SndWaveArcLink *link;
     SndWaveArcLink *next;
 
-    Mutex_LockGlobal();
+    SNDi_LockMutex();
     for (i = 0; i < 4; i++) {
         waveArc = bank->waveArcLink[i].waveArc;
         if (waveArc == NULL) {
@@ -73,7 +73,7 @@ void SND_DestroyBank(SndBank *bank) {
             DC_StoreRange(link, 8);
         }
     }
-    Mutex_UnlockGlobal();
+    SNDi_UnlockMutex();
 }
 
 // SND_DestroyWaveArc(waveArc) (0x0201bbe0): detaches every bank slot that uses the archive.
@@ -81,7 +81,7 @@ void SND_DestroyWaveArc(SndWaveArc *waveArc) {
     SndWaveArcLink *link;
     SndWaveArcLink *next;
 
-    Mutex_LockGlobal();
+    SNDi_LockMutex();
     link = waveArc->topLink;
     if (link != NULL) {
         do {
@@ -92,5 +92,5 @@ void SND_DestroyWaveArc(SndWaveArc *waveArc) {
             link = next;
         } while (link != NULL);
     }
-    Mutex_UnlockGlobal();
+    SNDi_UnlockMutex();
 }

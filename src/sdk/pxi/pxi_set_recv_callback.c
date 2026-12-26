@@ -9,7 +9,7 @@ void PXI_SetFifoRecvCallback(u32 tag, PxiFifoCallbackFn callback) {
     u32 irq = OS_DisableInterrupts();
     PxiSharedWork *work = PXI_SHARED_WORK;
 
-    data_02129cd0[tag] = callback;
+    FifoRecvCallbackTable[tag] = callback;
     if (callback != 0) {
         work->callbackMask[0] = work->callbackMask[0] | (1 << tag);
     } else {

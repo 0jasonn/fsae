@@ -4,7 +4,7 @@
 #include "sdk/os/os_terminate.h"
 
 
-void func_0201aa78(u32 arg0, u32 data, s32 arg2) {
+void SCFGi_CommonCallback(u32 arg0, u32 data, s32 arg2) {
     u32 rawMode = data & 0x3f00000;
     u32 rawIndex = data & 0xf0000;
     rawMode >>= 20;
@@ -15,7 +15,7 @@ void func_0201aa78(u32 arg0, u32 data, s32 arg2) {
 
     switch (mode) {
     case 1: {
-        u32 *state = data_02129d78;
+        u32 *state = SCFGi_Work;
         u64 accumulated = *(u64 *)(state + 1);
         accumulated |= (u64)payload << (index * 16);
         *(u64 *)(state + 1) = accumulated;
@@ -28,11 +28,11 @@ void func_0201aa78(u32 arg0, u32 data, s32 arg2) {
             ((void (*)(u64, void *))state[4])(*(u64 *)(state + 1), (void *)state[5]);
             state[4] = 0;
         }
-        data_02129d78[0] = 0;
+        SCFGi_Work[0] = 0;
         return;
     }
     case 2: {
-        u32 *state = data_02129d78;
+        u32 *state = SCFGi_Work;
         u64 callbackValue;
         // The ROM writes only this halfword, then forwards the full 64-bit stack slot.
         *(u16 *)&callbackValue = payload;
@@ -41,7 +41,7 @@ void func_0201aa78(u32 arg0, u32 data, s32 arg2) {
             callback(callbackValue, (void *)state[5]);
             state[4] = 0;
         }
-        data_02129d78[0] = 0;
+        SCFGi_Work[0] = 0;
         return;
     }
     default:

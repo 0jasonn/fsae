@@ -9,7 +9,7 @@ s32 RTCEXi_CommonCallback(void) {
     s32 status;
     u8 *shared;
 
-    work = Engine_GetBlockD54();
+    work = RTCi_GetSysWork();
     status = 0;
     switch (work[5]) {
     case 0x10:

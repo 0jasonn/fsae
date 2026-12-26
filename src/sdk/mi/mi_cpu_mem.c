@@ -11,7 +11,7 @@ void MI_HBlankDmaCopy16(u32 dmaNo, const void *src, void *dest, u32 size) {
         return;
     }
     MI_WaitDma(dmaNo);
-    func_01ff8020(dmaNo, (u32)src, (u32)dest, (size >> 1) | 0x92600000, 0);
+    MIi_DmaSetParameters(dmaNo, (u32)src, (u32)dest, (size >> 1) | 0x92600000, 0);
 }
 
 asm void MIi_CpuClear16(register u16 data, register void *dest, register u32 size) {
@@ -35,7 +35,7 @@ L1:
     bx lr
 }
 
-asm void OSi_CpuClear32(register u32 data, register void *dest, register u32 size) {
+asm void MIi_CpuClear32(register u32 data, register void *dest, register u32 size) {
     add ip, r1, r2
 L1:
     cmp r1, ip

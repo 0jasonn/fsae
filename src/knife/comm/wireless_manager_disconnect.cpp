@@ -21,7 +21,7 @@ BOOL Knife_Comm_WirelessManager_disconnect(void *self) {
         return FALSE;
     }
     wm->state = 0xc;
-    wm->timer = 0;
+    wm->stateStep = 0;
     wm->callPending = 1;
     return TRUE;
 }

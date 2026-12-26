@@ -21,15 +21,15 @@ void FATFSi_NotifyRequestCompletion(FatfsRequest *request) {
     irqState = OS_DisableInterrupts();
     DC_InvalidateRange(request, 0x800);
     handled = 0;
-    data_021277e0.lastResult = request->result;
-    for (waiter = data_021277e0.waiters; waiter != NULL; waiter = waiter->next) {
+    FATFSi_Work.lastResult = request->result;
+    for (waiter = FATFSi_Work.waiters; waiter != NULL; waiter = waiter->next) {
         if (waiter->request == request) {
             waiter->request = NULL;
             waiter->result = request->result;
             break;
         }
     }
-    for (link = &data_021277e0.registered; *link != NULL; link = &(*link)->nextRegistered) {
+    for (link = &FATFSi_Work.registered; *link != NULL; link = &(*link)->nextRegistered) {
         node = *link;
         if (node == request) {
             *link = node->nextRegistered;
@@ -41,12 +41,12 @@ void FATFSi_NotifyRequestCompletion(FatfsRequest *request) {
         }
     }
     if (handled == 0) {
-        for (plink = &data_021277e0.pending; *plink != NULL; plink = &(*plink)->next) {
+        for (plink = &FATFSi_Work.pending; *plink != NULL; plink = &(*plink)->next) {
         }
         *plink = request;
         request->next = NULL;
-        if (request == data_021277e0.commandBuffer) {
-            OS_WakeupThread(&data_021277e0.wakeQueue);
+        if (request == FATFSi_Work.commandBuffer) {
+            OS_WakeupThread(&FATFSi_Work.wakeQueue);
         }
     }
     OS_RestoreInterrupts(irqState);

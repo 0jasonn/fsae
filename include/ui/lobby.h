@@ -38,7 +38,7 @@ typedef struct LobbyState {
     u8 *objects;              // 0x34: UI objects of the lobby (+0x58, +0x108 and +0x160 are used by update_colcancel_req_wait)
     s8 objectCount;           // 0x38: number of objects updated per frame
     s8 step;                // 0x39: stage mode, switched on by update_change_stage
-    s8 isParent;              // 0x3a: nonzero when the device is the wireless parent
+    s8 localPlayerIndex;       // 0x3a: 0 on the wireless parent
     s8 playerCount;           // 0x3b: number of players in the group
     u8 objInfo[0x9c - 0x3c];
     u16 taskRequest;               // 0x9c: set to 0x8007 by update_change_filesel

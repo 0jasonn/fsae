@@ -15,7 +15,7 @@ FatfsRequest *FATFSi_AllocateCommandBuffer(u32 command) {
     request = NULL;
     irqState = OS_DisableInterrupts();
     thread = FATFSi_GetThreadHandle();
-    for (candidate = data_021277e0.registered; candidate != NULL; candidate = candidate->nextRegistered) {
+    for (candidate = FATFSi_Work.registered; candidate != NULL; candidate = candidate->nextRegistered) {
         if (candidate->threadHandle == thread) {
             candidate->threadHandle = 0;
             request = candidate;
@@ -25,13 +25,13 @@ FatfsRequest *FATFSi_AllocateCommandBuffer(u32 command) {
     }
     OS_RestoreInterrupts(irqState);
     if (request == NULL) {
-        OS_LockMutexFromWToR(&data_021277e0.mutex);
-        request = data_021277e0.commandBuffer;
+        OS_LockMutex(&FATFSi_Work.mutex);
+        request = FATFSi_Work.commandBuffer;
         request->flags = 0;
     }
     irqStateWaiters = OS_DisableInterrupts();
     thread = FATFSi_GetThreadHandle();
-    for (waiter = data_021277e0.waiters; waiter != NULL; waiter = waiter->next) {
+    for (waiter = FATFSi_Work.waiters; waiter != NULL; waiter = waiter->next) {
         if (waiter->thread == thread) {
             waiter->request = request;
             break;

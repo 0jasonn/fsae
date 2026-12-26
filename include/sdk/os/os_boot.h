@@ -11,10 +11,10 @@ u32 OS_GetBootType(void);
 void *OS_GetBootInfo(void);
 s32 OS_IsAvailableWireless(void);    // src/sdk/os/os_runon_checks.c, a thunk out of the ARM9 image
 s32 OS_IsForceDisableWireless(void); // same file and kind
-s32 func_0218a5fc(void);
-s32 func_0218a5d4(void);
-s32 func_0218a570(void);
-u32 OSi_InitCommon(u32 a, u32 b, u32 c, u32 d);
+s32 OSi_IsForceDisableWireless_arm9i(void);
+s32 OSi_IsAvailableWireless_arm9i(void);
+s32 OSi_EnterNDmaCallback_arm9i(void);
+void OSi_InitCommon(void);
 #ifdef __cplusplus
 }
 #endif

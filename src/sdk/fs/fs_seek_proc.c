@@ -9,7 +9,7 @@
 s32 FSi_SeekFileIfProc(FSFile *file, s32 offset, s32 origin) {
     s32 result;
 
-    if (file->arc->vtbl == &data_020c90fc) {
+    if (file->arc->vtbl == &fsRomArchiveInterface) {
         result = FSi_ROMFAT_SeekFile(file->arc, file, &offset, origin);
         file->error = result;
         file->arc->lastResult = result;

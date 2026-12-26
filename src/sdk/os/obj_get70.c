@@ -1,9 +1,5 @@
-#include "global.h"
-#include "types.h"
+#include "sdk/os/os_thread.h"
 
-u32 Obj_GetField70(void *obj);
-
-// Returns the word at +0x70 of the object.
-u32 Obj_GetField70(void *obj) {
-    return *(u32 *)((u8 *)obj + 0x70);
+u32 OS_GetThreadPriority(const OsThread *thread) {
+    return thread->priority;
 }

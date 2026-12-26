@@ -9,7 +9,7 @@ extern "C" {
 #endif
 void MIi_CpuClear16(u16 data, void *dest, u32 size);
 void MIi_CpuCopy16(const void *src, void *dest, u32 size);
-void OSi_CpuClear32(u32 data, void *dest, u32 size); // MIi_CpuClear32
+void MIi_CpuClear32(u32 data, void *dest, u32 size); // MIi_CpuClear32
 void MIi_CpuCopy32(const void *src, void *dest, u32 size);
 void MIi_CpuClearFast(u32 data, void *dest, u32 size);
 void MIi_CpuCopyFast(const void *src, void *dest, u32 size);

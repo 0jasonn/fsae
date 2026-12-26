@@ -13,14 +13,14 @@
 void OSi_IrqCallback(u32 channel) {
     void (*callback)(void *);
     u32 irqBit;
-    irqBit = 1 << data_020dfb84[channel];
-    callback = irqFunctionTable[channel].callback;
-    irqFunctionTable[channel].callback = NULL;
+    irqBit = 1 << OSi_IrqCallbackBitTable[channel];
+    callback = OSi_IrqCallbackInfo[channel].callback;
+    OSi_IrqCallbackInfo[channel].callback = NULL;
     if (callback != NULL) {
-        callback(irqFunctionTable[channel].argument);
+        callback(OSi_IrqCallbackInfo[channel].argument);
     }
     OS_IRQ_CHECK_FLAG |= irqBit;
-    if (irqFunctionTable[channel].enable == 0) {
+    if (OSi_IrqCallbackInfo[channel].enable == 0) {
         OS_DisableIrqMask(irqBit);
     }
 }
@@ -79,12 +79,12 @@ void OSi_IrqNDma3(void) {
 
 // Clears the thread queue that OS_WaitIrq sleeps on.
 void OS_InitIrqTable(void) {
-    data_02fe00a0.tail = NULL;
-    data_02fe00a0.head = NULL;
+    OSi_IrqThreadQueue.tail = NULL;
+    OSi_IrqThreadQueue.head = NULL;
 }
 
 // Registers function as the handler for every interrupt source in mask. DMA (bits 8-11), NDMA (28-31) and timer (3-6)
-// sources go to the callback table entries 0-3, 4-7 and 8-11; the others to irqCallbackInfo.
+// sources go to the callback table entries 0-3, 4-7 and 8-11; the others to OS_IRQTable.
 void OS_SetIrqFunction(u32 mask, void (*function)(void)) {
     s32 bit;
     s32 index;
@@ -95,15 +95,15 @@ void OS_SetIrqFunction(u32 mask, void (*function)(void)) {
             entry = NULL;
             if (bit >= 8 && bit <= 11) {
                 index = bit - 8;
-                entry = &irqFunctionTable[index];
+                entry = &OSi_IrqCallbackInfo[index];
             } else if (bit >= 28 && bit <= 31) {
                 index = bit - 24;
-                entry = &irqFunctionTable[index];
+                entry = &OSi_IrqCallbackInfo[index];
             } else if (bit >= 3 && bit <= 6) {
                 index = bit + 5;
-                entry = &irqFunctionTable[index];
+                entry = &OSi_IrqCallbackInfo[index];
             } else {
-                irqCallbackInfo[bit] = function;
+                OS_IRQTable[bit] = function;
             }
             if (entry != NULL) {
                 entry->argument = NULL;
@@ -118,9 +118,9 @@ void OS_SetIrqFunction(u32 mask, void (*function)(void)) {
 // Installs callback for a DMA channel's interrupt and enables it; entry->enable remembers whether it was enabled before.
 void OSi_EnterDmaCallback(u32 channel, void (*callback)(void *), void *argument) {
     u32 bit = 1 << (channel + 8);
-    irqFunctionTable[channel].callback = callback;
-    irqFunctionTable[channel].argument = argument;
-    irqFunctionTable[channel].enable = OS_EnableIrqMask(bit) & bit;
+    OSi_IrqCallbackInfo[channel].callback = callback;
+    OSi_IrqCallbackInfo[channel].argument = argument;
+    OSi_IrqCallbackInfo[channel].enable = OS_EnableIrqMask(bit) & bit;
 }
 
 // Master interrupt enable (IME, +0x208), interrupt enable (IE, +0x210) and request flags (IF, +0x214) as one block.

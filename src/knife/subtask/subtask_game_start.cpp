@@ -41,8 +41,8 @@ void subTask_game_start_init_vram(s32 mode) {
     subTaskSetBG1Offset_reset();
     subTaskSetBG2Offset_reset();
     GXS_SetGraphicsMode(0);
-    Vram_SetBankGroupA(4);
-    Vram_SetBankGroupB(0x80);
+    GX_SetBankForSubBG(4);
+    GX_SetBankForSubBGExtPltt(0x80);
     *(volatile u16 *)0x0400100e = (*(volatile u16 *)0x0400100e & 0x43) | 0x1090;
     *(volatile u16 *)0x0400100c = (*(volatile u16 *)0x0400100c & 0x43) | 0x5100;
     *(volatile u16 *)0x0400100a = (*(volatile u16 *)0x0400100a & 0x43) | 0x5300;
@@ -195,7 +195,7 @@ void subTask_game_start(void) {
     u32 i;
     UIPos2 slidePos;
 
-    if (Field_GetSigned5((u16 *)0x0400106c) == -1) {
+    if (GXx_GetMasterBrightness_((u16 *)0x0400106c) == -1) {
         if ((screenResources.gameStartScrollY = 0) == 0) {
             *(u32 *)0x04001000 = (*(u32 *)0x04001000 & ~0x1f00) | 0x1900;
             screenResources.blendPlane1 = 0x10;
@@ -203,7 +203,7 @@ void subTask_game_start(void) {
             screenResources.blendEv1 = WORK->phase;
             screenResources.blendEv2 = 0x1f;
         }
-    } else if (Field_GetSigned5((u16 *)0x0400106c) >= 0) {
+    } else if (GXx_GetMasterBrightness_((u16 *)0x0400106c) >= 0) {
         if (WORK->phase < 0x1f) {
             if (WORK->frameCount > 0x78 || taskSubStep >= 3) {
                 WORK->phase += 1;

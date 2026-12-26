@@ -2,20 +2,20 @@
 #include "types.h"
 #include "sdk/os/device_flags_api.h"
 
-// Device flags at data_020dfb9c (+4): -1 until the first query.
+// Device flags at OSi_ConsoleTypeCache (+4): -1 until the first query.
 typedef struct DeviceFlags {
     u32 unk_00;
     u32 flags;
 } DeviceFlags;
 
-extern DeviceFlags data_020dfb9c;
+extern DeviceFlags OSi_ConsoleTypeCache;
 
-// Device_InitFlags() (0x02017f64): on the first call sets the flags to 0x1800004 and ors in the detected device type;
+// OS_GetConsoleType() (0x02017f64): on the first call sets the flags to 0x1800004 and ors in the detected device type;
 // returns the flags.
-u32 Device_InitFlags(void) {
-    if (data_020dfb9c.flags != 0xffffffff) {
-        return data_020dfb9c.flags;
+u32 OS_GetConsoleType(void) {
+    if (OSi_ConsoleTypeCache.flags != 0xffffffff) {
+        return OSi_ConsoleTypeCache.flags;
     }
-    data_020dfb9c.flags = 0x1800004;
-    return data_020dfb9c.flags |= OSi_DetectDeviceType();
+    OSi_ConsoleTypeCache.flags = 0x1800004;
+    return OSi_ConsoleTypeCache.flags |= OSi_DetectDeviceType();
 }

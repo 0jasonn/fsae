@@ -85,7 +85,7 @@ int main(void) {
         if (GetTwlState().shutdownState == 1) {
             if (++GetTwlState().shutdownCounter >= 2) GetTwlState().shutdownState = 4;
         }
-        if (GetTwlState().shutdownState == 4) func_0218a7b8();
+        if (GetTwlState().shutdownState == 4) PM_ReadyToExit();
         OS_WaitVBlankIntr();
         ((Knife::PowerManager *)Knife_GetPowerManager())->update();
         Knife_Comm_WirelessManager_update(manager);

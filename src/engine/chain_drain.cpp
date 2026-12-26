@@ -3,9 +3,9 @@
 #include "global.h"
 #include "types.h"
 
-// Chain_Drain() (0x0200c500): takes the entries off the chain at __global_destructor_chain one by one, unlinking each before its
+// __destroy_global_chain() (0x0200c500): takes the entries off the chain at __global_destructor_chain one by one, unlinking each before its
 // callback is called with (arg, -1).
-void Chain_Drain(void) {
+void __destroy_global_chain(void) {
     ChainNode *node;
     void (*callback)(void *, s32);
 

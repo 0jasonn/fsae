@@ -8,8 +8,8 @@
 typedef s32 (*StdConvertCallback)(void *output, s32 *outputLength, const void *input, s32 *remaining);
 
 // Conversion tables the converters read through (set up by the SDK start-up code).
-extern u32 data_020dfbec;               // address of the UTF-16 to Shift-JIS table
-extern u32 data_020dfbf0;               // address of the Shift-JIS (two byte characters) to UTF-16 table
+extern u32 stdUnicodeToSjisTable;               // address of the UTF-16 to Shift-JIS table
+extern u32 stdSjisToUnicodeTable;               // address of the Shift-JIS (two byte characters) to UTF-16 table
 
 #ifdef __cplusplus
 extern "C" {

@@ -7,12 +7,12 @@
 
 
 // The pair buffer is re-read from the block at every use (the original keeps no local copy of the pointer).
-#define PAIR_BUF ((u8 *)data_02129cac.pair)
+#define PAIR_BUF ((u8 *)OSi_DeliverArgState.pair)
 
-// Pair_Restore() (0x02019c0c): copies the saved 0x300-byte buffer from main RAM back into the pair buffer and
+// OS_DecodeDeliverArg() (0x02019c0c): copies the saved 0x300-byte buffer from main RAM back into the pair buffer and
 // checks its CRC. A matching CRC enables the pair (flags = 1) and clears bit 0 of the kind byte; otherwise the buffer
 // is cleared and the main arena is disabled.
-s32 Pair_Restore(void) {
+s32 OS_DecodeDeliverArg(void) {
     u16 savedCrc;
 
     if (OS_IsValidDeliverArg() == 0) {
@@ -27,10 +27,10 @@ s32 Pair_Restore(void) {
     *(u16 *)(PAIR_BUF + 0x10) = GetCRC16(0xffff, PAIR_BUF, 0x300);
     if (savedCrc != *(u16 *)(PAIR_BUF + 0x10)) {
         MI_CpuFill8(PAIR_BUF, 0, 0x300);
-        OS_DisableMainExArena();
+        OS_SetDeliverArgStateInvalid();
         return 0;
     }
     PAIR_BUF[9] &= 0xfe;
-    data_02129cac.flags = 1;
+    OSi_DeliverArgState.flags = 1;
     return 0;
 }

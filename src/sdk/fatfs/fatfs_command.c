@@ -177,7 +177,7 @@ s32 FATFS_FormatSpecial(const char *name) {
 
     request = FATFSi_AllocateCommandBuffer(0x1e);
     OS_GetLowEntropyData(seed);
-    func_0200dea0(seed, seed, sizeof(seed));
+    SVC_CalcSHA1(seed, seed, sizeof(seed));
     FATFSi_CopyString(request->arg.format.name, name, FATFS_PATH_CHARS);
     MI_CpuCopy(seed, request->arg.format.seed, 8);
     Fatfs_SendToPxi(request);

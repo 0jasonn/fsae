@@ -8,7 +8,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-u32 Stub_ReturnOne(void);
+u32 OS_IsRunOnTwl(void);
 #ifdef __cplusplus
 }
 #endif

@@ -17,7 +17,7 @@ void FATFSi_WaitForRequest(FatfsRequest *request) {
     waiting = 1;
     while (waiting != 0) {
         irqState = OS_DisableInterrupts();
-        for (link = &data_021277e0.pending; *link != NULL; link = &(*link)->next) {
+        for (link = &FATFSi_Work.pending; *link != NULL; link = &(*link)->next) {
             if (*link == request) {
                 waiting = 0;
                 *link = (*link)->next;
@@ -30,7 +30,7 @@ void FATFSi_WaitForRequest(FatfsRequest *request) {
                 PXIi_HandlerRecvFifoNotEmpty();
                 WaitByLoop(10000);
             } else {
-                Os_LinkThreadAndFlush(&data_021277e0.wakeQueue);
+                OS_SleepThread(&FATFSi_Work.wakeQueue);
             }
         }
         OS_RestoreInterrupts(irqState);

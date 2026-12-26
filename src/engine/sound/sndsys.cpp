@@ -36,8 +36,8 @@ void SndSys_Init(void) {
     sndSysState.onExitAArg = 0;
     sndSysState.onExitB = (void *)Menu_ForwardBf40c;
     sndSysState.onExitBArg = 0;
-    PM_PrependPostExitCallback(sndPreSleepCallbackInfo);
-    PM_AppendPostExitCallback(sndPostSleepCallbackInfo);
+    PM_PrependPreSleepCallback(sndPreSleepCallbackInfo);
+    PM_AppendPostSleepCallback(sndPostSleepCallbackInfo);
     SndChannel_Reset();
     SndSys_ClearWords();
     SndVoice_InitAll();

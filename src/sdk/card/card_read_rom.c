@@ -10,7 +10,7 @@ void CARDi_ReadRom(u32 dmaNo, u32 source, void *destination, u32 length, void (*
                    s32 async) {
     CardTaskWork *work = &cardi_common;
 
-    CARDi_GetWork();
+    CARD_CheckEnabled();
     if ((CARDi_GetAccessLevel() & 4) == 0) {
         OS_Terminate();
     }
@@ -20,31 +20,31 @@ void CARDi_ReadRom(u32 dmaNo, u32 source, void *destination, u32 length, void (*
     if (work->dmaChannel <= 3) {
         work->dma->stop(work->dmaChannel);
     }
-    work->romAddress = source + data_0217e004.romBase;
+    work->romAddress = source + cardRomState.romBase;
     work->destination = destination;
     work->transferSize = length;
-    data_0217e004.task.completion = (void (*)(u32))CARDi_DmaReadDone;
-    data_0217e004.task.completionValue = 0;
-    data_0217e004.task.page = work->romAddress;
-    data_0217e004.task.destination = destination;
-    data_0217e004.task.remaining = length;
-    data_0217e004.task.unk_18 = 0;
-    if (data_0217e004.readFunction == CARDi_ReadRomWithCPU &&
-        CARDi_IsRomDmaAvailable(work->dmaChannel, destination, data_0217e004.task.page, length)) {
+    cardRomState.task.completion = (void (*)(u32))CARDi_DmaReadDone;
+    cardRomState.task.completionValue = 0;
+    cardRomState.task.page = work->romAddress;
+    cardRomState.task.destination = destination;
+    cardRomState.task.remaining = length;
+    cardRomState.task.unk_18 = 0;
+    if (cardRomState.readFunction == CARDi_ReadRomWithCPU &&
+        CARDi_IsRomDmaAvailable(work->dmaChannel, destination, cardRomState.task.page, length)) {
         u32 interrupts = OS_DisableInterrupts();
-        if (data_0217e004.useICache != 0) {
+        if (cardRomState.useICache != 0) {
             CARDi_ICInvalidateSmart(work->destination, work->transferSize, work->icInvalidateThreshold);
         }
-        if (data_0212498c.unk_00 != 0) {
+        if (cardRomCacheState.invalidateDCache != 0) {
             CARDi_DCInvalidateSmart(work->destination, work->transferSize, work->dcInvalidateThreshold);
         }
         OS_RestoreInterrupts(interrupts);
-        CARDi_ReadRomWithDMA(&data_0217e004.task);
+        CARDi_ReadRomWithDMA(&cardRomState.task);
         if (!async) {
             CARDi_WaitAsyncThunk();
         }
     } else {
-        if (data_0217e004.useICache != 0) {
+        if (cardRomState.useICache != 0) {
             CARDi_ICInvalidateSmart(work->destination, work->transferSize, work->icInvalidateThreshold);
         }
         CARDi_ExecuteOldTypeTask((void (*)(void *))CARDi_ReadRomSyncCore, async);

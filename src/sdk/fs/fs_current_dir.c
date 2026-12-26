@@ -15,7 +15,7 @@ FSArchive *FS_FindArchive(const char *name, s32 length) {
     s32 mounted;
 
     irqState = OS_DisableInterrupts();
-    for (arc = data_02128924.archiveList; arc != NULL; arc = arc->next) {
+    for (arc = fsArchiveState.archiveList; arc != NULL; arc = arc->next) {
         mounted = (arc->flag & FS_ARCHIVE_FLAG_MOUNTED) != 0 ? 1 : 0;
         if (mounted != 0) {
             archiveName = FS_GetArchiveName(arc);
@@ -33,7 +33,7 @@ s32 FS_GetArchiveResultCode(const char *path) {
     FSArchive *arc;
 
     irqState = OS_DisableInterrupts();
-    arc = data_02128924.archiveList;
+    arc = fsArchiveState.archiveList;
     while (arc != NULL && arc != (FSArchive *)path) {
         arc = arc->next;
     }
@@ -59,11 +59,11 @@ s32 FS_SetCurrentDirectory(const char *path) {
     resolved = 0;
     arc = FSi_ResolvePath(path, &resolved, buffer);
     if (arc != NULL) {
-        data_02128924.currentArchive = arc;
-        data_02128924.currentDirectory = 0;
-        data_02128924.unk_0a = 0;
-        data_02128924.unk_0c = 0;
-        STD_CopyLString(data_02128a34, (const char *)buffer, FS_PATH_LENGTH);
+        fsArchiveState.currentArchive = arc;
+        fsArchiveState.currentDirectory = 0;
+        fsArchiveState.currentDirectoryIndex = 0;
+        fsArchiveState.currentDirectoryPosition = 0;
+        STD_CopyLString(fsCurrentDirectoryPath, (const char *)buffer, FS_PATH_LENGTH);
         if (arc->vtbl->command[4] != NULL) {
             FS_InitFile(&file);
             file.arc = arc;
@@ -72,8 +72,8 @@ s32 FS_SetCurrentDirectory(const char *path) {
             args.buffer = buffer;
             args.flag = 1;
             if (FSi_SendCommand(&file, 4, 1) != 0) {
-                data_02128924.currentDirectory = args.directory;
-                STD_CopyLString(data_02128a34, (const char *)buffer, FS_PATH_LENGTH);
+                fsArchiveState.currentDirectory = args.directory;
+                STD_CopyLString(fsCurrentDirectoryPath, (const char *)buffer, FS_PATH_LENGTH);
             }
         }
         result = 1;

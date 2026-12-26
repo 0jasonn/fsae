@@ -56,7 +56,7 @@ s32 FS_SuspendArchive(FSArchive *arc) {
             arc->flag |= FS_ARCHIVE_FLAG_SUSPENDING;
             irqState2 = OS_DisableInterrupts();
             while ((arc->flag & FS_ARCHIVE_FLAG_SUSPENDING) != 0) {
-                Os_LinkThreadAndFlush(&arc->queue);
+                OS_SleepThread(&arc->queue);
             }
             OS_RestoreInterrupts(irqState2);
         }
@@ -129,7 +129,7 @@ s32 FS_WaitAsync(FSFile *file) {
     } else {
         irqState = OS_DisableInterrupts();
         while ((file->stat & FS_FILE_STAT_BUSY) != 0) {
-            Os_LinkThreadAndFlush(&file->queue);
+            OS_SleepThread(&file->queue);
         }
         OS_RestoreInterrupts(irqState);
     }

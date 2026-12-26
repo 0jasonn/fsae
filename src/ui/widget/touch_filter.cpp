@@ -7,8 +7,8 @@
 // Touch state filter of the menu (menu + 0x3a6): the auto-sampling ring buffer of nine samples, the debounce counters and the last valid point
 typedef struct TouchFilter {
     /* 00 */ TpSample samples[9];
-    /* 48 */ u8 releaseCount;   // consecutive samples without touch (saturates at 3)
-    /* 49 */ u8 touchCount;     // consecutive samples with touch (saturates at 3)
+    /* 48 */ u8 touchCount;     // consecutive samples with touch (saturates at 3)
+    /* 49 */ u8 releaseCount;   // consecutive samples without touch (saturates at 3)
     /* 4a */ u8 touching;       // debounced touch state
     /* 4b */ u8 unk_4b;
     /* 4c */ u16 lastX;
@@ -42,19 +42,19 @@ u8 Touch_UpdateFilter(void *obj, MenuEvent *event) {
             index += 9;
         }
         if (filter->samples[index].touch == 0) {
-            filter->releaseCount = 0;
-            if (filter->touchCount < 3) {
-                filter->touchCount++;
-            }
-            if (filter->touchCount >= 3) {
-                filter->touching = 0;
-            }
-        } else {
             filter->touchCount = 0;
             if (filter->releaseCount < 3) {
                 filter->releaseCount++;
             }
             if (filter->releaseCount >= 3) {
+                filter->touching = 0;
+            }
+        } else {
+            filter->releaseCount = 0;
+            if (filter->touchCount < 3) {
+                filter->touchCount++;
+            }
+            if (filter->touchCount >= 3) {
                 filter->touching = 1;
             }
             if (filter->touching != 0) {

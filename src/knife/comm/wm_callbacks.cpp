@@ -17,9 +17,9 @@ void Knife_Comm_WirelessManager_callback_WM_EnableStep(void *result) {
         return;
     }
     if (((WmCallbackHead *)result)->errCode == 0) {
-        wm->timer = wm->timer + 1;
+        wm->stateStep = wm->stateStep + 1;
     } else {
-        wm->timer = 5;
+        wm->stateStep = 5;
     }
 }
 
@@ -32,9 +32,9 @@ void Knife_Comm_WirelessManager_callback_WM_ResetStep(void *result) {
         return;
     }
     if (((WmCallbackHead *)result)->errCode == 0) {
-        wm->timer = wm->timer + 1;
+        wm->stateStep = wm->stateStep + 1;
     } else {
-        wm->timer = -999;
+        wm->stateStep = -999;
     }
 }
 
@@ -50,11 +50,11 @@ void Knife_Comm_WirelessManager_callback_WM_Enable(void *result) {
     if (((WmCallbackHead *)result)->errCode == 0) {
         wm->channelMask = WM_GetAllowedChannel();
         if (wm->channelMask == 0) {
-            wm->timer = 5;
+            wm->stateStep = 5;
         }
-        wm->timer = wm->timer + 1;
+        wm->stateStep = wm->stateStep + 1;
     } else {
-        wm->timer = 5;
+        wm->stateStep = 5;
     }
 }
 
@@ -68,9 +68,9 @@ void Knife_Comm_WirelessManager_callback_WM_PowerOffStep(void *result) {
         return;
     }
     if (((WmCallbackHead *)result)->errCode == 0) {
-        wm->timer = wm->timer + 1;
+        wm->stateStep = wm->stateStep + 1;
     } else {
-        wm->timer = -999;
+        wm->stateStep = -999;
     }
 }
 
@@ -86,20 +86,20 @@ void Knife_Comm_WirelessManager_callback_WM_Reset(void *result) {
     switch (errCode) {
     case 0:
         if (wm->state == 13) {
-            wm->timer = 9999;
+            wm->stateStep = 9999;
             return;
         }
-        wm->timer = wm->timer + 1;
+        wm->stateStep = wm->stateStep + 1;
         return;
     case 1:
-        wm->timer = -999;
+        wm->stateStep = -999;
         return;
     case 8:
-        wm->timer = -1000;
+        wm->stateStep = -1000;
         return;
     default:
         OS_Terminate();
-        wm->timer = -999;
+        wm->stateStep = -999;
         return;
     }
 }
@@ -130,11 +130,11 @@ void Knife_Comm_WirelessManager_callback_WM_StartScanEx(void *result) {
         return;
     }
     if (scan->errCode == 1) {
-        wm->timer = -999;
+        wm->stateStep = -999;
         return;
     }
     if (scan->scanState == 4) {
-        wm->timer = wm->timer + 1;
+        wm->stateStep = wm->stateStep + 1;
         return;
     }
     if (scan->scanState != 5) {
@@ -144,5 +144,5 @@ void Knife_Comm_WirelessManager_callback_WM_StartScanEx(void *result) {
     for (i = 0; i < count; i++) {
         Knife_Comm_WirelessManager_appendScanResult(wm, scan->bssDesc[i], scan->linkLevel[i]);
     }
-    wm->timer = wm->timer + 1;
+    wm->stateStep = wm->stateStep + 1;
 }

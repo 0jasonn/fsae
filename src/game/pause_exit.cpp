@@ -17,7 +17,7 @@
 // Entity_DispatchByUnk09, LinkControl, Entity_InitSpriteColor, KobitoDemo.
 
 // pause_exit (0x0205420c): waits for the exit choice of the pause dialog. CommJoyCheck of the three keys (0xd0, 0xe0,
-// 0x70) selects option 1, 2 or 3 in pauseState.option; when the delay (pauseState.mode) runs out the chosen option
+// 0x70) selects option 1, 2 or 3 in pauseState.option; when the delay (pauseState.delayTimer) runs out the chosen option
 // plays its sound and starts a white-out (1, 2) or fade-out (3) and advances the pause phase by the option number. Without a
 // choice the pause request is cleared.
 void pause_exit(void) {
@@ -32,7 +32,7 @@ void pause_exit(void) {
         pauseState.option = 3;
     }
     keyDisable();
-    if (--pauseState.mode != 0) {
+    if (--pauseState.delayTimer != 0) {
         return;
     }
     if (pauseState.option != 0) {
@@ -41,22 +41,22 @@ void pause_exit(void) {
             fadeSpeed = 8;
             FadeSet(3, fadeSpeed);
             eff_white_out_init(fadeSpeed + 0x880);
-            pauseState.count += 1;
+            pauseState.phase += 1;
         } else if (pauseState.option == 2) {
             fadeSpeed = 8;
             FadeSet(3, fadeSpeed);
             eff_white_out_init(fadeSpeed + 0x880);
-            pauseState.count += 2;
+            pauseState.phase += 2;
         } else if (pauseState.option == 3) {
             fadeSpeed = 8;
             FadeSet(1, fadeSpeed);
             eff_fade_out_init(fadeSpeed + 0x880);
-            pauseState.count += 3;
+            pauseState.phase += 3;
         }
     } else {
         frameCounter.pauseRequest = 0;
-        pauseState.count = 0;
-        pauseState.resetFlag = 0;
+        pauseState.phase = 0;
+        pauseState.confirmLevel = 0;
     }
 }
 

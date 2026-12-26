@@ -5,7 +5,7 @@
 // Compiler-runtime 32-bit divide helpers (r0 / r1: quotient in r0, remainder in r1), hand-written assembly in the
 // original: the ROM jumps into an unrolled adcs/sublo shift-subtract ladder with `add pc, pc, r2, lsl #2`, which mwcc
 // cannot produce from C. _s32_div_f works on the absolute values and fixes the signs at the end (quotient sign in
-// bit 31 of ip, remainder sign in bit 0); _u32_div_f is the unsigned version (its second instruction, func_0200db5c,
+// bit 31 of ip, remainder sign in bit 0); _u32_div_f is the unsigned version (its second instruction, _u32_div_not_0_f,
 // is the entry _ll_udiv uses once the divisor is known to be non-zero).
 asm s32 _s32_div_f(s32 a, s32 b) {
     nofralloc

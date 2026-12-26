@@ -11,7 +11,7 @@ typedef struct SndAlarmSlot {
     u8 id;                      // 0x08
 } SndAlarmSlot;
 
-extern SndAlarmSlot data_0212b880[8];
+extern SndAlarmSlot sndAlarmSlots[8];
 
 #ifdef __cplusplus
 extern "C" {

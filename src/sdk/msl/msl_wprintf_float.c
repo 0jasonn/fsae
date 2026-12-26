@@ -40,16 +40,16 @@ u16 *wfloat2str(f64 num, u16 *end, WPrintFormat format) {
         if (num < 0.0) {
             p = (u8 *)(end - 5);
             if (MSL_ISWUPPER(format.conversionChar)) {
-                Str_CopyWide((u16 *)p, data_020df974);
+                Str_CopyWide((u16 *)p, mslWideTextNegInfUpper);
             } else {
-                Str_CopyWide((u16 *)p, data_020df980);
+                Str_CopyWide((u16 *)p, mslWideTextNegInfLower);
             }
         } else {
             p = (u8 *)(end - 4);
             if (MSL_ISWUPPER(format.conversionChar)) {
-                Str_CopyWide((u16 *)p, data_020df98c);
+                Str_CopyWide((u16 *)p, mslWideTextInfUpper);
             } else {
-                Str_CopyWide((u16 *)p, data_020df994);
+                Str_CopyWide((u16 *)p, mslWideTextInfLower);
             }
         }
         return (u16 *)p;
@@ -57,16 +57,16 @@ u16 *wfloat2str(f64 num, u16 *end, WPrintFormat format) {
         if (dec.sign) {
             p = (u8 *)(end - 5);
             if (MSL_ISWUPPER(format.conversionChar)) {
-                Str_CopyWide((u16 *)p, data_020df99c);
+                Str_CopyWide((u16 *)p, mslWideTextNegNanUpper);
             } else {
-                Str_CopyWide((u16 *)p, data_020df9a8);
+                Str_CopyWide((u16 *)p, mslWideTextNegNanLower);
             }
         } else {
             p = (u8 *)(end - 4);
             if (MSL_ISWUPPER(format.conversionChar)) {
-                Str_CopyWide((u16 *)p, data_020df9b4);
+                Str_CopyWide((u16 *)p, mslWideTextNanUpper);
             } else {
-                Str_CopyWide((u16 *)p, data_020df9bc);
+                Str_CopyWide((u16 *)p, mslWideTextNanLower);
             }
         }
         return (u16 *)p;

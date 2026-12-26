@@ -8,7 +8,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-u32 Obj_GetField38(void *obj);
+u32 SND_GetWaveDataCount(void *obj);
 #ifdef __cplusplus
 }
 #endif

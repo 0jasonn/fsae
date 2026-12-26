@@ -8,7 +8,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-s32 Pair_Restore(void);
+s32 OS_DecodeDeliverArg(void);
 #ifdef __cplusplus
 }
 #endif

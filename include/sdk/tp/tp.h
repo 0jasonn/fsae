@@ -22,7 +22,7 @@ typedef struct TpSample {
     u16 validity;
 } TpSample;
 
-// Calibration constants derived from TpCalibrateParam (TpWork.calibration; dsd names it data_0212b900).
+// Calibration constants derived from TpCalibrateParam (TpWork.calibration; dsd names it tpCalibration).
 typedef struct TpCalibration {
     s32 x0;       // 0x00
     s32 xDotSize; // 0x04
@@ -32,7 +32,7 @@ typedef struct TpCalibration {
     s32 yScale;   // 0x14
 } TpCalibration;
 
-// Touch panel library state at data_0212b8e4 (0x3c bytes).
+// Touch panel library state at tpState (0x3c bytes).
 typedef struct TpWork {
     u16 initialized;           // 0x00
     u16 pad_02;                // 0x02
@@ -50,9 +50,9 @@ typedef struct TpWork {
     volatile u16 busyFlags;    // 0x3a: bit per request in flight
 } TpWork;
 
-extern TpWork data_0212b8e4;
-// The same bytes as data_0212b8e4.calibration; TP_GetCalibratedPoint pools this address separately.
-extern TpCalibration data_0212b900;
+extern TpWork tpState;
+// The same bytes as tpState.calibration; TP_GetCalibratedPoint pools this address separately.
+extern TpCalibration tpCalibration;
 
 #ifdef __cplusplus
 extern "C" {

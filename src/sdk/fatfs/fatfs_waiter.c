@@ -11,14 +11,14 @@ void FATFS_RegisterResultBuffer(FatfsWaiter *waiter, s32 enable) {
 
     irqState = OS_DisableInterrupts();
     if (enable != 0) {
-        waiter->next = data_021277e0.waiters;
+        waiter->next = FATFSi_Work.waiters;
         waiter->thread = (u32)OSi_ThreadInfo.current;
         waiter->request = NULL;
         waiter->result = 0;
-        data_021277e0.waiters = waiter;
+        FATFSi_Work.waiters = waiter;
     } else {
-        previous = (FatfsWaiter *)&data_021277e0.waiters;
-        for (current = data_021277e0.waiters; current != NULL; current = current->next) {
+        previous = (FatfsWaiter *)&FATFSi_Work.waiters;
+        for (current = FATFSi_Work.waiters; current != NULL; current = current->next) {
             if (current == waiter) {
                 previous->next = current->next;
                 break;

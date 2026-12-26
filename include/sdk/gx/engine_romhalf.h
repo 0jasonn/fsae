@@ -6,7 +6,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-u16 Engine_ReadRomHalf(void);
+u16 GX_IsDispOn(void);
 #ifdef __cplusplus
 }
 #endif

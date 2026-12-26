@@ -4,7 +4,7 @@
 // TwlSDK NWM library (DSi wireless).
 #include "types.h"
 
-extern u8 data_021277d4; // non-zero once the NWM layer is initialised
+extern u8 nwmInitialized; // non-zero once the NWM layer is initialised
 
 #ifdef __cplusplus
 extern "C" {

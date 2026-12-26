@@ -240,7 +240,7 @@ s32 FSi_GetPathDefault(FSFile *file) {
         offset = 0;
         MI_CpuCopy8(name, buffer + offset, nameLength);
         offset += nameLength;
-        MI_CpuCopy8(data_020dfb6c, buffer + offset, 2);
+        MI_CpuCopy8(fsStrColonSlash, buffer + offset, 2);
         offset += 2;
         FSi_SeekDirDirect(&dir, dirId);
         if (fileId != 0x10000) {

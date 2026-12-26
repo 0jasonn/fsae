@@ -126,7 +126,7 @@ void System::threadFunction(void *arg) {
     if (knifeFileSystem.quitRequested == 0) {
         do {
             for (;;) {
-                OS_LockMutexFromWToR(&knifeFileSystem.mutex);
+                OS_LockMutex(&knifeFileSystem.mutex);
                 empty = (List *)&knifeFileSystem.queue == knifeFileSystem.queue.next;
                 OS_UnlockMutex(&knifeFileSystem.mutex);
                 if (!empty) {
@@ -135,7 +135,7 @@ void System::threadFunction(void *arg) {
                 Os_WaitEventExWrap(&knifeFileSystem.event, 1, 0);
                 OS_ClearEvent(&knifeFileSystem.event, 1);
             }
-            OS_LockMutexFromWToR(&knifeFileSystem.mutex);
+            OS_LockMutex(&knifeFileSystem.mutex);
             entity = (Entity *)knifeFileSystem.queue.next;
             entity->next->prev = entity->prev;
             entity->prev->next = entity->next;
@@ -157,14 +157,14 @@ void System::initialize(u32 flags) {
 
     knifeFileSystem.quitRequested = 0;
     FS_Init(flags);
-    tableSize = WBT_SetPacketSize(0, 0);
+    tableSize = FS_LoadTable(0, 0);
     tableBuf = GlobalAlloc(tableSize);
-    WBT_SetPacketSize(tableBuf, tableSize);
+    FS_LoadTable(tableBuf, tableSize);
     OS_EnableIrqMask((flags & 0x10 ? 0x10000000 : 0x100) << (flags & 3));
     OS_InitMutex(&knifeFileSystem.mutex);
     OS_InitEvent(&knifeFileSystem.event);
     OS_CreateThread(&knifeFileSystem.thread, System::threadFunction, 0, &m4aSoundWork, 0x4000,
-                    Obj_GetField70(OSi_ThreadInfo.current));
+                    OS_GetThreadPriority(OSi_ThreadInfo.current));
     OS_WakeupThreadDirect(&knifeFileSystem.thread);
     Stub_EmptyC();
 }
@@ -184,7 +184,7 @@ Entity *System::alloc(const char *name) {
     if (entity != NULL) {
         entity = Knife_File_Entity_ctor(entity, name);
     }
-    OS_LockMutexFromWToR(&knifeFileSystem.mutex);
+    OS_LockMutex(&knifeFileSystem.mutex);
     wasEmpty = (List *)&knifeFileSystem.queue == knifeFileSystem.queue.next;
     entity->next = knifeFileSystem.queue.prev->next;
     entity->prev = knifeFileSystem.queue.prev;

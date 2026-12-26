@@ -11,33 +11,33 @@
 // for the copy and maps the banks back.
 
 void GX_BeginLoadBGExtPltt(void) {
-    s32 banks = Vram_ResetMainBankA();
-    data_02129828.mainBgBanks = banks;
+    s32 banks = GX_ResetBankForBGExtPltt();
+    GXi_ExtPlttState.mainBgBanks = banks;
     switch (banks) {
     case 0:
         break;
     case 0x10:
-        data_02129828.mainBgAddr = 0x6880000;
-        data_02129828.mainBgOffset = 0;
+        GXi_ExtPlttState.mainBgAddr = 0x6880000;
+        GXi_ExtPlttState.mainBgOffset = 0;
         break;
     case 0x40:
-        data_02129828.mainBgAddr = 0x6894000;
-        data_02129828.mainBgOffset = 0x4000;
+        GXi_ExtPlttState.mainBgAddr = 0x6894000;
+        GXi_ExtPlttState.mainBgOffset = 0x4000;
         break;
     case 0x20:
     case 0x60:
-        data_02129828.mainBgAddr = 0x6890000;
-        data_02129828.mainBgOffset = 0;
+        GXi_ExtPlttState.mainBgAddr = 0x6890000;
+        GXi_ExtPlttState.mainBgOffset = 0;
         break;
     }
 }
 
 void GX_LoadBGExtPltt(void *src, u32 offset, u32 size) {
-    void *dst = (void *)(data_02129828.mainBgAddr + offset - data_02129828.mainBgOffset);
+    void *dst = (void *)(GXi_ExtPlttState.mainBgAddr + offset - GXi_ExtPlttState.mainBgOffset);
     s32 dmaNo = OamRing_dmaNo;
     if (dmaNo != -1) {
         if ((u32)dmaNo > 3) {
-            DmaCopy32AsyncFast((u32)(dmaNo - 4), src, dst, size, 0, 0);
+            MI_NDmaCopyAsync((u32)(dmaNo - 4), src, dst, size, 0, 0);
             return;
         }
         MIi_DmaCopy32Async((u32)dmaNo, src, dst, size, 0, 0, 1);
@@ -50,36 +50,36 @@ void GX_EndLoadBGExtPltt(void) {
     s32 dmaNo = OamRing_dmaNo;
     if (dmaNo != -1) {
         if ((u32)dmaNo > 3) {
-            DmaWaitFast((u32)(dmaNo - 4));
+            MI_WaitNDma((u32)(dmaNo - 4));
         } else {
             MI_WaitDma((u32)dmaNo);
         }
     }
-    func_02014c24((s32)data_02129828.mainBgBanks);
-    data_02129828.mainBgOffset = data_02129828.mainBgAddr = data_02129828.mainBgBanks = 0;
+    GX_SetBankForBGExtPltt((s32)GXi_ExtPlttState.mainBgBanks);
+    GXi_ExtPlttState.mainBgOffset = GXi_ExtPlttState.mainBgAddr = GXi_ExtPlttState.mainBgBanks = 0;
 }
 
 void GX_BeginLoadOBJExtPltt(void) {
-    s32 banks = Vram_ResetMainBankB();
-    data_02129828.mainObjBanks = banks;
+    s32 banks = GX_ResetBankForOBJExtPltt();
+    GXi_ExtPlttState.mainObjBanks = banks;
     switch (banks) {
     case 0:
         break;
     case 0x20:
-        data_02129828.mainObjAddr = 0x6890000;
+        GXi_ExtPlttState.mainObjAddr = 0x6890000;
         break;
     case 0x40:
-        data_02129828.mainObjAddr = 0x6894000;
+        GXi_ExtPlttState.mainObjAddr = 0x6894000;
         break;
     }
 }
 
 void GX_LoadOBJExtPltt(void *src, u32 offset, u32 size) {
-    u32 base = data_02129828.mainObjAddr;
+    u32 base = GXi_ExtPlttState.mainObjAddr;
     s32 dmaNo = OamRing_dmaNo;
     if (dmaNo != -1) {
         if ((u32)dmaNo > 3) {
-            DmaCopy32AsyncFast((u32)(dmaNo - 4), src, (void *)(base + offset), size, 0, 0);
+            MI_NDmaCopyAsync((u32)(dmaNo - 4), src, (void *)(base + offset), size, 0, 0);
             return;
         }
         MIi_DmaCopy32Async((u32)dmaNo, src, (void *)(base + offset), size, 0, 0, 1);
@@ -92,24 +92,24 @@ void GX_EndLoadOBJExtPltt(void) {
     s32 dmaNo = OamRing_dmaNo;
     if (dmaNo != -1) {
         if ((u32)dmaNo > 3) {
-            DmaWaitFast((u32)(dmaNo - 4));
+            MI_WaitNDma((u32)(dmaNo - 4));
         } else {
             MI_WaitDma((u32)dmaNo);
         }
     }
-    GX_SetBankForOBJExtPltt(data_02129828.mainObjBanks);
-    data_02129828.mainObjAddr = data_02129828.mainObjBanks = 0;
+    GX_SetBankForOBJExtPltt(GXi_ExtPlttState.mainObjBanks);
+    GXi_ExtPlttState.mainObjAddr = GXi_ExtPlttState.mainObjBanks = 0;
 }
 
 void GXS_BeginLoadBGExtPltt(void) {
-    data_02129828.subBgBanks = Vram_ResetSubBankA();
+    GXi_ExtPlttState.subBgBanks = GX_ResetBankForSubBGExtPltt();
 }
 
 void GXS_LoadBGExtPltt(void *src, u32 offset, u32 size) {
     s32 dmaNo = OamRing_dmaNo;
     if (dmaNo != -1) {
         if ((u32)dmaNo > 3) {
-            DmaCopy32AsyncFast((u32)(dmaNo - 4), src, (void *)(0x6898000 + offset), size, 0, 0);
+            MI_NDmaCopyAsync((u32)(dmaNo - 4), src, (void *)(0x6898000 + offset), size, 0, 0);
             return;
         }
         MIi_DmaCopy32Async((u32)dmaNo, src, (void *)(0x6898000 + offset), size, 0, 0, 1);
@@ -122,24 +122,24 @@ void GXS_EndLoadBGExtPltt(void) {
     s32 dmaNo = OamRing_dmaNo;
     if (dmaNo != -1) {
         if ((u32)dmaNo > 3) {
-            DmaWaitFast((u32)(dmaNo - 4));
+            MI_WaitNDma((u32)(dmaNo - 4));
         } else {
             MI_WaitDma((u32)dmaNo);
         }
     }
-    Vram_SetBankGroupB(data_02129828.subBgBanks);
-    data_02129828.subBgBanks = 0;
+    GX_SetBankForSubBGExtPltt(GXi_ExtPlttState.subBgBanks);
+    GXi_ExtPlttState.subBgBanks = 0;
 }
 
 void GXS_BeginLoadOBJExtPltt(void) {
-    data_02129828.subObjBanks = Vram_ResetSubBankB();
+    GXi_ExtPlttState.subObjBanks = GX_ResetBankForSubOBJExtPltt();
 }
 
 void GXS_LoadOBJExtPltt(void *src, u32 offset, u32 size) {
     s32 dmaNo = OamRing_dmaNo;
     if (dmaNo != -1) {
         if ((u32)dmaNo > 3) {
-            DmaCopy32AsyncFast((u32)(dmaNo - 4), src, (void *)(0x68a0000 + offset), size, 0, 0);
+            MI_NDmaCopyAsync((u32)(dmaNo - 4), src, (void *)(0x68a0000 + offset), size, 0, 0);
             return;
         }
         MIi_DmaCopy32Async((u32)dmaNo, src, (void *)(0x68a0000 + offset), size, 0, 0, 1);
@@ -152,11 +152,11 @@ void GXS_EndLoadOBJExtPltt(void) {
     s32 dmaNo = OamRing_dmaNo;
     if (dmaNo != -1) {
         if ((u32)dmaNo > 3) {
-            DmaWaitFast((u32)(dmaNo - 4));
+            MI_WaitNDma((u32)(dmaNo - 4));
         } else {
             MI_WaitDma((u32)dmaNo);
         }
     }
-    Vram_SetBankGroupC(data_02129828.subObjBanks);
-    data_02129828.subObjBanks = 0;
+    GX_SetBankForSubOBJExtPltt(GXi_ExtPlttState.subObjBanks);
+    GXi_ExtPlttState.subObjBanks = 0;
 }

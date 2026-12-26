@@ -32,7 +32,7 @@ extern "C" void Menu_SetupDisplay(void) {
     REG16(0x0400000e) = (u16)((REG16(0x0400000e) & ~3) | 3);
     REG16(0x0400000e) = (u16)(REG16(0x0400000e) & (u16)~0x40);
     REG16(0x0400000e) = (u16)((REG16(0x0400000e) & 0x43) | 0x6000 | 0x84);
-    Vram_SetBankGroupA(4);
+    GX_SetBankForSubBG(4);
 
     REG16(0x0400100e) = (u16)((REG16(0x0400100e) & ~3) | 0);
     REG16(0x0400100e) = (u16)(REG16(0x0400100e) & (u16)~0x40);
@@ -42,7 +42,7 @@ extern "C" void Menu_SetupDisplay(void) {
     GX_SetBankForOBJExtPltt(0x20);
     GX_SetBankForSubOBJ(8);
     REG32(0x04001000) = (REG32(0x04001000) & 0xffcfffef) | Ctrl_getConst();
-    Vram_SetBankGroupC(0x100);
+    GX_SetBankForSubOBJExtPltt(0x100);
     REG32(0x04000000) = (REG32(0x04000000) & ~0x1f00) | 0x1800;
     REG32(0x04001000) = (REG32(0x04001000) & ~0x1f00) | 0x1800;
     GXx_SetMasterBrightness_((void *)0x0400006c, 0x10);

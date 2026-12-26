@@ -19,12 +19,11 @@ void __end__catch(CxxCatchCleanup *record);
 // Compiler runtime entry. Captures the caller's live registers and frame for the unwinder;
 // this is not an ordinary helper that can be substituted by a wrapper.
 void __rethrow(void);
-void func_0200c75c(u32 start, u32 end, u32 step, void (*callback)(u32));
-void Frame_LoopC868(void *array, s32 count, u32 size, void *dtor);
+void __cxa_vec_partial_cleanup(u32 start, u32 end, u32 step, void (*callback)(u32));
+void __cxa_vec_ctor(void *array, s32 count, u32 size, void *ctor, void *dtor);
+void __cxa_vec_cleanup(void *array, s32 count, u32 size, void *dtor);
 #ifdef __cplusplus
 }
 #endif
-
-void Frame_LoopC7b8(void *array, s32 count, u32 size, void *ctor, void *dtor);
 
 #endif

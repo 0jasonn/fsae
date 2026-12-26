@@ -24,56 +24,56 @@ void RtcCommonCallback(u32 tag, u32 data, s32 err) {
     RtcCallback callback;
 
     if (err != 0) {
-        if (data_02129d50.stage != 0) {
-            data_02129d50.stage = 0;
+        if (rtcWork.stage != 0) {
+            rtcWork.stage = 0;
         }
-        if (data_02129d50.busy != 0) {
-            data_02129d50.busy = 0;
+        if (rtcWork.busy != 0) {
+            rtcWork.busy = 0;
         }
-        callback = data_02129d50.callback;
+        callback = rtcWork.callback;
         if (callback != NULL) {
-            data_02129d50.callback = NULL;
-            callback(RTC_RESULT_FATAL_ERROR, data_02129d50.callbackArg);
+            rtcWork.callback = NULL;
+            callback(RTC_RESULT_FATAL_ERROR, rtcWork.callbackArg);
         }
         return;
     }
     command = (u8)((data & 0x7f00) >> 8);
     reply = data & 0xff;
     if (command == 0x30) {
-        if (data_02129d50.unk_20 != 0) {
-            ((void (*)(void))data_02129d50.unk_20)();
+        if (rtcWork.alarmCallback != 0) {
+            ((void (*)(void))rtcWork.alarmCallback)();
         }
         return;
     }
     if (reply == 0) {
         result = RTC_RESULT_SUCCESS;
-        switch (data_02129d50.command) {
+        switch (rtcWork.command) {
         case 0:
-            out = (s32 *)data_02129d50.timeBuffer;
+            out = (s32 *)rtcWork.timeBuffer;
             out[0] = RtcBCD2HEX(RTC_RAW_DATE.year);
             out[1] = RtcBCD2HEX(RTC_RAW_DATE.month);
             out[2] = RtcBCD2HEX(RTC_RAW_DATE.day);
             out[3] = RTC_GetDayOfWeek((RtcDate *)out);
             break;
         case 1:
-            out = (s32 *)data_02129d50.timeBuffer;
+            out = (s32 *)rtcWork.timeBuffer;
             out[0] = RtcBCD2HEX(RTC_RAW_TIME.time.hour);
             out[1] = RtcBCD2HEX(RTC_RAW_TIME.time.minute);
             out[2] = RtcBCD2HEX(RTC_RAW_TIME.time.second);
             break;
         case 2:
-            out = (s32 *)data_02129d50.timeBuffer;
+            out = (s32 *)rtcWork.timeBuffer;
             out[0] = RtcBCD2HEX((u8)*(u32 *)&RTC_RAW_DATE);
             out[1] = RtcBCD2HEX(RTC_RAW_DATE.month);
             out[2] = RtcBCD2HEX(RTC_RAW_DATE.day);
             out[3] = RTC_GetDayOfWeek((RtcDate *)out);
-            timeOut = (s32 *)data_02129d50.unk_10;
+            timeOut = (s32 *)rtcWork.secondBuffer;
             timeOut[0] = RtcBCD2HEX(RTC_RAW_TIME.time.hour);
             timeOut[1] = RtcBCD2HEX(RTC_RAW_TIME.time.minute);
             timeOut[2] = RtcBCD2HEX(RTC_RAW_TIME.time.second);
             break;
         case 6:
-            out = (s32 *)data_02129d50.timeBuffer;
+            out = (s32 *)rtcWork.timeBuffer;
             if (RTC_RAW_STATUS_P->intrMode == 4) {
                 out[0] = 1;
             } else {
@@ -81,15 +81,15 @@ void RtcCommonCallback(u32 tag, u32 data, s32 err) {
             }
             break;
         case 7:
-            out = (s32 *)data_02129d50.timeBuffer;
-            if (RTC_RAW_STATUS_P->flag6) {
+            out = (s32 *)rtcWork.timeBuffer;
+            if (RTC_RAW_STATUS_P->intr2Mode) {
                 out[0] = 1;
             } else {
                 out[0] = result;
             }
             break;
         case 8:
-            out = (s32 *)data_02129d50.timeBuffer;
+            out = (s32 *)rtcWork.timeBuffer;
             out[0] = RTC_RAW_TIME.alarm.week;
             out[1] = RtcBCD2HEX(RTC_RAW_TIME.alarm.hour);
             out[2] = RtcBCD2HEX(RTC_RAW_TIME.alarm.minute);
@@ -105,65 +105,65 @@ void RtcCommonCallback(u32 tag, u32 data, s32 err) {
             }
             break;
         case 9:
-            if (data_02129d50.stage == 0) {
-                if (*(s32 *)data_02129d50.timeBuffer == 1) {
+            if (rtcWork.stage == 0) {
+                if (*(s32 *)rtcWork.timeBuffer == 1) {
                     if (RTC_RAW_STATUS_P->intrMode == 4) {
                         break;
                     }
-                    data_02129d50.stage++;
+                    rtcWork.stage++;
                     newStatus = *(u16 *)RTC_RAW_STATUS_P;
                     newStatus = (newStatus & ~0xf) | 4;
                     *(u16 *)RTC_RAW_STATUS_P = newStatus;
                     if (RTCi_WriteRawStatus2Async() == 0) {
-                        data_02129d50.stage = 0;
+                        rtcWork.stage = 0;
                         result = RTC_RESULT_SEND_ERROR;
                     }
                 } else {
                     if (RTC_RAW_STATUS_P->intrMode == 0) {
                         break;
                     }
-                    data_02129d50.stage++;
+                    rtcWork.stage++;
                     newStatus = *(u16 *)RTC_RAW_STATUS_P;
                     newStatus = newStatus & ~0xf;
                     *(u16 *)RTC_RAW_STATUS_P = newStatus;
                     if (RTCi_WriteRawStatus2Async() == 0) {
-                        data_02129d50.stage = 0;
+                        rtcWork.stage = 0;
                         result = RTC_RESULT_SEND_ERROR;
                     }
                 }
             } else {
-                data_02129d50.stage = 0;
+                rtcWork.stage = 0;
             }
             break;
         case 10:
-            if (data_02129d50.stage == 0) {
-                if (*(s32 *)data_02129d50.timeBuffer == 1) {
-                    if (RTC_RAW_STATUS_P->flag6) {
+            if (rtcWork.stage == 0) {
+                if (*(s32 *)rtcWork.timeBuffer == 1) {
+                    if (RTC_RAW_STATUS_P->intr2Mode) {
                         break;
                     }
-                    data_02129d50.stage++;
+                    rtcWork.stage++;
                     newStatus = *(u16 *)RTC_RAW_STATUS_P;
                     newStatus = newStatus | 0x40;
                     *(u16 *)RTC_RAW_STATUS_P = newStatus;
                     if (RTCi_WriteRawStatus2Async() == 0) {
-                        data_02129d50.stage = 0;
+                        rtcWork.stage = 0;
                         result = RTC_RESULT_SEND_ERROR;
                     }
                 } else {
-                    if (!RTC_RAW_STATUS_P->flag6) {
+                    if (!RTC_RAW_STATUS_P->intr2Mode) {
                         break;
                     }
-                    data_02129d50.stage++;
+                    rtcWork.stage++;
                     newStatus = *(u16 *)RTC_RAW_STATUS_P;
                     newStatus = newStatus & ~0x40;
                     *(u16 *)RTC_RAW_STATUS_P = newStatus;
                     if (RTCi_WriteRawStatus2Async() == 0) {
-                        data_02129d50.stage = 0;
+                        rtcWork.stage = 0;
                         result = RTC_RESULT_SEND_ERROR;
                     }
                 }
             } else {
-                data_02129d50.stage = 0;
+                rtcWork.stage = 0;
             }
             break;
         case 3:
@@ -180,7 +180,7 @@ void RtcCommonCallback(u32 tag, u32 data, s32 err) {
             break;
         }
     } else {
-        data_02129d50.stage = 0;
+        rtcWork.stage = 0;
         switch (reply) {
         case 1:
             result = RTC_RESULT_INVALID_COMMAND;
@@ -198,15 +198,15 @@ void RtcCommonCallback(u32 tag, u32 data, s32 err) {
             break;
         }
     }
-    if (data_02129d50.stage != 0) {
+    if (rtcWork.stage != 0) {
         return;
     }
-    if (data_02129d50.busy != 0) {
-        data_02129d50.busy = 0;
+    if (rtcWork.busy != 0) {
+        rtcWork.busy = 0;
     }
-    callback = data_02129d50.callback;
+    callback = rtcWork.callback;
     if (callback != NULL) {
-        data_02129d50.callback = NULL;
-        callback(result, data_02129d50.callbackArg);
+        rtcWork.callback = NULL;
+        callback(result, rtcWork.callbackArg);
     }
 }

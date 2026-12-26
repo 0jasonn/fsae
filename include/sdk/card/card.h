@@ -13,12 +13,12 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-void CARDi_PeekEventListener(void *event);
+void CARDi_PollLockByVAlarm(void *event);
 s32 CARDi_LockBusCondition(u16 *value);
 
-void *CARDi_GetWorkPtr(void);
-void CARDi_GetWork(void);
-void CARDi_SetWorkPtr(void *work);
+void *CARD_IsEnabled(void);
+void CARD_CheckEnabled(void);
+void CARD_Enable(void *work);
 void *CARD_GetRomHeader(void);
 void *CARD_GetOwnRomHeader(void);
 void *CARD_GetOwnRomHeaderTWL(void);
@@ -53,7 +53,7 @@ void CARD_InitPulledOutCallback(void);
 void CARD_Init(void);
 void CARDi_PulledOutCallback(u32 arg0, u32 arg1, s32 arg2);
 s32 CARD_GetPulledOutFlag(void);
-void G3C_Direct1(u16 value);
+void CARD_UnlockRom(u16 value);
 void CARD_LockRom(u16 value);
 #ifdef __cplusplus
 }
@@ -117,15 +117,15 @@ typedef struct CardPulledOutState {
 } CardPulledOutState;
 
 typedef struct CardRomCache {
-    u32 unk_00;
+    u32 invalidateDCache;
     u32 cachedPage;
 } CardRomCache;
 
-extern CardRomCache data_0212498c;
-extern u32 data_0217e0c0[0x80];
-extern u8 data_0217da64[]; // the CARD work pointer chain
+extern CardRomCache cardRomCacheState;
+extern u32 CARDi_RomPageBuffer[0x80];
+extern u8 CARDi_EnableFlag[]; // the CARD work pointer chain
 extern CardLock cardi_common; // the CARD resource lock
-extern CardPulledOutState data_0217e2c0; // the card pull-out state
-extern u8 data_0217e030[]; // the own card signature copy
+extern CardPulledOutState cardPulledOutState; // the card pull-out state
+extern u8 CARDi_OwnSignature[]; // the own card signature copy
 
 #endif

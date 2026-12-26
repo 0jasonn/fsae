@@ -169,11 +169,11 @@ void PlWorkReset(void) {
             player->weapon = 0;
             player->paletteBits.pairRole = 0;
             player->paletteBits.bind = 0;
-            OSi_CpuClear32(0xffffffff, player->cellHistory, sizeof(player->cellHistory));
+            MIi_CpuClear32(0xffffffff, player->cellHistory, sizeof(player->cellHistory));
             player++;
         } while (player < end);
     }
-    OSi_CpuClear32(0, plScratchBuffer, 0x140);
+    MIi_CpuClear32(0, plScratchBuffer, 0x140);
 }
 
 // PlWorkClear (0x02054b64): clears the whole player work array (4 * 0x94 bytes) but keeps each player's colour index
@@ -183,7 +183,7 @@ void PlWorkClear(void) {
     u8 color1 = playerWork[1].paletteBits.color;
     u8 color2 = playerWork[2].paletteBits.color;
     u8 color3 = playerWork[3].paletteBits.color;
-    OSi_CpuClear32(0, playerWork, 0x250);
+    MIi_CpuClear32(0, playerWork, 0x250);
     playerWork[0].paletteBits.color = color0;
     playerWork[1].paletteBits.color = color1;
     playerWork[2].paletteBits.color = color2;

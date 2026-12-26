@@ -71,7 +71,7 @@ s32 STD_ConvertStringSjisToUnicode(u16 *dst, s32 *dstLength, const char *src, s3
             if (srcPos + 2 <= srcMax) {
                 int index = StdSjisIndex(ch, (u8)src[srcPos + 1]);
 
-                out[0] = ((const u16 *)data_020dfbf0)[index - 0x40];
+                out[0] = ((const u16 *)stdSjisToUnicodeTable)[index - 0x40];
                 outCount = (out[0] != 0) ? 1 : 0;
             }
         }

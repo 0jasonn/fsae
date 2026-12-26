@@ -11,14 +11,14 @@ s32 PMi_StartSendBlock(u32 *words, s32 count, u32 a, u32 b, u32 c) {
     s32 i;
 
     irqState = OS_DisableInterrupts();
-    if (data_0212b920.busy != 0) {
+    if (PMi_Work.busy != 0) {
         OS_RestoreInterrupts(irqState);
         return 1;
     }
-    data_0212b920.busy = 1;
-    data_0212b920.retValue = (u16 *)a;
-    data_0212b920.callback = (PMiCallback)b;
-    data_0212b920.callbackArg = c;
+    PMi_Work.busy = 1;
+    PMi_Work.retValue = (u16 *)a;
+    PMi_Work.callback = (PMiCallback)b;
+    PMi_Work.callbackArg = c;
     for (i = 0; i < count; i++) {
         PMi_SendPxiData(words[i]);
     }

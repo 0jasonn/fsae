@@ -18,7 +18,7 @@ typedef struct OsVAlarm {
     s32 canceled;             // 0x24
 } OsVAlarm;
 
-// data_02129c7c: V-count alarm queue, sorted by (frame, vcount).
+// OSi_VAlarmQueue: V-count alarm queue, sorted by (frame, vcount).
 typedef struct OsVAlarmQueue {
     u16 initialised;          // 0x00
     u8 unk_02[2];             // 0x02
@@ -28,7 +28,7 @@ typedef struct OsVAlarmQueue {
     OsVAlarm *tail;           // 0x10
 } OsVAlarmQueue;
 
-extern OsVAlarmQueue data_02129c7c;
+extern OsVAlarmQueue OSi_VAlarmQueue;
 
 #ifdef __cplusplus
 extern "C" {

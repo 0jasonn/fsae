@@ -8,8 +8,8 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-u32 Engine_ReadWordA(void);
-extern u32 data_02128920;
+u32 FATFS_IsInitialized(void);
+extern u32 fatfsInitialized;
 #ifdef __cplusplus
 }
 #endif

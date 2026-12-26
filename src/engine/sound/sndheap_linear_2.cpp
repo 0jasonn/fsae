@@ -51,7 +51,7 @@ void *SndHeapPool_Alloc(u32 *heap) {
     if (block != 0) {
         blockSize = heap[10];
         if ((u8)heap[8] & 1) {
-            OSi_CpuClear32(0, block, blockSize);
+            MIi_CpuClear32(0, block, blockSize);
         }
     }
     return block;

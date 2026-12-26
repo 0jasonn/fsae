@@ -1,7 +1,7 @@
 #include "sdk/card/card_task.h"
 
-extern u8 data_020de6f0[];
-extern u8 data_0218aa08[];
+extern u8 cardDmaInterface[];
+extern u8 cardNDmaInterface[];
 
 void *CARDi_GetDmaInterface(u32 mode) {
     void *interface = NULL;
@@ -15,9 +15,9 @@ void *CARDi_GetDmaInterface(u32 mode) {
 
     mode &= ~0x10;
     if (mode <= 3) {
-        interface = data_020de6f0;
+        interface = cardDmaInterface;
         if (secondary != 0) {
-            interface = data_0218aa08;
+            interface = cardNDmaInterface;
         }
     }
     return interface;

@@ -4,40 +4,40 @@
 #include "sdk/gx/gx_vramcnt.h"
 
 // Records of sVramState that dsd names on their own (see sdk/gx/gx_vramcnt.h).
-extern u16 data_02129872; // GX_VRAM_BGEXTPLTT
-extern u16 data_02129874; // GX_VRAM_OBJEXTPLTT
-extern u16 data_0212986c; // GX_VRAM_TEX
-extern u16 data_0212986e; // GX_VRAM_TEXPLTT
-extern u16 data_0212987a; // GX_VRAM_SUB_BGEXTPLTT
-extern u16 data_0212987c; // GX_VRAM_SUB_OBJEXTPLTT
+extern u16 sVramBankBgExtPltt; // GX_VRAM_BGEXTPLTT
+extern u16 sVramBankObjExtPltt; // GX_VRAM_OBJEXTPLTT
+extern u16 sVramBankTex; // GX_VRAM_TEX
+extern u16 sVramBankTexPltt; // GX_VRAM_TEXPLTT
+extern u16 sVramBankSubBgExtPltt; // GX_VRAM_SUB_BGEXTPLTT
+extern u16 sVramBankSubObjExtPltt; // GX_VRAM_SUB_OBJEXTPLTT
 
 // VRAM bank reset helpers. Each clears one display control bit (main DISPCNT at 0x04000000, sub DISPCNT at
 // 0x04001000) and then resets one bank record in the 0x02129864 table through resetBankForX_, returning its banks.
 
-u32 Vram_ResetMainBankA(void) {
+u32 GX_ResetBankForBGExtPltt(void) {
     *(volatile u32 *)0x4000000 &= ~0x40000000;
-    return resetBankForX_(&data_02129872);
+    return resetBankForX_(&sVramBankBgExtPltt);
 }
 
-u32 Vram_ResetMainBankB(void) {
+u32 GX_ResetBankForOBJExtPltt(void) {
     *(volatile u32 *)0x4000000 &= ~0x80000000;
-    return resetBankForX_(&data_02129874);
+    return resetBankForX_(&sVramBankObjExtPltt);
 }
 
-u32 Vram_ResetBankC(void) {
-    return resetBankForX_(&data_0212986c);
+u32 GX_ResetBankForTex(void) {
+    return resetBankForX_(&sVramBankTex);
 }
 
-u32 Vram_ResetBankD(void) {
-    return resetBankForX_(&data_0212986e);
+u32 GX_ResetBankForTexPltt(void) {
+    return resetBankForX_(&sVramBankTexPltt);
 }
 
-u32 Vram_ResetSubBankA(void) {
+u32 GX_ResetBankForSubBGExtPltt(void) {
     *(volatile u32 *)0x4001000 &= ~0x40000000;
-    return resetBankForX_(&data_0212987a);
+    return resetBankForX_(&sVramBankSubBgExtPltt);
 }
 
-u32 Vram_ResetSubBankB(void) {
+u32 GX_ResetBankForSubOBJExtPltt(void) {
     *(volatile u32 *)0x4001000 &= ~0x80000000;
-    return resetBankForX_(&data_0212987c);
+    return resetBankForX_(&sVramBankSubObjExtPltt);
 }

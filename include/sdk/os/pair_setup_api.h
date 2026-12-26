@@ -8,7 +8,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-void Pair_Setup(void *buf, s32 n);
+void OS_InitDeliverArgInfo(void *buf, s32 n);
 #ifdef __cplusplus
 }
 #endif

@@ -36,7 +36,7 @@ void nameEntryUIView_viewWillApper(nameEntryUIView *self) {
     Knife::Message::SetupTextRenderer((const Knife::Message::TextRenderSceneInfo *)nameEntryTextSceneInfo, (Knife::Message::Language)language, (Knife::Message::IExTextGetter *)(KnifeTextProvider *)self);
     UIPos2 p = nameEntryUIView_getPosFromSelIndex(self);
     SetPos(&CTRL->uiObjects[25], p);
-    CTRL->uiObjects[25].active = 2;
-    CTRL->uiObjects[37].active = 2;
+    CTRL->uiObjects[25].priority = 2;
+    CTRL->uiObjects[37].priority = 2;
     *(volatile u32 *)0x4001000 = (*(volatile u32 *)0x4001000 & ~0x1f00) | 0x1900;
 }

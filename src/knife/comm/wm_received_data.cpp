@@ -11,7 +11,7 @@ const void *WirelessManager::getSharedData(int index) const {
         return 0;
     }
 
-    u32 slot = slots[index];
+    u32 slot = sharedData[index];
     if (slot == 0) {
         return 0;
     }
@@ -27,7 +27,7 @@ u32 WirelessManager::getReceivedAIDs() const {
         return 0;
     }
 
-    return linkValue;
+    return receivedAidMask;
 }
 
 }

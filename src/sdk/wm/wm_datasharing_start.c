@@ -59,7 +59,7 @@ s32 WM_StartDataSharing(void *buf, u16 port, u16 aidBitmap, u16 dataLength, s32 
         WM_SetPortCallback(port, (WmCallback)WmDataSharingReceiveCallback_Parent, sharing);
         for (i = 0; i < (sharing->doubleMode == 1 ? 2 : 1); i++) {
             sharing->writeIndex = (sharing->writeIndex + 1) & 3;
-            res = func_02020128((void *)WmDataSharingSetDataCallback, sharing, &sharing->dataSets[i],
+            res = WM_SetMPDataToPortEx((void *)WmDataSharingSetDataCallback, sharing, &sharing->dataSets[i],
                                 sharing->dataSetLength, sharing->aidBitmap & connectedAIDs, sharing->port, 1);
             if (res == 7) {
                 sharing->sequence[i] = 0xffff;

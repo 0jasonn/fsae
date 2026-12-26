@@ -12,7 +12,7 @@ typedef struct WmPortSendCallback {
     /* 0a */ u16 port; // index of the port that sent
     /* 0c */ u8 unk_0c[0xe];
     /* 1a */ u16 sequence; // sequence number of the data set that was sent
-    /* 1c */ u8 unk_1c[4];
+    /* 1c */ u8 callback[4];
     /* 20 */ void *sharing; // the work block that was passed when the data was queued
 } WmPortSendCallback;
 

@@ -1,4 +1,4 @@
-// TP_GetCalibratedPoint (0x0201c67c): matches with data_0212b900 as TpCalibration (const pointer local), touch stored before the zero test.
+// TP_GetCalibratedPoint (0x0201c67c): matches with tpCalibration as TpCalibration (const pointer local), touch stored before the zero test.
 #include "global.h"
 #include "types.h"
 #include "sdk/tp/tp.h"
@@ -11,14 +11,14 @@ void TP_GetCalibratedPoint(TpSample *out, const TpSample *raw) {
     s32 value;
     const TpCalibration *cal;
 
-    if (data_0212b8e4.calibrated == 0) {
+    if (tpState.calibrated == 0) {
         *out = *raw;
         return;
     }
     touch = raw->touch;
     out->validity = raw->validity;
     out->touch = touch;
-    cal = &data_0212b900;
+    cal = &tpCalibration;
     if (touch == 0) {
         out->x = 0;
         out->y = 0;

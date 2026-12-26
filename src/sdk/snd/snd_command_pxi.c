@@ -37,7 +37,7 @@ void RequestCommandProc(void) {
 // AllocCommand() (0x0201b678): pops the first record off the free list; NULL when it is empty.
 SndQueuedCommand *AllocCommand(void) {
     u32 irq = OS_DisableInterrupts();
-    SndQueuedCommand *command = data_02129dac.freeList;
+    SndQueuedCommand *command = sndCommandQueue.freeList;
     SndQueuedCommand *next;
 
     if (command == NULL) {
@@ -45,9 +45,9 @@ SndQueuedCommand *AllocCommand(void) {
         return NULL;
     }
     next = command->next;
-    data_02129dac.freeList = next;
+    sndCommandQueue.freeList = next;
     if (next == NULL) {
-        data_02129dac.freeTail = NULL;
+        sndCommandQueue.freeTail = NULL;
     }
     OS_RestoreInterrupts(irq);
     return command;

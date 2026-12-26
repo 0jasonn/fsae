@@ -15,7 +15,7 @@ void CARDi_AcquireLock(u32 owner, u32 level) {
         }
     } else {
         while (lock->owner != -3) {
-            Os_LinkThreadAndFlush(&lock->queue);
+            OS_SleepThread(&lock->queue);
         }
         lock->owner = owner;
         lock->level = level;

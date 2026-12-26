@@ -22,7 +22,7 @@ BOOL OS_SendMessage(OsMessageQueue *queue, void *message, s32 flags) {
             OS_RestoreInterrupts(state);
             return FALSE;
         }
-        Os_LinkThreadAndFlush(&queue->queueSend);
+        OS_SleepThread(&queue->queueSend);
     }
     queue->messages[(queue->firstIndex + queue->usedCount) % queue->messageCount] = message;
     queue->usedCount++;
@@ -38,7 +38,7 @@ BOOL OS_ReceiveMessage(OsMessageQueue *queue, void **message, s32 flags) {
             OS_RestoreInterrupts(state);
             return FALSE;
         }
-        Os_LinkThreadAndFlush(&queue->queueReceive);
+        OS_SleepThread(&queue->queueReceive);
     }
     if (message != NULL) {
         *message = queue->messages[queue->firstIndex];
@@ -57,7 +57,7 @@ BOOL OS_JamMessage(OsMessageQueue *queue, void *message, s32 flags) {
             OS_RestoreInterrupts(state);
             return FALSE;
         }
-        Os_LinkThreadAndFlush(&queue->queueSend);
+        OS_SleepThread(&queue->queueSend);
     }
     queue->firstIndex = (queue->firstIndex + queue->messageCount - 1) % queue->messageCount;
     queue->messages[queue->firstIndex] = message;
@@ -74,7 +74,7 @@ void OS_InitMutex(OsMutex *mutex) {
     mutex->lockWord = OS_MUTEX_SET_TYPE(mutex->lockWord, 0);
 }
 
-void OS_LockMutexFromWToR(OsMutex *mutex) {
+void OS_LockMutex(OsMutex *mutex) {
     u32 state = OS_DisableInterrupts();
     OsThread *current = OSi_ThreadInfo.current;
     for (;;) {
@@ -82,7 +82,7 @@ void OS_LockMutexFromWToR(OsMutex *mutex) {
             break;
         }
         current->blockedOn = mutex;
-        Os_LinkThreadAndFlush(&mutex->queue);
+        OS_SleepThread(&mutex->queue);
         current->blockedOn = NULL;
     }
     OS_RestoreInterrupts(state);

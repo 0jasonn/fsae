@@ -9,7 +9,7 @@
 // Sleeps for count units (scaled by 0x82ea and divided by 64 into a 64-bit tick count): the current thread's alarm at
 // +0xb0 is armed and the caller waits until the callback clears the thread pointer.
 
-void Os_SleepAlarm(u32 count) {
+void OS_Sleep(u32 count) {
     OsAlarm alarm;
     void *waiter;
     u64 ticks;
@@ -20,10 +20,10 @@ void Os_SleepAlarm(u32 count) {
     irq = OS_DisableInterrupts();
     ticks = ((u64)count * 0x82ea) >> 6;
     *(void **)((u8 *)waiter + 0xb0) = &alarm;
-    func_0201918c(&alarm, ticks, OSi_SleepAlarmCallback, &waiter);
+    OS_SetAlarm(&alarm, ticks, OSi_SleepAlarmCallback, &waiter);
     if (waiter != NULL) {
         do {
-            Os_LinkThreadAndFlush(NULL);
+            OS_SleepThread(NULL);
         } while (waiter != NULL);
     }
     OS_RestoreInterrupts(irq);

@@ -11,8 +11,8 @@ void CARDi_RefreshRom(u32 mask) {
         return;
     }
     do {
-        if (data_02129928 && Engine_ReadHalfC()) {
-            Os_SleepAlarm(1);
+        if (OSi_IsThreadInitialized && OS_IsAlarmAvailable()) {
+            OS_Sleep(1);
         }
     } while (!(CARDi_ReadRomStatusCore() & 0x20));
 }

@@ -13,7 +13,7 @@ void OS_CreateThread(OsThread *thread, void (*function)(void *), void *argument,
     thread->id = OSi_AllocateThreadId();
     thread->priority = priority;
     thread->state = 0;
-    thread->unk_74 = 0;
+    thread->profiler = 0;
     OSi_InsertThreadToList(thread);
     thread->stackTop = (u32)stack;
     thread->stackWarning = 0;
@@ -26,15 +26,15 @@ void OS_CreateThread(OsThread *thread, void (*function)(void *), void *argument,
     OS_InitContext(thread, (void (*)(void))function, (u32)stack - 8);
     thread->context[1] = (u32)argument;
     thread->context[15] = (u32)OS_ExitThread;
-    OSi_CpuClear32(0, (u8 *)stackBottom + 4, stackSize - 0xc);
+    MIi_CpuClear32(0, (u8 *)stackBottom + 4, stackSize - 0xc);
     thread->blockedOn = 0;
     thread->mutexQueue.head = 0;
     thread->mutexQueue.tail = 0;
-    Obj_SetWordB4(thread, 0);
+    OS_SetThreadDestructor(thread, 0);
     thread->link = 0;
     thread->linkNext = 0;
     thread->linkPrev = 0;
-    OSi_CpuClear32(0, thread->unk_a4, 0xc);
+    MIi_CpuClear32(0, thread->specific, 0xc);
     thread->sleepAlarm = 0;
     OS_RestoreInterrupts(irq);
 }

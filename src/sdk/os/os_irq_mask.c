@@ -7,10 +7,10 @@
 
 // Registers the callback of a timer channel (like OSi_EnterDmaCallback); its entries follow the DMA / NDMA ones.
 void OSi_EnterTimerCallback(u32 channel, void (*callback)(void *), void *argument) {
-    irqFunctionTable[channel + 8].callback = callback;
-    irqFunctionTable[channel + 8].argument = argument;
+    OSi_IrqCallbackInfo[channel + 8].callback = callback;
+    OSi_IrqCallbackInfo[channel + 8].argument = argument;
     OS_EnableIrqMask(1 << (channel + 3));
-    irqFunctionTable[channel + 8].enable = 1;
+    OSi_IrqCallbackInfo[channel + 8].enable = 1;
 }
 
 // Master interrupt enable (IME, +0x208), interrupt enable (IE, +0x210) and request flags (IF, +0x214) as one block.

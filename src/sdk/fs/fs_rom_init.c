@@ -17,26 +17,26 @@ void FSi_InitRomArchive(u32 dmaNo) {
     s32 mounted;
 
     CARD_Init();
-    data_021297b8.dmaNo = dmaNo;
-    data_021297b8.value = OS_GetLockID();
-    FS_InitArchive(&data_021297c0);
-    func_0200fd08(&data_021297c0, data_020dfb70, 3);
+    fsRomState.dmaNo = dmaNo;
+    fsRomState.lockId = OS_GetLockID();
+    FS_InitArchive(&fsRomArchive);
+    FS_RegisterArchiveName(&fsRomArchive, fsStrRomArchiveName, 3);
     if (OS_GetBootType() == 1) {
         headerFnt = (FsCardHeaderTables *)CARD_GetOwnRomHeader();
         headerFat = (FsCardHeaderTables *)CARD_GetOwnRomHeader();
-        FS_SetArchiveProc(&data_021297c0, (void *)FsRom_Command, 0x682);
+        FS_SetArchiveProc(&fsRomArchive, (void *)FsRom_Command, 0x682);
         if (headerFnt->fntOffset != 0xffffffff && headerFnt->fntOffset != 0 && headerFat->fatOffset != 0xffffffff &&
             headerFat->fatOffset != 0) {
-            FS_LoadArchive(&data_021297c0, 0, headerFat->fatOffset, headerFat->fatSize, headerFnt->fntOffset,
+            FS_LoadArchive(&fsRomArchive, 0, headerFat->fatOffset, headerFat->fatSize, headerFnt->fntOffset,
                            headerFnt->fntSize, FSi_ReadRomCallback, NULL);
         }
     } else {
-        func_02005470(&data_021297c0);
+        FSi_OverrideRomArchive(&fsRomArchive);
     }
-    mounted = (data_021297c0.flag & 2) != 0;
+    mounted = (fsRomArchive.flag & 2) != 0;
     if (!mounted) {
-        FS_SetArchiveProc(&data_021297c0, (void *)Obj_CodeForArg, 0xffffffff);
-        FS_LoadArchive(&data_021297c0, 0, 0, 0, 0, 0, (FSArchiveAccessFunc)Stub_ReturnFourA, (FSArchiveAccessFunc)Stub_ReturnFourB);
+        FS_SetArchiveProc(&fsRomArchive, (void *)FSi_EmptyArchiveProc, 0xffffffff);
+        FS_LoadArchive(&fsRomArchive, 0, 0, 0, 0, 0, (FSArchiveAccessFunc)FSi_EmptyReadCallback, (FSArchiveAccessFunc)FSi_EmptyWriteCallback);
     }
-    FS_SetCurrentDirectory(data_020dfb74);
+    FS_SetCurrentDirectory(fsStrRomRootPath);
 }

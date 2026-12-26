@@ -60,7 +60,7 @@ s32 FSi_WaitForArchiveCompletion(FSFile *file, s32 result) {
     if (result == 0x100) {
         irqState = OS_DisableInterrupts();
         while ((file->stat & FS_FILE_STAT_DONE) == 0) {
-            Os_LinkThreadAndFlush(&file->queue);
+            OS_SleepThread(&file->queue);
         }
         OS_RestoreInterrupts(irqState);
         result = file->error;

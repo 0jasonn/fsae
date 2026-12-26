@@ -2,11 +2,11 @@
 #include "types.h"
 #include "sdk/fs/fs_archive.h"
 
-void Fs_ResetArchiveSlots(FSArchive *arc);
+void FSi_ROMFAT_Unmount(FSArchive *arc);
 
-// Fs_ResetArchiveSlots(arc) (0x02011ffc): checks the archive table (the result is unused; r0 still holds arc at the
+// FSi_ROMFAT_Unmount(arc) (0x02011ffc): checks the archive table (the result is unused; r0 still holds arc at the
 // call), then clears the first seven words of the archive's context.
-void Fs_ResetArchiveSlots(FSArchive *arc) {
+void FSi_ROMFAT_Unmount(FSArchive *arc) {
     FSArchiveContext *context;
 
     context = arc->context;

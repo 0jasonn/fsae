@@ -20,7 +20,7 @@ s32 RingBuf_Printf(const char *fmt, ...) {
         if (Task_LockOwnerTag[3] == OSi_ThreadInfo.current->id) {
             Task_LockDepth[3] += 1;
         } else {
-            OS_LockMutexFromWToR(&data_02127420.mutex);
+            OS_LockMutex(&data_02127420.mutex);
             Task_LockOwnerTag[3] = OSi_ThreadInfo.current->id;
             Task_LockDepth[3] = 1;
         }

@@ -14,6 +14,6 @@ typedef struct ChainNode {
 extern ChainNode *__global_destructor_chain;
 
 extern "C" void Chain_Push(u32 a, u32 b, ChainNode *node);
-extern "C" void Chain_Drain(void);
+extern "C" void __destroy_global_chain(void);
 
 #endif

@@ -5,28 +5,28 @@
 #include "sdk/pxi/pxi_fifo.h"
 #include "sdk/bios/bios_call.h"
 
-// PMi_InitSend() (0x0201c8b8): once only (the ready flag is 0), clears the busy flag and the parameter, calls
-// Engine_Relay0201a070, waits until the PXI callback for fifo 8 is ready, installs func_0201c958 as the receive
+// PM_Init() (0x0201c8b8): once only (the ready flag is 0), clears the busy flag and the parameter, calls
+// PXI_Init, waits until the PXI callback for fifo 8 is ready, installs PMi_CommonCallback as the receive
 // callback and copies the word at 0x02fffc3c into the two saved fields.
-void PMi_InitSend(void) {
-    if (data_0212b920.ready != 0) {
+void PM_Init(void) {
+    if (PMi_Work.initialized != 0) {
         return;
     }
-    data_0212b920.ready = 1;
-    data_0212b920.busy = 0;
-    data_0212b920.callback = NULL;
+    PMi_Work.initialized = 1;
+    PMi_Work.busy = 0;
+    PMi_Work.callback = NULL;
     *(u32 *)0x02fff684 = 0;
-    Engine_Relay0201a070();
+    PXI_Init();
     if (PXI_IsCallbackReady(8, 1) == 0) {
         do {
             WaitByLoop(100);
         } while (PXI_IsCallbackReady(8, 1) == 0);
     }
-    PXI_SetFifoRecvCallback(8, func_0201c958);
+    PXI_SetFifoRecvCallback(8, PMi_CommonCallback);
     {
         u32 word = *(u32 *)0x02fffc3c;
 
-        data_0212b920.unk_10 = word;
-        data_0212b920.unk_0c = word;
+        PMi_Work.dispOffCount = word;
+        PMi_Work.lcdOffCount = word;
     }
 }

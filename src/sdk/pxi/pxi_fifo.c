@@ -109,8 +109,8 @@ void PXIi_HandlerRecvFifoNotEmpty(void) {
         if (message.e.tag == 0) {
             continue;
         }
-        if (data_02129cd0[message.e.tag] != NULL) {
-            data_02129cd0[message.e.tag](message.e.tag, message.e.data, message.e.err);
+        if (FifoRecvCallbackTable[message.e.tag] != NULL) {
+            FifoRecvCallbackTable[message.e.tag](message.e.tag, message.e.data, message.e.err);
         } else if (!message.e.err) {
             message.e.err = 1;
             PxiSendWord(message.raw);

@@ -19,8 +19,8 @@ s32 GzFile_open(void *file, const char *path) {
     if (gzFileSystemReady == 0) {
         gzFileSystemReady = 1;
         FS_Init(0xffffffff);
-        packetSize = WBT_SetPacketSize(0, 0);
-        WBT_SetPacketSize(GlobalAlloc(packetSize), packetSize);
+        packetSize = FS_LoadTable(0, 0);
+        FS_LoadTable(GlobalAlloc(packetSize), packetSize);
     }
     FS_InitFile((FSFile *)file);
     return FS_FindDir((FSFile *)file, path) != FALSE;

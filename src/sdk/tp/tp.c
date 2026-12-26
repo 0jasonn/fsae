@@ -32,18 +32,18 @@ typedef struct TpUserInfo {
 
 // TP_Init() (0x0201c0e0): clears the state, waits for the ARM7 touch panel service and installs the receive callback.
 void TP_Init(void) {
-    if (data_0212b8e4.initialized != 0) {
+    if (tpState.initialized != 0) {
         return;
     }
-    data_0212b8e4.initialized = 1;
-    Engine_Relay0201a070();
-    data_0212b8e4.latestIndex = 0;
-    data_0212b8e4.callback = NULL;
-    data_0212b8e4.buffer = NULL;
-    data_0212b8e4.sampleState = 0;
-    data_0212b8e4.calibrated = 0;
-    data_0212b8e4.busyFlags = 0;
-    data_0212b8e4.errorFlags = 0;
+    tpState.initialized = 1;
+    PXI_Init();
+    tpState.latestIndex = 0;
+    tpState.callback = NULL;
+    tpState.buffer = NULL;
+    tpState.sampleState = 0;
+    tpState.calibrated = 0;
+    tpState.busyFlags = 0;
+    tpState.errorFlags = 0;
     while (!PXI_IsCallbackReady(6, 1)) {
     }
     PXI_SetFifoRecvCallback(6, TPi_TpCallback);
@@ -80,7 +80,7 @@ void TP_SetCalibrateParam(const TpCalibrateParam *calibrate) {
     s32 dotSize;
 
     if (calibrate == NULL) {
-        data_0212b8e4.calibrated = 0;
+        tpState.calibrated = 0;
         return;
     }
     savedIrq = OS_DisableInterrupts();
@@ -89,31 +89,31 @@ void TP_SetCalibrateParam(const TpCalibrateParam *calibrate) {
         REG_DIV.control = 0;
         REG_DIV.numerator = 0x10000000;
         REG_DIV.denominator = (u32)dotSize;
-        data_0212b8e4.calibration.x0 = calibrate->x0;
-        data_0212b8e4.calibration.xDotSize = dotSize;
+        tpState.calibration.x0 = calibrate->x0;
+        tpState.calibration.xDotSize = dotSize;
         while (REG_DIV.control & 0x8000) {
         }
-        data_0212b8e4.calibration.xScale = REG_DIV_RESULT;
+        tpState.calibration.xScale = REG_DIV_RESULT;
     } else {
-        data_0212b8e4.calibration.x0 = 0;
-        data_0212b8e4.calibration.xDotSize = 0;
-        data_0212b8e4.calibration.xScale = 0;
+        tpState.calibration.x0 = 0;
+        tpState.calibration.xDotSize = 0;
+        tpState.calibration.xScale = 0;
     }
     dotSize = calibrate->yDotSize;
     if (dotSize != 0) {
         REG_DIV.control = 0;
         REG_DIV.numerator = 0x10000000;
         REG_DIV.denominator = (u32)dotSize;
-        data_0212b8e4.calibration.y0 = calibrate->y0;
-        data_0212b8e4.calibration.yDotSize = dotSize;
+        tpState.calibration.y0 = calibrate->y0;
+        tpState.calibration.yDotSize = dotSize;
         while (REG_DIV.control & 0x8000) {
         }
-        data_0212b8e4.calibration.yScale = REG_DIV_RESULT;
+        tpState.calibration.yScale = REG_DIV_RESULT;
     } else {
-        data_0212b8e4.calibration.y0 = 0;
-        data_0212b8e4.calibration.yDotSize = 0;
-        data_0212b8e4.calibration.yScale = 0;
+        tpState.calibration.y0 = 0;
+        tpState.calibration.yDotSize = 0;
+        tpState.calibration.yScale = 0;
     }
     OS_RestoreInterrupts(savedIrq);
-    data_0212b8e4.calibrated = 1;
+    tpState.calibrated = 1;
 }

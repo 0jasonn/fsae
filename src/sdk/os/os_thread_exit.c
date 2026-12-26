@@ -14,7 +14,7 @@ void Os_ExitCurrentThread(void) {
     OsThread *thread;
 
     thread = *osThreadState.curHolder;
-    IrqCount_Acquire();
+    OS_DisableScheduler();
     OSi_UnlockAllMutex(thread);
     if (thread->link != NULL) {
         OSi_RemoveSpecifiedLinkFromQueue(thread->link, thread);
@@ -22,7 +22,7 @@ void Os_ExitCurrentThread(void) {
     OSi_RemoveThreadFromList(thread);
     thread->state = 2;
     OS_WakeupThread(&thread->joinQueue);
-    IrqCount_Release();
-    Os_IrqDisabledFlush();
+    OS_EnableScheduler();
+    OS_RescheduleThread();
     OS_Terminate();
 }

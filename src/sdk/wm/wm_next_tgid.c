@@ -8,12 +8,12 @@
 u16 WM_GetNextTgid(void) {
     u32 time[3];
 
-    if (data_020f24c0 == 0x10000) {
+    if (wmNextTgid == 0x10000) {
         RTC_Init();
-        if (RTCi_SetRegAdjust(time) == 0) {
-            data_020f24c0 = (u16)(time[2] + (time[1] << 8));
+        if (RTC_GetTime(time) == 0) {
+            wmNextTgid = (u16)(time[2] + (time[1] << 8));
         }
     }
-    data_020f24c0 = (u16)(data_020f24c0 + 1);
-    return data_020f24c0;
+    wmNextTgid = (u16)(wmNextTgid + 1);
+    return wmNextTgid;
 }

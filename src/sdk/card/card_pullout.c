@@ -10,15 +10,15 @@ void CARDi_WaitAsyncThunk(void) {
 }
 
 void CARDi_SetOwnSignature(const void *src) {
-    MI_CpuCopy8(src, data_0217e030, 0x88);
+    MI_CpuCopy8(src, CARDi_OwnSignature, 0x88);
 }
 
 void CARD_InitPulledOutCallback(void) {
-    Engine_Relay0201a070();
-    data_0217e2c0.insertCount = 0;
-    data_0217e2c0.pulledOut = 0;
+    PXI_Init();
+    cardPulledOutState.insertCount = 0;
+    cardPulledOutState.pulledOut = 0;
     PXI_SetFifoRecvCallback(0xe, CARDi_PulledOutCallback);
-    data_0217e2c0.callback = NULL;
+    cardPulledOutState.callback = NULL;
 }
 
 // Handles PXI pull-out and insertion notices. State fields are defined by
@@ -30,13 +30,13 @@ void CARDi_PulledOutCallback(u32 arg0, u32 message, s32 arg2) {
         s32 shouldTerminate;
         s32 (*callback)(void);
 
-        if (data_0217e2c0.pulledOut != 0) {
+        if (cardPulledOutState.pulledOut != 0) {
             return;
         }
         shouldTerminate = 1;
-        data_0217e2c0.pulledOut = 1;
+        cardPulledOutState.pulledOut = 1;
         CARDi_NotifyEvent(1, 0);
-        callback = data_0217e2c0.callback;
+        callback = cardPulledOutState.callback;
         if (callback != NULL) {
             shouldTerminate = callback();
         }
@@ -46,8 +46,8 @@ void CARDi_PulledOutCallback(u32 arg0, u32 message, s32 arg2) {
         return;
     }
     if (kind == 2) {
-        data_0217e2c0.insertCount++;
-        data_0217e2c0.pulledOut = 0;
+        cardPulledOutState.insertCount++;
+        cardPulledOutState.pulledOut = 0;
         CARDi_NotifyEvent(2, 0);
         return;
     }
@@ -57,5 +57,5 @@ void CARDi_PulledOutCallback(u32 arg0, u32 message, s32 arg2) {
 // Returns the current card pull-out state.
 
 s32 CARD_GetPulledOutFlag(void) {
-    return data_0217e2c0.pulledOut;
+    return cardPulledOutState.pulledOut;
 }

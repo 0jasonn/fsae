@@ -26,5 +26,5 @@ u32 RtcBCD2HEX(u32 bcd) {
 
 // RtcGetResultCallback(result, arg) (0x0201a920): completion callback of the synchronous wrappers; stores the result.
 void RtcGetResultCallback(s32 result, void *arg) {
-    data_02129d50.result = result;
+    rtcWork.result = result;
 }

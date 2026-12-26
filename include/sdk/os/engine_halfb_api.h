@@ -8,7 +8,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-u16 Engine_ReadHalfB(void);
+u16 OS_IsTickAvailable(void);
 #ifdef __cplusplus
 }
 #endif

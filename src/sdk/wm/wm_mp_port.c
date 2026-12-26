@@ -7,7 +7,7 @@
 
 // Checks the MP state and the data (not NULL, not the buffer being sent, 1..0x200 bytes), writes it back from the
 // cache and queues it for the port; returns 2 (operating) when the command was accepted.
-s32 func_02020128(void *callback, void *arg, void *sendData, u16 sendDataSize, u16 destBitmap, u16 port, u16 priority) {
+s32 WM_SetMPDataToPortEx(void *callback, void *arg, void *sendData, u16 sendDataSize, u16 destBitmap, u16 port, u16 priority) {
     s32 result;
     BOOL mpReady = TRUE;
     WmStatusBlock *status = ((WmWork *)WMi_GetWorkPointer())->status;

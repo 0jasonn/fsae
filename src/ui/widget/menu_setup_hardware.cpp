@@ -21,7 +21,7 @@ extern "C" void Menu_setupHardware(void *self, const void *param) {
     dst[1] = src[1];
     dst[2] = src[2];
     dst[3] = src[3];
-    Os_InitCommonWrap();
+    OS_Init();
     Stub_EmptyB();
     flag = (func_0218a870() != 0) ? 1 : 0;
     menu->sub.flag624 = (u8)flag;

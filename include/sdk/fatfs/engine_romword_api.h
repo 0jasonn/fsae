@@ -8,8 +8,8 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-u32 Engine_ReadRomWord(void);
-extern u32 data_020dfb40;
+u32 FATFS_GetArcnameList(void);
+extern u32 fatfsArcnameListPtr;
 #ifdef __cplusplus
 }
 #endif

@@ -58,6 +58,6 @@ void GetSubtaskPlayerStatus(int playerIndex, SUBTASK_PLAYER_WORK *status) {
         status->fireKey = saveSlots[multiSioSelect.index].b05 >> 4;
         status->medalValue = saveSlots[multiSioSelect.index].h06;
         status->ruppyValue = saveSlots[multiSioSelect.index].w18;
-        status->floatValue = func_0200dd38(floatValue);
+        status->floatValue = _ffixu(floatValue);
     }
 }

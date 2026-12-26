@@ -4,9 +4,9 @@
 #include "sdk/os/os_thread.h"
 #include "sdk/os/os_switch_api.h"
 
-// Os_LinkThreadAndFlush(queue) (0x02017a5c): with interrupts off, puts the current thread on queue (when queue is not
+// OS_SleepThread(queue) (0x02017a5c): with interrupts off, puts the current thread on queue (when queue is not
 // NULL) and clears the state word of the current thread, then runs Os_ThreadSwitch and restores the interrupts.
-void Os_LinkThreadAndFlush(void *queue) {
+void OS_SleepThread(void *queue) {
     OsThreadQueue *threadQueue = (OsThreadQueue *)queue;
     u32 state;
     OsThread *current;

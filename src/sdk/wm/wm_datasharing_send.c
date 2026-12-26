@@ -32,7 +32,7 @@ void WmDataSharingSendDataSet(WmDataSharing *sharing, s32 flag) {
             sharing->dataSets[index].receivedBitmap &= 0xfffe;
         }
         OS_RestoreInterrupts(lock);
-        status = func_02020128((void *)WmDataSharingSetDataCallback, sharing, &sharing->dataSets[index], sharing->dataSetLength,
+        status = WM_SetMPDataToPortEx((void *)WmDataSharingSetDataCallback, sharing, &sharing->dataSets[index], sharing->dataSetLength,
                                       sharing->aidBitmap & connected, sharing->port, 1);
         if (status == 7) {
             sharing->sequence[index] = 0xffff;

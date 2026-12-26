@@ -6,7 +6,7 @@ void *__memcpy(void *dst, const void *src, u32 n);
 
 // MSL ctype isupper: the int parameter keeps its own zero for the out-of-range result.
 static inline int msl_isupper(int c) {
-    return (c < 0 || c >= 128) ? 0 : (int)(data_020c8d7c[c] & 0x200);
+    return (c < 0 || c >= 128) ? 0 : (int)(__ctype_mapC[c] & 0x200);
 }
 
 // Floating point conversion (%e %E %f %F %g %G) of a double: writes backwards from end and returns the start of the
@@ -42,16 +42,16 @@ u8 *float2str(f64 num, u8 *end, PrintFormat format) {
         if (num < 0.0) {
             p = end - 5;
             if (msl_isupper(format.conversionChar)) {
-                __memcpy(p, &data_020df914, sizeof(MslText5));
+                __memcpy(p, &mslTextNegInfUpper, sizeof(MslText5));
             } else {
-                __memcpy(p, &data_020df91c, sizeof(MslText5));
+                __memcpy(p, &mslTextNegInfLower, sizeof(MslText5));
             }
         } else {
             p = end - 4;
             if (msl_isupper(format.conversionChar)) {
-                __memcpy(p, &data_020df924, sizeof(MslText4));
+                __memcpy(p, &mslTextInfUpper, sizeof(MslText4));
             } else {
-                __memcpy(p, &data_020df928, sizeof(MslText4));
+                __memcpy(p, &mslTextInfLower, sizeof(MslText4));
             }
         }
         return p;
@@ -59,16 +59,16 @@ u8 *float2str(f64 num, u8 *end, PrintFormat format) {
         if (dec.sign) {
             p = end - 5;
             if (msl_isupper(format.conversionChar)) {
-                __memcpy(p, &data_020df92c, sizeof(MslText5));
+                __memcpy(p, &mslTextNegNanUpper, sizeof(MslText5));
             } else {
-                __memcpy(p, &data_020df934, sizeof(MslText5));
+                __memcpy(p, &mslTextNegNanLower, sizeof(MslText5));
             }
         } else {
             p = end - 4;
             if (msl_isupper(format.conversionChar)) {
-                __memcpy(p, &data_020df93c, sizeof(MslText4));
+                __memcpy(p, &mslTextNanUpper, sizeof(MslText4));
             } else {
-                __memcpy(p, &data_020df940, sizeof(MslText4));
+                __memcpy(p, &mslTextNanLower, sizeof(MslText4));
             }
         }
         return p;

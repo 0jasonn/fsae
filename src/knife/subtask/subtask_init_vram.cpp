@@ -18,8 +18,8 @@ void subTask_init_vram(int mode) {
     subTaskSetBG2Offset_reset();
     subTaskSetBG3Offset_reset();
     GXS_SetGraphicsMode(0);
-    Vram_SetBankGroupA(4);
-    Vram_SetBankGroupB(0x80);
+    GX_SetBankForSubBG(4);
+    GX_SetBankForSubBGExtPltt(0x80);
     *(volatile u16 *)0x0400100e = (*(volatile u16 *)0x0400100e & 0x43) | 0x1090;
     *(volatile u16 *)0x0400100c = (*(volatile u16 *)0x0400100c & 0x43) | 0x5100;
     *(volatile u16 *)0x0400100a = (*(volatile u16 *)0x0400100a & 0x43) | 0x5300;

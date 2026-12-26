@@ -14,11 +14,11 @@ void OS_InitArena(void) {
     s32 zero;
     s32 id;
 
-    if (data_02129b94.initialized != 0) {
+    if (OSi_ArenaState.initialized != 0) {
         return;
     }
     zero = 0;
-    data_02129b94.initialized = 1;
+    OSi_ArenaState.initialized = 1;
     OS_SetArenaHi(zero, OS_GetInitArenaHi(zero));
     OS_SetArenaLo(zero, OS_GetInitArenaLo(zero));
     id = 2;
@@ -41,11 +41,11 @@ void OS_InitArena(void) {
 void OS_InitArenaEx(void) {
     s32 id;
 
-    Device_InitFlags();
+    OS_GetConsoleType();
     id = 2;
     OS_SetArenaHi(id, OS_GetInitArenaHi(id));
     OS_SetArenaLo(id, OS_GetInitArenaLo(id));
-    func_0218a5b8();
+    OSi_SetMainExProtectionRegion();
 }
 
 void *OS_GetArenaHi(s32 id) {
@@ -62,10 +62,10 @@ void *OS_GetInitArenaHi(s32 id) {
     case 0:
         return (void *)0x2f80000;
     case 2:
-        if (data_02129b94.hasExtendedMemory == 0) {
+        if (OSi_ArenaState.hasExtendedMemory == 0) {
             return 0;
         }
-        if ((Device_InitFlags() & 0xf) == 4) {
+        if ((OS_GetConsoleType() & 0xf) == 4) {
             return 0;
         }
         return (void *)0xdf00000;
@@ -95,21 +95,21 @@ void *OS_GetInitArenaHi(s32 id) {
     }
 }
 
-// MATCHED (T2 round 20): OS_GetInitArenaLo 0x02018840. The ROM pools 0xd000000 as a relocation against a symbol, so the value is data_0d000000[] (declared in sdk/os/os_arena_init.h).
-// NEEDS an absolute symbol data_0d000000 = 0x0d000000, defined like SDK_IRQ_STACKSIZE and SDK_SYS_STACKSIZE (linker script or symbols.txt; reviewer, T2 may not edit config/).
+// MATCHED (T2 round 20): OS_GetInitArenaLo 0x02018840. The ROM pools 0xd000000 as a relocation against a symbol, so the value is SDK_SECTION_ARENA_EX_START[] (declared in sdk/os/os_arena_init.h).
+// NEEDS an absolute symbol SDK_SECTION_ARENA_EX_START = 0x0d000000, defined like SDK_IRQ_STACKSIZE and SDK_SYS_STACKSIZE (linker script or symbols.txt; reviewer, T2 may not edit config/).
 
 void *OS_GetInitArenaLo(s32 id) {
     switch (id) {
     case 0:
         return (void *)0x21bfc60;
     case 2:
-        if (data_02129b94.hasExtendedMemory == 0) {
+        if (OSi_ArenaState.hasExtendedMemory == 0) {
             return 0;
         }
-        if ((Device_InitFlags() & 0xf) == 4) {
+        if ((OS_GetConsoleType() & 0xf) == 4) {
             return 0;
         }
-        return data_0d000000;
+        return SDK_SECTION_ARENA_EX_START;
     case 3:
         return (void *)0x1ff82c0;
     case 4:
@@ -219,7 +219,7 @@ void *OS_AllocFromHeap(s32 id, s32 heap, u32 size) {
     u32 leftover;
 
     state = OS_DisableInterrupts();
-    info = data_02129b9c[id];
+    info = OSiHeapInfo[id];
     if (info == NULL) {
         OS_RestoreInterrupts(state);
         return NULL;
@@ -269,7 +269,7 @@ void OS_FreeToHeap(s32 id, s32 heap, void *ptr) {
     u32 state;
 
     state = OS_DisableInterrupts();
-    info = data_02129b9c[id];
+    info = OSiHeapInfo[id];
     if (heap < 0) {
         heap = info->currentHeap;
     }

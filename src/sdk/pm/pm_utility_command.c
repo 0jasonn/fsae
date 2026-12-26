@@ -9,7 +9,7 @@ s32 PMi_SendSleepStart(u32 mode, u32 param) {
 
     words[0] = 0x3006000;
     PMi_TryToSendPxiDataTillSuccess(words, 1);
-    while (func_0201d314(0, 2, 0, 1) != 1) {
+    while (PMi_SetLCDPower(0, 2, 0, 1) != 1) {
     }
     words[0] = (mode & 0xff) | 0x2006200;
     words[1] = 0x1010000 | (u16)param;
@@ -65,8 +65,8 @@ s32 PMi_SetLEDAsync(u32 value, PMiCallback callback, u32 arg) {
     return PM_SendUtilityCommandAsync(command, 0, NULL, callback, arg);
 }
 
-// PMi_SetSoundVolume(value) (0x0201cd30): synchronous PMi_SetLEDAsync.
-s32 PMi_SetSoundVolume(u32 value) {
+// PMi_SetLED(value) (0x0201cd30): synchronous PMi_SetLEDAsync.
+s32 PMi_SetLED(u32 value) {
     u32 result;
     s32 error = PMi_SetLEDAsync(value, (PMiCallback)PMi_DummyCallback, (u32)&result);
 
@@ -125,7 +125,7 @@ s32 PM_SetBackLight(u32 target, u32 on) {
 // PM_ForceToPowerOffAsync(callback, arg) (0x0201ce08): starts the forced power off: marks the PM state, avoids an LCD
 // reset, runs the pre-power-off callback list and sends command 0xe.
 s32 PM_ForceToPowerOffAsync(PMiCallback callback, u32 arg) {
-    data_0212b920.lcdPowerState = 3;
+    PMi_Work.exitFactor = 3;
     PMi_LCDOnAvoidReset();
     PMi_ExecuteList(PM_FORCE_OFF_CALLBACK_LIST);
     return PM_SendUtilityCommandAsync(0xe, 0, NULL, callback, arg);
@@ -140,8 +140,8 @@ s32 PMi_ForceToPowerOff(void) {
     if (error != 0) {
         return error;
     }
-    data_020dfbe4 = 0xc;
+    PMi_WaitBusyMethod = 0xc;
     PMi_WaitBusy();
-    data_020dfbe4 = 2;
+    PMi_WaitBusyMethod = 2;
     return result;
 }

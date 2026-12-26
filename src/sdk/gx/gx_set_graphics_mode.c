@@ -6,12 +6,12 @@ void GX_SetGraphicsMode(u32 dispMode, u32 bgMode, u32 bg0As3d) {
     volatile u32 *dispcnt = (volatile u32 *)0x4000000;
 
     mode = *dispcnt;
-    data_02129824 = dispMode;
-    if (data_020dfb7c.isDispOn == 0) {
+    GXi_SavedDispMode = dispMode;
+    if (GXi_DisplayState.isDispOn == 0) {
         dispMode = 0;
     }
     *dispcnt = ((mode & 0xfff0fff0) | (dispMode << 16) | bgMode) | (bg0As3d << 3);
-    if (data_02129824 == 0) {
-        data_020dfb7c.isDispOn = 0;
+    if (GXi_SavedDispMode == 0) {
+        GXi_DisplayState.isDispOn = 0;
     }
 }

@@ -30,5 +30,5 @@ asm void OS_DisableProtectionUnit(void) {
 }
 
 void OS_SetProtectionRegionParam(u32 region, u32 value) {
-    data_020dfba4[region](value);
+    OSi_ProtectionRegionSetterTable[region](value);
 }

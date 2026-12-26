@@ -11,7 +11,7 @@ void OS_InitException(void) {
     u32 valid = 0;
     u32 handler = *(u32 *)0x2fffd9c;
 
-    data_02129bc0.sharedHandler = handler;
+    OSi_ExceptionState.sharedHandler = handler;
     if (handler >= 0x2600000) {
         if (handler < 0x2800000) {
             valid = 1;
@@ -20,9 +20,9 @@ void OS_InitException(void) {
     if (valid == 0) {
         handler = 0;
     }
-    data_02129bc0.handler = handler;
+    OSi_ExceptionState.handler = handler;
     if (handler == 0) {
         *(u32 *)0x2fffd9c = (u32)OSi_ExceptionHandler;
     }
-    data_02129bc0.enabled = 0;
+    OSi_ExceptionState.userHandler = 0;
 }

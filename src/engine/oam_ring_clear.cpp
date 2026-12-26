@@ -23,7 +23,7 @@ extern "C" void OamRing_Clear(OamRing *ring) {
         if (dmaNo != (u32)-1) {
             MIi_DmaFill32(dmaNo, dst, 0xc0, bytes, 1);
         } else {
-            OSi_CpuClear32(0xc0, dst, bytes);
+            MIi_CpuClear32(0xc0, dst, bytes);
         }
     } else {
         u8 *block = Block(ring->bank);

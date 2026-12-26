@@ -6,8 +6,8 @@
 #include "engine/entity.h"
 
 extern "C" {
-void Task_Flush(s32 flag);
-void Task_Start(void);
+void exit(s32 flag);
+void abort(void);
 }
 
 #endif

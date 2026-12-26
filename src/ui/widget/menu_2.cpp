@@ -5,11 +5,11 @@
 // Forward to the sub-screen and main-screen BG3 writers.
 
 void Menu_Bg3WriteA(void *source, s32 offset, s32 size) {
-    BgScr_CopyBG3(source, offset, size);
+    GXS_LoadBG3Scr(source, offset, size);
 }
 
 void Menu_Bg3WriteB(void *source, s32 offset, s32 size) {
-    BgScr_CopyBG3Alt(source, offset, size);
+    GX_LoadBG3Scr(source, offset, size);
 }
 
 // Handles one input request: the event kind picks an action, then pressed sets the state and released clears it.

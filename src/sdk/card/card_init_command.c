@@ -4,7 +4,7 @@
 #include "sdk/mi/mi_memory.h"
 
 void CARDi_InitCommand(void) {
-    u8 *commandArea = data_0217da80;
+    u8 *commandArea = CARDi_CommandArea;
     CardTaskWork *resource = (CardTaskWork *)&cardi_common;
     u32 size = 0x60;
 

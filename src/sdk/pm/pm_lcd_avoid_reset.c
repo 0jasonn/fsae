@@ -9,8 +9,8 @@ void PMi_LCDOnAvoidReset(void) {
     u32 savedFlags;
 
     OS_SpinWaitSysCycles(0x360000);
-    savedFlags = data_020dfbe4;
-    data_020dfbe4 = 0xe;
+    savedFlags = PMi_WaitBusyMethod;
+    PMi_WaitBusyMethod = 0xe;
     if (PM_GetLCDPower() != 1) {
         if (PM_SetBackLight(2, 0) != 0) {
             do {
@@ -23,5 +23,5 @@ void PMi_LCDOnAvoidReset(void) {
             } while (PM_SetLCDPower(1) == 0);
         }
     }
-    data_020dfbe4 = savedFlags;
+    PMi_WaitBusyMethod = savedFlags;
 }

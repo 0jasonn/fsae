@@ -18,7 +18,7 @@
 // takara_resetFlags, 0x0207bcd4. Clears the opened-chest flags and the 0x80-byte chest table.
 void takara_resetFlags(void) {
     takara_openedBits = 0;
-    OSi_CpuClear32(0xffffffff, takaraEntries, 0x80);
+    MIi_CpuClear32(0xffffffff, takaraEntries, 0x80);
 }
 
 // TakaraOpen, 0x0207bd00. Opens the chest with this id: the first time, plays the sound, sets its flag, runs the

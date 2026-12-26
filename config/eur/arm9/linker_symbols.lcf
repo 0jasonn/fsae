@@ -1,76 +1,72 @@
     /* ARM9 code calls these helpers at fixed addresses outside the linked image. */
-    DmaCopy32Fast = 0x021893a0;
-    func_0218a5d4 = 0x0218a5d4;
-    func_0218a5fc = 0x0218a5fc;
-    func_02189868 = 0x02189868;
-    func_0218a570 = 0x0218a570;
-    func_0218a76c = 0x0218a76c;
+    MI_NDmaCopy = 0x021893a0;
+    OSi_IsAvailableWireless_arm9i = 0x0218a5d4;
+    OSi_IsForceDisableWireless_arm9i = 0x0218a5fc;
+    MIi_InitWramManager_arm9i = 0x02189868;
+    OSi_EnterNDmaCallback_arm9i = 0x0218a570;
+    PMi_StartExit = 0x0218a76c;
     func_0218a860 = 0x0218a860;
     func_0218a870 = 0x0218a870;
     /* TWL CARD DMA interface, outside the linked ARM9 image. */
-    data_0218aa08 = 0x0218aa08;
+    cardNDmaInterface = 0x0218aa08;
     /* MI DMA helpers in ITCM-copied code outside the linked image (mi_dma.cpp, mi_card_dma.cpp). */
-    DmaCopy32AsyncFast = 0x021893f8;
-    DmaWaitFast = 0x0218947c;
-    func_02189338 = 0x02189338;
-    func_0218a5b8 = 0x0218a5b8;
+    MI_NDmaCopyAsync = 0x021893f8;
+    MI_WaitNDma = 0x0218947c;
+    MI_InitNDma = 0x02189338;
+    OSi_SetMainExProtectionRegion = 0x0218a5b8;
     func_0218a804 = 0x0218a804;
     /* Linker-defined stack sizes that the OS arena code loads from literal pools. */
     SDK_IRQ_STACKSIZE = 0x400;
     SDK_SYS_STACKSIZE = 0;
     /* Arena base that OS_GetInitArenaLo loads from its literal pool as a relocated word (0x0d000000). */
-    data_0d000000 = 0x0d000000;
-    /* Second name of the FS archive list head data_02128924, pooled twice by FS_RegisterArchiveName and FS_ReleaseArchiveName. */
+    SDK_SECTION_ARENA_EX_START = 0x0d000000;
+    /* Second name of the FS archive list head fsArchiveState, pooled twice by FS_RegisterArchiveName and FS_ReleaseArchiveName. */
     FSi_ArchiveListHead = 0x02128924;
     /* Helpers outside the linked image called by FS_InitFatDriver, GX_Init (NDMA fill) and OSi_InitPrevTitleId. */
-    func_02188f10 = 0x02188f10;
-    func_02189350 = 0x02189350;
-    func_0218a620 = 0x0218a620;
+    FSi_InitFatDriver_arm9i = 0x02188f10;
+    MI_NDmaFill = 0x02189350;
+    OSi_FindTitleIdInList = 0x0218a620;
     /* PM and FS helpers outside the linked image (PM_ForceToPowerOff, PMi_PreSleepForDma, FSi_ReadSRLCallback, SRL loader). */
-    func_021894e4 = 0x021894e4;
-    func_0218a6b0 = 0x0218a6b0;
-    func_0218b768 = 0x0218b768;
-    func_0218ac04 = 0x0218ac04;
-    func_0218b0e4 = 0x0218b0e4;
-    data_021bfae0 = 0x021bfae0;
-    data_021bfb04 = 0x021bfb04;
-    data_021bfb08 = 0x021bfb08;
+    MI_StopAllNDma = 0x021894e4;
+    PMi_PreSleepForNDma = 0x0218a6b0;
+    CARD_ReadRomHashImage = 0x0218b768;
+    CARD_CalcRomHashBufferLength = 0x0218ac04;
+    CARD_InitRomHashContext = 0x0218b0e4;
+    OSi_PrevTitleId = 0x021bfae0;
+    fsSrlWorkMemory = 0x021bfb04;
+    fsSrlWorkMemorySize = 0x021bfb08;
     /* Targets of the thumb wrappers at 0x0200de08-0x0200dedc (outside the linked image). */
-    func_021876f4 = 0x021876f4;
-    func_021876fc = 0x021876fc;
-    func_02187708 = 0x02187708;
-    func_0218770c = 0x0218770c;
-    func_02187718 = 0x02187718;
-    func_0218771c = 0x0218771c;
-    /* Second (remainder) entry point inside the asm function _ll_udiv. */
-    func_0200d90c = 0x0200d90c;
-    /* Compiler helper name for unsigned 64-bit modulo: the remainder entry of _ll_udiv. */
+    SVCi_InitSignHeap = 0x021876f4;
+    SVCi_SHA1Init = 0x021876fc;
+    SVCi_SHA1Update = 0x02187708;
+    SVCi_SHA1GetHash = 0x0218770c;
+    SVCi_CalcSHA1 = 0x02187718;
+    SVCi_CompareSHA1 = 0x0218771c;
+    /* Compiler helper for unsigned 64-bit modulo: the remainder entry inside the asm function _ll_udiv. */
     _ull_mod = 0x0200d90c;
     /* Second entry point inside the asm function _ll_sdiv (_ll_udiv branches to it). */
     func_0200d7c4 = 0x0200d7c4;
-    /* Thumb routine outside the image called by func_02005470. */
-    func_02187338 = 0x02187338;
+    /* Thumb routine outside the image called by FSi_OverrideRomArchive. */
+    FSi_OverrideRomArchive_arm9i = 0x02187338;
     /* Second entry points inside the asm functions _dadd and _dsub (they branch into each other). */
     func_0200cb0c = 0x0200cb0c;
     func_0200ce3c = 0x0200ce3c;
     /* Second instruction of _u32_div_f, the entry _ll_udiv calls (runtime_div32.c has no label there). */
-    func_0200db5c = 0x0200db5c;
+    _u32_div_not_0_f = 0x0200db5c;
     /* Compiler-generated double multiply and equality helpers. */
-    /* Compiler helper name for the double to unsigned 64-bit conversion. */
-    _ll_ufrom_d = 0x0200dd78;
     _deq = 0x0200d5e0;
     _dls = 0x0200d544;
     /* Provisional names for the empty range table's coincident boundaries. */
     RangeTableStart = 0x020c8cfc;
     RangeTableEnd = 0x020c8cfc;
     /* PM callback-list helper in the original relocated ARM9i payload. */
-    func_0218a848 = 0x0218a848;
+    PMi_ExecutePostExitCallbackList = 0x0218a848;
     /* No-argument ARM9i wrapper that passes mode 1 to the shutdown path. */
-    func_0218a7b8 = 0x0218a7b8;
+    PM_ReadyToExit = 0x0218a7b8;
     /* CARD initialization entry in the same ARM9i payload (ARM). */
-    func_0218aa9c = 0x0218aa9c;
+    CARDi_CheckRomHashArena = 0x0218aa9c;
     /* MSL ctype class table. It is data inside the area symbols.txt labels as the thumb function func_020c8d20. */
-    data_020c8d7c = 0x020c8d7c;
+    __ctype_mapC = 0x020c8d7c;
     /* Members of the select-tag state and choice block (knife_message_select_tag.cpp) that other code pools by address. */
     msgGlyphColorMapIndex = 0x0217d354;
     msgChoiceColumns = 0x0217d35c;

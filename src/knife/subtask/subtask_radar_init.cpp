@@ -51,7 +51,7 @@ void subTask_radar_init(void) {
     GetSubtaskRadarStatus(status);
     drawRadarStatus(status);
     DC_FlushRange((u8 *)info->scrChunk + 0xc, ((u32 *)info->scrChunk)[2]);
-    BgScr_CopyBG2((u8 *)info->scrChunk + 0xc, 0, ((u32 *)info->scrChunk)[2]);
+    GXS_LoadBG2Scr((u8 *)info->scrChunk + 0xc, 0, ((u32 *)info->scrChunk)[2]);
     MI_WaitDma(OamRing_dmaNo);
     subTask_init_obj(-1, 0x28, -1, -1);
     subTask_init_obj_lang(4, 0);

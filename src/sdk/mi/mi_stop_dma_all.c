@@ -1,7 +1,7 @@
 #include "sdk/mi/mi_dma.h"
 
 // Stops all four DMA channels.
-void OS_StopTimer64(void) {
+void MI_StopAllDma(void) {
     MI_StopDma(0);
     MI_StopDma(1);
     MI_StopDma(2);

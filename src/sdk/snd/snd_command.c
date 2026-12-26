@@ -31,7 +31,7 @@ enum {
     SND_CMD_READ_DRIVER_INFO = 33
 };
 
-extern u32 data_02129d90;
+extern u32 sndInitialized;
 
 // SND_StopSeq(playerNo) (0x0201ab90) ... SNDi_SetSurroundDecay (0x0201af5c): thin wrappers around PushCommand_impl.
 
@@ -171,11 +171,11 @@ void PushCommand_impl(u32 command, u32 arg0, u32 arg1, u32 arg2, u32 arg3) {
 
 // SND_Init() (0x0201afc0): one-time setup of the command queue and alarms.
 void SND_Init(void) {
-    if (data_02129d90 != 0) {
+    if (sndInitialized != 0) {
         return;
     }
-    data_02129d90 = 1;
-    OS_InitMutex(&data_02129d94);
+    sndInitialized = 1;
+    OS_InitMutex(&SNDi_Mutex);
     SND_CommandInit();
     SND_AlarmInit();
 }

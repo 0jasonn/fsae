@@ -4,15 +4,15 @@
 // TwlSDK OS tick counter (timer 0).
 #include "types.h"
 
-// data_02129c60: tick counter state. The high part of the 48-bit tick count is kept shifted at +8.
+// OSi_TickState: tick counter state. The high part of the 48-bit tick count is kept shifted at +8.
 typedef struct OsTickState {
     u16 initialised; // 0x00
     u8 unk_02[6];    // 0x02
     u64 counter;     // 0x08
 } OsTickState;
 
-extern OsTickState data_02129c60;
-extern volatile u64 data_02129c68; // same bytes as data_02129c60.counter; OS_GetLowEntropyData reads it as a symbol of its own
+extern OsTickState OSi_TickState;
+extern volatile u64 OSi_TickCounter; // same bytes as OSi_TickState.counter; OS_GetLowEntropyData reads it as a symbol of its own
 
 #ifdef __cplusplus
 extern "C" {

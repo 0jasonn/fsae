@@ -16,7 +16,7 @@ void Knife_Comm_WirelessManager_update_idle2child(void *self) {
     s32 ret;
 
     wm = (WirelessManagerWork *)self;
-    switch (wm->timer) {
+    switch (wm->stateStep) {
     case 0:
     case 2:
         break;
@@ -24,7 +24,7 @@ void Knife_Comm_WirelessManager_update_idle2child(void *self) {
         if (Knife_Comm_WirelessManager_allocMPBuffer(self) != 0) {
             ret = Knife_Comm_WirelessManager_handleResult(self, WM_StartMP((void *)Knife_Comm_WirelessManager_callback_WM_StartMP, wm->recvBuf, (u16)wm->recvSize, wm->sendBuf, (u16)wm->sendSize, 1), 0, wmChildStartMpName);
             if (ret != 0) {
-                wm->timer = 2;
+                wm->stateStep = 2;
                 return;
             }
             Knife_Comm_WirelessManager_internalReset(self);
@@ -36,7 +36,7 @@ void Knife_Comm_WirelessManager_update_idle2child(void *self) {
     case 3:
         WM_FIELD(self, 0x1cde, u16) = (u16)(WM_GetConnectedAIDs() | (1 << WM_GetAID()));
         wm->state = 11;
-        wm->timer = 0;
+        wm->stateStep = 0;
         wm->callPending = 0;
         break;
     }
@@ -54,28 +54,28 @@ void Knife_Comm_WirelessManager_update_child(void *self) {
     u16 i;
 
     wm = (WirelessManagerWork *)self;
-    switch (wm->timer) {
+    switch (wm->stateStep) {
     case 0:
         MI_CpuFill8((u8 *)self + 0x1c5c, 0, 0x40);
-        wm->linkValue = 0;
+        wm->receivedAidMask = 0;
         result = WM_StepDataSharing((u8 *)self + 0x1e0, (u8 *)self + 0xa0, (u8 *)self + 0xac0);
         ret = Knife_Comm_WirelessManager_handleResult(self, result, 0, wmChildDataSharingName);
         if (ret == 0) {
-            wm->timer = 1;
+            wm->stateStep = 1;
             return;
         }
         if (result == 5) {
             wm->noDataFlag = 1;
             return;
         }
-        wm->linkValue = *(u16 *)((u8 *)self + 0xac2);
+        wm->receivedAidMask = *(u16 *)((u8 *)self + 0xac2);
         for (i = 0; i < WM_FIELD(self, 0x1b0, u16) + 1; i++) {
-            if (wm->linkValue & (1 << i)) {
-                wm->slots[i] = (u32)WM_GetSharedDataAddress((u8 *)self + 0x1e0, (u8 *)self + 0xac0, i);
+            if (wm->receivedAidMask & (1 << i)) {
+                wm->sharedData[i] = (u32)WM_GetSharedDataAddress((u8 *)self + 0x1e0, (u8 *)self + 0xac0, i);
             }
         }
-        if (wm->slots[0] != 0) {
-            WM_FIELD(self, 0x1cde, u16) = *(u16 *)wm->slots[0];
+        if (wm->sharedData[0] != 0) {
+            WM_FIELD(self, 0x1cde, u16) = *(u16 *)wm->sharedData[0];
         }
         return;
     case 1:

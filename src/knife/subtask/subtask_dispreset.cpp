@@ -35,8 +35,8 @@ void subtask_vblank(void) {
     *(volatile u32 *)0x04001018 = BG_OFFSET(screenResources.panelPos[2].x, screenResources.panelPos[2].y);
     *(volatile u32 *)0x0400101c = BG_OFFSET(screenResources.panelPos[3].x, screenResources.panelPos[3].y);
 
-    SubtaskCopyFunc screenFuncs[4] = {BgScr_CopyBG0, BgScr_CopyBG1, BgScr_CopyBG2, BgScr_CopyBG3};
-    SubtaskCopyFunc charFuncs[4] = {BgChar_CopyBG0, BgChar_CopyBG1, BgChar_CopyBG2, BgChar_CopyBG3};
+    SubtaskCopyFunc screenFuncs[4] = {GXS_LoadBG0Scr, GXS_LoadBG1Scr, GXS_LoadBG2Scr, GXS_LoadBG3Scr};
+    SubtaskCopyFunc charFuncs[4] = {GXS_LoadBG0Char, GXS_LoadBG1Char, GXS_LoadBG2Char, GXS_LoadBG3Char};
 
     for (u32 i = 0; i < screenResources.objPaletteCount; i++) {
         ScreenTransfer *entry = &screenResources.objPalette[i];

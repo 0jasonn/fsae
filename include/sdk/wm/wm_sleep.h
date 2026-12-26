@@ -8,7 +8,7 @@ extern "C" {
 #endif
 void WMi_RegisterSleepCallback(void);
 void WMi_UnregisterSleepCallback(void);
-void OSi_TerminateThunk(void);
+void WmSleepCallback(void);
 #ifdef __cplusplus
 }
 #endif

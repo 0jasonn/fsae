@@ -6,9 +6,9 @@ extern OsMutex data_02127480; // the mutex of lock region 7 (&Task_LockMutex + 7
 typedef void (*TaskSlotFunc)(s32 slot);
 extern TaskSlotFunc signal_funcs[];
 
-// TaskSlot_Release(slot) (0x0200813c): slots 1 to 7. Under lock region 7 reads the slot entry and clears it unless it
-// is 1. An entry of 0 (other than slot 1) flushes the task first; a callback entry is called with the slot.
-s32 TaskSlot_Release(s32 slot) {
+// raise(signal): signals 1 to 7. Under lock region 7 reads the handler and resets it to the default, unless it is ignored
+// (1). The default action (0) ends the program with exit(0), except for signal 1; otherwise the handler is called.
+s32 raise(s32 slot) {
     TaskSlotFunc entry;
     s32 index;
 
@@ -22,7 +22,7 @@ s32 TaskSlot_Release(s32 slot) {
         if (Task_LockOwnerTag[7] == OSi_ThreadInfo.current->id) {
             Task_LockDepth[7] += 1;
         } else {
-            OS_LockMutexFromWToR(&data_02127480);
+            OS_LockMutex(&data_02127480);
             Task_LockOwnerTag[7] = OSi_ThreadInfo.current->id;
             Task_LockDepth[7] = 1;
         }
@@ -40,7 +40,7 @@ s32 TaskSlot_Release(s32 slot) {
         return 0;
     }
     if (entry == 0) {
-        Task_Flush(0);
+        exit(0);
     }
     entry(slot);
     return 0;

@@ -1,50 +1,39 @@
-#include "engine/functions.h"
-#include "global.h"
-#include "types.h"
-#include "engine/timer_advance.h"
-#include "engine/entry_update_api.h"
+#include "sdk/msl/msl_file.h"
 
-// Entry record (0x4c bytes) walked by Entries_ProcessAll and processed by Entry_Update. Its timer fields match
-// TimerAdvanceRec.
+// Flushes the stream, or every open one for NULL. A closed stream or one with an error fails with -1, a read-only one has
+// nothing to flush. Only the writing state (1) writes the buffer; the other states go back to neutral. When the write
+// fails, the error flag is set and -1 is returned.
+s32 fflush(MslFile *file) {
+    s32 result;
 
-
-// Processes one entry: NULL walks the whole table through Entries_ProcessAll. A finished or mode-less entry fails with
-// -1; kind 1 is done; state 1 runs the timer step and retires the entry, the other states settle to 0. A failing timer
-// step marks the entry finished and returns -1.
-
-s32 Entry_Update(u8 *entry) {
-    EntryRec *rec;
-    s32 timerResult;
-
-    rec = (EntryRec *)entry;
-    if (rec == NULL) {
-        return Entries_ProcessAll();
+    if (file == NULL) {
+        return __flush_all();
     }
-    if (rec->finished != 0 || rec->flags.mode == 0) {
+    if (file->state.error != 0 || file->mode.fileKind == 0) {
         return -1;
     }
-    if (rec->flags.kind == 1) {
+    if (file->mode.ioMode == 1) {
         return 0;
     }
-    if (rec->stateWord.state >= 3) {
-        rec->stateWord.state = 2;
+    if (file->state.ioState >= 3) {
+        file->state.ioState = 2;
     }
-    if (rec->stateWord.state == 2) {
-        rec->delta = 0;
+    if (file->state.ioState == 2) {
+        file->bufferLen = 0;
     }
-    if (rec->stateWord.state != 1) {
-        rec->stateWord.state = 0;
+    if (file->state.ioState != 1) {
+        file->state.ioState = 0;
         return 0;
     }
-    timerResult = Timer_Advance((TimerAdvanceRec *)rec, NULL);
-    if (timerResult != 0) {
-        s32 finishedFlag = 1;
-        rec->finished = finishedFlag;
-        rec->delta = 0;
-        return finishedFlag - 2;
+    result = __flush_buffer(file, NULL);
+    if (result != 0) {
+        s32 errorFlag = 1;
+        file->state.error = errorFlag;
+        file->bufferLen = 0;
+        return errorFlag - 2;
     }
-    rec->stateWord.state = 0;
-    rec->value = 0;
-    rec->delta = 0;
+    file->state.ioState = 0;
+    file->position = 0;
+    file->bufferLen = 0;
     return 0;
 }

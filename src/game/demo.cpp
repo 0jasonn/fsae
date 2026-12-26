@@ -78,6 +78,6 @@ int demoWaitCk(void) {
 
 // DemoBgBuffClear (0x0202a92c): clears the two neighbour grids (0xb004 bytes each).
 void DemoBgBuffClear(void) {
-    OSi_CpuClear32(0, &bgBuffLayer1, sizeof(BG_BUFF_));
-    OSi_CpuClear32(0, &bgBuffLayer2, sizeof(BG_BUFF_));
+    MIi_CpuClear32(0, &bgBuffLayer1, sizeof(BG_BUFF_));
+    MIi_CpuClear32(0, &bgBuffLayer2, sizeof(BG_BUFF_));
 }

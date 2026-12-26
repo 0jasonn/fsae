@@ -4,9 +4,9 @@
 #include "sdk/fatfs/fatfs.h"
 
 void FS_InitFatDriver(void) {
-    if (data_0212981c.fatInitialised != 0) {
+    if (fsInitState.fatInitialised != 0) {
         return;
     }
-    data_0212981c.fatInitialised = 1;
-    func_02188f10();
+    fsInitState.fatInitialised = 1;
+    FSi_InitFatDriver_arm9i();
 }

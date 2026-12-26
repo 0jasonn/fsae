@@ -14,15 +14,15 @@ u16 *FSi_GetUnicodeBuffer(const char *path) {
     index = 0;
     buffer = NULL;
     irqState = OS_DisableInterrupts();
-    if (data_02128b38 == 0) {
-        data_02128b38 = 1;
-        OS_InitMessageQueue(&data_02128b4c, data_02128b3c, 4);
+    if (fsUnicodePoolInitialized == 0) {
+        fsUnicodePoolInitialized = 1;
+        OS_InitMessageQueue(&fsUnicodeBufferQueue, fsUnicodeQueueMessages, 4);
         for (index = 0; index < 4; index++) {
-            OS_SendMessage(&data_02128b4c, data_02128b6c[index], 1);
+            OS_SendMessage(&fsUnicodeBufferQueue, fsUnicodeBuffers[index], 1);
         }
     }
     OS_RestoreInterrupts(irqState);
-    OS_ReceiveMessage(&data_02128b4c, (void **)&buffer, 1);
+    OS_ReceiveMessage(&fsUnicodeBufferQueue, (void **)&buffer, 1);
     if (path != NULL) {
         length = 0x115;
         StdConv_SjisToUnicode(buffer, &length, (void *)path, NULL, NULL);

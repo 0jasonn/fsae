@@ -21,7 +21,7 @@ typedef struct OsMutex {
 extern "C" {
 #endif
 void OS_InitMutex(OsMutex *mutex);
-void OS_LockMutexFromWToR(OsMutex *mutex);
+void OS_LockMutex(OsMutex *mutex);
 void OS_UnlockMutex(OsMutex *mutex);
 void OSi_UnlockAllMutex(OsThread *thread);
 BOOL OS_TryLockMutex(OsMutex *mutex);

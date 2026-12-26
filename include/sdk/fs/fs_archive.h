@@ -61,11 +61,11 @@ typedef struct FSArchive {
     u32 lastCommand;                    // 0x18
     s32 lastResult;                     // 0x1c: result of the last ROM FAT seek (FSi_SeekFileIfProc)
     FSArchiveContext *context;          // 0x20
-    const FSArchiveVtbl *vtbl;          // 0x24: archive interface (data_020c90fc for the ROM FAT archive)
+    const FSArchiveVtbl *vtbl;          // 0x24: archive interface (fsRomArchiveInterface for the ROM FAT archive)
     FSArchiveContext ownContext;        // 0x28: the context FS_LoadArchive sets up (context points here)
 } FSArchive; // 0x5c bytes
 
-extern FSArchive data_021297c0;         // the ROM archive
+extern FSArchive fsRomArchive;         // the ROM archive
 
 #ifdef __cplusplus
 extern "C" {
@@ -78,8 +78,8 @@ void FS_InitArchive(FSArchive *arc);
 s32 FS_MountArchive(FSArchive *arc, FSArchiveContext *context, const FSArchiveVtbl *vtbl);
 s32 FS_LoadArchive(FSArchive *arc, u32 base, u32 fat, u32 fatSize, u32 fnt, u32 fntSize, FSArchiveAccessFunc read,
                    FSArchiveAccessFunc write);
-s32 func_0200fd08(FSArchive *arc, const char *name, u32 length); // FS_RegisterArchiveName: 1 when the name was registered
-void func_0200fe08(FSArchive *arc); // FS_ReleaseArchiveName
+s32 FS_RegisterArchiveName(FSArchive *arc, const char *name, u32 length); // FS_RegisterArchiveName: 1 when the name was registered
+void FS_ReleaseArchiveName(FSArchive *arc); // FS_ReleaseArchiveName
 void FS_SetArchiveProc(FSArchive *arc, void *proc, u32 flags);
 s32 FSi_ReadMemCallback(FSArchive *arc, void *dst, u32 offset, u32 length);
 s32 FSi_WriteMemCallback(FSArchive *arc, const void *src, u32 offset, u32 length);

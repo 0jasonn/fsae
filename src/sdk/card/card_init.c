@@ -13,7 +13,7 @@ void CARD_Init(void) {
     work->dma = 0;
     work->icInvalidateThreshold = 0x400;
     work->dcInvalidateThreshold = 0x2400;
-    data_0217e004.romBase = 0;
+    cardRomState.romBase = 0;
     work->priority = 4;
     CARDi_InitResourceLock();
     work->completion = 0;
@@ -24,6 +24,6 @@ void CARD_Init(void) {
     OS_WakeupThreadDirect(&work->thread);
     CARDi_InitCommand();
     CARDi_InitRom();
-    if (OS_GetBootType() == 1) CARDi_SetWorkPtr((void *)1);
+    if (OS_GetBootType() == 1) CARD_Enable((void *)1);
     CARD_InitPulledOutCallback();
 }

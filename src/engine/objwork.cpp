@@ -21,7 +21,7 @@ void func_02084460(void);
 
 // Clears the whole entity pool (0x5000 bytes)
 void ObjWorkPoolClear(void) {
-    OSi_CpuClear32(0, objWorkPool, 0x5000);
+    MIi_CpuClear32(0, objWorkPool, 0x5000);
 }
 
 // Resets every list head to point at itself and clears the three list counters
@@ -297,7 +297,7 @@ void DeletePutWork(void) {
     putWorkCount = count - 1;
     if (count != 0) {
         do {
-            OSi_CpuClear32(0, objWorkPool + (*table << 7), 0x80);
+            MIi_CpuClear32(0, objWorkPool + (*table << 7), 0x80);
             table++;
             count = putWorkCount;
             putWorkCount = count - 1;

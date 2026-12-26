@@ -16,7 +16,7 @@ void Os_EnableIrqAndHalt(void) {
     }
 }
 
-u32 IrqCount_Acquire(void) {
+u32 OS_DisableScheduler(void) {
     u32 state = OS_DisableInterrupts();
     u32 old;
     if (osThreadState.busy < 0xffffffff) {
@@ -27,7 +27,7 @@ u32 IrqCount_Acquire(void) {
     return old;
 }
 
-u32 IrqCount_Release(void) {
+u32 OS_EnableScheduler(void) {
     u32 state = OS_DisableInterrupts();
     u32 old = 0;
     if (osThreadState.busy != 0) {
@@ -38,6 +38,6 @@ u32 IrqCount_Release(void) {
     return old;
 }
 
-void Obj_SetWordB4(void *obj, u32 value) {
+void OS_SetThreadDestructor(void *obj, u32 value) {
     *(u32 *)((u8 *)obj + 0xb4) = value;
 }

@@ -6,8 +6,8 @@
 extern "C" void Engine_AssertFail(u32 a, u32 b, u32 c, u32 d);
 extern const char assertFailFormat[];
 
-// Prints the message at assertFailFormat with the four values through RingBuf_Printf, then calls Task_Start.
+// Prints the message at assertFailFormat with the four values through RingBuf_Printf, then calls abort.
 void Engine_AssertFail(u32 a, u32 b, u32 c, u32 d) {
     RingBuf_Printf(assertFailFormat, a, b, c, d);
-    Task_Start();
+    abort();
 }

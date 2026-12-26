@@ -25,20 +25,20 @@ typedef struct KnifeMsgText {
 typedef struct NameEntryUIViewCtrl {
     basedUIView base;
     u8 unk_30[0x46 - 0x30];
-    u8 unk_46;
-    s8 unk_47; // language flag, passed to Knife_Comm_selectDataTable
-    u8 unk_48;
-    u8 unk_49;
-    u16 unk_4a;
+    u8 group;
+    s8 charSet; // language flag, passed to Knife_Comm_selectDataTable
+    u8 redrawTimer;
+    u8 exitState;
+    u16 selIndex;
 } NameEntryUIViewCtrl;
 
 // One of the 0x47 entries of nameEntryTextTargets (0x34 bytes each)
 typedef struct NameEntryItem {
     u8 unk_00[8];
-    void *ptr08;
-    s32 index0c;
+    void *cellBase;
+    s32 cellIndex;
     u8 unk_10[8];
-    s32 unk18;
+    s32 height;
     s32 unk1c;
     u8 unk_20[0x34 - 0x20];
 } NameEntryItem;
@@ -81,19 +81,19 @@ void nameEntryUIView_initialize(NameEntryUIViewCtrl *self) {
 
     basedUIView_initialize((basedUIView *)self);
     self->base.viewId = 5;
-    self->unk_49 = 0;
-    self->unk_4a = 0;
-    self->unk_47 = 0;
-    self->unk_46 = 0;
+    self->exitState = 0;
+    self->selIndex = 0;
+    self->charSet = 0;
+    self->group = 0;
     el = *(u8 **)(data_021806f0 + 0x6b4);
     off = 0;
     for (i = 0; i < 0x47; i++) {
         value = off + 0x240;
         item = (NameEntryItem *)(nameEntryTextTargets + i * 0x34);
-        item->index0c = value;
-        item->unk18 = 2;
+        item->cellIndex = value;
+        item->height = 2;
         item->unk1c = 2;
-        item->ptr08 = el + (value << 5);
+        item->cellBase = el + (value << 5);
         off += 4;
     }
 }

@@ -29,10 +29,10 @@ s32 WM_SetGameInfo(void *callback, void *gameInfo, u16 unk2, u32 unk3, u16 unk4,
     if (unk2 > 0x70) {
         return 6;
     }
-    MIi_CpuCopy16(gameInfo, data_0212c420, unk2);
-    DC_StoreRange(data_0212c420, unk2);
+    MIi_CpuCopy16(gameInfo, wmGameInfoBuffer, unk2);
+    DC_StoreRange(wmGameInfoBuffer, unk2);
     WMi_SetCallbackTable(0x18, (WmCallback)callback);
-    status = WMi_SendCommand(0x18, 5, data_0212c420, unk2, unk3, unk4, unk5);
+    status = WMi_SendCommand(0x18, 5, wmGameInfoBuffer, unk2, unk3, unk4, unk5);
     if (status == 0) {
         status = 2;
     }
@@ -79,7 +79,7 @@ u32 WM_SetEntry(void *callback, BOOL flag) {
     return status;
 }
 
-// WM_CheckInitialized (0x02020fbc): thin wrapper around NWMi_CheckInitialized.
-s32 WM_CheckInitialized(void) {
+// WMi_CheckNwmInitialized (0x02020fbc): thin wrapper around NWMi_CheckInitialized.
+s32 WMi_CheckNwmInitialized(void) {
     return NWMi_CheckInitialized();
 }

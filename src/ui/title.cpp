@@ -351,8 +351,8 @@ void knife_title_dialogDisp(s32 index) {
     *(u8 **)((u8 *)&titleDialogBlock + 0xe8) = (u8 *)KnifeApp_getInstance() + 0x1bc;
     *(u8 **)((u8 *)&titleDialogBlock + 0xb8) = titleDialogBuffer;
     *(u8 **)((u8 *)&titleDialogBlock + 0xb4) = hudTileMap[cockpitState.bufferIndex];
-    OSi_CpuClear32(0, hudTileMap[0], 0x800);
-    OSi_CpuClear32(0, hudTileMap[1], 0x800);
+    MIi_CpuClear32(0, hudTileMap[0], 0x800);
+    MIi_CpuClear32(0, hudTileMap[1], 0x800);
     knife_MakeMsgScreen((u16)index, titleDialogData);
     getDialogXYZWH(data_0216fcfc, data_0216fcfd, data_0216fcfe, data_0216fcff, (u16)index, titleDialogData);
     QueueDma(0x6014800, titleDialogBuffer, 0x1780);
@@ -370,7 +370,7 @@ void knife_title_dialogDelete(void) {
         }
     }
     if (height != 0 || ((s8 *)&paletteFade)[6] != 0) {
-        OSi_CpuClear32(0, titleDialogBuffer, 0x1780);
+        MIi_CpuClear32(0, titleDialogBuffer, 0x1780);
         QueueDma(0x6014800, titleDialogBuffer, 0x1780);
         CockpitRequestRedraw();
     }

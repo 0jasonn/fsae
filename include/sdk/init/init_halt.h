@@ -10,8 +10,8 @@ extern "C" {
 // Endless loop the start-up code ends in (reached through INITi_JumpToHaltLoop).
 void INITi_HaltLoop(void);
 // Outside the ARM9 image (needs a linker symbol).
-s32 func_02187338(void);
-s32 func_02005470(void *arg); // thumb; the argument is not used
+s32 FSi_OverrideRomArchive_arm9i(void);
+s32 FSi_OverrideRomArchive(void *arg); // thumb; the argument is not used
 #ifdef __cplusplus
 }
 #endif

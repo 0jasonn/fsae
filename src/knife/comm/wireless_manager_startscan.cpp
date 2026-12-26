@@ -30,7 +30,7 @@ BOOL Knife_Comm_WirelessManager_startScan(void *self, BOOL scanMode, const u8 *b
         return FALSE;
     }
     MI_CpuFill8(&wm->scanParam, 0, 0x44);
-    wm->scanParam.scanBuf = wm->buf2;
+    wm->scanParam.scanBuf = wm->scanBuffer;
     wm->scanParam.scanBufSize = 0x400;
     wm->scanParam.channelList = wm->channelMask;
     wm->scanParam.maxChannelTime = WM_GetDispersionScanPeriod();
@@ -46,7 +46,7 @@ BOOL Knife_Comm_WirelessManager_startScan(void *self, BOOL scanMode, const u8 *b
         return FALSE;
     }
     wm->state = 4;
-    wm->timer = 0;
+    wm->stateStep = 0;
     wm->callPending = 1;
     return TRUE;
 }

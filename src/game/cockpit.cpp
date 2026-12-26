@@ -23,7 +23,7 @@
 void CockpitInit(void) {
     u8 *app;
 
-    OSi_CpuClear32(0, &cockpitState, sizeof(cockpitState));
+    MIi_CpuClear32(0, &cockpitState, sizeof(cockpitState));
     cockpitState.mode = 1;
     displayState.bg[0].cnt = bgCntTable[0x12];
     cockpitState.bufferIndex = 0;
@@ -34,14 +34,14 @@ void CockpitInit(void) {
     ((Knife::Hud::HudManager *)(app + 0x1f8))->setStateNone();
     ((Knife::Hud::HudManager *)(app + 0x1f8))->setActivePlayer(0xff);
     MemClearFast(cockpitObj.entries, sizeof(cockpitObj.entries));
-    cockpitObj.entries[0].sizeHi = 0xd4;
-    cockpitObj.entries[0].sizeLo = 0xa;
-    cockpitObj.entries[0].mode = 1;
+    cockpitObj.entries[0].x = 0xd4;
+    cockpitObj.entries[0].y = 0xa;
+    cockpitObj.entries[0].size = 1;
     cockpitObj.entries[0].tile = 0x2e8;
     cockpitObj.entries[0].palette = 4;
-    cockpitObj.entries[1].sizeHi = 0xec;
-    cockpitObj.entries[1].sizeLo = 0xa;
-    cockpitObj.entries[1].mode = 1;
+    cockpitObj.entries[1].x = 0xec;
+    cockpitObj.entries[1].y = 0xa;
+    cockpitObj.entries[1].size = 1;
     cockpitObj.entries[1].tile = 0x2ec;
     cockpitObj.entries[1].palette = 4;
     cockpitState.item2p = 0xff;
@@ -138,8 +138,8 @@ void cockpit_load(void) {
 
 // Sets the same two-bit setting in both HUD tile objects (cockpitObj, see CockpitInit in cockpit_11.cpp).
 void cockpit_obj_set(u8 index) {
-    cockpitObj.entries[1].setting = index;
-    cockpitObj.entries[0].setting = cockpitObj.entries[1].setting;
+    cockpitObj.entries[1].affineMode = index;
+    cockpitObj.entries[0].affineMode = cockpitObj.entries[1].affineMode;
 }
 
 #define HUD_PAGE ((u16 *)hudTileMap[cockpitState.bufferIndex])

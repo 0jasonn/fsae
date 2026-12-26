@@ -55,9 +55,9 @@ void multiplay_restart(void) {
     if (gameState.continueFlag != 0) {
         for (i = 0; i < 4; i++) {
             gameState.playerCounters[i] = multiSaveBlock.counters[i];
-            gameState.kakeraCount[i] = multiSaveBlock.flag68[i];
-            gameState.heldItems[i] = multiSaveBlock.timer58[i];
-            gameState.health[i] = multiSaveBlock.timer60[i];
+            gameState.kakeraCount[i] = multiSaveBlock.kakeraCount[i];
+            gameState.heldItems[i] = multiSaveBlock.heldItems[i];
+            gameState.health[i] = multiSaveBlock.health[i];
             gameState.maxHearts[i] = multiSaveBlock.maxHearts[i];
             playerWork[i].nutBits.power = multiSaveBlock.nutBits[i] & 3;
             playerWork[i].nutBits.defense = (multiSaveBlock.nutBits[i] >> 2) & 3;
@@ -68,9 +68,9 @@ void multiplay_restart(void) {
     } else {
         for (i = 0; i < 4; i++) {
             multiSaveBlock.counters[i] = gameState.playerCounters[i];
-            multiSaveBlock.flag68[i] = gameState.kakeraCount[i];
-            multiSaveBlock.timer58[i] = gameState.heldItems[i];
-            multiSaveBlock.timer60[i] = gameState.health[i];
+            multiSaveBlock.kakeraCount[i] = gameState.kakeraCount[i];
+            multiSaveBlock.heldItems[i] = gameState.heldItems[i];
+            multiSaveBlock.health[i] = gameState.health[i];
             multiSaveBlock.maxHearts[i] = gameState.maxHearts[i];
             multiSaveBlock.nutBits[i] = playerWork[i].nutBits.power | (playerWork[i].nutBits.defense << 2) | (playerWork[i].nutBits.speed << 4);
         }

@@ -6,22 +6,22 @@
 #include "sdk/gx/gx.h"
 
 void OS_InitVAlarm(void) {
-    if (data_02129c7c.initialised != 0) {
+    if (OSi_VAlarmQueue.initialised != 0) {
         return;
     }
-    data_02129c7c.initialised = 1;
-    data_02129c7c.head = NULL;
-    data_02129c7c.tail = NULL;
+    OSi_VAlarmQueue.initialised = 1;
+    OSi_VAlarmQueue.head = NULL;
+    OSi_VAlarmQueue.tail = NULL;
     OS_DisableIrqMask(4);
-    data_02129c7c.frame = 0;
-    data_02129c7c.lastVCount = 0;
+    OSi_VAlarmQueue.frame = 0;
+    OSi_VAlarmQueue.lastVCount = 0;
 }
 
 void OSi_InsertVAlarm(OsVAlarm *alarm) {
     OsVAlarm *next;
     OsVAlarm *prev;
 
-    for (next = data_02129c7c.head; next != NULL; next = next->next) {
+    for (next = OSi_VAlarmQueue.head; next != NULL; next = next->next) {
         if (next->frame >= alarm->frame && (next->frame != alarm->frame || next->vcount > alarm->vcount)) {
             prev = next->prev;
             alarm->prev = prev;
@@ -31,7 +31,7 @@ void OSi_InsertVAlarm(OsVAlarm *alarm) {
                 prev->next = alarm;
                 return;
             }
-            data_02129c7c.head = alarm;
+            OSi_VAlarmQueue.head = alarm;
             OSi_SetNextVAlarm(alarm);
             return;
         }
@@ -42,15 +42,15 @@ void OSi_InsertVAlarm(OsVAlarm *alarm) {
 void OSi_AppendVAlarm(OsVAlarm *alarm) {
     OsVAlarm *tail;
 
-    tail = data_02129c7c.tail;
+    tail = OSi_VAlarmQueue.tail;
     alarm->prev = tail;
     alarm->next = NULL;
-    data_02129c7c.tail = alarm;
+    OSi_VAlarmQueue.tail = alarm;
     if (tail != NULL) {
         tail->next = alarm;
         return;
     }
-    data_02129c7c.head = alarm;
+    OSi_VAlarmQueue.head = alarm;
     OSi_SetNextVAlarm(alarm);
 }
 
@@ -66,11 +66,11 @@ void OSi_DetachVAlarm(OsVAlarm *alarm) {
     if (next != NULL) {
         next->prev = prev;
     } else {
-        data_02129c7c.tail = prev;
+        OSi_VAlarmQueue.tail = prev;
     }
     if (prev != NULL) {
         prev->next = next;
     } else {
-        data_02129c7c.head = next;
+        OSi_VAlarmQueue.head = next;
     }
 }

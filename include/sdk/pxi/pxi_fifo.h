@@ -15,18 +15,18 @@ typedef struct PxiSharedWork {
 
 #define PXI_SHARED_WORK ((PxiSharedWork *)0x02fffc00)
 
-// data_02129ccc: set once PXI_Init has run. data_02129cd0: receive callback of each of the 32 tags.
-extern u16 data_02129ccc;
-extern PxiFifoCallbackFn data_02129cd0[32];
+// FifoCtrlInit: set once PXI_InitFifo has run. FifoRecvCallbackTable: receive callback of each of the 32 tags.
+extern u16 FifoCtrlInit;
+extern PxiFifoCallbackFn FifoRecvCallbackTable[32];
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-void Engine_Relay0201a070(void); // tail call to PXI_Init (src/sdk/pxi/engine_relay.c)
+void PXI_Init(void); // tail call to PXI_InitFifo (src/sdk/pxi/engine_relay.c)
 s32 PXI_IsCallbackReady(u32 tag, u32 proc);
 s32 PXI_SendWordByFifo(u32 tag, u32 data, u32 err);
 
-void PXI_Init(void);
+void PXI_InitFifo(void);
 
 // Not decompiled yet.
 void PXI_SetFifoRecvCallback(u32 tag, PxiFifoCallbackFn callback);

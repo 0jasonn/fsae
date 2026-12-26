@@ -5,7 +5,7 @@
 #include "engine/sound/sndstop.h"
 
 extern "C" {
-void OSi_CpuClear32(u32 value, void *dst, u32 size);
+void MIi_CpuClear32(u32 value, void *dst, u32 size);
 }
 
 
@@ -43,8 +43,8 @@ void SndSys_StartActiveTimer(void) {
     }
     mask = 0;
     state->unk_1c = 0;
-    OSi_CpuClear32(0, state->bufferA, state->bufferSize);
-    OSi_CpuClear32(0, state->bufferB, state->bufferSize);
+    MIi_CpuClear32(0, state->bufferA, state->bufferSize);
+    MIi_CpuClear32(0, state->bufferB, state->bufferSize);
     DC_FlushRange(state->bufferA, state->bufferSize);
     DC_FlushRange(state->bufferB, state->bufferSize);
     if (state->channelIndex >= 0) {

@@ -55,7 +55,7 @@ void UIObject_init(UIObject *self, u8 kind) {
     self->kind = kind;
     self->unk_02[1] = 1;
     self->calcFunc = calc_liner;
-    self->active = 1;
+    self->priority = 1;
 }
 
 // UIObject::update() (0x020acc2c): advances the move, the frame counter (wraps after 0x77) and the attached animation

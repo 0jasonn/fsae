@@ -9,7 +9,7 @@ u32 FS_GetFileLength(FSFile *file) {
     u32 length;
 
     result = 0;
-    if (FsRomFile_LengthIsZero(file, &result) == 0) {
+    if (FSi_GetFileLengthIfProc(file, &result) == 0) {
         file->argument = &length;
         length = 0;
         if (FSi_SendCommand(file, 0xf, 1) != 0) {

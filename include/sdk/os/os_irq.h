@@ -27,7 +27,7 @@ u32 OS_DisableIrqMask(u32 mask);
 u32 OS_ResetRequestIrqMask(u32 mask);
 void OS_SetIrqStackChecker(void);
 void OS_WaitIrq(u32 clear, u32 irqFlags);
-void Os_LinkThreadAndFlush(void *queue);
+void OS_SleepThread(void *queue);
 u32 OS_DisableInterrupts(void);
 u32 OS_RestoreInterrupts(u32 state);
 #ifdef __cplusplus

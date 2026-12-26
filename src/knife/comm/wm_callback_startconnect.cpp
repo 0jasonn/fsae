@@ -16,7 +16,7 @@ void Knife_Comm_WirelessManager_callback_WM_StartConnect(void *result) {
     }
     if (cb->errCode == 1) {
         wm->connectPhase = 5;
-        wm->timer = -999;
+        wm->stateStep = -999;
         return;
     }
     switch (cb->kind) {
@@ -26,16 +26,16 @@ void Knife_Comm_WirelessManager_callback_WM_StartConnect(void *result) {
             return;
         case 11:
             wm->connectPhase = 3;
-            wm->timer = -999;
+            wm->stateStep = -999;
             return;
         case 12:
             wm->connectPhase = 2;
-            wm->timer = -999;
+            wm->stateStep = -999;
             return;
         }
         return;
     case 7:
-        wm->timer = wm->timer + 1;
+        wm->stateStep = wm->stateStep + 1;
         return;
     case 9:
         if (cb->param == 0x13) {
@@ -43,7 +43,7 @@ void Knife_Comm_WirelessManager_callback_WM_StartConnect(void *result) {
         } else {
             wm->connectPhase = 4;
         }
-        wm->timer = -999;
+        wm->stateStep = -999;
         return;
     case 26:
         wm->connectPhase = 4;

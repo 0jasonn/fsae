@@ -33,6 +33,6 @@ u32 disableBankForX_(u16 *bank) {
     if (banks & 0x100) {
         *(volatile u8 *)0x4000249 = 0;
     }
-    OSi_UnlockVram(banks, data_02129826);
+    OSi_UnlockVram(banks, GXi_VRamLockId);
     return banks;
 }

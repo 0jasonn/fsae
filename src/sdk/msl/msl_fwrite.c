@@ -1,11 +1,10 @@
 #include "sdk/msl/msl_file.h"
 #include "game/ringbuf_printf.h"
 #include "engine/engine_bytes_api.h"
-#include "engine/timer_advance.h"
 
 // Writes count items of size bytes from ptr to the stream through its buffer (MSL __fwrite). A binary stream that is
-// not buffered passes large writes to the stream's write procedure directly. Timer_Snapshot is MSL __prep_buffer,
-// Timer_Advance is __flush_buffer, CopyBytes is memcpy and FindByteBackward is memrchr.
+// not buffered passes large writes to the stream's write procedure directly. CopyBytes is memcpy and FindByteBackward is
+// memrchr.
 u32 __fwrite(const void *ptr, u32 size, u32 count, MslFile *file) {
     u32 bytesToGo;
     u32 zero = 0;
@@ -28,7 +27,7 @@ u32 __fwrite(const void *ptr, u32 size, u32 count, MslFile *file) {
     }
     if (file->state.ioState == 0 && (file->mode.ioMode & 2) != 0) {
         file->state.ioState = 1;
-        Timer_Snapshot(file);
+        __prep_buffer(file);
     }
     if (file->state.ioState != 1) {
         file->state.error = 1;
@@ -58,7 +57,7 @@ u32 __fwrite(const void *ptr, u32 size, u32 count, MslFile *file) {
                 file->bufferLen -= numBytes;
             }
             if (file->bufferLen == 0 || newline != NULL || file->mode.bufferMode == 0) {
-                if (Timer_Advance((TimerAdvanceRec *)file, NULL) != 0) {
+                if (__flush_buffer(file, NULL) != 0) {
                     file->state.error = 1;
                     file->bufferLen = 0;
                     bytesToGo = 0;
@@ -74,7 +73,7 @@ u32 __fwrite(const void *ptr, u32 size, u32 count, MslFile *file) {
         file->buffer = writePtr;
         file->bufferSize = bytesToGo;
         file->bufferPtr = writePtr + bytesToGo;
-        if (Timer_Advance((TimerAdvanceRec *)file, &numBytes) != 0) {
+        if (__flush_buffer(file, &numBytes) != 0) {
             file->bufferLen = zero;
             file->state.error = 1;
         } else {
@@ -82,7 +81,7 @@ u32 __fwrite(const void *ptr, u32 size, u32 count, MslFile *file) {
         }
         file->buffer = savedBuffer;
         file->bufferSize = savedSize;
-        Timer_Snapshot(file);
+        __prep_buffer(file);
         file->bufferLen = zero;
     }
     if (file->mode.bufferMode != 2) {

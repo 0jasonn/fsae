@@ -3,6 +3,6 @@
 #include "sdk/fatfs/engine_romword_api.h"
 
 
-u32 Engine_ReadRomWord(void) {
-    return data_020dfb40;
+u32 FATFS_GetArcnameList(void) {
+    return fatfsArcnameListPtr;
 }

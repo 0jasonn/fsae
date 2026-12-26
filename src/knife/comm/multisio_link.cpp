@@ -48,7 +48,7 @@ u32 MultiSioRecvDataCheck(void *recvData) {
                     MIi_CpuCopy32((u16 *)packetOrMask + 2, (u8 *)recvData + index * 0x14, 0x14);
                     multiSioWork.recvPlayers |= (u8)(1 << index);
                 }
-                OSi_CpuClear32(0, (u16 *)packetOrMask + 2, 0x14);
+                MIi_CpuClear32(0, (u16 *)packetOrMask + 2, 0x14);
             }
         }
         multiSioWork.linkedPlayers |= multiSioWork.recvPlayers;

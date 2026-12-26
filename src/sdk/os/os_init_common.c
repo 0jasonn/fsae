@@ -18,10 +18,10 @@
 
 // OSi_InitCommon (0x0201853c): runs the library initialisers in order; the first call also resets the start-up block. The
 // static flag cannot be reached through the block pointer, so mwcc reads the bit field byte before the flag is stored.
-u32 OSi_InitCommon(u32 a, u32 b, u32 c, u32 d) {
+void OSi_InitCommon(void) {
     static BOOL initialized; // .bss 0x02129b90
 
-    Engine_Relay0201a070();
+    PXI_Init();
     OS_InitArena();
     OS_InitLock();
     OS_InitArenaEx();
@@ -35,19 +35,19 @@ u32 OSi_InitCommon(u32 a, u32 b, u32 c, u32 d) {
     OS_InitReset();
     if (!initialized) {
         initialized = TRUE;
-        OS_STARTUP_BLOCK.unk_00 = 0xffff;
-        OS_STARTUP_BLOCK.unk_02 = 0xff;
-        OS_STARTUP_BLOCK.unk_03 = 0xff;
-        OS_STARTUP_BLOCK.unk_04 = 0xff;
-        OS_STARTUP_BLOCK.flag0 = 0;
-        OS_STARTUP_BLOCK.flag1 = 0;
-        OS_STARTUP_BLOCK.unk_06 = 0xffff;
-        OS_STARTUP_BLOCK.unk_08 = 0xffffffff;
+        OS_STARTUP_BLOCK.moduleId = 0xffff;
+        OS_STARTUP_BLOCK.exLsiId0 = 0xff;
+        OS_STARTUP_BLOCK.exLsiId1 = 0xff;
+        OS_STARTUP_BLOCK.exLsiId2 = 0xff;
+        OS_STARTUP_BLOCK.isAgbCartridge = 0;
+        OS_STARTUP_BLOCK.detectPull = 0;
+        OS_STARTUP_BLOCK.makerCode = 0xffff;
+        OS_STARTUP_BLOCK.gameCode = 0xffffffff;
     }
     CARD_Init();
-    func_0201556c();
+    MI_InitWramManager();
     SCFG_Init();
-    PMi_InitSend();
+    PM_Init();
     OSi_WaitVCount0();
     OSi_InitPrevTitleId();
 }

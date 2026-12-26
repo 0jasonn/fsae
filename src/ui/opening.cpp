@@ -86,11 +86,11 @@ void title_resourceCtrlCallback(DISP_CTRL_ *ctrl) {
         }
     }
     paletteFade.fadeActive = blendRequest.blendEnabled;
-    Vram_ResetMainBankA();
+    GX_ResetBankForBGExtPltt();
     GX_TrySetBankForLCDC(0x20);
     GX_TrySetBankForLCDC(0x40);
     MIi_CpuCopyFast(paletteFade.bufferSelect != 0 ? openingBgScreen : fadedBgScreen, (void *)0x06896000, 0x400);
-    func_02014c24(0x60);
+    GX_SetBankForBGExtPltt(0x60);
 }
 
 void setupVirtualScreenCallback(void) {
@@ -98,7 +98,7 @@ void setupVirtualScreenCallback(void) {
     void *copySource;
     SetResourceCallback((void *)title_resourceCtrlCallback);
     paletteFade.fadeLevel = 0xffff;
-    Vram_ResetMainBankB();
+    GX_ResetBankForOBJExtPltt();
     copySource = KnifeApp_getZeldaResource_08dde0(KnifeApp_getInstance(), &copySize, 0x3b);
     MIi_CpuCopyFast(copySource, openingBgScreen, copySize);
     MIi_CpuCopyFast(copySource, fadedBgScreen, copySize);
@@ -117,8 +117,8 @@ void OpeningTaskFinalzie(void) {
 
     *(volatile u32 *)0x04000000 = (*(volatile u32 *)0x04000000 & ~0x00300010) | mode;
     SetResourceCallback(NULL);
-    Vram_ResetMainBankA();
-    Vram_ResetMainBankB();
+    GX_ResetBankForBGExtPltt();
+    GX_ResetBankForOBJExtPltt();
     finalizeVirtualScreenData();
 }
 #pragma pop

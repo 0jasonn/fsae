@@ -25,7 +25,7 @@ void Ctrl_loadBgResources(void) {
     s32 entry08;
 
     handle = 0;
-    func_0201dc94(name, 0x40, ctrlColorPalettePathFormat, OS_getOwnerFlag());
+    STD_TSNPrintf(name, 0x40, ctrlColorPalettePathFormat, OS_getOwnerFlag());
     Ctrl_findEntryD(&handle, name);
     Slots_ClearThreeAt8(&block);
     NNS_G2dLoadPalette(handle, 0, 1, &block);

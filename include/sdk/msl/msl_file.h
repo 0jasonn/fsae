@@ -47,8 +47,14 @@ typedef struct MslFile {
 #ifdef __cplusplus
 extern "C" {
 #endif
-// Prepares the buffer of the stream for the next transfer (MSL __prep_buffer, defined in src/engine/timer.cpp).
-void Timer_Snapshot(MslFile *file);
+extern MslFile __files[3]; // stdin, stdout, stderr
+// Prepares the buffer of the stream for the next transfer (src/engine/timer.cpp).
+void __prep_buffer(MslFile *file);
+// Writes the buffered bytes out; written gets the number of bytes when it is not NULL (src/engine/timer_advance.cpp).
+s32 __flush_buffer(MslFile *file, s32 *written);
+// Flushes the stream, or every open one for NULL (src/engine/entry_update.cpp).
+s32 fflush(MslFile *file);
+s32 __flush_all(void);
 // Writes count items of size bytes from ptr to the stream; returns the number of complete items written.
 u32 __fwrite(const void *ptr, u32 size, u32 count, MslFile *file);
 #ifdef __cplusplus

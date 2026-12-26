@@ -103,9 +103,9 @@ void i_restoreGfxSettings(void) {
     GX_Init();
     GX_DispOff();
     *(u32 *)0x04001000 = *(u32 *)0x04001000 & ~0x10000;
-    Vram_SetLcdcBits(0x1ff);
+    GX_SetBankForLCDC(0x1ff);
     MIi_CpuClearFast(0, (void *)0x06800000, 0xa4000);
-    Vram_DisableBankTail();
+    GX_DisableBankForLCDC();
     MIi_CpuClearFast(0xc0, (void *)0x07000000, 0x400);
     MIi_CpuClearFast(0, (void *)0x05000000, 0x400);
     MIi_CpuClearFast(0xc0, (void *)0x07000400, 0x400);
@@ -114,7 +114,7 @@ void i_restoreGfxSettings(void) {
     GX_SetBankForOBJ(2);
     GX_SetGraphicsMode(1, 0, 0);
     *(u32 *)0x04000000 = (*(u32 *)0x04000000 & 0xffcfffef) | 0x10;
-    Vram_SetBankGroupA(4);
+    GX_SetBankForSubBG(4);
     GX_SetBankForSubOBJ(8);
     TP_Init();
     if (TP_GetUserInfo(&tpCalibrateParam) == 0) {

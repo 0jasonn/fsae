@@ -5,7 +5,7 @@
 
 static inline void FillAllocMemory(ExpHeap *heap, void *mem, u32 size) {
     if ((u16)(heap->attribute & 0xff) & 1) {
-        OSi_CpuClear32(0, mem, size);
+        MIi_CpuClear32(0, mem, size);
     }
 }
 

@@ -2,10 +2,10 @@
 #include "types.h"
 #include "sdk/gx/gx_vramcnt.h"
 
-// func_02014c24(mode) (0x02014c24): sets the main BG extended palette banks (TwlSDK GX_SetBankForBGExtPltt). The
+// GX_SetBankForBGExtPltt(mode) (0x02014c24): sets the main BG extended palette banks. The
 // previous banks (GX_VRAM_BGEXTPLTT) go back to the LCDC bits and the new ones are removed; then the display control register (0x04000000) and the LCDC registers (0x04000244..0x04000246)
 // are set for the mode. Finally the bank bits are passed to GX_VRAMCNT_SetLCDC_.
-void func_02014c24(s32 mode) {
+void GX_SetBankForBGExtPltt(s32 mode) {
     sVramState[GX_VRAM_LCDC] = (sVramState[GX_VRAM_LCDC] | sVramState[GX_VRAM_BGEXTPLTT]) & ~mode;
     sVramState[GX_VRAM_BGEXTPLTT] = mode;
     switch (mode) {

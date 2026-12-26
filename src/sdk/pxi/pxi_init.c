@@ -3,9 +3,9 @@
 #include "sdk/pxi/pxi_fifo.h"
 #include "sdk/os/os_irq.h"
 
-// PXI_Init: clears the callback table, enables the FIFO receive interrupt and handshakes with the ARM7 through the
+// PXI_InitFifo: clears the callback table, enables the FIFO receive interrupt and handshakes with the ARM7 through the
 // IPC sync register (0x04000180) until both sides report the same state.
-void PXI_Init(void) {
+void PXI_InitFifo(void) {
     u32 irq;
     s32 i;
     s32 count;
@@ -15,12 +15,12 @@ void PXI_Init(void) {
     PxiSharedWork *work;
 
     irq = OS_DisableInterrupts();
-    if (data_02129ccc == 0) {
-        data_02129ccc = 1;
+    if (FifoCtrlInit == 0) {
+        FifoCtrlInit = 1;
         work = PXI_SHARED_WORK;
         work->callbackMask[0] = 0;
         for (i = 0; i < 32; i++) {
-            data_02129cd0[i] = NULL;
+            FifoRecvCallbackTable[i] = NULL;
         }
         *(volatile u16 *)0x04000184 = 0xc408;
         OS_ResetRequestIrqMask(0x40000);

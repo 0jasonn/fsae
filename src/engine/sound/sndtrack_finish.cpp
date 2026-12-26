@@ -12,9 +12,9 @@ void SndEntry_StopIfPending(void *entry);
 // calls its update callback (flag bit 0) and stops the track. The second argument is not used.
 extern "C" void SndTrack_Finish(SndTrack *track, s32 unused);
 void SndTrack_Finish(SndTrack *track, s32 unused) {
-    OS_LockMutexFromWToR(&sndTrackMutex);
+    OS_LockMutex(&sndTrackMutex);
     if (sndTrackThreadState[1] != 0) {
-        OS_LockMutexFromWToR((OsMutex *)((u8 *)sndTrackThreadState[1] + 0x10c8));
+        OS_LockMutex((OsMutex *)((u8 *)sndTrackThreadState[1] + 0x10c8));
     }
     if (((s32)(track->flags << 30) >> 31) != 0) {
         SndEntry_StopIfPending(track);

@@ -5,15 +5,15 @@
 #include "sdk/fs/fs_rom.h"
 
 // Loads the file tables of the ROM archive (tail call into FS_LoadArchiveTables). The symbol name is a dsd guess.
-u32 WBT_SetPacketSize(void *mem, u32 size) {
-    return FS_LoadArchiveTables(&data_021297c0, mem, size);
+u32 FS_LoadTable(void *mem, u32 size) {
+    return FS_LoadArchiveTables(&fsRomArchive, mem, size);
 }
 
 void FS_Init(u32 dmaNo) {
-    if (data_0212981c.fsInitialised != 0) {
+    if (fsInitState.fsInitialised != 0) {
         return;
     }
-    data_0212981c.fsInitialised = 1;
+    fsInitState.fsInitialised = 1;
     FS_InitFatDriver();
     FSi_InitRomArchive(dmaNo);
     FSi_InitOverlay();

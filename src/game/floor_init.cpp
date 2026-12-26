@@ -283,8 +283,8 @@ void parts_init(void) {
             }
         }
     }
-    OSi_CpuClear32(0, partHistory, 0x80);
-    OSi_CpuClear32(0, pastPartHistory, 0x80);
+    MIi_CpuClear32(0, partHistory, 0x80);
+    MIi_CpuClear32(0, pastPartHistory, 0x80);
     floorPartsFlags = 0;
 }
 

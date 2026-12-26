@@ -10,10 +10,10 @@
 s32 FsRom_Command(FSFile *file, s32 cmd) {
     switch (cmd) {
     case 9:
-        CARD_LockRom((u16)data_021297b8.value);
+        CARD_LockRom((u16)fsRomState.lockId);
         return 0;
     case 10:
-        G3C_Direct1((u16)data_021297b8.value);
+        CARD_UnlockRom((u16)fsRomState.lockId);
         return 0;
     case 7:
         if (FSi_IsUnreadableRomOffset(file->arc, file->command.a.value) != 0) {

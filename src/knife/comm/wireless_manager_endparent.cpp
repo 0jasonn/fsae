@@ -21,7 +21,7 @@ BOOL Knife_Comm_WirelessManager_endParent(void *self) {
         return FALSE;
     }
     wm->state = 9;
-    wm->timer = 0;
+    wm->stateStep = 0;
     wm->callPending = 1;
     return TRUE;
 }
