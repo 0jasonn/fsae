@@ -29,6 +29,6 @@ void knife_event_check(Entity *e) {
     e->action = pl->state;
     e->subAction = 0;
     e->timer = pl->stateTimer;
-    e->subtimer = pl->unk_39;
+    e->subtimer = pl->stateParam;
     pl->state = 0;
 }

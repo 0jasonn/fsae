@@ -53,7 +53,7 @@ void set37_move(Entity *e) {
     }
     playerWork[e->contactedEntity->type].state = 8;
     playerWork[e->contactedEntity->type].stateTimer = 1;
-    playerWork[e->contactedEntity->type].unk_0b &= 0x7f;
+    playerWork[e->contactedEntity->type].facingLock &= 0x7f;
     e->timer = 0x3c;
     e->action++;
     adjust(e);

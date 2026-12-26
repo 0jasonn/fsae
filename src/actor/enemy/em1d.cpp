@@ -46,7 +46,7 @@ void em1d_damage(Entity *e) {
     if (e->contactFlags == 0x80) {
         hitter = e->contactedEntity;
         player = &playerWork[hitter->type];
-        if (player->unk_26 == 0 && (player->statusFlags & 0xc80) == 0) {
+        if (player->swimState == 0 && (player->statusFlags & 0xc80) == 0) {
             e->child = hitter;
             e->collisionMask = 0x1aa ^ (1 << (hitter->type * 2 + 1));
             e->action = 4;

@@ -75,7 +75,7 @@ BOOL Knife_Single_SinglePlay_UpdateWallCheck(void *self, SpWorkPair *pair) {
                     cell = i;
                 }
                 if (cell == 0x10d) {
-                    if (pair->player0->unk_14 != 0) {
+                    if (pair->player0->floorIgnoreTimer != 0) {
                         if (sp->unk_30 != NULL) {
                             sp->unk_0a = 1;
                             if (((Entity *)sp->unk_30)->objId == 0x16) {
@@ -149,7 +149,7 @@ BOOL Knife_Single_SinglePlay_UpdateWallCheck(void *self, SpWorkPair *pair) {
                             ((Knife::Single::SinglePlay::SinglePlayLogList *)((u8 *)sp + 0x34))->UpdateCurrentLogDistance(0x12);
                         }
                     } else if (state >= 6 && state <= 11) {
-                        if (state != 6 || (pair->player1->unk_06 & 0x7f) == 0) {
+                        if (state != 6 || (pair->player1->pushTimer & 0x7f) == 0) {
                             sp->unk_0a = 1;
                             ((Knife::Single::SinglePlay::SinglePlayLogList *)((u8 *)sp + 0x34))->UpdateCurrentLogDistance(0x12);
                         }

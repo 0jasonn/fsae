@@ -70,7 +70,7 @@ void make_hyosyo(void) {
         } else {
             playerWork[rk[i].playerIndex].state = (gameState.score >= 1000) ? 4 : 7;
             playerWork[rk[i].playerIndex].stateTimer = 0xff;
-            playerWork[rk[i].playerIndex].unk_39 = 0;
+            playerWork[rk[i].playerIndex].stateParam = 0;
             playerWork[rk[i].playerIndex].entity->y.HALF.HI = 0x178;
         }
     }

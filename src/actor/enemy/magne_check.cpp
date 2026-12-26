@@ -29,7 +29,7 @@ int magneCheck(Entity *e) {
     count = 0;
     do {
         pw = &playerWork[slot];
-        if ((pw->unk_0f & ~0xd2) != 0) {
+        if ((pw->magnetFlags & ~0xd2) != 0) {
             player = pw->entity;
             if ((u16)(player->x.HALF.HI - e->x.HALF.HI + 0xc) <= 0x18 || (u16)(player->y.HALF.HI - e->y.HALF.HI + 0xc) <= 0x18) {
                 if (((e->layer & player->layer) >> 14) != 0) {

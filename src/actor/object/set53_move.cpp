@@ -16,13 +16,13 @@ void set53_move(Entity *e) {
         u8 *flag;
         Entity **slot;
         u16 b;
-        if ((player->unk_02 & 0x80) || (player->statusFlags & 0x1000)) {
+        if ((player->jumpStatus & 0x80) || (player->statusFlags & 0x1000)) {
             continue;
         }
         if (func_02085e08(e, player->entity) == 0) {
             continue;
         }
-        if (player->unk_03 != 0) {
+        if (player->shieldStatus != 0) {
             continue;
         }
         func_0208919c(player->entity);
@@ -50,9 +50,9 @@ void set53_move(Entity *e) {
             flag = &e->subtimer;
             slot = &VARS(Vars_Set53Seat, e->child)->rider1;
         }
-        if (*flag == 0xff && (pe->animationState >> 1) == (player->unk_0d >> 3)) {
+        if (*flag == 0xff && (pe->animationState >> 1) == (player->inputDirection >> 3)) {
             if (++*grab > 10) {
-                player->unk_02 = 0x81;
+                player->jumpStatus = 0x81;
                 player->entity->zVelocity = 0x18000;
                 player->entity->direction = 0xff;
                 *grab = 0;

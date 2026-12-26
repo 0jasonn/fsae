@@ -45,16 +45,16 @@ void set14_move(Entity *e) {
     VARS(Vars_Set14Move, e)->prevFrame = e->frame;
     UpdateAnimationSingleFrame(e);
     result = 0;
-    if ((playerWork[0].unk_0f & 3) == 3) {
+    if ((playerWork[0].magnetFlags & 3) == 3) {
         result |= plkaiten(e, playerWork[0].entity);
     }
-    if ((playerWork[1].unk_0f & 3) == 3) {
+    if ((playerWork[1].magnetFlags & 3) == 3) {
         result |= plkaiten(e, playerWork[1].entity);
     }
-    if ((playerWork[2].unk_0f & 3) == 3) {
+    if ((playerWork[2].magnetFlags & 3) == 3) {
         result |= plkaiten(e, playerWork[2].entity);
     }
-    if ((playerWork[3].unk_0f & 3) == 3) {
+    if ((playerWork[3].magnetFlags & 3) == 3) {
         result |= plkaiten(e, playerWork[3].entity);
     }
     VARS(Vars_Set14Move, e)->turnMask &= result;
@@ -103,7 +103,7 @@ u8 plkaiten(Entity *e, Entity *other) {
                 other->y.HALF.HI = y;
                 return flagBits[other->type];
             }
-            playerWork[other->type].unk_0f &= 0xbf;
+            playerWork[other->type].magnetFlags &= 0xbf;
         }
     }
     return 0;

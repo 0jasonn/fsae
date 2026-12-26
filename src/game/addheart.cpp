@@ -18,7 +18,7 @@ s32 AddHeart(Entity *e, s32 amount) {
     app = KnifeApp_getInstance();
     singlePlay = Knife_Single_SinglePlay_GetInstance();
     if (amount < 0) {
-        if (playerWork[e->type].unk_07 & 0x80) {
+        if (playerWork[e->type].bindFlags & 0x80) {
             return e->health;
         }
         if (playerKeysPrev[e->type] & 0x1000) {

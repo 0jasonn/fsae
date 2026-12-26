@@ -9,8 +9,8 @@ void Knife_Single_SinglePlay_UpdateWaitPartner(void *self, PlayerData *player0, 
     Entity *entity;
     u16 statusFlags;
 
-    player1->nutBits.b6 = 0;
-    player0->nutBits.b6 = player1->nutBits.b6;
+    player1->nutBits.speedShift = 0;
+    player0->nutBits.speedShift = player1->nutBits.speedShift;
     ((SinglePlayWork *)self)->unk_05[0] = 0;
     ((SinglePlayWork *)self)->unk_05[1] = 0;
     ((SinglePlayWork *)self)->unk_08 = 0;
@@ -33,22 +33,22 @@ void Knife_Single_SinglePlay_UpdateWaitPartner(void *self, PlayerData *player0, 
             return;
         }
     }
-    if (player0->unk_07 & 0x80) {
+    if (player0->bindFlags & 0x80) {
         return;
     }
     if (statusFlags & 0x7f15) {
         return;
     }
-    if (player1->unk_0b == 0) {
+    if (player1->facingLock == 0) {
         if (!(player1->hitFlags & 0x20) && player1->motionId == 0x2c4) {
             if (entity->action != 6) {
                 entity->animationState = 4;
-                player1->unk_35 = 0xff;
+                player1->pushDirection = 0xff;
             }
         }
     }
     *(u16 *)((u8 *)self + 0x14) = 0x1000;
-    *(u16 *)&player1->unk_8c[2] = 0;
-    *(u16 *)&player1->unk_8c[0] = 0;
+    player1->velY = 0;
+    player1->velX = 0;
     player1->paletteBits.bind |= 1;
 }

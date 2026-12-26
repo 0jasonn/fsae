@@ -260,7 +260,7 @@ extern "C" void Knife_Hud_HudManager_updateEquipIcon_single(Knife::Hud::HudManag
             slot = Knife_Hud_HudManager_getIconSlot(self, i);
         }
         palette = data_020ddca4[item];
-        if (item == 7 && (playerWork[i].unk_0f & 2)) {
+        if (item == 7 && (playerWork[i].magnetFlags & 2)) {
             palette = 1;
         }
         frameAttr2 = (slot << 12) | 0x711;
@@ -305,7 +305,7 @@ extern "C" void Knife_Hud_HudManager_updateEquipIcon_wireless(Knife::Hud::HudMan
     x = data_020ddcd8[item].x;
     y = data_020ddcd8[item].y;
     palette = data_020ddca4[item];
-    if (item == 7 && (data_0212c53c->unk_0f & 2)) {
+    if (item == 7 && (data_0212c53c->magnetFlags & 2)) {
         palette = 1;
     }
     tile = 0x6e8;

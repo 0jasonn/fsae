@@ -36,7 +36,7 @@ void Knife_Single_SinglePlay_UpdateMovePartner(void *self, SpWorkPair *pair) {
         }
         pair->unk_3b = 1;
     }
-    if (pair->entity0->speed != (pair->entity1->speed >> pair->player1->nutBits.b6)) {
+    if (pair->entity0->speed != (pair->entity1->speed >> pair->player1->nutBits.speedShift)) {
         pair->unk_3c = 1;
     }
     switch (work->unk_0a) {
@@ -112,7 +112,7 @@ void Knife_Single_SinglePlay_UpdateMovePartner(void *self, SpWorkPair *pair) {
             LOG->Initialize();
             pair->unk_1e = 0;
             work->unk_0a = 2;
-            if (pair->player1->unk_0b == 0) {
+            if (pair->player1->facingLock == 0) {
                 pair->entity1->animationState = pair->entity0->animationState;
             }
             break;
@@ -124,7 +124,7 @@ void Knife_Single_SinglePlay_UpdateMovePartner(void *self, SpWorkPair *pair) {
             POS posC = LOG->GetCurrentLogPos();
             pair->unk_20 = posC.x;
             pair->unk_22 = posC.y;
-            if (pair->player0->unk_24 - 0x176 == pair->player0->paletteBits.color &&
+            if (pair->player0->floorCellKind - 0x176 == pair->player0->paletteBits.color &&
                 (pair->nearFlag != 0 || (work->unk_12 & 2))) {
                 pair->unk_20 = pair->entity1->x.HALF.HI;
                 pair->unk_22 = pair->entity1->y.HALF.HI;
@@ -136,7 +136,7 @@ void Knife_Single_SinglePlay_UpdateMovePartner(void *self, SpWorkPair *pair) {
                 LOG->Initialize();
                 pair->unk_1e = 0;
             }
-            if (pair->player1->unk_12 == 0x6c && pair->unk_3b != 0 && !(pair->player1->statusFlags & 0x80) &&
+            if (pair->player1->floorType == 0x6c && pair->unk_3b != 0 && !(pair->player1->statusFlags & 0x80) &&
                 (pair->entity1->layer & 0xc000) == (pair->entity0->layer & 0xc000) && work->unk_0a != 4 &&
                 !(pair->player0->hitFlags & 0x40)) {
                 POS posN = LOG->GetNextLogPos();
@@ -162,7 +162,7 @@ void Knife_Single_SinglePlay_UpdateMovePartner(void *self, SpWorkPair *pair) {
                                 pair->entity1->y.HALF.HI = savedY;
                             }
                             pair->entity1->wallFlags = savedFlags;
-                            if (pair->player1->unk_0b == 0) {
+                            if (pair->player1->facingLock == 0) {
                                 const SinglePlayLog *cur = LOG->GetCurrentLog();
                                 const SinglePlayLog *prev = &LOG->log[((u8 *)LOG)[3]];
                                 s32 dx = *(const s32 *)&cur->pos1 - *(const s32 *)&prev->pos1;
@@ -203,8 +203,8 @@ void Knife_Single_SinglePlay_UpdateMovePartner(void *self, SpWorkPair *pair) {
         }
     }
     }
-    pair->player1->nutBits.b6 = 0;
-    pair->player0->nutBits.b6 = pair->player1->nutBits.b6;
+    pair->player1->nutBits.speedShift = 0;
+    pair->player0->nutBits.speedShift = pair->player1->nutBits.speedShift;
     work->formationChanging = 1;
     {
         s16 stepLimit = *(const s16 *)(data_0211b298 + 0x18);
@@ -219,7 +219,7 @@ void Knife_Single_SinglePlay_UpdateMovePartner(void *self, SpWorkPair *pair) {
         Knife_Single_SinglePlay_SetContNoDirect(work, work->contNo);
         return;
     }
-    if ((pair->player0->unk_07 & 0x80) && (pair->player1->unk_07 & 0x80)) {
+    if ((pair->player0->bindFlags & 0x80) && (pair->player1->bindFlags & 0x80)) {
         Knife_Single_SinglePlay_SetContNoDirect(work, work->contNo);
         return;
     }
@@ -261,9 +261,9 @@ void Knife_Single_SinglePlay_UpdateMovePartner(void *self, SpWorkPair *pair) {
         }
     }
     Knife_Single_SinglePlay_SinglePlayWork_SetTargetPos(pair);
-    if (work->unk_20 != pair->player1->unk_22) {
+    if (work->unk_20 != pair->player1->floorCell) {
         work->unk_05[0] = 0;
-        work->unk_20 = pair->player1->unk_22;
+        work->unk_20 = pair->player1->floorCell;
     }
     if (Knife_Single_SinglePlay_UpdateStopWarp(work, pair)) {
         return;

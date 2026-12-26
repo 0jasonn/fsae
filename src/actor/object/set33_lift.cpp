@@ -36,16 +36,16 @@ void set33_lift(Entity *e) {
         return;
     }
     if (e->timer & 1) {
-        playerWork[0].unk_39 = 1;
+        playerWork[0].stateParam = 1;
     }
     if (e->timer & 2) {
-        playerWork[1].unk_39 = 1;
+        playerWork[1].stateParam = 1;
     }
     if (e->timer & 4) {
-        playerWork[2].unk_39 = 1;
+        playerWork[2].stateParam = 1;
     }
     if (e->timer & 8) {
-        playerWork[3].unk_39 = 1;
+        playerWork[3].stateParam = 1;
     }
     e->action = 3;
     e->speed = set33SpeedTable[e->type];

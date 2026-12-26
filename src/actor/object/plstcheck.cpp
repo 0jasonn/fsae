@@ -11,7 +11,7 @@ int plStCheck(PlayerData *player) {
     if (player->statusFlags & 0x201) {
         return TRUE;
     }
-    if (player->unk_02 != 0) {
+    if (player->jumpStatus != 0) {
         return TRUE;
     }
     if (player->callState != 0 || player->entity->health == 0) {

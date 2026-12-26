@@ -60,12 +60,12 @@ void set3d_stalk(Entity *e) {
     e->statusFlags = 0x99;
     e->layer = playerWork[e->type2].entity->layer;
     if (playerWork[e->type2].entity->action == 1) {
-        if (playerWork[e->type2].unk_26 == 0 && !(playerWork[e->type2].statusFlags & 0x10) &&
+        if (playerWork[e->type2].swimState == 0 && !(playerWork[e->type2].statusFlags & 0x10) &&
             playerWork[e->type2].entity->z.WORD == 0) {
             playerWork[e->type2].state = 0xe;
             playerWork[e->type2].stateTimer = 0xae;
-            playerWork[e->type2].unk_39 = 0;
-            playerWork[e->type2].unk_3a = 0x78;
+            playerWork[e->type2].stateParam = 0;
+            playerWork[e->type2].stateDuration = 0x78;
         }
         playerWork[e->type2].entity->iframes = 0x7f;
     }

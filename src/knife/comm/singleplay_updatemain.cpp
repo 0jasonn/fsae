@@ -55,10 +55,10 @@ void Knife_Single_SinglePlay_Update(void *self, PlayerData *player0, PlayerData 
 
     if (((SinglePlayWork *)self)->contChanging != 0) {
         Knife_Single_SinglePlay_UpdateMovePartner(self, &pair);
-        if (pair.player1->unk_14 == 0) {
+        if (pair.player1->floorIgnoreTimer == 0) {
             u8 action = pair.entity0->action;
             if (action != 3 && action != 0x11 && action != 0x12) {
-                pair.player1->unk_14 = 1;
+                pair.player1->floorIgnoreTimer = 1;
             }
         }
     } else {

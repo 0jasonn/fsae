@@ -42,7 +42,7 @@ int FrontCheck(Entity *e, PlayerData *player) {
     cls = GetActTileForCellKind(kind);
     switch (cls) {
     case 0x4002:
-        if (player->unk_35 & 0x80) {
+        if (player->pushDirection & 0x80) {
             break;
         }
         if (e->frame == 0) {
@@ -53,7 +53,7 @@ int FrontCheck(Entity *e, PlayerData *player) {
         cls = GetActTileForCellKind(GetCellKind((u16)next, e->layer));
         if ((attr == 0 || attr >= 0x20) && cls != 0x58) {
             buf->screen[cell] = 0x4000 + 3 + (e->animationState >> 1);
-            player->unk_06 = 0xa0;
+            player->pushTimer = 0xa0;
             player->state = 5;
             player->statusFlags |= 1;
             e->x.HALF.LO = 0;
@@ -62,7 +62,7 @@ int FrontCheck(Entity *e, PlayerData *player) {
         }
         return 2;
     case 0x3b:
-        if (player->unk_35 & 0x80) {
+        if (player->pushDirection & 0x80) {
             break;
         }
         if (e->frame == 0) {
@@ -84,16 +84,16 @@ int FrontCheck(Entity *e, PlayerData *player) {
         }
         break;
     case 0x3a:
-        if (player->unk_35 & 0x80) {
+        if (player->pushDirection & 0x80) {
             break;
         }
         if (e->frame == 0) {
             break;
         }
-        SetMoveBlockByKind(e, (u8)(player->unk_35 << 2), kind, cell);
+        SetMoveBlockByKind(e, (u8)(player->pushDirection << 2), kind, cell);
         return 2;
     case 0x5c:
-        if (player->unk_35 & 0x80) {
+        if (player->pushDirection & 0x80) {
             break;
         }
         if (!TryUsingKey(e)) {
@@ -121,7 +121,7 @@ int FrontCheck(Entity *e, PlayerData *player) {
         return 1;
     case 0x4009:
         step2 = *(s16 *)((u8 *)cellDeltaTable + (e->animationState & ~1));
-        if (!(player->unk_35 & 0x80) && e->frame != 0) {
+        if (!(player->pushDirection & 0x80) && e->frame != 0) {
             cellNext = (u16)(cell + step2);
             cls = GetActTileForCellKind(GetCellKind(cellNext, e->layer));
             if (cls == 0x48 || cls == 0x49 || cls == 0x58) {
@@ -142,7 +142,7 @@ int FrontCheck(Entity *e, PlayerData *player) {
                 break;
             }
             buf->screen[cell] = 0x4000 + 0xa + (e->animationState >> 1);
-            player->unk_06 = 0xa0;
+            player->pushTimer = 0xa0;
             player->state = 5;
             player->statusFlags |= 1;
             e->x.HALF.LO = 0;
@@ -209,12 +209,12 @@ BOOL FrontCheckAF(Entity *e, PlayerData *player) {
     kind = GetActTileForCellKind(GetCellKind(cell, e->layer));
     switch (kind) {
     case 0x3d:
-        if ((player->unk_35 & 0x80) == 0) {
+        if ((player->pushDirection & 0x80) == 0) {
             if (e->frame != 0) {
                 count = data_021348e4;
                 if (count < 0x10) {
                     u32 *record;
-                    word = (cell & 0xfff) | ((((player->unk_35 & 6) << 16) | 0x1000000) | (e->layer & 0xc000));
+                    word = (cell & 0xfff) | ((((player->pushDirection & 6) << 16) | 0x1000000) | (e->layer & 0xc000));
                     record = &data_02134bb0[count * 2];
                     record[0] = word;
                     record[1] = (u32)e;
@@ -309,7 +309,7 @@ void setmoveblock(Entity *e, u16 cell, u8 mode) {
     block->y.HALF.HI = ((cell & 0xfc0) >> 2) + 8;
     block->layer = e->layer;
     RegistObjWork(6, block);
-    playerWork[e->type].unk_06 = 0xa0;
+    playerWork[e->type].pushTimer = 0xa0;
     playerWork[e->type].state = 5;
     playerWork[e->type].statusFlags |= 1;
     e->x.HALF.LO = 0;
@@ -340,7 +340,7 @@ void openDoor(Entity *e, PlayerData *pl, BG_BUFF_ *bg) {
     }
     door->objKind = 6;
     door->objId = 8;
-    door->type2 = (pl->unk_35 >> 1) | 0x80;
+    door->type2 = (pl->pushDirection >> 1) | 0x80;
     door->x.HALF.HI = e->x.HALF.HI + data_020cd6e4[(door->type2 & 3) * 2];
     door->y.HALF.HI = e->y.HALF.HI + data_020cd6e4[(door->type2 & 3) * 2 + 1];
     VARS(Vars_OpenDoor, door)->openPhase = 2;

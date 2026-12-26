@@ -175,7 +175,7 @@ u8 EmMagneMove(Entity *e, u16 speed) {
     count = 0;
     do {
         pw = &playerWork[i];
-        if ((pw->unk_0f & ~0xd2) == 0) {
+        if ((pw->magnetFlags & ~0xd2) == 0) {
             continue;
         }
         playerEntity = pw->entity;

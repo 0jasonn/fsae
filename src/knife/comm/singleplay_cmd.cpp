@@ -35,7 +35,7 @@ BOOL Knife_Single_SinglePlay_CheckCommand(void *self, PlayerData *player0, Playe
                 return FALSE;
             }
         }
-        if (player0->unk_02 != 0 || player1->unk_02 != 0 || contEntity->action == 0xf ||
+        if (player0->jumpStatus != 0 || player1->jumpStatus != 0 || contEntity->action == 0xf ||
             otherEntity->action == 0xf) {
             return FALSE;
         }
@@ -46,9 +46,9 @@ BOOL Knife_Single_SinglePlay_CheckCommand(void *self, PlayerData *player0, Playe
             otherEntity->action == 0x12) {
             return FALSE;
         }
-        if (((player0->unk_12 == 4 || player0->unk_12 == 0x94 || player0->unk_12 == 0xa0) && player0->unk_14 == 0 &&
+        if (((player0->floorType == 4 || player0->floorType == 0x94 || player0->floorType == 0xa0) && player0->floorIgnoreTimer == 0 &&
              contEntity->action != 0xa) ||
-            ((player1->unk_12 == 4 || player1->unk_12 == 0x94 || player1->unk_12 == 0xa0) && player1->unk_14 == 0 &&
+            ((player1->floorType == 4 || player1->floorType == 0x94 || player1->floorType == 0xa0) && player1->floorIgnoreTimer == 0 &&
              otherEntity->action != 0xa)) {
             return FALSE;
         }
@@ -91,7 +91,7 @@ BOOL Knife_Single_SinglePlay_CheckCommand(void *self, PlayerData *player0, Playe
         if (player0->motionId == 0x22c && player1->motionId == 0x22c) {
             return FALSE;
         }
-        if (player0->unk_02 != 0 || player1->unk_02 != 0 || contEntity->action == 0xf ||
+        if (player0->jumpStatus != 0 || player1->jumpStatus != 0 || contEntity->action == 0xf ||
             otherEntity->action == 0xf) {
             return FALSE;
         }
@@ -105,7 +105,7 @@ BOOL Knife_Single_SinglePlay_CheckCommand(void *self, PlayerData *player0, Playe
             player0->holdObject == player1->holdObject) {
             return FALSE;
         }
-        if ((player0->unk_07 & 0x80) && (player1->unk_07 & 0x80)) {
+        if ((player0->bindFlags & 0x80) && (player1->bindFlags & 0x80)) {
             return FALSE;
         }
         if (player0->motionId == 0x2c1 || player1->motionId == 0x2c1) {
@@ -118,9 +118,9 @@ BOOL Knife_Single_SinglePlay_CheckCommand(void *self, PlayerData *player0, Playe
             otherEntity->action == 0x12) {
             return FALSE;
         }
-        if (((player0->unk_12 == 4 || player0->unk_12 == 0x94 || player0->unk_12 == 0xa0) && player0->unk_14 == 0 &&
+        if (((player0->floorType == 4 || player0->floorType == 0x94 || player0->floorType == 0xa0) && player0->floorIgnoreTimer == 0 &&
              contEntity->action != 0xa) ||
-            ((player1->unk_12 == 4 || player1->unk_12 == 0x94 || player1->unk_12 == 0xa0) && player1->unk_14 == 0 &&
+            ((player1->floorType == 4 || player1->floorType == 0x94 || player1->floorType == 0xa0) && player1->floorIgnoreTimer == 0 &&
              otherEntity->action != 0xa)) {
             return FALSE;
         }

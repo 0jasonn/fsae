@@ -59,9 +59,9 @@ void multiplay_restart(void) {
             gameState.heldItems[i] = data_0212c5ec.timer58[i];
             gameState.health[i] = data_0212c5ec.timer60[i];
             gameState.maxHearts[i] = data_0212c5ec.maxHearts[i];
-            playerWork[i].nutBits.b0 = data_0212c5ec.nutBits[i] & 3;
-            playerWork[i].nutBits.b2 = (data_0212c5ec.nutBits[i] >> 2) & 3;
-            playerWork[i].nutBits.b4 = (data_0212c5ec.nutBits[i] >> 4) & 3;
+            playerWork[i].nutBits.power = data_0212c5ec.nutBits[i] & 3;
+            playerWork[i].nutBits.defense = (data_0212c5ec.nutBits[i] >> 2) & 3;
+            playerWork[i].nutBits.speed = (data_0212c5ec.nutBits[i] >> 4) & 3;
         }
         gameState.score = data_0212c5ec.score;
         gameState.unk_50[0] = data_0212c5ec.unk_50;
@@ -72,7 +72,7 @@ void multiplay_restart(void) {
             data_0212c5ec.timer58[i] = gameState.heldItems[i];
             data_0212c5ec.timer60[i] = gameState.health[i];
             data_0212c5ec.maxHearts[i] = gameState.maxHearts[i];
-            data_0212c5ec.nutBits[i] = playerWork[i].nutBits.b0 | (playerWork[i].nutBits.b2 << 2) | (playerWork[i].nutBits.b4 << 4);
+            data_0212c5ec.nutBits[i] = playerWork[i].nutBits.power | (playerWork[i].nutBits.defense << 2) | (playerWork[i].nutBits.speed << 4);
         }
         data_0212c5ec.score = gameState.score;
         data_0212c5ec.unk_50 = gameState.unk_50[0];

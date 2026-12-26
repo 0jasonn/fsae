@@ -4,7 +4,7 @@
 
 // magneMove (0x02049dac): per-frame update of a player's magnet shadow. It follows the player's flip flags, plays a
 // sound every 8 frames and copies the player's palette/frame state; when the player no longer owns it (bit 0 of
-// playerWork[i].unk_0f is clear) it unregisters itself and removes the entity.
+// playerWork[i].magnetFlags is clear) it unregisters itself and removes the entity.
 void magneMove(Entity *e) {
     Entity *player = playerWork[(s16)e->type].entity;
     if (data_0212cebf[(s16)e->type * 0x94] & 2) {

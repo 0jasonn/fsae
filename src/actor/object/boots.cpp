@@ -40,7 +40,7 @@ void boots_init(Entity *e) {
         e->spriteSettings.palette = 3;
         e->tileLo = owner->tileLo;
         e->spriteSettings.tileHi = owner->spriteSettings.tileHi;
-        e->attackDamage = (playerWork[e->type].nutBits.b0 << 1) + 3;
+        e->attackDamage = (playerWork[e->type].nutBits.power << 1) + 3;
         e->attackKnockback = 6;
         e->collisionMask = 0x600;
         e->hurtType = 0x10;

@@ -30,7 +30,7 @@ int rc_yukaPlMoveCheck(PlayerData *player) {
     if (player->motionId == 0x1ac) {
         return 1;
     }
-    if (player->unk_02 != 0 && player->unk_02 != 0x25) {
+    if (player->jumpStatus != 0 && player->jumpStatus != 0x25) {
         return 0;
     }
     return func_020860dc(player->entity) != 0;

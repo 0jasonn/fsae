@@ -206,7 +206,7 @@ void em2f_plDown(Entity *e) {
         player->state = 0xf;
         player->motionId = 0x1af;
         player->stateTimer = 0xb4;
-        player->unk_39 = 0;
+        player->stateParam = 0;
         player->entity->direction = CalculateDirectionTo(0x1f8, 0x1c0, player->entity->x.HALF.HI, player->entity->y.HALF.HI);
         player->entity->animationState = player->entity->direction < 0x10 ? 2 : 6;
     }
@@ -261,7 +261,7 @@ void em2f_demoEnd(Entity *e) {
         PlayerData *player = &playerWork[i];
         player->motionId = 0xc;
         player->stateTimer = 1;
-        player->unk_02 = 0x41;
+        player->jumpStatus = 0x41;
         player->entity->zVelocity = 0x20000;
     }
     SoundReq(0x1af);

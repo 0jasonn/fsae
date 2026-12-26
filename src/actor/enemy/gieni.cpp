@@ -11,7 +11,7 @@ Entity *gieniGetAimPl(void) {
 
     for (tried = 0; tried < gameState.playerCount; tried++) {
         PlayerData *player = &playerWork[slot];
-        if (!(playerKeysPrev[slot] & 0x1000) && player->unk_26 == 0 && !(player->statusFlags & 0xc80) &&
+        if (!(playerKeysPrev[slot] & 0x1000) && player->swimState == 0 && !(player->statusFlags & 0xc80) &&
             player->entity != NULL && player->entity->health != 0) {
             return player->entity;
         }

@@ -182,7 +182,7 @@ u8 em21_crossCheck(Entity *e) {
     }
     target = playerWork[idx].entity;
     if (target != NULL) {
-        if (playerWork[target->type].unk_26 == 0) {
+        if (playerWork[target->type].swimState == 0) {
             return 0;
         }
         ex = e->x.HALF.HI;

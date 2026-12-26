@@ -65,7 +65,7 @@ void rr_type0_wait(Entity *e) {
         playerWork[i].state = 0xf;
         playerWork[i].motionId = 0xc3;
         playerWork[i].stateTimer = 0xb4;
-        playerWork[i].unk_39 = 1;
+        playerWork[i].stateParam = 1;
         playerWork[i].entity->animationState = 4;
     }
 }

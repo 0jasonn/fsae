@@ -57,7 +57,7 @@ void CockpitUpdate(void) {
     void *app;
 
     cockpitState.rupees = gameState.score;
-    cockpitState.itemState = data_0212c53c->unk_0f & 2;
+    cockpitState.itemState = data_0212c53c->magnetFlags & 2;
     app = KnifeApp_getInstance();
     if (KnifeApp_isWirelessMode(app) != 0 || (playerWork[0].entity->health != 0 && playerWork[1].entity->health != 0)) {
         cockpitState.hearts = data_0212c53c->entity->health;
@@ -66,7 +66,7 @@ void CockpitUpdate(void) {
     }
     cockpitState.heartKind = gameState.maxHearts[data_0212c53c->entity->type];
     if (KnifeApp_isWirelessMode(app) == 0) {
-        cockpitState.itemState2p = playerWork[1].unk_0f & 2;
+        cockpitState.itemState2p = playerWork[1].magnetFlags & 2;
     }
     cockpitState.redraw = 1;
 }

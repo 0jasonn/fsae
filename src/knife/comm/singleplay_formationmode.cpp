@@ -21,7 +21,7 @@ using namespace Knife::Single::SinglePlay;
                                                      (s16)((dy) + 3)) &&                                               \
      (!Knife_Single_SinglePlay_CheckAnkyo_094a88(self, cell, pair->entity1, (s16)(pair->entity0->x.HALF.HI + (dx)),    \
                                                  (s16)(pair->entity0->y.HALF.HI + (dy) + 3)) ||                        \
-      pair->player0->unk_14 != 0) &&                                                                                   \
+      pair->player0->floorIgnoreTimer != 0) &&                                                                                   \
      !Knife_Single_SinglePlay_CheckBane_094b94(self, (s16)(pair->entity0->x.HALF.HI + (dx)),                           \
                                                (s16)(pair->entity0->y.HALF.HI + (dy) + 3), pair->entity1->layer))
 
@@ -45,7 +45,7 @@ BOOL Knife_Single_SinglePlay_UpdateFormationMode(void *self, SpWorkPair *pair) {
 
     switch (state) {
     case 19:
-        if (pair->player0->unk_02 == 0) {
+        if (pair->player0->jumpStatus == 0) {
             sp->unk_0a = 0;
         }
         break;
@@ -68,7 +68,7 @@ BOOL Knife_Single_SinglePlay_UpdateFormationMode(void *self, SpWorkPair *pair) {
             sp->unk_0a = 2;
             break;
         }
-        if (pair->player0->unk_02 != 0 && pair->player1->unk_02 != 0) {
+        if (pair->player0->jumpStatus != 0 && pair->player1->jumpStatus != 0) {
             entity = pair->entity1;
             pair->unk_20 = entity->x.HALF.HI;
             pair->unk_22 = entity->y.HALF.HI;
@@ -125,7 +125,7 @@ BOOL Knife_Single_SinglePlay_UpdateFormationMode(void *self, SpWorkPair *pair) {
             if (pair->player0->motionId == 0x238 && (s16)sp->unk_24 > 0) {
                 sp->unk_24 = 0xffce;
             }
-            if (pair->player1->unk_0b == 0) {
+            if (pair->player1->facingLock == 0) {
                 pair->entity1->animationState = (sp->unk_26 + 4) & 7;
             }
             if (*(s16 *)&sp->unk_24 < 0) {
@@ -181,7 +181,7 @@ BOOL Knife_Single_SinglePlay_UpdateFormationMode(void *self, SpWorkPair *pair) {
         y = entity->y.HALF.HI;
         x = entity->x.HALF.HI;
         y = y + 3;
-        if (state == 6 && (pair->player1->unk_06 & 0x7f) != 0) {
+        if (state == 6 && (pair->player1->pushTimer & 0x7f) != 0) {
             pair->unk_20 = pair->entity1->x.HALF.HI;
             pair->unk_22 = pair->entity1->y.HALF.HI;
             break;

@@ -33,7 +33,7 @@ BOOL Knife_Single_SinglePlay_UpdateTruck(void *self, SpWorkPair *pair) {
             sp->unk_0a = 5;
             return TRUE;
         }
-        if (player0->unk_0d == 0xff && player0->unk_02 == 0) {
+        if (player0->inputDirection == 0xff && player0->jumpStatus == 0) {
             if (pair->nearFlag != 0 || sp->unk_0a == 5) {
                 entity = pair->entity0;
                 index = entity->animationState >> 1;

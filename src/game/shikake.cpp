@@ -277,7 +277,7 @@ void shikake_bigblock(u32 *record) {
             part = rec->objs[i];
             if (part != NULL && part->objKind == 1) {
                 PlayerData *pl = &playerWork[part->type];
-                pl->unk_06 = 0xa1;
+                pl->pushTimer = 0xa1;
                 pl->state = 5;
                 pl->statusFlags |= 1;
                 part->x.HALF.LO = 0;
@@ -505,7 +505,7 @@ void func_020227b4(u32 *record) {
                 pl = &playerWork[part->type];
                 pl->state = 0xc;
                 pl->stateTimer = (u8)(count - 1);
-                pl->unk_39 = 0;
+                pl->stateParam = 0;
                 pl->statusFlags |= 1;
                 block->timer |= (u8)flagBits[part->type];
             }

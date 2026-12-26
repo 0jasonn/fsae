@@ -68,7 +68,7 @@ int gufuVitalCheck(Entity *e) {
 
 void gufuBindPls(void) {
     for (u8 i = 0; i < gameState.playerCount; i++) {
-        playerWork[i].unk_14 = 1;
+        playerWork[i].floorIgnoreTimer = 1;
     }
     BindPlayers();
 }

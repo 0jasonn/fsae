@@ -16,14 +16,14 @@ BOOL Knife_Single_SinglePlay_UpdateStopWarp(void *self, SpWorkPair *pair) {
     s32 step;
 
     if (work->nearFlag != 0 && ((work->entity0->layer & work->entity1->layer) & 0xc000)) {
-        if (((work->player0->unk_26 != 0) ^ (work->player1->unk_26 != 0)) == 0) {
+        if (((work->player0->swimState != 0) ^ (work->player1->swimState != 0)) == 0) {
             goto checkTarget;
         }
     }
     if (work->unk_38 == 0 && sp->unk_0a != 0xc) {
         sp->unk_05[0] = sp->unk_05[0] + 1;
         scale = 1;
-        if (work->player1->unk_26 != 0) {
+        if (work->player1->swimState != 0) {
             scale = 2;
         }
         if (sp->unk_05[0] > ((u8 *)data_0211b298)[3] * scale) {

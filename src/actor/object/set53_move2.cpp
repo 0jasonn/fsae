@@ -32,8 +32,8 @@ void set53_move2(Entity *e) {
     e->y.WORD = hull->y.WORD;
     e->z.WORD = hull->z.WORD;
     e->animationState = hull->animationState;
-    if (rider != NULL && v->rider1 != NULL && playerWork[rider->type].unk_02 == 0 &&
-        playerWork[v->rider1->type].unk_02 == 0) {
+    if (rider != NULL && v->rider1 != NULL && playerWork[rider->type].jumpStatus == 0 &&
+        playerWork[v->rider1->type].jumpStatus == 0) {
         hull->action = 4;
         e->action++;
         e->subtimer = 1;
@@ -46,8 +46,8 @@ void set53_move2(Entity *e) {
     }
     for (i = 0; i < 2; i++) {
         if (rider != NULL) {
-            if (playerWork[rider->type].unk_02 != 0) {
-                if (playerWork[rider->type].unk_02 & 0x80) {
+            if (playerWork[rider->type].jumpStatus != 0) {
+                if (playerWork[rider->type].jumpStatus & 0x80) {
                     int target = e->x.HALF.HI + data_020db878[e->animationState][i];
                     if (rider->x.HALF.HI != target) {
                         if (rider->x.HALF.HI > target) {
@@ -70,16 +70,16 @@ void set53_move2(Entity *e) {
                 if (i == 0) {
                     facing ^= 4;
                 }
-                if ((playerWork[rider->type].unk_0d & 0x80) || playerWork[rider->type].unk_0d == facing << 2) {
+                if ((playerWork[rider->type].inputDirection & 0x80) || playerWork[rider->type].inputDirection == facing << 2) {
                     rider->x.HALF.HI = e->x.HALF.HI + data_020db878[e->animationState][i];
                     rider->y.HALF.HI = e->y.HALF.HI + data_020db888[e->animationState][i];
                     rider->animationState = facing;
-                    playerWork[rider->type].unk_1a = 0x80;
+                    playerWork[rider->type].itemsBlocked = 0x80;
                 } else {
-                    playerWork[rider->type].unk_02 = 0x81;
+                    playerWork[rider->type].jumpStatus = 0x81;
                     rider->zVelocity = 0x18000;
                     rider->speed = 0x80;
-                    rider->direction = playerWork[rider->type].unk_0d;
+                    rider->direction = playerWork[rider->type].inputDirection;
                     playerWork[rider->type].statusFlags &= 0xefff;
                     if (!KnifeApp_isWirelessMode(KnifeApp_getInstance())) {
                         SinglePlayObject temp;

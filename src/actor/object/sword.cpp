@@ -28,9 +28,9 @@ void Sword(Entity *e) {
 void sword_init(Entity *e) {
     Entity *owner = playerWork[e->type].entity;
 
-    if (playerWork[e->type].inUse != 0 || (playerWork[e->type].unk_02 & 0x20)) {
+    if (playerWork[e->type].inUse != 0 || (playerWork[e->type].jumpStatus & 0x20)) {
         playerWork[e->type].weapon = e;
-        playerWork[e->type].unk_0f &= 2;
+        playerWork[e->type].magnetFlags &= 2;
         e->spriteSettings.draw = 1;
         e->spriteIndex = 0x60;
         e->spriteSettings.palette = 3;
@@ -46,15 +46,15 @@ void sword_init(Entity *e) {
         e->spriteSettings.tileHi = owner->spriteSettings.tileHi;
         e->animationState = owner->animationState & 0xe;
         CopyPosition(e, owner);
-        if (playerWork[e->type].unk_02 & 0x20) {
+        if (playerWork[e->type].jumpStatus & 0x20) {
             e->statusFlags &= 0x7f;
             e->type2 = 2;
-            e->attackDamage = playerWork[e->type].nutBits.b0 * 2 + 8;
+            e->attackDamage = playerWork[e->type].nutBits.power * 2 + 8;
             e->hurtType = 0x18;
             e->action++;
             kabutowari(e);
         } else {
-            e->attackDamage = playerWork[e->type].nutBits.b0 * 2 + 4;
+            e->attackDamage = playerWork[e->type].nutBits.power * 2 + 4;
             sword_move(e);
             SoundReqClipped(playerWork[e->type].entity, data_020dc704[func_02085620((u32)data_020dc707)]);
         }
@@ -93,7 +93,7 @@ void sword_move(Entity *e) {
             e->spriteSettings.palette ^= 3;
         }
         if (playerWork[e->type].actionFlags & 0x40) {
-            e->attackDamage = playerWork[e->type].nutBits.b0 * 2 + 8;
+            e->attackDamage = playerWork[e->type].nutBits.power * 2 + 8;
             e->hurtType = 8;
         }
     }
@@ -103,7 +103,7 @@ void sword_move(Entity *e) {
     if (playerWork[e->type].actionFlags == 0) {
         Entity *effect;
 
-        if (playerWork[e->type].nutBits.b0 == 0) {
+        if (playerWork[e->type].nutBits.power == 0) {
             return;
         }
         if (!(owner->frame & 0x40)) {
@@ -115,7 +115,7 @@ void sword_move(Entity *e) {
         }
         effect->objKind = 6;
         effect->objId = 0xf;
-        if (playerWork[e->type].nutBits.b0 == 1) {
+        if (playerWork[e->type].nutBits.power == 1) {
             effect->type = 0x14;
         } else {
             effect->type = 0x12;
@@ -146,7 +146,7 @@ void kabutowari(Entity *e) {
     if (playerWork[e->type].inUse == 0) {
         goto clear_c3;
     }
-    if (playerWork[e->type].unk_02 != 0) {
+    if (playerWork[e->type].jumpStatus != 0) {
         goto normal_n1;
     }
     playerWork[e->type].weapon = 0;
@@ -363,7 +363,7 @@ void swordEvent(Entity *e) {
     if (e->z.WORD != 0 || afterTile != beforeTile) {
         return;
     }
-    if (playerWork[e->type].unk_12 == 0xac) {
+    if (playerWork[e->type].floorType == 0xac) {
         return;
     }
     blocked = FALSE;

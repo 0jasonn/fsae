@@ -394,7 +394,7 @@ void tama0f_break(Entity *e) {
         }
         for (i = 0; i < gameState.playerCount; i++) {
             PlayerData *p = &playerWork[i];
-            if (p->unk_03 != 0 && func_02085764(p->entity, e, 0xb, 0xa)) {
+            if (p->shieldStatus != 0 && func_02085764(p->entity, e, 0xb, 0xa)) {
                 e->direction = (p->entity->animationState & 6) << 2;
                 e->speed = p->entity->speed;
                 e->subtimer = e->subtimer | (u8)(1 << (p->entity->animationState >> 1));

@@ -60,7 +60,7 @@ void searchCandle(Entity *e) {
 int purupuru(Entity *e) {
     VBL(e)->launchTimer--;
     if (VBL(e)->launchTimer == 0) {
-        if (e->action == 2 && playerWork[e->type2].unk_02 != 0) {
+        if (e->action == 2 && playerWork[e->type2].jumpStatus != 0) {
             VBL(e)->launchTimer = 4;
         } else {
             e->action = 1;
@@ -282,7 +282,7 @@ void em09_kuttsuki(Entity *e) {
         return;
     }
     func_0208919c(e->child);
-    playerWork[e->child->type].unk_1a |= 0x80;
+    playerWork[e->child->type].itemsBlocked |= 0x80;
     ObjPosCopyOfs32(e, e->child, 0, 1);
     e->child->z.HALF.HI = data_020d1d96[e->frame & 7];
     e->child->groundFxOffsetY = 0;
@@ -342,7 +342,7 @@ void seqMove(Entity *e) {
 }
 
 void kuttsukiReset(Entity *e) {
-    playerWork[e->child->type].unk_02 = 0x41;
+    playerWork[e->child->type].jumpStatus = 0x41;
     playerWork[e->child->type].unk_0a = 0;
     playerWork[e->child->type].statusFlags &= 0xffef;
     e->child->zVelocity = 0x18000;

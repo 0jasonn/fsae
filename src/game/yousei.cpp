@@ -80,7 +80,7 @@ void demolink_set(void) {
         e->drawFlags.shadowMode = 1;
         playerWork[i].state = 2;
         playerWork[i].stateTimer = pos[1];
-        playerWork[i].unk_39 = pos[1] >> 8;
+        playerWork[i].stateParam = pos[1] >> 8;
         i++;
         pos += 2;
     }

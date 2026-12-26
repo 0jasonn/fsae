@@ -18,10 +18,10 @@ void shieldMove(Entity *e) {
         e->baseDirection = 0;
         e->iframes = 0;
     }
-    if (playerWork[e->type].unk_03 != 0 && e == playerWork[e->type].weapon) {
-        if (playerWork[e->type].unk_03 & 0x80) {
+    if (playerWork[e->type].shieldStatus != 0 && e == playerWork[e->type].weapon) {
+        if (playerWork[e->type].shieldStatus & 0x80) {
             e->hitbox = shieldHitboxTable[owner->animationState >> 1];
-            playerWork[e->type].unk_03 &= 0x7f;
+            playerWork[e->type].shieldStatus &= 0x7f;
             e->statusFlags = (owner->statusFlags + 1) | 0x20;
             func_02084320(e);
         } else if ((e->contactFlags & 0x80) && e->contactedEntity->spriteIndex != 0x2e) {
@@ -38,7 +38,7 @@ void shieldMove(Entity *e) {
         }
     } else {
         e->timer = 0;
-        playerWork[e->type].unk_03 = 0;
+        playerWork[e->type].shieldStatus = 0;
         e->spriteSettings.palette = 3;
         RemoveCheckSlot(e);
         e->statusFlags = 0;

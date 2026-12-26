@@ -63,12 +63,12 @@ void pinch_bgm_check(void) {
     BgmSet();
 }
 
-// Copies the katti graphics of the current player's state (nutBits.b2 of the current player) to the screen.
+// Copies the katti graphics of the current player's state (nutBits.defense of the current player) to the screen.
 
 void kattiUpdate(void) {
     u8 kind;
 
-    kind = data_0212c53c->nutBits.b2;
+    kind = data_0212c53c->nutBits.defense;
     if (cockpitState.kattiKind == kind) {
         return;
     }
@@ -113,26 +113,26 @@ void cockpit_move(void) {
     heartUpdate(gameState.maxHearts[localPlayerIndex]);
     if (cockpitState.item != data_0212c53c->heldItem) {
         cockpitState.item = data_0212c53c->heldItem;
-        cockpitState.itemState = data_0212c53c->unk_0f & 2;
+        cockpitState.itemState = data_0212c53c->magnetFlags & 2;
         make_item_color();
         make_item_char();
         cockpitState.redraw = 1;
     }
-    if ((data_0212c53c->unk_0f & 2) != cockpitState.itemState) {
-        cockpitState.itemState = data_0212c53c->unk_0f & 2;
+    if ((data_0212c53c->magnetFlags & 2) != cockpitState.itemState) {
+        cockpitState.itemState = data_0212c53c->magnetFlags & 2;
         make_item_color();
     }
     if (!KnifeApp_isWirelessMode(KnifeApp_getInstance())) {
         second = &playerWork[1];
         if (cockpitState.item2p != second->heldItem) {
             cockpitState.item2p = second->heldItem;
-            cockpitState.itemState2p = second->unk_0f & 2;
+            cockpitState.itemState2p = second->magnetFlags & 2;
             make_item_color_2p();
             make_item_char_2p();
             cockpitState.redraw = 1;
         }
-        if ((second->unk_0f & 2) != cockpitState.itemState2p) {
-            cockpitState.itemState2p = second->unk_0f & 2;
+        if ((second->magnetFlags & 2) != cockpitState.itemState2p) {
+            cockpitState.itemState2p = second->magnetFlags & 2;
             make_item_color_2p();
         }
     }

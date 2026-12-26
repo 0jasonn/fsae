@@ -27,7 +27,7 @@ static inline void set53_dropRider(Entity *e, Entity *rider) {
 
 // Throws a rider off the boat
 static inline void set53_throwRider(Entity *e, Entity *rider, u8 index) {
-    playerWork[rider->type].unk_02 = 0x81;
+    playerWork[rider->type].jumpStatus = 0x81;
     rider->zVelocity = 0x18000;
     rider->speed = 0x80;
     rider->direction = set53_scrcheck(e, rider, index);
@@ -71,10 +71,10 @@ void set53_row(Entity *e) {
             if (i == 0) {
                 facing ^= 4;
             }
-            if (playerWork[rider->type].unk_02 == 0 && rider->action == 0x13) {
-                if ((playerWork[rider->type].unk_0d & 0x80) || playerWork[rider->type].unk_0d == facing << 2) {
+            if (playerWork[rider->type].jumpStatus == 0 && rider->action == 0x13) {
+                if ((playerWork[rider->type].inputDirection & 0x80) || playerWork[rider->type].inputDirection == facing << 2) {
                     rider->animationState = facing;
-                    playerWork[rider->type].unk_1a = 0x80;
+                    playerWork[rider->type].itemsBlocked = 0x80;
                     playerWork[rider->type].motionId = *rowFlag + data_020db898[rider->animationState];
                     rider->drawFlags.sortPriority = 3;
                 } else {
@@ -85,7 +85,7 @@ void set53_row(Entity *e) {
             rider = v->rider1;
         }
         if (e->timer != 0) {
-            if (playerWork[v->rider0->type].unk_1a == 0x80 && (playerKeys[v->rider0->type] & 1)) {
+            if (playerWork[v->rider0->type].itemsBlocked == 0x80 && (playerKeys[v->rider0->type] & 1)) {
                 e->timer = 0;
                 e->subtimer = 1;
                 v->strokeAccel = 0x10;
@@ -93,7 +93,7 @@ void set53_row(Entity *e) {
                 EnqueueSFX(0x97);
             }
         } else if (e->subtimer != 0) {
-            if (playerWork[rider->type].unk_1a == 0x80 && (playerKeys[rider->type] & 1)) {
+            if (playerWork[rider->type].itemsBlocked == 0x80 && (playerKeys[rider->type] & 1)) {
                 e->timer = 1;
                 e->subtimer = 0;
                 v->strokeAccel = 0x10;

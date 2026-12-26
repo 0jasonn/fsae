@@ -6,5 +6,5 @@
 void DemoLinkWalkSet(u8 a, u8 b, u8 c) {
     playerWork[a].state = 3;
     playerWork[a].stateTimer = b;
-    playerWork[a].unk_39 = c;
+    playerWork[a].stateParam = c;
 }

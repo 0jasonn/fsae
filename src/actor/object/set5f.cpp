@@ -229,7 +229,7 @@ void type0_plBackJump(Entity *e) {
         playerWork[i].state = 0xf;
         playerWork[i].stateTimer = 0xb4;
         playerWork[i].motionId = 0xc;
-        playerWork[i].unk_02 = 0x41;
+        playerWork[i].jumpStatus = 0x41;
         playerWork[i].entity->direction = 0x10;
         playerWork[i].entity->animationState = 0;
         playerWork[i].entity->zVelocity = 0x18000;

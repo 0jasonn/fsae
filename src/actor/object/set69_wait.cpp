@@ -18,6 +18,6 @@ void type0_wait1(Entity *e) {
         playerWork[i].state = 0xf;
         playerWork[i].motionId = 0x1b1;
         playerWork[i].stateTimer = e->timer + 0x96;
-        playerWork[i].unk_39 = 1;
+        playerWork[i].stateParam = 1;
     }
 }

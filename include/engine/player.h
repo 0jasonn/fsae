@@ -5,32 +5,32 @@
 
 // Per-player state, one per connected Link
 typedef struct PL_WORK_ { // original name PL_WORK_
-    /* 00 */ u8 unk_00;
+    /* 00 */ u8 prevMotion; // low byte of the last motionId; the animation restarts when it changes
     /* 01 */ u8 unk_01;
-    /* 02 */ u8 unk_02;
-    /* 03 */ u8 unk_03;
+    /* 02 */ u8 jumpStatus; // 0 on the ground, 0x41 falling, 0x81 jumping off, bit 0x20 jump attack (kabutowari)
+    /* 03 */ u8 shieldStatus; // nonzero while the shield is up, bit 7 in its first frame (shieldMove)
     /* 04 */ u8 inUse; // nonzero while the slot holds a player
     /* 05 */ u8 specialState; // 3 or 4 while the player is in a special state, 0 otherwise
-    /* 06 */ u8 unk_06;
-    /* 07 */ u8 unk_07; // bit 7 is a flag, see BindPlayer
+    /* 06 */ u8 pushTimer; // 0x80 = not pushing, 0xa0 / 0xa1 when a push starts; the low 7 bits count down to the end of the push
+    /* 07 */ u8 bindFlags; // bit 7: held in place and not hurt this frame (BindPlayer, AddHeart); AfterPlayer clears it
     /* 08 */ u16 motionId; // animation/motion code set per Link action (walk 4, stand-up 0xc, item get 0xad, dead 0x1af)
     /* 0a */ u8 unk_0a; // only the low nibble is used
-    /* 0b */ u8 unk_0b; // bit 7 is cleared by set38
+    /* 0b */ u8 facingLock; // nonzero: the player does not turn to the input direction (JoyCdirSet is skipped)
     /* 0c */ u8 state;
-    /* 0d */ u8 unk_0d;
-    /* 0e */ u8 unk_0e;
-    /* 0f */ u8 unk_0f; // low two bits are tested by set14
+    /* 0d */ u8 inputDirection; // direction (0-0x1f) of the held keys, 0xff = none
+    /* 0e */ u8 animPriority; // the motion of a used item is only taken when the item has a higher priority
+    /* 0f */ u8 magnetFlags; // magnetic glove: bit 0 in use, bit 1 polarity, bits 6-7 being pulled
     /* 10 */ u8 unk_10;
-    /* 11 */ u8 unk_11;
-    /* 12 */ u8 unk_12;
-    /* 13 */ u8 unk_13;
-    /* 14 */ u8 unk_14; // countdown timer (AfterPlayer decrements it)
+    /* 11 */ u8 floorTimer; // frames on the same floor cell
+    /* 12 */ u8 floorType; // offset of the handler in the floor table; 0xff: none, 4: color panel
+    /* 13 */ u8 prevFloorType; // floorType of the frame before
+    /* 14 */ u8 floorIgnoreTimer; // counted down by AfterPlayer; while nonzero the floor has no effect
     /* 15 */ u8 unk_15;
     /* 16 */ u8 unk_16;
     /* 17 */ u8 unk_17;
     /* 18 */ u8 unk_18;
     /* 19 */ u8 unk_19;
-    /* 1a */ u8 unk_1a;
+    /* 1a */ u8 itemsBlocked; // nonzero: items cannot be used this frame (BindPlayer, wisp); the boat uses bit 7 for its rowers
     /* 1b */ u8 actionFlags; // bits 0x01, 0x08, 0x20, 0x40 and 0xc0 are tested by the sword and tame code
     /* 1c */ u8 heldItem; // id of the item the player holds (cockpit_move copies it to cockpitState.item / item2p)
     /* 1d */ u8 unk_1d;
@@ -39,36 +39,38 @@ typedef struct PL_WORK_ { // original name PL_WORK_
     /* 1f */ u8 unk_1f;
     /* 20 */ u8 unk_20;
     /* 21 */ u8 tameState; // nonzero while tame is active; >= 0x14 selects the second tame table
-    /* 22 */ u16 unk_22;
-    /* 24 */ u16 unk_24;
-    /* 26 */ u8 unk_26;
-    /* 27 */ u8 unk_27;
+    /* 22 */ u16 floorCell; // map cell under the feet * 2
+    /* 24 */ u16 floorCellKind; // its cell kind; 0x176 + color is the player's own color panel
+    /* 26 */ u8 swimState; // 0 = not swimming; set to 8 when falling into deep water, bit 7 while diving
+    /* 27 */ u8 interactBlocked; // nonzero: the A button does not use objects this frame
     /* 28 */ Entity *entity;
     /* 2c */ Entity *weapon;
-    /* 30 */ u8 unk_30; // countdown timer (AfterPlayer decrements it); multiplay_main sets 0x2d on a bind
+    /* 30 */ u8 interactDelay; // the same, counted down by AfterPlayer (0x2d after an item was taken and on a bind)
     /* 31 */ u8 unk_31;
     /* 32 */ u8 unk_32;
     /* 33 */ u8 unk_33;
-    /* 34 */ u8 unk_34;
-    /* 35 */ u8 unk_35;
+    /* 34 */ u8 speedFlags; // cleared every frame; bit 0 halves the speed, bit 1 doubles it
+    /* 35 */ u8 pushDirection; // animationState when the push started; 0xff (bit 7) = not pushing
     /* 36 */ u16 statusFlags;
     /* 38 */ u8 stateTimer;
-    /* 39 */ u8 unk_39;
-    /* 3a */ u8 unk_3a;
+    /* 39 */ u8 stateParam; // goes to subtimer with a new state; in state 0xe the high byte of the motion (stateTimer is the low one)
+    /* 3a */ u8 stateDuration; // goes to timer in state 0xe
     /* 3b */ u8 unk_3b;
     /* 3c */ u8 callState; // nonzero blocks the cockpit call animation
     /* 3d */ u8 unk_3d;
     /* 3e */ union {
         u8 unk_3e;
         struct {
-            u8 b0 : 2; // power: sword level (sword_move damage, radar power, kinomi)
-            u8 b2 : 2; // defense (em2a_4 damage, radar defense, kinomi, katti kind)
-            u8 b4 : 2; // speed (radar speed, kinomi)
-            u8 b6 : 2; // speed shift of the partner (singleplay_movepartner, singleplay_waitpartner)
+            u8 power : 2;      // sword level (sword_move damage, radar power, kinomi)
+            u8 defense : 2;    // taken off the damage of a hit (decVital, em2a_4, radar defense, kinomi, katti kind)
+            u8 speed : 2;      // radar speed, kinomi
+            u8 speedShift : 2; // shift of the partner's speed (singleplay_movepartner, singleplay_waitpartner)
         } nutBits; // two-bit counters cleared by ClearNut
     };
     /* 3f */ s8 yOffset;
-    /* 40 */ u8 unk_40[0x4a];
+    /* 40 */ u32 cellHistory[16]; // last 16 cells the player stood on, layer in bits 30-31; -1 = empty. Used to put the player
+                                  // back after a fall
+    /* 80 */ u8 unk_80[0xa];
     /* 8a */ u8 unk_8a; // countdown timer (AfterPlayer decrements it)
     /* 8b */ struct {
         u8 pairRole : 2; // set to 1 / 3 for the two players of the single-player pair (and swapped with it); pot_puton tests 0
@@ -76,7 +78,8 @@ typedef struct PL_WORK_ { // original name PL_WORK_
         u8 bind : 3;     // bind state (multiplay_main, BindPlayer); shifted left by the single-player update, tested by set11
         u8 partner : 1;  // marks the partner of the single-player mode (multiplay_main, frontcheck)
     } paletteBits;
-    /* 8c */ u8 unk_8c[4];
+    /* 8c */ s16 velX; // sliding speed on ice, at most +-0x180, slowed by 3 a frame
+    /* 8e */ s16 velY;
     /* 90 */ Entity *holdObject; // object the player is attached to (the boat in set53_row)
 } PlayerData; // size 0x94
 

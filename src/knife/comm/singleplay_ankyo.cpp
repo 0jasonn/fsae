@@ -19,10 +19,10 @@ BOOL Knife_Single_SinglePlay_CheckAnkyo_094a88(void *self, u32 kind, Entity *e, 
 
 // CheckAnkyo(PL_WORK_*) (0x02094b08): the same test for the position stored in the player
 BOOL Knife_Single_SinglePlay_CheckAnkyo_094b08(void *self, PlayerData *player) {
-    if (player->unk_12 != 4 && player->unk_12 != 0x94) {
+    if (player->floorType != 4 && player->floorType != 0x94) {
         return FALSE;
     }
-    u16 value = player->unk_24;
+    u16 value = player->floorCellKind;
     if (value - 0x176 == player->paletteBits.color || (u16)(value + 0xbfea) <= 1) {
         return FALSE;
     }

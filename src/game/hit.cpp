@@ -29,7 +29,7 @@ u8 decVital(Entity *e, Entity *t) {
 
     if (e->objKind == 1) {
         player = &playerWork[e->type];
-        damage = t->attackDamage - player->nutBits.b2;
+        damage = t->attackDamage - player->nutBits.defense;
         if (damage <= 1) {
             damage = 1;
         }
@@ -304,13 +304,13 @@ BOOL hit_rupeelike(Entity *e, Entity *t, u8 unused) {
     u16 bits;
 
     if (func_020860dc(e) != 0) {
-        if ((playerWork[e->type].statusFlags & 0x81) == 0 && playerWork[e->type].unk_26 == 0) {
-            playerWork[e->type].unk_1a |= 0x80;
+        if ((playerWork[e->type].statusFlags & 0x81) == 0 && playerWork[e->type].swimState == 0) {
+            playerWork[e->type].itemsBlocked |= 0x80;
             playerWork[e->type].unk_0a |= 0x80;
             bits = playerWork[e->type].statusFlags;
             bits |= 0x10;
             playerWork[e->type].statusFlags = bits;
-            playerWork[e->type].unk_02 = 0;
+            playerWork[e->type].jumpStatus = 0;
             ObjPosCopyOfs32(t, e, 0, 1);
             e->spriteSettings.drawList = t->spriteSettings.drawList;
             e->spriteSettings.oamPriority = t->spriteSettings.oamPriority;
@@ -610,7 +610,7 @@ BOOL hit_wisp(Entity *e, Entity *t, u8 unused) {
     u8 knockback;
 
     timer = 0x258;
-    playerWork[e->type].unk_1a = 1;
+    playerWork[e->type].itemsBlocked = 1;
     VARS(WispVars, e)->wispTimer = timer;
     e->knockbackDuration = *(u8 *)&t->attackKnockback;
     knockback = *(u8 *)&t->attackKnockback;

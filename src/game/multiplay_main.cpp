@@ -38,25 +38,25 @@ void multiplay_main(void) {
         if (playerKeysPrev[0] & 0x1000) {
             BindPlayer(0);
             if (playerWork[0].paletteBits.bind == 0) {
-                playerWork[0].unk_30 = 0x2d;
+                playerWork[0].interactDelay = 0x2d;
             }
         }
         if (playerKeysPrev[1] & 0x1000) {
             BindPlayer(1);
             if (playerWork[1].paletteBits.bind == 0) {
-                playerWork[1].unk_30 = 0x2d;
+                playerWork[1].interactDelay = 0x2d;
             }
         }
         if (playerKeysPrev[2] & 0x1000) {
             BindPlayer(2);
             if (playerWork[2].paletteBits.bind == 0) {
-                playerWork[2].unk_30 = 0x2d;
+                playerWork[2].interactDelay = 0x2d;
             }
         }
         if (playerKeysPrev[3] & 0x1000) {
             BindPlayer(3);
             if (playerWork[3].paletteBits.bind == 0) {
-                playerWork[3].unk_30 = 0x2d;
+                playerWork[3].interactDelay = 0x2d;
             }
         }
         if (!KnifeApp_isWirelessMode(KnifeApp_getInstance()) && frameCounter.playersBoundPrev == 0 && frameCounter.playersBound == 0) {

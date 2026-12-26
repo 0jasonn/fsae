@@ -70,7 +70,7 @@ void set38_move(Entity *e) {
                 func_02085fd0(e);
             }
         }
-        playerWork[e->interactPlayer - 1].unk_0b &= 0x7f;
+        playerWork[e->interactPlayer - 1].facingLock &= 0x7f;
         e->interactPlayer = 0;
     } else {
         if (e->timer != 0) {

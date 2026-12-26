@@ -77,7 +77,7 @@ void set21_move(Entity *e) {
 
     if (e->type2 != 0) {
         if (e->timer-- == 0) {
-            playerWork[VARS(Vars_Set21, e)->player].unk_30 = 0x2d;
+            playerWork[VARS(Vars_Set21, e)->player].interactDelay = 0x2d;
             PutObjWork(e);
         }
         return;
@@ -102,7 +102,7 @@ void set21_move(Entity *e) {
     }
     playerWork[e->interactPlayer - 1].state = 8;
     playerWork[e->interactPlayer - 1].stateTimer = 1;
-    playerWork[e->interactPlayer - 1].unk_0b &= 0x7f;
+    playerWork[e->interactPlayer - 1].facingLock &= 0x7f;
     playerWork[e->interactPlayer - 1].statusFlags |= 1;
     e->timer = playerWork[e->interactPlayer - 1].heldItem;
     playerWork[e->interactPlayer - 1].heldItem = e->type;

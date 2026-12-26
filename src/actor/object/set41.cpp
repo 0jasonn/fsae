@@ -109,7 +109,7 @@ void set41_move(Entity *e) {
         app = KnifeApp_getInstance();
         if (KnifeApp_isWirelessMode(app) == 0 && e->interactPlayer == 2) {
             if (*Knife_Single_SinglePlay_GetInstance() == 0) {
-                playerWork[e->interactPlayer - 1].unk_0b = 0;
+                playerWork[e->interactPlayer - 1].facingLock = 0;
                 e->interactPlayer = 0;
                 return;
             }

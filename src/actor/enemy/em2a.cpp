@@ -643,7 +643,7 @@ void em2a_core(Entity *e) {
                         break;
                     }
                     if (playerWork[e->contactedEntity->type].entity->iframes == 0) {
-                        amount = 4 - playerWork[e->contactedEntity->type].nutBits.b2;
+                        amount = 4 - playerWork[e->contactedEntity->type].nutBits.defense;
                         if (amount <= 1) {
                             amount = 1;
                         }

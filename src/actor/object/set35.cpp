@@ -55,7 +55,7 @@ void set35_move(Entity *e) {
     if (e->contactFlags & 0x80) {
         if (!(KnifeApp_isWirelessMode(KnifeApp_getInstance()) == 0 && e->contactedEntity->objKind == 1 &&
               (playerKeysPrev[e->contactedEntity->type] & 0x1000) != 0 &&
-              playerWork[e->contactedEntity->type].unk_0f == 0)) {
+              playerWork[e->contactedEntity->type].magnetFlags == 0)) {
             timerStart = 0x1e;
             e->timer = timerStart;
             contacted = e->contactedEntity;

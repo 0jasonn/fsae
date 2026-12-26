@@ -71,7 +71,7 @@ void Knife_Single_SinglePlay_UpdateNear(void *self, SpWorkPair *pair) {
         u16 savedFlags;
         s32 keys;
 
-        if (pair->player1->unk_0b == 0) {
+        if (pair->player1->facingLock == 0) {
             pair->entity1->animationState = turnTable.dirs[index];
         }
         keys = 0;
@@ -124,7 +124,7 @@ void Knife_Single_SinglePlay_UpdateNear(void *self, SpWorkPair *pair) {
         return;
     }
     if (pair->unk_38 == 2) {
-        if ((pair->unk_18 & 0xf0) == 0 && pair->player1->unk_0b == 0) {
+        if ((pair->unk_18 & 0xf0) == 0 && pair->player1->facingLock == 0) {
             pair->entity1->animationState = (pair->entity0->animationState + 4) & 7;
         }
         sp->unk_0a = 0xc;
@@ -134,7 +134,7 @@ void Knife_Single_SinglePlay_UpdateNear(void *self, SpWorkPair *pair) {
     }
     if (pair->unk_38 == 4) {
         if (pair->player0->hitFlags <= 0x1e) {
-            if (pair->player1->unk_0b == 0) {
+            if (pair->player1->facingLock == 0) {
                 pair->entity1->animationState = pair->entity0->animationState;
             }
         } else {
@@ -157,7 +157,7 @@ void Knife_Single_SinglePlay_UpdateNear(void *self, SpWorkPair *pair) {
         sp->unk_0a = 1;
         // fall through
     case 1:
-        if (pair->player1->unk_12 != 0x6c) {
+        if (pair->player1->floorType != 0x6c) {
             sp->keysOn = sp->keysOn | (u16)(pair->unk_1e & 0xf0);
         } else if ((pair->unk_18 & 0xf0) != 0 || (pair->unk_1e & 0xf0) != 0 || pair->unk_3b != 0) {
             pair->player1->unk_31 = pair->player1->unk_31 | 1;
@@ -173,7 +173,7 @@ void Knife_Single_SinglePlay_UpdateNear(void *self, SpWorkPair *pair) {
     case 2:
         sp->keysOn = sp->keysOn | (u16)(pair->unk_1e & 0xf0);
         if (sp->keysOn & 0xf0) {
-            pair->player1->nutBits.b6 = 1;
+            pair->player1->nutBits.speedShift = 1;
         }
         if (pair->entity1->knockbackDuration < pair->entity0->knockbackDuration && pair->distX <= 0x12 && pair->distY <= 0x12 &&
             !(pair->player0->hitFlags & 0x40)) {
@@ -209,7 +209,7 @@ void Knife_Single_SinglePlay_UpdateNear(void *self, SpWorkPair *pair) {
         break;
     case 15:
         if (sp->unk_24 != 0) {
-            if (pair->player1->unk_12 != 0x6c) {
+            if (pair->player1->floorType != 0x6c) {
                 sp->keysOn = sp->keysOn | (u16)(pair->unk_1e & 0xf0);
             } else if ((pair->unk_18 & 0xf0) != 0 || (pair->unk_1e & 0xf0) != 0) {
                 pair->player1->unk_31 = pair->player1->unk_31 | 1;
@@ -223,7 +223,7 @@ void Knife_Single_SinglePlay_UpdateNear(void *self, SpWorkPair *pair) {
         break;
     case 6:
     case 7:
-        if (pair->player0->unk_22 != pair->player1->unk_22) {
+        if (pair->player0->floorCell != pair->player1->floorCell) {
             if (pair->entity1->animationState == pair->entity0->animationState) {
                 s16 dx;
                 s16 dy;
@@ -290,23 +290,23 @@ void Knife_Single_SinglePlay_UpdateNear(void *self, SpWorkPair *pair) {
         break;
     case 17: {
         KeyList keyTable = data_020ddb40;
-        if (pair->entity1->wallFlags & keyTable.keys[pair->player1->unk_0d]) {
+        if (pair->entity1->wallFlags & keyTable.keys[pair->player1->inputDirection]) {
             SP_LOG_LIST(sp)->Initialize();
             sp->unk_0a = 2;
             pair->entity1->action = 6;
             pair->entity1->subAction = 0;
             pair->player1->stateTimer = 0;
-            pair->player1->unk_0d = 0xff;
+            pair->player1->inputDirection = 0xff;
             sp->keysOn = 0;
             return;
         }
         if (sp->unk_24 != 0) {
             sp->unk_24 = sp->unk_24 - 1;
-            if (pair->player1->unk_0b == 0) {
+            if (pair->player1->facingLock == 0) {
                 pair->entity1->animationState = sp->unk_26;
             }
             sp->keysOn = data_020ddaa4[(pair->entity1->animationState >> 1) & 3];
-            pair->player1->nutBits.b6 = 1;
+            pair->player1->nutBits.speedShift = 1;
             return;
         }
         SP_LOG_LIST(sp)->Initialize();
@@ -315,7 +315,7 @@ void Knife_Single_SinglePlay_UpdateNear(void *self, SpWorkPair *pair) {
     }
     case 18:
         if (sp->unk_24 != 0) {
-            if (pair->player1->unk_0b == 0) {
+            if (pair->player1->facingLock == 0) {
                 pair->entity1->animationState = sp->unk_26;
             }
             s16 dist;
@@ -333,7 +333,7 @@ void Knife_Single_SinglePlay_UpdateNear(void *self, SpWorkPair *pair) {
                 return;
             }
             sp->keysOn = data_020ddaac[(pair->entity1->animationState >> 1) & 3];
-            pair->player1->nutBits.b6 = 1;
+            pair->player1->nutBits.speedShift = 1;
             sp->unk_24 = sp->unk_24 - 1;
             return;
         }
@@ -346,33 +346,33 @@ void Knife_Single_SinglePlay_UpdateNear(void *self, SpWorkPair *pair) {
 
     if (sp->contNo != 0 && (pair->entity1->layer & 0xc000) == (pair->entity0->layer & 0xc000) &&
         !((pair->player0->statusFlags | pair->player1->statusFlags) & 0x341)) {
-        if ((pair->unk_18 & 0xf0) != 0 || *(s16 *)&pair->player0->unk_8c[0] != 0 || *(s16 *)&pair->player0->unk_8c[2] != 0 ||
+        if ((pair->unk_18 & 0xf0) != 0 || pair->player0->velX != 0 || pair->player0->velY != 0 ||
             ((sp->keysOn & 0xf0) == 0 &&
              ((pair->unk_30 == 0 && pair->unk_32 == 0) ||
-              (pair->unk_30 <= 1 && pair->unk_32 <= 1 && pair->player1->unk_11 >= 10)) &&
+              (pair->unk_30 <= 1 && pair->unk_32 <= 1 && pair->player1->floorTimer >= 10)) &&
              !((data_02134cb0[(data_0212c538 - 1) & 0xf] | data_02134cb0[(data_0212c538 - 2) & 0xf]) & 0xf0))) {
             sp->contNo = 0;
             sp->flags07 = sp->flags07 | 1;
             sp->unk_1a = (pair->unk_18 & ~pair->unk_1a) & 0x803;
-            if (pair->player1->unk_0b == 0) {
+            if (pair->player1->facingLock == 0) {
                 if (canTurn != 0) {
                     pair->entity1->animationState = pair->entity0->animationState;
                 }
             }
             if ((pair->unk_18 & 0xf0) == 0 &&
-                (pair->player1->unk_12 != 0x6c || (abs_s32(*(s16 *)&pair->player0->unk_8c[0]) < *(const s16 *)(data_0211b298 + 0x1c) &&
-                                                  abs_s32(*(s16 *)&pair->player0->unk_8c[2]) < *(const s16 *)(data_0211b298 + 0x1c)))) {
-                *(s16 *)&pair->player0->unk_8c[0] = 0;
-                *(s16 *)&pair->player1->unk_8c[0] = *(s16 *)&pair->player0->unk_8c[0];
-                *(s16 *)&pair->player0->unk_8c[2] = 0;
-                *(s16 *)&pair->player1->unk_8c[2] = *(s16 *)&pair->player0->unk_8c[2];
+                (pair->player1->floorType != 0x6c || (abs_s32(pair->player0->velX) < *(const s16 *)(data_0211b298 + 0x1c) &&
+                                                  abs_s32(pair->player0->velY) < *(const s16 *)(data_0211b298 + 0x1c)))) {
+                pair->player0->velX = 0;
+                pair->player1->velX = pair->player0->velX;
+                pair->player0->velY = 0;
+                pair->player1->velY = pair->player0->velY;
                 pair->entity1->x.HALF.HI = pair->entity0->x.HALF.HI;
                 pair->entity1->y.HALF.HI = pair->entity0->y.HALF.HI;
                 data_02134cb0[(data_0212c538 - 1) & 0xf] &= 0xff0f;
                 data_02134cb0[(data_0212c538 - 2) & 0xf] &= 0xff0f;
             } else {
-                *(s16 *)&pair->player1->unk_8c[0] = *(s16 *)&pair->player0->unk_8c[0];
-                *(s16 *)&pair->player1->unk_8c[2] = *(s16 *)&pair->player0->unk_8c[2];
+                pair->player1->velX = pair->player0->velX;
+                pair->player1->velY = pair->player0->velY;
             }
             Knife_Single_SinglePlay_SinglePlayWork_PlayerChange(pair);
             Knife_Single_SinglePlay_InitializeFormation(self);
@@ -380,8 +380,8 @@ void Knife_Single_SinglePlay_UpdateNear(void *self, SpWorkPair *pair) {
             pair->player1->specialState = 0;
             pair->player1->unk_3d = 0;
         } else {
-            *(s16 *)&pair->player1->unk_8c[0] = 0;
-            *(s16 *)&pair->player1->unk_8c[2] = 0;
+            pair->player1->velX = 0;
+            pair->player1->velY = 0;
         }
     }
 
@@ -389,7 +389,7 @@ void Knife_Single_SinglePlay_UpdateNear(void *self, SpWorkPair *pair) {
     savedY = pair->entity1->y.HALF.HI;
     cell = GetCollisionDataRelativeToEntity(pair->entity1, 0, 3);
 
-    if (!(((pair->player1->unk_14 != 0 || (pair->player1->unk_06 & 0x7f) != 0 || pair->player1->unk_02 != 0 || cell == 0x21 ||
+    if (!(((pair->player1->floorIgnoreTimer != 0 || (pair->player1->pushTimer & 0x7f) != 0 || pair->player1->jumpStatus != 0 || cell == 0x21 ||
           cell == 0x25) &&
          pair->unk_38 != 7) ||
         pair->player1->unk_0a != 0 || pair->entity1->action == 6 ||
@@ -443,11 +443,11 @@ void Knife_Single_SinglePlay_UpdateNear(void *self, SpWorkPair *pair) {
         pair->entity1->wallFlags = wallFlags;
     }
 
-    if ((s32)pair->player0->unk_24 - 0x176 == pair->player0->paletteBits.color) {
+    if ((s32)pair->player0->floorCellKind - 0x176 == pair->player0->paletteBits.color) {
         if (pair->nearFlag != 0 || (sp->unk_12 & 2) != 0) {
             if (pair->unk_20 == pair->entity1->x.HALF.HI && pair->unk_22 == pair->entity1->y.HALF.HI &&
                 pair->unk_38 == 0 && sp->unk_0a <= 2) {
-                if (pair->player1->unk_0b != 0) {
+                if (pair->player1->facingLock != 0) {
                     return;
                 }
                 if (canTurn == 0) {
@@ -476,7 +476,7 @@ void Knife_Single_SinglePlay_UpdateNear(void *self, SpWorkPair *pair) {
     }
 
     if ((sp->keysOn & 0xf0) == 0) {
-        if (pair->player1->unk_0b != 0) {
+        if (pair->player1->facingLock != 0) {
             return;
         }
         if (canTurn != 0) {
@@ -502,23 +502,23 @@ void Knife_Single_SinglePlay_UpdateNear(void *self, SpWorkPair *pair) {
                 if (((sp->unk_12 != 3 || pair->nearFlag == 0) &&
                      Knife_Single_SinglePlay_CheckAnkyo_094a88(self, kind, pair->entity1, (s16)(pair->entity1->x.HALF.HI + dx),
                                                                (s16)(pair->entity1->y.HALF.HI + dy + 3)) &&
-                     (pair->player0->unk_14 == 0 ||
+                     (pair->player0->floorIgnoreTimer == 0 ||
                       ((sp->unk_0d[0] & (1 << sp->contNo)) && !(pair->player1->statusFlags & 0x80)))) ||
                     cellKind - 0x176 == pair->player0->paletteBits.color) {
                     sp->keysOn = sp->keysOn & 0xff0f;
                     pair->entity1->x.HALF.HI = savedX;
                     pair->entity1->y.HALF.HI = savedY;
-                    if (!((pair->player0->unk_02 == 0 || (pair->player0->unk_02 & 0xf0) > 0x20) &&
+                    if (!((pair->player0->jumpStatus == 0 || (pair->player0->jumpStatus & 0xf0) > 0x20) &&
                           pair->entity0->action != 0xf && pair->unk_38 != 1 && pair->nearFlag == 0)) {
-                        *(s16 *)&pair->player1->unk_8c[0] = 0;
-                        *(s16 *)&pair->player1->unk_8c[2] = 0;
+                        pair->player1->velX = 0;
+                        pair->player1->velY = 0;
                         sp->unk_05[0] = 0;
                         return;
                     }
                     Knife_Single_SinglePlay_WarpPartner(self, pair->player0, pair->player1);
                     return;
                 }
-                if (kind == 0x18 && pair->player0->unk_0b != 0) {
+                if (kind == 0x18 && pair->player0->facingLock != 0) {
                     dirTable = opposite;
 
                     if (pair->entity0->animationState != dirTable.dirs[i]) {

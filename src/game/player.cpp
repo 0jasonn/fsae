@@ -22,8 +22,8 @@
 // BindPlayer(playerNo) (0x02054788): puts one player into the bound state: sets the flag byte (bit 7), the three
 // bind-state bytes and byte 0x27, and gives the player entity the maximum invincibility (iframes 0xfe).
 void BindPlayer(u8 index) {
-    playerWork[index].unk_07 = 0x80;
-    playerWork[index].unk_27 = playerWork[index].unk_0a = playerWork[index].unk_0b = playerWork[index].unk_1a = 1;
+    playerWork[index].bindFlags = 0x80;
+    playerWork[index].interactBlocked = playerWork[index].unk_0a = playerWork[index].facingLock = playerWork[index].itemsBlocked = 1;
     playerWork[index].entity->iframes = 0xfe;
 }
 
@@ -87,10 +87,10 @@ void AfterPlayer(void) {
     for (i = 0; i < gameState.playerCount; i++) {
         player = &playerWork[i];
         if (player->entity != NULL) {
-            if (player->unk_14 != 0) {
-                player->unk_14--;
+            if (player->floorIgnoreTimer != 0) {
+                player->floorIgnoreTimer--;
             }
-            if (player->unk_1a != 0) {
+            if (player->itemsBlocked != 0) {
                 if (player->paletteBits.bind == 0 || !(player->hitFlags & 0x20)) {
                     func_0208919c(player->entity);
                 }
@@ -101,18 +101,18 @@ void AfterPlayer(void) {
             if (player->unk_8a != 0) {
                 player->unk_8a--;
             }
-            player->unk_07 &= 0x7f;
+            player->bindFlags &= 0x7f;
             player->entity->contactFlags &= 0x7f;
-            player->unk_27 = player->unk_1a = player->unk_34 = 0;
+            player->interactBlocked = player->itemsBlocked = player->speedFlags = 0;
             player->unk_0a &= 0xf;
             player->statusFlags &= 0xfffd;
-            player->unk_0f &= 0xef;
+            player->magnetFlags &= 0xef;
             func_020855bc(player->entity);
             if (VARS(PlayerEntityVars, player->entity)->stunCounter != 0) {
                 VARS(PlayerEntityVars, player->entity)->stunCounter++;
             }
-            if (player->unk_30 != 0) {
-                player->unk_30--;
+            if (player->interactDelay != 0) {
+                player->interactDelay--;
             }
         }
     }
@@ -128,48 +128,48 @@ void PlWorkReset(void) {
     if (player < end) {
         do {
             frameState.unk_04 = 0;
-            player->unk_00 = 0;
+            player->prevMotion = 0;
             player->unk_01 = 0;
-            player->unk_02 = 0;
-            player->unk_03 = 0;
+            player->jumpStatus = 0;
+            player->shieldStatus = 0;
             player->inUse = 0;
             player->specialState = 0;
-            player->unk_06 = 0;
-            player->unk_07 = 0;
+            player->pushTimer = 0;
+            player->bindFlags = 0;
             player->motionId = 0;
             player->unk_0a = 0;
-            player->unk_0b = 0;
+            player->facingLock = 0;
             player->state = 0;
-            player->unk_0d = 0;
-            player->unk_0e = 0;
-            player->unk_0f = 0;
+            player->inputDirection = 0;
+            player->animPriority = 0;
+            player->magnetFlags = 0;
             player->unk_10 = 0;
-            player->unk_11 = 0;
-            player->unk_12 = 0;
-            player->unk_13 = 0;
-            player->unk_14 = 0;
+            player->floorTimer = 0;
+            player->floorType = 0;
+            player->prevFloorType = 0;
+            player->floorIgnoreTimer = 0;
             player->actionFlags = 0;
             player->hitFlags = 0;
             player->unk_1f = 0;
             player->unk_20 = 0;
             player->tameState = 0;
-            player->unk_22 = 0;
-            player->unk_24 = 0;
-            player->unk_34 = 0;
-            player->unk_35 = 0;
+            player->floorCell = 0;
+            player->floorCellKind = 0;
+            player->speedFlags = 0;
+            player->pushDirection = 0;
             player->statusFlags = 0;
             player->stateTimer = 0;
-            player->unk_39 = 0;
-            player->unk_3a = 0;
+            player->stateParam = 0;
+            player->stateDuration = 0;
             player->callState = 0;
             player->unk_3d = 0;
-            player->unk_26 = 0;
+            player->swimState = 0;
             player->yOffset = 0;
-            player->nutBits.b6 = 0;
+            player->nutBits.speedShift = 0;
             player->weapon = 0;
             player->paletteBits.pairRole = 0;
             player->paletteBits.bind = 0;
-            OSi_CpuClear32(0xffffffff, player->unk_40, 0x40);
+            OSi_CpuClear32(0xffffffff, player->cellHistory, sizeof(player->cellHistory));
             player++;
         } while (player < end);
     }
