@@ -26,7 +26,7 @@ lines = list(dict.fromkeys(lines))
 if lines:
     tmp = ROOT / f"scratch/integrate_{letter}_renames.txt"
     tmp.write_text("\n".join(lines) + "\n", newline="\n")
-    subprocess.run([py, str(ROOT / "tools/apply_renames.py"), str(tmp)], check=True, capture_output=True)
+    subprocess.run([py, str(ROOT / "tools/apply_renames.py"), "--wip", str(tmp)], check=True, capture_output=True)
     print(f"applied {len(lines)} renames")
 
 moved = []
