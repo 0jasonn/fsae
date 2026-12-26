@@ -5,6 +5,7 @@
 #include "sdk/wm/wm_system.h"
 #include "sdk/wm/wm_datasharing.h"
 #include "sdk/wm/wm_sleep.h"
+#include "sdk/wm/wm_send_callback.h"
 
 // Views of the callback results the ARM7 returns (TwlSDK WMCallback and its variants)
 typedef struct WmCallbackHeader {
@@ -40,12 +41,6 @@ typedef struct WmStartConnectCallback { // apiid 0xc
     u16 parentSize;
     u16 childSize;
 } WmStartConnectCallback;
-
-typedef struct WmPortSendCallback { // apiid 0x81
-    u16 apiid;
-    u8 unk_02[0x1a];
-    WmCallback callback;
-} WmPortSendCallback;
 
 // Notification block handed to the port callbacks when a parent or child joins or leaves (0x44 bytes)
 extern WmPortRecvCallback wmPortStateCallback;

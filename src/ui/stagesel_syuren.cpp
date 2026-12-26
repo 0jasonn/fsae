@@ -27,7 +27,7 @@ void stagesel_syuren(void) {
             SoundReq(0x80020000);
             SoundReq(0x22a);
         }
-        if (enemyTypeFlags[localPlayerIndex].flags & 0x800) {
+        if (gameState.slots[localPlayerIndex].flags & 0x800) {
             stagesel_loadsel(0x1c5, 0x2000);
         } else {
             stagesel_loadsel(0x1c4, 0x2000);
@@ -87,7 +87,7 @@ void stagesel_syuren(void) {
     case 4:
         effectState.timer++;
         if (effectState.timer == 10) {
-            if (enemyTypeFlags[localPlayerIndex].flags & 0x800) {
+            if (gameState.slots[localPlayerIndex].flags & 0x800) {
                 stagesel_loadsel(0x1c8, 0x2000);
             } else {
                 stagesel_loadsel(0x1c7, 0x2000);
@@ -96,7 +96,7 @@ void stagesel_syuren(void) {
         if (effectState.timer == 0x78) {
             effectState.timer = 0;
             taskSubStep = 5;
-            if (enemyTypeFlags[localPlayerIndex].counter >= 5) {
+            if (gameState.slots[localPlayerIndex].counter >= 5) {
                 stagesel_dialogDisp(2, 0);
             } else {
                 stagesel_dialogDisp(8, 0);

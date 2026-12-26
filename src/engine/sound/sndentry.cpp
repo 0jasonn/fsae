@@ -7,7 +7,7 @@
 // SndEntry_Start: starts the entry's timer and, the first time, hooks it into the post-exit callbacks.
 extern "C" void SndEntry_Start(SndEntry *entry);
 void SndEntry_Start(SndEntry *entry) {
-    SND_StartTimer(entry->timerValue, 0, 1 << entry->channelIndex, 0);
+    SND_StartTimer(entry->channelMask, 0, 1 << entry->channelIndex, 0);
     if (((s32)(entry->flags << 30) >> 31) != 0) {
         return;
     }
@@ -58,7 +58,7 @@ void SndEntry_Stop(SndEntry *entry) {
     u32 tag;
 
     if (((s32)(entry->flags << 30) >> 31) != 0) {
-        SND_StopTimer(entry->timerValue, 0, 1 << entry->channelIndex, 0);
+        SND_StopTimer(entry->channelMask, 0, 1 << entry->channelIndex, 0);
         PM_DeletePreSleepCallback(entry->exitHookA);
         PM_DeletePostSleepCallback(entry->exitHookB);
         entry->flags &= ~2;

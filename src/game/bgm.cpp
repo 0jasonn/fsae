@@ -2,7 +2,7 @@
 // Functions in this file:
 //   BgmSet -> BgmSet
 //   GameState_SetTrackVariant -> GameState_SetTrackVariant
-#include "game/player_flags.h"
+#include "engine/player.h"
 #include "global.h"
 #include "game/frame_load.h"
 

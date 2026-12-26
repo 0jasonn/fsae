@@ -29,7 +29,6 @@
 #include "engine/subtask_status.h"
 #include "ui/lobby_color_api.h"
 #include "engine/player.h"
-#include "game/player_flags.h"
 #include "ui/stagesel_common.h"
 #include "ui/oam_entry.h"
 #include "knife/comm/comm.h"
@@ -731,7 +730,7 @@ void MachiukeStop(void);
 
 // exchange_savedata() (0x020b2a5c): clears the exchange buffer and starts the exchange request
 void exchange_savedata(void) {
-    MIi_CpuClear32(0, enemyTypeFlags, 0x20);
+    MIi_CpuClear32(0, gameState.slots, 0x20);
     ComRequest(3);
     comWork.holdFlag = 1;
 }

@@ -85,7 +85,7 @@ typedef struct PL_WORK_ { // original name PL_WORK_
 
 extern PlayerData playerWork[4];
 extern PlayerData *localPlayerWork; // current (local) player slot, set by multiplay_init
-// One 8-byte record per player inside the game state (enemyTypeFlags points at the first one)
+// One 8-byte record per player inside the game state (gameState.slots)
 typedef struct GameSlot {
     /* 00 */ u32 flags;
     /* 04 */ union {
@@ -106,7 +106,7 @@ typedef union GameSlotWord {
 } GameSlotWord;
 
 // Game state block (gameState, 0xa0 bytes: MultiWorkInit clears it whole). Other symbols point inside it:
-// data_0212c7d4 (+0x0c), enemyTypeFlags (+0x28), keyTypeFlags (+0x2d), data_0212c7f6 (+0x2e), data_0212c810 (+0x48),
+// data_0212c7d4 (+0x0c), data_0212c7f6 (+0x2e), data_0212c810 (+0x48),
 // data_0212c81c (+0x54), data_0212c820 (+0x58), data_0212c824 (+0x5c), data_0212c828 (+0x60), data_0212c82c (+0x64),
 // data_0212c830 (+0x68), data_0212c838 (+0x70), data_0212c84c (+0x84), data_0212c858 (+0x90).
 typedef struct GameState {

@@ -6,7 +6,7 @@
 s32 FSi_ROMFAT_FindPath(FSArchive *arc, u32 baseId, const char *path, u32 *resultId, s32 wantDirectory) {
     s32 result;
     FSFile file;
-    FsPathResolved resolved;
+    FSDirPos resolved;
 
     FS_InitFile(&file);
     file.command.b.half.lo = baseId;
@@ -16,13 +16,13 @@ s32 FSi_ROMFAT_FindPath(FSArchive *arc, u32 baseId, const char *path, u32 *resul
     file.command.b.half.hi = 0;
     file.command.wantDirectory = wantDirectory;
     file.command.c.word = 0;
-    file.command.result = (FSDirPos *)&resolved;
+    file.command.result = &resolved;
     result = FSi_TranslateCommand(&file, 4, 1);
     if (result != 0) {
         return result;
     }
     if (wantDirectory != 0) {
-        *resultId = resolved.id.half.lo;
+        *resultId = resolved.id.half.ownId;
     } else {
         *resultId = resolved.id.word;
     }

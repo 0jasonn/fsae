@@ -22,7 +22,7 @@ void RangeLookup_Resolve(u32 key, RangeLookup *out) {
         return;
     }
     count = ((u8 *)out->tableEnd - (u8 *)out->table) / 12;
-    entry = (RangeEntry *)RangeTable_Find(out->table, count, key);
+    entry = RangeTable_Find(out->table, count, key);
     if (entry == NULL) {
         return;
     }

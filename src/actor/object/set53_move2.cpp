@@ -82,21 +82,23 @@ void set53_move2(Entity *e) {
                     rider->direction = playerWork[rider->type].inputDirection;
                     playerWork[rider->type].statusFlags &= 0xefff;
                     if (!KnifeApp_isWirelessMode(KnifeApp_getInstance())) {
-                        SinglePlayObject temp;
+                        // The inline constructor of SinglePlay sets up the log list and runs Initialize, the inline destructor
+                        // runs Initialize again
+                        SinglePlayWork temp;
                         u8 *singlePlay;
                         BOOL constructed;
                         BOOL reset;
 
-                        Knife_Single_SinglePlay_SinglePlayLogList_SinglePlayLogList(temp.logList);
+                        Knife_Single_SinglePlay_SinglePlayLogList_SinglePlayLogList(&temp.logList);
                         _Z34Knife_Single_SinglePlay_Initializev(&temp);
                         singlePlay = Knife_Single_SinglePlay_GetInstance();
                         _Z34Knife_Single_SinglePlay_Initializev(&temp);
                         {
-                            SinglePlayObject other;
+                            SinglePlayWork other;
                             constructed = FALSE;
                             reset = FALSE;
                             if (singlePlay[1] != 0) {
-                                Knife_Single_SinglePlay_SinglePlayLogList_SinglePlayLogList(other.logList);
+                                Knife_Single_SinglePlay_SinglePlayLogList_SinglePlayLogList(&other.logList);
                                 _Z34Knife_Single_SinglePlay_Initializev(&other);
                                 constructed = TRUE;
                                 if (rider->type != other.contNo) {

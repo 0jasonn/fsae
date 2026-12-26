@@ -71,35 +71,9 @@ extern FsSrlHeader fsSrlHeader;
 extern u32 fsSrlWorkMemory;               // start of the memory
 extern u32 fsSrlWorkMemorySize;               // its size
 
-// Result block of the ROM FAT FindPath command.
-typedef struct FsPathResolved {
-    u32 arc;                         // 0x00
-    union {
-        u32 word;
-        struct {
-            u16 lo;
-            u16 hi;
-        } half;
-    } id;                               // 0x04
-    u32 position;                         // 0x08
-} FsPathResolved;
-
 // Result of the ROM FAT ReadDirectory command (FSDirEntry).
 typedef struct FsDirEntry {
-    union {
-        FSDirPos pos;                   // 0x00: archive, directory / file id and name table position
-        struct {
-            u32 arc;                 // 0x00
-            union {
-                u32 word;
-                struct {
-                    u16 lo;
-                    u16 hi;
-                } half;
-            } id;                       // 0x04
-            u32 position;                 // 0x08
-        };
-    };
+    FSDirPos pos;                       // 0x00: archive, directory / file id and name table position
     u32 isDirectory;                    // 0x0c
     u32 nameLength;                     // 0x10
     char name[0x80];                    // 0x14

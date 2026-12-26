@@ -2,6 +2,7 @@
 #define KNIFE_SOUND_KNIFE_SOUND_4_H
 
 #include "types.h"
+#include "engine/sndpcm.h"
 
 // NitroSDK wave format (NNSSndWaveFormat)
 enum NNSSndWaveFormat {
@@ -39,7 +40,7 @@ public:
     u8 unk_14[0x16 - 0x14];
     u8 panByte;         // 0x16: pan argument of play
     u8 unk_17;
-    void *player;       // 0x18: sound player, NULL while the slot is idle
+    SndPcmPlayer *player;     // 0x18: sound player, NULL while the slot is idle
     u16 volume;         // 0x1c
     u8 playerType;      // 0x1e: sound player kind, set by setFlagByte before play
     u8 paused;          // 0x1f
@@ -49,16 +50,6 @@ public:
 }
 
 extern "C" {
-// Sound player and Handle calls used by WaveHandle (dsd names)
-void *SndChannel_Reserve(u8 playerType);
-s32 SndPcmPlayer_Start(void *player, NNSSndWaveFormat format, const void *data, s32 channel, s32 loopStart, s32 loopEnd,
-                  s32 loopCount, s32 volume, s32 pitch, s32 pan);
-s32 SndChannelRef_Update(void *player);
-void SndChannelRef_SetVolume(void *player, s32 volume);
-void SndChannelRef_SetPan(void *player, s32 pan);
-void SndChannelRef_Stop(void *player);
-void SndChannelRef_Wait(void *player);
-void SndChannel_UnlockIndex(void *player);
 void knifeSoundNop3(void *handle);
 }
 

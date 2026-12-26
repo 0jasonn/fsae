@@ -6,6 +6,6 @@
 extern "C" void SndVoiceRef_SetTempo(SndVoiceRef *ref, s32 tempo);
 void SndVoiceRef_SetTempo(SndVoiceRef *ref, s32 tempo) {
     if (ref->voice != 0) {
-        SND_SetPlayerTempoRatio(((SndVoiceFull *)ref->voice)->track, tempo);
+        SND_SetPlayerTempoRatio(ref->voice->track, tempo);
     }
 }

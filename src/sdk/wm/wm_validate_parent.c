@@ -1,17 +1,9 @@
 #include "sdk/wm/wm_validate_parent.h"
-
-typedef struct WMParentParameter {
-    u8 unk_00[4];
-    u16 userGameInfoLength;
-    u8 unk_06[0x12];
-    u16 beaconPeriod;
-    u8 unk_1a[0x18];
-    u16 channel;
-} WMParentParameter;
+#include "sdk/wm/wm_standard.h"
 
 // Provisional name. Check the parent parameter limits used by the SDK.
 BOOL WMi_ValidateParentParameter(const void *parameter) {
-    const WMParentParameter *param = (const WMParentParameter *)parameter;
+    const WmParentParam *param = (const WmParentParam *)parameter;
     if (param->userGameInfoLength > 0x70) {
         return FALSE;
     }

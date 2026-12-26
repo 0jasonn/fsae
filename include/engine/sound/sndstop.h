@@ -8,7 +8,7 @@
 #include "sdk/os/os_message.h"
 
 // Sound capture state at sndCaptureState. mode is 0 or 1; the
-// list at +0x3c holds the volume curve, its current value is the volume (value >> 8) applied to the timer channel.
+// fader at +0x3c holds the volume, its current value (value >> 8) applied to the timer channel.
 typedef struct SndCaptureState {
     /* 00 */ s32 active;
     /* 04 */ s32 mode;
@@ -23,7 +23,7 @@ typedef struct SndCaptureState {
     /* 28 */ u32 timerB;
     /* 2c */ s32 channelIndex;
     /* 30 */ u8 unk_30[0x3c - 0x30];
-    /* 3c */ SndList curve;
+    /* 3c */ SndFader fader;
     /* 4c */ u32 fullCheck;
     /* 50 */ s32 volume;
 } SndCaptureState;

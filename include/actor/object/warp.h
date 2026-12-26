@@ -64,16 +64,6 @@ typedef struct EntityHead {
     /* 60 */ u32 rest[8];
 } EntityHead;
 
-// First bytes of the SinglePlay instance
-typedef struct SinglePlayWarpHead {
-    /* 00 */ u8 contNo;
-    /* 01 */ u8 unk_01[4];
-    /* 05 */ u8 stopWarpCount;
-    /* 06 */ u8 unk_06[6];
-    /* 0c */ u8 unk_0c;
-    /* 0d */ u8 playerMask;
-} SinglePlayWarpHead;
-
 extern "C" {
 BOOL Knife_Single_SinglePlay_CheckShell(void *self, Entity *e, int a);
 BOOL Knife_Single_SinglePlay_WarpPartner(void *self, PlayerData *player0, PlayerData *player1);

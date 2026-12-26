@@ -3,7 +3,7 @@
 //   RankCheck -> RankCheck
 //   CheckCubeKaitengiri -> CheckCubeKaitengiri
 //   CheckKenBeam -> CheckKenBeam
-#include "game/player_flags.h"
+#include "engine/player.h"
 #include "engine/entity.h"
 #include "global.h"
 
@@ -26,9 +26,9 @@ int RankCheck(void) {
 }
 
 BOOL CheckCubeKaitengiri(Entity *e) {
-    return (enemyTypeFlags[e->type].flags & 2) != 0;
+    return (gameState.slots[e->type].flags & 2) != 0;
 }
 
 BOOL CheckKenBeam(Entity *e) {
-    return (enemyTypeFlags[e->type].flags & 1) != 0;
+    return (gameState.slots[e->type].flags & 1) != 0;
 }

@@ -32,4 +32,14 @@ extern u16 OSi_IrqCallbackBitTable[];
 
 #define OS_IRQ_CHECK_FLAG (*(volatile u32 *)((u32)&SDK_AUTOLOAD_DTCM_START + 0x3ff8))
 
+// Master interrupt enable (IME, +0x208), interrupt enable (IE, +0x210) and request flags (IF, +0x214) as one block.
+typedef struct IrqControlRegs {
+    volatile u16 masterEnable;
+    u8 unk_02[6];
+    volatile u32 enableMask;
+    volatile u32 requestFlags;
+} IrqControlRegs;
+
+#define IRQ_CONTROL_REGS ((IrqControlRegs *)0x04000208)
+
 #endif

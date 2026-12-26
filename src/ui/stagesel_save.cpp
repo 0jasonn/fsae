@@ -1,7 +1,6 @@
 #include "engine/functions.h"
 #include "engine/multisio_save.h"
 #include "engine/player.h"
-#include "game/player_flags.h"
 #include "game/fs_api.h"
 #include "ui/stagesel.h"
 #include "global.h"
@@ -10,7 +9,7 @@
 // and writes the file.
 int stagesel_save(u8 player) {
     MultiSioEntry *entry = &saveSlots[multiSioSelect.index];
-    PlayerFlags *src = &enemyTypeFlags[player];
+    GameSlot *src = &gameState.slots[player];
 
     entry->word00 = src->flags;
     entry->b05 = src->fieldBits;

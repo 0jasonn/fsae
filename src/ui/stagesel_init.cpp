@@ -15,7 +15,7 @@
 #include "engine/misc.h"
 #include "knife/comm/singleplay_init.h"
 #include "actor/object/zeldafade.h"
-#include "game/player_flags.h"
+#include "engine/player.h"
 #include "game/scene.h"
 #include "types.h"
 #include "engine/palette_buff.h"
@@ -91,7 +91,7 @@ void stagesel_init0(void) {
         if (CommFrameSync() == 0) {
             return;
         }
-        if ((enemyTypeFlags[localPlayerIndex].flags & 0x1000) != 0) {
+        if ((gameState.slots[localPlayerIndex].flags & 0x1000) != 0) {
             comWork.send.stageFlag = 1;
         }
         for (i = 0; i < gameState.playerCount; i++) {
@@ -179,7 +179,7 @@ void ssel_char_scr(u8 index) {
     case 3:
     case 6:
     generic:
-        flags = enemyTypeFlags[localPlayerIndex].flags;
+        flags = gameState.slots[localPlayerIndex].flags;
         if ((flags & 0x800) == 0 && (flags & 0x8000) == 0) {
             stagesel_loadsel(0x1c4, 0x2000);
         } else if ((flags & 0x800) != 0 && (flags & 0x8000) == 0) {
@@ -192,7 +192,7 @@ void ssel_char_scr(u8 index) {
         break;
     case 4:
         if (KnifeApp_isWirelessMode(KnifeApp_getInstance()) != 0 && localPlayerIndex != 0) {
-            u32 f4 = enemyTypeFlags[localPlayerIndex].flags;
+            u32 f4 = gameState.slots[localPlayerIndex].flags;
             if ((f4 & 0x800) == 0 && (f4 & 0x8000) == 0) {
                 stagesel_loadsel(0x1c4, 0x2000);
             } else if ((f4 & 0x800) != 0 && (f4 & 0x8000) == 0) {
@@ -203,7 +203,7 @@ void ssel_char_scr(u8 index) {
                 stagesel_loadsel(0x1c9, 0x2000);
             }
         } else {
-            flags = enemyTypeFlags[localPlayerIndex].flags;
+            flags = gameState.slots[localPlayerIndex].flags;
             if ((flags & 0x8000) == 0) {
                 stagesel_loadsel(0x1c6, 0x2000);
             } else {
@@ -215,7 +215,7 @@ void ssel_char_scr(u8 index) {
         if (KnifeApp_isWirelessMode(KnifeApp_getInstance()) != 0 && localPlayerIndex != 0) {
             goto generic;
         }
-        flags = enemyTypeFlags[localPlayerIndex].flags;
+        flags = gameState.slots[localPlayerIndex].flags;
         if ((flags & 0x800) == 0) {
             stagesel_loadsel(0x1c7, 0x2000);
         } else {
@@ -279,7 +279,7 @@ void effect_char_load(u8 index, int mode) {
         return;
     }
     case 4:
-        if ((enemyTypeFlags[localPlayerIndex].flags & 0x800) != 0) {
+        if ((gameState.slots[localPlayerIndex].flags & 0x800) != 0) {
             sselObjTable.charScrDelay = 0;
             GetSetWork(0x46, 0x16, index);
             GetSetWork(0x46, 0x21, 0);
@@ -290,7 +290,7 @@ void effect_char_load(u8 index, int mode) {
         return;
     case 5:
         ssel_char_scr(index);
-        if ((enemyTypeFlags[localPlayerIndex].flags & 0x8000) != 0) {
+        if ((gameState.slots[localPlayerIndex].flags & 0x8000) != 0) {
             GetSetWork(0x46, 0x17, index);
             GetSetWork(0x46, 0x21, 1);
         }

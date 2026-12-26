@@ -4,22 +4,27 @@
 #include "engine/functions.h"
 #include "global.h"
 #include "engine/sound/sndlist.h"
+#include "engine/sound/sndentry.h"
 
-// Sound track (provisional name). The table sndTrackTable holds four 0x17c-byte tracks. flags at +0x118: bit 0 =
-// active, bit 1 = running (its list is set up by SndTrack_FadeOut), bit 3 = list set up.
+// Sound track (0x17c bytes, four of them in sndTrackTable; provisional name): plays a stream. flags: bit 0 = active,
+// bit 1 = started, bit 2 = start pending, bit 3 = fading out.
 typedef struct SndTrack {
-    /* 00 */ u8 unk_00[0x4c];
-    /* 4c */ u32 channelMask;
-    /* 50 */ u8 unk_50[0xf0 - 0x50];
-    /* f0 */ SndList list;
+    /* 00 */ SndEntry entry;
+    /* 64 */ u8 unk_64[0xf0 - 0x64];
+    /* f0 */ SndFader fader;
     /* 100 */ u8 unk_100[0x118 - 0x100];
     /* 118 */ u32 flags;
-    /* 11c */ u8 unk_11c[0x128 - 0x11c];
+    /* 11c */ s32 seq;          // zero: nothing to play
+    /* 120 */ s32 startData;    // nonzero: ready to start
+    /* 124 */ u8 unk_124[0x128 - 0x124];
     /* 128 */ s32 counter;
     /* 12c */ u8 unk_12c[0x154 - 0x12c];
     /* 154 */ u32 *handle;
-    /* 158 */ void *unk_158;
-    /* 15c */ u8 unk_15c[0x170 - 0x15c];
+    /* 158 */ s32 priority;     // cleared when the track fades out
+    /* 15c */ s32 levelIndexA;  // index into the level table sndDecibelSquareTable
+    /* 160 */ s32 levelIndexB;
+    /* 164 */ s32 lastVolume;
+    /* 168 */ u8 unk_168[0x170 - 0x168];
     /* 170 */ void *stopCallback;
     /* 174 */ u8 unk_174[0x178 - 0x174];
     /* 178 */ void *updateCallback;

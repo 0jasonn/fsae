@@ -39,12 +39,12 @@ void stagesel_tenku(void) {
         break;
     case 2:
         if (--effectState.timer == 0) {
-            if ((enemyTypeFlags[localPlayerIndex].flags & 0x400000) == 0) {
+            if ((gameState.slots[localPlayerIndex].flags & 0x400000) == 0) {
                 effectState.timer = 0;
                 taskSubStep = 0;
                 effectState.messageIndex = 0;
                 taskStep = 8;
-                enemyTypeFlags[localPlayerIndex].flags |= 0x400000;
+                gameState.slots[localPlayerIndex].flags |= 0x400000;
                 ComRequest(5);
             } else {
                 ComRequest(5);

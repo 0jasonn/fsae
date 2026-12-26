@@ -2,7 +2,7 @@
 // Functions in this file:
 //   isBossFloor -> isBossFloor
 //   shuffleStage -> shuffleStage
-#include "game/player_flags.h"
+#include "engine/player.h"
 #include "global.h"
 #include "game/stage.h"
 

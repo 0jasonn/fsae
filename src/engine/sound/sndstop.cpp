@@ -11,8 +11,8 @@ void SndChannel_ClearWord4(u32 index);
 void SndCapture_Stop(void);
 }
 
-// SndCapture_Update: while the capture state is active in mode 0, advances the volume curve and, when the curve is
-// full (if fullCheck is set), finishes the stop. Otherwise the timer channel gets the new volume when it changed.
+// SndCapture_Update: while the capture state is active in mode 0, advances the volume fader and, when it has
+// finished (if fullCheck is set), finishes the stop. Otherwise the timer channel gets the new volume when it changed.
 // The name SndCapture_Update is provisional.
 void SndCapture_Update(void) {
     SndCaptureState *state;
@@ -25,12 +25,12 @@ void SndCapture_Update(void) {
     if (state->mode != 0) {
         return;
     }
-    SndFader_Update(&state->curve);
-    if (state->fullCheck != 0 && SndFader_IsFinished(&state->curve) != 0) {
+    SndFader_Update(&state->fader);
+    if (state->fullCheck != 0 && SndFader_IsFinished(&state->fader) != 0) {
         SndCapture_Stop();
         return;
     }
-    volume = (s32)SndFader_Get(&state->curve) >> 8;
+    volume = SndFader_Get(&state->fader) >> 8;
     if (volume == state->volume) {
         return;
     }

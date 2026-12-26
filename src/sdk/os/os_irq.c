@@ -123,12 +123,3 @@ void OSi_EnterDmaCallback(u32 channel, void (*callback)(void *), void *argument)
     OSi_IrqCallbackInfo[channel].enable = OS_EnableIrqMask(bit) & bit;
 }
 
-// Master interrupt enable (IME, +0x208), interrupt enable (IE, +0x210) and request flags (IF, +0x214) as one block.
-typedef struct IrqControlRegs {
-    volatile u16 masterEnable;
-    u8 unk_02[6];
-    volatile u32 enableMask;
-    volatile u32 requestFlags;
-} IrqControlRegs;
-
-#define IRQ_CONTROL_REGS ((IrqControlRegs *)0x04000208)

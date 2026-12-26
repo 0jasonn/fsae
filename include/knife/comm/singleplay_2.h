@@ -6,25 +6,24 @@
 #include "knife/comm/single_play.h"
 
 // SinglePlay work pair (the local object the pause and warp code builds on the stack): the two player pointers, their
-// data pointers, entities and position differences. Same layout as SpWorkPair in src/knife/comm/singleplay_work.cpp;
-// the reviewer should move it into a shared header.
+// data pointers, entities and position differences.
 typedef struct SpWorkPair {
     PlayerData *player0;    // 0x00
     PlayerData *player1;    // 0x04
-    void *data0;            // 0x08
+    void *data0;            // 0x08: data_0212caf0 or data_0212cb60
     void *data1;            // 0x0c
-    Entity *entity0;        // 0x10
-    Entity *entity1;        // 0x14
+    Entity *entity0;        // 0x10: player0->entity
+    Entity *entity1;        // 0x14: player1->entity
     u16 heldKeys;
     u16 pressedKeys;
     u16 prevKeysOn;
     u16 followKeys;
     s16 targetX;
     s16 targetY;
-    s16 diffX;              // 0x24
+    s16 diffX;              // 0x24: entity0 x minus entity1 x (negated by PlayerChange)
     s16 diffY;              // 0x26
-    s16 distX;              // 0x28
-    s16 distY;              // 0x2a
+    s16 distX;              // 0x28: absolute diffX
+    s16 distY;              // 0x2a: absolute diffY
     s16 targetDiffX;
     s16 targetDiffY;
     s16 targetDistX;
@@ -33,7 +32,7 @@ typedef struct SpWorkPair {
     s16 nearRangeY;
     u8 moveMode;
     u8 unk_39;
-    u8 nearFlag;            // 0x3a
+    u8 nearFlag;            // 0x3a: set when both distances are below 0x20
     u8 logAdded;
     u8 speedDiffers;
 } SpWorkPair;

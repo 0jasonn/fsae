@@ -5288,11 +5288,11 @@ SndChannel_Reset kind:function(arm,size=0x1c) addr:0x020bf4c8
 SndChannel_Reserve kind:function(arm,size=0x44) addr:0x020bf4e4
 SndChannel_UnlockIndex kind:function(arm,size=0x18) addr:0x020bf528
 SndPcmPlayer_Start kind:function(arm,size=0x12c) addr:0x020bf540
-SndChannelRef_Stop kind:function(arm,size=0x3c) addr:0x020bf66c
-SndChannelRef_SetVolume kind:function(arm,size=0x28) addr:0x020bf6a8
-SndChannelRef_SetPan kind:function(arm,size=0x24) addr:0x020bf6d0
-SndChannelRef_Update kind:function(arm,size=0x5c) addr:0x020bf6f4
-SndChannelRef_Wait kind:function(arm,size=0x78) addr:0x020bf750
+SndPcmPlayer_Stop kind:function(arm,size=0x3c) addr:0x020bf66c
+SndPcmPlayer_SetVolume kind:function(arm,size=0x28) addr:0x020bf6a8
+SndPcmPlayer_SetPan kind:function(arm,size=0x24) addr:0x020bf6d0
+SndPcmPlayer_IsPlaying kind:function(arm,size=0x5c) addr:0x020bf6f4
+SndPcmPlayer_Wait kind:function(arm,size=0x78) addr:0x020bf750
 SndTable_SetByte8 kind:function(arm,size=0x18) addr:0x020bf7c8
 SndTable_SetHalf0 kind:function(arm,size=0x20) addr:0x020bf7e0
 SndTable_SetWord4 kind:function(arm,size=0x18) addr:0x020bf800
@@ -5327,7 +5327,7 @@ SndVoice_Allocate kind:function(arm,size=0x6c) addr:0x020bff6c
 SndVoice_Release kind:function(arm,size=0x80) addr:0x020bffd8
 SndVoicePool_DisposeHeap kind:function(arm,size=0x50) addr:0x020c0058
 SndVoice_SetPriority kind:function(arm,size=0x60) addr:0x020c00a8
-SndVoice_ReleaseChannel kind:function(arm,size=0x28) addr:0x020c0108
+SndEntry_ReleaseChannels kind:function(arm,size=0x28) addr:0x020c0108
 SndEntry_Start kind:function(arm,size=0x54) addr:0x020c0130
 SndEntry_StopIfPending kind:function(arm,size=0x1c) addr:0x020c0184
 SndEntry_ApplyVolumes kind:function(arm,size=0x6c) addr:0x020c01a0
@@ -13610,8 +13610,8 @@ data_0212c770 kind:bss addr:0x0212c770
 data_0212c77c kind:bss addr:0x0212c77c
 gameState kind:bss addr:0x0212c7c8
 data_0212c7d4 kind:bss addr:0x0212c7d4
-enemyTypeFlags kind:bss addr:0x0212c7f0
-keyTypeFlags kind:bss addr:0x0212c7f5
+gameState_slots kind:bss addr:0x0212c7f0
+gameState_slots_fieldBits kind:bss addr:0x0212c7f5
 data_0212c7f6 kind:bss addr:0x0212c7f6
 data_0212c810 kind:bss addr:0x0212c810
 data_0212c81c kind:bss addr:0x0212c81c

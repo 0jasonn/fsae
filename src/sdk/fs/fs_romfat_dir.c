@@ -40,11 +40,11 @@ s32 FSi_ROMFAT_ReadDirectory(FSArchive *arc, FSFile *file, FsDirectoryEntryInfo 
         info->longName[info->longNameLength] = 0;
         if (entry.isDirectory != 0) {
             info->attributes = 0x100;
-            info->id = entry.id.half.lo | (entry.id.half.hi << 16);
+            info->id = entry.pos.id.half.ownId | (entry.pos.id.half.index << 16);
             info->fileSize = zero;
         } else {
             info->attributes = zero;
-            id = entry.id.word;
+            id = entry.pos.id.word;
             info->id = id;
             info->fileSize = zero;
             if (id * 8 < arc->context->t.fatSize) {

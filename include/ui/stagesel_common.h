@@ -11,7 +11,6 @@
 #include "engine/misc.h"
 #include "engine/multisio_save.h"
 #include "game/fs_api.h"
-#include "game/player_flags.h"
 #include "engine/task_state.h"
 #include "game/marker.h"
 
@@ -40,9 +39,6 @@ typedef struct SselObjTable {
     /* 20 */ u32 loadFlags; // bit 0: the character graphics pointers are set up
 } SselObjTable;
 extern SselObjTable sselObjTable;
-
-// Per-player flags, 8 bytes each, starting right after GameState (enemyTypeFlags)
-typedef PlayerFlags SselPlayerFlags;
 
 // Scroll table entries (sselShakeOffsets): two u16 per step, copied to the stack by stagesel_scroll
 typedef struct SselScrollPair {

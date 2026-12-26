@@ -10,7 +10,7 @@ extern SndList sndTrackFreeCommandList; // pending list that matched nodes are q
 void SndPending_AppendLocked(u8 *node);
 }
 
-// SndTrack_ReleaseCounted: decrements the track's counter and releases its channel when the counter reaches zero.
+// SndTrack_ReleaseCounted: decrements the track's counter and releases its channels when the counter reaches zero.
 void SndTrack_ReleaseCounted(SndTrack *track) {
     if (track->counter == 0) {
         return;
@@ -19,7 +19,7 @@ void SndTrack_ReleaseCounted(SndTrack *track) {
     if (track->counter != 0) {
         return;
     }
-    SndVoice_ReleaseChannel((SndVoice *)track);
+    SndEntry_ReleaseChannels(&track->entry);
 }
 
 // SndList_MoveMatching: with interrupts off, unlinks every node of the list whose key at +8 equals key and queues it on

@@ -14,7 +14,7 @@ void SndTrack_Reset(SndTrack *track) {
     track->flags &= ~2;
 }
 
-// SndTrack_FadeOut: when the track is running and count is not zero, sets up its list with count entries and sets flag
+// SndTrack_FadeOut: when the track is running and count is not zero, fades it out in count updates and sets flag
 // bit 3. Otherwise it only calls SndTrack_Finish with the running flag (0 or -1).
 void SndTrack_FadeOut(SndTrack *track, s32 count) {
     s32 running;
@@ -28,7 +28,7 @@ void SndTrack_FadeOut(SndTrack *track, s32 count) {
         SndTrack_Finish(track, running);
         return;
     }
-    SndFader_Set(&track->list, 0, count);
-    track->unk_158 = 0;
+    SndFader_Set(&track->fader, 0, count);
+    track->priority = 0;
     track->flags |= 8;
 }

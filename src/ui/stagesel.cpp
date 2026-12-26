@@ -1,4 +1,4 @@
-#include "game/player_flags.h"
+#include "engine/player.h"
 #include "engine/functions.h"
 #include "engine/disp_reset.h"
 #include "engine/misc.h"
@@ -22,12 +22,6 @@ typedef struct SselObjTable {
     /* 18 */ u8 unk_18[4];
     /* 1c */ Entity *unk_1c;
 } SselObjTable;
-
-// Per-player flags entry (enemyTypeFlags, 8 bytes per player); the header that names it is not included here
-typedef struct SselPlayerFlags {
-    /* 00 */ u32 flags;
-    /* 04 */ u8 unk_04[4];
-} SselPlayerFlags;
 
 extern SselDialogParams sselDialogParams;
 

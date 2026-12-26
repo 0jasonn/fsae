@@ -1,19 +1,11 @@
 #include "engine/functions.h"
 #include "global.h"
 #include "types.h"
-
-// Entry of a sorted range table: start, length (bit 0 is a flag) and one more word.
-typedef struct RangeEntry {
-    u32 start;
-    u32 lenFlags;
-    u32 data;
-} RangeEntry;
-
-extern "C" void *RangeTable_Find(RangeEntry *table, s32 count, u32 key);
+#include "engine/range_lookup.h"
 
 // RangeTable_Find(table, count, key) (0x0200b2d0): binary search for the entry whose range [start, start + length)
 // contains key. Returns that entry, or NULL when no range contains key.
-void *RangeTable_Find(RangeEntry *table, s32 count, u32 key) {
+RangeEntry *RangeTable_Find(RangeEntry *table, s32 count, u32 key) {
     s32 lo;
     s32 hi;
     s32 mid;

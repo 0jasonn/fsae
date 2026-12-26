@@ -3,39 +3,26 @@
 #include "engine/sound/sndlist.h"
 #include "engine/sound/sndsys_api.h"
 #include "engine/sound/sndrecord.h"
+#include "engine/sound/sndvoice.h"
 
-extern "C" {
-void SndVoicePool_DisposeHeap(void);
-extern u8 sndPlayerTable[]; // slot table, 0x24 bytes per slot
-}
-
-// Entry created by NNS_SndHeapAlloc. The sub-object at +0x14 is passed to SndHeap_CreateRecord.
-typedef struct SndStartEntry {
-    /* 00 */ u8 unk_00[8];
-    /* 08 */ void *handle; // result of SndHeap_CreateRecord
-    /* 0c */ s32 voice;
-    /* 10 */ s32 slotIndex;
-    /* 14 */ u8 unk_14[4];
-} SndStartEntry;
-
-// SndSys_StartSlot: creates an entry (callback SndVoicePool_DisposeHeap), fills in the slot index, takes a handle from
-// SndHeap_CreateRecord and registers the entry in slot slotIndex of sndPlayerTable. Returns 1 on success, 0 otherwise.
+// SndSys_StartSlot: allocates a heap of size bytes for the player slotIndex (disposed of by SndVoicePool_DisposeHeap), makes
+// the record in it and queues it in the player's heap list. Returns 1 on success, 0 otherwise.
 s32 SndSys_StartSlot(s32 slotIndex, void *record, u32 size) {
-    SndStartEntry *entry;
-    void *handle;
+    SndPlayerHeap *heap;
+    SndRecord *newRecord;
 
-    entry = (SndStartEntry *)NNS_SndHeapAlloc(record, size + 0x14, (void *)SndVoicePool_DisposeHeap, 0, 0);
-    if (entry == 0) {
+    heap = (SndPlayerHeap *)NNS_SndHeapAlloc(record, size + 0x14, (void *)SndVoicePool_DisposeHeap, 0, 0);
+    if (heap == 0) {
         return 0;
     }
-    entry->voice = 0;
-    entry->slotIndex = slotIndex;
-    entry->handle = 0;
-    handle = SndHeap_CreateRecord(entry->unk_14, size);
-    if (handle == 0) {
+    heap->voice = 0;
+    heap->playerIndex = slotIndex;
+    heap->record = 0;
+    newRecord = (SndRecord *)SndHeap_CreateRecord(heap + 1, size);
+    if (newRecord == 0) {
         return 0;
     }
-    entry->handle = handle;
-    SndList_Append((SndList *)(sndPlayerTable + slotIndex * 0x24 + 0xc), (u8 *)entry);
+    heap->record = newRecord;
+    SndList_Append(&sndPlayerTable[slotIndex].heapList, (u8 *)heap);
     return 1;
 }

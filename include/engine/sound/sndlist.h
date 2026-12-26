@@ -4,18 +4,21 @@
 #include "engine/functions.h"
 #include "global.h"
 
-// Twelve-byte intrusive list header. stride is the byte offset of each node's
-// previous/next links. The counted buffer view below adds a capacity word.
-typedef struct SndListLinks {
+// Twelve-byte intrusive list header. stride is the byte offset of each node's previous/next links.
+typedef struct SndList {
     /* 00 */ u8 *first;
     /* 04 */ u8 *last;
     /* 08 */ u16 count;
     /* 0a */ u16 stride;
-} SndListLinks;
+} SndList;
 
-struct SndList : SndListLinks {
-    /* 0c */ u32 capacity;
-};
+// A value that moves in a straight line from origin to target within frame updates (volumes are stored << 8)
+typedef struct SndFader {
+    /* 00 */ s32 origin;
+    /* 04 */ s32 target;
+    /* 08 */ s32 counter; // updates done so far
+    /* 0c */ s32 frame;   // updates the whole change takes
+} SndFader;
 
 #ifdef __cplusplus
 extern "C"
@@ -28,38 +31,38 @@ s32 SndList_GetEntryCount(void *owner);
 #ifdef __cplusplus
 extern "C"
 #endif
-void SndFader_Init(SndList *list);
+void SndFader_Init(SndFader *fader);
 #ifdef __cplusplus
 extern "C"
 #endif
-void SndFader_Set(SndList *list, u8 *last, u32 capacity);
+void SndFader_Set(SndFader *fader, s32 target, s32 frame);
 #ifdef __cplusplus
 extern "C"
 #endif
-u8 *SndFader_Get(SndList *list);
+s32 SndFader_Get(SndFader *fader);
 #ifdef __cplusplus
 extern "C"
 #endif
-void SndFader_Update(SndList *list);
+void SndFader_Update(SndFader *fader);
 #ifdef __cplusplus
 extern "C"
 #endif
-s32 SndFader_IsFinished(SndList *list);
+s32 SndFader_IsFinished(SndFader *fader);
 #ifdef __cplusplus
 extern "C"
 #endif
-void SndList_Init(SndListLinks *list, s32 stride);
+void SndList_Init(SndList *list, s32 stride);
 #ifdef __cplusplus
 extern "C"
 #endif
-void SndList_AddFirst(SndListLinks *list, u8 *node);
+void SndList_AddFirst(SndList *list, u8 *node);
 #ifdef __cplusplus
 extern "C"
 #endif
-void SndList_Append(SndListLinks *list, u8 *node);
+void SndList_Append(SndList *list, u8 *node);
 #ifdef __cplusplus
 extern "C"
 #endif
-void SndList_Prepend(SndListLinks *list, u8 *node);
+void SndList_Prepend(SndList *list, u8 *node);
 
 #endif

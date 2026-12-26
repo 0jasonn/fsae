@@ -21,7 +21,7 @@ void stagesel_omoide(void) {
             SoundReq(0x80020000);
             SoundReq(0x22b);
         }
-        if (enemyTypeFlags[localPlayerIndex].flags & 0x8000) {
+        if (gameState.slots[localPlayerIndex].flags & 0x8000) {
             stagesel_loadsel(0x1c7, 0x2000);
         } else {
             stagesel_loadsel(0x1c4, 0x2000);
@@ -157,7 +157,7 @@ void stagesel_omoide(void) {
         GetSetWork(0x46, 0x1d, 2);
         effectState.messageIndex++;
         if (effectState.messageIndex > 0x1e) {
-            u32 flag = enemyTypeFlags[localPlayerIndex].flags & 0x8000;
+            u32 flag = gameState.slots[localPlayerIndex].flags & 0x8000;
             if (flag == 0) {
                 stagesel_loadsel(0x1c5, 0x2000);
             } else if (flag != 0) {

@@ -23,12 +23,12 @@ void SndSlot_ReleaseFirst(void *slot, s32 arg) {
 extern "C" void SndSlot_ReleaseAll(s32 arg);
 void SndSlot_ReleaseAll(s32 arg) {
     s32 i;
-    u8 *slot;
+    SndVoice *voice;
 
     for (i = 0; i < 16; i++) {
-        slot = sndVoiceTable + i * 0x44;
-        if (slot[0x2c] != 0) {
-            SndVoice_Setup(slot, arg);
+        voice = &sndVoiceTable[i];
+        if (voice->state != 0) {
+            SndVoice_Setup(voice, arg);
         }
     }
 }

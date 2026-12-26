@@ -54,73 +54,73 @@ void stagesel_move(void) {
         ssel_char_scr(KNIFE_CURSOR_INDEX());
         return;
     }
-    if (!(enemyTypeFlags[localPlayerIndex].flags & 0x100000) && (enemyTypeFlags[localPlayerIndex].flags & 0x40000)) {
+    if (!(gameState.slots[localPlayerIndex].flags & 0x100000) && (gameState.slots[localPlayerIndex].flags & 0x40000)) {
         effectState.timer = 0;
         taskSubStep = 0;
         effectState.messageIndex = 3;
         taskStep = 8;
-        enemyTypeFlags[localPlayerIndex].flags |= 0x100000;
+        gameState.slots[localPlayerIndex].flags |= 0x100000;
         CommFrameUpdate();
         return;
     }
-    if (!(enemyTypeFlags[localPlayerIndex].flags & 0x200000) && (enemyTypeFlags[localPlayerIndex].flags & 0x80000)) {
+    if (!(gameState.slots[localPlayerIndex].flags & 0x200000) && (gameState.slots[localPlayerIndex].flags & 0x80000)) {
         effectState.timer = 0;
         taskSubStep = 0;
         effectState.messageIndex = 3;
         taskStep = 8;
-        enemyTypeFlags[localPlayerIndex].flags |= 0x200000;
+        gameState.slots[localPlayerIndex].flags |= 0x200000;
         CommFrameUpdate();
         return;
     }
-    if (!(enemyTypeFlags[localPlayerIndex].flags & 0x10000) && (enemyTypeFlags[localPlayerIndex].flags & 0x2000)) {
+    if (!(gameState.slots[localPlayerIndex].flags & 0x10000) && (gameState.slots[localPlayerIndex].flags & 0x2000)) {
         effectState.timer = 0;
         taskSubStep = 0;
         effectState.messageIndex = 4;
         taskStep = 8;
-        enemyTypeFlags[localPlayerIndex].flags |= 0x10000;
+        gameState.slots[localPlayerIndex].flags |= 0x10000;
         CommFrameUpdate();
         return;
     }
-    if (!(enemyTypeFlags[localPlayerIndex].flags & 0x20000) && (enemyTypeFlags[localPlayerIndex].flags & 0x4000)) {
+    if (!(gameState.slots[localPlayerIndex].flags & 0x20000) && (gameState.slots[localPlayerIndex].flags & 0x4000)) {
         effectState.timer = 0;
         taskSubStep = 0;
         effectState.messageIndex = 4;
         taskStep = 8;
-        enemyTypeFlags[localPlayerIndex].flags |= 0x20000;
+        gameState.slots[localPlayerIndex].flags |= 0x20000;
         CommFrameUpdate();
         return;
     }
-    if (!(enemyTypeFlags[localPlayerIndex].flags & 0x10) && (enemyTypeFlags[localPlayerIndex].flags & 1)) {
+    if (!(gameState.slots[localPlayerIndex].flags & 0x10) && (gameState.slots[localPlayerIndex].flags & 1)) {
         effectState.timer = 0;
         taskSubStep = 0;
         effectState.messageIndex = 6;
         taskStep = 8;
-        enemyTypeFlags[localPlayerIndex].flags |= 0x10;
+        gameState.slots[localPlayerIndex].flags |= 0x10;
         CommFrameUpdate();
         return;
     }
-    if (!(enemyTypeFlags[localPlayerIndex].flags & 0x20) && (enemyTypeFlags[localPlayerIndex].flags & 2)) {
+    if (!(gameState.slots[localPlayerIndex].flags & 0x20) && (gameState.slots[localPlayerIndex].flags & 2)) {
         effectState.timer = 0;
         taskSubStep = 0;
         effectState.messageIndex = 7;
         taskStep = 8;
-        enemyTypeFlags[localPlayerIndex].flags |= 0x20;
+        gameState.slots[localPlayerIndex].flags |= 0x20;
         CommFrameUpdate();
         return;
     }
-    if (!(enemyTypeFlags[localPlayerIndex].flags & 0x800) && (enemyTypeFlags[localPlayerIndex].flags & 0x400)) {
+    if (!(gameState.slots[localPlayerIndex].flags & 0x800) && (gameState.slots[localPlayerIndex].flags & 0x400)) {
         ObjMoveInit();
         ObjWorkPoolClear();
         effectState.timer = 0;
         taskSubStep = 0;
         effectState.messageIndex = 0;
         taskStep = 6;
-        enemyTypeFlags[localPlayerIndex].flags |= 0xc00;
+        gameState.slots[localPlayerIndex].flags |= 0xc00;
         QueueDma(0x06404000, data_02150fa0, 0x4000);
         CommFrameUpdate();
         return;
     }
-    if (!(enemyTypeFlags[localPlayerIndex].flags & 0x8000) && (enemyTypeFlags[localPlayerIndex].flags & 0x1000)) {
+    if (!(gameState.slots[localPlayerIndex].flags & 0x8000) && (gameState.slots[localPlayerIndex].flags & 0x1000)) {
         ObjMoveInit();
         ObjWorkPoolClear();
         effectState.timer = 0;
@@ -128,7 +128,7 @@ void stagesel_move(void) {
         effectState.messageIndex = 0;
         taskStep = 7;
         QueueDma(0x06404000, ((u8 (*)[0x4000])data_02150fa0)[1], 0x4000);
-        enemyTypeFlags[localPlayerIndex].flags |= 0x9000;
+        gameState.slots[localPlayerIndex].flags |= 0x9000;
         CommFrameUpdate();
         return;
     }

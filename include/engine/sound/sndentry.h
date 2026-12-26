@@ -16,9 +16,9 @@ typedef struct SndEntry {
     /* 30 */ u8 unk_30[0x44 - 0x30];
     /* 44 */ s32 volumeBase;
     /* 48 */ s32 channelIndex; // the timer bit is 1 << channelIndex
-    /* 4c */ u32 timerValue;
+    /* 4c */ u32 channelMask;  // one bit per hardware channel of the entry
     /* 50 */ s32 channelCount;
-    /* 54 */ u8 channels[0x20]; // channel numbers (one byte each), channelCount of them
+    /* 54 */ u8 channels[0x10]; // channel numbers, channelCount of them (the hardware has 16)
 } SndEntry;
 
 extern "C" {
@@ -30,6 +30,7 @@ extern "C" void SndEntry_Start(SndEntry *entry);
 extern "C" void SndEntry_StopIfPending(SndEntry *entry);
 extern "C" void SndEntry_Stop(SndEntry *entry);
 extern "C" void SndEntry_Release(SndEntry *entry);
+extern "C" void SndEntry_ReleaseChannels(SndEntry *entry);
 extern "C" void SndEntry_ApplyVolumes(SndEntry *entry, s32 volumeBase);
 
 #endif

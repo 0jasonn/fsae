@@ -2,6 +2,7 @@
 #include "global.h"
 #include "ui/widget/menu.h"
 #include "engine/sound/sndchannel_api.h"
+#include "engine/sndpcm.h"
 
 // Functions in this file (provisional names; the bitmasks are the sound channel book-keeping at sndResourceLocks):
 //   SndChannel_TryLock (SndChannel_TryLock), SndChannel_Unlock (SndChannel_Unlock), SndChannel_ClearWord0 (SndChannel_ClearWord0),
@@ -13,22 +14,14 @@ void SND_LockChannel(u32 mask, u32 flag);
 void SND_UnlockChannel(u32 mask, u32 flag);
 }
 
-// Book-keeping words of the sound channels: +0 and +4 are masks, +8 the locked channels. The reservation table at
-// sndPcmPlayerTable has 0x14 bytes per entry (index at +0, a value at +8).
+// Book-keeping words of the sound channels: +0 and +4 are masks, +8 the locked channels. The PCM players
+// are in sndPcmPlayerTable, one per channel.
 typedef struct SndChannelBits {
     u32 captureMask;
     u32 alarmMask;
     u32 locked;
 } SndChannelBits;
 extern SndChannelBits sndResourceLocks;
-
-typedef struct SndChannelEntry {
-    u32 index;
-    u8 unk_04[4];
-    u32 active;
-    u8 unk_0c[8];
-} SndChannelEntry;
-extern SndChannelEntry sndPcmPlayerTable[];
 
 // SndChannel_TryLock (0x020bf418): locks the channels of the mask unless one of them is already locked. Zero is
 // accepted without locking.
@@ -74,23 +67,21 @@ void SndChannel_Reset(void) {
     sndResourceLocks.alarmMask = 0;
 }
 
-// SndChannel_Reserve (0x020bf4e4): locks the channel of the index and returns its reservation entry (0 when the
+// SndChannel_Reserve (0x020bf4e4): locks the channel of the index and returns its PCM player (0 when the
 // channel is busy).
-extern "C" SndChannelEntry *SndChannel_Reserve(u32 index);
-SndChannelEntry *SndChannel_Reserve(u32 index) {
-    SndChannelEntry *entry;
+SndPcmPlayer *SndChannel_Reserve(u32 index) {
+    SndPcmPlayer *entry;
 
     if (SndChannel_TryLock(1 << index) == 0) {
         return 0;
     }
     entry = &sndPcmPlayerTable[index];
-    entry->index = index;
-    entry->active = 0;
+    entry->channel = index;
+    entry->playing = 0;
     return entry;
 }
 
-// SndChannel_UnlockIndex (0x020bf528): unlocks the channel whose index is the first word of the argument.
-extern "C" void SndChannel_UnlockIndex(u32 *ref);
-void SndChannel_UnlockIndex(u32 *ref) {
-    SndChannel_Unlock(1 << *ref);
+// SndChannel_UnlockIndex (0x020bf528): unlocks the channel of the player.
+void SndChannel_UnlockIndex(SndPcmPlayer *player) {
+    SndChannel_Unlock(1 << player->channel);
 }

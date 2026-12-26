@@ -13,7 +13,6 @@ extern const u8 keyTypeMaskTable[];    // keyTypeMaskTable
 extern const u8 keyTypeShiftTable[];   // keyTypeShiftTable
 extern const u8 keyTypeFrameIndexTable[];   // keyTypeFrameIndexTable
 extern const u8 keyTypeBankTable[];    // keyTypeBankTable, indexed by bank value or cb0 + 4
-extern u8 keyTypeFlags[];              // keyTypeFlags, rows of 8 indexed by type2
 
 void key_frame(Entity *e) {
     u8 action = e->action;
@@ -76,16 +75,11 @@ extern const u8 keyTypeMaskTable[];
 extern const u8 keyTypeShiftTable[];
 extern const u8 keyTypeFrameIndexTable[];
 extern const u8 keyTypeBankTable[];
-extern u8 keyTypeFlags[];
-
-typedef struct KeyPlayerState {
-    u8 playerCount;
-} KeyPlayerState;
 
 void key_type_set(Entity *e) {
     u8 flags;
 
-    u8 m = keyTypeMaskTable[KNIFE_CURSOR_INDEX()]; u8 k = keyTypeFlags[e->type2 * 8]; flags = k & m;
+    u8 m = keyTypeMaskTable[KNIFE_CURSOR_INDEX()]; u8 k = gameState.slots[e->type2].fieldBits; flags = k & m;
     if (flags == 0) {
         e->spriteSettings.draw = 0;
         return;

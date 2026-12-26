@@ -34,56 +34,55 @@ void *SndList_GetEntry(void *owner, s32 index) {
     return entry;
 }
 
-// SndFader_Init: clears the list.
-void SndFader_Init(SndList *list) {
-    list->last = 0;
-    list->first = 0;
-    list->capacity = 0;
-    *(u32 *)&list->count = 0;
+// SndFader_Init: clears the fader.
+void SndFader_Init(SndFader *fader) {
+    fader->target = 0;
+    fader->origin = 0;
+    fader->frame = 0;
+    fader->counter = 0;
 }
 
-// SndFader_Set: sets the list up with the given last node and capacity. The first node is the position the list
-// has before the fields are written.
-void SndFader_Set(SndList *list, u8 *last, u32 capacity) {
-    list->first = SndFader_Get(list);
-    list->last = last;
-    list->capacity = capacity;
-    *(u32 *)&list->count = 0;
+// SndFader_Set: starts a change from the current value to target that takes frame updates.
+void SndFader_Set(SndFader *fader, s32 target, s32 frame) {
+    fader->origin = SndFader_Get(fader);
+    fader->target = target;
+    fader->frame = frame;
+    fader->counter = 0;
 }
 
-// SndFader_Get: the node at the list's current position: last when the count has reached the capacity, otherwise the
-// first node advanced by count / capacity of the span from first to last.
-u8 *SndFader_Get(SndList *list) {
-    s32 count;
-    s32 capacity;
-    u8 *first;
+// SndFader_Get: the current value: target when all updates are done, otherwise the point between origin and target
+// that belongs to the update counter.
+s32 SndFader_Get(SndFader *fader) {
+    s32 counter;
+    s32 frame;
+    s32 origin;
 
-    capacity = (s32)list->capacity;
-    count = *(s32 *)&list->count;
-    if (count >= capacity) {
-        return list->last;
+    frame = fader->frame;
+    counter = fader->counter;
+    if (counter >= frame) {
+        return fader->target;
     }
-    first = list->first;
-    return first + (count * ((s32)list->last - (s32)first)) / capacity;
+    origin = fader->origin;
+    return origin + (counter * (fader->target - origin)) / frame;
 }
 
-// SndFader_Update: advances the count when it is below the capacity.
-void SndFader_Update(SndList *list) {
-    s32 count;
+// SndFader_Update: advances the fader by one update until it is done.
+void SndFader_Update(SndFader *fader) {
+    s32 counter;
 
-    count = *(s32 *)&list->count;
-    if (count < (s32)list->capacity) {
-        *(s32 *)&list->count = count + 1;
+    counter = fader->counter;
+    if (counter < fader->frame) {
+        fader->counter = counter + 1;
     }
 }
 
-// SndFader_IsFinished: returns 1 when the count has reached the capacity.
-s32 SndFader_IsFinished(SndList *list) {
-    return *(s32 *)&list->count >= (s32)list->capacity;
+// SndFader_IsFinished: returns 1 when the target has been reached.
+s32 SndFader_IsFinished(SndFader *fader) {
+    return fader->counter >= fader->frame;
 }
 
 // SndList_Init: empties the list and sets its node stride.
-void SndList_Init(SndListLinks *list, s32 stride) {
+void SndList_Init(SndList *list, s32 stride) {
     list->first = 0;
     list->last = 0;
     list->count = 0;
@@ -91,7 +90,7 @@ void SndList_Init(SndListLinks *list, s32 stride) {
 }
 
 // SndList_AddFirst: adds the first node. Its link words (at the stride) are cleared.
-void SndList_AddFirst(SndListLinks *list, u8 *node) {
+void SndList_AddFirst(SndList *list, u8 *node) {
     u16 stride;
     u16 count;
 
@@ -105,7 +104,7 @@ void SndList_AddFirst(SndListLinks *list, u8 *node) {
 }
 
 // SndList_Append: appends a node after the last one (the first node when the list is empty).
-void SndList_Append(SndListLinks *list, u8 *node) {
+void SndList_Append(SndList *list, u8 *node) {
     u16 stride;
     u8 *last;
     u16 count;
@@ -125,7 +124,7 @@ void SndList_Append(SndListLinks *list, u8 *node) {
 }
 
 // SndList_Prepend: puts a node before the first one (the first node when the list is empty).
-void SndList_Prepend(SndListLinks *list, u8 *node) {
+void SndList_Prepend(SndList *list, u8 *node) {
     u16 stride;
     u16 count;
 

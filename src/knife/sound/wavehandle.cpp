@@ -73,8 +73,8 @@ void WaveHandle::finalize(void) {
     if (player == NULL) {
         return;
     }
-    SndChannelRef_Stop(player);
-    SndChannelRef_Wait(player);
+    SndPcmPlayer_Stop(player);
+    SndPcmPlayer_Wait(player);
     SndChannel_UnlockIndex(player);
     player = NULL;
     paused = 0;
@@ -86,7 +86,7 @@ s32 WaveHandle::isValid(void) const {
 
     result = 0;
     if (player != NULL) {
-        if (SndChannelRef_Update(player) != 0) {
+        if (SndPcmPlayer_IsPlaying(player) != 0) {
             result = 1;
         }
     }
@@ -135,7 +135,7 @@ void WaveHandle::setVolume(s32 volume) {
         return;
     }
     if (paused == 0) {
-        SndChannelRef_SetVolume(player, volume);
+        SndPcmPlayer_SetVolume(player, volume);
     }
     this->volume = (u16)volume;
 }
@@ -145,7 +145,7 @@ void WaveHandle::setPan(s32 pan) {
     if (isValid() == 0) {
         return;
     }
-    SndChannelRef_SetPan(player, pan);
+    SndPcmPlayer_SetPan(player, pan);
 }
 
 // WaveHandle::setStop (0x020906a4): stops the player
@@ -153,7 +153,7 @@ void WaveHandle::setStop(void) {
     if (isValid() == 0) {
         return;
     }
-    SndChannelRef_Stop(player);
+    SndPcmPlayer_Stop(player);
 }
 
 // WaveHandle::setPause (0x020906cc): pauses the player (volume 0) or resumes it at the slot volume, and records the flag
@@ -167,7 +167,7 @@ void WaveHandle::setPause(s32 pause) {
     if (pause == 0) {
         level = volume;
     }
-    SndChannelRef_SetVolume(player, level);
+    SndPcmPlayer_SetVolume(player, level);
     paused = (u8)pause;
 }
 

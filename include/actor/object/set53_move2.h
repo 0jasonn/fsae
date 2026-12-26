@@ -4,16 +4,7 @@
 #include "engine/functions.h"
 #include "engine/player.h"
 #include "actor/object/set53_row.h"
-
-// SinglePlay object as constructed on the stack (Knife::Single::SinglePlay, 0xc44 bytes): the state block followed by
-// the log list. The inline constructor runs SinglePlayLogList::SinglePlayLogList on the list and then
-// SinglePlay::Initialize; the inline destructor runs Initialize again.
-typedef struct SinglePlayObject {
-    u8 contNo;          // 0x00: the controlling player
-    u8 formationNo;    // 0x01
-    u8 unk_02[0x32];
-    u8 logList[0xc10];  // 0x34: SinglePlayLogList
-} SinglePlayObject;
+#include "knife/comm/single_play.h"
 
 extern "C" {
 void Knife_Single_SinglePlay_SinglePlayLogList_SinglePlayLogList(void *self);

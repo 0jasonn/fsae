@@ -8,7 +8,7 @@
 // Moves the partner (player1) next to player0 when the partner is far behind (WarpPartner, 0x02094d08).
 // Returns TRUE when the partner was warped.
 BOOL Knife_Single_SinglePlay_WarpPartner(void *self, PlayerData *player0, PlayerData *player1) {
-    SinglePlayWarpHead *sp = (SinglePlayWarpHead *)self;
+    SinglePlayWork *sp = (SinglePlayWork *)self;
     Entity *e0;
     Entity *e1;
     EntityHead saved;
@@ -35,7 +35,7 @@ BOOL Knife_Single_SinglePlay_WarpPartner(void *self, PlayerData *player0, Player
             return zero;
         }
         if (player0->floorIgnoreTimer == 0
-            || ((sp->playerMask & (1 << sp->contNo)) && !(player1->statusFlags & 0x80))) {
+            || ((sp->playerMask[0] & (1 << sp->contNo)) && !(player1->statusFlags & 0x80))) {
             if (kind != 0x4016 && kind != 0x4017) {
                 return FALSE;
             }
@@ -75,7 +75,7 @@ BOOL Knife_Single_SinglePlay_WarpPartner(void *self, PlayerData *player0, Player
 
 // Same as WarpPartner, but moves the partner to the map position (x, y) (WarpPartnerToTarget, 0x02095148).
 BOOL Knife_Single_SinglePlay_WarpPartnerToTarget(void *self, PlayerData *player0, PlayerData *player1, s16 x, volatile s16 y) { // volatile: the ROM re-reads y from the stack each time
-    SinglePlayWarpHead *sp = (SinglePlayWarpHead *)self;
+    SinglePlayWork *sp = (SinglePlayWork *)self;
     Entity *e0;
     Entity *e1;
     EntityHead saved;
