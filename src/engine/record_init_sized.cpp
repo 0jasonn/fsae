@@ -5,7 +5,8 @@
 
 extern "C" u8 charCanvasVtblLine[];
 
-// NNS_G2dCharCanvasInitForOBJ2DRect (provisional name): CharCanvas_InitCommon with the table charCanvasVtblLine as e and a size of 0x20 when d is 4, else 0x10.
+// NNS_G2dCharCanvasInitForOBJ2DRect (0x020c5fcc): canvas on the characters of OBJs in 2D mapping, where a row of the
+// character memory has 0x20 cells of 4 bits or 0x10 cells of 8 bits.
 void NNS_G2dCharCanvasInitForOBJ2DRect(u8 *self, u32 a, u32 b, u32 c, u32 d) {
     u32 size;
 

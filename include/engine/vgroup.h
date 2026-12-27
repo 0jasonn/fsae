@@ -1,7 +1,7 @@
 #ifndef ENGINE_VGROUP_H
 #define ENGINE_VGROUP_H
 
-// VGroup module (src/wip/B/vgroup.cpp, vgroup_2.cpp): slot table and request queue shared by its functions.
+// VGroup module (src/engine/vgroup.cpp, vgroup_2.cpp): slot table and request queue shared by its functions.
 #include "engine/functions.h"
 
 // One VGroup slot (original name VGROUP_). The table starts at vgroupSlots; the line slots are from index 8 on.

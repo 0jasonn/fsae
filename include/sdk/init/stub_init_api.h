@@ -1,7 +1,7 @@
 #ifndef SDK_INIT_STUB_INIT_API_H
 #define SDK_INIT_STUB_INIT_API_H
 
-// Functions defined in src/sdk/init/stub_init.c.
+// Functions defined in src/sdk/init/init_startup.c.
 
 #include "engine/entity.h"
 

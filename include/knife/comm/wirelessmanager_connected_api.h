@@ -6,7 +6,7 @@
 #include "engine/entity.h"
 
 extern "C" {
-u16 Knife_Comm_WirelessManager_getConnectedAIDs(const void *self); // wirelessmgr_aid.cpp
+u16 Knife_Comm_WirelessManager_getConnectedAIDs(const void *self); // wirelessmanager.cpp
 s32 Knife_Comm_WirelessManager_sdkGetLinkLevel(void *self);
 }
 

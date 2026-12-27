@@ -3,7 +3,7 @@
 
 #include "actor/object/setcommon.h"
 
-// Crystal actor fields (file-local overlay for src/object/crystal.cpp, not shared).
+// Crystal actor fields (file-local overlay for src/actor/object/set0d.cpp, not shared).
 typedef struct Vars_Crystal {
     /* 00 */ u8 unk_00[0x1c];
     /* 1c */ u32 spriteWord;    // Entity.spriteSettings as one word: bit 0, bits 14-15, bits 16-19, bit 10-11, bits 30-31

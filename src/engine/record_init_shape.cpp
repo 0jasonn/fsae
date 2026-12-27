@@ -6,8 +6,8 @@ static inline u32 CountLeadingZeros(u32 value) {
     return value;
 }
 
-// NNS_G2dCharCanvasInitForOBJ1D (0x020c5f48): CharCanvas_InitCommon with the shape and size bits of the record looked up from the log2 of the
-// width and height (each clamped to 3)
+// NNS_G2dCharCanvasInitForOBJ1D (0x020c5f48): canvas on the characters of OBJs in 1D mapping. The cells lie in OBJ
+// shaped blocks; their shape and size bits come from the width and height (at most 8 cells each).
 void NNS_G2dCharCanvasInitForOBJ1D(u8 *self, u32 a, u32 width, u32 height, u32 d) {
     s32 widthLog;
     s32 heightLog;

@@ -4,15 +4,15 @@
 #include "engine/sound/sndlist.h"
 #include "engine/sound/sndlink.h"
 
-// Range tree of the sound heaps: a node is the head of a heap (ExpHeap) with the list of the heaps inside its range. The
-// root list is sndHeapRootList, its flag word sndHeapRootListInitialized says whether the root has been initialised.
+// The list of heaps (NNS_Fnd): every heap is in the list of the heap whose memory contains it, or in the root list
+// sndHeapRootList. sndHeapRootListInitialized says whether the root list has been set up.
 extern "C" {
 extern SndList sndHeapRootList;
 extern u32 sndHeapRootListInitialized;
 }
 
-// HeapList_FindContaining: returns the deepest node whose range contains value (searching the children of each matching node),
-// or 0 when no node in the list contains it.
+// HeapList_FindContaining (0x020c2090, provisional name): the innermost heap in the list, or in the lists of its heaps,
+// whose memory contains the address, or 0.
 extern "C" u8 *HeapList_FindContaining(SndList *list, u32 value);
 u8 *HeapList_FindContaining(SndList *list, u32 value) {
     u8 *node;
@@ -34,7 +34,7 @@ u8 *HeapList_FindContaining(SndList *list, u32 value) {
     return 0;
 }
 
-// HeapList_FindParentList: the child list of the node that contains the address of node (or the root list).
+// HeapList_FindParentList (0x020c20f8, provisional name): the list that a heap belongs to.
 extern "C" SndList *HeapList_FindParentList(u8 *node);
 SndList *HeapList_FindParentList(u8 *node) {
     u8 *found;

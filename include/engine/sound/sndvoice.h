@@ -41,8 +41,10 @@ typedef struct SndVoice {
     /* 2e */ u8 paused;
     /* 2f */ u8 startPending; // nonzero: SND_StartPreparedSeq is called on the next update
     /* 30 */ u32 commandTag;
-    /* 34 */ u16 unk_34;
-    /* 36 */ u8 unk_36[0x3c - 0x36];
+    /* 34 */ u16 seqType;     // 1 = sequence of the sound archive, 2 = entry of a sequence archive
+    /* 36 */ u16 unk_36;
+    /* 38 */ u16 seqNo;       // number of the sequence, or of the sequence archive
+    /* 3a */ u16 seqArcIndex; // entry of the sequence archive
     /* 3c */ u8 track;
     /* 3d */ u8 priority;
     /* 3e */ s16 volume;         // last volume set on the track

@@ -3,8 +3,8 @@
 #include "engine/map_state.h"
 
 // Set3f actor (module set3f). Address -> name:
-//   0x0205dc90 Set3f (original name), 0x0205dcac set3f_init, 0x0205dcec set3f_nop (renamed from set3f_nop),
-//   0x0205dcf0 set04_typeDispatch (renamed from set04_typeDispatch)
+//   0x0205dc90 Set3f (original name), 0x0205dcac set3f_init, 0x0205dcec set3f_nop,
+//   0x0205dcf0 set04_typeDispatch
 
 extern const EntityFunc set3f_actions[]; // state table indexed by e->action
 extern const EntityFunc set04_typeActions[]; // state table indexed by e->type

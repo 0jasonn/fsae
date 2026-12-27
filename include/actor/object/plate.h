@@ -3,7 +3,7 @@
 
 #include "actor/object/setcommon.h"
 
-// Plate actor fields (file-local overlay for src/object/plate.cpp and rupee.cpp, not shared).
+// Plate actor fields (file-local overlay for src/actor/object/set0d.cpp, not shared).
 typedef struct Vars_Plate {
     /* 00 */ u8 unk_00[0x60];
     /* 60 */ u32 limit;   // target value, compared against count in plate_move
@@ -13,7 +13,7 @@ typedef struct Vars_Plate {
 
 #include "engine/effect_state.h"
 
-extern "C" void plate_init_058460(Entity *e); // plate_init.cpp
+extern "C" void plate_init_058460(Entity *e); // set0d.cpp
 void plate_posY_set(Entity *e);
 void rupee_move(Entity *e, s8 dx, u32 divisor);
 

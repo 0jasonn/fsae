@@ -7,9 +7,9 @@
 extern "C" u32 NNS_SndArcGetFileAddress(void *table);
 extern "C" void *NNSi_SndSeqArcGetSeqInfo(void *owner, s32 index);
 
-// NNS_SndArcPlayerStartSeqArcEx (provisional name, NNS_SndArcPlayerStartSeqArcEx): finds the list entry for arg4 and arg5 and starts it with
-// SndArc_StartSeqArc. Negative a1..a3 are replaced by the matching bytes and halfword of the entry (a2 halfword at +4, a1 byte at
-// +9, a3 byte at +8). Returns 0 when a lookup fails.
+// NNS_SndArcPlayerStartSeqArcEx (0x020c17c0): starts sequence arg5 of sequence archive arg4 with the player a1, the
+// bank a2 and the priority a3; a negative value takes the one of the sequence. Returns 0 when the archive or the
+// sequence is missing.
 BOOL NNS_SndArcPlayerStartSeqArcEx(u8 *self, s32 a1, s32 a2, s32 a3, s32 arg4, s32 arg5) {
     void *table;
     u32 word;

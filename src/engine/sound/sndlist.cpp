@@ -4,19 +4,20 @@
 #include "engine/sound/sndlink.h"
 #include "engine/menusound.h"
 
-// Owner with a counted array of sequences: the head of a sequence archive file.
+// Sequence archive file: the count and the info of its sequences.
 typedef struct SndListOwner {
     /* 00 */ u8 unk_00[0x1c];
     /* 1c */ s32 entryCount;
     /* 20 */ MenuSoundEntry entries[1];
 } SndListOwner;
 
-// NNSi_SndSeqArcGetSeqCount: the number of entries of the owner.
+// NNSi_SndSeqArcGetSeqCount (0x020c1dcc): the number of sequences in the archive.
 s32 NNSi_SndSeqArcGetSeqCount(void *owner) {
     return ((SndListOwner *)owner)->entryCount;
 }
 
-// NNSi_SndSeqArcGetSeqInfo: returns entry index of the owner, or 0 when the index is out of range or the entry is free.
+// NNSi_SndSeqArcGetSeqInfo (0x020c1dd4): the info of sequence index of the archive, or 0 when the index is out of range
+// or the entry is empty.
 extern "C" void *NNSi_SndSeqArcGetSeqInfo(void *owner, s32 index);
 void *NNSi_SndSeqArcGetSeqInfo(void *owner, s32 index) {
     SndListOwner *list;

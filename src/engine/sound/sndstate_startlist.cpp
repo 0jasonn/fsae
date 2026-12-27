@@ -9,9 +9,8 @@ extern "C" {
 u32 NNS_SndArcGetFileAddress(s32 index);
 }
 
-// NNS_SndArcPlayerStartSeqArc: looks the index up in the 0c table (NNS_SndArcGetSeqArcInfo), takes the owner from the table word at
-// that entry and the owner's list entry at arg. When all three exist, passes the entry's byte, halfword and byte, the
-// entry, the owner, index and arg to SndArc_StartSeqArc. Returns 0 when one of the lookups fails.
+// NNS_SndArcPlayerStartSeqArc (0x020c1740): starts sequence arg of sequence archive index with its own player, bank and
+// priority. Returns 0 when the archive is missing or not loaded, or has no such sequence.
 s32 NNS_SndArcPlayerStartSeqArc(void *obj, s32 index, s32 arg) {
     MenuSoundEntry *entry;
     void *owner;

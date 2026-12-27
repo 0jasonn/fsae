@@ -4519,7 +4519,7 @@ src/knife/subtask/subtask_dialog_wait.cpp:
     complete
     .text       start:0x020abf5c end:0x020ac014
 
-src/ui/widget/baseduiview_2.cpp:
+src/ui/widget/baseduiview_slots.cpp:
     complete
     .text       start:0x020ac014 end:0x020ac028
 
@@ -4539,21 +4539,9 @@ src/game/clamp.cpp:
     complete
     .text       start:0x020ac898 end:0x020ac8b4
 
-src/ui/widget/uiobject_oam.cpp:
-    complete
-    .text       start:0x020ac8b4 end:0x020acab4
-
 src/ui/widget/uiobject.cpp:
     complete
-    .text       start:0x020acab4 end:0x020acd1c
-
-src/ui/widget/uiobject_update_move_pos.cpp:
-    complete
-    .text       start:0x020acd1c end:0x020acd74
-
-src/ui/widget/uiobject_2.cpp:
-    complete
-    .text       start:0x020acd74 end:0x020acd98
+    .text       start:0x020ac8b4 end:0x020acd98
 
 src/ui/widget/baseduiview.cpp:
     complete
@@ -4713,37 +4701,9 @@ src/engine/packed_set.cpp:
     complete
     .text       start:0x020b70fc end:0x020b7154
 
-src/engine/rec_format.cpp:
+src/engine/arc_resource_accessor.cpp:
     complete
-    .text       start:0x020b7154 end:0x020b7218
-
-src/ui/widget/uiobj_init.cpp:
-    complete
-    .text       start:0x020b7218 end:0x020b7248
-
-src/engine/rec_init.cpp:
-    complete
-    .text       start:0x020b7248 end:0x020b7268
-
-src/engine/rec_format_2.cpp:
-    complete
-    .text       start:0x020b7268 end:0x020b72e0
-
-src/engine/rec_half.cpp:
-    complete
-    .text       start:0x020b72e0 end:0x020b72ec
-
-src/engine/rec_format_3.cpp:
-    complete
-    .text       start:0x020b72ec end:0x020b7348
-
-src/engine/packed_reset.cpp:
-    complete
-    .text       start:0x020b7348 end:0x020b735c
-
-src/engine/packed_reset_2.cpp:
-    complete
-    .text       start:0x020b735c end:0x020b7378
+    .text       start:0x020b7154 end:0x020b7378
 
 src/ui/widget/tile_file_header.cpp:
     complete
@@ -4757,29 +4717,9 @@ src/ui/widget/tile_clip.cpp:
     complete
     .text       start:0x020b7488 end:0x020b7508
 
-src/ui/widget/tile_row.cpp:
+src/ui/widget/texel_picker.cpp:
     complete
-    .text       start:0x020b7508 end:0x020b7570
-
-src/ui/widget/tile_map.cpp:
-    complete
-    .text       start:0x020b7570 end:0x020b7578
-
-src/ui/widget/direct_texel_picker.cpp:
-    complete
-    .text       start:0x020b7578 end:0x020b75d0
-
-src/ui/widget/tile_map_2.cpp:
-    complete
-    .text       start:0x020b75d0 end:0x020b75f0
-
-src/ui/widget/palette256_texel_picker.cpp:
-    complete
-    .text       start:0x020b75f0 end:0x020b766c
-
-src/ui/widget/tile_attr.cpp:
-    complete
-    .text       start:0x020b766c end:0x020b76bc
+    .text       start:0x020b7508 end:0x020b76bc
 
 src/ui/widget/pane_scale.cpp:
     complete
@@ -4797,233 +4737,37 @@ src/engine/blzload.cpp:
     complete
     .text       start:0x020b7b1c end:0x020b7c50
 
-src/ui/widget/rect_obj.cpp:
+src/ui/widget/ui_element.cpp:
     complete
-    .text       start:0x020b7c50 end:0x020b7cd0
+    .text       start:0x020b7c50 end:0x020b826c
 
-src/ui/widget/rect_obj_2.cpp:
+src/ui/widget/obj_button.cpp:
     complete
-    .text       start:0x020b7cd0 end:0x020b7d08
+    .text       start:0x020b826c end:0x020b8784
 
-src/ui/widget/rect_obj_3.cpp:
+src/ui/widget/scroll_indicator.cpp:
     complete
-    .text       start:0x020b7d08 end:0x020b7e48
+    .text       start:0x020b8784 end:0x020b8a5c
 
-src/ui/widget/rect_obj_4.cpp:
+src/ui/widget/toc_chapter.cpp:
     complete
-    .text       start:0x020b7e48 end:0x020b7fec
+    .text       start:0x020b8a5c end:0x020b8f68
 
-src/ui/widget/rectobj_link.cpp:
+src/ui/widget/items_panel.cpp:
     complete
-    .text       start:0x020b7fec end:0x020b8004
+    .text       start:0x020b8f68 end:0x020b9fac
 
-src/ui/widget/rect_obj_5.cpp:
+src/ui/widget/manual_toc_panel_init.cpp:
     complete
-    .text       start:0x020b8004 end:0x020b8078
+    .text       start:0x020b9fac end:0x020ba0d0
 
-src/ui/widget/rect_list.cpp:
-    complete
-    .text       start:0x020b8078 end:0x020b826c
-
-src/ui/widget/rect_list_2.cpp:
-    complete
-    .text       start:0x020b826c end:0x020b82f4
-
-src/ui/widget/rect_list_update.cpp:
-    complete
-    .text       start:0x020b82f4 end:0x020b8384
-
-src/ui/widget/rect_list_3.cpp:
-    complete
-    .text       start:0x020b8384 end:0x020b8398
-
-src/ui/widget/rect_hit.cpp:
-    complete
-    .text       start:0x020b8398 end:0x020b8408
-
-src/ui/widget/rect_hit_init.cpp:
-    complete
-    .text       start:0x020b8408 end:0x020b8440
-
-src/ui/widget/rect_pair_init.cpp:
-    complete
-    .text       start:0x020b8440 end:0x020b8528
-
-src/ui/widget/rect_create_2.cpp:
-    complete
-    .text       start:0x020b8528 end:0x020b8554
-
-src/ui/widget/rect_list_hit.cpp:
-    complete
-    .text       start:0x020b8554 end:0x020b86b8
-
-src/ui/widget/rect_pair.cpp:
-    complete
-    .text       start:0x020b86b8 end:0x020b8784
-
-src/ui/widget/rect_create.cpp:
-    complete
-    .text       start:0x020b8784 end:0x020b87b4
-
-src/ui/widget/rect_pair_links.cpp:
-    complete
-    .text       start:0x020b87b4 end:0x020b88b0
-
-src/ui/widget/rect_create_3.cpp:
-    complete
-    .text       start:0x020b88b0 end:0x020b88dc
-
-src/ui/widget/rect_item.cpp:
-    complete
-    .text       start:0x020b88dc end:0x020b8a5c
-
-src/ui/widget/rect_item_2.cpp:
-    complete
-    .text       start:0x020b8a5c end:0x020b8e28
-
-src/ui/widget/rect_slot.cpp:
-    complete
-    .text       start:0x020b8e28 end:0x020b8f68
-
-src/ui/widget/slider_init.cpp:
-    complete
-    .text       start:0x020b8f68 end:0x020b9258
-
-src/ui/widget/rect_create_4.cpp:
-    complete
-    .text       start:0x020b9258 end:0x020b9284
-
-src/ui/widget/rect_list_4.cpp:
-    complete
-    .text       start:0x020b9284 end:0x020b9380
-
-src/ui/widget/slider_index.cpp:
-    complete
-    .text       start:0x020b9380 end:0x020b94ac
-
-src/ui/widget/slider_input.cpp:
-    complete
-    .text       start:0x020b94ac end:0x020b9688
-
-src/ui/widget/rect_group_update.cpp:
-    complete
-    .text       start:0x020b9688 end:0x020b9720
-
-src/ui/widget/slider.cpp:
-    complete
-    .text       start:0x020b9720 end:0x020b9844
-
-src/ui/widget/item_ring_refresh.cpp:
-    complete
-    .text       start:0x020b9844 end:0x020b98f8
-
-src/ui/widget/ctrl_list_rows.cpp:
-    complete
-    .text       start:0x020b98f8 end:0x020b9d30
-
-src/ui/widget/rect_group_slot.cpp:
-    complete
-    .text       start:0x020b9d30 end:0x020b9d58
-
-src/ui/widget/rect_hit_rows.cpp:
-    complete
-    .text       start:0x020b9d58 end:0x020b9df0
-
-src/ui/widget/ctrl_list_scroll.cpp:
-    complete
-    .text       start:0x020b9df0 end:0x020b9fac
-
-src/ui/widget/ctrl_entry.cpp:
-    complete
-    .text       start:0x020b9fac end:0x020ba004
-
-src/ui/widget/ctrl_item_init.cpp:
-    complete
-    .text       start:0x020ba004 end:0x020ba0d0
-
-src/ui/widget/uiobj_create.cpp:
+src/ui/widget/ui_factory.cpp:
     complete
     .text       start:0x020ba71c end:0x020ba80c
 
-src/ui/widget/ctrl_release.cpp:
+src/ui/widget/manual_toc_panel.cpp:
     complete
-    .text       start:0x020ba80c end:0x020ba84c
-
-src/ui/widget/ctrl_move_parts.cpp:
-    complete
-    .text       start:0x020ba84c end:0x020ba948
-
-src/ui/widget/ctrl_setlist.cpp:
-    complete
-    .text       start:0x020ba948 end:0x020ba9a4
-
-src/ui/widget/ctrl_input.cpp:
-    complete
-    .text       start:0x020ba9a4 end:0x020bac20
-
-src/ui/widget/slider_ctrl.cpp:
-    complete
-    .text       start:0x020bac20 end:0x020bacb8
-
-src/ui/widget/ctrl_scroll.cpp:
-    complete
-    .text       start:0x020bacb8 end:0x020baef4
-
-src/ui/widget/menu_scroll.cpp:
-    complete
-    .text       start:0x020baef4 end:0x020bafb4
-
-src/ui/widget/ctrl_refresh.cpp:
-    complete
-    .text       start:0x020bafb4 end:0x020bb080
-
-src/ui/widget/ctrl_draw_list.cpp:
-    complete
-    .text       start:0x020bb080 end:0x020bb148
-
-src/ui/widget/ctrl_sync_slider.cpp:
-    complete
-    .text       start:0x020bb148 end:0x020bb1bc
-
-src/ui/widget/ctrl_bits.cpp:
-    complete
-    .text       start:0x020bb1bc end:0x020bb208
-
-src/ui/widget/ctrl_slot_flags.cpp:
-    complete
-    .text       start:0x020bb208 end:0x020bb290
-
-src/ui/widget/ctrl_touch.cpp:
-    complete
-    .text       start:0x020bb290 end:0x020bb450
-
-src/ui/widget/ctrl_select_3.cpp:
-    complete
-    .text       start:0x020bb450 end:0x020bb56c
-
-src/ui/widget/ctrl_select_2.cpp:
-    complete
-    .text       start:0x020bb56c end:0x020bb660
-
-src/ui/widget/ctrl_flags.cpp:
-    complete
-    .text       start:0x020bb660 end:0x020bb788
-
-src/ui/widget/ctrl_mode.cpp:
-    complete
-    .text       start:0x020bb788 end:0x020bb85c
-
-src/ui/widget/ctrl_state.cpp:
-    complete
-    .text       start:0x020bb85c end:0x020bb898
-
-src/ui/widget/ctrl_select.cpp:
-    complete
-    .text       start:0x020bb898 end:0x020bb980
-
-src/ui/widget/rect_flag_pair.cpp:
-    complete
-    .text       start:0x020bb980 end:0x020bba00
+    .text       start:0x020ba80c end:0x020bba00
 
 src/ui/widget/rect_slot2.cpp:
     complete
@@ -5093,178 +4837,22 @@ src/engine/gx_misc.cpp:
     complete
     .text       start:0x020bc3a8 end:0x020bc43c
 
-src/ui/widget/rect_span_write.cpp:
+src/ui/widget/manual_viewer.cpp:
     complete
-    .text       start:0x020bc43c end:0x020bc51c
+    .text       start:0x020bc43c end:0x020be2f8
 
-src/ui/widget/ctrl_leaf_2.cpp:
+src/ui/widget/menu_list.cpp:
     complete
-    .text       start:0x020bc51c end:0x020bc528
+    .text       start:0x020be2f8 end:0x020be9f0
 
-src/ui/widget/slot_group.cpp:
+src/ui/widget/menu_input.cpp:
     complete
-    .text       start:0x020bc528 end:0x020bc574
-
-src/ui/widget/ctrl_leaf_3.cpp:
-    complete
-    .text       start:0x020bc574 end:0x020bc588
-
-src/ui/widget/menu_init.cpp:
-    complete
-    .text       start:0x020bc588 end:0x020bc6c4
-
-src/ui/widget/menu_release.cpp:
-    complete
-    .text       start:0x020bc6c4 end:0x020bc78c
-
-src/ui/widget/ctrl_free.cpp:
-    complete
-    .text       start:0x020bc78c end:0x020bc7b8
-
-src/ui/widget/ctrl_free_virtual.cpp:
-    complete
-    .text       start:0x020bc7b8 end:0x020bc7ec
-
-src/ui/widget/ctrl_free_2.cpp:
-    complete
-    .text       start:0x020bc7ec end:0x020bc818
-
-src/ui/widget/ctrl_free_virtual_2.cpp:
-    complete
-    .text       start:0x020bc818 end:0x020bc84c
-
-src/ui/widget/rect_buf_init.cpp:
-    complete
-    .text       start:0x020bc84c end:0x020bc8bc
-
-src/ui/widget/menu_setup_hardware.cpp:
-    complete
-    .text       start:0x020bc8bc end:0x020bc99c
-
-src/ui/widget/menu_create.cpp:
-    complete
-    .text       start:0x020bc99c end:0x020bcd34
-
-src/ui/widget/uiobj_create_2.cpp:
-    complete
-    .text       start:0x020bcd34 end:0x020bce14
-
-src/ui/widget/menu_run.cpp:
-    complete
-    .text       start:0x020bce14 end:0x020bd00c
-
-src/ui/widget/menu_redraw.cpp:
-    complete
-    .text       start:0x020bd00c end:0x020bd128
-
-src/ui/widget/menu_update_backgrounds.cpp:
-    complete
-    .text       start:0x020bd128 end:0x020bd2c0
-
-src/ui/widget/menu_2.cpp:
-    complete
-    .text       start:0x020bd2c0 end:0x020bd474
-
-src/ui/widget/menu_drag.cpp:
-    complete
-    .text       start:0x020bd474 end:0x020bd830
-
-src/ui/widget/menu_direction_input.cpp:
-    complete
-    .text       start:0x020bd830 end:0x020bd968
-
-src/ui/widget/menu_20.cpp:
-    complete
-    .text       start:0x020bd968 end:0x020bdb34
-
-src/ui/widget/menu_init_display.cpp:
-    complete
-    .text       start:0x020bdb34 end:0x020bdd60
-
-src/ui/widget/menu_switch_page.cpp:
-    complete
-    .text       start:0x020bdd60 end:0x020bdfc0
-
-src/ui/widget/menu_6.cpp:
-    complete
-    .text       start:0x020bdfc0 end:0x020be00c
-
-src/ui/widget/menu_load_manual.cpp:
-    complete
-    .text       start:0x020be00c end:0x020be0c4
-
-src/ui/widget/menu_21.cpp:
-    complete
-    .text       start:0x020be0c4 end:0x020be128
-
-src/ui/widget/uiobj_create_4.cpp:
-    complete
-    .text       start:0x020be128 end:0x020be154
-
-src/ui/widget/menu_31.cpp:
-    complete
-    .text       start:0x020be154 end:0x020be244
-
-src/ui/widget/menu_teardown_hardware.cpp:
-    complete
-    .text       start:0x020be244 end:0x020be2f8
-
-src/ui/widget/menu_8.cpp:
-    complete
-    .text       start:0x020be2f8 end:0x020be518
-
-src/ui/widget/menu_scroll_input.cpp:
-    complete
-    .text       start:0x020be518 end:0x020be5a4
-
-src/ui/widget/menu_scroll_delta.cpp:
-    complete
-    .text       start:0x020be5a4 end:0x020be66c
-
-src/ui/widget/menu_scroll_update.cpp:
-    complete
-    .text       start:0x020be66c end:0x020be70c
-
-src/ui/widget/menu_25.cpp:
-    complete
-    .text       start:0x020be70c end:0x020be854
-
-src/ui/widget/menu_9.cpp:
-    complete
-    .text       start:0x020be854 end:0x020be8e8
-
-src/ui/widget/menu_tilefill.cpp:
-    complete
-    .text       start:0x020be8e8 end:0x020be9e4
-
-src/ui/widget/menu_22.cpp:
-    complete
-    .text       start:0x020be9e4 end:0x020be9f0
-
-src/ui/widget/menu_read_keys.cpp:
-    complete
-    .text       start:0x020be9f0 end:0x020bea60
-
-src/ui/widget/menu_10.cpp:
-    complete
-    .text       start:0x020bea60 end:0x020beb00
-
-src/ui/widget/touch_filter.cpp:
-    complete
-    .text       start:0x020beb00 end:0x020bec6c
+    .text       start:0x020be9f0 end:0x020bec6c
     .rodata     start:0x020df014 end:0x020df01c
 
-src/ui/widget/menu_11.cpp:
+src/ui/widget/menu_pool.cpp:
     complete
-    .text       start:0x020bec6c end:0x020bed14
-
-src/ui/widget/menu_pool_shutdown.cpp:
-    complete
-    .text       start:0x020bed14 end:0x020beda0
-
-src/ui/widget/menu_29.cpp:
-    complete
-    .text       start:0x020beda0 end:0x020bf09c
+    .text       start:0x020bec6c end:0x020bf09c
 
 src/ui/widget/menu_lang_table.cpp:
     complete
@@ -5272,187 +4860,35 @@ src/ui/widget/menu_lang_table.cpp:
 
 src/engine/sound/sndsys.cpp:
     complete
-    .text       start:0x020bf184 end:0x020bf230
-
-src/ui/widget/menu_15.cpp:
-    complete
-    .text       start:0x020bf230 end:0x020bf23c
-
-src/engine/sound/sndmaster.cpp:
-    complete
-    .text       start:0x020bf23c end:0x020bf25c
-
-src/engine/sound/sndsys_2.cpp:
-    complete
-    .text       start:0x020bf25c end:0x020bf40c
-
-src/ui/widget/menu_16.cpp:
-    complete
-    .text       start:0x020bf40c end:0x020bf418
-
-src/engine/sound/sndchannel.cpp:
-    complete
-    .text       start:0x020bf418 end:0x020bf540
+    .text       start:0x020bf184 end:0x020bf418
 
 src/engine/sound/sndpcm.cpp:
     complete
-    .text       start:0x020bf540 end:0x020bf66c
+    .text       start:0x020bf418 end:0x020bf7c8
 
-src/engine/sound/sndchannel_2.cpp:
+src/engine/sound/sndplayer.cpp:
     complete
-    .text       start:0x020bf66c end:0x020bf7c8
-
-src/engine/sound/sndtable.cpp:
-    complete
-    .text       start:0x020bf7c8 end:0x020bf818
-
-src/engine/sound/sndsys_3.cpp:
-    complete
-    .text       start:0x020bf818 end:0x020bf89c
-
-src/engine/sound/sndslot.cpp:
-    complete
-    .text       start:0x020bf89c end:0x020bf8fc
-
-src/engine/sound/sndpool_pause.cpp:
-    complete
-    .text       start:0x020bf8fc end:0x020bf954
-
-src/ui/widget/menu_32.cpp:
-    complete
-    .text       start:0x020bf954 end:0x020bf9bc
-
-src/engine/sound/snd_ref.cpp:
-    complete
-    .text       start:0x020bf9bc end:0x020bf9fc
-
-src/engine/sound/sndvoice_3.cpp:
-    complete
-    .text       start:0x020bf9fc end:0x020bfa1c
-
-src/ui/widget/menu_33.cpp:
-    complete
-    .text       start:0x020bfa1c end:0x020bfa68
-
-src/engine/sound/sndsystem_lists_init.cpp:
-    complete
-    .text       start:0x020bfa68 end:0x020bfb1c
-
-src/engine/sound/sndvoice_4.cpp:
-    complete
-    .text       start:0x020bfb1c end:0x020bfd1c
-
-src/ui/widget/menu_17.cpp:
-    complete
-    .text       start:0x020bfd1c end:0x020bfd28
-
-src/engine/sound/sndvoice_prepare.cpp:
-    complete
-    .text       start:0x020bfd28 end:0x020bfd78
-
-src/engine/sound/sndvoice.cpp:
-    complete
-    .text       start:0x020bfd78 end:0x020c0130
+    .text       start:0x020bf7c8 end:0x020c0130
 
 src/engine/sound/sndentry.cpp:
     complete
     .text       start:0x020c0130 end:0x020c02d0
 
-src/engine/sound/sndstop.cpp:
+src/engine/sound/sndcapture.cpp:
     complete
-    .text       start:0x020c02d0 end:0x020c0434
+    .text       start:0x020c02d0 end:0x020c050c
 
-src/engine/sound/sndsys_6.cpp:
+src/engine/sound/sndarchive.cpp:
     complete
-    .text       start:0x020c0434 end:0x020c050c
-
-src/engine/sound/sndarchive_exchange.cpp:
-    complete
-    .text       start:0x020c050c end:0x020c05dc
-
-src/engine/sound/sndstate_get.cpp:
-    complete
-    .text       start:0x020c05dc end:0x020c05ec
-
-src/engine/sound/sndstate_lookup.cpp:
-    complete
-    .text       start:0x020c05ec end:0x020c0844
-
-src/engine/sound/sndstate.cpp:
-    complete
-    .text       start:0x020c0844 end:0x020c08cc
-
-src/engine/sound/sndtable_read.cpp:
-    complete
-    .text       start:0x020c08cc end:0x020c0994
-
-src/engine/sound/sndtable_2.cpp:
-    complete
-    .text       start:0x020c0994 end:0x020c09d8
-
-src/engine/sound/sndtable_3.cpp:
-    complete
-    .text       start:0x020c09d8 end:0x020c0a64
-
-src/engine/sound/sndrecord_clear.cpp:
-    complete
-    .text       start:0x020c0a64 end:0x020c0b20
-
-src/engine/sound/snd_payload_record.cpp:
-    complete
-    .text       start:0x020c0b20 end:0x020c0b88
+    .text       start:0x020c050c end:0x020c09d8
 
 src/engine/sound/sndrecord.cpp:
     complete
-    .text       start:0x020c0b88 end:0x020c0c28
+    .text       start:0x020c09d8 end:0x020c0c28
 
-src/engine/sound/ssp_getdatetime.cpp:
+src/engine/sound/sndloader.cpp:
     complete
-    .text       start:0x020c0c28 end:0x020c0c40
-
-src/engine/sound/sndsys_7.cpp:
-    complete
-    .text       start:0x020c0c40 end:0x020c0c70
-
-src/engine/sound/sndstate_entries.cpp:
-    complete
-    .text       start:0x020c0c70 end:0x020c0d6c
-
-src/engine/sound/sndstate_acquire.cpp:
-    complete
-    .text       start:0x020c0d6c end:0x020c0e50
-
-src/engine/sound/sndstate_bank_entries.cpp:
-    complete
-    .text       start:0x020c0e50 end:0x020c0f90
-
-src/engine/sound/sndstate_acquire_wave.cpp:
-    complete
-    .text       start:0x020c0f90 end:0x020c1014
-
-src/engine/sound/sndtable_payload.cpp:
-    complete
-    .text       start:0x020c1014 end:0x020c10b8
-
-src/engine/sound/sndbank_acquire.cpp:
-    complete
-    .text       start:0x020c10b8 end:0x020c1268
-
-src/engine/sound/sndbank_wavearc.cpp:
-    complete
-    .text       start:0x020c1268 end:0x020c1390
-
-src/engine/sound/sndbank.cpp:
-    complete
-    .text       start:0x020c1390 end:0x020c1490
-
-src/engine/sound/sndbank_wave.cpp:
-    complete
-    .text       start:0x020c1490 end:0x020c15a0
-
-src/engine/sound/sndbank_assign_wave_arc.cpp:
-    complete
-    .text       start:0x020c15a0 end:0x020c1660
+    .text       start:0x020c0c28 end:0x020c1660
 
 src/engine/sound/sndsys_record_slots.cpp:
     complete
@@ -5476,27 +4912,7 @@ src/engine/sound/sndstate_startentry.cpp:
 
 src/engine/sound/sndtrack.cpp:
     complete
-    .text       start:0x020c1a38 end:0x020c1a7c
-
-src/engine/sound/sndtrack_5.cpp:
-    complete
-    .text       start:0x020c1a7c end:0x020c1b88
-
-src/engine/sound/sndtrack_2.cpp:
-    complete
-    .text       start:0x020c1b88 end:0x020c1c0c
-
-src/engine/sound/sndtrack_finish.cpp:
-    complete
-    .text       start:0x020c1c0c end:0x020c1ca4
-
-src/engine/sound/sndtrack_4.cpp:
-    complete
-    .text       start:0x020c1ca4 end:0x020c1d0c
-
-src/engine/sound/sndtrack_3.cpp:
-    complete
-    .text       start:0x020c1d0c end:0x020c1dcc
+    .text       start:0x020c1a38 end:0x020c1dcc
 
 src/engine/sound/sndlist.cpp:
     complete
@@ -5532,15 +4948,7 @@ src/engine/sound/sndheap.cpp:
 
 src/engine/sound/sndheap_linear.cpp:
     complete
-    .text       start:0x020c2838 end:0x020c28b0
-
-src/ui/widget/menu_18.cpp:
-    complete
-    .text       start:0x020c28b0 end:0x020c28bc
-
-src/engine/sound/sndheap_linear_2.cpp:
-    complete
-    .text       start:0x020c28bc end:0x020c2984
+    .text       start:0x020c2838 end:0x020c2984
 
 src/engine/narc_check.cpp:
     complete
@@ -5554,29 +4962,17 @@ src/engine/fs_dirfile.cpp:
     complete
     .text       start:0x020c2b10 end:0x020c2b90
 
-src/engine/sound/sndheap_owner.cpp:
+src/engine/allocator.cpp:
     complete
-    .text       start:0x020c2b90 end:0x020c2c34
-
-src/ui/widget/menu_13.cpp:
-    complete
-    .text       start:0x020c2c34 end:0x020c2c48
-
-src/engine/heap_vcall.cpp:
-    complete
-    .text       start:0x020c2c48 end:0x020c2c5c
+    .text       start:0x020c2b90 end:0x020c2c5c
 
 src/engine/res_chunk_a.cpp:
     complete
     .text       start:0x020c2c5c end:0x020c2cb4
 
-src/ui/widget/menu_19.cpp:
+src/engine/res_knba.cpp:
     complete
-    .text       start:0x020c2cb4 end:0x020c2cc0
-
-src/engine/res_knba_reloc.cpp:
-    complete
-    .text       start:0x020c2cc0 end:0x020c2e00
+    .text       start:0x020c2cb4 end:0x020c2e00
 
 src/engine/res_chunk_b.cpp:
     complete
@@ -5598,21 +4994,9 @@ src/engine/res_table.cpp:
     complete
     .text       start:0x020c30a0 end:0x020c30e8
 
-src/engine/res_cursor_advance.cpp:
-    complete
-    .text       start:0x020c30e8 end:0x020c31f8
-
 src/engine/res_cursor.cpp:
     complete
-    .text       start:0x020c31f8 end:0x020c323c
-
-src/engine/res_cursor_tick.cpp:
-    complete
-    .text       start:0x020c323c end:0x020c33d0
-
-src/engine/res_cursor_2.cpp:
-    complete
-    .text       start:0x020c33d0 end:0x020c34d0
+    .text       start:0x020c30e8 end:0x020c34d0
 
 src/engine/oam_ring.cpp:
     complete

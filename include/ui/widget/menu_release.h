@@ -10,7 +10,7 @@ extern "C" {
 MenuWork *Menu_releaseBlocks(MenuWork *menu);
 }
 
-// Subobject cleanup entry points (C++ linkage: the original names are mangled; defined in menu_8.cpp and menu_11.cpp).
+// Subobject cleanup entry points (C++ linkage: the original names are mangled; defined in menu_list.cpp and menu_pool.cpp).
 void Menu_Reset(MenuWork *menu);
 void Menu_NoOp(void);
 void Menu_NoOp2(void);

@@ -496,7 +496,7 @@ extern const EntityFunc set58_kougyoku2Actions[]; // set58_kougyoku2Actions, ind
 extern const u16 set58_kougyokuTable[];           // set58_kougyokuTable, indexed by rank
 extern const EntityFunc set58_fairyActions[];     // set58_fairyActions, indexed by e->action
 extern const u8 set58_fairyDirOffsets[];          // set58_fairyDirOffsets, indexed by Random() & 3
-extern const s16 trigTable[];                     // trigTable (trigTable), indexed by timer + 0x40
+extern const s16 trigTable[];                     // trigTable, indexed by timer + 0x40
 
 // Fairy spot: the fairy floats around the point it was spawned at.
 typedef struct Vars_Set58Fairy {

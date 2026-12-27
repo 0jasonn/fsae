@@ -90,7 +90,7 @@ BOOL Knife_Message_KMsgFileReader_findLocalizedTextByTextID(Knife::Message::KMsg
 
 // Knife::Message::KMsgFileReader::convertTextHeaderToLocalizedText (0x0208e2dc): copies the id of a text header and, for
 // each of its ten language entries, the default character encoding, the data address and the size.
-// getDefaultCES is a C++ function (src/engine/ces.cpp); declared here without engine/text_tokenizer.h, whose
+// getDefaultCES is a C++ function (src/knife/message/ces.cpp); declared here without engine/text_tokenizer.h, whose
 // TextTokenizer clashes with engine/kmsgreader.h.
 namespace Knife {
 namespace Message {

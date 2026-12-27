@@ -1,7 +1,7 @@
 #ifndef ACTOR_OBJECT_SET69_3_H
 #define ACTOR_OBJECT_SET69_3_H
 
-// Set69 units after set69_2 (module set69). Shared by src/wip/D/set69_3.cpp and the later set69 units.
+// Set69 units after set69_2 (module set69). Shared by src/actor/object/set69.cpp and the later set69 units.
 
 #include "engine/functions.h"
 #include "engine/player.h"

@@ -18,7 +18,7 @@ void Set29(Entity *e) {
 extern const u8 set29TypeTable[]; // palette index per type
 
 // set29_init (0x02068bf4): finds the BG cell under the object. In a running game that is not mode 5 or 6, an object
-// whose cell test (test) succeeds is removed at once; otherwise the object remembers the cell and its value, picks
+// whose cell test succeeds is removed at once; otherwise the object remembers the cell and its value, picks
 // its palette from set29TypeTable and becomes visible.
 void set29_init(Entity *e) {
     u16 *cells = (u16 *)GetBgBuffAdrs(e->layer);

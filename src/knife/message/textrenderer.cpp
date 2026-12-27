@@ -565,9 +565,9 @@ s32 Knife_Message_TextRenderer_getScreenWidth(s32 isBg, s32 index) {
     return 0;
 }
 
-// TextRenderer::getSceneArg(int) (0x020a5d38): the word at +0x50 for index
+// TextRenderer::getSceneArg(int) (0x020a5d38, name invented): argument index of the text on screen
 u32 Knife_Message_TextRenderer_getSceneArg(void *a, s32 index) {
-    return ((u32 *)((u8 *)a + 0x50))[index];
+    return ((Knife::Message::TextRenderer *)a)->sceneArgs[index];
 }
 
 // Width of a rotation / scaling BG screen in cells, by the screen size bits of its control register

@@ -3,7 +3,7 @@
 
 #include "actor/object/setcommon.h"
 
-// Coin / kirakira actor fields (file-local overlay for src/object/coin.cpp, not shared).
+// Coin / kirakira actor fields (file-local overlay for src/actor/object/set0d.cpp, not shared).
 typedef struct Vars_Coin {
     /* 00 */ u8 unk_00[0x1c];
     /* 1c */ u32 spriteWord; // Entity.spriteSettings as one word

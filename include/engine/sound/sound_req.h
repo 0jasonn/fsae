@@ -3,7 +3,7 @@
 
 #include "engine/entity.h"
 
-// Sound request state (soundVolumeState, 0x02176270), same bytes as SoundVolumeState in src/actor/object/sound.cpp
+// Sound request state (soundVolumeState, 0x02176270), same bytes as SoundVolumeState in src/engine/sound/sound.cpp
 typedef struct SoundReqState {
     /* 00 */ u16 volume;
     /* 02 */ u16 currentSong; // song of the last request, target of the 0x8002xxxx.. commands

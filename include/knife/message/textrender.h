@@ -25,7 +25,7 @@ typedef struct KnifeTextRender {
     u8 selectCount;      // 0x79: entries of selectTable in use
     u8 selectTable[8];   // 0x7a: x and y of each select entry, in cells
     u8 palette;
-    u8 centered;           // 0x83: set by setField83
+    u8 centered;           // 0x83: set by setCentered
     u8 textDrawn;           // 0x84
 } KnifeTextRender;
 

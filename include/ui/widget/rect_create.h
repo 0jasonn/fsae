@@ -1,7 +1,7 @@
 #ifndef UI_WIDGET_RECT_CREATE_H
 #define UI_WIDGET_RECT_CREATE_H
 
-// Declarations for the rect-family create/init helpers matched in src/wip/D/rect_create.cpp.
+// Declarations for the rect-family create/init helpers matched in src/ui/widget/scroll_indicator.cpp.
 
 #include "types.h"
 #include "engine/heap_vcall.h"

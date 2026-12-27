@@ -3,7 +3,7 @@
 #include "engine/nns_g2d.h"
 #include "engine/oam_ring.h"
 
-// OamRing_GetFreeCount (OamRing_GetFreeCount, provisional name): the number of OBJ slots of the OAM ring that are still free.
+// OamRing_GetFreeCount (0x020c3b04, provisional name): the number of OBJ slots of the OAM ring that are still free.
 extern "C" u16 OamRing_GetFreeCount(u8 *self);
 u16 OamRing_GetFreeCount(u8 *self) {
     OamRing *ring = (OamRing *)self;

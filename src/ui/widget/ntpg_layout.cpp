@@ -213,8 +213,8 @@ void Page_setPaneOffsets(NTPGLayout *self, void *arg) {
     Pane_setOffsetTree(self->root, arg, pos);
 }
 
-// Page_draw(self, arg) (0x020b523c, provisional name): calls Page_fillBackground and then Pane_visitTree with the pane
-// tree of self when it exists
+// Page_draw(self, arg) (0x020b523c, provisional name): draws the page into the tile buffer: its background, then its
+// panes
 void Page_draw(NTPGLayout *self, void *arg) {
     Page_fillBackground(self, arg);
     if (self->root == NULL) {

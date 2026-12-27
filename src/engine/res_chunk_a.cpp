@@ -13,8 +13,8 @@ typedef struct NNSFndAllocator {
     u32 param2;       // 0x0c
 } NNSFndAllocator;
 
-// NNS_FndInitAllocatorForSDKHeap (NNS_FndInitAllocatorForSDKHeap, provisional name): stores the class table at +0 and the two words a and b at +4 and +8,
-// and clears the word at +0xc.
+// NNS_FndInitAllocatorForSDKHeap (0x020c2c5c): makes an allocator over a heap of the operating system: its alloc and
+// free functions, the heap id a and the arena b.
 void NNS_FndInitAllocatorForSDKHeap(u8 *self, u32 a, u32 b) {
     ((NNSFndAllocator *)self)->vtbl = Allocator_sdkHeapFuncs;
     ((NNSFndAllocator *)self)->heap = a;

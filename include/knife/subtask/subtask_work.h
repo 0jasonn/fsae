@@ -38,8 +38,8 @@ typedef struct SubtaskPushStartWork {
     s32 blinkCount;    // 0x530
 } SubtaskPushStartWork;
 
-// Hex text helpers of the subtask screens (0x0209ae98 integrated in src/game/subtask_work_hex.cpp; the tile mapping in
-// src/wip/A/subtask_char_tile.cpp). subtask_hex_ascii_work returns the digit count written by hex_ascii_chg0.
+// Hex text helpers of the subtask screens (0x0209ae98 integrated in src/knife/subtask/subtask_work_hex.cpp; the tile mapping in
+// src/knife/subtask/subtask_char_tile.cpp). subtask_hex_ascii_work returns the digit count written by hex_ascii_chg0.
 extern "C" s32 subtask_hex_ascii_work(s32 a, s32 b, u32 c);
 
 #endif

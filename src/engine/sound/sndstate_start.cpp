@@ -4,8 +4,8 @@
 #include "engine/sound/sndstate_lookup_api.h"
 #include "engine/menusound.h"
 
-// NNS_SndArcPlayerStartSeq: looks the index up through the state's +8 table and, when there is an entry, passes
-// three of its bytes and halfword and the entry itself to SndArc_StartSeq. Returns that result, or 0 when there is no entry.
+// NNS_SndArcPlayerStartSeq (0x020c16f8): starts a sequence of the archive on the player, with the bank and priority of
+// its info record, for a handle. Returns 0 when there is no such sequence or it cannot be started.
 s32 NNS_SndArcPlayerStartSeq(void *obj, s32 index) {
     MenuSoundEntry *entry;
 

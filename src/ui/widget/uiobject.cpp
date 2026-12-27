@@ -1,11 +1,76 @@
 #include "engine/functions.h"
-#include "engine/res_player_api.h"
 #include "global.h"
+#include "knife/message/addoam.h"
+#include "ui/oam_entry.h"
+#include "engine/cell_to_oams.h"
+#include "engine/oam_ring.h"
+#include "engine/res_player_api.h"
 #include "ui/widget/uiobject.h"
 
-// Functions in this file (original names from the debug build):
-//   calc_liner (0x020acab4), calc_easeIn (0x020acb04), calc_easeOut (0x020acb7c)
-// They return the interpolated pair by value (ABI: the hidden result pointer is the first argument, the same as
+// UIObject, the sprite object of the menus (names from the debug build): its setup, per-frame update, moves with the
+// liner, ease-in and ease-out curves, and drawing of its cell animation into the OAM buffer.
+
+// addOamUiObj (0x020ac8b4): renders the cell animation of a UIObject into the OAM buffer (oam entries, size = buffer
+// size), applies the object priority, works out the bounding box of the entries and pushes them to the OAM ring unless
+// the box is off screen. Returns the number of entries.
+u32 addOamUiObj(GXOamAttr *oam, u32 size, UIObject *obj) {
+    u32 count;
+
+    if (obj->visible == 0) {
+        return 0;
+    }
+    if (obj->blinking != 0 && obj->frameCounter < 0x3c) {
+        return 0;
+    }
+    count = NNS_G2dMakeCellToOams(oam, (u16)size, obj->cellPlayer->cell, NULL,
+                            (const NNSG2dFVec2 *)&obj->pos.x, 0, 0);
+    for (s32 i = 0; i < (s32)count; i++) {
+        GXOamAttr *entry = &oam[i];
+        entry->attr2 = (entry->attr2 & ~0xc00) | (obj->priority << 10);
+    }
+    UiOamSizeTable table = uiObject_oamSizeTable;
+    const UiOamWord *first = (const UiOamWord *)oam;
+    u32 index = first->shape * 4 + first->size;
+    const UiOamSize *sizes = table.entry;
+    s32 left = first->x;
+    s32 top = first->y;
+    s32 right = table.entry[index].w + left;
+    s32 bottom = sizes[index].h + top;
+
+    for (s32 i = 1; i < (s32)count; i++) {
+        if (left > ((const UiOamWord *)&oam[i])->x) {
+            left = ((const UiOamWord *)&oam[i])->x;
+        }
+        if (right > ((const UiOamWord *)&oam[i])->x + table.entry[index].w) {
+            right = ((const UiOamWord *)&oam[i])->x + table.entry[index].w;
+        }
+        if (top > ((const UiOamWord *)&oam[i])->y) {
+            top = ((const UiOamWord *)&oam[i])->y;
+        }
+        if (bottom < ((const UiOamWord *)&oam[i])->y + table.entry[index].h) {
+            bottom = ((const UiOamWord *)&oam[i])->y + table.entry[index].h;
+        }
+    }
+    if (right < 0 || left >= 0x100) {
+        return 0;
+    }
+    top = top % 256;
+    bottom = bottom % 256;
+    if (top >= 0xc0 && top <= 0xff && right >= 0xc0 && bottom <= 0xff) {
+        return 0;
+    }
+    if (obj->pos.y >> 12 > 0xc0) {
+        if (bottom < 0xc0) {
+            return 0;
+        }
+    }
+    if (count != 0) {
+        OamRing_Push((OamRing *)&screenResources, (const OamRecord *)oam, (s32)count);
+    }
+    return count;
+}
+
+// calc_liner, calc_easeIn and calc_easeOut (names from the debug build) return the interpolated pair by value (ABI: the hidden result pointer is the first argument, the same as
 // UIObjectCalcFunc in ui/widget/uiobject.h).
 
 extern const s16 sinCosTable[][2]; // easing table: the first value of each row is used by the ease curves
@@ -46,9 +111,6 @@ UIPos2 calc_easeOut(const s32 *from, const s32 *to, s32 ratio) {
     return result;
 }
 
-// Functions in this file (original names from the debug build):
-//   UIObject::init(unsigned char) (0x020acbf4), UIObject::update() (0x020acc2c), UIObject::updateTime(long) (0x020acc7c)
-
 // UIObject::init(unsigned char) (0x020acbf4): clears the object, stores the kind, sets the active flags, liner curve
 void UIObject_init(UIObject *self, u8 kind) {
     MI_CpuFill8(self, 0, sizeof(UIObject));
@@ -84,9 +146,6 @@ BOOL UIObject_updateTime(UIObject *self, s32 step) {
     return FALSE;
 }
 
-// Functions in this file (original names from the debug build):
-//   UIObject::movePos (0x020acca0)
-
 // UIObject::movePos (0x020acca0): starts a move from the current position to (x, y) over duration frames
 void UIObject_movePos(UIObject *self, s32 x, s32 y, s32 duration, AnimationCurve curve) {
     self->fromX = self->pos.x;
@@ -108,4 +167,24 @@ void UIObject_movePos(UIObject *self, s32 x, s32 y, s32 duration, AnimationCurve
     case ANIMATION_CURVE_NONE:
         break;
     }
+}
+
+// The interpolation functions return the two coordinates by value (see calc_liner above).
+BOOL UIObject_updateMovePos(UIObject *self, s32 step) {
+    BOOL finished;
+    s32 ratio;
+
+    finished = UIObject_updateTime(self, step);
+    ratio = UIObject_getDurationRatio(self);
+    UIPos2 result = self->calcFunc(&self->fromX, &self->toX, ratio);
+    self->pos = result;
+    return finished;
+}
+
+// UIObject::getDurationRatio (0x020acd74): progress of the move as 0..0x1000, or 0x1000 when no move is running
+s32 UIObject_getDurationRatio(const UIObject *self) {
+    if (self->durationFP == 0) {
+        return 0x1000;
+    }
+    return _s32_div_f(self->elapsed, self->durationFP >> 12);
 }

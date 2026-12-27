@@ -1,7 +1,7 @@
 #ifndef UI_WIDGET_TILE_RECORD_H
 #define UI_WIDGET_TILE_RECORD_H
 
-// Tile map record of tile_map.cpp (base, cell table, width, height, stride) and the source record that
+// Tile map record of texel_picker.cpp (base, cell table, width, height, stride) and the source record that
 // the texel pickers (texel_picker.h) read (width and height halfwords, a kind byte at +4, a flag byte at +5, a halfword offset at +6
 // and the cells at +0x10).
 

@@ -2,7 +2,7 @@
 #define UI_FILESELUI_MOVE_H
 
 // fileSelUIView::move(long) (0x020a7a60): the four move kinds (0 in, 1 out, 2 in after return, 3 out after return)
-// and the wrappers in src/wip/E/fileselui_move.cpp.
+// and the wrappers in src/ui/fileselui_view.cpp.
 
 #include "engine/functions.h"
 

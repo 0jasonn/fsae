@@ -1,7 +1,7 @@
 #ifndef GAME_RINGBUF_PRINTF_H
 #define GAME_RINGBUF_PRINTF_H
 
-// Declarations used by src/wip/A/ringbuf_printf.cpp.
+// Declarations used by src/engine/ringbuf_printf.cpp.
 #include "types.h"
 #include "global.h"
 #include "sdk/os/os_mutex.h"

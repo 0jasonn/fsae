@@ -209,7 +209,7 @@ void Menu_SetCursorPos(MenuWork *menu);
 void MIi_CpuClearFast(u32 value, void *dst, u32 size);
 void Menu_Run(MenuWork *menu);
 void Menu_CopyViewState(MenuList *list, MenuViewState *dst);
-void MenuList_fillBelowContent(MenuList *list, const MenuViewState *view); // menu_tilefill.cpp
+void MenuList_fillBelowContent(MenuList *list, const MenuViewState *view); // menu_list.cpp
 void SndCapture_EndSleep(s32 a, s32 b, s32 c, s32 d);
 void SndVoice_Release(s32 a, s32 b, s32 c, s32 d);
 void NNSi_FndFinalizeHeap(s32 a, s32 b, s32 c, s32 d);
@@ -220,18 +220,18 @@ void Menu_SyncScroll(MenuList *list);
 void Menu_SyncListRect(MenuList *list);
 s32 Menu_CountItems(MenuList *list);
 s32 ManualTocPanel_getPageHeight(void *self);
-void Page_getBounds(s16 *dst, const NTPGLayout *src); // src/ui/lobby_11.cpp
+void Page_getBounds(s16 *dst, const NTPGLayout *src); // src/ui/widget/ntpg_layout.cpp
 // Knife manual helper (0x020befd0, unnamed wrapper of the menu object creation; five arguments)
 void Menu_CreateEntryDefault(void *a, void *b, void *c, void *d, void *e);
-s32 Menu_HandleDrag(MenuWork *menu, const MenuInput *input); // menu_drag.cpp
+s32 Menu_HandleDrag(MenuWork *menu, const MenuInput *input); // manual_viewer.cpp
 s32 Menu_DispatchKeys(MenuWork *menu);
 void Menu_SetupDisplay(void); // display set-up of the menu
-u8 Touch_UpdateFilter(TouchFilter *filter, MenuInput *result); // touch_filter.cpp, returns whether the touch started now
+u8 Touch_UpdateFilter(TouchFilter *filter, MenuInput *result); // menu_input.cpp, returns whether the touch started now
 MenuPoolEntry *Menu_AllocPoolEntry(MenuPool *pool, s32 flag);
 void NNS_SndPlayerSetSeqNo(void * volatile *ref, u16 value);
 void NNS_SndPlayerSetSeqArcNo(void * volatile *ref, u16 value, u16 value2);
 void Menu_CreateEntryEx(void *out, void *checker, void *a, void *b, void *c, u16 d);
-void RectBufSet_init(MenuWork *self, void *checker, void *sourceA, void *sourceB, s32 arg5, u16 arg6); // rect_buf_init.cpp
+void RectBufSet_init(MenuWork *self, void *checker, void *sourceA, void *sourceB, s32 arg5, u16 arg6); // manual_viewer.cpp
 }
 
 void Menu_ClearSlots(MenuWork *menu);
@@ -251,6 +251,6 @@ void Menu_StartTouch(TpSample *samples);
 void Menu_Step(MenuWork *menu, s32 flag);
 s32 Menu_HandleInputB(MenuWork *menu, MenuInput *input);
 s32 Menu_HandleInput(MenuWork *menu, MenuInput *input);
-void Menu_GetRect(s16 *rect, const NTPGLayout *layout); // C++, src/game/menu_8.cpp
+void Menu_GetRect(s16 *rect, const NTPGLayout *layout); // C++, src/ui/widget/menu_list.cpp
 
 #endif

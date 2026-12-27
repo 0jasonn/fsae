@@ -4,7 +4,7 @@
 #include "global.h"
 #include "engine/oam_ring.h"
 
-// OamRing_ResetAll (OamRing_ResetAll): hides every OBJ entry of the three banks (attribute 0 becomes 0xc0) and marks all
+// OamRing_ResetAll: hides every OBJ entry of the three banks (attribute 0 becomes 0xc0) and marks all
 // OBJ slots and affine groups free (0xffff in the tag tables).
 void OamRing_ResetAll(void) {
     MIi_CpuClear16(0xc0, OamRing_attrs0, 0x400);

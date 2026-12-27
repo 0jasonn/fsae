@@ -5,7 +5,7 @@
 extern "C" void NNS_FndRemoveListObject(void *list, void *node);
 extern "C" void *HeapList_FindParentList(u8 *node);
 
-// Removes a node from the child list that holds it (the list is found through the node's range tree position).
+// NNSi_FndFinalizeHeap (0x020c219c): takes a heap out of the heap list.
 extern "C" void NNSi_FndFinalizeHeap(u8 *node);
 void NNSi_FndFinalizeHeap(u8 *node) {
     NNS_FndRemoveListObject(HeapList_FindParentList(node), node);

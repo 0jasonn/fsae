@@ -28,11 +28,11 @@ void keyClear(void) {
     playerKeys[0] = 0;
 }
 
-// CircleWindowHook (CircleWindowHook): placeholder with no code in the ROM, called after the circle window starts.
+// CircleWindowHook: placeholder with no code in the ROM, called after the circle window starts.
 void CircleWindowHook(void) {
 }
 
-// EffectWindowHook (EffectWindowHook): placeholder with no code in the ROM, called after the effect window stops.
+// EffectWindowHook: placeholder with no code in the ROM, called after the effect window stops.
 void EffectWindowHook(void) {
 }
 

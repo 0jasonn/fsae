@@ -3,7 +3,7 @@
 
 #include "engine/entity.h"
 
-// Actor em0f, second unit (src/enemy/em0f.cpp is the first). Shared by src/wip/E/em0f_2.cpp, em0f_3.cpp.
+// Actor em0f, second unit (src/actor/enemy/em0f.cpp is the first). Shared by src/wip/E/em0f_2.cpp, em0f_3.cpp.
 
 // Not yet in engine/functions.h (mangled name _Z20CalculateDirectionTossss)
 u8 CalculateDirectionTo(s16 x, s16 y, s16 a, s16 b);

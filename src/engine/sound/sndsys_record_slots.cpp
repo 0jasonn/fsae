@@ -7,7 +7,8 @@ extern "C" {
 void NNS_SndPlayerSetAllocatableChannel(s32 index, s32 value);
 }
 
-// Initialize the 32 slot table entries, and start every configured slot when a record is supplied.
+// NNS_SndArcPlayerSetup (0x020c1660): sets up the 32 players from the archive (sequence count and channel mask) and,
+// when a sound heap is given, creates their heaps.
 BOOL NNS_SndArcPlayerSetup(void *record) {
     s32 slot;
     SndArchivePlayerInfo *entry;

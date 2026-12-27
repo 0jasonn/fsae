@@ -29,7 +29,7 @@ u32 CharCanvas_GetCharIndex1D(u32 cellX, u32 cellY, u32 widthCells, u32 heightCe
 void CanvasCell_FillRect(u8 *dst, s32 startX, s32 startY, s32 countX, s32 countY, u32 fill, s32 canvasDepth);
 // Blits one glyph clipped to the cell that starts at info->dst (the twin of LetterChar).
 void CharCanvas_LetterChar(LC_INFO *info);
-// Fills the whole canvas with a colour (canvas_clear.cpp).
+// Fills the whole canvas with a colour (char_canvas.cpp).
 void Plane_ClearFill(const NNSG2dCharCanvas *canvas, u32 color);
 // The same for a linear layout canvas, row by row.
 void CharCanvas_ClearLine(const NNSG2dCharCanvas *canvas, u32 color);

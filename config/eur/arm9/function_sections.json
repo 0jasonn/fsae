@@ -1,10 +1,4 @@
 {
-  "direct_texel_picker.o": [
-    "_ZN4ntmv3m2d6detail17DirectTexelPickerC1ERK13TextureHandle"
-  ],
-  "palette256_texel_picker.o": [
-    "_ZN4ntmv3m2d6detail21Palette256TexelPickerC1ERK13TextureHandle"
-  ],
   "wirelessmanager.o": [
     "_Z38Knife_Comm_WirelessManager_getInstancev",
     "Knife_Comm_WirelessManager_init",
@@ -86,5 +80,14 @@
     "Knife_Comm_InterruptDisabledSection_dtor_InterruptDisabledSection_093b00",
     "Knife_Comm_ChildInfo_dtor_ChildInfo",
     "Knife_Comm_ParentInfo_dtor_ParentInfo"
+  ],
+  "texel_picker.o": [
+    "TileBuffer_getRow",
+    "TexelPicker_create",
+    "TexelPicker_pick",
+    "_ZN4ntmv3m2d6detail17DirectTexelPickerC1ERK13TextureHandle",
+    "DirectTexelPicker_pick",
+    "_ZN4ntmv3m2d6detail21Palette256TexelPickerC1ERK13TextureHandle",
+    "Palette256TexelPicker_pick"
   ]
 }

@@ -1,7 +1,7 @@
 #ifndef ACTOR_OBJECT_OBJPRIO_H
 #define ACTOR_OBJECT_OBJPRIO_H
 
-// Declarations for src/wip/C/objprio.cpp. The map cell lookup is thumb code without an original name.
+// Declarations for src/actor/object/objprio.cpp. The map cell lookup is thumb code without an original name.
 #include "engine/entity.h"
 #include "engine/functions.h"
 

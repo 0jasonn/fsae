@@ -11,7 +11,7 @@ ResAnimSequence *NNS_G2dGetAnimSequenceByIdx(KnbaBankHeader *bank, u32 index) {
     return NULL;
 }
 
-// ResTable_GetEnd (ResTable_GetEnd, provisional name): the end of the entries. Entries are 0x10 bytes when bit 0 of the
+// ResTable_GetEnd (provisional name): the end of the entries. Entries are 0x10 bytes when bit 0 of the
 // flags at +2 is set, 8 bytes otherwise.
 u8 *ResTable_GetEnd(NNSG2dCellDataBank *bank) {
     u16 count;
@@ -27,7 +27,7 @@ u8 *ResTable_GetEnd(NNSG2dCellDataBank *bank) {
     return base + (count << 3);
 }
 
-// ResTable_LookupFrom8 (ResTable_LookupFrom8, provisional name): looks up the table from the body at +8 through ResTable_Relocate.
+// ResTable_LookupFrom8 (provisional name): looks up the table from the body at +8 through ResTable_Relocate.
 extern "C" void *ResTable_Relocate(u8 *body);
 void *ResTable_LookupFrom8(u8 *table) {
     return ResTable_Relocate(table + 8);

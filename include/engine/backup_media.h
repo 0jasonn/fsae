@@ -1,7 +1,7 @@
 #ifndef ENGINE_BACKUP_MEDIA_H
 #define ENGINE_BACKUP_MEDIA_H
 
-// Save media (backup) functions used by src/wip/C/backup_media.cpp. The shared declarations (getEepInfo,
+// Save media (backup) functions used by src/game/backup.cpp. The shared declarations (getEepInfo,
 // readFromSaveBuffer, Knife_mediaWrite, the saveLoadState global) come from game/rankingsave.h and game/backup.h.
 #include "engine/functions.h"
 #include "game/rankingsave.h"

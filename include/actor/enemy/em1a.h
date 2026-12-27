@@ -3,7 +3,7 @@
 
 #include "engine/entity.h"
 
-// Actor em1a (original names from the debug build). Shared by src/wip/E/em1a.cpp and em1a_2.cpp.
+// Actor em1a (original names from the debug build). Shared by src/actor/enemy/em1a.cpp and em1a_2.cpp.
 typedef struct Vars_Em1a {
     /* 00 */ u8 unk_00[0x64];
     /* 64 */ u8 unk_64[0xa];

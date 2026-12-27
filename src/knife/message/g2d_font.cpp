@@ -6,7 +6,7 @@
 // NITRO-System 2D font (0x020c4dc8 to 0x020c5180): character code to glyph index and width lookups, choice of the
 // character reader, and the measuring of lines and text blocks. Most names are provisional.
 
-// Font_GetGlyphIndex (provisional name, Font_GetGlyphIndex): maps value through the range entry. The kind halfword at +4
+// Font_GetGlyphIndex: maps value through the range entry. The kind halfword at +4
 // selects the rule: 0 base at +0xc plus value - low (low at +0), 1 a halfword table at +0xc indexed by value - low, 2 a
 // binary search of the count at +0xc (records of two halfwords, key then value, from +0xe); 0xffff for other kinds or
 // when no key matches.
