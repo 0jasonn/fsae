@@ -21,8 +21,8 @@
 #include "engine/palette_buff.h"
 #include "knife/app/knife_app.h"
 
-// Stage select set-up: stagesel_loadsel, stagesel_init0, stagesel_init, ssel_char_scr, effect_char_load,
-// start_select, set_please_wait, del_please_wait, stagesel_demo.
+// Stage select set-up: loading the screen and character graphics, starting the selection, the please wait sprites and
+// the demo step.
 
 // Request block of the stage select resource loader: resource id, VRAM destination and an unused word.
 typedef struct SselLoadRequest {
@@ -114,6 +114,8 @@ void stagesel_init0(void) {
     }
 }
 
+// Sets up the stage select screen once no fade runs: backgrounds, palette colours, map objects, sounds, the single play
+// manager and the number of keys cleared.
 void stagesel_init(void) {
     u16 *palette;
     if (blendRequest.blendEnabled != 0) {
@@ -171,6 +173,8 @@ void stagesel_init(void) {
     palette[0x1f] = 0xc63;
 }
 
+// Loads the screen data for stage index, in the variant that matches bits 0x800 and 0x8000 of the local player's slot
+// flags.
 void ssel_char_scr(u8 index) {
     u32 flags;
     switch (index) {
@@ -354,6 +358,8 @@ void del_please_wait(void) {
     sselObjTable.pleaseWait = 0;
 }
 
+// After a wait: when keys are cleared, sets up the windows and objects of their demo (step 3), otherwise starts the
+// selection.
 void stagesel_demo(void) {
     effectState.timer--;
     if (effectState.timer == 0) {

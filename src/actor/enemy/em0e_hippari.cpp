@@ -8,7 +8,6 @@
 // Actor em0e, second part: the body (type 2) when hit, dazed and pulled, the middle piece (type 3) and the pulling
 // itself (hippariCheck; hippari = pull).
 
-// Hitbox pointers and the action tables of this actor (dsd names: em0e_template, em0e_type1_actions, ...)
 extern const u32 em0e_template[];
 extern EntityFunc em0e_type0_motiageStates[];
 extern EntityFunc em0e_type1_actions[];

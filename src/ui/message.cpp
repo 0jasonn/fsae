@@ -14,18 +14,23 @@
 
 extern const u8 messageInitData[];
 
+// Empty entry of the object dispatch table: this object type has nothing to do.
 void Callback_Empty0(void) {
 }
 
+// Empty entry of the object dispatch table, like Callback_Empty0.
 void Callback_Empty1(void) {
 }
 
+// Empty entry of the object dispatch table, like Callback_Empty0.
 void Callback_Empty2(void) {
 }
 
+// Empty entry of the object dispatch table, like Callback_Empty0.
 void Callback_Empty3(void) {
 }
 
+// Asks the message box to close: when a message is requested or shown (phase nonzero), sets the close phase 0x87.
 void Status_ArmIfEnabled(void) {
     u8 value = messageRequest.phase & 0x7f;
     if (value != 0) {
@@ -33,6 +38,8 @@ void Status_ArmIfEnabled(void) {
     }
 }
 
+// Releases a telop that was requested with bit 15 of its id, which keeps other telops out, and lets the box stop
+// waiting for the request.
 void TelopClose(void) {
     u16 flags = telopRequest.requestId;
     if (flags & 0x8000) {
@@ -41,6 +48,7 @@ void TelopClose(void) {
     telopBox.noTelopWait = 1;
 }
 
+// Asks the message box to show the text msgId.
 void MessageRequest(u16 value) {
     MIi_CpuCopy32(messageInitData, &messageRequest, 0x18);
     messageRequest.msgId = value;
@@ -49,6 +57,8 @@ void MessageRequest(u16 value) {
 typedef struct { u16 ids[8]; } TelopIdList;
 extern const TelopIdList telopIdList = { { 1001, 1101, 1201, 1301, 1302, 1303, 1006, 1009 } };
 
+// Asks the telop box to show a text, unless one with bit 15 of its id holds it. Outside wireless play eight of the ids
+// are replaced by the text 500 above. The hundreds of the id select the window frame.
 void TelopRequest(u16 telopId) {
     TelopIdList list = telopIdList;
 
@@ -80,6 +90,7 @@ void TelopRequest(u16 telopId) {
     telopRequest.flags = (telopRequest.flags & ~0x30) | ((bank & 3) << 4);
 }
 
+// Clears the message request, the message box, its window slots and the select state.
 void MessageInitialize(void) {
     MemClearFast(&messageRequest, 0x18);
     MemClearFast(&messageBox, 0xe8);
@@ -89,6 +100,7 @@ void MessageInitialize(void) {
     messageStatics.windowSerial[0] = 0;
 }
 
+// Clears the telop request, the telop box and its window slots.
 void TelopInitialize(void) {
     MemClearFast(&telopRequest, 0x18);
     MemClearFast(&telopBox, 0xe8);
@@ -149,6 +161,7 @@ int State_ClearFlagE3(void) {
     return 0;
 }
 
+// State 0 of the telop box, the idle state: does nothing and returns 0.
 int Stub_ReturnZero(void) {
     return 0;
 }

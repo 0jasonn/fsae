@@ -15,9 +15,10 @@
 #include "game/encnt.h"
 #include "game/makemap.h"
 
-// Stage build steps (0x02047838 to 0x02047b14). makemap_sync_0204794c is a three-phase sync helper, makemap_nop_020479d4 is
-// a bare return, makemap_30 is the last step.
+// Stage build steps (module makemap), run one by one from multiplayMakemapTable.
 
+// First step: resets objects, BG, movement, checks and player work, gives the players their held items and blanks the
+// screen.
 void makemap_00(void) {
     u8 i;
     ObjWorkPoolClear();
@@ -48,6 +49,8 @@ void makemap_00(void) {
     Knife_Single_SinglePlay_Initialize();
 }
 
+// Waits until the players are in step (ComRequest 4, WXC state 1), then goes on to the last step, skipping the empty
+// one.
 void makemap_sync_0204794c(void) {
     switch (makemapState) {
     case 0:
@@ -69,6 +72,7 @@ void makemap_sync_0204794c(void) {
     }
 }
 
+// Empty step: the step before jumps over it.
 void makemap_nop_020479d4(void) {
 }
 

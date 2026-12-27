@@ -10,15 +10,14 @@
 #include "knife/message/initrt.h"
 #include "knife/message/pictogram.h"
 
-// Text rendering of a scene (0x020a2b14 to 0x020a31ac): sets up and cleans up the message text renderer and its render
-// targets from a TextRenderSceneInfo, redraws a target, and tells the extended text ids apart. The two RenderTarget
-// dtors are here too.
+// Text rendering of a scene: sets up and cleans up the message text renderer and its render targets from a
+// TextRenderSceneInfo, redraws a target and tells the extended text ids apart.
 
-// Knife::Message::SetupTextRenderer (0x020a2b14): resets the text renderer, sets up the pictogram OAM buffers, screen buffers and
-// scene arguments from the scene info, then allocates and initialises one render target per entry. Returns 0 on failure.
 namespace Knife {
 namespace Message {
 
+// Resets the text renderer, sets up the pictogram renderers, screen buffers and text arguments from the scene info and
+// creates one render target per entry, rendering its text. Returns 0 on failure.
 s32 SetupTextRenderer(const TextRenderSceneInfo *info, Language language, IExTextGetter *getter) {
     PictOamPair oam = textRender_pictogramOamBuffers;
     s32 targetIndex;
@@ -78,6 +77,8 @@ struct TargetView {
     virtual void destroy();
     u8 fields[0x64];
 };
+// Finalizes and destroys every render target, frees the array, finalizes the message text renderer and clears the scene
+// state.
 void Knife_Message_CleanupTextRenderer(void) {
     if (exTextState.targets) {
         for (s32 i = 0; i < exTextState.count; i++) {

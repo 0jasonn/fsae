@@ -1,11 +1,13 @@
-// ClearNut (0x020295a4): PlayerData +0x3e is a byte of four 2-bit counters (nutBits); ClearNut clears power/defense/speed of player 1 and copies the zero into the same fields of player 0.
 #include "engine/functions.h"
 #include "engine/player.h"
+
+// Clearing of the power-ups.
 
 extern "C" {
 void ClearNut(void);
 }
 
+// Clears the power, defense and speed power-ups of both players, only outside wireless play.
 void ClearNut(void) {
     if (KnifeApp_isWirelessMode(KnifeApp_getInstance()) != 0) return;
     playerWork[1].nutBits.speed = 0;

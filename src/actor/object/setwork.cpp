@@ -2,9 +2,7 @@
 #include "global.h"
 #include "engine/objwork.h"
 
-// setwork.cpp: 0x02076804 .. 0x02076a20, 9 functions. Address -> name:
-//   0x02076804 SetTblSetWorks, 0x02076858 GetSetWork, 0x02076898 GetSetWorkSp, 0x020768d8 KemuriSet,
-//   0x02076904 SKemuriSet, 0x02076930 HajikeSet, 0x0207695c MizupochaSet, 0x02076988 BikkuriSet, 0x020769d4 ItemSet
+// Creation of set actors: single ones, lists from a table, and the common effects.
 
 // SetTblSetWorks (0x02076804): walks a table of 5-byte entries {kind, a, b, x, y} ended by kind == 0, fetches the
 // set work of each entry with GetSetWork and places it at (x, y). Returns FALSE as soon as one is missing.
@@ -20,16 +18,7 @@ BOOL SetTblSetWorks(const u8 *table) {
     return TRUE;
 }
 
-// Set work helpers (module setwork). Address -> name:
-//   0x02076858 GetSetWork (original name)
-//   0x02076898 GetSetWorkSp (original name)
-//   0x020768d8 KemuriSet (original name)
-//   0x02076904 SKemuriSet (original name)
-//   0x02076930 HajikeSet (original name)
-//   0x0207695c MizupochaSet (original name)
-//   0x02076988 BikkuriSet (original name)
-//   0x020769d4 ItemSet (original name)
-
+// Creates and registers a set actor of the given id and types; NULL when no object is free.
 Entity *GetSetWork(s32 kind, s32 type, s32 type2) {
     Entity *e;
 
@@ -44,6 +33,7 @@ Entity *GetSetWork(s32 kind, s32 type, s32 type2) {
     return e;
 }
 
+// Like GetSetWork, with an object of the special pool.
 Entity *GetSetWorkSp(u8 kind, u8 type, u8 type2) {
     Entity *e;
 
@@ -58,6 +48,7 @@ Entity *GetSetWorkSp(u8 kind, u8 type, u8 type2) {
     return e;
 }
 
+// Creates a smoke effect (kemuri) at the actor.
 void KemuriSet(Entity *e) {
     Entity *spawn;
 
@@ -68,6 +59,7 @@ void KemuriSet(Entity *e) {
     ObjPosCopy(e, spawn);
 }
 
+// Creates the other smoke effect (type 0x11) at the actor.
 void SKemuriSet(Entity *e) {
     Entity *spawn;
 
@@ -78,6 +70,7 @@ void SKemuriSet(Entity *e) {
     ObjPosCopy(e, spawn);
 }
 
+// Creates a burst effect (hajike) at the actor.
 void HajikeSet(Entity *e) {
     Entity *spawn;
 
@@ -88,6 +81,7 @@ void HajikeSet(Entity *e) {
     ObjPosCopy(e, spawn);
 }
 
+// Creates a water splash effect (mizupocha) at the actor.
 void MizupochaSet(Entity *e) {
     Entity *spawn;
 
@@ -98,6 +92,7 @@ void MizupochaSet(Entity *e) {
     ObjPosCopy(e, spawn);
 }
 
+// Creates a surprise mark (bikkuri) at the offset (a, b) in pixels from the actor.
 void BikkuriSet(Entity *e, s32 a, s32 b) {
     Entity *spawn;
 
@@ -108,6 +103,7 @@ void BikkuriSet(Entity *e, s32 a, s32 b) {
     ObjPosCopyOfs32(e, spawn, (s16)a << 16, (s16)b << 16);
 }
 
+// Creates an item (set actor 0) of type id at the actor's position and returns it.
 Entity *ItemSet(Entity *e, u8 id) {
     Entity *spawn;
 

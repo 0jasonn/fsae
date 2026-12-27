@@ -4,7 +4,7 @@
 #include "actor/object/tama07_3.h"
 #include "engine/player.h"
 
-// Tama07 family (module tama07).
+// Actor tama07: a shot that catches what it hits; a caught player is held and spun (guruguru) until they break free.
 
 // Tama07, 0x0207f488. Runs the state table entry that func_02085294 picks.
 void Tama07(Entity *e) {
@@ -21,8 +21,7 @@ void tama07_normal(Entity *e) {
     tama07_normalActions[e->action](e);
 }
 
-// tama07_damage, 0x0207f4e8. While the contact flags are 0x83 or less the actor is caught by the contacted actor (it
-// becomes its child); otherwise it is removed through tama07_remove.
+// On a contact up to 0x83 catches the contacted actor as its child and holds it; otherwise removes itself.
 void tama07_damage(Entity *e) {
     if (e->contactFlags <= 0x83) {
         e->action = 2;
@@ -58,8 +57,7 @@ void tama07_init(Entity *e) {
     InitAnimationForceUpdate(e, (u8)(e->direction >> 3));
 }
 
-// tama07_move, 0x0207f5ec. Counts the timer down; while the child is alive and the timer runs, it toggles bit 0 of
-// the sprite settings and clears bit 7 of the status flags at 0x1e. Otherwise the actor is removed.
+// Flies until it is blocked or 120 frames are up. In the last 30 it blinks and can no longer hit.
 void tama07_move(Entity *e) {
     UpdateAnimationSingleFrame(e);
     e->timer = e->timer - 1;
@@ -85,9 +83,8 @@ static inline void Tama07_clearSlot(Entity *e) {
     playerWork[e->child->type].motionId = 0x14;
 }
 
-// tama07_guruguru (0x0207f670). Spins the child: while it is spinning (GetTileHazardType is zero) the subtimer counts up and
-// the child's base direction and spin rate follow; when the spin ends, the child's table entries are cleared and the
-// actor is removed.
+// Holds the caught player in place. The player gets free after 46 frames with keys pressed, or when hit (then knocked
+// back); a hazard tile ends it too.
 void tama07_guruguru(Entity *e) {
     if (GetTileHazardType(e) != 0) {
         Tama07_clearSlot(e);
@@ -118,7 +115,7 @@ void tama07_guruguru(Entity *e) {
 }
 #pragma opt_common_subs reset
 
-// tama07_remove, 0x0207f830 (name a guess). Clears the parent's link to this actor and removes it.
+// Clears the parent's link to this actor and removes it. (Provisional name.)
 void tama07_remove(Entity *e) {
     if (e->parent != 0) {
         e->parent->child = 0;

@@ -6,6 +6,8 @@
 #include "knife/app/knife_file_2.h"
 extern "C" ChainNode knifeSoundHeap_dtorNode;
 extern "C" ChainNode knifeSoundMemoryArchive_dtorNode;
+// Static initialiser: constructs the static sound heap object and the memory archive, registers their destructors and
+// clears the data manager.
 extern "C" void __sinit_020df334(void) {
     Knife_Sound_StaticObject_clear((u32 *)m4aSoundWork.heap);
     __register_global_object((void *)m4aSoundWork.heap, (void *)Knife_Sound_StaticObject_dtor, &knifeSoundHeap_dtorNode);

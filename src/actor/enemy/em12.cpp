@@ -7,7 +7,7 @@
 // Actor em12: hidden in the floor of an area until its condition is met, then it wakes when a player is in its area
 // box, hops after players, returns home and goes back to sleep.
 
-extern const u8 em12_actions[]; // knockback table of em12 (dsd name)
+extern const u8 em12_actions[]; // knockback table of em12
 
 // Damage: a contact from a partner player that faces the actor (contact flag 0x95) with the matching direction and
 // distance costs one health and gives the actor 0xf frames of invincibility; then the generic knockback runs.

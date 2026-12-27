@@ -25,6 +25,7 @@
 // Recognize standard non-allocating placement construction in this fixed storage.
 #pragma use_simple_stdpnew on
 
+// Placement form of operator new: returns the given address, to construct a view in static storage.
 inline void *operator new(size_t, void *storage) throw() {
     return storage;
 }
@@ -345,6 +346,7 @@ void fileSelUIView_moveOut(void *self) {
     fileSelUIView_move(self, 1);
 }
 
+// fileSelUIView::move(2): slides the file select objects out towards the left.
 extern "C" void fileSelUIView_moveInReturn(void *self) {
     fileSelUIView_move(self, 2);
 }
@@ -668,6 +670,7 @@ s32 fileSelUIView_getText(void *self, void *text, u32 textId, s32 language) {
     return 1;
 }
 
+// Writes the three child views and the state of the view to the buffer and advances the buffer pointer.
 void fileSelUIView_serialize(FileSelUIView *self, u8 **buf) {
     self->baseView->serialize(buf);
     self->modeSelView->serialize(buf);
@@ -687,6 +690,7 @@ void fileSelUIView_serialize(FileSelUIView *self, u8 **buf) {
     *buf += 0x20;
 }
 
+// Reads back what serialize wrote and advances the buffer pointer.
 void fileSelUIView_deserialize(FileSelUIView *self, u8 **buf) {
     self->baseView->deserialize(buf);
     self->modeSelView->deserialize(buf);

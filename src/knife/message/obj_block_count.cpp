@@ -1,5 +1,7 @@
 #include "knife/message/rendertarget_api.h"
 
+// Returns the number of OBJ needed to cover an area of width x height cells of 8 pixels with the largest OBJ shapes
+// that fit.
 extern "C" s32 CharCanvas_CalcObjCount(s32 width, s32 height) {
     u32 columns = (u32)width;
     u32 rows = (u32)height;

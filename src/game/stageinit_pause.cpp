@@ -2,9 +2,9 @@
 #include "game/scene.h"
 #include "global.h"
 
-// Stage init and pause: six random block initializers (0x020537bc to 0x02053924, same shape as Init_Kazan2A1 with an
-// argument: one of two lists chosen by bit 0 of Random()), followed by the pause state functions up to the pause request.
+// Random block set-ups of stages (two position lists each) and the pause entry points.
 
+// Places the blocks of one of two position lists, picked at random.
 void knife_native_init_0537bc(u8 param) {
     if ((Random() & 1) != 0) {
         RandomBlockSet(spawnList_0537bc_set, param);
@@ -13,6 +13,7 @@ void knife_native_init_0537bc(u8 param) {
     }
 }
 
+// Places the blocks of one of two position lists, picked at random.
 void knife_native_init_0537f8(u8 param) {
     if ((Random() & 1) != 0) {
         RandomBlockSet(spawnList_0537f8_set, param);
@@ -21,6 +22,7 @@ void knife_native_init_0537f8(u8 param) {
     }
 }
 
+// Places the blocks of one of two position lists, picked at random.
 void knife_native_init_053834(u8 param) {
     if ((Random() & 1) != 0) {
         RandomBlockSet(spawnList_053834_set, param);
@@ -29,6 +31,7 @@ void knife_native_init_053834(u8 param) {
     }
 }
 
+// Places the blocks of one of two position lists, picked at random.
 void knife_native_init_053870(u8 param) {
     if ((Random() & 1) != 0) {
         RandomBlockSet(spawnList_053870_set, param);
@@ -37,6 +40,7 @@ void knife_native_init_053870(u8 param) {
     }
 }
 
+// Places the blocks of one of two position lists, picked at random.
 void knife_native_init_0538ac(u8 param) {
     if ((Random() & 1) != 0) {
         RandomBlockSet(spawnList_0538ac_set, param);
@@ -45,6 +49,7 @@ void knife_native_init_0538ac(u8 param) {
     }
 }
 
+// Places the blocks of one of two position lists, picked at random.
 void knife_native_init_0538e8(u8 param) {
     if ((Random() & 1) != 0) {
         RandomBlockSet(spawnList_0538e8_set, param);
@@ -65,6 +70,7 @@ void Scene_SetFlag5(void) {
     pauseState.pauseBlocked = 1;
 }
 
+// Allows pause requests again.
 void Scene_ClearFlag5(void) {
     pauseState.pauseBlocked = 0;
 }
@@ -74,7 +80,7 @@ void Pause(void) {
     pauseHandlerTable[pauseState.phase]();
 }
 
-// Checks the keys of every player for a pause request (pause_init, name guessed)
+// Checks the START key of every player for a pause request and passes it to pause_req. (Provisional name.)
 void pause_init(void) {
     u8 i;
     if (blendRequest.blendEnabled != 0 || pauseState.pauseBlocked != 0) {

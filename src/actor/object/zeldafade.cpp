@@ -5,11 +5,10 @@
 #include "engine/misc.h"
 #include "actor/object/zfade.h"
 
-// Zelda fade module. Address -> name:
-//   0x0205b67c ZeldaFadeSet (original name)
-//   0x0205b6f0 ZeldaFadeFlagGet (dsd name ZeldaFadeFlagGet)
-//   0x0205b700 ZeldaFadeFinish is in scratch/agentF/nonmatching/ZeldaFadeFinish.c
+// The zelda fade: a fade with a window effect and the flag that says it is done.
 
+// Starts the fade of the given table entry around the actor: creates the window effect (set actor 0x3a), clears the
+// done flag (sets it when no object is free) and fades the palettes.
 void ZeldaFadeSet(Entity *e, u32 index) {
     Entity *child;
     const ZeldaFadeEntry *entry;
@@ -26,13 +25,12 @@ void ZeldaFadeSet(Entity *e, u32 index) {
     FadeSet(entry->paletteA & 0xff, entry->paletteB & 0xff);
 }
 
+// Returns the done flag of the zelda fade.
 u8 ZeldaFadeFlagGet(void) {
     return zeldaFadeFlag;
 }
 
-// Zelda fade module, 0x0205b700 ZeldaFadeFinish (original name; follows ZeldaFadeFlagGet in zeldafade.cpp)
-
-
+// Ends the zelda fade: stops the effect window and sets the done flag.
 void ZeldaFadeFinish(void) {
     StopEffectWindow();
     zeldaFadeFlag = 1;

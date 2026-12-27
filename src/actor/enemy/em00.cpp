@@ -3,10 +3,7 @@
 #include "types.h"
 #include "actor/enemy/em00.h"
 
-// Functions in this file (actor em00):
-//   em00_main -> em00_main, em00_normal -> em00_normal, em00_knockback -> em00_knockback,
-//   em00_init -> em00_init, em00_move -> em00_move, em00_wait -> em00_wait, em00_attack -> em00_attack,
-//   getmoveinfo getmoveinfo, Em0a, em0a_normal, em0a_damage, em0a_init (original names where listed)
+// Actor em00, which walks, pauses and shoots. The file also holds the main, normal, damage and init handlers of em0a.
 
 // Main of the actor: runs the state table for the entity.
 void em00_main(Entity *e) {
@@ -34,7 +31,7 @@ void em00_init(Entity *e) {
     getmoveinfo(e);
 }
 
-// Moves the actor: the subtimer ends the movement phase, the timer picks the next movement.
+// Walks: pauses when the timer of the leg ends, and attacks when the subtimer ends.
 void em00_move(Entity *e) {
     e->subtimer -= 1;
     if (e->subtimer == 0) {
@@ -62,7 +59,7 @@ void em00_wait(Entity *e) {
     getmoveinfo(e);
 }
 
-// Attack: when the frame is 1 an effect object follows the actor; when the frame has bit 7 the actor goes back to wait.
+// Fires a shot (tama 4) when the animation says so; at its end pauses for 30 frames.
 void em00_attack(Entity *e) {
     Entity *effect;
 
@@ -112,7 +109,7 @@ void em0a_normal(Entity *e) {
     em0a_normalActions[e->action](e);
 }
 
-// Damage of em0a: when the attached work exists its position is copied and the hit sound plays.
+// Hit: leaves a break effect with its sound and removes the enemy.
 void em0a_damage(Entity *e) {
     Entity *work;
 

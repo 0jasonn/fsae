@@ -5,17 +5,11 @@
 #include "engine/vgroup.h"
 #include "actor/object/warphole.h"
 
-// Warp hole actor (module warphole). Address -> name:
-//   0x0205de34 warphole
-//   0x0205de50 warphole_init
-//   0x0205dec8 warphole_wait (original name)
-//   0x0205df74 warphole_move (original name)
-//   0x0205e05c pos_copy
-//   0x0205e078 warphole_wait2
-//   0x0205e114 warphole_exit
+// Actor warphole: a warp hole where the players choose the way on.
 
 extern const EntityFunc warphole_actions[]; // state table indexed by e->action
 
+// Runs the handler of the current action.
 void warphole(Entity *e) {
     warphole_actions[e->action](e);
 }
@@ -36,6 +30,7 @@ void warphole_init(Entity *e) {
     InitAnimationForceUpdate(e, 0);
 }
 
+// After 30 frames, once its graphics are ready, loads the picture of the stage and shows the warp hole.
 void warphole_wait(Entity *e) {
     u8 *resource;
     u8 kind;
@@ -62,6 +57,8 @@ void warphole_wait(Entity *e) {
     }
 }
 
+// Lights up while exactly one player stands on it and records them for this hole (type2). Goes on once clearState
+// reaches 2.
 void warphole_move(Entity *e) {
     u8 playerMask;
 
@@ -94,12 +91,15 @@ void warphole_move(Entity *e) {
     }
 }
 
+// Puts dst at the x and y of src, on the ground.
 void pos_copy(Entity *src, Entity *dst) {
     dst->x.WORD = src->x.WORD;
     dst->y.WORD = src->y.WORD;
     dst->z.HALF.HI = 0;
 }
 
+// When clearState reaches 3 the chosen hole changes colour and creates set actor 0x42. Keeps the players on it in
+// place.
 void warphole_wait2(Entity *e) {
     u8 flag;
     Entity *target;
@@ -122,6 +122,7 @@ void warphole_wait2(Entity *e) {
     warphole_exit(e);
 }
 
+// Moves every player touching the hole to its position.
 void warphole_exit(Entity *e) {
     int players = func_02084110(e);
 

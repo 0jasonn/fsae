@@ -4,11 +4,12 @@
 #include "global.h"
 #include "engine/player.h"
 
-// Enemy common helpers: EnemyInit, EmCharDir2, EmCharDir4, EmDie, EmPalamCopy, EmGetTama, EmDivPosSet, EmMagneMove,
-// EmGetAimPl, EmBossDropRupee, MultiEventSet, ParseTypeBits.
+// Helpers shared by the enemies: set-up from the init table, directions, death, bullets, aim targets and item drops.
 
 typedef int (*GetVGroupResultFunc)(Entity *, u16);
 
+// Sets up a new enemy from its row of enemyInitTable (graphics, palette, health, attack values, speed); does nothing if
+// that is done already. Returns TRUE when no graphics slot was free, so it has to be tried again.
 BOOL EnemyInit(Entity *e) {
     const u16 *row;
     if (e->flags & 1) {

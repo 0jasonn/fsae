@@ -6,14 +6,10 @@
 #include "game/frame_load.h"
 #include "actor/object/rc_yuka.h"
 
-// Set12 actor (module set12). Address -> name:
-//   0x020637f4 Set12 (original name)
-//   0x02063870 set12_init
-//   0x020639a8 set12_move
-//   0x02063ab0 set12_vanish
-//   0x02063b10 set12_appear
-//   0x02063b6c set12_wait (original name)
+// Moving floor (module set12), set object 0x12: moves in the direction its riders pick, and with type bit 7 returns to
+// its start when left alone.
 
+// Updates the riders (yukaCheck), runs the handler of the current action and clears requestBits.
 void Set12(Entity *e) {
     if (VARS(Vars_Set12, e)->isPresent != 0) {
         if (!(flagBits[e->type & 0x1f] & em12_typeMasks[e->areaIndex])) {
@@ -27,6 +23,8 @@ void Set12(Entity *e) {
     VARS(Vars_Set12, e)->requestBits = 0;
 }
 
+// Sets the speed from type2, remembers the start position and loads the graphics of the stage. With timer set it starts
+// hidden and waits for its flag.
 void set12_init(Entity *e) {
     const u16 *table;
     const u8 *info;
@@ -61,6 +59,8 @@ void set12_init(Entity *e) {
     InitAnimationForceUpdate(e, 0);
 }
 
+// Moves in the direction of requestBits bits 4 to 7. With type bit 7: away from home, without riders and with its flag
+// set, it starts to disappear.
 void set12_move(Entity *e) {
     u8 slot;
 
@@ -92,6 +92,7 @@ void set12_move(Entity *e) {
     InitAnimationForceUpdate(e, slot + 1);
 }
 
+// Blinks for 0x2d frames, then goes back to the start position.
 void set12_vanish(Entity *e) {
     e->timer = e->timer - 1;
     if (e->timer != 0) {
@@ -104,6 +105,7 @@ void set12_vanish(Entity *e) {
     e->y.HALF.HI = VARS(Vars_Set12, e)->homeY;
 }
 
+// Blinks for 0x2d frames, then can move again.
 void set12_appear(Entity *e) {
     e->timer = e->timer - 1;
     if (e->timer != 0) {
@@ -115,6 +117,7 @@ void set12_appear(Entity *e) {
     e->spriteSettings.draw = 1;
 }
 
+// Waits for its flag, then appears.
 void set12_wait(Entity *e) {
     u8 nextAction;
 

@@ -11,17 +11,14 @@
 #include "game/yousei.h"
 #include "engine/obj_move_func.h"
 
-// yousei module (fairy demo), 0x02081b64 onward.
-//   YouseiDemoTask (0x02081ba4): runs the current demo step (table yousei_demoTable), then the frame's shared update.
+// Fairy demo (module yousei = fairy).
 
 extern void (*const yousei_demoTable[])(void);
 extern s16 demolinkPosTable[];
 #include "engine/map_state.h"
 
-
-// allPlayersClearedDifficulty2 (0x02081b64): true when every player in the game state has bit 9 set in its status word.
-// Unmangled: implementer D's set58 calls it through extern "C".
-// The name allPlayersClearedDifficulty2 is provisional.
+// Returns 1 when every player has bit 9 (0x200) of the slot flags set. C linkage, as set58 calls it through extern "C".
+// (Provisional name.)
 int allPlayersClearedDifficulty2(void) {
     s32 i;
     s32 count;
@@ -35,7 +32,7 @@ int allPlayersClearedDifficulty2(void) {
     return 1;
 }
 
-// YouseiDemoTask (0x02081ba4)
+// Runs the current demo step (yousei_demoTable); steps 1 to 3 run only on synced frames, followed by the shared update.
 void YouseiDemoTask(void) {
     switch (taskStep) {
     case 0:

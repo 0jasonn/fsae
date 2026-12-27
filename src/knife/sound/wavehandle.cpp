@@ -4,16 +4,8 @@
 #include "knife/sound/knife_sound.h"
 #include "knife/sound/knife_sound_4.h"
 
-// wavehandle.cpp: 0x020904b0 .. 0x02090708, 11 functions. Address -> name:
-//   0x020904b0 Knife_Sound_WaveHandle_WaveHandle, 0x020904e0 Knife_Sound_WaveHandle_dtor_WaveHandle_0904e0,
-//   0x020904f4 Knife_Sound_WaveHandle_dtor_WaveHandle_0904f4, 0x02090510 Knife_Sound_WaveHandle_setFlagByte,
-//   0x02090518 WaveHandle::finalize, 0x02090550 WaveHandle::isValid, 0x02090578 WaveHandle::play,
-//   0x02090634 WaveHandle::setVolume, 0x02090674 WaveHandle::setPan, 0x020906a4 WaveHandle::setStop,
-//   0x020906cc WaveHandle::setPause
-
-// Knife::Sound::WaveHandle constructor (0x020904b0, no name in the debug build): runs the Handle constructor, then sets
-// the vtable (Knife_Sound_WaveHandle_vtable), clears the sound pointer at +0x18 and the bytes at +0x1e and +0x1f. Written as a plain
-// function taking self, returning self.
+// Knife::Sound::WaveHandle, a sound handle that plays wave data on a PCM player: constructor, destructors, player kind,
+// play, volume, pan, stop and pause.
 
 // The WaveHandle fields the constructor sets (0x20 bytes, the Handle part comes first)
 typedef struct WaveHandleFields {
@@ -28,6 +20,8 @@ typedef struct WaveHandleFields {
 
 extern char Knife_Sound_WaveHandle_vtable[]; // WaveHandle vtable (rodata)
 
+// Constructor: runs the Handle constructor, sets the vtable and clears the player pointer and two flag bytes. Returns
+// self.
 void *Knife_Sound_WaveHandle_WaveHandle(void *self) {
     WaveHandleFields *wave;
 
@@ -39,10 +33,6 @@ void *Knife_Sound_WaveHandle_WaveHandle(void *self) {
     wave->flag_1f = 0;
     return self;
 }
-
-// Knife::Sound::WaveHandle, 0x020904e0 to 0x02090578: the two dtors, setFlagByte, finalize and isValid; play follows
-// (0x02090578) and then the setters (0x02090634). The destructors stay plain extern "C" functions: their D0/D1 mangled
-// names cannot be resolved to symbols.txt yet.
 
 // WaveHandle::~WaveHandle, non-deleting dtor (0x020904e0): runs the Handle base dtor
 extern "C" void *Knife_Sound_WaveHandle_dtor_WaveHandle_0904e0(void *self);
@@ -123,8 +113,6 @@ BOOL WaveHandle::play(NNSSndWaveFormat format, const void *data, int channel, in
 
 }
 }
-
-// Knife::Sound::WaveHandle, 0x02090634 to 0x02090708: setVolume, setPan, setStop and setPause..
 
 namespace Knife {
 namespace Sound {

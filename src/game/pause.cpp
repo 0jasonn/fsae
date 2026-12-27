@@ -4,8 +4,8 @@
 #include "engine/frame_counter.h"
 #include "engine/player.h"
 #include "game/scene.h"
-#include "engine/misc.h"  // frameCounter.pauseRequest holds the request of the running pause
-#include "engine/functions.h" // pause_dialogUpdate returns int (proposed for engine/functions.h)
+#include "engine/misc.h"
+#include "engine/functions.h"
 #include "engine/misc.h"
 #include "engine/local_player_index.h"
 #include "engine/telop_request.h"
@@ -16,10 +16,9 @@
 #include "engine/task_state.h"
 #include "knife/app/knife_app.h"
 
-// Pause: pause_req, pause_req_wait, pause_dialogDisp, pause_dialogUpdate, pause_start, pause_wait.
+// Pause (module pause): request, delay and the pause window.
 
-// 0x02053ab8 pause_req (original name): requests a pause of the given kind.
-
+// Requests a pause for player kind: sets pauseRequest and a 3 frame delay and goes to the next pause phase.
 void pause_req(u8 kind) {
     frameCounter.pauseRequest = kind | 0x80;
     pauseState.delayTimer = 3;
@@ -55,8 +54,8 @@ void pause_req_wait(void) {
     }
 }
 
-// pause_dialogDisp -> pause_dialogDisp (guess): clears the 0x800 byte buffer pauseDialogBuffer and sets up the
-// table at pauseHandlerTable (the same block that Pause reads the handler table from).
+// Clears pauseDialogBuffer and opens the selection dialog with message index, with entry value selected. (Provisional
+// name.)
 void pause_dialogDisp(u32 index, s32 unused, u8 value) {
     MI_CpuFill(pauseDialogBuffer, 0, 0x800);
     *(u16 *)((u8 *)&pauseHandlerTable + 0x30) = 0x3090;
@@ -69,9 +68,8 @@ void pause_dialogDisp(u32 index, s32 unused, u8 value) {
     Knife_Message_selectionDialog_doModal(&pauseDialogWindow, (u16)index, 0, value, 0);
 }
 
-// pause_dialogUpdate() (0x02053c6c): clears the rows of both HUD tile pages under the pause window, updates the
-// selection dialog and copies its rows from pauseDialogBuffer into the page being drawn. Returns 0 (functions.h
-// declares it void; the ROM sets r0 = 0).
+// Redraws the pause window: clears its rows on both HUD tile pages, updates the selection dialog and copies its rows
+// into the page being drawn. Returns 0.
 int pause_dialogUpdate(void) {
     s32 frameX;
     s32 frameY;
@@ -154,11 +152,11 @@ extern u16 playerKeysPrev[];
 extern u8 plScratchBuffer[];
 extern const EntityFunc entityDispatchTable[];
 
-
 extern const s8 *const liftOffsetTables[];
 
 extern const VoidFunc rankingStepTable[];
 
+// Shows the pause window to the player who paused until the delay is over, then goes on to the next pause phase.
 void pause_wait(void) {
     keyDisable();
     if ((frameCounter.pauseRequest & 3) == localPlayerIndex) {

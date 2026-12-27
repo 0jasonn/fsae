@@ -2,11 +2,10 @@
 #include "actor/enemy/em2f.h"
 #include "global.h"
 
-// Actor em2f (storm movement and the gufu helpers): stormGetTama, getStormMoveInfo, stormMove, getFiveMoveInfo, gufuVitalCheck,
-// gufuBindPls.
+// Actor em2f (Vaati): the storm ring, path picking and helpers shared with its parts.
 
-// stormGetTama (0x020382fc): spawns the eight storm bullets around the enemy. How many of them are thrown by a player
-// (type) depends on the bit table row of the random pattern and the vital level
+// Creates the eight bullets of the storm ring. Which of them get a player's colour (type) comes from a bit table row
+// picked at random for the vital level.
 #pragma opt_common_subs off
 void stormGetTama(Entity *e) {
     u16 i;
@@ -27,6 +26,7 @@ void stormGetTama(Entity *e) {
 }
 #pragma opt_common_subs reset
 
+// Picks one of two flight paths for the storm attack and takes its first point.
 void getStormMoveInfo(Entity *e) {
     V(e)->pathCursor = em2f_stormPaths[Random() & 1];
     V(e)->targetX = *V(e)->pathCursor++;
@@ -45,6 +45,7 @@ void stormMove(Entity *e) {
     V(e)->attackCounter = (index + 1) & 0x7f;
 }
 
+// Picks one of four flight paths for the third attack and takes its first point.
 void getFiveMoveInfo(Entity *e) {
     V(e)->pathCursor = em2f_fivePaths[Random() & 3];
     V(e)->targetX = *V(e)->pathCursor++;
@@ -53,6 +54,7 @@ void getFiveMoveInfo(Entity *e) {
     V(e)->pathWait = 0x80;
 }
 
+// Returns how far Vaati is worn down: 0, 1 or 2, by health against the difficulty's two limits.
 int gufuVitalCheck(Entity *e) {
     u8 hp = e->health;
     u8 difficulty = gameState.difficulty;
@@ -66,6 +68,7 @@ int gufuVitalCheck(Entity *e) {
     return result;
 }
 
+// Holds all players and makes them ignore the floor under them for a frame.
 void gufuBindPls(void) {
     for (u8 i = 0; i < gameState.playerCount; i++) {
         playerWork[i].floorIgnoreTimer = 1;

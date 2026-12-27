@@ -28,10 +28,12 @@
 // Recognize standard non-allocating placement construction in this fixed storage.
 #pragma use_simple_stdpnew on
 
+// Placement form of operator new: returns the given address, to construct a view in static storage.
 inline void *operator new(size_t, void *storage) throw() {
     return storage;
 }
 
+// Constructs the play style child view once and initialises the base view, the cursor, the state and the child.
 void modeSelUIView_initialize(ModeSelUIView *self) {
     if ((uiViewGuards.modeSelectPlayStyle & 1) == 0) {
         ::new (&modeSelPlayStyleView) playStyleSelUIView;
@@ -124,10 +126,6 @@ s32 modeSelUIView_updateDisapper(void *selfPtr) {
     return 0;
 }
 
-// modeSelUIView_move (0x020a92e0): moves the three mode buttons and their labels in (step 0) or out (step 1). The
-// order table holds the indices of the six UI objects, in pairs per button; sViewMoveFrames/sViewLeaveFrames are the two
-// animation durations and modeSelButtonPos the x/y pairs of the button slots.
-
 typedef struct MoveOrder {
     u8 ids[6];
 } MoveOrder;
@@ -135,6 +133,7 @@ typedef struct MoveOrder {
 extern const MoveOrder modeSelMoveButtonIds;
 extern const s32 modeSelButtonPos[6];
 
+// Slides the three mode buttons and their labels in from below (step 0) or out again (step 1).
 void modeSelUIView_move(ModeSelUIView *self, s32 step) {
     MoveOrder order = modeSelMoveButtonIds;
     UIObject *a;
@@ -437,10 +436,6 @@ void modeSelUIView_setupTextRender(ModeSelUIView *self) {
     subTaskSendBgChar(1, *cellBufferRef + 0x6400, 0x6400, 0xa80);
 }
 
-// modeSelUIView::updateCopy() (0x020a9e0c, size 0x6a0): the copy screen of the file select. State 0 opens the list of
-// free target files, 5 moves the cursor and starts or cancels the copy, 10 copies and returns to the file view, 0xf
-// waits for the closing animation.
-
 static inline void setPosNow(UIObject *obj, s32 x, s32 y) {
     obj->durationFP = 0;
     obj->pos.x = x;
@@ -461,6 +456,9 @@ static inline void pushPosY(ModeSelUIView *self, s32 y) {
     self->savedPosY[self->savedPosYCount++] = y;
 }
 
+// The copy screen of the file select. State 0 opens the list of free target files, 5 moves the cursor and starts or
+// cancels the copy, 10 copies and returns to the file view, 0xf waits for the closing animation. Returns the next view
+// state.
 s32 modeSelUIView_updateCopy(void *selfPtr) {
     ModeSelUIView *self = (ModeSelUIView *)selfPtr;
     ModeSelIndexTable rows = modeSelCopyRowIds;

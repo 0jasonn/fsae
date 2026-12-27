@@ -4,16 +4,8 @@
 #include "knife/message/text_tokenizer.h"
 #include "knife/message/ces_utf8.h"
 
-// ces_encodings.cpp: 0x0208ffbc .. 0x020904b0, 13 functions. Address -> name:
-//   0x0208ffbc CES_UTF32LE::convert, 0x0208ffdc CES_UTF32LE::getCharCount,
-//   0x0208ffec CES_UTF32LE::readFirstCharacter, 0x0209003c CES_UTF16LE::convert,
-//   0x020900b4 CES_UTF16LE::readFirstCharacter, 0x02090164 CES_UTF8::convert,
-//   0x02090290 CES_UTF8::readFirstCharacter, 0x02090398 CES_ISO8859_1::convert,
-//   0x020903c4 CES_ISO8859_1::getCharCount, 0x020903d4 CES_ISO8859_1::readFirstCharacter,
-//   0x02090424 CES_ASCII::convert, 0x02090450 CES_ASCII::getCharCount, 0x02090460 CES_ASCII::readFirstCharacter
-
-// Knife::Message::CES_UTF32LE, 0x0208ffbc to 0x0209003c: one 32-bit word per character. convert stores the word,
-// getCharCount is the size in words, readFirstCharacter reads the first word.
+// The character encoding schemes of the message text (UTF-32LE, UTF-16LE, UTF-8, ISO 8859-1 and ASCII): writing one
+// character, reading the first one and counting characters.
 
 namespace Knife {
 namespace Message {
@@ -127,9 +119,6 @@ u32 CES_UTF16LE::readFirstCharacter(const void *data, u32 size, u32 *out) const 
 }
 }
 
-// Knife::Message::CES_UTF8::convert (0x02090164) and readFirstCharacter (0x02090290): UTF-8 encoding of one character
-// (1 to 4 bytes, the ranges are the code points below 0x80, 0x800, 0x10000 and 0x200000) and decoding of the first one.
-
 namespace Knife {
 namespace Message {
 
@@ -215,9 +204,6 @@ u32 CES_UTF8::readFirstCharacter(const void *data, u32 size, u32 *out) const {
 }
 }
 
-// Knife::Message::CES_ISO8859_1 and CES_ASCII, 0x02090398 to 0x020904b0: convert writes one byte, readFirstCharacter reads
-// one byte, getLength is the byte count (0 without data). The ASCII reader returns the byte sign-extended.
-
 namespace Knife {
 namespace Message {
 
@@ -282,7 +268,7 @@ u32 CES_ASCII::getCharCount(const void *data, u32 size) const {
     return size;
 }
 
-// CES_ASCII::readFirstCharacter(void const*, unsigned long, unsigned long*) const (0x02090460)
+// CES_ASCII::readFirstCharacter: reads one byte and returns it sign-extended, with 1 in *out (0 when there is none).
 u32 CES_ASCII::readFirstCharacter(const void *data, u32 size, u32 *out) const {
     u32 local;
 

@@ -9,7 +9,7 @@ typedef struct Vars_Em14GetPos {
     /* 72 */ s16 savedY; // y of the position when it was placed
 } Vars_Em14GetPos;
 
-extern const s16 em14_targetOffsets[]; // (x, y) offset pairs around the parent, picked from the facing direction
+extern const s16 em14_targetOffsets[]; // (x, y) offset pairs around the target (child), picked from the facing direction
 
 // Chooses a facing, the target's (child) or a quarter turn from it either way, and places the actor at a matching
 // offset from the target. Returns FALSE when that spot is blocked (collision value 1 to 0x1f).

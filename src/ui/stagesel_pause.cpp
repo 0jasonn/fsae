@@ -66,6 +66,7 @@ void stagesel_message(void) {
     CommFrameUpdate();
 }
 
+// Saves, fades to white, turns wireless off and goes back to the title; a failed save shows a message first.
 void ssel_pause_return_to_title(void) {
     u8 one;
     switch (taskSubStep) {

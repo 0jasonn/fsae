@@ -1,26 +1,9 @@
 #include "engine/functions.h"
-// Implementer B, round 3: functions of 0x020417e8 to 0x02048264 (matched, all 0 differ, 0 size mismatches).
-// Address -> name (also in scratch/agentB/renames.txt):
-//   Em29 Em29    em29_init em29_init
-//   em29_move em29_move          em29_vacuumInit em29_vacuumInit
-//   em29_vacuum em29_vacuum        em29_vacuumEnd em29_vacuumEnd
-//   em29_die em29_die       breakSekichu breakSekichu
-//   movecheck movecheck               hikiyoseSet hikiyoseSet
-//   em30_type0_init em30_type0_init               em30_type0_wait em30_type0_wait
-//   type0_attackBlossom type0_attackBlossom           em30_type1 em30_type1
-//   em30_type2 em30_type2         setUde setUde
-//   setFlower setFlower       Enemy_SetSpriteFromTable Enemy_SetSpriteFromTable
-//   flowerTamaSet flowerTamaSet           Em30CheckAttack Em30CheckAttack
-//   Em30GetRightColor Em30GetRightColor           Enemy_RunHandlerTable Enemy_RunHandlerTable
-//   em31_normal em31_normal             em31_damage em31_damage
-//   em31_move em31_move          Enemy_StartScript Enemy_StartScript
-//   Enemy_ArmSharedState Enemy_ArmSharedState             Encounter Encounter
-//   plback plback                plfront plfront
-// Not matched (kept in scratch/agentB/nonmatching): plhikiyose, type0_kamae, em30_type3, damageCheck,
-// em31_init, honyaMove, honyaGetInfo, Encnt_Reset.
 
 #include "actor/enemy/em29.h"
 #include "global.h"
+
+// Actor em31: the movement along its script. Its other handlers are in em30.cpp and em31_init.cpp.
 
 extern const EntityFunc em29_stateTable[];
 extern const u16 em29_scrollLimitsIn[];
@@ -34,8 +17,7 @@ extern const EntityFunc em31_stateTable[];
 extern const EntityFunc em31_handlerTable[];
 extern const u8 em30_type0Hitbox[];
 
-// Em29 (0x020417e8): a follower whose parent raises trigger bit 0 restarts in action 6.
-// Then runs the action handler and, for type 2, the two helpers below and a 0x1e-frame cycle that plays sound 0x59.
+// Animates and moves by its script (honyaMove); removed when it leaves the box 0x168-0x287 by 0x190-0x25f.
 void em31_move(Entity *e) {
     UpdateAnimationSingleFrame(e);
     honyaMove(e);
@@ -47,4 +29,3 @@ void em31_move(Entity *e) {
     PutObjWork(e);
 }
 
-// Enemy_StartScript (0x0204361c): points the script at this type's entry in encntScripts and runs the first command.

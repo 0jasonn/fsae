@@ -36,6 +36,7 @@ void fileSelUIViewCtrl_initUIObject(FileSelUIViewCtrl *self) {
 // Recognize standard non-allocating placement construction in the fixed storage of the static views.
 #pragma use_simple_stdpnew on
 
+// Placement form of operator new: returns the given address, to construct a view in static storage.
 inline void *operator new(size_t, void *storage) throw() {
     return storage;
 }

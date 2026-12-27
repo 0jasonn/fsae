@@ -16,9 +16,8 @@
 #include "knife/app/knife_app.h"
 #include "game/scene.h"
 
-// Opening task: PaletteFade_ClearBufferFlag, title_resourceCtrlCallback, setupVirtualScreenCallback,
-// OpeningTaskFinalzie, OpeningTask, OpeningTaskCanPrepareFinalize, OpeningTaskPrepareFinalize, op_init, mist_effect,
-// color_control, op_demo_skip, is_op_demo_end, op_demo.
+// Opening task: the steps of the opening demo and title screen, their VRAM and palette callback and the mist and colour
+// effects.
 
 // title_MakeFadeBuff256 (0x02050880): fades the whole palette upload buffer of the title screen towards the fade colour.
 void title_MakeFadeBuff256(u32 color, u32 weight) {
@@ -54,6 +53,7 @@ void title_MakeFadeBuff256(u32 color, u32 weight) {
     }
 }
 
+// Makes the resource callback upload the faded copy of the extended palette.
 void PaletteFade_ClearBufferFlag(void) {
     paletteFade.bufferSelect = 0;
 }
@@ -95,6 +95,7 @@ void title_resourceCtrlCallback(DISP_CTRL_ *ctrl) {
     GX_SetBankForBGExtPltt(0x60);
 }
 
+// Installs the palette callback of the opening and loads its extended palette into both buffers.
 void setupVirtualScreenCallback(void) {
     s32 copySize;
     void *copySource;
@@ -125,12 +126,14 @@ void OpeningTaskFinalzie(void) {
 }
 #pragma pop
 
+// Per frame of the opening task: draws a random number, runs the current step and updates the mist.
 void OpeningTask(void) {
     Random();
     openingTaskTable[taskStep]();
     mist_effect();
 }
 
+// Returns 0 while an object of the opening logo of type 5 ("you") is alive, else 1.
 s32 OpeningTaskCanPrepareFinalize(void) {
     EntityNode *head;
     EntityNode *node;
@@ -184,6 +187,8 @@ void OpeningTaskPrepareFinalize(void) {
     }
 }
 
+// First step of the opening: waits for the fade, resets display, sound and objects, loads the first scene, sets up the
+// backgrounds and fades in; goes straight to the title when taskSubStep asks to skip the demo.
 void op_init(void) {
     u32 bankValue = 0x80010000;
     s32 slotIndex;
@@ -276,7 +281,8 @@ void op_init(void) {
     *(volatile u32 *)0x04001000 |= 0x10000;
 }
 
-// Steps the effect timer and scans mistStepTable for the next value to write (guess: a 16-bit value table).
+// Scrolls the mist layer and, after a delay, fades it with the blend values of mistStepTable; at the end switches the
+// layers and sets effectState.fadeActive.
 void mist_effect(void) {
     u8 stepIndex;
     u16 stepValue;
@@ -308,6 +314,8 @@ void mist_effect(void) {
     effectState.fadeActive = 1;
 }
 
+// Once the mist is over, puts a random palette row from the resources in place every 4 frames and applies the fade
+// level to both palette buffers.
 void color_control(void) {
     u8 *base;
     if (effectState.fadeActive == 0) {
@@ -324,6 +332,7 @@ void color_control(void) {
     title_MakeFadeBuff256(blendRequest.blendColor, effectState.fadeStep << 4);
 }
 
+// Skips a running demo: clears the mist state, starts a fade and goes on to the title step.
 void op_demo_skip(void) {
     if (taskStep != 1) {
         return;
@@ -339,10 +348,12 @@ void op_demo_skip(void) {
     FadeSet(3, 0x20);
 }
 
+// TRUE once the opening task has reached the title step.
 s32 is_op_demo_end(void) {
     return taskStep == 2;
 }
 
+// Demo step of the opening: runs the current scene, moves and draws the objects and applies the colour effects.
 void op_demo(void) {
     openingSceneTable[taskSubStep]();
     objMoveFunc();

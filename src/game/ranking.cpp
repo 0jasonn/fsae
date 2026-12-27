@@ -21,8 +21,7 @@
 #include "engine/com_work.h"
 #include "game/pause_req.h"
 
-// Ranking: RankingTask, ranking_player_set, ranking_write_rupee, make_cockpit, calc_result, ranking_init,
-// ranking_scroll, ranking_calc.
+// Ranking scene (module ranking): players on the ranking floor, the score page, scrolling and the count down.
 
 extern u16 data_0212c520;
 
@@ -33,18 +32,18 @@ extern u16 playerKeysPrev[];
 extern u8 plScratchBuffer[];
 extern const EntityFunc entityDispatchTable[];
 
-
 extern const s8 *const liftOffsetTables[];
 
 extern const VoidFunc rankingStepTable[];
 
+// Runs the current step of the ranking scene (rankingStepTable).
 void RankingTask(void) {
     rankingStepTable[taskStep]();
 }
 
-// ranking_player_set (0x02055194): puts the demo Link of every player on the ranking floor row (y 0x1d8) and
-// spaces them by player count; each gets a colour (palette 0xc + index) and the local player becomes the camera
-// target. Then the walk animation and the two set objects (type 0xd, kinds 0 and 2) of the player are created.
+// Puts the demo Link of every player on the ranking floor (y 0x1d8), spaced by player count, each in its own palette;
+// the local player becomes the camera target. Also creates set object 0x0d types 0 and 2 (crystal, rupee plate) for
+// each.
 void ranking_player_set(void) {
     u8 i;
     Entity *link;
@@ -74,9 +73,7 @@ void ranking_player_set(void) {
     }
 }
 
-// Rupee digits. Address -> name:
-//   0x020552c0 ranking_write_rupee (original name, matches)
-
+// Writes value as digits two cells high, from the cell at cells leftwards, with the palette bits.
 void ranking_write_rupee(u16 *cells, u32 value, u8 digits, u16 palette) {
     while (digits != 0) {
         u16 digit = value % 10;
@@ -139,10 +136,7 @@ void calc_result(void) {
     }
 }
 
-// Ranking screen scroll and init. Address -> name (original names):
-//   0x02055650 ranking_scroll (matches)
-//   0x020554c8 ranking_init (matches)
-
+// Once the fade is over, loads the ranking scene: players, score page, result values and layers; then fades in.
 void ranking_init(void) {
     if (blendRequest.blendEnabled != 0) {
         return;
@@ -191,6 +185,8 @@ void ranking_init(void) {
     taskStep++;
 }
 
+// Moves the camera one pixel per frame toward the target (kept within 0 to 0x140) and scrolls the two backgrounds with
+// it.
 void ranking_scroll(void) {
     s32 wanted;
     s16 cameraX;

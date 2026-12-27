@@ -2,8 +2,7 @@
 #include "ui/stagesel_common.h"
 #include "actor/object/setdisp.h"
 
-// Tama0c actor family, fourth unit. Address -> name (original names from symbols.txt; dsd name without one):
-//   0x0207ce40 tama0c_fall, 0x0207ce9c tama0c_remove
+// Actor tama0c: the fall and removal actions.
 
 // tama0c_fall, 0x0207ce40. Counts the timer down, then falls until the gravity update reports the ground; a type 0
 // actor plays its effect before it is removed, others just advance their type.

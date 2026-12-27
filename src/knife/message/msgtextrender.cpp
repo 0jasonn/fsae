@@ -9,10 +9,9 @@
 #include "knife/message/knife_message_layout.h"
 #include "knife/message/knife_message_term.h"
 
-// Knife::Message::MessageTextRender (0x020a0508 to 0x020a0f24): the text renderer of the message window. Canvas line
-// clearing, set up, the getters and setters, the tag handlers, the drawing of icons into the canvas and the palette
-// changes. Names of setField34/35 and clearField36/getField36 are guessed from the stored byte; setSceneInfo from the
-// stored field.
+// MessageTextRender, the text renderer of the message window: canvas clearing and set up, getters and setters, the tag
+// handlers, the drawing of button and picture icons and the palette changes. The names of setField34, setField35,
+// clearField36, getField36 and setSceneInfo are provisional.
 
 namespace Knife {
 namespace Message {
@@ -113,6 +112,9 @@ void Knife_Message_MessageTextRender_onReadPlainText(Knife::Message::MessageText
     self->sceneInfo->isCharDrawn = 1;
 }
 
+// Starts a new line in the message window: requests the line change that fits the line state, switches to the other
+// text line and sets the short wait that follows (none of the request when the box is closing, openMode 2, but the line
+// state).
 extern "C" void Knife_Message_MessageTextRender_onReadNewLine(Knife::Message::MessageTextRender *self) {
     if (self->sceneInfo->openMode != 2) {
         self->sceneInfo->waitTimer = 2;
@@ -343,9 +345,11 @@ void MessageTextRender::onReadBlankTag(int value) {
 void Knife_Message_MessageTextRender_onReadCenterTag(void) {
 }
 
+// Empty: the right alignment tag has no effect in the message window.
 void Knife_Message_MessageTextRender_onReadRightTag(void) {
 }
 
+// Empty: the size tag has no effect in the message window.
 void Knife_Message_MessageTextRender_onReadSizeTag(void) {
 }
 
@@ -407,9 +411,11 @@ void Knife_Message_MessageTextRender_changePalette(MessageTextRender *self, u8 p
     }
 }
 
+// Empty: the message window does not draw ruby text.
 void Knife_Message_MessageTextRender_onReadRubyBeginTag(void) {
 }
 
+// Empty: the message window does not draw ruby text.
 void Knife_Message_MessageTextRender_onReadRubyEndTag(void) {
 }
 

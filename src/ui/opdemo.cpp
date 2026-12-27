@@ -12,8 +12,7 @@
 #include "engine/task_state.h"
 #include "engine/obj_move_func.h"
 
-// Opening demo scenes: op_scene_00, op_scene_01, gufu_flash, gufu_scene_02, scene_03, fairy_talkmove, scene_04,
-// bunshin_set, scene_05, fairy_set, fairy_talkset, opdemo_scroll, op_title.
+// The scenes of the opening demo, run by op_demo from openingSceneTable, with the fairy, scroll and title helpers.
 
 // scene_00() (0x0205114c, op_scene_00): the opening's first scene: the fairy and Link enter, the dialog lines are
 // requested one after the other (each waits for the message window and arms the status display), then the NPC script runs
@@ -143,9 +142,8 @@ void op_scene_00(void) {
     }
 }
 
-// op_scene_01 (symbol op_scene_01, original scene_01()): the first opening scene. The step index is
-// effectState.phase and the countdown is effectState.timer.
-
+// Second opening scene: the mist darkens, the characters look around, an object drops in, the view scrolls up, three
+// white flashes follow, then a message, and the view scrolls down into the next scene.
 void op_scene_01(void) {
     switch (effectState.phase) {
         case 0:
@@ -287,6 +285,7 @@ void op_scene_01(void) {
     }
 }
 
+// White flash with its sound, then on to the next step of the scene after 20 frames.
 void gufu_flash(void) {
     effectState.timer = 0x14;
     effectState.phase++;
@@ -350,9 +349,7 @@ void gufu_scene_02(void) {
     }
 }
 
-// scene_03 -> scene_03 (guess: intro/opening state machine of the scene block)
-// fairy_talkmove -> fairy_talkmove
-// opdemo_scroll -> opdemo_scroll
+// Fourth opening scene: waits, scrolls with the player, spawns an effect, fades down and asks the message box to close.
 void scene_03(void) {
     switch (effectState.phase) {
         case 0:
@@ -421,7 +418,8 @@ void scene_03(void) {
     }
 }
 
-// Waits until the scene control block is idle, then starts effect effectId in slot.
+// Closes the shown message; once it is gone and the timer has run out, goes to the next step and has the fairy in slot
+// say message effectId. Returns 1 then, 0 while waiting.
 int fairy_talkmove(u8 slot, u16 effectId) {
     u8 mode = messageRequest.phase & 0x7f;
     if (mode == 6) {
@@ -441,7 +439,8 @@ int fairy_talkmove(u8 slot, u16 effectId) {
     return 0;
 }
 
-// scene_04, 0x02051d84: the fourth opening scene (fairy and message sequence).
+// Fifth opening scene: the mist clears, three fairies appear, the view scrolls down and the fairies move and talk in
+// turn.
 void scene_04(void) {
     switch (effectState.phase) {
         case 0:
@@ -583,8 +582,7 @@ void scene_04(void) {
     }
 }
 
-// bunshin_set (symbol bunshin_set): sets the animation bounds of the four player entities and plays sound 0x205.
-
+// Moves the four players to their target positions over 0x78 frames and plays sound 0x205 (bunshin = a second self).
 void bunshin_set(void) {
     u8 i;
     demoEventFlags |= 8;
@@ -596,7 +594,8 @@ void bunshin_set(void) {
     SoundReq(0x205);
 }
 
-// scene_05, 0x02052244: the fifth opening scene (fairy talk and the end of the intro).
+// Sixth opening scene: the other three Links appear, they split apart, the fairies talk, the view scrolls up and the
+// opening goes on to the title step.
 void scene_05(void) {
     switch (effectState.phase) {
         case 0:
@@ -741,16 +740,14 @@ void scene_05(void) {
     }
 }
 
-// fairy_set -> fairy_set
-// fairy_talkset -> fairy_talkset
-// opdemo_scroll -> opdemo_scroll
-// op_title -> op_title
+// Sends the fairy in npc slot to entry index of fairyMoveTable (flags is the duration in frames) and plays sound 0x201.
 void fairy_set(u8 slot, u8 index, u8 flags) {
     ObjAnimMoveSet(npcWorks[slot].entity, fairyMoveTable[index], flags);
     npcWorks[slot].entity->action = 1;
     SoundReq(0x201);
 }
 
+// Has the fairy in npc slot say message effectId and starts its talk action.
 void fairy_talkset(u8 slot, u16 effectId) {
     MessageRequest(effectId);
     messageRequest.originBits = (messageRequest.originBits & ~0x1f) | 1;
@@ -785,6 +782,7 @@ void opdemo_scroll(void) {
     displayState.bg[2].scrollY = displayState.bg[3].scrollY;
 }
 
+// Title step of the opening: runs the current title sub step (opTitleTable), then moves and draws the objects.
 void op_title(void) {
     effectState.progress = opTitleState & 0xf;
     opTitleTable[taskSubStep]();

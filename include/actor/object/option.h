@@ -29,7 +29,7 @@ void copy_appear(Entity *e);    // 0x0205c204
 void langCursor(Entity *e);     // 0x0205c7b0
 void option_dialog(Entity *e);  // 0x0205c84c
 void miniPanelPatSet(Entity *e);
-// Option panel helper at 0x0205c770 (star_adjust). Moves the entity's sprite by (a, b) in steps.
+// Option panel helper at 0x0205c770 (star_adjust): places the star marker (effectState.star) at e + (a, b).
 void star_adjust(Entity *e, s16 a, s16 b);
 
 extern const u16 option_dialogPositions[][2]; // 0x020d8a8c, option move bounds per slot {x, y}

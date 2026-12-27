@@ -2,13 +2,14 @@
 #include "global.h"
 #include "actor/object/tenku_kumo.h"
 
-// tenku_kumo family (module tenku_kumo), 0x0206d704 .. 0x0206d7dc.
-// Address -> name: 0x0206d704 tenku_kumo, 0x0206d720 tenku_kumo_init, 0x0206d7a0 tenku_kumo_move
+// Actor tenku_kumo: the clouds of a sky scene (tenku: sky, kumo: cloud).
 
+// Runs the handler of the current action.
 void tenku_kumo(Entity *e) {
     tenkuKumoTable[e->action](e);
 }
 
+// Sets up a translucent (type 4: opaque) cloud of its type, shifted by the scroll offset.
 void tenku_kumo_init(Entity *e) {
     int nextAction = e->action + 1;
     u32 settings = *(u32 *)&e->spriteSettings;
@@ -27,6 +28,7 @@ void tenku_kumo_init(Entity *e) {
     InitAnimationForceUpdate(e, e->type);
 }
 
+// Follows the scroll offset; the cloud turns opaque while a zelda fade is not finished.
 void tenku_kumo_move(Entity *e) {
     set_pos(e);
     e->x.HALF.HI += effectState.tenkuScroll;

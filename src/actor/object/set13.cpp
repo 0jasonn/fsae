@@ -4,16 +4,9 @@
 #include "actor/object/set13_cell.h"
 #include "actor/object/set13.h"
 
-// Set13 actor (module set13). Address -> name:
-//   0x020644cc Set13 (original name)
-//   0x020644e8 set13_init (original name)
-//   0x020645a4 set13_wait (original name)
-//   0x0206461c set13_move0 (original name)
-//   0x02064690 set13_move1 (original name)
-//   0x02064770 hidari_writecell (original name writecell(OBJ_WORK_*))
-//   0x020647d0 hidari_rewritecell (original rewritecell): writes the two saved cell values around the actor's cell
-//   0x02064814 cellcheck (original name): nonzero unless all three cells still hold the expected value
+// Turning bar (module set13), set object 0x13: three map cells in a line that turn in steps of a quarter turn.
 
+// Runs the handler of the current action.
 void Set13(Entity *e) {
     set13_stateTable[e->action](e);
 }
@@ -43,6 +36,7 @@ void set13_init(Entity *e) {
     hidari_writecell(e);
 }
 
+// Waits for the type bits, then takes the old cells away and starts to turn (type2 1: does not check the bits again).
 void set13_wait(Entity *e) {
     u32 bits;
 
@@ -61,6 +55,7 @@ void set13_wait(Entity *e) {
     EnqueueSFX(0x57);
 }
 
+// After the turning picture of 8 frames writes the cells of the new position and waits timer frames.
 void set13_move0(Entity *e) {
     u8 nextAction;
     u8 timer;
@@ -79,6 +74,8 @@ void set13_move0(Entity *e) {
     EnqueueSFX(0x57);
 }
 
+// Pause between turns, held while the bar's cells are changed. type2 2 stops without the flags; type2 3 turns only when
+// the flags change.
 void set13_move1(Entity *e) {
     if (cellcheck(e)) {
         return;
@@ -115,6 +112,7 @@ void set13_move1(Entity *e) {
     EnqueueSFX(0x57);
 }
 
+// Writes the three cells of the bar for the current position, saving what was on the two ends. (Originally writecell.)
 void hidari_writecell(Entity *e) {
     u32 offset;
     s32 dx;
@@ -135,6 +133,7 @@ void hidari_writecell(Entity *e) {
     *p = value;
 }
 
+// Puts the saved cells back on the two ends of the bar. (Originally rewritecell.)
 void hidari_rewritecell(Entity *e) {
     s8 step = *(const s16 *)((const u8 *)cellDeltaTable + (e->animationState & ~1));
     u16 *cell = VARS(Vars_Set13, e)->cellPtr + step;
@@ -143,6 +142,7 @@ void hidari_rewritecell(Entity *e) {
     *(cell - step) = VARS(Vars_Set13, e)->cellValue74;
 }
 
+// Returns nonzero when one of the three cells no longer holds the bar.
 int cellcheck(Entity *e) {
     s8 step = *(const s16 *)((const u8 *)cellDeltaTable + (e->animationState & ~1));
     u16 expected = *(const u16 *)((const u8 *)set13_cellValueTable + (e->animationState & ~1));

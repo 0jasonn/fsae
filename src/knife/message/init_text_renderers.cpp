@@ -11,6 +11,8 @@ using Knife::Message::Knife_Message_TextRenderer_TextRenderer;
 using Knife::Message::Knife_Message_TextRenderer_dtor_TextRenderer_0a4f80;
 extern "C" ChainNode messageTextRenderer_dtorNode;
 extern "C" ChainNode pictogramRenderers_dtorNode;
+// Static initialiser: constructs the message text renderer and the two pictogram renderers and registers their
+// destructors.
 extern "C" void __sinit_020df3e0(void) {
     Knife_Message_TextRenderer_TextRenderer(&messageTextRenderer);
     __register_global_object((void *)&messageTextRenderer, (void *)Knife_Message_TextRenderer_dtor_TextRenderer_0a4f80, &messageTextRenderer_dtorNode);

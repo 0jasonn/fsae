@@ -12,7 +12,7 @@
 typedef struct Vars_Bomb {
     u8 unk_00[0x60];
     s32 flashPhase; // 0x60: phase of the flash (bombFlash), moved by 0x10 per frame and toggled at the end of a cycle
-    u16 fireTimer; // 0x64: non-zero while the bomb is being set off (bombFire runs instead of the state handler)
+    u16 fireTimer; // 0x64: 1 marks the flame object of a bomb (runs bombFire instead of the state handler)
 } Vars_Bomb;
 
 extern const EntityFunc bomb_actions[]; // state handlers, indexed by e->action

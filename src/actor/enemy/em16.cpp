@@ -2,10 +2,9 @@
 #include "global.h"
 #include "actor/enemy/em16.h"
 
-// Actor em16: Em16, em16_normal, em16_damage, em16_init, em16_kyoro, em16_wait, em16_getdir, em16_move, em16_kiran,
-// em16_nage, em16_watch, em16_dush, kyoroSet, frontCheck.
+// Actor em16: looks around and walks; with a player in line ahead it goes on alert, then dashes or throws a projectile.
 
-// Entry of the actor: runs the state handler for the current action.
+// Per-frame update: runs the handler for the enemy's condition.
 void Em16(Entity *e) {
     EnemyFunctionHandler(e, em16_stateTable);
 }
@@ -15,8 +14,8 @@ void em16_normal(Entity *e) {
     em16_actionTable[e->action](e);
 }
 
-// em16_damage (0x0203cffc): hit reaction of em16; a hit in action 1 or 2 stops the actor, releases its child and turns it
-// away from the hit before the generic knockback runs.
+// Hit handler: a hit of kind 4 or more in action 1 or 2 turns it towards the attacker and puts it on alert (action 5).
+// Then the shared knockback.
 void em16_damage(Entity *e) {
     if (e->action - 1 <= 1 && e->contactFlags > 0x83) {
         e->action = 5;
@@ -31,7 +30,7 @@ void em16_damage(Entity *e) {
     GenericKnockback(e, em16_stateTable);
 }
 
-// Init: sets the sprite priority, the ground effect offset and the hitbox, picks a random direction and starts kyoroSet.
+// Makes the enemy visible, sets the hitbox and a random direction, and starts to look around.
 void em16_init(Entity *e) {
     e->spriteSettings.draw = 1;
     e->groundFxOffsetY = 5;
@@ -40,8 +39,8 @@ void em16_init(Entity *e) {
     kyoroSet(e);
 }
 
-// Action 2: on animation frame 0 of the walk cycle, a nearby child that is ahead of the actor becomes its target.
-// Once the frame bit 0x80 is set, the actor goes to action 2 for 0x1e frames.
+// Looks around (kyorokyoro), noting a target in range on the side it faces; pauses for 30 frames when the animation
+// ends.
 void em16_kyoro(Entity *e) {
     Entity *child;
 
@@ -81,7 +80,7 @@ void em16_kyoro(Entity *e) {
     }
 }
 
-// Action 3: counts the timer down and goes to action 3 when it runs out.
+// Waits for the timer, then picks the next walk.
 void em16_wait(Entity *e) {
     e->timer--;
     if (e->timer == 0) {
@@ -130,8 +129,7 @@ void em16_move(Entity *e) {
     }
 }
 
-// Action 6: when the timer runs out, it attacks the target with speed 0x200 and knockback 0x14 (action 8),
-// or drops its child and goes to action 6 when there is no target.
+// Glint (kiran) on alert: after the delay dashes at the target (action 8), or throws a projectile if there is none.
 void em16_kiran(Entity *e) {
     UpdateAnimationSingleFrame(e);
     e->timer--;
@@ -150,8 +148,7 @@ void em16_kiran(Entity *e) {
     }
 }
 
-// Action 7 (throw): with frame bit 0x80 set, returns to kyoroSet or starts the child's action 7. Otherwise, when the
-// frame counter is set, it fires a new projectile (EmGetTama kind 7) and gives it the actor's direction.
+// Throw (nage): fires a projectile (tama 7) during the animation; at its end waits for it (action 7), or looks around.
 void em16_nage(Entity *e) {
     Entity *tama;
 
@@ -180,7 +177,7 @@ void em16_nage(Entity *e) {
     V(e)->waitTimer = 0x3c;
 }
 
-// Action 8 (watch): with a child, and a target, the actor starts the attack (speed 0x200, knockback 0x14).
+// Waits while its projectile (child) is out: dashes if a target is set; looks around once the projectile is gone.
 void em16_watch(Entity *e) {
     if (e->child != NULL) {
         if (V(e)->target == NULL) {
@@ -195,7 +192,7 @@ void em16_watch(Entity *e) {
     }
 }
 
-// Dash: once the actor is not blocked (ProcessMovement0 is zero), it turns around and moves with speed 0x80.
+// Dashes until it is blocked, then turns round and walks off at speed 0x80.
 void em16_dush(Entity *e) {
     func_02085990(e);
     if (ProcessMovement0(e) != 0) {
@@ -207,7 +204,7 @@ void em16_dush(Entity *e) {
     kyoroSet(e);
 }
 
-// Starts the walk: action 1, no target, the animation for the current direction (index + 4).
+// Starts to look around (action 1): forgets the target and shows the animation of the facing direction.
 void kyoroSet(Entity *e) {
     e->action = 1;
     V(e)->target = NULL;
@@ -215,8 +212,8 @@ void kyoroSet(Entity *e) {
     InitAnimationForceUpdate(e, (u8)(e->animationState + 4));
 }
 
-// Returns 1 while the wait timer runs or the direction does not match CheckPlayerInLine(e, 0xc). Otherwise it spawns a
-// 0x38-byte child (the target, when there is one), starts action 5 and returns 0.
+// Returns 1 while no player is in line ahead, or during the pause after a throw. Else goes on alert (action 5), noting
+// a target in range, and returns 0.
 BOOL frontCheck(Entity *e) {
     Entity *child;
 

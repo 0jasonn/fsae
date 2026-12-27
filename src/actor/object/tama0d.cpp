@@ -1,8 +1,7 @@
 #include "engine/functions.h"
 #include "ui/stagesel_common.h"
 
-// Tama0d actor family, first unit. Address -> name (original names from symbols.txt):
-//   0x0207cea8 Tama0d, 0x0207cf44 tama0d_init
+// Actor tama0d: a thrown object that bounces on the ground and drops an item when hit.
 
 // Tama0d, 0x0207cea8. A contact flagged with bit 7 (and at least 0x84) releases a random child and removes the
 // actor; otherwise runs the action of the table.
@@ -42,8 +41,7 @@ void tama0d_init(Entity *e) {
     InitAnimationForceUpdate(e, 0xa);
 }
 
-// tama0d_move, 0x0207cfcc. Counts the timer down (at zero the statusFlags bit 7 is set); when it stops rising it
-// starts the falling action.
+// Flies and falls; the hit box is switched on after 8 frames. On landing it bounces and goes on to action 2.
 void tama0d_move(Entity *e) {
     s32 timer = e->timer - 1;
     e->timer = timer;
@@ -82,7 +80,7 @@ void tama0d_move3(Entity *e) {
     e->collisionMask = 0x21aa;
 }
 
-// tama0d_move4, 0x0207d0b4. Takes the animation bit from frameCounter and removes the actor when it lands.
+// Blinks during the last bounce and is removed when it lands.
 void tama0d_move4(Entity *e) {
     e->spriteSettings.draw = frameCounter.frame & 1;
     UpdateAnimationSingleFrame(e);

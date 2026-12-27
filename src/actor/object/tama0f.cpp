@@ -7,9 +7,7 @@
 #include "types.h"
 #include "actor/enemy/em2e.h"
 
-// tama0f.cpp: 0x0207d1f4 .. 0x0207df5c, 8 functions. Address -> name:
-//   0x0207d1f4 tama0f_contact, 0x0207d3cc tama0f_init, 0x0207d794 tama0f_storm, 0x0207db04 tama0f_fireshot,
-//   0x0207db90 tama0f_post, 0x0207dc3c tama0f_break, 0x0207de68 tama0f_demo, 0x0207df44 tama0f_ruppyset
+// Actor tama0f: the shots of a boss-like parent, one per type, including storm, fire shot and breakable ones.
 
 extern const EntityFunc tama0f_actions[];
 
@@ -307,9 +305,6 @@ void tama0f_storm(Entity *e) {
     }
 }
 
-// tama0f family, address -> name (original names from symbols.txt):
-//   0x0207db04 tama0f_fireshot, 0x0207db90 tama0f_post
-
 // tama0f_fireshot, 0x0207db04. Counts down the fire timer and removes the actor at zero. Each time the subtimer runs
 // out it aims at the player (timer is the player number) and restarts the subtimer.
 void tama0f_fireshot(Entity *e) {
@@ -335,8 +330,8 @@ void tama0f_fireshot(Entity *e) {
     }
 }
 
-// tama0f_post, 0x0207db90. Waits for the parent's action 4 to end; the state 6 removes the actor once its frame
-// bit 7 is set, the other states count the subtimer and then start the matching animation.
+// Removed when the parent enters action 4. Animation 6 ends the actor on frame bit 7; else after the subtimer starts
+// animation 5 with its hit box (from animation 0xb) or animation 6.
 void tama0f_post(Entity *e) {
     u8 state;
     u8 subtimer;
@@ -368,13 +363,14 @@ void tama0f_post(Entity *e) {
     InitAnimationForceUpdate(e, 6);
 }
 
-// tama0f_break (0x0207dc3c). Needs #pragma opt_loop_invariants off (found by bf.py; fixes the register roles of the loop constants).
-
 extern const u8 tama0f_wallDropWeights[];
 extern const u8 tama0f_pinchDropWeights[];
 extern const u8 tama0f_dropItems[];
 extern const u16 tama0f_wallMasks[];
 
+// Falls, then can be pushed by raised shields; pushed against a wall or from two opposite sides it breaks and drops
+// items. Also breaks when the parent's action is below 4. opt_loop_invariants is off: it fixes the register roles of
+// the loop constants.
 #pragma opt_loop_invariants off
 void tama0f_break(Entity *e) {
     u8 i = 0;
@@ -436,9 +432,6 @@ void tama0f_break(Entity *e) {
         EnqueueSFX(0xac);
     }
 }
-
-// tama0f family, address -> name (original names from symbols.txt):
-//   0x0207de68 tama0f_demo, 0x0207df44 tama0f_ruppyset
 
 // tama0f_demo, 0x0207de68. While subAction is set it falls and removes the actor on landing. Otherwise it counts the
 // subtimer down, follows the parent's height and, when it is directly above the parent, faces it.

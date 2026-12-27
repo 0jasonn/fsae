@@ -39,8 +39,7 @@
 #include "knife/comm/commupdatejoy.h"
 #include "knife/app/knife_app.h"
 
-// sr_main.cpp: 0x020779b8 .. 0x020781e8, 3 functions. Address -> name:
-//   0x020779b8 sr_makemap, 0x02077b54 sr_start, 0x02077ce8 sr_main
+// The staff roll scene (sr): building it, the start delay and the per-frame main.
 
 // sr_makemap, 0x020779b8: builds the scene: sets the game state bytes, loads the graphics, clears the key words and
 // the cockpit BG buffer, starts the treasure box and rupee rush, and fades in.

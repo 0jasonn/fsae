@@ -18,7 +18,7 @@
 #include "global.h"
 #include "knife/app/knife_app.h"
 
-// Ranking commendation: make_hyosyo, ranking_hyosyo, ranking_exit, CalcRanking, ranking_getKey, ranking_noop.
+// Ranking awards (hyosyo = commendation): placing the players by rank, saving, and building the ranking table.
 
 extern const u16 rankingDemoYOffsets[];
 
@@ -146,9 +146,7 @@ void ranking_hyosyo(void) {
     DrawEntities();
 }
 
-// Ranking screen, exit phase machine: 0 starts the message and the fade, 1 waits for the fade, 2 resets the display.
-// 0x02055d28 ranking_exit
-
+// By taskSubStep: saves the game and shows the result message for 0x78 frames, then returns to the stage select.
 void ranking_exit(void) {
     u8 msgScreen[0x38];
     u8 *screen;
@@ -270,13 +268,11 @@ void CalcRanking(void) {
     }
 }
 
-// Ranking table accessors. Address -> name:
-//   0x0205610c ranking_getKey (provisional, reads the sort key byte of entry 'index' of rankingEntries)
-//   0x0205611c ranking_noop (provisional, empty function)
-
+// Returns the rank (0 is first) of entry index of the ranking table. (Provisional name.)
 u8 ranking_getKey(u8 index) {
     return rankingEntryKeys[index * 4];
 }
 
+// Empty; CalcRanking and ranking_init call it. (Provisional name.)
 void ranking_noop(void) {
 }

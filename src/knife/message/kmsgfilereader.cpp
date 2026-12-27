@@ -13,8 +13,6 @@ Knife::Message::KMsgFileReader *Knife_Message_KMsgFileReader_dtor_KMsgFileReader
     return self;
 }
 
-// Knife::Message::KMsgFileReader dtors, 0x0208e1c4 to 0x0208e20c. The deleting dtor frees the block.
-
 // KMsgFileReader::~KMsgFileReader, non-deleting dtor (0x0208e1c4): sets the vtable and finalizes
 extern "C" void *gz_Knife_Message_KMsgFileReader_dtor_KMsgFileReader_08e1c4(void *self);
 void *gz_Knife_Message_KMsgFileReader_dtor_KMsgFileReader_08e1c4(void *selfv) {
@@ -58,8 +56,6 @@ BOOL Knife_Message_KMsgFileReader_initialize(void *self, const void *data, u32 s
     return TRUE;
 }
 
-// Knife::Message::KMsgFileReader::finalize, 0x0208e294
-
 namespace Knife {
 namespace Message {
 
@@ -88,8 +84,6 @@ BOOL Knife_Message_KMsgFileReader_findLocalizedTextByTextID(Knife::Message::KMsg
     return TRUE;
 }
 
-// Knife::Message::KMsgFileReader::convertTextHeaderToLocalizedText (0x0208e2dc): copies the id of a text header and, for
-// each of its ten language entries, the default character encoding, the data address and the size.
 // getDefaultCES is a C++ function (src/knife/message/ces.cpp); declared here without engine/text_tokenizer.h, whose
 // TextTokenizer clashes with engine/kmsgreader.h.
 namespace Knife {
@@ -101,6 +95,8 @@ const ICharacterEncodingScheme *getDefaultCES(Language language);
 }
 extern "C" void *Knife_Message_KMsgFileReader_offsetToAddress(Knife::Message::KMsgFileReader *self, u32 offset);
 extern "C" void Knife_Message_KMsgFileReader_convertTextHeaderToLocalizedText(Knife::Message::KMsgFileReader *self, void *dst, const void *header);
+// Converts a text header of the file to a localized text: copies the id and, for each of the ten languages, sets the
+// character encoding, the data address and the size.
 void Knife_Message_KMsgFileReader_convertTextHeaderToLocalizedText(Knife::Message::KMsgFileReader *self, void *dst, const void *header) {
     s32 i;
     u8 *out;

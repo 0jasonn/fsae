@@ -75,9 +75,6 @@ void em19_init(Entity *e) {
     VARS(Vars_em19, e)->moveTimer = (Random() & 0x1f) + 0x1e;
 }
 
-// functions.h declares CheckPlayerInLine/CheckTargetInLine as returning u32; the ROM passes the result on without an and-mask,
-// so the original return type is u8 (proposed shared change). Until functions.h is changed these calls go through
-// a function pointer type with the u8 return.
 typedef u8 (*Em19DirQuery)(Entity *e, int a);
 typedef u8 (*Em19DirQueryTarget)(Entity *e, int a, Entity *target);
 
@@ -190,10 +187,6 @@ void em19_move2(Entity *e) {
         setActionAnim3(e);
     }
 }
-
-// functions.h declares CheckPlayerInLine/CheckTargetInLine as returning u32; the ROM passes the result on without an and-mask,
-// so the original return type is u8 (proposed shared change). Until functions.h is changed these calls go through
-// a function pointer type with the u8 return.
 
 // Looks around after walking: a player in line makes it walk again, else it sits down when the animation ends.
 void em19_kyorokyoro2(Entity *e) {

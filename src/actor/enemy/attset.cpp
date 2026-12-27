@@ -3,8 +3,7 @@
 #include "types.h"
 #include "actor/enemy/attset.h"
 
-// Functions in this file (original names attset, attreset):
-//   attset, attreset
+// attset and attreset: mark the collision byte of the cell under an entity, and put the old value back.
 
 // Overlay of the actor field used by attset and attreset (offsets are those of Entity).
 typedef struct Vars_Attset {
@@ -12,7 +11,6 @@ typedef struct Vars_Attset {
     /* 7a */ u8 savedAttr;   // attribute byte of the cell before attset overwrote it
 } Vars_Attset;
 #define VAtt(e) VARS(Vars_Attset, e)
-
 
 // Attset: saves the attribute byte of the cell under the entity in the layer and marks it with 0x0f.
 void attset(Entity *e) {

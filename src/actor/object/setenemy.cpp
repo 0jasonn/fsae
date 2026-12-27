@@ -3,8 +3,7 @@
 #include "actor/object/setcommon.h"
 #include "actor/object/set09.h"
 
-// Spawns an enemy from the Set09 table (module set09 helper). Address -> name:
-//   0x02062f24 set6b_setenemy (original name setenemy)
+// Enemy spawning of the set09 spawner.
 
 typedef struct Vars_Setenemy_Child {
     /* 00 */ u8 unk_00[0x68];
@@ -17,6 +16,8 @@ typedef struct Vars_Setenemy_Child {
 
 extern const u32 flagBits[];
 
+// Makes an enemy from a free slot of the spawner's list. The object starts as set actor 0x0a, which brings the enemy
+// out after `index` frames.
 void set6b_setenemy(Entity *e, u8 index) {
     Entity *obj;
     s32 slot;

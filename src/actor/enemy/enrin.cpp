@@ -1,8 +1,8 @@
 #include "engine/functions.h"
 #include "global.h"
 #include "engine/player.h"
-// Actor enrin (module enrin), unit 1. Address -> name:
-//   0x0203fcd8 enrinMove
+
+// Actor enrin: the ring that follows a player (given by em23, type2 1).
 
 // Field of the child entity (a player, its index is child->type) that enrin follows.
 typedef struct Vars_enrinChild {

@@ -2,8 +2,7 @@
 #include "global.h"
 #include "actor/object/stick_actions.h"
 
-// Stick actor of the rotating bar (module stick). Address -> name:
-//   0x0206c0b0 stick_move (original name)
+// Actor stick: the arm on a rotating bar, moving.
 
 typedef struct Vars_StickParent {
     /* 00 */ u8 unk_00[0x7c];

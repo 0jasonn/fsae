@@ -22,8 +22,7 @@
 #include "engine/misc.h"
 #include "knife/app/knife_app.h"
 
-// Title screen: title_init, title_wait, Scene_NoOp, title_move, title_machiuke_joy, title_machiuke, title_savedata,
-// title_timeout, title_back, knife_title_dialogDisp, knife_title_dialogDelete.
+// Title screen: the sub steps of the title step of the opening task, and the title dialog box.
 
 // title_init() (0x020527f0): sets up the title screen once the previous fade has finished: clears the display shadow,
 // OAM and VRAM areas, loads the title graphics and colors, configures the BG layers and starts the effect state.
@@ -77,10 +76,7 @@ void title_init(void) {
     effectState.timer = 4;
 }
 
-// title_wait -> title_wait
-// Scene_NoOp -> Scene_NoOp
-// title_move -> title_move
-// title_machiuke_joy -> title_machiuke_joy
+// Title sub step: after the timer, turns the display on and fades in.
 void title_wait(void) {
     effectState.timer = effectState.timer - 1;
     if (effectState.timer != 0) {
@@ -94,9 +90,11 @@ void title_wait(void) {
     taskSubStep++;
 }
 
+// Empty title sub step.
 void Scene_NoOp(void) {
 }
 
+// Title sub step that only fetches the wireless manager and the application instance.
 void title_move(void) {
     Knife_Comm_WirelessManager_getInstance();
     KnifeApp_getInstance();
@@ -318,11 +316,8 @@ void title_savedata(void) {
     }
 }
 
-// title_timeout -> title_timeout
-// title_back -> title_back
-// knife_title_dialogDisp -> knife_title_dialogDisp
-// knife_title_dialogDelete -> knife_title_dialogDelete
-// Region of the tile map to flush is the dialog rectangle in paletteFade.
+// Title sub step after the title has timed out: after the fade, resets the display, ends the opening task and starts
+// task 7.
 void title_timeout(void) {
     if (blendRequest.blendEnabled != 0) {
         return;
@@ -334,6 +329,7 @@ void title_timeout(void) {
     Task_Chain(7);
 }
 
+// Title sub step on leaving: after the fade, resets the display and objects and ends the opening task.
 void title_back(void) {
     if (blendRequest.blendEnabled != 0) {
         return;
@@ -346,6 +342,8 @@ void title_back(void) {
     OpeningTaskFinalzie();
 }
 
+// Shows the text index as the title dialog on BG 0: removes the old one, renders the message screen, takes its
+// rectangle and queues its characters.
 void knife_title_dialogDisp(s32 index) {
     displayState.bg[0].scrollY = 0;
     knife_title_dialogDelete();
@@ -360,6 +358,7 @@ void knife_title_dialogDisp(s32 index) {
     CockpitRequestRedraw();
 }
 
+// Removes the title dialog: clears its rectangle of the tile map and its characters.
 void knife_title_dialogDelete(void) {
     u8 *tileMap = hudTileMap[cockpitState.bufferIndex];
     s32 height = paletteFade.dialogHeight;

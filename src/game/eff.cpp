@@ -6,7 +6,7 @@
 
 // Screen effects (module eff): the table of running effects (effWorks) and the cut, fade and white effects.
 
-// eff_get_state() (0x0209b78c): the state word at data_0217c23c + 0xf50, cleared by the eff init functions
+// Returns the number of running screen effects.
 s32 eff_get_state(void) {
     return screenResources.effCount;
 }
@@ -20,7 +20,8 @@ EffWork *effwk_add(void) {
     return work;
 }
 
-// effwk_del(EffWork*, long) (0x0209b7dc): moves the entries after index down over the removed one.
+// Removes the entry at index. (It is meant to move the later entries down, but copies from this entry to the next one,
+// as the original does.)
 void effwk_del(void *work, s32 index) {
     MI_CpuCopy8(work, (u8 *)work + 0x10, (effCount - (index + 1)) << 4);
     effCount--;
@@ -109,6 +110,7 @@ int eff_fade_in(void *work, s32 index) {
     return ret;
 }
 
+// Like eff_fade_in, for entries of kind 5.
 int eff_fade_in2(void *work, s32 index) {
     EffWork *w = (EffWork *)work;
     s32 *brightness = &screenFlags.brightness;

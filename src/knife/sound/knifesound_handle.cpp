@@ -5,34 +5,22 @@
 #include "knife/sound/knifesound_dtor_api.h"
 #include "engine/knife_sound_handle.h"
 
-// knifesound_handle.cpp: 0x0208beac .. 0x0208c188, 11 functions. Address -> name:
-//   0x0208beac Knife_Sound_Handle_Handle, 0x0208becc knifeSoundNop2, 0x0208bed0 Knife_Sound_Handle_dtor_Handle,
-//   0x0208bee4 knifeSoundNop3, 0x0208bee8 knifeSoundReturnZero, 0x0208bef0 knifeSoundGetFlag0e,
-//   0x0208bef8 Knife_Sound_Handle_reset, 0x0208bf60 Knife_Sound_Handle_volume, 0x0208bfe4 Knife_Sound_Handle_stop,
-//   0x0208c054 Knife_Sound_Handle_pause, 0x0208c068 Knife_Sound_Handle_update
+// Knife::Sound::Handle, the base class of the sound handles: construction and reset, small slot functions, volume fade,
+// stop, pause and the per-frame update of the volume and pan fades.
 
-// Knife::Sound::Handle, the constructor and reset (0x0208beac, 0x0208bef8). A handle is a byte record: the vtable pointer
-// is at +0, reset clears the play fields and sets the default volume (0x7f00 at +0x0a, 0x7f at +0x0e) and pan (0x4000
-// at +0x12, 0x40 at +0x16).
 extern u8 Knife_Sound_Handle_vtable[]; // Knife::Sound::Handle vtable
 
 extern "C" void Knife_Sound_Handle_reset(void *self);
 
 extern "C" void *Knife_Sound_Handle_Handle(void *self);
+// Constructor: sets the vtable and resets the handle. Returns self.
 void *Knife_Sound_Handle_Handle(void *self) {
     *(void **)self = Knife_Sound_Handle_vtable;
     Knife_Sound_Handle_reset(self);
     return self;
 }
 
-// Knife::Sound leaf slot functions (the one-instruction bodies of the Handle and Archive classes). They take the object
-// as self; the vtable pointer is written by the constructors, which are not in this unit.
-//   0x0208bcd8 knifeSoundSetVtbl, 0x0208bce4 knifeSoundNop0, 0x0208bcfc knifeSoundNop1,
-//   0x0208bd00 Knife_Sound_Archive_apply, 0x0208bd24 knifeSoundSetupPlayers, 0x0208bdec knifeSoundClearWord,
-//   0x0208bdf8 knifeSoundSetWordReturnOne, 0x0208becc knifeSoundNop2, 0x0208bee4 knifeSoundNop3,
-//   0x0208bee8 knifeSoundReturnZero, 0x0208bef0 knifeSoundGetFlag0e
-
-// 0x0208becc, 0x0208bee4: empty slots
+// Empty slot of the Handle class.
 void knifeSoundNop2(void *self) {
 }
 
@@ -43,6 +31,7 @@ void *Knife_Sound_Handle_dtor_Handle(void *self) {
 }
 
 extern "C" void knifeSoundNop3(void *self);
+// Empty: the base destructor of Handle, which the derived destructors call.
 void knifeSoundNop3(void *self) {
 }
 
@@ -57,10 +46,8 @@ u8 knifeSoundGetFlag0e(void *self) {
     return ((KnifeSoundHandle *)self)->curVolume;
 }
 
-// Knife::Sound::Handle, the constructor and reset (0x0208beac, 0x0208bef8). A handle is a byte record: the vtable pointer
-// is at +0, reset clears the play fields and sets the default volume (0x7f00 at +0x0a, 0x7f at +0x0e) and pan (0x4000
-// at +0x12, 0x40 at +0x16).
-
+// Clears the sound number and the fade fields and sets the defaults: volume 0x7f (0x7f00 in 8.8 fixed point) and pan
+// 0x40 (0x4000).
 void Knife_Sound_Handle_reset(void *self) {
     u8 *h;
 
@@ -86,9 +73,6 @@ void Knife_Sound_Handle_reset(void *self) {
     h[0x16] = 0x40;
 }
 
-// Functions in this file (original names from the debug build):
-//   Knife::Sound::Handle::volume (0x0208bf60), Knife::Sound::Handle::stop (0x0208bfe4)
-
 // volume(handle, volume, frames) (0x0208bf60): starts a volume fade of frames frames to volume. With no frames the level is
 // set at once.
 void Knife_Sound_Handle_volume(void *self, s32 volume, s32 frames) {
@@ -107,6 +91,8 @@ void Knife_Sound_Handle_volume(void *self, s32 volume, s32 frames) {
     h->flags = 0x1;
 }
 
+// Fades the volume to 0 over frames, or pauses (pause nonzero) or stops at once when frames is 0 or less. With frames
+// the pause or stop request goes into panFlags, while update looks for it in flags.
 void Knife_Sound_Handle_stop(void *self, s32 frames, s32 pause) {
     KnifeSoundHandle *h = (KnifeSoundHandle *)self;
     Knife_Sound_Handle_volume(self, 0, frames);
@@ -125,10 +111,6 @@ void Knife_Sound_Handle_stop(void *self, s32 frames, s32 pause) {
     }
 }
 
-// Knife::Sound::Handle, the constructor and reset (0x0208beac, 0x0208bef8). A handle is a byte record: the vtable pointer
-// is at +0, reset clears the play fields and sets the default volume (0x7f00 at +0x0a, 0x7f at +0x0e) and pan (0x4000
-// at +0x12, 0x40 at +0x16).
-
 // Knife_Sound_Handle_pause (0x0208c054): calls the vtable slot 6 of the handle with the pause flag
 extern "C" void Knife_Sound_Handle_pause(void *self, s32 pause);
 void Knife_Sound_Handle_pause(void *self, s32 pause) {
@@ -137,9 +119,6 @@ void Knife_Sound_Handle_pause(void *self, s32 pause) {
     vtbl = *(void ***)self;
     ((void (*)(void *, s32))vtbl[6])(self, pause);
 }
-
-// Functions in this file (original names from the debug build):
-//   Knife::Sound::Handle::update (0x0208c068)
 
 // update(handle) (0x0208c068): advances the volume and pan fades by one frame and forwards the clamped levels
 void Knife_Sound_Handle_update(void *self) {

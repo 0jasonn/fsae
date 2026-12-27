@@ -2,24 +2,13 @@
 #include "actor/object/taimatsu.h"
 #include "global.h"
 
-// Taimatsu puzzle actor (module taimatsu). Address -> name:
-//   0x02059678 taimatsu_puzzle_00 (original name)
-//   0x02059694 tp00_init
-//   0x02059730 tp00_wait
-//   0x02059804 tp00_move (original name)
-//   0x0205982c taimatsu_puzzle_01 (original name)
-//   0x02059848 tp01_wait (original name)
-//   0x02059878 tp01_init (original name)
-//   0x02059898 tp01_move (original name)
-//   0x02059950 tp01_check (original name)
-//   0x02059a28 make_question (original name)
-//   0x02059a74 taimatsu_count (original name)
-//   0x02059ae8 taimatsu_clear (original name)
+// Actor taimatsu, a torch (taimatsu) puzzle: one actor holds the torch cells, the other lights six torches in turn and
+// checks that the player lights their six in the same order.
 
+// Runs the handler of the current action of the actor that holds the torch cells.
 void taimatsu_puzzle_00(Entity *e) {
     taimatsu00_actions[e->action](e);
 }
-
 
 // tp00_init, 0x02059694: packs the 12 torch positions (the area offset plus the table pair, in cells) into the actor's
 // word list and links the child object created for the puzzle.
@@ -70,16 +59,19 @@ void tp00_wait(Entity *e) {
     e->action++;
 }
 
+// Goes back to tp00_wait once bits 0 and 1 of the area mask are no longer both set.
 void tp00_move(Entity *e) {
     if ((em12_typeMasks[e->areaIndex] & 3) != 3) {
         e->action--;
     }
 }
 
+// Runs the handler of the current action of the actor that shows the order and checks the answer.
 void taimatsu_puzzle_01(Entity *e) {
     taimatsu01_actions[e->action](e);
 }
 
+// Waits to be started; removes itself once the area mask says the puzzle is over.
 void tp01_wait(Entity *e) {
     u32 flags;
 
@@ -89,12 +81,15 @@ void tp01_wait(Entity *e) {
     }
 }
 
+// Starts showing the order, one torch every 60 frames.
 void tp01_init(Entity *e) {
     e->timer = 0x3c;
     e->subtimer = 0;
     e->action++;
 }
 
+// Lights the next of the six example torches. After the last goes on to tp01_check, or fails the try when the player
+// has already lit one.
 void tp01_move(Entity *e) {
     e->timer--;
     if (e->timer != 0) {
@@ -118,6 +113,7 @@ void tp01_move(Entity *e) {
     e->action = 0;
 }
 
+// Checks each newly lit torch against the order: a wrong one fails the try, all six right set bit 3 of the area mask.
 void tp01_check(Entity *e) {
     u8 count;
     u16 *table;
@@ -145,6 +141,7 @@ void tp01_check(Entity *e) {
     }
 }
 
+// Shuffles the order of the torches; each example torch keeps its partner.
 void make_question(Entity *e) {
     u32 i;
     u32 j;
@@ -163,6 +160,7 @@ void make_question(Entity *e) {
     } while (i != 0);
 }
 
+// Returns how many of the player's six torches are lit and keeps which in type2.
 u8 taimatsu_count(Entity *e) {
     u16 *table;
     u8 count;
@@ -180,6 +178,7 @@ u8 taimatsu_count(Entity *e) {
     return count;
 }
 
+// Puts out all twelve torches.
 void taimatsu_clear(Entity *e) {
     u8 i;
 

@@ -2,11 +2,7 @@
 #include "game/scene.h"
 #include "global.h"
 
-// knife_native_init_053428 -> knife_native_init_053428
-// knife_native_init_053484 -> knife_native_init_053484
-// knife_native_init_0534e0 -> knife_native_init_0534e0
-// Init_Kazan2A1 -> Init_Kazan2A1
-// Each pattern picks one of three spawn lists at random (RandomBlockSet walks a 0xff terminated list).
+// Random stage set-up: places the blocks of one of three position lists, picked at random (RandomBlockSet).
 void knife_native_init_053428(u8 param) {
     u8 roll = Random();
     if (roll < 0x55) {
@@ -18,6 +14,7 @@ void knife_native_init_053428(u8 param) {
     }
 }
 
+// Places the blocks of one of three position lists, picked at random.
 void knife_native_init_053484(u8 param) {
     u8 roll = Random();
     if (roll < 0x55) {
@@ -29,6 +26,7 @@ void knife_native_init_053484(u8 param) {
     }
 }
 
+// Places the blocks of one of three position lists, picked at random.
 void knife_native_init_0534e0(u8 param) {
     u8 roll = Random();
     if (roll < 0x55) {
@@ -40,6 +38,7 @@ void knife_native_init_0534e0(u8 param) {
     }
 }
 
+// Volcano (kazan) set-up 2A1: places the blocks of one of two position lists, picked at random.
 void Init_Kazan2A1(void) {
     if ((Random() & 1) != 0) {
         RandomBlockSet(spawnList_kazan2a1_set, 1);

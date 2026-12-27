@@ -2,21 +2,19 @@
 #include "global.h"
 #include "actor/object/setcommon.h"
 
-// Set17 actor (module set17). Address -> name:
-//   0x020654c0 set17_run (dispatcher, was set17_run)
+// Short flame object (module set17), set object 0x17: hits and lights torches for the length of its animation.
 
 extern const EntityFunc set17_stateTable[]; // indexed by e->action (was set17_stateTable)
 extern const u8 set17_hitbox[];             // was set17_hitbox
 
+// Runs the handler of the current action.
 void set17_run(Entity *e) {
     set17_stateTable[e->action](e);
 }
 
-// Set17 actor (module set17). Address -> name:
-//   0x020654dc set17_init (original name)
-
 extern const u8 set17_hitbox[]; // 0x02115abc
 
+// Sets up the hitbox, starts animation 7 and plays a sound.
 void set17_init(Entity *e) {
     u32 spriteWord;
     u8 nextAction;
@@ -35,9 +33,7 @@ void set17_init(Entity *e) {
     SoundReq(0x1d);
 }
 
-// Set17 actor (module set17). Address -> name:
-//   0x02065548 set17_move (original name)
-
+// Lights torches while animating; removed at the end of the animation.
 void set17_move(Entity *e) {
     UpdateAnimationSingleFrame(e);
     if (e->frame == 0) {

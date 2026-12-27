@@ -3,8 +3,8 @@
 #include "types.h"
 #include "knife/message/text_tokenizer.h"
 
-// Knife::Message::Text, 0x0208f9c8 to 0x0208fb00 (the convert function follows): clear, the string constructor, set,
-// readFirstCharacter, readFirstCharacterAndStep and getLength. A Text is {character encoding scheme, data, size in bytes}.
+// Knife::Message::Text, a string with its character encoding scheme (scheme, data, size in bytes): setting it up,
+// reading characters, counting them and converting to another encoding.
 
 extern "C" s32 Wstr_Length(const u16 *str); // wcslen (dsd name), returns the number of characters
 
@@ -18,10 +18,10 @@ void Text::clear(void) {
     size = 0;
 }
 
-// Text::Text(unsigned short const*) (0x0208f9dc): a UTF-16LE text, the size is the length in bytes
 }
 }
 
+// Constructs a UTF-16LE Text from a zero-terminated string; the size is its length in bytes. Returns self.
 Knife::Message::Text *Knife_Message_Text_Text(Knife::Message::Text *self, const u16 *str) {
     self->ces = (Knife::Message::ICharacterEncodingScheme *)cesObjectUtf16Le;
     self->data = str;
@@ -80,8 +80,8 @@ u32 Text::getLength(void) const {
     return ces->getLength(data, size);
 }
 
-// Text::convert(void*, unsigned long, ICharacterEncodingScheme const*) const (0x0208faf4): the number of bytes written
-// (or needed when out is NULL); 0 when the text or the destination scheme is missing
+// Converts the text to the encoding dstCes and returns the number of bytes written; 0 when the text or the scheme is
+// missing, or when out is NULL.
 u32 Text::convert(void *out, u32 outSize, const ICharacterEncodingScheme *dstCes) const {
     u32 total;
     u32 written;

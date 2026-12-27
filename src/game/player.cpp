@@ -16,8 +16,7 @@
 #include "engine/task_state.h"
 #include "engine/com_work.h"
 
-// Player: BindPlayer, BindPlayers, WarpPlayer, BeforePlayer, AfterPlayer, PlWorkReset, PlWorkClear, PlWorkColorReset,
-// PlWeaponFireCheck, PlayerTrans, PlLiftSync, PlWeaponSync, PlTelopRequest, PlStartPosSet, PlCheckMochiage.
+// Player bookkeeping (module player): binding, per-frame updates, work resets, carrying and weapon placement.
 
 // BindPlayer(playerNo) (0x02054788): puts one player into the bound state: sets the flag byte (bit 7), the three
 // bind-state bytes and byte 0x27, and gives the player entity the maximum invincibility (iframes 0xfe).
@@ -39,6 +38,7 @@ extern u32 plTelopRangeTable[]; // table of telop text ids; non-const on purpose
 extern const s8 *const liftOffsetTables[];
 extern const VoidFunc rankingStepTable[];
 
+// Binds every player and sets playersBound.
 void BindPlayers(void) {
     u8 i;
 
@@ -48,6 +48,7 @@ void BindPlayers(void) {
     frameCounter.playersBound = 1;
 }
 
+// Puts every player into action 0x14 for the warp out.
 void WarpPlayer(void) {
     u8 i;
 
@@ -57,9 +58,8 @@ void WarpPlayer(void) {
     }
 }
 
-// 0x02054894 BeforePlayer (original name, C linkage): drops the player's y offset into the entity and clears the
-// flag 0x200 of its status word.
-
+// Before a player moves: takes the drawing offset yOffset (added by PlayerTrans) off y again and clears it and status
+// bit 0x200.
 void BeforePlayer(Entity *e) {
     playerWork[e->type].statusFlags &= ~0x200;
     e->y.HALF.HI -= playerWork[e->type].yOffset;
@@ -119,6 +119,7 @@ void AfterPlayer(void) {
     RotateObjWork(1);
 }
 
+// Resets the stage state of all four players (cell history to -1) and clears plScratchBuffer.
 void PlWorkReset(void) {
     PlayerData *end;
     PlayerData *player;
@@ -190,6 +191,7 @@ void PlWorkClear(void) {
     playerWork[3].paletteBits.color = color3;
 }
 
+// Gives player i colour i.
 void PlWorkColorReset(void) {
     u8 i;
     PlayerData *end;
@@ -207,6 +209,8 @@ void PlWorkColorReset(void) {
     }
 }
 
+// When e was hit by attack kind 4 to 0x15 (not 0xc): marks both sides of the hit and creates set object 0x17, a short
+// flame, half way between them.
 void PlWeaponFireCheck(Entity *e) {
     s32 contact;
     Entity *target;
@@ -244,6 +248,8 @@ void PlWeaponFireCheck(Entity *e) {
     RegistObjWork(6, shot);
 }
 
+// Adds each player's yOffset to y and places what goes with the player: a carried player (heldObject 3 or 4) and the
+// weapon.
 void PlayerTrans(void) {
     s32 i;
 
@@ -311,6 +317,7 @@ void PlLiftSync(Entity *lift) {
     }
 }
 
+// Puts weapon at the position of e, with y one unit less when animationState is 0 and one more otherwise (draw order).
 void PlWeaponSync(Entity *e, Entity *weapon) {
     CopyPosition(weapon, e);
     if (e->animationState == 0) {
@@ -336,9 +343,7 @@ void PlTelopRequest(u16 target, u16 index) {
     telopRequest.params[2] = (u16)plTelopRangeTable[slot];
 }
 
-// 0x02054fe4 PlStartPosSet (original name, C linkage): places the entity at the start slot of its type;
-// gameState.startCells (data_0212c84c) holds the (x, y) cell of each of the 4 start slots.
-
+// Places the player at the start cell of its number (gameState.startCells).
 void PlStartPosSet(Entity *e) {
     e->x.HALF.HI = (gameState.startCells[e->type * 2] << 4) | 8;
     e->y.HALF.HI = (gameState.startCells[e->type * 2 + 1] << 4) | 8;
@@ -350,8 +355,8 @@ typedef struct MochiageMask {
 } MochiageMask;
 extern const MochiageMask mochiageMasks;
 
-// PlCheckMochiage (0x0205501c): returns FALSE when one of the two players stands in a lift-up position over the other.
-
+// Returns 0 when the map is in the way of one player lifting the other (mochiage): tests the collision under a and b,
+// widened toward the side a faces (for b the opposite one). Else 1.
 int PlCheckMochiage(Entity *a, Entity *b) {
     MochiageMask masks = mochiageMasks;
     Entity *pair[2];

@@ -6,6 +6,7 @@
 
 // Background map writers (module set_bg): character, palette and clear writes to cells of a 32-column map.
 
+// Fills w by h cells at (x, y) with consecutive characters (the next row is 32 characters on) and the palette.
 void set_bg_char_xywh(u8 *buf, s32 x, s32 y, s32 w, s32 h, u16 palette, u16 character) {
     BgTextCell *cells;
     s32 row;
@@ -31,6 +32,7 @@ void set_bg_char_8_8(u8 *buf, s32 x, s32 y, u16 palette, u16 charSize) {
     *(u16 *)(buf + offset) = (*(u16 *)(buf + offset) & ~0xf000) | (((u32)palette << 28) >> 16);
 }
 
+// Writes a 2 by 2 cell picture: characters charSize, +1, +32 and +33 with the palette.
 void set_bg_char_16_16(u8 *buf, s32 x, s32 y, u16 palette, u16 charSize) {
     s32 top = x + (y << 5);
     s32 bottom = x + ((y + 1) << 5);
@@ -58,6 +60,7 @@ void set_bg_NULL_xywh(u8 *buf, s32 x, s32 y, s32 w, s32 h) {
     }
 }
 
+// Sets the palette of w by h cells at (x, y).
 void set_bg_pal_xywh(u8 *buf, s32 x, s32 y, s32 w, s32 h, u16 palette) {
     BgTextCell *cells = (BgTextCell *)buf;
     for (s32 row = 0; row < h; ++row) {
@@ -67,6 +70,7 @@ void set_bg_pal_xywh(u8 *buf, s32 x, s32 y, s32 w, s32 h, u16 palette) {
     }
 }
 
+// Clears 2 by 2 cells.
 void set_bg_NULL_16_16(u8 *buf, s32 x, s32 y) {
     s32 top = x + (y << 5);
     s32 bottom = x + ((y + 1) << 5);
@@ -78,6 +82,7 @@ void set_bg_NULL_16_16(u8 *buf, s32 x, s32 y) {
     second[1] = 0;
 }
 
+// Fills 2 by 2 cells with the same character and palette.
 void set_bg_NULL_16_16_pal_chr(u8 *buf, s32 x, s32 y, u16 palette, u16 charSize) {
     s32 top = x + (y << 5);
     s32 bottom = x + ((y + 1) << 5);
@@ -97,6 +102,7 @@ void set_bg_NULL_16_16_pal_chr(u8 *buf, s32 x, s32 y, u16 palette, u16 charSize)
     b[1].palette = palette;
 }
 
+// Writes a picture one cell wide and two high: characters charSize and charSize + 32.
 void set_bg_char_8_16(u8 *buf, s32 x, s32 y, u16 palette, u16 charSize) {
     s32 top = x + (y << 5);
     BgTextCell *first = (BgTextCell *)(buf + (top << 1));

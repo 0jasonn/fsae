@@ -24,13 +24,13 @@ s32 Wstr_Snprintf(u16 *dst, u32 size, const u16 *fmt, ...) {
     return Wstr_VSnprintf(dst, size, fmt, (u8 *)(((u32)&fmt) & ~3) + 4);
 }
 
-// Wstr_VSnprintf(dst, size, fmt, args) (0x0200a34c): formats fmt with args into dst (halfwords) through WstrBuf_Write.
-// Returns the length when the text fits, -1 when it was cut, and a negative formatter result unchanged.
 typedef struct WstrFormatCtx {
     u32 unk_00;
     WstrBuf buf;
 } WstrFormatCtx;
 
+// Formats fmt with args into dst, a buffer of size halfwords, and terminates it. Returns the length when the text fits,
+// -1 when it was cut and a negative formatter result unchanged.
 s32 Wstr_VSnprintf(u16 *dst, u32 size, const u16 *fmt, void *args) {
     WstrFormatCtx ctx;
     s32 length;

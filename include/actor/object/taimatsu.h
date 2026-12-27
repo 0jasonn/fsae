@@ -3,7 +3,7 @@
 
 #include "engine/objwork.h"
 #include "actor/object/setcommon.h"
-#include "game/frame_load.h" // data_0213492c: (x, y) u16 pair per area
+#include "game/frame_load.h" // areaOrigins: (x, y) u16 pair per area
 
 // Taimatsu (torch puzzle) actor tables. (Provisional names.)
 extern const EntityFunc taimatsu00_actions[]; // taimatsu00_actions, indexed by e->action

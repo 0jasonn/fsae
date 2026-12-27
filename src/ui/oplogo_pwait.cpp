@@ -10,13 +10,13 @@
 #include "actor/object/kenhikari.h"
 #include "engine/objaffine.h"
 
-// Opening logo objects (you, button, prompt, light): you_move, oplogo_you_flash, oplogo_button, button_init,
-// button_move, oplogo_pwait, oplogo_fadeOff, oplogo_info, oplogo_kentama, oplogo_kenhikari, kenhikari_init,
-// kenhikari_move.
+// Opening logo objects: the "you" object, the button, the press prompt, the information layer and the sword lights.
 
 // Opening logo "you" and button objects, 0x02068494 to 0x020686a0 + 0x74 (you_move .. button_move).
 extern EntityFunc oplogo_buttonTable[];
 
+// Moves the object along an arc about its table position, slowly then fast, then starts its flash action; subtimer
+// times two screen fades.
 void you_move(Entity *e) {
     u16 counter;
     s32 sine;
@@ -58,6 +58,7 @@ void you_move(Entity *e) {
     e->subtimer++;
 }
 
+// Animates the object for timer frames, then removes it.
 void oplogo_you_flash(Entity *e) {
     UpdateAnimationSingleFrame(e);
     if (--e->timer != 0) {
@@ -66,10 +67,12 @@ void oplogo_you_flash(Entity *e) {
     PutObjWork(e);
 }
 
+// Runs the handler of the current action of the button sprite.
 void oplogo_button(Entity *e) {
     oplogo_buttonTable[e->action](e);
 }
 
+// Sets up the button sprite near the bottom of the screen.
 void button_init(Entity *e) {
     u8 action = e->action;
     e->action = action + 1;
@@ -85,6 +88,7 @@ void button_init(Entity *e) {
     InitAnimationForceUpdate(e, 0);
 }
 
+// Shows the button sprite only to player 0, at demo sub step 4 while bit 7 of effectState.progress is set.
 void button_move(Entity *e) {
     u8 value;
     if (localPlayerIndex == 0) {
@@ -127,10 +131,12 @@ void oplogo_pwait(Entity *e) {
     }
 }
 
+// Keeps the object hidden.
 void oplogo_fadeOff(Entity *e) {
     e->spriteSettings.draw = 0;
 }
 
+// Scrolls BG 0 in steps of 8 pixels: up to -0x90 at demo sub step 4, otherwise back to -0xc0.
 void oplogo_info(Entity *e) {
     s16 offset = displayState.bg[0].scrollY;
     e->action = 1;
@@ -171,6 +177,7 @@ void oplogo_kentama(Entity *e) {
 
 extern EntityFunc oplogo_kenhikariTable[];
 
+// Runs the handler of the current action of a sword light (kenhikari).
 void oplogo_kenhikari(Entity *e) {
     oplogo_kenhikariTable[e->action](e);
 }

@@ -5,9 +5,8 @@
 #include "types.h"
 #include "knife/message/texttokenize.h"
 
-// Number formatting of the messages. Address -> name:
-//   0x0208fd50 localizeValue, 0x0208fea4 getGrammaticalNumber, 0x0208ff18 the group separator of a language and value,
-//   0x0208ffb4 the digits per group, always 3
+// Number formatting of the messages: a number as text with the digit grouping of the language, and the choice between
+// singular and plural.
 
 using namespace Knife::Message;
 

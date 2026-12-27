@@ -1,16 +1,16 @@
 #include "engine/functions.h"
-// Functions in this file:
-//   BgmSet -> BgmSet
-//   GameState_SetTrackVariant -> GameState_SetTrackVariant
 #include "engine/player.h"
 #include "global.h"
 #include "game/frame_load.h"
+
+// The stage music and the theme number.
 
 extern const u32 bgmGameModeTracks[];
 extern const u32 bgmSpecialTracks[];
 extern const u32 bgmVariantTracks[];
 
-
+// Picks the track for the stage, floor and mode (with their own tracks for the rupee bonus and a pinch) and starts it
+// when it differs. Keeps the music while the stage is being cleared, when periodicFlag is set and during track 0x1a1.
 void BgmSet(void) {
     u32 trackId;
     u16 current;
@@ -51,6 +51,7 @@ void BgmSet(void) {
     SoundReq(trackId);
 }
 
+// Sets themeNo from the room number of the floor in stages 5 and up, else 0.
 void GameState_SetTrackVariant(void) {
     u8 key;
     gameState.themeNo = 0;

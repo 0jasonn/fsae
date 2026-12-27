@@ -2,8 +2,7 @@
 #include "global.h"
 #include "actor/object/set43.h"
 
-// 0x0206cea0 switchcheck (original name): tests the actor's type bits against em12_typeMasks of its area; the byte
-// at 0x72 selects whether all bits set or not all bits set counts as a hit.
+// The switch test of the set actors.
 
 typedef struct Vars_Switch {
     /* 00 */ u8 unk_00[0x60];
@@ -12,6 +11,8 @@ typedef struct Vars_Switch {
     /* 72 */ u8 inverted;
 } Vars_Switch;
 
+// Tells whether the actor's switch is on: all its type bits are set in the area mask, or, when inverted, not all of
+// them.
 int switchcheck(Entity *e) {
     if (VARS(Vars_Switch, e)->inverted) {
         if (VARS(Vars_Switch, e)->typeBits != (VARS(Vars_Switch, e)->typeBits & em12_typeMasks[e->areaIndex])) {

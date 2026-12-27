@@ -5,7 +5,7 @@
 #include "actor/object/tama11_2.h"
 #include "engine/frame_counter.h"
 
-// Tama11 family (module tama11).
+// Actor tama11: a flying shot with several types that can be thrown back at its parent.
 
 // Entity sprite settings word (0x1c)
 #define SPRITE_WORD(e) (*(u32 *)&(e)->spriteSettings)

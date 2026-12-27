@@ -3,7 +3,7 @@
 #include "global.h"
 #include "actor/object/object_handlers.h"
 
-// Tama06 family (module tama06): the pieces around the parent actor.
+// Actor tama06: the thrown piece that circles and lashes out from its parent, and the three pieces that link the two.
 
 // Tama06, 0x0207ead4. Removes the actor when its parent is dead; otherwise runs the state of its type, copies the
 // parent's layer and sprite priority bits, and sets the sprite flag depending on the child and the frame counter.
@@ -82,8 +82,8 @@ void tama06_init(Entity *e) {
     InitAnimationForceUpdate(e, 0);
 }
 
-// tama06_move, 0x0207ecfc. While the parent's subtimer is odd and the direction matches the parent's animation it
-// turns the piece toward the parent's position with speed 0x700; otherwise it only steps the direction back.
+// Circles the parent. Starts the attack (action 2) when bit 0 of the parent's subtimer is set and the piece is on the
+// matching side.
 void tama06_move(Entity *e) {
     Entity *parent;
     parent = e->parent;
@@ -213,8 +213,8 @@ void tama06_wait(Entity *e) {
     e->statusFlags = e->statusFlags | 0x80;
 }
 
-// 0x0207f0cc tama06_rlarge (original name): turns the piece around its parent for 0x80 frames, then returns to action 1.
-
+// Circles the parent on a growing radius (rlarge: rotate large) until the timer reaches 0x80, then goes back to action
+// 1 and clears the parent's subtimer.
 void tama06_rlarge(Entity *e) {
     type0PosSetR(e, e->timer >> 3);
     e->direction = (e->direction - 1) & 0x1f;
@@ -319,8 +319,8 @@ void type0WaitPosSet(Entity *e) {
     e->y.HALF.HI = e->parent->y.HALF.HI + tama06_waitOffsets[e->parent->animationState * 2 + 1];
 }
 
-// type0AttackPosSet, 0x0207f434. Moves the piece by how far the parent moved since the last call, then saves the
-// parent's position.
+// Moves the piece along with the parent since the last call (both differences are added to x) and saves the parent's
+// position.
 void type0AttackPosSet(Entity *e) {
     e->x.HALF.HI = e->x.HALF.HI + (s16)(e->parent->x.HALF.HI - (u16)VARS(Vars_Tama06Move, e)->targetX);
     e->x.HALF.HI = e->x.HALF.HI + (s16)(e->parent->y.HALF.HI - (u16)VARS(Vars_Tama06Move, e)->targetY);

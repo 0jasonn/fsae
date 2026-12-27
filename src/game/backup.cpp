@@ -28,6 +28,7 @@ extern const char saveBackupWritePath[];
 s32 Knife_checkFileSpace(s32 fileSize, const char *path);
 s32 NAND_CreateDirectory(const char *path);
 
+// Returns the checksum of size bytes: the sum of each halfword XORed with the number of bytes left.
 u16 CalcChecksum(const u16 *data, s32 size) {
     u32 sum = 0;
 
@@ -40,22 +41,27 @@ u16 CalcChecksum(const u16 *data, s32 size) {
     return (u16)sum;
 }
 
+// Writes the save data of game slot `slot` (entry slot | 4 of the save table).
 s32 Knife_writeMediaFlagged(u8 slot, const u32 *data) {
     return Knife_WriteToMedia((u8)(slot | 4), data);
 }
 
+// Reads the save data of game slot `slot` (entry slot | 4 of the save table).
 s32 Knife_readMediaFlagged(u8 slot, u32 *data) {
     return ReadFromMedia((u8)(slot | 4), data);
 }
 
+// Writes the system block (entry 7, multiSioSelect) to the media; data is not used.
 s32 Knife_writeHeaderBlock(const u32 *data) {
     return Knife_WriteToMedia(7, data);
 }
 
+// Reads the system block (entry 7) into data and returns the load result.
 s8 ReadCartInfo(u32 *data) {
     return (s8)ReadFromMedia(7, data);
 }
 
+// Marks game slot `slot` as deleted and saves the buffer to the media.
 void DeleteSaveFile(u8 slot) {
     const SaveEepInfo *info = getEepInfo((u8)(slot | 4));
 
@@ -63,6 +69,8 @@ void DeleteSaveFile(u8 slot) {
     Knife_mediaWrite();
 }
 
+// Loads the save at start: the first save file, else the second (then written back), and creates the initial save when
+// there is no file. Returns FALSE when that fails.
 BOOL BackupMediaInitialize(void) {
     const SaveEepInfo *info;
     s32 status;
@@ -182,6 +190,7 @@ typedef struct SaveHeaderWords {
     u32 magic;
 } SaveHeaderWords;
 
+// Tells whether a save header fits its data: the two check words and the magic "S4FT".
 s32 isAccordData(_SAVEHEADER *header, const u32 *data, s32 size) {
     SaveHeaderWords *words = (SaveHeaderWords *)header;
     u16 sum = CalcChecksum((const u16 *)&words->magic, 4) + CalcChecksum((const u16 *)data, size);
@@ -192,6 +201,7 @@ s32 isAccordData(_SAVEHEADER *header, const u32 *data, s32 size) {
     return 1;
 }
 
+// Classifies a save header: 2 for saved data ("S4FT"), 1 for a deleted or new one ("DelF", "INIT"), 0 for a broken one.
 s32 checkFatData(_SAVEHEADER *header) {
     SaveHeaderWords *words = (SaveHeaderWords *)header;
 
@@ -238,6 +248,8 @@ s32 Knife_mediaVerify(u16 slot, const u32 *data, s32 size) {
     return 0;
 }
 
+// Reads the header at byte offset `slot` of the save buffer; returns 0 for saved data, 8 for a deleted or new slot, 6
+// for a broken header.
 s32 Knife_fatRead(u16 slot, _SAVEHEADER *header) {
     s32 result;
 
@@ -254,6 +266,8 @@ s32 Knife_fatRead(u16 slot, _SAVEHEADER *header) {
     return result;
 }
 
+// Reads save file 1 or 2 into the save buffer unless it is already there. Does nothing when the boot type is not NAND
+// (3).
 u32 Knife_loadSaveFile(u32 slot) {
     const char *path;
     Knife::PowerManager *manager;
@@ -280,6 +294,7 @@ u32 Knife_loadSaveFile(u32 slot) {
     return result;
 }
 
+// Copies size bytes from byte offset index of the save buffer, eight at a time.
 void readFromSaveBuffer(u32 *buffer, u16 index, s32 size) {
     size /= 8;
     index >>= 3;
@@ -295,6 +310,8 @@ void readFromSaveBuffer(u32 *buffer, u16 index, s32 size) {
     } while (size-- > 0);
 }
 
+// Writes the save buffer to both save files on NAND; returns 0, or an error code when there is no room or writing
+// fails.
 s32 Knife_mediaWrite(void) {
     Knife::PowerManager *manager;
     u32 bootType;
@@ -377,6 +394,7 @@ s32 Knife_WriteToMedia(u8 slot, const u32 *data) {
     return result;
 }
 
+// Writes the initial header of game slot `slot` into the save buffer; does nothing when bit 6 or 7 of slot is set.
 void Knife_InitialSaveFile(u8 slot) {
     const u8 *name = initialSaveHeader;
     const SaveEepInfo *info;
@@ -404,8 +422,8 @@ void writeToSaveBuffer(const void *buffer, u16 value, s32 size) {
     } while (size-- > 0);
 }
 
-// Knife_InitialSaveFileALL (0x02056a28): writes the names of the save files of slots 6, 5 and 4, the default data of
-// slot 3 and the header and data of slot 7, then returns the result of the media write.
+// Sets up a new save: the initial header of slots 6, 5 and 4, the signature text of slot 3 and the default system block
+// (slot 7), then returns the result of the media write.
 s32 Knife_InitialSaveFileALL(void) {
     const SaveEepInfo *info;
     u32 magic;
@@ -433,6 +451,7 @@ s32 Knife_InitialSaveFileALL(void) {
     return Knife_mediaWrite();
 }
 
+// Creates the directory of the path; true when it was created or already exists.
 s32 NAND_CreateDirectory(const char *path) {
     if (FS_CreateDirectoryAuto(path, 3) != 0) {
         return 1;
@@ -469,6 +488,7 @@ s32 NAND_SaveFile(const char *path, void *buffer, u32 size) {
     return 0;
 }
 
+// Reads the whole file at path into buffer and notes its length; returns 0 or the archive result code.
 s32 Knife_readSaveFile(void *buffer, const char *path) {
     FSFile file;
     s32 opened;
@@ -524,6 +544,7 @@ mismatch:
     return 1;
 }
 
+// Writes four halfwords to block `index` (8 bytes each) of the save buffer.
 void ProgramSaveBufferDwordEx(u16 index, u16 *data) {
     u16 base = index * 4;
     u32 i;
@@ -533,6 +554,7 @@ void ProgramSaveBufferDwordEx(u16 index, u16 *data) {
     }
 }
 
+// Returns 0 when there is room for a file of fileSize bytes at path, 7 when not, 10 when the archive cannot be queried.
 s32 Knife_checkFileSpace(s32 fileSize, const char *path) {
     FSArchiveResource resource;
 
@@ -545,6 +567,7 @@ s32 Knife_checkFileSpace(s32 fileSize, const char *path) {
     return 7;
 }
 
+// Turns a file system result into the save code's result: 0 for success, 3 for 14, 4 for 10, 1 for any other error.
 s32 FSResultToKnifeFsResult(s32 result) {
     switch (result) {
     case 0:
@@ -570,6 +593,7 @@ s32 FSResultToKnifeFsResult(s32 result) {
     return 1;
 }
 
+// Returns saveLoadState (the state of the save loading, not the buffer itself).
 void *Knife_getSaveBuffer(void) {
     return saveLoadState;
 }

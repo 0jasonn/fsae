@@ -8,9 +8,7 @@
 #include "actor/object/kabuto.h"
 #include "actor/object/sword_hiddenwall.h"
 
-// sword.cpp: 0x0207af58 .. 0x0207bc48, 7 functions. Address -> name:
-//   0x0207af58 Sword, 0x0207af94 sword_init, 0x0207b190 sword_move, 0x0207b400 kabutowari, 0x0207b560 sword_plsync,
-//   0x0207b868 isHiddenBombWall, 0x0207b908 swordEvent
+// Actor sword: a player's sword and its hit box, its swing and jump attack, and what the blade does to the cells.
 
 // Sword, 0x0207af58. Sword actor: runs the action of the current state while objActionsFrozen is zero, then the
 // common update.
@@ -64,9 +62,8 @@ void sword_init(Entity *e) {
     }
 }
 
-// Sword actor (module sword). Address -> name:
-//   0x0207b190 sword_move (original name): per-frame update of the sword: removal, hit sounds, wave spawn
-
+// Per-frame update of the sword: removed when the item use ends, else follows the owner, checks the cells and, with a
+// power-up, leaves an effect behind the blade.
 void sword_move(Entity *e) {
     Entity *owner = playerWork[e->type].entity;
 
@@ -134,6 +131,8 @@ void sword_move(Entity *e) {
     }
 }
 
+// Updates the sword during the jump attack (kabutowari: helmet splitter): removed when the attack ends; the blade acts
+// on frames with bit 3 set.
 void kabutowari(Entity *e) {
     Entity *other;
 
@@ -188,6 +187,8 @@ clear_c3:
 extern const s8 sword_clashOffsets[];
 extern const s8 sword_hitboxRects[];
 
+// Matches the sword to the owner's frame and facing: passes damage on to the player, handles what the blade hit and
+// moves the hit box.
 void sword_plsync(Entity *e, Entity *other) {
     u16 idx;
     e->frameIndex = other->frameIndex - 0x25;

@@ -6,14 +6,7 @@
 #include "actor/object/setwork.h"
 #include "game/marker.h"
 
-// takara.cpp: 0x0207bcd4 .. 0x0207c228, 12 functions. Address -> name:
-//   0x0207bcd4 takara_resetFlags, 0x0207bd00 TakaraOpen, 0x0207bde0 set_takara2, 0x0207bff8 takara_setFromWork,
-//   0x0207c014 takara_spawnRandom, 0x0207c040 takara_setWithFlag, 0x0207c0c8 takara_nop,
-//   0x0207c0cc takara_spawnRandom2, 0x0207c0f8 takara_setWithFlagB, 0x0207c180 takara_spawnChance,
-//   0x0207c1e0 takara_setKind15, 0x0207c1fc GetRandomTakara
-
-// Treasure chest module. Address -> name (dsd names without an original name):
-//   0x0207bcd4 takara_resetFlags
+// Treasure chests (takara): opening a chest and choosing and creating what comes out of it.
 
 // takara_resetFlags, 0x0207bcd4. Clears the opened-chest flags and the 0x80-byte chest table.
 void takara_resetFlags(void) {
@@ -54,9 +47,9 @@ extern const u8 takara_kind11Record[4];   // record of kind 0x11 (first choice)
 extern const u8 takara_kind11AltRecord[4];   // record of kind 0x11 (second choice)
 void haneSet(Entity *e);
 
-// set_takara2 (0x0207bde0): places the chest of the given kind at the cell encoded in value (row in bits 6-11, column
-// in bits 0-5). Kind 0x0e is a hane-set object, 0x0f the single special chest, 0x11 picks one of two records at random;
-// every other kind spawns the set work of its record.
+// Makes the treasure of the given kind come out at the cell encoded in value (column in bits 0-5, row in bits 6-11).
+// Kind 0x0e uses haneSet, 0x0f is the single special object, 0x11 picks one of two records at random, other kinds
+// create the set actor of their record.
 void set_takara2(u8 kind, u16 value, Entity *e) {
     const u8 *record = takara_kindRecords[kind];
     Entity *obj;
@@ -121,9 +114,6 @@ void set_takara2(u8 kind, u16 value, Entity *e) {
     ResolveCollisionLayer(obj);
 }
 
-// Treasure chest module. Address -> name (dsd names without an original name):
-//   0x0207bff8 takara_setFromWork, 0x0207c014 takara_spawnRandom
-
 // takara_setFromWork, 0x0207bff8. Calls set_takara2 with the kind stored in the first work's byte 3.
 void takara_setFromWork(Entity *work, Entity *target, u16 value) {
     set_takara2(((u8 *)work)[3], value, target);
@@ -135,11 +125,9 @@ void takara_spawnRandom(int unused, Entity *e, u16 value) {
     set_takara2(kind, value, e);
 }
 
-// Treasure chest module, flagged spawn (first random table). Address -> name (dsd name without an original name):
-//   0x0207c040 takara_setWithFlag
-// A chest whose flag bit (table entry byte 2, bits 5-7, minus one) is set in gameState.keyPartFlags
-// becomes kind 0x10 and the bit is cleared; otherwise a random kind is picked from the table.
-// Needs #pragma opt_propagation off (found by bf.py): without it the shift operands of 1 << bit come out swapped.
+// A chest whose flag bit (table entry byte 2, bits 5-7, minus one) is set in gameState.keyPartFlags gives kind 0x10 and
+// clears the bit; otherwise a random kind from the table. opt_propagation is off: with it the shift operands of 1 <<
+// bit come out swapped.
 #pragma opt_propagation off
 void takara_setWithFlag(TakaraEntry *entry, Entity *e, u16 value) {
     u8 bit = (entry->handlerIndex >> 5 & 7) - 1;
@@ -154,9 +142,6 @@ void takara_setWithFlag(TakaraEntry *entry, Entity *e, u16 value) {
     }
 }
 
-// Treasure chest module. Address -> name (dsd names without an original name):
-//   0x0207c0c8 takara_nop, 0x0207c0cc takara_spawnRandom2
-
 // takara_nop, 0x0207c0c8. Does nothing (placeholder action).
 void takara_nop(void) {
 }
@@ -167,11 +152,7 @@ void takara_spawnRandom2(int unused, Entity *e, u16 value) {
     set_takara2(kind, value, e);
 }
 
-// Treasure chest module, flagged spawn (second random table). Address -> name (dsd name without an original name):
-//   0x0207c0f8 takara_setWithFlagB
-// A chest whose flag bit (table entry byte 2, bits 5-7, minus one) is set in gameState.keyPartFlags
-// becomes kind 0x10 and the bit is cleared; otherwise a random kind is picked from the table.
-// Needs #pragma opt_propagation off (found by bf.py): without it the shift operands of 1 << bit come out swapped.
+// Like takara_setWithFlag, with the second random table (same pragma for the same reason).
 #pragma opt_propagation off
 void takara_setWithFlagB(TakaraEntry *entry, Entity *e, u16 value) {
     u8 bit = (entry->handlerIndex >> 5 & 7) - 1;
@@ -185,9 +166,6 @@ void takara_setWithFlagB(TakaraEntry *entry, Entity *e, u16 value) {
         set_takara2(kind, value, e);
     }
 }
-
-// Treasure chest module. Address -> name (dsd names without an original name):
-//   0x0207c180 takara_spawnChance, 0x0207c1e0 takara_setKind15
 
 // takara_spawnChance, 0x0207c180. Opens the kind 0x0f chest with a random chance while markerTarget is zero;
 // otherwise picks a random kind.

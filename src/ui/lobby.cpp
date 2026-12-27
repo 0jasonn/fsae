@@ -539,10 +539,10 @@ s32 getReciveParam(s32 index) {
     return (screenFlags.work->status[0].floatValue >> shift.v[index]) & 0xf;
 }
 
-// updateRecvChild() (0x020b23fc): on a child, takes the panel modes, the owners of the colour slots, the confirmations
-// and two lobby flags from the upper half of the word that the parent sends for each player. The function returns s32
-// but has no return statement: that keeps r0 free in its loops
 static inline u16 recvWord(SubtaskStatusWork **w, int i) { return (u16)((*w)->status[i].floatValue >> 16); }
+// On a child, takes the panel modes, the owners of the colour slots, the confirmations and two lobby flags from the
+// upper half of the word that the parent sends for each player. Returns s32 but has no return statement, which keeps r0
+// free in its loops.
 s32 updateRecvChild(void) {
     S32Table4 slotShift = lobbyColorOwnerShift;
     u32 i;
@@ -614,6 +614,7 @@ BOOL isFinishedColorChoiceAllPlayers(void) {
 }
 
 static inline s32 playerCount(const LobbyState *lobby) { return (s8)lobby->playerCount; }
+// TRUE when there are at least two players and every one of them has confirmed a colour.
 BOOL isFinishedColorConfirmAllPlayers(void) {
     u32 i;
     LobbyState *lobby = lobbyState;
@@ -830,6 +831,8 @@ void leaveLobby(void) {
 
 #define OBJ(index) (&lobbyState->objects[index])
 
+// Lobby step where players join: slides the panels in, handles the quit dialogs, lets the parent start the game with
+// more than one player, keeps the advertised game info up to date and starts the save data exchange. Returns 0.
 s32 update_recruits_friends(void) {
     void *manager = Knife_Comm_WirelessManager_getInstance();
     s32 state = ((Knife::Comm::WirelessManager *)manager)->getState();
@@ -1007,6 +1010,8 @@ s32 update_recruits_friends(void) {
     } \
 } while (0)
 
+// Lobby step of the colour choice: slides the panels in, then left and right move the colour and A picks it (a child
+// sends the choice to the parent); in single player, B goes back to the file select. Returns 0.
 s32 update_color_choice(void) {
     s32 done = 0;
     s32 one = 1;
@@ -1110,6 +1115,7 @@ s32 update_color_choice(void) {
 #undef CHANGE_COLOR
 #undef OBJ
 
+// Waits for the answer to a colour request: 1 accepts it (phase 4), 2 refuses it (back to phase 1). Returns 0.
 extern "C" s32 update_colno_req_wait(void) {
     s32 received = getReciveParam(lobbyState->localPlayerIndex) & 3;
     if (received == 1) {
@@ -1129,6 +1135,7 @@ extern "C" s32 update_colno_req_wait(void) {
     return 0;
 }
 
+// Waits until the parent accepts that a colour is given back, then returns to phase 1. Returns 0.
 s32 update_colcancel_req_wait(void) {
     if ((getReciveParam(lobbyState->localPlayerIndex) & 3) == 1) {
         lobbyState->phase = 1;
@@ -1313,6 +1320,7 @@ static inline LobbyState *currentLobby(void) {
     return lobbyState;
 }
 
+// In wireless play, reloads the two panel screens, clears the areas of the four player panels and sends the screens.
 void subtask_draw_status_clear(void) {
     if (!KnifeApp_isWirelessMode(KnifeApp_getInstance())) return;
     LobbyState *lobby = currentLobby();
@@ -1363,6 +1371,8 @@ static inline u8 LinkObjectIndex(const SubtaskStatusDrawArgs *args, s32 i) {
     return args->playerFlag[i] ? args->playerColor[i] + 14 : args->playerColor[i] + 18;
 }
 
+// Draws the player panels (four in wireless play, two otherwise) as args says: save status or colour choice, the arrows
+// and link pictures and the marker of the local player, then sends the screens.
 void subtask_draw_status(const SubtaskStatusDrawArgs *args) {
     MIi_CpuCopyFast((u8 *)screenResources.bg[1].info.scrChunk->rawData, lobbyState->bg1ScreenBuffer, 0x600);
     MIi_CpuCopyFast((u8 *)screenResources.bg[2].info.scrChunk->rawData, lobbyState->bg2ScreenBuffer, 0x600);
@@ -1584,6 +1594,7 @@ s32 lobby_selection_dialogUpdate(void) {
 }
 
 #define OBJECTS (lobbyState->objects)
+// Draws the link picture of colour value (object 0x17 + value) at its fixed position.
 void displink(s32 value) {
     UIPos2 pos = lobbyLinkIconPos;
     u8 index = value + 0x17;

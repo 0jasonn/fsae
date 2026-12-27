@@ -134,6 +134,8 @@ BOOL area_check(u8 area) {
     return 0;
 }
 
+// Sets up a group of spawn slots from the encounter table around the player; gives up when too many of that enemy
+// exist.
 void encnt_setinit(void) {
     u8 index;
     int retry;
@@ -176,6 +178,7 @@ void encnt_setinit(void) {
     encntState.timer = encntState.timerReload;
 }
 
+// Moves the spawn slots with the handler of the group's kind until the timer ends, then goes on to the next state.
 void encnt_getpos(void) {
     if (encntSharedState[0] == 0) {
         nextset();
@@ -245,6 +248,7 @@ void housha1(EncntEntry *e, u16 index) {
     e->y = (e->y + ((trigTable[e->angle * 4 + 0x40] << 4) >> 8)) & 0x3ff;
 }
 
+// Spawn kind without a path: puts the slot at (0, 0) and ends the movement in this frame.
 void nopos(EncntEntry *e, u16 index) {
     e->x = 0;
     e->y = 0;
@@ -293,6 +297,7 @@ void plbackatt(EncntEntry *e, u16 index) {
     }
 }
 
+// Like plbackatt, for a slot that starts in front of the player.
 void plfrontatt(EncntEntry *e, u16 index) {
     if (e->initialised == 0) {
         plfrontinit(e, index);

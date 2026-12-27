@@ -19,8 +19,7 @@
 // Cockpit (HUD): CockpitInit, CockpitUpdate, CockpitOff, CockpitOn, CockpitRequestRedraw, CockpitScreenSwap,
 // CockpitRecovery, cockpit_load, cockpit_obj_set.
 
-// CockpitInit() (0x020264f4): clears the HUD block, activates it, starts the Knife HUD manager and sets up the two tile
-// objects (their size, mode, tile number and palette) before the first CockpitUpdate.
+// Clears the cockpit state, turns it on, sets the control value of BG0 and marks both pages to be cleared.
 void CockpitInit(void) {
     KnifeApp *app;
 
@@ -80,8 +79,6 @@ void CockpitOff(void) {
     cockpitState.clearMask = 3;
 }
 
-// Cockpit (HUD), fourteenth unit: CockpitOn (0x02026720).
-
 // Turns the cockpit on: loads the background set, updates the screen and copies the page to the bg buffer.
 void CockpitOn(void) {
     cockpitState.mode = 1;
@@ -97,8 +94,6 @@ void CockpitOn(void) {
 void CockpitRequestRedraw(void) {
     cockpitState.redraw = 1;
 }
-
-// Cockpit (HUD), fifteenth unit: CockpitScreenSwap (0x02026788).
 
 // Swaps the screen page of the cockpit when it was requested.
 void CockpitScreenSwap(void) {
@@ -137,7 +132,7 @@ void cockpit_load(void) {
     MIi_CpuCopyFast(hudTileMap[0], hudTileMap[1], 0x800);
 }
 
-// Sets the same two-bit setting in both HUD tile objects (cockpitObj, see CockpitInit in cockpit_11.cpp).
+// Sets the same affine mode for both HUD tile objects (cockpitObj).
 void cockpit_obj_set(u8 index) {
     cockpitObj.entries[1].affineMode = index;
     cockpitObj.entries[0].affineMode = cockpitObj.entries[1].affineMode;

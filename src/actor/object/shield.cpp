@@ -3,9 +3,10 @@
 #include "global.h"
 #include "actor/object/shield.h"
 
-// Shield actor (module shield). Address -> name:
-//   0x02076cd4 shieldMove (original name): follows its owner, takes over the damage fields and copies the owner animation
+// Actor shield: a player's shield and its hit box.
 
+// Follows the owner: hands damage on to the player, sets the hit box when the shield is raised, sounds on a block and
+// copies the owner's frame. Removed when the shield is lowered.
 void shieldMove(Entity *e) {
     Vars_Shield *v = VARS(Vars_Shield, e);
     Entity *owner = playerWork[e->type].entity;

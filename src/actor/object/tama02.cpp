@@ -5,22 +5,19 @@
 #include "engine/sound/sound_api.h"
 #include "engine/player.h"
 
-// tama02.cpp: 0x0207e0b4 .. 0x0207e5c0, 5 functions. Address -> name:
-//   0x0207e0b4 Tama02, 0x0207e15c tama02_init, 0x0207e220 tama02_move, 0x0207e51c tama02_tobashi,
-//   0x0207e560 tobashiInit
-
+// Actor tama02: holds a partner (a player or a kind 8 object), whirls it around its child and throws it off.
 
 #define PARTNER(e) (VARS(Vars_Tama02, e)->partner)
 
 // Word at offset 4 of the partner: nonzero while the partner is attached (guess).
 #define PARTNER_LINK(partner) (((u32 *)(partner))[1])
 
-// Tama02 (0x0207e0b4): runs the action. While alive and attached it follows its partner; otherwise it releases the
-// partner (an object of kind 1 gets its timer reset, a kind 8 id 4 object its low flags cleared) and is removed.
 extern "C" {
 void Tama02(Entity *e);
 }
 
+// Runs the handler of the current action and keeps the partner with it. When its health or the partner is gone, lets
+// the partner go and removes itself.
 void Tama02(Entity *e) {
     tama02_actions[e->action](e);
     if (e->health == 0 || PARTNER_LINK(PARTNER(e)) == 0) {
@@ -38,9 +35,6 @@ void Tama02(Entity *e) {
         ObjPosCopy(e, PARTNER(e));
     }
 }
-
-// tama02 family, address -> name (original names from symbols.txt):
-//   0x0207e15c tama02_init, 0x0207e220 tama02_move
 
 // tama02_init, 0x0207e15c. Starts the actor on its partner: sets the timer and the facing, copies the partner's
 // hitbox, and gives a player partner the state used while it is carried.
@@ -69,6 +63,8 @@ void tama02_init(Entity *e) {
 extern const s16 trigTable[];
 extern const u16 tama02_swingRadii[];
 
+// Whirls the partner around the child. Either it rises until it is thrown off (a player drops rupees now and then), or
+// the player loses hearts until time, helped by pressing keys, frees them.
 void tama02_move(Entity *e) {
     if (VARS(Vars_Tama02, e)->partner->objKind == 1) {
         if (func_020860dc(VARS(Vars_Tama02, e)->partner) == 0) {
@@ -132,11 +128,8 @@ void tama02_move(Entity *e) {
     }
 }
 
-// tama02 family, address -> name (original names from symbols.txt):
-//   0x0207e51c tama02_tobashi, 0x0207e560 tobashiInit
-
-// tama02_tobashi, 0x0207e51c. Clears the health and gives the partner invincibility frames when the sideways move
-// ends without a collision; otherwise it returns early.
+// Flies (tobashi: sending flying) until it lands, then clears the health and puts the partner there with invincibility
+// frames.
 void tama02_tobashi(Entity *e) {
     func_0208b644(e);
     if (UpdateGravity(e, 0x2800) != 0) {

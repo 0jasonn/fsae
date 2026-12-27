@@ -9,8 +9,8 @@
 #include "knife/message/texttags.h"
 #include "knife/message/value_token.h"
 
-// Knife::Message::TextTokenizer (0x0208e3a0 to 0x0208f394): ctor, dtors, initialize and finalize, the tokenize
-// overloads, the tag handlers, duplicateText and cleanupTokens. KMsgFileReader::offsetToAddress comes first.
+// TextTokenizer: constructor, destructors, initialize and finalize, the tokenize overloads, the tag handlers,
+// duplicateText and cleanupTokens; KMsgFileReader::offsetToAddress comes first.
 //
 // Each tag handler pushes one token onto the pool (vtable, then the tag value when it has one) and records it in the
 // token list. Pool objects grow down from the top while the token pointer array grows up from the bottom. When the pool
@@ -98,14 +98,11 @@ void Knife_Message_TextTokenizer_finalize(void *self) {
     tokenizer->overflow = 0;
 }
 
-// Knife::Message::TextTokenizer::tokenize(unsigned long, Language, IAppInfoGetter const*) (0x0208e4e0): clears the
-// localized texts, finds the text of the id and reads its data for the language into this tokenizer with a TextReader.
-// FALSE when the id or the language has no text, or when the reader fails; otherwise TRUE unless the pool overflowed.
-
 namespace Knife {
 namespace Message {
 
-// TextTokenizer::tokenize(unsigned long, Language, IAppInfoGetter const*) (0x0208e4e0)
+// Finds the text of the id and reads its data for the language into tokens with a TextReader. FALSE when the id or the
+// language has no text, when the reader fails or when the pool overflowed.
 BOOL TextTokenizer::tokenize(u32 textId, Language language, const IAppInfoGetter *appInfo) {
     u32 reader[6]; // the TextReader (0x18 bytes, plain functions below)
     LocalizedText localized;
@@ -299,6 +296,7 @@ void TextTokenizer::onReadNewLine(void) {
     overflow = 1;
 }
 
+// Adds a wait token with the number of frames to the list; cancels the read when the pool is full.
 void TextTokenizer::onReadWaitTag(s32 value) {
     ValueToken *token = NULL;
 
@@ -310,6 +308,7 @@ void TextTokenizer::onReadWaitTag(s32 value) {
     overflow = 1;
 }
 
+// Adds a auto advance token with its value to the list; cancels the read when the pool is full.
 void TextTokenizer::onReadAutoTag(s32 value) {
     ValueToken *token = NULL;
 
@@ -349,6 +348,7 @@ void TextTokenizer::onReadSyncTag(void) {
     overflow = 1;
 }
 
+// Adds a next page token with its value to the list; cancels the read when the pool is full.
 void TextTokenizer::onReadNextTag(u32 value) {
     ValueToken *token = NULL;
 
@@ -388,6 +388,7 @@ void TextTokenizer::onReadSelectTag(void) {
     overflow = 1;
 }
 
+// Adds a sound token with the voice to the list; cancels the read when the pool is full.
 void TextTokenizer::onReadTextSETag(Voice voice) {
     ValueToken *token = NULL;
 
@@ -399,6 +400,7 @@ void TextTokenizer::onReadTextSETag(Voice voice) {
     overflow = 1;
 }
 
+// Adds a picture token with the pictogram to the list; cancels the read when the pool is full.
 void TextTokenizer::onReadPictTag(Pictogram pictogram) {
     ValueToken *token = NULL;
 
@@ -428,6 +430,7 @@ void TextTokenizer::onReadValueTag(s32 value) {
     onReadPlainText(&text);
 }
 
+// Adds a button token with the button to the list; cancels the read when the pool is full.
 void TextTokenizer::onReadButtonTag(Button button) {
     ValueToken *token = NULL;
 

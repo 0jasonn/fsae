@@ -4,7 +4,7 @@
 #include "global.h"
 #include "actor/object/tama08_2.h"
 
-// Tama08 family (module tama08). Tama09 and the dispatcher of the tama10 states are at the end.
+// Actor tama08: a shot that sticks in walls or bounces off what it hits; also tama09 and the dispatcher of tama10.
 
 // Tama08, 0x0207f84c. Runs the state table entry that func_02085294 picks.
 void Tama08(Entity *e) {
@@ -85,7 +85,7 @@ typedef struct Vars_Tama09 {
     /* 71 */ u8 parentObjKind; // copied from the parent when the actor starts
 } Vars_Tama09;
 
-// Moves the actor, or bounces it off the wall when it is blocked
+// Flies; when it is blocked it sticks in the wall for 30 frames.
 void tama08_move(Entity *e) {
     if (func_0208b668(e) == 0) {
         e->action = 3;
@@ -117,8 +117,8 @@ void tama08_kokin(Entity *e) {
     PutObjWork(e);
 }
 
-// Tama09, first frame copies the parent's object id and kind; then it follows the parent until the parent's
-// contact flag is set, which makes the parent lose a little invincibility time
+// A hit box for its parent: when it is touched and the parent has no hit frames, gives the parent some (iframes 0xf4).
+// Removed once the parent is gone.
 void Tama09(Entity *e) {
     Entity *parent;
 

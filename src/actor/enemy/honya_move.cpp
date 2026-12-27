@@ -10,7 +10,6 @@
 //   command 2: jump (z velocity = lo + (hi << 16)) until it lands at z -2 (args: lo, hi, speed, direction)
 //   command 3: wait for `timer` frames (arg: frames)
 
-
 // Move state at the end of the entity
 typedef struct HonyaVars {
     /* 00 */ u8 unk_00[0x70];
@@ -23,6 +22,7 @@ typedef struct HonyaVars {
     /* 7a */ u16 reload;
 } HonyaVars;
 
+// Runs one frame of the current script command and reads the next one when it is done.
 void honyaMove(Entity *e) {
     HonyaVars *v = VARS(HonyaVars, e);
     switch (v->mode) {
@@ -62,6 +62,7 @@ void honyaMove(Entity *e) {
     }
 }
 
+// Reads the next script command into the move state; 0xffff ends the script.
 void honyaGetInfo(Entity *e) {
     HonyaVars *v = VARS(HonyaVars, e);
     const u16 *script = v->script;

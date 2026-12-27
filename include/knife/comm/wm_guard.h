@@ -3,7 +3,7 @@
 
 #include "types.h"
 #include "knife/comm/wm_work.h"  // WM_REG_IME
-#include "knife/comm/wm_irq.h"   // WmIrqGuard (vtable word + saved REG_IME), data_0211b0d4
+#include "knife/comm/wm_irq.h"   // WmIrqGuard (vtable word + saved REG_IME), Knife_InterruptDisabledSection_vtable
 
 // The WirelessManager functions run with REG_IME cleared. The original builds an InterruptDisabledSection on the stack
 // (vtable word Knife_InterruptDisabledSection_vtable at +0, the saved REG_IME at +4); its destructor restores REG_IME on every exit. Written out

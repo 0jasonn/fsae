@@ -3,10 +3,11 @@
 #include "types.h"
 #include "knife/message/texttoken.h"
 
-// Knife::Message tag tokens, 0x0208f434 to 0x0208f9c8: each class has the deleting dtor (a plain function),
-// analyze (passes its value to the analyzer), getText, isEOL, getLength and dtorSlot. The functions are in address order.
+// The tag tokens of the message text: what each passes to the analyzer, the text, length and end-of-line queries, and
+// the destructors.
 
 extern "C" void *Knife_Message_ColorTagToken_dtor_ColorTagToken(void *self);
+// Deleting destructor of the colour tag token: frees it.
 void *Knife_Message_ColorTagToken_dtor_ColorTagToken(void *self) {
     operator delete(self);
     return self;
@@ -40,10 +41,12 @@ s32 ColorTagToken::getLength(void) const {
 }
 
 extern "C" void Knife_Message_ColorTagToken_dtorSlot(void *self);
+// Destructor of the colour tag token, which cleanupTokens calls: empty, the token pool is cleared as a whole.
 void Knife_Message_ColorTagToken_dtorSlot(void *self) {
 }
 
 extern "C" void *Knife_Message_SizeTagToken_dtor_SizeTagToken(void *self);
+// Deleting destructor of the size tag token: frees it.
 void *Knife_Message_SizeTagToken_dtor_SizeTagToken(void *self) {
     operator delete(self);
     return self;
@@ -77,10 +80,12 @@ s32 SizeTagToken::getLength(void) const {
 }
 
 extern "C" void Knife_Message_SizeTagToken_dtorSlot(void *self);
+// Destructor of the size tag token, which cleanupTokens calls: empty, the token pool is cleared as a whole.
 void Knife_Message_SizeTagToken_dtorSlot(void *self) {
 }
 
 extern "C" void *Knife_Message_RightTagToken_dtor_RightTagToken(void *self);
+// Deleting destructor of the right alignment tag token: frees it.
 void *Knife_Message_RightTagToken_dtor_RightTagToken(void *self) {
     operator delete(self);
     return self;
@@ -114,10 +119,12 @@ s32 RightTagToken::getLength(void) const {
 }
 
 extern "C" void Knife_Message_RightTagToken_dtorSlot(void *self);
+// Destructor of the right alignment tag token, which cleanupTokens calls: empty, the token pool is cleared as a whole.
 void Knife_Message_RightTagToken_dtorSlot(void *self) {
 }
 
 extern "C" void *Knife_Message_CenterTagToken_dtor_CenterTagToken(void *self);
+// Deleting destructor of the centring tag token: frees it.
 void *Knife_Message_CenterTagToken_dtor_CenterTagToken(void *self) {
     operator delete(self);
     return self;
@@ -151,10 +158,12 @@ s32 CenterTagToken::getLength(void) const {
 }
 
 extern "C" void Knife_Message_CenterTagToken_dtorSlot(void *self);
+// Destructor of the centring tag token, which cleanupTokens calls: empty, the token pool is cleared as a whole.
 void Knife_Message_CenterTagToken_dtorSlot(void *self) {
 }
 
 extern "C" void *Knife_Message_BlankTagToken_dtor_BlankTagToken(void *self);
+// Deleting destructor of the blank tag token: frees it.
 void *Knife_Message_BlankTagToken_dtor_BlankTagToken(void *self) {
     operator delete(self);
     return self;
@@ -188,10 +197,12 @@ s32 BlankTagToken::getLength(void) const {
 }
 
 extern "C" void Knife_Message_BlankTagToken_dtorSlot(void *self);
+// Destructor of the blank tag token, which cleanupTokens calls: empty, the token pool is cleared as a whole.
 void Knife_Message_BlankTagToken_dtorSlot(void *self) {
 }
 
 extern "C" void *Knife_Message_ButtonTagToken_dtor_ButtonTagToken(void *self);
+// Deleting destructor of the button tag token: frees it.
 void *Knife_Message_ButtonTagToken_dtor_ButtonTagToken(void *self) {
     operator delete(self);
     return self;
@@ -225,10 +236,12 @@ s32 ButtonTagToken::getLength(void) const {
 }
 
 extern "C" void Knife_Message_ButtonTagToken_dtorSlot(void *self);
+// Destructor of the button tag token, which cleanupTokens calls: empty, the token pool is cleared as a whole.
 void Knife_Message_ButtonTagToken_dtorSlot(void *self) {
 }
 
 extern "C" void *Knife_Message_PictTagToken_dtor_PictTagToken(void *self);
+// Deleting destructor of the picture tag token: frees it.
 void *Knife_Message_PictTagToken_dtor_PictTagToken(void *self) {
     operator delete(self);
     return self;
@@ -262,10 +275,12 @@ s32 PictTagToken::getLength(void) const {
 }
 
 extern "C" void Knife_Message_PictTagToken_dtorSlot(void *self);
+// Destructor of the picture tag token, which cleanupTokens calls: empty, the token pool is cleared as a whole.
 void Knife_Message_PictTagToken_dtorSlot(void *self) {
 }
 
 extern "C" void *Knife_Message_TextSETagToken_dtor_TextSETagToken(void *self);
+// Deleting destructor of the sound tag token: frees it.
 void *Knife_Message_TextSETagToken_dtor_TextSETagToken(void *self) {
     operator delete(self);
     return self;
@@ -299,10 +314,12 @@ s32 TextSETagToken::getLength(void) const {
 }
 
 extern "C" void Knife_Message_TextSETagToken_dtorSlot(void *self);
+// Destructor of the sound tag token, which cleanupTokens calls: empty, the token pool is cleared as a whole.
 void Knife_Message_TextSETagToken_dtorSlot(void *self) {
 }
 
 extern "C" void *Knife_Message_SelectTagToken_dtor_SelectTagToken(void *self);
+// Deleting destructor of the select tag token: frees it.
 void *Knife_Message_SelectTagToken_dtor_SelectTagToken(void *self) {
     operator delete(self);
     return self;
@@ -336,10 +353,12 @@ s32 SelectTagToken::getLength(void) const {
 }
 
 extern "C" void Knife_Message_SelectTagToken_dtorSlot(void *self);
+// Destructor of the select tag token, which cleanupTokens calls: empty, the token pool is cleared as a whole.
 void Knife_Message_SelectTagToken_dtorSlot(void *self) {
 }
 
 extern "C" void *Knife_Message_NextTagToken_dtor_NextTagToken(void *self);
+// Deleting destructor of the next page tag token: frees it.
 void *Knife_Message_NextTagToken_dtor_NextTagToken(void *self) {
     operator delete(self);
     return self;
@@ -373,10 +392,12 @@ s32 NextTagToken::getLength(void) const {
 }
 
 extern "C" void Knife_Message_NextTagToken_dtorSlot(void *self);
+// Destructor of the next page tag token, which cleanupTokens calls: empty, the token pool is cleared as a whole.
 void Knife_Message_NextTagToken_dtorSlot(void *self) {
 }
 
 extern "C" void *Knife_Message_SyncTagToken_dtor_SyncTagToken(void *self);
+// Deleting destructor of the sync tag token: frees it.
 void *Knife_Message_SyncTagToken_dtor_SyncTagToken(void *self) {
     operator delete(self);
     return self;
@@ -410,10 +431,12 @@ s32 SyncTagToken::getLength(void) const {
 }
 
 extern "C" void Knife_Message_SyncTagToken_dtorSlot(void *self);
+// Destructor of the sync tag token, which cleanupTokens calls: empty, the token pool is cleared as a whole.
 void Knife_Message_SyncTagToken_dtorSlot(void *self) {
 }
 
 extern "C" void *Knife_Message_AutoTagToken_dtor_AutoTagToken(void *self);
+// Deleting destructor of the auto advance tag token: frees it.
 void *Knife_Message_AutoTagToken_dtor_AutoTagToken(void *self) {
     operator delete(self);
     return self;
@@ -447,10 +470,12 @@ s32 AutoTagToken::getLength(void) const {
 }
 
 extern "C" void Knife_Message_AutoTagToken_dtorSlot(void *self);
+// Destructor of the auto advance tag token, which cleanupTokens calls: empty, the token pool is cleared as a whole.
 void Knife_Message_AutoTagToken_dtorSlot(void *self) {
 }
 
 extern "C" void *Knife_Message_WaitTagToken_dtor_WaitTagToken(void *self);
+// Deleting destructor of the wait tag token: frees it.
 void *Knife_Message_WaitTagToken_dtor_WaitTagToken(void *self) {
     operator delete(self);
     return self;
@@ -484,10 +509,12 @@ s32 WaitTagToken::getLength(void) const {
 }
 
 extern "C" void Knife_Message_WaitTagToken_dtorSlot(void *self);
+// Destructor of the wait tag token, which cleanupTokens calls: empty, the token pool is cleared as a whole.
 void Knife_Message_WaitTagToken_dtorSlot(void *self) {
 }
 
 extern "C" void *Knife_Message_NewLineToken_dtor_NewLineToken(void *self);
+// Deleting destructor of the new line token: frees it.
 void *Knife_Message_NewLineToken_dtor_NewLineToken(void *self) {
     operator delete(self);
     return self;
@@ -521,10 +548,12 @@ s32 NewLineToken::getLength(void) const {
 }
 
 extern "C" void Knife_Message_NewLineToken_dtorSlot(void *self);
+// Destructor of the new line token, which cleanupTokens calls: empty, the token pool is cleared as a whole.
 void Knife_Message_NewLineToken_dtorSlot(void *self) {
 }
 
 extern "C" void *Knife_Message_PlainTextToken_dtor_PlainTextToken(void *self);
+// Deleting destructor of the plain text token: frees it.
 void *Knife_Message_PlainTextToken_dtor_PlainTextToken(void *self) {
     operator delete(self);
     return self;
@@ -574,10 +603,12 @@ BOOL PlainTextToken::isEOL(void) const {
 }
 
 extern "C" void Knife_Message_PlainTextToken_dtorSlot(void *self);
+// Destructor of the plain text token, which cleanupTokens calls: empty, the token pool is cleared as a whole.
 void Knife_Message_PlainTextToken_dtorSlot(void *self) {
 }
 
 extern "C" void *Knife_Message_TerminateToken_dtor_TerminateToken(void *self);
+// Deleting destructor of the terminating token: frees it.
 void *Knife_Message_TerminateToken_dtor_TerminateToken(void *self) {
     operator delete(self);
     return self;
@@ -611,6 +642,7 @@ s32 TerminateToken::getLength(void) const {
 }
 
 extern "C" void Knife_Message_TerminateToken_dtorSlot(void *self);
+// Destructor of the terminating token, which cleanupTokens calls: empty, the token pool is cleared as a whole.
 void Knife_Message_TerminateToken_dtorSlot(void *self) {
 }
 

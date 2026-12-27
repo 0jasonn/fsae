@@ -6,8 +6,7 @@
 #include "knife/message/text_box_api.h"
 #include "sdk/gx/gx_oam.h"
 
-// NNS_G2dArrangeOBJ1D (0x020c6250; 1D mapping, with a character name shift) and NNS_G2dArrangeOBJ2DRect (0x020c6550; 2D
-// mapping) tile an areaWidth x areaHeight rectangle with OBJ, recursing into the right, bottom and corner remainders.
+// Covering a rectangle of 8x8 cells with OBJ, for the 1D and the 2D character mapping.
 
 static inline void G2_SetOBJPosition(GXOamAttr *oam, s32 x, s32 y) {
     oam->attr01 = (oam->attr01 & ~0x01ff00ff) | (y & 0xff) | ((x & 0x1ff) << 16);
@@ -25,6 +24,9 @@ static inline void G2_SetOBJCharName(GXOamAttr *oam, s32 charName) {
     oam->attr2 = (u16)((oam->attr2 & ~0x3ff) | charName);
 }
 
+// Fills OAM entries with OBJ that cover areaWidth x areaHeight cells at pixel (x, y): a grid of the largest shape that
+// fits, then the right, bottom and corner remainders by recursion. Character names run on (1D mapping, shift is the
+// boundary shift). Returns the number of OBJ.
 s32 NNS_G2dArrangeOBJ1D(GXOamAttr *cell, s32 areaWidth, s32 areaHeight, s32 x, s32 y, s32 color, s32 charName, s32 shift) {
     GXOamAttr *oam = cell;
     const s32 widthLog = areaWidth >= 8 ? 3 : 31 - CountLeadingZeros(areaWidth);
@@ -85,6 +87,8 @@ s32 NNS_G2dArrangeOBJ1D(GXOamAttr *cell, s32 areaWidth, s32 areaHeight, s32 x, s
     return used;
 }
 
+// Like NNS_G2dArrangeOBJ1D for the 2D mapping: the character name of each OBJ follows its place on a character sheet 32
+// wide. Returns the number of OBJ.
 s32 NNS_G2dArrangeOBJ2DRect(void *cell, s32 areaWidth, s32 areaHeight, s32 x, s32 y, s32 color, s32 charName) {
     GXOamAttr *oam = (GXOamAttr *)cell;
     const s32 widthLog = areaWidth >= 8 ? 3 : 31 - CountLeadingZeros(areaWidth);

@@ -2,9 +2,9 @@
 #include "global.h"
 #include "actor/object/heart_lift.h"
 
-// stick family (module stick), 0x0206c068 .. 0x0206c0b0.
-// Address -> name: 0x0206c068 stick_init (stick_move, 0x0206c0b0, is parked in scratch/agentA/nonmatching)
+// Actor stick: the arm on a rotating bar, first action.
 
+// Sets up the stick one pixel higher, with the animation for its bar's type.
 void stick_init(Entity *e) {
     e->action = 1;
     e->drawFlags.sortPriority = 0;

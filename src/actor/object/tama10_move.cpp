@@ -2,8 +2,7 @@
 #include "global.h"
 #include "actor/object/tama10.h"
 
-// Tama10 actor, move (module tama10). Address -> name:
-//   0x0207fc20 tama10_move (original tama10_move(OBJ_WORK_*))
+// Actor tama10: the move around its parent.
 
 // Parent actor fields used by tama10_move (Entity.parent)
 typedef struct Vars_Tama10Parent {

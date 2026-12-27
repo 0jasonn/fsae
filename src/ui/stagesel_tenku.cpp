@@ -9,6 +9,8 @@
 
 extern s16 data_021349e6;
 
+// Stage select step that brings in the sky stage (tenku = sky): waits, scrolls it in, then the first time goes to the
+// message step, later straight to the selection.
 void stagesel_tenku(void) {
     switch (taskSubStep) {
     case 0:

@@ -9,11 +9,8 @@
 #include "engine/frame_counter.h"
 #include "engine/em12_type_masks.h"
 
-// Set16 actor (module set16). Address -> name:
-//   0x02064bf4 Set16 (original name)
-//   0x02064c60 set16_init
-//   0x02064dbc set16_wait (original name)
-//   0x02064e18 set16_move
+// Moving floor on a script (module set16), set object 0x16: appears when its switch flags are set and follows the
+// movement script of the ido module.
 
 extern const EntityFunc set16_stateTable[]; // indexed by e->action (was set16_stateTable)
 
@@ -22,6 +19,7 @@ typedef struct Vars_Set16 {
     /* 70 */ s32 counter; // frames left before the actor is removed
 } Vars_Set16;
 
+// Counts down the life time, blinking at the end, and runs the handler of the current action.
 void Set16(Entity *e) {
     if (VARS(Vars_Set16, e)->counter != 0) {
         VARS(Vars_Set16, e)->counter = VARS(Vars_Set16, e)->counter - 1;
@@ -36,6 +34,8 @@ void Set16(Entity *e) {
     set16_stateTable[e->action](e);
 }
 
+// Reads the movement script (a leading 0xfffe record gives a life time) and the type bits of timer, loads the graphics
+// of the stage.
 void set16_init(Entity *e) {
     Vars_Set16Init *vars;
     const u8 *info;
@@ -89,6 +89,7 @@ typedef struct Vars_Set16_2 {
     /* 60 */ u32 requestBits; // request bits from the parent; cleared when the actor acts
 } Vars_Set16_2;
 
+// Waits for the type bits, then appears (with smoke unless objId is 0x73).
 void set16_wait(Entity *e) {
     u32 bits;
     u8 objIdValue;
@@ -107,6 +108,7 @@ void set16_wait(Entity *e) {
 
 extern const EntityFunc set16_subActionTable[]; // indexed by e->subAction (was set16_subActionTable)
 
+// Handles the riders, then runs the movement handler of the current subaction.
 void set16_move(Entity *e) {
     u32 request;
     u8 *player;

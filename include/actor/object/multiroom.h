@@ -5,7 +5,7 @@
 #include "engine/entity.h"
 
 #include "engine/map_state.h"
-#include "engine/bg_buff.h" // layer buffers data_02158fa0, data_02163fa4
+#include "engine/bg_buff.h" // layer buffers bgBuffLayer1, bgBuffLayer2
 
 #include "game/triangle.h"          // triangleTable, cleared by MultiRoomInit
 extern u32 *const multiRoom_maps[];       // per-room map data

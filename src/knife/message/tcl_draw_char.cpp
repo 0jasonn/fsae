@@ -1,9 +1,10 @@
 #include "knife/message/tcl_text.h"
 #include "knife/message/text_box_api.h"
 
-
 static const u32 rangeNotFound = 0x0000ffff;
 
+// Draws character ch of the font at (x, y) on the canvas (the default glyph when the font lacks it), offset by the
+// glyph bearing and cell size as the writing orientation of the font asks. Returns the advance width.
 extern "C" s8 TclText_DrawChar(const NNSG2dCharCanvas *self, const TclTextSource *token, int x, int y, int color, u16 ch) {
     u32 range = NNS_G2dFontFindGlyphIndex(token, ch);
     const NNSG2dFontResource *font;

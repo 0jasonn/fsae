@@ -17,6 +17,7 @@
 // Recognize standard non-allocating placement construction in this fixed storage.
 #pragma use_simple_stdpnew on
 
+// Placement form of operator new: returns the given address, to construct a view in static storage.
 inline void *operator new(size_t, void *storage) throw() {
     return storage;
 }
@@ -48,6 +49,8 @@ void groupCreateUIView_initialize(GroupCreateUIView *self) {
 
 #pragma use_simple_stdpnew reset
 
+// Appearing: after a return from the game it pushes the second view again (next screen 4) or notes a connection error.
+// Then it restores the saved entry, picks the first state (7 error, 1 returning, 0 new) and shows the title message.
 void groupCreateUIView_viewWillApper(GroupCreateUIView *self) {
     s32 entry = 0;
     u8 *pending = &menuReturnFlag;

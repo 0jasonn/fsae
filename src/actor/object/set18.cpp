@@ -5,11 +5,7 @@
 #include "actor/object/pot.h"
 #include "engine/bg_buff.h"
 
-// Set18 actor (module set18). Address -> name:
-//   0x02065634 Set18 (dispatcher, was Set18)
-//   0x02065650 set18_init
-//   0x020656d4 set18_wait
-//   0x02065764 set18_move
+// Cell switch (module set18), set object 0x18: sets a flag when the cell under it shows tile 0x10e.
 
 // Dispatcher: runs the handler for the current action.
 void Set18(Entity *e) {

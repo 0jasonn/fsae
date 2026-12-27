@@ -23,12 +23,7 @@
 #include "ui/doorsel_4.h"
 #include "ui/doorsel_exit.h"
 
-// Door select screen: DoorSelTask, doorsel_init, doorsel_sync, GetTablePlNum, doorsel_appear, doorsel_shutter,
-// ab_check, doorsel_select, doorsel_dooropen, doorsel_exit.
-
-// Door select module (doorsel): DoorSelTask runs the current door select step (table doorSelSteps, indexed by the
-// screen state taskStep).
-//   DoorSelTask (0x0202a968)
+// Door select screen: DoorSelTask and the steps it runs (init, appear, shutter, selection, door opening, exit).
 
 extern void (*const doorSelSteps[])(void);
 
@@ -39,6 +34,9 @@ void DoorSelTask(void) {
     DrawEntities();
 }
 
+// First step of the door select: resets display and object work, loads the graphics of the stage, sets up the
+// backgrounds, finds the number of doors open (entryCount) from the keys or the stage progress and starts the Zelda
+// fade.
 void doorsel_init(void) {
     int i;
     DispReset();
@@ -101,9 +99,7 @@ void doorsel_init(void) {
     taskSubStep = 0;
 }
 
-// doorsel_sync (0x0202ab90): advances taskStep and clears taskSubStep.
-//   doorsel_sync (0x0202ab90)
-
+// Step that only goes on to the next step.
 void doorsel_sync(void) {
     taskStep = taskStep + 1;
     taskSubStep = 0;

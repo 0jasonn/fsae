@@ -1,12 +1,9 @@
-// N3 (round 15): not retried; still 4 diff lines (product/entry register pair).
-// O1 r2: unchanged at 4 lines; entry pointer forms (data + idx, (*entry).word00, *(u32 *)entry, CSE-only) tried: product/entry register pair stays swapped (same coalescing pattern as rupee_disp).
-// O1 (backlog): still 4 lines. All 20 orders of tag/entry/value/saveWord, entry->word00, u32* views: the add (entry) lands in r2 and the product in r0; ROM the reverse.
-// r8: permuter 3 rounds x 4 x 250 (4), dls.py over decls + first statements (500 evals), 6 hand forms. Using saveSlots[idx].word04 instead of entry->word04 puts smulbb in r2 as the ROM does (3 diff lines) but then entry is dead, the pool gets a second base word and the load is [r0, r2] instead of [r0, #4].
-// com_savedata 0x020284fc (r17): 4 diff lines with the modern headers (game/com_savedata.h, knife/comm/com.h, knife/comm/comm.h; CommErrorCheck is declared int in actor/enemy/commerror.h and void in comm.h, do not include both). Only the first block differs: ROM smulbb dest r2 / entry r0, ours r0 / r2.
 #include "engine/functions.h"
 #include "game/com_savedata.h"
 #include "knife/comm/com.h"
 #include "knife/comm/comm.h"
+
+// Exchange of the players' save records.
 
 // com_savedata (0x020284fc): communication request that exchanges the save records of the players. The local
 // record (name word and save word of the selected send entry) goes out in tag 0x30; once every player's tag has

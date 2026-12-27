@@ -6,14 +6,11 @@
 #include "engine/droprupees.h"
 #include "engine/objutil.h"
 
-// wanwan.cpp: 0x0208139c .. 0x02081b64, 3 functions. Address -> name:
-//   0x0208139c wanwan_init, 0x02081640 wanwan_move, 0x02081a8c wanwan_rangeCk
-
-// Wanwan module, 0x0208139c: wanwan_init sets up a chain piece that follows the player entity playerWork[type].
+// The chain dog (wanwan) that follows a player: its links, the biting head and the chain length.
 
 extern const u8 wanwan_hitbox[]; // wanwan_hitbox, rename in renames.txt
 
-// wanwan_init (0x0208139c)
+// Sets up one link of a player's chain dog and creates the next one; the sixth, with type2 bit 7, is the head.
 void wanwan_init(Entity *e) {
     Entity *owner;
     Entity *child;
@@ -94,7 +91,6 @@ typedef struct Vars_Wanwan {
     /* 68 */ u16 chaseTimer; // frames left of the chase
     /* 6a */ s16 radius;     // range of the chain link
 } Vars_Wanwan;
-
 
 #define WANWAN_V(e) VARS(Vars_Wanwan, e)
 

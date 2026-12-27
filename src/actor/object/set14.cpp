@@ -6,14 +6,11 @@
 #include "actor/object/heart_lift.h"
 #include "actor/object/set14_2.h"
 
-// Set14 actor (module set14). Address -> name:
-//   0x02064880 Set14
-//   0x0206489c set14_init (original name)
-//   0x02064964 set14_move (original name)
-//   0x02064a20 plkaiten (original name)
+// Magnet post (module set14), set object 0x14: players using the magnetic glove are swung around it.
 
 extern const EntityFunc set14_stateTable[]; // indexed by e->action (was set14_stateTable)
 
+// Runs the handler of the current action.
 void Set14(Entity *e) {
     set14_stateTable[e->action](e);
 }
@@ -39,6 +36,7 @@ typedef struct Vars_Set14Move {
     /* 7d */ u8 turnMask;     // bit per rider type: that rider is being turned
 } Vars_Set14Move;
 
+// Animates and swings the players whose magnetFlags bits 0 and 1 are set (plkaiten).
 void set14_move(Entity *e) {
     u8 result;
 
@@ -60,8 +58,8 @@ void set14_move(Entity *e) {
     VARS(Vars_Set14Move, e)->turnMask &= result;
 }
 
-// plkaiten, 0x02064a20: turns the rider `other` along the path of the set14 platform while it stands within 16 pixels of
-// it. Returns the rider's type bit when it is still being carried, else 0.
+// Turns the player other around the object while it is within 16 pixels, one step per animation frame, until the way is
+// blocked. Returns the bit of its type while it is carried, else 0. (kaiten = rotation.)
 u8 plkaiten(Entity *e, Entity *other) {
     Vars_Set14Move *v = VARS(Vars_Set14Move, e);
     u8 *turn;

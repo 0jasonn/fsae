@@ -5,6 +5,7 @@
 #include "sdk/runtime/cxx_exception.h"
 extern "C" ChainNode knifeSoundHandleFactory_dtorNode;
 extern "C" ChainNode knifeSoundWaveHandles_dtorNode;
+// Static initialiser: constructs the sequence handle factory and the two wave handles and registers their destructors.
 extern "C" void __sinit_020df27c(void) {
     Knife_Sound_HandleFactory_HandleFactory(&knifeSoundHandleFactory);
     __register_global_object((void *)&knifeSoundHandleFactory, (void *)Knife_Sound_HandleFactory_dtor_HandleFactory, &knifeSoundHandleFactory_dtorNode);

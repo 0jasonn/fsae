@@ -5,17 +5,7 @@
 #include "ui/oplogo_shadow.h"
 #include "engine/blend_request.h"
 
-// Opening logo objects: oplogo_typeDispatch, oplogo_title, oplogo_title_init, oplogo_title_appear, oplogo_title_move,
-// oplogo_sub_title, oplogo_sub_title_init, oplogo_sub_title_appear, oplogo_NoOp, oplogo_sword, oplogo_sword_init,
-// oplogo_sword_move, oplogo_sword_test0, oplogo_sword_test1, oplogo_sword_wait, oplogo_sword_left, oplogo_sword_end,
-// oplogo_shadow, oplogo_shadow_init, oplogo_shadow_move, oplogo_panel, panel_init, panel_wait, panel_nop, oplogo_you.
-
-// Opening logo actors, title. Address -> name:
-//   0x02067d68 oplogo_typeDispatch (per-type handler table oplogoTypeHandlers indexed by e->type)
-//   0x02067d84 oplogo_title (original name, state table oplogoTitleActions indexed by e->action)
-//   0x02067da0 oplogo_title_init (original name)
-//   0x02067e14 oplogo_title_appear (original name)
-//   0x02067e50 oplogo_title_move (original name)
+// Opening logo objects: the type dispatch and the title, sub title, sword, shadow, panel and "you" handlers.
 
 extern EntityFunc oplogoTypeHandlers[]; // handler per type
 extern EntityFunc oplogoTitleActions[]; // state table indexed by e->action
@@ -25,14 +15,17 @@ typedef struct Vars_Oplogo {
     /* 7c */ u16 holdTimer; // frames to wait before the appear step
 } Vars_Oplogo;
 
+// Runs the handler of the logo object's type.
 void oplogo_typeDispatch(Entity *e) {
     oplogoTypeHandlers[e->type](e);
 }
 
+// Runs the handler of the current action of the title logo.
 void oplogo_title(Entity *e) {
     oplogoTitleActions[e->action](e);
 }
 
+// Sets up the title logo sprite in the middle of the screen, starts its animation and sets a 7 step timer.
 void oplogo_title_init(Entity *e) {
     e->spriteSettings.draw = 2;
     e->spriteSettings.drawList = (e->type == 0) ? 2 : 1;
@@ -45,6 +38,7 @@ void oplogo_title_init(Entity *e) {
     InitAnimationForceUpdate(e, e->type);
 }
 
+// Counts the timer down every other frame, then goes on to the move action with a 50 frame wait.
 void oplogo_title_appear(Entity *e) {
     Vars_Oplogo *v = VARS(Vars_Oplogo, e);
 
@@ -59,6 +53,8 @@ void oplogo_title_appear(Entity *e) {
     }
 }
 
+// While the demo is at sub step 3, sometimes spawns a sword-ball sprite (1 frame in 128) and, until subtimer is set, a
+// "you" object after random waits of 70 to 325 frames.
 void oplogo_title_move(Entity *e) {
     Vars_Oplogo *v = VARS(Vars_Oplogo, e);
 
@@ -91,10 +87,12 @@ void oplogo_title_move(Entity *e) {
 extern EntityFunc oplogoSubTitleActions[]; // state table indexed by e->action
 extern EntityFunc oplogoSwordActions[]; // state table indexed by e->action
 
+// Runs the handler of the current action of the sub title.
 void oplogo_sub_title(Entity *e) {
     oplogoSubTitleActions[e->action](e);
 }
 
+// Sets up the sub title at the right edge, moving left.
 void oplogo_sub_title_init(Entity *e) {
     e->spriteSettings.draw = 2;
     e->spriteSettings.drawList = 0;
@@ -108,6 +106,7 @@ void oplogo_sub_title_init(Entity *e) {
     InitAnimationForceUpdate(e, e->type);
 }
 
+// Moves the sub title left until x 0x80.
 void oplogo_sub_title_appear(Entity *e) {
     MoveDir(e);
     if (e->x.HALF.HI < 0x80) {
@@ -116,13 +115,16 @@ void oplogo_sub_title_appear(Entity *e) {
     }
 }
 
+// Empty action: the object stays as it is.
 void oplogo_NoOp(Entity *e) {
 }
 
+// Runs the handler of the current action of the sword.
 void oplogo_sword(Entity *e) {
     oplogoSwordActions[e->action](e);
 }
 
+// Sets up the sword below the right edge, flying up and to the left.
 void oplogo_sword_init(Entity *e) {
     e->spriteSettings.draw = 2;
     e->spriteSettings.drawList = 0;
@@ -136,6 +138,7 @@ void oplogo_sword_init(Entity *e) {
     InitAnimationForceUpdate(e, e->type);
 }
 
+// Moves the sword until y 0x60, then spawns a "you" object, plays a sound and starts a 0x3a frame timer.
 void oplogo_sword_move(Entity *e) {
     MoveDir(e);
     if (e->y.HALF.HI > 0x60) {
@@ -151,6 +154,7 @@ void oplogo_sword_move(Entity *e) {
 // Opening logo objects, 0x02068044 to 0x0206829c. Names for func_ symbols: scratch/agentA/renames.txt.
 extern EntityFunc oplogo_shadowTable[];
 
+// While the timer runs, spawns four lights at set times; then sets the sword drifting to the right.
 void oplogo_sword_test0(Entity *e) {
     switch (e->timer) {
     case 0x3a:
@@ -174,6 +178,7 @@ void oplogo_sword_test0(Entity *e) {
     e->speed = 0x200;
 }
 
+// Slows the drifting sword until it stops.
 void oplogo_sword_test1(Entity *e) {
     MoveDir(e);
     e->speed -= 0x10;
@@ -183,6 +188,7 @@ void oplogo_sword_test1(Entity *e) {
     }
 }
 
+// After the timer, sends the sword to the left and spawns its three shadows at its place and the sub title.
 void oplogo_sword_wait(Entity *e) {
     Entity *sword;
     if (e->timer-- != 0) {
@@ -204,6 +210,7 @@ void oplogo_sword_wait(Entity *e) {
     SoundReq(0x209);
 }
 
+// Moves the sword left until x 0x50, then waits 5 frames.
 void oplogo_sword_left(Entity *e) {
     MoveDir(e);
     if (e->x.HALF.HI >= 0x50) {
@@ -214,6 +221,7 @@ void oplogo_sword_left(Entity *e) {
     e->timer = 5;
 }
 
+// After the wait: fades, spawns the title logo, removes the sword and goes on to the next demo sub step.
 void oplogo_sword_end(Entity *e) {
     if (--e->timer != 0) {
         return;
@@ -226,6 +234,7 @@ void oplogo_sword_end(Entity *e) {
     SoundReq(0x1b2);
 }
 
+// Runs the handler of the current action of a sword shadow.
 void oplogo_shadow(Entity *e) {
     oplogo_shadowTable[e->action](e);
 }
@@ -248,6 +257,7 @@ void oplogo_shadow_init(Entity *e) {
 extern EntityFunc oplogo_panelTable[];
 extern EntityFunc oplogo_youTable[];
 
+// Moves the shadow left up to its own x position (by type2) and removes it once a fade runs.
 void oplogo_shadow_move(Entity *e) {
     s32 target;
     MoveDir(e);
@@ -261,10 +271,12 @@ void oplogo_shadow_move(Entity *e) {
     PutObjWork(e);
 }
 
+// Runs the handler of the current action of a panel.
 void oplogo_panel(Entity *e) {
     oplogo_panelTable[e->action](e);
 }
 
+// Sets up a panel sprite near the top left corner, drifting up and to the left.
 void panel_init(Entity *e) {
     u8 action = e->action;
     e->action = action + 1;
@@ -279,6 +291,7 @@ void panel_init(Entity *e) {
     InitAnimationForceUpdate(e, (u8)(e->type2 + 4));
 }
 
+// Moves and animates the panel and removes it when the animation ends.
 void panel_wait(Entity *e) {
     MoveDir(e);
     UpdateAnimationSingleFrame(e);
@@ -287,9 +300,11 @@ void panel_wait(Entity *e) {
     }
 }
 
+// Empty action of the panel.
 void panel_nop(Entity *e) {
 }
 
+// Runs the handler of the current action of a "you" object.
 void oplogo_you(Entity *e) {
     oplogo_youTable[e->action](e);
 }

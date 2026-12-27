@@ -4,7 +4,7 @@
 #include "types.h"
 #include "engine/player.h"
 
-// Check tables (module check). Original names from the debug build: CheckInit, CheckPlsSet (both plain).
+// The collision check tables.
 
 // One 0x90-byte slot of the check table checkSlots: a link word (rotated by CheckInit) and a flag byte.
 typedef struct CheckSlot {
@@ -16,7 +16,6 @@ typedef struct CheckSlot {
 
 extern CheckSlot checkSlots[16];
 extern void *checkListHead;
-
 
 // Clears the flag of all 16 slots, then rotates the link words by the player count (swaps for 2, rotations for 3 and 4).
 void CheckInit(void) {

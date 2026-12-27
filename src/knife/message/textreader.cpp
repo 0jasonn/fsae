@@ -6,9 +6,8 @@
 #include "knife/message/message_classes.h"
 #include "knife/message/textreader_param.h"
 
-// Knife::Message::TextReader (0x020a23bc to 0x020a2b14): reads a message text and passes the plain runs and the tags to
-// a listener (the TextTokenizer), with the reading of the tag parameters. The first argument of the plain functions is
-// the reader. The name of the constructor is invented; the debug build has none.
+// TextReader: reads a message text and passes the plain runs and the tags, with their parameters, to a listener (the
+// TextTokenizer). The name of the constructor is provisional.
 
 // TextReader::TextReader() (0x020a23bc): sets the vtable, clears the text at +0x0c and resets the reader
 extern "C" void *Knife_Message_TextReader_TextReader(void *self);
@@ -121,6 +120,8 @@ void Knife_Message_TextReader_cleanup(void *self) {
     reader->paramPos = 0;
 }
 
+// Reads the tag that follows the 0x7f marker (a 16-bit tag number and its parameters) and passes it to the listener; an
+// unknown tag, or a new line inside ruby text, sets the error flag.
 void Knife_Message_TextReader_readTag(KnifeTextReader *reader, Knife::Message::TextTokenizer *listener) {
     KnifeTextReaderTagParam param[4];
     param[0].text.clear();

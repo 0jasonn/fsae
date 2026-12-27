@@ -59,7 +59,7 @@ extern EncntEntry encntEntries[];   // the same object as encntState.entries (0x
 
 
 
-#include "engine/obj_list.h"   // object list heads data_0212c6b0
+#include "engine/obj_list.h"   // object list heads (objListHeads)
 
 // Fields that encnt_setem writes on the spawned entity (beyond the Entity common part).
 typedef struct EncntSpawnVars {
@@ -82,7 +82,7 @@ typedef void (*EncntPosFunc)(EncntEntry *entry, u16 index);
 extern const EncntPosFunc encntPosFuncs[];
 
 extern const s16 trigTable[];       // direction table, 8 steps per direction, quarter-wave offset at +0x40
-#include "engine/bg_buff.h"           // occupancy grids: data_02158fa0.attr, data_02163fa4.attr
+#include "engine/bg_buff.h"           // occupancy grids: bgBuffLayer1.attr, bgBuffLayer2.attr
 extern const s8 encntStepOffsets[];        // step table, x and y per entry
 
 #include "engine/map_state.h"

@@ -43,6 +43,8 @@
 #include "sdk/os/os_thread.h"
 #include "sdk/pm/pm.h"
 
+// Entry point: sets up the hardware and the game modules, then once per frame handles power and link, reads the keys
+// and runs the current task and subtask.
 int main(void) {
     wirelessShutdownPending[0] = 0;
     mainMasterBrightness = 0;

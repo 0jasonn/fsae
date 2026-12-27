@@ -6,15 +6,12 @@
 #include "engine/display_state.h"
 #include "engine/multisio_save.h"
 
-// Name plate actor (module nameplate). Address -> name:
-//   0x0205b9a4 namePlate (original name)
-//   0x0205b9c0 namePlate_init
-//   0x0205ba4c namePlate_appear
-//   0x0205bb1c namePlate_move
-//   0x0205bc48 namePlate_entry
+// Name plate actor (module nameplate): the plates that slide in on the option screen, with the bar of barmaster.cpp
+// beside them.
 
 extern const EntityFunc namePlate_actions[]; // namePlate_actions, indexed by e->action
 
+// Runs the handler of the current action.
 void namePlate(Entity *e) {
     namePlate_actions[e->action](e);
 }
@@ -43,6 +40,8 @@ extern const u16 namePlate_appearPositions[]; // bounds for the appear animation
 extern const u16 namePlate_movePositions[]; // bounds for the move animation, 4 bytes per index
 extern const u8 namePlateSetTable[]; // namePlateSetTable, table passed to SetTblSetWorks
 
+// Slides the plate in along path steps indexed by timer * 3 + type2 (the fourth depends on multiSioSelect.index), then
+// goes on to the next action and starts the bar beside it.
 void namePlate_appear(Entity *e) {
     Vars_NamePlate *vars = VARS(Vars_NamePlate, e);
 
@@ -69,6 +68,8 @@ void namePlate_appear(Entity *e) {
     }
 }
 
+// Shows the plate by its role (slotA, slotB or neither) and moves it to its place in the list. When panelPhase is 3 the
+// plate of slotB stays and goes to namePlate_entry, the others are removed.
 void namePlate_move(Entity *e) {
     u8 index;
     u8 target;
@@ -113,6 +114,8 @@ void namePlate_move(Entity *e) {
     }
 }
 
+// Once the chosen plate has moved into place, spawns namePlateSetTable and opens the new panel from the top by
+// shrinking window 0, 8 lines a frame.
 void namePlate_entry(Entity *e) {
     switch (e->subAction) {
     case 0:

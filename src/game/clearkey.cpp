@@ -21,6 +21,7 @@ s32 key_check(u8 keys, u8 threshold) {
     return result;
 }
 
+// Returns the highest level (1 to 3) that all three key fields of every player have reached, or 0.
 u8 ClearKeyCheck(void) {
     u8 i;
     u8 keys;

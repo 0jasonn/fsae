@@ -2,11 +2,12 @@
 #include "global.h"
 #include "actor/object/set43.h"
 
-// setwind, 0x0206cef8 (module plmove family). Address -> name: 0x0206cef8 setwind
+// The gust of a blowing actor.
 
 extern const s8 setwindOffsetTable[];  // setwindOffsetTable, dx/dy pairs by type
 extern const u16 setwindSpeedTable[];  // setwindSpeedTable, indexed by subtimer
 
+// Creates a gust (set actor 0x4a) beside the actor, blowing by the actor's type at the speed of its subtimer.
 void setwind(Entity *e) {
     Entity *wind;
 

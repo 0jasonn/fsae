@@ -1,10 +1,9 @@
 #include "engine/functions.h"
 
+// Actor tama01: a shot that flashes between two palettes and flies until it hits a wall.
+
 extern const EntityFunc tama01_hitbox[];
 extern const EntityFunc tama01_actions[];
-
-// Tama01 actor family. Address -> name (original names from symbols.txt):
-//   0x0207df5c Tama01, 0x0207df98 tama01_init, 0x0207dfd8 tama01_move0, 0x0207e04c tama01_move1
 
 // Tama01, 0x0207df5c. A contact with bit 7 set and a kind up to 7 removes the actor; otherwise runs the action.
 void Tama01(Entity *e) {

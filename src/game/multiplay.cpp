@@ -8,9 +8,7 @@
 #include "game/player.h"
 #include "game/randomset.h"
 
-// Multiplayer game flow: multiplay_dummy, multiplay_init, multiplay_restart, multiplay_sync, multiplay_makemap.
-
-// multiplay_* and the start of makemap (0x02047478 to 0x02047838).
+// Flow of a multiplayer stage (module multiplay): the steps of game00TaskTable that set up, sync and build a floor.
 
 // Bumps the state byte; the multiplay dummy task only advances the phase counter.
 void multiplay_dummy(void) {
@@ -93,6 +91,7 @@ void multiplay_restart(void) {
     ChangeSubTask(6);
 }
 
+// Waits until the players are in step (ComRequest 4), saves the random seed and goes to the next step.
 void multiplay_sync(void) {
     switch (taskSubStep) {
     case 0:
@@ -110,6 +109,7 @@ void multiplay_sync(void) {
     }
 }
 
+// Runs the current part of the stage build (multiplayMakemapTable, by taskSubStep).
 void multiplay_makemap(void) {
     multiplayMakemapTable[taskSubStep]();
 }

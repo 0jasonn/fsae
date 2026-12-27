@@ -2,9 +2,9 @@
 #include "global.h"
 #include "actor/object/ss.h"
 
-// ss family (module ss), 0x0206d898 .. 0x0206da58.
-// Address -> name: 0x0206d898 ss_panel, 0x0206d8f0 ss_cursor, 0x0206d90c ss_cur_init, 0x0206d9a8 ss_cur_move
+// Panel and cursor actors of the stage select (ss).
 
+// Shows the panel on the first frame, then animates it.
 void ss_panel(Entity *e) {
     if (e->action == 0) {
         u8 nextAction = e->action + 1;
@@ -20,10 +20,12 @@ void ss_panel(Entity *e) {
     }
 }
 
+// Runs the handler of the current action.
 void ss_cursor(Entity *e) {
     ssCursorTable[e->action](e);
 }
 
+// Sets the cursor up at the current entry, still hidden, with its child (set actor 0x46).
 void ss_cur_init(Entity *e) {
     u8 nextAction = e->action + 1;
 
@@ -40,6 +42,7 @@ void ss_cur_init(Entity *e) {
     e->child->parent = e;
 }
 
+// Slides the cursor when the entry changes; once it has arrived shows the child for entries 1 to 5.
 void ss_cur_move(Entity *e) {
     UpdateAnimationSingleFrame(e);
     e->spriteSettings.draw = 1;

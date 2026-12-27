@@ -3,9 +3,9 @@
 #include "actor/object/set40.h"
 #include "engine/player.h"
 
-// nemoto family (module nemoto), 0x0206c18c .. 0x0206c1c8.
-// Address -> name: 0x0206c18c nemoto_init (original nemoto_init)
+// Base and pulling of the lever handle (module nemoto; nemoto = root).
 
+// Sets up the base of the handle with animation type + 4.
 void nemoto_init(Entity *e) {
     e->action = 1;
     e->spriteSettings.draw = 1;
@@ -30,6 +30,8 @@ typedef struct Vars_NemotoLever {
     /* 7c */ u16 target;
 } Vars_NemotoLever;
 
+// While the handle can still be pulled, pushes the player the lever's way and moves the handle along; plays a sound
+// while pulling and another one at the end.
 void nemoto_leverMove(Entity *e) {
     Vars_NemotoLever *v = VARS(Vars_NemotoLever, e);
     Entity *player;
@@ -87,6 +89,8 @@ void nemoto_leverMove(Entity *e) {
 // nemoto family (module nemoto), 0x0206c328 .. 0x0206c398.
 // Address -> name: 0x0206c328 nemoto_setdist (original setdist). Vars_Set40 holds savedX/savedY/value.
 
+// Stores in value how far the handle has moved from (savedX, savedY) in the direction of its type: down, left, up or
+// right.
 void nemoto_setdist(Entity *e) {
     Vars_Set40 *v = VARS(Vars_Set40, e);
 

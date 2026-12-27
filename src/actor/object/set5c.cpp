@@ -5,8 +5,7 @@
 #include "game/cellcommon.h"
 #include "actor/enemy/rewcell_one.h"
 
-// Functions in this file (original names from the debug build, or renames for the func_ names):
-//   set5c_changeiroankyo, set5c_returnZero -> set5c_returnZero
+// Helpers of set actor 0x5c: rewriting the cells of a colour key.
 
 // Four cell tables: set5c_iroankyoKeys holds the key, floorPartCells the cell that is rewritten for that key
 extern const u16 set5c_iroankyoKeys[];

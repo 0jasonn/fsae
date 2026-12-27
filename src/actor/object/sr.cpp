@@ -20,15 +20,16 @@
 #include "engine/display_state.h"
 #include "engine/random.h"
 
-// Rupee rush (module sr): setupRupeeRush places the rupee rush object (kind 3, id 9) on a free cell of the
-// board. Dice index and cell tables are read by getRupeeRushDiceIndex (0x02077650, parked).
+// The staff roll scene (sr): its step dispatcher and first steps, and the objects of its rupee rush.
+
 extern "C" u32 getNumberOfObj(u8 kind, u8 id);
 u8 getRupeeRushDiceIndex(void); // 0x02077650, rupeerush_dice.cpp
 extern u8 rupeeRushState[];        // rupeeRushState: [0] rush step counter, [1] index into rupeeRushSetId
 extern const u8 rupeeRushSetId[];  // rupeeRushSetId: set id per index
 extern const u8 rupeeRushCell[];   // rupeeRushCell: (x, y) cell pairs
 
-// setupRupeeRush (0x02077684)
+// Places one object of the rupee rush on a random cell: an item of the current level, or, with reuseEnemy set while few
+// of them exist, an enemy 9 on a cell no other one has.
 void setupRupeeRush(int reuseEnemy) {
     Entity *obj;
     Entity *cur;
@@ -72,16 +73,12 @@ void setupRupeeRush(int reuseEnemy) {
     KemuriSet(obj);
 }
 
-// Staffroll step machine (module sr): StaffrollTask runs the step at taskStep of srStepTable, sr_wait waits for the
-// communication to report that the step is complete. taskSubStep is the phase inside the wait.
-//   StaffrollTask (0x02077810), sr_wait (0x0207790c).
-
 extern void (*srStepTable[])(void); // srStepTable: sr_init, sr_wait, sr_makemap, sr_start, sr_main, ...
 
 extern "C" s32 WXC_GetStateCode(void);
 void ComRequest(u8 request); // C++ name _Z10ComRequesth
 
-// StaffrollTask (0x02077810)
+// Runs the step of the staff roll scene given by taskStep.
 void StaffrollTask(void) {
     srStepTable[taskStep]();
 }

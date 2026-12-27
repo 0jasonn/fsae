@@ -16,10 +16,12 @@
 extern "C" u16 radarStageChars[];
 extern "C" u16 radarAreaChars[];
 
+// Draws the stage readout for mode into buf (radarStageChars, 0x10 by 2 cells).
 void draw_radar_stage(s32 mode, void *buf) {
     set_bg_char_xywh((u8 *)buf, 6, 0x15, 0x10, 2, 4, radarStageChars[mode]);
 }
 
+// Draws the area readout for mode into buf (radarAreaChars, 4 by 2 cells).
 void draw_radar_area(s32 mode, void *buf) {
     set_bg_char_xywh((u8 *)buf, 0x16, 0x15, 4, 2, 4, radarAreaChars[mode]);
 }

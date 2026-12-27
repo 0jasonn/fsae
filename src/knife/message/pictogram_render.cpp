@@ -3,6 +3,8 @@
 namespace Knife {
 namespace Message {
 
+// Sets up a 16x16 OBJ for pictogram id at (x, y) with the given priority in the first free OAM entry. Returns the entry
+// index, or -1 without an OAM buffer or a free entry.
 s32 PictogramRenderer::renderPictogram(PictogramID id, int x, int y, int priority) {
     if (!oam) {
         return -1;

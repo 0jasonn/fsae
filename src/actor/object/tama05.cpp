@@ -1,9 +1,7 @@
 #include "engine/functions.h"
 #include "actor/object/tama05.h"
 
-// tama05 family, address -> name (original names from symbols.txt):
-//   0x0207e834 tama05_init, 0x0207e8e4 tama05_wait, 0x0207e984 tama05_move
-//   (prtInfoDel 0x0207ea14 and hasshaSet 0x0207ea54 are parked in scratch/agentC/nonmatching)
+// Actor tama05: a shot that stays on its parent until it is fired (hasshaSet).
 
 // tama05_init, 0x0207e834. Sets the sprite, the animation from the direction, and the hitbox; a type 3 actor gets
 // its own speed and damage; type2 0 starts the wait state, anything else runs hasshaSet.
@@ -25,8 +23,8 @@ void tama05_init(Entity *e) {
     }
 }
 
-// tama05_wait, 0x0207e8e4. Follows the parent; on the parent's odd frames a type 3 actor spawns the matching
-// item at the parent's position, and then the actor is cleaned up.
+// Follows the parent until its frame has bit 0 set, then lets go of it and is fired; type 3 also fires a second shot,
+// turned by 6 direction steps.
 void tama05_wait(Entity *e) {
     Entity *tama;
     UpdateAnimationSingleFrame(e);

@@ -3,9 +3,7 @@
 #include "actor/object/setcommon.h"
 #include "actor/object/yuka_api.h"
 
-// Yuka (player and wall checks, module yuka). Address -> name:
-//   0x02063fd8 rc_yukaPlMoveCheck, 0x0206402c yukaCheck, 0x0206412c ue_bgcheck, 0x02064214 shita_bgcheck,
-//   0x020642fc migi_bgcheck, 0x020643e4 hidari_bgcheck (original names)
+// The moving floor (yuka): which players ride it and the wall probes of its four sides.
 
 typedef struct Vars_Yuka {
     /* 00 */ u8 unk_00[0x60];
@@ -23,6 +21,8 @@ typedef struct Vars_Yuka {
         }                                                                    \
     } while (0)
 
+// Tells whether the floor can carry the player: yes when bound or in motion 0x1ac, no during a jump (except jumpStatus
+// 0x25), else func_020860dc decides.
 int rc_yukaPlMoveCheck(PlayerData *player) {
     if (player->paletteBits.bind) {
         return 1;
@@ -36,6 +36,7 @@ int rc_yukaPlMoveCheck(PlayerData *player) {
     return func_020860dc(player->entity) != 0;
 }
 
+// Updates the riders: handles each flagged player and clears the bit of one the floor can no longer carry.
 void yukaCheck(Entity *e) {
     func_02084228(e);
     if (VARS(Vars_Yuka, e)->yukaFlags & 1) {
@@ -68,6 +69,7 @@ void yukaCheck(Entity *e) {
     }
 }
 
+// Sets the wall flags of the floor's top side (ue: up) from the cells along it.
 void ue_bgcheck(Entity *e, BG_BUFF_ *bgBuffer) {
     BG_PROBE(-21, -25, 0x2);
     BG_PROBE(-5, -25, 0x2);
@@ -75,6 +77,7 @@ void ue_bgcheck(Entity *e, BG_BUFF_ *bgBuffer) {
     BG_PROBE(20, -25, 0x4);
 }
 
+// Sets the wall flags of the floor's bottom side (shita: down).
 void shita_bgcheck(Entity *e, BG_BUFF_ *bgBuffer) {
     BG_PROBE(-21, 24, 0x20);
     BG_PROBE(-5, 24, 0x20);
@@ -82,6 +85,7 @@ void shita_bgcheck(Entity *e, BG_BUFF_ *bgBuffer) {
     BG_PROBE(20, 24, 0x40);
 }
 
+// Sets the wall flags of the floor's right side (migi: right).
 void migi_bgcheck(Entity *e, BG_BUFF_ *bgBuffer) {
     BG_PROBE(24, -21, 0x2000);
     BG_PROBE(24, -5, 0x2000);
@@ -89,6 +93,7 @@ void migi_bgcheck(Entity *e, BG_BUFF_ *bgBuffer) {
     BG_PROBE(24, 20, 0x4000);
 }
 
+// Sets the wall flags of the floor's left side (hidari: left).
 void hidari_bgcheck(Entity *e, BG_BUFF_ *bgBuffer) {
     BG_PROBE(-25, -21, 0x200);
     BG_PROBE(-25, -5, 0x200);

@@ -5,7 +5,7 @@
 #include "actor/enemy/em12.h"
 #include "game/em0c_3.h"
 
-// Actor em0c: Em0c, em0c_init, em0c_stop, em0c_wait, em0c_shoot.
+// Actor em0c, a fixed shooter that fires at a player inside its sensor box; event flags start, stop or remove it.
 
 // Main of em0c: the same check of the counter as Em0a and Em0b, then the handler of the current action.
 void Em0c(Entity *e) {
@@ -68,8 +68,8 @@ void em0c_stop(Entity *e) {
     }
 }
 
-// Wait: counts the subtimer down (action 3 at zero). Then the type decides: with bit 1 the object is put away when the
-// mask of the area is inside the flags at 0x78; with type 1 the action returns to 1 when the flags at 0x74 leave the mask.
+// Counts the subtimer down (action 3 at zero). Type bit 1: removed once the flags at 0x78 are all inside the mask of
+// the area. Type 1: back to action 1 when the flags at 0x74 are no longer inside the mask.
 void em0c_wait(Entity *e) {
     u32 flags;
     u32 masked;

@@ -3,8 +3,7 @@
 #include "actor/object/ssel_tobira_api.h"
 #include "knife/app/knife_app.h"
 
-// ssel_tobira_move.cpp: 0x0206f354 .. 0x0206f3e4, 2 functions. Address -> name:
-//   0x0206f354 ssel_tobira_move, 0x0206f3e0 set47_nop
+// The shown state of the stage select doors, and the empty set actor 0x47.
 
 typedef struct SselTobiraCursorList {
     u32 cursor[3]; // cursor index of the stage select at which each door stays, indexed by type2
@@ -27,8 +26,6 @@ void ssel_tobira_move(Entity *e) {
     }
 }
 
-// set47_nop (0x0206f3e0): bx lr stub, used as a function pointer by another module.
-
-// The name set47_nop is provisional.
+// Set actor 0x47: does nothing. (Provisional name.)
 void set47_nop(void) {
 }

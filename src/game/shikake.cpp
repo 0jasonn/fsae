@@ -5,8 +5,7 @@
 #include "game/map.h"
 #include "actor/enemy/delprt.h"
 
-// Switch-block helpers (module shikake). Original names from the debug build.
-//   ShikakeMove
+// Switch block helpers (module shikake; shikake = contraption).
 
 // Runs the big-block and other-kind handlers over the 8-byte records of shikakeRecords, then clears both counts.
 void ShikakeMove(void) {
@@ -45,9 +44,6 @@ BOOL shikake_req_check(SHIKAKEWORK *req) {
     }
     return 1;
 }
-
-// Switch-block helpers (module shikake), second unit. Original names from the debug build.
-//   shikake_playercheck
 
 // Returns 0 as soon as one of the four attached objects of kind 1 fails func_020860dc; 1 otherwise.
 BOOL shikake_playercheck(SHIKAKEWORK *req) {
@@ -525,9 +521,6 @@ void shikake_slideblock(u32 *record) {
         rec->objs[3] = (Entity *)zero;
     }
 }
-
-// Switch-block module, third unit. Original names from the debug build.
-//   ShikakeInit
 
 // Clears both record counts.
 void ShikakeInit(void) {

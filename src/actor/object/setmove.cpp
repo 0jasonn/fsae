@@ -3,8 +3,7 @@
 #include "global.h"
 #include "game/savemedia.h"
 
-// Set actor unit 9 (module set). Address -> name (original name):
-//   0x02057568 SetMove
+// Per-frame update of the set actors.
 
 // File-local fields of the set actors (Entity bytes from 0x7c on).
 typedef struct SetMoveVars {
@@ -14,6 +13,8 @@ typedef struct SetMoveVars {
 
 extern const EntityFunc setMoveTable[];
 
+// Updates a set actor: set-up in action 0, the handler of its id from setMoveTable, then drawing. Effect type 0x18 with
+// bit 7 of followFlags stays above its player.
 void SetMove(Entity *e) {
     Entity *player;
 

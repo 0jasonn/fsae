@@ -5,7 +5,7 @@
 #include "types.h"
 #include "actor/enemy/em00.h"
 
-// Actor em0a: em0a_gatagata, em0a_jump, em0a_wait, em0a_move.
+// Actor em0a, an object that rattles, leaves its place and flies at a player. Its other handlers are in em00.cpp.
 
 // em0a_gatagata: while the object has no child it searches for one in an area that grows by 0x10 every 4 frames.
 // The timer bobs the y position through a 4-step table; when it runs out the action advances, the cell under the
@@ -91,8 +91,7 @@ void em0a_wait(Entity *e) {
     KemuriSet(e);
 }
 
-// Move: animation and the wall check; a hit on a wall copies the position and plays the sound, otherwise the map cell
-// under the actor decides whether the actor keeps moving.
+// Flies; breaks (effect, sound, removed) on a wall, or when the cell under it is one of two kinds that stop it.
 void em0a_move(Entity *e) {
     Entity *work;
     u16 cell;

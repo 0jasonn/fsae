@@ -4,8 +4,7 @@
 #include "engine/blend_request.h"
 #include "game/iroyuka.h"
 
-// Background animation (module bganm). Original names from the debug build:
-//   BgAnm, getanmcnt, SendBgAnmData, BgAnmInit, Set1BlockOshiYoyaku, Check1BlockOshiYoyaku
+// Background animation of tiles and palettes, driven by scripts in eight slots.
 
 // One entry of the animation script: the records to send (w0) and the frame time, or the jump back count (w1).
 typedef struct BgAnmEntry {
@@ -117,7 +116,8 @@ void BgAnmInit(u16 *ids) {
     } while (index != 0xffff);
 }
 
-// Sets the block at (a, b) with the block kind 0x401e when the cell kind is 0, 1, 2, 3 or 0x23.
+// Reserves the cell at (a, b) for a pushed block (oshi: push, yoyaku: reservation): sets tile 0x401e when its act tile
+// is 1, 2, 3 or 0x23.
 void Set1BlockOshiYoyaku(u16 a, u16 b) {
     int kind;
 

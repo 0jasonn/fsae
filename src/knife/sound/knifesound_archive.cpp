@@ -10,23 +10,15 @@
 #include "engine/sound/sndsys_api.h"
 #include "engine/sound/sndarchive_api.h"
 
-// knifesound_archive.cpp: 0x0208bcd4 .. 0x0208beac, 12 functions. Address -> name:
-//   0x0208bcd4 Knife_Sound_Archive_ctor, 0x0208bce4 knifeSoundNop0, 0x0208bce8 Knife_Sound_Archive_dtor_Archive,
-//   0x0208bcfc knifeSoundNop1, 0x0208bd00 Knife_Sound_Archive_apply, 0x0208bd24 knifeSoundSetupPlayers,
-//   0x0208bd34 Knife_Sound_ArchivePlayer_startSequenceArchive, 0x0208bda8 Knife_Sound_ArchivePlayer_startSequence,
-//   0x0208bdec knifeSoundClearWord, 0x0208bdf8 knifeSoundSetWordReturnOne,
-//   0x0208be04 Knife_Sound_DataManager_loadGroup, 0x0208be58 Knife_Sound_DataManager_loadSequence
+// Knife::Sound: the Archive base class, the ArchivePlayer sequence starters, the DataManager loaders and small slot
+// functions of the sound classes.
 
-// Knife::Sound base constructor (0x0208bcd4, 12 bytes with its literal; 0x0208bcd8 is inside it, not a function of its own):
-// writes the base vtable (Knife_Sound_Archive_vtable) to the first word of the object
 extern u8 Knife_Sound_Archive_vtable[];
 
+// Constructor of the Archive base class: sets its vtable.
 void Knife_Sound_Archive_ctor(void *self) {
     *(void **)self = Knife_Sound_Archive_vtable;
 }
-
-// Knife::Sound leaf and archive destructor (0x0208bce4 .. 0x0208bcfc).
-//   0x0208bce4 knifeSoundNop0, 0x0208bce8 Knife_Sound_Archive_dtor_Archive
 
 // Empty slot: a bare return
 void knifeSoundNop0(void *self) {
@@ -38,14 +30,8 @@ void *Knife_Sound_Archive_dtor_Archive(void *self) {
     return self;
 }
 
-// Knife::Sound leaf slot functions (the one-instruction bodies of the Handle and Archive classes). They take the object
-// as self; the vtable pointer is written by the constructors, which are not in this unit.
-//   0x0208bcd8 knifeSoundSetVtbl, 0x0208bce4 knifeSoundNop0, 0x0208bcfc knifeSoundNop1,
-//   0x0208bd00 Knife_Sound_Archive_apply, 0x0208bd24 knifeSoundSetupPlayers, 0x0208bdec knifeSoundClearWord,
-//   0x0208bdf8 knifeSoundSetWordReturnOne, 0x0208becc knifeSoundNop2, 0x0208bee4 knifeSoundNop3,
-//   0x0208bee8 knifeSoundReturnZero, 0x0208bef0 knifeSoundGetFlag0e
-
 extern "C" void knifeSoundNop1(void *self);
+// Empty: the base destructor of Archive, which the MemoryArchive destructors call.
 void knifeSoundNop1(void *self) {
 }
 
@@ -64,7 +50,6 @@ void knifeSoundSetupPlayers(void *unused, void **handle) {
 
 // Knife::Sound::ArchivePlayer sequence starters (0x0208bd34, 0x0208bda8). Each takes a new sequence handle from the
 // system, starts an entry on its player, and keeps the handle (its id is the last argument) or releases it.
-//   0x0208bd34 Knife_Sound_ArchivePlayer_startSequenceArchive, 0x0208bda8 Knife_Sound_ArchivePlayer_startSequence
 
 // Starts the archive entry (a, b, c, d, e) on the handle's player; returns the handle, or NULL when the start fails.
 void *Knife_Sound_ArchivePlayer_startSequenceArchive(void *self, s32 a, s32 b, s32 c, s32 d, s32 e) {
@@ -110,7 +95,6 @@ int knifeSoundSetWordReturnOne(void *self, u32 value) {
 
 // Knife::Sound::DataManager loaders (0x0208be04, 0x0208be58). The manager's first word is the archive; the heap's
 // first word is passed on to the sound system.
-//   0x0208be04 Knife_Sound_DataManager_loadGroup, 0x0208be58 Knife_Sound_DataManager_loadSequence
 extern const char dataManager_loadGroupExprText[];
 extern const char dataManager_loadGroupFileName[];
 extern const char dataManager_loadGroupFuncName[];

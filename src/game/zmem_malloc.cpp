@@ -3,10 +3,8 @@
 #include "global.h"
 #include "engine/vblank.h"
 
-// zMalloc (0x0202a39c): first-fit allocator over the block table at zmemHeap (u16 entry count, then {u16 start,
-// u16 end} records, offsets from the table base). It tries the block ending at the heap top bgScreenPages first and
-// otherwise places the block just below an existing one; the new block is cleared. Returns NULL if nothing fits.
-
+// First-fit allocation from the block table of zmemHeap: tries just below the heap top (bgScreenPages), else just below
+// an existing block. Returns the cleared block, or NULL if nothing fits.
 void *zMalloc(u16 size) {
     u8 *top = bgScreenPages;
     u8 *bs;

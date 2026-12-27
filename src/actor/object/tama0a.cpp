@@ -3,13 +3,7 @@
 #include "global.h"
 #include "actor/object/object_handlers.h"
 
-// tama0a.cpp: 0x0207c974 .. 0x0207cdb4, 9 functions. Address -> name:
-//   0x0207c974 Tama0a, 0x0207c9a8 tama0a_init, 0x0207ca34 tama0a_move, 0x0207cb1c Tama0b,
-//   0x0207cb58 tama0a_type0_init, 0x0207cc1c tama0a_type0_move, 0x0207ccfc tama0a_type1_init,
-//   0x0207cd40 tama0a_type1_move, 0x0207cd98 Tama0c
-
-// Tama0a actor family. Address -> name (original names from symbols.txt):
-//   0x0207c974 Tama0a, 0x0207c9a8 tama0a_init, 0x0207ca34 tama0a_move, 0x0207cb1c Tama0b
+// Actors tama0a, tama0b and tama0c: a shooting effect on the parent, the shots it makes, and the dispatcher of tama0c.
 
 extern const EntityFunc tama0a_actions[]; // Tama0a action table, indexed by e->action
 
@@ -100,8 +94,8 @@ void tama0a_type0_init(Entity *e) {
     EnqueueSFX(0x9d);
 }
 
-// tama0a_type0_move (0x0207cc1c): the shot flies, its height rises by 2 per frame. On landing (height >= 0) it spawns
-// the ground effect and, for type2 0, four shots in the odd directions of a random quadrant, then removes itself.
+// The shot flies and falls 2 pixels per frame. On landing it makes the ground effect and, for type2 0, four new shots
+// at right angles from a random odd direction, then removes itself.
 void tama0a_type0_move(Entity *e) {
     MoveDir(e);
     UpdateAnimationSingleFrame(e);
@@ -133,8 +127,7 @@ void tama0a_type0_move(Entity *e) {
     PutObjWork(e);
 }
 
-// 0x0207ccfc tama0a_type1_init (original type1_init): starts the type 1 ball in action 1 with a default timer of 5.
-
+// Starts the type 1 shot, with a timer of 5 when none was given.
 void tama0a_type1_init(Entity *e) {
     e->action = 1;
     if (e->timer == 0) {
@@ -144,9 +137,6 @@ void tama0a_type1_init(Entity *e) {
     e->hitbox = tama0a_type1Hitbox;
     InitAnimationForceUpdate(e, 1);
 }
-
-// Tama0a actor family. Address -> name (original names from symbols.txt):
-//   0x0207cd40 tama0a_type1_move, 0x0207cd98 Tama0c
 
 // tama0a_type1_move, 0x0207cd40. Once the shot hits a wall (wall flags nonzero) it counts the timer down; when the
 // timer ends or the wall is the 0xffff kind, it leaves a smoke puff and removes itself.

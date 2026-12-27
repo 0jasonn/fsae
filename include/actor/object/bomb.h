@@ -8,7 +8,7 @@
 // Bomb-only fields of the Entity overlay (from 0x68 on).
 typedef struct BombVars {
     u8 unk_00[0x68];
-    s32 carrierLink; // 0x68: non-zero while the bomb is carried; cleared by bomb_lift
+    s32 carrierLink; // 0x68: non-zero makes a lying bomb explode at once (bomb_move); cleared by bomb_lift
 } BombVars;
 
 // Table of per-subaction handlers used by bomb_lift (bomb_liftTable).

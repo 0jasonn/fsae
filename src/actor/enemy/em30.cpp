@@ -3,6 +3,9 @@
 #include "actor/enemy/delprt.h"
 #include "actor/enemy/em29.h"
 
+// Actor em30, Vaati's arms: type 0 is the end of an arm, which moves round the body (em2f) and opens a flower, types 1
+// and 2 are the two halves of that flower and type 3 a piece of the arm (ude). The file also holds handlers of em31.
+
 // Overlay for the timer state of the em30 parts (also declared in em28.h, which clashes with em29.h).
 typedef struct Vars_Timer {
     /* 00 */ u8 unk_00[0x74];
@@ -37,12 +40,6 @@ typedef struct Vars_Em30Flower {
     /* 70 */ u8 soundPlayed;      // the opening sound of this animation cycle was played
 } Vars_Em30Flower;
 #define VFLOWER(e) VARS(Vars_Em30Flower, e)
-
-// Actor em30: moveInit, Em30, em30_type0, em30_type0_init, em30_type0_wait, type0_open, type0_blossom, type0_close,
-// type0_suihei, type0_suiheiWait, type0_cercle, type0_kamae, type0_attackInit, type0_attackOpen, type0_attackBlossom,
-// type0_attackClose, type0_attackEnd, em30_type1, em30_type2, em30_type3, setUde, setFlower,
-// Enemy_SetSpriteFromTable, damageCheck, flowerTamaSet, Em30CheckAttack, Em30GetRightColor, Enemy_RunHandlerTable,
-// em31_normal, em31_damage.
 
 extern const EntityFunc em30_typeTable[];
 extern const s8 em30_zByFrame[];
@@ -105,8 +102,7 @@ extern const EntityFunc em31_stateTable[];
 extern const EntityFunc em31_handlerTable[];
 extern const u8 em30_type0Hitbox[];
 
-// Em29 (0x020417e8): a follower whose parent raises trigger bit 0 restarts in action 6.
-// Then runs the action handler and, for type 2, the two helpers below and a 0x1e-frame cycle that plays sound 0x59.
+// Creates the two arm pieces, then sets up the arm and starts to wait.
 void em30_type0_init(Entity *e) {
     if (setUde(e) == 0) {
         return;
@@ -122,9 +118,9 @@ void em30_type0_init(Entity *e) {
     VARM(e)->chainFlags = 1;
     InitAnimationForceUpdate(e, 0);
 }
-// em30_type0_wait (0x02042398): when the timer runs out, picks a turn sign from the direction, takes a
-// remainder with a table value per player count, and goes to action 2 or 5 from the parent's flag bit for the type.
 
+// When the timer runs out, picks the turning sense and the colours, then opens its flower (action 2) if the body's bit
+// for this arm is set, else turns out level (action 5).
 void em30_type0_wait(Entity *e) {
     e->timer--;
     if (e->timer != 0) {
@@ -139,9 +135,6 @@ void em30_type0_wait(Entity *e) {
         e->action = 5;
     }
 }
-// type0_attackBlossom (0x02042818): counts the phase timer down. Above 0x5a the parts animate with bit 0x80 set
-// when they are in play. Between 0x1e and 0x5a the bit is cleared. At 0x1e the bit is set again. At 0 this entity
-// goes to action 0xc and both parts restart their animations.
 
 extern const u32 flagBits[];
 
@@ -299,8 +292,7 @@ void type0_attackOpen(Entity *e) {
     UpdateAnimationSingleFrame(e);
 }
 
-// Em29 (0x020417e8): a follower whose parent raises trigger bit 0 restarts in action 6.
-// Then runs the action handler and, for type 2, the two helpers below and a 0x1e-frame cycle that plays sound 0x59.
+// Open flower, 300 frames: it can be hit until 90 frames are left, fires a volley with 30 left, then closes.
 void type0_attackBlossom(Entity *e) {
     UpdateAnimationSingleFrame(e);
     W(e)->phaseTimer--;
@@ -341,9 +333,6 @@ void type0_attackBlossom(Entity *e) {
     InitAnimationForceUpdate(VPARTS(e)->partA, 4);
     InitAnimationForceUpdate(VPARTS(e)->partB, 5);
 }
-// em30_type1 (0x020429c8): on the first action starts action 1 with animation 2 and sets up with
-// Enemy_SetSpriteFromTable. Every frame updates the child through ObjPosCopyOfs32. While the frame bit 2 is set, plays sound 0x9c
-// once, using the flag byte at 0x70 to remember it.
 
 // type0_attackClose (0x0204294c): advances the parts; when the frame flag is set, goes to action 0xd, clears
 // the parent's flag byte and deletes both parts.
@@ -369,8 +358,8 @@ void type0_attackEnd(Entity *e) {
     }
 }
 
-// Em29 (0x020417e8): a follower whose parent raises trigger bit 0 restarts in action 6.
-// Then runs the action handler and, for type 2, the two helpers below and a 0x1e-frame cycle that plays sound 0x59.
+// Flower half: takes its colour from the arm on the first frame, stays on the arm's end and plays sound 0x9c with the
+// animation.
 void em30_type1(Entity *e) {
     if (e->action == 0) {
         e->action = 1;
@@ -391,9 +380,7 @@ void em30_type1(Entity *e) {
     }
 }
 
-// em30_type2 (0x02042a5c): on the first action starts action 1 with animation 3 and sets up with
-// Enemy_SetSpriteFromTable. Every frame updates the child through ObjPosCopyOfs32.
-
+// The other flower half: takes its colour from the arm and stays on the arm's end.
 void em30_type2(Entity *e) {
     if (e->action == 0) {
         e->action = 1;
@@ -404,8 +391,6 @@ void em30_type2(Entity *e) {
     }
     ObjPosCopyOfs32(e->child, e, 0, 1);
 }
-// setUde (0x02042c18): allocates two parts, links both to this entity's parent and to this entity, copies
-// this entity's position into each, and registers both. Returns FALSE when either allocation fails.
 
 // em30_type3 (0x02042abc): a segment of the em30 chain: starts action 1 with animation 6, then every frame places itself
 // between its parent and child (type2 = segment number) and, while the child is in the 0x60 or 0xa0 direction and
@@ -456,8 +441,7 @@ void em30_type3(Entity *e) {
     e->spriteSettings.drawList = e->spriteSettings.oamPriority;
 }
 
-// Em29 (0x020417e8): a follower whose parent raises trigger bit 0 restarts in action 6.
-// Then runs the action handler and, for type 2, the two helpers below and a 0x1e-frame cycle that plays sound 0x59.
+// Creates the two pieces (type 3) between the body and this arm. Returns FALSE when there are no free objects.
 BOOL setUde(Entity *e) {
     Entity *first;
     Entity *second;
@@ -484,9 +468,8 @@ BOOL setUde(Entity *e) {
     return FALSE;
 }
 
-// setFlower (0x02042cc8): like setUde with different types and directions. Stores the
-// two parts in this entity's part slots and plays sound 0xa2.
-
+// Creates the two flower halves (types 1 and 2) on the arm's end and plays sound 0xa2. Returns 0 when there are no free
+// objects.
 int setFlower(Entity *e) {
     Entity *first;
     Entity *second;
@@ -512,22 +495,15 @@ int setFlower(Entity *e) {
     }
     return 0;
 }
-// Enemy_SetSpriteFromTable (0x02042d7c): picks the sprite index from em30_spriteTable by the child's state and this type,
-// and copies it into the second sprite index field.
 
+// Gives a flower half its colour from the colour pair of the arm (child).
 void Enemy_SetSpriteFromTable(Entity *e) {
     e->spriteSettings.basePalette = em30_spriteTable[VARM(e->child)->colorIndex + e->type - 1];
     e->spriteSettings.palette = e->spriteSettings.basePalette;
 }
 
-// flowerTamaSet (0x02042f30): picks one of three spawn groups at random. Group 0 makes three type-2 parts
-// (the two side ones are offset from this entity), group 1 makes three type-3 parts, and group 2 makes four type-1
-// parts placed at this entity's position and plays sound 0x9f.
-
-// damageCheck (0x02042dc8): checks both parts of the boss (the entities at 0x78 and 0x7c) for a hit of the matching
-// kind. Only when both parts were hit by the same attack does the boss take damage: the parent gets its invulnerability
-// frames from the knockback of the attack (copied to the child), loses the damage (halved outside wireless mode),
-// resets its direction and drops rupees.
+// Both halves of the flower must be hit in the same frame, each by the player of its colour. Then the body loses health
+// (the larger damage of the two, halved outside wireless mode), flashes and drops items.
 void damageCheck(Entity *e) {
     int hitFlags = 0;
     {
@@ -588,8 +564,7 @@ void damageCheck(Entity *e) {
 // Revisit once the real source shape is known (see docs/nonmatching/fake_random_arg.md).
 #define RANDOM_WITH_ARG(x) (((u32 (*)(u32))Random)((u32)(x)))
 
-// Em29 (0x020417e8): a follower whose parent raises trigger bit 0 restarts in action 6.
-// Then runs the action handler and, for type 2, the two helpers below and a 0x1e-frame cycle that plays sound 0x59.
+// Fires one of three volleys at random: three tama 5 side by side, three tama 5 fanned out, or four tama 0xb.
 void flowerTamaSet(Entity *e) {
     Entity *spawned;
     switch (RANDOM_WITH_ARG((u32)e) % 3) {
@@ -674,8 +649,8 @@ void flowerTamaSet(Entity *e) {
         break;
     }
 }
-// Em30CheckAttack (0x02043148): true for a part (tags 3/0x30, type 0, action 0xb) whose phase timer is past 0x5a.
 
+// Returns TRUE for an arm whose open flower can be hit now.
 BOOL Em30CheckAttack(Entity *e) {
     if (e->objKind == 3 && e->objId == 0x30 && e->type == 0 && e->action == 0xb) {
         if (W(e)->phaseTimer > 0x5a) {
@@ -685,8 +660,7 @@ BOOL Em30CheckAttack(Entity *e) {
     return FALSE;
 }
 
-// Em30GetRightColor (0x02043184): the sprite index of part B for a part with tags 3/0x30, or 0xff otherwise.
-
+// Returns the player number for the colour of the arm's second flower half, or 0xff if e is not part of em30.
 u8 Em30GetRightColor(Entity *e) {
     if (e->objKind != 3 || e->objId != 0x30) {
         return 0xff;
@@ -694,22 +668,18 @@ u8 Em30GetRightColor(Entity *e) {
     return VPARTS(e)->partB->spriteSettings.basePalette - 7;
 }
 
-// Enemy_RunHandlerTable (0x020431b8): runs this entity's handler from em31_handlerTable.
-
+// Per-frame update of em31: runs the handler for the enemy's condition.
 void Enemy_RunHandlerTable(Entity *e) {
     EnemyFunctionHandler(e, em31_handlerTable);
 }
 
-// em31_normal (0x020431cc): runs the handler for this entity's action from em31_stateTable.
-
+// Normal condition of em31: runs the current action.
 void em31_normal(Entity *e) {
     em31_stateTable[e->action](e);
 }
 
-// em31_damage (0x020431e8): a contact byte from 0x84 up to 0x22 (wrapping past 0xff) sets the direction from
-// unk_3e, may flip bit 2 of the sprite settings, and spawns an effect at this entity. Contact 0x80 turns this entity by
-// two steps. Then the generic knockback handler runs.
-
+// Hit handler of em31: flies off the way it was knocked and drops an item behind it (by type, random for type 0); a
+// kind 0 touch only turns it a little. Then the shared knockback.
 void em31_damage(Entity *e) {
     u8 contact = e->contactFlags;
     u8 offset = contact - 0x84;
@@ -738,5 +708,3 @@ void em31_damage(Entity *e) {
     GenericKnockback(e, em31_handlerTable);
 }
 
-// em31_move (0x020433dc): animates, runs honyaMove, and removes the entity when it is outside the
-// box around (0x168, 0x190) of size (0x120, 0xd0).

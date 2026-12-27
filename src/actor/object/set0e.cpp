@@ -6,6 +6,7 @@ typedef struct Vars_Set0e {
     u32 typeBits;
 } Vars_Set0e;
 
+// Set object 0x0e: waits for the type bits, then creates item type2 (with smoke unless timer is 1) and removes itself.
 void Set0e(Entity *e) {
     Entity *item;
 

@@ -2,14 +2,7 @@
 #include "ui/stagesel_common.h"
 #include "actor/object/tama04_2.h"
 
-// tama04.cpp: 0x0207e5c0 .. 0x0207e76c, 10 functions. Address -> name:
-//   0x0207e5c0 Tama03, 0x0207e5dc tama03_nop, 0x0207e5e0 tama03_nop2, 0x0207e5e4 Tama04, 0x0207e60c tama04_normal,
-//   0x0207e628 tama04_damage, 0x0207e650 tama04_init, 0x0207e6a8 tama04_move, 0x0207e700 tama04_hajiki,
-//   0x0207e734 tama04_hajikiInit
-
-// Tama03 and Tama04 actor families. Address -> name (original names from symbols.txt; dsd names without one):
-//   0x0207e5c0 Tama03, 0x0207e5dc tama03_nop, 0x0207e5e0 tama03_nop2, 0x0207e5e4 Tama04,
-//   0x0207e60c tama04_normal, 0x0207e628 tama04_damage
+// Actor tama04, a shot that is flicked back (hajiki) off walls and hits, and the small actor tama03.
 
 extern const EntityFunc tama03_actions[]; // Tama03 action table, indexed by e->action
 extern const EntityFunc tama04_normalActions[]; // tama04_normal action table, indexed by e->action
@@ -49,10 +42,7 @@ void tama04_damage(Entity *e) {
     tama04_hajikiInit(e);
 }
 
-// tama04 family, address -> name (original names from symbols.txt):
-//   0x0207e650 tama04_init, 0x0207e6a8 tama04_move, 0x0207e700 tama04_hajiki, 0x0207e734 tama04_hajikiInit
-
-// tama04_init, 0x0207e650. Moves to the next action, lowers the actor by 2, sets the hitbox and the flick state.
+// Starts the actor in the next action: 2 pixels up, with shadow, hit box and animation.
 void tama04_init(Entity *e) {
     e->action = e->action + 1;
     e->z.HALF.HI = e->z.HALF.HI - 2;
@@ -64,8 +54,8 @@ void tama04_init(Entity *e) {
     InitAnimationForceUpdate(e, 0);
 }
 
-// tama04_move, 0x0207e6a8. Animates the actor; when it is blocked it runs the blocked handler, when it hits a wall it
-// starts the flick, and it is removed when no wall was hit.
+// Animates and moves. When the move is stopped, removes the actor (wall flags 0xffff) or turns it back and starts the
+// flick.
 void tama04_move(Entity *e) {
     UpdateAnimationSingleFrame(e);
     if (func_0208b668(e) == 0) {

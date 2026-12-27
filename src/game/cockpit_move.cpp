@@ -63,8 +63,7 @@ void pinch_bgm_check(void) {
     BgmSet();
 }
 
-// Copies the katti graphics of the current player's state (nutBits.defense of the current player) to the screen.
-
+// Loads the katti graphic of the current player's defense power-up level when the level has changed.
 void kattiUpdate(void) {
     u8 kind;
 
@@ -284,6 +283,7 @@ void cockpit_write_rupee(u16 *dst, u32 value, u8 count, u16 flags) {
     } while (count != 0);
 }
 
+// Draws the rupee count (up to 99999, at least three digits) and its icon, which blinks during a rupee bonus.
 void rupee_disp(void) {
     u32 rupees;
     u8 digits;
@@ -322,8 +322,7 @@ void rupee_disp(void) {
     cockpit_write_rupee((u16 *)hudTileMap[cockpitState.bufferIndex] + 0x2de, rupees, digits, 0x3000);
 }
 
-// addrupee_disp (0x020274d0): draws the rupee gain/loss counters next to the rupee count (cockpitState +0x14..+0x23).
-
+// Draws the signed amount of the latest rupee gain or loss above the count, unless a modal pause dialog covers it.
 void addrupee_disp(void) {
     s32 frame[4];
     s32 value;

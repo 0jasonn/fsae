@@ -17,10 +17,10 @@
 #include "game/dispctrl_api.h"
 #include "engine/data_0212c540.h"
 
-// Multiplayer main loop and warp-out: multiplay_main, warp_check, time_bonus, get_time_bonus, multiplay_warp.
+// Main loop of a multiplayer stage and its warp out.
 
-// Per-frame main of the multiplayer game (multiplay_main, 0x02047e34).
-
+// Main step of a running stage: handles pause and bound players, runs encounters, objects, switches, scrolling and
+// drawing, then checks for game over (stopRequest) and the warp out.
 void multiplay_main(void) {
     u8 current;
     u8 other;
@@ -143,6 +143,8 @@ extern const u16 timeBonusThresholdsAlt[];
 extern const u16 *const timeBonusValues[];
 extern const u16 *const timeBonusValuesAlt[];
 
+// Returns TRUE when the players reported by ComGetStatus are all in warpPlayerMask and no player has health 0 or
+// statusFlags bit 0 set.
 BOOL warp_check(void) {
     u8 i;
     for (i = 0; i < gameState.playerCount; i++) {
@@ -156,6 +158,7 @@ BOOL warp_check(void) {
     return (ComGetStatus() & 0xf) == gameState.warpPlayerMask;
 }
 
+// Shows telop 0x3ea with the play time (minutes, seconds), the rupee bonus and the number of players.
 void time_bonus(void) {
     u32 seconds = gameState.frameCount / 60;
     int playerCount = gameState.playerCount;
@@ -169,6 +172,7 @@ void time_bonus(void) {
     telopRequest.params[3] = (u16)playerCount;
 }
 
+// Returns the rupee bonus for the play time, by player count and time bracket (gameMode 6 has its own tables).
 u16 get_time_bonus(void) {
     u8 i;
     u32 seconds = gameState.frameCount / 60;
@@ -196,6 +200,8 @@ extern const WarpSfxList multiplayWarpSfx;  // multiplayWarpSfx
 extern const u16 multiplayWarpSfxTimes[2];  // multiplayWarpSfxTimes: timer values at which the sounds play
 extern u16 playerKeysPrev[];
 
+// End of a stage, by taskSubStep: shows the time bonus with its sounds, adds the bonus rupees (sometimes creating set
+// object 0x51), fades out and goes on to the next floor, fairy demo, ranking or stage select.
 void multiplay_warp(void) {
     u8 i;
     u8 j;

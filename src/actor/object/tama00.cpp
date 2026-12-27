@@ -1,12 +1,7 @@
 #include "engine/functions.h"
 #include "ui/stagesel_common.h"
 
-// tama00.cpp: 0x0207c7c8 .. 0x0207c974, 7 functions. Address -> name:
-//   0x0207c7c8 Tama00, 0x0207c7f0 tama00_normal, 0x0207c80c tama00_damage, 0x0207c834 tama00_init,
-//   0x0207c898 tama00_move, 0x0207c8f8 tama00_hajiki, 0x0207c92c tama00_hajikiInit
-
-// Tama00 actor family. Address -> name (original names from symbols.txt):
-//   0x0207c7c8 Tama00, 0x0207c7f0 tama00_normal, 0x0207c80c tama00_damage
+// Actor tama00: a shot that flies straight and is flicked away (hajiki) when a wall or a hit turns it back.
 
 extern const EntityFunc tama00_actions[]; // Tama00 action table (indexed by the value of func_02085294)
 extern const EntityFunc tama00_normalActions[]; // tama00_normal action table, indexed by e->action
@@ -34,9 +29,6 @@ void tama00_damage(Entity *e) {
 
 extern const u8 tama00_hitbox[]; // hitbox of the tama00 actor
 
-// Tama00 projectile, init. Address -> name:
-//   0x0207c834 tama00_init (original name)
-
 // Starts the actor: next action, one step up, animation from the direction.
 void tama00_init(Entity *e) {
     u32 settings;
@@ -59,9 +51,6 @@ void tama00_init(Entity *e) {
     anim = (u8)(anim >> 4);
     InitAnimationForceUpdate(e, anim);
 }
-
-// Tama00 actor family. Address -> name (original names from symbols.txt):
-//   0x0207c898 tama00_move, 0x0207c8f8 tama00_hajiki, 0x0207c92c tama00_hajikiInit
 
 // tama00_move, 0x0207c898. Moves the animation and checks the wall flags: 0xffff removes the actor, another value
 // (a wall) starts the flick motion, zero only runs the common update.

@@ -23,6 +23,7 @@
 // Recognize standard non-allocating placement construction in this fixed storage.
 #pragma use_simple_stdpnew on
 
+// Placement form of operator new: returns the given address, to construct a view in static storage.
 inline void *operator new(size_t, void *storage) throw() {
     return storage;
 }
@@ -275,6 +276,7 @@ void playStyleSelUIView_update(PlayStyleSelUIView *self) {
     fileSelUIViewCtrl_addOamEntry_0ad964(CTRL, 0x17);
 }
 
+// Clears the text screen of the view and sends it to both screen layers.
 void playStyleSelUIView_clearScreen(PlayStyleSelUIView *self) {
     FileSelectionTilemap *&bg1 = fileSelBuffers.bg1;
     MIi_CpuClear32(0, bg1, sizeof(FileSelectionTilemap));

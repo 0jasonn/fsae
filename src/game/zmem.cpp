@@ -2,13 +2,10 @@
 #include "game/zmem.h"
 #include "global.h"
 
-// zMalloc / zFree module. The block table at zmemHeap holds a u16 entry count, followed by 4-byte entries
-// {u16 start, u16 end} (offsets from the table base). zMalloc (0x0202a39c, not matched yet) allocates below the heap
-// top bgScreenPages and belongs before zFree in this file.
-//   zFree (0x0202a568): removes the entry whose start is the block offset, moving the last entry into its place.
+// zMalloc / zFree module. The block table at zmemHeap holds a u16 entry count, followed by 4-byte entries {u16 start,
+// u16 end} (offsets from the table base). zMalloc is in zmem_malloc.cpp.
 
-
-// zFree (0x0202a568)
+// Removes the table entry of block, moving the last entry into its place.
 void zFree(void *block) {
     u16 *table = (u16 *)zmemHeap;
     u16 i = 0;

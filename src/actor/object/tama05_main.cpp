@@ -4,14 +4,12 @@
 #include "global.h"
 #include "actor/object/tama04_2.h"
 
-
-// Tama05 (0x0207e76c): a contact with bit 7 set removes the actor; when the toucher is a player with status bit 0x80
-// (or a type 3 actor with a different contact value) the actor first moves a hit effect onto itself. Otherwise the
-// action runs, and the actor is removed once its parent has no health left.
 extern "C" {
 void Tama05(Entity *e);
 }
 
+// Removes the actor on a contact (with a hit effect for a player with status bit 0x80, and for type 3) or when its
+// parent is dead; otherwise runs the current action.
 void Tama05(Entity *e) {
     if (e->contactFlags & 0x80) {
         if ((e->type == 3 && e->contactFlags != 0x80) ||

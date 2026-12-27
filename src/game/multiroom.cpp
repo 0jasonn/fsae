@@ -1,8 +1,7 @@
 #include "actor/object/multiroom.h"
 
-// Multiplayer room setup: places the scroll window around the followed entity, loads the room map and builds the
-// inverse cell index tables of the two layers. 0x02056f4c MultiRoomInit
-
+// Loads a room (demos and frame select): places the scroll window around mapState.target, loads the map and its BG
+// animation and builds the cell index tables of both layers.
 void MultiRoomInit(u16 room) {
     Entity *target;
     s16 targetX;

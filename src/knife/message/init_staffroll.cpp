@@ -15,6 +15,8 @@ extern u8 staffRollTextTokenizer[];
 extern "C" ChainNode staffRollRenderTargets_dtorNode;
 extern "C" ChainNode staffRollTextRenderer_dtorNode;
 extern "C" ChainNode staffRollTextTokenizer_dtorNode;
+// Static initialiser of the staff roll: constructs its 16 render targets, its text renderer and its tokenizer and
+// registers their destructors.
 extern "C" void __sinit_020df470(void) {
     __cxa_vec_ctor(staffRollRenderTargets, 0x10, sizeof(Knife::Message::RenderTarget), (void *)Knife_Message_RenderTarget_RenderTarget, (void *)Knife_Message_RenderTarget_dtor_RenderTarget_0a2dd4);
     __register_global_object(0, (void *)subTask_staffroll_destroyRenderTargets, &staffRollRenderTargets_dtorNode);

@@ -3,6 +3,9 @@
 #include "global.h"
 #include "actor/enemy/em2e.h"
 
+// Actor em2e: an enemy that comes in up to four forms (type), warns before each of five randomly picked attacks (mode),
+// and breaks into pieces, hiding in one of them.
+
 typedef struct Vars_02036314 {
     /* 00 */ u8 unk_00[0x6e];
     /* 6e */ u16 unk_6e;
@@ -29,7 +32,8 @@ typedef struct Vars_Flag {
     /* 70 */ s32 spawnFlag;
 } Vars_Flag;
 
-
+// Per-frame update: runs the current action; a player it touches gets the lasting effect of set 0x55 (status bit
+// 0x400).
 void em2e_main(Entity *e) {
     em2e_actions[e->action](e);
     if (!(e->contactFlags & 0x80)) {
@@ -49,6 +53,7 @@ void em2e_main(Entity *e) {
     playerWork[e->contactedEntity->type].statusFlags |= 0x400;
 }
 
+// Sets up the enemy, hides the status panels, takes the camera and starts to assemble itself.
 void em2e_init(Entity *e) {
     e->layer = 0x4000;
     e->spriteSettings.draw = 1;
@@ -67,6 +72,8 @@ void em2e_init(Entity *e) {
     V(e)->unk_6e = 0;
 }
 
+// Assembling: pieces fly in, the picture flickers between shapes, then the form is taken on and the first attack
+// picked. After being destroyed it comes back as the next form.
 void em2e_gatherwait(Entity *e) {
     if (e->type == 0) {
         BindPlayers();
@@ -154,6 +161,7 @@ void em2e_gatherwait(Entity *e) {
     atSelect(e);
 }
 
+// Warning before an attack: shakes, spins or bounces by mode, then starts the attack.
 void em2e_sign(Entity *e) {
     UpdateAnimationSingleFrame(e);
     UpdateGravity(e, 0x2000);
@@ -234,6 +242,8 @@ void em2e_sign(Entity *e) {
     }
 }
 
+// Hops: at each landing picks a new direction (random or towards a player, by mode) and may leave a fire post. After
+// timer hops picks the next attack.
 void em2e_move(Entity *e) {
     UpdateAnimationSingleFrame(e);
     LinearMoveUpdate(e);
@@ -261,6 +271,7 @@ void em2e_move(Entity *e) {
     atSelect(e);
 }
 
+// Breaks apart: blinks and throws out pieces, the first of which becomes its core (child), then hides.
 void em2e_break(Entity *e) {
     if (e->type == 4 && em2e_type4Hidden != 0) {
         e->action = 6;
@@ -306,6 +317,7 @@ void em2e_break(Entity *e) {
     V(e)->hideTimer = 5;
 }
 
+// Hidden at the core piece: if that is destroyed in time the form is beaten, else it assembles again after the wait.
 void em2e_hide(Entity *e) {
     Entity *target = e->child;
     e->x.HALF.HI = target->x.HALF.HI;
@@ -327,11 +339,13 @@ void em2e_hide(Entity *e) {
     e->direction = CalculateDirectionTo(e->x.HALF.HI, e->y.HALF.HI, 0x1f8, 0x1f8);
 }
 
+// Runs the common death and marks the type as 5.
 void em2e_die(Entity *e) {
     EmDie(e);
     e->type = 5;
 }
 
+// Starts assembling: jumps and collects pieces for a while; a beaten form 1 or 2 also loads the pictures of the next.
 void gatherInit(Entity *e) {
     if (e->health == 0) {
         u8 level = e->type;
@@ -350,6 +364,8 @@ void gatherInit(Entity *e) {
     V(e)->sparkCount = 0;
 }
 
+// Picks the next attack (mode) by the form's weighted odds, never the same twice in a row, and starts its warning. Mode
+// 2 comes first.
 void atSelect(Entity *e) {
     if (V(e)->mode != 2 && V(e)->fxSpawned == 0) {
         V(e)->mode = 2;
@@ -368,6 +384,7 @@ void atSelect(Entity *e) {
     V(e)->homeX = e->x.HALF.HI;
 }
 
+// Half of the time leaves a fire post (tama 0xf, type2 2) at (x, y).
 void firepostSet(Entity *e, u16 x, u16 y) {
     if (Random() & 1) {
         return;

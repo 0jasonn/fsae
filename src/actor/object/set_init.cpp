@@ -3,9 +3,10 @@
 #include "global.h"
 #include "actor/object/set_init.h"
 
-// Actor setup (module set). Address -> name:
-//   0x02057614 SetInit (original name): applies the sprite and palette settings of the setup tables to a new actor
+// Actor set-up (SetInit): gives a new actor the graphics, palette and sprite of its entry in the setup tables.
 
+// Applies the setup table entry of the actor's id (and type, for ids with a sub-table) once: graphics, palette and
+// sprite, with other palettes for a few actors in themes 2 and 3.
 void SetInit(Entity *e) {
     const u16 *rec;
     u16 colorInfo;

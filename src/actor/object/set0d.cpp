@@ -19,10 +19,12 @@ void set0d_typeDispatch(Entity *e) {
     set0d_typeActions[e->type](e);
 }
 
+// Runs the handler of the current action.
 void crystal0(Entity *e) {
     crystal0_actions[e->action](e);
 }
 
+// Sets up the first crystal piece below the player of type2, in that player's colour and translucent.
 void cry0_init(Entity *e) {
     u8 action = e->action;
     e->spriteSettings.draw = 1;
@@ -37,6 +39,7 @@ void cry0_init(Entity *e) {
     InitAnimationForceUpdate(e, 0);
 }
 
+// Once, when the piece has risen 0x38 above its anchor, adds the next crystal piece 0x40 below it.
 void set_crystal_child(Entity *e) {
     Entity *child;
     if (e->unk_16 != 0) {
@@ -55,16 +58,19 @@ void set_crystal_child(Entity *e) {
     child->parent = e;
 }
 
+// Keeps the first piece 0x18 below its player.
 void cry0_move(Entity *e) {
     e->x.HALF.HI = playerWork[e->type2].entity->x.HALF.HI;
     e->y.HALF.HI = playerWork[e->type2].entity->y.HALF.HI + 0x18;
     set_crystal_child(e);
 }
 
+// Further crystal piece: runs the handler of the current action.
 void crystal1(Entity *e) {
     crystal1_actions[e->action](e);
 }
 
+// Sets the piece up with the palette of the piece above (parent) and its starting y as anchor.
 void cry1_init(Entity *e) {
     u8 action = e->action;
     e->spriteSettings.draw = 1;
@@ -77,16 +83,20 @@ void cry1_init(Entity *e) {
     InitAnimationForceUpdate(e, 1);
 }
 
+// Stays 0x40 below the piece above.
 void cry1_move(Entity *e) {
     e->x.HALF.HI = e->parent->x.HALF.HI;
     e->y.HALF.HI = e->parent->y.HALF.HI + 0x40;
     set_crystal_child(e);
 }
 
+// Rupee count plate of a player: runs the handler of the current action.
 void cry1_plate(Entity *e) {
     cry1_plate_actions[e->action](e);
 }
 
+// Keeps the plate 0x28 above its player, within screen y 0x10 to 0x90. When the player is above that, the plate stays
+// at the top with another animation.
 void plate_posY_set(Entity *e) {
     s16 screenY = e->parent->y.HALF.HI - mapState.scrollY;
 
@@ -147,6 +157,8 @@ void plate_init_058460(Entity *e) {
     GetSetWork(13, 7, 0)->parent = e;
 }
 
+// Follows the player and counts the shown rupees up (taskSubStep 1) or shows the total at once (2 and up); removed on
+// removeFlag.
 void plate_move(Entity *e) {
     plate_posY_set(e);
     if (taskSubStep == 1) {
@@ -161,12 +173,14 @@ void plate_move(Entity *e) {
     }
 }
 
+// Common setup of the digit objects of the plate.
 void rupee_init(Entity *e) {
     e->action++;
     e->spriteSettings.drawList = 0;
     e->spriteSettings.oamPriority = 0;
 }
 
+// Puts the digit at offset dx on its plate and shows the digit (count / divisor) % 10.
 void rupee_move(Entity *e, s8 dx, u32 divisor) {
     e->spriteSettings.draw = 2;
     e->x.HALF.HI = e->parent->x.HALF.HI + dx - 1;
@@ -180,6 +194,7 @@ void rupee_move(Entity *e, s8 dx, u32 divisor) {
     }
 }
 
+// Ones digit of the plate.
 void rupee1(Entity *e) {
     if (e->action == 0) {
         rupee_init(e);
@@ -187,6 +202,7 @@ void rupee1(Entity *e) {
     rupee_move(e, 0xc, 1);
 }
 
+// Tens digit of the plate.
 void rupee10(Entity *e) {
     if (e->action == 0) {
         rupee_init(e);
@@ -194,6 +210,7 @@ void rupee10(Entity *e) {
     rupee_move(e, 0x6, 10);
 }
 
+// Hundreds digit of the plate.
 void rupee100(Entity *e) {
     if (e->action == 0) {
         rupee_init(e);
@@ -201,6 +218,7 @@ void rupee100(Entity *e) {
     rupee_move(e, 0, 100);
 }
 
+// Thousands digit of the plate.
 void rupee1000(Entity *e) {
     if (e->action == 0) {
         rupee_init(e);
@@ -208,6 +226,7 @@ void rupee1000(Entity *e) {
     rupee_move(e, -6, 1000);
 }
 
+// Ten thousands digit of the plate.
 void rupee10000(Entity *e) {
     if (e->action == 0) {
         rupee_init(e);
@@ -215,6 +234,7 @@ void rupee10000(Entity *e) {
     rupee_move(e, -12, 10000);
 }
 
+// Coin that drops on a player: runs the handler of the current action.
 void coin(Entity *e) {
     coin_actions[e->action](e);
 }
@@ -237,6 +257,7 @@ extern "C" void coin_init(Entity *e) {
     SoundReq(0x215);
 }
 
+// Every 8 frames creates a sparkle near e (kirakira = glitter).
 void kirakira_set(Entity *e) {
     Entity *child;
     if ((frameState.frameCount & 7) != 0) {
@@ -250,6 +271,7 @@ void kirakira_set(Entity *e) {
     child->y.HALF.HI = e->y.HALF.HI + (Random() & 7) - 3;
 }
 
+// Falls with sparkles and flashing; at y 0x34 it arrives, sets state 4 (item get) for the player and plays two sounds.
 void coin_move(Entity *e) {
     UpdateAnimationSingleFrame(e);
     MoveDir(e);
@@ -265,13 +287,13 @@ void coin_move(Entity *e) {
     e->spriteSettings.palette = ((frameState.frameCount & 2) == 0) ? 0 : 3;
 }
 
+// Stays flashing and sparkling.
 void coin_wait(Entity *e) {
     kirakira_set(e);
     e->spriteSettings.palette = ((frameState.frameCount & 2) == 0) ? 0 : 3;
 }
 
-// Displays a player's rank plate and reveals it when its delay expires.
-
+// Rank plate of a player (type2: bits 0-1 player, bits 4-5 rank): appears after (rank + 1) * 0x1e frames with a sound.
 void rank_plate(Entity *e) {
     u8 rank;
 
@@ -296,6 +318,7 @@ void rank_plate(Entity *e) {
     }
 }
 
+// One sparkle: falls slowly until its animation ends.
 void kirakira(Entity *e) {
     if (e->action == 0) {
         e->action++;
@@ -318,6 +341,7 @@ void kirakira(Entity *e) {
     }
 }
 
+// Center piece at x 0x98: takes the height of player 0 while the flags of area 0 are clear, then rises to y 0x68.
 void center(Entity *e) {
     e->action = 1;
     e->x.HALF.HI = 0x98;

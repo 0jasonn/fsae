@@ -3,7 +3,7 @@
 
 #include "engine/entity.h"
 
-#include "engine/scene_slot.h" // struct NPC_WORK_ (the records of the NPC slot table data_02134d30)
+#include "engine/scene_slot.h" // struct NPC_WORK_ (the records of the NPC slot table npcWorks)
 
 typedef s32 (*NpcScriptFunc)(NPC_WORK_ *npc);
 

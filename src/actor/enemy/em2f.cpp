@@ -4,14 +4,10 @@
 #include "global.h"
 #include "engine/message_request.h"
 
-// Actor em2f: em2f_main, em2f_init, em2f_initWait, em2f_appear, em2f_mesWait, em2f_noOp, em2f_flash1, em2f_flashWait,
-// em2f_demoWait, em2f_taiden, em2f_plDown, em2f_downWait, em2f_demoMove, em2f_demoEnd, em2f_change, em2f_tsubomiInit,
-// em2f_tsubomiCloseWait, em2f_tsubomiSuihei, em2f_tsubomiCercle, em2f_tsubomiKamae, em2f_tsubomiAttackInit,
-// em2f_tsubomiAttack, em2f_tsubomiAttackEnd, em2f_tsubomiEnd, em2f_stormInitWait, em2f_stormGetTama, em2f_stormWait,
-// em2f_stormMove, em2f_stormSmashInit, em2f_stormSmash, em2f_stormSmashEnd, em2f_fiveInitWait, em2f_fiveAttackMove,
-// em2f_fiveAttackWait, em2f_fiveAttack, em2f_fiveMove, em2f_die, em2f_dieWait, em2f_dieDemo, nextSet, setTsubomi,
-// tsubomiCloseWaitSet, getTsubomiMoveInfo, tblMove.
+// Actor em2f, Vaati (gufu) as the last boss: the entrance scene, three attacks (two arms, a storm ring, shots from the
+// middle) and the death scene. The action is one step of a scene or attack.
 
+// Per-frame update: starts the death scene when health runs out, then runs the current action.
 void em2f_main(Entity *e) {
     if (e->health == 0 && e->action < 0x23) {
         e->action = 0x23;
@@ -19,6 +15,7 @@ void em2f_main(Entity *e) {
     em2f_actions[e->action](e);
 }
 
+// Sets up Vaati above the arena, with health by difficulty and number of players, and holds the players.
 void em2f_init(Entity *e) {
     e->action = 1;
     e->timer = 0xb4;
@@ -51,6 +48,7 @@ void em2f_init(Entity *e) {
     gameState.currentBgmId = 0xffff;
 }
 
+// Entrance: the screen fades for 180 frames while the held players look around, then Vaati shows and they are startled.
 void em2f_initWait(Entity *e) {
     BindPlayers();
     u8 timer = --e->timer;
@@ -86,6 +84,7 @@ void em2f_initWait(Entity *e) {
     }
 }
 
+// Comes down to height 0x30, then shows message 0x194.
 void em2f_appear(Entity *e) {
     BindPlayers();
     UpdateAnimationSingleFrame(e);
@@ -101,6 +100,7 @@ void em2f_appear(Entity *e) {
     MessageRequest(0x194);
 }
 
+// Waits for the message to be read, then flashes the screen.
 void em2f_mesWait(Entity *e) {
     BindPlayers();
     UpdateAnimationSingleFrame(e);
@@ -129,9 +129,11 @@ void em2f_mesWait(Entity *e) {
     MakeFadeBuff256(0x100);
 }
 
+// Empty: action 4 has nothing to do.
 void em2f_noOp(Entity *e) {
 }
 
+// Changes the map behind the flash, then fades back.
 void em2f_flash1(Entity *e) {
     GufuFuyusnd(e);
     BindPlayers();
@@ -147,6 +149,7 @@ void em2f_flash1(Entity *e) {
     FadeSet(2, 8);
 }
 
+// Waits for the fade to end.
 void em2f_flashWait(Entity *e) {
     BindPlayers();
     UpdateAnimationSingleFrame(e);
@@ -157,6 +160,7 @@ void em2f_flashWait(Entity *e) {
     }
 }
 
+// Waits, then creates the charge (tama 0xa, type 1).
 void em2f_demoWait(Entity *e) {
     BindPlayers();
     UpdateAnimationSingleFrame(e);
@@ -174,6 +178,7 @@ void em2f_demoWait(Entity *e) {
     e->action = 8;
 }
 
+// When the charge has built up (taiden), drops a ball (tama 0xb) from Vaati.
 void em2f_taiden(Entity *e) {
     BindPlayers();
     UpdateAnimationSingleFrame(e);
@@ -192,6 +197,7 @@ void em2f_taiden(Entity *e) {
     e->action = 9;
 }
 
+// When the ball reaches the ground, every player is knocked down, facing away from it.
 void em2f_plDown(Entity *e) {
     BindPlayers();
     UpdateAnimationSingleFrame(e);
@@ -212,6 +218,7 @@ void em2f_plDown(Entity *e) {
     }
 }
 
+// Waits while the players lie there.
 void em2f_downWait(Entity *e) {
     BindPlayers();
     UpdateAnimationSingleFrame(e);
@@ -228,6 +235,7 @@ void em2f_downWait(Entity *e) {
     }
 }
 
+// Comes down to height 4.
 void em2f_demoMove(Entity *e) {
     BindPlayers();
     UpdateAnimationSingleFrame(e);
@@ -240,6 +248,7 @@ void em2f_demoMove(Entity *e) {
     }
 }
 
+// Starts the fight: camera back on the player, players get up, boss music and status panels on.
 void em2f_demoEnd(Entity *e) {
     UpdateAnimationSingleFrame(e);
     GufuFuyusnd(e);
@@ -270,6 +279,7 @@ void em2f_demoEnd(Entity *e) {
     CockpitOn();
 }
 
+// Between attacks: flies back to its spot, waits, then picks the next attack.
 void em2f_change(Entity *e) {
     UpdateAnimationSingleFrame(e);
     if ((u16)(e->x.HALF.HI - 0x1f7) <= 2 && (u16)(e->y.HALF.HI - 0x19f) <= 2) {
@@ -286,6 +296,7 @@ void em2f_change(Entity *e) {
     GufuFuyusnd(e);
 }
 
+// Arm attack: during the animation creates the two arms (tsubomi).
 void em2f_tsubomiInit(Entity *e) {
     if (e->frame & 1) {
         if (setTsubomi(e) == 0) {
@@ -299,6 +310,7 @@ void em2f_tsubomiInit(Entity *e) {
     UpdateAnimationSingleFrame(e);
 }
 
+// Waits for the chosen arm to finish its first opening, then orders both to turn out level.
 void em2f_tsubomiCloseWait(Entity *e) {
     UpdateAnimationSingleFrame(e);
     if (V(e)->subPhase != 0) {
@@ -309,6 +321,7 @@ void em2f_tsubomiCloseWait(Entity *e) {
     e->timer = 0x3c;
 }
 
+// Waits until both arms are level (suihei), then starts to fly a path.
 void em2f_tsubomiSuihei(Entity *e) {
     UpdateAnimationSingleFrame(e);
     if (V(e)->subPhase != 0xf) {
@@ -325,6 +338,7 @@ void em2f_tsubomiSuihei(Entity *e) {
     e->spriteSettings.drawList = e->spriteSettings.oamPriority;
 }
 
+// Flies the path while the arms circle round it; at the end of the path waits for both arms to finish their circles.
 void em2f_tsubomiCercle(Entity *e) {
     if (V(e)->subPhase == 0) {
         if (tblMove(e) == 0) {
@@ -339,6 +353,7 @@ void em2f_tsubomiCercle(Entity *e) {
     UpdateAnimationSingleFrame(e);
 }
 
+// Short pause, then lets the arms take their stance (kamae).
 void em2f_tsubomiKamae(Entity *e) {
     if (--e->timer == 0) {
         e->action = 0x13;
@@ -348,6 +363,7 @@ void em2f_tsubomiKamae(Entity *e) {
     UpdateAnimationSingleFrame(e);
 }
 
+// When both arms are ready, orders the chosen one to attack.
 void em2f_tsubomiAttackInit(Entity *e) {
     if (V(e)->subPhase == 3 && --e->timer == 0) {
         V(e)->subPhase = flagBits[V(e)->tsubomiSlot + 2];
@@ -356,6 +372,7 @@ void em2f_tsubomiAttackInit(Entity *e) {
     UpdateAnimationSingleFrame(e);
 }
 
+// Waits until the arm's attack is over.
 void em2f_tsubomiAttack(Entity *e) {
     UpdateAnimationSingleFrame(e);
     if (V(e)->subPhase == 0) {
@@ -363,6 +380,7 @@ void em2f_tsubomiAttack(Entity *e) {
     }
 }
 
+// Chooses an arm again until three attacks are done, then removes the arms.
 void em2f_tsubomiAttackEnd(Entity *e) {
     if (--e->subtimer != 0) {
         tsubomiCloseWaitSet(e);
@@ -373,6 +391,7 @@ void em2f_tsubomiAttackEnd(Entity *e) {
     InitAnimationForceUpdate(e, 4);
 }
 
+// Waits for the animation, then goes back to its spot.
 void em2f_tsubomiEnd(Entity *e) {
     UpdateAnimationSingleFrame(e);
     if (!(e->frame & 0x80)) {
@@ -384,6 +403,7 @@ void em2f_tsubomiEnd(Entity *e) {
     InitAnimationForceUpdate(e, 0);
 }
 
+// Waits, then starts the storm attack.
 void em2f_stormInitWait(Entity *e) {
     UpdateAnimationSingleFrame(e);
     if (--e->timer != 0) {
@@ -398,6 +418,7 @@ void em2f_stormInitWait(Entity *e) {
     e->spriteSettings.drawList = e->spriteSettings.oamPriority;
 }
 
+// Creates the ring of storm bullets during the animation.
 void em2f_stormGetTama(Entity *e) {
     UpdateAnimationSingleFrame(e);
     if (e->frame & 1) {
@@ -415,6 +436,7 @@ void em2f_stormGetTama(Entity *e) {
     InitAnimationForceUpdate(e, 0);
 }
 
+// Holds still while the ring turns, then starts to fly a path.
 void em2f_stormWait(Entity *e) {
     UpdateAnimationSingleFrame(e);
     stormMove(e);
@@ -425,6 +447,8 @@ void em2f_stormWait(Entity *e) {
     getStormMoveInfo(e);
 }
 
+// Flies the path with the ring turning, until the path ends or a coloured bullet of the ring is hit (then this is the
+// last storm).
 void em2f_stormMove(Entity *e) {
     UpdateAnimationSingleFrame(e);
     stormMove(e);
@@ -434,6 +458,7 @@ void em2f_stormMove(Entity *e) {
     e->action = 0x1b;
 }
 
+// Lets the ring finish its swell before the smash.
 void em2f_stormSmashInit(Entity *e) {
     UpdateAnimationSingleFrame(e);
     stormMove(e);
@@ -465,6 +490,7 @@ void em2f_stormSmash(Entity *e) {
     EnqueueSFX(0x9f);
 }
 
+// After the smash does the storm again, three times in all, then goes back to its spot.
 void em2f_stormSmashEnd(Entity *e) {
     UpdateAnimationSingleFrame(e);
     if (--e->timer != 0) {
@@ -483,6 +509,7 @@ void em2f_stormSmashEnd(Entity *e) {
     e->spriteSettings.drawList = e->spriteSettings.oamPriority;
 }
 
+// Waits before the third attack.
 void em2f_fiveInitWait(Entity *e) {
     UpdateAnimationSingleFrame(e);
     if (--e->timer == 0) {
@@ -491,6 +518,7 @@ void em2f_fiveInitWait(Entity *e) {
     }
 }
 
+// Flies to the middle of the arena, leaving images of itself.
 void em2f_fiveAttackMove(Entity *e) {
     UpdateAnimationSingleFrame(e);
     if ((u16)(e->x.HALF.HI - 0x1f7) <= 2 && (u16)(e->y.HALF.HI - 0x1f7) <= 2) {
@@ -508,6 +536,7 @@ void em2f_fiveAttackMove(Entity *e) {
     GufuFuyusnd(e);
 }
 
+// Waits, then picks how many extra volleys to fire.
 void em2f_fiveAttackWait(Entity *e) {
     UpdateAnimationSingleFrame(e);
     if (--e->timer != 0) {
@@ -518,6 +547,7 @@ void em2f_fiveAttackWait(Entity *e) {
     V(e)->attackCounter = em2f_fiveAttackCounts[Random() & 7];
 }
 
+// Fires a volley (tama 0xa) every 240 frames; the last one is of the other kind (type2 1).
 void em2f_fiveAttack(Entity *e) {
     UpdateAnimationSingleFrame(e);
     if (--e->timer == 0) {
@@ -547,6 +577,7 @@ void em2f_fiveAttack(Entity *e) {
     }
 }
 
+// Flies a path, pausing at its corners; then fires again, three times in all, before going back to its spot.
 void em2f_fiveMove(Entity *e) {
     UpdateAnimationSingleFrame(e);
     if (e->timer != 0) {
@@ -574,6 +605,7 @@ void em2f_fiveMove(Entity *e) {
     }
 }
 
+// Death: blinks for 180 frames, waits until every player is on their feet, then restores them and fades.
 void em2f_die(Entity *e) {
     if (e->statusFlags != 0) {
         e->statusFlags = 0;
@@ -615,6 +647,7 @@ void em2f_die(Entity *e) {
     gufuBindPls();
 }
 
+// Blinks on, then starts the end scene (set 0x69).
 void em2f_dieWait(Entity *e) {
     UpdateAnimationSingleFrame(e);
     e->spriteSettings.draw ^= 1;
@@ -632,6 +665,7 @@ void em2f_dieWait(Entity *e) {
     e->spriteSettings.draw = 1;
 }
 
+// End scene: keeps the players held and animates.
 void em2f_dieDemo(Entity *e) {
     BindPlayers();
     UpdateAnimationSingleFrame(e);
@@ -678,6 +712,7 @@ void nextSet(Entity *e) {
     e->subtimer = 3;
 }
 
+// Creates the two arms (em30), one on each side. Returns FALSE when there are no free objects.
 BOOL setTsubomi(Entity *e) {
     Entity *first;
     Entity *second;
@@ -703,6 +738,7 @@ BOOL setTsubomi(Entity *e) {
     return FALSE;
 }
 
+// Picks which arm acts next (tsubomiSlot, usually the other one) and waits for it.
 void tsubomiCloseWaitSet(Entity *e) {
     e->action = 0xf;
     V(e)->tsubomiSlot = em2f_slotNext[V(e)->tsubomiSlot][Random() & 7];
@@ -712,6 +748,7 @@ void tsubomiCloseWaitSet(Entity *e) {
     V(e)->subPhase = flagBits[V(e)->tsubomiSlot];
 }
 
+// Picks one of four flight paths for the arm attack and takes its first point.
 void getTsubomiMoveInfo(Entity *e) {
     V(e)->pathCursor = em2f_tsubomiPaths[Random() & 3];
     V(e)->targetX = *V(e)->pathCursor++;
@@ -720,6 +757,8 @@ void getTsubomiMoveInfo(Entity *e) {
     V(e)->pathWait = 0x80;
 }
 
+// One step along the path, turning towards the target point. Returns 0 at the end of the path, 2 when a point was
+// reached and 1 otherwise.
 int tblMove(Entity *e) {
     if (V(e)->pathWait != 0) {
         V(e)->pathWait--;

@@ -3,15 +3,15 @@
 #include "actor/enemy/rewcell_one.h"
 #include "global.h"
 
-// write_* (0x020470e8 to 0x02047450): cell writes and the native init routines that call them.
-// write_native_init_047450 is a bare return; named write_native_init_047450.
+// Random stage set-ups (module write): cell writes, block lists and events.
 
-// Writes x and y into the two halves of a cell position pair (rewrite with weight 0x4000).
+// Writes cell x at position pos[0] and cell y at position pos[1] of the lower layer.
 void write_cell(u16 *pos, u16 x, u16 y) {
     RewCellOne(x, pos[0], 0x4000);
     RewCellOne(y, pos[1], 0x4000);
 }
 
+// Writes the cells 0x447 and 0x43e (or 0x460 and 0x455) at three places, each picked at random from its alternatives.
 void write_native_init_04711c(u8 param) {
     if (Random() & 1) {
         write_cell(cellPos_c0fe, 0x447, 0x43e);
@@ -36,6 +36,7 @@ void write_native_init_04711c(u8 param) {
     }
 }
 
+// Places the blocks of one list of each of two pairs, picked at random.
 void write_native_init_0471f8(u8 param) {
     if (Random() & 1) {
         RandomBlockSet(nativeInitList_445d, param);
@@ -49,6 +50,7 @@ void write_native_init_0471f8(u8 param) {
     }
 }
 
+// Sets up the events of one list of each of four pairs, picked at random (MultiEventSet).
 void write_native_init_04725c(u8 param) {
     if (Random() & 1) {
         MultiEventSet(eventList_e32a, 0, 0, param);
@@ -72,6 +74,7 @@ void write_native_init_04725c(u8 param) {
     }
 }
 
+// Places the blocks of one list of each of two pairs, picked at random.
 void write_native_init_047334(u8 param) {
     if (Random() & 1) {
         RandomBlockSet(nativeInitList_f23a, param);
@@ -85,6 +88,7 @@ void write_native_init_047334(u8 param) {
     }
 }
 
+// Places the blocks of one of three lists, picked at random.
 void write_native_init_047398(u8 param) {
     switch (Random() % 3) {
     case 0:
@@ -99,6 +103,7 @@ void write_native_init_047398(u8 param) {
     }
 }
 
+// Places the blocks of one of two lists, picked at random.
 void write_native_init_047414(u8 param) {
     if (Random() & 1) {
         RandomBlockSet(nativeInitList_fb76, param);
@@ -107,5 +112,6 @@ void write_native_init_047414(u8 param) {
     }
 }
 
+// Empty: does nothing (also used as an entry of taskTable).
 void write_native_init_047450(u8 param) {
 }

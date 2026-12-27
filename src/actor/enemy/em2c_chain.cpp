@@ -4,8 +4,8 @@
 
 // Actor em2c: creating the objects of the second and third stage and moving the stems.
 
-// set2nd (0x0203432c): makes the six objects of the second stage (two levers, two locks and two end parts), places
-// them around the controller and registers them. Returns 0 when there are not enough free work objects.
+// Creates the six objects of the second stage (two levers, two flowers and two stem managers), places them above and
+// below the body and registers them. Returns 0 when there are not enough free work objects.
 int set2nd(Entity *e) {
     Entity *partA;
     Entity *partB;

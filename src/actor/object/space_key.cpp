@@ -2,9 +2,9 @@
 #include "actor/object/idoyukaSp.h"
 #include "global.h"
 
-// Space key actor (module space_key). Address -> name:
-//   0x02059e7c space_key (original name)
+// Actor space_key: places a key at the start when the area's key part bit is set.
 
+// Creates a key item (set actor 0 type 5) here when the area's bit of keyPartFlags is set, then removes itself.
 void space_key(Entity *e) {
     Entity *child;
 

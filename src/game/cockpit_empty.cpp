@@ -3,7 +3,6 @@
 #include "types.h"
 #include "game/cockpit.h"
 
-// Empty function (dsd name func_02027778, plain symbol): returns at once.
-
+// Empty: cockpit_load and CockpitOn call it where the cockpit graphics are set up.
 void func_02027778(void) {
 }

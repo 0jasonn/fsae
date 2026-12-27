@@ -2,10 +2,9 @@
 #include "global.h"
 #include "types.h"
 
-// Functions in this file (module igoal, original names from the debug build):
-//   yukaRewCell (yukaRewCell(OBJ_WORK_*)), igoalRewCell (igoalRewCell(OBJ_WORK_*))
-
 #include "engine/map_state.h"
+
+// Module igoal: rewrites the four map cells under a 16x16 object, as the goal (igoal) or as floor (yuka).
 
 // yukaRewCell (0x0203c044): rewrites the same four cells as igoalRewCell, with the ids and flag of the layer kind
 // (layer >> 14 == 2 uses 0x7b..0x7e with flag 0x8000, otherwise 0x52..0x55 with flag 0x4000).

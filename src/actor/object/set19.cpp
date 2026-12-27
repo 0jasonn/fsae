@@ -3,9 +3,7 @@
 #include "actor/object/setcommon.h"
 #include "actor/object/set19.h"
 
-// Set19 actor (module set19). Address -> name:
-//   0x02065834 Set19 (dispatcher, was Set19)
-//   0x02065850 set19_init, 0x020658b4 set19_move, 0x020658dc set19_wait
+// Cell watcher (module set19), set object 0x19: sets a flag when the cell under it changes.
 
 // Dispatcher: runs the handler for the current action.
 void Set19(Entity *e) {

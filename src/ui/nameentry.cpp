@@ -136,6 +136,7 @@ void nameEntryUIView_viewWillApper(nameEntryUIView *self) {
     *(volatile u32 *)0x4001000 = (*(volatile u32 *)0x4001000 & ~0x1f00) | 0x1900;
 }
 
+// Draws the keyboard: centres the text of the character entries, redraws all 0x47 texts and sends the screen.
 void nameEntryUIView_keybord_disp(void *self) {
     u32 i;
 

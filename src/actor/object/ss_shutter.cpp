@@ -2,17 +2,15 @@
 #include "global.h"
 #include "actor/object/pot.h"
 
-// Shutter actor (module ss). Address -> name:
-//   0x02067bdc shutter_set (original name, state table ss_actions indexed by e->action)
-//   (ss_init at 0x02067bf8 is parked in scratch/agentC/nonmatching)
+// Actor shutter_set: watches the collision of one cell and runs an event list when it changes.
 
 extern EntityFunc ss_actions[]; // state table indexed by e->action
 
+// Runs the handler of the current action.
 void shutter_set(Entity *e) {
     ss_actions[e->action](e);
 }
 
-// Shutter actor (module ss): ss_init 0x02067bf8, ss_check 0x02067c4c, ss_wait 0x02067cc0.
 // The cell index is written x term first; mwcc then puts the shifted y term on the left in the output.
 
 // Shutter fields past the shared header
@@ -24,11 +22,13 @@ typedef struct Vars_Shutter {
 #define SHUTTER_CELL(e) \
     ((u16)(((((e)->x.HALF.HI - mapState.originX) >> 4) | ((((e)->y.HALF.HI - mapState.originY) >> 4) << 6))))
 
+// Remembers the collision value of the actor's cell.
 void ss_init(Entity *e) {
     e->action = 1;
     e->subtimer = GetCollisionData(SHUTTER_CELL(e), e->layer);
 }
 
+// When the cell's collision changes, picks an event list (type2 for the value 0xf, else timer) and goes on to ss_wait.
 void ss_check(Entity *e) {
     Vars_Shutter *v = VARS(Vars_Shutter, e);
     int state = GetCollisionData(SHUTTER_CELL(e), e->layer);
@@ -43,6 +43,7 @@ void ss_check(Entity *e) {
     v->linkWord = link;
 }
 
+// After 256 frames remembers the new collision value and runs the picked event list.
 void ss_wait(Entity *e) {
     Vars_Shutter *v = VARS(Vars_Shutter, e);
     u8 area;

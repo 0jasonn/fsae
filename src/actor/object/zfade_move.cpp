@@ -1,4 +1,3 @@
-// zfade_move 0x0205b800: matched in round 20 by storing x and y directly in both arms (no y join local).
 #include "engine/functions.h"
 #include "global.h"
 #include "actor/object/zfade.h"
@@ -6,6 +5,10 @@
 #include "engine/blend_request.h"
 #include "game/trianglewin.h"
 
+// The window effect of the zelda fade (zfade): the per-frame update.
+
+// Draws the window around the parent (or the screen centre), changes its size and angle by their speeds and ends when
+// the size leaves 0 to 500. x and y are stored directly in both arms (no joined local for y), which the match needs.
 void zfade_move(Entity *e) {
     Vars_Zfade *v = VARS(Vars_Zfade, e);
     if (e->parent == NULL) {

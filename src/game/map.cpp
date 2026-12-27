@@ -3,8 +3,7 @@
 #include "game/map.h"
 #include "actor/enemy/rewcell_one.h"
 
-// Map / collision-cell helpers (module map). Original names from the debug build.
-//   isAnkyo, PuyoAnkyo
+// Map / collision cell helpers (module map).
 
 extern const u16 puyoAnkyoCellTable[];
 

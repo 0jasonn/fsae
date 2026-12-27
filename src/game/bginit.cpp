@@ -4,8 +4,10 @@
 #include "engine/misc.h"
 #include "game/bginit.h"
 
-// Functions in this file: BgInit (0x02021a10).
+// Set-up of the background layers.
 
+// Sets up the two map layers (BG display entries and control values), empties the background animation slots and turns
+// on bits 9 and 10 of displayFlags.
 void BgInit(void) {
     u16 i;
     u32 *slot;

@@ -11,9 +11,8 @@
 #include "ui/widget/ctrl_draw.h"
 #include "knife/message/textrender_pict.h"
 
-// Knife::Message::TextRender (0x020a0f24 to 0x020a1668): the renderer that draws a message into a text area. Set up
-// from a message screen info, drawing of a string, the tag handlers (many are empty and have only dsd names), the
-// centring parameters and the canvas clear.
+// TextRender, the renderer that draws a message into a text area: set up from a message screen info, the tag handlers
+// (many are empty), the centring values and the canvas clear.
 
 // Knife_Message_TextRender_setupFromMsgScrn (0x020a0f24): sets up the text render from a message screen info: copies its parameters, builds the
 // canvas for the text area and draws the first character cells of the window into the screen buffer
@@ -76,14 +75,18 @@ void Knife_Message_TextRender_setupCanvas(KnifeTextRender *self, const TextRende
     Knife_Message_TextRender_setup(self);
 }
 
+// Sets the y offset of the text, used for the start position and added to the icons.
 void Knife_Message_TextRender_setOffsetY(KnifeTextRender *self, u8 value) {
     self->offsetY = value;
 }
 
+// Sets the number of pixels that a new line moves down.
 void Knife_Message_TextRender_setLineHeight(KnifeTextRender *self, u8 value) {
     self->lineHeight = value;
 }
 
+// Draws a byte string from the top left of the canvas: converts it to wide characters and lays them out in the writing
+// direction of the font. flag is not used.
 extern "C" void Knife_Message_TextRender_drawText(KnifeTextRender *self, const char *text, u32 flag) {
     u16 buf[0x100];
     MI_CpuFill(buf, 0, sizeof(buf));
@@ -118,6 +121,7 @@ void Knife_Message_TextRender_setup(void *a) {
 extern u8 textRenderCanvas_opsTable[]; // table stored at +0x18 of the renderer
 extern u8 msgGlyphColorMapIndex[]; // word the plain text stores the flag byte into
 extern "C" void Knife_Message_TextRender_onReadPlainText(void *a, const void *text);
+// Draws the first character of the run at the current position in the current colour map and advances past it.
 void Knife_Message_TextRender_onReadPlainText(void *a, const void *text) {
     KnifeTextRender *self = (KnifeTextRender *)a;
     const Knife::Message::Text *src = (const Knife::Message::Text *)text;
@@ -153,12 +157,15 @@ void Knife_Message_TextRender_onReadNewLine(void *a) {
 void Knife_Message_TextRender_onReadWaitTag(void) {
 }
 
+// Empty: the auto advance tag has no effect in TextRender.
 void Knife_Message_TextRender_onReadAutoTag(void) {
 }
 
+// Empty: the sync tag has no effect in TextRender.
 void Knife_Message_TextRender_onReadSyncTag(void) {
 }
 
+// Empty: the next page tag has no effect in TextRender.
 void Knife_Message_TextRender_onReadNextTag(void) {
 }
 
@@ -242,18 +249,23 @@ void Knife_Message_TextRender_onReadCenterTag(void *a) {
     self->centered = 1;
 }
 
+// Empty: the right alignment tag has no effect in TextRender.
 void Knife_Message_TextRender_onReadRightTag(void) {
 }
 
+// Empty: the size tag has no effect in TextRender.
 void Knife_Message_TextRender_onReadSizeTag(void) {
 }
 
+// Empty: the colour tag has no effect in TextRender.
 void Knife_Message_TextRender_onReadColorTag(void) {
 }
 
+// Empty: TextRender does not draw ruby text.
 void Knife_Message_TextRender_onReadRubyBeginTag(void) {
 }
 
+// Empty: TextRender does not draw ruby text.
 void Knife_Message_TextRender_onReadRubyEndTag(void) {
 }
 

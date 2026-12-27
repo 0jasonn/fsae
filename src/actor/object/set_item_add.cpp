@@ -5,10 +5,10 @@
 #include "actor/object/set_item_add.h"
 #include "knife/app/knife_app.h"
 
-// Actor setup (module set). Address -> name:
-//   0x0205784c SetItemAdd (original name): applies the item picked up by a player (hearts, rupees, key, power-ups, ...);
-//   in a single-player game the power-up levels are shared by both players.
+// Effects of collected items (SetItemAdd).
 
+// Gives the effect of an item to the one who picked it up: hearts, rupees, a key, a power-up, or losing rupees (type
+// 13). In single player both players share the power-up levels.
 void SetItemAdd(Entity *item, Entity *player) {
     KnifeApp *app = KnifeApp_getInstance();
     Entity *e0 = player;

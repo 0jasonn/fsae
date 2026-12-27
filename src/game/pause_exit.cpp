@@ -13,8 +13,7 @@
 #include "knife/comm/wireless_manager.h"
 #include "engine/task_state.h"
 
-// Pause exit and return: pause_exit, pause_return, pause_return_to_title, pause_retry, keyDisable,
-// Entity_DispatchByUnk09, LinkControl, Entity_InitSpriteColor, KobitoDemo.
+// The ways out of the pause (back to stage select, to the title, retry) and a few entity helpers.
 
 // pause_exit (0x0205420c): waits for the exit choice of the pause dialog. CommJoyCheck of the three keys (0xd0, 0xe0,
 // 0x70) selects option 1, 2 or 3 in pauseState.option; when the delay (pauseState.delayTimer) runs out the chosen option
@@ -69,11 +68,11 @@ extern u16 playerKeysPrev[];
 extern u8 plScratchBuffer[];
 extern const EntityFunc entityDispatchTable[];
 
-
 extern const s8 *const liftOffsetTables[];
 
 extern const VoidFunc rankingStepTable[];
 
+// Once the fade is over, clears the screen and objects and goes back to the stage select.
 void pause_return(void) {
     if (blendRequest.blendEnabled != 0) {
         return;
@@ -159,11 +158,12 @@ extern u16 playerKeysPrev[];
 extern u8 plScratchBuffer[];
 extern const EntityFunc entityDispatchTable[];
 
-
 extern const s8 *const liftOffsetTables[];
 
 extern const VoidFunc rankingStepTable[];
 
+// Once the fade is over, clears the screen and objects and restarts the stage with continueFlag set, so the saved
+// record is restored.
 void pause_retry(void) {
     if (blendRequest.blendEnabled != 0) {
         return;
@@ -183,6 +183,7 @@ void pause_retry(void) {
     taskSubStep = 0;
 }
 
+// In wireless play clears the keys of every player except the one who paused.
 void keyDisable(void) {
     u8 i;
     u8 playerCount;
@@ -198,10 +199,12 @@ void keyDisable(void) {
     }
 }
 
+// Runs the entry of entityDispatchTable for e->objId (the handler of objKind 1).
 void Entity_DispatchByUnk09(Entity *e) {
     entityDispatchTable[e->objId](e);
 }
 
+// Runs the control of player e->type (func_02086740) with keysHeld and keysPressed set to that player's keys.
 void LinkControl(Entity *e) {
     u16 savedA;
     u16 savedB;
@@ -220,6 +223,7 @@ void LinkControl(Entity *e) {
     keysPressed = savedB;
 }
 
+// Turns on double size affine drawing for e: allocates an affine slot and writes unscaled parameters to it.
 void Entity_InitSpriteColor(Entity *e) {
     u32 settings;
 
@@ -233,6 +237,7 @@ void Entity_InitSpriteColor(Entity *e) {
     ObjAffineSet(scrollArgs, objAffineSetAlt + (((*(u32 *)&e->spriteSettings) << 2) >> 27) * 0x20);
 }
 
+// Writes the affine parameters of e: the two scale words at unk_6c + 0xc and 0x10, no rotation.
 void KobitoDemo(Entity *e) {
     scrollArgs[0] = *(u32 *)&e->unk_6c[0xc];
     scrollArgs[1] = *(u32 *)&e->unk_6c[0x10];

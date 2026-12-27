@@ -4,12 +4,9 @@
 #include "actor/object/set11.h"
 #include "engine/player.h"
 
-// Set11 actor (module set11). Address -> name:
-//   0x020635bc Set11 (original name)
-//   0x020635d8 set11_init
-//   0x02063678 set11_move
-//   0x020637c8 set11_break (original name)
+// Breakable object (module set11), set object 0x11: wobbles when hit, breaks when hit with statusFlags bit 7 clear.
 
+// Runs the handler of the current action.
 void Set11(Entity *e) {
     set11_actions[e->action](e);
 }
@@ -37,6 +34,8 @@ void set11_init(Entity *e) {
 
 extern const s16 set11_scaleTable[];     // (x, y) pairs indexed by subtimer, was set11_scaleTable
 
+// While statusFlags bit 7 is set a hit only makes it wobble for 0x40 frames (with a sound); once the bit is clear a hit
+// breaks it.
 void set11_move(Entity *e) {
     Entity *other;
     u8 index;
@@ -81,6 +80,7 @@ timer_step:
     }
 }
 
+// Plays the breaking animation, then removes the object.
 void set11_break(Entity *e) {
     UpdateAnimationSingleFrame(e);
     if (e->frame & 0x80) {
