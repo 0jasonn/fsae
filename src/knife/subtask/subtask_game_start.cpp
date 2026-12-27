@@ -134,15 +134,15 @@ void subTask_game_start_init(void) {
         cell = &gameStartWorkPtr->cells[j];
         cell->cellResourceId = cellIds.ids[j];
         cell->scale = 0x1000;
-        cell->cellPlayer = (u8 *)subTask_GetNewCellAnimation(&cell->cellIndex);
+        cell->cellPlayer = subTask_GetNewCellAnimation(&cell->cellIndex);
         work = gameStartWorkPtr;
         ResPlayer_Start(cell->cellPlayer, NNS_G2dGetAnimSequenceByIdx(work->info.animBank, cell->cellResourceId), work->info.cellBank);
     }
     gameStartWorkPtr->cells[0].scale = 0;
-    *(s32 *)(gameStartWorkPtr->cells[0].cellPlayer + 0x14) = 0;
+    gameStartWorkPtr->cells[0].cellPlayer->cursor.speed = 0;
     ResPlayer_SeekAndRefresh(gameStartWorkPtr->cells[0].cellPlayer, 0);
     gameStartWorkPtr->cells[1].scale = 0;
-    *(s32 *)(gameStartWorkPtr->cells[1].cellPlayer + 0x14) = 0;
+    gameStartWorkPtr->cells[1].cellPlayer->cursor.speed = 0;
     ResPlayer_SeekAndRefresh(gameStartWorkPtr->cells[1].cellPlayer, 1);
 }
 
@@ -185,7 +185,7 @@ static inline void placeCellOffset(s32 i, s32 x, s32 offset, const s32 &y) {
 
 static inline void restartCell(s32 i, s32 sequence) {
     CELLS[i].scale = 0;
-    *(s32 *)(CELLS[i].cellPlayer + 0x14) = 0;
+    CELLS[i].cellPlayer->cursor.speed = 0;
     ResPlayer_SeekAndRefresh(CELLS[i].cellPlayer, sequence);
 }
 

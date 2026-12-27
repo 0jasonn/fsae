@@ -3,68 +3,64 @@
 #include "knife/message/text_box_api.h"
 
 extern "C" void TextStream_ReadU16(void);
-extern "C" u32 TextBox_LookupEntry(u8 *entry, u32 value);
 extern "C" u32 textBox_charReaderTable[];
 
 // TextBox_SetKindHandler (provisional name): TextBox_Init-style call on the record, then the handler at textBox_charReaderTable indexed by the kind byte at +7 of the info record at +0.
-void TextBox_SetKindHandler(u8 *self, u8 *arg) {
-    NftrFont_Init(arg, self);
-    *(u32 *)(self + 4) = textBox_charReaderTable[*(u8 *)(*(u8 **)self + 7)];
+void TextBox_SetKindHandler(NNSG2dFont *self, void *file) {
+    NftrFont_Init(file, self);
+    self->readChar = (u16 (*)(const u16 **))textBox_charReaderTable[self->data->encoding];
 }
 
 // TextBox_SetDefaultHandler (provisional name): the same record call, then the default handler TextStream_ReadU16 at +4.
-extern "C" void TextBox_SetDefaultHandler(u8 *self, u8 *arg);
-void TextBox_SetDefaultHandler(u8 *self, u8 *arg) {
-    NftrFont_Init(arg, self);
-    *(u32 *)(self + 4) = (u32)TextStream_ReadU16;
+void TextBox_SetDefaultHandler(NNSG2dFont *self, void *file) {
+    NftrFont_Init(file, self);
+    self->readChar = (u16 (*)(const u16 **))TextStream_ReadU16;
 }
 
 // TextBox_FindRange (provisional name): walks the list at +0x10 of the head record for the entry whose inclusive halfword range
 // holds value and returns TextBox_LookupEntry on it; 0xffff when none matches.
-extern "C" u32 TextBox_FindRange(u8 *self, u32 value);
-u32 TextBox_FindRange(u8 *self, u32 value) {
-    u8 *entry;
+u32 TextBox_FindRange(const NNSG2dFont *self, u32 value) {
+    NNSG2dFontCodeMap *entry;
 
-    entry = *(u8 **)(*(u8 **)self + 0x10);
-    while (entry != 0) {
-        if (*(u16 *)entry <= value && value <= *(u16 *)(entry + 2)) {
+    entry = self->data->codeMaps;
+    while (entry != NULL) {
+        if (entry->first <= value && value <= entry->last) {
             return TextBox_LookupEntry(entry, value);
         }
-        entry = *(u8 **)(entry + 8);
+        entry = entry->next;
     }
     return 0xffff;
 }
 
 // TextBox_FindRangeEntry (provisional name): the record of the list at +0xc of the head whose inclusive range holds value,
 // returned as entry + 8 + (value - low) * 3; when none matches the address of the head + 4.
-extern "C" u8 *TextBox_FindRangeEntry(u8 *self, u32 value);
-u8 *TextBox_FindRangeEntry(u8 *self, u32 value) {
-    u8 *entry;
-    u8 *head;
+NNSG2dGlyphWidth *TextBox_FindRangeEntry(const NNSG2dFont *self, u32 value) {
+    NNSG2dFontWidth *entry;
+    NNSG2dFontResource *head;
 
-    head = *(u8 **)self;
-    entry = *(u8 **)(head + 0xc);
-    while (entry != 0) {
-        if (*(u16 *)entry <= value && value <= *(u16 *)(entry + 2)) {
-            return entry + 8 + (value - *(u16 *)entry) * 3;
+    head = self->data;
+    entry = head->widths;
+    while (entry != NULL) {
+        if (entry->first <= value && value <= entry->last) {
+            return &entry->widths[value - entry->first];
         }
-        entry = *(u8 **)(entry + 4);
+        entry = entry->next;
     }
-    return head + 4;
+    return &head->defaultEntry;
 }
 
 // TextBox_MeasureSegment (provisional name): reads characters with the reader at +4 until a newline (0xa) or the end. Each
 // character adds base plus the signed width from its range entry. outState receives the reader state on a newline and 0 at the
 // end. The result is the total minus one base, or the total when it is not positive.
-s32 TextBox_MeasureSegment(u8 *self, s32 base, u32 state, u32 *outState) {
+s32 TextBox_MeasureSegment(const NNSG2dFont *self, s32 base, u32 state, u32 *outState) {
     u32 localState;
     s32 total;
     u32 (*reader)(u32 *);
     u32 c;
     u32 index;
-    u8 *entry;
+    NNSG2dGlyphWidth *entry;
 
-    reader = (u32 (*)(u32 *))*(u32 **)(self + 4);
+    reader = (u32 (*)(u32 *))self->readChar;
     localState = state;
     total = 0;
     c = reader(&localState);
@@ -75,10 +71,10 @@ s32 TextBox_MeasureSegment(u8 *self, s32 base, u32 state, u32 *outState) {
             }
             index = TextBox_FindRange(self, c);
             if (index == 0xffff) {
-                index = *(u16 *)(*(u8 **)self + 2);
+                index = self->data->defaultGlyph;
             }
             entry = TextBox_FindRangeEntry(self, index);
-            total += base + *(s8 *)(entry + 2);
+            total += base + entry->advance;
             c = reader(&localState);
         } while (c != 0);
     }

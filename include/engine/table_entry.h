@@ -2,9 +2,10 @@
 #define ENGINE_TABLE_ENTRY_H
 
 #include "engine/entity.h"
+#include "engine/res_anim.h"
 
 extern "C" {
-void *ResPlayerPool_getPlayer(u8 *self, s32 index);
+struct NNSG2dCellAnimation *ResPlayerPool_getPlayer(u8 *self, s32 index);
 }
 
 #endif

@@ -22,7 +22,7 @@ extern "C" void Knife_Message_TextRenderer_onReadColorTag(Knife::Message::TextRe
 extern "C" void Knife_Message_TextRenderer_onReadNewLine(Knife::Message::TextRenderer *self);
 
 // TextRenderer::onReadNewLine() (0x020a5f14): counts a line break while measuring; otherwise it ends the line, takes the
-// target's line position and adds the line spacing of the current app settings
+// target's line position and adds the line cell height of the font
 void Knife_Message_TextRenderer_onReadNewLine(Knife::Message::TextRenderer *self) {
     if (self->countingLines != 0) {
         self->lineCount++;
@@ -33,10 +33,10 @@ void Knife_Message_TextRenderer_onReadNewLine(Knife::Message::TextRenderer *self
         return;
     }
     {
-        u8 *settings = (u8 *)KnifeApp_getField20Address(KnifeApp_getInstance());
+        NNSG2dFont *font = KnifeApp_getFont(KnifeApp_getInstance());
 
         self->posX = self->target->textStartX;
-        self->posY = self->posY + (self->lineSpacing + (*(u8 **)(*(u8 **)settings + 8))[1]);
+        self->posY = self->posY + (self->lineSpacing + font->data->bitmap->cellHeight);
         self->currentLine = self->currentLine + 1;
     }
 }

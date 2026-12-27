@@ -18,6 +18,28 @@ typedef struct NNSG2dCellData {
     const NNSG2dCellOAMAttrData *pOamAttrArray;
 } NNSG2dCellData;
 
+// Character data that a cell has loaded when it is shown
+typedef struct NNSG2dCellVramTransferData {
+    u32 srcDataOffset;
+    u32 szByte;
+} NNSG2dCellVramTransferData;
+
+typedef struct NNSG2dVramTransferData {
+    u32 szByteMax;
+    NNSG2dCellVramTransferData *cellTransferData; // one per cell
+} NNSG2dVramTransferData;
+
+// Cell bank: the body of the CEBK block of an NCER file (offsets in the file, pointers after NNS_G2dUnpackNCE)
+typedef struct NNSG2dCellDataBank {
+    u16 numCells;                          // 0x00
+    u16 cellBankAttr;                      // 0x02: bit 0: the cells have bounds and are 0x10 bytes long
+    NNSG2dCellData *cells;                 // 0x04
+    u32 mappingMode;                       // 0x08
+    NNSG2dVramTransferData *vramTransfer;  // 0x0c
+    void *stringBank;                      // 0x10
+    void *extension;                       // 0x14
+} NNSG2dCellDataBank;
+
 typedef struct NNSG2dFVec2 {
     s32 x;
     s32 y;

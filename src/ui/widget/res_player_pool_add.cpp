@@ -9,10 +9,10 @@ s32 ResPlayerPool_add(void *owner, u16 w) {
     ResPlayerPool *pool = (ResPlayerPool *)owner;
     s32 result = -1;
     if (pool->count + 1 < 0x80) {
-        ResPlayerSlot *slot = &pool->slots[pool->count];
-        u8 *entry = NNS_G2dGetAnimSequenceByIdx(pool->entryTable, w);
+        NNSG2dCellAnimation *slot = &pool->slots[pool->count];
+        ResAnimSequence *entry = NNS_G2dGetAnimSequenceByIdx(pool->animBank, w);
         if (entry != NULL) {
-            ResPlayer_Start((u8 *)slot, entry, pool->cursorTable);
+            ResPlayer_Start(slot, entry, pool->cellBank);
             result = pool->count;
             pool->count = result + 1;
         }

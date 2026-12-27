@@ -3,6 +3,7 @@
 #include "knife/message/textlength.h"
 #include "knife/app/knife_app.h"
 #include "knife/message/text_tokenizer.h"
+#include "knife/message/text_box_api.h"
 
 // Functions in this file (original names from the debug build):
 //   Knife::Message::TextLengthAnalyzer::TextLengthAnalyzer() (0x020a16c4)
@@ -46,8 +47,6 @@ void Knife_Message_TextLengthAnalyzer_onTerminate(void *a) {
 // Functions in this file (original names from the debug build):
 //   Knife::Message::TextLengthAnalyzer::onReadPlainText(Knife::Message::Text const*) (0x020a1748)
 
-extern "C" s32 TextBox_FindRange(void *font, u16 character);
-extern "C" void *TextBox_FindRangeEntry(void *font, s32 index);
 
 // TextLengthAnalyzer::onReadPlainText(Text const*) (0x020a1748): adds the width of the first character of the text to the
 // current line and counts the character
@@ -57,18 +56,18 @@ void Knife_Message_TextLengthAnalyzer_onReadPlainText(void *a, const void *text)
     const Knife::Message::Text *src = (const Knife::Message::Text *)text;
     Knife::Message::Text copy;
     u32 character;
-    void *font;
+    NNSG2dFont *font;
     s32 index;
     s8 width;
 
     copy = *src;
     character = copy.readFirstCharacter(0);
-    font = KnifeApp_getField20Address(KnifeApp_getInstance());
+    font = KnifeApp_getFont(KnifeApp_getInstance());
     index = TextBox_FindRange(font, (u16)character);
     if (index == 0xffff) {
-        index = *(u16 *)(*(u8 **)font + 2);
+        index = font->data->defaultGlyph;
     }
-    width = *(s8 *)((u8 *)TextBox_FindRangeEntry(font, index) + 2);
+    width = TextBox_FindRangeEntry(font, index)->advance;
     self->counts[self->lineIndex] += (u16)width;
     self->charCount++;
 }

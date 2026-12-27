@@ -14,7 +14,7 @@ void *MenuFile_getCellBank(void *out, const void *path) {
 
     entry = Fs_GetDirFileOffset(path);
     if (entry != NULL) {
-        if (NNS_G2dGetUnpackedCellBank(entry, (u8 **)out) != 0) {
+        if (NNS_G2dGetUnpackedCellBank(entry, (NNSG2dCellDataBank **)out) != 0) {
             return entry;
         }
     }
@@ -27,7 +27,7 @@ void *MenuFile_getAnimBank(void *out, const void *path) {
 
     entry = Fs_GetDirFileOffset(path);
     if (entry != NULL) {
-        if (NNS_G2dGetUnpackedAnimBank(entry, (u8 **)out) != 0) {
+        if (NNS_G2dGetUnpackedAnimBank(entry, (KnbaBankHeader **)out) != 0) {
             return entry;
         }
     }

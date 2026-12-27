@@ -5,6 +5,7 @@
 
 #include "engine/entity.h"
 #include "sdk/gx/gx_types.h"
+#include "engine/res_anim.h"
 
 // Character data (CHAR block of an NCGR / NCBR file)
 typedef struct NNSG2dCharacterData {
@@ -24,6 +25,21 @@ typedef struct NNSG2dPaletteData {
     u32 szByte;
     void *pRawData;
 } NNSG2dPaletteData;
+
+// Header of the 2D resource files, then their blocks, each with the header below
+typedef struct NNSG2dBinaryFileHeader {
+    u32 signature;
+    u16 byteOrder;
+    u16 version;
+    u32 fileSize;
+    u16 headerSize;  // 0x0c: offset of the first block
+    u16 dataBlocks;  // 0x0e: number of blocks
+} NNSG2dBinaryFileHeader;
+
+typedef struct NNSG2dBinaryBlockHeader {
+    u32 kind;
+    u32 size;        // with this header: the distance to the next block
+} NNSG2dBinaryBlockHeader;
 
 // Screen data (SCRN block of an NSCR file); szByte bytes of screen entries follow the header
 typedef struct NNSG2dScreenData {
@@ -62,8 +78,8 @@ s32 NNS_G2dGetUnpackedCharacterData(void *file, NNSG2dCharacterData **out);
 s32 NNS_G2dGetUnpackedBGCharacterData(void *file, NNSG2dCharacterData **out);
 s32 NNS_G2dGetUnpackedPaletteData(void *file, NNSG2dPaletteData **out);
 s32 NNS_G2dGetUnpackedScreenData(void *file, NNSG2dScreenData **out);
-s32 NNS_G2dGetUnpackedCellBank(void *file, u8 **out);
-s32 NNS_G2dGetUnpackedAnimBank(void *file, u8 **out);
+s32 NNS_G2dGetUnpackedCellBank(void *file, NNSG2dCellDataBank **out);
+s32 NNS_G2dGetUnpackedAnimBank(void *file, KnbaBankHeader **out);
 void NNS_G2dInitImageProxy(NNSG2dImageProxy *image);
 void NNS_G2dSetImageLocation(NNSG2dImageProxy *image, u32 type, u32 addr);
 void NNS_G2dInitImagePaletteProxy(NNSG2dImagePaletteProxy *palette);

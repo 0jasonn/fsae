@@ -31,15 +31,15 @@ void Knife_Message_TextRender_onReadPlainText(void *a, const void *text) {
     const Knife::Message::Text *src = (const Knife::Message::Text *)text;
     Knife::Message::Text copy;
     s32 ch;
-    void *field;
+    NNSG2dFont *font;
     s16 advance;
 
     copy = *src;
     ch = copy.readFirstCharacter(0);
-    field = KnifeApp_getField20Address(KnifeApp_getInstance());
+    font = KnifeApp_getFont(KnifeApp_getInstance());
     self->canvas.operations = (const NNSG2dCharCanvasOps *)textRenderCanvas_opsTable;
     *(u32 *)msgGlyphColorMapIndex = self->colorMapIndex;
-    advance = (s16)NNS_G2dCharCanvasDrawChar(&self->canvas, field, self->startX, self->posY, 1, (u16)ch);
+    advance = (s16)NNS_G2dCharCanvasDrawChar(&self->canvas, font, self->startX, self->posY, 1, (u16)ch);
     self->textDrawn = 1;
     self->startX = self->startX + advance;
 }

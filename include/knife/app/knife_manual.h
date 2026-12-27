@@ -7,6 +7,7 @@
 #include "types.h"
 #include "engine/functions.h"
 #include "ui/widget/menu.h"
+#include "knife/message/tcl_text.h"
 
 // Global object of the Knife manual mode (the menu wrapper at knifeManual): a pointer at +0x14, three block
 // pointers at +0x18 and a flag byte at +0x3c. Size 0x40 (cleared by Knife::i_postprocManual).
@@ -20,7 +21,7 @@ typedef struct KnifeManual {
 } KnifeManual;
 
 extern KnifeManual knifeManual;
-extern u8 data_02187070[];
+extern NNSG2dFont data_02187070[];
 extern s32 mainMasterBrightness;
 
 s32 Knife_CheckIndexed(s32 a);

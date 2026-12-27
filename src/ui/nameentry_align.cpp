@@ -3,6 +3,7 @@
 #include "types.h"
 #include "ui/nameentry_align.h"
 #include "knife/app/knife_app.h"
+#include "knife/message/text_box_api.h"
 
 // nameentry_align: function nameEntryUIView_alignCenter (0x020ae7a8).
 
@@ -19,20 +20,20 @@ typedef struct NameEntryTarget {
 void nameEntryUIView_alignCenter(void *self, s32 index, s32 width) {
     u16 textId;
     NameEntryTarget *target;
-    u8 *box;
+    NNSG2dFont *font;
     u32 range;
-    u8 *entry;
+    NNSG2dGlyphWidth *entry;
     s16 savedY;
 
     textId = nameEntryUIView_getTextFromIndex(self, index);
     target = (NameEntryTarget *)Knife_Message_GetRenderTarget(index);
-    box = (u8 *)KnifeApp_getField20Address(KnifeApp_getInstance());
-    range = TextBox_FindRange(box, textId);
+    font = KnifeApp_getFont(KnifeApp_getInstance());
+    range = TextBox_FindRange(font, textId);
     if (range == 0xffff) {
-        range = *(u16 *)(*(u8 **)box + 2);
+        range = font->data->defaultGlyph;
     }
-    entry = TextBox_FindRangeEntry(box, range);
+    entry = TextBox_FindRangeEntry(font, range);
     savedY = target->posY;
-    target->posX = -(s8)entry[0] + (width - entry[1]) / 2;
+    target->posX = -entry->bearing + (width - entry->width) / 2;
     target->posY = savedY;
 }

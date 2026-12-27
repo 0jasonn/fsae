@@ -11,6 +11,7 @@
 #include "engine/language.h"
 #include "ui/message.h"
 #include "engine/chain.h"
+#include "knife/message/text_box_api.h"
 
 using namespace Knife::Message;
 
@@ -21,11 +22,11 @@ using namespace Knife::Message;
 //   0x0208db24 KnifeApp::init
 //   0x0208db60 KnifeApp::loadAllResource
 //   0x0208dc84 KnifeApp::TextTokenizer_initWithData
-//   0x0208dd8c KnifeApp_loadField20
+//   0x0208dd8c KnifeApp_loadFont
 //   0x0208ddcc KnifeApp::getZeldaResource (no size) and 0x0208dde0 KnifeApp::getZeldaResource
 //   0x0208de38 KnifeApp::getZelmapResource and 0x0208de54 KnifeApp::isWirelessMode
 //   0x0208dea0 KnifeApp::MessageRequest
-//   0x0208dfa4 KnifeApp::getCurrentLanguage and 0x0208dfc0 KnifeApp_getField20Address
+//   0x0208dfa4 KnifeApp::getCurrentLanguage and 0x0208dfc0 KnifeApp_getFont
 
 extern const char *knifeApp_fontFilePath;
 extern u8 *zeldaData; // first Zelda resource archive
@@ -117,7 +118,7 @@ void KnifeApp_loadAllResource(void *self) {
     id = 0x27e;
     data_02171e10 = KnifeApp_getZeldaResource_08ddcc(self, id);
     cellAttrTable = KnifeApp_getZeldaResource_08ddcc(self, id + 1);
-    KnifeApp_loadField20(self);
+    KnifeApp_loadFont(self);
     {
         void *buffer = loadFile(&size, (const char *)knifeApp_messageFilePath, 0x20);
         KnifeApp_TextTokenizer_initWithData(self, buffer, size);
@@ -152,9 +153,8 @@ void KnifeApp_TextTokenizer_initWithData(void *self, void *data, u32 size) {
     }
 }
 
-// KnifeApp_loadField20 (0x0208dd8c): loads the file named by knifeApp_fontFilePath into the object at +0x20 (when it could be read)
-extern "C" void KnifeApp_loadField20(void *self);
-void KnifeApp_loadField20(void *selfv) {
+// KnifeApp_loadFont (0x0208dd8c): loads the file named by knifeApp_fontFilePath into the font (when it could be read)
+void KnifeApp_loadFont(void *selfv) {
     KnifeApp *self = (KnifeApp *)selfv;
     u32 size;
     void *buffer;
@@ -272,8 +272,8 @@ s32 KnifeApp_getCurrentLanguage(void *self) {
     return languageIdTable[languageIndex];
 }
 
-// KnifeApp_getField20Address (0x0208dfc0): the address of the 0x20 field of the application object
-void *KnifeApp_getField20Address(void *selfv) {
+// KnifeApp_getFont (0x0208dfc0): the font of the application object
+NNSG2dFont *KnifeApp_getFont(void *selfv) {
     KnifeApp *self = (KnifeApp *)selfv;
     return &self->font;
 }

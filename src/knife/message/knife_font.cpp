@@ -3,6 +3,7 @@
 #include "knife/message/knife_font.h"
 #include "knife/app/knife_app.h"
 #include "knife/message/textlength.h"
+#include "knife/message/text_box_api.h"
 
 // knife_GetFontStrWidth (0x0204c2e0): measures the text of a message index with a TextLengthAnalyzer. flag 0 returns the
 // longest line; otherwise the packed line counts are returned.
@@ -25,5 +26,5 @@ s32 knife_GetFontStrWidth_04c34c(const char *text, s32 length) {
     MI_CpuFill(buf, 0, 0x200);
     textLen = Str_Length((const u8 *)text);
     Codec_BytesToWide(buf, text, textLen);
-    return TextBox_MeasureWidth((u8 *)KnifeApp_getField20Address(KnifeApp_getInstance()), length, (u32)buf);
+    return TextBox_MeasureWidth(KnifeApp_getFont(KnifeApp_getInstance()), length, (u32)buf);
 }

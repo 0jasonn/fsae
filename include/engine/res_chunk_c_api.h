@@ -4,9 +4,10 @@
 // Functions defined in src/engine/res_chunk_c*.cpp.
 
 #include "engine/entity.h"
+#include "engine/cell_to_oams.h"
 
 extern "C" {
-u8 *NNS_G2dGetCellDataByIdx(u8 *table, u32 index);
+NNSG2dCellData *NNS_G2dGetCellDataByIdx(NNSG2dCellDataBank *bank, u32 index);
 }
 
 #endif

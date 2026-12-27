@@ -5,6 +5,7 @@
 // Original class UIObject (0x58 bytes). Fields not yet used by the functions in uiobject.cpp are left as unk_.
 
 #include "types.h"
+#include "engine/res_anim.h"
 
 // Animation curves of UIObject::movePos (the case numbers of its switch)
 typedef enum AnimationCurve {
@@ -45,7 +46,7 @@ typedef struct UIObject {
     /* 4a */ u8 unk_4a[2];
     /* 4c */ s32 cellIndex; // slot index returned through subTask_GetNewCellAnimation
     /* 50 */ s32 scale; // 0x1000 = 1.0
-    /* 54 */ u8 *cellPlayer; // cell animation player
+    /* 54 */ NNSG2dCellAnimation *cellPlayer; // cell animation player
 } UIObject;
 
 extern "C" {

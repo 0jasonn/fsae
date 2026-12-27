@@ -5,14 +5,13 @@
 
 
 // Reserves the first free cell. A full pool leaves the output index untouched and returns the pool base.
-void *subTask_GetNewCellAnimation(s32 *outIndex) {
-    u8 *result = screenResources.unk_0220 + 0x10;
+NNSG2dCellAnimation *subTask_GetNewCellAnimation(s32 *outIndex) {
+    NNSG2dCellAnimation *result = screenResources.cells;
     s32 index = 0;
 
     do {
-        // The occupancy array starts 0x2e30 bytes into the subtask work block.
         if (screenResources.cellDrawn[index] == 0) {
-            result += index * 0x58;
+            result += index;
             *outIndex = index;
             screenResources.cellDrawn[index] = 1;
             break;

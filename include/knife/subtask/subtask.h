@@ -5,16 +5,12 @@
 #include "engine/screen_globals.h"
 #include "knife/message/rendertarget_api.h"
 #include "engine/subtask_status.h"
+#include "engine/res_anim.h"
 
 void subtask_dma_oam(void);
 #include "sdk/gx/gx_oam.h"
 #include "engine/cell_to_oams.h"
 
-// Cell animation object (NNSG2dCellAnimation); only the field read by the OAM link code is named.
-typedef struct NNSG2dCellAnimation {
-    u8 unk_00[0x30];
-    s32 cellRef; // 0x30
-} NNSG2dCellAnimation;
 
 
 // SUBTASK_PLAYER_WORK (the per-player status block filled by GetSubtaskPlayerStatus) is declared in engine/subtask_status.h.

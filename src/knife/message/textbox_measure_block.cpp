@@ -9,12 +9,12 @@ extern "C" TclTextSize TextBox_MeasureBlock(TclTextSource *source, s32 charSpaci
     lineCount = 1;
     if (state != 0) {
         do {
-            width = TextBox_MeasureSegment((u8 *)source, charSpacing, state, &state);
+            width = TextBox_MeasureSegment(source, charSpacing, state, &state);
             if (width > size.width)
                 size.width = width;
             lineCount++;
         } while (state != 0);
     }
-    size.height = (lineCount - 1) * (lineSpacing + *(s8 *)((u8 *)source->data + 1)) - lineSpacing;
+    size.height = (lineCount - 1) * (lineSpacing + source->data->lineHeight) - lineSpacing;
     return size;
 }

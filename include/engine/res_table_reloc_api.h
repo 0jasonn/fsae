@@ -4,9 +4,10 @@
 // Functions defined in src/wip/G/res_table_reloc.cpp.
 
 #include "types.h"
+#include "engine/cell_to_oams.h"
 
 extern "C" {
-void NNS_G2dUnpackNCE(u8 *body);
+void NNS_G2dUnpackNCE(NNSG2dCellDataBank *bank);
 }
 
 #endif

@@ -41,7 +41,8 @@ extern "C" {
 // Sub-object calls used by the KnifeApp destructor (dsd names)
 void Knife_Hud_HudManager_dtor_HudManager_09e004(void *member);
 void Knife_Comm_WirelessIcon_nop(void *member);
-void *KnifeApp_getField20Address(void *app);
+void KnifeApp_loadFont(void *app); // reads the font file
+NNSG2dFont *KnifeApp_getFont(void *app); // the font of the texts (KnifeApp::font)
 // KnifeApp::getZelmapResource(unsigned long) (plain name in symbols.txt). The first argument is the KnifeApp instance.
 u32 KnifeApp_getZelmapResource(void *app, u32 id);
 s32 KnifeApp_getCurrentLanguage(void *app);

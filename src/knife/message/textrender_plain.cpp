@@ -13,7 +13,7 @@
 extern "C" void Knife_Message_TextRenderer_onReadPlainText(Knife::Message::TextRenderer *self,
                                                            const Knife::Message::Text *text) {
     Knife::Message::Text copy;
-    void *app;
+    NNSG2dFont *font;
     u32 ch;
 
     if (self->countingLines != 0) {
@@ -23,15 +23,15 @@ extern "C" void Knife_Message_TextRenderer_onReadPlainText(Knife::Message::TextR
         self->lineWidth += Knife_Message_TextRenderer_calcTextWidth(self, text);
         return;
     }
-    app = KnifeApp_getField20Address(KnifeApp_getInstance());
+    font = KnifeApp_getFont(KnifeApp_getInstance());
     copy = *text;
     ch = copy.readFirstCharacterAndStep(0);
     if (ch == 0) {
         return;
     }
     do {
-        u8 *slot = (u8 *)self->target + self->colorIndex;
-        s32 width = NNS_G2dCharCanvasDrawChar((u8 *)self->target + 4, app, self->posX, self->posY, slot[0x60], (u16)ch);
+        const u8 *slot = (const u8 *)self->target + self->colorIndex;
+        s32 width = NNS_G2dCharCanvasDrawChar((void *)&self->target->canvas, font, self->posX, self->posY, slot[0x60], (u16)ch);
         self->posX += width + self->charSpacing;
         ch = copy.readFirstCharacterAndStep(0);
     } while (ch != 0);

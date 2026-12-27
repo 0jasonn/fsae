@@ -30,7 +30,7 @@ void TclText_DispatchTag(void *ctx, s32 code, TclText *self) {
     switch (code) {
     case 1: {
         TclTagIcons *icons = tagCtx->icons;
-        baseline = ((const NNSG2dFontResource *)self->source->data)->bitmap->cellHeight;
+        baseline = self->source->data->bitmap->cellHeight;
         payload = self->cursor;
         self->cursor = (const u16 *)((u8 *)payload + payload[0]);
         if (payload[0] != 4) {

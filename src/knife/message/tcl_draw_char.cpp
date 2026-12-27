@@ -1,28 +1,26 @@
 #include "knife/message/tcl_text.h"
+#include "knife/message/text_box_api.h"
 
-// The text-box range helpers accept a view of the font as raw bytes.
-extern "C" u32 TextBox_FindRange(u8 *self, u32 value);
-extern "C" u8 *TextBox_FindRangeEntry(u8 *self, u32 value);
 
 static const u32 rangeNotFound = 0x0000ffff;
 
 extern "C" s8 TclText_DrawChar(const NNSG2dCharCanvas *self, const TclTextSource *token, int x, int y, int color, u16 ch) {
-    u32 range = TextBox_FindRange((u8 *)token, ch);
+    u32 range = TextBox_FindRange(token, ch);
     const NNSG2dFontResource *font;
     NNSG2dGlyph info;
     const NNSG2dGlyphWidth *glyph;
     s32 kind;
 
     if (range == rangeNotFound) {
-        font = (const NNSG2dFontResource *)token->data;
+        font = token->data;
         range = font->defaultGlyph;
     }
 
-    glyph = (const NNSG2dGlyphWidth *)TextBox_FindRangeEntry((u8 *)token, range);
-    font = (const NNSG2dFontResource *)token->data;
+    glyph = TextBox_FindRangeEntry(token, range);
+    font = token->data;
     info.width = glyph;
     const NNSG2dFontBitmap *descriptor = font->bitmap;
-    info.bitmap = (const u8 *)(descriptor + 1) + range * descriptor->cellSize;
+    info.bitmap = descriptor->glyphs + range * descriptor->cellSize;
     descriptor = font->bitmap;
     kind = descriptor->orientation;
 

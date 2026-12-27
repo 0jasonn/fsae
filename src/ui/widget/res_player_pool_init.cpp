@@ -10,8 +10,8 @@ void *ResPlayerPool_init(void *self) {
     pool->menu = zero;
     pool->cellFile = zero;
     pool->animFile = zero;
-    pool->cursorTable = (u8 *)zero;
-    pool->entryTable = (u8 *)zero;
+    pool->cellBank = (NNSG2dCellDataBank *)zero;
+    pool->animBank = (KnbaBankHeader *)zero;
     pool->count = zero;
     Mem_Set(pool->slots, zero, sizeof(pool->slots));
     u32 n = 7;

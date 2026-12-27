@@ -125,7 +125,7 @@ void subTask_lobby_init(void) {
                     source = &lobbyState->objInfo;
                 }
                 object->scale = cells.entry[slotCount].scale;
-                object->cellPlayer = (u8 *)subTask_GetNewCellAnimation(&object->cellIndex);
+                object->cellPlayer = subTask_GetNewCellAnimation(&object->cellIndex);
                 ResPlayer_Start(object->cellPlayer, NNS_G2dGetAnimSequenceByIdx(source->animBank, object->cellResourceId),
                                 source->cellBank);
             }
@@ -910,11 +910,11 @@ s32 update_recruits_friends(void) {
     if (lobbyState->localPlayerIndex == 0) {
         if (lobbyState->playerCount > 1) {
             if (ComGetStatus() & 0x40) {
-                *(s32 *)(*(u8 **)((u8 *)lobbyState->objects + 0x104) + 0x14) = 0;
+                lobbyState->objects[2].cellPlayer->cursor.speed = 0;
                 ResPlayer_SeekAndRefresh(lobbyState->objects[2].cellPlayer, 0);
             }
         } else {
-            *(s32 *)(*(u8 **)((u8 *)lobbyState->objects + 0x104) + 0x14) = 0;
+            lobbyState->objects[2].cellPlayer->cursor.speed = 0;
             ResPlayer_SeekAndRefresh(lobbyState->objects[2].cellPlayer, 1);
         }
         addOamUiObj((*oam)->oam, 0x10, OBJ(2));
@@ -1134,7 +1134,7 @@ s32 update_confirm(void) {
         lobbyState->timer = lobbyState->timer - 1;
         if (lobbyState->timer == 0) {
             ComFinishNoResult();
-            *(s32 *)(*(u8 **)((u8 *)lobbyState->objects + 0x15c) + 0x14) = zero;
+            lobbyState->objects[3].cellPlayer->cursor.speed = zero;
             ResPlayer_SeekAndRefresh(lobbyState->objects[3].cellPlayer, zero);
             subtask_dialogCreate(9, (lobbyState->localPlayerIndex + 1) & 0xff, lobbyState->dialogCharBuffer, pauseDialogBuffer);
             lobbyState->phase = 5;

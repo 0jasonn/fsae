@@ -20,13 +20,37 @@ struct NNSG2dFontBitmap {
     u8 maxCharWidth;
     u8 bitsPerPixel;
     u8 orientation;
+    u8 glyphs[1];        // 0x08: the bitmaps, cellSize bytes each
 };
 
+// Glyph widths of a range of glyphs (CWDH block of an NFTR file)
+struct NNSG2dFontWidth {
+    u16 first;           // 0x00: glyph range, inclusive
+    u16 last;            // 0x02
+    NNSG2dFontWidth *next; // 0x04
+    NNSG2dGlyphWidth widths[1]; // 0x08
+};
+
+// Characters of a range and their glyphs (CMAP block)
+struct NNSG2dFontCodeMap {
+    u16 first;           // 0x00: character range, inclusive
+    u16 last;            // 0x02
+    u16 method;          // 0x04: 0 consecutive glyphs from data[0], 1 one glyph per character, 2 data[0] sorted pairs from data[1]
+    u16 unk_06;
+    NNSG2dFontCodeMap *next; // 0x08
+    u16 data[1];         // 0x0c
+};
+
+// Body of the FINF block of an NFTR file
 struct NNSG2dFontResource {
-    u16 unknown;
-    u16 defaultGlyph;
-    NNSG2dGlyphWidth defaultEntry;
-    NNSG2dFontBitmap *bitmap;
+    u8 unk_00;
+    s8 lineHeight;       // 0x01: added to the line spacing
+    u16 defaultGlyph;    // 0x02: glyph of the characters that the font does not have
+    NNSG2dGlyphWidth defaultEntry; // 0x04
+    u8 encoding;         // 0x07: index into textBox_charReaderTable
+    NNSG2dFontBitmap *bitmap; // 0x08
+    NNSG2dFontWidth *widths;  // 0x0c
+    NNSG2dFontCodeMap *codeMaps; // 0x10
 };
 
 struct NNSG2dGlyph {
@@ -37,7 +61,7 @@ struct NNSG2dGlyph {
 // Font (NNSG2dFont): +0x00 font resource (NNSG2dFontResource), +0x04 read function (takes the cursor, returns the next code
 // unit). The TCL text layer calls it a text source.
 typedef struct NNSG2dFont {
-    void *data;
+    NNSG2dFontResource *data;
     u16 (*readChar)(const u16 **cursor);
 } NNSG2dFont;
 typedef NNSG2dFont TclTextSource;

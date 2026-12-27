@@ -142,7 +142,7 @@ extern "C" void *getCanvasBase(int *outX, int *outY, const NNSG2dCharCanvas *can
     return base;
 }
 
-#define FONT_BITMAP(font) (((const NNSG2dFontResource *)(font)->data)->bitmap)
+#define FONT_BITMAP(font) ((font)->data->bitmap)
 
 // Knife_DrawGlyphLine (0x020a0378, original name from the debug build): draws one glyph at pixel (x, y) of the canvas,
 // clipped to the canvas, one 8x8 character cell at a time.

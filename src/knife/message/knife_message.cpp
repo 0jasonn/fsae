@@ -53,7 +53,7 @@ void Knife_Message_MessageTextRender_initWithCanvas(void *a, void *bits, void *b
     Knife::Message::MessageTextRender *self = (Knife::Message::MessageTextRender *)a;
 
     Record_InitTable(&self->canvas, bits, width >> 3, height >> 3, 4);
-    self->drawer.source = (TclTextSource *)KnifeApp_getField20Address(KnifeApp_getInstance());
+    self->drawer.source = KnifeApp_getFont(KnifeApp_getInstance());
     self->drawer.renderer = &self->canvas;
     self->drawer.charSpacing = 1;
     self->drawer.lineSpacing = 1;

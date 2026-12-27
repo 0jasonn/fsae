@@ -17,7 +17,7 @@ u32 addOamUiObj(GXOamAttr *oam, u32 size, UIObject *obj) {
     if (obj->blinking != 0 && obj->frameCounter < 0x3c) {
         return 0;
     }
-    count = NNS_G2dMakeCellToOams(oam, (u16)size, *(const NNSG2dCellData **)((u8 *)obj->cellPlayer + 0x30), NULL,
+    count = NNS_G2dMakeCellToOams(oam, (u16)size, obj->cellPlayer->cell, NULL,
                             (const NNSG2dFVec2 *)&obj->pos.x, 0, 0);
     for (s32 i = 0; i < (s32)count; i++) {
         GXOamAttr *entry = &oam[i];

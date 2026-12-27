@@ -21,6 +21,7 @@ struct ENCNT_;
 struct NPC_WORK_;
 struct FSArchive;
 struct KnifeApp;
+struct NNSG2dCellAnimation;
 
 #ifdef __cplusplus
 extern "C" {
@@ -87,7 +88,6 @@ void Menu_Create(void *self, void *bufA, s32 bufB, s32 arg5, u16 arg6);
 s32 SndState_AcquireWaveArc(s32 index, u32 flags, void *record, s32 flag, void **out);
 void NNS_G2dUnpackNAN(u8 *body);
 void OamRing_ResetAll(void);
-BOOL NftrFont_Init(u8 *obj, u8 *self);
 void BgScreen_GetTileDimensions(u32 *widthTiles, u32 *heightTiles, s32 screen);
 BOOL EnemyInit(Entity *e);
 void AfterPlayer(void);
@@ -560,7 +560,7 @@ void sleepSet(Entity *e);
 typedef enum MSG_STATUS { MSG_STATUS_DUMMY } MSG_STATUS; // values not known yet
 void statusUpdate(MSG_STATUS mode);
 void stormGetTama(Entity *e);
-void *subTask_GetNewCellAnimation(s32 *outIndex);
+struct NNSG2dCellAnimation *subTask_GetNewCellAnimation(s32 *outIndex);
 void subTaskSendBgChar(s16 index, void *data, u32 offset, u32 size);
 void subTaskSendBgPlt(void *data, u32 offset, u32 size);
 void subTaskSendObjChar(void *data, u32 offset, u32 size);

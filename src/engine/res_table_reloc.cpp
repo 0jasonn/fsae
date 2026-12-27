@@ -5,34 +5,33 @@
 #include "engine/res_chunk_c_api.h"
 #include "engine/res_table_reloc_api.h"
 
-// NNS_G2dUnpackNCE (0x020c2ea8, NitroSystem library): turns the offsets of a KBEC body into pointers. Entries get
-// the table end added at +4, the sub-table at +0x0c and the trailing table at +0x14 are relocated, and the trailing
-// table is looked up through ResTable_LookupFrom8. Called by NNS_G2dGetUnpackedCellBank.
-void NNS_G2dUnpackNCE(u8 *body) {
+// NNS_G2dUnpackNCE (0x020c2ea8, NitroSystem library): turns the offsets of a cell bank into pointers: the cells, the OBJ
+// attributes of each cell (they lie behind the cells), the character transfer data and the extended data.
+void NNS_G2dUnpackNCE(NNSG2dCellDataBank *bank) {
     u8 *end;
-    u8 *entry;
-    u8 *sub;
-    u8 *tailPtr;
-    u32 tail;
+    NNSG2dCellData *cell;
+    NNSG2dVramTransferData *transfer;
+    u8 *extension;
+    u32 offset;
     u16 i;
 
-    *(u32 *)(body + 4) += (u32)body;
-    end = ResTable_GetEnd(body);
-    for (i = 0; i < *(u16 *)body; i++) {
-        entry = NNS_G2dGetCellDataByIdx(body, i);
-        *(u32 *)(entry + 4) += (u32)end;
+    bank->cells = (NNSG2dCellData *)((u32)bank->cells + (u32)bank);
+    end = ResTable_GetEnd(bank);
+    for (i = 0; i < bank->numCells; i++) {
+        cell = NNS_G2dGetCellDataByIdx(bank, i);
+        cell->pOamAttrArray = (const NNSG2dCellOAMAttrData *)((u32)cell->pOamAttrArray + (u32)end);
     }
-    if (*(u32 *)(body + 0x0c) != 0) {
-        sub = (u8 *)(*(u32 *)(body + 0x0c) + (u32)body);
-        *(u8 **)(body + 0x0c) = sub;
-        *(u32 *)(sub + 4) += (u32)sub;
-        *(u8 **)(body + 0x0c) = sub;
+    if (bank->vramTransfer != NULL) {
+        transfer = (NNSG2dVramTransferData *)((u32)bank->vramTransfer + (u32)bank);
+        bank->vramTransfer = transfer;
+        transfer->cellTransferData = (NNSG2dCellVramTransferData *)((u32)transfer->cellTransferData + (u32)transfer);
+        bank->vramTransfer = transfer;
     }
-    tail = *(u32 *)(body + 0x14);
-    if (tail == 0) {
+    offset = (u32)bank->extension;
+    if (offset == 0) {
         return;
     }
-    tailPtr = (u8 *)(tail + (u32)body);
-    *(u8 **)(body + 0x14) = tailPtr;
-    ResTable_LookupFrom8(tailPtr);
+    extension = (u8 *)(offset + (u32)bank);
+    bank->extension = extension;
+    ResTable_LookupFrom8(extension);
 }

@@ -5,7 +5,7 @@
 #include "global.h"
 #include "knife/message/canvas_cells.h"
 
-#define FONT_BITMAP(font) (((const NNSG2dFontResource *)(font)->data)->bitmap)
+#define FONT_BITMAP(font) ((font)->data->bitmap)
 
 // CharCanvas_LetterChar (0x020c53b4): draws the part of one glyph that falls into the character cell at info->dst; pixel value 0 is
 // transparent, the others get the colour base added. The twin of LetterChar.

@@ -25,8 +25,7 @@ static inline BOOL IsAtEnd(ResAnimCursor *cursor, ResAnimFrame *current) {
 
 // ResCursor_Tick (0x020c323c, provisional name): adds frames (20.12) times the playback speed to the time of the cursor and steps as many animation frames as
 // that covers. Returns TRUE when the frame changed.
-s32 ResCursor_Tick(u8 *obj, s32 frames) {
-    ResAnimCursor *cursor = (ResAnimCursor *)obj;
+s32 ResCursor_Tick(ResAnimCursor *cursor, s32 frames) {
     BOOL changed = FALSE;
 
     if (cursor->playing != TRUE) {
@@ -46,7 +45,7 @@ s32 ResCursor_Tick(u8 *obj, s32 frames) {
             cursor->current = next;
             changed = TRUE;
             if (IsAtEnd(cursor, next)) {
-                ResCursor_Advance(obj);
+                ResCursor_Advance(cursor);
             }
         }
         if (cursor->current->duration != 0) {

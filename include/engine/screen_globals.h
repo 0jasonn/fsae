@@ -54,9 +54,9 @@ typedef struct OBJInfo {
     void *langCharBuf;                  // 0x10: character file of the language (subTask_init_obj_lang)
     NNSG2dCharacterData *langCharChunk; // 0x14
     void *cellBuf;                      // 0x18: cell file (initCellAnimation)
-    u8 *cellBank;                       // 0x1c: cell bank, passed to ResPlayer_Start
+    NNSG2dCellDataBank *cellBank;                // 0x1c: cell bank, passed to ResPlayer_Start
     void *animBuf;                      // 0x20: animation file
-    u8 *animBank;                       // 0x24: animation bank, the sequences are looked up in it
+    KnbaBankHeader *animBank;                // 0x24: animation bank, the sequences are looked up in it
     NNSG2dImageProxy image;             // 0x28
     NNSG2dImagePaletteProxy imagePalette; // 0x4c
 } OBJInfo;
@@ -86,8 +86,9 @@ typedef struct ScreenResources {
     s32 titleTimer;               // 0x00fc: frames since the title screen came up (subtask_title.cpp)
     u8 unk_0100[0x1e0 - 0x100];
     SubtaskStatusSprite sprites[4]; // 0x01e0: sprite resources of the player colours
-    u8 unk_0220[0x2e30 - 0x220];
-    u8 cellDrawn[0x80]; // 0x2e30: one flag per status cell already written
+    u8 unk_0220[0x10];
+    NNSG2dCellAnimation cells[0x80]; // 0x0230: cell animations handed out by subTask_GetNewCellAnimation
+    u8 cellDrawn[0x80];           // 0x2e30: one flag per cell animation in use
     SubtaskStatusSlot slots[4];   // 0x2eb0: the player panels
     u8 unk_2f10[0x2f28 - 0x2f10];
     s32 linkShown[5];             // 0x2f28: per player, the link state the lobby text was drawn for

@@ -6,7 +6,7 @@
 // CharCanvas_Init (0x020b6870) and BmpCanvas_Init (0x020b6898), provisional names. The first three are slots 0 to 2 of the
 // operations bmpCanvasOps.
 
-#define FONT_BITMAP(font) (((const NNSG2dFontResource *)(font)->data)->bitmap)
+#define FONT_BITMAP(font) ((font)->data->bitmap)
 
 static inline int minColor(int value) {
     return value < 0x1f ? value : 0x1f;

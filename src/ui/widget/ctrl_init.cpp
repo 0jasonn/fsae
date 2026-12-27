@@ -27,8 +27,8 @@ void ResPlayerPool_setupMain(void *selfv, void *arg) {
 
     self->menu = (u32)arg;
     OamRing_Alloc((OamRing *)self->oamRing, 0, 0x80, 0);
-    self->cellFile = (u32)MenuFile_getCellBank(&self->cursorTable, ctrlMainCellPath);
-    self->animFile = (u32)MenuFile_getAnimBank(&self->entryTable, ctrlMainAnimPath);
+    self->cellFile = (u32)MenuFile_getCellBank(&self->cellBank, ctrlMainCellPath);
+    self->animFile = (u32)MenuFile_getAnimBank(&self->animBank, ctrlMainAnimPath);
     MenuFile_getCharacterData(&record, ctrlMainCharPath);
     NNS_G2dInitImageProxy(&image);
     ObjChar_Load(record, 0, 1, &image);
@@ -42,8 +42,8 @@ void ResPlayerPool_setupSub(void *selfv, void *arg) {
 
     self->menu = (u32)arg;
     OamRing_Alloc((OamRing *)self->oamRing, 0, 0x80, 1);
-    self->cellFile = (u32)MenuFile_getCellBank(&self->cursorTable, ctrlSubCellPath);
-    self->animFile = (u32)MenuFile_getAnimBank(&self->entryTable, ctrlSubAnimPath);
+    self->cellFile = (u32)MenuFile_getCellBank(&self->cellBank, ctrlSubCellPath);
+    self->animFile = (u32)MenuFile_getAnimBank(&self->animBank, ctrlSubAnimPath);
     MenuFile_getCharacterData(&record, ctrlSubCharPath);
     NNS_G2dInitImageProxy(&image);
     ObjChar_Load(record, 0, 2, &image);

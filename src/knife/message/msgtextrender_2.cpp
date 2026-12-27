@@ -8,7 +8,7 @@
 void Knife_Message_MessageTextRender_onReadPlainText(Knife::Message::MessageTextRender *self, const Knife::Message::Text *text) {
     Knife::Message::Text copy;
     u32 ch;
-    void *field;
+    NNSG2dFont *font;
     s16 advance;
     KNIFE_MSGSYS *msg;
 
@@ -19,10 +19,10 @@ void Knife_Message_MessageTextRender_onReadPlainText(Knife::Message::MessageText
         self->sceneInfo->savedPalette = 0;
     }
     ch = copy.readFirstCharacter(0);
-    field = KnifeApp_getField20Address(KnifeApp_getInstance());
-    *(const char **)((u8 *)self + 0x20) = msgCanvas_opsTable;
+    font = KnifeApp_getFont(KnifeApp_getInstance());
+    self->canvas.operations = (const NNSG2dCharCanvasOps *)msgCanvas_opsTable;
     *(u32 *)(msgSelectState + 4) = self->sceneInfo->textColor;
-    advance = (s16)NNS_G2dCharCanvasDrawChar(&self->canvas, field, self->offsetX, self->offsetY + (s8)self->glyphOffsetY, 1, (u16)ch);
+    advance = (s16)NNS_G2dCharCanvasDrawChar(&self->canvas, font, self->offsetX, self->offsetY + (s8)self->glyphOffsetY, 1, (u16)ch);
     self->textDrawn = 1;
     self->offsetX = self->offsetX + advance;
     msg = self->sceneInfo;

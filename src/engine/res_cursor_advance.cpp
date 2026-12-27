@@ -4,67 +4,58 @@
 #include "engine/res_cursor_api.h"
 #include "engine/res_cursor_advance_api.h"
 
-// ResCursor_Advance (0x020c30e8, provisional name): steps the cursor to the next entry of its table. Modes 3 and 4
-// flip the toggle at +8 and check the end first. The callback at +0x28 (armed by the flag at +0x20) runs after the
-// step, and the cursor is re-initialised for modes 2 and 4. The position is clamped to the table range at the end.
-void ResCursor_Advance(u8 *cursor) {
-    u8 *table;
-    u32 mode;
-    u32 limit;
-    u32 base;
-    u32 current;
-    void (*callback)(u32, u32);
+// Play mode of the cursor; 0 uses the mode of the sequence
+static inline u32 PlayMode(ResAnimCursor *cursor) {
+    return cursor->playMode == 0 ? cursor->sequence->playMode : cursor->playMode;
+}
 
-    mode = *(u32 *)(cursor + 0x18);
-    if (mode == 0) {
-        mode = *(u32 *)(*(u32 *)(cursor + 0x1c) + 8);
+// End of the sequence: runs the callback, then starts again in the modes 2 and 4 and stops in the others
+static inline void SequenceEnd(ResAnimCursor *cursor) {
+    u32 mode;
+
+    if (cursor->callback.type == 1) {
+        cursor->callback.func(cursor->callback.arg, cursor->time);
     }
-    switch (mode) {
+    mode = PlayMode(cursor);
+    if (mode != 2 && mode != 4) {
+        cursor->playing = 0;
+    } else {
+        ResCursor_InitRange(cursor);
+    }
+}
+
+// ResCursor_Advance (0x020c30e8, provisional name): the cursor has passed the end of its sequence. The modes 3 and 4 turn
+// the direction around, and the sequence only ends once the cursor is back at the loop start. The cursor is kept within the
+// frames at the end.
+void ResCursor_Advance(ResAnimCursor *cursor) {
+    ResAnimSequence *sequence;
+    ResAnimFrame *last;
+    ResAnimFrame *first;
+    ResAnimFrame *current;
+
+    switch (PlayMode(cursor)) {
     case 3:
     case 4:
-        *(u32 *)(cursor + 8) = *(u32 *)(cursor + 8) ^ 1;
-        table = *(u8 **)(cursor + 0x1c);
-        limit = *(u32 *)(table + 0x0c) + ((u32)*(u16 *)(table + 2) << 3) - 8;
-        if (*(u32 *)cursor <= limit) {
-            if (*(u32 *)(cursor + 0x20) == 1) {
-                callback = *(void (**)(u32, u32))(cursor + 0x28);
-                callback(*(u32 *)(cursor + 0x24), *(u32 *)(cursor + 0x10));
-            }
-            mode = *(u32 *)(cursor + 0x18);
-            if (mode == 0) {
-                mode = *(u32 *)(*(u32 *)(cursor + 0x1c) + 8);
-            }
-            if (mode != 2 && mode != 4) {
-                *(u32 *)(cursor + 0xc) = 0;
-            } else {
-                ResCursor_InitRange(cursor);
-            }
+        cursor->reverse ^= 1;
+        sequence = cursor->sequence;
+        last = sequence->frames + sequence->loopStart - 1;
+        if (cursor->current <= last) {
+            SequenceEnd(cursor);
         }
         break;
     default:
-        if (*(u32 *)(cursor + 0x20) == 1) {
-            callback = *(void (**)(u32, u32))(cursor + 0x28);
-            callback(*(u32 *)(cursor + 0x24), *(u32 *)(cursor + 0x10));
-        }
-        mode = *(u32 *)(cursor + 0x18);
-        if (mode == 0) {
-            mode = *(u32 *)(*(u32 *)(cursor + 0x1c) + 8);
-        }
-        if (mode != 2 && mode != 4) {
-            *(u32 *)(cursor + 0xc) = 0;
-        } else {
-            ResCursor_InitRange(cursor);
-        }
+        SequenceEnd(cursor);
+        break;
     }
-    table = *(u8 **)(cursor + 0x1c);
-    current = *(u32 *)cursor;
-    base = *(u32 *)(table + 0x0c);
-    limit = base + ((u32)*(u16 *)table << 3) - 8;
-    if (current > limit) {
-        *(u32 *)cursor = limit;
+    sequence = cursor->sequence;
+    current = cursor->current;
+    first = sequence->frames;
+    last = first + sequence->frameCount - 1;
+    if (current > last) {
+        cursor->current = last;
         return;
     }
-    if (current < base) {
-        *(u32 *)cursor = base;
+    if (current < first) {
+        cursor->current = first;
     }
 }

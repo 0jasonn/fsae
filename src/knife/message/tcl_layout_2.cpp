@@ -13,7 +13,7 @@ void TclText_DrawLines(const TclLayoutDrawer *self, s32 x, s32 y, s32 width, s32
     s32 lineX;
     s32 lineY;
 
-    lineAdvance = self->lineSpacing + ((s8 *)self->source->data)[1];
+    lineAdvance = self->lineSpacing + self->source->data->lineHeight;
     lineDx = lineAdvance * -step.dy;
     lineDy = lineAdvance * step.dx;
     line = 0;
@@ -23,11 +23,11 @@ void TclText_DrawLines(const TclLayoutDrawer *self, s32 x, s32 y, s32 width, s32
             lineX = x + line * lineDx;
             lineY = y + line * lineDy;
             if (flags & TCL_ALIGN_LINE_END) {
-                offset = width - TextBox_MeasureSegment((u8 *)self->source, self->charSpacing, (u32)cursor, NULL);
+                offset = width - TextBox_MeasureSegment(self->source, self->charSpacing, (u32)cursor, NULL);
                 lineX += offset * step.dx;
                 lineY += offset * step.dy;
             } else if (flags & TCL_ALIGN_LINE_CENTER) {
-                offset = (width + 1) / 2 - (TextBox_MeasureSegment((u8 *)self->source, self->charSpacing, (u32)cursor, NULL) + 1) / 2;
+                offset = (width + 1) / 2 - (TextBox_MeasureSegment(self->source, self->charSpacing, (u32)cursor, NULL) + 1) / 2;
                 lineX += offset * step.dx;
                 lineY += offset * step.dy;
             }

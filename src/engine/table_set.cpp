@@ -11,7 +11,7 @@
 // ResPlayerPool_advance(self, index, value) (0x020bc280, provisional name): 0 when there is no entry, otherwise sets the
 // entry through ResPlayer_AdvanceAndRefresh and returns 1
 s32 ResPlayerPool_advance(u8 *self, s32 index, s32 value) {
-    void *entry;
+    NNSG2dCellAnimation *entry;
 
     entry = ResPlayerPool_getPlayer(self, index);
     if (entry == NULL) {
@@ -23,7 +23,7 @@ s32 ResPlayerPool_advance(u8 *self, s32 index, s32 value) {
 
 // ResPlayerPool_seek(self, index, value) (0x020bc2a8, provisional name): the same with ResPlayer_SeekAndRefresh
 s32 ResPlayerPool_seek(u8 *self, s32 index, s32 value) {
-    void *entry;
+    NNSG2dCellAnimation *entry;
 
     entry = ResPlayerPool_getPlayer(self, index);
     if (entry == NULL) {

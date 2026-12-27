@@ -2,57 +2,59 @@
 #include "global.h"
 #include "engine/res_cursor_api.h"
 
-// ResCursor_SeekAndReset (ResCursor_SeekAndReset, provisional name): ResCursor_Seek, and on success clears the word at +0x10.
-s32 ResCursor_SeekAndReset(u8 *cursor, u32 index) {
+// ResCursor_SeekAndReset (provisional name): ResCursor_Seek, and on success clears the time.
+s32 ResCursor_SeekAndReset(ResAnimCursor *cursor, u32 index) {
     s32 found;
 
     found = ResCursor_Seek(cursor, index);
     if (found != 0) {
-        *(u32 *)(cursor + 0x10) = 0;
+        cursor->time = 0;
     }
     return found;
 }
 
-// ResPlayer_Init (ResPlayer_Init, provisional name): clears the cursor at +0x20 and sets the fields of the player record.
-void ResPlayer_Init(u8 *player) {
-    ResCursor_Clear(player + 0x20);
-    *(u32 *)player = 0;
-    *(u32 *)(player + 4) = 0;
-    *(u32 *)(player + 8) = 0;
-    *(u32 *)(player + 0xc) = 1;
-    *(u32 *)(player + 0x10) = 0;
-    *(u32 *)(player + 0x14) = 0x1000;
-    *(u32 *)(player + 0x18) = 0;
-    *(u32 *)(player + 0x1c) = 0;
+// ResPlayer_Init (provisional name): clears the callback and sets the fields of the cursor.
+void ResPlayer_Init(ResAnimCursor *cursor) {
+    ResCursor_Clear(&cursor->callback);
+    cursor->current = NULL;
+    cursor->active = NULL;
+    cursor->reverse = 0;
+    cursor->playing = 1;
+    cursor->time = 0;
+    cursor->speed = 0x1000;
+    cursor->playMode = 0;
+    cursor->sequence = NULL;
 }
 
-// ResCursor_Clear (ResCursor_Clear, provisional name): zeroes the two positions, the entry and the halfword at +0xc.
-void ResCursor_Clear(u8 *cursor) {
-    *(u32 *)cursor = 0;
-    *(u32 *)(cursor + 4) = 0;
-    *(u32 *)(cursor + 8) = 0;
-    *(u16 *)(cursor + 0xc) = 0;
+// ResCursor_Clear (provisional name): zeroes the callback.
+void ResCursor_Clear(ResAnimCallback *callback) {
+    callback->type = 0;
+    callback->arg = 0;
+    callback->func = NULL;
+    callback->frame = 0;
 }
 
-// Reset both cursor positions before updating the active entry.
-s32 ResCursor_InitRange(u8 *cursor) {
-    s32 forward = *(s32 *)(cursor + 0x14) > 0;
+// ResCursor_InitRange (provisional name): puts the cursor on the first frame of the playing direction.
+s32 ResCursor_InitRange(ResAnimCursor *cursor) {
+    s32 forward = cursor->speed > 0;
 
-    if (forward ^ *(s32 *)(cursor + 8)) {
-        u8 *table = *(u8 **)(cursor + 0x1c);
-        *(u32 *)cursor = *(u32 *)(table + 0xc) + (*(u16 *)(table + 2) << 3);
+    if (forward ^ cursor->reverse) {
+        ResAnimSequence *sequence = cursor->sequence;
+
+        cursor->current = sequence->frames + sequence->loopStart;
     } else {
-        u8 *table = *(u8 **)(cursor + 0x1c);
-        *(u32 *)cursor = *(u32 *)(table + 0xc) + (*(u16 *)table << 3) - 8;
+        ResAnimSequence *sequence = cursor->sequence;
+
+        cursor->current = sequence->frames + sequence->frameCount - 1;
     }
-    *(u32 *)(cursor + 4) = *(u32 *)cursor;
-    *(u32 *)(cursor + 0x10) = 0;
+    cursor->active = cursor->current;
+    cursor->time = 0;
     return ResCursor_Tick(cursor, 0);
 }
 
-// ResCursor_SetTableAndInit (ResCursor_SetTableAndInit, provisional name): stores the table at +0x1c and runs ResCursor_InitRange.
-s32 ResCursor_SetTableAndInit(u8 *cursor, u8 *table) {
-    *(u8 **)(cursor + 0x1c) = table;
+// ResCursor_SetTableAndInit (provisional name): stores the sequence and runs ResCursor_InitRange.
+s32 ResCursor_SetTableAndInit(ResAnimCursor *cursor, ResAnimSequence *sequence) {
+    cursor->sequence = sequence;
     return ResCursor_InitRange(cursor);
 }
 

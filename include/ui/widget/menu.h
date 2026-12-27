@@ -205,7 +205,7 @@ void MenuList_fillBelowContent(MenuList *list, const MenuViewState *view); // me
 void SndSys_StartActiveTimer(s32 a, s32 b, s32 c, s32 d);
 void SndVoice_Release(s32 a, s32 b, s32 c, s32 d);
 void SndRangeTree_Remove(s32 a, s32 b, s32 c, s32 d);
-void ResChunk_OpenKNBA(s32 a, s32 b, s32 c, s32 d);
+s32 ResChunk_OpenKNBA(void *file, struct KnbaBankHeader **out);
 
 void ScrollIndicator_setHeight(void *self, s32 value);
 void Menu_SyncScroll(MenuList *list);

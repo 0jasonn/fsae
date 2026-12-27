@@ -10,7 +10,7 @@ void Knife_Message_TextRender_setupFromMsgScrn(KnifeTextRender *self, const Text
     u32 height = info->heightCells;
     s32 charInfo;
 
-    void *font;
+    NNSG2dFont *font;
 
     self->lineHeight = 0x10;
     self->offsetY = 0;
@@ -20,9 +20,9 @@ void Knife_Message_TextRender_setupFromMsgScrn(KnifeTextRender *self, const Text
     self->palette = info->palette;
     charInfo = info->charInfo;
     Record_InitTable(&self->canvas, info->charBase, width, height, 4);
-    font = KnifeApp_getField20Address(KnifeApp_getInstance());
+    font = KnifeApp_getFont(KnifeApp_getInstance());
     self->drawer.renderer = &self->canvas;
-    self->drawer.source = (TclTextSource *)font;
+    self->drawer.source = font;
     self->drawer.charSpacing = 1;
     self->drawer.lineSpacing = 1;
     TileMap_FillSequential(info->screenBuffer, width, height, 0, 0, 0x20, charInfo & 0x3ff, charInfo >> 12);
@@ -37,7 +37,7 @@ void Knife_Message_TextRender_setupCanvas(KnifeTextRender *self, const TextRende
     s32 first = charInfo & 0x3ff;
     u32 width;
     u32 height;
-    void *font;
+    NNSG2dFont *font;
     KnifeTextLengthAnalyzer analyzer;
 
     self->colorMapIndex = info->colorMapIndex;
@@ -55,9 +55,9 @@ void Knife_Message_TextRender_setupCanvas(KnifeTextRender *self, const TextRende
     width = (u32)info->widthPx >> 3;
     height = info->heightCells;
     Record_InitTable(&self->canvas, info->charBase, width, height, 4);
-    font = KnifeApp_getField20Address(KnifeApp_getInstance());
+    font = KnifeApp_getFont(KnifeApp_getInstance());
     self->drawer.renderer = &self->canvas;
-    self->drawer.source = (TclTextSource *)font;
+    self->drawer.source = font;
     self->drawer.charSpacing = 1;
     self->drawer.lineSpacing = 1;
     TileMap_FillSequential(info->screenBuffer, width, height, 0, 0, 0x20, first, palette);

@@ -14,18 +14,18 @@ void ObjRes_Init(u8 *self, u32 a, u32 b) {
     *(u32 *)(self + 0xc) = 0;
 }
 
-// ResChunk_OpenKNBA (ResChunk_OpenKNBA, provisional name): finds the KNBA chunk in base, runs NNS_G2dUnpackNAN on its body and
-// stores the body in *out. Returns 1 when the chunk exists, otherwise stores 0 and returns 0.
-extern "C" s32 ResChunk_OpenKNBA(u8 *base, u8 **out);
-s32 ResChunk_OpenKNBA(u8 *base, u8 **out) {
-    u8 *chunk;
+// ResChunk_OpenKNBA (provisional name): NNS_G2dGetUnpackedAnimBank without its wrapper: finds the ABNK block of the file, runs
+// NNS_G2dUnpackNAN on its body and stores the body in *out. Returns 1 when the block exists, otherwise stores 0 and returns 0.
+extern "C" s32 ResChunk_OpenKNBA(void *file, KnbaBankHeader **out);
+s32 ResChunk_OpenKNBA(void *file, KnbaBankHeader **out) {
+    NNSG2dBinaryBlockHeader *block;
 
-    chunk = (u8 *)NNS_G2dFindBinaryBlock(base, 0x41424e4b);
-    if (chunk == 0) {
-        *out = 0;
+    block = (NNSG2dBinaryBlockHeader *)NNS_G2dFindBinaryBlock(file, 0x41424e4b);
+    if (block == NULL) {
+        *out = NULL;
         return 0;
     }
-    NNS_G2dUnpackNAN(chunk + 8);
-    *out = chunk + 8;
+    NNS_G2dUnpackNAN((u8 *)(block + 1));
+    *out = (KnbaBankHeader *)(block + 1);
     return 1;
 }

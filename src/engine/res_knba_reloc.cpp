@@ -10,16 +10,6 @@ typedef struct KnbaExtensionRecord {
     u32 valuesOffset;     // 0x08: from the extension data
 } KnbaExtensionRecord;
 
-typedef struct KnbaBankHeader {
-    u16 sequenceCount;        // 0x00
-    u16 frameTotal;           // 0x02
-    ResAnimSequence *sequences;  // 0x04: from the bank
-    ResAnimFrame *frames;        // 0x08: from the bank
-    void *contents;           // 0x0c: from the bank
-    void *stringBank;         // 0x10
-    void *extension;          // 0x14: from the bank, 0 when there is no extended data
-} KnbaBankHeader;
-
 #define UNPACK(T, ptr, base) ((T)((u32)(base) + (u32)(ptr)))
 
 // NNS_G2dUnpackNAN (0x020c2cc0, NitroSystem library): turns the offsets of the animation bank (sequences, their

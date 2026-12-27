@@ -19,5 +19,5 @@ s32 TextBox_MeasureHeight(TclTextSource *source, s32 lineSpacing, const u16 *tex
             lines++;
         }
     }
-    return lines * (lineSpacing + *(s8 *)((u8 *)source->data + 1)) - lineSpacing;
+    return lines * (lineSpacing + source->data->lineHeight) - lineSpacing;
 }

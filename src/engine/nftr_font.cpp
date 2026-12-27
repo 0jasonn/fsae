@@ -1,48 +1,51 @@
 #include "engine/functions.h"
 #include "global.h"
 #include "engine/nftr_font_api.h"
+#include "knife/message/tcl_text.h"
 
-// NftrFont_Relocate (provisional name, NftrFont_Relocate): relocates the NFTR font block at base. The records start at +0xc
-// (halfword) and their count is at +0xe; each record has its tag at +0 and its stride at +4. Pointers of the FINF, CWDH and
-// CMAP records are offsets from base and get base added (the zero ones stay zero where the record marks them optional).
-void NftrFont_Relocate(u8 *base) {
-    u8 *rec;
+// Offset at field turned into an address of the file
+#define UNPACK(T, field, file) ((field) = (T)((u32)(field) + (u32)(file)))
+
+// NftrFont_Relocate (provisional name): turns the offsets in the blocks of an NFTR file into pointers: the FINF, CWDH and
+// CMAP blocks (the glyph block has none). Zero offsets stay zero where the block marks them optional.
+void NftrFont_Relocate(NNSG2dBinaryFileHeader *file) {
+    NNSG2dBinaryBlockHeader *block;
     s32 i;
-    s32 count;
-    u32 tag;
 
-    rec = base + *(u16 *)(base + 0xc);
-    i = 0;
-    count = *(u16 *)(base + 0xe);
-    if (count <= 0) {
-        return;
-    }
-    do {
-        tag = *(u32 *)rec;
-        switch (tag) {
-        case 0x46494e46:
-            *(u32 *)(rec + 0x10) += (u32)base;
-            if (*(u32 *)(rec + 0x14) != 0) {
-                *(u32 *)(rec + 0x14) += (u32)base;
+    block = (NNSG2dBinaryBlockHeader *)((u8 *)file + file->headerSize);
+    for (i = 0; i < file->dataBlocks; i++) {
+        switch (block->kind) {
+        case 'FINF': {
+            NNSG2dFontResource *info = (NNSG2dFontResource *)(block + 1);
+
+            UNPACK(NNSG2dFontBitmap *, info->bitmap, file);
+            if (info->widths != NULL) {
+                UNPACK(NNSG2dFontWidth *, info->widths, file);
             }
-            if (*(u32 *)(rec + 0x18) != 0) {
-                *(u32 *)(rec + 0x18) += (u32)base;
+            if (info->codeMaps != NULL) {
+                UNPACK(NNSG2dFontCodeMap *, info->codeMaps, file);
             }
-            break;
-        case 0x43574448:
-            if (*(u32 *)(rec + 0xc) != 0) {
-                *(u32 *)(rec + 0xc) += (u32)base;
-            }
-            break;
-        case 0x434d4150:
-            if (*(u32 *)(rec + 0x10) != 0) {
-                *(u32 *)(rec + 0x10) += (u32)base;
-            }
-            break;
-        case 0x43474c50:
             break;
         }
-        rec += *(u32 *)(rec + 4);
-        i++;
-    } while (i < *(u16 *)(base + 0xe));
+        case 'CWDH': {
+            NNSG2dFontWidth *widths = (NNSG2dFontWidth *)(block + 1);
+
+            if (widths->next != NULL) {
+                UNPACK(NNSG2dFontWidth *, widths->next, file);
+            }
+            break;
+        }
+        case 'CMAP': {
+            NNSG2dFontCodeMap *map = (NNSG2dFontCodeMap *)(block + 1);
+
+            if (map->next != NULL) {
+                UNPACK(NNSG2dFontCodeMap *, map->next, file);
+            }
+            break;
+        }
+        case 'CGLP':
+            break;
+        }
+        block = (NNSG2dBinaryBlockHeader *)((u8 *)block + block->size);
+    }
 }
