@@ -253,17 +253,9 @@ src/knife/message/wstr_format.cpp:
     complete
     .text       start:0x0200a2e4 end:0x0200a3ac
 
-src/knife/message/wstr.cpp:
+src/engine/wstr.cpp:
     complete
-    .text       start:0x0200a3ac end:0x0200a3c8
-
-src/engine/string16_copy.cpp:
-    complete
-    .text       start:0x0200a3c8 end:0x0200a3e8
-
-src/knife/message/wstr_2.cpp:
-    complete
-    .text       start:0x0200a3e8 end:0x0200a41c
+    .text       start:0x0200a3ac end:0x0200a41c
 
 src/engine/decnum.cpp:
     complete
@@ -2577,24 +2569,8 @@ src/game/magne_move.cpp:
 
 src/ui/message.cpp:
     complete
-    .text       start:0x02049ea8 end:0x02049f38
-
-src/ui/message_2.cpp:
-    complete
-    .text       start:0x02049f38 end:0x0204a048
+    .text       start:0x02049ea8 end:0x0204a69c
     .rodata     start:0x020d7c50 end:0x020d7c60
-
-src/ui/message_3.cpp:
-    complete
-    .text       start:0x0204a048 end:0x0204a258
-
-src/ui/message_init.cpp:
-    complete
-    .text       start:0x0204a258 end:0x0204a370
-
-src/ui/message_state.cpp:
-    complete
-    .text       start:0x0204a370 end:0x0204a69c
 
 src/ui/pallet_change.cpp:
     complete
@@ -2714,26 +2690,10 @@ src/actor/object/set5c.cpp:
     complete
     .text       start:0x0204eca4 end:0x0204ed00
 
-src/knife/comm/multisio_init.cpp:
-    complete
-    .text       start:0x0204ed00 end:0x0204edc4
-
 src/knife/comm/multisio.cpp:
     complete
-    .text       start:0x0204edc4 end:0x0204ee64
-
-src/knife/comm/multisio_main.cpp:
-    complete
-    .text       start:0x0204ee64 end:0x0204f1c0
+    .text       start:0x0204ed00 end:0x0204f978
     .bss        start:0x0216fb34 end:0x0216fb38
-
-src/knife/comm/multisio_2.cpp:
-    complete
-    .text       start:0x0204f1c0 end:0x0204f4a8
-
-src/knife/comm/multisio_link.cpp:
-    complete
-    .text       start:0x0204f4a8 end:0x0204f978
 
 src/game/npc_init.cpp:
     complete
@@ -4284,93 +4244,9 @@ src/knife/message/kmsg_find_header.cpp:
     complete
     .text       start:0x0208e33c end:0x0208e3a0
 
-src/knife/message/texttokenizer_2.cpp:
-    complete
-    .text       start:0x0208e3a0 end:0x0208e3f8
-
 src/knife/message/texttokenizer.cpp:
     complete
-    .text       start:0x0208e3f8 end:0x0208e450
-
-src/knife/message/texttokenizer_7.cpp:
-    complete
-    .text       start:0x0208e450 end:0x0208e4e0
-
-src/knife/message/texttokenizer_4.cpp:
-    complete
-    .text       start:0x0208e4e0 end:0x0208e5c4
-
-src/knife/message/texttokenizer_3.cpp:
-    complete
-    .text       start:0x0208e5c4 end:0x0208e6bc
-
-src/knife/message/texttokenizer_8.cpp:
-    complete
-    .text       start:0x0208e6bc end:0x0208e854
-
-src/knife/message/texttokenizer_9.cpp:
-    complete
-    .text       start:0x0208e854 end:0x0208e8d4
-
-src/knife/message/texttags_wait_auto.cpp:
-    complete
-    .text       start:0x0208e8d4 end:0x0208e9ec
-
-src/knife/message/texttags.cpp:
-    complete
-    .text       start:0x0208e9ec end:0x0208ea6c
-
-src/knife/message/texttags_next.cpp:
-    complete
-    .text       start:0x0208ea6c end:0x0208eaf8
-
-src/knife/message/texttags_2.cpp:
-    complete
-    .text       start:0x0208eaf8 end:0x0208eb78
-
-src/knife/message/texttags_se_pict.cpp:
-    complete
-    .text       start:0x0208eb78 end:0x0208ec90
-
-src/knife/message/texttags_3.cpp:
-    complete
-    .text       start:0x0208ec90 end:0x0208ed0c
-
-src/knife/message/texttags_button.cpp:
-    complete
-    .text       start:0x0208ed0c end:0x0208ed98
-
-src/knife/message/texttags_blank.cpp:
-    complete
-    .text       start:0x0208ed98 end:0x0208ee24
-
-src/knife/message/texttags_4.cpp:
-    complete
-    .text       start:0x0208ee24 end:0x0208f000
-
-src/knife/message/texttags_size_color.cpp:
-    complete
-    .text       start:0x0208f000 end:0x0208f118
-
-src/knife/message/texttags_ruby.cpp:
-    complete
-    .text       start:0x0208f118 end:0x0208f21c
-
-src/knife/message/texttags_5.cpp:
-    complete
-    .text       start:0x0208f21c end:0x0208f29c
-
-src/knife/message/texttokenizer_5.cpp:
-    complete
-    .text       start:0x0208f29c end:0x0208f2a8
-
-src/knife/message/texttags_duplicate.cpp:
-    complete
-    .text       start:0x0208f2a8 end:0x0208f32c
-
-src/knife/message/texttokenizer_6.cpp:
-    complete
-    .text       start:0x0208f32c end:0x0208f394
+    .text       start:0x0208e3a0 end:0x0208f394
 
 src/knife/message/ruby_tag_tokens.cpp:
     complete
@@ -4404,233 +4280,13 @@ src/knife/sound/wavehandle.cpp:
     complete
     .text       start:0x020904b0 end:0x02090708
 
-src/knife/comm/comm_parentinfo_isvalid.cpp:
-    complete
-    .text       start:0x02090708 end:0x020907a0
-
 src/knife/comm/comm_parentinfo.cpp:
     complete
-    .text       start:0x020907a0 end:0x02090810
-
-src/knife/comm/comm_parentinfo_userinfosize.cpp:
-    complete
-    .text       start:0x02090810 end:0x0209083c
-
-src/knife/comm/comm_parentinfo_userinfo.cpp:
-    complete
-    .text       start:0x0209083c end:0x02090868
-
-src/knife/comm/parentinfo_setbssdesc.cpp:
-    complete
-    .text       start:0x02090868 end:0x0209096c
-
-src/knife/comm/comm_parentinfo_cleanup.cpp:
-    complete
-    .text       start:0x0209096c end:0x020909c8
-
-src/knife/comm/wireless_manager.cpp:
-    complete
-    .text       start:0x020909c8 end:0x02090c88
-
-src/knife/comm/wirelessmgr_update.cpp:
-    complete
-    .text       start:0x02090c88 end:0x02090ea4
-
-src/knife/comm/wm_get_state.cpp:
-    complete
-    .text       start:0x02090ea4 end:0x02090ecc
-
-src/knife/comm/wireless_manager_power.cpp:
-    complete
-    .text       start:0x02090ecc end:0x020912a4
-
-src/knife/comm/wireless_manager_startscan.cpp:
-    complete
-    .text       start:0x020912a4 end:0x02091464
-
-src/knife/comm/wirelessmgr_scan.cpp:
-    complete
-    .text       start:0x02091464 end:0x020914a4
-
-src/knife/comm/wireless_manager_start_parent.cpp:
-    complete
-    .text       start:0x020914a4 end:0x02091738
-
-src/knife/comm/wireless_manager_endparent.cpp:
-    complete
-    .text       start:0x02091738 end:0x02091870
-
-src/knife/comm/wireless_manager_connect.cpp:
-    complete
-    .text       start:0x02091870 end:0x02091ba0
-
-src/knife/comm/wireless_manager_disconnect.cpp:
-    complete
-    .text       start:0x02091ba0 end:0x02091cd8
-
-src/knife/comm/wirelessmgr_connectresult.cpp:
-    complete
-    .text       start:0x02091cd8 end:0x02091d38
-
-src/knife/comm/wirelessmgr_query.cpp:
-    complete
-    .text       start:0x02091d38 end:0x02091d40
-
-src/knife/comm/wm_get_scan_result.cpp:
-    complete
-    .text       start:0x02091d40 end:0x02091d84
-
-src/knife/comm/wireless_manager_setentry.cpp:
-    complete
-    .text       start:0x02091d84 end:0x02091e7c
-
-src/knife/comm/wm_state.cpp:
-    complete
-    .text       start:0x02091e7c end:0x02091eb4
-
-src/knife/comm/wireless_manager_updategameinfo.cpp:
-    complete
-    .text       start:0x02091eb4 end:0x0209200c
-
-src/knife/comm/wm_shared_size.cpp:
-    complete
-    .text       start:0x0209200c end:0x0209205c
-
-src/knife/comm/wireless_manager_sendpacket.cpp:
-    complete
-    .text       start:0x0209205c end:0x02092100
-
-src/knife/comm/wm_received_data.cpp:
-    complete
-    .text       start:0x02092100 end:0x020921b0
-
-src/knife/comm/wirelessmgr_aid.cpp:
-    complete
-    .text       start:0x020921b0 end:0x020922d0
-
-src/knife/comm/wirelessmanager_connected.cpp:
-    complete
-    .text       start:0x020922d0 end:0x020922ec
-
-src/knife/comm/stub_noop_a.cpp:
-    complete
-    .text       start:0x020922ec end:0x020922f0
-
-src/knife/comm/comm_parentinfo_4.cpp:
-    complete
-    .text       start:0x020922f0 end:0x02092310
-
-src/knife/comm/comm_childinfo.cpp:
-    complete
-    .text       start:0x02092310 end:0x02092330
-
-src/knife/comm/stub_noop_b.cpp:
-    complete
-    .text       start:0x02092330 end:0x02092334
+    .text       start:0x02090708 end:0x020909c8
 
 src/knife/comm/wirelessmanager.cpp:
     complete
-    .text       start:0x02092334 end:0x0209244c
-
-src/knife/comm/wm_mp.cpp:
-    complete
-    .text       start:0x0209244c end:0x02092590
-
-src/knife/comm/wirelessmanager_2.cpp:
-    complete
-    .text       start:0x02092590 end:0x020925e8
-
-src/knife/comm/wirelessmanager_scanresult.cpp:
-    complete
-    .text       start:0x020925e8 end:0x02092758
-
-src/knife/comm/wm_result.cpp:
-    complete
-    .text       start:0x02092758 end:0x02092820
-
-src/knife/comm/wireless_manager_internalreset.cpp:
-    complete
-    .text       start:0x02092820 end:0x02092940
-
-src/knife/comm/wirelessmgr_state_empty0.cpp:
-    complete
-    .text       start:0x02092940 end:0x02092944
-
-src/knife/comm/wirelessmgr_states.cpp:
-    complete
-    .text       start:0x02092944 end:0x02092aac
-
-src/knife/comm/wirelessmgr_state_waitscan.cpp:
-    complete
-    .text       start:0x02092aac end:0x02092ad8
-
-src/knife/comm/wirelessmgr_scan_update.cpp:
-    complete
-    .text       start:0x02092ad8 end:0x02092be0
-
-src/knife/comm/wirelessmgr_state_scan2idle.cpp:
-    complete
-    .text       start:0x02092be0 end:0x02092c0c
-
-src/knife/comm/wirelessmanager_idle2parent.cpp:
-    complete
-    .text       start:0x02092c0c end:0x02092e0c
-
-src/knife/comm/wirelessmanager_parent.cpp:
-    complete
-    .text       start:0x02092e0c end:0x02092f24
-
-src/knife/comm/wirelessmgr_state_parent2idle.cpp:
-    complete
-    .text       start:0x02092f24 end:0x02092fd8
-
-src/knife/comm/wirelessmanager_child.cpp:
-    complete
-    .text       start:0x02092fd8 end:0x02093200
-
-src/knife/comm/wirelessmgr_state_child2idle.cpp:
-    complete
-    .text       start:0x02093200 end:0x020932f4
-
-src/knife/comm/wirelessmgr_state_empty14.cpp:
-    complete
-    .text       start:0x020932f4 end:0x020932fc
-
-src/knife/comm/wm_callbacks.cpp:
-    complete
-    .text       start:0x020932fc end:0x02093584
-
-src/knife/comm/wm_measure.cpp:
-    complete
-    .text       start:0x02093584 end:0x02093690
-
-src/knife/comm/wm_child.cpp:
-    complete
-    .text       start:0x02093690 end:0x020937c8
-
-src/knife/comm/wm_callback_startconnect.cpp:
-    complete
-    .text       start:0x020937c8 end:0x020938e4
-
-src/knife/comm/wm_steptimer4.cpp:
-    complete
-    .text       start:0x020938e4 end:0x02093930
-
-src/knife/comm/wm_callback_startmp.cpp:
-    complete
-    .text       start:0x02093930 end:0x02093a1c
-
-src/knife/comm/wm_connect.cpp:
-    complete
-    .text       start:0x02093a1c end:0x02093b00
-
-src/knife/comm/comm_interrupt.cpp:
-    complete
-    .text       start:0x02093b00 end:0x02093b34
-
-src/knife/comm/comm_dtors.cpp:
-    complete
-    .text       start:0x02093b34 end:0x02093b5c
+    .text       start:0x020909c8 end:0x02093b5c
 
 src/knife/comm/singleplay_instance.cpp:
     complete
@@ -4909,33 +4565,9 @@ src/knife/subtask/subtask_draw.cpp:
     complete
     .text       start:0x0209ca38 end:0x0209d690
 
-src/knife/subtask/subtask_2.cpp:
+src/knife/subtask/subtask.cpp:
     complete
-    .text       start:0x0209d690 end:0x0209d78c
-
-src/knife/subtask/subtask_wall_paper_init.cpp:
-    complete
-    .text       start:0x0209d78c end:0x0209d9cc
-
-src/knife/subtask/subtask_3.cpp:
-    complete
-    .text       start:0x0209d9cc end:0x0209daa0
-
-src/knife/subtask/subtask_send.cpp:
-    complete
-    .text       start:0x0209daa0 end:0x0209dbc8
-
-src/knife/subtask/subtask_4.cpp:
-    complete
-    .text       start:0x0209dbc8 end:0x0209dc24
-
-src/knife/subtask/subtask_bg_offset.cpp:
-    complete
-    .text       start:0x0209dc24 end:0x0209dd44
-
-src/knife/subtask/subtask_5.cpp:
-    complete
-    .text       start:0x0209dd44 end:0x0209de18
+    .text       start:0x0209d690 end:0x0209de18
 
 src/game/set6c.cpp:
     complete
@@ -4943,272 +4575,52 @@ src/game/set6c.cpp:
 
 src/knife/app/knife_hud.cpp:
     complete
-    .text       start:0x0209df50 end:0x0209e26c
-
-src/knife/app/knife_hud_9.cpp:
-    complete
-    .text       start:0x0209e26c end:0x0209e31c
-
-src/knife/app/knife_hud_setactiveplayer.cpp:
-    complete
-    .text       start:0x0209e31c end:0x0209e788
-
-src/knife/app/knife_hud_2.cpp:
-    complete
-    .text       start:0x0209e788 end:0x0209e794
-
-src/knife/app/knife_hud_speedup.cpp:
-    complete
-    .text       start:0x0209e794 end:0x0209eb3c
-
-src/knife/app/knife_hud_3.cpp:
-    complete
-    .text       start:0x0209eb3c end:0x0209f2e8
-
-src/knife/app/knife_hud_statusup.cpp:
-    complete
-    .text       start:0x0209f2e8 end:0x0209f5c0
-
-src/knife/app/knife_hud_call.cpp:
-    complete
-    .text       start:0x0209f5c0 end:0x0209fa70
-
-src/knife/app/knife_hud_interp.cpp:
-    complete
-    .text       start:0x0209fa70 end:0x0209faec
-
-src/knife/app/knife_interp_2.cpp:
-    complete
-    .text       start:0x0209faec end:0x0209fb00
-
-src/knife/app/knife_interp_decel.cpp:
-    complete
-    .text       start:0x0209fb00 end:0x0209fb40
+    .text       start:0x0209df50 end:0x0209faec
 
 src/knife/app/knife_interp.cpp:
     complete
-    .text       start:0x0209fb40 end:0x0209fcc4
+    .text       start:0x0209faec end:0x0209fcc4
 
 src/knife/message/knife_canvas.cpp:
     complete
-    .text       start:0x0209fcc4 end:0x0209fcfc
-
-src/knife/message/knife_canvas_2.cpp:
-    complete
-    .text       start:0x0209fcfc end:0x0209ffec
-
-src/knife/message/knife_bitreader.cpp:
-    complete
-    .text       start:0x0209ffec end:0x020a004c
-
-src/knife/message/canvas_base.cpp:
-    complete
-    .text       start:0x020a004c end:0x020a0508
-
-src/knife/message/knife_message.cpp:
-    complete
-    .text       start:0x020a0508 end:0x020a0640
-
-src/knife/message/msgtextrender_2.cpp:
-    complete
-    .text       start:0x020a0640 end:0x020a0788
-
-src/knife/message/msgtextrender_newline.cpp:
-    complete
-    .text       start:0x020a0788 end:0x020a0814
-
-src/knife/message/knife_message_4.cpp:
-    complete
-    .text       start:0x020a0814 end:0x020a0844
-
-src/knife/message/knife_message_15.cpp:
-    complete
-    .text       start:0x020a0844 end:0x020a089c
-
-src/knife/message/knife_message_select_tag.cpp:
-    complete
-    .text       start:0x020a089c end:0x020a08f0
-    .bss        start:0x0217d350 end:0x0217d36c
-
-src/knife/message/knife_message_6.cpp:
-    complete
-    .text       start:0x020a08f0 end:0x020a0918
-
-src/knife/message/icon_canvas.cpp:
-    complete
-    .text       start:0x020a0918 end:0x020a0b64
+    .text       start:0x0209fcc4 end:0x020a0508
 
 src/knife/message/msgtextrender.cpp:
     complete
-    .text       start:0x020a0b64 end:0x020a0dac
-
-src/knife/message/knife_message_5.cpp:
-    complete
-    .text       start:0x020a0dac end:0x020a0dfc
-
-src/knife/message/message_change_palette.cpp:
-    complete
-    .text       start:0x020a0dfc end:0x020a0ed4
-
-src/knife/message/knife_message_10.cpp:
-    complete
-    .text       start:0x020a0ed4 end:0x020a0edc
-
-src/knife/message/knife_message_term.cpp:
-    complete
-    .text       start:0x020a0edc end:0x020a0f24
-
-src/knife/message/textrender_setup.cpp:
-    complete
-    .text       start:0x020a0f24 end:0x020a1100
-
-src/knife/message/knife_message_11.cpp:
-    complete
-    .text       start:0x020a1100 end:0x020a1110
-
-src/knife/message/textrender_draw_text.cpp:
-    complete
-    .text       start:0x020a1110 end:0x020a11fc
+    .text       start:0x020a0508 end:0x020a0f24
+    .bss        start:0x0217d350 end:0x0217d36c
 
 src/knife/message/textrender.cpp:
     complete
-    .text       start:0x020a11fc end:0x020a1330
-
-src/knife/message/knife_message_12.cpp:
-    complete
-    .text       start:0x020a1330 end:0x020a1340
-
-src/knife/message/textrender_2.cpp:
-    complete
-    .text       start:0x020a1340 end:0x020a1394
-
-src/knife/message/textrender_pict.cpp:
-    complete
-    .text       start:0x020a1394 end:0x020a15e0
-
-src/knife/message/textrender_3.cpp:
-    complete
-    .text       start:0x020a15e0 end:0x020a1600
-
-src/knife/message/knife_message_13.cpp:
-    complete
-    .text       start:0x020a1600 end:0x020a1614
-
-src/knife/message/textrender_4.cpp:
-    complete
-    .text       start:0x020a1614 end:0x020a1668
+    .text       start:0x020a0f24 end:0x020a1668
 
 src/knife/message/knifeinfo.cpp:
     complete
-    .text       start:0x020a1668 end:0x020a16c0
-
-src/knife/message/knife_message_16.cpp:
-    complete
-    .text       start:0x020a16c0 end:0x020a16c4
+    .text       start:0x020a1668 end:0x020a16c4
 
 src/knife/message/textlength.cpp:
     complete
     .text       start:0x020a16c4 end:0x020a1838
 
-src/ui/messageselect.cpp:
+src/knife/message/messageselect.cpp:
     complete
-    .text       start:0x020a1838 end:0x020a18c4
-
-src/ui/messageselect_2.cpp:
-    complete
-    .text       start:0x020a18c4 end:0x020a1a1c
+    .text       start:0x020a1838 end:0x020a1a1c
 
 src/knife/message/selectiondialog.cpp:
     complete
-    .text       start:0x020a1a1c end:0x020a1a88
+    .text       start:0x020a1a1c end:0x020a237c
 
-src/knife/message/seldialog_2.cpp:
-    complete
-    .text       start:0x020a1a88 end:0x020a1c60
-
-src/knife/message/selectiondialog_2.cpp:
-    complete
-    .text       start:0x020a1c60 end:0x020a1ebc
-
-src/knife/message/selectiondialog_clearframe.cpp:
-    complete
-    .text       start:0x020a1ebc end:0x020a1fbc
-
-src/knife/message/seldialog.cpp:
-    complete
-    .text       start:0x020a1fbc end:0x020a20e0
-
-src/knife/message/selectiondialog_3.cpp:
-    complete
-    .text       start:0x020a20e0 end:0x020a2268
-
-src/knife/message/selectiondialog_4.cpp:
-    complete
-    .text       start:0x020a2268 end:0x020a237c
-
-src/knife/message/knife_message_14.cpp:
+src/knife/message/message_empty_handlers.cpp:
     complete
     .text       start:0x020a237c end:0x020a23bc
 
-src/knife/message/textreader_3.cpp:
-    complete
-    .text       start:0x020a23bc end:0x020a23e8
-
 src/knife/message/textreader.cpp:
     complete
-    .text       start:0x020a23e8 end:0x020a2430
+    .text       start:0x020a23bc end:0x020a2b14
 
-src/knife/message/textreader_read_data.cpp:
+src/knife/message/textrender_scene.cpp:
     complete
-    .text       start:0x020a2430 end:0x020a25f8
-
-src/knife/message/textreader_2.cpp:
-    complete
-    .text       start:0x020a25f8 end:0x020a2634
-
-src/knife/message/textreader_read_tag.cpp:
-    complete
-    .text       start:0x020a2634 end:0x020a2978
-
-src/knife/message/textreader_params.cpp:
-    complete
-    .text       start:0x020a2978 end:0x020a29e8
-
-src/knife/message/textreader_readparam.cpp:
-    complete
-    .text       start:0x020a29e8 end:0x020a2a2c
-
-src/knife/message/textreader_param.cpp:
-    complete
-    .text       start:0x020a2a2c end:0x020a2b14
-
-src/knife/message/msg_setuprt.cpp:
-    complete
-    .text       start:0x020a2b14 end:0x020a2d30
-
-src/knife/message/cleanup_text_renderer.cpp:
-    complete
-    .text       start:0x020a2d30 end:0x020a2dd4
-
-src/knife/message/rendertarget.cpp:
-    complete
-    .text       start:0x020a2dd4 end:0x020a2df4
-
-src/knife/message/redraw_text.cpp:
-    complete
-    .text       start:0x020a2df4 end:0x020a2efc
-
-src/knife/message/rendertarget_2.cpp:
-    complete
-    .text       start:0x020a2efc end:0x020a2f1c
-
-src/knife/message/message_rendertarget.cpp:
-    complete
-    .text       start:0x020a2f1c end:0x020a3134
-
-src/knife/message/rendertarget_3.cpp:
-    complete
-    .text       start:0x020a3134 end:0x020a31ac
+    .text       start:0x020a2b14 end:0x020a31ac
 
 src/knife/subtask/subtask_status.cpp:
     complete
@@ -5379,129 +4791,13 @@ src/knife/message/pictogram_find.cpp:
     complete
     .text       start:0x020a4a80 end:0x020a4ad8
 
-src/knife/message/pictogram_ctor.cpp:
+src/knife/message/rendertarget.cpp:
     complete
-    .text       start:0x020a4ad8 end:0x020a4af0
+    .text       start:0x020a4ad8 end:0x020a4f44
 
-src/knife/message/rendertarget_initialize.cpp:
+src/knife/message/textrenderer.cpp:
     complete
-    .text       start:0x020a4af0 end:0x020a4e8c
-
-src/knife/message/rendertarget_4.cpp:
-    complete
-    .text       start:0x020a4e8c end:0x020a4f30
-
-src/knife/message/textrender_setters.cpp:
-    complete
-    .text       start:0x020a4f30 end:0x020a4f44
-
-src/knife/message/textrender_10.cpp:
-    complete
-    .text       start:0x020a4f44 end:0x020a510c
-
-src/knife/message/textrender_setters_2.cpp:
-    complete
-    .text       start:0x020a510c end:0x020a511c
-
-src/knife/message/textrender_11.cpp:
-    complete
-    .text       start:0x020a511c end:0x020a5138
-
-src/knife/message/textrender_5.cpp:
-    complete
-    .text       start:0x020a5138 end:0x020a5340
-
-src/knife/message/textrender_12.cpp:
-    complete
-    .text       start:0x020a5340 end:0x020a5384
-
-src/knife/message/textrender_count.cpp:
-    complete
-    .text       start:0x020a5384 end:0x020a54bc
-
-src/knife/message/textrender_width.cpp:
-    complete
-    .text       start:0x020a54bc end:0x020a5570
-
-src/knife/message/textrenderer_pictogram.cpp:
-    complete
-    .text       start:0x020a5570 end:0x020a55d0
-
-src/knife/message/textrender_bg_text.cpp:
-    complete
-    .text       start:0x020a55d0 end:0x020a5740
-
-src/knife/message/render_obj_text.cpp:
-    complete
-    .text       start:0x020a5740 end:0x020a58ac
-
-src/knife/message/textrender_7.cpp:
-    complete
-    .text       start:0x020a58ac end:0x020a58b4
-
-src/knife/message/textrender_clear.cpp:
-    complete
-    .text       start:0x020a58b4 end:0x020a58d0
-
-src/knife/message/textrenderer_bg.cpp:
-    complete
-    .text       start:0x020a58d0 end:0x020a590c
-
-src/knife/message/textrender_screenaddr.cpp:
-    complete
-    .text       start:0x020a590c end:0x020a59ac
-
-src/knife/message/textrender_screen.cpp:
-    complete
-    .text       start:0x020a59ac end:0x020a5a44
-
-src/knife/message/textrender_8.cpp:
-    complete
-    .text       start:0x020a5a44 end:0x020a5a58
-
-src/knife/message/textrender_6.cpp:
-    complete
-    .text       start:0x020a5a58 end:0x020a5d38
-
-src/knife/message/textrender_9.cpp:
-    complete
-    .text       start:0x020a5d38 end:0x020a5d44
-
-src/knife/message/textrender_13.cpp:
-    complete
-    .text       start:0x020a5d44 end:0x020a5e28
-
-src/knife/message/textrender_plain.cpp:
-    complete
-    .text       start:0x020a5e28 end:0x020a5f14
-
-src/knife/message/textrender_tags.cpp:
-    complete
-    .text       start:0x020a5f14 end:0x020a5f8c
-
-src/knife/message/textrender_tags_unused.cpp:
-    complete
-    .text       start:0x020a5f8c end:0x020a5fd4
-
-src/knife/message/textrender_tags_2.cpp:
-    complete
-    .text       start:0x020a5fd4 end:0x020a6110
-
-src/knife/message/textrender_tags_unused_2.cpp:
-    complete
-    .text       start:0x020a6110 end:0x020a611c
-
-src/knife/message/textrender_tags_3.cpp:
-    complete
-    .text       start:0x020a611c end:0x020a6134
-
-src/knife/message/textrender_tags_unused_3.cpp:
-    complete
-    .text       start:0x020a6134 end:0x020a6158
-
-src/knife/message/textrenderer_thunks.cpp:
-    complete
-    .text       start:0x020a6158 end:0x020a6278
+    .text       start:0x020a4f44 end:0x020a6278
 
 src/knife/comm/datalink.cpp:
     complete
@@ -5547,169 +4843,21 @@ src/game/fs_3.cpp:
     complete
     .text       start:0x020a7480 end:0x020a74fc
 
-src/ui/fileselui_initialize.cpp:
-    complete
-    .text       start:0x020a74fc end:0x020a761c
-
 src/ui/fileselui_view.cpp:
     complete
-    .text       start:0x020a761c end:0x020a76d0
-
-src/ui/fileselui_status.cpp:
-    complete
-    .text       start:0x020a76d0 end:0x020a777c
-
-src/ui/fileselui_setuptext.cpp:
-    complete
-    .text       start:0x020a777c end:0x020a78f4
-
-src/ui/fileselui_6.cpp:
-    complete
-    .text       start:0x020a78f4 end:0x020a79d8
-
-src/ui/fileselui_move.cpp:
-    complete
-    .text       start:0x020a79d8 end:0x020a8158
-
-src/ui/fileselui_move_return.cpp:
-    complete
-    .text       start:0x020a8158 end:0x020a8168
-
-src/ui/fileselui_move_2.cpp:
-    complete
-    .text       start:0x020a8168 end:0x020a8178
-
-src/ui/fileselui_5.cpp:
-    complete
-    .text       start:0x020a8178 end:0x020a8198
-
-src/ui/fileselui_update.cpp:
-    complete
-    .text       start:0x020a8198 end:0x020a88a8
-
-src/ui/fileselui_7.cpp:
-    complete
-    .text       start:0x020a88a8 end:0x020a8d78
-
-src/ui/fileselui_8.cpp:
-    complete
-    .text       start:0x020a8d78 end:0x020a8dbc
-
-src/ui/fileselui_persistence.cpp:
-    complete
-    .text       start:0x020a8dbc end:0x020a8f7c
-
-src/ui/fileselui_9.cpp:
-    complete
-    .text       start:0x020a8f7c end:0x020a8f80
-
-src/ui/modeselui_initialize.cpp:
-    complete
-    .text       start:0x020a8f80 end:0x020a8ff0
+    .text       start:0x020a74fc end:0x020a8f80
 
 src/ui/modeselui.cpp:
     complete
-    .text       start:0x020a8ff0 end:0x020a92e0
-
-src/ui/modeselui_move.cpp:
-    complete
-    .text       start:0x020a92e0 end:0x020a9494
-
-src/ui/modeselui_3.cpp:
-    complete
-    .text       start:0x020a9494 end:0x020a94b4
-
-src/ui/modeselui_main.cpp:
-    complete
-    .text       start:0x020a94b4 end:0x020a9aa0
-
-src/ui/modeselui_copy_screen.cpp:
-    complete
-    .text       start:0x020a9aa0 end:0x020a9ce0
-
-src/ui/modeselui_setuptext.cpp:
-    complete
-    .text       start:0x020a9ce0 end:0x020a9e0c
-
-src/ui/modeselui_copy.cpp:
-    complete
-    .text       start:0x020a9e0c end:0x020aa4ac
-
-src/ui/modeselui_remove.cpp:
-    complete
-    .text       start:0x020aa4ac end:0x020aaaf8
-
-src/ui/modeselui_4.cpp:
-    complete
-    .text       start:0x020aaaf8 end:0x020aab80
-
-src/ui/playstyleselui_init.cpp:
-    complete
-    .text       start:0x020aab80 end:0x020aacfc
+    .text       start:0x020a8f80 end:0x020aab80
 
 src/ui/playstyleselui.cpp:
     complete
-    .text       start:0x020aacfc end:0x020aad08
-
-src/ui/playstyleselui_move_in.cpp:
-    complete
-    .text       start:0x020aad08 end:0x020aae54
-
-src/ui/playstyleselui_move_out.cpp:
-    complete
-    .text       start:0x020aae54 end:0x020aaf4c
-
-src/ui/playstyleselui_move_in_return.cpp:
-    complete
-    .text       start:0x020aaf4c end:0x020ab098
-
-src/ui/playstyleselui_move_out_return.cpp:
-    complete
-    .text       start:0x020ab098 end:0x020ab190
-
-src/ui/playstyleselui_update.cpp:
-    complete
-    .text       start:0x020ab190 end:0x020ab4c4
-
-src/ui/playstyleselui_clear_screen.cpp:
-    complete
-    .text       start:0x020ab4c4 end:0x020ab520
-
-src/ui/playstyleselui_2.cpp:
-    complete
-    .text       start:0x020ab520 end:0x020ab524
-
-src/ui/groupcreate_init.cpp:
-    complete
-    .text       start:0x020ab524 end:0x020ab5f8
-
-src/ui/groupcreate_appear.cpp:
-    complete
-    .text       start:0x020ab5f8 end:0x020ab6cc
+    .text       start:0x020aab80 end:0x020ab524
 
 src/ui/groupcreateui.cpp:
     complete
-    .text       start:0x020ab6cc end:0x020ab6d0
-
-src/ui/groupcreateui_move_in.cpp:
-    complete
-    .text       start:0x020ab6d0 end:0x020ab81c
-
-src/ui/groupcreateui_move_in_return.cpp:
-    complete
-    .text       start:0x020ab81c end:0x020ab968
-
-src/ui/groupcreateui_move_out_return.cpp:
-    complete
-    .text       start:0x020ab968 end:0x020aba60
-
-src/ui/groupcreateui_move_out.cpp:
-    complete
-    .text       start:0x020aba60 end:0x020abb58
-
-src/ui/groupcreateui_update.cpp:
-    complete
-    .text       start:0x020abb58 end:0x020abf5c
+    .text       start:0x020ab524 end:0x020abf5c
 
 src/knife/subtask/subtask_dialog_wait.cpp:
     complete
@@ -5777,31 +4925,7 @@ src/ui/widget/baseduiview.cpp:
 
 src/ui/fileselui.cpp:
     complete
-    .text       start:0x020ad020 end:0x020ad528
-
-src/ui/fileselui_initvram.cpp:
-    complete
-    .text       start:0x020ad528 end:0x020ad668
-
-src/ui/fileselui_2.cpp:
-    complete
-    .text       start:0x020ad668 end:0x020ad87c
-
-src/ui/filesel_ctrl_update.cpp:
-    complete
-    .text       start:0x020ad87c end:0x020ad954
-
-src/ui/fileselui_3.cpp:
-    complete
-    .text       start:0x020ad954 end:0x020ad9a4
-
-src/ui/fileselui_oam.cpp:
-    complete
-    .text       start:0x020ad9a4 end:0x020adac0
-
-src/ui/fileselui_4.cpp:
-    complete
-    .text       start:0x020adac0 end:0x020adb04
+    .text       start:0x020ad020 end:0x020adb04
 
 src/game/gameover.cpp:
     complete
@@ -5820,178 +4944,22 @@ src/knife/comm/aid_conversion.cpp:
     complete
     .text       start:0x020ae4a4 end:0x020ae540
 
-src/knife/comm/knifecomm_2.cpp:
-    complete
-    .text       start:0x020ae540 end:0x020ae558
-
 src/ui/nameentry.cpp:
     complete
-    .text       start:0x020ae558 end:0x020ae634
-
-src/ui/nameentry_will_appear.cpp:
-    complete
-    .text       start:0x020ae634 end:0x020ae72c
-
-src/ui/nameentry_keybord_disp.cpp:
-    complete
-    .text       start:0x020ae72c end:0x020ae7a8
-
-src/ui/nameentry_align.cpp:
-    complete
-    .text       start:0x020ae7a8 end:0x020ae824
-
-src/ui/nameentry_13.cpp:
-    complete
-    .text       start:0x020ae824 end:0x020aea40
-
-src/ui/nameentry_cursor.cpp:
-    complete
-    .text       start:0x020aea40 end:0x020af050
-
-src/ui/nameentry_5.cpp:
-    complete
-    .text       start:0x020af050 end:0x020af104
-
-src/ui/nameentry_6.cpp:
-    complete
-    .text       start:0x020af104 end:0x020af1f4
-
-src/ui/nameentry_pushakey.cpp:
-    complete
-    .text       start:0x020af1f4 end:0x020af344
-
-src/ui/nameentryui_checkspace.cpp:
-    complete
-    .text       start:0x020af344 end:0x020af380
-
-src/ui/nameentry_7.cpp:
-    complete
-    .text       start:0x020af380 end:0x020af548
-
-src/ui/nameentry_update.cpp:
-    complete
-    .text       start:0x020af548 end:0x020af7ec
-
-src/ui/nameentry_updatescreen.cpp:
-    complete
-    .text       start:0x020af7ec end:0x020af8c8
-
-src/ui/nameentry_loadscreen.cpp:
-    complete
-    .text       start:0x020af8c8 end:0x020af978
-
-src/ui/nameentry_10.cpp:
-    complete
-    .text       start:0x020af978 end:0x020afa1c
-
-src/ui/nameentry_2.cpp:
-    complete
-    .text       start:0x020afa1c end:0x020afa7c
-
-src/ui/nameentry_4.cpp:
-    complete
-    .text       start:0x020afa7c end:0x020afc60
-
-src/ui/nameentryui_thunk.cpp:
-    complete
-    .text       start:0x020afc60 end:0x020afc70
-
-src/ui/nameentry_12.cpp:
-    complete
-    .text       start:0x020afc70 end:0x020afcbc
-
-src/ui/groupselectuiview_move.cpp:
-    complete
-    .text       start:0x020afcbc end:0x020afef4
+    .text       start:0x020ae540 end:0x020afc70
 
 src/ui/groupselectuiview.cpp:
     complete
-    .text       start:0x020afef4 end:0x020b0014
-
-src/ui/groupselectuiview_update.cpp:
-    complete
-    .text       start:0x020b0014 end:0x020b07a4
-
-src/ui/os_blocking_mode.cpp:
-    complete
-    .text       start:0x020b07a4 end:0x020b07bc
-
-src/ui/groupselectuiview_2.cpp:
-    complete
-    .text       start:0x020b07bc end:0x020b0a6c
-
-src/ui/groupselectuiview_7.cpp:
-    complete
-    .text       start:0x020b0a6c end:0x020b0c38
-
-src/ui/groupselectuiview_roomsort.cpp:
-    complete
-    .text       start:0x020b0c38 end:0x020b0d58
-
-src/ui/groupselectuiview_3.cpp:
-    complete
-    .text       start:0x020b0d58 end:0x020b0f8c
-
-src/ui/groupselect_scan.cpp:
-    complete
-    .text       start:0x020b0f8c end:0x020b0fe8
-
-src/ui/groupselectuiview_4.cpp:
-    complete
-    .text       start:0x020b0fe8 end:0x020b10d4
-
-src/ui/groupselectuiview_appear.cpp:
-    complete
-    .text       start:0x020b10d4 end:0x020b11a0
-
-src/ui/groupselectuiview_5.cpp:
-    complete
-    .text       start:0x020b11a0 end:0x020b11cc
-
-src/ui/groupselui_thunk.cpp:
-    complete
-    .text       start:0x020b11cc end:0x020b11dc
-
-src/ui/groupselectuiview_6.cpp:
-    complete
-    .text       start:0x020b11dc end:0x020b1224
-
-src/knife/subtask/subtask_lobby_init_vram.cpp:
-    complete
-    .text       start:0x020b1224 end:0x020b1378
+    .text       start:0x020afc70 end:0x020b11dc
 
 src/ui/lobby.cpp:
     complete
-    .text       start:0x020b1378 end:0x020b4e60
+    .text       start:0x020b11dc end:0x020b4e60
     .bss        start:0x02181860 end:0x02181964
-
-src/ui/lobby_5.cpp:
-    complete
-    .text       start:0x020b4e60 end:0x020b4f00
 
 src/ui/widget/ntpg_layout.cpp:
     complete
-    .text       start:0x020b4f00 end:0x020b51c8
-
-src/ui/lobby_ptrarray.cpp:
-    complete
-    .text       start:0x020b51c8 end:0x020b5214
-
-src/ui/lobby_10.cpp:
-    complete
-    .text       start:0x020b5214 end:0x020b52f8
-
-src/ui/lobby_11.cpp:
-    complete
-    .text       start:0x020b52f8 end:0x020b5318
-
-src/ui/widget/layout_tag.cpp:
-    complete
-    .text       start:0x020b5318 end:0x020b5424
-
-src/ui/widget/layout_tag_create.cpp:
-    complete
-    .text       start:0x020b5424 end:0x020b5578
+    .text       start:0x020b4e60 end:0x020b5578
 
 src/ui/widget/pane_a.cpp:
     complete
@@ -7070,49 +6038,13 @@ src/engine/bg_clip.cpp:
     complete
     .text       start:0x020c4c74 end:0x020c4dc8
 
-src/knife/message/textbox_lookup.cpp:
+src/knife/message/g2d_font.cpp:
     complete
-    .text       start:0x020c4dc8 end:0x020c4e90
+    .text       start:0x020c4dc8 end:0x020c5180
 
-src/knife/message/text_box.cpp:
+src/knife/message/char_canvas.cpp:
     complete
-    .text       start:0x020c4e90 end:0x020c5020
-
-src/knife/message/text_box_height.cpp:
-    complete
-    .text       start:0x020c5020 end:0x020c5094
-
-src/knife/message/text_box_2.cpp:
-    complete
-    .text       start:0x020c5094 end:0x020c50ec
-
-src/knife/message/textbox_measure_block.cpp:
-    complete
-    .text       start:0x020c50ec end:0x020c5180
-
-src/knife/message/canvas_cell_index.cpp:
-    complete
-    .text       start:0x020c5180 end:0x020c5268
-
-src/knife/message/text_box_3.cpp:
-    complete
-    .text       start:0x020c5268 end:0x020c5284
-
-src/knife/message/canvas_cell_fill.cpp:
-    complete
-    .text       start:0x020c5284 end:0x020c53b4
-
-src/knife/message/canvas_draw_glyph.cpp:
-    complete
-    .text       start:0x020c53b4 end:0x020c5984
-
-src/knife/message/canvas_clear.cpp:
-    complete
-    .text       start:0x020c5984 end:0x020c5a54
-
-src/knife/message/canvas_clear_area.cpp:
-    complete
-    .text       start:0x020c5a54 end:0x020c5dd8
+    .text       start:0x020c5180 end:0x020c5dd8
 
 src/engine/record_init.cpp:
     complete
@@ -7150,13 +6082,9 @@ src/knife/message/arrange_obj.cpp:
     complete
     .text       start:0x020c6250 end:0x020c6828
 
-src/knife/message/tcl_draw_string.cpp:
+src/knife/message/g2d_text_canvas.cpp:
     complete
-    .text       start:0x020c6828 end:0x020c68dc
-
-src/knife/message/tcl_layout_2.cpp:
-    complete
-    .text       start:0x020c68dc end:0x020c6c30
+    .text       start:0x020c6828 end:0x020c6c30
 
 src/knife/message/g2d_font_init.cpp:
     complete
@@ -7172,15 +6100,7 @@ src/engine/bitstream.cpp:
 
 src/knife/message/text_stream.cpp:
     complete
-    .text       start:0x020c6f2c end:0x020c6f40
-
-src/knife/message/text_stream_utf8.cpp:
-    complete
-    .text       start:0x020c6f40 end:0x020c6fb0
-
-src/knife/message/text_stream_2.cpp:
-    complete
-    .text       start:0x020c6fb0 end:0x020c7018
+    .text       start:0x020c6f2c end:0x020c7018
 
 src/engine/bg_dimensions.cpp:
     complete
@@ -7192,39 +6112,11 @@ src/knife/subtask/subtask_game_start.cpp:
 
 src/knife/app/knife_manual.cpp:
     complete
-    .text       start:0x020c7c10 end:0x020c7c4c
-
-src/knife/app/manual_preproc.cpp:
-    complete
-    .text       start:0x020c7c4c end:0x020c7da0
-
-src/knife/app/knife_manual_6.cpp:
-    complete
-    .text       start:0x020c7da0 end:0x020c8104
-
-src/knife/app/knife_power_3.cpp:
-    complete
-    .text       start:0x020c8104 end:0x020c8158
+    .text       start:0x020c7c10 end:0x020c8104
 
 src/knife/app/knife_power.cpp:
     complete
-    .text       start:0x020c8158 end:0x020c81a0
-
-src/knife/app/knife_power_4.cpp:
-    complete
-    .text       start:0x020c81a0 end:0x020c8314
-
-src/knife/app/knife_power_2.cpp:
-    complete
-    .text       start:0x020c8314 end:0x020c836c
-
-src/knife/app/knife_power_ctor.cpp:
-    complete
-    .text       start:0x020c836c end:0x020c83a0
-
-src/knife/app/knife_power_5.cpp:
-    complete
-    .text       start:0x020c83a0 end:0x020c83b8
+    .text       start:0x020c8104 end:0x020c83b8
 
 src/knife/app/bootinfo.cpp:
     complete
@@ -7240,11 +6132,7 @@ src/knife/app/savefile_error.cpp:
 
 src/knife/app/terminateinfo.cpp:
     complete
-    .text       start:0x020c8998 end:0x020c8b2c
-
-src/knife/app/terminateinfo_2.cpp:
-    complete
-    .text       start:0x020c8b2c end:0x020c8c60
+    .text       start:0x020c8998 end:0x020c8c60
 
 src/knife/subtask/subtask_ending.cpp:
     complete

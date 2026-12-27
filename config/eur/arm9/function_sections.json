@@ -1,27 +1,90 @@
 {
-  "wm_shared_size.o": [
-    "_ZNK5Knife4Comm15WirelessManager17getSharedDataSizeEv"
-  ],
-  "wm_received_data.o": [
-    "_ZNK5Knife4Comm15WirelessManager13getSharedDataEi",
-    "_ZNK5Knife4Comm15WirelessManager15getReceivedAIDsEv"
-  ],
-  "wm_get_state.o": [
-    "_ZNK5Knife4Comm15WirelessManager8getStateEv"
-  ],
-  "wm_get_scan_result.o": [
-    "_ZNK5Knife4Comm15WirelessManager13getScanResultEi"
-  ],
-  "wireless_manager_connect.o": [
-    "_ZN5Knife4Comm15WirelessManager7connectEPKNS0_10ParentInfoEmPKv"
-  ],
-  "wireless_manager_start_parent.o": [
-    "_ZN5Knife4Comm15WirelessManager11startParentEimPKvm"
-  ],
   "direct_texel_picker.o": [
     "_ZN4ntmv3m2d6detail17DirectTexelPickerC1ERK13TextureHandle"
   ],
   "palette256_texel_picker.o": [
     "_ZN4ntmv3m2d6detail21Palette256TexelPickerC1ERK13TextureHandle"
+  ],
+  "wirelessmanager.o": [
+    "_Z38Knife_Comm_WirelessManager_getInstancev",
+    "Knife_Comm_WirelessManager_init",
+    "Knife_Comm_WirelessManager_update",
+    "_ZN18WmInterruptSectionD1Ev",
+    "_ZNK5Knife4Comm15WirelessManager8getStateEv",
+    "_Z40Knife_Comm_WirelessManager_isCallPendingPv",
+    "Knife_Comm_WirelessManager_turnOn",
+    "Knife_Comm_WirelessManager_turnOff",
+    "Knife_Comm_WirelessManager_reset",
+    "Knife_Comm_WirelessManager_startScan",
+    "Knife_Comm_WirelessManager_requestEndScan",
+    "_ZN5Knife4Comm15WirelessManager11startParentEimPKvm",
+    "Knife_Comm_WirelessManager_endParent",
+    "_ZN5Knife4Comm15WirelessManager7connectEPKNS0_10ParentInfoEmPKv",
+    "Knife_Comm_WirelessManager_disconnect",
+    "Knife_Comm_WirelessManager_getConnectResult",
+    "Knife_Comm_WirelessManager_getMaxParents",
+    "_ZNK5Knife4Comm15WirelessManager13getScanResultEi",
+    "Knife_Comm_WirelessManager_setEntry",
+    "Knife_Comm_WirelessManager_getParentFlag",
+    "Knife_Comm_WirelessManager_updateUserGameInfo",
+    "_ZNK5Knife4Comm15WirelessManager17getSharedDataSizeEv",
+    "Knife_Comm_WirelessManager_setSendPacket",
+    "_ZNK5Knife4Comm15WirelessManager13getSharedDataEi",
+    "_ZNK5Knife4Comm15WirelessManager15getReceivedAIDsEv",
+    "Knife_Comm_WirelessManager_getFrameFlag",
+    "Knife_Comm_WirelessManager_getAID",
+    "Knife_Comm_WirelessManager_getConnectedAIDs",
+    "Knife_Comm_WirelessManager_getLinkLevel",
+    "Knife_Comm_WirelessManager_sdkGetLinkLevel",
+    "Knife_Comm_WirelessManager_noop_020922ec",
+    "Knife_Comm_ParentInfo_ParentInfo",
+    "Knife_Comm_ChildInfo_ChildInfo",
+    "Knife_Comm_WirelessManager_noop_02092330",
+    "Knife_Comm_WirelessManager_WirelessManager",
+    "Knife_Comm_WirelessManager_dtor_WirelessManager_0923b4",
+    "Knife_Comm_WirelessManager_dtor_WirelessManager_0923fc",
+    "Knife_Comm_WirelessManager_allocMPBuffer",
+    "Knife_Comm_WirelessManager_deleteMPBuffer",
+    "Knife_Comm_WirelessManager_stepNextChannel",
+    "Knife_Comm_WirelessManager_appendScanResult",
+    "Knife_Comm_WirelessManager_handleResult",
+    "Knife_Comm_WirelessManager_checkCallbackResult",
+    "Knife_Comm_WirelessManager_internalReset",
+    "Knife_Comm_WirelessManager_update_empty0",
+    "Knife_Comm_WirelessManager_update_off2idle",
+    "Knife_Comm_WirelessManager_update_idle",
+    "Knife_Comm_WirelessManager_update_idle2off",
+    "Knife_Comm_WirelessManager_update_waitScan",
+    "Knife_Comm_WirelessManager_update_scan",
+    "Knife_Comm_WirelessManager_update_scan2idle",
+    "Knife_Comm_WirelessManager_update_idle2parent",
+    "Knife_Comm_WirelessManager_update_parent",
+    "Knife_Comm_WirelessManager_update_parent2idle",
+    "Knife_Comm_WirelessManager_update_idle2child",
+    "Knife_Comm_WirelessManager_update_child",
+    "Knife_Comm_WirelessManager_update_child2idle",
+    "Knife_Comm_WirelessManager_update_reset",
+    "Knife_Comm_WirelessManager_update_empty14",
+    "Knife_Comm_WirelessManager_update_empty15",
+    "Knife_Comm_WirelessManager_callback_WM_EnableStep",
+    "Knife_Comm_WirelessManager_callback_WM_ResetStep",
+    "Knife_Comm_WirelessManager_callback_WM_Enable",
+    "Knife_Comm_WirelessManager_callback_WM_PowerOffStep",
+    "Knife_Comm_WirelessManager_callback_WM_Reset",
+    "Knife_Comm_WirelessManager_callback_WM_StartScanEx",
+    "Knife_Comm_WirelessManager_callback_WM_StepTimer",
+    "Knife_Comm_WirelessManager_callback_WM_MeasureChannel",
+    "Knife_Comm_WirelessManager_callback_WM_StepTimer2",
+    "Knife_Comm_WirelessManager_callback_WM_ChildEntry",
+    "Knife_Comm_WirelessManager_callback_WM_StepTimer3",
+    "Knife_Comm_WirelessManager_callback_WM_StartConnect",
+    "Knife_Comm_WirelessManager_callback_WM_StepTimer4",
+    "Knife_Comm_WirelessManager_callback_WM_StartMP",
+    "Knife_Comm_WirelessManager_callback_WM_StepTimer5",
+    "Knife_Comm_WirelessManager_callback_WM_SetEntry",
+    "Knife_Comm_WirelessManager_callback_WM_ClearFlag",
+    "Knife_Comm_InterruptDisabledSection_dtor_InterruptDisabledSection_093b00",
+    "Knife_Comm_ChildInfo_dtor_ChildInfo",
+    "Knife_Comm_ParentInfo_dtor_ParentInfo"
   ]
 }

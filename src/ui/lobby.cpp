@@ -1,10 +1,18 @@
-// The lobby (0x020b1378-0x020b4e60): the subtask on the lower screen where players join, choose and confirm their colours,
+// The lobby (0x020b11dc-0x020b4e60): the subtask on the lower screen where players join, choose and confirm their colours,
 // with the player panels (subtask_draw_status) and the selection dialog. The variables of the lobby are defined at the end.
+
 #include "engine/functions.h"
+#include "global.h"
+#include "ui/groupselectuiview.h"
+#include "knife/subtask/subtask_work.h"
+#include "sdk/gx/vram_group.h"
+#include "knife/subtask/subtask_bg_offset.h"
+#include "game/eff.h"
+#include "ui/lobby.h"
+#include "engine/screen_globals.h"
 #include "ui/widget/uiobject.h"
 #include "ui/view_motion.h"
 #include "knife/comm/wireless_manager.h"
-#include "game/eff.h"
 #include "game/bg_info.h"
 #include "knife/subtask/subtask_init.h"
 #include "ui/setuptext.h"
@@ -12,14 +20,10 @@
 #include "knife/app/knife_app.h"
 #include "engine/radar_init.h"
 #include "engine/com_work.h"
-#include "global.h"
 #include "types.h"
 #include "knife/subtask/subtask.h"
-#include "ui/lobby.h"
 #include "ui/link_palette.h"
-#include "engine/screen_globals.h"
 #include "knife/message/lobby.h"
-#include "knife/subtask/subtask_work.h"
 #include "knife/subtask/subtask_raster.h"
 #include "sdk/mi/mi_memory.h"
 #include "ui/dialog_machiuke_api.h"
@@ -44,6 +48,56 @@
 #include "knife/message/wstr.h"
 #include "knife/subtask/subtask_push_oam.h"
 #include "engine/res_player_api.h"
+
+// linkPalToPanePal(signed char) (0x020b11dc): entry of the palette link table
+s8 linkPalToPanePal(s8 index) {
+    LinkPalTable table;
+
+    table = linkPalTable;
+    return table.entry[index];
+}
+
+static inline u32 PackOfs(s32 x, s32 y) {
+    return (u32)(((x << 0) & 0x01ff) | ((y << 16) & 0x01ff0000));
+}
+
+// Sets up the sub screen for the lobby: clears the work counters, scrolls BG1 and BG2, assigns VRAM banks and
+// configures the four backgrounds.
+void subTask_lobby_init_vram(void) {
+    SubtaskPushStartWork **work = (SubtaskPushStartWork **)&subTaskWork;
+    s32 zero = 0;
+    s32 *px;
+    s32 *py;
+
+    (*work)->frameCount = zero;
+    (*work)->blinkCount = zero;
+    subTaskSetBG0Offset_reset();
+    px = &screenResources.panelPos[1].x;
+    py = &screenResources.panelPos[1].y;
+    *py = zero;
+    *px = zero - 0x100;
+    *(volatile u32 *)0x04001014 = PackOfs(*px, *py);
+    px = &screenResources.panelPos[2].x;
+    py = &screenResources.panelPos[2].y;
+    *px = zero - 0x100;
+    *py = zero;
+    *(volatile u32 *)0x04001018 = PackOfs(*px, *py);
+    GXS_SetGraphicsMode(zero);
+    GX_SetBankForSubBG(4);
+    GX_SetBankForSubBGExtPltt(0x80);
+    *(volatile u16 *)0x0400100e = (*(volatile u16 *)0x0400100e & 0x43) | 0x1090;
+    *(volatile u16 *)0x0400100c = (*(volatile u16 *)0x0400100c & 0x43) | 0x5100;
+    *(volatile u16 *)0x0400100a = (*(volatile u16 *)0x0400100a & 0x43) | 0x5300;
+    *(volatile u16 *)0x04001008 = (*(volatile u16 *)0x04001008 & 0x43) | 0x150c;
+    *(volatile u16 *)0x04001008 = *(volatile u16 *)0x04001008 & ~3;
+    *(volatile u16 *)0x0400100a = (*(volatile u16 *)0x0400100a & ~3) | 1;
+    *(volatile u16 *)0x0400100c = (*(volatile u16 *)0x0400100c & ~3) | 2;
+    *(volatile u16 *)0x0400100e = (*(volatile u16 *)0x0400100e & ~3) | 3;
+    screenFlags.blendPlane1 = 4;
+    screenFlags.blendPlane2 = 0x3e;
+    screenFlags.blendEv1 = 0xa;
+    screenFlags.blendEv2 = 6;
+}
 
 // Message id of the title dialog of the lobby
 #define LOBBY_MSG (lobbyState->messageId)
@@ -729,9 +783,6 @@ void check_registered_player(void) {
     }
 }
 
-void ComRequest(unsigned char request);
-void MachiukeStop(void);
-
 // exchange_savedata() (0x020b2a5c): clears the exchange buffer and starts the exchange request
 void exchange_savedata(void) {
     MIi_CpuClear32(0, gameState.slots, 0x20);
@@ -1089,10 +1140,6 @@ s32 update_colcancel_req_wait(void) {
     addOamUiObj((*oam)->oam, 0x10, &lobbyState->objects[3]);
     return 0;
 }
-
-s8 subtask_getFlag(u32 index);
-
-extern u8 pauseDialogBuffer[];  // pauseDialogBuffer
 
 // update_confirm() (0x020b3b28): colour confirmation of the lobby. In state 0 the confirm panel slides in; in state 5 the
 // parent waits for the slide to end and the children press the button; when everything is confirmed the phase moves on.

@@ -39,7 +39,7 @@ public:
 
 extern "C" {
 // Sub-object calls used by the KnifeApp destructor (dsd names)
-void Knife_Hud_HudManager_dtor_HudManager_09e004(void *member);
+Knife::Hud::HudManager *Knife_Hud_HudManager_dtor_HudManager_09e004(Knife::Hud::HudManager *self);
 void Knife_Comm_WirelessIcon_nop(void *member);
 void KnifeApp_loadFont(void *app); // reads the font file
 NNSG2dFont *KnifeApp_getFont(void *app); // the font of the texts (KnifeApp::font)

@@ -1,3 +1,5 @@
+// The termination notice screen: its task step, setup and per-frame move.
+
 #include "engine/functions.h"
 #include "engine/bg_cnt_table.h"
 #include "sdk/gx/gx.h"
@@ -10,9 +12,11 @@
 #include "global.h"
 #include "knife/subtask/game_start.h"
 #include "knife/app/knife_app.h"
-
-// Functions in this file (original names from the debug build):
-//   TerminateInfoInfoTask (0x020c8998), terminateInfo_init (0x020c89bc)
+#include "engine/obj_move_func.h"
+#include "engine/blend_request.h"
+#include "types.h"
+#include "engine/vblank_request.h"
+#include "game/keyread.h"
 
 // TerminateInfoInfoTask() (0x020c8998): calls the terminate handler for the state byte at taskStep
 void TerminateInfoInfoTask(void) {
@@ -60,4 +64,55 @@ void terminateInfo_init(void) {
     FadeSet(0, 8);
     taskStep++;
     taskSubStep = 0;
+}
+
+void terminateInfo_move(void) {
+    KnifeApp *app;
+    EffectState *block;
+    u16 timer;
+
+    app = KnifeApp_getInstance();
+    switch (taskSubStep) {
+    case 0:
+        if (blendRequest.blendEnabled != 0) {
+            return;
+        }
+        block = &effectState;
+        timer = block->timer;
+        if (timer != 0) {
+            timer = timer - 1;
+            block->timer = timer;
+            if (block->timer == 0) {
+                app->hud.setStateThree();
+            }
+        } else {
+            app->hud.update(drawBufferIndex);
+            if ((keysPressed & 1) != 0) {
+                SoundReq(0x3e);
+                FadeSet(3, 8);
+                eff_white_out_init(0x888);
+                taskSubStep++;
+                block->timer = 4;
+            }
+        }
+        break;
+    case 1:
+        if (blendRequest.blendEnabled != 0) {
+            return;
+        }
+        timer = effectState.timer;
+        if (timer != 0) {
+            timer = timer - 1;
+            effectState.timer = timer;
+            if (effectState.timer == 0) {
+                Task_Chain(7);
+                subTask_game_start_reload();
+                ChangeSubTask(3);
+                taskSubStep = 1;
+            }
+        }
+        break;
+    }
+    objMoveFunc();
+    DrawEntities();
 }

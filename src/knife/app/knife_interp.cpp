@@ -1,11 +1,28 @@
+// Knife::Interp: the interpolation curves (none, linear, decelerating) and the deleting destructor of
+// Interp<VecFx32>.
+
 #include "engine/functions.h"
 #include "global.h"
+#include "knife/app/knife_hud_layout.h"
+#include "engine/fxmul.h"
+#include "engine/knife_interp_decel.h"
 #include "knife/app/knife_interp.h"
 
-// Functions in this file (original names from the debug build):
-//   Knife::Interp_VecFx32_None (0x0209fb40)
+extern "C" KnifeHudInterp *Knife_Interp_VecFx32__dtor_Interp(KnifeHudInterp *self);
+
+// Knife::Interp<VecFx32>::~Interp() (0x0209faec): deleting destructor, frees the interpolation and returns it
+KnifeHudInterp *Knife_Interp_VecFx32__dtor_Interp(KnifeHudInterp *self) {
+    operator delete(self);
+    return self;
+}
 
 namespace Knife {
+
+// Interp_Fx32_Decel(long const&, long const&, long) (0x0209fb00): two rounded steps of (a - b) * (t - 1.0) added to b
+s32 Interp_Fx32_Decel(const s32 &a, const s32 &b, s32 t) {
+    s32 step = FX_Mul(a - b, t - 0x1000);
+    return b + FX_Mul(step, t - 0x1000);
+}
 
 // Interp_VecFx32_None(VecFx32 const&, VecFx32 const&, long) (0x0209fb40): no interpolation, switches from a to b at t = 1.0
 VecFx32 Interp_VecFx32_None(const VecFx32 &a, const VecFx32 &b, s32 t) {
@@ -14,13 +31,6 @@ VecFx32 Interp_VecFx32_None(const VecFx32 &a, const VecFx32 &b, s32 t) {
     }
     return a;
 }
-
-}
-
-// Functions in this file (original names from the debug build):
-//   Knife::Interp_VecFx32_Linear (0x0209fb58), Knife::Interp_VecFx32_Decel (0x0209fbec)
-
-namespace Knife {
 
 // Interp_VecFx32_Linear(VecFx32 const&, VecFx32 const&, long) (0x0209fb58): a + (b - a) * t, per component, t in 1/0x1000
 VecFx32 Interp_VecFx32_Linear(const VecFx32 &a, const VecFx32 &b, s32 t) {

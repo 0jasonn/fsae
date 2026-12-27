@@ -2,9 +2,10 @@
 #include "global.h"
 #include "knife/message/knifeinfo_api.h"
 #include "ui/message.h"
+#include "knife/message/knife_message.h"
 
-// Functions in this file (original names from the debug build):
-//   Knife::Message::KnifeInfoGetter::getVariable(int) const (0x020a1668)
+// Knife::Message::KnifeInfoGetter (0x020a1668 to 0x020a16c4): the variables that the message tags ask the application
+// for. The name of the empty function noop is invented; the debug build has none.
 
 // KnifeInfoGetter::getVariable(int) const (0x020a1668): the variable index (0 to 3) of the message box, or 0 for other
 // indexes; the fallback value while there is no message box
@@ -31,4 +32,8 @@ s32 Knife_Message_KnifeInfoGetter_getVariable(const void *a, s32 index) {
         value = self->fallback;
     }
     return value;
+}
+
+// KnifeInfoGetter::noop() (0x020a16c0): does nothing
+void Knife_Message_KnifeInfoGetter_noop(void *a) {
 }
