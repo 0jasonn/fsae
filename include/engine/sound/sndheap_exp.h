@@ -43,6 +43,14 @@ typedef struct ExpHeap {
     ExpHeapInfo info;
 } ExpHeap;
 
+// State of a frame heap that can be restored (SndHeap_ResetHigh moves the high end of all of them)
+typedef struct FrameHeapState {
+    u32 unk_00;
+    u8 *low;                     // 0x04
+    u8 *high;                    // 0x08
+    struct FrameHeapState *next; // 0x0c
+} FrameHeapState;
+
 // Heap that hands out memory from both ends of its range (signature 'FRMH')
 typedef struct FrameHeap {
     u32 signature;
@@ -53,8 +61,20 @@ typedef struct FrameHeap {
     u32 attribute; // 0x20
     u8 *low;       // 0x24: end of the memory taken from the start of the range
     u8 *high;      // 0x28: begin of the memory taken from its end
-    u32 *states;   // 0x2c: chain of saved states
+    FrameHeapState *states; // 0x2c: chain of saved states
 } FrameHeap;
+
+// Pool of blocks of one size (SndHeapPool_Alloc)
+typedef struct SndHeapPool {
+    u32 signature;
+    SndLink link;
+    SndList childList;
+    u8 *start;       // 0x18
+    u8 *end;         // 0x1c
+    u32 attribute;   // 0x20: bit 0: clear the blocks
+    void *freeList;  // 0x24: first free block, each points to the next
+    u32 blockSize;   // 0x28
+} SndHeapPool;
 
 extern "C" {
 // Range nodes (sndrange_nodes.cpp)

@@ -2,6 +2,7 @@
 #include "global.h"
 #include "engine/sound/sndheap_owner_api.h"
 #include "sdk/os/os_arena.h"
+#include "engine/sound/sndheap_exp.h"
 
 extern "C" {
 void *SndHeap_Allocate(u32 *heap, u32 size, s32 flag);
@@ -37,7 +38,7 @@ void *SndHeapOwner_TryReserve(u32 *owner, u32 size) {
     u32 *heap;
 
     heap = (u32 *)owner[1];
-    if (size > heap[10]) {
+    if (size > ((SndHeapPool *)heap)->blockSize) {
         return 0;
     }
     return SndHeapPool_Alloc((u32)heap, size);

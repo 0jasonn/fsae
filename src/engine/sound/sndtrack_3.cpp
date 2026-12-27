@@ -5,6 +5,12 @@
 #include "engine/sound/sndtrack.h"
 #include "engine/sound/sndvoice.h"
 
+// Entry of the command lists
+typedef struct SndTrackCommand {
+    SndLink link;
+    SndTrack *track; // 0x08
+} SndTrackCommand;
+
 extern "C" {
 extern SndList sndTrackFreeCommandList; // pending list that matched nodes are queued on
 void SndPending_AppendLocked(u8 *node);
@@ -22,7 +28,7 @@ void SndTrack_ReleaseCounted(SndTrack *track) {
     SndEntry_ReleaseChannels(&track->entry);
 }
 
-// SndList_MoveMatching: with interrupts off, unlinks every node of the list whose key at +8 equals key and queues it on
+// SndList_MoveMatching: with interrupts off, unlinks every node of the list whose track equals key and queues it on
 // the pending list.
 void SndList_MoveMatching(SndList *list, s32 key) {
     u32 irq;
@@ -34,7 +40,7 @@ void SndList_MoveMatching(SndList *list, s32 key) {
     if (node != 0) {
         do {
             next = LinkList_Next(list, node);
-            if (*(s32 *)(node + 8) == key) {
+            if (((SndTrackCommand *)node)->track == (SndTrack *)key) {
                 LinkList_Remove(list, node);
                 SndPending_AppendLocked(node);
             }

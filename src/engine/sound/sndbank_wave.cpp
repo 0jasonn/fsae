@@ -41,7 +41,7 @@ BOOL SndBank_LoadWaveData(void *table, s32 waveNo, s32 fileIndex, void *record) 
     if (waveNo < count - 1) {
         end = waveArc->waveAddress[index + 1];
     } else {
-        end = ((u32 *)waveArc->unk_00)[2];
+        end = waveArc->fileSize;
     }
     size = end - start;
     if (record == 0) {

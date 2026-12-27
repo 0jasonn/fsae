@@ -14,7 +14,9 @@ typedef struct SndWaveArcLink {
 
 // A wave archive: the list of bank slots that use it and the table of wave data addresses (offsets until resolved).
 typedef struct SndWaveArc {
-    u8 unk_00[0x18];
+    u8 unk_00[8];
+    u32 fileSize;            // 0x08
+    u8 unk_0c[0xc];
     SndWaveArcLink *topLink; // 0x18
     u8 unk_1c[0x1c];
     u32 waveCount;           // 0x38

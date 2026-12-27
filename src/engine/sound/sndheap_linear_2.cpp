@@ -1,6 +1,7 @@
 #include "engine/functions.h"
 #include "global.h"
 #include "engine/sound/sndheap_linear_api.h"
+#include "engine/sound/sndheap_exp.h"
 
 extern "C" void *SndHeap_AllocLow(u32 *heap, u32 size, u32 align);
 extern "C" void *SndHeap_AllocHigh(u32 *heap, u32 size, u32 align);
@@ -14,9 +15,9 @@ void *SndHeap_ReserveLinear(u32 *heap, u32 size, s32 flag) {
     }
     size = (size + 3) & ~3;
     if (flag >= 0) {
-        return SndHeap_AllocLow(heap + 9, size, flag);
+        return SndHeap_AllocLow((u32 *)&((FrameHeap *)heap)->low, size, flag);
     }
-    return SndHeap_AllocHigh(heap + 9, size, -flag);
+    return SndHeap_AllocHigh((u32 *)&((FrameHeap *)heap)->low, size, -flag);
 }
 
 // SndHeap_ResetFlags: bit 0 of flags rewinds the low cursor, bit 1 resets the high cursor.
@@ -47,10 +48,10 @@ void *SndHeapPool_Alloc(u32 *heap) {
     void *block;
     u32 blockSize;
 
-    block = SndHeapPool_Pop((void **)(heap + 9));
+    block = SndHeapPool_Pop(&((SndHeapPool *)heap)->freeList);
     if (block != 0) {
-        blockSize = heap[10];
-        if ((u8)heap[8] & 1) {
+        blockSize = ((SndHeapPool *)heap)->blockSize;
+        if ((u8)((SndHeapPool *)heap)->attribute & 1) {
             MIi_CpuClear32(0, block, blockSize);
         }
     }
@@ -60,6 +61,6 @@ void *SndHeapPool_Alloc(u32 *heap) {
 // SndHeapPool_Push: links block at the front of the pool at heap+0x24.
 extern "C" void SndHeapPool_Push(u32 *heap, void *block);
 void SndHeapPool_Push(u32 *heap, void *block) {
-    *(void **)block = (void *)heap[9];
-    heap[9] = (u32)block;
+    *(void **)block = ((SndHeapPool *)heap)->freeList;
+    ((SndHeapPool *)heap)->freeList = block;
 }

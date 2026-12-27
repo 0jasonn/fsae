@@ -104,16 +104,16 @@ extern "C" void Knife_Message_KMsgFileReader_convertTextHeaderToLocalizedText(Kn
 void Knife_Message_KMsgFileReader_convertTextHeaderToLocalizedText(Knife::Message::KMsgFileReader *self, void *dst, const void *header) {
     s32 i;
     u8 *out;
-    const u8 *in;
+    const Knife::Message::TextHeader *in;
     u8 *entry;
 
     out = (u8 *)dst;
-    in = (const u8 *)header;
-    *(u32 *)out = *(const u32 *)in;
+    in = (const Knife::Message::TextHeader *)header;
+    *(u32 *)out = in->id;
     for (i = 0; i < 10; i++) {
         entry = out + i * 12;
         *(void **)(entry + 0x4) = (void *)Knife::Message::getDefaultCES((Knife::Message::Language)i);
-        *(void **)(entry + 0x8) = Knife_Message_KMsgFileReader_offsetToAddress(self, ((const u32 *)in)[i * 2 + 1]);
-        *(u32 *)(entry + 0xc) = ((const u32 *)in)[i * 2 + 2];
+        *(void **)(entry + 0x8) = Knife_Message_KMsgFileReader_offsetToAddress(self, in->languages[i].offset);
+        *(u32 *)(entry + 0xc) = in->languages[i].size;
     }
 }

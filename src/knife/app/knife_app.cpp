@@ -71,13 +71,13 @@ KnifeApp *KnifeApp_dtor_KnifeApp(KnifeApp *self) {
 }
 
 // KnifeApp::init (0x0208db24): sets up the GzAllocator over the main arena, makes it the global allocator, enables the
-// IRQ bit, initializes the file system and clears the 0x800-byte area at +0x4b0
+// IRQ bit, initializes the file system and clears the save buffer
 void KnifeApp::init(void) {
     Gz_Memory_GzAllocator_init((Gz::Memory::GzAllocator *)this, -1);
     SetGlobalAllocator(this);
     OS_EnableIrqMask(0x40000);
     Knife::File::System::initialize(0x13);
-    MIi_CpuClear16(0, (u8 *)this + 0x4b0, 0x800);
+    MIi_CpuClear16(0, saveBuffer, 0x800);
 }
 
 // KnifeApp::loadAllResource (0x0208db60): loads the three sound and resource files into their globals, the file chosen

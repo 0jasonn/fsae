@@ -1,33 +1,31 @@
 #include "engine/functions.h"
 #include "global.h"
 #include "engine/sound/sndheap_linear_api.h"
-
-// Linear heap cursors (provisional): the words of a heap are indexed as u32. heap[6] is the region start (+18), heap[7]
-// the region end (+1c), heap[8] the flag word (+20), heap[9] the low cursor (+24), heap[10] the high cursor or pool block
-// size (+28), heap[11] the first node of the high chain (+2c).
 #include "engine/sound/sndheap_exp.h"
+
+// Linear heaps (FrameHeap): low is the end of the memory taken from the start, high the begin of what is taken from the end.
 extern "C" void *SndHeap_AllocLow(u32 *heap, u32 size, u32 align);
 extern "C" void *SndHeap_AllocHigh(u32 *heap, u32 size, u32 align);
 
 // SndHeap_Rewind: moves the low cursor back to the region start and clears the first word of the high chain.
 void SndHeap_Rewind(u32 *heap) {
-    heap[9] = heap[6];
-    heap[11] = 0;
+    ((FrameHeap *)heap)->low = ((FrameHeap *)heap)->start;
+    ((FrameHeap *)heap)->states = NULL;
 }
 
 // SndHeap_ResetHigh: points the prev word of every node in the high chain at the region end, then sets the high cursor to
 // the region end.
 void SndHeap_ResetHigh(u32 *heap) {
-    u32 *node;
+    FrameHeapState *node;
 
-    node = (u32 *)heap[11];
+    node = ((FrameHeap *)heap)->states;
     if (node != 0) {
         do {
-            node[2] = heap[7];
-            node = (u32 *)node[3];
+            node->high = ((FrameHeap *)heap)->end;
+            node = node->next;
         } while (node != 0);
     }
-    heap[10] = heap[7];
+    ((FrameHeap *)heap)->high = ((FrameHeap *)heap)->end;
 }
 
 // SndHeap_InitLinear: aligns the region [base, base + size) to 4 bytes at both ends and initialises it through
