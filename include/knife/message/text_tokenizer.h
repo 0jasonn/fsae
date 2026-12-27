@@ -10,7 +10,6 @@
 // to slot 22 (onReadError). Slots 23 and 24 are the dtors, which are not declared here (the ctor and dtors stay extern "C").
 
 extern "C" {
-void Mem_Set(void *dst, u32 value, u32 size);  // MI_CpuFill-like fill (dsd name), zeroes the pool
 extern char Knife_Message_TerminateToken_vtable[]; // TerminateToken vtable (4-byte token: just the vtable pointer)
 extern char cesObjectUtf16Le[]; // default character encoding scheme object (UTF-16LE), bss
 extern char cesObjectUtf32Le[]; // second static character encoding scheme object, bss

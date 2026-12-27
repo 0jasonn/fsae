@@ -68,8 +68,8 @@ u32 CharCanvas_GetCharIndex1D(u32 cellX, u32 cellY, u32 widthCells, u32 heightCe
 
 extern "C" u8 obj_oamShapeTable[];
 
-// TextBox_LookupTable (provisional name): the word in the 16-byte row at obj_oamShapeTable + self[1] * 16, indexed by self[0].
-u32 TextBox_LookupTable(u8 *self) {
+// CharCanvas_GetObjShape (provisional name): the word in the 16-byte row at obj_oamShapeTable + self[1] * 16, indexed by self[0].
+u32 CharCanvas_GetObjShape(u8 *self) {
     u8 *row;
 
     row = obj_oamShapeTable + self[1] * 16;

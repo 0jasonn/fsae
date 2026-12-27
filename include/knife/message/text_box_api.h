@@ -7,7 +7,7 @@
 #include "knife/message/tcl_text.h"
 
 extern "C" {
-u32 TextBox_LookupTable(u8 *self);
+u32 CharCanvas_GetObjShape(u8 *self);
 u32 NNS_G2dFontFindGlyphIndex(const NNSG2dFont *self, u32 value);
 NNSG2dGlyphWidth *NNS_G2dFontGetCharWidthsFromIndex(const NNSG2dFont *self, u32 value);
 u32 Font_GetGlyphIndex(NNSG2dFontCodeMap *entry, u32 value);

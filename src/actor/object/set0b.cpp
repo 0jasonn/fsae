@@ -2,11 +2,52 @@
 #include "game/rankingsave.h"
 #include "global.h"
 #include "game/savemedia.h"
-
-// Set actor unit 8 (module set). Address -> name (original name):
-//   0x02057f40 set0b_move
-
 #include "engine/frame_counter.h"
+
+// Set0b actor (module set0b): the item that the other set actors show and give. The Set0c dispatcher is at the end.
+
+void set0b_dispatch(Entity *e) {
+    set0b_actions[e->action](e);
+}
+
+void set00itemSetEntry(Entity *e) {
+    set00itemSet(e);
+}
+
+// Row of the item table: the animation of the item type
+typedef struct SetItemInfo {
+    u16 animation;
+    u16 unk_02;
+} SetItemInfo;
+
+extern SetItemInfo set00_itemInfoTable[];
+
+// set00itemSet, 0x02057e74: takes the priority and palette bits of the entity it came from, starts the animation of the
+// item type and goes to the next action.
+void set00itemSet(Entity *e) {
+    SetItemInfo *info = &set00_itemInfoTable[e->type];
+
+    e->spriteSettings.draw = 0;
+    e->spriteSettings.drawList = e->contactedEntity->spriteSettings.drawList;
+    e->spriteSettings.oamPriority = e->contactedEntity->spriteSettings.oamPriority;
+    e->action++;
+    InitAnimationForceUpdate(e, e->animationState = info->animation);
+    e->timer = 0x24;
+}
+
+void set0b_wait(Entity *e) {
+    e->timer--;
+    if (e->timer != 0) {
+        return;
+    }
+    e->spriteSettings.draw = 1;
+    e->timer = 0x20;
+    e->action++;
+}
+
+void set0b_itemAdd(Entity *e) {
+    SetItemAdd(e, e->contactedEntity);
+}
 
 void set0b_move(Entity *e) {
     if ((frameCounter.frame & 1) != 0) {
@@ -24,4 +65,16 @@ void set0b_move(Entity *e) {
     e->spriteSettings.oamPriority = 1;
     set0b_itemAdd(e);
     e->action++;
+}
+
+void set0b_lift(Entity *e) {
+    e->timer--;
+    if (e->timer != 0) {
+        return;
+    }
+    PutObjWork(e);
+}
+
+void Set0c(Entity *e) {
+    set0c_actions[e->action](e);
 }

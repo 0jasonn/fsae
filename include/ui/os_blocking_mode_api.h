@@ -6,7 +6,7 @@
 #include "engine/entity.h"
 
 extern "C" {
-s32 OS_GetPrintBlockingMode(void *self);
+s32 groupSelectUIView_hasRooms(void *self);
 }
 
 #endif

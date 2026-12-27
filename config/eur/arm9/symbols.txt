@@ -45,7 +45,7 @@ FreeIfSet_02005628 kind:function(arm,size=0x14) addr:0x02005628
 __flush_all kind:function(arm,size=0x64) addr:0x0200563c
 AbsS32 kind:function(arm,size=0xc) addr:0x020056a0
 Engine_AssertFail kind:function(arm,size=0x3c) addr:0x020056ac
-_Z13Stub_020056e8v kind:function(arm,size=0x4) addr:0x020056e8
+_Z20File_ConvertNewlinesv kind:function(arm,size=0x4) addr:0x020056e8
 __prep_buffer kind:function(arm,size=0x28) addr:0x020056ec
 __flush_buffer kind:function(arm,size=0x84) addr:0x02005714
 __fwrite kind:function(arm,size=0x2a0) addr:0x02005798
@@ -55,7 +55,7 @@ Fp_SignBit kind:function(arm,size=0x1c) addr:0x02005bb0
 Fp_Classify kind:function(arm,size=0x70) addr:0x02005bcc
 Codec_ConvertChar kind:function(arm,size=0x1c) addr:0x02005c3c
 Codec_ByteToWide kind:function(arm,size=0x38) addr:0x02005c58
-_Z27StoreByteIfNonNull_02005c90Phh kind:function(arm,size=0x14) addr:0x02005c90
+_Z15Codec_StoreBytePhh kind:function(arm,size=0x14) addr:0x02005c90
 Codec_StoreChar kind:function(arm,size=0x1c) addr:0x02005ca4
 Codec_BytesToWide kind:function(arm,size=0x88) addr:0x02005cc0
 Codec_WideToBytes kind:function(arm,size=0x78) addr:0x02005d48
@@ -78,7 +78,7 @@ RingBuf_Printf kind:function(arm,size=0x128) addr:0x02007f58
 Str_VSnprintf kind:function(arm,size=0x64) addr:0x02008080
 Str_Sprintf kind:function(arm,size=0x2c) addr:0x020080e4
 __msl_runtime_constraint_violation_s kind:function(arm,size=0x28) addr:0x02008110
-_Z13Stub_02008138v kind:function(arm,size=0x4) addr:0x02008138
+_Z25ConstraintHandler_Defaultv kind:function(arm,size=0x4) addr:0x02008138
 raise kind:function(arm,size=0x128) addr:0x0200813c
 Str_Length kind:function(arm,size=0x1c) addr:0x02008264
 Str_Copy kind:function(arm,size=0xc8) addr:0x02008280
@@ -120,7 +120,7 @@ _Z13Stub_0200b120v kind:function(arm,size=0x8) addr:0x0200b120
 _Z13Stub_0200b128v kind:function(arm,size=0x4) addr:0x0200b128
 Console_Read kind:function(arm,size=0x50) addr:0x0200b12c
 Console_Write kind:function(arm,size=0x44) addr:0x0200b17c
-Stub_ReturnZeroA kind:function(arm,size=0x8) addr:0x0200b1c0
+Console_Close kind:function(arm,size=0x8) addr:0x0200b1c0
 ReadPackedS32 kind:function(arm,size=0x84) addr:0x0200b1c8
 ReadPackedU32 kind:function(arm,size=0x84) addr:0x0200b24c
 RangeTable_Find kind:function(arm,size=0x64) addr:0x0200b2d0
@@ -149,12 +149,12 @@ catch_0200c7a4 kind:label(arm) addr:0x0200c7a4
 __cxa_vec_ctor kind:function(arm,size=0xb0) addr:0x0200c7b8
 __cxa_vec_cleanup kind:function(arm,size=0x5c) addr:0x0200c868
 catch_0200c8b0 kind:label(arm) addr:0x0200c8b0
-_Z13Stub_0200c8c4v kind:function(arm,size=0x4) addr:0x0200c8c4
-_Z20Passthrough_0200c8c8i kind:function(arm,size=0x14) addr:0x0200c8c8
-Obj_DeleteAfterStub kind:function(arm,size=0x1c) addr:0x0200c8dc
-_Z20Passthrough_0200c8f8i kind:function(arm,size=0x14) addr:0x0200c8f8
-_Z20Passthrough_0200c90ci kind:function(arm,size=0x14) addr:0x0200c90c
-Obj_DeletePassthrough kind:function(arm,size=0x1c) addr:0x0200c920
+_Z17TypeInfo_dtorBasev kind:function(arm,size=0x4) addr:0x0200c8c4
+_Z18ClassTypeInfo_dtori kind:function(arm,size=0x14) addr:0x0200c8c8
+ClassTypeInfo_dtorDelete kind:function(arm,size=0x1c) addr:0x0200c8dc
+_Z22ClassTypeInfo_dtorBasei kind:function(arm,size=0x14) addr:0x0200c8f8
+_Z20SiClassTypeInfo_dtori kind:function(arm,size=0x14) addr:0x0200c90c
+SiClassTypeInfo_dtorDelete kind:function(arm,size=0x1c) addr:0x0200c920
 Slot_RestoreFromStack kind:function(arm,size=0x5c) addr:0x0200c93c
 PackedRec_Parse kind:function(arm,size=0xa0) addr:0x0200c998
 RangeLookup_SetDefaultBounds kind:function(arm,size=0x20) addr:0x0200ca38
@@ -2314,7 +2314,7 @@ _Z10set0a_waitP9OBJ_WORK_ kind:function(arm,size=0x20) addr:0x02057ccc
 _Z10set0a_moveP9OBJ_WORK_ kind:function(arm,size=0x6c) addr:0x02057cec
 _Z13set0a_movesetP9OBJ_WORK_ kind:function(arm,size=0x94) addr:0x02057d58
 _Z14set0a_setenemyP9OBJ_WORK_ kind:function(arm,size=0x60) addr:0x02057dec
-_Z13set_runActionP9OBJ_WORK_ kind:function(arm,size=0x1c) addr:0x02057e4c
+_Z14set0b_dispatchP9OBJ_WORK_ kind:function(arm,size=0x1c) addr:0x02057e4c
 _Z17set00itemSetEntryP9OBJ_WORK_ kind:function(arm,size=0xc) addr:0x02057e68
 _Z12set00itemSetP9OBJ_WORK_ kind:function(arm,size=0x80) addr:0x02057e74
 _Z10set0b_waitP9OBJ_WORK_ kind:function(arm,size=0x3c) addr:0x02057ef4
@@ -2326,7 +2326,7 @@ _Z10set0c_initP9OBJ_WORK_ kind:function(arm,size=0x70) addr:0x02058008
 _Z10set0c_waitP9OBJ_WORK_ kind:function(arm,size=0x2c) addr:0x02058078
 _Z12set0c_appearP9OBJ_WORK_ kind:function(arm,size=0x78) addr:0x020580a4
 _Z12set0c_vanishP9OBJ_WORK_ kind:function(arm,size=0x80) addr:0x0205811c
-_Z18set0c_typeDispatchP9OBJ_WORK_ kind:function(arm,size=0x1c) addr:0x0205819c
+_Z18set0d_typeDispatchP9OBJ_WORK_ kind:function(arm,size=0x1c) addr:0x0205819c
 _Z8crystal0P9OBJ_WORK_ kind:function(arm,size=0x1c) addr:0x020581b8
 _Z9cry0_initP9OBJ_WORK_ kind:function(arm,size=0xac) addr:0x020581d4
 _Z17set_crystal_childP9OBJ_WORK_ kind:function(arm,size=0x60) addr:0x02058280
@@ -2508,7 +2508,7 @@ _Z10set3e_moveP9OBJ_WORK_ kind:function(arm,size=0x74) addr:0x0205dc1c
 _Z5Set3fP9OBJ_WORK_ kind:function(arm,size=0x1c) addr:0x0205dc90
 _Z10set3f_initP9OBJ_WORK_ kind:function(arm,size=0x40) addr:0x0205dcac
 _Z9set3f_nopP9OBJ_WORK_ kind:function(arm,size=0x4) addr:0x0205dcec
-_Z18set3f_typeDispatchP9OBJ_WORK_ kind:function(arm,size=0x1c) addr:0x0205dcf0
+_Z18set04_typeDispatchP9OBJ_WORK_ kind:function(arm,size=0x1c) addr:0x0205dcf0
 _Z10warpcenterP9OBJ_WORK_ kind:function(arm,size=0x128) addr:0x0205dd0c
 _Z8warpholeP9OBJ_WORK_ kind:function(arm,size=0x1c) addr:0x0205de34
 _Z13warphole_initP9OBJ_WORK_ kind:function(arm,size=0x78) addr:0x0205de50
@@ -3396,7 +3396,7 @@ _Z11tama08_moveP9OBJ_WORK_ kind:function(arm,size=0x50) addr:0x0207f9dc
 _Z13tama08_sasariP9OBJ_WORK_ kind:function(arm,size=0x2c) addr:0x0207fa2c
 _Z12tama08_kokinP9OBJ_WORK_ kind:function(arm,size=0x34) addr:0x0207fa58
 _Z6Tama09P9OBJ_WORK_ kind:function(arm,size=0x6c) addr:0x0207fa8c
-_Z15tama09_dispatchP9OBJ_WORK_ kind:function(arm,size=0x40) addr:0x0207faf8
+_Z15tama10_dispatchP9OBJ_WORK_ kind:function(arm,size=0x40) addr:0x0207faf8
 _Z11tama10_initP9OBJ_WORK_ kind:function(arm,size=0xe8) addr:0x0207fb38
 _Z11tama10_moveP9OBJ_WORK_ kind:function(arm,size=0x1f4) addr:0x0207fc20
 _Z6Tama11P9OBJ_WORK_ kind:function(arm,size=0x50) addr:0x0207fe14
@@ -4560,7 +4560,7 @@ Knife_Message_GetRenderTarget kind:function(arm,size=0x20) addr:0x020a2efc
 _ZN5Knife7Message18i_InitRenderTargetEiPNS0_12RenderTargetEPKNS0_19TextRenderSceneInfoENS0_8LanguageE kind:function(arm,size=0x218) addr:0x020a2f1c
 Knife_Message_i_IsExText kind:function(arm,size=0x2c) addr:0x020a3134
 Knife_Message_RenderTarget_dtor_RenderTarget_0a3160 kind:function(arm,size=0x28) addr:0x020a3160
-Knife_Message_i_FinalizeRenderTargets kind:function(arm,size=0x24) addr:0x020a3188
+Knife_Message_destroyPictogramRenderers kind:function(arm,size=0x24) addr:0x020a3188
 GetSubtaskPlayerStatus kind:function(arm,size=0x3c4) addr:0x020a31ac
 GetSubtaskRadarStatus kind:function(arm,size=0x208) addr:0x020a3570
 Knife_Message_setPendingPtr kind:function(arm,size=0x10) addr:0x020a3778
@@ -4738,7 +4738,7 @@ fileSelUIView_resetLinkPos kind:function(arm,size=0x88) addr:0x020a79d8
 fileSelUIView_move kind:function(arm,size=0x6d8) addr:0x020a7a60
 fileSelUIView_moveIn kind:function(arm,size=0x10) addr:0x020a8138
 fileSelUIView_moveOut kind:function(arm,size=0x10) addr:0x020a8148
-CARD_LockBackup kind:function(arm,size=0x10) addr:0x020a8158
+fileSelUIView_moveInReturn kind:function(arm,size=0x10) addr:0x020a8158
 fileSelUIView_moveOutReturn kind:function(arm,size=0x10) addr:0x020a8168
 fileSelUIView_moveOut_wait kind:function(arm,size=0x20) addr:0x020a8178
 fileSelUIView_update kind:function(arm,size=0x710) addr:0x020a8198
@@ -4847,7 +4847,7 @@ Knife_Comm_GetAIDByPlayerNo kind:function(arm,size=0x20) addr:0x020ae338
 Knife_Comm_setPlayerBit kind:function(arm,size=0x58) addr:0x020ae358
 Knife_Comm_removePlayerFromGroup kind:function(arm,size=0xf4) addr:0x020ae3b0
 _ZN5Knife4Comm13GetAIDConvMapEiPKi kind:function(arm,size=0x9c) addr:0x020ae4a4
-Knife_Comm_selectDataTable kind:function(arm,size=0x18) addr:0x020ae540
+nameEntryUIView_getCharTable kind:function(arm,size=0x18) addr:0x020ae540
 nameEntryUIView_getText kind:function(arm,size=0x64) addr:0x020ae558
 nameEntryUIView_initialize kind:function(arm,size=0x78) addr:0x020ae5bc
 nameEntryUIView_viewWillApper kind:function(arm,size=0xf8) addr:0x020ae634
@@ -4888,7 +4888,7 @@ _ZN17groupSelectUIView11move_returnEv kind:function(arm,size=0xb8) addr:0x020afe
 _ZN17groupSelectUIView11moveOutRoomEv kind:function(arm,size=0x90) addr:0x020afef4
 _ZN17groupSelectUIView14moveReturnRoomEv kind:function(arm,size=0x90) addr:0x020aff84
 _ZN17groupSelectUIView6updateEv kind:function(arm,size=0x790) addr:0x020b0014
-OS_GetPrintBlockingMode kind:function(arm,size=0x18) addr:0x020b07a4
+groupSelectUIView_hasRooms kind:function(arm,size=0x18) addr:0x020b07a4
 _ZNK17groupSelectUIView12getNumOfRoomEv kind:function(arm,size=0x44) addr:0x020b07bc
 _ZN17groupSelectUIView11addRoomPaneEPKhPKtmhm kind:function(arm,size=0x1f4) addr:0x020b0800
 _ZN17groupSelectUIView10redrawTextEPNS_8RoomInfoEl kind:function(arm,size=0x78) addr:0x020b09f4
@@ -5531,7 +5531,7 @@ NNSi_G2dFontGetTextHeight kind:function(arm,size=0x74) addr:0x020c5020
 NNSi_G2dFontGetTextWidth kind:function(arm,size=0x58) addr:0x020c5094
 NNSi_G2dFontGetTextRect kind:function(arm,size=0x94) addr:0x020c50ec
 CharCanvas_GetCharIndex1D kind:function(arm,size=0xe8) addr:0x020c5180
-TextBox_LookupTable kind:function(arm,size=0x1c) addr:0x020c5268
+CharCanvas_GetObjShape kind:function(arm,size=0x1c) addr:0x020c5268
 CanvasCell_FillRect kind:function(arm,size=0x130) addr:0x020c5284
 CharCanvas_LetterChar kind:function(arm,size=0x234) addr:0x020c53b4
 CharCanvas_DrawGlyphLine kind:function(arm,size=0x194) addr:0x020c55e8
@@ -5576,7 +5576,7 @@ Knife_RunMenuWrapper kind:function(arm,size=0x14) addr:0x020c7e28
 Knife_ForwardMenuWrapper kind:function(arm,size=0x1c) addr:0x020c7e3c
 _ZN5Knife16i_postprocManualEv kind:function(arm,size=0x7c) addr:0x020c7e58
 _ZN5Knife20i_restoreGfxSettingsEv kind:function(arm,size=0x198) addr:0x020c7ed4
-_Z18Knife_CheckIndexedl kind:function(arm,size=0x28) addr:0x020c806c
+_Z16Knife_i_allocatel kind:function(arm,size=0x28) addr:0x020c806c
 _ZN5Knife12i_deallocateEPv kind:function(arm,size=0x1c) addr:0x020c8094
 _ZN5Knife21i_VBlankIntr_OnManualEv kind:function(arm,size=0x50) addr:0x020c80b0
 Knife_IrqStub kind:function(arm,size=0x4) addr:0x020c8100
@@ -7418,7 +7418,7 @@ set3f_actions kind:data(any) addr:0x020d8c6c
 data_020d8c74 kind:data(any) addr:0x020d8c74
 data_020d8c80 kind:data(any) addr:0x020d8c80
 data_020d8c84 kind:data(any) addr:0x020d8c84
-set3f_typeActions kind:data(any) addr:0x020d8c8c
+set04_typeActions kind:data(any) addr:0x020d8c8c
 data_020d8c94 kind:data(any) addr:0x020d8c94
 data_020d8ca0 kind:data(any) addr:0x020d8ca0
 warphole_actions kind:data(any) addr:0x020d8cb0
@@ -11719,7 +11719,7 @@ crystal1_actions kind:data(any) addr:0x02115404
 crystal0_actions kind:data(any) addr:0x0211540c
 cry1_plate_actions kind:data(any) addr:0x02115414
 coin_actions kind:data(any) addr:0x0211541c
-set0c_typeActions kind:data(any) addr:0x02115428
+set0d_typeActions kind:data(any) addr:0x02115428
 data_02115458 kind:data(any) addr:0x02115458
 data_02115490 kind:data(any) addr:0x02115490
 data_02115498 kind:data(any) addr:0x02115498

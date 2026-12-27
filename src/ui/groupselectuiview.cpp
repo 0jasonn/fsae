@@ -159,7 +159,7 @@ void groupSelectUIView::update(void) {
                     break;
                 }
             }
-            if (OS_GetPrintBlockingMode(this) != 0) {
+            if (groupSelectUIView_hasRooms(this) != 0) {
                 oldSelection = selectedRoom;
                 if (keysPressed == 0x40) {
                     selectedRoom = oldSelection - 1;
@@ -334,8 +334,8 @@ void groupSelectUIView::update(void) {
     fileSelUIViewCtrl_addOamEntry_0ad964(CTRL, 0x22);
 }
 
-// OS_GetPrintBlockingMode(self) (0x020b07a4): non-zero when groupSelectUIView::getNumOfRoom of self is non-zero
-s32 OS_GetPrintBlockingMode(void *self) {
+// groupSelectUIView_hasRooms(self) (0x020b07a4): non-zero when groupSelectUIView::getNumOfRoom of self is non-zero
+s32 groupSelectUIView_hasRooms(void *self) {
     return ((groupSelectUIView *)self)->getNumOfRoom() != 0;
 }
 

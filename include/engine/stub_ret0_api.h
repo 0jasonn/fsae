@@ -8,7 +8,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-u32 Stub_ReturnZeroA(u32 a, u32 b, u32 c, u32 d);
+u32 Console_Close(u32 a, u32 b, u32 c, u32 d);
 #ifdef __cplusplus
 }
 #endif

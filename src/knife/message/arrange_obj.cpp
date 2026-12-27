@@ -36,7 +36,7 @@ s32 NNS_G2dArrangeOBJ1D(GXOamAttr *cell, s32 areaWidth, s32 areaHeight, s32 x, s
     const u32 coveredHeight = areaHeight & (0xffffffff << heightShift);
     const s32 charNameUnit = color == 0 ? 1 : 2;
     s32 used = 0;
-    const u32 shape = TextBox_LookupTable((u8 *)entry);
+    const u32 shape = CharCanvas_GetObjShape((u8 *)entry);
     s32 step;
     const s32 columns = areaWidth >> widthShift;
     const s32 rows = areaHeight >> heightShift;
@@ -99,7 +99,7 @@ s32 NNS_G2dArrangeOBJ2DRect(void *cell, s32 areaWidth, s32 areaHeight, s32 x, s3
         charNameUnit = 2;
     }
     s32 used = 0;
-    const u32 shape = TextBox_LookupTable((u8 *)entry);
+    const u32 shape = CharCanvas_GetObjShape((u8 *)entry);
     const s32 columns = areaWidth >> widthShift;
     const s32 rows = areaHeight >> heightShift;
 

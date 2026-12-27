@@ -2,6 +2,75 @@
 #include "global.h"
 #include "types.h"
 #include "engine/mem_api.h"
+#include "engine/engine_bytes_api.h"
+
+// Memory functions of the C library: byte copy, fill, search and compare.
+
+// Byte copy helper used by the engine (no original name; was CopyBytes). Copies count bytes front to back and
+// returns dst.
+void *CopyBytes(void *dst, const void *src, u32 count) {
+    u8 *out;
+    const u8 *in;
+    u8 byte;
+
+    out = (u8 *)dst;
+    in = (const u8 *)src;
+    if (count == 0) {
+        return dst;
+    }
+    do {
+        byte = *in++;
+        count--;
+        *out++ = byte;
+    } while (count != 0);
+    return dst;
+}
+
+// Fills size bytes at dst with value and returns dst.
+void *Mem_Set(void *dst, s32 value, u32 size) {
+    Mem_SetCore(dst, value, size);
+    return dst;
+}
+
+// Byte search helpers used by the engine (no original names; were FindByteForward and FindByteBackward). Both return the
+// address of the first (forward) or last (backward) byte equal to value within count bytes, or NULL.
+
+extern "C" u8 *FindByteForward(const u8 *buf, int value, u32 count);
+
+u8 *FindByteForward(const u8 *buf, int value, u32 count) {
+    u8 wanted;
+    u8 byte;
+
+    wanted = (u8)value;
+    if (count != 0) {
+        do {
+            byte = *buf++;
+            if (byte == wanted) {
+                return (u8 *)(buf - 1);
+            }
+            count--;
+        } while (count != 0);
+    }
+    return NULL;
+}
+
+u8 *FindByteBackward(const u8 *buf, int value, u32 count) {
+    u8 wanted;
+    u8 byte;
+
+    wanted = (u8)value;
+    buf += count;
+    if (count != 0) {
+        do {
+            byte = *--buf;
+            if (byte == wanted) {
+                return (u8 *)buf;
+            }
+            count--;
+        } while (count != 0);
+    }
+    return NULL;
+}
 
 extern "C" s32 Mem_Compare(const u8 *left, const u8 *right, u32 count);
 

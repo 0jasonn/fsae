@@ -67,13 +67,13 @@ s32 i_preprocManual(void) {
         i_postprocManual();
         return 0;
     }
-    knifeManual.block14 = (void *)Knife_CheckIndexed(func_02187538());
+    knifeManual.block14 = (void *)Knife_i_allocate(func_02187538());
     if (!func_02187558(knifeManual.block14)) {
         i_postprocManual();
         return 0;
     }
     for (s32 i = 0; i < 3; ++i) {
-        knifeManual.blocks[i] = (void *)Knife_CheckIndexed(func_021875f4(i));
+        knifeManual.blocks[i] = (void *)Knife_i_allocate(func_021875f4(i));
         if (!knifeManual.blocks[i]) {
             i_postprocManual();
             return 0;
@@ -195,8 +195,8 @@ void i_restoreGfxSettings(void) {
 
 }
 
-// Knife_CheckIndexed (0x020c806c): the index is clamped to at least 1 and passed to NNS_FndAllocFromAllocator on &knifeManual.heap
-s32 Knife_CheckIndexed(s32 a) {
+// Knife_i_allocate (0x020c806c): the index is clamped to at least 1 and passed to NNS_FndAllocFromAllocator on &knifeManual.heap
+s32 Knife_i_allocate(s32 a) {
     s32 id;
     s32 r;
 

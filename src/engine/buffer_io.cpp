@@ -1,6 +1,23 @@
+#include "engine/functions.h"
+#include "global.h"
+#include "types.h"
 #include "sdk/msl/msl_file.h"
 
-extern "C" void _Z13Stub_020056e8v(u8 *buffer, u32 *length);
+// Stream buffer handling of the C library (buffer_io): preparing and flushing the buffer of a stream.
+
+// Empty function (dsd name File_ConvertNewlines): returns at once.
+void File_ConvertNewlines(void) {
+}
+
+// Prepares the buffer of the stream for the next transfer: the buffer pointer goes back to the start, and the length is
+// what is left of the buffer after the aligned file position.
+void __prep_buffer(MslFile *file) {
+    file->bufferPtr = file->buffer;
+    file->bufferLen = file->bufferSize - (file->position & file->bufferAlignmentMask);
+    file->bufferPos = file->position;
+}
+
+extern "C" void _Z20File_ConvertNewlinesv(u8 *buffer, u32 *length);
 
 // Writes the bytes between buffer and bufferPtr through the write procedure of the stream and advances the position. The
 // empty stub (probably the newline conversion of text streams) is skipped for binary streams. A nonzero result of the
@@ -15,7 +32,7 @@ s32 __flush_buffer(MslFile *file, s32 *written) {
     if (length != 0) {
         stream->bufferLen = length;
         if (stream->mode.binaryIo == 0) {
-            _Z13Stub_020056e8v(stream->buffer, &stream->bufferLen);
+            _Z20File_ConvertNewlinesv(stream->buffer, &stream->bufferLen);
         }
         result = stream->writeProc(stream->handle, (u32)stream->buffer, (s32 *)&stream->bufferLen, stream->refCon);
         if (out != NULL) {

@@ -1,17 +1,16 @@
 #include "engine/functions.h"
 #include "global.h"
 #include "game/fs_api.h"
-
-// Functions in this file (original names from the debug build):
-//   fsUpdateStatus (0x020a723c, invented name), clearSaveData(unsigned char) (0x020a72b0), fsFileCount() (0x020a72f0),
-//   fsFileCheck(unsigned char) (0x020a7324)
-
-// Save slot table (saveSlots, 0x50 bytes per slot, 3 slots; MultiSioEntry in engine/multisio_save.h).
-extern "C" void clearSaveData(u8 slot);
-
-s32 Knife_readMediaFlagged(u8 slot, u32 *block); // C++, defined in savemedia code
-
 #include "engine/multisio_save.h"
+
+// Save files of the three slots (module fs), on top of the save media code (backup.cpp).
+// Save slot table: saveSlots, 0x50 bytes per slot, 3 slots (MultiSioEntry in engine/multisio_save.h).
+
+extern "C" void clearSaveData(u8 slot);
+extern "C" void fsCreateFile(u8 slot);
+s32 Knife_readMediaFlagged(u8 slot, u32 *block);        // C++
+s32 Knife_writeMediaFlagged(u8 slot, const u32 *data); // C++
+void DeleteSaveFile(u8 slot);                           // C++
 
 // fsUpdateStatus(unsigned char) (0x020a723c, invented name): reads the file status of a slot into the status byte,
 // clearing the slot for the statuses 3, 4, 6 and 8
@@ -60,4 +59,76 @@ s32 fsFileCheck(u8 slot) {
         }
     }
     return 0;
+}
+
+// fsCopyFile(unsigned char, unsigned char) (0x020a7370): copies the save slot srcSlot to dstSlot when the source has no
+// status, then marks the destination as a copy (status 7) when it already has one
+void fsCopyFile(u8 srcSlot, u8 dstSlot) {
+    srcSlot &= 7;
+    dstSlot &= 7;
+    fsSaveBegin();
+    fsUpdateStatus(srcSlot);
+    if (saveSlots[srcSlot].status == 0) {
+        Knife_writeMediaFlagged(dstSlot, (const u32 *)&saveSlots[srcSlot]);
+    }
+    fsUpdateStatus(dstSlot);
+    if (saveSlots[dstSlot].status != 0) {
+        saveSlots[dstSlot].status = 7;
+    }
+    fsSaveEnd();
+}
+
+// fsDeleteFile(unsigned char) (0x020a73ec): deletes the file of a slot and clears the slot
+void fsDeleteFile(u8 slot) {
+    fsSaveBegin();
+    DeleteSaveFile(slot);
+    clearSaveData(slot);
+    fsSaveEnd();
+}
+
+s32 Save4SwordsFile(u8 flags) {
+    u8 saveFlags = flags & 0xc0;
+    flags &= 7;
+    u8 slot = flags;
+    u8 status = 0x21;
+    s32 result;
+    if (saveFlags == 0) {
+        fsSaveBegin();
+    }
+    saveSlots[slot].unk_04 = status;
+    saveSlots[slot].status = (s8)(status - 0xa1);
+    result = Knife_writeMediaFlagged(slot, (const u32 *)&saveSlots[slot]);
+    if (saveFlags == 0) {
+        fsSaveEnd();
+    }
+    return result;
+}
+
+// fsCreateFile(unsigned char) (0x020a7480, invented name): sets the two flags of a slot, writes the file with the 0x80
+// bit set and updates the status
+void fsCreateFile(u8 slot) {
+    saveSlots[slot].unk_2c = 1;
+    saveSlots[slot].unk_2d = 1;
+    fsSaveBegin();
+    slot |= 0x80;
+    Save4SwordsFile(slot);
+    fsUpdateStatus(slot);
+    fsSaveEnd();
+}
+
+// fsSaveBegin() (0x020a74cc): empty hook before a save operation
+void fsSaveBegin(void) {
+}
+
+// fsSaveEnd() (0x020a74d0): empty hook after a save operation
+void fsSaveEnd(void) {
+}
+
+// fsLoadFiles() (0x020a74d4): refreshes the status of the three slots
+void fsLoadFiles(void) {
+    fsSaveBegin();
+    fsUpdateStatus(0);
+    fsUpdateStatus(1);
+    fsUpdateStatus(2);
+    fsSaveEnd();
 }

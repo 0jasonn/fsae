@@ -1,13 +1,65 @@
 #include "engine/functions.h"
 #include "actor/object/set0c.h"
 #include "global.h"
+#include "actor/enemy/rewcell_back.h"
 
-// Set0c actor (module set0c). Address -> name:
-//   0x02058008 set0c_init, 0x020580a4 set0c_appear, 0x0205811c set0c_vanish: not matching yet, see scratch/agentF/nonmatching
-//   0x02058078 set0c_wait (original name)
+// Set0c actor (module set0c): appears when its cell bits are set and vanishes again.
+void set0c_init(Entity *e) {
+    e->action++;
+    VS0C(e)->typeBits = ParseTypeBits(e->type);
+    s32 x = (e->x.HALF.HI - mapState.originX) >> 4;
+    s32 y = (e->y.HALF.HI - mapState.originY) >> 4;
+    VS0C(e)->cell = x | (y << 6);
+    if (e->type2 & 2) {
+        e->hitbox = set0c_hitboxType2;
+    } else {
+        e->hitbox = set0c_hitbox;
+    }
+}
 
 void set0c_wait(Entity *e) {
     if ((VS0C(e)->typeBits & em12_typeMasks[e->areaIndex]) == VS0C(e)->typeBits) {
         e->action++;
     }
+}
+
+void set0c_appear(Entity *e) {
+    switch (e->type2) {
+    case 0:
+    case 1:
+        RewCell(0x107, VS0C(e)->cell, e->layer);
+        AshimotoCheck(e);
+        break;
+    }
+    SoundReq(0x10);
+    KemuriSet(e);
+    if ((e->type2 & 1) == 0) {
+        PutObjWork(e);
+    }
+    u8 action = e->action;
+    e->action = action + 1;
+    u8 timer = e->timer;
+    VS0C(e)->vanishDelay = timer * 60;
+}
+
+void set0c_vanish(Entity *e) {
+    u32 mask;
+    if (e->type2 != 1) {
+        return;
+    }
+    if (GetCellKindAtEntity(e) == 0x108) {
+        PutObjWork(e);
+        return;
+    }
+    mask = em12_typeMasks[e->areaIndex];
+    if ((VS0C(e)->typeBits & mask) == VS0C(e)->typeBits) {
+        return;
+    }
+    if (VS0C(e)->vanishDelay != 0) {
+        VS0C(e)->vanishDelay--;
+        return;
+    }
+    e->action = 1;
+    RewCellBack(VS0C(e)->cell, e->layer);
+    KemuriSet(e);
 }

@@ -274,7 +274,7 @@ s32 modeSelUIView_updateMain(void *arg) {
                 dur = sPanelLeaveFrames;
                 UIObject_movePos(&fileSelTopPanel, sTopPanelPos[0] << 12, (sTopPanelPos[1] + sTopPanelHiddenY) << 12, dur, ANIMATION_CURVE_EASE_IN);
                 UIObject_movePos(&fileSelListPanel, sListPanelPos[0] << 12, (sListPanelPos[1] + sListPanelHiddenY) << 12, dur, ANIMATION_CURVE_EASE_IN);
-                CARD_LockBackup(self->base.parent);
+                fileSelUIView_moveInReturn(self->base.parent);
                 {
                     FileSelUIView *parent = (FileSelUIView *)self->base.parent;
                     u32 *list = &parent->savedStateCount;

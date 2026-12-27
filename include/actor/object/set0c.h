@@ -13,6 +13,6 @@ typedef struct Vars_Set0c {
 } Vars_Set0c;
 #define VS0C(e) VARS(Vars_Set0c, e)
 
-extern const EntityFunc set0c_typeActions[];   // set0c_typeActions, indexed by e->type
+extern const EntityFunc set0d_typeActions[];   // set0d_typeActions, indexed by e->type
 
 #endif

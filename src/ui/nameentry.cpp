@@ -30,12 +30,12 @@
 #include "ui/groupselectuiview.h"
 #include "sdk/mi/mi_memory.h"
 
-extern "C" const void *Knife_Comm_selectDataTable(s32 unused, s32 flag);
+extern "C" const void *nameEntryUIView_getCharTable(s32 unused, s32 flag);
 extern const u8 nameEntryUpperCharTable[];
 extern const u8 nameEntryLowerCharTable[];
 
-// Knife_Comm_selectDataTable (0x020ae540): returns nameEntryLowerCharTable when flag is set, nameEntryUpperCharTable otherwise
-const void *Knife_Comm_selectDataTable(s32 unused, s32 flag) {
+// nameEntryUIView_getCharTable (0x020ae540): returns nameEntryLowerCharTable when flag is set, nameEntryUpperCharTable otherwise
+const void *nameEntryUIView_getCharTable(s32 unused, s32 flag) {
     const void *table;
 
     table = nameEntryUpperCharTable;
@@ -66,7 +66,7 @@ s32 nameEntryUIView_getText(void *selfv, Knife::Message::Text *out, u32 index, s
         handle = Knife_Message_getCESObject_021770b4(self);
         str = &self->name[slot];
     } else {
-        table = (const u16 *)Knife_Comm_selectDataTable((s32)self, self->charSet);
+        table = (const u16 *)nameEntryUIView_getCharTable((s32)self, self->charSet);
         handle = Knife_Message_getCESObject_021770b4(table);
         str = table + (slot - 6);
     }
@@ -230,7 +230,7 @@ u16 nameEntryUIView_getTextFromIndex(void *selfv, s32 index) {
     if (index < 6) {
         return self->name[index];
     }
-    table = Knife_Comm_selectDataTable((s32)self, self->charSet);
+    table = nameEntryUIView_getCharTable((s32)self, self->charSet);
     return *(u16 *)((u8 *)table + (id - 6) * 2);
 }
 

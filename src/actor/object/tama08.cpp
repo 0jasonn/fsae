@@ -1,9 +1,10 @@
 #include "engine/functions.h"
 #include "actor/object/tama08.h"
+#include "engine/player.h"
+#include "global.h"
+#include "actor/object/tama08_2.h"
 
-// Tama08 family, address -> name (original names from symbols.txt):
-//   0x0207f84c Tama08, 0x0207f874 tama08_normal, 0x0207f890 tama08_damage,
-//   0x0207f8e0 tama08_init, 0x0207f960 tama08_wait
+// Tama08 family (module tama08). Tama09 and the dispatcher of the tama10 states are at the end.
 
 // Tama08, 0x0207f84c. Runs the state table entry that func_02085294 picks.
 void Tama08(Entity *e) {
@@ -76,4 +77,76 @@ void tama08_wait(Entity *e) {
     if (e->parent != NULL) {
         e->parent->child = NULL;
     }
+}
+
+typedef struct Vars_Tama09 {
+    /* 00 */ u8 unk_00[0x70];
+    /* 70 */ u8 parentObjId;   // copied from the parent when the actor starts
+    /* 71 */ u8 parentObjKind; // copied from the parent when the actor starts
+} Vars_Tama09;
+
+// Moves the actor, or bounces it off the wall when it is blocked
+void tama08_move(Entity *e) {
+    if (func_0208b668(e) == 0) {
+        e->action = 3;
+        e->timer = 0x1e;
+        e->statusFlags = 0;
+        InitAnimationForceUpdate(e, e->animationState + 2);
+    } else {
+        UpdateCollisionLayer(e);
+    }
+}
+
+// Counts the timer down and removes the actor when it runs out
+void tama08_sasari(Entity *e) {
+    UpdateAnimationSingleFrame(e);
+    e->timer = e->timer - 1;
+    if (e->timer != 0) {
+        return;
+    }
+    PutObjWork(e);
+}
+
+// Moves the actor with gravity and removes it once it lands
+void tama08_kokin(Entity *e) {
+    MoveDir(e);
+    UpdateAnimationSingleFrame(e);
+    if (UpdateGravity(e, 0x1800) != 0) {
+        return;
+    }
+    PutObjWork(e);
+}
+
+// Tama09, first frame copies the parent's object id and kind; then it follows the parent until the parent's
+// contact flag is set, which makes the parent lose a little invincibility time
+void Tama09(Entity *e) {
+    Entity *parent;
+
+    parent = e->parent;
+    if (e->action == 0) {
+        e->action = 1;
+        e->statusFlags = e->statusFlags | 0x20;
+        VARS(Vars_Tama09, e)->parentObjId = parent->objId;
+        VARS(Vars_Tama09, e)->parentObjKind = parent->objKind;
+    }
+    if (parent->next == NULL) {
+        PutObjWork(e);
+        return;
+    }
+    if ((e->contactFlags & 0x80) == 0) {
+        return;
+    }
+    if (parent->iframes == 0) {
+        parent->iframes = 0xf4;
+    }
+}
+
+// Runs the state table entry of the actor and removes it when its parent is gone (health 0)
+void tama10_dispatch(Entity *e) {
+    tama10_actions[e->action](e);
+    if (e->parent->health != 0) {
+        return;
+    }
+    HajikeSet(e);
+    PutObjWork(e);
 }

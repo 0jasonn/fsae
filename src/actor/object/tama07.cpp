@@ -1,9 +1,10 @@
 #include "engine/functions.h"
 #include "actor/object/tama07.h"
+#include "global.h"
+#include "actor/object/tama07_3.h"
+#include "engine/player.h"
 
-// Tama07 family, address -> name (original names from symbols.txt; the names of tama07_remove is a guess):
-//   0x0207f488 Tama07, 0x0207f4b0 tama07_normal, 0x0207f4e8 tama07_damage
-//   0x0207f550 tama07_init (tama07_remove is in tama07_2.cpp)
+// Tama07 family (module tama07).
 
 // Tama07, 0x0207f488. Runs the state table entry that func_02085294 picks.
 void Tama07(Entity *e) {
@@ -55,4 +56,72 @@ void tama07_init(Entity *e) {
     e->z.HALF.HI = e->z.HALF.HI - 4;
     e->hitbox = tama07_hitbox;
     InitAnimationForceUpdate(e, (u8)(e->direction >> 3));
+}
+
+// tama07_move, 0x0207f5ec. Counts the timer down; while the child is alive and the timer runs, it toggles bit 0 of
+// the sprite settings and clears bit 7 of the status flags at 0x1e. Otherwise the actor is removed.
+void tama07_move(Entity *e) {
+    UpdateAnimationSingleFrame(e);
+    e->timer = e->timer - 1;
+    if (func_0208b644(e) == 0 || e->timer == 0) {
+        tama07_remove(e);
+        return;
+    }
+    UpdateCollisionLayer(e);
+    if (e->timer == 0x1e) {
+        e->statusFlags = e->statusFlags & 0x7f;
+    }
+    if (e->timer < 0x1e) {
+        e->spriteSettings.draw = e->spriteSettings.draw ^ 1;
+    }
+}
+
+#pragma opt_common_subs off
+
+// Clears the three per-type table entries of the thrown actor
+static inline void Tama07_clearSlot(Entity *e) {
+    playerWork[e->child->type].unk_0a = 0;
+    playerWork[e->child->type].statusFlags &= 0xef;
+    playerWork[e->child->type].motionId = 0x14;
+}
+
+// tama07_guruguru (0x0207f670). Spins the child: while it is spinning (GetTileHazardType is zero) the subtimer counts up and
+// the child's base direction and spin rate follow; when the spin ends, the child's table entries are cleared and the
+// actor is removed.
+void tama07_guruguru(Entity *e) {
+    if (GetTileHazardType(e) != 0) {
+        Tama07_clearSlot(e);
+        tama07_remove(e);
+        return;
+    }
+    if (playerKeys[e->child->type] != 0) {
+        e->subtimer = e->subtimer + 1;
+    }
+    if (e->subtimer > 0x2d || e->child->iframes != 0) {
+        if (e->child->iframes != 0) {
+            e->child->knockbackDirection = e->child->knockbackDirection + tama07_releaseDirJitter[Random() & 1];
+            e->child->knockbackDirection = e->child->knockbackDirection & 0x1f;
+            if ((s8)e->child->iframes > 0) {
+                e->child->knockbackDuration = e->child->iframes / 2;
+            } else {
+                e->child->knockbackDuration = -(s8)e->child->iframes / 2;
+            }
+        }
+        Tama07_clearSlot(e);
+        tama07_remove(e);
+    } else {
+        ObjPosCopy(e->child, e);
+        e->y.WORD = e->y.WORD + 1;
+        func_0208919c(e->child);
+        playerWork[e->child->type].itemsBlocked |= 0x80;
+    }
+}
+#pragma opt_common_subs reset
+
+// tama07_remove, 0x0207f830 (name a guess). Clears the parent's link to this actor and removes it.
+void tama07_remove(Entity *e) {
+    if (e->parent != 0) {
+        e->parent->child = 0;
+    }
+    PutObjWork(e);
 }

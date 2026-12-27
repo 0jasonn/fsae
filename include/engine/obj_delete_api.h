@@ -6,8 +6,8 @@
 #include "engine/entity.h"
 
 extern "C" {
-void *Obj_DeleteAfterStub(void *self);
-void *Obj_DeletePassthrough(void *self);
+void *ClassTypeInfo_dtorDelete(void *self);
+void *SiClassTypeInfo_dtorDelete(void *self);
 }
 
 #endif

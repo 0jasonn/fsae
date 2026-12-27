@@ -3,6 +3,8 @@
 #include "types.h"
 #include "engine/decnum.h"
 
+// The rounding step of the wide printf (msl_wprintf_float), a second copy of DecNum_RoundDigits.
+
 // Keeps the first `keep` digits of a decimal string, rounding half to even on the first dropped digit (the rounding
 // direction is worked out inline, like DecNum_RoundDir). Trailing zeros are dropped; a carry out of the first digit
 // makes the number 1 with the exponent raised. A negative `keep`, or no digits kept, gives zero.

@@ -15,6 +15,6 @@ extern "C" void __sinit_020df3e0(void) {
     Knife_Message_TextRenderer_TextRenderer(&messageTextRenderer);
     __register_global_object((void *)&messageTextRenderer, (void *)Knife_Message_TextRenderer_dtor_TextRenderer_0a4f80, &messageTextRenderer_dtorNode);
     __cxa_vec_ctor(&mainPictogramRenderer, 2, sizeof(Knife::Message::PictogramRenderer), (void *)Knife_Message_PictogramRenderer_initGlobal, (void *)Knife_Message_PictogramRenderer_noop);
-    __register_global_object(0, (void *)Knife_Message_i_FinalizeRenderTargets, &pictogramRenderers_dtorNode);
+    __register_global_object(0, (void *)Knife_Message_destroyPictogramRenderers, &pictogramRenderers_dtorNode);
 }
 #pragma section init end

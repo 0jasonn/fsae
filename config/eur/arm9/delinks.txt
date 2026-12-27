@@ -51,21 +51,9 @@ src/sdk/bios/bios_rluncompreadbycallbackwrite16bit.c:
 
 src/sdk/init/init_startup.c:
     complete
-    .text       start:0x02004800 end:0x02004d84
+    .text       start:0x02004800 end:0x02004fb0
 
-src/sdk/init/init_startup_2.c:
-    complete
-    .text       start:0x02004d84 end:0x02004edc
-
-src/sdk/init/stub_init.c:
-    complete
-    .text       start:0x02004edc end:0x02004ee8
-
-src/sdk/init/init_startup_3.c:
-    complete
-    .text       start:0x02004ee8 end:0x02004fb0
-
-src/sdk/init/init_startup_4.c:
+src/sdk/init/init_itcm_blocks.c:
     complete
     .text       start:0x02005008 end:0x02005064
 
@@ -101,17 +89,9 @@ src/engine/engine_assert.cpp:
     complete
     .text       start:0x020056ac end:0x020056e8
 
-src/engine/stub_2.cpp:
+src/engine/buffer_io.cpp:
     complete
-    .text       start:0x020056e8 end:0x020056ec
-
-src/engine/timer.cpp:
-    complete
-    .text       start:0x020056ec end:0x02005714
-
-src/engine/timer_advance.cpp:
-    complete
-    .text       start:0x02005714 end:0x02005798
+    .text       start:0x020056e8 end:0x02005798
 
 src/sdk/msl/msl_fwrite.c:
     complete
@@ -131,39 +111,11 @@ src/engine/fp_classify_double.cpp:
 
 src/engine/codec.cpp:
     complete
-    .text       start:0x02005c3c end:0x02005c90
-
-src/engine/store_byte.cpp:
-    complete
-    .text       start:0x02005c90 end:0x02005ca4
-
-src/engine/codec_2.cpp:
-    complete
-    .text       start:0x02005ca4 end:0x02005cc0
-
-src/engine/codec_convert_string.cpp:
-    complete
-    .text       start:0x02005cc0 end:0x02005d48
-
-src/engine/codec_3.cpp:
-    complete
-    .text       start:0x02005d48 end:0x02005dc0
-
-src/engine/engine_bytes.cpp:
-    complete
-    .text       start:0x02005dc0 end:0x02005de0
-
-src/engine/mem_set.cpp:
-    complete
-    .text       start:0x02005de0 end:0x02005df4
-
-src/engine/engine_bytes_2.cpp:
-    complete
-    .text       start:0x02005df4 end:0x02005e4c
+    .text       start:0x02005c3c end:0x02005dc0
 
 src/engine/mem.cpp:
     complete
-    .text       start:0x02005e4c end:0x02005f38
+    .text       start:0x02005dc0 end:0x02005f38
 
 src/sdk/msl/msl_printf_parse.c:
     complete
@@ -197,13 +149,9 @@ src/engine/str_format.cpp:
     complete
     .text       start:0x02008080 end:0x02008110
 
-src/engine/runtime_callback.cpp:
+src/engine/constraint_handler.cpp:
     complete
-    .text       start:0x02008110 end:0x02008138
-
-src/engine/stub_7.cpp:
-    complete
-    .text       start:0x02008138 end:0x0200813c
+    .text       start:0x02008110 end:0x0200813c
 
 src/engine/task_slot_release.cpp:
     complete
@@ -241,7 +189,7 @@ src/sdk/msl/msl_wprintf_longlong.c:
     complete
     .text       start:0x02008bdc end:0x02008eb4
 
-src/engine/decnum_round_2.cpp:
+src/engine/decnum_round_wide.cpp:
     complete
     .text       start:0x02009274 end:0x02009388
 
@@ -297,21 +245,9 @@ src/sdk/msl/msl_scalbn.c:
     complete
     .text       start:0x0200aeac end:0x0200b10c
 
-src/engine/stub_4.cpp:
+src/engine/console_io.cpp:
     complete
-    .text       start:0x0200b10c end:0x0200b12c
-
-src/engine/console_read.cpp:
-    complete
-    .text       start:0x0200b12c end:0x0200b17c
-
-src/engine/console_write.cpp:
-    complete
-    .text       start:0x0200b17c end:0x0200b1c0
-
-src/engine/stub_ret0.cpp:
-    complete
-    .text       start:0x0200b1c0 end:0x0200b1c8
+    .text       start:0x0200b10c end:0x0200b1c8
 
 src/engine/packed_integer.cpp:
     complete
@@ -381,7 +317,7 @@ src/engine/catch_compare.cpp:
     complete
     .text       start:0x0200c594 end:0x0200c748
 
-src/engine/free_wrap_2.cpp:
+src/engine/operator_delete.cpp:
     complete
     .text       start:0x0200c748 end:0x0200c75c
 
@@ -393,21 +329,9 @@ src/engine/cleanup_frames.cpp:
     complete
     .text       start:0x0200c7b8 end:0x0200c8c4
 
-src/engine/stub_5.cpp:
+src/engine/type_info.cpp:
     complete
-    .text       start:0x0200c8c4 end:0x0200c8dc
-
-src/engine/obj_delete.cpp:
-    complete
-    .text       start:0x0200c8dc end:0x0200c8f8
-
-src/engine/stub_8.cpp:
-    complete
-    .text       start:0x0200c8f8 end:0x0200c920
-
-src/engine/obj_delete_2.cpp:
-    complete
-    .text       start:0x0200c920 end:0x0200c93c
+    .text       start:0x0200c8c4 end:0x0200c93c
 
 src/engine/slot_restore.cpp:
     complete
@@ -2221,19 +2145,7 @@ src/actor/enemy/em1a.cpp:
 
 src/actor/enemy/em1b.cpp:
     complete
-    .text       start:0x0202f098 end:0x0202f138
-
-src/actor/enemy/em1b_type0_init.cpp:
-    complete
-    .text       start:0x0202f138 end:0x0202f29c
-
-src/actor/enemy/em1b_2.cpp:
-    complete
-    .text       start:0x0202f29c end:0x0202f554
-
-src/actor/enemy/em1b_ofsset.cpp:
-    complete
-    .text       start:0x0202f554 end:0x0202f5e0
+    .text       start:0x0202f098 end:0x0202f5e0
 
 src/actor/enemy/em1c.cpp:
     complete
@@ -2801,51 +2713,7 @@ src/game/ranking_hyosyo.cpp:
 
 src/game/backup.cpp:
     complete
-    .text       start:0x02056120 end:0x020561d0
-
-src/game/backup_media_initialize.cpp:
-    complete
-    .text       start:0x020561d0 end:0x020562ec
-
-src/game/backup_media.cpp:
-    complete
-    .text       start:0x020562ec end:0x02056478
-
-src/game/backup_9.cpp:
-    complete
-    .text       start:0x02056478 end:0x0205657c
-
-src/game/backup_media_verify.cpp:
-    complete
-    .text       start:0x0205657c end:0x020565e8
-
-src/game/backup_2.cpp:
-    complete
-    .text       start:0x020565e8 end:0x02056738
-
-src/game/knife_media_write.cpp:
-    complete
-    .text       start:0x02056738 end:0x0205687c
-
-src/game/backup_14.cpp:
-    complete
-    .text       start:0x0205687c end:0x02056a28
-
-src/game/backup_initial_all.cpp:
-    complete
-    .text       start:0x02056a28 end:0x02056b40
-
-src/game/backup_3.cpp:
-    complete
-    .text       start:0x02056b40 end:0x02056b74
-
-src/game/backup_nand_save.cpp:
-    complete
-    .text       start:0x02056b74 end:0x02056c7c
-
-src/game/backup_13.cpp:
-    complete
-    .text       start:0x02056c7c end:0x02056ef0
+    .text       start:0x02056120 end:0x02056ef0
 
 src/engine/scr.cpp:
     complete
@@ -2891,69 +2759,17 @@ src/actor/object/set0a.cpp:
     complete
     .text       start:0x02057c64 end:0x02057e4c
 
-src/actor/object/set_2.cpp:
-    complete
-    .text       start:0x02057e4c end:0x02057f40
-
 src/actor/object/set0b.cpp:
     complete
-    .text       start:0x02057f40 end:0x02057fcc
-
-src/actor/object/set0b_lift.cpp:
-    complete
-    .text       start:0x02057fcc end:0x02058008
-
-src/actor/object/set0c_initialize.cpp:
-    complete
-    .text       start:0x02058008 end:0x02058078
+    .text       start:0x02057e4c end:0x02058008
 
 src/actor/object/set0c.cpp:
     complete
-    .text       start:0x02058078 end:0x020580a4
+    .text       start:0x02058008 end:0x0205819c
 
-src/actor/object/set0c_3.cpp:
+src/actor/object/set0d.cpp:
     complete
-    .text       start:0x020580a4 end:0x0205819c
-
-src/actor/object/set0c_2.cpp:
-    complete
-    .text       start:0x0205819c end:0x020581b8
-
-src/actor/object/crystal.cpp:
-    complete
-    .text       start:0x020581b8 end:0x020583e4
-
-src/actor/object/plate_2.cpp:
-    complete
-    .text       start:0x020583e4 end:0x02058460
-
-src/actor/object/plate_init.cpp:
-    complete
-    .text       start:0x02058460 end:0x02058684
-
-src/actor/object/plate.cpp:
-    complete
-    .text       start:0x02058684 end:0x020586e8
-
-src/actor/object/rupee.cpp:
-    complete
-    .text       start:0x020586e8 end:0x02058890
-
-src/actor/object/coin.cpp:
-    complete
-    .text       start:0x02058890 end:0x02058aa0
-
-src/actor/object/rank_plate.cpp:
-    complete
-    .text       start:0x02058aa0 end:0x02058b60
-
-src/actor/object/kirakira.cpp:
-    complete
-    .text       start:0x02058b60 end:0x02058c04
-
-src/actor/object/center.cpp:
-    complete
-    .text       start:0x02058c04 end:0x02058c54
+    .text       start:0x0205819c end:0x02058c54
 
 src/actor/object/set0e.cpp:
     complete
@@ -3101,19 +2917,7 @@ src/actor/object/set3c.cpp:
 
 src/actor/object/set3d.cpp:
     complete
-    .text       start:0x0205ceec end:0x0205cfac
-
-src/actor/object/set3d_init.cpp:
-    complete
-    .text       start:0x0205cfac end:0x0205d0a0
-
-src/actor/object/set3d_2.cpp:
-    complete
-    .text       start:0x0205d0a0 end:0x0205d940
-
-src/actor/object/set3dyure.cpp:
-    complete
-    .text       start:0x0205d940 end:0x0205d9d4
+    .text       start:0x0205ceec end:0x0205d9d4
 
 src/actor/object/set3e.cpp:
     complete
@@ -3229,15 +3033,7 @@ src/actor/object/set6b.cpp:
 
 src/actor/object/set07.cpp:
     complete
-    .text       start:0x02061494 end:0x020614b0
-
-src/actor/object/set07_init.cpp:
-    complete
-    .text       start:0x020614b0 end:0x020617e4
-
-src/actor/object/set07_2.cpp:
-    complete
-    .text       start:0x020617e4 end:0x02061be8
+    .text       start:0x02061494 end:0x02061be8
 
 src/actor/object/set08.cpp:
     complete
@@ -3797,23 +3593,7 @@ src/actor/object/set68_type3.cpp:
 
 src/actor/object/set69.cpp:
     complete
-    .text       start:0x02075a60 end:0x02075c14
-
-src/actor/object/set69_wait.cpp:
-    complete
-    .text       start:0x02075c14 end:0x02075ca0
-
-src/actor/object/set69_2.cpp:
-    complete
-    .text       start:0x02075ca0 end:0x02075e78
-
-src/actor/object/set69_wait4.cpp:
-    complete
-    .text       start:0x02075e78 end:0x02075ef0
-
-src/actor/object/set69_3.cpp:
-    complete
-    .text       start:0x02075ef0 end:0x02076804
+    .text       start:0x02075a60 end:0x02076804
 
 src/actor/object/setwork.cpp:
     complete
@@ -4017,39 +3797,15 @@ src/actor/object/hassha.cpp:
 
 src/actor/object/tama06.cpp:
     complete
-    .text       start:0x0207ead4 end:0x0207f0cc
-
-src/actor/object/tama06_rlarge.cpp:
-    complete
-    .text       start:0x0207f0cc end:0x0207f120
-
-src/actor/object/tama06_2.cpp:
-    complete
-    .text       start:0x0207f120 end:0x0207f488
+    .text       start:0x0207ead4 end:0x0207f488
 
 src/actor/object/tama07.cpp:
     complete
-    .text       start:0x0207f488 end:0x0207f5ec
-
-src/actor/object/tama07_3.cpp:
-    complete
-    .text       start:0x0207f5ec end:0x0207f670
-
-src/actor/object/tama07_guruguru.cpp:
-    complete
-    .text       start:0x0207f670 end:0x0207f830
-
-src/actor/object/tama07_2.cpp:
-    complete
-    .text       start:0x0207f830 end:0x0207f84c
+    .text       start:0x0207f488 end:0x0207f84c
 
 src/actor/object/tama08.cpp:
     complete
-    .text       start:0x0207f84c end:0x0207f9dc
-
-src/actor/object/tama08_2.cpp:
-    complete
-    .text       start:0x0207f9dc end:0x0207fb38
+    .text       start:0x0207f84c end:0x0207fb38
 
 src/actor/object/tama10_init.cpp:
     complete
@@ -4059,17 +3815,9 @@ src/actor/object/tama10_move.cpp:
     complete
     .text       start:0x0207fc20 end:0x0207fe14
 
-src/actor/object/tama11_2.cpp:
-    complete
-    .text       start:0x0207fe14 end:0x0207fe64
-
-src/actor/object/tama11_init.cpp:
-    complete
-    .text       start:0x0207fe64 end:0x0207ff4c
-
 src/actor/object/tama11.cpp:
     complete
-    .text       start:0x0207ff4c end:0x02080320
+    .text       start:0x0207fe14 end:0x02080320
 
 src/actor/object/tama11_throw_init.cpp:
     complete
@@ -4448,81 +4196,17 @@ src/knife/subtask/subtask_char_tile.cpp:
     complete
     .text       start:0x0209aeb8 end:0x0209b2f4
 
-src/game/bg_char_region.cpp:
-    complete
-    .text       start:0x0209b2f4 end:0x0209b394
-
 src/game/set_bg.cpp:
     complete
-    .text       start:0x0209b394 end:0x0209b3d8
-
-src/game/bg_char_16.cpp:
-    complete
-    .text       start:0x0209b3d8 end:0x0209b4c0
-
-src/game/set_bg_2.cpp:
-    complete
-    .text       start:0x0209b4c0 end:0x0209b508
-
-src/game/bg_palette_region.cpp:
-    complete
-    .text       start:0x0209b508 end:0x0209b570
-
-src/game/bg_clear_16.cpp:
-    complete
-    .text       start:0x0209b570 end:0x0209b5a4
-
-src/game/bg_clear_char_16.cpp:
-    complete
-    .text       start:0x0209b5a4 end:0x0209b680
-
-src/game/bg_char_8_16.cpp:
-    complete
-    .text       start:0x0209b680 end:0x0209b700
+    .text       start:0x0209b2f4 end:0x0209b700
 
 src/knife/subtask/subtask_data.cpp:
     complete
     .text       start:0x0209b700 end:0x0209b78c
 
-src/game/eff_0.cpp:
-    complete
-    .text       start:0x0209b78c end:0x0209b79c
-
 src/game/eff.cpp:
     complete
-    .text       start:0x0209b79c end:0x0209b8c0
-
-src/game/eff_fade_out.cpp:
-    complete
-    .text       start:0x0209b8c0 end:0x0209b90c
-
-src/game/eff_2.cpp:
-    complete
-    .text       start:0x0209b90c end:0x0209b94c
-
-src/game/eff_fade_in.cpp:
-    complete
-    .text       start:0x0209b94c end:0x0209b9cc
-
-src/game/eff_3.cpp:
-    complete
-    .text       start:0x0209b9cc end:0x0209ba08
-
-src/game/eff_white_out.cpp:
-    complete
-    .text       start:0x0209ba08 end:0x0209ba50
-
-src/game/eff_4.cpp:
-    complete
-    .text       start:0x0209ba50 end:0x0209ba94
-
-src/game/eff_white_in.cpp:
-    complete
-    .text       start:0x0209ba94 end:0x0209bad8
-
-src/game/eff_update.cpp:
-    complete
-    .text       start:0x0209bad8 end:0x0209bbb4
+    .text       start:0x0209b78c end:0x0209bbb4
 
 src/knife/subtask/subtask_init.cpp:
     complete
@@ -4648,15 +4332,7 @@ src/sdk/card/card_init.c:
 
 src/sdk/card/card.c:
     complete
-    .text       start:0x020a3900 end:0x020a39e8
-
-src/sdk/card/card_acquire_lock.c:
-    complete
-    .text       start:0x020a39e8 end:0x020a3a60
-
-src/sdk/card/card_2.c:
-    complete
-    .text       start:0x020a3a60 end:0x020a3b54
+    .text       start:0x020a3900 end:0x020a3b54
 
 src/sdk/card/card_wait_async.c:
     complete
@@ -4805,11 +4481,7 @@ src/knife/comm/datalink.cpp:
 
 src/game/radar.cpp:
     complete
-    .text       start:0x020a6480 end:0x020a6a50
-
-src/game/radar_2.cpp:
-    complete
-    .text       start:0x020a6a50 end:0x020a6d68
+    .text       start:0x020a6480 end:0x020a6d68
 
 src/knife/subtask/subtask_radar_init.cpp:
     complete
@@ -4825,23 +4497,7 @@ src/knife/subtask/subtask_radar_main.cpp:
 
 src/game/fs.cpp:
     complete
-    .text       start:0x020a723c end:0x020a7370
-
-src/game/fs_4.cpp:
-    complete
-    .text       start:0x020a7370 end:0x020a73ec
-
-src/game/fs_2.cpp:
-    complete
-    .text       start:0x020a73ec end:0x020a7410
-
-src/game/fs_save.cpp:
-    complete
-    .text       start:0x020a7410 end:0x020a7480
-
-src/game/fs_3.cpp:
-    complete
-    .text       start:0x020a7480 end:0x020a74fc
+    .text       start:0x020a723c end:0x020a74fc
 
 src/ui/fileselui_view.cpp:
     complete
@@ -4875,29 +4531,9 @@ src/knife/subtask/subtask_dialog.cpp:
     complete
     .text       start:0x020ac038 end:0x020ac3d0
 
-src/game/resource_2.cpp:
-    complete
-    .text       start:0x020ac3d0 end:0x020ac428
-
-src/game/initload_4.cpp:
-    complete
-    .text       start:0x020ac428 end:0x020ac594
-
-src/game/initload_2.cpp:
-    complete
-    .text       start:0x020ac594 end:0x020ac64c
-
 src/game/initload.cpp:
     complete
-    .text       start:0x020ac64c end:0x020ac6b0
-
-src/game/initload_obj.cpp:
-    complete
-    .text       start:0x020ac6b0 end:0x020ac7dc
-
-src/game/initload_3.cpp:
-    complete
-    .text       start:0x020ac7dc end:0x020ac898
+    .text       start:0x020ac3d0 end:0x020ac898
 
 src/game/clamp.cpp:
     complete

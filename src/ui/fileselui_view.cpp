@@ -203,7 +203,7 @@ void fileSelUIView_resetFileTagPos(FileSelUIView *self, s32 x, s32 y) {
 }
 
 // fileSelUIView::move (0x020a7a60) and its wrappers for the move kinds 0 to 3 (0x020a8138 to 0x020a8168). The mode 2
-// wrapper at 0x020a8158 carries the symbol name CARD_LockBackup.
+// wrapper at 0x020a8158 carries the symbol name fileSelUIView_moveInReturn.
 
 #define CTRL (&fileSelCtrl)
 
@@ -345,7 +345,7 @@ void fileSelUIView_moveOut(void *self) {
     fileSelUIView_move(self, 1);
 }
 
-extern "C" void CARD_LockBackup(void *self) {
+extern "C" void fileSelUIView_moveInReturn(void *self) {
     fileSelUIView_move(self, 2);
 }
 
@@ -457,7 +457,7 @@ void fileSelUIView_update(FileSelUIView *self) {
                     basedUIView_push_view((basedUIView *)self, self->modeSelView);
                 } else {
                     self->state = 0x10;
-                    CARD_LockBackup(self);
+                    fileSelUIView_moveInReturn(self);
                     UIObject_movePos(&fileSelTopPanel, sTopPanelPos[0] << 12, (sTopPanelPos[1] + sTopPanelHiddenY) << 12, sPanelLeaveFrames,
                                      ANIMATION_CURVE_EASE_IN);
                     UIObject_movePos(&fileSelListPanel, sListPanelPos[0] << 12, (sListPanelPos[1] + sListPanelHiddenY) << 12, sPanelLeaveFrames,

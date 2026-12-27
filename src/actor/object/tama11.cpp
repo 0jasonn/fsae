@@ -1,15 +1,55 @@
 #include "engine/functions.h"
+#include "engine/player.h"
 #include "global.h"
 #include "actor/object/tama11.h"
+#include "actor/object/tama11_2.h"
+#include "engine/frame_counter.h"
 
-// tama11 / Throw module, 0x0207ff4c to 0x02080320.
-//   tama11_move0 (0x0207ff4c): changes direction on contact, then updates the sprite and shared movement timer.
-//   tama11_move1 (0x02080008): the flying object. Counts down expireTimer, then on contact steps its subtimer and
-//     either re-rolls the sprite (phase 1) or switches to action 1 (phase 2), then plays SFX 0xb4 and runs fiveMove.
-//   prtDamage (0x020801a0): hits the parent with damage 0x14 (or 5 for type 0) and drops a rupee.
-//   fiveMove (0x02080238): shared per-frame update for the throw family, with the five-frame timer.
-//   Throw (0x020802e4): dispatches on subAction through Throw_stateTable unless the game is paused, then runs DrawEntity.
+// Tama11 family (module tama11).
 
+// Entity sprite settings word (0x1c)
+#define SPRITE_WORD(e) (*(u32 *)&(e)->spriteSettings)
+
+// Runs the state table entry of the actor; once the parent is gone (health 0) the actor is removed
+void Tama11(Entity *e) {
+    Entity *parent;
+
+    tama11_actions[e->action](e);
+    parent = e->parent;
+    if (parent == NULL || e->health == 0) {
+        return;
+    }
+    if (parent->health != 0) {
+        return;
+    }
+    HajikeSet(e);
+    PutObjWork(e);
+}
+
+// tama11_init (0x0207fe64): sets up the actor. Type 0 starts at action 1; other types start at action 2 with the sprite pieces and the timers
+void tama11_init(Entity *e) {
+    if (e->type == 0) {
+        e->action = 1;
+    } else {
+        e->action = 2;
+        e->spriteSettings.palette = e->timer + 7;
+        e->spriteSettings.basePalette = e->spriteSettings.palette;
+        VARS(Tama11Vars, e)->expireTimer = 0x14;
+        e->statusFlags &= 0x7f;
+        e->speed = 0x100;
+        VARS(Tama11Vars, e)->phaseLength = gameState.level + 1;
+    }
+    e->timer = Random();
+    e->spriteSettings.draw = 1;
+    VARS(Tama11Vars, e)->fiveMoveTimer = 5;
+    e->groundFxOffsetY = 8;
+    e->hitbox = tama11_hitbox;
+    InitAnimationForceUpdate(e, 0);
+    e->spriteSettings.oamPriority = 1;
+    e->spriteSettings.drawList = e->spriteSettings.oamPriority;
+}
+
+// tama11_move0: changes direction on contact, then updates the sprite and shared movement timer.
 void tama11_move0(Entity *e) {
     u8 direction;
     u8 frameCount;
@@ -37,7 +77,8 @@ void tama11_move0(Entity *e) {
     fiveMove(e);
 }
 
-// tama11_move1 (0x02080008)
+// tama11_move1: the flying object. Counts down expireTimer, then on contact steps its subtimer and either re-rolls
+// the sprite (phase 1) or switches to action 1 (phase 2), then plays SFX 0xb4 and runs fiveMove.
 void tama11_move1(Entity *e) {
     if (VARS(Tama11Vars, e)->expireTimer != 0) {
         VARS(Tama11Vars, e)->expireTimer--;
@@ -74,7 +115,7 @@ void tama11_move1(Entity *e) {
     fiveMove(e);
 }
 
-// prtDamage (0x020801a0)
+// prtDamage: hits the parent with damage 0x14 (or 5 for type 0) and drops a rupee.
 void prtDamage(Entity *e) {
     u8 damage;
 
@@ -98,7 +139,7 @@ void prtDamage(Entity *e) {
     SoundReqClipped(e, 0x2d);
 }
 
-// fiveMove (0x02080238)
+// fiveMove: shared per-frame update for the throw family, with the five-frame timer.
 void fiveMove(Entity *e) {
     VARS(Tama11Vars, e)->fiveMoveTimer--;
     if (e->type2 & 1) {
@@ -126,7 +167,7 @@ void fiveMove(Entity *e) {
     }
 }
 
-// Throw (0x020802e4)
+// Throw: dispatches on subAction through Throw_stateTable unless the game is paused, then runs DrawEntity.
 void Throw(Entity *e) {
     if (objActionsFrozen == 0) {
         Throw_stateTable[e->subAction](e);

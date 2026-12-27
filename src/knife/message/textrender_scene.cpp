@@ -211,8 +211,8 @@ void *Knife_Message_RenderTarget_dtor_RenderTarget_0a3160(void *self) {
     return self;
 }
 
-// Knife_Message_i_FinalizeRenderTargets (name invented): the static destructor of the two pictogram renderers (main and
+// Knife_Message_destroyPictogramRenderers (name invented): the static destructor of the two pictogram renderers (main and
 // sub, at mainPictogramRenderer)
-void Knife_Message_i_FinalizeRenderTargets(void) {
+void Knife_Message_destroyPictogramRenderers(void) {
     __cxa_vec_cleanup(&mainPictogramRenderer, 2, 0x208, (void *)Knife_Message_PictogramRenderer_noop);
 }
