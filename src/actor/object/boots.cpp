@@ -104,10 +104,10 @@ void boots_plsync(Entity *e, Entity *tmpl) {
     } else {
         e->frameIndex = 0xff;
     }
-    ((s8 *)e->hitbox)[0] = boots_hitboxRects[(e->animationState >> 1) * 4];
-    ((s8 *)e->hitbox)[1] = boots_hitboxRects[(e->animationState >> 1) * 4 + 1];
-    ((s8 *)e->hitbox)[6] = boots_hitboxRects[(e->animationState >> 1) * 4 + 2];
-    ((s8 *)e->hitbox)[7] = boots_hitboxRects[(e->animationState >> 1) * 4 + 3];
+    ((Hitbox *)e->hitbox)->offsetX = boots_hitboxRects[(e->animationState >> 1) * 4];
+    ((Hitbox *)e->hitbox)->offsetY = boots_hitboxRects[(e->animationState >> 1) * 4 + 1];
+    ((Hitbox *)e->hitbox)->halfWidth = boots_hitboxRects[(e->animationState >> 1) * 4 + 2];
+    ((Hitbox *)e->hitbox)->halfHeight = boots_hitboxRects[(e->animationState >> 1) * 4 + 3];
     anim = e->animationState & 0xe;
     func_0208a224(e, 0, boots_cellCheckOffsets[anim], boots_cellCheckOffsets[anim + 1]);
 }

@@ -51,10 +51,10 @@ int knifeSoundReturnZero(void *self) {
     return 0;
 }
 
-// 0x0208bef0: returns the byte at +0x0e (the sound slot's player index)
+// 0x0208bef0: returns the volume the last fade was set to
 extern "C" u8 knifeSoundGetFlag0e(void *self);
 u8 knifeSoundGetFlag0e(void *self) {
-    return ((u8 *)self)[0x0e];
+    return ((KnifeSoundHandle *)self)->curVolume;
 }
 
 // Knife::Sound::Handle, the constructor and reset (0x0208beac, 0x0208bef8). A handle is a byte record: the vtable pointer
@@ -69,7 +69,7 @@ void Knife_Sound_Handle_reset(void *self) {
     h[0x0b] = 0;
     h[0x12] = 0;
     h[0x13] = 0;
-    *(u32 *)(h + 0x04) = 0;
+    ((KnifeSoundHandle *)self)->id = 0;
     h[0x08] = 0;
     h[0x09] = 0;
     h[0x0c] = 0;

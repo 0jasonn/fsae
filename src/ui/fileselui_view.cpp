@@ -10,7 +10,7 @@
 // fileSelUIView::viewWillApper() (0x020a761c): with the lobby flag set, the first child enters; otherwise the saved
 // entry is taken from the list, sent, and the top view enters
 void fileSelUIView_viewWillApper(FileSelUIView *self) {
-    u8 *sendEntry;
+    NNSG2dCharacterData *sendEntry;
 
     if (screenFlags.lobbyResult != 0) {
         ((basedUIView *)self->modeSelView)->enter();
@@ -23,8 +23,8 @@ void fileSelUIView_viewWillApper(FileSelUIView *self) {
     } else {
         self->savedStateCount--;
         self->state = (u8)((u32 *)self->savedStates)[self->savedStateCount];
-        sendEntry = (u8 *)screenResources.bg[1].info.charChunk;
-        subTaskSendBgChar(1, *(void **)(sendEntry + 0x14), 0, *(u32 *)(sendEntry + 0x10));
+        sendEntry = screenResources.bg[1].info.charChunk;
+        subTaskSendBgChar(1, sendEntry->pRawData, 0, sendEntry->szByte);
     }
     self->needsRedraw = 1;
     fileSelUIView_setupTextRender(self);

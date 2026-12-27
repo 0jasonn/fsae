@@ -8,10 +8,9 @@
 // dropped send (error 10) makes it send the data set again, any other error stops the data sharing.
 void WmDataSharingSetDataCallback(void *result) {
     WmPortSendCallback *callback = (WmPortSendCallback *)result;
-    u8 *work = (u8 *)WMi_GetWorkPointer();
-    u8 *portEntry = work + callback->port * 4;
-    void *portCallback = *(void **)(portEntry + 0xcc);
-    WmDataSharing *sharing = *(WmDataSharing **)(portEntry + 0x10c);
+    WmWork *work = (WmWork *)WMi_GetWorkPointer();
+    void *portCallback = (void *)work->portCallbackTable[callback->port];
+    WmDataSharing *sharing = (WmDataSharing *)work->portCallbackArgument[callback->port];
     s32 aid;
 
     if (portCallback != (void *)WmDataSharingReceiveCallback_Parent && portCallback != (void *)WmDataSharingReceiveCallback_Child) {

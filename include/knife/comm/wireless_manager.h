@@ -54,6 +54,7 @@ typedef struct WirelessManagerWork {
     u16 receivedAidMask;                         // 0x1ce0
     u8 unk_1ce2[2];
     s32 connectPhase;                      // 0x1ce4: connect phase (StartConnect and StartMP callbacks)
+    s32 unk_1ce8;                          // 0x1ce8: cleared by init
 } WirelessManagerWork;
 
 namespace Knife {

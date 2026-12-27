@@ -10,10 +10,15 @@
 #define REG_IME (*(volatile u16 *)0x04000208)
 
 
+typedef struct InterruptDisabledSectionFields {
+    void *vtbl;
+    u32 savedIme; // 0x04
+} InterruptDisabledSectionFields;
+
 void *Knife_Comm_InterruptDisabledSection_dtor_InterruptDisabledSection_093b00(void *self) {
-    *(void **)self = Knife_InterruptDisabledSection_vtable;
+    ((InterruptDisabledSectionFields *)self)->vtbl = Knife_InterruptDisabledSection_vtable;
     (void)REG_IME;
-    REG_IME = *(u32 *)((u8 *)self + 4);
+    REG_IME = ((InterruptDisabledSectionFields *)self)->savedIme;
     operator delete(self);
     return self;
 }

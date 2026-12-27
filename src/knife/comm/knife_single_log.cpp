@@ -182,13 +182,13 @@ POS SinglePlayLogList::GetPosToInsert(u8 index) const {
     s32 sumA = this->sumX;
     s32 sumB = this->sumY;
 
-    pos.x = *(s16 *)((u8 *)this + index * 0x18 + 0xa);
-    pos.y = *(s16 *)((u8 *)this + index * 0x18 + 0xe);
+    pos.x = log[index].pos1.HALF.HI;
+    pos.y = log[index].pos2.HALF.HI;
     if (newest != index) {
         i = (index + 1) % 128;
         for (;;) {
-            sumA += *(s32 *)((u8 *)this + i * 0x18 + 0x14);
-            sumB += *(s32 *)((u8 *)this + i * 0x18 + 0x18);
+            sumA += log[i].moveX;
+            sumB += log[i].moveY;
             if (i == newest) {
                 break;
             }

@@ -5,6 +5,7 @@
 #include "sdk/fs/obj_get24_api.h"
 #include "sdk/fs/fs_archive.h"
 #include "sdk/fs/fs_file.h"
+#include "engine/narc_mount.h"
 
 extern "C" u32 Fs_UnmountArchiveWrap(u32 archive);
 
@@ -22,16 +23,16 @@ s32 Fs_ReleaseArchive(void *archive) {
 // offset of the directory (word at +0x64 of the directory) plus the field at +0x24 of the file handle; returns 0 otherwise.
 void *Fs_GetDirFileOffset(const void *path) {
     FSFile file;
-    u8 *dir;
+    NarcArchive *archive;
     s32 offset;
     s32 fieldOffset;
 
     offset = 0;
     FS_InitFile(&file);
     if (FS_FindDir(&file, (const char *)path)) {
-        dir = (u8 *)file.arc;
+        archive = (NarcArchive *)file.arc;
         fieldOffset = FS_GetFileImageTop(&file);
-        offset = *(s32 *)(dir + 0x64) + fieldOffset;
+        offset = (s32)archive->image + fieldOffset;
         FS_CloseFile(&file);
     }
     return (void *)offset;

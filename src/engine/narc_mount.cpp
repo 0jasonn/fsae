@@ -1,5 +1,6 @@
 #include "engine/functions.h"
 #include "engine/narc_mount.h"
+#include "engine/nns_g2d.h"
 
 // NarcArchive_Mount (0x020c29c8): registers a NARC file in memory as a file system archive under name. The three
 // sections are found by their magic ('BTAF', 'BTNF', 'GMIF'); the archive tables are loaded from them.
@@ -15,8 +16,8 @@ s32 NarcArchive_Mount(NarcArchive *archive, const u8 *name, u8 *narc) {
     if (Narc_IsValidHeader(narc) == 0) {
         return 0;
     }
-    section = (NarcSection *)(narc + *(u16 *)(narc + 0xc));
-    count = *(u16 *)(narc + 0xe);
+    section = (NarcSection *)(narc + ((const NNSG2dBinaryFileHeader *)narc)->headerSize);
+    count = ((const NNSG2dBinaryFileHeader *)narc)->dataBlocks;
     for (i = 0; i < count; i++) {
         switch (section->magic) {
         case 0x46415442:

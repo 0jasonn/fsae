@@ -133,7 +133,7 @@ void subTask_lobby_init(void) {
     }
     for (k = 0; k < 4; k++) {
         subtask_setFlag(k, (s8)k);
-        *(s32 *)((u8 *)&screenResources + k * 0x18 + 0x2eb0) = 0x2c000;
+        screenResources.slots[k].x = 0x2c000;
     }
     i = 0;
     LOBBY_OBJECTS[29].durationFP = i;
@@ -584,7 +584,7 @@ void lobby_latchRecvBits(s32 playerIndex, u8 *out) {
     if (KnifeApp_isWirelessMode(KnifeApp_getInstance()) != 0) {
         lobby = lobbyState;
         latched = lobby->recvBits | ((u32)lobby->recvBits2 << 16);
-        *(u32 *)(out + 0x2c) = latched;
+        ((ComPacket *)out)->stageFlag = latched;
     } else {
         SubtaskStatusWork **outputSlots = SUBTASK_WORK;
         lobby = lobbyState;
@@ -639,7 +639,7 @@ void dialog_msg_check(s32 kind, s32 player) {
                 LOBBY_MSG = 0x84c;
                 lobbyState->messageDelayCount = 0;
             } else if (phase == 4) {
-                flag = lobbyState->colorOwner[(*(u32 *)((u8 *)screenFlags.work->status + player * 20) << 0x1c) >> 0x1e];
+                flag = lobbyState->colorOwner[screenFlags.work->status[player].playerColor];
                 if (flag != 0) {
                     s32 count = lobbyState->messageDelayCount;
                     if (count > 4) {
@@ -1197,7 +1197,7 @@ s32 update_confirm_wait(void) {
         subtask_dialogDelete();
         addOamUiObj(&screenFlags.work->oam[0], 0x10, &lobbyState->objects[5]);
     } else {
-        displink((*(u32 *)((u8 *)screenFlags.work->status + lobby->localPlayerIndex * 20) << 0x1c) >> 0x1e);
+        displink(screenFlags.work->status[lobby->localPlayerIndex].playerColor);
     }
     return 0;
 }

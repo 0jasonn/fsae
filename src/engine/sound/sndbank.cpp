@@ -16,14 +16,14 @@ extern "C" void SndTable_SetWord14(s32 index, u32 value);
 // SndBank_Detach: when data is not null, disables interrupts, exchanges the current archive pointer with data, and clears the table
 // entry at index when it belongs to obj. Then the pointer is restored and the interrupts too.
 void SndBank_Detach(void *obj, void *data, s32 index) {
-    u8 *saved;
+    SndArchive *saved;
     u32 irq;
 
     if (data == 0) {
         return;
     }
     irq = OS_DisableInterrupts();
-    saved = NNS_SndArcSetCurrent((u8 *)data);
+    saved = NNS_SndArcSetCurrent((SndArchive *)data);
     if ((u32)obj == SndTable_GetWord14(index)) {
         SndTable_SetWord14(index, 0);
     }

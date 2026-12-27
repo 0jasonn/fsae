@@ -89,8 +89,8 @@ void fileSelUIViewCtrl_initialize(FileSelUIViewCtrl *self) {
     initBgWithLoadVram(&self->screenResources->bg[2].info, 2, -1, -1, -1, zero);
     initScrWithLoad(&self->screenResources->bg[1].info, 1, 0x21);
     initScrWithLoad(&self->screenResources->bg[2].info, 2, 0x22);
-    self->bg1ScreenBuffer = EL_GetGlobalAdr(*(u32 *)(*(u8 **)(res + 0xb0) + 8), 4);
-    self->bg2ScreenBuffer = EL_GetGlobalAdr(*(u32 *)(*(u8 **)(res + 0xd0) + 8), 4);
+    self->bg1ScreenBuffer = EL_GetGlobalAdr(((ScreenResources *)res)->bg[1].info.scrChunk->szByte, 4);
+    self->bg2ScreenBuffer = EL_GetGlobalAdr(((ScreenResources *)res)->bg[2].info.scrChunk->szByte, 4);
     initScrWithLoad(&self->slotsA[1].info, 1, 0x80000005);
     initScrWithLoad(&self->slotsA[2].info, 2, 0x29);
     dispcnt = (u32 *)0x04001000;

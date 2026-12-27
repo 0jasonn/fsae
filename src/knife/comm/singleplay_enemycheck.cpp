@@ -33,10 +33,10 @@ BOOL Knife_Single_SinglePlay_UpdateEnemyCheck(void *self, SpWorkPair *pair) {
 
     if (special >= 2 && work->partnerState != 3) {
         if (special == 2) {
-            held = *(Entity **)((u8 *)pair->data0 + 0x18);
+            held = ((SpPlayerBlock *)pair->data0)->heldEntity;
             if (held != NULL && held->objKind == 3 && held->objId == 0xe) {
                 pair->moveMode = 1;
-                if ((pair->player1->heldObject & 2) && (other = *(Entity **)((u8 *)pair->data1 + 0x18)) != NULL &&
+                if ((pair->player1->heldObject & 2) && (other = ((SpPlayerBlock *)pair->data1)->heldEntity) != NULL &&
                     held->parent == other->parent) {
                     masks = singlePlayFacingKeyMasks;
                     dir = pair->entity0->animationState >> 1;

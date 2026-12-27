@@ -10,27 +10,27 @@ void SndTable_SetWord4(s32 index, s32 value);
 // Initialize the 32 slot table entries, and start every configured slot when a record is supplied.
 BOOL SndState_SetupPlayers(void *record) {
     s32 slot;
-    u8 *entry;
+    SndArchivePlayerInfo *entry;
     s32 i;
     s32 count;
 
     NNS_SndArcGetCurrent();
     slot = 0;
     do {
-        entry = SndState_LookupAt18(slot);
+        entry = (SndArchivePlayerInfo *)SndState_LookupAt18(slot);
         if (entry != 0) {
-            SndTable_SetHalf0(slot, entry[0]);
-            SndTable_SetWord4(slot, *(u16 *)(entry + 2));
-            if (*(u32 *)(entry + 4) != 0 && record != 0) {
-                count = entry[0];
+            SndTable_SetHalf0(slot, entry->seqMax);
+            SndTable_SetWord4(slot, entry->channelMask);
+            if (entry->heapSize != 0 && record != 0) {
+                count = entry->seqMax;
                 i = 0;
                 if (count > 0) {
                     do {
-                        if (SndSys_StartSlot(slot, record, *(u32 *)(entry + 4)) == 0) {
+                        if (SndSys_StartSlot(slot, record, entry->heapSize) == 0) {
                             return 0;
                         }
                         i++;
-                    } while (i < entry[0]);
+                    } while (i < entry->seqMax);
                 }
             }
         }

@@ -1,14 +1,17 @@
 #include "engine/functions.h"
 #include "global.h"
 #include "engine/record_init.h"
+#include "knife/message/knife_canvas.h"
 
-// Record_Init (provisional name): stores the two words a and b at +0 and +4, c at +8, the byte d at +0xc, the word f at +0x10
-// and the word e at +0x14.
+// Record_Init (provisional name): sets up a character canvas: buffer a, width b and height c in cells, d bits per pixel, the
+// drawing functions e and the parameter f of the cell layout.
 void Record_Init(u8 *self, u32 a, u32 b, u32 c, u32 d, u32 e, u32 f) {
-    *(u32 *)(self + 8) = c;
-    *(u8 *)(self + 0xc) = (u8)d;
-    *(u32 *)self = a;
-    *(u32 *)(self + 4) = b;
-    *(u32 *)(self + 0x14) = e;
-    *(u32 *)(self + 0x10) = f;
+    NNSG2dCharCanvas *canvas = (NNSG2dCharCanvas *)self;
+
+    canvas->height = c;
+    canvas->colorDepth = (u8)d;
+    canvas->pBits = (void *)a;
+    canvas->width = b;
+    canvas->operations = (const NNSG2dCharCanvasOps *)e;
+    canvas->rowStride = f;
 }

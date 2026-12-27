@@ -2,6 +2,7 @@
 #define ENGINE_SOUND_SNDHEAP_EXP_H
 
 #include "types.h"
+#include "engine/sound/sndlink.h"
 
 // Header of a block of the expandable heap: signature 'FR' (free) or 'UD' (used), the attribute halfword (group id,
 // alignment padding, allocation direction), size of the payload and the list links.
@@ -31,14 +32,29 @@ typedef struct ExpHeapInfo {
     u16 feature;
 } ExpHeapInfo;
 
+// Heap of any kind: the head (SndHeap_InitHead) and the bookkeeping of the expandable heap
 typedef struct ExpHeap {
     u32 signature;
-    u8 unk_04[0x18 - 0x04];
+    SndLink link;       // 0x04: in the child list of the heap that contains this one
+    SndList childList;  // 0x0c: heaps inside this one
     u8 *start;
     u8 *end;
     u32 attribute;
     ExpHeapInfo info;
 } ExpHeap;
+
+// Heap that hands out memory from both ends of its range (signature 'FRMH')
+typedef struct FrameHeap {
+    u32 signature;
+    SndLink link;
+    SndList childList;
+    u8 *start;     // 0x18
+    u8 *end;       // 0x1c
+    u32 attribute; // 0x20
+    u8 *low;       // 0x24: end of the memory taken from the start of the range
+    u8 *high;      // 0x28: begin of the memory taken from its end
+    u32 *states;   // 0x2c: chain of saved states
+} FrameHeap;
 
 extern "C" {
 // Range nodes (sndrange_nodes.cpp)

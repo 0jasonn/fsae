@@ -264,12 +264,12 @@ void sword_plsync(Entity *e, Entity *other) {
         }
     }
     idx = (other->frameIndex - 0x25) << 2;
-    ((s8 *)e->hitbox)[0] = sword_hitboxRects[idx];
-    ((s8 *)e->hitbox)[1] = sword_hitboxRects[idx + 1];
-    ((s8 *)e->hitbox)[6] = sword_hitboxRects[idx + 2];
-    ((s8 *)e->hitbox)[7] = sword_hitboxRects[idx + 3];
+    ((Hitbox *)e->hitbox)->offsetX = sword_hitboxRects[idx];
+    ((Hitbox *)e->hitbox)->offsetY = sword_hitboxRects[idx + 1];
+    ((Hitbox *)e->hitbox)->halfWidth = sword_hitboxRects[idx + 2];
+    ((Hitbox *)e->hitbox)->halfHeight = sword_hitboxRects[idx + 3];
     if (e->spriteSettings.flipX) {
-        ((s8 *)e->hitbox)[0] = -((s8 *)e->hitbox)[0];
+        ((Hitbox *)e->hitbox)->offsetX = -((Hitbox *)e->hitbox)->offsetX;
     }
 }
 

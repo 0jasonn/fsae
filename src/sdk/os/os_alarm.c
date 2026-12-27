@@ -92,18 +92,16 @@ void OSi_InsertAlarm(void *alarmArg, u64 fire) {
 // words, r3 as the handler, and the final argument from [sp+0x18], matching a
 // CW ABI u64 second parameter.
 void OS_SetAlarm(OsAlarm *alarm, u64 delay, void *callback, void *arg) {
-    u8 *bytes = (u8 *)alarm;
     u32 irq;
     u64 fire;
 
-    if (alarm == NULL || *(void **)bytes != NULL) {
+    if (alarm == NULL || alarm->handler != NULL) {
         OS_Terminate();
     }
     irq = OS_DisableInterrupts();
-    *(u32 *)(bytes + 0x1c) = 0;
-    *(u32 *)(bytes + 0x20) = 0;
-    *(void **)(bytes + 0) = callback;
-    *(void **)(bytes + 4) = arg;
+    alarm->period = 0;
+    alarm->handler = (void (*)(void *))callback;
+    alarm->argument = arg;
     fire = OS_GetTick() + delay;
     OSi_InsertAlarm(alarm, fire);
     OS_RestoreInterrupts(irq);

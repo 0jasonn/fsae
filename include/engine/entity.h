@@ -3,6 +3,18 @@
 
 #include "types.h"
 
+// Hitbox of an object (Entity.hitbox, 8 bytes; field names provisional)
+typedef struct Hitbox {
+    s8 offsetX;         // 0x00: center, from the position of the object
+    s8 offsetY;         // 0x01
+    u8 sideHalfWidth;   // 0x02: distance and half height of the wall check to the left and right (em28)
+    u8 sideHalfHeight;  // 0x03
+    u8 frontHalfWidth;  // 0x04: half width and distance of the wall check up and down
+    u8 frontHalfHeight; // 0x05
+    u8 halfWidth;       // 0x06
+    u8 halfHeight;      // 0x07
+} Hitbox;
+
 // 16.16 fixed point value whose integer half is also accessed on its own
 typedef union FixedPoint {
     s32 WORD;

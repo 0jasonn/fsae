@@ -11,7 +11,7 @@
 
 void OS_Sleep(u32 count) {
     OsAlarm alarm;
-    void *waiter;
+    OsThread *waiter;
     u64 ticks;
     u32 irq;
 
@@ -19,7 +19,7 @@ void OS_Sleep(u32 count) {
     waiter = *osThreadState.curHolder;
     irq = OS_DisableInterrupts();
     ticks = ((u64)count * 0x82ea) >> 6;
-    *(void **)((u8 *)waiter + 0xb0) = &alarm;
+    waiter->sleepAlarm = &alarm;
     OS_SetAlarm(&alarm, ticks, OSi_SleepAlarmCallback, &waiter);
     if (waiter != NULL) {
         do {

@@ -7,6 +7,15 @@
 
 // Wireless link work used by the MultiSio* functions (0x0216fb38, cleared as 0x1b8 bytes by MultiSioInit).
 // The pointers at 0x1c..0x2c point into the work itself. Field names are provisional.
+// What one player sends in a frame (0x1c bytes)
+typedef struct MultiSioPacket {
+    u8 frameCount;   // 0x00
+    u8 lostPlayers;  // 0x01: linked players nothing was received from
+    u16 checksum;    // 0x02: makes the sum of the first 12 halfwords -15
+    u8 packet[0x14]; // 0x04: first part of the ComPacket
+    u8 unk_18[4];
+} MultiSioPacket;
+
 typedef struct MultiSioWork {
     /* 00 */ u8 started;
     /* 01 */ u8 phase;

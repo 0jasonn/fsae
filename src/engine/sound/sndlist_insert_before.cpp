@@ -1,16 +1,13 @@
 #include "engine/sound/snd_seq.h"
+#include "engine/sound/sndlink.h"
 
 // Inserts node immediately before before, or appends it when before is null.
 extern "C" void SndList_InsertBefore(SndList *list, u8 *before, void *nodeArg) {
-    typedef struct Link {
-        u8 *previous;
-        u8 *next;
-    } Link;
     u8 *node = (u8 *)nodeArg;
     u16 stride;
-    Link *beforeLink;
-    Link *nodeLink;
-    Link *previousLink;
+    SndLink *beforeLink;
+    SndLink *nodeLink;
+    SndLink *previousLink;
 
     if (before == 0) {
         SndList_Append(list, node);
@@ -21,12 +18,12 @@ extern "C" void SndList_InsertBefore(SndList *list, u8 *before, void *nodeArg) {
         return;
     }
     stride = list->stride;
-    beforeLink = (Link *)(before + stride);
-    nodeLink = (Link *)(node + stride);
-    previousLink = (Link *)(beforeLink->previous + stride);
-    nodeLink->previous = beforeLink->previous;
+    beforeLink = (SndLink *)(before + stride);
+    nodeLink = (SndLink *)(node + stride);
+    previousLink = (SndLink *)(beforeLink->prev + stride);
+    nodeLink->prev = beforeLink->prev;
     nodeLink->next = before;
     previousLink->next = node;
-    *(u8 **)(before + list->stride) = node;
+    ((SndLink *)(before + list->stride))->prev = node;
     list->count++;
 }

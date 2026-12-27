@@ -105,8 +105,8 @@ BOOL Knife_Single_SinglePlay_WarpPartnerToTarget(void *self, PlayerData *player0
     }
     saved = *(EntityHead *)e1;
     ObjPosCopy(e0, (Entity *)&saved);
-    *(s16 *)((u8 *)&saved + 0x32) = x;
-    *(s16 *)((u8 *)&saved + 0x36) = y;
+    ((Entity *)&saved)->x.HALF.HI = x;
+    ((Entity *)&saved)->y.HALF.HI = y;
     if (player1->swimState == 0) {
         if (Knife_Single_SinglePlay_WarpAtariCheck(self, (Entity *)&saved)) {
             return FALSE;

@@ -34,15 +34,15 @@ void MultiSioSendDataSet(void *a) {
     packet->rupees = saveSlots[multiSioSelect.index].w18;
 
     if (KnifeApp_isWirelessMode(instance) == 0) {
-        ((u8 *)multiSioWork.bufA)[0] = multiSioWork.frameCount;
-        ((u8 *)multiSioWork.bufA)[1] = multiSioWork.linkedPlayers ^ multiSioWork.recvPlayers;
-        *(u16 *)((u8 *)multiSioWork.bufA + 2) = 0;
-        MIi_CpuCopy32(packet, (u8 *)multiSioWork.bufA + 4, 0x14);
+        ((MultiSioPacket *)multiSioWork.bufA)->frameCount = multiSioWork.frameCount;
+        ((MultiSioPacket *)multiSioWork.bufA)->lostPlayers = multiSioWork.linkedPlayers ^ multiSioWork.recvPlayers;
+        ((MultiSioPacket *)multiSioWork.bufA)->checksum = 0;
+        MIi_CpuCopy32(packet, &((MultiSioPacket *)multiSioWork.bufA)->packet, 0x14);
         sum = 0;
         for (i = 0; i < 12; i++) {
             sum += ((u16 *)multiSioWork.bufA)[i];
         }
-        ((u16 *)multiSioWork.bufA)[1] = (u16)(~sum - 14);
+        ((MultiSioPacket *)multiSioWork.bufA)->checksum = (u16)(~sum - 14);
         multiSioWork.sendFlag = 1;
         return;
     }

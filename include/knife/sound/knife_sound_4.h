@@ -31,7 +31,8 @@ public:
     void setStop(void);
     void setPause(s32 pause);
 
-    u8 unk_04[0x0a - 0x04];
+    s32 id;             // 0x04: number of the sound that plays (m4aSongNumLoadAndStart)
+    u8 unk_08[0x0a - 0x08];
     u16 mixVolume;      // 0x0a: volume << 8 (low byte of the volume argument)
     u8 unk_0c[0x0e - 0x0c];
     u8 volumeByte;      // 0x0e: volume argument of play

@@ -31,7 +31,7 @@ u32 RecordCursor_FindActiveCatch(RecordCursor *self, RangeLookup *lookup) {
                 u8 *base = (u8 *)context.cursor.base;
                 u32 off = offset;
                 record = base + off;
-                self->cached = *(u32 *)(record + 4);
+                self->cached = ((u32 *)record)[1];
                 self->object = *(u32 *)(base + off);
             }
             self->destructor = 0;

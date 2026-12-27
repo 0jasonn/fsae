@@ -3,6 +3,7 @@
 #include "ui/modeselui_view.h"
 #include "ui/modeselui.h"
 #include "engine/screen_globals.h"
+#include "ui/fileselui_view.h"
 
 // Functions in this file (plain names from the debug build, C linkage):
 //   modeSelUIView_viewWillApper (0x020a8ff0), modeSelUIView_leave (0x020a9048), modeSelUIView_moveIn and modeSelUIView_moveOut
@@ -71,7 +72,7 @@ s32 modeSelUIView_updateDisapper(void *selfPtr) {
                 fileSelUIObjects[labels[i * 2]].visible = 1;
                 fileSelUIObjects[labels[i * 2 + 1]].visible = 1;
             }
-            *((u8 *)self->base.parent + 0x43) = 1;
+            ((FileSelUIView *)self->base.parent)->needsRedraw = 1;
             basedUIView_pop_view(self->base.parent);
             knife_title_dialogDisp(0x834);
         }

@@ -5,12 +5,19 @@
 #include "engine/player.h"
 #include "knife/comm/single_play.h"
 
+// Data block of a player (0x70 bytes, data_0212caf0 and data_0212cb60; provisional name)
+typedef struct SpPlayerBlock {
+    u8 unk_00[0x18];
+    Entity *heldEntity; // 0x18: what the player is lifting or pulling
+    u8 unk_1c[0x70 - 0x1c];
+} SpPlayerBlock;
+
 // SinglePlay work pair (the local object the pause and warp code builds on the stack): the two player pointers, their
 // data pointers, entities and position differences.
 typedef struct SpWorkPair {
     PlayerData *player0;    // 0x00
     PlayerData *player1;    // 0x04
-    void *data0;            // 0x08: data_0212caf0 or data_0212cb60
+    void *data0;            // 0x08: data_0212caf0 or data_0212cb60 (SpPlayerBlock)
     void *data1;            // 0x0c
     Entity *entity0;        // 0x10: player0->entity
     Entity *entity1;        // 0x14: player1->entity

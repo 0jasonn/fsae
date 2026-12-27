@@ -16,10 +16,10 @@ void NNS_SndArcInitOnMemory(SndArchive *archive, void *image) {
     u32 i;
 
     MIi_CpuCopy32(image, archive, 0x30);
-    archive->data18 = SndArchive_Resolve(image, archive->offset18);
-    archive->block = (SndArchiveBlock *)SndArchive_Resolve(image, archive->offset20);
-    archive->data10 = SndArchive_Resolve(image, archive->offset10);
-    archive->loadBlockList = 0;
+    archive->info = (SndArchiveInfo *)SndArchive_Resolve(image, archive->infoOffset);
+    archive->block = (SndArchiveBlock *)SndArchive_Resolve(image, archive->fatOffset);
+    archive->symbol = SndArchive_Resolve(image, archive->symbolOffset);
+    archive->loadBlockSize = 0;
     for (i = 0; i < archive->block->count; i++) {
         SndArchiveEntry *entry = &archive->block->entries[i];
         void **data = &entry->data;
@@ -27,11 +27,11 @@ void NNS_SndArcInitOnMemory(SndArchive *archive, void *image) {
         *data = SndArchive_Resolve(image, ((SndArchiveEntry *)(data - 2))->offset);
     }
     archive->fileOpen = 0;
-    sndArcState.current = (u8 *)archive;
+    sndArcState.current = archive;
 }
 
-extern "C" u8 *NNS_SndArcSetCurrent(u8 *archive) {
-    u8 *previous = sndArcState.current;
+extern "C" SndArchive *NNS_SndArcSetCurrent(SndArchive *archive) {
+    SndArchive *previous = sndArcState.current;
     sndArcState.current = archive;
     return previous;
 }

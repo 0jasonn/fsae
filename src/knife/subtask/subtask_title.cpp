@@ -6,6 +6,7 @@
 #include "knife/subtask/subtask_title_api.h"
 #include "engine/screen_globals.h"
 #include "knife/app/knife_app.h"
+#include "knife/subtask/subtask_work.h"
 
 
 // subtask title and push start functions, 0x0209c6c0 to 0x0209c88c.
@@ -62,11 +63,11 @@ void subTask_title(void) {
 
 // subTask_push_start_init() (0x0209c79c)
 void subTask_push_start_init(void) {
-    u8 *work;
+    SubtaskPushStartWork *work;
     KnifeApp *app;
 
-    work = (u8 *)screenFlags.work;
-    *(s32 *)(work + 0x51c) = 0;
+    work = (SubtaskPushStartWork *)screenFlags.work;
+    work->phase = 0;
     subTask_init_vram(0);
     subTask_init_bg3(15, 16, 17);
     subTask_init_bg2(18, 19, 35);

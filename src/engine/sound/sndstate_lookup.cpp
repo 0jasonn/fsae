@@ -10,14 +10,14 @@
 
 // Provisional name. Look up an entry through the table at block offset 0x08.
 u8 *SndState_LookupAt08(s32 index) {
-    u8 *state;
+    SndArchive *archive;
     u8 *block;
     u8 *table;
     u32 offset;
 
-    state = sndArcState.current;
-    block = *(u8 **)(state + 0x98);
-    offset = *(u32 *)(block + 8);
+    archive = sndArcState.current;
+    block = (u8 *)archive->info;
+    offset = ((SndArchiveInfo *)block)->seqOffset;
     if (offset == 0) {
         table = NULL;
     } else {
@@ -29,11 +29,11 @@ u8 *SndState_LookupAt08(s32 index) {
     if (index < 0) {
         return NULL;
     }
-    if ((u32)index >= *(u32 *)table) {
+    if ((u32)index >= ((SndArchiveOffsetTable *)table)->count) {
         return NULL;
     }
-    offset = *(u32 *)(table + index * 4 + 4);
-    block = *(u8 **)(state + 0x98);
+    offset = ((SndArchiveOffsetTable *)table)->offsets[index];
+    block = (u8 *)archive->info;
     if (offset == 0) {
         block = NULL;
     } else {
@@ -44,14 +44,14 @@ u8 *SndState_LookupAt08(s32 index) {
 
 // SndState_LookupAt0c: lookup through the block table at +0xc.
 u8 *SndState_LookupAt0c(s32 index) {
-    u8 *state;
+    SndArchive *archive;
     u8 *table;
     u8 *block;
     u32 offset;
 
-    state = sndArcState.current;
-    table = *(u8 **)(state + 0x98);
-    offset = *(u32 *)(table + 0xc);
+    archive = sndArcState.current;
+    table = (u8 *)archive->info;
+    offset = ((SndArchiveInfo *)table)->seqArcOffset;
     if (offset == 0) {
         table = 0;
     } else {
@@ -63,11 +63,11 @@ u8 *SndState_LookupAt0c(s32 index) {
     if (index < 0) {
         return 0;
     }
-    if ((u32)index >= *(u32 *)table) {
+    if ((u32)index >= ((SndArchiveOffsetTable *)table)->count) {
         return 0;
     }
-    offset = *(u32 *)(table + index * 4 + 4);
-    block = *(u8 **)(state + 0x98);
+    offset = ((SndArchiveOffsetTable *)table)->offsets[index];
+    block = (u8 *)archive->info;
     if (offset == 0) {
         block = 0;
     } else {
@@ -78,14 +78,14 @@ u8 *SndState_LookupAt0c(s32 index) {
 
 // SndState_LookupAt10: lookup through the block table at +0x10.
 u8 *SndState_LookupAt10(s32 index) {
-    u8 *state;
+    SndArchive *archive;
     u8 *table;
     u8 *block;
     u32 offset;
 
-    state = sndArcState.current;
-    table = *(u8 **)(state + 0x98);
-    offset = *(u32 *)(table + 0x10);
+    archive = sndArcState.current;
+    table = (u8 *)archive->info;
+    offset = ((SndArchiveInfo *)table)->bankOffset;
     if (offset == 0) {
         table = 0;
     } else {
@@ -97,11 +97,11 @@ u8 *SndState_LookupAt10(s32 index) {
     if (index < 0) {
         return 0;
     }
-    if ((u32)index >= *(u32 *)table) {
+    if ((u32)index >= ((SndArchiveOffsetTable *)table)->count) {
         return 0;
     }
-    offset = *(u32 *)(table + index * 4 + 4);
-    block = *(u8 **)(state + 0x98);
+    offset = ((SndArchiveOffsetTable *)table)->offsets[index];
+    block = (u8 *)archive->info;
     if (offset == 0) {
         block = 0;
     } else {
@@ -112,14 +112,14 @@ u8 *SndState_LookupAt10(s32 index) {
 
 // SndState_LookupAt14: lookup through the block table at +0x14.
 u8 *SndState_LookupAt14(s32 index) {
-    u8 *state;
+    SndArchive *archive;
     u8 *table;
     u8 *block;
     u32 offset;
 
-    state = sndArcState.current;
-    table = *(u8 **)(state + 0x98);
-    offset = *(u32 *)(table + 0x14);
+    archive = sndArcState.current;
+    table = (u8 *)archive->info;
+    offset = ((SndArchiveInfo *)table)->waveArcOffset;
     if (offset == 0) {
         table = 0;
     } else {
@@ -131,11 +131,11 @@ u8 *SndState_LookupAt14(s32 index) {
     if (index < 0) {
         return 0;
     }
-    if ((u32)index >= *(u32 *)table) {
+    if ((u32)index >= ((SndArchiveOffsetTable *)table)->count) {
         return 0;
     }
-    offset = *(u32 *)(table + index * 4 + 4);
-    block = *(u8 **)(state + 0x98);
+    offset = ((SndArchiveOffsetTable *)table)->offsets[index];
+    block = (u8 *)archive->info;
     if (offset == 0) {
         block = 0;
     } else {
@@ -146,14 +146,14 @@ u8 *SndState_LookupAt14(s32 index) {
 
 // SndState_LookupAt18: lookup through the block table at +0x18.
 u8 *SndState_LookupAt18(s32 index) {
-    u8 *state;
+    SndArchive *archive;
     u8 *table;
     u8 *block;
     u32 offset;
 
-    state = sndArcState.current;
-    table = *(u8 **)(state + 0x98);
-    offset = *(u32 *)(table + 0x18);
+    archive = sndArcState.current;
+    table = (u8 *)archive->info;
+    offset = ((SndArchiveInfo *)table)->playerOffset;
     if (offset == 0) {
         table = 0;
     } else {
@@ -165,11 +165,11 @@ u8 *SndState_LookupAt18(s32 index) {
     if (index < 0) {
         return 0;
     }
-    if ((u32)index >= *(u32 *)table) {
+    if ((u32)index >= ((SndArchiveOffsetTable *)table)->count) {
         return 0;
     }
-    offset = *(u32 *)(table + index * 4 + 4);
-    block = *(u8 **)(state + 0x98);
+    offset = ((SndArchiveOffsetTable *)table)->offsets[index];
+    block = (u8 *)archive->info;
     if (offset == 0) {
         block = 0;
     } else {
@@ -181,14 +181,14 @@ u8 *SndState_LookupAt18(s32 index) {
 // SndState_LookupAt1c: lookup through the block table at +0x1c.
 extern "C" u8 *SndState_LookupAt1c(s32 index);
 u8 *SndState_LookupAt1c(s32 index) {
-    u8 *state;
+    SndArchive *archive;
     u8 *table;
     u8 *block;
     u32 offset;
 
-    state = sndArcState.current;
-    table = *(u8 **)(state + 0x98);
-    offset = *(u32 *)(table + 0x1c);
+    archive = sndArcState.current;
+    table = (u8 *)archive->info;
+    offset = ((SndArchiveInfo *)table)->groupOffset;
     if (offset == 0) {
         table = 0;
     } else {
@@ -200,11 +200,11 @@ u8 *SndState_LookupAt1c(s32 index) {
     if (index < 0) {
         return 0;
     }
-    if ((u32)index >= *(u32 *)table) {
+    if ((u32)index >= ((SndArchiveOffsetTable *)table)->count) {
         return 0;
     }
-    offset = *(u32 *)(table + index * 4 + 4);
-    block = *(u8 **)(state + 0x98);
+    offset = ((SndArchiveOffsetTable *)table)->offsets[index];
+    block = (u8 *)archive->info;
     if (offset == 0) {
         block = 0;
     } else {

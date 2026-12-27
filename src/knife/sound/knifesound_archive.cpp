@@ -51,10 +51,10 @@ void knifeSoundNop1(void *self) {
 
 // 0x0208bd00: makes the archive at +4 the current one unless it already is
 void Knife_Sound_Archive_apply(void *self) {
-    if (NNS_SndArcGetCurrent() == ((u8 *)self + 4)) {
+    if (NNS_SndArcGetCurrent() == &((KnifeSoundMemoryArchive *)self)->archive) {
         return;
     }
-    NNS_SndArcSetCurrent((u8 *)self + 4);
+    NNS_SndArcSetCurrent(&((KnifeSoundMemoryArchive *)self)->archive);
 }
 
 // 0x0208bd24: passes the first word of the second argument to SndState_SetupPlayers (tail call)
@@ -72,11 +72,11 @@ void *Knife_Sound_ArchivePlayer_startSequenceArchive(void *self, s32 a, s32 b, s
 
     handle = Knife_Sound_System_createHandle();
     if (handle != NULL) {
-        if (SndState_StartEntryEx((u8 *)Knife_Sound_SequenceHandle_getPlayerField(handle), a, b, c, (void *)d, e) == 0) {
+        if (SndState_StartEntryEx((u8 *)Knife_Sound_SequenceHandle_getPlayerField(handle), a, b, c, d, e) == 0) {
             Knife_Sound_System_releaseHandle(handle);
             return NULL;
         }
-        *(s32 *)((u8 *)handle + 4) = e;
+        ((KnifeSoundSequenceHandle *)handle)->id = e;
     }
     return handle;
 }
@@ -91,7 +91,7 @@ void *Knife_Sound_ArchivePlayer_startSequence(void *self, s32 a, s32 b) {
             Knife_Sound_System_releaseHandle(handle);
             return NULL;
         }
-        *(s32 *)((u8 *)handle + 4) = b;
+        ((KnifeSoundSequenceHandle *)handle)->id = b;
     }
     return handle;
 }

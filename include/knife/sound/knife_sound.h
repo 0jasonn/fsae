@@ -3,6 +3,7 @@
 
 #include "types.h"
 #include "sdk/runtime/cxx_exception.h"
+#include "engine/sound/sndarchive_api.h"
 
 // Knife::Sound slot type (Knife::Sound::SequenceHandle, 0x1c bytes). Polymorphic: its vtable (Knife_Sound_SequenceHandle_vtable) is
 // slot 0/1 dtor, slot 2 isValid, slots 3-6 forward to the sequence player at +0x18. Only the call sites are
@@ -40,7 +41,7 @@ typedef struct KnifeSoundWaveHandle {
 // Knife::Sound::MemoryArchive: the vtable pointer is the first word, Knife_Sound_MemoryArchive_vtable is its vtable
 typedef struct KnifeSoundMemoryArchive {
     /* 00 */ void *vtbl;
-    /* 04 */ u8 unk_04[0x10];
+    /* 04 */ SndArchive archive;
 } KnifeSoundMemoryArchive;
 
 extern "C" {

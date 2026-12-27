@@ -74,7 +74,7 @@ void WmReceiveFifo(u32 tag, u32 data, s32 err) {
             if (work->portCallbackTable[recv->port] != NULL) {
                 recv->sharing = (WmDataSharing *)work->portCallbackArgument[recv->port];
                 recv->connectedAids = work->connectedAids;
-                DC_InvalidateRange(recv->recvBuf, ((u16 *)work->status)[0x72 / 2]);
+                DC_InvalidateRange(recv->recvBuf, work->status->mpRecvBufSize);
                 work->portCallbackTable[recv->port](recv);
             }
         } else if (cb->apiid == 0x81) {
@@ -87,7 +87,7 @@ void WmReceiveFifo(u32 tag, u32 data, s32 err) {
     } else {
         if (cb->apiid == 0xe) {
             if ((cb->state == 0xb || cb->state == 0xc) && cb->errcode == 0) {
-                DC_InvalidateRange(cb->recvBuf, ((u16 *)work->status)[0x72 / 2]);
+                DC_InvalidateRange(cb->recvBuf, work->status->mpRecvBufSize);
             }
         }
         if (((cb->apiid == 4 || cb->apiid == 2) && cb->errcode == 0) || ((cb->apiid == 3 || cb->apiid == 0) && cb->errcode != 0)) {

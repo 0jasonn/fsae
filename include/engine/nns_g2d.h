@@ -51,6 +51,13 @@ typedef struct NNSG2dScreenData {
     u32 rawData[1];   // 0x0c
 } NNSG2dScreenData;
 
+// Which palettes a compressed palette file holds
+typedef struct NNSG2dPaletteCompressInfo {
+    u16 numPalette;      // 0x00
+    u16 pad_02;
+    u16 *pPlttIdxTable;  // 0x04: palette number of each piece
+} NNSG2dPaletteCompressInfo;
+
 // Where a character image lies in the VRAM of each engine (index: 0 texture, 1 main OBJ, 2 sub OBJ; -1 when not loaded)
 // and its attributes
 typedef struct NNSG2dImageProxy {

@@ -59,10 +59,10 @@ void *Knife_Sound_WaveHandle_dtor_WaveHandle_0904f4(void *self) {
     return self;
 }
 
-// Knife::Sound::WaveHandle::setFlagByte (0x02090510): stores the flag byte at +0x1e
+// Knife::Sound::WaveHandle::setFlagByte (0x02090510): sets the kind of sound player that play reserves
 extern "C" void Knife_Sound_WaveHandle_setFlagByte(void *handle, s32 flag);
 void Knife_Sound_WaveHandle_setFlagByte(void *handle, s32 flag) {
-    ((u8 *)handle)[0x1e] = flag;
+    ((Knife::Sound::WaveHandle *)handle)->playerType = flag;
 }
 
 namespace Knife {

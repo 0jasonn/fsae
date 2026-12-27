@@ -2,6 +2,7 @@
 #include "global.h"
 #include "knife/subtask/subtask.h"
 #include "engine/screen_globals.h"
+#include "knife/subtask/subtask_work.h"
 
 // Subtask wallpaper end and transfer queue entries, 0x0209d9cc to 0x0209da9c.
 
@@ -23,12 +24,10 @@ void subTask_wall_paper_end(void) {
     eff_fade_out_init(0x1000);
 }
 
-// subTask_wallpaper_request (0x0209da28): bumps the frame counter at +0x52c of the object in screenFlags + 0x10c
+// subTask_wallpaper_request (0x0209da28): bumps the frame counter of the work block
 // and redraws the status wallpaper with mode 2.
 void subTask_wallpaper_request(void) {
-    u8 *state = (u8 *)screenFlags.work;
-
-    *(u32 *)(state + 0x52c) += 1;
+    screenFlags.work->frameCount += 1;
     subtask_draw_status_wallpaper(0, 2);
 }
 

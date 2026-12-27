@@ -39,5 +39,5 @@ u32 OS_EnableScheduler(void) {
 }
 
 void OS_SetThreadDestructor(void *obj, u32 value) {
-    *(u32 *)((u8 *)obj + 0xb4) = value;
+    ((OsThread *)obj)->exitHook = (void (*)(u32))value;
 }

@@ -46,14 +46,16 @@ void SndHeap_Free(u32 *heap, u8 *block) {
     ExpHeap_FreeRegion(&((ExpHeap *)heap)->info, &bounds);
 }
 
-// Initialises a region through SndHeap_InitHead (tag 'HMRF'), then copies the bounds at +0x18 and +0x1c into the words at
-// +0x24 and +0x28 and clears the word at +0x2c. Returns the heap.
+// Initialises a region through SndHeap_InitHead (tag 'HMRF'), then sets both ends of the free memory
+// to the bounds of the range. Returns the heap.
 void *SndHeap_InitRegion(u32 *heap, u32 a, u16 b) {
-    SndHeap_InitHead(heap, 0x46524d48, (u8 *)heap + 0x30, (void *)a, b);
-    heap[9] = heap[6];
-    heap[10] = heap[7];
-    heap[11] = 0;
-    return heap;
+    FrameHeap *frame = (FrameHeap *)heap;
+
+    SndHeap_InitHead(frame, 0x46524d48, frame + 1, (void *)a, b);
+    frame->low = frame->start;
+    frame->high = frame->end;
+    frame->states = NULL;
+    return frame;
 }
 
 // Takes size bytes from the low end of the heap at alignment align. Returns the block start, or 0 when it does not fit.

@@ -10,7 +10,7 @@ extern const u8 datalinkMagic[]; // magic of a datalink block
 
 // Datalink::verify(void const*, unsigned long) (0x020a6278): checks the magic, the version, the size, the item count and the CRC
 BOOL Datalink::verify(const void *data, u32 size) {
-    const u8 *block = (const u8 *)data;
+    const DatalinkHeader *block = (const DatalinkHeader *)data;
 
     if (block == NULL) {
         return FALSE;
@@ -18,16 +18,16 @@ BOOL Datalink::verify(const void *data, u32 size) {
     if (Mem_Compare(block, datalinkMagic, 4) != 0) {
         return FALSE;
     }
-    if (block[4] != 1) {
+    if (block->version[0] != 1) {
         return FALSE;
     }
-    if (block[5] != 1) {
+    if (block->version[1] != 1) {
         return FALSE;
     }
-    if (*(u32 *)(block + 8) != size) {
+    if (block->size != size) {
         return FALSE;
     }
-    return *(u16 *)(block + 0xc) == crc(block + 0x10 + (*(u16 *)(block + 6) << 3), size - 0x10 - (*(u16 *)(block + 6) << 3));
+    return block->crc == crc((const u8 *)(block + 1) + (block->entryCount << 3), size - 0x10 - (block->entryCount << 3));
 }
 
 // Datalink::crc(void const*, unsigned long) (0x020a6304): CRC-16 (reflected polynomial 0x8408), inverted at the end
@@ -86,7 +86,7 @@ BOOL DatalinkReader::initialize(const void *data, u32 size) {
         return FALSE;
     }
     block = data;
-    table = (u32 *)((u8 *)data + 0x10);
+    table = (DatalinkEntry *)((DatalinkHeader *)data + 1);
     blockSize = size;
     initialized = 1;
     return TRUE;
@@ -105,7 +105,7 @@ const void *DatalinkReader::getDataBuffer(s32 index) const {
     if (initialized == 0) {
         Engine_AssertFail(data_02124a88, data_02124a94, data_02124a71, 0x67);
     }
-    return (u8 *)table + *(u32 *)((u8 *)table + index * 8);
+    return (u8 *)table + table[index].offset;
 }
 
 // DatalinkReader::getDataSize(long) const (0x020a6438): the size of the entry
@@ -113,5 +113,5 @@ s32 DatalinkReader::getDataSize(s32 index) const {
     if (initialized == 0) {
         Engine_AssertFail(data_02124aa8, data_02124ab4, data_02124a65, 0x6f);
     }
-    return *(s32 *)((u8 *)table + index * 8 + 4);
+    return table[index].size;
 }

@@ -127,16 +127,14 @@ extern u8 subtaskPlayerColors[];
 
 // Write attr0 and attr1 together, followed by the tile, priority and palette in attr2.
 BOOL subtask_draw_oam(s32 x, s32 y, s32 charNo, s32 palette, GXOamShape shape, GXOamAttr *attr) {
-    u8 *out = (u8 *)attr;
-    *(u32 *)out = (u32)shape | ((u32)y & 0xff) | (((u32)x << 23) >> 7);
-    *(u16 *)(out + 4) = (u16)(charNo | 0x400 | ((u32)palette << 12));
+    attr->attr01 = (u32)shape | ((u32)y & 0xff) | (((u32)x << 23) >> 7);
+    attr->attr2 = (u16)(charNo | 0x400 | ((u32)palette << 12));
     return TRUE;
 }
 
 BOOL subtask_draw_oam_eff(s32 x, s32 y, s32 charNo, s32 palette, GXOamShape shape, GXOamAttr *attr, GXOamEffect effect) {
-    u8 *out = (u8 *)attr;
-    *(u32 *)out = (u32)shape | ((u32)y & 0xff) | (((u32)x << 23) >> 7) | (u32)effect;
-    *(u16 *)(out + 4) = (u16)(charNo | 0x400 | ((u32)palette << 12));
+    attr->attr01 = (u32)shape | ((u32)y & 0xff) | (((u32)x << 23) >> 7) | (u32)effect;
+    attr->attr2 = (u16)(charNo | 0x400 | ((u32)palette << 12));
     return TRUE;
 }
 

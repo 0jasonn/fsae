@@ -14,8 +14,8 @@ u32 SndState_GetBlockWord(void) {
     u8 *word;
     u32 offset;
 
-    block = *(u8 **)(sndArcState.current + 0x98);
-    offset = *(u32 *)(block + 8);
+    block = (u8 *)sndArcState.current->info;
+    offset = ((SndArchiveInfo *)block)->seqOffset;
     if (offset == 0) {
         word = 0;
     } else {
@@ -45,14 +45,13 @@ s32 SndState_GetEntryCount(s32 index) {
     return SndList_GetEntryCount((void *)value);
 }
 
-// SndTable_GetWord10: reads the word at +0x10 of entry index of the table at state+0x90 (0 when index is out of range).
+// SndTable_GetWord10: the size of file index of the archive (0 when index is out of range).
 extern "C" u32 SndTable_GetWord10(u32 index);
 u32 SndTable_GetWord10(u32 index) {
-    u8 *table;
+    SndArchiveBlock *fat = sndArcState.current->block;
 
-    table = *(u8 **)(sndArcState.current + 0x90);
-    if (index >= *(u32 *)(table + 8)) {
+    if (index >= fat->count) {
         return 0;
     }
-    return *(u32 *)(table + index * 16 + 0x10);
+    return fat->entries[index].size;
 }

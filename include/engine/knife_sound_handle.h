@@ -15,7 +15,7 @@ public:
     virtual void stopSlot(void);          // slot 5
     virtual void pauseSlot(s32 resume);   // slot 6
 
-    u8 unk_04[4];
+    s32 id;             // 0x04: number of the sound that plays
     u16 fadeFrames;     // 0x08: frames left in the volume fade
     s16 volume;         // 0x0a: current volume, 8.8
     s16 volumeStep;     // 0x0c: volume added every frame of the fade

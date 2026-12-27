@@ -41,12 +41,10 @@ void *Knife_Comm_WirelessManager_getInstance(void) {
 BOOL Knife_Comm_WirelessManager_init(void *self, void *allocatorPtr, u32 dmaNo) {
     WirelessManagerWork *wm;
     WirelessAllocatorIface *allocator;
-    u8 *base;
     s32 i;
 
     wm = (WirelessManagerWork *)self;
     allocator = (WirelessAllocatorIface *)allocatorPtr;
-    base = (u8 *)self;
     if (allocator == NULL) {
         return 0;
     }
@@ -71,42 +69,42 @@ BOOL Knife_Comm_WirelessManager_init(void *self, void *allocatorPtr, u32 dmaNo) 
         return 0;
     }
     wm->allocator = allocator;
-    MI_CpuFill8(base + 0x20, 0, 0x70);
-    MI_CpuFill8(base + 0x90, 0, 0x10);
-    MI_CpuFill8(base + 0x1a0, 0, 0x40);
-    MI_CpuFill8(base + 0x1e0, 0, 0x820);
-    MI_CpuFill8(base + 0xa00, 0, 0xc0);
-    MI_CpuFill8(base + 0xac0, 0, 0x200);
-    MI_CpuFill8(base + 0xa0, 0, 0x100);
+    MI_CpuFill8(&wm->gameInfo, 0, 0x70);
+    MI_CpuFill8(&wm->userInfo[0x68], 0, 0x10);
+    MI_CpuFill8(&wm->parentParam, 0, 0x40);
+    MI_CpuFill8(&wm->dataSharing, 0, 0x820);
+    MI_CpuFill8(&wm->bssDesc, 0, 0xc0);
+    MI_CpuFill8(&wm->recvData, 0, 0x200);
+    MI_CpuFill8(&wm->sendAids, 0, 0x100);
     MI_CpuFill8(wm->scanBuffer, 0, 0x400);
-    MI_CpuFill8(base + 0xcc0, 0, 0x44);
-    MI_CpuFill8(base + 0x1c5c, 0, 0x40);
-    base[0x1cb8] = 1;
-    base[0x1ccc] = 1;
-    *(s32 *)(base + 0x1ca8) = 0;
-    *(s32 *)(base + 0x1cac) = 0;
-    *(s32 *)(base + 0x1cb0) = 0;
-    *(s32 *)(base + 0x1cb4) = 0;
-    base[0x1cb9] = 0;
-    *(s32 *)(base + 0x1cbc) = 0;
-    *(s32 *)(base + 0x1cc4) = 0;
-    *(s32 *)(base + 0x1cc8) = 0;
-    *(s32 *)(base + 0x1cd4) = 0;
-    *(s32 *)(base + 0x1cd8) = 0;
-    base[0x1cdc] = 0;
-    base[0x1cdd] = 0;
-    *(s32 *)(base + 0x1ce4) = 0;
-    *(s32 *)(base + 0x1ce8) = 0;
-    *(s32 *)(base + 0x1cc0) = 100;
-    *(u16 *)(base + 0x1cce) = 0;
-    *(u16 *)(base + 0x1cd0) = 0;
-    *(u16 *)(base + 0x1cde) = 0;
-    *(u16 *)(base + 0x1ce0) = 0;
+    MI_CpuFill8(&wm->scanParam, 0, 0x44);
+    MI_CpuFill8(wm->sharedData, 0, 0x40);
+    wm->scanMode = 1;
+    wm->entryFlag = 1;
+    wm->recvBuf = NULL;
+    wm->sendBuf = NULL;
+    wm->recvSize = 0;
+    wm->sendSize = 0;
+    wm->endScanRequest = 0;
+    wm->channel = 0;
+    wm->state = 0;
+    wm->maxLevel = 0;
+    wm->childDataSize = 0;
+    wm->stateStep = 0;
+    wm->callPending = 0;
+    wm->noDataFlag = 0;
+    wm->connectPhase = 0;
+    wm->unk_1ce8 = 0;
+    wm->lowestBusyLevel = 100;
+    wm->channelMask = 0;
+    wm->tgid = 0;
+    wm->connectedAids = 0;
+    wm->receivedAidMask = 0;
     for (i = 0; i < 16; i++) {
-        ((Knife::Comm::ParentInfo *)(base + 0xd04 + i * 0xd0))->cleanup();
+        wm->parents[i].cleanup();
     }
     for (i = 0; i < 15; i++) {
-        Knife_Comm_ChildInfo_cleanup(base + 0x1a04 + i * 0x28);
+        Knife_Comm_ChildInfo_cleanup(&wm->children[i]);
     }
     return 1;
 }

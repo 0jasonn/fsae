@@ -48,9 +48,9 @@ void BgExtPalette_Load(s32 screen, u8 *palette, u8 *table) {
             size = 0;
             break;
         }
-        count = *(u16 *)table;
+        count = ((const NNSG2dPaletteCompressInfo *)table)->numPalette;
         for (i = 0; i < count; i++) {
-            id = (*(u16 **)(table + 4))[i];
+            id = ((const NNSG2dPaletteCompressInfo *)table)->pPlttIdxTable[i];
             data = (const u8 *)pltData->pRawData;
             begin();
             load((void *)(data + size * i), offset + size * id, size);

@@ -8,23 +8,19 @@ void *SndHeap_InitLinear(void *base, u32 size, s32 flags);
 void Menu_ForwardC28b0(void *heap);
 }
 
-// SndTable_GetWord14: the word at +0x14 of entry index of the table at state+0x90 (0 when index is out of range).
+// SndTable_GetWord14: the address of file index of the archive (0 when it is not loaded or index is out of range).
 extern "C" u32 SndTable_GetWord14(s32 index);
 u32 SndTable_GetWord14(s32 index) {
-    u8 *table;
+    SndArchiveBlock *fat = sndArcState.current->block;
 
-    table = *(u8 **)(sndArcState.current + 0x90);
-    if ((u32)index >= *(u32 *)(table + 8)) {
+    if ((u32)index >= fat->count) {
         return 0;
     }
-    return *(u32 *)(table + index * 16 + 0x14);
+    return (u32)fat->entries[index].data;
 }
 
-// SndTable_SetWord14: sets the word at +0x14 of entry index of the table at state+0x90 (no range check).
+// SndTable_SetWord14: sets the address of file index of the archive (no range check).
 extern "C" void SndTable_SetWord14(s32 index, u32 value);
 void SndTable_SetWord14(s32 index, u32 value) {
-    u8 *table;
-
-    table = *(u8 **)(sndArcState.current + 0x90);
-    *(u32 *)(table + index * 16 + 0x14) = value;
+    sndArcState.current->block->entries[index].data = (void *)value;
 }

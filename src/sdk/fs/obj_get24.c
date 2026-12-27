@@ -1,8 +1,9 @@
 #include "global.h"
 #include "types.h"
 #include "sdk/fs/obj_get24_api.h"
+#include "sdk/fs/fs_file.h"
 
-// Returns the word at +0x24 of the object.
+// Returns the offset of the open file in its archive.
 u32 FS_GetFileImageTop(void *obj) {
-    return *(u32 *)((u8 *)obj + 0x24);
+    return ((FSFile *)obj)->property.top;
 }

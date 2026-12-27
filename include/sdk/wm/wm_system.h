@@ -14,13 +14,19 @@ typedef struct WmStatusBlock {
     u8 unk_10[0x2c];     // 0x010
     u16 mpMaxSendSize;   // 0x03c
     u16 mpMaxRecvSize;   // 0x03e
-    u8 unk_40[0x3c];     // 0x040
+    u8 unk_40[0x72 - 0x40];
+    u16 mpRecvBufSize;   // 0x072: bytes of a received block to invalidate (WmReceiveFifo)
+    u8 unk_74[0x7c - 0x74];
     void *mpSendBuf;     // 0x07c: data being sent (WM_SetMPDataToPortEx refuses it again)
     u8 unk_80[0x86 - 0x80];
     u16 unk_86;          // 0x086: invalidated before sending (child)
-    u8 unk_88[0x34];     // 0x088
+    u8 unk_88[0x9c - 0x88];
+    u16 unk_9c;          // 0x09c: 0: WMi_StartMP checks the buffer sizes
+    u8 unk_9e[0xbc - 0x9e];
     u16 linkLevel;       // 0x0bc: signal strength level of the current link
-    u8 unk_be[0x3a];     // 0x0be
+    u8 unk_be[0xc6 - 0xbe];
+    u16 unk_c6;          // 0x0c6: 1 when a child may start MP
+    u8 unk_c8[0xf8 - 0xc8];
     u16 maxEntry;        // 0x0f8: maximum number of children of the parent parameters
     u8 unk_fa[0x182 - 0xfa];
     u16 mpReadyBitmap;   // 0x182: child: nonzero once the parent's MP is ready (name is a guess)

@@ -233,35 +233,35 @@ void dushInit(Entity *e, Entity *target) {
 // bgcheck (0x02041498): 1 when both probe points on the leading edge of the hitbox, for the given direction
 // (direction >> 3 selects up, right, down or left), are free of walls.
 int bgcheck(Entity *e, u8 direction) {
-    const u8 *box;
+    const Hitbox *box;
     u16 x1;
     u16 y1;
     u16 x2;
     u16 y2;
     switch (direction >> 3) {
         case 0:
-            box = (const u8 *)e->hitbox;
-            x1 = e->x.HALF.HI + box[4];
-            x2 = e->x.HALF.HI - box[4];
-            y1 = y2 = e->y.HALF.HI - box[5];
+            box = (const Hitbox *)e->hitbox;
+            x1 = e->x.HALF.HI + box->frontHalfWidth;
+            x2 = e->x.HALF.HI - box->frontHalfWidth;
+            y1 = y2 = e->y.HALF.HI - box->frontHalfHeight;
             break;
         case 1:
-            box = (const u8 *)e->hitbox;
-            x1 = x2 = e->x.HALF.HI + box[2];
-            y1 = e->y.HALF.HI - box[3];
-            y2 = e->y.HALF.HI + box[3];
+            box = (const Hitbox *)e->hitbox;
+            x1 = x2 = e->x.HALF.HI + box->sideHalfWidth;
+            y1 = e->y.HALF.HI - box->sideHalfHeight;
+            y2 = e->y.HALF.HI + box->sideHalfHeight;
             break;
         case 2:
-            box = (const u8 *)e->hitbox;
-            x1 = e->x.HALF.HI + box[4];
-            x2 = e->x.HALF.HI - box[4];
-            y1 = y2 = e->y.HALF.HI + box[5];
+            box = (const Hitbox *)e->hitbox;
+            x1 = e->x.HALF.HI + box->frontHalfWidth;
+            x2 = e->x.HALF.HI - box->frontHalfWidth;
+            y1 = y2 = e->y.HALF.HI + box->frontHalfHeight;
             break;
         case 3:
-            box = (const u8 *)e->hitbox;
-            x1 = x2 = e->x.HALF.HI - box[2];
-            y1 = e->y.HALF.HI - box[3];
-            y2 = e->y.HALF.HI + box[3];
+            box = (const Hitbox *)e->hitbox;
+            x1 = x2 = e->x.HALF.HI - box->sideHalfWidth;
+            y1 = e->y.HALF.HI - box->sideHalfHeight;
+            y2 = e->y.HALF.HI + box->sideHalfHeight;
             break;
     }
     if (GetCollisionData(((x1 - mapState.originX) >> 4) | (((y1 - mapState.originY) >> 4) << 6), e->layer) != 0 ||

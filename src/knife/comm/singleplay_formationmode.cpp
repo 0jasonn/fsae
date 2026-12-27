@@ -58,7 +58,7 @@ BOOL Knife_Single_SinglePlay_UpdateFormationMode(void *self, SpWorkPair *pair) {
             ((pair->player0->heldObject & 1) &&
              (pair->heldKeys & data_020ddab4[((pair->entity0->animationState >> 1) + 2) & 3])) ||
             ((pair->player0->heldObject & 2) && pair->entity0->frame != 0 &&
-             (held = *(Entity **)((u8 *)pair->data0 + 0x18)) != NULL &&
+             (held = ((SpPlayerBlock *)pair->data0)->heldEntity) != NULL &&
              ((held->objKind == 3 && held->objId == 0x2c) || (held->objKind == 6 && held->objId == 0x40)))) {
             idx8 = ((pair->entity0->animationState >> 1) + 2) & 3;
             pair->targetX = pair->entity0->x.HALF.HI + data_020ddaf4[idx8 * 2];

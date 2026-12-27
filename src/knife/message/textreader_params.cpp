@@ -26,7 +26,7 @@ extern "C" void Knife_Message_TextReader_readParams(void *self, s32 format, Knif
         Knife_Message_TextReader_readParam_Str(self, &params[2].text);
         break;
     default:
-        ((u8 *)self)[5] = 1;
+        ((KnifeTextReader *)self)->error = 1;
         break;
     }
 }

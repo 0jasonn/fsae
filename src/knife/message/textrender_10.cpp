@@ -72,7 +72,7 @@ BOOL TextRenderer::initialize(u32 size) {
     }
     poolSize = size;
     app = KnifeApp_getInstance();
-    if (Knife_Message_TextTokenizer_initialize(&tokenizer, *(void **)((u8 *)app + 0x30), *(u32 *)((u8 *)app + 0x40), pool, poolSize) != 0) {
+    if (Knife_Message_TextTokenizer_initialize(&tokenizer, ((KnifeApp *)app)->messageData, ((KnifeApp *)app)->messageDataSize, pool, poolSize) != 0) {
         initialized = 1;
         return TRUE;
     }

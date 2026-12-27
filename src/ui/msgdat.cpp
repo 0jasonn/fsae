@@ -5,12 +5,18 @@
 // Functions in this file (original names from the debug build):
 //   Knife_MsgReadPtrFromID
 
+typedef struct MsgDatRead {
+    u8 read;   // 0x00
+    u8 unk_01;
+    u16 msgId; // 0x02
+} MsgDatRead;
+
 // Marks the message data block as read for the given id; always returns 1
 void *Knife_MsgReadPtrFromID(void *dat, u16 id) {
-    u8 *block;
+    MsgDatRead *block;
 
-    block = (u8 *)dat;
-    *(u16 *)(block + 2) = id;
-    block[0] = 1;
+    block = (MsgDatRead *)dat;
+    block->msgId = id;
+    block->read = 1;
     return (void *)1;
 }

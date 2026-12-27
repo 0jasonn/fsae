@@ -224,7 +224,7 @@ int KnifeApp_isWirelessMode(void *a) {
     if (wirelessShutdownPending[0] != 0) {
         return 1;
     }
-    if (*(u32 *)(manager + 0x1c9c) != 0) {
+    if (((WirelessManagerWork *)manager)->allocator != NULL) {
         return ((Knife::Comm::WirelessManager *)(manager))->getState() != 0;
     }
     return 0;

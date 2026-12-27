@@ -48,9 +48,9 @@ void BgPalette_Load(s32 screen, u8 *palette, u8 *table) {
             size = 0;
             break;
         }
-        count = *(u16 *)table;
+        count = ((const NNSG2dPaletteCompressInfo *)table)->numPalette;
         for (i = 0; i < count; i++) {
-            id = (*(u16 **)(table + 4))[i];
+            id = ((const NNSG2dPaletteCompressInfo *)table)->pPlttIdxTable[i];
             srcOffset = size * i;
             dstOffset = size * id;
             CopyPalette((const u8 *)pltData->pRawData + srcOffset, (u8 *)base + dstOffset, size);
@@ -99,9 +99,9 @@ static inline BOOL IsBgExtPlttEnabled(s32 screen) {
 // BgPalette_LoadAuto (provisional name): uses the extended palette according to DISPCNT bit 30 of the screen when the
 // screen data has format 0 (+6) and color mode 1 (+4); otherwise when the palette kind is not 3 and the format is not 1.
 void BgPalette_LoadAuto(s32 screen, u8 *palette, u8 *flagTable, u8 *loadTable) {
-    if (*(u16 *)(flagTable + 6) == 0 && *(u16 *)(flagTable + 4) == 1) {
+    if (((const NNSG2dScreenData *)flagTable)->screenFormat == 0 && ((const NNSG2dScreenData *)flagTable)->colorMode == 1) {
         BgPalette_LoadSelect(screen, IsBgExtPlttEnabled(screen), palette, loadTable);
     } else {
-        BgPalette_LoadSelect(screen, *(s32 *)palette != 3 && *(u16 *)(flagTable + 6) != 1, palette, loadTable);
+        BgPalette_LoadSelect(screen, ((const NNSG2dPaletteData *)palette)->fmt != 3 && ((const NNSG2dScreenData *)flagTable)->screenFormat != 1, palette, loadTable);
     }
 }

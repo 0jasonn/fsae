@@ -8,22 +8,22 @@
 // block. Returns the bytes read, or -1 when the index is out of range or a seek fails.
 extern "C" s32 SndTable_ReadBlock(s32 index, void *payload, s32 size, s32 offset);
 s32 SndTable_ReadBlock(s32 index, void *payload, s32 size, s32 offset) {
-    u8 *state;
-    u8 *table;
-    u8 *entry;
+    SndArchive *archive;
+    SndArchiveBlock *fat;
+    SndArchiveEntry *entry;
     s32 total;
     s32 limit;
     s32 chunk;
     s32 read;
     u8 *dst;
 
-    state = sndArcState.current;
-    table = *(u8 **)(state + 0x90);
-    if ((u32)index >= *(u32 *)(table + 0x8)) {
+    archive = sndArcState.current;
+    fat = archive->block;
+    if ((u32)index >= fat->count) {
         return -1;
     }
-    entry = table + 0xc + index * 0x10;
-    limit = *(s32 *)(state + 0x9c);
+    entry = &fat->entries[index];
+    limit = archive->loadBlockSize;
     if (limit == 0) {
         limit = size;
     }
@@ -34,16 +34,16 @@ s32 SndTable_ReadBlock(s32 index, void *payload, s32 size, s32 offset) {
         if (chunk > limit) {
             chunk = limit;
         }
-        if ((u32)chunk > (u32)(*(u32 *)(entry + 0x4) - offset)) {
-            chunk = *(u32 *)(entry + 0x4) - offset;
+        if ((u32)chunk > (u32)(entry->size - offset)) {
+            chunk = entry->size - offset;
         }
         if (chunk == 0) {
             break;
         }
-        if (FS_SeekFile((FSFile *)(state + 0x34), *(s32 *)entry + offset, 0) == 0) {
+        if (FS_SeekFile(&archive->file, entry->offset + offset, 0) == 0) {
             return -1;
         }
-        read = FS_ReadFile((FSFile *)(state + 0x34), dst, chunk);
+        read = FS_ReadFile(&archive->file, dst, chunk);
         if (read < 0) {
             return read;
         }

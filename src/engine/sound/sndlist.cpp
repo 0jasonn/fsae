@@ -1,12 +1,14 @@
 #include "engine/functions.h"
 #include "global.h"
 #include "engine/sound/sndlist.h"
+#include "engine/sound/sndlink.h"
+#include "engine/menusound.h"
 
-// Owner with a counted array of 12-byte entries at +0x20 (the first word of a free entry is -1).
+// Owner with a counted array of sequences: the head of a sequence archive file.
 typedef struct SndListOwner {
     /* 00 */ u8 unk_00[0x1c];
     /* 1c */ s32 entryCount;
-    /* 20 */ u8 entries[0x20];
+    /* 20 */ MenuSoundEntry entries[1];
 } SndListOwner;
 
 // SndList_GetEntryCount: the number of entries of the owner.
@@ -18,7 +20,7 @@ s32 SndList_GetEntryCount(void *owner) {
 extern "C" void *SndList_GetEntry(void *owner, s32 index);
 void *SndList_GetEntry(void *owner, s32 index) {
     SndListOwner *list;
-    u8 *entry;
+    MenuSoundEntry *entry;
 
     list = (SndListOwner *)owner;
     if (index < 0) {
@@ -27,8 +29,8 @@ void *SndList_GetEntry(void *owner, s32 index) {
     if ((u32)index >= (u32)list->entryCount) {
         return 0;
     }
-    entry = list->entries + index * 12;
-    if (*(s32 *)entry == -1) {
+    entry = &list->entries[index];
+    if (entry->fileIndex == -1) {
         return 0;
     }
     return entry;
@@ -95,8 +97,8 @@ void SndList_AddFirst(SndList *list, u8 *node) {
     u16 count;
 
     stride = list->stride;
-    *(s32 *)(node + stride + 4) = 0;
-    *(s32 *)(node + stride) = 0;
+    ((SndLink *)(node + stride))->next = 0;
+    ((SndLink *)(node + stride))->prev = 0;
     count = list->count;
     list->first = node;
     list->last = node;
@@ -115,9 +117,9 @@ void SndList_Append(SndList *list, u8 *node) {
     }
     stride = list->stride;
     last = list->last;
-    *(u8 **)(node + stride) = last;
-    *(s32 *)(node + stride + 4) = 0;
-    *(u8 **)(list->last + list->stride + 4) = node;
+    ((SndLink *)(node + stride))->prev = last;
+    ((SndLink *)(node + stride))->next = 0;
+    ((SndLink *)(list->last + list->stride))->next = node;
     count = list->count;
     list->last = node;
     list->count = count + 1;
@@ -133,9 +135,9 @@ void SndList_Prepend(SndList *list, u8 *node) {
         return;
     }
     stride = list->stride;
-    *(s32 *)(node + stride) = 0;
-    *(u8 **)(node + stride + 4) = list->first;
-    *(u8 **)(list->first + list->stride) = node;
+    ((SndLink *)(node + stride))->prev = 0;
+    ((SndLink *)(node + stride))->next = list->first;
+    ((SndLink *)(list->first + list->stride))->prev = node;
     count = list->count;
     list->first = node;
     list->count = count + 1;

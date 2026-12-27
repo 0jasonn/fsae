@@ -1,20 +1,21 @@
 #include "engine/functions.h"
 #include "global.h"
 #include "engine/nns_g2d.h"
+#include "engine/oam_ring.h"
 
-// Cursor_GetSpan (Cursor_GetSpan, provisional name): when the count at +8 is at most the last index at +6 plus one and the
-// halfword at +4 is not above the last index, returns last - count + 1; otherwise 0.
+// Cursor_GetSpan (Cursor_GetSpan, provisional name): the number of OBJ slots of the OAM ring that are still free.
 extern "C" u16 Cursor_GetSpan(u8 *self);
 u16 Cursor_GetSpan(u8 *self) {
+    OamRing *ring = (OamRing *)self;
     u16 last;
     u16 count;
     u32 valid;
 
-    last = *(u16 *)(self + 6);
-    count = *(u16 *)(self + 8);
+    last = ring->end;
+    count = ring->cur;
     valid = 0;
     if (count <= last + 1) {
-        if (*(u16 *)(self + 4) <= last) {
+        if (ring->start <= last) {
             valid = 1;
         }
     }

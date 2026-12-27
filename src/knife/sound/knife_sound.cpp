@@ -7,6 +7,7 @@
 #include "knife/sound/knife_sound_4.h"
 #include "engine/sound/sndsys_api.h"
 #include "sdk/runtime/cxx_exception.h"
+#include "engine/sound/sndvoice.h"
 
 // knife_sound.cpp: 0x0208c188 .. 0x0208c6b4, 35 functions. Address -> name:
 //   0x0208c188 Knife_Sound_HandleFactory_HandleFactory, 0x0208c1c8 Knife_Sound_HandleFactory_dtor_HandleFactory,
@@ -147,7 +148,7 @@ KnifeSoundMemoryArchive *Knife_Sound_MemoryArchive_dtor_MemoryArchive_08c40c(Kni
 
 extern "C" bool Knife_Sound_MemoryArchive_initialize(KnifeSoundMemoryArchive *self, void *data);
 bool Knife_Sound_MemoryArchive_initialize(KnifeSoundMemoryArchive *self, void *data) {
-    NNS_SndArcInitOnMemory((SndArchive *)((u8 *)self + 4), data);
+    NNS_SndArcInitOnMemory(&self->archive, data);
     return TRUE;
 }
 
@@ -184,7 +185,7 @@ s32 Knife_Sound_SequenceHandle_getPlayerNumber(KnifeSoundSequenceHandle *self) {
     if (self->player == NULL) {
         return -1;
     }
-    return *((u8 *)self->player + 0x3c);
+    return ((SndVoice *)self->player)->track;
 }
 
 extern "C" void Knife_Sound_SequenceHandle_fwdPlayer_08c4c4(KnifeSoundSequenceHandle *self, s32 trackMask, s32 pan);

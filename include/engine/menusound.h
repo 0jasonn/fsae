@@ -4,11 +4,15 @@
 #include "engine/functions.h"
 #include "engine/sound/sndvoice.h"
 
-// Entry of the menu sound table: the byte at +6 goes to the reference (Menu_SetRefByte40), +7 to SndRef_setPriority
+// How a sequence is played: an entry of the sequence table of the sound archive, or of a sequence archive (0x0c bytes there)
 typedef struct MenuSoundEntry {
-    u8 unk_00[6];
-    u8 byte6;
-    u8 priority;
+    s32 fileIndex;   // 0x00: file of the sequence; in a sequence archive the offset of its data, -1 for a free entry
+    u16 bankIndex;   // 0x04
+    u8 volume;       // 0x06: initial volume of the voice (Menu_SetRefByte40)
+    u8 priority;     // 0x07: channel priority (SndRef_setPriority)
+    u8 playerPriority; // 0x08: priority of the voice on its player
+    u8 playerIndex;  // 0x09: entry of sndPlayerTable
+    u8 unk_0a[2];
 } MenuSoundEntry;
 
 // Result record of the sound data lookups: +0x18 is the offset of the sequence data from the record

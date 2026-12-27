@@ -1,8 +1,9 @@
 #include "global.h"
 #include "types.h"
 #include "sdk/snd/obj_get38_api.h"
+#include "sdk/snd/snd_bank.h"
 
-// Returns the word at +0x38 of the object.
+// Returns the number of waves of the wave archive.
 u32 SND_GetWaveDataCount(void *obj) {
-    return *(u32 *)((u8 *)obj + 0x38);
+    return ((SndWaveArc *)obj)->waveCount;
 }

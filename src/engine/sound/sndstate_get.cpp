@@ -3,6 +3,6 @@
 #include "global.h"
 
 // NNS_SndArcGetCurrent: returns the current sound state pointer.
-u8 *NNS_SndArcGetCurrent(void) {
+SndArchive *NNS_SndArcGetCurrent(void) {
     return sndArcState.current;
 }

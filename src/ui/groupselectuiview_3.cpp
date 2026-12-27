@@ -44,7 +44,7 @@ void groupSelectUIView::updateScan(void) {
             players = ((const Knife::Comm::ParentInfo *)scanResult)->getCurrentPlayers();
             infoSize = ((const Knife::Comm::ParentInfo *)scanResult)->getUserGameInfoSize();
             info = (const u16 *)((const Knife::Comm::ParentInfo *)scanResult)->getUserGameInfo();
-            addRoomPane((u8 *)scanResult + 8, info, infoSize, (u8)players, *(u32 *)((u8 *)scanResult + 0xc8) & 0xff);
+            addRoomPane((u8 *)scanResult + 8, info, infoSize, (u8)players, ((const Knife::Comm::ParentInfo *)scanResult)->linkLevel & 0xff);
         }
     }
     for (i = 0; i < roomCount; i++) {

@@ -12,13 +12,13 @@ s32 TextRenderer::renderOBJText(const RenderTarget *target) {
     s32 sel;
     s32 count;
     s32 i;
-    u8 *cell = (u8 *)t->oamBase;
+    GXOamAttr *cell = (GXOamAttr *)t->oamBase;
 
     bits = (mode < 10) ? (*(volatile u32 *)0x04000000 & 0x300010) : (*(volatile u32 *)0x04001000 & 0x300010);
     flag = 0;
     if (t->color256) flag = 1;
     if (bits == 0) {
-        count = NNS_G2dArrangeOBJ2DRect(cell + t->firstOamIndex * 8, t->widthCells, t->heightCells, t->cellX, t->cellY, flag, t->charOffset);
+        count = NNS_G2dArrangeOBJ2DRect((u8 *)&cell[t->firstOamIndex], t->widthCells, t->heightCells, t->cellX, t->cellY, flag, t->charOffset);
     } else {
         switch (bits) {
         case 0x10:
@@ -37,14 +37,14 @@ s32 TextRenderer::renderOBJText(const RenderTarget *target) {
             sel = 0;
             break;
         }
-        count = NNS_G2dArrangeOBJ1D((GXOamAttr *)(cell + t->firstOamIndex * 8), t->widthCells, t->heightCells, t->cellX, t->cellY, flag, t->charOffset, sel);
+        count = NNS_G2dArrangeOBJ1D(&cell[t->firstOamIndex], t->widthCells, t->heightCells, t->cellX, t->cellY, flag, t->charOffset, sel);
     }
     for (i = 0; i < count; i++) {
-        u8 *entry = cell + (t->firstOamIndex + i) * 8;
-        u32 attr = *(u32 *)(entry + 4);
+        GXOamAttr *entry = &cell[t->firstOamIndex + i];
+        u32 attr = *(u32 *)&entry->attr2;
         attr = (attr & ~0xf000) | ((t->extra & 0xf) << 12);
         attr = (attr & ~0xc00) | ((t->objPriority & 3) << 10);
-        *(u32 *)(entry + 4) = attr;
+        *(u32 *)&entry->attr2 = attr;
     }
     return 1;
 }

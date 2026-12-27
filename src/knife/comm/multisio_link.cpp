@@ -45,10 +45,10 @@ u32 MultiSioRecvDataCheck(void *recvData) {
                     sum += ((u16 *)packetOrMask)[j];
                 }
                 if ((s16)sum == -15) {
-                    MIi_CpuCopy32((u16 *)packetOrMask + 2, (u8 *)recvData + index * 0x14, 0x14);
+                    MIi_CpuCopy32(((MultiSioPacket *)packetOrMask)->packet, (u8 *)recvData + index * 0x14, 0x14);
                     multiSioWork.recvPlayers |= (u8)(1 << index);
                 }
-                MIi_CpuClear32(0, (u16 *)packetOrMask + 2, 0x14);
+                MIi_CpuClear32(0, ((MultiSioPacket *)packetOrMask)->packet, 0x14);
             }
         }
         multiSioWork.linkedPlayers |= multiSioWork.recvPlayers;

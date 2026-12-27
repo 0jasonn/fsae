@@ -3,6 +3,7 @@
 #include "sdk/gx/gx_vramcnt.h"
 #include "sdk/mi/mi_memory.h"
 #include "sdk/os/dc_cache.h"
+#include "sdk/wm/wm_datasharing.h"
 
 // Wireless manager commands, 0x02020df8 .. 0x02020fc8.
 
@@ -10,7 +11,7 @@
 // buffer, skipping the slots below the given index whose mask bit is set.
 void *WmGetSharedDataAddress(void *base, u32 mask, void *shared, u32 index) {
     u32 count = MATH_CountPopulation(mask & ((1 << index) - 1));
-    u32 size = *(u16 *)((u8 *)base + 0x810);
+    u32 size = ((WmDataSharing *)base)->dataLength;
 
     return (u8 *)shared + count * size;
 }
