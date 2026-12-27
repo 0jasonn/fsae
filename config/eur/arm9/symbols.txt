@@ -59,12 +59,12 @@ _Z15Codec_StoreBytePhh kind:function(arm,size=0x14) addr:0x02005c90
 Codec_StoreChar kind:function(arm,size=0x1c) addr:0x02005ca4
 Codec_BytesToWide kind:function(arm,size=0x88) addr:0x02005cc0
 Codec_WideToBytes kind:function(arm,size=0x78) addr:0x02005d48
-CopyBytes kind:function(arm,size=0x20) addr:0x02005dc0
-Mem_Set kind:function(arm,size=0x14) addr:0x02005de0
-FindByteForward kind:function(arm,size=0x2c) addr:0x02005df4
-FindByteBackward kind:function(arm,size=0x2c) addr:0x02005e20
-Mem_Compare kind:function(arm,size=0x40) addr:0x02005e4c
-Mem_SetCore kind:function(arm,size=0xac) addr:0x02005e8c
+memcpy kind:function(arm,size=0x20) addr:0x02005dc0
+memset kind:function(arm,size=0x14) addr:0x02005de0
+memchr kind:function(arm,size=0x2c) addr:0x02005df4
+__memrchr kind:function(arm,size=0x2c) addr:0x02005e20
+memcmp kind:function(arm,size=0x40) addr:0x02005e4c
+__fill_mem kind:function(arm,size=0xac) addr:0x02005e8c
 parse_format kind:function(arm,size=0x50c) addr:0x02005f38
 long2str kind:function(arm,size=0x250) addr:0x02006444
 longlong2str kind:function(arm,size=0x2d4) addr:0x02006694
@@ -85,8 +85,8 @@ Str_Copy kind:function(arm,size=0xc8) addr:0x02008280
 Str_CopyN kind:function(arm,size=0x50) addr:0x02008348
 Str_FindChar kind:function(arm,size=0x38) addr:0x02008398
 fwide kind:function(arm,size=0x70) addr:0x020083d0
-Mem_CopyHalfwords kind:function(arm,size=0x10) addr:0x02008440
-Mem_FindHalfword kind:function(arm,size=0x28) addr:0x02008450
+wmemcpy kind:function(arm,size=0x10) addr:0x02008440
+wmemchr kind:function(arm,size=0x28) addr:0x02008450
 wparse_format kind:function(arm,size=0x518) addr:0x02008478
 wlong2str kind:function(arm,size=0x24c) addr:0x02008990
 wlonglong2str kind:function(arm,size=0x2d8) addr:0x02008bdc
@@ -1566,11 +1566,11 @@ _Z11em09_seqSetP9OBJ_WORK_ kind:function(arm,size=0x48) addr:0x0203a9f8
 _Z7seqMoveP9OBJ_WORK_ kind:function(arm,size=0x18) addr:0x0203aa40
 _Z13kuttsukiResetP9OBJ_WORK_ kind:function(arm,size=0xd8) addr:0x0203aa58
 _Z19em09_kuttsuki_resetP9OBJ_WORK_ kind:function(arm,size=0x18) addr:0x0203ab30
-_Z18Boss_RunStateTableP9OBJ_WORK_ kind:function(arm,size=0x14) addr:0x0203ab48
+_Z4Em10P9OBJ_WORK_ kind:function(arm,size=0x14) addr:0x0203ab48
 _Z11em10_normalP9OBJ_WORK_ kind:function(arm,size=0x1c) addr:0x0203ab5c
 _Z11em10_damageP9OBJ_WORK_ kind:function(arm,size=0x94) addr:0x0203ab78
 _Z9em10_initP9OBJ_WORK_ kind:function(arm,size=0x50) addr:0x0203ac0c
-_Z9Boss_NoOpP9OBJ_WORK_ kind:function(arm,size=0x4) addr:0x0203ac5c
+_Z8em10_nopP9OBJ_WORK_ kind:function(arm,size=0x4) addr:0x0203ac5c
 _Z10em10_awakeP9OBJ_WORK_ kind:function(arm,size=0xe0) addr:0x0203ac60
 _Z9em10_moveP9OBJ_WORK_ kind:function(arm,size=0x7c) addr:0x0203ad40
 _Z13em10_endmove0P9OBJ_WORK_ kind:function(arm,size=0x70) addr:0x0203adbc
@@ -1582,9 +1582,9 @@ _Z8poscheckP9OBJ_WORK_ kind:function(arm,size=0x5c) addr:0x0203afd0
 _Z14nextendmovesetP9OBJ_WORK_ kind:function(arm,size=0x7c) addr:0x0203b02c
 _Z8sleepSetP9OBJ_WORK_ kind:function(arm,size=0x20) addr:0x0203b0a8
 _Z6dirSetP9OBJ_WORK_ kind:function(arm,size=0xb4) addr:0x0203b0c8
-_Z19Boss_RunStateTableBP9OBJ_WORK_ kind:function(arm,size=0x14) addr:0x0203b17c
+_Z4Em11P9OBJ_WORK_ kind:function(arm,size=0x14) addr:0x0203b17c
 _Z11em11_normalP9OBJ_WORK_ kind:function(arm,size=0x1c) addr:0x0203b190
-_Z22Boss_GenericKnockbackBP9OBJ_WORK_ kind:function(arm,size=0x14) addr:0x0203b1ac
+_Z11em11_damageP9OBJ_WORK_ kind:function(arm,size=0x14) addr:0x0203b1ac
 _Z9em11_initP9OBJ_WORK_ kind:function(arm,size=0x30) addr:0x0203b1c0
 _Z9em11_waitP9OBJ_WORK_ kind:function(arm,size=0x38) addr:0x0203b1f0
 _Z9em11_lookP9OBJ_WORK_ kind:function(arm,size=0x30) addr:0x0203b228
@@ -1592,7 +1592,7 @@ _Z9em11_tameP9OBJ_WORK_ kind:function(arm,size=0x54) addr:0x0203b258
 _Z9em11_jumpP9OBJ_WORK_ kind:function(arm,size=0x4c) addr:0x0203b2ac
 _Z9em11_landP9OBJ_WORK_ kind:function(arm,size=0x24) addr:0x0203b2f8
 _Z12em11_waitSetP9OBJ_WORK_ kind:function(arm,size=0x38) addr:0x0203b31c
-_Z19Boss_RunStateTableCP9OBJ_WORK_ kind:function(arm,size=0x14) addr:0x0203b354
+_Z4Em12P9OBJ_WORK_ kind:function(arm,size=0x14) addr:0x0203b354
 _Z11em12_normalP9OBJ_WORK_ kind:function(arm,size=0x1c) addr:0x0203b368
 _Z11em12_damageP9OBJ_WORK_ kind:function(arm,size=0xb0) addr:0x0203b384
 _Z9em12_initP9OBJ_WORK_ kind:function(arm,size=0x138) addr:0x0203b434
@@ -1991,7 +1991,7 @@ _Z12shuffleStagev kind:function(arm,size=0x28) addr:0x0204942c
 GameState_UpdatePhase kind:function(arm,size=0x200) addr:0x02049454
 MultiWorkInit kind:function(arm,size=0x190) addr:0x02049654
 _Z6BgmSetv kind:function(arm,size=0xfc) addr:0x020497e4
-_Z25GameState_SetTrackVariantv kind:function(arm,size=0xe8) addr:0x020498e0
+_Z20GameState_SetThemeNov kind:function(arm,size=0xe8) addr:0x020498e0
 _Z12LoadTokiWavev kind:function(arm,size=0x38) addr:0x020499c8
 _Z14UnlockTokiWavev kind:function(arm,size=0x28) addr:0x02049a00
 _Z14Irq_InitVBlankv kind:function(arm,size=0x6c) addr:0x02049a28
@@ -2234,7 +2234,7 @@ _Z11pause_retryv kind:function(arm,size=0x98) addr:0x02054510
 _Z10keyDisablev kind:function(arm,size=0x54) addr:0x020545a8
 _Z22Entity_DispatchByUnk09P9OBJ_WORK_ kind:function(arm,size=0x1c) addr:0x020545fc
 _Z11LinkControlP9OBJ_WORK_ kind:function(arm,size=0x88) addr:0x02054618
-_Z22Entity_InitSpriteColorP9OBJ_WORK_ kind:function(arm,size=0x7c) addr:0x020546a0
+_Z23Entity_InitAffineDoubleP9OBJ_WORK_ kind:function(arm,size=0x7c) addr:0x020546a0
 _Z10KobitoDemoP9OBJ_WORK_ kind:function(arm,size=0x6c) addr:0x0205471c
 _Z10BindPlayerh kind:function(arm,size=0x64) addr:0x02054788
 _Z11BindPlayersv kind:function(arm,size=0x4c) addr:0x020547ec
@@ -2268,7 +2268,7 @@ _Z12ranking_noopv kind:function(arm,size=0x4) addr:0x0205611c
 _Z12CalcChecksumPKtl kind:function(arm,size=0x2c) addr:0x02056120
 _Z23Knife_writeMediaFlaggedhPKm kind:function(arm,size=0x14) addr:0x0205614c
 _Z22Knife_readMediaFlaggedhPm kind:function(arm,size=0x14) addr:0x02056160
-_Z22Knife_writeHeaderBlockPKm kind:function(arm,size=0x14) addr:0x02056174
+_Z22Knife_writeSystemBlockPKm kind:function(arm,size=0x14) addr:0x02056174
 _Z12ReadCartInfoPm kind:function(arm,size=0x1c) addr:0x02056188
 _Z14DeleteSaveFileh kind:function(arm,size=0x2c) addr:0x020561a4
 BackupMediaInitialize kind:function(arm,size=0x11c) addr:0x020561d0
@@ -2293,7 +2293,7 @@ _Z21VerifySaveBufferDwordtPt kind:function(arm,size=0x98) addr:0x02056d44
 _Z24ProgramSaveBufferDwordExtPt kind:function(arm,size=0x40) addr:0x02056ddc
 _Z20Knife_checkFileSpacelPKc kind:function(arm,size=0x54) addr:0x02056e1c
 _Z23FSResultToKnifeFsResultl kind:function(arm,size=0x70) addr:0x02056e70
-_Z19Knife_getSaveBufferv kind:function(arm,size=0x10) addr:0x02056ee0
+_Z22Knife_getSaveLoadStatev kind:function(arm,size=0x10) addr:0x02056ee0
 _Z8scr_initv kind:function(arm,size=0x1c) addr:0x02056ef0
 _Z10ScrollMovev kind:function(arm,size=0x24) addr:0x02056f0c
 GetBgBuffAdrs kind:function(arm,size=0x1c) addr:0x02056f30
@@ -2363,7 +2363,7 @@ _Z5Set1aP9OBJ_WORK_ kind:function(arm,size=0x1c) addr:0x020591a4
 _Z11set1a_noop0P9OBJ_WORK_ kind:function(arm,size=0x4) addr:0x020591c0
 _Z11set1a_noop1P9OBJ_WORK_ kind:function(arm,size=0x4) addr:0x020591c4
 _Z11set1a_noop2P9OBJ_WORK_ kind:function(arm,size=0x4) addr:0x020591c8
-_Z18set1a_typeDispatchP9OBJ_WORK_ kind:function(arm,size=0x1c) addr:0x020591cc
+_Z5Set1bP9OBJ_WORK_ kind:function(arm,size=0x1c) addr:0x020591cc
 _Z10check_flagmhh kind:function(arm,size=0x3c) addr:0x020591e8
 _Z10check_nextmhh kind:function(arm,size=0x34) addr:0x02059224
 _Z9parasw_00P9OBJ_WORK_ kind:function(arm,size=0x1c) addr:0x02059258
@@ -2380,7 +2380,7 @@ _Z10ps02_startP9OBJ_WORK_ kind:function(arm,size=0x4c) addr:0x020594e0
 _Z9ps02_waitP9OBJ_WORK_ kind:function(arm,size=0x40) addr:0x0205952c
 _Z10ps02_checkP9OBJ_WORK_ kind:function(arm,size=0x78) addr:0x0205956c
 _Z8ps02_endP9OBJ_WORK_ kind:function(arm,size=0x78) addr:0x020595e4
-_Z19parasw_typeDispatchP9OBJ_WORK_ kind:function(arm,size=0x1c) addr:0x0205965c
+_Z5Set1cP9OBJ_WORK_ kind:function(arm,size=0x1c) addr:0x0205965c
 _Z18taimatsu_puzzle_00P9OBJ_WORK_ kind:function(arm,size=0x1c) addr:0x02059678
 _Z9tp00_initP9OBJ_WORK_ kind:function(arm,size=0x9c) addr:0x02059694
 _Z9tp00_waitP9OBJ_WORK_ kind:function(arm,size=0xd4) addr:0x02059730
@@ -2554,7 +2554,7 @@ _Z13throw_holdoffP9OBJ_WORK_ kind:function(arm,size=0x14) addr:0x0205f0e0
 _Z8pot_pushP9OBJ_WORK_ kind:function(arm,size=0x130) addr:0x0205f0f4
 _Z9pot_clashP9OBJ_WORK_S0_ kind:function(arm,size=0x2c) addr:0x0205f224
 _Z9pot_putonP9OBJ_WORK_ kind:function(arm,size=0x1f8) addr:0x0205f250
-_Z16pot_typeDispatchP9OBJ_WORK_ kind:function(arm,size=0x1c) addr:0x0205f448
+_Z5Set5aP9OBJ_WORK_ kind:function(arm,size=0x1c) addr:0x0205f448
 _Z8op_fairyP9OBJ_WORK_ kind:function(arm,size=0x1c) addr:0x0205f464
 _Z13op_fairy_initP9OBJ_WORK_ kind:function(arm,size=0xa4) addr:0x0205f480
 _Z10fairy_moveP9OBJ_WORK_ kind:function(arm,size=0x3c) addr:0x0205f524
@@ -2574,7 +2574,7 @@ _Z10set5c_initP9OBJ_WORK_ kind:function(arm,size=0x7c) addr:0x0205f9d4
 _Z15set5c_block_setP9OBJ_WORK_ kind:function(arm,size=0x3c) addr:0x0205fa50
 _Z12set5c_appearP9OBJ_WORK_ kind:function(arm,size=0x50) addr:0x0205fa8c
 _Z12set5c_vanishP9OBJ_WORK_ kind:function(arm,size=0x5c) addr:0x0205fadc
-_Z12set5c_updateP9OBJ_WORK_ kind:function(arm,size=0x30) addr:0x0205fb38
+_Z5Set5dP9OBJ_WORK_ kind:function(arm,size=0x30) addr:0x0205fb38
 _Z17set5c_event_checkP9OBJ_WORK_ kind:function(arm,size=0x34) addr:0x0205fb68
 _Z10zelda_dispP9OBJ_WORK_ kind:function(arm,size=0x38) addr:0x0205fb9c
 _Z10set5d_initP9OBJ_WORK_ kind:function(arm,size=0x68) addr:0x0205fbd4
@@ -3018,7 +3018,7 @@ _Z9tame_moveP9OBJ_WORK_ kind:function(arm,size=0x2d0) addr:0x020702c8
 _Z10set52_initP9OBJ_WORK_ kind:function(arm,size=0xc0) addr:0x02070598
 _Z10set52_moveP9OBJ_WORK_ kind:function(arm,size=0xc0) addr:0x02070658
 _Z9set52_endP9OBJ_WORK_ kind:function(arm,size=0x24) addr:0x02070718
-_Z5Set52P9OBJ_WORK_ kind:function(arm,size=0x1c) addr:0x0207073c
+_Z5Set53P9OBJ_WORK_ kind:function(arm,size=0x1c) addr:0x0207073c
 _Z10set53_initP9OBJ_WORK_ kind:function(arm,size=0xf8) addr:0x02070758
 set53_move kind:function(arm,size=0x1ac) addr:0x02070850
 _Z11set53_move2P9OBJ_WORK_ kind:function(arm,size=0x3c0) addr:0x020709fc
@@ -3037,7 +3037,7 @@ _Z5Set55P9OBJ_WORK_ kind:function(arm,size=0x3c) addr:0x02071f4c
 _Z10set55_initP9OBJ_WORK_ kind:function(arm,size=0x118) addr:0x02071f88
 _Z11set55_moveiP9OBJ_WORK_ kind:function(arm,size=0x1e0) addr:0x020720a0
 _Z11set55_movefP9OBJ_WORK_ kind:function(arm,size=0x2d4) addr:0x02072280
-_Z12Set55_Createl kind:function(arm,size=0x7c) addr:0x02072554
+_Z12Set56_Createl kind:function(arm,size=0x7c) addr:0x02072554
 _Z15DemoLinkWalkSethhh kind:function(arm,size=0x38) addr:0x020725d0
 _Z5Set56P9OBJ_WORK_ kind:function(arm,size=0x30) addr:0x02072608
 _Z17knife_event_checkP9OBJ_WORK_ kind:function(arm,size=0x4c) addr:0x02072638
@@ -4737,8 +4737,8 @@ fileSelUIView_resetFileTagPos kind:function(arm,size=0xc0) addr:0x020a7918
 fileSelUIView_resetLinkPos kind:function(arm,size=0x88) addr:0x020a79d8
 fileSelUIView_move kind:function(arm,size=0x6d8) addr:0x020a7a60
 fileSelUIView_moveIn kind:function(arm,size=0x10) addr:0x020a8138
-fileSelUIView_moveOut kind:function(arm,size=0x10) addr:0x020a8148
-fileSelUIView_moveInReturn kind:function(arm,size=0x10) addr:0x020a8158
+fileSelUIView_moveInReturn kind:function(arm,size=0x10) addr:0x020a8148
+fileSelUIView_moveOut kind:function(arm,size=0x10) addr:0x020a8158
 fileSelUIView_moveOutReturn kind:function(arm,size=0x10) addr:0x020a8168
 fileSelUIView_moveOut_wait kind:function(arm,size=0x20) addr:0x020a8178
 fileSelUIView_update kind:function(arm,size=0x710) addr:0x020a8198
@@ -5191,7 +5191,7 @@ Gx_setBlendAlpha kind:function(arm,size=0x28) addr:0x020bc3d4
 Gx_loadPalette kind:function(arm,size=0x40) addr:0x020bc3fc
 MenuList_writeRows kind:function(arm,size=0xe0) addr:0x020bc43c
 MenuFile_get kind:function(arm,size=0xc) addr:0x020bc51c
-Ctrl_isSlotGroup kind:function(arm,size=0x4c) addr:0x020bc528
+Ctrl_isDefaultDmaSet kind:function(arm,size=0x4c) addr:0x020bc528
 ManualTocPanel_getPageHeight kind:function(arm,size=0x14) addr:0x020bc574
 Menu_InitState kind:function(arm,size=0x13c) addr:0x020bc588
 Menu_releaseBlocks kind:function(arm,size=0xc8) addr:0x020bc6c4
@@ -5475,7 +5475,7 @@ NNS_G2dFindBinaryBlock kind:function(arm,size=0x48) addr:0x020c3058
 ResTable_Relocate kind:function(arm,size=0x48) addr:0x020c30a0
 ResCursor_Advance kind:function(arm,size=0x110) addr:0x020c30e8
 ResCursor_Seek kind:function(arm,size=0x38) addr:0x020c31f8
-ResRef_GetWord kind:function(arm,size=0xc) addr:0x020c3230
+ResCursor_GetContent kind:function(arm,size=0xc) addr:0x020c3230
 ResCursor_Tick kind:function(arm,size=0x194) addr:0x020c323c
 ResCursor_SeekAndReset kind:function(arm,size=0x1c) addr:0x020c33d0
 ResCursor_Init kind:function(arm,size=0x40) addr:0x020c33ec
@@ -6452,7 +6452,7 @@ getdir_offsetTable kind:data(any) addr:0x020d2958
 em18_actions kind:data(any) addr:0x020d2968
 effectset_effectTypes kind:data(any) addr:0x020d2980
 bgobj_moveTimerTable kind:data(any) addr:0x020d2982
-em19_poseTable kind:data(any) addr:0x020d2986
+em19_hitTypeTable kind:data(any) addr:0x020d2986
 em19_hitbox kind:data(any) addr:0x020d298a
 bgobj_poscopyTable kind:data(any) addr:0x020d2992
 em19_mainTable kind:data(any) addr:0x020d299c
@@ -8457,7 +8457,7 @@ __sinit_020df398 kind:function(arm,size=0x48) addr:0x020df398
 __sinit_020df3e0 kind:function(arm,size=0x78) addr:0x020df3e0
 __sinit_020df458 kind:function(arm,size=0x18) addr:0x020df458
 __sinit_020df470 kind:function(arm,size=0xa0) addr:0x020df470
-EXT_TestResetCounter kind:function(arm,size=0x14) addr:0x020df510
+__sinit_020df510 kind:function(arm,size=0x14) addr:0x020df510
 __sinit_020df524 kind:function(arm,size=0x18) addr:0x020df524
 __sinit_020df53c kind:function(arm,size=0x18) addr:0x020df53c
 __sinit_020df554 kind:function(arm,size=0x18) addr:0x020df554
@@ -11725,11 +11725,11 @@ data_02115490 kind:data(any) addr:0x02115490
 data_02115498 kind:data(any) addr:0x02115498
 set01_bossDropZVelocities kind:data(any) addr:0x021154f0
 set01_bossEffectOffsets kind:data(any) addr:0x021154f4
-set1a_typeActions kind:data(any) addr:0x02115504
+set1b_typeActions kind:data(any) addr:0x02115504
 parasw01_actions kind:data(any) addr:0x02115510
 parasw00_actions kind:data(any) addr:0x02115530
 parasw02_actions kind:data(any) addr:0x02115558
-parasw_typeActions kind:data(any) addr:0x02115580
+set1c_typeActions kind:data(any) addr:0x02115580
 taimatsu00_actions kind:data(any) addr:0x02115588
 taimatsu01_actions kind:data(any) addr:0x02115594
 matsuri_actions kind:data(any) addr:0x021155a4
@@ -11796,7 +11796,7 @@ ed_fairy_states kind:data(any) addr:0x021159a0
 op_fairy_targets kind:data(any) addr:0x021159ac
 ed_fairy_positions kind:data(any) addr:0x021159b8
 op_fairy_states kind:data(any) addr:0x021159c4
-pot_typeHandlers kind:data(any) addr:0x021159d4
+set5a_typeActions kind:data(any) addr:0x021159d4
 set5c_states kind:data(any) addr:0x021159ec
 set5d_bikkuri_states kind:data(any) addr:0x021159f8
 set5d_walk_states kind:data(any) addr:0x02115a00
@@ -11944,7 +11944,7 @@ effect_tenku_scrollSteps kind:data(any) addr:0x0211618e
 set46Table kind:data(any) addr:0x021161c0
 data_02116248 kind:data(any) addr:0x02116248
 tame_actions kind:data(any) addr:0x02116458
-set52_actions kind:data(any) addr:0x0211646c
+set53_actions kind:data(any) addr:0x0211646c
 set55_actionsTypeN kind:data(any) addr:0x02116484
 set55_actionsType0 kind:data(any) addr:0x0211648c
 union_moveBounds kind:data(any) addr:0x02116494
@@ -13724,7 +13724,7 @@ plttUploadFadedMask kind:bss addr:0x02134904
 cgSubTransPendingMask kind:bss addr:0x02134908
 checkListHead kind:bss addr:0x0213490c
 plttUploadFadedPendingMask kind:bss addr:0x02134910
-em2f_mapFlag kind:bss addr:0x02134914
+plttUploadMainPendingMask kind:bss addr:0x02134914
 plttUploadMainMask kind:bss addr:0x02134918
 takara_openedBits kind:bss addr:0x0213491c
 set38_child kind:bss addr:0x02134920

@@ -67,7 +67,7 @@ void demolink_set(void) {
     pos = GetTablePlNum(demolinkPosTable, 0);
     i = 0;
     while (i < gameState.playerCount) {
-        e = Set55_Create(i);
+        e = Set56_Create(i);
         e->x.HALF.HI = pos[0];
         e->y.HALF.HI = 0x178;
         e->spriteSettings.draw = 1;

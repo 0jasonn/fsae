@@ -92,7 +92,7 @@ void BgScreen_GetTileDimensions(u32 *widthTiles, u32 *heightTiles, s32 screen);
 BOOL EnemyInit(Entity *e);
 void AfterPlayer(void);
 void AddRupee(Entity *e, s32 delta);
-void *EL_GetGlobalAdr(u32 offset, u32 size);
+void *EL_GetGlobalAdr(u32 size, u32 align);
 int GetBgBuffAdrs(int a);
 Entity *GetObjWork(void);
 Entity *GetSetWork(s32 a, s32 b, s32 c);
@@ -124,7 +124,7 @@ int cellcheck(Entity *e);           // original cellcheck(OBJ_WORK_*)
 int func_02085764(Entity *a, Entity *b, s32 c, s32 d); // 0x02085764, thumb, returns a flag
 int func_020899bc(u16 value, const u8 *table);
 int func_02089e28(Entity *e, int kind);
-s32 Knife_Message_TextRenderer_getBgMode(s32 isBg);                  // 0x020a58d0
+s32 Knife_Message_TextRenderer_getBgMode(s32 isMain);                  // 0x020a58d0
 void TileMap_FillSequentialLinear(u16 *dst, s32 width, s32 height, s32 pitch, s32 tile, s32 palette);
 void Knife_Message_TextRenderer_finalize(void *self);  // 0x020a507c
 void Menu_ReadKeys(void *obj);
@@ -170,11 +170,11 @@ s32 Menu_FindLangTable(void *out, void *name, void *source); // menu_lang_table.
 void BikkuriSet(Entity *e, s32 a, s32 b);
 void BindPlayer(u8 playerNo);
 void BindPlayers(void);
-void Boss_GenericKnockbackB(Entity *e);
-void Boss_NoOp(Entity *e);
-void Boss_RunStateTable(Entity *e);
-void Boss_RunStateTableB(Entity *e);
-void Boss_RunStateTableC(Entity *e);
+void em11_damage(Entity *e);
+void em10_nop(Entity *e);
+void Em10(Entity *e);
+void Em11(Entity *e);
+void Em12(Entity *e);
 void BubbleReset(Entity *e);
 u8 CalculateDirectionTo(s16 x, s16 y, s16 tx, s16 ty);
 void CgLoad(u32 a);
@@ -402,7 +402,7 @@ void Em28(Entity *e);
 void ObjWorkPoolClear(void);
 void ClearNPC(void);
 void ScriptJump(NPC_WORK_ *npc, const void *script);
-Entity *Set55_Create(s32 a);
+Entity *Set56_Create(s32 a);
 void RunCommandQueue(void);
 void ChangeSubTask(s32 a);
 void SetResourceCallback(void *fn);

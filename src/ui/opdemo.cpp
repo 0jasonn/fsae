@@ -26,7 +26,7 @@ void op_scene_00(void) {
         if (blendRequest.blendEnabled != 0) {
             return;
         }
-        e = Set55_Create(0);
+        e = Set56_Create(0);
         e->spriteSettings.draw = 1;
         e->x.HALF.HI = 0x70;
         e->y.HALF.HI = 0x1a0;
@@ -604,9 +604,9 @@ void scene_05(void) {
                 return;
             }
             effectState.phase++;
-            Set55_Create(1);
-            Set55_Create(2);
-            Set55_Create(3);
+            Set56_Create(1);
+            Set56_Create(2);
+            Set56_Create(3);
             playerWork[1].state = 0xb;
             playerWork[2].state = 0xb;
             playerWork[3].state = 0xb;

@@ -4,7 +4,7 @@
 #include "types.h"
 
 // WstrBuf_Write(wb, src, count) (0x0200a2e4): copies up to count halfwords from src to the buffer at its position, cut to
-// the space left, and advances the position. Returns what Mem_CopyHalfwords returns.
+// the space left, and advances the position. Returns what wmemcpy returns.
 void *WstrBuf_Write(WstrBuf *wb, const void *src, u32 count) {
     u32 pos;
     void *result;
@@ -13,7 +13,7 @@ void *WstrBuf_Write(WstrBuf *wb, const void *src, u32 count) {
     if (pos + count > wb->size) {
         count = wb->size - pos;
     }
-    result = Mem_CopyHalfwords(wb->buf + pos, src, count);
+    result = wmemcpy(wb->buf + pos, src, count);
     wb->pos += count;
     return result;
 }

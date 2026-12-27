@@ -4,7 +4,7 @@
 
 // Datalink block verification (Datalink) and reading of its entries (DatalinkReader).
 
-extern "C" s32 Mem_Compare(const void *a, const void *b, u32 size); // compares size bytes, zero when equal
+extern "C" s32 memcmp(const void *a, const void *b, u32 size); // compares size bytes, zero when equal
 extern const u8 datalinkMagic[]; // magic of a datalink block
 
 // Datalink::verify(void const*, unsigned long) (0x020a6278): checks the magic, the version, the size, the item count and the CRC
@@ -14,7 +14,7 @@ BOOL Datalink::verify(const void *data, u32 size) {
     if (block == NULL) {
         return FALSE;
     }
-    if (Mem_Compare(block, datalinkMagic, 4) != 0) {
+    if (memcmp(block, datalinkMagic, 4) != 0) {
         return FALSE;
     }
     if (block->version[0] != 1) {

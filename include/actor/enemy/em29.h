@@ -9,8 +9,8 @@ typedef struct Vars_020417e8 {
     /* 64 */ Entity *target;
     /* 68 */ u8 unk_68[6];
     /* 6e */ u16 cycleTimer;       // counts down from 0x1e
-    /* 70 */ u16 subPosX;          // affine scale (ObjAffineSet2), changed step by step
-    /* 72 */ u16 subPosY;          // affine scale (ObjAffineSet2), changed step by step
+    /* 70 */ u16 scaleX;          // x scale (ObjAffineSet2), changed step by step
+    /* 72 */ u16 scaleY;          // y scale (ObjAffineSet2), changed step by step
     /* 74 */ u8 bossDropCount[2];
     /* 76 */ u16 phaseTimer;       // counts down from 0x12c in the parts sequence
     /* 78 */ u8 orbitOffsets[8];   // packed offsets: low nibble x, high nibble y, 0x88 = no offset

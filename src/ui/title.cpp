@@ -7,7 +7,7 @@
 #include "engine/display_state.h"
 #include "engine/map_state.h"
 #include "engine/cockpit_state.h"
-#include "engine/em2f_map_flag.h"
+#include "engine/pltt_upload_mask.h"
 #include "engine/vblank_request.h"
 #include "engine/disp_reset.h"
 #include "sdk/gx/gx.h"
@@ -53,7 +53,7 @@ void title_init(void) {
     CgLoad(5);
     loadSlot = 3;
     DataLoad(loadSlot);
-    em2f_mapFlag = zero;
+    plttUploadMainPendingMask = zero;
     SetCgColor(zero, 0x6739);
     displayState.blendCnt = 0x3c64;
     displayState.bg[0].scrollY = zero;

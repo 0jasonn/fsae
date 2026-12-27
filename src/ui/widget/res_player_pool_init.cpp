@@ -13,7 +13,7 @@ void *ResPlayerPool_init(void *self) {
     pool->cellBank = (NNSG2dCellDataBank *)zero;
     pool->animBank = (KnbaBankHeader *)zero;
     pool->count = zero;
-    Mem_Set(pool->slots, zero, sizeof(pool->slots));
+    memset(pool->slots, zero, sizeof(pool->slots));
     u32 n = 7;
     u8 *p = &pool->oamRing[0][0];
     do {
@@ -23,7 +23,7 @@ void *ResPlayerPool_init(void *self) {
         p[3] = zero;
         p += 4;
     } while (--n != 0);
-    Mem_Set(pool->oam, 0, sizeof(pool->oam));
+    memset(pool->oam, 0, sizeof(pool->oam));
     return pool;
 }
 #pragma opt_propagation reset

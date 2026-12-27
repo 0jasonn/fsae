@@ -56,7 +56,7 @@ void savefile_error_init(void) {
     *(u32 *)0x04001000 |= 0x10000;
     app = (u8 *)KnifeApp_getInstance();
     *(u8 **)((u8 *)bootErrorInfoFuncs + 0x3c) = app + 0x1bc;
-    state = (s32)Knife_getSaveBuffer();
+    state = (s32)Knife_getSaveLoadState();
     switch (state) {
     case 0:
         MIi_CpuClear16(5, (void *)bootErrorInfoFuncs[2], 0x600);

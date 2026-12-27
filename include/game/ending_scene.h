@@ -12,7 +12,7 @@
 #include "engine/map_state.h"
 #include "engine/effect_state.h"
 #include "engine/em12_type_masks.h"
-#include "engine/em2f_map_flag.h"
+#include "engine/pltt_upload_mask.h"
 
 #include "engine/scene_slot.h"
 #include "engine/sound/sound_req.h"

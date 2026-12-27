@@ -7,7 +7,7 @@
 #include "engine/em12_type_masks.h"
 #include "engine/scene_slot.h"
 
-// Actor set5c: a block that appears and vanishes with the area mask. The file also holds set5c_update and
+// Actor set5c: a block that appears and vanishes with the area mask. The file also holds Set5d and
 // set5c_event_check, which run set actor 0x5d (see set5d.cpp).
 
 // Actor fields past the shared header
@@ -85,7 +85,7 @@ void set5c_vanish(Entity *e) {
 }
 
 // Runs set actor 0x5d for a frame: takes a new action from its NPC slot, runs it and draws the character (zelda_disp).
-void set5c_update(Entity *e) {
+void Set5d(Entity *e) {
     set5c_event_check(e);
     set5d_actions[e->action](e);
     zelda_disp(e);

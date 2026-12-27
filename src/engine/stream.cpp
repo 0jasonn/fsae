@@ -5,7 +5,7 @@
 #include "sdk/msl/msl_file.h"
 #include "engine/str_format.h"
 
-extern "C" void *CopyBytes(void *dst, const void *src, u32 count);
+extern "C" void *memcpy(void *dst, const void *src, u32 count);
 
 // Writes c bytes of b to the stream a (__fwrite); returns a when all were written, else 0.
 s32 Sub_CallChecked(s32 a, s32 b, s32 c) {
@@ -26,7 +26,7 @@ s32 RingBuf_Write(RingBuf *rb, const void *src, u32 count) {
     if (pos + count > rb->size) {
         count = rb->size - pos;
     }
-    CopyBytes(rb->buf + pos, src, count);
+    memcpy(rb->buf + pos, src, count);
     rb->pos += count;
     return 1;
 }

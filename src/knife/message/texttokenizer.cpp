@@ -176,7 +176,7 @@ void TextTokenizer::changeMemoryPool(void *pool, u32 size) {
     poolBase = pool;
     poolSize = size;
     poolUsed = 0;
-    Mem_Set(pool, 0, size);
+    memset(pool, 0, size);
     tokenCount = 0;
     tokens = (Token **)poolBase;
 }
@@ -666,7 +666,7 @@ BOOL Knife_Message_TextTokenizer_duplicateText(void *selfArg, Text *dst, const T
     }
     data = top - aligned;
     self->poolUsed += aligned;
-    CopyBytes(data, src->data, src->size);
+    memcpy(data, src->data, src->size);
     dst->ces = src->ces;
     dst->data = data;
     dst->size = src->size;
@@ -687,7 +687,7 @@ void TextTokenizer::cleanupTokens(void) {
     for (i = 0; i < tokenCount; i++) {
         tokens[i]->dtorSlot();
     }
-    Mem_Set(poolBase, 0, poolSize);
+    memset(poolBase, 0, poolSize);
     poolUsed = 0;
     tokenCount = 0;
 }

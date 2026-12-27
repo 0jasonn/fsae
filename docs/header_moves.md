@@ -55,7 +55,7 @@ missing, search `include/` for the name you need.
 | engine/ret_code_alt_api.h | sdk/fs/ret_code_alt_api.h |
 | engine/ret_const_api.h | sdk/fs/ret_const_api.h |
 | engine/ret_one_api.h | sdk/os/ret_one_api.h |
-| engine/slot_group_api.h | ui/widget/slot_group_api.h |
+| engine/slot_group_api.h | ui/widget/default_dma_api.h |
 | engine/std_snprintf_api.h | sdk/std/std_snprintf_api.h |
 | engine/stdconv_table_wrap_api.h | sdk/fatfs/stdconv_table_wrap_api.h |
 | engine/stdconv_wrap_api.h | sdk/fs/stdconv_wrap_api.h |

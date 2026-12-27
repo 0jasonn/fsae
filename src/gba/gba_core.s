@@ -85,7 +85,7 @@
     .extern _Z18GetFacingDirectionP9OBJ_WORK_S0_
     .extern _Z19CheckCubeKaitengiriP9OBJ_WORK_
     .extern _Z20CalculateDirectionTossss
-    .extern _Z22Entity_InitSpriteColorP9OBJ_WORK_
+    .extern _Z23Entity_InitAffineDoubleP9OBJ_WORK_
     .extern _Z24InitAnimationForceUpdateP9OBJ_WORK_h
     .extern _Z26UpdateAnimationSingleFrameP9OBJ_WORK_
     .extern _Z6Randomv
@@ -1658,7 +1658,7 @@ func_02087204:
     mov r2, #0x1 ; 02087258 movs r2, #0x1
     strb r2, [r0, #0x15] ; 0208725a strb r2, [r0, #0x15]
     push {r0} ; 0208725c push {r0}
-    blx _Z22Entity_InitSpriteColorP9OBJ_WORK_ ; 0208725e blx _Z22Entity_InitSpriteColorP9OBJ_WORK_
+    blx _Z23Entity_InitAffineDoubleP9OBJ_WORK_ ; 0208725e blx _Z23Entity_InitAffineDoubleP9OBJ_WORK_
     pop {r0} ; 02087262 pop {r0}
     ldr r2, [pc, #0x24c] ; 02087264 ldr r2, [pc, #0x24c]
     bl gba_L_02085654 ; 02087266 bl #0x2085654

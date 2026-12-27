@@ -6,7 +6,7 @@
 #include "engine/entity.h"
 
 extern "C" {
-void volumeSet(u32 volume);
+void volumeSet(u32 songId);
 void PlSoundReq(Entity *e, u32 sound); // 0x02076f6c
 }
 

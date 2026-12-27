@@ -65,7 +65,7 @@ void CellAnimation_Update(NNSG2dCellAnimation *player) {
     if (player->cursor.active->duration == 0) {
         return;
     }
-    content = (ResAnimContentSRT *)ResRef_GetWord(&player->cursor);
+    content = (ResAnimContentSRT *)ResCursor_GetContent(&player->cursor);
     bank = player->cellBank;
     player->cell = NNS_G2dGetCellDataByIdx(bank, content->cellIndex);
     type = (u8)player->cursor.sequence->animType;

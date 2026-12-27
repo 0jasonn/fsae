@@ -251,7 +251,7 @@ void op_init(void) {
         displayState.bg[3].scrollY = 0xb0;
         mapState.scrollX = zero;
         mapState.scrollY = 0xb0;
-        em2f_mapFlag = zero;
+        plttUploadMainPendingMask = zero;
     }
     displayState.displayFlags |= 0x1b00;
     CockpitRequestRedraw();

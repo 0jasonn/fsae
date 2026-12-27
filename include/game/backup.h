@@ -11,8 +11,8 @@ typedef struct SaveLoadState {
 } SaveLoadState;
 
 s8 ReadCartInfo(u32 *data);                 // ReadCartInfo(unsigned long*), 0x02056188 (src/game/backup.cpp)
-s32 Knife_writeHeaderBlock(const u32 *data); // 0x02056174 (src/game/backup.cpp)
-void *Knife_getSaveBuffer(void);
+s32 Knife_writeSystemBlock(const u32 *data); // 0x02056174 (src/game/backup.cpp)
+void *Knife_getSaveLoadState(void);
 
 extern const u32 defaultSaveSystemBlock[4]; // default save header ("S4FT")
 

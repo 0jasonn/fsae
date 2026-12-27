@@ -17,13 +17,12 @@ typedef struct SoundVolumeState {
 extern SoundVolumeState soundVolumeState;
 extern "C" void m4aSongNumSetParam(u16 value, u16 mask, s32 current);
 
-// Sets the volume of a song to soundVolumeState.volume while sound is enabled. The parameter is the song number despite
-// its name.
-void volumeSet(u32 volume) {
+// Sets the volume of song songId to soundVolumeState.volume while sound is enabled.
+void volumeSet(u32 songId) {
     if (soundVolumeState.enabled == 0) {
         return;
     }
-    m4aSongNumSetParam((u16)volume, 0xffff, soundVolumeState.volume);
+    m4aSongNumSetParam((u16)songId, 0xffff, soundVolumeState.volume);
 }
 
 // SoundInit (0x02076f40): clears the state, then sets the default volume

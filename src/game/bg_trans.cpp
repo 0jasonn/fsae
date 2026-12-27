@@ -1,6 +1,6 @@
 #include "engine/functions.h"
 #include "engine/vblank_request.h"
-#include "engine/em2f_map_flag.h"
+#include "engine/pltt_upload_mask.h"
 #include "engine/bg_buff.h"
 #include "engine/palette_buff.h"
 #include "game/ending.h"
@@ -39,10 +39,10 @@ void Change_Buffer(void) {
     objOamWritePtr = (u32)(getObjAttrBuffer(bank) + 0xc0);
     mdmaQueueEnd = mdmaQueueWritePtr;
     mdmaQueueWritePtr = (u32)getColorBuffer(bank);
-    plttUploadMainMask = em2f_mapFlag;
+    plttUploadMainMask = plttUploadMainPendingMask;
     plttUploadFadedMask = plttUploadFadedPendingMask;
     plttUploadFadedPendingMask = 0;
-    em2f_mapFlag = 0;
+    plttUploadMainPendingMask = 0;
     cgSubTransMask = cgSubTransPendingMask;
     cgSubTransPendingMask = 0;
     MIi_CpuCopy32(displayStatePtr, &displayStateLatched, 0x6c);

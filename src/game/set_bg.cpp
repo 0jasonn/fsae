@@ -24,27 +24,27 @@ void set_bg_char_xywh(u8 *buf, s32 x, s32 y, s32 w, s32 h, u16 palette, u16 char
 }
 
 // set_bg_char_8_8(unsigned char*, long, long, unsigned short, unsigned short) (0x0209b394): sets the character and palette of one cell.
-void set_bg_char_8_8(u8 *buf, s32 x, s32 y, u16 palette, u16 charSize) {
+void set_bg_char_8_8(u8 *buf, s32 x, s32 y, u16 palette, u16 charNo) {
     s32 offset = (x + (y << 5)) << 1;
     s32 mask = -0x400;
 
-    *(u16 *)(buf + offset) = (*(u16 *)(buf + offset) & mask) | (charSize & ((u32)mask >> 22));
+    *(u16 *)(buf + offset) = (*(u16 *)(buf + offset) & mask) | (charNo & ((u32)mask >> 22));
     *(u16 *)(buf + offset) = (*(u16 *)(buf + offset) & ~0xf000) | (((u32)palette << 28) >> 16);
 }
 
-// Writes a 2 by 2 cell picture: characters charSize, +1, +32 and +33 with the palette.
-void set_bg_char_16_16(u8 *buf, s32 x, s32 y, u16 palette, u16 charSize) {
+// Writes a 2 by 2 cell picture: characters charNo, +1, +32 and +33 with the palette.
+void set_bg_char_16_16(u8 *buf, s32 x, s32 y, u16 palette, u16 charNo) {
     s32 top = x + (y << 5);
     s32 bottom = x + ((y + 1) << 5);
     BgTextCell *a = (BgTextCell *)(buf + (top << 1));
     BgTextCell *b = (BgTextCell *)(buf + (bottom << 1));
-    a[0].character = charSize;
+    a[0].character = charNo;
     a[0].palette = palette;
-    b[0].character = (u16)(charSize + 32);
+    b[0].character = (u16)(charNo + 32);
     b[0].palette = palette;
-    a[1].character = (u16)(charSize + 1);
+    a[1].character = (u16)(charNo + 1);
     a[1].palette = palette;
-    b[1].character = (u16)(charSize + 33);
+    b[1].character = (u16)(charNo + 33);
     b[1].palette = palette;
 }
 
@@ -83,7 +83,7 @@ void set_bg_NULL_16_16(u8 *buf, s32 x, s32 y) {
 }
 
 // Fills 2 by 2 cells with the same character and palette.
-void set_bg_NULL_16_16_pal_chr(u8 *buf, s32 x, s32 y, u16 palette, u16 charSize) {
+void set_bg_NULL_16_16_pal_chr(u8 *buf, s32 x, s32 y, u16 palette, u16 charNo) {
     s32 top = x + (y << 5);
     s32 bottom = x + ((y + 1) << 5);
     BgTextCell *a = (BgTextCell *)(buf + (top << 1));
@@ -92,25 +92,25 @@ void set_bg_NULL_16_16_pal_chr(u8 *buf, s32 x, s32 y, u16 palette, u16 charSize)
     *(u16 *)&b[0] = 0;
     *(u16 *)&a[1] = 0;
     *(u16 *)&b[1] = 0;
-    a[0].character = charSize;
+    a[0].character = charNo;
     a[0].palette = palette;
-    b[0].character = charSize;
+    b[0].character = charNo;
     b[0].palette = palette;
-    a[1].character = charSize;
+    a[1].character = charNo;
     a[1].palette = palette;
-    b[1].character = charSize;
+    b[1].character = charNo;
     b[1].palette = palette;
 }
 
-// Writes a picture one cell wide and two high: characters charSize and charSize + 32.
-void set_bg_char_8_16(u8 *buf, s32 x, s32 y, u16 palette, u16 charSize) {
+// Writes a picture one cell wide and two high: characters charNo and charNo + 32.
+void set_bg_char_8_16(u8 *buf, s32 x, s32 y, u16 palette, u16 charNo) {
     s32 top = x + (y << 5);
     BgTextCell *first = (BgTextCell *)(buf + (top << 1));
     s32 bottom = x + ((y + 1) << 5);
     BgTextCell *next = (BgTextCell *)(buf + (bottom << 1));
-    first->character = charSize;
+    first->character = charNo;
     first->palette = palette;
-    charSize += 32;
-    next->character = charSize;
+    charNo += 32;
+    next->character = charNo;
     next->palette = palette;
 }

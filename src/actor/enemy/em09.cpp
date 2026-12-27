@@ -390,7 +390,7 @@ void em09_kuttsuki_reset(Entity *e) {
 }
 
 // Per-frame update of em10: runs the handler for the enemy's condition (em10_actions).
-void Boss_RunStateTable(Entity *e) {
+void Em10(Entity *e) {
     EnemyFunctionHandler(e, em10_actions);
 }
 

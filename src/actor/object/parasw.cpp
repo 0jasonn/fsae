@@ -154,7 +154,7 @@ void ps02_end(Entity *e) {
     PutObjWork(e);
 }
 
-// Set object 0x1c: runs the torch puzzle of e->type (taimatsu_puzzle_00 or _01). (Provisional name.)
-void parasw_typeDispatch(Entity *e) {
-    parasw_typeActions[e->type](e);
+// Set object 0x1c: runs the torch puzzle of e->type (taimatsu_puzzle_00 or _01).
+void Set1c(Entity *e) {
+    set1c_typeActions[e->type](e);
 }

@@ -76,7 +76,7 @@ void ending_init(void) {
     taskStep = 1;
     taskSubStep = 0;
     objMoveFunc();
-    em2f_mapFlag = 0;
+    plttUploadMainPendingMask = 0;
     ComRequest(5);
     effectState.frames = 0;
 }
@@ -86,7 +86,7 @@ void ending_link_init(void) {
     u8 i;
     selectEndingLink();
     for (i = 0; i < gameState.playerCount; i++) {
-        Entity *e = Set55_Create(i);
+        Entity *e = Set56_Create(i);
         u8 slot = 3 - i;
         e->spriteSettings.draw = 1;
         e->x.HALF.HI = 0x1f8 - ((gameState.playerCount - 1) << 3) + (i << 4);
@@ -528,7 +528,7 @@ void finale_init(void) {
     npcWorks[1].entity = GetSetWork(0x5a, 3, 0);
     npcWorks[2].entity = GetSetWork(0x5a, 3, 1);
     npcWorks[3].entity = GetSetWork(0x5a, 3, 2);
-    player = Set55_Create(0);
+    player = Set56_Create(0);
     player->spriteSettings.draw = 1;
     player->x.HALF.HI = 0x70;
     player->y.HALF.HI = 0x110;
@@ -542,7 +542,7 @@ void finale_init(void) {
     npc = npcWorks[0].entity;
     npc->x.HALF.HI = 0x90;
     npc->y.HALF.HI = 0x110;
-    em2f_mapFlag = 0;
+    plttUploadMainPendingMask = 0;
     taskSubStep++;
     subTask_staffroll_start_finale();
     ComRequest(4);

@@ -13,7 +13,7 @@ public:
     virtual void setVolume(s32 volume);   // slot 3
     virtual void setPan(s32 pan);         // slot 4
     virtual void stopSlot(void);          // slot 5
-    virtual void pauseSlot(s32 resume);   // slot 6
+    virtual void pauseSlot(s32 pause);    // slot 6
 
     s32 id;             // 0x04: number of the sound that plays
     u16 fadeFrames;     // 0x08: frames left in the volume fade

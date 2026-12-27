@@ -6,7 +6,7 @@
 #include "engine/entity.h"
 
 extern "C" {
-void Mem_SetCore(void *dst, s32 value, u32 size);
+void __fill_mem(void *dst, s32 value, u32 size);
 }
 
 #endif

@@ -13,8 +13,8 @@ void WirelessAllocator_deallocate(void *allocator, void *block) {
 }
 
 // Passes its last two arguments to EL_GetGlobalAdr and returns the block.
-void *ElGlobalAdrThunk(void *unused, u32 offset, u32 size) {
-    return ((void *(*)(u32, u32))EL_GetGlobalAdr)(offset, size);
+void *ElGlobalAdrThunk(void *unused, u32 size, u32 align) {
+    return ((void *(*)(u32, u32))EL_GetGlobalAdr)(size, align);
 }
 
 // Decompresses the block b to a with MI_UncompressLZ16 (arguments swapped).

@@ -47,7 +47,7 @@ s32 ZeldaRamInitialize(void) {
     }
     if (ReadCartInfo((u32 *)&ZeldaRamAlias::multiSioSelect) != 0) {
         MIi_CpuCopy32(defaultSaveSystemBlock, &ZeldaRamAlias::multiSioSelect, 0x10);
-        Knife_writeHeaderBlock((const u32 *)&ZeldaRamAlias::multiSioSelect);
+        Knife_writeSystemBlock((const u32 *)&ZeldaRamAlias::multiSioSelect);
     }
     return -1;
 }

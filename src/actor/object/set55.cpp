@@ -5,7 +5,7 @@
 #include "engine/entity.h"
 
 // Actor set55: a lasting effect on the player entity in child, passed on to players it touches. Type 0 belongs to
-// player status bit 0x800, other types to bit 0x400. The file also holds Set55_Create.
+// player status bit 0x800, other types to bit 0x400. The file also holds Set56_Create.
 
 typedef struct Vars_Set55 {
     /* 00 */ u8 unk_00[0x64];
@@ -205,7 +205,7 @@ void set55_movef(Entity *e) {
 }
 
 // Creates the set actor 0x56 for player a, with that player's palette and tiles, and makes it the entity of the player.
-Entity *Set55_Create(s32 a) {
+Entity *Set56_Create(s32 a) {
     Entity *set;
 
     set = GetSetWork(0x56, a, 0);

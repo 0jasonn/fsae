@@ -23,7 +23,7 @@ extern u32 plttUploadFadedPendingMask;
 
 #include "engine/cockpit_state.h"
 #include "engine/em12_type_masks.h"
-#include "engine/em2f_map_flag.h"
+#include "engine/pltt_upload_mask.h"
 extern VoidFunc const endingFinaleTable[];
 extern VoidFunc const finaleDemoTable[];
 extern VoidFunc const endingRescueTable[];

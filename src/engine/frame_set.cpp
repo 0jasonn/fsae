@@ -49,15 +49,15 @@ extern "C" {
 void MakeMapScreen(const void *src, void *dst);
 }
 #include "engine/palette_buff.h"
-#include "engine/em2f_map_flag.h"
+#include "engine/pltt_upload_mask.h"
 
 // Saves both layers' screens, builds new ones from data_02140fa0 and data_02148fa0, copies palette row 5 to row 0x15
-// and marks it in em2f_mapFlag (dirty rows).
+// and marks it in plttUploadMainPendingMask (dirty rows).
 void MultiRoomSet(void) {
     MIi_CpuCopy32(bgBuffLayer1.screen, bgBuffLayer1.screenSave, 0x2000);
     MIi_CpuCopy32(bgBuffLayer2.screen, bgBuffLayer2.screenSave, 0x2000);
     MakeMapScreen((u8 *)data_02140fa0, &bgBuffLayer1);
     MakeMapScreen((u8 *)data_02148fa0, &bgBuffLayer2);
     MIi_CpuCopyFast(&mainPaletteBuffer[0x50], &mainPaletteBuffer[0x150], 0x20);
-    em2f_mapFlag |= 0x200000;
+    plttUploadMainPendingMask |= 0x200000;
 }

@@ -26,8 +26,8 @@ void Em29(Entity *e) {
             e->action = 6;
             e->timer = 0x1e;
             SPRITE_VIEW(e)->b8 |= 2;
-            W(e)->subPosX = 0xf0;
-            W(e)->subPosY = 0x120;
+            W(e)->scaleX = 0xf0;
+            W(e)->scaleY = 0x120;
             parent->triggerFlags &= 0xfe;
         }
     }
@@ -46,7 +46,7 @@ void Em29(Entity *e) {
 }
 
 // Sets the start height and draw order by type, picks a first move and starts with a small picture (scale in
-// subPosX/subPosY).
+// scaleX/scaleY).
 void em29_init(Entity *e) {
     e->action = 1;
     e->spriteSettings.draw = 1;
@@ -64,33 +64,33 @@ void em29_init(Entity *e) {
     moveInit(e);
     InitAnimationForceUpdate(e, 0);
     AllocAffineSlot(e);
-    W(e)->subPosX = 0x800;
-    W(e)->subPosY = 0x600;
-    scrollArgs[0] = W(e)->subPosX;
-    scrollArgs[1] = W(e)->subPosY;
+    W(e)->scaleX = 0x800;
+    W(e)->scaleY = 0x600;
+    scrollArgs[0] = W(e)->scaleX;
+    scrollArgs[1] = W(e)->scaleY;
     scrollArgs[2] = 0;
     ObjAffineSet2((const KnifeObjAffineSrcData *)scrollArgs, e);
 }
 
 // Grows the picture (kakudai) to the type's size by stepping the scale down to em29_scrollLimitsOut.
 void em29_kakudai(Entity *e) {
-    W(e)->subPosX -= 0x18;
-    W(e)->subPosY -= 0x10;
+    W(e)->scaleX -= 0x18;
+    W(e)->scaleY -= 0x10;
     u16 limitX = em29_scrollLimitsOut[e->type * 2];
     u8 clampedX = 0;
-    if (W(e)->subPosX <= limitX) {
-        W(e)->subPosX = limitX;
+    if (W(e)->scaleX <= limitX) {
+        W(e)->scaleX = limitX;
         clampedX = 1;
     }
     u16 limitY = em29_scrollLimitsOut[e->type * 2 + 1];
-    if (W(e)->subPosY <= limitY) {
-        W(e)->subPosY = limitY;
+    if (W(e)->scaleY <= limitY) {
+        W(e)->scaleY = limitY;
         if (clampedX) {
             e->action = 2;
         }
     }
-    scrollArgs[0] = W(e)->subPosX;
-    scrollArgs[1] = W(e)->subPosY;
+    scrollArgs[0] = W(e)->scaleX;
+    scrollArgs[1] = W(e)->scaleY;
     scrollArgs[2] = 0;
     ObjAffineSet2((const KnifeObjAffineSrcData *)scrollArgs, e);
     UpdateAnimationSingleFrame(e);
@@ -125,17 +125,17 @@ void em29_move(Entity *e) {
 
 // Starts to suck: changes the scale towards em29_scrollLimitsIn and raises the piece to em29_sinkZ.
 void em29_vacuumInit(Entity *e) {
-    W(e)->subPosX += 8;
-    W(e)->subPosY -= 8;
+    W(e)->scaleX += 8;
+    W(e)->scaleY -= 8;
     u16 limitX = em29_scrollLimitsIn[e->type * 2];
     u8 reached = 0;
-    if (W(e)->subPosX >= limitX) {
-        W(e)->subPosX = limitX;
+    if (W(e)->scaleX >= limitX) {
+        W(e)->scaleX = limitX;
         reached++;
     }
     u16 limitY = em29_scrollLimitsIn[e->type * 2 + 1];
-    if (W(e)->subPosY <= limitY) {
-        W(e)->subPosY = limitY;
+    if (W(e)->scaleY <= limitY) {
+        W(e)->scaleY = limitY;
         reached++;
     }
     e->z.WORD -= 0x8000;
@@ -147,8 +147,8 @@ void em29_vacuumInit(Entity *e) {
             e->timer = 1;
         }
     }
-    scrollArgs[0] = W(e)->subPosX;
-    scrollArgs[1] = W(e)->subPosY;
+    scrollArgs[0] = W(e)->scaleX;
+    scrollArgs[1] = W(e)->scaleY;
     scrollArgs[2] = 0;
     ObjAffineSet2((const KnifeObjAffineSrcData *)scrollArgs, e);
     UpdateAnimationSingleFrame(e);
@@ -171,17 +171,17 @@ void em29_vacuum(Entity *e) {
 
 // Changes scale and height back, then moves again.
 void em29_vacuumEnd(Entity *e) {
-    W(e)->subPosX -= 8;
-    W(e)->subPosY += 8;
+    W(e)->scaleX -= 8;
+    W(e)->scaleY += 8;
     u16 limitX = em29_scrollLimitsOut[e->type * 2];
     u8 reached = 0;
-    if (W(e)->subPosX <= limitX) {
-        W(e)->subPosX = limitX;
+    if (W(e)->scaleX <= limitX) {
+        W(e)->scaleX = limitX;
         reached++;
     }
     u16 limitY = em29_scrollLimitsOut[e->type * 2 + 1];
-    if (W(e)->subPosY >= limitY) {
-        W(e)->subPosY = limitY;
+    if (W(e)->scaleY >= limitY) {
+        W(e)->scaleY = limitY;
         reached++;
     }
     e->z.WORD += 0x8000;
@@ -192,8 +192,8 @@ void em29_vacuumEnd(Entity *e) {
             e->action = 2;
         }
     }
-    scrollArgs[0] = W(e)->subPosX;
-    scrollArgs[1] = W(e)->subPosY;
+    scrollArgs[0] = W(e)->scaleX;
+    scrollArgs[1] = W(e)->scaleY;
     scrollArgs[2] = 0;
     ObjAffineSet2((const KnifeObjAffineSrcData *)scrollArgs, e);
     UpdateAnimationSingleFrame(e);
@@ -206,10 +206,10 @@ void em29_die(Entity *e) {
     }
     e->timer--;
     if (e->timer != 0) {
-        W(e)->subPosX -= 4;
-        W(e)->subPosY += 8;
-        scrollArgs[0] = W(e)->subPosX;
-        scrollArgs[1] = W(e)->subPosY;
+        W(e)->scaleX -= 4;
+        W(e)->scaleY += 8;
+        scrollArgs[0] = W(e)->scaleX;
+        scrollArgs[1] = W(e)->scaleY;
         scrollArgs[2] = 0;
         ObjAffineSet2((const KnifeObjAffineSrcData *)scrollArgs, e);
         UpdateAnimationSingleFrame(e);

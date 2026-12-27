@@ -63,6 +63,6 @@ void takara_set(u8 *list, FRAME_INFO_ *frame, u8 flag);     // 0x0204d788
 void parts_set(FRAME_INFO_ *frame, u32 flags);              // 0x0204db38
 void FrameLoad_Select(void);                                // 0x0204df84
 }
-void GameState_SetTrackVariant(void);
+void GameState_SetThemeNo(void);
 
 #endif

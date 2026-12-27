@@ -48,7 +48,7 @@ void ranking_player_set(void) {
     u8 i;
     Entity *link;
     for (i = 0; i < gameState.playerCount; i++) {
-        link = Set55_Create(i);
+        link = Set56_Create(i);
         link->spriteSettings.draw = 1;
         link->y.HALF.HI = 0x1d8;
         switch (gameState.playerCount) {

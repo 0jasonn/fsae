@@ -85,8 +85,8 @@ s32 ResCursor_Seek(ResAnimCursor *cursor, u32 index) {
     return 0;
 }
 
-// ResRef_GetWord (provisional name): the content of the last frame with a duration.
-u32 ResRef_GetWord(ResAnimCursor *cursor) {
+// ResCursor_GetContent (provisional name): the content of the last frame with a duration.
+u32 ResCursor_GetContent(ResAnimCursor *cursor) {
     return (u32)cursor->active->content;
 }
 

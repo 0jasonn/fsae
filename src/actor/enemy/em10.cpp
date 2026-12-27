@@ -35,7 +35,7 @@ void em10_init(Entity *e) {
 }
 
 // Empty: the sleeping action, only a hit ends it.
-void Boss_NoOp(Entity *e) {
+void em10_nop(Entity *e) {
 }
 
 // Waking animation: shakes, then turns harmful and clears the collision under it, then starts to move towards the

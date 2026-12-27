@@ -132,7 +132,7 @@ void doorsel_appear(void) {
     case 0:
         for (i = 0; i < gameState.playerCount; i++) {
             s16 *pos = GetTablePlNum(doorSelPlayerPos, i);
-            Entity *sprite = Set55_Create(i);
+            Entity *sprite = Set56_Create(i);
             sprite->spriteSettings.draw = 2;
             sprite->x.HALF.HI = pos[0] + 8;
             sprite->y.HALF.HI = pos[1] + 0x10;

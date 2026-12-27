@@ -84,7 +84,7 @@
     .extern _Z18GetFacingDirectionP9OBJ_WORK_S0_
     .extern _Z19CheckCubeKaitengiriP9OBJ_WORK_
     .extern _Z20CalculateDirectionTossss
-    .extern _Z22Entity_InitSpriteColorP9OBJ_WORK_
+    .extern _Z23Entity_InitAffineDoubleP9OBJ_WORK_
     .extern _Z24InitAnimationForceUpdateP9OBJ_WORK_h
     .extern _Z26UpdateAnimationSingleFrameP9OBJ_WORK_
     .extern _Z6Randomv

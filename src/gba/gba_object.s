@@ -68,7 +68,7 @@
     .extern _Z17PlWeaponFireCheckP9OBJ_WORK_
     .extern _Z18GetFacingDirectionP9OBJ_WORK_S0_
     .extern _Z19CheckCubeKaitengiriP9OBJ_WORK_
-    .extern _Z22Entity_InitSpriteColorP9OBJ_WORK_
+    .extern _Z23Entity_InitAffineDoubleP9OBJ_WORK_
     .extern _Z6Randomv
     .extern _Z7fix_divll
     .extern _Z7fix_mulss

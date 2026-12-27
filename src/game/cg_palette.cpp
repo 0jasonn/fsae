@@ -1,6 +1,6 @@
 #include "engine/functions.h"
 
-#include "engine/em2f_map_flag.h"
+#include "engine/pltt_upload_mask.h"
 #include "engine/palette_buff.h"
 
 // CgPalletSet (0x02029c60): copies `count` palette slots starting at `slot` into the palette buffer, translating every
@@ -17,7 +17,7 @@ void CgPalletSet(u16 *source, u32 slot, u32 count) {
     while (--remaining != 0) {
         mask |= mask << 1;
     }
-    em2f_mapFlag |= mask;
+    plttUploadMainPendingMask |= mask;
     table = colorAdjustTable;
     dest = mainPaletteBuffer + slot * 16;
     bytes = count * 32;

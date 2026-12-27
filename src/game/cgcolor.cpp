@@ -6,7 +6,7 @@
 // SetDataVBlank (SetDataVBlank(void const*, void*, unsigned long))
 
 #include "engine/palette_buff.h"
-#include "engine/em2f_map_flag.h"
+#include "engine/pltt_upload_mask.h"
 
 // SetCgColor (0x02029d0c): stores colour at index. With a colour adjust table, the colour is the OR of three table entries
 // (5-bit fields 0..4, 5..9 and 10..14 of colour, the second and third table halves are offset by 0x20 and 0x40).
@@ -18,7 +18,7 @@ void SetCgColor(u32 index, u32 color) {
         color = table[color & 0x1f] | table[((color & 0x3e0) >> 5) + 0x20] | table[((color & 0x7c00) >> 10) + 0x40];
     }
     mainPaletteBuffer[index] = color;
-    em2f_mapFlag |= 1 << (index >> 4);
+    plttUploadMainPendingMask |= 1 << (index >> 4);
 }
 
 // SetDataVBlank (0x02029d88): queues a VBlank transfer (source, destination, size) unless two are already queued.

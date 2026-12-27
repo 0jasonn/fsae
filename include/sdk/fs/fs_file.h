@@ -137,7 +137,7 @@ extern "C" {
 #endif
 void FS_InitFile(FSFile *file);
 s32 FS_FindDir(FSFile *file, const char *path);
-s32 FS_OpenFileDirect(FSFile *file, struct FSArchive *arc, u32 bottom, u32 id, u32 top);
+s32 FS_OpenFileDirect(FSFile *file, struct FSArchive *arc, u32 top, u32 bottom, u32 id);
 s32 FS_CloseFile(FSFile *file);
 s32 FS_CloseDirectory(FSFile *dir);
 s32 FS_OpenDirectory(FSFile *dir, const char *path, u32 mode);

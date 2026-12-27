@@ -247,7 +247,7 @@ void type0_bgreset(Entity *e) {
     e->timer--;
     if (e->timer == 5) {
         MapLoad(set69_bgResetMap, 1);
-        em2f_mapFlag = 0;
+        plttUploadMainPendingMask = 0;
         return;
     }
     if (e->timer != 0) {

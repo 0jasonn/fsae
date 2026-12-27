@@ -24,38 +24,19 @@ applied. Change one point per commit, with all users, and check the ROM.
 
 ## Names that do not fit
 
-None of these is an original name, so they can be changed.
+Names that look wrong but stay, because they are original:
 
-| Name | What the code shows |
-|---|---|
-| `fade_native_init_*`, `fade_native.cpp` | Set-up of areas with random blocks, called through the area table; no fades |
-| `Set52`, `set52_actions` | Dispatcher and table of actor set53; `set52_init`, `set52_move` and `set52_end` do belong to set52 |
-| `set5c_update`, `Set55_Create` | Dispatches actor set5d, creates actor set56 |
-| `parasw_typeDispatch`, `set1a_typeDispatch` | Dispatch the `taimatsu_puzzle` actors (set1c) and the `parasw` actors |
-| `pot_typeDispatch`, `pot_typeHandlers` | Dispatch the objects of the opening and ending demos, no pots |
-| `Boss_RunStateTable`, `Boss_GenericKnockbackB`, `Boss_NoOp` | Entry points of em10 to em12; nothing shows that they are bosses |
-| `Entity_InitSpriteColor` | Sets up double-size affine drawing |
-| `GameState_SetTrackVariant` | Sets `themeNo` |
-| `Knife_getSaveBuffer` | Returns `saveLoadState`, not the buffer |
-| `Knife_writeHeaderBlock` | Writes the system block (entry 7) and ignores its argument |
-| `em2f_mapFlag` | The fade code uses it as a mask of palettes to upload |
-| `fileSelUIView_moveInReturn`, `fileSelUIView_moveOut` | The first slides the view out to the left, the second slides the objects in |
-| `EXT_TestResetCounter` | Static initializer of `paneClassInfo` |
-| `FATFSi_ConvertArcnameToSjis` | Cuts each character to a byte and appends `:`, converts nothing |
-| `Ctrl_isSlotGroup`, `ResRef_GetWord` | Tests the default DMA channel; returns the content of the current frame |
-| `CopyBytes`, `Mem_Set` and neighbours | `memcpy`, `memset` and `memcmp` of the C library |
+- `fade_native_init_*` (`fade_native.cpp`) sets up areas with random blocks and has nothing to do with fades. The original name of these
+  functions is `native_init`; it occurs many times, so the project added the prefix (the module that stands before them in the ROM) and the
+  address.
+- `FATFSi_ConvertArcnameToSjis` only cuts each character to a byte and appends `:`. The name comes from the SDK library
+  (`config/eur/sdk_matches.jsonl`).
 
-Fields and parameters:
+Fields and data that can still be changed:
 
-- em17 `carryFlag` and `carryTimer` hold its flight from the player, em19 `em19_poseTable` holds hit types, em08 `flashTimer` times a sound.
-- em2f `stormTimer` is the radius of the storm ring, `stormAngle` its phase.
-- `subPosX` and `subPosY` in `em28.h` and `em29.h` are the affine scale.
-- `isBg` of the `TextRenderer` getters means the main screen, `charSize` of the `set_bg_char_*` functions is a character number, `resume` of
-  `pauseSlot` is 1 to pause.
-- `EL_GetGlobalAdr` and `ElGlobalAdrThunk` name their parameters `offset, size`; they are size and alignment. `volume` of `volumeSet` is a
-  song number.
+- `em29_scrollLimitsOut` and its neighbours hold limits of the affine scale, not of a scroll position.
+- `moveScale` and `moveOffset` of `Vars_Tama10Parent` are the ring radius and phase of em2f (`stormRadius`, `stormPhase`).
 - `res_chunk_b.cpp` declares `ResTable_Relocate` with a `void *` result, `res_table.cpp` defines it as `void`.
-- `FS_OpenFileDirect` in `fs_file.h` names its last parameters `bottom, id, top`; the code uses them as start, end and file id.
 
 ## Odd behaviour of the original game
 

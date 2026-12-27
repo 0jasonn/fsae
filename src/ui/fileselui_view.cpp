@@ -203,8 +203,7 @@ void fileSelUIView_resetFileTagPos(FileSelUIView *self, s32 x, s32 y) {
     }
 }
 
-// fileSelUIView::move (0x020a7a60) and its wrappers for the move kinds 0 to 3 (0x020a8138 to 0x020a8168). The mode 2
-// wrapper at 0x020a8158 carries the symbol name fileSelUIView_moveInReturn.
+// fileSelUIView::move (0x020a7a60) and its wrappers for the move kinds 0 to 3 (0x020a8138 to 0x020a8168).
 
 #define CTRL (&fileSelCtrl)
 
@@ -224,7 +223,7 @@ void fileSelUIView_resetLinkPos(FileSelUIView *self, s32 x, s32 y) {
 
 // fileSelUIView::move(long) (0x020a7a60): slides the file select objects. 0 moves everything in (the title objects
 // from the left, the file rows from the right), 1 moves them in again after the selected file (offset by the slot),
-// 2 and 3 move them out (towards the left, respectively towards the right). The view itself is not used. The loop
+// 2 and 3 move them out (the file rows towards the left, respectively towards the right). The view itself is not used. The loop
 // counters are separate variables: one shared counter gives other registers in case 1.
 void fileSelUIView_move(void *self, s32 mode) {
     s32 frames;
@@ -341,13 +340,13 @@ void fileSelUIView_moveIn(void *self) {
     fileSelUIView_move(self, 0);
 }
 
-// Slides the file select objects in again around the selected file (move 1).
-void fileSelUIView_moveOut(void *self) {
+// Slides the file select objects in again when coming back from the next view, around the selected file (move 1).
+void fileSelUIView_moveInReturn(void *self) {
     fileSelUIView_move(self, 1);
 }
 
-// fileSelUIView::move(2): slides the file select objects out towards the left.
-extern "C" void fileSelUIView_moveInReturn(void *self) {
+// Slides the file select objects out when the next view opens: titles to the right, file rows to the left (move 2).
+extern "C" void fileSelUIView_moveOut(void *self) {
     fileSelUIView_move(self, 2);
 }
 
@@ -387,7 +386,7 @@ void fileSelUIView_update(FileSelUIView *self) {
         knife_title_dialogDisp(0x834);
         break;
     case 1:
-        fileSelUIView_moveOut(self);
+        fileSelUIView_moveInReturn(self);
         self->state = 5;
         if (self->base.viewStack[self->base.stackIndex]->viewId != 1) {
             knife_title_dialogDisp(0x834);
@@ -459,7 +458,7 @@ void fileSelUIView_update(FileSelUIView *self) {
                     basedUIView_push_view((basedUIView *)self, self->modeSelView);
                 } else {
                     self->state = 0x10;
-                    fileSelUIView_moveInReturn(self);
+                    fileSelUIView_moveOut(self);
                     UIObject_movePos(&fileSelTopPanel, sTopPanelPos[0] << 12, (sTopPanelPos[1] + sTopPanelHiddenY) << 12, sPanelLeaveFrames,
                                      ANIMATION_CURVE_EASE_IN);
                     UIObject_movePos(&fileSelListPanel, sListPanelPos[0] << 12, (sListPanelPos[1] + sListPanelHiddenY) << 12, sPanelLeaveFrames,

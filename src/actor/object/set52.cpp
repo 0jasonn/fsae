@@ -3,7 +3,7 @@
 #include "engine/player.h"
 #include "engine/frame_counter.h"
 
-// The later states of the charge effect (set52_init, set52_move and set52_end, run by tame_actions), and Set52, the
+// The later states of the charge effect (set52_init, set52_move and set52_end, run by tame_actions), and Set53, the
 // dispatcher of set actor 0x53, the rowing boat.
 
 // set52_init, 0x02070598: the marker that follows a player: takes the player's facing and starts the animation of that
@@ -27,7 +27,7 @@ void set52_init(Entity *e) {
     }
 }
 
-extern const EntityFunc set52_actions[]; // indexed by e->action
+extern const EntityFunc set53_actions[]; // indexed by e->action
 
 // Follows the player and flashes while their actionFlags are set; once they clear, starts the end animation if the
 // current one has finished, else removes itself.
@@ -60,7 +60,7 @@ void set52_end(Entity *e) {
     }
 }
 
-// Runs the handler of the current action of the rowing boat. (Provisional name.)
-void Set52(Entity *e) {
-    set52_actions[e->action](e);
+// Runs the handler of the current action of the rowing boat.
+void Set53(Entity *e) {
+    set53_actions[e->action](e);
 }

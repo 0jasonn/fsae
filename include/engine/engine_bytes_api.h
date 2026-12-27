@@ -8,9 +8,9 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-u8 *FindByteBackward(const u8 *buf, int value, u32 count);
-void *CopyBytes(void *dst, const void *src, u32 count); // memcpy (0x02005dc0), returns dst
-void *Mem_Set(void *dst, s32 value, u32 size); // memset (0x02005de0), returns dst
+u8 *__memrchr(const u8 *buf, int value, u32 count);
+void *memcpy(void *dst, const void *src, u32 count); // returns dst
+void *memset(void *dst, s32 value, u32 size); // returns dst
 #ifdef __cplusplus
 }
 #endif

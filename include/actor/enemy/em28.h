@@ -8,8 +8,8 @@ typedef struct Vars_0204112c {
     /* 00 */ u8 unk_00[0x64];
     /* 64 */ Entity *target;      // player the enemy tracks
     /* 68 */ u8 unk_68[0x8];
-    /* 70 */ u16 subPosX;         // affine scale (ObjAffineSet2), stepped by 0x18 per frame
-    /* 72 */ u16 subPosY;         // affine scale (ObjAffineSet2), stepped by 0x10 per frame
+    /* 70 */ u16 scaleX;         // x scale (ObjAffineSet2), stepped by 0x18 per frame
+    /* 72 */ u16 scaleY;         // y scale (ObjAffineSet2), stepped by 0x10 per frame
     /* 74 */ u8 restTimer;        // rest time saved when a pause ends
     /* 75 */ u8 turnActive;       // 1 while a turn towards the target is running
     /* 76 */ u8 turnStartDir;     // direction when the turn started

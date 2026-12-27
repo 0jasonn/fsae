@@ -74,8 +74,8 @@ void *GlobalAlloc(u32 size) {
 }
 
 // EL_GetGlobalAdr (0x0208e164): allocates from the global allocator with the given alignment
-void *EL_GetGlobalAdr(u32 offset, u32 size) {
-    return Gz_Memory_GzAllocator_alloc_08e0e0(gzGlobalAllocator, offset, size);
+void *EL_GetGlobalAdr(u32 size, u32 align) {
+    return Gz_Memory_GzAllocator_alloc_08e0e0(gzGlobalAllocator, size, align);
 }
 
 // GlobalFree (0x0208e188): frees a block through the global allocator; declared in functions.h

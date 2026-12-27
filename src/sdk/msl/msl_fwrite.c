@@ -3,8 +3,7 @@
 #include "engine/engine_bytes_api.h"
 
 // Writes count items of size bytes from ptr to the stream through its buffer (MSL __fwrite). A binary stream that is
-// not buffered passes large writes to the stream's write procedure directly. CopyBytes is memcpy and FindByteBackward is
-// memrchr.
+// not buffered passes large writes to the stream's write procedure directly.
 u32 __fwrite(const void *ptr, u32 size, u32 count, MslFile *file) {
     u32 bytesToGo;
     u32 zero = 0;
@@ -44,13 +43,13 @@ u32 __fwrite(const void *ptr, u32 size, u32 count, MslFile *file) {
                 numBytes = bytesToGo;
             }
             if (file->mode.bufferMode == 1 && numBytes != 0) {
-                newline = FindByteBackward(writePtr, '\n', numBytes);
+                newline = __memrchr(writePtr, '\n', numBytes);
                 if (newline != NULL) {
                     numBytes = newline + 1 - writePtr;
                 }
             }
             if (numBytes != 0) {
-                CopyBytes(file->bufferPtr, writePtr, numBytes);
+                memcpy(file->bufferPtr, writePtr, numBytes);
                 writePtr += numBytes;
                 bytesToGo -= numBytes;
                 file->bufferPtr += numBytes;

@@ -52,7 +52,7 @@ s32 Knife_readMediaFlagged(u8 slot, u32 *data) {
 }
 
 // Writes the system block (entry 7, multiSioSelect) to the media; data is not used.
-s32 Knife_writeHeaderBlock(const u32 *data) {
+s32 Knife_writeSystemBlock(const u32 *data) {
     return Knife_WriteToMedia(7, data);
 }
 
@@ -594,6 +594,6 @@ s32 FSResultToKnifeFsResult(s32 result) {
 }
 
 // Returns saveLoadState (the state of the save loading, not the buffer itself).
-void *Knife_getSaveBuffer(void) {
+void *Knife_getSaveLoadState(void) {
     return saveLoadState;
 }

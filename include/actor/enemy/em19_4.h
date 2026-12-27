@@ -6,7 +6,7 @@
 #include "actor/enemy/waitset.h"
 
 extern const u8 em19_hitbox[];          // em19_hitbox, hitbox of em19
-extern const u16 em19_poseTable[];      // em19_poseTable, pose per parent type
+extern const u16 em19_hitTypeTable[];      // hitType per parent type
 extern const EntityFunc em19_stateTable[]; // em19_stateTable, GenericKnockback table of em19
 
 void bgobj_moveset(Entity *e, u8 moveId); // original moveset(OBJ_WORK_*, unsigned char), see enemy/bgobj.h

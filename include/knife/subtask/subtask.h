@@ -19,9 +19,9 @@ extern SubtaskStatusSprite data_0217a41c[];
 extern u8 subtaskVBlankCount; // counts the vertical blanks of the subtask screen (subtask_vblank)
 
 // Background, OAM and status drawing of the subtask screen (original C++ signatures).
-void set_bg_char_8_16(u8 *buf, s32 x, s32 y, u16 palette, u16 charSize);
-void set_bg_char_16_16(u8 *buf, s32 x, s32 y, u16 palette, u16 charSize);
-void set_bg_char_8_8(u8 *buf, s32 x, s32 y, u16 palette, u16 charSize);
+void set_bg_char_8_16(u8 *buf, s32 x, s32 y, u16 palette, u16 charNo);
+void set_bg_char_16_16(u8 *buf, s32 x, s32 y, u16 palette, u16 charNo);
+void set_bg_char_8_8(u8 *buf, s32 x, s32 y, u16 palette, u16 charNo);
 void set_bg_pal_xywh(u8 *buf, s32 x, s32 y, s32 w, s32 h, u16 palette);
 void subtask_draw_total_ruppy(s32 a, s32 b, u32 mode, u8 *buf);
 void subtask_draw_medal(s32 a, s32 b, u32 mode, u8 *buf);

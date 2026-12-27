@@ -22,9 +22,9 @@ void set1a_noop1(Entity *e) {
 void set1a_noop2(Entity *e) {
 }
 
-// Set object 0x1b: runs the switch sequence of e->type (parasw_00 to parasw_02). (Provisional name.)
-void set1a_typeDispatch(Entity *e) {
-    set1a_typeActions[e->type](e);
+// Set object 0x1b: runs the switch sequence of e->type (parasw_00 to parasw_02).
+void Set1b(Entity *e) {
+    set1b_typeActions[e->type](e);
 }
 
 // Returns 1 when all count bits of mask from bit start are set, else 0.

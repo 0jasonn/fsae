@@ -18,13 +18,14 @@ void FadeInit(void) {
     blendRequest.fadeRunning = 1;
 }
 
-// Without palette fading turns the blend off; with it, drops the pending palette uploads and sets em2f_mapFlag.
+// Without palette fading turns the blend off; with it, asks for the upload of the whole
+// plain palette.
 void FadeClear(void) {
     if (blendRequest.fadeRunning == 0) {
         displayState.blendCnt = 0;
         return;
     }
-    em2f_mapFlag = 0xffffffff;
+    plttUploadMainPendingMask = 0xffffffff;
     plttUploadFadedPendingMask = 0;
 }
 
@@ -50,7 +51,7 @@ void FadeSet(u8 mode, u8 step) {
         color = 0x19;
     }
     blendRequest.blendColor = color;
-    em2f_mapFlag = 0;
+    plttUploadMainPendingMask = 0;
 }
 
 // Runs the handler of the fade mode while a fade is on.

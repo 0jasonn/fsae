@@ -62,7 +62,7 @@ void comerror_init(void) {
     displayState.displayFlags = 0x1340;
     displayState.bg[1].cnt = bgCntTable[0x15];
     displayState.bg[1].scrollX = displayState.bg[1].scrollY = 0;
-    obj = Set55_Create(savedLocalPlayerIndex);
+    obj = Set56_Create(savedLocalPlayerIndex);
     obj->spriteSettings.draw = 2;
     obj->spriteSettings.oamPriority = 0;
     obj->x.HALF.HI = 0x80;

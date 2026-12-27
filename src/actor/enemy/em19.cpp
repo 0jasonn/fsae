@@ -59,7 +59,7 @@ void em19_damage(Entity *e) {
     GenericKnockback(e, em19_stateTable);
 }
 
-// Takes hitType from em19_poseTable by the object's type and sets a random time before the first peek.
+// Takes hitType from em19_hitTypeTable by the object's type and sets a random time before the first peek.
 void em19_init(Entity *e) {
     u8 type;
     u8 health;
@@ -69,7 +69,7 @@ void em19_init(Entity *e) {
     e->hitbox = em19_hitbox;
     type = e->parent->type;
     health = e->health;
-    pose = em19_poseTable[type];
+    pose = em19_hitTypeTable[type];
     VARS(Vars_em19, e)->lastHealth = health;
     e->hitType = pose;
     VARS(Vars_em19, e)->moveTimer = (Random() & 0x1f) + 0x1e;

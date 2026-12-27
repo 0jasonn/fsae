@@ -5,7 +5,7 @@
 #include "types.h"
 #include "ui/widget/ctrl_leaf_api.h"
 #include "engine/fs_dirfile_api.h"
-#include "ui/widget/slot_group_api.h"
+#include "ui/widget/default_dma_api.h"
 #include "engine/menu_init.h"
 #include "ui/widget/ctrl_free_api.h"
 #include "ui/widget/ctrl_free_virtual_api.h"
@@ -100,9 +100,9 @@ void *MenuFile_get(s32 id) {
 
 extern s32 GXi_DmaId;
 
-// Ctrl_isSlotGroup() (0x020bc528, provisional name): reads the word GXi_DmaId. Returns 1 when it is 0..3, or 4..7
+// Ctrl_isDefaultDmaSet() (0x020bc528, provisional name): reads the word GXi_DmaId. Returns 1 when it is 0..3, or 4..7
 // (after subtracting 4), otherwise 0. The goto labels keep the branch shape of the original.
-s32 Ctrl_isSlotGroup(void) {
+s32 Ctrl_isDefaultDmaSet(void) {
     s32 v = GXi_DmaId;
     s32 t = -1;
 
@@ -317,7 +317,7 @@ extern "C" void Menu_setupHardware(void *self, const void *param) {
     vblank = GX_VBlankIntr(1);
     menu->sub.wasVBlankIntrOn = (vblank != 0) ? 1 : 0;
     GX_Init();
-    if (Ctrl_isSlotGroup() == 0) {
+    if (Ctrl_isDefaultDmaSet() == 0) {
         GX_SetDefaultDMA(3);
         menu->sub.isDmaSet = 1;
     }

@@ -42,17 +42,17 @@ void em17_damage(Entity *e) {
 }
 
 // File-local overlay. The shared Vars_em17 (enemy/em17.h) has a stray unk_71 byte after the 2-byte field70 union,
-// which moves carryFlag and carryTimer one byte up. The ROM uses 0x72 and 0x73, so this file declares them itself.
+// which moves fleeFlag and fleeTimer one byte up. The ROM uses 0x72 and 0x73, so this file declares them itself.
 typedef struct Vars_em17_2 {
     /* 00 */ u8 unk_00[0x64];
-    /* 64 */ Entity *target; // entity being carried / lifted (set in em17_move)
+    /* 64 */ Entity *target; // player it runs away from (set in em17_move)
     /* 68 */ u8 unk_68[0x8];
     /* 70 */ union {
         u8 liftFlag;    // set by em17_batabata, cleared by em17_lift_throw
         u16 shakeTimer; // countdown in buruburu, also set by em17_fall
     } field70;
-    /* 72 */ u8 carryFlag;  // non-zero while the actor carries its target
-    /* 73 */ u8 carryTimer; // frames until the carry is dropped
+    /* 72 */ u8 fleeFlag;  // non-zero while the actor runs away
+    /* 73 */ u8 fleeTimer; // frames it keeps running after the last player seen
 } Vars_em17_2;
 
 #define V2(e) VARS(Vars_em17_2, e)
@@ -81,8 +81,8 @@ void em17_init(Entity *e) {
     InitAnimationForceUpdate(e, 0);
 }
 
-// Walking: while a player is in range it runs away, from the last two players seen (the flag named carryFlag, which
-// lasts 4 frames after the last sighting). Otherwise it takes a new diagonal direction every 30 frames.
+// Walking: while a player is in range it runs away, from the last two players seen (fleeFlag, which lasts
+// 4 frames after the last sighting). Otherwise it takes a new diagonal direction every 30 frames.
 void em17_move(Entity *e) {
     Entity *child;
 
@@ -94,22 +94,22 @@ void em17_move(Entity *e) {
         if (V2(e)->target != NULL) {
             e->child = V2(e)->target;
         }
-        V2(e)->carryFlag = 1;
-        V2(e)->carryTimer = 4;
+        V2(e)->fleeFlag = 1;
+        V2(e)->fleeTimer = 4;
         if (child == V2(e)->target) {
             e->child = NULL;
         }
         V2(e)->target = child;
-    } else if (V2(e)->carryTimer != 0) {
-        V2(e)->carryTimer--;
-        if (V2(e)->carryTimer == 0) {
+    } else if (V2(e)->fleeTimer != 0) {
+        V2(e)->fleeTimer--;
+        if (V2(e)->fleeTimer == 0) {
             V2(e)->target = NULL;
             e->child = NULL;
-            V2(e)->carryFlag = 0;
+            V2(e)->fleeFlag = 0;
             e->timer = 1;
         }
     }
-    if (V2(e)->carryFlag != 0) {
+    if (V2(e)->fleeFlag != 0) {
         e->direction = (GetFacingDirection(V2(e)->target, e) + 4) & 0x1f;
         if (e->child != NULL) {
             e->direction = ((e->direction + GetFacingDirection(e->child, e) - 4) / 2) & 0x1f;

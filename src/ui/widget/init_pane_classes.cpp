@@ -6,7 +6,7 @@
 struct PaneClassInfo { const PaneClassInfo *parent; };
 extern PaneClassInfo paneClassInfo, pictureClassInfo, windowClassInfo, textBoxClassInfo;
 // Static initializer of the class info of Pane, the root pane class: it has no parent.
-extern "C" void EXT_TestResetCounter(void) { paneClassInfo.parent = 0; }
+extern "C" void __sinit_020df510(void) { paneClassInfo.parent = 0; }
 extern "C" void __sinit_020df524(void) { pictureClassInfo.parent = &paneClassInfo; }
 extern "C" void __sinit_020df53c(void) { windowClassInfo.parent = &paneClassInfo; }
 extern "C" void __sinit_020df554(void) { textBoxClassInfo.parent = &paneClassInfo; }

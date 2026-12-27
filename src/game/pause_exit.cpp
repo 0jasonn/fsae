@@ -224,7 +224,7 @@ void LinkControl(Entity *e) {
 }
 
 // Turns on double size affine drawing for e: allocates an affine slot and writes unscaled parameters to it.
-void Entity_InitSpriteColor(Entity *e) {
+void Entity_InitAffineDouble(Entity *e) {
     u32 settings;
 
     settings = *(u32 *)&e->spriteSettings;

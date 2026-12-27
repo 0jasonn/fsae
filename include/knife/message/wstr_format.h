@@ -11,7 +11,7 @@ typedef struct WstrBuf {
     u32 pos;
 } WstrBuf;
 
-extern "C" void *Mem_CopyHalfwords(void *dst, const void *src, u32 count);
+extern "C" void *wmemcpy(void *dst, const void *src, u32 count);
 extern "C" void *WstrBuf_Write(WstrBuf *wb, const void *src, u32 count);
 extern "C" s32 func_02009980(void *(*writer)(WstrBuf *, const void *, u32), WstrBuf *ctx, const u16 *fmt, void *args);
 extern "C" s32 Wstr_VSnprintf(u16 *dst, u32 size, const u16 *fmt, void *args);

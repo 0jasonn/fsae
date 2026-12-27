@@ -346,7 +346,7 @@ namespace Message {
 // Shows the text canvas of the target on its background: fills the screen with consecutive tile numbers in the format
 // of the BG kind (text, affine or extended affine). Returns 1.
 s32 TextRenderer::renderBGText(const RenderTarget *target) {
-    s32 isBg;
+    s32 isMain;
     s32 kind;
     void *buffer;
     s32 x;
@@ -355,15 +355,15 @@ s32 TextRenderer::renderBGText(const RenderTarget *target) {
     s32 y;
     s32 bgMode;
     s32 index;
-    isBg = target->mode < 10;
+    isMain = target->mode < 10;
     index = target->mode % 10;
     x = target->cellX;
     y = target->cellY;
-    bgMode = Knife_Message_TextRenderer_getBgMode(isBg);
+    bgMode = Knife_Message_TextRenderer_getBgMode(isMain);
     kind = Knife_Message_TextRenderer_getTableValue(index, bgMode);
-    width = Knife_Message_TextRenderer_getScreenWidth(isBg, index);
-    buffer = Knife_Message_TextRenderer_getScreenBuffer(this, isBg, index);
-    screen = Knife_Message_TextRenderer_getScreenAddress(this, isBg, index, bgMode, x, y);
+    width = Knife_Message_TextRenderer_getScreenWidth(isMain, index);
+    buffer = Knife_Message_TextRenderer_getScreenBuffer(this, isMain, index);
+    screen = Knife_Message_TextRenderer_getScreenAddress(this, isMain, index, bgMode, x, y);
 
     if (kind == 0) {
         TileMap_FillSequential(buffer, target->widthCells, target->heightCells, target->cellX, target->cellY, width / 8, target->charOffset,
@@ -450,10 +450,10 @@ void TextRenderer::clearCanvas(u8 value) {
 
 // TextRenderer::getBgMode(bool) (0x020a58d0): the BG mode (bits 0 to 2) of DISPCNT of the main screen (nonzero flag)
 // or the sub screen (zero flag). The two register reads go through volatile locals.
-s32 Knife_Message_TextRenderer_getBgMode(s32 isBg) {
+s32 Knife_Message_TextRenderer_getBgMode(s32 isMain) {
     volatile u32 mainCnt;
     volatile u32 subCnt;
-    if (isBg) {
+    if (isMain) {
         mainCnt = *(volatile u32 *)0x04000000;
         return (s32)((mainCnt << 29) >> 29);
     }
@@ -463,15 +463,15 @@ s32 Knife_Message_TextRenderer_getBgMode(s32 isBg) {
 
 // TextRenderer::getScreenAddress(bool, int, int, int, int) const (0x020a590c): the address of the cell (x, y) of the
 // screen buffer of the layer, a 16-bit cell for the table values 0 and 2 and a byte for 1; NULL for other values
-extern "C" void *Knife_Message_TextRenderer_getScreenAddress(const Knife::Message::TextRenderer *self, s32 isBg,
+extern "C" void *Knife_Message_TextRenderer_getScreenAddress(const Knife::Message::TextRenderer *self, s32 isMain,
                                                              s32 index, s32 bgMode, s32 x, s32 y) {
     s32 table;
     u8 *screen;
     s32 width;
 
     table = Knife_Message_TextRenderer_getTableValue(index, bgMode);
-    screen = (u8 *)Knife_Message_TextRenderer_getScreenBuffer((Knife::Message::TextRenderer *)self, isBg, index);
-    width = Knife_Message_TextRenderer_getScreenWidth(isBg, index);
+    screen = (u8 *)Knife_Message_TextRenderer_getScreenBuffer((Knife::Message::TextRenderer *)self, isMain, index);
+    width = Knife_Message_TextRenderer_getScreenWidth(isMain, index);
     switch (table) {
     case 0:
         return screen + (width * y + x) * 2;
@@ -483,10 +483,10 @@ extern "C" void *Knife_Message_TextRenderer_getScreenAddress(const Knife::Messag
     return NULL;
 }
 
-// Returns the screen buffer stored for BG index (main screen when isBg is nonzero, sub screen otherwise), or the screen
+// Returns the screen buffer stored for BG index (main screen when isMain is nonzero, sub screen otherwise), or the screen
 // base of that hardware BG when none is stored.
-extern "C" void *Knife_Message_TextRenderer_getScreenBuffer(Knife::Message::TextRenderer *self, s32 isBg, s32 index) {
-    s32 layer = (isBg ? 0 : 4) + index;
+extern "C" void *Knife_Message_TextRenderer_getScreenBuffer(Knife::Message::TextRenderer *self, s32 isMain, s32 index) {
+    s32 layer = (isMain ? 0 : 4) + index;
     void *buffer = self->screenBuffer[layer];
 
     if (buffer != NULL) {
@@ -524,13 +524,13 @@ u32 Knife_Message_TextRenderer_getTableValue(s32 index, s32 row) {
 
 #define SCREEN_WIDTH_AFFINE(addr)              switch (BG_CNT(addr) & 0xc000) {           case 0:                                        return 0x80;                           case 0x4000:                                   return 0x100;                          case 0x8000:                                   return 0x200;                          case 0xc000:                                   return 0x400;                          }                                          break
 
-// Returns the width in pixels of the screen of BG index (main screen when isBg is nonzero, sub otherwise), from its
+// Returns the width in pixels of the screen of BG index (main screen when isMain is nonzero, sub otherwise), from its
 // control register; for BG 2 and 3 it depends on the BG mode. Unknown layers terminate.
-s32 Knife_Message_TextRenderer_getScreenWidth(s32 isBg, s32 index) {
-    s32 bgMode = Knife_Message_TextRenderer_getBgMode(isBg);
+s32 Knife_Message_TextRenderer_getScreenWidth(s32 isMain, s32 index) {
+    s32 bgMode = Knife_Message_TextRenderer_getBgMode(isMain);
     s32 layer = 0;
 
-    if (isBg == 0) {
+    if (isMain == 0) {
         layer = 10;
     }
     switch (index + layer) {

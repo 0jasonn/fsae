@@ -610,7 +610,7 @@ void em08_init(Entity *e) {
     e->action++;
     e->timer = 1;
     e->animationState = 0;
-    VB(e)->flashTimer = 1;
+    VB(e)->soundTimer = 1;
     e->carryFlags = 0;
     InitAnimationForceUpdate(e, 0);
 }
@@ -705,10 +705,10 @@ void em08_dush(Entity *e) {
     if (ProcessMovement0Reflect(e) != 0) {
         em08_seqSet(e, 2);
     }
-    if (--VB(e)->flashTimer != 0) {
+    if (--VB(e)->soundTimer != 0) {
         return;
     }
-    VB(e)->flashTimer = 0x1e;
+    VB(e)->soundTimer = 0x1e;
     EnqueueSFX(0x53);
 }
 

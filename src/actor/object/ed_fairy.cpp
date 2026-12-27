@@ -29,6 +29,6 @@ void ed_fairy_init(Entity *e) {
     InitAnimationForceUpdate(e, 0);
 }
 
-// Empty: type 4 of pot_typeHandlers has nothing to do.
+// Empty: type 4 of set5a_typeActions has nothing to do.
 void ed_fairy_NoOp(Entity *e) {
 }

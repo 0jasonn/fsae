@@ -140,7 +140,7 @@ void em2f_flash1(Entity *e) {
     if (--e->timer != 0) {
         if (e->timer == 4) {
             MapLoad((u32 *)em2f_mapData, 1);
-            em2f_mapFlag = 0;
+            plttUploadMainPendingMask = 0;
         }
         return;
     }
@@ -411,7 +411,7 @@ void em2f_stormInitWait(Entity *e) {
     }
     e->action = 0x18;
     V(e)->subPhase = 0;
-    V(e)->stormTimer = 0x20;
+    V(e)->stormRadius = 0x20;
     InitAnimationForceUpdate(e, 3);
     EnqueueSFX(0xb2);
     e->spriteSettings.oamPriority = 1;
@@ -468,16 +468,16 @@ void em2f_stormSmashInit(Entity *e) {
     }
 }
 
-// em2f_stormSmash (0x020379d8): the storm swing. While the swing counter is below 0x20 it counts up and sets the storm
-// timer from the falling part of the sine table; afterwards it waits for the timer, then starts action 0x1d with a sound.
+// em2f_stormSmash (0x020379d8): the storm swing. While the swing counter is below 0x20 it counts up and sets the ring
+// radius from the falling part of the sine table; afterwards it waits for the actor timer, then starts action 0x1d with a sound.
 void em2f_stormSmash(Entity *e) {
     u16 index;
     UpdateAnimationSingleFrame(e);
-    V(e)->stormAngle += (u8)(s8)V(e)->stormDir;
+    V(e)->stormPhase += (u8)(s8)V(e)->stormDir;
     index = V(e)->attackCounter;
     if (index < 0x20) {
         V(e)->attackCounter = index + 1;
-        V(e)->stormTimer = 0x20 - ((trigTable[V(e)->attackCounter] << 5) >> 8);
+        V(e)->stormRadius = 0x20 - ((trigTable[V(e)->attackCounter] << 5) >> 8);
         return;
     }
     e->timer -= 1;

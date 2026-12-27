@@ -52,7 +52,7 @@ void BgmSet(void) {
 }
 
 // Sets themeNo from the room number of the floor in stages 5 and up, else 0.
-void GameState_SetTrackVariant(void) {
+void GameState_SetThemeNo(void) {
     u8 key;
     gameState.themeNo = 0;
     if (gameState.stageNo < 5) {

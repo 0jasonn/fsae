@@ -14,7 +14,7 @@ void FrameLoad_Select(void) {
     entry = frame_select();
     frame = entry->frame;
     partsFlags = entry->flags;
-    GameState_SetTrackVariant();
+    GameState_SetThemeNo();
     if (gameState.themeNo != 0) {
         CgLoad(2);
         DataLoad(0x10);

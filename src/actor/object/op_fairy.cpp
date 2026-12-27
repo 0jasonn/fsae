@@ -7,13 +7,13 @@
 // Opening fairy actor (module op_fairy), with the dispatcher of the opening and ending demo objects (set object 0x5a)
 // and the "!" mark and sword of the opening. The ending fairy also uses fairy_move and fairy_fuwafuwa.
 
-extern const EntityFunc pot_typeHandlers[]; // handler per type
+extern const EntityFunc set5a_typeActions[]; // handler per type
 extern const EntityFunc op_fairy_states[]; // state table indexed by e->action
 
-// Runs the demo object of e->type from pot_typeHandlers (op_fairy, op_bikkuri, op_sword, ed_fairy, ed_fairy_NoOp,
-// ed_fin). (Provisional name.)
-void pot_typeDispatch(Entity *e) {
-    pot_typeHandlers[e->type](e);
+// Set object 0x5a: runs the demo object of e->type from set5a_typeActions (op_fairy, op_bikkuri, op_sword, ed_fairy, ed_fairy_NoOp,
+// ed_fin).
+void Set5a(Entity *e) {
+    set5a_typeActions[e->type](e);
 }
 
 // Opening fairy: runs the handler of the current action.

@@ -26,7 +26,7 @@ extern const EntityFunc set69_type1Actions[]; // set69_type1Actions, indexed by 
 extern const s8 set69_suikomareShake[];              // two y offsets used by type1_suikomare
 extern u32 set69_bgResetMap[];                   // map load block passed to MapLoad by type0_bgreset
 #include "engine/blend_request.h"
-#include "engine/em2f_map_flag.h"
+#include "engine/pltt_upload_mask.h"
 extern KnifeObjAffineSrcData scrollArgs;     // scale x, scale y, angle for ObjAffineSet2 (scrollArgs, bss)
 
 #endif

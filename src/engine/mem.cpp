@@ -7,7 +7,7 @@
 // Memory functions of the C library: byte copy, fill, search and compare.
 
 // Copies count bytes front to back and returns dst.
-void *CopyBytes(void *dst, const void *src, u32 count) {
+void *memcpy(void *dst, const void *src, u32 count) {
     u8 *out;
     const u8 *in;
     u8 byte;
@@ -26,15 +26,15 @@ void *CopyBytes(void *dst, const void *src, u32 count) {
 }
 
 // Fills size bytes at dst with value and returns dst.
-void *Mem_Set(void *dst, s32 value, u32 size) {
-    Mem_SetCore(dst, value, size);
+void *memset(void *dst, s32 value, u32 size) {
+    __fill_mem(dst, value, size);
     return dst;
 }
 
-extern "C" u8 *FindByteForward(const u8 *buf, int value, u32 count);
+extern "C" u8 *memchr(const u8 *buf, int value, u32 count);
 
 // Returns the address of the first byte equal to value within count bytes, or NULL.
-u8 *FindByteForward(const u8 *buf, int value, u32 count) {
+u8 *memchr(const u8 *buf, int value, u32 count) {
     u8 wanted;
     u8 byte;
 
@@ -52,7 +52,7 @@ u8 *FindByteForward(const u8 *buf, int value, u32 count) {
 }
 
 // Returns the address of the last byte equal to value within count bytes, or NULL.
-u8 *FindByteBackward(const u8 *buf, int value, u32 count) {
+u8 *__memrchr(const u8 *buf, int value, u32 count) {
     u8 wanted;
     u8 byte;
 
@@ -70,10 +70,10 @@ u8 *FindByteBackward(const u8 *buf, int value, u32 count) {
     return NULL;
 }
 
-extern "C" s32 Mem_Compare(const u8 *left, const u8 *right, u32 count);
+extern "C" s32 memcmp(const u8 *left, const u8 *right, u32 count);
 
 // Compares count bytes: 0 when equal, -1 when the first differing byte of left is lower, 1 otherwise.
-s32 Mem_Compare(const u8 *left, const u8 *right, u32 count) {
+s32 memcmp(const u8 *left, const u8 *right, u32 count) {
     while (count != 0) {
         if (*left++ != *right++) {
             return left[-1] < right[-1] ? -1 : 1;
@@ -85,7 +85,7 @@ s32 Mem_Compare(const u8 *left, const u8 *right, u32 count) {
 
 // Fills size bytes at dst with value. Short fills go byte by byte; longer ones align dst to 4, write 32-byte
 // blocks of the repeated word, then the remaining whole words, then the tail bytes.
-void Mem_SetCore(void *dst, s32 value, u32 size) {
+void __fill_mem(void *dst, s32 value, u32 size) {
     u8 *bytes;
     u32 fill;
 

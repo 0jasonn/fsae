@@ -68,7 +68,7 @@ void dirSet(Entity *e) {
 }
 
 // Per-frame update of em11: runs the handler for the enemy's condition (em11_actions).
-void Boss_RunStateTableB(Entity *e) {
+void Em11(Entity *e) {
     EnemyFunctionHandler(e, em11_actions);
 }
 
@@ -78,7 +78,7 @@ void em11_normal(Entity *e) {
 }
 
 // Damage handler of em11: only the shared knockback.
-void Boss_GenericKnockbackB(Entity *e) {
+void em11_damage(Entity *e) {
     GenericKnockback(e, em11_actions);
 }
 
@@ -149,7 +149,7 @@ void em11_waitSet(Entity *e) {
 }
 
 // Per-frame update of em12: runs the handler for the enemy's condition (em12_actions).
-void Boss_RunStateTableC(Entity *e) {
+void Em12(Entity *e) {
     EnemyFunctionHandler(e, em12_actions);
 }
 

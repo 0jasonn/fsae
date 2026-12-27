@@ -10,7 +10,7 @@ typedef struct Vars_02039074 {
     /* 68 */ u8 unk_68[9];
     /* 71 */ u8 mirroredAnim; // animation copied from the player entity
     /* 72 */ u8 poseLatched;
-    /* 73 */ u8 flashTimer;
+    /* 73 */ u8 soundTimer;
     /* 74 */ u16 launchTimer;
     /* 76 */ u16 dyingTimer;
     /* 78 */ u8 jumpPhase;

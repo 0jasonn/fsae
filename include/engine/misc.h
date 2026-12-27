@@ -40,7 +40,7 @@ extern const VoidFunc openingSceneTable[];
 extern const u16 mistStepTable[];
 #include "engine/frame_counter.h"
 #include "engine/cockpit_state.h"
-#include "engine/em2f_map_flag.h"
+#include "engine/pltt_upload_mask.h"
 extern const VoidFunc openingTaskTable[];
 
 
