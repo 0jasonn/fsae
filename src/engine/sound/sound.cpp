@@ -3,8 +3,8 @@
 #include "global.h"
 #include "engine/sound/sound_api.h"
 
-// Sound module, 0x02076f0c to 0x02076fe0: the volume state, its init, and the song request with the player's id.
-//   volumeSet (0x02076f0c), SoundInit (0x02076f40), PlSoundReq (0x02076f6c). SoundReq (0x02076fe0) is in the next unit.
+// Sound module: the volume state, its set-up, volumeSet and the song request with the player's id (SoundReq is in
+// sound_req.cpp).
 
 // Volume state at soundVolumeState: volume, the default 0x7f set by SoundInit, and an enable byte
 typedef struct SoundVolumeState {

@@ -6,7 +6,7 @@
 // Actor set5d: a character moved by an NPC script (the slot in linkedEntity). It waits, walks, falls from above, stands
 // up and is startled (bikkuri).
 
-void ObjSetTargetWord(Entity *e, u16 value); // defined in src/game/npc.cpp, not yet in functions.h
+void ObjSetTargetWord(Entity *e, u16 value);
 
 // The linked entity of this actor is the NPC slot that controls it (GetNPC)
 #define NPC_SLOT(e) ((NPC_WORK_ *)(e)->linkedEntity)

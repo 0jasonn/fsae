@@ -756,7 +756,7 @@ void fairy_talkset(u8 slot, u16 effectId) {
     npcWorks[slot].entity->action = 3;
 }
 
-// Follows the camera target (mapState) on y, clamping the camera x to 0..0xa0
+// Scrolls BG 2 and BG 3 by one pixel towards the camera target, keeping the vertical scroll in 0..0xa0.
 void opdemo_scroll(void) {
     s32 desired;
     s32 next;

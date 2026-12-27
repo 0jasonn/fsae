@@ -13,29 +13,20 @@
 #include "engine/chain.h"
 #include "knife/message/text_box_api.h"
 
-using namespace Knife::Message;
+// KnifeApp, the application object (module knife_app): creation, init, loading of resources and fonts, messages and
+// mode checks. The destructor stays a plain extern "C" function: its D0/D1 mangled names cannot be resolved to
+// symbols.txt.
 
-// KnifeApp, the application object (module knife_app). Address -> name:
-//   0x0208da4c KnifeApp::getInstance
-//   0x0208daec KnifeApp::~KnifeApp (stays a plain extern "C" function: its D0/D1 mangled names cannot be resolved
-//              to symbols.txt yet)
-//   0x0208db24 KnifeApp::init
-//   0x0208db60 KnifeApp::loadAllResource
-//   0x0208dc84 KnifeApp::TextTokenizer_initWithData
-//   0x0208dd8c KnifeApp_loadFont
-//   0x0208ddcc KnifeApp::getZeldaResource (no size) and 0x0208dde0 KnifeApp::getZeldaResource
-//   0x0208de38 KnifeApp::getZelmapResource and 0x0208de54 KnifeApp::isWirelessMode
-//   0x0208dea0 KnifeApp::MessageRequest
-//   0x0208dfa4 KnifeApp::getCurrentLanguage and 0x0208dfc0 KnifeApp_getFont
+using namespace Knife::Message;
 
 extern const char *knifeApp_fontFilePath;
 extern u8 *zeldaData; // first Zelda resource archive
 extern u8 *zeldaLangData; // second Zelda resource archive
 extern u8 *zelmapData; // map table
 
-// KnifeApp::getInstance (0x0208da4c): creates the application object on first use. It builds the wireless icon, the two
-// text tokenizers and the HUD manager, sets the two tables, and registers the KnifeApp destructor.
 extern "C" KnifeApp *KnifeApp_dtor_KnifeApp(KnifeApp *self);
+// Returns the application object; the first call builds it (wireless icon, text tokenizers, HUD manager) and registers
+// its destructor.
 KnifeApp *KnifeApp_getInstance(void) {
     KnifeApp *app;
 
@@ -55,9 +46,6 @@ KnifeApp *KnifeApp_getInstance(void) {
     }
     return (KnifeApp *)knifeApp_instance;
 }
-
-// KnifeApp::~KnifeApp (0x0208daec) and KnifeApp::init (0x0208db24).
-// The destructor stays a plain extern "C" function: its D0/D1 mangled names cannot be resolved to symbols.txt yet.
 
 // KnifeApp::~KnifeApp (0x0208daec): destroys the sub-objects (at +0x1f8, +0x1bc, +0x180, +0x44 and +0x04)
 extern "C" KnifeApp *KnifeApp_dtor_KnifeApp(KnifeApp *self);
@@ -80,9 +68,6 @@ void KnifeApp::init(void) {
     MIi_CpuClear16(0, saveBuffer, 0x800);
 }
 
-// KnifeApp::loadAllResource (0x0208db60): loads the three sound and resource files into their globals, the file chosen
-// by a byte in languageIndex, the two Zelda resources and the text file, then starts the sound system.
-// The three local tables are copies of rodata tables (paths, destinations and the nine file names).
 typedef struct KnifeAppPathTable {
     const char *paths[3];
 } KnifeAppPathTable;
@@ -100,6 +85,8 @@ extern KnifeAppDestTable knifeApp_dataFileBuffers;
 extern KnifeAppNameTable knifeApp_langDataFilePaths;
 extern void *data_02171e10;
 
+// Loads the three data files, the language's Zelda data, two resources, the font and the message file, then starts the
+// sound system.
 void KnifeApp_loadAllResource(void *self) {
     u32 size;
     KnifeAppPathTable paths;
@@ -173,15 +160,13 @@ u8 *KnifeApp_getZeldaResource_08ddcc(void *a, s32 id) {
     return (u8 *)KnifeApp_getZeldaResource_08dde0(a, &size, id);
 }
 
-// KnifeApp::getZeldaResource (0x0208dde0): returns the data of a resource of the Zelda resource archives and stores its
-// size. Ids from 0x1000 use the second archive (zeldaLangData), the others the first one (zeldaData). An archive is
-// a table of (offset, size) entries at its start; the offsets are relative to the archive.
-
 typedef struct ZeldaResourceEntry {
     u32 offset;
     u32 size;
 } ZeldaResourceEntry;
 
+// Returns a Zelda resource and stores its size; ids from 0x1000 are in the language archive (zeldaLangData), others in
+// zeldaData.
 void *KnifeApp_getZeldaResource_08dde0(void *app, s32 *size, s32 id) {
     u8 *base;
     u32 offset;
@@ -265,9 +250,8 @@ void KnifeApp_MessageRequest(void *self, s32 textId, void *tokenizer, void *anal
     }
 }
 
-// KnifeApp::getCurrentLanguage (0x0208dfa4): the language entry of the table at languageIdTable, chosen by the byte at
-// languageIndex
 extern s32 languageIdTable[];
+// Returns the language id for languageIndex (languageIdTable).
 s32 KnifeApp_getCurrentLanguage(void *self) {
     return languageIdTable[languageIndex];
 }

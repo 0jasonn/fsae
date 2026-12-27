@@ -3,10 +3,7 @@
 #include "types.h"
 #include "ui/widget/knifecomm.h"
 
-// Functions in this file (original names from the debug build):
-//   Knife::Comm::GetPlayerNoByAID (0x020ae318), Knife::Comm::GetAIDByPlayerNo (0x020ae338),
-//   Knife_Comm_setPlayerBit (0x020ae358, provisional name Knife_Comm_setPlayerBit: sets a player bit in the group word),
-// Knife::Comm::GetAIDConvMap (0x020ae4a4) is parked in scratch/agentF/nonmatching/Knife_Comm_GetAIDConvMap.cpp
+// Player group word and AID helpers (module knifecomm).
 
 extern "C" {
 s32 Knife_Comm_GetPlayerNoByAID(s32 aid, const void *groupInfo);
@@ -42,8 +39,8 @@ s32 Knife_Comm_GetAIDByPlayerNo(s32 playerNo, const void *groupInfo) {
     return aidByPlayerNoTable[groupType][playerNo];
 }
 
-// Knife_Comm_setPlayerBit (0x020ae358): with playerNo 0 resets the group word to the single player mask 1, type 0;
-// otherwise adds playerNo to the player mask
+// With playerNo 0 resets the group word to the single player mask 1, type 0; otherwise adds playerNo to the player
+// mask. (Provisional name.)
 void Knife_Comm_setPlayerBit(s32 playerNo, u32 *groupWord) {
     KnifeGroupWord *g;
     u32 mask;
@@ -58,9 +55,6 @@ void Knife_Comm_setPlayerBit(s32 playerNo, u32 *groupWord) {
     mask = (1 << playerNo) | g->playerMask;
     g->playerMask = mask;
 }
-
-// knifecomm_2: function Knife_Comm_removePlayerFromGroup (0x020ae3b0), provisional name Knife_Comm_removePlayerFromGroup. Next to the
-// group word helpers of knifecomm.cpp (Knife_Comm_setPlayerBit at 0x020ae358).
 
 // Group word: player mask (bits 0-3), group type (bits 4-6), complete flag (bit 7)
 typedef struct KnifeGroupWordF {

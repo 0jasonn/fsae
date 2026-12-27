@@ -3,10 +3,6 @@
 #include "knife/comm/singleplay.h"
 #include "engine/chain.h"
 
-// Knife::Single::SinglePlay::GetInstance() (0x02093b5c): the first call builds the static instance (singlePlayInstance): its
-// log list (singlePlayInstance + 0x34) first, then Initialize, registers its destructor and sets the done bit (bit 0 of the flags word
-// at +4 of the guard object data_02178de0).
-
 extern "C" {
 void *Knife_Single_SinglePlay_SinglePlayLogList_SinglePlayLogList(void *self);
 }
@@ -20,6 +16,7 @@ extern StaticGuard data_02178de0;
 extern u8 singlePlayDtorNode[];
 extern u8 singlePlayInstance[];
 
+// Returns the SinglePlay object; the first call builds it (log list, then Initialize) and registers its destructor.
 u8 *Knife_Single_SinglePlay_GetInstance(void) {
     u8 *instance;
 

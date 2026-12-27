@@ -4,8 +4,7 @@
 #include "ui/widget/pane.h"
 #include "ui/widget/pane_calc.h"
 
-// pane_scale: functions PaneScale_get (0x020b76bc) and Pane_calcScaledBase (0x020b76d0), both matching. The table
-// paneScaleParams holds PaneScaleParam records of five bytes each.
+// Scaling of a pane position by a PaneScaleParam record; paneScaleParams holds records of five bytes each.
 
 extern u8 paneScaleParams[];
 

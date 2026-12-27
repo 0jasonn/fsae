@@ -9,8 +9,7 @@
 #include "game/setbg.h"
 #include "engine/subtask_status.h"
 
-// Subtask draw helpers, 0x0209ca38 to 0x0209cd18 (subtask_draw_ice_key is in subtask_draw.cpp).
-// Each one writes the background cells of one item icon for the given mode.
+// Subtask draw helpers: item icons and values written into BG cells, and the OAM helpers.
 
 // subtask_draw_total_ruppy (0x0209ca38): number of ruppies, then the rupee icon to its right.
 void subtask_draw_total_ruppy(s32 x, s32 y, u32 mode, u8 *buf) {
@@ -132,6 +131,7 @@ BOOL subtask_draw_oam(s32 x, s32 y, s32 charNo, s32 palette, GXOamShape shape, G
     return TRUE;
 }
 
+// Like subtask_draw_oam, with an OAM effect added to the first two attributes; returns TRUE.
 BOOL subtask_draw_oam_eff(s32 x, s32 y, s32 charNo, s32 palette, GXOamShape shape, GXOamAttr *attr, GXOamEffect effect) {
     attr->attr01 = (u32)shape | ((u32)y & 0xff) | (((u32)x << 23) >> 7) | (u32)effect;
     attr->attr2 = (u16)(charNo | 0x400 | ((u32)palette << 12));

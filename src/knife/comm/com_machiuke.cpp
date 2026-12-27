@@ -4,8 +4,6 @@
 #include "types.h"
 #include "knife/comm/com_sio.h"
 
-// Functions in this file (module com, original names from the debug build): com_machiuke (com_machiuke())
-
 #include "engine/com_work.h"
 #include "engine/entry_check.h"
 extern u32 opTitleState;

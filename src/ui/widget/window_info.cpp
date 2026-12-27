@@ -4,7 +4,7 @@
 #include "ui/widget/pane.h"
 #include "ui/widget/window_info_api.h"
 
-// window_info: function Window_getClassInfo (0x020b64f0), matching. windowClassInfo is the class info of Window.
+// Class information of the Window pane.
 
 extern u8 windowClassInfo[];
 

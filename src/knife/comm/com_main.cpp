@@ -5,10 +5,7 @@
 #include "knife/comm/com.h"
 #include "engine/com_work.h"
 
-// Functions in this file (module com, original names from the debug build):
-//   ComGetStatus, MachiukeStart (MachiukeStart()), MachiukeStop (MachiukeStop()),
-//   ComMain (ComMain()), ComUpdate (ComUpdate()), ComIdle and func_020281ac (empty functions),
-//   cockpit_error_check (error_check())
+// Communication state and request handlers (module com).
 
 extern u32 data_0212c544;
 extern u32 opTitleState;
@@ -48,12 +45,11 @@ void ComUpdate(void) {
     MemClearFast(&comWork.send, sizeof(ComPacket));
 }
 
-// Empty functions (dsd names kept, plain symbols).
-
-// The name ComIdle is provisional.
+// Empty handler of request 0. (Provisional name.)
 void ComIdle(void) {
 }
 
+// Empty handler of request 1.
 void func_020281ac(void) {
 }
 

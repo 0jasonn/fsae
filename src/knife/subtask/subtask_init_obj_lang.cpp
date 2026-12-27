@@ -4,14 +4,11 @@
 #include "engine/screen_globals.h"
 #include "knife/subtask/subtask_data.h"
 
-// subTask_init_obj_lang (0x0209c62c): copies the language-specific data block into a new buffer, opens it as a
-// resource chunk and sends its object part. The block at screenObjInfo holds the source pointer and the buffer.
-
-
 s32 _get_subtask_data_lang(s32 index);
 s32 _get_subtask_data_size_lang(s32 index);
 
 extern "C" void subTask_init_obj_lang(int a, int b);
+// Loads the language-specific OBJ character data a (-1 for none) and sends it to VRAM at offset b.
 void subTask_init_obj_lang(int a, int b) {
     OBJInfo *info;
     NNSG2dCharacterData *obj;

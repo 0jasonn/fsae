@@ -6,7 +6,7 @@
 #include "engine/screen_globals.h"
 #include "global.h"
 
-// 0x0209aa2c subtask_dispReset, 0x0209aa58 subtask_vblank with its two function tables (.data 0x0211c148, 0x0211c158)
+// Sub screen display: the OBJ layer switch and the VBlank routine of the subtask with its two function tables.
 
 // subtask_dispReset (0x0209aa2c): toggles the OBJ layer bit of the sub screen display control register
 void subtask_dispReset(bool on) {

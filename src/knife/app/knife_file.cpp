@@ -4,15 +4,10 @@
 #include "types.h"
 #include "knife/app/knife_file_2.h"
 
-// Knife file loader (module knife_file). Address -> name:
-//   0x0208c6b4 to 0x0208c7ac: Knife::File::Entity constructor, destructors, field accessors and sync
-//   0x0208c7ac to 0x0208cb74: Knife::File::Entity::read, the List dtors and the Knife::File::System loader
-//   0x0208cb74 to 0x0208cda4: m4aLoadWaveData, the m4a wave data registry (Lock/Unlock/Regist/ReleaseWaveData) and
-//   m4aLoadingCheck
-// The List dtors stay plain extern "C" functions: their D0/D1 mangled names cannot be resolved to symbols.txt yet.
+// Knife file loader (module knife_file): file entities read by a loader thread and the m4a wave data registry. The List
+// destructors stay plain extern "C" functions: their D0/D1 mangled names cannot be resolved to symbols.txt.
 
-// Knife::File::Entity constructor, destructors, the field accessors and sync (0x0208c6b4 to 0x0208c7ac).
-
+// Constructs a file entity: unlinked, not read, with name as its path.
 Knife::File::Entity *Knife_File_Entity_ctor(Knife::File::Entity *self, const char *name) {
     self->prev = self;
     *(void **)self = Knife_File_Entity_vtable;
@@ -23,6 +18,7 @@ Knife::File::Entity *Knife_File_Entity_ctor(Knife::File::Entity *self, const cha
     return self;
 }
 
+// Destructor of Entity: unlinks it from its list.
 void Knife_File_Entity_dtor_Entity_08c6f4(Knife::File::Entity *self) {
     *(void **)self = Knife_File_List_vtable;
     self->next->prev = self->prev;
@@ -31,6 +27,7 @@ void Knife_File_Entity_dtor_Entity_08c6f4(Knife::File::Entity *self) {
     self->next = self;
 }
 
+// Deleting destructor: unlinks and frees the entity.
 Knife::File::Entity *Knife_File_Entity_dtor_Entity_08c720(Knife::File::Entity *self) {
     *(void **)self = Knife_File_List_vtable;
     self->next->prev = self->prev;
@@ -41,22 +38,27 @@ Knife::File::Entity *Knife_File_Entity_dtor_Entity_08c720(Knife::File::Entity *s
     return self;
 }
 
+// Sets the path to name.
 void Knife_File_Entity_fwd_08c75c(Knife::File::Entity *self, const char *name) {
     Str_Copy((u8 *)self->path, (const u8 *)name);
 }
 
+// Returns the address of the file data.
 u32 Knife_File_Entity_getField54(Knife::File::Entity *self) {
     return self->buffer;
 }
 
+// Returns the file size.
 u32 Knife_File_Entity_getField58(Knife::File::Entity *self) {
     return self->fileSize;
 }
 
+// Returns nonzero once the loader thread has tried to read the file.
 u8 Knife_File_Entity_isReadDone(Knife::File::Entity *self) {
     return self->readDone;
 }
 
+// Yields until the loader thread has read the file.
 void Knife_File_Entity_sync(Knife::File::Entity *self) {
     if (self->readDone == 0) {
         do {

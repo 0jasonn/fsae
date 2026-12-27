@@ -5,7 +5,7 @@
 #include "types.h"
 #include "ui/widget/ctrl_loadbg.h"
 
-// ctrl_loadbg: function Ctrl_loadBgResources (0x020bbfd0), provisional name Ctrl_loadBgResources.
+// Loading of the background resources of the manual viewer.
 
 extern u8 ctrlColorPalettePathFormat[];
 extern u8 ctrlBgCharPath[];

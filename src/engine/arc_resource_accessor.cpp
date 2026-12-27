@@ -41,6 +41,7 @@ s32 ResourcePath_findVariant(void *dst, s32 size, const u8 *name, u32 value, u16
 
 extern u8 arcResourceAccessorVtable[];
 
+// Constructs the accessor: base constructor, vtable, no variant directory, not attached.
 void *ArcResourceAccessor_ctor(void *selfv) {
     ArcResourceAccessor *self = (ArcResourceAccessor *)selfv;
 

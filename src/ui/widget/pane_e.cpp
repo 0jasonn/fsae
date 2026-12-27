@@ -5,7 +5,7 @@
 #include "ui/widget/pane_e_api.h"
 #include "ui/widget/pane_calc.h"
 
-// pane_e.cpp: functions Pane_calcRectPair (0x020b5950) and Pane_tailCallCalc (0x020b5984), both matching.
+// Rectangle calculations of the layout panes.
 
 // Pane_calcRectPair(outA, outB, a, b, c) (0x020b5950, provisional name): outA = a, outB = {b.x - c.y, c.z}
 void Pane_calcRectPair(s16 *outA, s16 *outB, const s16 *a, const s16 *b, const s16 *c) {

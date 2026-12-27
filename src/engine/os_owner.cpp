@@ -4,8 +4,7 @@
 #include "ui/widget/pane.h"
 #include "engine/os_owner_api.h"
 
-// os_owner: function OS_getOwnerFlag (0x020b7b00), matching. It reads the owner information block (0x54 bytes) and
-// returns its second byte.
+// Reading of the owner information block (0x54 bytes). (Provisional name.)
 
 // OS_getOwnerFlag() (0x020b7b00, provisional name): returns byte 1 of the owner information
 u8 OS_getOwnerFlag(void) {

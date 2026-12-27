@@ -4,16 +4,12 @@
 #include "global.h"
 #include "actor/object/tama11.h"
 
-// mdma module, 0x02080d18 to 0x02080e58. Command records in mdmaQueue: a 4-byte source, a 4-byte destination and a
-// 2-byte size (little endian), 10 bytes in all; each function takes a record and returns the record after it.
-//   mdma (0x02080d18): copies the block with MIi_CpuCopyFast.
-//   MdmaCheck (0x02080d70): true while the write cursor of the current half is below the end of that half.
-//   mdma_zMalloc (0x02080da8): copies the block, then frees its source with zFree.
-//   mdma_forComp (0x02080e0c): decompresses an LZ16 block into the destination.
-
 #include "engine/vblank_request.h"
 
-// mdma (0x02080d18)
+// Command records in mdmaQueue: a 4 byte source, a 4 byte destination and a 2 byte size (little endian), 10 bytes in
+// all. The copy functions take a record and return the one after it.
+
+// Copies the record's block with MIi_CpuCopyFast.
 unsigned char *mdma(unsigned char *record) {
     u32 src;
     u32 dst;
@@ -26,12 +22,12 @@ unsigned char *mdma(unsigned char *record) {
     return record + 10;
 }
 
-// MdmaCheck (0x02080d70)
+// Returns TRUE while the current half of mdmaQueue has room for one more record.
 BOOL MdmaCheck(void) {
     return mdmaQueueWritePtr < (u32)(mdmaQueue + (drawBufferIndex << 8) + 0xf6);
 }
 
-// mdma_zMalloc (0x02080da8)
+// Copies the record's block, then frees its source with zFree.
 unsigned char *mdma_zMalloc(unsigned char *record) {
     u32 src;
     u32 dst;
@@ -45,7 +41,7 @@ unsigned char *mdma_zMalloc(unsigned char *record) {
     return record + 10;
 }
 
-// mdma_forComp (0x02080e0c)
+// Decompresses the LZ16 block of the record into its destination (the size is not used).
 unsigned char *mdma_forComp(unsigned char *record) {
     u32 src;
     u32 dst;

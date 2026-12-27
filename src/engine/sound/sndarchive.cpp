@@ -37,6 +37,7 @@ void NNS_SndArcInitOnMemory(SndArchive *archive, void *image) {
     sndArcState.current = archive;
 }
 
+// Makes archive the current sound archive and returns the previous one.
 extern "C" SndArchive *NNS_SndArcSetCurrent(SndArchive *archive) {
     SndArchive *previous = sndArcState.current;
     sndArcState.current = archive;

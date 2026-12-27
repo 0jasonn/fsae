@@ -4,9 +4,6 @@
 #include "knife/subtask/subtask_ending_api.h"
 #include "knife/app/knife_app.h"
 
-// Functions in this file (original names from the debug build):
-//   subTask_ending_init (0x020c8c60), subTask_ending_end (0x020c8cc4), subTask_ending_stub (empty stub)
-
 // subTask_ending_init() (0x020c8c60): starts the ending subtask: the VRAM and object setup, the sub screen
 // display control, and the fade in
 void subTask_ending_init(void) {

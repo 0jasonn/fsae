@@ -7,12 +7,9 @@
 #include "sdk/gx/gx_load.h"
 #include "engine/screen_globals.h"
 
-
-// subTask_init_bg3 (0x0209c02c) and subTask_init_bg2 (0x0209c1d0): load the character, palette and screen files (ids in
-// subtaskDataTable, -1 for none) of one background, keep them in its BGInfo and send them to VRAM.
-
-
 extern "C" void subTask_init_bg3(int charId, int palId, int scrId);
+// Loads the character, palette and screen files (ids in subtaskDataTable, -1 for none) of BG3 and sends them to VRAM,
+// the palette as an extended palette.
 void subTask_init_bg3(int charId, int palId, int scrId) {
     BGInfo *bg;
     NNSG2dCharacterData *charData;
@@ -64,6 +61,7 @@ void subTask_init_bg3(int charId, int palId, int scrId) {
 }
 
 extern "C" void subTask_init_bg2(int charId, int palId, int scrId);
+// The same as subTask_init_bg3 for BG2, with a standard BG palette whose first colour is cleared.
 void subTask_init_bg2(int charId, int palId, int scrId) {
     BGInfo *bg;
     NNSG2dCharacterData *charData;

@@ -66,6 +66,7 @@ void terminateInfo_init(void) {
     taskSubStep = 0;
 }
 
+// Shows the screen for 0xb4 frames, then waits for the A button, fades to white and goes back to the title.
 void terminateInfo_move(void) {
     KnifeApp *app;
     EffectState *block;

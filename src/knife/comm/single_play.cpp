@@ -4,9 +4,8 @@
 #include "knife/comm/single_play.h"
 #include "game/keyread.h"
 
-// Knife::Single::SinglePlay controller and formation requests, 0x02099550 to 0x02099704. The object is the SinglePlay
-// singleton (SinglePlayWork in single_play_d.h); the members are plain names, so they are extern "C" taking self.
-
+// Knife::Single::SinglePlay controller and formation requests. The object is the SinglePlay singleton (SinglePlayWork
+// in single_play.h); the members are plain names, so they are extern "C" taking self.
 
 // SinglePlay::SetContNo(unsigned char) (0x02099550): requests a controller change unless it is the current one
 void Knife_Single_SinglePlay_SetContNo(void *self, u8 no) {

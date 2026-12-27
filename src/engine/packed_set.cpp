@@ -4,8 +4,7 @@
 #include "ui/widget/pane.h"
 #include "engine/packed_set_api.h"
 
-// packed_set: functions ResourceAccessor_baseDtor (0x020b70fc), ResourceAccessor_ctor (0x020b7100), ResourceType_toString (0x020b7110) and
-// ResourceVariant_toString (0x020b713c), all matching. resourceAccessorVtable is the vtable that ResourceAccessor_ctor stores.
+// ResourceAccessor set-up and the resource type and variant string helpers. (Provisional names.)
 
 extern u8 resourceAccessorVtable[];
 

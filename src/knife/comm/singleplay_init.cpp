@@ -4,11 +4,9 @@
 #include "types.h"
 #include "knife/comm/singleplay.h"
 
-// Knife::Single::SinglePlay::Initialize() (0x02093bbc): the SinglePlay object is the controller state (SinglePlayWork in
-// single_play_d.h). The original is a member with `this` in r0 and the mangled name _Z34Knife_Single_SinglePlay_Initializev
-// (flattened in symbols.txt), so the body is written as assembly: it clears the controller fields, sets the key mask at
-// +0x20 to 0xffff and tail-calls the log list initializer (SinglePlayLogList::Initialize) on the list at +0x34.
-
+// Clears the controller fields (SinglePlayWork, single_play.h), sets the key mask to 0xffff and tail-calls
+// SinglePlayLogList::Initialize on the log list. Written in assembly: the original is a member function with the object
+// in r0, under a name that is flattened in symbols.txt.
 asm void Knife_Single_SinglePlay_Initialize(void) {
     ldr r1, =0xffff
     mov r2, #0x0

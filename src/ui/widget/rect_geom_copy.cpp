@@ -4,7 +4,7 @@
 #include "ui/widget/rect_geom_copy_api.h"
 #include "ui/widget/ui_element.h"
 
-// rect_geom_copy: function ManualButton_setup (0x020bba38), provisional name.
+// Set-up of a ManualButton.
 
 // ManualButton_setup(self, pos, size, value, a20, a24) (0x020bba38, provisional name): copies the size and the
 // position (two halfwords each) into locals, calls ObjButton_setup with them and value, then stores a20 at +0x20

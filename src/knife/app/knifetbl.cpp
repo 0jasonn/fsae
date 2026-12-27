@@ -2,8 +2,6 @@
 #include "global.h"
 #include "types.h"
 
-// Functions in this file (module knife, original names from the debug build): Knife_DataLoad_Tbl_Init (Knife_DataLoad_Tbl_Init())
-
 // One entry of the data load tables: the key holds the resource id in its low 24 bits and a continuation flag in bit 31
 typedef struct KnifeDataLoadEntry {
     u32 key;

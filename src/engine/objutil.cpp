@@ -34,6 +34,7 @@ u32 ObjCdirSet(Entity *e) {
     return cur;
 }
 
+// Multiplies two 8.8 fixed point numbers, rounding toward zero.
 s32 fix_mul(s16 lhs, s16 rhs) {
     s32 product = lhs * rhs;
     s32 shifted = product >> 7;
@@ -41,6 +42,7 @@ s32 fix_mul(s16 lhs, s16 rhs) {
     return (product << 8) >> 16;
 }
 
+// Returns (numerator << 8) / denominator, 0 for a zero denominator.
 s16 fix_div(s32 numerator, s32 denominator) {
     if (denominator == 0) {
         return 0;
@@ -48,6 +50,7 @@ s16 fix_div(s32 numerator, s32 denominator) {
     return _s32_div_f(numerator << 8, denominator);
 }
 
+// Copies position, layer and area of src to dst and updates its sprite for the layer.
 void ObjPosCopy(Entity *src, Entity *dst) {
     dst->x = src->x;
     dst->y = src->y;
@@ -57,6 +60,7 @@ void ObjPosCopy(Entity *src, Entity *dst) {
     UpdateSpriteForCollisionLayer(dst);
 }
 
+// Like ObjPosCopy, then raises dst's sortPriority by one (at most 3).
 void ObjPosCopy2(Entity *src, Entity *dst) {
     ObjPosCopy(src, dst);
     if (dst->drawFlags.sortPriority < 3) {
@@ -64,6 +68,7 @@ void ObjPosCopy2(Entity *src, Entity *dst) {
     }
 }
 
+// Like ObjPosCopy, with dx and dy (32-bit fixed point) added to x and y.
 void ObjPosCopyOfs32(Entity *src, Entity *dst, s32 dx, s32 dy) {
     dst->x.WORD = src->x.WORD + dx;
     dst->y.WORD = src->y.WORD + dy;
@@ -73,6 +78,8 @@ void ObjPosCopyOfs32(Entity *src, Entity *dst, s32 dx, s32 dy) {
     UpdateSpriteForCollisionLayer(dst);
 }
 
+// Makes player playerIndex drop value rupees (1, 5, 0x14, 0x32, 0x64 or 0xc8) as an item flying in direction flags;
+// without wireless play the other player pays when this one has too few.
 void DropRupeeDir(u8 playerIndex, u16 value, u8 flags) {
     s32 idx;
     Entity *target;

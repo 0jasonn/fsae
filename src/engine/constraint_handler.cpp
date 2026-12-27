@@ -17,6 +17,6 @@ extern "C" void __msl_runtime_constraint_violation_s(void *a, void *b, s32 c) {
     }
 }
 
-// Empty function (dsd name ConstraintHandler_Default): returns at once.
+// Default constraint handler: does nothing.
 void ConstraintHandler_Default(void) {
 }

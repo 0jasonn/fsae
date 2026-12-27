@@ -3,6 +3,7 @@
 #include "engine/chain.h"
 #include "knife/app/knife_file_2.h"
 extern "C" ChainNode knifeFileSystemDtorNode;
+// Static initialiser: makes the queue of knifeFileSystem an empty list and registers its destructor.
 extern "C" void __sinit_020df2f4(void) {
     *(void **)&knifeFileSystem.queue = Knife_File_List_vtable;
     knifeFileSystem.queue.next = &knifeFileSystem.queue;

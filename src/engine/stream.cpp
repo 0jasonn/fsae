@@ -7,8 +7,7 @@
 
 extern "C" void *CopyBytes(void *dst, const void *src, u32 count);
 
-// fwrite(b, 1, c, a) (MSL __fwrite); returns a when all c bytes were written, otherwise 0.
-
+// Writes c bytes of b to the stream a (__fwrite); returns a when all were written, else 0.
 s32 Sub_CallChecked(s32 a, s32 b, s32 c) {
     s32 result;
 

@@ -84,8 +84,8 @@ BOOL Knife_Message_KMsgFileReader_findLocalizedTextByTextID(Knife::Message::KMsg
     return TRUE;
 }
 
-// getDefaultCES is a C++ function (src/knife/message/ces.cpp); declared here without engine/text_tokenizer.h, whose
-// TextTokenizer clashes with engine/kmsgreader.h.
+// getDefaultCES is a C++ function (src/knife/message/ces.cpp); declared here, this file does not
+// include knife/message/text_tokenizer.h.
 namespace Knife {
 namespace Message {
 enum Language { LANGUAGE_COUNT_ = 10 };

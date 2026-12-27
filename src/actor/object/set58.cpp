@@ -50,9 +50,8 @@ void body_init(Entity *e) {
     }
 }
 
-// body_sazanami (0x020734a4): ripple spawner of the set58 body. Once bit 4 of the game flags is set a countdown runs;
-// at fixed values of it a ripple object is created at the next (x, y) offset of set58_sazanamiOffsets, and at 0 the
-// actor switches to action 2.
+// Once bit 4 of area mask 0 is set, counts down and creates ripples at set times and places (set58_sazanamiOffsets); at
+// 0 goes on to action 2.
 void body_sazanami(Entity *e) {
     Entity *ripple;
     if (!(em12_typeMasks[0] & 0x10)) {

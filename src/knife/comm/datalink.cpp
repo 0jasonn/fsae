@@ -2,8 +2,7 @@
 #include "global.h"
 #include "knife/comm/datalink.h"
 
-// Functions in this file (original names from the debug build):
-//   Datalink::verify(void const*, unsigned long) (0x020a6278), Datalink::crc(void const*, unsigned long) (0x020a6304)
+// Datalink block verification (Datalink) and reading of its entries (DatalinkReader).
 
 extern "C" s32 Mem_Compare(const void *a, const void *b, u32 size); // compares size bytes, zero when equal
 extern const u8 datalinkMagic[]; // magic of a datalink block
@@ -50,11 +49,6 @@ u16 Datalink::crc(const void *data, u32 size) {
     return (u16)(value ^ 0xffff);
 }
 
-// Functions in this file (original names from the debug build):
-//   DatalinkReader constructor and destructor (0x020a636c and 0x020a6384),
-//   DatalinkReader::initialize(void const*, unsigned long) (0x020a6398), DatalinkReader::finalize() (0x020a63d8),
-//   DatalinkReader::getDataBuffer(long) const (0x020a63f0), DatalinkReader::getDataSize(long) const (0x020a6438)
-
 extern "C" void Engine_AssertFail(const char *file, const char *expr, const char *msg, s32 line); // assertion failure
 extern const char data_02124a88[];
 extern const char data_02124a94[];
@@ -65,6 +59,7 @@ extern const char data_02124a65[];
 
 // Emit the ROM's complete-object constructor and destructor entry points with their exact ABI symbols.
 extern "C" {
+// Complete object constructor: no block, not initialized.
 DatalinkReader *_ZN14DatalinkReaderC1Ev(DatalinkReader *self) {
     self->block = NULL;
     self->table = NULL;
@@ -73,6 +68,7 @@ DatalinkReader *_ZN14DatalinkReaderC1Ev(DatalinkReader *self) {
     return self;
 }
 
+// Complete object destructor: finalizes the reader.
 DatalinkReader *_ZN14DatalinkReaderD1Ev(DatalinkReader *self) {
     self->finalize();
     return self;

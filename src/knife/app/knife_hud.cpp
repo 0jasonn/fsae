@@ -614,9 +614,8 @@ void Knife_Hud_HudManager_updateStatusUp(Knife::Hud::HudManager *self, s32 mode)
     }
 }
 
-// Knife_Hud_HudManager_updateCall (0x0209f5c0, size 0x274): the call arrows of the players. An active arrow points at its
-// player, or sits at the screen edge when the player is outside, and blinks for 0x18 frames.
-
+// Updates the call arrows of the players: each points at its player, or sits at the screen edge when the player is off
+// screen, and blinks for 0x18 frames.
 void Knife_Hud_HudManager_updateCall(Knife::Hud::HudManager *self, s32 mode) {
     GXOamEffect effect;
     VecFx32 pos;

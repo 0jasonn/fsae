@@ -4,14 +4,11 @@
 #include "engine/screen_globals.h"
 #include "knife/subtask/subtask_data.h"
 
-// subTask_init_bg2_lang (0x0209c384): the background version of subTask_init_obj_lang. The block screenResources.bg[2] holds
-// the source pointer (0x18) and the chunk object (0x1c); the chunk is sent as background character data (index 2).
-
-
 s32 _get_subtask_data_lang(s32 index);
 s32 _get_subtask_data_size_lang(s32 index);
 
 extern "C" void subTask_init_bg2_lang(int a, int b);
+// Loads the language-specific character data a (-1 for none) of BG2 and sends it to VRAM at offset b.
 void subTask_init_bg2_lang(int a, int b) {
     ScreenBgSlot *bg;
     NNSG2dCharacterData *obj;

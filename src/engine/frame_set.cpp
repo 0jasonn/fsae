@@ -6,14 +6,15 @@
 #include "engine/bg_buff.h"
 #include "engine/bg_map_screen.h"
 
-// Scroll and map unit (module scr): FrameSet 0x0205715c, PartsSet 0x020571fc.
-// Both load a map into the work buffer and copy it into the two BG layer buffers (BlockCopy).
-
 #include "game/triangle.h"     // triangleTable: start of the map work buffer
+
+// Map loading (module scr): frame maps, parts and the screens of rooms.
+
 extern u32 *frameMapTable[];     // map table indexed by frame
 extern u32 *partMapTable[];     // parts map table
 extern u16 partSizeTable[];      // (x, y) in pixels of each part
 
+// Loads the map of frame into the work buffer, copies it to both BG layers and rebuilds the collision (AtariMake).
 void FrameSet(u16 frame) {
     u16 *work = (u16 *)triangleTable;
 
@@ -24,6 +25,8 @@ void FrameSet(u16 frame) {
     AtariMake();
 }
 
+// Loads the map of part into the work buffer, copies it into both layers at cell (cellX, cellY) and rebuilds the
+// collision.
 void PartsSet(u16 part, u16 cellX, u16 cellY) {
     u16 *work = (u16 *)triangleTable;
     u32 *map;
@@ -42,15 +45,14 @@ void PartsSet(u16 part, u16 cellX, u16 cellY) {
     AtariMake();
 }
 
-// Scroll and map unit 5 (module scr). Address -> name (original names):
-//   0x020572b4 MultiRoomSet
-
 extern "C" {
 void MakeMapScreen(const void *src, void *dst);
 }
 #include "engine/palette_buff.h"
 #include "engine/em2f_map_flag.h"
 
+// Saves both layers' screens, builds new ones from data_02140fa0 and data_02148fa0, copies palette row 5 to row 0x15
+// and marks it in em2f_mapFlag (dirty rows).
 void MultiRoomSet(void) {
     MIi_CpuCopy32(bgBuffLayer1.screen, bgBuffLayer1.screenSave, 0x2000);
     MIi_CpuCopy32(bgBuffLayer2.screen, bgBuffLayer2.screenSave, 0x2000);

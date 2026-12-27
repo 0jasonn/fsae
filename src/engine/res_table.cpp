@@ -1,8 +1,6 @@
 #include "engine/functions.h"
 #include "global.h"
 
-// ResTable_Relocate (provisional name): adds the table address to the table pointer at +4 and to each of
-// the u32 offsets the table holds (count at +0).
 // Counted table of offsets, addresses after ResTable_Relocate
 typedef struct ResOffsetTable {
     u16 count;    // 0x00
@@ -11,6 +9,7 @@ typedef struct ResOffsetTable {
 } ResOffsetTable;
 
 extern "C" void ResTable_Relocate(u8 *table);
+// Adds the table's address to its offsets pointer and to each of its count offsets. (Provisional name.)
 void ResTable_Relocate(u8 *table) {
     u16 i;
     u32 *offsets;

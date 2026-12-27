@@ -9,15 +9,7 @@
 #include "engine/frame_counter.h"
 #include "knife/app/knife_app.h"
 
-// Knife comm display actor (module knife_comm_disp). Address -> name:
-//   0x0204b2f0 knife_commDispInit
-//   0x0204b488 isSkipAvailable
-//   0x0204b4dc knife_commDispMove
-//   0x0204b6f4 knife_commDispWait
-//   0x0204b7d8 knife_commDispDie
-//   0x0204b7fc knife_commDispLF
-//   0x0204b900 knife_commDispRoll
-//   0x0204ba1c knife_commDispEnq
+// Communication message display actor (module knife_comm_disp).
 
 extern u8 pauseDialogBuffer[]; // pause dialog buffer
 

@@ -2,7 +2,7 @@
 #include "engine/player.h"
 #include "global.h"
 
-
+// Writes the affine parameters of src into the entity's slot and copies them to the second buffer 0x400 bytes on.
 void ObjAffineSet2(const KnifeObjAffineSrcData *src, Entity *e) {
     u8 *base = objAffineSet + e->spriteSettings.affineSlot * 0x20;
     u8 *srcRow;

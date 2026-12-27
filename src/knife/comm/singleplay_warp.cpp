@@ -130,10 +130,8 @@ BOOL Knife_Single_SinglePlay_WarpPartnerToTarget(void *self, PlayerData *player0
     return TRUE;
 }
 
-// Knife::Single::SinglePlay::WarpAtariCheck (0x020954f0): calls the Thumb helper func_0208a06c on the entity, then
-// reports whether the four three-bit groups of the entity's wall flags at 0x2c (bits 13-15, 9-11, 5-7 and 1-3) are all set.
-// The flags are written back unchanged.
-
+// Returns TRUE when a wall check (func_0208a06c) reports walls in all four three-bit groups of wallFlags; the flags are
+// restored.
 BOOL Knife_Single_SinglePlay_WarpAtariCheck(void *self, Entity *e) {
     u16 saved;
     u16 flags;

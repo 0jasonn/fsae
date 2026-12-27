@@ -4,9 +4,6 @@
 #include "knife/subtask/subtask_radar_api.h"
 #include "engine/player.h"
 
-// Functions in this file (original names from the debug build):
-//   subTask_radar_end (0x020a6f98)
-
 #include "engine/frame_counter.h"
 
 // subTask_radar_end() (0x020a6f98): frees the four radar slots and the OBJInfo, and starts the fade out when the

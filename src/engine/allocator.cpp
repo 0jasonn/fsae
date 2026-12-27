@@ -18,6 +18,7 @@ void *NNS_FndAllocFromUnitHeap(u32 heap, u32 size);
 void *NNS_FndFreeToUnitHeap(u32 heap);
 }
 
+// Allocates size bytes from the owner's expanded heap with its flag.
 void *Allocator_AllocForExpHeap(u32 *owner, u32 size) {
     return NNS_FndAllocFromExpHeapEx((u32 *)owner[1], size, owner[2]);
 }

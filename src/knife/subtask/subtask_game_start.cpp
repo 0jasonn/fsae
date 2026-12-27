@@ -21,10 +21,6 @@
 #include "engine/screen_globals.h"
 #include "knife/app/knife_app.h"
 
-// Functions in this file (original names from the debug build):
-//   subTask_game_start_reload (0x020c70ac), subTask_game_start_init_vram (0x020c70c8),
-//   subTask_game_start_init (0x020c71f0), subTask_game_start_end (0x020c754c), subTask_game_start (0x020c75a4)
-
 // subTask_game_start_reload (0x020c70ac): sets the state bytes of the subtask (1 and 2)
 void subTask_game_start_reload(void) {
     screenFlags.lobbyResult = 1;
@@ -189,6 +185,8 @@ static inline void restartCell(s32 i, s32 sequence) {
     NNS_G2dSetCellAnimationCurrentFrame(CELLS[i].cellPlayer, sequence);
 }
 
+// Per frame of the game start screen: fades the text in, handles up, down and A, slides the text out and goes on
+// (subtask 7, or the manual for the second choice); leaves by itself after gameStartIdleLimit frames without input.
 void subTask_game_start(void) {
     UIPos2 posA = gameStartLine1Pos;
     UIPos2 posB = gameStartLine2Pos;

@@ -5,8 +5,8 @@
 #include "ui/widget/ctrl_wrap_api.h"
 #include "ui/widget/res_player_pool.h"
 
-// ctrl_wrap: functions ResPlayerPool_flush (0x020bc36c), Ctrl_getConst (0x020bc390) and Ctrl_waitVBlank (0x020bc39c),
-// provisional names.
+// Small wrappers of the manual viewer: OAM flush of a resource player pool, a display control constant and the VBlank
+// wait.
 
 // ResPlayerPool_flush(self) (0x020bc36c, provisional name): OamRing_Flush and then OamRing_Clear on the OAM ring of the pool
 void ResPlayerPool_flush(void *self) {

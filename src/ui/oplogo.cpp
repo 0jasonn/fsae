@@ -75,15 +75,6 @@ void oplogo_title_move(Entity *e) {
     v->holdTimer = (Random() & 0xff) + 0x46;
 }
 
-// Opening logo actors, sub title and sword. Address -> name:
-//   0x02067ed0 oplogo_sub_title (original name, state table oplogoSubTitleActions indexed by e->action)
-//   0x02067eec oplogo_sub_title_init (original name)
-//   0x02067f48 oplogo_sub_title_appear (original name)
-//   0x02067f74 oplogo_NoOp (empty state)
-//   0x02067f78 oplogo_sword (original name, state table oplogoSwordActions indexed by e->action)
-//   0x02067f94 oplogo_sword_init (original name)
-//   0x02067ff0 oplogo_sword_move (original name)
-
 extern EntityFunc oplogoSubTitleActions[]; // state table indexed by e->action
 extern EntityFunc oplogoSwordActions[]; // state table indexed by e->action
 
@@ -151,7 +142,6 @@ void oplogo_sword_move(Entity *e) {
     SoundReq(0x223);
 }
 
-// Opening logo objects, 0x02068044 to 0x0206829c. Names for func_ symbols: scratch/agentA/renames.txt.
 extern EntityFunc oplogo_shadowTable[];
 
 // While the timer runs, spawns four lights at set times; then sets the sword drifting to the right.
@@ -239,7 +229,7 @@ void oplogo_shadow(Entity *e) {
     oplogo_shadowTable[e->action](e);
 }
 
-// 0x020682ac (original name). Initialises the shadow of the opening logo letters.
+// Sets up a sword shadow: draw list, speed and animation by type2, moving left.
 void oplogo_shadow_init(Entity *e) {
     u8 type = e->type2;
 
@@ -253,7 +243,6 @@ void oplogo_shadow_init(Entity *e) {
     InitAnimationForceUpdate(e, (u8)(type + 0xc));
 }
 
-// Opening logo objects, continued from 0x02068314 (oplogo_2 unit; panel_nop is a no-op state).
 extern EntityFunc oplogo_panelTable[];
 extern EntityFunc oplogo_youTable[];
 

@@ -2,12 +2,10 @@
 #include "global.h"
 #include "engine/bg_load.h"
 
-// BgRect_ClipCopy (provisional name): copies the rectangle of width x height tiles at (srcX, srcY) of the BG load block to
-// (dstX, dstY) of the destination (dstWidth x dstHeight tiles). The rectangle is clipped on both sides to the destination
-// and to the block (widthPx / heightPx in pixels, 8 pixels a tile). flag06 of the block selects the copy routine:
-// 0 BgRect_CopyText, 1 BgRect_Copy8, 2 BgRect_Copy16; other values copy nothing.
 extern "C" void BgRect_ClipCopy(u8 *dstVram, NNSG2dScreenData *src, s32 srcX, s32 srcY, s32 dstX, s32 dstY, s32 dstWidth,
                                 s32 dstHeight, s32 width, s32 height);
+// Copies width x height tiles of the BG load block to the destination, clipped to both; screenFormat picks
+// BgRect_CopyText, BgRect_Copy8 or BgRect_Copy16. (Provisional name.)
 void BgRect_ClipCopy(u8 *dstVram, NNSG2dScreenData *src, s32 srcX, s32 srcY, s32 dstX, s32 dstY, s32 dstWidth,
                          s32 dstHeight, s32 width, s32 height) {
     if (dstX < 0) {

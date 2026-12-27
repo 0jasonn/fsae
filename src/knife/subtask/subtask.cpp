@@ -182,6 +182,7 @@ extern "C" volatile ScreenTransfer data_0217d1ec[];
 extern "C" volatile u32 data_0217d21c;
 extern "C" volatile ScreenTransfer data_0217d220[];
 
+// Queues a character data transfer to sub BG index for the next VBlank (at most 3 per BG).
 void subTaskSendBgChar(s16 index, void *data, u32 offset, u32 size) {
     volatile ScreenTransfer *entry;
     u32 count = data_0217d250[index];
@@ -195,6 +196,7 @@ void subTaskSendBgChar(s16 index, void *data, u32 offset, u32 size) {
     }
 }
 
+// Queues an OBJ character data transfer for the next VBlank (at most 2).
 void subTaskSendObjChar(void *data, u32 offset, u32 size) {
     volatile u32 *counter = &data_0217d2f0;
     u32 count = *counter;
@@ -209,6 +211,7 @@ void subTaskSendObjChar(void *data, u32 offset, u32 size) {
     }
 }
 
+// Queues a BG palette transfer for the next VBlank (at most 4).
 void subTaskSendBgPlt(void *data, u32 offset, u32 size) {
     volatile u32 *counter = &data_0217d1e8;
     u32 count = *counter;
@@ -223,6 +226,7 @@ void subTaskSendBgPlt(void *data, u32 offset, u32 size) {
     }
 }
 
+// Queues an OBJ palette transfer for the next VBlank (at most 4).
 void subTaskSendObjPlt(void *data, u32 offset, u32 size) {
     volatile u32 *counter = &data_0217d21c;
     u32 count = *counter;

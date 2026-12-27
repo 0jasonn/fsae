@@ -4,8 +4,7 @@
 #include "engine/engine_free_api.h"
 #include "engine/free_wrap_api.h"
 
-// Frees the block if the pointer is set (dsd name FreeIfSet_02005628), through the heap helper FreeToSystemHeap.
-
+// Frees block to the system heap unless it is NULL.
 void FreeIfSet_02005628(void *block) {
     if (block == NULL) {
         return;

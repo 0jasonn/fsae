@@ -5,7 +5,7 @@
 
 // Stream buffer handling of the C library (buffer_io): preparing and flushing the buffer of a stream.
 
-// Empty function (dsd name File_ConvertNewlines): returns at once.
+// Empty: __flush_buffer calls it for text streams (probably the newline conversion).
 void File_ConvertNewlines(void) {
 }
 

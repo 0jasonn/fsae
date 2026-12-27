@@ -2,9 +2,6 @@
 #include "global.h"
 #include "types.h"
 
-// Functions in this file (original names from the debug build):
-//   SearchCellTbl
-
 // Looks key up in a list of (key, value) pairs ending with 0xffff; returns the value or 0xffff when not found
 u16 SearchCellTbl(const u16 *table, u16 key) {
     u16 result;

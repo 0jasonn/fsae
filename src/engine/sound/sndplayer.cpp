@@ -83,6 +83,7 @@ void NNS_SndPlayerPause(void **slot, s32 arg) {
     SndVoice_SetPaused((SndVoice *)*slot, arg);
 }
 
+// Pauses or resumes every voice of a sound player.
 extern "C" void SndVoicePool_SetPaused(s32 index, s32 arg) {
     u8 *node = NNS_FndGetNextListObject(&sndPlayerTable[index].voiceList, 0);
     if (!node) return;
@@ -129,12 +130,14 @@ extern "C" void NNS_SndPlayerSetInitialVolume(void * volatile *ref, u8 value) {
     }
 }
 
+// Sets the channel priority of the track of the handle's voice, when there is one.
 extern "C" void NNS_SndPlayerSetChannelPriority(void * volatile *ref, u8 priority) {
     if (*ref != NULL) {
         SND_SetPlayerChannelPriority(((SndVoice *)*ref)->track, priority);
     }
 }
 
+// Sets the pan of the tracks in trackMask of the handle's voice, when there is one.
 extern "C" void NNS_SndPlayerSetTrackPan(void * volatile *ref, u32 trackMask, s32 pan) {
     if (*ref != NULL) {
         SND_SetTrackPan(((SndVoice *)*ref)->track, trackMask, pan);
@@ -168,6 +171,7 @@ extern "C" void NNS_SndPlayerSetSeqArcNo(void * volatile *ref, u16 value, u16 va
     }
 }
 
+// Sets up the voice lists, the 16 voices (all free) and the 32 sound players (volume 0x7f, one sequence).
 extern "C" void SndVoice_InitAll(void) {
     s32 i;
     SndVoice *voice;
@@ -287,6 +291,7 @@ void SndVoice_Free(s32 a, s32 b, s32 c, s32 d) {
     ((void (*)(s32, s32, s32, s32))SndVoice_Release)(a, b, c, d);
 }
 
+// Prepares a sequence on the voice's track with the player's channel mask; it starts at the next update.
 extern "C" void SndVoice_PrepareSeq(SndVoice *voice, const void *data, u32 offset, const void *bank) {
     SndPlayer *player = voice->player;
     SND_PrepareSeq(voice->track, data, offset, bank);

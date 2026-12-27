@@ -30,6 +30,7 @@ void __cxa_vec_ctor(void *array, s32 count, u32 size, void *ctor, void *dtor) {
     }
 }
 
+// Destroys count elements of step bytes from last to first; a destructor that throws leads to CallHook_0200c55c.
 extern "C" void __cxa_vec_cleanup(void *array, s32 count, u32 step, void *dtor) {
     typedef void (*Callback)(u32);
     Callback callback = (Callback)dtor;

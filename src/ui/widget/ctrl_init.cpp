@@ -7,8 +7,8 @@
 #include "engine/nns_g2d.h"
 #include "ui/widget/ctrl_find_api.h"
 
-// ctrl_init: functions ResPlayerPool_setupMain (0x020bc0e4) and ResPlayerPool_setupSub (0x020bc170), provisional names. They differ in the
-// clear flag, the final mode and the three data tables.
+// Set-up of the resource player pools of the main and the sub screen. The two differ in the clear flag, the final mode
+// and the files they load.
 
 extern u8 ctrlMainCellPath[];
 extern u8 ctrlMainAnimPath[];
@@ -16,7 +16,6 @@ extern u8 ctrlMainCharPath[];
 extern u8 ctrlSubCellPath[];
 extern u8 ctrlSubAnimPath[];
 extern u8 ctrlSubCharPath[];
-
 
 // ResPlayerPool_setupMain(self, arg) (0x020bc0e4, provisional name): stores arg, clears 0x80 bytes of the block at +0x2c18 (flag 0),
 // finds the entries A (+0xc) and B (+0x10) and the record C, resets an image proxy and calls ObjChar_Load with mode 1

@@ -4,7 +4,7 @@
 #include "engine/table_entry.h"
 #include "ui/widget/res_player_pool.h"
 
-// table_entry: function ResPlayerPool_getPlayer (0x020bc260), provisional name.
+// Lookup of a cell animation in a player pool. (Provisional name.)
 
 // ResPlayerPool_getPlayer(self, index) (0x020bc260, provisional name): the entry at index of the table at +0x14 (0x58 bytes each)
 // while index is below the count at +0x2c14, otherwise NULL

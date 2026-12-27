@@ -1,4 +1,3 @@
-// Matching note: The decrement of data_021349e6 goes through a pointer local declared in the case; the explicit (s16 *) cast on the address is needed (without it, or with the direct `data_021349e6 -= 4`, address and value swap registers).
 #include "engine/functions.h"
 #include "global.h"
 #include "ui/stagesel_common.h"
@@ -6,6 +5,9 @@
 #include "engine/obj_move_func.h"
 #include "engine/display_state.h"
 #include "engine/local_player_index.h"
+
+// Stage select step of the sky stage. The scroll decrement goes through a pointer local with an (s16 *) cast; the
+// direct form swaps the address and value registers.
 
 extern s16 data_021349e6;
 

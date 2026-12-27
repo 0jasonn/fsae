@@ -55,8 +55,8 @@ public:
     virtual void deallocate(void *block) = 0;
 };
 
-// Knife_Comm_WirelessManager_getInstance (0x020909c8, C++ linkage as declared in functions.h): returns the singleton, constructing it on the first
-// call. The name is the dsd name for now; the original is a static local of WirelessManager::getInstance.
+// Returns the singleton, constructing it on the first call (in the original a static local of
+// WirelessManager::getInstance).
 void *Knife_Comm_WirelessManager_getInstance(void) {
     if ((data_021770bc[1] & 1) == 0) {
         Knife_Comm_WirelessManager_WirelessManager(wirelessManagerInstance);
@@ -140,9 +140,8 @@ BOOL Knife_Comm_WirelessManager_init(void *self, void *allocatorPtr, u32 dmaNo) 
     return 1;
 }
 
-// Knife::Comm::WirelessManager::update() (0x02090c88): runs with interrupts disabled. Dispatches on the state index
-// (0 to 15) to the state functions, then decrements the TTL of the 16 parent entries while connected.
-
+// Once per frame, with interrupts off: resets the manager when stateStep is -999 (goes to state 15 on -1000), runs the
+// update function of state and, from state 2 up, counts down the parent entries' time to live.
 void Knife_Comm_WirelessManager_update(void *self) {
     WmInterruptSection section;
     WirelessManagerWork *wm;
@@ -188,6 +187,7 @@ void Knife_Comm_WirelessManager_update(void *self) {
 namespace Knife {
 namespace Comm {
 
+// Returns state, read with interrupts off.
 s32 WirelessManager::getState() const {
     InterruptDisabledSection section;
     return state;
@@ -196,8 +196,7 @@ s32 WirelessManager::getState() const {
 }
 }
 
-// Knife_Comm_WirelessManager_isCallPending (0x02090ecc, C++ linkage as declared in functions.h): the flag at 0x1cdc.
-
+// Returns callPending: a WM call has not finished yet.
 s32 Knife_Comm_WirelessManager_isCallPending(void *manager) {
     WirelessManagerWork *wm;
 
@@ -287,10 +286,8 @@ BOOL Knife_Comm_WirelessManager_reset(void *self) {
     return TRUE;
 }
 
-// Knife::Comm::WirelessManager::startScan(bool, unsigned char const*) (0x020912a4): from state 2 (idle) or 5 (scanning), with
-// channels allowed, clears the scan parameter block (+0xcc0) and fills it (result buffer, 0x400 bytes, allowed channels,
-// dispersion scan period, the given BSSID or broadcast, scan type 1), then starts WM_StartScanEx. On success the state
-// becomes 4 (waiting for the scan to start) and the timer is cleared. Runs with interrupts disabled.
+// From state 2 (idle) or 5 (scanning), with channels allowed: fills the scan parameters (the given BSSID or broadcast)
+// and starts WM_StartScanEx; on success goes to state 4 with stateStep cleared. Runs with interrupts disabled.
 BOOL Knife_Comm_WirelessManager_startScan(void *self, BOOL scanMode, const u8 *bssid) {
     WmInterruptSection section;
     WirelessManagerWork *wm = (WirelessManagerWork *)self;
@@ -327,7 +324,7 @@ BOOL Knife_Comm_WirelessManager_startScan(void *self, BOOL scanMode, const u8 *b
 }
 
 // WirelessManager::requestEndScan (0x02091464, no original name): a leaf function (no interrupt object; REG_IME is
-// saved and restored directly). While scanning (state 5) sets the end-of-scan flag at 0xcb9 and returns TRUE.
+// saved and restored directly). While scanning (state 5) sets endScanRequest and returns TRUE.
 extern "C" BOOL Knife_Comm_WirelessManager_requestEndScan(void *self);
 BOOL Knife_Comm_WirelessManager_requestEndScan(void *self) {
     u16 savedIme;
@@ -347,10 +344,6 @@ BOOL Knife_Comm_WirelessManager_requestEndScan(void *self) {
     return TRUE;
 }
 
-// Knife::Comm::WirelessManager::startParent(int, unsigned long, void const*, unsigned long) (0x020914a4): from state 2 (idle)
-// with channels allowed, clears the 15 child entries, takes the lowest allowed channel, starts WM_MeasureChannel, fills the
-// game info ("KNF", the user info) and the WM_SetParentParameter block (+0x1a0) and enters state 7 (idle to parent).
-
 class StartSection {
 public:
     inline StartSection(void) { vtbl = Knife_InterruptDisabledSection_vtable; saved = WM_REG_IME; }
@@ -359,6 +352,8 @@ public:
     void *vtbl;
     u32 saved;
 };
+// From idle (state 2): takes the lowest allowed channel, starts the channel measurement, fills the game info and parent
+// parameters and goes to state 7.
 BOOL Knife::Comm::WirelessManager::startParent(int maxPlayers, unsigned long childDataSize, const void *userInfo, unsigned long userInfoSize) {
     void *self = this;
     WirelessManagerWork *wm = (WirelessManagerWork *)self;
@@ -418,9 +413,7 @@ BOOL Knife::Comm::WirelessManager::startParent(int maxPlayers, unsigned long chi
     return TRUE;
 }
 
-// Knife::Comm::WirelessManager::endParent() (0x02091738): ends the parent session (state 8) by stopping the
-// data sharing and the MP session, then moves to state 9.
-
+// Ends the parent session (state 8): stops data sharing and MP and goes to state 9.
 BOOL Knife_Comm_WirelessManager_endParent(void *self) {
     WmInterruptSection section;
     WirelessManagerWork *wm = (WirelessManagerWork *)self;
@@ -492,9 +485,7 @@ BOOL Knife::Comm::WirelessManager::connect(const ParentInfo *parent, unsigned lo
     return TRUE;
 }
 
-// Knife::Comm::WirelessManager::disconnect() (0x02091ba0): disconnects a child session (state 0xb) by stopping
-// the data sharing and the MP session, then moves to state 0xc.
-
+// Ends the child session (state 0xb): stops data sharing and MP and goes to state 0xc.
 BOOL Knife_Comm_WirelessManager_disconnect(void *self) {
     WmInterruptSection section;
     WirelessManagerWork *wm = (WirelessManagerWork *)self;
@@ -517,14 +508,11 @@ BOOL Knife_Comm_WirelessManager_disconnect(void *self) {
     return TRUE;
 }
 
-// Knife::Comm::WirelessManager::getConnectResult() const (0x02091cd8): the connect result for the current state, read with
-// interrupts off: 0xff while connecting (state 10), 1 once connected (state 11), the connect phase in state 2, else 0.
-// The state is read before the interrupt mask is cleared.
-
 extern "C" {
 s32 Knife_Comm_WirelessManager_getConnectResult(void *self);
 }
 
+// Returns 0xff while connecting (state 10), 1 once connected (state 11), connectPhase in state 2, else 0.
 s32 Knife_Comm_WirelessManager_getConnectResult(void *self) {
     WirelessManagerWork *wm = (WirelessManagerWork *)self;
     u16 savedIme = WM_REG_IME;
@@ -559,6 +547,7 @@ s32 Knife_Comm_WirelessManager_getMaxParents(void *self) {
 namespace Knife {
 namespace Comm {
 
+// Returns parent entry index, or 0 when it is empty.
 const ParentInfo *WirelessManager::getScanResult(int index) const {
     InterruptDisabledSection section;
     const ParentInfo *parent = &parents[index];
@@ -577,8 +566,8 @@ void Knife_Comm_WirelessManager_callback_WM_SetEntry(void *result);
 BOOL Knife_Comm_WirelessManager_setEntry(void *self, BOOL flag);
 }
 
-// Knife::Comm::WirelessManager::setEntry(bool) (0x02091d84): only as a parent (state 8) while no call is pending. Stores the
-// flag (+0x1ccc), starts WM_SetEntry and on success sets the pending-call flag (+0x1cdc). Runs with interrupts disabled.
+// As a parent (state 8) with no call pending: stores flag in entryFlag and starts WM_SetEntry. Runs with interrupts
+// disabled.
 BOOL Knife_Comm_WirelessManager_setEntry(void *self, BOOL flag) {
     WmInterruptSection section;
     WirelessManagerWork *wm = (WirelessManagerWork *)self;
@@ -621,11 +610,8 @@ u8 Knife_Comm_WirelessManager_getParentFlag(void *self) {
     return flag;
 }
 
-// Knife::Comm::WirelessManager::updateUserGameInfo() (0x02091eb4): fills the "KNF" game-info block with the
-// current user value and link level and pushes it through WM_SetGameInfo.
-// This unit also emits the WmInterruptSection destructor (0x02090e80) as an out-of-line copy of the inline class
-// destructor declared in knife/comm/wireless_manager_c.h (it matches the ROM's _ZN18WmInterruptSectionD1Ev).
-
+// As parent: refills the "KNF" game info with the user value and link level and sends it with WM_SetGameInfo. This file
+// also gets an out-of-line copy of the WmInterruptSection destructor.
 BOOL Knife_Comm_WirelessManager_updateUserGameInfo(void *self) {
     WmInterruptSection section;
     WirelessManagerWork *wm = (WirelessManagerWork *)self;
@@ -659,6 +645,7 @@ BOOL Knife_Comm_WirelessManager_updateUserGameInfo(void *self) {
 namespace Knife {
 namespace Comm {
 
+// Returns the size of one player's shared data in state 8 or 11, else 0.
 u32 WirelessManager::getSharedDataSize() const {
     InterruptDisabledSection section;
     const s32 state = this->state;
@@ -692,6 +679,7 @@ void Knife_Comm_WirelessManager_setSendPacket(void *self, const void *packet) {
 namespace Knife {
 namespace Comm {
 
+// Returns player index's shared data (after its 4 byte head) in state 8 or 11, else 0.
 const void *WirelessManager::getSharedData(int index) const {
     InterruptDisabledSection section;
     const s32 state = this->state;
@@ -708,6 +696,7 @@ const void *WirelessManager::getSharedData(int index) const {
     return reinterpret_cast<const void *>(slot + 4);
 }
 
+// Returns receivedAidMask in state 8 or 11, else 0.
 u32 WirelessManager::getReceivedAIDs() const {
     InterruptDisabledSection section;
     const s32 state = this->state;
@@ -728,6 +717,7 @@ u8 Knife_Comm_WirelessManager_getFrameFlag(void *self) {
     return ((WirelessManagerWork *)self)->noDataFlag;
 }
 
+// Returns the own AID in state 8 or 11, else -1.
 int Knife_Comm_WirelessManager_getAID(void *self) {
     WirelessManagerWork *manager;
     s32 state;
@@ -773,8 +763,7 @@ s32 Knife_Comm_WirelessManager_sdkGetLinkLevel(void *self) {
 void Knife_Comm_WirelessManager_noop_020922ec(void) {
 }
 
-// Knife::Comm::ParentInfo::ParentInfo (0x020922f0): sets the vtable and cleans up. Plain function taking self.
-
+// Constructor of ParentInfo: sets the vtable and cleans the entry. Plain function taking self.
 void *Knife_Comm_ParentInfo_ParentInfo(void *self) {
     Knife::Comm::ParentInfo *info;
 
@@ -784,10 +773,9 @@ void *Knife_Comm_ParentInfo_ParentInfo(void *self) {
     return self;
 }
 
-// Knife::Comm::ChildInfo::ChildInfo (0x02092310): sets the vtable and cleans up. Plain function taking self.
-
 extern char Knife_Comm_ChildInfo_vtable[]; // ChildInfo vtable (rodata)
 
+// Constructor of ChildInfo: sets the vtable and cleans the entry. Plain function taking self.
 void *Knife_Comm_ChildInfo_ChildInfo(void *self) {
     *(void **)self = Knife_Comm_ChildInfo_vtable;
     Knife_Comm_ChildInfo_cleanup(self);
@@ -798,10 +786,7 @@ void *Knife_Comm_ChildInfo_ChildInfo(void *self) {
 void Knife_Comm_WirelessManager_noop_02092330(void) {
 }
 
-// Knife::Comm::WirelessManager constructor (0x02092334) and destructors (0x020923b4 and the deleting one at 0x020923fc).
-// The manager holds 16 ParentInfo entries (0xd0 bytes, from +0xd04) and 15 ChildInfo entries (0x28 bytes, from +0x1a04).
-// The constructor stores the vtable pointer at +0 and clears the allocator at +0x1c9c.
-
+// Constructor: stores the vtable, constructs the 16 ParentInfo and 15 ChildInfo entries and clears the allocator.
 void *Knife_Comm_WirelessManager_WirelessManager(void *self) {
     WirelessManagerWork *wm;
 
@@ -974,9 +959,8 @@ void Knife_Comm_WirelessManager_appendScanResult(void *self, void *bssDesc, s32 
     Knife_Comm_ParentInfo_setBssDesc(&work->parents[emptySlot], (const WMBssDesc *)bssDesc, linkLevel);
 }
 
-// WirelessManager::handleResult (0x02092758): handles the result of a WM call with code (the WM status) and flag. Codes
-// 3, 4 and 6 reset the manager (internalReset), code 8 moves the state to 15 with the timer cleared, code 1 resets only
-// when flag is set. Returns TRUE for any other code.
+// Handles the result code of a WM call: 3, 4 and 6 reset the manager, 8 goes to state 15 with stateStep cleared, 1
+// resets only when flag is set; these return FALSE. Any other code returns TRUE.
 BOOL Knife_Comm_WirelessManager_handleResult(void *self, s32 code, s32 flag, const char *name) {
     WirelessManagerWork *wm;
 
@@ -999,8 +983,8 @@ BOOL Knife_Comm_WirelessManager_handleResult(void *self, s32 code, s32 flag, con
     return 1;
 }
 
-// WirelessManager::checkCallbackResult (0x020927c0): checks a callback result. Error codes 3, 4 and 6 set the timer to
-// -999 and return FALSE; code 8 sets it to -1000 and returns FALSE; any other code returns TRUE and leaves the timer.
+// Checks a callback result: error codes 3, 4 and 6 set stateStep to -999 and 8 sets it to -1000 (both return FALSE);
+// other codes return TRUE.
 BOOL Knife_Comm_WirelessManager_checkCallbackResult(void *self, void *result) {
     WirelessManagerWork *wm;
     WmCallbackHead *head;
@@ -1020,10 +1004,7 @@ BOOL Knife_Comm_WirelessManager_checkCallbackResult(void *self, void *result) {
     return 1;
 }
 
-// Knife::Comm::WirelessManager::internalReset() (0x02092820): resets the manager back to an idle state. When the
-// state is already below 2 it terminates; otherwise it ends any sharing session and resets through the SDK, then
-// moves to state 0xd.
-
+// Resets the WM library after a failure and goes to state 0xd (terminates when the state is below 2).
 BOOL Knife_Comm_WirelessManager_internalReset(void *self) {
     WmInterruptSection section;
     WirelessManagerWork *wm = (WirelessManagerWork *)self;
@@ -1053,10 +1034,8 @@ BOOL Knife_Comm_WirelessManager_internalReset(void *self) {
 void Knife_Comm_WirelessManager_update_empty0(void *self) {
 }
 
-// Knife::Comm::WirelessManager state update functions (plain names, self is the manager). The state machine is kept in
-// WirelessManagerWork: state (0x1cc4), timer (0x1cd8, the step inside a state) and the controller flag (0x1cdc).
-
-// update_off2idle: powers the wireless hardware on, step by step (timer 1 starts WM_PowerOn).
+// Powers the wireless hardware on by stateStep: 1 calls WM_PowerOn, 3 enters idle (state 2), 5 (failure) returns to off
+// (state 0).
 void Knife_Comm_WirelessManager_update_off2idle(void *self) {
     WirelessManagerWork *w = (WirelessManagerWork *)self;
     u32 code;
@@ -1090,7 +1069,7 @@ void Knife_Comm_WirelessManager_update_idle(void *self) {
     ((WirelessManagerWork *)self)->channelMask = WM_GetAllowedChannel();
 }
 
-// update_idle2off: powers the wireless hardware off, step by step (timer 1 starts WM_PowerOff, timer 3 WM_Disable).
+// Powers the wireless hardware off by stateStep: 1 calls WM_PowerOff, 3 calls WM_Disable, 5 enters off (state 0).
 void Knife_Comm_WirelessManager_update_idle2off(void *self) {
     WirelessManagerWork *w = (WirelessManagerWork *)self;
     u32 code;
@@ -1120,7 +1099,7 @@ void Knife_Comm_WirelessManager_update_idle2off(void *self) {
     }
 }
 
-// Named after the state it leaves (state 4 to state 5): counts the timer down and starts the scan (0x02092aac).
+// State 4: once the scan callback has set stateStep to 1, goes to state 5 (scanning).
 void Knife_Comm_WirelessManager_update_waitScan(void *self) {
     WirelessManagerWork *wm;
 
@@ -1135,9 +1114,8 @@ void Knife_Comm_WirelessManager_update_waitScan(void *self) {
     }
 }
 
-// Knife::Comm::WirelessManager::update_scan() (0x02092ad8): state 5 (scanning). Unless a scan call is pending (timer 1) it
-// takes the largest linkLevel of the 16 parent entries, then either ends the scan (when requestEndScan set the flag; state 6)
-// or starts the next one with WM_StartScanEx (state 5, timer 1). A failing call resets the manager.
+// State 5, unless a scan call is pending (stateStep 1): records the largest link level of the parent entries, then ends
+// the scan when requestEndScan asked for it (state 6) or starts the next one. A failing call resets the manager.
 void Knife_Comm_WirelessManager_update_scan(void *self) {
     WirelessManagerWork *wm = (WirelessManagerWork *)self;
     s32 i;
@@ -1175,7 +1153,7 @@ void Knife_Comm_WirelessManager_update_scan(void *self) {
     }
 }
 
-// update_scan2idle: the scan step (timer 1) returns to idle with state 2 and clears the flag.
+// Once stateStep is 1 (the end of the scan is confirmed), returns to idle (state 2).
 void Knife_Comm_WirelessManager_update_scan2idle(void *self) {
     WirelessManagerWork *w = (WirelessManagerWork *)self;
 
@@ -1188,11 +1166,8 @@ void Knife_Comm_WirelessManager_update_scan2idle(void *self) {
     }
 }
 
-// Knife::Comm::WirelessManager::update_idle2parent() (0x02092c0c): the idle-to-parent step, run by the timer at +0x1cd8.
-// Step 1 measures the next channel, or sets the parent parameter once the channels are done; step 3 starts the parent
-// (child entry callback); step 5 allocates the MP buffers and starts MP; step 7 enters the parent state (8). A failed WM call
-// resets the manager.
-
+// State 7, by stateStep: measures the channels and sets the parent parameters (1), starts the parent (3), allocates the
+// MP buffers and starts MP (5), then enters state 8 (7); a failed call resets the manager.
 void Knife_Comm_WirelessManager_update_idle2parent(void *self) {
     WirelessManagerWork *wm = (WirelessManagerWork *)self;
     s32 ret;
@@ -1252,12 +1227,8 @@ void Knife_Comm_WirelessManager_update_idle2parent(void *self) {
     }
 }
 
-// Knife::Comm::WirelessManager::update_parent() (0x02092e0c): the parent state step, run from update() in state 8. At timer 0
-// it clears the slot table (+0x1c5c, 16 words) and the link mask, starts the data sharing step (WM_StepDataSharing) and
-// records the result with handleResult. A failed result sets the timer to 1. Otherwise the link mask is copied from the
-// received data and each linked slot gets the shared data address (WM_GetSharedDataAddress). At timer 1 the manager is
-// reset (internalReset).
-
+// State 8: steps data sharing and records the received AIDs and each player's shared data; after a failure the next
+// call resets the manager.
 void Knife_Comm_WirelessManager_update_parent(void *self) {
     WirelessManagerWork *wm;
     s32 result;
@@ -1293,7 +1264,8 @@ void Knife_Comm_WirelessManager_update_parent(void *self) {
     }
 }
 
-// update_parent2idle: step 1 ends the parent (WM_EndParent) and step 3 clears the child entries, like update_reset.
+// Frees the MP buffers and ends the parent (stateStep 1), then clears the child entries and returns to idle (stateStep
+// 3).
 void Knife_Comm_WirelessManager_update_parent2idle(void *self) {
     WirelessManagerWork *w = (WirelessManagerWork *)self;
     u32 code;
@@ -1326,11 +1298,8 @@ void Knife_Comm_WirelessManager_update_parent2idle(void *self) {
     }
 }
 
-// Knife::Comm::WirelessManager::update_idle2child() (0x02092fd8): the idle-to-child step, run by the timer at +0x1cd8.
-// Step 1 allocates the MP buffers and starts the MP connection (WM_StartMP); a successful start moves the timer to 2,
-// otherwise the manager is reset. Step 3 records the connected AIDs and the own AID in the link mask (+0x1cde), moves to
-// the child state (11) and clears the timer and the controller flag.
-
+// State 10, by stateStep: allocates the MP buffers and starts MP (1), then records the connected AIDs and enters state
+// 11 (3); a failure resets the manager.
 void Knife_Comm_WirelessManager_update_idle2child(void *self) {
     WirelessManagerWork *wm;
     s32 ret;
@@ -1362,11 +1331,8 @@ void Knife_Comm_WirelessManager_update_idle2child(void *self) {
     }
 }
 
-// Knife::Comm::WirelessManager::update_child() (0x020930d8): the child state step. At timer 0 it clears the slot table (+0x1c5c)
-// and the link mask, starts the data sharing step (WM_StepDataSharing) and records the result. A failed result sets the timer
-// to 1; result 5 sets the flag at +0x1cdd. Otherwise the link mask is copied and each linked slot gets its shared data address;
-// the first slot's link word then goes to +0x1cde. At timer 1 the manager is reset (internalReset).
-
+// State 11: steps data sharing, records each player's shared data and takes connectedAids from the first one; after a
+// failure the next call resets the manager.
 void Knife_Comm_WirelessManager_update_child(void *self) {
     WirelessManagerWork *wm;
     s32 result;
@@ -1404,7 +1370,7 @@ void Knife_Comm_WirelessManager_update_child(void *self) {
     }
 }
 
-// update_child2idle: step 1 disconnects the child (WM_Disconnect) and step 3 returns to the off state.
+// Frees the MP buffers and disconnects (stateStep 1), then returns to idle (stateStep 3).
 void Knife_Comm_WirelessManager_update_child2idle(void *self) {
     WirelessManagerWork *w = (WirelessManagerWork *)self;
     u32 code;
@@ -1430,8 +1396,7 @@ void Knife_Comm_WirelessManager_update_child2idle(void *self) {
     }
 }
 
-// update_reset: once the timer reaches 9999, clears the 15 child entries (stride 0x28 from +0x1a04) and returns to the
-// off state (state 2, timer 0, flag 0).
+// Once stateStep is 9999 (set by the reset callback), clears the 15 child entries and returns to idle (state 2).
 void Knife_Comm_WirelessManager_update_reset(void *self) {
     WirelessManagerWork *w = (WirelessManagerWork *)self;
     s32 i;
@@ -1450,17 +1415,15 @@ void Knife_Comm_WirelessManager_update_reset(void *self) {
     w->callPending = 0;
 }
 
-// Empty update states 14 and 15 (0x020932f4, 0x020932f8).
+// Empty update state 14.
 void Knife_Comm_WirelessManager_update_empty14(void *self) {
 }
 
+// Empty update state 15.
 void Knife_Comm_WirelessManager_update_empty15(void *self) {
 }
 
-// Callbacks of the WirelessManager's SDK calls. Each one takes the WM callback result, gets the manager singleton and
-// moves the timer (0x1cd8) or the state according to the error code.
-
-// WirelessManager::callback_WM_EnableStep (0x020932fc): on success the timer counts up, on error it is set to 5.
+// Callback: on success counts stateStep up, on error sets it to 5.
 void Knife_Comm_WirelessManager_callback_WM_EnableStep(void *result) {
     WirelessManagerWork *wm;
 
@@ -1475,7 +1438,7 @@ void Knife_Comm_WirelessManager_callback_WM_EnableStep(void *result) {
     }
 }
 
-// WirelessManager::callback_WM_ResetStep (0x02093340): on success the timer counts up, on error it is set to -999.
+// Callback: on success counts stateStep up, on error sets it to -999.
 void Knife_Comm_WirelessManager_callback_WM_ResetStep(void *result) {
     WirelessManagerWork *wm;
 
@@ -1490,8 +1453,8 @@ void Knife_Comm_WirelessManager_callback_WM_ResetStep(void *result) {
     }
 }
 
-// WirelessManager::callback_WM_Enable (0x0209338c): on success stores the allowed channels (WM_GetAllowedChannel); if no
-// channel is allowed the timer is set to 5. The timer counts up in both cases.
+// On success stores the allowed channels in channelMask (stateStep is set to 5 first when there are none) and counts
+// stateStep up; on error sets it to 5.
 void Knife_Comm_WirelessManager_callback_WM_Enable(void *result) {
     WirelessManagerWork *wm;
 
@@ -1525,8 +1488,8 @@ void Knife_Comm_WirelessManager_callback_WM_PowerOffStep(void *result) {
     }
 }
 
-// WirelessManager::callback_WM_Reset (0x02093448): by error code: 0 counts the timer up (or sets it to 9999 in state 13),
-// 1 sets it to -999, 8 sets it to -1000, anything else terminates the program.
+// By error code: 0 counts stateStep up (or sets it to 9999 in state 13), 1 sets it to -999, 8 sets it to -1000,
+// anything else terminates the program.
 void Knife_Comm_WirelessManager_callback_WM_Reset(void *result) {
     WirelessManagerWork *wm;
     u16 errCode;
@@ -1554,8 +1517,6 @@ void Knife_Comm_WirelessManager_callback_WM_Reset(void *result) {
     }
 }
 
-// WirelessManager::callback_WM_StartScanEx (0x020934dc, invented name): on a scan result list (state 5) appends each
-// BSS description with its link level, then counts the timer up. Error 1 sets the timer to -999; state 4 counts it up.
 typedef struct WmScanCallback {
     u16 apiId;              // 0
     u16 errCode;            // 2
@@ -1567,6 +1528,8 @@ typedef struct WmScanCallback {
     u16 linkLevel[16];      // 0x50
 } WmScanCallback;
 
+// Scan callback: appends each listed BSS description with its link level and counts stateStep up (also when a scan
+// ends); error 1 sets it to -999. (Provisional name.)
 void Knife_Comm_WirelessManager_callback_WM_StartScanEx(void *result) {
     WirelessManagerWork *wm;
     WmScanCallback *scan;
@@ -1596,8 +1559,7 @@ void Knife_Comm_WirelessManager_callback_WM_StartScanEx(void *result) {
     wm->stateStep = wm->stateStep + 1;
 }
 
-// WirelessManager callback at 0x02093584 (invented name, the same shape as callback_WM_PowerOffStep): on success the timer
-// counts up, on error it is set to -999.
+// Callback: on success counts stateStep up, on error sets it to -999. (Provisional name.)
 void Knife_Comm_WirelessManager_callback_WM_StepTimer(void *result) {
     WirelessManagerWork *wm;
 
@@ -1612,8 +1574,8 @@ void Knife_Comm_WirelessManager_callback_WM_StepTimer(void *result) {
     }
 }
 
-// WirelessManager::callback_WM_MeasureChannel (0x020935d0): on success keeps the channel with the lowest level so far (in
-// lowestBusyLevel and bestChannel) and counts the timer up. An error sets the timer to -999.
+// On success keeps the channel with the lowest level so far (lowestBusyLevel and parentParam.channel) and counts
+// stateStep up; an error sets it to -999.
 void Knife_Comm_WirelessManager_callback_WM_MeasureChannel(void *result) {
     WirelessManagerWork *wm;
     WmMeasureResult *measure;
@@ -1634,7 +1596,7 @@ void Knife_Comm_WirelessManager_callback_WM_MeasureChannel(void *result) {
     }
 }
 
-// WirelessManager callback at 0x02093644 (invented name, the same shape as callback_WM_StepTimer).
+// Callback: on success counts stateStep up, on error sets it to -999. (Provisional name.)
 void Knife_Comm_WirelessManager_callback_WM_StepTimer2(void *result) {
     WirelessManagerWork *wm;
 
@@ -1664,8 +1626,8 @@ typedef struct WmChildCallback {
     u8 data2[16];
 } WmChildCallback;
 
-// WirelessManager::callback_WM_ChildEntry (0x02093690, invented name): an error code 1 sets the timer to -999. Kind 0
-// counts the timer up, kind 7 sets up child entry (index - 1) and kinds 9 and 26 clean it up. Other kinds do nothing.
+// Parent callback: error 1 sets stateStep to -999; kind 0 counts stateStep up, kind 7 sets up child entry (index - 1),
+// kinds 9 and 26 clean it up. (Provisional name.)
 void Knife_Comm_WirelessManager_callback_WM_ChildEntry(void *result) {
     WirelessManagerWork *wm;
     WmChildCallback *cb;
@@ -1699,7 +1661,7 @@ void Knife_Comm_WirelessManager_callback_WM_ChildEntry(void *result) {
     }
 }
 
-// WirelessManager callback at 0x0209377c (invented name): on success the timer counts up, on error it is set to -999.
+// Callback: on success counts stateStep up, on error sets it to -999. (Provisional name.)
 void Knife_Comm_WirelessManager_callback_WM_StepTimer3(void *result) {
     WirelessManagerWork *wm;
 
@@ -1714,10 +1676,9 @@ void Knife_Comm_WirelessManager_callback_WM_StepTimer3(void *result) {
     }
 }
 
-// WirelessManager::callback_WM_StartConnect(void*) (0x020937c8): sets the connect phase (+0x1ce4) and the timer (+0x1cd8) from
-// the event kind of the WM_StartConnect result. A failed result check gives phase 5, an error code of 1 phase 5 with
-// timer -999. Kind 6 maps error 11 to phase 3 and error 12 to phase 2 (both with timer -999), kind 7 counts the timer up,
-// kind 9 gives phase 3 for a parameter of 0x13 and phase 4 otherwise (timer -999), kind 0x1a gives phase 4.
+// Sets connectPhase and stateStep from the WM_StartConnect event: a failed check or error 1 gives phase 5; kind 6 gives
+// phase 3 (error 11) or 2 (error 12), kind 7 counts stateStep up, kind 9 gives phase 3 (parameter 0x13) or 4, kind 26
+// phase 4. Error 1 and kinds 6 (errors 11, 12) and 9 also set stateStep to -999.
 void Knife_Comm_WirelessManager_callback_WM_StartConnect(void *result) {
     WirelessManagerWork *wm;
     WmConnectResult *cb = (WmConnectResult *)result;
@@ -1766,7 +1727,7 @@ void Knife_Comm_WirelessManager_callback_WM_StartConnect(void *result) {
     }
 }
 
-// WirelessManager callback at 0x020938e4 (invented name): on success the timer counts up, on error it is set to -999.
+// Callback: on success counts stateStep up, on error sets it to -999. (Provisional name.)
 void Knife_Comm_WirelessManager_callback_WM_StepTimer4(void *result) {
     WirelessManagerWork *wm;
 
@@ -1781,10 +1742,9 @@ void Knife_Comm_WirelessManager_callback_WM_StepTimer4(void *result) {
     }
 }
 
-// WirelessManager::callback_WM_StartMP(void*) (0x02093930): a failed result check gives connect phase 5, an error code of 1
-// phase 5 with timer -999. When the MP session is up (kind 10, no error) it starts the data sharing for the players
-// (mask (1 << (player count word at 0x1b0 + 1)) - 1, length from 0x1cd4) and moves to phase 1 with the timer counting up, or
-// to phase 5 with timer -999 when the call fails.
+// When MP is up (kind 10, no error), starts data sharing for the players with childDataSize bytes each, sets
+// connectPhase 1 and counts stateStep up. A failure sets connectPhase 5 (and stateStep -999 unless the callback check
+// failed).
 void Knife_Comm_WirelessManager_callback_WM_StartMP(void *result) {
     WirelessManagerWork *wm;
     WmStartMPResult *cb = (WmStartMPResult *)result;
@@ -1812,7 +1772,7 @@ void Knife_Comm_WirelessManager_callback_WM_StartMP(void *result) {
     }
 }
 
-// WirelessManager callback at 0x02093a1c (invented name): on success the timer counts up, on error it is set to -999.
+// Callback: on success counts stateStep up, on error sets it to -999. (Provisional name.)
 void Knife_Comm_WirelessManager_callback_WM_StepTimer5(void *result) {
     WirelessManagerWork *wm;
 
@@ -1827,8 +1787,7 @@ void Knife_Comm_WirelessManager_callback_WM_StepTimer5(void *result) {
     }
 }
 
-// WirelessManager::callback_WM_SetEntry (0x02093a68): clears the flag at 0x1cdc, then on success sets the entry word at
-// 0x1ae to the manager flag at 0x1ccc; on error sets the flag from the entry word.
+// Clears callPending; on success copies entryFlag into parentParam.entryFlag, on error sets entryFlag back from it.
 void Knife_Comm_WirelessManager_callback_WM_SetEntry(void *result) {
     WirelessManagerWork *wm;
 
@@ -1848,7 +1807,7 @@ void Knife_Comm_WirelessManager_callback_WM_SetEntry(void *result) {
     wm->entryFlag = (wm->parentParam.entryFlag != 0);
 }
 
-// WirelessManager callback at 0x02093adc (invented name): clears the flag at 0x1cdc and runs the result check.
+// Callback: clears callPending and checks the result. (Provisional name.)
 void Knife_Comm_WirelessManager_callback_WM_ClearFlag(void *result) {
     WirelessManagerWork *wm;
 
@@ -1857,9 +1816,6 @@ void Knife_Comm_WirelessManager_callback_WM_ClearFlag(void *result) {
     (void)Knife_Comm_WirelessManager_checkCallbackResult(wm, result);
 }
 
-// Knife::Comm::InterruptDisabledSection::~InterruptDisabledSection (deleting dtor, 0x02093b00): restores the interrupt
-// master enable (REG_IME) saved in the section at +0x04, then frees the block. The read of REG_IME is kept (volatile).
-
 #define REG_IME (*(volatile u16 *)0x04000208)
 
 typedef struct InterruptDisabledSectionFields {
@@ -1867,6 +1823,7 @@ typedef struct InterruptDisabledSectionFields {
     u32 savedIme; // 0x04
 } InterruptDisabledSectionFields;
 
+// Deleting destructor: restores the saved REG_IME and frees the block (the read of REG_IME is kept, volatile).
 void *Knife_Comm_InterruptDisabledSection_dtor_InterruptDisabledSection_093b00(void *self) {
     ((InterruptDisabledSectionFields *)self)->vtbl = Knife_InterruptDisabledSection_vtable;
     (void)REG_IME;
@@ -1875,13 +1832,13 @@ void *Knife_Comm_InterruptDisabledSection_dtor_InterruptDisabledSection_093b00(v
     return self;
 }
 
-// Deleting destructors of Knife::Comm::ChildInfo (0x02093b34) and ParentInfo (0x02093b48): each frees the block.
-
+// Deleting destructor of ChildInfo: frees the block.
 void *Knife_Comm_ChildInfo_dtor_ChildInfo(void *self) {
     operator delete(self);
     return self;
 }
 
+// Deleting destructor of ParentInfo: frees the block.
 void *Knife_Comm_ParentInfo_dtor_ParentInfo(void *self) {
     operator delete(self);
     return self;

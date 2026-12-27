@@ -6,15 +6,10 @@
 
 using namespace Knife::Single::SinglePlay;
 
-// Knife::Single::SinglePlay::UpdateMovePartner(SinglePlayWork&, SpWorkPair&) (0x02094044): moves the partner (second
-// player) after the controlled player. Records the controlled player's position in the log list, then picks the
-// partner's target position from the follow state work->partnerState (0 follow the log, 2 catch up, 0x10..0x12 go to the
-// partner, 0x13 reset the log) and the default rules (wait, step aside, wall probe). The tail applies the formation,
-// warp, truck, enemy, wall, formation-mode, stop-warp and near/far handlers in turn; the first one that returns TRUE
-// ends the update. Entries of the log list hold 16.16 positions (the s32 words at +4 and +8).
-
 #define LOG (&work->logList)
 
+// Moves the second player after the controlled one: logs its position, picks the target from partnerState and the
+// follow rules, then runs the formation, warp, truck, enemy, wall and near/far handlers until one returns TRUE.
 void Knife_Single_SinglePlay_UpdateMovePartner(void *self, SpWorkPair *pair) {
     SinglePlayWork *work = (SinglePlayWork *)self;
 

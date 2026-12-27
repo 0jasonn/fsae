@@ -5,14 +5,6 @@
 #include "global.h"
 #include "knife/comm/knife_comm_icon.h"
 
-// Knife wireless icon (module wireless_icon). Address -> name:
-//   0x0209a63c Knife_Comm_WirelessIcon_WirelessIcon
-//   0x0209a65c Knife_Comm_WirelessIcon_nop
-//   0x0209a660 Knife_Comm_WirelessIcon_dtor_WirelessIcon
-//   0x0209a674 Knife_Comm_WirelessIcon_initialize_16x16_ColorMode
-//   0x0209a6a8 Knife_Comm_WirelessIcon_finalize
-//   0x0209a6cc Knife_Comm_WirelessIcon_updateObj
-
 // Knife::Comm::WirelessIcon constructor (0x0209a63c): sets the vtable and clears the state through finalize.
 
 extern u8 Knife_Comm_WirelessIcon_vtable[];

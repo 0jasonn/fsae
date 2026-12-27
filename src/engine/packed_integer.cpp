@@ -23,6 +23,8 @@ extern "C" const u8 *ReadPackedS32(const u8 *src, u32 *out) {
     *out = (u32)(head >> 3) << 24 | a << 16 | b << 8 | c;
     return src + 4;
 }
+// Reads an unsigned number packed in 1 to 4 bytes (low bits of the first byte give the length) into *out and returns
+// the next byte.
 extern "C" const u8 *ReadPackedU32(const u8 *src, u32 *out) {
     u32 head = src[0];
     if (!(head & 1)) {

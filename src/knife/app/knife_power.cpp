@@ -139,12 +139,11 @@ void _ZN5Knife12PowerManagerC1Ev(Knife::PowerManager *self) {
     self->lidJustOpened = 0;
 }
 
-// Knife::PowerManager destructors. The complete destructor (0x020c83a0) has an empty body. The deleting destructor
-// (0x020c83a4) frees the block through operator delete and returns it.
-
+// Complete object destructor of PowerManager: empty.
 void Knife_PowerManager_dtorComplete_PowerManager(void *self) {
 }
 
+// Deleting destructor of PowerManager: frees the block and returns it.
 void *Knife_PowerManager_dtor_PowerManager(void *self) {
     operator delete(self);
     return self;

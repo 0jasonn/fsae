@@ -3,8 +3,7 @@
 #include "types.h"
 #include "engine/free_wrap_api.h"
 
-// operator delete (0x0200c748): frees a non-null block through FreeIfSet_02005628.
-
+// Frees block; NULL is ignored.
 void operator delete(void *block) {
     if (block == NULL) {
         return;

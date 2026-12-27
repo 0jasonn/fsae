@@ -4,7 +4,7 @@
 #include "ui/widget/pane.h"
 #include "ui/widget/pane_b_api.h"
 
-// pane_b: functions Pane_visitNoop, Pane_getClassInfo, Picture_init (0x020b5840 to 0x020b5850), all matching.
+// Base functions of Pane and the constructor of Picture.
 
 // Pane_visitNoop(self, arg) (0x020b5840, provisional name): visit of the Pane, does nothing
 extern "C" void Pane_visitNoop(Pane *self, void *arg);

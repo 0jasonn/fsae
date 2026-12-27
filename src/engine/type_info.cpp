@@ -7,11 +7,11 @@
 // (0x0200c8c8 to 0x0200c8f8) and __cxxabiv1::__si_class_type_info (0x0200c90c and 0x0200c920). The vtables at
 // 0x020dfae0 and 0x020dfaf0 point here.
 
-// Empty function (dsd name TypeInfo_dtorBase): returns at once.
+// Empty: destructor of std::type_info.
 void TypeInfo_dtorBase(void) {
 }
 
-// Passes its argument through the empty function (dsd name ClassTypeInfo_dtor): calls TypeInfo_dtorBase, returns the argument.
+// Destructor of __class_type_info: runs the empty base destructor and returns value.
 int ClassTypeInfo_dtor(int value) {
     TypeInfo_dtorBase();
     return value;
@@ -24,12 +24,13 @@ void *ClassTypeInfo_dtorDelete(void *self) {
     return self;
 }
 
-// Pass-through wrappers (dsd names ClassTypeInfo_dtorBase, SiClassTypeInfo_dtor): call the empty function and return the argument.
+// Base class destructor of __class_type_info: runs the empty type_info destructor and returns value.
 int ClassTypeInfo_dtorBase(int value) {
     TypeInfo_dtorBase();
     return value;
 }
 
+// Destructor of __si_class_type_info: runs ClassTypeInfo_dtorBase and returns value.
 int SiClassTypeInfo_dtor(int value) {
     ClassTypeInfo_dtorBase(value);
     return value;

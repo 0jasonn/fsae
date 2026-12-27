@@ -19,6 +19,7 @@ u32 Wstr_Length(const u16 *str) {
     return length;
 }
 
+// Copies the NUL-terminated wide string src to dst and returns dst.
 u16 *Str_CopyWide(u16 *dst, const u16 *src) {
     u16 *cursor = dst;
     while ((*cursor++ = *src++) != 0) {

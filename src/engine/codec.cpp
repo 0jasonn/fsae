@@ -29,7 +29,7 @@ s32 Codec_ByteToWide(u16 *wide, const u8 *src, u32 count) {
     return 1;
 }
 
-// Stores the value through the pointer when it is set and reports 1; reports 0 for a null pointer (dsd name Codec_StoreByte).
+// Stores value through target and returns 1; returns 0 for NULL.
 int Codec_StoreByte(u8 *target, u8 value) {
     if (target == NULL) {
         return 0;
@@ -43,6 +43,8 @@ s32 Codec_StoreChar(u8 *target, s32 value) {
     return codecList[2]->store(target, value);
 }
 
+// Converts the NUL-terminated string input to at most max wide characters in output and returns the count, -1 on a bad
+// character (0 for a NULL output).
 extern "C" s32 Codec_BytesToWide(void *output, const void *input, u32 max) {
     u16 *dst = (u16 *)output;
     const u8 *src = (const u8 *)input;

@@ -9,6 +9,8 @@ struct StreamOrientation {
         u32 rest : 20;
     } flags;
 };
+// Returns the orientation of the stream as -1 (byte), 1 (wide) or 0, first setting it from the sign of mode when unset
+// (then mode is returned as passed); 0 for a null or closed stream.
 extern "C" s32 fwide(void *object, s32 mode) {
     StreamOrientation *stream = (StreamOrientation *)object;
     if (!stream || !stream->flags.mode) {

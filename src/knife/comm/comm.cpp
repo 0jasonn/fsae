@@ -2,9 +2,8 @@
 #include "global.h"
 #include "engine/player.h"
 #include "actor/enemy/comm_check.h"
-// Module comm (communication key handling). Address -> name:
-//   0x020296e8 CommKeyCheck, 0x02029788 CommJoyCheck
-// (CommUpdateJoy at 0x02029650 is parked in scratch/agentB/nonmatching.)
+
+// Communication key handling (module comm).
 
 // Returns the 1-based index of the first slot whose key mask contains all of the keys, 0 when there is none.
 s32 CommKeyCheck(u16 keys) {

@@ -1,5 +1,3 @@
-// subTask_radar_init() (0x020a6d68, size 0x230): sets up the radar subtask screen: loads the radar background (subtask
-// data 0x24), gets the radar status and draws its values into the background, then starts the fade in.
 #include "engine/functions.h"
 #include "engine/radar_init.h"
 #include "engine/screen_globals.h"
@@ -32,6 +30,8 @@ static inline void drawRadarStatus(SubtaskRadarStatus *status) {
     draw_radar_kakera(status->kakera, WORK->nrcsData);
 }
 
+// Sets up the radar screen: loads its background (subtask data 0x24), draws the radar status values into it and starts
+// the fade in.
 void subTask_radar_init(void) {
     SubtaskRadarStatus *status;
     BGInfo *info;

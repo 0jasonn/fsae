@@ -6,6 +6,8 @@ extern const s32 aidConvMapTwoPlayers[];
 namespace Knife {
 namespace Comm {
 
+// Returns which AID conversion map fits the count players whose AIDs are aids[1..]: 0 for up to one, a table value for
+// two, else picked by the order of aids[1] and aids[2].
 int GetAIDConvMap(int count, const int *aids) {
     if (count <= 0) return 0;
     if (count == 1) return 0;

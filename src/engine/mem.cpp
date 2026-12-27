@@ -6,8 +6,7 @@
 
 // Memory functions of the C library: byte copy, fill, search and compare.
 
-// Byte copy helper used by the engine (no original name; was CopyBytes). Copies count bytes front to back and
-// returns dst.
+// Copies count bytes front to back and returns dst.
 void *CopyBytes(void *dst, const void *src, u32 count) {
     u8 *out;
     const u8 *in;
@@ -32,11 +31,9 @@ void *Mem_Set(void *dst, s32 value, u32 size) {
     return dst;
 }
 
-// Byte search helpers used by the engine (no original names; were FindByteForward and FindByteBackward). Both return the
-// address of the first (forward) or last (backward) byte equal to value within count bytes, or NULL.
-
 extern "C" u8 *FindByteForward(const u8 *buf, int value, u32 count);
 
+// Returns the address of the first byte equal to value within count bytes, or NULL.
 u8 *FindByteForward(const u8 *buf, int value, u32 count) {
     u8 wanted;
     u8 byte;
@@ -54,6 +51,7 @@ u8 *FindByteForward(const u8 *buf, int value, u32 count) {
     return NULL;
 }
 
+// Returns the address of the last byte equal to value within count bytes, or NULL.
 u8 *FindByteBackward(const u8 *buf, int value, u32 count) {
     u8 wanted;
     u8 byte;

@@ -3,9 +3,8 @@
 #include "types.h"
 #include "engine/gz_memory.h"
 
-// Gz::Memory::GzAllocator, the global allocator wrappers and EL_GetGlobalAdr, 0x0208e05c to 0x0208e1a4.
-// The allocator functions keep their dsd
-// suffixes because the overloads of alloc would otherwise share one plain name.
+// Gz::Memory::GzAllocator, the global allocator wrappers and EL_GetGlobalAdr. The two alloc overloads keep address
+// suffixes because they would otherwise share one plain name.
 
 #define REG_IME (*(volatile u16 *)0x04000208)
 

@@ -8,7 +8,7 @@
 #include "ui/widget/rectobj_link.h"
 #include "ui/widget/res_player_pool.h"
 
-// rect_buf_table: function ResPlayerPool_draw (0x020bc2d0), provisional name.
+// Drawing of one cell of a resource player pool.
 
 extern "C" s32 OamRing_GetFreeCount(void *dst);
 

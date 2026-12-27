@@ -50,6 +50,8 @@ u8 Knife_GetManualFlag(void) {
 
 namespace Knife {
 
+// Prepares the manual: clears knifeManual, makes its heap, locks sleep, blanks the screens, sets its interrupt handlers
+// and loads its data and fonts. Returns 0 on failure.
 s32 i_preprocManual(void) {
     MI_CpuFill8(&knifeManual, 0, 0x40);
     knifeManual.flag3c = 1;

@@ -4,10 +4,10 @@
 #include "engine/sound/sound_api.h"
 #include "engine/sound/sound_req.h"
 
-// Sound module (module sound). Address -> name:
-//   0x02076fe0 SoundReq (original name): song / sound request. Plain ids start a song and set the volume; ids with bit 31
-//   set are commands (stop, volume, continue, vsync off/on, start with group setup), selected by the upper half.
+// Sound module: song and sound requests.
 
+// Song or sound request: a plain id starts a song or effect and sets its volume; ids with bit 31 set are commands
+// (stop, volume, continue, vsync off and on, start a song) picked by the upper half.
 void SoundReq(u32 request) {
     SoundReqState *state = &soundVolumeState;
     u16 vol;

@@ -5,8 +5,8 @@
 #include "engine/nns_g2d.h"
 #include "engine/fs_dirfile_api.h"
 
-// ctrl_find: functions MenuFile_getCellBank (0x020bbe50) to MenuFile_getScreenData (0x020bbf20), provisional names. Each looks the path
-// up with Fs_GetDirFileOffset and returns the entry when its check (a different function per entry) accepts it, otherwise 0.
+// Resource files of the manual viewer by path: each getter looks the file up and returns it when its G2D unpack call
+// accepts it, else 0.
 
 // MenuFile_getCellBank(out, path) (0x020bbe50, provisional name): the file at path when NNS_G2dGetUnpackedCellBank accepts it
 void *MenuFile_getCellBank(void *out, const void *path) {

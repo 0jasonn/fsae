@@ -27,8 +27,8 @@ u8 *ResTable_GetEnd(NNSG2dCellDataBank *bank) {
     return base + (count << 3);
 }
 
-// ResTable_LookupFrom8 (provisional name): looks up the table from the body at +8 through ResTable_Relocate.
 extern "C" void *ResTable_Relocate(u8 *body);
+// Relocates the table that starts at table + 8 (ResTable_Relocate). (Provisional name.)
 void *ResTable_LookupFrom8(u8 *table) {
     return ResTable_Relocate(table + 8);
 }

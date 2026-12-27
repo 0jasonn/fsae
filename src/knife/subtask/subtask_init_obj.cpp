@@ -6,12 +6,8 @@
 #include "knife/subtask/subtask_init_bg.h"
 #include "engine/screen_globals.h"
 
-
-// subTask_init_obj(int, int, int, int) (0x0209c41c): switches the sub display control register (0x04001000) to the
-// subtask layout, then loads the cell, animation, character and palette files with an id above -1 into
-// screenObjInfo and sends the last two to VRAM. Finally it resets the two VRAM proxies.
-
-
+// Sets the sub display control for the subtask layout, loads the cell, animation, character and palette files with an
+// id above -1 into screenObjInfo, sends the last two to VRAM and resets the two proxies.
 void subTask_init_obj(int charId, int palId, int cellId, int animId) {
     OBJInfo *info;
     NNSG2dCharacterData *charData;

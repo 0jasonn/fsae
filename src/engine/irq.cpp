@@ -11,8 +11,8 @@
 #include "sdk/gx/gx.h"
 #include "engine/obj_list.h"
 
-// Module irq: LoadTokiWave, UnlockTokiWave, Irq_InitVBlank, VBlankIntr, VCountIntr, VCountIntr2, Irq_Bit7Handler,
-// initializeVirtualScreenData, finalizeVirtualScreenData, refreshVirtualScreenData, Entity_RunAction.
+// Interrupts and related (module irq): wave data of the floor, VBlank and VCount handlers, the virtual screen buffer
+// and Entity_RunAction.
 
 // Hardware registers (volatile 16-bit I/O)
 typedef volatile u16 vu16;
@@ -36,10 +36,12 @@ void LoadTokiWave(void) {
     m4aLockWaveData(tokiWaveLockIds[gameState.floorNo]);
 }
 
+// Unlocks the wave data of the current floor.
 void UnlockTokiWave(void) {
     m4aUnlockWaveData(tokiWaveUnlockIds[gameState.floorNo]);
 }
 
+// Installs the VBlank, VCount and bit 7 interrupt handlers and turns interrupts on.
 void Irq_InitVBlank(void) {
     OS_SetIrqFunction(0x80, Irq_Bit7Handler);
     OS_SetIrqFunction(1, VBlankIntr);
@@ -96,25 +98,30 @@ void VBlankIntr(void) {
 #define REG_DISPSTAT (*(vu16 *)0x04000004)
 #define REG_DIVCNT (*(vu16 *)0x04000280)
 
+// Re-enables the interrupts and makes VCountIntr2 the next handler (irqState.handler).
 void VCountIntr(void) {
     OS_EnableIrqMask(5);
     irqState.handler = VCountIntr2;
 }
 
+// Re-enables the interrupts, sets the VCount line to 0 and switches back to VCountIntr.
 void VCountIntr2(void) {
     OS_EnableIrqMask(5);
     GX_SetVCountEqVal(0);
     irqState.handler = VCountIntr;
 }
 
+// Runs MultiSioIntr.
 void Irq_Bit7Handler(void) {
     MultiSioIntr();
 }
 
+// Allocates the 0x20000 byte buffer globalBuffer.block.
 void initializeVirtualScreenData(void) {
     globalBuffer.block = (u8 *)EL_GetGlobalAdr(0x20000, 0x20);
 }
 
+// Frees the virtual screen buffer.
 void finalizeVirtualScreenData(void) {
     if (globalBuffer.block == NULL) {
         return;
@@ -123,10 +130,12 @@ void finalizeVirtualScreenData(void) {
     globalBuffer.block = NULL;
 }
 
+// Copies size bytes at srcOffset of the buffer to dstOffset of VRAM at 0x06004000.
 void refreshVirtualScreenData(u32 dstOffset, u32 srcOffset, u32 size) {
     MIi_CpuCopyFast(globalBuffer.block + srcOffset, (void *)(0x06004000 + dstOffset), size);
 }
 
+// Runs the handler of the current action unless object actions are frozen, then draws the entity.
 void Entity_RunAction(Entity *e) {
     if (objActionsFrozen == 0) {
         entityActionTable[e->action](e);

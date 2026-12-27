@@ -5,8 +5,7 @@
 #include "engine/table_entry.h"
 #include "engine/table_set_api.h"
 
-// table_set: functions ResPlayerPool_advance (0x020bc280) and ResPlayerPool_seek (0x020bc2a8), provisional names. Each looks the
-// index up with ResPlayerPool_getPlayer and passes value to its own setter (NNS_G2dTickCellAnimation and NNS_G2dSetCellAnimationCurrentFrame).
+// ResPlayerPool_advance and ResPlayerPool_seek: look the entry up and pass value to its setter. (Provisional names.)
 
 // ResPlayerPool_advance(self, index, value) (0x020bc280, provisional name): 0 when there is no entry, otherwise sets the
 // entry through NNS_G2dTickCellAnimation and returns 1

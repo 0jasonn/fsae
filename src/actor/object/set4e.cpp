@@ -44,7 +44,7 @@ void set4e_init(Entity *e) {
     set4e_move(e);
 }
 
-void kanaamiRew(Entity *e, u16 index); // 0x0205e758, not yet in functions.h
+void kanaamiRew(Entity *e, u16 index);
 
 // Animates, with a sound on marked frames; at the end writes the net cells 0xcd and on back and removes itself.
 void set4e_move(Entity *e) {

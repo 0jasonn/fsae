@@ -90,6 +90,8 @@ void NNS_SndHeapClear(SndRecord *record) {
 
 extern "C" void *NNS_FndAllocFromFrmHeapEx(u32 *heap, u32 size, s32 alignment);
 
+// Allocates size bytes (32-byte aligned) from the sound heap and lists them, with their dispose callback and its
+// arguments, in the last section; NULL when full.
 void *NNS_SndHeapAlloc(void *record, u32 size, void *callback, void *data, s32 index2) {
     SndRecord *owner = (SndRecord *)record;
     SndPayloadRecordBlock *block;

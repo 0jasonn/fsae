@@ -5,22 +5,18 @@
 #include "sdk/gx/gx_vramcnt.h"
 #include "knife/comm/knife_comm_icon.h"
 
-// TWL boot code, 0x020828b8 to 0x020829d8.
-//   BeforeTask (0x020828b8): moves the pending flag of frameCounter into its second byte and clears the first.
-//   twlInitVRAM (0x020828d4): clears the VRAM and palette areas.
-//   twlInitAgb (0x0208294c): sets the graphics mode and the display control bit.
-//   twlInitSubDisplay (0x02082994): sets up the sub display and the KnifeApp settings block.
-
 #include "engine/frame_counter.h"
 #include "knife/app/knife_app.h"
 
-// BeforeTask (0x020828b8)
+// TWL boot code: clearing of VRAM and palettes and the set-up of the two displays.
+
+// Moves frameCounter.playersBound to playersBoundPrev and clears it.
 void BeforeTask(void) {
     frameCounter.playersBoundPrev = frameCounter.playersBound;
     frameCounter.playersBound = 0;
 }
 
-// twlInitVRAM (0x020828d4)
+// Clears VRAM, both OAMs (with 0xc0) and both palettes.
 void twlInitVRAM(void) {
     GX_SetBankForLCDC(0x1ff);
     MIi_CpuClearFast(0, (void *)0x6800000, 0xa4000);
@@ -31,7 +27,7 @@ void twlInitVRAM(void) {
     MIi_CpuClearFast(0, (void *)0x5000400, 0x400);
 }
 
-// twlInitAgb (0x0208294c)
+// Gives BG and OBJ their VRAM banks, sets the graphics mode and the OBJ mapping bits of the main display.
 void twlInitAgb(void) {
     u32 control;
 
@@ -42,7 +38,7 @@ void twlInitAgb(void) {
     *(volatile u32 *)0x4000000 = (control & 0xffcfffef) | 0x10;
 }
 
-// twlInitSubDisplay (0x02082994)
+// Gives the sub BG and OBJ their VRAM banks and sets up the wireless icon of the application object.
 void twlInitSubDisplay(void) {
     KnifeApp *app;
 

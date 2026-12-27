@@ -5,9 +5,6 @@
 #include "knife/comm/comm.h"
 #include "engine/random.h"
 
-// Functions in this file (module com, original names from the debug build):
-//   com_randomsync (com_randomsync()), com_keysync (com_keysync())
-
 #include "engine/com_work.h"
 extern void (*const comRandomSyncFuncs[])(void); // handler table, indexed by the phase byte 1
 

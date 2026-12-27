@@ -4,10 +4,7 @@
 #include "knife/comm/com_sio.h"
 #include "knife/comm/com.h"
 
-// Functions in this file (module com, original names from the debug build):
-//   ComStart (ComStart(unsigned char)), ComRequest (ComRequest(unsigned char)), ComFinish (ComFinish(unsigned long)),
-//   ComFinishNoResult (ComFinish(0))
-
+// Start, request and finish of a communication step (module com).
 
 void ComRequest(u8 request);
 
@@ -26,7 +23,7 @@ void ComRequest(u8 request) {
     comWork.errorTimer = 0;
 }
 
-// ComFinishNoResult (0x0202809c): ComFinish with argument 0. C++ linkage, as stageseldecls.h declares it.
+// Ends the request: ComFinish with argument 0.
 void ComFinishNoResult(void) {
     ComFinish(0);
 }
