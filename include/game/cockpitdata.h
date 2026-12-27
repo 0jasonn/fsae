@@ -1,7 +1,7 @@
 #ifndef GAME_COCKPITDATA_H
 #define GAME_COCKPITDATA_H
 
-// Data and helpers shared by the E units (not in functions.h yet).
+// Data and helpers the cockpit files share.
 #include "engine/functions.h"
 #include "engine/player.h"
 
@@ -26,9 +26,8 @@ extern s32 gameState_rupees[];
 extern u32 kattiGfxResIds[];
 extern u32 kattiGfxOffsets[];
 
-// Adds delta to value and clamps to the limit (add_sub, defined in item_2.cpp).
+// Adds delta to value and clamps to the limit (add_sub, defined in item.cpp).
 s32 add_sub(s32 value, s32 delta, s32 limit);
-
 
 // Keys per type, kakera counts per type and the kakera telop block (the per-type kakera timers are cockpitState.kakeraTimer).
 #include "engine/telop_request.h"

@@ -1,7 +1,7 @@
 #ifndef GAME_FADE_NATIVE_H
 #define GAME_FADE_NATIVE_H
 
-// Declarations for the fade_native and write_native_init units of implementer B (0x020465ec to 0x02047454).
+// Fades of the native screens and write_native_init (0x020465ec to 0x02047454).
 
 #include "engine/functions.h"
 
@@ -119,7 +119,7 @@ extern u16 eventList_e32a[];
 extern u16 eventList_e334[];
 extern u16 eventList_e33e[];
 
-// Functions from other units that are not in engine/functions.h (original signatures from original_names.tsv)
+// Functions of other units (original signatures from original_names.tsv)
 void MultiEventSet(u16 *list, u8 a, u8 b, u8 c);
 
 #endif

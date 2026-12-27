@@ -4,6 +4,7 @@
 #include "sdk/fs/fs_archive.h"
 #include "sdk/fs/fs_open.h"
 
+// Queues a read of up to length bytes, cut at the end of the file, and returns the length queued.
 s32 FS_ReadFileAsync(FSFile *file, void *buffer, s32 length) {
     u32 fileLength;
     u32 position;
@@ -22,6 +23,7 @@ s32 FS_ReadFileAsync(FSFile *file, void *buffer, s32 length) {
     return length;
 }
 
+// Queues a write of up to size bytes, cut at the end of the file, and returns the length queued.
 s32 FS_WriteFileAsync(FSFile *file, const void *buffer, u32 size) {
     u32 fileLength;
     u32 position;

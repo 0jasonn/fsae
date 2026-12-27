@@ -3,7 +3,7 @@
 
 #include "actor/enemy/em03.h"
 
-// Actor fields for src/enemy/em05_4.c. File-local overlay, not shared.
+// Actor fields for em05.cpp. File-local overlay, not shared.
 typedef struct Vars_02039074 {
     /* 00 */ u8 unk_00[0x64];
     /* 64 */ Entity *target; // player the boss aims at

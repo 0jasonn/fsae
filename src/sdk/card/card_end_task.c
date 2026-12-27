@@ -1,5 +1,6 @@
 #include "sdk/card/card_task.h"
 
+// Clears the busy flags of the card task, wakes the threads waiting for it and calls its completion function.
 void CARDi_EndTask(CardTaskWork *work) {
     void (*completion)(void *) = work->completion;
     void *completionArg = work->completionArg;

@@ -8,7 +8,7 @@ struct OBJ_WORK_;
 // Effect/result state block (effectState, 0x28 bytes up to partOrder). It is scratch work shared by the scene
 // sequences: ending_init, op_init, DemoTask and ranking_init clear all 0x28 bytes, and every scene uses its own subset
 // of the bytes, so some offsets are read with different widths by different scenes (hence the unions).
-// dsd also has the symbols data_021349d8 (+0x18, rankValues) and data_021349e6 (+0x26, tenkuScroll) inside this block.
+// symbols.txt also has data_021349d8 (+0x18, rankValues) and data_021349e6 (+0x26, tenkuScroll) inside this block.
 typedef struct EffectState {
     /* 00 */ u8 phase;      // scene state machine (ending scenes, op_scene_*, gufu_body_move, title: 2 = save data check)
     /* 01 */ u8 subPhase;   // sub-state of demo_00/demo_01; read by Set6a and sr_main
@@ -42,7 +42,7 @@ typedef struct EffectState {
     /* 16 */ u8 dialogSound;    // stage select: nonzero while the dialog sound plays
     /* 17 */ u8 unk_17;
     /* 18 */ union {
-        u16 rankValues[4]; // ranking: values written by calc_result (dsd symbol data_021349d8)
+        u16 rankValues[4]; // ranking: values written by calc_result (symbol data_021349d8)
         struct {
             /* 18 */ u8 unk_18[2];
             /* 1a */ u8 panelPhase; // option/name plate: phase of the panel sequence (3 while the plate is set up)
@@ -68,7 +68,7 @@ typedef struct EffectState {
             /* 24 */ u8 panelMode; // option/name plate: nonzero draws the plate at the second position, 2 hides it
             /* 25 */ u8 unk_25;
             /* 26 */ union {
-                s16 tenkuScroll; // stage select: scroll offset added to the tenku_kumo actors (dsd symbol data_021349e6)
+                s16 tenkuScroll; // stage select: scroll offset added to the tenku_kumo actors (symbol data_021349e6)
                 struct {
                     /* 26 */ u8 unk_26;
                     /* 27 */ u8 removeFlag; // ranking: nonzero removes the plate and rupee actors

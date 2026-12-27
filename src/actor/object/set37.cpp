@@ -2,8 +2,7 @@
 #include "engine/player.h"
 #include "global.h"
 
-// set37.cpp: 0x0206b5b8 .. 0x0206b7d4, 5 functions. Address -> name:
-//   0x0206b5b8 set37, 0x0206b5d4 set37_init, 0x0206b648 set37_move, 0x0206b730 set37_demo, 0x0206b768 adjust
+// Actor set37: a heart container that a player picks up.
 
 extern EntityFunc set37Table[];        // set37Table, indexed by action
 extern const u8 set37Hitbox[];         // set37Hitbox
@@ -15,8 +14,6 @@ extern const s8 set37BobTable[];       // set37BobTable, indexed by timer & 7
 void set37(Entity *e) {
     set37Table[e->action](e);
 }
-
-// set37_init (0x0206b5d4), between set37 and set37_move.
 
 extern const u8 set37Hitbox[]; // set37Hitbox
 
@@ -34,9 +31,6 @@ void set37_init(Entity *e) {
     e->y.HALF.HI -= 4;
     e->z.HALF.HI = 0x55 - 0x59;
 }
-
-// Set37 heart container actor (module set37). Address -> name:
-//   0x0206b648 set37_move (original name)
 
 extern const s8 set37BobTable[]; // set37Table bob offsets, indexed by timer & 7
 void adjust(Entity *e);          // 0x0206b768, defined below
@@ -64,7 +58,7 @@ void set37_move(Entity *e) {
 
 void adjust(Entity *e);
 
-// set37_demo, 0x0206b730
+// set37_demo, 0x0206b730: stays over the player for 60 frames, then heals them (0xa0) and removes itself.
 void set37_demo(Entity *e) {
     adjust(e);
     e->timer--;

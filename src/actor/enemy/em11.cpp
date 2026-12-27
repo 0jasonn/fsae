@@ -2,13 +2,10 @@
 #include "actor/enemy/em09.h"
 #include "global.h"
 
-// Function names (dsd -> name), also in scratch/agentA/renames.txt:
-// nextendmoveset nextendmoveset, sleepSet sleepSet, dirSet dirSet,
-// Boss_RunStateTableB Boss_RunStateTableB, em11_normal em11_normal, Boss_GenericKnockbackB Boss_GenericKnockbackB,
-// em11_init em11_init, em11_wait em11_wait, em11_look em11_look,
-// em11_tame em11_tame, em11_jump em11_jump, em11_land em11_land,
-// em11_waitSet em11_waitSet, Boss_RunStateTableC Boss_RunStateTableC, em12_normal em12_normal
+// Helpers of em10 (lining up and aiming), actor em11, which waits and then jumps at a player, and the entry points of
+// em12.
 
+// Goes to sleep when the other axis is in the middle of a cell too, else turns towards that middle and keeps moving.
 void nextendmoveset(Entity *e) {
     if ((e->direction & 8) != 0) {
         if ((e->y.HALF.HI & 0xf) == 8) {
@@ -35,12 +32,14 @@ void nextendmoveset(Entity *e) {
     InitAnimationForceUpdate(e, (e->direction & 0xff) >> 3);
 }
 
+// Starts the falling asleep action.
 void sleepSet(Entity *e) {
     e->action = 6;
     InitAnimationForceUpdate(e, 5);
     EnqueueSFX(0x30);
 }
 
+// Turns in the one of the four directions nearest to the target; if the way is blocked there, along the other axis.
 void dirSet(Entity *e) {
     int desiredDir = GetDirectionToEntity(e, VBP(e)->target);
     u8 currentDir = e->direction;
@@ -68,18 +67,22 @@ void dirSet(Entity *e) {
     e->direction = (desiredDir + 4) & 0x18;
 }
 
+// Per-frame update of em11: runs the handler for the enemy's condition (em11_actions).
 void Boss_RunStateTableB(Entity *e) {
     EnemyFunctionHandler(e, em11_actions);
 }
 
+// Normal condition: runs the handler of the current action.
 void em11_normal(Entity *e) {
     em11_normalActions[e->action](e);
 }
 
+// Damage handler of em11: only the shared knockback.
 void Boss_GenericKnockbackB(Entity *e) {
     GenericKnockback(e, em11_actions);
 }
 
+// Sets up picture and hitbox and starts waiting.
 void em11_init(Entity *e) {
     e->spriteSettings.draw = 1;
     e->groundFxOffsetY = 2;
@@ -87,6 +90,7 @@ void em11_init(Entity *e) {
     em11_waitSet(e);
 }
 
+// Waits for the random time, then looks around.
 void em11_wait(Entity *e) {
     UpdateAnimationSingleFrame(e);
     if (--e->timer == 0) {
@@ -95,6 +99,7 @@ void em11_wait(Entity *e) {
     }
 }
 
+// Waits for the looking animation to end, then crouches.
 void em11_look(Entity *e) {
     UpdateAnimationSingleFrame(e);
     if ((e->frame & 0x80) != 0) {
@@ -103,6 +108,7 @@ void em11_look(Entity *e) {
     }
 }
 
+// When the crouch is over, jumps towards a player (EmGetAimPl).
 void em11_tame(Entity *e) {
     UpdateAnimationSingleFrame(e);
     if ((e->frame & 0x80) != 0) {
@@ -114,6 +120,7 @@ void em11_tame(Entity *e) {
     }
 }
 
+// Moves through the air until it lands.
 void em11_jump(Entity *e) {
     if ((e->frame & 0x80) == 0) {
         UpdateAnimationSingleFrame(e);
@@ -126,6 +133,7 @@ void em11_jump(Entity *e) {
     InitAnimationForceUpdate(e, 4);
 }
 
+// Waits for the landing animation to end, then waits again.
 void em11_land(Entity *e) {
     UpdateAnimationSingleFrame(e);
     if ((e->frame & 0x80) != 0) {
@@ -133,16 +141,19 @@ void em11_land(Entity *e) {
     }
 }
 
+// Starts a wait with a random time from em11_waitTimes.
 void em11_waitSet(Entity *e) {
     e->action = 1;
     e->timer = em11_waitTimes[Random() & 3];
     InitAnimationForceUpdate(e, 0);
 }
 
+// Per-frame update of em12: runs the handler for the enemy's condition (em12_actions).
 void Boss_RunStateTableC(Entity *e) {
     EnemyFunctionHandler(e, em12_actions);
 }
 
+// Normal condition of em12: runs the handler of the current action.
 void em12_normal(Entity *e) {
     em12_normalActions[e->action](e);
 }

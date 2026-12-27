@@ -7,9 +7,10 @@
 #include "engine/task_state.h"
 #include "engine/em12_type_masks.h"
 
-// Set41 family (module set41), 0x0206c398 .. 0x0206c704. Address -> name: 0x0206c398 Set41, 0x0206c3b4 set41_init, 0x0206c4c0 appear,
-// 0x0206c4e0 set41_wait, 0x0206c558 set41_appear, 0x0206c594 set41_move.
+// Actor set41: something that shows a message when a player touches it. It is there from the start, or appears with
+// smoke once a player holds a key or its switch bits are set.
 
+// Runs the handler of the current action.
 void Set41(Entity *e) {
     set41Table[e->action](e);
 }
@@ -48,9 +49,7 @@ void set41_init(Entity *e) {
     InitAnimationForceUpdate(e, 0);
 }
 
-// Set41 family (module set41), 0x0206c4c0 .. 0x0206c594.
-// Address -> name: 0x0206c4c0 appear, 0x0206c4e0 set41_wait, 0x0206c558 set41_appear
-
+// Makes smoke and starts a 20-frame wait before the actor shows.
 void appear(Entity *e) {
     u8 next;
     next = e->action + 1;
@@ -59,6 +58,7 @@ void appear(Entity *e) {
     KemuriSet(e);
 }
 
+// Waits for the condition of its type: 1, a player holds a key; 2, its bits are set in the area mask.
 void set41_wait(Entity *e) {
     Vars_Set41 *v = VARS(Vars_Set41, e);
     u8 i;
@@ -77,6 +77,7 @@ void set41_wait(Entity *e) {
     }
 }
 
+// Shows the actor when the wait ends.
 void set41_appear(Entity *e) {
     e->timer--;
     if (e->timer != 0) {
@@ -87,9 +88,6 @@ void set41_appear(Entity *e) {
     func_02085fac(e);
 }
 
-// Set41 family (module set41). Address -> name:
-//   0x0206c594 set41_move (original name)
-
 extern const u32 flagBits[];        // flag per entity type (0x020cf9b8)
 
 #define SPRITE_WORD(e) (*(u32 *)&(e)->spriteSettings)
@@ -99,6 +97,8 @@ typedef struct Vars_Set41Move {
     /* 64 */ u16 messageId; // message requested by the lever, 0x292 for the staff roll message
 } Vars_Set41Move;
 
+// Animates. On a touch sets its area mask bit, turns to the player and shows its message. In task step 9 it also shows
+// message 0x292 when data_02134900 asks for it.
 void set41_move(Entity *e) {
     Entity *player;
     u8 facing;

@@ -7,7 +7,7 @@
 #include "sdk/gx/gx_oam.h"
 #include "sdk/gx/vram_bank_bits_api.h"
 
-// Functions and work blocks the implementer A subtask files share (original C names where the symbols are plain).
+// Functions and work blocks the subtask files share (original C names where the symbols are plain).
 
 // Work area used while drawing the status screen.
 typedef struct SubtaskStatusWork {

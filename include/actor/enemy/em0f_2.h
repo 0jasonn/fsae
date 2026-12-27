@@ -3,7 +3,7 @@
 
 #include "engine/entity.h"
 
-// Actor em0f, second unit (src/actor/enemy/em0f.cpp is the first). Shared by src/wip/E/em0f_2.cpp, em0f_3.cpp.
+// Actor em0f (src/actor/enemy/em0f.cpp): attack, homing and vacuum states.
 
 // Not yet in engine/functions.h (mangled name _Z20CalculateDirectionTossss)
 u8 CalculateDirectionTo(s16 x, s16 y, s16 a, s16 b);
@@ -33,7 +33,7 @@ extern const u16 em0f_homingTimerTable[]; // em0f_homingTimerTable, indexed by R
 extern const s8 em0f_zLimitTable[];       // em0f_zLimitTable, height limit per tatsumakiCount
 extern const EntityFunc em0f_attackModeFuncs[]; // em0f_attackModeFuncs, indexed by attackMode >> 4
 
-// Functions of this unit that another file or the parked functions call
+// Functions of em0f.cpp
 void spdchange(Entity *e);
 void homingMoveSet(Entity *e);
 void vacuumSet(Entity *e);

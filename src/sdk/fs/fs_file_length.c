@@ -3,6 +3,7 @@
 #include "sdk/fs/fs_file.h"
 #include "sdk/fs/fs_archive.h"
 
+// Sets the length of the open file; returns the error code (0 on success).
 s32 FS_SetFileLength(FSFile *file, u32 length) {
     u32 arg;
 
@@ -12,6 +13,8 @@ s32 FS_SetFileLength(FSFile *file, u32 length) {
     return file->error;
 }
 
+// Opens a byte range of arc as a file: the third and fourth arguments are its start and end offsets, the fifth its file
+// id. Returns TRUE on success.
 s32 FS_OpenFileDirect(FSFile *file, FSArchive *arc, u32 bottom, u32 id, u32 top) {
     u32 args[4];
 

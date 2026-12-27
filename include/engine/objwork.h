@@ -3,7 +3,7 @@
 
 #include "engine/entity.h"
 
-// Entity pool helpers (0x0204bbb8..0x0204c250). Declared here until the reviewer moves them into engine/functions.h.
+// Entity pool helpers (0x0204bbb8..0x0204c250).
 extern "C" {
 void ObjMove(void);
 Entity *GetObjWorkSp(void);

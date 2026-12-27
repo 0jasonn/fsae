@@ -3,15 +3,12 @@
 #include "actor/object/set42.h"
 #include "actor/object/set42_actions.h"
 
-// Set42 family (module set42), 0x0206c704 .. 0x0206c894. Address -> name: 0x0206c704 Set42, 0x0206c720 set42_init, 0x0206c7cc set42_wait,
-// 0x0206c850 set42_move.
+// Actor set42: a large picture that comes in with a scaling effect and then sets gameState.clearState to 4.
 
+// Runs the handler of the current action.
 void Set42(Entity *e) {
     set42Table[e->action](e);
 }
-
-// Set42 actor (module set42). Address -> name:
-//   0x0206c720 set42_init (original name)
 
 extern s16 scrollArgs[3]; // scale x, scale y, angle for ObjAffineSet2
 
@@ -60,9 +57,7 @@ void set42_wait(Entity *e) {
     }
 }
 
-// Set42 family (module set42), from 0x0206c850.
-// Address -> name: 0x0206c850 set42_move
-
+// Animates; counts the timer down and from then on sets gameState.clearState to 4.
 void set42_move(Entity *e) {
     if (e->timer == 0) {
         gameState.clearState = 4;

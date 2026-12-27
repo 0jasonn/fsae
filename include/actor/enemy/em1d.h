@@ -3,7 +3,7 @@
 
 #include "engine/entity.h"
 
-// Actor em1d. Declarations of functions from other units that are not in engine/functions.h yet.
+// Actor em1d. Functions of other units that it calls.
 void seqset(Entity *e, int baseAnim);     // seqset (src/actor/enemy/seqset.cpp), signature from symbols.txt
 Entity *gieniGetAimPl(void);              // gieniGetAimPl, original name
 void func_02084794(Entity *e);            // no original name yet

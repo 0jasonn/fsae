@@ -2,6 +2,8 @@
 #include "sdk/os/os_sleep_api.h"
 #include "sdk/os/engine_halfc_api.h"
 
+// If the ROM status has a bit of mask set, sends the refresh command and waits for status bit 0x20, sleeping between
+// polls when threads and alarms are up.
 void CARDi_RefreshRom(u32 mask) {
     if (!(CARDi_ReadRomStatusCore() & mask)) {
         return;

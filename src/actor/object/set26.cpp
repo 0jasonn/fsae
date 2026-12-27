@@ -3,10 +3,7 @@
 #include "actor/object/setcommon.h"
 #include "actor/object/set26.h"
 
-// Set26 actor and its item units (module set26). Address -> name:
-//   0x02067890 Set26 (dispatcher by type2)
-//   0x020678ac set26_type0, 0x020678c8 set26_type1 (dispatchers by action)
-//   0x020678e4 itemget_type0_init
+// Actor set26, an item actor: a handler per type2, each with its own table of actions, and the init of type 0.
 
 // Dispatcher: runs the handler for the current type2.
 void Set26(Entity *e) {

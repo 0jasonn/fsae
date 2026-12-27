@@ -2,10 +2,8 @@
 #include "types.h"
 #include "sdk/gx/field_kind_api.h"
 
-// Halfword field: the top two bits select the form (0 none, 0x4000 positive, 0x8000 negated), the low five bits are the
-// magnitude. The magnitude is read through a volatile pointer, as the ROM reads the halfword again for each form.
-// GXx_GetMasterBrightness_(field) (0x02012f98): returns the magnitude, negated for the 0x8000 form, and 0 when the form is none.
-
+// Returns the level of a master brightness register as a signed value: 0 when off, positive for brightening (0x4000),
+// negative for darkening (0x8000). The magnitude is read through a volatile pointer because the ROM reads it again.
 s32 GXx_GetMasterBrightness_(u16 *field) {
     u16 form;
 

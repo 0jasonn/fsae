@@ -3,7 +3,7 @@
 
 #include "engine/functions.h"
 
-// Not in engine/functions.h yet: copies a block to VRAM during VBlank (original SetDataVBlank(void const*, void*, unsigned long), 0x02029d88)
+// Copies a block to VRAM during VBlank (original SetDataVBlank(void const*, void*, unsigned long), 0x02029d88)
 void SetDataVBlank(const void *src, void *dst, u32 size);
 #include "game/iroyuka.h"
 

@@ -17,11 +17,11 @@ void set43_gensoku(Entity *e);       // 0x0206cb1c
 void tama0a_type1_init(Entity *e);   // 0x0207ccfc
 void tama06_rlarge(Entity *e);       // 0x0207f0cc
 
-// Callees that functions.h does not declare yet
-void rewlever(Entity *e);            // 0x0205b024, set2f_2.cpp
+// Functions of set25.cpp and other object files
+void rewlever(Entity *e);            // 0x0205b024, set2f.cpp
 void AshimotoCheck(Entity *e);
-void recell1(Entity *e);             // 0x02067040, parked
-void breakSmokeSet(Entity *e);       // 0x02067770, parked (C++ linkage: symbol _Z13breakSmokeSetP9OBJ_WORK_)
+void recell1(Entity *e);             // 0x02067040
+void breakSmokeSet(Entity *e);       // 0x02067770
 
 // Data
 extern const u8 set2f_hitbox[];                 // hitbox of the lever

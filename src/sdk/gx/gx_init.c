@@ -8,6 +8,8 @@
 #include "sdk/mi/mi_dma.h"
 #include "sdk/mi/mi_memory.h"
 
+// Initializes the graphics hardware: power control, VRAM bank state, a lock ID, cleared 2D registers and identity
+// affine parameters.
 void GX_Init(void) {
     s32 lockId;
 

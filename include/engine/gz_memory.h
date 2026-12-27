@@ -16,7 +16,7 @@ typedef struct GzAllocator {
 }
 
 extern "C" {
-// Arena and heap calls (dsd names where the library name is not known)
+// Arena and heap calls
 void *NNS_FndCreateExpHeapEx(void *block, u32 size, u16 flags);
 void *NNS_FndAllocFromExpHeapEx(void *heap, u32 size, u32 align);
 void NNS_FndFreeToExpHeap(void *heap, void *block, s32 flags);

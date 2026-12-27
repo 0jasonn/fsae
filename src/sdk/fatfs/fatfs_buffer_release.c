@@ -6,6 +6,7 @@
 #include "sdk/os/dc_cache.h"
 #include "sdk/os/os_interrupts.h"
 
+// Like FATFSi_AllocateCommandBuffer, but in IRQ mode returns the emergency buffer, which needs no lock.
 FatfsRequest *FATFSi_AllocateEmergencyCommandBuffer(u32 command) {
     FatfsRequest *request;
 
@@ -20,6 +21,7 @@ FatfsRequest *FATFSi_AllocateEmergencyCommandBuffer(u32 command) {
     return request;
 }
 
+// Unlocks the mutex if request is the shared command buffer.
 void FATFSi_FreeCommandBuffer(FatfsRequest *request) {
     if (request == FATFSi_Work.commandBuffer) {
         OS_UnlockMutex(&FATFSi_Work.mutex);

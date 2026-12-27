@@ -2,10 +2,9 @@
 #include "engine/player.h"
 #include "global.h"
 
-// 0x0207c228 CalcRupeeDiff (original name): the largest amount by which a player's counter exceeds the stored
-// value of the given type (0 when none does).
+// Rupee difference between the players (CalcRupeeDiff).
 
-
+// Returns how many rupees player index is behind the richest player (0 when nobody has more).
 int CalcRupeeDiff(u8 index) {
     u32 base = gameState.rupees[index];
     int best = 0;

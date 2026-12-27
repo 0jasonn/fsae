@@ -8,12 +8,7 @@
 #include "actor/object/boots.h"
 #include "engine/obj_list.h"
 
-// Boots actor (module boots). Address -> name:
-//   0x02024498 Boots
-//   0x020244d4 boots_init
-//   0x020245d0 boots_move
-//   0x020246b4 boots_plsync
-//   0x020247b4 boots_nop
+// Boots actor (module boots): the object that carries the hitbox and hit checks of the boots a player wears.
 
 extern const EntityFunc boots_actions[]; // state handlers, indexed by e->action
 
@@ -54,8 +49,8 @@ void boots_init(Entity *e) {
     PutObjWork(e);
 }
 
-// Per-frame update of the boots object: while its owner is the object itself and the flags say worn it takes the owner's
-// state (plsync), otherwise the object frees its hitbox and is put away.
+// Per frame: removes the object when it is no longer the owner's weapon or the owner's hitFlags are clear. With flag
+// 0x40 set and 0x80 clear the boots are drawn and follow the owner (boots_plsync), else they are hidden and cannot hit.
 void boots_move(Entity *e) {
     Entity *tmpl;
     Entity *owner;
@@ -87,11 +82,11 @@ void boots_move(Entity *e) {
     e->spriteSettings.draw = e->statusFlags = 0;
 }
 
-// boots_plsync (0x020246b4): copies the template's sprite flip to the boots, inverted when bit 1 of animationState is set.
-
 extern const s8 boots_hitboxRects[];           // hitbox offsets, four bytes per pair of animation states
 extern const s8 boots_cellCheckOffsets[];           // (x, y) offsets per animation state, pairs of signed bytes
 
+// Matches the boots to the owner: direction, flip, frame (only during owner animations 0x9c to 0x9f) and hitbox, and
+// checks the map cell at the offset for that direction.
 void boots_plsync(Entity *e, Entity *tmpl) {
     s8 *hitbox;
     u8 anim;

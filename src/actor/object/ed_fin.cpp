@@ -2,13 +2,11 @@
 #include "global.h"
 #include "actor/object/pot.h"
 
-// Ending fin actor (module ed_fin). Address -> name:
-//   0x0205f84c ed_fin (original name, state table ed_fin_states indexed by e->action)
-//   0x0205f868 fin_init (name from symbols.txt)
-//   0x0205f8e4 fin_move (name from symbols.txt)
+// Ending "fin" sprite actor (module ed_fin).
 
 extern const EntityFunc ed_fin_states[]; // state table indexed by e->action
 
+// Runs the handler of the current action.
 void ed_fin(Entity *e) {
     ed_fin_states[e->action](e);
 }
@@ -22,6 +20,7 @@ typedef struct Vars_Fin {
 
 extern KnifeObjAffineSrcData scrollArgs; // affine source for ObjAffineSet2 (named in symbols.txt)
 
+// Places the sprite at (0x80, 0xd0) with an affine slot, its vertical scale value at 0x800.
 void fin_init(Entity *e) {
     Vars_Fin *v = VARS(Vars_Fin, e);
     u8 action = e->action + 1;
@@ -42,6 +41,7 @@ void fin_init(Entity *e) {
     ObjAffineSet2(&scrollArgs, e);
 }
 
+// Lowers the vertical scale value by 0x20 a frame until it reaches 0x100 (normal size).
 void fin_move(Entity *e) {
     Vars_Fin *v = VARS(Vars_Fin, e);
     u16 scaleY = v->scaleY;

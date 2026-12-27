@@ -3,8 +3,7 @@
 #include "actor/object/arrow.h"
 #include "engine/obj_list.h"
 
-// Arrow actor (module arrow). Original names from the debug build.
-//   Arrow
+// Arrow actor (module arrow): the main update.
 
 extern const EntityFunc arrow_stateTable[];
 

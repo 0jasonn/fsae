@@ -10,6 +10,7 @@
 // records their address, the Load calls copy into them (by DMA when GXi_DmaId holds a channel), the End call waits
 // for the copy and maps the banks back.
 
+// Maps the main BG extended palette banks to the LCDC and records where they are.
 void GX_BeginLoadBGExtPltt(void) {
     s32 banks = GX_ResetBankForBGExtPltt();
     GXi_ExtPlttState.mainBgBanks = banks;
@@ -32,6 +33,7 @@ void GX_BeginLoadBGExtPltt(void) {
     }
 }
 
+// Copies size bytes to offset in the main BG extended palette, asynchronously when a DMA is set.
 void GX_LoadBGExtPltt(void *src, u32 offset, u32 size) {
     void *dst = (void *)(GXi_ExtPlttState.mainBgAddr + offset - GXi_ExtPlttState.mainBgOffset);
     s32 dmaNo = GXi_DmaId;
@@ -46,6 +48,7 @@ void GX_LoadBGExtPltt(void *src, u32 offset, u32 size) {
     MIi_CpuCopy32(src, dst, size);
 }
 
+// Waits for the copy and gives the banks back to the main BG extended palette.
 void GX_EndLoadBGExtPltt(void) {
     s32 dmaNo = GXi_DmaId;
     if (dmaNo != -1) {
@@ -59,6 +62,7 @@ void GX_EndLoadBGExtPltt(void) {
     GXi_ExtPlttState.mainBgOffset = GXi_ExtPlttState.mainBgAddr = GXi_ExtPlttState.mainBgBanks = 0;
 }
 
+// Maps the main OBJ extended palette bank to the LCDC and records where it is.
 void GX_BeginLoadOBJExtPltt(void) {
     s32 banks = GX_ResetBankForOBJExtPltt();
     GXi_ExtPlttState.mainObjBanks = banks;
@@ -74,6 +78,7 @@ void GX_BeginLoadOBJExtPltt(void) {
     }
 }
 
+// Copies size bytes to offset in the main OBJ extended palette, asynchronously when a DMA is set.
 void GX_LoadOBJExtPltt(void *src, u32 offset, u32 size) {
     u32 base = GXi_ExtPlttState.mainObjAddr;
     s32 dmaNo = GXi_DmaId;
@@ -88,6 +93,7 @@ void GX_LoadOBJExtPltt(void *src, u32 offset, u32 size) {
     MIi_CpuCopy32(src, (void *)(base + offset), size);
 }
 
+// Waits for the copy and gives the bank back to the main OBJ extended palette.
 void GX_EndLoadOBJExtPltt(void) {
     s32 dmaNo = GXi_DmaId;
     if (dmaNo != -1) {
@@ -101,10 +107,12 @@ void GX_EndLoadOBJExtPltt(void) {
     GXi_ExtPlttState.mainObjAddr = GXi_ExtPlttState.mainObjBanks = 0;
 }
 
+// Maps the sub BG extended palette bank to the LCDC.
 void GXS_BeginLoadBGExtPltt(void) {
     GXi_ExtPlttState.subBgBanks = GX_ResetBankForSubBGExtPltt();
 }
 
+// Copies size bytes to offset in the sub BG extended palette, asynchronously when a DMA is set.
 void GXS_LoadBGExtPltt(void *src, u32 offset, u32 size) {
     s32 dmaNo = GXi_DmaId;
     if (dmaNo != -1) {
@@ -118,6 +126,7 @@ void GXS_LoadBGExtPltt(void *src, u32 offset, u32 size) {
     MIi_CpuCopy32(src, (void *)(0x6898000 + offset), size);
 }
 
+// Waits for the copy and gives the bank back to the sub BG extended palette.
 void GXS_EndLoadBGExtPltt(void) {
     s32 dmaNo = GXi_DmaId;
     if (dmaNo != -1) {
@@ -131,10 +140,12 @@ void GXS_EndLoadBGExtPltt(void) {
     GXi_ExtPlttState.subBgBanks = 0;
 }
 
+// Maps the sub OBJ extended palette bank to the LCDC.
 void GXS_BeginLoadOBJExtPltt(void) {
     GXi_ExtPlttState.subObjBanks = GX_ResetBankForSubOBJExtPltt();
 }
 
+// Copies size bytes to offset in the sub OBJ extended palette, asynchronously when a DMA is set.
 void GXS_LoadOBJExtPltt(void *src, u32 offset, u32 size) {
     s32 dmaNo = GXi_DmaId;
     if (dmaNo != -1) {
@@ -148,6 +159,7 @@ void GXS_LoadOBJExtPltt(void *src, u32 offset, u32 size) {
     MIi_CpuCopy32(src, (void *)(0x68a0000 + offset), size);
 }
 
+// Waits for the copy and gives the bank back to the sub OBJ extended palette.
 void GXS_EndLoadOBJExtPltt(void) {
     s32 dmaNo = GXi_DmaId;
     if (dmaNo != -1) {

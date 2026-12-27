@@ -6,20 +6,15 @@
 #include "actor/object/set25_3.h"
 #include "actor/object/recell.h"
 
-// set25.cpp: 0x020665c0 .. 0x02067890, 9 functions. Address -> name:
-//   0x020665c0 Set25, 0x020665dc set25_init, 0x02066630 set25_move, 0x0206672c set25_end, 0x0206677c kudakeSet,
-//   0x02066818 vitaldec, 0x02066910 recell0, 0x02067040 recell1, 0x02067770 breakSmokeSet
-
-// Set25 actor (module set25). Address -> name:
-//   0x020665c0 Set25 (dispatcher)
+// Actor set25: a breakable object made of map cells, in four sizes (type). Contacts damage it, it is redrawn below half
+// health and breaks apart with smoke at 0.
 
 // Dispatcher: runs the handler for the current action.
 void Set25(Entity *e) {
     set25_stateTable[e->action](e);
 }
 
-// 0x020665dc set25_init (original name)
-
+// Sets the health (0x64), the hitbox of the type and which contacts it reacts to.
 void set25_init(Entity *e) {
     e->action++;
     e->health = 0x64;
@@ -29,9 +24,6 @@ void set25_init(Entity *e) {
     e->hitbox = set25_hitboxTable[e->type];
     e->collisionMask = 0x21aa;
 }
-
-// Set25 actor (module set25). Address -> name:
-//   0x02066630 set25_move
 
 // Counts the four contact timers and the subtimer down. When the contacted entity touches this one, the timer of its type
 // is checked and vitaldec is called when it has run out.
@@ -88,9 +80,8 @@ void set25_move(Entity *e) {
     }
 }
 
-// 0x0206672c set25_end (original name): smoke on odd frames until the countdown in subtimer ends, then the
-// cell is redrawn, the screen shakes and the entity is removed.
-
+// Makes smoke on odd frames until the count in subtimer is reached, then redraws the cells, shakes the screen and
+// removes the actor.
 void set25_end(Entity *e) {
     u8 timer = ++e->timer;
     if (timer < e->subtimer) {
@@ -103,10 +94,6 @@ void set25_end(Entity *e) {
         PutObjWork(e);
     }
 }
-
-// Set25 family (module set25). Address -> name:
-//   0x0206677c kudakeSet
-//   0x02066818 vitaldec (original name vitaldec(OBJ_WORK_*, unsigned char*))
 
 // Spawns a debris piece (set work 15) at a random offset around e; the spread grows with e->type
 void kudakeSet(Entity *e) {
@@ -266,6 +253,7 @@ void recell0(Entity *e) {
     }
 }
 
+// Like recell0, but writes the cells of the destroyed object (recell1Cells).
 void recell1(Entity *e) {
     const u16 *cells;
     int cell;
@@ -352,9 +340,6 @@ void recell1(Entity *e) {
         break;
     }
 }
-
-// Set25 family (module set25). Address -> name:
-//   0x02067770 breakSmokeSet (original name breakSmokeSet(OBJ_WORK_*))
 
 // Spawns four smoke pieces (set type 2) around the actor, offset by the table value on x and by 0x14 on y
 void breakSmokeSet(Entity *e) {

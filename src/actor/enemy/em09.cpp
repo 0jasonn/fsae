@@ -3,10 +3,12 @@
 #include "global.h"
 #include "engine/player.h"
 
-// Actor em09: tenka, searchCandle, purupuru, piyoriSet, Em09, em09_normal, em09_damage, em09_release, type2Move,
-// em09_init, em09_wait, em09_appear, em09_move, em09_kuttsuki, em09_wait2, em09_type2_init, em09_type2_move,
-// em09_seqSet, seqMove, kuttsukiReset, em09_kuttsuki_reset, Boss_RunStateTable, em10_normal.
+// Helpers of em08 (fuse, candle search, dazed state), actor em09 and the entry points of em10.
+//
+// em09 is made of two objects, the body (type2 0) and a second picture that follows it (type2 1). It first shows other
+// graphics, reveals itself when hit, walks after a player, clings to them and takes their rupees.
 
+// Lights the fuse of em08 (tenka, ignition): it hops up, dashes, and explodes after 240 frames.
 void tenka(Entity *e) {
     e->action = 4;
     e->iframes = 0xfc;
@@ -19,6 +21,7 @@ void tenka(Entity *e) {
     EnqueueSFX(0x2a);
 }
 
+// Lights the fuse when the wall it touches is a cell of kind 0x10e, checked on the sides given by wallFlags.
 void searchCandle(Entity *e) {
     int probeA; // tile codes at the two probe points; 0x10e makes the actor call tenka
     int probeB;
@@ -57,6 +60,8 @@ void searchCandle(Entity *e) {
     }
 }
 
+// Counts down launchTimer while em08 is dazed, shaking it during the last 60 frames. At 0 it gets up and walks again
+// and returns 0, otherwise returns 1. A carried enemy stays dazed while the carrier is in a jump.
 int purupuru(Entity *e) {
     VBL(e)->launchTimer--;
     if (VBL(e)->launchTimer == 0) {
@@ -85,6 +90,7 @@ int purupuru(Entity *e) {
     return 1;
 }
 
+// Puts em08 in the dazed state (piyori).
 void piyoriSet(Entity *e) {
     e->action = 3;
     e->attackKnockback = 3;
@@ -94,6 +100,8 @@ void piyoriSet(Entity *e) {
     e->groundFxOffsetY = 2;
 }
 
+// Per-frame update. The body runs the handler for its condition (or func_02084ab8 when func_020849c8 returns an object,
+// letting go of a clung player first); the second object just follows the body.
 void Em09(Entity *e) {
     Entity *partner;
     u8 actionIndex;
@@ -114,10 +122,13 @@ void Em09(Entity *e) {
     }
 }
 
+// Normal condition: runs the handler of the current action.
 void em09_normal(Entity *e) {
     em09_normalActions[e->action](e);
 }
 
+// Damage handler. The first hit reveals the enemy. Later, touching a player makes it cling to that player (action 4);
+// any other contact turns it towards the player behind it.
 void em09_damage(Entity *e) {
     if (e->hitType == 0x14) {
         e->hitType = 0x13;
@@ -167,10 +178,12 @@ void em09_damage(Entity *e) {
     e->direction = GetFacingDirection(e, e->child);
 }
 
+// Knockback: only the shared knockback code (func_02084788).
 void em09_release(Entity *e) {
     func_02084788(e);
 }
 
+// Update of the second object: stays at the body's position, just in front of it, and runs its action.
 void type2Move(Entity *e) {
     Entity *parent = e->parent;
     e->x.HALF.HI = parent->x.HALF.HI;
@@ -181,6 +194,8 @@ void type2Move(Entity *e) {
     em09_type2Actions[e->action](e);
 }
 
+// Creates the second object, then takes on the disguise (other tiles and palette by type) and keeps the real graphics
+// for later.
 void em09_init(Entity *e) {
     Entity *child;
     Tbl3 altPalette;
@@ -212,6 +227,7 @@ void em09_init(Entity *e) {
     InitAnimationForceUpdate(e, 0);
 }
 
+// Disguised: animates, and after each pass holds the picture for a random time.
 void em09_wait(Entity *e) {
     seqMove(e);
     if ((e->frame & 0x80) != 0) {
@@ -221,6 +237,7 @@ void em09_wait(Entity *e) {
     }
 }
 
+// Plays the reveal animation, switches hits on at frame 1 and then starts to walk towards the player.
 void em09_appear(Entity *e) {
     seqMove(e);
     if ((e->frame & 0x80) != 0) {
@@ -240,6 +257,7 @@ void em09_appear(Entity *e) {
     }
 }
 
+// Walks, aiming at the player again every 8 frames (in single player mode the controlled player).
 void em09_move(Entity *e) {
     if (--e->timer == 0) {
         e->timer = 8;
@@ -253,9 +271,8 @@ void em09_move(Entity *e) {
     seqMove(e);
 }
 
-// em09_kuttsuki(OBJ_WORK_*): the boss holds its child (the partner player's kuttsuki); while the child is alive and
-// its time limit (subtimer) has not run out, the child is positioned and the rupee drop counts down, otherwise the
-// kuttsuki reset runs.
+// Clings to the player (child) and takes rupees every 45 frames, the amount given by type. Lets go when the player has
+// pressed keys in more than 0x37 frames, has no rupees left or has no health.
 void em09_kuttsuki(Entity *e) {
     void *app;
     s32 rupees;
@@ -295,6 +312,7 @@ void em09_kuttsuki(Entity *e) {
     SoundReq(0x95);
 }
 
+// After letting go: waits subtimer frames, then walks again.
 void em09_wait2(Entity *e) {
     u8 action;
     if (--e->subtimer == 0) {
@@ -305,6 +323,7 @@ void em09_wait2(Entity *e) {
     seqMove(e);
 }
 
+// Second object: takes the real graphics saved by the body and the palette for the type.
 void em09_type2_init(Entity *e) {
     Tbl3 altPalette;
     e->spriteSettings.basePalette = em09_paletteByType[e->type];
@@ -321,12 +340,14 @@ void em09_type2_init(Entity *e) {
     e->action++;
 }
 
+// Removes the second object once the body was freed (its next pointer is NULL).
 void em09_type2_move(Entity *e) {
     if (VPW(e->parent)->childAlive == 0) {
         PutObjWork(e);
     }
 }
 
+// Switches both objects to the animation of the facing side when it changes.
 void em09_seqSet(Entity *e) {
     u8 anim = EmCharDir2(e->direction);
     if (anim != 0xff && anim != e->animationState) {
@@ -336,11 +357,13 @@ void em09_seqSet(Entity *e) {
     }
 }
 
+// Steps the animation of both objects.
 void seqMove(Entity *e) {
     UpdateAnimationSingleFrame(e);
     UpdateAnimationSingleFrame(e->parent);
 }
 
+// Lets go of the player: makes them hop and be invincible for a while, and starts the 60 frame pause.
 void kuttsukiReset(Entity *e) {
     playerWork[e->child->type].jumpStatus = 0x41;
     playerWork[e->child->type].unk_0a = 0;
@@ -359,16 +382,19 @@ void kuttsukiReset(Entity *e) {
     }
 }
 
+// Lets go of the player if it is clinging (action 4).
 void em09_kuttsuki_reset(Entity *e) {
     if (e->action == 4) {
         kuttsukiReset(e);
     }
 }
 
+// Per-frame update of em10: runs the handler for the enemy's condition (em10_actions).
 void Boss_RunStateTable(Entity *e) {
     EnemyFunctionHandler(e, em10_actions);
 }
 
+// Normal condition of em10: runs the handler of the current action.
 void em10_normal(Entity *e) {
     em10_normalActions[e->action](e);
 }

@@ -7,6 +7,7 @@
 #include "sdk/os/os_interrupts.h"
 #include "sdk/fatfs/stdconv_table_wrap_api.h"
 
+// Returns the current thread as a handle, or FATFS_THREAD_HANDLE_IRQ in IRQ mode.
 u32 FATFSi_GetThreadHandle(void) {
     if (OS_GetProcMode() == 0x12) {
         return FATFS_THREAD_HANDLE_IRQ;
@@ -14,6 +15,7 @@ u32 FATFSi_GetThreadHandle(void) {
     return (u32)OSi_ThreadInfo.current;
 }
 
+// Registers request, with its completion callback, as the buffer of this thread's next asynchronous command.
 void FATFSi_SetRequestBuffer(FatfsRequest *request, void (*callback)(FatfsRequest *), u32 argument) {
     u32 irqState;
 

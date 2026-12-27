@@ -3,6 +3,7 @@
 #include "sdk/card/card.h"
 #include "sdk/fs/fs_rom.h"
 
+// Reports the total size from word 0x80 of the ROM header and no free space.
 s32 FSi_ROMFAT_GetArchiveResource(FSArchive *arc, FSArchiveResource *resource) {
     u32 *header = (u32 *)CARD_GetRomHeader();
 

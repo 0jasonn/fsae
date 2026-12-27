@@ -1,7 +1,7 @@
 #ifndef UI_DOORSEL_4_H
 #define UI_DOORSEL_4_H
 
-// Declarations used by src/wip/A/doorsel_4.cpp (door select screen).
+// Door select screen.
 #include "engine/functions.h"
 #include "knife/comm/comm.h"
 

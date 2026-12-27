@@ -3,16 +3,13 @@
 #include "actor/object/set45.h"
 #include "actor/object/pot.h"
 
-// Set45 family (module set45), 0x0206d3fc .. 0x0206d5c4.
-// Address -> name: 0x0206d3fc Set45, 0x0206d418 set45_init, 0x0206d4d0 set45_move,
-// 0x0206d530 set45_jigoshori, 0x0206d584 set45_die
+// Actor set45: a temporary object on a map cell. It rewrites the cell and, after 60 frames, either blinks away or ends
+// with the cell of its type.
 
+// Runs the handler of the current action.
 void Set45(Entity *e) {
     set45Table[e->action](e);
 }
-
-// Set45 family (module set45), 0x0206d418 .. 0x0206d5c4.
-// Address -> name: 0x0206d4d0 set45_move, 0x0206d530 set45_jigoshori, 0x0206d584 set45_die
 
 // set45_init, 0x0206d418: starts the actor, rewrites the map cell under it (the id depends on the map layer) and starts
 // the animation of its type.
@@ -34,6 +31,7 @@ void set45_init(Entity *e) {
     EnqueueSFX(0x88);
 }
 
+// After 60 frames: if the cell is still as written, blinks out (set45_die), else starts the end animation.
 void set45_move(Entity *e) {
     Vars_NemotoCell *v = VARS(Vars_NemotoCell, e);
     int cellResult;
@@ -53,6 +51,7 @@ void set45_move(Entity *e) {
     InitAnimationForceUpdate(e, 4);
 }
 
+// Waits for the end animation (jigo shori: clearing up), writes the cell of the type and removes the actor.
 void set45_jigoshori(Entity *e) {
     Vars_NemotoCell *v = VARS(Vars_NemotoCell, e);
 
@@ -67,6 +66,7 @@ void set45_jigoshori(Entity *e) {
     PutObjWork(e);
 }
 
+// Blinks until the timer ends, then removes the actor.
 void set45_die(Entity *e) {
     e->spriteSettings.draw ^= 1;
     e->timer--;

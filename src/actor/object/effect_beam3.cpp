@@ -2,8 +2,7 @@
 #include "global.h"
 #include "actor/object/ss.h"
 
-// effect_beam3 family (module effect_beam3), (dispatcher and init).
-// Address -> name: 0x0206ee40 effect_beam3, 0x0206ee5c effect_beam3_init
+// Beam effect 3 (module effect_beam3): a beam that stays at one of three points for a fixed time.
 
 // Action table of effect_beam3, effectBeam3Table
 extern const EntityFunc effectBeam3Table[];
@@ -15,10 +14,12 @@ typedef struct Beam3OffsetList {
 extern const Beam3OffsetList beam3OffsetX; // beam3OffsetX
 extern const Beam3OffsetList beam3OffsetY; // beam3OffsetY
 
+// Runs the handler of the current action.
 void effect_beam3(Entity *e) {
     effectBeam3Table[e->action](e);
 }
 
+// Places the beam at the point of its type2, starts animation type and clears the phase counter of type2.
 void effect_beam3_init(Entity *e) {
     u8 action = e->action;
     Beam3OffsetList xs;
@@ -38,9 +39,7 @@ void effect_beam3_init(Entity *e) {
     effectPhaseTable[e->type2] = 0;
 }
 
-// effect_beam3 family (module effect_beam3), per-frame move. Address -> name:
-//   0x0206ef08 effect_beam3_move
-
+// Animates in place. It is meant to remove itself after 0x258 frames, but timer is a byte, so that never happens.
 void effect_beam3_move(Entity *e) {
     e->spriteSettings.basePalette = 6;
     e->spriteSettings.palette = e->spriteSettings.basePalette;

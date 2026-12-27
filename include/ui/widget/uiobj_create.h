@@ -2,7 +2,7 @@
 #define UI_WIDGET_UIOBJ_CREATE_H
 
 // Heap-allocated UI objects: the create helpers that allocate a record from the heap of a holder and initialise it.
-// The func_ addresses are provisional names from the allocator/initializer call pattern; see scratch/agentD/renames.txt.
+// The names are provisional, from the way the helpers allocate and initialise.
 
 #include "types.h"
 #include "engine/heap_vcall.h"

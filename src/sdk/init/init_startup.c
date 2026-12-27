@@ -484,14 +484,15 @@ L_02004ed8:
     bx lr
 }
 
-// Empty entries at the start of the ARM9 code: the autoload callback and two no-op functions with dsd names.
-
+// Empty autoload callback, reached at the end of INITi_DoAutoload.
 void AutoloadCallback(void) {
 }
 
+// Empty start-up hook that Entry calls before the static initializers. (Provisional name.)
 void Stub_02004ee0(void) {
 }
 
+// Empty function next to the start-up hooks. (Provisional name.)
 void Stub_02004ee4(void) {
 }
 

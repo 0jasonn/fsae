@@ -1,6 +1,7 @@
 #include "global.h"
 #include "types.h"
 #include "sdk/gx/gx.h"
+// Turns the main display on again in the saved display mode (mode 1 if none was saved).
 void GX_DispOn(void) {
     GXi_DisplayState.isDispOn = 1;
     if (GXi_SavedDispMode != 0) {

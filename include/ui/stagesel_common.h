@@ -1,7 +1,7 @@
 #ifndef UI_STAGESEL_COMMON_H
 #define UI_STAGESEL_COMMON_H
 
-// Declarations shared by the implementer C files (src/wip/C/*.cpp) that are not in engine/functions.h yet.
+// Declarations the stage select files share.
 
 #include "engine/functions.h"
 #include "engine/player.h"
@@ -66,7 +66,7 @@ extern u8 data_0212ceb4[];
 extern const u8 sword_swingSoundWeights[];
 void tama00_hajikiInit(Entity *e);
 void tama04_hajikiInit(Entity *e);
-extern "C" void kabutowari(Entity *e); // 0x0207b400, src/actor/object/kabuto_2.cpp (plain symbol)
+extern "C" void kabutowari(Entity *e); // 0x0207b400, src/actor/object/sword.cpp (plain symbol)
 u8 GetRandomTakara(u8 **list, u8 type);
 void set_takara2(u8 kind, u16 value, Entity *e);
 extern const EntityFunc sword_actions[]; // sword action table, indexed by e->action

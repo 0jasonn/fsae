@@ -11,8 +11,6 @@ void subtask_dma_oam(void);
 #include "sdk/gx/gx_oam.h"
 #include "engine/cell_to_oams.h"
 
-
-
 // SUBTASK_PLAYER_WORK (the per-player status block filled by GetSubtaskPlayerStatus) is declared in engine/subtask_status.h.
 
 extern SubtaskStatusSlot data_0217d0ec[];
@@ -20,7 +18,7 @@ extern SubtaskStatusSlot data_0217d104; // data_0217d0ec[1], reached through its
 extern SubtaskStatusSprite data_0217a41c[];
 extern u8 subtaskVBlankCount; // counts the vertical blanks of the subtask screen (subtask_vblank)
 
-// Calls into the rest of the ARM9 image that engine/functions.h does not declare yet (original C++ signatures).
+// Background, OAM and status drawing of the subtask screen (original C++ signatures).
 void set_bg_char_8_16(u8 *buf, s32 x, s32 y, u16 palette, u16 charSize);
 void set_bg_char_16_16(u8 *buf, s32 x, s32 y, u16 palette, u16 charSize);
 void set_bg_char_8_8(u8 *buf, s32 x, s32 y, u16 palette, u16 charSize);
@@ -47,7 +45,6 @@ void subTaskSendStop(void);
 void subTaskSendStopScr(s16 index); // 0x0209da54
 void Knife_Message_CleanupTextRenderer(void);
 
-// Not named yet (dsd names, plain C linkage).
 extern "C" void ClearCellDrawn(void);
 void subTaskSendScr(s16 index, void *data, u32 offset, u32 size);
 

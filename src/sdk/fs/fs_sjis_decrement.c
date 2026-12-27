@@ -4,6 +4,7 @@
 
 // Steps back one Shift-JIS character: the lead-byte run before the position decides whether the byte at pos - 1 is a trail byte.
 
+// Returns the position of the Shift-JIS character before pos (-1 at the start of the string).
 s32 FSi_DecrementSjisPosition(const char *str, s32 pos) {
     s32 i = pos - 1;
 

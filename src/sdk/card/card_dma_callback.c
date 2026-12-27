@@ -1,6 +1,8 @@
 #include "sdk/card/card_task.h"
 #include "sdk/os/os_irq.h"
 
+// Card transfer interrupt of a DMA read: starts the next 0x200-byte page. After the last one stops the DMA, turns the
+// interrupt off, checks for a pulled-out card and calls the completion function.
 void CARDi_DmaReadPageCallback(void) {
     CardRomDmaTask *task = cardRomState.activeDmaTask;
     if (task == NULL) return;

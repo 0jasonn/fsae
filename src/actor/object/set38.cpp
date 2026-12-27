@@ -4,15 +4,16 @@
 #include "actor/object/setdisp.h"
 #include "engine/irq.h"
 
-// Set38 family (module set38), 0x0206b7d4 .. 0x0206bb34.
-// Address -> name: 0x0206b7d4 Set38, 0x0206b7f0 set38_init, 0x0206b900 set38_move, 0x0206ba64 set38_lift,
-//   0x0206ba80 heart_throw_init, 0x0206bab8 heart_throw_nop (empty), 0x0206babc heart_throw_throw,
-//   0x0206bae4 heart_throw_end, 0x0206bb28 heart_throw_finish (tail call to heart_throw_end), 0x0206bb34 set38_put
+// Actor set38: a pedestal (type 0) and the object that stands on it and can be carried (type 1). The area mask bit of
+// the type is set while the object is on the pedestal.
 
+// Runs the handler of the current action.
 void Set38(Entity *e) {
     set38Table[e->action](e);
 }
 
+// Sets up a pedestal or, with type2 not 0, the carried object. With type bit 7 the pedestal starts occupied: it spawns
+// the object and sets the area mask bit.
 void set38_init(Entity *e) {
     Entity *child;
 
@@ -47,6 +48,8 @@ void set38_init(Entity *e) {
     e->action++;
 }
 
+// Pedestal: keeps the area mask bit while the object is on it and takes it back from a player who touches the pedestal
+// with it in hand. Object: becomes liftable after a delay and animates.
 void set38_move(Entity *e) {
     Vars_Set38 *v = VARS(Vars_Set38, e);
     Entity *link;
@@ -86,10 +89,12 @@ void set38_move(Entity *e) {
     }
 }
 
+// Runs the handler of the current carry step (subAction).
 void set38_lift(Entity *e) {
     set38LiftTable[e->subAction](e);
 }
 
+// Takes the object off its pedestal and starts the carried animation.
 void heart_throw_init(Entity *e) {
     e->parent->child = NULL;
     func_02085fac(e->parent);
@@ -97,9 +102,11 @@ void heart_throw_init(Entity *e) {
     e->subAction++;
 }
 
+// Empty: nothing to do in this carry step.
 void heart_throw_nop(Entity *e) {
 }
 
+// In flight: ends the throw once z is 0, and keeps the timer of the parent at 2.
 void heart_throw_throw(Entity *e) {
     if (e->z.HALF.HI == 0) {
         heart_throw_end(e);
@@ -107,6 +114,7 @@ void heart_throw_throw(Entity *e) {
     e->parent->timer = 2;
 }
 
+// Hides the object (with an effect unless it is over a hazard) and lets set38_put bring it back after 30 frames.
 void heart_throw_end(Entity *e) {
     if (GetTileHazardType(e) == 0) {
         EffectSet(e, 0xd, 0);
@@ -116,10 +124,13 @@ void heart_throw_end(Entity *e) {
     e->timer = 0x1e;
 }
 
+// Ends the throw, as heart_throw_end does.
 void heart_throw_finish(Entity *e) {
     heart_throw_end(e);
 }
 
+// Blinks the object on its pedestal until the timer ends, then links them again, sets the area mask bit and returns to
+// set38_move.
 void set38_put(Entity *e) {
     u8 held;
     u8 timer;

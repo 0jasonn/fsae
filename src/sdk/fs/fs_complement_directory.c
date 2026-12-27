@@ -5,6 +5,8 @@
 #include "sdk/fs/fs_rom.h"
 #include "sdk/std/std_string.h"
 
+// Creates the missing parent directories of path; returns 1 when all parents exist. buffer receives the path of the
+// first directory it created, or an empty string.
 s32 FSi_ComplementDirectory(const char *path, char *buffer) {
     FsPathInfo info;
     s32 result;

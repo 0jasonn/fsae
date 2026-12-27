@@ -6,6 +6,7 @@
 #include "sdk/mi/mi_memory.h"
 #include "sdk/std/std_string.h"
 
+// Writes path in full ("archive:/...") into buffer; returns FALSE if it names no archive.
 s32 FSi_GetFullPath(char *buffer, const char *path) {
     FSArchive *arc;
     const char *archiveName;

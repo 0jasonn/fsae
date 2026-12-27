@@ -13,10 +13,12 @@ typedef struct Vars_Cursor {
     /* 60 */ u16 circleRadius; // grows by 4 per frame while the circle window opens
 } Vars_Cursor;
 
+// Cursor of the door select screen: runs the handler of the current action.
 void door_cursor(Entity *e) {
     cursorTable[e->action](e);
 }
 
+// Places the cursor and starts its animation from cursorInitTable[type2].
 void cursor_init(Entity *e) {
     u8 nextAction = e->action + 1;
     u8 *init;
@@ -29,6 +31,7 @@ void cursor_init(Entity *e) {
     InitAnimationForceUpdate(e, init[2]);
 }
 
+// Shown only while effectState.selection equals its type2; removed when effectState.progress is 1.
 void cursor_move(Entity *e) {
     u32 flag;
     if (effectState.selection == e->type2) {
@@ -43,6 +46,8 @@ void cursor_move(Entity *e) {
     }
 }
 
+// Opens a circle window around the cursor, the radius growing 4 pixels a frame up to 0x12c, together with a fade; then
+// goes to the next action.
 void cursor_effect(Entity *e) {
     Vars_Cursor *v = VARS(Vars_Cursor, e);
     UpdateAnimationSingleFrame(e);
@@ -68,6 +73,7 @@ void cursor_effect(Entity *e) {
     }
 }
 
+// Animates until effectState.progress reaches 2, then removes itself.
 void cursor_wait(Entity *e) {
     UpdateAnimationSingleFrame(e);
     if (effectState.progress < 2) {

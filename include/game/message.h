@@ -4,7 +4,7 @@
 #include "engine/functions.h"
 #include "ui/message.h"
 
-// Original names (C++ linkage); not in engine/functions.h yet.
+// Original names (C++ linkage).
 int tlpMove(void);
 int msgMove(void);
 

@@ -4,7 +4,7 @@
 #include "engine/entity.h"
 #include "actor/object/pot.h" // pot_ware, pot_remove
 
-// Local player index (0x0212c504); same declaration as in misc_d.h
+// Local player index (0x0212c504)
 extern u8 pot_putonLimit;   // 0x021158f0, subtimer limit of a pot being carried
 
 typedef struct Vars_PotPuton {

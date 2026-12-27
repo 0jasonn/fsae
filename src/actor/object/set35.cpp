@@ -4,8 +4,8 @@
 #include "global.h"
 #include "engine/objwork.h"
 
-// Set35 actor (module set35), 0x0206b068 .. 0x0206b34c. Address -> name:
-//   0x0206b068 set35 (action dispatch), 0x0206b084 set35_init, 0x0206b124 set35_move (original name)
+// Actor set35: a bumper fixed in place that knocks away what touches it and shakes; type 1 also gives out objects for a
+// limited time.
 
 extern EntityFunc set35Table[];        // set35Table, indexed by action
 extern const u8 set35Hitbox[];         // set35Hitbox
@@ -26,7 +26,8 @@ void set35(Entity *e) {
     set35Table[e->action](e);
 }
 
-// set35_init, 0x0206b084
+// set35_init, 0x0206b084: sets the hitbox and hit settings, remembers the rest position and sets the type 1 time limit
+// (type2 * 5 + 10).
 void set35_init(Entity *e) {
     Vars_Set35 *v = VARS(Vars_Set35, e);
     u8 nextAction = e->action + 1;
@@ -46,6 +47,8 @@ void set35_init(Entity *e) {
     InitAnimationForceUpdate(e, e->type);
 }
 
+// On a hit turns the knockback of the other entity by a random step and shakes for 30 frames; type 1 also drops a set-0
+// object, of a higher type the longer it has been active. Turns into type 0 when the time limit ends.
 void set35_move(Entity *e) {
     Vars_Set35 *v = VARS(Vars_Set35, e);
     Entity *contacted;

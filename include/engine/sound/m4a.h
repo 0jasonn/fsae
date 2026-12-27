@@ -11,7 +11,7 @@
 // The sound globals are m4aSoundWork (Knife::File::FileTable, knife_file_2.h), defined in src/engine/sound/m4a.cpp.
 
 extern "C" {
-// Calls from the m4a code into other units (dsd names where the function has none yet)
+// Functions of other units that the m4a code calls
 void Knife_File_Entity_sync(Knife::File::Entity *self);
 u32 Knife_File_Entity_getField58(Knife::File::Entity *self);
 BOOL Knife_Sound_Heap_initialize(void *heap, void *memory, u32 size);

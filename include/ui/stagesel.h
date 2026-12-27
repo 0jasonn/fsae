@@ -1,7 +1,7 @@
 #ifndef UI_STAGESEL_H
 #define UI_STAGESEL_H
 
-// Declarations used by the stage select files (src/wip/C/stagesel*.cpp) that are not in engine/functions.h yet
+// Stage select screen.
 
 #include "types.h"
 #include "knife/comm/msgscrn.h"

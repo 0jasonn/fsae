@@ -7,10 +7,11 @@
 #include "actor/object/setdisp.h"
 #include "game/player.h"
 
-// Arrow (module arrow): arrow_move, the arrow while it is held (charging) and while it flies.
+// Arrow actor (module arrow): the arrow held on the bow and the arrow in flight.
 
-// Arrow move. While held (subtimer set) it follows its owner, charges with the tame counter and fires a copy once
-// the owner's animation frame flag is set; in flight it moves, sticks into walls and bounces off shields.
+// Arrow move. A held arrow (subtimer 0) follows its owner, charges with the tame counter and fires a copy once the
+// owner's animation frame flag is set; a flying one (subtimer set) moves until its lifetime ends, sticks into walls and
+// bounces back off some attacks.
 void arrow_move(Entity *e) {
     Entity *owner = playerWork[e->type].entity;
     u8 tame;

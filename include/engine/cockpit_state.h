@@ -28,7 +28,7 @@ typedef struct CockpitState {
     /* 1c */ s32 rupeeLoss;       // AddRupee: sum of losses, min -9999, shown for 0x3c frames
     /* 20 */ u16 rupeeGainTimer;
     /* 22 */ u16 rupeeLossTimer;
-    /* 24 */ u16 kakeraTimer[4]; // per-player kakera timers (also the dsd symbol data_0212c63c)
+    /* 24 */ u16 kakeraTimer[4]; // per-player kakera timers (also the symbol data_0212c63c)
     /* 2c */ u8 item2p;      // second player's item index
     /* 2d */ u8 itemState2p; // same as itemState for item2p
     /* 2e */ u8 unk_2e[2];
@@ -36,7 +36,7 @@ typedef struct CockpitState {
 extern CockpitState cockpitState; // 0x0212c618
 
 // HUD/message BG tile map (0x1000 bytes): two 0x800-byte pages (32x32 u16 entries), page cockpitState.bufferIndex is
-// the one being drawn. The message windows draw into the same pages. (dsd's data_021369a0 is page 1.)
+// the one being drawn. The message windows draw into the same pages. (data_021369a0 is page 1.)
 extern u8 hudTileMap[2][0x800];
 
 #endif

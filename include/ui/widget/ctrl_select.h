@@ -1,8 +1,7 @@
 #ifndef UI_WIDGET_CTRL_SELECT_H
 #define UI_WIDGET_CTRL_SELECT_H
 
-// Declarations for the cursor code of the table of contents (ManualTocPanel). Callees that are not in engine/functions.h
-// are declared here; the reviewer moves the shared ones.
+// Cursor code of the table of contents (ManualTocPanel).
 
 #include "engine/functions.h"
 #include "types.h"

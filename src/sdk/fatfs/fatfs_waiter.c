@@ -4,6 +4,7 @@
 #include "sdk/os/os_interrupts.h"
 #include "sdk/os/os_thread.h"
 
+// Adds (enable non-zero) or removes the waiter entry of the calling thread, which receives the results of its commands.
 void FATFS_RegisterResultBuffer(FatfsWaiter *waiter, s32 enable) {
     u32 irqState;
     FatfsWaiter *previous;

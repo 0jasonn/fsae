@@ -3,6 +3,7 @@
 #include "sdk/mi/mi_memory.h"
 #include "engine/oam_ring.h"
 
+// Copies screen data to offset in the screen block of sub engine BG0, by DMA when one is set and size is over 0x1c.
 void GXS_LoadBG0Scr(void *src, s32 offset, s32 size) {
     s32 dmaNo;
     void *dstBase;
@@ -26,6 +27,7 @@ void GXS_LoadBG0Scr(void *src, s32 offset, s32 size) {
     MIi_CpuCopy16(src, (u8 *)dstBase + offset, size);
 }
 
+// Copies screen data to offset in the screen block of sub engine BG1, by DMA when one is set and size is over 0x1c.
 void GXS_LoadBG1Scr(void *src, s32 offset, s32 size) {
     s32 dmaNo;
     void *dstBase;
@@ -49,6 +51,7 @@ void GXS_LoadBG1Scr(void *src, s32 offset, s32 size) {
     MIi_CpuCopy16(src, (u8 *)dstBase + offset, size);
 }
 
+// Copies screen data to offset in the screen block of sub engine BG2, by DMA when one is set and size is over 0x1c.
 void GXS_LoadBG2Scr(void *src, s32 offset, s32 size) {
     s32 dmaNo;
     void *dstBase;
@@ -72,6 +75,7 @@ void GXS_LoadBG2Scr(void *src, s32 offset, s32 size) {
     MIi_CpuCopy16(src, (u8 *)dstBase + offset, size);
 }
 
+// Copies screen data to offset in the screen block of main engine BG3, by DMA when one is set and size is over 0x1c.
 void GX_LoadBG3Scr(void *src, s32 offset, s32 size) {
     s32 dmaNo;
     void *dstBase;
@@ -95,6 +99,7 @@ void GX_LoadBG3Scr(void *src, s32 offset, s32 size) {
     MIi_CpuCopy16(src, (u8 *)dstBase + offset, size);
 }
 
+// Copies screen data to offset in the screen block of sub engine BG3, by DMA when one is set and size is over 0x1c.
 void GXS_LoadBG3Scr(void *src, s32 offset, s32 size) {
     s32 dmaNo;
     void *dstBase;
@@ -118,6 +123,8 @@ void GXS_LoadBG3Scr(void *src, s32 offset, s32 size) {
     MIi_CpuCopy16(src, (u8 *)dstBase + offset, size);
 }
 
+// Copies character data to offset in the character block of sub engine BG0, by DMA when one is set and size is over
+// 0x30.
 void GXS_LoadBG0Char(void *src, s32 offset, s32 size) {
     s32 dmaNo;
     void *dstBase;
@@ -137,6 +144,8 @@ void GXS_LoadBG0Char(void *src, s32 offset, s32 size) {
     MIi_CpuCopy32(src, (u8 *)dstBase + offset, size);
 }
 
+// Copies character data to offset in the character block of sub engine BG1, by DMA when one is set and size is over
+// 0x30.
 void GXS_LoadBG1Char(void *src, s32 offset, s32 size) {
     s32 dmaNo;
     void *dstBase;
@@ -156,6 +165,8 @@ void GXS_LoadBG1Char(void *src, s32 offset, s32 size) {
     MIi_CpuCopy32(src, (u8 *)dstBase + offset, size);
 }
 
+// Copies character data to offset in the character block of sub engine BG2, by DMA when one is set and size is over
+// 0x30.
 void GXS_LoadBG2Char(void *src, s32 offset, s32 size) {
     s32 dmaNo;
     void *dstBase;
@@ -175,6 +186,8 @@ void GXS_LoadBG2Char(void *src, s32 offset, s32 size) {
     MIi_CpuCopy32(src, (u8 *)dstBase + offset, size);
 }
 
+// Copies character data to offset in the character block of sub engine BG3, by DMA when one is set and size is over
+// 0x30.
 void GXS_LoadBG3Char(void *src, s32 offset, s32 size) {
     s32 dmaNo;
     void *dstBase;

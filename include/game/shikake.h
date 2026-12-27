@@ -1,7 +1,7 @@
 #ifndef GAME_SHIKAKE_H
 #define GAME_SHIKAKE_H
 
-// Switch-block ("shikake") module (src/game/shikake.cpp). Callees and data that functions.h does not declare yet.
+// Switch-block ("shikake") module (src/game/shikake.cpp).
 #include "engine/functions.h"
 
 // One 0x18-byte shikake record (shikakeWorks is an array of them). Fields not yet understood are unk_*.
@@ -19,8 +19,8 @@ extern u8 shikakeRecordCount; // number of records in shikakeRecords
 extern u8 shikakeWorkCount; // number of records in shikakeWorks
 extern SHIKAKEWORK shikakeWorks[8];
 
-void shikake_bigblock(u32 *record); // 0x02022110 (src/game/shikake_2.cpp)
-void shikake_slideblock(u32 *record); // 0x020227b4 (src/game/shikake_2.cpp)
+void shikake_bigblock(u32 *record); // 0x02022110 (src/game/shikake.cpp)
+void shikake_slideblock(u32 *record); // 0x020227b4 (src/game/shikake.cpp)
 void ShikakeInit(void);
 BOOL shikake_req_check(SHIKAKEWORK *req); // original shikake_req_check(SHIKAKEWORK_*), C++ linkage
 BOOL shikake_playercheck(SHIKAKEWORK *req); // 0x020220c0, original shikake_playercheck(SHIKAKEWORK_*), C++ linkage

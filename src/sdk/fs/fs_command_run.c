@@ -83,6 +83,8 @@ FSFile *FSi_NextCommand(FSArchive *arc, s32 wait) {
     return next;
 }
 
+// Runs the file's command and the queued ones after it until one stays in progress or the queue stops. A file with a
+// blocked caller is woken to run its command itself.
 void FSi_ExecuteAsyncCommand(FSFile *file) {
     FSArchive *arc;
     u32 irqState;
@@ -109,6 +111,7 @@ void FSi_ExecuteAsyncCommand(FSFile *file) {
     } while (file != NULL);
 }
 
+// Waits until the file's command is selected, runs it on the calling thread and then starts the next one.
 void FSi_ExecuteSyncCommand(FSFile *file) {
     FSArchive *arc;
     FSFile *next;

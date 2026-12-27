@@ -20,6 +20,7 @@ s32 FSi_ReadFileDefault(FSFile *file) {
     return context->read(arc, buffer, pos, length);
 }
 
+// Default WriteFile command: advances the file position and calls the archive's write function.
 s32 FSi_WriteFileDefault(FSFile *file) {
     FSArchive *arc;
     u32 pos;

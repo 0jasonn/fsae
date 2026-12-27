@@ -7,15 +7,15 @@
 #include "game/mathutil.h"
 #include "actor/object/set2e.h"
 
-// Set2e actor (module set2e). Address -> name:
-//   0x0205a9f8 Set2e (dispatcher, dsd name Set2e), dispatches through set2e_actions
-//   0x0205aa14 set2e_init (original name)
-//   0x0205aae8 set2e_move (original name)
+// Actor set2e: a marker that floats above a player.
 
+// Runs the handler of the current action.
 void Set2e(Entity *e) {
     set2e_actions[e->action](e);
 }
 
+// Picks the player to mark (type 0: the local or current one, with a palette of that player), takes the timer from
+// type2 and runs set2e_move once.
 void set2e_init(Entity *e) {
     PlayerData *player;
 
@@ -38,9 +38,10 @@ void set2e_init(Entity *e) {
     set2e_move(e);
 }
 
-// set2e_move, 0x0205aae8: the marker above a player follows its contacted entity, bobs in z, shows only while the
-// cockpit is on, and is removed when the player changes, the screen position leaves the map window for good, the task
-// changes (a nonzero type2 counts timer down while it is inside the window) or the game state flags ask for it.
+// set2e_move, 0x0205aae8: keeps the marker above its contacted entity, bobbing in z, visible only while the cockpit is
+// on. In single play it is removed when another player takes over. With type2 not 0 its timer counts down while the
+// entity is on screen (or during task 0xa), and it goes when the timer ends or bit 1 of radarFlags is clear; with type2
+// 0 it goes when bit 0 of radarFlags is set.
 void set2e_move(Entity *e) {
     Entity *target = e->contactedEntity;
     void *app;

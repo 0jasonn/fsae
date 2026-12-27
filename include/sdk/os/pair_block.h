@@ -27,8 +27,8 @@ extern u64 OSi_TitleIdLastEncoded; // copy of the first 8 bytes of the pair buff
 // Title ID of the previous application (outside the ARM9 image, an absolute linker symbol at 0x021bfae0).
 extern u64 OSi_PrevTitleId;
 
-// The deliver-argument module (0x02019c0c .. 0x02019d08): OS_DecodeDeliverArg, OS_SetDeliverArgStateInvalid (clears flags; the dsd name
-// does not fit what it does), OS_GetTitleIdFromDeliverArg, OS_IsValidDeliverArg.
+// The deliver-argument module (0x02019c0c .. 0x02019d08): OS_DecodeDeliverArg, OS_SetDeliverArgStateInvalid (clears the
+// flags), OS_GetTitleIdFromDeliverArg, OS_IsValidDeliverArg.
 #ifdef __cplusplus
 extern "C" {
 #endif

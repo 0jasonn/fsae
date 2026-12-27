@@ -30,7 +30,7 @@ s32 NNSi_SndArcLoadSeqArc(s32 index, u32 flags, void *record, s32 flag, MenuSoun
 void SndVoice_PrepareSeq(SndVoice *voice, const void *data, u32 offset, const void *bank);
 void NNS_SndPlayerSetChannelPriority(void * volatile *ref, u8 value);
 void NNS_SndPlayerSetSeqArcNo(void * volatile *ref, s32 fadeIn, s32 fadeOut);
-void NNS_SndPlayerSetSeqNo(void * volatile *ref, s32 value); // the ROM callers pass a full word (menu_api.h has u16)
+void NNS_SndPlayerSetSeqNo(void * volatile *ref, s32 value); // the ROM callers pass a full word (menu.h has u16)
 }
 void SndVoice_Free(s32 a, s32 b, s32 c, s32 d);
 

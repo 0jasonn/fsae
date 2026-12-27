@@ -7,6 +7,7 @@
 #include "sdk/os/os_thread.h"
 #include "sdk/card/card.h"
 
+// Returns 1 for the event commands (9 to 12, 17, 18 and 35), which have no result to complete.
 s32 FSi_IsEventCommand(u32 command) {
     s32 result;
     u32 index;
@@ -23,6 +24,7 @@ s32 FSi_IsEventCommand(u32 command) {
     return result;
 }
 
+// Takes the file off the archive's queue, records the result and wakes the threads waiting for it.
 void FSi_EndCommand(FSFile *file, s32 result) {
     u32 irqState;
     FSArchive *arc;
@@ -54,6 +56,7 @@ void FSi_EndCommand(FSFile *file, s32 result) {
     OS_RestoreInterrupts(irqState);
 }
 
+// If result is 0x100 (still in progress), sleeps until the archive reports the end; returns the final result.
 s32 FSi_WaitForArchiveCompletion(FSFile *file, s32 result) {
     u32 irqState;
 

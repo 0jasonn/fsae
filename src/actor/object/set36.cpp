@@ -3,8 +3,8 @@
 #include "actor/object/set36.h"
 #include "actor/object/set36_actions.h"
 
-// set36.cpp: 0x0206b34c .. 0x0206b4dc, 4 functions. Address -> name:
-//   0x0206b34c Set36, 0x0206b368 set36_init, 0x0206b404 set36_move, 0x0206b460 set36_fever
+// Actor set36: a target cell of the map. When the cell turns into kind 0x4008 (a set3c object was rolled onto it), it
+// drops rupees for a while.
 
 extern EntityFunc set36Table[];        // set36Table, indexed by action
 extern void setrupee(Entity *e);       // setrupee, 0x0206b4dc (setrupee.cpp)
@@ -28,7 +28,7 @@ void set36_init(Entity *e) {
     InitAnimationForceUpdate(e, e->type);
 }
 
-// set36_move, 0x0206b404
+// set36_move, 0x0206b404: waits until the cell turns into kind 0x4008, then starts set36_fever for 60 frames.
 void set36_move(Entity *e) {
     Vars_Set36 *v = VARS(Vars_Set36, e);
     if (GetCellKind(v->mapPos, e->layer) != 0x4008) {

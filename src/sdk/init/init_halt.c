@@ -10,6 +10,7 @@ s32 FSi_OverrideRomArchive(void *arg) {
     return 0;
 }
 
+// Loops forever; the start-up code ends up here through INITi_JumpToHaltLoop.
 asm void INITi_HaltLoop(void) {
     nofralloc
 L_halt:

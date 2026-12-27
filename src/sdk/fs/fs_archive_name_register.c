@@ -1,6 +1,3 @@
-// ROUND 21 (T4): MATCHED, needs linker alias `FSi_ArchiveListHead = 0x02128924;` (declared in sdk/fs/fs_state.h by me, with fsArchiveNameTable as its own array: archiveNames left FsState).
-// Two things the ROM does: the list head is reached through a second literal-pool word (alias symbol), and the name table is its own symbol fsArchiveNameTable (r9). Local `dst`
-// makes the slot pointer share the register of the slot index. Declaration order link, current, dst, result, irqState, slot.
 #include "global.h"
 #include "types.h"
 #include "sdk/fs/fs_archive.h"
@@ -10,7 +7,12 @@
 #include "sdk/os/os_terminate.h"
 #include "sdk/std/std_string.h"
 
+// The ROM reaches the list head through a second literal pool word (linker alias FSi_ArchiveListHead) and the name
+// table as its own symbol. The local dst and the declaration order link, current, dst, result, irqState, slot are
+// needed for the match.
 
+// Appends the archive to the list under name (length characters): up to 3 are kept in place, up to 15 in a name slot.
+// Returns 1, or 0 if a mounted archive already has the name.
 s32 FS_RegisterArchiveName(FSArchive *arc, const char *name, u32 length) {
     FSArchive **link;
     FSArchive *current;

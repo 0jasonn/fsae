@@ -3,7 +3,7 @@
 
 #include "engine/functions.h"
 
-// Callees of the ido wait state that engine/functions.h does not declare yet.
-extern "C" int ido_yukaPlMoveCheck(PlayerData *player); // original yukaPlMoveCheck(PL_WORK_*), src/object/ido_2.cpp
+// Functions the ido wait state calls.
+extern "C" int ido_yukaPlMoveCheck(PlayerData *player); // original yukaPlMoveCheck(PL_WORK_*), src/actor/object/ido.cpp
 
 #endif

@@ -6,6 +6,7 @@
 // backgrounds use the 2KB screen blocks of the BGCNT screen base, extended backgrounds use 16KB blocks when the BGCNT
 // bitmap bit is set. The main engine adds the DISPCNT screen base; mode 6 (large bitmap) has no screen block.
 
+// Returns the VRAM address of the screen data of main engine BG2 for the current BG mode.
 void *G2_GetBG2ScrPtr(void) {
     u32 mode = *(volatile u32 *)0x4000000 & 7;
     u16 bgcnt = *(volatile u16 *)0x400000c;
@@ -31,6 +32,7 @@ void *G2_GetBG2ScrPtr(void) {
     return NULL;
 }
 
+// Returns the VRAM address of the screen data of sub engine BG2 for the current BG mode.
 void *G2S_GetBG2ScrPtr(void) {
     u32 mode = *(volatile u32 *)0x4001000 & 7;
     u16 bgcnt = *(volatile u16 *)0x400100c;
@@ -54,6 +56,7 @@ void *G2S_GetBG2ScrPtr(void) {
     return NULL;
 }
 
+// Returns the VRAM address of the screen data of main engine BG3 for the current BG mode.
 void *G2_GetBG3ScrPtr(void) {
     u32 mode = *(volatile u32 *)0x4000000 & 7;
     u16 bgcnt = *(volatile u16 *)0x400000e;
@@ -79,6 +82,7 @@ void *G2_GetBG3ScrPtr(void) {
     return NULL;
 }
 
+// Returns the VRAM address of the screen data of sub engine BG3 for the current BG mode.
 void *G2S_GetBG3ScrPtr(void) {
     u32 mode = *(volatile u32 *)0x4001000 & 7;
     u16 bgcnt = *(volatile u16 *)0x400100e;

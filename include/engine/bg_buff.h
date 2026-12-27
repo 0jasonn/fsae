@@ -7,7 +7,7 @@
 // Background layer buffer (original BG_BUFF_, 0xb004 bytes). There are two, back to back: bgBuffLayer1 (its display
 // entry is displayState.bg[2]) and bgBuffLayer2 (displayState.bg[1]); GetBgBuffAdrs picks one by layer and
 // DemoBgBuffClear clears both. The map is 64x64 cells, a cell index is x | y << 6.
-// dsd also has symbols inside both buffers (data_02158fa4/data_02163fa8 screen, data_0215afa4/data_02165fa8 attr,
+// symbols.txt also has names inside both buffers (data_02158fa4/data_02163fa8 screen, data_0215afa4/data_02165fa8 attr,
 // data_0215bfa4/data_02166fa8 screenSave, data_0215dfa4/data_02168fa8 cellMap, data_0215efa4 cellIndex).
 typedef struct BG_BUFF_ {
     /* 0000 */ DispBg *disp;            // display entry of the layer (set by BgInit); MultiRoomInit writes the scroll

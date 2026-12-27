@@ -1,7 +1,7 @@
 #ifndef ACTOR_ENEMY_EM19_6_H
 #define ACTOR_ENEMY_EM19_6_H
 
-// Declarations for src/wip/B/em19_6.cpp. bgobj_poscopy is defined in src/enemy/bgobj_4.cpp (C++ linkage).
+// Functions of the em19 actor and bgobj_poscopy.
 #include "engine/functions.h"
 
 void bgobj_poscopy(Entity *e);                        // _Z13bgobj_poscopyP9OBJ_WORK_

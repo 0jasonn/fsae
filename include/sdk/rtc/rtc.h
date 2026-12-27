@@ -7,7 +7,7 @@
 typedef void (*RtcCallback)(s32 result, void *arg);
 
 // RTC library state at rtcWork (0x28 bytes). The original keeps an init flag and the work proper (from +4, the
-// lock word) as two statics addressed from one base; dsd names the second one rtcWorkLock.
+// lock word) as two statics addressed from one base; symbols.txt names the second one rtcWorkLock.
 typedef struct RtcWork {
     u16 initialized;      // 0x00
     u16 pad_02;           // 0x02
@@ -75,7 +75,7 @@ typedef struct RtcRawStatus {
 #define RTC_RAW_TIME (*(RtcRawTime *)0x02fffdec)
 
 extern RtcWork rtcWork;
-extern volatile s32 rtcWorkLock; // rtcWork.busy, named on its own by dsd (RTCi_WaitBusy reaches it directly)
+extern volatile s32 rtcWorkLock; // rtcWork.busy, with a symbol of its own (RTCi_WaitBusy reaches it directly)
 
 #ifdef __cplusplus
 extern "C" {

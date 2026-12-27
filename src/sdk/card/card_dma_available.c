@@ -1,6 +1,8 @@
 #include "sdk/card/card.h"
 #include "sdk/os/os_protection.h"
 
+// Returns TRUE if a ROM read can use DMA: channel 0 to 3, a non-zero size, a 32-byte aligned destination outside ITCM
+// and DTCM, and ROM address and size multiples of 0x200.
 s32 CARDi_IsRomDmaAvailable(u32 channel, void *destination, u32 romAddress, u32 size) {
     BOOL allowed = FALSE;
     BOOL outsideDtcm = FALSE;

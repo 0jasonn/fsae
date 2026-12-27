@@ -2,7 +2,7 @@
 #include "engine/player.h"
 #include "actor/object/arrow.h"
 
-// Arrow (module arrow): arrow_init.
+// Arrow actor (module arrow): setup of a new arrow.
 
 // Arrow init. The owner is the entity of the player that shot it (playerWork[type]). With subtimer 0 this is the arrow
 // held on the bow: it becomes the owner's weapon and spawns the bow effect. Otherwise it is a flying arrow that takes

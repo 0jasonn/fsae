@@ -53,7 +53,7 @@ typedef struct WmPortRecvCallback {
 #ifdef __cplusplus
 extern "C" {
 #endif
-// Queues data for sending through a port (the SDK's WM_SetMPDataToPortEx); parked, not matched yet.
+// Queues data for sending through a port.
 s32 WM_SetMPDataToPortEx(void *callback, void *arg, void *sendData, u16 sendDataSize, u16 destBitmap, u16 port, u16 priority);
 s32 WM_EndDataSharing(void *buf); // src/sdk/wm/wm_datasharing_end.c
 void WmDataSharingReceiveCallback_Parent(WmPortRecvCallback *callback);

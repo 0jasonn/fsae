@@ -6,11 +6,8 @@
 #include "actor/object/bomb_init.h"
 #include "engine/obj_list.h"
 
-// Bomb actor (module bomb). Address -> name:
-//   0x02023d78 Bomb (main, runs the state handler and the fuse and flash timers)
-//   0x02023f58 bomb_init (sets up the fuse, the hitbox and the helper object that carries the fuse timer)
-//   0x0202406c bomb_move, bomb_lift, bomb_throw_init, bomb_clearThrowFlag, bomb_setThrowFlag4, bomb_throw_end,
-//   bomb_delete, bomb_end (original names from the debug build)
+// Bomb actor (module bomb): main update, setup and the states of a lying, carried, thrown and exploding bomb. The flame
+// of a lit bomb is in bomb_fire.cpp, its flashing and the wall check in bomb_flash.cpp.
 
 typedef struct Vars_Bomb {
     u8 unk_00[0x60];
@@ -23,8 +20,8 @@ extern const u8 bomb_explodeHitbox[]; // hitbox of the bomb after it was set off
 extern KnifeObjAffineSrcData scrollArgs;
 extern const u8 bomb_hitbox[]; // hitbox of a bomb (bomb_hitbox) // affine source for the flash: scale 0x100, 0x100, angle 0
 
-// Bomb main: runs the state handler while the game is not frozen (or the bomb is idle), and the flash and fuse
-// timers, then the common object update.
+// Bomb main: runs the flame (bombFire) or the state handler unless objects are frozen (a bomb not yet set up still
+// runs), counts the fuse down (timer, then 0x50 frames of flashing in subtimer), explodes it at the end, then draws.
 void Bomb(Entity *e) {
     Entity *child;
 
@@ -85,9 +82,8 @@ void Bomb(Entity *e) {
     DrawEntity(e);
 }
 
-// Bomb actor setup: starts the fuse (timer 0xf0, or 0xf for the immediate types), sets the hitbox, and spawns the
-// helper object that carries the fuse timer.
-
+// Sets a new bomb up and starts its fuse (timer 0xf0 frames; 0xf for types 0xfe and 0xff), and creates the object that
+// draws the flame on it (bombFire).
 void bomb_init(Entity *e) {
     Entity *child;
 
@@ -126,7 +122,8 @@ void bomb_init(Entity *e) {
     }
 }
 
-// Clears the timer and sets subtimer 1 once the bomb is no longer carried, then runs the shared object update.
+// Lying bomb: when carrierLink (0x68) is set, cuts the fuse so that the bomb explodes this frame. Then applies the tile
+// hazard under it.
 void bomb_move(Entity *e) {
     if (VARS(BombVars, e)->carrierLink != 0) {
         e->timer = 0;
@@ -135,14 +132,14 @@ void bomb_move(Entity *e) {
     HandleTileHazard(e);
 }
 
-// Lifted: forgets the carrier and runs the handler for the current subaction.
+// Lifted or thrown bomb: clears carrierLink and runs the handler of the current subaction (bomb_liftTable).
 void bomb_lift(Entity *e) {
     VARS(BombVars, e)->carrierLink = 0;
     bomb_liftTable[e->subAction](e);
 }
 
-// Throw start: advances the subaction; on the first frame (timer and subtimer both 0) sets the bomb's flying state and
-// spawns its child object, then runs the shared update with the template of type2.
+// Subaction 0, the pick-up: if the fuse is not running, sets the bomb up, lights it and creates its flame object. Then
+// copies the position of player type2.
 void bomb_throw_init(Entity *e) {
     Entity *tmpl;
     Entity *child;

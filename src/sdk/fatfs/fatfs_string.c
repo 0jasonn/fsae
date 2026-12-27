@@ -8,11 +8,13 @@
 #include "sdk/fatfs/stdconv_table_wrap_api.h"
 #include "sdk/std/std_string.h"
 
+// Copies src into a buffer of size bytes and always terminates it.
 void FATFSi_CopyString(char *dst, const char *src, s32 size) {
     STD_CopyLString(dst, src, size);
     dst[(u32)(size - 1)] = 0;
 }
 
+// Copies the archive name up to ':' (at most 15 characters) as single bytes and appends ':'.
 void FATFSi_ConvertArcnameToSjis(char *dst, const u16 *src) {
     s32 i;
 
@@ -28,6 +30,7 @@ void FATFSi_ConvertArcnameToSjis(char *dst, const u16 *src) {
     dst[i] = 0;
 }
 
+// Copies a UTF-16 string into a buffer of size characters and terminates it.
 void FATFSi_CopyUnicodeString(u16 *dst, const u16 *src, s32 size) {
     u16 c;
     s32 i;

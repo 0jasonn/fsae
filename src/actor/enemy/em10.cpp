@@ -2,11 +2,11 @@
 #include "actor/enemy/em09.h"
 #include "global.h"
 
-// Function names (dsd -> name), also in scratch/agentA/renames.txt:
-// em10_damage em10_damage, em10_init em10_init, Boss_NoOp Boss_NoOp,
-// em10_awake em10_awake, em10_move em10_move, em10_endmove0 em10_endmove0,
-// em10_endmove1 em10_endmove1, em10_sleep em10_sleep
+// Actor em10 (its entry points are in the em09 file): sleeps as an obstacle, wakes when hit, moves about after the
+// attacker for a while, then lines up with the cell grid and goes back to sleep.
 
+// Damage handler: a hit while asleep wakes it and makes the attacking player its target; then the shared knockback
+// runs.
 void em10_damage(Entity *e) {
     if (e->action == 1) {
         e->action = 2;
@@ -23,6 +23,7 @@ void em10_damage(Entity *e) {
     GenericKnockback(e, em10_actions);
 }
 
+// Sets up the sleeping picture and sets the collision under it (attset).
 void em10_init(Entity *e) {
     e->spriteSettings.draw = 1;
     e->groundFxOffsetY = 2;
@@ -33,9 +34,12 @@ void em10_init(Entity *e) {
     attset(e);
 }
 
+// Empty: the sleeping action, only a hit ends it.
 void Boss_NoOp(Entity *e) {
 }
 
+// Waking animation: shakes, then turns harmful and clears the collision under it, then starts to move towards the
+// target for 600 frames.
 void em10_awake(Entity *e) {
     UpdateAnimationSingleFrame(e);
     if (e->frame == 1) {
@@ -67,6 +71,7 @@ void em10_awake(Entity *e) {
     }
 }
 
+// Moves, correcting its direction towards the target every 16 frames, until moveTimer runs out.
 void em10_move(Entity *e) {
     UpdateAnimationSingleFrame(e);
     ProcessMovement0(e);
@@ -86,6 +91,8 @@ void em10_move(Entity *e) {
     }
 }
 
+// Keeps moving until it is in the middle of a cell, then turns to line up the other axis (nextendmoveset). Turns around
+// at walls and dies on collision value 0xf.
 void em10_endmove0(Entity *e) {
     UpdateAnimationSingleFrame(e);
     if (poscheck(e) != 0) {
@@ -106,6 +113,7 @@ void em10_endmove0(Entity *e) {
     }
 }
 
+// Like em10_endmove0, but goes to sleep once it is in the middle of a cell.
 void em10_endmove1(Entity *e) {
     UpdateAnimationSingleFrame(e);
     if (poscheck(e) != 0) {
@@ -126,6 +134,7 @@ void em10_endmove1(Entity *e) {
     }
 }
 
+// Plays the falling asleep animation and sets the collision under it again; dies instead on collision value 0xf.
 void em10_sleep(Entity *e) {
     UpdateAnimationSingleFrame(e);
     if (e->frame == 1) {

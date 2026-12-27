@@ -1,7 +1,7 @@
 #ifndef WIP_OS_ARENA_INIT_H
 #define WIP_OS_ARENA_INIT_H
 
-// Used by OS_GetInitArenaLo (scratch/agentT2/ok/OS_GetInitArenaLo.cpp).
+// Used by OS_GetInitArenaLo.
 #include "types.h"
 #include "sdk/os/os_arena.h"
 #include "sdk/os/device_flags_api.h"

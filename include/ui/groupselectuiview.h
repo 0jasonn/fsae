@@ -4,10 +4,6 @@
 // groupSelectUIView: the room list of the multiplayer group select screen. The list has four room slots inside the
 // view (0x20 bytes each, from 0x34). Each room has a UIObject in fileSelUIObjects (indexed by RoomInfo::uiIndex) that
 // slides in and out of the screen with the list.
-//
-// Working copy of include/game/groupselectuiview.h for the implementer F round 16. It adds the members that the
-// game header does not declare yet (addRoomPane, viewWillApper) and names the bytes at 0x100 to 0x107. The reviewer
-// merges these into include/game/groupselectuiview.h.
 
 #include "ui/fileselui.h"
 #include "ui/shared_menu_state.h"

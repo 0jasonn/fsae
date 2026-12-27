@@ -76,7 +76,7 @@ typedef struct FatfsWaiter {
     s32 result;                         // 0x0c
 } FatfsWaiter;
 
-// FATFSi_Work (0x6c bytes). The dsd symbols data_021277e4, data_02127800, data_02127820, data_02127828 and
+// FATFSi_Work (0x6c bytes). The symbols data_021277e4, data_02127800, data_02127820, data_02127828 and
 // data_0212782c sit inside it.
 typedef struct FatfsState {
     s32 lastResult;                     // 0x00

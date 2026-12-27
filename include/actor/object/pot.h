@@ -36,10 +36,10 @@ void pot_move(Entity *e);   // 0x0205eb34
 void pot_ware(Entity *e);   // 0x0205ee7c
 void pot_remove(Entity *e); // 0x0205eefc
 void pot_clash(Entity *e, Entity *other);
-void throw_holdoff(Entity *e); // 0x0205f0e0 (pot_4.cpp)
+void throw_holdoff(Entity *e); // 0x0205f0e0 (pot_states.cpp)
 extern "C" void m4aMusicSetVolume(u16 a, u16 b); // 0x0208d944
-void kanaamiRew(Entity *e, u16 index); // 0x0205e758 (set4e_2.cpp)
-void set4e_move(Entity *e); // 0x0205e714 (set4e_2.cpp)
+void kanaamiRew(Entity *e, u16 index); // 0x0205e758 (set4e.cpp)
+void set4e_move(Entity *e); // 0x0205e714 (set4e.cpp)
 #include "engine/display_state.h"
 void MultiEventSet(u16 *a, u8 b, u8 c, u8 d); // 0x0204602c, not yet in functions.h
 void set5c_event_check(Entity *e);

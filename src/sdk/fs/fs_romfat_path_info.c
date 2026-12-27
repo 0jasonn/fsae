@@ -4,6 +4,7 @@
 #include "sdk/card/card.h"
 #include "sdk/fs/fs_rom.h"
 
+// Fills info with attributes, id and size of the file or directory at path; returns 0, or 5 if there is none.
 s32 FSi_ROMFAT_GetPathInfo(FSArchive *arc, u32 baseId, const char *path, FsPathInfo *info) {
     u32 resolved = 0;
     u32 entryWords[2];

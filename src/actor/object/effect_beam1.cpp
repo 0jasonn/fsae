@@ -2,8 +2,7 @@
 #include "global.h"
 #include "actor/object/ss.h"
 
-// effect_beam1 family (module effect_beam1), 0x0206eba0 .. 0x0206ec68 (dispatcher and init).
-// Address -> name: 0x0206eba0 effect_beam1, 0x0206ebbc effect_beam1_init
+// Beam effect 1 (module effect_beam1): a beam that rises from one of three points.
 
 // Action table of effect_beam1, effectBeam1Table
 extern const EntityFunc effectBeam1Table[];
@@ -15,10 +14,12 @@ typedef struct BeamOffsetList {
 extern const BeamOffsetList beam1OffsetX; // beam1OffsetX
 extern const BeamOffsetList beam1OffsetY; // beam1OffsetY
 
+// Runs the handler of the current action.
 void effect_beam1(Entity *e) {
     effectBeam1Table[e->action](e);
 }
 
+// Places the beam at the point of its type2, starts animation type and clears the phase counter of type2.
 void effect_beam1_init(Entity *e) {
     u8 action = e->action;
     BeamOffsetList xs;
@@ -38,6 +39,7 @@ void effect_beam1_init(Entity *e) {
     effectPhaseTable[e->type2] = 0;
 }
 
+// Animates and moves up 8 pixels a frame; removed once above the top of the screen.
 void effect_beam1_move(Entity *e) {
     e->spriteIndex = 0xb0;
     e->spriteSettings.basePalette = 6;

@@ -4,8 +4,8 @@
 #include "global.h"
 #include "actor/enemy/rewcell_one.h"
 
-// set29.cpp: 0x02068bd8 .. 0x02068dd0, 4 functions. Address -> name:
-//   0x02068bd8 Set29, 0x02068bf4 set29_init, 0x02068d04 set29_move, 0x02068d58 test
+// Actor set29: an animated object on one map cell that goes away when the cell changes. While the map is set up, it can
+// be replaced by enemy 9.
 
 extern EntityFunc set29StateTable[];
 extern const u8 set29TypeTable[];
@@ -17,9 +17,9 @@ void Set29(Entity *e) {
 
 extern const u8 set29TypeTable[]; // palette index per type
 
-// set29_init (0x02068bf4): finds the BG cell under the object. In a running game that is not mode 5 or 6, an object
-// whose cell test succeeds is removed at once; otherwise the object remembers the cell and its value, picks
-// its palette from set29TypeTable and becomes visible.
+// set29_init (0x02068bf4): finds the BG cell under the object. While the game phase is not running yet
+// (gameState.active 0) and the stage is not 5 or 6, the object is removed at once when test succeeds. Otherwise it
+// remembers the cell and its value, picks its palette from set29TypeTable and becomes visible.
 void set29_init(Entity *e) {
     u16 *cells = (u16 *)GetBgBuffAdrs(e->layer);
     u16 *p;
@@ -41,6 +41,7 @@ void set29_init(Entity *e) {
     InitAnimationForceUpdate(e, 0);
 }
 
+// Restarts the animation with a random delay when it ends, and removes the object once its map cell changes.
 void set29_move(Entity *e) {
     UpdateAnimationSingleFrame(e);
     if (e->frame & 0x80) {
@@ -53,6 +54,8 @@ void set29_move(Entity *e) {
     PutObjWork(e);
 }
 
+// With 2 chances in 64, puts enemy 9 of the same type in place of the object, rewrites the cell at index a (which cell
+// depends on b) and returns TRUE.
 BOOL test(Entity *e, u16 a, u16 b) {
     Entity *enemy;
     if ((Random() & 0x3f) < 2) {

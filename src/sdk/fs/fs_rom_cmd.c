@@ -3,10 +3,8 @@
 #include "sdk/fs/fs_rom.h"
 #include "sdk/card/card.h"
 
-// FsRom_Command(file, cmd) (0x02012810): cmd 1 gives 4; cmd 7 gives 9 when FSi_IsUnreadableRomOffset says so for the
-// file's archive (and the first command word) and 0x101 otherwise;
-// cmd 9 and 10 lock the ROM or switch to direct mode with the value and give 0. Other values give 0x102.
-
+// Command hook of the card ROM archive: 9 and 10 lock and unlock the card, 1 returns 4, 7 returns 9 for an unreadable
+// offset and else 0x101 (use the default). Other commands return 0x102, which removes them from the hook.
 s32 FsRom_Command(FSFile *file, s32 cmd) {
     switch (cmd) {
     case 9:

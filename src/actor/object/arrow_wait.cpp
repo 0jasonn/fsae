@@ -3,11 +3,7 @@
 #include "actor/object/arrow.h"
 #include "engine/obj_list.h"
 
-// Arrow wait and flight states and the beam main (modules arrow and beam). Address -> name (original names from the
-// debug build):
-//   0x020216d0 arrow_wait
-//   0x02021714 arrow_kokin
-//   0x02021748 Beam (the beam main)
+// Arrow states after the flight (stuck, knocked back) and the main function of the sword beam.
 
 extern const EntityFunc beam_stateTable[];
 
@@ -23,7 +19,8 @@ void arrow_wait(Entity *e) {
     }
 }
 
-// Arrow in flight after its release: moves, applies gravity 0x2000 and removes itself once grounded.
+// Arrow knocked back by what it hit (kokin = clink): flies backwards and falls (gravity 0x2000); removed once it comes
+// to rest.
 void arrow_kokin(Entity *e) {
     UpdateAnimationSingleFrame(e);
     MoveDir(e);

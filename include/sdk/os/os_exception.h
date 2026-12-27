@@ -5,7 +5,7 @@
 // the context to OSi_ExContext and calls the user handler.
 #include "types.h"
 
-// Exception state (OSi_ExceptionState; dsd names +4 OSi_UserExceptionHandlerArg and +0xc OSi_UserExceptionHandler).
+// Exception state (OSi_ExceptionState; symbols +4 OSi_UserExceptionHandlerArg and +0xc OSi_UserExceptionHandler).
 typedef struct OsExceptionState {
     /* 00 */ u32 handler;         // debugger handler found in the vector (0 when outside 0x02600000-0x027fffff);
                                   // OSi_ExceptionHandler calls it first

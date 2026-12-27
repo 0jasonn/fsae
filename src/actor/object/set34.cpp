@@ -7,8 +7,8 @@
 #include "actor/object/set34_2.h"
 #include "actor/object/set34_api.h"
 
-// set34.cpp: 0x0206ab6c .. 0x0206b000, 3 functions. Address -> name:
-//   0x0206ab6c Set34, 0x0206ab88 set34_init, 0x0206ae0c set34_move
+// Actor set34: takes the collision out of a square of 1 to 4 cells (type) while a player is in the area, and puts it
+// back afterwards.
 
 extern EntityFunc set34Table[];        // set34Table, indexed by action
 
@@ -18,7 +18,8 @@ void Set34(Entity *e) {
 }
 
 // set34_init, 0x0206ab88: takes the hitbox of its size (type 0-3), finds the cell of its top left corner, remembers the
-// attribute byte of that cell and clears the cells it covers; it removes itself when heart_areaCheck says so.
+// attribute byte of that cell and clears the collision of the cells it covers. Removes itself at once when no connected
+// player is in its area (heart_areaCheck).
 void set34_init(Entity *e) {
     Vars_Set34 *v = VARS(Vars_Set34, e);
     BG_BUFF_ *bg;
@@ -61,8 +62,8 @@ void set34_init(Entity *e) {
     }
 }
 
-// set34_move, 0x0206ae0c: unless heart_areaCheck reports the actor, marks the cells around it with cellMode
-
+// set34_move, 0x0206ae0c: once no connected player is in the area, writes cellMode back as the collision of the covered
+// cells and removes the actor.
 void set34_move(Entity *e) {
     if (heart_areaCheck(e) != 0) {
         return;

@@ -20,6 +20,7 @@ typedef s32 (*FsCmdFile1)(FSArchive *arc, FSFile *file, u32 a);
 typedef s32 (*FsCmdFile2)(FSArchive *arc, FSFile *file, u32 a, u32 b);
 typedef s32 (*FsCmdFile3)(FSArchive *arc, FSFile *file, u32 a, u32 b, u32 c);
 
+// Calls the archive's handler for command with the file's arguments, completes the command and returns its result.
 s32 FSi_InvokeArchiveCommand(FSFile *file, u32 command) {
     FSArchive *arc;
     const FSArchiveVtbl *vtbl;

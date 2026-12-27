@@ -6,20 +6,20 @@
 #include "actor/object/zeldafade.h"
 #include "actor/object/key.h"
 
-// Silver door actor (module door_silver), 0x02069270 .. 0x0206942c. Address -> name:
-//   0x02069270 Set31 (per-type dispatch), 0x0206928c door_silver (action dispatch)
-//   0x020692a8 door_silver_init, 0x0206930c door_silver_wait, 0x02069378 door_silver_vanish,
-//   0x020693fc door_silver_fade
+// Silver door actor of the door select screen (module door_silver), in set object 0x31. The closed doors are placed
+// from key_initTable (x, y and frame per type), which key.cpp also uses.
 
-// Start positions of the silver doors: three s16 per door type (x, y, value stored in frameIndex). Shared with key.cpp.
 extern const u8 door_silver_positions[]; // (x, y) pairs indexed by type2
 extern EntityFunc set31TypeTable[];
 extern EntityFunc doorSilverTable[];
 
+// Set object 0x31, the objects of the door select screen: runs the handler of e->type (silver doors, cursor, keys,
+// lever, button prompts).
 void Set31(Entity *e) {
     set31TypeTable[e->type](e);
 }
 
+// Runs the handler of the silver door's current action.
 void door_silver(Entity *e) {
     doorSilverTable[e->action](e);
 }
@@ -37,6 +37,8 @@ void door_silver_init(Entity *e) {
     e->frameIndex = row[2];
 }
 
+// Once effectState.progress is 3 or more and this door is the selected one, makes it translucent, starts a 16-frame
+// fade out and plays sound 0x7f.
 void door_silver_wait(Entity *e) {
     if (effectState.progress < 3) {
         return;

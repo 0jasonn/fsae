@@ -40,7 +40,7 @@ public:
 }
 
 extern "C" {
-// Dtors of the message readers (dsd names; the D0/D1 forms are plain symbols)
+// Destructors of the message readers (the D0/D1 forms are plain symbols)
 void *gz_Knife_Message_KMsgFileReader_dtor_KMsgFileReader_08e1c4(void *self);
 void *Knife_Message_TextTokenizer_dtor_TextTokenizer_08e3f8(void *self);
 void Knife_Message_TextTokenizer_finalize(void *self);

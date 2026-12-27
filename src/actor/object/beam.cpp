@@ -7,7 +7,7 @@
 #include "game/player.h"
 #include "actor/object/beam.h"
 
-// Beam (module beam). Original names from the debug build: beam_move.
+// Sword beam (module beam): the flight of the beam.
 
 // Beam move: counts the lifetime down, moves, and removes the beam when it hits a wall, a target or the time runs out.
 void beam_move(Entity *e) {

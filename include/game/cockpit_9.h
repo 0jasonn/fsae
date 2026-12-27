@@ -1,14 +1,12 @@
 #ifndef GAME_COCKPIT_9_H
 #define GAME_COCKPIT_9_H
 
-// Declarations used by src/wip/A/cockpit_9.cpp (cockpit module, map mode and HUD frame).
+// Cockpit: map mode and HUD frame.
 #include "engine/functions.h"
 #include "engine/misc.h"
 #include "knife/message/selectiondialog.h"
 
 #include "engine/vblank_request.h"
-
-
 
 extern "C" {
 void mapmode_move(void);                           // 0x02026a34
@@ -23,7 +21,6 @@ void cockpit_write_rupee(u16 *dst, u32 value, u8 count, u16 flags);   // origina
 
 // cockpit_obj_set has C++ linkage (original cockpit_obj_set(unsigned char)), 0x02026850.
 void cockpit_obj_set(u8 index);
-
 
 void fill_rect(u8 x, u8 y, u8 width, u8 height);   // 0x0202688c  // C++ linkage (original_names.tsv)
 

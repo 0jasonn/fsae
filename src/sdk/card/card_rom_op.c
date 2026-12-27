@@ -3,6 +3,7 @@ static inline u32 swap32(u32 n) {
     return ((n & 0xff000000) >> 24) | ((n & 0x00ff0000) >> 8)
         | ((n & 0x0000ff00) << 8) | (n << 24);
 }
+// Waits for the card interface to be free and writes an 8-byte ROM command: the command byte, then the 32-bit address.
 void CARDi_SetRomOp(u32 command, u32 address) {
     u32 a = address >> 8;
     a |= command << 24;

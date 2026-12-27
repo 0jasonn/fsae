@@ -1,7 +1,7 @@
 #ifndef ACTOR_ENEMY_EM00_H
 #define ACTOR_ENEMY_EM00_H
 
-// Tables of the em00 actor (dsd names): per-action handler table and the function table passed to the handlers.
+// Tables of the em00 actor: per-action handler table and the function table passed to the handlers.
 #include "engine/functions.h"
 #include "game/cockpitdata.h"
 
@@ -27,7 +27,5 @@ extern EntityFunc em0a_normalActions[];
 extern u8 em0a_hitbox[];
 
 void getmoveinfo(Entity *e);
-
-// Callees of the em0a units (dsd names with their arguments).
 
 #endif

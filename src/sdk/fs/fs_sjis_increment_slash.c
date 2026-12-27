@@ -3,6 +3,7 @@
 #include "sdk/fs/fs_api.h"
 #pragma optimization_level 2
 
+// Returns the position of the next '/' or backslash from pos, or of the end of the string.
 s32 FSi_IncrementSjisPositionToSlash(const char *path, s32 pos) {
     s8 c;
     while ((c = path[pos]) != 0 && (u8)c != '/' && (u8)c != 0x5c) {

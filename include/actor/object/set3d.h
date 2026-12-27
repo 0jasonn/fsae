@@ -1,7 +1,7 @@
 #ifndef ACTOR_OBJECT_SET3D_H
 #define ACTOR_OBJECT_SET3D_H
 
-// Prototypes used by src/actor/object/set3d.cpp that engine/functions.h does not declare yet (to be moved there).
+// Functions of other units that set3d calls.
 #include "engine/functions.h"
 
 void set3dyure(Entity *e);     // 0x0205d940, original name set3dyure(OBJ_WORK_*)
@@ -24,6 +24,6 @@ extern const u8 set3d_hitbox[]; // hitbox of the hunting body
 
 void set3d_init(Entity *e); // 0x0205cfac
 
-void set3d_setWaitOne(Entity *e); // 0x0205d9c8, src/actor/object/set3d_4.cpp
+void set3d_setWaitOne(Entity *e); // 0x0205d9c8, src/actor/object/set3d.cpp
 
 #endif

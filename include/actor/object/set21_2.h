@@ -4,7 +4,7 @@
 #include "engine/functions.h"
 #include "actor/object/set1f.h" // Cockpit_GetTableByte
 
-// Callees and tables of the set21 init that engine/functions.h does not declare yet.
+// Functions and tables the set21 init uses.
 extern "C" void func_02085fac(Entity *e);     // thumb, no original name
 extern const u8 set21_hitbox[];              // hitbox table of the set21 actor (set21_hitbox)
 // Actor fields of the Set21 item-carrier (file-local overlay).

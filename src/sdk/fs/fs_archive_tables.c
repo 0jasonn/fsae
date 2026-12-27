@@ -3,6 +3,8 @@
 #include "sdk/mi/mi_memory.h"
 #include "sdk/fs/fs_rom.h"
 
+// Reads the FAT and name table of the archive into mem so lookups use memory. Returns the bytes needed and loads
+// nothing when size is smaller.
 u32 FS_LoadArchiveTables(FSArchive *arc, void *mem, u32 size) {
     FSArchiveContext *context;
     FSFile file;
@@ -39,6 +41,7 @@ u32 FS_LoadArchiveTables(FSArchive *arc, void *mem, u32 size) {
     return needed;
 }
 
+// Goes back to reading the tables from the archive and returns the memory that held them, or NULL.
 void *FS_UnloadArchiveTables(FSArchive *arc) {
     void *loaded = NULL;
     FSArchiveContext *context;

@@ -1,7 +1,7 @@
 #ifndef UI_WIDGET_RECT_LINKS_H
 #define UI_WIDGET_RECT_LINKS_H
 
-// Declarations used by the implementer F units of the rect family (not in engine/functions.h).
+// Functions of UIStatic, UIPanel, UIElement and ScrollIndicator that the units of the rect family share.
 
 #include "types.h"
 #include "engine/heap_vcall.h"

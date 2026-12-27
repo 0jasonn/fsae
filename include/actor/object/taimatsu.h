@@ -5,7 +5,7 @@
 #include "actor/object/setcommon.h"
 #include "game/frame_load.h" // data_0213492c: (x, y) u16 pair per area
 
-// Taimatsu (torch puzzle) actor tables, renamed in scratch/agentF/renames.txt.
+// Taimatsu (torch puzzle) actor tables. (Provisional names.)
 extern const EntityFunc taimatsu00_actions[]; // taimatsu00_actions, indexed by e->action
 extern const EntityFunc taimatsu01_actions[]; // taimatsu01_actions, indexed by e->action
 extern const u16 taimatsu_pairTable[];        // taimatsu_pairTable, (x, y) u16 pairs: offset of each of the 12 torches

@@ -6,6 +6,7 @@
 #include "sdk/std/std_string.h"
 #include "sdk/fs/fs_api.h"
 
+// Fills resource with the capacity of the archive that path names; returns TRUE on success.
 s32 FS_GetArchiveResource(const char *path, FSArchiveResource *resource) {
     FSFile file;
     FSArchive *arc;

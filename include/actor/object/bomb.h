@@ -1,10 +1,9 @@
 #ifndef ACTOR_OBJECT_BOMB_H
 #define ACTOR_OBJECT_BOMB_H
 
-// Bomb module (src/game/bomb*.cpp). Callees and fields that functions.h does not declare yet.
+// Bomb actor (src/actor/object/bomb*.cpp).
 #include "engine/functions.h"
 #include "engine/player.h"
-
 
 // Bomb-only fields of the Entity overlay (from 0x68 on).
 typedef struct BombVars {

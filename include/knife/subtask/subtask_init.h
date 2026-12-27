@@ -4,7 +4,7 @@
 #include "engine/functions.h"
 #include "knife/subtask/subtask.h"
 
-// Subtask init and title helpers from 0x0209bad8 to 0x0209c88c that other units do not declare yet.
+// Subtask init and title helpers (0x0209bad8 to 0x0209c88c).
 extern "C" void subTask_init_bg3(int a, int b, int c);
 extern "C" void subTask_init_bg2(int a, int b, int c);
 extern "C" void subTask_init_bg2_lang(int a, int b);

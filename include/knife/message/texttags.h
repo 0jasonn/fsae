@@ -4,7 +4,7 @@
 #include "types.h"
 #include "knife/message/text_tokenizer.h"
 
-// Declarations used by the TextTokenizer tag handlers (src/wip/D/texttags*.cpp and the parked attempts in scratch/agentD/nonmatching).
+// Tokens and vtables of the TextTokenizer tag handlers.
 
 extern "C" {
 extern char Knife_Message_SelectTagToken_vtable[];   // SelectTagToken vtable (4 bytes)

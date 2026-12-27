@@ -18,7 +18,7 @@ typedef struct OsNvramUserInfo {
     u16 comment[26];         // 0x1c
     u8 commentLength;        // 0x50
     u8 unk_51;               // 0x51
-    u8 unk_52[0x64 - 0x52];  // 0x52: includes the touch panel calibration points at 0x58 (see TpUserInfo in tp.cpp)
+    u8 unk_52[0x64 - 0x52];  // 0x52: includes the touch panel calibration points at 0x58 (see TpUserInfo in sdk/tp)
     u16 language : 3;        // 0x64
     u16 unk_64b3 : 13;
     u8 unk_66[0x17c - 0x66]; // 0x66

@@ -12,6 +12,6 @@ void key_update(u8 playerNo);            // original key_update(unsigned char)
 void frame_ack(void);                    // original frame_ack()
 s32 GetMyPlayerNo(void);
 void ComFinishNoResult(void);                // ComFinish(0), C++ linkage
-extern "C" int Knife_Comm_WirelessManager_getFrameFlag(void *manager); // dsd name (0x020921b0), nonzero when the manager has finished
+extern "C" int Knife_Comm_WirelessManager_getFrameFlag(void *manager); // nonzero: finished (provisional name)
 
 #endif

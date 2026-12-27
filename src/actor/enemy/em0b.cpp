@@ -5,7 +5,7 @@
 #include "actor/enemy/em0b_init.h"
 #include "game/bganm_api.h"
 
-// Actor em0b: Em0b, em0b_init, em0b_wait, em0b_move, em0b_return, trapAttBitCheck.
+// Actor em0b: waits until a player is in line with it, slides at them and then slides back.
 
 // Main of em0b: the same check of the counter as Em0a, then the handler of the current action.
 void Em0b(Entity *e) {
@@ -15,6 +15,7 @@ void Em0b(Entity *e) {
     em0b_actions[e->action](e);
 }
 
+// Sets up picture and hitbox; types other than 0 slide at speed 0x400.
 void em0b_init(Entity *e) {
     e->spriteSettings.draw = 1;
     e->groundFxOffsetY = 0;
@@ -27,7 +28,8 @@ void em0b_init(Entity *e) {
     InitAnimationForceUpdate(e, 0);
 }
 
-// Wait: when the input bit is set, the direction is taken from the input and the position of the target is stored.
+// Waits for a player in line (CheckPlayerInLine) with a free way ahead. Then stores in the word at 0x7c the coordinate
+// where the slide turns around, timer * 8 units from here, and starts to slide.
 void em0b_wait(Entity *e) {
     u32 input;
 
@@ -120,7 +122,8 @@ void em0b_move(Entity *e) {
     }
 }
 
-// Return: when the check of the state is clear the action goes back two steps and the speed is doubled.
+// Slides back until it cannot move any further, then waits again (two actions back) with the speed doubled to its old
+// value.
 void em0b_return(Entity *e) {
     if (ProcessMovement0(e) != 0) {
         return;
@@ -129,7 +132,8 @@ void em0b_return(Entity *e) {
     e->speed = e->speed << 1;
 }
 
-// Checks the two map points next to the entity (by the direction) for a trap; returns 1 when one of them blocks.
+// Tests the collision at the two points of em0b_trapCheckOffsets for the direction; returns 1 when one is solid, and
+// then the slide does not start.
 BOOL trapAttBitCheck(Entity *e) {
     u8 index;
     u16 px;

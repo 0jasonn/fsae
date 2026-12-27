@@ -62,7 +62,7 @@ typedef struct WmState {
     u16 initialized;             // 0x00
     u16 pad_02;                  // 0x02
     WmWork *work;                // 0x04
-    void (*sleepCallback)(void); // 0x08: 0x10-byte callback record handed to the PM list (dsd: data_0212b968)
+    void (*sleepCallback)(void); // 0x08: 0x10-byte callback record handed to the PM list (own symbol: data_0212b968)
     u32 sleepCallbackArg;        // 0x0c
     u8 sleepCallbackLink[8];                // 0x10
 } WmState;

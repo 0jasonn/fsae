@@ -55,7 +55,7 @@ KnifeSoundSequenceHandle *Knife_Sound_HandleFactory_create(KnifeSoundHandleFacto
 void Knife_Sound_HandleFactory_release(KnifeSoundHandleFactory *self, KnifeSoundSequenceHandle *handle);
 KnifeSoundSequenceHandle *Knife_Sound_HandleFactory_find(KnifeSoundHandleFactory *self, u32 id);
 void Knife_Sound_HandleFactory_pause(KnifeSoundHandleFactory *self, s32 pause);
-// Calls into other units of the Knife sound code (dsd names until they are named)
+// Functions of other units that the Knife sound code calls
 void Knife_Sound_Handle_reset(void *handle);                                // Knife_Sound_Handle_reset
 void Knife_Sound_Handle_update(void *handle);                               // Knife_Sound_Handle_update
 void Knife_Sound_Handle_pause(void *handle, s32 pause);                     // Knife_Sound_Handle_pause

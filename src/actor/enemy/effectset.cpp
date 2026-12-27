@@ -2,8 +2,7 @@
 #include "global.h"
 #include "actor/enemy/effectset.h"
 
-// Functions in this file: effectset (0x0203e7a0).
-
+// Spawns the effect that belongs to e->type (effectset_effectTypes) at the position of e.
 void effectset(Entity *e) {
     Entity *effect = GetSetWork(0xf, effectset_effectTypes[e->type], 0);
     if (effect != 0) {

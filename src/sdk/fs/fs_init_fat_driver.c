@@ -3,6 +3,7 @@
 #include "sdk/fs/fs_api.h"
 #include "sdk/fatfs/fatfs.h"
 
+// Initializes the FAT driver the first time it is called.
 void FS_InitFatDriver(void) {
     if (fsInitState.fatInitialised != 0) {
         return;

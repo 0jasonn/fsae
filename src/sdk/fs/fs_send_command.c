@@ -1,5 +1,3 @@
-// FSi_SendCommand (renamed from FSi_SendCommand in the ROM's symbol list): queues a command on the file's archive and runs
-// it (synchronously when blocking). Returns 1 when the command was accepted (blocking: when it succeeded).
 #include "global.h"
 #include "types.h"
 #include "sdk/fs/fs_archive.h"
@@ -8,6 +6,8 @@
 #include "sdk/os/os_interrupts.h"
 #include "sdk/os/os_terminate.h"
 
+// Queues a command on the file's archive and runs it, waiting for it when blocking. Returns 1 if it was accepted
+// (blocking: if it succeeded).
 s32 FSi_SendCommand(FSFile *file, u32 command, s32 blocking) {
     FSArchive *arc;
     FSFile *started;

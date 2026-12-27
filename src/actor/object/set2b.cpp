@@ -2,14 +2,15 @@
 #include "global.h"
 #include "engine/player.h"
 
-// Set2b actor (module set2b). Address -> name:
-//   0x0205a594 Set2b (original name)
+// Actor set2b: a timed effect on the player of number type (600 frames).
 
 typedef struct Vars_Set2b {
     /* 00 */ u8 unk_00[0x64];
     /* 64 */ u16 lifeTimer; // 0x258 at start, the actor is removed when it reaches 0
 } Vars_Set2b;
 
+// For 600 frames makes the player blink, less often towards the end, spawns set-7 sparks around them, sets bit 1 of
+// their statusFlags and gives their entity an attack (hurtType 0xf). Then removes itself.
 void Set2b(Entity *e) {
     Entity *templ = playerWork[e->type].entity;
     u16 lifeTimer;

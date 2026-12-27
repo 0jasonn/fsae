@@ -2,8 +2,8 @@
 #include "types.h"
 #include "sdk/fs/fs_rom.h"
 
-// The requested length at +0x34 is the caller's value; the clamped length goes to +0x38.
-
+// Cuts *length at the end of the file and runs the read command. The requested length is kept in command.b, the cut one
+// goes to command.c.
 s32 FSi_ROMFAT_ReadFile(FSArchive *arc, FSFile *file, void *buffer, u32 *length) {
     u32 requested = *length;
     u32 remaining = file->prop->bottom - file->prop->pos;
@@ -17,6 +17,7 @@ s32 FSi_ROMFAT_ReadFile(FSArchive *arc, FSFile *file, void *buffer, u32 *length)
     return FSi_TranslateCommand(file, 0, 0);
 }
 
+// Cuts *length at the end of the file and runs the write command.
 s32 FSi_ROMFAT_WriteFile(FSArchive *arc, FSFile *file, const void *source, u32 *length) {
     u32 requested = *length;
     u32 remaining = file->prop->bottom - file->prop->pos;

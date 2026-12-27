@@ -4,6 +4,7 @@
 #include "sdk/fs/fs_path.h"
 #include "sdk/os/os_boot.h"
 
+// Sets up the overlay state: table offsets (-1 on boot type 2, else 0), digest key and the ROM archive.
 void FSi_InitOverlay(void) {
     FsOverlayState *state;
 

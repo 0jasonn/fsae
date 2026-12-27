@@ -21,6 +21,6 @@ typedef struct Vars_em21 {
 } Vars_em21;
 
 extern const EntityFunc em22_stateTable[]; // em22_stateTable, state table of em22
-extern "C" void Em22(Entity *e); // entry of em22, dsd Em22
+extern "C" void Em22(Entity *e); // entry of em22
 
 #endif

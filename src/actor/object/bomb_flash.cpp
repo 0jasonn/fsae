@@ -2,9 +2,7 @@
 #include "global.h"
 #include "actor/object/bomb_flash.h"
 
-// Bomb actor, fuse flash and wall check (module bomb). Address -> name:
-//   0x02024344 bombFlash: pulses the bomb's scale while the fuse is in its last 0x28 frames and blinks its palette.
-//   0x02024400 BombWallCk (original name BombWallCk(OBJ_WORK_*))
+// Bomb actor (module bomb): the flashing before the explosion and the wall check of the explosion.
 
 typedef struct Vars_BombFlash {
     u8 unk_00[0x60];
@@ -13,6 +11,8 @@ typedef struct Vars_BombFlash {
 
 extern KnifeObjAffineSrcData scrollArgs;
 
+// Blinks the palette of a bomb that is about to explode; in the last 0x28 frames of subtimer it blinks faster and its
+// size pulses.
 void bombFlash(Entity *e) {
     s32 blinkMask;
     s32 scale;

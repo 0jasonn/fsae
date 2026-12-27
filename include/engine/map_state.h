@@ -8,7 +8,7 @@ struct OBJ_WORK_;
 // Map/scroll state (mapState, 0x34 bytes up to irqState; nothing reads or writes past +0x2b). It holds the entity the
 // camera follows, the screen shake request, the world position of map cell 0 (a cell index is
 // ((x - originX) >> 4) | (((y - originY) >> 4) << 6)), the BG scroll position and the map size.
-// dsd also has the symbols data_0212c650 (+0x08), data_0212c65a (+0x12), data_0212c660 (+0x18, originX),
+// symbols.txt also has data_0212c650 (+0x08), data_0212c65a (+0x12), data_0212c660 (+0x18, originX),
 // data_0212c662 (+0x1a, originY) and data_0212c668 (+0x20, scrollX) inside this block.
 typedef struct MapState {
     /* 00 */ struct OBJ_WORK_ *target; // entity the camera follows (the local player, or a scene's focus entity; em2a,

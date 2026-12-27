@@ -5,9 +5,7 @@
 #include "actor/object/setdisp.h"
 #include "actor/object/set3e.h"
 
-// Set3e actor (module set3e). Address -> name:
-//   0x0205d9d4 Set3e (original name), 0x0205d9f0 set3e_init
-//   (set3e_init at 0x0205d9f0 is in scratch/agentF/nonmatching)
+// Actor set3e: an object that sits on one map cell and slides away when the cell is set to a direction kind.
 
 typedef struct Vars_Set3e {
     /* 00 */ u8 unk_00[0x64];
@@ -17,12 +15,13 @@ typedef struct Vars_Set3e {
 extern const EntityFunc set3e_actions[]; // state table indexed by e->action
 extern const u8 set3e_hitbox[];         // hitbox of the set3e actor
 
+// Runs the handler of the current action.
 void Set3e(Entity *e) {
     set3e_actions[e->action](e);
 }
 
-// Set3e actor, init (0x0205d9f0). The cell index is written x term first (see ss_3.cpp).
-
+// set3e_init, 0x0205d9f0: saves the cell kind under the actor and marks the cell 0x400e with attribute 0x1d. The ROM
+// computes the cell index twice, x term first.
 void set3e_init(Entity *e) {
     BG_BUFF_ *background;
     s32 cell;
@@ -50,10 +49,6 @@ void set3e_init(Entity *e) {
     InitAnimationForceUpdate(e, 0);
 }
 
-// Set3e actor, wait state (module set3e). Address -> name:
-//   0x0205dad8 set3e_wait
-//   (set3e_move at 0x0205dc1c is in src/object/set3e_2.cpp)
-
 typedef struct Vars_Set3eWait {
     /* 00 */ u8 unk_00[0x64];
     /* 64 */ u16 rewId; // first argument of RewCell
@@ -62,6 +57,8 @@ typedef struct Vars_Set3eWait {
 extern const s8 set3e_dirOffsets[]; // (dx, dy) pairs for the four directions, indexed by direction >> 2
 extern const u8 pot_moveCheckTable[];
 
+// Waits for its cell to become 0x400f to 0x4012 (a direction). If the way there is free it restores the cell and starts
+// to slide, else it marks the cell 0x400e again.
 void set3e_wait(Entity *e) {
     s32 code = GetCellKindAtEntity(e);
     s32 index;
@@ -96,9 +93,7 @@ void set3e_wait(Entity *e) {
     }
 }
 
-// Set3e actor, second unit (module set3e). Address -> name:
-//   0x0205dc1c set3e_move
-
+// Slides, speeding up to 0x300, while on act tile 0x22; on any other tile it ends in an effect and is removed.
 void set3e_move(Entity *e) {
     u8 code;
 

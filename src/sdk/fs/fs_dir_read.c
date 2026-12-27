@@ -9,6 +9,7 @@
 // Directory access of the FS library: open, close and read a directory (FS_OpenDirectory, FS_CloseDirectory,
 // FS_ReadDirectory).
 
+// Opens the directory at path with mode; returns TRUE on success.
 s32 FS_OpenDirectory(FSFile *dir, const char *path, u32 mode) {
     u32 resolved;
     u8 buffer[0x118];
@@ -35,6 +36,7 @@ s32 FS_OpenDirectory(FSFile *dir, const char *path, u32 mode) {
     return result;
 }
 
+// Closes an open directory; returns TRUE on success.
 s32 FS_CloseDirectory(FSFile *dir) {
     s32 result = 0;
 
@@ -44,6 +46,7 @@ s32 FS_CloseDirectory(FSFile *dir) {
     return result;
 }
 
+// Reads the next entry of the directory into entry; returns TRUE if there was one.
 s32 FS_ReadDirectory(FSFile *dir, FsDirectoryEntryInfo *entry) {
     FsDirectoryEntryInfo *argument;
     s32 result;

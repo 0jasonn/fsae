@@ -3,11 +3,8 @@
 #include "actor/object/setcommon.h"
 #include "actor/object/set22.h"
 
-// Set22 actor (module set22). Address -> name:
-//   0x02065e94 Set22 (dispatcher)
-//   0x02065eb0 set22_init
-//   0x02065f5c set22_move
-//   0x02065f94 set22_wait
+// Actor set22: runs a spawn script of the area (setinfo). It reads one command whenever its frame timer ends, and can
+// pause for switch bits of the area or for a set time and a nearby target.
 
 // Dispatcher: runs the handler for the current action.
 void Set22(Entity *e) {
@@ -40,8 +37,8 @@ void set22_move(Entity *e) {
     VARS(Vars_Set22, e)->scriptPtr = setinfo(e, VARS(Vars_Set22, e)->scriptPtr);
 }
 
-// Waits for the type bits to show up in the area mask, then advances. Without type bits it counts the wait timer
-// down and advances when no entity is found at the cell.
+// With type bits: goes back to set22_move once all of them are set in the area mask. Without: counts waitTimer down,
+// then goes back when FindTargetInRange finds a target within cellX and cellY.
 void set22_wait(Entity *e) {
     if (VARS(Vars_Set22, e)->typeBits != 0) {
         if (VARS(Vars_Set22, e)->typeBits != (VARS(Vars_Set22, e)->typeBits & em12_typeMasks[e->areaIndex])) {

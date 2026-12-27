@@ -7,6 +7,7 @@
 #include "sdk/os/os_interrupts.h"
 #include "sdk/fatfs/stdconv_table_wrap_api.h"
 
+// Sends the initialization command (0x80000000) with the Unicode conversion tables and arg, and waits for the reply.
 void FATFSi_SyncInitialization(u32 arg) {
     FatfsRequest *request;
 

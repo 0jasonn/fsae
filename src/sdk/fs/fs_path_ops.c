@@ -4,6 +4,7 @@
 #include "sdk/fs/fs_archive.h"
 #include "sdk/fs/fs_open.h"
 
+// Creates a file at path with mode; returns TRUE on success.
 s32 FS_CreateFile(const char *path, u32 mode) {
     u32 resolved;
     u8 buffer[0x118];
@@ -27,6 +28,7 @@ s32 FS_CreateFile(const char *path, u32 mode) {
     return result;
 }
 
+// Deletes the file at path; returns TRUE on success.
 s32 FS_DeleteFile(const char *path) {
     u32 resolved;
     u8 buffer[0x118];
@@ -49,6 +51,7 @@ s32 FS_DeleteFile(const char *path) {
     return result;
 }
 
+// Fills the information structure of the file or directory at path; returns TRUE on success.
 s32 FS_GetPathInfo(const char *path, void * extra) {
     u32 resolved;
     u8 buffer[0x118];
@@ -72,6 +75,7 @@ s32 FS_GetPathInfo(const char *path, void * extra) {
     return result;
 }
 
+// Creates a directory at path; returns TRUE on success.
 s32 FS_CreateDirectory(const char *path, u32 extra) {
     u32 resolved;
     u8 buffer[0x118];
@@ -95,6 +99,7 @@ s32 FS_CreateDirectory(const char *path, u32 extra) {
     return result;
 }
 
+// Deletes the directory at path; returns TRUE on success.
 s32 FS_DeleteDirectory(const char *path) {
     u32 resolved;
     u8 buffer[0x118];

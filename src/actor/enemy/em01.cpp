@@ -3,7 +3,7 @@
 #include "global.h"
 #include "actor/enemy/em01_move.h"
 
-// Actor em01: Em01, em01_normal, em01_init, em01_wait, em01_move, em01_slowdown, em01_stop, dirSeqSet.
+// Actor em01: a crawling enemy that waits, walks with small random turns, slows down and stops.
 
 extern EntityFunc em01_actions[];
 extern EntityFunc em01_normalActions[];
@@ -11,6 +11,8 @@ extern const u8 em01_hitbox[];
 
 void dirSeqSet(Entity *e);
 
+// Per-frame update: runs the handler for the enemy's condition (GetNextFunction), then settles the collision layer and
+// the draw order.
 void Em01(Entity *e) {
     func_02084700(e);
     em01_actions[GetNextFunction(e)](e);
@@ -19,10 +21,12 @@ void Em01(Entity *e) {
     e->spriteSettings.drawList = 1;
 }
 
+// Normal condition: runs the handler of the current action.
 void em01_normal(Entity *e) {
     em01_normalActions[e->action](e);
 }
 
+// Sets up picture and hitbox, then waits 60 frames.
 void em01_init(Entity *e) {
     u8 nextAction;
 
@@ -37,6 +41,7 @@ void em01_init(Entity *e) {
     e->action = nextAction;
 }
 
+// When the wait is over, picks a random direction and starts walking for 75 to 187 frames at speed 0xe0.
 void em01_wait(Entity *e) {
     u8 direction;
     u8 animState;
@@ -56,6 +61,8 @@ void em01_wait(Entity *e) {
     e->action = nextAction;
 }
 
+// Walks, every 16 frames turning by one direction step or not at all, and bounces off walls. Goes on to slow down when
+// the timer runs out.
 void em01_move(Entity *e) {
     UpdateAnimationSingleFrame(e);
     if (--e->timer != 0) {
@@ -93,6 +100,7 @@ void em01_slowdown(Entity *e) {
     dirSeqSet(e);
 }
 
+// Waits for the stop animation to end, then goes back to waiting for 60 frames.
 void em01_stop(Entity *e) {
     UpdateAnimationSingleFrame(e);
     if (e->frame == 0x80) {
@@ -101,6 +109,7 @@ void em01_stop(Entity *e) {
     }
 }
 
+// Switches to the animation of the facing side when the direction now points to another one.
 void dirSeqSet(Entity *e) {
     u8 animState = EmCharDir2(e->direction);
 

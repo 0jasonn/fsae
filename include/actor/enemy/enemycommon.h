@@ -1,7 +1,7 @@
 #ifndef ACTOR_ENEMY_ENEMYCOMMON_H
 #define ACTOR_ENEMY_ENEMYCOMMON_H
 
-// Declarations for the enemy init helpers of implementer B (0x020458f8 onwards).
+// Enemy init helpers (0x020458f8 onwards).
 
 #include "engine/functions.h"
 
@@ -15,7 +15,6 @@ extern const u16 *const enemyInitIndirect[];
 #include "engine/data_0212c540.h"
 
 // EmMagneMove (magnet-style move towards the players in range) is declared in engine/functions.h.
-
 
 // Data and helpers used by the enemy registration code
 extern const u8 emBossDropTable[];                 // boss drop table, 4 bytes per row
@@ -43,7 +42,7 @@ extern const u8 nativeInitListH[];
 extern const u8 nativeInitListI[];
 extern const u8 nativeInitListJ[];
 
-// Spawns a child actor of e at the given position offsets (dsd name ObjPosCopyOfs32)
+// Spawns a child actor of e at the given position offsets
 void ObjPosCopyOfs32(Entity *child, Entity *e, s32 a, s32 b);
 
 #endif

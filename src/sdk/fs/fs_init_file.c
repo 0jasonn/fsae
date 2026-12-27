@@ -3,6 +3,7 @@
 #include "sdk/fs/fs_file.h"
 #include "sdk/fs/fs_archive.h"
 
+// Clears a file handle before use.
 void FS_InitFile(FSFile *file) {
     u32 zero = 0;
     file->arc = (FSArchive *)zero;

@@ -49,6 +49,8 @@ u32 FSi_GetSpaceToCreateDirectoryEntries(const char *path, u32 clusterSize) {
 #pragma opt_propagation reset
 #pragma opt_loop_invariants reset
 
+// Returns TRUE if a file of size bytes and its directory entries fit in the free clusters, and takes that space off
+// resource.
 s32 FS_HasEnoughSpaceToCreateFile(FSArchiveResource *resource, const char *path, u32 size) {
     s32 result;
     u32 clusterSize;

@@ -2,6 +2,7 @@
 #include "sdk/card/card_task.h"
 #include "sdk/os/os_interrupts.h"
 
+// Body of the CARD thread: sleeps until a task is posted (flag 8), runs it, and repeats.
 void CARDi_OldTypeTaskThread(void *unused) {
     void *queue = 0;
     CardLock *work = &cardi_common;

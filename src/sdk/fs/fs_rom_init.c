@@ -11,6 +11,8 @@
 #include "sdk/card/card.h"
 #include "sdk/init/init_halt.h"
 
+// Registers the "rom" archive and mounts the card ROM file system on boot type 1, otherwise lets FSi_OverrideRomArchive
+// do it. Mounts an empty archive if neither did, and makes "rom:" the current directory.
 void FSi_InitRomArchive(u32 dmaNo) {
     FsCardHeaderTables *headerFat;
     FsCardHeaderTables *headerFnt;

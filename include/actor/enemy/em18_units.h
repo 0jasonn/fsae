@@ -7,10 +7,10 @@
 // gets in enemy/em18.cpp). Proposed name: em18_stateTable.
 extern const EntityFunc em18_actions[];
 
-// Type 0 handler of em18 (enemy/em18_3.cpp).
+// Type 0 handler of em18 (em18.cpp).
 void em18_type0(Entity *e);
 
-// Sets up the rock-on state of type 0 (enemy/type0rock.cpp). Not in functions.h yet.
+// Sets up the rock-on state of type 0 (em18.cpp).
 void type0rockonSet(Entity *e);
 
 // Hitbox table shared by em18 (defined by enemy/em05.h users as em06_hitbox).

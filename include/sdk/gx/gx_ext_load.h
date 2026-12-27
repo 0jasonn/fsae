@@ -1,7 +1,7 @@
 #ifndef WIP_GX_EXT_LOAD_H
 #define WIP_GX_EXT_LOAD_H
 
-// Kept for the parked GX_BeginLoadTex draft (scratch/agentC2/nonmatching); everything now lives in the owner headers.
+// Headers for loading extended palettes and textures.
 #include "types.h"
 #include "sdk/gx/gx_load.h"
 #include "sdk/gx/gx_vramcnt.h"

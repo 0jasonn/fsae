@@ -5,9 +5,7 @@
 #include "engine/entity.h"
 #include "engine/functions.h"
 
-
-// Returns 1 when the lift priority is set, 0 otherwise (declared as void in engine/functions.h; the reviewer
-// should change that prototype to int).
+// Returns 1 when the lift priority is set, 0 otherwise.
 int ObjLiftPrioCheck(Entity *e);
 
 #endif

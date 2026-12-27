@@ -1,5 +1,7 @@
 #include "sdk/card/card.h"
 
+// Returns the card ROM status (command 0xd6). Returns 0x20 without asking the card when bit 29 of the boot card ID is
+// clear.
 u32 CARDi_ReadRomStatusCore(void) {
     volatile u32 *flags = (volatile u32 *)0x02fffc00;
     volatile u32 *romControl;

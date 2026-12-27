@@ -3,9 +3,8 @@
 #include "actor/object/set3c.h"
 #include "engine/map_state.h"
 
-// Set3c actor (module set3c). Address -> name:
-//   0x0205caf0 Set3c (original name), 0x0205cb54 set3c_init, 0x0205cbec set3c_wait, 0x0205cc3c set3c_move
-//   0x0205ccf8 anacheck (original name anacheck(OBJ_WORK_*))
+// Actor set3c: an object that a hit sends rolling. Rolled into a set36 cell, or onto a hazard, it sets the area mask
+// bit of type2.
 
 // Actor fields (file-local overlay)
 typedef struct Vars_Set3c {
@@ -21,6 +20,7 @@ extern const s16 trigTable[];        // sine table, the cosine is 0x40 entries l
 extern const EntityFunc set3c_actions[]; // state table indexed by e->action
 extern const u8 set3c_hitbox[];     // hitbox of the set3c actor
 
+// Runs the handler of the current action; on a hazard tile sets the area mask bit of type2 instead (0xff: none).
 void Set3c(Entity *e) {
     if (HandleTileHazard(e)) {
         if (e->type2 == 0xff) {
@@ -32,6 +32,7 @@ void Set3c(Entity *e) {
     set3c_actions[e->action](e);
 }
 
+// Sets the hitbox and hit settings. With type 0xff it is there at once, otherwise it waits hidden for its type bits.
 void set3c_init(Entity *e) {
     Vars_Set3c *vars = VARS(Vars_Set3c, e);
 
@@ -53,6 +54,7 @@ void set3c_init(Entity *e) {
     vars->lastDirection = e->direction;
 }
 
+// Appears with smoke once all its type bits are set in the area mask.
 void set3c_wait(Entity *e) {
     Vars_Set3c *vars = VARS(Vars_Set3c, e);
 
@@ -65,6 +67,8 @@ void set3c_wait(Entity *e) {
     SKemuriSet(e);
 }
 
+// A contact sends it in the knockback direction at speed 0x400; it rolls for a random time, slows at the end and
+// bounces off walls, with a sound when it changes direction.
 void set3c_move(Entity *e) {
     Vars_Set3c *vars = VARS(Vars_Set3c, e);
 
@@ -94,11 +98,11 @@ void set3c_move(Entity *e) {
     UpdateAnimationSingleFrame(e);
 }
 
-// anacheck, 0x0205ccf8: looks at the map cell 0x10 sub-pixels ahead in the direction the actor is blocked by the wall
-// flags (first the 0xee00 flags, then the 0xee ones). If that cell is the 0x4000 kind it turns it into 0x4008, records the
-// actor's type2 in em12_typeMasks, removes the actor and returns 1.
 #define AHEAD_CELL(x, y) ((((u32)(((x) >> 16) - mapState.originX) >> 4)) | ((u32)(((y) >> 16) - mapState.originY) >> 4 << 6))
 
+// anacheck, 0x0205ccf8: looks at the map cell 8 pixels ahead on the sides where the wall flags block the actor (first
+// the 0xee00 flags, then the 0xee ones). If that cell is of kind 0x4000 it turns it into 0x4008, sets the area mask bit
+// of type2 (not 0xff), removes the actor and returns 1.
 #pragma opt_common_subs off
 #pragma optimization_level 2
 int anacheck(Entity *e) {

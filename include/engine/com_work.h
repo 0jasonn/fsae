@@ -49,7 +49,7 @@ typedef struct ComPacket {
 
 // Communication state block (comWork, 0x148 bytes; ComInitState clears all of it). ComRequest()/ComFinish() set the
 // request and its result, ComMain runs the handler of the request (comRequestFuncs) once per frame, and the handlers
-// step through phase. dsd also has the symbols data_0212c9b8 (+0x10, send), data_0212c9ec (+0x44, next), data_0212ca20
+// step through phase. symbols.txt also has data_0212c9b8 (+0x10, send), data_0212c9ec (+0x44, next), data_0212ca20
 // (+0x78, recv[0]) and data_0212ca44 (recv[0].bits) inside this block.
 typedef struct ComWork {
     /* 000 */ u8 request;     // request code, set by ComRequest and ComFinish; index into comRequestFuncs in ComMain

@@ -1,7 +1,7 @@
 #ifndef ACTOR_ENEMY_DEMO_LOADER_H
 #define ACTOR_ENEMY_DEMO_LOADER_H
 
-// Declarations for the demo and staff roll loaders (YouseiDemoLoad, StaffrollLoad) of implementer B.
+// Loaders of the fairy demo and of the staff roll (YouseiDemoLoad, StaffrollLoad).
 // Linkage follows the symbol names in config/eur/arm9/symbols.txt: plain names are extern "C", mangled ones are C++.
 
 #include "engine/functions.h"
@@ -26,7 +26,7 @@ void MultiRoomSet(void);                                  // original MultiRoomS
 
 extern FRAME_INFO_ staffrollFrameInfo;                   // ROM frame record used by StaffrollLoad (staffrollFrameInfo)
 extern FRAME_INFO_ *youseiFrameTable[];                  // frame record table indexed by gameState.unk_01 (youseiFrameTable)
-extern const u32 *areaInfoTables[];                        // info table, one row pointer per area (see src/engine/info.cpp)
+extern const u32 *areaInfoTables[];                        // info table, one row pointer per area 
 #include "engine/vblank_request.h"
 
 #endif

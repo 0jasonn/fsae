@@ -2,9 +2,7 @@
 #include "global.h"
 #include "actor/object/set24.h"
 
-// Set24 actor (module set24). Address -> name:
-//   0x020664c8 Set24 (dispatcher, was Set24)
-//   0x020664e4 set24_init, 0x0206652c set24_move
+// Actor set24: throws another entity (contactedEntity) through the air until it lands.
 
 // Dispatcher: runs the handler for the current action.
 void Set24(Entity *e) {
@@ -21,7 +19,8 @@ void set24_init(Entity *e) {
     e->timer = 10;
 }
 
-// Moves for the timer, then falls. Copies the position to the linked entity, which is removed once it lands.
+// Flies sideways for the timer, then only falls; contactedEntity follows. On landing, puts that entity in draw list 3
+// and removes this actor.
 void set24_move(Entity *e) {
     if (e->timer != 0) {
         MoveDir(e);

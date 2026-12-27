@@ -3,10 +3,10 @@
 #include "engine/player.h"
 #include "actor/object/set33_actions.h"
 
-// set33_lift.cpp: 0x0206a7b8 .. 0x0206ab6c, 4 functions. Address -> name:
-//   0x0206a7b8 set33_liftup, 0x0206a830 set33_lift, 0x0206a8e4 set33_throw, 0x0206a964 breakset
+// Actor set33, the states of the lifted block: moving up, being thrown, flying and breaking apart.
 
-// set33_liftup, 0x0206a7b8
+// set33_liftup, 0x0206a7b8: moves up for subtimer frames, then jumps to the saved landing point and spawns a set-15
+// object (type + 8) there.
 void set33_liftup(Entity *e) {
     Vars_Set33 *v = VARS(Vars_Set33, e);
     Entity *found;
@@ -26,9 +26,6 @@ void set33_liftup(Entity *e) {
     }
     ObjPosCopy(e, found);
 }
-
-// Set33 actor (module set33). Address -> name:
-//   0x0206a830 set33_lift (original name)
 
 // Throws the lifted platform: flags the riders selected by the timer bits and launches the actor upwards.
 void set33_lift(Entity *e) {
@@ -55,9 +52,7 @@ void set33_lift(Entity *e) {
     EnqueueSFX(0xc);
 }
 
-// Actor fields of the Set33 family, file-local.
-
-// set33_throw, 0x0206a8e4
+// set33_throw, 0x0206a8e4: moves and falls; on landing hides the actor, breaks it apart and shakes the screen.
 void set33_throw(Entity *e) {
     u8 nextAction;
     ProcessMovement2(e);
@@ -81,6 +76,8 @@ extern const s8 set33_breakOffsets1[];
 extern const s8 set33_breakOffsets2[];
 extern const u16 set33_breakItemTypes[];
 
+// Spawns the break effects and sound for the size (type 0 to 2), then scatters 4 to 6 objects picked at random from
+// set33_breakItemTypes around it.
 void breakset(Entity *e) {
     Entity *spawn;
     const s8 *offsets;

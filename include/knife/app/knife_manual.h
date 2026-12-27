@@ -26,7 +26,7 @@ extern s32 mainMasterBrightness;
 
 s32 Knife_i_allocate(s32 a);
 
-// Menu_RunFromWrapper (src/game/menu_14.cpp, original signature in original_names.tsv)
+// Menu_RunFromWrapper (original signature in original_names.tsv)
 void Menu_RunFromWrapper(MenuWrapper *w);
 
 extern "C" {

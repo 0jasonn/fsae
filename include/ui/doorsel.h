@@ -3,7 +3,7 @@
 
 #include "types.h"
 
-// Original name ab_check() (C++ linkage); include/game/doorsel_4.h still declares it extern "C" and must drop that.
+// Original name ab_check() (C++ linkage).
 void ab_check(void);
 // doorsel_appear callee (original GetTablePlNum(short*, unsigned char), mangled _Z13GetTablePlNumPsh)
 s16 *GetTablePlNum(s16 *table, u8 index);

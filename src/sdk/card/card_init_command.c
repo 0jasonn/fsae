@@ -3,6 +3,7 @@
 #include "sdk/card/card_task.h"
 #include "sdk/mi/mi_memory.h"
 
+// Clears the 0x60-byte command area shared with the ARM7 and registers the CARD PXI receive function.
 void CARDi_InitCommand(void) {
     u8 *commandArea = CARDi_CommandArea;
     CardTaskWork *resource = (CardTaskWork *)&cardi_common;

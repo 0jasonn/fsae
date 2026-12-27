@@ -2,6 +2,8 @@
 #include "types.h"
 #include "sdk/fs/fs_rom.h"
 
+// Moves the position by *offset from the start (0), end (2) or current position, and stores the new position in
+// *offset. Returns 6 if it would leave the file.
 s32 FSi_ROMFAT_SeekFile(FSArchive *arc, FSFile *file, s32 *offset, s32 origin) {
     FSFileProperty *prop = file->prop;
     s32 position = *offset;

@@ -3,6 +3,7 @@
 #include "sdk/mi/mi_memory.h"
 #include "sdk/fs/fs_rom.h"
 
+// Points the file at a directory position and marks it as an open directory.
 s32 FSi_ROMFAT_SeekDirectory(FSArchive *arc, FSFile *file, u32 id, u32 position) {
     s32 result;
 
@@ -20,6 +21,8 @@ s32 FSi_ROMFAT_SeekDirectory(FSArchive *arc, FSFile *file, u32 id, u32 position)
     return result;
 }
 
+// Reads the next entry of the directory and fills info: name, attributes, id and file size (0x400 marks a file that
+// cannot be read).
 s32 FSi_ROMFAT_ReadDirectory(FSArchive *arc, FSFile *file, FsDirectoryEntryInfo *info) {
     u32 entryWords[2];
     FsTableReader reader;

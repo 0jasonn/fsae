@@ -3,6 +3,7 @@
 extern u8 cardDmaInterface[];
 extern u8 cardNDmaInterface[];
 
+// Returns the start/stop functions for DMA number mode (0 to 3, plus 0x10 for NDMA), or NULL for other numbers.
 void *CARDi_GetDmaInterface(u32 mode) {
     void *interface = NULL;
     u32 secondary;

@@ -3,9 +3,7 @@
 #include "sdk/gx/vram_group.h"
 #include "sdk/gx/gx_vramcnt.h"
 
-
-
-
+// Gives the VRAM banks in mask to the sub engine backgrounds; the banks it had go back to LCDC.
 void GX_SetBankForSubBG(s32 mask) {
     sVramState[GX_VRAM_LCDC] = (sVramState[GX_VRAM_LCDC] | sVramState[GX_VRAM_SUB_BG]) & ~mask;
     sVramState[GX_VRAM_SUB_BG] = mask;

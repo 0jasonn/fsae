@@ -5,8 +5,8 @@
 #include "actor/enemy/em0e_units.h"
 #include "actor/enemy/em0e.h"
 
-// Actor em0e (type 2 states, piyori, type 3 and the hippari check): type2_damage, type2_buttobi, type2_die,
-// em0e_type2_init, em0e_type2_move, type2_piyori, em0e_type3, type3_init, type3_move, hippariCheck.
+// Actor em0e, second part: the body (type 2) when hit, dazed and pulled, the middle piece (type 3) and the pulling
+// itself (hippariCheck; hippari = pull).
 
 // Hitbox pointers and the action tables of this actor (dsd names: em0e_template, em0e_type1_actions, ...)
 extern const u32 em0e_template[];
@@ -21,6 +21,8 @@ extern EntityFunc em0e_type3_actions[];
 extern s8 em0e_type3_moveOffsets[];
 extern u16 scrollArgs[3];
 
+// Damage handler of the body: losing health while walking knocks it down, dazed for up to 1200 frames. No knockback
+// while it is held or stretched.
 void type2_damage(Entity *e) {
     Vars_Em0e *vars;
 
@@ -48,6 +50,7 @@ void type2_damage(Entity *e) {
     GenericKnockback(e, em0e_type2_actions);
 }
 
+// Knockback of the body, keeping the two ends with it unless both are held.
 void type2_buttobi(Entity *e) {
     Vars_Em0e *vars;
     s32 y;
@@ -69,6 +72,7 @@ void type2_buttobi(Entity *e) {
     vars->partFlags = 0;
 }
 
+// Removes the ends, drops two random items and dies.
 void type2_die(Entity *e) {
     Entity *spawn;
 
@@ -88,6 +92,7 @@ void type2_die(Entity *e) {
     EmDie(e);
 }
 
+// Sets up picture, hitbox and the pull distance that breaks it (0x20).
 void em0e_type2_init(Entity *e) {
     e->spriteSettings.draw = 1;
     e->groundFxOffsetY = 6;
@@ -100,6 +105,7 @@ void em0e_type2_init(Entity *e) {
     InitAnimationForceUpdate(e, 0);
 }
 
+// Walks, taking a random direction every 30 frames. Just after getting up it first restores its hitbox and picture.
 void em0e_type2_move(Entity *e) {
     if (e->animationState == 2) {
         e->hitType = 0x18;
@@ -202,18 +208,19 @@ void type2_piyori(Entity *e) {
     }
 }
 
-// Hitbox pointers and the action tables of this actor (dsd names: em0e_template, em0e_type1_actions, ...)
-
+// Runs the handler of the current action of the middle piece.
 void em0e_type3(Entity *e) {
     em0e_type3_actions[e->action](e);
 }
 
+// Starts the middle piece hidden.
 void type3_init(Entity *e) {
     e->spriteSettings.draw = 0;
     e->action++;
     InitAnimationForceUpdate(e, 5);
 }
 
+// Follows the body, shifted in y by the stretch in timer; removes itself when the body has no health left.
 void type3_move(Entity *e) {
     Entity *parent = e->parent;
 

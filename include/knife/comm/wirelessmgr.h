@@ -29,7 +29,7 @@ extern "C" void Knife_Comm_WirelessManager_update_empty14(void *self);
 extern "C" void Knife_Comm_WirelessManager_update_empty15(void *self);
 extern "C" void Knife_Comm_WirelessManager_update_waitScan(void *self);
 
-// SDK and dsd-named functions called by the WirelessManager code (the names are the ROM symbols).
+// SDK and other functions the WirelessManager code calls.
 extern "C" void Knife_Comm_WirelessManager_callback_WM_EnableStep(void *result);  // WM_Enable callback
 extern "C" void Knife_Comm_WirelessManager_callback_WM_PowerOffStep(void *result);  // WM_PowerOff callback
 extern "C" void Knife_Comm_WirelessManager_callback_WM_StartScanEx(void *result);

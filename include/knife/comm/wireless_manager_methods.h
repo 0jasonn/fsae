@@ -22,7 +22,7 @@ void Knife_Comm_WirelessManager_callback_WM_Reset(void *result);
 
 // C++-linkage ROM function (mangled symbol _Z40Knife_Comm_WirelessManager_isCallPendingPv).
 
-// The functions implemented by agent C (all return BOOL, as the original does).
+// All return BOOL, as the original does.
 extern "C" {
 BOOL Knife_Comm_WirelessManager_turnOn(void *self, BOOL on);
 BOOL Knife_Comm_WirelessManager_turnOff(void *self);

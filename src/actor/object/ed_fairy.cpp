@@ -2,13 +2,12 @@
 #include "global.h"
 #include "actor/object/ed_fairy.h"
 
-// Ending fairy actor (module ed_fairy). Address -> name:
-//   0x0205f78c ed_fairy
-//   0x0205f7a8 ed_fairy_init
-//   0x0205f848 ed_fairy_NoOp (empty state handler)
+// Ending fairy actor (module ed_fairy). The fairy flutters with the states it shares with the opening fairy
+// (op_fairy.cpp).
 
 extern const EntityFunc ed_fairy_states[]; // state table indexed by e->action
 
+// Ending fairy: runs the handler of the current action.
 void ed_fairy(Entity *e) {
     ed_fairy_states[e->action](e);
 }
@@ -30,5 +29,6 @@ void ed_fairy_init(Entity *e) {
     InitAnimationForceUpdate(e, 0);
 }
 
+// Empty: type 4 of pot_typeHandlers has nothing to do.
 void ed_fairy_NoOp(Entity *e) {
 }

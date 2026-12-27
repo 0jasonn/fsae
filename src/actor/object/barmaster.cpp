@@ -1,10 +1,7 @@
 #include "engine/functions.h"
 #include "global.h"
 
-// Bar master and bar slave actors (module barmaster). Address -> name:
-//   0x0205bd60 barMaster (original name), dispatches on e->action through barMaster_actions
-//   0x0205bd7c barMaster_init, 0x0205bdc8 barMaster_wait, 0x0205be6c barMaster_move
-//   0x0205bee8 namelPosSync, 0x0205bf34 barSlave, 0x0205bfe8 slavePosSync
+// Bar master and bar slave actors (module barmaster): the pieces of the bar that slides out beside a name plate.
 
 extern const EntityFunc barMaster_actions[]; // barMaster_actions, indexed by e->action
 #include "engine/effect_state.h"
@@ -12,10 +9,12 @@ extern const EntityFunc barMaster_actions[]; // barMaster_actions, indexed by e-
 void namelPosSync(Entity *e);
 void slavePosSync(Entity *e);
 
+// Bar master, the first piece of the bar: runs the handler of the current action.
 void barMaster(Entity *e) {
     barMaster_actions[e->action](e);
 }
 
+// Sets up the piece (frame 0x11, draw list 3), still hidden, and places it by its name plate (parent).
 void barMaster_init(Entity *e) {
     e->action = 1;
     e->spriteSettings.oamPriority = 3;
@@ -26,6 +25,8 @@ void barMaster_init(Entity *e) {
     namelPosSync(e);
 }
 
+// Waits until the name plate sets subAction, then shows itself and creates the two bar pieces that follow it (barSlave,
+// set object 0x3b type 4).
 void barMaster_wait(Entity *e) {
     Entity *child;
     Entity *second;
@@ -52,6 +53,8 @@ void barMaster_wait(Entity *e) {
     }
 }
 
+// Slides the bar out by 8 pixels a frame up to 0x88. Hidden while panelState selects its slot (type2); removed once
+// panelPhase is 3.
 void barMaster_move(Entity *e) {
     if (e->subtimer < 0x88) {
         e->subtimer += 8;
@@ -64,6 +67,7 @@ void barMaster_move(Entity *e) {
     }
 }
 
+// Puts the first bar piece subtimer + 0x10 pixels right of its name plate and 0x14 below; without a plate, off screen.
 void namelPosSync(Entity *e) {
     if (e->parent == NULL) {
         e->y.HALF.HI = 0xd0;
@@ -74,6 +78,8 @@ void namelPosSync(Entity *e) {
     e->y.HALF.HI += 0x14;
 }
 
+// Following piece of the bar: sets itself up on the first frame, then follows the piece in front. Hidden and removed
+// like the first piece.
 void barSlave(Entity *e) {
     if (e->action == 0) {
         e->action = 1;
@@ -90,6 +96,8 @@ void barSlave(Entity *e) {
     }
 }
 
+// Places the piece 0x30 pixels left of the piece in front (parent), but no further left than 0x10 right of the name
+// plate (child).
 void slavePosSync(Entity *e) {
     if (e->parent == NULL || e->child == NULL) {
         e->y.HALF.HI = 0xd0;

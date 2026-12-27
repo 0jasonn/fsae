@@ -134,7 +134,7 @@ void Menu_SyncScrollRect(void *obj);
 void KnifeApp_MessageRequest(void *self, s32 index, void *tokenizer, void *analyzer, s32 flag);
 s32 WM_StartDataSharing(void *buf, u16 kind, u16 mask, u16 param, s32 flag);
 BOOL Knife_Message_KMsgFileReader_initialize(void *self, const void *data, u32 size);
-void func_020855bc(Entity *e); // dsd name (thumb label 0x020855bc), takes the player entity
+void func_020855bc(Entity *e); // GBA code, no original name; takes the player entity
 BOOL GameState_UpdatePhase(void); // plain symbol, 0x02049454, no arguments
 u8 ClearKeyCheck(void);
 s32 AddHeart(Entity *e, s32 amount);
@@ -155,7 +155,7 @@ void ClearNewStageUpdate(void);
 void func_02084228(Entity *e); // thumb label, no original name
 void func_02083f60(Entity *e, Entity *other); // thumb, no original name
 void func_02084200(Entity *e);
-// Callees used by the G files that engine/functions.h does not declare yet (plain symbols in symbols.txt).
+// Helpers with plain symbols
 void func_0208a240(Entity *e, u16 kind, u16 x, u16 y); // thumb label, no original name (torch lighting helper)
 int func_0208b668(Entity *e);
 u8 ObjGetDir2(Entity *e, Entity *target, s32 a, s32 b); // 0x0204fdfc, unmangled
@@ -630,10 +630,10 @@ int CalcRupeeDiff(u8 index);
 
 // Ranking screen (C++ linkage, original make_hyosyo() and ranking_hyosyo())
 void make_hyosyo(void);    // 0x020558c0
-void ranking_hyosyo(void); // 0x02055b20, not decompiled yet
+void ranking_hyosyo(void); // 0x02055b20
 
 void breakset(Entity *e);                               // breakset(OBJ_WORK_*), 0x0206a964
-int func_02083ed8(Entity *e, Entity *other);            // dsd name, C++ linkage, 0x02083ed8
+int func_02083ed8(Entity *e, Entity *other);            // GBA code, no original name
 void SetTileIndex(s32 tile, u16 cell, u16 layer);
 u8 GetCollisionDataRelativeToEntity(Entity *e, int dx, int dy);
 void func_020859a0(Entity *e, u8 a, u8 b);
@@ -650,7 +650,7 @@ u16 GetTileIndex(u16 cell, u16 layer);
 u16 GetActTileForCellKind(int kind);
 int HandleTileHazard(Entity *e);
 extern u8 taskSubStep; // counter inside the current taskStep, cleared when the task or the step changes
-// Data used by disp_A_button (the OAM buffer is objAffineSet, see include/game/scene_d.h)
+// Data used by disp_A_button (the OAM buffer is objAffineSet)
 extern u8 objAffineSet[];
 void CommFrameUpdate(void);
 extern u32 mdmaQueueWritePtr;

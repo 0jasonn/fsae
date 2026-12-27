@@ -22,7 +22,7 @@ typedef struct TpSample {
     u16 validity;
 } TpSample;
 
-// Calibration constants derived from TpCalibrateParam (TpWork.calibration; dsd names it tpCalibration).
+// Calibration constants derived from TpCalibrateParam (TpWork.calibration; symbol tpCalibration).
 typedef struct TpCalibration {
     s32 x0;       // 0x00
     s32 xDotSize; // 0x04

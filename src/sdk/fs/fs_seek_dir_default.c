@@ -5,6 +5,8 @@
 #include "sdk/fs/fs_command.h"
 #include "sdk/fs/fs_rom.h"
 
+// Default SeekDirectory command: reads the directory table entry and sets the open directory to the wanted position, or
+// to its first entry.
 s32 FSi_SeekDirDefault(FSFile *file) {
     FSArchive *arc;
     FSArchiveContext *context;

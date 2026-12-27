@@ -4,7 +4,7 @@
 #include "engine/functions.h"
 #include "actor/object/setcommon.h"
 
-// idoyukaSp actor tables (renamed in scratch/agentF/renames.txt).
+// idoyukaSp actor tables. (Provisional names.)
 extern const EntityFunc idoyukaSp_actions[]; // idoyukaSp_actions, indexed by e->action
 extern u16 idoyukaSp_list[];           // idoyukaSp_list, 8-byte entries (4 u16), indexed by e->timer
 
@@ -14,6 +14,5 @@ typedef struct Vars_IdoyukaSp {
     /* 60 */ u32 typeBits;
 } Vars_IdoyukaSp;
 #define VIDOYUKA(e) VARS(Vars_IdoyukaSp, e)
-
 
 #endif

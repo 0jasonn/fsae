@@ -6,17 +6,18 @@
 #include "actor/object/set1f.h"
 #include "actor/object/set21_2.h"
 
-// Set21 actor, dispatcher (module set21). Address -> name:
-//   0x02065a78 Set21 (state table set21_actions indexed by e->action)
-//   0x02065a94 set21_init
-//   0x02065c40 set21_move
+// Actor set21: an item lying on the map that the player who touches it swaps with the one they hold. With type2 not 0
+// it is the picture of the taken item, shown above that player for a short time.
 
 extern EntityFunc set21_actions[]; // state table indexed by e->action
 
+// Runs the handler of the current action.
 void Set21(Entity *e) {
     set21_actions[e->action](e);
 }
 
+// Sets up the picture above the player (type2 not 0, 60 frames) or the item on the map. Item 0x10 removes itself when a
+// player already holds it or another actor of it exists. Runs set21_move once.
 void set21_init(Entity *e) {
     Entity *other;
     u8 i;
@@ -71,6 +72,8 @@ void set21_init(Entity *e) {
     set21_move(e);
 }
 
+// The picture: counts its timer down, then sets the player's interactDelay and removes itself. The item: when a player
+// touches it, gives them this item, shows the get-item message and becomes the item they held before.
 void set21_move(Entity *e) {
     Entity *obj;
     u8 player;

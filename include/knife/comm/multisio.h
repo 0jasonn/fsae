@@ -95,7 +95,7 @@ extern "C" void MultiSioStop(void);
 #define REG_TM3CNT (*(volatile u32 *)0x0400010c)
 #define REG_IME (*(vu16 *)0x04000208)
 
-// Not in functions.h yet (plain symbol names in the original)
+// Plain symbol names in the original
 extern "C" int Knife_Comm_WirelessManager_getParentFlag(void *manager);
 extern "C" void Knife_Comm_setPlayerBit(int index, void *flags);
 extern "C" void Knife_Comm_removePlayerFromGroup(int index, void *flags);
@@ -105,7 +105,7 @@ extern "C" void MultiSioSendDataSet(void *a);
 extern "C" int Knife_Comm_WirelessManager_getFrameFlag(void *manager);
 extern "C" u32 Knife_Comm_GetPlayerNoByAID(int index, const void *info);
 int set5c_returnZero(void); // C++ symbol, always returns 0
-s8 subtask_getFlag(u32 index); // C++ symbol _Z15subtask_getFlagm, src/game/subtask_draw_2.cpp
+s8 subtask_getFlag(u32 index); // C++ symbol _Z15subtask_getFlagm, src/knife/subtask/subtask_draw.cpp
 
 // Timer control value snapshot taken by MultiSioMain
 typedef struct MultiSioRegSnapshot {
@@ -115,12 +115,10 @@ typedef struct MultiSioRegSnapshot {
 
 extern MultiSioFlags multiSioFlags; // multiSioFlags
 
-
 #include "engine/multisio_save.h"   // multiSioSelect
 
 // The packet passed to MultiSioSendDataSet is a ComPacket (engine/com_work.h).
 #include "engine/com_work.h"
 #include "knife/comm/wirelessmanager.h"
-
 
 #endif

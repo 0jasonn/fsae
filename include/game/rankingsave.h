@@ -1,7 +1,7 @@
 #ifndef GAME_RANKINGSAVE_H
 #define GAME_RANKINGSAVE_H
 
-// Implementer D: declarations shared by the D files that functions.h does not have yet (the reviewer moves them).
+// Functions the ranking, save and item files share.
 #include "engine/functions.h"
 #include "engine/entity.h"
 #include "engine/player.h"
@@ -21,7 +21,7 @@ void ranking_write_rupee(u16 *cells, u32 value, u8 digits, u16 palette);
 void calc_result(void);
 void ranking_player_set(void);
 
-// Data used by implementer D's files, typed where the D files need fields.
+// Data the ranking files use.
 #include "engine/map_state.h"
 
 #include "engine/display_state.h"
@@ -41,7 +41,6 @@ extern const EntityFunc set0c_actions[];
 #include "sdk/fs/fs_api.h"
 #include "sdk/fs/fs_path.h"
 #include "sdk/fs/fs_resource.h"
-
 
 // Save media (backup) layer, see src/game/backup*.cpp
 typedef struct SaveEepInfo {

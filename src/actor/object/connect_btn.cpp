@@ -2,8 +2,9 @@
 #include "global.h"
 #include "actor/object/object_handlers.h"
 
-// 0x0205a480 connect_btn (original name): connection button sprite at (0xe4, 0x58)
+// Connect screen actors (module connect): the button.
 
+// Button sprite of the connect screen: sets itself up at (0xe4, 0x58) on the first frame, then animates.
 void connect_btn(Entity *e) {
     if (e->action == 0) {
         e->action = 1;

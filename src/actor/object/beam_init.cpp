@@ -2,7 +2,7 @@
 #include "engine/player.h"
 #include "actor/object/beam.h"
 
-// Beam (module beam): beam_init, the sword beam a player shoots at full health.
+// Sword beam (module beam): setup of the beam a player shoots at full health.
 
 // Beam init: copies the owner's position, layer and facing, sets the beam's stats, hitbox and animation, then moves it
 // once with beam_move.

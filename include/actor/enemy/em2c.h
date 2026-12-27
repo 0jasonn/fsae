@@ -3,7 +3,7 @@
 
 #include "engine/player.h"
 
-// Event controller fields, see event_02033290.cpp
+// Event controller fields
 typedef struct Vars_Event {
     /* 00 */ u8 unk_00[0x7d];
     /* 7d */ u8 eventFlags;

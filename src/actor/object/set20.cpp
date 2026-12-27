@@ -2,9 +2,8 @@
 #include "global.h"
 #include "actor/object/set20.h"
 
-// Set20 actor (module set20). Address -> name:
-//   0x0206596c Set20 (dispatcher, was Set20)
-//   0x02065988 set20_init, 0x02065a28 set20_move
+// Actor set20: a short animated object that hurts what it touches. The hitbox follows the animation frame, and the
+// object is removed at the end of the animation.
 
 // Dispatcher: runs the handler for the current action.
 void Set20(Entity *e) {

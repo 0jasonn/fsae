@@ -1,4 +1,3 @@
-// ROUND 21 (T4): MATCHED. Registered-list loop: `FatfsRequest *volatile *link` (reloads *link in test, body and increment), node = *link read once in the body and used for compare/unlink/callback; declaration order irqState, waiter, plink, handled, link, node.
 #include "global.h"
 #include "types.h"
 #include "sdk/fatfs/fatfs.h"
@@ -8,6 +7,11 @@
 #include "sdk/os/os_interrupts.h"
 #include "sdk/os/os_thread.h"
 
+// The registered-list loop needs `FatfsRequest *volatile *link` (reloads *link in test, body and increment), node =
+// *link read once in the body, and the declaration order irqState, waiter, plink, handled, link, node.
+
+// Handles a finished request: stores the result in the waiting thread's entry, then calls the callback of a registered
+// buffer, or else queues it as pending and wakes the threads waiting for the shared buffer.
 #pragma optimization_level 2
 #pragma opt_common_subs off
 void FATFSi_NotifyRequestCompletion(FatfsRequest *request) {

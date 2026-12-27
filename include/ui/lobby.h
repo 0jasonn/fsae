@@ -2,8 +2,7 @@
 #define UI_LOBBY_H
 
 // Lobby of the multiplayer screens (wireless group, colour choice, dialogs). The lobby state is the block that the
-// pointer at +4 of lobbySavedVramSlot leads to (see exchange_savedata.cpp). Only the fields that the F round 16 files use
-// are named here.
+// pointer at +4 of lobbySavedVramSlot leads to.
 
 #include "types.h"
 #include "ui/widget/uiobject.h"
@@ -22,7 +21,7 @@ typedef struct S32Table4 {
     s32 v[4];
 } S32Table4;
 
-// Lobby state block (lobbyState points to it). Only the fields the F round 16 files use are named.
+// Lobby state block (lobbyState points to it).
 typedef struct LobbyState {
     s8 colorOwner[4];         // 0x00: per colour slot: the player that took it (0 is free)
     s8 confirmed[4];          // 0x04: per colour slot: confirmation of the colour

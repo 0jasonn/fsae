@@ -2,9 +2,10 @@
 #include "global.h"
 #include "actor/object/set40.h"
 
-// Set40 family (module set40), 0x0206bce4 .. 0x0206bec4.
-// Address -> name: 0x0206bce4 Set40, 0x0206bd70 set40_init
+// Actor set40: a handle that players can pull, made of three objects: the handle (mode 0), a part that uses the lift
+// tables (mode 1) and the base, nemoto (mode 2).
 
+// Runs the part picked by mode. The main part also writes its value to set40Slots; the base only needs its init.
 void Set40(Entity *e) {
     Vars_Set40 *v = VARS(Vars_Set40, e);
 
@@ -72,9 +73,7 @@ void set40_init(Entity *e) {
     InitAnimationForceUpdate(e, e->type);
 }
 
-// Set40 family (module set40), 0x0206bec4 .. 0x0206bf28.
-// Address -> name: 0x0206bec4 set40_move, 0x0206befc set40_lift
-
+// Can be grabbed; while value is not 0 it also moves toward the direction of its type and updates the base distance.
 void set40_move(Entity *e) {
     RegisterCarryEntity(e);
     if (VARS(Vars_Set40, e)->value == 0) {
@@ -85,6 +84,7 @@ void set40_move(Entity *e) {
     nemoto_setdist(e);
 }
 
+// Checks for pulling, then runs the carry step for subAction - 5.
 void set40_lift(Entity *e) {
     ObjHippariCheck(e);
     set40LiftTable[e->subAction - 5](e);

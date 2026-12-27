@@ -101,7 +101,7 @@ public:
 
 extern "C" {
 void Knife_File_List_dtor_List_08c868(Knife::File::List *self);
-// TwlSDK and engine calls used by the Knife file loader (dsd names where the library name is not known)
+// TwlSDK and engine functions the Knife file loader calls
 // OS_CreateThread, OS_WakeupThreadDirect, OS_ExitThread, OS_YieldThread: sdk/os/os_thread.h.
 void Stub_EmptyC(void);
 Knife::File::Entity *Knife_File_Entity_ctor(Knife::File::Entity *self, const char *name);

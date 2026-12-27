@@ -2,6 +2,7 @@
 #include "types.h"
 #include "sdk/fs/fs_file.h"
 
+// Moves a directory handle to the start of the directory with id entryId.
 s32 FSi_SeekDirDirect(FSFile *file, u32 entryId) {
     file->command.b.half.lo = entryId;
     file->command.a.arc = file->arc;

@@ -4,18 +4,15 @@
 #include "game/frame_load.h"
 #include "actor/object/nemoto_3.h"
 
-// set44.cpp: 0x0206cf74 .. 0x0206d3fc, 7 functions. Address -> name:
-//   0x0206cf74 Set44, 0x0206cf90 set44_init, 0x0206d060 set44_wait, 0x0206d154 set44_move, 0x0206d2e0 set44_reset,
-//   0x0206d350 nemoto_writecell, 0x0206d3d0 nemoto_rewritecell
+// Actor set44: a block on one map cell that slides one step when its cell is set to a direction kind. It goes back if
+// the new place is taken. The file also holds the cell helpers nemoto_writecell and nemoto_rewritecell.
 
-// Set44 family (module set44), 0x0206cf74 .. 0x0206d350.
-// Address -> name: 0x0206cf74 Set44, 0x0206cf90 set44_init, 0x0206d060 set44_wait,
-// 0x0206d154 set44_move, 0x0206d2e0 set44_reset
-
+// Runs the handler of the current action.
 void Set44(Entity *e) {
     set44Table[e->action](e);
 }
 
+// Removes itself for the player counts that type2 excludes, else puts the block on its cell and loads its graphics.
 void set44_init(Entity *e) {
     if (e->type2 & flagBits[gameState.playerCount - 1]) {
         PutObjWork(e);
@@ -34,6 +31,8 @@ void set44_init(Entity *e) {
     }
 }
 
+// Waits for its cell to change from 0x4009: kinds 0x400a to 0x400d start a 32-frame slide in that direction, any other
+// kind destroys the block.
 void set44_wait(Entity *e) {
     Vars_NemotoCell *v = VARS(Vars_NemotoCell, e);
     int cellResult;
@@ -68,6 +67,8 @@ void set44_wait(Entity *e) {
     PutObjWork(e);
 }
 
+// Slides and hits the players in its way. At the end of the step it settles there if the place is free, else it is
+// moved back and blinks (set44_reset).
 void set44_move(Entity *e) {
     Vars_NemotoCell *v = VARS(Vars_NemotoCell, e);
     int hitMask;
@@ -119,6 +120,7 @@ void set44_move(Entity *e) {
     }
 }
 
+// Blinks until the timer ends, then shows the block and marks its cell 0x4009 again.
 void set44_reset(Entity *e) {
     Vars_NemotoCell *v = VARS(Vars_NemotoCell, e);
 
@@ -132,9 +134,7 @@ void set44_reset(Entity *e) {
     SetTileIndex(0x4009, v->cell, e->layer);
 }
 
-// nemoto family (module nemoto), 0x0206d350 .. 0x0206d3fc.
-// Address -> name: 0x0206d350 nemoto_writecell, 0x0206d3d0 nemoto_rewritecell
-
+// Saves the tile and collision of the cell under the actor, then marks it (tile 0x4009, collision 0xf).
 void nemoto_writecell(Entity *e) {
     Vars_NemotoCell *v = VARS(Vars_NemotoCell, e);
 
@@ -145,6 +145,7 @@ void nemoto_writecell(Entity *e) {
     SetCollisionData(0xf, v->cell, e->layer);
 }
 
+// Puts the saved tile and collision of the cell back.
 void nemoto_rewritecell(Entity *e) {
     Vars_NemotoCell *v = VARS(Vars_NemotoCell, e);
 

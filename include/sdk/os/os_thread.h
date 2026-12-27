@@ -45,7 +45,7 @@ typedef struct OsThread {
 
 // Scheduler block osThreadState (provisional name, 0x2c bytes). +0x1c..+0x2b is the thread system state OSi_ThreadInfo
 // (OsThreadInfo below; its current-thread word is OSi_CurrentThread): code that loads that address on its own uses
-// OSi_ThreadInfo, code that reaches it from the osThreadState base uses the fields here. dsd also names +0x0c
+// OSi_ThreadInfo, code that reaches it from the osThreadState base uses the fields here. symbols.txt also names +0x0c
 // OSi_IsThreadInitialized.
 typedef struct OsSchedBlock {
     /* 00 */ void (*switchCallback)(OsThread *from, OsThread *to);
@@ -62,7 +62,7 @@ typedef struct OsSchedBlock {
     /* 28 */ void (*threadSwitchCallback)(OsThread *from, OsThread *to);
 } OsSchedBlock;
 
-// Thread system state at OSi_ThreadInfo (0x10 bytes, = osThreadState + 0x1c; dsd names the current-thread word
+// Thread system state at OSi_ThreadInfo (0x10 bytes, = osThreadState + 0x1c; symbols.txt names the current-thread word
 // OSi_CurrentThread).
 typedef struct OsThreadInfo {
     u16 needReschedule;                                       // 0x00: set when a switch was asked for while blocked
@@ -77,7 +77,7 @@ extern u32 OSi_IsThreadInitialized; // initialized, exposed by its original link
 extern OsThreadInfo OSi_ThreadInfo;
 extern OsThread OSi_IdleThread;          // idle thread record
 extern OsThread OSi_LauncherThread;          // main thread record
-extern OsThread *OSi_CurrentThread;         // running thread word (dsd alias of osThreadState.current)
+extern OsThread *OSi_CurrentThread;         // running thread word (alias of osThreadState.current)
 
 #ifdef __cplusplus
 extern "C" {

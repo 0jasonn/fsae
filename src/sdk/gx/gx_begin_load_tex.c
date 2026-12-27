@@ -2,6 +2,7 @@
 #include "sdk/gx/gx_load.h"
 #include "sdk/gx/vrambank_api.h"
 
+// Takes the texture banks away from the 3D engine and records their addresses for GX_LoadTex.
 void GX_BeginLoadTex(void) {
     s32 banks = GX_ResetBankForTex();
     GXi_TexState.texBanks = banks;

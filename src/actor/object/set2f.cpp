@@ -4,17 +4,14 @@
 #include "actor/object/object_handlers.h"
 #include "engine/em12_type_masks.h"
 
-// Set2f actor (module set2f). Address -> name:
-//   0x0205aed8 Set2f (original name)
-//   0x0205af04 set2f_init (original name)
-//   0x0205afac set2f_move (original name)
-//   0x0205b024 rewlever (original name)
+// Actor set2f: a lever that flips the area mask bit of its type when something touches it.
 
 extern const EntityFunc set2f_actions[]; // set2f_actions, indexed by e->action
 extern const u32 flagBits[];             // flagBits, indexed by e->type
 
 void rewlever(Entity *e);
 
+// Allows a new flip once the iframes are over, then runs the handler of the current action.
 void Set2f(Entity *e) {
     if (e->iframes == 0) {
         VARS(Vars_Set2f, e)->triggered = 0;
@@ -22,6 +19,8 @@ void Set2f(Entity *e) {
     set2f_actions[e->action](e);
 }
 
+// Sets the hitbox, takes the lever position from the area mask bit (or sets the bit when type2 says it starts on) and
+// draws it.
 void set2f_init(Entity *e) {
     e->action++;
     e->statusFlags = 0x89;
@@ -41,6 +40,7 @@ void set2f_init(Entity *e) {
     rewlever(e);
 }
 
+// On a new contact flips the lever and its area mask bit, redraws it and plays a sound.
 void set2f_move(Entity *e) {
     if ((e->contactFlags & 0x80) == 0) {
         return;
@@ -56,6 +56,7 @@ void set2f_move(Entity *e) {
     SoundReqClipped(e, 0x17);
 }
 
+// Writes the map cell of the lever as on (0x14d) or off (0x14c), by type2.
 void rewlever(Entity *e) {
     if (e->type2 != 0) {
         RewCell(0x14d, ((e->x.HALF.HI - mapState.originX) >> 4) | (((e->y.HALF.HI - mapState.originY) >> 4) << 6), e->layer);

@@ -6,13 +6,10 @@
 #include "actor/object/set43_actions.h"
 #include "actor/object/object_handlers.h"
 
-// set43.cpp: 0x0206c894 .. 0x0206cb84, 6 functions. Address -> name:
-//   0x0206c894 Set43, 0x0206c8b0 set43_init, 0x0206ca20 set43_wait, 0x0206ca4c set43_kasoku, 0x0206cac8 set43_move,
-//   0x0206cb1c set43_gensoku
+// Actor set43: a wind source that pushes players. It can wait for switch bits, speeds its animation up, blows and slows
+// down again.
 
-// Set43 family (module set43), 0x0206c894 .. 0x0206c8b0 (set43_init, 0x0206c8b0, is not attempted yet).
-// Address -> name: 0x0206c894 Set43
-
+// Runs the handler of the current action.
 void Set43(Entity *e) {
     set43Table[e->action](e);
 }
@@ -61,9 +58,7 @@ void set43_init(Entity *e) {
     }
 }
 
-// Set43 family (module set43), 0x0206ca20 .. 0x0206ca4c.
-// Address -> name: 0x0206ca20 set43_wait
-
+// Waits for its switch (switchcheck), then starts blowing; with flag it stays on for good.
 void set43_wait(Entity *e) {
     if (switchcheck(e) != 0) {
         e->action = 2;
@@ -97,9 +92,7 @@ void set43_kasoku(Entity *e) {
     UpdateAnimationSingleFrame(e);
 }
 
-// Set43 family (module set43), 0x0206cac8 .. 0x0206cb1c.
-// Address -> name: 0x0206cac8 set43_move
-
+// While blowing: spawns a wind effect every 64 frames and pushes players. Slows down when the switch turns off.
 void set43_move(Entity *e) {
     if ((frameCounter.frame & 0x3f) == 0) {
         setwind(e);
@@ -113,8 +106,7 @@ void set43_move(Entity *e) {
     UpdateAnimationSingleFrame(e);
 }
 
-// 0x0206cb1c set43_gensoku (original name): counts the animation steps down every 16 frames, then returns to action 1.
-
+// Steps the animation back down every 16 frames (gensoku: slowing down), then returns to action 1.
 void set43_gensoku(Entity *e) {
     if (--e->timer == 0) {
         e->timer = 0x10;

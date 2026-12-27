@@ -7,6 +7,7 @@
 #include "sdk/os/os_thread.h"
 #include "sdk/card/card.h"
 
+// Cancels the queued commands (result 3), sends the unmount command and marks the archive unmounted; returns 1.
 s32 FS_UnmountArchive(FSArchive *arc) {
     FSFile file;
     u32 irqState;
@@ -37,6 +38,8 @@ s32 FS_UnmountArchive(FSArchive *arc) {
     return 1;
 }
 
+// Stops the archive from starting commands, waiting for a running one to end. Returns FALSE if it was already
+// suspended.
 s32 FS_SuspendArchive(FSArchive *arc) {
     u32 irqState;
     u32 irqState2;
@@ -65,6 +68,7 @@ s32 FS_SuspendArchive(FSArchive *arc) {
     return result;
 }
 
+// Clears the suspended state and restarts the queue. Returns TRUE if the archive was not suspended.
 s32 FS_ResumeArchive(FSArchive *arc) {
     u32 irqState;
     s32 result;
@@ -88,6 +92,8 @@ s32 FS_ResumeArchive(FSArchive *arc) {
     return result;
 }
 
+// Called when an asynchronous operation of the archive ends: wakes a blocked caller with result, or completes the
+// command and starts the next one.
 void FS_NotifyArchiveAsyncEnd(FSArchive *arc, s32 result) {
     FSFile *file;
     FSFile *next;
@@ -109,6 +115,8 @@ void FS_NotifyArchiveAsyncEnd(FSArchive *arc, s32 result) {
     }
 }
 
+// Waits until the file's command is finished, running it on this thread if it has not been started. Returns TRUE if it
+// had no error.
 s32 FS_WaitAsync(FSFile *file) {
     s32 blocking;
     u32 irqState;

@@ -5,8 +5,8 @@
 #include "actor/object/set30_2.h"
 #include "game/frame_load.h"
 
-// set30.cpp: 0x02068dd0 .. 0x020690a0, 4 functions. Address -> name:
-//   0x02068dd0 Set30, 0x02068e18 set30_init, 0x02068f58 set30_wait, 0x02069030 set30_move
+// Actor set30: a switch that needs type2 + 2 players at once (counted by motiagecheck) to set the area mask bit of its
+// type.
 
 extern EntityFunc set30StateTable[];
 

@@ -6,6 +6,7 @@
 #include "sdk/fs/fs_rom.h"
 #include "sdk/std/std_string.h"
 
+// Deletes a directory with all its files and subdirectories; returns 1 on success.
 s32 FS_DeleteDirectoryAuto(const char *path) {
     char buffer[0x118];
     FSFile directory;

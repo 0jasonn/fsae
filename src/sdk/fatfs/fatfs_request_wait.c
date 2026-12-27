@@ -8,6 +8,8 @@
 #include "sdk/os/os_thread.h"
 #include "sdk/bios/bios_call.h"
 
+// Waits until request is in the pending (finished) list and removes it. Polls the PXI receive handler in IRQ mode,
+// otherwise sleeps.
 #pragma optimization_level 2
 void FATFSi_WaitForRequest(FatfsRequest *request) {
     s32 waiting;

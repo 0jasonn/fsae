@@ -1,7 +1,7 @@
 #ifndef GAME_MULTIPLAY_H
 #define GAME_MULTIPLAY_H
 
-// Declarations for the multiplay, makemap and game00 units of implementer B (0x02047454 to 0x02047e34).
+// Multiplayer game flow, map set-up and the game00 screens (0x02047454 to 0x02047e34).
 
 #include "engine/functions.h"
 #include "engine/player.h"
@@ -55,7 +55,6 @@ extern u8 makemapState;                    // makemap state byte
 // Task tables indexed by a state byte (rodata)
 extern void (*const multiplayMakemapTable[])(void);   // multiplayMakemapTable
 extern void (*const game00TaskTable[])(void);         // game00TaskTable
-
 
 void FloorInit(void);  // C++ linkage (original_names.tsv)
 

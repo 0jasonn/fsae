@@ -7,9 +7,9 @@
 int check_flag(unsigned long mask, unsigned char start, unsigned char count);
 int check_next(unsigned long mask, unsigned char start, unsigned char count);
 
-// Action dispatch tables of the parasw actors (parasw01_actions / parasw02_actions, renamed in scratch/agentF/renames.txt).
+// Action dispatch tables of the parasw actors (parasw01_actions, parasw02_actions). (Provisional names.)
 extern const EntityFunc parasw01_actions[];
 extern const EntityFunc parasw02_actions[];
-extern const EntityFunc parasw_typeActions[]; // indexed by e->type (parasw_typeActions, renamed in scratch/agentF/renames.txt)
+extern const EntityFunc parasw_typeActions[]; // indexed by e->type
 
 #endif

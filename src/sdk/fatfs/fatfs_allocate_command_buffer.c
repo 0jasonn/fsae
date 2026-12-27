@@ -4,6 +4,8 @@
 #include "sdk/os/os_interrupts.h"
 #pragma optimization_level 2
 
+// Returns a request buffer for command: the one this thread registered for an asynchronous call (flags 2), otherwise
+// the shared buffer after locking its mutex. Also notes it in the thread's waiter entry.
 FatfsRequest *FATFSi_AllocateCommandBuffer(u32 command) {
     FatfsWaiter *waiter;
     u32 irqState;

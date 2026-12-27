@@ -5,7 +5,7 @@
 #include "engine/player.h"
 #include "game/cockpitdata.h"
 
-// Boss actor fields used by src/enemy/em09.c and its siblings. File-local overlay, not shared.
+// Boss actor fields (overlay used by em09.cpp and em10.cpp).
 typedef struct Vars_BossDying {
     /* 00 */ u8 unk_00[0x70];
     /* 70 */ u8 dying; // nonzero once the boss has started its death sequence

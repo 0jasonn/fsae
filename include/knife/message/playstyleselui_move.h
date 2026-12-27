@@ -1,7 +1,7 @@
 #ifndef KNIFE_MESSAGE_PLAYSTYLESELUI_MOVE_H
 #define KNIFE_MESSAGE_PLAYSTYLESELUI_MOVE_H
 
-// playStyleSelUIView move functions (0x020aad08 to 0x020ab098, src/wip/E/playstyleselui_move.cpp). Each one sets the
+// playStyleSelUIView move functions (0x020aad08 to 0x020ab098). Each one sets the
 // durationFP and start position of the five UIObjects of the play style list (playStyleSel_row0Object0, playStyleSel_row0Object1,
 // playStyleSel_row1Object0, playStyleSel_row1Object1 and fileSelListPanel, stride 0x58 inside the file select controller block fileSelCtrl)
 // and starts their move with UIObject_movePos.

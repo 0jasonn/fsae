@@ -2,6 +2,7 @@
 #include "types.h"
 #include "sdk/fs/fs_archive.h"
 
+// Sets the archive's command hook and the mask of commands it handles; a NULL hook or an empty mask clears both.
 void FS_SetArchiveProc(FSArchive *arc, void *proc, u32 flags) {
     if (flags == 0) {
         proc = NULL;

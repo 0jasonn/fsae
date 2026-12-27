@@ -3,6 +3,7 @@
 #include "sdk/mi/mi_memory.h"
 #include "sdk/fs/fs_rom.h"
 
+// Looks up path from directory baseId and stores the directory id or file id in *resultId; returns the command result.
 s32 FSi_ROMFAT_FindPath(FSArchive *arc, u32 baseId, const char *path, u32 *resultId, s32 wantDirectory) {
     s32 result;
     FSFile file;

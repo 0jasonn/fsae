@@ -6,6 +6,8 @@
 #include "sdk/os/os_interrupts.h"
 #pragma optimization_level 2
 
+// Sets up the request mutex, queue and two command buffers, waits for the ARM7 side of PXI tag 0x14 and registers the
+// reply callback.
 void FATFSi_InitRequest(void) {
     OS_InitMutex(&FATFSi_Work.mutex);
     FATFSi_Work.wakeQueue.head = FATFSi_Work.wakeQueue.tail = NULL;

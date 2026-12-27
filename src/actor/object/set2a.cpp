@@ -2,19 +2,16 @@
 #include "global.h"
 #include "actor/object/object_handlers.h"
 
-// Set2a actor (module set2a). Address -> name:
-//   0x0205a4ec Set2a (original name)
-//   0x0205a508 set2a_init
-//   0x0205a560 set2a_move (original name)
+// Actor set2a: an animation that starts with a sound; type 1 removes itself after a short time.
 
 extern const EntityFunc set2a_actions[]; // set2a_actions, indexed by e->action
 
+// Runs the handler of the current action.
 void Set2a(Entity *e) {
     set2a_actions[e->action](e);
 }
 
-// 0x0205a508 set2a_init (original name)
-
+// Shows the animation and plays sound 0x2a; type 1 starts 8 pixels higher and lives for 0x28 frames.
 void set2a_init(Entity *e) {
     e->action++;
     e->spriteSettings.draw = 1;
@@ -27,6 +24,7 @@ void set2a_init(Entity *e) {
     EnqueueSFX(0x2a);
 }
 
+// Animates; type 1 is removed when its timer runs out.
 void set2a_move(Entity *e) {
     u8 timer;
     UpdateAnimationSingleFrame(e);

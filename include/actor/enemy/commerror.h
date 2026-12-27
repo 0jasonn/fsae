@@ -1,8 +1,7 @@
 #ifndef ACTOR_ENEMY_COMMERROR_H
 #define ACTOR_ENEMY_COMMERROR_H
 
-// Declarations for the commerror unit (src/knife/comm/commerror.cpp). Not in engine/functions.h yet.
-// CommErrorCheck returns 1 when the check passes; game/comm.h declares it void, which the reviewer should fix.
+// Communication error check (src/knife/comm/commerror.cpp).
 #include "engine/functions.h"
 #include "knife/comm/comm.h"
 

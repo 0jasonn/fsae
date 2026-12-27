@@ -1,14 +1,12 @@
 #ifndef GAME_ENDING_H
 #define GAME_ENDING_H
 
-// Declarations for the ending, finale and demo functions of implementer B (0x020443a0 to 0x02048264).
-// Functions missing from engine/functions.h use the original signatures from config/eur/original_names.tsv
-// where listed, or the parameters the call sites pass.
+// Ending, finale and demo functions (0x020443a0 to 0x02048264). Functions without an entry in
+// config/eur/original_names.tsv have the parameters that their callers pass.
 
 #include "engine/entity.h"
 #include "engine/functions.h"
 #include "engine/player.h"
-
 
 #include "engine/scene_slot.h"
 
@@ -31,7 +29,7 @@ extern VoidFunc const finaleDemoTable[];
 extern VoidFunc const endingRescueTable[];
 extern u16 playerKeysPrev[4];
 
-// Functions called from this range that are not in engine/functions.h
+// Functions of other units that the ending calls
 void ComRequest(u8 a);
 void selectEndingLink(void);
 void ending_link_init(void);

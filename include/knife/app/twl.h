@@ -1,8 +1,7 @@
 #ifndef KNIFE_APP_TWL_H
 #define KNIFE_APP_TWL_H
 
-// Declarations used by the TWL boot code (twlInit and knifeExitCallback) that are not in
-// engine/functions.h yet. The reviewer moves the shared ones there.
+// TWL boot code (twlInit and knifeExitCallback).
 //
 // twlInit is the last of the TWL boot functions (twlInitVRAM, twlInitAgb, twlInitSubDisplay live
 // in src/knife/app/twl.cpp). It turns the display off, resets the display and touch-panel control
@@ -30,8 +29,7 @@ inline TwlState &GetTwlState(void) {
 }
 extern u32 data_02171e2c;   // 16-byte exit-callback object at twlState + 0xc
 
-
-// Calls made by twlInit / knifeExitCallback (TwlSDK or dsd names, C linkage).
+// Functions twlInit and knifeExitCallback use (C linkage).
 extern "C" {
 void twlInit(void);                 // plain (unmangled) symbol in symbols.txt
 void func_0218a804(void *exitInfo);  // target outside the ARM9 image (module:none in relocs.txt)

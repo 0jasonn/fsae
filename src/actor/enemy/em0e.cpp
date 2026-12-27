@@ -6,9 +6,9 @@
 #include "engine/player.h"
 #include "actor/enemy/em0e.h"
 
-// Actor em0e (types 0 to 2 up to the type 2 normal state): Em0e, em0e_type0, em0e_type0_init, em0e_type0_nop,
-// type0_motiage, motiage0_move, em0e_type0_actionDec, em0e_type1, em0e_type1_init, em0e_type1_nop, type1_motiage,
-// motiage1_move, em0e_type2_actionDec, em0e_type2, type2_normal.
+// Actor em0e, first part: an enemy that players grab at its two ends and pull apart. It is made of four objects: the
+// left end (type 0), the right end (type 1), the body (type 2) and the stretching middle (type 3). Here are the two
+// ends and the per-frame code of the body.
 
 // Main of em0e: runs the handler of the entity's type.
 void Em0e(Entity *e) {
@@ -20,7 +20,6 @@ void em0e_type0(Entity *e) {
     em0e_type0Actions[e->action](e);
 }
 
-// Hitbox pointers and the action tables of this actor (dsd names: em0e_template, em0e_type1_actions, ...)
 extern u32 em0e_template[];
 extern EntityFunc em0e_type0_motiageStates[];
 extern EntityFunc em0e_type1_actions[];
@@ -29,6 +28,8 @@ extern EntityFunc em0e_type2_normalActions[];
 extern EntityFunc em0e_type2_actions[];
 extern u8 em0e_dieSpawnTypes[];
 
+// Builds the group: this object stays as the invisible left end, and new objects are made for the right end, the body
+// and the middle.
 void em0e_type0_init(Entity *e) {
     Entity *motiage1;
     Entity *center;
@@ -77,9 +78,11 @@ void em0e_type0_init(Entity *e) {
     InitAnimationForceUpdate(e, 3);
 }
 
+// Empty: the left end does nothing until a player takes hold of it.
 void em0e_type0_nop(Entity *e) {
 }
 
+// Left end while a player holds it (motiage): runs the step, or the release step when the player no longer holds it.
 void type0_motiage(Entity *e) {
     ObjHippariCheck(e);
     if (playerWork[e->type2].heldObject == 0) {
@@ -88,6 +91,8 @@ void type0_motiage(Entity *e) {
     em0e_type0_motiageStates[e->subAction - 5](e);
 }
 
+// Notes in the body's partFlags which player holds the left end and whether that player is pulling. Turning up or down
+// lets go.
 void motiage0_move(Entity *e) {
     PlayerData *player = &playerWork[e->type2];
     Entity *playerEntity = player->entity;
@@ -110,14 +115,17 @@ void motiage0_move(Entity *e) {
     }
 }
 
+// Goes back one action once the left end is released.
 void em0e_type0_actionDec(Entity *e) {
     e->action--;
 }
 
+// Runs the handler of the current action of the right end.
 void em0e_type1(Entity *e) {
     em0e_type1_actions[e->action](e);
 }
 
+// Sets up the invisible right end with its hitbox.
 void em0e_type1_init(Entity *e) {
     e->spriteSettings.draw = 0;
     e->groundFxOffsetY = 0;
@@ -129,14 +137,17 @@ void em0e_type1_init(Entity *e) {
     InitAnimationForceUpdate(e, 4);
 }
 
+// Empty: the right end does nothing until a player takes hold of it.
 void em0e_type1_nop(Entity *e) {
 }
 
+// Right end while a player holds it: runs the step selected by subAction.
 void type1_motiage(Entity *e) {
     ObjHippariCheck(e);
     em0e_type1_motiageStates[e->subAction - 5](e);
 }
 
+// The same as motiage0_move for the right end, with the high four bits of partFlags.
 void motiage1_move(Entity *e) {
     PlayerData *player = &playerWork[e->type2];
     Entity *playerEntity = player->entity;
@@ -159,10 +170,13 @@ void motiage1_move(Entity *e) {
     }
 }
 
+// Goes back one action once the right end is released.
 void em0e_type2_actionDec(Entity *e) {
     e->action--;
 }
 
+// Per-frame update of the body: runs the handler for its condition. When func_020849c8 returns an object, func_02084ab8
+// handles it, and the two ends are removed once the body is no longer drawn.
 void em0e_type2(Entity *e) {
     Entity *other;
 
@@ -180,6 +194,8 @@ void em0e_type2(Entity *e) {
     em0e_type2_actions[GetNextFunction(e)](e);
 }
 
+// Normal condition of the body: runs its action, then puts both ends on its position unless both are held, and clears
+// partFlags for the next frame.
 void type2_normal(Entity *e) {
     Vars_Em0e *vars;
     s32 y;

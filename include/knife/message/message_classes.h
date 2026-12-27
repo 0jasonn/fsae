@@ -1,7 +1,7 @@
 #ifndef KNIFE_MESSAGE_MESSAGE_CLASSES_H
 #define KNIFE_MESSAGE_MESSAGE_CLASSES_H
 
-// Knife::Message classes used by the implementer E units (text renderer, text reader, selection dialog, pictogram).
+// Knife::Message classes: text renderer, text reader, selection dialog, pictogram.
 // Layouts follow the matched code; only the fields the functions use are named.
 
 #include "engine/functions.h"

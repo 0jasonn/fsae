@@ -6,6 +6,8 @@
 #include "sdk/fs/fs_rom.h"
 #include "sdk/mi/mi_memory.h"
 
+// Reads length bytes of the archive tables at the reader's offset, from memory if they are loaded, and advances the
+// offset. Returns the command result.
 s32 FSi_ReadTable(FsTableReader *reader, void *dst, u32 length) {
     FSArchive *arc;
     FSArchiveContext *context;

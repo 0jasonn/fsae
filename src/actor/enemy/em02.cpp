@@ -2,6 +2,9 @@
 #include "engine/entity.h"
 #include "global.h"
 
+// Actor em02: an enemy that hops about in the four directions, sometimes sinks out of sight and comes up again, and
+// divides (em02_div) when it is hurt and survives.
+
 typedef struct Vars_02030790 {
     /* 00 */ u8 unk_00[0x7c];
     /* 7c */ u8 lastHealth; // health seen at the last hit check
@@ -11,14 +14,18 @@ extern const EntityFunc em02_actions[];
 extern const EntityFunc em02_normalActions[];
 extern const u8 em02_hitbox[];
 
+// Per-frame update: runs the handler for the enemy's condition (em02_actions).
 void em02_main(Entity *e) {
     EnemyFunctionHandler(e, em02_actions);
 }
 
+// Normal condition: runs the handler of the current action.
 void em02_normal(Entity *e) {
     em02_normalActions[e->action](e);
 }
 
+// Damage handler: if the enemy is still alive but lost health, it starts to divide (action 6), otherwise the shared
+// knockback runs.
 void em02_damage(Entity *e) {
     if (e->health != 0 && VARS(Vars_02030790, e)->lastHealth != e->health) {
         e->action = 6;
@@ -27,6 +34,7 @@ void em02_damage(Entity *e) {
     GenericKnockback(e, em02_actions);
 }
 
+// Sets up picture and hitbox, remembers the health and starts a random wait.
 void em02_init(Entity *e) {
     e->spriteSettings.draw = 1;
     e->groundFxOffsetY = 2;
@@ -37,6 +45,7 @@ void em02_init(Entity *e) {
     VARS(Vars_02030790, e)->lastHealth = e->health;
 }
 
+// When the wait is over, picks one of the four main directions and moves that way for 72 frames.
 void em02_wait(Entity *e) {
     UpdateAnimationSingleFrame(e);
     if (--e->timer != 0) {
@@ -48,6 +57,8 @@ void em02_wait(Entity *e) {
     InitAnimationForceUpdate(e, (e->direction >> 3) + 1);
 }
 
+// Moves only while the animation shows frame 0. Afterwards it mostly goes back to waiting, one time in eight it starts
+// to vanish.
 void em02_move(Entity *e) {
     if (--e->timer != 0) {
         if (e->frame == 0) {
@@ -66,6 +77,8 @@ void em02_move(Entity *e) {
     InitAnimationForceUpdate(e, 5);
 }
 
+// Plays the vanishing animation: at frame 1 hits are switched off (bit 7 of statusFlags), at the end it is hidden for
+// 120 frames.
 void em02_vanish(Entity *e) {
     UpdateAnimationSingleFrame(e);
     if (e->frame == 0) {
@@ -80,6 +93,7 @@ void em02_vanish(Entity *e) {
     e->spriteSettings.draw = 0;
 }
 
+// Waits while hidden, then starts the appear animation.
 void em02_vwait(Entity *e) {
     if (--e->timer != 0) {
         return;
@@ -89,6 +103,7 @@ void em02_vwait(Entity *e) {
     InitAnimationForceUpdate(e, 6);
 }
 
+// Plays the appear animation, switching hits back on, then returns to waiting.
 void em02_appear(Entity *e) {
     UpdateAnimationSingleFrame(e);
     if (e->frame == 0) {

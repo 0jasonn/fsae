@@ -2,6 +2,8 @@
 #include "types.h"
 #include "sdk/fs/fs_rom.h"
 
+// Writes the path of the open file or directory into buffer; *length holds the buffer size and receives the path
+// length.
 s32 FSi_ROMFAT_GetPath(FSArchive *arc, FSFile *file, void *id, void *buffer, u32 *length) {
     s32 result;
 
@@ -16,6 +18,7 @@ s32 FSi_ROMFAT_GetPath(FSArchive *arc, FSFile *file, void *id, void *buffer, u32
     return result;
 }
 
+// Opens the file with id and marks the handle as an open file.
 s32 FSi_ROMFAT_OpenFileFast(FSArchive *arc, FSFile *file, u32 id, u32 mode) {
     s32 result;
 

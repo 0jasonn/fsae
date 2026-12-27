@@ -10,6 +10,7 @@
 #include "sdk/os/os_tick.h"
 #include "sdk/fatfs/fatfs_guarded_calls.h"
 
+// Flushes all drives (command 0x19); returns TRUE on success.
 s32 FATFS_FlushAll(void) {
     FatfsRequest *request;
     s32 success;
@@ -22,6 +23,7 @@ s32 FATFS_FlushAll(void) {
     return success;
 }
 
+// Unmounts all drives; returns TRUE on success.
 s32 FATFS_UnmountAll(void) {
     FatfsRequest *request;
     s32 success;
@@ -34,6 +36,7 @@ s32 FATFS_UnmountAll(void) {
     return success;
 }
 
+// Closes a file handle; returns TRUE on success.
 s32 FATFS_CloseFile(u32 handle) {
     FatfsRequest *request;
     s32 success;
@@ -47,6 +50,8 @@ s32 FATFS_CloseFile(u32 handle) {
     return success;
 }
 
+// Reads length bytes from the file into buffer and returns the count the driver reports. An asynchronous call returns
+// length at once.
 s32 FATFS_ReadFile(u32 handle, u32 buffer, s32 length) {
     FatfsRequest *request;
 
@@ -63,6 +68,8 @@ s32 FATFS_ReadFile(u32 handle, u32 buffer, s32 length) {
     return length;
 }
 
+// Writes length bytes from buffer to the file and returns the count the driver reports. An asynchronous call returns
+// length at once.
 s32 FATFS_WriteFile(u32 handle, u32 buffer, s32 length) {
     FatfsRequest *request;
 
@@ -79,6 +86,7 @@ s32 FATFS_WriteFile(u32 handle, u32 buffer, s32 length) {
     return length;
 }
 
+// Gives the file a seek cache buffer of length bytes; returns TRUE on success.
 s32 FATFS_SetSeekCache(u32 handle, u32 buffer, u32 length) {
     FatfsRequest *request;
     s32 success;
@@ -94,6 +102,7 @@ s32 FATFS_SetSeekCache(u32 handle, u32 buffer, u32 length) {
     return success;
 }
 
+// Moves the file position by offset from origin; returns the new position, or -1 on failure.
 s32 FATFS_SeekFile(u32 handle, u32 offset, u32 origin) {
     FatfsRequest *request;
     s32 position;
@@ -113,6 +122,7 @@ s32 FATFS_SeekFile(u32 handle, u32 offset, u32 origin) {
     return position;
 }
 
+// Writes the file's pending data to the media; returns TRUE on success.
 s32 FATFS_FlushFile(u32 handle) {
     FatfsRequest *request;
     s32 success;
@@ -126,6 +136,7 @@ s32 FATFS_FlushFile(u32 handle) {
     return success;
 }
 
+// Returns the file length in bytes, or -1 on failure.
 s32 FATFS_GetFileLength(u32 handle) {
     FatfsRequest *request;
     s32 length;
@@ -143,6 +154,7 @@ s32 FATFS_GetFileLength(u32 handle) {
     return length;
 }
 
+// Sets the file length; returns TRUE on success.
 s32 FATFS_SetFileLength(u32 handle, u32 length) {
     FatfsRequest *request;
     s32 success;
@@ -157,6 +169,7 @@ s32 FATFS_SetFileLength(u32 handle, u32 length) {
     return success;
 }
 
+// Closes a directory handle; returns TRUE on success.
 s32 FATFS_CloseDirectory(u32 handle) {
     FatfsRequest *request;
     s32 success;
@@ -170,6 +183,7 @@ s32 FATFS_CloseDirectory(u32 handle) {
     return success;
 }
 
+// Formats the drive called name, sending 8 bytes of a SHA-1 hash of low-entropy data with it; returns TRUE on success.
 s32 FATFS_FormatSpecial(const char *name) {
     u8 seed[0x20];
     FatfsRequest *request;
@@ -187,6 +201,7 @@ s32 FATFS_FormatSpecial(const char *name) {
     return success;
 }
 
+// Copies the resource information of the drive named by name into resource; returns TRUE on success.
 s32 FATFS_GetDriveResourceW(const u16 *name, FatfsDriveResource *resource) {
     s32 success;
     FatfsRequest *request;
@@ -204,6 +219,7 @@ s32 FATFS_GetDriveResourceW(const u16 *name, FatfsDriveResource *resource) {
     return success;
 }
 
+// Copies the information of the file or directory at path into info; returns TRUE on success.
 s32 FATFS_GetFileInfoW(const u16 *path, FatfsFileInfo *info) {
     s32 success;
     FatfsRequest *request;
@@ -221,6 +237,7 @@ s32 FATFS_GetFileInfoW(const u16 *path, FatfsFileInfo *info) {
     return success;
 }
 
+// Writes info to the file or directory at path; returns TRUE on success.
 s32 FATFS_SetFileInfoW(const u16 *path, const FatfsFileInfo *info) {
     FatfsRequest *request;
     s32 success;
@@ -235,6 +252,7 @@ s32 FATFS_SetFileInfoW(const u16 *path, const FatfsFileInfo *info) {
     return success;
 }
 
+// Creates a file at path, passing mode and the attribute string to the driver; returns TRUE on success.
 s32 FATFS_CreateFileW(const u16 *path, u32 mode, const char *attributes) {
     FatfsRequest *request;
     s32 success;
@@ -250,6 +268,7 @@ s32 FATFS_CreateFileW(const u16 *path, u32 mode, const char *attributes) {
     return success;
 }
 
+// Deletes the file at path; returns TRUE on success.
 s32 FATFS_DeleteFileW(const u16 *path) {
     FatfsRequest *request;
     s32 success;
@@ -263,6 +282,7 @@ s32 FATFS_DeleteFileW(const u16 *path) {
     return success;
 }
 
+// Renames the file from to to; returns TRUE on success.
 s32 FATFS_RenameFileW(const u16 *from, const u16 *to) {
     FatfsRequest *request;
     s32 success;
@@ -277,6 +297,7 @@ s32 FATFS_RenameFileW(const u16 *from, const u16 *to) {
     return success;
 }
 
+// Creates a directory at path with the attribute string; returns TRUE on success.
 s32 FATFS_CreateDirectoryW(const u16 *path, const char *attributes) {
     FatfsRequest *request;
     s32 success;
@@ -291,6 +312,7 @@ s32 FATFS_CreateDirectoryW(const u16 *path, const char *attributes) {
     return success;
 }
 
+// Deletes the directory at path; returns TRUE on success.
 s32 FATFS_DeleteDirectoryW(const u16 *path) {
     FatfsRequest *request;
     s32 success;
@@ -304,6 +326,7 @@ s32 FATFS_DeleteDirectoryW(const u16 *path) {
     return success;
 }
 
+// Renames the directory from to to; returns TRUE on success.
 s32 FATFS_RenameDirectoryW(const u16 *from, const u16 *to) {
     FatfsRequest *request;
     s32 success;
@@ -318,6 +341,7 @@ s32 FATFS_RenameDirectoryW(const u16 *from, const u16 *to) {
     return success;
 }
 
+// Opens the file at path with the mode string; returns the handle from the driver, 0 if it set none.
 u32 FATFS_OpenFileW(const u16 *path, const char *mode) {
     FatfsRequest *request;
     u32 handle;
@@ -333,6 +357,7 @@ u32 FATFS_OpenFileW(const u16 *path, const char *mode) {
     return handle;
 }
 
+// Opens the directory at path with the mode string; returns the handle from the driver, 0 if it set none.
 u32 FATFS_OpenDirectoryW(const u16 *path, const char *mode) {
     FatfsRequest *request;
     u32 handle;
@@ -348,6 +373,7 @@ u32 FATFS_OpenDirectoryW(const u16 *path, const char *mode) {
     return handle;
 }
 
+// Reads the next entry of an open directory into entry; returns TRUE if there was one.
 s32 FATFS_ReadDirectoryW(u32 handle, FatfsFileInfo *entry) {
     s32 success;
     FatfsRequest *request;

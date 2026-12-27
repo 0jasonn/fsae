@@ -2,6 +2,7 @@
 #include "types.h"
 #include "sdk/fs/fs_rom.h"
 
+// Opens the range top to bottom with file id *id and marks the handle as an open file.
 s32 FSi_ROMFAT_OpenFileDirect(FSArchive *arc, FSFile *file, u32 top, u32 bottom, const u32 *id) {
     s32 result;
 

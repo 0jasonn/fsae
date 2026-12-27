@@ -5,7 +5,7 @@
 #include "engine/screen_globals.h" // BGInfo
 #include "engine/functions.h"
 
-// Declarations used by the implementer E files in src/wip/E (not yet in engine/functions.h).
+// Subtask screen resources: loaders for backgrounds, objects and cell animations.
 
 extern "C" void subtask_dialogDelete(void);                     // 0x020ac308
 extern "C" u32 getResourceSize(u32 index, u8 kind);             // 0x020ac40c

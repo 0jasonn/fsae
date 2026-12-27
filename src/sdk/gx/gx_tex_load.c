@@ -7,6 +7,8 @@
 
 // Texture and texture palette upload helpers of the GX library (same scheme as the extended palette helpers).
 
+// Copies size bytes of texture data to offset in texture memory, splitting the copy when it crosses into the second
+// bank range. The last part is asynchronous when a DMA is set.
 void GX_LoadTex(void *src, u32 offset, u32 size) {
     u32 addr2 = GXi_TexState.texAddr2;
     u32 dst;
@@ -57,6 +59,7 @@ void GX_LoadTex(void *src, u32 offset, u32 size) {
     MIi_CpuCopy32(src, (void *)dst, size);
 }
 
+// Waits for the copy and gives the texture banks back to the 3D engine.
 void GX_EndLoadTex(void) {
     s32 dmaNo = GXi_DmaId;
     if (dmaNo != -1) {
@@ -70,12 +73,14 @@ void GX_EndLoadTex(void) {
     GXi_TexState.texBanks = GXi_TexState.texAddr = GXi_TexState.texAddr2 = GXi_TexState.texSplitSize = 0;
 }
 
+// Takes the texture palette banks away from the 3D engine and records their address.
 void GX_BeginLoadTexPltt(void) {
     s32 banks = GX_ResetBankForTexPltt();
     GXi_TexState.texPlttBanks = banks;
     GXi_TexState.texPlttAddr = sTexPlttStartAddrTable[banks >> 4] << 12;
 }
 
+// Copies size bytes to offset in texture palette memory, asynchronously when a DMA is set.
 void GX_LoadTexPltt(void *src, u32 offset, u32 size) {
     u32 base = GXi_TexState.texPlttAddr;
     s32 dmaNo = GXi_DmaId;
@@ -90,6 +95,7 @@ void GX_LoadTexPltt(void *src, u32 offset, u32 size) {
     MIi_CpuCopy32(src, (void *)(base + offset), size);
 }
 
+// Waits for the copy and gives the texture palette banks back to the 3D engine.
 void GX_EndLoadTexPltt(void) {
     s32 dmaNo = GXi_DmaId;
     if (dmaNo != -1) {

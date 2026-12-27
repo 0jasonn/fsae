@@ -31,7 +31,7 @@ extern const u32 *const knifeHudEquipGfxOffsets[];
 
 #include "engine/cockpit_state.h"
 
-// Members of HudManager that are not declared in game/knife_hud.h yet (C linkage, the object is the first argument)
+// Members of HudManager (C linkage, the object is the first argument)
 extern "C" void Knife_Hud_HudManager_updateEquipIcon(Knife::Hud::HudManager *self, s32 mode);
 extern "C" s32 Knife_Hud_HudManager_getIconSlot(const Knife::Hud::HudManager *self, int player);
 extern "C" void Knife_Hud_HudManager_updateEquipIcon_single(Knife::Hud::HudManager *self, s32 mode);

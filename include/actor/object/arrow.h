@@ -1,8 +1,7 @@
 #ifndef ACTOR_OBJECT_ARROW_H
 #define ACTOR_OBJECT_ARROW_H
 
-// Arrow module (src/actor/object/arrow*.cpp). Callees that functions.h does not declare yet, with their dsd names.
-// The reviewer moves the ones with an original name into functions.h.
+// Arrow actor (src/actor/object/arrow*.cpp).
 #include "engine/functions.h"
 
 void func_02086168(Entity *e);

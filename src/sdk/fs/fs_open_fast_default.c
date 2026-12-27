@@ -4,6 +4,7 @@
 #include "sdk/fs/fs_file.h"
 #include "sdk/fs/fs_rom.h"
 
+// Default OpenFileFast command: reads the FAT entry of the file id and opens that range; returns 11 for a bad id.
 s32 FSi_OpenFileFastDefault(FSFile *file) {
     u32 id;
     u32 entry[2];

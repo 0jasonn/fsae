@@ -1,7 +1,7 @@
 #ifndef ACTOR_OBJECT_TAMA04_2_H
 #define ACTOR_OBJECT_TAMA04_2_H
 
-// Declarations for the tama04 actor family (src/wip/C/tama04_2.cpp).
+// Tama04 actor family.
 #include "engine/functions.h"
 #include "global.h"
 #include "engine/player.h"

@@ -3,16 +3,19 @@
 #include "sdk/mi/mi_memory.h"
 #include "sdk/os/os_terminate.h"
 
-// NitroSDK card pull-out setup and PXI receive callback (0x020a46b0 through 0x020a4798).
+// NitroSDK card pull-out setup and PXI receive callback.
 
+// Waits for the current card task (calls CARDi_WaitAsync).
 void CARDi_WaitAsyncThunk(void) {
     CARDi_WaitAsync();
 }
 
+// Copies an 0x88-byte signature into CARDi_OwnSignature.
 void CARDi_SetOwnSignature(const void *src) {
     MI_CpuCopy8(src, CARDi_OwnSignature, 0x88);
 }
 
+// Initializes PXI, clears the pull-out state and the user callback and registers the pull-out PXI receive function.
 void CARD_InitPulledOutCallback(void) {
     PXI_Init();
     cardPulledOutState.insertCount = 0;
@@ -54,8 +57,7 @@ void CARDi_PulledOutCallback(u32 arg0, u32 message, s32 arg2) {
     OS_Terminate();
 }
 
-// Returns the current card pull-out state.
-
+// Returns the current card pull-out state: non-zero while the card is pulled out.
 s32 CARD_GetPulledOutFlag(void) {
     return cardPulledOutState.pulledOut;
 }

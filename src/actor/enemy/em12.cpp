@@ -4,8 +4,8 @@
 #include "actor/enemy/em12.h"
 #include "actor/enemy/em12_wait2.h"
 
-// Actor em12: em12_damage, em12_init, em12_wait, em12_wait2, em12_wakeup, em12_move, em12_return, em12_sleep,
-// em12_kemuriSet, igoalWalk, tgtareacheck, igoalGetDir.
+// Actor em12: hidden in the floor of an area until its condition is met, then it wakes when a player is in its area
+// box, hops after players, returns home and goes back to sleep.
 
 extern const u8 em12_actions[]; // knockback table of em12 (dsd name)
 
@@ -42,6 +42,7 @@ knockback:
     GenericKnockback(e, em12_actions);
 }
 
+// Computes the area box and the home cell from type2 and timer, and takes the palette for the stage.
 void em12_init(Entity *e) {
     e->action = 1;
     e->groundFxOffsetY = 0xe;
@@ -60,6 +61,7 @@ void em12_init(Entity *e) {
     e->spriteSettings.palette = e->spriteSettings.basePalette;
 }
 
+// Waits until all bits of its type are set in em12_typeMasks for the area.
 void em12_wait(Entity *e) {
     if ((V(e)->w70.typeBits & em12_typeMasks[e->areaIndex]) == V(e)->w70.typeBits) {
         e->action = 2;
@@ -87,6 +89,7 @@ void em12_wait2(Entity *e) {
     InitAnimationForceUpdate(e, 0xa);
 }
 
+// Waits for the waking animation to end, then switches hits on, rewrites the floor cell and starts to hop.
 void em12_wakeup(Entity *e) {
     UpdateAnimationSingleFrame(e);
     if ((e->frame & 0x80) == 0) {
@@ -102,6 +105,8 @@ void em12_wakeup(Entity *e) {
     yukaRewCell(e);
 }
 
+// Hops towards its goal (igoalGetDir), turning a quarter per hop and walking only while it faces the right way, with
+// dust at each landing. Once back home it goes to action 5.
 void em12_move(Entity *e) {
     u8 diff;
 
@@ -163,6 +168,7 @@ void em12_move(Entity *e) {
     }
 }
 
+// At home: hops on the spot until it faces down, then goes to sleep. A player entering the area sends it out again.
 void em12_return(Entity *e) {
     u32 playerIndex;
     Entity *target;
@@ -230,6 +236,7 @@ void em12_return(Entity *e) {
     }
 }
 
+// Waits for the sleeping animation to end, then hides and waits for a player again.
 void em12_sleep(Entity *e) {
     UpdateAnimationSingleFrame(e);
     if (e->frame & 0x80) {
@@ -238,6 +245,7 @@ void em12_sleep(Entity *e) {
     }
 }
 
+// Spawns two puffs of dust (kemuri = smoke) at its sides.
 void em12_kemuriSet(Entity *e) {
     Entity *fx;
 
@@ -255,6 +263,8 @@ void em12_kemuriSet(Entity *e) {
     }
 }
 
+// One frame of walking: calls func_02089e34 for two points ahead, then moves. On the way home it snaps to the home
+// position when close, and notes in walkState when it is blocked.
 void igoalWalk(Entity *e) {
     func_02089e34(e, 9, (u16)(e->x.HALF.HI + em12_walkOffsets[e->animationState * 4]),
                   (u16)(e->y.HALF.HI + em12_walkOffsets[e->animationState * 4 + 1]));
@@ -285,6 +295,7 @@ void igoalWalk(Entity *e) {
     }
 }
 
+// Returns TRUE when the player exists, has not the pause key pressed, is alive and is inside the area box.
 BOOL tgtareacheck(Entity *e, Entity *target) {
     if (target == NULL) {
         return FALSE;
@@ -301,9 +312,8 @@ BOOL tgtareacheck(Entity *e, Entity *target) {
     return (u32)(target->y.HALF.HI - V(e)->areaY) <= V(e)->areaH;
 }
 
-// igoalGetDir (0x0203bca4): picks the direction the em12 actor walks in. While it has no home in the area it aims at the
-// players (first the current target, then the others in rotation); once none of them is in the area it walks back to its
-// home position, probing the cells ahead of the walk offsets for blocked ones.
+// Picks the walking direction. While chasing it aims at a player inside the area box (first the current target); once
+// there is none it heads home, probing the cells ahead and going round blocked ones.
 void igoalGetDir(Entity *e) {
     u32 cellB;
     u16 idx;

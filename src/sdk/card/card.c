@@ -5,6 +5,7 @@
 
 // NitroSDK CARD library: the enable flag, the ROM headers and the lock of the card bus and its resource.
 
+// Returns the CARD work pointer set by CARD_Enable, NULL while the card is not enabled.
 void *CARD_IsEnabled(void) {
     return *(void **)CARDi_EnableFlag;
 }
@@ -16,18 +17,22 @@ void CARD_CheckEnabled(void) {
     }
 }
 
+// Stores the CARD work pointer, which marks the card as enabled.
 void CARD_Enable(void *work) {
     *(void **)CARDi_EnableFlag = work;
 }
 
+// Returns the address of the card ROM header area.
 void *CARD_GetRomHeader(void) {
     return (void *)0x02fffa80;
 }
 
+// Returns the address of the own ROM header.
 void *CARD_GetOwnRomHeader(void) {
     return (void *)0x02fffe00;
 }
 
+// Returns the address of the own TWL ROM header.
 void *CARD_GetOwnRomHeaderTWL(void) {
     return (void *)0x02ffe000;
 }
@@ -45,6 +50,7 @@ void CARD_LockRom(u16 value) {
     OS_WaitEventEx(&ev.event, 1, 0, 1);
 }
 
+// Releases the card bus and then the CARD resource lock for lock ID value.
 void CARD_UnlockRom(u16 value) {
     CardBus_Release(value);
     CARDi_ReleaseLock(value, 1);
@@ -73,6 +79,8 @@ void CARDi_AcquireLock(u32 owner, u32 level) {
     OS_RestoreInterrupts(state);
 }
 
+// Drops one count of the CARD resource lock; at zero frees it and wakes the waiting threads. Terminates the system if
+// owner or level do not match the holder.
 void CARDi_ReleaseLock(u32 owner, u32 level) {
     CardLock *lock = (&cardi_common);
     u32 state = OS_DisableInterrupts();

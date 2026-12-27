@@ -10,6 +10,8 @@
 
 extern const EntityFunc set3d_actions[]; // state table indexed by e->action
 
+// Runs the handler of the current action. Type 0, the ghost itself, also keeps its layer up to date, bobs, and after
+// its total time starts to leave (set3d_back).
 void Set3d(Entity *e) {
     u32 drawList;
     u32 oamPriority;
@@ -67,6 +69,7 @@ void set3d_init(Entity *e) {
     }
 }
 
+// Rises to height 0x20, then shows message 0x44d, starts the total time (0xa8c frames) and goes to set3d_wait.
 void set3d_initwait(Entity *e) {
     Vars_Set3d *vars = VARS(Vars_Set3d, e);
 
@@ -130,7 +133,8 @@ void set3d_stalk(Entity *e) {
     SoundReq(0x28);
 }
 
-// set3d_possess (0x0205d2f8): the ghost drops rupees on the player it is possessing, then picks the next player.
+// set3d_possess (0x0205d2f8): every 90 frames the ghost makes the player it possesses drop rupees (1, 5 or 20, more the
+// longer it has been out), and it moves on to another player on certain contacts or when this one cannot pay.
 void set3d_possess(Entity *e) {
     Entity *tail;
     u32 turn;
@@ -295,6 +299,7 @@ void set3d_possess(Entity *e) {
     }
 }
 
+// Waits for timer64 frames, then goes back to set3d_stalk.
 void set3d_wait(Entity *e) {
     Vars_Set3d *vars = VARS(Vars_Set3d, e);
     u16 timer;
@@ -307,6 +312,7 @@ void set3d_wait(Entity *e) {
     settail(e);
 }
 
+// After the timer, shows message 0x44e and removes the ghost.
 void set3d_back(Entity *e) {
     if (e->timer != 0) {
         e->timer = e->timer - 1;
@@ -318,6 +324,7 @@ void set3d_back(Entity *e) {
     PutObjWork(e);
 }
 
+// Every fourth call leaves a trail copy (type 1) at the position of the ghost and returns it, else NULL.
 Entity *settail(Entity *e) {
     Entity *child = 0;
     u8 prevSubtimer = e->subtimer;
@@ -364,6 +371,7 @@ void set3dyure(Entity *e) {
     }
 }
 
+// Cuts the remaining time of the ghost to one frame.
 void set3d_setWaitOne(Entity *e) {
     VARS(Vars_Set3d, e)->waitCount = 1;
 }

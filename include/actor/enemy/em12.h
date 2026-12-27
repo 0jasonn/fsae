@@ -5,7 +5,7 @@
 #include "engine/player.h"
 #include "game/area_origin.h"
 
-// Em12 actor fields (file-local overlay for src/enemy/em12.c)
+// Em12 actor fields (file-local overlay for src/actor/enemy/em12.cpp)
 typedef union Em12Word70 {
     u32 typeBits; // ParseTypeBits(e->type), tested against em12_typeMasks[e->areaIndex]
     struct {

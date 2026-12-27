@@ -8,6 +8,7 @@
 #include "sdk/os/os_interrupts.h"
 #include "sdk/std/std_string.h"
 
+// Returns the mounted archive whose name is the first length characters of name, or NULL.
 FSArchive *FS_FindArchive(const char *name, s32 length) {
     u32 irqState;
     FSArchive *arc;
@@ -28,6 +29,7 @@ FSArchive *FS_FindArchive(const char *name, s32 length) {
     return arc;
 }
 
+// Returns the last command result of the archive given by pointer or path, or 5 if there is none.
 s32 FS_GetArchiveResultCode(const char *path) {
     u32 irqState;
     FSArchive *arc;
@@ -47,6 +49,7 @@ s32 FS_GetArchiveResultCode(const char *path) {
     return 5;
 }
 
+// Makes path the current directory, asking the archive for its directory id; returns TRUE if path names an archive.
 s32 FS_SetCurrentDirectory(const char *path) {
     u32 resolved;
     FsChangeDirectoryArgs args;
@@ -81,6 +84,8 @@ s32 FS_SetCurrentDirectory(const char *path) {
     return result;
 }
 
+// Copies at most length characters of src into dst (size bytes) and terminates it. Sets *overflow if they did not fit;
+// returns the count copied.
 #pragma optimization_level 2
 s32 FSi_CopySafeString(char *dst, s32 size, const char *src, s32 length, s32 *overflow) {
     s8 character;

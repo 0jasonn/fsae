@@ -2,6 +2,7 @@
 #include "types.h"
 #include "sdk/fs/fs_rom.h"
 
+// Finds the directory at path and opens it at its first entry.
 s32 FSi_ROMFAT_OpenDirectory(FSArchive *arc, FSFile *file, u32 baseId, const char *path) {
     u32 resolved = 0;
     s32 result;

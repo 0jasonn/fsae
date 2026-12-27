@@ -2,13 +2,14 @@
 #include "global.h"
 #include "actor/object/set46.h"
 
-// Set46 family (module set46), 0x0206d5c4 .. 0x0206d610.
-// Address -> name: 0x0206d5c4 Set46, 0x0206d5e0 set_pos
+// Actor set46: a handler per type; set_pos puts the actor at a fixed position of its type.
 
+// Runs the handler of its type.
 void Set46(Entity *e) {
     set46Table[e->type](e);
 }
 
+// Moves the actor to the position of its type in set46PosTable.
 void set_pos(Entity *e) {
     e->x.HALF.HI = set46PosTable[e->type * 2];
     e->y.HALF.HI = set46PosTable[e->type * 2 + 1];

@@ -33,10 +33,12 @@ u32 GX_GetSizeOfX_(u32 mask) {
     return size;
 }
 
+// Returns the size in bytes of the VRAM banks given to the ARM7.
 u32 GX_GetSizeOfARM7(void) {
     return GX_GetSizeOfX_(sVramState[3]);
 }
 
+// Clears the VRAM bank records and all VRAM control registers.
 void GX_InitGXState(void) {
     sVramState[0] = 0;
     sVramState[1] = 0;
@@ -58,6 +60,7 @@ void GX_InitGXState(void) {
     *(volatile u16 *)0x4000248 = 0;
 }
 
+// Returns the number of set bits in x.
 u32 MATH_CountPopulation(u32 x) {
     x = x - ((x >> 1) & 0x55555555);
     x = (x & 0x33333333) + ((x >> 2) & 0x33333333);

@@ -3,9 +3,11 @@
 #include "global.h"
 #include "engine/player.h"
 
-// Actor em03: Em03, em03_normal, em03_damage, em03_init, em03_wait, em03_tame, em03_jumpup, em03_jumpdown,
-// em03_jumpend, em03_kuttsuki.
+// Actor em03: a hopping enemy that can cling to a player. Two of them can be partners (type2 1), for example the two
+// pieces that em07 splits into.
 
+// Per-frame update: runs the handler for the enemy's condition. When func_020849c8 returns an object, func_02084ab8
+// handles the frame with it instead.
 void Em03(Entity *e) {
     func_02084700(e);
     Entity *partner = func_020849c8(e);
@@ -19,6 +21,7 @@ void Em03(Entity *e) {
     }
 }
 
+// Normal condition: runs the handler of the current action.
 void em03_normal(Entity *e) {
     em03_normalActions[e->action](e);
 }
@@ -49,6 +52,7 @@ void em03_damage(Entity *e) {
     }
 }
 
+// Sets up picture and hitbox, picks a player as target and starts a random wait.
 void em03_init(Entity *e) {
     e->groundFxOffsetY = 2;
     e->spriteSettings.draw = 1;
@@ -61,6 +65,7 @@ void em03_init(Entity *e) {
     InitAnimationForceUpdate(e, 0);
 }
 
+// Sits for the random time once it is on the ground, then crouches for a jump.
 void em03_wait(Entity *e) {
     if (UpdateGravity(e, 0x2000) != 0) {
         return;
@@ -73,6 +78,7 @@ void em03_wait(Entity *e) {
     InitAnimationForceUpdate(e, 1);
 }
 
+// Waits for the crouch animation to end, then jumps towards the target (in single player mode the controlled player).
 void em03_tame(Entity *e) {
     UpdateAnimationSingleFrame(e);
     if (e->frame != 0x80) {
@@ -90,6 +96,7 @@ void em03_tame(Entity *e) {
     e->subAction = 0;
 }
 
+// Rising part of the jump, with the jump sound at its start; goes on when the upward speed turns negative.
 void em03_jumpup(Entity *e) {
     ProcessMovement0(e);
     UpdateGravity(e, 0x2000);
@@ -103,6 +110,7 @@ void em03_jumpup(Entity *e) {
     }
 }
 
+// Falling part of the jump, until it lands.
 void em03_jumpdown(Entity *e) {
     ProcessMovement0(e);
     if (UpdateGravity(e, 0x2000) != 0) {
@@ -112,6 +120,7 @@ void em03_jumpdown(Entity *e) {
     InitAnimationForceUpdate(e, 4);
 }
 
+// Waits for the landing animation to end, then sits for a random time again.
 void em03_jumpend(Entity *e) {
     UpdateAnimationSingleFrame(e);
     if (e->frame != 0x80) {

@@ -10,20 +10,20 @@
 #include "engine/misc.h"
 #include "actor/enemy/em0f_2.h"
 
-// Actor em0f: em0f_main, em0f_normal, em0f_damage, em0f_init, em0f_eyeopen, em0f_meswait, em0f_flight,
-// em0f_setTatsumaki, em0f_wait, em0f_homingMove, em0f_homingMoveEnd, em0f_move2center, em0f_centerwait,
-// em0f_vacuumInit, em0f_vacuum, em0f_vacuumEnd, em0f_vacuumWait, em0f_thunder, em0f_thunderWait, em0f_piyori,
-// homingMoveSet, spdchange, vacuumSet, thunderSet, homingSet, darumaMgr.
+// Actor em0f: a flying boss. It opens its eye, shows a message, rises, makes three whirlwinds (tatsumaki, em29) and
+// then takes turns dashing at players, sucking and calling lightning. Losing a whirlwind makes it fall (darumaMgr).
 
 extern EntityFunc em0f_actions[];
 extern EntityFunc em0f_normalActions[];
 extern const u8 em0f_hitbox[];
 extern u16 playerKeysPrev[4];
 
+// Per-frame update: runs the handler for the enemy's condition (func_02085294).
 void em0f_main(Entity *e) {
     em0f_actions[func_02085294(e)](e);
 }
 
+// Normal condition: the falling sequence (darumaMgr) while darumaMode is set, else the current action.
 void em0f_normal(Entity *e) {
     if (VARS(Vars_Em0f, e)->darumaMode != 0) {
         darumaMgr(e);
@@ -32,6 +32,7 @@ void em0f_normal(Entity *e) {
     em0f_normalActions[e->action](e);
 }
 
+// Damage handler. A hit of kind 0x96 removes one whirlwind and starts the fall; then the shared knockback runs.
 void em0f_damage(Entity *e) {
     Vars_Em0f *vars = VARS(Vars_Em0f, e);
 
@@ -48,6 +49,7 @@ void em0f_damage(Entity *e) {
     GenericKnockback(e, em0f_actions);
 }
 
+// Sets up the boss above the ground, with more health in wireless games with more players.
 void em0f_init(Entity *e) {
     e->action = 1;
     e->groundFxOffsetY = 8;
@@ -78,6 +80,7 @@ void em0f_init(Entity *e) {
     BindPlayers();
 }
 
+// Holds the players still while the eye opens, then requests message 0x193.
 void em0f_eyeopen(Entity *e) {
     u8 i;
 
@@ -98,6 +101,7 @@ void em0f_eyeopen(Entity *e) {
     }
 }
 
+// Waits for the message and then until no player has the pause key pressed.
 void em0f_meswait(Entity *e) {
     u16 i;
 
@@ -122,6 +126,7 @@ void em0f_meswait(Entity *e) {
     e->action = 3;
 }
 
+// Rises to height 0x40, then starts to make the whirlwinds.
 void em0f_flight(Entity *e) {
     void *app;
 
@@ -210,6 +215,7 @@ void em0f_setTatsumaki(Entity *e) {
     UpdateAnimationSingleFrame(e);
 }
 
+// Waits 60 frames after the whirlwinds, then starts to dash.
 void em0f_wait(Entity *e) {
     if (--e->timer == 0) {
         e->groundFxOffsetY = 0;
@@ -218,6 +224,7 @@ void em0f_wait(Entity *e) {
     UpdateAnimationSingleFrame(e);
 }
 
+// Dashes towards the target, turning every 4 frames, until homingTimer runs out.
 void em0f_homingMove(Entity *e) {
     Vars_Em0f *vars = VARS(Vars_Em0f, e);
 
@@ -236,6 +243,7 @@ void em0f_homingMove(Entity *e) {
     UpdateAnimationSingleFrame(e);
 }
 
+// Short pause after the dashes, then heads for the centre.
 void em0f_homingMoveEnd(Entity *e) {
     Vars_Em0f *vars = VARS(Vars_Em0f, e);
 
@@ -247,6 +255,7 @@ void em0f_homingMoveEnd(Entity *e) {
     UpdateAnimationSingleFrame(e);
 }
 
+// Flies to the point 0x1f8, 0x1f8.
 void em0f_move2center(Entity *e) {
     e->direction = CalculateDirectionTo(e->x.HALF.HI, e->y.HALF.HI, 0x1f8, 0x1f8);
     ProcessMovement1Reflect(e);
@@ -259,6 +268,7 @@ void em0f_move2center(Entity *e) {
     UpdateAnimationSingleFrame(e);
 }
 
+// After 60 frames at the centre, starts either the suction or the lightning attack.
 void em0f_centerwait(Entity *e) {
     if (--e->timer == 0) {
         if (Random() & 1) {
@@ -270,6 +280,7 @@ void em0f_centerwait(Entity *e) {
     UpdateAnimationSingleFrame(e);
 }
 
+// Rises to height 0x58, then starts to suck for 480 frames.
 void em0f_vacuumInit(Entity *e) {
     Vars_Em0f *vars = VARS(Vars_Em0f, e);
 
@@ -281,6 +292,7 @@ void em0f_vacuumInit(Entity *e) {
     UpdateAnimationSingleFrame(e);
 }
 
+// Sucks until the time is over and unk_7e is 0.
 void em0f_vacuum(Entity *e) {
     Vars_Em0f *vars = VARS(Vars_Em0f, e);
 
@@ -297,6 +309,7 @@ void em0f_vacuum(Entity *e) {
     InitAnimationForceUpdate(e, 0);
 }
 
+// Comes back down to height 0x40.
 void em0f_vacuumEnd(Entity *e) {
     e->z.WORD += 0xb000;
     if (e->z.HALF.HI == -0x40) {
@@ -306,6 +319,8 @@ void em0f_vacuumEnd(Entity *e) {
     UpdateAnimationSingleFrame(e);
 }
 
+// Pause after the suction, then picks the next attack: lightning or dashing, with lightning more likely when health is
+// 0x28 or less.
 void em0f_vacuumWait(Entity *e) {
     Vars_Em0f *vars = VARS(Vars_Em0f, e);
 
@@ -333,6 +348,7 @@ void em0f_vacuumWait(Entity *e) {
     UpdateAnimationSingleFrame(e);
 }
 
+// Waits for the lightning animation to end.
 void em0f_thunder(Entity *e) {
     UpdateAnimationSingleFrame(e);
     if (e->frame & 0x80) {
@@ -342,6 +358,8 @@ void em0f_thunder(Entity *e) {
     }
 }
 
+// Pause after the lightning, then picks the next attack: suction or dashing, with suction more likely when health is
+// 0x28 or less.
 void em0f_thunderWait(Entity *e) {
     Vars_Em0f *vars = VARS(Vars_Em0f, e);
 
@@ -369,6 +387,7 @@ void em0f_thunderWait(Entity *e) {
     UpdateAnimationSingleFrame(e);
 }
 
+// Lies dazed on the ground for homingTimer frames, then rises again.
 void em0f_piyori(Entity *e) {
     Vars_Em0f *vars = VARS(Vars_Em0f, e);
 
@@ -383,6 +402,8 @@ void em0f_piyori(Entity *e) {
     }
 }
 
+// Picks the player for the next series of dashes (another one than before, if there are several) and the number of
+// dashes.
 void homingMoveSet(Entity *e) {
     Vars_Em0f *vars = VARS(Vars_Em0f, e);
     u32 pick;
@@ -440,6 +461,7 @@ void spdchange(Entity *e) {
     }
 }
 
+// Starts the suction attack.
 void vacuumSet(Entity *e) {
     Vars_Em0f *vars = VARS(Vars_Em0f, e);
 
@@ -449,6 +471,7 @@ void vacuumSet(Entity *e) {
     InitAnimationForceUpdate(e, 1);
 }
 
+// Starts the lightning attack and creates its projectile (tama 0xa).
 void thunderSet(Entity *e) {
     Vars_Em0f *vars = VARS(Vars_Em0f, e);
     Entity *tama;
@@ -462,6 +485,7 @@ void thunderSet(Entity *e) {
     InitAnimationForceUpdate(e, 4);
 }
 
+// Starts the dashing attack, with a random duration.
 void homingSet(Entity *e) {
     Vars_Em0f *vars = VARS(Vars_Em0f, e);
 
@@ -473,6 +497,8 @@ void homingSet(Entity *e) {
     homingMoveSet(e);
 }
 
+// Falls to the height left by the remaining whirlwinds. With none left it lands dazed. Otherwise it waits 180 frames,
+// climbs back up, makes the lost whirlwinds again and resumes its last attack.
 void darumaMgr(Entity *e) {
     s32 limit;
     Vars_Em0f *vars = VARS(Vars_Em0f, e);

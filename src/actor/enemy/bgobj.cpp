@@ -3,7 +3,8 @@
 #include "actor/enemy/bgobj_6.h"
 #include "actor/enemy/bgobj.h"
 
-// Functions in this file: bgobj_init (0x0203e59c), bgobj_move (0x0203e610).
+// Actor bgobj: an object that can be lifted and that is linked to an enemy of id 0x19 (em19). The enemy (kept in
+// parent) moves it, and the object breaks into an effect once it has been thrown.
 
 // Bytes of the bgobj work area after the shared Entity fields (0x68..0x6d).
 typedef struct BgobjVars {
@@ -38,7 +39,8 @@ void bgobj_init(Entity *e) {
     InitAnimationForceUpdate(e, 0);
 }
 
-// bgobj_move (0x0203e610): runs the moving object (RegisterCarryEntity) while the entity and its parent are alive.
+// Registers the object for carrying (RegisterCarryEntity) while it and the linked enemy are alive, otherwise removes
+// it.
 void bgobj_move(Entity *e) {
     if (e->health != 0 && e->parent->health != 0) {
         RegisterCarryEntity(e);
@@ -47,14 +49,12 @@ void bgobj_move(Entity *e) {
     PutObjWork(e);
 }
 
-// Functions in this file: bgobj_lift (0x0203e63c).
-
+// Lifted state: runs the handler of the current step (subAction).
 void bgobj_lift(Entity *e) {
     bgobj_liftTable[e->subAction](e);
 }
 
-// Functions in this file: bgobj_lift_init (0x0203e658), bgobj_lift_nop1 (0x0203e69c, empty state 1).
-
+// First step of being lifted: cuts the enemy's link to the object, puts the enemy in action 7 and throws it upwards.
 void bgobj_lift_init(Entity *e) {
     e->subAction = 1;
     e->groundFxOffsetY = 2;
@@ -66,11 +66,11 @@ void bgobj_lift_init(Entity *e) {
     e->parent->zVelocity = 0x18000;
 }
 
+// Empty: step 1 has nothing to do while the object is held.
 void bgobj_lift_nop1(Entity *e) {
 }
 
-// Functions in this file: bgobj_lift_throw (0x0203e6a0), bgobj_lift_nop3 (0x0203e6c4, empty state 3).
-
+// Thrown step: once the object is back on the ground (z is 0), spawns its break effect and removes it.
 void bgobj_lift_throw(Entity *e) {
     if (e->z.HALF.HI == 0) {
         effectset(e);
@@ -78,11 +78,12 @@ void bgobj_lift_throw(Entity *e) {
     }
 }
 
+// Empty: step 3 has nothing to do.
 void bgobj_lift_nop3(Entity *e) {
 }
 
-// Functions in this file: bgobj_poscopy (0x0203e6c8).
-
+// Keeps the linked object on top of the enemy: copies the position one unit further down and takes the height from
+// bgobj_poscopyTable by animationState and frame. While the enemy is not drawn only the position is copied.
 void bgobj_poscopy(Entity *e) {
     if (e->spriteSettings.draw != 0) {
         ObjPosCopyOfs32(e, e->parent, 0, 0x10000);
@@ -92,8 +93,7 @@ void bgobj_poscopy(Entity *e) {
     }
 }
 
-// Functions in this file: bgobj_moveset (0x0203e720).
-
+// Starts a walk in the given direction: action 3, a random time from bgobj_moveTimerTable and animation 2.
 void bgobj_moveset(Entity *e, u8 direction) {
     e->action = 3;
     e->direction = direction & 0x1f;
