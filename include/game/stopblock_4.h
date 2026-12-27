@@ -10,7 +10,7 @@ extern STOPBLOCK_WORK_ stopBlocksA[];
 extern STOPBLOCK_WORK_ stopBlocksB[];
 
 extern "C" {
-int func_0208af18(u16 value); // thumb, unmangled (0x0208af18); returns non-zero for a key it accepts
+int GetLayer2ScreenEntry(u16 cell); // map word of the cell on layer 2
 void RewCellBack(u16 cell, u16 flag);
 }
 void sbKemuriSet(STOPBLOCK_WORK_ *block);           // _Z11sbKemuriSetP15STOPBLOCK_WORK_

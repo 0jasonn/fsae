@@ -48,7 +48,7 @@ void YouseiDemoTask(void) {
             objMoveFunc();
             ScrollMove();
             BgAnm();
-            func_0208309c();
+            UpdateBgScreens();
             VGroupManager();
             DrawEntities();
             CommFrameUpdate();

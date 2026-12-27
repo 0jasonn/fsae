@@ -40,7 +40,10 @@ The number in a name is the hexadecimal id of the actor.
   NITRO-System libraries. They have the library's names (`NNS_Snd*`, `NNS_Fnd*`, `NNS_G2d*`) where arguments, behaviour and position agree.
   These names are inferred, not read from the ROM.
 - `src/gba` follows the names of the Minish Cap decompilation (`InitAnimationForceUpdate`, `ProcessMovement`) where the behaviour
-  agrees.
+  agrees. Names that start with `Pl` belong to the player code, `PlFloor...` to the handlers of the floor kinds. A routine that takes
+  or returns values in other registers than C does often has a second entry for C code: the plain name is the C entry, `...Core` the
+  routine itself. The 65 symbols still called `func_0208....` are literal pools, single branches or the middle of a routine, which the
+  disassembler cut off; they are not routines of their own. Some routines have no symbol at all; comments name them by address (`Also 0x...`).
 
 ## Configuration
 

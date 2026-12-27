@@ -41,7 +41,7 @@ s32 PinchCheck(void) {
     result = 0;
     for (i = 0; i < gameState.playerCount; i++) {
         if (playerWork[i].entity->health != 0 && playerWork[i].entity->health <= 0x10) {
-            if (func_020867cc() > gameState.score) {
+            if (PlGetReviveCost() > gameState.score) {
                 result = 1;
             }
         }
@@ -55,7 +55,7 @@ void pinch_bgm_check(void) {
         if (gameState.isPinch == 0) {
             gameState.isPinch = 1;
             TelopRequest(0x4b4);
-            telopRequest.params[2] = (u16)func_020867cc();
+            telopRequest.params[2] = (u16)PlGetReviveCost();
         }
     } else {
         gameState.isPinch = 0;

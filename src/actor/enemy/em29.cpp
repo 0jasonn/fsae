@@ -245,9 +245,9 @@ void breakSekichu(Entity *e) {
     RewCell(0x2f, cell, e->layer);
 }
 
-// Returns TRUE when the player can be pulled: func_020860dc allows it, no blocking flag or heavy item, not in action 6.
+// Returns TRUE when the player can be pulled: PlCanBeMoved allows it, no blocking flag or heavy item, not in action 6.
 BOOL movecheck(Entity *e) {
-    if (func_020860dc(e) != 0) {
+    if (PlCanBeMoved(e) != 0) {
         if (playerWork[e->type].statusFlags & 0x100) {
             return FALSE;
         }
@@ -270,7 +270,7 @@ BOOL hikiyoseSet(Entity *segment, Entity *leader, u16 speed) {
     if ((s32)(u16)(leader->x.HALF.HI - segment->x.HALF.HI + 6) <= 12) {
         if ((s32)(u16)(leader->y.HALF.HI - segment->y.HALF.HI + 6) <= 12) {
             if (leader->action != 2 || leader->subAction > 1) {
-                if (func_020860dc(leader) != 0) {
+                if (PlCanBeMoved(leader) != 0) {
                     Entity *inserted = EmGetTama(segment, 2, 0);
                     if (inserted != NULL) {
                         inserted->z.HALF.HI = leader->z.HALF.HI;

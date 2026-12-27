@@ -4,7 +4,7 @@
 // Arrow actor (src/actor/object/arrow*.cpp).
 #include "engine/functions.h"
 
-void func_02086168(Entity *e);
+void UpdateProjectileLayer(Entity *e);
 
 #include "engine/player.h"
 

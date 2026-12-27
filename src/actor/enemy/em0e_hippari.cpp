@@ -54,7 +54,7 @@ void type2_buttobi(Entity *e) {
     Vars_Em0e *vars;
     s32 y;
 
-    func_02084788(e);
+    KnockbackMove(e);
     if (e->health == 0) {
         return;
     }

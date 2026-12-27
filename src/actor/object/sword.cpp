@@ -54,7 +54,7 @@ void sword_init(Entity *e) {
         } else {
             e->attackDamage = playerWork[e->type].nutBits.power * 2 + 4;
             sword_move(e);
-            SoundReqClipped(playerWork[e->type].entity, sword_swingSoundIds[func_02085620((u32)sword_swingSoundWeights)]);
+            SoundReqClipped(playerWork[e->type].entity, sword_swingSoundIds[GetWeightedRandomIndex((u32)sword_swingSoundWeights)]);
         }
         AddCheckSlot(e);
     } else {
@@ -368,7 +368,7 @@ void swordEvent(Entity *e) {
         return;
     }
     blocked = FALSE;
-    if (func_02089e34(e, 0, e->x.HALF.HI + dx, e->y.HALF.HI + dy)) {
+    if (CheckHitCell(e, 0, e->x.HALF.HI + dx, e->y.HALF.HI + dy)) {
         blocked = TRUE;
     }
     if (blocked) {

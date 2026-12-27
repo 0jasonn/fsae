@@ -26,7 +26,7 @@ BOOL shikake_req_check(SHIKAKEWORK *req); // original shikake_req_check(SHIKAKEW
 BOOL shikake_playercheck(SHIKAKEWORK *req); // 0x020220c0, original shikake_playercheck(SHIKAKEWORK_*), C++ linkage
 
 // Thumb helper inside the GetCellKind area (0x02083e68, plain symbol): the kind of the cell of a map layer.
-extern "C" u16 func_02083e68(u16 cell, u16 layer);
+extern "C" u16 GetCellKindForTileIndex(u16 cell, u16 layer);
 
 extern u32 shikakeRecords[]; // 8 byte records: [0] cell / layer / direction word, [1] entity pointer
 

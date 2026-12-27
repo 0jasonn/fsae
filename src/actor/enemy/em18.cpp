@@ -14,7 +14,7 @@
 // the sprite fields oamPriority and drawList.
 void Em18(Entity *e) {
     if (e->type != 0) {
-        func_02084700(e);
+        ApplyEnemyEventFlags(e);
         em18_actions[GetNextFunction(e)](e);
         ResolveCollisionLayer(e);
         e->spriteSettings.oamPriority = 1;
@@ -40,10 +40,10 @@ void em18_die(Entity *e) {
     EmDie(e);
 }
 
-// Like em18_die for the condition that func_02084a20 handles.
+// Like em18_die for the condition that EnemyVanish handles.
 void em18_encntdie(Entity *e) {
     delprtInfo(e);
-    func_02084a20(e);
+    EnemyVanish(e);
 }
 
 // Runs the handler of the current action of the leader.

@@ -46,7 +46,7 @@ void tama01_move1(Entity *e) {
         e->frame = 0;
         e->spriteSettings.palette = e->spriteSettings.palette ^ 1;
     }
-    func_0208b668(e);
+    tamaMove3(e);
     UpdateCollisionLayer(e);
     if (e->wallFlags != 0) {
         PutObjWork(e);

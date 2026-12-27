@@ -10,7 +10,7 @@
 // Main of em0b: the same check of the counter as Em0a, then the handler of the current action.
 void Em0b(Entity *e) {
     if (data_0212c540.unk_2 > 1) {
-        func_02084700(e);
+        ApplyEnemyEventFlags(e);
     }
     em0b_actions[e->action](e);
 }

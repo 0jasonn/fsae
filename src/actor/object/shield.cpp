@@ -24,7 +24,7 @@ void shieldMove(Entity *e) {
             e->hitbox = shieldHitboxTable[owner->animationState >> 1];
             playerWork[e->type].shieldStatus &= 0x7f;
             e->statusFlags = (owner->statusFlags + 1) | 0x20;
-            func_02084320(e);
+            AddCheckSlotFirst(e);
         } else if ((e->contactFlags & 0x80) && e->contactedEntity->spriteIndex != 0x2e) {
             if (v->hitSoundTimer == 0) {
                 SoundReqClipped(owner, 0x1e);

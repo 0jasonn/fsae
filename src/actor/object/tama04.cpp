@@ -6,7 +6,7 @@
 
 extern const EntityFunc tama03_actions[]; // Tama03 action table, indexed by e->action
 extern const EntityFunc tama04_normalActions[]; // tama04_normal action table, indexed by e->action
-extern const EntityFunc tama04_actions[]; // Tama04 action table, indexed by func_02085294
+extern const EntityFunc tama04_actions[]; // Tama04 action table, indexed by GetObjNextFunction
 
 // Tama03, 0x0207e5c0. Runs the action of the current state.
 void Tama03(Entity *e) {
@@ -21,9 +21,9 @@ void tama03_nop(void) {
 void tama03_nop2(void) {
 }
 
-// Tama04, 0x0207e5e4. Runs the state of the kind returned by func_02085294.
+// Tama04, 0x0207e5e4. Runs the state of the kind returned by GetObjNextFunction.
 void Tama04(Entity *e) {
-    tama04_actions[func_02085294()](e);
+    tama04_actions[GetObjNextFunction()](e);
 }
 
 // tama04_normal, 0x0207e60c. Runs the current action.
@@ -58,7 +58,7 @@ void tama04_init(Entity *e) {
 // flick.
 void tama04_move(Entity *e) {
     UpdateAnimationSingleFrame(e);
-    if (func_0208b668(e) == 0) {
+    if (tamaMove3(e) == 0) {
         if (e->wallFlags == 0xffff) {
             PutObjWork(e);
         } else {

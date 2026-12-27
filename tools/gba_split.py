@@ -4,7 +4,8 @@ Inputs (saved copies, dsd regenerates its own once the units exist): scratch/gba
 scratch/gba/gap.o (dsd's delinked object of the same gap, for its relocations). To recreate them, remove the src/gba
 units from config/eur/arm9/delinks.txt, run `tools/dsd.exe delink` and `tools/dsd.exe dis` (see build.ninja), copy the
 gap files that start at 0x0208309c, and restore delinks.txt.
-The saved copies keep the names of the day they were made; the units get today's names from symbols.txt, by address.
+The saved copies keep the names of the day they were made; the units get today's names from symbols.txt, by
+address. Comments above a `.global` line are kept.
 usage: python tools/gba_split.py"""
 import re, sys
 from pathlib import Path
@@ -50,8 +51,21 @@ unit_of = lambda a: next(n for n, s, e, _ in UNITS if s <= a < e)
 cross = {t for a, t in refs if unit_of(a) != unit_of(t)}
 print(len(cross), 'labels reached across units')
 
+
+def read_comments(path):
+    """Comment lines that stand above a `.global NAME` line, by name; they are put back into the regenerated file."""
+    found, block = {}, []
+    for line in path.read_text(encoding='utf-8').splitlines() if path.exists() else []:
+        m = re.match(r'    \.global (\S+)', line)
+        if m and block:
+            found[m.group(1)] = block
+        block = block + [line] if line.startswith('; ') else []
+    return found
+
+
 for name, s, e, desc in UNITS:
     out = Path(f'src/gba/{name}.s')
+    comments = read_comments(out)
     gba_asm.convert(GAP_S, GAP_O, out, s, e)
     text = current_names(out.read_text())
     for t in cross:
@@ -70,6 +84,10 @@ for name, s, e, desc in UNITS:
     lines[i:i] = [f'    .extern gba_L_{t:08x}' for t in sorted(used)] + [f'    .global gba_L_{t:08x}' for t in sorted(defined)]
     lines[0] = f'; {desc}'
     lines.insert(1, '; Hand-written GBA-era code (Thumb, a few ARM routines), assembled with mwasmarm.')
+    for label, block in comments.items():
+        if f'    .global {label}' in lines:
+            i = lines.index(f'    .global {label}')
+            lines[i:i] = block
     out.write_text(NL.join(lines) + NL, newline=NL)
     gba_asm.fix(out)
     text = out.read_text()

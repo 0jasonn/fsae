@@ -104,7 +104,7 @@ void boots_plsync(Entity *e, Entity *tmpl) {
     ((Hitbox *)e->hitbox)->halfWidth = boots_hitboxRects[(e->animationState >> 1) * 4 + 2];
     ((Hitbox *)e->hitbox)->halfHeight = boots_hitboxRects[(e->animationState >> 1) * 4 + 3];
     anim = e->animationState & 0xe;
-    func_0208a224(e, 0, boots_cellCheckOffsets[anim], boots_cellCheckOffsets[anim + 1]);
+    HitCellRelative(e, 0, boots_cellCheckOffsets[anim], boots_cellCheckOffsets[anim + 1]);
 }
 
 // Empty action of the boots object (entry of its action table at 0x021165b4), directly after boots_plsync.

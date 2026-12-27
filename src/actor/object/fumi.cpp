@@ -18,7 +18,7 @@ int fumiCheck(Entity *e) {
     int result;
     int kind;
 
-    result = func_02084110(e);
+    result = GetTouchingPlayerMask(e);
     if (result != 0) {
         VARS(Vars_Fumi, e)->cellEvent = 0xffff;
         return result;
@@ -37,7 +37,7 @@ int fumiCheck(Entity *e) {
 int fumiCheck2(Entity *e) {
     int result;
 
-    result = func_02084110(e);
+    result = GetTouchingPlayerMask(e);
     if (result != 0) {
         return result;
     }

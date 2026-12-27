@@ -86,7 +86,7 @@ void set07_init(Entity *e) {
 // Slides until timer runs out, then writes the block back to the map.
 void set07_move(Entity *e) {
     MoveDir(e);
-    func_02085d78(e);
+    PushOutPlayers(e);
     e->timer--;
     if (e->timer == 0) {
         writeCell(e);

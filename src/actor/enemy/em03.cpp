@@ -6,18 +6,18 @@
 // Actor em03: a hopping enemy that can cling to a player. Two of them can be partners (type2 1), for example the two
 // pieces that em07 splits into.
 
-// Per-frame update: runs the handler for the enemy's condition. When func_020849c8 returns an object, func_02084ab8
-// handles the frame with it instead.
+// Per-frame update: runs the handler for the enemy's condition. Over a pit, water or lava RunEnemyHazard handles the frame
+// instead.
 void Em03(Entity *e) {
-    func_02084700(e);
-    Entity *partner = func_020849c8(e);
-    if (partner != 0) {
+    ApplyEnemyEventFlags(e);
+    int hazard = EnemyCheckHazard(e);
+    if (hazard != 0) {
         if (!(e->statusFlags & 0x80) && e->timer == 1) {
             aibou_check(e);
         }
-        func_02084ab8(e, partner);
+        RunEnemyHazard(e, hazard);
     } else {
-        em03_noPartnerActions[GetNextFunction(e)](e);
+        em03_noHazardActions[GetNextFunction(e)](e);
     }
 }
 
@@ -48,7 +48,7 @@ void em03_damage(Entity *e) {
         }
         InitAnimationForceUpdate(e, 0);
     } else {
-        GenericKnockback(e, em03_noPartnerActions);
+        GenericKnockback(e, em03_noHazardActions);
     }
 }
 

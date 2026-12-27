@@ -283,7 +283,7 @@ BOOL hit_hajikikokin(Entity *e, Entity *t, u8 unused) {
 
 // Hit that does nothing but its call (0x02085e08) with the same arguments.
 BOOL hit_orghosei(Entity *e, Entity *t, u8 unused) {
-    func_02085e08(e, t);
+    PushOutEntity(e, t);
     return 0;
 }
 
@@ -302,7 +302,7 @@ BOOL hit_stalescape(Entity *e, Entity *t, u8 unused) {
 BOOL hit_rupeelike(Entity *e, Entity *t, u8 unused) {
     u16 bits;
 
-    if (func_020860dc(e) != 0) {
+    if (PlCanBeMoved(e) != 0) {
         if ((playerWork[e->type].statusFlags & 0x81) == 0 && playerWork[e->type].swimState == 0) {
             playerWork[e->type].itemsBlocked |= 0x80;
             playerWork[e->type].unk_0a |= 0x80;
@@ -651,7 +651,7 @@ BOOL hit_dengekidamage(Entity *e, Entity *t, u8 mode) {
     HIT_DAMAGE_OBJECT(e)->knockbackDuration = *(u8 *)&t->attackKnockback;
     HIT_DAMAGE_OBJECT(e)->knockbackDirection = mode ^ 0x10;
     HIT_DAMAGE_OBJECT(e)->health = decVital(HIT_DAMAGE_OBJECT(e), t);
-    func_0208ab50(e);
+    PlSetElectricShock(e);
     if (t->iframes == 0) {
         t->iframes = 0xff;
     }

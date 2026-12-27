@@ -133,7 +133,7 @@ void throw_throw_080560(Entity *e) {
                 }
             }
         } else {
-            func_02086168(e);
+            UpdateProjectileLayer(e);
             ObjLiftPrioCheck(e);
             thrown->x.WORD = e->x.WORD;
             thrown->y.WORD = e->y.WORD;

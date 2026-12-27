@@ -65,7 +65,7 @@ void BeforePlayer(Entity *e) {
     e->y.HALF.HI -= playerWork[e->type].yOffset;
     playerWork[e->type].yOffset = 0;
     if (playerWork[e->type].statusFlags & 0x400) {
-        func_0208919c(e);
+        PlCancelItems(e);
     }
 }
 
@@ -92,7 +92,7 @@ void AfterPlayer(void) {
             }
             if (player->itemsBlocked != 0) {
                 if (player->paletteBits.bind == 0 || !(player->hitFlags & 0x20)) {
-                    func_0208919c(player->entity);
+                    PlCancelItems(player->entity);
                 }
             }
             if (VARS(PlayerEntityVars, player->entity)->cooldown != 0) {
@@ -107,7 +107,7 @@ void AfterPlayer(void) {
             player->unk_0a &= 0xf;
             player->statusFlags &= 0xfffd;
             player->magnetFlags &= 0xef;
-            func_020855bc(player->entity);
+            UpdateIframes(player->entity);
             if (VARS(PlayerEntityVars, player->entity)->stunCounter != 0) {
                 VARS(PlayerEntityVars, player->entity)->stunCounter++;
             }
@@ -261,7 +261,7 @@ void PlayerTrans(void) {
             }
         }
         if (playerWork[i].statusFlags & 4) {
-            func_0208a95c(playerWork[i].entity);
+            PlSyncChildPos(playerWork[i].entity);
         }
         if (playerWork[i].weapon != 0) {
             PlWeaponSync(playerWork[i].entity, playerWork[i].weapon);

@@ -14,7 +14,7 @@
 // Data used by the entity pool and its lists (declared here, not in a shared header yet)
 extern const u8 defaultHitbox[];
 extern EntityFunc objKindMoveFuncs[];
-void func_02084460(void);
+void RegistCheckTarget(void);
 
 // Entities are 0x80 bytes apart in the pool
 #define ENTITY_POOL_STRIDE 0x80
@@ -60,7 +60,7 @@ void ObjMove(void) {
             do {
                 objKindMoveFuncs[((Entity *)node)->objKind]((Entity *)node);
                 if (node == objMoveNode) {
-                    func_02084460();
+                    RegistCheckTarget();
                 }
                 node = objMoveNode->next;
                 objMoveNode = node;

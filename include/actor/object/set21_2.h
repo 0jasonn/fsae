@@ -5,7 +5,7 @@
 #include "actor/object/set1f.h" // Cockpit_GetTableByte
 
 // Functions and tables the set21 init uses.
-extern "C" void func_02085fac(Entity *e);     // thumb, no original name
+extern "C" void RegisterInteractEntity(Entity *e); // for the A button check of the players
 extern const u8 set21_hitbox[];              // hitbox table of the set21 actor (set21_hitbox)
 // Actor fields of the Set21 item-carrier (file-local overlay).
 typedef struct Vars_Set21 {

@@ -23,7 +23,7 @@ extern const u8 em2b_hitbox[];
 // Per-frame update: runs the handler of the current action.
 void Em2b(Entity *e) {
     if (data_0212c540.unk_2 > 1) {
-        func_02084700(e);
+        ApplyEnemyEventFlags(e);
     }
     em2b_actions[e->action](e);
 }

@@ -31,7 +31,7 @@ void set38_init(Entity *e) {
         em12_typeMasks[e->areaIndex] |= flagBits[e->type & 0x1f];
     } else {
         if (e->type2 == 0) {
-            func_02085fac(e);
+            RegisterInteractEntity(e);
         }
     }
 
@@ -70,7 +70,7 @@ void set38_move(Entity *e) {
                 set38_child->timer = 2;
                 e->child = set38_child;
                 set38_child->parent = e;
-                func_02085fd0(e);
+                UnregisterInteractEntity(e);
             }
         }
         playerWork[e->interactPlayer - 1].facingLock &= 0x7f;
@@ -97,7 +97,7 @@ void set38_lift(Entity *e) {
 // Takes the object off its pedestal and starts the carried animation.
 void heart_throw_init(Entity *e) {
     e->parent->child = NULL;
-    func_02085fac(e->parent);
+    RegisterInteractEntity(e->parent);
     InitAnimationForceUpdate(e, 0);
     e->subAction++;
 }
@@ -150,7 +150,7 @@ void set38_put(Entity *e) {
     }
     e->parent->child = e;
     em12_typeMasks[e->parent->areaIndex] |= VARS(Vars_Set38, e->parent)->typeMask;
-    func_02085fd0(e->parent);
+    UnregisterInteractEntity(e->parent);
     e->spriteSettings.draw = 1;
     e->action = 1;
     e->subAction = 0;

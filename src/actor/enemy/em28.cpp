@@ -163,7 +163,7 @@ void em28_dush(Entity *e) {
             V(e)->turnTimeout = 0x12c;
             target = V(e)->target;
             V(e)->turnStartDir = startDir;
-            diff = (func_02086220(target->x.HALF.HI - e->x.HALF.HI, target->y.HALF.HI - e->y.HALF.HI) - startDir * 8) & 0xff;
+            diff = (CalculateAngle(target->x.HALF.HI - e->x.HALF.HI, target->y.HALF.HI - e->y.HALF.HI) - startDir * 8) & 0xff;
             if (diff < 0x80) {
                 e->direction = (startDir + 8) & 0x18;
             } else {

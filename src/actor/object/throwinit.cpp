@@ -48,7 +48,7 @@ void throwinit(Entity *e) {
         e->hitType = 1;
         AddCheckSlot(e);
     } else {
-        func_02089988(&playerWork[e->type]);
+        PlClearHeldObject(&playerWork[e->type]);
         PutObjWork(e);
     }
 }

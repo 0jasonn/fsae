@@ -58,7 +58,7 @@ int sbRegistSub(u16 *key, u8 kind, STOPBLOCK_WORK_ *begin, STOPBLOCK_WORK_ *end)
             if (key[2] & 0xc00) {
                 block->key |= (key[2] & 0xc00) << 4;
             } else {
-                block->key |= func_0208af18(block->key) ? 0x8000 : 0x4000;
+                block->key |= GetLayer2ScreenEntry(block->key) ? 0x8000 : 0x4000;
             }
             block->key |= (kind != 0) ? 0x1000 : 0;
             block->state = keyHi;

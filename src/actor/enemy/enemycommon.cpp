@@ -282,7 +282,7 @@ void MultiEventSet(u16 *list, u8 a, u8 b, u8 c) {
         if (RegistStopBlock(list, c) != 0) {
             e = GetObjWork();
             if (e != NULL) {
-                if (func_02085024(e, list, c) != 0) {
+                if (InitObjFromEntry(e, list, c) != 0) {
                     e->areaIndex = c;
                     if (e->objKind == 6) {
                         if (e->objId != 0x21) {

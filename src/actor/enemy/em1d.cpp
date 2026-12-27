@@ -21,7 +21,7 @@ extern EntityFunc em1d_normalActions[];   // em1d_normalActions, indexed by e->a
 void Em1d(Entity *e) {
     u8 actionIndex;
 
-    func_02084700(e);
+    ApplyEnemyEventFlags(e);
     actionIndex = GetNextFunction(e);
     em1d_actions[actionIndex](e);
     ResolveCollisionLayer(e);
@@ -73,7 +73,7 @@ void em1d_damage(Entity *e) {
 }
 
 Entity *gieniGetAimPl(void);   // original gieniGetAimPl()
-extern "C" void func_02084794(Entity *e); // no original name yet
+extern "C" void KnockbackMoveFlying(Entity *e);
 void seqset(Entity *e, int baseAnim);      // original seqset(OBJ_WORK_*, int)
 extern const u8 em1d_hitbox[];
 
@@ -81,7 +81,7 @@ extern const u8 em1d_hitbox[];
 // player).
 void em1d_buttobi(Entity *e) {
     UpdateAnimationSingleFrame(e);
-    func_02084794(e);
+    KnockbackMoveFlying(e);
     if (e->knockbackDuration != 1) {
         return;
     }
@@ -180,7 +180,7 @@ void em1d_possess(Entity *e) {
     }
     slot = e->child->type * 0x94;
     if (data_0212ceec[slot] != 0) {
-        func_02084a20(e);
+        EnemyVanish(e);
         return;
     }
     if ((*(u16 *)&data_0212cee6[slot] & 1) != 0) {

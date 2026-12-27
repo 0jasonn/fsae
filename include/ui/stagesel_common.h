@@ -19,8 +19,8 @@
 extern "C" s32 WXC_GetStateCode(void);
 extern "C" {
 s32 Knife_Message_selectionDialog_getResult(void *a);
-void func_0208b644(Entity *e);
-int func_02085294(void);
+void tamaMove2(Entity *e);
+int GetObjNextFunction(void);
 void SoundInit(void);
 }
 int ZeldaFadeFlagGet(void); // 0x0205b6f0, C++ symbol _Z16ZeldaFadeFlagGetv
@@ -60,7 +60,7 @@ extern const u8 tama0e_hitbox[];
 extern const u8 tama0e_dropItems[];
 extern const u8 tama0c_hitbox[];
 extern const EntityFunc tama0d_actions[];
-void func_0208b628(Entity *e);
+void tamaMove2Reflect(Entity *e);
 void SKemuriSet(Entity *e);
 extern u8 data_0212ceb4[];
 extern const u8 sword_swingSoundWeights[];

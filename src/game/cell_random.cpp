@@ -23,7 +23,7 @@ void random_baneyuka_set(u16 key, u16 index) {
     if ((Random() & 1) == 0) {
         cell = 0x20;
     }
-    func_02083694((u16)cell, index, 0x4000);
+    SetCellKind((u16)cell, index, 0x4000);
 }
 
 // Places the ochiba tile at the cell of key, chosen at random (the 0x8000 variant is used for key 0xcb)
@@ -44,14 +44,14 @@ void random_ochiba_set(u16 key, u16 index) {
     }
     if ((u16)(key + 0x43 + 0xff00) <= 1) {
         tile = (Random() & 0xff) < 0x7f ? 0xbb : 0xb1;
-        func_02083694(tile, index, 0x4000);
+        SetCellKind(tile, index, 0x4000);
         return;
     }
     if (key != 0xcb && key != 0xbe) {
         return;
     }
     tile = (Random() & 0xff) < 0x7f ? 0xc9 : 0xbf;
-    func_02083694(tile, index, 0x8000);
+    SetCellKind(tile, index, 0x8000);
 }
 
 // Places the rupeemizu tile at the cell of key 0x82, chosen at random between two tiles
@@ -64,7 +64,7 @@ void random_rupeemizu_set(u16 key, u16 index) {
     if (state == 3 || state == 0) {
         if (key == 0x82) {
             tile = (Random() & 0xff) < 0x7f ? 0x81 : 0x80;
-            func_02083694(tile, index, 0x4000);
+            SetCellKind(tile, index, 0x4000);
         }
         return;
     }
@@ -79,6 +79,6 @@ void random_rupeemizu_set(u16 key, u16 index) {
     }
     if (key == 0x82) {
         tile = (Random() & 0xff) < 0x7f ? 0x81 : 0x80;
-        func_02083694(tile, index, 0x4000);
+        SetCellKind(tile, index, 0x4000);
     }
 }

@@ -241,5 +241,5 @@ void em19_atafuta(Entity *e) {
         e->direction = (Random() & 0x18) + 4;
     }
     ProcessMovement0Reflect(e);
-    func_02085990(e);
+    UpdateAnimationFourFrames(e);
 }

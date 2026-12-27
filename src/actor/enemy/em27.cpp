@@ -8,7 +8,7 @@
 
 // Per-frame update: runs the handler for the enemy's condition.
 void Em27(Entity *e) {
-    func_02084700(e);
+    ApplyEnemyEventFlags(e);
     em27_mainTable[GetNextFunction(e)](e);
 }
 

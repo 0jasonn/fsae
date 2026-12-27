@@ -136,7 +136,7 @@ void kukiRangeSet(Entity *e, Entity *target, u16 speed) {
     s32 moveX;
     s32 moveY;
 
-    angle = func_02086220(target->x.HALF.HI - e->x.HALF.HI, target->y.HALF.HI - e->y.HALF.HI);
+    angle = CalculateAngle(target->x.HALF.HI - e->x.HALF.HI, target->y.HALF.HI - e->y.HALF.HI);
     if (speed < 4) {
         speed = 4;
     }

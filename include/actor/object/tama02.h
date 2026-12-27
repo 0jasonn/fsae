@@ -7,7 +7,7 @@
 #include "global.h"
 
 extern "C" {
-void func_0208b644(Entity *e); // label, thumb, no C++ name
+void tamaMove2(Entity *e); // label, thumb, no C++ name
 }
 
 extern const EntityFunc tama02_actions[]; // tama02 dispatcher action table, indexed by e->action

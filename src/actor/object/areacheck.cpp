@@ -8,7 +8,7 @@ int heart_areaCheck(Entity *e) {
     i = 0;
     if ((s32)gameState.playerCount > 0) {
         do {
-            if (func_02083ed8(e, playerWork[i].entity)) {
+            if (CheckEntityTouch(e, playerWork[i].entity)) {
                 return 1;
             }
             i++;

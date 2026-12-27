@@ -74,7 +74,7 @@ void pot_throw_throw(Entity *e) {
                 if (playerIndex == e->child->type) {
                     pot_ware(e);
                 }
-                func_0208919c(e->child);
+                PlCancelItems(e->child);
                 return;
             }
         }

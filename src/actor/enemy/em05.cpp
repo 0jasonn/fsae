@@ -46,7 +46,7 @@ void em05_damage(Entity *e) {
 
 // Stun handler: runs the shared stun code and restores the saved hitType when the stun is over.
 void em05_stop(Entity *e) {
-    func_02084f54(e);
+    GenericConfused(e);
     if (e->confusedTime == 0) {
         e->hitType = V(e)->savedHitType;
     }
@@ -294,23 +294,23 @@ void em0d_die(Entity *e) {
     }
 }
 
-// Per-frame update of em0d: like em03 it uses func_020849c8 and func_02084ab8, otherwise it runs the handler for the
-// enemy's condition (em0d_noContactActions).
+// Per-frame update of em0d: like em03 it uses EnemyCheckHazard and RunEnemyHazard, otherwise it runs the handler for the
+// enemy's condition (em0d_noHazardActions).
 void Em0d(Entity *e) {
     if (data_0212c540.unk_2 > 1) {
-        func_02084700(e);
+        ApplyEnemyEventFlags(e);
     }
-    Entity *hitResult = func_020849c8(e);
-    if (hitResult != 0) {
-        func_02084ab8(e, hitResult);
+    int hazard = EnemyCheckHazard(e);
+    if (hazard != 0) {
+        RunEnemyHazard(e, hazard);
     } else {
-        em0d_noContactActions[GetNextFunction(e)](e);
+        em0d_noHazardActions[GetNextFunction(e)](e);
     }
 }
 
 // Per-frame update: runs the handler for the enemy's condition, then settles the collision layer and the draw order.
 void Em06(Entity *e) {
-    func_02084700(e);
+    ApplyEnemyEventFlags(e);
     em06_actions[GetNextFunction(e)](e);
     ResolveCollisionLayer(e);
     e->spriteSettings.oamPriority = 1;
@@ -599,7 +599,7 @@ void em08_damage(Entity *e) {
 // Knockback: looks for a candle nearby (searchCandle) while being thrown back.
 void em08_buttobi(Entity *e) {
     searchCandle(e);
-    func_02084788(e);
+    KnockbackMove(e);
 }
 
 // Sets up picture and hitbox.

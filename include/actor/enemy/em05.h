@@ -33,7 +33,7 @@ extern const EntityFunc em06_actions[];
 extern const EntityFunc em06_normalActions[];
 extern const EntityFunc em07_actions[];
 extern const EntityFunc em07_normalActions[];
-extern const EntityFunc em0d_noContactActions[];
+extern const EntityFunc em0d_noHazardActions[];
 extern const EntityFunc em08_actions[];
 extern const EntityFunc em08_normalActions[];
 extern const EntityFunc em08_liftActions[];

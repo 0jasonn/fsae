@@ -15,7 +15,7 @@ void throw_move(Entity *e) {
     player = playerWork[type].entity;
     if (VARS(Tama11Vars, e)->copiedKind == child->objKind || VARS(Tama11Vars, e)->copiedId == child->objId) {
         if (child->action != 2) {
-            func_02089988(&playerWork[type]);
+            PlClearHeldObject(&playerWork[type]);
             PutObjWork(e);
             return;
         }
@@ -28,6 +28,6 @@ void throw_move(Entity *e) {
         e->zVelocity = 0;
         return;
     }
-    func_02089988(&playerWork[type]);
+    PlClearHeldObject(&playerWork[type]);
     PutObjWork(e);
 }

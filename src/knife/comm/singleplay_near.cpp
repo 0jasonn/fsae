@@ -114,7 +114,7 @@ void Knife_Single_SinglePlay_UpdateNear(void *self, SpWorkPair *pair) {
         } else {
             pair->entity1->y.HALF.LO = 0;
         }
-        func_0208a06c(pair->entity1);
+        PlSetWallFlags(pair->entity1);
         if (pair->entity1->wallFlags & maskX) {
             pair->entity1->x.HALF.HI = savedX;
         }
@@ -265,7 +265,7 @@ void Knife_Single_SinglePlay_UpdateNear(void *self, SpWorkPair *pair) {
                         pair->entity0->x.HALF.HI = pair->entity0->x.HALF.HI - limit;
                     }
                 }
-                func_0208a06c(pair->entity0);
+                PlSetWallFlags(pair->entity0);
                 if (pair->entity0->animationState & 2) {
                     if (pair->entity0->wallFlags & maskX) {
                         pair->entity0->y.HALF.HI = leaderPos.y;
@@ -429,7 +429,7 @@ void Knife_Single_SinglePlay_UpdateNear(void *self, SpWorkPair *pair) {
                 }
             }
         }
-        func_0208a06c(pair->entity1);
+        PlSetWallFlags(pair->entity1);
         if (pair->entity1->wallFlags & maskX) {
             pair->entity1->x.HALF.HI = savedX;
         }

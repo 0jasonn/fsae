@@ -19,13 +19,13 @@ void set53_move(Entity *e) {
         if ((player->jumpStatus & 0x80) || (player->statusFlags & 0x1000)) {
             continue;
         }
-        if (func_02085e08(e, player->entity) == 0) {
+        if (PushOutEntity(e, player->entity) == 0) {
             continue;
         }
         if (player->shieldStatus != 0) {
             continue;
         }
-        func_0208919c(player->entity);
+        PlCancelItems(player->entity);
         if ((0x40 & player->actionFlags) || (player->statusFlags & 0x80)) {
             continue;
         }

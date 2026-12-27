@@ -10,7 +10,7 @@
 // Per-frame update: runs the handler for the enemy's condition (GetNextFunction).
 void Em1a(Entity *e) {
     if (data_0212c540.unk_2 > 1) {
-        func_02084700(e);
+        ApplyEnemyEventFlags(e);
     }
     em1a_actions[GetNextFunction(e)](e);
 }

@@ -51,16 +51,16 @@
     .extern _Z26GetActTileRelativeToEntityP9OBJ_WORK_ss
     .extern _Z32GetCollisionDataRelativeToEntityP9OBJ_WORK_ii
     .extern _Z21GetActTileForCellKindi
-    .extern _Z13func_02083ed8P9OBJ_WORK_S0_
+    .extern _Z16CheckEntityTouchP9OBJ_WORK_S0_
     .extern _Z12AddCheckSlotP9OBJ_WORK_
     .extern _Z8QueueDmamPvt
-    .extern _Z13func_02084700P9OBJ_WORK_
+    .extern _Z20ApplyEnemyEventFlagsP9OBJ_WORK_
     .extern _Z16ProcessMovement2P9OBJ_WORK_
     .extern _Z23ProcessMovement1ReflectP9OBJ_WORK_
-    .extern _Z13func_020849c8P9OBJ_WORK_
+    .extern _Z16EnemyCheckHazardP9OBJ_WORK_
     .extern _Z15GetNextFunctionP9OBJ_WORK_
     .extern _Z19LinearMoveDirectionP9OBJ_WORK_lh
-    .extern _Z13func_02085620m
+    .extern _Z22GetWeightedRandomIndexm
     .extern _Z12CopyPositionP9OBJ_WORK_S0_
     .extern _Z21ResolveCollisionLayerP9OBJ_WORK_
     .extern _Z29UpdateSpriteForCollisionLayerP9OBJ_WORK_
@@ -232,137 +232,137 @@
     .extern frameState
     .extern TamaInit
     .extern func_02083184
-    .extern func_02083188
-    .extern func_02083348
-    .extern func_0208352c
-    .extern func_020835bc
-    .extern func_020836b8
-    .extern func_02083a5c
-    .extern func_02083c08
+    .extern DrawEntityList
+    .extern DrawEntitySprite
+    .extern DrawEntityShadow
+    .extern DrawEntityGroundFx
+    .extern CopyBgScreenWindow
+    .extern boomerang_wait
+    .extern boomerang_hitCell
     .extern func_02083c64
     .extern GetActTileAtWorldCoords
     .extern GetCollisionDataAtWorldCoords
-    .extern func_02083d84
-    .extern func_02083d90
-    .extern func_02083dd4
-    .extern func_02083de0
-    .extern func_02083e18
-    .extern func_02083e44
+    .extern GetCellKindRelativeR1
+    .extern GetCellKindAtEntityR1
+    .extern GetActTileRelativeR1
+    .extern GetActTileAtEntityR1
+    .extern GetCollisionDataRelativeR1
+    .extern GetCollisionDataR1
     .extern func_020840b0
     .extern func_020840bc
     .extern func_020840c0
     .extern RemoveCheckSlot
     .extern func_02084264
     .extern func_02084368
-    .extern func_02084374
+    .extern CheckHitPairs
     .extern func_02084910
-    .extern func_02084a44
+    .extern CheckEnemyLifeTime
     .extern func_02084b54
-    .extern func_02084ee4
+    .extern MarkCellBlocked
     .extern func_0208528c
-    .extern func_02085294
-    .extern func_020852d8
-    .extern func_02085314
-    .extern func_02085344
-    .extern func_02085370
-    .extern func_02085374
-    .extern func_0208549c
-    .extern func_020854c8
-    .extern func_020855bc
-    .extern func_02085648
-    .extern func_020867d8
-    .extern func_020868b0
+    .extern GetObjNextFunction
+    .extern SetSortPriority
+    .extern KnockbackStepFlying
+    .extern KnockbackStep
+    .extern UpdateWallFlagsDir
+    .extern UpdateWallFlags
+    .extern LinearMoveSlide
+    .extern LinearMoveStep
+    .extern UpdateIframes
+    .extern EnqueueSFXKeepEntity
+    .extern PlGetReviveCostCore
+    .extern PlStartDead
     .extern func_020870c8
     .extern func_020874e0
-    .extern func_02087868
-    .extern func_020878f0
-    .extern func_02087920
-    .extern func_02087978
-    .extern func_02087aa4
-    .extern func_02087af8
+    .extern PlRideBoat_SetMotion
+    .extern PlFloorSkipIfPulled
+    .extern PlFloorSkipIfSwimming
+    .extern PlFloorSaveCell
+    .extern PlDriftToCellCenter
+    .extern PlFloorSkipIfAirborne
     .extern func_02087f98
-    .extern func_02088530
-    .extern func_020886fc
-    .extern func_0208883c
+    .extern PlItemDispatch
+    .extern PlIsPushingBlock
+    .extern PlStartLift
     .extern func_02088e90
-    .extern func_02088fec
-    .extern func_0208900c
-    .extern func_02089030
+    .extern PlTryStartLiftItem
+    .extern PlTryStartItem
+    .extern PlTryStartHeldItem
     .extern func_02089084
-    .extern func_0208908c
-    .extern func_020891b0
-    .extern func_020891e8
-    .extern func_020891ec
-    .extern func_0208920c
-    .extern func_02089270
-    .extern func_02089288
-    .extern func_020892a4
-    .extern func_020892b8
-    .extern func_020892d0
-    .extern func_020892e4
-    .extern func_020892fc
-    .extern func_02089314
-    .extern func_020893a0
-    .extern func_02089464
-    .extern func_02089478
-    .extern func_020894b4
-    .extern func_02089500
-    .extern func_02089518
-    .extern func_020895e0
-    .extern func_0208961c
-    .extern func_0208964c
-    .extern func_02089688
-    .extern func_0208968c
-    .extern func_0208981c
-    .extern func_020898d4
-    .extern func_02089940
-    .extern func_02089958
-    .extern func_02089964
-    .extern func_0208998c
-    .extern func_0208999c
-    .extern func_020899ac
-    .extern func_020899c8
+    .extern PlUpdateItems
+    .extern PlCanCreateItemObj
+    .extern PlEndItem
+    .extern PlEndItemAndReturn
+    .extern PlCreateItemObjOnce
+    .extern PlSetSlotAttackBits
+    .extern PlClearSlotAttackBits
+    .extern PlSetSlotMoveLock
+    .extern PlClearSlotMoveLock
+    .extern PlSetSlotFacingLock
+    .extern PlClearSlotFacingLock
+    .extern PlEnsureSwordObj
+    .extern PlSetWeaponObj
+    .extern PlCancelItemsCore
+    .extern PlItemAnimate
+    .extern PlItemSetMotion
+    .extern PlCheckFacingWall
+    .extern PlIsItemButtonHeld
+    .extern PlGetSlotBit
+    .extern PlFindPlayerToPush
+    .extern PlCheckPushedPlayer
+    .extern PlItemInit
+    .extern PlFindPlayerInFront
+    .extern PlFindNextPlayerInFront
+    .extern PlCheckJumpToUpperFloor
+    .extern PlUpdateAnimation
+    .extern PlStopMoveThisFrame
+    .extern PlNextSubAction
+    .extern PlCheckNewState
+    .extern PlClearHeldObjectCore
+    .extern PlSetNormalAction
+    .extern PlSetRideAction
+    .extern SearchPairList
     .extern func_020899cc
-    .extern func_020899ec
-    .extern func_02089a18
-    .extern func_02089aec
-    .extern func_02089b18
-    .extern func_02089bc0
-    .extern func_02089bd8
-    .extern func_02089c70
-    .extern func_02089c84
-    .extern func_02089e44
-    .extern func_02089e64
-    .extern func_0208a054
-    .extern func_0208a08c
-    .extern func_0208a224
-    .extern func_0208a238
-    .extern func_0208a240
+    .extern PlResetToNormalCore
+    .extern PlUpdateKnockback
+    .extern PlCheckPushingWallCore
+    .extern PlSelectMotion
+    .extern PlRunFloorHandler
+    .extern PlGetFloorTypeCore
+    .extern PlReadInputDirection
+    .extern PlCheckLedgeJump
+    .extern PlMoveStep
+    .extern PlUpdateBootsDash
+    .extern PlGetFrontColl
+    .extern PlSetWallFlagsCore
+    .extern HitCellRelative
+    .extern HitCellAtEntity
+    .extern HitCell
     .extern func_0208a3c8
-    .extern func_0208a3d0
-    .extern func_0208a3ec
-    .extern func_0208a42c
-    .extern func_0208a42e
-    .extern func_0208a43c
-    .extern func_0208a4ec
-    .extern func_0208a5e4
-    .extern func_0208a68c
-    .extern func_0208a6a0
+    .extern PlSetDirFromInput
+    .extern PlCheckLandingCell
+    .extern PlGetWork
+    .extern PlGetWorkByNo
+    .extern PlSetWalkMotion
+    .extern PlCheckInteract
+    .extern PlCheckDeath
+    .extern PlStopSlide
+    .extern PlIceMove
     .extern func_0208a724
-    .extern func_0208a794
-    .extern func_0208a7b4
-    .extern func_0208a7f8
-    .extern func_0208a820
-    .extern func_0208a918
-    .extern func_0208a93c
-    .extern func_0208a970
-    .extern func_0208aa04
-    .extern func_0208aaa4
-    .extern func_0208aac0
+    .extern PlSlowSlide
+    .extern PlAddSlide
+    .extern PlSetSlideFromInput
+    .extern PlSetStandMotion
+    .extern PlCheckStuckInWall
+    .extern PlCheckBoxedIn
+    .extern PlReturnToSafeCellCore
+    .extern PlWalkMove
+    .extern PlCheckUnsafeFloor
+    .extern PlCheckOtherColorPanel
     .extern CheckLayerTransition
     .extern func_0208af08
     .extern func_0208b720
-    .extern func_0208b9f4
+    .extern PlJumpMain
     .extern gameState
     .extern localPlayerIndex
     .extern mapState
@@ -407,23 +407,27 @@ _Z13UpdateGravityP9OBJ_WORK_i:
     .byte 0x00 ; 020856ef
 
     .thumb
-    .global func_020856f0
-    .type func_020856f0, @function
-func_020856f0:
+; TestHitboxOverlap and, when it hits, the facing test TestFacingPoint toward the hitbox center it returns in r2/r3
+; (flag result).
+    .global TestHitboxOverlapFacing
+    .type TestHitboxOverlapFacing, @function
+TestHitboxOverlapFacing:
     push {lr} ; 020856f0 push {lr}
-    bl func_02085700 ; 020856f2 bl func_02085700
+    bl TestHitboxOverlap ; 020856f2 bl TestHitboxOverlap
     beq .L_020856fc ; 020856f6 beq .L_020856fc
-    bl func_02085786 ; 020856f8 bl func_02085786
+    bl TestFacingPoint ; 020856f8 bl TestFacingPoint
 .L_020856fc:
     pop {pc} ; 020856fc pop {pc}
-    .size func_020856f0, . - func_020856f0
+    .size TestHitboxOverlapFacing, . - TestHitboxOverlapFacing
     .byte 0x00 ; 020856fe
     .byte 0x00 ; 020856ff
 
     .thumb
-    .global func_02085700
-    .type func_02085700, @function
-func_02085700:
+; Is r0's position inside r1's hitbox grown by (r2, r3), layers checked, offsetX mirrored by flipX; flag result,
+; center returned in r2/r3.
+    .global TestHitboxOverlap
+    .type TestHitboxOverlap, @function
+TestHitboxOverlap:
     push {r4, r5, r6, r7, lr} ; 02085700 push {r4, r5, r6, r7, lr}
     ldr r4, [r1, #0x48] ; 02085702 ldr r4, [r1, #0x48]
     ldrb r5, [r4, #0x6] ; 02085704 ldrb r5, [r4, #0x6]
@@ -479,40 +483,43 @@ func_02085700:
     lsl r0, r0, #0 ; 0208575e movs r0, r0
 .L_02085760:
     .word 0xc000 ; 02085760
-    .size func_02085700, . - func_02085700
+    .size TestHitboxOverlap, . - TestHitboxOverlap
 
     .thumb
-    .global func_02085764
-    .type func_02085764, @function
-func_02085764:
+; Returns 1 when TestOverlapFacing succeeds; tama0f: the raised shield of a player catches the projectile.
+    .global CheckOverlapFacing
+    .type CheckOverlapFacing, @function
+CheckOverlapFacing:
     push {lr} ; 02085764 push {lr}
-    bl func_02085774 ; 02085766 bl func_02085774
+    bl TestOverlapFacing ; 02085766 bl TestOverlapFacing
     beq .L_02085770 ; 0208576a beq .L_02085770
     mov r0, #0x1 ; 0208576c movs r0, #0x1
     pop {pc} ; 0208576e pop {pc}
 .L_02085770:
     mov r0, #0x0 ; 02085770 movs r0, #0x0
     pop {pc} ; 02085772 pop {pc}
-    .size func_02085764, . - func_02085764
+    .size CheckOverlapFacing, . - CheckOverlapFacing
 
     .thumb
-    .global func_02085774
-    .type func_02085774, @function
-func_02085774:
+; TestEntityOverlap(a, b, w, h) and then a faces b (TestFacingEntity); flag result.
+    .global TestOverlapFacing
+    .type TestOverlapFacing, @function
+TestOverlapFacing:
     push {lr} ; 02085774 push {lr}
     push {r2, r3} ; 02085776 push {r2, r3}
-    bl func_02085a9c ; 02085778 bl func_02085a9c
+    bl TestEntityOverlap ; 02085778 bl TestEntityOverlap
     beq .L_02085782 ; 0208577c beq .L_02085782
-    bl func_020857a0 ; 0208577e bl func_020857a0
+    bl TestFacingEntity ; 0208577e bl TestFacingEntity
 .L_02085782:
     pop {r2, r3} ; 02085782 pop {r2, r3}
     pop {pc} ; 02085784 pop {pc}
-    .size func_02085774, . - func_02085774
+    .size TestOverlapFacing, . - TestOverlapFacing
 
     .thumb
-    .global func_02085786
-    .type func_02085786, @function
-func_02085786:
+; CalculateDirectionTo from e to (r2, r3), mapped to a quarter by data_0211855c, compared with animationState >> 1.
+    .global TestFacingPoint
+    .type TestFacingPoint, @function
+TestFacingPoint:
     lsl r0, r0, #0 ; 02085786 movs r0, r0
     .word 0xb403b500 ; 02085788
     .word 0x8e408ec1 ; 0208578c
@@ -525,9 +532,11 @@ func_02085786:
     .word 0xe009bc03 ; 0208579c
 
     .thumb
-    .global func_020857a0
-    .type func_020857a0, @function
-func_020857a0:
+; The same with CalculateDirectionToEntity(e, other). Also 0x02085b54: the 32-step direction to quarter lookup both
+; use.
+    .global TestFacingEntity
+    .type TestFacingEntity, @function
+TestFacingEntity:
     push {lr} ; 020857a0 push {lr}
     .byte 0x03 ; 020857a2
     .byte 0xb4 ; 020857a3
@@ -537,9 +546,10 @@ func_020857a0:
     .word 0x0000bc03 ; 020857b0
 
     .thumb
-    .global func_020857b4
-    .type func_020857b4, @function
-func_020857b4:
+; Flag result: (e->animationState >> 1) == quarter r2 (tail shared by the two tests above).
+    .global TestFacingDirection
+    .type TestFacingDirection, @function
+TestFacingDirection:
     mov r3, #0x2a ; 020857b4 movs r3, #0x2a
     ldrb r3, [r0, r3] ; 020857b6 ldrb r3, [r0, r3]
     lsr r3, r3, #0x1 ; 020857b8 lsrs r3, r3, #0x1
@@ -551,11 +561,12 @@ func_020857b4:
     add r3, #0x1 ; 020857c2 adds r3, r3, #0x1
 .L_020857c4:
     pop {pc} ; 020857c4 pop {pc}
-    .size func_020857b4, . - func_020857b4
+    .size TestFacingDirection, . - TestFacingDirection
     .byte 0x00 ; 020857c6
     .byte 0x00 ; 020857c7
 
     .thumb
+; Adds a visible entity to the draw list of its priority, plays its queued sounds.
     .global _Z10DrawEntityP9OBJ_WORK_
     .type _Z10DrawEntityP9OBJ_WORK_, @function
 _Z10DrawEntityP9OBJ_WORK_:
@@ -620,14 +631,17 @@ _Z10DrawEntityP9OBJ_WORK_:
     pop {r0, r4} ; 02085838 pop {r0, r4}
 .L_0208583a:
     pop {r5, pc} ; 0208583a pop {r5, pc}
-    .global func_0208583c
-    .type func_0208583c, @function
-func_0208583c:
+; Returns the camera window test 0x02085858 (CheckOnScreen without the draw-mode shortcuts); set5c_block spawns smoke
+; only then.
+    .global CheckPosOnScreen
+    .type CheckPosOnScreen, @function
+CheckPosOnScreen:
     push {lr} ; 0208583c push {lr}
     bl .L_02085858 ; 0208583e bl #0x2085858
     add r0, r1, #0x0 ; 02085842 adds r0, r1, #0x0
     pop {pc} ; 02085844 pop {pc}
     lsl r0, r0, #0 ; 02085846 movs r0, r0
+; Camera window test: 0x181 x 0x121 around the view, z included.
     .global CheckOnScreen
     .type CheckOnScreen, @function
 CheckOnScreen:
@@ -670,17 +684,20 @@ CheckOnScreen:
     push {lr} ; 0208588a push {lr}
     pop {pc} ; 0208588c pop {pc}
     lsl r0, r0, #0 ; 0208588e movs r0, r0
-    .global _Z13func_02085890P9OBJ_WORK_PKhtt
-    .type _Z13func_02085890P9OBJ_WORK_PKhtt, @function
-_Z13func_02085890P9OBJ_WORK_PKhtt:
+; Collision bit at (x, y) of e's layer: quadrant bits below 0x10, special cells by a 16-bit 4x4 mask table; arrow,
+; beam, pot, set3e.
+    .global _Z17CheckPointBlockedP9OBJ_WORK_PKhtt
+    .type _Z17CheckPointBlockedP9OBJ_WORK_PKhtt, @function
+_Z17CheckPointBlockedP9OBJ_WORK_PKhtt:
     push {lr} ; 02085890 push {lr}
     bl .L_020858a4 ; 02085892 bl #0x20858a4
     add r0, r2, #0x0 ; 02085896 adds r0, r2, #0x0
     pop {pc} ; 02085898 pop {pc}
     lsl r0, r0, #0 ; 0208589a movs r0, r0
-    .global func_0208589c
-    .type func_0208589c, @function
-func_0208589c:
+; The same test at the entity's own position (shares the body at 0x020858a4).
+    .global CheckEntityBlocked
+    .type CheckEntityBlocked, @function
+CheckEntityBlocked:
     push {r4, lr} ; 0208589c push {r4, lr}
     ldrh r2, [r0, #0x32] ; 0208589e ldrh r2, [r0, #0x32]
     ldrh r3, [r0, #0x36] ; 020858a0 ldrh r3, [r0, #0x36]
@@ -747,9 +764,10 @@ func_0208589c:
     mov r2, #0x1 ; 0208590e movs r2, #0x1
     and r2, r4 ; 02085910 ands r2, r2, r4
     pop {r4, pc} ; 02085912 pop {r4, pc}
-    .global func_02085914
-    .type func_02085914, @function
-func_02085914:
+; x and y = (v & ~0xf) | 8.
+    .global SnapToCellCenter
+    .type SnapToCellCenter, @function
+SnapToCellCenter:
     push {r4} ; 02085914 push {r4}
     ldrh r2, [r0, #0x32] ; 02085916 ldrh r2, [r0, #0x32]
     ldr r3, [pc, #0x268] ; 02085918 ldr r3, [pc, #0x268]
@@ -766,9 +784,11 @@ func_02085914:
     pop {r4} ; 0208592e pop {r4}
     push {lr} ; 02085930 push {lr}
     pop {pc} ; 02085932 pop {pc}
-    .global _Z13func_02085934P9OBJ_WORK_h
-    .type _Z13func_02085934P9OBJ_WORK_h, @function
-_Z13func_02085934P9OBJ_WORK_h:
+; UpdateAnimationSingleFrame and, when the frame changed, queues the DMA of its tiles (0x02085a28) for graphics set
+; r1; kenfuri, link.
+    .global _Z22UpdateAnimationLoadGfxP9OBJ_WORK_h
+    .type _Z22UpdateAnimationLoadGfxP9OBJ_WORK_h, @function
+_Z22UpdateAnimationLoadGfxP9OBJ_WORK_h:
     push {lr} ; 02085934 push {lr}
     push {r1} ; 02085936 push {r1}
     bl _Z26UpdateAnimationSingleFrameP9OBJ_WORK_ ; 02085938 bl _Z26UpdateAnimationSingleFrameP9OBJ_WORK_
@@ -817,9 +837,10 @@ _Z26UpdateAnimationSingleFrameP9OBJ_WORK_:
     beq .L_020859f4 ; 0208598a beq #0x20859f4
     pop {pc} ; 0208598c pop {pc}
     lsl r0, r0, #0 ; 0208598e movs r0, r0
-    .global _Z13func_02085990P9OBJ_WORK_
-    .type _Z13func_02085990P9OBJ_WORK_, @function
-_Z13func_02085990P9OBJ_WORK_:
+; frameDuration - 4 and loads the next animation record on borrow; em16 dash, em19 panic run, enemy pit fall.
+    .global _Z25UpdateAnimationFourFramesP9OBJ_WORK_
+    .type _Z25UpdateAnimationFourFramesP9OBJ_WORK_, @function
+_Z25UpdateAnimationFourFramesP9OBJ_WORK_:
     push {lr} ; 02085990 push {lr}
     mov r1, #0x28 ; 02085992 movs r1, #0x28
     ldrb r2, [r0, r1] ; 02085994 ldrb r2, [r0, r1]
@@ -828,9 +849,11 @@ _Z13func_02085990P9OBJ_WORK_:
     blo .L_020859f4 ; 0208599a blo #0x20859f4
     pop {pc} ; 0208599c pop {pc}
     lsl r0, r0, #0 ; 0208599e movs r0, r0
-    .global _Z13func_020859a0P9OBJ_WORK_hh
-    .type _Z13func_020859a0P9OBJ_WORK_hh, @function
-_Z13func_020859a0P9OBJ_WORK_hh:
+; InitAnimationForceUpdate(e, r1) and queues the tiles of the first frame for graphics set r2; link_disp, set42,
+; set6b.
+    .global _Z20InitAnimationLoadGfxP9OBJ_WORK_hh
+    .type _Z20InitAnimationLoadGfxP9OBJ_WORK_hh, @function
+_Z20InitAnimationLoadGfxP9OBJ_WORK_hh:
     push {lr} ; 020859a0 push {lr}
     push {r2} ; 020859a2 push {r2}
     bl _Z24InitAnimationForceUpdateP9OBJ_WORK_h ; 020859a4 bl _Z24InitAnimationForceUpdateP9OBJ_WORK_h
@@ -931,6 +954,7 @@ _Z24InitAnimationForceUpdateP9OBJ_WORK_h:
     bl _Z8QueueDmamPvt ; 02085a58 bl _Z8QueueDmamPvt
     pop {r0, r4} ; 02085a5c pop {r0, r4}
     pop {pc} ; 02085a5e pop {pc}
+; Mirrors e->direction: x for wall bits 0xee00, y for 0xee.
     .global _Z16ReflectDirectionP9OBJ_WORK_t
     .type _Z16ReflectDirectionP9OBJ_WORK_t, @function
 _Z16ReflectDirectionP9OBJ_WORK_t:
@@ -956,11 +980,12 @@ _Z16ReflectDirectionP9OBJ_WORK_t:
     push {lr} ; 02085a82 push {lr}
     pop {pc} ; 02085a84 pop {pc}
     lsl r0, r0, #0 ; 02085a86 movs r0, r0
-    .global func_02085a88
-    .type func_02085a88, @function
-func_02085a88:
+; Returns 1/0 of TestEntityOverlap; set3d, tama0f, wanwan, ObjNearPlCheck.
+    .global CheckEntityOverlap
+    .type CheckEntityOverlap, @function
+CheckEntityOverlap:
     push {lr} ; 02085a88 push {lr}
-    bl func_02085a9c ; 02085a8a bl func_02085a9c
+    bl TestEntityOverlap ; 02085a8a bl TestEntityOverlap
     beq .L_02085a94 ; 02085a8e beq #0x2085a94
     mov r0, #0x1 ; 02085a90 movs r0, #0x1
     b .L_02085a96 ; 02085a92 b #0x2085a96
@@ -971,9 +996,11 @@ func_02085a88:
 gba_L_02085a98:
     push {r5, r6} ; 02085a98 push {r5, r6}
     b .L_02085aac ; 02085a9a b #0x2085aac
-    .global func_02085a9c
-    .type func_02085a9c, @function
-func_02085a9c:
+; Same layer and |dx| <= w, |dy| <= h (0 skips an axis), flag result. Also 0x02085a98: the entry without the layer
+; test.
+    .global TestEntityOverlap
+    .type TestEntityOverlap, @function
+TestEntityOverlap:
     push {r5, r6} ; 02085a9c push {r5, r6}
     mov r6, #0x50 ; 02085a9e movs r6, #0x50
     ldrh r5, [r0, r6] ; 02085aa0 ldrh r5, [r0, r6]
@@ -1011,9 +1038,10 @@ func_02085a9c:
     pop {r5, r6} ; 02085ad6 pop {r5, r6}
     push {lr} ; 02085ad8 push {lr}
     pop {pc} ; 02085ada pop {pc}
-    .global func_02085adc
-    .type func_02085adc, @function
-func_02085adc:
+; Returns r1 = animationState and r2 = byte offset of the map cell under e (r0 kept); setup for GetCellKindAhead.
+    .global GetEntityCellAndFacing
+    .type GetEntityCellAndFacing, @function
+GetEntityCellAndFacing:
     mov r3, #0x2a ; 02085adc movs r3, #0x2a
     ldrb r1, [r0, r3] ; 02085ade ldrb r1, [r0, r3]
     push {r4} ; 02085ae0 push {r4}
@@ -1032,9 +1060,11 @@ func_02085adc:
     add r2, r2, r3 ; 02085afa adds r2, r2, r3
     pop {r4} ; 02085afc pop {r4}
     lsl r0, r0, #0 ; 02085afe movs r0, r0
-    .global func_02085b00
-    .type func_02085b00, @function
-func_02085b00:
+; Moves the cell offset r2 one cell toward facing r1 (0 up, 2 right, 4 down, 6 left) and returns the cell kind of e's
+; layer in r1.
+    .global GetCellKindAhead
+    .type GetCellKindAhead, @function
+GetCellKindAhead:
     push {r4} ; 02085b00 push {r4}
     add r4, r1, #0x0 ; 02085b02 adds r4, r1, #0x0
     mov r3, #0x3 ; 02085b04 movs r3, #0x3
@@ -1179,6 +1209,7 @@ gba_L_02085bcc:
     .byte 0x00 ; 02085c27
 
     .thumb
+; Act tile under the hitbox center: 0 none, 1 to 3; also updates the layer.
     .global GetTileHazardType
     .type GetTileHazardType, @function
 GetTileHazardType:
@@ -1192,7 +1223,7 @@ GetTileHazardType:
     ldrsb r2, [r1, r2] ; 02085c36 ldrsb r2, [r1, r2]
     mov r3, #0x0 ; 02085c38 movs r3, #0x0
     ldrsb r1, [r1, r3] ; 02085c3a ldrsb r1, [r1, r3]
-    bl func_02083d84 ; 02085c3c bl func_02083d84
+    bl GetCellKindRelativeR1 ; 02085c3c bl GetCellKindRelativeR1
     lsr r2, r1, #0xe ; 02085c40 lsrs r2, r1, #0xe
     bne .L_02085c94 ; 02085c42 bne .L_02085c94
     lsl r1, r1, #0x1 ; 02085c44 lsls r1, r1, #0x1
@@ -1273,6 +1304,7 @@ GetTileHazardType:
     .size GetTileHazardType, . - GetTileHazardType
 
     .thumb
+; GetTileHazardType; on a hazard creates the effect and removes the entity.
     .global _Z16HandleTileHazardP9OBJ_WORK_
     .type _Z16HandleTileHazardP9OBJ_WORK_, @function
 _Z16HandleTileHazardP9OBJ_WORK_:
@@ -1301,6 +1333,7 @@ _Z16HandleTileHazardP9OBJ_WORK_:
     .size _Z16HandleTileHazardP9OBJ_WORK_, . - _Z16HandleTileHazardP9OBJ_WORK_
 
     .thumb
+; Takes one of 32 OBJ affine slots, sets affineMode and the index.
     .global _Z15AllocAffineSlotP9OBJ_WORK_
     .type _Z15AllocAffineSlotP9OBJ_WORK_, @function
 _Z15AllocAffineSlotP9OBJ_WORK_:
@@ -1336,6 +1369,7 @@ _Z15AllocAffineSlotP9OBJ_WORK_:
     push {lr} ; 02085d2e push {lr}
     pop {pc} ; 02085d30 pop {pc}
     lsl r0, r0, #0 ; 02085d32 movs r0, r0
+; Gives it back.
     .global _Z14FreeAffineSlotP9OBJ_WORK_
     .type _Z14FreeAffineSlotP9OBJ_WORK_, @function
 _Z14FreeAffineSlotP9OBJ_WORK_:
@@ -1374,9 +1408,11 @@ _Z14FreeAffineSlotP9OBJ_WORK_:
     mov r0, #0x0 ; 02085d72 movs r0, #0x0
     push {lr} ; 02085d74 push {lr}
     pop {pc} ; 02085d76 pop {pc}
-    .global _Z13func_02085d78P9OBJ_WORK_
-    .type _Z13func_02085d78P9OBJ_WORK_, @function
-_Z13func_02085d78P9OBJ_WORK_:
+; For each of the 4 players that can be affected: PushOutEntity(e, player), sets subAction 3 in action 2, returns the
+; player mask; em2c, set07, set40.
+    .global _Z14PushOutPlayersP9OBJ_WORK_
+    .type _Z14PushOutPlayersP9OBJ_WORK_, @function
+_Z14PushOutPlayersP9OBJ_WORK_:
     push {r4, r5, r6, lr} ; 02085d78 push {r4, r5, r6, lr}
     add r6, r0, #0x0 ; 02085d7a adds r6, r0, #0x0
     mov r5, #0x0 ; 02085d7c movs r5, #0x0
@@ -1417,11 +1453,11 @@ _Z13func_02085d78P9OBJ_WORK_:
     add r4, r0, #0x0 ; 02085dc6 adds r4, r0, #0x0
     add r5, r1, #0x0 ; 02085dc8 adds r5, r1, #0x0
     add r0, r1, #0x0 ; 02085dca adds r0, r1, #0x0
-    bl _Z13func_020860dcP9OBJ_WORK_ ; 02085dcc bl _Z13func_020860dcP9OBJ_WORK_
+    bl _Z12PlCanBeMovedP9OBJ_WORK_ ; 02085dcc bl _Z12PlCanBeMovedP9OBJ_WORK_
     bne .L_02085dec ; 02085dd0 bne #0x2085dec
     add r0, r5, #0x0 ; 02085dd2 adds r0, r5, #0x0
     push {r2} ; 02085dd4 push {r2}
-    bl func_0208a42c ; 02085dd6 bl func_0208a42c
+    bl PlGetWork ; 02085dd6 bl PlGetWork
     pop {r2} ; 02085dda pop {r2}
     mov r0, #0x8b ; 02085ddc movs r0, #0x8b
     ldrb r0, [r1, r0] ; 02085dde ldrb r0, [r1, r0]
@@ -1434,7 +1470,7 @@ _Z13func_02085d78P9OBJ_WORK_:
 .L_02085dec:
     add r0, r4, #0x0 ; 02085dec adds r0, r4, #0x0
     add r1, r5, #0x0 ; 02085dee adds r1, r5, #0x0
-    bl _Z13func_02085e08P9OBJ_WORK_S0_ ; 02085df0 bl _Z13func_02085e08P9OBJ_WORK_S0_
+    bl _Z13PushOutEntityP9OBJ_WORK_S0_ ; 02085df0 bl _Z13PushOutEntityP9OBJ_WORK_S0_
     beq .L_02085e04 ; 02085df4 beq #0x2085e04
     ldrb r0, [r5, #0x14] ; 02085df6 ldrb r0, [r5, #0x14]
     cmp r0, #0x2 ; 02085df8 cmp r0, #0x2
@@ -1447,9 +1483,11 @@ _Z13func_02085d78P9OBJ_WORK_:
 .L_02085e04:
     pop {r4, r5, pc} ; 02085e04 pop {r4, r5, pc}
     lsl r0, r0, #0 ; 02085e06 movs r0, r0
-    .global _Z13func_02085e08P9OBJ_WORK_S0_
-    .type _Z13func_02085e08P9OBJ_WORK_S0_, @function
-_Z13func_02085e08P9OBJ_WORK_S0_:
+; Overlap of the two hitboxes: moves the second one out along the smaller axis (at most 4 px, LinearMoveDirection),
+; returns 1; hit_orghosei, set53.
+    .global _Z13PushOutEntityP9OBJ_WORK_S0_
+    .type _Z13PushOutEntityP9OBJ_WORK_S0_, @function
+_Z13PushOutEntityP9OBJ_WORK_S0_:
     push {r4, r5, r6, r7, lr} ; 02085e08 push {r4, r5, r6, r7, lr}
     ldr r2, [r0, #0x48] ; 02085e0a ldr r2, [r0, #0x48]
     ldr r3, [r1, #0x48] ; 02085e0c ldr r3, [r1, #0x48]
@@ -1520,9 +1558,10 @@ _Z13func_02085e08P9OBJ_WORK_S0_:
     mov r0, #0x0 ; 02085e86 movs r0, #0x0
     pop {r4, r5, r6, r7, pc} ; 02085e88 pop {r4, r5, r6, r7, pc}
     lsl r0, r0, #0 ; 02085e8a movs r0, r0
-    .global func_02085e8c
-    .type func_02085e8c, @function
-func_02085e8c:
+; Like UpdateWallFlagsDir but only cells 0xff block; used by KnockbackStepFlying. (Provisional name.)
+    .global UpdateWallFlagsFlying
+    .type UpdateWallFlagsFlying, @function
+UpdateWallFlagsFlying:
     push {lr} ; 02085e8c push {lr}
     add r6, r1, #0x0 ; 02085e8e adds r6, r1, #0x0
     mov r3, #0x80 ; 02085e90 movs r3, #0x80
@@ -1663,6 +1702,7 @@ _Z10EnqueueSFXi:
     push {lr} ; 02085f92 push {lr}
     pop {pc} ; 02085f94 pop {pc}
     lsl r0, r0, #0 ; 02085f96 movs r0, r0
+; PlSoundReq(sfx) only when the entity is on screen.
     .global _Z15SoundReqClippedP9OBJ_WORK_m
     .type _Z15SoundReqClippedP9OBJ_WORK_m, @function
 _Z15SoundReqClippedP9OBJ_WORK_m:
@@ -1675,9 +1715,11 @@ _Z15SoundReqClippedP9OBJ_WORK_m:
     blx PlSoundReq ; 02085fa6 blx PlSoundReq
 .L_02085faa:
     pop {r4, pc} ; 02085faa pop {r4, pc}
-    .global func_02085fac
-    .type func_02085fac, @function
-func_02085fac:
+; Clears interactPlayer and puts e into the list in plScratchBuffer that the A-button check (PlCheckInteract)
+; searches; set21, set38, set41.
+    .global RegisterInteractEntity
+    .type RegisterInteractEntity, @function
+RegisterInteractEntity:
     eor r2, r2 ; 02085fac eors r2, r2, r2
     mov r3, #0x47 ; 02085fae movs r3, #0x47
     strb r2, [r0, r3] ; 02085fb0 strb r2, [r0, r3]
@@ -1698,9 +1740,10 @@ func_02085fac:
     lsr r2, r2, #0x1 ; 02085fca lsrs r2, r2, #0x1
     push {lr} ; 02085fcc push {lr}
     pop {pc} ; 02085fce pop {pc}
-    .global func_02085fd0
-    .type func_02085fd0, @function
-func_02085fd0:
+; Removes e from that list and closes the gap; set38 when its object is taken.
+    .global UnregisterInteractEntity
+    .type UnregisterInteractEntity, @function
+UnregisterInteractEntity:
     push {r4} ; 02085fd0 push {r4}
     ldr r2, [pc, #0x5c] ; 02085fd2 ldr r2, [pc, #0x5c]
 .L_02085fd4:
@@ -1754,6 +1797,7 @@ func_02085fd0:
     .word data_0212c968 ; 02086040
 
     .thumb
+; z -= zVelocity, zVelocity -= gravity; 2 in the air, 1 bounced, 0 at rest.
     .global _Z13GravityUpdateP9OBJ_WORK_i
     .type _Z13GravityUpdateP9OBJ_WORK_i, @function
 _Z13GravityUpdateP9OBJ_WORK_i:
@@ -1788,6 +1832,7 @@ _Z13GravityUpdateP9OBJ_WORK_i:
     .size _Z13GravityUpdateP9OBJ_WORK_i, . - _Z13GravityUpdateP9OBJ_WORK_i
 
     .thumb
+; CalculateDirectionTo on the positions of the two entities.
     .global _Z26CalculateDirectionToEntityP9OBJ_WORK_S0_
     .type _Z26CalculateDirectionToEntityP9OBJ_WORK_S0_, @function
 _Z26CalculateDirectionToEntityP9OBJ_WORK_S0_:
@@ -1853,9 +1898,12 @@ _Z20CalculateDirectionTossss:
     pop {r4, pc} ; 020860d6 pop {r4, pc}
     cmp r0, #0x0 ; 020860d8 cmp r0, #0x0
     beq .L_0208611a ; 020860da beq #0x208611a
-    .global _Z13func_020860dcP9OBJ_WORK_
-    .type _Z13func_020860dcP9OBJ_WORK_, @function
-_Z13func_020860dcP9OBJ_WORK_:
+; 1 when other objects may move or push the player: no blocking statusFlags (0x1a51), callState 0, not in action 3 or
+; 0xb, and not a player whose keys carry bit 12 (except the partner); used by floors, wells, pushes and the pull of
+; em29.
+    .global _Z12PlCanBeMovedP9OBJ_WORK_
+    .type _Z12PlCanBeMovedP9OBJ_WORK_, @function
+_Z12PlCanBeMovedP9OBJ_WORK_:
     ldrb r1, [r0, #0xa] ; 020860dc ldrb r1, [r0, #0xa]
     lsl r1, r1, #0x2 ; 020860de lsls r1, r1, #0x2
     ldr r2, [pc, #0x264] ; 020860e0 ldr r2, [pc, #0x264]
@@ -1892,9 +1940,11 @@ _Z13func_020860dcP9OBJ_WORK_:
     mov r0, #0x0 ; 0208611a movs r0, #0x0
     push {lr} ; 0208611c push {lr}
     pop {pc} ; 0208611e pop {pc}
-    .global func_02086120
-    .type func_02086120, @function
-func_02086120:
+; Like PlCanBeMoved, but takes NULL, and refuses a player who grips the map or whose keys carry bit 12; plmove carries
+; only these players. (Provisional name.)
+    .global PlCanRidePlatform
+    .type PlCanRidePlatform, @function
+PlCanRidePlatform:
     cmp r0, #0x0 ; 02086120 cmp r0, #0x0
     beq .L_02086160 ; 02086122 beq #0x2086160
     ldrb r1, [r0, #0xa] ; 02086124 ldrb r1, [r0, #0xa]
@@ -1932,11 +1982,13 @@ func_02086120:
     push {lr} ; 02086162 push {lr}
     pop {pc} ; 02086164 pop {pc}
     lsl r0, r0, #0 ; 02086166 movs r0, r0
-    .global func_02086168
-    .type func_02086168, @function
-func_02086168:
+; Act tile under the object: 3 gives layer 0x8000, 2 0x4000, 0x48/0x49 0xc000 with the sprite priorities; arrow_move,
+; beam, throw_throw.
+    .global UpdateProjectileLayer
+    .type UpdateProjectileLayer, @function
+UpdateProjectileLayer:
     push {lr} ; 02086168 push {lr}
-    bl func_02083de0 ; 0208616a bl func_02083de0
+    bl GetActTileAtEntityR1 ; 0208616a bl GetActTileAtEntityR1
     cmp r1, #0x3 ; 0208616e cmp r1, #0x3
     beq .L_02086182 ; 02086170 beq #0x2086182
     cmp r1, #0x2 ; 02086172 cmp r1, #0x2
@@ -2014,6 +2066,7 @@ gba_L_020861ac:
     strb r2, [r0, #0x1d] ; 020861fa strb r2, [r0, #0x1d]
     pop {pc} ; 020861fc pop {pc}
     lsl r0, r0, #0 ; 020861fe movs r0, r0
+; One step (of 32) from e->direction to the given direction.
     .global _Z19TurnDirectionTowardP9OBJ_WORK_i
     .type _Z19TurnDirectionTowardP9OBJ_WORK_i, @function
 _Z19TurnDirectionTowardP9OBJ_WORK_i:
@@ -2035,9 +2088,10 @@ _Z19TurnDirectionTowardP9OBJ_WORK_i:
     push {lr} ; 0208621a push {lr}
     pop {pc} ; 0208621c pop {pc}
     lsl r0, r0, #0 ; 0208621e movs r0, r0
-    .global _Z13func_02086220ss
-    .type _Z13func_02086220ss, @function
-_Z13func_02086220ss:
+; (dx, dy) to an angle of 256 steps, 0 up, 0x40 right (arctan table data_020d7dd8); em28, em2c_chain, wanwan.
+    .global _Z14CalculateAngless
+    .type _Z14CalculateAngless, @function
+_Z14CalculateAngless:
     push {r0, r1, r4, r5, r6, lr} ; 02086220 push {r0, r1, r4, r5, r6, lr}
     mov r6, #0x40 ; 02086222 movs r6, #0x40
     cmp r0, #0x0 ; 02086224 cmp r0, #0x0
@@ -2116,9 +2170,11 @@ _Z13func_02086220ss:
     sub r0, r0, r2 ; 020862a2 subs r0, r0, r2
     pop {pc} ; 020862a4 pop {pc}
     lsl r0, r0, #0 ; 020862a6 movs r0, r0
-    .global func_020862a8
-    .type func_020862a8, @function
-func_020862a8:
+; Like PushOutPlayers but also skips players in action 5 or 0x10 and gripping ones with a frame set; set44 damages the
+; players in the mask.
+    .global PushOutPlayersStrict
+    .type PushOutPlayersStrict, @function
+PushOutPlayersStrict:
     push {r4, r5, r6, lr} ; 020862a8 push {r4, r5, r6, lr}
     add r6, r0, #0x0 ; 020862aa adds r6, r0, #0x0
     mov r5, #0x0 ; 020862ac movs r5, #0x0
@@ -2176,11 +2232,11 @@ func_020862a8:
     cmp r2, #0x0 ; 02086318 cmp r2, #0x0
     bne .L_0208633a ; 0208631a bne #0x208633a
 .L_0208631c:
-    bl _Z13func_020860dcP9OBJ_WORK_ ; 0208631c bl _Z13func_020860dcP9OBJ_WORK_
+    bl _Z12PlCanBeMovedP9OBJ_WORK_ ; 0208631c bl _Z12PlCanBeMovedP9OBJ_WORK_
     beq .L_0208633c ; 02086320 beq #0x208633c
     add r0, r4, #0x0 ; 02086322 adds r0, r4, #0x0
     add r1, r5, #0x0 ; 02086324 adds r1, r5, #0x0
-    bl _Z13func_02085e08P9OBJ_WORK_S0_ ; 02086326 bl _Z13func_02085e08P9OBJ_WORK_S0_
+    bl _Z13PushOutEntityP9OBJ_WORK_S0_ ; 02086326 bl _Z13PushOutEntityP9OBJ_WORK_S0_
     beq .L_0208633c ; 0208632a beq #0x208633c
     ldrb r0, [r5, #0x14] ; 0208632c ldrb r0, [r5, #0x14]
     cmp r0, #0x2 ; 0208632e cmp r0, #0x2
@@ -2219,23 +2275,25 @@ func_020862a8:
     .type func_02086376, @function
 func_02086376:
     lsl r1, r2, #0x8 ; 02086376 lsls r1, r2, #0x8
-    .global func_02086378
-    .type func_02086378, @function
-func_02086378:
+; r1 bit0 picks walk (PlSetWalkMotion) or stand (PlSetStandMotion) motion, bit1 then moves by PlWalkMove; bl from the
+; normal state at 0x020866ec.
+    .global PlWalkWithMotion
+    .type PlWalkWithMotion, @function
+PlWalkWithMotion:
     push {lr} ; 02086378 push {lr}
     lsr r1, r1, #0x1 ; 0208637a lsrs r1, r1, #0x1
     push {r1} ; 0208637c push {r1}
     bhs .L_02086386 ; 0208637e bhs .L_02086386
-    bl func_0208a820 ; 02086380 bl func_0208a820
+    bl PlSetStandMotion ; 02086380 bl PlSetStandMotion
     b .L_0208638a ; 02086384 b .L_0208638a
 .L_02086386:
-    bl func_0208a43c ; 02086386 bl func_0208a43c
+    bl PlSetWalkMotion ; 02086386 bl PlSetWalkMotion
 .L_0208638a:
     pop {r1} ; 0208638a pop {r1}
     lsr r1, r1, #0x1 ; 0208638c lsrs r1, r1, #0x1
     blo .L_02086398 ; 0208638e blo .L_02086398
     push {r1} ; 02086390 push {r1}
-    bl func_0208aa04 ; 02086392 bl func_0208aa04
+    bl PlWalkMove ; 02086392 bl PlWalkMove
     pop {r1} ; 02086396 pop {r1}
 .L_02086398:
     pop {pc} ; 02086398 pop {pc}
@@ -2244,11 +2302,12 @@ func_02086378:
     .byte 0x00 ; 0208639b
 
     .thumb
-    .global func_0208639c
-    .type func_0208639c, @function
-func_0208639c:
+; data_02118650[1] (index = Entity.action): normal control, walking, magnet, items, push, swim.
+    .global PlNormal
+    .type PlNormal, @function
+PlNormal:
     push {lr} ; 0208639c push {lr}
-    bl func_0208a42c ; 0208639e bl func_0208a42c
+    bl PlGetWork ; 0208639e bl PlGetWork
     ldrh r3, [r1, #0x36] ; 020863a2 ldrh r3, [r1, #0x36]
     mov r2, #0x10 ; 020863a4 movs r2, #0x10
     tst r2, r3 ; 020863a6 tst r2, r3
@@ -2267,7 +2326,7 @@ func_0208639c:
     bne .L_020863ce ; 020863c0 bne .L_020863ce
     push {r1} ; 020863c2 push {r1}
     ldrb r1, [r0, #0x1b] ; 020863c4 ldrb r1, [r0, #0x1b]
-    bl _Z13func_02085934P9OBJ_WORK_h ; 020863c6 bl _Z13func_02085934P9OBJ_WORK_h
+    bl _Z22UpdateAnimationLoadGfxP9OBJ_WORK_h ; 020863c6 bl _Z22UpdateAnimationLoadGfxP9OBJ_WORK_h
     pop {r1} ; 020863ca pop {r1}
     ldrb r2, [r1, #0x0] ; 020863cc ldrb r2, [r1, #0x0]
 .L_020863ce:
@@ -2293,7 +2352,7 @@ func_0208639c:
     ldrb r2, [r3, #0x0] ; 020863f4 ldrb r2, [r3, #0x0]
     add r3, #0x1 ; 020863f6 adds r3, r3, #0x1
     ldrb r3, [r3, #0x0] ; 020863f8 ldrb r3, [r3, #0x0]
-    bl func_02085774 ; 020863fa bl func_02085774
+    bl TestOverlapFacing ; 020863fa bl TestOverlapFacing
     push {r0} ; 020863fe push {r0}
     push {r1} ; 02086400 push {r1}
     pop {r0} ; 02086402 pop {r0}
@@ -2301,7 +2360,7 @@ func_0208639c:
     beq .L_02086442 ; 02086406 beq .L_02086442
     push {r1} ; 02086408 push {r1}
     ldrb r2, [r1, #0xa] ; 0208640a ldrb r2, [r1, #0xa]
-    bl func_0208a42e ; 0208640c bl func_0208a42e
+    bl PlGetWorkByNo ; 0208640c bl PlGetWorkByNo
     ldrb r2, [r1, #0xf] ; 02086410 ldrb r2, [r1, #0xf]
     pop {r1} ; 02086412 pop {r1}
     lsr r2, r2, #0x1 ; 02086414 lsrs r2, r2, #0x1
@@ -2323,17 +2382,17 @@ func_0208639c:
     pop {r0} ; 02086436 pop {r0}
     mov r2, #0x2b ; 02086438 movs r2, #0x2b
     strb r1, [r0, r2] ; 0208643a strb r1, [r0, r2]
-    bl func_0208aa04 ; 0208643c bl func_0208aa04
+    bl PlWalkMove ; 0208643c bl PlWalkMove
     b .L_02086450 ; 02086440 b .L_02086450
 .L_02086442:
-    bl func_0208a42c ; 02086442 bl func_0208a42c
+    bl PlGetWork ; 02086442 bl PlGetWork
     eor r2, r2 ; 02086446 eors r2, r2, r2
     ldrb r2, [r1, #0xf] ; 02086448 ldrb r2, [r1, #0xf]
     mov r3, #0x7f ; 0208644a movs r3, #0x7f
     and r2, r3 ; 0208644c ands r2, r2, r3
     strb r2, [r1, #0xf] ; 0208644e strb r2, [r1, #0xf]
 .L_02086450:
-    bl func_0208a42c ; 02086450 bl func_0208a42c
+    bl PlGetWork ; 02086450 bl PlGetWork
     mov r2, #0x26 ; 02086454 movs r2, #0x26
     ldrb r2, [r1, r2] ; 02086456 ldrb r2, [r1, r2]
     orr r2, r2 ; 02086458 orrs r2, r2, r2
@@ -2388,10 +2447,10 @@ func_0208639c:
 .L_020864b4:
     str r2, [r0, #0xc] ; 020864b4 str r2, [r0, #0xc]
 .L_020864b6:
-    bl func_0208a08c ; 020864b6 bl func_0208a08c
-    bl func_0208a5e4 ; 020864ba bl func_0208a5e4
+    bl PlSetWallFlagsCore ; 020864b6 bl PlSetWallFlagsCore
+    bl PlCheckDeath ; 020864ba bl PlCheckDeath
     bne .L_020864c4 ; 020864be bne .L_020864c4
-    bl func_020868b0 ; 020864c0 bl func_020868b0
+    bl PlStartDead ; 020864c0 bl PlStartDead
 .L_020864c4:
     mov r2, #0x0 ; 020864c4 movs r2, #0x0
     mov r3, #0x40 ; 020864c6 movs r3, #0x40
@@ -2399,8 +2458,8 @@ func_0208639c:
     mov r2, #0x2 ; 020864ca movs r2, #0x2
     mov r3, #0x46 ; 020864cc movs r3, #0x46
     strb r2, [r0, r3] ; 020864ce strb r2, [r0, r3]
-    bl func_0208a42c ; 020864d0 bl func_0208a42c
-    bl func_02089964 ; 020864d4 bl func_02089964
+    bl PlGetWork ; 020864d0 bl PlGetWork
+    bl PlCheckNewState ; 020864d4 bl PlCheckNewState
     mov r2, #0x80 ; 020864d8 movs r2, #0x80
     strb r2, [r1, #0x6] ; 020864da strb r2, [r1, #0x6]
     ldrb r2, [r1, #0x2] ; 020864dc ldrb r2, [r1, #0x2]
@@ -2410,9 +2469,9 @@ func_0208639c:
     ldrb r2, [r0, r2] ; 020864e4 ldrb r2, [r0, r2]
     orr r2, r2 ; 020864e6 orrs r2, r2, r2
     bne .L_020864f6 ; 020864e8 bne .L_020864f6
-    bl func_0208a4ec ; 020864ea bl func_0208a4ec
+    bl PlCheckInteract ; 020864ea bl PlCheckInteract
     bne .L_020864f6 ; 020864ee bne .L_020864f6
-    bl func_02089bc0 ; 020864f0 bl func_02089bc0
+    bl PlRunFloorHandler ; 020864f0 bl PlRunFloorHandler
     pop {pc} ; 020864f4 pop {pc}
 .L_020864f6:
     ldrh r2, [r1, #0x36] ; 020864f6 ldrh r2, [r1, #0x36]
@@ -2445,12 +2504,12 @@ func_0208639c:
     orr r2, r4 ; 0208652a orrs r2, r2, r4
     strb r2, [r0, r3] ; 0208652c strb r2, [r0, r3]
     mov r1, #0x2 ; 0208652e movs r1, #0x2
-    bl func_020852d8 ; 02086530 bl func_020852d8
-    bl func_02089bc0 ; 02086534 bl func_02089bc0
-    bl func_02089964 ; 02086538 bl func_02089964
-    bl func_0208908c ; 0208653c bl func_0208908c
-    bl func_02089a18 ; 02086540 bl func_02089a18
-    bl func_0208a42c ; 02086544 bl func_0208a42c
+    bl SetSortPriority ; 02086530 bl SetSortPriority
+    bl PlRunFloorHandler ; 02086534 bl PlRunFloorHandler
+    bl PlCheckNewState ; 02086538 bl PlCheckNewState
+    bl PlUpdateItems ; 0208653c bl PlUpdateItems
+    bl PlUpdateKnockback ; 02086540 bl PlUpdateKnockback
+    bl PlGetWork ; 02086544 bl PlGetWork
     ldrb r2, [r1, #0xf] ; 02086548 ldrb r2, [r1, #0xf]
     mov r3, #0x40 ; 0208654a movs r3, #0x40
     tst r2, r3 ; 0208654c tst r2, r3
@@ -2461,11 +2520,11 @@ func_0208639c:
     ldrb r3, [r1, #0xa] ; 02086556 ldrb r3, [r1, #0xa]
     orr r2, r3 ; 02086558 orrs r2, r2, r3
     bne .L_02086560 ; 0208655a bne .L_02086560
-    bl func_02089c84 ; 0208655c bl func_02089c84
+    bl PlCheckLedgeJump ; 0208655c bl PlCheckLedgeJump
 .L_02086560:
-    bl func_02089e64 ; 02086560 bl func_02089e64
-    bl func_0208b9f4 ; 02086564 bl func_0208b9f4
-    bl func_0208a42c ; 02086568 bl func_0208a42c
+    bl PlUpdateBootsDash ; 02086560 bl PlUpdateBootsDash
+    bl PlJumpMain ; 02086564 bl PlJumpMain
+    bl PlGetWork ; 02086568 bl PlGetWork
     mov r3, #0x2 ; 0208656c movs r3, #0x2
     ldrsb r2, [r1, r3] ; 0208656e ldrsb r2, [r1, r3]
     orr r2, r2 ; 02086570 orrs r2, r2, r2
@@ -2479,20 +2538,20 @@ func_0208639c:
     beq .L_0208658a ; 02086580 beq .L_0208658a
     eor r2, r2 ; 02086582 eors r2, r2, r2
     str r2, [r0, #0xc] ; 02086584 str r2, [r0, #0xc]
-    bl func_0208a6a0 ; 02086586 bl func_0208a6a0
+    bl PlIceMove ; 02086586 bl PlIceMove
 .L_0208658a:
-    bl func_0208aa04 ; 0208658a bl func_0208aa04
+    bl PlWalkMove ; 0208658a bl PlWalkMove
     mov r2, #0x29 ; 0208658e movs r2, #0x29
     ldrb r2, [r0, r2] ; 02086590 ldrb r2, [r0, r2]
     lsr r2, r2, #0x2 ; 02086592 lsrs r2, r2, #0x2
     bhs .L_020865a6 ; 02086594 bhs .L_020865a6
-    bl func_0208a42c ; 02086596 bl func_0208a42c
+    bl PlGetWork ; 02086596 bl PlGetWork
     ldrb r1, [r1, #0x4] ; 0208659a ldrb r1, [r1, #0x4]
     orr r1, r1 ; 0208659c orrs r1, r1, r1
     bne .L_020865a6 ; 0208659e bne .L_020865a6
 .L_020865a0:
     ldrb r1, [r0, #0x1b] ; 020865a0 ldrb r1, [r0, #0x1b]
-    bl _Z13func_02085934P9OBJ_WORK_h ; 020865a2 bl _Z13func_02085934P9OBJ_WORK_h
+    bl _Z22UpdateAnimationLoadGfxP9OBJ_WORK_h ; 020865a2 bl _Z22UpdateAnimationLoadGfxP9OBJ_WORK_h
 .L_020865a6:
     pop {pc} ; 020865a6 pop {pc}
 .L_020865a8:
@@ -2565,9 +2624,9 @@ func_0208639c:
     beq .L_02086630 ; 02086620 beq .L_02086630
     ldr r2, .L_02086734 ; 02086622 ldr r2, .L_02086734
     str r2, [r0, #0xc] ; 02086624 str r2, [r0, #0xc]
-    bl func_0208a3d0 ; 02086626 bl func_0208a3d0
+    bl PlSetDirFromInput ; 02086626 bl PlSetDirFromInput
     mov r2, #0x68 ; 0208662a movs r2, #0x68
-    bl func_02085648 ; 0208662c bl func_02085648
+    bl EnqueueSFXKeepEntity ; 0208662c bl EnqueueSFXKeepEntity
 .L_02086630:
     mov r2, #0x2b ; 02086630 movs r2, #0x2b
     ldrb r3, [r0, r2] ; 02086632 ldrb r3, [r0, r2]
@@ -2576,7 +2635,7 @@ func_0208639c:
     mov r1, #0x3 ; 02086636 movs r1, #0x3
     mov r2, #0x2e ; 02086638 movs r2, #0x2e
     strb r1, [r0, r2] ; 0208663a strb r1, [r0, r2]
-    bl func_0208a42c ; 0208663c bl func_0208a42c
+    bl PlGetWork ; 0208663c bl PlGetWork
     ldrb r2, [r1, #0x1e] ; 02086640 ldrb r2, [r1, #0x1e]
     mov r3, #0xe0 ; 02086642 movs r3, #0xe0
     tst r2, r3 ; 02086644 tst r2, r3
@@ -2590,12 +2649,12 @@ func_0208639c:
     cmp r2, #0x6c ; 02086654 cmp r2, #0x6c
     beq .L_0208665e ; 02086656 beq .L_0208665e
 .L_02086658:
-    bl func_0208a7f8 ; 02086658 bl func_0208a7f8
+    bl PlSetSlideFromInput ; 02086658 bl PlSetSlideFromInput
     b .L_02086662 ; 0208665c b .L_02086662
 .L_0208665e:
-    bl func_0208a6a0 ; 0208665e bl func_0208a6a0
+    bl PlIceMove ; 0208665e bl PlIceMove
 .L_02086662:
-    bl func_0208a42c ; 02086662 bl func_0208a42c
+    bl PlGetWork ; 02086662 bl PlGetWork
     ldrb r3, [r1, #0x1b] ; 02086666 ldrb r3, [r1, #0x1b]
     mov r4, #0x10 ; 02086668 movs r4, #0x10
     tst r3, r4 ; 0208666a tst r3, r4
@@ -2669,9 +2728,9 @@ func_0208639c:
     mov r4, #0x3 ; 020866e8 movs r4, #0x3
 .L_020866ea:
     add r1, r4, #0x0 ; 020866ea adds r1, r4, #0x0
-    bl func_02086378 ; 020866ec bl func_02086378
-    bl func_0208a918 ; 020866f0 bl func_0208a918
-    bl func_0208a42c ; 020866f4 bl func_0208a42c
+    bl PlWalkWithMotion ; 020866ec bl PlWalkWithMotion
+    bl PlCheckStuckInWall ; 020866f0 bl PlCheckStuckInWall
+    bl PlGetWork ; 020866f4 bl PlGetWork
     mov r2, #0x42 ; 020866f8 movs r2, #0x42
     ldrb r2, [r0, r2] ; 020866fa ldrb r2, [r0, r2]
     orr r2, r2 ; 020866fc orrs r2, r2, r2
@@ -2708,12 +2767,13 @@ func_0208639c:
     .word 0x400 ; 02086738
 .L_0208673c:
     .word 0x300 ; 0208673c
-    .size func_0208639c, . - func_0208639c
+    .size PlNormal, . - PlNormal
 
     .thumb
-    .global _Z13func_02086740P9OBJ_WORK_
-    .type _Z13func_02086740P9OBJ_WORK_, @function
-_Z13func_02086740P9OBJ_WORK_:
+; objKindMoveFuncs[7]: reads input direction, calls data_02118650[e->action], then front check and draw.
+    .global _Z6PlMainP9OBJ_WORK_
+    .type _Z6PlMainP9OBJ_WORK_, @function
+_Z6PlMainP9OBJ_WORK_:
     mov r3, lr ; 02086740 mov r3, lr
     push {r3, r4, r5, r6, r7} ; 02086742 push {r3, r4, r5, r6, r7}
     mov r4, r8 ; 02086744 mov r4, r8
@@ -2732,7 +2792,7 @@ _Z13func_02086740P9OBJ_WORK_:
     push {r0} ; 0208675c push {r0}
     blx BeforePlayer ; 0208675e blx BeforePlayer
     pop {r0} ; 02086762 pop {r0}
-    bl func_02089c70 ; 02086764 bl func_02089c70
+    bl PlReadInputDirection ; 02086764 bl PlReadInputDirection
     ldr r2, .L_020867c0 ; 02086768 ldr r2, .L_020867c0
     ldrb r1, [r0, #0x14] ; 0208676a ldrb r1, [r0, #0x14]
     lsl r1, r1, #0x2 ; 0208676c lsls r1, r1, #0x2
@@ -2741,7 +2801,7 @@ _Z13func_02086740P9OBJ_WORK_:
     mov lr, r2 ; 02086772 mov lr, r2
     bx r1 ; 02086774 bx r1
 .L_02086776:
-    bl func_0208a42c ; 02086776 bl func_0208a42c
+    bl PlGetWork ; 02086776 bl PlGetWork
     mov r2, #0x36 ; 0208677a movs r2, #0x36
     ldrh r2, [r1, r2] ; 0208677c ldrh r2, [r1, r2]
     ldr r3, .L_020867c8 ; 0208677e ldr r3, .L_020867c8
@@ -2757,10 +2817,10 @@ _Z13func_02086740P9OBJ_WORK_:
     bne .L_0208679a ; 02086792 bne .L_0208679a
 .L_02086794:
     mov r1, #0x8 ; 02086794 movs r1, #0x8
-    bl func_0208a238 ; 02086796 bl func_0208a238
+    bl HitCellAtEntity ; 02086796 bl HitCellAtEntity
 .L_0208679a:
-    bl func_020898d4 ; 0208679a bl func_020898d4
-    bl func_0208a42c ; 0208679e bl func_0208a42c
+    bl PlUpdateAnimation ; 0208679a bl PlUpdateAnimation
+    bl PlGetWork ; 0208679e bl PlGetWork
     push {r0} ; 020867a2 push {r0}
     blx FrontCheckAF ; 020867a4 blx FrontCheckAF
     pop {r0} ; 020867a8 pop {r0}
@@ -2780,16 +2840,17 @@ _Z13func_02086740P9OBJ_WORK_:
     .word 0x2086777 ; 020867c4
 .L_020867c8:
     .word 0x1000 ; 020867c8
-    .size _Z13func_02086740P9OBJ_WORK_, . - _Z13func_02086740P9OBJ_WORK_
+    .size _Z6PlMainP9OBJ_WORK_, . - _Z6PlMainP9OBJ_WORK_
 
     .thumb
-    .global func_020867cc
-    .type func_020867cc, @function
-func_020867cc:
+; C entry of PlGetReviveCostCore: rupees the next revival costs; the cockpit shows it.
+    .global PlGetReviveCost
+    .type PlGetReviveCost, @function
+PlGetReviveCost:
     push {r4, lr} ; 020867cc push {r4, lr}
-    bl func_020867d8 ; 020867ce bl func_020867d8
+    bl PlGetReviveCostCore ; 020867ce bl PlGetReviveCostCore
     add r0, r2, #0x0 ; 020867d2 adds r0, r2, #0x0
     pop {r4, pc} ; 020867d4 pop {r4, pc}
-    .size func_020867cc, . - func_020867cc
+    .size PlGetReviveCost, . - PlGetReviveCost
     .byte 0x00 ; 020867d6
     .byte 0x00 ; 020867d7

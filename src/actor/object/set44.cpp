@@ -74,23 +74,23 @@ void set44_move(Entity *e) {
     int hitMask;
 
     MoveDir(e);
-    hitMask = func_020862a8(e);
+    hitMask = PushOutPlayersStrict(e);
     if (hitMask != 0) {
         if (hitMask & 1) {
             playerWork[0].entity->contactFlags = 0xb8;
-            func_02089988(&playerWork[0]);
+            PlClearHeldObject(&playerWork[0]);
         }
         if (hitMask & 2) {
             playerWork[1].entity->contactFlags = 0xb8;
-            func_02089988(&playerWork[1]);
+            PlClearHeldObject(&playerWork[1]);
         }
         if (hitMask & 4) {
             playerWork[2].entity->contactFlags = 0xb8;
-            func_02089988(&playerWork[2]);
+            PlClearHeldObject(&playerWork[2]);
         }
         if (hitMask & 8) {
             playerWork[3].entity->contactFlags = 0xb8;
-            func_02089988(&playerWork[3]);
+            PlClearHeldObject(&playerWork[3]);
         }
     }
 

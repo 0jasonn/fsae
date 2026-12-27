@@ -154,9 +154,9 @@ void fiveMove(Entity *e) {
         }
     }
     UpdateAnimationSingleFrame(e);
-    func_0208b658(e);
+    tamaMoveFree(e);
     if (e->type2 & 2) {
-        if (func_02083ed8(e, e->parent)) {
+        if (CheckEntityTouch(e, e->parent)) {
             prtDamage(e);
             PutObjWork(e);
             return;

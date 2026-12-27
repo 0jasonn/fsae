@@ -22,7 +22,7 @@ void set14_init(Entity *e) {
     e->groundFxOffsetY = 0;
     e->drawFlags.sortPriority = 1;
     e->action++;
-    func_02083694(0x10f,
+    SetCellKind(0x10f,
                   ((e->x.HALF.HI - mapState.originX) >> 4) | (((e->y.HALF.HI - mapState.originY) >> 4) << 6), e->layer);
     SetCollisionData(0xf, ((e->x.HALF.HI - mapState.originX) >> 4) | (((e->y.HALF.HI - mapState.originY) >> 4) << 6),
                   e->layer);

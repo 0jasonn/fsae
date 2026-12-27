@@ -37,7 +37,7 @@ void multiplay_gameover(void) {
         objMoveFunc();
         ScrollMove();
         BgAnm();
-        func_0208309c();
+        UpdateBgScreens();
         Cockpit();
         DrawEntities();
         VGroupManager();

@@ -7,7 +7,7 @@
 #include "engine/player.h"
 
 extern "C" {
-void func_0208b644(Entity *e); // label, thumb
+void tamaMove2(Entity *e); // label, thumb
 }
 
 extern const u8 tama05_hitbox[]; // hitbox of tama05

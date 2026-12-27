@@ -72,7 +72,7 @@ void em1e_move(Entity *e) {
     if (CheckPlayerInLine(e, 0xc) & 0x80) {
         e->action = 2;
         e->timer = 0x1e;
-        e->child = func_02084f18();
+        e->child = GetFramePlayerEntity();
         e->direction = GetFacingDirection(e, e->child);
         InitAnimationForceUpdate(e, 8);
     } else {
@@ -178,7 +178,7 @@ void em1e_piyori(Entity *e) {
 // Per-frame update of em1f: runs the handler of the current action.
 void Em1f(Entity *e) {
     if (data_0212c540.unk_2 > 1) {
-        func_02084700(e);
+        ApplyEnemyEventFlags(e);
     }
     em1f_actions[e->action](e);
 }

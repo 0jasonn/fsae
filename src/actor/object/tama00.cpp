@@ -3,12 +3,12 @@
 
 // Actor tama00: a shot that flies straight and is flicked away (hajiki) when a wall or a hit turns it back.
 
-extern const EntityFunc tama00_actions[]; // Tama00 action table (indexed by the value of func_02085294)
+extern const EntityFunc tama00_actions[]; // Tama00 action table (indexed by the value of GetObjNextFunction)
 extern const EntityFunc tama00_normalActions[]; // tama00_normal action table, indexed by e->action
 
-// Tama00, 0x0207c7c8. Runs the state of the kind returned by func_02085294.
+// Tama00, 0x0207c7c8. Runs the state of the kind returned by GetObjNextFunction.
 void Tama00(Entity *e) {
-    tama00_actions[func_02085294()](e);
+    tama00_actions[GetObjNextFunction()](e);
 }
 
 // tama00_normal, 0x0207c7f0. Runs the current action.
@@ -56,7 +56,7 @@ void tama00_init(Entity *e) {
 // (a wall) starts the flick motion, zero only runs the common update.
 void tama00_move(Entity *e) {
     UpdateAnimationSingleFrame(e);
-    func_0208b668(e);
+    tamaMove3(e);
     if (e->wallFlags != 0) {
         if (e->wallFlags == 0xffff) {
             PutObjWork(e);

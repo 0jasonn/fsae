@@ -67,7 +67,7 @@ void warphole_move(Entity *e) {
         e->action = e->action + 1;
         return;
     }
-    playerMask = func_02084110(e);
+    playerMask = GetTouchingPlayerMask(e);
     if (KnifeApp_isWirelessMode(KnifeApp_getInstance()) == 0 && playerMask == 3) {
         playerMask = 1;
     }
@@ -109,7 +109,7 @@ void warphole_wait2(Entity *e) {
         e->action = e->action + 1;
         e->spriteSettings.palette = 1;
         InitAnimationForceUpdate(e, flag);
-        if ((func_02084110(e) & 1) == 0) {
+        if ((GetTouchingPlayerMask(e) & 1) == 0) {
             flag = 1;
         }
         target = GetSetWork(0x42, flag, 0);
@@ -124,7 +124,7 @@ void warphole_wait2(Entity *e) {
 
 // Moves every player touching the hole to its position.
 void warphole_exit(Entity *e) {
-    int players = func_02084110(e);
+    int players = GetTouchingPlayerMask(e);
 
     if (players & 1) {
         pos_copy(e, playerWork[0].entity);

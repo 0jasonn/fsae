@@ -300,7 +300,7 @@ void type1_lift(Entity *e) {
         }
         V(e)->leverState = 0;
     }
-    func_02085d78(e);
+    PushOutPlayers(e);
 }
 
 // Lever at rest: it can be taken hold of; a pulled lever slides back.
@@ -311,7 +311,7 @@ void em2c_type1_move(Entity *e) {
         MoveDir(e);
         em2c_setdist(e);
     }
-    func_02085d78(e);
+    PushOutPlayers(e);
 }
 
 // Blinks until the timer runs out, then hides.

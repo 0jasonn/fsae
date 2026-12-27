@@ -25,7 +25,7 @@ void beam_move(Entity *e) {
         MoveDir(e);
         e->timer++;
         if (e->type2 == 0) {
-            func_02086168(e);
+            UpdateProjectileLayer(e);
         }
         PlWeaponFireCheck(e);
 
@@ -34,9 +34,9 @@ void beam_move(Entity *e) {
         flags = bg->screen[cell];
         index = (u16)(flags & 0x7ff);
         value = bg->cellMap[index];
-        if (func_020899bc(value, data_021180a8) == 0) {
+        if (LookupPairValue(value, data_021180a8) == 0) {
             if (GetActTileAtEntity(e) != 0x47) {
-                if (func_02085890(e, data_0211857c, e->x.HALF.HI, e->y.HALF.HI) != 0) {
+                if (CheckPointBlocked(e, data_0211857c, e->x.HALF.HI, e->y.HALF.HI) != 0) {
                     RemoveCheckSlot(e);
                     EffectSet(e, 0x19, 0);
                     PutObjWork(e);
@@ -48,7 +48,7 @@ void beam_move(Entity *e) {
             EffectSet(e, 0x19, 0);
             PutObjWork(e);
         }
-        if (func_02089e28(e, 0xc) != 0) {
+        if (CheckHitCellAtEntity(e, 0xc) != 0) {
             RemoveCheckSlot(e);
             PutObjWork(e);
         }

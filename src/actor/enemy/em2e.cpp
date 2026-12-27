@@ -209,7 +209,7 @@ void em2e_sign(Entity *e) {
             firepostSet(e, e->x.HALF.HI, e->y.HALF.HI);
             return;
         case 1:
-            e->direction = CalculateDirectionToEntity(e, playerWork[func_02085608()].entity);
+            e->direction = CalculateDirectionToEntity(e, playerWork[GetRandomPlayerIndex()].entity);
             e->timer = e->type + 3;
             e->speed = 0x100;
             e->action = 3;
@@ -220,7 +220,7 @@ void em2e_sign(Entity *e) {
             if (fx != NULL) {
                 fx->x.HALF.HI = e->x.HALF.HI;
                 fx->y.HALF.HI = e->y.HALF.HI;
-                fx->timer = func_02085608();
+                fx->timer = GetRandomPlayerIndex();
                 fx->parent = e;
                 V(e)->fxSpawned = 1;
             }
@@ -230,7 +230,7 @@ void em2e_sign(Entity *e) {
         case 3: {
             Entity *fx = GetTamaWork(0xf);
             if (fx != NULL) {
-                fx->timer = func_02085608();
+                fx->timer = GetRandomPlayerIndex();
                 fx->x.HALF.HI = e->x.HALF.HI;
                 fx->y.HALF.HI = e->y.HALF.HI;
                 fx->type2 = 1;
@@ -261,7 +261,7 @@ void em2e_move(Entity *e) {
         if (V(e)->mode == 0) {
             e->direction = Random() & 0x1f;
         } else if (KnifeApp_isWirelessMode(KnifeApp_getInstance()) != 0) {
-            e->direction = CalculateDirectionToEntity(e, playerWork[func_02085608()].entity);
+            e->direction = CalculateDirectionToEntity(e, playerWork[GetRandomPlayerIndex()].entity);
         } else {
             e->direction = CalculateDirectionToEntity(e, playerWork[*Knife_Single_SinglePlay_GetInstance()].entity);
         }
@@ -372,7 +372,7 @@ void atSelect(Entity *e) {
     } else {
         u8 mode;
         do {
-            mode = func_02085620(em2e_modeMasks[e->type - 1]);
+            mode = GetWeightedRandomIndex(em2e_modeMasks[e->type - 1]);
         } while (V(e)->mode == mode || (mode == 2 && V(e)->fxSpawned != 0));
         V(e)->mode = mode;
     }

@@ -26,7 +26,7 @@ void arrow_move(Entity *e) {
             PutObjWork(e);
             return;
         }
-        if (func_02089e34(e, 4, e->x.HALF.HI + (s16)VARS(ArrowVars, e)->hitOffsetX,
+        if (CheckHitCell(e, 4, e->x.HALF.HI + (s16)VARS(ArrowVars, e)->hitOffsetX,
                           e->y.HALF.HI + (s16)VARS(ArrowVars, e)->hitOffsetY) != 0) {
             if (e->attackDamage > 3) {
                 return;
@@ -41,7 +41,7 @@ void arrow_move(Entity *e) {
             EffectSet(e, 0x14, 0);
         }
         if (e->type2 == 0) {
-            func_02086168(e);
+            UpdateProjectileLayer(e);
         }
         PlWeaponFireCheck(e);
         {
@@ -49,8 +49,8 @@ void arrow_move(Entity *e) {
             s32 cell = ((e->x.HALF.HI - mapState.originX) >> 4) | (((e->y.HALF.HI - mapState.originY) >> 4) << 6);
             u16 index = (u16)(bg->screen[cell] & 0x7ff);
             u16 value = bg->cellMap[index];
-            if (func_020899bc(value, data_021180a8) == 0 && GetActTileAtEntity(e) != 0x47 &&
-                func_02085890(e, data_0211857c, e->x.HALF.HI, e->y.HALF.HI) != 0) {
+            if (LookupPairValue(value, data_021180a8) == 0 && GetActTileAtEntity(e) != 0x47 &&
+                CheckPointBlocked(e, data_0211857c, e->x.HALF.HI, e->y.HALF.HI) != 0) {
                 e->action++;
                 if (e->attackDamage > 3) {
                     e->animIndex -= 0xd;

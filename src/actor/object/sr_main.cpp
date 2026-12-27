@@ -120,7 +120,7 @@ void sr_start(void) {
     objMoveFunc();
     ScrollMove();
     BgAnm();
-    func_0208309c();
+    UpdateBgScreens();
     DrawEntities();
     VGroupManager();
     CommFrameUpdate();
@@ -192,10 +192,10 @@ void sr_main(void) {
         cockpit_call_check();
         objMoveFunc();
         ScrollMove();
-        func_0208309c();
+        UpdateBgScreens();
         PlayerTrans();
         hud->update(drawBufferIndex);
-        func_02083fb8();
+        CheckHits();
         DrawEntities();
         VGroupManager();
         cockpitState.redraw = 0;

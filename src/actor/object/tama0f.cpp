@@ -207,7 +207,7 @@ void tama0f_storm(Entity *e) {
             e->iframes = 0xf0;
             if (VS(e)->stormTimer != 0) {
                 if (e->timer == e->contactedEntity->type) {
-                    index = func_02085608();
+                    index = GetRandomPlayerIndex();
                     if (index == e->timer) {
                         index = (u8)(index + 1);
                         if (index == gameState.playerCount) {
@@ -219,7 +219,7 @@ void tama0f_storm(Entity *e) {
                     e->direction = CalculateDirectionToEntity(e, playerWork[e->timer].entity);
                 }
             } else {
-                index = func_02085608();
+                index = GetRandomPlayerIndex();
                 if (index == e->timer) {
                     index = (u8)(index + 1);
                     if (index == gameState.playerCount) {
@@ -237,7 +237,7 @@ void tama0f_storm(Entity *e) {
             if (VS(e)->stormTimer != 0) {
                 if (e->timer == e->contactedEntity->type) {
                     VS(e)->stormTimer--;
-                    index = func_02085608();
+                    index = GetRandomPlayerIndex();
                     if (index == e->timer) {
                         index = (u8)(index + 1);
                         if (index == gameState.playerCount) {
@@ -267,7 +267,7 @@ void tama0f_storm(Entity *e) {
         }
         e->spriteSettings.basePalette = e->spriteSettings.palette;
         if (e->parent->z.HALF.HI > -16) {
-            if (func_02085a88(e, e->parent, 16, 16)) {
+            if (CheckEntityOverlap(e, e->parent, 16, 16)) {
                 e->parent->action = 4;
                 e->parent->timer = 8;
                 e->parent->subtimer = 0;
@@ -390,7 +390,7 @@ void tama0f_break(Entity *e) {
         }
         for (i = 0; i < gameState.playerCount; i++) {
             PlayerData *p = &playerWork[i];
-            if (p->shieldStatus != 0 && func_02085764(p->entity, e, 0xb, 0xa)) {
+            if (p->shieldStatus != 0 && CheckOverlapFacing(p->entity, e, 0xb, 0xa)) {
                 e->direction = (p->entity->animationState & 6) << 2;
                 e->speed = p->entity->speed;
                 e->subtimer = e->subtimer | (u8)(1 << (p->entity->animationState >> 1));
@@ -403,15 +403,15 @@ void tama0f_break(Entity *e) {
         }
         if ((e->subtimer & 0xa) == 0xa) {
             e->health = 0;
-            pick = func_02085620((u32)tama0f_pinchDropWeights);
+            pick = GetWeightedRandomIndex((u32)tama0f_pinchDropWeights);
         } else if ((e->subtimer & 5) == 5) {
             e->health = 0;
-            pick = func_02085620((u32)tama0f_pinchDropWeights);
+            pick = GetWeightedRandomIndex((u32)tama0f_pinchDropWeights);
         } else {
             for (i = 0; i < 4; i++) {
                 if ((e->subtimer & (1 << i)) && (e->wallFlags & tama0f_wallMasks[i])) {
                     e->health = 0;
-                    pick = func_02085620((u32)tama0f_wallDropWeights);
+                    pick = GetWeightedRandomIndex((u32)tama0f_wallDropWeights);
                 }
             }
         }

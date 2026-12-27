@@ -12,7 +12,7 @@ int ObjNearPlCheck(Entity *e, int width, int height) {
     nearest = 0xff;
     nearestDist = 0xffff;
     for (i = 0; i < gameState.playerCount; i++) {
-        if (func_02085a88(e, playerWork[i].entity, width, height)) {
+        if (CheckEntityOverlap(e, playerWork[i].entity, width, height)) {
             s16 diffY = playerWork[i].entity->y.HALF.HI - e->y.HALF.HI;
             s16 diffX = playerWork[i].entity->x.HALF.HI - e->x.HALF.HI;
             u16 dist = (s16)(-diffX) + (s16)(-diffY);

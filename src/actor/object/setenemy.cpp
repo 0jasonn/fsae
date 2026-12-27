@@ -22,12 +22,12 @@ void set6b_setenemy(Entity *e, u8 index) {
     Entity *obj;
     s32 slot;
 
-    slot = func_02084634(VARS(Vars_Set09, e)->usedSlotBits);
+    slot = FindFirstClearBit(VARS(Vars_Set09, e)->usedSlotBits);
     obj = GetObjWork();
     if (obj == NULL) {
         return;
     }
-    if (func_02085024(obj, VARS(Vars_Set09, e)->info + slot * 4, e->areaIndex) == 0) {
+    if (InitObjFromEntry(obj, VARS(Vars_Set09, e)->info + slot * 4, e->areaIndex) == 0) {
         return;
     }
     VARS(Vars_Setenemy_Child, obj)->objIdCopy = obj->objId;

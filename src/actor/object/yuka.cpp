@@ -22,7 +22,7 @@ typedef struct Vars_Yuka {
     } while (0)
 
 // Tells whether the floor can carry the player: yes when bound or in motion 0x1ac, no during a jump (except jumpStatus
-// 0x25), else func_020860dc decides.
+// 0x25), else PlCanBeMoved decides.
 int rc_yukaPlMoveCheck(PlayerData *player) {
     if (player->paletteBits.bind) {
         return 1;
@@ -33,36 +33,36 @@ int rc_yukaPlMoveCheck(PlayerData *player) {
     if (player->jumpStatus != 0 && player->jumpStatus != 0x25) {
         return 0;
     }
-    return func_020860dc(player->entity) != 0;
+    return PlCanBeMoved(player->entity) != 0;
 }
 
 // Updates the riders: handles each flagged player and clears the bit of one the floor can no longer carry.
 void yukaCheck(Entity *e) {
-    func_02084228(e);
+    CheckPlayersOnFloor(e);
     if (VARS(Vars_Yuka, e)->yukaFlags & 1) {
         if (rc_yukaPlMoveCheck(&playerWork[0])) {
-            func_02083f60(e, playerWork[0].entity);
+            yukaSetPlayerSide(e, playerWork[0].entity);
         } else {
             VARS(Vars_Yuka, e)->yukaFlags = VARS(Vars_Yuka, e)->yukaFlags ^ 1;
         }
     }
     if (VARS(Vars_Yuka, e)->yukaFlags & 2) {
         if (rc_yukaPlMoveCheck(&playerWork[1])) {
-            func_02083f60(e, playerWork[1].entity);
+            yukaSetPlayerSide(e, playerWork[1].entity);
         } else {
             VARS(Vars_Yuka, e)->yukaFlags = VARS(Vars_Yuka, e)->yukaFlags ^ 2;
         }
     }
     if (VARS(Vars_Yuka, e)->yukaFlags & 4) {
         if (rc_yukaPlMoveCheck(&playerWork[2])) {
-            func_02083f60(e, playerWork[2].entity);
+            yukaSetPlayerSide(e, playerWork[2].entity);
         } else {
             VARS(Vars_Yuka, e)->yukaFlags = VARS(Vars_Yuka, e)->yukaFlags ^ 4;
         }
     }
     if (VARS(Vars_Yuka, e)->yukaFlags & 8) {
         if (rc_yukaPlMoveCheck(&playerWork[3])) {
-            func_02083f60(e, playerWork[3].entity);
+            yukaSetPlayerSide(e, playerWork[3].entity);
         } else {
             VARS(Vars_Yuka, e)->yukaFlags = VARS(Vars_Yuka, e)->yukaFlags ^ 8;
         }

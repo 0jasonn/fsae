@@ -70,7 +70,7 @@ void getAimPos(Entity *e) {
 
 // Returns TRUE when the target is in line in the direction the archer faces.
 BOOL crossCheck2(Entity *e) {
-    int hitInfo = func_02084ac0(e, 0xc, V(e)->aimTarget);
+    int hitInfo = CheckTargetInShotLine(e, 0xc, V(e)->aimTarget);
     if (hitInfo & 0x80) {
         if ((e->animationState & 3) == ((hitInfo & 0x18) >> 3)) {
             return TRUE;

@@ -135,7 +135,7 @@ void Knife_Single_SinglePlay_UpdateMovePartner(void *self, SpWorkPair *pair) {
                 (pair->entity1->layer & 0xc000) == (pair->entity0->layer & 0xc000) && work->partnerState != 4 &&
                 !(pair->player0->hitFlags & 0x40)) {
                 POS posN = LOG->GetNextLogPos();
-                int cellA = func_020898b4(GetActTileAtWorldCoords(*(s16 *)&pair->targetX, (s16)(*(s16 *)&pair->targetY + 3), pair->entity1->layer));
+                int cellA = GetFloorTypeForActTile(GetActTileAtWorldCoords(*(s16 *)&pair->targetX, (s16)(*(s16 *)&pair->targetY + 3), pair->entity1->layer));
                 int cellB = GetCollisionDataAtWorldCoords(posN.x, (s16)(posN.y + 3), pair->entity1->layer);
                 if (cellA == 0x6c && cellB != 0x21 && cellB != 0x25) {
                     POS posP = LOG->GetPrevLogPos();
@@ -149,7 +149,7 @@ void Knife_Single_SinglePlay_UpdateMovePartner(void *self, SpWorkPair *pair) {
                             s16 savedY = pair->entity1->y.HALF.HI;
                             pair->entity1->x.HALF.HI = *(s16 *)&pair->targetX;
                             pair->entity1->y.HALF.HI = *(s16 *)&pair->targetY;
-                            func_0208a06c(pair->entity1);
+                            PlSetWallFlags(pair->entity1);
                             if (pair->entity1->wallFlags & 0xee00) {
                                 pair->entity1->x.HALF.HI = savedX;
                             }

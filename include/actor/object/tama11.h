@@ -29,7 +29,7 @@ void throw_move(Entity *e);
 void throwinit(Entity *e);
 void tama11_putObjWorkThunk(Entity *e);
 
-extern "C" void func_0208b658(Entity *e);
+extern "C" void tamaMoveFree(Entity *e);
 
 
 // Rodata tables used by the tama11 / Throw code.

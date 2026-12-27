@@ -42,7 +42,7 @@ void rc_yukaMove(Entity *e) {
     case 0:
     case 1:
         ue_bgcheck(e, bgBuffer);
-        func_0208530c(e, e->speed, 0, e->wallFlags);
+        LinearMoveWithWalls(e, e->speed, 0, e->wallFlags);
         dist = ((u32)(v->prevY - e->y.HALF.HI) << 24) >> 16;
         if (dist != 0) {
             RC_MOVE_PLAYERS(0)
@@ -54,7 +54,7 @@ void rc_yukaMove(Entity *e) {
     case 2:
     case 3:
         migi_bgcheck(e, bgBuffer);
-        func_0208530c(e, e->speed, 8, e->wallFlags);
+        LinearMoveWithWalls(e, e->speed, 8, e->wallFlags);
         dist = ((u32)(e->x.HALF.HI - v->prevX) << 24) >> 16;
         if (dist != 0) {
             RC_MOVE_PLAYERS(8)
@@ -66,7 +66,7 @@ void rc_yukaMove(Entity *e) {
     case 4:
     case 5:
         shita_bgcheck(e, bgBuffer);
-        func_0208530c(e, e->speed, 0x10, e->wallFlags);
+        LinearMoveWithWalls(e, e->speed, 0x10, e->wallFlags);
         dist = ((u32)(e->y.HALF.HI - v->prevY) << 24) >> 16;
         if (dist != 0) {
             RC_MOVE_PLAYERS(0x10)
@@ -78,7 +78,7 @@ void rc_yukaMove(Entity *e) {
     case 6:
     case 7:
         hidari_bgcheck(e, bgBuffer);
-        func_0208530c(e, e->speed, 0x18, e->wallFlags);
+        LinearMoveWithWalls(e, e->speed, 0x18, e->wallFlags);
         dist = ((u32)(v->prevX - e->x.HALF.HI) << 24) >> 16;
         if (dist != 0) {
             RC_MOVE_PLAYERS(0x18)
@@ -88,7 +88,7 @@ void rc_yukaMove(Entity *e) {
             break;
         }
         ue_bgcheck(e, bgBuffer);
-        func_0208530c(e, e->speed, 0, e->wallFlags);
+        LinearMoveWithWalls(e, e->speed, 0, e->wallFlags);
         dist = ((u32)(v->prevY - e->y.HALF.HI) << 24) >> 16;
         if (dist != 0) {
             RC_MOVE_PLAYERS(0)

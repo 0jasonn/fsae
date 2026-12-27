@@ -194,7 +194,7 @@ void em16_watch(Entity *e) {
 
 // Dashes until it is blocked, then turns round and walks off at speed 0x80.
 void em16_dush(Entity *e) {
-    func_02085990(e);
+    UpdateAnimationFourFrames(e);
     if (ProcessMovement0(e) != 0) {
         return;
     }

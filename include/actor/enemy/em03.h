@@ -16,7 +16,7 @@ typedef struct Vars_02038544 {
 #define V(e) VARS(Vars_02038544, e)
 
 
-extern const EntityFunc em03_noPartnerActions[];
+extern const EntityFunc em03_noHazardActions[];
 extern const EntityFunc em03_normalActions[];
 extern const u16 em03_collisionMaskByPlayer[];
 extern const u8 em03_hitbox[];

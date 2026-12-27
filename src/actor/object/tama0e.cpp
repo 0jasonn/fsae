@@ -22,7 +22,7 @@ void Tama0e(Entity *e) {
         PutObjWork(e);
         return;
     }
-    func_0208b644(e);
+    tamaMove2(e);
     if (e->wallFlags != 0) {
         PutObjWork(e);
     }

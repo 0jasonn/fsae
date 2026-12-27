@@ -637,7 +637,7 @@ void em2f_die(Entity *e) {
         player->entity->direction = 0xff;
         player->entity->iframes = 0x88;
         player->statusFlags &= 0xf3ff;
-        func_020899e4(player->entity);
+        PlResetToNormal(player->entity);
     }
     e->action = 0x24;
     e->timer = 0x20;

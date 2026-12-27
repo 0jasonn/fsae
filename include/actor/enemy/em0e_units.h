@@ -6,6 +6,6 @@
 
 void hippariCheck(Entity *e); // original hippariCheck(OBJ_WORK_*), 0x0202d5bc
 void darumaMgr(Entity *e); // original darumaMgr(OBJ_WORK_*), 0x0202e708, defined in em0f.cpp
-extern "C" int func_02085294(Entity *e); // GBA code, no original name; returns a state index
+extern "C" int GetObjNextFunction(Entity *e); // 0 normal, 1 contact, 2 knockback, 3 dead, 4 confused
 
 #endif

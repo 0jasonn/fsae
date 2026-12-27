@@ -14,7 +14,7 @@ void dirSeqSet(Entity *e);
 // Per-frame update: runs the handler for the enemy's condition (GetNextFunction), then settles the collision layer and
 // the draw order.
 void Em01(Entity *e) {
-    func_02084700(e);
+    ApplyEnemyEventFlags(e);
     em01_actions[GetNextFunction(e)](e);
     ResolveCollisionLayer(e);
     e->spriteSettings.oamPriority = 1;

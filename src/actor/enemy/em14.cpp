@@ -24,7 +24,7 @@ void em14_damage(Entity *e) {
 
 // Stun handler: runs the shared stun code and puts the height back to 2 when the stun is over.
 void em14_stop(Entity *e) {
-    func_02084f54(e);
+    GenericConfused(e);
     if (e->confusedTime == 0) {
         e->z.HALF.HI = -2;
     }

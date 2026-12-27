@@ -15,7 +15,7 @@ extern const EntityFunc union_subActions[]; // indexed by e->subAction (union_su
 
 // Last kenfuri state: walks on, turns downward when timer runs out and is removed below the bottom of the screen.
 void kenfuri_start(Entity *e) {
-    func_02085934(e, e->spriteIndex);
+    UpdateAnimationLoadGfx(e, e->spriteIndex);
     MoveDir(e);
     if (e->timer != 0) {
         e->timer--;

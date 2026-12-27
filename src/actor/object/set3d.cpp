@@ -110,7 +110,7 @@ void set3d_stalk(Entity *e) {
     }
     e->direction = CalculateDirectionToEntity(e, playerWork[e->type2].entity);
     MoveDir(e);
-    if (func_02085a88(e, playerWork[e->type2].entity, 8, 8) == 0) {
+    if (CheckEntityOverlap(e, playerWork[e->type2].entity, 8, 8) == 0) {
         return;
     }
     e->action++;

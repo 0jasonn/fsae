@@ -7,11 +7,11 @@
 #include "engine/player.h"
 
 extern "C" {
-int func_02085294(void); // label, thumb: state index of the Tama07 dispatcher
+int GetObjNextFunction(void); // label, thumb: state index of the Tama07 dispatcher
 }
 
 extern const EntityFunc tama07_normalActions[]; // Tama07 normal action table, indexed by e->action
-extern const EntityFunc tama07_actions[]; // Tama07 dispatcher table, indexed by func_02085294()
+extern const EntityFunc tama07_actions[]; // Tama07 dispatcher table, indexed by GetObjNextFunction()
 extern const s16 tama07_startOffsets[]; // (x, y) offsets for tama07_init, indexed by 2 * (direction >> 3)
 extern const u8 tama07_hitbox[]; // hitbox of the Tama07 family
 

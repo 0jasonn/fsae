@@ -295,7 +295,7 @@ void em2a_move2land(Entity *e) {
         return;
     }
     if (e->type == 3) {
-        V(e)->flashPlayer = func_02085608();
+        V(e)->flashPlayer = GetRandomPlayerIndex();
         SoundReq(0xa1);
     }
     SoundReq(0x31);
@@ -702,7 +702,7 @@ void em2a_core(Entity *e) {
                     }
                     if (playerWork[e->contactedEntity->type].entity->iframes == 0) {
                         playerWork[e->contactedEntity->type].entity->iframes = 0x18;
-                        func_0208ab50(e->contactedEntity);
+                        PlSetElectricShock(e->contactedEntity);
                     }
                     break;
                 }

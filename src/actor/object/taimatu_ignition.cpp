@@ -6,7 +6,7 @@ static inline int CenteredTileOffset(u32 n) {
     return (n >> 1) * 16 - ((n & 1) ^ 1) * 8;
 }
 
-// TaimatuIgnition, 0x02065588: calls func_0208a240 for every tile of a square around the entity, 3 by 3 tiles, or 4 by 4
+// TaimatuIgnition, 0x02065588: calls HitCell for every tile of a square around the entity, 3 by 3 tiles, or 4 by 4
 // for kind 5 outside wireless play.
 void TaimatuIgnition(Entity *e, u16 kind) {
     int x;
@@ -25,7 +25,7 @@ void TaimatuIgnition(Entity *e, u16 kind) {
     for (row = count; row != 0; row--) {
         x = CenteredTileOffset(count);
         for (col = count; col != 0; col--) {
-            func_0208a240(e, kind, (u16)(e->x.HALF.HI + x), (u16)(e->y.HALF.HI + y));
+            HitCell(e, kind, (u16)(e->x.HALF.HI + x), (u16)(e->y.HALF.HI + y));
             x -= 16;
         }
         y -= 16;

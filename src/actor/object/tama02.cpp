@@ -67,7 +67,7 @@ extern const u16 tama02_swingRadii[];
 // the player loses hearts until time, helped by pressing keys, frees them.
 void tama02_move(Entity *e) {
     if (VARS(Vars_Tama02, e)->partner->objKind == 1) {
-        if (func_020860dc(VARS(Vars_Tama02, e)->partner) == 0) {
+        if (PlCanBeMoved(VARS(Vars_Tama02, e)->partner) == 0) {
             e->health = 0;
             return;
         }
@@ -131,7 +131,7 @@ void tama02_move(Entity *e) {
 // Flies (tobashi: sending flying) until it lands, then clears the health and puts the partner there with invincibility
 // frames.
 void tama02_tobashi(Entity *e) {
-    func_0208b644(e);
+    tamaMove2(e);
     if (UpdateGravity(e, 0x2800) != 0) {
         return;
     }

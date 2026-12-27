@@ -49,7 +49,7 @@ extern const s8 em10_awakeSway[];
 extern GameState gameState;
 extern const u8 em09_hurtHitbox[];
 extern const u16 em09_attrByChildType[];
-extern const EntityFunc em09_noPartnerActions[];
+extern const EntityFunc em09_noHazardActions[];
 extern const EntityFunc em09_normalActions[];
 extern const s8 em09_purupuruSway[];
 

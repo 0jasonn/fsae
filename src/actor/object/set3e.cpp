@@ -79,7 +79,7 @@ void set3e_wait(Entity *e) {
         e->animationState = index;
         x = e->x.HALF.HI + set3e_dirOffsets[(u8)e->direction >> 2];
         y = e->y.HALF.HI + set3e_dirOffsets[((u8)e->direction >> 2) + 1];
-        if (func_02085890(e, pot_moveCheckTable, x, y) == 0) {
+        if (CheckPointBlocked(e, pot_moveCheckTable, x, y) == 0) {
             cell = ((e->x.HALF.HI - mapState.originX) >> 4) | (((e->y.HALF.HI - mapState.originY) >> 4) << 6);
             RewCell(VARS(Vars_Set3eWait, e)->rewId, (u16)cell, e->layer);
             e->action = e->action + 1;

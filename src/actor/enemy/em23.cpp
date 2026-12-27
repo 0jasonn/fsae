@@ -13,7 +13,7 @@
 // Per-frame update: type2 0 is the enemy itself, the other is the ring on a player.
 void Em23(Entity *e) {
     if (e->type2 == 0) {
-        func_02084700(e);
+        ApplyEnemyEventFlags(e);
         em23_stateTable[GetNextFunction(e)](e);
         fuwafuwa(e);
         UpdateAnimationSingleFrame(e);

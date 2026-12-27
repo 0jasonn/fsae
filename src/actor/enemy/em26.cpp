@@ -9,15 +9,15 @@
 // Actor em26 (bubble): waits unseen in an area box, hops after a player for a while, and splits into two em27 when
 // hurt. A new one comes back later.
 
-// Per-frame update: runs the handler for the enemy's condition, or func_02084ab8 when func_020849c8 returns an object.
+// Per-frame update: runs the handler for the enemy's condition, or RunEnemyHazard over a pit, water or lava.
 void Em26(Entity *e) {
-    func_02084700(e);
-    Entity *partner = func_020849c8(e);
-    if (partner != NULL) {
+    ApplyEnemyEventFlags(e);
+    int hazard = EnemyCheckHazard(e);
+    if (hazard != 0) {
         if (!(e->statusFlags & 0x80) && e->timer == 1) {
             BubbleReset(e);
         }
-        func_02084ab8(e, partner);
+        RunEnemyHazard(e, hazard);
         return;
     }
     em26_mainTable[GetNextFunction(e)](e);

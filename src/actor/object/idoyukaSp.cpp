@@ -24,7 +24,7 @@ void idoyukaSp_wait(Entity *e) {
     }
     child = GetObjWork();
     if (child != NULL) {
-        if (func_02085024(child, &idoyukaSp_list[e->timer * 4], e->areaIndex)) {
+        if (InitObjFromEntry(child, &idoyukaSp_list[e->timer * 4], e->areaIndex)) {
             child->areaIndex = e->areaIndex;
         }
     }

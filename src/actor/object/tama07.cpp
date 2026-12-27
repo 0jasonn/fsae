@@ -6,9 +6,9 @@
 
 // Actor tama07: a shot that catches what it hits; a caught player is held and spun (guruguru) until they break free.
 
-// Tama07, 0x0207f488. Runs the state table entry that func_02085294 picks.
+// Tama07, 0x0207f488. Runs the state table entry that GetObjNextFunction picks.
 void Tama07(Entity *e) {
-    tama07_actions[func_02085294()](e);
+    tama07_actions[GetObjNextFunction()](e);
 }
 
 // tama07_normal, 0x0207f4b0. Drops the link to the parent once the parent is dead, then runs the action.
@@ -61,7 +61,7 @@ void tama07_init(Entity *e) {
 void tama07_move(Entity *e) {
     UpdateAnimationSingleFrame(e);
     e->timer = e->timer - 1;
-    if (func_0208b644(e) == 0 || e->timer == 0) {
+    if (tamaMove2(e) == 0 || e->timer == 0) {
         tama07_remove(e);
         return;
     }
@@ -109,7 +109,7 @@ void tama07_guruguru(Entity *e) {
     } else {
         ObjPosCopy(e->child, e);
         e->y.WORD = e->y.WORD + 1;
-        func_0208919c(e->child);
+        PlCancelItems(e->child);
         playerWork[e->child->type].itemsBlocked |= 0x80;
     }
 }

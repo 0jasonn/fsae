@@ -116,10 +116,10 @@ void em20_dush(Entity *e) {
     UpdateAnimationSingleFrame(e);
     x = e->x.HALF.HI + em20_dushOffsetTable[e->animationState * 4];
     y = e->y.HALF.HI + em20_dushOffsetTable[e->animationState * 4 + 1];
-    func_02089e34(e, 9, (u16)x, (u16)y);
+    CheckHitCell(e, 9, (u16)x, (u16)y);
     x = e->x.HALF.HI + em20_dushOffsetTable[e->animationState * 4 + 2];
     y = e->y.HALF.HI + em20_dushOffsetTable[e->animationState * 4 + 3];
-    func_02089e34(e, 9, (u16)x, (u16)y);
+    CheckHitCell(e, 9, (u16)x, (u16)y);
     if (dushCheck(e) != 0) {
         e->action = 5;
     }
@@ -133,10 +133,10 @@ void em20_stop(Entity *e) {
     if (e->speed >= 0x100) {
         x = e->x.HALF.HI + em20_dushOffsetTable[e->animationState * 4];
         y = e->y.HALF.HI + em20_dushOffsetTable[e->animationState * 4 + 1];
-        func_02089e34(e, 9, (u16)x, (u16)y);
+        CheckHitCell(e, 9, (u16)x, (u16)y);
         x = e->x.HALF.HI + em20_dushOffsetTable[e->animationState * 4 + 2];
         y = e->y.HALF.HI + em20_dushOffsetTable[e->animationState * 4 + 3];
-        func_02089e34(e, 9, (u16)x, (u16)y);
+        CheckHitCell(e, 9, (u16)x, (u16)y);
     }
     if (e->speed <= 0) {
         e->action = 1;
@@ -242,7 +242,7 @@ int dushInitCheck(Entity *e) {
     return 1;
 }
 
-// Returns 1 when the cell three ahead is solid and func_02084f2c does not pass it: time to brake.
+// Returns 1 when the cell three ahead is solid and CanHitCell does not pass it: time to brake.
 int dushCheck(Entity *e) {
     u16 cell;
     s32 dy;
@@ -253,7 +253,7 @@ int dushCheck(Entity *e) {
     dy = (e->y.HALF.HI + hitbox[1]) - mapState.originY;
     dx = e->x.HALF.HI - mapState.originX;
     cell = (u16)(((const s16 *)cellDeltaTable)[e->direction >> 3] * 3) + (u16)((dx >> 4) | ((dy >> 4) << 6));
-    if (func_02084f2c(cell, e->layer, 9) == 0) {
+    if (CanHitCell(cell, e->layer, 9) == 0) {
         if (GetCollisionData(cell, e->layer) != 0) {
             return 1;
         }

@@ -23,7 +23,7 @@ extern const u16 set53_riderMotionIds[]; // rowing motion per facing
 extern const s8 set53_rowFrames[][9]; // seat animation per animation state, indexed by the two row flags
 
 extern "C" {
-void func_0208a954(Entity *e); // thumb
+void PlReturnToSafeCell(Entity *e); // thumb
 }
 
 // C++ linkage (original names)

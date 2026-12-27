@@ -18,7 +18,7 @@ extern "C" s32 Knife_mediaVerify(u16 slot, const u32 *data, s32 size); // 0x0205
 
 extern "C" {
 void *Knife_GetPowerManager(void); // returns the Knife::PowerManager object
-void func_0208ae14(void); // thumb
+void ScrollBg3(void); // thumb
 }
 
 #endif

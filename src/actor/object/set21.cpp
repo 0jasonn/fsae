@@ -65,7 +65,7 @@ void set21_init(Entity *e) {
             }
         }
         e->spriteSettings.tileHi = 2;
-        func_02085fac(e);
+        RegisterInteractEntity(e);
         InitAnimationForceUpdate(e, 3);
     }
     e->action++;

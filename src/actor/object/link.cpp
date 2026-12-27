@@ -68,7 +68,7 @@ void link_walk_move(Entity *e) {
             }
         }
     }
-    func_02085934(e, e->spriteIndex);
+    UpdateAnimationLoadGfx(e, e->spriteIndex);
 }
 
 // Runs the handler of the current item get subaction.
@@ -93,7 +93,7 @@ void itemget_move(Entity *e) {
     if (e->frame & 0x80) {
         return;
     }
-    func_02085934(e, e->spriteIndex);
+    UpdateAnimationLoadGfx(e, e->spriteIndex);
 }
 
 // Empty: action 5 does nothing. (Provisional name.)
@@ -119,14 +119,14 @@ void dead_move(Entity *e) {
                 UpdateAnimationSingleFrame(e);
             } while (!(e->frame & 0x80));
         }
-        func_02085934(e, e->spriteIndex);
+        UpdateAnimationLoadGfx(e, e->spriteIndex);
         playerWork[e->type].stateTimer = 0;
         return;
     }
     if (e->frame & 0x80) {
         return;
     }
-    func_02085934(e, e->spriteIndex);
+    UpdateAnimationLoadGfx(e, e->spriteIndex);
 }
 
 // Runs the handler of the current struggling subaction (jitabata = flailing about).
@@ -142,7 +142,7 @@ void jitabata_init(Entity *e) {
 
 // Animates and loads the graphics of the frame.
 void link_setMode(Entity *e) {
-    func_02085934(e, e->spriteIndex);
+    UpdateAnimationLoadGfx(e, e->spriteIndex);
 }
 
 // Runs the handler of the current stepping back subaction.
@@ -161,7 +161,7 @@ void walkback_init(Entity *e) {
 // Moves backwards for timer frames, then stands.
 void walkback_move(Entity *e) {
     MoveDir(e);
-    func_02085934(e, e->spriteIndex);
+    UpdateAnimationLoadGfx(e, e->spriteIndex);
     e->timer--;
     if (e->timer == 0) {
         playerWork[e->type].state = 2;
@@ -184,7 +184,7 @@ void buttobi_init(Entity *e) {
 // Spins along, slowing down, until x 0xb8; then lies down there with a sound. (kurukuru = spinning.)
 void buttobi_kurukuru(Entity *e) {
     MoveDir(e);
-    func_02085934(e, e->spriteIndex);
+    UpdateAnimationLoadGfx(e, e->spriteIndex);
     e->speed -= 0x14;
     if (e->x.HALF.HI <= 0xb8) {
         return;
@@ -201,7 +201,7 @@ void buttobi_batari(Entity *e) {
     if (e->frame & 0x80) {
         return;
     }
-    func_02085934(e, e->spriteIndex);
+    UpdateAnimationLoadGfx(e, e->spriteIndex);
 }
 
 // Runs the handler of the current standing up subaction.
@@ -219,7 +219,7 @@ void standup_init(Entity *e) {
 
 // Animates and falls until landed, then plays a sound and stands.
 void standup_move_072c24(Entity *e) {
-    func_02085934(e, e->spriteIndex);
+    UpdateAnimationLoadGfx(e, e->spriteIndex);
     if (UpdateGravity(e, 0x4000) != 0) {
         return;
     }
@@ -262,7 +262,7 @@ void kenfuri_walk0(Entity *e) {
         e->timer--;
         return;
     }
-    func_02085934(e, e->spriteIndex);
+    UpdateAnimationLoadGfx(e, e->spriteIndex);
     MoveDir(e);
     if (e->y.HALF.HI >= 0xe2) {
         return;
@@ -275,7 +275,7 @@ void kenfuri_walk0(Entity *e) {
 
 // Walks left to x 0x80, faces down and stands for 0x3c frames.
 void kenfuri_walk1(Entity *e) {
-    func_02085934(e, e->spriteIndex);
+    UpdateAnimationLoadGfx(e, e->spriteIndex);
     MoveDir(e);
     if (e->x.HALF.HI >= 0x80) {
         return;
@@ -300,7 +300,7 @@ void kenfuri_kenfuri(Entity *e) {
         return;
     }
     if ((e->frame & 0x80) == 0) {
-        func_02085934(e, e->spriteIndex);
+        UpdateAnimationLoadGfx(e, e->spriteIndex);
         return;
     }
     SoundReq(0x80040008);
@@ -313,7 +313,7 @@ void kenfuri_kenfuri(Entity *e) {
 void kenfuri_wait(Entity *e) {
     if (e->type != 0) {
         if ((e->frame & 0x80) == 0) {
-            func_02085934(e, e->spriteIndex);
+            UpdateAnimationLoadGfx(e, e->spriteIndex);
         }
         e->x.HALF.HI = playerWork[0].entity->x.HALF.HI;
         e->y.HALF.HI = playerWork[0].entity->y.HALF.HI;

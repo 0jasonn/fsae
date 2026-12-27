@@ -59,7 +59,7 @@ typedef struct Vars_em17_2 {
 
 // Knockback: in the ball form (hitType 0x26) the knockback direction bounces off walls.
 void em17_buttobi(Entity *e) {
-    func_02084788(e);
+    KnockbackMove(e);
     if (e->hitType != 0x26) {
         return;
     }

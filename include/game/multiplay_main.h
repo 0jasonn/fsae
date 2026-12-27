@@ -6,7 +6,7 @@
 #include "knife/comm/comm.h"
 
 extern "C" {
-void func_02083fb8(void); // thumb
+void CheckHits(void); // thumb
 #include "actor/object/rader.h" // radarRefresh
 void SoundInit(void);
 }

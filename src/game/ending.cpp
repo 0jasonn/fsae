@@ -118,7 +118,7 @@ void ending_rescue(void) {
     if (taskSubStep < 2) {
         ScrollMove();
         BgAnm();
-        func_0208309c();
+        UpdateBgScreens();
     }
     VGroupManager();
     DrawEntities();

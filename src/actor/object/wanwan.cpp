@@ -120,7 +120,7 @@ void wanwan_move(Entity *e) {
             end = (Entity *)&objListHeads[4];
             node = (Entity *)((EntityNode *)end)->next;
             while (node != end) {
-                if (node != WANWAN_V(e)->target && func_02085a88(e, node, 0x30, 0x30) != 0 &&
+                if (node != WANWAN_V(e)->target && CheckEntityOverlap(e, node, 0x30, 0x30) != 0 &&
                     (node->statusFlags & 0x80) != 0) {
                     e->direction = GetFacingDirection(e, node);
                     ObjCdirSet(e);
@@ -139,7 +139,7 @@ void wanwan_move(Entity *e) {
                 for (i = 0; i < gameState.playerCount; i++) {
                     if (i != e->type &&
                         (player = playerWork[i].entity) != WANWAN_V(e)->target &&
-                        func_02085a88(e, player, 0x30, 0x30) != 0) {
+                        CheckEntityOverlap(e, player, 0x30, 0x30) != 0) {
                         e->direction = GetFacingDirection(e, playerWork[i].entity);
                         ObjCdirSet(e);
                         InitAnimationForceUpdate(e, (e->animationState >> 1) + 9);
@@ -168,7 +168,7 @@ void wanwan_move(Entity *e) {
             } while (link->type2 != 0);
         }
         if (playerWork[e->type].unk_3d & 2) {
-            if (func_02085a88(e, owner, 2, 2) != 0) {
+            if (CheckEntityOverlap(e, owner, 2, 2) != 0) {
                 playerWork[e->type].unk_3d = 0;
             }
         }
@@ -229,7 +229,7 @@ s32 wanwan_rangeCk(Entity *a, Entity *b, s16 radius) {
 
     dx = b->x.HALF.HI - a->x.HALF.HI;
     dy = b->y.HALF.HI - a->y.HALF.HI;
-    angle = func_02086220(dx, dy);
+    angle = CalculateAngle(dx, dy);
     deltaX = b->x.WORD - a->x.WORD;
     deltaY = b->y.WORD - a->y.WORD;
 

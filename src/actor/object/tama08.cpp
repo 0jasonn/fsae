@@ -6,9 +6,9 @@
 
 // Actor tama08: a shot that sticks in walls or bounces off what it hits; also tama09 and the dispatcher of tama10.
 
-// Tama08, 0x0207f84c. Runs the state table entry that func_02085294 picks.
+// Tama08, 0x0207f84c. Runs the state table entry that GetObjNextFunction picks.
 void Tama08(Entity *e) {
-    tama08_actions[func_02085294()](e);
+    tama08_actions[GetObjNextFunction()](e);
 }
 
 // tama08_normal, 0x0207f874. Runs the action of the current state.
@@ -87,7 +87,7 @@ typedef struct Vars_Tama09 {
 
 // Flies; when it is blocked it sticks in the wall for 30 frames.
 void tama08_move(Entity *e) {
-    if (func_0208b668(e) == 0) {
+    if (tamaMove3(e) == 0) {
         e->action = 3;
         e->timer = 0x1e;
         e->statusFlags = 0;

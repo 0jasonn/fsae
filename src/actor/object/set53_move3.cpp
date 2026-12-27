@@ -31,7 +31,7 @@ void set53_move3(Entity *e) {
     player = playerWork;
     for (i = 0; i < 4 && player->entity != NULL; i++, player++) {
         if (!(player->jumpStatus & 0x80) && !(player->statusFlags & 0x1000)) {
-            func_02085e08(e, player->entity);
+            PushOutEntity(e, player->entity);
         }
     }
     v->distance += v->speed;

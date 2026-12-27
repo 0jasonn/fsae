@@ -114,7 +114,7 @@ void type1_charload(Entity *e) {
 }
 
 // rr_type1_move (0x020752f8): the rupee rush slot marker. Once all 16 slot bits of the parent are set it moves on
-// (action 3). Otherwise it follows the player standing on it (func_02084110 returns one bit per player), sets or clears
+// (action 3). Otherwise it follows the player standing on it (GetTouchingPlayerMask returns one bit per player), sets or clears
 // its own slot bit in the parent mask and its highlight, and tells the single player instance which players stand on it.
 void rr_type1_move(Entity *e) {
     u8 touching;
@@ -125,7 +125,7 @@ void rr_type1_move(Entity *e) {
         rr_poscopy(e, e->child);
         return;
     }
-    touching = func_02084110(e);
+    touching = GetTouchingPlayerMask(e);
     if (touching != 0) {
         if (touching & 1) {
             e->child = playerWork[0].entity;

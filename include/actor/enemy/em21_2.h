@@ -7,7 +7,7 @@
 #include "engine/frame_counter.h"
 extern const u8 em21_hitbox[]; // em21_hitbox, hitbox of em21
 
-extern "C" void func_02084828(Entity *e); // thumb helper, no original name
+extern "C" void ProcessMovement4(Entity *e); // one move step, only cell 0x20 is free
 void MizupochaSet(Entity *e);              // original MizupochaSet(OBJ_WORK_*)
 u8 em21_crossCheck(Entity *e);            // original crossCheck(OBJ_WORK_*)
 

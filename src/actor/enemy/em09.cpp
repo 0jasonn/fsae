@@ -100,22 +100,22 @@ void piyoriSet(Entity *e) {
     e->groundFxOffsetY = 2;
 }
 
-// Per-frame update. The body runs the handler for its condition (or func_02084ab8 when func_020849c8 returns an object,
+// Per-frame update. The body runs the handler for its condition (over a pit, water or lava RunEnemyHazard,
 // letting go of a clung player first); the second object just follows the body.
 void Em09(Entity *e) {
-    Entity *partner;
+    int hazard;
     u8 actionIndex;
     if (e->type2 == 0) {
-        func_02084700(e);
-        partner = func_020849c8(e);
-        if (partner != NULL) {
+        ApplyEnemyEventFlags(e);
+        hazard = EnemyCheckHazard(e);
+        if (hazard != 0) {
             if (e->action == 4) {
                 kuttsukiReset(e);
             }
-            func_02084ab8(e, partner);
+            RunEnemyHazard(e, hazard);
         } else {
             actionIndex = GetNextFunction(e);
-            em09_noPartnerActions[actionIndex](e);
+            em09_noHazardActions[actionIndex](e);
         }
     } else {
         type2Move(e);
@@ -178,9 +178,9 @@ void em09_damage(Entity *e) {
     e->direction = GetFacingDirection(e, e->child);
 }
 
-// Knockback: only the shared knockback code (func_02084788).
+// Knockback: only the shared knockback code (KnockbackMove).
 void em09_release(Entity *e) {
-    func_02084788(e);
+    KnockbackMove(e);
 }
 
 // Update of the second object: stays at the body's position, just in front of it, and runs its action.
@@ -298,7 +298,7 @@ void em09_kuttsuki(Entity *e) {
         kuttsukiReset(e);
         return;
     }
-    func_0208919c(e->child);
+    PlCancelItems(e->child);
     playerWork[e->child->type].itemsBlocked |= 0x80;
     ObjPosCopyOfs32(e, e->child, 0, 1);
     e->child->z.HALF.HI = em09_kuttsukiZ[e->frame & 7];

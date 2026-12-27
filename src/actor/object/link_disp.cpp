@@ -19,5 +19,5 @@ void link_disp(Entity *e) {
         return;
     }
     e->spriteIndex = high;
-    func_020859a0(e, low, high);
+    InitAnimationLoadGfx(e, low, high);
 }

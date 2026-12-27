@@ -114,9 +114,9 @@ void set16_move(Entity *e) {
     u8 *player;
 
     if (e->type < 9) {
-        func_02084228(e);
+        CheckPlayersOnFloor(e);
     } else {
-        func_02084200(e);
+        CheckSmallPlayersOnFloor(e);
         request = VARS(Vars_Set16_2, e)->requestBits;
         player = Knife_Single_SinglePlay_GetInstance();
         player[0xd] = player[0xd] | (u8)request;

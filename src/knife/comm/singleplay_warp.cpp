@@ -130,7 +130,7 @@ BOOL Knife_Single_SinglePlay_WarpPartnerToTarget(void *self, PlayerData *player0
     return TRUE;
 }
 
-// Returns TRUE when a wall check (func_0208a06c) reports walls in all four three-bit groups of wallFlags; the flags are
+// Returns TRUE when a wall check (PlSetWallFlags) reports walls in all four three-bit groups of wallFlags; the flags are
 // restored.
 BOOL Knife_Single_SinglePlay_WarpAtariCheck(void *self, Entity *e) {
     u16 saved;
@@ -140,7 +140,7 @@ BOOL Knife_Single_SinglePlay_WarpAtariCheck(void *self, Entity *e) {
     BOOL group3;
 
     saved = e->wallFlags;
-    func_0208a06c(e);
+    PlSetWallFlags(e);
     group3 = group2 = group1 = FALSE;
     flags = e->wallFlags;
     if (flags & 0xe000) {

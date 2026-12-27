@@ -204,7 +204,7 @@ void Entity_DispatchByUnk09(Entity *e) {
     entityDispatchTable[e->objId](e);
 }
 
-// Runs the control of player e->type (func_02086740) with keysHeld and keysPressed set to that player's keys.
+// Runs the control of player e->type (PlMain) with keysHeld and keysPressed set to that player's keys.
 void LinkControl(Entity *e) {
     u16 savedA;
     u16 savedB;
@@ -218,7 +218,7 @@ void LinkControl(Entity *e) {
         keysHeld = playerKeysPrev[e->type];
         keysPressed = playerKeys[e->type];
     }
-    func_02086740(e);
+    PlMain(e);
     keysHeld = savedA;
     keysPressed = savedB;
 }

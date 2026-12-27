@@ -152,7 +152,7 @@ void ido_getNextInfo(Entity *e) {
 extern "C" int ido_yukaPlMoveCheck(PlayerData *player);
 
 // Returns nonzero when the floor carries the player: held in place (bind), in motion 0x1ac, or on the ground with
-// func_020860dc true for its entity.
+// PlCanBeMoved true for its entity.
 int ido_yukaPlMoveCheck(PlayerData *player) {
     if (player->paletteBits.bind) {
         return 1;
@@ -163,5 +163,5 @@ int ido_yukaPlMoveCheck(PlayerData *player) {
     if (player->jumpStatus != 0 && player->jumpStatus != 0x25) {
         return 0;
     }
-    return func_020860dc(player->entity) != 0;
+    return PlCanBeMoved(player->entity) != 0;
 }

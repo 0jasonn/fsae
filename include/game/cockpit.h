@@ -29,7 +29,7 @@ void make_item_char(void);
 void make_item_color_2p(void);
 void make_item_char_2p(void);
 void cockpit_write_rupee(u16 *dst, u32 value, u8 count, u16 flags); // original write_rupee
-extern "C" u32 func_020867cc(void);     // GBA code, no original name
+extern "C" u32 PlGetReviveCost(void); // rupees the next revival costs
 extern "C" {
 void CockpitInit(void);
 }

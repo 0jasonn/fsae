@@ -19,9 +19,9 @@ void set4f_move(Entity *e) {
 
     if (GetCellKind(v->cell, e->layer) == 1) {
         if ((e->layer >> 14) != 2) {
-            func_02083694(0x2f, v->cell, e->layer);
+            SetCellKind(0x2f, v->cell, e->layer);
         } else {
-            func_02083694(0x58, v->cell, e->layer);
+            SetCellKind(0x58, v->cell, e->layer);
         }
         PutObjWork(e);
         return;

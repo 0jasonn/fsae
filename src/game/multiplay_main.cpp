@@ -98,9 +98,9 @@ void multiplay_main(void) {
         ScrollMove();
         BgAnm();
         StopBlockManager();
-        func_0208309c();
+        UpdateBgScreens();
         Cockpit();
-        func_02083fb8();
+        CheckHits();
         PlayerTrans();
         radarRefresh();
         DrawEntities();
@@ -347,7 +347,7 @@ void multiplay_warp(void) {
     objMoveFunc();
     ScrollMove();
     BgAnm();
-    func_0208309c();
+    UpdateBgScreens();
     Cockpit();
     VGroupManager();
     PlayerTrans();

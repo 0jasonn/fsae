@@ -56,27 +56,27 @@
     .extern _Z26GetActTileRelativeToEntityP9OBJ_WORK_ss
     .extern _Z32GetCollisionDataRelativeToEntityP9OBJ_WORK_ii
     .extern _Z21GetActTileForCellKindi
-    .extern _Z13func_02083ed8P9OBJ_WORK_S0_
+    .extern _Z16CheckEntityTouchP9OBJ_WORK_S0_
     .extern _Z12AddCheckSlotP9OBJ_WORK_
     .extern _Z8QueueDmamPvt
-    .extern _Z13func_02084700P9OBJ_WORK_
+    .extern _Z20ApplyEnemyEventFlagsP9OBJ_WORK_
     .extern _Z16ProcessMovement2P9OBJ_WORK_
     .extern _Z23ProcessMovement1ReflectP9OBJ_WORK_
-    .extern _Z13func_020849c8P9OBJ_WORK_
+    .extern _Z16EnemyCheckHazardP9OBJ_WORK_
     .extern _Z15GetNextFunctionP9OBJ_WORK_
     .extern _Z19LinearMoveDirectionP9OBJ_WORK_lh
-    .extern _Z13func_02085620m
+    .extern _Z22GetWeightedRandomIndexm
     .extern _Z10DrawEntityP9OBJ_WORK_
-    .extern _Z13func_02085934P9OBJ_WORK_h
-    .extern _Z13func_02085990P9OBJ_WORK_
-    .extern _Z13func_020859a0P9OBJ_WORK_hh
+    .extern _Z22UpdateAnimationLoadGfxP9OBJ_WORK_h
+    .extern _Z25UpdateAnimationFourFramesP9OBJ_WORK_
+    .extern _Z20InitAnimationLoadGfxP9OBJ_WORK_hh
     .extern _Z16ReflectDirectionP9OBJ_WORK_t
     .extern _Z16HandleTileHazardP9OBJ_WORK_
     .extern _Z14FreeAffineSlotP9OBJ_WORK_
-    .extern _Z13func_02085e08P9OBJ_WORK_S0_
+    .extern _Z13PushOutEntityP9OBJ_WORK_S0_
     .extern _Z15SoundReqClippedP9OBJ_WORK_m
     .extern _Z13GravityUpdateP9OBJ_WORK_i
-    .extern _Z13func_020860dcP9OBJ_WORK_
+    .extern _Z12PlCanBeMovedP9OBJ_WORK_
     .extern _Z12CopyPositionP9OBJ_WORK_S0_
     .extern _Z21ResolveCollisionLayerP9OBJ_WORK_
     .extern _Z29UpdateSpriteForCollisionLayerP9OBJ_WORK_
@@ -251,134 +251,134 @@
     .extern frameState
     .extern TamaInit
     .extern func_02083184
-    .extern func_02083188
-    .extern func_02083348
-    .extern func_0208352c
-    .extern func_020835bc
-    .extern func_020836b8
-    .extern func_02083a5c
-    .extern func_02083c08
+    .extern DrawEntityList
+    .extern DrawEntitySprite
+    .extern DrawEntityShadow
+    .extern DrawEntityGroundFx
+    .extern CopyBgScreenWindow
+    .extern boomerang_wait
+    .extern boomerang_hitCell
     .extern func_02083c64
     .extern GetActTileAtWorldCoords
     .extern GetCollisionDataAtWorldCoords
-    .extern func_02083d84
-    .extern func_02083d90
-    .extern func_02083dd4
-    .extern func_02083de0
-    .extern func_02083e18
-    .extern func_02083e44
+    .extern GetCellKindRelativeR1
+    .extern GetCellKindAtEntityR1
+    .extern GetActTileRelativeR1
+    .extern GetActTileAtEntityR1
+    .extern GetCollisionDataRelativeR1
+    .extern GetCollisionDataR1
     .extern func_020840b0
     .extern func_020840bc
     .extern func_020840c0
     .extern RemoveCheckSlot
     .extern func_02084264
     .extern func_02084368
-    .extern func_02084374
+    .extern CheckHitPairs
     .extern func_02084910
-    .extern func_02084a44
+    .extern CheckEnemyLifeTime
     .extern func_02084b54
-    .extern func_02084ee4
+    .extern MarkCellBlocked
     .extern func_0208528c
-    .extern func_02085294
-    .extern func_020852d8
-    .extern func_02085314
-    .extern func_02085344
-    .extern func_02085370
-    .extern func_02085374
-    .extern func_0208549c
-    .extern func_020854c8
-    .extern func_020855bc
-    .extern func_02085648
+    .extern GetObjNextFunction
+    .extern SetSortPriority
+    .extern KnockbackStepFlying
+    .extern KnockbackStep
+    .extern UpdateWallFlagsDir
+    .extern UpdateWallFlags
+    .extern LinearMoveSlide
+    .extern LinearMoveStep
+    .extern UpdateIframes
+    .extern EnqueueSFXKeepEntity
     .extern func_020856c0
-    .extern func_020856f0
-    .extern func_02085700
-    .extern func_02085774
-    .extern func_02085786
-    .extern func_020857a0
+    .extern TestHitboxOverlapFacing
+    .extern TestHitboxOverlap
+    .extern TestOverlapFacing
+    .extern TestFacingPoint
+    .extern TestFacingEntity
     .extern CheckOnScreen
-    .extern func_0208589c
-    .extern func_02085914
-    .extern func_02085a9c
-    .extern func_02085adc
-    .extern func_02085b00
+    .extern CheckEntityBlocked
+    .extern SnapToCellCenter
+    .extern TestEntityOverlap
+    .extern GetEntityCellAndFacing
+    .extern GetCellKindAhead
     .extern func_02085bc0
     .extern GetTileHazardType
-    .extern func_02085e8c
-    .extern func_02086168
-    .extern func_02086378
-    .extern func_020891b0
-    .extern func_020891e8
-    .extern func_020891ec
-    .extern func_0208920c
-    .extern func_02089270
-    .extern func_02089288
-    .extern func_020892a4
-    .extern func_020892b8
-    .extern func_020892d0
-    .extern func_020892e4
-    .extern func_020892fc
-    .extern func_02089314
-    .extern func_020893a0
-    .extern func_02089464
-    .extern func_02089478
-    .extern func_020894b4
-    .extern func_02089500
-    .extern func_02089518
-    .extern func_020895e0
-    .extern func_0208961c
-    .extern func_0208964c
-    .extern func_02089688
-    .extern func_0208968c
-    .extern func_0208981c
-    .extern func_020898d4
-    .extern func_02089940
-    .extern func_02089958
-    .extern func_02089964
-    .extern func_0208998c
-    .extern func_0208999c
-    .extern func_020899ac
-    .extern func_020899c8
+    .extern UpdateWallFlagsFlying
+    .extern UpdateProjectileLayer
+    .extern PlWalkWithMotion
+    .extern PlCanCreateItemObj
+    .extern PlEndItem
+    .extern PlEndItemAndReturn
+    .extern PlCreateItemObjOnce
+    .extern PlSetSlotAttackBits
+    .extern PlClearSlotAttackBits
+    .extern PlSetSlotMoveLock
+    .extern PlClearSlotMoveLock
+    .extern PlSetSlotFacingLock
+    .extern PlClearSlotFacingLock
+    .extern PlEnsureSwordObj
+    .extern PlSetWeaponObj
+    .extern PlCancelItemsCore
+    .extern PlItemAnimate
+    .extern PlItemSetMotion
+    .extern PlCheckFacingWall
+    .extern PlIsItemButtonHeld
+    .extern PlGetSlotBit
+    .extern PlFindPlayerToPush
+    .extern PlCheckPushedPlayer
+    .extern PlItemInit
+    .extern PlFindPlayerInFront
+    .extern PlFindNextPlayerInFront
+    .extern PlCheckJumpToUpperFloor
+    .extern PlUpdateAnimation
+    .extern PlStopMoveThisFrame
+    .extern PlNextSubAction
+    .extern PlCheckNewState
+    .extern PlClearHeldObjectCore
+    .extern PlSetNormalAction
+    .extern PlSetRideAction
+    .extern SearchPairList
     .extern func_020899cc
-    .extern func_020899ec
-    .extern func_02089a18
-    .extern func_02089aec
-    .extern func_02089b18
-    .extern func_02089bc0
-    .extern func_02089bd8
-    .extern func_02089c70
-    .extern func_02089c84
-    .extern func_02089e44
-    .extern func_02089e64
-    .extern func_0208a054
-    .extern func_0208a08c
-    .extern func_0208a224
-    .extern func_0208a238
-    .extern func_0208a240
+    .extern PlResetToNormalCore
+    .extern PlUpdateKnockback
+    .extern PlCheckPushingWallCore
+    .extern PlSelectMotion
+    .extern PlRunFloorHandler
+    .extern PlGetFloorTypeCore
+    .extern PlReadInputDirection
+    .extern PlCheckLedgeJump
+    .extern PlMoveStep
+    .extern PlUpdateBootsDash
+    .extern PlGetFrontColl
+    .extern PlSetWallFlagsCore
+    .extern HitCellRelative
+    .extern HitCellAtEntity
+    .extern HitCell
     .extern func_0208a3c8
-    .extern func_0208a3d0
-    .extern func_0208a3ec
-    .extern func_0208a42c
-    .extern func_0208a42e
-    .extern func_0208a43c
-    .extern func_0208a4ec
-    .extern func_0208a5e4
-    .extern func_0208a68c
-    .extern func_0208a6a0
+    .extern PlSetDirFromInput
+    .extern PlCheckLandingCell
+    .extern PlGetWork
+    .extern PlGetWorkByNo
+    .extern PlSetWalkMotion
+    .extern PlCheckInteract
+    .extern PlCheckDeath
+    .extern PlStopSlide
+    .extern PlIceMove
     .extern func_0208a724
-    .extern func_0208a794
-    .extern func_0208a7b4
-    .extern func_0208a7f8
-    .extern func_0208a820
-    .extern func_0208a918
-    .extern func_0208a93c
-    .extern func_0208a970
-    .extern func_0208aa04
-    .extern func_0208aaa4
-    .extern func_0208aac0
+    .extern PlSlowSlide
+    .extern PlAddSlide
+    .extern PlSetSlideFromInput
+    .extern PlSetStandMotion
+    .extern PlCheckStuckInWall
+    .extern PlCheckBoxedIn
+    .extern PlReturnToSafeCellCore
+    .extern PlWalkMove
+    .extern PlCheckUnsafeFloor
+    .extern PlCheckOtherColorPanel
     .extern CheckLayerTransition
     .extern func_0208af08
     .extern func_0208b720
-    .extern func_0208b9f4
+    .extern PlJumpMain
     .extern gameState
     .extern localPlayerIndex
     .extern mapState
@@ -388,9 +388,11 @@
     .extern trigTable
 
     .thumb
-    .global func_020867d8
-    .type func_020867d8, @function
-func_020867d8:
+; r2 = plTelopRangeTable[min(reviveCount, 9)]. Also 0x020867f0: player action 3, fall into a hole (motion 0xa8, back
+; to a safe cell, -4 health).
+    .global PlGetReviveCostCore
+    .type PlGetReviveCostCore, @function
+PlGetReviveCostCore:
     push {lr} ; 020867d8 push {lr}
     ldr r3, .L_0208694c ; 020867da ldr r3, .L_0208694c
     mov r4, #0x50 ; 020867dc movs r4, #0x50
@@ -405,7 +407,7 @@ func_020867d8:
     ldr r2, [r2, #0x0] ; 020867ec ldr r2, [r2, #0x0]
     pop {pc} ; 020867ee pop {pc}
     push {lr} ; 020867f0 push {lr}
-    bl func_0208a42c ; 020867f2 bl func_0208a42c
+    bl PlGetWork ; 020867f2 bl PlGetWork
     mov r2, #0xff ; 020867f6 movs r2, #0xff
     strb r2, [r1, #0xd] ; 020867f8 strb r2, [r1, #0xd]
     mov r2, #0x80 ; 020867fa movs r2, #0x80
@@ -415,8 +417,8 @@ func_020867d8:
     lsl r1, r1, #0x2 ; 02086802 lsls r1, r1, #0x2
     ldr r1, [r2, r1] ; 02086804 ldr r1, [r2, r1]
     bx r1 ; 02086806 bx r1
-    bl func_02085914 ; 02086808 bl func_02085914
-    bl func_0208a42c ; 0208680c bl func_0208a42c
+    bl SnapToCellCenter ; 02086808 bl SnapToCellCenter
+    bl PlGetWork ; 0208680c bl PlGetWork
     mov r2, #0x1 ; 02086810 movs r2, #0x1
     ldrh r3, [r1, #0x36] ; 02086812 ldrh r3, [r1, #0x36]
     orr r2, r3 ; 02086814 orrs r2, r2, r3
@@ -447,7 +449,7 @@ func_020867d8:
     bl gba_L_02085654 ; 02086846 bl #0x2085654
     pop {pc} ; 0208684a pop {pc}
     ldrb r1, [r0, #0x1b] ; 0208684c ldrb r1, [r0, #0x1b]
-    bl _Z13func_02085934P9OBJ_WORK_h ; 0208684e bl _Z13func_02085934P9OBJ_WORK_h
+    bl _Z22UpdateAnimationLoadGfxP9OBJ_WORK_h ; 0208684e bl _Z22UpdateAnimationLoadGfxP9OBJ_WORK_h
     ldrb r1, [r0, #0x1e] ; 02086852 ldrb r1, [r0, #0x1e]
     mov r2, #0xf0 ; 02086854 movs r2, #0xf0
     and r2, r1 ; 02086856 ands r2, r2, r1
@@ -465,8 +467,8 @@ func_020867d8:
 .L_0208686e:
     lsr r1, r1, #0x7 ; 0208686e lsrs r1, r1, #0x7
     blo .L_020868ae ; 02086870 blo #0x20868ae
-    bl func_0208a970 ; 02086872 bl func_0208a970
-    bl func_0208a42c ; 02086876 bl func_0208a42c
+    bl PlReturnToSafeCellCore ; 02086872 bl PlReturnToSafeCellCore
+    bl PlGetWork ; 02086876 bl PlGetWork
     eor r2, r2 ; 0208687a eors r2, r2, r2
     strb r2, [r1, #0xa] ; 0208687c strb r2, [r1, #0xa]
     ldrh r2, [r1, #0x36] ; 0208687e ldrh r2, [r1, #0x36]
@@ -484,7 +486,7 @@ func_020867d8:
     strb r2, [r0, #0x15] ; 02086896 strb r2, [r0, #0x15]
     b .L_0208689e ; 02086898 b #0x208689e
 .L_0208689a:
-    bl func_020899ec ; 0208689a bl func_020899ec
+    bl PlResetToNormalCore ; 0208689a bl PlResetToNormalCore
 .L_0208689e:
     mov r1, #0x3d ; 0208689e movs r1, #0x3d
     mov r2, #0x20 ; 020868a0 movs r2, #0x20
@@ -495,10 +497,12 @@ func_020867d8:
     pop {r0} ; 020868ac pop {r0}
 .L_020868ae:
     pop {pc} ; 020868ae pop {pc}
-    .global func_020868b0
-    .type func_020868b0, @function
-func_020868b0:
-    bl func_0208a42c ; 020868b0 bl func_0208a42c
+; Sets callState 0xff, clears nuts and status, action 10; also 0x020868e8: action 10 dispatcher (data_021186bc),
+; 0x020868f4 its first step.
+    .global PlStartDead
+    .type PlStartDead, @function
+PlStartDead:
+    bl PlGetWork ; 020868b0 bl PlGetWork
     mov r2, #0xff ; 020868b4 movs r2, #0xff
     mov r3, #0x3c ; 020868b6 movs r3, #0x3c
     strb r2, [r1, r3] ; 020868b8 strb r2, [r1, r3]
@@ -516,8 +520,8 @@ func_020868b0:
     blx ClearNut ; 020868d0 blx ClearNut
     pop {r0, r1} ; 020868d4 pop {r0, r1}
     push {r1} ; 020868d6 push {r1}
-    bl func_0208a08c ; 020868d8 bl func_0208a08c
-    bl func_0208a918 ; 020868dc bl func_0208a918
+    bl PlSetWallFlagsCore ; 020868d8 bl PlSetWallFlagsCore
+    bl PlCheckStuckInWall ; 020868dc bl PlCheckStuckInWall
     pop {r1} ; 020868e0 pop {r1}
     mov r2, #0xa ; 020868e2 movs r2, #0xa
     bl gba_L_02089978 ; 020868e4 bl gba_L_02089978
@@ -527,8 +531,8 @@ func_020868b0:
     lsl r1, r1, #0x2 ; 020868ee lsls r1, r1, #0x2
     ldr r1, [r2, r1] ; 020868f0 ldr r1, [r2, r1]
     bx r1 ; 020868f2 bx r1
-    bl func_02086168 ; 020868f4 bl func_02086168
-    bl func_0208a42c ; 020868f8 bl func_0208a42c
+    bl UpdateProjectileLayer ; 020868f4 bl UpdateProjectileLayer
+    bl PlGetWork ; 020868f8 bl PlGetWork
     ldrh r2, [r1, #0x36] ; 020868fc ldrh r2, [r1, #0x36]
     ldr r3, [pc, #0x78] ; 020868fe ldr r3, [pc, #0x78]
     tst r2, r3 ; 02086900 tst r2, r3
@@ -539,10 +543,10 @@ func_020868b0:
     cmp r3, #0x2d ; 0208690a cmp r3, #0x2d
     bhs .L_0208691a ; 0208690c bhs #0x208691a
     bl .L_02087db0 ; 0208690e bl #0x2087db0
-    bl func_0208a970 ; 02086912 bl func_0208a970
-    bl func_0208a42c ; 02086916 bl func_0208a42c
+    bl PlReturnToSafeCellCore ; 02086912 bl PlReturnToSafeCellCore
+    bl PlGetWork ; 02086916 bl PlGetWork
 .L_0208691a:
-    bl func_020893a0 ; 0208691a bl func_020893a0
+    bl PlCancelItemsCore ; 0208691a bl PlCancelItemsCore
     ldr r2, [pc, #0x5c] ; 0208691e ldr r2, [pc, #0x5c]
     strh r2, [r1, #0x8] ; 02086920 strh r2, [r1, #0x8]
     ldrh r2, [r1, #0x36] ; 02086922 ldrh r2, [r1, #0x36]
@@ -562,14 +566,14 @@ func_020868b0:
     mov r2, #0x2e ; 0208693e movs r2, #0x2e
     strb r1, [r0, r2] ; 02086940 strb r1, [r0, r2]
     mov r2, #0x26 ; 02086942 movs r2, #0x26
-    bl func_02085648 ; 02086944 bl func_02085648
+    bl EnqueueSFXKeepEntity ; 02086944 bl EnqueueSFXKeepEntity
     pop {pc} ; 02086948 pop {pc}
     lsl r0, r0, #0 ; 0208694a movs r0, r0
 .L_0208694c:
     .word gameState ; 0208694c
 .L_02086950:
     .word plTelopRangeTable ; 02086950
-    .size func_020867d8, . - func_020867d8
+    .size PlGetReviveCostCore, . - PlGetReviveCostCore
     .word data_021186b4 ; 02086954
     .word 0x0000fbff ; 02086958
     .word 0x000000a8 ; 0208695c
@@ -585,22 +589,24 @@ func_020868b0:
     .word 0x00000001 ; 02086984
 
     .thumb
-    .global func_02086988
-    .type func_02086988, @function
-func_02086988:
+; data_021186bc[1]: fall and animate, then pay the revive cost or go to game over; also 0x02086a10, 0x02086a2c,
+; 0x02086a44 (revive, 0x28 health), 0x02086aa8 action 11 (timed stop), 0x02086b68 action 7.
+    .global PlDead_Fall
+    .type PlDead_Fall, @function
+PlDead_Fall:
     push {r0} ; 02086988 push {r0}
     ldr r1, .L_02086c40 ; 0208698a ldr r1, .L_02086c40
     bl _Z13UpdateGravityP9OBJ_WORK_i ; 0208698c bl _Z13UpdateGravityP9OBJ_WORK_i
     pop {r0} ; 02086990 pop {r0}
     ldrb r1, [r0, #0x1b] ; 02086992 ldrb r1, [r0, #0x1b]
-    bl _Z13func_02085934P9OBJ_WORK_h ; 02086994 bl _Z13func_02085934P9OBJ_WORK_h
+    bl _Z22UpdateAnimationLoadGfxP9OBJ_WORK_h ; 02086994 bl _Z22UpdateAnimationLoadGfxP9OBJ_WORK_h
     mov r2, #0x29 ; 02086998 movs r2, #0x29
     ldrb r1, [r0, r2] ; 0208699a ldrb r1, [r0, r2]
     lsr r1, r1, #0x8 ; 0208699c lsrs r1, r1, #0x8
     blo .L_02086a28 ; 0208699e blo .L_02086a28
     mov r2, #0xc4 ; 020869a0 movs r2, #0xc4
-    bl func_02085648 ; 020869a2 bl func_02085648
-    bl func_0208a42c ; 020869a6 bl func_0208a42c
+    bl EnqueueSFXKeepEntity ; 020869a2 bl EnqueueSFXKeepEntity
+    bl PlGetWork ; 020869a6 bl PlGetWork
     ldr r2, .L_02086c44 ; 020869aa ldr r2, .L_02086c44
     strh r2, [r1, #0x8] ; 020869ac strh r2, [r1, #0x8]
     mov r2, #0x2 ; 020869ae movs r2, #0x2
@@ -616,7 +622,7 @@ func_02086988:
     cmp r2, #0x1 ; 020869c2 cmp r2, #0x1
     beq .L_02086a00 ; 020869c4 beq .L_02086a00
 .L_020869c6:
-    bl func_020867d8 ; 020869c6 bl func_020867d8
+    bl PlGetReviveCostCore ; 020869c6 bl PlGetReviveCostCore
     ldr r3, .L_02086c48 ; 020869ca ldr r3, .L_02086c48
     ldr r3, [r3, #0x8] ; 020869cc ldr r3, [r3, #0x8]
     cmp r3, r2 ; 020869ce cmp r3, r2
@@ -652,7 +658,7 @@ func_02086988:
     blx _Z14PlTelopRequesttt ; 02086a0a blx _Z14PlTelopRequesttt
     pop {r0} ; 02086a0e pop {r0}
     ldrb r1, [r0, #0x1b] ; 02086a10 ldrb r1, [r0, #0x1b]
-    bl _Z13func_02085934P9OBJ_WORK_h ; 02086a12 bl _Z13func_02085934P9OBJ_WORK_h
+    bl _Z22UpdateAnimationLoadGfxP9OBJ_WORK_h ; 02086a12 bl _Z22UpdateAnimationLoadGfxP9OBJ_WORK_h
     mov r2, #0x29 ; 02086a16 movs r2, #0x29
     ldrb r1, [r0, r2] ; 02086a18 ldrb r1, [r0, r2]
     orr r1, r1 ; 02086a1a orrs r1, r1, r1
@@ -666,7 +672,7 @@ func_02086988:
     pop {pc} ; 02086a28 pop {pc}
     lsl r0, r0, #0 ; 02086a2a movs r0, r0
     ldrb r1, [r0, #0x1b] ; 02086a2c ldrb r1, [r0, #0x1b]
-    bl _Z13func_02085934P9OBJ_WORK_h ; 02086a2e bl _Z13func_02085934P9OBJ_WORK_h
+    bl _Z22UpdateAnimationLoadGfxP9OBJ_WORK_h ; 02086a2e bl _Z22UpdateAnimationLoadGfxP9OBJ_WORK_h
     ldrb r2, [r0, #0x17] ; 02086a32 ldrb r2, [r0, #0x17]
     sub r2, #0x1 ; 02086a34 subs r2, r2, #0x1
     strb r2, [r0, #0x17] ; 02086a36 strb r2, [r0, #0x17]
@@ -690,17 +696,17 @@ func_02086988:
     blx AddHeart ; 02086a58 blx AddHeart
     pop {r0} ; 02086a5c pop {r0}
 .L_02086a5e:
-    bl func_0208a42c ; 02086a5e bl func_0208a42c
+    bl PlGetWork ; 02086a5e bl PlGetWork
     eor r2, r2 ; 02086a62 eors r2, r2, r2
     strb r2, [r1, #0xc] ; 02086a64 strb r2, [r1, #0xc]
     ldrh r2, [r1, #0x36] ; 02086a66 ldrh r2, [r1, #0x36]
     ldr r3, [pc, #0x1e4] ; 02086a68 ldr r3, [pc, #0x1e4]
     tst r2, r3 ; 02086a6a tst r2, r3
     bne .L_02086a74 ; 02086a6c bne #0x2086a74
-    bl func_0208999c ; 02086a6e bl func_0208999c
+    bl PlSetNormalAction ; 02086a6e bl PlSetNormalAction
     b .L_02086a78 ; 02086a72 b #0x2086a78
 .L_02086a74:
-    bl func_020899ac ; 02086a74 bl func_020899ac
+    bl PlSetRideAction ; 02086a74 bl PlSetRideAction
 .L_02086a78:
     ldr r3, [pc, #0x1d8] ; 02086a78 ldr r3, [pc, #0x1d8]
     str r3, [r0, #0x10] ; 02086a7a str r3, [r0, #0x10]
@@ -733,8 +739,8 @@ func_02086988:
     lsl r1, r1, #0x2 ; 02086aae lsls r1, r1, #0x2
     ldr r1, [r2, r1] ; 02086ab0 ldr r1, [r2, r1]
     bx r1 ; 02086ab2 bx r1
-    bl func_0208a42c ; 02086ab4 bl func_0208a42c
-    bl func_020893a0 ; 02086ab8 bl func_020893a0
+    bl PlGetWork ; 02086ab4 bl PlGetWork
+    bl PlCancelItemsCore ; 02086ab8 bl PlCancelItemsCore
     mov r3, #0x38 ; 02086abc movs r3, #0x38
     ldrb r2, [r1, r3] ; 02086abe ldrb r2, [r1, r3]
     strb r2, [r0, #0x17] ; 02086ac0 strb r2, [r0, #0x17]
@@ -758,11 +764,11 @@ func_02086988:
     ldrh r2, [r0, #0x3a] ; 02086ae0 ldrh r2, [r0, #0x3a]
     orr r2, r2 ; 02086ae2 orrs r2, r2, r2
     bne .L_02086b08 ; 02086ae4 bne #0x2086b08
-    bl func_0208a42c ; 02086ae6 bl func_0208a42c
+    bl PlGetWork ; 02086ae6 bl PlGetWork
     ldrb r2, [r1, #0x14] ; 02086aea ldrb r2, [r1, #0x14]
     orr r2, r2 ; 02086aec orrs r2, r2, r2
     bne .L_02086b08 ; 02086aee bne #0x2086b08
-    bl func_02089bc0 ; 02086af0 bl func_02089bc0
+    bl PlRunFloorHandler ; 02086af0 bl PlRunFloorHandler
     ldrb r3, [r1, #0x12] ; 02086af4 ldrb r3, [r1, #0x12]
     cmp r3, #0x4 ; 02086af6 cmp r3, #0x4
     bne .L_02086b08 ; 02086af8 bne #0x2086b08
@@ -775,12 +781,12 @@ func_02086988:
     b .L_02086b30 ; 02086b06 b #0x2086b30
 .L_02086b08:
     ldrb r1, [r0, #0x1b] ; 02086b08 ldrb r1, [r0, #0x1b]
-    bl _Z13func_02085934P9OBJ_WORK_h ; 02086b0a bl _Z13func_02085934P9OBJ_WORK_h
-    bl func_0208a5e4 ; 02086b0e bl func_0208a5e4
+    bl _Z22UpdateAnimationLoadGfxP9OBJ_WORK_h ; 02086b0a bl _Z22UpdateAnimationLoadGfxP9OBJ_WORK_h
+    bl PlCheckDeath ; 02086b0e bl PlCheckDeath
     bne .L_02086b18 ; 02086b12 bne #0x2086b18
-    bl func_020868b0 ; 02086b14 bl func_020868b0
+    bl PlStartDead ; 02086b14 bl PlStartDead
 .L_02086b18:
-    bl func_02089a18 ; 02086b18 bl func_02089a18
+    bl PlUpdateKnockback ; 02086b18 bl PlUpdateKnockback
     mov r3, #0x1 ; 02086b1c movs r3, #0x1
     ldr r2, [pc, #0x144] ; 02086b1e ldr r2, [pc, #0x144]
     ldrh r2, [r2, #0x0] ; 02086b20 ldrh r2, [r2, #0x0]
@@ -793,7 +799,7 @@ func_02086988:
     strb r2, [r0, #0x17] ; 02086b2c strb r2, [r0, #0x17]
     bpl .L_02086b34 ; 02086b2e bpl #0x2086b34
 .L_02086b30:
-    bl func_0208999c ; 02086b30 bl func_0208999c
+    bl PlSetNormalAction ; 02086b30 bl PlSetNormalAction
 .L_02086b34:
     pop {pc} ; 02086b34 pop {pc}
     lsl r0, r0, #0 ; 02086b36 movs r0, r0
@@ -801,8 +807,8 @@ func_02086988:
     ldr r1, .L_02086c40 ; 02086b3a ldr r1, .L_02086c40
     bl _Z13UpdateGravityP9OBJ_WORK_i ; 02086b3c bl _Z13UpdateGravityP9OBJ_WORK_i
     pop {r0} ; 02086b40 pop {r0}
-    bl func_0208aa04 ; 02086b42 bl func_0208aa04
-    bl func_0208a42c ; 02086b46 bl func_0208a42c
+    bl PlWalkMove ; 02086b42 bl PlWalkMove
+    bl PlGetWork ; 02086b46 bl PlGetWork
     ldrb r2, [r1, #0x1e] ; 02086b4a ldrb r2, [r1, #0x1e]
     mov r3, #0x20 ; 02086b4c movs r3, #0x20
     and r2, r3 ; 02086b4e ands r2, r2, r3
@@ -816,7 +822,7 @@ func_02086988:
     sub r2, #0x1 ; 02086b5c subs r2, r2, #0x1
     strb r2, [r0, #0x17] ; 02086b5e strb r2, [r0, #0x17]
     bpl .L_02086b66 ; 02086b60 bpl #0x2086b66
-    bl func_0208999c ; 02086b62 bl func_0208999c
+    bl PlSetNormalAction ; 02086b62 bl PlSetNormalAction
 .L_02086b66:
     pop {pc} ; 02086b66 pop {pc}
     push {lr} ; 02086b68 push {lr}
@@ -838,12 +844,12 @@ func_02086988:
     ldr r3, [pc, #0xe4] ; 02086b8a ldr r3, [pc, #0xe4]
     ldr r2, [r3, r2] ; 02086b8c ldr r2, [r3, r2]
     bx r2 ; 02086b8e bx r2
-    bl func_0208a42c ; 02086b90 bl func_0208a42c
+    bl PlGetWork ; 02086b90 bl PlGetWork
     ldr r3, [pc, #0xdc] ; 02086b94 ldr r3, [pc, #0xdc]
     strh r3, [r1, #0x8] ; 02086b96 strh r3, [r1, #0x8]
     mov r2, #0x20 ; 02086b98 movs r2, #0x20
     strb r2, [r0, #0x17] ; 02086b9a strb r2, [r0, #0x17]
-    bl func_02089958 ; 02086b9c bl func_02089958
+    bl PlNextSubAction ; 02086b9c bl PlNextSubAction
     pop {pc} ; 02086ba0 pop {pc}
     lsl r0, r0, #0 ; 02086ba2 movs r0, r0
     mov r2, #0x40 ; 02086ba4 movs r2, #0x40
@@ -854,11 +860,11 @@ func_02086988:
     mov r3, #0x40 ; 02086bae movs r3, #0x40
     orr r2, r3 ; 02086bb0 orrs r2, r2, r3
     strb r2, [r0, #0x1d] ; 02086bb2 strb r2, [r0, #0x1d]
-    bl func_02089e64 ; 02086bb4 bl func_02089e64
+    bl PlUpdateBootsDash ; 02086bb4 bl PlUpdateBootsDash
     ldr r1, [pc, #0xbc] ; 02086bb8 ldr r1, [pc, #0xbc]
     str r1, [r0, #0xc] ; 02086bba str r1, [r0, #0xc]
     ldrb r1, [r0, #0x1b] ; 02086bbc ldrb r1, [r0, #0x1b]
-    bl _Z13func_02085934P9OBJ_WORK_h ; 02086bbe bl _Z13func_02085934P9OBJ_WORK_h
+    bl _Z22UpdateAnimationLoadGfxP9OBJ_WORK_h ; 02086bbe bl _Z22UpdateAnimationLoadGfxP9OBJ_WORK_h
     mov r1, #0x2a ; 02086bc2 movs r1, #0x2a
     ldrb r2, [r0, r1] ; 02086bc4 ldrb r2, [r0, r1]
     lsr r2, r2, #0x1 ; 02086bc6 lsrs r2, r2, #0x1
@@ -900,14 +906,14 @@ func_02086988:
     ldrsb r1, [r3, r2] ; 02086c06 ldrsb r1, [r3, r2]
     add r2, #0x1 ; 02086c08 adds r2, r2, #0x1
     ldrsb r2, [r3, r2] ; 02086c0a ldrsb r2, [r3, r2]
-    bl func_02083dd4 ; 02086c0c bl func_02083dd4
+    bl GetActTileRelativeR1 ; 02086c0c bl GetActTileRelativeR1
     push {r0} ; 02086c10 push {r0}
     add r0, r1, #0x0 ; 02086c12 adds r0, r1, #0x0
     ldr r1, [pc, #0x68] ; 02086c14 ldr r1, [pc, #0x68]
-    bl func_020899c8 ; 02086c16 bl func_020899c8
+    bl SearchPairList ; 02086c16 bl SearchPairList
     pop {r0} ; 02086c1a pop {r0}
     bne .L_02086c3c ; 02086c1c bne #0x2086c3c
-    bl func_0208a42c ; 02086c1e bl func_0208a42c
+    bl PlGetWork ; 02086c1e bl PlGetWork
     ldrb r2, [r1, #0x1e] ; 02086c22 ldrb r2, [r1, #0x1e]
     mov r3, #0xef ; 02086c24 movs r3, #0xef
     and r2, r3 ; 02086c26 ands r2, r2, r3
@@ -919,7 +925,7 @@ func_02086988:
     ldr r3, [pc, #0x54] ; 02086c32 ldr r3, [pc, #0x54]
     orr r2, r3 ; 02086c34 orrs r2, r2, r3
     strh r2, [r0, r1] ; 02086c36 strh r2, [r0, r1]
-    bl func_020899ec ; 02086c38 bl func_020899ec
+    bl PlResetToNormalCore ; 02086c38 bl PlResetToNormalCore
 .L_02086c3c:
     pop {pc} ; 02086c3c pop {pc}
     lsl r0, r0, #0 ; 02086c3e movs r0, r0
@@ -931,7 +937,7 @@ func_02086988:
     .word gameState ; 02086c48
 .L_02086c4c:
     .word frameCounter ; 02086c4c
-    .size func_02086988, . - func_02086988
+    .size PlDead_Fall, . - PlDead_Fall
     .word 0x00001000 ; 02086c50
     .word 0x00020000 ; 02086c54
     .word 0x00005000 ; 02086c58
@@ -949,16 +955,18 @@ func_02086988:
     .word 0x00008000 ; 02086c88
 
     .thumb
-    .global func_02086c8c
-    .type func_02086c8c, @function
-func_02086c8c:
+; Action 20 (WarpPlayer): motion 0xc3; block also has actions 13 (grabbed, mash keys), 14 (motion for a time), 15
+; (scripted walk), 17 (fall in water), 18 (sink).
+    .global PlWarpOut
+    .type PlWarpOut, @function
+PlWarpOut:
     push {lr} ; 02086c8c push {lr}
     ldr r2, .L_0208705c ; 02086c8e ldr r2, .L_0208705c
     ldrb r1, [r0, #0x15] ; 02086c90 ldrb r1, [r0, #0x15]
     lsl r1, r1, #0x2 ; 02086c92 lsls r1, r1, #0x2
     ldr r1, [r2, r1] ; 02086c94 ldr r1, [r2, r1]
     bx r1 ; 02086c96 bx r1
-    bl func_0208a42c ; 02086c98 bl func_0208a42c
+    bl PlGetWork ; 02086c98 bl PlGetWork
     ldrh r2, [r1, #0x36] ; 02086c9c ldrh r2, [r1, #0x36]
     ldr r3, [pc, #0x3c0] ; 02086c9e ldr r3, [pc, #0x3c0]
     and r2, r3 ; 02086ca0 ands r2, r2, r3
@@ -974,11 +982,11 @@ func_02086c8c:
     mov r2, #0x4 ; 02086cb2 movs r2, #0x4
     mov r3, #0x2a ; 02086cb4 movs r3, #0x2a
     strb r2, [r0, r3] ; 02086cb6 strb r2, [r0, r3]
-    bl func_020893a0 ; 02086cb8 bl func_020893a0
+    bl PlCancelItemsCore ; 02086cb8 bl PlCancelItemsCore
     pop {pc} ; 02086cbc pop {pc}
     lsl r0, r0, #0 ; 02086cbe movs r0, r0
     ldrb r1, [r0, #0x1b] ; 02086cc0 ldrb r1, [r0, #0x1b]
-    bl _Z13func_02085934P9OBJ_WORK_h ; 02086cc2 bl _Z13func_02085934P9OBJ_WORK_h
+    bl _Z22UpdateAnimationLoadGfxP9OBJ_WORK_h ; 02086cc2 bl _Z22UpdateAnimationLoadGfxP9OBJ_WORK_h
     pop {pc} ; 02086cc6 pop {pc}
     push {lr} ; 02086cc8 push {lr}
     ldr r2, [pc, #0x39c] ; 02086cca ldr r2, [pc, #0x39c]
@@ -986,8 +994,8 @@ func_02086c8c:
     lsl r1, r1, #0x2 ; 02086cce lsls r1, r1, #0x2
     ldr r1, [r2, r1] ; 02086cd0 ldr r1, [r2, r1]
     bx r1 ; 02086cd2 bx r1
-    bl func_0208a42c ; 02086cd4 bl func_0208a42c
-    bl func_020893a0 ; 02086cd8 bl func_020893a0
+    bl PlGetWork ; 02086cd4 bl PlGetWork
+    bl PlCancelItemsCore ; 02086cd8 bl PlCancelItemsCore
     mov r2, #0x78 ; 02086cdc movs r2, #0x78
     strb r2, [r0, #0x17] ; 02086cde strb r2, [r0, #0x17]
     ldrh r2, [r0, #0x32] ; 02086ce0 ldrh r2, [r0, #0x32]
@@ -998,7 +1006,7 @@ func_02086c8c:
     ldr r2, [pc, #0x380] ; 02086cea ldr r2, [pc, #0x380]
     strh r2, [r1, #0x8] ; 02086cec strh r2, [r1, #0x8]
     ldr r2, [pc, #0x380] ; 02086cee ldr r2, [pc, #0x380]
-    bl func_02085648 ; 02086cf0 bl func_02085648
+    bl EnqueueSFXKeepEntity ; 02086cf0 bl EnqueueSFXKeepEntity
     push {r0} ; 02086cf4 push {r0}
     ldr r1, [pc, #0x37c] ; 02086cf6 ldr r1, [pc, #0x37c]
     bl _Z13UpdateGravityP9OBJ_WORK_i ; 02086cf8 bl _Z13UpdateGravityP9OBJ_WORK_i
@@ -1008,21 +1016,21 @@ func_02086c8c:
     push {r0} ; 02086d02 push {r0}
     bl _Z29UpdateSpriteForCollisionLayerP9OBJ_WORK_ ; 02086d04 bl _Z29UpdateSpriteForCollisionLayerP9OBJ_WORK_
     pop {r0} ; 02086d08 pop {r0}
-    bl func_0208a42c ; 02086d0a bl func_0208a42c
+    bl PlGetWork ; 02086d0a bl PlGetWork
     eor r2, r2 ; 02086d0e eors r2, r2, r2
     strb r2, [r1, #0x2] ; 02086d10 strb r2, [r1, #0x2]
     ldrb r2, [r1, #0x14] ; 02086d12 ldrb r2, [r1, #0x14]
     orr r2, r2 ; 02086d14 orrs r2, r2, r2
     bne .L_02086d1e ; 02086d16 bne #0x2086d1e
-    bl func_0208aaa4 ; 02086d18 bl func_0208aaa4
+    bl PlCheckUnsafeFloor ; 02086d18 bl PlCheckUnsafeFloor
     bne .L_02086d50 ; 02086d1c bne #0x2086d50
 .L_02086d1e:
-    bl func_0208a5e4 ; 02086d1e bl func_0208a5e4
+    bl PlCheckDeath ; 02086d1e bl PlCheckDeath
     bne .L_02086d2a ; 02086d22 bne #0x2086d2a
-    bl func_020868b0 ; 02086d24 bl func_020868b0
+    bl PlStartDead ; 02086d24 bl PlStartDead
     b .L_02086d50 ; 02086d28 b #0x2086d50
 .L_02086d2a:
-    bl func_0208a42c ; 02086d2a bl func_0208a42c
+    bl PlGetWork ; 02086d2a bl PlGetWork
     ldrh r2, [r1, #0x36] ; 02086d2e ldrh r2, [r1, #0x36]
     ldr r3, [pc, #0x344] ; 02086d30 ldr r3, [pc, #0x344]
     and r2, r3 ; 02086d32 ands r2, r2, r3
@@ -1052,7 +1060,7 @@ func_02086c8c:
     mov r2, #0x80 ; 02086d60 movs r2, #0x80
     orr r3, r2 ; 02086d62 orrs r3, r3, r2
     strb r3, [r0, r4] ; 02086d64 strb r3, [r0, r4]
-    bl func_0208a42c ; 02086d66 bl func_0208a42c
+    bl PlGetWork ; 02086d66 bl PlGetWork
     ldrh r2, [r1, #0x36] ; 02086d6a ldrh r2, [r1, #0x36]
     ldr r3, [pc, #0x310] ; 02086d6c ldr r3, [pc, #0x310]
     and r2, r3 ; 02086d6e ands r2, r2, r3
@@ -1062,7 +1070,7 @@ func_02086c8c:
     eor r2, r2 ; 02086d76 eors r2, r2, r2
     blx EffectSet ; 02086d78 blx EffectSet
     pop {r0} ; 02086d7c pop {r0}
-    bl func_0208999c ; 02086d7e bl func_0208999c
+    bl PlSetNormalAction ; 02086d7e bl PlSetNormalAction
 .L_02086d82:
     mov r3, #0x74 ; 02086d82 movs r3, #0x74
     ldrh r2, [r0, r3] ; 02086d84 ldrh r2, [r0, r3]
@@ -1078,8 +1086,8 @@ func_02086c8c:
     bx r1 ; 02086d96 bx r1
     mov r2, #0x1 ; 02086d98 movs r2, #0x1
     strb r2, [r0, #0x15] ; 02086d9a strb r2, [r0, #0x15]
-    bl func_0208a42c ; 02086d9c bl func_0208a42c
-    bl func_020893a0 ; 02086da0 bl func_020893a0
+    bl PlGetWork ; 02086d9c bl PlGetWork
+    bl PlCancelItemsCore ; 02086da0 bl PlCancelItemsCore
     mov r3, #0x38 ; 02086da4 movs r3, #0x38
     ldrh r2, [r1, r3] ; 02086da6 ldrh r2, [r1, r3]
     strh r2, [r1, #0x8] ; 02086da8 strh r2, [r1, #0x8]
@@ -1093,7 +1101,7 @@ func_02086c8c:
     strb r2, [r0, r1] ; 02086db8 strb r2, [r0, r1]
     pop {pc} ; 02086dba pop {pc}
     ldrb r1, [r0, #0x1b] ; 02086dbc ldrb r1, [r0, #0x1b]
-    bl _Z13func_02085934P9OBJ_WORK_h ; 02086dbe bl _Z13func_02085934P9OBJ_WORK_h
+    bl _Z22UpdateAnimationLoadGfxP9OBJ_WORK_h ; 02086dbe bl _Z22UpdateAnimationLoadGfxP9OBJ_WORK_h
     ldrb r2, [r0, #0x17] ; 02086dc2 ldrb r2, [r0, #0x17]
     orr r2, r2 ; 02086dc4 orrs r2, r2, r2
     beq .L_02086dd0 ; 02086dc6 beq #0x2086dd0
@@ -1112,7 +1120,7 @@ func_02086c8c:
     mov r3, #0x80 ; 02086ddc movs r3, #0x80
     orr r2, r3 ; 02086dde orrs r2, r2, r3
     strb r2, [r0, r1] ; 02086de0 strb r2, [r0, r1]
-    bl func_0208999c ; 02086de2 bl func_0208999c
+    bl PlSetNormalAction ; 02086de2 bl PlSetNormalAction
 .L_02086de6:
     pop {pc} ; 02086de6 pop {pc}
     push {lr} ; 02086de8 push {lr}
@@ -1121,8 +1129,8 @@ func_02086c8c:
     lsl r1, r1, #0x2 ; 02086dee lsls r1, r1, #0x2
     ldr r1, [r2, r1] ; 02086df0 ldr r1, [r2, r1]
     bx r1 ; 02086df2 bx r1
-    bl func_0208a42c ; 02086df4 bl func_0208a42c
-    bl func_020893a0 ; 02086df8 bl func_020893a0
+    bl PlGetWork ; 02086df4 bl PlGetWork
+    bl PlCancelItemsCore ; 02086df8 bl PlCancelItemsCore
     ldr r2, [pc, #0x28c] ; 02086dfc ldr r2, [pc, #0x28c]
     str r2, [r0, #0xc] ; 02086dfe str r2, [r0, #0xc]
     ldr r2, [pc, #0x28c] ; 02086e00 ldr r2, [pc, #0x28c]
@@ -1147,7 +1155,7 @@ func_02086c8c:
     strb r2, [r0, r1] ; 02086e24 strb r2, [r0, r1]
     lsl r0, r0, #0 ; 02086e26 movs r0, r0
     ldrb r1, [r0, #0x1b] ; 02086e28 ldrb r1, [r0, #0x1b]
-    bl _Z13func_02085934P9OBJ_WORK_h ; 02086e2a bl _Z13func_02085934P9OBJ_WORK_h
+    bl _Z22UpdateAnimationLoadGfxP9OBJ_WORK_h ; 02086e2a bl _Z22UpdateAnimationLoadGfxP9OBJ_WORK_h
     push {r0} ; 02086e2e push {r0}
     blx ObjJumpPrioCheck ; 02086e30 blx ObjJumpPrioCheck
     pop {r0} ; 02086e34 pop {r0}
@@ -1155,7 +1163,7 @@ func_02086c8c:
     ldr r1, [pc, #0x238] ; 02086e38 ldr r1, [pc, #0x238]
     bl _Z13UpdateGravityP9OBJ_WORK_i ; 02086e3a bl _Z13UpdateGravityP9OBJ_WORK_i
     pop {r0} ; 02086e3e pop {r0}
-    bl func_0208aa04 ; 02086e40 bl func_0208aa04
+    bl PlWalkMove ; 02086e40 bl PlWalkMove
     ldrb r2, [r0, #0x17] ; 02086e44 ldrb r2, [r0, #0x17]
     sub r2, #0x1 ; 02086e46 subs r2, r2, #0x1
     strb r2, [r0, #0x17] ; 02086e48 strb r2, [r0, #0x17]
@@ -1170,7 +1178,7 @@ func_02086c8c:
     push {r0} ; 02086e5a push {r0}
     bl _Z29UpdateSpriteForCollisionLayerP9OBJ_WORK_ ; 02086e5c bl _Z29UpdateSpriteForCollisionLayerP9OBJ_WORK_
     pop {r0} ; 02086e60 pop {r0}
-    bl func_0208999c ; 02086e62 bl func_0208999c
+    bl PlSetNormalAction ; 02086e62 bl PlSetNormalAction
 .L_02086e66:
     pop {pc} ; 02086e66 pop {pc}
     push {lr} ; 02086e68 push {lr}
@@ -1179,8 +1187,8 @@ func_02086c8c:
     lsl r1, r1, #0x2 ; 02086e6e lsls r1, r1, #0x2
     ldr r1, [r2, r1] ; 02086e70 ldr r1, [r2, r1]
     bx r1 ; 02086e72 bx r1
-    bl func_0208a42c ; 02086e74 bl func_0208a42c
-    bl func_020893a0 ; 02086e78 bl func_020893a0
+    bl PlGetWork ; 02086e74 bl PlGetWork
+    bl PlCancelItemsCore ; 02086e78 bl PlCancelItemsCore
     mov r2, #0x3c ; 02086e7c movs r2, #0x3c
     ldrb r3, [r0, r2] ; 02086e7e ldrb r3, [r0, r2]
     lsl r3, r3, #0x19 ; 02086e80 lsls r3, r3, #0x19
@@ -1217,7 +1225,7 @@ func_02086c8c:
     blx ObjJumpPrioCheck ; 02086ec2 blx ObjJumpPrioCheck
     pop {r0} ; 02086ec6 pop {r0}
     ldrb r1, [r0, #0x1b] ; 02086ec8 ldrb r1, [r0, #0x1b]
-    bl _Z13func_02085934P9OBJ_WORK_h ; 02086eca bl _Z13func_02085934P9OBJ_WORK_h
+    bl _Z22UpdateAnimationLoadGfxP9OBJ_WORK_h ; 02086eca bl _Z22UpdateAnimationLoadGfxP9OBJ_WORK_h
     ldr r2, [pc, #0x1d4] ; 02086ece ldr r2, [pc, #0x1d4]
     push {r2} ; 02086ed0 push {r2}
     ldr r2, [pc, #0x1d4] ; 02086ed2 ldr r2, [pc, #0x1d4]
@@ -1242,7 +1250,7 @@ func_02086c8c:
     mov r3, #0xf0 ; 02086efa movs r3, #0xf0
     and r2, r3 ; 02086efc ands r2, r2, r3
     strb r2, [r0, #0x1e] ; 02086efe strb r2, [r0, #0x1e]
-    bl func_0208a42c ; 02086f00 bl func_0208a42c
+    bl PlGetWork ; 02086f00 bl PlGetWork
     ldr r2, [pc, #0x1a4] ; 02086f04 ldr r2, [pc, #0x1a4]
     strh r2, [r1, #0x8] ; 02086f06 strh r2, [r1, #0x8]
     ldrh r2, [r1, #0x36] ; 02086f08 ldrh r2, [r1, #0x36]
@@ -1270,7 +1278,7 @@ func_02086c8c:
     pop {pc} ; 02086f38 pop {pc}
     lsl r0, r0, #0 ; 02086f3a movs r0, r0
     ldrb r1, [r0, #0x1b] ; 02086f3c ldrb r1, [r0, #0x1b]
-    bl _Z13func_02085934P9OBJ_WORK_h ; 02086f3e bl _Z13func_02085934P9OBJ_WORK_h
+    bl _Z22UpdateAnimationLoadGfxP9OBJ_WORK_h ; 02086f3e bl _Z22UpdateAnimationLoadGfxP9OBJ_WORK_h
     ldrb r2, [r0, #0x17] ; 02086f42 ldrb r2, [r0, #0x17]
     sub r2, #0x1 ; 02086f44 subs r2, r2, #0x1
     strb r2, [r0, #0x17] ; 02086f46 strb r2, [r0, #0x17]
@@ -1288,8 +1296,8 @@ func_02086c8c:
     lsr r3, r3, #0x4 ; 02086f60 lsrs r3, r3, #0x4
     orr r2, r3 ; 02086f62 orrs r2, r2, r3
     strb r2, [r0, #0x1e] ; 02086f64 strb r2, [r0, #0x1e]
-    bl func_0208a970 ; 02086f66 bl func_0208a970
-    bl func_020899ec ; 02086f6a bl func_020899ec
+    bl PlReturnToSafeCellCore ; 02086f66 bl PlReturnToSafeCellCore
+    bl PlResetToNormalCore ; 02086f6a bl PlResetToNormalCore
 .L_02086f6e:
     pop {pc} ; 02086f6e pop {pc}
     push {lr} ; 02086f70 push {lr}
@@ -1298,8 +1306,8 @@ func_02086c8c:
     lsl r1, r1, #0x2 ; 02086f76 lsls r1, r1, #0x2
     ldr r1, [r2, r1] ; 02086f78 ldr r1, [r2, r1]
     bx r1 ; 02086f7a bx r1
-    bl func_0208a42c ; 02086f7c bl func_0208a42c
-    bl func_020893a0 ; 02086f80 bl func_020893a0
+    bl PlGetWork ; 02086f7c bl PlGetWork
+    bl PlCancelItemsCore ; 02086f80 bl PlCancelItemsCore
     mov r2, #0x3c ; 02086f84 movs r2, #0x3c
     ldrb r3, [r0, r2] ; 02086f86 ldrb r3, [r0, r2]
     lsl r3, r3, #0x19 ; 02086f88 lsls r3, r3, #0x19
@@ -1325,13 +1333,13 @@ func_02086c8c:
     pop {pc} ; 02086fb0 pop {pc}
     lsl r0, r0, #0 ; 02086fb2 movs r0, r0
     ldrb r1, [r0, #0x1b] ; 02086fb4 ldrb r1, [r0, #0x1b]
-    bl _Z13func_02085934P9OBJ_WORK_h ; 02086fb6 bl _Z13func_02085934P9OBJ_WORK_h
+    bl _Z22UpdateAnimationLoadGfxP9OBJ_WORK_h ; 02086fb6 bl _Z22UpdateAnimationLoadGfxP9OBJ_WORK_h
     ldrb r2, [r0, #0x17] ; 02086fba ldrb r2, [r0, #0x17]
     sub r2, #0x1 ; 02086fbc subs r2, r2, #0x1
     strb r2, [r0, #0x17] ; 02086fbe strb r2, [r0, #0x17]
     cmp r2, #0x28 ; 02086fc0 cmp r2, #0x28
     bhs .L_02086fd8 ; 02086fc2 bhs #0x2086fd8
-    bl func_0208a42c ; 02086fc4 bl func_0208a42c
+    bl PlGetWork ; 02086fc4 bl PlGetWork
     ldr r2, [pc, #0xf4] ; 02086fc8 ldr r2, [pc, #0xf4]
     strh r2, [r1, #0x8] ; 02086fca strh r2, [r1, #0x8]
     mov r2, #0x2 ; 02086fcc movs r2, #0x2
@@ -1393,7 +1401,7 @@ func_02086c8c:
     str r2, [r4, #0x0] ; 02087030 str r2, [r4, #0x0]
     pop {pc} ; 02087032 pop {pc}
     ldrb r1, [r0, #0x1b] ; 02087034 ldrb r1, [r0, #0x1b]
-    bl _Z13func_02085934P9OBJ_WORK_h ; 02087036 bl _Z13func_02085934P9OBJ_WORK_h
+    bl _Z22UpdateAnimationLoadGfxP9OBJ_WORK_h ; 02087036 bl _Z22UpdateAnimationLoadGfxP9OBJ_WORK_h
     ldrb r2, [r0, #0x17] ; 0208703a ldrb r2, [r0, #0x17]
     sub r2, #0x1 ; 0208703c subs r2, r2, #0x1
     strb r2, [r0, #0x17] ; 0208703e strb r2, [r0, #0x17]
@@ -1405,13 +1413,13 @@ func_02086c8c:
     mov r2, #0x30 ; 0208704c movs r2, #0x30
     mov r3, #0x3d ; 0208704e movs r3, #0x3d
     strb r2, [r0, r3] ; 02087050 strb r2, [r0, r3]
-    bl func_0208a970 ; 02087052 bl func_0208a970
-    bl func_020899ec ; 02087056 bl func_020899ec
+    bl PlReturnToSafeCellCore ; 02087052 bl PlReturnToSafeCellCore
+    bl PlResetToNormalCore ; 02087056 bl PlResetToNormalCore
 .L_0208705a:
     pop {pc} ; 0208705a pop {pc}
 .L_0208705c:
     .word data_02118748 ; 0208705c
-    .size func_02086c8c, . - func_02086c8c
+    .size PlWarpOut, . - PlWarpOut
     .word 0x0000f3fb ; 02087060
     .word 0x000000c3 ; 02087064
     .word data_02118718 ; 02087068
@@ -1430,7 +1438,7 @@ func_02086c8c:
     .word 0x00000014 ; 0208709c
     .word 0x00028000 ; 020870a0
     .word 0x02086ed9 ; 020870a4
-    .word func_02087aa4 ; 020870a8
+    .word PlDriftToCellCenter ; 020870a8
     .word 0x000001c2 ; 020870ac
     .word 0x0000fbff ; 020870b0
     .word 0xfffffffc ; 020870b4
@@ -1447,14 +1455,14 @@ func_020870c8:
     lsl r1, r0, #0 ; 020870ca movs r1, r0
     push {lr} ; 020870cc push {lr}
     bl _Z21ResolveCollisionLayerP9OBJ_WORK_ ; 020870ce bl _Z21ResolveCollisionLayerP9OBJ_WORK_
-    bl func_0208a42c ; 020870d2 bl func_0208a42c
+    bl PlGetWork ; 020870d2 bl PlGetWork
     mov r2, #0xff ; 020870d6 movs r2, #0xff
     strb r2, [r1, #0x0] ; 020870d8 strb r2, [r1, #0x0]
     mov r2, #0x0 ; 020870da movs r2, #0x0
     strb r2, [r0, #0x1b] ; 020870dc strb r2, [r0, #0x1b]
     mov r1, #0x2 ; 020870de movs r1, #0x2
     ldrb r2, [r0, #0x9] ; 020870e0 ldrb r2, [r0, #0x9]
-    bl _Z13func_020859a0P9OBJ_WORK_hh ; 020870e2 bl _Z13func_020859a0P9OBJ_WORK_hh
+    bl _Z20InitAnimationLoadGfxP9OBJ_WORK_hh ; 020870e2 bl _Z20InitAnimationLoadGfxP9OBJ_WORK_hh
     mov r3, #0x20 ; 020870e6 movs r3, #0x20
     strb r3, [r0, #0x1a] ; 020870e8 strb r3, [r0, #0x1a]
     mov r3, #0x5e ; 020870ea movs r3, #0x5e
@@ -1477,8 +1485,8 @@ func_020870c8:
     ldrh r3, [r3, r2] ; 0208710c ldrh r3, [r3, r2]
     mov r2, #0x5c ; 0208710e movs r2, #0x5c
     strh r3, [r0, r2] ; 02087110 strh r3, [r0, r2]
-    bl func_02089964 ; 02087112 bl func_02089964
-    bl func_020899ec ; 02087116 bl func_020899ec
+    bl PlCheckNewState ; 02087112 bl PlCheckNewState
+    bl PlResetToNormalCore ; 02087116 bl PlResetToNormalCore
     mov r2, #0x48 ; 0208711a movs r2, #0x48
     ldr r1, .L_02087128 ; 0208711c ldr r1, .L_02087128
     str r1, [r0, r2] ; 0208711e str r1, [r0, r2]
@@ -1491,9 +1499,10 @@ func_020870c8:
     .size func_020870c8, . - func_020870c8
 
     .thumb
-    .global func_0208712c
-    .type func_0208712c, @function
-func_0208712c:
+; data_02118650[8], steps data_02118758: item get pose (motion 0xa9/0xad), requested by takara, set21, set37.
+    .global PlGetItem
+    .type PlGetItem, @function
+PlGetItem:
     push {lr} ; 0208712c push {lr}
     ldrb r2, [r0, #0x15] ; 0208712e ldrb r2, [r0, #0x15]
     lsl r2, r2, #0x2 ; 02087130 lsls r2, r2, #0x2
@@ -1502,7 +1511,7 @@ func_0208712c:
     bx r2 ; 02087136 bx r2
 .L_02087138:
     .word data_02118758 ; 02087138
-    .size func_0208712c, . - func_0208712c
+    .size PlGetItem, . - PlGetItem
     .word 0xfc0cf002 ; 0208713c
     .word 0xfaa4f003 ; 02087140
     .word 0x5cc2233c ; 02087144
@@ -1532,42 +1541,44 @@ func_0208717c:
     .byte 0x00 ; 02087183
 
     .thumb
-    .global func_02087184
-    .type func_02087184, @function
-func_02087184:
+; data_02118758[1]: waits for the animation frame then sound 0xf.
+    .global PlGetItem_Sound
+    .type PlGetItem_Sound, @function
+PlGetItem_Sound:
     ldrb r1, [r0, #0x1b] ; 02087184 ldrb r1, [r0, #0x1b]
-    bl _Z13func_02085934P9OBJ_WORK_h ; 02087186 bl _Z13func_02085934P9OBJ_WORK_h
+    bl _Z22UpdateAnimationLoadGfxP9OBJ_WORK_h ; 02087186 bl _Z22UpdateAnimationLoadGfxP9OBJ_WORK_h
     mov r1, #0x29 ; 0208718a movs r1, #0x29
     ldrb r1, [r0, r1] ; 0208718c ldrb r1, [r0, r1]
     orr r1, r1 ; 0208718e orrs r1, r1, r1
     bne .L_02087194 ; 02087190 bne .L_02087194
     pop {pc} ; 02087192 pop {pc}
 .L_02087194:
-    bl func_0208a42c ; 02087194 bl func_0208a42c
+    bl PlGetWork ; 02087194 bl PlGetWork
     mov r1, #0x3c ; 02087198 movs r1, #0x3c
     strb r1, [r0, #0x17] ; 0208719a strb r1, [r0, #0x17]
-    bl func_02089958 ; 0208719c bl func_02089958
+    bl PlNextSubAction ; 0208719c bl PlNextSubAction
     push {r0} ; 020871a0 push {r0}
     mov r0, #0xf ; 020871a2 movs r0, #0xf
     blx SoundReq ; 020871a4 blx SoundReq
     pop {r0} ; 020871a8 pop {r0}
     pop {pc} ; 020871aa pop {pc}
-    .size func_02087184, . - func_02087184
+    .size PlGetItem_Sound, . - PlGetItem_Sound
 
     .thumb
-    .global func_020871ac
-    .type func_020871ac, @function
-func_020871ac:
+; data_02118758[2]: hold, then restore motion, action 1, iframes.
+    .global PlGetItem_End
+    .type PlGetItem_End, @function
+PlGetItem_End:
     ldrb r1, [r0, #0x17] ; 020871ac ldrb r1, [r0, #0x17]
     orr r1, r1 ; 020871ae orrs r1, r1, r1
     beq .L_020871be ; 020871b0 beq .L_020871be
     sub r1, #0x1 ; 020871b2 subs r1, r1, #0x1
     strb r1, [r0, #0x17] ; 020871b4 strb r1, [r0, #0x17]
     ldrb r1, [r0, #0x1b] ; 020871b6 ldrb r1, [r0, #0x1b]
-    bl _Z13func_02085934P9OBJ_WORK_h ; 020871b8 bl _Z13func_02085934P9OBJ_WORK_h
+    bl _Z22UpdateAnimationLoadGfxP9OBJ_WORK_h ; 020871b8 bl _Z22UpdateAnimationLoadGfxP9OBJ_WORK_h
     pop {pc} ; 020871bc pop {pc}
 .L_020871be:
-    bl func_0208a42c ; 020871be bl func_0208a42c
+    bl PlGetWork ; 020871be bl PlGetWork
     mov r2, #0x3a ; 020871c2 movs r2, #0x3a
     ldrh r3, [r1, r2] ; 020871c4 ldrh r3, [r1, r2]
     strh r3, [r1, #0x8] ; 020871c6 strh r3, [r1, #0x8]
@@ -1593,12 +1604,13 @@ func_020871ac:
     lsl r0, r0, #0 ; 020871ee movs r0, r0
 .L_020871f0:
     .word 0xfffe ; 020871f0
-    .size func_020871ac, . - func_020871ac
+    .size PlGetItem_End, . - PlGetItem_End
 
     .thumb
-    .global func_020871f4
-    .type func_020871f4, @function
-func_020871f4:
+; data_02118650[9], steps data_02118774: the small form (KobitoDemo, affine scale 0x100 to 0x400).
+    .global PlKobito
+    .type PlKobito, @function
+PlKobito:
     push {lr} ; 020871f4 push {lr}
     ldr r2, .L_02087200 ; 020871f6 ldr r2, .L_02087200
     ldrb r1, [r0, #0x15] ; 020871f8 ldrb r1, [r0, #0x15]
@@ -1607,12 +1619,14 @@ func_020871f4:
     bx r1 ; 020871fe bx r1
 .L_02087200:
     .word data_02118774 ; 02087200
-    .size func_020871f4, . - func_020871f4
+    .size PlKobito, . - PlKobito
 
     .thumb
-    .global func_02087204
-    .type func_02087204, @function
-func_02087204:
+; data_02118774[4]: after growing back waits for a key or timer, then normal; also 0x02087230, 0x020872b0 shrink,
+; 0x02087334 small walk, 0x0208726c grow.
+    .global PlKobito_End
+    .type PlKobito_End, @function
+PlKobito_End:
     ldr r2, .L_0208749c ; 02087204 ldr r2, .L_0208749c
     ldrh r2, [r2, #0x0] ; 02087206 ldrh r2, [r2, #0x0]
     orr r2, r2 ; 02087208 orrs r2, r2, r2
@@ -1622,7 +1636,7 @@ func_02087204:
     strb r2, [r0, #0x17] ; 02087210 strb r2, [r0, #0x17]
     bne .L_0208722a ; 02087212 bne .L_0208722a
 .L_02087214:
-    bl func_0208a42c ; 02087214 bl func_0208a42c
+    bl PlGetWork ; 02087214 bl PlGetWork
     ldrh r2, [r1, #0x36] ; 02087218 ldrh r2, [r1, #0x36]
     ldr r3, .L_020874a0 ; 0208721a ldr r3, .L_020874a0
     and r3, r2 ; 0208721c ands r3, r3, r2
@@ -1630,7 +1644,7 @@ func_02087204:
     eor r2, r2 ; 02087220 eors r2, r2, r2
     mov r3, #0x42 ; 02087222 movs r3, #0x42
     strb r2, [r0, r3] ; 02087224 strb r2, [r0, r3]
-    bl func_0208999c ; 02087226 bl func_0208999c
+    bl PlSetNormalAction ; 02087226 bl PlSetNormalAction
 .L_0208722a:
     pop {pc} ; 0208722a pop {pc}
 .L_0208722c:
@@ -1642,7 +1656,7 @@ func_02087204:
     ldr r2, [pc, #0x26c] ; 02087236 ldr r2, [pc, #0x26c]
     str r2, [r0, #0x78] ; 02087238 str r2, [r0, #0x78]
     str r2, [r0, #0x7c] ; 0208723a str r2, [r0, #0x7c]
-    bl func_0208a42c ; 0208723c bl func_0208a42c
+    bl PlGetWork ; 0208723c bl PlGetWork
     ldr r2, [pc, #0x264] ; 02087240 ldr r2, [pc, #0x264]
     ldrh r3, [r1, #0x36] ; 02087242 ldrh r3, [r1, #0x36]
     orr r2, r3 ; 02087244 orrs r2, r2, r3
@@ -1686,7 +1700,7 @@ func_02087204:
     str r2, [r0, #0x1c] ; 02087296 str r2, [r0, #0x1c]
     ldr r2, [pc, #0x220] ; 02087298 ldr r2, [pc, #0x220]
     str r2, [r0, #0x48] ; 0208729a str r2, [r0, #0x48]
-    bl func_0208a08c ; 0208729c bl func_0208a08c
+    bl PlSetWallFlagsCore ; 0208729c bl PlSetWallFlagsCore
     mov r2, #0x4 ; 020872a0 movs r2, #0x4
     strb r2, [r0, #0x15] ; 020872a2 strb r2, [r0, #0x15]
     mov r2, #0x5 ; 020872a4 movs r2, #0x5
@@ -1751,7 +1765,7 @@ func_02087204:
     ldr r3, [pc, #0x1a4] ; 02087310 ldr r3, [pc, #0x1a4]
     and r2, r3 ; 02087312 ands r2, r2, r3
     str r2, [r0, #0x1c] ; 02087314 str r2, [r0, #0x1c]
-    bl func_0208a42c ; 02087316 bl func_0208a42c
+    bl PlGetWork ; 02087316 bl PlGetWork
     ldr r2, [pc, #0x1ac] ; 0208731a ldr r2, [pc, #0x1ac]
     strh r2, [r1, #0x8] ; 0208731c strh r2, [r1, #0x8]
     ldrh r2, [r1, #0x36] ; 0208731e ldrh r2, [r1, #0x36]
@@ -1765,16 +1779,16 @@ func_02087204:
     strb r2, [r0, r3] ; 0208732e strb r2, [r0, r3]
     pop {pc} ; 02087330 pop {pc}
     lsl r0, r0, #0 ; 02087332 movs r0, r0
-    bl func_0208a68c ; 02087334 bl func_0208a68c
-    bl func_0208a42c ; 02087338 bl func_0208a42c
+    bl PlStopSlide ; 02087334 bl PlStopSlide
+    bl PlGetWork ; 02087338 bl PlGetWork
     ldrh r2, [r1, #0x36] ; 0208733c ldrh r2, [r1, #0x36]
     mov r3, #0x80 ; 0208733e movs r3, #0x80
     tst r2, r3 ; 02087340 tst r2, r3
     bne .L_02087352 ; 02087342 bne #0x2087352
     ldr r2, [pc, #0x174] ; 02087344 ldr r2, [pc, #0x174]
     str r2, [r0, #0x48] ; 02087346 str r2, [r0, #0x48]
-    bl func_0208a08c ; 02087348 bl func_0208a08c
-    bl func_020899ec ; 0208734c bl func_020899ec
+    bl PlSetWallFlagsCore ; 02087348 bl PlSetWallFlagsCore
+    bl PlResetToNormalCore ; 0208734c bl PlResetToNormalCore
     pop {pc} ; 02087350 pop {pc}
 .L_02087352:
     mov r3, #0x3e ; 02087352 movs r3, #0x3e
@@ -1786,13 +1800,13 @@ func_02087204:
     ldr r2, [pc, #0x170] ; 0208735e ldr r2, [pc, #0x170]
     ldr r2, [r2, r3] ; 02087360 ldr r2, [r2, r3]
     str r2, [r0, #0xc] ; 02087362 str r2, [r0, #0xc]
-    bl func_0208a5e4 ; 02087364 bl func_0208a5e4
+    bl PlCheckDeath ; 02087364 bl PlCheckDeath
     bne .L_0208736e ; 02087368 bne #0x208736e
-    bl func_020868b0 ; 0208736a bl func_020868b0
+    bl PlStartDead ; 0208736a bl PlStartDead
 .L_0208736e:
-    bl func_02089964 ; 0208736e bl func_02089964
-    bl func_02089bc0 ; 02087372 bl func_02089bc0
-    bl func_02089964 ; 02087376 bl func_02089964
+    bl PlCheckNewState ; 0208736e bl PlCheckNewState
+    bl PlRunFloorHandler ; 02087372 bl PlRunFloorHandler
+    bl PlCheckNewState ; 02087376 bl PlCheckNewState
     ldrh r2, [r1, #0x36] ; 0208737a ldrh r2, [r1, #0x36]
     mov r3, #0x41 ; 0208737c movs r3, #0x41
     and r2, r3 ; 0208737e ands r2, r2, r3
@@ -1842,7 +1856,7 @@ func_02087204:
     strb r2, [r0, r3] ; 020873da strb r2, [r0, r3]
     eor r2, r2 ; 020873dc eors r2, r2, r2
     strb r2, [r0, #0x17] ; 020873de strb r2, [r0, #0x17]
-    bl func_02085914 ; 020873e0 bl func_02085914
+    bl SnapToCellCenter ; 020873e0 bl SnapToCellCenter
     ldr r2, [pc, #0xf4] ; 020873e4 ldr r2, [pc, #0xf4]
     bl gba_L_02085654 ; 020873e6 bl #0x2085654
     pop {pc} ; 020873ea pop {pc}
@@ -1851,13 +1865,13 @@ func_02087204:
     mov r3, #0x40 ; 020873ee movs r3, #0x40
     and r2, r3 ; 020873f0 ands r2, r2, r3
     bne .L_02087446 ; 020873f2 bne #0x2087446
-    bl func_0208a08c ; 020873f4 bl func_0208a08c
-    bl func_02089a18 ; 020873f8 bl func_02089a18
-    bl func_0208a42c ; 020873fc bl func_0208a42c
+    bl PlSetWallFlagsCore ; 020873f4 bl PlSetWallFlagsCore
+    bl PlUpdateKnockback ; 020873f8 bl PlUpdateKnockback
+    bl PlGetWork ; 020873fc bl PlGetWork
     ldrb r3, [r1, #0xa] ; 02087400 ldrb r3, [r1, #0xa]
     orr r3, r3 ; 02087402 orrs r3, r3, r3
     bne .L_0208740a ; 02087404 bne #0x208740a
-    bl func_02089c84 ; 02087406 bl func_02089c84
+    bl PlCheckLedgeJump ; 02087406 bl PlCheckLedgeJump
 .L_0208740a:
     mov r3, #0x2 ; 0208740a movs r3, #0x2
     ldrsb r2, [r1, r3] ; 0208740c ldrsb r2, [r1, r3]
@@ -1873,7 +1887,7 @@ func_02087204:
     ldrb r2, [r0, r2] ; 0208741e ldrb r2, [r0, r2]
     lsr r2, r2, #0x1 ; 02087420 lsrs r2, r2, #0x1
     bhs .L_02087428 ; 02087422 bhs #0x2087428
-    bl func_0208aa04 ; 02087424 bl func_0208aa04
+    bl PlWalkMove ; 02087424 bl PlWalkMove
 .L_02087428:
     pop {pc} ; 02087428 pop {pc}
 .L_0208742a:
@@ -1913,7 +1927,7 @@ func_02087204:
     orr r2, r2 ; 02087468 orrs r2, r2, r2
     bne .L_02087474 ; 0208746a bne #0x2087474
     push {r1} ; 0208746c push {r1}
-    bl func_0208aa04 ; 0208746e bl func_0208aa04
+    bl PlWalkMove ; 0208746e bl PlWalkMove
     pop {r1} ; 02087472 pop {r1}
 .L_02087474:
     ldr r1, func_020874e0 ; 02087474 ldr r1, func_020874e0
@@ -1927,19 +1941,19 @@ func_02087204:
     blx JoyCdirSet ; 02087484 blx JoyCdirSet
     pop {r0} ; 02087488 pop {r0}
 .L_0208748a:
-    bl func_0208a42c ; 0208748a bl func_0208a42c
+    bl PlGetWork ; 0208748a bl PlGetWork
     ldrh r2, [r1, #0x36] ; 0208748e ldrh r2, [r1, #0x36]
     mov r3, #0x40 ; 02087490 movs r3, #0x40
     tst r2, r3 ; 02087492 tst r2, r3
     bne .L_0208749a ; 02087494 bne #0x208749a
-    bl func_0208a918 ; 02087496 bl func_0208a918
+    bl PlCheckStuckInWall ; 02087496 bl PlCheckStuckInWall
 .L_0208749a:
     pop {pc} ; 0208749a pop {pc}
 .L_0208749c:
     .word keysHeld ; 0208749c
 .L_020874a0:
     .word 0xff7e ; 020874a0
-    .size func_02087204, . - func_02087204
+    .size PlKobito_End, . - PlKobito_End
     .word 0x00000100 ; 020874a4
     .word 0x00000001 ; 020874a8
     .word 0x000001ac ; 020874ac
@@ -1963,22 +1977,22 @@ func_020874e0:
     add r0, pc, #0x3c0 ; 020874e0 add r0, pc, #0x3c0
     lsl r1, r2, #0x8 ; 020874e2 lsls r1, r2, #0x8
     push {lr} ; 020874e4 push {lr}
-    bl func_0208a5e4 ; 020874e6 bl func_0208a5e4
+    bl PlCheckDeath ; 020874e6 bl PlCheckDeath
     bne .L_020874fa ; 020874ea bne .L_020874fa
     ldrb r2, [r0, #0xb] ; 020874ec ldrb r2, [r0, #0xb]
     mov r3, #0x3 ; 020874ee movs r3, #0x3
     and r2, r3 ; 020874f0 ands r2, r2, r3
-    bl func_0208a42e ; 020874f2 bl func_0208a42e
+    bl PlGetWorkByNo ; 020874f2 bl PlGetWorkByNo
     eor r2, r2 ; 020874f6 eors r2, r2, r2
     strb r2, [r1, #0x5] ; 020874f8 strb r2, [r1, #0x5]
 .L_020874fa:
-    bl func_02089964 ; 020874fa bl func_02089964
+    bl PlCheckNewState ; 020874fa bl PlCheckNewState
     ldr r2, .L_0208764c ; 020874fe ldr r2, .L_0208764c
     ldrb r1, [r0, #0x15] ; 02087500 ldrb r1, [r0, #0x15]
     lsl r1, r1, #0x2 ; 02087502 lsls r1, r1, #0x2
     ldr r1, [r2, r1] ; 02087504 ldr r1, [r2, r1]
     bx r1 ; 02087506 bx r1
-    bl func_020893a0 ; 02087508 bl func_020893a0
+    bl PlCancelItemsCore ; 02087508 bl PlCancelItemsCore
     eor r1, r1 ; 0208750c eors r1, r1, r1
     strb r1, [r0, #0x17] ; 0208750e strb r1, [r0, #0x17]
     mov r2, #0x7f ; 02087510 movs r2, #0x7f
@@ -1989,8 +2003,8 @@ func_020874e0:
     mov r1, #0x2e ; 0208751a movs r1, #0x2e
     eor r2, r2 ; 0208751c eors r2, r2, r2
     strb r2, [r0, r1] ; 0208751e strb r2, [r0, r1]
-    bl func_02089958 ; 02087520 bl func_02089958
-    bl func_0208a42c ; 02087524 bl func_0208a42c
+    bl PlNextSubAction ; 02087520 bl PlNextSubAction
+    bl PlGetWork ; 02087524 bl PlGetWork
     ldr r2, [pc, #0x124] ; 02087528 ldr r2, [pc, #0x124]
     strh r2, [r1, #0x8] ; 0208752a strh r2, [r1, #0x8]
     lsr r2, r2, #0x8 ; 0208752c lsrs r2, r2, #0x8
@@ -2000,7 +2014,7 @@ func_020874e0:
     ldrb r2, [r0, #0xb] ; 02087534 ldrb r2, [r0, #0xb]
     mov r3, #0x3 ; 02087536 movs r3, #0x3
     and r2, r3 ; 02087538 ands r2, r2, r3
-    bl func_0208a42e ; 0208753a bl func_0208a42e
+    bl PlGetWorkByNo ; 0208753a bl PlGetWorkByNo
     ldr r1, [r1, #0x28] ; 0208753e ldr r1, [r1, #0x28]
     ldrb r2, [r1, #0x14] ; 02087540 ldrb r2, [r1, #0x14]
     cmp r2, #0x1 ; 02087542 cmp r2, #0x1
@@ -2015,7 +2029,7 @@ func_020874e0:
     mov r1, #0x1e ; 02087554 movs r1, #0x1e
     strb r1, [r0, #0x18] ; 02087556 strb r1, [r0, #0x18]
     ldrb r1, [r0, #0x1b] ; 02087558 ldrb r1, [r0, #0x1b]
-    bl _Z13func_02085934P9OBJ_WORK_h ; 0208755a bl _Z13func_02085934P9OBJ_WORK_h
+    bl _Z22UpdateAnimationLoadGfxP9OBJ_WORK_h ; 0208755a bl _Z22UpdateAnimationLoadGfxP9OBJ_WORK_h
     ldrb r1, [r0, #0x17] ; 0208755e ldrb r1, [r0, #0x17]
     add r1, #0x1 ; 02087560 adds r1, r1, #0x1
     strb r1, [r0, #0x17] ; 02087562 strb r1, [r0, #0x17]
@@ -2024,7 +2038,7 @@ func_020874e0:
     ldrb r2, [r0, #0xb] ; 02087568 ldrb r2, [r0, #0xb]
     mov r3, #0x3 ; 0208756a movs r3, #0x3
     and r2, r3 ; 0208756c ands r2, r2, r3
-    bl func_0208a42e ; 0208756e bl func_0208a42e
+    bl PlGetWorkByNo ; 0208756e bl PlGetWorkByNo
     eor r2, r2 ; 02087572 eors r2, r2, r2
     strb r2, [r1, #0x5] ; 02087574 strb r2, [r1, #0x5]
     ldr r3, [pc, #0xe0] ; 02087576 ldr r3, [pc, #0xe0]
@@ -2032,10 +2046,10 @@ func_020874e0:
     mov r2, #0xff ; 0208757a movs r2, #0xff
     mov r3, #0x2b ; 0208757c movs r3, #0x2b
     strb r2, [r0, r3] ; 0208757e strb r2, [r0, r3]
-    bl func_0208a42c ; 02087580 bl func_0208a42c
+    bl PlGetWork ; 02087580 bl PlGetWork
     mov r2, #0x41 ; 02087584 movs r2, #0x41
     strb r2, [r1, #0x2] ; 02087586 strb r2, [r1, #0x2]
-    bl func_020899ec ; 02087588 bl func_020899ec
+    bl PlResetToNormalCore ; 02087588 bl PlResetToNormalCore
     pop {pc} ; 0208758c pop {pc}
 .L_0208758e:
     ldrb r1, [r0, #0x18] ; 0208758e ldrb r1, [r0, #0x18]
@@ -2050,7 +2064,7 @@ func_020874e0:
     ldrb r2, [r0, #0xb] ; 0208759c ldrb r2, [r0, #0xb]
     mov r3, #0x3 ; 0208759e movs r3, #0x3
     and r2, r3 ; 020875a0 ands r2, r2, r3
-    bl func_0208a42e ; 020875a2 bl func_0208a42e
+    bl PlGetWorkByNo ; 020875a2 bl PlGetWorkByNo
     ldr r1, [r1, #0x28] ; 020875a6 ldr r1, [r1, #0x28]
     ldrb r2, [r0, #0x1c] ; 020875a8 ldrb r2, [r0, #0x1c]
     mov r3, #0xfb ; 020875aa movs r3, #0xfb
@@ -2071,29 +2085,29 @@ func_020874e0:
     cmp r2, #0x1 ; 020875c6 cmp r2, #0x1
     bne .L_020875dc ; 020875c8 bne #0x20875dc
     ldrb r2, [r1, #0xa] ; 020875ca ldrb r2, [r1, #0xa]
-    bl func_0208a42e ; 020875cc bl func_0208a42e
+    bl PlGetWorkByNo ; 020875cc bl PlGetWorkByNo
     ldrh r2, [r1, #0x36] ; 020875d0 ldrh r2, [r1, #0x36]
     ldr r3, [pc, #0x88] ; 020875d2 ldr r3, [pc, #0x88]
     tst r2, r3 ; 020875d4 tst r2, r3
     bne .L_020875dc ; 020875d6 bne #0x20875dc
-    bl func_02089bc0 ; 020875d8 bl func_02089bc0
+    bl PlRunFloorHandler ; 020875d8 bl PlRunFloorHandler
 .L_020875dc:
     ldrb r1, [r0, #0x1b] ; 020875dc ldrb r1, [r0, #0x1b]
-    bl _Z13func_02085934P9OBJ_WORK_h ; 020875de bl _Z13func_02085934P9OBJ_WORK_h
+    bl _Z22UpdateAnimationLoadGfxP9OBJ_WORK_h ; 020875de bl _Z22UpdateAnimationLoadGfxP9OBJ_WORK_h
     pop {pc} ; 020875e2 pop {pc}
     ldrb r1, [r0, #0x1b] ; 020875e4 ldrb r1, [r0, #0x1b]
-    bl _Z13func_02085934P9OBJ_WORK_h ; 020875e6 bl _Z13func_02085934P9OBJ_WORK_h
+    bl _Z22UpdateAnimationLoadGfxP9OBJ_WORK_h ; 020875e6 bl _Z22UpdateAnimationLoadGfxP9OBJ_WORK_h
     mov r1, #0x3 ; 020875ea movs r1, #0x3
     mov r2, #0x2e ; 020875ec movs r2, #0x2e
     strb r1, [r0, r2] ; 020875ee strb r1, [r0, r2]
     ldrb r2, [r0, #0xb] ; 020875f0 ldrb r2, [r0, #0xb]
     mov r3, #0x3 ; 020875f2 movs r3, #0x3
     and r2, r3 ; 020875f4 ands r2, r2, r3
-    bl func_0208a42e ; 020875f6 bl func_0208a42e
+    bl PlGetWorkByNo ; 020875f6 bl PlGetWorkByNo
     ldrb r2, [r1, #0x14] ; 020875fa ldrb r2, [r1, #0x14]
     cmp r2, #0x1 ; 020875fc cmp r2, #0x1
     bne .L_02087604 ; 020875fe bne #0x2087604
-    bl func_02089bc0 ; 02087600 bl func_02089bc0
+    bl PlRunFloorHandler ; 02087600 bl PlRunFloorHandler
 .L_02087604:
     pop {pc} ; 02087604 pop {pc}
     lsl r0, r0, #0 ; 02087606 movs r0, r0
@@ -2115,13 +2129,13 @@ func_020874e0:
     push {r0} ; 02087624 push {r0}
     bl _Z29UpdateSpriteForCollisionLayerP9OBJ_WORK_ ; 02087626 bl _Z29UpdateSpriteForCollisionLayerP9OBJ_WORK_
     pop {r0} ; 0208762a pop {r0}
-    bl func_0208a68c ; 0208762c bl func_0208a68c
-    bl func_020899ec ; 02087630 bl func_020899ec
+    bl PlStopSlide ; 0208762c bl PlStopSlide
+    bl PlResetToNormalCore ; 02087630 bl PlResetToNormalCore
     pop {pc} ; 02087634 pop {pc}
     lsl r0, r0, #0 ; 02087636 movs r0, r0
     push {lr} ; 02087638 push {lr}
-    bl func_02089964 ; 0208763a bl func_02089964
-    bl func_0208a68c ; 0208763e bl func_0208a68c
+    bl PlCheckNewState ; 0208763a bl PlCheckNewState
+    bl PlStopSlide ; 0208763e bl PlStopSlide
     ldrb r2, [r0, #0x15] ; 02087642 ldrb r2, [r0, #0x15]
     lsl r2, r2, #0x2 ; 02087644 lsls r2, r2, #0x2
     ldr r3, [pc, #0x18] ; 02087646 ldr r3, [pc, #0x18]
@@ -2150,32 +2164,34 @@ func_020874e0:
     .word 0x000054c2 ; 02087694
 
     .thumb
-    .global func_02087698
-    .type func_02087698, @function
-func_02087698:
-    bl func_0208a42c ; 02087698 bl func_0208a42c
+; data_021187a8[1], action 16 (frontcheck, gripping a block): walks backward for stateTimer frames; also 0x020876c8
+; action 5 (scripted push walk), 0x02087744 action 12 (lever grab).
+    .global PlPullBlock_Walk
+    .type PlPullBlock_Walk, @function
+PlPullBlock_Walk:
+    bl PlGetWork ; 02087698 bl PlGetWork
     mov r2, #0x34 ; 0208769c movs r2, #0x34
     eor r3, r3 ; 0208769e eors r3, r3, r3
     strb r3, [r1, r2] ; 020876a0 strb r3, [r1, r2]
-    bl func_0208aa04 ; 020876a2 bl func_0208aa04
+    bl PlWalkMove ; 020876a2 bl PlWalkMove
     ldrb r1, [r0, #0x1b] ; 020876a6 ldrb r1, [r0, #0x1b]
-    bl _Z13func_02085934P9OBJ_WORK_h ; 020876a8 bl _Z13func_02085934P9OBJ_WORK_h
+    bl _Z22UpdateAnimationLoadGfxP9OBJ_WORK_h ; 020876a8 bl _Z22UpdateAnimationLoadGfxP9OBJ_WORK_h
     ldrb r2, [r0, #0x17] ; 020876ac ldrb r2, [r0, #0x17]
     sub r2, #0x1 ; 020876ae subs r2, r2, #0x1
     strb r2, [r0, #0x17] ; 020876b0 strb r2, [r0, #0x17]
     bne .L_020876c4 ; 020876b2 bne .L_020876c4
-    bl func_0208a42c ; 020876b4 bl func_0208a42c
+    bl PlGetWork ; 020876b4 bl PlGetWork
     ldrh r2, [r1, #0x36] ; 020876b8 ldrh r2, [r1, #0x36]
     ldr r3, .L_020876e4 ; 020876ba ldr r3, .L_020876e4
     and r2, r3 ; 020876bc ands r2, r2, r3
     strh r2, [r1, #0x36] ; 020876be strh r2, [r1, #0x36]
-    bl func_0208999c ; 020876c0 bl func_0208999c
+    bl PlSetNormalAction ; 020876c0 bl PlSetNormalAction
 .L_020876c4:
     pop {pc} ; 020876c4 pop {pc}
     lsl r0, r0, #0 ; 020876c6 movs r0, r0
     push {lr} ; 020876c8 push {lr}
-    bl func_02089964 ; 020876ca bl func_02089964
-    bl func_0208a68c ; 020876ce bl func_0208a68c
+    bl PlCheckNewState ; 020876ca bl PlCheckNewState
+    bl PlStopSlide ; 020876ce bl PlStopSlide
     ldrb r2, [r0, #0x15] ; 020876d2 ldrb r2, [r0, #0x15]
     lsl r2, r2, #0x2 ; 020876d4 lsls r2, r2, #0x2
     ldr r3, [pc, #0x10] ; 020876d6 ldr r3, [pc, #0x10]
@@ -2187,7 +2203,7 @@ func_02087698:
     lsl r0, r0, #0 ; 020876e2 movs r0, r0
 .L_020876e4:
     .word 0xfffe ; 020876e4
-    .size func_02087698, . - func_02087698
+    .size PlPullBlock_Walk, . - PlPullBlock_Walk
     .byte 0xb0 ; 020876e8
     .byte 0x87 ; 020876e9
 
@@ -2198,16 +2214,16 @@ func_020876ea:
     lsl r1, r2, #0x8 ; 020876ea lsls r1, r2, #0x8
     mov r1, #0x80 ; 020876ec movs r1, #0x80
     str r1, [r0, #0xc] ; 020876ee str r1, [r0, #0xc]
-    bl func_02089958 ; 020876f0 bl func_02089958
-    bl func_0208a42c ; 020876f4 bl func_0208a42c
-    bl func_0208a42c ; 020876f8 bl func_0208a42c
+    bl PlNextSubAction ; 020876f0 bl PlNextSubAction
+    bl PlGetWork ; 020876f4 bl PlGetWork
+    bl PlGetWork ; 020876f8 bl PlGetWork
     mov r2, #0x34 ; 020876fc movs r2, #0x34
     eor r3, r3 ; 020876fe eors r3, r3, r3
     strb r3, [r1, r2] ; 02087700 strb r3, [r1, r2]
-    bl func_0208aa04 ; 02087702 bl func_0208aa04
+    bl PlWalkMove ; 02087702 bl PlWalkMove
     ldrb r1, [r0, #0x1b] ; 02087706 ldrb r1, [r0, #0x1b]
-    bl _Z13func_02085934P9OBJ_WORK_h ; 02087708 bl _Z13func_02085934P9OBJ_WORK_h
-    bl func_0208a42c ; 0208770c bl func_0208a42c
+    bl _Z22UpdateAnimationLoadGfxP9OBJ_WORK_h ; 02087708 bl _Z22UpdateAnimationLoadGfxP9OBJ_WORK_h
+    bl PlGetWork ; 0208770c bl PlGetWork
     ldrh r2, [r1, #0x36] ; 02087710 ldrh r2, [r1, #0x36]
     ldr r3, .L_020877c4 ; 02087712 ldr r3, .L_020877c4
     orr r2, r3 ; 02087714 orrs r2, r2, r3
@@ -2221,7 +2237,7 @@ func_020876ea:
     strb r3, [r1, #0x6] ; 02087724 strb r3, [r1, #0x6]
     orr r2, r2 ; 02087726 orrs r2, r2, r2
     bne .L_0208772e ; 02087728 bne .L_0208772e
-    bl func_02089958 ; 0208772a bl func_02089958
+    bl PlNextSubAction ; 0208772a bl PlNextSubAction
 .L_0208772e:
     pop {pc} ; 0208772e pop {pc}
     mov r2, #0x2 ; 02087730 movs r2, #0x2
@@ -2230,7 +2246,7 @@ func_020876ea:
     ldr r3, [pc, #0x90] ; 02087736 ldr r3, [pc, #0x90]
     and r2, r3 ; 02087738 ands r2, r2, r3
     strh r2, [r1, #0x36] ; 0208773a strh r2, [r1, #0x36]
-    bl func_0208999c ; 0208773c bl func_0208999c
+    bl PlSetNormalAction ; 0208773c bl PlSetNormalAction
     pop {pc} ; 02087740 pop {pc}
     lsl r0, r0, #0 ; 02087742 movs r0, r0
     push {lr} ; 02087744 push {lr}
@@ -2239,14 +2255,14 @@ func_020876ea:
     lsl r1, r1, #0x2 ; 0208774a lsls r1, r1, #0x2
     ldr r1, [r2, r1] ; 0208774c ldr r1, [r2, r1]
     bx r1 ; 0208774e bx r1
-    bl func_02089958 ; 02087750 bl func_02089958
-    bl func_020893a0 ; 02087754 bl func_020893a0
-    bl func_0208a42c ; 02087758 bl func_0208a42c
+    bl PlNextSubAction ; 02087750 bl PlNextSubAction
+    bl PlCancelItemsCore ; 02087754 bl PlCancelItemsCore
+    bl PlGetWork ; 02087758 bl PlGetWork
     ldr r2, [pc, #0x70] ; 0208775c ldr r2, [pc, #0x70]
     strh r2, [r1, #0x8] ; 0208775e strh r2, [r1, #0x8]
     ldrb r1, [r0, #0x1b] ; 02087760 ldrb r1, [r0, #0x1b]
-    bl _Z13func_02085934P9OBJ_WORK_h ; 02087762 bl _Z13func_02085934P9OBJ_WORK_h
-    bl func_0208a42c ; 02087766 bl func_0208a42c
+    bl _Z22UpdateAnimationLoadGfxP9OBJ_WORK_h ; 02087762 bl _Z22UpdateAnimationLoadGfxP9OBJ_WORK_h
+    bl PlGetWork ; 02087766 bl PlGetWork
     mov r2, #0x39 ; 0208776a movs r2, #0x39
     ldrb r2, [r1, r2] ; 0208776c ldrb r2, [r1, r2]
     orr r2, r2 ; 0208776e orrs r2, r2, r2
@@ -2274,23 +2290,23 @@ func_020876ea:
 .L_02087794:
     ldr r2, [pc, #0x44] ; 02087794 ldr r2, [pc, #0x44]
     strh r2, [r1, #0x8] ; 02087796 strh r2, [r1, #0x8]
-    bl func_02089958 ; 02087798 bl func_02089958
+    bl PlNextSubAction ; 02087798 bl PlNextSubAction
     pop {pc} ; 0208779c pop {pc}
     lsl r0, r0, #0 ; 0208779e movs r0, r0
     ldrb r1, [r0, #0x1b] ; 020877a0 ldrb r1, [r0, #0x1b]
-    bl _Z13func_02085934P9OBJ_WORK_h ; 020877a2 bl _Z13func_02085934P9OBJ_WORK_h
+    bl _Z22UpdateAnimationLoadGfxP9OBJ_WORK_h ; 020877a2 bl _Z22UpdateAnimationLoadGfxP9OBJ_WORK_h
     mov r2, #0x29 ; 020877a6 movs r2, #0x29
     ldrb r2, [r0, r2] ; 020877a8 ldrb r2, [r0, r2]
     lsr r2, r2, #0x8 ; 020877aa lsrs r2, r2, #0x8
     bhs .L_020877b0 ; 020877ac bhs #0x20877b0
     pop {pc} ; 020877ae pop {pc}
 .L_020877b0:
-    bl func_0208a42c ; 020877b0 bl func_0208a42c
+    bl PlGetWork ; 020877b0 bl PlGetWork
     ldrh r2, [r1, #0x36] ; 020877b4 ldrh r2, [r1, #0x36]
     ldr r3, [pc, #0x28] ; 020877b6 ldr r3, [pc, #0x28]
     and r2, r3 ; 020877b8 ands r2, r2, r3
     strh r2, [r1, #0x36] ; 020877ba strh r2, [r1, #0x36]
-    bl func_0208999c ; 020877bc bl func_0208999c
+    bl PlSetNormalAction ; 020877bc bl PlSetNormalAction
     pop {pc} ; 020877c0 pop {pc}
     lsl r0, r0, #0 ; 020877c2 movs r0, r0
 .L_020877c4:
@@ -2305,14 +2321,16 @@ func_020876ea:
     .word 0x0000f3fe ; 020877e0
 
     .thumb
-    .global func_020877e4
-    .type func_020877e4, @function
-func_020877e4:
+; data_02118650[19]: set by PlSetRideAction, requested by set53_move2 (boat) for a rider; no walking, direction from
+; input. (Provisional name.)
+    .global PlRideBoat
+    .type PlRideBoat, @function
+PlRideBoat:
     push {lr} ; 020877e4 push {lr}
-    bl func_0208a42c ; 020877e6 bl func_0208a42c
-    bl func_0208a5e4 ; 020877ea bl func_0208a5e4
+    bl PlGetWork ; 020877e6 bl PlGetWork
+    bl PlCheckDeath ; 020877ea bl PlCheckDeath
     bne .L_020877f4 ; 020877ee bne .L_020877f4
-    bl func_020868b0 ; 020877f0 bl func_020868b0
+    bl PlStartDead ; 020877f0 bl PlStartDead
 .L_020877f4:
     mov r2, #0x0 ; 020877f4 movs r2, #0x0
     mov r3, #0x40 ; 020877f6 movs r3, #0x40
@@ -2320,31 +2338,31 @@ func_020877e4:
     mov r2, #0x2 ; 020877fa movs r2, #0x2
     mov r3, #0x46 ; 020877fc movs r3, #0x46
     strb r2, [r0, r3] ; 020877fe strb r2, [r0, r3]
-    bl func_02089964 ; 02087800 bl func_02089964
+    bl PlCheckNewState ; 02087800 bl PlCheckNewState
     mov r2, #0x80 ; 02087804 movs r2, #0x80
     strb r2, [r1, #0xa] ; 02087806 strb r2, [r1, #0xa]
     eor r2, r2 ; 02087808 eors r2, r2, r2
     strb r2, [r1, #0x6] ; 0208780a strb r2, [r1, #0x6]
     mov r3, #0x42 ; 0208780c movs r3, #0x42
     strb r2, [r0, r3] ; 0208780e strb r2, [r0, r3]
-    bl func_0208908c ; 02087810 bl func_0208908c
-    bl func_0208b9f4 ; 02087814 bl func_0208b9f4
-    bl func_0208a42c ; 02087818 bl func_0208a42c
+    bl PlUpdateItems ; 02087810 bl PlUpdateItems
+    bl PlJumpMain ; 02087814 bl PlJumpMain
+    bl PlGetWork ; 02087818 bl PlGetWork
     mov r3, #0x2 ; 0208781c movs r3, #0x2
     ldrsb r2, [r1, r3] ; 0208781e ldrsb r2, [r1, r3]
     orr r2, r2 ; 02087820 orrs r2, r2, r2
     beq .L_02087842 ; 02087822 beq .L_02087842
-    bl func_0208aa04 ; 02087824 bl func_0208aa04
+    bl PlWalkMove ; 02087824 bl PlWalkMove
     mov r2, #0x29 ; 02087828 movs r2, #0x29
     ldrb r2, [r0, r2] ; 0208782a ldrb r2, [r0, r2]
     lsr r2, r2, #0x2 ; 0208782c lsrs r2, r2, #0x2
     bhs .L_02087840 ; 0208782e bhs .L_02087840
-    bl func_0208a42c ; 02087830 bl func_0208a42c
+    bl PlGetWork ; 02087830 bl PlGetWork
     ldrb r1, [r1, #0x4] ; 02087834 ldrb r1, [r1, #0x4]
     orr r1, r1 ; 02087836 orrs r1, r1, r1
     bne .L_02087840 ; 02087838 bne .L_02087840
     ldrb r1, [r0, #0x1b] ; 0208783a ldrb r1, [r0, #0x1b]
-    bl _Z13func_02085934P9OBJ_WORK_h ; 0208783c bl _Z13func_02085934P9OBJ_WORK_h
+    bl _Z22UpdateAnimationLoadGfxP9OBJ_WORK_h ; 0208783c bl _Z22UpdateAnimationLoadGfxP9OBJ_WORK_h
 .L_02087840:
     pop {pc} ; 02087840 pop {pc}
 .L_02087842:
@@ -2354,8 +2372,8 @@ func_020877e4:
     ldrb r3, [r1, #0xd] ; 02087848 ldrb r3, [r1, #0xd]
     mov r4, #0x2b ; 0208784a movs r4, #0x2b
     strb r3, [r0, r4] ; 0208784c strb r3, [r0, r4]
-    bl func_02087868 ; 0208784e bl func_02087868
-    bl func_0208a42c ; 02087852 bl func_0208a42c
+    bl PlRideBoat_SetMotion ; 0208784e bl PlRideBoat_SetMotion
+    bl PlGetWork ; 02087852 bl PlGetWork
     ldrb r2, [r1, #0xb] ; 02087856 ldrb r2, [r1, #0xb]
     orr r2, r2 ; 02087858 orrs r2, r2, r2
     bne .L_02087864 ; 0208785a bne .L_02087864
@@ -2364,16 +2382,17 @@ func_020877e4:
     pop {r0} ; 02087862 pop {r0}
 .L_02087864:
     pop {pc} ; 02087864 pop {pc}
-    .size func_020877e4, . - func_020877e4
+    .size PlRideBoat, . - PlRideBoat
     .byte 0x00 ; 02087866
     .byte 0x00 ; 02087867
 
     .thumb
-    .global func_02087868
-    .type func_02087868, @function
-func_02087868:
+; Picks motionId for action 19 from held object, magnet, shield, tame (0x24c, 0x68, 0x27c, 0x64, 0x184).
+    .global PlRideBoat_SetMotion
+    .type PlRideBoat_SetMotion, @function
+PlRideBoat_SetMotion:
     push {lr} ; 02087868 push {lr}
-    bl func_0208a42c ; 0208786a bl func_0208a42c
+    bl PlGetWork ; 0208786a bl PlGetWork
     ldrb r2, [r1, #0x1a] ; 0208786e ldrb r2, [r1, #0x1a]
     orr r2, r2 ; 02087870 orrs r2, r2, r2
     bne .L_020878b2 ; 02087872 bne .L_020878b2
@@ -2424,7 +2443,7 @@ func_02087868:
     bne .L_020878d6 ; 020878c8 bne .L_020878d6
     push {r1} ; 020878ca push {r1}
     ldrb r1, [r0, #0x1b] ; 020878cc ldrb r1, [r0, #0x1b]
-    bl _Z13func_02085934P9OBJ_WORK_h ; 020878ce bl _Z13func_02085934P9OBJ_WORK_h
+    bl _Z22UpdateAnimationLoadGfxP9OBJ_WORK_h ; 020878ce bl _Z22UpdateAnimationLoadGfxP9OBJ_WORK_h
     pop {r1} ; 020878d2 pop {r1}
     ldrb r3, [r1, #0x0] ; 020878d4 ldrb r3, [r1, #0x0]
 .L_020878d6:
@@ -2441,12 +2460,14 @@ func_02087868:
     .word 0x64 ; 020878e8
 .L_020878ec:
     .word 0x184 ; 020878ec
-    .size func_02087868, . - func_02087868
+    .size PlRideBoat_SetMotion, . - PlRideBoat_SetMotion
 
     .thumb
-    .global func_020878f0
-    .type func_020878f0, @function
-func_020878f0:
+; Floor handler guard: if magnetFlags bit7 and not on contact 0x14/0x15/0x23, stops speed, floorType 0xff and returns
+; from the caller.
+    .global PlFloorSkipIfPulled
+    .type PlFloorSkipIfPulled, @function
+PlFloorSkipIfPulled:
     ldrb r3, [r1, #0xf] ; 020878f0 ldrb r3, [r1, #0xf]
     mov r4, #0x80 ; 020878f2 movs r4, #0x80
     tst r3, r4 ; 020878f4 tst r3, r4
@@ -2473,12 +2494,13 @@ func_020878f0:
 .L_0208791c:
     push {lr} ; 0208791c push {lr}
     pop {pc} ; 0208791e pop {pc}
-    .size func_020878f0, . - func_020878f0
+    .size PlFloorSkipIfPulled, . - PlFloorSkipIfPulled
 
     .thumb
-    .global func_02087920
-    .type func_02087920, @function
-func_02087920:
+; Floor handler guard: returns from the caller if swimState != 0.
+    .global PlFloorSkipIfSwimming
+    .type PlFloorSkipIfSwimming, @function
+PlFloorSkipIfSwimming:
     mov r3, #0x26 ; 02087920 movs r3, #0x26
     ldrb r2, [r1, r3] ; 02087922 ldrb r2, [r1, r3]
     orr r2, r2 ; 02087924 orrs r2, r2, r2
@@ -2487,25 +2509,27 @@ func_02087920:
 .L_0208792a:
     push {lr} ; 0208792a push {lr}
     pop {pc} ; 0208792c pop {pc}
-    .size func_02087920, . - func_02087920
+    .size PlFloorSkipIfSwimming, . - PlFloorSkipIfSwimming
     .byte 0x00 ; 0208792e
     .byte 0x00 ; 0208792f
 
     .thumb
-    .global func_02087930
-    .type func_02087930, @function
-func_02087930:
+; data_0211a20c[43] (index = floorType/4), cell 0x2d: unk_3d = 0 and drop the held object.
+    .global PlFloorDropHeld
+    .type PlFloorDropHeld, @function
+PlFloorDropHeld:
     eor r2, r2 ; 02087930 eors r2, r2, r2
     mov r3, #0x3d ; 02087932 movs r3, #0x3d
     strb r2, [r1, r3] ; 02087934 strb r2, [r1, r3]
-    bl func_0208998c ; 02087936 bl func_0208998c
+    bl PlClearHeldObjectCore ; 02087936 bl PlClearHeldObjectCore
     pop {pc} ; 0208793a pop {pc}
-    .size func_02087930, . - func_02087930
+    .size PlFloorDropHeld, . - PlFloorDropHeld
 
     .thumb
-    .global func_0208793c
-    .type func_0208793c, @function
-func_0208793c:
+; data_0211a20c[27], cell kind 0x22: PlStopSlide, except while pushDirection has bit 7 and there is no knockback.
+    .global PlFloorStopSlide
+    .type PlFloorStopSlide, @function
+PlFloorStopSlide:
     mov r3, #0x35 ; 0208793c movs r3, #0x35
     ldrb r3, [r1, r3] ; 0208793e ldrb r3, [r1, r3]
     lsr r3, r3, #0x8 ; 02087940 lsrs r3, r3, #0x8
@@ -2515,17 +2539,19 @@ func_0208793c:
     orr r2, r2 ; 02087948 orrs r2, r2, r2
     beq .L_02087950 ; 0208794a beq .L_02087950
 .L_0208794c:
-    bl func_0208a68c ; 0208794c bl func_0208a68c
+    bl PlStopSlide ; 0208794c bl PlStopSlide
 .L_02087950:
     pop {pc} ; 02087950 pop {pc}
-    .size func_0208793c, . - func_0208793c
+    .size PlFloorStopSlide, . - PlFloorStopSlide
     .byte 0x00 ; 02087952
     .byte 0x00 ; 02087953
 
     .thumb
-    .global func_02087954
-    .type func_02087954, @function
-func_02087954:
+; data_0211a20c[6, 44, 45]: ends swimming on ground cells (swimState = 0); the statusFlags store after it writes the
+; byte back unchanged.
+    .global PlFloorEndSwim
+    .type PlFloorEndSwim, @function
+PlFloorEndSwim:
     mov r3, #0x26 ; 02087954 movs r3, #0x26
     ldrb r2, [r1, r3] ; 02087956 ldrb r2, [r1, r3]
     orr r2, r2 ; 02087958 orrs r2, r2, r2
@@ -2538,28 +2564,31 @@ func_02087954:
     strb r2, [r0, r3] ; 02087966 strb r2, [r0, r3]
 .L_02087968:
     pop {pc} ; 02087968 pop {pc}
-    .size func_02087954, . - func_02087954
+    .size PlFloorEndSwim, . - PlFloorEndSwim
     .byte 0x00 ; 0208796a
     .byte 0x00 ; 0208796b
 
     .thumb
-    .global func_0208796c
-    .type func_0208796c, @function
-func_0208796c:
+; data_0211a20c[30], cell 0x3e: PlayerData.yOffset = -2. (Provisional name.)
+    .global PlFloorRaiseSprite
+    .type PlFloorRaiseSprite, @function
+PlFloorRaiseSprite:
     mov r2, #0x2 ; 0208796c movs r2, #0x2
     neg r2, r2 ; 0208796e rsbs r2, r2, #0x0
 .L_02087970:
     mov r3, #0x3f ; 02087970 movs r3, #0x3f
     strb r2, [r1, r3] ; 02087972 strb r2, [r1, r3]
     pop {pc} ; 02087974 pop {pc}
-    .size func_0208796c, . - func_0208796c
+    .size PlFloorRaiseSprite, . - PlFloorRaiseSprite
     .byte 0x00 ; 02087976
     .byte 0x00 ; 02087977
 
     .thumb
-    .global func_02087978
-    .type func_02087978, @function
-func_02087978:
+; data_0211a20c[0], default floor: pushes cell and layer to cellHistory[16]; block also has 0x020879a8 (water with
+; item) and 0x02087a2c (deep water).
+    .global PlFloorSaveCell
+    .type PlFloorSaveCell, @function
+PlFloorSaveCell:
     push {r1} ; 02087978 push {r1}
     mov r4, #0xf ; 0208797a movs r4, #0xf
     ldrh r5, [r1, #0x22] ; 0208797c ldrh r5, [r1, #0x22]
@@ -2585,7 +2614,7 @@ func_02087978:
     str r2, [r1, #0x0] ; 020879a0 str r2, [r1, #0x0]
     pop {r1} ; 020879a2 pop {r1}
     pop {pc} ; 020879a4 pop {pc}
-    .size func_02087978, . - func_02087978
+    .size PlFloorSaveCell, . - PlFloorSaveCell
     .byte 0x00 ; 020879a6
     .byte 0x00 ; 020879a7
     .word 0x5cca2326 ; 020879a8
@@ -2699,9 +2728,10 @@ func_02087978:
     .word 0x000054ca ; 02087aa0
 
     .thumb
-    .global func_02087aa4
-    .type func_02087aa4, @function
-func_02087aa4:
+; Moves x/y 1 px a frame to the cell centre, clears statusFlags 0xc04; used by action 17.
+    .global PlDriftToCellCenter
+    .type PlDriftToCellCenter, @function
+PlDriftToCellCenter:
     ldrh r3, [r0, #0x32] ; 02087aa4 ldrh r3, [r0, #0x32]
     mov r4, #0x1 ; 02087aa6 movs r4, #0x1
     mov r2, #0xf ; 02087aa8 movs r2, #0xf
@@ -2728,7 +2758,7 @@ func_02087aa4:
     sub r3, #0x3 ; 02087acc subs r3, r3, #0x3
     strh r3, [r0, #0x36] ; 02087ace strh r3, [r0, #0x36]
 .L_02087ad0:
-    bl func_0208a42c ; 02087ad0 bl func_0208a42c
+    bl PlGetWork ; 02087ad0 bl PlGetWork
     ldrh r2, [r1, #0x36] ; 02087ad4 ldrh r2, [r1, #0x36]
     ldr r3, .L_02087af0 ; 02087ad6 ldr r3, .L_02087af0
     and r2, r3 ; 02087ad8 ands r2, r2, r3
@@ -2748,12 +2778,13 @@ func_02087aa4:
     .word 0xf3fb ; 02087af0
 .L_02087af4:
     .word 0x4000 ; 02087af4
-    .size func_02087aa4, . - func_02087aa4
+    .size PlDriftToCellCenter, . - PlDriftToCellCenter
 
     .thumb
-    .global func_02087af8
-    .type func_02087af8, @function
-func_02087af8:
+; Floor handler guard: returns from the caller if jumping, z != 0, action 2 or magnet bits 0xc0.
+    .global PlFloorSkipIfAirborne
+    .type PlFloorSkipIfAirborne, @function
+PlFloorSkipIfAirborne:
     ldrb r2, [r1, #0x2] ; 02087af8 ldrb r2, [r1, #0x2]
     orr r2, r2 ; 02087afa orrs r2, r2, r2
     bne .L_02087b18 ; 02087afc bne .L_02087b18
@@ -2767,7 +2798,7 @@ func_02087af8:
     mov r3, #0xc0 ; 02087b0c movs r3, #0xc0
     and r4, r3 ; 02087b0e ands r4, r4, r3
     bne .L_02087b18 ; 02087b10 bne .L_02087b18
-    .size func_02087af8, . - func_02087af8
+    .size PlFloorSkipIfAirborne, . - PlFloorSkipIfAirborne
     .byte 0x00 ; 02087b12
     .byte 0xb5 ; 02087b13
 
@@ -2784,9 +2815,10 @@ func_02087b14:
     .word 0xbd00744a ; 02087b1c
 
     .thumb
-    .global func_02087b20
-    .type func_02087b20, @function
-func_02087b20:
+; data_0211a20c[1], cell 0x43: a panel of another player's colour makes the player fall.
+    .global PlFloorColorPanel
+    .type PlFloorColorPanel, @function
+PlFloorColorPanel:
     ldrb r3, [r1, #0x13] ; 02087b20 ldrb r3, [r1, #0x13]
     ldrb r4, [r1, #0x12] ; 02087b22 ldrb r4, [r1, #0x12]
     cmp r3, r4 ; 02087b24 cmp r3, r4
@@ -2797,8 +2829,8 @@ func_02087b20:
     mov r3, #0xe ; 02087b2e movs r3, #0xe
     strb r3, [r1, #0x11] ; 02087b30 strb r3, [r1, #0x11]
 .L_02087b32:
-    bl func_020878f0 ; 02087b32 bl func_020878f0
-    bl func_02087af8 ; 02087b36 bl func_02087af8
+    bl PlFloorSkipIfPulled ; 02087b32 bl PlFloorSkipIfPulled
+    bl PlFloorSkipIfAirborne ; 02087b36 bl PlFloorSkipIfAirborne
     ldr r2, .L_02087b9c ; 02087b3a ldr r2, .L_02087b9c
     mov r3, #0x8b ; 02087b3c movs r3, #0x8b
     ldrb r3, [r1, r3] ; 02087b3e ldrb r3, [r1, r3]
@@ -2856,13 +2888,15 @@ func_02087b20:
     .word 0x176 ; 02087ba0
 .L_02087ba4:
     .word 0x2089d31 ; 02087ba4
-    .size func_02087b20, . - func_02087b20
+    .size PlFloorColorPanel, . - PlFloorColorPanel
 
     .thumb
-    .global func_02087ba8
-    .type func_02087ba8, @function
-func_02087ba8:
-    bl func_02087af8 ; 02087ba8 bl func_02087af8
+; data_0211a20c[7], cell 0x4: after floorTimer 0x1a writes cell 0x158, effect, sound 0x2c; the block also holds other
+; floor handlers (layers, edges, ledges, currents).
+    .global PlFloorCrumble
+    .type PlFloorCrumble, @function
+PlFloorCrumble:
+    bl PlFloorSkipIfAirborne ; 02087ba8 bl PlFloorSkipIfAirborne
     ldrh r2, [r1, #0x36] ; 02087bac ldrh r2, [r1, #0x36]
     mov r3, #0x80 ; 02087bae movs r3, #0x80
     tst r2, r3 ; 02087bb0 tst r2, r3
@@ -2896,7 +2930,7 @@ func_02087ba8:
     add r3, #0x8 ; 02087bec adds r3, r3, #0x8
     strh r3, [r2, #0x36] ; 02087bee strh r3, [r2, #0x36]
     mov r2, #0x2c ; 02087bf0 movs r2, #0x2c
-    bl func_02085648 ; 02087bf2 bl func_02085648
+    bl EnqueueSFXKeepEntity ; 02087bf2 bl EnqueueSFXKeepEntity
     pop {pc} ; 02087bf6 pop {pc}
 .L_02087bf8:
     pop {r0, r1} ; 02087bf8 pop {r0, r1}
@@ -2925,10 +2959,10 @@ func_02087ba8:
     orr r2, r3 ; 02087c22 orrs r2, r2, r3
     strb r2, [r0, #0x1d] ; 02087c24 strb r2, [r0, #0x1d]
     pop {r1} ; 02087c26 pop {r1}
-    b func_02087978 ; 02087c28 b func_02087978
+    b PlFloorSaveCell ; 02087c28 b PlFloorSaveCell
     lsl r0, r0, #0 ; 02087c2a movs r0, r0
-    bl func_020878f0 ; 02087c2c bl func_020878f0
-    bl func_02087af8 ; 02087c30 bl func_02087af8
+    bl PlFloorSkipIfPulled ; 02087c2c bl PlFloorSkipIfPulled
+    bl PlFloorSkipIfAirborne ; 02087c30 bl PlFloorSkipIfAirborne
     mov r2, #0x50 ; 02087c34 movs r2, #0x50
     ldrh r2, [r0, r2] ; 02087c36 ldrh r2, [r0, r2]
     lsr r2, r2, #0x10 ; 02087c38 lsrs r2, r2, #0x10
@@ -2988,7 +3022,7 @@ func_02087ba8:
     orr r2, r3 ; 02087c9e orrs r2, r2, r3
     strb r2, [r0, #0x1d] ; 02087ca0 strb r2, [r0, #0x1d]
     pop {r1} ; 02087ca2 pop {r1}
-    b func_02087978 ; 02087ca4 b func_02087978
+    b PlFloorSaveCell ; 02087ca4 b PlFloorSaveCell
     lsl r0, r0, #0 ; 02087ca6 movs r0, r0
     mov r2, #0x8 ; 02087ca8 movs r2, #0x8
     mov r3, #0x18 ; 02087caa movs r3, #0x18
@@ -3200,13 +3234,13 @@ func_02087ba8:
     ldr r3, [pc, #0x158] ; 02087e34 ldr r3, [pc, #0x158]
     bx r3 ; 02087e36 bx r3
 .L_02087e38:
-    bl func_0208549c ; 02087e38 bl func_0208549c
+    bl LinearMoveSlide ; 02087e38 bl LinearMoveSlide
     pop {r0, r1} ; 02087e3c pop {r0, r1}
 .L_02087e3e:
     pop {pc} ; 02087e3e pop {pc}
 .L_02087e40:
     push {lr} ; 02087e40 push {lr}
-    bl func_0208549c ; 02087e42 bl func_0208549c
+    bl LinearMoveSlide ; 02087e42 bl LinearMoveSlide
     pop {r2} ; 02087e46 pop {r2}
     pop {r0, r1} ; 02087e48 pop {r0, r1}
     mov pc, r2 ; 02087e4a mov pc, r2
@@ -3223,24 +3257,24 @@ func_02087ba8:
 .L_02087e60:
     b .L_02087a2c ; 02087e60 b #0x2087a2c
     lsl r0, r0, #0 ; 02087e62 movs r0, r0
-    bl func_020878f0 ; 02087e64 bl func_020878f0
-    bl func_02087af8 ; 02087e68 bl func_02087af8
+    bl PlFloorSkipIfPulled ; 02087e64 bl PlFloorSkipIfPulled
+    bl PlFloorSkipIfAirborne ; 02087e68 bl PlFloorSkipIfAirborne
     mov r2, #0x8 ; 02087e6c movs r2, #0x8
     b .L_02087e4c ; 02087e6e b #0x2087e4c
-    bl func_020878f0 ; 02087e70 bl func_020878f0
-    bl func_02087af8 ; 02087e74 bl func_02087af8
+    bl PlFloorSkipIfPulled ; 02087e70 bl PlFloorSkipIfPulled
+    bl PlFloorSkipIfAirborne ; 02087e74 bl PlFloorSkipIfAirborne
     mov r2, #0x18 ; 02087e78 movs r2, #0x18
     b .L_02087e4c ; 02087e7a b #0x2087e4c
-    bl func_020878f0 ; 02087e7c bl func_020878f0
-    bl func_02087af8 ; 02087e80 bl func_02087af8
+    bl PlFloorSkipIfPulled ; 02087e7c bl PlFloorSkipIfPulled
+    bl PlFloorSkipIfAirborne ; 02087e80 bl PlFloorSkipIfAirborne
     mov r2, #0x0 ; 02087e84 movs r2, #0x0
     b .L_02087e4c ; 02087e86 b #0x2087e4c
-    bl func_020878f0 ; 02087e88 bl func_020878f0
-    bl func_02087af8 ; 02087e8c bl func_02087af8
+    bl PlFloorSkipIfPulled ; 02087e88 bl PlFloorSkipIfPulled
+    bl PlFloorSkipIfAirborne ; 02087e8c bl PlFloorSkipIfAirborne
     mov r2, #0x10 ; 02087e90 movs r2, #0x10
     b .L_02087e4c ; 02087e92 b #0x2087e4c
-    bl func_020878f0 ; 02087e94 bl func_020878f0
-    bl func_02087af8 ; 02087e98 bl func_02087af8
+    bl PlFloorSkipIfPulled ; 02087e94 bl PlFloorSkipIfPulled
+    bl PlFloorSkipIfAirborne ; 02087e98 bl PlFloorSkipIfAirborne
     push {r1} ; 02087e9c push {r1}
     mov r1, #0x50 ; 02087e9e movs r1, #0x50
     ldrh r2, [r0, r1] ; 02087ea0 ldrh r2, [r0, r1]
@@ -3274,20 +3308,20 @@ func_02087ba8:
 .L_02087ed8:
     b .L_02087a2c ; 02087ed8 b #0x2087a2c
     lsl r0, r0, #0 ; 02087eda movs r0, r0
-    bl func_020878f0 ; 02087edc bl func_020878f0
-    bl func_02087af8 ; 02087ee0 bl func_02087af8
+    bl PlFloorSkipIfPulled ; 02087edc bl PlFloorSkipIfPulled
+    bl PlFloorSkipIfAirborne ; 02087ee0 bl PlFloorSkipIfAirborne
     mov r2, #0x8 ; 02087ee4 movs r2, #0x8
     b .L_02087ec4 ; 02087ee6 b #0x2087ec4
-    bl func_020878f0 ; 02087ee8 bl func_020878f0
-    bl func_02087af8 ; 02087eec bl func_02087af8
+    bl PlFloorSkipIfPulled ; 02087ee8 bl PlFloorSkipIfPulled
+    bl PlFloorSkipIfAirborne ; 02087eec bl PlFloorSkipIfAirborne
     mov r2, #0x18 ; 02087ef0 movs r2, #0x18
     b .L_02087ec4 ; 02087ef2 b #0x2087ec4
-    bl func_020878f0 ; 02087ef4 bl func_020878f0
-    bl func_02087af8 ; 02087ef8 bl func_02087af8
+    bl PlFloorSkipIfPulled ; 02087ef4 bl PlFloorSkipIfPulled
+    bl PlFloorSkipIfAirborne ; 02087ef8 bl PlFloorSkipIfAirborne
     mov r2, #0x0 ; 02087efc movs r2, #0x0
     b .L_02087ec4 ; 02087efe b #0x2087ec4
-    bl func_020878f0 ; 02087f00 bl func_020878f0
-    bl func_02087af8 ; 02087f04 bl func_02087af8
+    bl PlFloorSkipIfPulled ; 02087f00 bl PlFloorSkipIfPulled
+    bl PlFloorSkipIfAirborne ; 02087f04 bl PlFloorSkipIfAirborne
     mov r2, #0x10 ; 02087f08 movs r2, #0x10
     b .L_02087ec4 ; 02087f0a b #0x2087ec4
     ldr r2, func_02087f98 ; 02087f0c ldr r2, func_02087f98
@@ -3314,7 +3348,7 @@ func_02087ba8:
 .L_02087f36:
     push {r1} ; 02087f36 push {r1}
     mov r2, #0x67 ; 02087f38 movs r2, #0x67
-    bl func_02085648 ; 02087f3a bl func_02085648
+    bl EnqueueSFXKeepEntity ; 02087f3a bl EnqueueSFXKeepEntity
     pop {r1} ; 02087f3e pop {r1}
 .L_02087f40:
     mov r3, #0x26 ; 02087f40 movs r3, #0x26
@@ -3334,7 +3368,7 @@ func_02087ba8:
     lsl r0, r0, #0 ; 02087f5a movs r0, r0
 .L_02087f5c:
     .word 0x158 ; 02087f5c
-    .size func_02087ba8, . - func_02087ba8
+    .size PlFloorCrumble, . - PlFloorCrumble
     .word 0x00003fff ; 02087f60
     .word 0x00008000 ; 02087f64
     .word 0x00000080 ; 02087f68
@@ -3358,8 +3392,8 @@ func_02087f98:
     lsl r2, r2, #0x8 ; 02087f9a lsls r2, r2, #0x8
     stmia r5!, {r4} ; 02087f9c stm r5!, {r4}
     lsl r2, r2, #0x8 ; 02087f9e lsls r2, r2, #0x8
-    bl func_020878f0 ; 02087fa0 bl func_020878f0
-    bl func_02087af8 ; 02087fa4 bl func_02087af8
+    bl PlFloorSkipIfPulled ; 02087fa0 bl PlFloorSkipIfPulled
+    bl PlFloorSkipIfAirborne ; 02087fa4 bl PlFloorSkipIfAirborne
     ldrb r2, [r1, #0xf] ; 02087fa8 ldrb r2, [r1, #0xf]
     mov r3, #0xc0 ; 02087faa movs r3, #0xc0
     and r2, r3 ; 02087fac ands r2, r2, r3
@@ -3379,11 +3413,12 @@ func_02087f98:
     .byte 0x00 ; 02087fc3
 
     .thumb
-    .global func_02087fc4
-    .type func_02087fc4, @function
-func_02087fc4:
-    bl func_020878f0 ; 02087fc4 bl func_020878f0
-    bl func_02087af8 ; 02087fc8 bl func_02087af8
+; data_0211a20c[40], cell 0x17: state 0x12 (sinking action 18) and splash effect 0xf,0xb. (Provisional name.)
+    .global PlFloorSink
+    .type PlFloorSink, @function
+PlFloorSink:
+    bl PlFloorSkipIfPulled ; 02087fc4 bl PlFloorSkipIfPulled
+    bl PlFloorSkipIfAirborne ; 02087fc8 bl PlFloorSkipIfAirborne
     ldrb r2, [r1, #0xf] ; 02087fcc ldrb r2, [r1, #0xf]
     mov r3, #0xc0 ; 02087fce movs r3, #0xc0
     and r2, r3 ; 02087fd0 ands r2, r2, r3
@@ -3408,7 +3443,7 @@ func_02087fc4:
     strh r3, [r2, #0x36] ; 02087ff8 strh r3, [r2, #0x36]
 .L_02087ffa:
     pop {pc} ; 02087ffa pop {pc}
-    .size func_02087fc4, . - func_02087fc4
+    .size PlFloorSink, . - PlFloorSink
     .word 0xfd7cf7ff ; 02087ffc
     .word 0xfc8ef7ff ; 02088000
     .word 0xf7fcb403 ; 02088004
@@ -3454,11 +3489,13 @@ func_02088044:
     .byte 0x00 ; 02088047
 
     .thumb
-    .global func_02088048
-    .type func_02088048, @function
-func_02088048:
-    bl func_02087af8 ; 02088048 bl func_02087af8
-    bl func_02087920 ; 0208804c bl func_02087920
+; data_0211a20c[34], cell 0x9: ledge jump with direction 0x18; also 0x02088018 up, 0x02088028 right, 0x02088038 down,
+; 0x020880b4, 0x020880dc damage floor.
+    .global PlFloorJumpLeft
+    .type PlFloorJumpLeft, @function
+PlFloorJumpLeft:
+    bl PlFloorSkipIfAirborne ; 02088048 bl PlFloorSkipIfAirborne
+    bl PlFloorSkipIfSwimming ; 0208804c bl PlFloorSkipIfSwimming
     mov r2, #0x18 ; 02088050 movs r2, #0x18
     eor r3, r3 ; 02088052 eors r3, r3, r3
 .L_02088054:
@@ -3486,7 +3523,7 @@ func_02088048:
     add r3, #0x3 ; 02088080 adds r3, r3, #0x3
     strh r3, [r0, #0x36] ; 02088082 strh r3, [r0, #0x36]
     push {r2} ; 02088084 push {r2}
-    bl func_02085914 ; 02088086 bl func_02085914
+    bl SnapToCellCenter ; 02088086 bl SnapToCellCenter
     pop {r2} ; 0208808a pop {r2}
     ldrh r3, [r0, #0x32] ; 0208808c ldrh r3, [r0, #0x32]
     strh r3, [r2, #0x32] ; 0208808e strh r3, [r2, #0x32]
@@ -3509,7 +3546,7 @@ func_02088048:
     strh r2, [r1, #0x8] ; 020880b0 strh r2, [r1, #0x8]
 .L_020880b2:
     pop {pc} ; 020880b2 pop {pc}
-    bl func_02087af8 ; 020880b4 bl func_02087af8
+    bl PlFloorSkipIfAirborne ; 020880b4 bl PlFloorSkipIfAirborne
     mov r4, #0x8b ; 020880b8 movs r4, #0x8b
     ldrb r4, [r1, r4] ; 020880ba ldrb r4, [r1, r4]
     lsr r4, r4, #0x4 ; 020880bc lsrs r4, r4, #0x4
@@ -3525,10 +3562,10 @@ func_02088048:
     mov r1, #0xb ; 020880d0 movs r1, #0xb
     eor r2, r2 ; 020880d2 eors r2, r2, r2
     mov r3, #0x3 ; 020880d4 movs r3, #0x3
-    bl func_0208a224 ; 020880d6 bl func_0208a224
+    bl HitCellRelative ; 020880d6 bl HitCellRelative
     pop {r1} ; 020880da pop {r1}
 .L_020880dc:
-    bl func_02087af8 ; 020880dc bl func_02087af8
+    bl PlFloorSkipIfAirborne ; 020880dc bl PlFloorSkipIfAirborne
     mov r2, #0x3d ; 020880e0 movs r2, #0x3d
     ldrsb r3, [r0, r2] ; 020880e2 ldrsb r3, [r0, r2]
     orr r3, r3 ; 020880e4 orrs r3, r3, r3
@@ -3571,7 +3608,7 @@ func_02088048:
     lsl r0, r0, #0 ; 0208812e movs r0, r0
 .L_02088130:
     .word 0x34000 ; 02088130
-    .size func_02088048, . - func_02088048
+    .size PlFloorJumpLeft, . - PlFloorJumpLeft
     .word 0xfffffffe ; 02088134
     .word 0x4651b500 ; 02088138
     .word 0x4312788a ; 0208813c
@@ -3592,8 +3629,8 @@ func_0208815a:
     mov r3, #0x20 ; 0208815c movs r3, #0x20
     orr r2, r3 ; 0208815e orrs r2, r2, r3
     strb r2, [r1, #0x2] ; 02088160 strb r2, [r1, #0x2]
-    bl func_02089270 ; 02088162 bl func_02089270
-    bl func_020892fc ; 02088166 bl func_020892fc
+    bl PlSetSlotAttackBits ; 02088162 bl PlSetSlotAttackBits
+    bl PlEnsureSwordObj ; 02088166 bl PlEnsureSwordObj
     b .L_0208838c ; 0208816a b .L_0208838c
     ldrb r2, [r1, #0x1b] ; 0208816c ldrb r2, [r1, #0x1b]
     mov r3, #0x80 ; 0208816e movs r3, #0x80
@@ -3625,8 +3662,8 @@ func_0208815a:
     mov r3, #0x80 ; 020881a4 movs r3, #0x80
     orr r2, r3 ; 020881a6 orrs r2, r2, r3
     strb r2, [r0, #0x9] ; 020881a8 strb r2, [r0, #0x9]
-    bl func_0208964c ; 020881aa bl func_0208964c
-    bl func_020892fc ; 020881ae bl func_020892fc
+    bl PlItemInit ; 020881aa bl PlItemInit
+    bl PlEnsureSwordObj ; 020881ae bl PlEnsureSwordObj
     push {r0} ; 020881b2 push {r0}
     mov r1, r10 ; 020881b4 mov r1, r10
     ldr r0, [r1, #0x28] ; 020881b6 ldr r0, [r1, #0x28]
@@ -3647,7 +3684,7 @@ func_0208815a:
     cmp r2, r3 ; 020881d6 cmp r2, r3
     bne .L_020881e0 ; 020881d8 bne .L_020881e0
     mov r1, #0x11 ; 020881da movs r1, #0x11
-    bl func_0208920c ; 020881dc bl func_0208920c
+    bl PlCreateItemObjOnce ; 020881dc bl PlCreateItemObjOnce
 .L_020881e0:
     pop {r0} ; 020881e0 pop {r0}
     pop {pc} ; 020881e2 pop {pc}
@@ -3660,7 +3697,7 @@ func_0208815a:
     ldrb r2, [r1, #0x4] ; 020881f0 ldrb r2, [r1, #0x4]
     orr r2, r2 ; 020881f2 orrs r2, r2, r2
     beq .L_02088294 ; 020881f4 beq #0x2088294
-    bl func_02089464 ; 020881f6 bl func_02089464
+    bl PlItemAnimate ; 020881f6 bl PlItemAnimate
     ldrb r2, [r0, #0xe] ; 020881fa ldrb r2, [r0, #0xe]
     orr r2, r2 ; 020881fc orrs r2, r2, r2
     beq .L_02088208 ; 020881fe beq #0x2088208
@@ -3675,7 +3712,7 @@ func_0208815a:
     lsl r0, r0, #0 ; 0208820e movs r0, r0
     push {lr} ; 02088210 push {lr}
 .L_02088212:
-    bl func_02089500 ; 02088212 bl func_02089500
+    bl PlIsItemButtonHeld ; 02088212 bl PlIsItemButtonHeld
     beq .L_02088294 ; 02088216 beq #0x2088294
     mov r1, r10 ; 02088218 mov r1, r10
     ldrb r2, [r1, #0x2] ; 0208821a ldrb r2, [r1, #0x2]
@@ -3693,9 +3730,9 @@ func_0208815a:
     strb r3, [r2, r4] ; 02088232 strb r3, [r2, r4]
     mov r2, #0x28 ; 02088234 movs r2, #0x28
     strb r2, [r0, #0x7] ; 02088236 strb r2, [r0, #0x7]
-    bl func_020892b8 ; 02088238 bl func_020892b8
+    bl PlClearSlotMoveLock ; 02088238 bl PlClearSlotMoveLock
     ldr r3, [pc, #0x304] ; 0208823c ldr r3, [pc, #0x304]
-    bl func_02089478 ; 0208823e bl func_02089478
+    bl PlItemSetMotion ; 0208823e bl PlItemSetMotion
     push {r0} ; 02088242 push {r0}
     mov r0, #0x52 ; 02088244 movs r0, #0x52
     mov r1, r10 ; 02088246 mov r1, r10
@@ -3742,7 +3779,7 @@ func_0208815a:
     eor r2, r2 ; 02088296 eors r2, r2, r2
     strb r2, [r1, #0x1b] ; 02088298 strb r2, [r1, #0x1b]
     str r2, [r1, #0x2c] ; 0208829a str r2, [r1, #0x2c]
-    bl func_020891e8 ; 0208829c bl func_020891e8
+    bl PlEndItem ; 0208829c bl PlEndItem
     pop {pc} ; 020882a0 pop {pc}
     lsl r0, r0, #0 ; 020882a2 movs r0, r0
     push {lr} ; 020882a4 push {lr}
@@ -3763,7 +3800,7 @@ func_0208815a:
 .L_020882c4:
     pop {pc} ; 020882c4 pop {pc}
 .L_020882c6:
-    bl func_020892a4 ; 020882c6 bl func_020892a4
+    bl PlSetSlotMoveLock ; 020882c6 bl PlSetSlotMoveLock
     push {r0} ; 020882ca push {r0}
     ldr r0, [r1, #0x28] ; 020882cc ldr r0, [r1, #0x28]
     blx _Z19CheckCubeKaitengiriP9OBJ_WORK_ ; 020882ce blx _Z19CheckCubeKaitengiriP9OBJ_WORK_
@@ -3793,7 +3830,7 @@ func_0208815a:
     strb r2, [r0, #0x4] ; 020882fc strb r2, [r0, #0x4]
     mov r2, #0x6 ; 020882fe movs r2, #0x6
     strb r2, [r0, #0xf] ; 02088300 strb r2, [r0, #0xf]
-    bl func_02089478 ; 02088302 bl func_02089478
+    bl PlItemSetMotion ; 02088302 bl PlItemSetMotion
     mov r1, r10 ; 02088306 mov r1, r10
     ldrb r2, [r1, #0x1b] ; 02088308 ldrb r2, [r1, #0x1b]
     mov r3, #0x40 ; 0208830a movs r3, #0x40
@@ -3809,7 +3846,7 @@ func_0208815a:
     ldrb r2, [r1, #0x4] ; 02088322 ldrb r2, [r1, #0x4]
     orr r2, r2 ; 02088324 orrs r2, r2, r2
     beq .L_02088294 ; 02088326 beq #0x2088294
-    bl func_02089464 ; 02088328 bl func_02089464
+    bl PlItemAnimate ; 02088328 bl PlItemAnimate
     mov r1, r10 ; 0208832c mov r1, r10
     ldrb r2, [r1, #0x1b] ; 0208832e ldrb r2, [r1, #0x1b]
     mov r3, #0x10 ; 02088330 movs r3, #0x10
@@ -3849,7 +3886,7 @@ func_0208815a:
     ldrsb r2, [r1, r3] ; 0208836c ldrsb r2, [r1, r3]
     lsl r2, r2, #0x1 ; 0208836e lsls r2, r2, #0x1
     blo .L_02088388 ; 02088370 blo #0x2088388
-    bl func_020892b8 ; 02088372 bl func_020892b8
+    bl PlClearSlotMoveLock ; 02088372 bl PlClearSlotMoveLock
     ldrb r2, [r0, #0x8] ; 02088376 ldrb r2, [r0, #0x8]
     add r2, #0x1 ; 02088378 adds r2, r2, #0x1
     strb r2, [r0, #0x8] ; 0208837a strb r2, [r0, #0x8]
@@ -3884,7 +3921,7 @@ func_0208815a:
     bne .L_020883b0 ; 020883ac bne #0x20883b0
     b .L_02088294 ; 020883ae b #0x2088294
 .L_020883b0:
-    bl func_02089464 ; 020883b0 bl func_02089464
+    bl PlItemAnimate ; 020883b0 bl PlItemAnimate
     ldrb r2, [r0, #0xe] ; 020883b4 ldrb r2, [r0, #0xe]
     lsr r2, r2, #0x8 ; 020883b6 lsrs r2, r2, #0x8
     blo .L_020883d4 ; 020883b8 blo #0x20883d4
@@ -3925,7 +3962,7 @@ func_0208815a:
     ldrb r2, [r1, #0x1] ; 020883fa ldrb r2, [r1, #0x1]
     orr r2, r2 ; 020883fc orrs r2, r2, r2
     bne .L_02088418 ; 020883fe bne #0x2088418
-    bl func_020891b0 ; 02088400 bl func_020891b0
+    bl PlCanCreateItemObj ; 02088400 bl PlCanCreateItemObj
     beq .L_02088418 ; 02088404 beq #0x2088418
     push {r0} ; 02088406 push {r0}
     mov r1, r10 ; 02088408 mov r1, r10
@@ -3935,9 +3972,9 @@ func_0208815a:
     bl gba_L_02089320 ; 02088412 bl #0x2089320
     bne .L_0208841c ; 02088416 bne #0x208841c
 .L_02088418:
-    bl func_020891ec ; 02088418 bl func_020891ec
+    bl PlEndItemAndReturn ; 02088418 bl PlEndItemAndReturn
 .L_0208841c:
-    bl func_0208964c ; 0208841c bl func_0208964c
+    bl PlItemInit ; 0208841c bl PlItemInit
     pop {pc} ; 02088420 pop {pc}
     lsl r0, r0, #0 ; 02088422 movs r0, r0
     push {lr} ; 02088424 push {lr}
@@ -3972,13 +4009,13 @@ func_0208815a:
     ldrb r2, [r1, #0x4] ; 02088460 ldrb r2, [r1, #0x4]
     lsr r2, r2, #0x4 ; 02088462 lsrs r2, r2, #0x4
     bhs .L_02088472 ; 02088464 bhs #0x2088472
-    bl func_02089464 ; 02088466 bl func_02089464
+    bl PlItemAnimate ; 02088466 bl PlItemAnimate
     ldrb r2, [r0, #0xe] ; 0208846a ldrb r2, [r0, #0xe]
     mov r3, #0x80 ; 0208846c movs r3, #0x80
     tst r2, r3 ; 0208846e tst r2, r3
     beq .L_02088476 ; 02088470 beq #0x2088476
 .L_02088472:
-    bl func_020891e8 ; 02088472 bl func_020891e8
+    bl PlEndItem ; 02088472 bl PlEndItem
 .L_02088476:
     pop {pc} ; 02088476 pop {pc}
     ldr r1, [pc, #0xf0] ; 02088478 ldr r1, [pc, #0xf0]
@@ -3992,7 +4029,7 @@ func_0208815a:
     ldrb r2, [r1, #0x4] ; 02088488 ldrb r2, [r1, #0x4]
     lsr r2, r2, #0x4 ; 0208848a lsrs r2, r2, #0x4
     blo .L_02088492 ; 0208848c blo #0x2088492
-    bl func_020891ec ; 0208848e bl func_020891ec
+    bl PlEndItemAndReturn ; 0208848e bl PlEndItemAndReturn
 .L_02088492:
     push {r0} ; 02088492 push {r0}
     ldr r0, [r1, #0x28] ; 02088494 ldr r0, [r1, #0x28]
@@ -4003,7 +4040,7 @@ func_0208815a:
     mov r3, #0x21 ; 020884a0 movs r3, #0x21
     strb r2, [r1, r3] ; 020884a2 strb r2, [r1, r3]
     bl gba_L_02089310 ; 020884a4 bl #0x2089310
-    bl func_0208964c ; 020884a8 bl func_0208964c
+    bl PlItemInit ; 020884a8 bl PlItemInit
     pop {pc} ; 020884ac pop {pc}
     lsl r0, r0, #0 ; 020884ae movs r0, r0
     push {lr} ; 020884b0 push {lr}
@@ -4018,7 +4055,7 @@ func_0208815a:
     ldrb r2, [r1, #0x4] ; 020884c2 ldrb r2, [r1, #0x4]
     lsr r2, r2, #0x4 ; 020884c4 lsrs r2, r2, #0x4
     bhs .L_020884e2 ; 020884c6 bhs #0x20884e2
-    bl func_02089464 ; 020884c8 bl func_02089464
+    bl PlItemAnimate ; 020884c8 bl PlItemAnimate
     ldrb r2, [r0, #0xe] ; 020884cc ldrb r2, [r0, #0xe]
     mov r3, #0x80 ; 020884ce movs r3, #0x80
     tst r2, r3 ; 020884d0 tst r2, r3
@@ -4027,19 +4064,19 @@ func_0208815a:
     strb r2, [r0, #0x4] ; 020884d6 strb r2, [r0, #0x4]
     eor r2, r2 ; 020884d8 eors r2, r2, r2
     strb r2, [r0, #0xf] ; 020884da strb r2, [r0, #0xf]
-    bl func_020892b8 ; 020884dc bl func_020892b8
+    bl PlClearSlotMoveLock ; 020884dc bl PlClearSlotMoveLock
 .L_020884e0:
     pop {pc} ; 020884e0 pop {pc}
 .L_020884e2:
     mov r2, #0x0 ; 020884e2 movs r2, #0x0
     mov r3, #0x21 ; 020884e4 movs r3, #0x21
     strb r2, [r1, r3] ; 020884e6 strb r2, [r1, r3]
-    bl func_020891e8 ; 020884e8 bl func_020891e8
+    bl PlEndItem ; 020884e8 bl PlEndItem
     pop {pc} ; 020884ec pop {pc}
     lsl r0, r0, #0 ; 020884ee movs r0, r0
     push {lr} ; 020884f0 push {lr}
     mov r1, r10 ; 020884f2 mov r1, r10
-    bl func_02089500 ; 020884f4 bl func_02089500
+    bl PlIsItemButtonHeld ; 020884f4 bl PlIsItemButtonHeld
     beq .L_0208850a ; 020884f8 beq #0x208850a
     ldrb r2, [r1, #0x4] ; 020884fa ldrb r2, [r1, #0x4]
     lsr r2, r2, #0x4 ; 020884fc lsrs r2, r2, #0x4
@@ -4053,9 +4090,9 @@ func_0208815a:
     mov r2, #0x0 ; 0208850a movs r2, #0x0
     mov r3, #0x21 ; 0208850c movs r3, #0x21
     strb r2, [r1, r3] ; 0208850e strb r2, [r1, r3]
-    bl func_020892a4 ; 02088510 bl func_020892a4
+    bl PlSetSlotMoveLock ; 02088510 bl PlSetSlotMoveLock
     ldr r3, [pc, #0x48] ; 02088514 ldr r3, [pc, #0x48]
-    bl func_02089478 ; 02088516 bl func_02089478
+    bl PlItemSetMotion ; 02088516 bl PlItemSetMotion
     mov r2, #0x1 ; 0208851a movs r2, #0x1
     strb r2, [r0, #0xf] ; 0208851c strb r2, [r0, #0xf]
     mov r2, #0x3 ; 0208851e movs r2, #0x3
@@ -4063,11 +4100,13 @@ func_0208815a:
     pop {pc} ; 02088522 pop {pc}
     push {lr} ; 02088524 push {lr}
     bl gba_L_02089320 ; 02088526 bl #0x2089320
-    bl func_020891e8 ; 0208852a bl func_020891e8
+    bl PlEndItem ; 0208852a bl PlEndItem
     pop {pc} ; 0208852e pop {pc}
-    .global func_02088530
-    .type func_02088530, @function
-func_02088530:
+; Runs the routine of one active item slot: r0 = slot record (0x1c bytes), r1 = slot index (to r9), table
+; 0x02118a28[slot[1] = item id]; only caller is the slot loop of PlUpdateItems.
+    .global PlItemDispatch
+    .type PlItemDispatch, @function
+PlItemDispatch:
     mov r9, r1 ; 02088530 mov r9, r1
     ldr r1, [pc, #0x3c] ; 02088532 ldr r1, [pc, #0x3c]
     ldrb r2, [r0, #0x1] ; 02088534 ldrb r2, [r0, #0x1]
@@ -4145,7 +4184,7 @@ func_020885a0:
 func_020885a8:
     mov r3, #0x1 ; 020885a8 movs r3, #0x1
     str r3, [r2, #0x68] ; 020885aa str r3, [r2, #0x68]
-    bl func_020891e8 ; 020885ac bl func_020891e8
+    bl PlEndItem ; 020885ac bl PlEndItem
     pop {pc} ; 020885b0 pop {pc}
     .size func_020885a8, . - func_020885a8
     .byte 0x02 ; 020885b2
@@ -4241,7 +4280,7 @@ func_02088644:
     .global func_02088660
     .type func_02088660, @function
 func_02088660:
-    b func_0208883c ; 02088660 b func_0208883c
+    b PlStartLift ; 02088660 b PlStartLift
     .size func_02088660, . - func_02088660
     .byte 0x81 ; 02088662
     .byte 0x61 ; 02088663
@@ -4264,18 +4303,18 @@ func_0208867e:
     eor r2, r2 ; 0208867e eors r2, r2, r2
     strb r2, [r0, #0x7] ; 02088680 strb r2, [r0, #0x7]
     b .L_02088846 ; 02088682 b .L_02088846
-    bl func_020894b4 ; 02088684 bl func_020894b4
+    bl PlCheckFacingWall ; 02088684 bl PlCheckFacingWall
     bne .L_020886be ; 02088688 bne .L_020886be
     push {r0} ; 0208868a push {r0}
     mov r1, r10 ; 0208868c mov r1, r10
     ldr r0, [r1, #0x28] ; 0208868e ldr r0, [r1, #0x28]
-    bl func_0208a054 ; 02088690 bl func_0208a054
+    bl PlGetFrontColl ; 02088690 bl PlGetFrontColl
     pop {r0} ; 02088694 pop {r0}
     cmp r1, #0x18 ; 02088696 cmp r1, #0x18
     beq .L_020886be ; 02088698 beq .L_020886be
     push {r0} ; 0208869a push {r0}
     mov r0, r10 ; 0208869c mov r0, r10
-    bl func_020886fc ; 0208869e bl func_020886fc
+    bl PlIsPushingBlock ; 0208869e bl PlIsPushingBlock
     cmp r0, #0x1 ; 020886a2 cmp r0, #0x1
     pop {r0} ; 020886a4 pop {r0}
     beq .L_020886be ; 020886a6 beq .L_020886be
@@ -4284,9 +4323,9 @@ func_0208867e:
     str r1, [r0, #0x18] ; 020886ac str r1, [r0, #0x18]
     mov r1, r10 ; 020886ae mov r1, r10
     strb r2, [r1, #0x5] ; 020886b0 strb r2, [r1, #0x5]
-    bl func_0208964c ; 020886b2 bl func_0208964c
+    bl PlItemInit ; 020886b2 bl PlItemInit
     mov r2, #0x62 ; 020886b6 movs r2, #0x62
-    bl func_02085648 ; 020886b8 bl func_02085648
+    bl EnqueueSFXKeepEntity ; 020886b8 bl EnqueueSFXKeepEntity
     pop {pc} ; 020886bc pop {pc}
 .L_020886be:
     mov r1, r10 ; 020886be mov r1, r10
@@ -4302,7 +4341,7 @@ func_0208867e:
     and r2, r3 ; 020886d2 ands r2, r2, r3
     beq .L_020886fa ; 020886d4 beq .L_020886fa
     ldr r3, .L_02088764 ; 020886d6 ldr r3, .L_02088764
-    bl func_02089478 ; 020886d8 bl func_02089478
+    bl PlItemSetMotion ; 020886d8 bl PlItemSetMotion
     mov r3, #0x4 ; 020886dc movs r3, #0x4
     strb r3, [r0, #0xf] ; 020886de strb r3, [r0, #0xf]
     mov r2, #0x80 ; 020886e0 movs r2, #0x80
@@ -4311,15 +4350,17 @@ func_0208867e:
     strb r2, [r0, #0x9] ; 020886e6 strb r2, [r0, #0x9]
     mov r2, #0x14 ; 020886e8 movs r2, #0x14
     strb r2, [r0, #0x7] ; 020886ea strb r2, [r0, #0x7]
-    bl func_020892a4 ; 020886ec bl func_020892a4
-    bl func_020892d0 ; 020886f0 bl func_020892d0
+    bl PlSetSlotMoveLock ; 020886ec bl PlSetSlotMoveLock
+    bl PlSetSlotFacingLock ; 020886f0 bl PlSetSlotFacingLock
     mov r2, #0x8e ; 020886f4 movs r2, #0x8e
-    bl func_02085648 ; 020886f6 bl func_02085648
+    bl EnqueueSFXKeepEntity ; 020886f6 bl EnqueueSFXKeepEntity
 .L_020886fa:
     pop {pc} ; 020886fa pop {pc}
-    .global func_020886fc
-    .type func_020886fc, @function
-func_020886fc:
+; 1 when inputDirection == direction == animationState*4 and the act tile ahead (offsets data_02118ad0) is
+; 0x3a/0x3d/0x4009, the block/device cases of FrontCheck; used before and during gripping.
+    .global PlIsPushingBlock
+    .type PlIsPushingBlock, @function
+PlIsPushingBlock:
     push {lr} ; 020886fc push {lr}
     add r1, r0, #0x0 ; 020886fe adds r1, r0, #0x0
     ldr r0, [r1, #0x28] ; 02088700 ldr r0, [r1, #0x28]
@@ -4363,8 +4404,8 @@ func_020886fc:
     lsl r0, r0, #0 ; 0208874a movs r0, r0
 .L_0208874c:
     mov r1, r10 ; 0208874c mov r1, r10
-    bl func_0208998c ; 0208874e bl func_0208998c
-    bl func_020891e8 ; 02088752 bl func_020891e8
+    bl PlClearHeldObjectCore ; 0208874e bl PlClearHeldObjectCore
+    bl PlEndItem ; 02088752 bl PlEndItem
     pop {pc} ; 02088756 pop {pc}
     stmia r5!, {r2, r4} ; 02088758 stm r5!, {r2, r4}
     lsl r2, r2, #0x8 ; 0208875a lsls r2, r2, #0x8
@@ -4439,9 +4480,12 @@ func_020887b8:
     .word 0x00006981 ; 02088838
 
     .thumb
-    .global func_0208883c
-    .type func_0208883c, @function
-func_0208883c:
+; Begins lifting r1 (0 = something taken from the map): object action 2, motion 0x22c, heldObject = 3, SFX 0xb,
+; creates the kind 8 id 5 (Throw) carrier; shared part of the grab routines, also entered by a plain branch.
+; (Provisional name.)
+    .global PlStartLift
+    .type PlStartLift, @function
+PlStartLift:
     orr r1, r1 ; 0208883c orrs r1, r1, r1
     beq .L_0208884e ; 0208883e beq .L_0208884e
     ldrb r2, [r1, #0x1a] ; 02088840 ldrb r2, [r1, #0x1a]
@@ -4462,9 +4506,9 @@ func_0208883c:
     strb r2, [r1, #0xb] ; 0208885a strb r2, [r1, #0xb]
 .L_0208885c:
     ldr r3, .L_02088a98 ; 0208885c ldr r3, .L_02088a98
-    bl func_02089478 ; 0208885e bl func_02089478
-    bl func_020892a4 ; 02088862 bl func_020892a4
-    bl func_020892d0 ; 02088866 bl func_020892d0
+    bl PlItemSetMotion ; 0208885e bl PlItemSetMotion
+    bl PlSetSlotMoveLock ; 02088862 bl PlSetSlotMoveLock
+    bl PlSetSlotFacingLock ; 02088866 bl PlSetSlotFacingLock
     mov r1, r10 ; 0208886a mov r1, r10
     mov r2, #0x3 ; 0208886c movs r2, #0x3
     strb r2, [r1, #0x5] ; 0208886e strb r2, [r1, #0x5]
@@ -4520,7 +4564,7 @@ func_0208883c:
     pop {pc} ; 020888d2 pop {pc}
     push {lr} ; 020888d4 push {lr}
     bl .L_02088574 ; 020888d6 bl #0x2088574
-    bl func_02089464 ; 020888da bl func_02089464
+    bl PlItemAnimate ; 020888da bl PlItemAnimate
     ldrb r1, [r0, #0xe] ; 020888de ldrb r1, [r0, #0xe]
     mov r2, #0x80 ; 020888e0 movs r2, #0x80
     tst r2, r1 ; 020888e2 tst r2, r1
@@ -4543,8 +4587,8 @@ func_0208883c:
     strb r1, [r0, #0x4] ; 02088902 strb r1, [r0, #0x4]
     eor r1, r1 ; 02088904 eors r1, r1, r1
     strb r1, [r0, #0xf] ; 02088906 strb r1, [r0, #0xf]
-    bl func_020892e4 ; 02088908 bl func_020892e4
-    bl func_020892b8 ; 0208890c bl func_020892b8
+    bl PlClearSlotFacingLock ; 02088908 bl PlClearSlotFacingLock
+    bl PlClearSlotMoveLock ; 0208890c bl PlClearSlotMoveLock
     pop {pc} ; 02088910 pop {pc}
     lsl r0, r0, #0 ; 02088912 movs r0, r0
     push {lr} ; 02088914 push {lr}
@@ -4602,9 +4646,9 @@ func_0208883c:
     mov r2, #0xf ; 0208897c movs r2, #0xf
     strb r2, [r0, #0xf] ; 0208897e strb r2, [r0, #0xf]
     ldr r3, [pc, #0x120] ; 02088980 ldr r3, [pc, #0x120]
-    bl func_02089478 ; 02088982 bl func_02089478
-    bl func_020892a4 ; 02088986 bl func_020892a4
-    bl func_020892d0 ; 0208898a bl func_020892d0
+    bl PlItemSetMotion ; 02088982 bl PlItemSetMotion
+    bl PlSetSlotMoveLock ; 02088986 bl PlSetSlotMoveLock
+    bl PlSetSlotFacingLock ; 0208898a bl PlSetSlotFacingLock
 .L_0208898e:
     pop {pc} ; 0208898e pop {pc}
     push {lr} ; 02088990 push {lr}
@@ -4613,7 +4657,7 @@ func_0208883c:
     ldrsb r2, [r0, r2] ; 02088998 ldrsb r2, [r0, r2]
     lsl r2, r2, #0x1 ; 0208899a lsls r2, r2, #0x1
     bhs .L_020889a4 ; 0208899c bhs #0x20889a4
-    bl func_02089464 ; 0208899e bl func_02089464
+    bl PlItemAnimate ; 0208899e bl PlItemAnimate
     pop {pc} ; 020889a2 pop {pc}
 .L_020889a4:
     bl .L_02088580 ; 020889a4 bl #0x2088580
@@ -4698,19 +4742,19 @@ func_0208883c:
 .L_02088a3e:
     mov r1, #0x1 ; 02088a3e movs r1, #0x1
     strb r1, [r0, #0x4] ; 02088a40 strb r1, [r0, #0x4]
-    bl func_0208981c ; 02088a42 bl func_0208981c
+    bl PlCheckJumpToUpperFloor ; 02088a42 bl PlCheckJumpToUpperFloor
     ldr r2, [pc, #0x6c] ; 02088a46 ldr r2, [pc, #0x6c]
-    bl func_02085648 ; 02088a48 bl func_02085648
+    bl EnqueueSFXKeepEntity ; 02088a48 bl EnqueueSFXKeepEntity
     pop {pc} ; 02088a4c pop {pc}
 .L_02088a4e:
-    bl func_020891e8 ; 02088a4e bl func_020891e8
+    bl PlEndItem ; 02088a4e bl PlEndItem
     pop {pc} ; 02088a52 pop {pc}
 .L_02088a54:
     ldrb r2, [r1, #0x2] ; 02088a54 ldrb r2, [r1, #0x2]
     mov r3, #0x38 ; 02088a56 movs r3, #0x38
     tst r2, r3 ; 02088a58 tst r2, r3
     bne .L_02088a4e ; 02088a5a bne #0x2088a4e
-    bl func_02089500 ; 02088a5c bl func_02089500
+    bl PlIsItemButtonHeld ; 02088a5c bl PlIsItemButtonHeld
     beq .L_02088a4e ; 02088a60 beq #0x2088a4e
     mov r1, r10 ; 02088a62 mov r1, r10
     ldr r2, [r1, #0x28] ; 02088a64 ldr r2, [r1, #0x28]
@@ -4726,7 +4770,7 @@ func_0208883c:
     ldr r3, [pc, #0x40] ; 02088a78 ldr r3, [pc, #0x40]
     strh r3, [r1, #0x8] ; 02088a7a strh r3, [r1, #0x8]
     ldr r2, [pc, #0x40] ; 02088a7c ldr r2, [pc, #0x40]
-    bl func_02085648 ; 02088a7e bl func_02085648
+    bl EnqueueSFXKeepEntity ; 02088a7e bl EnqueueSFXKeepEntity
     b .L_02088a4e ; 02088a82 b #0x2088a4e
 .L_02088a84:
     pop {pc} ; 02088a84 pop {pc}
@@ -4741,7 +4785,7 @@ func_0208883c:
     lsl r0, r0, #0 ; 02088a96 movs r0, r0
 .L_02088a98:
     .word 0x22c ; 02088a98
-    .size func_0208883c, . - func_0208883c
+    .size PlStartLift, . - PlStartLift
     .word keysPressed ; 02088a9c
     .word 0x00000803 ; 02088aa0
     .word 0x00000238 ; 02088aa4
@@ -4754,9 +4798,11 @@ func_0208883c:
     .word 0x00000078 ; 02088ac0
 
     .thumb
-    .global func_02088ac4
-    .type func_02088ac4, @function
-func_02088ac4:
+; data_02118af0[0], item 7: reuses/creates item object 7 (Entity_RunAction = magneInit/magneMove), starts the item,
+; sets magnetFlags bit 0.
+    .global PlMagnetGlove_Init
+    .type PlMagnetGlove_Init, @function
+PlMagnetGlove_Init:
     push {lr} ; 02088ac4 push {lr}
     mov r1, r10 ; 02088ac6 mov r1, r10
     ldr r2, [r1, #0x28] ; 02088ac8 ldr r2, [r1, #0x28]
@@ -4768,8 +4814,8 @@ func_02088ac4:
     mov r3, #0x80 ; 02088ad4 movs r3, #0x80
     tst r2, r3 ; 02088ad6 tst r2, r3
     bne .L_02088aee ; 02088ad8 bne .L_02088aee
-    bl func_02089314 ; 02088ada bl func_02089314
-    bl func_0208964c ; 02088ade bl func_0208964c
+    bl PlSetWeaponObj ; 02088ada bl PlSetWeaponObj
+    bl PlItemInit ; 02088ade bl PlItemInit
     mov r1, r10 ; 02088ae2 mov r1, r10
     ldrb r3, [r1, #0xf] ; 02088ae4 ldrb r3, [r1, #0xf]
     mov r2, #0x1 ; 02088ae6 movs r2, #0x1
@@ -4777,18 +4823,20 @@ func_02088ac4:
     strb r2, [r1, #0xf] ; 02088aea strb r2, [r1, #0xf]
     pop {pc} ; 02088aec pop {pc}
 .L_02088aee:
-    bl func_020891e8 ; 02088aee bl func_020891e8
+    bl PlEndItem ; 02088aee bl PlEndItem
     pop {pc} ; 02088af2 pop {pc}
-    .size func_02088ac4, . - func_02088ac4
+    .size PlMagnetGlove_Init, . - PlMagnetGlove_Init
 
     .thumb
-    .global func_02088af4
-    .type func_02088af4, @function
-func_02088af4:
+; data_02118af0[1], item 7: while the button is held searches for tile 0x10f ahead, sets magnetFlags 0x40 (being
+; pulled) and pulls/pushes other players by the polarity bit.
+    .global PlMagnetGlove_Main
+    .type PlMagnetGlove_Main, @function
+PlMagnetGlove_Main:
     push {lr} ; 02088af4 push {lr}
     push {r0, r4} ; 02088af6 push {r0, r4}
-    bl func_02089464 ; 02088af8 bl func_02089464
-    bl func_02089500 ; 02088afc bl func_02089500
+    bl PlItemAnimate ; 02088af8 bl PlItemAnimate
+    bl PlIsItemButtonHeld ; 02088afc bl PlIsItemButtonHeld
     beq .L_02088b2c ; 02088b00 beq .L_02088b2c
     mov r1, r10 ; 02088b02 mov r1, r10
     ldrb r2, [r1, #0xf] ; 02088b04 ldrb r2, [r1, #0xf]
@@ -4800,7 +4848,7 @@ func_02088af4:
     beq .L_02088b1a ; 02088b10 beq .L_02088b1a
     eor r2, r2 ; 02088b12 eors r2, r2, r2
     strb r2, [r0, #0xf] ; 02088b14 strb r2, [r0, #0xf]
-    bl func_020892b8 ; 02088b16 bl func_020892b8
+    bl PlClearSlotMoveLock ; 02088b16 bl PlClearSlotMoveLock
 .L_02088b1a:
     mov r1, r10 ; 02088b1a mov r1, r10
     mov r2, #0x1 ; 02088b1c movs r2, #0x1
@@ -4824,12 +4872,12 @@ func_02088af4:
     and r2, r3 ; 02088b3c ands r2, r2, r3
     eor r2, r3 ; 02088b3e eors r2, r2, r3
     strb r2, [r1, #0xf] ; 02088b40 strb r2, [r1, #0xf]
-    bl func_020891e8 ; 02088b42 bl func_020891e8
+    bl PlEndItem ; 02088b42 bl PlEndItem
     b .L_02088c08 ; 02088b46 b .L_02088c08
 .L_02088b48:
     mov r0, r10 ; 02088b48 mov r0, r10
     ldr r0, [r0, #0x28] ; 02088b4a ldr r0, [r0, #0x28]
-    bl func_02085adc ; 02088b4c bl func_02085adc
+    bl GetEntityCellAndFacing ; 02088b4c bl GetEntityCellAndFacing
     mov r4, #0x10 ; 02088b50 movs r4, #0x10
 .L_02088b52:
     ldr r3, .L_02088e6c ; 02088b52 ldr r3, .L_02088e6c
@@ -4850,7 +4898,7 @@ func_02088af4:
     beq .L_02088bae ; 02088b70 beq .L_02088bae
     mov r1, #0x2a ; 02088b72 movs r1, #0x2a
     ldrb r1, [r0, r1] ; 02088b74 ldrb r1, [r0, r1]
-    bl func_02085b00 ; 02088b76 bl func_02085b00
+    bl GetCellKindAhead ; 02088b76 bl GetCellKindAhead
     b .L_02088b52 ; 02088b7a b .L_02088b52
 .L_02088b7c:
     mov r1, r10 ; 02088b7c mov r1, r10
@@ -4874,7 +4922,7 @@ func_02088af4:
     push {r7} ; 02088b9e push {r7}
     mov r7, r10 ; 02088ba0 mov r7, r10
     push {r7} ; 02088ba2 push {r7}
-    bl func_0208aa04 ; 02088ba4 bl func_0208aa04
+    bl PlWalkMove ; 02088ba4 bl PlWalkMove
     pop {r7} ; 02088ba8 pop {r7}
     mov r10, r7 ; 02088baa mov r10, r7
     pop {r7} ; 02088bac pop {r7}
@@ -4890,7 +4938,7 @@ func_02088af4:
     add r4, #0x1 ; 02088bbe adds r4, r4, #0x1
     ldrb r2, [r3, r4] ; 02088bc0 ldrb r2, [r3, r4]
     push {r1, r2} ; 02088bc2 push {r1, r2}
-    bl func_02089688 ; 02088bc4 bl func_02089688
+    bl PlFindPlayerInFront ; 02088bc4 bl PlFindPlayerInFront
     beq .L_02088bcc ; 02088bc8 beq .L_02088bcc
     add r4, r1, #0x0 ; 02088bca adds r4, r1, #0x0
 .L_02088bcc:
@@ -4899,7 +4947,7 @@ func_02088af4:
 .L_02088bd0:
     push {r1, r2, r3} ; 02088bd0 push {r1, r2, r3}
     ldrb r2, [r4, #0xa] ; 02088bd2 ldrb r2, [r4, #0xa]
-    bl func_0208a42e ; 02088bd4 bl func_0208a42e
+    bl PlGetWorkByNo ; 02088bd4 bl PlGetWorkByNo
     ldrb r2, [r1, #0xf] ; 02088bd8 ldrb r2, [r1, #0xf]
     mov r3, #0x10 ; 02088bda movs r3, #0x10
     tst r2, r3 ; 02088bdc tst r2, r3
@@ -4919,7 +4967,7 @@ func_02088af4:
     sub r3, #0x1 ; 02088bf6 subs r3, r3, #0x1
     bmi .L_02088c08 ; 02088bf8 bmi .L_02088c08
     push {r1, r2} ; 02088bfa push {r1, r2}
-    bl func_0208968c ; 02088bfc bl func_0208968c
+    bl PlFindNextPlayerInFront ; 02088bfc bl PlFindNextPlayerInFront
     push {r1} ; 02088c00 push {r1}
     pop {r4} ; 02088c02 pop {r4}
     pop {r1, r2} ; 02088c04 pop {r1, r2}
@@ -4977,15 +5025,15 @@ func_02088af4:
     bne .L_02088cb4 ; 02088c68 bne #0x2088cb4
     mov r2, #0x1 ; 02088c6a movs r2, #0x1
     strb r2, [r1, #0x1e] ; 02088c6c strb r2, [r1, #0x1e]
-    bl func_0208964c ; 02088c6e bl func_0208964c
+    bl PlItemInit ; 02088c6e bl PlItemInit
     mov r2, #0x10 ; 02088c72 movs r2, #0x10
     strb r2, [r0, #0x7] ; 02088c74 strb r2, [r0, #0x7]
     b .L_02088c78 ; 02088c76 b #0x2088c78
 .L_02088c78:
-    bl func_02089500 ; 02088c78 bl func_02089500
+    bl PlIsItemButtonHeld ; 02088c78 bl PlIsItemButtonHeld
     beq .L_02088cb4 ; 02088c7c beq #0x2088cb4
-    bl func_02089464 ; 02088c7e bl func_02089464
-    bl func_02089464 ; 02088c82 bl func_02089464
+    bl PlItemAnimate ; 02088c7e bl PlItemAnimate
+    bl PlItemAnimate ; 02088c82 bl PlItemAnimate
     mov r1, r10 ; 02088c86 mov r1, r10
     ldrb r2, [r1, #0x1e] ; 02088c88 ldrb r2, [r1, #0x1e]
     orr r2, r2 ; 02088c8a orrs r2, r2, r2
@@ -4998,12 +5046,12 @@ func_02088af4:
     strb r3, [r1, #0x1e] ; 02088c98 strb r3, [r1, #0x1e]
     mov r2, #0xff ; 02088c9a movs r2, #0xff
     strb r2, [r1, #0xe] ; 02088c9c strb r2, [r1, #0xe]
-    bl func_020892b8 ; 02088c9e bl func_020892b8
+    bl PlClearSlotMoveLock ; 02088c9e bl PlClearSlotMoveLock
     ldrb r2, [r0, #0x4] ; 02088ca2 ldrb r2, [r0, #0x4]
     add r2, #0x1 ; 02088ca4 adds r2, r2, #0x1
     strb r2, [r0, #0x4] ; 02088ca6 strb r2, [r0, #0x4]
     ldr r3, [pc, #0x1dc] ; 02088ca8 ldr r3, [pc, #0x1dc]
-    bl func_02089478 ; 02088caa bl func_02089478
+    bl PlItemSetMotion ; 02088caa bl PlItemSetMotion
     bl gba_L_02089320 ; 02088cae bl #0x2089320
 .L_02088cb2:
     pop {pc} ; 02088cb2 pop {pc}
@@ -5012,10 +5060,10 @@ func_02088af4:
     eor r2, r2 ; 02088cb6 eors r2, r2, r2
     strb r2, [r1, #0x1e] ; 02088cb8 strb r2, [r1, #0x1e]
     strb r2, [r1, #0xe] ; 02088cba strb r2, [r1, #0xe]
-    bl func_020891e8 ; 02088cbc bl func_020891e8
+    bl PlEndItem ; 02088cbc bl PlEndItem
     pop {pc} ; 02088cc0 pop {pc}
     lsl r0, r0, #0 ; 02088cc2 movs r0, r0
-    bl func_02089500 ; 02088cc4 bl func_02089500
+    bl PlIsItemButtonHeld ; 02088cc4 bl PlIsItemButtonHeld
     beq .L_02088cb4 ; 02088cc8 beq #0x2088cb4
     mov r1, r10 ; 02088cca mov r1, r10
     ldrb r2, [r1, #0x1e] ; 02088ccc ldrb r2, [r1, #0x1e]
@@ -5131,19 +5179,19 @@ func_02088af4:
     ldr r0, [r1, #0x28] ; 02088d9e ldr r0, [r1, #0x28]
     blx JoyCdirSet ; 02088da0 blx JoyCdirSet
     pop {r0} ; 02088da4 pop {r0}
-    bl func_0208964c ; 02088da6 bl func_0208964c
-    bl func_02089314 ; 02088daa bl func_02089314
+    bl PlItemInit ; 02088da6 bl PlItemInit
+    bl PlSetWeaponObj ; 02088daa bl PlSetWeaponObj
     mov r2, #0x63 ; 02088dae movs r2, #0x63
-    bl func_02085648 ; 02088db0 bl func_02085648
+    bl EnqueueSFXKeepEntity ; 02088db0 bl EnqueueSFXKeepEntity
     pop {pc} ; 02088db4 pop {pc}
     lsl r0, r0, #0 ; 02088db6 movs r0, r0
     push {lr} ; 02088db8 push {lr}
-    bl func_02089500 ; 02088dba bl func_02089500
+    bl PlIsItemButtonHeld ; 02088dba bl PlIsItemButtonHeld
     beq .L_02088df6 ; 02088dbe beq #0x2088df6
     mov r1, r10 ; 02088dc0 mov r1, r10
     mov r3, #0x1 ; 02088dc2 movs r3, #0x1
     strb r3, [r1, #0x3] ; 02088dc4 strb r3, [r1, #0x3]
-    bl func_02089464 ; 02088dc6 bl func_02089464
+    bl PlItemAnimate ; 02088dc6 bl PlItemAnimate
     ldrb r2, [r0, #0xe] ; 02088dca ldrb r2, [r0, #0xe]
     orr r2, r2 ; 02088dcc orrs r2, r2, r2
     beq .L_02088ddc ; 02088dce beq #0x2088ddc
@@ -5151,7 +5199,7 @@ func_02088af4:
     strb r2, [r0, #0x4] ; 02088dd2 strb r2, [r0, #0x4]
     eor r2, r2 ; 02088dd4 eors r2, r2, r2
     strb r2, [r0, #0xf] ; 02088dd6 strb r2, [r0, #0xf]
-    bl func_020892b8 ; 02088dd8 bl func_020892b8
+    bl PlClearSlotMoveLock ; 02088dd8 bl PlClearSlotMoveLock
 .L_02088ddc:
     pop {pc} ; 02088ddc pop {pc}
     lsl r0, r0, #0 ; 02088dde movs r0, r0
@@ -5160,15 +5208,15 @@ func_02088af4:
     mov r3, #0x1 ; 02088de4 movs r3, #0x1
     strb r3, [r1, #0x3] ; 02088de6 strb r3, [r1, #0x3]
     ldr r2, [r1, #0x2c] ; 02088de8 ldr r2, [r1, #0x2c]
-    bl func_02089500 ; 02088dea bl func_02089500
+    bl PlIsItemButtonHeld ; 02088dea bl PlIsItemButtonHeld
     beq .L_02088df6 ; 02088dee beq #0x2088df6
-    bl func_02089464 ; 02088df0 bl func_02089464
+    bl PlItemAnimate ; 02088df0 bl PlItemAnimate
     pop {pc} ; 02088df4 pop {pc}
 .L_02088df6:
     mov r1, r10 ; 02088df6 mov r1, r10
     eor r2, r2 ; 02088df8 eors r2, r2, r2
     strb r2, [r1, #0x3] ; 02088dfa strb r2, [r1, #0x3]
-    bl func_020891e8 ; 02088dfc bl func_020891e8
+    bl PlEndItem ; 02088dfc bl PlEndItem
     pop {pc} ; 02088e00 pop {pc}
     lsl r0, r0, #0 ; 02088e02 movs r0, r0
     push {lr} ; 02088e04 push {lr}
@@ -5204,7 +5252,7 @@ func_02088af4:
     ldr r0, [r1, #0x28] ; 02088e42 ldr r0, [r1, #0x28]
     eor r2, r2 ; 02088e44 eors r2, r2, r2
     strb r2, [r0, #0x18] ; 02088e46 strb r2, [r0, #0x18]
-    bl func_020893a0 ; 02088e48 bl func_020893a0
+    bl PlCancelItemsCore ; 02088e48 bl PlCancelItemsCore
     pop {r0} ; 02088e4c pop {r0}
     ldrh r2, [r1, #0x36] ; 02088e4e ldrh r2, [r1, #0x36]
     mov r3, #0x81 ; 02088e50 movs r3, #0x81
@@ -5219,7 +5267,7 @@ func_02088af4:
     str r2, [r1, #0x48] ; 02088e62 str r2, [r1, #0x48]
     pop {pc} ; 02088e64 pop {pc}
 .L_02088e66:
-    bl func_020891e8 ; 02088e66 bl func_020891e8
+    bl PlEndItem ; 02088e66 bl PlEndItem
     pop {pc} ; 02088e6a pop {pc}
 .L_02088e6c:
     .word 0x10f ; 02088e6c
@@ -5229,7 +5277,7 @@ func_02088af4:
     .word 0x400 ; 02088e74
 .L_02088e78:
     .word data_02118b10 ; 02088e78
-    .size func_02088af4, . - func_02088af4
+    .size PlMagnetGlove_Main, . - PlMagnetGlove_Main
     .word data_02118af0 ; 02088e7c
     .word data_02118b04 ; 02088e80
     .word 0x00001000 ; 02088e84
@@ -5288,7 +5336,7 @@ func_02088e90:
     orr r3, r4 ; 02088eee orrs r3, r3, r4
     strb r3, [r1, r2] ; 02088ef0 strb r3, [r1, r2]
 .L_02088ef2:
-    bl func_020891e8 ; 02088ef2 bl func_020891e8
+    bl PlEndItem ; 02088ef2 bl PlEndItem
 .L_02088ef6:
     pop {pc} ; 02088ef6 pop {pc}
 .L_02088ef8:
@@ -5332,9 +5380,11 @@ func_02088f0e:
     .word 0x0000d042 ; 02088f5c
 
     .thumb
-    .global func_02088f60
-    .type func_02088f60, @function
-func_02088f60:
+; data_02118b40[1] (slot choice by item priority class): returns in r1 slot 1 of data_02118b30[type] if free (byte 9
+; == 0), else slot 2; Z set when free.
+    .global PlFindItemSlot12
+    .type PlFindItemSlot12, @function
+PlFindItemSlot12:
     mov r4, #0x2 ; 02088f60 movs r4, #0x2
     mov r9, r4 ; 02088f62 mov r9, r4
     mov r1, r10 ; 02088f64 mov r1, r10
@@ -5381,7 +5431,7 @@ func_02088f60:
     push {lr} ; 02088fb6 push {lr}
     push {r0, r2, r3} ; 02088fb8 push {r0, r2, r3}
     add r0, r1, #0x0 ; 02088fba adds r0, r1, #0x0
-    bl func_020891e8 ; 02088fbc bl func_020891e8
+    bl PlEndItem ; 02088fbc bl PlEndItem
     add r1, r0, #0x0 ; 02088fc0 adds r1, r0, #0x0
     eor r4, r4 ; 02088fc2 eors r4, r4, r4
     mov r0, r10 ; 02088fc4 mov r0, r10
@@ -5406,9 +5456,11 @@ func_02088f60:
     push {lr} ; 02088fe6 push {lr}
     pop {pc} ; 02088fe8 pop {pc}
     lsl r0, r0, #0 ; 02088fea movs r0, r0
-    .global func_02088fec
-    .type func_02088fec, @function
-func_02088fec:
+; Start check of item 5 (lift/grab, A button): skips the key test when entity byte 0x71 asks for a pick-up and
+; heldObject is 0, else continues into PlTryStartItem.
+    .global PlTryStartLiftItem
+    .type PlTryStartLiftItem, @function
+PlTryStartLiftItem:
     push {r1, r2, r3} ; 02088fec push {r1, r2, r3}
     mov r2, r10 ; 02088fee mov r2, r10
     ldr r2, [r2, #0x28] ; 02088ff0 ldr r2, [r2, #0x28]
@@ -5426,9 +5478,11 @@ func_02088fec:
 .L_02089008:
     pop {r1, r2, r3} ; 02089008 pop {r1, r2, r3}
     lsl r0, r0, #0 ; 0208900a movs r0, r0
-    .global func_0208900c
-    .type func_0208900c, @function
-func_0208900c:
+; If *r1 (keys) & r3 (button): takes a slot (0x02088efc) and stores priority r2, item id r0 and button r3 (Y 0x800
+; stored as 1); called for the sword (id 1, B).
+    .global PlTryStartItem
+    .type PlTryStartItem, @function
+PlTryStartItem:
     push {r4, lr} ; 0208900c push {r4, lr}
     ldrh r1, [r1, #0x0] ; 0208900e ldrh r1, [r1, #0x0]
     and r1, r3 ; 02089010 ands r1, r1, r3
@@ -5449,9 +5503,11 @@ func_0208900c:
 .L_0208902c:
     eor r2, r2 ; 0208902c eors r2, r2, r2
     pop {r4, pc} ; 0208902e pop {r4, pc}
-    .global func_02089030
-    .type func_02089030, @function
-func_02089030:
+; Same for the item of PlayerData byte r2 (0x1c = heldItem) on button r3 (Y); priority and pressed/held choice from
+; the per-item table 0x02118b58.
+    .global PlTryStartHeldItem
+    .type PlTryStartHeldItem, @function
+PlTryStartHeldItem:
     push {lr} ; 02089030 push {lr}
     push {r0, r4} ; 02089032 push {r0, r4}
     mov r1, r10 ; 02089034 mov r1, r10
@@ -5494,7 +5550,7 @@ func_02089030:
     pop {pc} ; 0208907a pop {pc}
 .L_0208907c:
     .word data_02118b30 ; 0208907c
-    .size func_02088f60, . - func_02088f60
+    .size PlFindItemSlot12, . - PlFindItemSlot12
     .word 0x00000800 ; 02089080
 
     .thumb
@@ -5505,9 +5561,11 @@ func_02089084:
     lsl r1, r2, #0x8 ; 02089086 lsls r1, r2, #0x8
     ldrh r4, [r7, #0x1a] ; 02089088 ldrh r4, [r7, #0x1a]
     lsl r1, r2, #0x8 ; 0208908a lsls r1, r2, #0x8
-    .global func_0208908c
-    .type func_0208908c, @function
-func_0208908c:
+; Per frame: clears shieldStatus and the first-frame attack bits, tries to start lift (A), held item (Y) and sword (B)
+; when allowed, then PlItemDispatch for every slot in use.
+    .global PlUpdateItems
+    .type PlUpdateItems, @function
+PlUpdateItems:
     push {lr} ; 0208908c push {lr}
     mov r10, r1 ; 0208908e mov r10, r1
     eor r2, r2 ; 02089090 eors r2, r2, r2
@@ -5537,7 +5595,7 @@ func_0208908c:
     tst r2, r3 ; 020890c0 tst r2, r3
     beq .L_0208914e ; 020890c2 beq .L_0208914e
     mov r2, #0x40 ; 020890c4 movs r2, #0x40
-    bl func_02085648 ; 020890c6 bl func_02085648
+    bl EnqueueSFXKeepEntity ; 020890c6 bl EnqueueSFXKeepEntity
     b .L_0208914e ; 020890ca b .L_0208914e
 .L_020890cc:
     ldrb r3, [r1, #0x1a] ; 020890cc ldrb r3, [r1, #0x1a]
@@ -5567,11 +5625,11 @@ func_0208908c:
     ldr r1, .L_02089184 ; 020890fa ldr r1, .L_02089184
     mov r2, #0x13 ; 020890fc movs r2, #0x13
     ldr r3, .L_02089188 ; 020890fe ldr r3, .L_02089188
-    bl func_02088fec ; 02089100 bl func_02088fec
+    bl PlTryStartLiftItem ; 02089100 bl PlTryStartLiftItem
     bne .L_0208914c ; 02089104 bne .L_0208914c
     mov r2, #0x1c ; 02089106 movs r2, #0x1c
     ldr r3, .L_0208918c ; 02089108 ldr r3, .L_0208918c
-    bl func_02089030 ; 0208910a bl func_02089030
+    bl PlTryStartHeldItem ; 0208910a bl PlTryStartHeldItem
     pop {r0, r1} ; 0208910e pop {r0, r1}
     push {r0, r1} ; 02089110 push {r0, r1}
     mov r2, #0x12 ; 02089112 movs r2, #0x12
@@ -5602,7 +5660,7 @@ func_0208908c:
     ldr r1, .L_02089178 ; 02089142 ldr r1, .L_02089178
     mov r2, #0x63 ; 02089144 movs r2, #0x63
     ldr r3, .L_02089194 ; 02089146 ldr r3, .L_02089194
-    bl func_0208900c ; 02089148 bl func_0208900c
+    bl PlTryStartItem ; 02089148 bl PlTryStartItem
 .L_0208914c:
     pop {r0, r1} ; 0208914c pop {r0, r1}
 .L_0208914e:
@@ -5618,7 +5676,7 @@ func_0208908c:
     beq .L_0208916a ; 0208915e beq .L_0208916a
     push {r0, r1} ; 02089160 push {r0, r1}
     sub r1, #0x1 ; 02089162 subs r1, r1, #0x1
-    bl func_02088530 ; 02089164 bl func_02088530
+    bl PlItemDispatch ; 02089164 bl PlItemDispatch
     pop {r0, r1} ; 02089168 pop {r0, r1}
 .L_0208916a:
     add r0, #0x1c ; 0208916a adds r0, r0, #0x1c

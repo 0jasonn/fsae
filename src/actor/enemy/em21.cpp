@@ -37,7 +37,7 @@ void em21_buttobi(Entity *e) {
     savedSpeed = e->speed;
     e->speed = 0x280;
     e->direction = e->knockbackDirection;
-    func_02084828(e);
+    ProcessMovement4(e);
     e->speed = savedSpeed;
     e->direction = savedDirection;
 }
@@ -116,7 +116,7 @@ void em21_move(Entity *e) {
         return;
     }
     UpdateAnimationSingleFrame(e);
-    func_02084828(e);
+    ProcessMovement4(e);
     if (--e->timer != 0) {
         if (e->wallFlags == 0) {
             return;
@@ -150,7 +150,7 @@ void em21_jumpInit(Entity *e) {
 // Flies until it is back in the water, with another splash.
 void em21_jump(Entity *e) {
     UpdateAnimationSingleFrame(e);
-    func_02084828(e);
+    ProcessMovement4(e);
     if (UpdateGravity(e, 0x1800) != 0) {
         return;
     }

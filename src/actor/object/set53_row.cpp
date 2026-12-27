@@ -18,7 +18,7 @@ static inline void set53_dropRider(Entity *e, Entity *rider) {
     playerWork[rider->type].statusFlags &= 0xefff;
     set53_releaseHold(e, rider);
     if (rider->action == 10) {
-        func_0208a954(rider);
+        PlReturnToSafeCell(rider);
     } else {
         rider->x.HALF.HI = (e->parent->x.HALF.HI & 0xfff0) | 8;
         rider->y.HALF.HI = (e->parent->y.HALF.HI & 0xfff0) | 8;

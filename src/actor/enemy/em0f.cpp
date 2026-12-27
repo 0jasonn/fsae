@@ -18,9 +18,9 @@ extern EntityFunc em0f_normalActions[];
 extern const u8 em0f_hitbox[];
 extern u16 playerKeysPrev[4];
 
-// Per-frame update: runs the handler for the enemy's condition (func_02085294).
+// Per-frame update: runs the handler for the enemy's condition (GetObjNextFunction).
 void em0f_main(Entity *e) {
-    em0f_actions[func_02085294(e)](e);
+    em0f_actions[GetObjNextFunction(e)](e);
 }
 
 // Normal condition: the falling sequence (darumaMgr) while darumaMode is set, else the current action.

@@ -42,11 +42,11 @@ void set5c_init(Entity *e) {
     e->action = 2;
 }
 
-// Writes the block cell (0x136), with smoke when func_0208583c asks for it.
+// Writes the block cell (0x136), with smoke when CheckPosOnScreen asks for it.
 void set5c_block_set(Entity *e) {
     Vars_Set5c *v = VARS(Vars_Set5c, e);
 
-    if (func_0208583c()) {
+    if (CheckPosOnScreen()) {
         KemuriSet(e);
     }
     RewCellOne(0x136, (u16)v->cell, e->layer);
@@ -77,7 +77,7 @@ void set5c_vanish(Entity *e) {
     if (value != (value & mask)) {
         return;
     }
-    if (((int (*)(Entity *))func_0208583c)(e) != 0) {
+    if (((int (*)(Entity *))CheckPosOnScreen)(e) != 0) {
         KemuriSet(e);
     }
     RewCellBack((u16)VARS(Vars_Set5c, e)->cell, e->layer);

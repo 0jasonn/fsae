@@ -143,7 +143,7 @@ void tama0a_type1_init(Entity *e) {
 void tama0a_type1_move(Entity *e) {
     s32 timer;
     UpdateAnimationSingleFrame(e);
-    func_0208b628(e);
+    tamaMove2Reflect(e);
     if (e->wallFlags == 0) {
         return;
     }

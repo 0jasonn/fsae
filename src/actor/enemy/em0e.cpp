@@ -175,15 +175,15 @@ void em0e_type2_actionDec(Entity *e) {
     e->action--;
 }
 
-// Per-frame update of the body: runs the handler for its condition. When func_020849c8 returns an object, func_02084ab8
-// handles it, and the two ends are removed once the body is no longer drawn.
+// Per-frame update of the body: runs the handler for its condition. Over a pit, water or lava RunEnemyHazard
+// handles the frame, and the two ends are removed once the body is no longer drawn.
 void em0e_type2(Entity *e) {
-    Entity *other;
+    int hazard;
 
-    func_02084700(e);
-    other = func_020849c8(e);
-    if (other != NULL) {
-        func_02084ab8(e, other);
+    ApplyEnemyEventFlags(e);
+    hazard = EnemyCheckHazard(e);
+    if (hazard != 0) {
+        RunEnemyHazard(e, hazard);
         if (e->spriteSettings.draw != 0) {
             return;
         }

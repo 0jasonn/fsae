@@ -28,7 +28,7 @@ void set6b_init(Entity *e) {
     ObjAffineSet2((const KnifeObjAffineSrcData *)scrollArgs, e);
     e->z.HALF.HI = 0x10;
     if (e->type == 0) {
-        func_020859a0(e, 0, 3);
+        InitAnimationLoadGfx(e, 0, 3);
         SoundReq(0x19);
     } else {
         InitAnimationForceUpdate(e, 0);
@@ -39,7 +39,7 @@ void set6b_init(Entity *e) {
 // sprite by 0x100 + timer, lifts it by timer / 16 and counts the timer down by 4.
 void set6b_wait(Entity *e) {
     if (e->type == 0) {
-        func_02085934(e, 3);
+        UpdateAnimationLoadGfx(e, 3);
     } else {
         UpdateAnimationSingleFrame(e);
     }
@@ -66,7 +66,7 @@ void set6b_move(Entity *e) {
         SoundReq(0xad);
     }
     if (e->type == 0) {
-        func_02085934(e, 3);
+        UpdateAnimationLoadGfx(e, 3);
     } else {
         UpdateAnimationSingleFrame(e);
     }
@@ -77,7 +77,7 @@ void set6b_tidimu(Entity *e) {
     int next;
 
     if (e->type == 0) {
-        func_02085934(e, 3);
+        UpdateAnimationLoadGfx(e, 3);
     } else {
         UpdateAnimationSingleFrame(e);
     }

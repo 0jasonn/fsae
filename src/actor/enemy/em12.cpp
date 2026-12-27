@@ -263,12 +263,12 @@ void em12_kemuriSet(Entity *e) {
     }
 }
 
-// One frame of walking: calls func_02089e34 for two points ahead, then moves. On the way home it snaps to the home
+// One frame of walking: calls CheckHitCell for two points ahead, then moves. On the way home it snaps to the home
 // position when close, and notes in walkState when it is blocked.
 void igoalWalk(Entity *e) {
-    func_02089e34(e, 9, (u16)(e->x.HALF.HI + em12_walkOffsets[e->animationState * 4]),
+    CheckHitCell(e, 9, (u16)(e->x.HALF.HI + em12_walkOffsets[e->animationState * 4]),
                   (u16)(e->y.HALF.HI + em12_walkOffsets[e->animationState * 4 + 1]));
-    func_02089e34(e, 9, (u16)(e->x.HALF.HI + em12_walkOffsets[e->animationState * 4 + 2]),
+    CheckHitCell(e, 9, (u16)(e->x.HALF.HI + em12_walkOffsets[e->animationState * 4 + 2]),
                   (u16)(e->y.HALF.HI + em12_walkOffsets[e->animationState * 4 + 3]));
     if (V(e)->w70.b.inArea != 0) {
         u8 snapped = 0;

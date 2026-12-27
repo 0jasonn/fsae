@@ -28,7 +28,7 @@ void set41_init(Entity *e) {
         e->action = 1;
     } else {
         e->spriteSettings.draw = 1;
-        func_02085fac(e);
+        RegisterInteractEntity(e);
         e->action = 3;
     }
     e->spriteSettings.shadowType = 1;
@@ -85,7 +85,7 @@ void set41_appear(Entity *e) {
     }
     e->action++;
     e->spriteSettings.draw = 1;
-    func_02085fac(e);
+    RegisterInteractEntity(e);
 }
 
 extern const u32 flagBits[];        // flag per entity type (0x020cf9b8)

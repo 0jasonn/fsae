@@ -66,10 +66,10 @@ void GXS_LoadBG0Char(void *src, s32 offset, s32 size);
 void GXS_LoadBG1Char(void *src, s32 offset, s32 size);
 void GXS_LoadBG2Char(void *src, s32 offset, s32 size);
 void GXS_LoadBG3Char(void *src, s32 offset, s32 size);
-s32 func_02084634(u16 a);
-int func_02084f2c(u16 cell, u16 layer, s32 flags);
-int func_02086120(Entity *e);
-s32 func_0208a06c(Entity *e);
+s32 FindFirstClearBit(u16 a);
+int CanHitCell(u16 cell, u16 layer, s32 flags);
+int PlCanRidePlatform(Entity *e);
+s32 PlSetWallFlags(Entity *e);
 void Page_fillBackground(void *self, const void *buffer);
 void Pane_setOffsetTree(void *obj, void *arg, s16 *pos);
 void Pane_setOffset(void *self, s32 arg, s16 *pos);
@@ -117,13 +117,13 @@ void SoundReq(u32 a);
 void YureSet(int a, int b);
 void CheckLayerTransition(Entity *e); // changes e->layer on a layer transition tile (thumb, unmangled)
 int GetTileHazardType(Entity *e); // 0 none, 1 to 3 the kind of hazard under the hitbox center; updates the layer (thumb, unmangled)
-int func_0208583c(void); // thumb, unmangled
+int CheckPosOnScreen(void); // takes the entity in r0, which one caller passes without declaring it
 void setupTreasureBox(void);
 void hidari_writecell(Entity *e);   // original writecell(OBJ_WORK_*)
 int cellcheck(Entity *e);           // original cellcheck(OBJ_WORK_*)
-int func_02085764(Entity *a, Entity *b, s32 c, s32 d); // 0x02085764, thumb, returns a flag
-int func_020899bc(u16 value, const u8 *table);
-int func_02089e28(Entity *e, int kind);
+int CheckOverlapFacing(Entity *a, Entity *b, s32 c, s32 d); // 0x02085764, thumb, returns a flag
+int LookupPairValue(u16 key, const u8 *table);
+int CheckHitCellAtEntity(Entity *e, int kind);
 s32 Knife_Message_TextRenderer_getBgMode(s32 isMain);                  // 0x020a58d0
 void TileMap_FillSequentialLinear(u16 *dst, s32 width, s32 height, s32 pitch, s32 tile, s32 palette);
 void Knife_Message_TextRenderer_finalize(void *self);  // 0x020a507c
@@ -134,32 +134,32 @@ void Menu_SyncScrollRect(void *obj);
 void KnifeApp_MessageRequest(void *self, s32 index, void *tokenizer, void *analyzer, s32 flag);
 s32 WM_StartDataSharing(void *buf, u16 kind, u16 mask, u16 param, s32 flag);
 BOOL Knife_Message_KMsgFileReader_initialize(void *self, const void *data, u32 size);
-void func_020855bc(Entity *e); // GBA code, no original name; takes the player entity
+void UpdateIframes(Entity *e);
 BOOL GameState_UpdatePhase(void); // plain symbol, 0x02049454, no arguments
 u8 ClearKeyCheck(void);
 s32 AddHeart(Entity *e, s32 amount);
 void UpdateCollisionLayer(Entity *e); // CheckLayerTransition, then UpdateSpriteForCollisionLayer
-int func_020862a8(Entity *e);
-void func_02089988(void *player);
+int PushOutPlayersStrict(Entity *e);
+void PlClearHeldObject(void *player);
 void SetCollisionData(s32 value, u16 cell, u16 layer);
-void func_02086168(Entity *e);
+void UpdateProjectileLayer(Entity *e);
 void RemoveCheckSlot(Entity *e);
 void TileMap_FillSequential(void *screen, s32 width, s32 height, s32 x, s32 y, s32 pitch, s32 tile, s32 palette);
 s32 NNS_G2dArrangeOBJ2DRect(void *cell, s32 a, s32 b, s32 c, s32 d, s32 flag, s32 e);
 s32 NNS_G2dCharCanvasDrawChar(const void *canvas, void *font, s32 x, s32 y, s32 palette, u16 ch);
 void func_0218a860(s32 arg);
-void func_0208530c(Entity *e, s32 speed, u8 direction, u16 wallFlags); // thumb, no original name
-int func_02085a88(Entity *a, Entity *b, s32 w, s32 h); // thumb, overlap test of two entities
+void LinearMoveWithWalls(Entity *e, s32 speed, u8 direction, u16 wallFlags);
+int CheckEntityOverlap(Entity *a, Entity *b, s32 w, s32 h); // thumb, overlap test of two entities
 void sword_plsync(Entity *e, Entity *other);
 void ClearNewStageUpdate(void);
-void func_02084228(Entity *e); // thumb label, no original name
-void func_02083f60(Entity *e, Entity *other); // thumb, no original name
-void func_02084200(Entity *e);
+void CheckPlayersOnFloor(Entity *e); // player bits into e + 0x60
+void yukaSetPlayerSide(Entity *e, Entity *player); // side of the floor the player stands on, into yukaFlags
+void CheckSmallPlayersOnFloor(Entity *e);
 // Helpers with plain symbols
-void func_0208a240(Entity *e, u16 kind, u16 x, u16 y); // thumb label, no original name (torch lighting helper)
-int func_0208b668(Entity *e);
+void HitCell(Entity *e, u16 kind, u16 x, u16 y); // kind: what hits the cell (0 sword and fire, 2 boomerang, 4 arrow, 9 em12 and em20)
+int tamaMove3(Entity *e);
 u8 ObjGetDir2(Entity *e, Entity *target, s32 a, s32 b); // 0x0204fdfc, unmangled
-void func_0208a224(Entity *e, u32 a, s32 x, s32 y); // thumb, 0x0208a224
+void HitCellRelative(Entity *e, u32 a, s32 x, s32 y); // thumb, 0x0208a224
 void ManualTocPanel_drawSubPages(void *self);
 void ManualTocPanel_setupSubPages(void *self);
 s32 Menu_FindLangTable(void *out, void *name, void *source); // menu_lang_table.cpp
@@ -408,7 +408,7 @@ void ChangeSubTask(s32 a);
 void SetResourceCallback(void *fn);
 void ObjAffineSet(const void *src, void *dst);
 void DrawEntities(void);
-void func_02083694(u32 layer, u16 index, u32 size);
+void SetCellKind(u32 kind, u16 cell, u32 layer);
 int GetCellKindRelativeToEntity(Entity *e, int dx, int dy);
 u16 GetCellKindAtEntity(Entity *e);
 int GetCellKindAtWorldCoords(int x, int y, u16 layer);
@@ -416,8 +416,8 @@ u16 GetCellKind(u16 cell, u16 key);
 int GetCollisionData(u16 cell, u16 layer); // byte of the collision map, 0 is free (thumb)
 void QueueDma(u32 dest, void *src, u16 size);
 BOOL ReadBit(const u8 *bits, int index);
-void func_02084700(Entity *e);
-void func_02084788(Entity *e);
+void ApplyEnemyEventFlags(Entity *e);
+void KnockbackMove(Entity *e);
 // ProcessMovement<N>: tile collisions of type N into wallFlags, then one step with the speed and direction of the entity.
 // Return: bit 0 moved in x, bit 1 moved in y. The Reflect versions also turn the direction away from the wall.
 int ProcessMovement0(Entity *e);
@@ -425,40 +425,40 @@ int ProcessMovement0Reflect(Entity *e);
 int ProcessMovement2(Entity *e);
 int ProcessMovement2Reflect(Entity *e);
 int ProcessMovement1Reflect(Entity *e);
-Entity *func_020849c8(Entity *e);
+int EnemyCheckHazard(Entity *e); // tile hazard under e: 0 none, 1 pit, 2 water, 3 lava
 int GetCollisionDataAtEntity(Entity *e);
 u8 GetNextFunction(Entity *e); // index into the action table of an enemy: 0 action, 1 contact, 2 knockback, 3 dead, ...
-void func_02084ab8(Entity *e, Entity *other);
-int func_02084ac0(Entity *e, int a, Entity *target);
+void RunEnemyHazard(Entity *e, int hazard);
+int CheckTargetInShotLine(Entity *e, int a, Entity *target);
 // 0x80 | direction when the target is aligned within width and no wall is between, else 0. The player version checks one
 // player per frame.
 u8 CheckPlayerInLine(Entity *e, int width);
 u8 CheckTargetInLine(Entity *e, int width, Entity *target);
-Entity *func_02084f18(void);
-void func_02084f54(Entity *e);
+Entity *GetFramePlayerEntity(void);
+void GenericConfused(Entity *e);
 Entity *FindTargetInRange(Entity *e, int size, int align);
 u8 GetDirectionToEntity(Entity *e, Entity *target);
 void LinearMoveUpdate(Entity *e);
 void LinearMoveDirection(Entity *e, s32 speed, u8 direction);
-int func_02085608(void);
-u8 func_02085620(u32 a);
+int GetRandomPlayerIndex(void);
+u8 GetWeightedRandomIndex(u32 a);
 void DrawEntity(Entity *e);
 void ReflectDirection(Entity *e, u16 wallFlags);
 void AllocAffineSlot(Entity *e);
 void FreeAffineSlot(Entity *e);
-void func_02085d78(Entity *e);
+void PushOutPlayers(Entity *e);
 void SoundReqClipped(Entity *e, u32 sfx);
 int GravityUpdate(Entity *e, int gravity); // 2 in the air, 1 bounced, 0 at rest
 u8 CalculateDirectionToEntity(Entity *from, Entity *to);
-int func_020860dc(Entity *e);
+int PlCanBeMoved(Entity *e);
 void TurnDirectionToward(Entity *e, int direction); // one step of 32
-u8 func_02086220(s16 dx, s16 dy);
-void func_02086740(Entity *e);
-void func_0208919c(Entity *e);
+u8 CalculateAngle(s16 dx, s16 dy);
+void PlMain(Entity *e);
+void PlCancelItems(Entity *e);
 void RegisterCarryEntity(Entity *e);
-void func_020899e4(Entity *e);
-int func_02089e34(Entity *e, int mode, u16 x, u16 y);
-void func_0208a95c(Entity *e);
+void PlResetToNormal(Entity *e);
+int CheckHitCell(Entity *e, int mode, u16 x, u16 y);
+void PlSyncChildPos(Entity *e);
 void CopyPosition(Entity *target, Entity *source);
 void ResolveCollisionLayer(Entity *e);
 Entity *UpdateSpriteForCollisionLayer(Entity *e);
@@ -593,10 +593,10 @@ void yukaRewCell(Entity *e);
 
 u8 ItemRegist(u8 type);
 u32 CountBits(u32 bits); // number of set bits (thumb, 0x02084600)
-s32 func_02085024(Entity *e, const u16 *entry, u8 area); // thumb
+s32 InitObjFromEntry(Entity *e, const u16 *entry, u8 area); // thumb
 int ObjAnimMoveLine(Entity *e); // nonzero when the move animation has ended
 void AddCheckSlot(Entity *e); // thumb
-u8 func_02084110(Entity *e); // thumb: bit mask of the players touching e
+u8 GetTouchingPlayerMask(Entity *e); // thumb: bit mask of the players touching e
 void AddHeartUtsuwa(u8 type, s8 amount);                // AddHeartUtsuwa(unsigned char, signed char), 0x0202604c
 void AtariMake(void);                                   // AtariMake(), 0x02057344
 void BlockCopy(u16 *dst, u16 *src, u16 width, u16 flags); // BlockCopy(unsigned short*, unsigned short*, unsigned short, unsigned short), 0x0202a128
@@ -633,17 +633,17 @@ void make_hyosyo(void);    // 0x020558c0
 void ranking_hyosyo(void); // 0x02055b20
 
 void breakset(Entity *e);                               // breakset(OBJ_WORK_*), 0x0206a964
-int func_02083ed8(Entity *e, Entity *other);            // GBA code, no original name
+int CheckEntityTouch(Entity *e, Entity *other); // 1 when the boxes overlap in x, y and z
 void SetTileIndex(s32 tile, u16 cell, u16 layer);
 u8 GetCollisionDataRelativeToEntity(Entity *e, int dx, int dy);
-void func_020859a0(Entity *e, u8 a, u8 b);
-void func_02085934(Entity *e, u8 mode);
+void InitAnimationLoadGfx(Entity *e, u8 a, u8 b);
+void UpdateAnimationLoadGfx(Entity *e, u8 mode);
 // Per-type phase counters of the effect_rock, effect_omoideon, effect_particle and beam effects, effectPhaseTable
 extern s32 effectPhaseTable[];
 void bombFire(Entity *e); // original bombFire(OBJ_WORK_*)
 void TaimatuIgnition(Entity *e, u16 kind); // original TaimatuIgnition(OBJ_WORK_*, unsigned short)
 int GetActTileRelativeToEntity(Entity *e, s16 x, s16 y); // act tile at an offset from the entity
-int func_02085e08(Entity *e, Entity *t); // 0x02085e08, called with the hit arguments
+int PushOutEntity(Entity *e, Entity *t); // 0x02085e08, called with the hit arguments
 extern u8 data_0212ced6[];
 extern u8 data_0212cee6[]; // playerWork[i], stride 0x94
 u16 GetTileIndex(u16 cell, u16 layer);
@@ -662,11 +662,11 @@ void shuffledata(u16 *list, u16 count);  // C++ linkage (original_names.tsv)
 extern u8 data_021180a8[];
 extern u8 data_0211857c[];
 int GetActTileAtEntity(Entity *e);
-int func_02085890(Entity *e, const u8 *table, u16 x, u16 y);
+int CheckPointBlocked(Entity *e, const u8 *table, u16 x, u16 y);
 extern u8 *cellAttrTable;     // pointer to a byte table indexed by a tile value
 extern u8 bgScreenPageDirty[];
 void MultiSioInit(void);                 // original MultiSioInit()
-void func_0208309c(void);
+void UpdateBgScreens(void);
 extern u8 data_0212caf0[];
 void Cockpit(void);  // C++ linkage (original_names.tsv)
 

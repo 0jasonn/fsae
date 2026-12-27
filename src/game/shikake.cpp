@@ -45,7 +45,7 @@ BOOL shikake_req_check(SHIKAKEWORK *req) {
     return 1;
 }
 
-// Returns 0 as soon as one of the four attached objects of kind 1 fails func_020860dc; 1 otherwise.
+// Returns 0 as soon as one of the four attached objects of kind 1 fails PlCanBeMoved; 1 otherwise.
 BOOL shikake_playercheck(SHIKAKEWORK *req) {
     u8 i;
     Entity *obj;
@@ -53,7 +53,7 @@ BOOL shikake_playercheck(SHIKAKEWORK *req) {
     for (i = 0; i < 4; i++) {
         obj = req->objs[i];
         if (obj != NULL && obj->objKind == 1) {
-            if (func_020860dc(obj) == 0) {
+            if (PlCanBeMoved(obj) == 0) {
                 return 0;
             }
         }
@@ -67,7 +67,7 @@ typedef struct ShikakeBlockVars {
     /* 60 */ u32 cellKind;
 } ShikakeBlockVars;
 
-#define CELL_AT(p) func_02083e68(*(p), part->layer)
+#define CELL_AT(p) GetCellKindForTileIndex(*(p), part->layer)
 
 // Big (multi-cell) switch block: finds the extent of the block in the map, registers the cell with the record table and
 // makes the moving block object once all of its parts have reported in.

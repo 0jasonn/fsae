@@ -12,7 +12,7 @@ void Set40(Entity *e) {
     switch (v->mode) {
     case 0:
         set40Table[e->action](e);
-        func_02085d78(e);
+        PushOutPlayers(e);
         set40Slots[v->slot] = v->value;
         break;
     case 1:

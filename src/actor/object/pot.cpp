@@ -59,7 +59,7 @@ void pot_move(Entity *e) {
         case 0x4006:
             e->direction = (kind - 0x4003) * 8;
             index = e->direction >> 2;
-            if (func_02085890(e, pot_moveCheckTable, e->x.HALF.HI + pot_dirOffsets[index],
+            if (CheckPointBlocked(e, pot_moveCheckTable, e->x.HALF.HI + pot_dirOffsets[index],
                               e->y.HALF.HI + pot_dirOffsets[index + 1]) == 0) {
                 bg->screen[MAP_CELL_INDEX(e->x.HALF.HI, e->y.HALF.HI)] = VARS(Vars_Pot, e)->savedCell;
                 bg->attr[MAP_CELL_INDEX(e->x.HALF.HI, e->y.HALF.HI)] = VARS(Vars_Pot, e)->savedCellState;

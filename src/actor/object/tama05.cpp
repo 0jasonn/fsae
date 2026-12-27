@@ -51,7 +51,7 @@ void tama05_wait(Entity *e) {
 void tama05_move(Entity *e) {
     Entity *target;
     UpdateAnimationSingleFrame(e);
-    func_0208b644(e);
+    tamaMove2(e);
     UpdateCollisionLayer(e);
     if (e->type != 3) {
         if ((e->wallFlags & tama05_wallMasks[e->direction >> 3]) != 0) {

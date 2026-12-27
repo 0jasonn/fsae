@@ -69,7 +69,7 @@ void FloorInit(void) {
     gameState.gameMode = gameState.active != 0 ? 4 : gameState.stageNo;
     if (floorUnk01 != 0) {
         bgScreenPageDirty[drawBufferIndex] = 1;
-        func_0208309c();
+        UpdateBgScreens();
         return;
     }
     for (i = 0; i < 4; i++) {
@@ -148,7 +148,7 @@ void FloorInit(void) {
     magic_takara(1);
     StopBlockPreProcess();
     bgScreenPageDirty[drawBufferIndex] = 1;
-    func_0208309c();
+    UpdateBgScreens();
 }
 
 // Sets the pending iroyuka index (value + 1) when the game state is not 1 and there are cell entries
@@ -211,7 +211,7 @@ void YouseiDemoLoad(void) {
     }
     MultiRoomSet();
     bgScreenPageDirty[drawBufferIndex] = 1;
-    func_0208309c();
+    UpdateBgScreens();
 }
 
 // Loads the room of the staff roll: its info tables, player placement, frame and events.
@@ -225,7 +225,7 @@ void StaffrollLoad(void) {
     }
     MultiRoomSet();
     bgScreenPageDirty[drawBufferIndex] = 1;
-    func_0208309c();
+    UpdateBgScreens();
 }
 
 // Info table of 16 rows (one per area), each row with one pointer per kind

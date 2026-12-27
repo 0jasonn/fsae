@@ -59,7 +59,7 @@ void zelda_fade(void) {
     objMoveFunc();
     ScrollMove();
     BgAnm();
-    func_0208309c();
+    UpdateBgScreens();
     Cockpit();
     PlayerTrans();
     DrawEntities();

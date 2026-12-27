@@ -3,7 +3,7 @@
 
 #include "engine/functions.h"
 
-// Unnamed helpers used by motiagecheck: func_02084110 returns the player mask, CountBits (functions.h) counts its bits.
+// Helpers used by motiagecheck: GetTouchingPlayerMask returns the player mask, CountBits (functions.h) counts its bits.
 
 // The definition returns int; its callers use the u8 form in actor/object/set30_2.h (both are needed to match)
 int motiagecheck(Entity *e);

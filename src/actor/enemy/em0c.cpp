@@ -10,7 +10,7 @@
 // Main of em0c: the same check of the counter as Em0a and Em0b, then the handler of the current action.
 void Em0c(Entity *e) {
     if (data_0212c540.unk_2 > 1) {
-        func_02084700(e);
+        ApplyEnemyEventFlags(e);
     }
     em0c_actions[e->action](e);
 }
