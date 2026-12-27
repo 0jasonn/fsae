@@ -3,6 +3,7 @@
 
 #include "knife/message/rtinfo.h"
 #include "knife/message/message_classes.h"
+#include "knife/message/textrender_setters_api.h"
 
 namespace Knife {
 namespace Message {
@@ -13,8 +14,6 @@ s32 i_InitRenderTarget(int index, RenderTarget *target, const TextRenderSceneInf
 }
 
 extern "C" {
-void Knife_Message_TextRenderer_setField50_54(Knife::Message::RenderTarget *self, s32 a, s32 b);
-void Knife_Message_TextRenderer_setField58(Knife::Message::RenderTarget *self, s32 value);
 s32 Knife_Message_i_IsExText(u32 textId);
 }
 

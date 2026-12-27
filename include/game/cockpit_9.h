@@ -4,11 +4,11 @@
 // Declarations used by src/wip/A/cockpit_9.cpp (cockpit module, map mode and HUD frame).
 #include "engine/functions.h"
 #include "engine/misc.h"
+#include "knife/message/selectiondialog.h"
 
 #include "engine/vblank_request.h"
 
 
-extern u8 pauseDialogWindow[];
 
 extern "C" {
 void mapmode_move(void);                           // 0x02026a34

@@ -7,19 +7,26 @@
 namespace Knife {
 namespace Message {
 
-static inline BOOL allocValueToken(TextTokenizer *self, const char *vtable, u8 **out) {
+// Token of a tag with one value (WaitTagToken, SizeTagToken, ...: texttoken.h)
+struct ValueToken {
+    const void *vtbl; // 0x00
+    s32 value;        // 0x04
+};
+
+// Allocates and links a value token with the given vtable; false when the pool is full.
+static inline BOOL allocValueToken(TextTokenizer *self, const char *vtable, ValueToken **out) {
     u32 freeBytes = self->poolSize - self->poolUsed;
     u8 *top = (u8 *)self->poolBase + freeBytes;
-    u8 *token;
+    ValueToken *token;
 
     if (freeBytes - self->tokenCount * 4 < 12) {
         return 0;
     }
-    self->poolUsed += 8;
-    token = top - 8;
+    self->poolUsed += sizeof(ValueToken);
+    token = (ValueToken *)(top - sizeof(ValueToken));
     if (token != NULL) {
-        *(const void **)token = vtable;
-        *(s32 *)(token + 4) = 0;
+        token->vtbl = vtable;
+        token->value = 0;
     }
     *out = token;
     self->tokens[self->tokenCount] = (Token *)token;

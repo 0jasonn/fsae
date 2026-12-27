@@ -230,10 +230,10 @@ void ssel_char_scr(u8 index) {
 // buffer pointers), then creates the character's stage select objects and plays its sound unless mode is nonzero.
 void effect_char_load(u8 index, int mode) {
     if ((sselObjTable.loadFlags & 1) == 0) {
-        *(u32 *)(sselDialogParams + 0xa4) = (u32)data_02148fa0 + 0x2000;
-        *(u32 *)(sselDialogParams + 0xac) = (u32)data_02140fa0 + 0x4000;
-        *(u32 *)(sselDialogParams + 0xbc) = (u32)data_02148fa0 + 0x4000;
-        *(u32 *)(sselDialogParams + 0xcc) = (u32)data_02150fa0 + 0x4000;
+        sselDialogParams.charDma[0].src = (void *)((u32)data_02148fa0 + 0x2000);
+        sselDialogParams.charDma[1].src = (void *)((u32)data_02140fa0 + 0x4000);
+        sselDialogParams.charDma[3].src = (void *)((u32)data_02148fa0 + 0x4000);
+        sselDialogParams.charDma[5].src = (void *)((u32)data_02150fa0 + 0x4000);
         sselObjTable.loadFlags |= 1;
     }
     QueueDma(0x6404000, (void *)sselCharDmaList[index * 2], (u16)sselCharDmaList[index * 2 + 1]);

@@ -58,7 +58,7 @@ void stagesel_exit(void) {
         ZeldaFadeFinish();
         *(u16 *)0x05000000 = zero;
         mainPaletteBuffer[0] = zero;
-        gameState.stageNo = sselDialogParams[KnifeApp_getInstance()->stageCursor];
+        gameState.stageNo = sselDialogParams.stageNos[KnifeApp_getInstance()->stageCursor];
         if (KnifeApp_getInstance()->stageCursor == 0) {
             zero = 1;
         }

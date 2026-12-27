@@ -5234,11 +5234,11 @@ _Z15Menu_ClearSlotsP8MenuWork kind:function(arm,size=0x34) addr:0x020be2f8
 _Z18Menu_SetBrightnessP8MenuWorkl kind:function(arm,size=0x44) addr:0x020be32c
 _Z18Menu_SetBlendLevelP8MenuWorkl kind:function(arm,size=0x70) addr:0x020be370
 Menu_UpdateView kind:function(arm,size=0x54) addr:0x020be3e0
-_Z12Menu_GetRectPsl kind:function(arm,size=0x3c) addr:0x020be434
+_Z12Menu_GetRectPsPK10NTPGLayout kind:function(arm,size=0x3c) addr:0x020be434
 _Z14Menu_ClearListP8MenuList kind:function(arm,size=0x48) addr:0x020be470
 _Z9Menu_NoOpv kind:function(arm,size=0x4) addr:0x020be4b8
 _Z12Menu_SetWordPll kind:function(arm,size=0x8) addr:0x020be4bc
-_Z14Menu_SetActiveP8MenuListl kind:function(arm,size=0x24) addr:0x020be4c4
+_Z14Menu_SetActiveP8MenuListP10NTPGLayout kind:function(arm,size=0x24) addr:0x020be4c4
 _Z16Menu_ResetScrollP8MenuList kind:function(arm,size=0x30) addr:0x020be4e8
 MenuList_scrollByKeys kind:function(arm,size=0x8c) addr:0x020be518
 MenuList_scrollBy kind:function(arm,size=0xc8) addr:0x020be5a4
@@ -13846,7 +13846,7 @@ data_02169fa8 kind:bss addr:0x02169fa8
 data_0216afa8 kind:bss addr:0x0216afa8
 makemapState kind:bss addr:0x0216efa8
 warpSfxOrder kind:bss addr:0x0216efac
-msgWindowSerial kind:bss addr:0x0216efbc
+messageStatics kind:bss addr:0x0216efbc
 msgAppInfoGetter kind:bss addr:0x0216efc8
 telopAppInfoGetter kind:bss addr:0x0216efd4
 msgWindowSlots kind:bss addr:0x0216efe0

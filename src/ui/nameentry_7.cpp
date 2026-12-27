@@ -1,5 +1,6 @@
 #include "engine/functions.h"
 #include "ui/nameentryui.h"
+#include "ui/view_construction.h"
 #include "global.h"
 #include "types.h"
 #include "ui/shared_menu_state.h"
@@ -7,10 +8,11 @@
 // Functions in this file (provisional name for a func_ address):
 //   nameEntryUIView_clampGroup nameEntryUIView_clampGroup (0x020af380)
 
-// nameEntryUIView_clampGroup (0x020af380): when the mode at offset 0x46 is 1 to 4, moves the value at *group into the
-// range of that mode (0 to 2, 3 to 6, 7 to 9, 10 to 12) by setting it to the first value of the range if it is outside
-void nameEntryUIView_clampGroup(void *self, s8 *group) {
-    switch ((s8)((u8 *)self)[0x46]) {
+// nameEntryUIView_clampGroup (0x020af380): when the group is 1 to 4, moves the value at *group into the
+// range of that group (0 to 2, 3 to 6, 7 to 9, 10 to 12) by setting it to the first value of the range if it is outside
+void nameEntryUIView_clampGroup(void *selfv, s8 *group) {
+    nameEntryUIView *self = (nameEntryUIView *)selfv;
+    switch (self->group) {
     case 1:
         if (*group < 0 || *group > 2) {
             *group = 0;
@@ -45,47 +47,46 @@ extern "C" void clearSaveData(s32 a);
 
 #include "engine/multisio_save.h"
 #include "knife/subtask/subtask_dialog.h"
+#include "ui/fileselui.h"
 
 // Copies the entered name to the selected save slot and starts the registration delay.
-void nameEntryUIView_entryCheck(void *self) {
+void nameEntryUIView_entryCheck(void *selfv) {
+    nameEntryUIView *self = (nameEntryUIView *)selfv;
     u32 i;
-    u8 *obj;
     MultiSioEntry *slot;
     u8 selectedSlot;
 
-    obj = (u8 *)self;
     i = 0;
-    selectedSlot = data_021806f0[0x53d];
-    if ((u32)(s8)obj[0x42] <= i) {
+    selectedSlot = fileSelCtrl.selectedSlot;
+    if ((u32)self->nameLength <= i) {
         goto copyDone;
     }
     {
         slot = &saveSlots[selectedSlot];
         do {
-            slot->str08[i] = *(u16 *)(obj + 0x34 + i * 2);
+            slot->str08[i] = self->name[i];
             i++;
-        } while (i < (u32)*(volatile s8 *)(obj + 0x42));
+        } while (i < (u32)*(volatile s8 *)&self->nameLength);
     }
 copyDone:
     subtask_dialogCreate(8, 0, 0, 0);
-    obj[0x49] = 5;
-    obj[0x43] = 0x1e;
+    self->exitState = 5;
+    self->registerTimer = 0x1e;
 }
 
-// nameEntryUIView::entry_regist (0x020af4a0): counts down the registration timer at 0x43; at zero it clears the
+// nameEntryUIView::entry_regist (0x020af4a0): counts down the registration timer; at zero it clears the
 // selected slot when it holds a name (state 6) or leaves the screen (state 7)
-void nameEntryUIView_entry_regist(void *self) {
-    u8 *obj;
+void nameEntryUIView_entry_regist(void *selfv) {
+    nameEntryUIView *self = (nameEntryUIView *)selfv;
     u8 sel;
     u8 timer;
 
-    obj = (u8 *)self;
-    sel = data_021806f0[0x53d];
-    if (obj[0x43] == 0xf) {
+    sel = fileSelCtrl.selectedSlot;
+    if (self->registerTimer == 0xf) {
         fsCreateFile(sel);
     }
-    timer = obj[0x43];
-    obj[0x43] = timer - 1;
+    timer = self->registerTimer;
+    self->registerTimer = timer - 1;
     if (timer != 0) {
         return;
     }
@@ -93,10 +94,10 @@ void nameEntryUIView_entry_regist(void *self) {
     if (saveSlots[sel].status != 0) {
         clearSaveData(sel);
         subtask_dialogCreate(6, 0, 0, 0);
-        obj[0x49] = 6;
-        obj[0x4e] = 0x78;
+        self->exitState = 6;
+        self->messageTimer = 0x78;
     } else {
-        obj[0x49] = 7;
+        self->exitState = 7;
         nameEntryUIView_moveOut(self);
         SoundReq(0x44);
     }

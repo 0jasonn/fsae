@@ -334,8 +334,8 @@ void addrupee_disp(void) {
     u16 i;
 
     if (frameCounter.pauseRequest != 0 && (frameCounter.pauseRequest & 3) == localPlayerIndex &&
-        Knife_Message_selectionDialog_isModal(pauseDialogWindow) != 0) {
-        Knife_Message_selectionDialog_getFrameSize(pauseDialogWindow, &frame[3], &frame[2], &frame[1], &frame[0]);
+        Knife_Message_selectionDialog_isModal(&pauseDialogWindow) != 0) {
+        Knife_Message_selectionDialog_getFrameSize(&pauseDialogWindow, &frame[3], &frame[2], &frame[1], &frame[0]);
         if (frame[2] + frame[0] >= 0x14) {
             return;
         }

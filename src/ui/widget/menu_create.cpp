@@ -43,8 +43,8 @@ void Menu_Create(void *self, void *bufA, s32 bufB, s32 arg5, u16 arg6) {
 
     Menu_SetupDisplay();
     menu->scriptMounted = NarcArchive_Mount(&menu->scriptArchive, menuScriptArchiveName, (u8 *)bufA) != 0;
-    ArcResourceAccessor_attach(&menu->sub.resources[264], menuScriptArcPath);
-    ArcResourceAccessor_attach(menu->sub.resources, menuGpArcPath);
+    ArcResourceAccessor_attach(&menu->sub.manualResources, menuScriptArcPath);
+    ArcResourceAccessor_attach(&menu->sub.commonResources, menuGpArcPath);
     menu->imageMounted = NarcArchive_Mount(&menu->imageArchive, menuImageArchiveName, (u8 *)bufB) != 0;
     Menu_SetTable(menu, (void *const *)arg5);
     Menu_InitPool((MenuPool *)menu->soundPool, (s32)MenuFile_get((s32)menuSoundDataPath));
@@ -80,13 +80,13 @@ void Menu_Create(void *self, void *bufA, s32 bufB, s32 arg5, u16 arg6) {
     UIPanel_setChildren(menu->subWidgets, &holder, items, 2, pos2, size1);
     Menu_LoadManual(menu, arg6);
 
-    NTFileHeader *file = (NTFileHeader *)((ResourceAccessor *)menu->sub.resources)->find(0x6e747067, (const char *)menuUiTextLayoutName);
+    NTFileHeader *file = (NTFileHeader *)((ResourceAccessor *)&menu->sub.commonResources)->find(0x6e747067, (const char *)menuUiTextLayoutName);
     layoutHolder.ptr = menu;
     layoutPtr = &layoutHolder;
-    menu->listLayout = Page_create(layoutPtr);
-    Layout_build((NTPGLayout *)menu->listLayout, layoutPtr, file, (ResourceAccessor *)menu->sub.resources);
+    menu->listLayout = (NTPGLayout *)Page_create(layoutPtr);
+    Layout_build(menu->listLayout, layoutPtr, file, (ResourceAccessor *)&menu->sub.commonResources);
 
-    Pane **children = ((NTPGLayout *)menu->listLayout)->root->children;
+    Pane **children = menu->listLayout->root->children;
     s32 i;
     for (i = 0; i < 3; i++) {
         pictures[i] = children[i]->items;

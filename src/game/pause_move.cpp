@@ -27,12 +27,12 @@ void pause_move(void) {
     if ((frameCounter.pauseRequest & 3) == localPlayerIndex) {
         pause_dialogUpdate();
         if (pauseState.confirmLevel == 0) {
-            if (Knife_Message_selectionDialog_getResult(pauseDialogWindow) == 2) {
+            if (Knife_Message_selectionDialog_getResult(&pauseDialogWindow) == 2) {
                 pauseState.selection = zero;
-            } else if (Knife_Message_selectionDialog_getResult(pauseDialogWindow) == 1) {
-                pauseState.selection = ((s8 *)pauseDialogWindow)[4];
+            } else if (Knife_Message_selectionDialog_getResult(&pauseDialogWindow) == 1) {
+                pauseState.selection = pauseDialogWindow.selected;
                 if (KnifeApp_isWirelessMode(KnifeApp_getInstance())) {
-                    switch (((s8 *)pauseDialogWindow)[4]) {
+                    switch (pauseDialogWindow.selected) {
                     case 1:
                         pauseState.confirmTextId = 0x8fc;
                         pauseState.confirmSelection = zero;
@@ -48,7 +48,7 @@ void pause_move(void) {
                         break;
                     }
                 } else {
-                    switch (((s8 *)pauseDialogWindow)[4]) {
+                    switch (pauseDialogWindow.selected) {
                     case 1:
                         pauseState.confirmTextId = 0x902;
                         pauseState.confirmSelection = zero;
@@ -76,11 +76,11 @@ void pause_move(void) {
                 }
             }
         } else {
-            if (Knife_Message_selectionDialog_getResult(pauseDialogWindow) == 2) {
+            if (Knife_Message_selectionDialog_getResult(&pauseDialogWindow) == 2) {
                 pauseState.confirmLevel--;
                 pause_dialogDisp(pauseState.textId, pauseState.unk_0c, pauseState.selection);
                 pauseState.delayTimer = mode;
-            } else if (Knife_Message_selectionDialog_getResult(pauseDialogWindow) == 1 && ((s8 *)pauseDialogWindow)[4] == 0) {
+            } else if (Knife_Message_selectionDialog_getResult(&pauseDialogWindow) == 1 && pauseDialogWindow.selected == 0) {
                 pauseState.confirmLevel--;
                 pause_dialogDisp(pauseState.textId, pauseState.unk_0c, pauseState.selection);
                 pauseState.delayTimer = mode;

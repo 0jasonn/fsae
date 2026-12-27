@@ -1,11 +1,12 @@
 #include "ui/widget/menu_update_backgrounds.h"
+#include "ui/widget/menu.h"
 
 // Provisional ring-buffer view. Split each write at the 0x100-row boundary.
 void MenuList_writeRows(void *owner, const s16 *pos, MenuSpanCallback writeSpan) {
-    u8 *self = (u8 *)owner;
-    s16 start = *(s16 *)(self + 0x1c);
-    s16 end = *(s16 *)(self + 0x20);
-    s16 limit = *(s16 *)(self + 0x22);
+    MenuList *self = (MenuList *)owner;
+    s16 start = self->viewTop;
+    s16 end = self->drawnTop;
+    s16 limit = self->drawnBottom;
     s16 lo;
     s16 hi;
     s32 mask;
@@ -30,7 +31,7 @@ void MenuList_writeRows(void *owner, const s16 *pos, MenuSpanCallback writeSpan)
     }
 
     width = (s16)(hi - lo);
-    mask = *(s16 *)(self + 0x16) - 1;
+    mask = self->bufferHeight - 1;
     index = lo & mask;
     if (width <= 0) {
         return;
@@ -40,7 +41,7 @@ void MenuList_writeRows(void *owner, const s16 *pos, MenuSpanCallback writeSpan)
         if (width <= span) {
             span = width;
         }
-        writeSpan(*(u8 **)(self + 0x10) + ((index * *(s16 *)(self + 0x14)) * 2),
+        writeSpan((u8 *)self->buffer + ((index * self->bufferWidth) * 2),
                   (index & 0xff) << 9, span << 9);
         width -= span;
         index = (index + span) & mask;

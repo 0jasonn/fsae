@@ -16,7 +16,7 @@ MenuWork *Menu_releaseBlocks(MenuWork *menu) {
     Menu_Reset(menu);
     holder = menu;
     for (i = 0; i < 2; i++) {
-        ScrollIndicator_delete(&holder, *(void **)((u8 *)menu + 0x34c + i * 4));
+        ScrollIndicator_delete(&holder, menu->widgets[i]);
     }
     TocChapterList_delete(&holder, menu->itemList);
     Page_delete(&holder, menu->listLayout);
@@ -28,8 +28,8 @@ MenuWork *Menu_releaseBlocks(MenuWork *menu) {
     if (menu->scriptArchiveFile != NULL) {
         Heap_VirtualFree(menu, menu->scriptArchiveFile);
     }
-    ResourceAccessor_baseDtor(&menu->sub.resources[264]);
-    ResourceAccessor_baseDtor(menu->sub.resources);
+    ResourceAccessor_baseDtor(&menu->sub.manualResources);
+    ResourceAccessor_baseDtor(&menu->sub.commonResources);
     ((void (*)(void *))Menu_NoOp)(&menu->sub.list);
     ((void (*)(void *))Menu_NoOp2)(menu->soundPool);
     return menu;

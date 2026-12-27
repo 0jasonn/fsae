@@ -4,6 +4,8 @@
 #include "engine/misc.h"
 #include "game/pause_req.h"
 #include "game/area_origin.h"
+#include "knife/message/selectiondialog.h"
+#include "knife/comm/msgscrn.h"
 
 // Pairs of u16 (x and y bounds) indexed by player or effect number
 extern const u16 opdemoPlayerTargets[][2];
@@ -45,6 +47,13 @@ extern u8 titleSetTable[];
 #include "engine/palette_buff.h"
 #include "game/keyread.h"
 extern u8 titleDialogBuffer[];
+// Data of the title screen: the display mode it saves and the message screen of its dialog
+typedef struct TitleDialogBlock {
+    u32 savedDispMode;    // 0x00: object mapping bits of DISPCNT
+    u8 unk_04[0xb0];
+    KnifeMsgScrn msgScrn; // 0xb4: titleDialogData
+} TitleDialogBlock;
+extern TitleDialogBlock titleDialogBlock;
 extern const u8 titleDialogData[];
 
 extern const u8 spawnList_0537bc_set[];
@@ -59,7 +68,6 @@ extern const u8 spawnList_0538ac_set[];
 extern const u8 spawnList_0538ac_clear[];
 extern const u8 spawnList_0538e8_set[];
 extern const u8 spawnList_0538e8_clear[];
-extern u8 pauseDialogWindow[];
 extern const VoidFunc pauseHandlerTable[];
 extern u8 pauseDialogBuffer[];
 extern const u8 pauseDialogRect[];

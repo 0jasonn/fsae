@@ -66,8 +66,8 @@ void subTask_wall_paper_init(void) {
     }
 
     s32 language = KnifeApp_getCurrentLanguage(KnifeApp_getInstance());
-    *(u8 **)(lobbyTextSceneInfo + 0x38) = (u8 *)screenResources.bg[1].info.scrChunk->rawData;
-    Knife::Message::SetupTextRenderer((const Knife::Message::TextRenderSceneInfo *)lobbyTextSceneInfo,
+    lobbyTextSceneInfo.objBuffers[1] = screenResources.bg[1].info.scrChunk->rawData;
+    Knife::Message::SetupTextRenderer(&lobbyTextSceneInfo,
                                       (Knife::Message::Language)language, NULL);
     Knife_Message_setPendingPtr(0x100);
     KnifeApp *app = KnifeApp_getInstance();

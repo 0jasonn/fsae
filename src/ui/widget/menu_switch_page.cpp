@@ -43,22 +43,22 @@ extern "C" void Menu_SwitchPage(MenuWork *menu, const void *key, void *source, s
     resource = ((ResourceAccessor *)source)->find(0x6e747067, (const char *)key);
     if (resource != NULL) {
         holder = menu;
-        menu->sub.pageLayout = (s32)Page_create(&holder);
-        Layout_build((NTPGLayout *)menu->sub.pageLayout, &holder, (NTFileHeader *)resource, (ResourceAccessor *)source);
-        *(u16 *)((u8 *)menu->sub.pageLayout + 0x1c) = 0xae;
+        menu->sub.pageLayout = (NTPGLayout *)Page_create(&holder);
+        Layout_build(menu->sub.pageLayout, &holder, (NTFileHeader *)resource, (ResourceAccessor *)source);
+        menu->sub.pageLayout->minHeight = 0xae;
         Menu_SetActive(&menu->sub.list, menu->sub.pageLayout);
         menu->scrollButtons->contentHeight =
-            ((s16 *)menu->sub.list.layout)[5];
+            menu->sub.list.layout->height;
         ScrollButton_setScroll(menu->scrollButtons, menu->sub.list.viewTop);
         for (j = 0; j < 2; j++) {
             menu->views[j]->contentHeight =
-                ((s16 *)menu->sub.list.layout)[5];
+                menu->sub.list.layout->height;
             ScrollIndicator_setScroll(menu->views[j], menu->sub.list.viewTop);
         }
     }
 
     OS_WaitVBlankIntr();
-    Gx_loadPalette(*(u16 *)((u8 *)menu->sub.pageLayout + 0xc));
+    Gx_loadPalette(menu->sub.pageLayout->backgroundColor);
     i = 13;
     while (i > 0) {
         i--;

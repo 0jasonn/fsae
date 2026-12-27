@@ -4,6 +4,7 @@
 #include "knife/message/groupcreate.h"
 #include "knife/subtask/subtask_dialog.h"
 #include "ui/widget/baseduiview.h"
+#include "ui/fileselui.h"
 
 #define CTRL (&fileSelCtrl)
 
@@ -96,7 +97,7 @@ void groupCreateUIView_update(GroupCreateUIView *self) {
         break;
     case 5:
         if (UIObject_getDurationRatio(&groupCreate_row0Object0) == 0x1000) {
-            data_021806f0[0x53e] = 0x84;
+            fileSelCtrl.pendingFlag = 0x84;
         }
         break;
     case 6:

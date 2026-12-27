@@ -1,8 +1,9 @@
 #include "engine/functions.h"
+#include "ui/widget/text_box_pane.h"
 
 // The explicit branches preserve the three return blocks in the original selectors.
 s32 TextBox_getHorizontalAlignment(void *self) {
-    u8 alignment = ((u8 *)self)[0x3a] & 0xf;
+    u8 alignment = ((TextBoxPane *)self)->align & 0xf;
 
     if (alignment == 0) {
         goto zero;
@@ -22,7 +23,7 @@ two:
 }
 
 s32 TextBox_getVerticalAlignment(void *self) {
-    u8 alignment = ((u8 *)self)[0x3a] >> 4;
+    u8 alignment = ((TextBoxPane *)self)->align >> 4;
 
     if (alignment == 0) {
         goto zero;
@@ -41,16 +42,11 @@ two:
     return 2;
 }
 
-typedef struct TextBoxAlignmentBits {
-    u8 alignment : 2;
-    u8 unk_02 : 6;
-} TextBoxAlignmentBits;
-
 // Resolves the alignment flag (0x020b7028). A zero flag selects the fallback.
 s32 TextBox_getAlignment(void *self) {
     u32 alignment;
 
-    alignment = ((TextBoxAlignmentBits *)((u8 *)self + 0x44))->alignment;
+    alignment = ((TextBoxPane *)self)->flags.mode;
     switch (alignment) {
     case 0:
     default:

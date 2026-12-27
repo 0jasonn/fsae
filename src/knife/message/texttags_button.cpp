@@ -9,10 +9,10 @@ namespace Knife {
 namespace Message {
 
 void TextTokenizer::onReadButtonTag(Button button) {
-    u8 *token = NULL;
+    ValueToken *token = NULL;
 
     if (allocValueToken(this, Knife_Message_ButtonTagToken_vtable, &token)) {
-        *(s32 *)(token + 4) = button;
+        token->value = button;
         return;
     }
     Knife_Message_TextReader_cancel(textReader);

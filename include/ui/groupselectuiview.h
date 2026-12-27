@@ -84,10 +84,15 @@ public:
 // overlap groupSelListPanelFromX, which the move_in stores address directly). fileSelListPanel is the list panel object.
 extern u8 groupSelListPanel[];
 extern u8 groupSelListPanelFromX[0x7d4];
-extern u8 groupSelRoomTextLayout[];       // text table, the pointer at 0x10 is the string of the room not found
-extern u8 groupSelRoomNames[];       // four string pointers for the room names
-extern u8 groupSelTextSceneInfo[];       // Knife::Message::TextRenderSceneInfo of the group select text, message data at +0x48
-extern u8 groupSelMessageData[];       // message resource used by groupSelTextSceneInfo
+// Places of the two texts of a room, and the text shown when a room is not found
+typedef struct GroupSelRoomTextLayout {
+    UIPos2 pos[2];
+    const u16 *notFoundText;
+} GroupSelRoomTextLayout;
+extern const GroupSelRoomTextLayout groupSelRoomTextLayout;
+extern const u16 *const groupSelRoomNames[]; // the room names
+extern Knife::Message::TextRenderSceneInfo groupSelTextSceneInfo;       // the group select text
+extern u8 groupSelMessageData[];       // OAM buffer of the texts, used by groupSelTextSceneInfo
 #include "engine/screen_globals.h"
 #include "ui/link_palette.h"
 

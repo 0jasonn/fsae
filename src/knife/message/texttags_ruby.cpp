@@ -3,6 +3,7 @@
 #include "types.h"
 #include "knife/message/text_tokenizer.h"
 #include "knife/message/texttags.h"
+#include "knife/message/texttoken.h"
 
 // Knife::Message::TextTokenizer::onReadRubyBeginTag: the ruby begin token (vtable word and a Text, 16 bytes) is allocated
 // from the token pool (20 free bytes needed with its list entry) and receives a copy of the ruby text. When the pool has
@@ -11,22 +12,22 @@
 namespace Knife {
 namespace Message {
 
-static inline BOOL allocRubyToken(TextTokenizer *self, u8 **out) {
+static inline BOOL allocRubyToken(TextTokenizer *self, RubyBeginTagToken **out) {
     u32 freeBytes = self->poolSize - self->poolUsed;
     u8 *top = (u8 *)self->poolBase + freeBytes;
-    u8 *token;
+    RubyBeginTagToken *token;
 
     if (freeBytes - self->tokenCount * 4 < 0x14) {
         return 0;
     }
-    self->poolUsed += 0x10;
-    token = top - 0x10;
+    self->poolUsed += sizeof(RubyBeginTagToken);
+    token = (RubyBeginTagToken *)(top - sizeof(RubyBeginTagToken));
     if (token != NULL) {
-        *(void **)token = Knife_Message_RubyBeginTagToken_vtable;
-        ((Text *)(token + 4))->clear();
-        *(s32 *)(token + 4) = 0;
-        *(s32 *)(token + 8) = 0;
-        *(s32 *)(token + 0xc) = 0;
+        token->vtbl = Knife_Message_RubyBeginTagToken_vtable;
+        token->text.clear();
+        token->text.ces = NULL;
+        token->text.data = NULL;
+        token->text.size = 0;
     }
     *out = token;
     self->tokens[self->tokenCount] = (Token *)token;
@@ -37,7 +38,7 @@ static inline BOOL allocRubyToken(TextTokenizer *self, u8 **out) {
 // TextTokenizer::onReadRubyBeginTag(Text const*) (0x0208f118)
 void TextTokenizer::onReadRubyBeginTag(const Text *text) {
     Text copy;
-    u8 *token;
+    RubyBeginTagToken *token;
 
     copy.clear();
     token = NULL;
@@ -51,7 +52,7 @@ void TextTokenizer::onReadRubyBeginTag(const Text *text) {
         overflow = 1;
         return;
     }
-    *(Text *)(token + 4) = copy;
+    token->text = copy;
 }
 
 }

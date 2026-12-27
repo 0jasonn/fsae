@@ -9,10 +9,10 @@ namespace Knife {
 namespace Message {
 
 void TextTokenizer::onReadTextSETag(Voice voice) {
-    u8 *token = NULL;
+    ValueToken *token = NULL;
 
     if (allocValueToken(this, Knife_Message_TextSETagToken_vtable, &token)) {
-        *(s32 *)(token + 4) = voice;
+        token->value = voice;
         return;
     }
     Knife_Message_TextReader_cancel(textReader);
@@ -20,10 +20,10 @@ void TextTokenizer::onReadTextSETag(Voice voice) {
 }
 
 void TextTokenizer::onReadPictTag(Pictogram pictogram) {
-    u8 *token = NULL;
+    ValueToken *token = NULL;
 
     if (allocValueToken(this, Knife_Message_PictTagToken_vtable, &token)) {
-        *(s32 *)(token + 4) = pictogram;
+        token->value = pictogram;
         return;
     }
     Knife_Message_TextReader_cancel(textReader);

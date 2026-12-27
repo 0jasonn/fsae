@@ -8,6 +8,9 @@
 #include "types.h"
 #include "ui/widget/uiobject.h"
 #include "ui/oam_entry.h"
+#include "knife/message/rtinfo.h"
+#include "knife/message/selectiondialog.h"
+#include "ui/widget/ntpg_layout.h"
 
 // Four 32-bit entries in rodata (also copied to the stack by the functions that index them)
 typedef struct U32Table4 {
@@ -75,11 +78,10 @@ extern u32 lobbySavedVramSlot;                  // word saved from data_02117e60
 extern LobbyState *lobbyState;             // 0x02181864: the lobby state, set by subTask_lobby_init
 extern u16 lobbyPlayerNames[4][8];            // names of the four players as the lobby shows them (check_registered_player)
 extern LobbyState lobbyStateStorage;           // storage of the lobby state
-extern u8 lobbyTextSceneInfo[];                 // text render scene info of the lobby, buffer at +0x38
+extern Knife::Message::TextRenderSceneInfo lobbyTextSceneInfo;                 // text render scene of the lobby
 
 #include "engine/screen_globals.h"
 
-extern u8 pauseDialogWindow[];   // pauseDialogWindow, the selection dialog of the lobby
 extern u8 pauseDialogBuffer[];   // pauseDialogBuffer, screen block of the selection dialog (0x600 bytes)
 #include "engine/com_work.h"
 
@@ -112,8 +114,8 @@ void Page_release(void *obj, void *heap);
 void lobby_releaseObj(void *holder, void *obj);
 s32 lobby_selection_dialogUpdate(void);
 void lobby_setRecvParam(s32 index, s32 flag, s32 value);
-void lobby_callWithZeroPos(void *self, void *arg);
-void lobby_stepAndCall(void *self, void *arg);
+void lobby_callWithZeroPos(NTPGLayout *self, void *arg);
+void lobby_stepAndCall(NTPGLayout *self, void *arg);
 s32 lobby_updateNone(void);
 void subTask_lobby_init(void); // 0x020b1378
 void subTask_lobby_end(void);

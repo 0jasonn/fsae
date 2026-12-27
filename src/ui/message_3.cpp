@@ -17,7 +17,7 @@ void MessageInitialize(void) {
     MemClearFast(msgWindowSlots, 0x10);
     MemClearFast(msgDrawnWindowSlots, 0x10);
     MemClearFast(msgSelectState, 4);
-    msgWindowSerial[0] = 0;
+    messageStatics.windowSerial[0] = 0;
 }
 
 void TelopInitialize(void) {
@@ -25,7 +25,7 @@ void TelopInitialize(void) {
     MemClearFast(&telopBox, 0xe8);
     MemClearFast(telopWindowSlots, 0x10);
     MemClearFast(telopDrawnWindowSlots, 0x10);
-    msgWindowSerial[1] = 0;
+    messageStatics.windowSerial[1] = 0;
 }
 
 // Functions in this file (original names from the debug build):
@@ -46,7 +46,7 @@ void Message(void) {
     case 1:
         messageBox.lineChangeReq = 0;
         messageBox.state = 1;
-        msgWindowSerial[0] = (msgWindowSerial[0] + 1) | 0x80;
+        messageStatics.windowSerial[0] = (messageStatics.windowSerial[0] + 1) | 0x80;
         break;
     case 0x87:
         if (messageBox.windowPhase <= 1) {

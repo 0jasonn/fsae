@@ -5,6 +5,7 @@
 #include "ui/modeselui.h"
 #include "ui/shared_menu_state.h"
 #include "ui/fileselui_move.h"
+#include "ui/fileselui.h"
 
 // fileSelUIView::move (0x020a7a60) and its wrappers for the mode 0, 1 and 3 move kinds: 0x020a8138, 0x020a8148,
 // 0x020a8168. The mode 2 wrapper at 0x020a8158 is matched in symbols.txt as CARD_LockBackup and is not defined here.
@@ -74,7 +75,7 @@ void fileSelUIView_move(void *self, s32 mode) {
         }
         break;
     case 1:
-        slotOffset = data_021806f0[0x53d] * 0x30;
+        slotOffset = fileSelCtrl.selectedSlot * 0x30;
         x = fileSelTitlePos.x;
         UIObject_setPos(&CTRL->uiObjects[54], x, fileSelTitlePos.y);
         UIObject_setPos(&CTRL->uiObjects[4], sTopPanelPos[0], sTopPanelPos[1] + sTopPanelHiddenY);

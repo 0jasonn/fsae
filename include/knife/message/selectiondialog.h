@@ -55,4 +55,6 @@ BOOL Knife_Message_selectionDialog_update_close(void *a);
 BOOL Knife_Message_selectionDialog_update_open(void *a);
 }
 
+extern KnifeSelectDialog pauseDialogWindow; // the dialog of the pause menu and of the lobby
+
 #endif

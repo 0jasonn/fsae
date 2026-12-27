@@ -1,5 +1,7 @@
 #include "ui/setuptext.h"
 #include "knife/app/knife_app.h"
+#include "ui/fileselui.h"
+#include "ui/fileselui_view.h"
 
 
 // modeSelUIView::setupTextRender() (0x020a9ce0): centres the common text (message 0x84f) on the two option targets,
@@ -9,7 +11,6 @@ void modeSelUIView_setupTextRender(ModeSelUIView *self) {
     s32 width;
     s32 half;
     UIViewTextTarget *target;
-    u8 *getter;
     u8 **cellBufferRef;
 
     Knife_Message_CleanupTextRenderer();
@@ -26,14 +27,10 @@ void modeSelUIView_setupTextRender(ModeSelUIView *self) {
         target->height = 0xe;
         target->cellBase = *cellBufferRef + target->cellIndex * 0x20;
     }
-    *(s32 *)(viewTextSceneInfo + 0x38) = *(s32 *)(data_021806f0 + 0x6ac);
-    getter = (u8 *)self->base.parent;
-    if (getter != NULL) {
-        getter += 0x30;
-    }
-    Knife::Message::SetupTextRenderer((const Knife::Message::TextRenderSceneInfo *)viewTextSceneInfo,
+    viewTextSceneInfo.objBuffers[1] = fileSelCtrl.bg1ScreenBuffer;
+    Knife::Message::SetupTextRenderer(&viewTextSceneInfo,
                                       (Knife::Message::Language)KnifeApp_getCurrentLanguage(KnifeApp_getInstance()),
-                                      (Knife::Message::IExTextGetter *)getter);
+                                      (Knife::Message::IExTextGetter *)(KnifeTextProvider *)(fileSelUIView *)self->base.parent);
     DC_FlushRange(*cellBufferRef + 0x6400, 0xa80);
     subTaskSendBgChar(1, *cellBufferRef + 0x6400, 0x6400, 0xa80);
 }

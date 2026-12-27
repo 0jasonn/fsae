@@ -1,6 +1,7 @@
 #include "ui/setuptext.h"
 #include "game/fs_api.h"
 #include "knife/app/knife_app.h"
+#include "ui/fileselui.h"
 
 // fileSelUIView::setupTextRender() (0x020a777c): lays out the three save slot texts. A slot with a save uses the file
 // name text, an empty one the common text (message 0x84f) centred on the screen; then the targets are registered with
@@ -10,7 +11,6 @@ void fileSelUIView_setupTextRender(FileSelUIView *self) {
     s32 half;
     u32 i;
     UIViewTextTarget *target;
-    u8 *getter;
     s32 column;
     u8 **cellBufferRef;
 
@@ -38,14 +38,10 @@ void fileSelUIView_setupTextRender(FileSelUIView *self) {
         }
         target->cellBase = *cellBufferRef + target->cellIndex * 0x20;
     }
-    *(s32 *)(viewTextSceneInfo + 0x38) = *(s32 *)(data_021806f0 + 0x6ac);
-    getter = (u8 *)self;
-    if (getter != NULL) {
-        getter += 0x30;
-    }
-    Knife::Message::SetupTextRenderer((const Knife::Message::TextRenderSceneInfo *)viewTextSceneInfo,
+    viewTextSceneInfo.objBuffers[1] = fileSelCtrl.bg1ScreenBuffer;
+    Knife::Message::SetupTextRenderer(&viewTextSceneInfo,
                                       (Knife::Message::Language)KnifeApp_getCurrentLanguage(KnifeApp_getInstance()),
-                                      (Knife::Message::IExTextGetter *)getter);
+                                      (Knife::Message::IExTextGetter *)(KnifeTextProvider *)(fileSelUIView *)self);
     DC_FlushRange(*cellBufferRef + 0x6400, 0xa80);
     subTaskSendBgChar(1, *cellBufferRef + 0x6400, 0x6400, 0xa80);
 }

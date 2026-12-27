@@ -17,16 +17,18 @@ Knife::Message::KMsgFileReader *Knife_Message_KMsgFileReader_dtor_KMsgFileReader
 
 // KMsgFileReader::~KMsgFileReader, non-deleting dtor (0x0208e1c4): sets the vtable and finalizes
 extern "C" void *gz_Knife_Message_KMsgFileReader_dtor_KMsgFileReader_08e1c4(void *self);
-void *gz_Knife_Message_KMsgFileReader_dtor_KMsgFileReader_08e1c4(void *self) {
-    *(void **)self = Knife_Message_KMsgFileReader_vtable;
-    ((Knife::Message::KMsgFileReader *)self)->finalize();
+void *gz_Knife_Message_KMsgFileReader_dtor_KMsgFileReader_08e1c4(void *selfv) {
+    Knife::Message::KMsgFileReader *self = (Knife::Message::KMsgFileReader *)selfv;
+    self->vtbl = Knife_Message_KMsgFileReader_vtable;
+    self->finalize();
     return self;
 }
 
 // KMsgFileReader::~KMsgFileReader, deleting dtor (0x0208e1e4): as above, then frees the block
-void *gz_Knife_Message_KMsgFileReader_dtor_KMsgFileReader_08e1e4(void *self) {
-    *(void **)self = Knife_Message_KMsgFileReader_vtable;
-    ((Knife::Message::KMsgFileReader *)self)->finalize();
+void *gz_Knife_Message_KMsgFileReader_dtor_KMsgFileReader_08e1e4(void *selfv) {
+    Knife::Message::KMsgFileReader *self = (Knife::Message::KMsgFileReader *)selfv;
+    self->vtbl = Knife_Message_KMsgFileReader_vtable;
+    self->finalize();
     operator delete(self);
     return self;
 }
@@ -34,22 +36,22 @@ void *gz_Knife_Message_KMsgFileReader_dtor_KMsgFileReader_08e1e4(void *self) {
 // Knife::Message::KMsgFileReader::initialize (0x0208e20c): accepts a KMSG header with version 1.
 BOOL Knife_Message_KMsgFileReader_initialize(void *self, const void *data, u32 size) {
     Knife::Message::KMsgFileReader *reader;
-    u8 *fileData;
+    Knife::Message::KMsgFileHeader *header;
 
     reader = (Knife::Message::KMsgFileReader *)self;
-    fileData = (u8 *)data;
+    header = (Knife::Message::KMsgFileHeader *)data;
     reader->finalize();
-    if (fileData == NULL || size < 0x10) {
+    if (header == NULL || size < sizeof(Knife::Message::KMsgFileHeader)) {
         return FALSE;
     }
-    reader->data = fileData;
-    reader->body = fileData + 0x10;
+    reader->data = header;
+    reader->body = (Knife::Message::TextHeader *)(header + 1);
     reader->size = size;
-    if (*(u32 *)reader->data != 0x47534d4b) { // "KMSG"
+    if (reader->data->signature != 0x47534d4b) { // "KMSG"
         reader->finalize();
         return FALSE;
     }
-    if (*(u16 *)(reader->data + 4) != 1 || *(u16 *)(reader->data + 6) != 0) {
+    if (reader->data->version != 1 || reader->data->minorVersion != 0) {
         reader->finalize();
         return FALSE;
     }

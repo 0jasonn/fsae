@@ -8,6 +8,7 @@
 #include "ui/shared_menu_state.h"
 #include "ui/view_construction.h"
 #include "ui/view_motion.h"
+#include "ui/fileselui.h"
 
 #define NAME_CTRL (&fileSelCtrl)
 
@@ -38,7 +39,7 @@ void nameEntryUIView_updateCursor(void *selfPtr) {
             if (self->nameLength == 0) {
                 nameEntryUIView_moveOut(self);
                 self->exitState = 3;
-                data_021806f0[0x53d] = 0;
+                fileSelCtrl.selectedSlot = 0;
                 SoundReq(0x44);
                 return;
             }

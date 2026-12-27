@@ -13,7 +13,6 @@
 
 // Stage select: sr_exit, stagesel_dialogDisp, stagesel_dialogDelete, ssel_pause_dialogDisp.
 
-extern SselDialogParams sselDialogParams;
 
 extern const SselDialogRow sselDialogRows[];
 extern const u8 sselDialogMsgScrn[];
@@ -37,15 +36,15 @@ void sr_exit(void) {
 // message screen, copies the default message screen description, sets the palette entries of the layout kind (the
 // layout's high bits) and builds the message screen; then plays the sound of the entry.
 void stagesel_dialogDisp(u8 index, u32 unused) {
-    u8 msgScreen[0x38];
+    KnifeMsgScrn msgScreen;
     u16 *palette;
 
-    sselDialogParams.charInfo = 0x1001;
-    sselDialogParams.bgVramBase = 0x06000000;
-    sselDialogParams.msgScrn = &KnifeApp_getInstance()->screenTokenizer;
-    MI_CpuCopy(sselDialogMsgScrn, msgScreen, 0x38);
-    msgScreen[0x12] = 0x17;
-    *(u32 *)(msgScreen + 0xc) = 0;
+    sselDialogParams.msgScrn.charInfo = 0x1001;
+    sselDialogParams.msgScrn.screenBuffer = (u16 *)0x06000000;
+    sselDialogParams.msgScrn.appWork = &KnifeApp_getInstance()->screenTokenizer;
+    MI_CpuCopy(sselDialogMsgScrn, &msgScreen, sizeof(msgScreen));
+    msgScreen.styleFlags = 0x17;
+    msgScreen.unk_0c = 0;
     palette = (u16 *)0x05000000;
     switch (sselDialogRows[index].layout >> 4) {
     case 0:
@@ -72,12 +71,9 @@ void stagesel_dialogDisp(u8 index, u32 unused) {
     }
     palette[0x1e] = 0x7fff;
     palette[0x1f] = 0xc63;
-    knife_MakeMsgScreen(sselDialogRows[index].msgIndex, msgScreen);
+    knife_MakeMsgScreen(sselDialogRows[index].msgIndex, &msgScreen);
     SoundReq(sselDialogRows[index].sfxId);
 }
-
-// The callers pass the last two arguments as full words (the definition reads them as bytes).
-extern "C" void Knife_Message_selectionDialog_doModal(void *dialog, u16 msgId, s32 a, s32 b, s32 c);
 
 // Closes the stage select dialog: stops the dialog sound and loads the stage select screen data again
 void stagesel_dialogDelete(void) {
@@ -95,23 +91,23 @@ void ssel_pause_dialogDisp(u32 index, s32 unused, u8 value) {
     u16 *palette;
 
     MI_CpuFill(pauseDialogBuffer, 0, 0x800);
-    sselDialogParams.pauseCharInfo = 0x1091;
-    sselDialogParams.dialogBuffer = pauseDialogBuffer;
-    sselDialogParams.msgScrnPause = &KnifeApp_getInstance()->screenTokenizer;
-    sselDialogParams.pauseStyleFlags = 0x17;
+    sselDialogParams.pauseMsgScrn.charInfo = 0x1091;
+    sselDialogParams.pauseMsgScrn.screenBuffer = (u16 *)pauseDialogBuffer;
+    sselDialogParams.pauseMsgScrn.appWork = &KnifeApp_getInstance()->screenTokenizer;
+    sselDialogParams.pauseMsgScrn.styleFlags = 0x17;
     layoutBase = 0xe5f;
-    sselDialogParams.unk_78 = 0;
+    sselDialogParams.pauseMsgScrn.unk_0c = 0;
     palette = (u16 *)0x05000000;
     palette[0x46] = layoutBase;
     palette[0x47] = layoutBase + 0xa0;
     palette[0x48] = layoutBase + 0x140;
     palette[0x4f] = layoutBase - 0x1fc;
-    Knife_Message_selectionDialog_initWithMsgScrn(sselPauseDialog, sselPauseMsgScrn);
-    sselPauseDialog[0x6a] = 4;
+    Knife_Message_selectionDialog_initWithMsgScrn(&sselPauseDialog, sselPauseMsgScrn);
+    sselPauseDialog.highlightPalette = 4;
     if (KnifeApp_isWirelessMode(KnifeApp_getInstance()) != 0 && localPlayerIndex != 0) {
-        Knife_Message_selectionDialog_setVisible(sselPauseDialog, 0);
+        Knife_Message_selectionDialog_setVisible(&sselPauseDialog, 0);
     } else {
-        Knife_Message_selectionDialog_setVisible(sselPauseDialog, 1);
+        Knife_Message_selectionDialog_setVisible(&sselPauseDialog, 1);
     }
-    Knife_Message_selectionDialog_doModal(sselPauseDialog, (u16)index, unused, value, 0);
+    Knife_Message_selectionDialog_doModal(&sselPauseDialog, (u16)index, unused, value, 0);
 }

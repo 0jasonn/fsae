@@ -2,6 +2,7 @@
 #include "global.h"
 #include "types.h"
 #include "knife/message/text_tokenizer.h"
+#include "knife/message/texttoken.h"
 
 // Knife::Message::RubyEndTagToken and RubyBeginTagToken, 0x0208f394 to 0x0208f434. Each has the deleting dtor (slot 1,
 // frees the block), dtorSlot (slot 0, empty), getLength, isEOL and getText (constants), and analyze (slot 5), which calls the
@@ -55,9 +56,9 @@ void *Knife_Message_RubyBeginTagToken_dtor_RubyBeginTagToken(void *self) {
 namespace Knife {
 namespace Message {
 
-// RubyBeginTagToken::analyze(ITokenAnalyzer*, int) const (0x0208f3f4): passes the ruby text (+0x04) to analyzer slot 15
+// RubyBeginTagToken::analyze(ITokenAnalyzer*, int) const (0x0208f3f4): passes the ruby text to analyzer slot 15
 s32 RubyBeginTagToken::analyze(ITokenAnalyzer *analyzer, int index) const {
-    analyzer->slot15((const u8 *)this + 4);
+    analyzer->slot15(&text);
     return 1;
 }
 

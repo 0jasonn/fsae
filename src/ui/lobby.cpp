@@ -80,7 +80,7 @@ void subTask_lobby_init(void) {
     lobbyState->bg2ScreenBuffer = EL_GetGlobalAdr(0x600, 0x20);
     lobbyState->dialogCharBuffer = EL_GetGlobalAdr(0x5000, 0x20);
     MIi_CpuClearFast(0, pauseDialogBuffer, 0x600);
-    Knife_Message_selectionDialog_clear(pauseDialogWindow);
+    Knife_Message_selectionDialog_clear(&pauseDialogWindow);
     for (i = 0; i < 4; i++) {
         lobbyState->palette[i] = 3;
     }
@@ -147,8 +147,8 @@ void subTask_lobby_init(void) {
         screenResources.panelPos[n].y = LOBBY_OBJECTS[28 + n].pos.y >> 12;
     }
     language = KnifeApp_getCurrentLanguage(KnifeApp_getInstance());
-    *(u8 **)((u8 *)lobbyTextSceneInfo + 0x38) = (u8 *)screenResources.bg[1].info.scrChunk->rawData;
-    Knife::Message::SetupTextRenderer((const Knife::Message::TextRenderSceneInfo *)lobbyTextSceneInfo,
+    lobbyTextSceneInfo.objBuffers[1] = screenResources.bg[1].info.scrChunk->rawData;
+    Knife::Message::SetupTextRenderer(&lobbyTextSceneInfo,
                                       (Knife::Message::Language)language, 0);
     Knife_Message_setPendingPtr(0xde);
     {
@@ -443,8 +443,8 @@ void connectCheck(void) {
         screenFlags.lobbyNextScreen = 3;
         screenFlags.lobbyError = -1;
         subtask_dialogDelete();
-        if (Knife_Message_selectionDialog_isModal(pauseDialogWindow)) {
-            Knife_Message_selectionDialog_stop(pauseDialogWindow);
+        if (Knife_Message_selectionDialog_isModal(&pauseDialogWindow)) {
+            Knife_Message_selectionDialog_stop(&pauseDialogWindow);
             subTaskSendScr(0, pauseDialogBuffer, 0, 0x400);
         }
         SoundReq(0x40);
@@ -458,8 +458,8 @@ void connectCheck(void) {
         screenFlags.lobbyNextScreen = 3;
         screenFlags.lobbyError = -1;
         subtask_dialogDelete();
-        if (Knife_Message_selectionDialog_isModal(pauseDialogWindow)) {
-            Knife_Message_selectionDialog_stop(pauseDialogWindow);
+        if (Knife_Message_selectionDialog_isModal(&pauseDialogWindow)) {
+            Knife_Message_selectionDialog_stop(&pauseDialogWindow);
             subTaskSendScr(0, pauseDialogBuffer, 0, 0x400);
         }
         SoundReq(0x40);
@@ -814,21 +814,21 @@ s32 update_recruits_friends(void) {
         }
         break;
     }
-    if (Knife_Message_selectionDialog_isModal(pauseDialogWindow)) {
+    if (Knife_Message_selectionDialog_isModal(&pauseDialogWindow)) {
         if (lobbyState->localPlayerIndex == 0 && lobbyState->playerCount == 1) {
-            Knife_Message_selectionDialog_close(pauseDialogWindow);
+            Knife_Message_selectionDialog_close(&pauseDialogWindow);
             lobbyState->isQuitConfirm = 0;
         }
     } else if (done) {
         if (lobbyState->step != 0x14) {
-            if (Knife_Message_selectionDialog_getResult(pauseDialogWindow) == 1 && ((s8 *)pauseDialogWindow)[4] == 1) {
+            if (Knife_Message_selectionDialog_getResult(&pauseDialogWindow) == 1 && pauseDialogWindow.selected == 1) {
                 UIObject_movePos(OBJ(0), 0x100000, sTopPanelHiddenY << 12, sPanelMoveFrames, ANIMATION_CURVE_EASE_IN);
                 UIObject_movePos(OBJ(4), 0x18000, (sListPanelHiddenY + 0xb4) << 12, sPanelMoveFrames, ANIMATION_CURVE_EASE_IN);
                 UIObject_movePos(OBJ(2), 0x100000, (sListPanelHiddenY + 0xc0) << 12, sPanelMoveFrames, ANIMATION_CURVE_EASE_IN);
                 UIObject_movePos(OBJ(29), -0x100000, 0, sViewMoveFrames, ANIMATION_CURVE_EASE_IN);
                 UIObject_movePos(OBJ(30), -0x100000, 0, sViewMoveFrames, ANIMATION_CURVE_EASE_IN);
                 lobbyState->step = 0xf;
-                pauseDialogWindow[6] = 0;
+                pauseDialogWindow.result = 0;
                 MachiukeStop();
             }
             lobbyState->isQuitConfirm = 0;
@@ -896,7 +896,7 @@ s32 update_recruits_friends(void) {
                 lobbyState->step = 0x14;
                 gameState.playerCount = CountBits(ComGetStatus() & 0xf);
                 exchange_savedata();
-                Knife_Message_selectionDialog_close(pauseDialogWindow);
+                Knife_Message_selectionDialog_close(&pauseDialogWindow);
             }
             lobbyState->startDelayCount++;
         } else {
@@ -1518,10 +1518,10 @@ void lobby_selection_dialogDisp(u32 msgId, s32 index, u8 flag) {
     info.unk_18[0] = 6;
     info.widthPx = 0xf0;
     info.appWork = &KnifeApp_getInstance()->screenTokenizer;
-    Knife_Message_selectionDialog_initWithMsgScrn(pauseDialogWindow, &info);
-    pauseDialogWindow[0x6a] = 0xb;
-    Knife_Message_selectionDialog_setVisible(pauseDialogWindow, 1);
-    Knife_Message_selectionDialog_doModal(pauseDialogWindow, (u16)msgId, index, flag, 1);
+    Knife_Message_selectionDialog_initWithMsgScrn(&pauseDialogWindow, &info);
+    pauseDialogWindow.highlightPalette = 0xb;
+    Knife_Message_selectionDialog_setVisible(&pauseDialogWindow, 1);
+    Knife_Message_selectionDialog_doModal(&pauseDialogWindow, (u16)msgId, index, flag, 1);
     lobbySavedVramSlot = *(u32 *)data_02117e60;
     *(u32 *)data_02117e60 = 0;
 }
@@ -1530,7 +1530,7 @@ void lobby_selection_dialogDisp(u32 msgId, s32 index, u8 flag) {
 // lobby_selection_dialogUpdate() (0x020b4d68): updates the selection dialog window, flushes its 0x600 byte screen block
 // and sends it to the VBlank queue. Returns 0
 s32 lobby_selection_dialogUpdate(void) {
-    Knife_Message_selectionDialog_update(pauseDialogWindow);
+    Knife_Message_selectionDialog_update(&pauseDialogWindow);
     DC_FlushRange(pauseDialogBuffer, 0x600);
     subTaskSendScr(0, pauseDialogBuffer, 0, 0x600);
     return 0;

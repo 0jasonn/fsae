@@ -4,6 +4,7 @@
 #include "knife/message/playstyle_update.h"
 #include "knife/comm/wireless_manager.h"
 #include "ui/shared_menu_state.h"
+#include "ui/fileselui.h"
 #define CTRL (&fileSelCtrl)
 
 
@@ -112,7 +113,7 @@ void playStyleSelUIView_update(PlayStyleSelUIView *self) {
         break;
     case 7:
         if (--self->timer == 0) {
-            data_021806f0[0x53e] = 0x84;
+            fileSelCtrl.pendingFlag = 0x84;
         }
         break;
     }

@@ -3,6 +3,8 @@
 
 #include "types.h"
 #include "ui/widget/uiobject.h"
+#include "knife/message/rtinfo.h"
+#include "engine/screen_globals.h"
 
 class nameEntryUIView;
 
@@ -12,8 +14,8 @@ typedef struct NameEntryLoadTable {
 
 extern const NameEntryLoadTable nameEntrySlotCharTable;
 extern const UIPos2 nameEntryTabPos[]; // positions of the four keyboard tabs
-extern u8 nameEntryBgInfo[];
-extern u8 nameEntryTextSceneInfo[]; // text render scene of the name entry screen
+extern BGInfo nameEntryBgInfo; // = fileSelCtrl.slotsA[1].info
+extern Knife::Message::TextRenderSceneInfo nameEntryTextSceneInfo; // text render scene of the name entry screen
 
 extern "C" {
 void nameEntryUIView_updateScreen(void *self, s32 mode);

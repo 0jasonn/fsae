@@ -70,7 +70,7 @@ void title_init(void) {
     mapState.scrollX = zero;
     mapState.scrollY = 0x5b;
     SetTblSetWorks(titleSetTable);
-    *(u32 *)&titleDialogBlock = *dispcnt & 0x300010;
+    titleDialogBlock.savedDispMode = *dispcnt & 0x300010;
     *dispcnt = (*dispcnt & 0xffcfffef) | 0x100010;
     effectState.messageIndex = zero;
     taskSubStep++;
@@ -349,9 +349,9 @@ void title_back(void) {
 void knife_title_dialogDisp(s32 index) {
     displayState.bg[0].scrollY = 0;
     knife_title_dialogDelete();
-    *(u8 **)((u8 *)&titleDialogBlock + 0xe8) = (u8 *)&KnifeApp_getInstance()->screenTokenizer;
-    *(u8 **)((u8 *)&titleDialogBlock + 0xb8) = titleDialogBuffer;
-    *(u8 **)((u8 *)&titleDialogBlock + 0xb4) = hudTileMap[cockpitState.bufferIndex];
+    titleDialogBlock.msgScrn.appWork = &KnifeApp_getInstance()->screenTokenizer;
+    titleDialogBlock.msgScrn.charBase = titleDialogBuffer;
+    titleDialogBlock.msgScrn.screenBuffer = (u16 *)hudTileMap[cockpitState.bufferIndex];
     MIi_CpuClear32(0, hudTileMap[0], 0x800);
     MIi_CpuClear32(0, hudTileMap[1], 0x800);
     knife_MakeMsgScreen((u16)index, titleDialogData);

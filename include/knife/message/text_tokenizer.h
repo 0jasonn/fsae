@@ -87,15 +87,6 @@ public:
     s32 analyze(ITokenAnalyzer *analyzer, int index) const;
 };
 
-class RubyBeginTagToken {
-public:
-    void dtorSlot(void);
-    s32 getLength(void) const;
-    BOOL isEOL(void) const;
-    BOOL getText(Text *out) const;
-    s32 analyze(ITokenAnalyzer *analyzer, int index) const;
-};
-
 class TerminateToken {
 public:
     void dtorSlot(void);
@@ -177,6 +168,19 @@ public:
     ICharacterEncodingScheme *ces; // 0x00
     const void *data;              // 0x04
     u32 size;                      // 0x08: bytes
+};
+
+// RubyBeginTagToken: the analyze function passes the ruby text to the analyzer
+class RubyBeginTagToken {
+public:
+    void dtorSlot(void);
+    s32 getLength(void) const;
+    BOOL isEOL(void) const;
+    BOOL getText(Text *out) const;
+    s32 analyze(ITokenAnalyzer *analyzer, int index) const;
+
+    void *vtbl; // 0x00
+    Text text;  // 0x04
 };
 
 // Knife::Message::IAppInfoGetter: the application's info for the tags. Declared without definitions, so no vtable is

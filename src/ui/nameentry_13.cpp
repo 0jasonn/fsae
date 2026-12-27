@@ -7,6 +7,7 @@
 #include "knife/subtask/subtask.h"
 #include "ui/widget/uiobject.h"
 #include "ui/shared_menu_state.h"
+#include "ui/view_construction.h"
 
 // Functions in this file (provisional name for a func_ address):
 //   nameEntryUIView_cleanupText nameEntryUIView_cleanupText (0x020ae824): tail call to Knife_Message_CleanupTextRenderer (0x020a2d30)
@@ -19,7 +20,7 @@ void nameEntryUIView_cleanupText(void) {
 // Functions in this file (original names from the debug build):
 //   nameEntryUIView::getPosFromSelIndex() const (0x020ae830), nameEntryUIView::getPosFromNameIndex() const (0x020ae8c0),
 //   nameEntryUIView::getTextFromIndex(long) const (0x020ae908), nameEntryUIView_getSelectedText (0x020ae954, provisional name
-//   nameEntryUIView_getSelectedText: the text of the entry at the cursor index in offset 0x4a)
+//   nameEntryUIView_getSelectedText: the text of the entry at the cursor index)
 
 extern u8 nameEntryTabPosY[];
 
@@ -28,36 +29,34 @@ u16 nameEntryUIView_getTextFromIndex(void *self, s32 index);
 const void *Knife_Comm_selectDataTable(s32 unused, s32 flag);
 }
 
-// nameEntryUIView::getPosFromSelIndex (0x020ae830): position of the selected entry; the index is at offset 0x46 when set,
-// otherwise the entry at offset 0x4a
-UIPos2 nameEntryUIView_getPosFromSelIndex(void *self) {
-    u8 *obj;
+// nameEntryUIView::getPosFromSelIndex (0x020ae830): position of the selected entry: the tab of the group when one is set,
+// otherwise the entry at selIndex
+UIPos2 nameEntryUIView_getPosFromSelIndex(void *selfv) {
+    nameEntryUIView *self = (nameEntryUIView *)selfv;
     s32 sel;
     s32 idx;
     UIPos2 pos;
 
-    obj = (u8 *)self;
-    sel = (s8)obj[0x46];
+    sel = self->group;
     if (sel != 0) {
         idx = sel - 1;
         pos.x = nameEntryTabPos[idx].x + 0x14;
         pos.y = *(s32 *)(nameEntryTabPosY + idx * 8) + 8;
     } else {
-        idx = (s16)*(s16 *)(obj + 0x4a) + 6;
+        idx = self->selIndex + 6;
         pos.x = nameEntryTextTargets[idx].column * 8 + 6;
         pos.y = nameEntryTextTargets[idx].row * 8 + 6;
     }
     return pos;
 }
 
-// nameEntryUIView::getPosFromNameIndex (0x020ae8c0): screen position of the name entry at the index in offset 0x42
-UIPos2 nameEntryUIView_getPosFromNameIndex(void *self) {
-    u8 *obj;
+// nameEntryUIView::getPosFromNameIndex (0x020ae8c0): screen position of the name entry after the last character
+UIPos2 nameEntryUIView_getPosFromNameIndex(void *selfv) {
+    nameEntryUIView *self = (nameEntryUIView *)selfv;
     UIViewTextTarget *item;
     UIPos2 pos;
 
-    obj = (u8 *)self;
-    item = &nameEntryTextTargets[(s8)obj[0x42]];
+    item = &nameEntryTextTargets[self->nameLength];
     pos.x = item->column * 8 + 8;
     pos.y = item->row * 8 + 8;
     return pos;
@@ -65,23 +64,23 @@ UIPos2 nameEntryUIView_getPosFromNameIndex(void *self) {
 
 // nameEntryUIView::getTextFromIndex (0x020ae908): the character of the entry; the first six are in the view, the others
 // come from the table of the language flag
-u16 nameEntryUIView_getTextFromIndex(void *self, s32 index) {
-    u8 *obj;
+u16 nameEntryUIView_getTextFromIndex(void *selfv, s32 index) {
+    nameEntryUIView *self = (nameEntryUIView *)selfv;
     s32 id;
     const void *table;
 
-    obj = (u8 *)self;
     id = nameEntryTextTargets[index].msgId - 0x2328;
     if (index < 6) {
-        return *(u16 *)(obj + 0x34 + index * 2);
+        return self->name[index];
     }
-    table = Knife_Comm_selectDataTable((s32)self, (s8)obj[0x47]);
+    table = Knife_Comm_selectDataTable((s32)self, self->charSet);
     return *(u16 *)((u8 *)table + (id - 6) * 2);
 }
 
-// nameEntryUIView_getSelectedText (0x020ae954): the character at the cursor (offset 0x4a, biased by 6)
-u16 nameEntryUIView_getSelectedText(void *self) {
-    return nameEntryUIView_getTextFromIndex(self, (s16)*(s16 *)((u8 *)self + 0x4a) + 6);
+// nameEntryUIView_getSelectedText (0x020ae954): the character at the cursor (the first six entries are the name)
+u16 nameEntryUIView_getSelectedText(void *selfv) {
+    nameEntryUIView *self = (nameEntryUIView *)selfv;
+    return nameEntryUIView_getTextFromIndex(self, self->selIndex + 6);
 }
 
 // nameEntryUIView::moveOut (0x020ae968): slides the two title objects, the list and the panel off the screen

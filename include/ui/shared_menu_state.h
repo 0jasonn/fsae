@@ -3,9 +3,6 @@
 
 #include "types.h"
 
-// Shared state storage used by the file, group, and name-entry menus.
-extern u8 data_021806f0[];
-
 // One text target of a UI view (0x34 bytes): where the text is drawn in the cell buffer
 typedef struct UIViewTextTarget {
     s32 msgId;       // 0x00

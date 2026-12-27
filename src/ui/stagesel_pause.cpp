@@ -172,7 +172,7 @@ void ssel_pause_return_to_title(void) {
 }
 
 // stagesel_dialog, 0x0207abb4. Stage select dialog, once per frame. taskSubStep 0 waits for the answer of the
-// selection dialog (sselPauseDialog), 1 waits for the confirmation in the pause dialog.
+// selection dialog (&sselPauseDialog), 1 waits for the confirmation in the pause dialog.
 void stagesel_dialog(void) {
     u16 value;
     if (CommFrameSync() == 0) {
@@ -183,7 +183,7 @@ void stagesel_dialog(void) {
     playerKeys[1] = value;
     playerKeys[2] = value;
     playerKeys[3] = value;
-    Knife_Message_selectionDialog_update(sselPauseDialog);
+    Knife_Message_selectionDialog_update(&sselPauseDialog);
     if (KnifeApp_isWirelessMode(KnifeApp_getInstance()) == 0 || localPlayerIndex == 0) {
         ssel_pause_dialogUpdate();
     }
@@ -193,14 +193,14 @@ void stagesel_dialog(void) {
     CommFrameUpdate();
     switch (taskSubStep) {
     case 0:
-        if (Knife_Message_selectionDialog_getResult(sselPauseDialog) == 2) {
+        if (Knife_Message_selectionDialog_getResult(&sselPauseDialog) == 2) {
             taskStep = 4;
             return;
         }
-        if (Knife_Message_selectionDialog_getResult(sselPauseDialog) != 1) {
+        if (Knife_Message_selectionDialog_getResult(&sselPauseDialog) != 1) {
             return;
         }
-        if ((s8)sselPauseDialog[4] == 0) {
+        if (sselPauseDialog.selected == 0) {
             taskStep = 4;
             return;
         }
@@ -212,15 +212,15 @@ void stagesel_dialog(void) {
         taskSubStep = 1;
         return;
     case 1:
-        if (Knife_Message_selectionDialog_getResult(sselPauseDialog) == 2) {
+        if (Knife_Message_selectionDialog_getResult(&sselPauseDialog) == 2) {
             ssel_pause_dialogDisp(0x901, 6, 0);
             taskSubStep = 0;
             return;
         }
-        if (Knife_Message_selectionDialog_getResult(sselPauseDialog) != 1) {
+        if (Knife_Message_selectionDialog_getResult(&sselPauseDialog) != 1) {
             return;
         }
-        if ((s8)sselPauseDialog[4] == 0) {
+        if (sselPauseDialog.selected == 0) {
             ssel_pause_dialogDisp(0x901, 6, 0);
             taskSubStep = 0;
             return;

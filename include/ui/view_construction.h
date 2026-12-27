@@ -56,7 +56,7 @@ public:
 
     u16 name[7];       // 0x34: entered characters
     s8 nameLength;     // 0x42: characters entered; 0 makes B leave the screen, 6 hides the name cursor
-    u8 unk_43;
+    u8 registerTimer;  // 0x43: counts down 0x1e frames while the new file is made (entry_regist)
     u8 cursorMove;     // 0x44: 0 idle, 1 start a move of the cursor objects, 2 moving
     u8 blinkTimer;     // 0x45: 0..0x3c, the name cursor shows while below 0x1e
     s8 group;          // 0x46: 0 the character grid, 1 to 4 the buttons of the bottom row
@@ -66,6 +66,7 @@ public:
     s16 selIndex;      // 0x4a: column * 5 + row
     s8 row;            // 0x4c: 0..5
     s8 column;         // 0x4d: 0..12
+    s8 messageTimer;   // 0x4e: frames before A closes the message shown after a new file was made
 };
 
 class groupCreateUIView : public basedUIView {

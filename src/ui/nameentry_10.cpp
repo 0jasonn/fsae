@@ -1,6 +1,7 @@
 #include "engine/functions.h"
 #include "global.h"
 #include "types.h"
+#include "ui/view_construction.h"
 
 // Functions in this file (original names from the debug build):
 //   nameEntryUIView::jpMojiCheck(unsigned short) (0x020af978)
@@ -14,19 +15,18 @@ u16 nameEntryUIView_HandakuonConvert(void *self, u16 ch);
 
 // nameEntryUIView::jpMojiCheck (0x020af978): when the character is the voiced (0x309b) or semi-voiced (0x309c) sound
 // mark, combines it with the last character of the name; other characters are returned unchanged
-u16 nameEntryUIView_jpMojiCheck(void *self, u16 ch) {
-    u8 *obj;
+u16 nameEntryUIView_jpMojiCheck(void *selfv, u16 ch) {
+    nameEntryUIView *self = (nameEntryUIView *)selfv;
     u16 last;
     u16 result;
 
-    obj = (u8 *)self;
     if (ch != 0x309b && ch != 0x309c) {
         return ch;
     }
-    if ((s8)obj[0x42] == 0) {
+    if (self->nameLength == 0) {
         return 0;
     }
-    last = *(u16 *)(obj + 0x34 + ((s8)obj[0x42] - 1) * 2);
+    last = self->name[self->nameLength - 1];
     if (ch == 0x309c) {
         if (nameEntryUIView_IsHandakuonConvertable(self, last) == 0) {
             return 0;
@@ -38,6 +38,6 @@ u16 nameEntryUIView_jpMojiCheck(void *self, u16 ch) {
         }
         result = nameEntryUIView_DakuonConvert(self, last);
     }
-    obj[0x42] = (u8)((s8)obj[0x42] - 1);
+    self->nameLength = self->nameLength - 1;
     return result;
 }

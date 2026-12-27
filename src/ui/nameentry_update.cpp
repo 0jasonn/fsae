@@ -12,6 +12,7 @@
 #include "game/keyread.h"
 #include "game/bg_info.h"
 #include "ui/groupselectuiview.h"
+#include "ui/view_construction.h"
 
 void nameEntryUIView_entry_regist(void *self);
 
@@ -19,19 +20,19 @@ extern "C" {
 void nameEntryUIView_update(void *self);
 }
 
-// nameEntryUIView::update (0x020af548): runs the state of the name entry screen (offset 0x49): 0 load, 1 slide in,
+// nameEntryUIView::update (0x020af548): runs the state of the name entry screen: 0 load, 1 slide in,
 // 2 keyboard, 3 slide out, 4 check, 5 register, 6 wait, 7 slide out and pop; then draws the list objects and sends the
 // text cells
-void nameEntryUIView_update(void *self) {
-    u8 *obj = (u8 *)self;
+void nameEntryUIView_update(void *selfv) {
+    nameEntryUIView *self = (nameEntryUIView *)selfv;
     u8 **cellBufferRef;
 
-    switch (obj[0x49]) {
+    switch (self->exitState) {
     case 0:
         nameEntryUIView_loadScreen(self);
         nameEntryUIView_keybord_disp(self);
         knife_title_dialogDisp(0x839);
-        obj[0x49] = 1;
+        self->exitState = 1;
         break;
     case 1:
         ((UIObject *)(groupSelListPanelFromX + 0x6cc))[1].durationFP = 0;
@@ -50,7 +51,7 @@ void nameEntryUIView_update(void *self) {
         fileSelCtrl.uiObjects[23].pos.x = sListPanelPos[0] << 12;
         fileSelCtrl.uiObjects[23].pos.y = (sListPanelPos[1] + sListPanelHiddenY) << 12;
         UIObject_movePos(&fileSelListPanel, sListPanelPos[0] << 12, sListPanelPos[1] << 12, sPanelMoveFrames, ANIMATION_CURVE_EASE_OUT);
-        obj[0x49] = 2;
+        self->exitState = 2;
         break;
     case 2:
         *(volatile u32 *)0x04001000 = (*(volatile u32 *)0x04001000 & ~0x1f00) | 0x1f00;
@@ -71,18 +72,18 @@ void nameEntryUIView_update(void *self) {
         nameEntryUIView_entry_regist(self);
         break;
     case 6:
-        if ((s8)obj[0x4e] == 0) {
+        if (self->messageTimer == 0) {
             if (keysPressed & 1) {
                 subtask_dialogDelete();
-                obj[0x49] = 2;
+                self->exitState = 2;
             }
         } else {
-            ((s8 *)obj)[0x4e]--;
+            self->messageTimer--;
         }
         break;
     case 7:
         if (UIObject_getDurationRatio(&nameEntryListPanel) == 0x1000) {
-            data_021806f0[0x53d] = 0;
+            fileSelCtrl.selectedSlot = 0;
             basedUIView_pop_view(&fileSelCtrl.base);
         }
         break;

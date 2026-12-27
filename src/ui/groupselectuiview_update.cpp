@@ -8,6 +8,7 @@
 #include "ui/groupselectuiview.h"
 #include "knife/comm/wireless_manager.h"
 #include "knife/comm/comm_parentinfo.h"
+#include "ui/fileselui.h"
 
 #define CTRL (&fileSelCtrl)
 
@@ -151,7 +152,7 @@ void groupSelectUIView::update(void) {
         if (moveFrames == 0) {
             clearRoom();
             MachiukeStart();
-            data_021806f0[0x53e] = 0x84;
+            fileSelCtrl.pendingFlag = 0x84;
         } else {
             for (i = 0; i < roomCount; i++) {
                 writeOamBuffer(rooms[i], i);

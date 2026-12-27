@@ -27,7 +27,7 @@ void Menu_SyncListRect(MenuList *list) {
     }
     Work21_clear(&state);
     Menu_CopyViewState(list, &state);
-    lobby_callWithZeroPos((void *)list->layout, &state);
+    lobby_callWithZeroPos(list->layout, &state);
 }
 
 // Stack block of the function: the frame holds 0x18 more bytes below the view state and nothing reads them (a plain
@@ -77,7 +77,7 @@ void Menu_SyncScrollRect(void *obj) {
     scratch.state.fill[1] = top;
     scratch.state.fill[2] = width;
     scratch.state.fill[3] = height;
-    lobby_stepAndCall((void *)list->layout, &scratch.state);
+    lobby_stepAndCall(list->layout, &scratch.state);
     MenuList_fillBelowContent(list, &scratch.state);
 }
 #pragma opt_propagation reset

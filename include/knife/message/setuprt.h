@@ -5,6 +5,7 @@
 #include "knife/message/pictogram.h"
 #include "engine/gz_memory.h"
 #include "knife/message/message_classes.h"
+#include "knife/message/textrender_setters_api.h"
 
 namespace Knife {
 namespace Message {
@@ -27,8 +28,6 @@ extern Knife::Message::PictogramRenderer subPictogramRenderer;
 void Knife_Message_CleanupTextRenderer(void); // C++ linkage
 
 extern "C" {
-void Knife_Message_TextRenderer_setField64(Knife::Message::TextRenderer *self, Knife::Message::PictogramRenderer *renderer);
-void Knife_Message_TextRenderer_setField68(Knife::Message::TextRenderer *self, Knife::Message::PictogramRenderer *renderer);
 }
 
 #endif

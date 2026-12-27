@@ -3,29 +3,31 @@
 #include "types.h"
 #include "ui/lobby.h"
 #include "engine/heap_vcall.h"
+#include "ui/widget/ntpg_layout.h"
 
 // Functions in this file (no original names, provisional names from what they do):
 //   Page_init (Page_init), Page_release (Page_release), lobby_freeBlock (lobby_freeBlock)
 
-// Page_init(self) (0x020b4e60, provisional name): sets the vtable of the message object and clears its fields
+// Page_init(self) (0x020b4e60, provisional name): sets the vtable of the page and clears its fields
 extern "C" void Page_init(void *self);
 void Page_init(void *self) {
-    u8 *obj;
+    NTPGLayout *page;
 
-    obj = (u8 *)self;
-    *(void **)obj = pageVtable;
-    *(u32 *)(obj + 4) = 0;
-    *(u16 *)(obj + 8) = 0;
-    *(u16 *)(obj + 0xa) = 0;
-    *(u16 *)(obj + 0x14) = 0;
-    *(u32 *)(obj + 0x18) = 0;
-    *(u16 *)(obj + 0x1c) = 0;
+    page = (NTPGLayout *)self;
+    page->vtable = pageVtable;
+    page->root = NULL;
+    page->width = 0;
+    page->height = 0;
+    page->resourceCount = 0;
+    page->resources = NULL;
+    page->minHeight = 0;
 }
 
-// Page_release(obj, heap) (0x020b4e8c, provisional name): releases the two blocks of a message object
+// Page_release(obj, heap) (0x020b4e8c, provisional name): releases the pane tree and the resources of a page
 void Page_release(void *obj, void *heap) {
-    lobby_releaseObj(heap, *(void **)((u8 *)obj + 4));
-    lobby_freeBlock(heap, *(void **)((u8 *)obj + 0x18));
+    NTPGLayout *page = (NTPGLayout *)obj;
+    lobby_releaseObj(heap, page->root);
+    lobby_freeBlock(heap, page->resources);
 }
 
 // lobby_freeBlock(heap, block) (0x020b4eb4, provisional name): frees the block when it is not NULL

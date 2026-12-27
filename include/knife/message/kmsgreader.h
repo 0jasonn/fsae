@@ -16,14 +16,23 @@ struct TextHeader {
     } languages[10];
 };
 
+// Header of a message file (0x10 bytes); the text headers follow, sorted by id
+struct KMsgFileHeader {
+    u32 signature;    // 0x00: "KMSG"
+    u16 version;      // 0x04: 1
+    u16 minorVersion; // 0x06: 0
+    u32 textCount;    // 0x08
+    u32 unk_0c;
+};
+
 class KMsgFileReader {
 public:
     void finalize(void);
     const TextHeader *findTextHeaderByTextID(u32 id) const;
 
     void *vtbl;         // 0x00
-    u8 *data;           // 0x04: the file data, NULL when not open
-    u8 *body;           // 0x08: data + 0x10 (the text headers), set by initialize
+    KMsgFileHeader *data; // 0x04: the file data, NULL when not open
+    TextHeader *body;     // 0x08: the text headers, set by initialize
     u32 size;           // 0x0c
 };
 

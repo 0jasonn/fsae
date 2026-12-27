@@ -4,6 +4,7 @@
 #include "engine/entity.h"
 #include "types.h"
 #include "engine/message_request.h"
+#include "knife/message/knifeinfo_api.h"
 
 // Per-state function of the message box (messageStates) and the telop box (telopStates).
 // A state returns 0 when it is finished for this frame.
@@ -59,7 +60,7 @@ typedef struct KNIFE_MSGSYS {
     };
     /* 11 */ u8 sizeBits;   // low 5 bits: width step, bits 5-7: height step
     /* 12 */ u16 msgId;     // text id of the message
-    /* 14 */ u8 params[0x24 - 0x14];
+    /* 14 */ s32 params[4]; // values of the variables in the text (KnifeInfoGetter_getVariable)
     /* 24 */ u8 datRead;  // message data block given to Knife_MsgReadPtrFromID, which sets this to 1 and datId to the id
     /* 25 */ u8 openMode; // 2 while the message box is closing
     /* 26 */ u16 datId;   // text id stored by Knife_MsgReadPtrFromID
@@ -101,12 +102,21 @@ typedef Knife::Message::KNIFE_MSGSYS KNIFE_MSGSYS;
 
 extern KNIFE_MSGSYS messageBox;
 extern KNIFE_MSGSYS telopBox;
-extern u8 msgWindowSerial[0x34]; // sized: unsized, mwcc reorders msgInit's stores past it (block up to msgDrawnWindowSlots)
+// Statics of the message and telop boxes. The parts after the guards are also reached through their own symbols.
+typedef struct MessageStatics {
+    /* 00 */ u8 windowSerial[2];         // message box, telop box: counts the windows, bit 7 set
+    /* 04 */ u32 msgAppInfoGetterGuard;  // bit 0: msgAppInfoGetter is constructed
+    /* 08 */ u32 telopAppInfoGetterGuard;
+    /* 0c */ KnifeInfoGetter msgAppInfoGetter;
+    /* 18 */ KnifeInfoGetter telopAppInfoGetter;
+    /* 24 */ WindowSlot msgWindowSlots[2];
+} MessageStatics;
+extern MessageStatics messageStatics;
 extern u8 msgChoiceBlock[];
 extern u8 msgChoiceColumns[]; // msgChoiceBlock + 4: column of each choice, through its own symbol
 extern u8 msgChoiceRows[]; // msgChoiceBlock + 8: row of each choice, through its own symbol
-extern u8 msgAppInfoGetter[];
-extern u8 telopAppInfoGetter[];
+extern KnifeInfoGetter msgAppInfoGetter;
+extern KnifeInfoGetter telopAppInfoGetter;
 extern u8 appInfoGetterVtable[];
 extern u8 msgCharBuffer[];
 extern MsgStateFunc messageStates[];

@@ -64,10 +64,10 @@ void Menu_UpdateView(MenuWork *menu, s32 flag) {
 }
 
 // Reads the rectangle (x, y, width, height) of the screen area into rect.
-void Menu_GetRect(s16 *rect, s32 src) {
+void Menu_GetRect(s16 *rect, const NTPGLayout *layout) {
     s16 tmp[4];
 
-    lobby_copyBounds(tmp, (const s16 *)src);
+    lobby_copyBounds(tmp, layout);
     rect[0] = tmp[0];
     rect[1] = tmp[1];
     rect[2] = tmp[2];
@@ -104,9 +104,9 @@ void Menu_SetWord(s32 *dst, s32 value) {
 }
 
 // Sets the active flag and, when it is set, resets the scroll state of the list.
-void Menu_SetActive(MenuList *list, s32 value) {
-    list->layout = value;
-    if (value != 0) {
+void Menu_SetActive(MenuList *list, NTPGLayout *layout) {
+    list->layout = layout;
+    if (layout != NULL) {
         Menu_ResetScroll(list);
         Menu_SyncListRect(list);
     }

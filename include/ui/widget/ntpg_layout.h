@@ -10,18 +10,19 @@ typedef struct NTPGChunk {
     u32 size;
 } NTPGChunk;
 
-// Known layout prefix through the resource array; later members are not described here.
+// A page of the manual (class Page), built by Layout_build from its NTPG file
 typedef struct NTPGLayout {
-    void *vtable;
-    Pane *root;
-    s16 x;
-    s16 y;
-    u16 value;
+    void *vtable;        // 0x00
+    Pane *root;          // 0x04
+    s16 width;           // 0x08
+    s16 height;          // 0x0a
+    u16 backgroundColor; // 0x0c: BGR555
     u16 unk_0e;
-    const char *name;
-    u16 resourceCount;
+    const char *name;    // 0x10
+    u16 resourceCount;   // 0x14
     u16 unk_16;
-    void **resources;
+    void **resources;    // 0x18
+    s16 minHeight;       // 0x1c: the background is drawn at least down to this row
 } NTPGLayout;
 
 // ntmv::m2d::ResourceAccessor (name from the ROM's type information): finds the files of a layout by type (a four

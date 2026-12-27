@@ -10,6 +10,7 @@
 #include "ui/view_motion.h"
 #include "ui/fileselui_view.h"
 #include "ui/shared_menu_state.h"
+#include "ui/fileselui.h"
 
 #define CTRL (&fileSelCtrl)
 
@@ -109,7 +110,7 @@ s32 modeSelUIView_updateRemove(void *selfPtr) {
         break;
     case 0xf:
         if (self->timer == 0x1e) {
-            fsDeleteFile(data_021806f0[0x53d]);
+            fsDeleteFile(fileSelCtrl.selectedSlot);
         }
         if (--self->timer == 0) {
             self->timer = 2;

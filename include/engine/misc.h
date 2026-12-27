@@ -38,7 +38,6 @@ extern const u8 opdemoScript[];
 extern u16 fadedBgScreen[];
 extern const VoidFunc openingSceneTable[];
 extern const u16 mistStepTable[];
-extern const u32 titleDialogBlock;
 #include "engine/frame_counter.h"
 #include "engine/cockpit_state.h"
 #include "engine/em2f_map_flag.h"

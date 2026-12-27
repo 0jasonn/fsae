@@ -10,6 +10,8 @@
 #include "sdk/gx/gx_vramcnt.h"
 #include "ui/widget/ui_element.h"
 #include "ui/widget/menu_pool.h"
+#include "ui/widget/ntpg_layout.h"
+#include "engine/arc_resource_accessor.h"
 
 // Provisional module name for the unnamed UI state code at 0x020bcd34 onward (a guess from the state table and the
 // touch input handling; not confirmed against the debug names).
@@ -51,7 +53,7 @@ typedef struct MenuKeys {
 // A list-like object (scroll state). Offsets are from the original code.
 typedef struct MenuList {
     /* 00 */ u32 menu;
-    /* 04 */ u32 layout; // message object of the page (Menu_SetActive), 0 when nothing is shown
+    /* 04 */ NTPGLayout *layout; // the page (Menu_SetActive), NULL when nothing is shown
     /* 08 */ void *textSources;
     /* 0c */ s16 viewWidth;
     /* 0e */ s16 viewHeight;
@@ -84,11 +86,12 @@ typedef struct TouchFilter {
 typedef struct MenuSub {
     /* 000 */ u8 unk_000[0x370];
     /* 370 */ MenuList list; // the scrolled page
-    /* 39c */ s32 pageLayout; // message object address, released by Menu_Reset
+    /* 39c */ NTPGLayout *pageLayout; // the shown page, released by Menu_Reset
     /* 3a0 */ MenuKeys keys;
     /* 3a6 */ TouchFilter touchFilter;
     /* 3f6 */ u8 unk_3f6[2];
-    /* 3f8 */ u8 resources[0x608 - 0x3f8]; // object passed to Menu_SwitchPage
+    /* 3f8 */ ArcResourceAccessor commonResources; // files of the script archive below menuGpArcPath
+    /* 500 */ ArcResourceAccessor manualResources; // files of the script archive below menuScriptArcPath
     /* 608 */ s32 pageId;
     /* 60c */ s16 dragStartY; // pen y that the drag is measured from
     /* 60e */ s16 dragLastY;
@@ -121,11 +124,16 @@ typedef struct MenuWork {
     /* 340 */ void *mainObjPool;
     /* 344 */ void *subObjPool;
     /* 348 */ TocChapterList *itemList;
-    /* 34c */ void *subWidgets;
-    /* 350 */ void *mainWidgets;
+    /* 34c */ union {
+        void *widgets[2];
+        struct {
+            void *subWidgets;
+            void *mainWidgets;
+        };
+    };
     /* 354 */ void *titleBar;
     /* 358 */ ManualTocPanel *listCtrl;
-    /* 35c */ void *listLayout;
+    /* 35c */ NTPGLayout *listLayout;
     /* 360 */ ScrollButton *scrollButtons;
     /* 364 */ union {
         ScrollIndicator *views[2];
@@ -174,14 +182,14 @@ typedef struct MenuViewState {
     /* 14 */ s16 bufferWidth;
     /* 16 */ s16 bufferHeight;
     /* 18 */ void *textSources;
-    /* 1c */ u32 layout;
+    /* 1c */ NTPGLayout *layout;
     /* 20 */ u32 unk_20;
 } MenuViewState;
 
 extern "C" {
 s32 ManualTocPanel_handleInput(void *obj, MenuEvent *event, MenuInput *input);
 extern u8 menuManualListName[]; // the resource path "manual"
-void Menu_LoadManual(void *menu, s32 lang);
+void Menu_LoadManual(MenuWork *menu, s32 lang);
 void Menu_InitPool(MenuPool *pool, s32 value);
 void Menu_Init(MenuWork *menu);
 void ManualTocPanel_setup(void *item, void *holder, void *view, void *table, s16 count, void **pictures, void *pool);
@@ -192,7 +200,7 @@ void ManualTocPanel_pressCloseButton(void *obj);
 void Gx_setBrightnessPair(s32 value);
 void PageHeaderPanel_setText(void *obj, s32 a, s32 b);
 void Menu_SwitchPage(MenuWork *menu, const void *data, void *obj, s32 flag);
-s32 Menu_GetPosition(void *obj);
+s32 Menu_GetPosition(MenuList *list);
 s32 MenuList_scrollByKeys(void *obj, u8 a, u8 b);
 void Menu_Finish(MenuWork *menu);
 void Menu_UpdateView(MenuWork *menu, s32 flag);
@@ -212,7 +220,7 @@ void Menu_SyncScroll(MenuList *list);
 void Menu_SyncListRect(MenuList *list);
 s32 Menu_CountItems(MenuList *list);
 s32 ManualTocPanel_getPageHeight(void *self);
-void lobby_copyBounds(s16 *dst, const s16 *src); // src/ui/lobby_11.cpp
+void lobby_copyBounds(s16 *dst, const NTPGLayout *src); // src/ui/lobby_11.cpp
 // Knife manual helper (0x020befd0, unnamed wrapper of the menu object creation; five arguments)
 void Menu_CreateEntryDefault(void *a, void *b, void *c, void *d, void *e);
 s32 Menu_HandleDrag(MenuWork *menu, const MenuInput *input); // menu_drag.cpp
@@ -238,11 +246,11 @@ void Menu_ClearVram(MenuWork *menu);
 void Menu_Bg3WriteA(void *source, s32 offset, s32 size);
 void Menu_Bg3WriteB(void *source, s32 offset, s32 size);
 void Menu_ResetScroll(MenuList *list);
-void Menu_SetActive(MenuList *list, s32 value);
+void Menu_SetActive(MenuList *list, NTPGLayout *layout);
 void Menu_StartTouch(TpSample *samples);
 void Menu_Step(MenuWork *menu, s32 flag);
 s32 Menu_HandleInputB(MenuWork *menu, MenuInput *input);
 s32 Menu_HandleInput(MenuWork *menu, MenuInput *input);
-void Menu_GetRect(s16 *rect, s32 src); // C++, src/game/menu_8.cpp
+void Menu_GetRect(s16 *rect, const NTPGLayout *layout); // C++, src/game/menu_8.cpp
 
 #endif

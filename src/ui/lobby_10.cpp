@@ -4,43 +4,32 @@
 #include "ui/lobby.h"
 #include "ui/widget/tile_row_api.h"
 #include "ui/widget/tilebuf.h"
+#include "ui/widget/ntpg_layout.h"
 
 // Functions in this file (provisional names):
 //   lobby_callWithZeroPos (0x020b5214), lobby_stepAndCall (0x020b523c), lobby_fillTileRows (0x020b5264)
 
-// lobby_callWithZeroPos(self, arg) (0x020b5214, provisional name): when the object at +4 of self exists, calls
+// lobby_callWithZeroPos(self, arg) (0x020b5214, provisional name): when the pane tree of self exists, calls
 // Pane_setOffsetTree with it, arg and a zero position (two halfwords)
-void lobby_callWithZeroPos(void *self, void *arg) {
+void lobby_callWithZeroPos(NTPGLayout *self, void *arg) {
     s16 pos[2];
 
-    if (*(void **)((u8 *)self + 4) == NULL) {
+    if (self->root == NULL) {
         return;
     }
     pos[0] = 0;
     pos[1] = 0;
-    Pane_setOffsetTree(*(void **)((u8 *)self + 4), arg, pos);
+    Pane_setOffsetTree(self->root, arg, pos);
 }
 
-// lobby_stepAndCall(self, arg) (0x020b523c, provisional name): calls lobby_fillTileRows and then Pane_visitTree with the object
-// at +4 of self when it exists
-void lobby_stepAndCall(void *self, void *arg) {
+// lobby_stepAndCall(self, arg) (0x020b523c, provisional name): calls lobby_fillTileRows and then Pane_visitTree with the pane
+// tree of self when it exists
+void lobby_stepAndCall(NTPGLayout *self, void *arg) {
     lobby_fillTileRows(self, arg);
-    if (*(void **)((u8 *)self + 4) == NULL) {
+    if (self->root == NULL) {
         return;
     }
-    Pane_visitTree(*(void **)((u8 *)self + 4), arg);
-}
-
-namespace {
-// Fields of the layout object read by lobby_fillTileRows
-struct FillSource {
-    u8 unk_00[0xa];
-    s16 minBottom; // 0x0a
-    u16 tile;      // 0x0c
-    u8 unk_0e[0xe];
-    s16 bottom;    // 0x1c
-};
-
+    Pane_visitTree(self->root, arg);
 }
 
 // lobby_fillTileRows(self, buffer) (0x020b5264, provisional name): fills the rows of the buffer above the lower edge of
@@ -51,15 +40,15 @@ void lobby_fillTileRows(void *self, const void *arg) {
     u16 *row;
     u16 tile;
     s16 end;
-    const FillSource *source;
+    const NTPGLayout *source;
     s16 x;
-    source = (const FillSource *)self;
+    source = (const NTPGLayout *)self;
     buffer = (const TileBuffer *)arg;
 
-    tile = source->tile | 0x8000;
-    end = source->bottom;
-    if (source->minBottom >= end) {
-        end = source->minBottom;
+    tile = source->backgroundColor | 0x8000;
+    end = source->minHeight;
+    if (source->height >= end) {
+        end = source->height;
     }
     if (buffer->bounds.bottom <= end) {
         end = buffer->bounds.bottom;

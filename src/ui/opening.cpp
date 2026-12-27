@@ -14,6 +14,7 @@
 #include "engine/irq.h"
 #include "sdk/gx/gx.h"
 #include "knife/app/knife_app.h"
+#include "game/scene.h"
 
 // Opening task: PaletteFade_ClearBufferFlag, title_resourceCtrlCallback, setupVirtualScreenCallback,
 // OpeningTaskFinalzie, OpeningTask, OpeningTaskCanPrepareFinalize, OpeningTaskPrepareFinalize, op_init, mist_effect,
@@ -114,7 +115,7 @@ void setupVirtualScreenCallback(void) {
 #pragma push
 #pragma opt_propagation off
 void OpeningTaskFinalzie(void) {
-    u32 mode = titleDialogBlock;
+    u32 mode = titleDialogBlock.savedDispMode;
 
     *(volatile u32 *)0x04000000 = (*(volatile u32 *)0x04000000 & ~0x00300010) | mode;
     SetResourceCallback(NULL);

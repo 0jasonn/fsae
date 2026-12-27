@@ -33,15 +33,15 @@ int tlpInit(void) {
     telop->renderer = &KnifeApp_getInstance()->telopRender;
     telop->tokenizer = &KnifeApp_getInstance()->telopTokenizer;
     Knife_palletChange(telop, 0x71);
-    flags = *(u32 *)(msgWindowSerial + 8);
+    flags = messageStatics.telopAppInfoGetterGuard;
     if ((flags & 1) == 0) {
-        *(u8 **)(msgWindowSerial + 0x18) = appInfoGetterVtable;
-        *(u32 *)(msgWindowSerial + 0x1c) = 0;
-        *(u32 *)(msgWindowSerial + 0x20) = 0;
-        *(u32 *)(msgWindowSerial + 8) = flags | 1;
+        messageStatics.telopAppInfoGetter.vtbl = appInfoGetterVtable;
+        messageStatics.telopAppInfoGetter.msg = NULL;
+        messageStatics.telopAppInfoGetter.fallback = 0;
+        messageStatics.telopAppInfoGetterGuard = flags | 1;
     }
-    telop->appInfo = telopAppInfoGetter;
-    *(KNIFE_MSGSYS **)(telopAppInfoGetter + 4) = telop;
+    telop->appInfo = &telopAppInfoGetter;
+    telopAppInfoGetter.msg = telop;
     return 0;
 }
 

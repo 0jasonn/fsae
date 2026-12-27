@@ -19,21 +19,20 @@ static inline void SetPos(UIObject *o, const UIPos2 &p) {
 // nameEntryUIView::viewWillApper (0x020ae634): clears the input state, sets up the text renderer and puts the
 // selection cursor on the selected entry
 void nameEntryUIView_viewWillApper(nameEntryUIView *self) {
-    u8 *obj = (u8 *)self;
     s32 language;
 
-    obj[0x49] = 0;
-    obj[0x42] = 0;
-    *(u16 *)(obj + 0x4a) = 0;
-    obj[0x46] = 0;
-    obj[0x44] = 0;
-    obj[0x45] = 0;
-    obj[0x48] = 0;
-    MI_CpuFill8(obj + 0x34, 0, 0xe);
+    self->exitState = 0;
+    self->nameLength = 0;
+    self->selIndex = 0;
+    self->group = 0;
+    self->cursorMove = 0;
+    self->blinkTimer = 0;
+    self->redrawTimer = 0;
+    MI_CpuFill8(self->name, 0, sizeof(self->name));
     language = KnifeApp_getCurrentLanguage(KnifeApp_getInstance());
-    MIi_CpuClearFast(0, (void *)*(u32 *)(data_021806f0 + 0x6b4), 0x8000);
-    *(u32 *)(nameEntryTextSceneInfo + 0x38) = *(u32 *)(data_021806f0 + 0x6ac);
-    Knife::Message::SetupTextRenderer((const Knife::Message::TextRenderSceneInfo *)nameEntryTextSceneInfo, (Knife::Message::Language)language, (Knife::Message::IExTextGetter *)(KnifeTextProvider *)self);
+    MIi_CpuClearFast(0, fileSelCtrl.bgCharBuffer, 0x8000);
+    nameEntryTextSceneInfo.objBuffers[1] = fileSelCtrl.bg1ScreenBuffer;
+    Knife::Message::SetupTextRenderer(&nameEntryTextSceneInfo, (Knife::Message::Language)language, (Knife::Message::IExTextGetter *)(KnifeTextProvider *)self);
     UIPos2 p = nameEntryUIView_getPosFromSelIndex(self);
     SetPos(&CTRL->uiObjects[25], p);
     CTRL->uiObjects[25].priority = 2;

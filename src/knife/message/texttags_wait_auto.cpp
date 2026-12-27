@@ -9,10 +9,10 @@ namespace Knife {
 namespace Message {
 
 void TextTokenizer::onReadWaitTag(s32 value) {
-    u8 *token = NULL;
+    ValueToken *token = NULL;
 
     if (allocValueToken(this, Knife_Message_WaitTagToken_vtable, &token)) {
-        *(s32 *)(token + 4) = value;
+        token->value = value;
         return;
     }
     Knife_Message_TextReader_cancel(textReader);
@@ -20,10 +20,10 @@ void TextTokenizer::onReadWaitTag(s32 value) {
 }
 
 void TextTokenizer::onReadAutoTag(s32 value) {
-    u8 *token = NULL;
+    ValueToken *token = NULL;
 
     if (allocValueToken(this, Knife_Message_AutoTagToken_vtable, &token)) {
-        *(s32 *)(token + 4) = value;
+        token->value = value;
         return;
     }
     Knife_Message_TextReader_cancel(textReader);

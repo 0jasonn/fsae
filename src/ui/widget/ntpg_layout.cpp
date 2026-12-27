@@ -15,9 +15,9 @@ typedef struct NTPGListEntry {
 // The page chunk ('pag1')
 typedef struct NTPGPageChunk {
     NTPGChunk header;
-    s16 x;
-    s16 y;
-    u16 value;
+    s16 width;
+    s16 height;
+    u16 backgroundColor;
     u16 nameIndex;
 } NTPGPageChunk;
 
@@ -93,9 +93,9 @@ BOOL Layout_build(NTPGLayout *self, void *holder, NTFileHeader *resource, Resour
             ctx.table = (PaneTable *)&self->resourceCount;
             break;
         case 0x70616731: // pag1
-            self->x = ((const NTPGPageChunk *)chunk)->x;
-            self->y = ((const NTPGPageChunk *)chunk)->y;
-            self->value = ((const NTPGPageChunk *)chunk)->value;
+            self->width = ((const NTPGPageChunk *)chunk)->width;
+            self->height = ((const NTPGPageChunk *)chunk)->height;
+            self->backgroundColor = ((const NTPGPageChunk *)chunk)->backgroundColor;
             self->name = NTPGStringBlock_get((const NTPGStringBlock *)ctx.textBlock, ((const NTPGPageChunk *)chunk)->nameIndex);
             break;
         case 0x70616e31: // pan1

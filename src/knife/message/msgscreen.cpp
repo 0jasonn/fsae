@@ -9,7 +9,7 @@
 u32 knife_MakeMsgScreen(u16 msgId, const void *src) {
     KnifeMsgScrn scrn;
     s32 rows;
-    u8 *app;
+    KnifeApp *app;
     s32 j;
     s32 w;
     s32 resSize;
@@ -78,18 +78,16 @@ u32 knife_MakeMsgScreen(u16 msgId, const void *src) {
             scrn.screenBuffer -= cols / 2;
             scrn.widthPx = cols << 3;
         }
-        app = (u8 *)KnifeApp_getInstance();
-        Knife_Message_TextRender_setOffsetY(app + 0x80, 2);
-        app = (u8 *)KnifeApp_getInstance();
-        Knife_Message_TextRender_setLineHeight(app + 0x80, 0x10);
+        Knife_Message_TextRender_setOffsetY(&KnifeApp_getInstance()->textRender, 2);
+        Knife_Message_TextRender_setLineHeight(&KnifeApp_getInstance()->textRender, 0x10);
         Knife_Message_TextRender_setupCanvas(&KnifeApp_getInstance()->textRender, (const TextRenderMsgScrn *)&scrn, msgId);
         {
             u32 pal = msgFramePalette[scrn.paletteSel] & 0xf;
             KnifeTextRender *render = &KnifeApp_getInstance()->textRender;
             render->canvas.operations->clear(&render->canvas, pal);
         }
-        app = (u8 *)KnifeApp_getInstance();
-        KnifeApp_MessageRequest(KnifeApp_getInstance(), msgId, scrn.appWork, app + 0x80, scrn.requestFlags);
+        app = KnifeApp_getInstance();
+        KnifeApp_MessageRequest(KnifeApp_getInstance(), msgId, scrn.appWork, &app->textRender, scrn.requestFlags);
     } else {
         if (scrn.layoutFlags & 1) {
             s16 chars = (knife_GetFontStrWidth_04c34c(dialogText, 1) + 7) / 8;
@@ -98,7 +96,7 @@ u32 knife_MakeMsgScreen(u16 msgId, const void *src) {
             scrn.heightCells = (scrn.lineHeight + 1) << 1;
         }
         Knife_Message_TextRender_setupFromMsgScrn(&KnifeApp_getInstance()->textRender, (const TextRenderMsgScrn *)&scrn);
-        Knife_Message_TextRender_drawText(&KnifeApp_getInstance()->textRender, dialogText, ((const u8 *)src)[0x13] & 1);
+        Knife_Message_TextRender_drawText(&KnifeApp_getInstance()->textRender, dialogText, ((const KnifeMsgScrn *)src)->layoutFlags & 1);
     }
     if (scrn.styleFlags & 1) {
         return ((u32)(u16)cols << 16) | (u16)rows;

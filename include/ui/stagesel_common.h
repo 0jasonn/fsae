@@ -84,7 +84,6 @@ typedef struct SselSyurenTimes {
     u32 frames[4];
 } SselSyurenTimes;
 extern const SselSyurenTimes sselSyurenPageTimes;
-extern u8 sselDialogParams[]; // stage select message parameter block
 extern const u32 sselCharDmaList[]; // pairs of (source, size) for the character graphics
 
 #include "game/takara.h" // TakaraEntry

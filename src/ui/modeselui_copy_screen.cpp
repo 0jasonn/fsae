@@ -26,9 +26,8 @@ void modeSelUIView_updateCopyFileselScreen(ModeSelUIView *self) {
     resources = &screenResources;
     bg1Ref = (u8 **)&fileSelBuffers.bg1;
     bg2Ref = &fileSelBg2Buffer;
-    // palette sources of the two screens (ScreenResources + 0xb0 and + 0xd0), after their 0xc byte headers
-    MIi_CpuCopyFast(*(u8 **)((u8 *)resources + 0xb0) + 0xc, *bg1Ref, 0x600);
-    MIi_CpuCopyFast(*(u8 **)((u8 *)resources + 0xd0) + 0xc, *bg2Ref, 0x600);
+    MIi_CpuCopyFast(resources->bg[1].info.scrChunk->rawData, *bg1Ref, 0x600);
+    MIi_CpuCopyFast(resources->bg[2].info.scrChunk->rawData, *bg2Ref, 0x600);
     (*work)->bgBuffer = *bg1Ref;
     buffer = *bg2Ref;
     drawn = 0;

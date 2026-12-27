@@ -9,10 +9,12 @@
 #include "knife/message/textrender.h"
 #include "engine/gz_memory.h"
 #include "sdk/gx/vram_bank_bits_api.h"
+#include "knife/message/message_classes.h"
+#include "knife/message/rendertarget.h"
 
-extern u8 staffRollTextRenderer[];
-extern u8 staffRollRenderTargets[];
-extern u8 staffRollPaletteRows[]; // 16 palette rows of 0x10 bytes
+extern Knife::Message::TextRenderer staffRollTextRenderer;
+extern Knife::Message::RenderTarget staffRollRenderTargets[];
+extern u16 staffRollPaletteRows[]; // 16 palette rows of 8 colors
 extern const u16 staffRoll_endText[];
 #include "engine/screen_globals.h"
 extern const u16 staffRoll_paletteSetting[];

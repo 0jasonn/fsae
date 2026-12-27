@@ -11,7 +11,8 @@
 typedef struct KnifeMsgScrn {
     u16 *screenBuffer;   // 0x00: tile map position (u16 cells)
     u8 *charBase;        // 0x04: character data position
-    u8 unk_08[8];
+    u8 unk_08[4];
+    u32 unk_0c;
     u16 charInfo;        // 0x10: bits 0..9 first character, bits 12..15 palette
     u8 styleFlags;       // 0x12: bit 0 framed, bits 1..3 frame style, bits 4..7 frame palette
     u8 layoutFlags;      // 0x13: bit 0 centered text, bit 3 no alignment, bit 4 centered on x, bit 5 bottom aligned

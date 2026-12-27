@@ -123,7 +123,7 @@ s32 modeSelUIView_updateCopy(void *selfPtr) {
     case 10:
         CTRL->uiObjects[23].visible = 0;
         if (self->timer == 0x1e) {
-            fsCopyFile(data_021806f0[0x53d], self->fileSlots[oldChoice]);
+            fsCopyFile(fileSelCtrl.selectedSlot, self->fileSlots[oldChoice]);
         }
         if (--self->timer == 0) {
             // drop the two saved positions

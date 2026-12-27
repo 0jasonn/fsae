@@ -82,7 +82,7 @@ void fileSelUIView_update(FileSelUIView *self) {
                 break;
             case 1:
                 SoundReq(0x3e);
-                data_021806f0[0x53d] = self->cursor;
+                fileSelCtrl.selectedSlot = self->cursor;
                 multiSioSelect.index = self->cursor;
                 if (fsFileCheck(self->cursor) != 0) {
                     slotOffset = (s8)self->cursor * 0x30;
@@ -133,7 +133,7 @@ void fileSelUIView_update(FileSelUIView *self) {
         if (fileSelUIView_moveOut_wait(self)) {
             screenFlags.lobbyResult = 1;
             screenFlags.lobbyNextScreen = 1;
-            data_021806f0[0x53e] = 0x83;
+            fileSelCtrl.pendingFlag = 0x83;
             knife_title_dialogDelete();
         }
         break;

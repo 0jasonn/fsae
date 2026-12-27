@@ -216,8 +216,8 @@ int msgWinSizeChange(s32 mode) {
         slot->height = 0xff;
         slot->width = 0xff;
     }
-    slot->unk_02 = msgWindowSerial[0];
-    slot->active = msgWindowSerial[0];
+    slot->unk_02 = messageStatics.windowSerial[0];
+    slot->active = messageStatics.windowSerial[0];
     return limit;
 }
 
