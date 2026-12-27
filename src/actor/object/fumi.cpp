@@ -2,9 +2,7 @@
 #include "global.h"
 #include "actor/object/fumi_api.h"
 
-// Fumi (step switch) check, module fumi. Address -> name:
-//   0x0205b5bc fumiCheck (original name)
-//   0x0205b630 fumiCheck2 (original name)
+// Step switch checks (module fumi; fumi = stepping on).
 
 typedef struct Vars_Fumi {
     /* 00 */ u8 unk_00[0x78];
@@ -14,6 +12,8 @@ typedef struct Vars_Fumi {
     /* 7e */ u8 event;      // argument of SetCollisionData
 } Vars_Fumi;
 
+// For a switch that is up: returns the bit mask of the players on it. With none, returns 0x10 when the cell kind shows
+// that something else was put there (and remembers that tile and its collision), else 0.
 int fumiCheck(Entity *e) {
     int result;
     int kind;
@@ -32,6 +32,8 @@ int fumiCheck(Entity *e) {
     return 0x10;
 }
 
+// For a switch that is down: returns the bit mask of the players on it, else 0x10 as long as the remembered tile is
+// still there, else 0.
 int fumiCheck2(Entity *e) {
     int result;
 

@@ -3,8 +3,7 @@
 #include "actor/object/setcommon.h"
 #include "actor/object/set26.h"
 
-// Item units of the set26 module (module itemget). Address -> name:
-//   0x02067a3c itemget_type1_init
+// Set26 (module itemget): setup of a type 1 object.
 
 // Init of a type 1 item: advances the action and stores the type bits of the entity.
 void itemget_type1_init(Entity *e) {

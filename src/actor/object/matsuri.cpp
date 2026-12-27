@@ -2,14 +2,15 @@
 #include "actor/object/matsuri.h"
 #include "global.h"
 
-// Matsuri actor, first unit (module matsuri). Address -> name:
-//   0x02059b24 matsuri (provisional, matsuri_actions[e->action](e))
-//   0x02059b40 matsuri_init (original name)
+// Matsuri actor (module matsuri; matsuri = festival), set object 0x1d: once its switch flags are set, creates objects
+// at random cells of a rectangle for a while, then sets a flag.
 
+// Runs the handler of the current action. (Provisional name.)
 void matsuri(Entity *e) {
     matsuri_actions[e->action](e);
 }
 
+// Reads the rectangle (cell x, y, width, height) from the area info, stores the type bits and the duration (x seconds).
 void matsuri_init(Entity *e) {
     u32 bits;
 
@@ -29,12 +30,7 @@ void matsuri_init(Entity *e) {
     VMATSURI(e)->spawnCount = e->x.HALF.HI * 0x3c;
 }
 
-// Matsuri actor, second unit (module matsuri). Address -> name:
-//   0x02059be4 matsuri_wait (original name)
-//   0x02059c30 matsuri_ma (original name)
-//   0x02059c58 matsuri_ma2 (original name)
-//   0x02059c78 matsuri_move (original name)
-
+// Waits until the area flags hold all type bits, then plays a sound and pauses 0x3c frames.
 void matsuri_wait(Entity *e) {
     if ((VMATSURI(e)->typeBits & em12_typeMasks[e->areaIndex]) != VMATSURI(e)->typeBits) {
         return;
@@ -44,6 +40,7 @@ void matsuri_wait(Entity *e) {
     e->timer = 0x3c;
 }
 
+// First pause (ma = interval), then starts a second one of 0x3c frames.
 void matsuri_ma(Entity *e) {
     e->timer--;
     if (e->timer == 0) {
@@ -52,6 +49,7 @@ void matsuri_ma(Entity *e) {
     }
 }
 
+// Second pause.
 void matsuri_ma2(Entity *e) {
     e->timer--;
     if (e->timer == 0) {
@@ -59,6 +57,8 @@ void matsuri_ma2(Entity *e) {
     }
 }
 
+// While the time runs, on one frame in 8 creates set object 0 of type y with smoke at a random cell; then sets flag bit
+// type2 and removes itself.
 void matsuri_move(Entity *e) {
     Entity *child;
     u16 count;

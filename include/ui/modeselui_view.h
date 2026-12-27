@@ -1,7 +1,7 @@
 #ifndef UI_MODESELUI_VIEW_H
 #define UI_MODESELUI_VIEW_H
 
-// modeSelUIView: the mode select screen (new / copy / remove). Only the fields the matched functions use are named.
+// modeSelUIView: the mode select screen (new / copy / remove). Only the fields the functions use are named.
 // The view derives from basedUIView (vtable at data_02124af8 is the playStyleSelUIView one; the modeSel vtable is at
 // data_02124b64). Slot 0 of the vtable is initialize, slot 1 update, slot 2 an empty function, slot 3 viewWillApper,
 // slot 4 leave.

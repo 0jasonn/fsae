@@ -5,6 +5,7 @@
 #include "sdk/os/os_irq_state.h"
 #include "sdk/gx/gx.h"
 
+// Sets up the V-count interrupt for the line of alarm.
 void OSi_SetNextVAlarm(OsVAlarm *alarm) {
     OS_SetIrqFunction(4, OSi_VAlarmHandler);
     GX_SetVCountEqVal(alarm->vcount);
@@ -12,6 +13,8 @@ void OSi_SetNextVAlarm(OsVAlarm *alarm) {
     OS_EnableIrqMask(4);
 }
 
+// V-count interrupt: runs the due alarms, puts periodic ones back, moves missed ones to the next frame and sets up the
+// interrupt for the next one.
 void OSi_VAlarmHandler(void) {
     OsVAlarm *alarm;
     u32 frame;
@@ -64,6 +67,7 @@ void OSi_VAlarmHandler(void) {
     }
 }
 
+// Returns 0 if the alarm's time has not come, 1 if it is due (within delay lines), 2 if it was missed.
 s32 OSi_CompareVCount(OsVAlarm *alarm, s32 frame, s32 vcount) {
     s32 frameDiff;
     s32 lineDiff;
@@ -82,6 +86,7 @@ s32 OSi_CompareVCount(OsVAlarm *alarm, s32 frame, s32 vcount) {
     return 2;
 }
 
+// Returns the frame number, counting a new frame each time the line number goes back.
 s32 OSi_GetVFrame(s32 vcount) {
     u32 irq;
 

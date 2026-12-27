@@ -2,13 +2,15 @@
 #include "global.h"
 #include "actor/object/effect_cave2.h"
 
-// effect_cave2 family (module effect_cave2), 0x0206ddc8 .. 0x0206de60.
-// Address -> name: 0x0206ddc8 effect_cave2, 0x0206dde4 effect_cave2_move
+// Stage select effect cave2 (module effect_cave2): an animation that repeats while the cursor is on its entry.
 
+// Runs the handler of the current action.
 void effect_cave2(Entity *e) {
     effectCave2Table[e->action](e);
 }
 
+// Appears after the start delay (subtimer) and restarts its animation every 0x78 frames; removed once the stage select
+// cursor leaves type2.
 void effect_cave2_move(Entity *e) {
     u8 timer;
 

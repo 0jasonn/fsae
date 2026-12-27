@@ -4,23 +4,19 @@
 #include "actor/object/pot.h"
 #include "game/demo_event_flags.h"
 
-// Opening fairy actor (module op_fairy). Address -> name:
-//   0x0205f448 pot_typeDispatch (table pot_typeHandlers, indexed by e->type; a pot type dispatcher)
-//   0x0205f464 op_fairy
-//   0x0205f480 op_fairy_init
-//   0x0205f524 fairy_move (original name)
-//   0x0205f560 fairy_fuwafuwa_05f560 (original name fairy_fuwafuwa)
-//   0x0205f610 fairy_talk (original name)
-//   0x0205f670 op_bikkuri (original name)
-//   0x0205f6f4 op_sword (original name)
+// Opening fairy actor (module op_fairy), with the dispatcher of the opening and ending demo objects (set object 0x5a)
+// and the "!" mark and sword of the opening. The ending fairy also uses fairy_move and fairy_fuwafuwa.
 
 extern const EntityFunc pot_typeHandlers[]; // handler per type
 extern const EntityFunc op_fairy_states[]; // state table indexed by e->action
 
+// Runs the demo object of e->type from pot_typeHandlers (op_fairy, op_bikkuri, op_sword, ed_fairy, ed_fairy_NoOp,
+// ed_fin). (Provisional name.)
 void pot_typeDispatch(Entity *e) {
     pot_typeHandlers[e->type](e);
 }
 
+// Opening fairy: runs the handler of the current action.
 void op_fairy(Entity *e) {
     op_fairy_states[e->action](e);
 }
@@ -50,6 +46,7 @@ typedef struct Vars_Fairy {
     /* 62 */ s16 homeY;
 } Vars_Fairy;
 
+// Flies the set path; at its end remembers that point as home and starts hovering.
 void fairy_move(Entity *e) {
     Vars_Fairy *v = VARS(Vars_Fairy, e);
 
@@ -62,6 +59,8 @@ void fairy_move(Entity *e) {
     v->homeY = e->y.HALF.HI;
 }
 
+// Hovers around home: steers back with random jitter when it leaves the 12 pixel box left of and above it, and bobs up
+// and down. (fuwafuwa = floating softly.)
 void fairy_fuwafuwa_05f560(Entity *e) {
     Vars_Fairy *v = VARS(Vars_Fairy, e);
     u8 timer;
@@ -77,6 +76,7 @@ void fairy_fuwafuwa_05f560(Entity *e) {
     e->timer = timer + 1;
 }
 
+// Animates and bobs fast while effectState.activeSlot is its type2, then goes back to hovering.
 void fairy_talk(Entity *e) {
     u8 timer;
 
@@ -90,6 +90,7 @@ void fairy_talk(Entity *e) {
     }
 }
 
+// The "!" mark (bikkuri = surprise): plays a sound (which one depends on timer) and stays for type2 frames.
 void op_bikkuri(Entity *e) {
     switch (e->action) {
     case 0:
@@ -113,6 +114,7 @@ void op_bikkuri(Entity *e) {
     }
 }
 
+// Sword of the opening: changes its picture on demoEventFlags bit 0 and is removed on bit 1.
 void op_sword(Entity *e) {
     switch (e->action) {
     case 0:

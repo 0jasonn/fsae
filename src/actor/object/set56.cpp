@@ -2,16 +2,15 @@
 #include "engine/player.h"
 #include "global.h"
 
-// Set56 actor and its link helpers (module set56). Address -> name:
-//   0x02072608 Set56 (original name)
-//   0x02072638 knife_event_check (original name event_check)
-//   0x02072684 link_disp (original name) is in scratch/agentD/nonmatching (near miss)
+// Actor set56: a player character run as a set actor. It takes over the pending state of its player, runs the link
+// action and draws it.
 
 extern const EntityFunc link_actions[]; // indexed by e->action
 
 void knife_event_check(Entity *e);
 void link_disp(Entity *e);
 
+// Applies the player's pending state, runs the current action and draws the player.
 void Set56(Entity *e) {
     knife_event_check(e);
     link_actions[e->action](e);

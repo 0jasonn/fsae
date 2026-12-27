@@ -11,6 +11,8 @@
         LinearMoveDirection(playerWork[idx].entity, dist, dir);                                        \
     }
 
+// Moves the floor one step and the players riding it (moveCheckMask) by the same distance; in single-player mode also
+// passes the move on to SinglePlay.
 void ido_yukaMove(Entity *e) {
     Vars_IdoMove *v;
     u8 dir;

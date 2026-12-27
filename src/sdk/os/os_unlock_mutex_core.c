@@ -1,7 +1,3 @@
-// OSi_UnlockMutexCore 0x0201832c: MATCH (ROUND 19, T2). Tricks: the mutex type temp doubles as the condition temp
-// (`type != (mutexType = ...)`), local order state/mutexType/word/released/current, volatile re-read of lockWord in the
-// owner case + both cases spelled out (gives the ROM reload and the `b` to the next instruction), thread cleared before
-// lockWord.
 #include "global.h"
 #include "types.h"
 #include "sdk/os/os_interrupts.h"
@@ -9,6 +5,9 @@
 #include "sdk/os/os_mutex.h"
 #include "sdk/os/os_thread.h"
 
+// Needed for the match: the mutex type temp doubles as the condition temp (`type != (mutexType = ...)`), the local
+// order is state, mutexType, word, released, current, lockWord is re-read through a volatile access in the owner case,
+// both cases are spelled out and thread is cleared before lockWord.
 
 // Drops one lock level (kind type, or any kind when type is 0); when the last level goes, hands the mutex back and wakes
 // the waiters. The lock word is re-read in the owner-checked case through a volatile access (the ROM reloads it there

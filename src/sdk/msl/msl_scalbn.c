@@ -1,7 +1,8 @@
 #include "sdk/msl/msl_math.h"
 #include "engine/fp_sign_api.h"
 
-
+// Returns value times 2 to the power shift, by changing the exponent bits; handles zero, infinity, subnormals, overflow
+// and underflow.
 f64 ldexp(f64 value, s32 shift) {
     typedef union F64Words { f64 d; struct { u32 lo, hi; } words; } F64Words;
     if (Fp_Classify(value) <= 2 || value == 0.0) return value;

@@ -1,8 +1,7 @@
 #include "engine/functions.h"
 #include "global.h"
 
-// 0x0205069c ObjAnimMoveSet (original name): starts a move animation of the entity towards bounds[0], bounds[1];
-// flags (0 counts as 1) is the step divisor.
+// Straight moves of an object to a target point (ObjAnimMoveSet, ObjAnimMoveLine).
 
 typedef struct Vars_AnimMove {
     /* 00 */ u8 unk_00[0x76];
@@ -14,6 +13,8 @@ typedef struct Vars_AnimMove {
     /* 7e */ s16 boundY;
 } Vars_AnimMove;
 
+// Starts a move from the current position to (bounds[0], bounds[1]) that takes flags frames (0 counts as 1);
+// ObjAnimMoveLine steps it.
 void ObjAnimMoveSet(Entity *e, const u16 *bounds, u8 flags) {
     if (flags == 0) {
         flags = 1;

@@ -5,6 +5,7 @@
 #include "sdk/os/os_interrupts.h"
 #include "sdk/os/frame_asm.h"
 
+// Locks the VRAM banks in the mask for lockId; returns 0 and locks nothing if another ID holds one of them.
 u32 OSi_TryLockVram(u16 banks, u16 lockId) {
     u32 irq;
     u32 locked;
@@ -40,6 +41,7 @@ u32 OSi_TryLockVram(u16 banks, u16 lockId) {
     return 1;
 }
 
+// Unlocks the banks in the mask that lockId holds.
 void OSi_UnlockVram(u16 banks, u16 lockId) {
     u32 locked;
     u32 irq;

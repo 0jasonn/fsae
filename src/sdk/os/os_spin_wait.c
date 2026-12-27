@@ -16,6 +16,7 @@ void OS_SpinWaitSysCycles(u32 cycles) {
     }
 }
 
+// Waits for the next V-blank interrupt.
 void OS_WaitVBlankIntr(void) {
     WaitByLoop(1);
     OS_WaitIrq(1, 1);

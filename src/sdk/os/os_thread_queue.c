@@ -3,6 +3,7 @@
 
 // Thread wait queues (sorted by priority, linked through the thread record) and the scheduler thread list.
 
+// Puts thread into the wait queue by priority; does nothing if it is already there.
 void OSi_InsertLinkToQueue(OsThreadQueue *queue, OsThread *thread) {
     OsThread *cur = queue->head;
     while (cur != NULL && cur->priority <= thread->priority) {
@@ -34,6 +35,7 @@ void OSi_InsertLinkToQueue(OsThreadQueue *queue, OsThread *thread) {
     }
 }
 
+// Takes the first thread off the wait queue and returns it (NULL if empty).
 OsThread *OSi_RemoveLinkFromQueue(OsThreadQueue *queue) {
     OsThread *thread = queue->head;
     if (thread != NULL) {
@@ -49,6 +51,7 @@ OsThread *OSi_RemoveLinkFromQueue(OsThreadQueue *queue) {
     return thread;
 }
 
+// Takes thread off the wait queue; returns it, or NULL if it was not in the queue.
 OsThread *OSi_RemoveSpecifiedLinkFromQueue(OsThreadQueue *queue, OsThread *thread) {
     OsThread *cur;
     OsThread *next;
@@ -77,6 +80,7 @@ OsThread *OSi_RemoveSpecifiedLinkFromQueue(OsThreadQueue *queue, OsThread *threa
     return cur;
 }
 
+// Takes the first mutex off the list and returns it (NULL if empty).
 OsMutex *OSi_RemoveMutexLinkFromQueue(OsMutexQueue *queue) {
     OsMutex *mutex = queue->head;
     if (mutex != NULL) {
@@ -91,6 +95,7 @@ OsMutex *OSi_RemoveMutexLinkFromQueue(OsMutexQueue *queue) {
     return mutex;
 }
 
+// Puts thread into the scheduler's thread list by priority.
 void OSi_InsertThreadToList(OsThread *thread) {
     OsThread *cur;
     OsThread *prev;
@@ -111,6 +116,7 @@ void OSi_InsertThreadToList(OsThread *thread) {
     }
 }
 
+// Takes thread out of the scheduler's thread list.
 void OSi_RemoveThreadFromList(OsThread *thread) {
     OsThread *prev = NULL;
     OsThread *cur = osThreadState.list;

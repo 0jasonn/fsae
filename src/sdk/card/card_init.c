@@ -2,7 +2,7 @@
 #include "sdk/mi/mi_memory.h"
 
 // Initializes the CARD library once: resets the work area, starts the CARD thread, sets up commands, ROM reading and
-// the pull-out callback. On a DSi boot also copies the own ROM header and enables the card.
+// the pull-out callback. When booted from a card (boot type 1) also copies the own ROM header and enables the card.
 void CARD_Init(void) {
     CardLock *work = &cardi_common;
     if (work->flags) return;

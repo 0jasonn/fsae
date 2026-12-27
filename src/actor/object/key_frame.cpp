@@ -4,8 +4,8 @@
 #include "actor/object/ss.h"
 #include "actor/object/key_3.h"
 
-// Key actor (module key_frame), 0x0206e054 .. 0x0206e2c8.
-// Address -> name: 0x0206e054 key_frame, 0x0206e11c key_child, 0x0206e1b8 key_child_set, 0x0206e210 key_type_set
+// Keys of the stage select screen (module key_frame): the frame beside the parent object and one key mark per player in
+// it.
 
 // Byte tables indexed by KnifeApp cursor index (cb0), each data_ name in the ROM
 extern const u8 keyFrameBaseTable[];   // keyFrameBaseTable
@@ -14,6 +14,8 @@ extern const u8 keyTypeShiftTable[];   // keyTypeShiftTable
 extern const u8 keyTypeFrameIndexTable[];   // keyTypeFrameIndexTable
 extern const u8 keyTypeBankTable[];    // keyTypeBankTable, indexed by bank value or cb0 + 4
 
+// On the first frame creates the key marks. Then follows its parent with the picture for the selected stage and the
+// player count; off screen for stage select entries 4 and 5.
 void key_frame(Entity *e) {
     u8 action = e->action;
 
@@ -39,6 +41,7 @@ void key_frame(Entity *e) {
     }
 }
 
+// Key mark of player type2: follows the frame (parent) and shows that player's mark for the selected stage.
 void key_child(Entity *e) {
     u8 action = e->action;
 
@@ -60,6 +63,7 @@ void key_child(Entity *e) {
     key_type_set(e);
 }
 
+// Creates one key mark (set object 0x46 type 0x15) for each player and makes e its parent.
 void key_child_set(Entity *e) {
     u8 i;
 
@@ -76,6 +80,8 @@ extern const u8 keyTypeShiftTable[];
 extern const u8 keyTypeFrameIndexTable[];
 extern const u8 keyTypeBankTable[];
 
+// Reads the bits of player type2 for the selected stage (fieldBits) and picks the picture and palette; hidden when none
+// is set.
 void key_type_set(Entity *e) {
     u8 flags;
 

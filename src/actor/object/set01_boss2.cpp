@@ -3,6 +3,8 @@
 #include "actor/object/setcommon.h"
 #include "global.h"
 
+// Drops two rings of 8 items, then creates the objects that follow the boss at the place of the stage, four more items,
+// sets bit 0 of the flags of area 0 and removes itself.
 void set01_boss2(Entity *e) {
     Entity *child;
     const u8 *row;

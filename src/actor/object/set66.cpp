@@ -4,28 +4,20 @@
 #include "actor/object/set66.h"
 #include "engine/vgroup.h"
 
-// set66.cpp: 0x0207502c .. 0x0207553c, 13 functions. Address -> name:
-//   0x0207502c Set66, 0x02075048 set66_type0, 0x02075064 rr_type0_init_075064, 0x020750f8 rr_type0_wait,
-//   0x020751e4 rr_type0_move, 0x02075218 type0_setgufu, 0x02075240 set66_type1, 0x0207525c rr_type1_init_07525c,
-//   0x0207528c type1_charload, 0x020752f8 rr_type1_move, 0x0207543c rr_type1_wait_07543c,
-//   0x020754ac rr_type1_vanish, 0x02075528 rr_poscopy
+// Actor set66: floor markers, one per player (type 1), made by the type 0 actor. Once all are stood on, the players are
+// held in place and the scene goes on until enemy 0x2f is there.
 
-// Set66 actor (module set66). Address -> name:
-//   0x0207502c Set66 (original name; dispatches on e->type)
-//   0x02075048 set66_type0 (original name; dispatches on e->action)
-//   0x02075064 rr_type0_init_075064 (dsd name, original type0_init)
-//   0x020750f8 rr_type0_wait (dsd name, original type0_wait)
-//   0x020751e4 rr_type0_move (dsd name, original type0_move)
-//   0x02075218 type0_setgufu (original name)
-
+// Runs the handler of the actor's type.
 void Set66(Entity *e) {
     set66_typeActions[e->type](e);
 }
 
+// Runs the handler of the current action.
 void set66_type0(Entity *e) {
     set66_type0Actions[e->action](e);
 }
 
+// Creates a marker for every player, at the positions for the player count.
 void rr_type0_init_075064(Entity *e) {
     const s16 *pos;
     u16 i;
@@ -43,6 +35,7 @@ void rr_type0_init_075064(Entity *e) {
     e->action = 1;
 }
 
+// Waits until every player stands on a marker and plStCheck lets all of them through, then holds them for the start.
 void rr_type0_wait(Entity *e) {
     Vars_Set66 *v;
     u8 i;
@@ -70,6 +63,7 @@ void rr_type0_wait(Entity *e) {
     }
 }
 
+// Waits until each marker of a player has cleared its bit again, then goes on.
 void rr_type0_move(Entity *e) {
     Vars_Set66 *v;
 
@@ -80,6 +74,7 @@ void rr_type0_move(Entity *e) {
     }
 }
 
+// Keeps the players bound and removes itself once enemy 0x2f exists.
 void type0_setgufu(Entity *e) {
     BindPlayers();
     if (GetEnemyWork(0x2f) != NULL) {
@@ -87,20 +82,12 @@ void type0_setgufu(Entity *e) {
     }
 }
 
-// Set66 type1 (module set66). Address -> name:
-//   0x02075240 set66_type1 (original name; dispatches on e->action)
-//   0x0207525c rr_type1_init_07525c (dsd name, original type1_init)
-//   0x0207528c type1_charload (original name)
-//   0x020752f8 rr_type1_move (dsd name, original type1_move)
-//   0x0207543c rr_type1_wait_07543c (dsd name, original type1_wait)
-//   0x020754ac rr_type1_vanish (dsd name, original type1_vanish)
-//   0x02075528 rr_poscopy (original name)
-//   0x0207553c plStCheck (original name)
-
+// Runs the handler of the current action.
 void set66_type1(Entity *e) {
     set66_type1Actions[e->action](e);
 }
 
+// Starts the marker with a 30-frame delay.
 void rr_type1_init_07525c(Entity *e) {
     e->action = 1;
     e->timer = 0x1e;
@@ -108,6 +95,7 @@ void rr_type1_init_07525c(Entity *e) {
     InitAnimationForceUpdate(e, 0);
 }
 
+// After the delay, once the graphics group is loaded, copies the marker's tiles to VRAM and shows it.
 void type1_charload(Entity *e) {
     Vars_Set66 *v;
 
@@ -124,9 +112,6 @@ void type1_charload(Entity *e) {
     e->action = 2;
     e->spriteSettings.draw = 1;
 }
-
-// Set66 type1 move (module set66). Address -> name:
-//   0x020752f8 rr_type1_move (dsd name, original type1_move)
 
 // rr_type1_move (0x020752f8): the rupee rush slot marker. Once all 16 slot bits of the parent are set it moves on
 // (action 3). Otherwise it follows the player standing on it (func_02084110 returns one bit per player), sets or clears
@@ -174,12 +159,7 @@ void rr_type1_move(Entity *e) {
     }
 }
 
-// Set66 type1 (module set66). Address -> name:
-//   0x0207543c rr_type1_wait_07543c (dsd name, original type1_wait)
-//   0x020754ac rr_type1_vanish (dsd name, original type1_vanish)
-//   0x02075528 rr_poscopy (original name)
-//   0x0207553c plStCheck (original name)
-
+// After the wait, starts the 360-frame lifetime and puts a set6b picture on the player of this marker.
 void rr_type1_wait_07543c(Entity *e) {
     Vars_Set66 *v;
     Entity *spawn;
@@ -200,6 +180,7 @@ void rr_type1_wait_07543c(Entity *e) {
     ObjPosCopy(playerWork[e->type2].entity, spawn);
 }
 
+// Counts the lifetime down, blinking in the last 60 frames, then toggles its bit in the parent and removes itself.
 void rr_type1_vanish(Entity *e) {
     Vars_Set66 *v;
 
@@ -217,6 +198,7 @@ void rr_type1_vanish(Entity *e) {
     e->spriteSettings.draw = e->spriteSettings.draw ^ 1;
 }
 
+// Copies the x and y of e to target.
 void rr_poscopy(Entity *e, Entity *target) {
     target->x.WORD = e->x.WORD;
     target->y.WORD = e->y.WORD;

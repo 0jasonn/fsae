@@ -1,4 +1,3 @@
-// WmInitCore (0x0201e974): rebuilt as C against the owner headers (WmWork fields, MIi_DmaFill32); needs #pragma optimization_level 2 and a separate loop variable for the command-block loop.
 #include "types.h"
 #include "sdk/os/dc_cache.h"
 #include "sdk/os/os_arena.h"
@@ -8,6 +7,10 @@
 #include "sdk/pxi/pxi_fifo.h"
 #include "sdk/wm/wm_system.h"
 
+// Needs #pragma optimization_level 2 and a separate loop variable for the command-block loop (for the match).
+
+// Sets up the wireless library on a work buffer (32-byte aligned, main RAM) with DMA dmaNo. Returns 0, 3 for a wrong
+// state, 4 if the ARM7 is not ready, or 6 for a bad argument.
 #pragma optimization_level 2
 s32 WmInitCore(void *work, u32 dmaNo, u32 size) {
     u32 irq;

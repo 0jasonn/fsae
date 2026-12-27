@@ -4,29 +4,8 @@
 #include "engine/entity.h"
 #include "game/demo_event_flags.h"
 
-// link.cpp: 0x02072704 .. 0x02072fc8, 33 functions. Address -> name:
-//   0x02072704 link_init_072704, 0x02072774 link_nop, 0x02072778 link_stand, 0x02072798 link_walk,
-//   0x020727b4 link_walk_init, 0x020727e0 link_walk_move, 0x02072860 link_itemget, 0x0207287c itemget_init,
-//   0x020728a8 itemget_move, 0x020728fc itemget_nop, 0x02072900 link_dead, 0x0207291c dead_init,
-//   0x0207294c dead_move, 0x020729d4 link_jitabata, 0x020729f0 jitabata_init, 0x02072a1c link_setMode,
-//   0x02072a2c link_walkback, 0x02072a48 walkback_init, 0x02072a94 walkback_move, 0x02072ae0 link_buttobi,
-//   0x02072afc buttobi_init, 0x02072b38 buttobi_kurukuru, 0x02072bac buttobi_batari, 0x02072bc8 link_standup,
-//   0x02072be4 standup_init, 0x02072c24 standup_move_072c24, 0x02072c70 link_kenfuri, 0x02072c8c kenfuri_init,
-//   0x02072d7c kenfuri_walk0, 0x02072ddc kenfuri_walk1, 0x02072e44 kenfuri_kenfuri, 0x02072ef4 kenfuri_wait,
-//   0x02072f5c kenfuri_bunshin
-
-// Link actor (module link). Address -> name:
-//   0x02072704 link_init_072704 (original name link_init; the suffix keeps it apart from other link_init)
-//   0x02072774 link_nop (no-op, provisional name)
-//   0x02072778 link_stand, 0x02072798 link_walk, 0x020727b4 link_walk_init, 0x020727e0 link_walk_move (original names)
-//   0x02072860 link_itemget, 0x0207287c itemget_init, 0x020728a8 itemget_move (original names)
-//   0x020728fc itemget_nop (no-op, provisional name)
-//   0x02072900 link_dead, 0x0207291c dead_init, 0x0207294c dead_move (original names)
-//   0x020729d4 link_jitabata, 0x020729f0 jitabata_init (original names)
-//   0x02072a1c link_setMode (tail call of func_02085934 with spriteIndex)
-//   0x02072a2c link_walkback, 0x02072a48 walkback_init, 0x02072a94 walkback_move (original names)
-//   0x02072ae0 link_buttobi, 0x02072afc buttobi_init, 0x02072b38 buttobi_kurukuru, 0x02072bac buttobi_batari (original names)
-//   0x02072bc8 link_standup, 0x02072be4 standup_init, 0x02072c24 standup_move_072c24 (original names)
+// Demo Link (module link): the actions of the Link actor that set object 0x56 runs in the story sequences: standing,
+// walking, item get, dying, struggling, stepping back, being blown away, standing up and the sword swing.
 
 void knife_event_check(Entity *e);
 
@@ -38,6 +17,7 @@ extern const EntityFunc link_walkbackSubActions[]; // indexed by e->subAction
 extern const EntityFunc link_buttobiSubActions[]; // indexed by e->subAction
 extern const EntityFunc link_standupSubActions[]; // indexed by e->subAction
 
+// First action: clears the sprite index and takes over a state already set for its player.
 void link_init_072704(Entity *e) {
     e->action++;
     e->spriteIndex = 0;
@@ -50,22 +30,27 @@ void link_init_072704(Entity *e) {
     }
 }
 
+// Empty: action 1 does nothing until a state is set for the player. (Provisional name.)
 void link_nop(Entity *e) {
 }
 
+// Sets the standing motion (0).
 void link_stand(Entity *e) {
     playerWork[e->type].motionId = 0;
 }
 
+// Runs the handler of the current walk subaction.
 void link_walk(Entity *e) {
     link_walkSubActions[e->subAction](e);
 }
 
+// Sets the walking motion (4).
 void link_walk_init(Entity *e) {
     e->subAction++;
     playerWork[e->type].motionId = 4;
 }
 
+// After subtimer frames walks in the facing direction for timer frames, then stands. A timer of 0xff only animates.
 void link_walk_move(Entity *e) {
     u8 anim;
 
@@ -86,15 +71,18 @@ void link_walk_move(Entity *e) {
     func_02085934(e, e->spriteIndex);
 }
 
+// Runs the handler of the current item get subaction.
 void link_itemget(Entity *e) {
     link_itemgetSubActions[e->subAction](e);
 }
 
+// Sets the item get motion (0xad).
 void itemget_init(Entity *e) {
     e->subAction++;
     playerWork[e->type].motionId = 0xad;
 }
 
+// Animates up to the end of the animation and stands after timer frames (0xff: stays).
 void itemget_move(Entity *e) {
     if (e->timer != 0xff) {
         e->timer--;
@@ -108,18 +96,22 @@ void itemget_move(Entity *e) {
     func_02085934(e, e->spriteIndex);
 }
 
+// Empty: action 5 does nothing. (Provisional name.)
 void itemget_nop(Entity *e) {
 }
 
+// Runs the handler of the current dying subaction.
 void link_dead(Entity *e) {
     link_deadSubActions[e->subAction](e);
 }
 
+// Sets the dying motion (0x1af).
 void dead_init(Entity *e) {
     e->subAction++;
     playerWork[e->type].motionId = 0x1af;
 }
 
+// Animates up to the end of the animation; when stateTimer is set, jumps straight to the last frame.
 void dead_move(Entity *e) {
     if (playerWork[e->type].stateTimer != 0) {
         if (!(e->frame & 0x80)) {
@@ -137,23 +129,28 @@ void dead_move(Entity *e) {
     func_02085934(e, e->spriteIndex);
 }
 
+// Runs the handler of the current struggling subaction (jitabata = flailing about).
 void link_jitabata(Entity *e) {
     link_jitabataSubActions[e->subAction](e);
 }
 
+// Sets the struggling motion (0x250).
 void jitabata_init(Entity *e) {
     e->subAction++;
     playerWork[e->type].motionId = 0x250;
 }
 
+// Animates and loads the graphics of the frame.
 void link_setMode(Entity *e) {
     func_02085934(e, e->spriteIndex);
 }
 
+// Runs the handler of the current stepping back subaction.
 void link_walkback(Entity *e) {
     link_walkbackSubActions[e->subAction](e);
 }
 
+// Starts walking backwards, against the facing direction, at speed 0x80.
 void walkback_init(Entity *e) {
     e->subAction++;
     e->direction = ((e->animationState + 4) & 7) << 2;
@@ -161,6 +158,7 @@ void walkback_init(Entity *e) {
     playerWork[e->type].motionId = 4;
 }
 
+// Moves backwards for timer frames, then stands.
 void walkback_move(Entity *e) {
     MoveDir(e);
     func_02085934(e, e->spriteIndex);
@@ -170,10 +168,12 @@ void walkback_move(Entity *e) {
     }
 }
 
+// Runs the handler of the current subaction of being blown away (buttobi = sent flying).
 void link_buttobi(Entity *e) {
     link_buttobiSubActions[e->subAction](e);
 }
 
+// Sets the motion 0xae and flies off in direction 9 at speed 0x400.
 void buttobi_init(Entity *e) {
     e->subAction++;
     playerWork[e->type].motionId = 0xae;
@@ -181,6 +181,7 @@ void buttobi_init(Entity *e) {
     e->speed = 0x400;
 }
 
+// Spins along, slowing down, until x 0xb8; then lies down there with a sound. (kurukuru = spinning.)
 void buttobi_kurukuru(Entity *e) {
     MoveDir(e);
     func_02085934(e, e->spriteIndex);
@@ -195,6 +196,7 @@ void buttobi_kurukuru(Entity *e) {
     SoundReq(0x1fc);
 }
 
+// Plays the falling animation to its end. (batari = thud.)
 void buttobi_batari(Entity *e) {
     if (e->frame & 0x80) {
         return;
@@ -202,10 +204,12 @@ void buttobi_batari(Entity *e) {
     func_02085934(e, e->spriteIndex);
 }
 
+// Runs the handler of the current standing up subaction.
 void link_standup(Entity *e) {
     link_standupSubActions[e->subAction](e);
 }
 
+// Jumps up (zVelocity 0x20000) with motion 0xc.
 void standup_init(Entity *e) {
     e->subAction++;
     e->zVelocity = 0x20000;
@@ -213,6 +217,7 @@ void standup_init(Entity *e) {
     SoundReq(0xd);
 }
 
+// Animates and falls until landed, then plays a sound and stands.
 void standup_move_072c24(Entity *e) {
     func_02085934(e, e->spriteIndex);
     if (UpdateGravity(e, 0x4000) != 0) {
@@ -222,21 +227,14 @@ void standup_move_072c24(Entity *e) {
     playerWork[e->type].state = 2;
 }
 
-// Link actor (module link). Address -> name:
-//   0x02072c70 link_kenfuri (original name, dispatches on e->subAction)
-//   0x02072c8c kenfuri_init (original name)
-//   0x02072d7c kenfuri_walk0 (original name)
-//   0x02072ddc kenfuri_walk1 (original name)
-//   0x02072e44 kenfuri_kenfuri (original name)
-//   0x02072ef4 kenfuri_wait (original name)
-//   0x02072f5c kenfuri_bunshin (original name)
-
 extern const EntityFunc kenfuri_subActions[]; // indexed by e->subAction
 
+// Sword swing sequence (kenfuri): runs the handler of the current subaction (kenfuri_subActions).
 void link_kenfuri(Entity *e) {
     kenfuri_subActions[e->subAction](e);
 }
 
+// Type 0 starts walking up and left for the sequence; the other types (the copies) wait hidden with the sword motion.
 void kenfuri_init(Entity *e) {
     if (e->type == 0) {
         e->subAction++;
@@ -258,6 +256,7 @@ void kenfuri_init(Entity *e) {
     e->drawFlags.shadowMode = 1;
 }
 
+// After timer walks until y 0xe2, then turns left.
 void kenfuri_walk0(Entity *e) {
     if (e->timer != 0) {
         e->timer--;
@@ -274,6 +273,7 @@ void kenfuri_walk0(Entity *e) {
     e->subAction++;
 }
 
+// Walks left to x 0x80, faces down and stands for 0x3c frames.
 void kenfuri_walk1(Entity *e) {
     func_02085934(e, e->spriteIndex);
     MoveDir(e);
@@ -287,6 +287,7 @@ void kenfuri_walk1(Entity *e) {
     e->subAction++;
 }
 
+// Swings the sword after the pause (demoEventFlags bit 1); when the animation ends sets bit 2 and goes on.
 void kenfuri_kenfuri(Entity *e) {
     if (e->timer != 0) {
         e->timer--;
@@ -308,6 +309,7 @@ void kenfuri_kenfuri(Entity *e) {
     e->subAction++;
 }
 
+// The copies stay on player 0's Link and animate, until demoEventFlags bit 3 sends all on.
 void kenfuri_wait(Entity *e) {
     if (e->type != 0) {
         if ((e->frame & 0x80) == 0) {
@@ -321,6 +323,7 @@ void kenfuri_wait(Entity *e) {
     }
 }
 
+// Moves along the path set for it until demoEventFlags bit 4, then stands. (bunshin = copy of oneself.)
 void kenfuri_bunshin(Entity *e) {
     e->spriteSettings.draw = 1;
     ObjAnimMoveLine(e);

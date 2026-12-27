@@ -2,12 +2,8 @@
 #include "global.h"
 #include "game/area_origin.h"
 
-// Rr (rupee rush) actor (module rr). Address -> name:
-//   0x02074cf8 rr_main (provisional name; dispatches on e->action)
-//   0x02074d14 rr_init (original name)
-//   0x02074d90 rr_wait (original name)
-//   0x02074dc4 rr_move (original name)
-//   0x02074e8c setRupee (original name)
+// Rupee rush actor (module rr), set object 0x64: once its switch flags are set, makes rupees appear one after the other
+// at a list of places.
 
 extern const EntityFunc rr_actions[];         // rr_actions, indexed by e->action
 extern const u8 setRupee_kindTable[];         // setRupee_kindTable, indexed by the kind index
@@ -28,10 +24,12 @@ typedef struct Vars_Rr {
     /* 6a */ u16 layer;          // 0x4000 or 0x8000, copied to the spawned object's layer
 } Vars_Rr;
 
+// Runs the handler of the current action. (Provisional name.)
 void rr_main(Entity *e) {
     rr_actions[e->action](e);
 }
 
+// Reads the settings packed into the object (place list, interval, rupee lifetime, kind, layer and flag bit).
 void rr_init(Entity *e) {
     Vars_Rr *v;
     u16 layer;
@@ -52,6 +50,7 @@ void rr_init(Entity *e) {
     v->layer = layer;
 }
 
+// Waits until the area flags hold all type bits, then starts the interval timer.
 void rr_wait(Entity *e) {
     Vars_Rr *v;
 
@@ -62,6 +61,8 @@ void rr_wait(Entity *e) {
     }
 }
 
+// Every subtimer frames creates a rupee at the next place; at the end of the list sets flag bit type2 and removes
+// itself.
 void rr_move(Entity *e) {
     Vars_Rr *v;
     u16 x;

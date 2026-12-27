@@ -3,7 +3,8 @@
 #include "sdk/scfg/scfg.h"
 #include "sdk/os/os_terminate.h"
 
-
+// PXI reply function of SCFG: mode 1 collects four 16-bit pieces into a 64-bit value, mode 2 takes one value. Calls the
+// waiting callback when complete and clears the busy flag.
 void SCFGi_CommonCallback(u32 arg0, u32 data, s32 arg2) {
     u32 rawMode = data & 0x3f00000;
     u32 rawIndex = data & 0xf0000;

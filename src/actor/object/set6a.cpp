@@ -2,10 +2,8 @@
 #include "engine/player.h"
 #include "global.h"
 
-// Set6a actor (module set6a). Address -> name:
-//   0x02060de0 Set6a (original name)
-//   0x02060e18 set6a_init, 0x02060e8c set6a_move, 0x02060fe8 set6a_move2 (original names)
-//   0x020610b4 set6a_noop (provisional: a function that only returns)
+// Actor set6a: spawns debris and runs the spawn scripts of mgr.cpp. With objId 0x72 it first waits for switch bits and
+// ends after a set time.
 
 typedef struct Vars_Set6a {
     /* 00 */ u8 unk_00[0x60];
@@ -28,6 +26,7 @@ void getDebu(Entity *e);
 void getMgrInfo(Entity *e);
 void mgrMove(Entity *e);
 
+// Runs the handler of the current action; paused while effectState.subPhase is not 0 (not for objId 0x72).
 void Set6a(Entity *e) {
     if (effectState.subPhase != 0 && e->objId != 0x72) {
         return;
@@ -35,6 +34,8 @@ void Set6a(Entity *e) {
     set6a_actions[e->action](e);
 }
 
+// Sets the first interval. objId 0x72 reads its bits and time limit; any other starts at set6a_noop and takes the
+// camera.
 void set6a_init(Entity *e) {
     if (e->objId == 0x72) {
         e->action = 1;
@@ -52,6 +53,8 @@ void set6a_init(Entity *e) {
     }
 }
 
+// Spawns debris every 16 frames; after the interval picks a script and goes to set6a_move2. objId 0x72 waits for its
+// bits first, holds the camera, and at the time limit sets the bit of type2 and ends.
 void set6a_move(Entity *e) {
     u32 bits;
 
@@ -97,6 +100,7 @@ void set6a_move(Entity *e) {
     }
 }
 
+// Runs the script. Once it has ended, goes back to set6a_move after the interval, else picks another script.
 void set6a_move2(Entity *e) {
     if (e->objId == 0x72) {
         if (VARS(Vars_Set6a, e)->t78 != 0) {
@@ -132,5 +136,6 @@ void set6a_move2(Entity *e) {
     }
 }
 
+// Empty: the actor waits here. (Provisional name.)
 void set6a_noop(Entity *e) {
 }

@@ -5,8 +5,8 @@
 #include "types.h"
 #include "actor/enemy/em1d_possess.h"
 
-// Actor em1d: Em1d, em1d_normal, em1d_damage, em1d_buttobi, em1d_init, em1d_getdir, em1d_aimmove, em1d_rndmove,
-// em1d_possess.
+// Actor em1d: flies about, chases a player, and when a player grabs at it, hangs on them and takes health until shaken
+// off.
 
 typedef struct Vars_Em1d {
     /* 00 */ u8 unk_00[0x70];
@@ -17,6 +17,7 @@ typedef struct Vars_Em1d {
 extern EntityFunc em1d_actions[];         // em1d_actions, indexed by GetNextFunction(e)
 extern EntityFunc em1d_normalActions[];   // em1d_normalActions, indexed by e->action
 
+// Per-frame update: runs the handler for the enemy's condition and draws no shadow while it hangs on a player.
 void Em1d(Entity *e) {
     u8 actionIndex;
 
@@ -33,10 +34,13 @@ void Em1d(Entity *e) {
     }
 }
 
+// Normal condition: runs the handler of the current action.
 void em1d_normal(Entity *e) {
     em1d_normalActions[e->action](e);
 }
 
+// Damage handler. Contact of kind 0x80 by a player who is free makes it hang on them; any other hit makes it let go and
+// be knocked back.
 void em1d_damage(Entity *e) {
     Vars_Em1d *vars = VARS(Vars_Em1d, e);
     Entity *hitter;
@@ -73,7 +77,8 @@ extern "C" void func_02084794(Entity *e); // no original name yet
 void seqset(Entity *e, int baseAnim);      // original seqset(OBJ_WORK_*, int)
 extern const u8 em1d_hitbox[];
 
-// Buttobi: updates the animation frame and, when the entity is flagged and not in action 4, restarts its animation.
+// Knockback: plays the hit animation; on the last frame of it the normal animation is restored (not while it hangs on a
+// player).
 void em1d_buttobi(Entity *e) {
     UpdateAnimationSingleFrame(e);
     func_02084794(e);
@@ -96,7 +101,7 @@ void em1d_init(Entity *e) {
     InitAnimationForceUpdate(e, 0);
 }
 
-// Getdir: sets a timer and either starts a chase towards the aim player, facing it, or walks away with a short speed.
+// Chooses the next move for 180 frames: less than half the time it chases a player, else it wanders.
 void em1d_getdir(Entity *e) {
     ProcessMovement1Reflect(e);
     e->timer = 0xb4;
@@ -156,7 +161,6 @@ void em1d_rndmove(Entity *e) {
     }
     InitAnimationForceUpdate(e, e->animationState);
 }
-
 
 // em1d_possess (0x0202fe98): the enemy hangs on its player. While the player mashes keys the grab timer counts down and
 // every 0x78 frames a heart is drained; when the grab ends (or the player becomes busy) the enemy is thrown off in a

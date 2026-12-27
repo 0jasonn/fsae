@@ -8,10 +8,12 @@ void PM_PrependPreSleepCallback(void *item) {
     PMi_InsertList(&PMi_PreSleepCallbackList, item, -255, 1);
 }
 
+// Adds a callback entry at the end of the post-sleep list (priority 255).
 void PM_AppendPostSleepCallback(void *item) {
     PMi_InsertList(&PMi_PostSleepCallbackList, item, 255, 0);
 }
 
+// Inserts a callback entry into the pre-sleep list with the given priority.
 void PM_InsertPreSleepCallback(void *item, s32 priority) {
     PMi_InsertList(&PMi_PreSleepCallbackList, item, priority, 0);
 }

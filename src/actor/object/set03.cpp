@@ -5,12 +5,7 @@
 #include "engine/map_state.h"
 #include "engine/em12_type_masks.h"
 
-// Set03 actor (module set03). Address -> name:
-//   0x0205b0bc Set03 (original name), dispatches on e->action through set03_actions
-//   0x0205b0d8 set03_init (original name)
-//   0x0205b15c set03_wait (original name)
-//   0x0205b348 set03_move (original name)
-//   0x0205b480 set03_swoff (original name)
+// Floor switch (module set03), set object 3: sets an area flag while a player or an object holds it down.
 
 typedef struct Vars_Set03 {
     /* 00 */ u8 unk_00[0x76];
@@ -37,10 +32,12 @@ extern const u32 flagBits[];             // flagBits, indexed by e->type
         } \
     }
 
+// Runs the handler of the current action.
 void Set03(Entity *e) {
     set03_actions[e->action](e);
 }
 
+// Sets the hitbox and remembers the switch's cell (with and without the map origin) and its cell kind.
 void set03_init(Entity *e) {
     e->action++;
     e->statusFlags = 0;

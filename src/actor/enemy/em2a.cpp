@@ -5,12 +5,12 @@
 #include "engine/local_player_index.h"
 #include "engine/player.h"
 
-// Actor em2a: em02_div, em2a_setPlayerState, Em2a, em2a_init, em2a_demowait, em2a_jumpmove2, em2a_move2land, em2a_move,
-// em2a_move3, em2a_move3wait, em2a_boyon, em2a_buttobi, em2a_buttobiwait, em2a_ice, em2a_coreapperwait,
-// em2a_coreapper, em2a_coredemomove, em2a_corewait, em2a_coremove, em2a_biribiri, em2a_core, em2a_shadowinit,
-// shadowmoveset, em2a_shadowmove, coreSync, coreSet, shadowSet, nearplcheck, jumpefectSet, bigjumpinit, lifeset,
-// em2a_ruppyset, move3Init, em2a_areaCheck, move3search, flashcheck, efectset.
+// Actor em2a, a jumping boss. After an intro it goes through up to three forms (type 1 to 3): it hops and circles, can
+// be knocked to the right edge of the arena and hurt there, and in the end (type 4) it moves with four core parts that
+// the players must hit. Form 2 splits into four copies, one of them real; form 3 is only visible to one player. The
+// first function, em02_div, belongs to em02.
 
+// em02 divides: two em03 that are partners appear beside it, the spawner's count goes up, and it removes itself.
 void em02_div(Entity *e) {
     s8 count = 0;
     Entity *first = GetEnemyWork(3);
@@ -42,7 +42,8 @@ void em02_div(Entity *e) {
     PutObjWork(e);
 }
 
-// The name em2a_setPlayerState is provisional.
+// Puts the player into state 6 (this ends their move), and also the player linked with them by hitFlags. (Provisional
+// name.)
 void em2a_setPlayerState(int index) {
     playerWork[index].state = 6;
     playerWork[index].stateTimer = 1;
@@ -58,6 +59,8 @@ void em2a_setPlayerState(int index) {
     }
 }
 
+// Per-frame update. Core parts and shadow copies run their own code; the body handles the hits (a kind 0x10 hit from
+// the left knocks it to the right) and runs its action.
 void Em2a(Entity *e) {
     if (e->type2 & 0x80) {
         em2a_core(e);
@@ -148,6 +151,8 @@ void Em2a(Entity *e) {
     em2a_actions[e->action](e);
 }
 
+// Starts the intro: camera on the boss, status display off, and a number of hits to wake it that grows with the
+// players.
 void em2a_init(Entity *e) {
     Entity *child = GetSetWork(0x65, 0, 0);
     if (child != NULL) {
@@ -173,6 +178,7 @@ void em2a_init(Entity *e) {
     CockpitOff();
 }
 
+// Intro: gives the camera back, then counts hits; after the last one the fight starts with a big jump.
 void em2a_demowait(Entity *e) {
     if (e->subtimer != 0) {
         if (e->subtimer == 0x3c) {
@@ -205,6 +211,8 @@ void em2a_demowait(Entity *e) {
     efectset(e);
 }
 
+// Big jump: flies to the arena centre (0x1f8, 0x1f8), lands there and shakes the screen. The first landing starts form
+// 1.
 void em2a_jumpmove2(Entity *e) {
     UpdateAnimationSingleFrame(e);
     if (e->frame == 0) {
@@ -293,6 +301,7 @@ void em2a_move2land(Entity *e) {
     SoundReq(0x31);
 }
 
+// Circles by hopping, turning a quarter every second hop. When the hops are used up it goes on to hop at a player.
 void em2a_move(Entity *e) {
     flashcheck(e);
     if (e->type == 2 && V(e)->shadowLandMask != 0xf) {
@@ -349,6 +358,7 @@ void em2a_move(Entity *e) {
     move3Init(e);
 }
 
+// Hops at the player. When the time is over it rests, or after the last round makes a big jump.
 void em2a_move3(Entity *e) {
     flashcheck(e);
     if (e->type == 2 && V(e)->shadowLandMask != 0xf) {
@@ -383,6 +393,7 @@ void em2a_move3(Entity *e) {
     em2a_areaCheck(e);
 }
 
+// Rests, then picks the next player to hop at.
 void em2a_move3wait(Entity *e) {
     flashcheck(e);
     if (V(e)->waitTimer != 0) {
@@ -405,6 +416,7 @@ void em2a_move3wait(Entity *e) {
     move3Init(e);
 }
 
+// Wobbles (boyon) after a hit that does no harm, then resumes the saved action.
 void em2a_boyon(Entity *e) {
     flashcheck(e);
     UpdateAnimationSingleFrame(e);
@@ -413,6 +425,8 @@ void em2a_boyon(Entity *e) {
     }
 }
 
+// Knocked to the right. Reaching the right edge makes it stuck and vulnerable (action 8), else it lands and lies for a
+// while.
 void em2a_buttobi(Entity *e) {
     UpdateAnimationSingleFrame(e);
     MoveDir(e);
@@ -447,6 +461,7 @@ void em2a_buttobi(Entity *e) {
     jumpefectSet(e);
 }
 
+// Lies after landing, then jumps back to the centre.
 void em2a_buttobiwait(Entity *e) {
     UpdateAnimationSingleFrame(e);
     if (V(e)->hitWindow != 0) {
@@ -458,6 +473,8 @@ void em2a_buttobiwait(Entity *e) {
     bigjumpinit(e);
 }
 
+// Stuck and vulnerable for up to 360 frames: hits take health. At 0 it goes to the next form, or to the core phase
+// after the last one.
 void em2a_ice(Entity *e) {
     UpdateGravity(e, 0x2000);
     if (e->contactFlags & 0x80) {
@@ -521,6 +538,7 @@ void em2a_ice(Entity *e) {
     bigjumpinit(e);
 }
 
+// Core phase start: shows itself and creates the four core parts.
 void em2a_coreapperwait(Entity *e) {
     e->spriteSettings.draw = 1;
     e->action = 9;
@@ -529,6 +547,7 @@ void em2a_coreapperwait(Entity *e) {
     coreSync(e);
 }
 
+// Waits for the appearing animation to end, then heads for the arena centre.
 void em2a_coreapper(Entity *e) {
     e->spriteSettings.draw = 1;
     UpdateAnimationSingleFrame(e);
@@ -542,6 +561,7 @@ void em2a_coreapper(Entity *e) {
     coreSync(e);
 }
 
+// Flies for 32 frames, then waits.
 void em2a_coredemomove(Entity *e) {
     UpdateAnimationSingleFrame(e);
     MoveDir(e);
@@ -554,6 +574,7 @@ void em2a_coredemomove(Entity *e) {
     coreSync(e);
 }
 
+// Waits, then moves for 240 frames, away from the nearest player.
 void em2a_corewait(Entity *e) {
     if (e->timer != 0) {
         e->timer--;
@@ -565,6 +586,7 @@ void em2a_corewait(Entity *e) {
     nearplcheck(e);
 }
 
+// Moves about, turning at walls with regard to the player it flees; then rests.
 void em2a_coremove(Entity *e) {
     UpdateAnimationSingleFrame(e);
     if (e->timer != 0) {
@@ -589,6 +611,7 @@ void em2a_coremove(Entity *e) {
     coreSync(e);
 }
 
+// Shocked (biribiri): holds the shock animation until the timer runs out, then rests.
 void em2a_biribiri(Entity *e) {
     if (e->timer-- == 0) {
         e->action = 0xa;
@@ -770,6 +793,7 @@ extern const u16 em2a_waitTimes[];
 extern const u8 em2a_corePartTypes[][4];
 extern const u8 em2a_corePatterns[][4];
 
+// Sets up a shadow copy of form 2 from the parent's picture; only the real one (timer not 0) can be hit.
 void em2a_shadowinit(Entity *e) {
     e->action++;
     e->spriteSettings.draw = 1;
@@ -792,6 +816,7 @@ void em2a_shadowinit(Entity *e) {
     shadowmoveset(e);
 }
 
+// Starts the copy's hop to the next of the eight spots around the parent.
 void shadowmoveset(Entity *e) {
     VH(e)->targetX = e->parent->x.HALF.HI + em2a_shadowOffsets[VH(e)->shadowStep * 2];
     VH(e)->targetY = e->parent->y.HALF.HI + em2a_shadowOffsets[VH(e)->shadowStep * 2 + 1];
@@ -801,6 +826,8 @@ void shadowmoveset(Entity *e) {
     InitAnimationForceUpdate(e, 0xb);
 }
 
+// Hops a copy to its spot and reports the landing in the parent's shadowLandMask. Copies disappear when the parent
+// jumps or is knocked away; the real one hands over its position.
 void em2a_shadowmove(Entity *e) {
     Entity *parent = e->parent;
     if (parent->action == 6 || parent->action == 2) {
@@ -863,6 +890,7 @@ void em2a_shadowmove(Entity *e) {
     e->subtimer |= em2a_areaCheck(e);
 }
 
+// Keeps the pictures of the four core parts in step with the body.
 void coreSync(Entity *e) {
     VC(e)->corePart0->frameIndex = e->frameIndex + 0xf;
     VC(e)->corePart1->frameIndex = e->frameIndex + 0x1c;
@@ -870,6 +898,7 @@ void coreSync(Entity *e) {
     VC(e)->corePart3->frameIndex = e->frameIndex + 0x36;
 }
 
+// Creates the four core parts in a random formation and pattern.
 void coreSet(Entity *e) {
     if ((VC(e)->corePart0 = GetEnemyWork(0x2a)) != NULL) {
         VC(e)->corePart0->parent = e;
@@ -921,6 +950,7 @@ void coreSet(Entity *e) {
     SoundReq(0xa3);
 }
 
+// Creates the four copies of form 2 and picks the real one.
 void shadowSet(Entity *e) {
     u8 i;
     u8 pick = Random() & 3;
@@ -942,12 +972,14 @@ void shadowSet(Entity *e) {
     SoundReq(0xa1);
 }
 
+// Takes the nearest player and points the direction away from them.
 void nearplcheck(Entity *e) {
     int playerIndex = ObjNearPlCheck(e, 0, 0);
     e->subtimer = playerIndex;
     e->direction = CalculateDirectionToEntity(playerWork[playerIndex].entity, e);
 }
 
+// Spawns the jump effect and sound (not for a hidden form 2).
 void jumpefectSet(Entity *e) {
     if (e->type == 2 && e->spriteSettings.draw == 0) {
         return;
@@ -968,6 +1000,7 @@ void jumpefectSet(Entity *e) {
     SoundReq(0xa7);
 }
 
+// Starts the big jump back to the centre.
 void bigjumpinit(Entity *e) {
     e->spriteSettings.draw = 1;
     e->hitType = 0x3d;
@@ -985,10 +1018,12 @@ void bigjumpinit(Entity *e) {
     }
 }
 
+// Sets the health for the form and the number of players.
 void lifeset(Entity *e) {
     e->health = em2a_healthTable[gameState.playerCount - 1][e->type - 1];
 }
 
+// Drops items after a knock to the right, more for knocks in quick succession (hitLevel); only while effectTimer runs.
 void em2a_ruppyset(Entity *e) {
     if (V(e)->effectTimer == 0) {
         return;
@@ -1007,6 +1042,7 @@ void em2a_ruppyset(Entity *e) {
     }
 }
 
+// Starts a hop towards the player in timer.
 void move3Init(Entity *e) {
     V(e)->waitTimer = em2a_waitTimes[Random() & 7];
     e->direction = CalculateDirectionToEntity(e, playerWork[e->timer].entity) & 0x18;
@@ -1015,6 +1051,8 @@ void move3Init(Entity *e) {
     InitAnimationForceUpdate(e, (e->type - 1) * 10 + 1);
 }
 
+// Keeps the enemy inside the arena, starting a big jump when it gets too far right. Returns bit 0 when x and bit 1 when
+// y was limited.
 u8 em2a_areaCheck(Entity *e) {
     u8 result = 0;
     if (e->x.HALF.HI < 0x198) {
@@ -1039,6 +1077,7 @@ u8 em2a_areaCheck(Entity *e) {
     return result;
 }
 
+// Returns the player to hop at next: not the current one (timer) nor one right of x 0x250, or 0xff when there is none.
 u8 move3search(Entity *e) {
     u8 i;
     u8 best;
@@ -1065,6 +1104,7 @@ u8 move3search(Entity *e) {
     return best;
 }
 
+// Form 3 is drawn only for one player (flashPlayer).
 void flashcheck(Entity *e) {
     if (e->type != 3) {
         return;
@@ -1080,6 +1120,7 @@ void flashcheck(Entity *e) {
     }
 }
 
+// Scatters four effect pieces from the position in random directions.
 void efectset(Entity *e) {
     for (u8 i = 0; i < 4; i++) {
         Entity *fx = GetSetWork(0xf, 0xd, 0x20);

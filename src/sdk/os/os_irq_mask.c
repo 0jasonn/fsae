@@ -24,6 +24,7 @@ u32 OS_SetIrqMask(u32 mask) {
     return oldMask;
 }
 
+// Enables the interrupt sources in mask and returns the previous enable mask.
 u32 OS_EnableIrqMask(u32 mask) {
     u16 savedMasterEnable = IRQ_CONTROL_REGS->masterEnable;
     IRQ_CONTROL_REGS->masterEnable = 0;
@@ -34,6 +35,7 @@ u32 OS_EnableIrqMask(u32 mask) {
     return oldMask;
 }
 
+// Disables the interrupt sources in mask and returns the previous enable mask.
 u32 OS_DisableIrqMask(u32 mask) {
     u16 savedMasterEnable = IRQ_CONTROL_REGS->masterEnable;
     IRQ_CONTROL_REGS->masterEnable = 0;
@@ -44,6 +46,7 @@ u32 OS_DisableIrqMask(u32 mask) {
     return oldMask;
 }
 
+// Acknowledges the pending requests in mask and returns the previous request flags.
 u32 OS_ResetRequestIrqMask(u32 mask) {
     u16 savedMasterEnable = IRQ_CONTROL_REGS->masterEnable;
     IRQ_CONTROL_REGS->masterEnable = 0;

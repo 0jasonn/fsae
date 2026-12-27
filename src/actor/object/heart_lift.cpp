@@ -2,9 +2,11 @@
 #include "global.h"
 #include "actor/object/heart_lift.h"
 
-// heart_lift family (module heart_lift), 0x0206bf28 .. 0x0206c068.
-// Address -> name: 0x0206bf28 heart_lift_move (original lift_move), 0x0206c02c heart_lift_end (original lift_end)
+// Lever handle actor (module heart_lift, originally lift_move and lift_end): pulling the handle and the wait after it.
+// The movement of the handle is in nemoto.cpp.
 
+// While the player faces the handle's way (type) and animates, pulls the handle (nemoto_leverMove). On the first frame
+// moves a player already facing that way one step into place when the cell is free.
 void heart_lift_move(Entity *e) {
     Vars_HeartLift *v = VARS(Vars_HeartLift, e);
     Entity *player = playerWork[e->type2].entity;
@@ -38,6 +40,7 @@ void heart_lift_move(Entity *e) {
     }
 }
 
+// Keeps the handle registered for carrying while holdTimer runs, then goes back one action.
 void heart_lift_end(Entity *e) {
     Vars_HeartLift *v = VARS(Vars_HeartLift, e);
 

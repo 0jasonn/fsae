@@ -1,29 +1,35 @@
-# Open proposals for shared types
+# Open points for shared names and types
 
-Collected from implementer reports; apply with tools/rename_field.py (fields) or by reconciling declarations, one change
-per commit, ROM SHA1 verified.
+What is known to be wrong or unclear in shared code and is not changed yet. The proposals that stood here before (2026-11) are all
+applied. Change one point per commit, with all users, and check the ROM.
 
-- `data_0212c648`: declared `Entity *` in boss headers but read as a struct (u16 at +0x18/+0x1a, +0x20/+0x22) elsewhere.
-  Needs one central declaration.
-- `data_0212c5ac`: fade/blend control. 0x00 blendEnabled, 0x01 blendMode, 0x07 blendColor, 0x08 blendWeight (s16),
-  0x0c resetValue (s32).
-- `data_0212c5bc` (u16 vs u8[] at +0x12) and `data_0212c618` (u8 vs u8[]): conflicting declarations.
-- Game state `data_0212c7c8` (Player.h `UnkStruct_0212c7c8`, State_C.h `GameStateC`, GameStateView_C.h): unify into one
-  struct of at least 0xa0 bytes. Proposed fields from implementer C: 0x01 pickIndex, 0x02 active, 0x03 phase,
-  0x04 phaseTimer, 0x05 periodicFlag, 0x06 difficulty, 0x07 gameMode, 0x08 score, 0x0c playerCounters[4],
-  0x1c frameCount, 0x26 musicId, 0x28 slots[4] (8 bytes), 0x4e usedPickMask, 0x4f phaseFlags, 0x8e trackVariant.
-- Entity 0x08/0x09: entity-list tag pair used with `type`; Entity 0x3c bit 0x80 looks like an invulnerability flag;
-  Entity 0x70..0x72 used as parent flags / direction step by several actors in 0x0204xxxx.
-- PlayerData byte at 0x05 (flag read by Entity_UpdateSubActionFromPlayers).
-- Function prefixes `Boss_` / `Enemy_` are generic and should become actor names once actors are identified.
+## Declared more than once, with different types
 
-## Round 3 proposals (not applied yet)
+`tools/dup_decls.py` lists all names with more than one declaration. These differ on purpose or for want of a better form:
 
-- `Entity.spriteSettings`: split `b8:6` into `b8:2` + `b10:4` (B, func_020417e8 writes bits 8-9 only); split `b2:2` into two 1-bit fields (C, func_02049dac copies bits 2 and 3 separately).
-- `Entity` 0x2c `unk_2c` -> `probeFlags` (A, func_02039f24 tests 0xe/0xe0/0xe00/0xe000 before wall probes).
-- `Entity` 0x64 -> `Entity *target` (B, func_02041f48); 0x3d `iframes` is read signed (B, D).
-- `PlayerData` 0x2c -> `Entity *shadow`, 0x0f -> `shadowFlags` (C, func_02049cdc/func_02049dac); 0x36 is a u16 flags word (A, B: bits 0x2, 0x10, 0x100); 0x05 blocks targeting (B).
-- `UnkStruct_0212c7c8`: unk_0 is the player count (A, B, D); +0x48 `trackIndex` (C); +0x8e track variant, struct must grow to >= 0x8f (A).
-- `data_0212c648`: u16 grid origin at +0x18/+0x1a (A, B), Entity* camera target at +0 (D).
-- `data_02104a20` is RAM, not const (D). `data_0211474c` is used as both a function table and a struct (D, needs checking).
-- New blocks seen: data_02134b48 (B), data_02134980, data_02134d3c (D), data_0217d36c/84/9c, data_0217d484, data_0216efbc, data_0210389c, data_0212c67c (C). Details in the implementers' file-local types.
+- `NNS_SndPlayerSetSeqNo`: `s32` in `engine/menusound.h` (its callers need it to match), `u16` in `ui/widget/menu.h`.
+- `SndVoice_Release`: different parameters in `ui/widget/menu.h` and `engine/sound/snd_seq.h`.
+- `MakeMapScreen`: `(const void *, void *)` in `frame_set.cpp`, typed in `game/make_map_screen.h`.
+- `GXi_DmaId`: declared in several headers and files, should stand once in `include/sdk/gx/gx.h`.
+- `ab_check`, `ObjLiftPrioCheck`: the same declaration in two headers.
+
+## Types that are not understood
+
+- `RenderTargetDesc` +0x28 to +0x30 (perhaps a union), `KnifeTextReader.unk_0c`, the arrays of `MessageRequestWork` and `TelopWork`, the
+  element type of `LobbyState.objects`.
+- `SndEntry` looks like the library's stream type (`NNSSndStrm`), so `SndEntry_*` and `SndTrack_*` would be `NNS_SndStrm*`.
+- `Entity`: `unk_16`, `unk_64`, `unk_69`, `unk_6b`, `unk_6c` mean something else in each actor. `PlayerData`: `unk_0a` blocks several
+  things, its meaning is not clear.
+- The second halfword of `data_0212c540` is a set of flags for enemies; nobody knows who sets it.
+
+## Names that are doubtful
+
+- `Ctrl_isSlotGroup` tests the default DMA channel, `ResRef_GetWord` returns the content of the current frame.
+- `CopyBytes`, `Mem_Set` and their neighbours are `memcpy`, `memset` and `memcmp` of the C library.
+
+## Files
+
+- `set0b.cpp` ends with the dispatcher of `set0c`, and `tama08.cpp` holds `tama09` and the dispatcher of `tama10`.
+- `manual_toc_panel_init.cpp` and `manual_toc_panel.cpp` are one class. They can be joined when `ManualTocPanel_setup`, which lies
+  between them, matches.
+- Still split into single functions although they belong together: `record_init*`, `sndstate_start*`, `sndrange*`, `card_*`, `subtask_init*`.

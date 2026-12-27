@@ -38,6 +38,7 @@ void OS_InitArena(void) {
     OS_SetArenaLo(id, OS_GetInitArenaLo(id));
 }
 
+// Sets up the arena in the extended main memory and its protection region.
 void OS_InitArenaEx(void) {
     s32 id;
 
@@ -48,10 +49,12 @@ void OS_InitArenaEx(void) {
     OSi_SetMainExProtectionRegion();
 }
 
+// Returns the current upper bound of arena id.
 void *OS_GetArenaHi(s32 id) {
     return ((void **)0x02fffdc4)[id];
 }
 
+// Returns the current lower bound of arena id.
 void *OS_GetArenaLo(s32 id) {
     return ((void **)0x02fffda0)[id];
 }
@@ -95,9 +98,8 @@ void *OS_GetInitArenaHi(s32 id) {
     }
 }
 
-// MATCHED (T2 round 20): OS_GetInitArenaLo 0x02018840. The ROM pools 0xd000000 as a relocation against a symbol, so the value is SDK_SECTION_ARENA_EX_START[] (declared in sdk/os/os_arena_init.h).
-// NEEDS an absolute symbol SDK_SECTION_ARENA_EX_START = 0x0d000000, defined like SDK_IRQ_STACKSIZE and SDK_SYS_STACKSIZE (linker script or symbols.txt; reviewer, T2 may not edit config/).
-
+// Returns the lower bound of each arena at boot. 0x0d000000 comes from the linker symbol SDK_SECTION_ARENA_EX_START,
+// because the ROM has a relocation there.
 void *OS_GetInitArenaLo(s32 id) {
     switch (id) {
     case 0:
@@ -123,10 +125,12 @@ void *OS_GetInitArenaLo(s32 id) {
     }
 }
 
+// Sets the upper bound of arena id.
 void OS_SetArenaHi(s32 id, void *hi) {
     ((void **)0x02fffdc4)[id] = hi;
 }
 
+// Sets the lower bound of arena id.
 void OS_SetArenaLo(s32 id, void *lo) {
     ((void **)0x02fffda0)[id] = lo;
 }
@@ -280,6 +284,7 @@ void OS_FreeToHeap(s32 id, s32 heap, void *ptr) {
     OS_RestoreInterrupts(state);
 }
 
+// Returns TRUE if address is in the extended main memory (0x0d000000 to 0x0e000000).
 BOOL OS_IsOnExtendedMainMemory(const void *address) {
     if ((u32)address >= 0x0d000000) {
         if ((u32)address < 0x0e000000) {
@@ -289,6 +294,7 @@ BOOL OS_IsOnExtendedMainMemory(const void *address) {
     return FALSE;
 }
 
+// Returns TRUE if address is in palette, VRAM or OAM space (0x05000000 to 0x07000800).
 BOOL OS_IsOnVram(const void *address) {
     if ((u32)address >= 0x05000000) {
         if ((u32)address < 0x07000800) {

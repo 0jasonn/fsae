@@ -23,7 +23,7 @@ typedef struct PictCharInfo {
     PictCharEntry entries[41];
 } PictCharInfo;
 
-// Pictogram renderer (Knife::Message::PictogramRenderer). Only the fields the functions matched so far use are named.
+// Pictogram renderer (Knife::Message::PictogramRenderer). Only the fields the functions use are named.
 class PictogramRenderer {
 public:
     void assignOam(GXOamAttr *oam, s32 count);

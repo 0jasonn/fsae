@@ -2,13 +2,11 @@
 #include "global.h"
 #include "engine/map_state.h"
 
-// Set5e actor (module set5e). Address -> name:
-//   0x0205ffd4 Set5e (state table set5e_states, indexed by e->action)
-//   0x0205fff0 set5e_init (original name)
-//   0x02060050 set5e_move (original name)
+// Actor set5e: something hidden in a map cell that comes out when the cell changes.
 
 extern const EntityFunc set5e_states[]; // state table indexed by e->action
 
+// Runs the handler of the current action.
 void Set5e(Entity *e) {
     set5e_states[e->action](e);
 }
@@ -20,6 +18,7 @@ typedef struct Vars_Set5e_init {
     /* 7c */ u16 *cellPtr; // points at the cell in the background buffer
 } Vars_Set5e_init;
 
+// Remembers the map cell under the actor and its value.
 void set5e_init(Entity *e) {
     u16 *table;
     s32 cell;
@@ -40,6 +39,7 @@ typedef struct Vars_Set5e {
     /* 7c */ const u16 *valuePtr; // points at the value to compare against
 } Vars_Set5e;
 
+// Once the cell changes, makes the set-0 object of its type (type 0xe: an object of kind 8, id 4) and removes itself.
 void set5e_move(Entity *e) {
     Entity *obj;
 

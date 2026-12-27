@@ -4,7 +4,7 @@
 #include "actor/enemy/em1b.h"
 #include "engine/frame_counter.h"
 
-// Actor em1b (module em1b): a head and the three parts that follow its trail.
+// Actor em1b: a chain of a head (type 0) and three parts (types 1 to 3) that follow the path of the one before.
 
 extern EntityFunc em1b_typeActions[];        // em1b_typeActions, indexed by e->type
 extern EntityFunc em1b_type0Actions[];       // em1b_type0Actions, EnemyFunctionHandler table
@@ -12,10 +12,12 @@ extern EntityFunc em1b_type0NormalActions[]; // em1b_type0NormalActions, indexed
 
 void ofsset(Entity *e);
 
+// Runs the handler of the type: head or following part.
 void Em1b(Entity *e) {
     em1b_typeActions[e->type](e);
 }
 
+// Per-frame update of the head: runs the handler for its condition, then records its step for the next part (ofsset).
 void em1b_type0(Entity *e) {
     Vars_Em1b *vars = VARS(Vars_Em1b, e);
 
@@ -25,10 +27,12 @@ void em1b_type0(Entity *e) {
     ofsset(e);
 }
 
+// Normal condition of the head: runs the handler of the current action.
 void type0_normal(Entity *e) {
     em1b_type0NormalActions[e->action](e);
 }
 
+// Damage handler of the head: gives all parts the same invincibility time, then the shared knockback.
 void type0_damage(Entity *e) {
     Vars_Em1b *vars = VARS(Vars_Em1b, e);
 
@@ -38,10 +42,7 @@ void type0_damage(Entity *e) {
     GenericKnockback(e, em1b_type0Actions);
 }
 
-// em1b_type0_init (0x0202f138): sets up the head of the em1b chain: takes three free objects, makes them its parts
-// (ids 0x1b, types 1..3, parent e, each one the child of the one before), registers them in list 4 and starts the
-// head itself with a random direction.
-
+// Creates the three parts, chained one behind the other, and starts the head in a random direction.
 void em1b_type0_init(Entity *e) {
     Entity *first;
     Entity *second;
@@ -198,6 +199,7 @@ void em1b_type1_move(Entity *e) {
     UpdateAnimationSingleFrame(e);
 }
 
+// Stores this frame's step and facing in the trail of the next part, which repeats them eight frames later.
 #pragma opt_common_subs off
 void ofsset(Entity *e) {
     s32 dx;

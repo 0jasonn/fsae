@@ -16,6 +16,8 @@ typedef struct Vars_Getarea {
     /* 7e */ u16 shiftedOffset; // (distance >> 2) - 8, used by cases 0 and 2
 } Vars_Getarea;
 
+// Walks the map from areaTable down, left, up or right (type 0 to 3) until a byte that is 0xff or 1 to 0x1f, and stores
+// the distance in pixels less 8 (and that value / 16 in areaResult).
 void getarea(Entity *e) {
     u8 *p;
     u8 *base;

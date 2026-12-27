@@ -4,8 +4,7 @@
 #include "global.h"
 #include "types.h"
 
-// Functions in this file (module wiz, the Wizzrobe target choice):
-//   WizGetTarget (0x0203ca40)
+// Target choice of the wizzrobes.
 
 extern const u8 wiz_targetChoices[]; // three rows of eight choices (one row per player count), indexed by (count - 1) * 8
 

@@ -9,7 +9,7 @@
 extern const EntityFunc set2c_actions[]; // set2c_actions, indexed by e->action
 extern const u32 flagBits[]; // flagBits, indexed by e->type
 
-// Runs the handler of the current action.
+// Runs the handler of the current action. (Provisional name.)
 void Set2c(Entity *e) {
     set2c_actions[e->action](e);
 }

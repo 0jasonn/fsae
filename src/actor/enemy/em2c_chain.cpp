@@ -2,7 +2,7 @@
 #include "actor/enemy/em2c.h"
 #include "global.h"
 
-// Actor em2c (chain parts and their followers): set2nd, set3rd, kukiRangeSet, kukiMgr, kukiDieDemoSet.
+// Actor em2c: creating the objects of the second and third stage and moving the stems.
 
 // set2nd (0x0203432c): makes the six objects of the second stage (two levers, two locks and two end parts), places
 // them around the controller and registers them. Returns 0 when there are not enough free work objects.
@@ -72,6 +72,8 @@ int set2nd(Entity *e) {
     return FALSE;
 }
 
+// Creates the four objects of the third stage (two levers, the flower and its stem manager). Returns 0 when there are
+// not enough free work objects.
 BOOL set3rd(Entity *e) {
     Entity *partA;
     Entity *partB;
@@ -166,6 +168,8 @@ void kukiRangeSet(Entity *e, Entity *target, u16 speed) {
     e->y.WORD += moveY;
 }
 
+// Pulls a stem (kuki) from the manager e out to the flower: each of the four objects moves towards the one before by
+// the speed in lockValue, and the petal is put on the flower.
 void kukiMgr(Entity *e, Entity *first) {
     kukiRangeSet(first, e, VL(first->parent)->lockValue);
     Entity *second = first->child;
@@ -177,6 +181,7 @@ void kukiMgr(Entity *e, Entity *first) {
     ObjPosCopyOfs32(last, VC(last)->chainA, 0, 1);
 }
 
+// Creates the bursting piece (type 4) for a stem piece of a dead flower.
 void kukiDieDemoSet(Entity *e) {
     Entity *obj = GetEnemyWork(0x2c);
     if (obj == NULL) {

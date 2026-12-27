@@ -2,8 +2,9 @@
 #include "global.h"
 #include "actor/object/rupeerush_dice.h"
 
-// 0x02077650 getRupeeRushDiceIndex (original name): next value of the rupee rush dice sequence (15 entries).
+// Dice of the rupee rush: reading it.
 
+// Returns the next value of the shuffled dice and advances the cursor, wrapping after 15.
 u8 getRupeeRushDiceIndex(void) {
     u8 *dice = rupeeRushDice;
     u8 index = rupeeRushState++;

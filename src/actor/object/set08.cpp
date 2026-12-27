@@ -1,9 +1,7 @@
 #include "engine/functions.h"
 #include "global.h"
 
-// Set08 actor (module set08). Address -> name:
-//   0x02061be8 Set08 (original name)
-//   0x02061c04 set08_init, 0x02061c64 set08_wait, 0x02061cb4 set08_open, 0x02061cf4 set08_move (original names)
+// Door opener (module set08), set object 8: opens a door once its switch flags are set.
 
 typedef struct Vars_Set08 {
     /* 00 */ u8 unk_00[0x60];
@@ -21,10 +19,13 @@ void doorCheck(Entity *e);
 void rewHalf(Entity *e);
 void set6b_rewDoor(Entity *e);
 
+// Runs the handler of the current action.
 void Set08(Entity *e) {
     set08_actions[e->action](e);
 }
 
+// Stores the type bits and the cell of the object, checks the door (doorCheck) and sets the opening time to 0x18
+// frames.
 void set08_init(Entity *e) {
     e->action = 1;
     e->timer = 0x18;
@@ -34,6 +35,7 @@ void set08_init(Entity *e) {
     doorCheck(e);
 }
 
+// Waits for all type bits (type2 bit 7: does not wait), then looks for the door cell (srchDoor).
 void set08_wait(Entity *e) {
     u32 bits;
 
@@ -50,6 +52,7 @@ void set08_wait(Entity *e) {
     srchDoor(e);
 }
 
+// Half way through the opening draws the half open door with sound 0x11; goes on when the timer runs out.
 void set08_open(Entity *e) {
     e->timer--;
     if (e->timer == 0) {
@@ -63,6 +66,7 @@ void set08_open(Entity *e) {
     SoundReqClipped(e, 0x11);
 }
 
+// Writes the open door to the map and removes itself.
 void set08_move(Entity *e) {
     set6b_rewDoor(e);
     PutObjWork(e);

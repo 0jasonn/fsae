@@ -33,46 +33,57 @@ void OSi_IrqDma0(void) {
 // Interrupt dispatch stubs: each hardware DMA / NDMA / timer interrupt vectors here and tail-calls OSi_IrqCallback with
 // its channel number (0-3 DMA, 4-7 NDMA, 8-11 timers; channel 0 is the function before OSi_IrqDma1).
 
+// DMA 1 interrupt: runs its registered callback.
 void OSi_IrqDma1(void) {
     OSi_IrqCallback(1);
 }
 
+// DMA 2 interrupt: runs its registered callback.
 void OSi_IrqDma2(void) {
     OSi_IrqCallback(2);
 }
 
+// DMA 3 interrupt: runs its registered callback.
 void OSi_IrqDma3(void) {
     OSi_IrqCallback(3);
 }
 
+// Timer 0 interrupt: runs its registered callback.
 void OSi_IrqTimer0(void) {
     OSi_IrqCallback(8);
 }
 
+// Timer 1 interrupt: runs its registered callback.
 void OSi_IrqTimer1(void) {
     OSi_IrqCallback(9);
 }
 
+// Timer 2 interrupt: runs its registered callback.
 void OSi_IrqTimer2(void) {
     OSi_IrqCallback(10);
 }
 
+// Timer 3 interrupt: runs its registered callback.
 void OSi_IrqTimer3(void) {
     OSi_IrqCallback(11);
 }
 
+// NDMA 0 interrupt: runs its registered callback.
 void OSi_IrqNDma0(void) {
     OSi_IrqCallback(4);
 }
 
+// NDMA 1 interrupt: runs its registered callback.
 void OSi_IrqNDma1(void) {
     OSi_IrqCallback(5);
 }
 
+// NDMA 2 interrupt: runs its registered callback.
 void OSi_IrqNDma2(void) {
     OSi_IrqCallback(6);
 }
 
+// NDMA 3 interrupt: runs its registered callback.
 void OSi_IrqNDma3(void) {
     OSi_IrqCallback(7);
 }

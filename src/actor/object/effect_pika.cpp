@@ -2,8 +2,7 @@
 #include "global.h"
 #include "actor/object/ss.h"
 
-// effect_pika family (module effect_pika), 0x0206ef6c .. 0x0206f034 (dispatcher and init).
-// Address -> name: 0x0206ef6c effect_pika, 0x0206ef88 effect_pika_init
+// Effect pika (module effect_pika; pika = flash): a sprite that rises from one of three points.
 
 // Action table of effect_pika, effectPikaTable
 extern const EntityFunc effectPikaTable[];
@@ -15,10 +14,12 @@ typedef struct PikaOffsetList {
 extern const PikaOffsetList pikaOffsetX; // pikaOffsetX
 extern const PikaOffsetList pikaOffsetY; // pikaOffsetY
 
+// Runs the handler of the current action.
 void effect_pika(Entity *e) {
     effectPikaTable[e->action](e);
 }
 
+// Places the effect at the point of its type2, starts animation type and clears the phase counter of type2.
 void effect_pika_init(Entity *e) {
     u8 action = e->action;
     PikaOffsetList xs;
@@ -38,6 +39,7 @@ void effect_pika_init(Entity *e) {
     effectPhaseTable[e->type2] = 0;
 }
 
+// Animates and moves up 8 pixels a frame; removed once above the top of the screen.
 void effect_pika_move(Entity *e) {
     e->spriteIndex = 0xb0;
     e->spriteSettings.basePalette = 6;

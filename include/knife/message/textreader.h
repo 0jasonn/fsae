@@ -4,7 +4,7 @@
 #include "engine/entity.h"
 #include "knife/message/text_tokenizer.h"
 
-// Text reader state (Knife::Message::TextReader). Only the fields the functions matched so far use are named.
+// Text reader state (Knife::Message::TextReader). Only the fields the functions use are named.
 typedef struct KnifeTextReader {
     void *vtbl;         // 0x00
     u8 terminated;

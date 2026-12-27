@@ -2,7 +2,7 @@
 #define ACTOR_OBJECT_TAMA11_H
 
 // Tama11 / Throw module (src/actor/object/tama11.cpp, throwinit.cpp): the tama11 flying object, the Throw actor and the
-// helpers they share. Callees and data that engine/functions.h does not declare yet.
+// helpers they share.
 #include "engine/functions.h"
 #include "engine/player.h"
 #include "engine/obj_list.h"

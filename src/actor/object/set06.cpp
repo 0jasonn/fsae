@@ -4,12 +4,8 @@
 #include "actor/enemy/rewcell_back.h"
 #include "engine/em12_type_masks.h"
 
-// Set06 actor (module set06). Address -> name:
-//   0x02060a9c Set06 (original name)
-//   0x02060ab8 set06_init
-//   0x02060bb0 set06_move
-//   0x02060ccc set06_die (original name)
-//   0x02060dbc posAdd (original name)
+// Set object 6 (module set06): a row of cells that is laid down one cell every 8 frames while its switch flags are set
+// and taken back when they are cleared.
 
 extern const EntityFunc set06_actions[]; // indexed by e->action
 
@@ -19,6 +15,7 @@ void posAdd(Entity *e, WWORK *offset);
 #define SET06_CELL(e)                                                                                   \
     ((u16)((((e)->x.HALF.HI - mapState.originX) >> 4) | ((((e)->y.HALF.HI - mapState.originY) >> 4) << 6)))
 
+// Runs the handler of the current action.
 void Set06(Entity *e) {
     set06_actions[e->action](e);
 }
@@ -57,6 +54,7 @@ void set06_init(Entity *e) {
     e->action = (e->type2 & 0x80) ? 2 : 1;
 }
 
+// Every 8 frames adds the next cell while all type bits are set (up to unk_16 cells), else takes the last one back.
 void set06_move(Entity *e) {
     u32 bits;
 
@@ -84,6 +82,7 @@ void set06_move(Entity *e) {
     SoundReq(7);
 }
 
+// The one-time kind: waits for the type bits, lays all cells and removes itself.
 void set06_die(Entity *e) {
     if (e->subAction == 0) {
         if (VARS(Vars_Set06, e)->bits == (VARS(Vars_Set06, e)->bits & em12_typeMasks[e->areaIndex])) {
@@ -108,6 +107,7 @@ void set06_die(Entity *e) {
     PutObjWork(e);
 }
 
+// Adds the offset to the position of e.
 void posAdd(Entity *e, WWORK *offset) {
     e->x.HALF.HI += offset->x;
     e->y.HALF.HI += offset->y;

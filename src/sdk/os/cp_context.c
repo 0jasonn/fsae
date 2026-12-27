@@ -4,6 +4,7 @@
 
 // Saves and restores the divider and square-root coprocessor registers (hand-written assembly in the SDK).
 
+// Saves the divider and square root unit registers into context.
 asm void CP_SaveContext(void *context) {
     ldr r1, =0x4000290
     stmdb sp!, {r4}
@@ -22,6 +23,7 @@ asm void CP_SaveContext(void *context) {
     bx lr
 }
 
+// Writes the saved divider and square root registers back to the hardware.
 asm void CPi_RestoreContext(void *context) {
     stmdb sp!, {r4}
     ldr r1, =0x4000290

@@ -4,12 +4,7 @@
 #include "actor/object/setdisp.h"
 #include "engine/frame_counter.h"
 
-// tame.cpp: 0x020701b8 .. 0x02070598, 3 functions. Address -> name:
-//   0x020701b8 tame_dispatch, 0x020701d4 tame_init, 0x020702c8 tame_move
-
-// Tame actor (module tame). Address -> name:
-//   0x020701b8 tame_dispatch (provisional, runs the action table of the actor)
-//   0x020701d4 tame_init, 0x020702c8 tame_move (original names)
+// Actor tame: the effect of a player charging an attack (tame = charging). The later states of it are in set52.cpp.
 
 typedef struct Vars_Tame {
     /* 00 */ u8 unk_00[0x64];
@@ -21,10 +16,13 @@ typedef struct Vars_Tame {
 extern const EntityFunc tame_actions[]; // indexed by e->action
 void tame_move(Entity *e);
 
+// Runs the handler of the current action. (Provisional name.)
 void tame_dispatch(Entity *e) {
     tame_actions[e->action](e);
 }
 
+// Takes the direction of the player and sets up the effect. With type2 0 it shows at once and takes its first step;
+// otherwise it starts hidden with a longer timer.
 void tame_init(Entity *e) {
     Entity *tmpl;
 
@@ -51,9 +49,6 @@ void tame_init(Entity *e) {
     e->timer = 0x28;
     tame_move(e);
 }
-
-// Tame actor (module tame). Address -> name (original names from symbols.txt):
-//   0x020702c8 tame_move
 
 // Fields of the tame actor beyond the common part of Entity
 typedef struct Vars_TameMove {

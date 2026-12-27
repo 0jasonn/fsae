@@ -4,6 +4,7 @@
 #include "sdk/os/os_irq.h"
 #include "sdk/os/os_terminate.h"
 
+// Clears a V-count alarm before its first use.
 void OS_CreateVAlarm(OsVAlarm *alarm) {
     alarm->handler = NULL;
     alarm->tag = 0;

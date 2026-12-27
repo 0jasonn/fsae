@@ -100,8 +100,8 @@ void CARDi_ReleaseLock(u32 owner, u32 level) {
     OS_RestoreInterrupts(state);
 }
 
-// Access level from the boot type and the TWL card header flags: 7 on a DSi boot, otherwise bits for
-// the media type (4), the game card (1) and the NAND (2).
+// Returns the access level from the boot type and the TWL card header flags: 7 when booted from a card (boot type 1),
+// otherwise bits for the media type (4), the game card (1) and the NAND (2).
 s32 CARDi_GetAccessLevel(void) {
     CardRomHeader *header;
     s32 level = 0;

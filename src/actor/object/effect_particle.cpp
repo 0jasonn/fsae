@@ -3,16 +3,17 @@
 #include "actor/object/ss.h"
 #include "engine/objaffine.h"
 
-// effect_particle family (module effect_particle), 0x0206e93c .. 0x0206e9ac (dispatcher and init).
-// Address -> name: 0x0206e93c effect_particle, 0x0206e958 effect_particle_init
+// Particle effect (module effect_particle): particles that circle on ellipses, one size and speed per type2.
 
 // Action table of effect_particle, effectParticleTable
 extern const EntityFunc effectParticleTable[];
 
+// Runs the handler of the current action.
 void effect_particle(Entity *e) {
     effectParticleTable[e->action](e);
 }
 
+// Starts animation type and clears the frame counter of type2.
 void effect_particle_init(Entity *e) {
     u8 action = e->action;
 
@@ -25,8 +26,6 @@ void effect_particle_init(Entity *e) {
     effectPhaseTable[e->type2] = 0;
 }
 
-// effect_particle family (module effect_particle), 0x0206e9ac: the per-frame move of one particle.
-
 typedef struct ParticleTab8 { s32 v[8]; } ParticleTab8;
 typedef struct ParticleTab10 { s32 v[10]; } ParticleTab10;
 typedef struct ParticleTab12 { s32 v[12]; } ParticleTab12;
@@ -36,6 +35,8 @@ extern const ParticleTab10 particleYDivTable;     // particleYDivTable
 extern const ParticleTab12 particleXBaseTable;    // particleXBaseTable
 extern const ParticleTab12 particleYBaseTable;    // particleYBaseTable
 
+// Moves the particle along its ellipse (centre, radii and angle speed from the tables of type2) and removes it after
+// about 0x400 frames.
 void effect_particle_move(Entity *e) {
     int kind;
     int kindForY;

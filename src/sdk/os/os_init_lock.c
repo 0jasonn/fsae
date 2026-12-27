@@ -3,9 +3,8 @@
 #include "sdk/os/os_sync_pxi.h"
 #include "sdk/mi/mi_memory.h"
 
-// OS_InitLock of the SDK: marks every lock ID free, clears the shared lock area, takes the cartridge and card bus to
-// this processor (EXMEMCNT) and synchronises with the other processor twice. Runs once.
-
+// Runs once: marks all lock IDs free, clears the shared lock area, sets the ownership bits in EXMEMCNT and synchronizes
+// with the ARM7 twice.
 void OS_InitLock(void) {
     static BOOL initialized; // .bss 0x02129918
     u32 *lockArea;

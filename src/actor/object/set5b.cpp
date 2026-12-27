@@ -3,9 +3,7 @@
 #include "actor/object/pot.h"
 #include "game/area_origin.h"
 
-// Set5b actor (module set5b). Address -> name:
-//   0x0205f928 Set5b (name from symbols.txt)
-//   (set5c_init at 0x0205f9d4 is in the next unit)
+// Actor set5b: starts a map event when its switch bits are set.
 
 // Actor fields past the shared header: the type bit mask read at init
 typedef struct Vars_Set5b {
@@ -15,6 +13,8 @@ typedef struct Vars_Set5b {
 
 #include "engine/em12_type_masks.h"
 
+// Action 0 reads the type bits. Once all are set in the area mask, runs the map event of type2 (MultiEventSet) and
+// removes itself.
 void Set5b(Entity *e) {
     Vars_Set5b *v = VARS(Vars_Set5b, e);
     u8 area;

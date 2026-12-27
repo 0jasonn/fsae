@@ -11,24 +11,14 @@
 #include "actor/object/pot_puton.h"
 #include "engine/sound/m4a_vsync_api.h"
 
-// Pot actor states (module pot). Address -> name:
-//   0x0205ee78 Throw_NoOp (empty state handler)
-//   0x0205ee7c pot_ware
-//   0x0205eefc pot_remove
-//   0x0205ef50 pot_throw_throw (original name throw_throw)
-//   0x0205f084 pot_throw_end (original name throw_end)
-//   0x0205f0a8 throw_delete
-//   0x0205f0b4 throw_hold
-//   0x0205f0e0 throw_holdoff
-//   0x0205f0f4 pot_push
-//   0x0205f224 pot_clash (original name)
-//   0x0205f250 pot_puton (original name)
+// States of a carried, thrown and pushed pot, and of the pot worn on a player's head (module pot).
 
+// Empty throw subaction: nothing to do while the object is held.
 void Throw_NoOp(Entity *e) {
 }
 
-// pot_ware, 0x0205ee7c: the first time (unk_6b clear) the carried pot saves the BG control word, clears its priority
-// bits, stops the pot and its carrier, remembers the OBJ size and lowers the music volume.
+// The worn pot on this console, first time only: hides BG layers 1 to 3 and the other objects, removes the shadows and
+// turns the music down, saving the old values for pot_remove.
 void pot_ware(Entity *e) {
     if (e->unk_6b != 0) {
         return;
@@ -56,6 +46,8 @@ void pot_remove(Entity *e) {
     e->unk_6b = 0;
 }
 
+// Pot in flight. In multiplayer, hitting a free player puts it on that player's head (pot_puton); otherwise the shadow
+// stays on and the parent's timer is set to 2.
 void pot_throw_throw(Entity *e) {
     if (e->contactFlags & 0x80) {
         if (e->contactedEntity->objKind == 1 && playerWork[e->contactedEntity->type].statusFlags == 0 &&
@@ -93,6 +85,7 @@ void pot_throw_throw(Entity *e) {
     }
 }
 
+// End of the flight: the pot breaks.
 void pot_throw_end(Entity *e) {
     pot_clash(e, playerWork[e->type2].entity);
 }
@@ -117,9 +110,8 @@ void throw_holdoff(Entity *e) {
     e->subAction = 0;
 }
 
-// pot_push (0x0205f0f4): a pushed pot slides until its timer runs out. At the end, unless the cell is held, the pot
-// settles: it remembers the BG cell and state byte under it (pots hitting a 0x4002 cell break at once) and marks the
-// cell as occupied (0x4002, state 0x1d).
+// Sliding pot: moves until timer runs out, then, unless a tile hazard takes it, comes to rest: saves the BG cell and
+// state byte under it and puts the pot mark there (0x4002, state 0x1d). Landing on another pot breaks it.
 void pot_push(Entity *e) {
     BG_BUFF_ *bg;
     if (e->timer-- != 0) {
@@ -143,6 +135,7 @@ void pot_push(Entity *e) {
     RegisterCarryEntity(e);
 }
 
+// Breaks the pot: creates effect 5, with other (the player hit, or NULL) as its parent, and removes the pot.
 void pot_clash(Entity *e, Entity *other) {
     Entity *effect = EffectSet(e, 5, 0x80);
 
@@ -152,6 +145,8 @@ void pot_clash(Entity *e, Entity *other) {
     PutObjWork(e);
 }
 
+// The pot on a player's head: button presses of the wearer count subtimer up until it breaks at pot_putonLimit; some
+// states of the wearer break it at once. Runs the screen effect on the wearer's console.
 void pot_puton(Entity *e) {
     Vars_PotPuton *v = VARS(Vars_PotPuton, e);
     u8 playerIndex;

@@ -3,6 +3,11 @@
 #include "global.h"
 #include "actor/enemy/em1e.h"
 
+// Actors em1e and em1f.
+//
+// - em1e: walks, charges at a player in line, and can be turned over and dazed.
+// - em1f: slides when a player is in line or it is hit, faster and faster until it is blocked.
+
 extern const EntityFunc em1e_actions[];
 extern const EntityFunc em1e_normalActions[];
 extern const u8 em1e_hitbox[];
@@ -11,14 +16,18 @@ extern const s8 em1e_piyoriSway[];
 extern const EntityFunc em1f_actions[];
 extern const u8 em1f_hitbox[];
 
+// Per-frame update: runs the handler for the enemy's condition (em1e_actions).
 void em1e_main(Entity *e) {
     EnemyFunctionHandler(e, em1e_actions);
 }
 
+// Normal condition: runs the handler of the current action.
 void em1e_normal(Entity *e) {
     em1e_normalActions[e->action](e);
 }
 
+// Damage handler. Some kinds of hit turn it over (action 6); a contact of kind 0 ends a running charge. Then the shared
+// knockback.
 void em1e_damage(Entity *e) {
     switch (e->contactFlags & 0x7f) {
         case 0:
@@ -47,6 +56,7 @@ void em1e_damage(Entity *e) {
     GenericKnockback(e, em1e_actions);
 }
 
+// Sets up picture and hitbox and picks one of the four main directions.
 void em1e_init(Entity *e) {
     e->action = 1;
     e->timer = 1;
@@ -57,6 +67,7 @@ void em1e_init(Entity *e) {
     InitAnimationForceUpdate(e, e->animationState = e->direction >> 3);
 }
 
+// Walks, changing direction now and then (rarely towards a player). A player in line makes it prepare a charge.
 void em1e_move(Entity *e) {
     if (CheckPlayerInLine(e, 0xc) & 0x80) {
         e->action = 2;
@@ -83,6 +94,7 @@ void em1e_move(Entity *e) {
     UpdateAnimationSingleFrame(e);
 }
 
+// Waits 30 frames, then charges for 120 frames at speed 0x1c0.
 void em1e_dushinit(Entity *e) {
     UpdateAnimationSingleFrame(e);
     if (--e->timer != 0) {
@@ -94,6 +106,7 @@ void em1e_dushinit(Entity *e) {
     InitAnimationForceUpdate(e, 8);
 }
 
+// Charges, turning towards the player every 8 frames; ends early when blocked.
 void em1e_dush(Entity *e) {
     if (ProcessMovement2(e) == 0) {
         e->timer = 1;
@@ -110,6 +123,7 @@ void em1e_dush(Entity *e) {
     InitAnimationForceUpdate(e, e->animationState + 4);
 }
 
+// Pause of 16 frames after the charge, then walks again.
 void em1e_dushend(Entity *e) {
     if (--e->timer != 0) {
         return;
@@ -120,6 +134,7 @@ void em1e_dushend(Entity *e) {
     InitAnimationForceUpdate(e, e->animationState);
 }
 
+// Waits to land after getting up again, then walks.
 void em1e_return(Entity *e) {
     if (UpdateGravity(e, 0x1800) == 0) {
         e->action = 1;
@@ -127,6 +142,7 @@ void em1e_return(Entity *e) {
     }
 }
 
+// Turning over (hikkurikaeri): flies and bounces; once at rest it is dazed for 150 frames.
 void em1e_hikkurikaeri(Entity *e) {
     ProcessMovement2(e);
     switch (GravityUpdate(e, 0x1800)) {
@@ -139,6 +155,7 @@ void em1e_hikkurikaeri(Entity *e) {
     }
 }
 
+// Dazed (piyori), shaking during the last 60 frames, then hops back onto its feet.
 void em1e_piyori(Entity *e) {
     if (--e->timer != 0) {
         if (e->timer >= 0x3c) {
@@ -158,6 +175,7 @@ void em1e_piyori(Entity *e) {
     EnqueueSFX(0x31);
 }
 
+// Per-frame update of em1f: runs the handler of the current action.
 void Em1f(Entity *e) {
     if (data_0212c540.unk_2 > 1) {
         func_02084700(e);
@@ -165,6 +183,7 @@ void Em1f(Entity *e) {
     em1f_actions[e->action](e);
 }
 
+// Sets up picture and hitbox.
 void em1f_init(Entity *e) {
     e->action = 1;
     e->spriteSettings.draw = 1;
@@ -173,6 +192,7 @@ void em1f_init(Entity *e) {
     InitAnimationForceUpdate(e, 0);
 }
 
+// Starts to slide towards a player in line, or away (the opposite of its last direction) on a contact of kind 1 to 3.
 void em1f_wait(Entity *e) {
     u32 result = CheckPlayerInLine(e, 0xa);
     if (result & 0x80) {
@@ -191,6 +211,7 @@ void em1f_wait(Entity *e) {
     InitAnimationForceUpdate(e, 1);
 }
 
+// Slides, gaining speed, until it is blocked.
 void em1f_move(Entity *e) {
     UpdateAnimationSingleFrame(e);
     if (ProcessMovement0(e) != 0) {
@@ -203,6 +224,7 @@ void em1f_move(Entity *e) {
     InitAnimationForceUpdate(e, 2);
 }
 
+// Waits for the stopping animation to end, then waits again.
 void em1f_stop(Entity *e) {
     UpdateAnimationSingleFrame(e);
     if (e->frame & 0x80) {

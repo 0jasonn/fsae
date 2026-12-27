@@ -7,8 +7,10 @@
 #include "actor/enemy/em23_3.h"
 #include "actor/enemy/em23_5.h"
 
-// Functions in this file: Em23 (0x0203fa4c).
+// Actor em23: floats in the air and follows a player. A player who hits it gets a ring (enrin, type2 1) that follows
+// them.
 
+// Per-frame update: type2 0 is the enemy itself, the other is the ring on a player.
 void Em23(Entity *e) {
     if (e->type2 == 0) {
         func_02084700(e);
@@ -23,14 +25,13 @@ void Em23(Entity *e) {
     }
 }
 
-// Functions in this file: em23_normal (0x0203fac0).
-
+// Normal condition: runs the handler of the current action.
 void em23_normal(Entity *e) {
     em23_actionTable[e->action](e);
 }
 
-// Functions in this file: em23_damage (0x0203fadc).
-
+// Damage handler: type 0 blinks away, other types wait again. Puts a ring on the attacking player if they have none,
+// then the shared knockback.
 void em23_damage(Entity *e) {
     if (e->type != 0) {
         e->action = 1;
@@ -53,8 +54,7 @@ void em23_damage(Entity *e) {
     GenericKnockback(e, em23_stateTable);
 }
 
-// Functions in this file: em23_init (0x0203fb88).
-
+// Sets up picture and hitbox and picks a random direction.
 void em23_init(Entity *e) {
     e->action = 1;
     e->subtimer = Random();
@@ -67,8 +67,7 @@ void em23_init(Entity *e) {
     InitAnimationForceUpdate(e, 0);
 }
 
-// Functions in this file: em23_wait (0x0203fbe8), em23_move (0x0203fc5c).
-
+// Waits for a player in range; later switches to another player when the random choice differs from the target.
 void em23_wait(Entity *e) {
     Entity *target;
     if (VARS(Vars_em23_aim, e)->aimTarget != NULL) {
@@ -90,6 +89,7 @@ void em23_wait(Entity *e) {
     e->direction = GetFacingDirection(e, target);
 }
 
+// Moves towards the target, turning every 8 frames.
 void em23_move(Entity *e) {
     if ((frameCounter.frame & 7) == 0) {
         TurnDirectionToward(e, GetDirectionToEntity(e, VARS(Vars_em23_aim, e)->aimTarget));
@@ -97,8 +97,7 @@ void em23_move(Entity *e) {
     ProcessMovement1Reflect(e);
 }
 
-// Functions in this file: em23_vanish (0x0203fc98).
-
+// Blinks until timer runs out, then is removed.
 void em23_vanish(Entity *e) {
     e->spriteSettings.draw ^= 1;
     e->timer--;

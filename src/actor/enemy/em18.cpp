@@ -7,8 +7,8 @@
 #include "actor/enemy/delprt.h"
 #include "actor/enemy/em18_getdir.h"
 
-// Actor em18: Em18, em18_normal, em18_knockback, em18_die, em18_encntdie, em18_type0, em18_type0_init, type0_rockon,
-// em18_type0_move, em18_init, em18_move, delprtInfo, getdir, type0rockonSet.
+// Actor em18: a swarm. Type 0 is the unseen leader that picks a player and moves there; the four others (type 1) fly
+// around it.
 
 // Entry of the actor: type 0 runs its own handler, the other types pick the state from the dispatch table and set
 // the sprite fields oamPriority and drawList.
@@ -24,6 +24,7 @@ void Em18(Entity *e) {
     }
 }
 
+// Normal condition of a swarm member: runs the handler of the current action.
 void em18_normal(Entity *e) {
     em18_actionTable[e->action](e);
 }
@@ -33,22 +34,25 @@ void em18_knockback(Entity *e) {
     GenericKnockback(e, em18_actions);
 }
 
+// Death of a member: clears its bit in the leader's mask, then dies.
 void em18_die(Entity *e) {
     delprtInfo(e);
     EmDie(e);
 }
 
+// Like em18_die for the condition that func_02084a20 handles.
 void em18_encntdie(Entity *e) {
     delprtInfo(e);
     func_02084a20(e);
 }
 
+// Runs the handler of the current action of the leader.
 void em18_type0(Entity *e) {
     em18_type0Table[e->action](e);
 }
 
-// Setup of type 0: takes four free objects as its children (types 0 to 3), links them to the actor, registers them
-// in list 4 and starts the rock-on state.
+// Creates the four members (type 1, type2 0 to 3), sets the leader's type2 to the mask of all four and starts to look
+// for a player.
 void em18_type0_init(Entity *e) {
     Entity *c0;
     Entity *c1;
@@ -105,8 +109,8 @@ void em18_type0_init(Entity *e) {
     type0rockonSet(e);
 }
 
-// Rock-on state of type 0: keeps a child (from the free slots of the players when none is set) and turns the actor
-// to face it, then moves on to the state of em18_type0_move after the timer.
+// Leader locks on: takes a player in range, or a random one when the timer (one frame per player) runs out, then moves
+// there for 60 frames.
 void type0_rockon(Entity *e) {
     e->child = FindTargetInRange(e, 0x50, 0x40);
     e->timer--;
@@ -124,8 +128,8 @@ void type0_rockon(Entity *e) {
     e->direction = GetFacingDirection(e, e->child);
 }
 
-// Move of type 0: counts the sub timer down (rock-on state again at zero), drops the actor when its type2 is 0, and
-// turns the child towards the actor every 0xf frames.
+// Leader moves towards the player (child), aiming again every 15 frames, then locks on anew. Removes itself when all
+// members are dead (type2 is 0).
 void em18_type0_move(Entity *e) {
     e->subtimer--;
     if (e->subtimer != 0) {
@@ -144,7 +148,7 @@ void em18_type0_move(Entity *e) {
     }
 }
 
-// Init: sprite bit b0, no animation offset, the em18 hitbox, action 1, a new direction and animation 0.
+// Sets up picture and hitbox and picks a direction.
 void em18_init(Entity *e) {
     e->spriteSettings.draw = 1;
     e->groundFxOffsetY = 0;
@@ -167,11 +171,13 @@ void em18_move(Entity *e) {
     e->z.HALF.HI = em18_heightTable[e->frame];
 }
 
+// Removes the member's bit from the leader's mask of living members.
 void delprtInfo(Entity *e) {
     e->parent->type2 ^= (u8)flagBits[e->type2];
 }
 
-// Both branches are written out: the compiler merges their identical tails.
+// Picks a direction near the one to the leader, from getdir_offsetTable; turnFlag alternates between all 16 entries and
+// the first 4. Both branches are written out: the compiler merges their identical tails.
 void getdir(Entity *e) {
     u8 facing;
 
@@ -185,6 +191,7 @@ void getdir(Entity *e) {
     VARS(Vars_Em18Turn, e)->turnFlag ^= 1;
 }
 
+// Starts the leader's lock-on state.
 void type0rockonSet(Entity *e) {
     e->action = 1;
     e->timer = gameState.playerCount;

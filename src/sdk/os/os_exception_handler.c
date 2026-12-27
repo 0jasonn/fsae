@@ -40,6 +40,7 @@ L_loop:
     bx lr
 }
 
+// Saves the registers of the exception and passes them to the user exception handler.
 asm void OSi_GetAndDisplayContext(void) {
     nofralloc
     stmdb sp!, {r0, lr}
@@ -49,6 +50,7 @@ asm void OSi_GetAndDisplayContext(void) {
     bx lr
 }
 
+// Stores the registers of the exception in OSi_ExContext.
 asm void OSi_SetExContext(void) {
     nofralloc
     ldr r1, =OSi_ExContext
@@ -84,6 +86,7 @@ asm void OSi_SetExContext(void) {
     bx lr
 }
 
+// Calls the user exception handler, if one is installed, with the saved context and the protection unit on.
 asm void OSi_DisplayExContext(void) {
     nofralloc
     stmdb sp!, {r3, lr}

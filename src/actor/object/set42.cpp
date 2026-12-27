@@ -12,8 +12,8 @@ void Set42(Entity *e) {
 
 extern s16 scrollArgs[3]; // scale x, scale y, angle for ObjAffineSet2
 
-// Starts the actor: scaled up (0x200) and lifted, with the cg of the effect loaded; type 0 starts its special
-// animation and sound, the others start animation 0.
+// Starts the picture at half size (affine scale 0x200) and lifted, with the cg of the effect loaded; type 0 starts its
+// special animation and sound, the others start animation 0.
 void set42_init(Entity *e) {
     e->spriteSettings.draw = 1;
     e->action++;

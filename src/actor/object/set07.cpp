@@ -4,10 +4,12 @@
 #include "engine/map_state.h"
 #include "actor/object/set07.h"
 
-// Set07 actor (module set07): a sliding block of one to four cells on a side.
+// Set object 7 (module set07): a sliding block of one to four cells on a side. It is an object while it moves and map
+// cells again at the end.
 
 extern const EntityFunc set07_actions[]; // indexed by e->action
 
+// Runs the handler of the current action.
 void Set07(Entity *e) {
     set07_actions[e->action](e);
 }
@@ -81,6 +83,7 @@ void set07_init(Entity *e) {
     }
 }
 
+// Slides until timer runs out, then writes the block back to the map.
 void set07_move(Entity *e) {
     MoveDir(e);
     func_02085d78(e);
@@ -147,6 +150,8 @@ void writeCell(Entity *e) {
     PutObjWork(e);
 }
 
+// Writes the stand-in cell of a moving block at cell: 0x50 (0x79 on the upper layer), or the next number when it moves
+// left or right.
 void blockRewCell(u16 cell, Entity *e) {
     if ((e->layer >> 14) != 2) {
         if (e->direction & 8) {

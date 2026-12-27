@@ -12,7 +12,7 @@ namespace Message {
 struct KNIFE_MSGSYS;
 
 // Text renderer of the message window (Knife::Message::MessageTextRender). Only the fields the
-// functions matched so far use are named; the rest is kept as bytes.
+// functions use are named; the rest is kept as bytes.
 class MessageTextRender {
 public:
     void clearCanvasLine(s32 line, s32 lines, s32 color);

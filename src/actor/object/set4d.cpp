@@ -3,10 +3,7 @@
 #include "actor/object/set40.h"
 #include "actor/object/object_handlers.h"
 
-// Set4d actor (module set4d). Address -> name:
-//   0x0205e53c Set4d (state table set4d_states, indexed by e->action)
-//   0x0205e558 set4d_init
-//   0x0205e580 set4d_move
+// Actor set4d: sets and clears area mask bits according to the values that the set40 handles put in set40Slots.
 
 extern const EntityFunc set4d_states[]; // state table indexed by e->action
 
@@ -15,10 +12,12 @@ typedef struct Vars_Set4d {
     /* 60 */ const u16 *info; // GetInfoAdrs(areaIndex, type): records of key, low, high ended by 0xffff
 } Vars_Set4d;
 
+// Runs the handler of the current action.
 void Set4d(Entity *e) {
     set4d_states[e->action](e);
 }
 
+// Looks up the list of records for this area and type.
 void set4d_init(Entity *e) {
     VARS(Vars_Set4d, e)->info = (const u16 *)GetInfoAdrs(e->areaIndex, e->type);
     e->action = e->action + 1;

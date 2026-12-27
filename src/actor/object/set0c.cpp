@@ -17,12 +17,15 @@ void set0c_init(Entity *e) {
     }
 }
 
+// Waits until the area flags hold all type bits.
 void set0c_wait(Entity *e) {
     if ((VS0C(e)->typeBits & em12_typeMasks[e->areaIndex]) == VS0C(e)->typeBits) {
         e->action++;
     }
 }
 
+// Lets it appear with sound and smoke: type2 0 and 1 write cell 0x107 and move players off it. Even type2 is then
+// removed; the vanish delay is timer seconds.
 void set0c_appear(Entity *e) {
     switch (e->type2) {
     case 0:
@@ -42,6 +45,8 @@ void set0c_appear(Entity *e) {
     VS0C(e)->vanishDelay = timer * 60;
 }
 
+// type2 1 only: once the flags are cleared and the delay is over, puts the old cell back with smoke and waits again.
+// Removed when the cell is 0x108.
 void set0c_vanish(Entity *e) {
     u32 mask;
     if (e->type2 != 1) {

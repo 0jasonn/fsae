@@ -8,33 +8,10 @@
 #include "engine/irq.h"
 #include "engine/multisio_save.h"
 
-// Option panel screen (module option). Address -> name:
-//   0x0205c03c win_open
-//   0x0205c070 open_init
-//   0x0205c08c open_idle
-//   0x0205c158 open_move
-//   0x0205c1c4 panel_copy
-//   0x0205c1e0 copy_init
-//   0x0205c204 copy_appear
-//   0x0205c2d8 copy_move
-//   0x0205c330 copy_hide
-//   0x0205c364 miniPanelPatSet
-//   0x0205c3bc panel_mode
-//   0x0205c3d8 mode_init
-//   0x0205c3f4 mode_wait
-//   0x0205c420 mode_out
-//   0x0205c488 mode_in
-//   0x0205c4c4 moji_cursor
-//   0x0205c54c change_panel
-//   0x0205c618 entry_cursor
-//   0x0205c6a8 star_cursor
-//   0x0205c6fc langStar
-//   0x0205c770 star_adjust
-//   0x0205c7b0 langCursor
-//   0x0205c84c option_dialog
-//   0x0205c9c8 option_nop
-//   0x0205c9cc optionGuide
+// Option panel screen (module option): the actors of the panel window, the mini panels, the background changes, the
+// cursors and stars, the dialog boxes and the guides. Their shared state is in effectState.
 
+// Panel window: switches to open_idle when a request is pending (bit 7 of panelState), then runs the current action.
 void win_open(Entity *e) {
     if (effectState.panelState & 0x80) {
         e->action = 1;
@@ -42,6 +19,7 @@ void win_open(Entity *e) {
     win_open_actions[e->action](e);
 }
 
+// First action: sets panelState to 0xc3 (a request for slot 3, no panel) and goes on to open_move.
 void open_init(Entity *e) {
     e->action = 2;
     effectState.panelState = 0xc3;
@@ -80,6 +58,8 @@ void open_idle(Entity *e) {
     SoundReq(0x43);
 }
 
+// Grows window 0 downward by 4 lines a frame up to 0x28 to unroll the panel, then turns the window off, clears the
+// request and waits again.
 void open_move(Entity *e) {
     effectState.panelShown = 1;
     if (e->subtimer < 0x28) {
@@ -92,10 +72,12 @@ void open_move(Entity *e) {
     }
 }
 
+// Mini panel: runs the handler of the current action.
 void panel_copy(Entity *e) {
     panel_copy_actions[e->action](e);
 }
 
+// Sets the mini panel up.
 void copy_init(Entity *e) {
     e->action = 1;
     e->spriteSettings.draw = 2;
@@ -137,6 +119,7 @@ void copy_appear(Entity *e) {
     miniPanelPatSet(e);
 }
 
+// Stays in place until panelPhase changes, then starts to slide down out of the screen.
 void copy_move(Entity *e) {
     Vars_Option *vars = VARS(Vars_Option, e);
 
@@ -151,6 +134,7 @@ void copy_move(Entity *e) {
     effectState.panelShown = 1;
 }
 
+// Follows the move out; at its end goes back to copy_appear and sets hideDone.
 void copy_hide(Entity *e) {
     effectState.panelShown = 1;
     miniPanelPatSet(e);
@@ -160,6 +144,8 @@ void copy_hide(Entity *e) {
     }
 }
 
+// Picks the picture of the mini panel: the highlighted one, with the star beside it, when slotB is 3 and the cursor is
+// on type2.
 void miniPanelPatSet(Entity *e) {
     Vars_Option *vars = VARS(Vars_Option, e);
 
@@ -172,16 +158,19 @@ void miniPanelPatSet(Entity *e) {
     e->frameIndex = vars->patBase + vars->patSelect;
 }
 
+// Background of the option screen: runs the handler of the current action.
 void panel_mode(Entity *e) {
     panel_mode_actions[e->action](e);
 }
 
+// Starts with no phase shown (type2 0xff).
 void mode_init(Entity *e) {
     e->action = 1;
     e->type2 = 0xff;
     e->timer = 0x20;
 }
 
+// Waits for panelPhase to change, then starts the background change.
 void mode_wait(Entity *e) {
     if (e->type2 != effectState.panelPhase) {
         e->type2 = effectState.panelPhase;
@@ -190,6 +179,7 @@ void mode_wait(Entity *e) {
     }
 }
 
+// Scrolls BG0 away by 2 pixels a frame up to 0x20, then loads the screen data of the new phase.
 void mode_out(Entity *e) {
     if (displayState.bg[0].scrollY < 0x20) {
         displayState.bg[0].scrollY += 2;
@@ -202,6 +192,7 @@ void mode_out(Entity *e) {
     effectState.panelShown = 1;
 }
 
+// Scrolls BG0 back to 0, then waits for the next change.
 void mode_in(Entity *e) {
     if (displayState.bg[0].scrollY != 0) {
         displayState.bg[0].scrollY -= 2;
@@ -226,6 +217,8 @@ void moji_cursor(Entity *e) {
     e->y.HALF.HI = effectState.entryCount * 16 + 0x35;
 }
 
+// Label under the letter grid for switching the letters, set up by language (one entry less outside Japanese);
+// highlighted while the cursor is on it in row 5.
 void change_panel(Entity *e) {
     u8 layer;
 
@@ -253,6 +246,7 @@ void change_panel(Entity *e) {
     e->spriteSettings.palette = layer;
 }
 
+// Cursor over the name being entered: x from effectState.entryIndex, bobbing with entry_z_table.
 void entry_cursor(Entity *e) {
     u8 offset;
     int x;
@@ -276,6 +270,7 @@ void entry_cursor(Entity *e) {
     UpdateAnimationSingleFrame(e);
 }
 
+// The star cursor: registers itself in effectState.star, which star_adjust moves, and animates.
 void star_cursor(Entity *e) {
     if (e->action == 0) {
         e->action = 1;
@@ -287,6 +282,7 @@ void star_cursor(Entity *e) {
     UpdateAnimationSingleFrame(e);
 }
 
+// One of the two stars beside the language list (type2 0 left, 1 right), on the line of the selected language.
 void langStar(Entity *e) {
     if (e->action == 0) {
         e->action = 1;
@@ -298,6 +294,7 @@ void langStar(Entity *e) {
     UpdateAnimationSingleFrame(e);
 }
 
+// Puts the star of effectState.star at offset (a, b) from e and shows it.
 void star_adjust(Entity *e, s16 a, s16 b) {
     Entity *star = effectState.star;
 
@@ -325,11 +322,11 @@ void langCursor(Entity *e) {
     e->spriteSettings.palette = (e->type2 == languageIndex) ? 2 : 1;
 }
 
-// option_dialog, 0x0205c84c: the option panel dialog actor; reads effectState directly (a cached EffectState* swapped r4/r5).
-
 extern const u16 option_dialogStartPositions[]; // (x, y) per slot
 extern const u16 data_020d8a9a[]; // the y halfwords of option_dialogStartPositions
 
+// Dialog box of the panel, one of three parts by type2: slides in at slot slotB, waits while panelMode is 2, then
+// slides out and is removed. (effectState is read directly, not through a pointer, for the match.)
 void option_dialog(Entity *e) {
     switch (e->type2) {
     case 1:
@@ -382,10 +379,12 @@ void option_dialog(Entity *e) {
 // Per-slot dialog position {x, y} and animation bounds; the slot is effectState.slotB or effectState.panelState
 extern const u8 option_guideY[];
 
-// No-op action slot
+// Empty action.
 void option_nop(void) {
 }
 
+// Guide sprites: type2 nonzero follows the panel slot and shows when panelMode is 2; type2 0 marks a used save slot
+// while the first phase is shown.
 void optionGuide(Entity *e) {
     u8 slot;
 

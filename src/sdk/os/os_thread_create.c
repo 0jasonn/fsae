@@ -39,6 +39,7 @@ void OS_CreateThread(OsThread *thread, void (*function)(void *), void *argument,
     OS_RestoreInterrupts(irq);
 }
 
+// Ends the current thread; Os_StartContext runs its exit function and releases it.
 void OS_ExitThread(void) {
     OS_DisableInterrupts();
     Os_StartContext(osThreadState.current, 0);

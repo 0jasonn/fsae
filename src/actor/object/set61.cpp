@@ -2,8 +2,7 @@
 #include "engine/player.h"
 #include "global.h"
 
-// Set61 actor (module set61). Address -> name:
-//   0x02074508 Set61 (original name)
+// Actor set61: drops tama 0xc near every player, once or a few times.
 
 // Spawner for the Tama object of each connected player. Puts a fresh object work on
 // the player's position and jitters it twice along x every 30 frames.

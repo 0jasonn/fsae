@@ -7,13 +7,12 @@
 #include "actor/enemy/em28_dush.h"
 #include "actor/enemy/em28_dir.h"
 
-// Actor em28: em28_normal, em28_damage, em28_init, em28_getdir, em28_move, em28_wait, em28_dushInit, em28_dush,
-// em28_attack, em28_attackwait, plCheck, dushInit, bgcheck, getDushDir, swordMgr.
+// Actor em28: a sword carrier (tama 9) that paces back and forth, chases a player who comes near and attacks.
 
 extern const EntityFunc em28_normalActions[]; // per action function table of em28
 
-// em28_normal (0x02040f34): counts the idle timer, starts a dash when a player is ready, runs the action function,
-// updates the sword and claims the shared player slot in em28_claim when the game is not in wireless mode.
+// Normal condition: after the pause, starts a chase when a player is near, runs the current action and places the
+// sword. In single player mode a switch of player blocks new chases for 120 frames.
 void em28_normal(Entity *e) {
     Entity *child;
 
@@ -58,6 +57,7 @@ void em28_damage(Entity *e) {
     GenericKnockback(e, em28_actions);
 }
 
+// Creates the sword object and sets up picture and hitbox.
 void em28_init(Entity *e) {
     Entity *child = GetTamaWork2(9);
     if (child == NULL) {
@@ -76,6 +76,7 @@ void em28_init(Entity *e) {
     InitAnimationForceUpdate(e, 0);
 }
 
+// Takes a new random main direction and starts pacing that way for 60 frames.
 void em28_getdir(Entity *e) {
     e->action = 2;
     e->timer = 0x3c;
@@ -86,7 +87,7 @@ void em28_getdir(Entity *e) {
     InitAnimationForceUpdate(e, e->animationState);
 }
 
-// em28_move (0x0204112c): counts down the pause, saves the time spent, then resumes in action 3.
+// Walks for timer frames or until blocked, notes how long it walked in restTimer, then stops for 30 frames.
 void em28_move(Entity *e) {
     UpdateAnimationSingleFrame(e);
     u8 contact;
@@ -103,7 +104,7 @@ void em28_move(Entity *e) {
     e->timer = 0x1e;
 }
 
-// em28_wait (0x02041180): steps through the subtimer phases of a turn.
+// After each stop: walks back over the same stretch (subtimer counts the legs), then picks a new direction.
 void em28_wait(Entity *e) {
     if (--e->timer != 0) {
         return;
@@ -139,8 +140,8 @@ void em28_dushInit(Entity *e) {
     }
 }
 
-// em28_dush (0x02041244): the dash. When a dash direction is found it moves to action 6 and plays the dash pose;
-// otherwise, unless the sprite has been stopped, it turns: either straight back, or (first time) towards the target.
+// Chase: attacks once the target is close. When blocked it goes a quarter turn towards the target's side, and turns
+// around if blocked again.
 void em28_dush(Entity *e) {
     Entity *target;
     u8 startDir;
@@ -174,7 +175,7 @@ void em28_dush(Entity *e) {
     UpdateAnimationSingleFrame(e);
 }
 
-// em28_attack (0x02041344): switches to action 7 when the attack frame ends; sets unk_3f otherwise.
+// Attack animation: hitType 0x3c while the sword is out (frame not 0), 0x3b else; when it ends, goes on to the pause.
 void em28_attack(Entity *e) {
     UpdateAnimationSingleFrame(e);
     if (e->frame & 0x80) {
@@ -189,7 +190,7 @@ void em28_attack(Entity *e) {
     }
 }
 
-// em28_attackwait (0x0204138c): when the idle timer runs out, moves at speed 0x100 in action 1.
+// Waits out the timer, then paces again, with no new chase for 60 frames.
 void em28_attackwait(Entity *e) {
     if (--e->timer != 0) {
         return;
@@ -199,8 +200,7 @@ void em28_attackwait(Entity *e) {
     V(e)->idleTimer = 0x3c;
 }
 
-// plCheck (0x020413bc): allocates a 0x68-byte child and returns it only when no
-// other player claims it. Returns NULL otherwise.
+// Returns the player to chase: one in range (0x68) that is free and, in single player mode, is the controlled one.
 Entity *plCheck(Entity *e) {
     Entity *child = FindTargetInRange(e, 0x68, 0x40);
     if (child == NULL) {

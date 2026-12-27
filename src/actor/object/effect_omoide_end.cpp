@@ -2,16 +2,17 @@
 #include "global.h"
 #include "actor/object/ss.h"
 
-// effect_omoide_end family (module effect_omoide_end), 0x0206f0a8 .. 0x0206f174.
-// Address -> name: 0x0206f0a8 effect_omoide_end, 0x0206f0c4 effect_omoide_end_init, 0x0206f114 effect_omoide_end_move
+// Effect omoide_end (module effect_omoide_end; omoide = memory): a one-time animation in the middle of the screen.
 
 // Action table of effect_omoide_end, effectOmoideEndTable
 extern const EntityFunc effectOmoideEndTable[];
 
+// Runs the handler of the current action.
 void effect_omoide_end(Entity *e) {
     effectOmoideEndTable[e->action](e);
 }
 
+// Places the effect at (0x78, 0x61) and starts animation type.
 void effect_omoide_end_init(Entity *e) {
     u8 action = e->action;
 
@@ -25,6 +26,7 @@ void effect_omoide_end_init(Entity *e) {
     InitAnimationForceUpdate(e, e->type);
 }
 
+// Animates and removes itself after 0xf0 frames.
 void effect_omoide_end_move(Entity *e) {
     u8 timer;
 

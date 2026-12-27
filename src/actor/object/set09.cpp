@@ -6,23 +6,20 @@
 #include "game/cockpit.h"
 #include "engine/em12_type_masks.h"
 
-// Set09 actor (module set09). Address -> name:
-//   0x02062bb8 Set09
-//   0x02062bd4 set09_init
-//   0x02062ce4 set09_wait
-//   0x02062d90 set09_initset
-//   0x02062dc4 set09_move
-//   0x02062e14 set09_wait2 (original name)
-//   0x02062e30 set09_swon
+// Enemy wave (module set09), set object 9: once its switch flags are set, spawns the enemies of a list and reports when
+// they are gone.
 
 extern const EntityFunc set09_actions[]; // indexed by e->action
 void BgmSet(void);
 void set6b_setenemy(Entity *e, u8 index);
 
+// Runs the handler of the current action.
 void Set09(Entity *e) {
     set09_actions[e->action](e);
 }
 
+// Reads the enemy list (area info y), prepares its random cell sets, limits timer (enemies out at once) to the list
+// length and turns the time x from seconds into frames.
 void set09_init(Entity *e) {
     const u16 *info;
     u16 count;
@@ -52,6 +49,7 @@ void set09_init(Entity *e) {
     VARS(Vars_Set09, e)->typeBits = ParseTypeBits(e->type);
 }
 
+// Waits for all type bits; then plays sounds and, when a time was set, starts the battle music.
 void set09_wait(Entity *e) {
     if (VARS(Vars_Set09, e)->typeBits != (VARS(Vars_Set09, e)->typeBits & em12_typeMasks[e->areaIndex])) {
         return;
@@ -73,6 +71,7 @@ void set09_wait(Entity *e) {
     e->action = 2;
 }
 
+// Spawns one enemy of the list per frame until timer of them are out.
 void set09_initset(Entity *e) {
     if (CountBits(VARS(Vars_Set09, e)->usedSlotBits) >= e->timer) {
         e->action = 3;
@@ -81,6 +80,8 @@ void set09_initset(Entity *e) {
     set6b_setenemy(e, 0);
 }
 
+// Spawns again (with a delay of 0x5a) while fewer than timer list entries are marked used, and counts the time down; at
+// 0 goes on.
 void set09_move(Entity *e) {
     if (CountBits(VARS(Vars_Set09, e)->usedSlotBits) < e->timer) {
         set6b_setenemy(e, 0x5a);
@@ -94,6 +95,7 @@ void set09_move(Entity *e) {
     }
 }
 
+// Waits until no spawned enemy is left, then starts the 0x3c frame end delay.
 void set09_wait2(Entity *e) {
     if (VARS(Vars_Set09, e)->spawnCount == 0) {
         e->action = 5;

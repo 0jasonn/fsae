@@ -3,8 +3,8 @@
 #include "engine/player.h"
 #include "engine/frame_counter.h"
 
-// Set52 actor (module set52), 0x02070598 .. 0x02070758. Address -> name: 0x02070598 set52_init, 0x02070658 set52_move,
-// 0x02070718 set52_end (original names), 0x0207073c Set52 (main, provisional name).
+// The later states of the charge effect (set52_init, set52_move and set52_end, run by tame_actions), and Set52, the
+// dispatcher of set actor 0x53, the rowing boat.
 
 // set52_init, 0x02070598: the marker that follows a player: takes the player's facing and starts the animation of that
 // facing, offset by 4 while the player's action flags have bit 0x10 set.
@@ -27,10 +27,10 @@ void set52_init(Entity *e) {
     }
 }
 
-// Set52 (0x0207073c) dispatches e->action through set52_actions.
-
 extern const EntityFunc set52_actions[]; // indexed by e->action
 
+// Follows the player and flashes while their actionFlags are set; once they clear, starts the end animation if the
+// current one has finished, else removes itself.
 void set52_move(Entity *e) {
     Entity *tmpl;
 
@@ -52,6 +52,7 @@ void set52_move(Entity *e) {
     PutObjWork(e);
 }
 
+// Plays the end animation and removes itself.
 void set52_end(Entity *e) {
     UpdateAnimationSingleFrame(e);
     if (e->frame & 0x80) {
@@ -59,6 +60,7 @@ void set52_end(Entity *e) {
     }
 }
 
+// Runs the handler of the current action of the rowing boat. (Provisional name.)
 void Set52(Entity *e) {
     set52_actions[e->action](e);
 }

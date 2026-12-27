@@ -5,11 +5,8 @@
 #include "actor/object/set5f.h"
 #include "engine/message_request.h"
 
-// Set5f actor (module set5f). Address -> name:
-//   0x02060104 Set5f (original name)
-//   0x02060120 set5f_type0, 0x02060140 set5f_type0_init, 0x020601ec type0_initWait
-//   0x02060280 type0_plEntrance, 0x020602f8 type0_meswait, 0x02060404 type0_fall
-//   0x02060450 type0_tenmetsu; the rest is listed further down
+// Actor set5f: the Gufu scene. Type 0 runs it step by step: the players walk in, two messages, a flickering orbit, the
+// second picture shakes and breaks, and enemy 0xf appears. Types 1 and 2 are its other pictures.
 
 extern const EntityFunc set5f_typeHandlers[]; // set5f_typeHandlers, indexed by e->type
 extern const EntityFunc set5f_type0Actions[]; // set5f_type0Actions, indexed by e->action
@@ -21,15 +18,18 @@ extern const s8 set5f_kudakeEffectOffsets[];
 
 void set5f_plset(Entity *e);
 
+// Runs the handler of the actor's type.
 void Set5f(Entity *e) {
     set5f_typeHandlers[e->type](e);
 }
 
+// Runs the current step of the scene and keeps the players bound.
 void set5f_type0(Entity *e) {
     set5f_type0Actions[e->action](e);
     BindPlayers();
 }
 
+// Creates the type 1 picture, lines up the players, moves the camera to the scene and hides the cockpit.
 void set5f_type0_init(Entity *e) {
     Entity *child;
 
@@ -53,6 +53,7 @@ void set5f_type0_init(Entity *e) {
     ScrPosSet(e->x.HALF.HI, e->y.HALF.HI);
 }
 
+// Waits 180 frames, then has every player walk in.
 void type0_initWait(Entity *e) {
     u8 i;
 
@@ -70,6 +71,7 @@ void type0_initWait(Entity *e) {
     }
 }
 
+// Waits until player 1 has walked up to y 0x21c, then sets the players' entity timers and waits 60 frames.
 void type0_plEntrance(Entity *e) {
     u8 i;
 
@@ -84,6 +86,7 @@ void type0_plEntrance(Entity *e) {
     }
 }
 
+// Shows the message 5 frames before the wait ends, then goes on once it is open and no player has key bit 0x1000.
 void type0_meswait(Entity *e) {
     u16 i;
 
@@ -119,6 +122,7 @@ void type0_meswait(Entity *e) {
     e->action++;
 }
 
+// Lowers the scene to height 0x20, then sets the second message.
 void type0_fall(Entity *e) {
     UpdateAnimationSingleFrame(e);
     GufuFuyusnd(e);
@@ -173,10 +177,7 @@ void type0_tenmetsu(Entity *e) {
     UpdateAnimationSingleFrame(e);
 }
 
-// Address -> name:
-//   0x020605bc type0_kudake, 0x02060670 type0_plBackJump
-//   0x020607c4 set5f_type1, 0x02060864 set5f_type2, 0x020608cc set5f_plset (original names)
-
+// While the timer runs, shakes the second picture and spawns break effects (kudake: smashing).
 void type0_kudake(Entity *e) {
     Entity *target;
 
@@ -202,6 +203,8 @@ void type0_kudake(Entity *e) {
     ObjPosCopyOfs32(e, target, set5f_kudakeEffectOffsets[e->timer >> 2] << 16, set5f_kudakeEffectOffsets[(e->timer >> 2) + 1] << 16);
 }
 
+// After the timer, shoots 8 tama around, makes the players jump back, puts enemy 0xf in place and removes the scene
+// actor.
 void type0_plBackJump(Entity *e) {
     u8 i;
     u8 direction;
@@ -247,6 +250,7 @@ void type0_plBackJump(Entity *e) {
     PutObjWork(e);
 }
 
+// Creates the type 2 picture, then lasts until its own health is cleared, and clears the child's health with it.
 void set5f_type1(Entity *e) {
     Entity *child;
 
@@ -272,6 +276,7 @@ void set5f_type1(Entity *e) {
     }
 }
 
+// Follows its parent until its health is cleared.
 void set5f_type2(Entity *e) {
     if (e->action != 0) {
         ObjPosCopy(e->parent, e);
@@ -294,6 +299,7 @@ void set5f_type2(Entity *e) {
     playerWork[i].entity->z.WORD = 0;                         \
     playerWork[i].entity->animationState = 0;
 
+// Puts 2 to 4 players side by side at the start position of the scene.
 void set5f_plset(Entity *e) {
     switch (gameState.playerCount) {
     case 2:

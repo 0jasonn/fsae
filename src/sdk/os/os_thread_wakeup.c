@@ -22,6 +22,7 @@ void OS_WakeupThread(OsThreadQueue *queue) {
     OS_RestoreInterrupts(irq);
 }
 
+// Makes the thread ready and switches threads if needed.
 void OS_WakeupThreadDirect(OsThread *thread) {
     u32 irq = OS_DisableInterrupts();
     thread->state = 1;
@@ -29,6 +30,7 @@ void OS_WakeupThreadDirect(OsThread *thread) {
     OS_RestoreInterrupts(irq);
 }
 
+// Returns the first ready thread of the priority-ordered list, NULL if none is ready.
 OsThread *OS_SelectThread(void) {
     OsThread *thread = osThreadState.list;
     while (thread != 0 && thread->state != 1) {

@@ -2,16 +2,17 @@
 #include "global.h"
 #include "actor/object/ss.h"
 
-// effect_omoideon family (module effect_omoideon), 0x0206e87c .. 0x0206e93c.
-// Address -> name: 0x0206e87c effect_omoideon, 0x0206e898 effect_omoideon_init, 0x0206e8e4 effect_omoideon_move
+// Effect omoideon (module effect_omoideon): an animation in the middle of the screen that ends by its frame number.
 
 // Action table of effect_omoideon, effectOmoideonTable
 extern const EntityFunc effectOmoideonTable[];
 
+// Runs the handler of the current action.
 void effect_omoideon(Entity *e) {
     effectOmoideonTable[e->action](e);
 }
 
+// Places the effect at (0x78, 0x58) and starts animation type.
 void effect_omoideon_init(Entity *e) {
     u8 action = e->action;
 
@@ -24,6 +25,7 @@ void effect_omoideon_init(Entity *e) {
     InitAnimationForceUpdate(e, e->type);
 }
 
+// Animates until graphics frame 0x60 is reached, then removes itself.
 void effect_omoideon_move(Entity *e) {
     e->spriteIndex = 0xb0;
     e->spriteSettings.basePalette = 6;

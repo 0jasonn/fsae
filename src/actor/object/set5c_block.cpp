@@ -7,14 +7,8 @@
 #include "engine/em12_type_masks.h"
 #include "engine/scene_slot.h"
 
-// Set5c actor, the block that appears and vanishes with the area mask (module set5c). Address -> name:
-//   0x0205f9b8 Set5c (state table set5c_states, indexed by e->action)
-//   0x0205f9d4 set5c_init (name from symbols.txt)
-//   0x0205fa50 set5c_block_set (name from symbols.txt)
-//   0x0205fa8c set5c_appear (name from symbols.txt)
-//   0x0205fadc set5c_vanish (original name)
-//   0x0205fb38 set5c_update (per-frame update: event check, state table, zelda_disp)
-//   0x0205fb68 set5c_event_check (name from symbols.txt)
+// Actor set5c: a block that appears and vanishes with the area mask. The file also holds set5c_update and
+// set5c_event_check, which run set actor 0x5d (see set5d.cpp).
 
 // Actor fields past the shared header
 typedef struct Vars_Set5c {
@@ -28,10 +22,12 @@ extern const EntityFunc set5c_states[]; // state table indexed by e->action
 
 void set5c_block_set(Entity *e);
 
+// Runs the handler of the current action.
 void Set5c(Entity *e) {
     set5c_states[e->action](e);
 }
 
+// Reads the two bit sets and the map cell; with type 0xff the block is put there at once.
 void set5c_init(Entity *e) {
     Vars_Set5c *v = VARS(Vars_Set5c, e);
 
@@ -46,6 +42,7 @@ void set5c_init(Entity *e) {
     e->action = 2;
 }
 
+// Writes the block cell (0x136), with smoke when func_0208583c asks for it.
 void set5c_block_set(Entity *e) {
     Vars_Set5c *v = VARS(Vars_Set5c, e);
 
@@ -55,6 +52,7 @@ void set5c_block_set(Entity *e) {
     RewCellOne(0x136, (u16)v->cell, e->layer);
 }
 
+// Waits for the type bits, then puts the block; with type2 0xff the actor is done and removed.
 void set5c_appear(Entity *e) {
     Vars_Set5c *v = VARS(Vars_Set5c, e);
 
@@ -86,12 +84,14 @@ void set5c_vanish(Entity *e) {
     PutObjWork(e);
 }
 
+// Runs set actor 0x5d for a frame: takes a new action from its NPC slot, runs it and draws the character (zelda_disp).
 void set5c_update(Entity *e) {
     set5c_event_check(e);
     set5d_actions[e->action](e);
     zelda_disp(e);
 }
 
+// When the NPC script asks for an action (scriptArg), switches to it and marks the slot as waiting.
 void set5c_event_check(Entity *e) {
     NPC_WORK_ *npc = (NPC_WORK_ *)e->linkedEntity; // the NPC slot that controls the actor
 

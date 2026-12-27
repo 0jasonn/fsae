@@ -5,10 +5,7 @@
 #include "sdk/os/os_alarm.h"
 #include "sdk/os/os_thread.h"
 
-
-// Sleeps for count units (scaled by 0x82ea and divided by 64 into a 64-bit tick count): the current thread's alarm at
-// +0xb0 is armed and the caller waits until the callback clears the thread pointer.
-
+// Sleeps the current thread for count milliseconds, using an alarm that wakes it.
 void OS_Sleep(u32 count) {
     OsAlarm alarm;
     OsThread *waiter;

@@ -2,10 +2,9 @@
 #include "global.h"
 #include "actor/object/effect_mori.h"
 
-// effect_mori family (module effect_mori), 0x0206dbe0 .. 0x0206ddc8.
-// Address -> name: 0x0206dbe0 effect_mori, 0x0206dc1c effect_mori_init, 0x0206dc6c effect_mori_wait,
-// 0x0206dcc8 birdSet, 0x0206dd84 effect_mori_move
+// Stage select effect mori (module effect_mori; mori = forest): birds that take off at random times.
 
+// Runs the handler of the current action; removes the object once the stage select cursor leaves type2.
 void effect_mori(Entity *e) {
     effectMoriTable[e->action](e);
     if (e->type2 == KNIFE_CURSOR_INDEX()) {
@@ -14,6 +13,7 @@ void effect_mori(Entity *e) {
     PutObjWork(e);
 }
 
+// Sets the draw priority, position and animation by type, with a start delay of 8 frames.
 void effect_mori_init(Entity *e) {
     u32 settings = *(u32 *)&e->spriteSettings;
     u8 action = e->action;
@@ -30,6 +30,7 @@ void effect_mori_init(Entity *e) {
     InitAnimationForceUpdate(e, e->type);
 }
 
+// After the start delay counts timer down, then creates a bird and goes on to the animation (move).
 void effect_mori_wait(Entity *e) {
     u8 timer;
 
@@ -47,9 +48,6 @@ void effect_mori_wait(Entity *e) {
         birdSet(e);
     }
 }
-
-// Bird spawn of the forest effect (module effect_mori). Address -> name:
-//   0x0206dcc8 birdSet (original name)
 
 // The spawn table is read through a non-const view here: a const declaration lets mwcc hoist the record loads above
 // the stores into the bird.
@@ -84,9 +82,7 @@ void birdSet(Entity *e) {
     bird->direction &= 0x1f;
 }
 
-// effect_mori family (module effect_mori), 0x0206dd84 .. 0x0206ddc8.
-// Address -> name: 0x0206dd84 effect_mori_move
-
+// Animates; after timer frames goes back to the wait with a random new time of 0 to 120 frames.
 void effect_mori_move(Entity *e) {
     u8 timer = e->timer;
 

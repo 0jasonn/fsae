@@ -5,7 +5,7 @@
 #include "sdk/os/dc_cache.h"
 #include "sdk/wm/wm_datasharing.h"
 
-// Wireless manager commands, 0x02020df8 .. 0x02020fc8.
+// Wireless manager commands.
 
 // WmGetSharedDataAddress (0x02020df8): returns the address of the slot's data inside the shared
 // buffer, skipping the slots below the given index whose mask bit is set.

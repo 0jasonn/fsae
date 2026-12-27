@@ -2,6 +2,7 @@
 #include "sdk/mi/mi_wram.h"
 #include "sdk/mi/dma_conflict_api.h"
 
+// Starts a repeating 32-bit DMA paced by the card interface, without waiting for it.
 void MIi_CardDmaCopy32(u32 dmaNo, const void *src, void *dest, u32 size) {
     volatile u32 *control;
 
@@ -16,6 +17,7 @@ void MIi_CardDmaCopy32(u32 dmaNo, const void *src, void *dest, u32 size) {
     MIi_DmaSetParameters(dmaNo, (u32)src, (u32)dest, 0xaf000001, 0);
 }
 
+// Initializes the memory library: WRAM bank setting, NDMA, and stops DMA channel 0.
 void MI_Init(void) {
     MI_SetWramBank(3);
     MI_InitNDma();

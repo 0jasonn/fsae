@@ -9,31 +9,23 @@
 #include "engine/player.h"
 #include "engine/message_request.h"
 
-// gufu_hand_body.cpp: 0x02074680 .. 0x02074c6c, 10 functions. Address -> name:
-//   0x02074680 gufu_typeDispatch, 0x0207469c gufu_hand, 0x020746b8 gufu_hand_init, 0x02074704 gufu_hand_move,
-//   0x0207478c gufu_body, 0x020747a8 gufu_body_init, 0x0207481c gufu_body_move, 0x02074934 gufu_body_kaiten,
-//   0x02074aa4 gufu_body_left, 0x02074b0c gufu_body_right
-
-// Gufu hand and body actors (module gufu). Address -> name:
-//   0x02074680 gufu_typeDispatch (provisional name; dispatches on e->type)
-//   0x0207469c gufu_hand (original name; dispatches on e->action)
-//   0x020746b8 gufu_hand_init (original name)
-//   0x02074704 gufu_hand_move (original name)
-//   0x0207478c gufu_body (original name; dispatches on e->action)
-//   0x020747a8 gufu_body_init (original name)
+// Gufu (Vaati) hand and body actors of the opening demo (module gufu).
 
 extern const EntityFunc gufu_typeActions[]; // gufu_typeActions, indexed by e->type
 extern const EntityFunc gufu_handActions[]; // gufu_handActions, indexed by e->action
 extern const EntityFunc gufu_bodyActions[]; // gufu_bodyActions, indexed by e->action
 
+// Runs the handler of e->type (hand or body). (Provisional name.)
 void gufu_typeDispatch(Entity *e) {
     gufu_typeActions[e->type](e);
 }
 
+// Vaati's hand: runs the handler of the current action.
 void gufu_hand(Entity *e) {
     gufu_handActions[e->action](e);
 }
 
+// Sets up the hand sprite (0x9a) with animation 0.
 void gufu_hand_init(Entity *e) {
     e->action++;
     e->tileLo = 0x60;
@@ -45,6 +37,8 @@ void gufu_hand_init(Entity *e) {
     InitAnimationForceUpdate(e, 0);
 }
 
+// At animation mark 2 plays two sounds and sets effectState.subState 1. At the end of the animation sets subState 2,
+// creates set object 0x62 type 1 at (0x80, 0x38) and removes the hand.
 void gufu_hand_move(Entity *e) {
     Entity *child;
 
@@ -65,10 +59,12 @@ void gufu_hand_move(Entity *e) {
     }
 }
 
+// Vaati's body: runs the handler of the current action.
 void gufu_body(Entity *e) {
     gufu_bodyActions[e->action](e);
 }
 
+// Sets up the body sprite (0x9b), loads its graphics (resource 0x1e6) and starts animation 1.
 void gufu_body_init(Entity *e) {
     e->action++;
     e->tileLo = 0x60;
@@ -81,9 +77,8 @@ void gufu_body_init(Entity *e) {
     InitAnimationForceUpdate(e, 1);
 }
 
-// Gufu body movement (module gufu). Address -> name:
-//   0x0207481c gufu_body_move (original name; switch on effectState.sceneFlag)
-
+// Acts on effectState.sceneFlag: 1 flies down, followed by the camera, until y passes 0xa0 and the next phase starts; 2
+// and 3 play other animations; 4 sets up the circling and goes on to it.
 void gufu_body_move(Entity *e) {
     UpdateAnimationSingleFrame(e);
     switch (effectState.sceneFlag) {
@@ -133,13 +128,10 @@ void gufu_body_move(Entity *e) {
     }
 }
 
-// Gufu body rotation (module gufu). Address -> name:
-//   0x02074934 gufu_body_kaiten (original name; subAction 0..5 steps the rotation, see below)
-//   0x02074aa4 gufu_body_left (original name)
-//   0x02074b0c gufu_body_right (original name)
-
 extern const s16 trigTable[]; // trigTable, 256 entries of sin, cos is 0x40 entries later
 
+// Circles on an ellipse around (0x80, 0xac), faster with each step of subAction and growing a little, then flies off
+// (direction 0x17, speed 0x800). (kaiten = rotation.)
 void gufu_body_kaiten(Entity *e) {
     Vars_GufuBody *v = VARS(Vars_GufuBody, e);
 
@@ -190,6 +182,7 @@ void gufu_body_kaiten(Entity *e) {
     }
 }
 
+// Flies on until x is left of -0x40, then turns player 0 to the left, starts a walk of the demo and the next phase.
 void gufu_body_left(Entity *e) {
     UpdateAnimationSingleFrame(e);
     MoveDir(e);
@@ -202,6 +195,8 @@ void gufu_body_left(Entity *e) {
     effectState.phase = effectState.phase + 1;
 }
 
+// Once sceneFlag reaches 5: flies to player 0, then on to the right while message 7 is shown, and removes itself at the
+// end of that path, starting the next phase.
 void gufu_body_right(Entity *e) {
     u16 pos[2];
 

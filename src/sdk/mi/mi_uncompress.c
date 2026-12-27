@@ -1,9 +1,10 @@
-// MI_UncompressLZ8 (0x02016448) and MI_UncompressLZ16 (0x02016528): LZ77 (type 0x10) decoders for the BIOS-style stream.
-// Both are hand-written assembly in the original (mi_uncompress.c): the ROM keeps every value in r0-r7 and lr (LZ8) or
-// r0-r10, r11 and lr (LZ16) with the constants folded into the instructions, which mwcc cannot produce from C (the C drafts
-// stayed 60+ diff words away). LZ8 writes with swpb, LZ16 gathers bytes into halfwords written with strheq.
 #include "sdk/mi/mi_uncompress.h"
 
+// LZ77 (type 0x10) decoders for the BIOS-style stream, hand-written assembly in the SDK: the ROM keeps every value in
+// registers with the constants folded into the instructions, which C does not produce. LZ8 writes with swpb, LZ16
+// gathers bytes into halfwords written with strheq.
+
+// Expands the LZ77 data at src into dst, writing one byte at a time.
 asm void MI_UncompressLZ8(register const void *src, register void *dst) {
     nofralloc
     stmdb sp!, {r4, r5, r6, r7, lr}
@@ -73,6 +74,7 @@ L_done:
 
 }
 
+// Expands the LZ77 data at src into dst, writing halfwords.
 asm void MI_UncompressLZ16(register const void *src, register void *dst) {
     nofralloc
     stmdb sp!, {r4, r5, r6, r7, r8, r9, r10, r11, lr}

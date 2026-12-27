@@ -8,6 +8,7 @@ typedef struct MainRamHeader {
     u8 deliverFlags;
 } MainRamHeader;
 
+// Returns TRUE if the flags at the start of main RAM say a deliver argument was passed.
 BOOL OS_IsValidDeliverArg(void) {
     MainRamHeader *header = (MainRamHeader *)0x02000000;
     if ((header->deliverFlags & 2) != 0) {

@@ -2,9 +2,11 @@
 #include "global.h"
 #include "actor/object/set57.h"
 
-// Set57 actor, second unit (module set57). Address -> name:
-//   0x020732f4 set57_move (original name)
+// Actor set57, its move state (the init is in set57_init.cpp): an animated object on one map cell that leaves an item
+// when the cell changes.
 
+// Animates with random pauses while the cell keeps the saved tile; once it changes, drops the item of its type and
+// removes itself.
 void set57_move(Entity *e) {
     if (V57(e)->tileIndex == *V57(e)->cellPtr) {
         UpdateAnimationSingleFrame(e);

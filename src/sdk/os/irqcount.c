@@ -6,9 +6,7 @@
 #include "sdk/os/os_interrupts.h"
 #include "sdk/card/card_task.h"
 
-// Scheduler disable count (osThreadState.busy): Acquire takes a slot while the count is below 0xffffffff, release gives
-// one back while it is not zero; both return the old count.
-
+// Enables interrupts and halts the CPU for good.
 void Os_EnableIrqAndHalt(void) {
     OS_EnableInterrupts();
     for (;;) {
@@ -16,6 +14,7 @@ void Os_EnableIrqAndHalt(void) {
     }
 }
 
+// Raises the scheduler disable count and returns the old count.
 u32 OS_DisableScheduler(void) {
     u32 state = OS_DisableInterrupts();
     u32 old;
@@ -27,6 +26,7 @@ u32 OS_DisableScheduler(void) {
     return old;
 }
 
+// Lowers the scheduler disable count, if it is not 0, and returns the old count.
 u32 OS_EnableScheduler(void) {
     u32 state = OS_DisableInterrupts();
     u32 old = 0;
@@ -38,6 +38,7 @@ u32 OS_EnableScheduler(void) {
     return old;
 }
 
+// Sets the function that is run when the thread exits.
 void OS_SetThreadDestructor(void *obj, u32 value) {
     ((OsThread *)obj)->exitHook = (void (*)(u32))value;
 }

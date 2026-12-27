@@ -3,18 +3,17 @@
 #include "actor/object/pot.h"
 #include "engine/map_state.h"
 
-// Set4e actor (module set4e). Address -> name:
-//   0x0205e620 Set4e (state table set4e_states, indexed by e->action)
-//   0x0205e63c set4e_init (name from symbols.txt)
-//   0x0205e714 set4e_move (original name)
-//   0x0205e758 kanaamiRew (original name)
+// Actor set4e: plays the animation of a 2 by 2 block of wire net cells (kanaami), writing other cells while it runs.
 
 extern const EntityFunc set4e_states[]; // state table indexed by e->action
 
+// Runs the handler of the current action.
 void Set4e(Entity *e) {
     set4e_states[e->action](e);
 }
 
+// Finds which of the four net cells it was placed on (else removes itself), moves to the middle of the block, writes
+// the cells 0xd1 and on, and starts the animation.
 void set4e_init(Entity *e) {
     e->layer = 0x8000;
     e->spriteSettings.draw = 1;
@@ -47,6 +46,7 @@ void set4e_init(Entity *e) {
 
 void kanaamiRew(Entity *e, u16 index); // 0x0205e758, not yet in functions.h
 
+// Animates, with a sound on marked frames; at the end writes the net cells 0xcd and on back and removes itself.
 void set4e_move(Entity *e) {
     UpdateAnimationSingleFrame(e);
     if (e->frame & 0x80) {
@@ -62,6 +62,7 @@ void set4e_move(Entity *e) {
 #define KANAAMI_CELL(dx, dy)                                                                              \
     ((u16)(((e->x.HALF.HI + (dx) - mapState.originX) >> 4) | (((e->y.HALF.HI + (dy) - mapState.originY) >> 4) << 6)))
 
+// Writes the four cells of the net (index to index + 3) around the actor on layer 0x8000.
 void kanaamiRew(Entity *e, u16 index) {
     RewCell(index, KANAAMI_CELL(-0x10, -0x10), 0x8000);
     RewCell((u16)(index + 1), KANAAMI_CELL(0, -0x10), 0x8000);

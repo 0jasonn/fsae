@@ -2,11 +2,11 @@
 #include "global.h"
 #include "engine/map_state.h"
 
-// rewDoor (original name, knife_rewDoor at 0x02071c8c): rewrites the six map cells around the door cell
-// with the ids in table, using a layout chosen by e->type & 3. Cells are relative to the door cell.
+// Door cell rewrite (rewDoor).
 
 extern "C" void knife_rewDoor(Entity *e, const u16 *table);
 
+// Writes the six cell ids of table around the door cell under e; the layout depends on the door's direction (type & 3).
 void knife_rewDoor(Entity *e, const u16 *table) {
     s32 cell;
 

@@ -6,19 +6,14 @@
 #include "actor/object/rewdoor_knife.h"
 #include "actor/object/set54_actions.h"
 
-// set54.cpp: 0x02071a70 .. 0x02071c8c, 6 functions. Address -> name:
-//   0x02071a70 set53_scrcheck, 0x02071ae0 set53_nop, 0x02071ae4 Set54, 0x02071b00 set54_init, 0x02071b6c set54_open,
-//   0x02071bec set54_move
-
-// Set53 and Set54 actors (module set54). Address -> name:
-//   0x02071a70 set53_scrcheck (original name; returns the offset index of the first free check point)
-//   0x02071ae0 set53_nop (no-op action, provisional name)
-//   0x02071ae4 Set54 (original name)
-//   0x02071b00 set54_init, 0x02071b6c set54_open, 0x02071bec set54_move
+// Actor set54: a door that opens and closes by rewriting map cells. The file also holds set53_scrcheck and set53_nop of
+// the rowing boat.
 
 extern const s8 set53_scrcheckOffsets[]; // (dx, dy) pairs, indexed by direction index
 extern const EntityFunc set54_actions[]; // indexed by e->action
 
+// Looks for a side of other without collision, starting beside the boat (flag 0: the other side), and returns it as a
+// direction.
 u8 set53_scrcheck(Entity *e, Entity *other, u8 flag) {
     u8 idx;
     u8 dir;
@@ -36,9 +31,11 @@ u8 set53_scrcheck(Entity *e, Entity *other, u8 flag) {
     return idx << 2;
 }
 
+// Empty: called at the end of set53_move3. (Provisional name.)
 void set53_nop(Entity *e) {
 }
 
+// Runs the handler of the current action.
 void Set54(Entity *e) {
     set54_actions[e->action](e);
 }
@@ -51,10 +48,6 @@ void set54_init(Entity *e) {
     e->type2 = DoorTypeCheck(e) * 0x18;
     SetTileIndex(0, MAP_CELL_INDEX(e->x.HALF.HI, e->y.HALF.HI), e->layer);
 }
-
-// Set54 door actor (module set54). Address -> name:
-//   0x02071b6c set54_open (original name)
-//   0x02071bec set54_move (original name)
 
 // Waits out the timer, then rewrites the door cells to the open state and plays the sound.
 void set54_open(Entity *e) {

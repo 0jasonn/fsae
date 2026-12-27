@@ -1,8 +1,7 @@
 #include "sdk/mi/mi_memory.h"
 
-// MI_CpuCopy and MI_CpuMove are hand-written assembly. Their real extent is larger than the symbols.txt sizes (0xa4 and
-// 0xbc): MI_CpuCopy is 0x2f0 bytes (0x02015e3c-0x0201612c), MI_CpuMove 0x314 bytes (0x0201612c-0x02016440); the four
-// 32-byte-block loops for each source/destination misalignment are part of them.
+// Copies size bytes from src to dest (areas must not overlap). MI_CpuCopy and MI_CpuMove are hand-written assembly with
+// a 32-byte block loop for each misalignment of source and destination.
 asm void MI_CpuCopy(register const void *src, register void *dest, register u32 size) {
     nofralloc
     cmp r2, #0x8
@@ -209,6 +208,7 @@ L_020160e4:
     bx lr
 }
 
+// Copies size bytes like MI_CpuCopy but also handles overlapping areas: it copies backwards when dest is above src.
 asm void MI_CpuMove(register const void *src, register void *dest, register u32 size) {
     nofralloc
     cmp r2, #0x0

@@ -2,8 +2,7 @@
 #include "global.h"
 #include "actor/object/ss.h"
 
-// effect_thunder family (module effect_thunder), 0x0206e4d8 .. 0x0206e598 (dispatcher and init).
-// Address -> name: 0x0206e4d8 effect_thunder, 0x0206e4f4 effect_thunder_init
+// Thunder effect (module effect_thunder): a flash at one of five points.
 
 // Action table of effect_thunder, effectThunderTable
 extern const EntityFunc effectThunderTable[];
@@ -15,10 +14,12 @@ typedef struct ThunderOffsetList {
 extern const ThunderOffsetList thunderOffsetX; // thunderOffsetX
 extern const ThunderOffsetList thunderOffsetY; // thunderOffsetY
 
+// Runs the handler of the current action.
 void effect_thunder(Entity *e) {
     effectThunderTable[e->action](e);
 }
 
+// Places the effect at the point of its type2 and starts animation type.
 void effect_thunder_init(Entity *e) {
     u8 action = e->action;
     ThunderOffsetList xs;
@@ -36,6 +37,7 @@ void effect_thunder_init(Entity *e) {
     InitAnimationForceUpdate(e, e->type);
 }
 
+// Animates and removes itself after 0x1d frames.
 void effect_thunder_move(Entity *e) {
     e->spriteIndex = 0xb1;
     e->spriteSettings.basePalette = 7;

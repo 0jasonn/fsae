@@ -5,18 +5,17 @@
 #include "engine/entity.h"
 #include "game/rank_api.h"
 
-// Set59 actor (module set59). Address -> name:
-//   0x0207432c Set59 (original name; dispatches on e->action)
-//   0x02074348 set59_init (original name)
-//   0x020743f0 set59_move (original name)
+// Actor set59: a picture per stage, in a palette picked by the player's rank.
 
 extern const EntityFunc set59_actions[]; // set59_actions, indexed by e->action
 extern const u16 set59_colorTable[];     // set59_colorTable, indexed by rank
 
+// Runs the handler of the current action.
 void Set59(Entity *e) {
     set59_actions[e->action](e);
 }
 
+// Picks the palette by RankCheck (for rank 3 by stage as well) and shows the animation of the stage.
 void set59_init(Entity *e) {
     s32 rank;
 
@@ -34,6 +33,7 @@ void set59_init(Entity *e) {
     InitAnimationForceUpdate(e, gameState.stageNo);
 }
 
+// Sets bit 0x80 of the area mask and removes itself once bit 0x100 is set.
 void set59_move(Entity *e) {
     em12_typeMasks[0] |= 0x80;
     if (em12_typeMasks[0] & 0x100) {

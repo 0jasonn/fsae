@@ -5,7 +5,7 @@
 
 // Actor em0f (src/actor/enemy/em0f.cpp): attack, homing and vacuum states.
 
-// Not yet in engine/functions.h (mangled name _Z20CalculateDirectionTossss)
+// Direction from one point to another (GBA code)
 u8 CalculateDirectionTo(s16 x, s16 y, s16 a, s16 b);
 
 typedef struct Vars_Em0f {

@@ -7,14 +7,14 @@
 #include "actor/object/ido_3.h"
 #include "knife/comm/singleplay_objmove.h"
 
-// Ido movement helpers (module ido). Address -> name:
-//   0x02064e74 ido_up, 0x02064ea0 ido_right, 0x02064ecc ido_down, 0x02064ef8 ido_left (original names)
+// Moving floor (module ido; ido = movement, yuka = floor): the four directions, the wait and the movement script.
 
 typedef struct Vars_Ido {
     /* 00 */ u8 unk_00[0x74];
     /* 74 */ u16 targetPos; // position the actor is moving to along the axis
 } Vars_Ido;
 
+// Moves the floor until y reaches targetPos, then reads the next record of the movement script.
 void ido_up(Entity *e) {
     ido_yukaMove(e);
     if ((s32)VARS(Vars_Ido, e)->targetPos < (s32)e->y.HALF.HI) {
@@ -24,6 +24,7 @@ void ido_up(Entity *e) {
     ido_getNextInfo(e);
 }
 
+// Moves the floor until x reaches targetPos, then reads the next record of the movement script.
 void ido_right(Entity *e) {
     ido_yukaMove(e);
     if ((s32)VARS(Vars_Ido, e)->targetPos > (s32)e->x.HALF.HI) {
@@ -33,6 +34,7 @@ void ido_right(Entity *e) {
     ido_getNextInfo(e);
 }
 
+// Moves the floor until y reaches targetPos, then reads the next record of the movement script.
 void ido_down(Entity *e) {
     ido_yukaMove(e);
     if ((s32)VARS(Vars_Ido, e)->targetPos > (s32)e->y.HALF.HI) {
@@ -42,6 +44,7 @@ void ido_down(Entity *e) {
     ido_getNextInfo(e);
 }
 
+// Moves the floor until x reaches targetPos, then reads the next record of the movement script.
 void ido_left(Entity *e) {
     ido_yukaMove(e);
     if ((s32)VARS(Vars_Ido, e)->targetPos < (s32)e->x.HALF.HI) {
@@ -50,10 +53,6 @@ void ido_left(Entity *e) {
     e->x.HALF.HI = VARS(Vars_Ido, e)->targetPos;
     ido_getNextInfo(e);
 }
-
-// Ido wait state, third unit (module ido). Address -> name:
-//   0x02064f24 ido_wait
-//   0x02064fc0 ido_getNextInfo
 
 typedef struct Vars_IdoWait {
     /* 00 */ u8 unk_00[0x60];
@@ -67,6 +66,8 @@ typedef struct Vars_IdoWait {
     /* 78 */ u16 *nextInfo; // next record of the movement script
 } Vars_IdoWait;
 
+// Counts waitTimer down and reads the next record when it runs out. In single-player mode also reports the players
+// riding the floor (moveCheckMask) to SinglePlay.
 void ido_wait(Entity *e) {
     u8 mask;
     u32 playerIndex;
@@ -148,11 +149,10 @@ void ido_getNextInfo(Entity *e) {
     VARS(Vars_IdoWait, e)->nextInfo += 4;
 }
 
-// Ido player check, second unit (module ido). Address -> name:
-//   0x020650a0 ido_yukaPlMoveCheck (original name yukaPlMoveCheck(PL_WORK_*))
-
 extern "C" int ido_yukaPlMoveCheck(PlayerData *player);
 
+// Returns nonzero when the floor carries the player: held in place (bind), in motion 0x1ac, or on the ground with
+// func_020860dc true for its entity.
 int ido_yukaPlMoveCheck(PlayerData *player) {
     if (player->paletteBits.bind) {
         return 1;

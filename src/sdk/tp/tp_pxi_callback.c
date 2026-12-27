@@ -3,7 +3,6 @@
 #include "sdk/os/os_terminate.h"
 #include "sdk/tp/tp.h"
 
-
 // Touch sample as the ARM7 writes it to shared memory (0x02ffffaa, two halfwords).
 typedef struct TpRawBits {
     u32 x : 12;
@@ -20,6 +19,8 @@ typedef union TpRawSample {
 
 #define TP_SHARED_SAMPLE ((volatile u16 *)0x2ffffaa)
 
+// PXI reply function of the touch panel: stores auto samples in the ring buffer or the raw sample, updates the busy and
+// error flags and calls the user callback.
 void TPi_TpCallback(u32 tag, u32 data, s32 err) {
     u16 word = data;
     u32 command = ((u32)(word & 0x7f00) << 8) >> 16;

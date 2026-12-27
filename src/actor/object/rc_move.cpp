@@ -1,11 +1,15 @@
-// Matching note: The table must be const (loads hoist above the e->x store, so the table arm branches into the shared x/y store tail) and read as data[i], data[i + 1] with an int index.
 #include "engine/functions.h"
 #include "global.h"
 #include "actor/object/rc_yuka.h"
 #include "engine/map_state.h"
 
+// Radar mark of one player (rc_move, module rader). The table must be const and read as [i] and [i + 1] with an int
+// index to match.
+
 extern const s16 rc_targetPositions[]; // child target positions, pairs of (x, y)
 
+// Places the mark at the screen edge or corner on the side where its player (child) is, hidden while the player is on
+// screen or is the one being played.
 void rc_move(Entity *e) {
     Entity *child;
     u8 *parentState;

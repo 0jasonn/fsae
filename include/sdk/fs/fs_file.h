@@ -1,7 +1,7 @@
 #ifndef SDK_FS_FS_FILE_H
 #define SDK_FS_FS_FILE_H
 
-// TwlSDK FS file handle (FSFile) and the file functions. Only the fields the matched code touches are named; offsets
+// TwlSDK FS file handle (FSFile) and the file functions. Only the fields the code uses are named; offsets
 // are from the ROM.
 #include "types.h"
 #include "sdk/os/os_thread.h"
@@ -152,7 +152,6 @@ s32 FSi_ReadDirDefault(FSFile *file);
 s32 FSi_FindPathDefault(FSFile *file);
 s32 FSi_GetPathDefault(FSFile *file);
 
-// Not decompiled yet.
 u32 FS_GetFileLength(FSFile *file);
 s32 FS_SeekFile(FSFile *file, s32 offset, s32 origin);
 s32 FS_ReadFile(FSFile *file, void *buffer, s32 length);

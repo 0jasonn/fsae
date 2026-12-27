@@ -5,22 +5,19 @@
 #include "engine/irq.h"
 #include "actor/object/set2e.h"
 
-// Set51 actor (module set51). Address -> name:
-//   0x0205ad24 Set51 (original name), dispatches on e->type through set51_typeHandlers
-//   0x0205ad40 set51_parent (original name)
-//   0x0205adcc set51_child (original name), dispatches on e->action through set51_childActions
-//   set51_init at 0x0205ade8 is in scratch/agentF/nonmatching/set51_init.c
-//   0x0205ae5c set51_move (original name)
+// Actor set51: shows over each player the result of the ranking. Type 0 creates the markers, type 1 is one marker.
 
 extern const EntityFunc set51_typeHandlers[]; // set51_typeHandlers, indexed by e->type
 extern const EntityFunc set51_childActions[]; // set51_childActions, indexed by e->action
 
 void set51_move(Entity *e);
 
+// Runs the handler of the actor's type.
 void Set51(Entity *e) {
     set51_typeHandlers[e->type](e);
 }
 
+// Calculates the ranking, creates a marker for every player with its ranking key, and removes itself.
 void set51_parent(Entity *e) {
     u8 i;
     Entity *child;
@@ -36,15 +33,14 @@ void set51_parent(Entity *e) {
     PutObjWork(e);
 }
 
+// Runs the handler of the current action.
 void set51_child(Entity *e) {
     set51_childActions[e->action](e);
 }
 
-// Set51 actor, init (module set51). Address -> name:
-//   0x0205ade8 set51_init (original name)
-
 void set51_move(Entity *e); // 0x0205ae5c
 
+// Takes the palette of the player and waits before appearing, longer for a lower key, then runs set51_move.
 void set51_init(Entity *e) {
     e->action++;
     e->spriteSettings.drawList = 0;
@@ -56,9 +52,7 @@ void set51_init(Entity *e) {
     set51_move(e);
 }
 
-// Set51 actor, second unit (module set51). Address -> name:
-//   0x0205ae5c set51_move (original name)
-
+// After the delay, floats above its player.
 void set51_move(Entity *e) {
     Entity *contact;
 

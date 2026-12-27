@@ -11,8 +11,8 @@ typedef struct Vars_Em14GetPos {
 
 extern const s16 em14_targetOffsets[]; // (x, y) offset pairs around the parent, picked from the facing direction
 
-// em14_getpos_03cbe4 (0x0203cbe4, original getpos): turns the actor a quarter turn either way from its parent's
-// direction and places it next to the parent. Returns FALSE when the new spot is blocked (flag between 1 and 0x1f).
+// Chooses a facing, the target's (child) or a quarter turn from it either way, and places the actor at a matching
+// offset from the target. Returns FALSE when that spot is blocked (collision value 1 to 0x1f).
 BOOL em14_getpos_03cbe4(Entity *e) {
     const s16 *offset;
     u32 blockFlag;

@@ -1,12 +1,16 @@
-// MATCHED (T2 round 20): OS_EncodeDeliverArg 0x02019b5c. Trick: the shared 16-bit store goes through its own PAIR_BUF read, the 64-bit pair copy and the kind byte share one cached buffer pointer.
 #include "sdk/os/pair_block.h"
 #include "global.h"
 #include "types.h"
 #include "sdk/mi/mi_memory.h"
 #include "sdk/bios/bios_call.h"
 
+// The shared 16-bit store goes through its own PAIR_BUF read; the 64-bit copy and the kind byte share one cached buffer
+// pointer (needed for the match).
+
 #define PAIR_BUF ((PairBufferHeader *)OSi_DeliverArgState.pair)
 
+// Writes the deliver argument, with its CRC, to the start of main RAM and clears the work buffer. Returns 0, or -1 if
+// the argument state is not set up.
 s32 OS_EncodeDeliverArg(void) {
     u8 *shared = (u8 *)0x02ffe010;
 

@@ -6,11 +6,11 @@
 #include "actor/enemy/em19_move.h"
 #include "actor/enemy/waitset.h"
 
-// Actor em19: Em19, em19_normal, em19_damage, em19_init, em19_wait, em19_kyorokyoro, em19_move, em19_move2,
-// em19_kyorokyoro2, em19_sitdown, em19_atafutainit, em19_atafutawait, em19_atafuta.
+// Actor em19: type 2 is an enemy that hides under an object, the other types are that object (bgobj). It peeks out,
+// walks under the object when a player is in line, and panics when the object is broken or it is hurt.
 
-// Em19 (0x0203e05c), plain name in the ROM
-
+// Per-frame update: the enemy (type 2) runs the handler for its condition and keeps the object on top of it; the object
+// runs its own action.
 void Em19(Entity *e) {
     if (e->type == 2) {
         EnemyFunctionHandler(e, em19_stateTable);
@@ -22,10 +22,13 @@ void Em19(Entity *e) {
     em19_mainTable[e->action](e);
 }
 
+// Normal condition: runs the handler of the current action.
 void em19_normal(Entity *e) {
     em19_actionTable[e->action](e);
 }
 
+// Damage handler: being pushed makes it walk; losing health or being stunned breaks the object and starts the panic
+// (action 7). Then the shared knockback.
 void em19_damage(Entity *e) {
     if (e->knockbackDuration != 0 && e->action != 3 && e->action < 7) {
         e->action = 3;
@@ -56,6 +59,7 @@ void em19_damage(Entity *e) {
     GenericKnockback(e, em19_stateTable);
 }
 
+// Takes hitType from em19_poseTable by the object's type and sets a random time before the first peek.
 void em19_init(Entity *e) {
     u8 type;
     u8 health;
@@ -77,6 +81,8 @@ void em19_init(Entity *e) {
 typedef u8 (*Em19DirQuery)(Entity *e, int a);
 typedef u8 (*Em19DirQueryTarget)(Entity *e, int a, Entity *target);
 
+// Hidden. A player in range and in line makes it walk at them; with no player near it now and then peeks out (1 in 32,
+// every 60 frames).
 void em19_wait(Entity *e) {
     if (VARS(Vars_em19, e)->waitTimer != 0) {
         VARS(Vars_em19, e)->waitTimer--;
@@ -104,6 +110,7 @@ void em19_wait(Entity *e) {
     }
 }
 
+// Looks around (kyorokyoro): a target (child) in line makes it walk, else it hides again when the animation ends.
 void em19_kyorokyoro(Entity *e) {
     u8 r;
     UpdateAnimationSingleFrame(e);
@@ -169,6 +176,7 @@ void em19_move(Entity *e) {
     }
 }
 
+// Walks until it is in the middle of a cell on its axis, then stops to look around.
 void em19_move2(Entity *e) {
     ProcessMovement0(e);
     UpdateAnimationSingleFrame(e);
@@ -187,6 +195,7 @@ void em19_move2(Entity *e) {
 // so the original return type is u8 (proposed shared change). Until functions.h is changed these calls go through
 // a function pointer type with the u8 return.
 
+// Looks around after walking: a player in line makes it walk again, else it sits down when the animation ends.
 void em19_kyorokyoro2(Entity *e) {
     u8 r;
     UpdateAnimationSingleFrame(e);
@@ -203,6 +212,7 @@ void em19_kyorokyoro2(Entity *e) {
     bgobj_moveset(e, r);
 }
 
+// Waits for the sitting animation to end, then hides.
 void em19_sitdown(Entity *e) {
     UpdateAnimationSingleFrame(e);
     if (e->frame & 0x80) {
@@ -210,6 +220,7 @@ void em19_sitdown(Entity *e) {
     }
 }
 
+// Starts the panic (atafuta, flurry).
 void em19_atafutainit(Entity *e) {
     e->action = 8;
     e->timer = 0xf;
@@ -219,6 +230,7 @@ void em19_atafutainit(Entity *e) {
     InitAnimationForceUpdate(e, 2);
 }
 
+// Waits 15 frames and until it has landed.
 void em19_atafutawait(Entity *e) {
     if (e->timer != 0) {
         e->timer--;
@@ -230,6 +242,7 @@ void em19_atafutawait(Entity *e) {
     }
 }
 
+// Panic: runs diagonally, bouncing off walls, with a new random direction every 256 frames.
 void em19_atafuta(Entity *e) {
     if (--e->timer == 0) {
         e->direction = (Random() & 0x18) + 4;

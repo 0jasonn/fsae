@@ -5,13 +5,15 @@
 #include "engine/player.h"
 #include "types.h"
 
-// Actor em1c: Em1c, em1c_normal, em1c_damage, em1c_init, em1c_wait, em1c_move, em1c_attackInit, em1c_attack,
-// em1c_attackEnd, charMove, em1c_waitSet.
+// Actor em1c: walks towards a player and attacks with a weapon object of its own (tama 6). It is pulled by magnets
+// (EmMagneMove).
 
+// Per-frame update: runs the handler for the enemy's condition.
 void Em1c(Entity *e) {
     EnemyFunctionHandler(e, em1c_actions);
 }
 
+// Normal condition: the magnet pull (once set up), then the handler of the current action.
 void em1c_normal(Entity *e) {
     if (e->action != 0) {
         EmMagneMove(e, 0x80);
@@ -19,10 +21,12 @@ void em1c_normal(Entity *e) {
     em1c_normalActions[e->action](e);
 }
 
+// Damage handler: only the shared knockback.
 void em1c_damage(Entity *e) {
     GenericKnockback(e, em1c_actions);
 }
 
+// Creates the weapon object and sets up picture and hitbox.
 void em1c_init(Entity *e) {
     Vars_Em1c *vars = VARS(Vars_Em1c, e);
     Entity *tama;
@@ -48,8 +52,8 @@ void em1c_init(Entity *e) {
 extern const u8 em1c_searchRanges[];   // lengths indexed by timer >> 4
 extern const u8 em1c_moveTimes[];   // timers indexed by Random() & 3
 
-// Wait: counts the shared timer and the own timer down. When the timer ends the actor picks a new timer and direction;
-// while it waits it looks for an object to hold (and keeps the shared state updated when the Knife state changes).
+// Stands until timer runs out, then walks towards the player it has noticed, or in a random direction. In single player
+// mode it goes for the controlled player, with a delay of 90 frames after the player switched.
 void em1c_wait(Entity *e) {
     void *app;
 
@@ -99,7 +103,7 @@ void em1c_wait(Entity *e) {
     }
 }
 
-// Move: the actor walks with charMove, and stops at the end of its timer or when a grab is possible (the input bit 0x80).
+// Walks until timer runs out or the way is blocked. When a player is in line and cooldown is over, it starts an attack.
 void em1c_move(Entity *e) {
     void *app;
     u32 input;
@@ -147,7 +151,7 @@ void em1c_move(Entity *e) {
     }
 }
 
-// Attack entry: moves with charMove; once bit 1 of the flags is set it switches to action 4 and the attack animation.
+// Stands until the weapon object sets bit 1 of subtimer, then starts the attack animation.
 void em1c_attackInit(Entity *e) {
     charMove(e, 0);
     if ((e->subtimer & 0x2) == 0) {
@@ -157,8 +161,8 @@ void em1c_attackInit(Entity *e) {
     InitAnimationForceUpdate(e, (u8)(e->animationState + 0x20));
 }
 
-// em1c attack state: runs the attack animation while bit 1 of the flags is set and restarts it when the frame flag 0x20
-// shows up; when bit 7 is set the attack ends (action 5, direction recalculated by charMove).
+// Plays the attack animation while bit 1 of subtimer is set, pausing at frame flag 0x20; bit 7 of subtimer ends the
+// attack.
 void em1c_attack(Entity *e) {
     if (e->subtimer & 0x2) {
         UpdateAnimationSingleFrame(e);
@@ -174,7 +178,7 @@ void em1c_attack(Entity *e) {
     }
 }
 
-// Attack end: moves with charMove; when the flags are clear it goes back to waiting.
+// Waits until subtimer is 0 again, then goes back to waiting, with 120 frames before the next attack.
 void em1c_attackEnd(Entity *e) {
     charMove(e, 0);
     if (e->subtimer == 0) {

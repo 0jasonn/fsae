@@ -2,12 +2,13 @@
 #include "global.h"
 #include "actor/object/ss.h"
 
-// effect_kazan (module effect_kazan), 0x0206df1c .. 0x0206dfe4.
-// Address -> name: 0x0206df1c effect_kazan
+// Stage select effect kazan (module effect_kazan; kazan = volcano): palette animation of the background.
 
 // Offsets of the palette block inside the resource, indexed by subtimer, kazanPalOffsetTable
 extern const u16 kazanPalOffsetTable[];
 
+// Loads the next of 6 palettes into palette slot 0xf every 12 frames. Once the stage select cursor leaves type2, puts
+// the normal palette back and removes itself.
 void effect_kazan(Entity *e) {
     u8 timer;
 

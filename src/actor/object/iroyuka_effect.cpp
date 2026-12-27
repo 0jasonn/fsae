@@ -3,9 +3,9 @@
 #include "actor/object/set38.h"
 #include "engine/player.h"
 
-// IroyukaEffectSet, 0x0206bbf4 (unmangled in the original, so C linkage).
-// Places the effect object made by GetSetWork(0x39) at the cell packed in PlayerData.floorCell of the slot for e->type.
+// Effect of the colour floor (iroyuka). The function has C linkage, its name was not mangled in the original.
 
+// Creates set object 0x39 on the cell the player of slot e->type stands on (floorCell), on the layer of e.
 extern "C" void IroyukaEffectSet(Entity *e) {
     Entity *effect;
     s32 cell;

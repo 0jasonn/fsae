@@ -5,8 +5,7 @@
 #include "actor/enemy/em17_3.h"
 #include "engine/player.h"
 
-// Actor em17: Em17, em17_normal, em17_damage, em17_buttobi, em17_init, em17_move, em17_lift, em17_lift_init,
-// em17_nop, em17_lift_throw, em17_lift_end, em17_batabata, em17_jump, em17_fall, em17_ball, em17_standup, buruburu.
+// Actor em17: runs away from players; when hit it hops and becomes a ball that can be picked up and thrown.
 
 // Entry of the actor: runs the state handler for the current action.
 void Em17(Entity *e) {
@@ -18,8 +17,8 @@ void em17_normal(Entity *e) {
     em17_actionTable[e->action](e);
 }
 
-// Knockback: a hit on a lifted object starts the lift-throw (action 4, hitType 0x26) and plays sound 0x238, a hit
-// with hitType 0x26 gives invincibility and plays sound 0x60, a hit with hitType 7 plays sound 4.
+// Damage handler. A weapon hit (contact kind 0x84 or more) on the walking enemy (hitType 0x25) makes it hop (action 4)
+// into the ball form (hitType 0x26); a ball is pushed by further hits, except kind 0x80. Then the shared knockback.
 void em17_damage(Entity *e) {
     if (e->contactFlags != 0x93) {
         if (e->hitType == 0x25 && e->contactFlags >= 0x84) {
@@ -58,8 +57,7 @@ typedef struct Vars_em17_2 {
 
 #define V2(e) VARS(Vars_em17_2, e)
 
-// Runs func_02084788, then while the actor is in pose 0x26 (lifted) its base direction goes through the wall check
-// ReflectDirection as the direction and is stored back into the base direction.
+// Knockback: in the ball form (hitType 0x26) the knockback direction bounces off walls.
 void em17_buttobi(Entity *e) {
     func_02084788(e);
     if (e->hitType != 0x26) {
@@ -70,7 +68,7 @@ void em17_buttobi(Entity *e) {
     e->knockbackDirection = e->direction;
 }
 
-// Init: sprite priority, the status flags, the hitbox, timer 1, action 1 and animation 0.
+// Sets up picture and hitbox and starts walking.
 void em17_init(Entity *e) {
     e->action = 1;
     e->timer = 1;
@@ -83,10 +81,8 @@ void em17_init(Entity *e) {
     InitAnimationForceUpdate(e, 0);
 }
 
-// Move: when FindTargetInRange returns an entity (not NULL), it becomes the new target and the old target becomes the
-// child; carryFlag is set and carryTimer is 4. While carrying, the direction faces the target (averaged with the child
-// when there is one) and the carry is dropped when carryTimer runs out. Without a carry it picks a random direction
-// every 0x1e frames.
+// Walking: while a player is in range it runs away, from the last two players seen (the flag named carryFlag, which
+// lasts 4 frames after the last sighting). Otherwise it takes a new diagonal direction every 30 frames.
 void em17_move(Entity *e) {
     Entity *child;
 
@@ -189,8 +185,8 @@ void em17_lift_end(Entity *e) {
 // Wall mask per direction group (direction >> 3), tested against the wall flags.
 extern const u16 em17_wallMaskTable[];
 
-// Batabata: a wall hit while the actor is in the air takes it to the lift pose, otherwise it falls with gravity (the
-// fall stops at zero height, then the actor is walking again on the ground with its normal hitbox).
+// Flight after a throw (batabata, flapping): sinks slowly. On hitting a wall it becomes a ball and falls with gravity;
+// on the ground it walks again with its normal hitbox.
 void em17_batabata(Entity *e) {
     ProcessMovement2(e);
     UpdateAnimationSingleFrame(e);
@@ -236,7 +232,8 @@ void em17_jump(Entity *e) {
     }
 }
 
-// The two arms are written out in full: the compiler merges their identical tails.
+// Falls and bounces; once at rest it is a ball for 600 frames. The two arms of the switch are written out in full: the
+// compiler merges their identical tails.
 void em17_fall(Entity *e) {
     switch (GravityUpdate(e, 0x1800)) {
     case 0:
@@ -262,6 +259,7 @@ void em17_fall(Entity *e) {
     InitAnimationForceUpdate(e, 3);
 }
 
+// Ball on the ground: shakes (buruburu) and can be picked up.
 void em17_ball(Entity *e) {
     UpdateAnimationSingleFrame(e);
     if (buruburu(e) != 0) {
@@ -269,6 +267,7 @@ void em17_ball(Entity *e) {
     }
 }
 
+// Waits for the standing up animation to end, then walks again.
 void em17_standup(Entity *e) {
     UpdateAnimationSingleFrame(e);
     if (e->frame & 0x80) {

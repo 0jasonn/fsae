@@ -2,10 +2,6 @@
 #include "global.h"
 #include "actor/object/set53_move2.h"
 
-// set53_move2 (0x020709fc): the boat seat waiting for its riders. It follows the hull while the hull drifts (action 1);
-// a rider that boards walks into his seat, a rider facing the wrong way is thrown off, and when both riders are
-// seated the hull starts rowing (action 4) and the seat moves to its rowing state.
-
 // Drops the player's hold on the boat (its hull when type2 is set, the seat otherwise)
 static inline void set53_releaseHold(Entity *e, Entity *rider) {
     if ((e->type2 != 0 && playerWork[rider->type].holdObject == e->parent) ||
@@ -14,6 +10,9 @@ static inline void set53_releaseHold(Entity *e, Entity *rider) {
     }
 }
 
+// set53_move2 (0x020709fc): the boat seat waiting for its riders. It follows the hull while the hull drifts (action 1);
+// a rider that boards walks into his seat, a rider facing the wrong way is thrown off, and when both riders are seated
+// the hull starts rowing (action 4) and the seat moves to its rowing state.
 void set53_move2(Entity *e) {
     Vars_Set53 *v = VARS(Vars_Set53, e);
     Entity *hull = e->parent;

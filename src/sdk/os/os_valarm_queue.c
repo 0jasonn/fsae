@@ -5,6 +5,7 @@
 #include "sdk/os/os_irq_state.h"
 #include "sdk/gx/gx.h"
 
+// Sets up the empty V-count alarm queue once.
 void OS_InitVAlarm(void) {
     if (OSi_VAlarmQueue.initialised != 0) {
         return;
@@ -17,6 +18,7 @@ void OS_InitVAlarm(void) {
     OSi_VAlarmQueue.lastVCount = 0;
 }
 
+// Puts alarm into the queue in order of frame and line, and sets up the interrupt if it is now first.
 void OSi_InsertVAlarm(OsVAlarm *alarm) {
     OsVAlarm *next;
     OsVAlarm *prev;
@@ -39,6 +41,7 @@ void OSi_InsertVAlarm(OsVAlarm *alarm) {
     OSi_AppendVAlarm(alarm);
 }
 
+// Puts alarm at the end of the queue.
 void OSi_AppendVAlarm(OsVAlarm *alarm) {
     OsVAlarm *tail;
 
@@ -54,6 +57,7 @@ void OSi_AppendVAlarm(OsVAlarm *alarm) {
     OSi_SetNextVAlarm(alarm);
 }
 
+// Takes alarm out of the queue.
 void OSi_DetachVAlarm(OsVAlarm *alarm) {
     OsVAlarm *prev;
     OsVAlarm *next;

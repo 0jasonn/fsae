@@ -6,11 +6,9 @@
 #include "engine/effect_state.h"
 #include "engine/language.h"
 
-// Set02 actor (module set02). Address -> name:
-//   0x0205a090 Set02 (original name)
-//   0x0205a0d0 set02_init
-//   0x0205a1b0 set02_move (original name)
+// Set object 2 (module set02): decoration sprites of menu screens; types 0x17 and up are the connect screen sprites.
 
+// Runs the connect screen sprite for types 0x17 and up, else the handler of the current action.
 void Set02(Entity *e) {
     if (e->type >= 0x17) {
         set02_typeActions[e->type - 0x17](e);
@@ -46,6 +44,8 @@ void set02_init(Entity *e) {
 
 extern const s8 set02_bobOffsets[]; // vertical bob table, indexed by timer & 0xf
 
+// Moves by type: 0, 1 and 22 stay on their background and go on restoreFlag; 2 to 7 drift right and wrap around; 8 and
+// 9 fly across bobbing, now and then play animation 0x15 and disappear.
 void set02_move(Entity *e) {
     switch (e->type) {
     case 0:

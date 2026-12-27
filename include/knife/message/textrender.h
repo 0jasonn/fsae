@@ -8,7 +8,7 @@
 #include "knife/message/knife_canvas.h"
 #include "knife/message/tcl_layout.h"
 
-// Text render state (Knife::Message::TextRender). Only the fields the functions matched so far use are named.
+// Text render state (Knife::Message::TextRender). Only the fields the functions use are named.
 typedef struct KnifeTextRender {
     u8 unk_00[4];
     NNSG2dCharCanvas canvas; // 0x04: the text canvas

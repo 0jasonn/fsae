@@ -6,6 +6,8 @@
 #include "sdk/os/pair_restore_api.h"
 #include "sdk/os/pair_get_api.h"
 
+// Reads the previous program's title ID from the deliver argument. If the title list does not hold it or its code
+// starts with '0' to '4', forgets it and writes a clean argument; else marks the argument invalid.
 void OSi_InitPrevTitleId(void) {
     u8 buffer[0x300];
     s32 gameCodeFirst;

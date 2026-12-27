@@ -143,6 +143,7 @@ L_applySigns:
     bx lr
 }
 
+// Unsigned 32-bit division of the compiler runtime: returns the quotient and leaves the remainder in r1.
 asm u32 _u32_div_f(u32 a, u32 b) {
     nofralloc
     cmp r1, #0x0

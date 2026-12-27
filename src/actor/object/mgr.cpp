@@ -2,11 +2,7 @@
 #include "global.h"
 #include "actor/object/object_handlers.h"
 
-// Manager set helpers (module mgr). Address -> name:
-//   0x020610b8 getDebu (original name)
-//   0x02061114 getMgrInfo (original name)
-//   0x02061194 mgrMove (original name)
-//   0x02061260 getRandomType (original name)
+// Enemy spawn scripts of the manager objects (module mgr). All spawn enemy 0x31.
 
 typedef struct Vars_Mgr {
     /* 00 */ u8 unk_00[0x70];
@@ -25,6 +21,7 @@ extern const u16 *mgr_spawnLists[]; // per-command entry lists, 4 u16 each, term
 void mgrMove(Entity *e);
 u8 getRandomType(void);
 
+// Creates one enemy 0x31 of a random type at a random point of mgr_debuPositions.
 void getDebu(Entity *e) {
     Entity *enemy;
     u8 index;
@@ -41,6 +38,8 @@ void getDebu(Entity *e) {
     enemy->layer = 0x4000;
 }
 
+// Picks a spawn script and runs its first command: one of seven at random; for objId other than 0x72, every fourth time
+// script 7.
 void getMgrInfo(Entity *e) {
     u32 index;
 
@@ -59,6 +58,8 @@ void getMgrInfo(Entity *e) {
     mgrMove(e);
 }
 
+// Runs one command of the spawn script after waitTimer: bit 15 means wait that many frames, else the number of a list
+// of enemies to create; 0xffff ends the script.
 void mgrMove(Entity *e) {
     const u16 *cmd;
     const u16 *list;
@@ -96,6 +97,7 @@ void mgrMove(Entity *e) {
     VARS(Vars_Mgr, e)->statePtr = cmd + 1;
 }
 
+// Returns a random enemy type from the 16 entries of mgr_randomTypes.
 u8 getRandomType(void) {
     return mgr_randomTypes[Random() & 0xf];
 }

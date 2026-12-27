@@ -67,6 +67,7 @@ void TP_RequestAutoSamplingStopAsync(void) {
     OS_RestoreInterrupts(savedIrq);
 }
 
+// Returns the index of the newest sample in the auto sampling buffer.
 u32 TP_GetLatestIndexInAuto(void) {
     return tpState.latestIndex;
 }

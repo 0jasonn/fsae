@@ -2,19 +2,17 @@
 #include "global.h"
 #include "actor/object/ss.h"
 
-// effect_rock.cpp: 0x0206e5fc .. 0x0206e87c, 3 functions. Address -> name:
-//   0x0206e5fc effect_rock, 0x0206e618 effect_rock_init, 0x0206e688 effect_rock_move
-
-// effect_rock family (module effect_rock), 0x0206e5fc .. 0x0206e618 (dispatcher) and 0x0206e618 .. 0x0206e688 (init).
-// Address -> name: 0x0206e5fc effect_rock, 0x0206e618 effect_rock_init, 0x0206e688 effect_rock_move
+// Falling rock effect (module effect_rock).
 
 // Action table of effect_rock, effectRockTable
 extern const EntityFunc effectRockTable[];
 
+// Runs the handler of the current action.
 void effect_rock(Entity *e) {
     effectRockTable[e->action](e);
 }
 
+// Places the rock and starts animation type; the frame counter of type2 starts 10 frames below 0.
 void effect_rock_init(Entity *e) {
     u8 action = e->action;
 
@@ -32,9 +30,8 @@ void effect_rock_init(Entity *e) {
     InitAnimationForceUpdate(e, e->type);
 }
 
-// effect_rock_move (0x0206e688), original name effect_rock_move(OBJ_WORK_*). Module effect_rock.
-// effectPhaseTable[type2] counts the frames of the rock, the position of the object follows it.
-
+// Types 0 to 3 fall on their own curve, computed from the frame counter effectPhaseTable[type2], and are removed after
+// 15 or 20 frames; type 7 is not drawn and only waits 0x5a frames.
 void effect_rock_move(Entity *e) {
     s32 phase;
 

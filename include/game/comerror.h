@@ -13,7 +13,7 @@ extern u8 comErrorMsgScreen[];
 #include "engine/effect_state.h"
 #include "engine/palette_buff.h"
 
-// Declared where functions.h has no prototype yet (plain symbols, extern "C")
+// Plain symbols, extern "C"
 extern "C" {
 void comerror_init(void);  // 0x02028c44
 void comerror_move(void);  // 0x02028e70

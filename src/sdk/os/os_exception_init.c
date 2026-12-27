@@ -7,6 +7,7 @@ void OS_SetProtectionRegionEx(u32 region, u32 address, u32 size) {
     OS_SetProtectionRegionParam(region, size | (address & mask) | 1);
 }
 
+// Installs OSi_ExceptionHandler as the exception vector, unless a handler in 0x02600000 to 0x02800000 is already there.
 void OS_InitException(void) {
     u32 valid = 0;
     u32 handler = *(u32 *)0x2fffd9c;

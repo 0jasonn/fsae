@@ -1,5 +1,3 @@
-// MATCHED (T2 round 20): OS_InitThread 0x02017714 (symbols.txt name OS_InitThread, reviewer renames to OS_InitThread; the symbol is extern "C"). Trick: the stack bottom is computed with an if/else so the subtraction of SDK_SYS_STACKSIZE happens right after the select.
-// Header: OSi_CurrentThread declared in sdk/os/os_thread.h.
 #include "sdk/os/os_thread.h"
 #include "sdk/os/os_arena.h"
 #include "sdk/os/os_interrupts.h"
@@ -8,6 +6,11 @@
 #include "sdk/os/os_irq_state.h"
 #include "sdk/os/os_init.h"
 
+// The stack bottom of the launcher thread is computed with if/else so the subtraction of SDK_SYS_STACKSIZE comes right
+// after the select (needed for the match).
+
+// Sets up the thread system once: the running code becomes the launcher thread (priority 16) and the idle thread is
+// created.
 void OS_InitThread(void) {
     s32 sysStackSize;
     u32 irqStackTop;

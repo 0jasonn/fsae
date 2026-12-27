@@ -4,12 +4,8 @@
 #include "global.h"
 #include "engine/entity.h"
 
-// Set55 actor (module set55). Address -> name:
-//   0x02071f4c Set55 (provisional name; dispatch by e->action, table depends on e->type)
-//   0x02071f88 set55_init (original name)
-//   0x020720a0 set55_movei (original name)
-//   0x02072280 set55_movef (original name)
-//   0x02072554 Set55_Create (C++ name in symbols.txt; stores the Set55 entity of a player)
+// Actor set55: a lasting effect on the player entity in child, passed on to players it touches. Type 0 belongs to
+// player status bit 0x800, other types to bit 0x400. The file also holds Set55_Create.
 
 typedef struct Vars_Set55 {
     /* 00 */ u8 unk_00[0x64];
@@ -25,6 +21,7 @@ extern const s8 set55_xOffsets[]; // indexed by animationState >> 1
 
 void set55_movef(Entity *e);
 
+// Runs the handler of the current action; type 0 and the other types have their own tables. (Provisional name.)
 void Set55(Entity *e) {
     if (e->type != 0) {
         set55_actionsTypeN[e->action](e);
@@ -33,6 +30,8 @@ void Set55(Entity *e) {
     }
 }
 
+// Takes over the collision settings of the player. Type 0 copies the player's position (and in wireless play takes the
+// camera for the local player); other types start a 480-frame effect.
 void set55_init(Entity *e) {
     Entity *child;
 
@@ -64,6 +63,8 @@ void set55_init(Entity *e) {
     }
 }
 
+// Type 0: while the player has status bit 0x800, passes it on to a player it touches, and ends on some contacts. When
+// it ends it gives the camera back to the player and removes itself.
 void set55_movei(Entity *e) {
     Entity *child;
     u8 playerIndex;
@@ -125,6 +126,8 @@ void set55_movei(Entity *e) {
     PutObjWork(e);
 }
 
+// Stays beside the player and takes health every 120 frames (not with type bit 7). Ends after 480 frames, after 30
+// frames with keys pressed, on some contacts or when status bit 0x400 is gone; touching another player passes it on.
 void set55_movef(Entity *e) {
     u8 type;
     Entity *child;
@@ -201,6 +204,7 @@ void set55_movef(Entity *e) {
     }
 }
 
+// Creates the set actor 0x56 for player a, with that player's palette and tiles, and makes it the entity of the player.
 Entity *Set55_Create(s32 a) {
     Entity *set;
 

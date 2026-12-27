@@ -3,9 +3,10 @@
 #include "global.h"
 #include "types.h"
 
-// Actor em13: Em13, em13_normal, em13_damage, em13_stop, em13_init, em13_getnextpos, em13_search, em13_appear,
-// em13_move, em13_attack, em13_vanish, em13_wait, em13_getpos, WizWarpVanish, WizWarpAppear, WizVanishInit, nextMove.
+// Actor em13, a wizzrobe: warps to a spot, waits for a player in range, appears, shoots and warps away again. The warp
+// helpers (WizWarp*) are shared with em14 and em15.
 
+// Per-frame update: clears unk_6b when entryFlag is 1, then runs the handler for the enemy's condition.
 void Em13(Entity *e) {
     if (V(e)->entryFlag == 1) {
         e->unk_6b = 0;
@@ -13,14 +14,17 @@ void Em13(Entity *e) {
     EnemyFunctionHandler(e, em13_stateTable);
 }
 
+// Normal condition: runs the handler of the current action.
 void em13_normal(Entity *e) {
     em13_actionTable[e->action](e);
 }
 
+// Damage handler: only the shared knockback.
 void em13_damage(Entity *e) {
     GenericKnockback(e, em13_stateTable);
 }
 
+// Stun handler: runs the shared stun code and puts the height back to 2 when the stun is over.
 void em13_stop(Entity *e) {
     func_02084f54(e);
     if (e->confusedTime == 0) {
@@ -49,6 +53,7 @@ void em13_init(Entity *e) {
     nextMove(e);
 }
 
+// Once em13_getpos has found a spot, moves there (still hidden) and starts to watch for players.
 void em13_getnextpos(Entity *e) {
     if (!em13_getpos(e)) {
         return;
@@ -60,6 +65,7 @@ void em13_getnextpos(Entity *e) {
     ResolveCollisionLayer(e);
 }
 
+// Waits up to 17 frames for a player in range and turns to them to appear; if none comes, looks for another spot.
 void em13_search(Entity *e) {
     e->timer--;
     if (e->timer != 0) {
@@ -80,6 +86,7 @@ void em13_search(Entity *e) {
     }
 }
 
+// Warp-in effect, then it can be hit and gets ready to shoot.
 void em13_appear(Entity *e) {
     WizWarpAppear(e);
     if (e->timer != 0) {
@@ -90,6 +97,7 @@ void em13_appear(Entity *e) {
     e->statusFlags |= 0x80;
 }
 
+// After 16 frames shoots (tama 5 of its own type), retrying while no object is free.
 void em13_move(Entity *e) {
     if (--e->timer != 0) {
         return;
@@ -108,6 +116,7 @@ void em13_move(Entity *e) {
     InitAnimationForceUpdate(e, (e->animationState + 4) & 0xff);
 }
 
+// Waits 60 frames after the shot, then starts to warp away.
 void em13_attack(Entity *e) {
     UpdateAnimationSingleFrame(e);
     if (--e->timer != 0) {
@@ -117,6 +126,7 @@ void em13_attack(Entity *e) {
     WizVanishInit(e);
 }
 
+// Warp-out effect, then stays hidden for waitFrames.
 void em13_vanish(Entity *e) {
     WizWarpVanish(e);
     if (e->timer != 0) {
@@ -127,6 +137,7 @@ void em13_vanish(Entity *e) {
     e->spriteSettings.draw = 0;
 }
 
+// Waits while hidden, then chooses the next move.
 void em13_wait(Entity *e) {
     V(e)->waitTimer--;
     if (V(e)->waitTimer != 0) {
@@ -180,6 +191,7 @@ falseret:
     return FALSE;
 }
 
+// One step of the warp-out: shakes the position sideways or up and down, by facing, around the warp spot.
 void WizWarpVanish(Entity *e) {
     u8 timer = --e->timer;
     if (e->animationState & 1) {
@@ -189,6 +201,7 @@ void WizWarpVanish(Entity *e) {
     }
 }
 
+// One step of the warp-in: shows the picture and shakes less and less; at timer 0 it stands at the warp spot.
 void WizWarpAppear(Entity *e) {
     u8 timer = --e->timer;
     if (timer != 0) {
@@ -204,6 +217,7 @@ void WizWarpAppear(Entity *e) {
     }
 }
 
+// Starts a 16 frame warp-out: switches hits off, remembers the position and plays the warp sound.
 void WizVanishInit(Entity *e) {
     e->timer = 0x10;
     e->statusFlags &= 0x7f;
@@ -212,6 +226,7 @@ void WizVanishInit(Entity *e) {
     EnqueueSFX(0x5c);
 }
 
+// Starts the next warp. A wizzrobe without a fixed area (placed at the map origin) moves to a random player first.
 void nextMove(Entity *e) {
     if (V(e)->subX == 0 && V(e)->subY == 0) {
         Entity *target = playerWork[Random() % gameState.playerCount].entity;

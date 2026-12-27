@@ -2,19 +2,16 @@
 #include "global.h"
 #include "actor/object/object_handlers.h"
 
-// Set6b actor (module set6b). Address -> name:
-//   0x0206127c Set6b (provisional: dispatches e->action through set6b_actions)
-//   0x02061298 set6b_init
-//   0x02061330 set6b_wait
-//   0x020613b4 set6b_move
-//   0x0206140c set6b_tidimu (original name)
+// Actor set6b: a large picture that grows in, stays for a while and shrinks away.
 
 extern s16 scrollArgs[3];
 
+// Runs the handler of the current action. (Provisional name.)
 void Set6b(Entity *e) {
     set6b_actions[e->action](e);
 }
 
+// Starts the picture at half size (affine scale 0x200); type 0 starts its special animation and sound.
 void set6b_init(Entity *e) {
     u8 action;
 
@@ -59,6 +56,7 @@ void set6b_wait(Entity *e) {
     }
 }
 
+// Animates; when the wait ends, hides the cockpit, plays a sound and goes on.
 void set6b_move(Entity *e) {
     if (e->timer != 0) {
         e->timer--;
@@ -74,6 +72,7 @@ void set6b_move(Entity *e) {
     }
 }
 
+// Shrinks the picture again (tidimu: to shrink), then frees its affine slot and removes it.
 void set6b_tidimu(Entity *e) {
     int next;
 

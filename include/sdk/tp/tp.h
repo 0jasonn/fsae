@@ -69,7 +69,6 @@ void TPi_TpCallback(u32 tag, u32 data, s32 err); // PXI receive callback install
 s32 TP_CalcCalibrateParam(TpCalibrateParam *calibrate, u16 x1, u16 y1, u16 dx1, u16 dy1, u16 x2, u16 y2, u16 dx2,
                           u16 dy2);
 
-// Not decompiled yet.
 void TP_RequestAutoSamplingStartAsync(u32 vCount, u32 frequency, TpSample *buffer, u32 bufferSize);
 #ifdef __cplusplus
 }

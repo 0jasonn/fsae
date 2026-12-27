@@ -1,8 +1,9 @@
 # Header moves (2026-11-20)
 
-The restructure moved and folded headers (commits 22339f0, b945c3a, b654b13). Use this to fix includes in
-work-in-progress drafts. Moved headers keep their contents; deleted grab-bag headers had their declarations moved to the
-header of the module that defines each function (or include/engine/functions.h for undecompiled code).
+A record of the restructure (commits 22339f0, b945c3a, b654b13), for fixing the includes of drafts that are older than it. Moved
+headers kept their contents; the declarations of deleted grab-bag headers went to the header of the module that defines each function
+(or `include/engine/functions.h`). Some of the headers in the "new" column have been joined or renamed since: when one is
+missing, search `include/` for the name you need.
 
 ## Moved
 

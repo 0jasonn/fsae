@@ -5,6 +5,8 @@
 #include "actor/object/itemget_actions.h"
 #include "engine/map_state.h"
 
+// Waits for an arrow flying up to hit it (contactFlags 0x95), then sets its area flag bit, rewrites the 2x2 cells under
+// it and removes itself.
 void itemget_type0_move(Entity *e) {
     int cell;
     int id;

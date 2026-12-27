@@ -3,7 +3,7 @@
 
 #include "engine/entity.h"
 
-// Used by the set object files; candidates for engine/functions.h.
+// Used by the set object files.
 void ScrPosSet(unsigned short x, unsigned short y); // original: ScrPosSet(unsigned short, unsigned short)
 
 #endif

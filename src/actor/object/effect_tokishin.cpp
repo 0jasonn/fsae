@@ -4,20 +4,17 @@
 #include "actor/object/effect_init.h"
 #include "actor/object/set46.h"
 
-// effect_tokishin.cpp: 0x0206e2c8 .. 0x0206e3d0, 3 functions. Address -> name:
-//   0x0206e2c8 effect_tokishin, 0x0206e2e4 effect_tokishin_init, 0x0206e34c effect_tokishin_move
-
-// effect_tokishin family (module effect_tokishin), 0x0206e2c8 .. 0x0206e2e4 (dispatcher only).
-// Address -> name: 0x0206e2c8 effect_tokishin, 0x0206e2e4 effect_tokishin_init, 0x0206e34c effect_tokishin_move
+// Stage select effect tokishin (module effect_tokishin).
 
 // Action table of effect_tokishin, effectTokishinTable
 extern const EntityFunc effectTokishinTable[];
 
+// Runs the handler of the current action.
 void effect_tokishin(Entity *e) {
     effectTokishinTable[e->action](e);
 }
 
-// 0x0206e2e4 (original name). Initialises the tokishin (sword beam) effect.
+// Sets up the effect: start delay of 8 frames, position and animation by type (type 0xa is drawn at priority 2).
 void effect_tokishin_init(Entity *e) {
     u8 action = e->action;
 
@@ -33,9 +30,7 @@ void effect_tokishin_init(Entity *e) {
     InitAnimationForceUpdate(e, e->type);
 }
 
-// effect_tokishin_move of the effect_tokishin module, 0x0206e34c .. 0x0206e3d0.
-// Address -> name: 0x0206e34c effect_tokishin_move
-
+// Appears after the start delay and animates; removed once the stage select cursor leaves type2.
 void effect_tokishin_move(Entity *e) {
     e->spriteIndex = 0xb0;
     e->spriteSettings.basePalette = 6;

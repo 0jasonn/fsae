@@ -14,6 +14,7 @@ asm void OS_Halt(void) {
     bx lr
 }
 
+// Clears an event: no flags set and no waiting threads.
 void OS_InitEvent(OsEvent *event) {
     event->queue.head = event->queue.tail = NULL;
     event->flags = 0;
@@ -51,6 +52,7 @@ u32 OS_WaitEventEx(OsEvent *event, u32 pattern, u32 mode, u32 clearBits) {
     return result;
 }
 
+// Sets flags in the event and wakes the threads waiting on it.
 void OS_SignalEvent(OsEvent *event, u32 flags) {
     u32 state = OS_DisableInterrupts();
     if (flags != 0) {
@@ -60,6 +62,7 @@ void OS_SignalEvent(OsEvent *event, u32 flags) {
     OS_RestoreInterrupts(state);
 }
 
+// Clears flags in the event.
 void OS_ClearEvent(OsEvent *event, u32 flags) {
     u32 state = OS_DisableInterrupts();
     event->flags &= ~flags;

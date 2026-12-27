@@ -2,19 +2,15 @@
 #include "global.h"
 #include "actor/object/set66.h"
 
-// Set68 actor (module set68). Address -> name:
-//   0x02075610 Set68 (provisional name; dispatches on e->type)
-//   0x0207562c set68_type0 (original name)
-//   0x020756d8 set68_type1 (original name; dispatches on e->action)
-//   0x020756f4 type01_init (original name)
-//   0x0207573c type01_up (original name)
-//   0x0207578c type01_wait (original name)
-//   0x020757fc type01_center (original name)
+// Actor set68: small effects of the set69 scene, driven by the bits of area mask 0. Type 0 plays an animation; type 1
+// (type01_*) rises and gathers at the middle.
 
+// Runs the handler of the actor's type. (Provisional name.)
 void Set68(Entity *e) {
     set68_typeActions[e->type](e);
 }
 
+// Plays animation 1, with a sound on every second marked frame, until bit 0 of area mask 0 is set.
 void set68_type0(Entity *e) {
     if (e->action == 0) {
         e->action = 1;
@@ -37,10 +33,12 @@ void set68_type0(Entity *e) {
     }
 }
 
+// Runs the handler of the current action.
 void set68_type1(Entity *e) {
     set68_type1Actions[e->action](e);
 }
 
+// Starts animation 3 with speed 0x280.
 void type01_init(Entity *e) {
     e->action = 1;
     e->subtimer = e->type2;
@@ -50,6 +48,7 @@ void type01_init(Entity *e) {
     InitAnimationForceUpdate(e, 3);
 }
 
+// Once bit 1 of area mask 0 is set, moves to y 0x104 and waits 30 frames.
 void type01_up(Entity *e) {
     UpdateAnimationSingleFrame(e);
     if (!(em12_typeMasks[0] & 2)) {
@@ -64,6 +63,7 @@ void type01_up(Entity *e) {
     e->timer = 0x1e;
 }
 
+// After the wait, sets area mask 0 to 4 and heads for x 0x1f8, faster the farther away it is.
 void type01_wait(Entity *e) {
     s16 x;
 
@@ -84,6 +84,7 @@ void type01_wait(Entity *e) {
     }
 }
 
+// Moves until bit 3 of area mask 0 is set, then removes itself.
 void type01_center(Entity *e) {
     UpdateAnimationSingleFrame(e);
     if (e->speed != 0) {

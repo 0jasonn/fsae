@@ -6,9 +6,10 @@
 #include "knife/message/knife_message.h"
 #include "types.h"
 
-// Actor em26: Em26, em26_normal, em26_damage, em26_die, em26_init, em26_wait, em26_move, em26_div, jumpInit,
-// BubbleReset, childInit.
+// Actor em26 (bubble): waits unseen in an area box, hops after a player for a while, and splits into two em27 when
+// hurt. A new one comes back later.
 
+// Per-frame update: runs the handler for the enemy's condition, or func_02084ab8 when func_020849c8 returns an object.
 void Em26(Entity *e) {
     func_02084700(e);
     Entity *partner = func_020849c8(e);
@@ -22,10 +23,12 @@ void Em26(Entity *e) {
     em26_mainTable[GetNextFunction(e)](e);
 }
 
+// Normal condition: runs the handler of the current action.
 void em26_normal(Entity *e) {
     em26_normalTable[e->action](e);
 }
 
+// Damage handler: unless health is 0 or still 0xc, the enemy splits (action 3); then the shared knockback.
 void em26_damage(Entity *e) {
     if (e->health != 0 && e->health != 0xc) {
         e->action = 3;
@@ -34,6 +37,7 @@ void em26_damage(Entity *e) {
     GenericKnockback(e, em26_mainTable);
 }
 
+// Schedules the respawn and dies.
 void em26_die(Entity *e) {
     if (GetEnemyWork(0x26) != NULL) {
         BubbleReset(e);
@@ -64,8 +68,8 @@ void em26_init(Entity *e) {
     InitAnimationForceUpdate(e, 0);
 }
 
-// em26_wait (0x020409b0): counts the reset timer down; then, once a player (picked by the frame counter in a
-// wireless game) with a live health stands inside the area box on the same layer, the bubble catches it.
+// Counts the respawn delay down, then waits for a live player inside the area box on the same layer (by turns in a
+// wireless game), appears with an effect and hops at them.
 void em26_wait(Entity *e) {
     Entity *target;
     if (V(e)->resetTimer != 0) {
@@ -102,6 +106,7 @@ void em26_wait(Entity *e) {
     }
 }
 
+// Hops after the player for up to 900 frames, then vanishes in smoke and schedules its return.
 void em26_move(Entity *e) {
     V(e)->lifeTimer--;
     if (V(e)->lifeTimer == 0) {
@@ -117,6 +122,7 @@ void em26_move(Entity *e) {
     }
 }
 
+// Splits into two halves (em27) that fly apart, and removes itself.
 void em26_div(Entity *e) {
     Entity *leftPart = GetObjWork();
     if (leftPart == NULL) {
@@ -187,6 +193,7 @@ void jumpInit(Entity *e) {
     EnqueueSFX(0x31);
 }
 
+// Creates a new em26 at the home position that waits 600 frames before it can appear.
 void BubbleReset(Entity *e) {
     Entity *bubble = GetEnemyWork(0x26);
     if (bubble == NULL) {
@@ -203,7 +210,7 @@ void BubbleReset(Entity *e) {
     ResolveCollisionLayer(bubble);
 }
 
-// childInit (0x02040d60): sets up the second bubble part and registers it.
+// Sets up one of the two halves (objId 0x27) from the parent and registers it.
 void childInit(Entity *parent, Entity *child) {
     child->objKind = 3;
     child->objId = 0x27;

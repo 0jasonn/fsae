@@ -6,10 +6,12 @@
 
 // Set0b actor (module set0b): the item that the other set actors show and give. The Set0c dispatcher is at the end.
 
+// Set object 0x0b: runs the handler of the current action.
 void set0b_dispatch(Entity *e) {
     set0b_actions[e->action](e);
 }
 
+// First action: calls set00itemSet.
 void set00itemSetEntry(Entity *e) {
     set00itemSet(e);
 }
@@ -35,6 +37,7 @@ void set00itemSet(Entity *e) {
     e->timer = 0x24;
 }
 
+// Waits, then shows the item.
 void set0b_wait(Entity *e) {
     e->timer--;
     if (e->timer != 0) {
@@ -45,10 +48,12 @@ void set0b_wait(Entity *e) {
     e->action++;
 }
 
+// Gives the item to the player that got it (contactedEntity).
 void set0b_itemAdd(Entity *e) {
     SetItemAdd(e, e->contactedEntity);
 }
 
+// Rises for 0x20 frames, then jumps above the player, gives the item and holds it for 0x3c frames.
 void set0b_move(Entity *e) {
     if ((frameCounter.frame & 1) != 0) {
         e->z.HALF.HI--;
@@ -67,6 +72,7 @@ void set0b_move(Entity *e) {
     e->action++;
 }
 
+// Keeps the item above the player until the timer runs out, then removes it.
 void set0b_lift(Entity *e) {
     e->timer--;
     if (e->timer != 0) {
@@ -75,6 +81,7 @@ void set0b_lift(Entity *e) {
     PutObjWork(e);
 }
 
+// Set object 0x0c (set0c.cpp): runs the handler of the current action.
 void Set0c(Entity *e) {
     set0c_actions[e->action](e);
 }

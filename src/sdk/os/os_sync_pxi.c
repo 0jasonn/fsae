@@ -9,6 +9,8 @@ void OSi_SendToPxi(u32 command) {
     }
 }
 
+// Start-up handshake between the two processors through work: role 0 sends a counter until the other side is done, role
+// 1 echoes it until enough has been received.
 void OSi_SyncWithOtherProc(u32 role, OsSyncWork *work) {
     u32 count;
     u32 sum;

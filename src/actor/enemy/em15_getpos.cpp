@@ -9,8 +9,8 @@ typedef struct Vars_Em15GetPos {
     /* 72 */ s16 spawnY; // y of the position when it was placed
 } Vars_Em15GetPos;
 
-// em15_getpos_03cf18 (0x0203cf18, original getpos): places the actor at a random offset from its parent, copies the
-// layer and turns towards the parent. Returns FALSE when the new spot is blocked (flag between 1 and 0x1f).
+// Places the actor at a random offset (em15_targetOffsets) from its target (child) and turns it towards the target.
+// Returns FALSE when that spot is blocked (collision value 1 to 0x1f).
 BOOL em15_getpos_03cf18(Entity *e) {
     Entity *parent;
     u32 blockFlag;

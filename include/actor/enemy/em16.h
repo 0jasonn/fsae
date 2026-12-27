@@ -21,6 +21,6 @@ extern const u8 em16_timerTable[];         // random wait times for em16_getdir,
 
 void kyoroSet(Entity *e);
 BOOL frontCheck(Entity *e);
-void func_02085990(Entity *e); // label, thumb, called after UpdateAnimationSingleFrame in em16_dush (no C++ name yet)
+void func_02085990(Entity *e); // label, thumb, called after UpdateAnimationSingleFrame in em16_dush (no C++ name)
 
 #endif

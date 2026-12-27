@@ -19,7 +19,7 @@ void MI_HBlankDmaCopy16(u32 dmaNo, const void *src, void *dest, u32 size);
 void MI_StopAllDma(void); // stops DMA channels 0-3
 void MIi_CardDmaCopy32(u32 dmaNo, const void *src, void *dest, u32 size);
 void MI_Init(void);
-// Not decompiled yet.
+// MIi_DmaSetParameters is in the ITCM, the NDMA functions are in the ARM9i binary.
 void MI_StopDma(u32 dmaNo);
 void MIi_DmaSetParameters(u32 dmaNo, u32 src, u32 dest, u32 control, u32 mode); // ITCM: programs one DMA channel
 void MI_WaitNDma(u32 dmaNo); // ARM9 external entry at 0x0218947c

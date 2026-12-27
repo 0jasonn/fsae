@@ -4,20 +4,17 @@
 #include "actor/object/effect_init.h"
 #include "actor/object/set46.h"
 
-// effect_syurenjyo.cpp: 0x0206e3d0 .. 0x0206e4d8, 3 functions. Address -> name:
-//   0x0206e3d0 effect_syurenjyo, 0x0206e3ec effect_syurenjyo_init, 0x0206e454 effect_syurenjyo_move
-
-// effect_syurenjyo family (module effect_syurenjyo), 0x0206e3d0 .. 0x0206e3ec (dispatcher only).
-// Address -> name: 0x0206e3d0 effect_syurenjyo, 0x0206e3ec effect_syurenjyo_init, 0x0206e454 effect_syurenjyo_move
+// Stage select effect syurenjyo (module effect_syurenjyo; syurenjyo = training ground).
 
 // Action table of effect_syurenjyo, effectSyurenjyoTable
 extern const EntityFunc effectSyurenjyoTable[];
 
+// Runs the handler of the current action.
 void effect_syurenjyo(Entity *e) {
     effectSyurenjyoTable[e->action](e);
 }
 
-// 0x0206e3ec (original name). Initialises the syurenjyo (multi-sword) effect.
+// Sets up the effect: start delay of 8 frames, position and animation by type (type 0xa is drawn at priority 2).
 void effect_syurenjyo_init(Entity *e) {
     u8 action = e->action;
 
@@ -33,9 +30,7 @@ void effect_syurenjyo_init(Entity *e) {
     InitAnimationForceUpdate(e, e->type);
 }
 
-// effect_syurenjyo_move of the effect_syurenjyo module, 0x0206e454 .. 0x0206e4d8.
-// Address -> name: 0x0206e454 effect_syurenjyo_move
-
+// Appears after the start delay and animates; removed once the stage select cursor leaves type2.
 void effect_syurenjyo_move(Entity *e) {
     e->spriteIndex = 0xb1;
     e->spriteSettings.basePalette = 8;

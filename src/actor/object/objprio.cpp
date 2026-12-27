@@ -5,9 +5,7 @@
 #include "actor/object/objprio.h"
 #include "actor/object/objprio_2.h"
 
-// Object priority checks (module objprio). Address -> name:
-//   0x0204fe54 ObjJumpPrioCheck
-//   0x0204ff68 ObjLiftPrioCheck
+// Draw priority checks against the map cells around an object (module objprio).
 
 // ObjJumpPrioCheck (0x0204fe54): sets the sprite priority bits from the map cells around a jumping entity.
 // Returns 1 when the cell above is solid (and not the 0x4a2 tile), otherwise 0.
@@ -51,6 +49,8 @@ int ObjJumpPrioCheck(Entity *e) {
         return 0; \
     } while (0)
 
+// For an object on the lower layer: priority 2 and return 1 when the upper layer has a cell just above it or one of the
+// listed cells is there, else priority 1 and return 0.
 int ObjLiftPrioCheck(Entity *e) {
     s32 cell;
 

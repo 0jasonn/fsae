@@ -5,17 +5,15 @@
 #include "actor/object/set57.h"
 #include "game/demo_event_flags.h"
 
-// Kenfuri end, union and Set57 actor (provisional module kenfuri). Address -> name:
-//   0x0207303c kenfuri_start (original name)
-//   0x02073094 link_union (original name)
-//   0x020730b0 union_init, 0x020730e0 union_move, 0x0207318c union_wait (original names)
-//   0x020731d4 Set57 (original name); set57_init (0x020731f0) is in scratch/agentD/nonmatching
-
 #include "engine/em12_type_masks.h"
+
+// Demo Link and Set57 (module kenfuri): the end of the sword swing sequence (kenfuri = sword swing), the four Links
+// merging back (link_union) and the set object 0x57. The other states of the sequence are in link.cpp.
+
 extern const u16 union_moveBounds[]; // ObjAnimMoveSet bounds (union_moveBounds)
 extern const EntityFunc union_subActions[]; // indexed by e->subAction (union_subActions)
 
-
+// Last kenfuri state: walks on, turns downward when timer runs out and is removed below the bottom of the screen.
 void kenfuri_start(Entity *e) {
     func_02085934(e, e->spriteIndex);
     MoveDir(e);
@@ -31,16 +29,20 @@ void kenfuri_start(Entity *e) {
     }
 }
 
+// Demo Link merging with the others: runs the handler of the current subaction.
 void link_union(Entity *e) {
     union_subActions[e->subAction](e);
 }
 
+// Starts a move of 0x78 frames to union_moveBounds.
 void union_init(Entity *e) {
     ObjAnimMoveSet(e, union_moveBounds, 0x78);
     e->timer = 0x78;
     e->subAction++;
 }
 
+// Moves for 0x78 frames; then type 0 takes the palette of the ending player and waits 0x3c frames, the other types are
+// removed.
 void union_move(Entity *e) {
     e->spriteSettings.draw = 1;
     ObjAnimMoveLine(e);
@@ -60,6 +62,7 @@ void union_move(Entity *e) {
     }
 }
 
+// After the wait sets bit 3 of the flags of area 0 and puts the player of e->type back to standing (state 2).
 void union_wait(Entity *e) {
     e->timer--;
     if (e->timer != 0) {
@@ -69,6 +72,7 @@ void union_wait(Entity *e) {
     playerWork[e->type].state = 2;
 }
 
+// Set object 0x57: runs the handler of the current action.
 void Set57(Entity *e) {
     set57_actions[e->action](e);
 }

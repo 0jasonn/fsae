@@ -5,7 +5,7 @@
 #include "knife/message/text_tokenizer.h"
 
 // Knife::Message::CES_UTF8 (vtable Knife_Message_CES_UTF8_vtable): UTF-8, one to four bytes per character. The generic getLength
-// (ICharacterEncodingScheme) counts the characters through readFirstCharacter. Not declared in text_tokenizer.h yet.
+// (ICharacterEncodingScheme) counts the characters through readFirstCharacter.
 namespace Knife {
 namespace Message {
 

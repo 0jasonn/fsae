@@ -10,10 +10,10 @@
 #include "actor/enemy/attset.h"
 #include "actor/enemy/dush_check.h"
 
-// Actor em20: Em20, em20_normal, em20_knockback, em20_init, em20_getdir, em20_setdir, em20_dushInit, em20_dush,
-// em20_stop, em20_hanekaeri, em20_atafutaInit, em20_atafuta, kamen_init, kamen_move, kamen_tenmetsu, dushInitCheck,
-// dushCheck, kamen_kemuriSet.
+// Actor em20: type 0 wears a mask and charges at a player in line; a magnet can pull at the mask. The other type is the
+// mask (kamen) that flies off.
 
+// Per-frame update: type 0 runs the handler for its condition, the mask runs its own action.
 void Em20(Entity *e) {
     if (e->type == 0) {
         EnemyFunctionHandler(e, em20_stateTable);
@@ -22,6 +22,7 @@ void Em20(Entity *e) {
     }
 }
 
+// Normal condition: the magnet pull (magneCheck); while there is none, the current action.
 void em20_normal(Entity *e) {
     if (magneCheck(e) != 0) {
         return;
@@ -34,6 +35,7 @@ void em20_knockback(Entity *e) {
     GenericKnockback(e, em20_stateTable);
 }
 
+// Sets up picture and hitbox and picks one of the four main directions.
 void em20_init(Entity *e) {
     s32 dir;
     e->action = 1;
@@ -48,6 +50,7 @@ void em20_init(Entity *e) {
     InitAnimationForceUpdate(e, e->animationState);
 }
 
+// After the pause: a player in line makes it face them; else it may turn to a new random direction.
 void em20_getdir(Entity *e) {
     u32 bits;
     int newDir;
@@ -74,6 +77,7 @@ void em20_getdir(Entity *e) {
     }
 }
 
+// Prepares a charge if the four cells ahead are free, else pauses again.
 void em20_setdir(Entity *e) {
     if (dushInitCheck(e) != 0) {
         e->action = 3;
@@ -84,6 +88,7 @@ void em20_setdir(Entity *e) {
     e->timer = (Random() & 0xf) + 0xf;
 }
 
+// Paws the ground for 30 frames with dust, then charges at speed 0x300.
 void em20_dushInit(Entity *e) {
     UpdateAnimationSingleFrame(e);
     UpdateAnimationSingleFrame(e);
@@ -95,6 +100,8 @@ void em20_dushInit(Entity *e) {
     kamen_kemuriSet(e);
 }
 
+// Charges, hitting the cells ahead. Running into a wall shakes the screen and bounces it back; a wall 3 cells ahead
+// makes it brake.
 void em20_dush(Entity *e) {
     s32 x;
     s32 y;
@@ -118,6 +125,7 @@ void em20_dush(Entity *e) {
     }
 }
 
+// Brakes until it stands, still hitting the cells ahead while it is fast.
 void em20_stop(Entity *e) {
     s32 x;
     s32 y;
@@ -139,6 +147,7 @@ void em20_stop(Entity *e) {
     kamen_kemuriSet(e);
 }
 
+// Bounces back (hanekaeri) until it is at rest.
 void em20_hanekaeri(Entity *e) {
     ProcessMovement2(e);
     if (GravityUpdate(e, 0x1800) == 0) {
@@ -147,7 +156,7 @@ void em20_hanekaeri(Entity *e) {
     }
 }
 
-// Waits for the fall to end (gravity 0x1c00), flipping the facing every 32 frames, then switches to action 8.
+// Panic (atafuta) start: turns about every 32 frames while timer runs, then lands and starts to run (action 8).
 void em20_atafutaInit(Entity *e) {
     if (e->timer != 0) {
         if ((e->timer & 0x1f) == 0) {
@@ -182,6 +191,7 @@ void em20_atafuta(Entity *e) {
     InitAnimationForceUpdate(e, e->animationState + 4);
 }
 
+// Sets up the flying mask: no hits, thrown up and moving in its direction.
 void kamen_init(Entity *e) {
     e->action = 1;
     e->spriteSettings.draw = 1;
@@ -193,6 +203,7 @@ void kamen_init(Entity *e) {
     InitAnimationForceUpdate(e, e->animationState + 8);
 }
 
+// Flies until it comes to rest.
 void kamen_move(Entity *e) {
     MoveDir(e);
     if (GravityUpdate(e, 0x1800) == 0) {
@@ -201,6 +212,7 @@ void kamen_move(Entity *e) {
     }
 }
 
+// Blinks (tenmetsu) for 30 frames, then is removed.
 void kamen_tenmetsu(Entity *e) {
     e->spriteSettings.draw ^= 1;
     e->timer--;
@@ -208,7 +220,6 @@ void kamen_tenmetsu(Entity *e) {
         PutObjWork(e);
     }
 }
-
 
 // dushInitCheck (0x0203ed84): 1 when none of the four cells ahead is blocked.
 int dushInitCheck(Entity *e) {
@@ -231,6 +242,7 @@ int dushInitCheck(Entity *e) {
     return 1;
 }
 
+// Returns 1 when the cell three ahead is solid and func_02084f2c does not pass it: time to brake.
 int dushCheck(Entity *e) {
     u16 cell;
     s32 dy;
@@ -249,6 +261,7 @@ int dushCheck(Entity *e) {
     return 0;
 }
 
+// Spawns a puff of dust (kemuri) every 8 frames.
 void kamen_kemuriSet(Entity *e) {
     V_KAMEN(e)->kemuriTimer--;
     if ((V_KAMEN(e)->kemuriTimer & 0x7) != 0) {

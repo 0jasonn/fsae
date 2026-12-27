@@ -15,6 +15,7 @@ void OSi_EnqueueTail(OsThread *thread, OsMutex *mutex) {
     thread->mutexQueue.tail = mutex;
 }
 
+// Removes mutex from the thread's list of owned mutexes.
 void OSi_DequeueItem(OsThread *thread, OsMutex *mutex) {
     OsMutex *next = mutex->next;
     OsMutex *prev = mutex->prev;

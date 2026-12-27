@@ -4,8 +4,7 @@
 #include "actor/object/set26.h"
 #include "actor/object/itemget_actions.h"
 
-// Item unit of the set26 module (module itemget). Address -> name:
-//   0x02067a60 itemget_type1_move (original name)
+// Set26 (module itemget): the per-frame state of a type 1 object.
 
 // Once the area flags hold all type bits of the item, rewrites the 2x2 cells under it and removes it.
 void itemget_type1_move(Entity *e) {

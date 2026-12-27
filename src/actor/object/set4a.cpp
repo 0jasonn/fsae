@@ -1,17 +1,14 @@
 #include "engine/functions.h"
 #include "global.h"
 
-// Set4a actor (module set4a). Address -> name:
-//   0x0205e18c Set4a (original name), 0x0205e1a8 set4a_init
-//   (set4a_init at 0x0205e1a8 is in scratch/agentF/nonmatching; set4a_move at 0x0205e204 is in the next unit)
+// Actor set4a: a moving effect that blinks between two palettes and disappears at a wall.
 
 extern const EntityFunc set4a_actions[]; // state table indexed by e->action
 
+// Runs the handler of the current action.
 void Set4a(Entity *e) {
     set4a_actions[e->action](e);
 }
-
-// Set4a actor (module set4a), third unit: set4a_init (0x0205e1a8), between Set4a and set4a_move.
 
 // Sets the state to 1, derives the facing frame from the direction and starts the animation.
 void set4a_init(Entity *e) {
@@ -23,13 +20,10 @@ void set4a_init(Entity *e) {
     SoundReqClipped(e, 0x89);
 }
 
-// Set4a actor, second unit (module set4a). Address -> name:
-//   0x0205e204 set4a_move (original name)
-//   (set4a_init at 0x0205e1a8 is in scratch/agentF/nonmatching)
-
 extern const s8 set4a_probeOffsets[]; // (dx, dy) pairs for the four directions, indexed by animation state
 #include "engine/frame_counter.h"
 
+// Removes itself when the cell ahead is solid (collision 1 to 0x1f), else moves, animates and blinks.
 void set4a_move(Entity *e) {
     s32 hitResult;
 

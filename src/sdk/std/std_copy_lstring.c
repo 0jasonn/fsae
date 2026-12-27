@@ -2,6 +2,7 @@
 #include "types.h"
 #include "sdk/std/std_string.h"
 
+// Copies src into a buffer of size bytes, always terminated, and returns the length of src.
 s32 STD_CopyLString(char *dst, const char *src, s32 size) {
     s32 i = 0;
     const char *cursor = src;

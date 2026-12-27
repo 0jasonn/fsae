@@ -55,7 +55,6 @@ s32 FSi_ComplementDirectory(const char *path, char *buffer);
 s32 FS_CreateDirectoryAuto(const char *path, u32 mode);
 s32 FS_DeleteDirectoryAuto(const char *path);
 
-// Not decompiled yet.
 s32 FSi_GetFullPath(char *buffer, const char *path);
 void FS_InitFatDriver(void);
 #ifdef __cplusplus

@@ -3,7 +3,7 @@
 
 #include "engine/entity.h"
 
-// Key module helpers, not yet in engine/functions.h
+// Key module helpers
 void key_frame(Entity *e);
 void key_child(Entity *e);
 void key_child_set(Entity *e);

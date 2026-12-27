@@ -2,9 +2,9 @@
 #include "global.h"
 #include "actor/object/effect_tori.h"
 
-// effect_tori family (module effect_tori), 0x0206db30 .. 0x0206dbe0.
-// Address -> name: 0x0206db30 effect_tori, 0x0206db6c effect_tori_init, 0x0206dbb0 effect_tori_move
+// Stage select effect tori (module effect_tori; tori = bird): a bird that flies across.
 
+// Runs the handler of the current action; removes the object once type2 no longer matches the stage select cursor.
 void effect_tori(Entity *e) {
     effectToriTable[e->action](e);
     if (e->type2 == KNIFE_CURSOR_INDEX()) {
@@ -13,6 +13,7 @@ void effect_tori(Entity *e) {
     PutObjWork(e);
 }
 
+// Sets the draw priority, starts animation type and a flight time of 0xf0 frames.
 void effect_tori_init(Entity *e) {
     u32 settings = *(u32 *)&e->spriteSettings;
     u8 action = e->action;
@@ -28,6 +29,7 @@ void effect_tori_init(Entity *e) {
     InitAnimationForceUpdate(e, e->type);
 }
 
+// Flies with its speed and direction; after 0xf0 frames sets type2 to 0xff so that effect_tori removes it.
 void effect_tori_move(Entity *e) {
     u8 timer;
 

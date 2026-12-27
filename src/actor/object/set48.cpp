@@ -7,15 +7,12 @@
 #include "actor/object/setcommon.h"
 #include "actor/object/set48_actions.h"
 
-// set48.cpp: 0x0206f3e4 .. 0x0206f680, 4 functions. Address -> name:
-//   0x0206f3e4 Set48, 0x0206f400 set48_init, 0x0206f544 set48_move, 0x0206f5a8 set48_move2
-
-// Set48 family (module set48), 0x0206f3e4 .. 0x0206f400 (dispatcher).
-// Address -> name: 0x0206f3e4 Set48
+// Actor set48: a switch that is hit to change bits of the area mask and shows their state by its palette.
 
 // Action table of Set48, set48Table
 extern const EntityFunc set48Table[];
 
+// Runs the handler of the current action.
 void Set48(Entity *e) {
     set48Table[e->action](e);
 }
@@ -60,6 +57,7 @@ typedef struct Vars_Set48 {
     u32 otherBits;
 } Vars_Set48;
 
+// When hit, flips the bit of its type in the area mask, updates the palette and plays a sound.
 void set48_move(Entity *e) {
     Vars_Set48 *v = VARS(Vars_Set48, e);
     u8 index;
@@ -76,9 +74,6 @@ void set48_move(Entity *e) {
     e->iframes = 0xe8;
     EnqueueSFX(0x16);
 }
-
-// Set48 switch actor (module set48). Address -> name:
-//   0x0206f5a8 set48_move2 (original name)
 
 #define SWITCH(e) VARS(Vars_Set48Switch, e)
 

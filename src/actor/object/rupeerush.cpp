@@ -2,9 +2,8 @@
 #include "global.h"
 #include "actor/object/rupeerush_api.h"
 
-// Rupee rush dice (module rupeerush): rupeeRushState holds the dice cursor (+0) and the level (+1), rupeeRushDice is the
-// 15-cell shuffled table the cursor walks through.
-//   changeRupeeRushLevel (0x0207758c), initRupeeRush (0x020775c4), getRupeeRushDiceIndex (0x02077650).
+// Dice of the rupee rush (module rupeerush): rupeeRushDice holds 0 to 14 in shuffled order, rupeeRushState the cursor
+// and the level.
 
 typedef struct RupeeRushState {
     u8 diceIndex; // 00, cursor into rupeeRushDice, wraps at 15

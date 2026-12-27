@@ -8,6 +8,7 @@ s32 RTCi_ReadRawTimeAsync(void) {
     return RtcexSendPxiCommand(0x12);
 }
 
+// Sends RTC command 0x27 (write status register 2) to the ARM7; returns 1 if it was queued.
 s32 RTCi_WriteRawStatus2Async(void) {
     return RtcexSendPxiCommand(0x27);
 }

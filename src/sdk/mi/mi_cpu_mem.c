@@ -4,6 +4,7 @@
 
 // MI memory fill/copy helpers. The Cpu* routines are hand-written ARM in the SDK (asm blocks).
 
+// Starts a repeating 16-bit DMA that copies size bytes from src at every H-blank.
 void MI_HBlankDmaCopy16(u32 dmaNo, const void *src, void *dest, u32 size) {
     Dma_CheckConflict(dmaNo, 0x10000000);
     Region_CheckNotIoOrRom(dmaNo, (u32)src, size, 0);
@@ -14,6 +15,7 @@ void MI_HBlankDmaCopy16(u32 dmaNo, const void *src, void *dest, u32 size) {
     MIi_DmaSetParameters(dmaNo, (u32)src, (u32)dest, (size >> 1) | 0x92600000, 0);
 }
 
+// Fills size bytes at dest with the halfword data.
 asm void MIi_CpuClear16(register u16 data, register void *dest, register u32 size) {
     mov r3, #0
 L1:
@@ -24,6 +26,7 @@ L1:
     bx lr
 }
 
+// Copies size bytes from src to dest in halfwords.
 asm void MIi_CpuCopy16(register const void *src, register void *dest, register u32 size) {
     mov ip, #0
 L1:
@@ -35,6 +38,7 @@ L1:
     bx lr
 }
 
+// Fills size bytes at dest with the word data.
 asm void MIi_CpuClear32(register u32 data, register void *dest, register u32 size) {
     add ip, r1, r2
 L1:
@@ -44,6 +48,7 @@ L1:
     bx lr
 }
 
+// Copies size bytes from src to dest in words.
 asm void MIi_CpuCopy32(register const void *src, register void *dest, register u32 size) {
     add ip, r1, r2
 L1:
@@ -54,6 +59,7 @@ L1:
     bx lr
 }
 
+// Fills size bytes at dest with the word data, 32 bytes at a time.
 asm void MIi_CpuClearFast(register u32 data, register void *dest, register u32 size) {
     nofralloc
     stmdb sp!, {r4, r5, r6, r7, r8, r9}
@@ -79,6 +85,7 @@ L2:
     bx lr
 }
 
+// Copies size bytes from src to dest in words, 32 bytes at a time.
 asm void MIi_CpuCopyFast(register const void *src, register void *dest, register u32 size) {
     nofralloc
     stmdb sp!, {r4, r5, r6, r7, r8, r9, r10}
@@ -99,6 +106,7 @@ L2:
     bx lr
 }
 
+// Fills size bytes with a byte value using only halfword and word accesses, also for odd addresses and sizes.
 asm void MI_CpuFill8(register void *dest, register u8 data, register u32 size) {
     nofralloc
     cmp r2, #0x0
@@ -144,6 +152,7 @@ L_02015c08:
     strh r1, [r0, #0x0]
     bx lr
 }
+// Fills size bytes with a byte value, using byte and halfword stores at the ends and block stores in the middle.
 asm void MI_CpuFill(register void *dest, register u32 data, register u32 size) {
     nofralloc
     cmp r2, #0x0
@@ -209,6 +218,7 @@ L_02015cf0:
     strgeb r1, [r0], #0x1
     bx lr
 }
+// Copies size bytes using only halfword and word accesses, also for odd addresses and sizes.
 asm void MI_CpuCopy8(register const void *src, register void *dest, register u32 size) {
     nofralloc
     cmp r2, #0x0

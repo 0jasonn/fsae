@@ -1,8 +1,8 @@
 #ifndef UI_FILESELUI_VIEW_H
 #define UI_FILESELUI_VIEW_H
 
-// fileSelUIView: the file select screen (the view that owns the file list). Layout of the fields the functions use is
-// named as they are matched; the view derives from basedUIView, so +0x0c is viewStack (the objects) and +0x2c the
+// fileSelUIView: the file select screen (the view that owns the file list). The fields the functions use are
+// named; the view derives from basedUIView, so +0x0c is viewStack (the objects) and +0x2c the
 // stack index (the focus index in the notes).
 
 #include "types.h"

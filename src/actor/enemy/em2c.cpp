@@ -5,10 +5,8 @@
 #include "actor/enemy/em2c.h"
 #include "engine/map_state.h"
 
-// Actor em2c: Em2c, em2c_normal, em2c_knockback, em2c_type0, em2c_type0_init_033378, em2c_type0_1stDemoWait_0333f0,
-// type0_1stMove, type0_2ndDemoWait, em2c_type0_2ndMove_0335b0, type0_3rdDemoWait, type0_3rdMove, type0_Die,
-// em2c_type1, em2c_type1_init_033744, type1_appear, type1_lift, em2c_type1_move, em2c_type1_vanish,
-// em2c_type1_wait_033b38, em2c_type2, em2c_type3, em2c_type4, em2c_leverMove, em2c_setdist.
+// Actor em2c, the plant boss apart from its flowers (em2d): type 0 is the body that runs the three stages, type 1 a
+// lever, type 2 a stem piece, type 3 the manager of the flowers' stems and type 4 a stem piece that bursts.
 
 typedef struct Vars_Em2c {
     /* 00 */ u8 unk_00[0x6e];
@@ -24,6 +22,7 @@ extern const EntityFunc em2c_typeActions[];
 extern const EntityFunc em2c_type0Actions[];
 extern const u8 em2c_hitbox[];
 
+// Per-frame update: runs the handler for the enemy's condition; a kind 0x10 contact ends the player's move (state 6).
 void Em2c(Entity *e) {
     EnemyFunctionHandler(e, em2c_actions);
     if (!(e->contactFlags & 0x80)) {
@@ -36,14 +35,17 @@ void Em2c(Entity *e) {
     playerWork[e->contactedEntity->type].stateTimer = 1;
 }
 
+// Normal condition: runs the update of the type.
 void em2c_normal(Entity *e) {
     em2c_typeActions[e->type](e);
 }
 
+// Damage handler: only the shared knockback.
 void em2c_knockback(Entity *e) {
     GenericKnockback(e, em2c_actions);
 }
 
+// Body: runs the current action and its animation, holding odd frames for a random extra time.
 void em2c_type0(Entity *e) {
     em2c_type0Actions[e->action](e);
     UpdateAnimationSingleFrame(e);
@@ -54,6 +56,7 @@ void em2c_type0(Entity *e) {
     e->frameDuration += Random() & 0x38;
 }
 
+// Creates the first stage (set1st) and puts the camera on the boss.
 void em2c_type0_init_033378(Entity *e) {
     BindPlayers();
     if (set1st(e) == 0) {
@@ -70,6 +73,7 @@ void em2c_type0_init_033378(Entity *e) {
     CockpitOff();
 }
 
+// Waits for the opening scene to reach step 7, then gives the camera back to the player and starts the first stage.
 void em2c_type0_1stDemoWait_0333f0(Entity *e) {
     BindPlayers();
     if (VM(e)->demoStep != 7) {
@@ -90,6 +94,8 @@ void em2c_type0_1stDemoWait_0333f0(Entity *e) {
     CockpitOn();
 }
 
+// First stage: once it is beaten (movePhase 0), creates the next one (the third directly at level 1). Until then shows
+// a hint every 1200 frames.
 void type0_1stMove(Entity *e) {
     if (VM(e)->movePhase == 0) {
         if (e->timer != 0) {
@@ -125,6 +131,7 @@ void type0_1stMove(Entity *e) {
     TelopRequest(0x3f3);
 }
 
+// Waits for the scene of the second stage.
 void type0_2ndDemoWait(Entity *e) {
     if (VM(e)->demoStep == 3) {
         e->action = 4;
@@ -132,6 +139,7 @@ void type0_2ndDemoWait(Entity *e) {
     }
 }
 
+// Second stage: once it is beaten, creates the third. Until then shows a hint every 3600 frames.
 void em2c_type0_2ndMove_0335b0(Entity *e) {
     if (VM(e)->movePhase == 0) {
         if (e->timer != 0) {
@@ -163,12 +171,14 @@ void em2c_type0_2ndMove_0335b0(Entity *e) {
     TelopRequest(0x3f4);
 }
 
+// Waits for the scene of the third stage.
 void type0_3rdDemoWait(Entity *e) {
     if (VM(e)->demoStep == 1) {
         e->action = 6;
     }
 }
 
+// Third stage: once it is beaten, goes on to die. Until then shows a hint every 3600 frames.
 void type0_3rdMove(Entity *e) {
     if (VM(e)->movePhase == 0) {
         e->action = 7;
@@ -183,6 +193,7 @@ void type0_3rdMove(Entity *e) {
     TelopRequest(0x3f6);
 }
 
+// After the delay the body's health becomes 0.
 void type0_Die(Entity *e) {
     if (--e->timer == 0) {
         e->health = 0;
@@ -190,6 +201,7 @@ void type0_Die(Entity *e) {
     }
 }
 
+// Lever: removes itself when the flower it belongs to is dead, else runs the current action.
 void em2c_type1(Entity *e) {
     if (e->action != 0 && V(e)->lockEntity->health == 0) {
         PutObjWork(e);
@@ -222,6 +234,7 @@ extern const u8 em2c_pushMasks[];
 extern const s8 em2c_pushXOffsets[];
 extern u16 playerKeysPrev[];
 
+// Once its event flag is set, slides out to its place.
 void type1_appear(Entity *e) {
     if (!(VE(e->parent)->eventFlags & flagBits[VL(V(e)->lockEntity)->lockBitIndex])) {
         return;
@@ -239,6 +252,8 @@ void type1_appear(Entity *e) {
     }
 }
 
+// Lever held by a player: pulling moves it (em2c_leverMove). After letting go, single player mode keeps it pulled for a
+// while, so that the other lever can be pulled too.
 void type1_lift(Entity *e) {
     ObjHippariCheck(e);
     if (e->subAction == 5) {
@@ -288,6 +303,7 @@ void type1_lift(Entity *e) {
     func_02085d78(e);
 }
 
+// Lever at rest: it can be taken hold of; a pulled lever slides back.
 void em2c_type1_move(Entity *e) {
     RegisterCarryEntity(e);
     if (V(e)->pushProgress != 0) {
@@ -298,6 +314,7 @@ void em2c_type1_move(Entity *e) {
     func_02085d78(e);
 }
 
+// Blinks until the timer runs out, then hides.
 void em2c_type1_vanish(Entity *e) {
     if (--e->timer == 0) {
         e->action = 5;
@@ -307,6 +324,7 @@ void em2c_type1_vanish(Entity *e) {
     e->spriteSettings.draw ^= 1;
 }
 
+// Hidden until lockValue is 0x10 again, then slides out.
 void em2c_type1_wait_033b38(Entity *e) {
     if (VL(V(e)->lockEntity)->lockValue != 0x10) {
         return;
@@ -319,6 +337,7 @@ void em2c_type1_wait_033b38(Entity *e) {
     e->x.HALF.HI = e->parent->x.HALF.HI + em2c_restXOffsets[V(e)->side];
 }
 
+// Stem piece: placed between the flower and the base, or drawn after the piece before it; bursts when the parent dies.
 void em2c_type2(Entity *e) {
     if (e->parent->health != 0) {
         if (e->action == 0) {
@@ -341,6 +360,7 @@ void em2c_type2(Entity *e) {
     }
 }
 
+// Updates the stems and petals of the flowers in its three slots, and removes itself when all are gone.
 void em2c_type3(Entity *e) {
     if (e->action == 0) {
         e->action = 1;
@@ -380,6 +400,7 @@ void em2c_type3(Entity *e) {
     }
 }
 
+// Stem piece of a dead flower: bursts with an effect after the timer.
 void em2c_type4(Entity *e) {
     if (e->action == 0) {
         e->action = 1;
@@ -397,6 +418,7 @@ void em2c_type4(Entity *e) {
     PutObjWork(e);
 }
 
+// Pulls the lever with the player; fully out, holding the direction for 15 frames locks it and gives an item.
 void em2c_leverMove(Entity *e) {
     Entity *player = playerWork[e->type2].entity;
     u8 speed = em2c_pushSpeeds[V(e)->side];

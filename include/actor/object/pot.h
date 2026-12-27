@@ -41,7 +41,7 @@ extern "C" void m4aMusicSetVolume(u16 a, u16 b); // 0x0208d944
 void kanaamiRew(Entity *e, u16 index); // 0x0205e758 (set4e.cpp)
 void set4e_move(Entity *e); // 0x0205e714 (set4e.cpp)
 #include "engine/display_state.h"
-void MultiEventSet(u16 *a, u8 b, u8 c, u8 d); // 0x0204602c, not yet in functions.h
+void MultiEventSet(u16 *a, u8 b, u8 c, u8 d); // 0x0204602c
 void set5c_event_check(Entity *e);
 void zelda_disp(Entity *e);
 extern const EntityFunc set5d_actions[]; // set5c update state table indexed by e->action

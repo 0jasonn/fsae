@@ -23,6 +23,7 @@ asm void DC_FlushAll(void) {
     bx lr
 }
 
+// Discards the data cache lines of the range without writing them back.
 asm void DC_InvalidateRange(void *start, u32 size) {
     add r1, r1, r0
     bic r0, r0, #0x1f
@@ -34,6 +35,7 @@ asm void DC_InvalidateRange(void *start, u32 size) {
     bx lr
 }
 
+// Writes the data cache lines of the range back to memory.
 asm void DC_StoreRange(void *start, u32 size) {
     add r1, r1, r0
     bic r0, r0, #0x1f
@@ -45,6 +47,7 @@ asm void DC_StoreRange(void *start, u32 size) {
     bx lr
 }
 
+// Writes back and discards the data cache lines of the range.
 asm void DC_FlushRange(const void *start, u32 size) {
     mov ip, #0
     add r1, r1, r0
@@ -58,18 +61,21 @@ asm void DC_FlushRange(const void *start, u32 size) {
     bx lr
 }
 
+// Waits until the write buffer has been written to memory.
 asm void DC_WaitWriteBufferEmpty(void) {
     mov r0, #0
     mcr p15, 0, r0, c7, c10, 4
     bx lr
 }
 
+// Invalidates the whole instruction cache.
 asm void IC_InvalidateAll(void) {
     mov r0, #0
     mcr p15, 0, r0, c7, c5, 0
     bx lr
 }
 
+// Invalidates the instruction cache lines of the range.
 asm void IC_InvalidateRange(void *start, u32 size) {
     add r1, r1, r0
     bic r0, r0, #0x1f

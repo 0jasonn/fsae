@@ -11,7 +11,7 @@
 
 void set0b_itemAdd(Entity *e); // 0x02057f30, set0b.cpp
 void set0a_setenemy(Entity *e); // 0x02057dec, set0a.cpp
-void SetInit(Entity *e); // 0x02057614, not yet written
+void SetInit(Entity *e); // 0x02057614
 u16 CalcChecksum(const u16 *data, s32 size); // 0x02056120, backup.cpp
 s32 Knife_fatRead(u16 slot, _SAVEHEADER *header); // 0x020565e8, backup.cpp
 extern "C" s32 Knife_mediaVerify(u16 slot, const u32 *data, s32 size); // 0x0205657c

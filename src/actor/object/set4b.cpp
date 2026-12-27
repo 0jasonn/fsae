@@ -2,22 +2,16 @@
 #include "global.h"
 #include "engine/player.h"
 
-// Set4b actor (module set4b). Address -> name:
-//   0x0205e280 Set4b (provisional name for the dispatcher, renamed from Set4b)
-//   (set4b_init at 0x0205e29c is in scratch/agentF/nonmatching)
-//   (set4b_move at 0x0205e300 is in the next unit)
+// Actor set4b: the number of keys a player holds, shown above that player.
 
 extern const EntityFunc set4b_actions[]; // state table indexed by e->action
 
+// Runs the handler of the current action. (Provisional name.)
 void Set4b(Entity *e) {
     set4b_actions[e->action](e);
 }
 
-// Set4b actor (module set4b), third unit: set4b_init (0x0205e29c), between Set4b and its state functions.
-
-
-// Advances to the next state, copies the timer from the table entry of the entity that touched the object and starts
-// the animation.
+// Starts the picture for the number of keys held by the player in contactedEntity; timer keeps that number.
 void set4b_init(Entity *e) {
     e->action++;
     e->spriteSettings.draw = 1;
@@ -28,11 +22,8 @@ void set4b_init(Entity *e) {
     InitAnimationForceUpdate(e, e->timer - 1);
 }
 
-// Set4b actor, second unit (module set4b). Address -> name:
-//   0x0205e300 set4b_move (original name)
-//   (set4b_init at 0x0205e29c is in scratch/agentF/nonmatching)
-
-
+// Stays above the player, hidden during their animations 0xa9 and 0xad. Follows the key count and removes itself when
+// it is no longer 1 to 4.
 void set4b_move(Entity *e) {
     Entity *parent = e->contactedEntity;
     s32 flag = 1;

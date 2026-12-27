@@ -3,6 +3,7 @@
 #include "sdk/os/os_owner_info.h"
 #include "sdk/mi/mi_memory.h"
 
+// Copies the owner's settings from the system settings area into info.
 void OS_GetOwnerInfo(void *info) {
     OsNvramUserInfo *src = &OS_NVRAM_USER_INFO;
     OsOwnerInfo *dest = (OsOwnerInfo *)info;
@@ -19,6 +20,7 @@ void OS_GetOwnerInfo(void *info) {
     dest->comment[26] = 0;
 }
 
+// Like OS_GetOwnerInfo, but takes country and language from the country data.
 void OS_GetOwnerInfoEx(void *info) {
     OsNvramUserInfo *src = &OS_NVRAM_USER_INFO;
     OsOwnerInfo *dest = (OsOwnerInfo *)info;

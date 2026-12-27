@@ -9,7 +9,7 @@ typedef struct KnifeSelectEntry {
     s32 cellY;
 } KnifeSelectEntry;
 
-// Selection dialog (Knife::Message::selectionDialog). Only the fields the functions matched so far use are named.
+// Selection dialog (Knife::Message::selectionDialog). Only the fields the functions use are named.
 typedef struct KnifeSelectDialog {
     u8 selectState;     // 0x00: state of the entry selection, 3 once the choice is made
     u8 unk_01[0x02];

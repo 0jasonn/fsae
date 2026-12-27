@@ -3,33 +3,23 @@
 #include "actor/object/parasw_2.h"
 #include "global.h"
 
-// Parasw actor (module parasw). Address -> name:
-//   0x02059258 parasw_00 (original name)
-//   0x02059274 ps00_init (original name)
-//   0x02059294 ps00_start (original name)
-//   0x020592e0 ps00_wait (original name)
-//   0x02059320 ps00_check (original name)
-//   0x02059398 ps00_end (original name)
-//   0x02059410 parasw_01 (original name)
-//   0x0205942c ps01_end (original name)
-//   0x020594a4 parasw_02 (original name)
-//   0x020594c0 ps02_init (original name)
-//   0x020594e0 ps02_start (original name)
-//   0x0205952c ps02_wait (original name)
-//   0x0205956c ps02_check (original name)
-//   0x020595e4 ps02_end (original name)
-//   0x0205965c parasw_typeDispatch (provisional, parasw_typeActions[e->type](e))
+// Switch sequence actor (module parasw), types of set object 0x1b: groups of area flag bits have to be set group after
+// group, each within 0x14 frames, else it starts over. parasw_00 uses 5 groups of 3 bits, parasw_01 4 groups of 3 and
+// parasw_02 5 groups of 2.
 
+// Runs the handler of the current action (5 groups of 3 bits).
 void parasw_00(Entity *e) {
     parasw00_actions[e->action](e);
 }
 
+// Sets a delay of 0x14 frames and the first bit of the second group.
 void ps00_init(Entity *e) {
     e->timer = 0x14;
     e->subtimer = 3;
     e->action++;
 }
 
+// After the delay waits until all bits of the first group (0 to 2) are set.
 void ps00_start(Entity *e) {
     if (e->timer != 0) {
         e->timer--;
@@ -40,6 +30,7 @@ void ps00_start(Entity *e) {
     }
 }
 
+// Waits for any bit of the next group and then starts the 0x14 frame limit; also used by parasw_01.
 void ps00_wait(Entity *e) {
     if (check_next(em12_typeMasks[e->areaIndex], e->subtimer, 3)) {
         e->timer = 0x14;
@@ -47,6 +38,7 @@ void ps00_wait(Entity *e) {
     }
 }
 
+// All bits of the group in time: goes on to the next group (sound 8). Time over: starts again (sound 0x40).
 void ps00_check(Entity *e) {
     e->timer--;
     if (e->timer == 0) {
@@ -62,6 +54,7 @@ void ps00_check(Entity *e) {
     SoundReq(8);
 }
 
+// Last group (bits 12 to 14): when it is complete in time, sets flag bit 15 and removes itself.
 void ps00_end(Entity *e) {
     e->timer--;
     if (e->timer == 0) {
@@ -77,10 +70,12 @@ void ps00_end(Entity *e) {
     PutObjWork(e);
 }
 
+// Runs the handler of the current action (4 groups of 3 bits).
 void parasw_01(Entity *e) {
     parasw01_actions[e->action](e);
 }
 
+// Last group (bits 9 to 11): when it is complete in time, sets flag bit 12 and removes itself.
 void ps01_end(Entity *e) {
     e->timer--;
     if (e->timer == 0) {
@@ -96,16 +91,19 @@ void ps01_end(Entity *e) {
     PutObjWork(e);
 }
 
+// Runs the handler of the current action (5 groups of 2 bits).
 void parasw_02(Entity *e) {
     parasw02_actions[e->action](e);
 }
 
+// Sets a delay of 0x14 frames and the first bit of the second group.
 void ps02_init(Entity *e) {
     e->timer = 0x14;
     e->subtimer = 2;
     e->action++;
 }
 
+// After the delay waits until both bits of the first group are set.
 void ps02_start(Entity *e) {
     if (e->timer != 0) {
         e->timer--;
@@ -116,6 +114,7 @@ void ps02_start(Entity *e) {
     }
 }
 
+// Waits for a bit of the next group and then starts the 0x14 frame limit.
 void ps02_wait(Entity *e) {
     if (check_next(em12_typeMasks[e->areaIndex], e->subtimer, 2)) {
         e->timer = 0x14;
@@ -123,6 +122,7 @@ void ps02_wait(Entity *e) {
     }
 }
 
+// Both bits in time: goes on to the next group (sound 8). Time over: starts again (sound 0x40).
 void ps02_check(Entity *e) {
     e->timer--;
     if (e->timer == 0) {
@@ -138,6 +138,7 @@ void ps02_check(Entity *e) {
     SoundReq(8);
 }
 
+// Last group (bits 8 and 9): when it is complete in time, sets flag bit 10 and removes itself.
 void ps02_end(Entity *e) {
     e->timer--;
     if (e->timer == 0) {
@@ -153,6 +154,7 @@ void ps02_end(Entity *e) {
     PutObjWork(e);
 }
 
+// Set object 0x1c: runs the torch puzzle of e->type (taimatsu_puzzle_00 or _01). (Provisional name.)
 void parasw_typeDispatch(Entity *e) {
     parasw_typeActions[e->type](e);
 }

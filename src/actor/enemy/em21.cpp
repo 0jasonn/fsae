@@ -5,17 +5,20 @@
 #include "actor/enemy/em21_2.h"
 #include "engine/player.h"
 
-// Actor em21: Em21, em21_normal, em21_knockback, em21_buttobi, em21_die, em21_init, em21_revivalwait, em21_move,
-// em21_jumpInit, em21_jump, em21_jumpEnd, em21_crossCheck, Em22.
+// Actor em21: swims hidden in the water and leaps at a swimming player. When killed, a new one comes back later (not
+// for type 1). The entry point of em22 is at the end.
 
+// Per-frame update: runs the handler for the enemy's condition.
 void Em21(Entity *e) {
     em21_stateTable[GetNextFunction(e)](e);
 }
 
+// Normal condition: runs the handler of the current action.
 void em21_normal(Entity *e) {
     em21_actionTable[e->action](e);
 }
 
+// Damage handler: only the shared knockback.
 void em21_knockback(Entity *e) {
     GenericKnockback(e, em21_stateTable);
 }
@@ -39,6 +42,7 @@ void em21_buttobi(Entity *e) {
     e->direction = savedDirection;
 }
 
+// Creates the replacement at the start position, to come back after 570 frames, and dies.
 void em21_die(Entity *e) {
     Entity *child = GetEnemyWork(0x21);
     if (child != NULL) {
@@ -52,6 +56,8 @@ void em21_die(Entity *e) {
     EmDie(e);
 }
 
+// Remembers the start position and starts swimming, or waiting to come back. Type 1 has its own palette and leaps more
+// often.
 void em21_init(Entity *e) {
     int dir;
     e->groundFxOffsetY = 5;
@@ -79,6 +85,7 @@ void em21_init(Entity *e) {
     }
 }
 
+// Waits to come back and shows itself for the last 90 frames. Type 1 never comes back.
 void em21_revivalwait(Entity *e) {
     if (e->type == 1) {
         return;
@@ -95,6 +102,7 @@ void em21_revivalwait(Entity *e) {
     UpdateAnimationSingleFrame(e);
 }
 
+// Swims, changing direction every 240 frames or at walls, until em21_crossCheck says to leap.
 void em21_move(Entity *e) {
     int dir;
     u8 result;
@@ -122,6 +130,7 @@ void em21_move(Entity *e) {
     InitAnimationForceUpdate(e, e->animationState);
 }
 
+// Waits 16 frames, then leaps out of the water with a splash.
 void em21_jumpInit(Entity *e) {
     u8 anim;
     UpdateAnimationSingleFrame(e);
@@ -138,6 +147,7 @@ void em21_jumpInit(Entity *e) {
     MizupochaSet(e);
 }
 
+// Flies until it is back in the water, with another splash.
 void em21_jump(Entity *e) {
     UpdateAnimationSingleFrame(e);
     func_02084828(e);
@@ -153,6 +163,7 @@ void em21_jump(Entity *e) {
     MizupochaSet(e);
 }
 
+// Short pause after the leap, then swims again.
 void em21_jumpEnd(Entity *e) {
     UpdateAnimationSingleFrame(e);
     if (--e->timer != 0) {
@@ -216,6 +227,7 @@ u8 em21_crossCheck(Entity *e) {
     return (e->direction & 0x18) | 0x80;
 }
 
+// Per-frame update of em22: runs the handler for the enemy's condition.
 void Em22(Entity *e) {
     EnemyFunctionHandler(e, em22_stateTable);
 }

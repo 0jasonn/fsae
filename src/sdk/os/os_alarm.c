@@ -11,6 +11,7 @@
 // OS alarms: the hardware timer set-up (OSi_SetTimer), the queue state flag, alarm creation, insertion into the alarm
 // queue, OS_SetAlarm, the timer interrupt handler and the timer re-arming (OSi_ArrangeTimer).
 
+// Programs timer 1 to interrupt when alarm is due, or after the longest interval it can count.
 void OSi_SetTimer(OsAlarm *alarm) {
     s64 remaining;
     u16 reload;
@@ -30,17 +31,19 @@ void OSi_SetTimer(OsAlarm *alarm) {
     OS_EnableIrqMask(0x10);
 }
 
-// Returns the initialised flag of the alarm queue (OSi_AlarmQueue).
-
+// Returns TRUE once the alarm system has been initialized.
 u16 OS_IsAlarmAvailable(void) {
     return OSi_AlarmQueue.initialised;
 }
 
+// Clears an alarm before its first use.
 void OS_CreateAlarm(OsAlarm *alarm) {
     alarm->handler = NULL;
     alarm->tag = 0;
 }
 
+// Puts alarm into the queue by fire time (a periodic one gets its next time) and reprograms the timer if it is now
+// first.
 void OSi_InsertAlarm(void *alarmArg, u64 fire) {
     OsAlarm *alarm = (OsAlarm *)alarmArg;
     OsAlarm *next;
@@ -85,12 +88,8 @@ void OSi_InsertAlarm(void *alarmArg, u64 fire) {
     OSi_SetTimer(alarm);
 }
 
-// Provisional interpretation: this arms an opaque alarm record. At 0x0201918c,
-// +0 is checked and then receives the handler, +4 receives its argument, and
-// +0x1c/+0x20 are cleared. The adjacent timer handler at 0x02019208 calls the
-// handler at +0 with the argument at +4. This entry saves r1/r2 as low/high delay
-// words, r3 as the handler, and the final argument from [sp+0x18], matching a
-// CW ABI u64 second parameter.
+// Sets a one-shot alarm: callback(arg) runs from the timer interrupt after delay ticks. Terminates the system if alarm
+// is NULL or already set.
 void OS_SetAlarm(OsAlarm *alarm, u64 delay, void *callback, void *arg) {
     u32 irq;
     u64 fire;

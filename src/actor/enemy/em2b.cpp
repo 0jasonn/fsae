@@ -3,6 +3,8 @@
 #include "global.h"
 #include "actor/enemy/em1e.h"
 
+// Actor em2b: travels for ever along a route from the area's data, like em1a but with no hit handling of its own.
+
 typedef struct Vars_PathMover {
     /* 00 */ u8 unk_00[0x70];
     /* 70 */ const u16 *pathCursor; // current path command
@@ -18,6 +20,7 @@ extern const EntityFunc em2b_actions[];
 extern const EntityFunc em2b_moveActions[];
 extern const u8 em2b_hitbox[];
 
+// Per-frame update: runs the handler of the current action.
 void Em2b(Entity *e) {
     if (data_0212c540.unk_2 > 1) {
         func_02084700(e);
@@ -25,6 +28,7 @@ void Em2b(Entity *e) {
     em2b_actions[e->action](e);
 }
 
+// Reads the route and starts its first leg.
 void em2b_init(Entity *e) {
     e->subtimer = Random();
     e->groundFxOffsetY = 6;
@@ -38,10 +42,12 @@ void em2b_init(Entity *e) {
     e->spriteSettings.draw = 1;
 }
 
+// Runs the handler of the current leg (subAction).
 void em2b_move(Entity *e) {
     em2b_moveActions[e->subAction](e);
 }
 
+// Leg upwards: moves until the target is reached, then takes the next leg.
 void em2b_move_u(Entity *e) {
     MoveDir(e);
     if (V(e)->targetY < e->y.HALF.HI) {
@@ -51,6 +57,7 @@ void em2b_move_u(Entity *e) {
     em2b_getNextInfo(e);
 }
 
+// Leg up and to the right, until the target is reached.
 void em2b_move_ur(Entity *e) {
     MoveDir(e);
     if (V(e)->targetY < e->y.HALF.HI) {
@@ -64,6 +71,7 @@ void em2b_move_ur(Entity *e) {
     em2b_getNextInfo(e);
 }
 
+// Leg to the right, until the target is reached.
 void em2b_move_r(Entity *e) {
     MoveDir(e);
     if (V(e)->targetX > e->x.HALF.HI) {
@@ -73,6 +81,7 @@ void em2b_move_r(Entity *e) {
     em2b_getNextInfo(e);
 }
 
+// Leg down and to the right, until the target is reached.
 void em2b_move_dr(Entity *e) {
     MoveDir(e);
     if (V(e)->targetY > e->y.HALF.HI || V(e)->targetX > e->x.HALF.HI) {
@@ -83,6 +92,7 @@ void em2b_move_dr(Entity *e) {
     em2b_getNextInfo(e);
 }
 
+// Leg downwards, until the target is reached.
 void em2b_move_d(Entity *e) {
     MoveDir(e);
     if (V(e)->targetY > e->y.HALF.HI) {
@@ -92,6 +102,7 @@ void em2b_move_d(Entity *e) {
     em2b_getNextInfo(e);
 }
 
+// Leg down and to the left, until the target is reached.
 void em2b_move_dl(Entity *e) {
     MoveDir(e);
     if (V(e)->targetY > e->y.HALF.HI) {
@@ -105,6 +116,7 @@ void em2b_move_dl(Entity *e) {
     em2b_getNextInfo(e);
 }
 
+// Leg to the left, until the target is reached.
 void em2b_move_l(Entity *e) {
     MoveDir(e);
     if (V(e)->targetX < e->x.HALF.HI) {
@@ -114,6 +126,7 @@ void em2b_move_l(Entity *e) {
     em2b_getNextInfo(e);
 }
 
+// Leg up and to the left, until the target is reached.
 void em2b_move_ul(Entity *e) {
     MoveDir(e);
     if (V(e)->targetY < e->y.HALF.HI || V(e)->targetX < e->x.HALF.HI) {
@@ -124,6 +137,7 @@ void em2b_move_ul(Entity *e) {
     em2b_getNextInfo(e);
 }
 
+// Wait leg: stays for the given frames, then takes the next leg.
 void em2b_move_wait(Entity *e) {
     if (--e->timer != 0) {
         return;
@@ -131,6 +145,8 @@ void em2b_move_wait(Entity *e) {
     em2b_getNextInfo(e);
 }
 
+// Reads the next entry of the route and starts it (a wait, or a direction with distance and speed). At the end mark
+// 0xffff the route starts over.
 void em2b_getNextInfo(Entity *e) {
     if (V(e)->pathCursor[0] == 0xffff) {
         V(e)->pathCursor = V(e)->pathStart;

@@ -3,7 +3,7 @@
 
 #include "engine/player.h"
 
-// Overlay for the enemy whose functions start at 0x0204112c (actor identity not known yet).
+// Overlay for the enemy whose functions start at 0x0204112c (the actor is not identified).
 typedef struct Vars_0204112c {
     /* 00 */ u8 unk_00[0x64];
     /* 64 */ Entity *target;      // player the enemy tracks

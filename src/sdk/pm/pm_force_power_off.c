@@ -5,6 +5,7 @@
 #include "sdk/mi/mi_dma.h"
 #include "sdk/pm/pm.h"
 
+// Requests power off until the request is accepted, then stops all DMA and halts for good.
 void PM_ForceToPowerOff(void) {
     while (PMi_ForceToPowerOff() != 0) {
         OS_SpinWaitSysCycles(0x51d23);

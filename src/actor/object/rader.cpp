@@ -5,14 +5,15 @@
 #include "actor/object/setwork.h"
 #include "engine/map_state.h"
 
-// Rader (radar) parent and child actors (module rader). Address -> name:
-//   0x0206305c Set10, 0x020630b0 raderParent (original names)
+// Radar actors (module rader; set object 0x10): type 0 is the parent, which follows the screen and tells where the
+// players are, the others are the marks of single players.
 
 extern const EntityFunc rp_actions[]; // indexed by e->action (parent)
 
 void raderChild(Entity *e);
 void raderParent(Entity *e);
 
+// Runs the parent (type 0) or a mark. A mark records itself in gameState.radarChild while it is visible and then hides.
 void Set10(Entity *e) {
     if (e->type == 0) {
         raderParent(e);
@@ -23,13 +24,12 @@ void Set10(Entity *e) {
     e->spriteSettings.draw = 0;
 }
 
+// Runs the handler of the parent's current action.
 void raderParent(Entity *e) {
     rp_actions[e->action](e);
 }
 
-// Rader parent, third unit (module rader). Address -> name:
-//   0x020630cc rp_init (original name)
-
+// Creates one radar mark per player (not for the own player in wireless play).
 void rp_init(Entity *e) {
     Entity *child;
     s32 k;
@@ -65,8 +65,8 @@ typedef struct Vars_RaderParent {
     /* 78 */ u8 slot[4];      // per player: index among the players on the same side
 } Vars_RaderParent;
 
-// rp_main, 0x02063194: keeps the radar parent on the screen centre, handles the radar toggle key of the local player
-// (spawns a set object, 0xff when switching on) and classifies every other player by the screen side he is off.
+// Keeps the parent on the screen centre, toggles the radar with SELECT or on a SinglePlay request, and notes for every
+// other player on which side off the screen they are and their place in that side's row.
 void rp_main(Entity *e) {
     Vars_RaderParent *v = VARS(Vars_RaderParent, e);
     u8 me;
@@ -137,11 +137,9 @@ void rp_main(Entity *e) {
     }
 }
 
-// Radar (rader) child object. Address -> name:
-//   0x020633bc raderChild (original name)
-
 extern const EntityFunc raderChildTable[]; // raderChildTable, indexed by e->action
 
+// Runs the handler of a mark's current action and puts it in front.
 void raderChild(Entity *e) {
     raderChildTable[e->action](e);
     e->spriteSettings.drawList = 0;
@@ -149,9 +147,7 @@ void raderChild(Entity *e) {
     e->spriteSettings.oamPriority = 1;
 }
 
-// Rader child actor, second unit (module rader). Address -> name:
-//   0x02063400 rc_init (original name)
-
+// Sets up the mark: sprite 0x15, palette and animation by player (type2).
 void rc_init(Entity *e) {
     e->spriteIndex = 0x15;
     e->spriteSettings.palette = e->type2 + 7;

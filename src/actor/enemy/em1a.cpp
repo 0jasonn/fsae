@@ -4,10 +4,10 @@
 #include "global.h"
 #include "actor/enemy/em1a.h"
 
-// Actor em1a (original names from the debug build): Em1a, em1a_normal, em1a_damage, em1a_init,
-// em1a_revivalwait, em1a_move, em1a_move_u, em1a_move_ur, em1a_move_r, em1a_move_dr, em1a_move_d,
-// em1a_move_dl, em1a_move_l, em1a_move_ul, em1a_move_wait. em1a_getNextInfo is in the next unit.
+// Actor em1a: floats along a route read from the area's data (straight legs in eight directions and waits). When hit it
+// bursts and a new one comes back at the start after a while.
 
+// Per-frame update: runs the handler for the enemy's condition (GetNextFunction).
 void Em1a(Entity *e) {
     if (data_0212c540.unk_2 > 1) {
         func_02084700(e);
@@ -15,10 +15,13 @@ void Em1a(Entity *e) {
     em1a_actions[GetNextFunction(e)](e);
 }
 
+// Normal condition: runs the handler of the current action.
 void em1a_normal(Entity *e) {
     em1a_normalActions[e->action](e);
 }
 
+// Damage handler: explodes, creates a replacement at the home position that comes back after 720 frames, and removes
+// itself.
 void em1a_damage(Entity *e) {
     Entity *set;
     Entity *child;
@@ -40,6 +43,7 @@ void em1a_damage(Entity *e) {
     PutObjWork(e);
 }
 
+// Remembers the home position, reads the first leg of its route and starts either floating or waiting to come back.
 void em1a_init(Entity *e) {
     Vars_Em1a *vars = VARS(Vars_Em1a, e);
 
@@ -61,6 +65,7 @@ void em1a_init(Entity *e) {
     }
 }
 
+// Waits to come back, blinking during the last 120 frames.
 void em1a_revivalwait(Entity *e) {
     Vars_Em1a *vars = VARS(Vars_Em1a, e);
 
@@ -76,12 +81,14 @@ void em1a_revivalwait(Entity *e) {
     }
 }
 
+// Bobs up and down, animates and runs the handler of the current leg (subAction).
 void em1a_move(Entity *e) {
     e->z.HALF.HI = em1a_bobTable[((frameCounter.frame + e->subtimer) & 0x30) >> 4];
     UpdateAnimationSingleFrame(e);
     em1a_moveActions[e->subAction](e);
 }
 
+// Leg upwards: moves until the target is reached, then takes the next leg.
 void em1a_move_u(Entity *e) {
     Vars_Em1a *vars = VARS(Vars_Em1a, e);
 
@@ -93,6 +100,7 @@ void em1a_move_u(Entity *e) {
     em1a_getNextInfo(e);
 }
 
+// Leg up and to the right, until the target is reached.
 void em1a_move_ur(Entity *e) {
     Vars_Em1a *vars = VARS(Vars_Em1a, e);
 
@@ -105,6 +113,7 @@ void em1a_move_ur(Entity *e) {
     em1a_getNextInfo(e);
 }
 
+// Leg to the right, until the target is reached.
 void em1a_move_r(Entity *e) {
     Vars_Em1a *vars = VARS(Vars_Em1a, e);
 
@@ -116,6 +125,7 @@ void em1a_move_r(Entity *e) {
     em1a_getNextInfo(e);
 }
 
+// Leg down and to the right, until the target is reached.
 void em1a_move_dr(Entity *e) {
     Vars_Em1a *vars = VARS(Vars_Em1a, e);
 
@@ -128,6 +138,7 @@ void em1a_move_dr(Entity *e) {
     em1a_getNextInfo(e);
 }
 
+// Leg downwards, until the target is reached.
 void em1a_move_d(Entity *e) {
     Vars_Em1a *vars = VARS(Vars_Em1a, e);
 
@@ -139,6 +150,7 @@ void em1a_move_d(Entity *e) {
     em1a_getNextInfo(e);
 }
 
+// Leg down and to the left, until the target is reached.
 void em1a_move_dl(Entity *e) {
     Vars_Em1a *vars = VARS(Vars_Em1a, e);
 
@@ -151,6 +163,7 @@ void em1a_move_dl(Entity *e) {
     em1a_getNextInfo(e);
 }
 
+// Leg to the left, until the target is reached.
 void em1a_move_l(Entity *e) {
     Vars_Em1a *vars = VARS(Vars_Em1a, e);
 
@@ -162,6 +175,7 @@ void em1a_move_l(Entity *e) {
     em1a_getNextInfo(e);
 }
 
+// Leg up and to the left, until the target is reached.
 void em1a_move_ul(Entity *e) {
     Vars_Em1a *vars = VARS(Vars_Em1a, e);
 
@@ -174,14 +188,13 @@ void em1a_move_ul(Entity *e) {
     em1a_getNextInfo(e);
 }
 
+// Wait leg: stays for the given frames, then takes the next leg.
 void em1a_move_wait(Entity *e) {
     if (--e->timer != 0) {
         return;
     }
     em1a_getNextInfo(e);
 }
-
-// Actor em1a (original names from the debug build): em1a_getNextInfo (second unit; the first is em1a.cpp).
 
 // One route entry: bit 15 of cmd selects a wait of `distance` frames, otherwise cmd holds the direction (bits 2..4 select
 // the move) and `distance`/`speed` the length and speed of the leg.
@@ -192,6 +205,8 @@ typedef struct Em1aRouteEntry {
     /* 06 */ u16 unk_06;
 } Em1aRouteEntry;
 
+// Reads the next entry of the route and starts it (a wait, or a direction with distance and speed). At the end mark
+// 0xffff the route starts over.
 void em1a_getNextInfo(Entity *e) {
     Vars_Em1a *vars = VARS(Vars_Em1a, e);
     Em1aRouteEntry *entry;

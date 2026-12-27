@@ -3,14 +3,11 @@
 #include "global.h"
 #include "engine/player.h"
 
-// Actor em2d: Em2d, em2c_type0_init_034878, type0_1stDemo, em2c_type0_1stDemoWait_034b44, type0_1stWait,
-// type0_1stOpen, type0_1stCercle, type0_1stClose, type0_2ndDemo, type0_2ndGetdir, em2c_type0_2ndMove_034ea0,
-// type0_2ndAttack, type0_2ndOpen, type0_2ndBlossom, type0_2ndClose, type0_3rdDemo, type0_3rdCercle, type0_3rdOpen,
-// type0_3rdBlossom, type0_3rdClose, type0_3rdAimInit, type0_3rdAimMove, type0_3rdAttack, type0_DieDemo0,
-// type0_DieDemo1, type0_DieDemo2, em2c_type1_init_0356bc, em2c_type1_wait_0356f4, type1_attackWait, type1_attack,
-// damageSet, damagecheck, openInit, differentColSet, openEndSet, closeInit, closeEndSet, kukiSet, flowerDie, seedSet,
-// cercleMoveC, cercleMove2, cercleMoveC2, testiRupeeSet.
+// Actor em2d, a flower of the plant boss: type 0 is the flower head, with one behaviour for each of the three stages
+// (type2), type 1 its petal. A flower is closed or open; when open, only the player of its colour can hurt it.
 
+// Per-frame update: runs the current action of the head or petal. In single player mode notes a switch of player, which
+// delays retargeting for 180 frames.
 void Em2d(Entity *e) {
     if (e->type == 0) {
         em2d_type0Actions[e->action](e);
@@ -30,6 +27,7 @@ void Em2d(Entity *e) {
     }
 }
 
+// Creates the petal and stem, then sets health, start action and picture for the stage.
 void em2c_type0_init_034878(Entity *e) {
     if (kukiSet(e) == 0) {
         return;
@@ -81,6 +79,7 @@ void em2c_type0_init_034878(Entity *e) {
     em2d_retargetState.lastPlayer = 0;
 }
 
+// First stage opening scene: after the delay the head comes out, circling further and further from the base.
 void type0_1stDemo(Entity *e) {
     if (gameState.periodicFlag & 0x80) {
         return;
@@ -101,6 +100,7 @@ void type0_1stDemo(Entity *e) {
     }
 }
 
+// Waits, then sets the flower's event flag (its levers appear) and starts to circle.
 void em2c_type0_1stDemoWait_034b44(Entity *e) {
     if (--e->timer != 0) {
         return;
@@ -111,6 +111,7 @@ void em2c_type0_1stDemoWait_034b44(Entity *e) {
     VE(e->parent)->eventFlags |= (u8)flagBits[V(e)->eventBitIndex];
 }
 
+// Circles closed for a time, then opens.
 void type0_1stWait(Entity *e) {
     cercleMoveC2(e);
     if (--e->timer != 0) {
@@ -122,6 +123,7 @@ void type0_1stWait(Entity *e) {
     V(e)->petal->spriteSettings.palette = V(e)->petal->spriteSettings.basePalette;
 }
 
+// Waits for the opening animation, still circling.
 void type0_1stOpen(Entity *e) {
     cercleMove2(e);
     if (V(e)->petal != NULL) {
@@ -136,6 +138,7 @@ void type0_1stOpen(Entity *e) {
     openEndSet(e);
 }
 
+// Open and circling for 90 frames or more: takes hits, and closes once it is not flashing.
 void type0_1stCercle(Entity *e) {
     if (damagecheck(e) != 0 && e->health == 0) {
         flowerDie(e);
@@ -155,6 +158,7 @@ void type0_1stCercle(Entity *e) {
     }
 }
 
+// Waits for the closing animation, then circles closed again.
 void type0_1stClose(Entity *e) {
     cercleMove2(e);
     if (V(e)->petal != NULL) {
@@ -170,6 +174,7 @@ void type0_1stClose(Entity *e) {
     InitAnimationForceUpdate(e, (e->animationState = ((e->direction + 2) >> 2) & 7) + 0x14);
 }
 
+// Second stage start: after the delay sets the flower's event flag.
 void type0_2ndDemo(Entity *e) {
     if (--e->timer != 0) {
         return;
@@ -179,6 +184,7 @@ void type0_2ndDemo(Entity *e) {
     EnqueueSFX(0x9e);
 }
 
+// Picks a target player and flies towards them for 180 to 243 frames.
 void type0_2ndGetdir(Entity *e) {
     if (e->timer != 0) {
         e->timer--;
@@ -208,6 +214,7 @@ void type0_2ndGetdir(Entity *e) {
     InitAnimationForceUpdate(e, (e->animationState = ((e->direction + 2) >> 2) & 7) + 0x14);
 }
 
+// Flies after the target, then attacks. A lever flag (phaseFlags bit 7) makes it open instead.
 void em2c_type0_2ndMove_034ea0(Entity *e) {
     if (V(e)->phaseFlags & 0x80) {
         e->action = 0xb;
@@ -234,6 +241,7 @@ void em2c_type0_2ndMove_034ea0(Entity *e) {
     }
 }
 
+// Spits a seed during the attack animation; a lever flag makes it open instead.
 void type0_2ndAttack(Entity *e) {
     if (V(e)->phaseFlags & 0x80) {
         e->action = 0xb;
@@ -252,6 +260,7 @@ void type0_2ndAttack(Entity *e) {
     }
 }
 
+// Waits for the opening animation.
 void type0_2ndOpen(Entity *e) {
     if (V(e)->petal != NULL) {
         UpdateAnimationSingleFrame(V(e)->petal);
@@ -265,6 +274,7 @@ void type0_2ndOpen(Entity *e) {
     openEndSet(e);
 }
 
+// Open for 240 frames: takes hits, then closes once it is not flashing.
 void type0_2ndBlossom(Entity *e) {
     if (e->timer != 0) {
         e->timer--;
@@ -284,6 +294,7 @@ void type0_2ndBlossom(Entity *e) {
     closeInit(e);
 }
 
+// Waits for the closing animation, then flies again.
 void type0_2ndClose(Entity *e) {
     if (V(e)->petal != NULL) {
         UpdateAnimationSingleFrame(V(e)->petal);
@@ -298,6 +309,7 @@ void type0_2ndClose(Entity *e) {
     closeEndSet(e);
 }
 
+// Third stage: flies out from the base, then sets the flower's event flag.
 void type0_3rdDemo(Entity *e) {
     MoveDir(e);
     if (--e->timer != 0) {
@@ -309,6 +321,7 @@ void type0_3rdDemo(Entity *e) {
     VE(e->parent)->eventFlags |= (u8)flagBits[V(e)->eventBitIndex];
 }
 
+// Circles round the base until both lever flags are set, then opens.
 void type0_3rdCercle(Entity *e) {
     if ((V(e)->phaseFlags & 0xc0) == 0xc0) {
         e->action = 0x10;
@@ -321,6 +334,7 @@ void type0_3rdCercle(Entity *e) {
     cercleMoveC(e);
 }
 
+// Waits for the opening animation.
 void type0_3rdOpen(Entity *e) {
     if (V(e)->petal != NULL) {
         UpdateAnimationSingleFrame(V(e)->petal);
@@ -334,6 +348,7 @@ void type0_3rdOpen(Entity *e) {
     openEndSet(e);
 }
 
+// Open for 240 frames. When health runs out the death scene starts; else it closes again.
 void type0_3rdBlossom(Entity *e) {
     if (e->timer != 0) {
         e->timer--;
@@ -366,6 +381,7 @@ void type0_3rdBlossom(Entity *e) {
     closeInit(e);
 }
 
+// Waits for the closing animation; by turns it then circles or aims at a player.
 void type0_3rdClose(Entity *e) {
     if (V(e)->petal != NULL) {
         UpdateAnimationSingleFrame(V(e)->petal);
@@ -388,6 +404,7 @@ void type0_3rdClose(Entity *e) {
     InitAnimationForceUpdate(e, (e->animationState = ((e->direction + 2) >> 2) & 7) + 0x14);
 }
 
+// Picks a target player and starts to follow them for 120 frames.
 void type0_3rdAimInit(Entity *e) {
     if (e->timer != 0) {
         e->timer--;
@@ -410,6 +427,7 @@ void type0_3rdAimInit(Entity *e) {
     InitAnimationForceUpdate(e, (e->animationState = ((e->direction + 2) >> 2) & 7) + 0x14);
 }
 
+// Follows the target, then attacks; both lever flags make it open instead.
 void type0_3rdAimMove(Entity *e) {
     if ((V(e)->phaseFlags & 0xc0) == 0xc0) {
         e->action = 0x10;
@@ -445,6 +463,7 @@ void type0_3rdAimMove(Entity *e) {
     }
 }
 
+// Spits a seed during the attack animation; both lever flags make it open instead.
 void type0_3rdAttack(Entity *e) {
     if ((V(e)->phaseFlags & 0xc0) == 0xc0) {
         e->action = 0x10;
@@ -465,6 +484,7 @@ void type0_3rdAttack(Entity *e) {
     }
 }
 
+// Death scene: darts about for 180 frames.
 void type0_DieDemo0(Entity *e) {
     if (e->iframes != 0) {
         return;
@@ -480,6 +500,7 @@ void type0_DieDemo0(Entity *e) {
     MoveDir(e);
 }
 
+// Death scene: shakes for a moment.
 void type0_DieDemo1(Entity *e) {
     e->x.HALF.HI += em2d_dieSway[e->timer & 3];
     if (++e->timer >= 0x3c) {
@@ -488,6 +509,7 @@ void type0_DieDemo1(Entity *e) {
     }
 }
 
+// Death scene: after 30 frames dies (flowerDie).
 void type0_DieDemo2(Entity *e) {
     if (--e->timer != 0) {
         return;
@@ -495,6 +517,7 @@ void type0_DieDemo2(Entity *e) {
     flowerDie(e);
 }
 
+// Sets up the petal: not hittable.
 void em2c_type1_init_0356bc(Entity *e) {
     e->action = 1;
     e->health = 0xff;
@@ -503,6 +526,7 @@ void em2c_type1_init_0356bc(Entity *e) {
     e->hitbox = em2d_type1Hitbox;
 }
 
+// Petal waits: when it belongs to the last flower, of the first stage, and is open, it starts to shoot.
 void em2c_type1_wait_0356f4(Entity *e) {
     Entity *parent = e->parent;
     if (parent->type2 != 0 || VCT(parent->parent)->flowerCount != 1) {
@@ -515,6 +539,7 @@ void em2c_type1_wait_0356f4(Entity *e) {
     e->timer = (Random() + 0x1e) & 0xf;
 }
 
+// Pause between shots; back to waiting when the flower closes.
 void type1_attackWait(Entity *e) {
     if (--e->timer == 0) {
         e->action = 3;
@@ -525,6 +550,7 @@ void type1_attackWait(Entity *e) {
     }
 }
 
+// Hops and shoots at a random player (tama 0xd); back to waiting when the flower closes.
 void type1_attack(Entity *e) {
     e->z.HALF.HI = em2d_attackZ[(e->frame >> 4) & 3];
     e->parent->z.HALF.HI = e->z.HALF.HI;
@@ -546,6 +572,7 @@ void type1_attack(Entity *e) {
     }
 }
 
+// Takes the health off the flower for the hit on src and makes head and petal flash.
 void damageSet(Entity *e, Entity *src) {
     V(e)->phaseFlags |= 1;
     u8 damage = src->contactedEntity->attackDamage;
@@ -561,6 +588,8 @@ void damageSet(Entity *e, Entity *src) {
     EnqueueSFX(0x2d);
 }
 
+// Checks the hits on head and petal against the colours: each one counts only for the player of its colour, and with
+// two colours both must be hit. Returns TRUE when damage was done.
 BOOL damagecheck(Entity *e) {
     Entity *other = V(e)->petal;
     if (other != NULL && other->spriteSettings.basePalette == e->spriteSettings.basePalette) {
@@ -645,6 +674,7 @@ void openInit(Entity *e) {
     EnqueueSFX(0xa2);
 }
 
+// In wireless mode gives the petal a colour different from the head's.
 void differentColSet(Entity *e) {
     if (V(e)->petal == NULL) {
         return;
@@ -656,6 +686,7 @@ void differentColSet(Entity *e) {
     V(e)->petal->spriteSettings.palette = V(e)->petal->spriteSettings.basePalette;
 }
 
+// The flower is open: head and petal can be hit.
 void openEndSet(Entity *e) {
     Entity *other = V(e)->petal;
     if (other == NULL) {
@@ -668,6 +699,7 @@ void openEndSet(Entity *e) {
     V(e)->petal->frameDuration += Random() & 7;
 }
 
+// Starts to close: the petal can no longer be hit.
 void closeInit(Entity *e) {
     Entity *other = V(e)->petal;
     e->hitType = 0x40;
@@ -679,6 +711,7 @@ void closeInit(Entity *e) {
     InitAnimationForceUpdate(e, 6);
 }
 
+// The flower is closed: back to the base's palette, petal hidden.
 void closeEndSet(Entity *e) {
     V(e)->phaseFlags &= 0x3f;
     e->spriteSettings.basePalette = e->parent->spriteSettings.palette;
@@ -689,6 +722,8 @@ void closeEndSet(Entity *e) {
     InitAnimationForceUpdate(e, 3);
 }
 
+// Creates the petal and three stem (kuki) pieces and enters the stem in a free slot of the stem manager (child).
+// Returns FALSE when there are not enough free objects.
 BOOL kukiSet(Entity *e) {
     Entity *partA;
     Entity *partB;
@@ -754,6 +789,7 @@ BOOL kukiSet(Entity *e) {
     return FALSE;
 }
 
+// Frees the flower's slot, lowers the flower count, leaves an effect and items, and removes the flower.
 void flowerDie(Entity *e) {
     *V(e)->segmentSlot = NULL;
     VCT(e->parent)->flowerCount--;
@@ -771,6 +807,7 @@ void flowerDie(Entity *e) {
     }
 }
 
+// Spits a seed (tama 0xe) from the mouth in the facing direction.
 void seedSet(Entity *e) {
     Entity *proj = GetTamaWork(0xe);
     if (proj == NULL) {
@@ -796,12 +833,14 @@ void cercleMoveC(Entity *e) {
     MoveDir(e);
 }
 
+// Circles the base at distance orbitRadius.
 void cercleMove2(Entity *e) {
     e->direction++;
     e->x.HALF.HI = e->parent->x.HALF.HI + ((V(e)->orbitRadius * trigTable[e->direction]) >> 8);
     e->y.HALF.HI = e->parent->y.HALF.HI - ((V(e)->orbitRadius * trigTable[e->direction + 0x40]) >> 8);
 }
 
+// Like cercleMove2, also turning the picture along the circle.
 void cercleMoveC2(Entity *e) {
     e->direction++;
     int anim = ((e->direction + 0x10) >> 5) & 7;
@@ -813,6 +852,7 @@ void cercleMoveC2(Entity *e) {
     e->y.HALF.HI = e->parent->y.HALF.HI - ((V(e)->orbitRadius * trigTable[e->direction + 0x40]) >> 8);
 }
 
+// Drops four items in a fan away from the base.
 void testiRupeeSet(Entity *e) {
     if (e->type >= 2) {
         return;

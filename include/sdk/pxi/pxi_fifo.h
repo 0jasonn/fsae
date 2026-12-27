@@ -28,7 +28,6 @@ s32 PXI_SendWordByFifo(u32 tag, u32 data, u32 err);
 
 void PXI_InitFifo(void);
 
-// Not decompiled yet.
 void PXI_SetFifoRecvCallback(u32 tag, PxiFifoCallbackFn callback);
 void PXIi_HandlerRecvFifoNotEmpty(void);
 #ifdef __cplusplus

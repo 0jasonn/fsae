@@ -2,15 +2,16 @@
 #include "actor/object/set01.h"
 #include "global.h"
 
-// Set01 actor (module set01). Address -> name:
-//   0x02058d50 Set01 (original name)
-//   0x02058d6c set01_init (original name)
-//   0x02058e7c set01_spawnRandom: not matching yet, see scratch/agentF/nonmatching
+// Set object 1 (module set01): what a dying enemy leaves (EmDie): the puff with its item drop, and the longer explosion
+// of a boss. type is the enemy, type2 its deathType.
 
+// Runs the handler of the current action.
 void Set01(Entity *e) {
     set01_actions[e->action](e);
 }
 
+// Sets up the puff (timer: the player whose item level is used). With type2 bit 0 sets up the boss explosion instead
+// and picks the drop row from the time played (under 1, 3 or 5 minutes).
 void set01_init(Entity *e) {
     Entity *child;
     if ((e->type2 & 1) != 0) {
@@ -48,6 +49,8 @@ void set01_init(Entity *e) {
     }
 }
 
+// At the end of the puff drops the item picked from the drop table of the enemy and the player's item level, then
+// removes itself.
 void set01_spawnRandom(Entity *e) {
     UpdateAnimationSingleFrame(e);
     if (e->frame == 0x80) {
@@ -65,11 +68,10 @@ void set01_spawnRandom(Entity *e) {
     }
 }
 
-// Set01 actor, second unit (module set01). Address -> name:
-//   0x02058f18 set01_boss (original name)
-
 extern const s8 set01_bossEffectOffsets[]; // (dx, dy) pairs, indexed by subtimer, moved to the child each frame
 
+// Boss explosion: a puff every 10 frames at the next offset; after the last one removes the boss (child) and goes on to
+// the drops.
 void set01_boss(Entity *e) {
     Entity *child;
 

@@ -2,8 +2,7 @@
 #include "global.h"
 #include "actor/object/set4f_actions.h"
 
-// Set4f actor (module set4f), action 2. Address -> name:
-//   0x0205e914 set4f_move (original name)
+// Actor set4f, its last action.
 
 typedef struct Vars_Set4fMove {
     /* 00 */ u8 unk_00[0x78];

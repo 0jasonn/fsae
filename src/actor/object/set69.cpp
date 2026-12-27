@@ -5,17 +5,21 @@
 #include "actor/object/set69_3.h"
 #include "engine/message_request.h"
 
-// Set69 actor (module set69).
+// Actor set69: a scene in the middle of the area. Type 0 runs it step by step (camera, players, sparks, messages,
+// sucking in), types 1 to 4 are its pictures. The file also holds rr_plset.
 
+// Runs the handler of the actor's type.
 void Set69(Entity *e) {
     set69_typeActions[e->type](e);
 }
 
+// Runs the current step of the scene and keeps the players bound.
 void set69_type0(Entity *e) {
     set69_type0Actions[e->action](e);
     BindPlayers();
 }
 
+// Places the scene actor, takes the camera and places the players.
 void rr_type0_init_075a9c(Entity *e) {
     e->action = 1;
     e->speed = 0x180;
@@ -27,11 +31,13 @@ void rr_type0_init_075a9c(Entity *e) {
     rr_plset(e);
 }
 
+// Moves the parent to the position of this actor.
 void set69_type0_follow(Entity *e) {
     e->action = 2;
     ObjPosCopy(e, e->parent);
 }
 
+// Waits until the camera has reached the actor, then starts a fade and a wait.
 void type0_scrWait(Entity *e) {
     if (e->x.HALF.HI == mapState.scrollX + 0x80 &&
         e->y.HALF.HI == mapState.scrollY + 0x60) {
@@ -41,6 +47,7 @@ void type0_scrWait(Entity *e) {
     }
 }
 
+// After the wait, moves down to y 0x1a8 (kamera: the camera follows).
 void type0_kameradown(Entity *e) {
     if (e->timer != 0) {
         e->timer--;
@@ -55,6 +62,7 @@ void type0_kameradown(Entity *e) {
     e->timer = 0x1e;
 }
 
+// After the wait, turns all players to face down.
 void type0_wait0(Entity *e) {
     u8 i;
 
@@ -86,6 +94,7 @@ void type0_wait1(Entity *e) {
     }
 }
 
+// After the wait, clears area mask 0 and puts a set68 effect beside every player (kamae: stance).
 void type0_waitkamae(Entity *e) {
     Entity *spawn;
     u8 i;
@@ -105,6 +114,7 @@ void type0_waitkamae(Entity *e) {
     }
 }
 
+// After the wait, sets area mask 0 to 1 and makes the rising set68 object beside every player.
 void type0_wait2(Entity *e) {
     Entity *spawn;
     u8 i;
@@ -125,6 +135,7 @@ void type0_wait2(Entity *e) {
     SoundReq(0x21c);
 }
 
+// After the wait, turns upward and sets area mask 0 to 2, which starts the rising objects.
 void type0_wait3(Entity *e) {
     e->timer--;
     if (e->timer != 0) {
@@ -135,6 +146,7 @@ void type0_wait3(Entity *e) {
     em12_typeMasks[0] = 2;
 }
 
+// Moves up to y 0x118, then waits 100 frames.
 void type0_up(Entity *e) {
     MoveDir(e);
     if (e->y.HALF.HI > 0x118) {
@@ -168,6 +180,8 @@ void type0_wait4(Entity *e) {
 }
 #pragma opt_propagation reset
 
+// After the wait shows message 0x1f4. Once it is open and no player has key bit 0x1000, puts a type 1 picture below and
+// removes the parent.
 void type0_wait5(Entity *e) {
     Entity *spawn;
     Entity *parent;
@@ -215,6 +229,7 @@ void type0_wait5(Entity *e) {
     e->action = 0xc;
 }
 
+// Waits until the child has health 0, then flashes the screen (suikomi: sucking in).
 void type0_suikomi(Entity *e) {
     UpdateAnimationSingleFrame(e);
     if (e->child->health != 0) {
@@ -227,6 +242,7 @@ void type0_suikomi(Entity *e) {
     MakeFadeBuff256(0x100);
 }
 
+// Loads the map of the scene again after 3 frames, and after 5 more starts a fade and the next wait.
 void type0_bgreset(Entity *e) {
     e->timer--;
     if (e->timer == 5) {
@@ -242,6 +258,7 @@ void type0_bgreset(Entity *e) {
     FadeSet(2, 4);
 }
 
+// After the wait, sets area mask 0 to 1 and turns downward.
 void type0_wait6(Entity *e) {
     UpdateAnimationSingleFrame(e);
     e->timer--;
@@ -255,6 +272,7 @@ void type0_wait6(Entity *e) {
     em12_typeMasks[0] = 1;
 }
 
+// After the wait, moves down to y 0x1f8 and changes to animation 1.
 void type0_down(Entity *e) {
     s32 y;
 
@@ -274,6 +292,7 @@ void type0_down(Entity *e) {
     SoundReq(y + 0x2e);
 }
 
+// Changes to animation 2 and starts a 120-frame wait (sasaru: to stick in).
 void type0_sasaru(Entity *e) {
     UpdateAnimationSingleFrame(e);
     e->action = 0x11;
@@ -281,6 +300,7 @@ void type0_sasaru(Entity *e) {
     InitAnimationForceUpdate(e, 2);
 }
 
+// After the wait, fades out and changes to subtask 0xa.
 void type0_wait7(Entity *e) {
     UpdateAnimationSingleFrame(e);
     e->timer--;
@@ -292,10 +312,12 @@ void type0_wait7(Entity *e) {
     ChangeSubTask(0xa);
 }
 
+// Runs the handler of the current action.
 void set69_type1(Entity *e) {
     set69_type1Actions[e->action](e);
 }
 
+// Creates the type 2 picture and sets up affine scaling at size 0x100.
 void rr_type1_init_07623c(Entity *e) {
     Entity *spawn;
     Vars_Set69Type1 *v;
@@ -322,6 +344,7 @@ void rr_type1_init_07623c(Entity *e) {
     ObjAffineSet2(&scrollArgs, e);
 }
 
+// After 8 frames creates the type 3 effect and starts a 240-frame wait before being sucked in.
 void rr_type1_wait_0762f4(Entity *e) {
     Entity *spawn;
     Vars_Set69Type1 *v;
@@ -344,6 +367,7 @@ void rr_type1_wait_0762f4(Entity *e) {
     ObjPosCopy(e, spawn);
 }
 
+// Shakes for the timer, then rises while getting narrower, blinks at the end and is removed (suikomare: sucked in).
 void type1_suikomare(Entity *e) {
     Vars_Set69Type1 *v;
 
@@ -384,6 +408,7 @@ void type1_suikomare(Entity *e) {
     PutObjWork(e);
 }
 
+// Follows the parent with the same width until the parent's health is 0.
 void set69_type2(Entity *e) {
     if (e->action == 0) {
         e->action = 1;
@@ -403,6 +428,7 @@ void set69_type2(Entity *e) {
     PutObjWork(e);
 }
 
+// Plays animation 2 for the timer, blinking in the last frames.
 void set69_type3(Entity *e) {
     if (e->action == 0) {
         e->action = 1;
@@ -424,6 +450,7 @@ void set69_type3(Entity *e) {
     e->spriteSettings.draw ^= 1;
 }
 
+// Shows animation 3.
 void set69_type4(Entity *e) {
     if (e->action == 0) {
         e->action = 1;

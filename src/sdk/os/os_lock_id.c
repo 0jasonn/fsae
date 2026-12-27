@@ -3,6 +3,7 @@
 // `ldr r0, =-3` from a literal pool (mwcc always encodes -3 as mvn) and OS_GetLockID is a leaf around clz.
 #include "sdk/os/os_lock.h"
 
+// Takes a free lock ID (0x40 to 0x7f) and returns it, or -3 if none is left.
 asm s32 OS_GetLockID(void) {
     ldr r3, =0x2ffffb0
     ldr r1, [r3]
@@ -27,6 +28,7 @@ L_found:
     bx lr
 }
 
+// Returns a lock ID to the free set.
 asm void OS_ReleaseLockID(u16 lockId) {
     ldr r3, =0x2ffffb0
     cmp r0, #0x60

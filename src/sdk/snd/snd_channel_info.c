@@ -1,8 +1,11 @@
-// ROUND 19 (T3): matched with `#pragma optimization_level 3` around the function (bf.py pragma neighbour; opt_lifetimes off is not needed).
 #include "global.h"
 #include "types.h"
 #include "sdk/snd/snd_channel.h"
 
+// Needs #pragma optimization_level 3 to match.
+
+// Fills info with volume, pan and state of a channel: from its register value when the channel is locked, else from the
+// driver data. Returns 0 if channel is not 0 to 15.
 #pragma optimization_level 3
 s32 SND_ReadChannelInfo(const SndChannelWork *work, s32 channel, SndChannelInfo *info) {
     u32 reg;

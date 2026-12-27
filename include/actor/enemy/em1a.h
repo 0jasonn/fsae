@@ -26,7 +26,6 @@ extern const s8 em1a_bobTable[];          // em1a_bobTable, z offset from frameC
 
 #include "engine/data_0212c540.h"
 
-// Not yet in engine/functions.h
 void em1a_getNextInfo(Entity *e);
 
 #endif

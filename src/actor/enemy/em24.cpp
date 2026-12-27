@@ -5,10 +5,10 @@
 #include "actor/enemy/em24.h"
 #include "actor/enemy/em24_3.h"
 
-// Actor em24: fuwafuwa, Em24, em24_normal, em24_damage, em24_init, em24_wait, em24_move, em24_fugofugo, em24_aimInit,
-// em24_aimMove, em24_attackInit, em24_attack, swordset, charset, em24_waitSet, moveSet, aimSet, em24_crossCheck,
-// em24_kemuriSet, Em25, em25_normal, em25_damage.
+// Actor em24: a sword carrier (the sword is a second object, tama 9) that patrols, looks around, closes in on a player
+// and lunges. The entry points of em25 are at the end.
 
+// Floating bob (fuwafuwa): sets the height from fuwafuwaTable, one step every 4 frames, shifted by subtimer.
 void fuwafuwa(Entity *e) {
     s32 phase = (frameCounter.frame + e->subtimer) & 0xf;
     if ((phase & 3) == 0) {
@@ -16,15 +16,19 @@ void fuwafuwa(Entity *e) {
     }
 }
 
+// Per-frame update: runs the handler for the enemy's condition, then places the sword.
 void Em24(Entity *e) {
     EnemyFunctionHandler(e, em24_actions);
     swordset(e);
 }
 
+// Normal condition: runs the handler of the current action.
 void em24_normal(Entity *e) {
     em24_actionTable[e->action](e);
 }
 
+// Damage handler: makes the sword untouchable for a moment, lets an unaware enemy look around, then the shared
+// knockback.
 void em24_damage(Entity *e) {
     if (e->child != NULL) {
         if (e->child->iframes == 0) {
@@ -38,6 +42,7 @@ void em24_damage(Entity *e) {
     GenericKnockback(e, em24_actions);
 }
 
+// Creates the sword object and starts waiting.
 void em24_init(Entity *e) {
     Entity *child = GetTamaWork2(9);
     if (child == NULL) {
@@ -54,12 +59,15 @@ void em24_init(Entity *e) {
     em24_waitSet(e);
 }
 
+// Waits for the timer, then starts to patrol.
 void em24_wait(Entity *e) {
     if (--e->timer == 0) {
         moveSet(e);
     }
 }
 
+// Patrols for 240 frames, changing direction every 30 to 54 frames. A player within 0x34 makes it aim at them; at the
+// end it stops to look around.
 void em24_move(Entity *e) {
     V(e)->aimTarget = FindTargetInRange(e, 0x34, 0x34);
     if (V(e)->aimTarget != NULL) {
@@ -82,6 +90,8 @@ void em24_move(Entity *e) {
     }
 }
 
+// Looks around (fugofugo, snuffling): a player seen within 0x58 is aimed at, else it patrols again when the animation
+// ends.
 void em24_fugofugo(Entity *e) {
     UpdateAnimationSingleFrame(e);
     if (V(e)->aimTarget == NULL) {
@@ -96,6 +106,7 @@ void em24_fugofugo(Entity *e) {
     }
 }
 
+// Short pause after noticing a player, then follows them for 120 frames.
 void em24_aimInit(Entity *e) {
     if (--e->timer != 0) {
         return;
@@ -106,6 +117,8 @@ void em24_aimInit(Entity *e) {
     e->speed = 0x100;
 }
 
+// Follows the target; once it is in line and close in front (em24_crossCheck), starts the lunge. The sword does more
+// damage during it.
 void em24_aimMove(Entity *e) {
     if (e->subtimer != 0) {
         e->subtimer--;
@@ -128,6 +141,7 @@ void em24_aimMove(Entity *e) {
     }
 }
 
+// Steps back until animation frame flag 0x20 starts the lunge.
 void em24_attackInit(Entity *e) {
     LinearMoveDirection(e, 0x40, e->direction ^ 0x10);
     UpdateAnimationSingleFrame(e);
@@ -136,6 +150,7 @@ void em24_attackInit(Entity *e) {
     }
 }
 
+// Lunges forward with dust while the frame flag 0x20 is set, then waits.
 void em24_attack(Entity *e) {
     UpdateAnimationSingleFrame(e);
     if (e->frame & 0x20) {
@@ -148,6 +163,7 @@ void em24_attack(Entity *e) {
     }
 }
 
+// Puts the sword at the carrier's position with the hitbox for the facing side and frame, hittable when the carrier is.
 void swordset(Entity *e) {
     if (e->child == NULL) {
         return;
@@ -157,6 +173,7 @@ void swordset(Entity *e) {
     e->child->statusFlags = (e->child->statusFlags & 0x7f) | (e->statusFlags & 0x80);
 }
 
+// Switches to the animation baseAnim plus the facing side; on diagonals the current side is kept as long as it fits.
 void charset(Entity *e, u8 baseAnim) {
     u8 facing = ((e->direction + 4) & 0x18) >> 3;
     if ((e->animationState & 0x1c) == baseAnim) {
@@ -176,12 +193,14 @@ void charset(Entity *e, u8 baseAnim) {
     InitAnimationForceUpdate(e, e->animationState = baseAnim + facing);
 }
 
+// Starts a 60 frame wait.
 void em24_waitSet(Entity *e) {
     e->action = 1;
     e->timer = 0x3c;
     InitAnimationForceUpdate(e, e->animationState & 3);
 }
 
+// Starts the patrol.
 void moveSet(Entity *e) {
     e->action = 2;
     e->timer = 0xf0;
@@ -190,6 +209,7 @@ void moveSet(Entity *e) {
     V(e)->aimTarget = NULL;
 }
 
+// Turns to the target and starts the pause before following.
 void aimSet(Entity *e) {
     e->action = 4;
     e->timer = 0xf;
@@ -197,6 +217,7 @@ void aimSet(Entity *e) {
     charset(e, 0);
 }
 
+// Returns TRUE when the target is in line and less than 0x38 ahead in the facing direction.
 BOOL em24_crossCheck(Entity *e) {
     if (CheckTargetInLine(e, 0xc, V(e)->aimTarget) & 0x80) {
         switch (e->animationState & 3) {
@@ -225,6 +246,7 @@ BOOL em24_crossCheck(Entity *e) {
     return FALSE;
 }
 
+// Spawns a puff of dust (kemuri) every 4th animation step, behind the feet by facing.
 void em24_kemuriSet(Entity *e) {
     if ((e->frameDuration & 3) != 0) {
         return;
@@ -237,14 +259,17 @@ void em24_kemuriSet(Entity *e) {
     ObjPosCopyOfs32(e, smoke, (s32)offset[0] << 16, (s32)offset[1] << 16);
 }
 
+// Per-frame update of em25: runs the handler for the enemy's condition.
 void Em25(Entity *e) {
     EnemyFunctionHandler(e, em25_actions);
 }
 
+// Normal condition of em25: runs the handler of the current action.
 void em25_normal(Entity *e) {
     em25_stateTable[e->action](e);
 }
 
+// Damage handler of em25: an unaware enemy looks around, then the shared knockback.
 void em25_damage(Entity *e) {
     if (e->action <= 2) {
         e->action = 3;

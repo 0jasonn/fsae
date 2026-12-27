@@ -6,17 +6,16 @@
 #include "game/frame_load.h"
 #include "actor/object/frontcheck.h"
 
-// Set49 family (module set49), 0x0206f680 .. 0x0206f69c (dispatcher).
-// Address -> name: 0x0206f680 Set49
+// Actor set49: finds a cell of a known kind under itself and rewrites the block of cells around it, together with the
+// matching block up to 8 cells away, with the cell lists of the stage. Then it removes itself.
 
 // Action table of Set49, set49Table
 extern const EntityFunc set49Table[];
 
+// Runs the handler of the current action.
 void Set49(Entity *e) {
     set49Table[e->action](e);
 }
-
-// Set49 family, second unit (module set49), 0x0206f69c: set49_init (original name).
 
 // set49_init, 0x0206f69c: starts the action, computes the map cell and looks it up in searchTargetTable
 void set49_init(Entity *e) {
@@ -162,6 +161,8 @@ void set49_move(Entity *e) {
     PutObjWork(e);
 }
 
+// Looks up to 8 cells away in the direction of type for the matching cell kind and keeps it in foundCell (0xffff:
+// none).
 void searchCell(Entity *e) {
     Vars_Set49 *v = VARS(Vars_Set49, e);
     u16 cell;

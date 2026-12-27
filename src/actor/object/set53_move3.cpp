@@ -3,9 +3,6 @@
 #include "actor/object/set53_move3.h"
 #include "engine/map_state.h"
 
-// set53_move3 (0x020713a0): the boat hull moving on the water. Pushes the players aside, moves one pixel step at a
-// time through the current, turns on the flow cells, stops at the landing cells and places the jetty pieces around it.
-
 // Map cell column and row of a position
 static inline int Set53_CellX(s16 x) {
     return (x - mapState.originX) >> 4;
@@ -14,6 +11,8 @@ static inline int Set53_CellY(s16 y) {
     return (y - mapState.originY) >> 4;
 }
 
+// set53_move3 (0x020713a0): the boat hull moving on the water. Pushes the players aside, moves one pixel step at a time
+// through the current, turns on the flow cells, stops at the landing cells and places the jetty pieces around it.
 void set53_move3(Entity *e) {
     Vars_Set53Hull *v = VARS(Vars_Set53Hull, e);
     u16 *bg;

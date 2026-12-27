@@ -1,9 +1,8 @@
 #include "sdk/os/os_thread.h"
 #include "sdk/os/cp_context.h"
 
-// OS_InitContext (0x02017e4c): fills a thread's saved context (pc = function + 4, sp, cpsr 0x1f or 0x3f when the entry
-// address has the thumb bit, all other registers 0). Hand-written assembly in the original (NitroSDK os_context.c): the
-// `ands r1,r1,#1; movne r1,#0x3f; moveq r1,#0x1f` block reuses r1 after the stores, which mwcc never schedules (C drafts: 5 diff words).
+// Fills a thread context: pc = function + 4, the stack pointers, cpsr 0x1f or 0x3f (Thumb bit of the entry address),
+// other registers 0. Hand-written assembly in the SDK: r1 is reused after the stores, which mwcc does not do from C.
 asm void OS_InitContext(register OsThread *context, register void (*function)(void), register u32 stack) {
     nofralloc
     add r1, r1, #4
@@ -59,6 +58,7 @@ asm u32 OS_SaveContext(register OsThread *context) {
     bx lr
 }
 
+// Restores a saved context (divider registers, cpsr and registers) and continues there.
 asm void OS_LoadContext(register OsThread *context) {
     nofralloc
     stmdb sp!, {r0, lr}

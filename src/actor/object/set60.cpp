@@ -2,23 +2,24 @@
 #include "global.h"
 #include "actor/object/set58.h"
 
-// Set60 actor (module set60). Address -> name:
-//   0x02074418 Set60 (provisional name; dispatches on e->action)
-//   0x02074434 set60_init (original name)
-//   0x02074460 set60_move (original name)
+// Actor set60: a general effect picture that can blink, time out and follow another entity.
 
 extern const EntityFunc set60_actions[]; // set60_actions, indexed by e->action
 
+// Runs the handler of the current action. (Provisional name.)
 void Set60(Entity *e) {
     set60_actions[e->action](e);
 }
 
+// Shows the current animation.
 void set60_init(Entity *e) {
     e->action++;
     e->spriteSettings.draw = 1;
     InitAnimationForceUpdate(e, e->animIndex);
 }
 
+// Animates (type 0), blinks (type2 not 0) and follows child. It ends with the timer, or with timer 0 at the end of the
+// animation; timer bit 7 keeps it.
 void set60_move(Entity *e) {
     Entity *child;
 

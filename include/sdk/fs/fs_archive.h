@@ -1,7 +1,7 @@
 #ifndef SDK_FS_FS_ARCHIVE_H
 #define SDK_FS_FS_ARCHIVE_H
 
-// TwlSDK FS archive (FSArchive, 0x5c bytes) and the archive functions. Only the fields the matched code touches are
+// TwlSDK FS archive (FSArchive, 0x5c bytes) and the archive functions. Only the fields the code uses are
 // named; offsets are from the ROM.
 #include "types.h"
 #include "sdk/os/os_thread.h"

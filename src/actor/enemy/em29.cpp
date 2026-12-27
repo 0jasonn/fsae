@@ -2,8 +2,8 @@
 #include "global.h"
 #include "actor/enemy/em29.h"
 
-// Actor em29: Em29, em29_init, em29_kakudai, em29_move, em29_vacuumInit, em29_vacuum, em29_vacuumEnd, em29_die,
-// breakSekichu, movecheck, hikiyoseSet.
+// Actor em29, a whirlwind (tatsumaki) made of a chain of pieces, one following the path of the other. Type 2 pulls
+// players and objects in. The helpers that do the pulling are at the end.
 
 extern const EntityFunc em29_stateTable[];
 extern const u16 em29_scrollLimitsIn[];
@@ -45,9 +45,8 @@ void Em29(Entity *e) {
     SoundReqClipped(e, 0x59);
 }
 
-// em29_init (0x020418bc): sets the start action and offsets from the type, resets the cycle timer, then
-// centres the scroll position at (0x800, 0x600) and refreshes the scroll arguments.
-
+// Sets the start height and draw order by type, picks a first move and starts with a small picture (scale in
+// subPosX/subPosY).
 void em29_init(Entity *e) {
     e->action = 1;
     e->spriteSettings.draw = 1;
@@ -73,11 +72,7 @@ void em29_init(Entity *e) {
     ObjAffineSet2((const KnifeObjAffineSrcData *)scrollArgs, e);
 }
 
-// em29_move (0x02041a3c): when the parent is in state 1 this switches to action 3. Otherwise a
-// follower copies the parent's position, while the first type nudges itself by the packed offset for this frame.
-// A child records the offset it has just moved by, in its own table.
-
-// em29_kakudai (0x0204198c): steps the scroll position and clamps it to the type's limits.
+// Grows the picture (kakudai) to the type's size by stepping the scale down to em29_scrollLimitsOut.
 void em29_kakudai(Entity *e) {
     W(e)->subPosX -= 0x18;
     W(e)->subPosY -= 0x10;
@@ -101,8 +96,8 @@ void em29_kakudai(Entity *e) {
     UpdateAnimationSingleFrame(e);
 }
 
-// Em29 (0x020417e8): a follower whose parent raises trigger bit 0 restarts in action 6.
-// Then runs the action handler and, for type 2, the two helpers below and a 0x1e-frame cycle that plays sound 0x59.
+// Moves: the first piece (type2 0) repeats the trail its predecessor records, the others stay on their parent, and the
+// child gets this piece's trail. Switches to the sucking state when the parent's state is 1.
 void em29_move(Entity *e) {
     Entity *parent = e->parent;
     if (VARS(Vars_Parent, parent)->state == 1) {
@@ -128,9 +123,7 @@ void em29_move(Entity *e) {
     UpdateAnimationSingleFrame(e);
 }
 
-// em29_vacuumInit (0x02041b18): steps the scroll position by +8 in x and -8 in y, clamps each to its limit,
-// and sinks z. When both limits are reached and z has reached its limit, goes to action 4 after one frame.
-
+// Starts to suck: changes the scale towards em29_scrollLimitsIn and raises the piece to em29_sinkZ.
 void em29_vacuumInit(Entity *e) {
     W(e)->subPosX += 8;
     W(e)->subPosY -= 8;
@@ -161,9 +154,7 @@ void em29_vacuumInit(Entity *e) {
     UpdateAnimationSingleFrame(e);
 }
 
-// em29_vacuum (0x02041c00): with the parent's state at 0 this sets action 5 and stops. Otherwise it
-// counts the timer down and, when it reaches 0, resets it and adds 0x30 to the speed.
-
+// Sucks while the parent's state lasts, adding 0x30 to the speed every 30 frames.
 void em29_vacuum(Entity *e) {
     if (VARS(Vars_Parent, e->parent)->state == 0) {
         e->action = 5;
@@ -178,9 +169,7 @@ void em29_vacuum(Entity *e) {
     UpdateAnimationSingleFrame(e);
 }
 
-// em29_vacuumEnd (0x02041c50): the mirror of em29_vacuumInit: steps -8 in x and +8 in y, sinks z the
-// other way, and goes to action 2 when both limits are reached and z has reached its limit.
-
+// Changes scale and height back, then moves again.
 void em29_vacuumEnd(Entity *e) {
     W(e)->subPosX -= 8;
     W(e)->subPosY += 8;
@@ -209,10 +198,8 @@ void em29_vacuumEnd(Entity *e) {
     ObjAffineSet2((const KnifeObjAffineSrcData *)scrollArgs, e);
     UpdateAnimationSingleFrame(e);
 }
-// em29_die (0x02041d30): clears the child's offset slot for this frame. While the timer runs, the
-// entity moves up and right on the scroll position. When it ends, the child takes this entity's place under the
-// parent, copies the parent's position, and the entity is removed.
 
+// Shrinks away while timer runs. Then the child piece takes its place under the parent and this one is removed.
 void em29_die(Entity *e) {
     if (e->child != NULL) {
         W(e->child)->orbitOffsets[frameCounter.frame & 7] = 0x88;
@@ -244,9 +231,7 @@ void em29_die(Entity *e) {
     PutObjWork(e);
 }
 
-// breakSekichu (0x02041e58): converts the position into a 64-column cell index relative to
-// mapState. When the cell check returns 0x138, spawns effect 0xf on this entity and reports the cell.
-
+// Breaks a stone pillar (sekichu): a cell of kind 0x138 under the piece is replaced, with an effect.
 void breakSekichu(Entity *e) {
     u16 cell = ((e->x.HALF.HI - mapState.originX) >> 4) | (((e->y.HALF.HI - mapState.originY) >> 4) << 6);
     if (GetCellKind(cell, e->layer) != 0x138) {
@@ -260,9 +245,7 @@ void breakSekichu(Entity *e) {
     RewCell(0x2f, cell, e->layer);
 }
 
-// movecheck (0x02041edc): true when the entity is active, its player slot has no blocking flags, and the
-// entity is not in action 6.
-
+// Returns TRUE when the player can be pulled: func_020860dc allows it, no blocking flag or heavy item, not in action 6.
 BOOL movecheck(Entity *e) {
     if (func_020860dc(e) != 0) {
         if (playerWork[e->type].statusFlags & 0x100) {
@@ -276,9 +259,8 @@ BOOL movecheck(Entity *e) {
     return FALSE;
 }
 
-// hikiyoseSet (0x02041f48): when the leader is close enough and free, creates a new segment between the
-// leader and this segment and returns TRUE. Otherwise nudges the leader with LinearMoveDirection and returns FALSE.
-
+// Pulls (hikiyose) the player (leader) towards segment. When they have come within 6 pixels and can be taken, creates a
+// tama 2 that holds them and returns TRUE.
 BOOL hikiyoseSet(Entity *segment, Entity *leader, u16 speed) {
     if (leader->child != NULL) {
         if (leader->child->objKind == 4 && leader->child->objId == 2) {
@@ -306,4 +288,3 @@ BOOL hikiyoseSet(Entity *segment, Entity *leader, u16 speed) {
     return FALSE;
 }
 
-// em30_type0_init (0x02042318): sets up a follower entity when setUde accepts it.

@@ -9,6 +9,7 @@ void OSi_SleepAlarmCallback(OsThread **argument) {
     OS_WakeupThreadDirect(thread);
 }
 
+// Sets the function called on every thread switch and returns the previous one.
 void *OS_SetSwitchThreadCallback(void *callback) {
     u32 irq = OS_DisableInterrupts();
     void *old = (void *)osThreadState.threadSwitchCallback;

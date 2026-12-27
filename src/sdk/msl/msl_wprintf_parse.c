@@ -1,11 +1,11 @@
 #include "sdk/msl/msl_printf.h"
 
-// MSL printf conversion parser (wide characters): flags, width, precision, length modifier and conversion
-// character of the specification at fmt; conversionChar is 0xffff when it is invalid.
 static inline s32 isWideDigit(u32 c) {
     return c >= 0x80 ? 0 : __wctype_mapC[c] & 8;
 }
 
+// Parses one wide-character printf conversion at fmt (flags, width, precision, length modifier, conversion) into
+// format, taking '*' values from arg. Returns the position after it; conversionChar is 0xffff if invalid.
 const u16 *wparse_format(const u16 *fmt, u8 **arg, WPrintFormat *format) {
     WPrintFormat f;
     const u16 *s = fmt;

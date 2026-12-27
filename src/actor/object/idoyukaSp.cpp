@@ -2,21 +2,20 @@
 #include "actor/object/idoyukaSp.h"
 #include "global.h"
 
-// idoyukaSp actor (module idoyukaSp). Address -> name:
-//   0x02059ee8 idoyukaSp (provisional, idoyukaSp_actions[e->action](e))
-//   0x02059f04 idoyukaSp_init (original name)
-//   0x02059f28 idoyukaSp_wait (original name)
-//   0x02059f90 idoyukaSp_wait2 (original name)
+// idoyukaSp actor (module idoyukaSp): creates an object while the area flags hold all of its type bits.
 
+// Runs the handler of the current action. (Provisional name.)
 void idoyukaSp(Entity *e) {
     idoyukaSp_actions[e->action](e);
 }
 
+// Stores the type bits of type2 and goes on to the wait.
 void idoyukaSp_init(Entity *e) {
     VIDOYUKA(e)->typeBits = ParseTypeBits(e->type2);
     e->action++;
 }
 
+// Waits until the area flags hold all type bits, then creates the object of entry timer of idoyukaSp_list.
 void idoyukaSp_wait(Entity *e) {
     Entity *child;
 
@@ -32,6 +31,7 @@ void idoyukaSp_wait(Entity *e) {
     e->action++;
 }
 
+// Waits until the flags no longer hold all type bits, then goes back to idoyukaSp_wait.
 void idoyukaSp_wait2(Entity *e) {
     if (VIDOYUKA(e)->typeBits != (VIDOYUKA(e)->typeBits & em12_typeMasks[e->areaIndex])) {
         e->action--;

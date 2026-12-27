@@ -4,13 +4,12 @@
 #include "engine/bg_buff.h"
 #include "actor/object/pot.h"
 
-// Pot actor (module pot). Address -> name:
-//   0x0205e9c0 Pot (state table pot_states, indexed by e->action)
-//   0x0205e9dc pot_init
-//   0x0205eb34 pot_move
+// Pot actor (module pot): setup and the pot resting on the ground. The thrown, carried and worn pot is in
+// pot_states.cpp.
 
 extern const EntityFunc pot_states[]; // state table indexed by e->action
 
+// Runs the handler of the current action (pot_states).
 void Pot(Entity *e) {
     pot_states[e->action](e);
 }
@@ -41,10 +40,9 @@ void pot_init(Entity *e) {
     ResolveCollisionLayer(e);
 }
 
-// pot_move, 0x0205eb34: reacts to the kind of the BG cell under the thrown pot. A 0x4002 cell (another pot) removes
-// it; a conveyor-like cell 0x4003-0x4006 turns the pot to that direction and pushes it one step if the next cell is
-// free, otherwise it restores the cell and shatters (wait 0x20 frames); anything else restores the cell and goes to
-// pot_clash, passing the player whose cell kind (0x401a-0x401d) was hit.
+// Resting pot: while its cell holds the pot mark (0x4002) it can be picked up. On a conveyor cell (0x4003 to 0x4006)
+// with a free cell ahead it puts the old cell back and slides off (pot_push). Any other cell breaks it, passing on the
+// player of a cell 0x401a to 0x401d.
 void pot_move(Entity *e) {
     BG_BUFF_ *bg;
     u16 kind;

@@ -1,6 +1,10 @@
 #include "engine/functions.h"
 #include "global.h"
 #include "actor/enemy/em24.h"
+
+// Actor em25, an archer: it patrols like em24, then keeps its distance from a player and shoots arrows (tama 8).
+
+// Short pause after noticing a player, then starts to aim for 128 frames.
 void em25_aimInit(Entity *e) {
     if (--e->timer != 0) {
         return;
@@ -10,6 +14,8 @@ void em25_aimInit(Entity *e) {
     InitAnimationForceUpdate(e, e->animationState);
 }
 
+// Keeps to the firing spot (getAimPos) and shoots when the target is in line. Stops when the target dies or leaves the
+// side it faces.
 void em25_aimMove(Entity *e) {
     UpdateAnimationSingleFrame(e);
     if (V(e)->aimTarget->health == 0) {
@@ -40,6 +46,7 @@ void em25_aimMove(Entity *e) {
     }
 }
 
+// Sets aimX/aimY to the spot 0x38 away from the target on the side the archer shoots from.
 void getAimPos(Entity *e) {
     switch (e->animationState & 3) {
         case 0:
@@ -61,6 +68,7 @@ void getAimPos(Entity *e) {
     }
 }
 
+// Returns TRUE when the target is in line in the direction the archer faces.
 BOOL crossCheck2(Entity *e) {
     int hitInfo = func_02084ac0(e, 0xc, V(e)->aimTarget);
     if (hitInfo & 0x80) {
@@ -71,6 +79,7 @@ BOOL crossCheck2(Entity *e) {
     return FALSE;
 }
 
+// Creates an arrow flying in the facing direction.
 void arrowSet(Entity *e) {
     Entity *child = GetTamaWork(8);
     if (child == NULL) {
@@ -83,6 +92,7 @@ void arrowSet(Entity *e) {
     e->child = child;
 }
 
+// Holds the arrow at the bow, by facing.
 void arrowPosSet(Entity *e) {
     const s8 *offset = em24_arrowOffsets + ((e->animationState & 3) * 2);
     ObjPosCopyOfs32(e, e->child, (s32)offset[0] << 16, (s32)offset[1] << 16);

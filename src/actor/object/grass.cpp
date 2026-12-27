@@ -3,20 +3,17 @@
 #include "engine/bg_buff.h"
 #include "actor/object/pot.h"
 
-// Grass throw actor, dispatcher (module grass). Address -> name:
-//   0x0205ed90 grass_throw (original name, state table grass_throw_states indexed by e->subAction)
-//   (grass_throw_init at 0x0205edac is in the next unit)
+// Grass throw actor (module grass): the throw action shared with the pots (action 2 of pot_states).
 
 extern const EntityFunc grass_throw_states[]; // state table indexed by e->subAction
 
+// Thrown object: runs the handler of the current subaction.
 void grass_throw(Entity *e) {
     grass_throw_states[e->subAction](e);
 }
 
-// Grass throw actor, init (module grass). Address -> name:
-//   0x0205edac grass_throw_init (original name throw_init)
-//   (grass_throw at 0x0205ed90 is in grass_1.cpp, the next unit starts at Throw_NoOp 0x0205ee78)
-
+// First step of the throw: sets the hit data of the thrown object and writes the cell saved at the lift (savedCell,
+// savedCellState) back to the map.
 void grass_throw_init(Entity *e) {
     Vars_Pot *v = VARS(Vars_Pot, e);
     BG_BUFF_ *bg;

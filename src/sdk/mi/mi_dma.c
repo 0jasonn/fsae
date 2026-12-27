@@ -6,6 +6,7 @@ typedef volatile u32 vu32;
 
 // MI DMA helpers: the Copy/Fill calls wait for the channel, program it through MIi_DmaSetParameters and wait for the end.
 
+// Fills size bytes with a word by DMA on channel dmaNo and waits for the end.
 void MIi_DmaFill32(u32 dmaNo, void *dest, u32 data, u32 size, u32 flag) {
     volatile u32 *control;
 
@@ -24,6 +25,7 @@ void MIi_DmaFill32(u32 dmaNo, void *dest, u32 data, u32 size, u32 flag) {
     }
 }
 
+// Copies size bytes in words by DMA on channel dmaNo and waits for the end.
 void MIi_DmaCopy32(u32 dmaNo, const void *src, void *dest, u32 size, u32 flag) {
     volatile u32 *control;
 
@@ -43,6 +45,7 @@ void MIi_DmaCopy32(u32 dmaNo, const void *src, void *dest, u32 size, u32 flag) {
     }
 }
 
+// Copies size bytes in halfwords by DMA on channel dmaNo and waits for the end.
 void MIi_DmaCopy16(u32 dmaNo, const void *src, void *dest, u32 size, u32 flag) {
     volatile u32 *control;
 
@@ -62,6 +65,7 @@ void MIi_DmaCopy16(u32 dmaNo, const void *src, void *dest, u32 size, u32 flag) {
     }
 }
 
+// Starts a word copy by DMA and returns; callback, if given, is called when it is done (at once for size 0).
 void MIi_DmaCopy32Async(u32 dmaNo, const void *src, void *dest, u32 size, void (*callback)(void *), void *argument,
                         u32 flag) {
     Region_CheckNotIoOrRom(dmaNo, (u32)src, size, 0);
@@ -88,6 +92,7 @@ void MIi_DmaCopy32Async(u32 dmaNo, const void *src, void *dest, u32 size, void (
     }
 }
 
+// Waits until DMA channel dmaNo has stopped; channel 0 is then rewritten with a dummy setting.
 void MI_WaitDma(u32 dmaNo) {
     u32 irq = OS_DisableInterrupts();
     vu32 *control = (vu32 *)(0x4000000 + dmaNo * 12 + 0xb8);

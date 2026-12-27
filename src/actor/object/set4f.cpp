@@ -1,13 +1,11 @@
 #include "engine/functions.h"
 #include "global.h"
 
-// Set4f actor (module set4f). Address -> name:
-//   0x0205e87c Set4f (original name, state table set4f_states indexed by e->action)
-//   0x0205e898 set4f_init (original name)
-//   0x0205e8f8 set4f_wait (original name)
-//   0x0205e914 set4f_move (original name, parked in scratch/agentC/nonmatching)
-
 #include "engine/map_state.h"
+
+// Actor set4f: redraws one map cell whenever a byte of the background buffer for that cell changes. set4f_move is in
+// set4f_move.cpp.
+
 extern const EntityFunc set4f_states[]; // state table indexed by e->action
 extern u16 set4f_rewriteIds[]; // RewCell id per actor type
 
@@ -19,10 +17,12 @@ typedef struct Vars_Set4f {
     /* 7c */ u8 *statePtr; // byte in the background buffer that drives this actor
 } Vars_Set4f;
 
+// Runs the handler of the current action.
 void Set4f(Entity *e) {
     set4f_states[e->action](e);
 }
 
+// Finds its map cell and the byte of the background buffer that it watches.
 void set4f_init(Entity *e) {
     Vars_Set4f *v = VARS(Vars_Set4f, e);
     s32 base;
@@ -34,6 +34,7 @@ void set4f_init(Entity *e) {
     v->statePtr = (u8 *)(base + 4 + 0x2000 + v->cell);
 }
 
+// Waits for the watched byte to become nonzero, then starts set4f_move.
 void set4f_wait(Entity *e) {
     Vars_Set4f *v = VARS(Vars_Set4f, e);
     u8 state = *v->statePtr;

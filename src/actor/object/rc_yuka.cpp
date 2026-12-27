@@ -14,13 +14,14 @@ typedef struct Vars_RcYuka {
     /* 7e */ u16 prevY;
 } Vars_RcYuka;
 
-
 #define RC_MOVE_PLAYERS(dir)                              \
     if (mask & 1) LinearMoveDirection(playerWork[0].entity, dist, dir); \
     if (mask & 2) LinearMoveDirection(playerWork[1].entity, dist, dir); \
     if (mask & 4) LinearMoveDirection(playerWork[2].entity, dist, dir); \
     if (mask & 8) LinearMoveDirection(playerWork[3].entity, dist, dir);
 
+// Moves the floor one step in its direction (both axes for a diagonal), stopping at walls, and moves the players riding
+// it (moveCheckMask) by the same distance.
 void rc_yukaMove(Entity *e) {
     Vars_RcYuka *v;
     BG_BUFF_ *bgBuffer;

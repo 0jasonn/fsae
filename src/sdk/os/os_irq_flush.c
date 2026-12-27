@@ -4,8 +4,7 @@
 #include "sdk/os/os_switch_api.h"
 #include "sdk/os/os_interrupts.h"
 
-// OS_RescheduleThread() (0x02017b68): runs Os_ThreadSwitch with interrupts disabled.
-
+// Switches to the highest priority ready thread, with interrupts disabled.
 void OS_RescheduleThread(void) {
     u32 state;
 

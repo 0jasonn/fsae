@@ -7,6 +7,7 @@
 #include "sdk/fatfs/engine_word_api.h"
 #include "sdk/fatfs/fatfs.h"
 
+// Ends the program: runs the terminate callback, unmounts the FATFS drives, tells the ARM7 and halts for good.
 void OS_Terminate(void) {
     void (*callback)(void *);
     u16 imeValue;

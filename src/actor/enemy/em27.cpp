@@ -3,21 +3,26 @@
 #include "global.h"
 #include "actor/enemy/em27.h"
 
-// Actor em27: Em27, em27_normal, em27_damage, em27_die, em27_init, em27_move, cbubbleReset, Em28.
+// Actor em27, a half of a split em26: it bounces about for a while. When both halves are gone a new em26 comes. The
+// entry point of em28 is at the end.
 
+// Per-frame update: runs the handler for the enemy's condition.
 void Em27(Entity *e) {
     func_02084700(e);
     em27_mainTable[GetNextFunction(e)](e);
 }
 
+// Normal condition: runs the handler of the current action.
 void em27_normal(Entity *e) {
     em27_normalTable[e->action](e);
 }
 
+// Damage handler: only the shared knockback.
 void em27_damage(Entity *e) {
     GenericKnockback(e, em27_mainTable);
 }
 
+// Settles the respawn (cbubbleReset) and dies.
 void em27_die(Entity *e) {
     cbubbleReset(e);
     EmDie(e);
@@ -35,6 +40,7 @@ void em27_init(Entity *e) {
     InitAnimationForceUpdate(e, 1);
 }
 
+// Bounces about for 300 frames, blinking during the last 45, then disappears.
 void em27_move(Entity *e) {
     ProcessMovement2Reflect(e);
     UpdateAnimationSingleFrame(e);
@@ -50,6 +56,7 @@ void em27_move(Entity *e) {
     e->spriteSettings.draw ^= 1;
 }
 
+// Unpairs the other half (parent) if there is one; the last half schedules the new em26.
 void cbubbleReset(Entity *e) {
     if (e->parent != NULL) {
         e->parent->parent = NULL;
@@ -58,6 +65,7 @@ void cbubbleReset(Entity *e) {
     BubbleReset(e);
 }
 
+// Per-frame update of em28: runs the handler for the enemy's condition.
 void Em28(Entity *e) {
     EnemyFunctionHandler(e, em28_actions);
 }

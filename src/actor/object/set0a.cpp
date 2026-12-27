@@ -4,17 +4,12 @@
 #include "actor/object/set0a.h"
 #include "game/savemedia.h"
 
-// Set0a actor (module set0a). Address -> name:
-//   0x02057c64 Set0a
-//   0x02057ca8 set0a_init (original name)
-//   0x02057ccc set0a_wait (original name)
-//   0x02057cec set0a_move
-//   0x02057d58 set0a_moveset
-//   0x02057dec set0a_setenemy
+// Enemy appearing effect (module set0a), set object 0x0a: after a delay plays the effect and creates the enemy.
 
 extern const EntityFunc set0a_actions[];
 extern u8 encntSharedState;
 
+// Runs the handler of the current action; with retainFlag set removes itself when encntSharedState is 0.
 void Set0a(Entity *e) {
     if (VARS(SetVars, e)->retainFlag != 0 && encntSharedState == 0) {
         PutObjWork(e);
@@ -23,6 +18,7 @@ void Set0a(Entity *e) {
     set0a_actions[e->action](e);
 }
 
+// Starts the effect at once when there is no delay (subtimer 0).
 void set0a_init(Entity *e) {
     e->action++;
     if (e->subtimer != 0) {
@@ -31,6 +27,7 @@ void set0a_init(Entity *e) {
     set0a_moveset(e);
 }
 
+// Counts the delay down, then starts the effect.
 void set0a_wait(Entity *e) {
     e->subtimer--;
     if (e->subtimer != 0) {
@@ -41,6 +38,7 @@ void set0a_wait(Entity *e) {
 
 extern const u8 set0a_kindBits[];
 
+// Animates: frame 1 creates the enemy, frame bit 6 plays a sound, frame bit 7 ends the effect.
 void set0a_move(Entity *e) {
     UpdateAnimationSingleFrame(e);
     if (e->frame == 1) {
@@ -62,6 +60,7 @@ void set0a_move(Entity *e) {
     }
 }
 
+// Starts the effect animation; kinds listed in set0a_kindBits use other graphics.
 void set0a_moveset(Entity *e) {
     e->action = 2;
     if (VARS(SetVars, e)->setKind != 0x12) {
@@ -79,6 +78,7 @@ void set0a_moveset(Entity *e) {
     InitAnimationForceUpdate(e, 0);
 }
 
+// Creates the enemy of kind setKind with its type and type2 at the place of the effect.
 void set0a_setenemy(Entity *e) {
     Entity *child = GetObjWork();
 
