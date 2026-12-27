@@ -11,7 +11,7 @@
 
 BOOL MdmaCheck(void);
 
-// VGroupInit (0x02080e58)
+// Clears the VRAM group slots and the request queue and reserves slots 0 to 7 and 0x2b to 0x3f.
 void VGroupInit(void) {
     u8 i;
 
@@ -26,7 +26,6 @@ void VGroupInit(void) {
         vgroupSlots[i].link = 0xff;
     }
 }
-
 
 // Takes the first queued request whose slot is ready (MdmaCheck), loads its graphics from the Zelda resource into VRAM,
 // then either frees its slot or, when bit 31 of its header is set, requeues the rest of the request.
@@ -121,7 +120,7 @@ u8 GetVGroup(Entity *e, u16 id) {
 
 extern const EntityFunc actorStateTable[];
 
-// PutVGroup (0x02081160)
+// Releases e's VRAM group: takes one use off each of its slots.
 void PutVGroup(Entity *e) {
     VGROUP_ *slot;
     u8 id;
@@ -142,12 +141,12 @@ void PutVGroup(Entity *e) {
     } while ((slot->state & 0x3f) == id);
 }
 
-// VGroupLoadWait (0x020811a8)
+// Returns the load-wait bit (0x40) of the state of e's group.
 u32 VGroupLoadWait(Entity *e) {
     return vgroupSlots[e->vgroupIndex].state & 0x40;
 }
 
-// GetVgRemain (0x020811c0)
+// Returns the length of the longest run of free slots.
 u32 GetVgRemain(void) {
     VGROUP_ *line;
     u32 best;
@@ -206,7 +205,7 @@ void createVGroup(VGROUP_ *first, u16 id, u8 count) {
     vgroupQueue[index] = vgroupRequestTable[id];
 }
 
-// countVGroupLine (0x02081318)
+// Returns how many VRAM lines (0x200 bytes each) the request list of group id needs.
 u8 countVGroupLine(u16 id) {
     u32 *record;
     u8 total;

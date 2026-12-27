@@ -11,7 +11,8 @@ extern const LrCursorList lrCursorAnimTable; // lrCursorAnimTable: animation per
 extern const LrCursorList lrCursorYTable;    // lrCursorYTable: y offset per type2
 extern const LrCursorList lrCursorXTable;    // lrCursorXTable: x offset per type2
 
-// lr_cursor, 0x02069c20
+// Cursor of choice type2: placed and animated from the three tables, drawn while effectState.selection equals type2,
+// removed once effectState.progress reaches 1.
 void lr_cursor(Entity *e) {
     LrCursorList xTable = lrCursorXTable;
     LrCursorList yTable = lrCursorYTable;

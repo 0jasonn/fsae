@@ -181,12 +181,12 @@ void modeSelUIView_move(ModeSelUIView *self, s32 step) {
     }
 }
 
-// modeSelUIView_moveIn (0x020a9494): modeSelUIView::move(0)
+// Slides the three mode buttons up into place from below (move 0).
 void modeSelUIView_moveIn(void *self) {
     modeSelUIView_move((ModeSelUIView *)self, 0);
 }
 
-// modeSelUIView_moveOut (0x020a94a4): modeSelUIView::move(1)
+// Slides the three mode buttons down and out (move 1).
 void modeSelUIView_moveOut(void *self) {
     modeSelUIView_move((ModeSelUIView *)self, 1);
 }

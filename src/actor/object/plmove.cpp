@@ -13,7 +13,8 @@ typedef struct Vars_PlMove {
     u16 rangeY;
 } Vars_PlMove;
 
-// plmove (0x0206cc9c)
+// Pushes each player on e's layer and inside its rectangle (rangeX by rangeY; it extends left for type 1 and up for
+// type 2) with e->speed in e->direction.
 void plmove(Entity *e) {
     Vars_PlMove *vars;
     s32 x;

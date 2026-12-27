@@ -95,7 +95,7 @@ void throw_delete(Entity *e) {
     PutObjWork(e);
 }
 
-// throw_hold (0x0205f0b4): hold check.
+// Once the player of the pot no longer holds anything, runs throw_holdoff.
 void throw_hold(Entity *e) {
     // PlayerData.heldObject of the player that holds the pot: nonzero means it is still held
     if (playerWork[e->type2].heldObject != 0) {

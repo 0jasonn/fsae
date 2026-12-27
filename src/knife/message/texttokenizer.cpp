@@ -320,7 +320,7 @@ void TextTokenizer::onReadAutoTag(s32 value) {
     overflow = 1;
 }
 
-// TextTokenizer::onReadSyncTag() (0x0208e9ec)
+// Adds a sync tag token to the list; cancels the read when the pool is full.
 void TextTokenizer::onReadSyncTag(void) {
     BOOL ok;
     u32 freeBytes;
@@ -360,7 +360,7 @@ void TextTokenizer::onReadNextTag(u32 value) {
     overflow = 1;
 }
 
-// TextTokenizer::onReadSelectTag() (0x0208eaf8)
+// Adds a select tag token to the list; cancels the read when the pool is full.
 void TextTokenizer::onReadSelectTag(void) {
     BOOL ok;
     u32 freeBytes;
@@ -442,7 +442,7 @@ void TextTokenizer::onReadButtonTag(Button button) {
     overflow = 1;
 }
 
-// TextTokenizer::onReadBlankTag(long) (0x0208ed98)
+// Adds a blank token with the width to the list; cancels the read when the pool is full.
 void TextTokenizer::onReadBlankTag(s32 value) {
     ValueToken *token = NULL;
 
@@ -479,7 +479,7 @@ void TextTokenizer::onReadSPSwitchTag(s32 value, const Text *first, const Text *
     onReadPlainText(&text);
 }
 
-// TextTokenizer::onReadCenterTag() (0x0208ef00)
+// Adds a centring tag token to the list; cancels the read when the pool is full.
 void TextTokenizer::onReadCenterTag(void) {
     BOOL ok;
     u32 freeBytes;
@@ -507,7 +507,7 @@ void TextTokenizer::onReadCenterTag(void) {
     overflow = 1;
 }
 
-// TextTokenizer::onReadRightTag() (0x0208ef80)
+// Adds a right alignment tag token to the list; cancels the read when the pool is full.
 void TextTokenizer::onReadRightTag(void) {
     BOOL ok;
     u32 freeBytes;
@@ -535,7 +535,7 @@ void TextTokenizer::onReadRightTag(void) {
     overflow = 1;
 }
 
-// TextTokenizer::onReadSizeTag(long) (0x0208f000)
+// Adds a size token with the size to the list; cancels the read when the pool is full.
 void TextTokenizer::onReadSizeTag(s32 value) {
     ValueToken *token = NULL;
 
@@ -547,7 +547,7 @@ void TextTokenizer::onReadSizeTag(s32 value) {
     overflow = 1;
 }
 
-// TextTokenizer::onReadColorTag(ColorType) (0x0208f08c)
+// Adds a colour token with the colour to the list; cancels the read when the pool is full.
 void TextTokenizer::onReadColorTag(ColorType color) {
     ValueToken *token = NULL;
 
@@ -586,7 +586,8 @@ static inline BOOL allocRubyToken(TextTokenizer *self, RubyBeginTagToken **out) 
     return 1;
 }
 
-// TextTokenizer::onReadRubyBeginTag(Text const*) (0x0208f118)
+// Adds a ruby begin token with a copy of the ruby text to the list; cancels the read when the pool is full or the copy
+// fails.
 void TextTokenizer::onReadRubyBeginTag(const Text *text) {
     Text copy;
     RubyBeginTagToken *token;
@@ -606,7 +607,7 @@ void TextTokenizer::onReadRubyBeginTag(const Text *text) {
     token->text = copy;
 }
 
-// TextTokenizer::onReadRubyEndTag() (0x0208f21c)
+// Adds a ruby end token to the list; cancels the read when the pool is full.
 void TextTokenizer::onReadRubyEndTag(void) {
     BOOL ok;
     u32 freeBytes;

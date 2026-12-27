@@ -115,7 +115,7 @@ void Knife_Comm_ParentInfo_setBssDesc(void *self, const WMBssDesc *bssDesc, s32 
 namespace Knife {
 namespace Comm {
 
-// ParentInfo::cleanup() (0x0209096c)
+// Marks the entry of a found parent as empty and clears its description, link level and time to live.
 void ParentInfo::cleanup(void) {
     emptyFlag = 1;
     MI_CpuFill8(&bssDesc, 0, sizeof(bssDesc));

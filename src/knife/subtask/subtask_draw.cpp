@@ -19,12 +19,12 @@ void subtask_draw_total_ruppy(s32 x, s32 y, u32 mode, u8 *buf) {
     set_bg_char_16_16(buf, x + 6 - width, y, 5, 0x7e);
 }
 
-// subtask_draw_medal (0x0209cab0)
+// Writes the medal count as 3 cells of 8x8 digits at (x, y).
 void subtask_draw_medal(s32 x, s32 y, u32 mode, u8 *buf) {
     set_bg_num_8_8(buf, x, y, 1, mode, 3, 0);
 }
 
-// subtask_draw_daikaitengiri (0x0209caf0)
+// Draws the 16x16 great spin attack (daikaitengiri) icon at (x, y), or a blank when mode is 0.
 void subtask_draw_daikaitengiri(s32 x, s32 y, u32 mode, u8 *buf) {
     if (mode == 0) {
         set_bg_NULL_16_16(buf, x, y);
@@ -33,7 +33,7 @@ void subtask_draw_daikaitengiri(s32 x, s32 y, u32 mode, u8 *buf) {
     }
 }
 
-// subtask_draw_mastersword (0x0209cb40)
+// Draws the 16x16 Master Sword icon at (x, y), or a blank when mode is 0.
 void subtask_draw_mastersword(s32 x, s32 y, u32 mode, u8 *buf) {
     if (mode == 0) {
         set_bg_NULL_16_16(buf, x, y);
@@ -42,7 +42,7 @@ void subtask_draw_mastersword(s32 x, s32 y, u32 mode, u8 *buf) {
     }
 }
 
-// subtask_draw_kazenosinden (0x0209cb90)
+// Draws the 16x16 wind temple (kazenosinden) icon at (x, y), or a blank when mode is 0.
 void subtask_draw_kazenosinden(s32 x, s32 y, u32 mode, u8 *buf) {
     if (mode == 0) {
         set_bg_NULL_16_16(buf, x, y);
@@ -51,7 +51,7 @@ void subtask_draw_kazenosinden(s32 x, s32 y, u32 mode, u8 *buf) {
     }
 }
 
-// subtask_draw_tokinoshinden (0x0209cbe0)
+// Draws the 16x16 temple of time (tokinoshinden) icon at (x, y), or a blank when mode is 0.
 void subtask_draw_tokinoshinden(s32 x, s32 y, u32 mode, u8 *buf) {
     if (mode == 0) {
         set_bg_NULL_16_16(buf, x, y);
@@ -60,7 +60,7 @@ void subtask_draw_tokinoshinden(s32 x, s32 y, u32 mode, u8 *buf) {
     }
 }
 
-// subtask_draw_shuurenjo (0x0209cc30)
+// Draws the 16x16 training ground (shuurenjo) icon at (x, y), or a blank when mode is 0.
 void subtask_draw_shuurenjo(s32 x, s32 y, u32 mode, u8 *buf) {
     if (mode == 0) {
         set_bg_NULL_16_16(buf, x, y);
@@ -88,7 +88,7 @@ void subtask_draw_mori_key(s32 x, s32 y, u32 mode, u8 *buf) {
 
 // Subtask draw helpers, 0x0209cd18 to 0x0209cdb0: queue a BG character write for mode 1 to 3.
 
-// subtask_draw_ice_key (0x0209cd18)
+// Draws the 8x16 ice key icon at (x, y) in the palette of mode 1 to 3; nothing for 0.
 void subtask_draw_ice_key(s32 x, s32 y, u32 mode, u8 *buf) {
     switch (mode) {
     case 0:
@@ -105,7 +105,7 @@ void subtask_draw_ice_key(s32 x, s32 y, u32 mode, u8 *buf) {
     }
 }
 
-// subtask_draw_fire_key (0x0209cdb0)
+// Draws the 8x16 fire key icon at (x, y) in the palette of mode 1 to 3; nothing for 0.
 void subtask_draw_fire_key(s32 x, s32 y, u32 mode, u8 *buf) {
     switch (mode) {
     case 0:
@@ -138,12 +138,12 @@ BOOL subtask_draw_oam_eff(s32 x, s32 y, s32 charNo, s32 palette, GXOamShape shap
     return TRUE;
 }
 
-// subtask_draw_oam_you (0x0209ceb8)
+// Adds the OBJ of the "you" marker at (x, y) with the palette.
 BOOL subtask_draw_oam_you(s32 x, s32 y, s32 palette, GXOamAttr *attr) {
     return subtask_draw_oam(x, y, 0x140, palette, (GXOamShape)0x80004000, attr);
 }
 
-// subtask_draw_oam_link (0x0209cee4)
+// Writes the OBJ of the Link cell animation at (x, y) with priority 1, ticks it by c and returns the number of OBJ.
 s32 subtask_draw_oam_link(s32 x, s32 y, NNSG2dCellAnimation *anim, GXOamAttr *attr, s32 c) {
     s32 i;
     s32 pos[2];

@@ -15,12 +15,12 @@ void ResPlayerPool_flush(void *self) {
     OamRing_Clear((OamRing *)pool->oamRing);
 }
 
-// Ctrl_getConst() (0x020bc390, provisional name): the constant 0x100010
+// Returns 0x100010, the display control bits of the OBJ mapping mode. (Provisional name.)
 u32 Ctrl_getConst(void) {
     return 0x100010;
 }
 
-// Ctrl_waitVBlank() (0x020bc39c, provisional name): OS_WaitVBlankIntr
+// Waits for the VBlank interrupt. (Provisional name.)
 void Ctrl_waitVBlank(void) {
     OS_WaitVBlankIntr();
 }

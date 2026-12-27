@@ -10,7 +10,8 @@
 namespace Knife {
 namespace Message {
 
-// CES_UTF32LE::convert(void*, unsigned long, int) const (0x0208ffbc)
+// Writes character to out as one UTF-32 unit. Returns 1 (the other encodings return the byte count), or 0 when out is
+// NULL or shorter than 4 bytes.
 u32 CES_UTF32LE::convert(void *out, u32 outSize, s32 character) const {
     if (out == NULL) {
         return 0;
@@ -30,7 +31,7 @@ u32 CES_UTF32LE::getCharCount(const void *data, u32 size) const {
     return size >> 2;
 }
 
-// CES_UTF32LE::readFirstCharacter(void const*, unsigned long, unsigned long*) const (0x0208ffec)
+// Returns the first character of data and sets *out to its 4 bytes; 0 for both when data is NULL or too short.
 u32 CES_UTF32LE::readFirstCharacter(const void *data, u32 size, u32 *out) const {
     u32 local;
 
@@ -207,7 +208,7 @@ u32 CES_UTF8::readFirstCharacter(const void *data, u32 size, u32 *out) const {
 namespace Knife {
 namespace Message {
 
-// CES_ISO8859_1::convert(void*, unsigned long, int) const (0x02090398)
+// Writes character to out as one byte. Returns 1, or 0 when out is NULL or too small or the character is 0x100 or more.
 u32 CES_ISO8859_1::convert(void *out, u32 outSize, s32 character) const {
     if (out == NULL) {
         return 0;
@@ -230,7 +231,7 @@ u32 CES_ISO8859_1::getCharCount(const void *data, u32 size) const {
     return size;
 }
 
-// CES_ISO8859_1::readFirstCharacter(void const*, unsigned long, unsigned long*) const (0x020903d4)
+// Returns the first byte of data as the character and sets *out to 1; 0 for both when data is NULL or empty.
 u32 CES_ISO8859_1::readFirstCharacter(const void *data, u32 size, u32 *out) const {
     u32 local;
 
@@ -245,7 +246,7 @@ u32 CES_ISO8859_1::readFirstCharacter(const void *data, u32 size, u32 *out) cons
     return *(const u8 *)data;
 }
 
-// CES_ASCII::convert(void*, unsigned long, int) const (0x02090424)
+// Writes character to out as one byte. Returns 1, or 0 when out is NULL or too small or the character is 0x80 or more.
 u32 CES_ASCII::convert(void *out, u32 outSize, s32 character) const {
     if (out == NULL) {
         return 0;

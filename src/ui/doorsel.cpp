@@ -181,7 +181,8 @@ void doorsel_appear(void) {
 // closes, 2 runs the shutter frames until the display shadow reaches 0x60, then advances taskStep.
 // Timer: effectState.timer. Shadow: displayState.bg[1].scrollY.
 
-// doorsel_shutter (0x0202adc8)
+// Door selection step that closes the shutter: waits 30 frames, then scrolls BG 1 down to 0x60 (A skips) and goes to
+// the next task step.
 void doorsel_shutter(void) {
     u8 step = taskSubStep;
 

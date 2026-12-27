@@ -34,7 +34,7 @@ s32 _get_subtask_data_size_lang(s32 index) {
     return table[index + 1] - table[index];
 }
 
-// InitOamManager(NNSG2dOamManagerInstance*) (0x0209b768)
+// Resets all OAM rings and reserves 0x7c OBJ slots of bank 1, from slot 4, for the manager.
 void InitOamManager(NNSG2dOamManagerInstance *manager) {
     OamRing_ResetAll();
     OamRing_Alloc((OamRing *)manager, 4, 0x7c, 1);

@@ -102,7 +102,7 @@ void ScrollIndicator_setHeight(void *selfv, s32 value) {
     }
 }
 
-// ScrollIndicator_setScroll(self, value) (0x020b895c, provisional name)
+// Stores the scroll position that decides which arrows are enabled. (Provisional name.)
 void ScrollIndicator_setScroll(ScrollIndicator *self, s16 value) {
     self->scrollY = value;
 }

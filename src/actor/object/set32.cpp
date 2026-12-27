@@ -5,7 +5,7 @@
 
 extern EntityFunc set32Table[];        // set32Table, indexed by type
 
-// Set32, 0x02069e0c
+// Map markers: removed while cockpitState.mapStep is 0, else runs the handler of e->type.
 void Set32(Entity *e) {
     if (cockpitState.mapStep == 0) {
         PutObjWork(e);
@@ -14,7 +14,7 @@ void Set32(Entity *e) {
     set32Table[e->type](e);
 }
 
-// triangle_marker, 0x02069e44
+// Marker that follows the position of its child object.
 void triangle_marker(Entity *e) {
     u8 nextAction;
     if (e->action == 0) {
@@ -30,8 +30,7 @@ void triangle_marker(Entity *e) {
     e->y.HALF.HI = e->child->y.HALF.HI;
 }
 
-
-// ghost_marker, 0x02069ea0
+// Map marker of markerTarget; hidden while there is none or its action is 3.
 void ghost_marker(Entity *e) {
     u8 nextAction;
     if (e->action == 0) {

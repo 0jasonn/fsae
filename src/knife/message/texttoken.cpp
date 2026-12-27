@@ -16,23 +16,23 @@ void *Knife_Message_ColorTagToken_dtor_ColorTagToken(void *self) {
 namespace Knife {
 namespace Message {
 
-// ColorTagToken::analyze(ITokenAnalyzer*, int) const (0x0208f448)
+// Passes the colour to onReadColorTag of the analyzer. Returns 1.
 s32 ColorTagToken::analyze(ITokenAnalyzer *analyzer, int index) const {
     ((TokenAnalyzerSlots *)analyzer)->onReadColorTag(color);
     return 1;
 }
 
-// ColorTagToken::getText(Text*) const (0x0208f46c)
+// Returns FALSE: a colour tag holds no text.
 BOOL ColorTagToken::getText(Text *out) const {
     return 0;
 }
 
-// ColorTagToken::isEOL() const (0x0208f474)
+// Returns FALSE: a colour tag does not end a line.
 BOOL ColorTagToken::isEOL(void) const {
     return 0;
 }
 
-// ColorTagToken::getLength() const (0x0208f47c)
+// Returns 0: a colour tag has no characters.
 s32 ColorTagToken::getLength(void) const {
     return 0;
 }
@@ -55,23 +55,23 @@ void *Knife_Message_SizeTagToken_dtor_SizeTagToken(void *self) {
 namespace Knife {
 namespace Message {
 
-// SizeTagToken::analyze(ITokenAnalyzer*, int) const (0x0208f49c)
+// Passes the size to onReadSizeTag of the analyzer. Returns 1.
 s32 SizeTagToken::analyze(ITokenAnalyzer *analyzer, int index) const {
     ((TokenAnalyzerSlots *)analyzer)->onReadSizeTag(size);
     return 1;
 }
 
-// SizeTagToken::getText(Text*) const (0x0208f4c0)
+// Returns FALSE: a size tag holds no text.
 BOOL SizeTagToken::getText(Text *out) const {
     return 0;
 }
 
-// SizeTagToken::isEOL() const (0x0208f4c8)
+// Returns FALSE: a size tag does not end a line.
 BOOL SizeTagToken::isEOL(void) const {
     return 0;
 }
 
-// SizeTagToken::getLength() const (0x0208f4d0)
+// Returns 0: a size tag has no characters.
 s32 SizeTagToken::getLength(void) const {
     return 0;
 }
@@ -94,23 +94,23 @@ void *Knife_Message_RightTagToken_dtor_RightTagToken(void *self) {
 namespace Knife {
 namespace Message {
 
-// RightTagToken::analyze(ITokenAnalyzer*, int) const (0x0208f4f0)
+// Calls onReadRightTag of the analyzer. Returns 1.
 s32 RightTagToken::analyze(ITokenAnalyzer *analyzer, int index) const {
     ((TokenAnalyzerSlots *)analyzer)->onReadRightTag();
     return 1;
 }
 
-// RightTagToken::getText(Text*) const (0x0208f50c)
+// Returns FALSE: a right alignment tag holds no text.
 BOOL RightTagToken::getText(Text *out) const {
     return 0;
 }
 
-// RightTagToken::isEOL() const (0x0208f514)
+// Returns FALSE: a right alignment tag does not end a line.
 BOOL RightTagToken::isEOL(void) const {
     return 0;
 }
 
-// RightTagToken::getLength() const (0x0208f51c)
+// Returns 0: a right alignment tag has no characters.
 s32 RightTagToken::getLength(void) const {
     return 0;
 }
@@ -133,23 +133,23 @@ void *Knife_Message_CenterTagToken_dtor_CenterTagToken(void *self) {
 namespace Knife {
 namespace Message {
 
-// CenterTagToken::analyze(ITokenAnalyzer*, int) const (0x0208f53c)
+// Calls onReadCenterTag of the analyzer. Returns 1.
 s32 CenterTagToken::analyze(ITokenAnalyzer *analyzer, int index) const {
     ((TokenAnalyzerSlots *)analyzer)->onReadCenterTag();
     return 1;
 }
 
-// CenterTagToken::getText(Text*) const (0x0208f558)
+// Returns FALSE: a centring tag holds no text.
 BOOL CenterTagToken::getText(Text *out) const {
     return 0;
 }
 
-// CenterTagToken::isEOL() const (0x0208f560)
+// Returns FALSE: a centring tag does not end a line.
 BOOL CenterTagToken::isEOL(void) const {
     return 0;
 }
 
-// CenterTagToken::getLength() const (0x0208f568)
+// Returns 0: a centring tag has no characters.
 s32 CenterTagToken::getLength(void) const {
     return 0;
 }
@@ -172,23 +172,23 @@ void *Knife_Message_BlankTagToken_dtor_BlankTagToken(void *self) {
 namespace Knife {
 namespace Message {
 
-// BlankTagToken::analyze(ITokenAnalyzer*, int) const (0x0208f588)
+// Passes the width of the blank to onReadBlankTag of the analyzer. Returns 1.
 s32 BlankTagToken::analyze(ITokenAnalyzer *analyzer, int index) const {
     ((TokenAnalyzerSlots *)analyzer)->onReadBlankTag(value);
     return 1;
 }
 
-// BlankTagToken::getText(Text*) const (0x0208f5ac)
+// Returns FALSE: a blank tag holds no text.
 BOOL BlankTagToken::getText(Text *out) const {
     return 0;
 }
 
-// BlankTagToken::isEOL() const (0x0208f5b4)
+// Returns FALSE: a blank tag does not end a line.
 BOOL BlankTagToken::isEOL(void) const {
     return 0;
 }
 
-// BlankTagToken::getLength() const (0x0208f5bc)
+// Returns 0: a blank tag has no characters.
 s32 BlankTagToken::getLength(void) const {
     return 0;
 }
@@ -211,23 +211,23 @@ void *Knife_Message_ButtonTagToken_dtor_ButtonTagToken(void *self) {
 namespace Knife {
 namespace Message {
 
-// ButtonTagToken::analyze(ITokenAnalyzer*, int) const (0x0208f5dc)
+// Passes the button to onReadButtonTag of the analyzer. Returns 1.
 s32 ButtonTagToken::analyze(ITokenAnalyzer *analyzer, int index) const {
     ((TokenAnalyzerSlots *)analyzer)->onReadButtonTag(button);
     return 1;
 }
 
-// ButtonTagToken::getText(Text*) const (0x0208f600)
+// Returns FALSE: a button tag holds no text.
 BOOL ButtonTagToken::getText(Text *out) const {
     return 0;
 }
 
-// ButtonTagToken::isEOL() const (0x0208f608)
+// Returns FALSE: a button tag does not end a line.
 BOOL ButtonTagToken::isEOL(void) const {
     return 0;
 }
 
-// ButtonTagToken::getLength() const (0x0208f610)
+// Returns 1: a button tag counts as one character.
 s32 ButtonTagToken::getLength(void) const {
     return 1;
 }
@@ -250,23 +250,23 @@ void *Knife_Message_PictTagToken_dtor_PictTagToken(void *self) {
 namespace Knife {
 namespace Message {
 
-// PictTagToken::analyze(ITokenAnalyzer*, int) const (0x0208f630)
+// Passes the pictogram to onReadPictTag of the analyzer. Returns 1.
 s32 PictTagToken::analyze(ITokenAnalyzer *analyzer, int index) const {
     ((TokenAnalyzerSlots *)analyzer)->onReadPictTag(pictogram);
     return 1;
 }
 
-// PictTagToken::getText(Text*) const (0x0208f654)
+// Returns FALSE: a picture tag holds no text.
 BOOL PictTagToken::getText(Text *out) const {
     return 0;
 }
 
-// PictTagToken::isEOL() const (0x0208f65c)
+// Returns FALSE: a picture tag does not end a line.
 BOOL PictTagToken::isEOL(void) const {
     return 0;
 }
 
-// PictTagToken::getLength() const (0x0208f664)
+// Returns 1: a picture tag counts as one character.
 s32 PictTagToken::getLength(void) const {
     return 1;
 }
@@ -289,23 +289,23 @@ void *Knife_Message_TextSETagToken_dtor_TextSETagToken(void *self) {
 namespace Knife {
 namespace Message {
 
-// TextSETagToken::analyze(ITokenAnalyzer*, int) const (0x0208f684)
+// Passes the voice to onReadTextSETag of the analyzer. Returns 1.
 s32 TextSETagToken::analyze(ITokenAnalyzer *analyzer, int index) const {
     ((TokenAnalyzerSlots *)analyzer)->onReadTextSETag(voice);
     return 1;
 }
 
-// TextSETagToken::getText(Text*) const (0x0208f6a8)
+// Returns FALSE: a sound tag holds no text.
 BOOL TextSETagToken::getText(Text *out) const {
     return 0;
 }
 
-// TextSETagToken::isEOL() const (0x0208f6b0)
+// Returns FALSE: a sound tag does not end a line.
 BOOL TextSETagToken::isEOL(void) const {
     return 0;
 }
 
-// TextSETagToken::getLength() const (0x0208f6b8)
+// Returns 0: a sound tag has no characters.
 s32 TextSETagToken::getLength(void) const {
     return 0;
 }
@@ -328,23 +328,23 @@ void *Knife_Message_SelectTagToken_dtor_SelectTagToken(void *self) {
 namespace Knife {
 namespace Message {
 
-// SelectTagToken::analyze(ITokenAnalyzer*, int) const (0x0208f6d8)
+// Calls onReadSelectTag of the analyzer. Returns 1.
 s32 SelectTagToken::analyze(ITokenAnalyzer *analyzer, int index) const {
     ((TokenAnalyzerSlots *)analyzer)->onReadSelectTag();
     return 1;
 }
 
-// SelectTagToken::getText(Text*) const (0x0208f6f4)
+// Returns FALSE: a select tag holds no text.
 BOOL SelectTagToken::getText(Text *out) const {
     return 0;
 }
 
-// SelectTagToken::isEOL() const (0x0208f6fc)
+// Returns FALSE: a select tag does not end a line.
 BOOL SelectTagToken::isEOL(void) const {
     return 0;
 }
 
-// SelectTagToken::getLength() const (0x0208f704)
+// Returns 0: a select tag has no characters.
 s32 SelectTagToken::getLength(void) const {
     return 0;
 }
@@ -367,23 +367,23 @@ void *Knife_Message_NextTagToken_dtor_NextTagToken(void *self) {
 namespace Knife {
 namespace Message {
 
-// NextTagToken::analyze(ITokenAnalyzer*, int) const (0x0208f724)
+// Passes the value of the tag to onReadNextTag of the analyzer. Returns 1.
 s32 NextTagToken::analyze(ITokenAnalyzer *analyzer, int index) const {
     ((TokenAnalyzerSlots *)analyzer)->onReadNextTag(value);
     return 1;
 }
 
-// NextTagToken::getText(Text*) const (0x0208f748)
+// Returns FALSE: a next page tag holds no text.
 BOOL NextTagToken::getText(Text *out) const {
     return 0;
 }
 
-// NextTagToken::isEOL() const (0x0208f750)
+// Returns FALSE: a next page tag does not end a line.
 BOOL NextTagToken::isEOL(void) const {
     return 0;
 }
 
-// NextTagToken::getLength() const (0x0208f758)
+// Returns 0: a next page tag has no characters.
 s32 NextTagToken::getLength(void) const {
     return 0;
 }
@@ -406,23 +406,23 @@ void *Knife_Message_SyncTagToken_dtor_SyncTagToken(void *self) {
 namespace Knife {
 namespace Message {
 
-// SyncTagToken::analyze(ITokenAnalyzer*, int) const (0x0208f778)
+// Calls onReadSyncTag of the analyzer. Returns 1.
 s32 SyncTagToken::analyze(ITokenAnalyzer *analyzer, int index) const {
     ((TokenAnalyzerSlots *)analyzer)->onReadSyncTag();
     return 1;
 }
 
-// SyncTagToken::getText(Text*) const (0x0208f794)
+// Returns FALSE: a sync tag holds no text.
 BOOL SyncTagToken::getText(Text *out) const {
     return 0;
 }
 
-// SyncTagToken::isEOL() const (0x0208f79c)
+// Returns FALSE: a sync tag does not end a line.
 BOOL SyncTagToken::isEOL(void) const {
     return 0;
 }
 
-// SyncTagToken::getLength() const (0x0208f7a4)
+// Returns 0: a sync tag has no characters.
 s32 SyncTagToken::getLength(void) const {
     return 0;
 }
@@ -445,23 +445,23 @@ void *Knife_Message_AutoTagToken_dtor_AutoTagToken(void *self) {
 namespace Knife {
 namespace Message {
 
-// AutoTagToken::analyze(ITokenAnalyzer*, int) const (0x0208f7c4)
+// Passes the value of the tag to onReadAutoTag of the analyzer. Returns 1.
 s32 AutoTagToken::analyze(ITokenAnalyzer *analyzer, int index) const {
     ((TokenAnalyzerSlots *)analyzer)->onReadAutoTag(value);
     return 1;
 }
 
-// AutoTagToken::getText(Text*) const (0x0208f7e8)
+// Returns FALSE: an auto advance tag holds no text.
 BOOL AutoTagToken::getText(Text *out) const {
     return 0;
 }
 
-// AutoTagToken::isEOL() const (0x0208f7f0)
+// Returns FALSE: an auto advance tag does not end a line.
 BOOL AutoTagToken::isEOL(void) const {
     return 0;
 }
 
-// AutoTagToken::getLength() const (0x0208f7f8)
+// Returns 0: an auto advance tag has no characters.
 s32 AutoTagToken::getLength(void) const {
     return 0;
 }
@@ -484,23 +484,23 @@ void *Knife_Message_WaitTagToken_dtor_WaitTagToken(void *self) {
 namespace Knife {
 namespace Message {
 
-// WaitTagToken::analyze(ITokenAnalyzer*, int) const (0x0208f818)
+// Passes the number of frames to onReadWaitTag of the analyzer. Returns 1.
 s32 WaitTagToken::analyze(ITokenAnalyzer *analyzer, int index) const {
     ((TokenAnalyzerSlots *)analyzer)->onReadWaitTag(value);
     return 1;
 }
 
-// WaitTagToken::getText(Text*) const (0x0208f83c)
+// Returns FALSE: a wait tag holds no text.
 BOOL WaitTagToken::getText(Text *out) const {
     return 0;
 }
 
-// WaitTagToken::isEOL() const (0x0208f844)
+// Returns FALSE: a wait tag does not end a line.
 BOOL WaitTagToken::isEOL(void) const {
     return 0;
 }
 
-// WaitTagToken::getLength() const (0x0208f84c)
+// Returns 0: a wait tag has no characters.
 s32 WaitTagToken::getLength(void) const {
     return 0;
 }
@@ -523,23 +523,23 @@ void *Knife_Message_NewLineToken_dtor_NewLineToken(void *self) {
 namespace Knife {
 namespace Message {
 
-// NewLineToken::analyze(ITokenAnalyzer*, int) const (0x0208f86c)
+// Calls onReadNewLine of the analyzer. Returns 1.
 s32 NewLineToken::analyze(ITokenAnalyzer *analyzer, int index) const {
     ((TokenAnalyzerSlots *)analyzer)->onReadNewLine();
     return 1;
 }
 
-// NewLineToken::getText(Text*) const (0x0208f888)
+// Returns FALSE: a new line holds no text.
 BOOL NewLineToken::getText(Text *out) const {
     return 0;
 }
 
-// NewLineToken::isEOL() const (0x0208f890)
+// Returns TRUE: a new line ends the line.
 BOOL NewLineToken::isEOL(void) const {
     return 1;
 }
 
-// NewLineToken::getLength() const (0x0208f898)
+// Returns 0: a new line has no characters.
 s32 NewLineToken::getLength(void) const {
     return 0;
 }
@@ -594,7 +594,7 @@ s32 PlainTextToken::getLength(void) const {
     return count;
 }
 
-// PlainTextToken::isEOL() const (0x0208f970)
+// Returns FALSE: a run of characters does not end a line.
 BOOL PlainTextToken::isEOL(void) const {
     return 0;
 }
@@ -617,23 +617,23 @@ void *Knife_Message_TerminateToken_dtor_TerminateToken(void *self) {
 namespace Knife {
 namespace Message {
 
-// TerminateToken::analyze(ITokenAnalyzer*, int) const (0x0208f990)
+// Calls onReadTerminate of the analyzer. Returns 1.
 s32 TerminateToken::analyze(ITokenAnalyzer *analyzer, int index) const {
     ((TokenAnalyzerSlots *)analyzer)->onReadTerminate();
     return 1;
 }
 
-// TerminateToken::getText(Text*) const (0x0208f9ac)
+// Returns FALSE: the end of the text holds no text.
 BOOL TerminateToken::getText(Text *out) const {
     return 0;
 }
 
-// TerminateToken::isEOL() const (0x0208f9b4)
+// Returns TRUE: the end of the text ends the last line.
 BOOL TerminateToken::isEOL(void) const {
     return 1;
 }
 
-// TerminateToken::getLength() const (0x0208f9bc)
+// Returns 0: the end of the text has no characters.
 s32 TerminateToken::getLength(void) const {
     return 0;
 }

@@ -4,7 +4,7 @@
 // Owner language code, 0x02082838: reads the DS owner info (OS_GetOwnerInfoEx) and maps its language byte
 // to a game language index (4 to 8; 4 for the default).
 
-// GetOwnerLanguageCode (0x02082838), was GetOwnerLanguageCode
+// Returns the languageIndex value (4 to 8) for the system language of the owner information; 4 for any other language.
 s32 GetOwnerLanguageCode(void) {
     u8 ownerInfo[0x58];
     u8 language;

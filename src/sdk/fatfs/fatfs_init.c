@@ -12,7 +12,8 @@
 // OS_Terminate. Then the request is set up, the block at fatfsArcnameListPtr is invalidated and synchronised, and the
 // flag is set.
 
-// 0x0200e578
+// Initialises FATFS once: terminates if interrupts are off, sets up the requests and waits until the archive name list
+// is synchronised.
 void Fatfs_InitOnce(void) {
     volatile u16 *ime;
     u16 savedIme;

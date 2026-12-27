@@ -6,7 +6,8 @@
 // GetNPC (0x0204f994) takes a free record of the 8-entry NPC slot table npcWorks and binds a new work to it.
 // Returns the slot index, or 0xff when none is free.
 
-// GetNPC (0x0204f994)
+// Creates a set object (GetSetWork a, b, c) for the first free NPC work slot and returns the slot index, 0xff when none
+// was made.
 u8 GetNPC(u8 a, u8 b, u8 c) {
     NPC_WORK_ *end;
     NPC_WORK_ *slot;

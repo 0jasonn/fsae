@@ -22,12 +22,13 @@ typedef struct ObjDispatchVars {
     u8 delayTimer; // 0x65, counts down to 0 while the action runs (meaning not known yet)
 } ObjDispatchVars;
 
-// objDispatchPutWork (0x02076b50)
+// Removes the object (PutObjWork).
 void objDispatchPutWork(Entity *e) {
     PutObjWork(e);
 }
 
-// objDispatchAction (0x02076b5c)
+// Runs the handler of the current action and draws the object. After action 0 the handler is skipped while object
+// actions are frozen; otherwise the delay timer and iframes are counted too.
 void objDispatchAction(Entity *e) {
     if (e->action != 0) {
         if (objActionsFrozen == 0) {

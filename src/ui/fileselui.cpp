@@ -323,25 +323,25 @@ void fileSelUIViewCtrl_addOamEntry_0ad9a4(FileSelUIViewCtrl *self, const void *e
     OamRing_Push((OamRing *)self->screenResources, (const OamRecord *)entries, (u16)count);
 }
 
-// subTask_fileSel_init (0x020adac0)
+// Sets up the file select view controller.
 void subTask_fileSel_init(void) {
     fileSelUIViewCtrl_initialize(&fileSelCtrl);
 }
 
-// subTask_fileSel_end (0x020adad4)
+// Releases the file select view controller.
 void subTask_fileSel_end(void) {
     fileSelUIViewCtrl_finalize(&fileSelCtrl);
 }
 
-// subTask_fileSel (0x020adae8)
+// Per frame update of the file select sub task.
 void subTask_fileSel(void) {
     fileSelUIViewCtrl_update(&fileSelCtrl);
 }
 
-// subTask_fileSel_noopA (0x020adafc)
+// Empty handler of the file select sub task.
 void subTask_fileSel_noopA(void) {
 }
 
-// subTask_fileSel_noopB (0x020adb00)
+// Empty handler of the file select sub task.
 void subTask_fileSel_noopB(void) {
 }

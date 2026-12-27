@@ -10,7 +10,8 @@
 extern u8 oamTransferPending[];
 #include "engine/display_state.h"
 
-// ResourceCtrl (0x02082c64)
+// Display transfers: runs the resource callback, moves the BG buffers that ask for it and, when a transfer is pending,
+// copies the finished OAM and affine buffers.
 void ResourceCtrl(void) {
     void (*callback)(DISP_CTRL_ *);
     s32 other;

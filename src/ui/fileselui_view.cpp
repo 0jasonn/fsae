@@ -336,12 +336,12 @@ void fileSelUIView_move(void *self, s32 mode) {
     }
 }
 
-// fileSelUIView::move(0) (0x020a8138)
+// Slides the file select objects in (move 0).
 void fileSelUIView_moveIn(void *self) {
     fileSelUIView_move(self, 0);
 }
 
-// fileSelUIView::move(1) (0x020a8148)
+// Slides the file select objects in again around the selected file (move 1).
 void fileSelUIView_moveOut(void *self) {
     fileSelUIView_move(self, 1);
 }
@@ -351,7 +351,7 @@ extern "C" void fileSelUIView_moveInReturn(void *self) {
     fileSelUIView_move(self, 2);
 }
 
-// fileSelUIView::move(3) (0x020a8168)
+// Slides the file select objects out: titles to the left, file rows to the right, panels down (move 3).
 void fileSelUIView_moveOutReturn(void *self) {
     fileSelUIView_move(self, 3);
 }

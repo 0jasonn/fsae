@@ -8,9 +8,7 @@
 #include "knife/app/knife_app.h"
 #include "knife/subtask/subtask_work.h"
 
-
 // subtask title and push start functions, 0x0209c6c0 to 0x0209c88c.
-
 
 // subTask_empty_0 (0x0209c6c0): empty function, a table entry
 void subTask_empty_0(void) {
@@ -20,14 +18,14 @@ void subTask_empty_0(void) {
 void subTask_empty_1(void) {
 }
 
-// subTask_nop() (0x0209c6c8)
+// Sub task step that waits until no effect runs, then changes to the requested sub task.
 void subTask_nop(void) {
     if (screenResources.effCount <= 0) {
         ChangeSubTask(requestedSubTaskId);
     }
 }
 
-// subTask_title_init() (0x0209c6f4)
+// Sets up the sub screen of the title: video memory, BG 3 graphics, wireless icon, BG 3 and OBJ on, cut in.
 void subTask_title_init(void) {
     KnifeApp *app;
 
@@ -43,7 +41,7 @@ void subTask_title_init(void) {
     eff_cut_in_init();
 }
 
-// subTask_title_end() (0x0209c75c)
+// Ends the title sub task: clears the drawn cells and starts a white out.
 void subTask_title_end(void) {
     ClearCellDrawn();
     eff_white_out_init(0x1000);
@@ -61,7 +59,7 @@ void subTask_title(void) {
     ChangeSubTask(2);
 }
 
-// subTask_push_start_init() (0x0209c79c)
+// Loads the BG and OBJ graphics of the push start screen, with the language parts, and fades in with the layers off.
 void subTask_push_start_init(void) {
     SubtaskPushStartWork *work;
     KnifeApp *app;
@@ -83,7 +81,7 @@ void subTask_push_start_init(void) {
     eff_fade_in_init(0x888);
 }
 
-// subTask_push_start_end() (0x0209c84c)
+// Turns the sub screen layers off and frees the slots and OBJ data.
 void subTask_push_start_end(void) {
     u32 i;
 

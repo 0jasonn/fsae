@@ -39,7 +39,7 @@ None of these is an original name, so they can be changed.
 | `Knife_getSaveBuffer` | Returns `saveLoadState`, not the buffer |
 | `Knife_writeHeaderBlock` | Writes the system block (entry 7) and ignores its argument |
 | `em2f_mapFlag` | The fade code uses it as a mask of palettes to upload |
-| `fileSelUIView_moveInReturn` | Slides the view out to the left |
+| `fileSelUIView_moveInReturn`, `fileSelUIView_moveOut` | The first slides the view out to the left, the second slides the objects in |
 | `EXT_TestResetCounter` | Static initializer of `paneClassInfo` |
 | `FATFSi_ConvertArcnameToSjis` | Cuts each character to a byte and appends `:`, converts nothing |
 | `Ctrl_isSlotGroup`, `ResRef_GetWord` | Tests the default DMA channel; returns the content of the current frame |

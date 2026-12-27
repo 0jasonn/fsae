@@ -39,7 +39,7 @@ void groupSelectUIView_clearWork(void *self) {
 
 #define CTRL (&fileSelCtrl)
 
-// groupSelectUIView::move_in (0x020afcbc)
+// Slides the top panel and the list panel from their hidden positions into place.
 void groupSelectUIView::move_in(void) {
     CTRL->uiObjects[34].durationFP = 0;
     CTRL->uiObjects[34].pos.x = sTopPanelPos[0] << 12;
@@ -53,7 +53,7 @@ void groupSelectUIView::move_in(void) {
                      ANIMATION_CURVE_EASE_OUT);
 }
 
-// groupSelectUIView::move_out (0x020afd84)
+// Slides both panels out and the rooms off to the left.
 void groupSelectUIView::move_out(void) {
     s32 duration = sPanelLeaveFrames;
     UIObject_movePos((UIObject *)groupSelListPanel, sTopPanelPos[0] << 12, (sTopPanelPos[1] + sTopPanelHiddenY) << 12, duration,
@@ -64,7 +64,7 @@ void groupSelectUIView::move_out(void) {
     moveFrames = sViewLeaveFrames;
 }
 
-// groupSelectUIView::move_return (0x020afe3c)
+// Slides both panels out and the rooms off to the right.
 void groupSelectUIView::move_return(void) {
     s32 duration = sPanelLeaveFrames;
     UIObject_movePos((UIObject *)groupSelListPanel, sTopPanelPos[0] << 12, (sTopPanelPos[1] + sTopPanelHiddenY) << 12, duration,

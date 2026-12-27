@@ -13,7 +13,7 @@ extern const s16 trigTable[];
 
 void key_pos_set(Entity *e);
 
-// key_silver, 0x020695c8
+// On its first frame places itself and takes its frame from the entry of its type (key_initTable).
 void key_silver(Entity *e) {
     u8 action = e->action;
     u8 nextAction;
@@ -32,12 +32,12 @@ void key_silver(Entity *e) {
     e->frameIndex = pos[2];
 }
 
-// key_plate, 0x02069630
+// Runs the handler of the current action.
 void key_plate(Entity *e) {
     plateTable[e->action](e);
 }
 
-// key_plate_init, 0x0206964c
+// Takes its position and frame from the entry of its type (key_initTable).
 void key_plate_init(Entity *e) {
     u8 action = e->action;
     u8 nextAction;
@@ -53,7 +53,7 @@ void key_plate_init(Entity *e) {
     e->frameIndex = pos[2];
 }
 
-// plate_appear, 0x020696a8
+// Moves down 4 pixels a frame to y = 8, then starts a wait of 0x5a frames.
 void plate_appear(Entity *e) {
     e->y.HALF.HI += 4;
     if (e->y.HALF.HI < 8) {
@@ -64,7 +64,7 @@ void plate_appear(Entity *e) {
     e->timer = 0x5a;
 }
 
-// plate_wait, 0x020696e0
+// Counts the timer down and then goes to the next action.
 void plate_wait(Entity *e) {
     e->timer--;
     if (e->timer == 0) {
@@ -72,7 +72,7 @@ void plate_wait(Entity *e) {
     }
 }
 
-// plate_out, 0x02069700
+// Moves up 4 pixels a frame and is removed above y = -0x20.
 void plate_out(Entity *e) {
     e->y.HALF.HI -= 4;
     if (e->y.HALF.HI >= -0x20) {
@@ -81,12 +81,12 @@ void plate_out(Entity *e) {
     PutObjWork(e);
 }
 
-// kumo0, 0x02069724
+// Cloud: runs the handler of the current action.
 void kumo0(Entity *e) {
     kumo0Table[e->action](e);
 }
 
-// kumo0_init, 0x02069740
+// Sets up the cloud: direction 8, a random speed from 0x40 to 0x7f and the frame of its type.
 void kumo0_init(Entity *e) {
     u8 nextAction = e->action + 1;
     e->action = nextAction;
@@ -98,7 +98,7 @@ void kumo0_init(Entity *e) {
     e->frameIndex = kumo0InitTable[e->type * 3];
 }
 
-// kumo0_move, 0x020697ac
+// Moves the cloud and wraps it from x above 0x140 to x = -0x80.
 void kumo0_move(Entity *e) {
     MoveDir(e);
     if (e->x.HALF.HI > 0x140) {
@@ -106,12 +106,12 @@ void kumo0_move(Entity *e) {
     }
 }
 
-// key_kazan, 0x020697cc
+// Runs the handler of the current action.
 void key_kazan(Entity *e) {
     keyKazanTable[e->action](e);
 }
 
-// key_pos_set, 0x020697e8
+// Places e on the circle around (0x80, 0x6c): radius effectState.stepTimer, angle posIndex.
 void key_pos_set(Entity *e) {
     u8 index = VARS(Vars_Key, e)->posIndex;
     u8 scale = effectState.stepTimer;
@@ -148,7 +148,8 @@ void key_init(Entity *e) {
     key_pos_set(e);
 }
 
-// key_move, 0x02069930
+// After its delay, moves along the circle by effectState.stepIndex each frame; removed with a sound once
+// effectState.progress reaches 2.
 void key_move(Entity *e) {
     Vars_Key *v = VARS(Vars_Key, e);
     if (effectState.progress >= 2) {

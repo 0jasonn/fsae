@@ -5,7 +5,7 @@
 
 #include "engine/effect_state.h"
 
-// lever, 0x020699a4
+// Shows animation 2 at the position of its type until effectState.progress reaches 1.
 void lever(Entity *e) {
     u8 action = e->action;
     u8 nextAction;
@@ -28,7 +28,7 @@ void lever(Entity *e) {
     }
 }
 
-// abutton, 0x02069a38
+// Shows sprite 0x6b at the position of its type until effectState.progress reaches 1.
 void abutton(Entity *e) {
     u8 action = e->action;
     u8 nextAction;
@@ -54,7 +54,7 @@ void abutton(Entity *e) {
     }
 }
 
-// pwait, 0x02069ae4
+// Blinks sprite 0x4e (16 frames on, 16 off) at the position of its type until effectState.progress reaches 1.
 void pwait(Entity *e) {
     u8 action = e->action;
     u8 nextAction;
@@ -79,7 +79,7 @@ void pwait(Entity *e) {
     }
 }
 
-// breturn, 0x02069bac
+// Shows sprite 0xb2 at (8, 0xa0) until effectState.progress reaches 1.
 void breturn(Entity *e) {
     u8 action = e->action;
     u8 nextAction;

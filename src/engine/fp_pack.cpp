@@ -7,7 +7,7 @@
 // 0x9e minus the shift, and the low byte is rounded to nearest-even. Zero returns zero. The clz instruction has no
 // C form here, so the whole sequence is written in ARM assembly.
 
-// 0x0200d6f8
+// Returns the bits of value converted to a single precision float (rounded to nearest even).
 asm u32 Fp_PackU32ToFloat(u32 value) {
     cmp r0, #0x0
     bxeq lr

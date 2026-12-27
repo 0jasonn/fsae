@@ -25,7 +25,8 @@
 
 extern u16 playerKeysPrev[];
 
-// yousei_fade (0x02081f14)
+// Fairy demo: after effectState.timer runs out, runs a ZeldaFade, then sets the state of the players to 3 and goes to
+// the next step.
 void yousei_fade(void) {
     u8 i;
 
@@ -55,7 +56,7 @@ void yousei_fade(void) {
     }
 }
 
-// yousei_msgFinishWait (0x02082008)
+// Returns 1 while bit 0x1000 is set in the previous keys of any player, else 0.
 int yousei_msgFinishWait(void) {
     u8 i;
 
@@ -71,7 +72,7 @@ int yousei_msgFinishWait(void) {
 //   getRupeeLevel (0x02082054): maps the rupee count (game state word at +8) to a level 0 to 3.
 //   rupee_error (0x02082094): requests the message, sets the two display bytes of messageRequest, then goto_nextdemo.
 
-// getRupeeLevel (0x02082054)
+// Returns 0 to 3 for the score: below 1000, below 3000, below 5000, or more.
 u32 getRupeeLevel(void) {
     u32 rupees;
 
@@ -88,7 +89,7 @@ u32 getRupeeLevel(void) {
     return 3;
 }
 
-// rupee_error (0x02082094)
+// Requests the message, sets its origin and draw bits and goes to demo step 3.
 void rupee_error(u16 message) {
     MessageRequest(message);
     messageRequest.originBits = (messageRequest.originBits & ~0x1f) | 1;
@@ -97,7 +98,6 @@ void rupee_error(u16 message) {
 }
 
 extern const u16 fairyDemoMessageByStage[]; // message ids of the fairy demo, indexed by gameState.stageNo
-
 
 // yousei_demo, 0x020820cc. Fairy demo after the stage: taskSubStep waits for the fairy, checks the
 // rupee level and the clear keys of every player, and requests the matching message.
@@ -266,7 +266,7 @@ void yousei_demo(void) {
 
 // yousei demo, from 0x02082598: goto_nextdemo sets the demo step to 3 and clears taskSubStep.
 
-// goto_nextdemo (0x02082598)
+// Goes to demo step 3.
 void goto_nextdemo(void) {
     taskStep = 3;
     taskSubStep = 0;
@@ -277,7 +277,8 @@ void goto_nextdemo(void) {
 //   sets the demo step to 4 and starts the fades and sounds.
 //   yousei_end (0x0208265c): clears the backdrop colour, resets the object and text pools and jumps to task 6.
 
-// yousei_exit (0x020825bc)
+// Waits for the message and then yousei_msgFinishWait, and goes to step 4 with a fade and sound (one more when all
+// players cleared difficulty 2).
 void yousei_exit(void) {
     switch (taskSubStep) {
     case 0:
@@ -299,7 +300,7 @@ void yousei_exit(void) {
     }
 }
 
-// yousei_end (0x0208265c)
+// Once blending is off, resets the display, objects, messages and telop and chains to task 6.
 void yousei_end(void) {
     if (blendRequest.blendEnabled != 0) {
         return;

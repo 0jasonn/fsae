@@ -35,7 +35,7 @@ WirelessIcon *Knife_Comm_WirelessIcon_dtor_WirelessIcon(WirelessIcon *self) {
     return self;
 }
 
-// WirelessIcon::initialize_16x16_ColorMode(ColorType, int) (0x0209a674)
+// Releases the icon and sets it up again as an enabled 16x16 icon with the colour type and palette given.
 void Knife_Comm_WirelessIcon_initialize_16x16_ColorMode(WirelessIcon *self, u32 colorType, s32 paletteNo) {
     Knife_Comm_WirelessIcon_finalize(self);
     self->colorMode = 0;

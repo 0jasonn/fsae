@@ -8,8 +8,8 @@
 #include "sdk/tp/tp.h"
 #include "knife/app/knife_manual.h"
 
-
-// twlInit (0x020829d8)
+// Start-up of the system: OS and graphics with the displays off, extended hardware settings, touch panel calibration,
+// VBlank interrupt, video memory, sub screen and the exit callback.
 void twlInit(void) {
     OS_Init();
     Stub_EmptyB();

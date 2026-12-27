@@ -10,7 +10,7 @@
 namespace Knife {
 namespace Message {
 
-// convertToFullWidth(int) (0x0208fc84)
+// Returns the full width form of a printable ASCII character (0x20 to 0x7e); other values are returned as they are.
 s32 convertToFullWidth(s32 character) {
     u32 index;
 

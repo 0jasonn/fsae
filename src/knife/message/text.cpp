@@ -32,7 +32,7 @@ Knife::Message::Text *Knife_Message_Text_Text(Knife::Message::Text *self, const 
 namespace Knife {
 namespace Message {
 
-// Text::set(ICharacterEncodingScheme*, void const*, unsigned long) (0x0208fa0c)
+// Points the text at newSize bytes of newData in the encoding newCes; nothing is copied.
 void Text::set(ICharacterEncodingScheme *newCes, const void *newData, u32 newSize) {
     ces = newCes;
     data = newData;

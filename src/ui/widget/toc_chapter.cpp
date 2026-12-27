@@ -86,7 +86,7 @@ void **TocChapter_allocSubPageNames(void *holder, s32 count) {
     return array;
 }
 
-// TocChapterList_clear(self) (0x020b8c00, provisional name)
+// Makes the list empty without freeing anything and returns it. (Provisional name.)
 void *TocChapterList_clear(void *selfv) {
     TocChapterList *self = (TocChapterList *)selfv;
 

@@ -24,17 +24,17 @@ s32 RubyEndTagToken::analyze(ITokenAnalyzer *analyzer, int index) const {
     return 1;
 }
 
-// RubyEndTagToken::getText(Text*) const (0x0208f3c4)
+// Returns FALSE: a ruby end tag holds no text of the message.
 BOOL RubyEndTagToken::getText(Text *out) const {
     return 0;
 }
 
-// RubyEndTagToken::isEOL() const (0x0208f3cc)
+// Returns FALSE: a ruby end tag does not end a line.
 BOOL RubyEndTagToken::isEOL(void) const {
     return 0;
 }
 
-// RubyEndTagToken::getLength() const (0x0208f3d4)
+// Returns 0: a ruby end tag has no characters of its own.
 s32 RubyEndTagToken::getLength(void) const {
     return 0;
 }
@@ -62,22 +62,22 @@ s32 RubyBeginTagToken::analyze(ITokenAnalyzer *analyzer, int index) const {
     return 1;
 }
 
-// RubyBeginTagToken::getText(Text*) const (0x0208f418)
+// Returns FALSE: a ruby begin tag holds no text of the message.
 BOOL RubyBeginTagToken::getText(Text *out) const {
     return 0;
 }
 
-// RubyBeginTagToken::isEOL() const (0x0208f420)
+// Returns FALSE: a ruby begin tag does not end a line.
 BOOL RubyBeginTagToken::isEOL(void) const {
     return 0;
 }
 
-// RubyBeginTagToken::getLength() const (0x0208f428)
+// Returns 0: a ruby begin tag has no characters of its own.
 s32 RubyBeginTagToken::getLength(void) const {
     return 0;
 }
 
-// RubyBeginTagToken::dtorSlot (0x0208f430)
+// Destructor of the ruby begin token: empty, the token pool is cleared as a whole.
 void RubyBeginTagToken::dtorSlot(void) {
 }
 

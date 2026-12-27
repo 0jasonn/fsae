@@ -9,7 +9,7 @@ typedef u8 *(*QueueHandler)(u8 *cursor);
 #include "engine/vblank_request.h"
 extern const QueueHandler queueHandlerTable[];
 
-// RunCommandQueue (0x02080ca4)
+// Runs the commands of the half of mdmaQueue that is not being filled, through queueHandlerTable, and marks it empty.
 void RunCommandQueue(void) {
     u8 *cursor;
     u8 cmd;

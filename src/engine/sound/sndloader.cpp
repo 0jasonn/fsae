@@ -311,7 +311,7 @@ void *SndBank_AcquireSeqArcData(s32 index, void *record, s32 flag) {
     return result;
 }
 
-// SndBank_AcquireBank.
+// Returns bank file index, loading it with SndBank_ReleaseBank as dispose callback when it is not loaded yet.
 void *SndBank_AcquireBank(s32 index, void *record, s32 flag) {
     void *result;
     void *data;
@@ -331,7 +331,7 @@ void *SndBank_AcquireBank(s32 index, void *record, s32 flag) {
     return result;
 }
 
-// SndBank_AcquireWave.
+// Returns wave file index, loading it with SndBank_ReleaseWave as dispose callback when it is not loaded yet.
 void *SndBank_AcquireWave(s32 index, void *record, s32 flag) {
     void *result;
     void *data;

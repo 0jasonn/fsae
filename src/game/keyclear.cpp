@@ -11,11 +11,9 @@
 //   keyClear (0x0202b54c), CircleWindowHook (CircleWindowHook, empty), EffectWindowHook (EffectWindowHook, empty),
 //   StopEffectWindow (0x0202b598), InitCircleWindow (0x0202b5d4)
 
-
 extern u16 playerKeysPrev[4];
 
-
-// keyClear (0x0202b54c)
+// Sends communication request 5 and clears the current and previous keys of the four players.
 void keyClear(void) {
     ComRequest(5);
     playerKeysPrev[3] = 0;

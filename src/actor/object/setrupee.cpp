@@ -13,7 +13,8 @@ typedef struct Vars_Rupee {
     /* 7a */ u8 spawnCount;  // number of spawn attempts, at most 3
 } Vars_Rupee;
 
-// setrupee, 0x0206b4dc
+// Rolls a random entry of rupeeKindTable and creates that item beside e (offset and direction by e->type). An empty
+// roll (0xff) creates nothing and makes later rolls use only the first 16 entries.
 void setrupee(Entity *e) {
     Vars_Rupee *v = VARS(Vars_Rupee, e);
     u8 rupeeKind;

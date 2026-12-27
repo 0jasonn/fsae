@@ -21,7 +21,8 @@ extern const u32 dataLoadLists[];
 extern const u16 dataLoadThemeIdTable[];
 extern const u16 dataLoadThemeIdTableHigh[];
 
-// DataLoad (0x02029fe8)
+// Loads the entries of data load list index to their destinations. Each entry is for all languages or some (bits 24 to
+// 27 of its key), its resource id follows the theme, and it is LZ16 decompressed (flags bit 31) or copied.
 void DataLoad(u16 index) {
     DataLoadEntry *entry = (DataLoadEntry *)dataLoadLists[index];
     u32 kind;

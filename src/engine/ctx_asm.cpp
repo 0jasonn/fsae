@@ -7,7 +7,7 @@
 // Restores r4-r11 and sp from a saved context at r0 (fields +0x2c..+0x48 and +0x5c), lowers sp by the word at +0x64
 // and jumps to target (r2). Register-only sequence: it never returns to the caller.
 
-// 0x0200ca80
+// Restores r4 to r11 and sp from context, lowers sp by the size stored at +0x64 and jumps to target.
 asm void Ctx_RestoreRegsJump(void *context, u32 unused, void (*target)(void)) {
     ldr r4, [r0, #0x2c]
     ldr r5, [r0, #0x30]
@@ -26,7 +26,8 @@ asm void Ctx_RestoreRegsJump(void *context, u32 unused, void (*target)(void)) {
 // Saves r4-r11, sp and lr into a 0x70-byte frame on the stack (zeroing three words at its base), then tail-calls
 // RecordCursor_Fetch with the frame address in r0.
 
-// 0x0200cab0
+// Entry of a C++ rethrow: saves the registers in a new exception context on the stack, with no new exception object,
+// and goes on in RecordCursor_Fetch.
 asm void __rethrow(void) {
     mov ip, sp
     sub sp, sp, #0x70

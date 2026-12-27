@@ -3,7 +3,6 @@
 #include "engine/player.h"
 #include "engine/player.h"
 
-
 // light_marker, 0x02069f5c: follows the entity of player type2 (playerWork[type2].entity) and the animation.
 void light_marker(Entity *e) {
     u8 action = e->action;
@@ -24,7 +23,7 @@ void light_marker(Entity *e) {
     UpdateAnimationSingleFrame(e);
 }
 
-// heart_marker, 0x02069ffc
+// Map marker of the target position (gameState.targetX and targetY); hidden while targetX is 0.
 void heart_marker(Entity *e) {
     u8 action = e->action;
     u8 nextAction;

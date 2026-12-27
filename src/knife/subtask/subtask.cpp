@@ -43,7 +43,7 @@ void subTask_free_slot(s32 index) {
     }
 }
 
-// subTask_free_objinfo (0x0209d714)
+// Frees the palette, character, cell and animation buffers of an OBJInfo that are allocated.
 void subTask_free_objinfo(OBJInfo *info) {
     if (info->palBuf != 0) {
         GlobalFree(info->palBuf);
@@ -133,7 +133,8 @@ void subTask_wall_paper_init(void) {
     eff_fade_in_init(0x1000);
 }
 
-// subTask_wall_paper_end (0x0209d9cc)
+// Ends the wall paper sub task: frees the slots, OBJ data and text renderer and stops sending; fades out unless the
+// lobby leaves for its next screen 2.
 void subTask_wall_paper_end(void) {
     u32 i;
 

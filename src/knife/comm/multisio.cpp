@@ -32,7 +32,7 @@ void MultiSioInit(void) {
     }
 }
 
-// MultiSioStart (0x0204edc4)
+// Turns the link flag on when the link was started, and resets the wireless manager when it is in state 14 or 15.
 void MultiSioStart(void) {
     void *manager;
 
@@ -45,7 +45,7 @@ void MultiSioStart(void) {
     }
 }
 
-// MultiSioStop (0x0204ee08)
+// Turns the link flag off, sets the link timer and resets the wireless manager if it is in state 2 or higher.
 void MultiSioStop(void) {
     void *manager;
 
@@ -157,7 +157,8 @@ u32 MultiSioMain(void *recvData, bool keepLink) {
 
 // Send side of the wireless link: packs the packet header bits from the selected table entry.
 
-// MultiSioSendDataSet (0x0204f1c0)
+// Fills the packet from the selected save slot (name, colour, items, keys, medals, rupees) and sends it: offline into
+// the local buffer with a checksum, else to the wireless manager when connected.
 void MultiSioSendDataSet(void *a) {
     ComPacket *packet;
     void *manager;

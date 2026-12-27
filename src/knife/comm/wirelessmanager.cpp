@@ -208,7 +208,7 @@ s32 Knife_Comm_WirelessManager_isCallPending(void *manager) {
 // interrupts disabled (WmInterruptSection), rejects an unexpected state, performs the SDK call through
 // handleResult, and moves to the next state.
 
-// Knife::Comm::WirelessManager::turnOn(bool) (0x02090ed8)
+// Starts enabling the wireless hardware from state 0. Returns TRUE when the call was issued.
 BOOL Knife_Comm_WirelessManager_turnOn(void *self, BOOL on) {
     WmInterruptSection section;
     WirelessManagerWork *wm = (WirelessManagerWork *)self;
@@ -232,7 +232,8 @@ BOOL Knife_Comm_WirelessManager_turnOn(void *self, BOOL on) {
     return TRUE;
 }
 
-// Knife::Comm::WirelessManager::turnOff() (0x02090ff4)
+// Starts switching the wireless hardware off: a power off from state 2, else a WM reset first. Returns TRUE when the
+// call was issued.
 BOOL Knife_Comm_WirelessManager_turnOff(void *self) {
     WmInterruptSection section;
     WirelessManagerWork *wm = (WirelessManagerWork *)self;
@@ -263,7 +264,7 @@ BOOL Knife_Comm_WirelessManager_turnOff(void *self) {
     return TRUE;
 }
 
-// Knife::Comm::WirelessManager::reset() (0x02091184)
+// Ends data sharing and resets the wireless library (state 13). Returns TRUE when the call was issued.
 BOOL Knife_Comm_WirelessManager_reset(void *self) {
     WmInterruptSection section;
     WirelessManagerWork *wm = (WirelessManagerWork *)self;

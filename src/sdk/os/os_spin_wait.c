@@ -2,7 +2,7 @@
 #include "sdk/os/os_irq.h"
 #include "sdk/bios/bios_call.h"
 
-// Busy waits.
+// Busy waits for the given number of system clock cycles, scaled to the current CPU clock.
 void OS_SpinWaitSysCycles(u32 cycles) {
     u32 shift;
     if ((*(volatile u16 *)0x4004004 & 1) == 1) {

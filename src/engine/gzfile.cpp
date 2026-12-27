@@ -26,17 +26,17 @@ s32 GzFile_open(void *file, const char *path) {
     return FS_FindDir((FSFile *)file, path) != FALSE;
 }
 
-// GzFile_close (0x0208e038)
+// Closes the file.
 void GzFile_close(void *file) {
     FS_CloseFile((FSFile *)file);
 }
 
-// GzFile_getLength (0x0208e044)
+// Returns the length of the file.
 u32 GzFile_getLength(void *file) {
     return FS_GetFileLength((FSFile *)file);
 }
 
-// GzFile_read (0x0208e050)
+// Reads size bytes into dst and returns the result of FS_ReadFile.
 u32 GzFile_read(void *file, void *dst, u32 size) {
     return FS_ReadFile((FSFile *)file, dst, size);
 }

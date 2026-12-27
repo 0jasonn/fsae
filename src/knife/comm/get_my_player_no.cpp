@@ -7,7 +7,7 @@
 #include "engine/com_work.h"
 #include "knife/comm/wireless_manager.h"
 
-// GetMyPlayerNo (0x02082f3c)
+// Returns the player number of this console in a connected wireless session (state 8 or 11), else 0xff.
 s32 GetMyPlayerNo(void) {
     void *manager;
     s32 state;

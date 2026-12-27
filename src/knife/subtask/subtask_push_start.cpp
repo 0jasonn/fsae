@@ -8,11 +8,11 @@
 // subTask_push_start() (0x0209c88c): the "push start" screen. A blink counter toggles the screen mode every 45 frames,
 // then after the first 30 frames the press sets the phase and the phase steps through the fade-out sequence.
 
-
 // Display control word (REG_DISPCNT). Bits 8 to 12 are the layer enables toggled by the blink.
 #define SUBTASK_DISPCNT (*(volatile u32 *)0x04001000)
 
-// subTask_push_start() (0x0209c88c)
+// Sub task of the push start screen: blinks the prompt; A, START or the end of the demo makes it flash, then changes to
+// sub task 3 and skips the demo.
 void subTask_push_start(void) {
     SubtaskPushStartWork **work;
 

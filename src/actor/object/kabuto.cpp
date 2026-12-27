@@ -4,8 +4,7 @@
 
 // Sword module, continued: kabutoEvent (0x0207bc48).
 
-
-// kabutoEvent (0x0207bc48)
+// Calls the tile helper func_0208a240 (kind 0) for the 3 by 3 tiles around e.
 void kabutoEvent(Entity *e) {
     u8 row;
     u8 col;

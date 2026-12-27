@@ -15,7 +15,7 @@ SinglePlayLog *Knife_Single_SinglePlay_SinglePlayLog_SinglePlayLog(SinglePlayLog
     return self;
 }
 
-// SinglePlayLog::Initialize() (0x0209fb8)
+// Clears the log record: keys, positions, speed and movement.
 void SinglePlayLog::Initialize(void) {
     heldKeys = 0;
     *(u32 *)&pos2 = 0;
@@ -25,7 +25,7 @@ void SinglePlayLog::Initialize(void) {
     moveX = 0;
 }
 
-// SinglePlayLog::SetPos(POS const&, POS const&, unsigned short, long, long, long) (0x0209fd8)
+// Fills the log record with two positions, the held keys, the speed and the movement.
 void SinglePlayLog::SetPos(const POS &a, const POS &b, u16 kind_, s32 c_, s32 d_, s32 e_) {
     *(u32 *)&pos1 = *(const u32 *)&a;
     *(u32 *)&pos2 = *(const u32 *)&b;
@@ -54,7 +54,7 @@ SinglePlayLogList *Knife_Single_SinglePlay_SinglePlayLogList_SinglePlayLogList(S
     return self;
 }
 
-// SinglePlayLogList::Initialize() (0x0a060)
+// Empties the log list and clears its distance and movement totals.
 void SinglePlayLogList::Initialize(void) {
     newest = 0;
     current = 0;
@@ -148,12 +148,12 @@ namespace Knife {
 namespace Single {
 namespace SinglePlay {
 
-// SinglePlayLogList::GetCurrentLog() const (0x0a31c)
+// Returns the record at the current index.
 const SinglePlayLog *SinglePlayLogList::GetCurrentLog(void) const {
     return &log[current];
 }
 
-// SinglePlayLogList::GetCurrentLogPos() const (0x0a330)
+// Returns the position of the current record, as GetPosToInsert works it out.
 POS SinglePlayLogList::GetCurrentLogPos(void) const {
     return GetPosToInsert(current);
 }
@@ -169,7 +169,7 @@ POS SinglePlayLogList::GetNextLogPos(void) const {
     return GetPosToInsert(index);
 }
 
-// SinglePlayLogList::GetPrevLogPos() const (0x0a39c)
+// Returns the position of the previous record, as GetPosToInsert works it out.
 POS SinglePlayLogList::GetPrevLogPos(void) const {
     return GetPosToInsert(previous);
 }
