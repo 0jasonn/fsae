@@ -11,6 +11,7 @@
 #include "engine/player.h"
 #include "knife/app/knife_hud.h"
 #include "game/comerror.h"
+#include "knife/app/knife_app.h"
 
 // Functions in this file (original names from the debug build):
 //   comerror_init (0x02028c44), comerror_move (0x02028e70)
@@ -18,14 +19,14 @@
 // comerror_init() (0x02028c44): sets up the communication error screen. Shuts the wireless manager down, clears the
 // object tables, loads the graphics, builds the message screen and the two BG registers, and creates the player sprite
 void comerror_init(void) {
-    u8 *app;
+    KnifeApp *app;
     void *manager;
     int i;
     u16 dataId;
     Entity *obj;
 
     manager = Knife_Comm_WirelessManager_getInstance();
-    app = (u8 *)KnifeApp_getInstance();
+    app = KnifeApp_getInstance();
     ObjWorkPoolClear();
     ObjMoveInit();
     VGroupInit();
@@ -42,7 +43,7 @@ void comerror_init(void) {
         OS_WaitVBlankIntr();
         Knife_Comm_WirelessManager_update(manager);
     }
-    app[0x18] = 1;
+    app->wirelessIcon.visible = 1;
     for (i = 0; i < 4; i++) {
         playerWork[i].paletteBits.color = savedLocalPlayerColor;
     }
@@ -54,7 +55,7 @@ void comerror_init(void) {
     *(u16 *)0x05000000 = 0;
     mainPaletteBuffer[0] = 0;
     ChangeSubTask(8);
-    *(u8 **)(infoTaskTable + 0x40) = (u8 *)KnifeApp_getInstance() + 0x1bc;
+    *(u8 **)(infoTaskTable + 0x40) = (u8 *)&KnifeApp_getInstance()->screenTokenizer;
     knife_MakeMsgScreen(0x7f0 - dataId, comErrorMsgScreen);
     displayState.bg[0].cnt = bgCntTable[0x12];
     displayState.bg[0].scrollX = displayState.bg[0].scrollY = 0;
@@ -68,7 +69,7 @@ void comerror_init(void) {
     obj->y.HALF.HI = 0xa0;
     playerWork[savedLocalPlayerIndex].state = 7;
     FadeSet(0, 8);
-    ((Knife::Hud::HudManager *)((u8 *)KnifeApp_getInstance() + 0x1f8))->setStateOne();
+    (&KnifeApp_getInstance()->hud)->setStateOne();
     effectState.timer = 0xb4;
     taskStep++;
 }
@@ -77,21 +78,21 @@ void comerror_init(void) {
 // starts the fade-out when the countdown has ended; state 1 resets the display and the object tables and returns to
 // the task chain. Every other path (and state 0) ends by calling the function in objMoveFunc and DrawEntities.
 void comerror_move(void) {
-    u8 *app;
+    KnifeApp *app;
 
-    app = (u8 *)KnifeApp_getInstance();
+    app = KnifeApp_getInstance();
     CgLoad(2);
     CgLoad(0x15);
     switch (taskSubStep) {
     case 0:
-        ((Knife::Hud::HudManager *)(app + 0x1f8))->update(drawBufferIndex);
+        app->hud.update(drawBufferIndex);
         *(u16 *)0x05000000 = 0;
         mainPaletteBuffer[0] = 0;
         displayState.displayFlags = displayState.displayFlags & 0xfeff;
         if (effectState.timer != 0) {
             effectState.timer = effectState.timer - 1;
             if (effectState.timer == 0) {
-                ((Knife::Hud::HudManager *)(app + 0x1f8))->setStateThree();
+                app->hud.setStateThree();
             }
         }
         if (effectState.timer == 0 && (keysPressed & 1)) {
@@ -101,7 +102,7 @@ void comerror_move(void) {
         }
         break;
     case 1:
-        ((Knife::Hud::HudManager *)(app + 0x1f8))->update(drawBufferIndex);
+        app->hud.update(drawBufferIndex);
         if (blendRequest.blendEnabled != 0) {
             return;
         }

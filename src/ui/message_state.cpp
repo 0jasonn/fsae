@@ -4,6 +4,7 @@
 #include "ui/message.h"
 #include "engine/entity.h"
 #include "game/message.h"
+#include "knife/app/knife_app.h"
 
 // State handlers of the message box and the telop box (init, open, move, close, die). A handler returns 0 when the state
 // is done.
@@ -29,8 +30,8 @@ int tlpInit(void) {
     telop->openMode = initMode;
     telop->state = initMode;
     Knife_msgFrameDma(telop, ((u32)telop->layoutFlags << 26) >> 30);
-    telop->renderer = (Knife::Message::MessageTextRender *)((u8 *)KnifeApp_getInstance() + 0x144);
-    telop->tokenizer = (Knife::Message::TextTokenizer *)((u8 *)KnifeApp_getInstance() + 0x180);
+    telop->renderer = &KnifeApp_getInstance()->telopRender;
+    telop->tokenizer = &KnifeApp_getInstance()->telopTokenizer;
     Knife_palletChange(telop, 0x71);
     flags = *(u32 *)(msgWindowSerial + 8);
     if ((flags & 1) == 0) {

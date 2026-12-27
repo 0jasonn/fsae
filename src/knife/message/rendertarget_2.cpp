@@ -12,10 +12,10 @@
 // RenderTarget::GetRenderTarget(int) (0x020a2efc): the entry of the pool, or NULL while the pool is empty
 extern "C" void *Knife_Message_GetRenderTarget(s32 index);
 void *Knife_Message_GetRenderTarget(s32 index) {
-    u8 *base = exTextState.targets;
+    Knife::Message::RenderTarget *base = exTextState.targets;
 
     if (base == NULL) {
         return NULL;
     }
-    return base + index * 0x68;
+    return base + index;
 }

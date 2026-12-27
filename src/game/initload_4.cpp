@@ -40,8 +40,8 @@ void initBgWithLoadVram(BGInfo *bg, u32 layer, s32 charIndex, s32 palIndex, s32 
         bg->scrBuf = buf;
         MIi_CpuCopyFast(getResourceData(id, kind), buf, size);
         NNS_G2dGetUnpackedScreenData(bg->scrBuf, &bg->scrChunk);
-        DC_FlushRange((u8 *)(bg->scrChunk + 1), bg->scrChunk->szByte);
-        subTaskSendBgChar((s16)layer, (u8 *)(bg->scrChunk + 1), 0, bg->scrChunk->szByte);
+        DC_FlushRange((u8 *)bg->scrChunk->rawData, bg->scrChunk->szByte);
+        subTaskSendBgChar((s16)layer, (u8 *)bg->scrChunk->rawData, 0, bg->scrChunk->szByte);
         if ((flags & 4) != 0) {
             GlobalFree(bg->scrBuf);
             bg->scrBuf = 0;

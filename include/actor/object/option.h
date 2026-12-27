@@ -24,8 +24,6 @@ extern const EntityFunc panel_mode_actions[]; // panel_mode_actions, indexed by 
 extern const s8 entry_z_table[];             // entry_z_table, z offsets for entry_cursor
 extern u32 option_resourceIds[];                   // resource ids, indexed by effectState.panelPhase
 
-void *KnifeApp_getInstance(void);
-
 void open_idle(Entity *e);      // 0x0205c08c
 void copy_appear(Entity *e);    // 0x0205c204
 void langCursor(Entity *e);     // 0x0205c7b0

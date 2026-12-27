@@ -13,6 +13,7 @@
 #include "engine/task_state.h"
 #include "engine/irq.h"
 #include "sdk/gx/gx.h"
+#include "knife/app/knife_app.h"
 
 // Opening task: PaletteFade_ClearBufferFlag, title_resourceCtrlCallback, setupVirtualScreenCallback,
 // OpeningTaskFinalzie, OpeningTask, OpeningTaskCanPrepareFinalize, OpeningTaskPrepareFinalize, op_init, mist_effect,
@@ -248,7 +249,7 @@ void op_init(void) {
     }
     displayState.displayFlags |= 0x1b00;
     CockpitRequestRedraw();
-    ((u8 *)KnifeApp_getInstance())[0xcb0] = 0;
+    KnifeApp_getInstance()->stageCursor = 0;
     *(volatile u32 *)0x04000000 = (*(volatile u32 *)0x04000000 & 0xffcfffef) | 0x10;
     effectState.stepTimer = 0xb4;
     effectState.stepIndex = zero;

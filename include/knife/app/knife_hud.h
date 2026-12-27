@@ -3,6 +3,7 @@
 
 #include "engine/functions.h"
 #include "knife/message/knife_message.h"
+#include "knife/message/text_tokenizer.h"
 #include "sdk/fx/fx.h"
 
 // Interpolation of VecFx32 (Knife::Interp<VecFx32>, 0x30 bytes): vtable (Knife_InterpVecFx32_vtable), start a, end b, current value,

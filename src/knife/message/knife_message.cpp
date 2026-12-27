@@ -46,7 +46,6 @@ void MessageTextRender::setField34(u8 value) {
 //   Knife::Message::MessageTextRender::initWithCanvas (0x020a0574, Knife_Message_MessageTextRender_initWithCanvas)
 
 extern "C" void Record_InitTable(void *canvas, void *bits, s32 cellWidth, s32 cellHeight, s32 depth);
-extern "C" void *KnifeApp_getInstance(void);
 
 // MessageTextRender::initWithCanvas(void*, void*, unsigned short, unsigned long, unsigned long, unsigned long, unsigned long)
 // (0x020a0574): sets up the canvas from the pixel size (cells are 8 pixels), links the application field and clears the offset

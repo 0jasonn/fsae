@@ -27,7 +27,7 @@ static inline s32 BgScreenIndex(int x, int width, int y, int height) {
 void BgRect_CopyText(u8 *dstVram, NNSG2dScreenData *src, s32 srcX, s32 srcY, s32 dstX, s32 dstY, s32 dstWidth,
     s32 dstHeight, s32 width, s32 height) {
     s32 yEnd = srcY + height;
-    const u16 *srcData = (const u16 *)(src + 1);
+    const u16 *srcData = (const u16 *)src->rawData;
     s32 dy;
     s32 sy;
     s32 xEnd = srcX + width;
@@ -61,14 +61,14 @@ void BgRect_Copy8(u8 *dstVram, NNSG2dScreenData *src, s32 srcX, s32 srcY, int ds
     u8 *dstPtr;
     u32 copyBytes;
 
-    stride = (src++)->screenWidth;
+    stride = src->screenWidth;
     dstOffset = dstY * dstWidth + dstX;
     row = srcY;
     stride >>= 3;
     srcOffset = row * stride + srcX;
     endRow = row + height;
     copyBytes = width;
-    srcPtr = (u8 *)src + srcOffset;
+    srcPtr = (u8 *)src->rawData + srcOffset;
     dstPtr = dstVram + dstOffset;
     for (; row < endRow; row++) {
         MI_CpuCopy8(srcPtr, dstPtr, copyBytes);
@@ -90,14 +90,14 @@ void BgRect_Copy16(u16 *dstBase, NNSG2dScreenData *src, u32 srcOffset, s32 srcRo
     u16 *srcPtr;
     u16 *dstPtr;
 
-    stride = (src++)->screenWidth;
+    stride = src->screenWidth;
     dstOffset = dstY * dstPitch + dstX;
     row = srcRow;
     stride >>= 3;
     srcOffset += row * stride;
     copyBytes = copyCount << 1;
     endRow = row + rowCount;
-    srcPtr = (u16 *)src + srcOffset;
+    srcPtr = (u16 *)src->rawData + srcOffset;
     dstPtr = dstBase + dstOffset;
     for (; row < endRow; row++) {
         MIi_CpuCopy16(srcPtr, dstPtr, copyBytes);

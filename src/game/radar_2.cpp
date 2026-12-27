@@ -93,7 +93,7 @@ void draw_radar_goal_pos(s32 x, s32 y) {
     width = objWidthTable[(shape & 0xc000) >> 14][(shape & 0xc0000000) >> 30];
     height = objHeightTable[(shape & 0xc000) >> 14][(shape & 0xc0000000) >> 30];
     count = subtask_draw_oam(x + 0x38 - ((u32)width >> 1), y + 0x10 - ((u32)height >> 1), 0x24, shape, shape,
-                             (GXOamAttr *)(subTaskWork + 0x3e0));
-    OamRing_Push((OamRing *)&screenResources, (const OamRecord *)(subTaskWork + 0x3e0), (u16)count);
-    ((RadarWork *)subTaskWork)->oamCount += count;
+                             subTaskWork->oam);
+    OamRing_Push((OamRing *)&screenResources, (const OamRecord *)subTaskWork->oam, (u16)count);
+    subTaskWork->oamCount += count;
 }

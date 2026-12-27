@@ -115,11 +115,11 @@ BOOL Knife_Single_SinglePlay_UpdateWallCheck(void *self, SpWorkPair *pair) {
                             if (sp->partnerState != 1) {
                                 sp->stateArg1 = pair->entity0->animationState;
                             } else {
-                                ((Knife::Single::SinglePlay::SinglePlayLogList *)((u8 *)sp + 0x34))->UpdateCurrentLogDistance(0x12);
+                                ((Knife::Single::SinglePlay::SinglePlayLogList *)&sp->logList)->UpdateCurrentLogDistance(0x12);
                             }
                         } else {
                             sp->partnerState = 1;
-                            ((Knife::Single::SinglePlay::SinglePlayLogList *)((u8 *)sp + 0x34))->UpdateCurrentLogDistance(0x12);
+                            ((Knife::Single::SinglePlay::SinglePlayLogList *)&sp->logList)->UpdateCurrentLogDistance(0x12);
                         }
                     } else {
                         for (j = 0; j < 2; j++) {
@@ -146,12 +146,12 @@ BOOL Knife_Single_SinglePlay_UpdateWallCheck(void *self, SpWorkPair *pair) {
                         }
                         if (sp->stateArg0 == 0) {
                             sp->partnerState = 1;
-                            ((Knife::Single::SinglePlay::SinglePlayLogList *)((u8 *)sp + 0x34))->UpdateCurrentLogDistance(0x12);
+                            ((Knife::Single::SinglePlay::SinglePlayLogList *)&sp->logList)->UpdateCurrentLogDistance(0x12);
                         }
                     } else if (state >= 6 && state <= 11) {
                         if (state != 6 || (pair->player1->pushTimer & 0x7f) == 0) {
                             sp->partnerState = 1;
-                            ((Knife::Single::SinglePlay::SinglePlayLogList *)((u8 *)sp + 0x34))->UpdateCurrentLogDistance(0x12);
+                            ((Knife::Single::SinglePlay::SinglePlayLogList *)&sp->logList)->UpdateCurrentLogDistance(0x12);
                         }
                     }
                 }

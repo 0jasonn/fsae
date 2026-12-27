@@ -13,15 +13,16 @@
 #include "knife/app/knife_hud.h"
 #include "knife/message/knife_hud.h"
 #include "global.h"
+#include "knife/app/knife_app.h"
 
 // multiplay_gameover() (0x02048948): game over scene of the multiplay mode. State 0 counts down and fades out,
 // state 1 rebuilds the display and shows the game over banner, state 2 waits for the banner and fades out, state 3
 // returns to the task chain.
 void multiplay_gameover(void) {
-    u8 *app;
+    KnifeApp *app;
     int i;
 
-    app = (u8 *)KnifeApp_getInstance();
+    app = KnifeApp_getInstance();
     playerKeys[0] = playerKeys[1] = playerKeys[2] = playerKeys[3] = 0;
     playerKeysPrev[0] = playerKeysPrev[1] = playerKeysPrev[2] = playerKeysPrev[3] = 0;
     frameCounter.frame++;
@@ -42,7 +43,7 @@ void multiplay_gameover(void) {
         VGroupManager();
         return;
     case 1:
-        ((Knife::Hud::HudManager *)(app + 0x1f8))->update(drawBufferIndex);
+        app->hud.update(drawBufferIndex);
         if (blendRequest.blendEnabled != 0) {
             return;
         }
@@ -83,8 +84,8 @@ void multiplay_gameover(void) {
             playerWork[frameCounter.stopRequest].state = 6;
             playerWork[frameCounter.stopRequest].stateTimer = 1;
         }
-        ((Knife::Hud::HudManager *)(app + 0x1f8))->setStateOne();
-        Knife_Hud_HudManager_startGameOverAnim((Knife::Hud::HudManager *)(app + 0x1f8));
+        app->hud.setStateOne();
+        Knife_Hud_HudManager_startGameOverAnim(&app->hud);
         frameCounter.timer = 0x1e0;
         taskSubStep = taskSubStep + 1;
         soundReqBlocked = 0;
@@ -94,7 +95,7 @@ void multiplay_gameover(void) {
     case 2:
         CgLoad(2);
         CgLoad(0x15);
-        ((Knife::Hud::HudManager *)(app + 0x1f8))->update(drawBufferIndex);
+        app->hud.update(drawBufferIndex);
         objMoveFunc();
         DrawEntities();
         VGroupManager();

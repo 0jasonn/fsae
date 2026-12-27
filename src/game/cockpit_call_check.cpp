@@ -13,11 +13,12 @@
 
 extern u16 playerKeysPrev[]; // flags per player, bit 0x1000 blocks the call animation
 #include "engine/frame_counter.h"
+#include "knife/app/knife_app.h"
 
 // cockpit_call_check (0x02027bd0): starts the call animation of the player that asks for it. Single play uses the
 // active player of the single play block; wireless play checks every player.
 void cockpit_call_check(void) {
-    void *knife;
+    KnifeApp *knife;
     Knife::Hud::HudManager *hud;
     u8 *single;
     u8 requestMode;
@@ -25,7 +26,7 @@ void cockpit_call_check(void) {
 
     knife = KnifeApp_getInstance();
     single = Knife_Single_SinglePlay_GetInstance();
-    hud = (Knife::Hud::HudManager *)((u8 *)knife + 0x1f8);
+    hud = &knife->hud;
     if (KnifeApp_isWirelessMode(knife) == 0) {
         if (single[1] == 0) {
             hud->setActivePlayer(single[0]);
@@ -65,14 +66,14 @@ void cockpit_call_check(void) {
 // cockpit_obj_trans (0x02027d44): runs the call check, advances the HUD tile frame counter (modulo 0x30) and
 // sets the two HUD slots from the item indices, then updates the HUD with mode.
 void cockpit_obj_trans(u8 mode) {
-    void *knife;
+    KnifeApp *knife;
     Knife::Hud::HudManager *hud;
 
     knife = KnifeApp_getInstance();
     Knife_Single_SinglePlay_GetInstance();
     cockpit_call_check();
     cockpitObj.frame = (u32)(cockpitObj.frame + 1) % 0x30;
-    hud = (Knife::Hud::HudManager *)((u8 *)knife + 0x1f8);
+    hud = &knife->hud;
     hud->setEquipItem(0, cockpitState.item);
     hud->setEquipItem(1, cockpitState.item2p);
     hud->update(mode);

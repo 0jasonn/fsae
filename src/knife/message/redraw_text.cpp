@@ -23,8 +23,8 @@ s32 Knife_Message_RedrawText(s32 index, const s32 *args) {
         if (!exTextState.getter->getText(&text, textId, exTextState.language)) {
             return 0;
         }
-        return messageTextRenderer.renderText((const Knife::Message::RenderTarget *)(exTextState.targets + index * 0x68), &text);
+        return messageTextRenderer.renderText(&exTextState.targets[index], &text);
     }
-    return messageTextRenderer.renderText((const Knife::Message::RenderTarget *)(exTextState.targets + index * 0x68), textId,
+    return messageTextRenderer.renderText(&exTextState.targets[index], textId,
                                     exTextState.language);
 }

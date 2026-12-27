@@ -8,13 +8,14 @@
 #include "engine/vblank_request.h"
 #include "engine/effect_state.h"
 #include "game/keyread.h"
+#include "knife/app/knife_app.h"
 
 void terminateInfo_move(void) {
-    u8 *app;
+    KnifeApp *app;
     EffectState *block;
     u16 timer;
 
-    app = (u8 *)KnifeApp_getInstance();
+    app = KnifeApp_getInstance();
     switch (taskSubStep) {
     case 0:
         if (blendRequest.blendEnabled != 0) {
@@ -26,10 +27,10 @@ void terminateInfo_move(void) {
             timer = timer - 1;
             block->timer = timer;
             if (block->timer == 0) {
-                ((Knife::Hud::HudManager *)(app + 0x1f8))->setStateThree();
+                app->hud.setStateThree();
             }
         } else {
-            ((Knife::Hud::HudManager *)(app + 0x1f8))->update(drawBufferIndex);
+            app->hud.update(drawBufferIndex);
             if ((keysPressed & 1) != 0) {
                 SoundReq(0x3e);
                 FadeSet(3, 8);

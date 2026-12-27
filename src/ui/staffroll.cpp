@@ -35,7 +35,7 @@ u32 sStaffRollScroll;     // 0x18
 void subTask_staffroll_init(void) {
     u8 screen[0x800];
     s32 i;
-    u8 *app;
+    KnifeApp *app;
     void *pool;
 
     GXS_SetGraphicsMode(0);
@@ -69,18 +69,18 @@ void subTask_staffroll_init(void) {
             0, 0, 1, i << 6, 0, i * 2, 0x20, 2, i, (const Knife::Message::PaletteSetting *)staffRoll_paletteSetting);
         ((Knife::Message::TextRenderer *)staffRollTextRenderer)->renderText(&((Knife::Message::RenderTarget *)staffRollRenderTargets)[i], staffRoll_initialText);
     }
-    app = (u8 *)KnifeApp_getInstance();
-    sStaffRollPoolSize = *(s32 *)(app + 0x5c);
-    sStaffRollPool = *(s32 *)(app + 0x58);
+    app = KnifeApp_getInstance();
+    sStaffRollPoolSize = app->messageTokenizer.poolSize;
+    sStaffRollPool = (s32)app->messageTokenizer.poolBase;
     pool = GlobalAlloc(0x8000);
-    ((Knife::Message::TextTokenizer *)(app + 0x44))->changeMemoryPool(pool, 0x8000);
-    ((Knife::Message::TextTokenizer *)(app + 0x44))->tokenize(0xbb9, (Knife::Message::Language)KnifeApp_getCurrentLanguage(KnifeApp_getInstance()), 0);
+    app->messageTokenizer.changeMemoryPool(pool, 0x8000);
+    app->messageTokenizer.tokenize(0xbb9, (Knife::Message::Language)KnifeApp_getCurrentLanguage(KnifeApp_getInstance()), 0);
     sStaffRollTokenIndex = 0;
     subTask_init_obj(0x2b, 0x2a, -1, -1);
     Knife_Message_setPendingPtr(4);
-    app = (u8 *)KnifeApp_getInstance();
-    *(s32 *)(app + 0x10) = 0;
-    *(s32 *)(app + 0x14) = 0;
+    app = KnifeApp_getInstance();
+    app->wirelessIcon.x = 0;
+    app->wirelessIcon.charNo = 0;
     *(u32 *)0x04001000 = (*(u32 *)0x04001000 & ~0x1f00) | 0x1200;
     sStaffRollPending = 1;
     sStaffRollReady = 1;
@@ -93,7 +93,7 @@ void subTask_staffroll_init(void) {
 // Restores the previous tokenizer pool and frees the staff-roll pool.
 void subTask_staffroll_release(void) {
     s32 zero;
-    void *app;
+    KnifeApp *app;
     void *staffRollPool;
 
     zero = 0;
@@ -103,9 +103,9 @@ void subTask_staffroll_release(void) {
 
     SetResourceCallback((void *)zero);
     ((Knife::Message::TextRenderer *)staffRollTextRenderer)->finalize();
-    staffRollPool = *(void **)((u8 *)KnifeApp_getInstance() + 0x58);
+    staffRollPool = KnifeApp_getInstance()->messageTokenizer.poolBase;
     app = KnifeApp_getInstance();
-    ((Knife::Message::TextTokenizer *)((u8 *)app + 0x44))
+    (&app->messageTokenizer)
         ->changeMemoryPool((void *)sStaffRollPool, (u32)sStaffRollPoolSize);
     sStaffRollPool = zero;
     sStaffRollPoolSize = zero;
@@ -140,7 +140,7 @@ extern "C" void subtask_resourceCtrlCallback(void) {
         return;
     }
     target = (packed >> 4) & 0xf;
-    tokenizer = (Knife::Message::TextTokenizer *)((u8 *)KnifeApp_getInstance() + 0x44);
+    tokenizer = &KnifeApp_getInstance()->messageTokenizer;
     if (sStaffRollTokenIndex < (u32)tokenizer->tokenCount) {
         do {
             tokens[i] = tokenizer->tokens[sStaffRollTokenIndex];

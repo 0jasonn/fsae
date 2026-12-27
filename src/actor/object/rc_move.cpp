@@ -18,7 +18,7 @@ void rc_move(Entity *e) {
         }
     }
     child = e->child;
-    parentState = (u8 *)e->parent + 0x60;
+    parentState = (u8 *)&e->parent->linkedEntity;
     value = parentState[e->type2 + 8];
     if (value != 0xff) {
         if (value & 1) {

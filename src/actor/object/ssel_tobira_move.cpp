@@ -1,6 +1,7 @@
 #include "engine/functions.h"
 #include "global.h"
 #include "actor/object/ssel_tobira_api.h"
+#include "knife/app/knife_app.h"
 
 // ssel_tobira_move.cpp: 0x0206f354 .. 0x0206f3e4, 2 functions. Address -> name:
 //   0x0206f354 ssel_tobira_move, 0x0206f3e0 set47_nop
@@ -21,7 +22,7 @@ void ssel_tobira_move(Entity *e) {
         e->spriteSettings.draw = 1;
     }
     UpdateAnimationSingleFrame(e);
-    if (list.cursor[e->type2] != ((u8 *)KnifeApp_getInstance())[0xcb0]) {
+    if (list.cursor[e->type2] != KnifeApp_getInstance()->stageCursor) {
         PutObjWork(e);
     }
 }

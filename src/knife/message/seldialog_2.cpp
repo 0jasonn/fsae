@@ -54,7 +54,7 @@ extern "C" void Knife_Message_selectionDialog_doModal(void *dialog, u16 msgId, s
         self->heightCells = height;
     }
     Knife_Message_MessageSelect_init(self);
-    *((u8 *)self + 7) = (self->visibleRequest != 0) ? 1 : 0;
+    self->visible = (self->visibleRequest != 0) ? 1 : 0;
     if (self->visibleRequest != 0) {
         SoundReq(0x43);
     }

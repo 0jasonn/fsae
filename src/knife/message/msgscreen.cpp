@@ -1,5 +1,6 @@
 #include "knife/comm/msgscrn.h"
 #include "knife/message/knife_message.h"
+#include "knife/app/knife_app.h"
 
 // knife_MakeMsgScreen(unsigned short, Knife::Message::KNIFE_MSGSCRN const*) (0x0204c4bc): builds the frame and the text of a
 // message dialog from a message screen description. With a frame the frame graphics are copied, the text is measured and
@@ -81,10 +82,10 @@ u32 knife_MakeMsgScreen(u16 msgId, const void *src) {
         Knife_Message_TextRender_setOffsetY(app + 0x80, 2);
         app = (u8 *)KnifeApp_getInstance();
         Knife_Message_TextRender_setLineHeight(app + 0x80, 0x10);
-        Knife_Message_TextRender_setupCanvas((KnifeTextRender *)((u8 *)KnifeApp_getInstance() + 0x80), (const TextRenderMsgScrn *)&scrn, msgId);
+        Knife_Message_TextRender_setupCanvas(&KnifeApp_getInstance()->textRender, (const TextRenderMsgScrn *)&scrn, msgId);
         {
             u32 pal = msgFramePalette[scrn.paletteSel] & 0xf;
-            KnifeTextRender *render = (KnifeTextRender *)((u8 *)KnifeApp_getInstance() + 0x80);
+            KnifeTextRender *render = &KnifeApp_getInstance()->textRender;
             render->canvas.operations->clear(&render->canvas, pal);
         }
         app = (u8 *)KnifeApp_getInstance();
@@ -96,8 +97,8 @@ u32 knife_MakeMsgScreen(u16 msgId, const void *src) {
             scrn.widthPx = chars << 3;
             scrn.heightCells = (scrn.lineHeight + 1) << 1;
         }
-        Knife_Message_TextRender_setupFromMsgScrn((KnifeTextRender *)((u8 *)KnifeApp_getInstance() + 0x80), (const TextRenderMsgScrn *)&scrn);
-        Knife_Message_TextRender_drawText((KnifeTextRender *)((u8 *)KnifeApp_getInstance() + 0x80), dialogText, ((const u8 *)src)[0x13] & 1);
+        Knife_Message_TextRender_setupFromMsgScrn(&KnifeApp_getInstance()->textRender, (const TextRenderMsgScrn *)&scrn);
+        Knife_Message_TextRender_drawText(&KnifeApp_getInstance()->textRender, dialogText, ((const u8 *)src)[0x13] & 1);
     }
     if (scrn.styleFlags & 1) {
         return ((u32)(u16)cols << 16) | (u16)rows;

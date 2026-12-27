@@ -4,36 +4,7 @@
 #include "engine/functions.h"
 #include "engine/player.h"
 #include "knife/message/icon_canvas.h"
-// knife_message.h and text_tokenizer.h both define the Voice and Language enums; rename the first copy locally
-#define Voice KnifeMessageVoice
-#define Language KnifeMessageLanguage
-#define VOICE_0 KM_VOICE_0
-#define VOICE_1 KM_VOICE_1
-#define VOICE_2 KM_VOICE_2
-#define VOICE_3 KM_VOICE_3
-#define LANGUAGE_0 KM_LANGUAGE_0
-#define LANGUAGE_1 KM_LANGUAGE_1
-#define LANGUAGE_2 KM_LANGUAGE_2
-#define LANGUAGE_3 KM_LANGUAGE_3
-#define LANGUAGE_4 KM_LANGUAGE_4
-#define LANGUAGE_5 KM_LANGUAGE_5
-#define LANGUAGE_6 KM_LANGUAGE_6
-#define LANGUAGE_7 KM_LANGUAGE_7
 #include "knife/message/knife_message.h"
-#undef Voice
-#undef Language
-#undef VOICE_0
-#undef VOICE_1
-#undef VOICE_2
-#undef VOICE_3
-#undef LANGUAGE_0
-#undef LANGUAGE_1
-#undef LANGUAGE_2
-#undef LANGUAGE_3
-#undef LANGUAGE_4
-#undef LANGUAGE_5
-#undef LANGUAGE_6
-#undef LANGUAGE_7
 #include "knife/message/text_tokenizer.h"
 #include "ui/message.h"
 

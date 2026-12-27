@@ -19,6 +19,7 @@
 #include "game/scene.h"
 #include "types.h"
 #include "engine/palette_buff.h"
+#include "knife/app/knife_app.h"
 
 // Stage select set-up: stagesel_loadsel, stagesel_init0, stagesel_init, ssel_char_scr, effect_char_load,
 // start_select, set_please_wait, del_please_wait, stagesel_demo.
@@ -50,7 +51,7 @@ void stagesel_init0(void) {
         CgLoad(0xf);
         DataLoad(loadIndex);
         sselObjTable.charScrDelay = loadIndex - 0x15;
-        ssel_char_scr(((u8 *)KnifeApp_getInstance())[0xcb0]);
+        ssel_char_scr(KnifeApp_getInstance()->stageCursor);
         SetCgColor(0, 0x6739);
         ObjWorkPoolClear();
         ObjMoveInit();
@@ -315,8 +316,8 @@ void effect_char_load(u8 index, int mode) {
 void start_select(int mode) {
     Entity *cursor;
 
-    effect_char_load(*((u8 *)KnifeApp_getInstance() + 0xcb0), mode);
-    GetSetWork(0x46, 6, *((u8 *)KnifeApp_getInstance() + 0xcb0));
+    effect_char_load(KnifeApp_getInstance()->stageCursor, mode);
+    GetSetWork(0x46, 6, KnifeApp_getInstance()->stageCursor);
     cursor = GetSetWork(0x46, 7, 0);
     mapState.target = cursor;
     sselObjTable.cursor = cursor;

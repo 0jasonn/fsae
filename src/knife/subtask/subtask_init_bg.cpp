@@ -57,9 +57,9 @@ void subTask_init_bg3(int charId, int palId, int scrId) {
         bg->scrBuf = mem;
         NNS_G2dGetUnpackedScreenData(mem, &bg->scrChunk);
         scrData = bg->scrChunk;
-        DC_FlushRange(scrData + 1, scrData->szByte);
+        DC_FlushRange(scrData->rawData, scrData->szByte);
         scrData = bg->scrChunk;
-        subTaskSendScr(3, scrData + 1, 0, scrData->szByte);
+        subTaskSendScr(3, scrData->rawData, 0, scrData->szByte);
     }
 }
 
@@ -105,8 +105,8 @@ void subTask_init_bg2(int charId, int palId, int scrId) {
         bg->scrBuf = mem;
         NNS_G2dGetUnpackedScreenData(mem, &bg->scrChunk);
         scrData = bg->scrChunk;
-        DC_FlushRange(scrData + 1, scrData->szByte);
+        DC_FlushRange(scrData->rawData, scrData->szByte);
         scrData = bg->scrChunk;
-        subTaskSendScr(2, scrData + 1, 0, scrData->szByte);
+        subTaskSendScr(2, scrData->rawData, 0, scrData->szByte);
     }
 }

@@ -66,7 +66,7 @@ typedef struct ExTextState {
     s32 count;                             // 0x00: number of render targets
     Knife::Message::IExTextGetter *getter; // 0x04
     Knife::Message::Language language;     // 0x08
-    u8 *targets;                           // 0x0c: the render targets, 0x68 bytes each
+    Knife::Message::RenderTarget *targets; // 0x0c
 } ExTextState;
 extern ExTextState exTextState; // set by SetupTextRenderer, read by RedrawText
 

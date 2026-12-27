@@ -15,7 +15,7 @@ void Menu_Init(MenuWork *menu) {
     ref = menu;
     list = (TocChapterList *)TocChapterList_create(&ref);
     menu->itemList = list;
-    TocChapterList_load(list, menuManualListName, (u8 *)menu + 0x40500, &ref);
+    TocChapterList_load(list, menuManualListName, &menu->sub.resources[264], &ref);
     ManualTocPanel_setChapters(menu->listCtrl, menu->itemList);
     if (ManualTocPanel_getSelectedChapter(menu->listCtrl) != -1) {
         Menu_SetCursorPos(menu);

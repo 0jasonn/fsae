@@ -36,18 +36,18 @@ s32 SetupTextRenderer(const TextRenderSceneInfo *info, Language language, IExTex
     messageTextRenderer.charSpacing = info->charSpacing;
     messageTextRenderer.lineSpacing = info->lineSpacing;
     exTextState.count = info->targetCount;
-    exTextState.targets = (u8 *)GlobalAlloc(info->targetCount * 0x68);
+    exTextState.targets = (RenderTarget *)GlobalAlloc(info->targetCount * sizeof(RenderTarget));
     if (exTextState.targets == NULL) {
         OS_Terminate();
         Knife_Message_CleanupTextRenderer();
         return 0;
     }
     for (targetIndex = 0; targetIndex < exTextState.count; targetIndex++) {
-        RenderTarget *target = (RenderTarget *)(exTextState.targets + targetIndex * 0x68);
+        RenderTarget *target = &exTextState.targets[targetIndex];
         if (target != NULL) {
             Knife_Message_RenderTarget_RenderTarget(target);
         }
-        if (!i_InitRenderTarget(targetIndex, (RenderTarget *)(exTextState.targets + targetIndex * 0x68), info, language)) {
+        if (!i_InitRenderTarget(targetIndex, &exTextState.targets[targetIndex], info, language)) {
             Knife_Message_CleanupTextRenderer();
             return 0;
         }

@@ -1,6 +1,7 @@
 #include "engine/functions.h"
 #include "ui/message.h"
 #include "ui/message.h"
+#include "knife/app/knife_app.h"
 
 // msgInit() (0x0204a258): message box initialization: clears the work blocks, copies the request into the box, sets up
 // the window and returns 1 (the message states run next).
@@ -21,8 +22,8 @@ int msgInit(void) {
     msg->state = 2;
     Knife_msgFrameDma(msg, msg->frameBank);
     statusUpdate((MSG_STATUS)one);
-    msg->renderer = (Knife::Message::MessageTextRender *)((u8 *)KnifeApp_getInstance() + 0x108);
-    msg->tokenizer = (Knife::Message::TextTokenizer *)((u8 *)KnifeApp_getInstance() + 0x44);
+    msg->renderer = &KnifeApp_getInstance()->messageRender;
+    msg->tokenizer = &KnifeApp_getInstance()->messageTokenizer;
     Knife_palletChange(msg, 0x71);
     guardFlags = *(u32 *)(msgWindowSerial + 4);
     if ((guardFlags & 1) == 0) {

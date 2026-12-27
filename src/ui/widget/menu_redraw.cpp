@@ -18,7 +18,7 @@ extern "C" void Menu_Redraw(MenuWork *menu) {
     s16 outA[2];
     s16 outB[2];
 
-    Menu_UpdatePool((u8 *)menu + 0xfc);
+    Menu_UpdatePool(menu->soundPool);
     changed = 0;
     if (MenuList_updateScroll(&menu->sub.list, &changed) != 0) {
         ScrollButton_setScroll(menu->scrollButtons, menu->sub.list.viewTop);
@@ -27,9 +27,9 @@ extern "C" void Menu_Redraw(MenuWork *menu) {
         }
     }
     if (changed != 0) {
-        Menu_AcquirePoolEntry((u8 *)menu + 0xfc, 11, 128);
+        Menu_AcquirePoolEntry(menu->soundPool, 11, 128);
     }
-    Menu_SyncScrollRect((u8 *)menu + 0x40370);
+    Menu_SyncScrollRect(&menu->sub.list);
     DC_FlushRange((u8 *)menu + 0x370, 0x40000);
     value340 = (s32)menu->mainObjPool;
     value344 = (s32)menu->subObjPool;

@@ -20,7 +20,7 @@ void subTask_radar(void) {
     s32 first;
 
     GetSubtaskRadarStatus(status);
-    ((SubtaskRadarWork *)subTaskWork)->nrcsData = bg->scrChunk + 1;
+    ((SubtaskRadarWork *)subTaskWork)->nrcsData = bg->scrChunk->rawData;
     draw_radar_time(status->time, ((SubtaskRadarWork *)subTaskWork)->nrcsData);
     draw_radar_power(status->power, ((SubtaskRadarWork *)subTaskWork)->nrcsData);
     draw_radar_defense(status->defense, ((SubtaskRadarWork *)subTaskWork)->nrcsData);

@@ -12,6 +12,7 @@
 #include "sdk/tp/tp.h"
 #include "sdk/os/os_irq_state.h"
 #include "knife/comm/knife_comm_icon.h"
+#include "knife/app/knife_app.h"
 
 extern u8 knifeManualResourceName[];
 
@@ -95,7 +96,7 @@ namespace Knife {
 // Knife::i_restoreGfxSettings() (0x020c7ed4): resets the display and the VRAM banks, sets up the touch panel, the
 // wireless icon and the task state, and clears the menu state bytes of the application object
 void i_restoreGfxSettings(void) {
-    u8 *app;
+    KnifeApp *app;
 
     GX_Init();
     GX_DispOff();
@@ -118,11 +119,11 @@ void i_restoreGfxSettings(void) {
         OS_Terminate();
     }
     TP_SetCalibrateParam(&tpCalibrateParam);
-    app = (u8 *)KnifeApp_getInstance();
-    Knife_Comm_WirelessIcon_initialize_16x16_ColorMode((WirelessIcon *)(app + 4), 1, 0xf);
-    app[0x18] = 1;
-    *(u32 *)(app + 0x10) = 0;
-    *(u32 *)(app + 0x14) = 0;
+    app = KnifeApp_getInstance();
+    Knife_Comm_WirelessIcon_initialize_16x16_ColorMode(&app->wirelessIcon, 1, 0xf);
+    app->wirelessIcon.visible = 1;
+    app->wirelessIcon.x = 0;
+    app->wirelessIcon.charNo = 0;
     Irq_InitVBlank();
     mainMasterBrightness = 0;
     DispReset();

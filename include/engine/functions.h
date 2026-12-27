@@ -20,6 +20,7 @@ struct DISP_CTRL_;
 struct ENCNT_;
 struct NPC_WORK_;
 struct FSArchive;
+struct KnifeApp;
 
 #ifdef __cplusplus
 extern "C" {
@@ -96,7 +97,7 @@ int GetBgBuffAdrs(int a);
 Entity *GetObjWork(void);
 Entity *GetSetWork(s32 a, s32 b, s32 c);
 void KemuriSet(Entity *e);
-void *KnifeApp_getInstance(void);
+struct KnifeApp *KnifeApp_getInstance(void);
 u8 *KnifeApp_getZeldaResource_08ddcc(void *a, s32 id);
 void *KnifeApp_getZeldaResource_08dde0(void *a, s32 *size, s32 id);
 int KnifeApp_isWirelessMode(void *a);

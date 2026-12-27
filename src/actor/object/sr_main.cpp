@@ -37,6 +37,7 @@
 #include "knife/app/knife_hud.h"
 #include "knife/comm/comm.h"
 #include "knife/comm/commupdatejoy.h"
+#include "knife/app/knife_app.h"
 
 // sr_main.cpp: 0x020779b8 .. 0x020781e8, 3 functions. Address -> name:
 //   0x020779b8 sr_makemap, 0x02077b54 sr_start, 0x02077ce8 sr_main
@@ -128,7 +129,7 @@ void sr_start(void) {
 
 // sr_main, 0x02077ce8: per-frame main of the staff roll scene.
 void sr_main(void) {
-    void *knife;
+    KnifeApp *knife;
     Knife::Hud::HudManager *hud;
     u16 i;
     u16 frame;
@@ -146,7 +147,7 @@ void sr_main(void) {
                 playerKeysPrev[i] = playerKeys[i] = 0;
             }
         }
-        hud = (Knife::Hud::HudManager *)((u8 *)knife + 0x1f8);
+        hud = &knife->hud;
         hud->setEquipItem(0, 0xff);
         hud->setEquipItem(1, 0xff);
         frameCounter.frame++;

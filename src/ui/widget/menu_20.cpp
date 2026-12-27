@@ -18,7 +18,7 @@ s32 Menu_DispatchKeys(MenuWork *menu) {
         return 0;
     }
     result = 0;
-    keys = *(u16 *)((u8 *)menu + 0x403a0);
+    keys = menu->sub.keys.pressed;
     if (keys & 0x20) {
         if (ManualTocPanel_selectPrev(menu->listCtrl) != 0) {
             Menu_SetCursorPos(menu);

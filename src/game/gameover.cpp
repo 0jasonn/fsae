@@ -54,12 +54,12 @@ void subTask_gameover(void) {
     s32 skipPlayer;
     s32 drawn;
     s32 player;
-    u8 *app = (u8 *)KnifeApp_getInstance();
+    KnifeApp *app = KnifeApp_getInstance();
 
     if (!KnifeApp_isWirelessMode(KnifeApp_getInstance())) {
         return;
     }
-    if (!((Knife::Hud::HudManager *)(app + 0x1f8))->isGameoverMode()) {
+    if (!app->hud.isGameoverMode()) {
         return;
     }
     drawn = 0;

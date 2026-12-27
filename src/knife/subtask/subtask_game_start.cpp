@@ -19,6 +19,7 @@
 #include "knife/subtask/subtask.h"
 #include "knife/subtask/game_start.h"
 #include "engine/screen_globals.h"
+#include "knife/app/knife_app.h"
 
 // Functions in this file (original names from the debug build):
 //   subTask_game_start_reload (0x020c70ac), subTask_game_start_init_vram (0x020c70c8),
@@ -70,7 +71,7 @@ void subTask_game_start_init_vram(s32 mode) {
 void subTask_game_start_init(void) {
     u32 i;
     s32 j;
-    u8 *app;
+    KnifeApp *app;
     StartCellIds cellIds;
     GameStartWork *work;
     UIObject *cell;
@@ -124,9 +125,9 @@ void subTask_game_start_init(void) {
     screenResources.slots[0].x = 0;
     screenResources.slots[0].y = 0;
     Knife_Message_setPendingPtr(0);
-    app = (u8 *)KnifeApp_getInstance();
-    *(s32 *)(app + 0x10) = 0;
-    *(s32 *)(app + 0x14) = 0;
+    app = KnifeApp_getInstance();
+    app->wirelessIcon.x = 0;
+    app->wirelessIcon.charNo = 0;
     cellIds = gameStart_cellIdTable;
     initCellAnimation(&gameStartWorkPtr->info, 0x18, 0x19);
     for (j = 0; j < 4; j++) {

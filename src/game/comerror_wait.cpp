@@ -2,11 +2,12 @@
 #include "engine/disp_reset.h"
 #include "game/comerror_wait.h"
 #include "engine/task_state.h"
+#include "knife/app/knife_app.h"
 
 // comerror_wait (0x02028b58): phase 0 resets the screen and the object work and starts a 0x3c frame wait
 // (effectState.timer); phase 1 counts the wait down and when it runs out starts over and advances taskStep.
 void comerror_wait(void) {
-    void *knife;
+    KnifeApp *knife;
     u8 state;
     u8 next;
 
@@ -23,7 +24,7 @@ void comerror_wait(void) {
         mainPaletteBuffer[0] = 0;
         ZeldaFadeFinish();
         subtask_dispReset(1);
-        ((u8 *)knife)[0x18] = 0;
+        knife->wirelessIcon.visible = 0;
         ObjWorkPoolClear();
         ObjMoveInit();
         ComInitState();

@@ -47,8 +47,8 @@ void subTask_wall_paper_init(void) {
     MI_CpuCopy8(bg->scrBuf, buffer, size);
     bg->scrBuf = buffer;
     NNS_G2dGetUnpackedScreenData(buffer, &bg->scrChunk);
-    DC_FlushRange((u8 *)(bg->scrChunk + 1), bg->scrChunk->szByte);
-    subTaskSendScr(1, (u8 *)(bg->scrChunk + 1), 0, bg->scrChunk->szByte);
+    DC_FlushRange((u8 *)bg->scrChunk->rawData, bg->scrChunk->szByte);
+    subTaskSendScr(1, (u8 *)bg->scrChunk->rawData, 0, bg->scrChunk->szByte);
     subTask_setupBuffer(0);
     subTask_init_obj(0x17, 0x1a, 0x1b, 0x1c);
     subTask_init_obj_lang(1, 0x2000);
@@ -66,13 +66,13 @@ void subTask_wall_paper_init(void) {
     }
 
     s32 language = KnifeApp_getCurrentLanguage(KnifeApp_getInstance());
-    *(u8 **)(lobbyTextSceneInfo + 0x38) = (u8 *)(screenResources.bg[1].info.scrChunk + 1);
+    *(u8 **)(lobbyTextSceneInfo + 0x38) = (u8 *)screenResources.bg[1].info.scrChunk->rawData;
     Knife::Message::SetupTextRenderer((const Knife::Message::TextRenderSceneInfo *)lobbyTextSceneInfo,
                                       (Knife::Message::Language)language, NULL);
     Knife_Message_setPendingPtr(0x100);
-    u8 *app = (u8 *)KnifeApp_getInstance();
-    *(s32 *)(app + 0x10) = 0;
-    *(s32 *)(app + 0x14) = 0;
+    KnifeApp *app = KnifeApp_getInstance();
+    app->wirelessIcon.x = 0;
+    app->wirelessIcon.charNo = 0;
     *(volatile u32 *)0x04001000 = (*(volatile u32 *)0x04001000 & ~0x1f00) | 0x1e00;
     eff_fade_in_init(0x1000);
 }

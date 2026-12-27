@@ -9,6 +9,7 @@
 #include "knife/app/knife_hud.h"
 #include "global.h"
 #include "knife/subtask/game_start.h"
+#include "knife/app/knife_app.h"
 
 // Functions in this file (original names from the debug build):
 //   TerminateInfoInfoTask (0x020c8998), terminateInfo_init (0x020c89bc)
@@ -21,7 +22,7 @@ void TerminateInfoInfoTask(void) {
 // terminateInfo_init() (0x020c89bc): sets up the screen of the terminate information: VRAM, objects, the palette
 // and the BG controls, the message screen, the HUD state and the fade, then advances the step byte
 void terminateInfo_init(void) {
-    u8 *app;
+    KnifeApp *app;
     u32 *dispcnt;
     u32 base;
     Knife_Comm_WirelessManager_getInstance();
@@ -49,12 +50,12 @@ void terminateInfo_init(void) {
     CockpitRequestRedraw();
     GX_DispOn();
     *dispcnt = *dispcnt | 0x10000;
-    app = (u8 *)KnifeApp_getInstance();
-    *(u8 **)((u8 *)terminateInfoFuncs + 0x3c) = app + 0x1bc;
+    app = KnifeApp_getInstance();
+    *(u8 **)((u8 *)terminateInfoFuncs + 0x3c) = (u8 *)&app->screenTokenizer;
     MIi_CpuClear16(5, (void *)terminateInfoFuncs[2], 0x600);
     knife_MakeMsgScreen(0x7f4, terminateMsgScreen);
-    app = (u8 *)KnifeApp_getInstance();
-    ((Knife::Hud::HudManager *)(app + 0x1f8))->setStateOne();
+    app = KnifeApp_getInstance();
+    app->hud.setStateOne();
     effectState.timer = 0xb4;
     FadeSet(0, 8);
     taskStep++;

@@ -47,7 +47,7 @@ int main(void) {
     wirelessShutdownPending[0] = 0;
     mainMasterBrightness = 0;
     twlInit();
-    ((KnifeApp *)KnifeApp_getInstance())->init();
+    KnifeApp_getInstance()->init();
     ((Knife::PowerManager *)Knife_GetPowerManager())->initialize();
     WirelessManagerWork *manager = (WirelessManagerWork *)Knife_Comm_WirelessManager_getInstance();
     WirelessAllocatorHooks *hooks = &wirelessAllocatorHooks;
@@ -70,7 +70,7 @@ int main(void) {
     PlWorkColorReset();
     randomSeed = 0x01234567;
     objMoveFunc = ObjMove;
-    ((Knife::Hud::HudManager *)((u8 *)KnifeApp_getInstance() + 0x1f8))->initialize();
+    (&KnifeApp_getInstance()->hud)->initialize();
     if (backup == 1) {
         Task_Chain(0);
         ChangeSubTask(2);
@@ -99,7 +99,7 @@ int main(void) {
                 savedLocalPlayerColor = comWork.recv[localPlayerIndex].bits.playerColor;
             }
         }
-        Knife_Comm_WirelessIcon_updateObj((WirelessIcon *)((u8 *)KnifeApp_getInstance() + 4),
+        Knife_Comm_WirelessIcon_updateObj(&KnifeApp_getInstance()->wirelessIcon,
                                           (GXOamAttr *)0x07000400, (u16 *)0x050007f4,
                                           (s32)Knife_Message_getPendingPtr());
         if (state > 0 && GetTwlState().shutdownState == 1) {

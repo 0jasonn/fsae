@@ -27,10 +27,10 @@ extern "C" void Menu_teardownHardware(MenuWork *menu) {
     if (menu->sub.flag624 == 0) {
         func_0218a860(0);
     }
-    if (*((u8 *)menu + 0x80) != 0) {
-        Fs_ReleaseArchive((u8 *)menu + 0x18);
+    if (menu->scriptMounted != 0) {
+        Fs_ReleaseArchive(&menu->scriptArchive);
     }
-    if (*((u8 *)menu + 0xec) != 0) {
-        Fs_ReleaseArchive((u8 *)menu + 0x84);
+    if (menu->imageMounted != 0) {
+        Fs_ReleaseArchive(&menu->imageArchive);
     }
 }

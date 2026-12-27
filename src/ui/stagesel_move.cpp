@@ -10,6 +10,7 @@
 #include "engine/map_state.h"
 #include "knife/comm/commframe_sync.h"
 #include "knife/comm/commupdatejoy.h"
+#include "knife/app/knife_app.h"
 
 // stagesel_move, 0x02079370: per-frame step of the stage select. Opens the pause dialog and the pending demo messages,
 // moves the cursor between the stages with the keys and starts the chosen stage.
@@ -141,7 +142,7 @@ void stagesel_move(void) {
                 sselObjTable.charScrDelay = -1;
             }
         }
-        prev = ((s8 *)KnifeApp_getInstance())[0xcb0];
+        prev = (s8)KnifeApp_getInstance()->stageCursor;
         dir = -1;
         if (ObjAnimMoveLine(sselObjTable.cursor)) {
             keys = playerKeys[0];

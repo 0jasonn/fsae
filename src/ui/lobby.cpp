@@ -46,9 +46,12 @@
 #include "engine/res_player_api.h"
 
 // Message id of the title dialog of the lobby
-#define LOBBY_MSG (*(u16 *)((u8 *)lobbyState + 0x2c))
+#define LOBBY_MSG (lobbyState->messageId)
 
-#define LOBBY_OBJECTS ((UIObject *)lobbyState->objects)
+// The address of subTaskWork, converted from another pointer type: some functions load it later without the conversion
+#define SUBTASK_WORK ((SubtaskStatusWork **)(void *)&subTaskWork)
+
+#define LOBBY_OBJECTS (lobbyState->objects)
 
 // subTask_lobby_init() (0x020b1378): sets up the lobby screen: clears and allocates the lobby block, initialises the
 // 0x20 UI objects, loads the backgrounds and cell animations and places the objects at their start positions
@@ -63,7 +66,7 @@ void subTask_lobby_init(void) {
     s32 language;
     u32 scrIndex;
 
-    SubtaskStatusWork **work = (SubtaskStatusWork **)&subTaskWork;
+    SubtaskStatusWork **work = SUBTASK_WORK;
     (*work)->indicatorCountdown = 0;
     (*work)->indicatorCountdownAlt = 0;
     i = 0;
@@ -72,7 +75,7 @@ void subTask_lobby_init(void) {
     zero = 0;
     lobbyState->phase = i;
     lobbyState->objectCount = 0x20;
-    lobbyState->objects = (u8 *)GlobalAlloc((s8)lobbyState->objectCount * 0x58);
+    lobbyState->objects = (UIObject *)GlobalAlloc((s8)lobbyState->objectCount * sizeof(UIObject));
     lobbyState->bg1ScreenBuffer = EL_GetGlobalAdr(0x600, 0x20);
     lobbyState->bg2ScreenBuffer = EL_GetGlobalAdr(0x600, 0x20);
     lobbyState->dialogCharBuffer = EL_GetGlobalAdr(0x5000, 0x20);
@@ -82,7 +85,7 @@ void subTask_lobby_init(void) {
         lobbyState->palette[i] = 3;
     }
     for (j = 0; j < (s8)lobbyState->objectCount; j++) {
-        UIObject_init((UIObject *)(lobbyState->objects + j * 0x58), (u8)j);
+        UIObject_init(&lobbyState->objects[j], (u8)j);
     }
     subTask_lobby_init_vram();
     if (KnifeApp_isWirelessMode(KnifeApp_getInstance())) {
@@ -110,7 +113,7 @@ void subTask_lobby_init(void) {
         LobbyCellTable cells = lobbyCellTable;
         initCellAnimation(&lobbyState->objInfo, 0x18, 0x19);
         for (slotCount = 0; slotCount < 0x20; slotCount++) {
-            object = (UIObject *)(lobbyState->objects + slotCount * 0x58);
+            object = &lobbyState->objects[slotCount];
             if (cells.entry[slotCount].id < 0) {
                 object->unk_02 = (u8)(-1 - cells.entry[slotCount].id) + 1;
             } else {
@@ -144,14 +147,14 @@ void subTask_lobby_init(void) {
         screenResources.panelPos[n].y = LOBBY_OBJECTS[28 + n].pos.y >> 12;
     }
     language = KnifeApp_getCurrentLanguage(KnifeApp_getInstance());
-    *(u8 **)((u8 *)lobbyTextSceneInfo + 0x38) = (u8 *)(screenResources.bg[1].info.scrChunk + 1);
+    *(u8 **)((u8 *)lobbyTextSceneInfo + 0x38) = (u8 *)screenResources.bg[1].info.scrChunk->rawData;
     Knife::Message::SetupTextRenderer((const Knife::Message::TextRenderSceneInfo *)lobbyTextSceneInfo,
                                       (Knife::Message::Language)language, 0);
     Knife_Message_setPendingPtr(0xde);
     {
-        u8 *app = (u8 *)KnifeApp_getInstance();
-        *(s32 *)(app + 0x10) = 0;
-        *(s32 *)(app + 0x14) = 0;
+        KnifeApp *app = KnifeApp_getInstance();
+        app->wirelessIcon.x = 0;
+        app->wirelessIcon.charNo = 0;
     }
     *(u32 *)0x04001000 = (*(u32 *)0x04001000 & ~0x1f00) | 0x1f00;
     comWork.send.stageFlag = 0;
@@ -220,9 +223,9 @@ void subTask_lobby_end(void) {
 void subTask_lobby(void) {
     SUBTASK_PLAYER_WORK *status;
     SubtaskStatusDrawArgs args;
-    u8 **workPtr = &subTaskWork;
+    SubtaskStatusWork **workPtr = &subTaskWork;
 
-    *(u32 *)(*workPtr + 0x52c) += 1;
+    (*workPtr)->frameCount += 1;
     lobbyState->localPlayerIndex = 0;
     lobbyState->playerCount = 0;
     for (s32 i = 0; i < 4; i++) {
@@ -308,11 +311,11 @@ void subTask_lobby(void) {
     case 8: update_change_filesel(); break;
     }
     for (u32 j = 0; j < (u32)lobbyState->objectCount; j++) {
-        UIObject_update((UIObject *)(lobbyState->objects + j * 0x58));
+        UIObject_update(&lobbyState->objects[j]);
     }
     for (u32 j = 0; j < 3; j++) {
-        screenResources.panelPos[j].x = *(s32 *)(lobbyState->objects + j * 0x58 + 0x9d0) >> 12;
-        screenResources.panelPos[j].y = *(s32 *)(lobbyState->objects + j * 0x58 + 0x9d4) >> 12;
+        screenResources.panelPos[j].x = lobbyState->objects[j + 28].pos.x >> 12;
+        screenResources.panelPos[j].y = lobbyState->objects[j + 28].pos.y >> 12;
     }
     for (u32 j = 0; j < 4; j++) {
         if (lobbyState->playerFlags[j] != 0) {
@@ -479,18 +482,18 @@ s32 getReciveParam(s32 index) {
     U32Table4 shift;
 
     shift = lobbyRecvNibbleShift;
-    return (*(u32 *)((u8 *)screenFlags.work + 0x474) >> shift.v[index]) & 0xf;
+    return (screenFlags.work->status[0].floatValue >> shift.v[index]) & 0xf;
 }
 
 // updateRecvChild() (0x020b23fc): on a child, takes the panel modes, the owners of the colour slots, the confirmations
 // and two lobby flags from the upper half of the word that the parent sends for each player. The function returns s32
 // but has no return statement: that keeps r0 free in its loops
-static inline u16 recvWord(u8 **w, int i) { return (u16)(((SubtaskStatusWork *)*w)->status[i].floatValue >> 16); }
+static inline u16 recvWord(SubtaskStatusWork **w, int i) { return (u16)((*w)->status[i].floatValue >> 16); }
 s32 updateRecvChild(void) {
     S32Table4 slotShift = lobbyColorOwnerShift;
     u32 i;
     LobbyState *lobby = lobbyState;
-    u8 **work;
+    SubtaskStatusWork **work;
     U32Table4 confirmShift = lobbyConfirmShift;
     u32 k;
     s8 confirmed;
@@ -505,7 +508,7 @@ s32 updateRecvChild(void) {
             i++;
         } while (i < lobby->playerCount);
     }
-    u8 **workAll = &subTaskWork;
+    SubtaskStatusWork **workAll = &subTaskWork;
     for (j = 1; j < 4; j++) {
         lobbyState->colorOwner[j] =
             (recvWord(workAll, 0) >> slotShift.v[j]) & 3;
@@ -583,11 +586,11 @@ void lobby_latchRecvBits(s32 playerIndex, u8 *out) {
         latched = lobby->recvBits | ((u32)lobby->recvBits2 << 16);
         *(u32 *)(out + 0x2c) = latched;
     } else {
-        u8 **outputSlots = (u8 **)&subTaskWork;
+        SubtaskStatusWork **outputSlots = SUBTASK_WORK;
         lobby = lobbyState;
-        *(u32 *)(*outputSlots + 0x474) = lobby->recvBits | ((u32)lobby->recvBits2 << 16);
+        *(u32 *)&(*outputSlots)->status[0].floatValue = lobby->recvBits | ((u32)lobby->recvBits2 << 16);
         lobby = lobbyState;
-        *(u32 *)(*outputSlots + 0x488) = lobby->recvBits | ((u32)lobby->recvBits2 << 16);
+        *(u32 *)&(*outputSlots)->status[1].floatValue = lobby->recvBits | ((u32)lobby->recvBits2 << 16);
     }
     lobbyState->recvBits = 0;
     lobbyState->recvBits2 = 0;
@@ -598,7 +601,7 @@ void lobby_latchRecvBits(s32 playerIndex, u8 *out) {
 // index (0 for the local one)
 void dialog_msg_check(s32 kind, s32 player) {
     LobbyState *lobby = lobbyState;
-    u16 oldMsg = *(u16 *)((u8 *)lobby + 0x2c);
+    u16 oldMsg = lobby->messageId;
     s32 phase = lobby->phase;
     s32 flag;
 
@@ -636,7 +639,7 @@ void dialog_msg_check(s32 kind, s32 player) {
                 LOBBY_MSG = 0x84c;
                 lobbyState->messageDelayCount = 0;
             } else if (phase == 4) {
-                flag = ((s8 *)lobbyState)[(*(u32 *)((u8 *)screenFlags.work + player * 0x14 + 0x464) << 0x1c) >> 0x1e];
+                flag = lobbyState->colorOwner[(*(u32 *)((u8 *)screenFlags.work->status + player * 20) << 0x1c) >> 0x1e];
                 if (flag != 0) {
                     s32 count = lobbyState->messageDelayCount;
                     if (count > 4) {
@@ -755,7 +758,7 @@ void leaveLobby(void) {
     s32 i;
 
     manager = Knife_Comm_WirelessManager_getInstance();
-    if (*(s8 *)((u8 *)lobbyState + 0x3a) == 0) {
+    if (lobbyState->localPlayerIndex == 0) {
         result = Knife_Comm_WirelessManager_endParent(manager);
     } else {
         result = Knife_Comm_WirelessManager_disconnect(manager);
@@ -764,17 +767,17 @@ void leaveLobby(void) {
         return;
     }
     MachiukeStop();
-    *(u16 *)((u8 *)lobbyState + 0x2a) = 2;
-    *(s8 *)((u8 *)lobbyState + 0x28) = 8;
-    *(u8 *)((u8 *)lobbyState + 0x39) = 0;
+    lobbyState->timer = 2;
+    lobbyState->phase = 8;
+    lobbyState->step = 0;
     screenFlags.lobbyResult = 1;
     screenFlags.lobbyNextScreen = 3;
     for (i = 0; i < 0x20; i++) {
-        *(u8 *)(*(u8 **)((u8 *)lobbyState + 0x34) + (u8)i * 0x58 + 3) = 0;
+        lobbyState->objects[(u8)i].visible = 0;
     }
 }
 
-#define OBJ(offset) ((UIObject *)(lobbyState->objects + (offset)))
+#define OBJ(index) (&lobbyState->objects[index])
 
 s32 update_recruits_friends(void) {
     void *manager = Knife_Comm_WirelessManager_getInstance();
@@ -785,10 +788,10 @@ s32 update_recruits_friends(void) {
     switch (lobbyState->step) {
     case 0:
         UIObject_movePos(OBJ(0), 0x100000, 0, sPanelMoveFrames, ANIMATION_CURVE_EASE_OUT);
-        UIObject_movePos(OBJ(0x160), 0x18000, 0xb4000, sPanelMoveFrames, ANIMATION_CURVE_EASE_OUT);
-        UIObject_movePos(OBJ(0xb0), 0x100000, 0xc0000, sPanelMoveFrames, ANIMATION_CURVE_EASE_OUT);
-        UIObject_movePos(OBJ(0x9f8), lobbyStatusPanelPos[4].x << 12, lobbyStatusPanelPos[4].y << 12, sViewMoveFrames, ANIMATION_CURVE_EASE_OUT);
-        UIObject_movePos(OBJ(0xa50), lobbyStatusPanelPos[4].x << 12, lobbyStatusPanelPos[4].y << 12, sViewMoveFrames, ANIMATION_CURVE_EASE_OUT);
+        UIObject_movePos(OBJ(4), 0x18000, 0xb4000, sPanelMoveFrames, ANIMATION_CURVE_EASE_OUT);
+        UIObject_movePos(OBJ(2), 0x100000, 0xc0000, sPanelMoveFrames, ANIMATION_CURVE_EASE_OUT);
+        UIObject_movePos(OBJ(29), lobbyStatusPanelPos[4].x << 12, lobbyStatusPanelPos[4].y << 12, sViewMoveFrames, ANIMATION_CURVE_EASE_OUT);
+        UIObject_movePos(OBJ(30), lobbyStatusPanelPos[4].x << 12, lobbyStatusPanelPos[4].y << 12, sViewMoveFrames, ANIMATION_CURVE_EASE_OUT);
         lobbyState->step = 5;
         break;
     case 5:
@@ -797,7 +800,7 @@ s32 update_recruits_friends(void) {
         }
         break;
     case 0xf:
-        if (UIObject_getDurationRatio(OBJ(0x9f8)) == 0x1000) {
+        if (UIObject_getDurationRatio(OBJ(29)) == 0x1000) {
             leaveLobby();
         }
         break;
@@ -820,10 +823,10 @@ s32 update_recruits_friends(void) {
         if (lobbyState->step != 0x14) {
             if (Knife_Message_selectionDialog_getResult(pauseDialogWindow) == 1 && ((s8 *)pauseDialogWindow)[4] == 1) {
                 UIObject_movePos(OBJ(0), 0x100000, sTopPanelHiddenY << 12, sPanelMoveFrames, ANIMATION_CURVE_EASE_IN);
-                UIObject_movePos(OBJ(0x160), 0x18000, (sListPanelHiddenY + 0xb4) << 12, sPanelMoveFrames, ANIMATION_CURVE_EASE_IN);
-                UIObject_movePos(OBJ(0xb0), 0x100000, (sListPanelHiddenY + 0xc0) << 12, sPanelMoveFrames, ANIMATION_CURVE_EASE_IN);
-                UIObject_movePos(OBJ(0x9f8), -0x100000, 0, sViewMoveFrames, ANIMATION_CURVE_EASE_IN);
-                UIObject_movePos(OBJ(0xa50), -0x100000, 0, sViewMoveFrames, ANIMATION_CURVE_EASE_IN);
+                UIObject_movePos(OBJ(4), 0x18000, (sListPanelHiddenY + 0xb4) << 12, sPanelMoveFrames, ANIMATION_CURVE_EASE_IN);
+                UIObject_movePos(OBJ(2), 0x100000, (sListPanelHiddenY + 0xc0) << 12, sPanelMoveFrames, ANIMATION_CURVE_EASE_IN);
+                UIObject_movePos(OBJ(29), -0x100000, 0, sViewMoveFrames, ANIMATION_CURVE_EASE_IN);
+                UIObject_movePos(OBJ(30), -0x100000, 0, sViewMoveFrames, ANIMATION_CURVE_EASE_IN);
                 lobbyState->step = 0xf;
                 pauseDialogWindow[6] = 0;
                 MachiukeStop();
@@ -838,10 +841,10 @@ s32 update_recruits_friends(void) {
                     lobby_selection_dialogDisp(0x849, 0, 0);
                 } else {
                     UIObject_movePos(OBJ(0), 0x100000, sTopPanelHiddenY << 12, sPanelMoveFrames, ANIMATION_CURVE_EASE_IN);
-                    UIObject_movePos(OBJ(0x160), 0x18000, (sListPanelHiddenY + 0xb4) << 12, sPanelMoveFrames, ANIMATION_CURVE_EASE_IN);
-                    UIObject_movePos(OBJ(0xb0), 0x100000, (sListPanelHiddenY + 0xc0) << 12, sPanelMoveFrames, ANIMATION_CURVE_EASE_IN);
-                    UIObject_movePos(OBJ(0x9f8), -0x100000, 0, sViewMoveFrames, ANIMATION_CURVE_EASE_IN);
-                    UIObject_movePos(OBJ(0xa50), -0x100000, 0, sViewMoveFrames, ANIMATION_CURVE_EASE_IN);
+                    UIObject_movePos(OBJ(4), 0x18000, (sListPanelHiddenY + 0xb4) << 12, sPanelMoveFrames, ANIMATION_CURVE_EASE_IN);
+                    UIObject_movePos(OBJ(2), 0x100000, (sListPanelHiddenY + 0xc0) << 12, sPanelMoveFrames, ANIMATION_CURVE_EASE_IN);
+                    UIObject_movePos(OBJ(29), -0x100000, 0, sViewMoveFrames, ANIMATION_CURVE_EASE_IN);
+                    UIObject_movePos(OBJ(30), -0x100000, 0, sViewMoveFrames, ANIMATION_CURVE_EASE_IN);
                     lobbyState->step = 0xf;
                 }
                 SoundReq(0x44);
@@ -887,8 +890,8 @@ s32 update_recruits_friends(void) {
         if (ComGetStatus() & 0x40) {
             if (lobbyState->startDelayCount == 8) {
                 UIObject_movePos(OBJ(0), 0x100000, sTopPanelHiddenY << 12, sPanelMoveFrames, ANIMATION_CURVE_EASE_IN);
-                UIObject_movePos(OBJ(0x160), 0x18000, (sListPanelHiddenY + 0xb4) << 12, sPanelMoveFrames, ANIMATION_CURVE_EASE_IN);
-                UIObject_movePos(OBJ(0xb0), 0x100000, (sListPanelHiddenY + 0xc0) << 12, sPanelMoveFrames, ANIMATION_CURVE_EASE_IN);
+                UIObject_movePos(OBJ(4), 0x18000, (sListPanelHiddenY + 0xb4) << 12, sPanelMoveFrames, ANIMATION_CURVE_EASE_IN);
+                UIObject_movePos(OBJ(2), 0x100000, (sListPanelHiddenY + 0xc0) << 12, sPanelMoveFrames, ANIMATION_CURVE_EASE_IN);
                 screenResources.gameStartChoice = 2;
                 lobbyState->step = 0x14;
                 gameState.playerCount = CountBits(ComGetStatus() & 0xf);
@@ -901,30 +904,30 @@ s32 update_recruits_friends(void) {
             SoundReq(0x40);
         }
     }
-    u8 **oam = &subTaskWork;
-    addOamUiObj((GXOamAttr *)(*oam + 0x3e0), 0x10, OBJ(0));
-    addOamUiObj((GXOamAttr *)(*oam + 0x3e0), 0x10, OBJ(0x160));
+    SubtaskStatusWork **oam = &subTaskWork;
+    addOamUiObj((*oam)->oam, 0x10, OBJ(0));
+    addOamUiObj((*oam)->oam, 0x10, OBJ(4));
     if (lobbyState->localPlayerIndex == 0) {
         if (lobbyState->playerCount > 1) {
             if (ComGetStatus() & 0x40) {
-                *(s32 *)(*(u8 **)(lobbyState->objects + 0x104) + 0x14) = 0;
-                ResPlayer_SeekAndRefresh(*(void **)(lobbyState->objects + 0x104), 0);
+                *(s32 *)(*(u8 **)((u8 *)lobbyState->objects + 0x104) + 0x14) = 0;
+                ResPlayer_SeekAndRefresh(lobbyState->objects[2].cellPlayer, 0);
             }
         } else {
-            *(s32 *)(*(u8 **)(lobbyState->objects + 0x104) + 0x14) = 0;
-            ResPlayer_SeekAndRefresh(*(void **)(lobbyState->objects + 0x104), 1);
+            *(s32 *)(*(u8 **)((u8 *)lobbyState->objects + 0x104) + 0x14) = 0;
+            ResPlayer_SeekAndRefresh(lobbyState->objects[2].cellPlayer, 1);
         }
-        addOamUiObj((GXOamAttr *)(*oam + 0x3e0), 0x10, OBJ(0xb0));
+        addOamUiObj((*oam)->oam, 0x10, OBJ(2));
     }
     return 0;
 }
 #undef OBJ
 
-#define OBJ(offset) ((UIObject *)(lobbyState->objects + (offset)))
+#define OBJ(index) (&lobbyState->objects[index])
 
 // Colour selection step shared by the wireless child and the single-player paths
 #define CHANGE_COLOR(PLAYER, KEYS) do { \
-    SUBTASK_PLAYER_WORK *status = ((SubtaskStatusWork *)*work)->status;\
+    SUBTASK_PLAYER_WORK *status = (*work)->status;\
     status += PLAYER;\
     u32 lowest = 1;\
     if (PLAYER == 0) {\
@@ -949,7 +952,7 @@ s32 update_recruits_friends(void) {
     if (next != flag) {\
         subtask_setFlag(PLAYER, next);\
         SoundReq(0x3d);\
-        (&((SubtaskStatusWork *)*work)->indicatorCountdown)[side] = 4;\
+        (&(*work)->indicatorCountdown)[side] = 4;\
     } \
 } while (0)
 
@@ -960,32 +963,32 @@ s32 update_color_choice(void) {
 
     switch (lobbyState->step) {
     case 0:
-        UIObject_movePos(OBJ(0x58), 0x100000, 0, sPanelMoveFrames, ANIMATION_CURVE_EASE_OUT);
-        UIObject_movePos(OBJ(0x108), 0x100000, 0xc0000, sPanelMoveFrames, ANIMATION_CURVE_EASE_OUT);
-        UIObject_movePos(OBJ(0x9f8), lobbyStatusPanelPos[4].x << 12, lobbyStatusPanelPos[4].y << 12, sViewMoveFrames, ANIMATION_CURVE_EASE_OUT);
-        UIObject_movePos(OBJ(0xa50), lobbyStatusPanelPos[4].x << 12, lobbyStatusPanelPos[4].y << 12, sViewMoveFrames, ANIMATION_CURVE_EASE_OUT);
+        UIObject_movePos(OBJ(1), 0x100000, 0, sPanelMoveFrames, ANIMATION_CURVE_EASE_OUT);
+        UIObject_movePos(OBJ(3), 0x100000, 0xc0000, sPanelMoveFrames, ANIMATION_CURVE_EASE_OUT);
+        UIObject_movePos(OBJ(29), lobbyStatusPanelPos[4].x << 12, lobbyStatusPanelPos[4].y << 12, sViewMoveFrames, ANIMATION_CURVE_EASE_OUT);
+        UIObject_movePos(OBJ(30), lobbyStatusPanelPos[4].x << 12, lobbyStatusPanelPos[4].y << 12, sViewMoveFrames, ANIMATION_CURVE_EASE_OUT);
         lobbyState->step = 5;
         if (!KnifeApp_isWirelessMode(KnifeApp_getInstance())) {
-            UIObject_movePos(OBJ(0x160), 0x18000, 0xb4000, sPanelMoveFrames, ANIMATION_CURVE_EASE_OUT);
+            UIObject_movePos(OBJ(4), 0x18000, 0xb4000, sPanelMoveFrames, ANIMATION_CURVE_EASE_OUT);
         }
         break;
     case 5:
-        if (UIObject_getDurationRatio(OBJ(0x9f8)) == 0x1000) {
+        if (UIObject_getDurationRatio(OBJ(29)) == 0x1000) {
             done = 1;
         }
         break;
     case 10:
-        UIObject_movePos(OBJ(0x58), 0x100000, sTopPanelHiddenY << 12, sPanelMoveFrames, ANIMATION_CURVE_EASE_IN);
-        UIObject_movePos(OBJ(0x108), 0x100000, (sListPanelHiddenY + 0xc0) << 12, sPanelMoveFrames, ANIMATION_CURVE_EASE_IN);
-        UIObject_movePos(OBJ(0x9f8), -0x100000, 0, sViewMoveFrames, ANIMATION_CURVE_EASE_IN);
-        UIObject_movePos(OBJ(0xa50), -0x100000, 0, sViewMoveFrames, ANIMATION_CURVE_EASE_IN);
+        UIObject_movePos(OBJ(1), 0x100000, sTopPanelHiddenY << 12, sPanelMoveFrames, ANIMATION_CURVE_EASE_IN);
+        UIObject_movePos(OBJ(3), 0x100000, (sListPanelHiddenY + 0xc0) << 12, sPanelMoveFrames, ANIMATION_CURVE_EASE_IN);
+        UIObject_movePos(OBJ(29), -0x100000, 0, sViewMoveFrames, ANIMATION_CURVE_EASE_IN);
+        UIObject_movePos(OBJ(30), -0x100000, 0, sViewMoveFrames, ANIMATION_CURVE_EASE_IN);
         lobbyState->step = 0xf;
         if (!KnifeApp_isWirelessMode(KnifeApp_getInstance())) {
-            UIObject_movePos(OBJ(0x160), 0x18000, (sListPanelHiddenY + 0xb4) << 12, sPanelMoveFrames, ANIMATION_CURVE_EASE_IN);
+            UIObject_movePos(OBJ(4), 0x18000, (sListPanelHiddenY + 0xb4) << 12, sPanelMoveFrames, ANIMATION_CURVE_EASE_IN);
         }
         break;
     case 0xf:
-        if (UIObject_getDurationRatio(OBJ(0x9f8)) == 0x1000) {
+        if (UIObject_getDurationRatio(OBJ(29)) == 0x1000) {
             lobbyState->timer = 2;
             lobbyState->phase = 8;
             lobbyState->step = 0;
@@ -995,7 +998,7 @@ s32 update_color_choice(void) {
         }
         break;
     case 0x14:
-        if (UIObject_getDurationRatio(OBJ(0x58)) == 0x1000) {
+        if (UIObject_getDurationRatio(OBJ(1)) == 0x1000) {
             lobbyState->phase = 7;
             lobbyState->timer = 0x1e;
             lobbyState->step = 0;
@@ -1010,7 +1013,7 @@ s32 update_color_choice(void) {
         if (KnifeApp_isWirelessMode(KnifeApp_getInstance())) {
             if (lobbyState->localPlayerIndex > 0) {
                 s32 side = 0;
-                u8 **work = &subTaskWork;
+                SubtaskStatusWork **work = &subTaskWork;
                 CHANGE_COLOR(lobbyState->localPlayerIndex, playerKeys[lobbyState->localPlayerIndex]);
             }
             if (playerKeys[lobbyState->localPlayerIndex] == 1) {
@@ -1021,23 +1024,23 @@ s32 update_color_choice(void) {
         } else {
             if (lobbyState->localPlayerIndex == 0) {
                 s32 side = 0;
-                u8 **work = &subTaskWork;
+                SubtaskStatusWork **work = &subTaskWork;
                 CHANGE_COLOR(1, keysPressed);
                 UIPos2 pos = lobbyColorPanelPos;
-                ((UIObject *)lobbyState->objects)[27].durationFP = 0;
-                ((UIObject *)lobbyState->objects)[27].pos.x = (u32)pos.x << 12;
-                ((UIObject *)lobbyState->objects)[27].pos.y = (u32)pos.y << 12;
-                addOamUiObj((GXOamAttr *)(*work + 0x3e0), 0x10, OBJ(0x948));
+                lobbyState->objects[27].durationFP = 0;
+                lobbyState->objects[27].pos.x = (u32)pos.x << 12;
+                lobbyState->objects[27].pos.y = (u32)pos.y << 12;
+                addOamUiObj((*work)->oam, 0x10, OBJ(27));
             }
             if (keysPressed == 2) {
                 lobbyState->step = 10;
                 SoundReq(0x44);
             }
             if (keysPressed == 1) {
-                UIObject_movePos(OBJ(0x58), 0x100000, sTopPanelHiddenY << 12, sPanelMoveFrames, ANIMATION_CURVE_EASE_IN);
-                UIObject_movePos(OBJ(0x108), 0x100000, (sListPanelHiddenY + 0xc0) << 12, sPanelMoveFrames, ANIMATION_CURVE_EASE_IN);
+                UIObject_movePos(OBJ(1), 0x100000, sTopPanelHiddenY << 12, sPanelMoveFrames, ANIMATION_CURVE_EASE_IN);
+                UIObject_movePos(OBJ(3), 0x100000, (sListPanelHiddenY + 0xc0) << 12, sPanelMoveFrames, ANIMATION_CURVE_EASE_IN);
                 if (!KnifeApp_isWirelessMode(KnifeApp_getInstance())) {
-                    UIObject_movePos(OBJ(0x160), 0x18000, (sListPanelHiddenY + 0xb4) << 12, sPanelMoveFrames, ANIMATION_CURVE_EASE_IN);
+                    UIObject_movePos(OBJ(4), 0x18000, (sListPanelHiddenY + 0xb4) << 12, sPanelMoveFrames, ANIMATION_CURVE_EASE_IN);
                 }
                 lobbyState->colorOwner[(*(u32 *)((u8 *)screenFlags.work + 0x478) << 28) >> 30] = 1;
                 lobbyState->playerFlags[1] = 1;
@@ -1048,9 +1051,9 @@ s32 update_color_choice(void) {
             }
         }
     }
-    addOamUiObj((GXOamAttr *)(subTaskWork + 0x3e0), 0x10, OBJ(0x58));
-    addOamUiObj((GXOamAttr *)(subTaskWork + 0x3e0), 0x10, OBJ(0x160));
-    addOamUiObj((GXOamAttr *)(subTaskWork + 0x3e0), 0x10, OBJ(0x108));
+    addOamUiObj(subTaskWork->oam, 0x10, OBJ(1));
+    addOamUiObj(subTaskWork->oam, 0x10, OBJ(4));
+    addOamUiObj(subTaskWork->oam, 0x10, OBJ(3));
     return 0;
 }
 #undef CHANGE_COLOR
@@ -1068,10 +1071,10 @@ extern "C" s32 update_colno_req_wait(void) {
         lobbyState->phase = 1;
         SoundReq(0x40);
     }
-    u8 **oam = (u8 **)&subTaskWork;
-    addOamUiObj((GXOamAttr *)(*oam + 0x3e0), 0x10, (UIObject *)(lobbyState->objects + 0x58));
-    addOamUiObj((GXOamAttr *)(*oam + 0x3e0), 0x10, (UIObject *)(lobbyState->objects + 0x160));
-    addOamUiObj((GXOamAttr *)(*oam + 0x3e0), 0x10, (UIObject *)(lobbyState->objects + 0x108));
+    SubtaskStatusWork **oam = SUBTASK_WORK;
+    addOamUiObj((*oam)->oam, 0x10, &lobbyState->objects[1]);
+    addOamUiObj((*oam)->oam, 0x10, &lobbyState->objects[4]);
+    addOamUiObj((*oam)->oam, 0x10, &lobbyState->objects[3]);
     return 0;
 }
 
@@ -1080,10 +1083,10 @@ s32 update_colcancel_req_wait(void) {
         lobbyState->phase = 1;
         SoundReq(0x40);
     }
-    u8 **oam = (u8 **)&subTaskWork;
-    addOamUiObj((GXOamAttr *)(*oam + 0x3e0), 0x10, (UIObject *)(lobbyState->objects + 0x58));
-    addOamUiObj((GXOamAttr *)(*oam + 0x3e0), 0x10, (UIObject *)(lobbyState->objects + 0x160));
-    addOamUiObj((GXOamAttr *)(*oam + 0x3e0), 0x10, (UIObject *)(lobbyState->objects + 0x108));
+    SubtaskStatusWork **oam = SUBTASK_WORK;
+    addOamUiObj((*oam)->oam, 0x10, &lobbyState->objects[1]);
+    addOamUiObj((*oam)->oam, 0x10, &lobbyState->objects[4]);
+    addOamUiObj((*oam)->oam, 0x10, &lobbyState->objects[3]);
     return 0;
 }
 
@@ -1097,19 +1100,19 @@ extern u8 pauseDialogBuffer[];  // pauseDialogBuffer
 s32 update_confirm(void) {
     s32 zero = 0;
     s32 done = 0;
-    u8 *objects;
+    UIObject *objects;
 
     switch (lobbyState->step) {
     case 0:
-        UIObject_movePos((UIObject *)(lobbyState->objects + 0x108), 0x100000, 0xc0000, sPanelMoveFrames, ANIMATION_CURVE_EASE_OUT);
+        UIObject_movePos(&lobbyState->objects[3], 0x100000, 0xc0000, sPanelMoveFrames, ANIMATION_CURVE_EASE_OUT);
         lobbyState->step = 5;
         lobbyState->timer = 5;
         objects = lobbyState->objects;
-        objects[0x1bc] = 1;
-        objects[0x1bd] = done;
+        objects[5].blinking = 1;
+        objects[5].frameCounter = done;
         break;
     case 5:
-        if (UIObject_getDurationRatio((UIObject *)(lobbyState->objects + 0x58)) == 0x1000) {
+        if (UIObject_getDurationRatio(&lobbyState->objects[1]) == 0x1000) {
             done = 1;
         }
         break;
@@ -1131,8 +1134,8 @@ s32 update_confirm(void) {
         lobbyState->timer = lobbyState->timer - 1;
         if (lobbyState->timer == 0) {
             ComFinishNoResult();
-            *(s32 *)(*(u8 **)(lobbyState->objects + 0x15c) + 0x14) = zero;
-            ResPlayer_SeekAndRefresh(*(void **)(lobbyState->objects + 0x15c), zero);
+            *(s32 *)(*(u8 **)((u8 *)lobbyState->objects + 0x15c) + 0x14) = zero;
+            ResPlayer_SeekAndRefresh(lobbyState->objects[3].cellPlayer, zero);
             subtask_dialogCreate(9, (lobbyState->localPlayerIndex + 1) & 0xff, lobbyState->dialogCharBuffer, pauseDialogBuffer);
             lobbyState->phase = 5;
             lobbyState->step = zero;
@@ -1145,11 +1148,11 @@ s32 update_confirm(void) {
     }
     if (lobbyState->localPlayerIndex == 0) {
         if (!isFinishedColorChoiceAllPlayers()) {
-            lobbyState->objects[0x10b] = zero;
+            lobbyState->objects[3].visible = zero;
         }
-        addOamUiObj((GXOamAttr *)((u8 *)screenFlags.work + 0x3e0), 0x10, (UIObject *)(lobbyState->objects + 0x108));
+        addOamUiObj(&screenFlags.work->oam[0], 0x10, &lobbyState->objects[3]);
     } else {
-        addOamUiObj((GXOamAttr *)((u8 *)screenFlags.work + 0x3e0), 0x10, (UIObject *)(lobbyState->objects + 0x1b8));
+        addOamUiObj(&screenFlags.work->oam[0], 0x10, &lobbyState->objects[5]);
     }
     return 0;
 }
@@ -1162,7 +1165,7 @@ s32 update_confirm_wait(void) {
     LobbyState *lobby;
     s32 zero;
     s32 isParent;
-    u8 *objects;
+    UIObject *objects;
 
     if (isFinishedColorConfirmAllPlayers()) {
         lobbyState->phase = 7;
@@ -1178,7 +1181,7 @@ s32 update_confirm_wait(void) {
     if (confirmed == 0 && (((u16 *)playerKeys)[lobby->localPlayerIndex] & 1)) {
         isParent = lobby->localPlayerIndex;
         if (isParent == 0) {
-            *((u8 *)lobby + 4) = 1;
+            lobby->confirmed[0] = 1;
         } else {
             u32 id = isParent & 0xff;
             lobby->recvBits = (id << 8) | 0x3000 | id;
@@ -1186,15 +1189,15 @@ s32 update_confirm_wait(void) {
         SoundReq(0x3e);
         lobbyState->step = 1;
         objects = lobbyState->objects;
-        objects[0x1bc] = 1;
-        objects[0x1bd] = 0;
+        objects[5].blinking = 1;
+        objects[5].frameCounter = 0;
         return 0;
     }
     if (confirmed != 0) {
         subtask_dialogDelete();
-        addOamUiObj((GXOamAttr *)((u8 *)screenFlags.work + 0x3e0), 0x10, (UIObject *)(lobbyState->objects + 0x1b8));
+        addOamUiObj(&screenFlags.work->oam[0], 0x10, &lobbyState->objects[5]);
     } else {
-        displink((*(u32 *)((u8 *)screenFlags.work + lobby->localPlayerIndex * 0x14 + 0x464) << 0x1c) >> 0x1e);
+        displink((*(u32 *)((u8 *)screenFlags.work->status + lobby->localPlayerIndex * 20) << 0x1c) >> 0x1e);
     }
     return 0;
 }
@@ -1266,9 +1269,9 @@ static inline LobbyState *currentLobby(void) {
 void subtask_draw_status_clear(void) {
     if (!KnifeApp_isWirelessMode(KnifeApp_getInstance())) return;
     LobbyState *lobby = currentLobby();
-    MIi_CpuCopyFast((u8 *)(screenResources.bg[1].info.scrChunk + 1), lobby->bg1ScreenBuffer, 0x600);
+    MIi_CpuCopyFast((u8 *)screenResources.bg[1].info.scrChunk->rawData, lobby->bg1ScreenBuffer, 0x600);
     lobby = currentLobby();
-    MIi_CpuCopyFast((u8 *)(screenResources.bg[2].info.scrChunk + 1), lobby->bg2ScreenBuffer, 0x600);
+    MIi_CpuCopyFast((u8 *)screenResources.bg[2].info.scrChunk->rawData, lobby->bg2ScreenBuffer, 0x600);
     lobby = currentLobby();
     u8 *bufferA = (u8 *)lobby->bg1ScreenBuffer;
     u8 *bufferB = (u8 *)lobby->bg2ScreenBuffer;
@@ -1283,7 +1286,7 @@ void subtask_draw_status_clear(void) {
     subTaskSendScr(2, bufferB, 0, 0x600);
 }
 
-#define OBJECT(index) ((UIObject *)(lobbyState->objects + (index) * 0x58))
+#define OBJECT(index) (&lobbyState->objects[index])
 
 // First cell row of the panel of player i. (The const on i decides the register of the loop counter in subtask_draw_status.)
 static inline s32 PanelRow(const s32 i) {
@@ -1314,8 +1317,8 @@ static inline u8 LinkObjectIndex(const SubtaskStatusDrawArgs *args, s32 i) {
 }
 
 void subtask_draw_status(const SubtaskStatusDrawArgs *args) {
-    MIi_CpuCopyFast((u8 *)(screenResources.bg[1].info.scrChunk + 1), lobbyState->bg1ScreenBuffer, 0x600);
-    MIi_CpuCopyFast((u8 *)(screenResources.bg[2].info.scrChunk + 1), lobbyState->bg2ScreenBuffer, 0x600);
+    MIi_CpuCopyFast((u8 *)screenResources.bg[1].info.scrChunk->rawData, lobbyState->bg1ScreenBuffer, 0x600);
+    MIi_CpuCopyFast((u8 *)screenResources.bg[2].info.scrChunk->rawData, lobbyState->bg2ScreenBuffer, 0x600);
     s32 x;
     u8 *bg;
     s32 single;
@@ -1514,7 +1517,7 @@ void lobby_selection_dialogDisp(u32 msgId, s32 index, u8 flag) {
     info.unk_15 = 1;
     info.unk_18[0] = 6;
     info.widthPx = 0xf0;
-    info.appWork = (u8 *)KnifeApp_getInstance() + 0x1bc;
+    info.appWork = &KnifeApp_getInstance()->screenTokenizer;
     Knife_Message_selectionDialog_initWithMsgScrn(pauseDialogWindow, &info);
     pauseDialogWindow[0x6a] = 0xb;
     Knife_Message_selectionDialog_setVisible(pauseDialogWindow, 1);
@@ -1533,7 +1536,7 @@ s32 lobby_selection_dialogUpdate(void) {
     return 0;
 }
 
-#define OBJECTS ((UIObject *)lobbyState->objects)
+#define OBJECTS (lobbyState->objects)
 void displink(s32 value) {
     UIPos2 pos = lobbyLinkIconPos;
     u8 index = value + 0x17;
@@ -1541,7 +1544,7 @@ void displink(s32 value) {
     OBJECTS[index].pos.x = (u32)pos.x << 12;
     OBJECTS[index].pos.y = (u32)pos.y << 12;
     OBJECTS[index].priority = 0;
-    addOamUiObj((GXOamAttr *)((u8 *)screenFlags.work + 0x3e0), 0x10, (UIObject *)(&OBJECTS[index]));
+    addOamUiObj(&screenFlags.work->oam[0], 0x10, &OBJECTS[index]);
 }
 #undef OBJECTS
 

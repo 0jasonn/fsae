@@ -34,7 +34,7 @@ BOOL Knife_Single_SinglePlay_UpdateStopWarp(void *self, SpWorkPair *pair) {
             sp->stopWarpCount = ((SinglePlayTuning *)singlePlayTuning)->stopWarpFrames * scale;
         }
         if (sp->partnerState == 1) {
-            ((SinglePlayLogList *)((u8 *)sp + 0x34))->UpdateCurrentLogDistance(0x12);
+            sp->logList.UpdateCurrentLogDistance(0x12);
         }
         goto done;
     }

@@ -1,12 +1,13 @@
 #include "engine/functions.h"
 #include "engine/local_player_index.h"
 #include "engine/radar_status.h"
+#include "knife/app/knife_app.h"
 
 // GetSubtaskRadarStatus(SUBTASK_RADAR_WORK*) (0x020a3570, original name from the debug build): collects the values the
 // radar screen shows: stage, area, time, the three power levels of the local player, the position of every player
 // and the goal marker, scaled to the radar
 void GetSubtaskRadarStatus(SubtaskRadarStatus *out) {
-    u8 *app = (u8 *)KnifeApp_getInstance();
+    KnifeApp *app = KnifeApp_getInstance();
     u8 *singlePlay = Knife_Single_SinglePlay_GetInstance();
     s32 player;
     s32 mode;
@@ -46,7 +47,7 @@ void GetSubtaskRadarStatus(SubtaskRadarStatus *out) {
             out->present[i] = 1;
             out->pos[i].x = (pw->entity->x.HALF.HI * 0x90) / 0x3f0;
             out->pos[i].y = (pw->entity->y.HALF.HI * 0x90) / 0x3f0;
-            if (((Knife::Hud::HudManager *)(app + 0x1f8))->isJustStartedCallAnim(i)) {
+            if (app->hud.isJustStartedCallAnim(i)) {
                 out->slot[i] = 0;
             }
         }

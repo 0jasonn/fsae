@@ -5,6 +5,7 @@
 #include "knife/subtask/dialog_block.h"
 #include "knife/subtask/subtask_dialog.h"
 #include "sdk/gx/g2.h"
+#include "knife/app/knife_app.h"
 
 // subtask_dialogCreate (0x020ac038, provisional name): shows the dialog id. The message is drawn into the screen and character buffers
 // (the BG0 ones of the sub screen when NULL), with the palette of the dialog and its sound
@@ -29,7 +30,7 @@ void subtask_dialogCreate(s32 id, u32 requestFlags, void *chars, void *screen) {
     subtaskDialog.scrn.screenBuffer = (u16 *)screen;
     subtaskDialog.scrn.charBase = charBase;
     subtaskDialog.scrn.charInfo = 0xe020;
-    subtaskDialog.scrn.appWork = (u8 *)KnifeApp_getInstance() + 0x1bc;
+    subtaskDialog.scrn.appWork = &KnifeApp_getInstance()->screenTokenizer;
     subtaskDialog.scrn.styleFlags = 0xe7;
     subtaskDialog.scrn.layoutFlags = 0x11;
     subtaskDialog.scrn.unk_15 = 1;

@@ -52,7 +52,7 @@ BOOL Knife_Single_SinglePlay_UpdateTruck(void *self, SpWorkPair *pair) {
     } else {
         if (sp->partnerState == 5) {
             sp->partnerState = 0x13;
-            _ZN5Knife6Single10SinglePlay17SinglePlayLogList10InitializeEv((u8 *)sp + 0x34);
+            _ZN5Knife6Single10SinglePlay17SinglePlayLogList10InitializeEv(&sp->logList);
         }
     }
     return FALSE;

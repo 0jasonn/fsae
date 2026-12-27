@@ -9,10 +9,6 @@
 
 // Functions and work blocks the implementer A subtask files share (original C names where the symbols are plain).
 
-// Work block of the current subtask screen. Its type depends on the subtask (radar, raster, push start, lobby, mode
-// select, ...): users cast it to their own work struct.
-extern u8 *subTaskWork;
-
 // Work area used while drawing the status screen.
 typedef struct SubtaskStatusWork {
     u8 unk_00[0x3e0];
@@ -22,9 +18,16 @@ typedef struct SubtaskStatusWork {
     u8 unk_4b4[0x51c - 0x4b4];
     s32 indicatorCountdown;        // 0x51c
     s32 indicatorCountdownAlt;     // 0x520
-    u8 unk_524[0x934 - 0x524];
+    u8 unk_524[0x52c - 0x524];
+    u32 frameCount;                // 0x52c: frames since the screen came up
+    u8 unk_530[0x934 - 0x530];
     u8 *bgBuffer;                  // 0x934: screen data the status panels are written to
+    u8 hexText[4];                 // 0x938: number text written by subtask_hex_ascii_work, length not known
 } SubtaskStatusWork;
+
+// Work block of the current subtask screen. Some subtasks (radar, raster, push start, mode select, ...) use the part from
+// 0x4b4 on in their own way: they cast it to their own work struct.
+extern SubtaskStatusWork *subTaskWork;
 
 // Work block of the subtask screens (pointer at subTaskWork); only the fields used by these files are named.
 typedef struct SubtaskPushStartWork {

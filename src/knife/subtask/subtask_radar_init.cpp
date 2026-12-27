@@ -5,6 +5,7 @@
 #include "engine/screen_globals.h"
 #include "knife/subtask/subtask_data.h"
 #include "knife/subtask/subtask.h"
+#include "knife/app/knife_app.h"
 
 #define WORK ((SubtaskRadarWork *)screenResources.work)
 
@@ -47,19 +48,19 @@ void subTask_radar_init(void) {
     subTask_init_bg2_lang(3, 0);
     info = &screenResources.bg[2].info;
     loadRadarScreen(info, 0x24);
-    WORK->nrcsData = (u8 *)(info->scrChunk + 1);
+    WORK->nrcsData = (u8 *)info->scrChunk->rawData;
     GetSubtaskRadarStatus(status);
     drawRadarStatus(status);
-    DC_FlushRange((u8 *)(info->scrChunk + 1), ((u32 *)info->scrChunk)[2]);
-    GXS_LoadBG2Scr((u8 *)(info->scrChunk + 1), 0, ((u32 *)info->scrChunk)[2]);
+    DC_FlushRange((u8 *)info->scrChunk->rawData, info->scrChunk->szByte);
+    GXS_LoadBG2Scr((u8 *)info->scrChunk->rawData, 0, info->scrChunk->szByte);
     MI_WaitDma(OamRing_dmaNo);
     subTask_init_obj(-1, 0x28, -1, -1);
     subTask_init_obj_lang(4, 0);
     Knife_Message_setPendingPtr(8);
     {
-        u8 *app = (u8 *)KnifeApp_getInstance();
-        *(s32 *)(app + 0x10) = 0x18;
-        *(s32 *)(app + 0x14) = 0xa8;
+        KnifeApp *app = KnifeApp_getInstance();
+        app->wirelessIcon.x = 0x18;
+        app->wirelessIcon.charNo = 0xa8;
     }
     subTask_setupBuffer(0);
     *(volatile u32 *)0x04001000 = (*(volatile u32 *)0x04001000 & ~0x1f00) | 0x1c00;

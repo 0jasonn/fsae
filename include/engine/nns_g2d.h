@@ -32,6 +32,7 @@ typedef struct NNSG2dScreenData {
     u16 colorMode;    // 0x04
     u16 screenFormat; // 0x06: text, affine or extended affine
     u32 szByte;       // 0x08
+    u32 rawData[1];   // 0x0c
 } NNSG2dScreenData;
 
 // Where a character image lies in the VRAM of each engine (index: 0 texture, 1 main OBJ, 2 sub OBJ; -1 when not loaded)

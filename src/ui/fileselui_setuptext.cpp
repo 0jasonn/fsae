@@ -15,7 +15,7 @@ void fileSelUIView_setupTextRender(FileSelUIView *self) {
     u8 **cellBufferRef;
 
     Knife_Message_CleanupTextRenderer();
-    width = knife_GetFontStrWidth_04c2e0(0x84f, 0, (u8 *)KnifeApp_getInstance() + 0x1bc);
+    width = knife_GetFontStrWidth_04c2e0(0x84f, 0, &KnifeApp_getInstance()->screenTokenizer);
     half = (0x100 - width) / 2;
     column = half / 8;
     cellBufferRef = &fileSelBuffers.cells;

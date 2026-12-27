@@ -43,7 +43,7 @@ void Menu_Create(void *self, void *bufA, s32 bufB, s32 arg5, u16 arg6) {
 
     Menu_SetupDisplay();
     menu->scriptMounted = NarcArchive_Mount(&menu->scriptArchive, menuScriptArchiveName, (u8 *)bufA) != 0;
-    ArcResourceAccessor_attach((u8 *)menu + 0x40500, menuScriptArcPath);
+    ArcResourceAccessor_attach(&menu->sub.resources[264], menuScriptArcPath);
     ArcResourceAccessor_attach(menu->sub.resources, menuGpArcPath);
     menu->imageMounted = NarcArchive_Mount(&menu->imageArchive, menuImageArchiveName, (u8 *)bufB) != 0;
     Menu_SetTable(menu, (void *const *)arg5);

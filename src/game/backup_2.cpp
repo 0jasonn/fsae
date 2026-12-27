@@ -4,6 +4,7 @@
 #include "game/savemedia.h"
 #include "knife/app/knife_power.h"
 #include "game/backup.h"
+#include "knife/app/knife_app.h"
 
 // Save media (backup) unit 2. Address -> name:
 //   0x020565e8 Knife_fatRead (original name, matches)
@@ -55,7 +56,7 @@ u32 Knife_loadSaveFile(u32 slot) {
         }
         lastLoadedSaveSlot = slot;
         manager->lockSleep();
-        result = Knife_readSaveFile((u8 *)KnifeApp_getInstance() + 0x4b0, path);
+        result = Knife_readSaveFile(KnifeApp_getInstance()->saveBuffer, path);
         manager->unlockSleep();
     }
     return result;

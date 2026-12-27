@@ -14,6 +14,7 @@
 #include "game/cockpit_bg_trans.h"
 #include "engine/local_player_index.h"
 #include "engine/message_request.h"
+#include "knife/app/knife_app.h"
 
 // Cockpit (HUD): CockpitInit, CockpitUpdate, CockpitOff, CockpitOn, CockpitRequestRedraw, CockpitScreenSwap,
 // CockpitRecovery, cockpit_load, cockpit_obj_set.
@@ -21,18 +22,18 @@
 // CockpitInit() (0x020264f4): clears the HUD block, activates it, starts the Knife HUD manager and sets up the two tile
 // objects (their size, mode, tile number and palette) before the first CockpitUpdate.
 void CockpitInit(void) {
-    u8 *app;
+    KnifeApp *app;
 
     MIi_CpuClear32(0, &cockpitState, sizeof(cockpitState));
     cockpitState.mode = 1;
     displayState.bg[0].cnt = bgCntTable[0x12];
     cockpitState.bufferIndex = 0;
     cockpitState.redraw = 1;
-    app = (u8 *)KnifeApp_getInstance();
+    app = KnifeApp_getInstance();
     cockpit_load();
-    ((Knife::Hud::HudManager *)(app + 0x1f8))->initialize();
-    ((Knife::Hud::HudManager *)(app + 0x1f8))->setStateNone();
-    ((Knife::Hud::HudManager *)(app + 0x1f8))->setActivePlayer(0xff);
+    app->hud.initialize();
+    app->hud.setStateNone();
+    app->hud.setActivePlayer(0xff);
     MemClearFast(cockpitObj.entries, sizeof(cockpitObj.entries));
     cockpitObj.entries[0].x = 0xd4;
     cockpitObj.entries[0].y = 0xa;
@@ -54,7 +55,7 @@ void CockpitInit(void) {
 // current player (and of the second player outside wireless play), the displayed hearts and the heart kind; then
 // requests a redraw. The hearts are 0 when one of the first two players has no health (and it is not a wireless game).
 void CockpitUpdate(void) {
-    void *app;
+    KnifeApp *app;
 
     cockpitState.rupees = gameState.score;
     cockpitState.itemState = localPlayerWork->magnetFlags & 2;

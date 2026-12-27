@@ -18,19 +18,19 @@ MenuWork *Menu_releaseBlocks(MenuWork *menu) {
     for (i = 0; i < 2; i++) {
         ScrollIndicator_delete(&holder, *(void **)((u8 *)menu + 0x34c + i * 4));
     }
-    TocChapterList_delete(&holder, *(void **)((u8 *)menu + 0x348));
-    Page_delete(&holder, *(void **)((u8 *)menu + 0x35c));
-    ResPlayerPool_delete(&holder, *(void **)((u8 *)menu + 0x344));
-    ResPlayerPool_delete(&holder, *(void **)((u8 *)menu + 0x340));
+    TocChapterList_delete(&holder, menu->itemList);
+    Page_delete(&holder, menu->listLayout);
+    ResPlayerPool_delete(&holder, menu->subObjPool);
+    ResPlayerPool_delete(&holder, menu->mainObjPool);
     if (menu->imageArchiveFile != NULL) {
         Heap_VirtualFree(menu, menu->imageArchiveFile);
     }
     if (menu->scriptArchiveFile != NULL) {
         Heap_VirtualFree(menu, menu->scriptArchiveFile);
     }
-    ResourceAccessor_baseDtor((u8 *)menu + 0x40500);
-    ResourceAccessor_baseDtor((u8 *)menu + 0x403f8);
-    ((void (*)(void *))Menu_NoOp)((u8 *)menu + 0x40370);
-    ((void (*)(void *))Menu_NoOp2)((u8 *)menu + 0xfc);
+    ResourceAccessor_baseDtor(&menu->sub.resources[264]);
+    ResourceAccessor_baseDtor(menu->sub.resources);
+    ((void (*)(void *))Menu_NoOp)(&menu->sub.list);
+    ((void (*)(void *))Menu_NoOp2)(menu->soundPool);
     return menu;
 }

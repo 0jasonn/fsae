@@ -37,7 +37,7 @@ extern "C" s32 Menu_HandleScrollKeys(MenuWork *menu) {
                 ScrollButton_setPressed(menu->scrollButtons, up, down);
                 menu->sub.list.scrollStarted = 1;
             } else {
-                Menu_AcquirePoolEntry((u8 *)menu + 0xfc, 5, 0x80);
+                Menu_AcquirePoolEntry(menu->soundPool, 5, 0x80);
             }
         }
     } else if (state == 4) {

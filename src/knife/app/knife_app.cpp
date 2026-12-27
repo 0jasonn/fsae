@@ -35,25 +35,24 @@ extern u8 *zelmapData; // map table
 // KnifeApp::getInstance (0x0208da4c): creates the application object on first use. It builds the wireless icon, the two
 // text tokenizers and the HUD manager, sets the two tables, and registers the KnifeApp destructor.
 extern "C" KnifeApp *KnifeApp_dtor_KnifeApp(KnifeApp *self);
-extern "C" void *KnifeApp_getInstance(void);
-void *KnifeApp_getInstance(void) {
-    u8 *app;
+KnifeApp *KnifeApp_getInstance(void) {
+    KnifeApp *app;
 
     if ((knifeApp_instanceInitFlags & 1) == 0) {
-        app = (u8 *)knifeApp_instance;
+        app = (KnifeApp *)knifeApp_instance;
         Knife_Comm_WirelessIcon_WirelessIcon(knifeApp_instanceWirelessIcon);
         Knife_Message_TextTokenizer_ctor_08e3b4(knifeApp_instanceTextTokenizer);
-        *(void **)(app + 0x80) = Knife_Message_TextRender_vtable;
-        *(void **)(app + 0x108) = Knife_Message_MessageTextRender_vtable;
-        *(void **)(app + 0x144) = Knife_Message_MessageTextRender_vtable;
-        Knife_Message_TextTokenizer_ctor_08e3b4(app + 0x180);
-        Knife_Message_TextTokenizer_ctor_08e3b4(app + 0x1bc);
-        Knife_Hud_HudManager_ctor(app + 0x1f8);
-        *(u32 *)(app + 0x30) = 0;
+        *(void **)((u8 *)app + 0x80) = Knife_Message_TextRender_vtable;
+        *(void **)((u8 *)app + 0x108) = Knife_Message_MessageTextRender_vtable;
+        *(void **)((u8 *)app + 0x144) = Knife_Message_MessageTextRender_vtable;
+        Knife_Message_TextTokenizer_ctor_08e3b4(&app->telopTokenizer);
+        Knife_Message_TextTokenizer_ctor_08e3b4(&app->screenTokenizer);
+        Knife_Hud_HudManager_ctor(&app->hud);
+        app->messageData = 0;
         __register_global_object(app, (void *)KnifeApp_dtor_KnifeApp, knifeApp_instanceDtorNode);
         knifeApp_instanceInitFlags |= 1;
     }
-    return knifeApp_instance;
+    return (KnifeApp *)knifeApp_instance;
 }
 
 // KnifeApp::~KnifeApp (0x0208daec) and KnifeApp::init (0x0208db24).
@@ -62,11 +61,11 @@ void *KnifeApp_getInstance(void) {
 // KnifeApp::~KnifeApp (0x0208daec): destroys the sub-objects (at +0x1f8, +0x1bc, +0x180, +0x44 and +0x04)
 extern "C" KnifeApp *KnifeApp_dtor_KnifeApp(KnifeApp *self);
 KnifeApp *KnifeApp_dtor_KnifeApp(KnifeApp *self) {
-    Knife_Hud_HudManager_dtor_HudManager_09e004((u8 *)self + 0x1f8);
-    Knife_Message_TextTokenizer_dtor_TextTokenizer_08e3f8((u8 *)self + 0x1bc);
-    Knife_Message_TextTokenizer_dtor_TextTokenizer_08e3f8((u8 *)self + 0x180);
-    Knife_Message_TextTokenizer_dtor_TextTokenizer_08e3f8((u8 *)self + 0x44);
-    Knife_Comm_WirelessIcon_nop((u8 *)self + 0x4);
+    Knife_Hud_HudManager_dtor_HudManager_09e004(&self->hud);
+    Knife_Message_TextTokenizer_dtor_TextTokenizer_08e3f8(&self->screenTokenizer);
+    Knife_Message_TextTokenizer_dtor_TextTokenizer_08e3f8(&self->telopTokenizer);
+    Knife_Message_TextTokenizer_dtor_TextTokenizer_08e3f8(&self->messageTokenizer);
+    Knife_Comm_WirelessIcon_nop(&self->wirelessIcon);
     return self;
 }
 
@@ -130,32 +129,33 @@ void KnifeApp_loadAllResource(void *self) {
 // initializes the three text tokenizers (at +0x1bc, +0x44 and +0x180) with the data and a pool each. The pools (0x400,
 // 0x1000 and 0x400 bytes) are allocated the first time.
 void KnifeApp_TextTokenizer_initWithData(void *self, void *data, u32 size) {
-    u8 *app;
+    KnifeApp *app;
 
-    app = (u8 *)self;
-    if (*(void **)(app + 0x30) != NULL) {
-        Knife_Message_TextTokenizer_finalize(app + 0x44);
-        GlobalFree(*(void **)(app + 0x30));
-        *(u32 *)(app + 0x40) = size;
-        *(void **)(app + 0x30) = data;
-        Knife_Message_TextTokenizer_initialize(app + 0x1bc, *(void **)(app + 0x30), *(u32 *)(app + 0x40), *(void **)(app + 0x34), 0x400);
-        Knife_Message_TextTokenizer_initialize(app + 0x44, *(void **)(app + 0x30), *(u32 *)(app + 0x40), *(void **)(app + 0x38), 0x1000);
-        Knife_Message_TextTokenizer_initialize(app + 0x180, *(void **)(app + 0x30), *(u32 *)(app + 0x40), *(void **)(app + 0x3c), 0x400);
+    app = (KnifeApp *)self;
+    if (app->messageData != NULL) {
+        Knife_Message_TextTokenizer_finalize(&app->messageTokenizer);
+        GlobalFree(app->messageData);
+        app->messageDataSize = size;
+        app->messageData = data;
+        Knife_Message_TextTokenizer_initialize(&app->screenTokenizer, app->messageData, app->messageDataSize, app->screenTokenPool, 0x400);
+        Knife_Message_TextTokenizer_initialize(&app->messageTokenizer, app->messageData, app->messageDataSize, app->messageTokenPool, 0x1000);
+        Knife_Message_TextTokenizer_initialize(&app->telopTokenizer, app->messageData, app->messageDataSize, app->telopTokenPool, 0x400);
     } else {
-        *(void **)(app + 0x30) = data;
-        *(u32 *)(app + 0x40) = size;
-        *(void **)(app + 0x34) = GlobalAlloc(0x400);
-        Knife_Message_TextTokenizer_initialize(app + 0x1bc, *(void **)(app + 0x30), *(u32 *)(app + 0x40), *(void **)(app + 0x34), 0x400);
-        *(void **)(app + 0x38) = GlobalAlloc(0x1000);
-        Knife_Message_TextTokenizer_initialize(app + 0x44, *(void **)(app + 0x30), *(u32 *)(app + 0x40), *(void **)(app + 0x38), 0x1000);
-        *(void **)(app + 0x3c) = GlobalAlloc(0x400);
-        Knife_Message_TextTokenizer_initialize(app + 0x180, *(void **)(app + 0x30), *(u32 *)(app + 0x40), *(void **)(app + 0x3c), 0x400);
+        app->messageData = data;
+        app->messageDataSize = size;
+        app->screenTokenPool = GlobalAlloc(0x400);
+        Knife_Message_TextTokenizer_initialize(&app->screenTokenizer, app->messageData, app->messageDataSize, app->screenTokenPool, 0x400);
+        app->messageTokenPool = GlobalAlloc(0x1000);
+        Knife_Message_TextTokenizer_initialize(&app->messageTokenizer, app->messageData, app->messageDataSize, app->messageTokenPool, 0x1000);
+        app->telopTokenPool = GlobalAlloc(0x400);
+        Knife_Message_TextTokenizer_initialize(&app->telopTokenizer, app->messageData, app->messageDataSize, app->telopTokenPool, 0x400);
     }
 }
 
 // KnifeApp_loadField20 (0x0208dd8c): loads the file named by knifeApp_fontFilePath into the object at +0x20 (when it could be read)
 extern "C" void KnifeApp_loadField20(void *self);
-void KnifeApp_loadField20(void *self) {
+void KnifeApp_loadField20(void *selfv) {
+    KnifeApp *self = (KnifeApp *)selfv;
     u32 size;
     void *buffer;
 
@@ -163,7 +163,7 @@ void KnifeApp_loadField20(void *self) {
     if (buffer == NULL) {
         return;
     }
-    TextBox_SetDefaultHandler((u8 *)self + 0x20, buffer);
+    TextBox_SetDefaultHandler(&self->font, buffer);
 }
 
 // KnifeApp::getZeldaResource (0x0208ddcc): the data of a resource, without its size
@@ -273,6 +273,7 @@ s32 KnifeApp_getCurrentLanguage(void *self) {
 }
 
 // KnifeApp_getField20Address (0x0208dfc0): the address of the 0x20 field of the application object
-void *KnifeApp_getField20Address(void *self) {
-    return (u8 *)self + 0x20;
+void *KnifeApp_getField20Address(void *selfv) {
+    KnifeApp *self = (KnifeApp *)selfv;
+    return &self->font;
 }

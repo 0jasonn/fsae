@@ -3,13 +3,14 @@
 #include "engine/player.h"
 #include "global.h"
 #include "actor/object/set_item_add.h"
+#include "knife/app/knife_app.h"
 
 // Actor setup (module set). Address -> name:
 //   0x0205784c SetItemAdd (original name): applies the item picked up by a player (hearts, rupees, key, power-ups, ...);
 //   in a single-player game the power-up levels are shared by both players.
 
 void SetItemAdd(Entity *item, Entity *player) {
-    void *app = KnifeApp_getInstance();
+    KnifeApp *app = KnifeApp_getInstance();
     Entity *e0 = player;
     Entity *e1 = player;
     PlayerData *p0 = NULL;
@@ -97,9 +98,9 @@ void SetItemAdd(Entity *item, Entity *player) {
         if (player->objKind == 1) {
             SoundReqClipped(player, 0x7a);
             if (p0->nutBits.power < 2) {
-                Knife_Hud_HudManager_startPowerUpAnim((u8 *)app + 0x1f8, e0->type);
+                Knife_Hud_HudManager_startPowerUpAnim(&app->hud, e0->type);
                 if (e0 != e1) {
-                    Knife_Hud_HudManager_startPowerUpAnim((u8 *)app + 0x1f8, e1->type);
+                    Knife_Hud_HudManager_startPowerUpAnim(&app->hud, e1->type);
                 }
                 p0->nutBits.power = p0->nutBits.power + 1;
                 p1->nutBits.power = p0->nutBits.power;
@@ -110,9 +111,9 @@ void SetItemAdd(Entity *item, Entity *player) {
         if (player->objKind == 1) {
             SoundReqClipped(player, 0x7a);
             if (p0->nutBits.defense < 2) {
-                Knife_Hud_HudManager_startDefenceUpAnim((u8 *)app + 0x1f8, e0->type);
+                Knife_Hud_HudManager_startDefenceUpAnim(&app->hud, e0->type);
                 if (e0 != e1) {
-                    Knife_Hud_HudManager_startDefenceUpAnim((u8 *)app + 0x1f8, e1->type);
+                    Knife_Hud_HudManager_startDefenceUpAnim(&app->hud, e1->type);
                 }
                 p0->nutBits.defense = p0->nutBits.defense + 1;
                 p1->nutBits.defense = p0->nutBits.defense;
@@ -123,9 +124,9 @@ void SetItemAdd(Entity *item, Entity *player) {
         if (player->objKind == 1) {
             SoundReqClipped(player, 0x7a);
             if (p0->nutBits.speed < 2) {
-                Knife_Hud_HudManager_startSpeedUpAnim((u8 *)app + 0x1f8, e0->type);
+                Knife_Hud_HudManager_startSpeedUpAnim(&app->hud, e0->type);
                 if (e0 != e1) {
-                    Knife_Hud_HudManager_startSpeedUpAnim((u8 *)app + 0x1f8, e1->type);
+                    Knife_Hud_HudManager_startSpeedUpAnim(&app->hud, e1->type);
                 }
                 p0->nutBits.speed = p0->nutBits.speed + 1;
                 p1->nutBits.speed = p0->nutBits.speed;

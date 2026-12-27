@@ -9,6 +9,7 @@
 #include "engine/palette_buff.h"
 #include "sdk/mi/mi_memory.h"
 #include "engine/local_player_index.h"
+#include "knife/app/knife_app.h"
 
 // Stage select: sr_exit, stagesel_dialogDisp, stagesel_dialogDelete, ssel_pause_dialogDisp.
 
@@ -41,7 +42,7 @@ void stagesel_dialogDisp(u8 index, u32 unused) {
 
     sselDialogParams.charInfo = 0x1001;
     sselDialogParams.bgVramBase = 0x06000000;
-    sselDialogParams.msgScrn = (u8 *)KnifeApp_getInstance() + 0x1bc;
+    sselDialogParams.msgScrn = &KnifeApp_getInstance()->screenTokenizer;
     MI_CpuCopy(sselDialogMsgScrn, msgScreen, 0x38);
     msgScreen[0x12] = 0x17;
     *(u32 *)(msgScreen + 0xc) = 0;
@@ -96,7 +97,7 @@ void ssel_pause_dialogDisp(u32 index, s32 unused, u8 value) {
     MI_CpuFill(pauseDialogBuffer, 0, 0x800);
     sselDialogParams.pauseCharInfo = 0x1091;
     sselDialogParams.dialogBuffer = pauseDialogBuffer;
-    sselDialogParams.msgScrnPause = (u8 *)KnifeApp_getInstance() + 0x1bc;
+    sselDialogParams.msgScrnPause = &KnifeApp_getInstance()->screenTokenizer;
     sselDialogParams.pauseStyleFlags = 0x17;
     layoutBase = 0xe5f;
     sselDialogParams.unk_78 = 0;

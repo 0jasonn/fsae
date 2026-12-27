@@ -16,6 +16,7 @@
 #include "engine/local_player_index.h"
 #include "game/ranking.h"
 #include "global.h"
+#include "knife/app/knife_app.h"
 
 // Ranking commendation: make_hyosyo, ranking_hyosyo, ranking_exit, CalcRanking, ranking_getKey, ranking_noop.
 
@@ -158,7 +159,7 @@ void ranking_exit(void) {
     case 0:
         CgLoad(0x15);
         SetCgColor(0, 0);
-        *(u8 **)((u8 *)rankingStepTable + 0x64) = (u8 *)KnifeApp_getInstance() + 0x44;
+        *(u8 **)((u8 *)rankingStepTable + 0x64) = (u8 *)&KnifeApp_getInstance()->messageTokenizer;
         screen = msgScreen;
         MIi_CpuCopy32(rankingMsgScreenTemplate, screen, 0x38);
         saveResult = Save4Swords(localPlayerIndex);

@@ -14,6 +14,7 @@
 #include "ui/stagesel_common.h"
 #include "knife/comm/commframe_sync.h"
 #include "knife/comm/commupdatejoy.h"
+#include "knife/app/knife_app.h"
 
 // Stage select exit: stagesel_save_tutorial_update, stagesel_exit.
 
@@ -57,8 +58,8 @@ void stagesel_exit(void) {
         ZeldaFadeFinish();
         *(u16 *)0x05000000 = zero;
         mainPaletteBuffer[0] = zero;
-        gameState.stageNo = sselDialogParams[((u8 *)KnifeApp_getInstance())[0xcb0]];
-        if (((u8 *)KnifeApp_getInstance())[0xcb0] == 0) {
+        gameState.stageNo = sselDialogParams[KnifeApp_getInstance()->stageCursor];
+        if (KnifeApp_getInstance()->stageCursor == 0) {
             zero = 1;
         }
         gameState.active = zero;

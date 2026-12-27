@@ -5,6 +5,7 @@
 #include "global.h"
 #include "knife/app/knife_manual.h"
 #include "knife/app/knife_power.h"
+#include "knife/app/knife_app.h"
 
 extern const char saveAllSpaceCheckPath[];
 extern const char saveDirectoryPath[];
@@ -29,7 +30,7 @@ s32 Knife_mediaWrite(void) {
             return result;
         }
         NAND_CreateDirectory(saveDirectoryPath);
-        result = NAND_SaveFile(saveAllWritePath, (u8 *)KnifeApp_getInstance() + 0x4b0, 0x800);
+        result = NAND_SaveFile(saveAllWritePath, KnifeApp_getInstance()->saveBuffer, 0x800);
         if (result != 0) {
             switch (result) {
             case 0xa:
@@ -47,7 +48,7 @@ s32 Knife_mediaWrite(void) {
             manager->unlockSleep();
             return result;
         }
-        result = NAND_SaveFile(saveBackupWritePath, (u8 *)KnifeApp_getInstance() + 0x4b0, 0x800);
+        result = NAND_SaveFile(saveBackupWritePath, KnifeApp_getInstance()->saveBuffer, 0x800);
         if (result != 0) {
             switch (result) {
             case 0xa:

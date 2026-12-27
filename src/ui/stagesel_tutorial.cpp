@@ -2,6 +2,7 @@
 #include "engine/functions.h"
 #include "global.h"
 #include "ui/stagesel_common.h"
+#include "knife/app/knife_app.h"
 #undef sselObjTable
 
 // First bytes of the stage select data (sselObjTable), a small object of its own here: mwcc keeps byte stores to an
@@ -16,7 +17,7 @@ extern struct {
 // tutorial as done and saves. When the save fails the dialog 0xb is shown for 0x78 frames and the mark is taken back.
 int stagesel_save_tutorial(void) {
     int result = 0;
-    if (KnifeApp_isWirelessMode(KnifeApp_getInstance()) == 0 && ((u8 *)KnifeApp_getInstance())[0xcb0] == 0 &&
+    if (KnifeApp_isWirelessMode(KnifeApp_getInstance()) == 0 && KnifeApp_getInstance()->stageCursor == 0 &&
         (gameState.slots[0].flags & 0x100) == 0) {
         gameState.slots[0].flags |= 0x100;
         data_02134900 = 1;

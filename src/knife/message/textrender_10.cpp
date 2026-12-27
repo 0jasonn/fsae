@@ -1,6 +1,7 @@
 #include "engine/functions.h"
 #include "global.h"
 #include "knife/message/textrender.h"
+#include "knife/app/knife_app.h"
 
 // Functions in this file (original names from the debug build):
 //   TextRenderer::TextRenderer() (0x020a4f44), ~TextRenderer() (0x020a4f80, base, and 0x020a4fb4, deleting),
@@ -57,7 +58,7 @@ void *Knife_Message_TextRenderer_dtor_TextRenderer_0a4fb4(void *self) {
 
 // TextRenderer::initialize(unsigned long) (0x020a4ff0): allocates the pool (a multiple of 0x20 bytes) and sets up the tokenizer
 BOOL TextRenderer::initialize(u32 size) {
-    void *app;
+    KnifeApp *app;
 
     finalize();
     size &= ~0x1fu;

@@ -92,7 +92,7 @@ s32 set_bg_num_8_16(u8 *buf, s32 x, s32 y, s32 palette, u32 value, s32 size, int
 
     for (lead = 0; lead < digits; lead++) {
         // the hex text work pointer (subTaskWork) read through screenFlags
-        if ((*(u8 **)((u8 *)&screenFlags + 0x10c))[0x938 + lead] != 0x20) {
+        if (screenFlags.work->hexText[lead] != 0x20) {
             break;
         }
     }
@@ -109,7 +109,7 @@ s32 set_bg_num_8_16(u8 *buf, s32 x, s32 y, s32 palette, u32 value, s32 size, int
         while (i < digits) {
             topCell->palette = palette;
             bottomCell->palette = palette;
-            topCell->character = subtask_char_tile_num((subTaskWork + 0x938)[size - (i + 1)]);
+            topCell->character = subtask_char_tile_num(subTaskWork->hexText[size - (i + 1)]);
             bottomCell->character = topCell->character + 0x20;
             topCell--;
             bottomCell--;
@@ -137,7 +137,7 @@ s32 set_bg_num_8_8(u8 *buf, s32 x, s32 y, s32 palette, u32 value, s32 size, int 
 
     for (lead = 0; lead < digits; lead++) {
         // the hex text work pointer (subTaskWork) read through screenFlags
-        if ((*(u8 **)((u8 *)&screenFlags + 0x10c))[0x938 + lead] != 0x20) {
+        if (screenFlags.work->hexText[lead] != 0x20) {
             break;
         }
     }
@@ -150,11 +150,11 @@ s32 set_bg_num_8_8(u8 *buf, s32 x, s32 y, s32 palette, u32 value, s32 size, int 
     i = 0;
     if (digits > 0) {
         if (i < digits) {
-            u8 **work = &subTaskWork;
+            SubtaskStatusWork **work = &subTaskWork;
 
             do {
                 topCell->palette = palette;
-                topCell->character = subtask_char_tile_num_alt((*work + 0x938)[size - (i + 1)]);
+                topCell->character = subtask_char_tile_num_alt((*work)->hexText[size - (i + 1)]);
                 topCell--;
                 i++;
             } while (i < digits);

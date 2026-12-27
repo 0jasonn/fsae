@@ -5,6 +5,7 @@
 #include "game/eff.h"
 #include "knife/subtask/subtask_title_api.h"
 #include "engine/screen_globals.h"
+#include "knife/app/knife_app.h"
 
 
 // subtask title and push start functions, 0x0209c6c0 to 0x0209c88c.
@@ -27,16 +28,16 @@ void subTask_nop(void) {
 
 // subTask_title_init() (0x0209c6f4)
 void subTask_title_init(void) {
-    u8 *app;
+    KnifeApp *app;
 
     screenResources.titleTimer = 0;
     subTask_init_vram(0);
     subTask_init_bg3(12, 13, 14);
     subTask_setupBuffer(0);
     Knife_Message_setPendingPtr(0);
-    app = (u8 *)KnifeApp_getInstance();
-    *(s32 *)(app + 0x10) = 0;
-    *(s32 *)(app + 0x14) = 0;
+    app = KnifeApp_getInstance();
+    app->wirelessIcon.x = 0;
+    app->wirelessIcon.charNo = 0;
     *(volatile u32 *)0x04001000 = (*(volatile u32 *)0x04001000 & ~0x1f00) | 0x1800;
     eff_cut_in_init();
 }
@@ -62,7 +63,7 @@ void subTask_title(void) {
 // subTask_push_start_init() (0x0209c79c)
 void subTask_push_start_init(void) {
     u8 *work;
-    u8 *app;
+    KnifeApp *app;
 
     work = (u8 *)screenFlags.work;
     *(s32 *)(work + 0x51c) = 0;
@@ -74,9 +75,9 @@ void subTask_push_start_init(void) {
     subTask_init_obj_lang(1, 0x2000);
     subTask_setupBuffer(0);
     Knife_Message_setPendingPtr(0x100);
-    app = (u8 *)KnifeApp_getInstance();
-    *(s32 *)(app + 0x10) = 0;
-    *(s32 *)(app + 0x14) = 0;
+    app = KnifeApp_getInstance();
+    app->wirelessIcon.x = 0;
+    app->wirelessIcon.charNo = 0;
     *(volatile u32 *)0x04001000 = *(volatile u32 *)0x04001000 & ~0x1f00;
     eff_fade_in_init(0x888);
 }

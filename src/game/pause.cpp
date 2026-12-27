@@ -14,6 +14,7 @@
 #include "engine/palette_buff.h"
 #include "game/keyread.h"
 #include "engine/task_state.h"
+#include "knife/app/knife_app.h"
 
 // Pause: pause_req, pause_req_wait, pause_dialogDisp, pause_dialogUpdate, pause_start, pause_wait.
 
@@ -63,7 +64,7 @@ void pause_dialogDisp(u32 index, s32 unused, u8 value) {
     MI_CpuFill(pauseDialogBuffer, 0, 0x800);
     *(u16 *)((u8 *)&pauseHandlerTable + 0x30) = 0x3090;
     *(u8 **)((u8 *)&pauseHandlerTable + 0x20) = pauseDialogBuffer;
-    *(u8 **)((u8 *)&pauseHandlerTable + 0x54) = (u8 *)KnifeApp_getInstance() + 0x1bc;
+    *(u8 **)((u8 *)&pauseHandlerTable + 0x54) = (u8 *)&KnifeApp_getInstance()->screenTokenizer;
     *((u8 *)&pauseHandlerTable + 0x32) = 0x17;
     *(u32 *)((u8 *)&pauseHandlerTable + 0x2c) = 0;
     Knife_Message_selectionDialog_initWithMsgScrn(pauseDialogWindow, pauseDialogRect);

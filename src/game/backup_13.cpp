@@ -3,6 +3,7 @@
 #include "global.h"
 #include "game/savemedia.h"
 #include "game/backup.h"
+#include "knife/app/knife_app.h"
 
 // Save media unit 13 (module backup). Address -> name:
 //   0x02056c7c Knife_readSaveFile (provisional, was Knife_readSaveFile)
@@ -39,7 +40,7 @@ s32 ReadSaveBufferDword(u16 index, u16 *data) {
     u32 i;
 
     for (i = 0; i < 4; i++) {
-        data[i] = ((u16 *)((u8 *)KnifeApp_getInstance() + 0x4b0 + base * 2))[i];
+        data[i] = (&KnifeApp_getInstance()->saveBuffer[base])[i];
     }
     return 0;
 }
@@ -47,23 +48,23 @@ s32 ReadSaveBufferDword(u16 index, u16 *data) {
 // Checks the four halfwords at index and returns 1 on the first mismatch.
 s32 VerifySaveBufferDword(u16 index, u16 *data) {
     u32 wordIndex;
-    const u8 *appBase;
+    const KnifeApp *appBase;
 
-    appBase = (const u8 *)KnifeApp_getInstance();
+    appBase = (const KnifeApp *)KnifeApp_getInstance();
     wordIndex = (u32)index << 2;
-    if (data[0] != *(const u16 *)(appBase + wordIndex * 2 + 0x400 + 0xb0)) {
+    if (data[0] != appBase->saveBuffer[wordIndex]) {
         goto mismatch;
     }
-    appBase = (const u8 *)KnifeApp_getInstance();
-    if (data[1] != *(const u16 *)(appBase + (wordIndex + 1) * 2 + 0x400 + 0xb0)) {
+    appBase = (const KnifeApp *)KnifeApp_getInstance();
+    if (data[1] != *(const u16 *)((u8 *)appBase->saveBuffer + (wordIndex + 1) * 2)) {
         goto mismatch;
     }
-    appBase = (const u8 *)KnifeApp_getInstance();
-    if (data[2] != *(const u16 *)(appBase + (wordIndex + 2) * 2 + 0x400 + 0xb0)) {
+    appBase = (const KnifeApp *)KnifeApp_getInstance();
+    if (data[2] != *(const u16 *)((u8 *)appBase->saveBuffer + (wordIndex + 2) * 2)) {
         goto mismatch;
     }
-    appBase = (const u8 *)KnifeApp_getInstance();
-    if (data[3] == *(const u16 *)(appBase + (wordIndex + 3) * 2 + 0x400 + 0xb0)) {
+    appBase = (const KnifeApp *)KnifeApp_getInstance();
+    if (data[3] == *(const u16 *)((u8 *)appBase->saveBuffer + (wordIndex + 3) * 2)) {
         return 0;
     }
 mismatch:
@@ -81,7 +82,7 @@ void ProgramSaveBufferDwordEx(u16 index, u16 *data) {
     u32 i;
 
     for (i = 0; i < 4; i++) {
-        *(u16 *)((u8 *)KnifeApp_getInstance() + 0x4b0 + base * 2 + i * 2) = data[i];
+        *(u16 *)((u8 *)KnifeApp_getInstance()->saveBuffer + base * 2 + i * 2) = data[i];
     }
 }
 

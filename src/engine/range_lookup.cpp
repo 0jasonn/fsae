@@ -27,7 +27,7 @@ void RangeLookup_Resolve(u32 key, RangeLookup *out) {
         return;
     }
     if (entry->lenFlags & 1) {
-        out->data = (u8 *)entry + 8;
+        out->data = (u8 *)&entry->data;
     } else {
         out->data = entry->data;
     }
