@@ -107,15 +107,15 @@ void OpeningTaskPrepareFinalize(void);
 // Received parameter of a player (nibble of the 0x474 word of the wireless block)
 extern "C" s32 getReciveParam(s32 index);
 extern "C" {
-void lobby_freeBlock(void *heap, void *block);
+void Page_freeBlock(void *heap, void *block);
 // Latches the received lobby bits (playerIndex is not used)
 void lobby_latchRecvBits(s32 playerIndex, u8 *out);
 void Page_release(void *obj, void *heap);
-void lobby_releaseObj(void *holder, void *obj);
+void Page_releasePane(void *holder, void *obj);
 s32 lobby_selection_dialogUpdate(void);
 void lobby_setRecvParam(s32 index, s32 flag, s32 value);
-void lobby_callWithZeroPos(NTPGLayout *self, void *arg);
-void lobby_stepAndCall(NTPGLayout *self, void *arg);
+void Page_setPaneOffsets(NTPGLayout *self, void *arg);
+void Page_draw(NTPGLayout *self, void *arg);
 s32 lobby_updateNone(void);
 void subTask_lobby_init(void); // 0x020b1378
 void subTask_lobby_end(void);

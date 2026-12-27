@@ -6,7 +6,7 @@
 // per row), connects its layout drawer to the text source and clears it. The non-const tilePos decides the load order.
 TclCanvas *TclCanvas_initObj(TclCanvas *self, s32 second, s16 *tilePos, const s16 *tileSize, TclTextSource *source, s16 spacing) {
     u8 *charBase = second ? (u8 *)0x6600000 : (u8 *)0x6400000;
-    Record_InitShape((u8 *)self, (u32)(charBase + tilePos[1] * 0x400 + tilePos[0] * 0x20), tileSize[0], tileSize[1], 4);
+    NNS_G2dCharCanvasInitForOBJ1D((u8 *)self, (u32)(charBase + tilePos[1] * 0x400 + tilePos[0] * 0x20), tileSize[0], tileSize[1], 4);
     self->drawer.renderer = self;
     self->drawer.source = source;
     self->drawer.lineSpacing = 0;

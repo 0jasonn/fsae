@@ -20,5 +20,5 @@ void ResPlayerPool_delete(void *holder, void *block) {
         return;
     }
     ResPlayerPool_release(block, holder);
-    Heap_VirtualFree(*(void **)holder, block);
+    NNS_FndFreeToAllocator(*(void **)holder, block);
 }

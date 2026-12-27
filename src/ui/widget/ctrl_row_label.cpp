@@ -26,9 +26,9 @@ void PageHeaderPanel_setText(void *obj, s32 textPtr, s32 number) {
     TclCanvas_initObj(&canvas, 1, tilePos, tileSize, ((CtrlSourcePool *)self->textSources)->source, 0);
     if (number != 0xffff) {
         Wstr_Snprintf(digits, 10, ctrlRowNumberFormat, number + 1);
-        TclText_DrawBlockAligned(&canvas.drawer, 0, 0, 0x12, 0x10, 1, 0x480, digits, StepOf(&canvas));
+        TextCanvas_DrawTextRect(&canvas.drawer, 0, 0, 0x12, 0x10, 1, 0x480, digits, StepOf(&canvas));
         x = 0x16;
     }
     text = self->text;
-    TclText_DrawBlock(&canvas.drawer, x, 8, 1, 0x20a, text, StepOf(&canvas));
+    TextCanvas_DrawText(&canvas.drawer, x, 8, 1, 0x20a, text, StepOf(&canvas));
 }

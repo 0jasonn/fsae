@@ -19,7 +19,7 @@ extern const u16 staffRoll_endText[];
 #include "engine/screen_globals.h"
 extern const u16 staffRoll_paletteSetting[];
 extern const u16 staffRoll_initialText[];
-extern s32 OamRing_dmaNo;
+extern s32 GXi_DmaId;
 
 extern "C" {
 void Knife_Message_setPendingPtr(u32 a);

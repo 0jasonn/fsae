@@ -9,7 +9,7 @@
 // otherwise returns the object initialised in place.
 
 void *ManualTocPanel_create(void *holder) {
-    void *obj = Heap_VirtualAlloc(*(void **)holder, 0xb0);
+    void *obj = NNS_FndAllocFromAllocator(*(void **)holder, 0xb0);
     if (obj == NULL) {
         goto null;
     }
@@ -22,7 +22,7 @@ null:
 }
 
 void *Page_create(void *holder) {
-    void *obj = Heap_VirtualAlloc(*(void **)holder, 0x20);
+    void *obj = NNS_FndAllocFromAllocator(*(void **)holder, 0x20);
     if (obj == NULL) {
         goto null;
     }
@@ -35,7 +35,7 @@ null:
 }
 
 void *ScrollIndicator_create(void *holder) {
-    void *obj = Heap_VirtualAlloc(*(void **)holder, 0x24);
+    void *obj = NNS_FndAllocFromAllocator(*(void **)holder, 0x24);
     if (obj == NULL) {
         goto null;
     }
@@ -48,7 +48,7 @@ null:
 }
 
 void *PageHeaderPanel_create(void *holder) {
-    void *obj = Heap_VirtualAlloc(*(void **)holder, 0x24);
+    void *obj = NNS_FndAllocFromAllocator(*(void **)holder, 0x24);
     if (obj == NULL) {
         goto null;
     }
@@ -61,7 +61,7 @@ null:
 }
 
 void *ResPlayerPool_create(void *holder) {
-    void *obj = Heap_VirtualAlloc(*(void **)holder, 0x3034);
+    void *obj = NNS_FndAllocFromAllocator(*(void **)holder, 0x3034);
     if (obj == NULL) {
         goto null;
     }

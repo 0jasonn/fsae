@@ -17,6 +17,6 @@ extern "C" void Knife_Message_TextRender_drawText(KnifeTextRender *self, const c
     case 3: case 4: step.dx = -1; break;
     case 5: case 6: step.dy = -1; break;
     }
-    TclText_DrawBlock(drawer, 0, 0, 1, 0x209, buf, step);
+    TextCanvas_DrawText(drawer, 0, 0, 1, 0x209, buf, step);
 }
 

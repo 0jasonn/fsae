@@ -61,7 +61,7 @@ void subTask_wall_paper_init(void) {
         sprite->baseChar = i;
         sprite->animStep = 0x1000;
         sprite->anim = subTask_GetNewCellAnimation((s32 *)&sprite->cellAnimIndex);
-        ResPlayer_Start(sprite->anim, NNS_G2dGetAnimSequenceByIdx(cellInfo->animBank, sprite->baseChar),
+        NNS_G2dInitCellAnimation(sprite->anim, NNS_G2dGetAnimSequenceByIdx(cellInfo->animBank, sprite->baseChar),
                         cellInfo->cellBank);
     }
 

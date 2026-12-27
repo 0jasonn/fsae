@@ -6,15 +6,15 @@
 
 extern "C" {
 void *SndBank_AcquireWaveArc(s32 index, void *record, s32 flag);
-u32 SndTable_GetWord14(s32 index);
+u32 NNS_SndArcGetFileAddress(s32 index);
 }
 
 // Resolve the state entry, acquire a wave or wave archive when requested, and optionally return the resolved table word.
-s32 SndState_AcquireWaveArc(s32 index, u32 flags, void *record, s32 flag, void **out) {
+s32 NNSi_SndArcLoadWaveArc(s32 index, u32 flags, void *record, s32 flag, void **out) {
     SndStateAcquireDescriptor *descriptor;
     void *result;
 
-    descriptor = (SndStateAcquireDescriptor *)SndState_LookupAt14(index);
+    descriptor = (SndStateAcquireDescriptor *)NNS_SndArcGetWaveArcInfo(index);
     if (descriptor == 0) {
         return 5;
     }
@@ -28,7 +28,7 @@ s32 SndState_AcquireWaveArc(s32 index, u32 flags, void *record, s32 flag, void *
             return 9;
         }
     } else {
-        result = (void *)SndTable_GetWord14((s32)descriptor->index);
+        result = (void *)NNS_SndArcGetFileAddress((s32)descriptor->index);
     }
     if (out != 0) {
         *out = result;

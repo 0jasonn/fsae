@@ -5,19 +5,19 @@
 #include "sdk/snd/snd_command.h"
 
 extern "C" {
-void *SndHeap_ReserveLinear(void *heap, s32 size, s32 align);
+void *NNS_FndAllocFromFrmHeapEx(void *heap, s32 size, s32 align);
 }
 
-// SndList_Reset: resets the count of a list (it is SndList_Init with a count of zero).
-void SndList_Reset(void *list) {
-    SndList_Init((SndList *)list, 0);
+// SndRecord_InitSection: resets the count of a list (it is NNS_FndInitList with a count of zero).
+void SndRecord_InitSection(void *list) {
+    NNS_FndInitList((SndList *)list, 0);
 }
 
 // SndRecord_Create: sets the heap of a record, resets its list to 12 entries and allocates the first entry. Returns 1
 // when the entry could be allocated.
 extern "C" s32 SndRecord_Create(SndRecord *record, void *heap);
 s32 SndRecord_Create(SndRecord *record, void *heap) {
-    SndList_Init((SndList *)record->list, 0xc);
+    NNS_FndInitList((SndList *)record->list, 0xc);
     record->heap = heap;
     return SndRecord_Alloc(record) != 0;
 }
@@ -27,12 +27,12 @@ s32 SndRecord_Create(SndRecord *record, void *heap) {
 s32 SndRecord_Alloc(SndRecord *record) {
     void *entry;
 
-    entry = SndHeap_ReserveLinear(record->heap, 0x14, 4);
+    entry = NNS_FndAllocFromFrmHeapEx(record->heap, 0x14, 4);
     if (entry == 0) {
         return 0;
     }
-    SndList_Reset(entry);
-    SndList_Append((SndList *)record->list, (u8 *)entry);
+    SndRecord_InitSection(entry);
+    NNS_FndAppendListObject((SndList *)record->list, (u8 *)entry);
     return 1;
 }
 

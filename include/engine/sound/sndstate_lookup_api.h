@@ -6,11 +6,11 @@
 #include "engine/entity.h"
 
 extern "C" {
-u8 *SndState_LookupAt08(s32 index);
-u8 *SndState_LookupAt0c(s32 index);
-u8 *SndState_LookupAt10(s32 index);
-u8 *SndState_LookupAt14(s32 index);
-u8 *SndState_LookupAt18(s32 index);
+u8 *NNS_SndArcGetSeqInfo(s32 index);
+u8 *NNS_SndArcGetSeqArcInfo(s32 index);
+u8 *NNS_SndArcGetBankInfo(s32 index);
+u8 *NNS_SndArcGetWaveArcInfo(s32 index);
+u8 *NNS_SndArcGetPlayerInfo(s32 index);
 }
 
 #endif

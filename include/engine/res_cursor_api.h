@@ -13,7 +13,7 @@ s32 ResCursor_SeekAndReset(ResAnimCursor *cursor, u32 index);
 s32 ResCursor_InitRange(ResAnimCursor *cursor);
 s32 ResCursor_SetTableAndInit(ResAnimCursor *cursor, ResAnimSequence *sequence);
 s32 ResCursor_Tick(ResAnimCursor *cursor, s32 frames);
-void ResPlayer_Init(ResAnimCursor *cursor);
+void ResCursor_Init(ResAnimCursor *cursor);
 u32 ResRef_GetWord(ResAnimCursor *cursor);
 void VramObj_Copy16(const void *src, u32 dst, u32 size);
 void VramObj_Copy16Offset(const void *src, u32 dst, u32 size);

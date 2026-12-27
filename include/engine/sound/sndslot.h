@@ -4,7 +4,7 @@
 #include "engine/entity.h"
 
 extern "C" {
-void SndSlot_ReleaseFirst(void *obj, s32 value);
+void NNS_SndPlayerStopSeq(void *obj, s32 value);
 }
 
 #endif

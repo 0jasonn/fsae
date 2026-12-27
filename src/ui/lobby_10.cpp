@@ -7,11 +7,11 @@
 #include "ui/widget/ntpg_layout.h"
 
 // Functions in this file (provisional names):
-//   lobby_callWithZeroPos (0x020b5214), lobby_stepAndCall (0x020b523c), lobby_fillTileRows (0x020b5264)
+//   Page_setPaneOffsets (0x020b5214), Page_draw (0x020b523c), Page_fillBackground (0x020b5264)
 
-// lobby_callWithZeroPos(self, arg) (0x020b5214, provisional name): when the pane tree of self exists, calls
+// Page_setPaneOffsets(self, arg) (0x020b5214, provisional name): when the pane tree of self exists, calls
 // Pane_setOffsetTree with it, arg and a zero position (two halfwords)
-void lobby_callWithZeroPos(NTPGLayout *self, void *arg) {
+void Page_setPaneOffsets(NTPGLayout *self, void *arg) {
     s16 pos[2];
 
     if (self->root == NULL) {
@@ -22,19 +22,19 @@ void lobby_callWithZeroPos(NTPGLayout *self, void *arg) {
     Pane_setOffsetTree(self->root, arg, pos);
 }
 
-// lobby_stepAndCall(self, arg) (0x020b523c, provisional name): calls lobby_fillTileRows and then Pane_visitTree with the pane
+// Page_draw(self, arg) (0x020b523c, provisional name): calls Page_fillBackground and then Pane_visitTree with the pane
 // tree of self when it exists
-void lobby_stepAndCall(NTPGLayout *self, void *arg) {
-    lobby_fillTileRows(self, arg);
+void Page_draw(NTPGLayout *self, void *arg) {
+    Page_fillBackground(self, arg);
     if (self->root == NULL) {
         return;
     }
     Pane_visitTree(self->root, arg);
 }
 
-// lobby_fillTileRows(self, buffer) (0x020b5264, provisional name): fills the rows of the buffer above the lower edge of
+// Page_fillBackground(self, buffer) (0x020b5264, provisional name): fills the rows of the buffer above the lower edge of
 // self with its tile
-void lobby_fillTileRows(void *self, const void *arg) {
+void Page_fillBackground(void *self, const void *arg) {
     const TileBuffer *buffer;
     s16 y;
     u16 *row;

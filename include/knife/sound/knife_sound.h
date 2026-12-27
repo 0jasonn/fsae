@@ -61,21 +61,21 @@ void Knife_Sound_Handle_update(void *handle);                               // K
 void Knife_Sound_Handle_pause(void *handle, s32 pause);                     // Knife_Sound_Handle_pause
 void Knife_Sound_Handle_Handle(void *handle);                               // Knife_Sound_Handle_Handle
 void knifeSoundNop3(void *handle);                                                // base dtor of Handle
-void *SndHeap_CreateRecord(void *base, u32 size);
+void *NNS_SndHeapCreate(void *base, u32 size);
 void Knife_Sound_Archive_ctor(void *self);                                              // base ctor, sets the base vtable
 void knifeSoundNop1(void *self);                                              // base dtor, empty
 KnifeSoundSequenceHandle *Knife_Sound_SequenceHandle_dtor_SequenceHandle_08c45c(KnifeSoundSequenceHandle *self); // Knife_Sound_SequenceHandle_dtor_SequenceHandle_08c45c
-void SndVoiceRef_SetTempo(void *player);
-void Menu_SetRefByte41(void *player);
-void SndSlot_ResetFirst(void *player);
+void NNS_SndPlayerSetTempoRatio(void *player);
+void NNS_SndPlayerSetVolume(void *player);
+void NNS_SndPlayerPause(void *player);
 extern char Knife_Sound_MemoryArchive_vtable[]; // MemoryArchive vtable
 extern char Knife_Sound_SequenceHandle_vtable[]; // SequenceHandle vtable
 s32 Knife_Sound_WaveHandle_isValid(void *handle);                           // Knife_Sound_WaveHandle_isValid
 void Knife_Sound_WaveHandle_finalize(void *handle);                          // Knife_Sound_WaveHandle_finalize
 void *Knife_Sound_WaveHandle_dtor_WaveHandle_0904e0(void *handle);           // Knife_Sound_WaveHandle_dtor_WaveHandle_0904e0
 void Knife_Sound_WaveHandle_setFlagByte(void *handle, s32 flag);            // Knife_Sound_WaveHandle_setFlagByte
-void SndSys_Init(void);
-void SndSys_Shutdown(void);
+void NNS_SndInit(void);
+void NNS_SndMain(void);
 s32 SndSys_SwapDriverBuffer(void);
 void SndSys_ReadChannelInfoCurrent(s32 index, void *entry);
 }

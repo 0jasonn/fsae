@@ -5,56 +5,56 @@
 #include "engine/sound/sndheap_exp.h"
 
 extern "C" {
-void *SndHeap_Allocate(u32 *heap, u32 size, s32 flag);
-void SndHeap_Free(u32 *heap, u8 *block);
-void *SndHeap_ReserveLinear(u32 heap, u32 size, u32 flag);
-void *SndHeapPool_Alloc(u32 heap, u32 size);
-void *SndHeapPool_Push(u32 heap);
+void *NNS_FndAllocFromExpHeapEx(u32 *heap, u32 size, s32 flag);
+void NNS_FndFreeToExpHeap(u32 *heap, u8 *block);
+void *NNS_FndAllocFromFrmHeapEx(u32 heap, u32 size, u32 flag);
+void *NNS_FndAllocFromUnitHeap(u32 heap, u32 size);
+void *NNS_FndFreeToUnitHeap(u32 heap);
 }
 
 // The owner keeps the heap at +4 and an allocation flag at +8 (for the OS heap calls: the heap id at +4 and the arena
 // at +8) (the owner itself is passed in r0).
 // Allocates from the owner's heap with its flag.
-void *SndHeapOwner_Allocate(u32 *owner, u32 size) {
-    return SndHeap_Allocate((u32 *)owner[1], size, owner[2]);
+void *Allocator_AllocForExpHeap(u32 *owner, u32 size) {
+    return NNS_FndAllocFromExpHeapEx((u32 *)owner[1], size, owner[2]);
 }
 
 // Frees a block of the owner's heap.
-void SndHeapOwner_Free(u32 *owner, u8 *block) {
-    SndHeap_Free((u32 *)owner[1], block);
+void Allocator_FreeForExpHeap(u32 *owner, u8 *block) {
+    NNS_FndFreeToExpHeap((u32 *)owner[1], block);
 }
 
-// Reserves size bytes at the owner's heap with its flag (through SndHeap_ReserveLinear).
-void *SndHeapOwner_Reserve(u32 *owner, u32 size) {
-    return SndHeap_ReserveLinear(owner[1], size, owner[2]);
+// Reserves size bytes at the owner's heap with its flag (through NNS_FndAllocFromFrmHeapEx).
+void *Allocator_AllocForFrmHeap(u32 *owner, u32 size) {
+    return NNS_FndAllocFromFrmHeapEx(owner[1], size, owner[2]);
 }
 
 // Empty hook (no work).
-void SndHeapOwner_NoOp(void) {
+void Allocator_FreeForFrmHeap(void) {
 }
 
-// Reserves size bytes when the heap at the owner has room for them (through SndHeapPool_Alloc), otherwise returns 0.
-void *SndHeapOwner_TryReserve(u32 *owner, u32 size) {
+// Reserves size bytes when the heap at the owner has room for them (through NNS_FndAllocFromUnitHeap), otherwise returns 0.
+void *Allocator_AllocForUnitHeap(u32 *owner, u32 size) {
     u32 *heap;
 
     heap = (u32 *)owner[1];
-    if (size > ((SndHeapPool *)heap)->blockSize) {
+    if (size > ((UnitHeap *)heap)->blockSize) {
         return 0;
     }
-    return SndHeapPool_Alloc((u32)heap, size);
+    return NNS_FndAllocFromUnitHeap((u32)heap, size);
 }
 
-// Resets the owner's heap (through SndHeapPool_Push).
-void *SndHeapOwner_Reset(u32 *owner) {
-    return SndHeapPool_Push(owner[1]);
+// Resets the owner's heap (through NNS_FndFreeToUnitHeap).
+void *Allocator_FreeForUnitHeap(u32 *owner) {
+    return NNS_FndFreeToUnitHeap(owner[1]);
 }
 
 // Allocates from the operating system heap of the owner (OS_AllocFromHeap).
-void *SndHeapOwner_AllocFromHeap(u32 *owner, u32 size) {
+void *Allocator_AllocForSDKHeap(u32 *owner, u32 size) {
     return OS_AllocFromHeap(owner[2], owner[1], size);
 }
 
 // Returns a block to the operating system heap of the owner (OS_FreeToHeap).
-void SndHeapOwner_FreeToHeap(u32 *owner, u32 block) {
+void Allocator_FreeForSDKHeap(u32 *owner, u32 block) {
     OS_FreeToHeap(owner[2], owner[1], (void *)block);
 }

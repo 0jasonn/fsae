@@ -21,5 +21,5 @@ void ScrollIndicator_delete(void *holder, void *block) {
         return;
     }
     ((CtrlVirtualBlockB *)block)->destroy(holder);
-    Heap_VirtualFree(*(void **)holder, block);
+    NNS_FndFreeToAllocator(*(void **)holder, block);
 }

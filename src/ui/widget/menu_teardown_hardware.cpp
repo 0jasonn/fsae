@@ -14,7 +14,7 @@ extern "C" void Menu_teardownHardware(MenuWork *menu) {
     TP_RequestAutoSamplingStopAsync();
     TP_WaitBusy(dma);
     TP_CheckError(dma);
-    SndSys_StopAll();
+    NNS_SndStopSoundAll();
     GX_DispOff();
     *(volatile u32 *)0x04001000 &= ~0x00010000;
     if (menu->sub.isDmaSet != 0) {

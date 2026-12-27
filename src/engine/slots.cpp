@@ -3,9 +3,9 @@
 #include "engine/nns_g2d.h"
 #include "engine/oam_ring.h"
 
-// Cursor_GetSpan (Cursor_GetSpan, provisional name): the number of OBJ slots of the OAM ring that are still free.
-extern "C" u16 Cursor_GetSpan(u8 *self);
-u16 Cursor_GetSpan(u8 *self) {
+// OamRing_GetFreeCount (OamRing_GetFreeCount, provisional name): the number of OBJ slots of the OAM ring that are still free.
+extern "C" u16 OamRing_GetFreeCount(u8 *self);
+u16 OamRing_GetFreeCount(u8 *self) {
     OamRing *ring = (OamRing *)self;
     u16 last;
     u16 count;

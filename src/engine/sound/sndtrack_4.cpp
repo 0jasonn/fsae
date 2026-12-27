@@ -11,9 +11,9 @@ void SndTrack_Stop(SndTrack *track) {
     }
     SndTrack_ReleaseCounted(track);
     ((void (*)(SndTrack *))track->stopCallback)(track);
-    SndList_MoveMatching(&sndTrackCommandList, (s32)track);
+    SndTrack_RemoveCommands(&sndTrackCommandList, (s32)track);
     if (sndTrackThreadState[1] != 0) {
-        SndList_MoveMatching((SndList *)(sndTrackThreadState[1] + 0x10e0), (s32)track);
+        SndTrack_RemoveCommands((SndList *)(sndTrackThreadState[1] + 0x10e0), (s32)track);
     }
     SndTrack_Reset(track);
 }

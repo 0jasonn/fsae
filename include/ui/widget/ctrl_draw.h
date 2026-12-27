@@ -7,7 +7,7 @@
 #include "ui/widget/ctrl_scroll.h"
 
 // Text canvas that the table of contents rows draw into: the canvas and its operations table
-// are initialized by Record_InitShape; the drawer's renderer points to the canvas.
+// are initialized by NNS_G2dCharCanvasInitForOBJ1D; the drawer's renderer points to the canvas.
 typedef struct TclCanvas {
     /* 00 */ NNSG2dCharCanvas canvas;
     /* 18 */ TclLayoutDrawer drawer;

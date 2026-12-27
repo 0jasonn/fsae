@@ -67,7 +67,7 @@ void Menu_UpdateView(MenuWork *menu, s32 flag) {
 void Menu_GetRect(s16 *rect, const NTPGLayout *layout) {
     s16 tmp[4];
 
-    lobby_copyBounds(tmp, layout);
+    Page_getBounds(tmp, layout);
     rect[0] = tmp[0];
     rect[1] = tmp[1];
     rect[2] = tmp[2];

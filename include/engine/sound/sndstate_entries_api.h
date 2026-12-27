@@ -6,7 +6,7 @@
 #include "engine/entity.h"
 
 extern "C" {
-s32 SndState_RunEntries(u32 id, u32 a1);
+s32 NNSi_SndArcLoadGroup(u32 id, u32 a1);
 }
 
 #endif

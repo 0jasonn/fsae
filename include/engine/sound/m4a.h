@@ -28,8 +28,8 @@ KnifeSoundWaveHandle *Knife_Sound_System_getWaveHandle(s32 index);
 void *Knife_Sound_System_findHandle(u32 id);
 void knifeSoundSetWordReturnOne(void *manager, void *archive, s32 a, s32 b);
 void *Knife_Sound_ArchivePlayer_startSequenceArchive(void *self, s32 a, s32 b, s32 c, s32 d, s32 e);
-void SndTable_SetWord4(s32 index, u16 value);
-s32 Menu_GetSlotWord(s32 a);
+void NNS_SndPlayerSetAllocatableChannel(s32 index, u16 value);
+s32 NNS_SndPlayerCountPlayingSeqByPlayerNo(s32 a);
 void SndVoicePool_SetPaused(s32 a, s32 b);
 BOOL m4aLoadingCheck(s32 group);
 void m4aSongNumStart(u16 songNum);
@@ -42,7 +42,7 @@ void m4aSongNumSetParam(u16 songNum, u16 unused, s32 param);
 void m4aMPlayAllStop(void);
 void m4aEnterManual(void);
 void Knife_Sound_System_pause(s32 pause);
-void SndTable_SetByte8(s32 a, s32 b);
+void NNS_SndPlayerSetPlayerVolume(s32 a, s32 b);
 void SndMaster_SetPan(s32 a);
 s32 GzFile_open(void *file, const char *path);
 u32 GzFile_getLength(void *file);
@@ -81,7 +81,7 @@ void pauseWavePlayer(s32 pause);
 }
 
 // C++ (mangled) functions called by the m4a code
-void Menu_SetMasterVolume(long volume);
+void NNS_SndSetMasterVolume(long volume);
 
 void m4aSoundMain(void); // 0x0208d004
 

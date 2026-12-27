@@ -16,7 +16,7 @@ extern "C" void OamRing_Clear(OamRing *ring) {
         u32 bytes = Used(ring);
         u8 *dst = OamRing_attrs(ring->bank) + ring->start * 8;
         DC_InvalidateRange(dst, bytes);
-        u32 dmaNo = (u32)OamRing_dmaNo;
+        u32 dmaNo = (u32)GXi_DmaId;
         if (dmaNo > 3) {
             dmaNo = (u32)-1;
         }

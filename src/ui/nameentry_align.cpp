@@ -22,11 +22,11 @@ void nameEntryUIView_alignCenter(void *self, s32 index, s32 width) {
     textId = nameEntryUIView_getTextFromIndex(self, index);
     target = (Knife::Message::RenderTarget *)Knife_Message_GetRenderTarget(index);
     font = KnifeApp_getFont(KnifeApp_getInstance());
-    range = TextBox_FindRange(font, textId);
+    range = NNS_G2dFontFindGlyphIndex(font, textId);
     if (range == 0xffff) {
         range = font->data->defaultGlyph;
     }
-    entry = TextBox_FindRangeEntry(font, range);
+    entry = NNS_G2dFontGetCharWidthsFromIndex(font, range);
     savedY = target->textStartY;
     target->textStartX = -entry->bearing + (width - entry->width) / 2;
     target->textStartY = savedY;

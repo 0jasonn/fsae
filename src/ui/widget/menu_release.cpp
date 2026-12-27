@@ -23,10 +23,10 @@ MenuWork *Menu_releaseBlocks(MenuWork *menu) {
     ResPlayerPool_delete(&holder, menu->subObjPool);
     ResPlayerPool_delete(&holder, menu->mainObjPool);
     if (menu->imageArchiveFile != NULL) {
-        Heap_VirtualFree(menu, menu->imageArchiveFile);
+        NNS_FndFreeToAllocator(menu, menu->imageArchiveFile);
     }
     if (menu->scriptArchiveFile != NULL) {
-        Heap_VirtualFree(menu, menu->scriptArchiveFile);
+        NNS_FndFreeToAllocator(menu, menu->scriptArchiveFile);
     }
     ResourceAccessor_baseDtor(&menu->sub.manualResources);
     ResourceAccessor_baseDtor(&menu->sub.commonResources);

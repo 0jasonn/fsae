@@ -6,7 +6,7 @@
 #include "engine/entity.h"
 
 extern "C" {
-void **lobby_allocPtrArray(void *owner, s32 count);
+void **Page_allocPtrArray(void *owner, s32 count);
 }
 
 #endif

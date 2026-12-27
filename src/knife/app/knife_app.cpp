@@ -163,7 +163,7 @@ void KnifeApp_loadFont(void *selfv) {
     if (buffer == NULL) {
         return;
     }
-    TextBox_SetDefaultHandler(&self->font, buffer);
+    NNS_G2dFontInitUTF16(&self->font, buffer);
 }
 
 // KnifeApp::getZeldaResource (0x0208ddcc): the data of a resource, without its size

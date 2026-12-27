@@ -19,13 +19,13 @@ void SndVoice_UpdateList(void) {
     s32 levelA;
 
     status = SND_GetPlayerStatus();
-    voice = (SndVoice *)LinkList_Next(&sndVoiceActiveList, 0);
+    voice = (SndVoice *)NNS_FndGetNextListObject(&sndVoiceActiveList, 0);
     if (voice == 0) {
         return;
     }
     minVolume = -0x8000;
     do {
-        next = (SndVoice *)LinkList_Next(&sndVoiceActiveList, (u8 *)voice);
+        next = (SndVoice *)NNS_FndGetNextListObject(&sndVoiceActiveList, (u8 *)voice);
         if (voice->finished == 0) {
             if (SND_IsFinishedCommandTag(voice->commandTag) != 0) {
                 voice->finished = 1;
@@ -71,10 +71,10 @@ SndVoice *SndVoicePool_Start(SndVoiceRef *ref, s32 pool, s32 priority) {
 
     player = &sndPlayerTable[pool];
     if (ref->voice != 0) {
-        Menu_ReleaseRef((void * volatile *)ref);
+        NNS_SndHandleReleaseSeq((void * volatile *)ref);
     }
     if (player->voiceList.count >= player->playableSeqCount) {
-        voice = (SndVoice *)LinkList_Next(&player->voiceList, 0);
+        voice = (SndVoice *)NNS_FndGetNextListObject(&player->voiceList, 0);
         if (voice == 0) {
             return 0;
         }

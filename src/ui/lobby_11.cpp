@@ -5,10 +5,10 @@
 #include "ui/widget/menu.h"
 
 // Functions in this file (provisional name):
-//   lobby_copyBounds (0x020b52f8)
+//   Page_getBounds (0x020b52f8)
 
-// lobby_copyBounds(dst, src) (0x020b52f8, provisional name): sets dst to (0, 0, width, height) of the page src
-void lobby_copyBounds(s16 *dst, const NTPGLayout *src) {
+// Page_getBounds(dst, src) (0x020b52f8, provisional name): sets dst to (0, 0, width, height) of the page src
+void Page_getBounds(s16 *dst, const NTPGLayout *src) {
     s16 w;
     s16 h;
 

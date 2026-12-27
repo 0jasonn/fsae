@@ -2,10 +2,10 @@
 #include "global.h"
 #include "engine/sound/sndlink.h"
 
-// LinkList_Remove: unlinks the node from the list (the first, last and neighbour links and the count) and clears its own
+// NNS_FndRemoveListObject: unlinks the node from the list (the first, last and neighbour links and the count) and clears its own
 // link words. Kept under its plain name because the sound entry code calls it by that name.
-extern "C" void LinkList_Remove(void *list, void *node);
-void LinkList_Remove(void *list, void *node) {
+extern "C" void NNS_FndRemoveListObject(void *list, void *node);
+void NNS_FndRemoveListObject(void *list, void *node) {
     SndList *owner;
     SndLink *link;
     u8 *prev;
@@ -30,16 +30,16 @@ void LinkList_Remove(void *list, void *node) {
     owner->count = owner->count - 1;
 }
 
-// LinkList_Next: the node after node, or the first node when node is null.
-u8 *LinkList_Next(SndList *list, u8 *node) {
+// NNS_FndGetNextListObject: the node after node, or the first node when node is null.
+u8 *NNS_FndGetNextListObject(SndList *list, u8 *node) {
     if (node == 0) {
         return list->first;
     }
     return ((SndLink *)(node + list->stride))->next;
 }
 
-// SndList_GetPrev: the node before node, or the last node when node is null.
-u8 *SndList_GetPrev(SndList *list, u8 *node) {
+// NNS_FndGetPrevListObject: the node before node, or the last node when node is null.
+u8 *NNS_FndGetPrevListObject(SndList *list, u8 *node) {
     if (node == 0) {
         return list->last;
     }

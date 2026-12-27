@@ -53,7 +53,7 @@ void subTask_radar_init(void) {
     drawRadarStatus(status);
     DC_FlushRange((u8 *)info->scrChunk->rawData, info->scrChunk->szByte);
     GXS_LoadBG2Scr((u8 *)info->scrChunk->rawData, 0, info->scrChunk->szByte);
-    MI_WaitDma(OamRing_dmaNo);
+    MI_WaitDma(GXi_DmaId);
     subTask_init_obj(-1, 0x28, -1, -1);
     subTask_init_obj_lang(4, 0);
     Knife_Message_setPendingPtr(8);

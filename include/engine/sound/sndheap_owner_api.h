@@ -6,14 +6,14 @@
 #include "engine/entity.h"
 
 extern "C" {
-void *SndHeapOwner_AllocFromHeap(u32 *owner, u32 size);
-void *SndHeapOwner_Allocate(u32 *owner, u32 size);
-void SndHeapOwner_Free(u32 *owner, u8 *block);
-void SndHeapOwner_FreeToHeap(u32 *owner, u32 block);
-void SndHeapOwner_NoOp(void);
-void *SndHeapOwner_Reserve(u32 *owner, u32 size);
-void *SndHeapOwner_Reset(u32 *owner);
-void *SndHeapOwner_TryReserve(u32 *owner, u32 size);
+void *Allocator_AllocForSDKHeap(u32 *owner, u32 size);
+void *Allocator_AllocForExpHeap(u32 *owner, u32 size);
+void Allocator_FreeForExpHeap(u32 *owner, u8 *block);
+void Allocator_FreeForSDKHeap(u32 *owner, u32 block);
+void Allocator_FreeForFrmHeap(void);
+void *Allocator_AllocForFrmHeap(u32 *owner, u32 size);
+void *Allocator_FreeForUnitHeap(u32 *owner);
+void *Allocator_AllocForUnitHeap(u32 *owner, u32 size);
 }
 
 #endif

@@ -3,13 +3,13 @@
 #include "engine/sound/sndrecord.h"
 
 extern "C" {
-void *SndHeap_InitLinear(void *base, u32 size, s32 flags);
-void Menu_ForwardC28b0(void *heap);
+void *NNS_FndCreateFrmHeapEx(void *base, u32 size, s32 flags);
+void NNS_FndDestroyFrmHeap(void *heap);
 }
 
-// SndHeap_CreateRecord: makes a record at the 4-byte aligned start of [base, base + size). Its heap is the rest of the range
+// NNS_SndHeapCreate: makes a record at the 4-byte aligned start of [base, base + size). Its heap is the rest of the range
 // after a 0x10-byte header. Returns the record, or 0 when the range is too small or the heap could not be made.
-void *SndHeap_CreateRecord(void *base, u32 size) {
+void *NNS_SndHeapCreate(void *base, u32 size) {
     u32 rounded;
     u32 start;
     u32 end;
@@ -26,20 +26,20 @@ void *SndHeap_CreateRecord(void *base, u32 size) {
     if (avail < 0x10) {
         return 0;
     }
-    heap = SndHeap_InitLinear((void *)(start + 0x10), avail - 0x10, 0);
+    heap = NNS_FndCreateFrmHeapEx((void *)(start + 0x10), avail - 0x10, 0);
     if (heap == 0) {
         return 0;
     }
     if (SndRecord_Create((SndRecord *)start, heap) != 0) {
         return (void *)start;
     }
-    Menu_ForwardC28b0(heap);
+    NNS_FndDestroyFrmHeap(heap);
     return 0;
 }
 
-// SndRecord_Free: clears the record and frees its heap.
-extern "C" void SndRecord_Free(SndRecord *record);
-void SndRecord_Free(SndRecord *record) {
-    SndRecord_Clear(record);
-    Menu_ForwardC28b0(record->heap);
+// NNS_SndHeapDestroy: clears the record and frees its heap.
+extern "C" void NNS_SndHeapDestroy(SndRecord *record);
+void NNS_SndHeapDestroy(SndRecord *record) {
+    NNS_SndHeapClear(record);
+    NNS_FndDestroyFrmHeap(record->heap);
 }

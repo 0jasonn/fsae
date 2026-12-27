@@ -16,7 +16,7 @@
 // Provisional module name for the unnamed UI state code at 0x020bcd34 onward (a guess from the state table and the
 // touch input handling; not confirmed against the debug names).
 
-// Object with a virtual check in vtable slot 0. Heap_VirtualAlloc(heap, size) calls it: it is the allocation of a heap.
+// Object with a virtual check in vtable slot 0. NNS_FndAllocFromAllocator(heap, size) calls it: it is the allocation of a heap.
 struct MenuChecker {
     virtual s32 Check(s32 id);
 };
@@ -155,7 +155,7 @@ typedef struct MenuWrapper {
 
 // One entry of the 16-entry pool at +0xb4 of the pool object (entries are 0x18 bytes apart). The id is -1 when free.
 typedef struct MenuPoolEntry {
-    /* 00 */ u32 handle; // object cleared by Menu_ClearRef (its nonzero value marks the entry as in use)
+    /* 00 */ u32 handle; // object cleared by NNS_SndHandleInit (its nonzero value marks the entry as in use)
     /* 04 */ s32 id;
     /* 08 */ u32 unk_08;
     /* 0c */ u32 unk_0c;
@@ -200,7 +200,7 @@ void ManualTocPanel_pressCloseButton(void *obj);
 void Gx_setBrightnessPair(s32 value);
 void PageHeaderPanel_setText(void *obj, s32 a, s32 b);
 void Menu_SwitchPage(MenuWork *menu, const void *data, void *obj, s32 flag);
-s32 Menu_GetPosition(MenuList *list);
+s32 MenuList_getPageName(MenuList *list);
 s32 MenuList_scrollByKeys(void *obj, u8 a, u8 b);
 void Menu_Finish(MenuWork *menu);
 void Menu_UpdateView(MenuWork *menu, s32 flag);
@@ -210,9 +210,9 @@ void MIi_CpuClearFast(u32 value, void *dst, u32 size);
 void Menu_Run(MenuWork *menu);
 void Menu_CopyViewState(MenuList *list, MenuViewState *dst);
 void MenuList_fillBelowContent(MenuList *list, const MenuViewState *view); // menu_tilefill.cpp
-void SndSys_StartActiveTimer(s32 a, s32 b, s32 c, s32 d);
+void SndCapture_EndSleep(s32 a, s32 b, s32 c, s32 d);
 void SndVoice_Release(s32 a, s32 b, s32 c, s32 d);
-void SndRangeTree_Remove(s32 a, s32 b, s32 c, s32 d);
+void NNSi_FndFinalizeHeap(s32 a, s32 b, s32 c, s32 d);
 s32 ResChunk_OpenKNBA(void *file, struct KnbaBankHeader **out);
 
 void ScrollIndicator_setHeight(void *self, s32 value);
@@ -220,7 +220,7 @@ void Menu_SyncScroll(MenuList *list);
 void Menu_SyncListRect(MenuList *list);
 s32 Menu_CountItems(MenuList *list);
 s32 ManualTocPanel_getPageHeight(void *self);
-void lobby_copyBounds(s16 *dst, const NTPGLayout *src); // src/ui/lobby_11.cpp
+void Page_getBounds(s16 *dst, const NTPGLayout *src); // src/ui/lobby_11.cpp
 // Knife manual helper (0x020befd0, unnamed wrapper of the menu object creation; five arguments)
 void Menu_CreateEntryDefault(void *a, void *b, void *c, void *d, void *e);
 s32 Menu_HandleDrag(MenuWork *menu, const MenuInput *input); // menu_drag.cpp
@@ -228,8 +228,8 @@ s32 Menu_DispatchKeys(MenuWork *menu);
 void Menu_SetupDisplay(void); // display set-up of the menu
 u8 Touch_UpdateFilter(TouchFilter *filter, MenuInput *result); // touch_filter.cpp, returns whether the touch started now
 MenuPoolEntry *Menu_AllocPoolEntry(MenuPool *pool, s32 flag);
-void MenuSound_SetFade(void * volatile *ref, u16 value);
-void MenuSound_SetFadeTimes(void * volatile *ref, u16 value, u16 value2);
+void NNS_SndPlayerSetSeqNo(void * volatile *ref, u16 value);
+void NNS_SndPlayerSetSeqArcNo(void * volatile *ref, u16 value, u16 value2);
 void Menu_CreateEntryEx(void *out, void *checker, void *a, void *b, void *c, u16 d);
 void RectBufSet_init(MenuWork *self, void *checker, void *sourceA, void *sourceB, s32 arg5, u16 arg6); // rect_buf_init.cpp
 }

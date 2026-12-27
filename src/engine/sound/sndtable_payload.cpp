@@ -4,19 +4,19 @@
 #include "engine/sound/sndrecord.h"
 
 extern "C" {
-u32 SndTable_GetWord10(u32 index);
-s32 SndTable_ReadBlock(s32 index, void *payload, u32 size, s32 flag);
+u32 NNS_SndArcGetFileSize(u32 index);
+s32 NNS_SndArcReadFile(s32 index, void *payload, u32 size, s32 flag);
 void DC_StoreRange(void *start, u32 size);
 }
 
-// SndTable_LoadFile: makes a payload of the table size at index (word at +0x10 of the table entry) in the record. The record
+// SndArc_LoadFile: makes a payload of the table size at index (word at +0x10 of the table entry) in the record. The record
 // is the last argument. Returns the payload, or 0 when the size or the record is missing or the payload cannot be set up.
-extern "C" void *SndTable_LoadFile(s32 index, void *callback, void *data, s32 index2, void *record);
-void *SndTable_LoadFile(s32 index, void *callback, void *data, s32 index2, void *record) {
+extern "C" void *SndArc_LoadFile(s32 index, void *callback, void *data, s32 index2, void *record);
+void *SndArc_LoadFile(s32 index, void *callback, void *data, s32 index2, void *record) {
     u32 size;
     void *payload;
 
-    size = SndTable_GetWord10(index);
+    size = NNS_SndArcGetFileSize(index);
     if (size == 0) {
         return 0;
     }
@@ -27,7 +27,7 @@ void *SndTable_LoadFile(s32 index, void *callback, void *data, s32 index2, void 
     if (payload == 0) {
         return 0;
     }
-    if (SndTable_ReadBlock(index, payload, size, 0) != (s32)size) {
+    if (NNS_SndArcReadFile(index, payload, size, 0) != (s32)size) {
         return 0;
     }
     DC_StoreRange(payload, size);

@@ -18,7 +18,7 @@ void Menu_CopyViewState(MenuList *list, MenuViewState *dst) {
 }
 
 // Menu_SyncListRect (0x020be750): when the list is active, reads its rectangle (Work21_clear), copies the view state
-// and passes both to lobby_callWithZeroPos.
+// and passes both to Page_setPaneOffsets.
 void Menu_SyncListRect(MenuList *list) {
     MenuViewState state;
 
@@ -27,7 +27,7 @@ void Menu_SyncListRect(MenuList *list) {
     }
     Work21_clear(&state);
     Menu_CopyViewState(list, &state);
-    lobby_callWithZeroPos(list->layout, &state);
+    Page_setPaneOffsets(list->layout, &state);
 }
 
 // Stack block of the function: the frame holds 0x18 more bytes below the view state and nothing reads them (a plain
@@ -39,7 +39,7 @@ typedef struct ListScrollScratch {
 
 // Menu_SyncScrollRect (0x020be798, provisional name): when the list is active, takes its view state, then fills the
 // second rectangle at +8 (x = 0, then top, width and height) from the two scroll ranges of the list
-// (viewTop..drawnTop and viewBottom..drawnBottom). The result is passed to lobby_stepAndCall, then MenuList_fillBelowContent runs.
+// (viewTop..drawnTop and viewBottom..drawnBottom). The result is passed to Page_draw, then MenuList_fillBelowContent runs.
 #pragma opt_propagation off
 void Menu_SyncScrollRect(void *obj) {
     MenuList *list = (MenuList *)obj;
@@ -77,7 +77,7 @@ void Menu_SyncScrollRect(void *obj) {
     scratch.state.fill[1] = top;
     scratch.state.fill[2] = width;
     scratch.state.fill[3] = height;
-    lobby_stepAndCall(list->layout, &scratch.state);
+    Page_draw(list->layout, &scratch.state);
     MenuList_fillBelowContent(list, &scratch.state);
 }
 #pragma opt_propagation reset

@@ -17,7 +17,7 @@ u16 *ItemsPanel_allocRowItems(void *holder, s32 count) {
     u16 *slot;
     u32 i;
 
-    array = (u16 *)Heap_VirtualAlloc(*(void **)holder, (count == 0 ? 1 : count) << 1);
+    array = (u16 *)NNS_FndAllocFromAllocator(*(void **)holder, (count == 0 ? 1 : count) << 1);
     if (array == NULL) {
         return NULL;
     }
@@ -37,7 +37,7 @@ u32 *ItemsPanel_allocRows(void *holder, s32 count) {
     u32 *slot;
     u32 i;
 
-    array = (u32 *)Heap_VirtualAlloc(*(void **)holder, (count == 0 ? 1 : count) << 2);
+    array = (u32 *)NNS_FndAllocFromAllocator(*(void **)holder, (count == 0 ? 1 : count) << 2);
     if (array == NULL) {
         return NULL;
     }
@@ -63,7 +63,7 @@ void ItemsPanel_freeRows(void *holder, void *block) {
     if (block == NULL) {
         return;
     }
-    Heap_VirtualFree(*(void **)holder, block);
+    NNS_FndFreeToAllocator(*(void **)holder, block);
 }
 
 // ItemsPanel_freeRowItems(holder, block) (0x020b9368, provisional name): the same code as ItemsPanel_freeRows
@@ -71,5 +71,5 @@ void ItemsPanel_freeRowItems(void *holder, void *block) {
     if (block == NULL) {
         return;
     }
-    Heap_VirtualFree(*(void **)holder, block);
+    NNS_FndFreeToAllocator(*(void **)holder, block);
 }

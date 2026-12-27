@@ -10,7 +10,7 @@
 // compiler from folding the check into a conditional move.
 
 void *ManualButton_create(void *holder) {
-    void *obj = Heap_VirtualAlloc(*(void **)holder, 0x2c);
+    void *obj = NNS_FndAllocFromAllocator(*(void **)holder, 0x2c);
     if (obj == NULL) {
         goto null;
     }

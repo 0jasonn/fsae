@@ -6,7 +6,7 @@
 #include "engine/entity.h"
 
 extern "C" {
-void ObjRes_Init(u8 *self, u32 a, u32 b);
+void NNS_FndInitAllocatorForSDKHeap(u8 *self, u32 a, u32 b);
 }
 
 #endif

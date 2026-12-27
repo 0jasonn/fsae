@@ -13,8 +13,8 @@ s32 ResCursor_SeekAndReset(ResAnimCursor *cursor, u32 index) {
     return found;
 }
 
-// ResPlayer_Init (provisional name): clears the callback and sets the fields of the cursor.
-void ResPlayer_Init(ResAnimCursor *cursor) {
+// ResCursor_Init (provisional name): clears the callback and sets the fields of the cursor.
+void ResCursor_Init(ResAnimCursor *cursor) {
     ResCursor_Clear(&cursor->callback);
     cursor->current = NULL;
     cursor->active = NULL;

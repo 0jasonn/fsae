@@ -59,7 +59,7 @@ void subTask_staffroll_init(void) {
     DC_FlushRange(screen, 0x800);
     GXS_LoadBG0Scr(screen, 0, 0x800);
     GXS_LoadBG1Scr(screen, 0, 0x800);
-    MI_WaitDma(OamRing_dmaNo);
+    MI_WaitDma(GXi_DmaId);
     subTask_setupBuffer(0);
     staffRollTextRenderer.initialize(0x400);
     staffRollTextRenderer.charSpacing = 0;

@@ -25,11 +25,11 @@ extern "C" s32 Knife_Message_TextRenderer_calcTextWidth(const Knife::Message::Te
     width = 0;
     ch = copy.readFirstCharacterAndStep(0);
     while (ch != 0) {
-        index = TextBox_FindRange(font, (u16)ch);
+        index = NNS_G2dFontFindGlyphIndex(font, (u16)ch);
         if (index == 0xffff) {
             index = font->data->defaultGlyph;
         }
-        glyph = TextBox_FindRangeEntry(font, index);
+        glyph = NNS_G2dFontGetCharWidthsFromIndex(font, index);
         s32 step = width + glyph->advance;
         width = step + self->charSpacing;
         ch = copy.readFirstCharacterAndStep(0);

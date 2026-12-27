@@ -9,7 +9,7 @@
 // or 0 when the index is out of range or the offset is zero.
 
 // Provisional name. Look up an entry through the table at block offset 0x08.
-u8 *SndState_LookupAt08(s32 index) {
+u8 *NNS_SndArcGetSeqInfo(s32 index) {
     SndArchive *archive;
     u8 *block;
     u8 *table;
@@ -42,8 +42,8 @@ u8 *SndState_LookupAt08(s32 index) {
     return block;
 }
 
-// SndState_LookupAt0c: lookup through the block table at +0xc.
-u8 *SndState_LookupAt0c(s32 index) {
+// NNS_SndArcGetSeqArcInfo: lookup through the block table at +0xc.
+u8 *NNS_SndArcGetSeqArcInfo(s32 index) {
     SndArchive *archive;
     u8 *table;
     u8 *block;
@@ -76,8 +76,8 @@ u8 *SndState_LookupAt0c(s32 index) {
     return block;
 }
 
-// SndState_LookupAt10: lookup through the block table at +0x10.
-u8 *SndState_LookupAt10(s32 index) {
+// NNS_SndArcGetBankInfo: lookup through the block table at +0x10.
+u8 *NNS_SndArcGetBankInfo(s32 index) {
     SndArchive *archive;
     u8 *table;
     u8 *block;
@@ -110,8 +110,8 @@ u8 *SndState_LookupAt10(s32 index) {
     return block;
 }
 
-// SndState_LookupAt14: lookup through the block table at +0x14.
-u8 *SndState_LookupAt14(s32 index) {
+// NNS_SndArcGetWaveArcInfo: lookup through the block table at +0x14.
+u8 *NNS_SndArcGetWaveArcInfo(s32 index) {
     SndArchive *archive;
     u8 *table;
     u8 *block;
@@ -144,8 +144,8 @@ u8 *SndState_LookupAt14(s32 index) {
     return block;
 }
 
-// SndState_LookupAt18: lookup through the block table at +0x18.
-u8 *SndState_LookupAt18(s32 index) {
+// NNS_SndArcGetPlayerInfo: lookup through the block table at +0x18.
+u8 *NNS_SndArcGetPlayerInfo(s32 index) {
     SndArchive *archive;
     u8 *table;
     u8 *block;
@@ -178,9 +178,9 @@ u8 *SndState_LookupAt18(s32 index) {
     return block;
 }
 
-// SndState_LookupAt1c: lookup through the block table at +0x1c.
-extern "C" u8 *SndState_LookupAt1c(s32 index);
-u8 *SndState_LookupAt1c(s32 index) {
+// NNS_SndArcGetGroupInfo: lookup through the block table at +0x1c.
+extern "C" u8 *NNS_SndArcGetGroupInfo(s32 index);
+u8 *NNS_SndArcGetGroupInfo(s32 index) {
     SndArchive *archive;
     u8 *table;
     u8 *block;

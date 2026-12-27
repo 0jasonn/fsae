@@ -136,14 +136,14 @@ void subTask_game_start_init(void) {
         cell->scale = 0x1000;
         cell->cellPlayer = subTask_GetNewCellAnimation(&cell->cellIndex);
         work = gameStartWorkPtr;
-        ResPlayer_Start(cell->cellPlayer, NNS_G2dGetAnimSequenceByIdx(work->info.animBank, cell->cellResourceId), work->info.cellBank);
+        NNS_G2dInitCellAnimation(cell->cellPlayer, NNS_G2dGetAnimSequenceByIdx(work->info.animBank, cell->cellResourceId), work->info.cellBank);
     }
     gameStartWorkPtr->cells[0].scale = 0;
     gameStartWorkPtr->cells[0].cellPlayer->cursor.speed = 0;
-    ResPlayer_SeekAndRefresh(gameStartWorkPtr->cells[0].cellPlayer, 0);
+    NNS_G2dSetCellAnimationCurrentFrame(gameStartWorkPtr->cells[0].cellPlayer, 0);
     gameStartWorkPtr->cells[1].scale = 0;
     gameStartWorkPtr->cells[1].cellPlayer->cursor.speed = 0;
-    ResPlayer_SeekAndRefresh(gameStartWorkPtr->cells[1].cellPlayer, 1);
+    NNS_G2dSetCellAnimationCurrentFrame(gameStartWorkPtr->cells[1].cellPlayer, 1);
 }
 
 // subTask_game_start_end (0x020c754c): frees the four subtask slots, the object info blocks and the two cell blocks
@@ -186,7 +186,7 @@ static inline void placeCellOffset(s32 i, s32 x, s32 offset, const s32 &y) {
 static inline void restartCell(s32 i, s32 sequence) {
     CELLS[i].scale = 0;
     CELLS[i].cellPlayer->cursor.speed = 0;
-    ResPlayer_SeekAndRefresh(CELLS[i].cellPlayer, sequence);
+    NNS_G2dSetCellAnimationCurrentFrame(CELLS[i].cellPlayer, sequence);
 }
 
 void subTask_game_start(void) {

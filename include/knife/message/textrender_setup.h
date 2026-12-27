@@ -24,7 +24,7 @@ typedef struct TextRenderMsgScrn {
 
 extern "C" {
 void Knife_Message_TextRender_setupFromMsgScrn(KnifeTextRender *self, const TextRenderMsgScrn *info);
-void Record_InitTable(void *canvas, void *bits, s32 cellWidth, s32 cellHeight, s32 depth);
+void NNS_G2dCharCanvasInitForBG(void *canvas, void *bits, s32 cellWidth, s32 cellHeight, s32 depth);
 void Knife_Message_TextRender_setupCanvas(KnifeTextRender *self, const TextRenderMsgScrn *info, s32 index);
 }
 

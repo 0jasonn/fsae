@@ -4,16 +4,16 @@
 #include "ui/widget/pane.h"
 #include "ui/lobby_ptrarray_api.h"
 
-// lobby_ptrarray.cpp: function lobby_allocPtrArray (0x020b51c8), matching.
+// lobby_ptrarray.cpp: function Page_allocPtrArray (0x020b51c8), matching.
 
-// lobby_allocPtrArray(owner, count) (0x020b51c8, provisional name): allocates count pointers (at least one) from the
+// Page_allocPtrArray(owner, count) (0x020b51c8, provisional name): allocates count pointers (at least one) from the
 // allocator of owner and clears them. Returns NULL when the allocation fails.
-void **lobby_allocPtrArray(void *owner, s32 count) {
+void **Page_allocPtrArray(void *owner, s32 count) {
     void **array;
     void **slot;
     u32 i;
 
-    array = (void **)Heap_VirtualAlloc(*(void **)owner, (count == 0 ? 1 : count) << 2);
+    array = (void **)NNS_FndAllocFromAllocator(*(void **)owner, (count == 0 ? 1 : count) << 2);
     if (array == NULL) {
         return NULL;
     }

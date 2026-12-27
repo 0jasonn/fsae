@@ -36,10 +36,10 @@ void Knife_Message_TextRender_onReadNewLine(void *a);
 void Knife_Message_TextRender_onReadTextSETag(void *a);
 void Knife_Message_TextRender_onReadSelectTag(void *a);
 void Knife_Message_TextRender_setCenteringParam(void *a, s32 count, const u16 *values);
-void Knife_Message_TextRender_setField83(void *a, u8 value);
+void Knife_Message_TextRender_setCentered(void *a, u8 value);
 void Knife_Message_TextRender_onReadCenterTag(void *a);
 void Knife_Message_TextRender_setup(void *a);
-u32 Knife_Message_TextRenderer_getField50(void *a, s32 index);
+u32 Knife_Message_TextRenderer_getSceneArg(void *a, s32 index);
 }
 
 #endif

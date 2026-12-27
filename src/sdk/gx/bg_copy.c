@@ -8,7 +8,7 @@ void GXS_LoadBG0Scr(void *src, s32 offset, s32 size) {
     void *dstBase;
 
     dstBase = G2S_GetBG0ScrPtr();
-    dmaNo = OamRing_dmaNo;
+    dmaNo = GXi_DmaId;
     if (dmaNo != -1) {
         if ((u32)size > 0x1c) {
             if ((u32)dmaNo > 3) {
@@ -31,7 +31,7 @@ void GXS_LoadBG1Scr(void *src, s32 offset, s32 size) {
     void *dstBase;
 
     dstBase = G2S_GetBG1ScrPtr();
-    dmaNo = OamRing_dmaNo;
+    dmaNo = GXi_DmaId;
     if (dmaNo != -1) {
         if ((u32)size > 0x1c) {
             if ((u32)dmaNo > 3) {
@@ -54,7 +54,7 @@ void GXS_LoadBG2Scr(void *src, s32 offset, s32 size) {
     void *dstBase;
 
     dstBase = G2S_GetBG2ScrPtr();
-    dmaNo = OamRing_dmaNo;
+    dmaNo = GXi_DmaId;
     if (dmaNo != -1) {
         if ((u32)size > 0x1c) {
             if ((u32)dmaNo > 3) {
@@ -77,7 +77,7 @@ void GX_LoadBG3Scr(void *src, s32 offset, s32 size) {
     void *dstBase;
 
     dstBase = G2_GetBG3ScrPtr();
-    dmaNo = OamRing_dmaNo;
+    dmaNo = GXi_DmaId;
     if (dmaNo != -1) {
         if ((u32)size > 0x1c) {
             if ((u32)dmaNo > 3) {
@@ -100,7 +100,7 @@ void GXS_LoadBG3Scr(void *src, s32 offset, s32 size) {
     void *dstBase;
 
     dstBase = G2S_GetBG3ScrPtr();
-    dmaNo = OamRing_dmaNo;
+    dmaNo = GXi_DmaId;
     if (dmaNo != -1) {
         if ((u32)size > 0x1c) {
             if ((u32)dmaNo > 3) {
@@ -123,7 +123,7 @@ void GXS_LoadBG0Char(void *src, s32 offset, s32 size) {
     void *dstBase;
 
     dstBase = G2S_GetBG0CharPtr();
-    dmaNo = OamRing_dmaNo;
+    dmaNo = GXi_DmaId;
     if (dmaNo != -1) {
         if ((u32)size > 0x30) {
             if ((u32)dmaNo > 3) {
@@ -142,7 +142,7 @@ void GXS_LoadBG1Char(void *src, s32 offset, s32 size) {
     void *dstBase;
 
     dstBase = G2S_GetBG1CharPtr();
-    dmaNo = OamRing_dmaNo;
+    dmaNo = GXi_DmaId;
     if (dmaNo != -1) {
         if ((u32)size > 0x30) {
             if ((u32)dmaNo > 3) {
@@ -161,7 +161,7 @@ void GXS_LoadBG2Char(void *src, s32 offset, s32 size) {
     void *dstBase;
 
     dstBase = G2S_GetBG2CharPtr();
-    dmaNo = OamRing_dmaNo;
+    dmaNo = GXi_DmaId;
     if (dmaNo != -1) {
         if ((u32)size > 0x30) {
             if ((u32)dmaNo > 3) {
@@ -180,7 +180,7 @@ void GXS_LoadBG3Char(void *src, s32 offset, s32 size) {
     void *dstBase;
 
     dstBase = G2S_GetBG3CharPtr();
-    dmaNo = OamRing_dmaNo;
+    dmaNo = GXi_DmaId;
     if (dmaNo != -1) {
         if ((u32)size > 0x30) {
             if ((u32)dmaNo > 3) {

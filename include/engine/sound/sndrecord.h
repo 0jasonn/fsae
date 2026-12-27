@@ -21,13 +21,13 @@ s32 SndRecord_Alloc(SndRecord *record);
 #ifdef __cplusplus
 extern "C"
 #endif
-void SndRecord_Clear(SndRecord *record);
+void NNS_SndHeapClear(SndRecord *record);
 #ifdef __cplusplus
 extern "C" {
 #endif
-void *SndHeap_CreateRecord(void *base, u32 size);
+void *NNS_SndHeapCreate(void *base, u32 size);
 void *NNS_SndHeapAlloc(void *record, u32 size, void *callback, void *data, s32 index2);
-void SndList_Reset(void *list);
+void SndRecord_InitSection(void *list);
 void SndSys_FlushAndWait(void);
 #ifdef __cplusplus
 }

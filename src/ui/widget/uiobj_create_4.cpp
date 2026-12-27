@@ -8,7 +8,7 @@
 // otherwise returns the object initialised in place.
 
 void *TocChapterList_create(void *holder) {
-    void *obj = Heap_VirtualAlloc(*(void **)holder, 0x8);
+    void *obj = NNS_FndAllocFromAllocator(*(void **)holder, 0x8);
     if (obj == NULL) {
         goto null;
     }

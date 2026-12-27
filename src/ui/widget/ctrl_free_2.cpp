@@ -15,5 +15,5 @@ void TocChapterList_delete(void *holder, void *block) {
         return;
     }
     TocChapterList_release(block, holder);
-    Heap_VirtualFree(*(void **)holder, block);
+    NNS_FndFreeToAllocator(*(void **)holder, block);
 }

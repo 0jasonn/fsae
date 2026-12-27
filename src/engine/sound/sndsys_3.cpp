@@ -5,9 +5,9 @@
 #include "engine/sound/sndrecord.h"
 #include "engine/sound/sndvoice.h"
 
-// SndSys_StartSlot: allocates a heap of size bytes for the player slotIndex (disposed of by SndVoicePool_DisposeHeap), makes
+// NNS_SndPlayerCreateHeap: allocates a heap of size bytes for the player slotIndex (disposed of by SndVoicePool_DisposeHeap), makes
 // the record in it and queues it in the player's heap list. Returns 1 on success, 0 otherwise.
-s32 SndSys_StartSlot(s32 slotIndex, void *record, u32 size) {
+s32 NNS_SndPlayerCreateHeap(s32 slotIndex, void *record, u32 size) {
     SndPlayerHeap *heap;
     SndRecord *newRecord;
 
@@ -18,11 +18,11 @@ s32 SndSys_StartSlot(s32 slotIndex, void *record, u32 size) {
     heap->voice = 0;
     heap->playerIndex = slotIndex;
     heap->record = 0;
-    newRecord = (SndRecord *)SndHeap_CreateRecord(heap + 1, size);
+    newRecord = (SndRecord *)NNS_SndHeapCreate(heap + 1, size);
     if (newRecord == 0) {
         return 0;
     }
     heap->record = newRecord;
-    SndList_Append(&sndPlayerTable[slotIndex].heapList, (u8 *)heap);
+    NNS_FndAppendListObject(&sndPlayerTable[slotIndex].heapList, (u8 *)heap);
     return 1;
 }

@@ -14,14 +14,14 @@ typedef struct SndLink {
 #ifdef __cplusplus
 extern "C"
 #endif
-void LinkList_Remove(void *list, void *node);
+void NNS_FndRemoveListObject(void *list, void *node);
 #ifdef __cplusplus
 extern "C"
 #endif
-u8 *LinkList_Next(SndList *list, u8 *node);
+u8 *NNS_FndGetNextListObject(SndList *list, u8 *node);
 #ifdef __cplusplus
 extern "C"
 #endif
-u8 *SndList_GetPrev(SndList *list, u8 *node);
+u8 *NNS_FndGetPrevListObject(SndList *list, u8 *node);
 
 #endif

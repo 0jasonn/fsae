@@ -21,5 +21,5 @@ void Page_delete(void *holder, void *block) {
         return;
     }
     ((CtrlVirtualBlock *)block)->destroy(holder);
-    Heap_VirtualFree(*(void **)holder, block);
+    NNS_FndFreeToAllocator(*(void **)holder, block);
 }

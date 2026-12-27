@@ -32,7 +32,7 @@ typedef struct ExpHeapInfo {
     u16 feature;
 } ExpHeapInfo;
 
-// Heap of any kind: the head (SndHeap_InitHead) and the bookkeeping of the expandable heap
+// Heap of any kind: the head (NNSi_FndInitHeapHead) and the bookkeeping of the expandable heap
 typedef struct ExpHeap {
     u32 signature;
     SndLink link;       // 0x04: in the child list of the heap that contains this one
@@ -43,7 +43,7 @@ typedef struct ExpHeap {
     ExpHeapInfo info;
 } ExpHeap;
 
-// State of a frame heap that can be restored (SndHeap_ResetHigh moves the high end of all of them)
+// State of a frame heap that can be restored (FrameHeap_FreeHigh moves the high end of all of them)
 typedef struct FrameHeapState {
     u32 unk_00;
     u8 *low;                     // 0x04
@@ -64,8 +64,8 @@ typedef struct FrameHeap {
     FrameHeapState *states; // 0x2c: chain of saved states
 } FrameHeap;
 
-// Pool of blocks of one size (SndHeapPool_Alloc)
-typedef struct SndHeapPool {
+// Pool of blocks of one size (NNS_FndAllocFromUnitHeap)
+typedef struct UnitHeap {
     u32 signature;
     SndLink link;
     SndList childList;
@@ -74,19 +74,19 @@ typedef struct SndHeapPool {
     u32 attribute;   // 0x20: bit 0: clear the blocks
     void *freeList;  // 0x24: first free block, each points to the next
     u32 blockSize;   // 0x28
-} SndHeapPool;
+} UnitHeap;
 
 extern "C" {
 // Range nodes (sndrange_nodes.cpp)
-void SndRangeTree_DecodeBounds(ExpHeapRegion *out, ExpHeapBlock *block);
-ExpHeapBlock *SndRangeTree_UnlinkChild(ExpHeapBlockList *list, ExpHeapBlock *block);
-ExpHeapBlock *SndRangeTree_InsertChild(ExpHeapBlockList *list, ExpHeapBlock *block, ExpHeapBlock *prev);
-ExpHeapBlock *SndRangeTree_InitNode(ExpHeapRegion *region, u16 signature);
+void ExpHeap_GetBlockRegion(ExpHeapRegion *out, ExpHeapBlock *block);
+ExpHeapBlock *ExpHeap_RemoveBlock(ExpHeapBlockList *list, ExpHeapBlock *block);
+ExpHeapBlock *ExpHeap_InsertBlock(ExpHeapBlockList *list, ExpHeapBlock *block, ExpHeapBlock *prev);
+ExpHeapBlock *ExpHeap_InitBlock(ExpHeapRegion *region, u16 signature);
 // Sets up the head common to every heap kind (sndrange.cpp)
-void SndHeap_InitHead(void *obj, u32 tag, void *start, void *end, u16 flag);
+void NNSi_FndInitHeapHead(void *obj, u32 tag, void *start, void *end, u16 flag);
 // Expandable heap (sndheap_exp_create.cpp, sndheap_exp_alloc.cpp)
-void *SndHeap_InitExp(u8 *start, u8 *end, u16 flag);
-void *SndHeap_InitRegion(u32 *heap, u32 a, u16 b);
+void *ExpHeap_Init(u8 *start, u8 *end, u16 flag);
+void *FrameHeap_Init(u32 *heap, u32 a, u16 b);
 void *ExpHeap_AllocUsedBlock(ExpHeapInfo *info, ExpHeapBlock *freeBlock, u8 *block, u32 size, u16 direction);
 void *ExpHeap_AllocLow(ExpHeap *heap, u32 size, s32 align);
 void *ExpHeap_AllocHigh(ExpHeap *heap, u32 size, s32 align);

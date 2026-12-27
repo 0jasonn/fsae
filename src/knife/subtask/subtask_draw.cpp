@@ -152,7 +152,7 @@ s32 subtask_draw_oam_link(s32 x, s32 y, NNSG2dCellAnimation *anim, GXOamAttr *at
     pos[0] = x;
     pos[1] = y;
     count = NNS_G2dMakeCellToOams(attr, 4, anim->cell, NULL, (const NNSG2dFVec2 *)pos, 0, 0);
-    ResPlayer_AdvanceAndRefresh(anim, c);
+    NNS_G2dTickCellAnimation(anim, c);
     for (i = 0; i < count; i++) {
         attr[i].attr2 = (attr[i].attr2 & ~0xc00) | 0x400;
     }
@@ -327,7 +327,7 @@ s32 subtask_draw_status_wallpaper(s32 layoutMode, s32 drawMode) {
     if (drawMode == 2) {
         for (j = 0; j < 4; j++) {
             sprite = &screenResources.sprites[j];
-            ResPlayer_AdvanceAndRefresh(sprite->anim, sprite->animStep);
+            NNS_G2dTickCellAnimation(sprite->anim, sprite->animStep);
         }
     }
     DC_FlushRange(screenResources.work->bgBuffer, 0x600);

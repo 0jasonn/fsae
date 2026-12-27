@@ -40,7 +40,7 @@ extern u8 OamRing_banks2[];  // bank 2 block (tags)
 extern u8 OamRing_attrs2[];  // bank 2 attributes
 extern u8 OamRing_affineTags2[];  // bank 2 affine tags
 extern u16 OamRing_idCounter;   // owner id counter, one per OamRing_Alloc
-extern s32 OamRing_dmaNo;   // DMA channel for the OAM fill (0..3), -1 or above 3 means CPU fill
+extern s32 GXi_DmaId;   // DMA channel for the OAM fill (0..3), -1 or above 3 means CPU fill
 extern void (*OamRing_copyFuncs[2])(const void *src, u32 dst, u32 size); // VramObj_Copy16, VramObj_Copy16Offset
 
 #ifdef __cplusplus

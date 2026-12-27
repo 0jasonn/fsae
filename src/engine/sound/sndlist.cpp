@@ -11,14 +11,14 @@ typedef struct SndListOwner {
     /* 20 */ MenuSoundEntry entries[1];
 } SndListOwner;
 
-// SndList_GetEntryCount: the number of entries of the owner.
-s32 SndList_GetEntryCount(void *owner) {
+// NNSi_SndSeqArcGetSeqCount: the number of entries of the owner.
+s32 NNSi_SndSeqArcGetSeqCount(void *owner) {
     return ((SndListOwner *)owner)->entryCount;
 }
 
-// SndList_GetEntry: returns entry index of the owner, or 0 when the index is out of range or the entry is free.
-extern "C" void *SndList_GetEntry(void *owner, s32 index);
-void *SndList_GetEntry(void *owner, s32 index) {
+// NNSi_SndSeqArcGetSeqInfo: returns entry index of the owner, or 0 when the index is out of range or the entry is free.
+extern "C" void *NNSi_SndSeqArcGetSeqInfo(void *owner, s32 index);
+void *NNSi_SndSeqArcGetSeqInfo(void *owner, s32 index) {
     SndListOwner *list;
     MenuSoundEntry *entry;
 
@@ -83,16 +83,16 @@ s32 SndFader_IsFinished(SndFader *fader) {
     return fader->counter >= fader->frame;
 }
 
-// SndList_Init: empties the list and sets its node stride.
-void SndList_Init(SndList *list, s32 stride) {
+// NNS_FndInitList: empties the list and sets its node stride.
+void NNS_FndInitList(SndList *list, s32 stride) {
     list->first = 0;
     list->last = 0;
     list->count = 0;
     list->stride = (u16)stride;
 }
 
-// SndList_AddFirst: adds the first node. Its link words (at the stride) are cleared.
-void SndList_AddFirst(SndList *list, u8 *node) {
+// List_SetFirstObject: adds the first node. Its link words (at the stride) are cleared.
+void List_SetFirstObject(SndList *list, u8 *node) {
     u16 stride;
     u16 count;
 
@@ -105,14 +105,14 @@ void SndList_AddFirst(SndList *list, u8 *node) {
     list->count = count + 1;
 }
 
-// SndList_Append: appends a node after the last one (the first node when the list is empty).
-void SndList_Append(SndList *list, u8 *node) {
+// NNS_FndAppendListObject: appends a node after the last one (the first node when the list is empty).
+void NNS_FndAppendListObject(SndList *list, u8 *node) {
     u16 stride;
     u8 *last;
     u16 count;
 
     if (list->first == 0) {
-        SndList_AddFirst(list, node);
+        List_SetFirstObject(list, node);
         return;
     }
     stride = list->stride;
@@ -125,13 +125,13 @@ void SndList_Append(SndList *list, u8 *node) {
     list->count = count + 1;
 }
 
-// SndList_Prepend: puts a node before the first one (the first node when the list is empty).
-void SndList_Prepend(SndList *list, u8 *node) {
+// NNS_FndPrependListObject: puts a node before the first one (the first node when the list is empty).
+void NNS_FndPrependListObject(SndList *list, u8 *node) {
     u16 stride;
     u16 count;
 
     if (list->first == 0) {
-        SndList_AddFirst(list, node);
+        List_SetFirstObject(list, node);
         return;
     }
     stride = list->stride;

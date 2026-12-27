@@ -2,11 +2,11 @@
 #include "engine/menusound.h"
 #include "ui/widget/menu_pool.h"
 
-// SndState_StartEntry2 (0x020c186c): starts the sound of a menu sound entry for a reference. A voice is taken from the
+// SndArc_StartSeq (0x020c186c): starts the sound of a menu sound entry for a reference. A voice is taken from the
 // pool, the sequence (kind 6 lookup) and the sound data (lookup 1) are acquired for it; when one of them fails the
 // voice is released and 0 is returned. On success the sequence is prepared and the entry bytes and the fade
 // (index) are applied to the reference.
-s32 SndState_StartEntry2(void * volatile *ref, s32 pool, s32 id, s32 priority, MenuSoundEntry *entry, s32 index) {
+s32 SndArc_StartSeq(void * volatile *ref, s32 pool, s32 id, s32 priority, MenuSoundEntry *entry, s32 index) {
     void *voice;
     void *record;
     MenuSoundData *data;
@@ -19,24 +19,24 @@ s32 SndState_StartEntry2(void * volatile *ref, s32 pool, s32 id, s32 priority, M
     }
     record = SndVoicePool_Acquire(pool, voice);
     zero = 0;
-    if (SndState_AcquireBank(id, 6, record, zero, &seq) != 0) {
-        ((void (*)(s32))Menu_ForwardBfd1c)((s32)voice);
+    if (NNSi_SndArcLoadBank(id, 6, record, zero, &seq) != 0) {
+        ((void (*)(s32))SndVoice_Free)((s32)voice);
         return zero;
     }
-    if (SndState_AcquireSeq(index, 1, record, zero, &data) != 0) {
-        ((void (*)(s32))Menu_ForwardBfd1c)((s32)voice);
+    if (NNSi_SndArcLoadSeq(index, 1, record, zero, &data) != 0) {
+        ((void (*)(s32))SndVoice_Free)((s32)voice);
         return zero;
     }
     SndVoice_PrepareSeq((SndVoice *)voice, (u8 *)data + data->dataOffset, zero, seq);
-    Menu_SetRefByte40(ref, entry->volume);
-    SndRef_setPriority(ref, entry->priority);
-    MenuSound_SetFade(ref, index);
+    NNS_SndPlayerSetInitialVolume(ref, entry->volume);
+    NNS_SndPlayerSetChannelPriority(ref, entry->priority);
+    NNS_SndPlayerSetSeqNo(ref, index);
     return 1;
 }
 
-// SndState_StartEntryOwned (0x020c1970): like SndState_StartEntry2, but the sound data comes from the caller (data)
+// SndArc_StartSeqArc (0x020c1970): like SndArc_StartSeq, but the sound data comes from the caller (data)
 // and the entry word is the second value passed to the sequence; the fade times are set from fadeIn and fadeOut
-s32 SndState_StartEntryOwned(void * volatile *ref, s32 pool, s32 id, s32 priority, MenuSoundEntry *entry, MenuSoundData *data, s32 fadeIn, s32 fadeOut) {
+s32 SndArc_StartSeqArc(void * volatile *ref, s32 pool, s32 id, s32 priority, MenuSoundEntry *entry, MenuSoundData *data, s32 fadeIn, s32 fadeOut) {
     void *voice;
     void *record;
     MenuSoundData *seq;
@@ -48,13 +48,13 @@ s32 SndState_StartEntryOwned(void * volatile *ref, s32 pool, s32 id, s32 priorit
     }
     record = SndVoicePool_Acquire(pool, voice);
     zero = 0;
-    if (SndState_AcquireBank(id, 6, record, zero, &seq) != 0) {
-        ((void (*)(s32))Menu_ForwardBfd1c)((s32)voice);
+    if (NNSi_SndArcLoadBank(id, 6, record, zero, &seq) != 0) {
+        ((void (*)(s32))SndVoice_Free)((s32)voice);
         return zero;
     }
     SndVoice_PrepareSeq((SndVoice *)voice, (u8 *)data + data->dataOffset, *(s32 *)entry, seq);
-    Menu_SetRefByte40(ref, entry->volume);
-    SndRef_setPriority(ref, entry->priority);
-    MenuSound_SetFadeTimes(ref, fadeIn, fadeOut);
+    NNS_SndPlayerSetInitialVolume(ref, entry->volume);
+    NNS_SndPlayerSetChannelPriority(ref, entry->priority);
+    NNS_SndPlayerSetSeqArcNo(ref, fadeIn, fadeOut);
     return 1;
 }

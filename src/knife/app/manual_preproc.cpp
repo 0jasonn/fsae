@@ -14,7 +14,7 @@ namespace Knife {
 s32 i_preprocManual(void) {
     MI_CpuFill8(&knifeManual, 0, 0x40);
     knifeManual.flag3c = 1;
-    ObjRes_Init(knifeManual.heap, (u32)KnifeApp_getInstance()->heap, 0x20);
+    NNS_FndInitAllocatorForSDKHeap(knifeManual.heap, (u32)KnifeApp_getInstance()->heap, 0x20);
     ((PowerManager *)Knife_GetPowerManager())->lockSleep();
     GX_DispOff();
     *(volatile u32 *)0x04001000 &= ~0x10000;
@@ -40,7 +40,7 @@ s32 i_preprocManual(void) {
             return 0;
         }
         func_02187634(i, knifeManual.blocks[i]);
-        TextBox_SetKindHandler(&data_02187070[i], knifeManual.blocks[i]);
+        NNS_G2dFontInitAuto(&data_02187070[i], knifeManual.blocks[i]);
     }
     m4aEnterManual();
     return 1;

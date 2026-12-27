@@ -35,7 +35,7 @@ extern SndTrack sndTrackTable[4];
 extern SndList sndTrackCommandList;
 extern u32 sndTrackThreadState[];
 void SndTrack_Finish(SndTrack *track, s32 unused);
-void SndList_MoveMatching(SndList *list, s32 key);
+void SndTrack_RemoveCommands(SndList *list, s32 key);
 void SndTrack_ReleaseCounted(SndTrack *track);
 void SndTrack_Reset(SndTrack *track);
 }

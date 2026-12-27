@@ -7,7 +7,7 @@
 #include "engine/oam_ring.h"
 
 // Extended palette and texture upload helpers of the GX library: the Begin call maps the VRAM banks to the LCDC and
-// records their address, the Load calls copy into them (by DMA when OamRing_dmaNo holds a channel), the End call waits
+// records their address, the Load calls copy into them (by DMA when GXi_DmaId holds a channel), the End call waits
 // for the copy and maps the banks back.
 
 void GX_BeginLoadBGExtPltt(void) {
@@ -34,7 +34,7 @@ void GX_BeginLoadBGExtPltt(void) {
 
 void GX_LoadBGExtPltt(void *src, u32 offset, u32 size) {
     void *dst = (void *)(GXi_ExtPlttState.mainBgAddr + offset - GXi_ExtPlttState.mainBgOffset);
-    s32 dmaNo = OamRing_dmaNo;
+    s32 dmaNo = GXi_DmaId;
     if (dmaNo != -1) {
         if ((u32)dmaNo > 3) {
             MI_NDmaCopyAsync((u32)(dmaNo - 4), src, dst, size, 0, 0);
@@ -47,7 +47,7 @@ void GX_LoadBGExtPltt(void *src, u32 offset, u32 size) {
 }
 
 void GX_EndLoadBGExtPltt(void) {
-    s32 dmaNo = OamRing_dmaNo;
+    s32 dmaNo = GXi_DmaId;
     if (dmaNo != -1) {
         if ((u32)dmaNo > 3) {
             MI_WaitNDma((u32)(dmaNo - 4));
@@ -76,7 +76,7 @@ void GX_BeginLoadOBJExtPltt(void) {
 
 void GX_LoadOBJExtPltt(void *src, u32 offset, u32 size) {
     u32 base = GXi_ExtPlttState.mainObjAddr;
-    s32 dmaNo = OamRing_dmaNo;
+    s32 dmaNo = GXi_DmaId;
     if (dmaNo != -1) {
         if ((u32)dmaNo > 3) {
             MI_NDmaCopyAsync((u32)(dmaNo - 4), src, (void *)(base + offset), size, 0, 0);
@@ -89,7 +89,7 @@ void GX_LoadOBJExtPltt(void *src, u32 offset, u32 size) {
 }
 
 void GX_EndLoadOBJExtPltt(void) {
-    s32 dmaNo = OamRing_dmaNo;
+    s32 dmaNo = GXi_DmaId;
     if (dmaNo != -1) {
         if ((u32)dmaNo > 3) {
             MI_WaitNDma((u32)(dmaNo - 4));
@@ -106,7 +106,7 @@ void GXS_BeginLoadBGExtPltt(void) {
 }
 
 void GXS_LoadBGExtPltt(void *src, u32 offset, u32 size) {
-    s32 dmaNo = OamRing_dmaNo;
+    s32 dmaNo = GXi_DmaId;
     if (dmaNo != -1) {
         if ((u32)dmaNo > 3) {
             MI_NDmaCopyAsync((u32)(dmaNo - 4), src, (void *)(0x6898000 + offset), size, 0, 0);
@@ -119,7 +119,7 @@ void GXS_LoadBGExtPltt(void *src, u32 offset, u32 size) {
 }
 
 void GXS_EndLoadBGExtPltt(void) {
-    s32 dmaNo = OamRing_dmaNo;
+    s32 dmaNo = GXi_DmaId;
     if (dmaNo != -1) {
         if ((u32)dmaNo > 3) {
             MI_WaitNDma((u32)(dmaNo - 4));
@@ -136,7 +136,7 @@ void GXS_BeginLoadOBJExtPltt(void) {
 }
 
 void GXS_LoadOBJExtPltt(void *src, u32 offset, u32 size) {
-    s32 dmaNo = OamRing_dmaNo;
+    s32 dmaNo = GXi_DmaId;
     if (dmaNo != -1) {
         if ((u32)dmaNo > 3) {
             MI_NDmaCopyAsync((u32)(dmaNo - 4), src, (void *)(0x68a0000 + offset), size, 0, 0);
@@ -149,7 +149,7 @@ void GXS_LoadOBJExtPltt(void *src, u32 offset, u32 size) {
 }
 
 void GXS_EndLoadOBJExtPltt(void) {
-    s32 dmaNo = OamRing_dmaNo;
+    s32 dmaNo = GXi_DmaId;
     if (dmaNo != -1) {
         if ((u32)dmaNo > 3) {
             MI_WaitNDma((u32)(dmaNo - 4));

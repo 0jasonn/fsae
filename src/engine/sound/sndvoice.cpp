@@ -4,10 +4,10 @@
 #include "engine/sound/sndvoice.h"
 #include "engine/sound/sndentry.h"
 
-// SndVoice_Setup: an active voice (state nonzero) with a flag gets its volume faded out in that many updates, its
+// SndVoice_StopWithFade: an active voice (state nonzero) with a flag gets its volume faded out in that many updates, its
 // priority cleared and its state set to 2. A zero flag stops the voice instead.
-extern "C" void SndVoice_Setup(SndVoice *voice, s32 flag);
-void SndVoice_Setup(SndVoice *voice, s32 flag) {
+extern "C" void SndVoice_StopWithFade(SndVoice *voice, s32 flag);
+void SndVoice_StopWithFade(SndVoice *voice, s32 flag) {
     if (voice == 0 || voice->state == 0) {
         return;
     }
@@ -37,14 +37,14 @@ SndRecord *SndVoicePool_Acquire(s32 playerIndex, SndVoice *voice) {
     SndPlayerHeap *heap;
 
     player = &sndPlayerTable[playerIndex];
-    heap = (SndPlayerHeap *)LinkList_Next(&player->heapList, 0);
+    heap = (SndPlayerHeap *)NNS_FndGetNextListObject(&player->heapList, 0);
     if (heap == 0) {
         return 0;
     }
-    LinkList_Remove(&player->heapList, heap);
+    NNS_FndRemoveListObject(&player->heapList, heap);
     heap->voice = voice;
     voice->heap = heap;
-    SndRecord_Clear(heap->record);
+    NNS_SndHeapClear(heap->record);
     return heap->record;
 }
 
@@ -66,14 +66,14 @@ void SndVoice_Reset(SndVoice *voice) {
 void SndVoice_InsertSorted(SndList *list, SndVoice *voice) {
     u8 *node;
 
-    node = LinkList_Next(list, 0);
+    node = NNS_FndGetNextListObject(list, 0);
     while (node != 0) {
         if (voice->priority < ((SndVoice *)node)->priority) {
             break;
         }
-        node = LinkList_Next(list, node);
+        node = NNS_FndGetNextListObject(list, node);
     }
-    SndList_InsertBefore(list, node, voice);
+    NNS_FndInsertListObject(list, node, voice);
     voice->player = (SndPlayer *)list;
 }
 
@@ -81,14 +81,14 @@ void SndVoice_InsertSorted(SndList *list, SndVoice *voice) {
 void SndVoice_InsertGlobal(SndVoice *voice) {
     u8 *node;
 
-    node = LinkList_Next(&sndVoiceActiveList, 0);
+    node = NNS_FndGetNextListObject(&sndVoiceActiveList, 0);
     while (node != 0) {
         if (voice->priority < ((SndVoice *)node)->priority) {
             break;
         }
-        node = LinkList_Next(&sndVoiceActiveList, node);
+        node = NNS_FndGetNextListObject(&sndVoiceActiveList, node);
     }
-    SndList_InsertBefore(&sndVoiceActiveList, node, voice);
+    NNS_FndInsertListObject(&sndVoiceActiveList, node, voice);
 }
 
 // SndVoice_Stop: lowers the volume of a voice in state 2, stops its sequence and releases it.
@@ -105,15 +105,15 @@ void SndVoice_Stop(SndVoice *voice) {
 SndVoice *SndVoice_Allocate(s32 priority) {
     SndVoice *node;
 
-    node = (SndVoice *)LinkList_Next(&sndVoiceFreeList, 0);
+    node = (SndVoice *)NNS_FndGetNextListObject(&sndVoiceFreeList, 0);
     if (node == 0) {
-        node = (SndVoice *)LinkList_Next(&sndVoiceActiveList, 0);
+        node = (SndVoice *)NNS_FndGetNextListObject(&sndVoiceActiveList, 0);
         if (priority < node->priority) {
             return 0;
         }
         SndVoice_Stop(node);
     }
-    LinkList_Remove(&sndVoiceFreeList, node);
+    NNS_FndRemoveListObject(&sndVoiceFreeList, node);
     node->priority = priority;
     SndVoice_InsertGlobal(node);
     return node;
@@ -131,16 +131,16 @@ void SndVoice_Release(SndVoice *voice) {
         voice->ref = 0;
     }
     player = voice->player;
-    LinkList_Remove(&player->voiceList, voice);
+    NNS_FndRemoveListObject(&player->voiceList, voice);
     heap = voice->heap;
     voice->player = 0;
     if (heap != 0) {
-        SndList_Append(&player->heapList, (u8 *)heap);
+        NNS_FndAppendListObject(&player->heapList, (u8 *)heap);
         voice->heap->voice = 0;
         voice->heap = 0;
     }
-    LinkList_Remove(&sndVoiceActiveList, voice);
-    SndList_Append(&sndVoiceFreeList, (u8 *)voice);
+    NNS_FndRemoveListObject(&sndVoiceActiveList, voice);
+    NNS_FndAppendListObject(&sndVoiceFreeList, (u8 *)voice);
     voice->state = 0;
 }
 
@@ -150,12 +150,12 @@ void SndVoicePool_DisposeHeap(SndPlayerHeap *heap) {
     if (heap->record == 0) {
         return;
     }
-    SndRecord_Free(heap->record);
+    NNS_SndHeapDestroy(heap->record);
     if (heap->voice != 0) {
         heap->voice->heap = 0;
         return;
     }
-    LinkList_Remove(&sndPlayerTable[heap->playerIndex].heapList, heap);
+    NNS_FndRemoveListObject(&sndPlayerTable[heap->playerIndex].heapList, heap);
 }
 
 // SndVoice_SetPriority: takes the voice out of its own list and the global list, stores the priority, then puts it
@@ -166,10 +166,10 @@ void SndVoice_SetPriority(SndVoice *voice, u8 priority) {
 
     player = voice->player;
     if (player != 0) {
-        LinkList_Remove(&player->voiceList, voice);
+        NNS_FndRemoveListObject(&player->voiceList, voice);
         voice->player = 0;
     }
-    LinkList_Remove(&sndVoiceActiveList, voice);
+    NNS_FndRemoveListObject(&sndVoiceActiveList, voice);
     voice->priority = priority;
     if (player != 0) {
         SndVoice_InsertSorted(&player->voiceList, voice);

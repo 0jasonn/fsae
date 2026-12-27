@@ -12,7 +12,7 @@ extern "C" const u16 bgExtPlttCntOffsets[];
 
 // Copies palette data with the DMA channel of the OAM ring, or with the CPU when it has none.
 static inline void CopyPalette(const void *src, void *dst, u32 size) {
-    s32 dmaNo = (u32)OamRing_dmaNo > 3 ? -1 : OamRing_dmaNo;
+    s32 dmaNo = (u32)GXi_DmaId > 3 ? -1 : GXi_DmaId;
 
     if (dmaNo != -1) {
         MIi_DmaCopy16(dmaNo, src, dst, size, 1);

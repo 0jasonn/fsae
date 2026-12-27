@@ -31,7 +31,7 @@ typedef struct SubtaskStatusSprite {
     u16 baseChar;     // 0x00: first character number of the colour
     u16 unk_02;
     u32 cellAnimIndex;
-    s32 animStep;     // 0x08: step passed to ResPlayer_AdvanceAndRefresh
+    s32 animStep;     // 0x08: step passed to NNS_G2dTickCellAnimation
     struct NNSG2dCellAnimation *anim; // 0x0c: cell animation of the link marker
 } SubtaskStatusSprite;
 
@@ -54,7 +54,7 @@ typedef struct OBJInfo {
     void *langCharBuf;                  // 0x10: character file of the language (subTask_init_obj_lang)
     NNSG2dCharacterData *langCharChunk; // 0x14
     void *cellBuf;                      // 0x18: cell file (initCellAnimation)
-    NNSG2dCellDataBank *cellBank;                // 0x1c: cell bank, passed to ResPlayer_Start
+    NNSG2dCellDataBank *cellBank;                // 0x1c: cell bank, passed to NNS_G2dInitCellAnimation
     void *animBuf;                      // 0x20: animation file
     KnbaBankHeader *animBank;                // 0x24: animation bank, the sequences are looked up in it
     NNSG2dImageProxy image;             // 0x28

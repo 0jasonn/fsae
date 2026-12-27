@@ -3,11 +3,11 @@
 #include "global.h"
 #include "sdk/fs/fs_file.h"
 
-// SndTable_ReadBlock: reads up to size bytes of the file block of table entry index into payload, starting offset bytes
+// NNS_SndArcReadFile: reads up to size bytes of the file block of table entry index into payload, starting offset bytes
 // into the block. Each read is capped by the state's limit word (size when that is zero) and by what is left of the
 // block. Returns the bytes read, or -1 when the index is out of range or a seek fails.
-extern "C" s32 SndTable_ReadBlock(s32 index, void *payload, s32 size, s32 offset);
-s32 SndTable_ReadBlock(s32 index, void *payload, s32 size, s32 offset) {
+extern "C" s32 NNS_SndArcReadFile(s32 index, void *payload, s32 size, s32 offset);
+s32 NNS_SndArcReadFile(s32 index, void *payload, s32 size, s32 offset) {
     SndArchive *archive;
     SndArchiveBlock *fat;
     SndArchiveEntry *entry;

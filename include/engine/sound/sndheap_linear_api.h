@@ -6,10 +6,10 @@
 #include "engine/entity.h"
 
 extern "C" {
-void *SndHeapPool_Pop(void **head);
-void SndHeap_ResetFlags(u32 *heap, u32 flags);
-void SndHeap_ResetHigh(u32 *heap);
-void SndHeap_Rewind(u32 *heap);
+void *UnitHeap_PopBlock(void **head);
+void NNS_FndFreeToFrmHeap(u32 *heap, u32 flags);
+void FrameHeap_FreeHigh(u32 *heap);
+void FrameHeap_FreeLow(u32 *heap);
 }
 
 #endif

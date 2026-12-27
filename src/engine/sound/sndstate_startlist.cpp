@@ -6,28 +6,28 @@
 #include "engine/menusound.h"
 
 extern "C" {
-u32 SndTable_GetWord14(s32 index);
+u32 NNS_SndArcGetFileAddress(s32 index);
 }
 
-// SndState_StartEntryList: looks the index up in the 0c table (SndState_LookupAt0c), takes the owner from the table word at
+// NNS_SndArcPlayerStartSeqArc: looks the index up in the 0c table (NNS_SndArcGetSeqArcInfo), takes the owner from the table word at
 // that entry and the owner's list entry at arg. When all three exist, passes the entry's byte, halfword and byte, the
-// entry, the owner, index and arg to SndState_StartEntryOwned. Returns 0 when one of the lookups fails.
-s32 SndState_StartEntryList(void *obj, s32 index, s32 arg) {
+// entry, the owner, index and arg to SndArc_StartSeqArc. Returns 0 when one of the lookups fails.
+s32 NNS_SndArcPlayerStartSeqArc(void *obj, s32 index, s32 arg) {
     MenuSoundEntry *entry;
     void *owner;
     MenuSoundEntry *listEntry;
 
-    entry = (MenuSoundEntry *)SndState_LookupAt0c(index);
+    entry = (MenuSoundEntry *)NNS_SndArcGetSeqArcInfo(index);
     if (entry == 0) {
         return 0;
     }
-    owner = (void *)SndTable_GetWord14(entry->fileIndex);
+    owner = (void *)NNS_SndArcGetFileAddress(entry->fileIndex);
     if (owner == 0) {
         return 0;
     }
-    listEntry = (MenuSoundEntry *)SndList_GetEntry(owner, arg);
+    listEntry = (MenuSoundEntry *)NNSi_SndSeqArcGetSeqInfo(owner, arg);
     if (listEntry == 0) {
         return 0;
     }
-    return SndState_StartEntryOwned((void * volatile *)obj, listEntry->playerIndex, listEntry->bankIndex, listEntry->playerPriority, listEntry, (MenuSoundData *)owner, index, arg);
+    return SndArc_StartSeqArc((void * volatile *)obj, listEntry->playerIndex, listEntry->bankIndex, listEntry->playerPriority, listEntry, (MenuSoundData *)owner, index, arg);
 }

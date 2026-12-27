@@ -5,8 +5,8 @@
 #include "engine/res_cursor_api.h"
 #include "engine/res_player_api.h"
 
-// ResDraw_SetSize (provisional name): stores the translation and its flag when the transformation is valid.
-void ResDraw_SetSize(ResDraw *draw, s32 x, s32 y) {
+// ResDraw_SetTranslation (provisional name): stores the translation and its flag when the transformation is valid.
+void ResDraw_SetTranslation(ResDraw *draw, s32 x, s32 y) {
     if (draw->type == 1) {
         u16 flags = draw->flags;
 
@@ -16,8 +16,8 @@ void ResDraw_SetSize(ResDraw *draw, s32 x, s32 y) {
     }
 }
 
-// ResDraw_SetPriority (provisional name): stores the rotation and its flag when the transformation is valid.
-void ResDraw_SetPriority(ResDraw *draw, u32 rotZ) {
+// ResDraw_SetRotation (provisional name): stores the rotation and its flag when the transformation is valid.
+void ResDraw_SetRotation(ResDraw *draw, u32 rotZ) {
     if (draw->type == 1) {
         u16 flags = draw->flags;
 
@@ -26,8 +26,8 @@ void ResDraw_SetPriority(ResDraw *draw, u32 rotZ) {
     }
 }
 
-// ResDraw_SetPos (provisional name): stores the scale and its flag when the transformation is valid.
-void ResDraw_SetPos(ResDraw *draw, u32 scaleX, u32 scaleY) {
+// ResDraw_SetScale (provisional name): stores the scale and its flag when the transformation is valid.
+void ResDraw_SetScale(ResDraw *draw, u32 scaleX, u32 scaleY) {
     if (draw->type == 1) {
         u16 flags = draw->flags;
 
@@ -50,9 +50,9 @@ void ResDraw_Reset(ResDraw *draw) {
     draw->scaleY = 0x1000;
 }
 
-// ResPlayer_Refresh (provisional name): takes the cell and the transformation of the current frame, and hands the character
+// CellAnimation_Update (provisional name): takes the cell and the transformation of the current frame, and hands the character
 // data of the cell to the transfer entry when the bank has such data.
-void ResPlayer_Refresh(NNSG2dCellAnimation *player) {
+void CellAnimation_Update(NNSG2dCellAnimation *player) {
     ResAnimContentSRT *content;
     NNSG2dCellDataBank *bank;
     u8 type;
@@ -73,11 +73,11 @@ void ResPlayer_Refresh(NNSG2dCellAnimation *player) {
     ResDraw_SetModeAndReset(draw, 1);
     if (type != 0) {
         if (type == 2) {
-            ResDraw_SetSize(draw, ((ResAnimContentT *)content)->transX, ((ResAnimContentT *)content)->transY);
+            ResDraw_SetTranslation(draw, ((ResAnimContentT *)content)->transX, ((ResAnimContentT *)content)->transY);
         } else {
-            ResDraw_SetPos(draw, content->scaleX, content->scaleY);
-            ResDraw_SetPriority(draw, content->rotZ);
-            ResDraw_SetSize(draw, content->transX, content->transY);
+            ResDraw_SetScale(draw, content->scaleX, content->scaleY);
+            ResDraw_SetRotation(draw, content->rotZ);
+            ResDraw_SetTranslation(draw, content->transX, content->transY);
         }
     }
     transferData = bank->vramTransfer;
@@ -93,31 +93,31 @@ void ResPlayer_Refresh(NNSG2dCellAnimation *player) {
     ObjEntry_Setup(*(u32 *)&player->transferState, transfer->srcDataOffset, transfer->szByte);
 }
 
-// ResPlayer_Start (provisional name): starts the sequence with the cells of cellBank, without a transfer entry.
-void ResPlayer_Start(NNSG2dCellAnimation *player, ResAnimSequence *sequence, NNSG2dCellDataBank *cellBank) {
+// NNS_G2dInitCellAnimation (provisional name): starts the sequence with the cells of cellBank, without a transfer entry.
+void NNS_G2dInitCellAnimation(NNSG2dCellAnimation *player, ResAnimSequence *sequence, NNSG2dCellDataBank *cellBank) {
     player->cellBank = cellBank;
     player->transferState = -1;
     ResDraw_SetModeAndReset(&player->draw, 1);
-    ResPlayer_Init(&player->cursor);
-    ResPlayer_SetCursorTableAndRefresh(player, sequence);
+    ResCursor_Init(&player->cursor);
+    NNS_G2dSetCellAnimationSequence(player, sequence);
 }
 
-// ResPlayer_SetCursorTableAndRefresh (provisional name): ResCursor_SetTableAndInit on the cursor, then ResPlayer_Refresh.
-void ResPlayer_SetCursorTableAndRefresh(NNSG2dCellAnimation *player, ResAnimSequence *sequence) {
+// NNS_G2dSetCellAnimationSequence (provisional name): ResCursor_SetTableAndInit on the cursor, then CellAnimation_Update.
+void NNS_G2dSetCellAnimationSequence(NNSG2dCellAnimation *player, ResAnimSequence *sequence) {
     ResCursor_SetTableAndInit(&player->cursor, sequence);
-    ResPlayer_Refresh(player);
+    CellAnimation_Update(player);
 }
 
-// ResPlayer_AdvanceAndRefresh (provisional name): when ResCursor_Tick changes the frame, ResPlayer_Refresh.
-void ResPlayer_AdvanceAndRefresh(NNSG2dCellAnimation *player, s32 frames) {
+// NNS_G2dTickCellAnimation (provisional name): when ResCursor_Tick changes the frame, CellAnimation_Update.
+void NNS_G2dTickCellAnimation(NNSG2dCellAnimation *player, s32 frames) {
     if (ResCursor_Tick(&player->cursor, frames) != 0) {
-        ResPlayer_Refresh(player);
+        CellAnimation_Update(player);
     }
 }
 
-// ResPlayer_SeekAndRefresh (provisional name): when ResCursor_SeekAndReset to index succeeds, ResPlayer_Refresh.
-void ResPlayer_SeekAndRefresh(NNSG2dCellAnimation *player, s32 index) {
+// NNS_G2dSetCellAnimationCurrentFrame (provisional name): when ResCursor_SeekAndReset to index succeeds, CellAnimation_Update.
+void NNS_G2dSetCellAnimationCurrentFrame(NNSG2dCellAnimation *player, s32 index) {
     if (ResCursor_SeekAndReset(&player->cursor, index) != 0) {
-        ResPlayer_Refresh(player);
+        CellAnimation_Update(player);
     }
 }

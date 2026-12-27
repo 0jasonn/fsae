@@ -45,14 +45,14 @@ void MessageTextRender::setField34(u8 value) {
 // Functions in this file (plain names from the debug build, C linkage):
 //   Knife::Message::MessageTextRender::initWithCanvas (0x020a0574, Knife_Message_MessageTextRender_initWithCanvas)
 
-extern "C" void Record_InitTable(void *canvas, void *bits, s32 cellWidth, s32 cellHeight, s32 depth);
+extern "C" void NNS_G2dCharCanvasInitForBG(void *canvas, void *bits, s32 cellWidth, s32 cellHeight, s32 depth);
 
 // MessageTextRender::initWithCanvas(void*, void*, unsigned short, unsigned long, unsigned long, unsigned long, unsigned long)
 // (0x020a0574): sets up the canvas from the pixel size (cells are 8 pixels), links the application field and clears the offset
 void Knife_Message_MessageTextRender_initWithCanvas(void *a, void *bits, void *buffer, u16 palette, u32 x, u32 y, u32 width, u32 height) {
     Knife::Message::MessageTextRender *self = (Knife::Message::MessageTextRender *)a;
 
-    Record_InitTable(&self->canvas, bits, width >> 3, height >> 3, 4);
+    NNS_G2dCharCanvasInitForBG(&self->canvas, bits, width >> 3, height >> 3, 4);
     self->drawer.source = KnifeApp_getFont(KnifeApp_getInstance());
     self->drawer.renderer = &self->canvas;
     self->drawer.charSpacing = 1;

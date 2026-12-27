@@ -43,7 +43,7 @@ void m4aSoundInit(void) {
             list = (u16 *)reader.getDataBuffer(0);
             count = (u32)reader.getDataSize(0) >> 1;
             for (i = 0; i < count; i++) {
-                SndTable_SetWord4(i, list[i]);
+                NNS_SndPlayerSetAllocatableChannel(i, list[i]);
             }
             reader.finalize();
         } else {
@@ -105,7 +105,7 @@ void m4aSoundMain(void) {
         }
     }
     if (m4aSoundWork.flags & 1) {
-        if (Menu_GetSlotWord(0xb) == 0) {
+        if (NNS_SndPlayerCountPlayingSeqByPlayerNo(0xb) == 0) {
             pause = 0;
             SndVoicePool_SetPaused(pause, pause);
             pauseWavePlayer(pause);
@@ -478,9 +478,9 @@ void m4aMusicSetVolume(u16 a, u16 b) {
 void m4aEnterManual(void) {
     m4aMPlayAllStop();
     Knife_Sound_System_update();
-    Menu_SetMasterVolume(0x7f);
-    SndTable_SetByte8(0, 0x7f);
-    SndTable_SetByte8(1, 0x7f);
+    NNS_SndSetMasterVolume(0x7f);
+    NNS_SndPlayerSetPlayerVolume(0, 0x7f);
+    NNS_SndPlayerSetPlayerVolume(1, 0x7f);
     SndMaster_SetPan(0);
 }
 

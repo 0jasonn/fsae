@@ -3,11 +3,11 @@
 #include "sdk/mi/mi_memory.h"
 #include "engine/oam_ring.h"
 
-// GX_Load*: copy palette/OAM/OBJ data into the engine A (GX_) or B (GXS_) VRAM, by DMA when OamRing_dmaNo holds a channel.
+// GX_Load*: copy palette/OAM/OBJ data into the engine A (GX_) or B (GXS_) VRAM, by DMA when GXi_DmaId holds a channel.
 
 void GX_LoadBGPltt(void *src, s32 offset, s32 size) {
     s32 dmaNo;
-    dmaNo = OamRing_dmaNo;
+    dmaNo = GXi_DmaId;
     if (dmaNo != -1) {
         if ((u32)size > 28) {
             if ((u32)dmaNo > 3) {
@@ -27,7 +27,7 @@ void GX_LoadBGPltt(void *src, s32 offset, s32 size) {
 
 void GXS_LoadBGPltt(void *src, s32 offset, s32 size) {
     s32 dmaNo;
-    dmaNo = OamRing_dmaNo;
+    dmaNo = GXi_DmaId;
     if (dmaNo != -1) {
         if ((u32)size > 28) {
             if ((u32)dmaNo > 3) {
@@ -47,7 +47,7 @@ void GXS_LoadBGPltt(void *src, s32 offset, s32 size) {
 
 void GX_LoadOBJPltt(void *src, s32 offset, s32 size) {
     s32 dmaNo;
-    dmaNo = OamRing_dmaNo;
+    dmaNo = GXi_DmaId;
     if (dmaNo != -1) {
         if ((u32)size > 28) {
             if ((u32)dmaNo > 3) {
@@ -67,7 +67,7 @@ void GX_LoadOBJPltt(void *src, s32 offset, s32 size) {
 
 void GXS_LoadOBJPltt(void *src, s32 offset, s32 size) {
     s32 dmaNo;
-    dmaNo = OamRing_dmaNo;
+    dmaNo = GXi_DmaId;
     if (dmaNo != -1) {
         if ((u32)size > 28) {
             if ((u32)dmaNo > 3) {
@@ -90,7 +90,7 @@ void GX_LoadOAM(const void *src, u32 offset, u32 size) {
     void *dst;
 
     dst = (void *)(0x7000000 + offset);
-    dmaNo = OamRing_dmaNo;
+    dmaNo = GXi_DmaId;
     if (dmaNo != -1) {
         if ((u32)size > 48) {
             if ((u32)dmaNo > 3) {
@@ -107,7 +107,7 @@ void GX_LoadOAM(const void *src, u32 offset, u32 size) {
 void GXS_LoadOAM(const void *src, u32 offset, u32 size) {
     s32 dmaNo;
 
-    dmaNo = OamRing_dmaNo;
+    dmaNo = GXi_DmaId;
     if (dmaNo != -1) {
         if ((u32)size > 48) {
             if ((u32)dmaNo > 3) {
@@ -126,7 +126,7 @@ void GX_LoadOBJ(void *src, s32 offset, s32 size) {
     void *dst;
 
     dst = (void *)(0x6400000 + offset);
-    dmaNo = OamRing_dmaNo;
+    dmaNo = GXi_DmaId;
     if (dmaNo != -1) {
         if ((u32)size > 48) {
             if ((u32)dmaNo > 3) {
@@ -145,7 +145,7 @@ void GXS_LoadOBJ(void *src, s32 offset, s32 size) {
     void *dst;
 
     dst = (void *)(0x6600000 + offset);
-    dmaNo = OamRing_dmaNo;
+    dmaNo = GXi_DmaId;
     if (dmaNo != -1) {
         if ((u32)size > 48) {
             if ((u32)dmaNo > 3) {

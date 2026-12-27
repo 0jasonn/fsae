@@ -63,11 +63,11 @@ void Knife_Message_TextLengthAnalyzer_onReadPlainText(void *a, const void *text)
     copy = *src;
     character = copy.readFirstCharacter(0);
     font = KnifeApp_getFont(KnifeApp_getInstance());
-    index = TextBox_FindRange(font, (u16)character);
+    index = NNS_G2dFontFindGlyphIndex(font, (u16)character);
     if (index == 0xffff) {
         index = font->data->defaultGlyph;
     }
-    width = TextBox_FindRangeEntry(font, index)->advance;
+    width = NNS_G2dFontGetCharWidthsFromIndex(font, index)->advance;
     self->counts[self->lineIndex] += (u16)width;
     self->charCount++;
 }

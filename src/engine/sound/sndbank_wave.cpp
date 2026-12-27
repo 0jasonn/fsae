@@ -51,7 +51,7 @@ BOOL SndBank_LoadWaveData(void *table, s32 waveNo, s32 fileIndex, void *record) 
     if (buffer == 0) {
         return 0;
     }
-    if (size != SndTable_ReadBlock(fileIndex, buffer, size, start)) {
+    if (size != NNS_SndArcReadFile(fileIndex, buffer, size, start)) {
         return 0;
     }
     DC_StoreRange(buffer, size);

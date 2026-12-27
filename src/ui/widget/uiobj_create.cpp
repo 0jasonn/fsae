@@ -7,7 +7,7 @@
 // otherwise returns the object initialised in place.
 
 void *ScrollButton_create(void *holder) {
-    void *obj = Heap_VirtualAlloc(*(void **)holder, 0x24);
+    void *obj = NNS_FndAllocFromAllocator(*(void **)holder, 0x24);
     if (obj == NULL) {
         goto null;
     }
@@ -20,7 +20,7 @@ null:
 }
 
 void *UIPanel_create(void *holder) {
-    void *obj = Heap_VirtualAlloc(*(void **)holder, 0x1c);
+    void *obj = NNS_FndAllocFromAllocator(*(void **)holder, 0x1c);
     if (obj == NULL) {
         goto null;
     }
@@ -34,7 +34,7 @@ null:
 
 // Provisional name. Allocate a rectangle and initialize it from local copies of its position and size.
 void *UIElement_createWithRect(void *holder, const s16 *position, const s16 *size) {
-    void *obj = Heap_VirtualAlloc(*(void **)holder, 0x14);
+    void *obj = NNS_FndAllocFromAllocator(*(void **)holder, 0x14);
 
     if (obj == NULL) {
         goto null;
@@ -61,7 +61,7 @@ null:
 // otherwise returns the object initialised in place.
 
 void *ItemsPanel_create(void *holder) {
-    void *obj = Heap_VirtualAlloc(*(void **)holder, 0x40);
+    void *obj = NNS_FndAllocFromAllocator(*(void **)holder, 0x40);
     if (obj == NULL) {
         goto null;
     }

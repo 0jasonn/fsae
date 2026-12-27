@@ -11,7 +11,7 @@ typedef struct SndStateBankEntry {
 } SndStateBankEntry;
 
 // Resolve a bank descriptor and process its four wave slots. Errors from nested lookups are returned unchanged.
-s32 SndState_AcquireBank(s32 index, u32 flags, void *record, s32 flag, MenuSoundData **out) {
+s32 NNSi_SndArcLoadBank(s32 index, u32 flags, void *record, s32 flag, MenuSoundData **out) {
     SndStateBankEntry *stateEntry;
     MenuSoundData *bank;
     void *wave;
@@ -19,7 +19,7 @@ s32 SndState_AcquireBank(s32 index, u32 flags, void *record, s32 flag, MenuSound
     s32 slot;
     SndStateAcquireDescriptor *descriptor;
 
-    stateEntry = (SndStateBankEntry *)SndState_LookupAt10(index);
+    stateEntry = (SndStateBankEntry *)NNS_SndArcGetBankInfo(index);
     if (stateEntry == 0) {
         return 4;
     }
@@ -29,16 +29,16 @@ s32 SndState_AcquireBank(s32 index, u32 flags, void *record, s32 flag, MenuSound
             return 8;
         }
     } else {
-        bank = (MenuSoundData *)SndTable_GetWord14((s32)stateEntry->bankIndex);
+        bank = (MenuSoundData *)NNS_SndArcGetFileAddress((s32)stateEntry->bankIndex);
     }
     slot = 0;
     do {
         if (stateEntry->waveIndices[slot] != 0xffff) {
-            descriptor = (SndStateAcquireDescriptor *)SndState_LookupAt14(stateEntry->waveIndices[slot]);
+            descriptor = (SndStateAcquireDescriptor *)NNS_SndArcGetWaveArcInfo(stateEntry->waveIndices[slot]);
             if (descriptor == 0) {
                 return 5;
             }
-            result = SndState_AcquireWaveArc(stateEntry->waveIndices[slot], flags, record, flag, &wave);
+            result = NNSi_SndArcLoadWaveArc(stateEntry->waveIndices[slot], flags, record, flag, &wave);
             if (result != 0) {
                 return result;
             }

@@ -12,10 +12,10 @@ void *SndBank_AcquireWaveArc(s32 index, void *record, s32 flag) {
     s32 entrySize;
     s32 bytesRead;
 
-    arc = (SndWaveArc *)SndTable_GetWord14(index);
+    arc = (SndWaveArc *)NNS_SndArcGetFileAddress(index);
     if (arc == 0) {
         data = 0;
-        if (SndTable_ReadBlock(index, sndArcState.hdr, 0x3c, 0) != 0x3c) {
+        if (NNS_SndArcReadFile(index, sndArcState.hdr, 0x3c, 0) != 0x3c) {
             return 0;
         }
         entrySize = data_021848b4[0x38 / 4] << 2;
@@ -31,7 +31,7 @@ void *SndBank_AcquireWaveArc(s32 index, void *record, s32 flag) {
             return 0;
         }
         data = 0;
-        bytesRead = SndTable_ReadBlock(index, arc, entrySize + 0x3c, 0);
+        bytesRead = NNS_SndArcReadFile(index, arc, entrySize + 0x3c, 0);
         if (bytesRead != entrySize + 0x3c) {
             return 0;
         }
@@ -39,7 +39,7 @@ void *SndBank_AcquireWaveArc(s32 index, void *record, s32 flag) {
         MI_CpuFill8(arc->waveAddress, 0, entrySize);
         DC_StoreRange(arc, doubleSize + 0x3c);
         if (flag != 0) {
-            SndTable_SetWord14(index, (u32)arc);
+            NNS_SndArcSetFileAddress(index, (u32)arc);
         }
     }
     return arc;

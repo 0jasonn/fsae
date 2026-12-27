@@ -6,7 +6,7 @@
 #include "engine/entity.h"
 
 extern "C" {
-s32 SndState_StartEntry(void *obj, s32 index);
+s32 NNS_SndArcPlayerStartSeq(void *obj, s32 index);
 }
 
 #endif

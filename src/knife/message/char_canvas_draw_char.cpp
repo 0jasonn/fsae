@@ -9,7 +9,7 @@ static const u32 rangeNotFound = 0x0000ffff;
 s32 NNS_G2dCharCanvasDrawChar(const void *canvas, void *source, s32 x, s32 y, s32 color, u16 ch) {
     const NNSG2dCharCanvas *self = (const NNSG2dCharCanvas *)canvas;
     const TclTextSource *token = (const TclTextSource *)source;
-    u32 range = TextBox_FindRange(token, ch);
+    u32 range = NNS_G2dFontFindGlyphIndex(token, ch);
     const NNSG2dFontResource *font;
     NNSG2dGlyph info;
     const NNSG2dGlyphWidth *glyph;
@@ -20,7 +20,7 @@ s32 NNS_G2dCharCanvasDrawChar(const void *canvas, void *source, s32 x, s32 y, s3
         range = font->defaultGlyph;
     }
 
-    glyph = TextBox_FindRangeEntry(token, range);
+    glyph = NNS_G2dFontGetCharWidthsFromIndex(token, range);
     font = token->data;
     info.width = glyph;
     const NNSG2dFontBitmap *descriptor = font->bitmap;

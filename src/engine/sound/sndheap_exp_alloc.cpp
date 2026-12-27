@@ -20,26 +20,26 @@ void *ExpHeap_AllocUsedBlock(ExpHeapInfo *info, ExpHeapBlock *freeBlock, u8 *blo
     ExpHeapBlock *usedBlock;
     u8 *header;
 
-    SndRangeTree_DecodeBounds(&top, freeBlock);
+    ExpHeap_GetBlockRegion(&top, freeBlock);
     bottom.end = top.end;
     bottom.start = (u8 *)(size + (u32)block);
     header = block - 0x10;
     top.end = header;
-    prev = SndRangeTree_UnlinkChild(&info->freeList, freeBlock);
+    prev = ExpHeap_RemoveBlock(&info->freeList, freeBlock);
     if ((u32)(top.end - top.start) < 0x14) {
         top.end = top.start;
     } else {
-        prev = SndRangeTree_InsertChild(&info->freeList, SndRangeTree_InitNode(&top, 0x4652), prev);
+        prev = ExpHeap_InsertBlock(&info->freeList, ExpHeap_InitBlock(&top, 0x4652), prev);
     }
     if ((u32)(bottom.end - bottom.start) < 0x14) {
         bottom.start = bottom.end;
     } else {
-        SndRangeTree_InsertChild(&info->freeList, SndRangeTree_InitNode(&bottom, 0x4652), prev);
+        ExpHeap_InsertBlock(&info->freeList, ExpHeap_InitBlock(&bottom, 0x4652), prev);
     }
     FillAllocMemory((ExpHeap *)((u8 *)info - 0x24), top.end, bottom.start - top.end);
     used.start = header;
     used.end = bottom.start;
-    usedBlock = SndRangeTree_InitNode(&used, 0x5544);
+    usedBlock = ExpHeap_InitBlock(&used, 0x5544);
     {
         u32 attr;
         u16 offset;
@@ -56,7 +56,7 @@ void *ExpHeap_AllocUsedBlock(ExpHeapInfo *info, ExpHeapBlock *freeBlock, u8 *blo
         gid = (u8)info->groupId;
         usedBlock->attribute = (attr & ~0xff) | (gid & 0xff);
     }
-    SndRangeTree_InsertChild(&info->usedList, usedBlock, info->usedList.tail);
+    ExpHeap_InsertBlock(&info->usedList, usedBlock, info->usedList.tail);
     return block;
 }
 #pragma opt_propagation reset
@@ -134,7 +134,7 @@ static inline ExpHeapBlock *FindPrevFree(ExpHeapInfo *info, const ExpHeapRegion 
         }
         if ((u8 *)block == region->end) {
             freeRegion->end = GetBlockEnd(block);
-            SndRangeTree_UnlinkChild(&info->freeList, block);
+            ExpHeap_RemoveBlock(&info->freeList, block);
         }
         break;
     }
@@ -149,11 +149,11 @@ BOOL ExpHeap_FreeRegion(ExpHeapInfo *info, ExpHeapRegion *region) {
     prevFree = FindPrevFree(info, region, &freeRegion);
     if (prevFree != 0 && GetBlockEnd(prevFree) == region->start) {
         freeRegion.start = (u8 *)prevFree;
-        prevFree = SndRangeTree_UnlinkChild(&info->freeList, prevFree);
+        prevFree = ExpHeap_RemoveBlock(&info->freeList, prevFree);
     }
     if ((u32)(freeRegion.end - freeRegion.start) < 0x10) {
         return FALSE;
     }
-    SndRangeTree_InsertChild(&info->freeList, SndRangeTree_InitNode(&freeRegion, 0x4652), prevFree);
+    ExpHeap_InsertBlock(&info->freeList, ExpHeap_InitBlock(&freeRegion, 0x4652), prevFree);
     return TRUE;
 }

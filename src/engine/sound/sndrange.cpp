@@ -11,36 +11,36 @@ extern SndList sndHeapRootList;
 extern u32 sndHeapRootListInitialized;
 }
 
-// SndRangeTree_Find: returns the deepest node whose range contains value (searching the children of each matching node),
+// HeapList_FindContaining: returns the deepest node whose range contains value (searching the children of each matching node),
 // or 0 when no node in the list contains it.
-extern "C" u8 *SndRangeTree_Find(SndList *list, u32 value);
-u8 *SndRangeTree_Find(SndList *list, u32 value) {
+extern "C" u8 *HeapList_FindContaining(SndList *list, u32 value);
+u8 *HeapList_FindContaining(SndList *list, u32 value) {
     u8 *node;
     u8 *found;
 
-    node = LinkList_Next(list, 0);
+    node = NNS_FndGetNextListObject(list, 0);
     if (node != 0) {
         do {
             if ((u32)((ExpHeap *)node)->start <= value && value < (u32)((ExpHeap *)node)->end) {
-                found = SndRangeTree_Find(&((ExpHeap *)node)->childList, value);
+                found = HeapList_FindContaining(&((ExpHeap *)node)->childList, value);
                 if (found == 0) {
                     found = node;
                 }
                 return found;
             }
-            node = LinkList_Next(list, node);
+            node = NNS_FndGetNextListObject(list, node);
         } while (node != 0);
     }
     return 0;
 }
 
-// SndRangeTree_ParentList: the child list of the node that contains the address of node (or the root list).
-extern "C" SndList *SndRangeTree_ParentList(u8 *node);
-SndList *SndRangeTree_ParentList(u8 *node) {
+// HeapList_FindParentList: the child list of the node that contains the address of node (or the root list).
+extern "C" SndList *HeapList_FindParentList(u8 *node);
+SndList *HeapList_FindParentList(u8 *node) {
     u8 *found;
     SndList *parent;
 
-    found = SndRangeTree_Find(&sndHeapRootList, (u32)node);
+    found = HeapList_FindContaining(&sndHeapRootList, (u32)node);
     parent = &sndHeapRootList;
     if (found != 0) {
         parent = &((ExpHeap *)found)->childList;
@@ -48,10 +48,10 @@ SndList *SndRangeTree_ParentList(u8 *node) {
     return parent;
 }
 
-// SndHeap_InitHead (0x020c2120, provisional name): sets up the head common to every heap kind (tag, range [start, end), flags), initialises its child
+// NNSi_FndInitHeapHead (0x020c2120, provisional name): sets up the head common to every heap kind (tag, range [start, end), flags), initialises its child
 // list and links it into the range tree.
 #pragma opt_propagation off
-void SndHeap_InitHead(void *obj, u32 tag, void *start, void *end, u16 flag) {
+void NNSi_FndInitHeapHead(void *obj, u32 tag, void *start, void *end, u16 flag) {
     ExpHeap *node = (ExpHeap *)obj;
     u32 bits;
 
@@ -62,11 +62,11 @@ void SndHeap_InitHead(void *obj, u32 tag, void *start, void *end, u16 flag) {
     node->start = (u8 *)start;
     node->end = (u8 *)end;
     node->attribute = bits;
-    SndList_Init(&node->childList, 4);
+    NNS_FndInitList(&node->childList, 4);
     if (sndHeapRootListInitialized == 0) {
-        SndList_Init(&sndHeapRootList, 4);
+        NNS_FndInitList(&sndHeapRootList, 4);
         sndHeapRootListInitialized = 1;
     }
-    SndList_Append(SndRangeTree_ParentList((u8 *)node), (u8 *)node);
+    NNS_FndAppendListObject(HeapList_FindParentList((u8 *)node), (u8 *)node);
 }
 #pragma opt_propagation reset

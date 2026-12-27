@@ -72,7 +72,7 @@ void TocChapter_freeSubTitles(void *holder, void *block) {
     if (block == NULL) {
         return;
     }
-    Heap_VirtualFree(*(void **)holder, block);
+    NNS_FndFreeToAllocator(*(void **)holder, block);
 }
 
 // TocChapter_freeSubPageNames(holder, block) (0x020b8a44, provisional name): the same code as TocChapter_freeSubTitles
@@ -80,5 +80,5 @@ void TocChapter_freeSubPageNames(void *holder, void *block) {
     if (block == NULL) {
         return;
     }
-    Heap_VirtualFree(*(void **)holder, block);
+    NNS_FndFreeToAllocator(*(void **)holder, block);
 }

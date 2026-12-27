@@ -23,11 +23,11 @@ typedef struct SndFader {
 #ifdef __cplusplus
 extern "C"
 #endif
-void *SndList_GetEntry(void *owner, s32 index);
+void *NNSi_SndSeqArcGetSeqInfo(void *owner, s32 index);
 #ifdef __cplusplus
 extern "C"
 #endif
-s32 SndList_GetEntryCount(void *owner);
+s32 NNSi_SndSeqArcGetSeqCount(void *owner);
 #ifdef __cplusplus
 extern "C"
 #endif
@@ -51,18 +51,18 @@ s32 SndFader_IsFinished(SndFader *fader);
 #ifdef __cplusplus
 extern "C"
 #endif
-void SndList_Init(SndList *list, s32 stride);
+void NNS_FndInitList(SndList *list, s32 stride);
 #ifdef __cplusplus
 extern "C"
 #endif
-void SndList_AddFirst(SndList *list, u8 *node);
+void List_SetFirstObject(SndList *list, u8 *node);
 #ifdef __cplusplus
 extern "C"
 #endif
-void SndList_Append(SndList *list, u8 *node);
+void NNS_FndAppendListObject(SndList *list, u8 *node);
 #ifdef __cplusplus
 extern "C"
 #endif
-void SndList_Prepend(SndList *list, u8 *node);
+void NNS_FndPrependListObject(SndList *list, u8 *node);
 
 #endif

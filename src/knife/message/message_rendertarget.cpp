@@ -39,8 +39,8 @@ s32 i_InitRenderTarget(int index, RenderTarget *target, const TextRenderSceneInf
         s16 posX = desc->posX;
         target->textStartX = posX;
         target->textStartY = posY;
-        Knife_Message_TextRenderer_setField50_54(target, desc->v28, desc->v2c);
-        Knife_Message_TextRenderer_setField58(target, desc->v30);
+        Knife_Message_RenderTarget_setPictogramOffset(target, desc->v28, desc->v2c);
+        Knife_Message_RenderTarget_setPictogramPriority(target, desc->v30);
     }
     if (Knife_Message_i_IsExText(desc->textId) && exTextState.getter != NULL) {
         text.clear();

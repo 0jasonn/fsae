@@ -4,18 +4,18 @@ extern "C" void SndVoice_InitAll(void) {
     SndVoice *voice;
     SndPlayer *player;
     s32 j;
-    SndList_Init(&sndVoiceActiveList, 20);
-    SndList_Init(&sndVoiceFreeList, 20);
+    NNS_FndInitList(&sndVoiceActiveList, 20);
+    NNS_FndInitList(&sndVoiceFreeList, 20);
     for (i = 0; i < 16; i++) {
         voice = &sndVoiceTable[i];
         voice->state = 0;
         voice->track = i;
-        SndList_Append(&sndVoiceFreeList, (u8 *)voice);
+        NNS_FndAppendListObject(&sndVoiceFreeList, (u8 *)voice);
     }
     for (j = 0; j < 32; j++) {
         player = &sndPlayerTable[j];
-        SndList_Init(&player->voiceList, 12);
-        SndList_Init(&player->heapList, 0);
+        NNS_FndInitList(&player->voiceList, 12);
+        NNS_FndInitList(&player->heapList, 0);
         player->volume = 0x7f;
         player->playableSeqCount = 1;
         player->channelMask = 0;

@@ -20,7 +20,7 @@ TocChapter *TocChapterList_allocItems(void *holder, u32 count) {
     u32 n;
 
     n = (count == 0) ? 1 : count;
-    items = (TocChapter *)Heap_VirtualAlloc(*(void **)holder, n * 0x18);
+    items = (TocChapter *)NNS_FndAllocFromAllocator(*(void **)holder, n * 0x18);
     if (items == NULL) {
         return NULL;
     }

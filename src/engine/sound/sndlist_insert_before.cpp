@@ -2,7 +2,7 @@
 #include "engine/sound/sndlink.h"
 
 // Inserts node immediately before before, or appends it when before is null.
-extern "C" void SndList_InsertBefore(SndList *list, u8 *before, void *nodeArg) {
+extern "C" void NNS_FndInsertListObject(SndList *list, u8 *before, void *nodeArg) {
     u8 *node = (u8 *)nodeArg;
     u16 stride;
     SndLink *beforeLink;
@@ -10,11 +10,11 @@ extern "C" void SndList_InsertBefore(SndList *list, u8 *before, void *nodeArg) {
     SndLink *previousLink;
 
     if (before == 0) {
-        SndList_Append(list, node);
+        NNS_FndAppendListObject(list, node);
         return;
     }
     if (before == list->first) {
-        SndList_Prepend(list, node);
+        NNS_FndPrependListObject(list, node);
         return;
     }
     stride = list->stride;

@@ -1,7 +1,7 @@
 #ifndef SDK_GX_GX_LOAD_H
 #define SDK_GX_GX_LOAD_H
 
-// TwlSDK GX loads into palette RAM, OAM and VRAM (GX_ engine A, GXS_ engine B), by DMA when OamRing_dmaNo holds a
+// TwlSDK GX loads into palette RAM, OAM and VRAM (GX_ engine A, GXS_ engine B), by DMA when GXi_DmaId holds a
 // channel. The extended palettes and textures sit in banks that are not CPU-visible: the Begin call maps the banks to
 // the LCDC and records their address, the Load calls copy into them, the End call waits for the copy and maps the banks
 // back.

@@ -2,11 +2,11 @@
 #include "global.h"
 #include "knife/message/text_box_api.h"
 
-// TextBox_LookupEntry (provisional name, TextBox_LookupEntry): maps value through the range entry. The kind halfword at +4
+// Font_GetGlyphIndex (provisional name, Font_GetGlyphIndex): maps value through the range entry. The kind halfword at +4
 // selects the rule: 0 base at +0xc plus value - low (low at +0), 1 a halfword table at +0xc indexed by value - low, 2 a
 // binary search of the count at +0xc (records of two halfwords, key then value, from +0xe); 0xffff for other kinds or
 // when no key matches.
-u32 TextBox_LookupEntry(NNSG2dFontCodeMap *entry, u32 value) {
+u32 Font_GetGlyphIndex(NNSG2dFontCodeMap *entry, u32 value) {
     // One record of method 2
     struct CodePair {
         u16 code;

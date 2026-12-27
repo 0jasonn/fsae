@@ -26,7 +26,7 @@ PaneItem *PaneItem_allocArray(void *owner, s32 count) {
     PaneItem *slot;
     u32 i;
 
-    array = (PaneItem *)Heap_VirtualAlloc(*(void **)owner, (count == 0 ? 1 : count) << 3);
+    array = (PaneItem *)NNS_FndAllocFromAllocator(*(void **)owner, (count == 0 ? 1 : count) << 3);
     if (array == NULL) {
         return NULL;
     }
@@ -58,5 +58,5 @@ void Window_releaseItems(void *heap, PaneItem *items, u32 count) {
     for (i = 0; i < count; i++) {
         Pane_releaseItemNoop(&items[i], heap);
     }
-    Heap_VirtualFree(*(void **)heap, items);
+    NNS_FndFreeToAllocator(*(void **)heap, items);
 }

@@ -6,10 +6,10 @@
 #include "engine/table_set_api.h"
 
 // table_set: functions ResPlayerPool_advance (0x020bc280) and ResPlayerPool_seek (0x020bc2a8), provisional names. Each looks the
-// index up with ResPlayerPool_getPlayer and passes value to its own setter (ResPlayer_AdvanceAndRefresh and ResPlayer_SeekAndRefresh).
+// index up with ResPlayerPool_getPlayer and passes value to its own setter (NNS_G2dTickCellAnimation and NNS_G2dSetCellAnimationCurrentFrame).
 
 // ResPlayerPool_advance(self, index, value) (0x020bc280, provisional name): 0 when there is no entry, otherwise sets the
-// entry through ResPlayer_AdvanceAndRefresh and returns 1
+// entry through NNS_G2dTickCellAnimation and returns 1
 s32 ResPlayerPool_advance(u8 *self, s32 index, s32 value) {
     NNSG2dCellAnimation *entry;
 
@@ -17,11 +17,11 @@ s32 ResPlayerPool_advance(u8 *self, s32 index, s32 value) {
     if (entry == NULL) {
         return 0;
     }
-    ResPlayer_AdvanceAndRefresh(entry, value);
+    NNS_G2dTickCellAnimation(entry, value);
     return 1;
 }
 
-// ResPlayerPool_seek(self, index, value) (0x020bc2a8, provisional name): the same with ResPlayer_SeekAndRefresh
+// ResPlayerPool_seek(self, index, value) (0x020bc2a8, provisional name): the same with NNS_G2dSetCellAnimationCurrentFrame
 s32 ResPlayerPool_seek(u8 *self, s32 index, s32 value) {
     NNSG2dCellAnimation *entry;
 
@@ -29,6 +29,6 @@ s32 ResPlayerPool_seek(u8 *self, s32 index, s32 value) {
     if (entry == NULL) {
         return 0;
     }
-    ResPlayer_SeekAndRefresh(entry, value);
+    NNS_G2dSetCellAnimationCurrentFrame(entry, value);
     return 1;
 }

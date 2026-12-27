@@ -18,11 +18,11 @@ void Menu_NoOp2(void) {
 //   Menu_InitPool (Menu_InitPool)
 
 extern "C" {
-s32 SndState_GetEntryCount(s32 value);
-s32 SndState_GetBlockWord(void);
-void SndSys_Init(void *obj);
-void Menu_ClearRef(void *obj);
-void SndSys_Shutdown(void);
+s32 NNS_SndArcGetSeqArcSeqCount(s32 value);
+s32 NNS_SndArcGetSeqCount(void);
+void NNS_SndInit(void *obj);
+void NNS_SndHandleInit(void *obj);
+void NNS_SndMain(void);
 }
 
 // Menu_InitPool (0x020bec80): sets up the pool object: the entries (id -1), the extra object at +0x234, the counts
@@ -30,20 +30,20 @@ void SndSys_Shutdown(void);
 void Menu_InitPool(MenuPool *pool, s32 value) {
     u32 i;
 
-    SndSys_Init(pool);
+    NNS_SndInit(pool);
     NNS_SndArcInitOnMemory((SndArchive *)&pool->archive, (void *)value);
-    SndState_SetupPlayers(0);
+    NNS_SndArcPlayerSetup(0);
     for (i = 0; i < 16; i++) {
-        Menu_ClearRef(&pool->entries[i]);
+        NNS_SndHandleInit(&pool->entries[i]);
         pool->entries[i].id = -1;
         pool->entries[i].unk_08 = 0;
         pool->entries[i].unk_0c = 0;
     }
-    Menu_ClearRef(&pool->unk_234);
+    NNS_SndHandleInit(&pool->unk_234);
     *(s32 *)((u8 *)pool + 0x238) = -1;
     *(s32 *)((u8 *)pool + 0x23c) = 0;
     pool->current = 0;
-    pool->count = SndState_GetEntryCount(0);
-    pool->unk_0c = SndState_GetBlockWord();
+    pool->count = NNS_SndArcGetSeqArcSeqCount(0);
+    pool->unk_0c = NNS_SndArcGetSeqCount();
     pool->ready = 1;
 }

@@ -9,7 +9,7 @@
 struct SndVoice;
 struct SndVoiceRef;
 
-// Heap of a sound player (allocated by SndSys_StartSlot, the heap memory follows): a voice takes one while it plays
+// Heap of a sound player (allocated by NNS_SndPlayerCreateHeap, the heap memory follows): a voice takes one while it plays
 typedef struct SndPlayerHeap {
     /* 00 */ u8 *prev;           // links of SndPlayer::heapList
     /* 04 */ u8 *next;
@@ -62,9 +62,9 @@ extern "C" {
 extern SndPlayer sndPlayerTable[32];
 extern SndVoice sndVoiceTable[16];
 extern SndList sndVoiceActiveList;
-void SndRecord_Free(SndRecord *record);
+void NNS_SndHeapDestroy(SndRecord *record);
 void SndChannel_Unlock(u32 mask);
-void LinkList_Remove(void *list, void *node);
+void NNS_FndRemoveListObject(void *list, void *node);
 void SndVoice_InsertSorted(SndList *list, SndVoice *voice);
 void SndVoice_InsertGlobal(SndVoice *voice);
 #ifdef __cplusplus

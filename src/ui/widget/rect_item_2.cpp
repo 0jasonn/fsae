@@ -53,7 +53,7 @@ void **TocChapter_allocSubTitles(void *holder, s32 count) {
     void **slot;
     u32 i;
 
-    array = (void **)Heap_VirtualAlloc(*(void **)holder, (count == 0 ? 1 : count) << 2);
+    array = (void **)NNS_FndAllocFromAllocator(*(void **)holder, (count == 0 ? 1 : count) << 2);
     if (array == NULL) {
         return NULL;
     }
@@ -72,7 +72,7 @@ void **TocChapter_allocSubPageNames(void *holder, s32 count) {
     void **slot;
     u32 i;
 
-    array = (void **)Heap_VirtualAlloc(*(void **)holder, (count == 0 ? 1 : count) << 2);
+    array = (void **)NNS_FndAllocFromAllocator(*(void **)holder, (count == 0 ? 1 : count) << 2);
     if (array == NULL) {
         return NULL;
     }
@@ -112,7 +112,7 @@ void TocChapterList_freeItems(void *holder, TocChapter *items, s32 count) {
     for (i = 0; i < (u32)count; i++) {
         TocChapter_release(&items[i], holder);
     }
-    Heap_VirtualFree(*(void **)holder, items);
+    NNS_FndFreeToAllocator(*(void **)holder, items);
 }
 
 // TocChapterList_load(self, arg, obj, holder) (0x020b8c78, provisional name): calls slot 3 of obj with the tag

@@ -6,7 +6,7 @@
 #include "engine/entity.h"
 
 extern "C" {
-void Record_InitSized(u8 *self, u32 a, u32 b, u32 c, u32 d);
+void NNS_G2dCharCanvasInitForOBJ2DRect(u8 *self, u32 a, u32 b, u32 c, u32 d);
 }
 
 #endif

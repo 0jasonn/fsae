@@ -39,7 +39,7 @@ void **UIPanel_allocChildren(void *holder, s32 count) {
     void **slot;
     u32 i;
 
-    array = (void **)Heap_VirtualAlloc(*(void **)holder, (count == 0 ? 1 : count) << 2);
+    array = (void **)NNS_FndAllocFromAllocator(*(void **)holder, (count == 0 ? 1 : count) << 2);
     if (array == NULL) {
         return NULL;
     }
@@ -70,7 +70,7 @@ void UIPanel_freeChildren(void *holder, void *block) {
     if (block == NULL) {
         return;
     }
-    Heap_VirtualFree(*(void **)holder, block);
+    NNS_FndFreeToAllocator(*(void **)holder, block);
 }
 
 // Releases a child through its first vtable slot, then frees its storage from the holder's heap.
@@ -79,7 +79,7 @@ void UIPanel_deleteChild(void *holder, void *obj) {
         return;
     }
     ((UIElement *)obj)->release(holder);
-    Heap_VirtualFree(*(void **)holder, obj);
+    NNS_FndFreeToAllocator(*(void **)holder, obj);
 }
 
 // UIPanel_update(self, arg, pos) (0x020b81dc, provisional name): unless the list is frozen, moves its bounds to pos

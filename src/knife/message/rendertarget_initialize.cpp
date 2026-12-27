@@ -63,7 +63,7 @@ s32 RenderTarget::initialize_forBG(void *area, bool main, int bgIndex, int charO
     base += charOffset * (color ? 0x40 : 0x20);
     if (area != NULL)
         base = (u8 *)area;
-    Record_InitTable(&this->canvas, base, widthCells, heightCells, color ? 8 : 4);
+    NNS_G2dCharCanvasInitForBG(&this->canvas, base, widthCells, heightCells, color ? 8 : 4);
 
     this->charBase = base;
     this->oamBase = NULL;
@@ -127,9 +127,9 @@ s32 RenderTarget::initialize_forOBJ(void *area, GXOamAttr *oam, bool main, int c
     if (area != NULL)
         base = (u8 *)area;
     if (vramMode != 0) {
-        Record_InitShape((u8 *)&this->canvas, (u32)base, widthCells, heightCells, color256 ? 8 : 4);
+        NNS_G2dCharCanvasInitForOBJ1D((u8 *)&this->canvas, (u32)base, widthCells, heightCells, color256 ? 8 : 4);
     } else {
-        Record_InitSized((u8 *)&this->canvas, (u32)base, widthCells, heightCells, color256 ? 8 : 4);
+        NNS_G2dCharCanvasInitForOBJ2DRect((u8 *)&this->canvas, (u32)base, widthCells, heightCells, color256 ? 8 : 4);
     }
     if (oam == NULL)
         oam = main ? (GXOamAttr *)0x07000000 : (GXOamAttr *)0x07000400;

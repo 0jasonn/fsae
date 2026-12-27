@@ -29,14 +29,14 @@ void ItemsPanel_drawChapterRow(ItemsPanel *slider, const CtrlItemEntry &entry, s
     numberPos[1] = y;
     TclCanvas_initObj(&numberCanvas, 0, numberPos, numberSize, SOURCE(slider), 0);
     Wstr_Snprintf(number, 10, ctrlListNumberFormat, index + 1);
-    TclText_DrawBlockAligned(&numberCanvas.drawer, 0, 0, 0x20, 0x20, 1, 0x480, number, StepOf(&numberCanvas));
+    TextCanvas_DrawTextRect(&numberCanvas.drawer, 0, 0, 0x20, 0x20, 1, 0x480, number, StepOf(&numberCanvas));
     textSize[0] = 0x14;
     textSize[1] = 4;
     textPos[0] = 0x10;
     textPos[1] = y;
     TclCanvas_initObj(&textCanvas, 0, textPos, textSize, SOURCE(slider), 0);
     text = (const u16 *)entry.obj;
-    TclText_DrawBlock(&textCanvas.drawer, 0, 0x10, 1, 0x20a, text, StepOf(&textCanvas));
+    TextCanvas_DrawText(&textCanvas.drawer, 0, 0x10, 1, 0x20a, text, StepOf(&textCanvas));
     ManualButton_setUseAltCell(slider->rows[slot], entry.flag);
     slider->rows[slot]->setEnabled(1);
     slider->rowItems[slot] = index;
@@ -67,7 +67,7 @@ void ItemsPanel_drawSubPageRows(ItemsPanel *slider, const CtrlItemEntry *entries
             textPos[1] = slot * 3 + 0x12;
             TclCanvas_initObj(&canvas, 0, textPos, textSize, SOURCE(slider), 0);
             text = (const u16 *)entries[i].obj;
-            TclText_DrawBlock(&canvas.drawer, 0, 0x10, 1, 0x20a, text, StepOf(&canvas));
+            TextCanvas_DrawText(&canvas.drawer, 0, 0x10, 1, 0x20a, text, StepOf(&canvas));
             ManualButton_setUseAltCell(slider->rows[slot], entries[i].flag);
             slider->rows[slot]->setEnabled(1);
             slider->rowItems[slot] = index;

@@ -24,8 +24,8 @@ s32 SetupTextRenderer(const TextRenderSceneInfo *info, Language language, IExTex
     subPictogramRenderer.assignOam(oam.sub + info->pictSubFirst, info->pictSubCount);
     subPictogramRenderer.setCharInfo(&info->pictSub);
     subPictogramRenderer.clearAllPictogram();
-    Knife_Message_TextRenderer_setField64(&messageTextRenderer, &mainPictogramRenderer);
-    Knife_Message_TextRenderer_setField68(&messageTextRenderer, &subPictogramRenderer);
+    Knife_Message_TextRenderer_setMainPictogramRenderer(&messageTextRenderer, &mainPictogramRenderer);
+    Knife_Message_TextRenderer_setSubPictogramRenderer(&messageTextRenderer, &subPictogramRenderer);
     for (bufferIndex = 0; bufferIndex < 4; bufferIndex++) {
         messageTextRenderer.setScreenBuffer(info->bgBuffers[bufferIndex], true, bufferIndex);
         messageTextRenderer.setScreenBuffer(info->objBuffers[bufferIndex], false, bufferIndex);

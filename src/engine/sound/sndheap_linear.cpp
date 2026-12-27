@@ -4,18 +4,18 @@
 #include "engine/sound/sndheap_exp.h"
 
 // Linear heaps (FrameHeap): low is the end of the memory taken from the start, high the begin of what is taken from the end.
-extern "C" void *SndHeap_AllocLow(u32 *heap, u32 size, u32 align);
-extern "C" void *SndHeap_AllocHigh(u32 *heap, u32 size, u32 align);
+extern "C" void *FrameHeap_AllocLow(u32 *heap, u32 size, u32 align);
+extern "C" void *FrameHeap_AllocHigh(u32 *heap, u32 size, u32 align);
 
-// SndHeap_Rewind: moves the low cursor back to the region start and clears the first word of the high chain.
-void SndHeap_Rewind(u32 *heap) {
+// FrameHeap_FreeLow: moves the low cursor back to the region start and clears the first word of the high chain.
+void FrameHeap_FreeLow(u32 *heap) {
     ((FrameHeap *)heap)->low = ((FrameHeap *)heap)->start;
     ((FrameHeap *)heap)->states = NULL;
 }
 
-// SndHeap_ResetHigh: points the prev word of every node in the high chain at the region end, then sets the high cursor to
+// FrameHeap_FreeHigh: points the prev word of every node in the high chain at the region end, then sets the high cursor to
 // the region end.
-void SndHeap_ResetHigh(u32 *heap) {
+void FrameHeap_FreeHigh(u32 *heap) {
     FrameHeapState *node;
 
     node = ((FrameHeap *)heap)->states;
@@ -28,10 +28,10 @@ void SndHeap_ResetHigh(u32 *heap) {
     ((FrameHeap *)heap)->high = ((FrameHeap *)heap)->end;
 }
 
-// SndHeap_InitLinear: aligns the region [base, base + size) to 4 bytes at both ends and initialises it through
-// SndHeap_InitRegion. Returns 0 when the region is empty or smaller than 0x30 bytes.
-extern "C" void *SndHeap_InitLinear(u32 base, u32 size, u16 b);
-void *SndHeap_InitLinear(u32 base, u32 size, u16 b) {
+// NNS_FndCreateFrmHeapEx: aligns the region [base, base + size) to 4 bytes at both ends and initialises it through
+// FrameHeap_Init. Returns 0 when the region is empty or smaller than 0x30 bytes.
+extern "C" void *NNS_FndCreateFrmHeapEx(u32 base, u32 size, u16 b);
+void *NNS_FndCreateFrmHeapEx(u32 base, u32 size, u16 b) {
     u32 start;
     u32 end;
 
@@ -42,6 +42,6 @@ void *SndHeap_InitLinear(u32 base, u32 size, u16 b) {
     if (start > end || end - start < 0x30) {
         return 0;
     }
-    return SndHeap_InitRegion((u32 *)start, end, b);
+    return FrameHeap_Init((u32 *)start, end, b);
 }
 

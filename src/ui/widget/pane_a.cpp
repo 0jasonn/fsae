@@ -59,7 +59,7 @@ void Pane_releaseChildren(Pane *self, void *heap) {
     s32 i;
 
     for (i = 0; i < self->childCount; i++) {
-        lobby_releaseObj(heap, self->children[i]);
+        Page_releasePane(heap, self->children[i]);
     }
     Pane_freeBlock(heap, self->children);
 }
@@ -69,7 +69,7 @@ void Pane_freeBlock(void *heap, void *block) {
     if (block == NULL) {
         return;
     }
-    Heap_VirtualFree(*(void **)heap, block);
+    NNS_FndFreeToAllocator(*(void **)heap, block);
 }
 
 // Pane_allocChildren(self, owner, capacity) (0x020b56b8, provisional name): allocates the child array and stores the capacity
@@ -85,7 +85,7 @@ void **Pane_allocPtrArray(void *owner, s32 count) {
     void **slot;
     u32 i;
 
-    array = (void **)Heap_VirtualAlloc(*(void **)owner, (count == 0 ? 1 : count) << 2);
+    array = (void **)NNS_FndAllocFromAllocator(*(void **)owner, (count == 0 ? 1 : count) << 2);
     if (array == NULL) {
         return NULL;
     }

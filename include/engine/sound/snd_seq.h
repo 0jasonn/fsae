@@ -16,12 +16,12 @@ void SndVoice_Release(SndVoice *voice);
 void SndVoice_Reset(SndVoice *voice);
 void SndVoice_InsertGlobal(SndVoice *voice);
 void SndVoice_InsertSorted(SndList *list, SndVoice *voice);
-void Menu_ReleaseRef(void * volatile *ref);
+void NNS_SndHandleReleaseSeq(void * volatile *ref);
 void SndVoice_Stop(SndVoice *voice);
 SndVoice *SndVoice_Allocate(s32 priority);
 extern SndList sndVoiceFreeList;
 extern s16 sndDecibelSquareTable[];
-void SndList_InsertBefore(SndList *list, u8 *before, void *node);
+void NNS_FndInsertListObject(SndList *list, u8 *before, void *node);
 void SndVoice_SetPriority(SndVoice *voice, u8 priority);
 #ifdef __cplusplus
 }

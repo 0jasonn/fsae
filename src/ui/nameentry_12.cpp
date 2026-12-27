@@ -4,11 +4,11 @@
 #include "ui/groupselectuiview.h"
 
 // Functions in this file (provisional name for a func_ address):
-//   nameEntryUIView_clearWork nameEntryUIView_clearWork (0x020afc70)
+//   groupSelectUIView_clearWork groupSelectUIView_clearWork (0x020afc70)
 
-// nameEntryUIView_clearWork (0x020afc70): resets the group select view (groupSelectUIView): view id 4, no rooms, no
+// groupSelectUIView_clearWork (0x020afc70): resets the group select view (groupSelectUIView): view id 4, no rooms, no
 // dialog and the first state
-void nameEntryUIView_clearWork(void *self) {
+void groupSelectUIView_clearWork(void *self) {
     groupSelectUIView *view = (groupSelectUIView *)self;
 
     view->viewId = 4;

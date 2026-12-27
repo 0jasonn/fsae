@@ -5,7 +5,7 @@
 #include "sdk/snd/snd_channel.h"
 
 extern "C" {
-void SndSlot_ReleaseAll(s32 arg);
+void NNS_SndPlayerStopSeqAll(s32 arg);
 void SndCapture_Stop(void);
 void SndTrack_StopAll(s32 value);
 }
@@ -15,12 +15,12 @@ extern "C" u8 sndDriverInfoBuffer[]; // the two driver buffers, 0x11e0 bytes eac
 
 #define SND_DRIVER_BUFFER_SIZE 0x11e0
 
-// SndSys_StopAll: releases the slots, clears the surround decay and the timer, then flushes the commands and waits for
+// NNS_SndStopSoundAll: releases the slots, clears the surround decay and the timer, then flushes the commands and waits for
 // the last one.
-void SndSys_StopAll(void) {
+void NNS_SndStopSoundAll(void) {
     u32 tag;
 
-    SndSlot_ReleaseAll(0);
+    NNS_SndPlayerStopSeqAll(0);
     SndTrack_StopAll(0);
     SndCapture_Stop();
     SNDi_SetSurroundDecay(0);
@@ -76,13 +76,13 @@ s32 SndSys_ReadChannelInfoCurrent(s32 index, void *entry) {
     return SND_ReadChannelInfo((const SndChannelWork *)table, index, (SndChannelInfo *)entry);
 }
 
-// SndSys_ExitStopTimer: sound exit callback (A). Runs SndSys_StopActiveTimer, stops the timer, then flushes the commands and waits for
+// SndSys_PreSleepCallback: sound exit callback (A). Runs SndCapture_BeginSleep, stops the timer, then flushes the commands and waits for
 // the last one.
-extern "C" void SndSys_ExitStopTimer(void);
-void SndSys_ExitStopTimer(void) {
+extern "C" void SndSys_PreSleepCallback(void);
+void SndSys_PreSleepCallback(void) {
     u32 tag;
 
-    SndSys_StopActiveTimer();
+    SndCapture_BeginSleep();
     SND_StopTimer(0, 0, 0, 0);
     tag = SND_GetCurrentCommandTag();
     SND_FlushCommand(1);

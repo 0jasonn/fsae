@@ -13,7 +13,7 @@ typedef struct RecordShapeTable {
     RecordShapeEntry entry[4][4];
 } RecordShapeTable;
 
-// The low half of the record's flag word that Record_InitShape builds from the table
+// The low half of the record's flag word that NNS_G2dCharCanvasInitForOBJ1D builds from the table
 typedef struct RecordShapeBits {
     u32 shape : 8;
     u32 size : 8;
@@ -24,8 +24,8 @@ extern const RecordShapeTable recordShapeTable;
 extern u8 charCanvasVtbl1D[];
 
 extern "C" {
-void Record_InitShape(u8 *self, u32 a, u32 width, u32 height, u32 d);
-void Record_Init(u8 *self, u32 a, u32 b, u32 c, u32 d, u32 e, u32 f);
+void NNS_G2dCharCanvasInitForOBJ1D(u8 *self, u32 a, u32 width, u32 height, u32 d);
+void CharCanvas_InitCommon(u8 *self, u32 a, u32 b, u32 c, u32 d, u32 e, u32 f);
 }
 
 #endif

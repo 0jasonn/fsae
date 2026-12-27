@@ -4,8 +4,8 @@
 
 extern "C" u8 charCanvasVtblContinuous[];
 
-// Record_InitTable (provisional name): Record_Init with the table charCanvasVtblContinuous as e and b as f.
-extern "C" void Record_InitTable(u8 *self, u32 a, u32 b, u32 c, u32 d);
-void Record_InitTable(u8 *self, u32 a, u32 b, u32 c, u32 d) {
-    Record_Init(self, a, b, c, d, (u32)charCanvasVtblContinuous, b);
+// NNS_G2dCharCanvasInitForBG (provisional name): CharCanvas_InitCommon with the table charCanvasVtblContinuous as e and b as f.
+extern "C" void NNS_G2dCharCanvasInitForBG(u8 *self, u32 a, u32 b, u32 c, u32 d);
+void NNS_G2dCharCanvasInitForBG(u8 *self, u32 a, u32 b, u32 c, u32 d) {
+    CharCanvas_InitCommon(self, a, b, c, d, (u32)charCanvasVtblContinuous, b);
 }

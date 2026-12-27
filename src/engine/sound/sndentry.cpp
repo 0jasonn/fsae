@@ -73,13 +73,13 @@ void SndEntry_Stop(SndEntry *entry) {
 // flag.
 void SndEntry_Release(SndEntry *entry) {
     SndChannel_ClearWord4(entry->channelIndex);
-    LinkList_Remove(sndEntryActiveList, entry);
+    NNS_FndRemoveListObject(sndEntryActiveList, entry);
     entry->flags &= ~1;
 }
 
-// SndSys_ClearWords: clears two state words.
-extern "C" void SndSys_ClearWords(void);
-void SndSys_ClearWords(void) {
+// SndCapture_Init: clears two state words.
+extern "C" void SndCapture_Init(void);
+void SndCapture_Init(void) {
     data_02184814 = 0;
     sndCaptureState = 0;
 }

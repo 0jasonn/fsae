@@ -10,8 +10,8 @@ void SND_InvalidateBankData(void *obj, void *end);
 void SND_InvalidateWaveData(void *obj, void *end);
 }
 
-extern "C" u32 SndTable_GetWord14(s32 index);
-extern "C" void SndTable_SetWord14(s32 index, u32 value);
+extern "C" u32 NNS_SndArcGetFileAddress(s32 index);
+extern "C" void NNS_SndArcSetFileAddress(s32 index, u32 value);
 
 // SndBank_Detach: when data is not null, disables interrupts, exchanges the current archive pointer with data, and clears the table
 // entry at index when it belongs to obj. Then the pointer is restored and the interrupts too.
@@ -24,8 +24,8 @@ void SndBank_Detach(void *obj, void *data, s32 index) {
     }
     irq = OS_DisableInterrupts();
     saved = NNS_SndArcSetCurrent((SndArchive *)data);
-    if ((u32)obj == SndTable_GetWord14(index)) {
-        SndTable_SetWord14(index, 0);
+    if ((u32)obj == NNS_SndArcGetFileAddress(index)) {
+        NNS_SndArcSetFileAddress(index, 0);
     }
     NNS_SndArcSetCurrent(saved);
     OS_RestoreInterrupts(irq);

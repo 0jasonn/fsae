@@ -84,7 +84,7 @@ BOOL Layout_build(NTPGLayout *self, void *holder, NTFileHeader *resource, Resour
             break;
         case 0x74786c31: // txl1
             self->resourceCount = ((const NTPGCountChunk *)chunk)->count;
-            self->resources = lobby_allocPtrArray(holder, self->resourceCount);
+            self->resources = Page_allocPtrArray(holder, self->resourceCount);
             entries = ((const NTPGCountChunk *)chunk)->entries;
             for (j = 0; j < self->resourceCount; j++) {
                 self->resources[j] = source->findCommon(0x6e747466,

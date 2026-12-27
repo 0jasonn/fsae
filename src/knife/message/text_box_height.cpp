@@ -2,9 +2,9 @@
 #include "global.h"
 #include "knife/message/tcl_layout.h"
 
-// TextBox_MeasureHeight (0x020c5020): number of lines (1 plus each newline) times the line height, without the spacing
+// NNSi_G2dFontGetTextHeight (0x020c5020): number of lines (1 plus each newline) times the line height, without the spacing
 // after the last line.
-s32 TextBox_MeasureHeight(TclTextSource *source, s32 lineSpacing, const u16 *text) {
+s32 NNSi_G2dFontGetTextHeight(TclTextSource *source, s32 lineSpacing, const u16 *text) {
     const u16 *cursor;
     s32 lines;
     u16 (*reader)(const u16 **);

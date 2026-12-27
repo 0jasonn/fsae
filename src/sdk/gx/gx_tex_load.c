@@ -23,7 +23,7 @@ void GX_LoadTex(void *src, u32 offset, u32 size) {
     } else {
         firstSize = GXi_TexState.texSplitSize - offset;
         base = GXi_TexState.texAddr;
-        dmaNo = OamRing_dmaNo;
+        dmaNo = GXi_DmaId;
         if (dmaNo != -1 && firstSize > 0x30) {
             if ((u32)dmaNo > 3) {
                 MI_NDmaCopy((u32)(dmaNo - 4), src, (void *)(base + offset), firstSize);
@@ -33,7 +33,7 @@ void GX_LoadTex(void *src, u32 offset, u32 size) {
         } else {
             MIi_CpuCopy32(src, (void *)(base + offset), firstSize);
         }
-        dmaNo = OamRing_dmaNo;
+        dmaNo = GXi_DmaId;
         if (dmaNo != -1) {
             if ((u32)dmaNo > 3) {
                 MI_NDmaCopyAsync((u32)(dmaNo - 4), (u8 *)src + firstSize, (void *)addr2, size - firstSize, 0, 0);
@@ -45,7 +45,7 @@ void GX_LoadTex(void *src, u32 offset, u32 size) {
         MIi_CpuCopy32((u8 *)src + firstSize, (void *)addr2, size - firstSize);
         return;
     }
-    dmaNo = OamRing_dmaNo;
+    dmaNo = GXi_DmaId;
     if (dmaNo != -1) {
         if ((u32)dmaNo > 3) {
             MI_NDmaCopyAsync((u32)(dmaNo - 4), src, (void *)dst, size, 0, 0);
@@ -58,7 +58,7 @@ void GX_LoadTex(void *src, u32 offset, u32 size) {
 }
 
 void GX_EndLoadTex(void) {
-    s32 dmaNo = OamRing_dmaNo;
+    s32 dmaNo = GXi_DmaId;
     if (dmaNo != -1) {
         if ((u32)dmaNo > 3) {
             MI_WaitNDma((u32)(dmaNo - 4));
@@ -78,7 +78,7 @@ void GX_BeginLoadTexPltt(void) {
 
 void GX_LoadTexPltt(void *src, u32 offset, u32 size) {
     u32 base = GXi_TexState.texPlttAddr;
-    s32 dmaNo = OamRing_dmaNo;
+    s32 dmaNo = GXi_DmaId;
     if (dmaNo != -1) {
         if ((u32)dmaNo > 3) {
             MI_NDmaCopyAsync((u32)(dmaNo - 4), src, (void *)(base + offset), size, 0, 0);
@@ -91,7 +91,7 @@ void GX_LoadTexPltt(void *src, u32 offset, u32 size) {
 }
 
 void GX_EndLoadTexPltt(void) {
-    s32 dmaNo = OamRing_dmaNo;
+    s32 dmaNo = GXi_DmaId;
     if (dmaNo != -1) {
         if ((u32)dmaNo > 3) {
             MI_WaitNDma((u32)(dmaNo - 4));

@@ -27,7 +27,7 @@ typedef struct SndArchiveBlock {
 typedef struct SndArchiveInfo {
     u32 unk00;
     u32 unk04;
-    u32 seqOffset;     // 0x08: sequences (SndState_LookupAt08, MenuSoundEntry)
+    u32 seqOffset;     // 0x08: sequences (NNS_SndArcGetSeqInfo, MenuSoundEntry)
     u32 seqArcOffset;  // 0x0c: sequence archives
     u32 bankOffset;    // 0x10: banks (SndStateBankEntry)
     u32 waveArcOffset; // 0x14: wave archives (SndStateAcquireDescriptor)

@@ -35,11 +35,11 @@ void *Menu_AcquirePoolEntry(void *poolObj, s32 id, s32 value) {
     if (entry == 0) {
         return 0;
     }
-    SndSlot_ReleaseFirst(entry, 0);
-    SndState_StartEntryList(entry, 0, id);
+    NNS_SndPlayerStopSeq(entry, 0);
+    NNS_SndArcPlayerStartSeqArc(entry, 0, id);
     if (value != 0x80) {
         level = Menu_ClampValue(pool, value, 0, 0xff);
-        SndRef_setPan((void * volatile *)entry, 0xffff, level - 0x80);
+        NNS_SndPlayerSetTrackPan((void * volatile *)entry, 0xffff, level - 0x80);
     }
     entry->id = id;
     entry->unk_08 = 0;
@@ -149,12 +149,12 @@ void Menu_CreateEntryDefault(void *out, void *checker, void *a, void *b, void *c
     Menu_CreateEntryEx(out, checker, a, b, c, 0);
 }
 
-// Menu_CreateEntryEx (0x020beff4): looks up the object for id 0x40628 in the checker (Heap_VirtualAlloc), makes it with
+// Menu_CreateEntryEx (0x020beff4): looks up the object for id 0x40628 in the checker (NNS_FndAllocFromAllocator), makes it with
 // Menu_InitState when the lookup found something, then creates the entry with RectBufSet_init and stores it in *out.
 void Menu_CreateEntryEx(void *out, void *checker, void *a, void *b, void *c, u16 d) {
     MenuWork *menu;
 
-    menu = (MenuWork *)Heap_VirtualAlloc(checker, 0x40628);
+    menu = (MenuWork *)NNS_FndAllocFromAllocator(checker, 0x40628);
     if (menu != 0) {
         menu = (MenuWork *)Menu_InitState((u8 *)menu);
     }
@@ -170,7 +170,7 @@ void Menu_RunFromWrapper(MenuWrapper *w) {
 // Functions in this file (provisional names, role not confirmed):
 //   Menu_ReleaseWrapper (Menu_ReleaseWrapper)
 
-// Menu_ReleaseWrapper (0x020bf06c): releases the menu held by the wrapper (Menu_releaseBlocks), notifies Heap_VirtualFree and
+// Menu_ReleaseWrapper (0x020bf06c): releases the menu held by the wrapper (Menu_releaseBlocks), notifies NNS_FndFreeToAllocator and
 // clears the wrapper pointer. Called by Knife_ForwardMenuWrapper.
 extern "C" void Menu_ReleaseWrapper(MenuWrapper *wrapper, void *arg);
 void Menu_ReleaseWrapper(MenuWrapper *wrapper, void *arg) {
@@ -178,6 +178,6 @@ void Menu_ReleaseWrapper(MenuWrapper *wrapper, void *arg) {
 
     menu = wrapper->ptr;
     Menu_releaseBlocks(menu);
-    Heap_VirtualFree(arg, menu);
+    NNS_FndFreeToAllocator(arg, menu);
     wrapper->ptr = 0;
 }

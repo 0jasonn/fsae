@@ -10,9 +10,9 @@ void MIi_CpuClear32(u32 value, void *dst, u32 size);
 
 
 
-// SndSys_StopActiveTimer: when the capture state is active, stops its timer (the channel's bit, or none when the index is
+// SndCapture_BeginSleep: when the capture state is active, stops its timer (the channel's bit, or none when the index is
 // negative), then flushes the command queue and waits for the last command.
-void SndSys_StopActiveTimer(void) {
+void SndCapture_BeginSleep(void) {
     SndCaptureState *state;
     s32 index;
     u32 mask;
@@ -30,10 +30,10 @@ void SndSys_StopActiveTimer(void) {
     SND_WaitForCommandProc(tag);
 }
 
-// SndSys_StartActiveTimer: when the capture state is active, clears and flushes its two buffers, then starts its timer on the
+// SndCapture_EndSleep: when the capture state is active, clears and flushes its two buffers, then starts its timer on the
 // channel's bit (or none when the index is negative).
-extern "C" void SndSys_StartActiveTimer(void);
-void SndSys_StartActiveTimer(void) {
+extern "C" void SndCapture_EndSleep(void);
+void SndCapture_EndSleep(void) {
     SndCaptureState *state;
     u32 mask;
 

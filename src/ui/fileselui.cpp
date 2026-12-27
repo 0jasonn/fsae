@@ -44,7 +44,7 @@ static inline void setupCellObject(UIObject *object, u16 cellId, OBJInfo *info) 
     object->cellResourceId = cellId;
     object->scale = 0x1000;
     object->cellPlayer = subTask_GetNewCellAnimation(&object->cellIndex);
-    ResPlayer_Start(object->cellPlayer, NNS_G2dGetAnimSequenceByIdx(info->animBank, object->cellResourceId),
+    NNS_G2dInitCellAnimation(object->cellPlayer, NNS_G2dGetAnimSequenceByIdx(info->animBank, object->cellResourceId),
                     info->cellBank);
 }
 

@@ -16,7 +16,7 @@ void Knife_Message_TextRender_setCenteringParam(void *a, s32 count, const u16 *v
 }
 
 // setField83: sets centered (0x020a1644, name invented)
-void Knife_Message_TextRender_setField83(void *a, u8 value) {
+void Knife_Message_TextRender_setCentered(void *a, u8 value) {
     KnifeTextRender *self = (KnifeTextRender *)a;
 
     self->centered = value;

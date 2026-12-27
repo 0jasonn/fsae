@@ -28,7 +28,7 @@ void subTask_radar(void) {
     draw_radar_kakera(status->kakera, ((SubtaskRadarWork *)subTaskWork)->nrcsData);
     DC_FlushRange(((SubtaskRadarWork *)subTaskWork)->nrcsData, bg->scrChunk->szByte);
     GXS_LoadBG2Scr(((SubtaskRadarWork *)subTaskWork)->nrcsData, 0, bg->scrChunk->szByte);
-    MI_WaitDma(OamRing_dmaNo);
+    MI_WaitDma(GXi_DmaId);
     if (taskId != 2) {
         return;
     }

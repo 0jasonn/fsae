@@ -6,7 +6,7 @@
 #include "ui/widget/ntpg_layout.h"
 
 // Functions in this file (no original names, provisional names from what they do):
-//   Page_init (Page_init), Page_release (Page_release), lobby_freeBlock (lobby_freeBlock)
+//   Page_init (Page_init), Page_release (Page_release), Page_freeBlock (Page_freeBlock)
 
 // Page_init(self) (0x020b4e60, provisional name): sets the vtable of the page and clears its fields
 extern "C" void Page_init(void *self);
@@ -26,16 +26,16 @@ void Page_init(void *self) {
 // Page_release(obj, heap) (0x020b4e8c, provisional name): releases the pane tree and the resources of a page
 void Page_release(void *obj, void *heap) {
     NTPGLayout *page = (NTPGLayout *)obj;
-    lobby_releaseObj(heap, page->root);
-    lobby_freeBlock(heap, page->resources);
+    Page_releasePane(heap, page->root);
+    Page_freeBlock(heap, page->resources);
 }
 
-// lobby_freeBlock(heap, block) (0x020b4eb4, provisional name): frees the block when it is not NULL
-void lobby_freeBlock(void *heap, void *block) {
+// Page_freeBlock(heap, block) (0x020b4eb4, provisional name): frees the block when it is not NULL
+void Page_freeBlock(void *heap, void *block) {
     if (block == NULL) {
         return;
     }
-    Heap_VirtualFree(*(void **)heap, block);
+    NNS_FndFreeToAllocator(*(void **)heap, block);
 }
 
 namespace {
@@ -47,10 +47,10 @@ public:
 }
 
 // Release the object through its second vtable slot, then free its storage.
-void lobby_releaseObj(void *holder, void *obj) {
+void Page_releasePane(void *holder, void *obj) {
     if (obj == NULL) {
         return;
     }
     ((LobbyReleasable *)obj)->release(holder);
-    Heap_VirtualFree(*(void **)holder, obj);
+    NNS_FndFreeToAllocator(*(void **)holder, obj);
 }

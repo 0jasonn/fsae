@@ -3,9 +3,9 @@
 #include "ui/widget/menu.h"
 
 // Functions in this file (provisional names, role not confirmed):
-//   Menu_GetPosition (Menu_GetPosition)
+//   MenuList_getPageName (MenuList_getPageName)
 
-// Menu_GetPosition (0x020be9e4): the name of the page that the list shows
-s32 Menu_GetPosition(MenuList *list) {
+// MenuList_getPageName (0x020be9e4): the name of the page that the list shows
+s32 MenuList_getPageName(MenuList *list) {
     return (s32)list->layout->name;
 }

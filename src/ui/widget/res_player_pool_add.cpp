@@ -12,7 +12,7 @@ s32 ResPlayerPool_add(void *owner, u16 w) {
         NNSG2dCellAnimation *slot = &pool->slots[pool->count];
         ResAnimSequence *entry = NNS_G2dGetAnimSequenceByIdx(pool->animBank, w);
         if (entry != NULL) {
-            ResPlayer_Start(slot, entry, pool->cellBank);
+            NNS_G2dInitCellAnimation(slot, entry, pool->cellBank);
             result = pool->count;
             pool->count = result + 1;
         }

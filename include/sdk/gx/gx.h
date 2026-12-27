@@ -6,7 +6,7 @@
 
 typedef struct GxDisplayState {
     u16 isDispOn; // display on flag, cleared by GX_DispOff
-    s32 defaultDma; // DMA channel of the GX loads (GX_SetDefaultDMA), -1 = CPU copy; also OamRing_dmaNo
+    s32 defaultDma; // DMA channel of the GX loads (GX_SetDefaultDMA), -1 = CPU copy; also GXi_DmaId
 } GxDisplayState;
 extern GxDisplayState GXi_DisplayState;
 extern u16 GXi_SavedDispMode;               // DISPCNT display mode saved by GX_DispOff

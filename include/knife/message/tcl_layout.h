@@ -5,7 +5,7 @@
 #include "knife/message/tcl_text.h"
 #include "knife/message/text_box_api.h"
 
-// Layout flags of the TCL text layer (TclText_DrawBlock / DrawBlockAligned / DrawLines)
+// Layout flags of the TCL text layer (TextCanvas_DrawText / DrawBlockAligned / DrawLines)
 #define TCL_ALIGN_BOX_V_CENTER 0x80
 #define TCL_ALIGN_BOX_V_END    0x100
 #define TCL_ALIGN_H_CENTER     0x10
@@ -35,12 +35,12 @@ typedef struct TclTextSize {
 } TclTextSize;
 
 extern "C" {
-TclTextSize TextBox_MeasureBlock(TclTextSource *source, s32 charSpacing, s32 lineSpacing, u32 state);
-s32 TextBox_MeasureHeight(TclTextSource *source, s32 lineSpacing, const u16 *text);
-void TclText_DrawLine(const TclLayoutDrawer *self, s32 x, s32 y, s32 palette, const u16 *text, const u16 **next, TclLayoutStep step);
-void TclText_DrawLines(const TclLayoutDrawer *self, s32 x, s32 y, s32 width, s32 palette, u32 flags, const u16 *text, TclLayoutStep step);
-void TclText_DrawBlock(const TclLayoutDrawer *self, s32 x, s32 y, s32 palette, u32 flags, const u16 *text, TclLayoutStep step);
-void TclText_DrawBlockAligned(TclLayoutDrawer *self, s32 x, s32 y, s32 width, s32 height, s32 palette, u32 flags, const u16 *text, TclLayoutStep step);
+TclTextSize NNSi_G2dFontGetTextRect(TclTextSource *source, s32 charSpacing, s32 lineSpacing, u32 state);
+s32 NNSi_G2dFontGetTextHeight(TclTextSource *source, s32 lineSpacing, const u16 *text);
+void TextCanvas_DrawLine(const TclLayoutDrawer *self, s32 x, s32 y, s32 palette, const u16 *text, const u16 **next, TclLayoutStep step);
+void TextCanvas_DrawLines(const TclLayoutDrawer *self, s32 x, s32 y, s32 width, s32 palette, u32 flags, const u16 *text, TclLayoutStep step);
+void TextCanvas_DrawText(const TclLayoutDrawer *self, s32 x, s32 y, s32 palette, u32 flags, const u16 *text, TclLayoutStep step);
+void TextCanvas_DrawTextRect(TclLayoutDrawer *self, s32 x, s32 y, s32 width, s32 height, s32 palette, u32 flags, const u16 *text, TclLayoutStep step);
 }
 
 #endif

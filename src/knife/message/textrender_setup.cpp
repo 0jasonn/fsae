@@ -19,7 +19,7 @@ void Knife_Message_TextRender_setupFromMsgScrn(KnifeTextRender *self, const Text
     self->screenBuffer = info->screenBuffer;
     self->palette = info->palette;
     charInfo = info->charInfo;
-    Record_InitTable(&self->canvas, info->charBase, width, height, 4);
+    NNS_G2dCharCanvasInitForBG(&self->canvas, info->charBase, width, height, 4);
     font = KnifeApp_getFont(KnifeApp_getInstance());
     self->drawer.renderer = &self->canvas;
     self->drawer.source = font;
@@ -44,9 +44,9 @@ void Knife_Message_TextRender_setupCanvas(KnifeTextRender *self, const TextRende
     self->screenBuffer = info->screenBuffer;
     self->selectCount = 0;
     if (info->centered != 0) {
-        Knife_Message_TextRender_setField83(self, 1);
+        Knife_Message_TextRender_setCentered(self, 1);
     } else {
-        Knife_Message_TextRender_setField83(self, 0);
+        Knife_Message_TextRender_setCentered(self, 0);
     }
     self->palette = info->palette;
     Knife_Message_TextLengthAnalyzer_TextLengthAnalyzer(&analyzer);
@@ -54,7 +54,7 @@ void Knife_Message_TextRender_setupCanvas(KnifeTextRender *self, const TextRende
     Knife_Message_TextRender_setCenteringParam(self, analyzer.lineIndex, analyzer.counts);
     width = (u32)info->widthPx >> 3;
     height = info->heightCells;
-    Record_InitTable(&self->canvas, info->charBase, width, height, 4);
+    NNS_G2dCharCanvasInitForBG(&self->canvas, info->charBase, width, height, 4);
     font = KnifeApp_getFont(KnifeApp_getInstance());
     self->drawer.renderer = &self->canvas;
     self->drawer.source = font;

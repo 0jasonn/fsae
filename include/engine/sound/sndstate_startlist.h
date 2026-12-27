@@ -4,7 +4,7 @@
 #include "engine/entity.h"
 
 extern "C" {
-s32 SndState_StartEntryList(void *obj, s32 a, s32 b);
+s32 NNS_SndArcPlayerStartSeqArc(void *obj, s32 a, s32 b);
 }
 
 #endif

@@ -71,7 +71,7 @@ void UIObject_update(UIObject *self) {
     if (self->cellPlayer == NULL) {
         return;
     }
-    ResPlayer_AdvanceAndRefresh(self->cellPlayer, self->scale);
+    NNS_G2dTickCellAnimation(self->cellPlayer, self->scale);
 }
 
 // UIObject::updateTime(long) (0x020acc7c): adds step to the elapsed time, returns TRUE once the duration is reached

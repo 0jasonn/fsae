@@ -28,20 +28,20 @@ void SndTrack_ReleaseCounted(SndTrack *track) {
     SndEntry_ReleaseChannels(&track->entry);
 }
 
-// SndList_MoveMatching: with interrupts off, unlinks every node of the list whose track equals key and queues it on
+// SndTrack_RemoveCommands: with interrupts off, unlinks every node of the list whose track equals key and queues it on
 // the pending list.
-void SndList_MoveMatching(SndList *list, s32 key) {
+void SndTrack_RemoveCommands(SndList *list, s32 key) {
     u32 irq;
     u8 *node;
     u8 *next;
 
     irq = OS_DisableInterrupts();
-    node = LinkList_Next(list, 0);
+    node = NNS_FndGetNextListObject(list, 0);
     if (node != 0) {
         do {
-            next = LinkList_Next(list, node);
+            next = NNS_FndGetNextListObject(list, node);
             if (((SndTrackCommand *)node)->track == (SndTrack *)key) {
-                LinkList_Remove(list, node);
+                NNS_FndRemoveListObject(list, node);
                 SndPending_AppendLocked(node);
             }
             node = next;
@@ -56,6 +56,6 @@ void SndPending_AppendLocked(u8 *node) {
     u32 irq;
 
     irq = OS_DisableInterrupts();
-    SndList_Append(&sndTrackFreeCommandList, node);
+    NNS_FndAppendListObject(&sndTrackFreeCommandList, node);
     OS_RestoreInterrupts(irq);
 }

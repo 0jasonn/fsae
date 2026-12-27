@@ -33,7 +33,7 @@ void Menu_Begin(MenuWork *menu) {
     s32 position;
 
     Menu_SwitchPage(menu, menuGuidePageName, &menu->sub.commonResources, 1);
-    position = Menu_GetPosition(&menu->sub.list);
+    position = MenuList_getPageName(&menu->sub.list);
     PageHeaderPanel_setText(menu->titleBar, position, 0xffff);
     menu->sub.pageId = 0;
 }
