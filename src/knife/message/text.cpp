@@ -6,7 +6,7 @@
 // Knife::Message::Text, a string with its character encoding scheme (scheme, data, size in bytes): setting it up,
 // reading characters, counting them and converting to another encoding.
 
-extern "C" s32 Wstr_Length(const u16 *str); // wcslen (dsd name), returns the number of characters
+extern "C" s32 Wstr_Length(const u16 *str); // wcslen, returns the number of characters
 
 namespace Knife {
 namespace Message {

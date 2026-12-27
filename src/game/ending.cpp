@@ -21,6 +21,7 @@
 // ending_msgFinishWait, ending_scene_00, ending_scene_01, ending_scene_02, bikkuri, ending_finale, finale_init,
 // finale_wait, finale_demo, demo_00, demo_01, yousei_move, finale_end, selectEndingLink.
 
+// Restarts the encounter: state 0 and a new timer at random around timerBase, spread by timerRange.
 void nextset(void) {
     u8 range = encntState.timerRange;
     encntState.state = 0;
@@ -33,12 +34,13 @@ void EndingFinish(void) {
     taskStep = 2;
 }
 
+// Runs the step of the ending given by taskStep.
 void EndingTask(void) {
     endingTasks[taskStep]();
 }
 
-// ending_msgFinishWait (0x020446b4).
-
+// Sets up the ending: clears the screen and the objects, loads its data, creates the NPC the camera follows, the
+// players' actors and a scene actor, then goes on to step 1.
 void ending_init(void) {
     if (blendRequest.blendEnabled != 0) {
         return;
@@ -79,6 +81,7 @@ void ending_init(void) {
     effectState.frames = 0;
 }
 
+// Lines up one actor per player and draws that of the ending player in front.
 void ending_link_init(void) {
     u8 i;
     selectEndingLink();
@@ -102,6 +105,8 @@ void ending_link_init(void) {
     }
 }
 
+// One frame of the rescue part: runs the scene of taskSubStep and updates the objects (in the first two scenes also the
+// scroll and the background).
 void ending_rescue(void) {
     if (CommFrameSync() == 0) {
         return;
@@ -120,6 +125,7 @@ void ending_rescue(void) {
     CommFrameUpdate();
 }
 
+// Tells whether any player has key bit 0x1000 set; the scenes wait after a message while this is so.
 BOOL ending_msgFinishWait(void) {
     u8 i;
     for (i = 0; i < gameState.playerCount; i++) {
@@ -130,8 +136,8 @@ BOOL ending_msgFinishWait(void) {
     return FALSE;
 }
 
-// ending_scene_00 (0x02044700): the first ending scene. Waits for the rescue flag, shows the three ending messages
-// with a surprise mark before each, places the two scene actors and finally hands over to the next task.
+// The first ending scene: waits for bit 0 of area mask 0, shows three messages with surprise marks between them, places
+// the two scene actors and goes on to the next scene.
 void ending_scene_00(void) {
     u8 phase = effectState.phase;
     u8 i;
@@ -290,6 +296,8 @@ void ending_scene_00(void) {
     }
 }
 
+// The second ending scene: fades to the blend colour and back, shows a message, turns player 0 about, then fades out
+// and clears the objects.
 void ending_scene_01(void) {
     u8 phase = effectState.phase;
     u8 i;
@@ -454,7 +462,7 @@ void ending_scene_02(void) {
     }
 }
 
-// bikkuri (0x02045030): spawns the flag actor at the top right and sets its timer.
+// Shows a surprise mark (bikkuri, set actor 0x5a type 1) in the scene.
 void bikkuri(void) {
     Entity *e = GetSetWork(0x5a, 1, 0x32);
     e->timer = 1;
@@ -462,7 +470,8 @@ void bikkuri(void) {
     e->y.HALF.HI = 0x1a0;
 }
 
-// ending_finale (0x02045060): runs the phase handler, then recolours a palette row once the flags allow it.
+// Runs the part of taskSubStep. Until bit 4 of area mask 0 is set, also copies one of four random palettes in every 4
+// frames.
 void ending_finale(void) {
     u8 *palette;
     endingFinaleTable[taskSubStep]();
@@ -725,8 +734,8 @@ void finale_end(void) {
     ChangeSubTask(5);
 }
 
-// selectEndingLink, 0x02045874. Picks a random player index for the ending: it first steps a random number of
-// players (1 to 16) forward from player 0, then keeps stepping until it lands on a player without a ranking key.
+// Steps through the players a random number of times and on to one whose ranking key is 0, but then stores player 0 as
+// the ending player.
 void selectEndingLink(void) {
     u8 steps = (Random() & 0xf) + 1;
     u8 index = 0;

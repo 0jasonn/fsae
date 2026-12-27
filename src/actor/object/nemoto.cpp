@@ -13,10 +13,6 @@ void nemoto_init(Entity *e) {
     UpdateSpriteForCollisionLayer(e);
 }
 
-// Lever movement of the nemoto family (module nemoto). Address -> name:
-//   0x0206c1c8 nemoto_leverMove (original leverMove)
-// Calls nemoto_setdist (0x0206c328, nemoto_2.cpp).
-
 extern const s16 trigTable[];        // sine table, sin at [dir * 8], cos at [dir * 8 + 0x40]
 extern const u8 nemoto_leverDirs[];     // direction index per e->type (nemoto_leverDirs)
 void nemoto_setdist(Entity *e);
@@ -85,9 +81,6 @@ void nemoto_leverMove(Entity *e) {
         v->holdTimer = 0x258;
     }
 }
-
-// nemoto family (module nemoto), 0x0206c328 .. 0x0206c398.
-// Address -> name: 0x0206c328 nemoto_setdist (original setdist). Vars_Set40 holds savedX/savedY/value.
 
 // Stores in value how far the handle has moved from (savedX, savedY) in the direction of its type: down, left, up or
 // right.

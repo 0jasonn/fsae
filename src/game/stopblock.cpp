@@ -160,7 +160,6 @@ void sbKemuriSet(STOPBLOCK_WORK_ *block) {
     UpdateSpriteForCollisionLayer(e);
 }
 
-// 0x0204ec38 sbGarbageCollection (original name)
 // Stop block records are 4 bytes; a record with a zero key at offset 0 is free. Compacts the live records towards
 // the front: the first free record from the front is filled with the last live record from the back.
 void sbGarbageCollection(STOPBLOCK_WORK_ *begin, STOPBLOCK_WORK_ *end) {

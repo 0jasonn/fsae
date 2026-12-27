@@ -35,6 +35,8 @@ void ManualTocPanel_release(void *selfv, s32 arg) {
     UIElement_release(self, arg);
 }
 
+// Unless hidden, places the panel at pos plus its own offset, updates its two button panels there and sets the
+// background scroll offsets from where the panels and the chapter list are.
 void ManualTocPanel_update(ManualTocPanel *self, s32 arg, const s16 *pos) {
     if (self->bits.hidden) return;
     s16 px = pos[0];
@@ -434,6 +436,7 @@ void ManualTocPanel_enablePrevNext(ManualTocPanel *self, s32 a, s32 b) {
     child->bits.disabled = (b == 0);
 }
 
+// Enables the previous and next buttons according to whether a page exists before or after the selected one.
 void ManualTocPanel_updatePrevNext(void *ptr) {
     ManualTocPanel *self = (ManualTocPanel *)ptr;
     s32 flag = 0, flagFirst = 0;
@@ -696,6 +699,8 @@ s32 ManualTocPanel_isMoving(void *selfObj) {
     return result;
 }
 
+// Sets the list mode: 0 chapters with the sub page list opening, 1 sub page list in front, 2 no sub page list; plays a
+// sound while the side list still has to move.
 extern "C" void ManualTocPanel_setMode(void *ptr, u16 mode) {
     ManualTocPanel *self = (ManualTocPanel *)ptr;
     self->mode = mode;

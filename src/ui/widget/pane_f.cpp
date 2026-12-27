@@ -5,14 +5,13 @@
 #include "engine/heap_vcall.h"
 #include "ui/widget/pane_d_api.h"
 
-// pane_f.cpp: functions Window_allocItems (0x020b5c58), PaneItem_allocArray (0x020b5c84), Window_release (0x020b5cd4),
-// Window_releaseItems (0x020b5d00), all matching.
+// The part array of Window panes: allocation and release.
 
 extern "C" void Pane_releaseChildren(Pane *self, void *heap);
 extern "C" void Window_releaseItems(void *heap, PaneItem *items, u32 count);
 
-// Window_allocItems(self, owner, count) (0x020b5c58, provisional name): allocates the item array of the window
 extern "C" PaneItem *PaneItem_allocArray(void *owner, s32 count);
+// Allocates the array of count parts of the window. (Provisional name.)
 void Window_allocItems(Pane *self, void *owner, s32 count) {
     self->itemCount = 0;
     self->items = PaneItem_allocArray(owner, count);

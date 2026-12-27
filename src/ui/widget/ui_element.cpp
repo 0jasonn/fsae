@@ -228,6 +228,7 @@ void UIStatic_update(UIStatic *self, void **owner, s16 *pos) {
     ResPlayerPool_draw((ResPlayerPool *)*owner, self->cellSlot, self->screenX << 12, self->screenY << 12);
 }
 
+// Selects frame arg of the element's cell animation.
 void UIStatic_seek(void *selfv, void *ctx, s32 arg) {
     UIStatic *self = (UIStatic *)selfv;
 

@@ -86,6 +86,8 @@ void fsDeleteFile(u8 slot) {
     fsSaveEnd();
 }
 
+// Marks save slot (bits 0-2 of flags) as written and writes it to the media. With bits 6 or 7 set, the caller does
+// fsSaveBegin and fsSaveEnd itself.
 s32 Save4SwordsFile(u8 flags) {
     u8 saveFlags = flags & 0xc0;
     flags &= 7;

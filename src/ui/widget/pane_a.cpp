@@ -6,11 +6,11 @@
 #include "engine/heap_vcall.h"
 #include "ui/widget/pane_a_api.h"
 
-// pane_a: functions Pane_init, Pane_initFromSpec, Pane_clearLinks, Pane_releaseChildren, Pane_freeBlock, Pane_allocChildren, Pane_allocPtrArray, Pane_appendChild (0x020b5578 to 0x020b5728), all matching.
+// Base functions of the layout panes: construction, child lists and release.
 
-// Pane_init(self, spec, ctx) (0x020b5578, provisional name): base constructor of the panes. Sets the vtable of Pane,
-// clears the rectangle and copies the position and the size from spec
 extern "C" void Pane_clearLinks(Pane *self);
+// Base constructor of the panes: sets the vtable of Pane, clears the links and takes position and size from spec.
+// (Provisional name.)
 Pane *Pane_init(Pane *self, const PaneSpec *spec, void *ctx) {
     self->vtable = paneVtable;
     self->posX = 0;

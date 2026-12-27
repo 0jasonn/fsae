@@ -1,4 +1,3 @@
-// ROUND 19 (T3): matched. Transfer size read through the u16 table with an indexed load; control, then size, vram, frames declared in that order (bf.py decl 0231).
 #include "engine/functions.h"
 #include "engine/vblank_request.h"
 #include "engine/em2f_map_flag.h"
@@ -8,9 +7,12 @@
 #include "global.h"
 #include "engine/display_state.h"
 
+// Vertical blank hand-over: the background character transfer and the double buffer flip.
+
 extern const u16 bgScreenSizeTable[4]; // transfer sizes by BG size index (rodata)
 
-// bgTrans (0x02082d68): copies the pending character data of one BG entry to its VRAM block.
+// bgTrans (0x02082d68): copies the pending character data of one BG entry to its VRAM block. The order of the
+// local declarations matters for the match.
 void bgTrans(void *bg) {
     DispBg *entry = (DispBg *)bg;
     u16 control = entry->cnt;

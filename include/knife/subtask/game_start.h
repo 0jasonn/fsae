@@ -56,7 +56,7 @@ extern u32 aButtonBlinkCount;   // blink counter of disp_A_button
 
 extern "C" {
 void Knife_Message_setPendingPtr(u32 a);
-void func_021870e0(s32 a); // thumb function outside the ARM9 image (needs a linker symbol)
+void func_021870e0(s32 a); // thumb function outside the ARM9 image (address in linker_symbols.lcf)
 }
 
 // Draws the A button prompt at (x, y) (C++ signature in original_names.tsv)

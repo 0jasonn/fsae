@@ -282,6 +282,7 @@ s32 Layout_createByTag(void *, void *holder, s32 tag, void *spec, const LayoutQu
 
 // The duplicate null checks preserve the original conditional constructor guard after the allocation-success branch.
 
+// Creates a Window from a 'wnd1' block. Returns 0 when the allocation fails.
 s32 Window_createByTag(void *holder, u32 heap, void *spec, LayoutQuad q) {
     Pane *window;
 
@@ -297,6 +298,7 @@ null:
     return 0;
 }
 
+// Creates a TextBox from a 'txt1' block. Returns 0 when the allocation fails.
 s32 TextBox_createByTag(void *holder, void *spec, LayoutQuad q) {
     void *textBox;
 
@@ -312,6 +314,7 @@ null:
     return 0;
 }
 
+// Creates a Picture from a 'pic1' block. Returns 0 when the allocation fails.
 s32 Picture_createByTag(void *holder, void *spec, LayoutQuad q) {
     Pane *picture;
 
@@ -327,6 +330,7 @@ null:
     return 0;
 }
 
+// Creates a plain Pane from a 'pan1' block. Returns 0 when the allocation fails.
 s32 Pane_createByTag(void *holder, void *spec, LayoutQuad q) {
     Pane *pane;
 

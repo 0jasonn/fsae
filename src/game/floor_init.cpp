@@ -20,11 +20,7 @@
 #include "ui/staffroll.h"
 #include "game/takara.h"
 
-// floor_init.cpp: 0x0204cdd8 .. 0x0204dcc4, set-up of a floor and the choice of its parts. Address -> name:
-//   0x0204cdd8 FloorInit, 0x0204d380 ChangeIroyuka, 0x0204d3ac UpdateIroyuka, 0x0204d50c YouseiDemoLoad,
-//   0x0204d5a4 StaffrollLoad, 0x0204d634 GetInfoAdrs, 0x0204d650 parts_init, 0x0204d788 takara_set,
-//   0x0204d834 historyCheck, pasthistoryCheck, checkSingleErrorFrame, checkSingleErrorParts, 0x0204d950 parts_select,
-//   0x0204daf4 get_maplevel, 0x0204db38 parts_set
+// Set-up of a floor and the choice of its parts.
 
 typedef struct CellIdList {
     u16 ids[4];
@@ -218,6 +214,7 @@ void YouseiDemoLoad(void) {
     func_0208309c();
 }
 
+// Loads the room of the staff roll: its info tables, player placement, frame and events.
 void StaffrollLoad(void) {
     areaInfoTables[0] = staffrollFrameInfo.infoRows;
     MPlayerSet(&staffrollFrameInfo);
@@ -290,6 +287,8 @@ void parts_init(void) {
 
 extern "C" void takara_set(u8 *records, FRAME_INFO_ *frame, u8 kind);
 
+// Adds a part's treasure chest records (4 bytes each, ended by 0xff) to the free entries of takaraEntries; for kind
+// above 0 the cell is moved by the part's position.
 void takara_set(u8 *records, FRAME_INFO_ *frame, u8 kind) {
     TakaraEntry *entry;
     u8 i;

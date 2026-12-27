@@ -26,9 +26,8 @@ s32 add_sub(s32 value, s32 delta, s32 limit) {
     return limit;
 }
 
-// Adds delta rupees (negative to pay, never below 0): updates the cockpit gain/loss counters and sound, then takes
-// the amount from the entity owner's counter or, past its end, one rupee at a time round-robin from the players.
-
+// Adds delta rupees (negative to pay, never below 0), with sound and cockpit counters. A payment larger than the
+// player's own count takes the rest from all players in turn. A rupee bonus doubles gains.
 void AddRupee(Entity *e, s32 delta) {
     s32 amount;
     u8 i;

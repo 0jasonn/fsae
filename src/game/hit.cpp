@@ -127,7 +127,6 @@ BOOL hit_shield(Entity *e, Entity *t, u8 mode) {
     return 1;
 }
 
-
 // Original-side hit: the attacker e takes its damage from t and gets the knockback of t.
 BOOL hit_orgdamage(Entity *e, Entity *t, u8 unused) {
     e->health = decVital(e, t);
@@ -478,8 +477,8 @@ BOOL hit_tatetgthajiki(Entity *e, Entity *t, u8 unused) {
     return 1;
 }
 
-// Tate hajiki hit and the fire rope hit.
-
+// Shield bounce (tate: shield, hajiki: flick): knocks both sides back and gives the players of kind 8 objects hit
+// frames. Skipped against a weapon of type 0 or 1 in some single player states.
 BOOL hit_tatehajiki(Entity *e, Entity *t, u8 unused) {
     if (KnifeApp_isWirelessMode(KnifeApp_getInstance()) == 0) {
         if (Knife_Single_SinglePlay_GetInstance()[1] != 0) {
@@ -506,6 +505,7 @@ BOOL hit_tatehajiki(Entity *e, Entity *t, u8 unused) {
     return 1;
 }
 
+// Hit of fire: sets the player on fire (set actor 0x55 type 1) unless already affected, and knocks them back.
 BOOL hit_firerobe(Entity *e, Entity *t, u8 mode) {
     Entity *fire;
 
@@ -553,9 +553,7 @@ BOOL hit_icerobe(Entity *e, Entity *t, u8 mode) {
     return 1;
 }
 
-// Hit handlers of the front-guard objects (hit_frontmuteki, hit_frontmuteki2). The hit direction is compared with the facing direction derived from mode (the guard faces within
-// 0x18 steps of the mode direction); a guarded hit bounces both sides, an unguarded one damages the target.
-
+// Target guarded in front: a hit from the guarded side bounces both, any other damages the target.
 BOOL hit_frontmuteki(Entity *e, Entity *t, u8 mode) {
     s32 direction;
 
@@ -578,6 +576,7 @@ BOOL hit_frontmuteki(Entity *e, Entity *t, u8 mode) {
     return 1;
 }
 
+// Like hit_frontmuteki, but an unguarded hit confuses the target instead of damaging it.
 BOOL hit_frontmuteki2(Entity *e, Entity *t, u8 mode) {
     s32 direction;
 
@@ -605,6 +604,7 @@ typedef struct WispVars {
     u16 wispTimer; // set to 0x258 when a wisp hits
 } WispVars;
 
+// Wisp hit: blocks the player's items for 0x258 frames and knocks them back without damage.
 BOOL hit_wisp(Entity *e, Entity *t, u8 unused) {
     u16 timer;
     u8 knockback;
@@ -625,10 +625,8 @@ BOOL hit_wisp(Entity *e, Entity *t, u8 unused) {
     return 1;
 }
 
-// Hit handler of the tart nut (hit_tartnuck).
-// A hit from the side the tart nut guards (table lookup by the animation state) bounces both objects, any other hit
-// damages the target.
-
+// Hit on a Darknut (tartnuck): from the side it guards (by its animation state) both bounce, from any other it takes
+// damage.
 BOOL hit_tartnuck(Entity *e, Entity *t, u8 mode) {
     mode = (((mode ^ 0x10) + 4) & 0x18) >> 3;
     if (tartnutGuardSides[t->animationState] == mode) {
@@ -646,8 +644,7 @@ BOOL hit_tartnuck(Entity *e, Entity *t, u8 mode) {
     return 1;
 }
 
-// Damage electric hit (hit_dengekidamage).
-
+// Electric hit (dengeki): the player who owns e takes damage and knockback from t.
 BOOL hit_dengekidamage(Entity *e, Entity *t, u8 mode) {
     HIT_DAMAGE_OBJECT(e)->contactFlags = t->hurtType | 0x80;
     HIT_DAMAGE_OBJECT(e)->iframes = HIT_KNOCKBACK_SIMPLE(*(u8 *)&t->attackKnockback);

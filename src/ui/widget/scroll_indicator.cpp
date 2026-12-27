@@ -19,6 +19,7 @@
 
 extern u8 scrollIndicatorVtable[];
 
+// Constructs a ScrollIndicator: a UIPanel with its own vtable and zero scroll values. Returns self.
 void *ScrollIndicator_init(ScrollIndicator *self) {
     UIPanel_init((void *)self);
     *(void **)self = scrollIndicatorVtable;
@@ -66,6 +67,7 @@ void ScrollIndicator_setup(ScrollIndicator *self, void *holder, void *owner, s16
     }
 }
 
+// Creates a UIStatic.
 void *UIStatic_create(void *holder) {
     void *obj = NNS_FndAllocFromAllocator(*(void **)holder, 0x1c);
     if (obj == NULL) {

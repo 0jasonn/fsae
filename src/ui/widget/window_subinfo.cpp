@@ -4,10 +4,11 @@
 #include "ui/widget/pane.h"
 #include "ui/widget/window_subinfo_api.h"
 
-// window_subinfo: function TextBox_getClassInfo (0x020b7074), matching.
+// Class information of the TextBox pane.
 
 extern u8 textBoxClassInfo[];
 
+// Returns the class information of TextBox.
 void *TextBox_getClassInfo(void) {
     return textBoxClassInfo;
 }

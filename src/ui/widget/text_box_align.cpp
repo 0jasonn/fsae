@@ -22,6 +22,7 @@ two:
     return 2;
 }
 
+// Vertical alignment of the text box from the high nibble of align: 0, 1 or 2 (0 for other values).
 s32 TextBox_getVerticalAlignment(void *self) {
     u8 alignment = ((TextBoxPane *)self)->align >> 4;
 

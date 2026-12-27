@@ -20,8 +20,8 @@ typedef struct FsState {
 } FsState; // 0x10 bytes (the archive name buffers at 0x02128934 are a separate symbol in the ROM: its own literal-pool word)
 
 extern FsState fsArchiveState;
-// Address of the archive list head: FS_RegisterArchiveName / FS_ReleaseArchiveName load it through a second literal-pool word, so the source
-// reaches it through a second symbol. Needs `FSi_ArchiveListHead = 0x02128924;` in config/eur/arm9/linker_symbols.lcf.
+// Address of the archive list head: FS_RegisterArchiveName / FS_ReleaseArchiveName load it through a second
+// literal-pool word, so the source reaches it through a second symbol (config/eur/arm9/linker_symbols.lcf).
 extern struct FSArchive *FSi_ArchiveListHead;
 // Names of archives longer than three characters, 16 slots of 16 bytes.
 extern char fsArchiveNameTable[FS_ARCHIVE_NAME_BUFFERS][FS_ARCHIVE_NAME_LENGTH];

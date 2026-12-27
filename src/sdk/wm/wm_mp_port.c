@@ -2,8 +2,8 @@
 #include "sdk/os/dc_cache.h"
 #include "sdk/wm/wm_datasharing.h"
 
-// The SDK's WM_SetMPDataToPortEx (API id 0xf). Needs the WmStatusBlock fields of wip/O1/wm_system_status.h
-// (0x7c mpSendBuf, 0x86, 0x182 mpReadyBitmap, 0x188 aid); the names of 0x182/0x188 are guesses.
+// The SDK's WM_SetMPDataToPortEx (API id 0xf). The names of the WmStatusBlock fields at 0x182
+// (mpReadyBitmap) and 0x188 (aid) are guesses.
 
 // Checks the MP state and the data (not NULL, not the buffer being sent, 1..0x200 bytes), writes it back from the
 // cache and queues it for the port; returns 2 (operating) when the command was accepted.

@@ -16,6 +16,7 @@
 // Recognize standard non-allocating placement construction in the caller's buffer.
 #pragma use_simple_stdpnew on
 
+// Placement new: constructs in the given storage.
 inline void *operator new(size_t, void *storage) throw() {
     return storage;
 }
@@ -62,6 +63,7 @@ namespace ntmv {
 namespace m2d {
 namespace detail {
 
+// Takes size, texels and row stride from a direct colour texture.
 DirectTexelPicker::DirectTexelPicker(const TextureHandle &texture) {
     const TextureResource *resource = texture.resource;
 
@@ -87,6 +89,7 @@ namespace ntmv {
 namespace m2d {
 namespace detail {
 
+// Takes size, palette, texels (after the palette) and row stride from a 256 colour texture.
 Palette256TexelPicker::Palette256TexelPicker(const TextureHandle &texture) {
     const TextureResource *resource = texture.resource;
 

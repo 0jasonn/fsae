@@ -95,9 +95,9 @@ void *TocChapterList_clear(void *selfv) {
     return self;
 }
 
-// TocChapterList_release(self, holder) (0x020b8c10, provisional name): frees the items of the span (tail call)
 extern "C" void TocChapterList_freeItems(void *holder, TocChapter *items, s32 count);
 extern "C" void TocChapterList_release(TocChapterList *self, void *holder);
+// Frees the chapters of the list.
 void TocChapterList_release(TocChapterList *self, void *holder) {
     TocChapterList_freeItems(holder, self->items, self->count);
 }
@@ -116,9 +116,8 @@ void TocChapterList_freeItems(void *holder, TocChapter *items, s32 count) {
     NNS_FndFreeToAllocator(*(void **)holder, items);
 }
 
-// TocChapterList_load(self, arg, obj, holder) (0x020b8c78, provisional name): calls slot 3 of obj with the tag
-// 'cmtn' and arg, and when that returns a value, forwards it to TocChapterList_parse with holder
 extern "C" s32 TocChapterList_parse(TocChapterList *self, void *result, s32 value);
+// Looks up the 'ntmc' resource arg in obj and parses it into the list. Returns 0 when it is missing or not valid.
 s32 TocChapterList_load(TocChapterList *self, void *arg, void *obj, void *holder) {
     s32 result;
 

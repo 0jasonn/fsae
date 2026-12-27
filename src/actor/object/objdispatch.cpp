@@ -11,7 +11,6 @@ void objDispatchClearContact(Entity *e) {
     e->contactFlags = e->contactFlags & 0x7f;
 }
 
-// Second unit of the object dispatch module (objdispatch.cpp has objDispatchClearContact, 0x02076b24).
 //   objDispatchPutWork (0x02076b50): returns the work to the pool (tail call to PutObjWork).
 //   objDispatchAction (0x02076b5c): runs the action of shield_actions for the object, then the shared update.
 

@@ -27,7 +27,7 @@ void ObjAnimMoveSet(Entity *e, const u16 *bounds, u8 flags) {
     VARS(Vars_AnimMove, e)->boundY = bounds[1];
 }
 
-// 0x020506d8 ObjAnimMoveLine (original name): one step of the straight move started by ObjAnimMoveSet. Returns nonzero
+// One step of the straight move started by ObjAnimMoveSet. Returns nonzero
 // when the move has ended.
 int ObjAnimMoveLine(Entity *e) {
     Vars_AnimMove *v = VARS(Vars_AnimMove, e);

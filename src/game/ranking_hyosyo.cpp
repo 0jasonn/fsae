@@ -202,9 +202,8 @@ void ranking_exit(void) {
     }
 }
 
-// 0x02055f18 CalcRanking
 // Builds the ranking table from the scores, sorts it by score, gives equal scores the same rank and sorts it back
-// into player order. 0x02055f18 CalcRanking
+// into player order.
 void CalcRanking(void) {
     s8 i;
     s8 j;

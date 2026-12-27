@@ -6,6 +6,7 @@
 // panel). Each one allocates its record from the allocator in the first word of holder, returns NULL when the
 // allocation fails and otherwise returns the object initialised in place.
 
+// Creates a ScrollButton.
 void *ScrollButton_create(void *holder) {
     void *obj = NNS_FndAllocFromAllocator(*(void **)holder, 0x24);
     if (obj == NULL) {
@@ -19,6 +20,7 @@ null:
     return NULL;
 }
 
+// Creates a UIPanel.
 void *UIPanel_create(void *holder) {
     void *obj = NNS_FndAllocFromAllocator(*(void **)holder, 0x1c);
     if (obj == NULL) {
@@ -56,6 +58,7 @@ null:
     return NULL;
 }
 
+// Creates an ItemsPanel.
 void *ItemsPanel_create(void *holder) {
     void *obj = NNS_FndAllocFromAllocator(*(void **)holder, 0x40);
     if (obj == NULL) {

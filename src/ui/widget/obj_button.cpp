@@ -52,6 +52,7 @@ void ObjButton_setup(void *selfv, s16 *pos, s16 *size, s32 value) {
 }
 
 extern "C" void ObjButton_update(ObjButton *self, void **owner, s16 *pos);
+// Draws the button when it is on screen: frame 0 normal, 1 pressed or with the press timer running, 2 disabled.
 void ObjButton_update(ObjButton *self, void **owner, s16 *pos) {
     s16 checkPos[2];
     s32 kind;
@@ -160,6 +161,7 @@ void ScrollButton_setup(ScrollButton *self, void *holder, void *owner, s16 *pos,
     self->viewHeight = value;
 }
 
+// Creates an ObjButton.
 void *ObjButton_create(void *holder) {
     void *obj = NNS_FndAllocFromAllocator(*(void **)holder, 0x1c);
     if (obj == NULL) {

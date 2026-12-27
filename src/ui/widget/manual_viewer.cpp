@@ -430,6 +430,7 @@ void Menu_Create(void *self, void *bufA, s32 bufB, s32 arg5, u16 arg6) {
 // The create helpers allocate the record from the heap in the first word of holder, return NULL when the allocation
 // fails and otherwise return the object initialised in place.
 
+// Creates a ManualTocPanel.
 void *ManualTocPanel_create(void *holder) {
     void *obj = NNS_FndAllocFromAllocator(*(void **)holder, 0xb0);
     if (obj == NULL) {
@@ -443,6 +444,7 @@ null:
     return NULL;
 }
 
+// Creates a Page.
 void *Page_create(void *holder) {
     void *obj = NNS_FndAllocFromAllocator(*(void **)holder, 0x20);
     if (obj == NULL) {
@@ -456,6 +458,7 @@ null:
     return NULL;
 }
 
+// Creates a ScrollIndicator.
 void *ScrollIndicator_create(void *holder) {
     void *obj = NNS_FndAllocFromAllocator(*(void **)holder, 0x24);
     if (obj == NULL) {
@@ -469,6 +472,7 @@ null:
     return NULL;
 }
 
+// Creates a PageHeaderPanel.
 void *PageHeaderPanel_create(void *holder) {
     void *obj = NNS_FndAllocFromAllocator(*(void **)holder, 0x24);
     if (obj == NULL) {
@@ -482,6 +486,7 @@ null:
     return NULL;
 }
 
+// Creates a ResPlayerPool.
 void *ResPlayerPool_create(void *holder) {
     void *obj = NNS_FndAllocFromAllocator(*(void **)holder, 0x3034);
     if (obj == NULL) {
@@ -574,6 +579,8 @@ public:
     virtual void slot1(void *a, void *b);
 };
 
+// Per frame redraw of the viewer: sounds, page scrolling and its arrows, button timers, table of contents and the
+// widgets of both screens.
 extern "C" void Menu_Redraw(MenuWork *menu) {
     u8 changed;
     s32 i;
@@ -611,6 +618,8 @@ extern "C" void Menu_Redraw(MenuWork *menu) {
 
 void Menu_SetBlendLevel(MenuWork *menu, s32 level);
 
+// Copies the changes to the screens: objects, table of contents scroll, the page on BG 3 of both screens at its scroll
+// position; a nonzero offset shifts it sideways, with window 0 and blending on for the page switch.
 extern "C" void Menu_UpdateBackgrounds(MenuWork *menu, s32 offset) {
     s32 zero;
     s32 y;
@@ -658,10 +667,12 @@ extern "C" void Menu_UpdateBackgrounds(MenuWork *menu, s32 offset) {
 
 // Forward to the sub-screen and main-screen BG3 writers.
 
+// Writes screen data to BG 3 of the sub screen.
 void Menu_Bg3WriteA(void *source, s32 offset, s32 size) {
     GXS_LoadBG3Scr(source, offset, size);
 }
 
+// Writes screen data to BG 3 of the main screen.
 void Menu_Bg3WriteB(void *source, s32 offset, s32 size) {
     GX_LoadBG3Scr(source, offset, size);
 }
@@ -1020,6 +1031,8 @@ void GX_SetBankForOBJExtPltt(s32 banks);
 void Menu_SetupDisplay(void);
 }
 
+// Sets up both screens for the viewer: graphics modes, VRAM banks, the four main BGs and the sub BG 3, OBJ, windows and
+// master brightness 16.
 extern "C" void Menu_SetupDisplay(void) {
     REG16(0x04000304) = REG16(0x04000304) & ~0x8000;
     GX_SetGraphicsMode(1, 3, 0);
@@ -1063,6 +1076,8 @@ extern "C" void Menu_SetupDisplay(void) {
 
 void Menu_SetBrightness(MenuWork *menu, s32 level);
 
+// Changes the page: slides and fades the old one out, builds the 'ntpg' layout named key from source and slides and
+// fades it in; reverse flips the direction.
 extern "C" void Menu_SwitchPage(MenuWork *menu, const void *key, void *source, s32 reverse) {
     s32 i;
     s32 level;
@@ -1209,6 +1224,7 @@ void Menu_Init(MenuWork *menu) {
     }
 }
 
+// Creates an empty TocChapterList.
 void *TocChapterList_create(void *holder) {
     void *obj = NNS_FndAllocFromAllocator(*(void **)holder, 0x8);
     if (obj == NULL) {
@@ -1249,6 +1265,7 @@ void Menu_SetCursorPos(MenuWork *menu) {
     menu->sub.pageId = packed;
 }
 
+// Shows the guide page, sets its title and marks that no chapter page is shown.
 void Menu_Begin(MenuWork *menu) {
     s32 position;
 

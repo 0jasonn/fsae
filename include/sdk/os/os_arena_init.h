@@ -7,7 +7,7 @@
 #include "sdk/os/device_flags_api.h"
 
 // Start of the TWL extended main memory arena. The ROM loads 0x0d000000 from the literal pool (relocation against a symbol
-// at that address, needs an absolute symbol in symbols.txt), not as a mov immediate.
+// at that address, in linker_symbols.lcf), not as a mov immediate.
 extern u8 SDK_SECTION_ARENA_EX_START[];
 
 #endif

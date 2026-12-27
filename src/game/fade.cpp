@@ -5,12 +5,11 @@
 #include "game/ending.h"
 #include "global.h"
 
-// Palette fade: FadeInit, FadeClear, FadeSet, FadeMain, fade_in, fade_out.
-
-// fade_in (0x020462f4), fade_out (0x0204636c), MakeFadeBuff256 (0x020463f0).
+// Screen fades, by the palette buffer or by the brightness register.
 
 void FadeClear(void);
 
+// Resets the fade state: all palette rows selected, fading by the palette buffer.
 void FadeInit(void) {
     u32 size = 0x10;
     MemClearFast(&blendRequest, size);
@@ -19,6 +18,7 @@ void FadeInit(void) {
     blendRequest.fadeRunning = 1;
 }
 
+// Without palette fading turns the blend off; with it, drops the pending palette uploads and sets em2f_mapFlag.
 void FadeClear(void) {
     if (blendRequest.fadeRunning == 0) {
         displayState.blendCnt = 0;
@@ -53,6 +53,7 @@ void FadeSet(u8 mode, u8 step) {
     em2f_mapFlag = 0;
 }
 
+// Runs the handler of the fade mode while a fade is on.
 void FadeMain(void) {
     if (blendRequest.blendEnabled == 0) {
         return;
@@ -60,6 +61,7 @@ void FadeMain(void) {
     fadeModeTable[blendRequest.blendMode](&blendRequest);
 }
 
+// One frame of a fade in: lowers the weight to 0 and applies it to the palette or the brightness register.
 void fade_in(FADE_WORK_ *w) {
     if (w->fadeRunning != 0) {
         w->blendWeight = w->blendWeight - w->blendStep;
@@ -78,6 +80,7 @@ void fade_in(FADE_WORK_ *w) {
     }
 }
 
+// One frame of a fade out: lowers the weight to 0 and applies its reverse to the palette or the brightness register.
 void fade_out(FADE_WORK_ *w) {
     if (w->fadeRunning != 0) {
         w->blendWeight = w->blendWeight - w->blendStep;

@@ -3,9 +3,9 @@
 #include "global.h"
 #include "game/fade_native.h"
 
-// Native init routines of the fade table entries: each one picks block lists with RandomBlockSet (0x020464c0 to
-// 0x0204700c).
+// Area set-up routines that place blocks at random (RandomBlockSet). nativeInitialize calls the one stored for an area.
 
+// Sets up an area with random blocks: list A or B, and one of lists C, D and E.
 void fade_native_init_0464c0(u8 param) {
     u8 roll = Random();
     if (Random() & 1) {
@@ -22,6 +22,7 @@ void fade_native_init_0464c0(u8 param) {
     }
 }
 
+// Sets up an area with random blocks: two of lists H, I and J, and list F or G.
 void fade_native_init_046538(u8 param) {
     u32 m = Random() % 3;
     switch (m) {
@@ -45,6 +46,8 @@ void fade_native_init_046538(u8 param) {
     }
 }
 
+// Sets up an area with random blocks: one list of each of two pairs, two of three further lists, and one of a last
+// pair.
 void fade_native_init_0465ec(u8 param) {
     u8 roll = Random();
     if (Random() & 1) {
@@ -74,6 +77,7 @@ void fade_native_init_0465ec(u8 param) {
     }
 }
 
+// Sets up an area with random blocks: one list of each of three pairs.
 void fade_native_init_0466cc(u8 param) {
     if (Random() & 1) {
         RandomBlockSet(nativeInitList_4325, param);
@@ -92,6 +96,7 @@ void fade_native_init_0466cc(u8 param) {
     }
 }
 
+// Sets up an area with random blocks: one of two lists and one of three.
 void fade_native_init_046758(u8 param) {
     u8 roll = Random();
     if (Random() & 1) {
@@ -108,6 +113,7 @@ void fade_native_init_046758(u8 param) {
     }
 }
 
+// Sets up an area with random blocks: two of four lists.
 void fade_native_init_0467d0(u8 param) {
     switch (Random() % 6) {
     case 0:
@@ -137,6 +143,7 @@ void fade_native_init_0467d0(u8 param) {
     }
 }
 
+// Sets up an area with random blocks: two of three lists.
 void fade_native_init_0468d4(u8 param) {
     switch (Random() % 3) {
     case 0:
@@ -154,6 +161,7 @@ void fade_native_init_0468d4(u8 param) {
     }
 }
 
+// Sets up an area with random blocks: one of two lists, then two lists from each of two groups of three.
 void fade_native_init_046974(u8 param) {
     u8 roll;
     if (Random() & 1) {
@@ -180,6 +188,7 @@ void fade_native_init_046974(u8 param) {
     }
 }
 
+// Sets up an area with random blocks: three of four lists.
 void fade_native_init_046a70(u8 param) {
     u8 roll = Random();
     if (roll < 0x40) {
@@ -201,6 +210,7 @@ void fade_native_init_046a70(u8 param) {
     }
 }
 
+// Sets up an area with random blocks: one list of each of five pairs, one of three and one of four.
 void fade_native_init_046b48(u8 param) {
     if (Random() & 1) {
         RandomBlockSet(nativeInitList_4408, param);
@@ -254,6 +264,7 @@ void fade_native_init_046b48(u8 param) {
     }
 }
 
+// Sets up an area with random blocks: one of four lists and one list of each of three pairs.
 void fade_native_init_046cec(u8 param) {
     switch (Random() & 3) {
     case 0:
@@ -286,6 +297,7 @@ void fade_native_init_046cec(u8 param) {
     }
 }
 
+// Sets up an area with random blocks: three of five lists (only eight of the ten choices can come up).
 void fade_native_init_046dd0(u8 param) {
     switch (Random() & 7) {
     case 0:
@@ -336,6 +348,7 @@ void fade_native_init_046dd0(u8 param) {
     }
 }
 
+// Sets up an area with random blocks: two of three lists.
 void fade_native_init_046f8c(u8 param) {
     u8 roll = Random();
     if (roll < 0x55) {
@@ -350,6 +363,7 @@ void fade_native_init_046f8c(u8 param) {
     }
 }
 
+// Sets up an area with random blocks: three of four lists.
 void fade_native_init_04700c(u8 param) {
     switch (Random() & 3) {
     case 0:

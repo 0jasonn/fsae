@@ -237,7 +237,7 @@ void RectBufSet_init(MenuWork *self, void *checker, void *sourceA, void *sourceB
 void Menu_ClearSlots(MenuWork *menu);
 s32 Menu_IsOverflow(MenuList *list, s32 value);
 
-// Menu functions in this module. The unit that defines each one is named by the file in src/wip/G.
+// Functions of MenuWork and MenuList (menu_list.cpp, menu_input.cpp, menu_pool.cpp).
 void Menu_Begin(MenuWork *menu);
 void Menu_SetTable(MenuWork *menu, void *const *table);
 void Menu_SetWord(s32 *dst, s32 value);

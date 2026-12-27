@@ -53,6 +53,8 @@ void Menu_InitPool(MenuPool *pool, s32 value) {
     pool->ready = 1;
 }
 
+// Once per frame: stops the sequence of every entry that is marked to stop and was not refreshed since the last frame,
+// then runs the sound library.
 extern "C" void Menu_UpdatePool(void *obj) {
  MenuPool *pool=(MenuPool *)obj;
  if (!pool->ready) return;
@@ -74,9 +76,8 @@ s32 Menu_InRange(void *self, s32 value, s32 low, s32 high);
 s32 Menu_ClampValue(void *self, s32 value, s32 low, s32 high);
 extern "C" MenuPoolEntry *Menu_FindPoolEntry(MenuPool *pool, s32 id);
 
-// Menu_AcquirePoolEntry (0x020beda0): claims the entry for the id (the existing one, or a new one from Menu_AllocPoolEntry)
-// when the pool is ready and the id is in range. The entry is cleared, and when value is not 0x80 its level is set
-// from the clamped value. Returns the entry, or 0.
+// Starts sound id of sequence archive 0 on the pool entry of that id (or on a new one), with its pan from value unless
+// value is 0x80. Returns the entry, or 0 when the pool is not ready or id is out of range.
 void *Menu_AcquirePoolEntry(void *poolObj, s32 id, s32 value) {
     MenuPool *pool = (MenuPool *)poolObj;
     MenuPoolEntry *entry;

@@ -1,4 +1,6 @@
 #include "ui/widget/tilebuf.h"
+// Writes to out the part of rect that lies in the area of size at origin, relative to origin; all zero when they do not
+// overlap.
 extern "C" void ClipRectToBounds(Rect *out, const Point *origin, const Point *size, const Rect *rect) {
     s32 ox = origin->x;
     s32 x0 = rect->left;

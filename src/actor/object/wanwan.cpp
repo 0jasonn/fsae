@@ -8,7 +8,7 @@
 
 // The chain dog (wanwan) that follows a player: its links, the biting head and the chain length.
 
-extern const u8 wanwan_hitbox[]; // wanwan_hitbox, rename in renames.txt
+extern const u8 wanwan_hitbox[];
 
 // Sets up one link of a player's chain dog and creates the next one; the sixth, with type2 bit 7, is the head.
 void wanwan_init(Entity *e) {
