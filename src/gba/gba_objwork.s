@@ -124,28 +124,28 @@
     .extern data_021185f4
     .extern data_02118604
     .extern data_02118610
-    .extern data_02118650
+    .extern plActionTable
     .extern data_021186a4
     .extern data_021186ac
-    .extern data_021186b4
-    .extern data_021186bc
-    .extern data_021186d0
+    .extern plHoleStepTable
+    .extern plDeadStepTable
+    .extern plTimedStopStepTable
     .extern data_021186dc
     .extern plTelopRangeTable
     .extern data_02118710
-    .extern data_02118718
-    .extern data_02118720
-    .extern data_02118728
-    .extern data_02118730
-    .extern data_0211873c
-    .extern data_02118748
+    .extern plFrozenStepTable
+    .extern plMotionStepTable
+    .extern plAutoWalkStepTable
+    .extern plDrownStepTable
+    .extern plSinkStepTable
+    .extern plWarpOutStepTable
     .extern data_02118750
-    .extern data_02118758
+    .extern plGetItemStepTable
     .extern data_02118764
-    .extern data_02118774
-    .extern data_02118788
-    .extern data_02118798
-    .extern data_021187a8
+    .extern plKobitoStepTable
+    .extern plCarriedStepTable
+    .extern plLiftBlockStepTable
+    .extern plPullBlockStepTable
     .extern data_021187bc
     .extern data_02118930
     .extern data_02118aa4
@@ -165,8 +165,8 @@
     .extern data_02118bf0
     .extern data_0211a0f0
     .extern data_0211a108
-    .extern data_0211a10c
-    .extern data_0211a20c
+    .extern plFloorTypeTable
+    .extern plFloorHandlerTable
     .extern data_0211a2c4
     .extern data_0211a2d4
     .extern data_0211a2dc
@@ -192,8 +192,8 @@
     .extern data_0211a664
     .extern data_0211a69c
     .extern data_0211aa70
-    .extern data_0211aa88
-    .extern data_0211aa94
+    .extern plLedgeJumpStepTable
+    .extern plBonkStepTable
     .extern data_0211aac0
     .extern objActionsFrozen
     .extern drawBufferIndex

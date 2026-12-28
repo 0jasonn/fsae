@@ -366,7 +366,7 @@ void seqMove(Entity *e) {
 // Lets go of the player: makes them hop and be invincible for a while, and starts the 60 frame pause.
 void kuttsukiReset(Entity *e) {
     playerWork[e->child->type].jumpStatus = 0x41;
-    playerWork[e->child->type].unk_0a = 0;
+    playerWork[e->child->type].moveLock = 0;
     playerWork[e->child->type].statusFlags &= 0xffef;
     e->child->zVelocity = 0x18000;
     e->child->statusFlags |= 0x80;

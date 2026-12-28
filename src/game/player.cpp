@@ -22,7 +22,7 @@
 // bind-state bytes and byte 0x27, and gives the player entity the maximum invincibility (iframes 0xfe).
 void BindPlayer(u8 index) {
     playerWork[index].bindFlags = 0x80;
-    playerWork[index].interactBlocked = playerWork[index].unk_0a = playerWork[index].facingLock = playerWork[index].itemsBlocked = 1;
+    playerWork[index].interactBlocked = playerWork[index].moveLock = playerWork[index].facingLock = playerWork[index].itemsBlocked = 1;
     playerWork[index].entity->iframes = 0xfe;
 }
 
@@ -104,7 +104,7 @@ void AfterPlayer(void) {
             player->bindFlags &= 0x7f;
             player->entity->contactFlags &= 0x7f;
             player->interactBlocked = player->itemsBlocked = player->speedFlags = 0;
-            player->unk_0a &= 0xf;
+            player->moveLock &= 0xf;
             player->statusFlags &= 0xfffd;
             player->magnetFlags &= 0xef;
             UpdateIframes(player->entity);
@@ -138,7 +138,7 @@ void PlWorkReset(void) {
             player->pushTimer = 0;
             player->bindFlags = 0;
             player->motionId = 0;
-            player->unk_0a = 0;
+            player->moveLock = 0;
             player->facingLock = 0;
             player->state = 0;
             player->inputDirection = 0;

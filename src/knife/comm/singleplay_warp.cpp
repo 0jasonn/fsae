@@ -18,7 +18,7 @@ BOOL Knife_Single_SinglePlay_WarpPartner(void *self, PlayerData *player0, Player
 
     e0 = player0->entity;
     e1 = player1->entity;
-    if ((player0->statusFlags & 0x341) || (player1->statusFlags & 0x341) || player1->unk_0a != 0
+    if ((player0->statusFlags & 0x341) || (player1->statusFlags & 0x341) || player1->moveLock != 0
         || (player1->hitFlags & 0x40)
         || (e0->action == 3 || e1->action == 3 || e0->action == 0x11 || e1->action == 0x11 || e0->action == 0x12
             || e1->action == 0x12 || e0->action == 6 || e1->action == 6 || player0->motionId == 0x2c1
@@ -86,7 +86,7 @@ BOOL Knife_Single_SinglePlay_WarpPartnerToTarget(void *self, PlayerData *player0
     e0 = player0->entity;
     e1 = player1->entity;
     zero = 0;
-    if ((player0->statusFlags & 0x341) || (player1->statusFlags & 0x341) || player1->unk_0a != 0
+    if ((player0->statusFlags & 0x341) || (player1->statusFlags & 0x341) || player1->moveLock != 0
         || (player1->hitFlags & 0x40)
         || (e0->action == 3 || e1->action == 3 || e0->action == 0x11 || e1->action == 0x11 || e0->action == 0x12
             || e1->action == 0x12 || player0->motionId == 0x2c1 || player1->motionId == 0x2c1)) {

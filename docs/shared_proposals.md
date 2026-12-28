@@ -18,8 +18,7 @@ applied. Change one point per commit, with all users, and check the ROM.
 - `RenderTargetDesc` +0x28 to +0x30 (perhaps a union), `KnifeTextReader.unk_0c`, the arrays of `MessageRequestWork` and `TelopWork`, the
   element type of `LobbyState.objects`.
 - `SndEntry` looks like the library's stream type (`NNSSndStrm`), so `SndEntry_*` and `SndTrack_*` would be `NNS_SndStrm*`.
-- `Entity`: `unk_16`, `unk_64`, `unk_69`, `unk_6b`, `unk_6c` mean something else in each actor. `PlayerData`: `unk_0a` blocks several
-  things, its meaning is not clear.
+- `Entity`: `unk_16`, `unk_64`, `unk_69`, `unk_6b`, `unk_6c` mean something else in each actor.
 - The second halfword of `data_0212c540` is a set of flags for enemies; nobody knows who sets it.
 
 ## Names that do not fit

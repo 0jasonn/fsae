@@ -124,28 +124,28 @@
     .extern data_021185f4
     .extern data_02118604
     .extern data_02118610
-    .extern data_02118650
+    .extern plActionTable
     .extern data_021186a4
     .extern data_021186ac
-    .extern data_021186b4
-    .extern data_021186bc
-    .extern data_021186d0
+    .extern plHoleStepTable
+    .extern plDeadStepTable
+    .extern plTimedStopStepTable
     .extern data_021186dc
     .extern plTelopRangeTable
     .extern data_02118710
-    .extern data_02118718
-    .extern data_02118720
-    .extern data_02118728
-    .extern data_02118730
-    .extern data_0211873c
-    .extern data_02118748
+    .extern plFrozenStepTable
+    .extern plMotionStepTable
+    .extern plAutoWalkStepTable
+    .extern plDrownStepTable
+    .extern plSinkStepTable
+    .extern plWarpOutStepTable
     .extern data_02118750
-    .extern data_02118758
+    .extern plGetItemStepTable
     .extern data_02118764
-    .extern data_02118774
-    .extern data_02118788
-    .extern data_02118798
-    .extern data_021187a8
+    .extern plKobitoStepTable
+    .extern plCarriedStepTable
+    .extern plLiftBlockStepTable
+    .extern plPullBlockStepTable
     .extern data_021187bc
     .extern data_02118930
     .extern data_02118aa4
@@ -165,8 +165,8 @@
     .extern data_02118bf0
     .extern data_0211a0f0
     .extern data_0211a108
-    .extern data_0211a10c
-    .extern data_0211a20c
+    .extern plFloorTypeTable
+    .extern plFloorHandlerTable
     .extern data_0211a2c4
     .extern data_0211a2d4
     .extern data_0211a2dc
@@ -192,8 +192,8 @@
     .extern data_0211a664
     .extern data_0211a69c
     .extern data_0211aa70
-    .extern data_0211aa88
-    .extern data_0211aa94
+    .extern plLedgeJumpStepTable
+    .extern plBonkStepTable
     .extern data_0211aac0
     .extern objActionsFrozen
     .extern drawBufferIndex
@@ -1963,7 +1963,7 @@ PlSetElectricShock:
     .word data_0211a418 ; 0208ab8c
     .word data_0211a420 ; 0208ab90
     .word 0x00004000 ; 0208ab94
-    .word data_0211a10c ; 0208ab98
+    .word plFloorTypeTable ; 0208ab98
     .word 0x00000176 ; 0208ab9c
     .word 0xc000c000 ; 0208aba0
     .word 0x3fff3fff ; 0208aba4
@@ -3621,7 +3621,7 @@ func_0208b792:
     .size func_0208b792, . - func_0208b792
 
     .thumb
-; data_0211aa94[2], last subAction of player action 6 (dash into a wall, set by the boots code): waits, clears
+; plBonkStepTable[2], last step of player action 6 (dash into a wall, set by the boots code): waits, clears
 ; jumpStatus and returns to normal. Also 0x0208bb9c start, 0x0208bc24 flying back.
     .global PlBonk_End
     .type PlBonk_End, @function
@@ -4246,14 +4246,14 @@ PlJumpMain:
     .word 0x00001000 ; 0208bc9c
     .word 0x0000fff8 ; 0208bca0
     .word data_0211aa70 ; 0208bca4
-    .word data_0211aa88 ; 0208bca8
+    .word plLedgeJumpStepTable ; 0208bca8
     .word 0x0000f3ff ; 0208bcac
     .word 0x000000d5 ; 0208bcb0
     .word data_0215afa4 ; 0208bcb4
     .word data_0211a370 ; 0208bcb8
     .word 0x00000100 ; 0208bcbc
     .word 0x0000fffe ; 0208bcc0
-    .word data_0211aa94 ; 0208bcc4
+    .word plBonkStepTable ; 0208bcc4
     .word 0x00020000 ; 0208bcc8
     .word data_0211aac0 ; 0208bccc
     .word 0x00010000 ; 0208bcd0

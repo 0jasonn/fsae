@@ -131,28 +131,28 @@
     .extern data_021185f4
     .extern data_02118604
     .extern data_02118610
-    .extern data_02118650
+    .extern plActionTable
     .extern data_021186a4
     .extern data_021186ac
-    .extern data_021186b4
-    .extern data_021186bc
-    .extern data_021186d0
+    .extern plHoleStepTable
+    .extern plDeadStepTable
+    .extern plTimedStopStepTable
     .extern data_021186dc
     .extern plTelopRangeTable
     .extern data_02118710
-    .extern data_02118718
-    .extern data_02118720
-    .extern data_02118728
-    .extern data_02118730
-    .extern data_0211873c
-    .extern data_02118748
+    .extern plFrozenStepTable
+    .extern plMotionStepTable
+    .extern plAutoWalkStepTable
+    .extern plDrownStepTable
+    .extern plSinkStepTable
+    .extern plWarpOutStepTable
     .extern data_02118750
-    .extern data_02118758
+    .extern plGetItemStepTable
     .extern data_02118764
-    .extern data_02118774
-    .extern data_02118788
-    .extern data_02118798
-    .extern data_021187a8
+    .extern plKobitoStepTable
+    .extern plCarriedStepTable
+    .extern plLiftBlockStepTable
+    .extern plPullBlockStepTable
     .extern data_021187bc
     .extern data_02118930
     .extern data_02118aa4
@@ -172,8 +172,8 @@
     .extern data_02118bf0
     .extern data_0211a0f0
     .extern data_0211a108
-    .extern data_0211a10c
-    .extern data_0211a20c
+    .extern plFloorTypeTable
+    .extern plFloorHandlerTable
     .extern data_0211a2c4
     .extern data_0211a2d4
     .extern data_0211a2dc
@@ -199,8 +199,8 @@
     .extern data_0211a664
     .extern data_0211a69c
     .extern data_0211aa70
-    .extern data_0211aa88
-    .extern data_0211aa94
+    .extern plLedgeJumpStepTable
+    .extern plBonkStepTable
     .extern data_0211aac0
     .extern objActionsFrozen
     .extern drawBufferIndex
@@ -550,7 +550,7 @@ PlClearSlotAttackBits:
     .size PlClearSlotAttackBits, . - PlClearSlotAttackBits
 
     .thumb
-; Sets the slot bit in PlayerData 0x0a; while nonzero the player routines skip the movement call PlWalkMove and the
+; Sets the slot bit in moveLock; while nonzero the player routines skip the movement call PlWalkMove and the
 ; ledge check.
     .global PlSetSlotMoveLock
     .type PlSetSlotMoveLock, @function
@@ -568,7 +568,7 @@ PlSetSlotMoveLock:
     .byte 0x00 ; 020892b7
 
     .thumb
-; Clears the slot bit in PlayerData 0x0a.
+; Clears the slot bit in moveLock.
     .global PlClearSlotMoveLock
     .type PlClearSlotMoveLock, @function
 PlClearSlotMoveLock:
@@ -1460,7 +1460,7 @@ PlGetFloorType:
     .byte 0x00 ; 020898b3
 
     .thumb
-; Looks an act tile up in data_0211a10c (act tile to floor type), as PlGetFloorTypeCore does; singleplay_movepartner
+; Looks an act tile up in plFloorTypeTable (act tile to floor type), as PlGetFloorTypeCore does; singleplay_movepartner
 ; compares the result with floor type 0x6c.
     .global GetFloorTypeForActTile
     .type GetFloorTypeForActTile, @function
@@ -1471,7 +1471,7 @@ GetFloorTypeForActTile:
     add r0, r3, #0x0 ; 020898bc adds r0, r3, #0x0
     pop {r1, r2, r3, r4, r5, r6, r7, pc} ; 020898be pop {r1, r2, r3, r4, r5, r6, r7, pc}
 .L_020898c0:
-    .word data_0211a10c ; 020898c0
+    .word plFloorTypeTable ; 020898c0
     .size GetFloorTypeForActTile, . - GetFloorTypeForActTile
 
     .thumb
@@ -1552,7 +1552,7 @@ PlUpdateAnimation:
     .size PlUpdateAnimation, . - PlUpdateAnimation
 
     .thumb
-; PlayerData 0x0a |= 0x10, a movement lock bit that AfterPlayer clears (&= 0xf); used by the pit floor handler
+; moveLock |= 0x10, a bit that AfterPlayer clears (&= 0xf); used by the pit floor handler
 ; (0x02089d30) and at 0x0208a630.
     .global PlStopMoveThisFrame
     .type PlStopMoveThisFrame, @function
@@ -1648,7 +1648,7 @@ PlClearHeldObjectCore:
     .size PlClearHeldObjectCore, . - PlClearHeldObjectCore
 
     .thumb
-; Entity action 1 (normal, PlNormal in data_02118650), subAction and 0x16 = 0.
+; Entity action 1 (normal, PlNormal in plActionTable), subAction and 0x16 = 0.
     .global PlSetNormalAction
     .type PlSetNormalAction, @function
 PlSetNormalAction:
@@ -1998,7 +1998,7 @@ PlSelectMotion:
     strh r2, [r1, #0x8] ; 02089bba strh r2, [r1, #0x8]
     pop {r4} ; 02089bbc pop {r4}
     pop {pc} ; 02089bbe pop {pc}
-; floorType = PlGetFloorTypeCore, then jumps to data_0211a20c[floorType].
+; floorType = PlGetFloorTypeCore, then jumps to the entry of plFloorHandlerTable at byte offset floorType.
     .global PlRunFloorHandler
     .type PlRunFloorHandler, @function
 PlRunFloorHandler:
@@ -2299,10 +2299,10 @@ PlCheckLedgeJump:
     .word data_02118b30 ; 02089de8
     .word 0x000001b0 ; 02089dec
     .word 0x00000230 ; 02089df0
-    .word data_0211a20c ; 02089df4
+    .word plFloorHandlerTable ; 02089df4
     .word 0x000003f0 ; 02089df8
     .word 0x00004000 ; 02089dfc
-    .word data_0211a10c ; 02089e00
+    .word plFloorTypeTable ; 02089e00
     .word data_0211a2c4 ; 02089e04
     .word 0x00000400 ; 02089e08
     .word 0x00000004 ; 02089e0c

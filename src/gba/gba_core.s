@@ -132,28 +132,28 @@
     .extern data_021185f4
     .extern data_02118604
     .extern data_02118610
-    .extern data_02118650
+    .extern plActionTable
     .extern data_021186a4
     .extern data_021186ac
-    .extern data_021186b4
-    .extern data_021186bc
-    .extern data_021186d0
+    .extern plHoleStepTable
+    .extern plDeadStepTable
+    .extern plTimedStopStepTable
     .extern data_021186dc
     .extern plTelopRangeTable
     .extern data_02118710
-    .extern data_02118718
-    .extern data_02118720
-    .extern data_02118728
-    .extern data_02118730
-    .extern data_0211873c
-    .extern data_02118748
+    .extern plFrozenStepTable
+    .extern plMotionStepTable
+    .extern plAutoWalkStepTable
+    .extern plDrownStepTable
+    .extern plSinkStepTable
+    .extern plWarpOutStepTable
     .extern data_02118750
-    .extern data_02118758
+    .extern plGetItemStepTable
     .extern data_02118764
-    .extern data_02118774
-    .extern data_02118788
-    .extern data_02118798
-    .extern data_021187a8
+    .extern plKobitoStepTable
+    .extern plCarriedStepTable
+    .extern plLiftBlockStepTable
+    .extern plPullBlockStepTable
     .extern data_021187bc
     .extern data_02118930
     .extern data_02118aa4
@@ -173,8 +173,8 @@
     .extern data_02118bf0
     .extern data_0211a0f0
     .extern data_0211a108
-    .extern data_0211a10c
-    .extern data_0211a20c
+    .extern plFloorTypeTable
+    .extern plFloorHandlerTable
     .extern data_0211a2c4
     .extern data_0211a2d4
     .extern data_0211a2dc
@@ -200,8 +200,8 @@
     .extern data_0211a664
     .extern data_0211a69c
     .extern data_0211aa70
-    .extern data_0211aa88
-    .extern data_0211aa94
+    .extern plLedgeJumpStepTable
+    .extern plBonkStepTable
     .extern data_0211aac0
     .extern objActionsFrozen
     .extern drawBufferIndex
@@ -388,8 +388,8 @@
     .extern trigTable
 
     .thumb
-; r2 = plTelopRangeTable[min(reviveCount, 9)]. Also 0x020867f0: player action 3, fall into a hole (motion 0xa8, back
-; to a safe cell, -4 health).
+; r2 = plTelopRangeTable[min(reviveCount, 9)]. Also 0x020867f0: player action 3 (plHoleStepTable), fall into a hole
+; (motion 0xa8, back to a safe cell, -4 health).
     .global PlGetReviveCostCore
     .type PlGetReviveCostCore, @function
 PlGetReviveCostCore:
@@ -497,7 +497,7 @@ PlGetReviveCostCore:
     pop {r0} ; 020868ac pop {r0}
 .L_020868ae:
     pop {pc} ; 020868ae pop {pc}
-; Sets callState 0xff, clears nuts and status, action 10; also 0x020868e8: action 10 dispatcher (data_021186bc),
+; Sets callState 0xff, clears nuts and status, action 10; also 0x020868e8: action 10 dispatcher (plDeadStepTable),
 ; 0x020868f4 its first step.
     .global PlStartDead
     .type PlStartDead, @function
@@ -574,7 +574,7 @@ PlStartDead:
 .L_02086950:
     .word plTelopRangeTable ; 02086950
     .size PlGetReviveCostCore, . - PlGetReviveCostCore
-    .word data_021186b4 ; 02086954
+    .word plHoleStepTable ; 02086954
     .word 0x0000fbff ; 02086958
     .word 0x000000a8 ; 0208695c
     .word 0x000000ab ; 02086960
@@ -582,15 +582,17 @@ PlStartDead:
     .word 0x000001aa ; 02086968
     .word 0xfffffffc ; 0208696c
     .word data_020d7dd0 ; 02086970
-    .word data_021186bc ; 02086974
+    .word plDeadStepTable ; 02086974
     .word 0x00000080 ; 02086978
     .word 0x000000ae ; 0208697c
     .word 0x00005000 ; 02086980
     .word 0x00000001 ; 02086984
 
     .thumb
-; data_021186bc[1]: fall and animate, then pay the revive cost or go to game over; also 0x02086a10, 0x02086a2c,
-; 0x02086a44 (revive, 0x28 health), 0x02086aa8 action 11 (timed stop), 0x02086b68 action 7.
+; plDeadStepTable[1]: fall and animate, then pay the revive cost or go to game over; also 0x02086a10, 0x02086a2c,
+; 0x02086a44 (revive, 0x28 health), 0x02086aa8 action 11 (plTimedStopStepTable: motion 0x14 for
+; stateTimer frames, keys shorten it; provisional name), 0x02086b68 action 7 (data_021186dc: the boots dash across the tiles of
+; data_0211a34c to the upper layer).
     .global PlDead_Fall
     .type PlDead_Fall, @function
 PlDead_Fall:
@@ -941,7 +943,7 @@ PlDead_Fall:
     .word 0x00001000 ; 02086c50
     .word 0x00020000 ; 02086c54
     .word 0x00005000 ; 02086c58
-    .word data_021186d0 ; 02086c5c
+    .word plTimedStopStepTable ; 02086c5c
     .word 0x00000200 ; 02086c60
     .word keysPressed ; 02086c64
     .word 0x02089979 ; 02086c68
@@ -955,8 +957,9 @@ PlDead_Fall:
     .word 0x00008000 ; 02086c88
 
     .thumb
-; Action 20 (WarpPlayer): motion 0xc3; block also has actions 13 (grabbed, mash keys), 14 (motion for a time), 15
-; (scripted walk), 17 (fall in water), 18 (sink).
+; Action 20 (WarpPlayer): motion 0xc3; steps plWarpOutStepTable. The block also has actions 13 (plFrozenStepTable: frozen in
+; ice by hit_icerobe or set55, keys shorten it), 14 (plMotionStepTable: a motion for a time), 15 (plAutoWalkStepTable: walks
+; without input), 17 (plDrownStepTable: falls into water) and 18 (plSinkStepTable).
     .global PlWarpOut
     .type PlWarpOut, @function
 PlWarpOut:
@@ -1418,22 +1421,22 @@ PlWarpOut:
 .L_0208705a:
     pop {pc} ; 0208705a pop {pc}
 .L_0208705c:
-    .word data_02118748 ; 0208705c
+    .word plWarpOutStepTable ; 0208705c
     .size PlWarpOut, . - PlWarpOut
     .word 0x0000f3fb ; 02087060
     .word 0x000000c3 ; 02087064
-    .word data_02118718 ; 02087068
+    .word plFrozenStepTable ; 02087068
     .word 0x00000198 ; 0208706c
     .word 0x0000009b ; 02087070
     .word 0x00002000 ; 02087074
     .word 0x00000800 ; 02087078
     .word keysPressed ; 0208707c
     .word 0x0000f7fe ; 02087080
-    .word data_02118720 ; 02087084
-    .word data_02118728 ; 02087088
+    .word plMotionStepTable ; 02087084
+    .word plAutoWalkStepTable ; 02087088
     .word 0x00000128 ; 0208708c
     .word data_020d7dd0 ; 02087090
-    .word data_02118730 ; 02087094
+    .word plDrownStepTable ; 02087094
     .word 0x00000401 ; 02087098
     .word 0x00000014 ; 0208709c
     .word 0x00028000 ; 020870a0
@@ -1442,7 +1445,7 @@ PlWarpOut:
     .word 0x000001c2 ; 020870ac
     .word 0x0000fbff ; 020870b0
     .word 0xfffffffc ; 020870b4
-    .word data_0211873c ; 020870b8
+    .word plSinkStepTable ; 020870b8
     .word 0x00000190 ; 020870bc
     .word 0x000001b0 ; 020870c0
     .word 0x0000fff0 ; 020870c4
@@ -1499,7 +1502,7 @@ func_020870c8:
     .size func_020870c8, . - func_020870c8
 
     .thumb
-; data_02118650[8], steps data_02118758: item get pose (motion 0xa9/0xad), requested by takara, set21, set37.
+; plActionTable[8], steps plGetItemStepTable: item get pose (motion 0xa9/0xad), requested by takara, set21, set37.
     .global PlGetItem
     .type PlGetItem, @function
 PlGetItem:
@@ -1510,7 +1513,7 @@ PlGetItem:
     ldr r2, [r3, r2] ; 02087134 ldr r2, [r3, r2]
     bx r2 ; 02087136 bx r2
 .L_02087138:
-    .word data_02118758 ; 02087138
+    .word plGetItemStepTable ; 02087138
     .size PlGetItem, . - PlGetItem
     .word 0xfc0cf002 ; 0208713c
     .word 0xfaa4f003 ; 02087140
@@ -1541,7 +1544,7 @@ func_0208717c:
     .byte 0x00 ; 02087183
 
     .thumb
-; data_02118758[1]: waits for the animation frame then sound 0xf.
+; plGetItemStepTable[1]: waits for the animation frame then sound 0xf.
     .global PlGetItem_Sound
     .type PlGetItem_Sound, @function
 PlGetItem_Sound:
@@ -1565,7 +1568,7 @@ PlGetItem_Sound:
     .size PlGetItem_Sound, . - PlGetItem_Sound
 
     .thumb
-; data_02118758[2]: hold, then restore motion, action 1, iframes.
+; plGetItemStepTable[2]: hold, then restore motion, action 1, iframes.
     .global PlGetItem_End
     .type PlGetItem_End, @function
 PlGetItem_End:
@@ -1607,7 +1610,7 @@ PlGetItem_End:
     .size PlGetItem_End, . - PlGetItem_End
 
     .thumb
-; data_02118650[9], steps data_02118774: the small form (KobitoDemo, affine scale 0x100 to 0x400).
+; plActionTable[9], steps plKobitoStepTable: the small form (KobitoDemo, affine scale 0x100 to 0x400).
     .global PlKobito
     .type PlKobito, @function
 PlKobito:
@@ -1618,11 +1621,11 @@ PlKobito:
     ldr r1, [r2, r1] ; 020871fc ldr r1, [r2, r1]
     bx r1 ; 020871fe bx r1
 .L_02087200:
-    .word data_02118774 ; 02087200
+    .word plKobitoStepTable ; 02087200
     .size PlKobito, . - PlKobito
 
     .thumb
-; data_02118774[4]: after growing back waits for a key or timer, then normal; also 0x02087230, 0x020872b0 shrink,
+; plKobitoStepTable[4]: after growing back waits for a key or timer, then normal; also 0x02087230, 0x020872b0 shrink,
 ; 0x02087334 small walk, 0x0208726c grow.
     .global PlKobito_End
     .type PlKobito_End, @function
@@ -2142,13 +2145,13 @@ func_020874e0:
     ldr r2, [r3, r2] ; 02087648 ldr r2, [r3, r2]
     bx r2 ; 0208764a bx r2
 .L_0208764c:
-    .word data_02118788 ; 0208764c
+    .word plCarriedStepTable ; 0208764c
     .size func_020874e0, . - func_020874e0
     .word 0x00000250 ; 02087650
     .word keysPressed ; 02087654
     .word 0x00008000 ; 02087658
     .word 0x00000001 ; 0208765c
-    .word data_021187a8 ; 02087660
+    .word plPullBlockStepTable ; 02087660
     .word 0x60c12180 ; 02087664
     .word 0xf976f002 ; 02087668
     .word 0xfe98f001 ; 0208766c
@@ -2164,8 +2167,9 @@ func_020874e0:
     .word 0x000054c2 ; 02087694
 
     .thumb
-; data_021187a8[1], action 16 (frontcheck, gripping a block): walks backward for stateTimer frames; also 0x020876c8
-; action 5 (scripted push walk), 0x02087744 action 12 (lever grab).
+; plPullBlockStepTable[1], action 16 (frontcheck, gripping a block): walks backward for stateTimer frames; also 0x020876c8
+; action 5 (pushing a block, steps are entries 2 to 4 of the same table), 0x02087744 action 12 (plLiftBlockStepTable: lifts the
+; large block set33 together with other players, requested by shikake).
     .global PlPullBlock_Walk
     .type PlPullBlock_Walk, @function
 PlPullBlock_Walk:
@@ -2313,7 +2317,7 @@ func_020876ea:
     .word 0x1 ; 020877c4
     .size func_020876ea, . - func_020876ea
     .word 0x0000fffe ; 020877c8
-    .word data_02118798 ; 020877cc
+    .word plLiftBlockStepTable ; 020877cc
     .word 0x0000022c ; 020877d0
     .word keysPressed ; 020877d4
     .word 0x00000803 ; 020877d8
@@ -2321,7 +2325,7 @@ func_020876ea:
     .word 0x0000f3fe ; 020877e0
 
     .thumb
-; data_02118650[19]: set by PlSetRideAction, requested by set53_move2 (boat) for a rider; no walking, direction from
+; plActionTable[19]: set by PlSetRideAction, requested by set53_move2 (boat) for a rider; no walking, direction from
 ; input. (Provisional name.)
     .global PlRideBoat
     .type PlRideBoat, @function
@@ -2514,7 +2518,7 @@ PlFloorSkipIfSwimming:
     .byte 0x00 ; 0208792f
 
     .thumb
-; data_0211a20c[43] (index = floorType/4), cell 0x2d: unk_3d = 0 and drop the held object.
+; plFloorHandlerTable[43] (index = floorType/4), cell 0x2d: unk_3d = 0 and drop the held object.
     .global PlFloorDropHeld
     .type PlFloorDropHeld, @function
 PlFloorDropHeld:
@@ -2526,7 +2530,7 @@ PlFloorDropHeld:
     .size PlFloorDropHeld, . - PlFloorDropHeld
 
     .thumb
-; data_0211a20c[27], cell kind 0x22: PlStopSlide, except while pushDirection has bit 7 and there is no knockback.
+; plFloorHandlerTable[27], cell kind 0x22: PlStopSlide, except while pushDirection has bit 7 and there is no knockback.
     .global PlFloorStopSlide
     .type PlFloorStopSlide, @function
 PlFloorStopSlide:
@@ -2547,7 +2551,7 @@ PlFloorStopSlide:
     .byte 0x00 ; 02087953
 
     .thumb
-; data_0211a20c[6, 44, 45]: ends swimming on ground cells (swimState = 0); the statusFlags store after it writes the
+; plFloorHandlerTable[6, 44, 45]: ends swimming on ground cells (swimState = 0); the statusFlags store after it writes the
 ; byte back unchanged.
     .global PlFloorEndSwim
     .type PlFloorEndSwim, @function
@@ -2569,7 +2573,7 @@ PlFloorEndSwim:
     .byte 0x00 ; 0208796b
 
     .thumb
-; data_0211a20c[30], cell 0x3e: PlayerData.yOffset = -2. (Provisional name.)
+; plFloorHandlerTable[30], cell 0x3e: PlayerData.yOffset = -2. (Provisional name.)
     .global PlFloorRaiseSprite
     .type PlFloorRaiseSprite, @function
 PlFloorRaiseSprite:
@@ -2584,7 +2588,7 @@ PlFloorRaiseSprite:
     .byte 0x00 ; 02087977
 
     .thumb
-; data_0211a20c[0], default floor: pushes cell and layer to cellHistory[16]; block also has 0x020879a8 (water with
+; plFloorHandlerTable[0], default floor: pushes cell and layer to cellHistory[16]; block also has 0x020879a8 (water with
 ; item) and 0x02087a2c (deep water).
     .global PlFloorSaveCell
     .type PlFloorSaveCell, @function
@@ -2815,7 +2819,7 @@ func_02087b14:
     .word 0xbd00744a ; 02087b1c
 
     .thumb
-; data_0211a20c[1], cell 0x43: a panel of another player's colour makes the player fall.
+; plFloorHandlerTable[1], cell 0x43: a panel of another player's colour makes the player fall.
     .global PlFloorColorPanel
     .type PlFloorColorPanel, @function
 PlFloorColorPanel:
@@ -2891,7 +2895,7 @@ PlFloorColorPanel:
     .size PlFloorColorPanel, . - PlFloorColorPanel
 
     .thumb
-; data_0211a20c[7], cell 0x4: after floorTimer 0x1a writes cell 0x158, effect, sound 0x2c; the block also holds other
+; plFloorHandlerTable[7], cell 0x4: after floorTimer 0x1a writes cell 0x158, effect, sound 0x2c; the block also holds other
 ; floor handlers (layers, edges, ledges, currents).
     .global PlFloorCrumble
     .type PlFloorCrumble, @function
@@ -3413,7 +3417,7 @@ func_02087f98:
     .byte 0x00 ; 02087fc3
 
     .thumb
-; data_0211a20c[40], cell 0x17: state 0x12 (sinking action 18) and splash effect 0xf,0xb. (Provisional name.)
+; plFloorHandlerTable[40], cell 0x17: state 0x12 (sinking action 18) and splash effect 0xf,0xb. (Provisional name.)
     .global PlFloorSink
     .type PlFloorSink, @function
 PlFloorSink:
@@ -3489,7 +3493,7 @@ func_02088044:
     .byte 0x00 ; 02088047
 
     .thumb
-; data_0211a20c[34], cell 0x9: ledge jump with direction 0x18; also 0x02088018 up, 0x02088028 right, 0x02088038 down,
+; plFloorHandlerTable[34], cell 0x9: ledge jump with direction 0x18; also 0x02088018 up, 0x02088028 right, 0x02088038 down,
 ; 0x020880b4, 0x020880dc damage floor.
     .global PlFloorJumpLeft
     .type PlFloorJumpLeft, @function

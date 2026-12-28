@@ -113,28 +113,28 @@
     .extern data_021185f4
     .extern data_02118604
     .extern data_02118610
-    .extern data_02118650
+    .extern plActionTable
     .extern data_021186a4
     .extern data_021186ac
-    .extern data_021186b4
-    .extern data_021186bc
-    .extern data_021186d0
+    .extern plHoleStepTable
+    .extern plDeadStepTable
+    .extern plTimedStopStepTable
     .extern data_021186dc
     .extern plTelopRangeTable
     .extern data_02118710
-    .extern data_02118718
-    .extern data_02118720
-    .extern data_02118728
-    .extern data_02118730
-    .extern data_0211873c
-    .extern data_02118748
+    .extern plFrozenStepTable
+    .extern plMotionStepTable
+    .extern plAutoWalkStepTable
+    .extern plDrownStepTable
+    .extern plSinkStepTable
+    .extern plWarpOutStepTable
     .extern data_02118750
-    .extern data_02118758
+    .extern plGetItemStepTable
     .extern data_02118764
-    .extern data_02118774
-    .extern data_02118788
-    .extern data_02118798
-    .extern data_021187a8
+    .extern plKobitoStepTable
+    .extern plCarriedStepTable
+    .extern plLiftBlockStepTable
+    .extern plPullBlockStepTable
     .extern data_021187bc
     .extern data_02118930
     .extern data_02118aa4
@@ -154,8 +154,8 @@
     .extern data_02118bf0
     .extern data_0211a0f0
     .extern data_0211a108
-    .extern data_0211a10c
-    .extern data_0211a20c
+    .extern plFloorTypeTable
+    .extern plFloorHandlerTable
     .extern data_0211a2c4
     .extern data_0211a2d4
     .extern data_0211a2dc
@@ -181,8 +181,8 @@
     .extern data_0211a664
     .extern data_0211a69c
     .extern data_0211aa70
-    .extern data_0211aa88
-    .extern data_0211aa94
+    .extern plLedgeJumpStepTable
+    .extern plBonkStepTable
     .extern data_0211aac0
     .extern objActionsFrozen
     .extern drawBufferIndex
@@ -2302,7 +2302,7 @@ PlWalkWithMotion:
     .byte 0x00 ; 0208639b
 
     .thumb
-; data_02118650[1] (index = Entity.action): normal control, walking, magnet, items, push, swim.
+; plActionTable[1] (index = Entity.action): normal control, walking, magnet, items, push, swim.
     .global PlNormal
     .type PlNormal, @function
 PlNormal:
@@ -2770,7 +2770,11 @@ PlNormal:
     .size PlNormal, . - PlNormal
 
     .thumb
-; objKindMoveFuncs[7]: reads input direction, calls data_02118650[e->action], then front check and draw.
+; objKindMoveFuncs[7]: reads input direction, calls plActionTable[e->action], then front check and draw. The actions:
+; 0 set up, 1 normal, 2 carried (plCarriedStepTable), 3 hole, 4 ledge jump (plLedgeJumpStepTable), 5 push, 6 bonk, 7 boots dash over
+; an edge, 8 item get, 9 small, 10 dead, 11 timed stop, 12 lift a block, 13 frozen, 14 motion, 15 walk without input, 16 pull,
+; 17 fall into water, 18 sink, 19 boat, 20 warp. PlayerData.state requests one (PlCheckNewState). The demo Link (link_actions)
+; numbers its actions differently.
     .global _Z6PlMainP9OBJ_WORK_
     .type _Z6PlMainP9OBJ_WORK_, @function
 _Z6PlMainP9OBJ_WORK_:
@@ -2835,7 +2839,7 @@ _Z6PlMainP9OBJ_WORK_:
 .L_020867bc:
     .word objActionsFrozen ; 020867bc
 .L_020867c0:
-    .word data_02118650 ; 020867c0
+    .word plActionTable ; 020867c0
 .L_020867c4:
     .word 0x2086777 ; 020867c4
 .L_020867c8:

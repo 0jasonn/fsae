@@ -78,7 +78,7 @@ void tama07_move(Entity *e) {
 
 // Clears the three per-type table entries of the thrown actor
 static inline void Tama07_clearSlot(Entity *e) {
-    playerWork[e->child->type].unk_0a = 0;
+    playerWork[e->child->type].moveLock = 0;
     playerWork[e->child->type].statusFlags &= 0xef;
     playerWork[e->child->type].motionId = 0x14;
 }

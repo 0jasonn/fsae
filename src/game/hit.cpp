@@ -305,7 +305,7 @@ BOOL hit_rupeelike(Entity *e, Entity *t, u8 unused) {
     if (PlCanBeMoved(e) != 0) {
         if ((playerWork[e->type].statusFlags & 0x81) == 0 && playerWork[e->type].swimState == 0) {
             playerWork[e->type].itemsBlocked |= 0x80;
-            playerWork[e->type].unk_0a |= 0x80;
+            playerWork[e->type].moveLock |= 0x80;
             bits = playerWork[e->type].statusFlags;
             bits |= 0x10;
             playerWork[e->type].statusFlags = bits;

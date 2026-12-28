@@ -393,7 +393,7 @@ void Knife_Single_SinglePlay_UpdateNear(void *self, SpWorkPair *pair) {
     if (!(((pair->player1->floorIgnoreTimer != 0 || (pair->player1->pushTimer & 0x7f) != 0 || pair->player1->jumpStatus != 0 || cell == 0x21 ||
           cell == 0x25) &&
          pair->moveMode != 7) ||
-        pair->player1->unk_0a != 0 || pair->entity1->action == 6 ||
+        pair->player1->moveLock != 0 || pair->entity1->action == 6 ||
         ((pair->player0->statusFlags | pair->player1->statusFlags) & 0x341) ||
         (pair->entity1->layer & 0xc000) != (pair->entity0->layer & 0xc000))) {
         s32 maskX;

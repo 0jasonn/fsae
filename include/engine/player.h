@@ -14,7 +14,8 @@ typedef struct PL_WORK_ { // original name PL_WORK_
     /* 06 */ u8 pushTimer; // 0x80 = not pushing, 0xa0 / 0xa1 when a push starts; the low 7 bits count down to the end of the push
     /* 07 */ u8 bindFlags; // bit 7: held in place and not hurt this frame (BindPlayer, AddHeart); AfterPlayer clears it
     /* 08 */ u16 motionId; // animation/motion code set per Link action (walk 4, stand-up 0xc, item get 0xad, dead 0x1af)
-    /* 0a */ u8 unk_0a; // only the low nibble is used
+    /* 0a */ u8 moveLock; // nonzero: the player does not walk; one bit per item slot (PlSetSlotMoveLock), the high bits last one frame:
+                          // 0x10 PlStopMoveThisFrame, 0x80 on the boat and in hit_rupeelike (AfterPlayer keeps the low nibble)
     /* 0b */ u8 facingLock; // nonzero: the player does not turn to the input direction (JoyCdirSet is skipped)
     /* 0c */ u8 state;
     /* 0d */ u8 inputDirection; // direction (0-0x1f) of the held keys, 0xff = none
