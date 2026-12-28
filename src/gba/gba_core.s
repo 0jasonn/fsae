@@ -137,8 +137,8 @@
     .extern data_021186ac
     .extern plHoleStepTable
     .extern plDeadStepTable
-    .extern plTimedStopStepTable
-    .extern data_021186dc
+    .extern plSlopeExitStepTable
+    .extern plSlopeDashStepTable
     .extern plTelopRangeTable
     .extern data_02118710
     .extern plFrozenStepTable
@@ -386,10 +386,11 @@
     .extern playerKeysPrev
     .extern playerWork
     .extern trigTable
+    .extern CellPosGet
+    .extern _Z11SetCellKindmtm
 
     .thumb
-; r2 = plTelopRangeTable[min(reviveCount, 9)]. Also 0x020867f0: player action 3 (plHoleStepTable), fall into a hole
-; (motion 0xa8, back to a safe cell, -4 health).
+; r2 = plTelopRangeTable[min(reviveCount, 9)].
     .global PlGetReviveCostCore
     .type PlGetReviveCostCore, @function
 PlGetReviveCostCore:
@@ -406,6 +407,10 @@ PlGetReviveCostCore:
     add r2, r2, r3 ; 020867ea adds r2, r2, r3
     ldr r2, [r2, #0x0] ; 020867ec ldr r2, [r2, #0x0]
     pop {pc} ; 020867ee pop {pc}
+; Action 3: falls into a hole; dispatches subAction through plHoleStepTable.
+    .global PlHole
+    .type PlHole, @function
+PlHole:
     push {lr} ; 020867f0 push {lr}
     bl PlGetWork ; 020867f2 bl PlGetWork
     mov r2, #0xff ; 020867f6 movs r2, #0xff
@@ -417,6 +422,10 @@ PlGetReviveCostCore:
     lsl r1, r1, #0x2 ; 02086802 lsls r1, r1, #0x2
     ldr r1, [r2, r1] ; 02086804 ldr r1, [r2, r1]
     bx r1 ; 02086806 bx r1
+; Snaps to the cell centre, motion 0xa8 (small form 0xab), sounds 0x28 and 0xc4.
+    .global PlHole_Init
+    .type PlHole_Init, @function
+PlHole_Init:
     bl SnapToCellCenter ; 02086808 bl SnapToCellCenter
     bl PlGetWork ; 0208680c bl PlGetWork
     mov r2, #0x1 ; 02086810 movs r2, #0x1
@@ -448,6 +457,10 @@ PlGetReviveCostCore:
     mov r2, #0xc4 ; 02086844 movs r2, #0xc4
     bl gba_L_02085654 ; 02086846 bl #0x2085654
     pop {pc} ; 0208684a pop {pc}
+; When the animation ends: back to the last safe cell, -4 health, normal or small form again.
+    .global PlHole_Fall
+    .type PlHole_Fall, @function
+PlHole_Fall:
     ldrb r1, [r0, #0x1b] ; 0208684c ldrb r1, [r0, #0x1b]
     bl _Z22UpdateAnimationLoadGfxP9OBJ_WORK_h ; 0208684e bl _Z22UpdateAnimationLoadGfxP9OBJ_WORK_h
     ldrb r1, [r0, #0x1e] ; 02086852 ldrb r1, [r0, #0x1e]
@@ -497,8 +510,7 @@ PlGetReviveCostCore:
     pop {r0} ; 020868ac pop {r0}
 .L_020868ae:
     pop {pc} ; 020868ae pop {pc}
-; Sets callState 0xff, clears nuts and status, action 10; also 0x020868e8: action 10 dispatcher (plDeadStepTable),
-; 0x020868f4 its first step.
+; Sets callState 0xff, clears nuts and status, starts action 10 (PlDead).
     .global PlStartDead
     .type PlStartDead, @function
 PlStartDead:
@@ -525,12 +537,20 @@ PlStartDead:
     pop {r1} ; 020868e0 pop {r1}
     mov r2, #0xa ; 020868e2 movs r2, #0xa
     bl gba_L_02089978 ; 020868e4 bl gba_L_02089978
+; Action 10: dispatches subAction through plDeadStepTable.
+    .global PlDead
+    .type PlDead, @function
+PlDead:
     push {lr} ; 020868e8 push {lr}
     ldr r2, [pc, #0x88] ; 020868ea ldr r2, [pc, #0x88]
     ldrb r1, [r0, #0x15] ; 020868ec ldrb r1, [r0, #0x15]
     lsl r1, r1, #0x2 ; 020868ee lsls r1, r1, #0x2
     ldr r1, [r2, r1] ; 020868f0 ldr r1, [r2, r1]
     bx r1 ; 020868f2 bx r1
+; Clears the state and the status bits, faces down, sound 0x26.
+    .global PlDead_Init
+    .type PlDead_Init, @function
+PlDead_Init:
     bl UpdateProjectileLayer ; 020868f4 bl UpdateProjectileLayer
     bl PlGetWork ; 020868f8 bl PlGetWork
     ldrh r2, [r1, #0x36] ; 020868fc ldrh r2, [r1, #0x36]
@@ -589,10 +609,7 @@ PlStartDead:
     .word 0x00000001 ; 02086984
 
     .thumb
-; plDeadStepTable[1]: fall and animate, then pay the revive cost or go to game over; also 0x02086a10, 0x02086a2c,
-; 0x02086a44 (revive, 0x28 health), 0x02086aa8 action 11 (plTimedStopStepTable: motion 0x14 for
-; stateTimer frames, keys shorten it; provisional name), 0x02086b68 action 7 (data_021186dc: the boots dash across the tiles of
-; data_0211a34c to the upper layer).
+; plDeadStepTable[1]: falls and animates, then pays the revive cost (PlDead_Wait) or goes to PlDead_GameOver.
     .global PlDead_Fall
     .type PlDead_Fall, @function
 PlDead_Fall:
@@ -659,6 +676,10 @@ PlDead_Fall:
     mov r0, #0xff ; 02086a08 movs r0, #0xff
     blx _Z14PlTelopRequesttt ; 02086a0a blx _Z14PlTelopRequesttt
     pop {r0} ; 02086a0e pop {r0}
+; Not enough rupees to revive: at the end of the animation sets frameCounter.stopRequest (player | 0x80).
+    .global PlDead_GameOver
+    .type PlDead_GameOver, @function
+PlDead_GameOver:
     ldrb r1, [r0, #0x1b] ; 02086a10 ldrb r1, [r0, #0x1b]
     bl _Z22UpdateAnimationLoadGfxP9OBJ_WORK_h ; 02086a12 bl _Z22UpdateAnimationLoadGfxP9OBJ_WORK_h
     mov r2, #0x29 ; 02086a16 movs r2, #0x29
@@ -673,6 +694,10 @@ PlDead_Fall:
 .L_02086a28:
     pop {pc} ; 02086a28 pop {pc}
     lsl r0, r0, #0 ; 02086a2a movs r0, r0
+; Lies for 0xf0 frames after the revive cost was paid.
+    .global PlDead_Wait
+    .type PlDead_Wait, @function
+PlDead_Wait:
     ldrb r1, [r0, #0x1b] ; 02086a2c ldrb r1, [r0, #0x1b]
     bl _Z22UpdateAnimationLoadGfxP9OBJ_WORK_h ; 02086a2e bl _Z22UpdateAnimationLoadGfxP9OBJ_WORK_h
     ldrb r2, [r0, #0x17] ; 02086a32 ldrb r2, [r0, #0x17]
@@ -685,6 +710,10 @@ PlDead_Fall:
     strb r2, [r0, #0x18] ; 02086a40 strb r2, [r0, #0x18]
 .L_02086a42:
     pop {pc} ; 02086a42 pop {pc}
+; After 0x14 frames: 0x28 health, then normal or back to the boat.
+    .global PlDead_Revive
+    .type PlDead_Revive, @function
+PlDead_Revive:
     ldrb r2, [r0, #0x18] ; 02086a44 ldrb r2, [r0, #0x18]
     sub r2, #0x1 ; 02086a46 subs r2, r2, #0x1
     strb r2, [r0, #0x18] ; 02086a48 strb r2, [r0, #0x18]
@@ -735,12 +764,20 @@ PlDead_Fall:
 .L_02086aa4:
     pop {pc} ; 02086aa4 pop {pc}
     lsl r0, r0, #0 ; 02086aa6 movs r0, r0
+; Action 11 (plSlopeExitStepTable), started by the slope floor handlers. (Provisional name.)
+    .global PlSlopeExit
+    .type PlSlopeExit, @function
+PlSlopeExit:
     push {lr} ; 02086aa8 push {lr}
     ldr r2, [pc, #0x1b0] ; 02086aaa ldr r2, [pc, #0x1b0]
     ldrb r1, [r0, #0x15] ; 02086aac ldrb r1, [r0, #0x15]
     lsl r1, r1, #0x2 ; 02086aae lsls r1, r1, #0x2
     ldr r1, [r2, r1] ; 02086ab0 ldr r1, [r2, r1]
     bx r1 ; 02086ab2 bx r1
+; timer = stateTimer; goes to step 2 when stateParam is set, else stands with motion 0x14.
+    .global PlSlopeExit_Init
+    .type PlSlopeExit_Init, @function
+PlSlopeExit_Init:
     bl PlGetWork ; 02086ab4 bl PlGetWork
     bl PlCancelItemsCore ; 02086ab8 bl PlCancelItemsCore
     mov r3, #0x38 ; 02086abc movs r3, #0x38
@@ -763,6 +800,10 @@ PlDead_Fall:
 .L_02086adc:
     strh r2, [r1, #0x8] ; 02086adc strh r2, [r1, #0x8]
     pop {pc} ; 02086ade pop {pc}
+; Stands for the time, keys make it shorter; no code was found that asks for this step.
+    .global PlSlopeExit_Stand
+    .type PlSlopeExit_Stand, @function
+PlSlopeExit_Stand:
     ldrh r2, [r0, #0x3a] ; 02086ae0 ldrh r2, [r0, #0x3a]
     orr r2, r2 ; 02086ae2 orrs r2, r2, r2
     bne .L_02086b08 ; 02086ae4 bne #0x2086b08
@@ -805,6 +846,10 @@ PlDead_Fall:
 .L_02086b34:
     pop {pc} ; 02086b34 pop {pc}
     lsl r0, r0, #0 ; 02086b36 movs r0, r0
+; Moves on in the direction of the slope for the time, then normal.
+    .global PlSlopeExit_Move
+    .type PlSlopeExit_Move, @function
+PlSlopeExit_Move:
     push {r0} ; 02086b38 push {r0}
     ldr r1, .L_02086c40 ; 02086b3a ldr r1, .L_02086c40
     bl _Z13UpdateGravityP9OBJ_WORK_i ; 02086b3c bl _Z13UpdateGravityP9OBJ_WORK_i
@@ -827,6 +872,10 @@ PlDead_Fall:
     bl PlSetNormalAction ; 02086b62 bl PlSetNormalAction
 .L_02086b66:
     pop {pc} ; 02086b66 pop {pc}
+; Action 7: the boots dash up a steep slope (tiles of data_0211a34c), effect 2 and sound 0xe every 8 frames.
+    .global PlSlopeDash
+    .type PlSlopeDash, @function
+PlSlopeDash:
     push {lr} ; 02086b68 push {lr}
     ldr r2, [pc, #0x100] ; 02086b6a ldr r2, [pc, #0x100]
     ldrb r2, [r2, #0x0] ; 02086b6c ldrb r2, [r2, #0x0]
@@ -846,6 +895,10 @@ PlDead_Fall:
     ldr r3, [pc, #0xe4] ; 02086b8a ldr r3, [pc, #0xe4]
     ldr r2, [r3, r2] ; 02086b8c ldr r2, [r3, r2]
     bx r2 ; 02086b8e bx r2
+; Motion 0x19c, timer 0x20.
+    .global PlSlopeDash_Init
+    .type PlSlopeDash_Init, @function
+PlSlopeDash_Init:
     bl PlGetWork ; 02086b90 bl PlGetWork
     ldr r3, [pc, #0xdc] ; 02086b94 ldr r3, [pc, #0xdc]
     strh r3, [r1, #0x8] ; 02086b96 strh r3, [r1, #0x8]
@@ -854,6 +907,10 @@ PlDead_Fall:
     bl PlNextSubAction ; 02086b9c bl PlNextSubAction
     pop {pc} ; 02086ba0 pop {pc}
     lsl r0, r0, #0 ; 02086ba2 movs r0, r0
+; Keeps to the middle of the cell and moves; past the slope tiles on the upper layer and normal.
+    .global PlSlopeDash_Move
+    .type PlSlopeDash_Move, @function
+PlSlopeDash_Move:
     mov r2, #0x40 ; 02086ba4 movs r2, #0x40
     strb r2, [r0, #0x1f] ; 02086ba6 strb r2, [r0, #0x1f]
     ldrb r2, [r0, #0x1d] ; 02086ba8 ldrb r2, [r0, #0x1d]
@@ -943,12 +1000,12 @@ PlDead_Fall:
     .word 0x00001000 ; 02086c50
     .word 0x00020000 ; 02086c54
     .word 0x00005000 ; 02086c58
-    .word plTimedStopStepTable ; 02086c5c
+    .word plSlopeExitStepTable ; 02086c5c
     .word 0x00000200 ; 02086c60
     .word keysPressed ; 02086c64
     .word 0x02089979 ; 02086c68
     .word frameCounter ; 02086c6c
-    .word data_021186dc ; 02086c70
+    .word plSlopeDashStepTable ; 02086c70
     .word 0x0000019c ; 02086c74
     .word 0x00000100 ; 02086c78
     .word data_02118710 ; 02086c7c
@@ -957,9 +1014,7 @@ PlDead_Fall:
     .word 0x00008000 ; 02086c88
 
     .thumb
-; Action 20 (WarpPlayer): motion 0xc3; steps plWarpOutStepTable. The block also has actions 13 (plFrozenStepTable: frozen in
-; ice by hit_icerobe or set55, keys shorten it), 14 (plMotionStepTable: a motion for a time), 15 (plAutoWalkStepTable: walks
-; without input), 17 (plDrownStepTable: falls into water) and 18 (plSinkStepTable).
+; Action 20 (WarpPlayer): motion 0xc3; dispatches through plWarpOutStepTable.
     .global PlWarpOut
     .type PlWarpOut, @function
 PlWarpOut:
@@ -969,6 +1024,10 @@ PlWarpOut:
     lsl r1, r1, #0x2 ; 02086c92 lsls r1, r1, #0x2
     ldr r1, [r2, r1] ; 02086c94 ldr r1, [r2, r1]
     bx r1 ; 02086c96 bx r1
+; Motion 0xc3, faces down.
+    .global PlWarpOut_Init
+    .type PlWarpOut_Init, @function
+PlWarpOut_Init:
     bl PlGetWork ; 02086c98 bl PlGetWork
     ldrh r2, [r1, #0x36] ; 02086c9c ldrh r2, [r1, #0x36]
     ldr r3, [pc, #0x3c0] ; 02086c9e ldr r3, [pc, #0x3c0]
@@ -988,15 +1047,27 @@ PlWarpOut:
     bl PlCancelItemsCore ; 02086cb8 bl PlCancelItemsCore
     pop {pc} ; 02086cbc pop {pc}
     lsl r0, r0, #0 ; 02086cbe movs r0, r0
+; Only plays the animation.
+    .global PlWarpOut_Play
+    .type PlWarpOut_Play, @function
+PlWarpOut_Play:
     ldrb r1, [r0, #0x1b] ; 02086cc0 ldrb r1, [r0, #0x1b]
     bl _Z22UpdateAnimationLoadGfxP9OBJ_WORK_h ; 02086cc2 bl _Z22UpdateAnimationLoadGfxP9OBJ_WORK_h
     pop {pc} ; 02086cc6 pop {pc}
+; Action 13: frozen in ice (hit_icerobe, set55 type 0); dispatches through plFrozenStepTable.
+    .global PlFrozen
+    .type PlFrozen, @function
+PlFrozen:
     push {lr} ; 02086cc8 push {lr}
     ldr r2, [pc, #0x39c] ; 02086cca ldr r2, [pc, #0x39c]
     ldrb r1, [r0, #0x15] ; 02086ccc ldrb r1, [r0, #0x15]
     lsl r1, r1, #0x2 ; 02086cce lsls r1, r1, #0x2
     ldr r1, [r2, r1] ; 02086cd0 ldr r1, [r2, r1]
     bx r1 ; 02086cd2 bx r1
+; Timer 0x78, motion 0x198, sound 0x9b.
+    .global PlFrozen_Init
+    .type PlFrozen_Init, @function
+PlFrozen_Init:
     bl PlGetWork ; 02086cd4 bl PlGetWork
     bl PlCancelItemsCore ; 02086cd8 bl PlCancelItemsCore
     mov r2, #0x78 ; 02086cdc movs r2, #0x78
@@ -1010,6 +1081,11 @@ PlWarpOut:
     strh r2, [r1, #0x8] ; 02086cec strh r2, [r1, #0x8]
     ldr r2, [pc, #0x380] ; 02086cee ldr r2, [pc, #0x380]
     bl EnqueueSFXKeepEntity ; 02086cf0 bl EnqueueSFXKeepEntity
+; Until the time is over (keys make it shorter and shake the player) or status bit 0x800 is gone; ice effect 0xd at
+; the end.
+    .global PlFrozen_Struggle
+    .type PlFrozen_Struggle, @function
+PlFrozen_Struggle:
     push {r0} ; 02086cf4 push {r0}
     ldr r1, [pc, #0x37c] ; 02086cf6 ldr r1, [pc, #0x37c]
     bl _Z13UpdateGravityP9OBJ_WORK_i ; 02086cf8 bl _Z13UpdateGravityP9OBJ_WORK_i
@@ -1081,12 +1157,20 @@ PlWarpOut:
 .L_02086d88:
     pop {pc} ; 02086d88 pop {pc}
     lsl r0, r0, #0 ; 02086d8a movs r0, r0
+; Action 14: plays one motion; dispatches through plMotionStepTable.
+    .global PlMotion
+    .type PlMotion, @function
+PlMotion:
     push {lr} ; 02086d8c push {lr}
     ldr r2, [pc, #0x2f4] ; 02086d8e ldr r2, [pc, #0x2f4]
     ldrb r1, [r0, #0x15] ; 02086d90 ldrb r1, [r0, #0x15]
     lsl r1, r1, #0x2 ; 02086d92 lsls r1, r1, #0x2
     ldr r1, [r2, r1] ; 02086d94 ldr r1, [r2, r1]
     bx r1 ; 02086d96 bx r1
+; motionId from stateTimer and stateParam, timer from stateDuration.
+    .global PlMotion_Init
+    .type PlMotion_Init, @function
+PlMotion_Init:
     mov r2, #0x1 ; 02086d98 movs r2, #0x1
     strb r2, [r0, #0x15] ; 02086d9a strb r2, [r0, #0x15]
     bl PlGetWork ; 02086d9c bl PlGetWork
@@ -1103,6 +1187,10 @@ PlWarpOut:
     and r2, r3 ; 02086db6 ands r2, r2, r3
     strb r2, [r0, r1] ; 02086db8 strb r2, [r0, r1]
     pop {pc} ; 02086dba pop {pc}
+; Ends after timer frames, or with the animation when the timer is 0.
+    .global PlMotion_Play
+    .type PlMotion_Play, @function
+PlMotion_Play:
     ldrb r1, [r0, #0x1b] ; 02086dbc ldrb r1, [r0, #0x1b]
     bl _Z22UpdateAnimationLoadGfxP9OBJ_WORK_h ; 02086dbe bl _Z22UpdateAnimationLoadGfxP9OBJ_WORK_h
     ldrb r2, [r0, #0x17] ; 02086dc2 ldrb r2, [r0, #0x17]
@@ -1126,12 +1214,20 @@ PlWarpOut:
     bl PlSetNormalAction ; 02086de2 bl PlSetNormalAction
 .L_02086de6:
     pop {pc} ; 02086de6 pop {pc}
+; Action 15: walks without input; dispatches through plAutoWalkStepTable.
+    .global PlAutoWalk
+    .type PlAutoWalk, @function
+PlAutoWalk:
     push {lr} ; 02086de8 push {lr}
     ldr r2, [pc, #0x29c] ; 02086dea ldr r2, [pc, #0x29c]
     ldrb r1, [r0, #0x15] ; 02086dec ldrb r1, [r0, #0x15]
     lsl r1, r1, #0x2 ; 02086dee lsls r1, r1, #0x2
     ldr r1, [r2, r1] ; 02086df0 ldr r1, [r2, r1]
     bx r1 ; 02086df2 bx r1
+; timer = stateTimer, speed 0x128.
+    .global PlAutoWalk_Init
+    .type PlAutoWalk_Init, @function
+PlAutoWalk_Init:
     bl PlGetWork ; 02086df4 bl PlGetWork
     bl PlCancelItemsCore ; 02086df8 bl PlCancelItemsCore
     ldr r2, [pc, #0x28c] ; 02086dfc ldr r2, [pc, #0x28c]
@@ -1157,6 +1253,10 @@ PlWarpOut:
     and r2, r3 ; 02086e22 ands r2, r2, r3
     strb r2, [r0, r1] ; 02086e24 strb r2, [r0, r1]
     lsl r0, r0, #0 ; 02086e26 movs r0, r0
+; Walks for timer frames, then normal.
+    .global PlAutoWalk_Move
+    .type PlAutoWalk_Move, @function
+PlAutoWalk_Move:
     ldrb r1, [r0, #0x1b] ; 02086e28 ldrb r1, [r0, #0x1b]
     bl _Z22UpdateAnimationLoadGfxP9OBJ_WORK_h ; 02086e2a bl _Z22UpdateAnimationLoadGfxP9OBJ_WORK_h
     push {r0} ; 02086e2e push {r0}
@@ -1184,12 +1284,20 @@ PlWarpOut:
     bl PlSetNormalAction ; 02086e62 bl PlSetNormalAction
 .L_02086e66:
     pop {pc} ; 02086e66 pop {pc}
+; Action 17: falls into water; dispatches through plDrownStepTable.
+    .global PlDrown
+    .type PlDrown, @function
+PlDrown:
     push {lr} ; 02086e68 push {lr}
     ldr r2, [pc, #0x228] ; 02086e6a ldr r2, [pc, #0x228]
     ldrb r1, [r0, #0x15] ; 02086e6c ldrb r1, [r0, #0x15]
     lsl r1, r1, #0x2 ; 02086e6e lsls r1, r1, #0x2
     ldr r1, [r2, r1] ; 02086e70 ldr r1, [r2, r1]
     bx r1 ; 02086e72 bx r1
+; Status bits 0x401, z velocity 0x28000, sounds 0x2a and 0xc3, set55 type 0x80.
+    .global PlDrown_Init
+    .type PlDrown_Init, @function
+PlDrown_Init:
     bl PlGetWork ; 02086e74 bl PlGetWork
     bl PlCancelItemsCore ; 02086e78 bl PlCancelItemsCore
     mov r2, #0x3c ; 02086e7c movs r2, #0x3c
@@ -1224,6 +1332,10 @@ PlWarpOut:
 .L_02086ebc:
     pop {pc} ; 02086ebc pop {pc}
     lsl r0, r0, #0 ; 02086ebe movs r0, r0
+; Moves to the cell centre and falls; on landing motion 0x1c2, sound 0xac and a splash.
+    .global PlDrown_Fall
+    .type PlDrown_Fall, @function
+PlDrown_Fall:
     push {r0} ; 02086ec0 push {r0}
     blx ObjJumpPrioCheck ; 02086ec2 blx ObjJumpPrioCheck
     pop {r0} ; 02086ec6 pop {r0}
@@ -1280,6 +1392,10 @@ PlWarpOut:
 .L_02086f38:
     pop {pc} ; 02086f38 pop {pc}
     lsl r0, r0, #0 ; 02086f3a movs r0, r0
+; After 0x3c frames -4 health and back to the last safe cell.
+    .global PlDrown_Submerge
+    .type PlDrown_Submerge, @function
+PlDrown_Submerge:
     ldrb r1, [r0, #0x1b] ; 02086f3c ldrb r1, [r0, #0x1b]
     bl _Z22UpdateAnimationLoadGfxP9OBJ_WORK_h ; 02086f3e bl _Z22UpdateAnimationLoadGfxP9OBJ_WORK_h
     ldrb r2, [r0, #0x17] ; 02086f42 ldrb r2, [r0, #0x17]
@@ -1303,12 +1419,20 @@ PlWarpOut:
     bl PlResetToNormalCore ; 02086f6a bl PlResetToNormalCore
 .L_02086f6e:
     pop {pc} ; 02086f6e pop {pc}
+; Action 18: sinks; dispatches through plSinkStepTable.
+    .global PlSink
+    .type PlSink, @function
+PlSink:
     push {lr} ; 02086f70 push {lr}
     ldr r2, [pc, #0x144] ; 02086f72 ldr r2, [pc, #0x144]
     ldrb r1, [r0, #0x15] ; 02086f74 ldrb r1, [r0, #0x15]
     lsl r1, r1, #0x2 ; 02086f76 lsls r1, r1, #0x2
     ldr r1, [r2, r1] ; 02086f78 ldr r1, [r2, r1]
     bx r1 ; 02086f7a bx r1
+; Motion 0x190, timer 0x5a.
+    .global PlSink_Init
+    .type PlSink_Init, @function
+PlSink_Init:
     bl PlGetWork ; 02086f7c bl PlGetWork
     bl PlCancelItemsCore ; 02086f80 bl PlCancelItemsCore
     mov r2, #0x3c ; 02086f84 movs r2, #0x3c
@@ -1335,6 +1459,10 @@ PlWarpOut:
     strb r2, [r0, #0x15] ; 02086fae strb r2, [r0, #0x15]
     pop {pc} ; 02086fb0 pop {pc}
     lsl r0, r0, #0 ; 02086fb2 movs r0, r0
+; Turns round and moves to the cell centre until the timer is under 0x28, then motion 0x1b0 and sound 0xab.
+    .global PlSink_Spin
+    .type PlSink_Spin, @function
+PlSink_Spin:
     ldrb r1, [r0, #0x1b] ; 02086fb4 ldrb r1, [r0, #0x1b]
     bl _Z22UpdateAnimationLoadGfxP9OBJ_WORK_h ; 02086fb6 bl _Z22UpdateAnimationLoadGfxP9OBJ_WORK_h
     ldrb r2, [r0, #0x17] ; 02086fba ldrb r2, [r0, #0x17]
@@ -1403,6 +1531,10 @@ PlWarpOut:
 .L_02087030:
     str r2, [r4, #0x0] ; 02087030 str r2, [r4, #0x0]
     pop {pc} ; 02087032 pop {pc}
+; At the end of the timer -4 health and back to the last safe cell.
+    .global PlSink_Submerge
+    .type PlSink_Submerge, @function
+PlSink_Submerge:
     ldrb r1, [r0, #0x1b] ; 02087034 ldrb r1, [r0, #0x1b]
     bl _Z22UpdateAnimationLoadGfxP9OBJ_WORK_h ; 02087036 bl _Z22UpdateAnimationLoadGfxP9OBJ_WORK_h
     ldrb r2, [r0, #0x17] ; 0208703a ldrb r2, [r0, #0x17]
@@ -1456,6 +1588,10 @@ PlWarpOut:
 func_020870c8:
     cmp r0, #0x0 ; 020870c8 cmp r0, #0x0
     lsl r1, r0, #0 ; 020870ca movs r1, r0
+; Action 0: sets up layer, animation, draw settings and hitbox, then normal.
+    .global PlInit
+    .type PlInit, @function
+PlInit:
     push {lr} ; 020870cc push {lr}
     bl _Z21ResolveCollisionLayerP9OBJ_WORK_ ; 020870ce bl _Z21ResolveCollisionLayerP9OBJ_WORK_
     bl PlGetWork ; 020870d2 bl PlGetWork
@@ -1515,22 +1651,39 @@ PlGetItem:
 .L_02087138:
     .word plGetItemStepTable ; 02087138
     .size PlGetItem, . - PlGetItem
-    .word 0xfc0cf002 ; 0208713c
-    .word 0xfaa4f003 ; 02087140
-    .word 0x5cc2233c ; 02087144
-    .word 0x4022247f ; 02087148
-    .word 0xf00354c2 ; 0208714c
-    .word 0x2201fa9d ; 02087150
-    .word 0x431a8ecb ; 02087154
-    .word 0xf00286ca ; 02087158
-    .word 0x4a22f921 ; 0208715c
-    .word 0x5ccb2338 ; 02087160
-    .word 0xd000431b ; 02087164
-    .word 0x890b4a20 ; 02087168
-    .word 0x223a810a ; 0208716c
-    .word 0x2338528b ; 02087170
-    .word 0x431b5ccb ; 02087174
-    .word 0xe00bd000 ; 02087178
+; Stops, saves motionId and sets the item get motion (0xa9, or 0xad when stateTimer is set).
+    .global PlGetItem_Init
+    .type PlGetItem_Init, @function
+PlGetItem_Init:
+    bl PlNextSubAction ; 0208713c bl #0x2089958
+    bl PlStopSlide ; 02087140 bl #0x208a68c
+    mov r3, #0x3c ; 02087144 movs r3, #0x3c
+    ldrb r2, [r0, r3] ; 02087146 ldrb r2, [r0, r3]
+    mov r4, #0x7f ; 02087148 movs r4, #0x7f
+    and r2, r4 ; 0208714a ands r2, r4
+    strb r2, [r0, r3] ; 0208714c strb r2, [r0, r3]
+    bl PlStopSlide ; 0208714e bl #0x208a68c
+    mov r2, #1 ; 02087152 movs r2, #1
+    ldrh r3, [r1, #0x36] ; 02087154 ldrh r3, [r1, #0x36]
+    orr r2, r3 ; 02087156 orrs r2, r3
+    strh r2, [r1, #0x36] ; 02087158 strh r2, [r1, #0x36]
+    bl PlCancelItemsCore ; 0208715a bl #0x20893a0
+    ldr r2, [pc, #0x88] ; 0208715e ldr r2, [pc, #0x88]
+    mov r3, #0x38 ; 02087160 movs r3, #0x38
+    ldrb r3, [r1, r3] ; 02087162 ldrb r3, [r1, r3]
+    orr r3, r3 ; 02087164 orrs r3, r3
+    beq .L_0208716a ; 02087166 beq #0x208716a
+    ldr r2, [pc, #0x80] ; 02087168 ldr r2, [pc, #0x80]
+.L_0208716a:
+    ldrh r3, [r1, #8] ; 0208716a ldrh r3, [r1, #8]
+    strh r2, [r1, #8] ; 0208716c strh r2, [r1, #8]
+    mov r2, #0x3a ; 0208716e movs r2, #0x3a
+    strh r3, [r1, r2] ; 02087170 strh r3, [r1, r2]
+    mov r3, #0x38 ; 02087172 movs r3, #0x38
+    ldrb r3, [r1, r3] ; 02087174 ldrb r3, [r1, r3]
+    orr r3, r3 ; 02087176 orrs r3, r3
+    .byte 0x00, 0xd0 ; 02087178 beq #0x208717c
+    b .L_02087194 ; 0208717a b #0x2087194
 
     .thumb
     .global func_0208717c
@@ -1625,8 +1778,7 @@ PlKobito:
     .size PlKobito, . - PlKobito
 
     .thumb
-; plKobitoStepTable[4]: after growing back waits for a key or timer, then normal; also 0x02087230, 0x020872b0 shrink,
-; 0x02087334 small walk, 0x0208726c grow.
+; plKobitoStepTable[4]: after growing back waits for a key or timer, then normal.
     .global PlKobito_End
     .type PlKobito_End, @function
 PlKobito_End:
@@ -1653,6 +1805,10 @@ PlKobito_End:
 .L_0208722c:
     push {lr} ; 0208722c push {lr}
     lsl r0, r0, #0 ; 0208722e movs r0, r0
+; Status bit 1, motion 0x1ac, affine scale 0x100, sound 0x75.
+    .global PlKobito_Init
+    .type PlKobito_Init, @function
+PlKobito_Init:
     eor r1, r1 ; 02087230 eors r1, r1, r1
     mov r2, #0x2e ; 02087232 movs r2, #0x2e
     strb r1, [r0, r2] ; 02087234 strb r1, [r0, r2]
@@ -1680,6 +1836,10 @@ PlKobito_End:
     ldr r2, [pc, #0x24c] ; 02087264 ldr r2, [pc, #0x24c]
     bl gba_L_02085654 ; 02087266 bl #0x2085654
     pop {pc} ; 0208726a pop {pc}
+; The scale goes back to 0x100, then step 4.
+    .global PlKobito_Grow
+    .type PlKobito_Grow, @function
+PlKobito_Grow:
     ldr r2, [r0, #0x78] ; 0208726c ldr r2, [r0, #0x78]
     sub r2, #0x20 ; 0208726e subs r2, r2, #0x20
     str r2, [r0, #0x78] ; 02087270 str r2, [r0, #0x78]
@@ -1712,6 +1872,10 @@ PlKobito_End:
     lsl r0, r0, #0 ; 020872aa movs r0, r0
     push {lr} ; 020872ac push {lr}
     lsl r0, r0, #0 ; 020872ae movs r0, r0
+; The scale goes up to 0x400 (a quarter of the size), then motion 0x1aa and step 2.
+    .global PlKobito_Shrink
+    .type PlKobito_Shrink, @function
+PlKobito_Shrink:
     ldrb r3, [r0, #0x17] ; 020872b0 ldrb r3, [r0, #0x17]
     lsr r3, r3, #0x1 ; 020872b2 lsrs r3, r3, #0x1
     blo .L_020872be ; 020872b4 blo #0x20872be
@@ -1782,6 +1946,10 @@ PlKobito_End:
     strb r2, [r0, r3] ; 0208732e strb r2, [r0, r3]
     pop {pc} ; 02087330 pop {pc}
     lsl r0, r0, #0 ; 02087332 movs r0, r0
+; Control in the small form (status bit 0x80): speed by nutBits.speedShift, floor, Y grows again except on some cells.
+    .global PlKobito_Move
+    .type PlKobito_Move, @function
+PlKobito_Move:
     bl PlStopSlide ; 02087334 bl PlStopSlide
     bl PlGetWork ; 02087338 bl PlGetWork
     ldrh r2, [r1, #0x36] ; 0208733c ldrh r2, [r1, #0x36]
@@ -1979,6 +2147,10 @@ PlKobito_End:
 func_020874e0:
     add r0, pc, #0x3c0 ; 020874e0 add r0, pc, #0x3c0
     lsl r1, r2, #0x8 ; 020874e2 lsls r1, r2, #0x8
+; Action 2: lifted by another player (carrier number in the low bits of 0xb); dispatches through plCarriedStepTable.
+    .global PlCarried
+    .type PlCarried, @function
+PlCarried:
     push {lr} ; 020874e4 push {lr}
     bl PlCheckDeath ; 020874e6 bl PlCheckDeath
     bne .L_020874fa ; 020874ea bne .L_020874fa
@@ -1995,6 +2167,10 @@ func_020874e0:
     lsl r1, r1, #0x2 ; 02087502 lsls r1, r1, #0x2
     ldr r1, [r2, r1] ; 02087504 ldr r1, [r2, r1]
     bx r1 ; 02087506 bx r1
+; Drops items, motion 0x250.
+    .global PlCarried_Init
+    .type PlCarried_Init, @function
+PlCarried_Init:
     bl PlCancelItemsCore ; 02087508 bl PlCancelItemsCore
     eor r1, r1 ; 0208750c eors r1, r1, r1
     strb r1, [r0, #0x17] ; 0208750e strb r1, [r0, #0x17]
@@ -2014,6 +2190,10 @@ func_020874e0:
     strb r2, [r0, #0x1b] ; 0208752e strb r2, [r0, #0x1b]
     pop {pc} ; 02087530 pop {pc}
     lsl r0, r0, #0 ; 02087532 movs r0, r0
+; Follows the carrier's direction; pressing keys often enough (0x14 frames) sets the player free.
+    .global PlCarried_Held
+    .type PlCarried_Held, @function
+PlCarried_Held:
     ldrb r2, [r0, #0xb] ; 02087534 ldrb r2, [r0, #0xb]
     mov r3, #0x3 ; 02087536 movs r3, #0x3
     and r2, r3 ; 02087538 ands r2, r2, r3
@@ -2098,6 +2278,10 @@ func_020874e0:
     ldrb r1, [r0, #0x1b] ; 020875dc ldrb r1, [r0, #0x1b]
     bl _Z22UpdateAnimationLoadGfxP9OBJ_WORK_h ; 020875de bl _Z22UpdateAnimationLoadGfxP9OBJ_WORK_h
     pop {pc} ; 020875e2 pop {pc}
+; In the air (set by throwinit).
+    .global PlCarried_Thrown
+    .type PlCarried_Thrown, @function
+PlCarried_Thrown:
     ldrb r1, [r0, #0x1b] ; 020875e4 ldrb r1, [r0, #0x1b]
     bl _Z22UpdateAnimationLoadGfxP9OBJ_WORK_h ; 020875e6 bl _Z22UpdateAnimationLoadGfxP9OBJ_WORK_h
     mov r1, #0x3 ; 020875ea movs r1, #0x3
@@ -2114,6 +2298,10 @@ func_020874e0:
 .L_02087604:
     pop {pc} ; 02087604 pop {pc}
     lsl r0, r0, #0 ; 02087606 movs r0, r0
+; Landed (set by throw_throw): layer, slide and state back to normal.
+    .global PlCarried_Land
+    .type PlCarried_Land, @function
+PlCarried_Land:
     mov r2, #0x80 ; 02087608 movs r2, #0x80
     mov r1, #0x3c ; 0208760a movs r1, #0x3c
     ldrb r3, [r0, r1] ; 0208760c ldrb r3, [r0, r1]
@@ -2136,6 +2324,10 @@ func_020874e0:
     bl PlResetToNormalCore ; 02087630 bl PlResetToNormalCore
     pop {pc} ; 02087634 pop {pc}
     lsl r0, r0, #0 ; 02087636 movs r0, r0
+; Action 16: dispatches through plPullBlockStepTable.
+    .global PlPullBlock
+    .type PlPullBlock, @function
+PlPullBlock:
     push {lr} ; 02087638 push {lr}
     bl PlCheckNewState ; 0208763a bl PlCheckNewState
     bl PlStopSlide ; 0208763e bl PlStopSlide
@@ -2152,24 +2344,36 @@ func_020874e0:
     .word 0x00008000 ; 02087658
     .word 0x00000001 ; 0208765c
     .word plPullBlockStepTable ; 02087660
-    .word 0x60c12180 ; 02087664
-    .word 0xf976f002 ; 02087668
-    .word 0xfe98f001 ; 0208766c
-    .word 0xfedcf002 ; 02087670
-    .word 0x810a4a19 ; 02087674
-    .word 0x4b198eca ; 02087678
-    .word 0x86ca431a ; 0208767c
-    .word 0x5c8a2238 ; 02087680
-    .word 0x232a75c2 ; 02087684
-    .word 0x08525cc2 ; 02087688
-    .word 0x231000d2 ; 0208768c
-    .word 0x232b405a ; 02087690
-    .word 0x000054c2 ; 02087694
+; Speed 0x80, motion 0x244, timer = stateTimer, direction opposite to the facing.
+    .global PlPullBlock_Init
+    .type PlPullBlock_Init, @function
+PlPullBlock_Init:
+    mov r1, #0x80 ; 02087664 movs r1, #0x80
+    str r1, [r0, #0xc] ; 02087666 str r1, [r0, #0xc]
+    bl PlNextSubAction ; 02087668 bl #0x2089958
+    bl PlCancelItemsCore ; 0208766c bl #0x20893a0
+    bl PlGetWork ; 02087670 bl #0x208a42c
+    ldr r2, [pc, #0x64] ; 02087674 ldr r2, [pc, #0x64]
+    strh r2, [r1, #8] ; 02087676 strh r2, [r1, #8]
+    ldrh r2, [r1, #0x36] ; 02087678 ldrh r2, [r1, #0x36]
+    ldr r3, [pc, #0x64] ; 0208767a ldr r3, [pc, #0x64]
+    orr r2, r3 ; 0208767c orrs r2, r3
+    strh r2, [r1, #0x36] ; 0208767e strh r2, [r1, #0x36]
+    mov r2, #0x38 ; 02087680 movs r2, #0x38
+    ldrb r2, [r1, r2] ; 02087682 ldrb r2, [r1, r2]
+    strb r2, [r0, #0x17] ; 02087684 strb r2, [r0, #0x17]
+    mov r3, #0x2a ; 02087686 movs r3, #0x2a
+    ldrb r2, [r0, r3] ; 02087688 ldrb r2, [r0, r3]
+    lsr r2, r2, #1 ; 0208768a lsrs r2, r2, #1
+    lsl r2, r2, #3 ; 0208768c lsls r2, r2, #3
+    mov r3, #0x10 ; 0208768e movs r3, #0x10
+    eor r2, r3 ; 02087690 eors r2, r3
+    mov r3, #0x2b ; 02087692 movs r3, #0x2b
+    strb r2, [r0, r3] ; 02087694 strb r2, [r0, r3]
+    lsl r0, r0, #0 ; 02087696 movs r0, r0
 
     .thumb
-; plPullBlockStepTable[1], action 16 (frontcheck, gripping a block): walks backward for stateTimer frames; also 0x020876c8
-; action 5 (pushing a block, steps are entries 2 to 4 of the same table), 0x02087744 action 12 (plLiftBlockStepTable: lifts the
-; large block set33 together with other players, requested by shikake).
+; plPullBlockStepTable[1], action 16 (frontcheck, gripping a block): walks backward for stateTimer frames.
     .global PlPullBlock_Walk
     .type PlPullBlock_Walk, @function
 PlPullBlock_Walk:
@@ -2193,6 +2397,10 @@ PlPullBlock_Walk:
 .L_020876c4:
     pop {pc} ; 020876c4 pop {pc}
     lsl r0, r0, #0 ; 020876c6 movs r0, r0
+; Action 5: pushes a block; its steps are entries 2 to 4 of plPullBlockStepTable.
+    .global PlPushBlock
+    .type PlPushBlock, @function
+PlPushBlock:
     push {lr} ; 020876c8 push {lr}
     bl PlCheckNewState ; 020876ca bl PlCheckNewState
     bl PlStopSlide ; 020876ce bl PlStopSlide
@@ -2216,10 +2424,18 @@ PlPullBlock_Walk:
     .type func_020876ea, @function
 func_020876ea:
     lsl r1, r2, #0x8 ; 020876ea lsls r1, r2, #0x8
+; Speed 0x80.
+    .global PlPushBlock_Init
+    .type PlPushBlock_Init, @function
+PlPushBlock_Init:
     mov r1, #0x80 ; 020876ec movs r1, #0x80
     str r1, [r0, #0xc] ; 020876ee str r1, [r0, #0xc]
     bl PlNextSubAction ; 020876f0 bl PlNextSubAction
     bl PlGetWork ; 020876f4 bl PlGetWork
+; Walks while pushTimer counts down.
+    .global PlPushBlock_Walk
+    .type PlPushBlock_Walk, @function
+PlPushBlock_Walk:
     bl PlGetWork ; 020876f8 bl PlGetWork
     mov r2, #0x34 ; 020876fc movs r2, #0x34
     eor r3, r3 ; 020876fe eors r3, r3, r3
@@ -2244,6 +2460,10 @@ func_020876ea:
     bl PlNextSubAction ; 0208772a bl PlNextSubAction
 .L_0208772e:
     pop {pc} ; 0208772e pop {pc}
+; pushTimer 2, status bit 1 off, normal.
+    .global PlPushBlock_End
+    .type PlPushBlock_End, @function
+PlPushBlock_End:
     mov r2, #0x2 ; 02087730 movs r2, #0x2
     strb r2, [r1, #0x6] ; 02087732 strb r2, [r1, #0x6]
     ldrh r2, [r1, #0x36] ; 02087734 ldrh r2, [r1, #0x36]
@@ -2253,17 +2473,29 @@ func_020876ea:
     bl PlSetNormalAction ; 0208773c bl PlSetNormalAction
     pop {pc} ; 02087740 pop {pc}
     lsl r0, r0, #0 ; 02087742 movs r0, r0
+; Action 12: lifts the large block set33 with other players; dispatches through plLiftBlockStepTable.
+    .global PlLiftBlock
+    .type PlLiftBlock, @function
+PlLiftBlock:
     push {lr} ; 02087744 push {lr}
     ldr r2, [pc, #0x84] ; 02087746 ldr r2, [pc, #0x84]
     ldrb r1, [r0, #0x15] ; 02087748 ldrb r1, [r0, #0x15]
     lsl r1, r1, #0x2 ; 0208774a lsls r1, r1, #0x2
     ldr r1, [r2, r1] ; 0208774c ldr r1, [r2, r1]
     bx r1 ; 0208774e bx r1
+; Drops items, motion 0x22c.
+    .global PlLiftBlock_Init
+    .type PlLiftBlock_Init, @function
+PlLiftBlock_Init:
     bl PlNextSubAction ; 02087750 bl PlNextSubAction
     bl PlCancelItemsCore ; 02087754 bl PlCancelItemsCore
     bl PlGetWork ; 02087758 bl PlGetWork
     ldr r2, [pc, #0x70] ; 0208775c ldr r2, [pc, #0x70]
     strh r2, [r1, #0x8] ; 0208775e strh r2, [r1, #0x8]
+; A key sets type2 of the block (set33_lift throws it); stateParam from set33_lift starts the throw.
+    .global PlLiftBlock_Lift
+    .type PlLiftBlock_Lift, @function
+PlLiftBlock_Lift:
     ldrb r1, [r0, #0x1b] ; 02087760 ldrb r1, [r0, #0x1b]
     bl _Z22UpdateAnimationLoadGfxP9OBJ_WORK_h ; 02087762 bl _Z22UpdateAnimationLoadGfxP9OBJ_WORK_h
     bl PlGetWork ; 02087766 bl PlGetWork
@@ -2297,6 +2529,10 @@ func_020876ea:
     bl PlNextSubAction ; 02087798 bl PlNextSubAction
     pop {pc} ; 0208779c pop {pc}
     lsl r0, r0, #0 ; 0208779e movs r0, r0
+; Plays motion 0x238 to its end.
+    .global PlLiftBlock_Throw
+    .type PlLiftBlock_Throw, @function
+PlLiftBlock_Throw:
     ldrb r1, [r0, #0x1b] ; 020877a0 ldrb r1, [r0, #0x1b]
     bl _Z22UpdateAnimationLoadGfxP9OBJ_WORK_h ; 020877a2 bl _Z22UpdateAnimationLoadGfxP9OBJ_WORK_h
     mov r2, #0x29 ; 020877a6 movs r2, #0x29
@@ -2304,6 +2540,10 @@ func_020876ea:
     lsr r2, r2, #0x8 ; 020877aa lsrs r2, r2, #0x8
     bhs .L_020877b0 ; 020877ac bhs #0x20877b0
     pop {pc} ; 020877ae pop {pc}
+; Status bits 0xc01 off, normal.
+    .global PlLiftBlock_End
+    .type PlLiftBlock_End, @function
+PlLiftBlock_End:
 .L_020877b0:
     bl PlGetWork ; 020877b0 bl PlGetWork
     ldrh r2, [r1, #0x36] ; 020877b4 ldrh r2, [r1, #0x36]
@@ -2588,8 +2828,7 @@ PlFloorRaiseSprite:
     .byte 0x00 ; 02087977
 
     .thumb
-; plFloorHandlerTable[0], default floor: pushes cell and layer to cellHistory[16]; block also has 0x020879a8 (water with
-; item) and 0x02087a2c (deep water).
+; plFloorHandlerTable[0], default floor: pushes cell and layer to cellHistory[16].
     .global PlFloorSaveCell
     .type PlFloorSaveCell, @function
 PlFloorSaveCell:
@@ -2621,115 +2860,133 @@ PlFloorSaveCell:
     .size PlFloorSaveCell, . - PlFloorSaveCell
     .byte 0x00 ; 020879a6
     .byte 0x00 ; 020879a7
-    .word 0x5cca2326 ; 020879a8
-    .word 0xd33d0a12 ; 020879ac
-    .word 0xb401b403 ; 020879b0
-    .byte 0x50 ; 020879b4
-    .byte 0x25 ; 020879b5
-    .byte 0x45 ; 020879b6
-    .byte 0x5b ; 020879b7
-    .word 0x31038ec1 ; 020879b8
-    .word 0xf7c886c1 ; 020879bc
-    .word 0x1c01e9e8 ; 020879c0
-    .byte 0x80 ; 020879c4
-    .byte 0x20 ; 020879c5
-    .byte 0x2a ; 020879c6
-    .byte 0x1c ; 020879c7
-    .word 0xfe64f7fb ; 020879c8
-    .word 0xe97cf7c4 ; 020879cc
-    .word 0x43091c01 ; 020879d0
-    .byte 0x01 ; 020879d4
-    .byte 0xbc ; 020879d5
-    .byte 0x29 ; 020879d6
-    .byte 0xd0 ; 020879d7
-    .word 0x8ec2b401 ; 020879d8
-    .word 0x86c23a03 ; 020879dc
-    .word 0xb4022005 ; 020879e0
-    .byte 0xc4 ; 020879e4
-    .byte 0xf7 ; 020879e5
-    .byte 0xc8 ; 020879e6
-    .byte 0xeb ; 020879e7
-    .word 0xbc01bc02 ; 020879e8
-    .word 0x720a2206 ; 020879ec
-    .word 0x724a4052 ; 020879f0
-    .byte 0x01 ; 020879f4
-    .byte 0x22 ; 020879f5
-    .byte 0x8a ; 020879f6
-    .byte 0x72 ; 020879f7
-    .word 0x72ca2202 ; 020879f8
-    .word 0x23326588 ; 020879fc
-    .word 0x52ca5ac2 ; 02087a00
-    .byte 0x36 ; 02087a04
-    .byte 0x23 ; 02087a05
-    .byte 0xc2 ; 02087a06
-    .byte 0x5a ; 02087a07
-    .word 0x233a52ca ; 02087a08
-    .word 0x52ca5ac2 ; 02087a0c
-    .word 0x5ac22350 ; 02087a10
-    .byte 0xca ; 02087a14
-    .byte 0x52 ; 02087a15
-    .byte 0x03 ; 02087a16
-    .byte 0xb4 ; 02087a17
-    .word 0x1c011c0a ; 02087a18
-    .word 0xf7cf1c10 ; 02087a1c
-    .word 0xbc03ef16 ; 02087a20
-    .byte 0x08 ; 02087a24
-    .byte 0x1c ; 02087a25
-    .byte 0x03 ; 02087a26
-    .byte 0xf0 ; 02087a27
-    .word 0xbc03fa27 ; 02087a28
+; plFloorHandlerTable[41], cells 0x15 and 0x16: a diving player gets the item and the cell becomes 0x80; then deep
+; water.
+    .global PlFloorSunkenItem
+    .type PlFloorSunkenItem, @function
+PlFloorSunkenItem:
+    mov r3, #0x26 ; 020879a8 movs r3, #0x26
+    ldrb r2, [r1, r3] ; 020879aa ldrb r2, [r1, r3]
+    lsr r2, r2, #8 ; 020879ac lsrs r2, r2, #8
+    blo .L_02087a2c ; 020879ae blo #0x2087a2c
+    push {r0, r1} ; 020879b0 push {r0, r1}
+    push {r0} ; 020879b2 push {r0}
+    mov r5, #0x50 ; 020879b4 movs r5, #0x50
+    ldrh r5, [r0, r5] ; 020879b6 ldrh r5, [r0, r5]
+    ldrh r1, [r0, #0x36] ; 020879b8 ldrh r1, [r0, #0x36]
+    add r1, #3 ; 020879ba adds r1, #3
+    strh r1, [r0, #0x36] ; 020879bc strh r1, [r0, #0x36]
+    blx CellPosGet ; 020879be blx #0x204fd90
+    add r1, r0, #0 ; 020879c2 adds r1, r0, #0
+    mov r0, #0x80 ; 020879c4 movs r0, #0x80
+    add r2, r5, #0 ; 020879c6 adds r2, r5, #0
+    bl _Z11SetCellKindmtm ; 020879c8 bl #0x2083694
+    blx GetObjWork ; 020879cc blx #0x204bcc8
+    add r1, r0, #0 ; 020879d0 adds r1, r0, #0
+    orr r1, r1 ; 020879d2 orrs r1, r1
+    pop {r0} ; 020879d4 pop {r0}
+    beq .L_02087a2c ; 020879d6 beq #0x2087a2c
+    push {r0} ; 020879d8 push {r0}
+    ldrh r2, [r0, #0x36] ; 020879da ldrh r2, [r0, #0x36]
+    sub r2, #3 ; 020879dc subs r2, #3
+    strh r2, [r0, #0x36] ; 020879de strh r2, [r0, #0x36]
+    mov r0, #5 ; 020879e0 movs r0, #5
+    push {r1} ; 020879e2 push {r1}
+    blx RegistObjWork ; 020879e4 blx #0x204c178
+    pop {r1} ; 020879e8 pop {r1}
+    pop {r0} ; 020879ea pop {r0}
+    mov r2, #6 ; 020879ec movs r2, #6
+    strb r2, [r1, #8] ; 020879ee strb r2, [r1, #8]
+    eor r2, r2 ; 020879f0 eors r2, r2
+    strb r2, [r1, #9] ; 020879f2 strb r2, [r1, #9]
+    mov r2, #1 ; 020879f4 movs r2, #1
+    strb r2, [r1, #0xa] ; 020879f6 strb r2, [r1, #0xa]
+    mov r2, #2 ; 020879f8 movs r2, #2
+    strb r2, [r1, #0xb] ; 020879fa strb r2, [r1, #0xb]
+    str r0, [r1, #0x58] ; 020879fc str r0, [r1, #0x58]
+    mov r3, #0x32 ; 020879fe movs r3, #0x32
+    ldrh r2, [r0, r3] ; 02087a00 ldrh r2, [r0, r3]
+    strh r2, [r1, r3] ; 02087a02 strh r2, [r1, r3]
+    mov r3, #0x36 ; 02087a04 movs r3, #0x36
+    ldrh r2, [r0, r3] ; 02087a06 ldrh r2, [r0, r3]
+    strh r2, [r1, r3] ; 02087a08 strh r2, [r1, r3]
+    mov r3, #0x3a ; 02087a0a movs r3, #0x3a
+    ldrh r2, [r0, r3] ; 02087a0c ldrh r2, [r0, r3]
+    strh r2, [r1, r3] ; 02087a0e strh r2, [r1, r3]
+    mov r3, #0x50 ; 02087a10 movs r3, #0x50
+    ldrh r2, [r0, r3] ; 02087a12 ldrh r2, [r0, r3]
+    strh r2, [r1, r3] ; 02087a14 strh r2, [r1, r3]
+    push {r0, r1} ; 02087a16 push {r0, r1}
+    add r2, r1, #0 ; 02087a18 adds r2, r1, #0
+    add r1, r0, #0 ; 02087a1a adds r1, r0, #0
+    add r0, r2, #0 ; 02087a1c adds r0, r2, #0
+    blx _Z10SetItemAddP9OBJ_WORK_S0_ ; 02087a1e blx #0x205784c
+    pop {r0, r1} ; 02087a22 pop {r0, r1}
+    add r0, r1, #0 ; 02087a24 adds r0, r1, #0
+    bl _Z29UpdateSpriteForCollisionLayerP9OBJ_WORK_ ; 02087a26 bl #0x208ae78
+    pop {r0, r1} ; 02087a2a pop {r0, r1}
+; plFloorHandlerTable[29], cell 0x14: starts swimming (swimState 8, splash, sound 0xab), counts the time and draws a
+; diver behind.
+    .global PlFloorDeepWater
+    .type PlFloorDeepWater, @function
+PlFloorDeepWater:
 .L_02087a2c:
-    .word 0xff60f7ff ; 02087a2c
-    .word 0xf862f000 ; 02087a30
-    .byte 0x26 ; 02087a34
-    .byte 0x23 ; 02087a35
-    .byte 0xca ; 02087a36
-    .byte 0x5c ; 02087a37
-    .word 0xd11d4312 ; 02087a38
-    .word 0x54ca2208 ; 02087a3c
-    .word 0x60c24052 ; 02087a40
-    .byte 0x04 ; 02087a44
-    .byte 0x1c ; 02087a45
-    .byte 0x0d ; 02087a46
-    .byte 0x1c ; 02087a47
-    .word 0x210b200f ; 02087a48
-    .word 0xf7ee4052 ; 02087a4c
-    .word 0x1c02ef04 ; 02087a50
-    .byte 0x20 ; 02087a54
-    .byte 0x1c ; 02087a55
-    .byte 0x12 ; 02087a56
-    .byte 0x43 ; 02087a57
-    .word 0x8e43d03a ; 02087a58
-    .word 0x8ec38653 ; 02087a5c
-    .word 0x22ab86d3 ; 02087a60
-    .byte 0xfd ; 02087a64
-    .byte 0xf7 ; 02087a65
-    .byte 0xf0 ; 02087a66
-    .byte 0xfd ; 02087a67
-    .word 0xf0011c29 ; 02087a68
-    .word 0x4052fc99 ; 02087a6c
-    .word 0x54ca2389 ; 02087a70
-    .byte 0x26 ; 02087a74
-    .byte 0x23 ; 02087a75
-    .byte 0xca ; 02087a76
-    .byte 0x5c ; 02087a77
-    .word 0x422a2580 ; 02087a78
-    .word 0x273cd00b ; 02087a7c
-    .word 0x24805dc6 ; 02087a80
-    .byte 0x26 ; 02087a84
-    .byte 0x40 ; 02087a85
-    .byte 0x0a ; 02087a86
-    .byte 0x24 ; 02087a87
-    .word 0x55c64326 ; 02087a88
-    .word 0x2100b40e ; 02087a8c
-    .word 0xfc22f7fd ; 02087a90
-    .byte 0x0e ; 02087a94
-    .byte 0xbc ; 02087a95
-    .byte 0x0f ; 02087a96
-    .byte 0x24 ; 02087a97
-    .word 0x3c014014 ; 02087a98
-    .word 0x3a01d018 ; 02087a9c
-    .word 0x000054ca ; 02087aa0
+    bl PlFloorSkipIfPulled ; 02087a2c bl #0x20878f0
+    bl PlFloorSkipIfAirborne ; 02087a30 bl #0x2087af8
+    mov r3, #0x26 ; 02087a34 movs r3, #0x26
+    ldrb r2, [r1, r3] ; 02087a36 ldrb r2, [r1, r3]
+    orr r2, r2 ; 02087a38 orrs r2, r2
+    bne .L_02087a78 ; 02087a3a bne #0x2087a78
+    mov r2, #8 ; 02087a3c movs r2, #8
+    strb r2, [r1, r3] ; 02087a3e strb r2, [r1, r3]
+    eor r2, r2 ; 02087a40 eors r2, r2
+    str r2, [r0, #0xc] ; 02087a42 str r2, [r0, #0xc]
+    add r4, r0, #0 ; 02087a44 adds r4, r0, #0
+    add r5, r1, #0 ; 02087a46 adds r5, r1, #0
+    mov r0, #0xf ; 02087a48 movs r0, #0xf
+    mov r1, #0xb ; 02087a4a movs r1, #0xb
+    eor r2, r2 ; 02087a4c eors r2, r2
+    blx GetSetWork ; 02087a4e blx #0x2076858
+    add r2, r0, #0 ; 02087a52 adds r2, r0, #0
+    add r0, r4, #0 ; 02087a54 adds r0, r4, #0
+    orr r2, r2 ; 02087a56 orrs r2, r2
+    beq .L_02087ad0 ; 02087a58 beq #0x2087ad0
+    ldrh r3, [r0, #0x32] ; 02087a5a ldrh r3, [r0, #0x32]
+    strh r3, [r2, #0x32] ; 02087a5c strh r3, [r2, #0x32]
+    ldrh r3, [r0, #0x36] ; 02087a5e ldrh r3, [r0, #0x36]
+    strh r3, [r2, #0x36] ; 02087a60 strh r3, [r2, #0x36]
+    mov r2, #0xab ; 02087a62 movs r2, #0xab
+    bl EnqueueSFXKeepEntity ; 02087a64 bl #0x2085648
+    add r1, r5, #0 ; 02087a68 adds r1, r5, #0
+    bl PlCancelItemsCore ; 02087a6a bl #0x20893a0
+    eor r2, r2 ; 02087a6e eors r2, r2
+    mov r3, #0x89 ; 02087a70 movs r3, #0x89
+    strb r2, [r1, r3] ; 02087a72 strb r2, [r1, r3]
+    mov r3, #0x26 ; 02087a74 movs r3, #0x26
+    ldrb r2, [r1, r3] ; 02087a76 ldrb r2, [r1, r3]
+.L_02087a78:
+    mov r5, #0x80 ; 02087a78 movs r5, #0x80
+    tst r2, r5 ; 02087a7a tst r2, r5
+    beq .L_02087a96 ; 02087a7c beq #0x2087a96
+    mov r7, #0x3c ; 02087a7e movs r7, #0x3c
+    ldrb r6, [r0, r7] ; 02087a80 ldrb r6, [r0, r7]
+    mov r4, #0x80 ; 02087a82 movs r4, #0x80
+    and r6, r4 ; 02087a84 ands r6, r4
+    mov r4, #0xa ; 02087a86 movs r4, #0xa
+    orr r6, r4 ; 02087a88 orrs r6, r4
+    strb r6, [r0, r7] ; 02087a8a strb r6, [r0, r7]
+    push {r1, r2, r3} ; 02087a8c push {r1, r2, r3}
+    mov r1, #0 ; 02087a8e movs r1, #0
+    bl SetSortPriority ; 02087a90 bl #0x20852d8
+    pop {r1, r2, r3} ; 02087a94 pop {r1, r2, r3}
+.L_02087a96:
+    mov r4, #0xf ; 02087a96 movs r4, #0xf
+    and r4, r2 ; 02087a98 ands r4, r2
+    sub r4, #1 ; 02087a9a subs r4, #1
+    beq .L_02087ad0 ; 02087a9c beq #0x2087ad0
+    sub r2, #1 ; 02087a9e subs r2, #1
+    strb r2, [r1, r3] ; 02087aa0 strb r2, [r1, r3]
+    lsl r0, r0, #0 ; 02087aa2 movs r0, r0
 
     .thumb
 ; Moves x/y 1 px a frame to the cell centre, clears statusFlags 0xc04; used by action 17.
@@ -2814,9 +3071,15 @@ func_02087b14:
     .size func_02087b14, . - func_02087b14
     .byte 0x00 ; 02087b16
     .byte 0x00 ; 02087b17
+; plFloorHandlerTable[12, 39] and the exit of the guards: floorType and floorTimer = 0.
+    .global PlFloorClearType
+    .type PlFloorClearType, @function
+PlFloorClearType:
 .L_02087b18:
-    .word 0x748a4052 ; 02087b18
-    .word 0xbd00744a ; 02087b1c
+    eor r2, r2 ; 02087b18 eors r2, r2
+    strb r2, [r1, #0x12] ; 02087b1a strb r2, [r1, #0x12]
+    strb r2, [r1, #0x11] ; 02087b1c strb r2, [r1, #0x11]
+    pop {pc} ; 02087b1e pop {pc}
 
     .thumb
 ; plFloorHandlerTable[1], cell 0x43: a panel of another player's colour makes the player fall.
@@ -2940,6 +3203,10 @@ PlFloorCrumble:
     pop {r0, r1} ; 02087bf8 pop {r0, r1}
 .L_02087bfa:
     pop {pc} ; 02087bfa pop {pc}
+; plFloorHandlerTable[2], cell 0x3: layer 0x8000, priority 1, saves the cell; not in a small passage.
+    .global PlFloorUpperLayer
+    .type PlFloorUpperLayer, @function
+PlFloorUpperLayer:
     ldrh r2, [r1, #0x36] ; 02087bfc ldrh r2, [r1, #0x36]
     mov r3, #0x40 ; 02087bfe movs r3, #0x40
     and r2, r3 ; 02087c00 ands r2, r2, r3
@@ -2965,6 +3232,10 @@ PlFloorCrumble:
     pop {r1} ; 02087c26 pop {r1}
     b PlFloorSaveCell ; 02087c28 b PlFloorSaveCell
     lsl r0, r0, #0 ; 02087c2a movs r0, r0
+; plFloorHandlerTable[36], cell 0x25: from the upper layer 10 pixels down to the lower one.
+    .global PlFloorDropToLower
+    .type PlFloorDropToLower, @function
+PlFloorDropToLower:
     bl PlFloorSkipIfPulled ; 02087c2c bl PlFloorSkipIfPulled
     bl PlFloorSkipIfAirborne ; 02087c30 bl PlFloorSkipIfAirborne
     mov r2, #0x50 ; 02087c34 movs r2, #0x50
@@ -3002,6 +3273,10 @@ PlFloorCrumble:
     pop {pc} ; 02087c72 pop {pc}
     push {lr} ; 02087c74 push {lr}
     lsl r0, r0, #0 ; 02087c76 movs r0, r0
+; plFloorHandlerTable[3], cell 0x2: layer 0x4000, priority 2, saves the cell; not in a small passage.
+    .global PlFloorLowerLayer
+    .type PlFloorLowerLayer, @function
+PlFloorLowerLayer:
 .L_02087c78:
     ldrh r2, [r1, #0x36] ; 02087c78 ldrh r2, [r1, #0x36]
     mov r3, #0x40 ; 02087c7a movs r3, #0x40
@@ -3028,10 +3303,18 @@ PlFloorCrumble:
     pop {r1} ; 02087ca2 pop {r1}
     b PlFloorSaveCell ; 02087ca4 b PlFloorSaveCell
     lsl r0, r0, #0 ; 02087ca6 movs r0, r0
+; plFloorHandlerTable[4], cell 0x48: on both layers, half speed unless the input is left or right. (Provisional name.)
+    .global PlFloorStairsVertical
+    .type PlFloorStairsVertical, @function
+PlFloorStairsVertical:
     mov r2, #0x8 ; 02087ca8 movs r2, #0x8
     mov r3, #0x18 ; 02087caa movs r3, #0x18
     b .L_02087cb4 ; 02087cac b #0x2087cb4
     lsl r0, r0, #0 ; 02087cae movs r0, r0
+; plFloorHandlerTable[5], cell 0x49: on both layers, half speed unless the input is up or down. (Provisional name.)
+    .global PlFloorStairsHorizontal
+    .type PlFloorStairsHorizontal, @function
+PlFloorStairsHorizontal:
     mov r2, #0x0 ; 02087cb0 movs r2, #0x0
     mov r3, #0x10 ; 02087cb2 movs r3, #0x10
 .L_02087cb4:
@@ -3109,6 +3392,11 @@ PlFloorCrumble:
     orr r2, r3 ; 02087d3e orrs r2, r2, r3
     strb r2, [r0, #0x1d] ; 02087d40 strb r2, [r0, #0x1d]
     pop {pc} ; 02087d42 pop {pc}
+; plFloorHandlerTable[8], cell 0x53: hidden and status bit 0x40 except at the bottom edge; passage of the small form.
+; (Provisional name.)
+    .global PlFloorPassageBottom
+    .type PlFloorPassageBottom, @function
+PlFloorPassageBottom:
     ldrh r2, [r0, #0x36] ; 02087d44 ldrh r2, [r0, #0x36]
     add r2, #0x3 ; 02087d46 adds r2, r2, #0x3
     mov r3, #0xf ; 02087d48 movs r3, #0xf
@@ -3117,6 +3405,10 @@ PlFloorCrumble:
     bhs .L_02087db4 ; 02087d4e bhs #0x2087db4
     b .L_02087d60 ; 02087d50 b #0x2087d60
     lsl r0, r0, #0 ; 02087d52 movs r0, r0
+; plFloorHandlerTable[9], cell 0x54: the same, open at the top edge. (Provisional name.)
+    .global PlFloorPassageTop
+    .type PlFloorPassageTop, @function
+PlFloorPassageTop:
     ldrh r2, [r0, #0x36] ; 02087d54 ldrh r2, [r0, #0x36]
     add r2, #0x3 ; 02087d56 adds r2, r2, #0x3
     mov r3, #0xf ; 02087d58 movs r3, #0xf
@@ -3128,12 +3420,20 @@ PlFloorCrumble:
     strh r2, [r0, #0x2c] ; 02087d62 strh r2, [r0, #0x2c]
     b .L_02087d82 ; 02087d64 b #0x2087d82
     pop {pc} ; 02087d66 pop {pc}
+; plFloorHandlerTable[10], cell 0x55: the same, open at the right edge. (Provisional name.)
+    .global PlFloorPassageRight
+    .type PlFloorPassageRight, @function
+PlFloorPassageRight:
     ldrh r2, [r0, #0x32] ; 02087d68 ldrh r2, [r0, #0x32]
     mov r3, #0xf ; 02087d6a movs r3, #0xf
     and r2, r3 ; 02087d6c ands r2, r2, r3
     cmp r2, #0xc ; 02087d6e cmp r2, #0xc
     bhs .L_02087db4 ; 02087d70 bhs #0x2087db4
     b .L_02087d7e ; 02087d72 b #0x2087d7e
+; plFloorHandlerTable[11], cell 0x56: the same, open at the left edge. (Provisional name.)
+    .global PlFloorPassageLeft
+    .type PlFloorPassageLeft, @function
+PlFloorPassageLeft:
     ldrh r2, [r0, #0x32] ; 02087d74 ldrh r2, [r0, #0x32]
     mov r3, #0xf ; 02087d76 movs r3, #0xf
     and r2, r3 ; 02087d78 ands r2, r2, r3
@@ -3182,6 +3482,10 @@ PlFloorCrumble:
     strh r2, [r1, #0x36] ; 02087dc6 strh r2, [r1, #0x36]
     pop {pc} ; 02087dc8 pop {pc}
     lsl r0, r0, #0 ; 02087dca movs r0, r0
+; plFloorHandlerTable[13], cells 0x50 and 0x51: steep slope, slides left, then action 11; no effect with boots.
+    .global PlFloorSlopeLeft
+    .type PlFloorSlopeLeft, @function
+PlFloorSlopeLeft:
     ldrb r2, [r1, #0x1e] ; 02087dcc ldrb r2, [r1, #0x1e]
     orr r2, r2 ; 02087dce orrs r2, r2, r2
     bne .L_02087e3e ; 02087dd0 bne #0x2087e3e
@@ -3192,6 +3496,10 @@ PlFloorCrumble:
     bhs .L_02087e22 ; 02087dda bhs #0x2087e22
     ldr r1, [pc, #0x1ac] ; 02087ddc ldr r1, [pc, #0x1ac]
     b .L_02087e38 ; 02087dde b #0x2087e38
+; plFloorHandlerTable[14], cells 0x4e and 0x4f: the same to the right.
+    .global PlFloorSlopeRight
+    .type PlFloorSlopeRight, @function
+PlFloorSlopeRight:
     ldrb r2, [r1, #0x1e] ; 02087de0 ldrb r2, [r1, #0x1e]
     orr r2, r2 ; 02087de2 orrs r2, r2, r2
     bne .L_02087e3e ; 02087de4 bne #0x2087e3e
@@ -3202,6 +3510,10 @@ PlFloorCrumble:
     blo .L_02087e22 ; 02087dee blo #0x2087e22
     ldr r1, [pc, #0x198] ; 02087df0 ldr r1, [pc, #0x198]
     b .L_02087e38 ; 02087df2 b #0x2087e38
+; plFloorHandlerTable[15], cells 0x4a and 0x4b: the same down.
+    .global PlFloorSlopeDown
+    .type PlFloorSlopeDown, @function
+PlFloorSlopeDown:
     ldrb r2, [r1, #0x1e] ; 02087df4 ldrb r2, [r1, #0x1e]
     orr r2, r2 ; 02087df6 orrs r2, r2, r2
     bne .L_02087e3e ; 02087df8 bne #0x2087e3e
@@ -3214,6 +3526,10 @@ PlFloorCrumble:
     ldr r1, [pc, #0x184] ; 02087e06 ldr r1, [pc, #0x184]
     b .L_02087e38 ; 02087e08 b #0x2087e38
     lsl r0, r0, #0 ; 02087e0a movs r0, r0
+; plFloorHandlerTable[16], cells 0x4c and 0x4d: the same up.
+    .global PlFloorSlopeUp
+    .type PlFloorSlopeUp, @function
+PlFloorSlopeUp:
     ldrb r2, [r1, #0x1e] ; 02087e0c ldrb r2, [r1, #0x1e]
     orr r2, r2 ; 02087e0e orrs r2, r2, r2
     bne .L_02087e3e ; 02087e10 bne #0x2087e3e
@@ -3261,22 +3577,42 @@ PlFloorCrumble:
 .L_02087e60:
     b .L_02087a2c ; 02087e60 b #0x2087a2c
     lsl r0, r0, #0 ; 02087e62 movs r0, r0
+; plFloorHandlerTable[17], cell 0x1a: deep water that carries a swimmer right with speed 0x80.
+    .global PlFloorCurrentRight
+    .type PlFloorCurrentRight, @function
+PlFloorCurrentRight:
     bl PlFloorSkipIfPulled ; 02087e64 bl PlFloorSkipIfPulled
     bl PlFloorSkipIfAirborne ; 02087e68 bl PlFloorSkipIfAirborne
     mov r2, #0x8 ; 02087e6c movs r2, #0x8
     b .L_02087e4c ; 02087e6e b #0x2087e4c
+; plFloorHandlerTable[18], cell 0x1b: the same to the left.
+    .global PlFloorCurrentLeft
+    .type PlFloorCurrentLeft, @function
+PlFloorCurrentLeft:
     bl PlFloorSkipIfPulled ; 02087e70 bl PlFloorSkipIfPulled
     bl PlFloorSkipIfAirborne ; 02087e74 bl PlFloorSkipIfAirborne
     mov r2, #0x18 ; 02087e78 movs r2, #0x18
     b .L_02087e4c ; 02087e7a b #0x2087e4c
+; plFloorHandlerTable[19], cell 0x18: the same up.
+    .global PlFloorCurrentUp
+    .type PlFloorCurrentUp, @function
+PlFloorCurrentUp:
     bl PlFloorSkipIfPulled ; 02087e7c bl PlFloorSkipIfPulled
     bl PlFloorSkipIfAirborne ; 02087e80 bl PlFloorSkipIfAirborne
     mov r2, #0x0 ; 02087e84 movs r2, #0x0
     b .L_02087e4c ; 02087e86 b #0x2087e4c
+; plFloorHandlerTable[20], cell 0x19: the same down.
+    .global PlFloorCurrentDown
+    .type PlFloorCurrentDown, @function
+PlFloorCurrentDown:
     bl PlFloorSkipIfPulled ; 02087e88 bl PlFloorSkipIfPulled
     bl PlFloorSkipIfAirborne ; 02087e8c bl PlFloorSkipIfAirborne
     mov r2, #0x10 ; 02087e90 movs r2, #0x10
     b .L_02087e4c ; 02087e92 b #0x2087e4c
+; plFloorHandlerTable[38], cell 0x20: lower layer, then as PlFloorFastCurrentDown. (Provisional name.)
+    .global PlFloorWaterfall
+    .type PlFloorWaterfall, @function
+PlFloorWaterfall:
     bl PlFloorSkipIfPulled ; 02087e94 bl PlFloorSkipIfPulled
     bl PlFloorSkipIfAirborne ; 02087e98 bl PlFloorSkipIfAirborne
     push {r1} ; 02087e9c push {r1}
@@ -3312,22 +3648,42 @@ PlFloorCrumble:
 .L_02087ed8:
     b .L_02087a2c ; 02087ed8 b #0x2087a2c
     lsl r0, r0, #0 ; 02087eda movs r0, r0
+; plFloorHandlerTable[21], cell 0x1e: current with speed 0x180.
+    .global PlFloorFastCurrentRight
+    .type PlFloorFastCurrentRight, @function
+PlFloorFastCurrentRight:
     bl PlFloorSkipIfPulled ; 02087edc bl PlFloorSkipIfPulled
     bl PlFloorSkipIfAirborne ; 02087ee0 bl PlFloorSkipIfAirborne
     mov r2, #0x8 ; 02087ee4 movs r2, #0x8
     b .L_02087ec4 ; 02087ee6 b #0x2087ec4
+; plFloorHandlerTable[22], cell 0x1f: the same to the left.
+    .global PlFloorFastCurrentLeft
+    .type PlFloorFastCurrentLeft, @function
+PlFloorFastCurrentLeft:
     bl PlFloorSkipIfPulled ; 02087ee8 bl PlFloorSkipIfPulled
     bl PlFloorSkipIfAirborne ; 02087eec bl PlFloorSkipIfAirborne
     mov r2, #0x18 ; 02087ef0 movs r2, #0x18
     b .L_02087ec4 ; 02087ef2 b #0x2087ec4
+; plFloorHandlerTable[23], cell 0x1c: the same up.
+    .global PlFloorFastCurrentUp
+    .type PlFloorFastCurrentUp, @function
+PlFloorFastCurrentUp:
     bl PlFloorSkipIfPulled ; 02087ef4 bl PlFloorSkipIfPulled
     bl PlFloorSkipIfAirborne ; 02087ef8 bl PlFloorSkipIfAirborne
     mov r2, #0x0 ; 02087efc movs r2, #0x0
     b .L_02087ec4 ; 02087efe b #0x2087ec4
+; plFloorHandlerTable[24], cell 0x1d: the same down.
+    .global PlFloorFastCurrentDown
+    .type PlFloorFastCurrentDown, @function
+PlFloorFastCurrentDown:
     bl PlFloorSkipIfPulled ; 02087f00 bl PlFloorSkipIfPulled
     bl PlFloorSkipIfAirborne ; 02087f04 bl PlFloorSkipIfAirborne
     mov r2, #0x10 ; 02087f08 movs r2, #0x10
     b .L_02087ec4 ; 02087f0a b #0x2087ec4
+; plFloorHandlerTable[25], cell 0x6: IroyukaEffectSet every 8 frames.
+    .global PlFloorIroyuka
+    .type PlFloorIroyuka, @function
+PlFloorIroyuka:
     ldr r2, func_02087f98 ; 02087f0c ldr r2, func_02087f98
     ldrb r2, [r2, #0x0] ; 02087f0e ldrb r2, [r2, #0x0]
     mov r3, #0x7 ; 02087f10 movs r3, #0x7
@@ -3338,6 +3694,10 @@ PlFloorCrumble:
     pop {r0, r1} ; 02087f1c pop {r0, r1}
 .L_02087f1e:
     pop {pc} ; 02087f1e pop {pc}
+; plFloorHandlerTable[28], cell 0x13: sound 0x67 on a step, ends swimming.
+    .global PlFloorShallowWater
+    .type PlFloorShallowWater, @function
+PlFloorShallowWater:
     ldr r2, [pc, #0x78] ; 02087f20 ldr r2, [pc, #0x78]
     ldrb r2, [r2, #0x0] ; 02087f22 ldrb r2, [r2, #0x0]
     mov r3, #0xf0 ; 02087f24 movs r3, #0xf0
@@ -3396,6 +3756,10 @@ func_02087f98:
     lsl r2, r2, #0x8 ; 02087f9a lsls r2, r2, #0x8
     stmia r5!, {r4} ; 02087f9c stm r5!, {r4}
     lsl r2, r2, #0x8 ; 02087f9e lsls r2, r2, #0x8
+; plFloorHandlerTable[37], cell 0x21: state 0x11 (PlDrown).
+    .global PlFloorFallInWater
+    .type PlFloorFallInWater, @function
+PlFloorFallInWater:
     bl PlFloorSkipIfPulled ; 02087fa0 bl PlFloorSkipIfPulled
     bl PlFloorSkipIfAirborne ; 02087fa4 bl PlFloorSkipIfAirborne
     ldrb r2, [r1, #0xf] ; 02087fa8 ldrb r2, [r1, #0xf]
@@ -3448,16 +3812,29 @@ PlFloorSink:
 .L_02087ffa:
     pop {pc} ; 02087ffa pop {pc}
     .size PlFloorSink, . - PlFloorSink
-    .word 0xfd7cf7ff ; 02087ffc
-    .word 0xfc8ef7ff ; 02088000
-    .word 0xf7fcb403 ; 02088004
-    .word 0x1c02faa9 ; 02088008
-    .word 0x2303bc03 ; 0208800c
-    .word 0x00d2401a ; 02088010
-    .word 0xe01d2304 ; 02088014
-    .word 0xfd6ef7ff ; 02088018
-    .word 0xfc80f7ff ; 0208801c
-    .word 0x405b2200 ; 02088020
+; plFloorHandlerTable[35], cell 0xb: as PlFloorJumpLeft in a random direction.
+    .global PlFloorJumpRandom
+    .type PlFloorJumpRandom, @function
+PlFloorJumpRandom:
+    bl PlFloorSkipIfAirborne ; 02087ffc bl #0x2087af8
+    bl PlFloorSkipIfSwimming ; 02088000 bl #0x2087920
+    push {r0, r1} ; 02088004 push {r0, r1}
+    bl _Z6Randomv ; 02088006 bl #0x208455c
+    add r2, r0, #0 ; 0208800a adds r2, r0, #0
+    pop {r0, r1} ; 0208800c pop {r0, r1}
+    mov r3, #3 ; 0208800e movs r3, #3
+    and r2, r3 ; 02088010 ands r2, r3
+    lsl r2, r2, #3 ; 02088012 lsls r2, r2, #3
+    mov r3, #4 ; 02088014 movs r3, #4
+    b .L_02088054 ; 02088016 b #0x2088054
+; plFloorHandlerTable[31], cell 0x7: as PlFloorJumpLeft, direction 0.
+    .global PlFloorJumpUp
+    .type PlFloorJumpUp, @function
+PlFloorJumpUp:
+    bl PlFloorSkipIfAirborne ; 02088018 bl #0x2087af8
+    bl PlFloorSkipIfSwimming ; 0208801c bl #0x2087920
+    mov r2, #0 ; 02088020 movs r2, #0
+    eor r3, r3 ; 02088022 eors r3, r3
 
     .thumb
     .global func_02088024
@@ -3467,9 +3844,14 @@ func_02088024:
     .size func_02088024, . - func_02088024
     .byte 0x00 ; 02088026
     .byte 0x00 ; 02088027
-    .word 0xfd66f7ff ; 02088028
-    .word 0xfc78f7ff ; 0208802c
-    .word 0x405b2208 ; 02088030
+; plFloorHandlerTable[32], cell 0xa: as PlFloorJumpLeft, direction 8.
+    .global PlFloorJumpRight
+    .type PlFloorJumpRight, @function
+PlFloorJumpRight:
+    bl PlFloorSkipIfAirborne ; 02088028 bl #0x2087af8
+    bl PlFloorSkipIfSwimming ; 0208802c bl #0x2087920
+    mov r2, #8 ; 02088030 movs r2, #8
+    eor r3, r3 ; 02088032 eors r3, r3
 
     .thumb
     .global func_02088034
@@ -3479,9 +3861,14 @@ func_02088034:
     .size func_02088034, . - func_02088034
     .byte 0x00 ; 02088036
     .byte 0x00 ; 02088037
-    .word 0xfd5ef7ff ; 02088038
-    .word 0xfc70f7ff ; 0208803c
-    .word 0x405b2210 ; 02088040
+; plFloorHandlerTable[33], cell 0x8: as PlFloorJumpLeft, direction 0x10.
+    .global PlFloorJumpDown
+    .type PlFloorJumpDown, @function
+PlFloorJumpDown:
+    bl PlFloorSkipIfAirborne ; 02088038 bl #0x2087af8
+    bl PlFloorSkipIfSwimming ; 0208803c bl #0x2087920
+    mov r2, #0x10 ; 02088040 movs r2, #0x10
+    eor r3, r3 ; 02088042 eors r3, r3
 
     .thumb
     .global func_02088044
@@ -3493,8 +3880,8 @@ func_02088044:
     .byte 0x00 ; 02088047
 
     .thumb
-; plFloorHandlerTable[34], cell 0x9: ledge jump with direction 0x18; also 0x02088018 up, 0x02088028 right, 0x02088038 down,
-; 0x020880b4, 0x020880dc damage floor.
+; plFloorHandlerTable[34], cell 0x9: puts set45 on the cell and jumps left (direction 0x18) as action 15 for 0x37 frames,
+; z velocity 0x34000.
     .global PlFloorJumpLeft
     .type PlFloorJumpLeft, @function
 PlFloorJumpLeft:
@@ -3550,6 +3937,10 @@ PlFloorJumpLeft:
     strh r2, [r1, #0x8] ; 020880b0 strh r2, [r1, #0x8]
 .L_020880b2:
     pop {pc} ; 020880b2 pop {pc}
+; plFloorHandlerTable[42], cell 0x26: hits the cell with hit kind 0xb, then PlFloorDamage.
+    .global PlFloorDamageHitCell
+    .type PlFloorDamageHitCell, @function
+PlFloorDamageHitCell:
     bl PlFloorSkipIfAirborne ; 020880b4 bl PlFloorSkipIfAirborne
     mov r4, #0x8b ; 020880b8 movs r4, #0x8b
     ldrb r4, [r1, r4] ; 020880ba ldrb r4, [r1, r4]
@@ -3568,6 +3959,10 @@ PlFloorJumpLeft:
     mov r3, #0x3 ; 020880d4 movs r3, #0x3
     bl HitCellRelative ; 020880d6 bl HitCellRelative
     pop {r1} ; 020880da pop {r1}
+; plFloorHandlerTable[26], cell 0x5: -2 health, knockback and iframes unless they are still running.
+    .global PlFloorDamage
+    .type PlFloorDamage, @function
+PlFloorDamage:
 .L_020880dc:
     bl PlFloorSkipIfAirborne ; 020880dc bl PlFloorSkipIfAirborne
     mov r2, #0x3d ; 020880e0 movs r2, #0x3d

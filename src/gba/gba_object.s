@@ -118,8 +118,8 @@
     .extern data_021186ac
     .extern plHoleStepTable
     .extern plDeadStepTable
-    .extern plTimedStopStepTable
-    .extern data_021186dc
+    .extern plSlopeExitStepTable
+    .extern plSlopeDashStepTable
     .extern plTelopRangeTable
     .extern data_02118710
     .extern plFrozenStepTable
@@ -2770,11 +2770,10 @@ PlNormal:
     .size PlNormal, . - PlNormal
 
     .thumb
-; objKindMoveFuncs[7]: reads input direction, calls plActionTable[e->action], then front check and draw. The actions:
-; 0 set up, 1 normal, 2 carried (plCarriedStepTable), 3 hole, 4 ledge jump (plLedgeJumpStepTable), 5 push, 6 bonk, 7 boots dash over
-; an edge, 8 item get, 9 small, 10 dead, 11 timed stop, 12 lift a block, 13 frozen, 14 motion, 15 walk without input, 16 pull,
-; 17 fall into water, 18 sink, 19 boat, 20 warp. PlayerData.state requests one (PlCheckNewState). The demo Link (link_actions)
-; numbers its actions differently.
+; objKindMoveFuncs[7]: reads input direction, calls plActionTable[e->action], then front check and draw. The actions: 0 PlInit,
+; 1 PlNormal, 2 PlCarried, 3 PlHole, 4 PlLedgeJump, 5 PlPushBlock, 6 PlBonk, 7 PlSlopeDash, 8 PlGetItem, 9 PlKobito, 10 PlDead,
+; 11 PlSlopeExit, 12 PlLiftBlock, 13 PlFrozen, 14 PlMotion, 15 PlAutoWalk, 16 PlPullBlock, 17 PlDrown, 18 PlSink, 19 PlRideBoat,
+; 20 PlWarpOut. PlayerData.state requests one (PlCheckNewState). The demo Link (link_actions) numbers its actions differently.
     .global _Z6PlMainP9OBJ_WORK_
     .type _Z6PlMainP9OBJ_WORK_, @function
 _Z6PlMainP9OBJ_WORK_:

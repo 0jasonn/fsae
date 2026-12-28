@@ -11,6 +11,8 @@ import re, sys
 from pathlib import Path
 sys.path.insert(0, 'tools')
 import gba_asm
+from capstone import Cs, CS_ARCH_ARM, CS_MODE_THUMB
+gba_asm_thumb = Cs(CS_ARCH_ARM, CS_MODE_THUMB)
 
 GAP_S = 'scratch/gba/gap.s'
 GAP_O = 'scratch/gba/gap.o'
@@ -25,10 +27,13 @@ UNITS = [
     ('gba_misc', 0x0208a054, 0x0208bcd4, 'Remaining GBA-era routines (set53 rows, player and stop-block helpers).'),
 ]
 CURRENT = {}  # address -> name in symbols.txt
+THUMB_LABELS = {}  # the same for kind:label(thumb), without local labels
 for l in Path('config/eur/arm9/symbols.txt').read_text(encoding='utf-8').splitlines():
     m = re.match(r'(\S+) kind:\S+ addr:0x([0-9a-f]+)', l)
     if m:
         CURRENT.setdefault(int(m.group(2), 16), m.group(1))
+        if ' kind:label(thumb) ' in l and not l.startswith('.L_'):
+            THUMB_LABELS.setdefault(int(m.group(2), 16), m.group(1))
 ARM_ROUTINES = [(CURRENT[a], a) for a in (0x020836b8, 0x02084374, 0x02084460)]
 NL = chr(10)
 
@@ -63,6 +68,68 @@ def read_comments(path):
     return found
 
 
+def decode_run(lines, i, names):
+    """Turns the .word/.byte lines from line i on (code that dsd took for data) into instructions, so that the assembler
+    marks the label above them as Thumb. Stops at the first other line; branches need a label in the file, else they stay raw."""
+    raw = re.compile(r'    \.(?:word|byte) 0x[0-9a-f]+ ; ([0-9a-f]{8})$')
+    j = i
+    while raw.match(lines[j]) or re.match(r'\.L_\w+:$', lines[j]):
+        j += 1
+    local = {int(l[3:-1], 16): l for l in lines[i:j] if l.startswith('.L_')}
+    addrs = [int(m.group(1), 16) for m in map(raw.match, lines[i:j]) if m]
+    if not addrs:
+        return
+    a = addrs[0]
+    end = addrs[-1] + (4 if '.word' in lines[j - 1] else 1)
+    code = list(gba_asm_thumb.disasm(gba_asm.rom[a - gba_asm.BASE:end - gba_asm.BASE], a))
+    starts = {ins.address for ins in code}
+    for ins in code:
+        m = re.fullmatch(r'#0x([0-9a-f]+)', ins.op_str)
+        if m and ins.mnemonic not in ('bl', 'blx') and int(m.group(1), 16) in starts:
+            local.setdefault(int(m.group(1), 16), f'.L_{int(m.group(1), 16):08x}:')
+    out = []
+    while a < end:
+        if a in local:
+            out.append(local[a])
+        ins = next(gba_asm_thumb.disasm(gba_asm.rom[a - gba_asm.BASE:end - gba_asm.BASE], a))
+        text = f'{ins.mnemonic} {ins.op_str}'.rstrip()
+        m = re.fullmatch(r'#0x([0-9a-f]+)', ins.op_str)
+        if m:
+            target = int(m.group(1), 16)
+            label = names.get(target) if ins.mnemonic in ('bl', 'blx') else f'.L_{target:08x}'
+            if ins.mnemonic in ('bl', 'blx') and label:
+                code = f'{ins.mnemonic} {label}'
+            elif label and (f'{label}:' in lines or target in local):
+                code = f'{ins.mnemonic} {label}'
+            else:
+                code = ' '.join(f'{x:#04x},' for x in ins.bytes).rstrip(',')
+                code = '.byte ' + code
+        else:
+            code = ' '.join(gba_asm.thumb_line(ins.mnemonic, ins.op_str)).rstrip()
+        out.append(f'    {code} ; {a:08x} {text}')
+        a += ins.size
+    lines[i:j] = out
+
+
+def add_labels(lines, start, end):
+    """Adds the thumb labels of symbols.txt that the saved disassembly does not have: entries of the player tables that
+    lie inside a longer routine. The label goes above the line of its address (and above a local label there)."""
+    have = {l[:-1] for l in lines if re.match(r'[A-Za-z_]\w*:$', l)}
+    for addr, name in sorted(THUMB_LABELS.items()):
+        if not start <= addr < end or name in have:
+            continue
+        i = next(k for k, l in enumerate(lines) if re.search(rf'; {addr:08x}\b', l) and not l.startswith(';'))
+        while re.match(r'\.L_\w+:$|gba_L_\w+:$', lines[i - 1]):
+            i -= 1
+        lines[i:i] = [f'    .global {name}', f'    .type {name}, @function', f'{name}:']
+        decode_run(lines, i + 3, CURRENT)
+    calls = {m.group(1) for m in (re.match(r'    blx? ([A-Za-z_]\w*) ;', l) for l in lines) if m}
+    known = {l.split()[1] for l in lines if l.startswith(('    .extern ', '    .global '))}
+    last = max(k for k, l in enumerate(lines) if l.startswith('    .extern '))
+    lines[last + 1:last + 1] = [f'    .extern {n}' for n in sorted(calls - known)]
+    return lines
+
+
 for name, s, e, desc in UNITS:
     out = Path(f'src/gba/{name}.s')
     comments = read_comments(out)
@@ -84,6 +151,7 @@ for name, s, e, desc in UNITS:
     lines[i:i] = [f'    .extern gba_L_{t:08x}' for t in sorted(used)] + [f'    .global gba_L_{t:08x}' for t in sorted(defined)]
     lines[0] = f'; {desc}'
     lines.insert(1, '; Hand-written GBA-era code (Thumb, a few ARM routines), assembled with mwasmarm.')
+    add_labels(lines, s, e)
     for label, block in comments.items():
         if f'    .global {label}' in lines:
             i = lines.index(f'    .global {label}')

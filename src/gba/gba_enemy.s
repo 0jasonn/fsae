@@ -125,8 +125,8 @@
     .extern data_021186ac
     .extern plHoleStepTable
     .extern plDeadStepTable
-    .extern plTimedStopStepTable
-    .extern data_021186dc
+    .extern plSlopeExitStepTable
+    .extern plSlopeDashStepTable
     .extern plTelopRangeTable
     .extern data_02118710
     .extern plFrozenStepTable

@@ -129,8 +129,8 @@
     .extern data_021186ac
     .extern plHoleStepTable
     .extern plDeadStepTable
-    .extern plTimedStopStepTable
-    .extern data_021186dc
+    .extern plSlopeExitStepTable
+    .extern plSlopeDashStepTable
     .extern plTelopRangeTable
     .extern data_02118710
     .extern plFrozenStepTable
@@ -3621,8 +3621,7 @@ func_0208b792:
     .size func_0208b792, . - func_0208b792
 
     .thumb
-; plBonkStepTable[2], last step of player action 6 (dash into a wall, set by the boots code): waits, clears
-; jumpStatus and returns to normal. Also 0x0208bb9c start, 0x0208bc24 flying back.
+; plBonkStepTable[2], last step of player action 6: waits, clears jumpStatus and returns to normal.
     .global PlBonk_End
     .type PlBonk_End, @function
 PlBonk_End:
@@ -3933,12 +3932,20 @@ PlJumpMain:
     ldr r2, [r3, r2] ; 0208b9fe ldr r2, [r3, r2]
     bx r2 ; 0208ba00 bx r2
     lsl r0, r0, #0 ; 0208ba02 movs r0, r0
+; Action 4: dispatches through plLedgeJumpStepTable.
+    .global PlLedgeJump
+    .type PlLedgeJump, @function
+PlLedgeJump:
     ldrb r2, [r0, #0x15] ; 0208ba04 ldrb r2, [r0, #0x15]
     lsl r2, r2, #0x2 ; 0208ba06 lsls r2, r2, #0x2
     ldr r3, [pc, #0x29c] ; 0208ba08 ldr r3, [pc, #0x29c]
     ldr r2, [r3, r2] ; 0208ba0a ldr r2, [r3, r2]
     bx r2 ; 0208ba0c bx r2
     lsl r0, r0, #0 ; 0208ba0e movs r0, r0
+; Motion 0x10, jump sound; the height comes from the distance to the first free cell ahead.
+    .global PlLedgeJump_Init
+    .type PlLedgeJump_Init, @function
+PlLedgeJump_Init:
     push {lr} ; 0208ba10 push {lr}
     bl PlNextSubAction ; 0208ba12 bl PlNextSubAction
     bl PlGetWork ; 0208ba16 bl PlGetWork
@@ -4010,6 +4017,10 @@ PlJumpMain:
     ldr r2, [pc, #0x218] ; 0208baa2 ldr r2, [pc, #0x218]
     str r2, [r0, #0xc] ; 0208baa4 str r2, [r0, #0xc]
     pop {pc} ; 0208baa6 pop {pc}
+; Flies over the ledge; on landing hits the cell (kind 7), another colour panel makes the player fall.
+    .global PlLedgeJump_Fly
+    .type PlLedgeJump_Fly, @function
+PlLedgeJump_Fly:
     push {lr} ; 0208baa8 push {lr}
     bl PlGetWork ; 0208baaa bl PlGetWork
     ldrb r3, [r1, #0x1b] ; 0208baae ldrb r3, [r1, #0x1b]
@@ -4091,6 +4102,10 @@ PlJumpMain:
 .L_0208bb54:
     pop {pc} ; 0208bb54 pop {pc}
     lsl r0, r0, #0 ; 0208bb56 movs r0, r0
+; After 6 frames normal, or back to the small form.
+    .global PlLedgeJump_Land
+    .type PlLedgeJump_Land, @function
+PlLedgeJump_Land:
     push {lr} ; 0208bb58 push {lr}
     ldrb r2, [r0, #0x17] ; 0208bb5a ldrb r2, [r0, #0x17]
     sub r2, #0x1 ; 0208bb5c subs r2, r2, #0x1
@@ -4118,6 +4133,10 @@ PlJumpMain:
 .L_0208bb88:
     pop {pc} ; 0208bb88 pop {pc}
     lsl r0, r0, #0 ; 0208bb8a movs r0, r0
+; Action 6: dash into a wall; dispatches through plBonkStepTable.
+    .global PlBonk
+    .type PlBonk, @function
+PlBonk:
     push {lr} ; 0208bb8c push {lr}
     bl PlGetWork ; 0208bb8e bl PlGetWork
     ldrb r2, [r0, #0x15] ; 0208bb92 ldrb r2, [r0, #0x15]
@@ -4125,6 +4144,10 @@ PlJumpMain:
     ldr r3, [pc, #0x12c] ; 0208bb96 ldr r3, [pc, #0x12c]
     ldr r2, [r3, r2] ; 0208bb98 ldr r2, [r3, r2]
     bx r2 ; 0208bb9a bx r2
+; Turns the direction round, z velocity 0x20000, hits three cells ahead (kind 0xa), shakes the screen.
+    .global PlBonk_Init
+    .type PlBonk_Init, @function
+PlBonk_Init:
     mov r3, #0x3c ; 0208bb9c movs r3, #0x3c
     ldrb r2, [r0, r3] ; 0208bb9e ldrb r2, [r0, r3]
     mov r4, #0x7f ; 0208bba0 movs r4, #0x7f
@@ -4188,6 +4211,10 @@ PlJumpMain:
     bl PlCancelItemsCore ; 0208bc1a bl PlCancelItemsCore
     bl PlStopSlide ; 0208bc1e bl PlStopSlide
     pop {pc} ; 0208bc22 pop {pc}
+; Flies back until it lands, then step 2 (PlBonk_End).
+    .global PlBonk_Fly
+    .type PlBonk_Fly, @function
+PlBonk_Fly:
     bl UpdateProjectileLayer ; 0208bc24 bl UpdateProjectileLayer
     ldrb r1, [r0, #0x1b] ; 0208bc28 ldrb r1, [r0, #0x1b]
     bl _Z22UpdateAnimationLoadGfxP9OBJ_WORK_h ; 0208bc2a bl _Z22UpdateAnimationLoadGfxP9OBJ_WORK_h
