@@ -4,6 +4,7 @@
 ; mwasmarm encodes differently from the ROM are kept as .short/.word with the instruction in the comment.
 
     .text
+    .extern randomWeightLists
     .extern PlAutoWalk
     .extern PlBonk
     .extern PlCarried
@@ -166,7 +167,7 @@
     .extern plAnimTable
     .extern set00_animTable
     .extern set0f_animTable
-    .global gba_L_02085bc4
+    .global func_02085bc4
     .global gba_L_02085bc8
     .extern gba_L_02084570
     .global gba_L_02085a98
@@ -398,18 +399,10 @@
     .extern GetActTileAtEntityR1
     .extern GetCollisionDataRelativeR1
     .extern GetCollisionDataR1
-    .extern func_020840b0
-    .extern func_020840bc
-    .extern func_020840c0
     .extern RemoveCheckSlot
-    .extern func_02084264
-    .extern func_02084368
     .extern CheckHitPairs
-    .extern func_02084910
     .extern CheckEnemyLifeTime
-    .extern func_02084b54
     .extern MarkCellBlocked
-    .extern func_0208528c
     .extern GetObjNextFunction
     .extern SetSortPriority
     .extern KnockbackStepFlying
@@ -422,23 +415,18 @@
     .extern EnqueueSFXKeepEntity
     .extern PlGetReviveCostCore
     .extern PlStartDead
-    .extern func_020870c8
-    .extern func_020874e0
     .extern PlRideBoat_SetMotion
     .extern PlFloorSkipIfPulled
     .extern PlFloorSkipIfSwimming
     .extern PlFloorSaveCell
     .extern PlDriftToCellCenter
     .extern PlFloorSkipIfAirborne
-    .extern func_02087f98
     .extern PlItemDispatch
     .extern PlIsPushingBlock
     .extern PlStartLift
-    .extern func_02088e90
     .extern PlTryStartLiftItem
     .extern PlTryStartItem
     .extern PlTryStartHeldItem
-    .extern func_02089084
     .extern PlUpdateItems
     .extern PlCanCreateItemObj
     .extern PlEndItem
@@ -488,7 +476,6 @@
     .extern HitCellRelative
     .extern HitCellAtEntity
     .extern HitCell
-    .extern func_0208a3c8
     .extern PlSetDirFromInput
     .extern PlCheckLandingCell
     .extern PlGetWork
@@ -498,7 +485,6 @@
     .extern PlCheckDeath
     .extern PlStopSlide
     .extern PlIceMove
-    .extern func_0208a724
     .extern PlSlowSlide
     .extern PlAddSlide
     .extern PlSetSlideFromInput
@@ -510,8 +496,6 @@
     .extern PlCheckUnsafeFloor
     .extern PlCheckOtherColorPanel
     .extern CheckLayerTransition
-    .extern func_0208af08
-    .extern func_0208b720
     .extern PlJumpMain
     .extern gameState
     .extern localPlayerIndex
@@ -522,15 +506,6 @@
     .extern trigTable
 
     .thumb
-    .global func_020856c0
-    .type func_020856c0, @function
-func_020856c0:
-    stmia r5!, {r2, r3, r4, r5, r7} ; 020856c0 stm r5!, {r2, r3, r4, r5, r7}
-    lsl r2, r2, #0x8 ; 020856c2 lsls r2, r2, #0x8
-    stmia r7!, {r3, r6, r7} ; 020856c4 stm r7!, {r3, r6, r7}
-    lsl r2, r2, #0x8 ; 020856c6 lsls r2, r2, #0x8
-    strh r4, [r0, #0x10] ; 020856c8 strh r4, [r0, #0x10]
-    lsl r1, r2, #0x8 ; 020856ca lsls r1, r2, #0x8
     .global _Z13UpdateGravityP9OBJ_WORK_i
     .type _Z13UpdateGravityP9OBJ_WORK_i, @function
 _Z13UpdateGravityP9OBJ_WORK_i:
@@ -552,7 +527,7 @@ _Z13UpdateGravityP9OBJ_WORK_i:
     str r1, [r0, #0x28] ; 020856e8 str r1, [r0, #0x28]
     add r0, r1, #0x0 ; 020856ea adds r0, r1, #0x0
     pop {pc} ; 020856ec pop {pc}
-    .size func_020856c0, . - func_020856c0
+    .size _Z13UpdateGravityP9OBJ_WORK_i, . - _Z13UpdateGravityP9OBJ_WORK_i
     .byte 0x00 ; 020856ee
     .byte 0x00 ; 020856ef
 
@@ -1262,7 +1237,7 @@ GetCellKindAhead:
     push {lr} ; 02085b4e push {lr}
     pop {pc} ; 02085b50 pop {pc}
     lsl r0, r0, #0 ; 02085b52 movs r0, r0
-    ldr r2, func_02085bc0 ; 02085b54 ldr r2, func_02085bc0
+    ldr r2, .L_02085bc0 ; 02085b54 ldr r2, .L_02085bc0
     ldrb r1, [r1, r2] ; 02085b56 ldrb r1, [r1, r2]
     push {lr} ; 02085b58 push {lr}
     pop {pc} ; 02085b5a pop {pc}
@@ -1297,14 +1272,12 @@ GetCellKindAhead:
     .word 0x00001fff ; 02085bb4
     .word layerCellMaps ; 02085bb8
     .word 0x00004000 ; 02085bbc
+.L_02085bc0:
+    .word data_0211855c ; 02085bc0
 
     .thumb
-    .global func_02085bc0
-    .type func_02085bc0, @function
-func_02085bc0:
-    strh r4, [r3, #0x2a] ; 02085bc0 strh r4, [r3, #0x2a]
-    lsl r1, r2, #0x8 ; 02085bc2 lsls r1, r2, #0x8
-gba_L_02085bc4:
+    .type func_02085bc4, @function
+func_02085bc4:
     mov r1, #0xb ; 02085bc4 movs r1, #0xb
     b .L_02085bce ; 02085bc6 b .L_02085bce
 gba_L_02085bc8:
@@ -1356,7 +1329,7 @@ gba_L_02085bcc:
     add r0, r4, #0x0 ; 02085c1e adds r0, r4, #0x0
     blx PutObjWork ; 02085c20 blx PutObjWork
     pop {r4, pc} ; 02085c24 pop {r4, pc}
-    .size func_02085bc0, . - func_02085bc0
+    .size func_02085bc4, . - func_02085bc4
     .byte 0x00 ; 02085c26
     .byte 0x00 ; 02085c27
 
@@ -2419,14 +2392,9 @@ PushOutPlayersStrict:
     .word 0x80000000 ; 02086368
     .word 0x00000106 ; 0208636c
     .word 0x00000280 ; 02086370
-    .byte 0xf4 ; 02086374
-    .byte 0x85 ; 02086375
+    .word playerEntityPtrs ; 02086374
 
     .thumb
-    .global func_02086376
-    .type func_02086376, @function
-func_02086376:
-    lsl r1, r2, #0x8 ; 02086376 lsls r1, r2, #0x8
 ; r1 bit0 picks walk (PlSetWalkMotion) or stand (PlSetStandMotion) motion, bit1 then moves by PlWalkMove; bl from the
 ; normal state at 0x020866ec.
     .global PlWalkWithMotion
@@ -2449,7 +2417,7 @@ PlWalkWithMotion:
     pop {r1} ; 02086396 pop {r1}
 .L_02086398:
     pop {pc} ; 02086398 pop {pc}
-    .size func_02086376, . - func_02086376
+    .size PlWalkWithMotion, . - PlWalkWithMotion
     .byte 0x00 ; 0208639a
     .byte 0x00 ; 0208639b
 
@@ -3292,7 +3260,7 @@ playerEntityPtrs:
     .type tileHazardFuncs, @object
 tileHazardFuncs:
     .word gba_L_02085bcc
-    .word gba_L_02085bc4
+    .word func_02085bc4
     .word gba_L_02085bc8
     .size tileHazardFuncs, . - tileHazardFuncs
 ; CalculateDirectionTo: direction by octant and ratio

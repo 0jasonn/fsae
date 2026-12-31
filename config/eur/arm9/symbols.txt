@@ -3470,8 +3470,7 @@ DrawEntityGroundFx kind:label(thumb) addr:0x020835bc
 SetCollisionData kind:function(thumb,size=0x34) addr:0x0208365c
 _Z12SetTileIndexltt kind:label(thumb) addr:0x0208366c
 _Z12GetTileIndextt kind:label(thumb) addr:0x0208367c
-func_02083692 kind:function(thumb,size=0x26) addr:0x02083692
-_Z11SetCellKindmtm kind:label(thumb) addr:0x02083694
+_Z11SetCellKindmtm kind:function(thumb,size=0x24) addr:0x02083694
 CopyBgScreenWindow kind:function(arm,size=0x2d0) addr:0x020836b8
 Boomerang kind:function(thumb,size=0x58) addr:0x02083988
 boomerang_init kind:function(thumb,size=0x130) addr:0x020839e0
@@ -3507,9 +3506,7 @@ GetCellKindForTileIndex kind:label(thumb) addr:0x02083e68
 _Z16CheckEntityTouchP9OBJ_WORK_S0_ kind:function(thumb,size=0x86) addr:0x02083ed8
 yukaSetPlayerSide kind:function(thumb,size=0x56) addr:0x02083f60
 CheckHits kind:function(thumb,size=0xf8) addr:0x02083fb8
-func_020840b0 kind:function(thumb,size=0xa) addr:0x020840b0
-func_020840bc kind:function(thumb,size=0x2) addr:0x020840bc
-func_020840c0 kind:function(thumb,size=0x8) addr:0x020840c0
+func_020840c4 kind:function(thumb,size=0x4) addr:0x020840c4
 GetHitDeltaPosToCenter kind:function(thumb,size=0x1c) addr:0x020840c8
 GetHitDeltaCenterToPos kind:function(thumb,size=0x1c) addr:0x020840e4
 GetHitDeltaPosToPos kind:function(thumb,size=0x10) addr:0x02084100
@@ -3518,10 +3515,8 @@ _Z12AddCheckSlotP9OBJ_WORK_ kind:label(thumb) addr:0x02084180
 RemoveCheckSlot kind:label(thumb) addr:0x020841b0
 CheckSmallPlayersOnFloor kind:label(thumb) addr:0x02084200
 CheckPlayersOnFloor kind:label(thumb) addr:0x02084228
-func_02084264 kind:function(thumb,size=0x2) addr:0x02084264
-func_02084272 kind:function(thumb,size=0xf6) addr:0x02084272
+func_0208427c kind:function(thumb,size=0xec) addr:0x0208427c
 AddCheckSlotFirst kind:label(thumb) addr:0x02084320
-func_02084368 kind:function(thumb,size=0x2) addr:0x02084368
 CheckHitPairs kind:function(arm,size=0xec) addr:0x02084374
 _Z17RegistCheckTargetv kind:function(arm,size=0xfc) addr:0x02084460
 _Z6Randomv kind:function(thumb,size=0x12c) addr:0x0208455c
@@ -3539,7 +3534,7 @@ _Z16ProcessMovement2P9OBJ_WORK_ kind:label(thumb) addr:0x020847c8
 _Z23ProcessMovement2ReflectP9OBJ_WORK_ kind:label(thumb) addr:0x020847dc
 _Z23ProcessMovement1ReflectP9OBJ_WORK_ kind:label(thumb) addr:0x020847f8
 ProcessMovement4 kind:label(thumb) addr:0x02084828
-func_02084910 kind:function(thumb,size=0x44) addr:0x02084910
+func_02084914 kind:function(thumb,size=0x40,unknown) addr:0x02084914
 func_02084962 kind:function(thumb,size=0x12) addr:0x02084962
 func_0208497e kind:function(thumb,size=0xe) addr:0x0208497e
 func_02084998 kind:function(thumb,size=0x14) addr:0x02084998
@@ -3554,10 +3549,10 @@ _Z14RunEnemyHazardP9OBJ_WORK_i kind:function(thumb,size=0x9c) addr:0x02084ab8
 _Z21CheckTargetInShotLineP9OBJ_WORK_iS0_ kind:label(thumb) addr:0x02084ac0
 _Z17CheckPlayerInLineP9OBJ_WORK_i kind:label(thumb) addr:0x02084ac8
 _Z17CheckTargetInLineP9OBJ_WORK_iS0_ kind:label(thumb) addr:0x02084ae8
-func_02084b54 kind:function(thumb,size=0x84) addr:0x02084b54
+func_02084b6c kind:function(thumb,size=0x6c) addr:0x02084b6c
 CheckLineRight kind:function(thumb,size=0x68) addr:0x02084bd8
 CheckLineDown kind:function(thumb,size=0x204) addr:0x02084c40
-func_02084e46 kind:function(thumb,size=0x13a) addr:0x02084e46
+func_02084e48 kind:function(thumb,size=0x138) addr:0x02084e48
 MarkCellBlocked kind:label(thumb) addr:0x02084ee4
 _Z20GetFramePlayerEntityv kind:label(thumb) addr:0x02084f18
 CanHitCell kind:label(thumb) addr:0x02084f2c
@@ -3565,9 +3560,8 @@ _Z15GenericConfusedP9OBJ_WORK_ kind:label(thumb) addr:0x02084f54
 _Z17FindTargetInRangeP9OBJ_WORK_ii kind:function(thumb,size=0x8c) addr:0x02084f98
 _Z20GetDirectionToEntityP9OBJ_WORK_S0_ kind:label(thumb) addr:0x02084fd0
 _Z16InitObjFromEntryP9OBJ_WORK_PKth kind:function(thumb,size=0xa8) addr:0x02085024
-func_020850ce kind:function(thumb,size=0x1b2) addr:0x020850ce
-func_0208528c kind:function(thumb,size=0x4a) addr:0x0208528c
-GetObjNextFunction kind:label(thumb) addr:0x02085294
+func_020850d0 kind:function(thumb,size=0x1b0) addr:0x020850d0
+GetObjNextFunction kind:function(thumb,size=0x42) addr:0x02085294
 SetSortPriority kind:function(thumb,size=0x14) addr:0x020852d8
 _Z16LinearMoveUpdateP9OBJ_WORK_ kind:function(thumb,size=0xc) addr:0x020852ec
 _Z19LinearMoveDirectionP9OBJ_WORK_lh kind:function(thumb,size=0x0,unknown) addr:0x020852f8
@@ -3583,8 +3577,7 @@ UpdateIframes kind:label(thumb) addr:0x020855bc
 _Z20GetRandomPlayerIndexv kind:label(thumb) addr:0x02085608
 _Z22GetWeightedRandomIndexm kind:label(thumb) addr:0x02085620
 EnqueueSFXKeepEntity kind:label(thumb) addr:0x02085648
-func_020856c0 kind:function(thumb,size=0x2e) addr:0x020856c0
-_Z13UpdateGravityP9OBJ_WORK_i kind:label(thumb) addr:0x020856cc
+_Z13UpdateGravityP9OBJ_WORK_i kind:function(thumb,size=0x22) addr:0x020856cc
 TestHitboxOverlapFacing kind:function(thumb,size=0xe) addr:0x020856f0
 TestHitboxOverlap kind:function(thumb,size=0x64) addr:0x02085700
 CheckOverlapFacing kind:function(thumb,size=0x10) addr:0x02085764
@@ -3608,7 +3601,7 @@ CheckEntityOverlap kind:label(thumb) addr:0x02085a88
 TestEntityOverlap kind:label(thumb) addr:0x02085a9c
 GetEntityCellAndFacing kind:label(thumb) addr:0x02085adc
 GetCellKindAhead kind:label(thumb) addr:0x02085b00
-func_02085bc0 kind:function(thumb,size=0x66) addr:0x02085bc0
+func_02085bc4 kind:function(thumb,size=0x62) addr:0x02085bc4
 GetTileHazardType kind:function(thumb,size=0xa4) addr:0x02085c28
 _Z16HandleTileHazardP9OBJ_WORK_ kind:function(thumb,size=0x2c) addr:0x02085ccc
 _Z15AllocAffineSlotP9OBJ_WORK_ kind:function(thumb,size=0x31c) addr:0x02085cf8
@@ -3629,8 +3622,7 @@ UpdateProjectileLayer kind:label(thumb) addr:0x02086168
 _Z19TurnDirectionTowardP9OBJ_WORK_i kind:label(thumb) addr:0x02086200
 _Z14CalculateAngless kind:label(thumb) addr:0x02086220
 PushOutPlayersStrict kind:label(thumb) addr:0x020862a8
-func_02086376 kind:function(thumb,size=0x24) addr:0x02086376
-PlWalkWithMotion kind:label(thumb) addr:0x02086378
+PlWalkWithMotion kind:function(thumb,size=0x22) addr:0x02086378
 PlNormal kind:function(thumb,size=0x3a4) addr:0x0208639c
 _Z6PlMainP9OBJ_WORK_ kind:function(thumb,size=0x8c) addr:0x02086740
 PlGetReviveCost kind:function(thumb,size=0xa) addr:0x020867cc
@@ -3672,8 +3664,7 @@ PlSink kind:label(thumb) addr:0x02086f70
 PlSink_Init kind:label(thumb) addr:0x02086f7c
 PlSink_Spin kind:label(thumb) addr:0x02086fb4
 PlSink_Submerge kind:label(thumb) addr:0x02087034
-func_020870c8 kind:function(thumb,size=0x64) addr:0x020870c8
-PlInit kind:label(thumb) addr:0x020870cc
+PlInit kind:function(thumb,size=0x60) addr:0x020870cc
 PlGetItem kind:function(thumb,size=0x10) addr:0x0208712c
 PlGetItem_Init kind:label(thumb) addr:0x0208713c
 func_0208717c kind:function(thumb,size=0x6) addr:0x0208717c
@@ -3685,8 +3676,7 @@ PlKobito_Init kind:label(thumb) addr:0x02087230
 PlKobito_Grow kind:label(thumb) addr:0x0208726c
 PlKobito_Shrink kind:label(thumb) addr:0x020872b0
 PlKobito_Move kind:label(thumb) addr:0x02087334
-func_020874e0 kind:function(thumb,size=0x170) addr:0x020874e0
-PlCarried kind:label(thumb) addr:0x020874e4
+PlCarried kind:function(thumb,size=0x16c) addr:0x020874e4
 PlCarried_Init kind:label(thumb) addr:0x02087508
 PlCarried_Held kind:label(thumb) addr:0x02087534
 PlCarried_Thrown kind:label(thumb) addr:0x020875e4
@@ -3695,8 +3685,7 @@ PlPullBlock kind:label(thumb) addr:0x02087638
 PlPullBlock_Init kind:label(thumb) addr:0x02087664
 PlPullBlock_Walk kind:function(thumb,size=0x50) addr:0x02087698
 PlPushBlock kind:label(thumb) addr:0x020876c8
-func_020876ea kind:function(thumb,size=0xde) addr:0x020876ea
-PlPushBlock_Init kind:label(thumb) addr:0x020876ec
+PlPushBlock_Init kind:function(thumb,size=0xdc) addr:0x020876ec
 PlPushBlock_Walk kind:label(thumb) addr:0x020876f8
 PlPushBlock_End kind:label(thumb) addr:0x02087730
 PlLiftBlock kind:label(thumb) addr:0x02087744
@@ -3745,8 +3734,7 @@ PlFloorFastCurrentUp kind:label(thumb) addr:0x02087ef4
 PlFloorFastCurrentDown kind:label(thumb) addr:0x02087f00
 PlFloorIroyuka kind:label(thumb) addr:0x02087f0c
 PlFloorShallowWater kind:label(thumb) addr:0x02087f20
-func_02087f98 kind:function(thumb,size=0x2a) addr:0x02087f98
-PlFloorFallInWater kind:label(thumb) addr:0x02087fa0
+PlFloorFallInWater kind:function(thumb,size=0x22) addr:0x02087fa0
 PlFloorSink kind:function(thumb,size=0x38) addr:0x02087fc4
 PlFloorJumpRandom kind:label(thumb) addr:0x02087ffc
 PlFloorJumpUp kind:label(thumb) addr:0x02088018
@@ -3761,7 +3749,7 @@ PlFloorDamageHitCell kind:label(thumb) addr:0x020880b4
 PlFloorDamage kind:label(thumb) addr:0x020880dc
 func_0208815a kind:function(thumb,size=0x3ea) addr:0x0208815a
 PlItemDispatch kind:label(thumb) addr:0x02088530
-func_02088566 kind:function(thumb,size=0x16) addr:0x02088566
+func_02088574 kind:function(thumb,size=0x8) addr:0x02088574
 func_0208857c kind:function(thumb,size=0x4) addr:0x0208857c
 func_020885a0 kind:function(thumb,size=0x2) addr:0x020885a0
 func_020885a8 kind:function(thumb,size=0xa) addr:0x020885a8
@@ -3776,14 +3764,13 @@ PlStartLift kind:function(thumb,size=0x260) addr:0x0208883c
 .L_02088846 kind:label(thumb) addr:0x02088846 local
 PlMagnetGlove_Init kind:function(thumb,size=0x30) addr:0x02088ac4
 PlMagnetGlove_Main kind:function(thumb,size=0x388) addr:0x02088af4
-func_02088e90 kind:function(thumb,size=0x6c) addr:0x02088e90
+func_02088ea8 kind:function(thumb,size=0x54) addr:0x02088ea8
 func_02088f0e kind:function(thumb,size=0xa) addr:0x02088f0e
 PlFindItemSlot12 kind:function(thumb,size=0x120) addr:0x02088f60
 PlTryStartLiftItem kind:label(thumb) addr:0x02088fec
 PlTryStartItem kind:label(thumb) addr:0x0208900c
 PlTryStartHeldItem kind:label(thumb) addr:0x02089030
-func_02089084 kind:function(thumb,size=0x118) addr:0x02089084
-PlUpdateItems kind:label(thumb) addr:0x0208908c
+PlUpdateItems kind:function(thumb,size=0x110) addr:0x0208908c
 _Z13PlCancelItemsP9OBJ_WORK_ kind:function(thumb,size=0x14) addr:0x0208919c
 PlCanCreateItemObj kind:function(thumb,size=0x38) addr:0x020891b0
 PlEndItem kind:function(thumb,size=0x0,unknown) addr:0x020891e8
@@ -3851,17 +3838,15 @@ PlSetWallFlagsCore kind:label(thumb) addr:0x0208a08c
 HitCellRelative kind:label(thumb) addr:0x0208a224
 HitCellAtEntity kind:label(thumb) addr:0x0208a238
 HitCell kind:label(thumb) addr:0x0208a240
-func_0208a3c8 kind:function(thumb,size=0x24) addr:0x0208a3c8
-PlSetDirFromInput kind:label(thumb) addr:0x0208a3d0
+PlSetDirFromInput kind:function(thumb,size=0x1c) addr:0x0208a3d0
 PlCheckLandingCell kind:function(thumb,size=0x3e) addr:0x0208a3ec
 PlGetWork kind:function(thumb,size=0x10) addr:0x0208a42c
 PlGetWorkByNo kind:label(thumb) addr:0x0208a42e
 PlSetWalkMotion kind:function(thumb,size=0xb0) addr:0x0208a43c
-PlCheckInteract kind:function(thumb,size=0x230) addr:0x0208a4ec
+PlCheckInteract kind:function(thumb,size=0x3fc) addr:0x0208a4ec
 PlCheckDeath kind:label(thumb) addr:0x0208a5e4
 PlStopSlide kind:label(thumb) addr:0x0208a68c
 PlIceMove kind:label(thumb) addr:0x0208a6a0
-func_0208a724 kind:function(thumb,size=0x1c4) addr:0x0208a724
 PlSlowSlide kind:label(thumb) addr:0x0208a794
 PlAddSlide kind:label(thumb) addr:0x0208a7b4
 PlSetSlideFromInput kind:label(thumb) addr:0x0208a7f8
@@ -3882,8 +3867,7 @@ ScrollBg3 kind:label(thumb) addr:0x0208ae14
 _Z21ResolveCollisionLayerP9OBJ_WORK_ kind:label(thumb) addr:0x0208ae30
 _Z29UpdateSpriteForCollisionLayerP9OBJ_WORK_ kind:label(thumb) addr:0x0208ae78
 CheckLayerTransition kind:label(thumb) addr:0x0208aea0
-func_0208af08 kind:function(thumb,size=0x10) addr:0x0208af08
-UpdateCollisionLayer kind:label(thumb) addr:0x0208af0c
+UpdateCollisionLayer kind:function(thumb,size=0xc) addr:0x0208af0c
 GetLayer2ScreenEntry kind:function(thumb,size=0x10) addr:0x0208af18
 Set00 kind:function(thumb,size=0x90) addr:0x0208af28
 set00_init kind:function(thumb,size=0x3f0) addr:0x0208afb8
@@ -3893,7 +3877,7 @@ _Z16tamaMove2ReflectP9OBJ_WORK_ kind:label(thumb) addr:0x0208b628
 tamaMove2 kind:label(thumb) addr:0x0208b644
 tamaMoveFree kind:label(thumb) addr:0x0208b658
 tamaMove3 kind:label(thumb) addr:0x0208b668
-func_0208b720 kind:function(thumb,size=0x44) addr:0x0208b720
+func_0208b724 kind:function(thumb,size=0x40,unknown) addr:0x0208b724
 func_0208b76e kind:function(thumb,size=0x16) addr:0x0208b76e
 tamaCellNone kind:function(thumb,size=0x4) addr:0x0208b784
 func_0208b792 kind:function(thumb,size=0x3a) addr:0x0208b792
@@ -5912,6 +5896,8 @@ boots_cellCheckOffsets kind:data(any) addr:0x020ce51c
 boots_actions kind:data(any) addr:0x020ce524
 boots_hitboxRects kind:data(any) addr:0x020ce52c
 tartnutGuardSides kind:data(any) addr:0x020ce53c
+hitHandlerTable kind:data(any) addr:0x020ce540
+hitHandlerIndex kind:data(any) addr:0x020ce5d4
 rupeeBonusBlinkAttrs kind:data(any) addr:0x020cf810
 itemPaletteNos kind:data(any) addr:0x020cf81c
 kakeraFillPieces kind:data(any) addr:0x020cf82d
@@ -12355,6 +12341,7 @@ plKobitoStepTable kind:data(any) addr:0x02118774
 plCarriedStepTable kind:data(any) addr:0x02118788
 plLiftBlockStepTable kind:data(any) addr:0x02118798
 plPullBlockStepTable kind:data(any) addr:0x021187a8
+plPushBlockStepTable kind:data(any) addr:0x021187b0
 hitCellKinds kind:data(any) addr:0x021187bc
 hitCellTable kind:data(any) addr:0x02118930
 plItemFuncs kind:data(any) addr:0x02118a28
@@ -12366,6 +12353,7 @@ data_02118ab8 kind:data(any) addr:0x02118ab8
 plAwayKeys kind:data(any) addr:0x02118acc
 plPushProbeOffsets kind:data(any) addr:0x02118ad0
 plMagnetGloveStepTable kind:data(any) addr:0x02118af0
+data_02118af8 kind:data(any) addr:0x02118af8
 plMagnetGloveMainTable kind:data(any) addr:0x02118b04
 plMagnetPlayerReach kind:data(any) addr:0x02118b10
 plSideKeys kind:data(any) addr:0x02118b18

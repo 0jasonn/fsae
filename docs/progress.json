@@ -4,8 +4,8 @@
   "bytes": 755000
  },
  "assembly": {
-  "functions": 206,
-  "bytes": 32836
+  "functions": 201,
+  "bytes": 32674
  },
  "library": {
   "functions": 1,
@@ -16,11 +16,11 @@
   "bytes": 13708
  },
  "game": {
-  "functions": 5453,
-  "bytes": 801544
+  "functions": 5448,
+  "bytes": 801382
  },
  "total": {
-  "functions": 5454,
-  "bytes": 801828
+  "functions": 5449,
+  "bytes": 801666
  }
 }

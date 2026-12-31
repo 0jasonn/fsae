@@ -4,6 +4,9 @@
 ; mwasmarm encodes differently from the ROM are kept as .short/.word with the instruction in the comment.
 
     .text
+    .extern checkSlots
+    .extern hitHandlerIndex
+    .extern hitHandlerTable
     .extern data_02158fa4
     .extern data_0215bfa4
     .extern data_0215dfa4
@@ -248,11 +251,8 @@
     .extern CopyBgScreenWindow
     .extern boomerang_wait
     .extern CheckHitPairs
-    .extern func_02084910
     .extern CheckEnemyLifeTime
-    .extern func_02084b54
     .extern MarkCellBlocked
-    .extern func_0208528c
     .extern GetObjNextFunction
     .extern SetSortPriority
     .extern KnockbackStepFlying
@@ -263,7 +263,6 @@
     .extern LinearMoveStep
     .extern UpdateIframes
     .extern EnqueueSFXKeepEntity
-    .extern func_020856c0
     .extern TestHitboxOverlapFacing
     .extern TestHitboxOverlap
     .extern TestOverlapFacing
@@ -275,30 +274,24 @@
     .extern TestEntityOverlap
     .extern GetEntityCellAndFacing
     .extern GetCellKindAhead
-    .extern func_02085bc0
     .extern GetTileHazardType
     .extern UpdateWallFlagsFlying
     .extern UpdateProjectileLayer
     .extern PlWalkWithMotion
     .extern PlGetReviveCostCore
     .extern PlStartDead
-    .extern func_020870c8
-    .extern func_020874e0
     .extern PlRideBoat_SetMotion
     .extern PlFloorSkipIfPulled
     .extern PlFloorSkipIfSwimming
     .extern PlFloorSaveCell
     .extern PlDriftToCellCenter
     .extern PlFloorSkipIfAirborne
-    .extern func_02087f98
     .extern PlItemDispatch
     .extern PlIsPushingBlock
     .extern PlStartLift
-    .extern func_02088e90
     .extern PlTryStartLiftItem
     .extern PlTryStartItem
     .extern PlTryStartHeldItem
-    .extern func_02089084
     .extern PlUpdateItems
     .extern PlCanCreateItemObj
     .extern PlEndItem
@@ -348,7 +341,6 @@
     .extern HitCellRelative
     .extern HitCellAtEntity
     .extern HitCell
-    .extern func_0208a3c8
     .extern PlSetDirFromInput
     .extern PlCheckLandingCell
     .extern PlGetWork
@@ -358,7 +350,6 @@
     .extern PlCheckDeath
     .extern PlStopSlide
     .extern PlIceMove
-    .extern func_0208a724
     .extern PlSlowSlide
     .extern PlAddSlide
     .extern PlSetSlideFromInput
@@ -370,8 +361,6 @@
     .extern PlCheckUnsafeFloor
     .extern PlCheckOtherColorPanel
     .extern CheckLayerTransition
-    .extern func_0208af08
-    .extern func_0208b720
     .extern PlJumpMain
     .extern gameState
     .extern localPlayerIndex
@@ -912,17 +901,12 @@ GetCellKindForTileIndex:
 .L_02083e7c:
     push {lr} ; 02083e7c push {lr}
     pop {pc} ; 02083e7e pop {pc}
-    stmia r6!, {r5, r6} ; 02083e80 stm r6!, {r5, r6}
-    lsl r2, r2, #0x8 ; 02083e82 lsls r2, r2, #0x8
-    stmia r6!, {r1, r5, r6} ; 02083e84 stm r6!, {r1, r5, r6}
-    lsl r2, r2, #0x8 ; 02083e86 lsls r2, r2, #0x8
-    strh r4, [r4, #0x8] ; 02083e88 strh r4, [r4, #0x8]
-    lsl r1, r2, #0x8 ; 02083e8a lsls r1, r2, #0x8
+    .word data_0212c660 ; 02083e80
+    .word data_0212c662 ; 02083e84
+    .word layerActTileMaps ; 02083e88
 .L_02083e8c:
-    stmia r6!, {r5, r6} ; 02083e8c stm r6!, {r5, r6}
-    lsl r2, r2, #0x8 ; 02083e8e lsls r2, r2, #0x8
-    stmia r6!, {r1, r5, r6} ; 02083e90 stm r6!, {r1, r5, r6}
-    lsl r2, r2, #0x8 ; 02083e92 lsls r2, r2, #0x8
+    .word data_0212c660 ; 02083e8c
+    .word data_0212c662 ; 02083e90
 .L_02083e94:
     .word layerCellMaps ; 02083e94
 .L_02083e98:
@@ -1168,7 +1152,7 @@ CheckHits:
     add r2, r2, r3 ; 0208404e adds r2, r2, r3
     pop {r0, r1} ; 02084050 pop {r0, r1}
     beq .L_0208405e ; 02084052 beq #0x208405e
-    ldr r3, func_020840b0 ; 02084054 ldr r3, func_020840b0
+    ldr r3, .L_020840b0 ; 02084054 ldr r3, .L_020840b0
     ldr r2, [r3, r2] ; 02084056 ldr r2, [r3, r2]
     ldr r3, [pc, #0x58] ; 02084058 ldr r3, [pc, #0x58]
     mov lr, r3 ; 0208405a mov lr, r3
@@ -1185,16 +1169,17 @@ CheckHits:
     add r1, r1, r2 ; 02084070 adds r1, r1, r2
     ldrb r0, [r0, r1] ; 02084072 ldrb r0, [r0, r1]
     lsl r0, r0, #0x2 ; 02084074 lsls r0, r0, #0x2
-    ldr r1, func_020840bc ; 02084076 ldr r1, func_020840bc
+    ldr r1, .L_020840bc ; 02084076 ldr r1, .L_020840bc
     ldr r7, [r1, r0] ; 02084078 ldr r7, [r1, r0]
     add r0, r4, #0x0 ; 0208407a adds r0, r4, #0x0
     sub r0, #0x30 ; 0208407c subs r0, r0, #0x30
     add r1, r5, #0x0 ; 0208407e adds r1, r5, #0x0
     sub r1, #0x30 ; 02084080 subs r1, r1, #0x30
     add r2, r6, #0x0 ; 02084082 adds r2, r6, #0x0
-    ldr r3, func_020840c0 ; 02084084 ldr r3, func_020840c0
+    ldr r3, .L_020840c0 ; 02084084 ldr r3, .L_020840c0
     mov lr, r3 ; 02084086 mov lr, r3
     bx r7 ; 02084088 bx r7
+.L_0208408a:
     cmp r0, #0x0 ; 0208408a cmp r0, #0x0
     beq .L_020840a2 ; 0208408c beq #0x20840a2
     cmp r0, #0x2 ; 0208408e cmp r0, #0x2
@@ -1218,39 +1203,22 @@ CheckHits:
 .L_020840ac:
     .word 0x2083fc5 ; 020840ac
     .size CheckHits, . - CheckHits
+.L_020840b0:
+    .word hitDeltaFuncs ; 020840b0
+    .word .L_0208405e ; 020840b4
+    .word hitHandlerIndex ; 020840b8
+.L_020840bc:
+    .word hitHandlerTable ; 020840bc
+.L_020840c0:
+    .word .L_0208408a ; 020840c0
 
     .thumb
-    .global func_020840b0
-    .type func_020840b0, @function
-func_020840b0:
-    strh r4, [r0, #0xa] ; 020840b0 strh r4, [r0, #0xa]
-    lsl r1, r2, #0x8 ; 020840b2 lsls r1, r2, #0x8
-    eor r7, r3 ; 020840b4 eors r7, r7, r3
-    lsl r0, r1, #0x8 ; 020840b6 lsls r0, r1, #0x8
-    b func_02083c64 ; 020840b8 b func_02083c64
-    .size func_020840b0, . - func_020840b0
-    .byte 0x0c ; 020840ba
-    .byte 0x02 ; 020840bb
-
-    .thumb
-    .global func_020840bc
-    .type func_020840bc, @function
-func_020840bc:
-    b .L_02083b40 ; 020840bc b .L_02083b40
-    .size func_020840bc, . - func_020840bc
-    .byte 0x0c ; 020840be
-    .byte 0x02 ; 020840bf
-
-    .thumb
-    .global func_020840c0
-    .type func_020840c0, @function
-func_020840c0:
-    lsl r3, r1 ; 020840c0 lsls r3, r3, r1
-    lsl r0, r1, #0x8 ; 020840c2 lsls r0, r1, #0x8
-.L_020840c4:
+    .global func_020840c4
+    .type func_020840c4, @function
+func_020840c4:
     push {lr} ; 020840c4 push {lr}
     pop {pc} ; 020840c6 pop {pc}
-    .size func_020840c0, . - func_020840c0
+    .size func_020840c4, . - func_020840c4
 
     .thumb
 ; hitDeltaFuncs[1], hit routine: dx, dy from the first object's position to the second's hitbox centre (first has
@@ -1376,7 +1344,7 @@ _Z21GetTouchingPlayerMaskP9OBJ_WORK_:
     .type _Z12AddCheckSlotP9OBJ_WORK_, @function
 _Z12AddCheckSlotP9OBJ_WORK_:
     push {lr} ; 02084180 push {lr}
-    ldr r1, func_02084264 ; 02084182 ldr r1, func_02084264
+    ldr r1, .L_02084264 ; 02084182 ldr r1, .L_02084264
     ldr r2, [pc, #0xe0] ; 02084184 ldr r2, [pc, #0xe0]
 .L_02084186:
     ldr r3, [r1, #0x8] ; 02084186 ldr r3, [r1, #0x8]
@@ -1405,7 +1373,7 @@ _Z12AddCheckSlotP9OBJ_WORK_:
     .global RemoveCheckSlot
     .type RemoveCheckSlot, @function
 RemoveCheckSlot:
-    ldr r1, func_02084264 ; 020841b0 ldr r1, func_02084264
+    ldr r1, .L_02084264 ; 020841b0 ldr r1, .L_02084264
     ldr r2, [pc, #0xbc] ; 020841b2 ldr r2, [pc, #0xbc]
 .L_020841b4:
     ldr r3, [r1, #0x8] ; 020841b4 ldr r3, [r1, #0x8]
@@ -1471,7 +1439,7 @@ CheckSmallPlayersOnFloor:
     bl .L_02084250 ; 02084222 bl #0x2084250
     pop {r4, r5, r6, r7, pc} ; 02084226 pop {r4, r5, r6, r7, pc}
 ; Players whose feet are inside the object's box: sets their bits in e+0x60, sets floorIgnoreTimer and gives them the
-; object's layer; yukaCheck, set16_move. The test itself starts at 0x0208427c.
+; object's layer; yukaCheck, set16_move. The test itself is func_0208427c.
     .global CheckPlayersOnFloor
     .type CheckPlayersOnFloor, @function
 CheckPlayersOnFloor:
@@ -1480,16 +1448,16 @@ CheckPlayersOnFloor:
     ldr r2, [pc, #0x48] ; 0208422c ldr r2, [pc, #0x48]
     mov r6, #0x1 ; 0208422e movs r6, #0x1
     mov r7, #0x50 ; 02084230 movs r7, #0x50
-    bl .L_0208427c ; 02084232 bl #0x208427c
+    bl func_0208427c ; 02084232 bl #0x208427c
     add r2, #0x94 ; 02084236 adds r2, r2, #0x94
     mov r6, #0x2 ; 02084238 movs r6, #0x2
-    bl .L_0208427c ; 0208423a bl #0x208427c
+    bl func_0208427c ; 0208423a bl #0x208427c
     add r2, #0x94 ; 0208423e adds r2, r2, #0x94
     mov r6, #0x4 ; 02084240 movs r6, #0x4
-    bl .L_0208427c ; 02084242 bl #0x208427c
+    bl func_0208427c ; 02084242 bl #0x208427c
     add r2, #0x94 ; 02084246 adds r2, r2, #0x94
     mov r6, #0x8 ; 02084248 movs r6, #0x8
-    bl .L_0208427c ; 0208424a bl #0x208427c
+    bl func_0208427c ; 0208424a bl #0x208427c
     pop {r4, r5, r6, r7, pc} ; 0208424e pop {r4, r5, r6, r7, pc}
 .L_02084250:
     ldr r3, [r2, #0x14] ; 02084250 ldr r3, [r2, #0x14]
@@ -1503,30 +1471,18 @@ CheckPlayersOnFloor:
 .L_02084260:
     .word data_0212ced8 ; 02084260
     .size _Z21GetTouchingPlayerMaskP9OBJ_WORK_, . - _Z21GetTouchingPlayerMaskP9OBJ_WORK_
-
-    .thumb
-    .global func_02084264
-    .type func_02084264, @function
-func_02084264:
-    b .L_02083d88 ; 02084264 b .L_02083d88
-    .size func_02084264, . - func_02084264
-    .byte 0x12 ; 02084266
-    .byte 0x02 ; 02084267
+.L_02084264:
+    .word checkSlots ; 02084264
     .word data_0212ee90 ; 02084268
     .word checkListHead ; 0208426c
-    .byte 0x90 ; 02084270
-    .byte 0xee ; 02084271
+    .word data_0212ee90 ; 02084270
+    .word playerWork+0x14 ; 02084274
+    .word playerWork+0x14 ; 02084278
 
     .thumb
-    .global func_02084272
-    .type func_02084272, @function
-func_02084272:
-    lsl r2, r2, #0x8 ; 02084272 lsls r2, r2, #0x8
-    .short 0xcec4 ; 02084274 ldm r6, {r2, r6, r7} (raw: mwasmarm encodes it differently)
-    lsl r2, r2, #0x8 ; 02084276 lsls r2, r2, #0x8
-    .short 0xcec4 ; 02084278 ldm r6, {r2, r6, r7} (raw: mwasmarm encodes it differently)
-    lsl r2, r2, #0x8 ; 0208427a lsls r2, r2, #0x8
-.L_0208427c:
+    .global func_0208427c
+    .type func_0208427c, @function
+func_0208427c:
     ldr r3, [r2, #0x14] ; 0208427c ldr r3, [r2, #0x14]
     cmp r3, #0x0 ; 0208427e cmp r3, #0x0
     beq .L_0208431c ; 02084280 beq .L_0208431c
@@ -1617,7 +1573,7 @@ func_02084272:
     .global AddCheckSlotFirst
     .type AddCheckSlotFirst, @function
 AddCheckSlotFirst:
-    ldr r1, func_02084368 ; 02084320 ldr r1, func_02084368
+    ldr r1, .L_02084368 ; 02084320 ldr r1, .L_02084368
     ldr r2, [pc, #0x48] ; 02084322 ldr r2, [pc, #0x48]
 .L_02084324:
     ldr r3, [r1, #0x8] ; 02084324 ldr r3, [r1, #0x8]
@@ -1655,16 +1611,9 @@ AddCheckSlotFirst:
     .word data_02118154 ; 02084360
 .L_02084364:
     .word 0x14 ; 02084364
-    .size func_02084272, . - func_02084272
-
-    .thumb
-    .global func_02084368
-    .type func_02084368, @function
-func_02084368:
-    b .L_02083e8c ; 02084368 b .L_02083e8c
-    .size func_02084368, . - func_02084368
-    .byte 0x12 ; 0208436a
-    .byte 0x02 ; 0208436b
+    .size func_0208427c, . - func_0208427c
+.L_02084368:
+    .word checkSlots ; 02084368
     .word data_0212ee90 ; 0208436c
     .word checkListHead ; 02084370
 
@@ -1700,12 +1649,12 @@ layerActTileMaps:
     .global hitDeltaFuncs
     .type hitDeltaFuncs, @object
 hitDeltaFuncs:
-    .word .L_020840c4
+    .word func_020840c4
     .word GetHitDeltaPosToCenter
     .word GetHitDeltaCenterToPos
     .word GetHitDeltaPosToPos
     .size hitDeltaFuncs, . - hitDeltaFuncs
-; Byte 0: offset of the field that func_02084272 tests
+; Byte 0: offset of the field that func_0208427c tests
     .global data_02118154
     .type data_02118154, @object
 data_02118154:

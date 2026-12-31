@@ -4,6 +4,7 @@
 ; mwasmarm encodes differently from the ROM are kept as .short/.word with the instruction in the comment.
 
     .text
+    .extern data_0212c520
     .extern gba_L_02085654
     .extern gba_L_020861ac
     .extern AddHeart
@@ -234,18 +235,10 @@
     .extern GetActTileAtEntityR1
     .extern GetCollisionDataRelativeR1
     .extern GetCollisionDataR1
-    .extern func_020840b0
-    .extern func_020840bc
-    .extern func_020840c0
     .extern RemoveCheckSlot
-    .extern func_02084264
-    .extern func_02084368
     .extern CheckHitPairs
-    .extern func_02084910
     .extern CheckEnemyLifeTime
-    .extern func_02084b54
     .extern MarkCellBlocked
-    .extern func_0208528c
     .extern GetObjNextFunction
     .extern SetSortPriority
     .extern KnockbackStepFlying
@@ -256,7 +249,6 @@
     .extern LinearMoveStep
     .extern UpdateIframes
     .extern EnqueueSFXKeepEntity
-    .extern func_020856c0
     .extern TestHitboxOverlapFacing
     .extern TestHitboxOverlap
     .extern TestOverlapFacing
@@ -268,30 +260,24 @@
     .extern TestEntityOverlap
     .extern GetEntityCellAndFacing
     .extern GetCellKindAhead
-    .extern func_02085bc0
     .extern GetTileHazardType
     .extern UpdateWallFlagsFlying
     .extern UpdateProjectileLayer
     .extern PlWalkWithMotion
     .extern PlGetReviveCostCore
     .extern PlStartDead
-    .extern func_020870c8
-    .extern func_020874e0
     .extern PlRideBoat_SetMotion
     .extern PlFloorSkipIfPulled
     .extern PlFloorSkipIfSwimming
     .extern PlFloorSaveCell
     .extern PlDriftToCellCenter
     .extern PlFloorSkipIfAirborne
-    .extern func_02087f98
     .extern PlItemDispatch
     .extern PlIsPushingBlock
     .extern PlStartLift
-    .extern func_02088e90
     .extern PlTryStartLiftItem
     .extern PlTryStartItem
     .extern PlTryStartHeldItem
-    .extern func_02089084
     .extern PlUpdateItems
     .extern PlCanCreateItemObj
     .extern PlEndItem
@@ -760,7 +746,7 @@ HitCell:
     add r1, r0, #0x4 ; 0208a34e adds r1, r0, #0x4
     pop {r0, r2} ; 0208a350 pop {r0, r2}
     lsl r2, r2, #0x1 ; 0208a352 lsls r2, r2, #0x1
-    ldr r5, func_0208a3c8 ; 0208a354 ldr r5, func_0208a3c8
+    ldr r5, .L_0208a3c8 ; 0208a354 ldr r5, .L_0208a3c8
     ldrh r5, [r5, #0x0] ; 0208a356 ldrh r5, [r5, #0x0]
     cmp r0, r5 ; 0208a358 cmp r0, r5
     bne .L_0208a36a ; 0208a35a bne #0x208a36a
@@ -808,15 +794,11 @@ HitCell:
     .word hitCellState ; 0208a3bc
     .word mapState ; 0208a3c0
     .word 0x0000ffff ; 0208a3c4
+.L_0208a3c8:
+    .word data_0211a3d2 ; 0208a3c8
+    .word data_0211a3d4 ; 0208a3cc
 
     .thumb
-    .global func_0208a3c8
-    .type func_0208a3c8, @function
-func_0208a3c8:
-    add r3, pc, #0x348 ; 0208a3c8 add r3, pc, #0x348
-    lsl r1, r2, #0x8 ; 0208a3ca lsls r1, r2, #0x8
-    add r3, pc, #0x350 ; 0208a3cc add r3, pc, #0x350
-    lsl r1, r2, #0x8 ; 0208a3ce lsls r1, r2, #0x8
 ; Direction = inputDirection, or facing (animationState) when there is no input.
     .global PlSetDirFromInput
     .type PlSetDirFromInput, @function
@@ -835,7 +817,7 @@ PlSetDirFromInput:
     mov r2, #0x2b ; 0208a3e6 movs r2, #0x2b
     strb r3, [r0, r2] ; 0208a3e8 strb r3, [r0, r2]
     pop {pc} ; 0208a3ea pop {pc}
-    .size func_0208a3c8, . - func_0208a3c8
+    .size PlSetDirFromInput, . - PlSetDirFromInput
 
     .thumb
 ; On landing: NE on another colour panel; else on the lower layer starts set4e (wire net ripple) at the feet.
@@ -1207,7 +1189,7 @@ PlCheckDeath:
     cmp r2, #0xff ; 0208a670 cmp r2, #0xff
     beq .L_0208a68e ; 0208a672 beq #0x208a68e
     lsl r2, r2, #0x4 ; 0208a674 lsls r2, r2, #0x4
-    ldr r3, func_0208a724 ; 0208a676 ldr r3, func_0208a724
+    ldr r3, .L_0208a724 ; 0208a676 ldr r3, .L_0208a724
     ldrsh r4, [r3, r2] ; 0208a678 ldrsh r4, [r3, r2]
     add r3, #0x80 ; 0208a67a adds r3, r3, #0x80
     ldrsh r5, [r3, r2] ; 0208a67c ldrsh r5, [r3, r2]
@@ -1298,20 +1280,12 @@ PlIceMove:
     .word 0xc000 ; 0208a714
 .L_0208a718:
     .word data_0212c968 ; 0208a718
-    .size PlCheckInteract, . - PlCheckInteract
     .word gameState ; 0208a71c
     .word 0x00001000 ; 0208a720
-
-    .thumb
-    .global func_0208a724
-    .type func_0208a724, @function
-func_0208a724:
-    ldrb r0, [r3, #0x19] ; 0208a724 ldrb r0, [r3, #0x19]
-    lsl r5, r1, #0x8 ; 0208a726 lsls r5, r1, #0x8
-    add r4, pc, #0x0 ; 0208a728 add r4, pc, #0x0
-    lsl r1, r2, #0x8 ; 0208a72a lsls r1, r2, #0x8
-    add r3, pc, #0x3c0 ; 0208a72c add r3, pc, #0x3c0
-    lsl r1, r2, #0x8 ; 0208a72e lsls r1, r2, #0x8
+.L_0208a724:
+    .word trigTable ; 0208a724
+    .word data_0211a400 ; 0208a728
+    .word data_0211a3f0 ; 0208a72c
 .L_0208a730:
     mov r3, #0x2a ; 0208a730 movs r3, #0x2a
     ldrb r3, [r0, r3] ; 0208a732 ldrb r3, [r0, r3]
@@ -1554,7 +1528,7 @@ PlSetStandMotion:
     pop {pc} ; 0208a8e2 pop {pc}
 .L_0208a8e4:
     .word data_0211a410 ; 0208a8e4
-    .size func_0208a724, . - func_0208a724
+    .size PlCheckInteract, . - PlCheckInteract
     .word 0x00000180 ; 0208a8e8
     .word 0xfffffe80 ; 0208a8ec
     .word trigTable ; 0208a8f0
@@ -2370,7 +2344,7 @@ CheckLayerTransition:
     ldrh r1, [r4, #0x36] ; 0208aea6 ldrh r1, [r4, #0x36]
     ldr r2, [pc, #0x38] ; 0208aea8 ldr r2, [pc, #0x38]
     bl GetActTileAtWorldCoords ; 0208aeaa bl GetActTileAtWorldCoords
-    ldr r1, func_0208af08 ; 0208aeae ldr r1, func_0208af08
+    ldr r1, .L_0208af08 ; 0208aeae ldr r1, .L_0208af08
 .L_0208aeb0:
     add r1, #0x6 ; 0208aeb0 adds r1, r1, #0x6
     ldrh r2, [r1, #0x0] ; 0208aeb2 ldrh r2, [r1, #0x0]
@@ -2408,13 +2382,10 @@ CheckLayerTransition:
     .word 0x0208ae2d ; 0208aefc
     .word 0x00004000 ; 0208af00
     .word 0x0000c000 ; 0208af04
+.L_0208af08:
+    .word layerTransitionTiles-0x6 ; 0208af08
 
     .thumb
-    .global func_0208af08
-    .type func_0208af08, @function
-func_0208af08:
-    add r4, pc, #0x288 ; 0208af08 add r4, pc, #0x288
-    lsl r1, r2, #0x8 ; 0208af0a lsls r1, r2, #0x8
 ; CheckLayerTransition, then UpdateSpriteForCollisionLayer.
     .global UpdateCollisionLayer
     .type UpdateCollisionLayer, @function
@@ -2423,7 +2394,7 @@ UpdateCollisionLayer:
     bl CheckLayerTransition ; 0208af0e bl CheckLayerTransition
     bl _Z29UpdateSpriteForCollisionLayerP9OBJ_WORK_ ; 0208af12 bl _Z29UpdateSpriteForCollisionLayerP9OBJ_WORK_
     pop {pc} ; 0208af16 pop {pc}
-    .size func_0208af08, . - func_0208af08
+    .size UpdateCollisionLayer, . - UpdateCollisionLayer
 
     .thumb
 ; Returns bgBuffLayer2.screen[cell] (data_02163fa8); sbRegistSub picks layer 0x8000 when it is nonzero.
@@ -3482,11 +3453,10 @@ tamaMove3:
     pop {r4, r5, r6, r7, pc} ; 0208b6f6 pop {r4, r5, r6, r7, pc}
 .L_0208b6f8:
     ldrh r4, [r0, #0x2c] ; 0208b6f8 ldrh r4, [r0, #0x2c]
-    ldr r5, func_0208b720 ; 0208b6fa ldr r5, func_0208b720
+    ldr r5, .L_0208b720 ; 0208b6fa ldr r5, .L_0208b720
     ldr r4, [r5, r4] ; 0208b6fc ldr r4, [r5, r4]
     bx r4 ; 0208b6fe bx r4
-    stmia r5!, {r5} ; 0208b700 stm r5!, {r5}
-    lsl r2, r2, #0x8 ; 0208b702 lsls r2, r2, #0x8
+    .word data_0212c520 ; 0208b700
 .L_0208b704:
     .word data_020dc920 ; 0208b704
 .L_0208b708:
@@ -3497,14 +3467,13 @@ tamaMove3:
     .word layerCollisionMaps ; 0208b714
     .word mapState ; 0208b718
     .word 0x00004400 ; 0208b71c
+.L_0208b720:
+    .word tamaMoveTestFuncs ; 0208b720
 
     .thumb
-    .global func_0208b720
-    .type func_0208b720, @function
-func_0208b720:
-    add r2, sp, #0xf0 ; 0208b720 add r2, sp, #0xf0
-    lsl r1, r2, #0x8 ; 0208b722 lsls r1, r2, #0x8
-.L_0208b724:
+    .global func_0208b724
+    .type func_0208b724, @function
+func_0208b724:
     lsr r4, r2, #0x4 ; 0208b724 lsrs r4, r2, #0x4
     lsr r5, r3, #0x4 ; 0208b726 lsrs r5, r3, #0x4
     lsl r5, r5, #0x6 ; 0208b728 lsls r5, r5, #0x6
@@ -3542,7 +3511,7 @@ func_0208b720:
     mov ip, r4 ; 0208b75e mov ip, r4
     push {lr} ; 0208b760 push {lr}
     pop {pc} ; 0208b762 pop {pc}
-    .size func_0208b720, . - func_0208b720
+    .size func_0208b724, . - func_0208b724
 .L_0208b764:
     .word 0x091d0914 ; 0208b764
     .word 0x196401ad ; 0208b768
@@ -4981,7 +4950,7 @@ set0f_animTable:
     .global tamaMoveTestFuncs
     .type tamaMoveTestFuncs, @object
 tamaMoveTestFuncs:
-    .word .L_0208b724
+    .word func_0208b724
     .word tamaCellNone
     .word .L_0208b764
     .word .L_0208b788

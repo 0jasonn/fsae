@@ -249,18 +249,10 @@
     .extern GetActTileAtEntityR1
     .extern GetCollisionDataRelativeR1
     .extern GetCollisionDataR1
-    .extern func_020840b0
-    .extern func_020840bc
-    .extern func_020840c0
     .extern RemoveCheckSlot
-    .extern func_02084264
-    .extern func_02084368
     .extern CheckHitPairs
-    .extern func_02084910
     .extern CheckEnemyLifeTime
-    .extern func_02084b54
     .extern MarkCellBlocked
-    .extern func_0208528c
     .extern GetObjNextFunction
     .extern SetSortPriority
     .extern KnockbackStepFlying
@@ -271,7 +263,6 @@
     .extern LinearMoveStep
     .extern UpdateIframes
     .extern EnqueueSFXKeepEntity
-    .extern func_020856c0
     .extern TestHitboxOverlapFacing
     .extern TestHitboxOverlap
     .extern TestOverlapFacing
@@ -283,30 +274,24 @@
     .extern TestEntityOverlap
     .extern GetEntityCellAndFacing
     .extern GetCellKindAhead
-    .extern func_02085bc0
     .extern GetTileHazardType
     .extern UpdateWallFlagsFlying
     .extern UpdateProjectileLayer
     .extern PlWalkWithMotion
     .extern PlGetReviveCostCore
     .extern PlStartDead
-    .extern func_020870c8
-    .extern func_020874e0
     .extern PlRideBoat_SetMotion
     .extern PlFloorSkipIfPulled
     .extern PlFloorSkipIfSwimming
     .extern PlFloorSaveCell
     .extern PlDriftToCellCenter
     .extern PlFloorSkipIfAirborne
-    .extern func_02087f98
     .extern PlItemDispatch
     .extern PlIsPushingBlock
     .extern PlStartLift
-    .extern func_02088e90
     .extern PlTryStartLiftItem
     .extern PlTryStartItem
     .extern PlTryStartHeldItem
-    .extern func_02089084
     .extern PlUpdateItems
     .extern PlCanCreateItemObj
     .extern PlEndItem
@@ -356,7 +341,6 @@
     .extern HitCellRelative
     .extern HitCellAtEntity
     .extern HitCell
-    .extern func_0208a3c8
     .extern PlSetDirFromInput
     .extern PlCheckLandingCell
     .extern PlGetWork
@@ -366,7 +350,6 @@
     .extern PlCheckDeath
     .extern PlStopSlide
     .extern PlIceMove
-    .extern func_0208a724
     .extern PlSlowSlide
     .extern PlAddSlide
     .extern PlSetSlideFromInput
@@ -378,8 +361,6 @@
     .extern PlCheckUnsafeFloor
     .extern PlCheckOtherColorPanel
     .extern CheckLayerTransition
-    .extern func_0208af08
-    .extern func_0208b720
     .extern PlJumpMain
     .extern gameState
     .extern localPlayerIndex
@@ -1242,14 +1223,9 @@ _Z12GetTileIndextt:
 .L_0208368c:
     .word layerCollisionMaps ; 0208368c
     .size SetCollisionData, . - SetCollisionData
-    .byte 0xf4 ; 02083690
-    .byte 0x80 ; 02083691
+    .word layerCellMaps ; 02083690
 
     .thumb
-    .global func_02083692
-    .type func_02083692, @function
-func_02083692:
-    lsl r1, r2, #0x8 ; 02083692 lsls r1, r2, #0x8
 ; (kind, cell, layer): screen[cell] = cellIndex[kind] of the layer (data_02118098, layerCellMaps), so GetCellKind
 ; returns kind; not the attribute or VRAM (RewCellOne does those). Callers random_baneyuka_set, set14_init,
 ; set4f_move.
@@ -1274,7 +1250,7 @@ _Z11SetCellKindmtm:
     .word data_02118098 ; 020836b0
 .L_020836b4:
     .word layerCellMaps ; 020836b4
-    .size func_02083692, . - func_02083692
+    .size _Z11SetCellKindmtm, . - _Z11SetCellKindmtm
 
     .arm
 ; ARM (screen page r0, layer map r1): copies the 64x32 tile window at the scroll position minus map origin into the
