@@ -7561,7 +7561,7 @@ data_020d8fb4 kind:data(any) addr:0x020d8fb4
 data_020d8fce kind:data(any) addr:0x020d8fce
 data_020d8fec kind:data(any) addr:0x020d8fec
 data_020d900a kind:data(any) addr:0x020d900a
-set5d_actions kind:data(any) addr:0x020d9028
+set5d_actions kind:data(any) addr:0x020d9028 local
 data_020d904c kind:data(any) addr:0x020d904c
 data_020d9074 kind:data(any) addr:0x020d9074
 set5e_states kind:data(any) addr:0x020d90a0
@@ -11895,10 +11895,10 @@ ed_fairy_positions kind:data(any) addr:0x021159b8
 op_fairy_states kind:data(any) addr:0x021159c4
 set5a_typeActions kind:data(any) addr:0x021159d4
 set5c_states kind:data(any) addr:0x021159ec
-set5d_bikkuri_states kind:data(any) addr:0x021159f8
-set5d_walk_states kind:data(any) addr:0x02115a00
-set5d_standup_states kind:data(any) addr:0x02115a08
-set5d_fall_states kind:data(any) addr:0x02115a10
+set5d_bikkuri_states kind:data(any) addr:0x021159f8 local
+set5d_walk_states kind:data(any) addr:0x02115a00 local
+set5d_standup_states kind:data(any) addr:0x02115a08 local
+set5d_fall_states kind:data(any) addr:0x02115a10 local
 set06_actions kind:data(any) addr:0x02115a20
 set06_forwardSteps kind:data(any) addr:0x02115a2c
 set06_backwardSteps kind:data(any) addr:0x02115a3c

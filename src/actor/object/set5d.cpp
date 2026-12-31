@@ -1,5 +1,6 @@
 #include "engine/functions.h"
 #include "global.h"
+#include "actor/object/pot.h"
 #include "engine/em12_type_masks.h"
 #include "engine/scene_slot.h"
 
@@ -16,10 +17,67 @@ typedef struct Vars_Set5d {
     /* 60 */ Entity *linked;
 } Vars_Set5d;
 
-extern const EntityFunc set5d_walk_states[]; // walk state table indexed by e->subAction
-extern const EntityFunc set5d_fall_states[]; // fall state table indexed by e->subAction
-extern const EntityFunc set5d_standup_states[]; // standup state table indexed by e->subAction
-extern const EntityFunc set5d_bikkuri_states[]; // bikkuri state table indexed by e->subAction
+void set5d_init(Entity *e);
+void set5d_wait(Entity *e);
+void set5d_walk(Entity *e);
+void set5d_NoOp1(Entity *e);
+void set5d_NoOp2(Entity *e);
+void set5d_fall(Entity *e);
+void set5d_standup(Entity *e);
+void set5d_bikkuri(Entity *e);
+void set5d_walk_init(Entity *e);
+void set5d_walk_move(Entity *e);
+void fall_init(Entity *e);
+void fall_fade(Entity *e);
+void fall_move(Entity *e);
+void fall_anim(Entity *e);
+void set5d_standup_init(Entity *e);
+void set5d_standup_move(Entity *e);
+void bikkuri_init(Entity *e);
+void bikkuri_move(Entity *e);
+
+// The order of these tables gives the layout of .data; other orders give the same one.
+static EntityFunc set5d_walk_states[] = {set5d_walk_init, set5d_walk_move}; // indexed by e->subAction
+static const EntityFunc set5d_actions[] = { // indexed by e->action
+    set5d_init, set5d_wait, set5d_walk, set5d_walk, set5d_NoOp1, set5d_NoOp2, set5d_fall, set5d_standup, set5d_bikkuri,
+};
+static EntityFunc set5d_fall_states[] = {fall_init, fall_fade, fall_move, fall_anim};
+static EntityFunc set5d_standup_states[] = {set5d_standup_init, set5d_standup_move};
+static EntityFunc set5d_bikkuri_states[] = {bikkuri_init, bikkuri_move};
+
+// Runs set actor 0x5d for a frame: takes a new action from its NPC slot, runs it and draws the character (zelda_disp).
+void Set5d(Entity *e) {
+    set5c_event_check(e);
+    set5d_actions[e->action](e);
+    zelda_disp(e);
+}
+
+// When the NPC script asks for an action (scriptArg), switches to it and marks the slot as waiting.
+void set5c_event_check(Entity *e) {
+    NPC_WORK_ *npc = (NPC_WORK_ *)e->linkedEntity; // the NPC slot that controls the actor
+
+    if (e->action == 0 || npc->scriptArg == 0) {
+        return;
+    }
+    e->action = npc->scriptArg;
+    e->subAction = 0;
+    npc->scriptArg = 0;
+    npc->waitFlag = 1;
+}
+
+// zelda_disp(e) (0x0205fb9c): picks the animation frame from the linked object's frame number (plus half the facing
+// state while it is below 8) and restarts the animation when it changed
+void zelda_disp(Entity *e) {
+    u8 frame = (u8)(*(u16 *)e->linkedEntity & 0xff);
+
+    if (frame < 8) {
+        frame += (e->animationState / 2);
+    }
+    if (e->animIndex == frame) {
+        return;
+    }
+    InitAnimationForceUpdate(e, frame);
+}
 
 // Sets up the sprite, facing down with pose 0.
 void set5d_init(Entity *e) {

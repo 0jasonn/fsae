@@ -5,10 +5,8 @@
 #include "actor/enemy/rewcell_one.h"
 #include "actor/enemy/rewcell_back.h"
 #include "engine/em12_type_masks.h"
-#include "engine/scene_slot.h"
 
-// Actor set5c: a block that appears and vanishes with the area mask. The file also holds Set5d and
-// set5c_event_check, which run set actor 0x5d (see set5d.cpp).
+// Actor set5c: a block that appears and vanishes with the area mask.
 
 // Actor fields past the shared header
 typedef struct Vars_Set5c {
@@ -82,24 +80,4 @@ void set5c_vanish(Entity *e) {
     }
     RewCellBack((u16)VARS(Vars_Set5c, e)->cell, e->layer);
     PutObjWork(e);
-}
-
-// Runs set actor 0x5d for a frame: takes a new action from its NPC slot, runs it and draws the character (zelda_disp).
-void Set5d(Entity *e) {
-    set5c_event_check(e);
-    set5d_actions[e->action](e);
-    zelda_disp(e);
-}
-
-// When the NPC script asks for an action (scriptArg), switches to it and marks the slot as waiting.
-void set5c_event_check(Entity *e) {
-    NPC_WORK_ *npc = (NPC_WORK_ *)e->linkedEntity; // the NPC slot that controls the actor
-
-    if (e->action == 0 || npc->scriptArg == 0) {
-        return;
-    }
-    e->action = npc->scriptArg;
-    e->subAction = 0;
-    npc->scriptArg = 0;
-    npc->waitFlag = 1;
 }
