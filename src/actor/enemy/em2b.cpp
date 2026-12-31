@@ -17,8 +17,23 @@ typedef struct Vars_PathMover {
 } Vars_PathMover;
 #define V(e) VARS(Vars_PathMover, e)
 
-extern const EntityFunc em2b_actions[];
-extern const EntityFunc em2b_moveActions[];
+void em2b_move_u(Entity *e);
+void em2b_move_ur(Entity *e);
+void em2b_move_r(Entity *e);
+void em2b_move_dr(Entity *e);
+void em2b_move_d(Entity *e);
+void em2b_move_dl(Entity *e);
+void em2b_move_l(Entity *e);
+void em2b_move_ul(Entity *e);
+void em2b_move_wait(Entity *e);
+void em2b_init(Entity *e);
+void em2b_move(Entity *e);
+
+static const EntityFunc em2b_moveActions[] = {
+    em2b_move_u, em2b_move_ur, em2b_move_r, em2b_move_dr, em2b_move_d, em2b_move_dl, em2b_move_l, em2b_move_ul,
+    em2b_move_wait,
+};
+static const EntityFunc em2b_actions[] = {em2b_init, em2b_move};
 
 // Per-frame update: runs the handler of the current action.
 void Em2b(Entity *e) {

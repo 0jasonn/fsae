@@ -12,7 +12,6 @@ typedef struct Vars_Em2aCorePart {
 } Vars_Em2aCorePart;
 #define VCP(e) VARS(Vars_Em2aCorePart, e)
 
-extern const void *const em2a_corePartHitboxes[]; // em2a_corePartHitboxes, indexed by the part number in timer
 
 extern "C" void PlSetElectricShock(Entity *e); // shock motion, sound and iframes
 

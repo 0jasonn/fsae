@@ -33,22 +33,7 @@ typedef struct UnkStruct_021348c0 {
     s32 retargetTimer;
     s32 lastPlayer;
 } UnkStruct_021348c0;
-extern UnkStruct_021348c0 em2d_retargetState;
 
-extern const EntityFunc em2d_type0Actions[];
-extern const EntityFunc em2d_type1Actions[];
-extern const u8 em2d_healthType0[];
-extern const u8 em2d_healthType1[];
-extern const u8 em2d_healthType2[];
-extern const u16 em2d_demoSpeeds[];
-extern const u16 em2d_thirdDemoSpeeds[];
-extern const s8 em2d_dieSway[];
-extern const s8 em2d_attackZ[];
-extern const u8 em2d_type1Hitbox[];
-extern const u8 em2d_openHitbox[];
-extern const u8 em2d_petalColors[][3];
-extern const s8 em2d_seedOffsets[];
-extern const u8 em2d_rupeeItems[];
 
 typedef struct Vars_SegmentList {
     /* 00 */ u8 unk_00[0x70];
@@ -57,7 +42,6 @@ typedef struct Vars_SegmentList {
     /* 78 */ Entity *segmentC;
 } Vars_SegmentList;
 #define VS(e) VARS(Vars_SegmentList, e)
-extern const u8 em2d_closeHitbox[];
 extern const s16 trigTable[];
 extern const u32 flagBits[];
 

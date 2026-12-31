@@ -3,6 +3,6 @@
 
 #include "engine/entity.h"
 
-extern s32 em2e_type4Hidden; // 0x021348c8, bss flag set by em2e
+extern s32 em2e_type4Hidden; // flag set by em2e
 
 #endif

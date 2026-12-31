@@ -7,6 +7,128 @@
 // Actor em2f, Vaati (gufu) as the last boss: the entrance scene, three attacks (two arms, a storm ring, shots from the
 // middle) and the death scene. The action is one step of a scene or attack.
 
+void em2f_init(Entity *e);
+void em2f_initWait(Entity *e);
+void em2f_appear(Entity *e);
+void em2f_mesWait(Entity *e);
+void em2f_noOp(Entity *e);
+void em2f_flash1(Entity *e);
+void em2f_flashWait(Entity *e);
+void em2f_demoWait(Entity *e);
+void em2f_taiden(Entity *e);
+void em2f_plDown(Entity *e);
+void em2f_downWait(Entity *e);
+void em2f_demoMove(Entity *e);
+void em2f_demoEnd(Entity *e);
+void em2f_change(Entity *e);
+void em2f_tsubomiInit(Entity *e);
+void em2f_tsubomiCloseWait(Entity *e);
+void em2f_tsubomiSuihei(Entity *e);
+void em2f_tsubomiCercle(Entity *e);
+void em2f_tsubomiKamae(Entity *e);
+void em2f_tsubomiAttackInit(Entity *e);
+void em2f_tsubomiAttack(Entity *e);
+void em2f_tsubomiAttackEnd(Entity *e);
+void em2f_tsubomiEnd(Entity *e);
+void em2f_stormInitWait(Entity *e);
+void em2f_stormGetTama(Entity *e);
+void em2f_stormWait(Entity *e);
+void em2f_stormMove(Entity *e);
+void em2f_stormSmashInit(Entity *e);
+void em2f_stormSmashEnd(Entity *e);
+void em2f_fiveInitWait(Entity *e);
+void em2f_fiveAttackMove(Entity *e);
+void em2f_fiveAttackWait(Entity *e);
+void em2f_fiveAttack(Entity *e);
+void em2f_fiveMove(Entity *e);
+void em2f_die(Entity *e);
+void em2f_dieWait(Entity *e);
+void em2f_dieDemo(Entity *e);
+
+static const u16 em2f_fivePath0[] = {
+    0x1c8, 0x228, 0x14, 0x228, 0x228, 8, 0x228, 0x1c8, 0, 0x1c8, 0x1c8, 0x18, 0x1f8, 0x1f8, 0xc, 0xffff,
+};
+static const u16 em2f_tsubomiPath1[] = {
+    0x258, 0x1f8, 8, 0x1f8, 0x258, 0x10, 0x198, 0x1f8, 0x18, 0x1f8, 0x198, 8, 0xffff,
+};
+static const EntityFunc em2f_actions[] = {
+    em2f_init, em2f_initWait, em2f_appear, em2f_mesWait, em2f_noOp, em2f_flash1, em2f_flashWait, em2f_demoWait,
+    em2f_taiden, em2f_plDown, em2f_downWait, em2f_demoMove, em2f_demoEnd, em2f_change, em2f_tsubomiInit,
+    em2f_tsubomiCloseWait, em2f_tsubomiSuihei, em2f_tsubomiCercle, em2f_tsubomiKamae, em2f_tsubomiAttackInit,
+    em2f_tsubomiAttack, em2f_tsubomiAttackEnd, em2f_tsubomiEnd, em2f_stormInitWait, em2f_stormGetTama, em2f_stormWait,
+    em2f_stormMove, em2f_stormSmashInit, em2f_stormSmash, em2f_stormSmashEnd, em2f_fiveInitWait, em2f_fiveAttackMove,
+    em2f_fiveAttackWait, em2f_fiveAttack, em2f_fiveMove, em2f_die, em2f_dieWait, em2f_dieDemo,
+};
+static u8 em2f_slotNext[][8] = {{0, 1, 1, 1, 0, 1, 1, 0xff}, {1, 0, 0, 0, 0, 1, 0, 0xff}};
+static const u16 em2f_tsubomiPath3[] = {
+    0x248, 0x1c8, 8, 0x1a8, 0x228, 0x12, 0x1f8, 0x258, 0xe, 0x1f8, 0x198, 0, 0xffff,
+};
+static const u16 em2f_tsubomiPath0[] = {
+    0x198, 0x1f8, 0x18, 0x1f8, 0x258, 0x10, 0x258, 0x1f8, 8, 0x1f8, 0x198, 0x18, 0xffff,
+};
+static const u8 em2f_healthByDifficulty[] = {0x50, 0x78, 0xb4, 0};
+static const u16 em2f_fivePath2[] = {
+    0x1f8, 0x228, 0x10, 0x1b8, 0x1f8, 0x1c, 0x1f8, 0x1b8, 4, 0x238, 0x1f8, 0xc, 0x1f8, 0x1f8, 0x18, 0xffff,
+};
+static const u8 em2f_vitalThresholds[][2] = {{40, 20}, {80, 30}, {120, 50}};
+static const u16 em2f_fivePath3[] = {
+    0x1f8, 0x1b8, 0, 0x238, 0x1f8, 0xc, 0x1f8, 0x238, 0x14, 0x1b8, 0x1f8, 0x1c, 0x1f8, 0x1f8, 8, 0xffff,
+};
+static const u8 em2f_fiveAttackCounts[] = {0, 0, 1, 2, 1, 1, 0, 0};
+static const u16 em2f_stormPath0[] = {0x198, 0x1f8, 0x18, 0x1f8, 0x258, 0x10, 0x258, 0x1f8, 8, 0x1f8, 0x198, 0, 0xffff};
+static const u8 em2f_stormPlayerBits[] = {0x80, 0x20, 8, 2, 0x60, 0x22, 0x84, 0x11, 0x52, 0x25, 0xe0, 0x34};
+static const u16 em2f_stormPath1[] = {0x258, 0x1f8, 8, 0x1f8, 0x258, 0x10, 0x198, 0x1f8, 0x18, 0x1f8, 0x198, 0, 0xffff};
+static const u16 em2f_tsubomiPath2[] = {
+    0x1a8, 0x1c8, 0x18, 0x248, 0x228, 0xe, 0x1f8, 0x258, 0x12, 0x1f8, 0x198, 0, 0xffff,
+};
+static const u8 em2f_hitbox[] = {0, 2, 0, 0, 0, 0, 14, 12};
+static const u16 em2f_tsubomiSpeeds[] = {256, 320, 384};
+static const u16 em2f_fivePath1[] = {
+    0x228, 0x1c8, 4, 0x1c8, 0x1c8, 0x18, 0x1c8, 0x228, 0x10, 0x228, 0x228, 8, 0x1f8, 0x1f8, 0x1c, 0xffff,
+};
+
+// Animations: frame index, duration, flip and frame bits of every step; bit 0x80 ends the list and is followed by the
+// number of bytes to go back.
+static const u8 em2f_anim0[] = {
+    0, 7, 0, 0, 1, 7, 0, 0x10, 2, 7, 0, 0x20, 3, 7, 0, 0x10, 4, 7, 0, 0, 5, 7, 0, 0x30,
+    6, 7, 0, 0x40, 7, 7, 0, 0x30, 0, 7, 0, 0, 1, 7, 0, 0x10, 2, 7, 0, 0x20, 3, 7, 0, 0x10,
+    4, 7, 0, 0, 5, 7, 0, 0x30, 6, 7, 0, 0x40, 7, 7, 0, 0x30, 0, 7, 0, 0, 1, 7, 0, 0x10,
+    2, 7, 0, 0x20, 3, 7, 0, 0x10, 4, 7, 0, 0, 5, 7, 0, 0x30, 6, 7, 0, 0x40, 7, 7, 0, 0x30,
+    8, 7, 0, 0, 9, 7, 0, 0x10, 10, 7, 0, 0x20, 3, 7, 0, 0x10, 4, 7, 0, 0, 5, 7, 0, 0x30,
+    6, 7, 0, 0x40, 7, 7, 0, 0xb0, 0x80, 0,
+};
+static const u8 em2f_anim1[] = {
+    0, 7, 0, 0, 1, 7, 0, 0x10, 2, 7, 0, 0x20, 3, 7, 0, 0x10, 4, 7, 0, 0, 5, 7, 0, 0x30,
+    6, 7, 0, 0x40, 7, 7, 0, 0x30, 12, 7, 0, 0, 13, 7, 0, 0x20, 14, 7, 0, 0x50, 15, 7, 0, 0x20,
+    16, 7, 0, 0, 17, 7, 0, 0, 18, 7, 0, 0x10, 19, 6, 0, 0x10, 19, 1, 0, 0x11, 36, 7, 0, 0,
+    37, 7, 0, 0x10, 38, 7, 0, 0x20, 39, 7, 0, 0x10, 40, 7, 0, 0, 41, 7, 0, 0x30, 42, 7, 0, 0x40,
+    43, 7, 0, 0x30, 44, 7, 0, 0, 45, 7, 0, 0x10, 46, 7, 0, 0x20, 39, 7, 0, 0x10, 40, 7, 0, 0,
+    41, 7, 0, 0x30, 42, 7, 0, 0x30, 43, 7, 0, 0xb0, 0x40, 0,
+};
+static const u8 em2f_anim2[] = {
+    0, 4, 0, 0, 33, 4, 0, 0x30, 32, 4, 0, 0, 31, 4, 0, 0x10, 47, 4, 0, 0, 51, 4, 0, 0x20,
+    52, 4, 0, 0x20, 53, 4, 0, 0x20, 54, 4, 0, 0x20, 55, 4, 0, 0x10, 56, 4, 0, 0, 57, 1, 0, 1,
+    57, 6, 0, 0, 58, 11, 0, 0, 58, 255, 0, 0x80,
+};
+static const u8 em2f_anim3[] = {
+    0, 4, 0, 0, 33, 4, 0, 0x30, 32, 4, 0, 0, 31, 4, 0, 0x10, 20, 6, 0, 0, 21, 6, 0, 0x30,
+    22, 6, 0, 0, 23, 6, 0, 0x10, 24, 6, 0, 0, 25, 6, 0, 0x30, 26, 6, 0, 0, 27, 6, 0, 0x10,
+    28, 6, 0, 0, 29, 6, 0, 0, 30, 5, 0, 0x10, 30, 1, 0, 0x11, 2, 7, 0, 0x20, 3, 7, 0, 0x10,
+    4, 7, 0, 0, 5, 7, 0, 0x30, 6, 7, 0, 0x40, 7, 7, 0, 0x30, 7, 255, 0, 0xb0,
+};
+static const u8 em2f_anim4[] = {
+    19, 7, 0, 0x10, 18, 7, 0, 0x10, 17, 7, 0, 0, 16, 7, 0, 0, 15, 7, 0, 0x20, 14, 7, 0, 0x50,
+    13, 7, 0, 0x20, 12, 7, 0, 0, 0, 255, 0, 0xb0,
+};
+extern const u8 *const em2f_anims[] = {em2f_anim0, em2f_anim1, em2f_anim2, em2f_anim3, em2f_anim4};
+
+static const u16 *const em2f_stormPaths[] = {em2f_stormPath0, em2f_stormPath1};
+static const u8 em2f_moveGateMasks[] = {0, 1, 3, 7, 15, 15, 31, 31};
+static const u16 *const em2f_tsubomiPaths[] = {
+    em2f_tsubomiPath0, em2f_tsubomiPath1, em2f_tsubomiPath2, em2f_tsubomiPath3,
+};
+static const u16 *const em2f_fivePaths[] = {em2f_fivePath0, em2f_fivePath1, em2f_fivePath2, em2f_fivePath3};
+
 // Per-frame update: starts the death scene when health runs out, then runs the current action.
 void em2f_main(Entity *e) {
     if (e->health == 0 && e->action < 0x23) {
@@ -779,4 +901,76 @@ int tblMove(Entity *e) {
         return 2;
     }
     return 1;
+}
+
+// Creates the eight bullets of the storm ring. Which of them get a player's colour (type) comes from a bit table row
+// picked at random for the vital level.
+#pragma opt_common_subs off
+void stormGetTama(Entity *e) {
+    u16 i;
+    u32 rnd;
+    const u8 *bits;
+    Entity *tama;
+    rnd = Random();
+    bits = (rnd % 3) + (gufuVitalCheck(e) << 2) + em2f_stormPlayerBits;
+    for (i = 0; i < 8; i++) {
+        tama = GetTamaWork(0x10);
+        if (tama != NULL) {
+            tama->type = ReadBit(bits, i) ? Random() % gameState.playerCount + 1 : 0;
+            tama->direction = i << 5;
+            tama->parent = e;
+            ObjPosCopy(e, tama);
+        }
+    }
+}
+#pragma opt_common_subs reset
+
+// Picks one of two flight paths for the storm attack and takes its first point.
+void getStormMoveInfo(Entity *e) {
+    V(e)->pathCursor = em2f_stormPaths[Random() & 1];
+    V(e)->targetX = *V(e)->pathCursor++;
+    V(e)->targetY = *V(e)->pathCursor++;
+    e->direction = *V(e)->pathCursor++;
+    V(e)->pathWait = 0x80;
+}
+
+// stormMove (0x02038414): one step of the storm swing, turns the ring by the swing direction and sets its radius
+// from the rising part of the sine table; the counter wraps at 0x80.
+void stormMove(Entity *e) {
+    s32 index;
+    V(e)->stormPhase += (u8)(s8)V(e)->stormDir;
+    index = V(e)->attackCounter;
+    V(e)->stormRadius = ((trigTable[index] << 5) >> 8) + 0x20;
+    V(e)->attackCounter = (index + 1) & 0x7f;
+}
+
+// Picks one of four flight paths for the third attack and takes its first point.
+void getFiveMoveInfo(Entity *e) {
+    V(e)->pathCursor = em2f_fivePaths[Random() & 3];
+    V(e)->targetX = *V(e)->pathCursor++;
+    V(e)->targetY = *V(e)->pathCursor++;
+    e->direction = *V(e)->pathCursor++;
+    V(e)->pathWait = 0x80;
+}
+
+// Returns how far Vaati is worn down: 0, 1 or 2, by health against the difficulty's two limits.
+int gufuVitalCheck(Entity *e) {
+    u8 hp = e->health;
+    u8 difficulty = gameState.difficulty;
+    int result = 0;
+    if (((const u8 *)em2f_vitalThresholds)[difficulty * 2] > hp) {
+        result = 1;
+        if (((const u8 *)em2f_vitalThresholds)[difficulty * 2 + 1] > hp) {
+            result = 2;
+        }
+    }
+    return result;
+}
+
+// Holds all players and makes them ignore the floor under them for a frame.
+void gufuBindPls(void) {
+    for (u8 i = 0; i < gameState.playerCount; i++) {
+        playerWork[i].floorIgnoreTimer = 1;
+    }
+    BindPlayers();
 }

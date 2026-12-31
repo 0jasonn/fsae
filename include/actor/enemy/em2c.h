@@ -33,15 +33,7 @@ typedef struct Vars_02033708 {
 } Vars_02033708;
 #define V(e) VARS(Vars_02033708, e)
 
-extern const EntityFunc em2c_type1Actions[];
-extern const s8 em2c_restXOffsets[];
-extern const u8 em2c_leverHitbox[];
 extern const u32 flagBits[];
-extern const s8 em2c_liftOffsets[];
-extern const s8 em2c_fxXOffsets[];
-extern const u8 em2c_itemDrops[];
-extern s32 em2c_leverTimers[];
-extern s32 em2c_leverDone;
 
 
 typedef struct Vars_Chain {

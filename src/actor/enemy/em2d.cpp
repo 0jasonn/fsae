@@ -6,6 +6,54 @@
 // Actor em2d, a flower of the plant boss: type 0 is the flower head, with one behaviour for each of the three stages
 // (type2), type 1 its petal. A flower is closed or open; when open, only the player of its colour can hurt it.
 
+void em2c_type0_init_034878(Entity *e);
+void type0_1stDemo(Entity *e);
+void em2c_type0_1stDemoWait_034b44(Entity *e);
+void type0_1stWait(Entity *e);
+void type0_1stOpen(Entity *e);
+void type0_1stCercle(Entity *e);
+void type0_1stClose(Entity *e);
+void type0_2ndDemo(Entity *e);
+void type0_2ndGetdir(Entity *e);
+void em2c_type0_2ndMove_034ea0(Entity *e);
+void type0_2ndAttack(Entity *e);
+void type0_2ndOpen(Entity *e);
+void type0_2ndBlossom(Entity *e);
+void type0_2ndClose(Entity *e);
+void type0_3rdDemo(Entity *e);
+void type0_3rdCercle(Entity *e);
+void type0_3rdOpen(Entity *e);
+void type0_3rdBlossom(Entity *e);
+void type0_3rdClose(Entity *e);
+void type0_3rdAimInit(Entity *e);
+void type0_3rdAimMove(Entity *e);
+void type0_3rdAttack(Entity *e);
+void type0_DieDemo0(Entity *e);
+void type0_DieDemo1(Entity *e);
+void type0_DieDemo2(Entity *e);
+void em2c_type1_init_0356bc(Entity *e);
+void em2c_type1_wait_0356f4(Entity *e);
+void type1_attackWait(Entity *e);
+void type1_attack(Entity *e);
+
+static const u8 em2d_rupeeItems[] = {1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3};
+static const EntityFunc em2d_type0Actions[] = {
+    em2c_type0_init_034878, type0_1stDemo, em2c_type0_1stDemoWait_034b44, type0_1stWait, type0_1stOpen,
+    type0_1stCercle, type0_1stClose, type0_2ndDemo, type0_2ndGetdir, em2c_type0_2ndMove_034ea0, type0_2ndAttack,
+    type0_2ndOpen, type0_2ndBlossom, type0_2ndClose, type0_3rdDemo, type0_3rdCercle, type0_3rdOpen, type0_3rdBlossom,
+    type0_3rdClose, type0_3rdAimInit, type0_3rdAimMove, type0_3rdAttack, type0_DieDemo0, type0_DieDemo1,
+    type0_DieDemo2, PutObjWork,
+};
+static const u8 em2d_closeHitbox[] = {0, 0, 0, 0, 0, 0, 8, 8};
+static const EntityFunc em2d_type1Actions[] = {
+    em2c_type1_init_0356bc, em2c_type1_wait_0356f4, type1_attackWait, type1_attack,
+};
+static const u8 em2d_openHitbox[] = {0xf8, 0, 0, 0, 0, 0, 4, 0xa};
+static const u8 em2d_type1Hitbox[] = {8, 0, 0, 0, 0, 0, 4, 10};
+// Three palettes for each palette of the flower, 7 to 10
+static const u8 em2d_petalColors[][3] = {{8, 9, 10}, {7, 9, 10}, {7, 8, 10}, {7, 8, 9}};
+static UnkStruct_021348c0 em2d_retargetState;
+
 // Per-frame update: runs the current action of the head or petal. In single player mode notes a switch of player, which
 // delays retargeting for 180 frames.
 void Em2d(Entity *e) {
@@ -29,6 +77,9 @@ void Em2d(Entity *e) {
 
 // Creates the petal and stem, then sets health, start action and picture for the stage.
 void em2c_type0_init_034878(Entity *e) {
+    static u8 healthType0[] = {10, 15, 20};
+    static u8 healthType1[] = {25, 30, 40};
+    static u8 healthType2[] = {25, 30, 40};
     if (kukiSet(e) == 0) {
         return;
     }
@@ -38,14 +89,14 @@ void em2c_type0_init_034878(Entity *e) {
             e->timer = 0x78;
             e->subtimer = 0x96;
             e->speed = 0x100;
-            e->health = em2d_healthType0[gameState.level - 1];
+            e->health = healthType0[gameState.level - 1];
             V(e)->orbitRadius = 0x10;
             InitAnimationForceUpdate(e, 3);
             break;
         case 1: {
             e->action = 7;
             e->timer = 0x3c;
-            e->health = em2d_healthType1[gameState.level - 1];
+            e->health = healthType1[gameState.level - 1];
             V(e)->orbitRadius = 0x10;
             InitAnimationForceUpdate(e, 3);
             Entity *fx = GetSetWork(0xf, 2, 0x20);
@@ -58,7 +109,7 @@ void em2c_type0_init_034878(Entity *e) {
             e->action = 0xe;
             e->timer = 0x96;
             e->speed = 0x100;
-            e->health = em2d_healthType2[gameState.level - 1];
+            e->health = healthType2[gameState.level - 1];
             V(e)->orbitRadius = 0x10;
             e->direction = Random() & 0x1f;
             InitAnimationForceUpdate(e, (e->animationState = ((e->direction + 2) >> 2) & 7) + 0x14);
@@ -102,12 +153,13 @@ void type0_1stDemo(Entity *e) {
 
 // Waits, then sets the flower's event flag (its levers appear) and starts to circle.
 void em2c_type0_1stDemoWait_034b44(Entity *e) {
+    static u16 demoSpeeds[] = {384, 384, 512};
     if (--e->timer != 0) {
         return;
     }
     e->action = 3;
     e->timer = 0x5a;
-    e->speed = em2d_demoSpeeds[gameState.level - 1];
+    e->speed = demoSpeeds[gameState.level - 1];
     VE(e->parent)->eventFlags |= (u8)flagBits[V(e)->eventBitIndex];
 }
 
@@ -311,12 +363,13 @@ void type0_2ndClose(Entity *e) {
 
 // Third stage: flies out from the base, then sets the flower's event flag.
 void type0_3rdDemo(Entity *e) {
+    static u16 thirdDemoSpeeds[] = {0x300, 0x300, 0x400};
     MoveDir(e);
     if (--e->timer != 0) {
         return;
     }
     e->action = 0xf;
-    e->speed = em2d_thirdDemoSpeeds[gameState.level - 1];
+    e->speed = thirdDemoSpeeds[gameState.level - 1];
     V(e)->phaseFlags = 1;
     VE(e->parent)->eventFlags |= (u8)flagBits[V(e)->eventBitIndex];
 }
@@ -502,7 +555,8 @@ void type0_DieDemo0(Entity *e) {
 
 // Death scene: shakes for a moment.
 void type0_DieDemo1(Entity *e) {
-    e->x.HALF.HI += em2d_dieSway[e->timer & 3];
+    static s8 dieSway[] = {-2, 2, 2, -2, 0};
+    e->x.HALF.HI += dieSway[e->timer & 3];
     if (++e->timer >= 0x3c) {
         e->timer = 0x1e;
         e->action = 0x18;
@@ -552,7 +606,8 @@ void type1_attackWait(Entity *e) {
 
 // Hops and shoots at a random player (tama 0xd); back to waiting when the flower closes.
 void type1_attack(Entity *e) {
-    e->z.HALF.HI = em2d_attackZ[(e->frame >> 4) & 3];
+    static s8 attackZ[] = {0, 4, -6, 0};
+    e->z.HALF.HI = attackZ[(e->frame >> 4) & 3];
     e->parent->z.HALF.HI = e->z.HALF.HI;
     if (e->frame & 1) {
         Entity *proj = GetTamaWork(0xd);
@@ -682,7 +737,7 @@ void differentColSet(Entity *e) {
     if (KnifeApp_isWirelessMode(KnifeApp_getInstance()) == 0) {
         return;
     }
-    V(e)->petal->spriteSettings.basePalette = em2d_petalColors[e->spriteSettings.palette][Random() % (gameState.playerCount - 1)];
+    V(e)->petal->spriteSettings.basePalette = em2d_petalColors[e->spriteSettings.palette - 7][Random() % (gameState.playerCount - 1)];
     V(e)->petal->spriteSettings.palette = V(e)->petal->spriteSettings.basePalette;
 }
 
@@ -809,12 +864,13 @@ void flowerDie(Entity *e) {
 
 // Spits a seed (tama 0xe) from the mouth in the facing direction.
 void seedSet(Entity *e) {
+    static s8 seedOffsets[] = {0, -14, 10, -9, 14, 4, 11, 11, 0, 15, -11, 11, -14, 4, -10, -9, 0, 0};
     Entity *proj = GetTamaWork(0xe);
     if (proj == NULL) {
         return;
     }
     proj->direction = e->animationState << 2;
-    ObjPosCopyOfs32(e, proj, em2d_seedOffsets[e->animationState * 2] << 16, em2d_seedOffsets[e->animationState * 2 + 1] << 16);
+    ObjPosCopyOfs32(e, proj, seedOffsets[e->animationState * 2] << 16, seedOffsets[e->animationState * 2 + 1] << 16);
     EnqueueSFX(0xa5);
 }
 

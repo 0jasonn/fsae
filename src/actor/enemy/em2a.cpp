@@ -10,6 +10,146 @@
 // the players must hit. Form 2 splits into four copies, one of them real; form 3 is only visible to one player. The
 // first function, em02_div, belongs to em02.
 
+void em2a_shadowinit(Entity *e);
+void em2a_shadowmove(Entity *e);
+void em2a_init(Entity *e);
+void em2a_demowait(Entity *e);
+void em2a_jumpmove2(Entity *e);
+void em2a_move2land(Entity *e);
+void em2a_move(Entity *e);
+void em2a_boyon(Entity *e);
+void em2a_buttobi(Entity *e);
+void em2a_buttobiwait(Entity *e);
+void em2a_ice(Entity *e);
+void em2a_coreapper(Entity *e);
+void em2a_corewait(Entity *e);
+void em2a_coremove(Entity *e);
+void em2a_move3(Entity *e);
+void em2a_move3wait(Entity *e);
+void em2a_biribiri(Entity *e);
+void em2a_coreapperwait(Entity *e);
+void em2a_coredemomove(Entity *e);
+
+static const EntityFunc em2a_secondaryActions[] = {em2a_shadowinit, em2a_shadowmove};
+static const u8 em2a_health3[] = {0xc, 0xc, 0xa, 0xd2};
+static const u8 em2a_health0[] = {2, 2, 2, 50};
+static const u8 em2a_health1[] = {8, 8, 6, 110};
+static const u8 em2a_health2[] = {0xa, 0xa, 8, 0xa0};
+static const u8 em2a_landTimers1[] = {8, 12, 14, 26};
+static const u8 em2a_landTimers2[] = {3, 4, 5, 6};
+
+// Animations: frame index, duration, flip and frame bits of every step; bit 0x80 ends the list and is followed by the
+// number of bytes to go back.
+static const u8 em2a_anim1[] = {
+    1, 5, 0, 1, 2, 7, 0, 1, 4, 255, 0, 0, 5, 255, 0, 0, 1, 4, 0, 1, 2, 6, 0, 1,
+    2, 255, 0, 0x80,
+};
+static const u8 em2a_anim4[] = {8, 4, 0, 0, 9, 4, 0, 0x80, 8, 0};
+static const u8 em2a_anim5[] = {6, 5, 0, 1, 7, 5, 0, 1, 6, 5, 0, 1, 6, 255, 0, 0x80};
+static const u8 em2a_anim30[] = {
+    51, 20, 0, 0xb, 52, 6, 0, 0xb, 51, 8, 0, 0xb, 52, 6, 0, 0xb, 51, 10, 0, 0xb, 53, 8, 0, 0xb,
+    54, 8, 0, 0xb, 55, 8, 0, 9, 56, 8, 0, 9, 57, 8, 0, 1, 58, 20, 0, 1, 59, 156, 0, 1,
+    59, 60, 0, 0x81, 4, 0,
+};
+static const u8 em2a_anim18[] = {18, 2, 0, 0, 19, 2, 0, 0, 20, 10, 0, 0, 18, 46, 0, 0, 18, 255, 0, 0x80};
+static const u8 em2a_anim6[] = {16, 255, 0, 0x80};
+static const u8 em2a_anim2[] = {1, 6, 0, 0, 2, 8, 0, 0, 3, 20, 0, 0, 4, 1, 0, 0x41, 4, 4, 0, 1, 5, 4, 0, 0x80, 8, 0};
+static const u8 em2a_anim0[] = {0, 15, 0, 0, 1, 15, 0, 0, 4, 14, 0, 0, 5, 15, 0, 0x80, 0x10, 0};
+static const u8 em2a_anim11[] = {
+    18, 5, 0, 1, 19, 7, 0, 1, 21, 255, 0, 0, 22, 255, 0, 0, 18, 4, 0, 1, 19, 6, 0, 1,
+    19, 255, 0, 0x80, 4, 0,
+};
+static const u8 em2a_anim12[] = {
+    18, 6, 0, 0, 19, 8, 0, 0, 20, 20, 0, 0, 21, 1, 0, 0x41, 21, 4, 0, 1, 22, 4, 0, 0x80,
+    8, 0,
+};
+static const u8 em2a_anim13[] = {27, 4, 0, 0, 28, 5, 0, 0, 29, 7, 0, 0, 30, 8, 0, 0, 31, 8, 0, 0, 31, 255, 0, 0x80};
+static const u8 em2a_anim14[] = {25, 4, 0, 0, 26, 4, 0, 0x80, 8, 0};
+static const u8 em2a_anim15[] = {23, 5, 0, 1, 24, 5, 0, 1, 23, 5, 0, 1, 23, 255, 0, 0x80};
+static const u8 em2a_anim20[] = {34, 15, 0, 0, 35, 15, 0, 0, 38, 14, 0, 0, 39, 15, 0, 0x80, 0x10, 0};
+static const u8 em2a_anim16[] = {33, 255, 0, 0x80};
+static const u8 em2a_anim17[] = {32, 255, 0, 0x80};
+static const u8 em2a_anim9[] = {
+    1, 2, 0, 0, 2, 2, 0, 0, 3, 10, 0, 0, 1, 3, 0, 0, 0, 12, 0, 0, 9, 12, 0, 0,
+    8, 14, 0, 0, 9, 10, 0, 0x80, 0x10, 0,
+};
+static const u8 em2a_anim28[] = {35, 2, 0, 0, 36, 2, 0, 0, 37, 10, 0, 0, 35, 46, 0, 0, 35, 255, 0, 0x80};
+static const u8 em2a_anim25[] = {40, 5, 0, 1, 41, 5, 0, 1, 40, 5, 0, 1, 40, 255, 0, 0x80};
+static const u8 em2a_anim33[] = {255, 3, 0, 0, 118, 2, 0, 0, 255, 3, 0, 0, 119, 2, 0, 0x80, 0x10, 0};
+static const u8 em2a_anim27[] = {49, 255, 0, 0x80};
+static const u8 em2a_anim22[] = {
+    35, 6, 0, 0, 36, 8, 0, 0, 37, 20, 0, 0, 38, 1, 0, 0x41, 38, 4, 0, 1, 39, 4, 0, 0x80,
+    8, 0,
+};
+static const u8 em2a_anim23[] = {44, 4, 0, 0, 45, 5, 0, 0, 46, 7, 0, 0, 47, 8, 0, 0, 48, 8, 0, 0, 48, 255, 0, 0x80};
+static const u8 em2a_anim24[] = {42, 4, 0, 0, 43, 4, 0, 0x80, 8, 0};
+static const u8 em2a_anim19[] = {
+    18, 2, 0, 0, 19, 2, 0, 0, 20, 10, 0, 0, 18, 3, 0, 0, 17, 12, 0, 0, 26, 12, 0, 0,
+    25, 14, 0, 0, 26, 10, 0, 0x80, 0x10, 0,
+};
+static const u8 em2a_anim7[] = {15, 255, 0, 0x80};
+static const u8 em2a_anim26[] = {50, 255, 0, 0x80};
+static const u8 em2a_anim29[] = {
+    35, 2, 0, 0, 36, 2, 0, 0, 37, 10, 0, 0, 35, 3, 0, 0, 34, 12, 0, 0, 43, 12, 0, 0,
+    42, 14, 0, 0, 43, 10, 0, 0x80, 0x10, 0,
+};
+static const u8 em2a_anim8[] = {1, 2, 0, 0, 2, 2, 0, 0, 3, 10, 0, 0, 1, 46, 0, 0, 1, 255, 0, 0x80};
+static const u8 em2a_anim21[] = {
+    35, 5, 0, 1, 36, 7, 0, 1, 38, 255, 0, 0, 39, 255, 0, 0, 35, 4, 0, 1, 36, 6, 0, 1,
+    36, 255, 0, 0x80,
+};
+static const u8 em2a_anim3[] = {10, 4, 0, 0, 11, 5, 0, 0, 12, 7, 0, 0, 13, 8, 0, 0, 14, 8, 0, 0, 14, 255, 0, 0x80};
+static const u8 em2a_anim10[] = {17, 15, 0, 0, 18, 15, 0, 0, 21, 14, 0, 0, 22, 15, 0, 0x80, 0x10, 0};
+static const u8 em2a_anim32[] = {59, 255, 0, 0x81, 4, 0};
+static const u8 em2a_anim31[] = {60, 12, 0, 1, 61, 8, 0, 1, 62, 12, 0, 1, 63, 8, 0, 0x81, 0x10, 0};
+extern const u8 *const em2a_anims[] = {
+    em2a_anim0, em2a_anim1, em2a_anim2, em2a_anim3, em2a_anim4, em2a_anim5, em2a_anim6, em2a_anim7, em2a_anim8,
+    em2a_anim9, em2a_anim10, em2a_anim11, em2a_anim12, em2a_anim13, em2a_anim14, em2a_anim15, em2a_anim16,
+    em2a_anim17, em2a_anim18, em2a_anim19, em2a_anim20, em2a_anim21, em2a_anim22, em2a_anim23, em2a_anim24,
+    em2a_anim25, em2a_anim26, em2a_anim27, em2a_anim28, em2a_anim29, em2a_anim30, em2a_anim31, em2a_anim32,
+    em2a_anim33,
+};
+
+static const u16 em2a_wallMasks[] = {0xe, 0xe000, 0xe0, 0xe00};
+static const u8 em2a_hitbox[] = {0, 0, 0, 0, 0, 0, 14, 14};
+static const u8 *em2a_healthTable[] = {em2a_health0, em2a_health1, em2a_health2, em2a_health3};
+static const u8 em2a_hitboxType1[] = {0, 0, 0, 0, 0, 0, 8, 8};
+static const u8 em2a_corePartHitbox1[] = {8, 0, 0, 0, 0, 0, 4, 4};
+static const u8 em2a_corePartHitbox3[] = {0xf8, 0, 0, 0, 0, 0, 4, 4};
+static const EntityFunc em2a_actions[] = {
+    em2a_init, em2a_demowait, em2a_jumpmove2, em2a_move2land, em2a_move, em2a_boyon, em2a_buttobi, em2a_buttobiwait,
+    em2a_ice, em2a_coreapper, em2a_corewait, em2a_coremove, em2a_move3, em2a_move3wait, em2a_biribiri,
+    em2a_coreapperwait, em2a_coredemomove,
+};
+static const u8 em2a_landTimers0[] = {20, 24, 26, 30};
+static const u8 em2a_corePartHitbox2[] = {0, 0xf8, 0, 0, 0, 0, 4, 4};
+static const u8 em2a_hitboxType2[] = {0, 0, 0, 0, 0, 0, 12, 12};
+// Type of the four parts, by formation
+static const u8 em2a_corePartTypes[][4] = {
+    {0, 1, 3, 2}, {0, 2, 1, 3}, {0, 2, 3, 1}, {0, 3, 1, 2}, {1, 0, 3, 2}, {1, 2, 0, 3}, {1, 3, 0, 2}, {1, 3, 2, 0},
+    {2, 0, 3, 1}, {2, 1, 0, 3}, {2, 1, 3, 0}, {2, 3, 0, 1}, {3, 0, 2, 1}, {3, 1, 0, 2}, {3, 1, 2, 0}, {3, 2, 0, 1},
+};
+static const u8 em2a_debrisItems[][6] = {
+    {1, 1, 1, 1, 1, 0xff}, {2, 2, 3, 3, 0xff, 0}, {3, 3, 3, 6, 0xff, 0}, {6, 6, 6, 0xff, 0, 0}, {9, 8, 8, 8, 0xff, 0},
+};
+static const u8 em2a_corePartHitbox0[] = {0, 8, 0, 0, 0, 0, 4, 4};
+static const s8 em2a_shadowOffsets[] = {0, -32, 32, -32, 32, 0, 32, 32, 0, 32, -32, 32, -32, 0, -32, -32};
+static const u8 em2a_subtimers[] = {3, 4, 5, 3, 4, 6, 3, 4};
+// Per type table of the four landing subtimers
+static const u8 *em2a_landTimerTables[] = {em2a_landTimers0, em2a_landTimers1, em2a_landTimers2};
+// Pattern of a part, by its type
+static const u8 em2a_corePatterns[][4] = {
+    {0, 0xff, 0xff, 0xff}, {0, 0xff, 0xff, 0xff}, {0, 0xff, 0xff, 0xff}, {0, 0xff, 0xff, 0xff}, {1, 0, 0xff, 0xff},
+    {1, 0, 0xff, 0xff}, {1, 0, 0xff, 0xff}, {1, 0, 0xff, 0xff}, {1, 2, 0, 0xff}, {2, 0, 1, 0xff}, {1, 2, 0, 0xff},
+    {2, 0, 1, 0xff}, {2, 0, 3, 1}, {3, 2, 0, 1}, {1, 3, 0, 2}, {2, 3, 1, 0},
+};
+static const u16 em2a_waitTimes[] = {240, 180, 240, 120, 180, 300, 360, 240};
+static const u8 em2a_coreHitbox[] = {0, 0, 28, 26, 26, 28, 6, 6};
+// Indexed by the part number in timer
+static const void *em2a_corePartHitboxes[] = {
+    em2a_corePartHitbox0, em2a_corePartHitbox1, em2a_corePartHitbox2, em2a_corePartHitbox3,
+};
+
 // em02 divides: two em03 that are partners appear beside it, the spawner's count goes up, and it removes itself.
 void em02_div(Entity *e) {
     s8 count = 0;
@@ -261,8 +401,6 @@ void em2a_jumpmove2(Entity *e) {
     }
     UpdateGravity(e, 0x1000);
 }
-
-extern const u8 *em2a_landTimerTables[]; // em2a_landTimerTables: per type table of the four landing subtimers
 
 // em2a_move2land (0x0203120c): once the jump animation reports its frame, picks a random side and a subtimer from the
 // type's table, starts the landing and plays the sound of the form (the shadow form hides instead).
@@ -785,13 +923,6 @@ typedef struct Vars_BossPart {
     /* 74 */ u8 subtimerStart;
 } Vars_BossPart;
 #define VP(e) VARS(Vars_BossPart, e)
-
-extern const u8 *const em2a_healthTable[];
-extern const u8 em2a_debrisItems[][6];
-extern const u16 em2a_waitTimes[];
-
-extern const u8 em2a_corePartTypes[][4];
-extern const u8 em2a_corePatterns[][4];
 
 // Sets up a shadow copy of form 2 from the parent's picture; only the real one (timer not 0) can be hit.
 void em2a_shadowinit(Entity *e) {

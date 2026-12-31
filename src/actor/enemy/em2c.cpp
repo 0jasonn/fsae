@@ -17,10 +17,102 @@ typedef struct Vars_Em2c {
 } Vars_Em2c;
 #define VM(e) VARS(Vars_Em2c, e)
 
-extern const EntityFunc em2c_actions[];
-extern const EntityFunc em2c_typeActions[];
-extern const EntityFunc em2c_type0Actions[];
-extern const u8 em2c_hitbox[];
+void em2c_normal(Entity *e);
+void em2c_knockback(Entity *e);
+void em2c_type0_init_033378(Entity *e);
+void em2c_type0_1stDemoWait_0333f0(Entity *e);
+void type0_1stMove(Entity *e);
+void type0_2ndDemoWait(Entity *e);
+void em2c_type0_2ndMove_0335b0(Entity *e);
+void type0_3rdDemoWait(Entity *e);
+void type0_3rdMove(Entity *e);
+void type0_Die(Entity *e);
+void em2c_type0(Entity *e);
+void em2c_type1(Entity *e);
+void em2c_type2(Entity *e);
+void em2c_type3(Entity *e);
+void em2c_type4(Entity *e);
+void type1_appear(Entity *e);
+void type1_lift(Entity *e);
+void em2c_type1_move(Entity *e);
+void em2c_type1_vanish(Entity *e);
+void em2c_type1_wait_033b38(Entity *e);
+
+static const u8 em2c_itemDrops[] = {0, 7, 0, 0, 0, 7, 0, 0};
+static const s8 em2c_pushXOffsets[] = {-8, 8};
+static const EntityFunc em2c_actions[] = {
+    em2c_normal, em2c_knockback, KnockbackMove, EmDie, GenericConfused, EnemyVanish,
+};
+static const u8 em2c_hitbox[] = {0, 0, 0, 0, 0, 0, 16, 16};
+static const u8 em2c_pushMasks[] = {32, 16};
+static const s8 em2c_liftOffsets[] = {0, 12, -10, 0, 0, -12, 10, 0};
+static const EntityFunc em2c_type0Actions[] = {
+    em2c_type0_init_033378, em2c_type0_1stDemoWait_0333f0, type0_1stMove, type0_2ndDemoWait,
+    em2c_type0_2ndMove_0335b0, type0_3rdDemoWait, type0_3rdMove, type0_Die,
+};
+static const s8 em2c_restXOffsets[] = {-20, 20};
+static const u8 em2c_pushSpeeds[] = {24, 8};
+static s32 em2c_leverDone;
+static s32 em2c_leverTimers[2];
+static const EntityFunc em2c_typeActions[] = {em2c_type0, em2c_type1, em2c_type2, em2c_type3, em2c_type4};
+
+// Animations: frame index, duration, flip and frame bits of every step; bit 0x80 ends the list and is followed by the
+// number of bytes to go back.
+static const u8 em2c_anim0[] = {37, 32, 0, 1, 38, 2, 0, 0, 39, 6, 0, 0, 40, 6, 0, 0x80, 0x10, 0};
+
+static const s8 em2c_fxXOffsets[] = {48, -48};
+static const EntityFunc em2c_type1Actions[] = {
+    em2c_type1_init_033744, type1_appear, type1_lift, em2c_type1_move, em2c_type1_vanish, em2c_type1_wait_033b38,
+};
+static const u8 em2c_leverHitbox[] = {0, 0, 0, 0, 0, 0, 6, 6};
+
+static const u8 em2c_anim1[] = {26, 0, 0, 0x80};
+static const u8 em2c_anim2[] = {26, 0, 1, 0x80};
+static const u8 em2c_anim3[] = {0, 0, 0, 0x80};
+static const u8 em2c_anim4[] = {1, 8, 0, 0, 3, 8, 0, 0, 5, 8, 0, 0x80, 4, 0};
+static const u8 em2c_anim5[] = {2, 8, 0, 0, 4, 8, 0, 0, 6, 8, 0, 0x80, 4, 0};
+static const u8 em2c_anim6[] = {3, 4, 0, 0, 1, 4, 0, 0, 0, 255, 0, 0x80, 4, 0};
+static const u8 em2c_anim7[] = {4, 4, 0, 0, 2, 4, 0, 0, 255, 255, 0, 0x80, 4, 0};
+static const u8 em2c_anim8[] = {9, 4, 0, 0, 6, 7, 0, 0, 7, 10, 0, 0, 8, 14, 0, 0, 7, 4, 0, 0, 6, 2, 0, 0x80, 0x18, 0};
+static const u8 em2c_anim9[] = {
+    8, 16, 0, 0, 7, 24, 0, 0x10, 10, 16, 0, 0x21, 9, 8, 0, 0, 8, 8, 0, 0, 7, 4, 0, 0,
+    6, 2, 0, 0, 9, 4, 0, 0, 6, 7, 0, 0, 7, 10, 0, 0, 8, 14, 0, 0, 7, 4, 0, 0,
+    6, 2, 0, 0, 9, 4, 0, 0, 6, 7, 0, 0, 7, 10, 0, 0, 8, 14, 0, 0, 7, 4, 0, 0,
+    6, 2, 0, 0x80,
+};
+static const u8 em2c_anim10[] = {33, 5, 0, 0, 34, 5, 0, 0, 35, 5, 0, 0, 36, 5, 0, 0x80, 0x10, 0};
+static const u8 em2c_anim14[] = {31, 255, 1, 0x80};
+static const u8 em2c_anim12[] = {31, 255, 3, 0x80};
+static const u8 em2c_anim11[] = {29, 255, 2, 0x80};
+static const u8 em2c_anim13[] = {30, 255, 1, 0x80};
+static const u8 em2c_anim15[] = {29, 255, 0, 0x80};
+static const u8 em2c_anim16[] = {31, 255, 0, 0x80};
+static const u8 em2c_anim17[] = {30, 255, 0, 0x80};
+static const u8 em2c_anim18[] = {31, 255, 2, 0x80};
+static const u8 em2c_anim19[] = {32, 255, 0, 0x80};
+static const u8 em2c_anim20[] = {23, 8, 0, 0, 24, 20, 0, 0, 25, 8, 0, 1, 25, 255, 0, 0x80};
+static const u8 em2c_anim21[] = {20, 8, 0, 0, 21, 20, 0, 0, 22, 8, 0, 1, 22, 255, 0, 0x80};
+static const u8 em2c_anim22[] = {17, 8, 0, 0, 18, 20, 0, 0, 19, 8, 0, 1, 19, 255, 0, 0x80};
+static const u8 em2c_anim23[] = {14, 8, 0, 0, 15, 20, 0, 0, 16, 8, 0, 1, 16, 255, 0, 0x80};
+static const u8 em2c_anim24[] = {11, 8, 0, 0, 12, 20, 0, 0, 13, 8, 0, 1, 13, 255, 0, 0x80};
+static const u8 em2c_anim25[] = {14, 8, 1, 0, 15, 20, 1, 0, 16, 8, 1, 1, 16, 255, 1, 0x80};
+static const u8 em2c_anim26[] = {17, 8, 1, 0, 18, 20, 1, 0, 19, 8, 1, 1, 19, 255, 1, 0x80};
+static const u8 em2c_anim27[] = {20, 8, 1, 0, 21, 20, 1, 0, 22, 8, 1, 1, 22, 255, 1, 0x80};
+static const u8 em2c_anim28[] = {
+    41, 6, 0, 0, 42, 2, 0, 0, 43, 6, 0, 0, 44, 6, 0, 0, 37, 32, 0, 1, 38, 2, 0, 0,
+    39, 6, 0, 0, 40, 6, 0, 0x80, 0x10, 0,
+};
+static const u8 em2c_anim29[] = {
+    41, 6, 0, 0, 42, 2, 0, 0, 43, 6, 0, 0, 44, 6, 0, 0, 41, 6, 0, 0, 42, 2, 0, 0,
+    43, 6, 0, 0, 44, 6, 0, 0, 41, 6, 0, 0, 42, 2, 0, 0, 43, 6, 0, 0, 44, 6, 0, 0,
+    37, 32, 0, 1, 38, 2, 0, 0, 39, 6, 0, 0, 40, 6, 0, 0x80, 0x10, 0,
+};
+extern const u8 *const em2c_anims[] = {
+    em2c_anim0, em2c_anim1, em2c_anim2, em2c_anim3, em2c_anim4, em2c_anim5, em2c_anim6, em2c_anim7, em2c_anim8,
+    em2c_anim9, em2c_anim10, em2c_anim11, em2c_anim12, em2c_anim13, em2c_anim14, em2c_anim15, em2c_anim16,
+    em2c_anim17, em2c_anim18, em2c_anim19, em2c_anim20, em2c_anim21, em2c_anim22, em2c_anim23, em2c_anim24,
+    em2c_anim25, em2c_anim26, em2c_anim27, em2c_anim28, em2c_anim29,
+};
 
 // Per-frame update: runs the handler for the enemy's condition; a kind 0x10 contact ends the player's move (state 6).
 void Em2c(Entity *e) {
@@ -229,9 +321,6 @@ void em2c_type1_init_033744(Entity *e) {
     InitAnimationForceUpdate(e, (u8)(V(e)->side + 1));
 }
 
-extern const u8 em2c_pushSpeeds[];
-extern const u8 em2c_pushMasks[];
-extern const s8 em2c_pushXOffsets[];
 extern u16 playerKeysPrev[];
 
 // Once its event flag is set, slides out to its place.

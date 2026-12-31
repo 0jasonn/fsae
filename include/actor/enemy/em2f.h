@@ -21,24 +21,12 @@ typedef struct Vars_02036ca4 {
 
 #include "engine/blend_request.h"
 #include "engine/map_state.h"
-extern const EntityFunc em2f_actions[];
-extern const u8 em2f_hitbox[];
-extern const u8 em2f_healthByDifficulty[];
 extern const u8 em2f_mapData[];
 #include "engine/pltt_upload_mask.h"
 #include "engine/cockpit_state.h"
-extern const u16 em2f_tsubomiSpeeds[];
 extern const u32 flagBits[];
 extern const s16 trigTable[];
-extern const u8 em2f_fiveAttackCounts[];
 #include "engine/frame_counter.h"
-extern const u8 em2f_slotNext[][8];
-extern const u16 *const em2f_tsubomiPaths[];
-extern const u8 em2f_moveGateMasks[];
-extern const u8 em2f_stormPlayerBits[];
-extern const u16 *const em2f_stormPaths[];
-extern const u16 *const em2f_fivePaths[];
-extern const u8 em2f_vitalThresholds[][2];
 
 void em2f_stormSmash(Entity *e); // 0x020379d8
 void stormMove(Entity *e);       // 0x02038414

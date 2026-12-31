@@ -37,15 +37,6 @@ typedef struct Vars_Counter {
 } Vars_Counter;
 
 #include "engine/map_state.h"
-extern const u8 em2a_hitbox[];
-extern const EntityFunc em2a_secondaryActions[];
-extern const EntityFunc em2a_actions[];
-extern const u8 em2a_subtimers[];
-extern const u8 em2a_hitboxType1[];
-extern const u8 em2a_hitboxType2[];
-extern const u8 em2a_coreHitbox[];
-extern const u16 em2a_wallMasks[];
-extern const s8 em2a_shadowOffsets[];
 void shadowSet(Entity *e);              // original shadowSet(OBJ_WORK_*)
 
 #endif

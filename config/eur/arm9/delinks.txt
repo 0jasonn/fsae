@@ -2226,14 +2226,19 @@ src/actor/enemy/em02.cpp:
 src/actor/enemy/em2a.cpp:
     complete
     .text       start:0x02030a14 end:0x02032edc
+    .rodata     start:0x020d0a00 end:0x020d0e8c
+    .data       start:0x020f263c end:0x020f2668
 
 src/actor/enemy/em2b.cpp:
     complete
     .text       start:0x02032edc end:0x02033290
+    .rodata     start:0x020d0e8c end:0x020d0eb8
 
 src/actor/enemy/em2c.cpp:
     complete
     .text       start:0x02033290 end:0x02034124
+    .rodata     start:0x020d0eb8 end:0x020d119c
+    .bss        start:0x021348b4 end:0x021348c0
 
 src/actor/enemy/set1st.cpp:
     complete
@@ -2246,18 +2251,22 @@ src/actor/enemy/em2c_chain.cpp:
 src/actor/enemy/em2d.cpp:
     complete
     .text       start:0x020347dc end:0x020361e8
+    .rodata     start:0x020d119c end:0x020d1248
+    .data       start:0x020f2668 end:0x020f2698
+    .bss        start:0x021348c0 end:0x021348c8
 
 src/actor/enemy/em2e.cpp:
     complete
     .text       start:0x020361e8 end:0x02036ca4
+    .rodata     start:0x020d1248 end:0x020d1428
+    .data       start:0x020f2698 end:0x020f26a8
+    .bss        start:0x021348c8 end:0x021348cc
 
 src/actor/enemy/em2f.cpp:
     complete
-    .text       start:0x02036ca4 end:0x020382fc
-
-src/actor/enemy/em2f_storm.cpp:
-    complete
-    .text       start:0x020382fc end:0x02038544
+    .text       start:0x02036ca4 end:0x02038544
+    .rodata     start:0x020d1428 end:0x020d1814
+    .data       start:0x020f26a8 end:0x020f26b8
 
 src/actor/enemy/em03.cpp:
     complete

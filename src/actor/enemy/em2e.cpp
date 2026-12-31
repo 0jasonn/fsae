@@ -20,17 +20,74 @@ typedef struct Vars_02036314 {
 } Vars_02036314;
 #define V(e) VARS(Vars_02036314, e)
 
-extern const EntityFunc em2e_actions[];
-extern const u8 em2e_hitbox[];
 #include "engine/map_state.h"
-extern const u16 em2e_hideTimes[];
-extern const u32 em2e_resourceIds[];
-extern const u32 em2e_modeMasks[];
 
 typedef struct Vars_Flag {
     /* 00 */ u8 unk_00[0x70];
     /* 70 */ s32 spawnFlag;
 } Vars_Flag;
+
+void em2e_init(Entity *e);
+void em2e_gatherwait(Entity *e);
+void em2e_sign(Entity *e);
+void em2e_move(Entity *e);
+void em2e_break(Entity *e);
+void em2e_hide(Entity *e);
+void em2e_die(Entity *e);
+
+static const u16 em2e_hideTimes[] = {0x5dc, 0x4b0, 0x384, 0};
+s32 em2e_type4Hidden; // flag set by em2e
+static const EntityFunc em2e_actions[] = {
+    em2e_init, em2e_gatherwait, em2e_sign, em2e_move, em2e_break, em2e_hide, em2e_die,
+};
+
+// Animations: frame index, duration, flip and frame bits of every step; bit 0x80 ends the list and is followed by the
+// number of bytes to go back.
+static const u8 em2e_anim0[] = {0, 5, 0, 1, 1, 5, 0, 0, 0, 5, 0, 0, 2, 5, 0, 0, 3, 5, 0, 0, 4, 5, 0, 0x80, 0x18, 0};
+static const u8 em2e_anim1[] = {
+    43, 1, 0, 0, 5, 4, 0, 0, 43, 1, 0, 0, 6, 4, 0, 0, 43, 1, 0, 0, 7, 4, 0, 0,
+    43, 1, 0, 0, 8, 4, 0, 0, 43, 1, 0, 0, 9, 4, 0, 0, 43, 1, 0, 0, 10, 4, 0, 0x80,
+    0x30, 0,
+};
+static const u8 em2e_anim2[] = {
+    44, 1, 0, 0, 12, 3, 0, 0, 44, 1, 0, 0, 13, 3, 0, 0, 44, 1, 0, 0, 14, 3, 0, 0,
+    44, 1, 0, 0, 15, 3, 0, 0, 44, 1, 0, 0, 16, 3, 0, 0x80, 0x28, 0,
+};
+static const u8 em2e_anim3[] = {
+    45, 1, 0, 0, 18, 2, 0, 0, 45, 1, 0, 0, 19, 2, 0, 0, 45, 1, 0, 0, 20, 2, 0, 0,
+    45, 1, 0, 0, 21, 2, 0, 0, 45, 1, 0, 0, 22, 2, 0, 0x80, 0x28, 0,
+};
+static const u8 em2e_anim4[] = {24, 4, 0, 0, 25, 4, 0, 0, 26, 4, 0, 0, 27, 4, 0, 0, 28, 4, 0, 0x80, 0x14, 0};
+static const u8 em2e_anim5[] = {39, 4, 0, 0, 35, 4, 0, 0, 36, 4, 0, 0, 37, 4, 0, 0, 38, 4, 0, 0x80, 0x10, 0};
+static const u8 em2e_anim6[] = {39, 5, 0, 0, 40, 3, 0, 0, 41, 3, 0, 0, 41, 255, 0, 0x80};
+static const u8 em2e_anim7[] = {
+    29, 4, 0, 0, 30, 4, 0, 0, 31, 4, 0, 0, 32, 4, 0, 0, 33, 4, 0, 0, 34, 4, 0, 0x80,
+    0x18, 0,
+};
+static const u8 em2e_anim8[] = {
+    62, 9, 0, 0, 63, 9, 0, 0, 64, 9, 0, 0, 65, 9, 0, 0, 66, 9, 0, 0, 67, 9, 0, 0x80,
+    0x18, 0,
+};
+static const u8 em2e_anim9[] = {57, 3, 0, 0, 58, 3, 0, 0, 59, 3, 0, 0, 60, 3, 0, 0, 61, 3, 0, 0, 61, 255, 0, 0x80};
+static const u8 em2e_anim10[] = {
+    46, 4, 0, 0, 47, 4, 0, 0, 48, 4, 0, 0, 49, 4, 0, 0, 50, 4, 0, 0, 51, 4, 0, 0,
+    52, 4, 0, 0, 53, 4, 0, 0, 54, 4, 0, 0, 55, 4, 0, 0, 56, 4, 0, 0, 42, 4, 0, 0,
+    42, 4, 0, 0x80,
+};
+static const u8 em2e_anim11[] = {41, 3, 0, 0, 40, 3, 0, 0x80, 8, 0};
+extern const u8 *const em2e_anims[] = {
+    em2e_anim0, em2e_anim1, em2e_anim2, em2e_anim3, em2e_anim4, em2e_anim5, em2e_anim6, em2e_anim7, em2e_anim8,
+    em2e_anim9, em2e_anim10, em2e_anim11,
+};
+
+static const u32 em2e_resourceIds[] = {0x1a7, 0x1a8};
+static const u8 em2e_modeWeights3[] = {0, 94, 30, 68, 64};
+static const u8 em2e_modeWeights0[] = {120, 85, 51};
+static const u8 em2e_hitbox[] = {0, 0, 10, 7, 7, 10, 14, 14};
+static const u8 em2e_modeWeights1[] = {84, 84, 44, 44};
+static const u8 em2e_modeWeights2[] = {0, 94, 44, 58, 60};
+// For GetWeightedRandomIndex, by type - 1
+static const u8 *em2e_modeWeights[] = {em2e_modeWeights0, em2e_modeWeights1, em2e_modeWeights2, em2e_modeWeights3};
 
 // Per-frame update: runs the current action; a player it touches gets the lasting effect of set 0x55 (status bit
 // 0x400).
@@ -372,7 +429,7 @@ void atSelect(Entity *e) {
     } else {
         u8 mode;
         do {
-            mode = GetWeightedRandomIndex(em2e_modeMasks[e->type - 1]);
+            mode = GetWeightedRandomIndex((u32)em2e_modeWeights[e->type - 1]);
         } while (V(e)->mode == mode || (mode == 2 && V(e)->fxSpawned != 0));
         V(e)->mode = mode;
     }
