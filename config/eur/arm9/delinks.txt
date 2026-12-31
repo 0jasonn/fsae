@@ -281,6 +281,10 @@ src/engine/table_scan.cpp:
     complete
     .text       start:0x0200c09c end:0x0200c11c
 
+src/engine/exception_unexpected.cpp:
+    complete
+    .text       start:0x0200c11c end:0x0200c17c
+
 src/engine/find_handler.cpp:
     complete
     .text       start:0x0200c17c end:0x0200c358
