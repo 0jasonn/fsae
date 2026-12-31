@@ -4123,7 +4123,7 @@ src/knife/comm/singleplay_waitpartner.cpp:
 
 src/knife/comm/single_play.cpp:
     complete
-    .text       start:0x02099550 end:0x020996a8
+    .text       start:0x02099550 end:0x02099704
 
 src/knife/comm/singleplay_objmove.cpp:
     complete

@@ -94,3 +94,21 @@ void Knife_Single_SinglePlay_ChangeFormationNo(void *self, PlayerData *player0, 
     sp->reqKind = 2;
     sp->reqNo = 0xff;
 }
+
+// SinglePlay::ChangeFormationNoDirect(PL_WORK_ *, PL_WORK_ *) (0x020996a8): starts a formation in the direction the
+// controlling player faces, unless the partner already walks in one
+void Knife_Single_SinglePlay_ChangeFormationNoDirect(void *self, PlayerData *player0, PlayerData *player1) {
+    SinglePlayWork *sp;
+    s32 facing;
+
+    sp = (SinglePlayWork *)self;
+    if (sp->formationNo == 0) {
+        facing = sp->contNo != 0 ? player1->entity->animationState : player0->entity->animationState;
+        sp->formationNo = ((facing >> 1) + 1) % 4 + 1;
+        sp->flags07 = sp->flags07 | 4;
+    } else {
+        return;
+    }
+    sp->inFormation = 1;
+    Knife_Single_SinglePlay_InitializeFormation(self);
+}
