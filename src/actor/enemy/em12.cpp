@@ -3,11 +3,68 @@
 #include "types.h"
 #include "actor/enemy/em12.h"
 #include "actor/enemy/em12_wait2.h"
+#include "actor/enemy/em09.h"
 
 // Actor em12: hidden in the floor of an area until its condition is met, then it wakes when a player is in its area
 // box, hops after players, returns home and goes back to sleep.
 
-extern const u8 em12_actions[]; // knockback table of em12
+void em12_init(Entity *e);
+void em12_wait(Entity *e);
+void em12_wakeup(Entity *e);
+void em12_move(Entity *e);
+void em12_return(Entity *e);
+void em12_sleep(Entity *e);
+
+static const s8 em12_walkOffsets[] = {-8, -10, 8, -10, 16, -4, 16, 4, -8, 10, 8, 10, -16, -4, -16, 4};
+static const EntityFunc em12_normalActions[] = {
+    em12_init, em12_wait, em12_wait2, em12_wakeup, em12_move, em12_return, em12_sleep,
+};
+static const u16 em12_avoidCellKinds[] = {0xd5, 0xd6, 0xda, 0xd9, 0xd7, 0xd8, 0xdd, 0xde, 0xdf, 0xe0, 0x4002, 0};
+static const s8 em12_kemuriOffsets[] = {-11, 9, 11, 9, -9, -2, -8, 10, -11, -1, 11, -1, 9, -2, 8, 10};
+static const EntityFunc em12_actions[] = {em12_normal, em12_damage, KnockbackMove, EmDie, GenericConfused, EnemyVanish};
+static u8 em12_colorByPlayer[] = {6, 26, 25, 27, 6, 6, 6, 0};
+static const u8 em12_hitbox[] = {0, 0, 16, 4, 8, 10, 8, 8};
+
+// Animations: frame index, duration, flip and frame bits of every step; bit 0x80 ends the list and is followed by the
+// number of bytes to go back.
+static const u8 em12_anim11[] = {24, 1, 0, 0, 23, 8, 0, 0, 7, 255, 0, 0x80};
+static const u8 em12_anim12[] = {7, 1, 1, 0, 23, 8, 1, 0, 24, 255, 1, 0x80};
+static const u8 em12_anim13[] = {0, 1, 0, 0, 21, 8, 0, 0, 22, 255, 0, 0x80};
+static const u8 em12_anim3[] = {7, 10, 0, 0, 8, 12, 0, 1, 9, 9, 0, 2, 9, 255, 0, 0x82};
+static const u8 em12_anim4[] = {
+    17, 6, 0, 2, 18, 6, 0, 2, 19, 10, 0, 0, 20, 10, 0, 0, 14, 10, 0, 0, 14, 255, 0, 0x80,
+    4, 0,
+};
+static const u8 em12_anim5[] = {
+    10, 6, 1, 2, 11, 6, 1, 2, 12, 10, 1, 0, 13, 10, 1, 0, 7, 10, 1, 0, 7, 255, 1, 0x80,
+    4, 0,
+};
+static const u8 em12_anim6[] = {3, 6, 0, 2, 4, 6, 0, 2, 5, 10, 0, 0, 6, 10, 0, 0, 0, 10, 0, 0, 0, 255, 0, 0x80, 4, 0};
+static const u8 em12_anim9[] = {24, 1, 1, 0, 23, 8, 1, 0, 7, 255, 1, 0x80};
+static const u8 em12_anim10[] = {22, 1, 0, 0, 21, 8, 0, 0, 0, 255, 0, 0x80};
+static const u8 em12_anim0[] = {14, 10, 0, 0, 15, 12, 0, 1, 16, 9, 0, 2, 16, 255, 0, 0x82};
+static const u8 em12_anim1[] = {7, 10, 1, 0, 8, 12, 1, 1, 9, 9, 1, 2, 9, 255, 1, 0x82};
+static const u8 em12_anim2[] = {0, 10, 0, 0, 1, 12, 0, 1, 2, 9, 0, 2, 2, 255, 0, 0x82};
+static const u8 em12_anim14[] = {7, 1, 0, 0, 23, 8, 0, 0, 24, 255, 0, 0x80};
+static const u8 em12_anim7[] = {
+    10, 6, 0, 2, 11, 6, 0, 2, 12, 10, 0, 0, 13, 10, 0, 0, 7, 10, 0, 0, 7, 255, 0, 0x80,
+    4, 0,
+};
+static const u8 em12_anim8[] = {14, 1, 0, 0, 14, 8, 0, 0, 14, 255, 0, 0x80};
+extern const u8 *const em12_anims[] = {
+    em12_anim0, em12_anim1, em12_anim2, em12_anim3, em12_anim4, em12_anim5, em12_anim6, em12_anim7, em12_anim8,
+    em12_anim9, em12_anim10, em12_anim11, em12_anim8, em12_anim12, em12_anim13, em12_anim14,
+};
+
+// Per-frame update of em12: runs the handler for the enemy's condition (em12_actions).
+void Em12(Entity *e) {
+    EnemyFunctionHandler(e, em12_actions);
+}
+
+// Normal condition of em12: runs the handler of the current action.
+void em12_normal(Entity *e) {
+    em12_normalActions[e->action](e);
+}
 
 // Damage: a contact from a partner player that faces the actor (contact flag 0x95) with the matching direction and
 // distance costs one health and gives the actor 0xf frames of invincibility; then the generic knockback runs.

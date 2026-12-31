@@ -2270,43 +2270,54 @@ src/actor/enemy/em2f.cpp:
 
 src/actor/enemy/em03.cpp:
     complete
-    .text       start:0x02038544 end:0x02038a34
+    .text       start:0x02038544 end:0x02038ab4
+    .rodata     start:0x020d1814 end:0x020d18b4
 
 src/actor/enemy/em04.cpp:
     complete
-    .text       start:0x02038a34 end:0x02038ce8
+    .text       start:0x02038ab4 end:0x02038cb0
+    .rodata     start:0x020d18b4 end:0x020d1994
 
 src/actor/enemy/em05.cpp:
     complete
-    .text       start:0x02038ce8 end:0x02039e8c
+    .text       start:0x02038cb0 end:0x02039444
+    .rodata     start:0x020d1994 end:0x020d1b78
+
+src/actor/enemy/em06.cpp:
+    complete
+    .text       start:0x02039444 end:0x0203956c
+    .rodata     start:0x020d1b78 end:0x020d1bcc
+
+src/actor/enemy/em07.cpp:
+    complete
+    .text       start:0x0203956c end:0x020399d8
+    .rodata     start:0x020d1bcc end:0x020d1cbc
 
 src/actor/enemy/em08.cpp:
     complete
-    .text       start:0x02039e8c end:0x02039ed4
+    .text       start:0x020399d8 end:0x0203a1a4
+    .rodata     start:0x020d1cbc end:0x020d1d88
 
 src/actor/enemy/em09.cpp:
     complete
-    .text       start:0x02039ed4 end:0x0203ab78
+    .text       start:0x0203a1a4 end:0x0203ab48
+    .rodata     start:0x020d1d88 end:0x020d1eac
 
 src/actor/enemy/em10.cpp:
     complete
-    .text       start:0x0203ab78 end:0x0203af20
-
-src/actor/enemy/attset.cpp:
-    complete
-    .text       start:0x0203af20 end:0x0203afd0
-
-src/actor/enemy/em10_poscheck.cpp:
-    complete
-    .text       start:0x0203afd0 end:0x0203b02c
+    .text       start:0x0203ab48 end:0x0203b17c
+    .rodata     start:0x020d1eac end:0x020d1ff4
 
 src/actor/enemy/em11.cpp:
     complete
-    .text       start:0x0203b02c end:0x0203b384
+    .text       start:0x0203b17c end:0x0203b354
+    .rodata     start:0x020d1ff4 end:0x020d2088
 
 src/actor/enemy/em12.cpp:
     complete
-    .text       start:0x0203b384 end:0x0203c044
+    .text       start:0x0203b354 end:0x0203c044
+    .rodata     start:0x020d2088 end:0x020d2238
+    .data       start:0x020f26b8 end:0x020f26c0
 
 src/actor/enemy/rewcell.cpp:
     complete

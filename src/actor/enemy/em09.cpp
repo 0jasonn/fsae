@@ -3,102 +3,49 @@
 #include "global.h"
 #include "engine/player.h"
 
-// Helpers of em08 (fuse, candle search, dazed state), actor em09 and the entry points of em10.
+// Actor em09.
 //
-// em09 is made of two objects, the body (type2 0) and a second picture that follows it (type2 1). It first shows other
+// It is made of two objects, the body (type2 0) and a second picture that follows it (type2 1). It first shows other
 // graphics, reveals itself when hit, walks after a player, clings to them and takes their rupees.
 
-// Lights the fuse of em08 (tenka, ignition): it hops up, dashes, and explodes after 240 frames.
-void tenka(Entity *e) {
-    e->action = 4;
-    e->iframes = 0xfc;
-    VBD(e)->dying = 1;
-    e->hitType = 0x11;
-    e->zVelocity = 0x20000;
-    e->collisionMask = 0x21ff;
-    VBD(e)->dyingTimer = 0xf0;
-    em08_seqSet(e, 2);
-    EnqueueSFX(0x2a);
-}
+void em09_release(Entity *e);
 
-// Lights the fuse when the wall it touches is a cell of kind 0x10e, checked on the sides given by wallFlags.
-void searchCandle(Entity *e) {
-    int probeA; // tile codes at the two probe points; 0x10e makes the actor call tenka
-    int probeB;
-    if (VBD(e)->dying != 0) {
-        return;
-    }
-    if (e->wallFlags & 0xe) {
-        probeA = GetCellKindRelativeToEntity(e, 2, -6);
-        probeB = GetCellKindRelativeToEntity(e, -2, -6);
-        if (probeA == 0x10e || probeB == 0x10e) {
-            tenka(e);
-            return;
-        }
-    } else if (e->wallFlags & 0xe0) {
-        probeA = GetCellKindRelativeToEntity(e, 2, 6);
-        probeB = GetCellKindRelativeToEntity(e, -2, 6);
-        if (probeA == 0x10e || probeB == 0x10e) {
-            tenka(e);
-            return;
-        }
-    }
-    if (e->wallFlags & 0xe000) {
-        probeA = GetCellKindRelativeToEntity(e, 8, 2);
-        probeB = GetCellKindRelativeToEntity(e, 8, -2);
-        if (probeA == 0x10e || probeB == 0x10e) {
-            tenka(e);
-        }
-        return;
-    }
-    if (e->wallFlags & 0xe00) {
-        probeA = GetCellKindRelativeToEntity(e, -8, 2);
-        probeB = GetCellKindRelativeToEntity(e, -8, -2);
-        if (probeA == 0x10e || probeB == 0x10e) {
-            tenka(e);
-        }
-    }
-}
+static const u16 em09_attrByChildType[] = {0x21fe, 0x21fb, 0x21ef, 0x21bf};
 
-// Counts down launchTimer while em08 is dazed, shaking it during the last 60 frames. At 0 it gets up and walks again
-// and returns 0, otherwise returns 1. A carried enemy stays dazed while the carrier is in a jump.
-int purupuru(Entity *e) {
-    VBL(e)->launchTimer--;
-    if (VBL(e)->launchTimer == 0) {
-        if (e->action == 2 && playerWork[e->type2].jumpStatus != 0) {
-            VBL(e)->launchTimer = 4;
-        } else {
-            e->action = 1;
-            e->timer = 1;
-            e->carryFlags = 0;
-            e->iframes = 0xfc;
-            e->attackKnockback = 0xc;
-            e->hitType = 0x10;
-            e->collisionMask = 0x31ff;
-            em08_seqSet(e, 0);
-            e->groundFxOffsetY = 2;
-            return 0;
-        }
-    } else {
-        if (VBL(e)->launchTimer == 0x3c) {
-            e->carryFlags = 2;
-        }
-        if (VBL(e)->launchTimer < 0x3c && (VBL(e)->launchTimer & 1) != 0) {
-            e->x.HALF.HI += em09_purupuruSway[(VBL(e)->launchTimer & 6) >> 1];
-        }
-    }
-    return 1;
-}
+// Animations: frame index, duration, flip and frame bits of every step; bit 0x80 ends the list and is followed by the
+// number of bytes to go back.
+static const u8 em09_anim0[] = {
+    0, 10, 0, 0x40, 1, 10, 0, 0x41, 2, 10, 0, 0x42, 3, 10, 0, 0x43, 4, 10, 0, 0xc4, 0x14, 0,
+};
+static const u8 em09_anim1[] = {
+    0, 10, 1, 0x40, 1, 10, 1, 0x41, 2, 10, 1, 0x42, 3, 10, 1, 0x43, 4, 10, 1, 0xc4, 0x14, 0,
+};
+static const u8 em09_anim2[] = {
+    5, 8, 0, 0, 6, 8, 0, 0, 7, 5, 0, 0, 8, 4, 0, 0, 9, 4, 0, 1, 10, 4, 0, 0,
+    11, 4, 0, 0, 0, 4, 0, 0, 11, 4, 0, 0, 0, 255, 0, 0x80,
+};
+static const u8 em09_anim3[] = {12, 10, 0, 0, 13, 10, 0, 0, 14, 10, 0, 0, 15, 10, 0, 0, 16, 10, 0, 0x80, 0x14, 0};
+static const u8 em09_anim4[] = {12, 10, 1, 0, 13, 10, 1, 0, 14, 10, 1, 0, 15, 10, 1, 0, 16, 10, 1, 0x80, 0x14, 0};
+static const u8 em09_anim5[] = {
+    17, 8, 0, 0, 18, 8, 0, 0, 19, 5, 0, 0, 20, 4, 0, 0, 21, 4, 0, 1, 22, 4, 0, 0,
+    23, 4, 0, 0, 12, 4, 0, 0, 23, 4, 0, 0, 23, 255, 0, 0x80,
+};
 
-// Puts em08 in the dazed state (piyori).
-void piyoriSet(Entity *e) {
-    e->action = 3;
-    e->attackKnockback = 3;
-    e->hitType = 0x47;
-    e->collisionMask = 0x31ff;
-    em08_seqSet(e, 4);
-    e->groundFxOffsetY = 2;
-}
+static const EntityFunc em09_type2Actions[] = {em09_type2_init, em09_type2_move};
+static const u8 em09_paletteByType[] = {2, 1, 0};
+static const s8 em09_rupeeByType[] = {-1, -5, -20};
+static const EntityFunc em09_normalActions[] = {
+    em09_init, em09_wait, em09_appear, em09_move, em09_kuttsuki, em09_wait2,
+};
+static const u8 em09_hitbox[] = {0, 2, 0, 0, 0, 0, 2, 2};
+static const EntityFunc em09_noHazardActions[] = {
+    em09_normal, em09_damage, em09_release, EmDie, GenericConfused, EnemyVanish,
+};
+
+extern const u8 *const em09_anims[] = {em09_anim0, em09_anim1, em09_anim2, em09_anim3, em09_anim4, em09_anim5};
+
+static const u8 em09_hurtHitbox[] = {0, 1, 6, 4, 3, 6, 3, 2};
+static const s8 em09_kuttsukiZ[] = {-2, 0, 1, -1, -3};
 
 // Per-frame update. The body runs the handler for its condition (over a pit, water or lava RunEnemyHazard,
 // letting go of a clung player first); the second object just follows the body.
@@ -198,7 +145,6 @@ void type2Move(Entity *e) {
 // for later.
 void em09_init(Entity *e) {
     Entity *child;
-    Tbl3 altPalette;
     child = GetEnemyWork(9);
     if (child == NULL) {
         return;
@@ -211,8 +157,8 @@ void em09_init(Entity *e) {
     e->spriteSettings.basePalette = em09_paletteByType[e->type];
     e->spriteSettings.palette = e->spriteSettings.basePalette;
     if (gameState.themeNo == 2) {
-        altPalette = *(Tbl3 *)em09_altPaletteA;
-        e->spriteSettings.basePalette = altPalette.v[e->type];
+        u8 altPalette[] = {4, 3, 2};
+        e->spriteSettings.basePalette = altPalette[e->type];
         e->spriteSettings.palette = e->spriteSettings.basePalette;
     }
     e->groundFxOffsetY = 2;
@@ -325,12 +271,11 @@ void em09_wait2(Entity *e) {
 
 // Second object: takes the real graphics saved by the body and the palette for the type.
 void em09_type2_init(Entity *e) {
-    Tbl3 altPalette;
     e->spriteSettings.basePalette = em09_paletteByType[e->type];
     e->spriteSettings.palette = e->spriteSettings.basePalette;
     if (gameState.themeNo == 2) {
-        altPalette = *(Tbl3 *)em09_altPaletteB;
-        e->spriteSettings.basePalette = altPalette.v[e->type];
+        u8 altPalette[] = {4, 3, 2};
+        e->spriteSettings.basePalette = altPalette[e->type];
         e->spriteSettings.palette = e->spriteSettings.basePalette;
     }
     e->groundFxOffsetY = 0;
@@ -387,14 +332,4 @@ void em09_kuttsuki_reset(Entity *e) {
     if (e->action == 4) {
         kuttsukiReset(e);
     }
-}
-
-// Per-frame update of em10: runs the handler for the enemy's condition (em10_actions).
-void Em10(Entity *e) {
-    EnemyFunctionHandler(e, em10_actions);
-}
-
-// Normal condition of em10: runs the handler of the current action.
-void em10_normal(Entity *e) {
-    em10_normalActions[e->action](e);
 }

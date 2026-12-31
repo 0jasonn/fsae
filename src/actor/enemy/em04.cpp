@@ -3,36 +3,32 @@
 #include "global.h"
 #include "actor/enemy/em04_move.h"
 
-// The end of em03 (letting go of a player, em03_release and aibou_check), actor em04, which walks around and dashes at
-// a player in line with it, and the shared entry points of em05.
+// Actor em04: walks around and dashes at a player in line with it.
 
-// Hops away after letting go of a player and plays the landing animation when it reaches the ground.
-void em03_release(Entity *e) {
-    ProcessMovement0(e);
-    if (UpdateGravity(e, 0x2000) != 0) {
-        return;
-    }
-    e->action = 5;
-    e->speed -= 0x40;
-    e->drawFlags.sortPriority = 2;
-    InitAnimationForceUpdate(e, 4);
-}
+void em04_normal(Entity *e);
+void em04_damage(Entity *e);
+void em04_init(Entity *e);
+void em04_getdir(Entity *e);
+void em04_dush(Entity *e);
 
-// When one of a pair of partners (aibou) with type2 1 dies or gives up, clears its spawnSlot and unpairs the other, so
-// that only the remaining one still counts for the spawner.
-void aibou_check(Entity *e) {
-    if (e->linkedEntity == 0) {
-        return;
-    }
-    Entity *parentEntity = e->parent;
-    if (parentEntity == 0) {
-        return;
-    }
-    if (e->type2 == 1) {
-        e->spawnSlot = 0;
-        parentEntity->type2 = 0;
-    }
-}
+static const EntityFunc em04_actions[] = {em04_normal, em04_damage, KnockbackMove, EmDie, GenericConfused, EnemyVanish};
+static const EntityFunc em04_normalActions[] = {em04_init, em04_getdir, em04_move, em04_dush};
+
+// Animations: frame index, duration, flip and frame bits of every step; bit 0x80 ends the list and is followed by the
+// number of bytes to go back.
+static const u8 em04_anim0[] = {4, 10, 0, 0x40, 5, 8, 0, 0x40, 6, 11, 0, 0x40, 7, 12, 0, 0xc0, 0x10, 0};
+static const u8 em04_anim1[] = {0, 10, 1, 0x40, 1, 8, 1, 0x40, 2, 11, 1, 0x40, 3, 12, 1, 0xc0, 0x10, 0};
+static const u8 em04_anim2[] = {8, 10, 0, 0x40, 9, 8, 0, 0x40, 10, 11, 0, 0x40, 11, 12, 0, 0xc0, 0x10, 0};
+static const u8 em04_anim3[] = {0, 10, 0, 0x40, 1, 8, 0, 0x40, 2, 11, 0, 0x40, 3, 12, 0, 0xc0, 0x10, 0};
+static const u8 em04_anim4[] = {4, 6, 0, 0x40, 5, 3, 0, 0x40, 6, 7, 0, 0x40, 7, 8, 0, 0xc0, 0x10, 0};
+static const u8 em04_anim5[] = {0, 6, 1, 0x40, 1, 3, 1, 0x40, 2, 7, 1, 0x40, 3, 8, 1, 0xc0, 0x10, 0};
+static const u8 em04_anim6[] = {8, 6, 0, 0x40, 9, 3, 0, 0x40, 10, 7, 0, 0x40, 11, 8, 0, 0xc0, 0x10, 0};
+static const u8 em04_anim7[] = {0, 6, 0, 0x40, 1, 3, 0, 0x40, 2, 7, 0, 0x40, 3, 8, 0, 0xc0, 0x10, 0};
+
+static const u8 em04_hitbox[] = {0, 2, 6, 3, 3, 6, 4, 4};
+extern const u8 *const em04_anims[] = {
+    em04_anim0, em04_anim1, em04_anim2, em04_anim3, em04_anim4, em04_anim5, em04_anim6, em04_anim7,
+};
 
 // Per-frame update: runs the handler for the enemy's condition (em04_actions).
 void em04_main(Entity *e) {
@@ -119,14 +115,4 @@ void em04_dush(Entity *e) {
     e->speed = 0x80;
     e->subtimer = 0x14;
     InitAnimationForceUpdate(e, e->animationState);
-}
-
-// Per-frame update of em05: runs the handler for the enemy's condition (em05_actions).
-void em05_main(Entity *e) {
-    EnemyFunctionHandler(e, em05_actions);
-}
-
-// Normal condition: runs the handler of the current action from the table of this type.
-void em05_normal(Entity *e) {
-    em05_typeActions[e->type][e->action](e);
 }

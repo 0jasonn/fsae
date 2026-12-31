@@ -33,12 +33,7 @@ typedef struct Vars_Em12 {
 #include "engine/map_state.h"
 #include "engine/frame_counter.h"
 #include "engine/em12_type_masks.h"
-extern const u8 em12_hitbox[];
-extern const s8 em12_kemuriOffsets[];
-extern const s8 em12_walkOffsets[];
-extern const u16 em12_avoidCellKinds[];
 extern u16 playerKeysPrev[4];
-extern const u8 em12_colorByPlayer[];
 
 
 #endif

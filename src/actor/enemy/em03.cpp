@@ -6,6 +6,35 @@
 // Actor em03: a hopping enemy that can cling to a player. Two of them can be partners (type2 1), for example the two
 // pieces that em07 splits into.
 
+void em03_init(Entity *e);
+void em03_wait(Entity *e);
+void em03_tame(Entity *e);
+void em03_jumpup(Entity *e);
+void em03_jumpdown(Entity *e);
+void em03_jumpend(Entity *e);
+void em03_release(Entity *e);
+void em03_normal(Entity *e);
+
+static const u16 em03_collisionMaskByPlayer[] = {0x21a8, 0x21a2, 0x218a, 0x212a};
+static const u8 em03_hitbox[] = {0, 0, 3, 2, 2, 3, 2, 2};
+static const EntityFunc em03_normalActions[] = {
+    em03_init, em03_wait, em03_tame, em03_jumpup, em03_jumpdown, em03_jumpend, em03_kuttsuki, em03_release,
+};
+static const s8 em03_kuttsukiOffsets[] = {-4, 2, -2, -1, 0, -2, 4, 0, -2, 1, 0, 0, -2, 2, 2, -2};
+
+// Animations: frame index, duration, flip and frame bits of every step; bit 0x80 ends the list and is followed by the
+// number of bytes to go back.
+static const u8 em03_anim0[] = {0, 8, 0, 0, 3, 8, 0, 0x80, 8, 0};
+static const u8 em03_anim1[] = {4, 8, 0, 0, 4, 255, 0, 0x80, 4, 0};
+static const u8 em03_anim2[] = {1, 255, 0, 0x80, 4, 0};
+static const u8 em03_anim3[] = {2, 255, 0, 0x80, 4, 0};
+static const u8 em03_anim4[] = {0, 2, 0, 0, 4, 8, 0, 0, 3, 4, 0, 0, 3, 255, 0, 0x80, 4, 0};
+extern const u8 *const em03_anims[] = {em03_anim0, em03_anim1, em03_anim2, em03_anim3, em03_anim4};
+
+static const EntityFunc em03_noHazardActions[] = {
+    em03_normal, em03_damage, KnockbackMove, EmDie, GenericConfused, EnemyVanish,
+};
+
 // Per-frame update: runs the handler for the enemy's condition. Over a pit, water or lava RunEnemyHazard handles the frame
 // instead.
 void Em03(Entity *e) {
@@ -165,5 +194,33 @@ void em03_kuttsuki(Entity *e) {
         e->iframes = 0xdc;
         e->collisionMask = 0x21ff;
         playerWork[e->child->type].itemsBlocked = 0;
+    }
+}
+
+// Hops away after letting go of a player and plays the landing animation when it reaches the ground.
+void em03_release(Entity *e) {
+    ProcessMovement0(e);
+    if (UpdateGravity(e, 0x2000) != 0) {
+        return;
+    }
+    e->action = 5;
+    e->speed -= 0x40;
+    e->drawFlags.sortPriority = 2;
+    InitAnimationForceUpdate(e, 4);
+}
+
+// When one of a pair of partners (aibou) with type2 1 dies or gives up, clears its spawnSlot and unpairs the other, so
+// that only the remaining one still counts for the spawner.
+void aibou_check(Entity *e) {
+    if (e->linkedEntity == 0) {
+        return;
+    }
+    Entity *parentEntity = e->parent;
+    if (parentEntity == 0) {
+        return;
+    }
+    if (e->type2 == 1) {
+        e->spawnSlot = 0;
+        parentEntity->type2 = 0;
     }
 }

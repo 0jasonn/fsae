@@ -6286,147 +6286,147 @@ em2f_anim3 kind:data(any) addr:0x020d1614 local
 em2f_anim0 kind:data(any) addr:0x020d1670 local
 em2f_anim1 kind:data(any) addr:0x020d16f4 local
 em2f_actions kind:data(any) addr:0x020d177c local
-data_020d1814 kind:data(any) addr:0x020d1814
-data_020d181a kind:data(any) addr:0x020d181a
-em03_collisionMaskByPlayer kind:data(any) addr:0x020d1820
-em03_hitbox kind:data(any) addr:0x020d1828
-data_020d1830 kind:data(any) addr:0x020d1830
-data_020d183a kind:data(any) addr:0x020d183a
-em03_kuttsukiOffsets kind:data(any) addr:0x020d1844
-data_020d1854 kind:data(any) addr:0x020d1854
-em03_noHazardActions kind:data(any) addr:0x020d1868
-em03_normalActions kind:data(any) addr:0x020d1880
-data_020d18a0 kind:data(any) addr:0x020d18a0
-em04_hitbox kind:data(any) addr:0x020d18b4
-em04_normalActions kind:data(any) addr:0x020d18bc
-data_020d18cc kind:data(any) addr:0x020d18cc
-data_020d18de kind:data(any) addr:0x020d18de
-data_020d18f0 kind:data(any) addr:0x020d18f0
-data_020d1902 kind:data(any) addr:0x020d1902
-data_020d1914 kind:data(any) addr:0x020d1914
-data_020d1926 kind:data(any) addr:0x020d1926
-data_020d1938 kind:data(any) addr:0x020d1938
-data_020d194a kind:data(any) addr:0x020d194a
-em04_actions kind:data(any) addr:0x020d195c
-data_020d1974 kind:data(any) addr:0x020d1974
-data_020d1994 kind:data(any) addr:0x020d1994
-em0d_dieSway kind:data(any) addr:0x020d1998
-data_020d199c kind:data(any) addr:0x020d199c
-data_020d19a0 kind:data(any) addr:0x020d19a0
-data_020d19a8 kind:data(any) addr:0x020d19a8
-data_020d19b0 kind:data(any) addr:0x020d19b0
-em05_hitbox kind:data(any) addr:0x020d19b8
-data_020d19c1 kind:data(any) addr:0x020d19c1
-data_020d19cd kind:data(any) addr:0x020d19cd
-data_020d19dc kind:data(any) addr:0x020d19dc
-em05_typeActions kind:data(any) addr:0x020d19ec
-data_020d19fc kind:data(any) addr:0x020d19fc
-data_020d1a0e kind:data(any) addr:0x020d1a0e
-data_020d1a20 kind:data(any) addr:0x020d1a20
-em05_actions kind:data(any) addr:0x020d1a34
-data_020d1a4c kind:data(any) addr:0x020d1a4c
-em0d_noHazardActions kind:data(any) addr:0x020d1a64
-data_020d1a7c kind:data(any) addr:0x020d1a7c
-data_020d1a96 kind:data(any) addr:0x020d1a96
-data_020d1ab0 kind:data(any) addr:0x020d1ab0
-data_020d1adc kind:data(any) addr:0x020d1adc
-data_020d1b0e kind:data(any) addr:0x020d1b0e
-data_020d1b44 kind:data(any) addr:0x020d1b44
-data_020d1b78 kind:data(any) addr:0x020d1b78
-em06_heightByFrame kind:data(any) addr:0x020d1b7c
-em06_normalActions kind:data(any) addr:0x020d1b84
+em03_anim2 kind:data(any) addr:0x020d1814 local
+em03_anim3 kind:data(any) addr:0x020d181a local
+em03_collisionMaskByPlayer kind:data(any) addr:0x020d1820 local
+em03_hitbox kind:data(any) addr:0x020d1828 local
+em03_anim1 kind:data(any) addr:0x020d1830 local
+em03_anim0 kind:data(any) addr:0x020d183a local
+em03_kuttsukiOffsets kind:data(any) addr:0x020d1844 local
+em03_anim4 kind:data(any) addr:0x020d1854 local
+em03_noHazardActions kind:data(any) addr:0x020d1868 local
+em03_normalActions kind:data(any) addr:0x020d1880 local
+em03_anims kind:data(any) addr:0x020d18a0
+em04_hitbox kind:data(any) addr:0x020d18b4 local
+em04_normalActions kind:data(any) addr:0x020d18bc local
+em04_anim4 kind:data(any) addr:0x020d18cc local
+em04_anim5 kind:data(any) addr:0x020d18de local
+em04_anim7 kind:data(any) addr:0x020d18f0 local
+em04_anim3 kind:data(any) addr:0x020d1902 local
+em04_anim1 kind:data(any) addr:0x020d1914 local
+em04_anim2 kind:data(any) addr:0x020d1926 local
+em04_anim0 kind:data(any) addr:0x020d1938 local
+em04_anim6 kind:data(any) addr:0x020d194a local
+em04_actions kind:data(any) addr:0x020d195c local
+em04_anims kind:data(any) addr:0x020d1974
+em05_anim8 kind:data(any) addr:0x020d1994 local
+em0d_dieSway kind:data(any) addr:0x020d1998 local
+em05_anim9 kind:data(any) addr:0x020d199c local
+em05_type0Actions kind:data(any) addr:0x020d19a0 local
+em05_anim11 kind:data(any) addr:0x020d19a8 local
+em05_anim10 kind:data(any) addr:0x020d19b0 local
+em05_hitbox kind:data(any) addr:0x020d19b8 local
+em05_anim6 kind:data(any) addr:0x020d19c1 local
+em05_anim7 kind:data(any) addr:0x020d19cd local
+em05_type1Actions kind:data(any) addr:0x020d19dc local
+em05_typeActions kind:data(any) addr:0x020d19ec local
+em05_anim4 kind:data(any) addr:0x020d19fc local
+em05_anim5 kind:data(any) addr:0x020d1a0e local
+em05_type3Actions kind:data(any) addr:0x020d1a20 local
+em05_actions kind:data(any) addr:0x020d1a34 local
+em05_type2Actions kind:data(any) addr:0x020d1a4c local
+em0d_noHazardActions kind:data(any) addr:0x020d1a64 local
+em05_anim0 kind:data(any) addr:0x020d1a7c local
+em05_anim1 kind:data(any) addr:0x020d1a96 local
+em05_anim3 kind:data(any) addr:0x020d1ab0 local
+em05_anim2 kind:data(any) addr:0x020d1adc local
+em05_anim12 kind:data(any) addr:0x020d1b0e local
+em05_anims kind:data(any) addr:0x020d1b44
+em06_anim1 kind:data(any) addr:0x020d1b78 local
+em06_heightByFrame kind:data(any) addr:0x020d1b7c local
+em06_normalActions kind:data(any) addr:0x020d1b84 local
 em06_hitbox kind:data(any) addr:0x020d1b8c
-em06_actions kind:data(any) addr:0x020d1b94
-data_020d1bac kind:data(any) addr:0x020d1bac
-data_020d1bc4 kind:data(any) addr:0x020d1bc4
-em07_hitbox kind:data(any) addr:0x020d1bcc
-em07_moveChoices kind:data(any) addr:0x020d1bd4
-data_020d1bdc kind:data(any) addr:0x020d1bdc
-data_020d1be6 kind:data(any) addr:0x020d1be6
-data_020d1bf6 kind:data(any) addr:0x020d1bf6
-data_020d1c06 kind:data(any) addr:0x020d1c06
-em07_actions kind:data(any) addr:0x020d1c20
-data_020d1c38 kind:data(any) addr:0x020d1c38
-data_020d1c58 kind:data(any) addr:0x020d1c58
-em07_normalActions kind:data(any) addr:0x020d1c7c
-data_020d1ca4 kind:data(any) addr:0x020d1ca4
-em09_purupuruSway kind:data(any) addr:0x020d1cbc
-data_020d1cc0 kind:data(any) addr:0x020d1cc0
-data_020d1cc6 kind:data(any) addr:0x020d1cc6
-em08_hitParams kind:data(any) addr:0x020d1ccc
-em08_hitbox kind:data(any) addr:0x020d1cd4
-em08_throwParams kind:data(any) addr:0x020d1cdc
-data_020d1ce4 kind:data(any) addr:0x020d1ce4
-data_020d1cf6 kind:data(any) addr:0x020d1cf6
-data_020d1d08 kind:data(any) addr:0x020d1d08
-data_020d1d1a kind:data(any) addr:0x020d1d1a
-em08_liftActions kind:data(any) addr:0x020d1d2c
-em08_actions kind:data(any) addr:0x020d1d40
-em08_normalActions kind:data(any) addr:0x020d1d58
-data_020d1d70 kind:data(any) addr:0x020d1d70
-em09_altPaletteB kind:data(any) addr:0x020d1d88
-em09_altPaletteA kind:data(any) addr:0x020d1d8c
-em09_paletteByType kind:data(any) addr:0x020d1d90
-em09_rupeeByType kind:data(any) addr:0x020d1d93
-em09_kuttsukiZ kind:data(any) addr:0x020d1d96
-em09_hitbox kind:data(any) addr:0x020d1d9b
-em09_type2Actions kind:data(any) addr:0x020d1da4
-em09_attrByChildType kind:data(any) addr:0x020d1dac
-em09_hurtHitbox kind:data(any) addr:0x020d1db4
-data_020d1dbc kind:data(any) addr:0x020d1dbc
-data_020d1dd2 kind:data(any) addr:0x020d1dd2
-data_020d1de8 kind:data(any) addr:0x020d1de8
-data_020d1dfe kind:data(any) addr:0x020d1dfe
-em09_noHazardActions kind:data(any) addr:0x020d1e14
-em09_normalActions kind:data(any) addr:0x020d1e2c
-data_020d1e44 kind:data(any) addr:0x020d1e44
-data_020d1e6c kind:data(any) addr:0x020d1e6c
-data_020d1e94 kind:data(any) addr:0x020d1e94
-em10_awakeSway kind:data(any) addr:0x020d1eac
-em10_awakeHitbox kind:data(any) addr:0x020d1eb0
-em11_blockMasks kind:data(any) addr:0x020d1eb8
-em10_hitbox kind:data(any) addr:0x020d1ec0
-em10_actions kind:data(any) addr:0x020d1ec8
-data_020d1ee0 kind:data(any) addr:0x020d1ee0
-data_020d1efa kind:data(any) addr:0x020d1efa
-data_020d1f14 kind:data(any) addr:0x020d1f14
-data_020d1f2e kind:data(any) addr:0x020d1f2e
-em10_normalActions kind:data(any) addr:0x020d1f48
-data_020d1f64 kind:data(any) addr:0x020d1f64
-data_020d1f98 kind:data(any) addr:0x020d1f98
-data_020d1fb0 kind:data(any) addr:0x020d1fb0
-em11_waitTimes kind:data(any) addr:0x020d1ff4
-data_020d1ff8 kind:data(any) addr:0x020d1ff8
-em11_hitbox kind:data(any) addr:0x020d2000
-data_020d2008 kind:data(any) addr:0x020d2008
-data_020d2014 kind:data(any) addr:0x020d2014
-data_020d2020 kind:data(any) addr:0x020d2020
-data_020d202e kind:data(any) addr:0x020d202e
-em11_actions kind:data(any) addr:0x020d2044
-em11_normalActions kind:data(any) addr:0x020d205c
-data_020d2074 kind:data(any) addr:0x020d2074
-em12_hitbox kind:data(any) addr:0x020d2088
-data_020d2090 kind:data(any) addr:0x020d2090
-data_020d209c kind:data(any) addr:0x020d209c
-data_020d20a8 kind:data(any) addr:0x020d20a8
-data_020d20b4 kind:data(any) addr:0x020d20b4
-data_020d20c0 kind:data(any) addr:0x020d20c0
-data_020d20cc kind:data(any) addr:0x020d20cc
-data_020d20d8 kind:data(any) addr:0x020d20d8
-data_020d20e4 kind:data(any) addr:0x020d20e4
-data_020d20f4 kind:data(any) addr:0x020d20f4
-data_020d2104 kind:data(any) addr:0x020d2104
-em12_kemuriOffsets kind:data(any) addr:0x020d2114
-em12_walkOffsets kind:data(any) addr:0x020d2124
-data_020d2134 kind:data(any) addr:0x020d2134
-em12_avoidCellKinds kind:data(any) addr:0x020d2144
-em12_actions kind:data(any) addr:0x020d215c
-data_020d2174 kind:data(any) addr:0x020d2174
-data_020d218e kind:data(any) addr:0x020d218e
-data_020d21a8 kind:data(any) addr:0x020d21a8
-data_020d21c2 kind:data(any) addr:0x020d21c2
-em12_normalActions kind:data(any) addr:0x020d21dc
-data_020d21f8 kind:data(any) addr:0x020d21f8
+em06_actions kind:data(any) addr:0x020d1b94 local
+em06_anim0 kind:data(any) addr:0x020d1bac local
+em06_anims kind:data(any) addr:0x020d1bc4
+em07_hitbox kind:data(any) addr:0x020d1bcc local
+em07_moveChoices kind:data(any) addr:0x020d1bd4 local
+em07_anim0 kind:data(any) addr:0x020d1bdc local
+em07_anim1 kind:data(any) addr:0x020d1be6 local
+em07_anim3 kind:data(any) addr:0x020d1bf6 local
+em07_anim2 kind:data(any) addr:0x020d1c06 local
+em07_actions kind:data(any) addr:0x020d1c20 local
+em07_anim5 kind:data(any) addr:0x020d1c38 local
+em07_anim4 kind:data(any) addr:0x020d1c58 local
+em07_normalActions kind:data(any) addr:0x020d1c7c local
+em07_anims kind:data(any) addr:0x020d1ca4
+em08_purupuruSway kind:data(any) addr:0x020d1cbc local
+em08_anim4 kind:data(any) addr:0x020d1cc0 local
+em08_anim5 kind:data(any) addr:0x020d1cc6 local
+em08_hitParams kind:data(any) addr:0x020d1ccc local
+em08_hitbox kind:data(any) addr:0x020d1cd4 local
+em08_throwParams kind:data(any) addr:0x020d1cdc local
+em08_anim1 kind:data(any) addr:0x020d1ce4 local
+em08_anim2 kind:data(any) addr:0x020d1cf6 local
+em08_anim3 kind:data(any) addr:0x020d1d08 local
+em08_anim0 kind:data(any) addr:0x020d1d1a local
+em08_liftActions kind:data(any) addr:0x020d1d2c local
+em08_actions kind:data(any) addr:0x020d1d40 local
+em08_normalActions kind:data(any) addr:0x020d1d58 local
+em08_anims kind:data(any) addr:0x020d1d70
+@1672 kind:data(any) addr:0x020d1d88 local
+@1612 kind:data(any) addr:0x020d1d8c local
+em09_paletteByType kind:data(any) addr:0x020d1d90 local
+em09_rupeeByType kind:data(any) addr:0x020d1d93 local
+em09_kuttsukiZ kind:data(any) addr:0x020d1d96 local
+em09_hitbox kind:data(any) addr:0x020d1d9b local
+em09_type2Actions kind:data(any) addr:0x020d1da4 local
+em09_attrByChildType kind:data(any) addr:0x020d1dac local
+em09_hurtHitbox kind:data(any) addr:0x020d1db4 local
+em09_anim3 kind:data(any) addr:0x020d1dbc local
+em09_anim4 kind:data(any) addr:0x020d1dd2 local
+em09_anim0 kind:data(any) addr:0x020d1de8 local
+em09_anim1 kind:data(any) addr:0x020d1dfe local
+em09_noHazardActions kind:data(any) addr:0x020d1e14 local
+em09_normalActions kind:data(any) addr:0x020d1e2c local
+em09_anim2 kind:data(any) addr:0x020d1e44 local
+em09_anim5 kind:data(any) addr:0x020d1e6c local
+em09_anims kind:data(any) addr:0x020d1e94
+em10_awakeSway kind:data(any) addr:0x020d1eac local
+em10_awakeHitbox kind:data(any) addr:0x020d1eb0 local
+em10_blockMasks kind:data(any) addr:0x020d1eb8 local
+em10_hitbox kind:data(any) addr:0x020d1ec0 local
+em10_actions kind:data(any) addr:0x020d1ec8 local
+em10_anim2 kind:data(any) addr:0x020d1ee0 local
+em10_anim3 kind:data(any) addr:0x020d1efa local
+em10_anim0 kind:data(any) addr:0x020d1f14 local
+em10_anim1 kind:data(any) addr:0x020d1f2e local
+em10_normalActions kind:data(any) addr:0x020d1f48 local
+em10_anim4 kind:data(any) addr:0x020d1f64 local
+em10_anims kind:data(any) addr:0x020d1f98
+em10_anim5 kind:data(any) addr:0x020d1fb0 local
+em11_waitTimes kind:data(any) addr:0x020d1ff4 local
+em11_anim3 kind:data(any) addr:0x020d1ff8 local
+em11_hitbox kind:data(any) addr:0x020d2000 local
+em11_anim4 kind:data(any) addr:0x020d2008 local
+em11_anim2 kind:data(any) addr:0x020d2014 local
+em11_anim0 kind:data(any) addr:0x020d2020 local
+em11_anim1 kind:data(any) addr:0x020d202e local
+em11_actions kind:data(any) addr:0x020d2044 local
+em11_normalActions kind:data(any) addr:0x020d205c local
+em11_anims kind:data(any) addr:0x020d2074
+em12_hitbox kind:data(any) addr:0x020d2088 local
+em12_anim13 kind:data(any) addr:0x020d2090 local
+em12_anim11 kind:data(any) addr:0x020d209c local
+em12_anim10 kind:data(any) addr:0x020d20a8 local
+em12_anim9 kind:data(any) addr:0x020d20b4 local
+em12_anim8 kind:data(any) addr:0x020d20c0 local
+em12_anim14 kind:data(any) addr:0x020d20cc local
+em12_anim12 kind:data(any) addr:0x020d20d8 local
+em12_anim0 kind:data(any) addr:0x020d20e4 local
+em12_anim3 kind:data(any) addr:0x020d20f4 local
+em12_anim1 kind:data(any) addr:0x020d2104 local
+em12_kemuriOffsets kind:data(any) addr:0x020d2114 local
+em12_walkOffsets kind:data(any) addr:0x020d2124 local
+em12_anim2 kind:data(any) addr:0x020d2134 local
+em12_avoidCellKinds kind:data(any) addr:0x020d2144 local
+em12_actions kind:data(any) addr:0x020d215c local
+em12_anim4 kind:data(any) addr:0x020d2174 local
+em12_anim7 kind:data(any) addr:0x020d218e local
+em12_anim5 kind:data(any) addr:0x020d21a8 local
+em12_anim6 kind:data(any) addr:0x020d21c2 local
+em12_normalActions kind:data(any) addr:0x020d21dc local
+em12_anims kind:data(any) addr:0x020d21f8
 data_020d2238 kind:data(any) addr:0x020d2238
 data_020d223c kind:data(any) addr:0x020d223c
 data_020d2240 kind:data(any) addr:0x020d2240
@@ -8698,7 +8698,7 @@ _ZZ13type0_3rdDemoP9OBJ_WORK_E15thirdDemoSpeeds kind:data(any) addr:0x020f2680 l
 _ZZ7seedSetP9OBJ_WORK_E11seedOffsets kind:data(any) addr:0x020f2686 local
 em2e_modeWeights kind:data(any) addr:0x020f2698 local
 em2f_slotNext kind:data(any) addr:0x020f26a8 local
-em12_colorByPlayer kind:data(any) addr:0x020f26b8
+em12_colorByPlayer kind:data(any) addr:0x020f26b8 local
 em30_randRangeByPlayers kind:data(any) addr:0x020f26c0
 em30_spriteTable kind:data(any) addr:0x020f26c3
 set01_dropTables kind:data(any) addr:0x020f26dc

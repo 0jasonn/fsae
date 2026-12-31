@@ -30,38 +30,10 @@ typedef struct Vars_BossTarget {
 } Vars_BossTarget;
 #define VBT(e) VARS(Vars_BossTarget, e)
 
-typedef struct Tbl3 {
-    u8 v[3];
-} Tbl3;
-
-extern const EntityFunc em09_type2Actions[];
-extern const u8 em09_paletteByType[];
-extern const u8 em09_altPaletteA[];
-extern const u8 em09_hitbox[];
-extern const s8 em09_kuttsukiZ[];
-extern const s8 em09_rupeeByType[];
-extern const u8 em09_altPaletteB[];
-extern const EntityFunc em10_actions[];
-extern const EntityFunc em10_normalActions[];
-extern const u8 em10_hitbox[];
-extern const u8 em10_awakeHitbox[];
-extern const s8 em10_awakeSway[];
 extern GameState gameState;
-extern const u8 em09_hurtHitbox[];
-extern const u16 em09_attrByChildType[];
-extern const EntityFunc em09_noHazardActions[];
-extern const EntityFunc em09_normalActions[];
-extern const s8 em09_purupuruSway[];
 
 
 #include "engine/map_state.h"
-extern const u16 em11_blockMasks[];
-extern const EntityFunc em11_actions[];
-extern const EntityFunc em11_normalActions[];
-extern const u8 em11_hitbox[];
-extern const u8 em11_waitTimes[];
-extern const EntityFunc em12_normalActions[];
-extern const EntityFunc em12_actions[];
 
 typedef struct Vars_BossCell {
     /* 00 */ u8 unk_00[0x7a];

@@ -2,70 +2,21 @@
 #include "actor/enemy/em09.h"
 #include "global.h"
 
-// Helpers of em10 (lining up and aiming), actor em11, which waits and then jumps at a player, and the entry points of
-// em12.
+// Actor em11: waits and then jumps at a player.
 
-// Goes to sleep when the other axis is in the middle of a cell too, else turns towards that middle and keeps moving.
-void nextendmoveset(Entity *e) {
-    if ((e->direction & 8) != 0) {
-        if ((e->y.HALF.HI & 0xf) == 8) {
-            sleepSet(e);
-            return;
-        }
-        if ((u32)(e->y.HALF.HI & 0xf) < 8) {
-            e->direction = 0x10;
-        } else {
-            e->direction = 0;
-        }
-    } else {
-        if ((e->x.HALF.HI & 0xf) == 8) {
-            sleepSet(e);
-            return;
-        }
-        if ((u32)(e->x.HALF.HI & 0xf) < 8) {
-            e->direction = 8;
-        } else {
-            e->direction = 0x18;
-        }
-    }
-    e->action = 4;
-    InitAnimationForceUpdate(e, (e->direction & 0xff) >> 3);
-}
+// Animations: frame index, duration, flip and frame bits of every step; bit 0x80 ends the list and is followed by the
+// number of bytes to go back.
+static const u8 em11_anim0[] = {0, 15, 0, 0x40, 1, 6, 0, 0x40, 2, 9, 0, 0xc0, 0xc, 0};
+static const u8 em11_anim1[] = {0, 20, 0, 0, 3, 20, 0, 0, 0, 6, 0, 0, 4, 20, 0, 0, 4, 255, 0, 0x80};
+static const u8 em11_anim2[] = {1, 3, 0, 0, 2, 6, 0, 0, 2, 255, 0, 0x80};
+static const u8 em11_anim3[] = {5, 26, 0, 0, 6, 255, 0, 0x80};
+static const u8 em11_anim4[] = {1, 3, 0, 0, 2, 3, 0, 0, 2, 255, 0, 0x80};
+extern const u8 *const em11_anims[] = {em11_anim0, em11_anim1, em11_anim2, em11_anim3, em11_anim4};
 
-// Starts the falling asleep action.
-void sleepSet(Entity *e) {
-    e->action = 6;
-    InitAnimationForceUpdate(e, 5);
-    EnqueueSFX(0x30);
-}
-
-// Turns in the one of the four directions nearest to the target; if the way is blocked there, along the other axis.
-void dirSet(Entity *e) {
-    int desiredDir = GetDirectionToEntity(e, VBP(e)->target);
-    u8 currentDir = e->direction;
-    if ((e->wallFlags & em11_blockMasks[currentDir >> 3]) != 0) {
-        if (((desiredDir + 4) & 0x18) == currentDir) {
-            if ((currentDir & 8) != 0) {
-                if (VBP(e)->target->y.HALF.HI > e->y.HALF.HI) {
-                    desiredDir = 0x10;
-                } else if (VBP(e)->target->y.HALF.HI < e->y.HALF.HI) {
-                    desiredDir = 0;
-                } else {
-                    desiredDir = Random() & 0x10;
-                }
-            } else {
-                if (VBP(e)->target->x.HALF.HI > e->x.HALF.HI) {
-                    desiredDir = 8;
-                } else if (VBP(e)->target->x.HALF.HI < e->x.HALF.HI) {
-                    desiredDir = 0x18;
-                } else {
-                    desiredDir = (u8)((Random() & 0x10) + 8);
-                }
-            }
-        }
-    }
-    e->direction = (desiredDir + 4) & 0x18;
-}
+static const EntityFunc em11_normalActions[] = {em11_init, em11_wait, em11_look, em11_tame, em11_jump, em11_land};
+static const EntityFunc em11_actions[] = {em11_normal, em11_damage, KnockbackMove, EmDie, GenericConfused, EnemyVanish};
+static const u8 em11_waitTimes[] = {0x3c, 0x5a, 0x78, 0x96};
+static const u8 em11_hitbox[] = {0, 2, 6, 1, 4, 3, 5, 3};
 
 // Per-frame update of em11: runs the handler for the enemy's condition (em11_actions).
 void Em11(Entity *e) {
@@ -146,14 +97,4 @@ void em11_waitSet(Entity *e) {
     e->action = 1;
     e->timer = em11_waitTimes[Random() & 3];
     InitAnimationForceUpdate(e, 0);
-}
-
-// Per-frame update of em12: runs the handler for the enemy's condition (em12_actions).
-void Em12(Entity *e) {
-    EnemyFunctionHandler(e, em12_actions);
-}
-
-// Normal condition of em12: runs the handler of the current action.
-void em12_normal(Entity *e) {
-    em12_normalActions[e->action](e);
 }

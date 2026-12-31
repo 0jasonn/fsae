@@ -16,18 +16,7 @@ typedef struct Vars_02038544 {
 #define V(e) VARS(Vars_02038544, e)
 
 
-extern const EntityFunc em03_noHazardActions[];
-extern const EntityFunc em03_normalActions[];
-extern const u16 em03_collisionMaskByPlayer[];
-extern const u8 em03_hitbox[];
-extern const u8 em04_hitbox[];
-extern const EntityFunc em04_normalActions[];
-extern const EntityFunc em04_actions[];
-extern const EntityFunc em05_actions[];
-extern const u8 em05_hitbox[];
-extern const EntityFunc *const em05_typeActions[];
 #include "engine/frame_counter.h"
-extern const s8 em03_kuttsukiOffsets[];
 
 void em03_damage(Entity *e);     // 0x020385cc
 void em03_kuttsuki(Entity *e);   // 0x0203888c

@@ -3,13 +3,10 @@
 #include "actor/enemy/em03.h"
 #include "actor/enemy/em05.h"
 
-// Actors em05 to em08 and em0d.
+// Actors em05 and em0d.
 //
 // - em05: walks around; by type it can also hop, jump and press down on a player, or throw projectiles.
 // - em0d: uses the em05 handlers, but when beaten it collapses and later gets up again (em0d_die).
-// - em06: flies around with a height that follows its animation.
-// - em07: walks, jumps at a player, can vanish, and splits into two em03 when hurt.
-// - em08: walks, explodes after being lit, can be dazed and carried, and dashes around.
 
 // Actor field of em05 at 0x7c, past the shared Entity fields: the pose id kept while the boss is hit
 typedef struct Vars_em05Damage {
@@ -17,7 +14,81 @@ typedef struct Vars_em05Damage {
     /* 7c */ u8 savedHitType;
 } Vars_em05Damage;
 
-extern const EntityFunc em05_actions[];
+void em05_init(Entity *e);
+void em05_move1(Entity *e);
+void em05_jump0(Entity *e);
+void em05_land(Entity *e);
+void em05_jump1(Entity *e);
+void em05_press(Entity *e);
+void em05_normal(Entity *e);
+void em05_damage(Entity *e);
+void em0d_die(Entity *e);
+void em05_stop(Entity *e);
+void em05_move0(Entity *e);
+void em05_move2(Entity *e);
+void em05_nage(Entity *e);
+
+// Animations: frame index, duration, flip and frame bits of every step; bit 0x80 ends the list and is followed by the
+// number of bytes to go back.
+static const u8 em05_anim0[] = {
+    0, 7, 0, 0x40, 1, 7, 0, 0x40, 2, 7, 0, 0x40, 3, 7, 0, 0x40, 4, 7, 0, 0x40, 5, 7, 0, 0xc0,
+    0x18, 0,
+};
+static const u8 em05_anim1[] = {
+    0, 7, 1, 0x40, 1, 7, 1, 0x40, 2, 7, 1, 0x40, 3, 7, 1, 0x40, 4, 7, 1, 0x40, 5, 7, 1, 0xc0,
+    0x18, 0,
+};
+static const u8 em05_anim2[] = {
+    24, 6, 0, 0, 25, 6, 0, 0, 26, 6, 0, 0, 27, 6, 0, 0, 28, 6, 0, 0, 29, 6, 0, 0,
+    30, 6, 0, 0, 31, 6, 0, 0, 32, 6, 0, 0, 33, 6, 0, 0, 34, 6, 0, 0, 34, 255, 0, 0x80,
+    4, 0,
+};
+static const u8 em05_anim3[] = {
+    33, 5, 0, 0, 32, 5, 0, 0, 31, 5, 0, 0, 30, 5, 0, 0, 29, 5, 0, 0, 28, 5, 0, 0,
+    27, 5, 0, 0, 26, 5, 0, 0, 25, 5, 0, 0, 24, 5, 0, 0, 24, 255, 0, 0x80,
+};
+static const u8 em05_anim4[] = {19, 12, 0, 0, 20, 7, 0, 0, 21, 6, 0, 0, 21, 255, 0, 0x80, 4, 0};
+static const u8 em05_anim5[] = {19, 12, 1, 0, 20, 7, 1, 0, 21, 6, 1, 0, 21, 255, 1, 0x80, 4, 0};
+static const u8 em05_anim6[] = {22, 8, 0, 0, 18, 2, 0, 0, 18, 255, 0, 0x80};
+static const u8 em05_anim7[] = {22, 8, 1, 0, 18, 2, 1, 0, 18, 255, 1, 0x80};
+static const u8 em05_anim8[] = {23, 255, 0, 0x80};
+static const u8 em05_anim9[] = {23, 255, 1, 0x80};
+static const u8 em05_anim10[] = {22, 21, 0, 0, 22, 255, 0, 0x80};
+static const u8 em05_anim11[] = {22, 21, 1, 0, 22, 255, 1, 0x80};
+static const u8 em05_anim12[] = {
+    6, 4, 0, 0, 7, 4, 0, 1, 8, 4, 0, 1, 9, 4, 0, 1, 10, 4, 0, 1, 11, 4, 0, 1,
+    12, 4, 0, 1, 13, 4, 0, 2, 14, 4, 0, 0, 15, 4, 0, 0, 16, 4, 0, 0, 17, 4, 0, 0,
+    17, 255, 0, 0x80,
+};
+
+static const EntityFunc em05_type2Actions[] = {em05_init, em05_move1, em05_jump0, em05_land, em05_jump1, em05_press};
+static const s8 em0d_dieSway[] = {-1, 1, 1, -1};
+static const EntityFunc em0d_noHazardActions[] = {
+    em05_normal, em05_damage, KnockbackMove, em0d_die, em05_stop, EnemyVanish,
+};
+static const EntityFunc em05_type1Actions[] = {em05_init, em05_move0, em05_jump0, em05_land};
+static const EntityFunc em05_type3Actions[] = {em05_init, em05_move2, em05_jump0, em05_land, em05_nage};
+static const EntityFunc em05_type0Actions[] = {em05_init, em05_move0};
+static const u8 em05_hitbox[] = {0, 1, 6, 4, 3, 5, 6, 5, 4};
+extern const u8 *const em05_anims[] = {
+    em05_anim0, em05_anim1, em05_anim2, em05_anim3, em05_anim4, em05_anim5, em05_anim6, em05_anim7, em05_anim8,
+    em05_anim9, em05_anim10, em05_anim11, em05_anim12,
+};
+
+static const EntityFunc *const em05_typeActions[] = {
+    em05_type0Actions, em05_type1Actions, em05_type2Actions, em05_type3Actions,
+};
+static const EntityFunc em05_actions[] = {em05_normal, em05_damage, KnockbackMove, EmDie, em05_stop, EnemyVanish};
+
+// Per-frame update of em05: runs the handler for the enemy's condition (em05_actions).
+void em05_main(Entity *e) {
+    EnemyFunctionHandler(e, em05_actions);
+}
+
+// Normal condition: runs the handler of the current action from the table of this type.
+void em05_normal(Entity *e) {
+    em05_typeActions[e->type][e->action](e);
+}
 
 // Damage handler of em05. While stunned it ends a running jump and replaces hitType by 6 (the old value is saved). When
 // subAction is 0xff it hops away from the hit (action 2), otherwise the shared knockback runs.
@@ -306,417 +377,4 @@ void Em0d(Entity *e) {
     } else {
         em0d_noHazardActions[GetNextFunction(e)](e);
     }
-}
-
-// Per-frame update: runs the handler for the enemy's condition, then settles the collision layer and the draw order.
-void Em06(Entity *e) {
-    ApplyEnemyEventFlags(e);
-    em06_actions[GetNextFunction(e)](e);
-    ResolveCollisionLayer(e);
-    e->spriteSettings.oamPriority = 1;
-    e->spriteSettings.drawList = 1;
-}
-
-// Normal condition: runs the handler of the current action.
-void em06_normal(Entity *e) {
-    em06_normalActions[e->action](e);
-}
-
-// Damage handler: only the shared knockback.
-void em06_knockback(Entity *e) {
-    GenericKnockback(e, em06_actions);
-}
-
-// Sets up picture and hitbox and picks a random direction.
-void em06_init(Entity *e) {
-    e->spriteSettings.draw = 1;
-    e->groundFxOffsetY = 0;
-    e->hitbox = em06_hitbox;
-    e->action++;
-    e->direction = Random() & 0x1f;
-    InitAnimationForceUpdate(e, 0);
-}
-
-// Flies, bouncing off walls, with a new random direction each time the animation ends. The height comes from the
-// animation frame.
-void em06_move(Entity *e) {
-    UpdateAnimationSingleFrame(e);
-    if (e->frame & 0x80) {
-        e->direction = Random() & 0x1f;
-        InitAnimationForceUpdate(e, 0);
-    } else {
-        ProcessMovement1Reflect(e);
-    }
-    e->z.HALF.HI = em06_heightByFrame[e->frame];
-}
-
-// Per-frame update: runs the handler for the enemy's condition (em07_actions).
-void em07_main(Entity *e) {
-    EnemyFunctionHandler(e, em07_actions);
-}
-
-// Normal condition: runs the handler of the current action.
-void em07_normal(Entity *e) {
-    em07_normalActions[e->action](e);
-}
-
-// Damage handler: if the enemy is still alive but lost health, it splits (action 9), otherwise the shared knockback
-// runs.
-void em07_damage(Entity *e) {
-    if (e->health != 0 && VB(e)->lastHealth != e->health) {
-        e->action = 9;
-        return;
-    }
-    GenericKnockback(e, em07_actions);
-}
-
-// Sets up picture and hitbox, remembers the health and picks a player as target.
-void em07_init(Entity *e) {
-    e->spriteSettings.draw = 1;
-    e->groundFxOffsetY = 2;
-    e->hitbox = em07_hitbox;
-    VB(e)->lastHealth = e->health;
-    InitAnimationForceUpdate(e, 0);
-    e->action++;
-    e->child = playerWork[0].entity;
-    VB(e)->target = EmGetAimPl();
-    e->direction = GetFacingDirection(e, VB(e)->target);
-}
-
-// Starts a walk of 32 to 80 frames.
-void em07_moveInit(Entity *e) {
-    e->action++;
-    e->timer = (Random() & 0x30) + 0x20;
-    InitAnimationForceUpdate(e, 0);
-}
-
-// Walks; when the timer runs out, picks by em07_moveChoices whether to walk on, jump or vanish.
-void em07_move(Entity *e) {
-    UpdateAnimationSingleFrame(e);
-    if (--e->timer != 0) {
-        return;
-    }
-    switch (em07_moveChoices[Random() & 7]) {
-    case 0:
-        e->timer = (Random() & 0x30) + 0x20;
-        return;
-    case 1:
-        e->action++;
-        InitAnimationForceUpdate(e, 1);
-        return;
-    default:
-        e->action = 6;
-        InitAnimationForceUpdate(e, 4);
-        return;
-    }
-}
-
-// Crouches, then jumps towards the target (in single player mode the controlled player).
-void em07_tame(Entity *e) {
-    UpdateAnimationSingleFrame(e);
-    if ((e->frame & 0x80) == 0) {
-        return;
-    }
-    e->action++;
-    e->zVelocity = 0x12000;
-    e->z.HALF.HI = -8;
-    if (KnifeApp_isWirelessMode(KnifeApp_getInstance()) == 0) {
-        u8 playerIndex = *Knife_Single_SinglePlay_GetInstance();
-        VB(e)->target = playerWork[playerIndex].entity;
-    }
-    e->direction = GetDirectionToEntity(e, VB(e)->target);
-    InitAnimationForceUpdate(e, 2);
-    EnqueueSFX(0x31);
-}
-
-// Moves through the air until it lands.
-void em07_jump(Entity *e) {
-    ProcessMovement0(e);
-    UpdateAnimationSingleFrame(e);
-    if (UpdateGravity(e, 0x1800) != 0) {
-        return;
-    }
-    e->action++;
-    InitAnimationForceUpdate(e, 3);
-}
-
-// After the landing animation it either walks again or jumps once more.
-void em07_land(Entity *e) {
-    UpdateAnimationSingleFrame(e);
-    if ((e->frame & 0x80) == 0) {
-        return;
-    }
-    if (Random() & 1) {
-        e->action = 1;
-        return;
-    }
-    e->action = 3;
-    InitAnimationForceUpdate(e, 1);
-}
-
-// Plays the vanishing animation (no hits from frame 1 on), then stays hidden for 30 to 142 frames.
-void em07_vanish(Entity *e) {
-    UpdateAnimationSingleFrame(e);
-    if (e->frame == 1) {
-        e->frame = 0;
-        e->statusFlags &= 0x7f;
-        return;
-    }
-    if ((e->frame & 0x80) == 0) {
-        return;
-    }
-    e->action++;
-    e->timer = (Random() & 0x70) + 0x1e;
-    e->spriteSettings.draw = 0;
-}
-
-// Waits while hidden, then starts the appear animation.
-void em07_hide(Entity *e) {
-    if (--e->timer != 0) {
-        return;
-    }
-    e->action++;
-    e->spriteSettings.draw = 1;
-    InitAnimationForceUpdate(e, 5);
-}
-
-// Plays the appear animation, switching hits back on at frame 1, then walks again.
-void em07_appear(Entity *e) {
-    UpdateAnimationSingleFrame(e);
-    if (e->frame == 1) {
-        e->frame = 0;
-        e->statusFlags |= 0x80;
-        return;
-    }
-    if ((e->frame & 0x80) == 0) {
-        return;
-    }
-    e->action = 1;
-    InitAnimationForceUpdate(e, 0);
-}
-
-// Splits into two em03 that are partners of each other, adds them to the spawner's count, spawns an effect and removes
-// itself.
-void em07_div(Entity *e) {
-    s8 count = 0;
-    Entity *pieceA = GetEnemyWork(3);
-    if (pieceA != NULL) {
-        pieceA->z.HALF.HI = 0;
-        pieceA->iframes = 0xf0;
-        count++;
-    }
-    Entity *pieceB = GetEnemyWork(3);
-    if (pieceB != NULL) {
-        pieceB->z.HALF.HI = 0;
-        pieceB->iframes = 0xf0;
-        count++;
-    }
-    EmDivPosSet(e, pieceA, pieceB);
-    if (count == 2) {
-        pieceA->parent = pieceB;
-        pieceA->type2 = 1;
-        pieceB->parent = pieceA;
-        pieceB->type2 = 1;
-    }
-    if (e->linkedEntity != NULL) {
-        VARS(Vars_Target, e->linkedEntity)->pieceCount += (u16)count;
-    }
-    Entity *fx = GetSetWork(0xf, 2, 0);
-    if (fx != NULL) {
-        ObjPosCopy(e, fx);
-    }
-    PutObjWork(e);
-}
-
-// Per-frame update: runs the handler for the enemy's condition (em08_actions).
-void em08_main(Entity *e) {
-    EnemyFunctionHandler(e, em08_actions);
-}
-
-// Runs the current action, then the fuse: while dyingTimer runs it flashes in the last 60 frames and at 0 it explodes.
-void em08_normal(Entity *e) {
-    em08_normalActions[e->action](e);
-    if (VB(e)->dyingTimer == 0) {
-        return;
-    }
-    VB(e)->dyingTimer--;
-    if (VB(e)->dyingTimer == 0) {
-        explodeSet(e);
-        return;
-    }
-    if (VB(e)->dyingTimer >= 0x3c) {
-        return;
-    }
-    if ((VB(e)->dyingTimer & 1) == 0) {
-        return;
-    }
-    if (e->spriteSettings.palette == e->spriteSettings.basePalette) {
-        e->spriteSettings.palette = 0xe;
-    } else {
-        e->spriteSettings.palette = e->spriteSettings.basePalette;
-    }
-}
-
-// Damage handler by the kind of contact: 0x16 explodes it, 1 to 3 only turn it away (not in animation states 4 and 5),
-// 0x36 lights it (tenka). Other hits also daze it while it is walking, then the shared knockback runs.
-void em08_damage(Entity *e) {
-    switch (e->contactFlags & 0x7f) {
-    case 0x16:
-        explodeSet(e);
-        return;
-    case 1:
-    case 2:
-    case 3: {
-        u8 animOffset = e->animationState - 4;
-        if (animOffset < 2) {
-            return;
-        }
-        u8 tableIndex = ((e->knockbackDirection + 4) & 0x18) >> 3;
-        ReflectDirection(e, em08_hitParams[tableIndex]);
-        if (e->action < 5) {
-            em08_seqSet(e, 0);
-        } else {
-            em08_seqSet(e, 2);
-        }
-        return;
-    }
-    case 0x36:
-        tenka(e);
-        return;
-    case 0:
-        break;
-    default:
-        if (e->action == 1) {
-            e->zVelocity = 0x16000;
-            VB(e)->launchTimer = 0x1e0;
-            piyoriSet(e);
-        }
-        break;
-    }
-    GenericKnockback(e, em08_actions);
-}
-
-// Knockback: looks for a candle nearby (searchCandle) while being thrown back.
-void em08_buttobi(Entity *e) {
-    searchCandle(e);
-    KnockbackMove(e);
-}
-
-// Sets up picture and hitbox.
-void em08_init(Entity *e) {
-    e->spriteSettings.draw = 1;
-    e->groundFxOffsetY = 2;
-    e->hitbox = em08_hitbox;
-    e->action++;
-    e->timer = 1;
-    e->animationState = 0;
-    VB(e)->soundTimer = 1;
-    e->carryFlags = 0;
-    InitAnimationForceUpdate(e, 0);
-}
-
-// Walks on the ground and takes a new diagonal direction every 30 frames.
-void em08_move(Entity *e) {
-    if (UpdateGravity(e, 0x1800) != 0) {
-        return;
-    }
-    UpdateAnimationSingleFrame(e);
-    if (--e->timer == 0) {
-        e->timer = 0x1e;
-        e->direction = (Random() & 0x18) + 4;
-        em08_seqSet(e, 0);
-    }
-    ProcessMovement0(e);
-}
-
-// Carried state: runs the handler of the current step (subAction) and the shaking (purupuru).
-void em08_lift(Entity *e) {
-    em08_liftActions[e->subAction](e);
-    purupuru(e);
-}
-
-// First carried step: sets the collision mask of a carried object and notes which way the carrier faces.
-void em08_lift_init(Entity *e) {
-    e->subAction = 1;
-    e->collisionMask = 0x3100;
-    Entity *player = playerWork[e->type2].entity;
-    VB(e)->mirroredAnim = player->animationState;
-    VB(e)->poseLatched = 0;
-    e->groundFxOffsetY = 0;
-}
-
-// Switches to the other animation when the carrier turns to another side.
-void em08_lift_move(Entity *e) {
-    Entity *player = playerWork[e->type2].entity;
-    if (((VB(e)->mirroredAnim ^ player->animationState) & 4) == 0) {
-        return;
-    }
-    u8 ownAnim = e->animationState;
-    VB(e)->mirroredAnim = player->animationState;
-    e->animationState = ownAnim ^ 1;
-    InitAnimationForceUpdate(e, e->animationState);
-}
-
-// Thrown step: on the first frame takes the wall flags for the carrier's direction from em08_throwParams, then looks
-// for a candle.
-void em08_lift_throw(Entity *e) {
-    e->groundFxOffsetY = 2;
-    if (VB(e)->poseLatched == 0) {
-        VB(e)->poseLatched = 1;
-        Entity *player = playerWork[e->type2].entity;
-        e->wallFlags = *(const u16 *)(em08_throwParams + (player->animationState & ~1));
-    }
-    searchCandle(e);
-}
-
-// The throw is over: becomes dazed again.
-void em08_lift_end(Entity *e) {
-    piyoriSet(e);
-    e->carryFlags = 0;
-}
-
-// Dazed: falls to the ground and shakes (purupuru); while purupuru returns nonzero it can be picked up.
-void em08_piyori(Entity *e) {
-    GravityUpdate(e, 0x2000);
-    if (purupuru(e) == 0) {
-        return;
-    }
-    RegisterCarryEntity(e);
-}
-
-// Waits to come down, then starts to dash in a diagonal direction.
-void em08_jump(Entity *e) {
-    e->spriteSettings.drawList = 1;
-    e->spriteSettings.oamPriority = 1;
-    if (UpdateGravity(e, 0x1800) != 0) {
-        return;
-    }
-    e->action = 5;
-    e->spriteSettings.drawList = 2;
-    e->spriteSettings.oamPriority = 2;
-    e->speed = 0x200;
-    e->direction = (Random() & 0x18) + 4;
-    em08_seqSet(e, 2);
-}
-
-// Dashes, bouncing off walls, with a sound every 30 frames.
-void em08_dush(Entity *e) {
-    UpdateAnimationSingleFrame(e);
-    if (ProcessMovement0Reflect(e) != 0) {
-        em08_seqSet(e, 2);
-    }
-    if (--VB(e)->soundTimer != 0) {
-        return;
-    }
-    VB(e)->soundTimer = 0x1e;
-    EnqueueSFX(0x53);
-}
-
-// Spawns the explosion at the enemy's position and removes the enemy.
-void explodeSet(Entity *e) {
-    Entity *fx = GetSetWork(0x20, 0xff, 0);
-    if (fx != NULL) {
-        ObjPosCopy(e, fx);
-    }
-    PutObjWork(e);
 }

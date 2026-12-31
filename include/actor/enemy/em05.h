@@ -29,22 +29,7 @@ typedef struct Vars_Target {
 
 
 
-extern const EntityFunc em06_actions[];
-extern const EntityFunc em06_normalActions[];
-extern const EntityFunc em07_actions[];
-extern const EntityFunc em07_normalActions[];
-extern const EntityFunc em0d_noHazardActions[];
-extern const EntityFunc em08_actions[];
-extern const EntityFunc em08_normalActions[];
-extern const EntityFunc em08_liftActions[];
 extern const u8 em06_hitbox[];
-extern const u8 em07_hitbox[];
-extern const u8 em07_moveChoices[];
-extern const u8 em08_hitbox[];
-extern const u8 em08_throwParams[];
-extern const s8 em06_heightByFrame[];
-extern const s8 em0d_dieSway[];
-extern const u16 em08_hitParams[];
 #include "engine/data_0212c540.h"
 
 #endif
