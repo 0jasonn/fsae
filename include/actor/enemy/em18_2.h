@@ -8,6 +8,5 @@ extern const EntityFunc em18_actionTable[]; // em18_actionTable
 extern const EntityFunc em18_type0Table[];  // em18_type0Table
 
 #include "actor/enemy/delprt.h"
-extern "C" void EnemyVanish(Entity *e);
 
 #endif

@@ -7,6 +7,20 @@
 
 // Actor em0b: waits until a player is in line with it, slides at them and then slides back.
 
+void em0b_wait(Entity *e);
+void em0b_move(Entity *e);
+void em0b_return(Entity *e);
+
+// Animations: frame index, duration, flip and frame bits of every step.
+static const u8 em0b_anim0[] = {0, 255, 0, 0};
+
+extern const u8 em0b_hitbox[] = {0, 0, 9, 4, 4, 9, 4, 4}; // also used by em2b
+extern const u8 *const em0b_anims[] = {em0b_anim0};
+
+static const EntityFunc em0b_actions[] = {em0b_init, em0b_wait, em0b_move, em0b_return};
+static const s16 em0b_dirSteps[] = {0, -1, 1, 0, 0, 1, -1, 0}; // x and y step for each direction / 8
+static const s8 em0b_trapCheckOffsets[] = {4, -9, -4, -9, 9, 4, 9, -4, 4, 9, -4, 9, -9, 4, -9, 4};
+
 // Main of em0b: the same check of the counter as Em0a, then the handler of the current action.
 void Em0b(Entity *e) {
     if (data_0212c540.unk_2 > 1) {
@@ -19,7 +33,7 @@ void Em0b(Entity *e) {
 void em0b_init(Entity *e) {
     e->spriteSettings.draw = 1;
     e->groundFxOffsetY = 0;
-    e->hitbox = em2b_hitbox;
+    e->hitbox = em0b_hitbox;
     VARS(Vars_Em0bInit, e)->counter78 = 0;
     e->action++;
     if (e->type != 0) {
@@ -61,8 +75,6 @@ void em0b_wait(Entity *e) {
     *(s32 *)((u8 *)e + 0x78) = 0;
     e->action = action + 1;
 }
-
-extern const s16 em0b_dirSteps[]; // em0b step table: x and y step for each direction / 8
 
 // em0b_move(OBJ_WORK_*), 0x0202c350: the slide of em0b. It turns around (next action, half speed, opposite direction,
 // sound when it has already moved) when the cell one step ahead is reserved by a push block, when ProcessMovement0 fails,

@@ -6,11 +6,68 @@
 
 // Actor em1b: a chain of a head (type 0) and three parts (types 1 to 3) that follow the path of the one before.
 
-extern EntityFunc em1b_typeActions[];        // em1b_typeActions, indexed by e->type
-extern EntityFunc em1b_type0Actions[];       // em1b_type0Actions, EnemyFunctionHandler table
-extern EntityFunc em1b_type0NormalActions[]; // em1b_type0NormalActions, indexed by e->action
-
 void ofsset(Entity *e);
+
+void em1b_type0(Entity *e);
+void em1b_type1(Entity *e);
+void em1b_type0_move(Entity *e);
+void em1b_type1_move(Entity *e);
+void type0_normal(Entity *e);
+void type0_damage(Entity *e);
+
+static const EntityFunc em1b_typeActions[] = {em1b_type0, em1b_type1, em1b_type1, em1b_type1}; // indexed by e->type
+static const u8 em1b_otherHitbox[] = {0, 0, 0, 0, 0, 0, 2, 2}; // used for the other types
+static const EntityFunc em1b_type0NormalActions[] = {em1b_type0_init, em1b_type0_move}; // indexed by e->action
+static const s8 em1b_dirDeltaTable[] = {1, -1}; // two entries (-1, +1)
+static const EntityFunc em1b_type1Actions[] = {em1b_type1_init, em1b_type1_move}; // indexed by e->action
+
+// Animations: frame index, duration, flip and frame bits of every step; bit 0x80 ends the list and is followed by the
+// number of bytes to go back.
+static const u8 em1b_anim0[] = {0, 8, 0, 0x40, 1, 8, 0, 0xc0, 8, 0};
+static const u8 em1b_anim1[] = {7, 8, 0, 0x40, 8, 8, 0, 0xc0, 8, 0};
+static const u8 em1b_anim2[] = {14, 8, 0, 0x40, 15, 8, 0, 0xc0, 8, 0};
+static const u8 em1b_anim3[] = {7, 8, 2, 0x40, 8, 8, 2, 0xc0, 8, 0};
+static const u8 em1b_anim4[] = {0, 8, 2, 0x40, 1, 8, 2, 0xc0, 8, 0};
+static const u8 em1b_anim5[] = {7, 8, 3, 0x40, 8, 8, 3, 0xc0, 8, 0};
+static const u8 em1b_anim6[] = {14, 8, 1, 0x40, 15, 8, 1, 0xc0, 8, 0};
+static const u8 em1b_anim7[] = {7, 8, 1, 0x40, 8, 8, 1, 0xc0, 8, 0};
+static const u8 em1b_anim8[] = {2, 8, 0, 0, 3, 8, 0, 0x80, 8, 0};
+static const u8 em1b_anim9[] = {9, 8, 0, 0, 10, 8, 0, 0x80, 8, 0};
+static const u8 em1b_anim10[] = {16, 8, 0, 0, 17, 8, 0, 0x80, 8, 0};
+static const u8 em1b_anim11[] = {9, 8, 2, 0, 10, 8, 2, 0x80, 8, 0};
+static const u8 em1b_anim12[] = {2, 8, 2, 0, 3, 8, 2, 0x80, 8, 0};
+static const u8 em1b_anim13[] = {9, 8, 3, 0, 10, 8, 3, 0x80, 8, 0};
+static const u8 em1b_anim14[] = {16, 8, 1, 0, 17, 8, 1, 0x80, 8, 0};
+static const u8 em1b_anim15[] = {9, 8, 1, 0, 10, 8, 1, 0x80, 8, 0};
+static const u8 em1b_anim16[] = {4, 8, 0, 0, 5, 8, 0, 0x80, 8, 0};
+static const u8 em1b_anim17[] = {11, 8, 0, 0, 12, 8, 0, 0x80, 8, 0};
+static const u8 em1b_anim18[] = {18, 8, 0, 0, 19, 8, 0, 0x80, 8, 0};
+static const u8 em1b_anim19[] = {11, 8, 2, 0, 12, 8, 2, 0x80, 8, 0};
+static const u8 em1b_anim20[] = {4, 8, 2, 0, 5, 8, 2, 0x80, 8, 0};
+static const u8 em1b_anim21[] = {11, 8, 3, 0, 12, 8, 3, 0x80, 8, 0};
+static const u8 em1b_anim22[] = {18, 8, 1, 0, 19, 8, 1, 0x80, 8, 0};
+static const u8 em1b_anim23[] = {11, 8, 1, 0, 12, 8, 1, 0x80, 8, 0};
+static const u8 em1b_anim24[] = {6, 255, 0, 0x80, 4, 0};
+static const u8 em1b_anim25[] = {13, 255, 0, 0x80, 4, 0};
+static const u8 em1b_anim26[] = {20, 255, 0, 0x80, 4, 0};
+static const u8 em1b_anim27[] = {13, 255, 2, 0x80, 4, 0};
+static const u8 em1b_anim28[] = {6, 255, 2, 0x80, 4, 0};
+static const u8 em1b_anim29[] = {13, 255, 3, 0x80, 4, 0};
+static const u8 em1b_anim30[] = {20, 255, 1, 0x80, 4, 0};
+static const u8 em1b_anim31[] = {13, 255, 1, 0x80, 4, 0};
+extern const u8 *const em1b_anims[] = {
+    em1b_anim0, em1b_anim1, em1b_anim2, em1b_anim3, em1b_anim4, em1b_anim5, em1b_anim6, em1b_anim7, em1b_anim8,
+    em1b_anim9, em1b_anim10, em1b_anim11, em1b_anim12, em1b_anim13, em1b_anim14, em1b_anim15, em1b_anim16,
+    em1b_anim17, em1b_anim18, em1b_anim19, em1b_anim20, em1b_anim21, em1b_anim22, em1b_anim23, em1b_anim24,
+    em1b_anim25, em1b_anim26, em1b_anim27, em1b_anim28, em1b_anim29, em1b_anim30, em1b_anim31,
+};
+
+static const u8 em1b_hitbox[] = {0, 0, 6, 4, 4, 6, 6, 6}; // hitbox of the head (type 0)
+static const u8 em1b_type1Hitbox[] = {0, 0, 0, 0, 0, 0, 4, 4}; // used when type == 1
+// EnemyFunctionHandler table
+static const EntityFunc em1b_type0Actions[] = {
+    type0_normal, type0_damage, KnockbackMove, EmDie, GenericConfused, EnemyVanish,
+};
 
 // Runs the handler of the type: head or following part.
 void Em1b(Entity *e) {
@@ -97,12 +154,6 @@ void em1b_type0_init(Entity *e) {
     e->animationState = ((e->direction + 4) & 0x1c) >> 2;
     InitAnimationForceUpdate(e, e->animationState);
 }
-
-extern const s8 em1b_dirDeltaTable[]; // em1b_dirDeltaTable, two entries (-1, +1)
-
-extern EntityFunc em1b_type1Actions[];   // em1b_type1Actions, indexed by e->action
-extern const u8 em1b_type1Hitbox[];      // em1b_type1Hitbox, used when type == 1
-extern const u8 em1b_otherHitbox[];      // em1b_otherHitbox, used for the other types
 
 // Type 0 wander: turns the enemy every few frames and updates the walk animation.
 void em1b_type0_move(Entity *e) {

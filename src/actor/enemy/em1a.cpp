@@ -7,6 +7,37 @@
 // Actor em1a: floats along a route read from the area's data (straight legs in eight directions and waits). When hit it
 // bursts and a new one comes back at the start after a while.
 
+void em1a_normal(Entity *e);
+void em1a_damage(Entity *e);
+void em1a_init(Entity *e);
+void em1a_revivalwait(Entity *e);
+void em1a_move(Entity *e);
+void em1a_move_u(Entity *e);
+void em1a_move_ur(Entity *e);
+void em1a_move_r(Entity *e);
+void em1a_move_dr(Entity *e);
+void em1a_move_d(Entity *e);
+void em1a_move_dl(Entity *e);
+void em1a_move_l(Entity *e);
+void em1a_move_ul(Entity *e);
+void em1a_move_wait(Entity *e);
+
+// Animations: frame index, duration, flip and frame bits of every step; bit 0x80 ends the list and is followed by the
+// number of bytes to go back.
+static const u8 em1a_anim0[] = {0, 12, 0, 0, 1, 12, 0, 0x80, 8, 0};
+extern const u8 *const em1a_anims[] = {em1a_anim0};
+
+// Indexed by GetNextFunction(e)
+static const EntityFunc em1a_actions[] = {em1a_normal, em1a_damage, KnockbackMove, EmDie, GenericConfused, EnemyVanish};
+static const u8 em1a_hitbox[] = {0, 2, 0, 0, 0, 0, 6, 6};
+static const EntityFunc em1a_normalActions[] = {em1a_init, em1a_revivalwait, em1a_move}; // indexed by e->action
+// Indexed by e->subAction
+static const EntityFunc em1a_moveActions[] = {
+    em1a_move_u, em1a_move_ur, em1a_move_r, em1a_move_dr, em1a_move_d, em1a_move_dl, em1a_move_l, em1a_move_ul,
+    em1a_move_wait,
+};
+static const s8 em1a_bobTable[] = {-4, -5, -4, -3}; // z offset from frameCounter and subtimer
+
 // Per-frame update: runs the handler for the enemy's condition (GetNextFunction).
 void Em1a(Entity *e) {
     if (data_0212c540.unk_2 > 1) {

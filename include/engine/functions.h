@@ -163,6 +163,8 @@ void HitCellRelative(Entity *e, u32 a, s32 x, s32 y); // thumb, 0x0208a224
 void ManualTocPanel_drawSubPages(void *self);
 void ManualTocPanel_setupSubPages(void *self);
 s32 Menu_FindLangTable(void *out, void *name, void *source); // menu_lang_table.cpp
+void EnemyVanish(Entity *e);           // state handler of the enemies: 5 in their condition tables
+void KnockbackMoveFlying(Entity *e);   // KnockbackMove for enemies in the air
 #ifdef __cplusplus
 }
 #endif

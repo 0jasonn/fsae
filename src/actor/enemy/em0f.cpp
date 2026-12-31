@@ -13,10 +13,70 @@
 // Actor em0f: a flying boss. It opens its eye, shows a message, rises, makes three whirlwinds (tatsumaki, em29) and
 // then takes turns dashing at players, sucking and calling lightning. Losing a whirlwind makes it fall (darumaMgr).
 
-extern EntityFunc em0f_actions[];
-extern EntityFunc em0f_normalActions[];
-extern const u8 em0f_hitbox[];
 extern u16 playerKeysPrev[4];
+
+void em0f_normal(Entity *e);
+void em0f_damage(Entity *e);
+void em0f_homingMoveEnd(Entity *e);
+void em0f_init(Entity *e);
+void em0f_eyeopen(Entity *e);
+void em0f_meswait(Entity *e);
+void em0f_flight(Entity *e);
+void em0f_setTatsumaki(Entity *e);
+void em0f_wait(Entity *e);
+void em0f_homingMove(Entity *e);
+void em0f_move2center(Entity *e);
+void em0f_centerwait(Entity *e);
+void em0f_vacuumInit(Entity *e);
+void em0f_vacuum(Entity *e);
+void em0f_vacuumEnd(Entity *e);
+void em0f_vacuumWait(Entity *e);
+void em0f_thunder(Entity *e);
+void em0f_thunderWait(Entity *e);
+void em0f_piyori(Entity *e);
+
+static const u8 em0f_hitbox[] = {0, 0, 10, 7, 7, 10, 14, 14, 12};
+static const EntityFunc em0f_actions[] = {em0f_normal, em0f_damage, KnockbackMove, EmDie, GenericConfused, EnemyVanish};
+static const u8 em0f_dashCountTable[] = {3, 4, 4, 5}; // indexed by Random() & 3
+// Indexed by attackMode >> 4
+static const EntityFunc em0f_attackModeFuncs[] = {homingSet, em0f_homingMoveEnd, vacuumSet, thunderSet};
+static const EntityFunc em0f_normalActions[] = {
+    em0f_init, em0f_eyeopen, em0f_meswait, em0f_flight, em0f_setTatsumaki, em0f_wait, em0f_homingMove,
+    em0f_homingMoveEnd, em0f_move2center, em0f_centerwait, em0f_vacuumInit, em0f_vacuum, em0f_vacuumEnd,
+    em0f_vacuumWait, em0f_thunder, em0f_thunderWait, em0f_piyori,
+};
+static const s8 em0f_zLimitTable[] = {0, -32, -48, -64}; // height limit per tatsumakiCount
+static const u8 em0f_aimPlayerTable[] = {1, 2, 3, 0, 2, 3, 0, 1, 3, 0, 1, 2, 0, 0, 0}; // 3 entries per Entity type
+
+// Animations: frame index, duration, flip and frame bits of every step; bit 0x80 ends the list and is followed by the
+// number of bytes to go back.
+static const u8 em0f_anim0[] = {
+    0, 3, 0, 0, 1, 3, 0, 0, 2, 3, 0, 0, 3, 3, 0, 0, 4, 3, 0, 0, 0, 3, 0, 0,
+    1, 3, 0, 0, 2, 3, 0, 0, 3, 3, 0, 0, 4, 3, 0, 0, 0, 3, 0, 0, 1, 3, 0, 0,
+    2, 3, 0, 0, 3, 3, 0, 0, 4, 3, 0, 0, 0, 3, 0, 0, 1, 3, 0, 0, 2, 3, 0, 0,
+    3, 3, 0, 0, 4, 3, 0, 0, 0, 3, 0, 0, 1, 3, 0, 0, 2, 3, 0, 0, 26, 3, 0, 0,
+    25, 3, 0, 0, 21, 3, 0, 0, 22, 3, 0, 0, 23, 3, 0, 0, 26, 3, 0, 0, 4, 3, 0, 0,
+    0, 3, 0, 0, 1, 3, 0, 0, 2, 3, 0, 0, 3, 3, 0, 0, 4, 3, 0, 0, 0, 3, 0, 0,
+    1, 3, 0, 0, 2, 3, 0, 0, 3, 3, 0, 0, 4, 3, 0, 0, 0, 3, 0, 0, 1, 3, 0, 0,
+    2, 3, 0, 0, 3, 3, 0, 0, 4, 3, 0, 0, 0, 3, 0, 0, 1, 3, 0, 0, 2, 3, 0, 0,
+    26, 3, 0, 0, 25, 3, 0, 0, 21, 3, 0, 0, 22, 3, 0, 0, 23, 3, 0, 0, 24, 3, 0, 0,
+    25, 3, 0, 0, 21, 3, 0, 0, 22, 3, 0, 0, 23, 3, 0, 0, 26, 3, 0, 0, 4, 3, 0, 0x80,
+    0xf0, 0,
+};
+static const u8 em0f_anim1[] = {5, 3, 0, 0, 6, 3, 0, 0, 7, 3, 0, 0, 8, 3, 0, 0, 9, 3, 0, 0x80, 0x14, 0};
+static const u8 em0f_anim2[] = {10, 3, 0, 0, 11, 3, 0, 0, 12, 3, 0, 0, 13, 3, 0, 0, 14, 3, 0, 0x80, 0x14, 0};
+static const u8 em0f_anim3[] = {15, 3, 0, 0, 16, 3, 0, 0, 17, 3, 0, 0, 18, 3, 0, 0, 19, 3, 0, 0x80, 0x14, 0};
+static const u8 em0f_anim4[] = {
+    27, 4, 0, 0, 28, 4, 0, 0, 29, 3, 0, 0, 30, 3, 0, 0, 31, 3, 0, 0, 27, 4, 0, 0,
+    28, 4, 0, 0, 29, 4, 0, 0, 30, 4, 0, 0, 31, 4, 0, 0, 27, 4, 0, 0, 28, 4, 0, 0,
+    29, 4, 0, 0, 30, 4, 0, 0, 31, 4, 0, 0, 27, 4, 0, 0, 28, 4, 0, 0, 29, 4, 0, 0,
+    30, 4, 0, 0, 31, 4, 0, 0, 27, 4, 0, 0, 28, 4, 0, 0, 29, 3, 0, 0, 30, 3, 0, 0,
+    31, 3, 0, 0, 0, 3, 0, 0, 0, 255, 0, 0x80,
+};
+static const u8 em0f_anim5[] = {15, 50, 0, 0, 20, 4, 0, 0, 10, 32, 0, 0, 10, 255, 0, 0x80};
+extern const u8 *const em0f_anims[] = {em0f_anim0, em0f_anim1, em0f_anim2, em0f_anim3, em0f_anim4, em0f_anim5};
+
+static const u16 em0f_homingTimerTable[] = {360, 480, 600, 720}; // indexed by Random() & 3
 
 // Per-frame update: runs the handler for the enemy's condition (GetObjNextFunction).
 void em0f_main(Entity *e) {

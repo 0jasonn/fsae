@@ -2137,19 +2137,23 @@ src/game/calc_triangle.cpp:
 
 src/actor/enemy/em00.cpp:
     complete
-    .text       start:0x0202bb4c end:0x0202bee8
+    .text       start:0x0202bb4c end:0x0202bdb0
+    .rodata     start:0x020cfc6c end:0x020cfd4c
 
 src/actor/enemy/em0a.cpp:
     complete
-    .text       start:0x0202bee8 end:0x0202c224
+    .text       start:0x0202bdb0 end:0x0202c224
+    .rodata     start:0x020cfd4c end:0x020cfdcc
 
 src/actor/enemy/em0b.cpp:
     complete
     .text       start:0x0202c224 end:0x0202c5c0
+    .rodata     start:0x020cfdcc end:0x020cfe0c
 
 src/actor/enemy/em0c.cpp:
     complete
     .text       start:0x0202c5c0 end:0x0202c9a8
+    .rodata     start:0x020cfe0c end:0x020cfe20
 
 src/actor/enemy/enemy_areacheck.cpp:
     complete
@@ -2161,35 +2165,40 @@ src/game/areacheck2.cpp:
 
 src/actor/enemy/em0e.cpp:
     complete
-    .text       start:0x0202caf8 end:0x0202cfc4
-
-src/actor/enemy/em0e_hippari.cpp:
-    complete
-    .text       start:0x0202cfc4 end:0x0202dad8
+    .text       start:0x0202caf8 end:0x0202dad8
+    .rodata     start:0x020cfe20 end:0x020cffac
+    .data       start:0x020f2630 end:0x020f263c
 
 src/actor/enemy/em0f.cpp:
     complete
     .text       start:0x0202dad8 end:0x0202e904
+    .rodata     start:0x020cffac end:0x020d020c
 
 src/actor/enemy/em01.cpp:
     complete
     .text       start:0x0202e904 end:0x0202eb88
+    .rodata     start:0x020d020c end:0x020d0290
 
 src/actor/enemy/em1a.cpp:
     complete
     .text       start:0x0202eb88 end:0x0202f098
+    .rodata     start:0x020d0290 end:0x020d02f4
 
 src/actor/enemy/em1b.cpp:
     complete
     .text       start:0x0202f098 end:0x0202f5e0
+    .rodata     start:0x020d02f4 end:0x020d04e8
 
 src/actor/enemy/em1c.cpp:
     complete
     .text       start:0x0202f5e0 end:0x0202fb04
+    .rodata     start:0x020d04e8 end:0x020d0694
+    .bss        start:0x021348ac end:0x021348b4
 
 src/actor/enemy/em1d.cpp:
     complete
     .text       start:0x0202fb04 end:0x020300b4
+    .rodata     start:0x020d0694 end:0x020d0798
 
 src/actor/enemy/seqset.cpp:
     complete
@@ -2201,11 +2210,18 @@ src/actor/enemy/gieni.cpp:
 
 src/actor/enemy/em1e.cpp:
     complete
-    .text       start:0x020301f0 end:0x02030790
+    .text       start:0x020301f0 end:0x02030630
+    .rodata     start:0x020d0798 end:0x020d0888
+
+src/actor/enemy/em1f.cpp:
+    complete
+    .text       start:0x02030630 end:0x02030790
+    .rodata     start:0x020d0888 end:0x020d08cc
 
 src/actor/enemy/em02.cpp:
     complete
     .text       start:0x02030790 end:0x02030a14
+    .rodata     start:0x020d08cc end:0x020d0a00
 
 src/actor/enemy/em2a.cpp:
     complete

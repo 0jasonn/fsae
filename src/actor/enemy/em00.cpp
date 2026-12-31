@@ -3,7 +3,38 @@
 #include "types.h"
 #include "actor/enemy/em00.h"
 
-// Actor em00, which walks, pauses and shoots. The file also holds the main, normal, damage and init handlers of em0a.
+// Actor em00, which walks, pauses and shoots.
+
+void em00_normal(Entity *e);
+void em00_knockback(Entity *e);
+void em00_init(Entity *e);
+void em00_move(Entity *e);
+void em00_wait(Entity *e);
+void em00_attack(Entity *e);
+
+static const u8 em00_hitbox[] = {0, 0, 6, 3, 3, 6, 6, 6};
+static const EntityFunc em00_actions[] = {
+    em00_normal, em00_knockback, KnockbackMove, EmDie, GenericConfused, EnemyVanish,
+};
+static const u8 em00_waitTimes[] = {30, 45, 60, 90};
+static const u8 em00_moveTimes[] = {30, 45, 60, 75};
+static const EntityFunc em00_normalActions[] = {em00_init, em00_move, em00_wait, em00_attack};
+
+// Animations: frame index, duration, flip and frame bits of every step; bit 0x80 ends the list and is followed by the
+// number of bytes to go back.
+static const u8 em00_anim0[] = {2, 16, 0, 0x40, 3, 16, 0, 0xc0, 8, 0};
+static const u8 em00_anim1[] = {4, 16, 0, 0x40, 5, 16, 0, 0xc0, 8, 0};
+static const u8 em00_anim2[] = {0, 16, 0, 0x40, 1, 16, 0, 0xc0, 8, 0};
+static const u8 em00_anim3[] = {4, 16, 1, 0x40, 5, 16, 1, 0xc0, 8, 0};
+static const u8 em00_anim4[] = {11, 4, 0, 0, 9, 16, 0, 0, 10, 4, 0, 1, 11, 4, 0, 0, 11, 255, 0, 0x80, 4, 0};
+static const u8 em00_anim5[] = {14, 4, 0, 0, 12, 16, 0, 0, 13, 4, 0, 1, 14, 4, 0, 0, 14, 255, 0, 0x80, 4, 0};
+static const u8 em00_anim6[] = {8, 4, 0, 0, 6, 16, 0, 0, 7, 4, 0, 1, 8, 4, 0, 0, 8, 255, 0, 0x80, 4, 0};
+static const u8 em00_anim7[] = {14, 4, 1, 0, 12, 16, 1, 0, 13, 4, 1, 1, 14, 4, 1, 0, 14, 255, 1, 0x80, 4, 0};
+
+static const s8 em00_tamaOffsets[] = {0, -6, 6, 0, 0, 6, -6, 0};
+extern const u8 *const em00_anims[] = {
+    em00_anim0, em00_anim1, em00_anim2, em00_anim3, em00_anim4, em00_anim5, em00_anim6, em00_anim7,
+};
 
 // Main of the actor: runs the state table for the entity.
 void em00_main(Entity *e) {
@@ -94,48 +125,4 @@ void getmoveinfo(Entity *e) {
     e->direction = dirBits;
     e->animationState = dirBits >> 3;
     InitAnimationForceUpdate(e, e->animationState);
-}
-
-// Actor main of the em0a unit: a check of the counter, then the handler for the state of the entity.
-void Em0a(Entity *e) {
-    if (data_0212c540.unk_2 > 1) {
-        ApplyEnemyEventFlags(e);
-    }
-    em0a_actions[GetNextFunction(e)](e);
-}
-
-// Normal state of em0a: runs the handler of the current action.
-void em0a_normal(Entity *e) {
-    em0a_normalActions[e->action](e);
-}
-
-// Hit: leaves a break effect with its sound and removes the enemy.
-void em0a_damage(Entity *e) {
-    Entity *work;
-
-    work = GetSetWork(0xf, 5, 0x40);
-    if (work != 0) {
-        ObjPosCopy(e, work);
-        SoundReqClipped(e, 0x221);
-    }
-    PutObjWork(e);
-}
-
-// Starts em0a: sprite bits, the hitbox and the animation of the first state.
-void em0a_init(Entity *e) {
-    u32 sprite;
-
-    sprite = e->spriteSettings.draw; // the original reads the sprite bits before it writes the action
-    e->spriteSettings.draw = 1;
-    e->groundFxOffsetY = 3;
-    e->hitbox = em0a_hitbox;
-    e->action = e->action + 1;
-    e->timer = 0x40;
-    e->subtimer = 0x10;
-    e->child = 0;
-    if (gameState.themeNo == 3 || gameState.themeNo == 5) {
-        e->spriteSettings.basePalette = 5;
-        e->spriteSettings.palette = e->spriteSettings.basePalette;
-    }
-    InitAnimationForceUpdate(e, 0);
 }

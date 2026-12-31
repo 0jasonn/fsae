@@ -1,6 +1,7 @@
 #include "engine/functions.h"
 #include "engine/player.h"
 #include "global.h"
+#include "actor/enemy/em0b_init.h"
 #include "actor/enemy/em1e.h"
 
 // Actor em2b: travels for ever along a route from the area's data, like em1a but with no hit handling of its own.
@@ -18,7 +19,6 @@ typedef struct Vars_PathMover {
 
 extern const EntityFunc em2b_actions[];
 extern const EntityFunc em2b_moveActions[];
-extern const u8 em2b_hitbox[];
 
 // Per-frame update: runs the handler of the current action.
 void Em2b(Entity *e) {
@@ -32,7 +32,7 @@ void Em2b(Entity *e) {
 void em2b_init(Entity *e) {
     e->subtimer = Random();
     e->groundFxOffsetY = 6;
-    e->hitbox = em2b_hitbox;
+    e->hitbox = em0b_hitbox;
     V(e)->startX = e->x.HALF.HI;
     V(e)->startY = e->y.HALF.HI;
     V(e)->pathStart = V(e)->pathCursor = (const u16 *)GetInfoAdrs(e->areaIndex, e->type2);

@@ -10,7 +10,7 @@ typedef struct Vars_Em0bInit {
     /* 7c */ u16 slideLimit; // em0b_move: x or y coordinate where the slide turns around
 } Vars_Em0bInit;
 
-extern u8 em2b_hitbox[]; // em2b_hitbox, shared with em0b
+extern const u8 em0b_hitbox[]; // hitbox of em0b, also used by em2b
 
 // Starts em0b (original em0b_init(OBJ_WORK_*)), 0x0202c260.
 void em0b_init(Entity *e);

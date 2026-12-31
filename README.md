@@ -69,7 +69,7 @@ the SDK and the C library. Files in `src/sdk` are C99, the game is C-style C++.
 - The Thumb code at `0x0208309c..0x0208bcd4` comes from the Game Boy Advance game and was written in assembly. It is kept as
   assembly in `src/gba`. Its routines have names, except 65 symbols that are only pieces of
   a routine or data; `docs/structure.md` says more.
-- Most read-only and initialised data is still linked from the original binary. In `delinks.txt`, only the GBA-era assembly files and a few others have data of their own.
+- Most read-only and initialised data is still linked from the original binary. In `delinks.txt`, only the GBA-era assembly files, the enemy files em00 to em02 and a few others have data of their own. The compiler sorts the tables of a file by size, and the order of equal sizes depends on the order of the declarations, so tables must not be reordered.
 - 8 functions do not match yet. The largest are the single-player partner logic (`Knife_Single_SinglePlay_UpdateFar`) and the
   C library's formatted output.
 

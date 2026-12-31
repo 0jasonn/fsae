@@ -14,8 +14,42 @@ typedef struct Vars_Em1d {
     /* 72 */ u16 recoverTimer;  // 0x78 after a grab
 } Vars_Em1d;
 
-extern EntityFunc em1d_actions[];         // em1d_actions, indexed by GetNextFunction(e)
-extern EntityFunc em1d_normalActions[];   // em1d_normalActions, indexed by e->action
+void em1d_normal(Entity *e);
+void em1d_damage(Entity *e);
+void em1d_buttobi(Entity *e);
+void em1d_init(Entity *e);
+void em1d_getdir(Entity *e);
+void em1d_aimmove(Entity *e);
+void em1d_rndmove(Entity *e);
+void em1d_possess(Entity *e);
+
+// Indexed by GetNextFunction(e)
+static const EntityFunc em1d_actions[] = {em1d_normal, em1d_damage, em1d_buttobi, EmDie, GenericConfused, EnemyVanish};
+// Indexed by e->action
+static const EntityFunc em1d_normalActions[] = {em1d_init, em1d_getdir, em1d_aimmove, em1d_rndmove, em1d_possess};
+static const u8 em1d_hitbox[] = {0, 2, 4, 2, 2, 4, 4, 4};
+
+// Animations: frame index, duration, flip and frame bits of every step; bit 0x80 ends the list and is followed by the
+// number of bytes to go back.
+static const u8 em1d_anim0[] = {
+    0, 12, 1, 0, 2, 12, 1, 0, 4, 12, 1, 0, 6, 11, 1, 0, 6, 1, 1, 1, 8, 12, 1, 0,
+    10, 12, 1, 0, 12, 12, 1, 0, 14, 12, 1, 0, 0x24, 0,
+};
+static const u8 em1d_anim1[] = {
+    0, 12, 0, 0, 2, 12, 0, 0, 4, 12, 0, 0, 6, 11, 0, 0, 6, 1, 0, 1, 8, 12, 0, 0,
+    10, 12, 0, 0, 12, 12, 0, 0, 14, 12, 0, 0, 0x24, 0,
+};
+static const u8 em1d_anim2[] = {16, 12, 1, 0, 18, 12, 1, 0, 20, 12, 1, 0, 22, 12, 1, 0x80, 0x10, 0};
+static const u8 em1d_anim3[] = {16, 12, 0, 0, 18, 12, 0, 0, 20, 12, 0, 0, 22, 12, 0, 0x80, 0x10, 0};
+static const u8 em1d_anim4[] = {37, 8, 0, 0, 36, 255, 0, 0x80, 4, 0};
+static const u8 em1d_anim5[] = {37, 8, 1, 0, 36, 255, 1, 0x80, 4, 0};
+static const u8 em1d_anim6[] = {
+    24, 3, 0, 0, 25, 3, 0, 0, 26, 3, 0, 2, 27, 3, 0, 2, 29, 2, 0, 2, 28, 3, 0, 0,
+    30, 3, 0, 2, 31, 3, 0, 2, 33, 2, 0, 2, 32, 3, 0, 0, 34, 255, 0, 0x82, 4, 0,
+};
+extern const u8 *const em1d_anims[] = {
+    em1d_anim0, em1d_anim1, em1d_anim2, em1d_anim3, em1d_anim4, em1d_anim5, em1d_anim6,
+};
 
 // Per-frame update: runs the handler for the enemy's condition and draws no shadow while it hangs on a player.
 void Em1d(Entity *e) {
@@ -73,9 +107,7 @@ void em1d_damage(Entity *e) {
 }
 
 Entity *gieniGetAimPl(void);   // original gieniGetAimPl()
-extern "C" void KnockbackMoveFlying(Entity *e);
 void seqset(Entity *e, int baseAnim);      // original seqset(OBJ_WORK_*, int)
-extern const u8 em1d_hitbox[];
 
 // Knockback: plays the hit animation; on the last frame of it the normal animation is restored (not while it hangs on a
 // player).

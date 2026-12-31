@@ -13,8 +13,4 @@ typedef struct Vars_Em1dPossess {
 
 extern u8 data_0212ceec[]; // playerWork[i].unk_3c, stride 0x94
 
-extern "C" {
-void EnemyVanish(Entity *e);
-}
-
 #endif

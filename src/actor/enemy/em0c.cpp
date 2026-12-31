@@ -7,6 +7,14 @@
 
 // Actor em0c, a fixed shooter that fires at a player inside its sensor box; event flags start, stop or remove it.
 
+void em0c_init(Entity *e);
+void em0c_stop(Entity *e);
+void em0c_wait(Entity *e);
+
+static const EntityFunc em0c_actions[] = {em0c_init, em0c_stop, em0c_wait, em0c_shoot};
+// Em0c timer table, indexed by the low nibble of the placed timer byte
+static const u8 em0c_timers[] = {0x30, 0x60, 0x80, 0xb0};
+
 // Main of em0c: the same check of the counter as Em0a and Em0b, then the handler of the current action.
 void Em0c(Entity *e) {
     if (data_0212c540.unk_2 > 1) {
@@ -14,8 +22,6 @@ void Em0c(Entity *e) {
     }
     em0c_actions[e->action](e);
 }
-
-extern const u8 em0c_timers[]; // em0c timer table, indexed by the low nibble of the placed timer byte
 
 // em0c_init(OBJ_WORK_*), 0x0202c5fc: the placed timer byte holds the type (high nibble) and an index into the timer
 // table (low nibble); the low six bits of the placed x are the direction and those of the placed y select the entry in

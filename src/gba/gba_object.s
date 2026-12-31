@@ -25,19 +25,19 @@
     .extern PlSlopeDash
     .extern PlSlopeExit
     .extern PlWarpOut
-    .extern data_020cfd2c
-    .extern data_020cfd4c
-    .extern data_020cfdcc
-    .extern data_020cff14
-    .extern data_020d0050
-    .extern data_020d0280
-    .extern data_020d02f0
-    .extern data_020d0468
-    .extern data_020d0604
-    .extern data_020d077c
-    .extern data_020d0860
-    .extern data_020d08c0
-    .extern data_020d09e4
+    .extern em00_anims
+    .extern em0a_anims
+    .extern em0b_anims
+    .extern em0e_anims
+    .extern em0f_anims
+    .extern em01_anims
+    .extern em1a_anims
+    .extern em1b_anims
+    .extern em1c_anims
+    .extern em1d_anims
+    .extern em1e_anims
+    .extern em1f_anims
+    .extern em02_anims
     .extern data_020d0e04
     .extern data_020d1124
     .extern data_020d13f8
@@ -2986,8 +2986,8 @@ animTables:
     .word plAnimTable
     .word plAnimTable
     .word plAnimTable
-    .word data_020d0280
-    .word data_020d09e4
+    .word em01_anims
+    .word em02_anims
     .word data_020d18a0
     .word data_020d1974
     .word set00_animTable
@@ -3028,18 +3028,18 @@ animTables:
     .word set0f_animTable
     .word data_020d1d70
     .word data_020d1e94
-    .word data_020cfd4c
+    .word em0a_anims
     .word data_020da3fc
-    .word data_020cfdcc
+    .word em0b_anims
     .word data_020dcb70
-    .word data_020cff14
+    .word em0e_anims
     .word data_020d8a10
-    .word data_020d0050
+    .word em0f_anims
     .word data_020dcc6c
     .word data_020d89b0
     .word data_020d1f98
     .word data_020da740
-    .word data_020cfd2c
+    .word em00_anims
     .word data_020dcc7c
     .word data_020da824
     .word data_020d2074
@@ -3065,10 +3065,10 @@ animTables:
     .word data_020d8be0
     .word data_020d2894
     .word data_020d2a60
-    .word data_020d02f0
+    .word em1a_anims
     .word set0f_animTable
     .word set0f_animTable
-    .word data_020d0468
+    .word em1b_anims
     .word 0
     .word set0f_animTable
     .word data_020d8c5c
@@ -3076,15 +3076,15 @@ animTables:
     .word data_020daac0
     .word data_020dab30
     .word set0f_animTable
-    .word data_020d0604
+    .word em1c_anims
     .word data_020dceb8
     .word data_020dab40
     .word 0
-    .word data_020d077c
+    .word em1d_anims
     .word 0
     .word data_020dace8
-    .word data_020d0860
-    .word data_020d08c0
+    .word em1e_anims
+    .word em1f_anims
     .word data_020dadcc
     .word data_021158a8
     .word 0

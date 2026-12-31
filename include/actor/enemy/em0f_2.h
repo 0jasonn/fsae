@@ -27,11 +27,6 @@ typedef struct Vars_Em0f {
 
 #include "engine/map_state.h"
 #include "engine/cockpit_state.h"
-extern const u8 em0f_aimPlayerTable[];    // em0f_aimPlayerTable, 3 entries per Entity type
-extern const u8 em0f_dashCountTable[];    // em0f_dashCountTable, indexed by Random() & 3
-extern const u16 em0f_homingTimerTable[]; // em0f_homingTimerTable, indexed by Random() & 3
-extern const s8 em0f_zLimitTable[];       // em0f_zLimitTable, height limit per tatsumakiCount
-extern const EntityFunc em0f_attackModeFuncs[]; // em0f_attackModeFuncs, indexed by attackMode >> 4
 
 // Functions of em0f.cpp
 void spdchange(Entity *e);

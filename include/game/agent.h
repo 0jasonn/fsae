@@ -32,8 +32,6 @@ void getdir(Entity *e);
 u8 charMove(Entity *e, u8 mode);
 
 // Data used by these units.
-extern const u8 em2b_hitbox[];   // em2b_hitbox
-extern const u8 em1c_charAnimTable[];   // em1c_charAnimTable
 extern const u8 em16_timerTable[];   // em16_timerTable
 extern const s8 getdir_offsetTable[];   // getdir_offsetTable
 extern u32 bgAnmSlots[];        // background animation slots (8 x 8 bytes)

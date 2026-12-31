@@ -17,11 +17,6 @@ typedef struct Vars_Em1a {
 } Vars_Em1a;
 
 // ROM tables and data (names from symbols.txt)
-extern const u8 em1a_hitbox[];            // em1a_hitbox
-extern EntityFunc em1a_actions[];         // em1a_actions, indexed by GetNextFunction(e)
-extern EntityFunc em1a_normalActions[];   // em1a_normalActions, indexed by e->action
-extern EntityFunc em1a_moveActions[];     // em1a_moveActions, indexed by e->subAction
-extern const s8 em1a_bobTable[];          // em1a_bobTable, z offset from frameCounter and subtimer
 #include "engine/frame_counter.h"
 
 #include "engine/data_0212c540.h"

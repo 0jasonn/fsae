@@ -10,9 +10,53 @@ typedef struct Vars_02030790 {
     /* 7c */ u8 lastHealth; // health seen at the last hit check
 } Vars_02030790;
 
-extern const EntityFunc em02_actions[];
-extern const EntityFunc em02_normalActions[];
-extern const u8 em02_hitbox[];
+void em02_normal(Entity *e);
+void em02_damage(Entity *e);
+void em02_init(Entity *e);
+void em02_wait(Entity *e);
+void em02_move(Entity *e);
+void em02_vanish(Entity *e);
+void em02_vwait(Entity *e);
+void em02_appear(Entity *e);
+void em02_div(Entity *e);
+
+static const EntityFunc em02_actions[] = {em02_normal, em02_damage, KnockbackMove, EmDie, GenericConfused, EnemyVanish};
+static const EntityFunc em02_normalActions[] = {
+    em02_init, em02_wait, em02_move, em02_vanish, em02_vwait, em02_appear, em02_div,
+};
+
+// Animations: frame index, duration, flip and frame bits of every step; bit 0x80 ends the list and is followed by the
+// number of bytes to go back.
+static const u8 em02_anim0[] = {0, 9, 0, 0, 1, 9, 0, 0, 2, 9, 0, 0x80, 0xc, 0};
+static const u8 em02_anim1[] = {
+    10, 8, 0, 0, 11, 8, 0, 0, 12, 8, 0, 0, 13, 8, 0, 0, 14, 8, 0, 0, 15, 8, 0, 1,
+    16, 8, 0, 1, 0, 255, 0, 0x80, 4, 0,
+};
+static const u8 em02_anim2[] = {
+    17, 8, 0, 0, 18, 8, 0, 0, 19, 8, 0, 0, 20, 8, 0, 0, 21, 8, 0, 0, 22, 8, 0, 1,
+    23, 8, 0, 1, 0, 255, 0, 0x80, 4, 0,
+};
+static const u8 em02_anim3[] = {
+    3, 8, 0, 0, 4, 8, 0, 0, 5, 8, 0, 0, 6, 8, 0, 0, 7, 8, 0, 0, 8, 8, 0, 1,
+    9, 8, 0, 1, 0, 255, 0, 0x80, 4, 0,
+};
+static const u8 em02_anim4[] = {
+    17, 8, 1, 0, 18, 8, 1, 0, 19, 8, 1, 0, 20, 8, 1, 0, 21, 8, 1, 0, 22, 8, 1, 1,
+    23, 8, 1, 1, 0, 255, 1, 0x80, 4, 0,
+};
+static const u8 em02_anim5[] = {
+    17, 9, 0, 0, 25, 9, 0, 0, 26, 9, 0, 0, 27, 9, 0, 1, 28, 9, 0, 0, 29, 9, 0, 0,
+    30, 9, 0, 0, 30, 255, 0, 0x80, 4, 0,
+};
+static const u8 em02_anim6[] = {
+    30, 9, 0, 0, 29, 9, 0, 0, 28, 9, 0, 0, 27, 9, 0, 1, 26, 9, 0, 0, 25, 9, 0, 0,
+    17, 9, 0, 0, 0, 255, 0, 0x80, 4, 0,
+};
+extern const u8 *const em02_anims[] = {
+    em02_anim0, em02_anim1, em02_anim2, em02_anim3, em02_anim4, em02_anim5, em02_anim6,
+};
+
+static const u8 em02_hitbox[] = {0, 1, 6, 3, 3, 4, 4, 3};
 
 // Per-frame update: runs the handler for the enemy's condition (em02_actions).
 void em02_main(Entity *e) {

@@ -5,11 +5,30 @@
 
 // Actor em01: a crawling enemy that waits, walks with small random turns, slows down and stops.
 
-extern EntityFunc em01_actions[];
-extern EntityFunc em01_normalActions[];
-extern const u8 em01_hitbox[];
-
 void dirSeqSet(Entity *e);
+
+void em01_normal(Entity *e);
+void em01_init(Entity *e);
+void em01_wait(Entity *e);
+void em01_slowdown(Entity *e);
+void em01_stop(Entity *e);
+
+static const EntityFunc em01_actions[] = {
+    em01_normal, em01_normal, KnockbackMoveFlying, EmDie, GenericConfused, EnemyVanish,
+};
+// Direction deltas 0, -1, 0, +1 (as bytes), indexed by Random() & 3
+static const u8 em01_turnAmountTable[] = {0, 0xff, 0, 1};
+
+// Animations: frame index, duration, flip and frame bits of every step; bit 0x80 ends the list and is followed by the
+// number of bytes to go back.
+static const u8 em01_anim0[] = {0, 6, 0, 0, 1, 6, 0, 0, 2, 6, 0, 0, 3, 6, 0, 0x80, 0x10, 0};
+static const u8 em01_anim1[] = {0, 6, 1, 0, 1, 6, 1, 0, 2, 6, 1, 0, 3, 6, 1, 0x80, 0x10, 0};
+static const u8 em01_anim2[] = {1, 3, 0, 0, 2, 3, 0, 0, 3, 255, 0, 0x80};
+static const u8 em01_anim3[] = {1, 3, 1, 0, 2, 3, 1, 0, 3, 255, 1, 0x80};
+extern const u8 *const em01_anims[] = {em01_anim0, em01_anim1, em01_anim2, em01_anim3};
+
+static const EntityFunc em01_normalActions[] = {em01_init, em01_wait, em01_move, em01_slowdown, em01_stop};
+static const u8 em01_hitbox[] = {0, 2, 7, 4, 3, 5, 3, 2};
 
 // Per-frame update: runs the handler for the enemy's condition (GetNextFunction), then settles the collision layer and
 // the draw order.
