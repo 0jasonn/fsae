@@ -11,6 +11,5 @@ typedef struct Vars_MagneCheck {
 } Vars_MagneCheck;
 #define VMAGNE(e) VARS(Vars_MagneCheck, e)
 
-extern const s8 magneShakeOffsets[]; // 0x020d2a80, sideways shake offsets (4 entries) while being pulled
 
 #endif

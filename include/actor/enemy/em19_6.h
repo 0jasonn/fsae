@@ -5,6 +5,5 @@
 #include "engine/functions.h"
 
 void bgobj_poscopy(Entity *e);                        // _Z13bgobj_poscopyP9OBJ_WORK_
-extern const EntityFunc em19_mainTable[];             // em19_mainTable, dispatch by e->action for the child Em19 type
 
 #endif

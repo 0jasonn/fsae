@@ -6,6 +6,44 @@
 // Actor em13, a wizzrobe: warps to a spot, waits for a player in range, appears, shoots and warps away again. The warp
 // helpers (WizWarp*) are shared with em14 and em15.
 
+void em13_normal(Entity *e);
+void em13_damage(Entity *e);
+void em13_stop(Entity *e);
+void em13_init(Entity *e);
+void em13_getnextpos(Entity *e);
+void em13_search(Entity *e);
+void em13_appear(Entity *e);
+void em13_move(Entity *e);
+void em13_attack(Entity *e);
+void em13_vanish(Entity *e);
+void em13_wait(Entity *e);
+
+static const EntityFunc em13_stateTable[] = {em13_normal, em13_damage, KnockbackMove, EmDie, em13_stop, EnemyVanish};
+static const u8 em13_hitbox[] = {0, 2, 0, 0, 0, 0, 5, 6};
+static const s16 em13_randomCellOffsets[] = {
+    -262, -258, -256, -253, -250, -196, -192, -191, -131, -129, -124, -70, -66, -63, -5, -4, 3, 5, 62, 66, 69, 123,
+    127, 132, 190, 192, 194, 250, 253, 256, 260, 261,
+};
+static const s8 wizWarpOffsets[] = {1, -2, 3, -4, 5, -6, 7, -8, 9, -10, 11, -12, 13, -14, 15, -16};
+
+// Animations: frame index, duration, flip and frame bits of every step; bit 0x80 ends the list and is followed by the
+// number of bytes to go back.
+static const u8 em13_anim0[] = {4, 255, 0, 0x80};
+static const u8 em13_anim1[] = {2, 255, 1, 0x80};
+static const u8 em13_anim2[] = {0, 255, 0, 0x80};
+static const u8 em13_anim3[] = {2, 255, 0, 0x80};
+static const u8 em13_anim4[] = {5, 32, 0, 0, 4, 255, 0, 0x81, 4, 0};
+static const u8 em13_anim5[] = {3, 32, 1, 0, 2, 255, 1, 0x81, 4, 0};
+static const u8 em13_anim6[] = {1, 32, 0, 0, 0, 255, 0, 0x81, 4, 0};
+static const u8 em13_anim7[] = {3, 32, 0, 0, 2, 255, 0, 0x81, 4, 0};
+extern const u8 *const em13_anims[] = {
+    em13_anim0, em13_anim1, em13_anim2, em13_anim3, em13_anim4, em13_anim5, em13_anim6, em13_anim7,
+};
+
+static const EntityFunc em13_actionTable[] = {
+    em13_init, em13_getnextpos, em13_search, em13_appear, em13_move, em13_attack, em13_vanish, em13_wait,
+};
+
 // Per-frame update: clears unk_6b when entryFlag is 1, then runs the handler for the enemy's condition.
 void Em13(Entity *e) {
     if (V(e)->entryFlag == 1) {

@@ -2,9 +2,47 @@
 #include "global.h"
 #include "actor/enemy/em22.h"
 #include "actor/enemy/em22_2.h"
+#include "actor/enemy/em21_buttobi.h"
+#include "actor/enemy/em21_2.h"
+#include "engine/player.h"
 
 // Actor em22: watches for a player in range and follows them, faster and faster. Hits make it change through damage
 // stages that wear off again.
+
+void em22_init(Entity *e);
+void em22_aim(Entity *e);
+void em22_move(Entity *e);
+void em22_normal(Entity *e);
+void em22_damage(Entity *e);
+
+static const u8 em22_hitbox[] = {0, 0, 6, 4, 4, 6, 6, 6};
+static const EntityFunc em22_actionTable[] = {em22_init, em22_aim, em22_move}; // index = e->action
+// State table of em22
+static const EntityFunc em22_stateTable[] = {
+    em22_normal, em22_damage, KnockbackMove, EmDie, GenericConfused, EnemyVanish,
+};
+static const u8 em22_moveTimerTable[] = {30, 30, 30, 60, 60, 60, 90, 90}; // move time picked by Random() & 7
+// Aim time picked by Random() & 7
+static const u8 em22_aimTimerTable[] = {0x78, 0x78, 0x78, 0xb4, 0xb4, 0xb4, 0xf0, 0xf0};
+static const u8 em22_dmgAnimTable[] = {4, 1, 2}; // animation per damage stage
+
+// Animations: frame index, duration, flip and frame bits of every step; bit 0x80 ends the list and is followed by the
+// number of bytes to go back.
+static const u8 em22_anim0[] = {0, 8, 0, 0, 1, 8, 0, 0, 2, 8, 0, 0, 3, 8, 0, 0x80, 0x10, 0};
+static const u8 em22_anim1[] = {4, 7, 0, 0, 5, 7, 0, 0, 15, 7, 0, 0, 16, 7, 0, 0, 17, 7, 0, 0x80, 0x10, 0};
+static const u8 em22_anim2[] = {6, 7, 0, 0, 7, 7, 0, 0, 18, 7, 0, 0, 19, 7, 0, 0, 20, 7, 0, 0x80, 0x10, 0};
+static const u8 em22_anim3[] = {
+    8, 7, 0, 0, 9, 7, 0, 0, 8, 7, 0, 0, 9, 30, 0, 0, 11, 7, 0, 0, 12, 7, 0, 0,
+    13, 7, 0, 0, 14, 7, 0, 0x80, 0x10, 0,
+};
+static const u8 em22_anim4[] = {10, 7, 0, 0, 0, 7, 0, 0, 10, 7, 0, 0, 10, 255, 0, 0x80};
+
+extern const u8 *const em22_anims[] = {em22_anim0, em22_anim1, em22_anim2, em22_anim3, em22_anim4};
+
+// Per-frame update of em22: runs the handler for the enemy's condition.
+void Em22(Entity *e) {
+    EnemyFunctionHandler(e, em22_stateTable);
+}
 
 // Normal condition: runs the recovery timer and the handler of the current action, then goes back to the resting
 // picture after animation 4.

@@ -3,7 +3,7 @@
 
 #include "engine/entity.h"
 #include "engine/player.h"
-#include "actor/enemy/em27.h"
+#include "engine/functions.h"
 
 typedef struct Vars_020407c8 {
     /* 00 */ u8 unk_00[0x64];
@@ -20,17 +20,7 @@ typedef struct Vars_020407c8 {
 } Vars_020407c8;
 #define V(e) VARS(Vars_020407c8, e)
 
-extern const EntityFunc em26_mainTable[];
-extern const EntityFunc em26_normalTable[];
-extern const u8 em26_hitbox[];
-extern const EntityFunc em27_mainTable[];
-extern const EntityFunc em27_normalTable[];
 
-typedef struct UnkStruct_021348cc {
-    s32 claimed;
-    s32 lastControlledPlayer;
-} UnkStruct_021348cc;
-extern UnkStruct_021348cc em28_claim;
 
 
 void BubbleReset(Entity *e);

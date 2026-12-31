@@ -1,13 +1,37 @@
 #include "engine/functions.h"
 #include "actor/enemy/em26.h"
 #include "global.h"
-#include "actor/enemy/em26_init.h"
+#include "game/area_origin.h"
+#include "engine/frame_counter.h"
 #include "engine/player.h"
 #include "knife/message/knife_message.h"
 #include "types.h"
 
 // Actor em26 (bubble): waits unseen in an area box, hops after a player for a while, and splits into two em27 when
 // hurt. A new one comes back later.
+
+void em26_init(Entity *e);
+void em26_wait(Entity *e);
+
+static const EntityFunc em26_normalTable[] = {em26_init, em26_wait, em26_move, em26_div};
+static const EntityFunc em26_mainTable[] = {
+    em26_normal, em26_damage, KnockbackMove, em26_die, GenericConfused, EnemyVanish,
+};
+static const u8 em26_hitbox[] = {0, 0, 5, 3, 3, 5, 6, 6};
+
+// Animations: frame index, duration, flip and frame bits of every step; bit 0x80 ends the list and is followed by the
+// number of bytes to go back.
+static const u8 em26_anim0[] = {
+    0, 2, 0, 0, 1, 2, 0, 0, 2, 2, 0, 0, 3, 2, 0, 0, 4, 2, 0, 0, 5, 2, 0, 0,
+    6, 2, 0, 0, 7, 2, 0, 0x80, 0x20, 0,
+};
+static const u8 em26_anim1[] = {
+    8, 2, 0, 0, 9, 2, 0, 0, 10, 2, 0, 0, 11, 2, 0, 0, 12, 2, 0, 0, 13, 2, 0, 0,
+    14, 2, 0, 0, 15, 2, 0, 0x80, 0x20, 0,
+};
+extern const u8 *const em26_anims[] = {em26_anim0, em26_anim1};
+
+static const s8 em26_jumpDirOffsets[] = {2, -2, 2, -2}; // two direction offsets, picked by the low bit of the timer
 
 // Per-frame update: runs the handler for the enemy's condition, or RunEnemyHazard over a pit, water or lava.
 void Em26(Entity *e) {
@@ -146,8 +170,6 @@ void em26_div(Entity *e) {
     }
     PutObjWork(e);
 }
-
-extern const s8 em26_jumpDirOffsets[]; // two direction offsets, picked by the low bit of the timer
 
 // Actor field at 0x64: the player the actor jumps towards
 typedef struct Vars_JumpTarget {

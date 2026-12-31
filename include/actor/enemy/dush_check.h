@@ -2,7 +2,7 @@
 #define ACTOR_ENEMY_DUSH_CHECK_H
 
 #include "engine/functions.h"
-#include "actor/enemy/attset.h"
+#include "engine/entity.h"
 
 #include "engine/map_state.h"
 #include "actor/object/frontcheck.h" // cellDeltaTable

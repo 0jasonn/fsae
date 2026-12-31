@@ -13,11 +13,6 @@ typedef struct Vars_em16 {
 
 #define V(e) VARS(Vars_em16, e)
 
-extern const EntityFunc em16_stateTable[]; // was em16_stateTable, passed to EnemyFunctionHandler / GenericKnockback
-extern const EntityFunc em16_actionTable[]; // indexed by e->action, was em16_actionTable
-extern const u8 em16_hitbox[];             // was em16_hitbox
-extern const u8 em16_animTable[];          // animation per animationState (0..3), was em16_animTable
-extern const u8 em16_timerTable[];         // random wait times for em16_getdir, was em16_timerTable
 
 void kyoroSet(Entity *e);
 BOOL frontCheck(Entity *e);

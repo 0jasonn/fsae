@@ -1,7 +1,6 @@
 #include "engine/functions.h"
 #include "global.h"
 #include "actor/enemy/em18_units.h"
-#include "actor/enemy/em18_2.h"
 #include "types.h"
 #include "engine/player.h"
 #include "actor/enemy/delprt.h"
@@ -9,6 +8,25 @@
 
 // Actor em18: a swarm. Type 0 is the unseen leader that picks a player and moves there; the four others (type 1) fly
 // around it.
+
+void em18_type0_init(Entity *e);
+void type0_rockon(Entity *e);
+void em18_type0_move(Entity *e);
+void em18_normal(Entity *e);
+void em18_knockback(Entity *e);
+void em18_die(Entity *e);
+void em18_encntdie(Entity *e);
+void em18_init(Entity *e);
+void em18_move(Entity *e);
+
+static const EntityFunc em18_type0Table[] = {em18_type0_init, type0_rockon, em18_type0_move};
+// Direction offsets, indexed by a random 0..15 (turnFlag set) or 0..3
+static const s8 getdir_offsetTable[] = {2, 4, -2, -4, 6, -6, 8, -8, 10, -10, 5, -5, 1, -1, 3, -3};
+static const EntityFunc em18_actions[] = {
+    em18_normal, em18_knockback, KnockbackMoveFlying, em18_die, GenericConfused, em18_encntdie,
+};
+static const s8 em18_heightTable[] = {1, -2, -5, -2, 1, 0, 0, 0};
+static const EntityFunc em18_actionTable[] = {em18_init, em18_move};
 
 // Entry of the actor: type 0 runs its own handler, the other types pick the state from the dispatch table and set
 // the sprite fields oamPriority and drawList.

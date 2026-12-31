@@ -1,7 +1,7 @@
 #include "engine/functions.h"
 #include "engine/entity.h"
 #include "global.h"
-#include "actor/enemy/em1e.h"
+#include "engine/data_0212c540.h"
 
 // Actor em1e: walks, charges at a player in line, and can be turned over and dazed.
 

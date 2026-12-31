@@ -12,11 +12,6 @@ typedef struct Vars_0204001c {
 } Vars_0204001c;
 #define V(e) VARS(Vars_0204001c, e)
 
-extern const void *em24_swordHitboxes[];
-extern const s8 em24_smokeOffsets[];
-extern const s8 em24_arrowOffsets[];
-extern const EntityFunc em25_stateTable[];
-extern const EntityFunc em25_actions[];
 
 
 

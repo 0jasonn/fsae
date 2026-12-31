@@ -42,9 +42,6 @@ typedef struct UnkStruct_021348cc {
     s32 claimed;
     s32 lastControlledPlayer;
 } UnkStruct_021348cc;
-extern UnkStruct_021348cc em28_claim;
-extern const u8 em28_hitbox[];
-extern const u16 em29_scrollLimitsOut[];
 extern u16 scrollArgs[3];
 Entity *plCheck(Entity *e);
 void dushInit(Entity *e, Entity *target);

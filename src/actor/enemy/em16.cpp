@@ -4,6 +4,68 @@
 
 // Actor em16: looks around and walks; with a player in line ahead it goes on alert, then dashes or throws a projectile.
 
+void em16_getdir(Entity *e);
+void em16_normal(Entity *e);
+void em16_damage(Entity *e);
+void em16_init(Entity *e);
+void em16_kyoro(Entity *e);
+void em16_wait(Entity *e);
+void em16_move(Entity *e);
+void em16_kiran(Entity *e);
+void em16_nage(Entity *e);
+void em16_watch(Entity *e);
+void em16_dush(Entity *e);
+
+// Passed to EnemyFunctionHandler / GenericKnockback
+static const EntityFunc em16_stateTable[] = {
+    em16_normal, em16_damage, KnockbackMove, EmDie, GenericConfused, EnemyVanish,
+};
+static const u8 em16_hitbox[] = {0, 2, 6, 3, 4, 5, 6, 6};
+// Indexed by e->action
+static const EntityFunc em16_actionTable[] = {
+    em16_init, em16_kyoro, em16_wait, em16_getdir, em16_move, em16_kiran, em16_nage, em16_watch, em16_dush,
+};
+static const u8 em16_animTable[] = {16, 19, 22, 25}; // animation per animationState (0..3)
+
+// Animations: frame index, duration, flip and frame bits of every step; bit 0x80 ends the list and is followed by the
+// number of bytes to go back.
+static const u8 em16_anim0[] = {2, 255, 0, 0x80};
+static const u8 em16_anim1[] = {1, 255, 1, 0x80};
+static const u8 em16_anim2[] = {0, 255, 0, 0x80};
+static const u8 em16_anim3[] = {1, 255, 0, 0x80};
+static const u8 em16_anim4[] = {2, 16, 0, 0, 7, 13, 0, 0, 2, 6, 0, 0, 8, 12, 0, 0, 8, 1, 0, 0x80, 0x14, 0};
+static const u8 em16_anim5[] = {1, 16, 1, 0, 5, 13, 1, 0, 1, 6, 1, 0, 6, 12, 1, 0, 6, 1, 1, 0x80, 0x14, 0};
+static const u8 em16_anim6[] = {0, 16, 0, 0, 3, 13, 0, 0, 0, 6, 0, 0, 4, 12, 0, 0, 4, 1, 0, 0x80, 0x14, 0};
+static const u8 em16_anim7[] = {1, 16, 0, 0, 5, 13, 0, 0, 1, 6, 0, 0, 6, 12, 0, 0, 6, 1, 0, 0x80, 0x14, 0};
+static const u8 em16_anim8[] = {17, 16, 0, 0, 18, 16, 0, 0, 19, 16, 0, 0, 20, 16, 0, 0x80, 0x10, 0};
+static const u8 em16_anim9[] = {13, 16, 1, 0, 14, 16, 1, 0, 15, 16, 1, 0, 16, 16, 1, 0x80, 0x10, 0};
+static const u8 em16_anim10[] = {9, 16, 0, 0, 10, 16, 0, 0, 11, 16, 0, 0, 12, 16, 0, 0x80, 0x10, 0};
+static const u8 em16_anim11[] = {13, 16, 0, 0, 14, 16, 0, 0, 15, 16, 0, 0, 16, 16, 0, 0x80, 0x10, 0};
+static const u8 em16_anim12[] = {25, 15, 0, 0, 26, 6, 0, 1, 26, 255, 0, 0x80};
+static const u8 em16_anim13[] = {23, 15, 1, 0, 24, 6, 1, 1, 24, 255, 1, 0x80};
+static const u8 em16_anim14[] = {21, 15, 0, 0, 22, 6, 0, 1, 22, 255, 0, 0x80};
+static const u8 em16_anim15[] = {23, 15, 0, 0, 24, 6, 0, 1, 24, 255, 0, 0x80};
+static const u8 em16_anim16[] = {39, 4, 0, 0, 40, 4, 0, 0x80, 8, 0};
+static const u8 em16_anim17[] = {41, 4, 1, 0, 42, 4, 1, 0x80, 8, 0};
+static const u8 em16_anim18[] = {41, 4, 0, 0, 42, 4, 0, 0x80, 8, 0};
+static const u8 em16_anim19[] = {33, 4, 1, 0, 34, 4, 1, 0x80, 8, 0};
+static const u8 em16_anim20[] = {37, 4, 1, 0, 38, 4, 1, 0x80, 8, 0};
+static const u8 em16_anim21[] = {35, 4, 1, 0, 36, 4, 1, 0x80, 8, 0};
+static const u8 em16_anim22[] = {27, 4, 0, 0, 28, 4, 0, 0x80, 8, 0};
+static const u8 em16_anim23[] = {29, 4, 0, 0, 30, 4, 0, 0x80, 8, 0};
+static const u8 em16_anim24[] = {29, 4, 1, 0, 30, 4, 1, 0x80, 8, 0};
+static const u8 em16_anim25[] = {33, 4, 0, 0, 34, 4, 0, 0x80, 8, 0};
+static const u8 em16_anim26[] = {37, 4, 0, 0, 38, 4, 0, 0x80, 8, 0};
+static const u8 em16_anim27[] = {35, 4, 0, 0, 36, 4, 0, 0x80, 8, 0};
+
+static const u8 em16_timerTable[] = {0x3c, 0x5a, 0x78, 0x96}; // random wait times for em16_getdir
+extern const u8 *const em16_anims[] = {
+    em16_anim0, em16_anim1, em16_anim2, em16_anim3, em16_anim4, em16_anim5, em16_anim6, em16_anim7, em16_anim8,
+    em16_anim9, em16_anim10, em16_anim11, em16_anim12, em16_anim13, em16_anim14, em16_anim15, em16_anim16,
+    em16_anim17, em16_anim18, em16_anim19, em16_anim20, em16_anim21, em16_anim22, em16_anim23, em16_anim24,
+    em16_anim25, em16_anim26, em16_anim27,
+};
+
 // Per-frame update: runs the handler for the enemy's condition.
 void Em16(Entity *e) {
     EnemyFunctionHandler(e, em16_stateTable);

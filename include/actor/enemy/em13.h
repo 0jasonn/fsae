@@ -22,11 +22,6 @@ typedef struct Vars_em13 {
 } Vars_em13;
 #define V(e) VARS(Vars_em13, e)
 
-extern const EntityFunc em13_stateTable[];
-extern const EntityFunc em13_actionTable[];
-extern const u8 em13_hitbox[];
-extern const s8 wizWarpOffsets[];
-extern const s16 em13_randomCellOffsets[];
 
 void WizVanishInit(Entity *e);
 void WizWarpVanish(Entity *e);

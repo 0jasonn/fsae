@@ -7,11 +7,62 @@
 #include "actor/enemy/kamen.h"
 #include "actor/enemy/em20_7.h"
 #include "actor/enemy/kamen_init.h"
-#include "actor/enemy/attset.h"
+#include "engine/entity.h"
+#include "engine/map_state.h"
 #include "actor/enemy/dush_check.h"
+#include "engine/player.h"
+#include "actor/enemy/em20_magne.h"
 
 // Actor em20: type 0 wears a mask and charges at a player in line; a magnet can pull at the mask. The other type is the
 // mask (kamen) that flies off.
+
+void em20_init(Entity *e);
+void em20_setdir(Entity *e);
+void em20_dushInit(Entity *e);
+void em20_dush(Entity *e);
+void em20_stop(Entity *e);
+void em20_hanekaeri(Entity *e);
+void em20_atafutaInit(Entity *e);
+void em20_atafuta(Entity *e);
+void em20_normal(Entity *e);
+void em20_knockback(Entity *e);
+void kamen_move(Entity *e);
+void kamen_tenmetsu(Entity *e);
+
+// 4 signed offsets per animation frame: x, y, x, y (dust positions)
+static const s8 em20_dushOffsetTable[] = {-3, -6, 3, -6, 8, -1, 8, 5, -3, 10, 3, 10, -8, -1, -8, 5};
+static const s8 magneShakeOffsets[] = {-1, 1, 1, -1}; // sideways shake offsets (4 entries) while being pulled
+// Index = e->action
+static const EntityFunc em20_actionTable[] = {
+    em20_init, em20_getdir, em20_setdir, em20_dushInit, em20_dush, em20_stop, em20_hanekaeri, em20_atafutaInit,
+    em20_atafuta,
+};
+// Used by EnemyFunctionHandler (type 0)
+static const EntityFunc em20_stateTable[] = {
+    em20_normal, em20_knockback, KnockbackMove, EmDie, GenericConfused, EnemyVanish,
+};
+static const EntityFunc kamen_actionTable[] = {kamen_init, kamen_move, kamen_tenmetsu}; // index = e->action (type != 0)
+
+// Animations: frame index, duration, flip and frame bits of every step; bit 0x80 ends the list and is followed by the
+// number of bytes to go back.
+static const u8 em20_anim0[] = {8, 4, 0, 0, 9, 4, 0, 0, 10, 4, 0, 0, 11, 4, 0, 0x80, 0x10, 0};
+static const u8 em20_anim1[] = {0, 4, 1, 0, 1, 4, 1, 0, 2, 4, 1, 0, 3, 4, 1, 0x80, 0x10, 0};
+static const u8 em20_anim2[] = {4, 4, 0, 0, 5, 4, 0, 0, 6, 4, 0, 0, 7, 4, 0, 0x80, 0x10, 0};
+static const u8 em20_anim3[] = {0, 4, 0, 0, 1, 4, 0, 0, 2, 4, 0, 0, 3, 4, 0, 0x80, 0x10, 0};
+static const u8 em20_anim4[] = {20, 10, 0, 0, 21, 10, 0, 0, 22, 10, 0, 0, 23, 10, 0, 0x80, 0x10, 0};
+static const u8 em20_anim5[] = {12, 10, 1, 0, 13, 10, 1, 0, 14, 10, 1, 0, 15, 10, 1, 0x80, 0x10, 0};
+static const u8 em20_anim6[] = {16, 10, 0, 0, 17, 10, 0, 0, 18, 10, 0, 0, 19, 10, 0, 0x80, 0x10, 0};
+static const u8 em20_anim7[] = {12, 10, 0, 0, 13, 10, 0, 0, 14, 10, 0, 0, 15, 10, 0, 0x80, 0x10, 0};
+static const u8 em20_anim8[] = {25, 255, 0, 0x80};
+static const u8 em20_anim9[] = {24, 255, 1, 0x80};
+static const u8 em20_anim10[] = {26, 255, 0, 0x80};
+static const u8 em20_anim11[] = {24, 255, 0, 0x80};
+
+static const u8 em20_hitbox[] = {0, 2, 5, 2, 2, 5, 6, 6};
+extern const u8 *const em20_anims[] = {
+    em20_anim0, em20_anim1, em20_anim2, em20_anim3, em20_anim4, em20_anim5, em20_anim6, em20_anim7, em20_anim8,
+    em20_anim9, em20_anim10, em20_anim11,
+};
 
 // Per-frame update: type 0 runs the handler for its condition, the mask runs its own action.
 void Em20(Entity *e) {
@@ -271,4 +322,96 @@ void kamen_kemuriSet(Entity *e) {
     if (puff != 0) {
         ObjPosCopyOfs32(e, puff, 0, 0x10000);
     }
+}
+
+// magneCheck (0x0203ef24): the magnet pull on a masked enemy. Starting at a random player, collects the direction of every
+// player who stands in line with the enemy (within 12 pixels on x or y), shares its layer and faces it; opposite pulls cancel
+// out. While the same direction keeps pulling, pullTimer counts up and shakes the enemy sideways; after 30 frames the enemy
+// is knocked over (action 7, dust effect). Returns 1 while pulled in the stored direction, otherwise the number of pulls.
+int magneCheck(Entity *e) {
+    PlayerData *pw;      // playerWork[slot]
+    u8 count;
+    u8 slot;
+    u8 dir;
+    u8 j;
+    Entity *player;
+    u8 k;
+    u8 pullDir[4];
+    Entity *dust;
+    u8 i;
+
+    if (e->action == 0 || e->hitType == 6) {
+        return 0;
+    }
+    slot = Random() % gameState.playerCount;
+    pullDir[0] = pullDir[1] = pullDir[2] = pullDir[3] = 0xff;
+    i = 0;
+    count = 0;
+    do {
+        pw = &playerWork[slot];
+        if ((pw->magnetFlags & ~0xd2) != 0) {
+            player = pw->entity;
+            if ((u16)(player->x.HALF.HI - e->x.HALF.HI + 0xc) <= 0x18 || (u16)(player->y.HALF.HI - e->y.HALF.HI + 0xc) <= 0x18) {
+                if (((e->layer & player->layer) >> 14) != 0) {
+                    dir = GetFacingDirection(e, player);
+                    if ((pw->entity->animationState ^ 4) == ((dir + 4) & 0x18) >> 2) {
+                        pullDir[count] = (dir + 4) & 0x18;
+                        count++;
+                    }
+                }
+            }
+        }
+        slot++;
+        i++;
+        if (slot >= gameState.playerCount) {
+            slot = 0;
+        }
+    } while (i < gameState.playerCount);
+    if (count != 0) {
+        for (j = 0; j < count - 1; j++) {
+            for (i = j + 1; i < count; i++) {
+                if ((pullDir[j] ^ 0x10) == pullDir[i]) {
+                    pullDir[j] = 0xff;
+                    pullDir[i] = 0xff;
+                    count -= 2;
+                }
+            }
+        }
+        if (count != 0) {
+            if (VMAGNE(e)->pullDir != 0xff) {
+                for (k = 0; k < 4; k++) {
+                    if (VMAGNE(e)->pullDir == pullDir[k]) {
+                        VMAGNE(e)->pullTimer++;
+                        if (VMAGNE(e)->pullTimer > 0x1e) {
+                            e->action = 7;
+                            e->timer = 0x5a;
+                            e->zVelocity = 0x18000;
+                            e->hitType = 6;
+                            InitAnimationForceUpdate(e, e->animationState + 4);
+                            dust = GetEnemyWork(0x20);
+                            if (dust != NULL) {
+                                dust->type = 1;
+                                dust->direction = pullDir[k];
+                                ObjPosCopy(e, dust);
+                            }
+                        } else if (VMAGNE(e)->pullTimer & 1) {
+                            e->x.HALF.HI += magneShakeOffsets[(VMAGNE(e)->pullTimer & 6) >> 1];
+                        }
+                        return 1;
+                    }
+                }
+            }
+            VMAGNE(e)->pullTimer = 0;
+            i = 0;
+            if (pullDir[0] == 0xff) {
+                do {
+                    i++;
+                } while (pullDir[i] == 0xff);
+            }
+            VMAGNE(e)->pullDir = pullDir[i];
+        }
+    } else {
+        VMAGNE(e)->pullDir = 0xff;
+    }
+    return count;
 }

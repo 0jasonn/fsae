@@ -4,7 +4,7 @@
 #include "actor/enemy/em29.h"
 
 // Actor em30, Vaati's arms: type 0 is the end of an arm, which moves round the body (em2f) and opens a flower, types 1
-// and 2 are the two halves of that flower and type 3 a piece of the arm (ude). The file also holds handlers of em31.
+// and 2 are the two halves of that flower and type 3 a piece of the arm (ude).
 
 // Overlay for the timer state of the em30 parts (also declared in em28.h, which clashes with em29.h).
 typedef struct Vars_Timer {
@@ -41,22 +41,55 @@ typedef struct Vars_Em30Flower {
 } Vars_Em30Flower;
 #define VFLOWER(e) VARS(Vars_Em30Flower, e)
 
-extern const EntityFunc em30_typeTable[];
-extern const s8 em30_zByFrame[];
-extern const EntityFunc em30_type0Table[];
 extern const s16 trigTable[];
 
-// moveInit (0x020421f8): fills the eight bytes at 0x78 with 0x88.
-void moveInit(Entity *e) {
-    VBODY(e)->orbitOffsets[0] = 0x88;
-    VBODY(e)->orbitOffsets[1] = 0x88;
-    VBODY(e)->orbitOffsets[2] = 0x88;
-    VBODY(e)->orbitOffsets[3] = 0x88;
-    VBODY(e)->orbitOffsets[4] = 0x88;
-    VBODY(e)->orbitOffsets[5] = 0x88;
-    VBODY(e)->orbitOffsets[6] = 0x88;
-    VBODY(e)->orbitOffsets[7] = 0x88;
-}
+void em30_type0_init(Entity *e);
+void em30_type0_wait(Entity *e);
+void type0_open(Entity *e);
+void type0_blossom(Entity *e);
+void type0_close(Entity *e);
+void type0_suihei(Entity *e);
+void type0_suiheiWait(Entity *e);
+void type0_cercle(Entity *e);
+void type0_kamae(Entity *e);
+void type0_attackInit(Entity *e);
+void type0_attackOpen(Entity *e);
+void type0_attackBlossom(Entity *e);
+void type0_attackClose(Entity *e);
+void type0_attackEnd(Entity *e);
+void em30_type0(Entity *e);
+void em30_type1(Entity *e);
+void em30_type2(Entity *e);
+void em30_type3(Entity *e);
+
+static const EntityFunc em30_type0Table[] = {
+    em30_type0_init, em30_type0_wait, type0_open, type0_blossom, type0_close, type0_suihei, type0_suiheiWait,
+    type0_cercle, type0_kamae, type0_attackInit, type0_attackOpen, type0_attackBlossom, type0_attackClose,
+    type0_attackEnd,
+};
+static u8 em30_spriteTable[] = {7, 8, 8, 7, 7, 9, 9, 7, 8, 9, 9, 8, 7, 10, 10, 7, 8, 10, 10, 8, 9, 10, 10, 9};
+static const u8 em30_type3Hitbox[] = {0, 0, 0, 0, 0, 0, 3, 3};
+static const u8 em30_type2Hitbox[] = {8, 0, 0, 0, 0, 0, 6, 10};
+
+// Animations: frame index, duration, flip and frame bits of every step; bit 0x80 ends the list and is followed by the
+// number of bytes to go back.
+static const u8 em30_anim0[] = {0, 1, 0, 0, 1, 4, 0, 1, 2, 4, 0, 0, 3, 3, 0, 0, 3, 1, 0, 0, 4, 8, 0, 0x80, 4, 0};
+static const u8 em30_anim1[] = {3, 4, 0, 0, 2, 4, 0, 0, 1, 4, 0, 0, 0, 255, 0, 0x80};
+static const u8 em30_anim2[] = {9, 4, 0, 0, 10, 4, 0, 0, 11, 3, 0, 0, 11, 1, 0, 1, 12, 4, 0, 2, 13, 4, 0, 0x80, 8, 0};
+static const u8 em30_anim3[] = {14, 4, 0, 0, 15, 4, 0, 0, 16, 3, 0, 0, 16, 1, 0, 1, 17, 4, 0, 2, 18, 4, 0, 0x80, 8, 0};
+static const u8 em30_anim4[] = {11, 4, 0, 0, 10, 4, 0, 0, 9, 4, 0, 0, 255, 255, 0, 0x80};
+static const u8 em30_anim5[] = {16, 4, 0, 0, 15, 4, 0, 0, 14, 4, 0, 0, 255, 255, 0, 0x80};
+static const u8 em30_anim6[] = {5, 8, 0, 0, 6, 8, 0, 0, 7, 8, 0, 0, 8, 8, 0, 0x80, 0x10, 0};
+
+extern const u8 *const em30_anims[] = {
+    em30_anim0, em30_anim1, em30_anim2, em30_anim3, em30_anim4, em30_anim5, em30_anim6,
+};
+
+static const u8 em30_type0Hitbox[] = {0, 0, 0, 0, 0, 0, 6, 6};
+static const u8 em30_type1Hitbox[] = {0xf8, 0, 0, 0, 0, 0, 6, 0xa};
+static const s8 em30_zByFrame[] = {0, 1, 2, -1, -2, 3};
+static const EntityFunc em30_typeTable[] = {em30_type0, em30_type1, em30_type2, em30_type3};
+static u8 em30_randRangeByPlayers[] = {2, 6, 12};
 
 // Em30 (0x02042220): runs the handler for this type, takes over the hits of the parent, and removes
 // this entity once the parent is gone.
@@ -90,17 +123,7 @@ void em30_type0(Entity *e) {
 // Revisit once the real source shape is known (see docs/nonmatching/fake_random_arg.md).
 #define RANDOM_WITH_ARG(x) (((u32 (*)(u32))Random)((u32)(x)))
 
-extern const EntityFunc em29_stateTable[];
-extern const u16 em29_scrollLimitsIn[];
-extern const s8 em29_restZ[];
-extern const s8 em29_sinkZ[];
-extern const u16 em29_scrollLimitsOut[];
 extern u8 encntSharedState[];
-extern const u8 em31_typeFx[];
-extern const u8 em31_randomFx[];
-extern const EntityFunc em31_stateTable[];
-extern const EntityFunc em31_handlerTable[];
-extern const u8 em30_type0Hitbox[];
 
 // Creates the two arm pieces, then sets up the arm and starts to wait.
 void em30_type0_init(Entity *e) {
@@ -667,44 +690,3 @@ u8 Em30GetRightColor(Entity *e) {
     }
     return VPARTS(e)->partB->spriteSettings.basePalette - 7;
 }
-
-// Per-frame update of em31: runs the handler for the enemy's condition.
-void Enemy_RunHandlerTable(Entity *e) {
-    EnemyFunctionHandler(e, em31_handlerTable);
-}
-
-// Normal condition of em31: runs the current action.
-void em31_normal(Entity *e) {
-    em31_stateTable[e->action](e);
-}
-
-// Hit handler of em31: flies off the way it was knocked and drops an item behind it (by type, random for type 0); a
-// kind 0 touch only turns it a little. Then the shared knockback.
-void em31_damage(Entity *e) {
-    u8 contact = e->contactFlags;
-    u8 offset = contact - 0x84;
-    if (offset <= 0x9e) {
-        e->direction = e->knockbackDirection;
-        if (e->knockbackDirection & 0xf) {
-            SPRITE_BIT2(e)->bit2 = ((e->knockbackDirection >> 4) ^ 1) & 1;
-        }
-        e->speed = 0x480;
-        u8 value;
-        if (e->type != 0) {
-            value = em31_typeFx[e->type - 1];
-        } else {
-            value = em31_randomFx[RANDOM_WITH_ARG(e->speed) & 0xf];
-        }
-        Entity *fx = GetSetWork(0, value, 1);
-        if (fx != NULL) {
-            fx->direction = (e->direction ^ 0x10) | 0x80;
-            ObjPosCopy(e, fx);
-        }
-    } else if (contact == 0x80) {
-        int step = (RANDOM_WITH_ARG(offset) & 1) ? 2 : -2;
-        u8 turned = e->direction + (u8)step;
-        e->direction = turned & 0x1f;
-    }
-    GenericKnockback(e, em31_handlerTable);
-}
-

@@ -9,7 +9,6 @@ typedef struct Vars_Em18Turn {
     /* 70 */ u8 turnFlag;
 } Vars_Em18Turn;
 
-extern const s8 getdir_offsetTable[]; // direction offsets, indexed by a random 0..15 (turnFlag set) or 0..3
 
 // Picks a new direction from the facing towards the parent plus a random offset (original getdir(OBJ_WORK_*)), 0x0203dfd0.
 void getdir(Entity *e);

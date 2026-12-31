@@ -3,7 +3,6 @@
 
 #include "engine/functions.h"
 
-extern const EntityFunc em22_actionTable[]; // em22_actionTable, index = e->action
 
 void dmgmgr(Entity *e); // original dmgmgr(OBJ_WORK_*), damage manager of the actor
 

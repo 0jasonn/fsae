@@ -4,7 +4,6 @@
 #include "engine/functions.h"
 #include "actor/enemy/em20.h"
 
-extern const u8 em20_hitbox[]; // em20_hitbox, hitbox of em20
 
 // Actor-specific fields of em20 (Entity offsets 0x70 onwards).
 typedef struct Vars_em20 {

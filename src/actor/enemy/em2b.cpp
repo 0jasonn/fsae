@@ -2,7 +2,8 @@
 #include "engine/player.h"
 #include "global.h"
 #include "actor/enemy/em0b_init.h"
-#include "actor/enemy/em1e.h"
+#include "engine/entity.h"
+#include "engine/data_0212c540.h"
 
 // Actor em2b: travels for ever along a route from the area's data, like em1a but with no hit handling of its own.
 

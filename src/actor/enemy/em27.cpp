@@ -1,10 +1,14 @@
 #include "engine/functions.h"
 #include "actor/enemy/em26.h"
 #include "global.h"
-#include "actor/enemy/em27.h"
 
-// Actor em27, a half of a split em26: it bounces about for a while. When both halves are gone a new em26 comes. The
-// entry point of em28 is at the end.
+// Actor em27, a half of a split em26: it bounces about for a while. When both halves are gone a new em26 comes.
+
+static const u8 em27_hitbox[] = {0, 0, 4, 2, 2, 4, 4, 4};
+static const EntityFunc em27_mainTable[] = {
+    em27_normal, em27_damage, KnockbackMove, em27_die, GenericConfused, EnemyVanish,
+};
+static const EntityFunc em27_normalTable[] = {em27_init, em27_move};
 
 // Per-frame update: runs the handler for the enemy's condition.
 void Em27(Entity *e) {
@@ -63,9 +67,4 @@ void cbubbleReset(Entity *e) {
         return;
     }
     BubbleReset(e);
-}
-
-// Per-frame update of em28: runs the handler for the enemy's condition.
-void Em28(Entity *e) {
-    EnemyFunctionHandler(e, em28_actions);
 }

@@ -2,10 +2,8 @@
 #define ACTOR_ENEMY_EM21_2_H
 
 #include "engine/functions.h"
-#include "actor/enemy/em21.h"
 
 #include "engine/frame_counter.h"
-extern const u8 em21_hitbox[]; // em21_hitbox, hitbox of em21
 
 extern "C" void ProcessMovement4(Entity *e); // one move step, only cell 0x20 is free
 void MizupochaSet(Entity *e);              // original MizupochaSet(OBJ_WORK_*)
@@ -20,7 +18,6 @@ typedef struct Vars_em21 {
     u16 waitTimer;    // 0x76: frames to wait before the next jump
 } Vars_em21;
 
-extern const EntityFunc em22_stateTable[]; // em22_stateTable, state table of em22
 extern "C" void Em22(Entity *e); // entry of em22
 
 #endif

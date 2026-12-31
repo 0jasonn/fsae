@@ -1,12 +1,52 @@
 #include "engine/functions.h"
 #include "global.h"
-#include "actor/enemy/em21.h"
 #include "actor/enemy/em21_buttobi.h"
 #include "actor/enemy/em21_2.h"
 #include "engine/player.h"
 
 // Actor em21: swims hidden in the water and leaps at a swimming player. When killed, a new one comes back later (not
-// for type 1). The entry point of em22 is at the end.
+// for type 1).
+
+void em21_normal(Entity *e);
+void em21_knockback(Entity *e);
+void em21_die(Entity *e);
+void em21_init(Entity *e);
+void em21_revivalwait(Entity *e);
+void em21_move(Entity *e);
+void em21_jumpInit(Entity *e);
+void em21_jump(Entity *e);
+void em21_jumpEnd(Entity *e);
+
+// Index = result of GetNextFunction
+static const EntityFunc em21_stateTable[] = {
+    em21_normal, em21_knockback, em21_buttobi, em21_die, GenericConfused, EnemyVanish,
+};
+// Index = e->action
+static const EntityFunc em21_actionTable[] = {
+    em21_init, em21_revivalwait, em21_move, em21_jumpInit, em21_jump, em21_jumpEnd,
+};
+
+// Animations: frame index, duration, flip and frame bits of every step; bit 0x80 ends the list and is followed by the
+// number of bytes to go back.
+static const u8 em21_anim0[] = {0, 8, 0, 0, 1, 8, 0, 0, 2, 8, 0, 0x80, 0xc, 0};
+static const u8 em21_anim1[] = {3, 8, 0, 0, 4, 8, 0, 0, 5, 8, 0, 0x80, 0xc, 0};
+static const u8 em21_anim2[] = {6, 8, 0, 0, 7, 8, 0, 0, 8, 8, 0, 0x80, 0xc, 0};
+static const u8 em21_anim3[] = {9, 8, 0, 0, 10, 8, 0, 0, 11, 8, 0, 0x80, 0xc, 0};
+static const u8 em21_anim4[] = {12, 8, 0, 0, 13, 8, 0, 0, 14, 8, 0, 0x80, 0xc, 0};
+static const u8 em21_anim5[] = {9, 8, 1, 0, 10, 8, 1, 0, 11, 8, 1, 0x80, 0xc, 0};
+static const u8 em21_anim6[] = {6, 8, 1, 0, 7, 8, 1, 0, 8, 8, 1, 0x80, 0xc, 0};
+static const u8 em21_anim7[] = {3, 8, 1, 0, 4, 8, 1, 0, 5, 8, 1, 0x80, 0xc, 0};
+static const u8 em21_anim8[] = {21, 10, 0, 0, 22, 10, 0, 0, 23, 255, 0, 0x80, 4, 0};
+static const u8 em21_anim9[] = {15, 10, 1, 0, 16, 10, 1, 0, 17, 255, 1, 0x80, 4, 0};
+static const u8 em21_anim10[] = {18, 10, 0, 0, 19, 10, 0, 0, 20, 255, 0, 0x80, 4, 0};
+static const u8 em21_anim11[] = {15, 10, 0, 0, 16, 10, 0, 0, 17, 255, 0, 0x80, 4, 0};
+static const u8 em21_anim12[] = {24, 8, 0, 0, 25, 8, 0, 0, 26, 8, 0, 0x80, 0xc, 0};
+extern const u8 *const em21_anims[] = {
+    em21_anim0, em21_anim1, em21_anim2, em21_anim3, em21_anim4, em21_anim5, em21_anim6, em21_anim7, em21_anim8,
+    em21_anim9, em21_anim10, em21_anim11, em21_anim12,
+};
+
+static const u8 em21_hitbox[] = {0, 0, 8, 4, 4, 8, 6, 6};
 
 // Per-frame update: runs the handler for the enemy's condition.
 void Em21(Entity *e) {
@@ -225,9 +265,4 @@ u8 em21_crossCheck(Entity *e) {
         return 0;
     }
     return (e->direction & 0x18) | 0x80;
-}
-
-// Per-frame update of em22: runs the handler for the enemy's condition.
-void Em22(Entity *e) {
-    EnemyFunctionHandler(e, em22_stateTable);
 }

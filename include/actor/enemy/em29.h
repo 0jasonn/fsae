@@ -75,21 +75,10 @@ typedef struct SpriteBit2View {
 #include "engine/frame_counter.h"
 extern u16 scrollArgs[3];        // scroll arguments for ObjAffineSet2
 
-extern const u8 em30_type1Hitbox[];
-extern const u8 em30_type2Hitbox[];
-extern const u8 em30_type3Hitbox[];
-extern const u8 em30_randRangeByPlayers[];
 extern const u32 flagBits[];
-extern const u8 em30_spriteTable[];
-extern const u8 em31_typeFx[];
-extern const u8 em31_randomFx[];
-extern const EntityFunc em31_stateTable[];
-extern const EntityFunc em31_handlerTable[];
-extern const u16 em31_speeds[];
 extern const u16 *encntScripts[];
 extern u8 encntSharedState[];
 extern const u8 encntRecordChoices[];
-extern const void *em31_hitbox[];
 
 
 #endif

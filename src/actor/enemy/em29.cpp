@@ -1,21 +1,34 @@
 #include "engine/functions.h"
 #include "global.h"
 #include "actor/enemy/em29.h"
+#include "actor/enemy/em30.h"
+#include "actor/enemy/delprt.h"
 
 // Actor em29, a whirlwind (tatsumaki) made of a chain of pieces, one following the path of the other. Type 2 pulls
 // players and objects in. The helpers that do the pulling are at the end.
 
-extern const EntityFunc em29_stateTable[];
-extern const u16 em29_scrollLimitsIn[];
-extern const s8 em29_restZ[];
-extern const s8 em29_sinkZ[];
-extern const u16 em29_scrollLimitsOut[];
 extern u8 encntSharedState[];
-extern const u8 em31_typeFx[];
-extern const u8 em31_randomFx[];
-extern const EntityFunc em31_stateTable[];
-extern const EntityFunc em31_handlerTable[];
-extern const u8 em30_type0Hitbox[];
+
+void em29_init(Entity *e);
+void em29_move(Entity *e);
+void em29_vacuumInit(Entity *e);
+void em29_vacuum(Entity *e);
+void em29_vacuumEnd(Entity *e);
+void em29_die(Entity *e);
+
+// Animations: frame index, duration, flip and frame bits of every step; bit 0x80 ends the list and is followed by the
+// number of bytes to go back.
+static const u8 em29_anim0[] = {0, 5, 0, 0, 1, 5, 0, 0, 2, 5, 0, 0, 3, 5, 0, 0x80, 0x10, 0};
+
+static const EntityFunc em29_stateTable[] = {
+    em29_init, em29_kakudai, em29_move, em29_vacuumInit, em29_vacuum, em29_vacuumEnd, em29_die,
+};
+extern const u8 *const em29_anims[] = {em29_anim0};
+
+static const u16 em29_scrollLimitsOut[] = {256, 256, 352, 288, 544, 352};
+static const s8 em29_restZ[] = {-32, -16, 0};
+static const u16 em29_scrollLimitsIn[] = {320, 216, 416, 248, 608, 304};
+static const s8 em29_sinkZ[] = {-50, -22, 0, 0, 0, 6, 3, 3, 6, 6, 6};
 
 // Em29 (0x020417e8): a follower whose parent raises trigger bit 0 restarts in action 6.
 // Then runs the action handler and, for type 2, the two helpers below and a 0x1e-frame cycle that plays sound 0x59.
@@ -288,3 +301,70 @@ BOOL hikiyoseSet(Entity *segment, Entity *leader, u16 speed) {
     return FALSE;
 }
 
+// plhikiyose (0x02042044): pulls every player that is allowed to be dragged towards the enemy, then walks the entity
+// list: entries of kind 2, 3 (moving) or 5 are nudged towards the enemy, kind 4 entries try to start a segment.
+void plhikiyose(Entity *e) {
+    Entity *end;
+    Entity *node;
+    u8 grabbed = 3;
+
+    switch (gameState.playerCount) {
+    case 4:
+        if (movecheck(playerWork[3].entity)) {
+            hikiyoseSet(e, playerWork[3].entity, e->speed);
+        }
+    case 3:
+        if (movecheck(playerWork[2].entity)) {
+            hikiyoseSet(e, playerWork[2].entity, e->speed);
+        }
+    case 2:
+        if (movecheck(playerWork[1].entity)) {
+            hikiyoseSet(e, playerWork[1].entity, e->speed);
+        }
+    default:
+        if (movecheck(playerWork[0].entity)) {
+            hikiyoseSet(e, playerWork[0].entity, e->speed);
+        }
+    }
+    end = (Entity *)&objListHeads[2];
+    node = (Entity *)objListHeads[2].next;
+    if (node == NULL || end == node) {
+        return;
+    }
+    do {
+        switch (node->objId) {
+        case 3:
+        case 5:
+            if (node->speed == 0) {
+                break;
+            }
+        case 2:
+            LinearMoveDirection(node, e->speed + 0x80, GetFacingDirection(node, e));
+            break;
+        case 4:
+            if (*(u16 *)&node->unk_64[0] != 0) {
+                break;
+            }
+            if (node->action == 2 && node->subAction < 2) {
+                break;
+            }
+            if (hikiyoseSet(e, node, e->speed + 0x80)) {
+                node->subAction = grabbed;
+            }
+            break;
+        }
+        node = (Entity *)((EntityNode *)node)->next;
+    } while (end != node);
+}
+
+// moveInit (0x020421f8): fills the eight bytes at 0x78 with 0x88.
+void moveInit(Entity *e) {
+    W(e)->orbitOffsets[0] = 0x88;
+    W(e)->orbitOffsets[1] = 0x88;
+    W(e)->orbitOffsets[2] = 0x88;
+    W(e)->orbitOffsets[3] = 0x88;
+    W(e)->orbitOffsets[4] = 0x88;
+    W(e)->orbitOffsets[5] = 0x88;
+    W(e)->orbitOffsets[6] = 0x88;
+    W(e)->orbitOffsets[7] = 0x88;
+}

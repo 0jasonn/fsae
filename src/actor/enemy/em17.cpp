@@ -7,6 +7,67 @@
 
 // Actor em17: runs away from players; when hit it hops and becomes a ball that can be picked up and thrown.
 
+void em17_lift_init(Entity *e);
+void em17_nop(Entity *e);
+void em17_lift_throw(Entity *e);
+void em17_lift_end(Entity *e);
+void em17_init(Entity *e);
+void em17_move(Entity *e);
+void em17_lift(Entity *e);
+void em17_batabata(Entity *e);
+void em17_jump(Entity *e);
+void em17_ball(Entity *e);
+void em17_standup(Entity *e);
+void em17_normal(Entity *e);
+void em17_damage(Entity *e);
+void em17_buttobi(Entity *e);
+
+// Animations: frame index, duration, flip and frame bits of every step; bit 0x80 ends the list and is followed by the
+// number of bytes to go back.
+static const u8 em17_anim0[] = {
+    0, 8, 0, 0x40, 1, 8, 0, 0x40, 2, 8, 0, 0x40, 3, 8, 0, 0x40, 4, 8, 0, 0x40, 5, 8, 0, 0xc0,
+    0x18, 0,
+};
+static const u8 em17_anim1[] = {6, 255, 0, 0x80};
+static const u8 em17_anim2[] = {9, 4, 0, 0, 9, 255, 0, 0x80};
+static const u8 em17_anim3[] = {10, 255, 0, 0x80};
+static const u8 em17_anim4[] = {9, 255, 0, 0x80};
+static const u8 em17_anim5[] = {
+    11, 6, 0, 0, 10, 6, 0, 0, 9, 6, 0, 0, 10, 6, 0, 0, 11, 6, 0, 0, 10, 6, 0, 0,
+    9, 6, 0, 0, 10, 6, 0, 0, 11, 6, 0, 0, 10, 6, 0, 0, 10, 255, 0, 0x80, 4, 0,
+};
+static const u8 em17_anim6[] = {17, 255, 0, 0x80};
+static const u8 em17_anim7[] = {16, 4, 0, 0, 0, 255, 0, 0x80};
+static const u8 em17_anim8[] = {
+    12, 4, 0, 0, 13, 4, 0, 0, 14, 4, 0, 0, 15, 4, 0, 0, 12, 4, 0, 0, 13, 4, 0, 0,
+    14, 4, 0, 0, 15, 4, 0, 0, 12, 4, 0, 0, 13, 4, 0, 0, 14, 4, 0, 0, 15, 4, 0, 0,
+    12, 4, 0, 0, 13, 4, 0, 0, 14, 4, 0, 0, 15, 4, 0, 0, 12, 4, 0, 0, 13, 4, 0, 0,
+    14, 4, 0, 0, 15, 4, 0, 0, 12, 4, 0, 0, 13, 4, 0, 0, 14, 4, 0, 0, 15, 4, 0, 0,
+    12, 4, 0, 0, 13, 4, 0, 0, 14, 4, 0, 0, 15, 4, 0, 0, 12, 4, 0, 0, 13, 4, 0, 0,
+    14, 4, 0, 0, 15, 4, 0, 0x80, 0x80, 0,
+};
+
+static const u8 em17_hitbox[] = {0, 2, 6, 4, 4, 6, 5, 6, 8};
+static const s8 em17_shakeOffsetTable[] = {-1, 1, 1, -1};
+// Indexed by e->subAction
+static const EntityFunc em17_liftTable[] = {em17_lift_init, em17_nop, em17_lift_throw, em17_lift_end, PutObjWork};
+static const u16 em17_wallMaskTable[] = {0xe, 0xe000, 0xe0, 0xe00};
+static const u8 em17_throwHitbox[] = {0, 0, 4, 3, 3, 4, 4, 4, 10};
+// Indexed by e->action
+static const EntityFunc em17_actionTable[] = {
+    em17_init, em17_move, em17_lift, em17_batabata, em17_jump, em17_fall, em17_ball, em17_standup,
+};
+// Used by em17_damage and em17_lift_end
+static const u8 em17_hitboxLift[] = {0, 0, 4, 3, 3, 4, 4, 4, 8};
+// Passed to EnemyFunctionHandler
+static const EntityFunc em17_stateTable[] = {
+    em17_normal, em17_damage, em17_buttobi, EmDie, GenericConfused, EnemyVanish,
+};
+
+extern const u8 *const em17_anims[] = {
+    em17_anim0, em17_anim1, em17_anim2, em17_anim3, em17_anim4, em17_anim5, em17_anim6, em17_anim7, em17_anim8,
+};
+
 // Entry of the actor: runs the state handler for the current action.
 void Em17(Entity *e) {
     EnemyFunctionHandler(e, em17_stateTable);
@@ -183,7 +244,6 @@ void em17_lift_end(Entity *e) {
 }
 
 // Wall mask per direction group (direction >> 3), tested against the wall flags.
-extern const u16 em17_wallMaskTable[];
 
 // Flight after a throw (batabata, flapping): sinks slowly. On hitting a wall it becomes a ball and falls with gravity;
 // on the ground it walks again with its normal hitbox.
@@ -279,7 +339,6 @@ void em17_standup(Entity *e) {
 }
 
 // Horizontal offset added to the actor while it shakes, indexed by (shake timer & 6) >> 1.
-extern const s8 em17_shakeOffsetTable[];
 
 // Shaking step: counts the shake timer down. When it runs out the actor stops (action 7, unless the player of its type
 // is still in the lift state) and returns 0. While it shakes, the timer at 0x3c sets the flag 2 and odd timer values

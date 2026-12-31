@@ -19,12 +19,6 @@ typedef struct Vars_em17 {
 
 #define V(e) VARS(Vars_em17, e)
 
-extern const EntityFunc em17_stateTable[];  // was em17_stateTable, passed to EnemyFunctionHandler
-extern const EntityFunc em17_actionTable[]; // indexed by e->action, was em17_actionTable
-extern const EntityFunc em17_liftTable[];   // indexed by e->subAction, was em17_liftTable
-extern const u8 em17_hitbox[];              // was em17_hitbox
-extern const u8 em17_hitboxLift[];          // was em17_hitboxLift, used by em17_damage and em17_lift_end
-extern const u8 em17_throwHitbox[];         // was em17_throwHitbox
 
 int buruburu(Entity *e); // returns 1 while the actor is still shaking
 

@@ -6,11 +6,6 @@
 
 #include "engine/frame_counter.h"
 
-extern const u8 em22_hitbox[];          // em22_hitbox, hitbox of em22
-extern const EntityFunc em22_stateTable[]; // em22_stateTable, GenericKnockback table of em22
-extern const u8 em22_dmgAnimTable[];    // em22_dmgAnimTable, animation per damage stage
-extern const u8 em22_aimTimerTable[];   // em22_aimTimerTable, aim time picked by Random() & 7
-extern const u8 em22_moveTimerTable[];  // em22_moveTimerTable, move time picked by Random() & 7
 
 // Actor-specific fields of em22 (0x64 onwards, see Entity for the rest).
 typedef struct Vars_em22 {

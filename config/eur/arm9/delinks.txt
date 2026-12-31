@@ -2326,122 +2326,94 @@ src/actor/enemy/rewcell.cpp:
 src/actor/enemy/em13.cpp:
     complete
     .text       start:0x0203c208 end:0x0203c7f8
+    .rodata     start:0x020d2238 end:0x020d2320
 
 src/actor/enemy/em14.cpp:
     complete
-    .text       start:0x0203c7f8 end:0x0203ca40
-
-src/actor/enemy/wiztarget.cpp:
-    complete
-    .text       start:0x0203ca40 end:0x0203cbe4
-
-src/actor/enemy/em14_getpos.cpp:
-    complete
-    .text       start:0x0203cbe4 end:0x0203ccc8
+    .text       start:0x0203c7f8 end:0x0203ccc8
+    .rodata     start:0x020d2320 end:0x020d2460
 
 src/actor/enemy/em15.cpp:
     complete
-    .text       start:0x0203ccc8 end:0x0203cf18
-
-src/actor/enemy/em15_getpos.cpp:
-    complete
-    .text       start:0x0203cf18 end:0x0203cfcc
+    .text       start:0x0203ccc8 end:0x0203cfcc
+    .rodata     start:0x020d2460 end:0x020d25a0
 
 src/actor/enemy/em16.cpp:
     complete
     .text       start:0x0203cfcc end:0x0203d508
+    .rodata     start:0x020d25a0 end:0x020d27b4
 
 src/actor/enemy/em17.cpp:
     complete
     .text       start:0x0203d508 end:0x0203dc04
+    .rodata     start:0x020d27b4 end:0x020d293c
 
 src/actor/enemy/em18.cpp:
     complete
     .text       start:0x0203dc04 end:0x0203e05c
+    .rodata     start:0x020d293c end:0x020d2980
 
 src/actor/enemy/em19.cpp:
     complete
-    .text       start:0x0203e05c end:0x0203e59c
-
-src/actor/enemy/bgobj.cpp:
-    complete
-    .text       start:0x0203e59c end:0x0203e764
-
-src/actor/enemy/waitset.cpp:
-    complete
-    .text       start:0x0203e764 end:0x0203e784
-
-src/actor/enemy/setaction.cpp:
-    complete
-    .text       start:0x0203e784 end:0x0203e7a0
-
-src/actor/enemy/effectset.cpp:
-    complete
-    .text       start:0x0203e7a0 end:0x0203e7d8
+    .text       start:0x0203e05c end:0x0203e7d8
+    .rodata     start:0x020d2980 end:0x020d2a74
 
 src/actor/enemy/em20.cpp:
     complete
-    .text       start:0x0203e7d8 end:0x0203ef24
-
-src/actor/enemy/magne_check.cpp:
-    complete
-    .text       start:0x0203ef24 end:0x0203f1d0
+    .text       start:0x0203e7d8 end:0x0203f1d0
+    .rodata     start:0x020d2a74 end:0x020d2ba8
 
 src/actor/enemy/em21.cpp:
     complete
-    .text       start:0x0203f1d0 end:0x0203f754
+    .text       start:0x0203f1d0 end:0x0203f740
+    .rodata     start:0x020d2ba8 end:0x020d2ccc
 
 src/actor/enemy/em22.cpp:
     complete
-    .text       start:0x0203f754 end:0x0203fa4c
+    .text       start:0x0203f740 end:0x0203fa4c
+    .rodata     start:0x020d2ccc end:0x020d2d94
 
 src/actor/enemy/em23.cpp:
     complete
-    .text       start:0x0203fa4c end:0x0203fcd8
-
-src/actor/enemy/enrin.cpp:
-    complete
-    .text       start:0x0203fcd8 end:0x0203fe0c
+    .text       start:0x0203fa4c end:0x0203fe40
+    .rodata     start:0x020d2d94 end:0x020d2df4
 
 src/actor/enemy/em24.cpp:
     complete
-    .text       start:0x0203fe0c end:0x020404f4
-
-src/actor/enemy/em25.cpp:
-    complete
-    .text       start:0x020404f4 end:0x020407c8
+    .text       start:0x0203fe40 end:0x020407c8
+    .rodata     start:0x020d2df4 end:0x020d319c
 
 src/actor/enemy/em26.cpp:
     complete
     .text       start:0x020407c8 end:0x02040dcc
+    .rodata     start:0x020d319c end:0x020d321c
 
 src/actor/enemy/em27.cpp:
     complete
-    .text       start:0x02040dcc end:0x02040f34
+    .text       start:0x02040dcc end:0x02040f20
+    .rodata     start:0x020d321c end:0x020d3244
 
 src/actor/enemy/em28.cpp:
     complete
-    .text       start:0x02040f34 end:0x020417e8
+    .text       start:0x02040f20 end:0x020417e8
+    .rodata     start:0x020d3244 end:0x020d346c
+    .bss        start:0x021348cc end:0x021348d4
 
 src/actor/enemy/em29.cpp:
     complete
-    .text       start:0x020417e8 end:0x02042044
-
-src/actor/enemy/plhikiyose.cpp:
-    complete
-    .text       start:0x02042044 end:0x020421f8
+    .text       start:0x020417e8 end:0x02042220
+    .rodata     start:0x020d346c end:0x020d34c4
 
 src/actor/enemy/em30.cpp:
     complete
-    .text       start:0x020421f8 end:0x020432dc
-
-src/actor/enemy/em31_init.cpp:
-    complete
-    .text       start:0x020432dc end:0x020433dc
+    .text       start:0x02042220 end:0x020431b8
+    .rodata     start:0x020d34c4 end:0x020d35e0
+    .data       start:0x020f26c0 end:0x020f26dc
 
 src/actor/enemy/em31.cpp:
     complete
-    .text       start:0x020433dc end:0x02043428
+    .text       start:0x020431b8 end:0x02043428
+    .rodata     start:0x020d35e0 end:0x020d3668
 
 src/actor/enemy/honya_move.cpp:
     complete

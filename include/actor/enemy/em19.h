@@ -3,7 +3,6 @@
 
 #include "engine/functions.h"
 
-extern const EntityFunc em19_actionTable[]; // em19_actionTable, index = e->action
 
 void UpdateAnimationFourFrames(Entity *e); // also declared in enemy/em16.h
 extern "C" {

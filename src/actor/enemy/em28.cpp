@@ -2,14 +2,84 @@
 #include "global.h"
 #include "types.h"
 #include "engine/player.h"
-#include "actor/enemy/em27.h"
 #include "actor/enemy/em28.h"
 #include "actor/enemy/em28_dush.h"
 #include "actor/enemy/em28_dir.h"
 
 // Actor em28: a sword carrier (tama 9) that paces back and forth, chases a player who comes near and attacks.
 
-extern const EntityFunc em28_normalActions[]; // per action function table of em28
+void em28_normal(Entity *e);
+void em28_move(Entity *e);
+void em28_wait(Entity *e);
+void em28_dushInit(Entity *e);
+void em28_attack(Entity *e);
+
+static const u8 em28_swordHitbox10[] = {0xa, 0xfa, 0, 0, 0, 0, 6, 4};
+static const u8 em28_swordHitbox18[] = {0xee, 8, 0, 0, 0, 0, 4, 6};
+static const u8 em28_swordHitbox19[] = {0xf6, 0xc, 0, 0, 0, 0, 4, 4};
+static const u8 em28_swordHitbox6[] = {0x10, 0xe9, 0, 0, 0, 0, 4, 6};
+static const u8 em28_swordHitbox13[] = {0xf2, 6, 0, 0, 0, 0, 6, 8};
+static const u8 em28_swordHitbox5[] = {0xf8, 0xec, 0, 0, 0, 0, 6, 3};
+static const u8 em28_swordHitbox14[] = {0xde, 0xf9, 0, 0, 0, 0, 4, 3};
+static UnkStruct_021348cc em28_claim;
+static const u8 em28_swordHitbox17[] = {0xe8, 0xfe, 0, 0, 0, 0, 4, 4};
+static const u8 em28_swordHitbox12[] = {0xfa, 0x10, 0, 0, 0, 0, 6, 4};
+static const u8 em28_swordHitbox15[] = {8, 0xec, 0, 0, 0, 0, 6, 3};
+static const u8 em28_swordHitbox9[] = {10, 12, 0, 0, 0, 0, 4, 4};
+static const EntityFunc em28_actions[] = {em28_normal, em28_damage, KnockbackMove, EmDie, GenericConfused, EnemyVanish};
+static const u8 em28_hitbox[] = {0, 0, 4, 2, 2, 4, 6, 6};
+static const u8 em28_swordHitbox0[] = {0xf2, 0xfc, 0, 0, 0, 0, 6, 4};
+static const u8 em28_swordHitbox1[] = {0xf8, 0xe8, 0, 0, 0, 0, 6, 6};
+static const u8 em28_swordHitbox2[] = {7, 0xe4, 0, 0, 0, 0, 4, 4};
+static const u8 em28_swordHitbox3[] = {0x10, 0xea, 0, 0, 0, 0, 6, 4};
+
+// Animations: frame index, duration, flip and frame bits of every step; bit 0x80 ends the list and is followed by the
+// number of bytes to go back.
+static const u8 em28_anim0[] = {18, 10, 0, 0x40, 19, 10, 0, 0x40, 20, 10, 0, 0x40, 21, 10, 0, 0xc0, 0x10, 0};
+static const u8 em28_anim1[] = {29, 10, 1, 0x40, 30, 10, 1, 0x40, 31, 10, 1, 0x40, 32, 10, 1, 0xc0, 0x10, 0};
+static const u8 em28_anim2[] = {7, 10, 0, 0x40, 8, 10, 0, 0x40, 9, 10, 0, 0x40, 10, 10, 0, 0xc0, 0x10, 0};
+static const u8 em28_anim3[] = {29, 10, 0, 0x40, 30, 10, 0, 0x40, 31, 10, 0, 0x40, 32, 10, 0, 0xc0, 0x10, 0};
+static const u8 em28_anim4[] = {
+    11, 1, 0, 0, 12, 4, 0, 0, 13, 6, 0, 1, 13, 2, 0, 2, 14, 2, 0, 3, 15, 2, 0, 4,
+    16, 24, 0, 5, 17, 4, 0, 0, 17, 255, 0, 0x80,
+};
+static const u8 em28_anim5[] = {
+    22, 1, 1, 0, 23, 4, 1, 0, 24, 8, 1, 1, 25, 2, 1, 2, 26, 2, 1, 3, 27, 10, 1, 4,
+    27, 24, 1, 5, 28, 4, 1, 0, 28, 255, 1, 0x80,
+};
+static const u8 em28_anim6[] = {
+    0, 1, 0, 0, 1, 4, 0, 0, 2, 6, 0, 1, 2, 2, 0, 2, 3, 2, 0, 3, 4, 2, 0, 4,
+    5, 24, 0, 5, 6, 4, 0, 0, 6, 255, 0, 0x80,
+};
+static const u8 em28_anim7[] = {
+    22, 1, 0, 0, 23, 4, 0, 0, 24, 8, 0, 1, 25, 2, 0, 2, 26, 2, 0, 3, 27, 10, 0, 4,
+    27, 24, 0, 5, 28, 4, 0, 0, 28, 255, 0, 0x80,
+};
+
+static const u8 em28_swordHitbox4[] = {0x1a, 0xf6, 0, 0, 0, 0, 4, 3};
+static const u8 em28_swordHitbox7[] = {0x18, 0xfe, 0, 0, 0, 0, 4, 4};
+static const u8 em28_swordHitbox8[] = {18, 8, 0, 0, 0, 0, 4, 6};
+static const u8 em28_swordHitbox16[] = {0xf0, 0xe9, 0, 0, 0, 0, 4, 6};
+static const u8 em28_swordHitbox11[] = {8, 12, 0, 0, 0, 0, 6, 6};
+static const void *const em28_swordHitboxes[] = {
+    em28_swordHitbox0, em28_swordHitbox1, em28_swordHitbox2, em28_swordHitbox3, em28_swordHitbox4, em28_swordHitbox5,
+    em28_swordHitbox6, em28_swordHitbox7, em28_swordHitbox8, em28_swordHitbox9, em28_swordHitbox10,
+    em28_swordHitbox11, em28_swordHitbox12, em28_swordHitbox13, em28_swordHitbox14, em28_swordHitbox15,
+    em28_swordHitbox16, em28_swordHitbox17, em28_swordHitbox18, em28_swordHitbox19,
+};
+extern const u8 *const em28_anims[] = {
+    em28_anim0, em28_anim1, em28_anim2, em28_anim3, em28_anim4, em28_anim5, em28_anim6, em28_anim7,
+};
+
+// Per action function table of em28
+static const EntityFunc em28_normalActions[] = {
+    em28_init, em28_getdir, em28_move, em28_wait, em28_dushInit, em28_dush, em28_attack, em28_attackwait,
+};
+
+// Per-frame update of em28: runs the handler for the enemy's condition.
+void Em28(Entity *e) {
+    EnemyFunctionHandler(e, em28_actions);
+}
 
 // Normal condition: after the pause, starts a chase when a player is near, runs the current action and places the
 // sword. In single player mode a switch of player blocks new chases for 120 frames.
@@ -315,8 +385,6 @@ int getDushDir(Entity *e) {
     }
     return 0;
 }
-
-extern const void *em28_swordHitboxes[];
 
 // swordMgr (0x02041774): picks the child's hitbox from the animation state and frame.
 void swordMgr(Entity *e) {
