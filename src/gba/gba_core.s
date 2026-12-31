@@ -135,25 +135,6 @@
     .extern plActionTable
     .extern data_021186a4
     .extern data_021186ac
-    .extern plHoleStepTable
-    .extern plDeadStepTable
-    .extern plSlopeExitStepTable
-    .extern plSlopeDashStepTable
-    .extern plTelopRangeTable
-    .extern data_02118710
-    .extern plFrozenStepTable
-    .extern plMotionStepTable
-    .extern plAutoWalkStepTable
-    .extern plDrownStepTable
-    .extern plSinkStepTable
-    .extern plWarpOutStepTable
-    .extern data_02118750
-    .extern plGetItemStepTable
-    .extern data_02118764
-    .extern plKobitoStepTable
-    .extern plCarriedStepTable
-    .extern plLiftBlockStepTable
-    .extern plPullBlockStepTable
     .extern data_021187bc
     .extern data_02118930
     .extern data_02118aa4
@@ -390,7 +371,7 @@
     .extern _Z11SetCellKindmtm
 
     .thumb
-; r2 = plTelopRangeTable[min(reviveCount, 9)].
+; r2 = plReviveCostTable[min(reviveCount, 9)].
     .global PlGetReviveCostCore
     .type PlGetReviveCostCore, @function
 PlGetReviveCostCore:
@@ -592,7 +573,7 @@ PlDead_Init:
 .L_0208694c:
     .word gameState ; 0208694c
 .L_02086950:
-    .word plTelopRangeTable ; 02086950
+    .word plReviveCostTable ; 02086950
     .size PlGetReviveCostCore, . - PlGetReviveCostCore
     .word plHoleStepTable ; 02086954
     .word 0x0000fbff ; 02086958
@@ -1008,7 +989,7 @@ PlSlopeDash_Move:
     .word plSlopeDashStepTable ; 02086c70
     .word 0x0000019c ; 02086c74
     .word 0x00000100 ; 02086c78
-    .word data_02118710 ; 02086c7c
+    .word plSlopeDashBehindOffsets ; 02086c7c
     .word data_0211a34c ; 02086c80
     .word 0x00003fff ; 02086c84
     .word 0x00008000 ; 02086c88
@@ -1632,7 +1613,7 @@ PlInit:
     pop {pc} ; 02087120 pop {pc}
     lsl r0, r0, #0 ; 02087122 movs r0, r0
 .L_02087124:
-    .word data_02118750 ; 02087124
+    .word plCollisionMasks ; 02087124
 .L_02087128:
     .word data_020d7dd0 ; 02087128
     .size func_020870c8, . - func_020870c8
@@ -2136,7 +2117,7 @@ PlKobito_Move:
     .word 0x00000500 ; 020874c4
     .word 0x000001aa ; 020874c8
     .word 0x0000fffe ; 020874cc
-    .word data_02118764 ; 020874d0
+    .word plKobitoSpeeds ; 020874d0
     .word keysPressed ; 020874d4
     .word 0x00000800 ; 020874d8
     .word 0x00000076 ; 020874dc
@@ -6104,3 +6085,140 @@ PlUpdateItems:
 .L_02089198:
     .word data_02118b30 ; 02089198
     .size func_02089084, . - func_02089084
+
+    .data
+; Steps of the player actions, indexed by subAction
+    .global plHoleStepTable
+    .type plHoleStepTable, @object
+plHoleStepTable:
+    .word PlHole_Init
+    .word PlHole_Fall
+    .size plHoleStepTable, . - plHoleStepTable
+    .global plDeadStepTable
+    .type plDeadStepTable, @object
+plDeadStepTable:
+    .word PlDead_Init
+    .word PlDead_Fall
+    .word PlDead_Wait
+    .word PlDead_Revive
+    .word PlDead_GameOver
+    .size plDeadStepTable, . - plDeadStepTable
+    .global plSlopeExitStepTable
+    .type plSlopeExitStepTable, @object
+plSlopeExitStepTable:
+    .word PlSlopeExit_Init
+    .word PlSlopeExit_Stand
+    .word PlSlopeExit_Move
+    .size plSlopeExitStepTable, . - plSlopeExitStepTable
+    .global plSlopeDashStepTable
+    .type plSlopeDashStepTable, @object
+plSlopeDashStepTable:
+    .word PlSlopeDash_Init
+    .word PlSlopeDash_Move
+    .size plSlopeDashStepTable, . - plSlopeDashStepTable
+; Rupees for a revive by gameState.reviveCount (PlGetReviveCostCore stops at the tenth entry; the telop also reads the entry before)
+    .global plReviveCostTable
+    .type plReviveCostTable, @object
+plReviveCostTable:
+    .word 50, 100, 150, 200, 250, 300, 350, 400, 450, 500, 500
+    .size plReviveCostTable, . - plReviveCostTable
+; x, y of the point 12 pixels behind the player, by animationState (up, right, down, left)
+    .global plSlopeDashBehindOffsets
+    .type plSlopeDashBehindOffsets, @object
+plSlopeDashBehindOffsets:
+    .byte 0, 12
+    .byte -12, 0
+    .byte 0, -12
+    .byte 12, 0
+    .size plSlopeDashBehindOffsets, . - plSlopeDashBehindOffsets
+    .global plFrozenStepTable
+    .type plFrozenStepTable, @object
+plFrozenStepTable:
+    .word PlFrozen_Init
+    .word PlFrozen_Struggle
+    .size plFrozenStepTable, . - plFrozenStepTable
+    .global plMotionStepTable
+    .type plMotionStepTable, @object
+plMotionStepTable:
+    .word PlMotion_Init
+    .word PlMotion_Play
+    .size plMotionStepTable, . - plMotionStepTable
+    .global plAutoWalkStepTable
+    .type plAutoWalkStepTable, @object
+plAutoWalkStepTable:
+    .word PlAutoWalk_Init
+    .word PlAutoWalk_Move
+    .size plAutoWalkStepTable, . - plAutoWalkStepTable
+    .global plDrownStepTable
+    .type plDrownStepTable, @object
+plDrownStepTable:
+    .word PlDrown_Init
+    .word PlDrown_Fall
+    .word PlDrown_Submerge
+    .size plDrownStepTable, . - plDrownStepTable
+    .global plSinkStepTable
+    .type plSinkStepTable, @object
+plSinkStepTable:
+    .word PlSink_Init
+    .word PlSink_Spin
+    .word PlSink_Submerge
+    .size plSinkStepTable, . - plSinkStepTable
+    .global plWarpOutStepTable
+    .type plWarpOutStepTable, @object
+plWarpOutStepTable:
+    .word PlWarpOut_Init
+    .word PlWarpOut_Play
+    .size plWarpOutStepTable, . - plWarpOutStepTable
+; Entity collisionMask of each player
+    .global plCollisionMasks
+    .type plCollisionMasks, @object
+plCollisionMasks:
+    .short 0x06fc, 0x06f3, 0x06cf, 0x063f
+    .size plCollisionMasks, . - plCollisionMasks
+    .global plGetItemStepTable
+    .type plGetItemStepTable, @object
+plGetItemStepTable:
+    .word PlGetItem_Init
+    .word PlGetItem_Sound
+    .word PlGetItem_End
+    .size plGetItemStepTable, . - plGetItemStepTable
+; Walking speed while shrunk, by bits 6-7 of PlayerWork 0x3e
+    .global plKobitoSpeeds
+    .type plKobitoSpeeds, @object
+plKobitoSpeeds:
+    .word 0x100, 0x200, 0x400, 0x600
+    .size plKobitoSpeeds, . - plKobitoSpeeds
+    .global plKobitoStepTable
+    .type plKobitoStepTable, @object
+plKobitoStepTable:
+    .word PlKobito_Init
+    .word PlKobito_Shrink
+    .word PlKobito_Move
+    .word PlKobito_Grow
+    .word PlKobito_End
+    .size plKobitoStepTable, . - plKobitoStepTable
+    .global plCarriedStepTable
+    .type plCarriedStepTable, @object
+plCarriedStepTable:
+    .word PlCarried_Init
+    .word PlCarried_Held
+    .word PlCarried_Thrown
+    .word PlCarried_Land
+    .size plCarriedStepTable, . - plCarriedStepTable
+    .global plLiftBlockStepTable
+    .type plLiftBlockStepTable, @object
+plLiftBlockStepTable:
+    .word PlLiftBlock_Init
+    .word PlLiftBlock_Lift
+    .word PlLiftBlock_Throw
+    .word PlLiftBlock_End
+    .size plLiftBlockStepTable, . - plLiftBlockStepTable
+    .global plPullBlockStepTable
+    .type plPullBlockStepTable, @object
+plPullBlockStepTable:
+    .word PlPullBlock_Init
+    .word PlPullBlock_Walk
+    .word PlPushBlock_Init
+    .word PlPushBlock_Walk
+    .word PlPushBlock_End
+    .size plPullBlockStepTable, . - plPullBlockStepTable

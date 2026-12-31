@@ -26,6 +26,6 @@ extern PauseState pauseState;
 
 void pause_return_to_title(void); // 0x020543ac, original pause_return_to_title()
 
-extern const u32 plTelopRangeTable[]; // telop text ids
+extern const u32 plReviveCostTable[]; // rupees for a revive by gameState.reviveCount (gba_core.s)
 
 #endif

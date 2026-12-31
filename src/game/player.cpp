@@ -34,7 +34,7 @@ extern u16 playerKeysPrev[];
 extern u8 plScratchBuffer[];
 extern const EntityFunc entityDispatchTable[];
 
-extern u32 plTelopRangeTable[]; // table of telop text ids; non-const on purpose: the ROM keeps each table load right before its store
+extern u32 plReviveCostTable[]; // rupees for a revive; non-const on purpose: the ROM keeps each table load right before its store
 extern const s8 *const liftOffsetTables[];
 extern const VoidFunc rankingStepTable[];
 
@@ -339,8 +339,8 @@ void PlTelopRequest(u16 target, u16 index) {
     TelopRequest(0x4b1);
     telopRequest.params[0] = (u16)(index + 1);
     slot = gameState.reviveCount;
-    telopRequest.params[1] = (u16)plTelopRangeTable[slot - 1];
-    telopRequest.params[2] = (u16)plTelopRangeTable[slot];
+    telopRequest.params[1] = (u16)plReviveCostTable[slot - 1];
+    telopRequest.params[2] = (u16)plReviveCostTable[slot];
 }
 
 // Places the player at the start cell of its number (gameState.startCells).

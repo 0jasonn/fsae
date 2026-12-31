@@ -126,17 +126,17 @@
     .extern plDeadStepTable
     .extern plSlopeExitStepTable
     .extern plSlopeDashStepTable
-    .extern plTelopRangeTable
-    .extern data_02118710
+    .extern plReviveCostTable
+    .extern plSlopeDashBehindOffsets
     .extern plFrozenStepTable
     .extern plMotionStepTable
     .extern plAutoWalkStepTable
     .extern plDrownStepTable
     .extern plSinkStepTable
     .extern plWarpOutStepTable
-    .extern data_02118750
+    .extern plCollisionMasks
     .extern plGetItemStepTable
-    .extern data_02118764
+    .extern plKobitoSpeeds
     .extern plKobitoStepTable
     .extern plCarriedStepTable
     .extern plLiftBlockStepTable
