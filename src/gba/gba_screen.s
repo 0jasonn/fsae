@@ -4,6 +4,14 @@
 ; mwasmarm encodes differently from the ROM are kept as .short/.word with the instruction in the comment.
 
     .text
+    .extern bgScreenPages
+    .extern boomerang_move
+    .extern data_0213dfa0
+    .extern data_0213efa0
+    .extern data_0213ffa0
+    .extern data_0215efa4
+    .extern data_02169fa8
+    .extern gba_L_02083bb0
     .extern AddHeart
     .extern AddKakeraFull
     .extern AddRupee
@@ -92,39 +100,27 @@
     .extern sinTable256
     .extern data_020dc920
     .extern data_021166a4
-    .extern data_02117fc0
-    .extern data_02117fd0
-    .extern data_02117fd4
-    .extern data_02118068
-    .extern data_02118078
-    .extern data_02118088
-    .extern data_02118098
-    .extern data_021180a8
-    .extern data_021180c0
-    .extern data_021180d0
-    .extern data_021180d4
-    .extern data_021180e4
-    .extern data_021180f4
-    .extern data_02118114
+    .extern layerCellMaps
+    .extern layerCollisionMaps
     .extern data_02118154
-    .extern data_0211816c
+    .extern enemyHazardFuncs
     .extern data_021181a4
     .extern data_021181a8
-    .extern data_021181ac
-    .extern data_021181b0
-    .extern data_021181c4
-    .extern data_02118220
-    .extern data_02118224
-    .extern data_02118500
-    .extern data_02118530
-    .extern data_0211853c
-    .extern data_0211854c
-    .extern data_0211857c
+    .extern confusedShakeX
+    .extern initObjEntryFuncs
+    .extern wallMasksByDirection
+    .extern signSteps
+    .extern animTables
+    .extern gfxSetTable
+    .extern gfxSetRowOffsets
+    .extern gfxFrameTables
+    .extern entityDrawListTable
+    .extern projectileMoveCheckTable
     .extern data_021185d4
-    .extern data_021185e4
-    .extern data_021185f4
-    .extern data_02118604
-    .extern data_02118610
+    .extern hazardTileTypes
+    .extern playerEntityPtrs
+    .extern tileHazardFuncs
+    .extern directionToTable
     .extern plActionTable
     .extern data_021186a4
     .extern data_021186ac
@@ -147,55 +143,55 @@
     .extern plCarriedStepTable
     .extern plLiftBlockStepTable
     .extern plPullBlockStepTable
-    .extern data_021187bc
-    .extern data_02118930
+    .extern hitCellKinds
+    .extern hitCellTable
     .extern data_02118aa4
     .extern data_02118ab8
-    .extern data_02118ad0
-    .extern data_02118af0
-    .extern data_02118b04
-    .extern data_02118b10
+    .extern plPushProbeOffsets
+    .extern plMagnetGloveStepTable
+    .extern plMagnetGloveMainTable
+    .extern plMagnetPlayerReach
     .extern data_02118b28
-    .extern data_02118b30
-    .extern data_02118b40
-    .extern data_02118b84
-    .extern data_02118bc8
-    .extern data_02118bd0
-    .extern data_02118bd8
-    .extern data_02118be0
-    .extern data_02118bf0
-    .extern data_0211a0f0
-    .extern data_0211a108
+    .extern playerItemSlots
+    .extern plItemSlotFuncs
+    .extern plItemMotionTable
+    .extern plCarryReach
+    .extern plCarryPlayerReach
+    .extern plPushPlayerReach
+    .extern plFacingWallTable
+    .extern plSlotBits
+    .extern playerWorkPtrs
+    .extern plFacingKeys
     .extern plFloorTypeTable
     .extern plFloorHandlerTable
-    .extern data_0211a2c4
-    .extern data_0211a2d4
-    .extern data_0211a2dc
-    .extern data_0211a33c
-    .extern data_0211a344
-    .extern data_0211a34c
-    .extern data_0211a370
-    .extern data_0211a3a0
-    .extern data_0211a3ce
+    .extern plKeyDirections
+    .extern plLedgeProbeOffsets
+    .extern plLedgeTileLists
+    .extern plFrontOffsets
+    .extern plBootsProbeOffsets
+    .extern plSlopeTiles
+    .extern plMoveCheckTable
+    .extern plKobitoMoveCheckTable
+    .extern hitCellState
     .extern data_0211a410
     .extern data_0211a418
-    .extern data_0211a420
-    .extern data_0211a458
-    .extern data_0211a45c
-    .extern data_0211a49c
+    .extern plUnsafeFloorTypes
+    .extern scrollMaxStep
+    .extern screenShakeOffsets
+    .extern bg3ScrollFuncs
     .extern set00_itemInfoTable
-    .extern data_0211a4fc
-    .extern data_0211a500
+    .extern set00_speeds
+    .extern set00_sfx
     .extern data_0211a51c
-    .extern data_0211a528
-    .extern data_0211a544
-    .extern data_0211a5f8
-    .extern data_0211a664
-    .extern data_0211a69c
-    .extern data_0211aa70
+    .extern set00_stepTable
+    .extern set00_typeFuncs
+    .extern set0f_typeFuncs
+    .extern set0f_sfx
+    .extern set0f_initFuncs
+    .extern plJumpStepTable
     .extern plLedgeJumpStepTable
     .extern plBonkStepTable
-    .extern data_0211aac0
+    .extern plBonkHitTable
     .extern objActionsFrozen
     .extern drawBufferIndex
     .extern data_0212c4e8
@@ -395,7 +391,7 @@
 
     .thumb
 ; When bgScreenPageDirty[drawBufferIndex] is set, copies the visible window of both layer maps (data_02140fa0,
-; data_02148fa0) into the two screen pages of that buffer (data_02117fc0); floor_init, YouseiDemoLoad and
+; data_02148fa0) into the two screen pages of that buffer (bgScreenCopyTable); floor_init, YouseiDemoLoad and
 ; StaffrollLoad set the flag and call it.
     .global _Z15UpdateBgScreensv
     .type _Z15UpdateBgScreensv, @function
@@ -430,7 +426,7 @@ _Z15UpdateBgScreensv:
 .L_020830d0:
     .word drawBufferIndex ; 020830d0
 .L_020830d4:
-    .word data_02117fc0 ; 020830d4
+    .word bgScreenCopyTable ; 020830d4
 .L_020830d8:
     .word data_02140fa0 ; 020830d8
 .L_020830dc:
@@ -1003,13 +999,13 @@ DrawEntitySprite:
 .L_020834d8:
     .word frameCounter ; 020834d8
 .L_020834dc:
-    .word data_02118078 ; 020834dc
+    .word rippleFxTable ; 020834dc
 .L_020834e0:
-    .word data_02118068 ; 020834e0
+    .word grassFxTable ; 020834e0
 .L_020834e4:
     .word data_0212c4ec ; 020834e4
 .L_020834e8:
-    .word data_02118088 ; 020834e8
+    .word drawListTable ; 020834e8
 .L_020834ec:
     .word data_0212ee90 ; 020834ec
 .L_020834f0:
@@ -1027,8 +1023,8 @@ DrawEntitySprite:
     .word 0x3e003f00 ; 0208350c
     .word objOamWritePtr ; 02083510
     .word 0x000000c0 ; 02083514
-    .word data_02117fd0 ; 02083518
-    .word data_02117fd4 ; 0208351c
+    .word oamLongSides ; 02083518
+    .word oamShortSides ; 0208351c
     .word 0x00000200 ; 02083520
     .word 0x000001ff ; 02083524
     .word 0x00000fff ; 02083528
@@ -1120,7 +1116,7 @@ DrawEntityShadow:
 .L_020835ba:
     mov pc, lr ; 020835ba mov pc, lr
 ; OAM list of the grass or ripple at e + groundFxOffsetY; DrawEntityList picks the frame for act tile 0x13 (by
-; frameCounter, data_02118078) or 0x23 (by x ^ y, data_02118068).
+; frameCounter, rippleFxTable) or 0x23 (by x ^ y, grassFxTable).
     .global DrawEntityGroundFx
     .type DrawEntityGroundFx, @function
 DrawEntityGroundFx:
@@ -1244,7 +1240,7 @@ _Z12GetTileIndextt:
     ldrh r0, [r1, r0] ; 02083688 ldrh r0, [r1, r0]
     pop {pc} ; 0208368a pop {pc}
 .L_0208368c:
-    .word data_02118114 ; 0208368c
+    .word layerCollisionMaps ; 0208368c
     .size SetCollisionData, . - SetCollisionData
     .byte 0xf4 ; 02083690
     .byte 0x80 ; 02083691
@@ -1254,7 +1250,7 @@ _Z12GetTileIndextt:
     .type func_02083692, @function
 func_02083692:
     lsl r1, r2, #0x8 ; 02083692 lsls r1, r2, #0x8
-; (kind, cell, layer): screen[cell] = cellIndex[kind] of the layer (data_02118098, data_021180f4), so GetCellKind
+; (kind, cell, layer): screen[cell] = cellIndex[kind] of the layer (data_02118098, layerCellMaps), so GetCellKind
 ; returns kind; not the attribute or VRAM (RewCellOne does those). Callers random_baneyuka_set, set14_init,
 ; set4f_move.
     .global _Z11SetCellKindmtm
@@ -1277,7 +1273,7 @@ _Z11SetCellKindmtm:
 .L_020836b0:
     .word data_02118098 ; 020836b0
 .L_020836b4:
-    .word data_021180f4 ; 020836b4
+    .word layerCellMaps ; 020836b4
     .size func_02083692, . - func_02083692
 
     .arm
@@ -1484,7 +1480,7 @@ CopyBgScreenWindow:
     .size CopyBgScreenWindow, . - CopyBgScreenWindow
 
     .thumb
-; objDispatchTable[2] (objKind 8, objId 2): action from data_021180d4, animation, DrawEntity, PlWeaponFireCheck. Flies
+; objDispatchTable[2] (objKind 8, objId 2): action from boomerangStepTable, animation, DrawEntity, PlWeaponFireCheck. Flies
 ; out, comes back to the thrower; set00 items with contact type 0x14 (its hurtType) are carried by the object objKind
 ; 8 objId 2.
     .global Boomerang
@@ -1530,13 +1526,13 @@ Boomerang:
 .L_020839d4:
     .word objActionsFrozen ; 020839d4
 .L_020839d8:
-    .word data_021180d4 ; 020839d8
+    .word boomerangStepTable ; 020839d8
 .L_020839dc:
     .word 0x20839a1 ; 020839dc
     .size Boomerang, . - Boomerang
 
     .thumb
-; data_021180d4[0]: speed 0x280, timer 30, hurtType 0x14, becomes player->weapon, direction from the input or
+; boomerangStepTable[0]: speed 0x280, timer 30, hurtType 0x14, becomes player->weapon, direction from the input or
 ; animationState, AddCheckSlot, then runs boomerang_wait.
     .global boomerang_init
     .type boomerang_init, @function
@@ -1601,8 +1597,8 @@ boomerang_init:
     pop {r0} ; 02083a54 pop {r0}
     bl boomerang_wait ; 02083a56 bl boomerang_wait
     pop {pc} ; 02083a5a pop {pc}
-; data_021180d4[1]: removed if the item use stops; when the owner's animation reaches the throw frame (frame bit 0)
-; takes its sprite settings, offsets the position (data_021180e4) and starts to fly.
+; boomerangStepTable[1]: removed if the item use stops; when the owner's animation reaches the throw frame (frame bit 0)
+; takes its sprite settings, offsets the position (boomerangStartOffsets) and starts to fly.
     .global boomerang_wait
     .type boomerang_wait, @function
 boomerang_wait:
@@ -1695,6 +1691,171 @@ boomerang_wait:
 .L_02083b0c:
     .word 0x8000 ; 02083b0c
     .size boomerang_init, . - boomerang_init
-    .word data_021180e4 ; 02083b10
+    .word boomerangStartOffsets ; 02083b10
     .word 0xff00fffc ; 02083b14
     .word 0x000000c1 ; 02083b18
+
+    .data
+; Source and destination of UpdateBgScreens, two pairs chosen by its flag
+    .global bgScreenCopyTable
+    .type bgScreenCopyTable, @object
+bgScreenCopyTable:
+    .word bgScreenPages, data_0213dfa0
+    .word data_0213efa0, data_0213ffa0
+    .size bgScreenCopyTable, . - bgScreenCopyTable
+; Longer side of the wide and tall OBJ shapes by size (DrawEntitySprite)
+    .global oamLongSides
+    .type oamLongSides, @object
+oamLongSides:
+    .byte 0x10, 0x20, 0x20, 0x40
+    .size oamLongSides, . - oamLongSides
+; Shorter side by size
+    .global oamShortSides
+    .type oamShortSides, @object
+oamShortSides:
+    .byte 0x08, 0x08, 0x10, 0x20
+    .size oamShortSides, . - oamShortSides
+; Ground effect sprites: count, then x, y, flip, tile of each part
+    .global grassFxSprites0
+    .type grassFxSprites0, @object
+grassFxSprites0:
+    .short 2
+    .short -8, -4, 0x1000, 0x230e
+    .short 0, -4, 0x0000, 0x230e
+    .short 0
+    .size grassFxSprites0, . - grassFxSprites0
+    .global grassFxSprites1
+    .type grassFxSprites1, @object
+grassFxSprites1:
+    .short 2
+    .short -8, -4, 0x1000, 0x230f
+    .short 0, -4, 0x0000, 0x230f
+    .short 0
+    .size grassFxSprites1, . - grassFxSprites1
+    .global grassFxSprites2
+    .type grassFxSprites2, @object
+grassFxSprites2:
+    .short 2
+    .short -8, -4, 0x1000, 0x2310
+    .short 0, -4, 0x0000, 0x2310
+    .short 0
+    .size grassFxSprites2, . - grassFxSprites2
+    .global grassFxSprites3
+    .type grassFxSprites3, @object
+grassFxSprites3:
+    .short 2
+    .short -8, -4, 0x0000, 0x2310
+    .short 0, -4, 0x1000, 0x2310
+    .short 0
+    .size grassFxSprites3, . - grassFxSprites3
+    .global rippleFxSprites0
+    .type rippleFxSprites0, @object
+rippleFxSprites0:
+    .short 0, 0
+    .size rippleFxSprites0, . - rippleFxSprites0
+    .global rippleFxSprites1
+    .type rippleFxSprites1, @object
+rippleFxSprites1:
+    .short 2
+    .short -8, -2, 0x0000, 0x130b
+    .short 0, -2, 0x1000, 0x130b
+    .short 0
+    .size rippleFxSprites1, . - rippleFxSprites1
+    .global rippleFxSprites2
+    .type rippleFxSprites2, @object
+rippleFxSprites2:
+    .short 2
+    .short -8, -2, 0x0000, 0x130c
+    .short 0, -2, 0x1000, 0x130c
+    .short 0
+    .size rippleFxSprites2, . - rippleFxSprites2
+    .global rippleFxSprites3
+    .type rippleFxSprites3, @object
+rippleFxSprites3:
+    .short 2
+    .short -8, -2, 0x0000, 0x130d
+    .short 0, -2, 0x1000, 0x130d
+    .short 0
+    .size rippleFxSprites3, . - rippleFxSprites3
+; Grass around the feet (act tile 0x23), by (x ^ y) & 3
+    .global grassFxTable
+    .type grassFxTable, @object
+grassFxTable:
+    .word grassFxSprites0
+    .word grassFxSprites1
+    .word grassFxSprites2
+    .word grassFxSprites3
+    .size grassFxTable, . - grassFxTable
+; Ripple in shallow water (act tile 0x13), by frame
+    .global rippleFxTable
+    .type rippleFxTable, @object
+rippleFxTable:
+    .word rippleFxSprites0
+    .word rippleFxSprites1
+    .word rippleFxSprites2
+    .word rippleFxSprites3
+    .size rippleFxTable, . - rippleFxTable
+; The four draw lists (DrawEntityList); entityDrawListTable starts with the same four
+    .global drawListTable
+    .type drawListTable, @object
+drawListTable:
+    .word data_0212d888
+    .word data_0212db0c
+    .word data_0212d380
+    .word data_0212d604
+    .size drawListTable, . - drawListTable
+; SetCellKind: value of a cell kind, one array per layer
+    .global data_02118098
+    .type data_02118098, @object
+data_02118098:
+    .word data_0215efa4
+    .word data_0215efa4
+    .word data_02169fa8
+    .word data_0215efa4
+    .size data_02118098, . - data_02118098
+; Cell kind, value: cells that boomerang, arrow and beam fly over; ends with 0
+    .global projectilePassCells
+    .type projectilePassCells, @object
+projectilePassCells:
+    .short 269, 1
+    .short 270, 1
+    .short 213, 1
+    .short 214, 1
+    .short 1186, 1
+    .short 0, 0
+    .size projectilePassCells, . - projectilePassCells
+; x, y of the cell in front, by direction / 4
+    .global boomerangProbeOffsets
+    .type boomerangProbeOffsets, @object
+boomerangProbeOffsets:
+    .byte 0, -4
+    .byte 4, -4
+    .byte 4, 0
+    .byte 4, 4
+    .byte 0, 4
+    .byte -4, 4
+    .byte -4, 0
+    .byte -4, 0
+    .size boomerangProbeOffsets, . - boomerangProbeOffsets
+    .global boomerangHitSfx
+    .type boomerangHitSfx, @object
+boomerangHitSfx:
+    .short 0x0236, 0x0000
+    .size boomerangHitSfx, . - boomerangHitSfx
+    .global boomerangStepTable
+    .type boomerangStepTable, @object
+boomerangStepTable:
+    .word boomerang_init
+    .word boomerang_wait
+    .word boomerang_move
+    .word gba_L_02083bb0
+    .size boomerangStepTable, . - boomerangStepTable
+; x, y by animationState / 2
+    .global boomerangStartOffsets
+    .type boomerangStartOffsets, @object
+boomerangStartOffsets:
+    .short 0, -8
+    .short 8, 0
+    .short 0, 8
+    .short -8, 0
+    .size boomerangStartOffsets, . - boomerangStartOffsets

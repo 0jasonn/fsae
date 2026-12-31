@@ -659,8 +659,8 @@ extern u32 objOamWritePtr;
 extern u16 playerKeys[4];
 extern u8 mdmaQueue[];
 void shuffledata(u16 *list, u16 count);  // C++ linkage (original_names.tsv)
-extern u8 data_021180a8[];
-extern u8 data_0211857c[];
+extern u8 projectilePassCells[];
+extern u8 projectileMoveCheckTable[];
 int GetActTileAtEntity(Entity *e);
 int CheckPointBlocked(Entity *e, const u8 *table, u16 x, u16 y);
 extern u8 *cellAttrTable;     // pointer to a byte table indexed by a tile value

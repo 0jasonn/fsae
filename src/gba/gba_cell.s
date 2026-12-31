@@ -4,6 +4,12 @@
 ; mwasmarm encodes differently from the ROM are kept as .short/.word with the instruction in the comment.
 
     .text
+    .extern data_02158fa4
+    .extern data_0215bfa4
+    .extern data_0215dfa4
+    .extern data_02166fa8
+    .extern data_02168fa8
+    .global gba_L_02083bb0
     .extern gba_L_02085a98
     .extern AddHeart
     .extern AddKakeraFull
@@ -86,39 +92,36 @@
     .extern sinTable256
     .extern data_020dc920
     .extern data_021166a4
-    .extern data_02117fc0
-    .extern data_02117fd0
-    .extern data_02117fd4
-    .extern data_02118068
-    .extern data_02118078
-    .extern data_02118088
+    .extern bgScreenCopyTable
+    .extern oamLongSides
+    .extern oamShortSides
+    .extern grassFxTable
+    .extern rippleFxTable
+    .extern drawListTable
     .extern data_02118098
-    .extern data_021180a8
-    .extern data_021180c0
-    .extern data_021180d0
-    .extern data_021180d4
-    .extern data_021180e4
-    .extern data_021180f4
-    .extern data_02118114
-    .extern data_02118154
-    .extern data_0211816c
+    .extern projectilePassCells
+    .extern boomerangProbeOffsets
+    .extern boomerangHitSfx
+    .extern boomerangStepTable
+    .extern boomerangStartOffsets
+    .extern enemyHazardFuncs
     .extern data_021181a4
     .extern data_021181a8
-    .extern data_021181ac
-    .extern data_021181b0
-    .extern data_021181c4
-    .extern data_02118220
-    .extern data_02118224
-    .extern data_02118500
-    .extern data_02118530
-    .extern data_0211853c
-    .extern data_0211854c
-    .extern data_0211857c
+    .extern confusedShakeX
+    .extern initObjEntryFuncs
+    .extern wallMasksByDirection
+    .extern signSteps
+    .extern animTables
+    .extern gfxSetTable
+    .extern gfxSetRowOffsets
+    .extern gfxFrameTables
+    .extern entityDrawListTable
+    .extern projectileMoveCheckTable
     .extern data_021185d4
-    .extern data_021185e4
-    .extern data_021185f4
-    .extern data_02118604
-    .extern data_02118610
+    .extern hazardTileTypes
+    .extern playerEntityPtrs
+    .extern tileHazardFuncs
+    .extern directionToTable
     .extern plActionTable
     .extern data_021186a4
     .extern data_021186ac
@@ -141,55 +144,55 @@
     .extern plCarriedStepTable
     .extern plLiftBlockStepTable
     .extern plPullBlockStepTable
-    .extern data_021187bc
-    .extern data_02118930
+    .extern hitCellKinds
+    .extern hitCellTable
     .extern data_02118aa4
     .extern data_02118ab8
-    .extern data_02118ad0
-    .extern data_02118af0
-    .extern data_02118b04
-    .extern data_02118b10
+    .extern plPushProbeOffsets
+    .extern plMagnetGloveStepTable
+    .extern plMagnetGloveMainTable
+    .extern plMagnetPlayerReach
     .extern data_02118b28
-    .extern data_02118b30
-    .extern data_02118b40
-    .extern data_02118b84
-    .extern data_02118bc8
-    .extern data_02118bd0
-    .extern data_02118bd8
-    .extern data_02118be0
-    .extern data_02118bf0
-    .extern data_0211a0f0
-    .extern data_0211a108
+    .extern playerItemSlots
+    .extern plItemSlotFuncs
+    .extern plItemMotionTable
+    .extern plCarryReach
+    .extern plCarryPlayerReach
+    .extern plPushPlayerReach
+    .extern plFacingWallTable
+    .extern plSlotBits
+    .extern playerWorkPtrs
+    .extern plFacingKeys
     .extern plFloorTypeTable
     .extern plFloorHandlerTable
-    .extern data_0211a2c4
-    .extern data_0211a2d4
-    .extern data_0211a2dc
-    .extern data_0211a33c
-    .extern data_0211a344
-    .extern data_0211a34c
-    .extern data_0211a370
-    .extern data_0211a3a0
-    .extern data_0211a3ce
+    .extern plKeyDirections
+    .extern plLedgeProbeOffsets
+    .extern plLedgeTileLists
+    .extern plFrontOffsets
+    .extern plBootsProbeOffsets
+    .extern plSlopeTiles
+    .extern plMoveCheckTable
+    .extern plKobitoMoveCheckTable
+    .extern hitCellState
     .extern data_0211a410
     .extern data_0211a418
-    .extern data_0211a420
-    .extern data_0211a458
-    .extern data_0211a45c
-    .extern data_0211a49c
+    .extern plUnsafeFloorTypes
+    .extern scrollMaxStep
+    .extern screenShakeOffsets
+    .extern bg3ScrollFuncs
     .extern set00_itemInfoTable
-    .extern data_0211a4fc
-    .extern data_0211a500
+    .extern set00_speeds
+    .extern set00_sfx
     .extern data_0211a51c
-    .extern data_0211a528
-    .extern data_0211a544
-    .extern data_0211a5f8
-    .extern data_0211a664
-    .extern data_0211a69c
-    .extern data_0211aa70
+    .extern set00_stepTable
+    .extern set00_typeFuncs
+    .extern set0f_typeFuncs
+    .extern set0f_sfx
+    .extern set0f_initFuncs
+    .extern plJumpStepTable
     .extern plLedgeJumpStepTable
     .extern plBonkStepTable
-    .extern data_0211aac0
+    .extern plBonkHitTable
     .extern objActionsFrozen
     .extern drawBufferIndex
     .extern data_0212c4e8
@@ -379,7 +382,7 @@
     .extern trigTable
 
     .thumb
-; data_021180d4[2]: MoveDir, hits cells, slows down, turns back on timeout, wall or contact. Also 0x02083bb0 (action
+; boomerangStepTable[2]: MoveDir, hits cells, slows down, turns back on timeout, wall or contact. Also 0x02083bb0 (action
 ; 3): return flight, speeds up to 0x180 toward the parent and is removed on touching it.
     .global boomerang_move
     .type boomerang_move, @function
@@ -457,6 +460,7 @@ boomerang_move:
     str r1, [r0, #0x34] ; 02083bac str r1, [r0, #0x34]
 .L_02083bae:
     pop {r4, pc} ; 02083bae pop {r4, pc}
+gba_L_02083bb0:
     ldrb r1, [r0, #0x17] ; 02083bb0 ldrb r1, [r0, #0x17]
     orr r1, r1 ; 02083bb2 orrs r1, r1, r1
     beq .L_02083bbe ; 02083bb4 beq #0x2083bbe
@@ -499,7 +503,7 @@ boomerang_move:
     pop {pc} ; 02083c04 pop {pc}
     lsl r0, r0, #0 ; 02083c06 movs r0, r0
 ; For type2 0 first updates the layer on stair tiles (UpdateProjectileLayer), then HitCellRelative with weapon kind 2
-; on the cell 4 pixels ahead (data_021180c0 by direction); used by boomerang_move.
+; on the cell 4 pixels ahead (boomerangProbeOffsets by direction); used by boomerang_move.
     .global boomerang_hitCell
     .type boomerang_hitCell, @function
 boomerang_hitCell:
@@ -521,15 +525,15 @@ boomerang_hitCell:
     bl HitCellRelative ; 02083c26 bl HitCellRelative
     pop {pc} ; 02083c2a pop {pc}
 .L_02083c2c:
-    .word data_021180c0 ; 02083c2c
+    .word boomerangProbeOffsets ; 02083c2c
 .L_02083c30:
     .word 0x47 ; 02083c30
 .L_02083c34:
-    .word data_021180a8 ; 02083c34
+    .word projectilePassCells ; 02083c34
 .L_02083c38:
-    .word data_0211857c ; 02083c38
+    .word projectileMoveCheckTable ; 02083c38
 .L_02083c3c:
-    .word data_021180d0 ; 02083c3c
+    .word boomerangHitSfx ; 02083c3c
 .L_02083c40:
     .word 0x1c0 ; 02083c40
     .size boomerang_move, . - boomerang_move
@@ -835,7 +839,7 @@ GetActTileAtEntityR1:
 .L_02083e14:
     pop {pc} ; 02083e14 pop {pc}
     lsl r0, r0, #0 ; 02083e16 movs r0, r0
-; Collision byte (data_02118114) at entity position + (r1, r2), result in r1. Also 0x02083e24: at the entity position.
+; Collision byte (layerCollisionMaps) at entity position + (r1, r2), result in r1. Also 0x02083e24: at the entity position.
     .global GetCollisionDataRelativeR1
     .type GetCollisionDataRelativeR1, @function
 GetCollisionDataRelativeR1:
@@ -890,7 +894,7 @@ _Z21GetActTileForCellKindi:
     push {lr} ; 02083e62 push {lr}
     pop {pc} ; 02083e64 pop {pc}
     lsl r0, r0, #0 ; 02083e66 movs r0, r0
-; (screen entry, layer): below 0x4000 looks it up in the layer's cellMap (data_021180f4 second pointer); called from
+; (screen entry, layer): below 0x4000 looks it up in the layer's cellMap (layerCellMaps second pointer); called from
 ; shikake_bigblock.
     .global GetCellKindForTileIndex
     .type GetCellKindForTileIndex, @function
@@ -920,7 +924,7 @@ GetCellKindForTileIndex:
     stmia r6!, {r1, r5, r6} ; 02083e90 stm r6!, {r1, r5, r6}
     lsl r2, r2, #0x8 ; 02083e92 lsls r2, r2, #0x8
 .L_02083e94:
-    .word data_021180f4 ; 02083e94
+    .word layerCellMaps ; 02083e94
 .L_02083e98:
     .word 0x7fff ; 02083e98
 .L_02083e9c:
@@ -931,7 +935,7 @@ GetCellKindForTileIndex:
     .word data_02171e10 ; 02083ea8
     .word data_0212c660 ; 02083eac
     .word data_0212c662 ; 02083eb0
-    .word data_02118114 ; 02083eb4
+    .word layerCollisionMaps ; 02083eb4
     .word data_0212c660 ; 02083eb8
     .word data_0212c662 ; 02083ebc
     .word data_0212c660 ; 02083ec0
@@ -1243,12 +1247,13 @@ func_020840bc:
 func_020840c0:
     lsl r3, r1 ; 020840c0 lsls r3, r3, r1
     lsl r0, r1, #0x8 ; 020840c2 lsls r0, r1, #0x8
+.L_020840c4:
     push {lr} ; 020840c4 push {lr}
     pop {pc} ; 020840c6 pop {pc}
     .size func_020840c0, . - func_020840c0
 
     .thumb
-; data_02118144[1], hit routine: dx, dy from the first object's position to the second's hitbox centre (first has
+; hitDeltaFuncs[1], hit routine: dx, dy from the first object's position to the second's hitbox centre (first has
 ; statusFlags 0x20); fed to CalculateDirectionTo.
     .global GetHitDeltaPosToCenter
     .type GetHitDeltaPosToCenter, @function
@@ -1270,7 +1275,7 @@ GetHitDeltaPosToCenter:
     .size GetHitDeltaPosToCenter, . - GetHitDeltaPosToCenter
 
     .thumb
-; data_02118144[2]: from the first object's hitbox centre to the second's position (second has statusFlags 0x20).
+; hitDeltaFuncs[2]: from the first object's hitbox centre to the second's position (second has statusFlags 0x20).
     .global GetHitDeltaCenterToPos
     .type GetHitDeltaCenterToPos, @function
 GetHitDeltaCenterToPos:
@@ -1291,7 +1296,7 @@ GetHitDeltaCenterToPos:
     .size GetHitDeltaCenterToPos, . - GetHitDeltaCenterToPos
 
     .thumb
-; data_02118144[3]: between the two positions (both have statusFlags 0x20).
+; hitDeltaFuncs[3]: between the two positions (both have statusFlags 0x20).
     .global GetHitDeltaPosToPos
     .type GetHitDeltaPosToPos, @function
 GetHitDeltaPosToPos:
@@ -1444,7 +1449,7 @@ RemoveCheckSlot:
     push {lr} ; 020841fa push {lr}
     pop {pc} ; 020841fc pop {pc}
     lsl r0, r0, #0 ; 020841fe movs r0, r0
-; CheckPlayersOnFloor limited to players with statusFlags bit 7 (set with action 9 and the tiny hitbox data_02118b20);
+; CheckPlayersOnFloor limited to players with statusFlags bit 7 (set with action 9 and the tiny hitbox plMagnetGloveHitbox);
 ; set16_move for type >= 9. (Provisional name.)
     .global CheckSmallPlayersOnFloor
     .type CheckSmallPlayersOnFloor, @function
@@ -1662,3 +1667,47 @@ func_02084368:
     .byte 0x02 ; 0208436b
     .word data_0212ee90 ; 0208436c
     .word checkListHead ; 02084370
+
+    .data
+; Two cell maps per layer
+    .global layerCellMaps
+    .type layerCellMaps, @object
+layerCellMaps:
+    .word data_02158fa4, data_0215dfa4
+    .word data_02158fa4, data_0215dfa4
+    .word data_02163fa8, data_02168fa8
+    .word data_02158fa4, data_0215dfa4
+    .size layerCellMaps, . - layerCellMaps
+; Collision map per layer
+    .global layerCollisionMaps
+    .type layerCollisionMaps, @object
+layerCollisionMaps:
+    .word data_0215afa4
+    .word data_0215afa4
+    .word data_02165fa8
+    .word data_0215afa4
+    .size layerCollisionMaps, . - layerCollisionMaps
+; Two act tile maps per layer
+    .global layerActTileMaps
+    .type layerActTileMaps, @object
+layerActTileMaps:
+    .word data_0215bfa4, data_0215dfa4
+    .word data_0215bfa4, data_0215dfa4
+    .word data_02166fa8, data_02168fa8
+    .word data_0215bfa4, data_0215dfa4
+    .size layerActTileMaps, . - layerActTileMaps
+; Position difference of a hit (0x02084054)
+    .global hitDeltaFuncs
+    .type hitDeltaFuncs, @object
+hitDeltaFuncs:
+    .word .L_020840c4
+    .word GetHitDeltaPosToCenter
+    .word GetHitDeltaCenterToPos
+    .word GetHitDeltaPosToPos
+    .size hitDeltaFuncs, . - hitDeltaFuncs
+; Byte 0: offset of the field that func_02084272 tests
+    .global data_02118154
+    .type data_02118154, @object
+data_02118154:
+    .word 0x77
+    .size data_02118154, . - data_02118154

@@ -4,6 +4,10 @@
 ; mwasmarm encodes differently from the ROM are kept as .short/.word with the instruction in the comment.
 
     .text
+    .extern data_0212caf0
+    .extern data_0212cb60
+    .extern data_0212cbd0
+    .extern data_0212cc40
     .extern gba_L_02085654
     .extern gba_L_02089310
     .extern gba_L_02089320
@@ -99,91 +103,80 @@
     .extern sinTable256
     .extern data_020dc920
     .extern data_021166a4
-    .extern data_02117fc0
-    .extern data_02117fd0
-    .extern data_02117fd4
-    .extern data_02118068
-    .extern data_02118078
-    .extern data_02118088
+    .extern bgScreenCopyTable
+    .extern oamLongSides
+    .extern oamShortSides
+    .extern grassFxTable
+    .extern rippleFxTable
+    .extern drawListTable
     .extern data_02118098
-    .extern data_021180a8
-    .extern data_021180c0
-    .extern data_021180d0
-    .extern data_021180d4
-    .extern data_021180e4
-    .extern data_021180f4
-    .extern data_02118114
+    .extern projectilePassCells
+    .extern boomerangProbeOffsets
+    .extern boomerangHitSfx
+    .extern boomerangStepTable
+    .extern boomerangStartOffsets
+    .extern layerCellMaps
+    .extern layerCollisionMaps
     .extern data_02118154
-    .extern data_0211816c
+    .extern enemyHazardFuncs
     .extern data_021181a4
     .extern data_021181a8
-    .extern data_021181ac
-    .extern data_021181b0
-    .extern data_021181c4
-    .extern data_02118220
-    .extern data_02118224
-    .extern data_02118500
-    .extern data_02118530
-    .extern data_0211853c
-    .extern data_0211854c
-    .extern data_0211857c
+    .extern confusedShakeX
+    .extern initObjEntryFuncs
+    .extern wallMasksByDirection
+    .extern signSteps
+    .extern animTables
+    .extern gfxSetTable
+    .extern gfxSetRowOffsets
+    .extern gfxFrameTables
+    .extern entityDrawListTable
+    .extern projectileMoveCheckTable
     .extern data_021185d4
-    .extern data_021185e4
-    .extern data_021185f4
-    .extern data_02118604
-    .extern data_02118610
+    .extern hazardTileTypes
+    .extern playerEntityPtrs
+    .extern tileHazardFuncs
+    .extern directionToTable
     .extern plActionTable
     .extern data_021186a4
     .extern data_021186ac
-    .extern data_021187bc
-    .extern data_02118930
-    .extern data_02118aa4
-    .extern data_02118ab8
-    .extern data_02118ad0
-    .extern data_02118af0
-    .extern data_02118b04
-    .extern data_02118b10
-    .extern data_02118b28
-    .extern data_02118b30
-    .extern data_02118b40
-    .extern data_02118b84
-    .extern data_02118bc8
-    .extern data_02118bd0
-    .extern data_02118bd8
-    .extern data_02118be0
-    .extern data_02118bf0
-    .extern data_0211a0f0
-    .extern data_0211a108
+    .extern plItemMotionTable
+    .extern plCarryReach
+    .extern plCarryPlayerReach
+    .extern plPushPlayerReach
+    .extern plFacingWallTable
+    .extern plSlotBits
+    .extern playerWorkPtrs
+    .extern plFacingKeys
     .extern plFloorTypeTable
     .extern plFloorHandlerTable
-    .extern data_0211a2c4
-    .extern data_0211a2d4
-    .extern data_0211a2dc
-    .extern data_0211a33c
-    .extern data_0211a344
-    .extern data_0211a34c
-    .extern data_0211a370
-    .extern data_0211a3a0
-    .extern data_0211a3ce
+    .extern plKeyDirections
+    .extern plLedgeProbeOffsets
+    .extern plLedgeTileLists
+    .extern plFrontOffsets
+    .extern plBootsProbeOffsets
+    .extern plSlopeTiles
+    .extern plMoveCheckTable
+    .extern plKobitoMoveCheckTable
+    .extern hitCellState
     .extern data_0211a410
     .extern data_0211a418
-    .extern data_0211a420
-    .extern data_0211a458
-    .extern data_0211a45c
-    .extern data_0211a49c
+    .extern plUnsafeFloorTypes
+    .extern scrollMaxStep
+    .extern screenShakeOffsets
+    .extern bg3ScrollFuncs
     .extern set00_itemInfoTable
-    .extern data_0211a4fc
-    .extern data_0211a500
+    .extern set00_speeds
+    .extern set00_sfx
     .extern data_0211a51c
-    .extern data_0211a528
-    .extern data_0211a544
-    .extern data_0211a5f8
-    .extern data_0211a664
-    .extern data_0211a69c
-    .extern data_0211aa70
+    .extern set00_stepTable
+    .extern set00_typeFuncs
+    .extern set0f_typeFuncs
+    .extern set0f_sfx
+    .extern set0f_initFuncs
+    .extern plJumpStepTable
     .extern plLedgeJumpStepTable
     .extern plBonkStepTable
-    .extern data_0211aac0
+    .extern plBonkHitTable
     .extern objActionsFrozen
     .extern drawBufferIndex
     .extern data_0212c4e8
@@ -853,7 +846,7 @@ PlSlopeExit_Move:
     bl PlSetNormalAction ; 02086b62 bl PlSetNormalAction
 .L_02086b66:
     pop {pc} ; 02086b66 pop {pc}
-; Action 7: the boots dash up a steep slope (tiles of data_0211a34c), effect 2 and sound 0xe every 8 frames.
+; Action 7: the boots dash up a steep slope (tiles of plSlopeTiles), effect 2 and sound 0xe every 8 frames.
     .global PlSlopeDash
     .type PlSlopeDash, @function
 PlSlopeDash:
@@ -990,7 +983,7 @@ PlSlopeDash_Move:
     .word 0x0000019c ; 02086c74
     .word 0x00000100 ; 02086c78
     .word plSlopeDashBehindOffsets ; 02086c7c
-    .word data_0211a34c ; 02086c80
+    .word plSlopeTiles ; 02086c80
     .word 0x00003fff ; 02086c84
     .word 0x00008000 ; 02086c88
 
@@ -3990,6 +3983,7 @@ PlFloorDamage:
     .word 0x34000 ; 02088130
     .size PlFloorJumpLeft, . - PlFloorJumpLeft
     .word 0xfffffffe ; 02088134
+.L_02088138:
     .word 0x4651b500 ; 02088138
     .word 0x4312788a ; 0208813c
     .word 0x2370d014 ; 02088140
@@ -4068,6 +4062,7 @@ func_0208815a:
 .L_020881e0:
     pop {r0} ; 020881e0 pop {r0}
     pop {pc} ; 020881e2 pop {pc}
+.L_020881e4:
     push {lr} ; 020881e4 push {lr}
     mov r1, r10 ; 020881e6 mov r1, r10
     ldrb r2, [r1, #0x1b] ; 020881e8 ldrb r2, [r1, #0x1b]
@@ -4090,6 +4085,7 @@ func_0208815a:
     bhs .L_02088212 ; 0208820a bhs #0x2088212
     pop {pc} ; 0208820c pop {pc}
     lsl r0, r0, #0 ; 0208820e movs r0, r0
+.L_02088210:
     push {lr} ; 02088210 push {lr}
 .L_02088212:
     bl PlIsItemButtonHeld ; 02088212 bl PlIsItemButtonHeld
@@ -4123,6 +4119,7 @@ func_0208815a:
     pop {r0} ; 02088252 pop {r0}
     pop {pc} ; 02088254 pop {pc}
     lsl r0, r0, #0 ; 02088256 movs r0, r0
+.L_02088258:
     push {lr} ; 02088258 push {lr}
     ldr r2, [pc, #0x2ec] ; 0208825a ldr r2, [pc, #0x2ec]
     ldrh r2, [r2, #0x0] ; 0208825c ldrh r2, [r2, #0x0]
@@ -4162,6 +4159,7 @@ func_0208815a:
     bl PlEndItem ; 0208829c bl PlEndItem
     pop {pc} ; 020882a0 pop {pc}
     lsl r0, r0, #0 ; 020882a2 movs r0, r0
+.L_020882a4:
     push {lr} ; 020882a4 push {lr}
     mov r1, r10 ; 020882a6 mov r1, r10
     ldrb r2, [r1, #0x1b] ; 020882a8 ldrb r2, [r1, #0x1b]
@@ -4222,6 +4220,7 @@ func_0208815a:
     mov r2, #0xbf ; 02088318 movs r2, #0xbf
     bl gba_L_02085654 ; 0208831a bl #0x2085654
     pop {pc} ; 0208831e pop {pc}
+.L_02088320:
     push {lr} ; 02088320 push {lr}
     ldrb r2, [r1, #0x4] ; 02088322 ldrb r2, [r1, #0x4]
     orr r2, r2 ; 02088324 orrs r2, r2, r2
@@ -4284,6 +4283,7 @@ func_0208815a:
     strb r2, [r0, #0x4] ; 0208838e strb r2, [r0, #0x4]
     b .L_02088396 ; 02088390 b #0x2088396
     lsl r0, r0, #0 ; 02088392 movs r0, r0
+.L_02088394:
     push {lr} ; 02088394 push {lr}
 .L_02088396:
     mov r1, r10 ; 02088396 mov r1, r10
@@ -4294,6 +4294,7 @@ func_0208815a:
 .L_020883a0:
     pop {pc} ; 020883a0 pop {pc}
     lsl r0, r0, #0 ; 020883a2 movs r0, r0
+.L_020883a4:
     push {lr} ; 020883a4 push {lr}
     mov r1, r10 ; 020883a6 mov r1, r10
     ldrb r2, [r1, #0x1b] ; 020883a8 ldrb r2, [r1, #0x1b]
@@ -4322,18 +4323,21 @@ func_0208815a:
 .L_020883d4:
     pop {pc} ; 020883d4 pop {pc}
     lsl r0, r0, #0 ; 020883d6 movs r0, r0
+.L_020883d8:
     ldr r1, [pc, #0x188] ; 020883d8 ldr r1, [pc, #0x188]
     ldrb r2, [r0, #0x4] ; 020883da ldrb r2, [r0, #0x4]
     lsl r2, r2, #0x2 ; 020883dc lsls r2, r2, #0x2
     ldr r1, [r1, r2] ; 020883de ldr r1, [r1, r2]
     bx r1 ; 020883e0 bx r1
     lsl r0, r0, #0 ; 020883e2 movs r0, r0
+.L_020883e4:
     ldr r1, [pc, #0x180] ; 020883e4 ldr r1, [pc, #0x180]
     ldrb r2, [r0, #0x4] ; 020883e6 ldrb r2, [r0, #0x4]
     lsl r2, r2, #0x2 ; 020883e8 lsls r2, r2, #0x2
     ldr r1, [r1, r2] ; 020883ea ldr r1, [r1, r2]
     bx r1 ; 020883ec bx r1
     lsl r0, r0, #0 ; 020883ee movs r0, r0
+.L_020883f0:
     push {lr} ; 020883f0 push {lr}
     mov r1, r10 ; 020883f2 mov r1, r10
     ldrb r2, [r1, #0x4] ; 020883f4 ldrb r2, [r1, #0x4]
@@ -4398,12 +4402,14 @@ func_0208815a:
     bl PlEndItem ; 02088472 bl PlEndItem
 .L_02088476:
     pop {pc} ; 02088476 pop {pc}
+.L_02088478:
     ldr r1, [pc, #0xf0] ; 02088478 ldr r1, [pc, #0xf0]
     ldrb r2, [r0, #0x4] ; 0208847a ldrb r2, [r0, #0x4]
     lsl r2, r2, #0x2 ; 0208847c lsls r2, r2, #0x2
     ldr r1, [r1, r2] ; 0208847e ldr r1, [r1, r2]
     bx r1 ; 02088480 bx r1
     lsl r0, r0, #0 ; 02088482 movs r0, r0
+.L_02088484:
     push {lr} ; 02088484 push {lr}
     mov r1, r10 ; 02088486 mov r1, r10
     ldrb r2, [r1, #0x4] ; 02088488 ldrb r2, [r1, #0x4]
@@ -4423,6 +4429,7 @@ func_0208815a:
     bl PlItemInit ; 020884a8 bl PlItemInit
     pop {pc} ; 020884ac pop {pc}
     lsl r0, r0, #0 ; 020884ae movs r0, r0
+.L_020884b0:
     push {lr} ; 020884b0 push {lr}
     mov r1, r10 ; 020884b2 mov r1, r10
     ldrb r2, [r1, #0x1] ; 020884b4 ldrb r2, [r1, #0x1]
@@ -4454,6 +4461,7 @@ func_0208815a:
     bl PlEndItem ; 020884e8 bl PlEndItem
     pop {pc} ; 020884ec pop {pc}
     lsl r0, r0, #0 ; 020884ee movs r0, r0
+.L_020884f0:
     push {lr} ; 020884f0 push {lr}
     mov r1, r10 ; 020884f2 mov r1, r10
     bl PlIsItemButtonHeld ; 020884f4 bl PlIsItemButtonHeld
@@ -4478,12 +4486,13 @@ func_0208815a:
     mov r2, #0x3 ; 0208851e movs r2, #0x3
     strb r2, [r0, #0x4] ; 02088520 strb r2, [r0, #0x4]
     pop {pc} ; 02088522 pop {pc}
+.L_02088524:
     push {lr} ; 02088524 push {lr}
     bl gba_L_02089320 ; 02088526 bl #0x2089320
     bl PlEndItem ; 0208852a bl PlEndItem
     pop {pc} ; 0208852e pop {pc}
 ; Runs the routine of one active item slot: r0 = slot record (0x1c bytes), r1 = slot index (to r9), table
-; 0x02118a28[slot[1] = item id]; only caller is the slot loop of PlUpdateItems.
+; plItemFuncs[slot[1] = item id]; only caller is the slot loop of PlUpdateItems.
     .global PlItemDispatch
     .type PlItemDispatch, @function
 PlItemDispatch:
@@ -4540,6 +4549,7 @@ func_0208857c:
 .L_02088582:
     .byte 0xe3 ; 02088582
     .byte 0xe0 ; 02088583
+.L_02088584:
     .word 0x4651b500 ; 02088584
     .word 0x4312788a ; 02088588
     .word 0x684ad10e ; 0208858c
@@ -4580,6 +4590,7 @@ func_020885bc:
     .size func_020885bc, . - func_020885bc
     .byte 0x00 ; 020885be
     .byte 0x00 ; 020885bf
+.L_020885c0:
     .word 0x4651b500 ; 020885c0
     .word 0x4312790a ; 020885c4
     .word 0x7c8ad105 ; 020885c8
@@ -4736,7 +4747,7 @@ func_0208867e:
     bl EnqueueSFXKeepEntity ; 020886f6 bl EnqueueSFXKeepEntity
 .L_020886fa:
     pop {pc} ; 020886fa pop {pc}
-; 1 when inputDirection == direction == animationState*4 and the act tile ahead (offsets data_02118ad0) is
+; 1 when inputDirection == direction == animationState*4 and the act tile ahead (offsets plPushProbeOffsets) is
 ; 0x3a/0x3d/0x4009, the block/device cases of FrontCheck; used before and during gripping.
     .global PlIsPushingBlock
     .type PlIsPushingBlock, @function
@@ -4796,8 +4807,9 @@ PlIsPushingBlock:
 .L_02088764:
     .word 0x278 ; 02088764
     .size func_0208867e, . - func_0208867e
-    .word data_02118ad0 ; 02088768
+    .word plPushProbeOffsets ; 02088768
     .word 0x00004009 ; 0208876c
+.L_02088770:
     .word 0xf7ffb500 ; 02088770
     .word 0x4651feff ; 02088774
     .word 0x223d6a89 ; 02088778
@@ -4942,6 +4954,7 @@ PlStartLift:
     strb r1, [r0, r2] ; 020888d0 strb r1, [r0, r2]
 .L_020888d2:
     pop {pc} ; 020888d2 pop {pc}
+.L_020888d4:
     push {lr} ; 020888d4 push {lr}
     bl .L_02088574 ; 020888d6 bl #0x2088574
     bl PlItemAnimate ; 020888da bl PlItemAnimate
@@ -4971,6 +4984,7 @@ PlStartLift:
     bl PlClearSlotMoveLock ; 0208890c bl PlClearSlotMoveLock
     pop {pc} ; 02088910 pop {pc}
     lsl r0, r0, #0 ; 02088912 movs r0, r0
+.L_02088914:
     push {lr} ; 02088914 push {lr}
     bl .L_02088574 ; 02088916 bl #0x2088574
     mov r1, r10 ; 0208891a mov r1, r10
@@ -5031,6 +5045,7 @@ PlStartLift:
     bl PlSetSlotFacingLock ; 0208898a bl PlSetSlotFacingLock
 .L_0208898e:
     pop {pc} ; 0208898e pop {pc}
+.L_02088990:
     push {lr} ; 02088990 push {lr}
     bl .L_02088574 ; 02088992 bl #0x2088574
     mov r2, #0xe ; 02088996 movs r2, #0xe
@@ -5043,18 +5058,21 @@ PlStartLift:
     bl .L_02088580 ; 020889a4 bl #0x2088580
     pop {pc} ; 020889a8 pop {pc}
     lsl r0, r0, #0 ; 020889aa movs r0, r0
+.L_020889ac:
     ldr r1, [pc, #0xf8] ; 020889ac ldr r1, [pc, #0xf8]
     ldrb r2, [r0, #0x4] ; 020889ae ldrb r2, [r0, #0x4]
     lsl r2, r2, #0x2 ; 020889b0 lsls r2, r2, #0x2
     ldr r1, [r1, r2] ; 020889b2 ldr r1, [r1, r2]
     bx r1 ; 020889b4 bx r1
     lsl r0, r0, #0 ; 020889b6 movs r0, r0
+.L_020889b8:
     ldr r1, [pc, #0xf0] ; 020889b8 ldr r1, [pc, #0xf0]
     ldrb r2, [r0, #0x4] ; 020889ba ldrb r2, [r0, #0x4]
     lsl r2, r2, #0x2 ; 020889bc lsls r2, r2, #0x2
     ldr r1, [r1, r2] ; 020889be ldr r1, [r1, r2]
     bx r1 ; 020889c0 bx r1
     lsl r0, r0, #0 ; 020889c2 movs r0, r0
+.L_020889c4:
     push {lr} ; 020889c4 push {lr}
     mov r1, r10 ; 020889c6 mov r1, r10
     ldrb r2, [r0, #0x4] ; 020889c8 ldrb r2, [r0, #0x4]
@@ -5178,7 +5196,7 @@ PlStartLift:
     .word 0x00000078 ; 02088ac0
 
     .thumb
-; data_02118af0[0], item 7: reuses/creates item object 7 (Entity_RunAction = magneInit/magneMove), starts the item,
+; plMagnetGloveStepTable[0], item 7: reuses/creates item object 7 (Entity_RunAction = magneInit/magneMove), starts the item,
 ; sets magnetFlags bit 0.
     .global PlMagnetGlove_Init
     .type PlMagnetGlove_Init, @function
@@ -5208,7 +5226,7 @@ PlMagnetGlove_Init:
     .size PlMagnetGlove_Init, . - PlMagnetGlove_Init
 
     .thumb
-; data_02118af0[1], item 7: while the button is held searches for tile 0x10f ahead, sets magnetFlags 0x40 (being
+; plMagnetGloveStepTable[1], item 7: while the button is held searches for tile 0x10f ahead, sets magnetFlags 0x40 (being
 ; pulled) and pulls/pushes other players by the polarity bit.
     .global PlMagnetGlove_Main
     .type PlMagnetGlove_Main, @function
@@ -5355,12 +5373,14 @@ PlMagnetGlove_Main:
 .L_02088c08:
     pop {r0, r4} ; 02088c08 pop {r0, r4}
     pop {pc} ; 02088c0a pop {pc}
+.L_02088c0c:
     ldr r1, [pc, #0x26c] ; 02088c0c ldr r1, [pc, #0x26c]
     ldrb r2, [r0, #0x4] ; 02088c0e ldrb r2, [r0, #0x4]
     lsl r2, r2, #0x2 ; 02088c10 lsls r2, r2, #0x2
     ldr r1, [r1, r2] ; 02088c12 ldr r1, [r1, r2]
     bx r1 ; 02088c14 bx r1
     lsl r0, r0, #0 ; 02088c16 movs r0, r0
+.L_02088c18:
     push {lr} ; 02088c18 push {lr}
     ldrb r1, [r0, #0x7] ; 02088c1a ldrb r1, [r0, #0x7]
     sub r1, #0x1 ; 02088c1c subs r1, r1, #0x1
@@ -5392,6 +5412,7 @@ PlMagnetGlove_Main:
     ldr r1, [r1, r2] ; 02088c4e ldr r1, [r1, r2]
     bx r1 ; 02088c50 bx r1
     lsl r0, r0, #0 ; 02088c52 movs r0, r0
+.L_02088c54:
     mov r1, r10 ; 02088c54 mov r1, r10
     ldrb r2, [r1, #0x4] ; 02088c56 ldrb r2, [r1, #0x4]
     orr r2, r2 ; 02088c58 orrs r2, r2, r2
@@ -5443,6 +5464,7 @@ PlMagnetGlove_Main:
     bl PlEndItem ; 02088cbc bl PlEndItem
     pop {pc} ; 02088cc0 pop {pc}
     lsl r0, r0, #0 ; 02088cc2 movs r0, r0
+.L_02088cc4:
     bl PlIsItemButtonHeld ; 02088cc4 bl PlIsItemButtonHeld
     beq .L_02088cb4 ; 02088cc8 beq #0x2088cb4
     mov r1, r10 ; 02088cca mov r1, r10
@@ -5543,12 +5565,14 @@ PlMagnetGlove_Main:
     mov r3, #0xff ; 02088d7e movs r3, #0xff
     strb r3, [r1, #0xd] ; 02088d80 strb r3, [r1, #0xd]
     b .L_02088cb4 ; 02088d82 b #0x2088cb4
+.L_02088d84:
     ldr r1, [pc, #0x118] ; 02088d84 ldr r1, [pc, #0x118]
     ldrb r2, [r0, #0x4] ; 02088d86 ldrb r2, [r0, #0x4]
     lsl r2, r2, #0x2 ; 02088d88 lsls r2, r2, #0x2
     ldr r1, [r1, r2] ; 02088d8a ldr r1, [r1, r2]
     bx r1 ; 02088d8c bx r1
     lsl r0, r0, #0 ; 02088d8e movs r0, r0
+.L_02088d90:
     push {lr} ; 02088d90 push {lr}
     mov r1, r10 ; 02088d92 mov r1, r10
     mov r2, #0x81 ; 02088d94 movs r2, #0x81
@@ -5565,6 +5589,7 @@ PlMagnetGlove_Main:
     bl EnqueueSFXKeepEntity ; 02088db0 bl EnqueueSFXKeepEntity
     pop {pc} ; 02088db4 pop {pc}
     lsl r0, r0, #0 ; 02088db6 movs r0, r0
+.L_02088db8:
     push {lr} ; 02088db8 push {lr}
     bl PlIsItemButtonHeld ; 02088dba bl PlIsItemButtonHeld
     beq .L_02088df6 ; 02088dbe beq #0x2088df6
@@ -5583,6 +5608,7 @@ PlMagnetGlove_Main:
 .L_02088ddc:
     pop {pc} ; 02088ddc pop {pc}
     lsl r0, r0, #0 ; 02088dde movs r0, r0
+.L_02088de0:
     push {lr} ; 02088de0 push {lr}
     mov r1, r10 ; 02088de2 mov r1, r10
     mov r3, #0x1 ; 02088de4 movs r3, #0x1
@@ -5599,6 +5625,7 @@ PlMagnetGlove_Main:
     bl PlEndItem ; 02088dfc bl PlEndItem
     pop {pc} ; 02088e00 pop {pc}
     lsl r0, r0, #0 ; 02088e02 movs r0, r0
+.L_02088e04:
     push {lr} ; 02088e04 push {lr}
     mov r1, r10 ; 02088e06 mov r1, r10
     ldrb r2, [r1, #0x12] ; 02088e08 ldrb r2, [r1, #0x12]
@@ -5652,14 +5679,14 @@ PlMagnetGlove_Main:
 .L_02088e6c:
     .word 0x10f ; 02088e6c
 .L_02088e70:
-    .word data_02118114 ; 02088e70
+    .word layerCollisionMaps ; 02088e70
 .L_02088e74:
     .word 0x400 ; 02088e74
 .L_02088e78:
-    .word data_02118b10 ; 02088e78
+    .word plMagnetPlayerReach ; 02088e78
     .size PlMagnetGlove_Main, . - PlMagnetGlove_Main
-    .word data_02118af0 ; 02088e7c
-    .word data_02118b04 ; 02088e80
+    .word plMagnetGloveStepTable ; 02088e7c
+    .word plMagnetGloveMainTable ; 02088e80
     .word 0x00001000 ; 02088e84
     .word 0x0000019c ; 02088e88
     .word 0x00000280 ; 02088e8c
@@ -5680,12 +5707,14 @@ func_02088e90:
     lsl r1, r2, #0x8 ; 02088ea2 lsls r1, r2, #0x8
     ldrh r0, [r4, #0x18] ; 02088ea4 ldrh r0, [r4, #0x18]
     lsl r1, r2, #0x8 ; 02088ea6 lsls r1, r2, #0x8
+.L_02088ea8:
     ldr r1, .L_02088ef8 ; 02088ea8 ldr r1, .L_02088ef8
     ldrb r2, [r0, #0x4] ; 02088eaa ldrb r2, [r0, #0x4]
     lsl r2, r2, #0x2 ; 02088eac lsls r2, r2, #0x2
     ldr r1, [r1, r2] ; 02088eae ldr r1, [r1, r2]
     bx r1 ; 02088eb0 bx r1
     lsl r0, r0, #0 ; 02088eb2 movs r0, r0
+.L_02088eb4:
     push {lr} ; 02088eb4 push {lr}
     mov r1, r10 ; 02088eb6 mov r1, r10
     mov r2, #0x3d ; 02088eb8 movs r2, #0x3d
@@ -5701,6 +5730,7 @@ func_02088e90:
     bl gba_L_02089320 ; 02088ecc bl #0x2089320
     pop {pc} ; 02088ed0 pop {pc}
     lsl r0, r0, #0 ; 02088ed2 movs r0, r0
+.L_02088ed4:
     push {lr} ; 02088ed4 push {lr}
     mov r1, r10 ; 02088ed6 mov r1, r10
     mov r2, #0x3d ; 02088ed8 movs r2, #0x3d
@@ -5738,8 +5768,9 @@ func_02088f0e:
     ldr r1, [r1, r4] ; 02088f10 ldr r1, [r1, r4]
     bx r1 ; 02088f12 bx r1
 .L_02088f14:
-    .word data_02118b40 ; 02088f14
+    .word plItemSlotFuncs ; 02088f14
     .size func_02088f0e, . - func_02088f0e
+.L_02088f18:
     .word 0x46892103 ; 02088f18
     .word 0x794c4651 ; 02088f1c
     .word 0xd15f4324 ; 02088f20
@@ -5747,6 +5778,7 @@ func_02088f0e:
     .word 0x00a44954 ; 02088f28
     .word 0x7a4c5909 ; 02088f2c
     .word 0xd1584324 ; 02088f30
+.L_02088f34:
     .word 0x46892102 ; 02088f34
     .word 0x794c4651 ; 02088f38
     .word 0xd1514324 ; 02088f3c
@@ -5760,7 +5792,7 @@ func_02088f0e:
     .word 0x0000d042 ; 02088f5c
 
     .thumb
-; data_02118b40[1] (slot choice by item priority class): returns in r1 slot 1 of data_02118b30[type] if free (byte 9
+; plItemSlotFuncs[1] (slot choice by item priority class): returns in r1 slot 1 of playerItemSlots[type] if free (byte 9
 ; == 0), else slot 2; Z set when free.
     .global PlFindItemSlot12
     .type PlFindItemSlot12, @function
@@ -5783,6 +5815,7 @@ PlFindItemSlot12:
     ldrb r4, [r1, #0x9] ; 02088f7e ldrb r4, [r1, #0x9]
     orr r4, r4 ; 02088f80 orrs r4, r4, r4
     b .L_02088fe6 ; 02088f82 b .L_02088fe6
+.L_02088f84:
     mov r1, r10 ; 02088f84 mov r1, r10
     ldrb r4, [r1, #0x5] ; 02088f86 ldrb r4, [r1, #0x5]
     orr r4, r4 ; 02088f88 orrs r4, r4, r4
@@ -5818,6 +5851,7 @@ PlFindItemSlot12:
     strb r4, [r1, #0x1b] ; 02088fc6 strb r4, [r1, #0x1b]
     pop {r0, r2, r3} ; 02088fc8 pop {r0, r2, r3}
     pop {pc} ; 02088fca pop {pc}
+.L_02088fcc:
     mov r4, #0x0 ; 02088fcc movs r4, #0x0
     mov r9, r4 ; 02088fce mov r9, r4
     mov r1, r10 ; 02088fd0 mov r1, r10
@@ -5884,7 +5918,7 @@ PlTryStartItem:
     eor r2, r2 ; 0208902c eors r2, r2, r2
     pop {r4, pc} ; 0208902e pop {r4, pc}
 ; Same for the item of PlayerData byte r2 (0x1c = heldItem) on button r3 (Y); priority and pressed/held choice from
-; the per-item table 0x02118b58.
+; plItemTriggers.
     .global PlTryStartHeldItem
     .type PlTryStartHeldItem, @function
 PlTryStartHeldItem:
@@ -5929,7 +5963,7 @@ PlTryStartHeldItem:
     pop {r0, r4} ; 02089078 pop {r0, r4}
     pop {pc} ; 0208907a pop {pc}
 .L_0208907c:
-    .word data_02118b30 ; 0208907c
+    .word playerItemSlots ; 0208907c
     .size PlFindItemSlot12, . - PlFindItemSlot12
     .word 0x00000800 ; 02089080
 
@@ -6083,7 +6117,7 @@ PlUpdateItems:
 .L_02089194:
     .word 0x2 ; 02089194
 .L_02089198:
-    .word data_02118b30 ; 02089198
+    .word playerItemSlots ; 02089198
     .size func_02089084, . - func_02089084
 
     .data
@@ -6222,3 +6256,377 @@ plPullBlockStepTable:
     .word PlPushBlock_Walk
     .word PlPushBlock_End
     .size plPullBlockStepTable, . - plPullBlockStepTable
+; Cell kind, index into hitCellTable; ends with 0
+    .global hitCellKinds
+    .type hitCellKinds, @object
+hitCellKinds:
+    .short 213, 0
+    .short 214, 1
+    .short 219, 0
+    .short 220, 1
+    .short 269, 8
+    .short 218, 2
+    .short 217, 3
+    .short 215, 4
+    .short 216, 5
+    .short 221, 6
+    .short 222, 7
+    .short 228, 6
+    .short 229, 7
+    .short 223, 21
+    .short 224, 22
+    .short 225, 23
+    .short 226, 24
+    .short 33, 9
+    .short 34, 10
+    .short 35, 11
+    .short 37, 13
+    .short 38, 14
+    .short 39, 15
+    .short 16386, 12
+    .short 312, 16
+    .short 313, 17
+    .short 186, 18
+    .short 177, 18
+    .short 178, 18
+    .short 179, 18
+    .short 180, 18
+    .short 181, 18
+    .short 182, 18
+    .short 183, 18
+    .short 184, 18
+    .short 185, 18
+    .short 200, 19
+    .short 191, 19
+    .short 192, 19
+    .short 193, 19
+    .short 194, 19
+    .short 195, 19
+    .short 196, 19
+    .short 197, 19
+    .short 198, 19
+    .short 199, 19
+    .short 187, 20
+    .short 188, 20
+    .short 160, 25
+    .short 145, 25
+    .short 146, 25
+    .short 147, 25
+    .short 148, 25
+    .short 149, 25
+    .short 150, 25
+    .short 151, 25
+    .short 152, 25
+    .short 153, 25
+    .short 154, 25
+    .short 155, 25
+    .short 156, 25
+    .short 157, 25
+    .short 158, 25
+    .short 159, 25
+    .short 176, 26
+    .short 161, 26
+    .short 162, 26
+    .short 163, 26
+    .short 164, 26
+    .short 165, 26
+    .short 166, 26
+    .short 167, 26
+    .short 168, 26
+    .short 169, 26
+    .short 170, 26
+    .short 171, 26
+    .short 172, 26
+    .short 173, 26
+    .short 174, 26
+    .short 175, 26
+    .short 16403, 27
+    .short 16404, 27
+    .short 16405, 27
+    .short 230, 28
+    .short 231, 29
+    .short 232, 28
+    .short 233, 29
+    .short 6153, 28
+    .short 6465, 29
+    .short 6154, 28
+    .short 12, 30
+    .short 1312, 30
+    .short 0, 0
+    .size hitCellKinds, . - hitCellKinds
+; HitCell: mask of the hit kinds that work, effect type and subtype (type bit 0x80: no effect), two settings, new cell
+    .global hitCellTable
+    .type hitCellTable, @object
+hitCellTable:
+    .short 0x92df
+    .byte 15, 3, 0, 0
+    .short 0x002e
+    .short 0x92df
+    .byte 15, 3, 0, 0
+    .short 0x0057
+    .short 0x92df
+    .byte 15, 3, 0, 0
+    .short 0x014a
+    .short 0x92df
+    .byte 15, 3, 0, 0
+    .short 0x0148
+    .short 0x92df
+    .byte 15, 3, 0, 0
+    .short 0x0158
+    .short 0x92df
+    .byte 15, 3, 0, 0
+    .short 0x0158
+    .short 0x82c0
+    .byte 15, 4, 0, 1
+    .short 0x002f
+    .short 0x82c0
+    .byte 15, 4, 0, 1
+    .short 0x0058
+    .short 0x8020
+    .byte 42, 1, 0, 0
+    .short 0x010e
+    .short 0x8187
+    .byte 0, 1, 0, 0
+    .short 0x004f
+    .short 0x8187
+    .byte 0, 2, 0, 0
+    .short 0x004f
+    .short 0x8187
+    .byte 0, 3, 0, 0
+    .short 0x004f
+    .short 0x939f
+    .byte 255, 0, 0, 0
+    .short 0x4007
+    .short 0x8187
+    .byte 0, 1, 0, 0
+    .short 0x0078
+    .short 0x0187
+    .byte 0, 2, 0, 0
+    .short 0x0078
+    .short 0x8187
+    .byte 0, 3, 0, 0
+    .short 0x0078
+    .short 0x8008
+    .byte 15, 15, 0, 0
+    .short 0x002f
+    .short 0x8008
+    .byte 15, 15, 0, 0
+    .short 0x0058
+    .short 0x829f
+    .byte 15, 19, 0, 0
+    .short 0x0030
+    .short 0x829f
+    .byte 15, 19, 0, 0
+    .short 0x0059
+    .short 0x829f
+    .byte 15, 19, 0, 0
+    .short 0x0158
+    .short 0x82c0
+    .byte 15, 4, 0, 1
+    .short 0x0158
+    .short 0x82c0
+    .byte 15, 4, 0, 1
+    .short 0x0158
+    .short 0x82c0
+    .byte 15, 4, 0, 1
+    .short 0x0148
+    .short 0x82c0
+    .byte 15, 4, 0, 1
+    .short 0x014a
+    .short 0x800b
+    .byte 15, 23, 0, 0
+    .short 0x0030
+    .short 0x800b
+    .byte 15, 23, 0, 0
+    .short 0x0059
+    .short 0x8400
+    .byte 255, 0, 0, 0
+    .short 0x4018
+    .short 0x880b
+    .byte 15, 22, 0, 0
+    .short 0x002f
+    .short 0x880b
+    .byte 15, 22, 0, 0
+    .short 0x0058
+    .short 0x8000
+    .byte 255, 0, 0, 0
+    .short 0x015a
+    .size hitCellTable, . - hitCellTable
+; PlItemDispatch, by item id
+    .global plItemFuncs
+    .type plItemFuncs, @object
+plItemFuncs:
+    .word .L_02088524
+    .word .L_020883d8
+    .word .L_020883e4
+    .word .L_02088478
+    .word .L_020889ac
+    .word .L_020889b8
+    .word .L_020889c4
+    .word .L_02088c0c
+    .word .L_02088c18
+    .word .L_02088d84
+    .word .L_02088e04
+    .word .L_02088524
+    .word .L_02088524
+    .word .L_02088524
+    .word .L_02088524
+    .word .L_02088524
+    .word .L_02088ea8
+    .size plItemFuncs, . - plItemFuncs
+; Steps of item 1
+    .global data_02118a6c
+    .type data_02118a6c, @object
+data_02118a6c:
+    .word .L_02088138
+    .word .L_020881e4
+    .word .L_02088258
+    .word .L_020882a4
+    .word .L_02088320
+    .word .L_02088210
+    .word .L_02088394
+    .word .L_020883a4
+    .size data_02118a6c, . - data_02118a6c
+; Steps of item 2
+    .global data_02118a8c
+    .type data_02118a8c, @object
+data_02118a8c:
+    .word .L_020883f0
+    .word .L_0208845c
+    .size data_02118a8c, . - data_02118a8c
+; Steps of item 3
+    .global data_02118a94
+    .type data_02118a94, @object
+data_02118a94:
+    .word .L_02088484
+    .word .L_020884b0
+    .word .L_020884f0
+    .word .L_0208845c
+    .size data_02118a94, . - data_02118a94
+    .global data_02118aa4
+    .type data_02118aa4, @object
+data_02118aa4:
+    .word .L_02088584
+    .word .L_0208845c
+    .word .L_020888d4
+    .word .L_02088914
+    .word .L_02088990
+    .size data_02118aa4, . - data_02118aa4
+    .global data_02118ab8
+    .type data_02118ab8, @object
+data_02118ab8:
+    .word .L_020885c0
+    .word .L_02088770
+    .word .L_020888d4
+    .word .L_02088914
+    .word .L_02088990
+    .size data_02118ab8, . - data_02118ab8
+; D-pad key that points away from the facing side
+    .global plAwayKeys
+    .type plAwayKeys, @object
+plAwayKeys:
+    .byte 0x80, 0x20, 0x40, 0x10
+    .size plAwayKeys, . - plAwayKeys
+; x, y by animationState / 2
+    .global plPushProbeOffsets
+    .type plPushProbeOffsets, @object
+plPushProbeOffsets:
+    .word 0, -12
+    .word 12, 0
+    .word 0, 12
+    .word -12, 0
+    .size plPushProbeOffsets, . - plPushProbeOffsets
+    .global plMagnetGloveStepTable
+    .type plMagnetGloveStepTable, @object
+plMagnetGloveStepTable:
+    .word PlMagnetGlove_Init
+    .word PlMagnetGlove_Main
+    .word .L_02088d90
+    .word .L_02088db8
+    .word .L_02088de0
+    .size plMagnetGloveStepTable, . - plMagnetGloveStepTable
+    .global plMagnetGloveMainTable
+    .type plMagnetGloveMainTable, @object
+plMagnetGloveMainTable:
+    .word .L_02088c54
+    .word .L_02088c78
+    .word .L_02088cc4
+    .size plMagnetGloveMainTable, . - plMagnetGloveMainTable
+; Hitbox half sizes by facing
+    .global plMagnetPlayerReach
+    .type plMagnetPlayerReach, @object
+plMagnetPlayerReach:
+    .byte 0x10, 0xff
+    .byte 0xff, 0x10
+    .byte 0x10, 0xff
+    .byte 0xff, 0x10
+    .size plMagnetPlayerReach, . - plMagnetPlayerReach
+; D-pad keys to either side, by facing
+    .global plSideKeys
+    .type plSideKeys, @object
+plSideKeys:
+    .byte 0x10, 0x20
+    .byte 0x80, 0x40
+    .byte 0x20, 0x10
+    .byte 0x40, 0x80
+    .size plSideKeys, . - plSideKeys
+    .global plMagnetGloveHitbox
+    .type plMagnetGloveHitbox, @object
+plMagnetGloveHitbox:
+    .byte 0x00, 0x02, 0x03, 0x02, 0x02, 0x03, 0x03, 0x03
+    .size plMagnetGloveHitbox, . - plMagnetGloveHitbox
+    .global data_02118b28
+    .type data_02118b28, @object
+data_02118b28:
+    .word .L_02088eb4
+    .word .L_02088ed4
+    .size data_02118b28, . - data_02118b28
+; Item slots of each player
+    .global playerItemSlots
+    .type playerItemSlots, @object
+playerItemSlots:
+    .word data_0212caf0
+    .word data_0212cb60
+    .word data_0212cbd0
+    .word data_0212cc40
+    .size playerItemSlots, . - playerItemSlots
+; Slot choice by the low four bits of the item priority
+    .global plItemSlotFuncs
+    .type plItemSlotFuncs, @object
+plItemSlotFuncs:
+    .word .L_02088fe4
+    .word PlFindItemSlot12
+    .word .L_02088f34
+    .word .L_02088f84
+    .word .L_02088f18
+    .word .L_02088fcc
+    .size plItemSlotFuncs, . - plItemSlotFuncs
+; By item id: priority, offset into plItemKeyWords
+    .global plItemTriggers
+    .type plItemTriggers, @object
+plItemTriggers:
+    .byte 0x02, 0x04
+    .byte 0x53, 0x04
+    .byte 0x62, 0x04
+    .byte 0x22, 0x04
+    .byte 0x24, 0x04
+    .byte 0x13, 0x00
+    .byte 0x01, 0x04
+    .byte 0x43, 0x04
+    .byte 0x01, 0x04
+    .byte 0x03, 0x00
+    .byte 0x01, 0x04
+    .byte 0x01, 0x00
+    .byte 0x01, 0x00
+    .byte 0x01, 0x04
+    .byte 0x01, 0x00
+    .byte 0x01, 0x04
+    .byte 0x02, 0x04
+    .byte 0x00, 0x00
+    .size plItemTriggers, . - plItemTriggers
+    .global plItemKeyWords
+    .type plItemKeyWords, @object
+plItemKeyWords:
+    .word keysHeld
+    .word keysPressed
+    .size plItemKeyWords, . - plItemKeyWords

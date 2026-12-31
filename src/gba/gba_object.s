@@ -4,6 +4,170 @@
 ; mwasmarm encodes differently from the ROM are kept as .short/.word with the instruction in the comment.
 
     .text
+    .extern PlAutoWalk
+    .extern PlBonk
+    .extern PlCarried
+    .extern PlDead
+    .extern PlDrown
+    .extern PlFrozen
+    .extern PlGetItem
+    .extern PlHole
+    .extern PlInit
+    .extern PlKobito
+    .extern PlLedgeJump
+    .extern PlLiftBlock
+    .extern PlMotion
+    .extern PlPullBlock
+    .extern PlPushBlock
+    .extern PlRideBoat
+    .extern PlSink
+    .extern PlSlopeDash
+    .extern PlSlopeExit
+    .extern PlWarpOut
+    .extern data_020cfd2c
+    .extern data_020cfd4c
+    .extern data_020cfdcc
+    .extern data_020cff14
+    .extern data_020d0050
+    .extern data_020d0280
+    .extern data_020d02f0
+    .extern data_020d0468
+    .extern data_020d0604
+    .extern data_020d077c
+    .extern data_020d0860
+    .extern data_020d08c0
+    .extern data_020d09e4
+    .extern data_020d0e04
+    .extern data_020d1124
+    .extern data_020d13f8
+    .extern data_020d1600
+    .extern data_020d18a0
+    .extern data_020d1974
+    .extern data_020d1b44
+    .extern data_020d1bc4
+    .extern data_020d1ca4
+    .extern data_020d1d70
+    .extern data_020d1e94
+    .extern data_020d1f98
+    .extern data_020d2074
+    .extern data_020d21f8
+    .extern data_020d22c0
+    .extern data_020d2440
+    .extern data_020d2540
+    .extern data_020d2744
+    .extern data_020d2894
+    .extern data_020d2a60
+    .extern data_020d2b78
+    .extern data_020d2c98
+    .extern data_020d2d80
+    .extern data_020d2dec
+    .extern data_020d30cc
+    .extern data_020d314c
+    .extern data_020d3214
+    .extern data_020d33fc
+    .extern data_020d34c0
+    .extern data_020d35c4
+    .extern data_020d3664
+    .extern data_020d878c
+    .extern data_020d8790
+    .extern data_020d8870
+    .extern data_020d8914
+    .extern data_020d89b0
+    .extern data_020d8a10
+    .extern data_020d8a3c
+    .extern data_020d8be0
+    .extern data_020d8c00
+    .extern data_020d8c5c
+    .extern data_020d8c74
+    .extern data_020d8cf8
+    .extern data_020d8d58
+    .extern data_020d8d68
+    .extern data_020d8ed8
+    .extern data_020d904c
+    .extern data_020d9074
+    .extern data_020d9140
+    .extern data_020d9148
+    .extern data_020d92b8
+    .extern data_020d9fb8
+    .extern data_020da088
+    .extern data_020da0f0
+    .extern data_020da100
+    .extern data_020da15c
+    .extern data_020da298
+    .extern data_020da3fc
+    .extern data_020da640
+    .extern data_020da644
+    .extern data_020da648
+    .extern data_020da740
+    .extern data_020da824
+    .extern data_020da838
+    .extern data_020da8cc
+    .extern data_020da950
+    .extern data_020da9ec
+    .extern data_020da9fc
+    .extern data_020daa00
+    .extern data_020daa08
+    .extern data_020daac0
+    .extern data_020dab30
+    .extern data_020dab40
+    .extern data_020dab44
+    .extern data_020daca8
+    .extern data_020dace8
+    .extern data_020dadcc
+    .extern data_020db008
+    .extern data_020db0b4
+    .extern data_020db51c
+    .extern data_020db530
+    .extern data_020db550
+    .extern data_020db7fc
+    .extern data_020db8a8
+    .extern data_020dbb80
+    .extern data_020dbb84
+    .extern data_020dbb88
+    .extern data_020dbb8c
+    .extern data_020dbb90
+    .extern data_020dbb94
+    .extern data_020dbb98
+    .extern data_020dbb9c
+    .extern data_020dbba0
+    .extern data_020dbba4
+    .extern data_020dbba8
+    .extern data_020dbdd0
+    .extern data_020dbde0
+    .extern data_020dbf70
+    .extern data_020dbfec
+    .extern data_020dc0b8
+    .extern data_020dc0c4
+    .extern data_020dc9d8
+    .extern data_020dc9e8
+    .extern data_020dcaac
+    .extern data_020dcb70
+    .extern data_020dcc6c
+    .extern data_020dcc7c
+    .extern data_020dcd9c
+    .extern data_020dcdbc
+    .extern data_020dcddc
+    .extern data_020dceb8
+    .extern data_020dcf3c
+    .extern data_020dcf88
+    .extern data_020dd020
+    .extern data_021147a4
+    .extern data_02114a68
+    .extern data_02114e60
+    .extern data_02115490
+    .extern data_02115498
+    .extern data_021158a8
+    .extern data_0211596c
+    .extern data_02115aa4
+    .extern data_021166ac
+    .extern data_0212cf6c
+    .extern data_0212d000
+    .extern data_0212d094
+    .extern plAnimTable
+    .extern set00_animTable
+    .extern set0f_animTable
+    .global gba_L_02085bc4
+    .global gba_L_02085bc8
     .extern gba_L_02084570
     .global gba_L_02085a98
     .global gba_L_02085bcc
@@ -80,42 +244,28 @@
     .extern sinTable256
     .extern data_020dc920
     .extern data_021166a4
-    .extern data_02117fc0
-    .extern data_02117fd0
-    .extern data_02117fd4
-    .extern data_02118068
-    .extern data_02118078
-    .extern data_02118088
+    .extern bgScreenCopyTable
+    .extern oamLongSides
+    .extern oamShortSides
+    .extern grassFxTable
+    .extern rippleFxTable
+    .extern drawListTable
     .extern data_02118098
-    .extern data_021180a8
-    .extern data_021180c0
-    .extern data_021180d0
-    .extern data_021180d4
-    .extern data_021180e4
-    .extern data_021180f4
-    .extern data_02118114
+    .extern projectilePassCells
+    .extern boomerangProbeOffsets
+    .extern boomerangHitSfx
+    .extern boomerangStepTable
+    .extern boomerangStartOffsets
+    .extern layerCellMaps
+    .extern layerCollisionMaps
     .extern data_02118154
-    .extern data_0211816c
+    .extern enemyHazardFuncs
     .extern data_021181a4
     .extern data_021181a8
-    .extern data_021181ac
-    .extern data_021181b0
-    .extern data_021181c4
-    .extern data_02118220
-    .extern data_02118224
-    .extern data_02118500
-    .extern data_02118530
-    .extern data_0211853c
-    .extern data_0211854c
-    .extern data_0211857c
-    .extern data_021185d4
-    .extern data_021185e4
-    .extern data_021185f4
-    .extern data_02118604
-    .extern data_02118610
-    .extern plActionTable
-    .extern data_021186a4
-    .extern data_021186ac
+    .extern confusedShakeX
+    .extern initObjEntryFuncs
+    .extern wallMasksByDirection
+    .extern signSteps
     .extern plHoleStepTable
     .extern plDeadStepTable
     .extern plSlopeExitStepTable
@@ -135,55 +285,55 @@
     .extern plCarriedStepTable
     .extern plLiftBlockStepTable
     .extern plPullBlockStepTable
-    .extern data_021187bc
-    .extern data_02118930
+    .extern hitCellKinds
+    .extern hitCellTable
     .extern data_02118aa4
     .extern data_02118ab8
-    .extern data_02118ad0
-    .extern data_02118af0
-    .extern data_02118b04
-    .extern data_02118b10
+    .extern plPushProbeOffsets
+    .extern plMagnetGloveStepTable
+    .extern plMagnetGloveMainTable
+    .extern plMagnetPlayerReach
     .extern data_02118b28
-    .extern data_02118b30
-    .extern data_02118b40
-    .extern data_02118b84
-    .extern data_02118bc8
-    .extern data_02118bd0
-    .extern data_02118bd8
-    .extern data_02118be0
-    .extern data_02118bf0
-    .extern data_0211a0f0
-    .extern data_0211a108
+    .extern playerItemSlots
+    .extern plItemSlotFuncs
+    .extern plItemMotionTable
+    .extern plCarryReach
+    .extern plCarryPlayerReach
+    .extern plPushPlayerReach
+    .extern plFacingWallTable
+    .extern plSlotBits
+    .extern playerWorkPtrs
+    .extern plFacingKeys
     .extern plFloorTypeTable
     .extern plFloorHandlerTable
-    .extern data_0211a2c4
-    .extern data_0211a2d4
-    .extern data_0211a2dc
-    .extern data_0211a33c
-    .extern data_0211a344
-    .extern data_0211a34c
-    .extern data_0211a370
-    .extern data_0211a3a0
-    .extern data_0211a3ce
+    .extern plKeyDirections
+    .extern plLedgeProbeOffsets
+    .extern plLedgeTileLists
+    .extern plFrontOffsets
+    .extern plBootsProbeOffsets
+    .extern plSlopeTiles
+    .extern plMoveCheckTable
+    .extern plKobitoMoveCheckTable
+    .extern hitCellState
     .extern data_0211a410
     .extern data_0211a418
-    .extern data_0211a420
-    .extern data_0211a458
-    .extern data_0211a45c
-    .extern data_0211a49c
+    .extern plUnsafeFloorTypes
+    .extern scrollMaxStep
+    .extern screenShakeOffsets
+    .extern bg3ScrollFuncs
     .extern set00_itemInfoTable
-    .extern data_0211a4fc
-    .extern data_0211a500
+    .extern set00_speeds
+    .extern set00_sfx
     .extern data_0211a51c
-    .extern data_0211a528
-    .extern data_0211a544
-    .extern data_0211a5f8
-    .extern data_0211a664
-    .extern data_0211a69c
-    .extern data_0211aa70
+    .extern set00_stepTable
+    .extern set00_typeFuncs
+    .extern set0f_typeFuncs
+    .extern set0f_sfx
+    .extern set0f_initFuncs
+    .extern plJumpStepTable
     .extern plLedgeJumpStepTable
     .extern plBonkStepTable
-    .extern data_0211aac0
+    .extern plBonkHitTable
     .extern objActionsFrozen
     .extern drawBufferIndex
     .extern data_0212c4e8
@@ -1123,7 +1273,7 @@ GetCellKindAhead:
 .L_02085b64:
     .word localPlayerIndex ; 02085b64
 .L_02085b68:
-    .word data_0211854c ; 02085b68
+    .word entityDrawListTable ; 02085b68
 .L_02085b6c:
     .word data_02134944 ; 02085b6c
     .size _Z10DrawEntityP9OBJ_WORK_, . - _Z10DrawEntityP9OBJ_WORK_
@@ -1131,13 +1281,13 @@ GetCellKindAhead:
     .word 0x00000181 ; 02085b74
     .word 0x00000121 ; 02085b78
     .word 0x000003f0 ; 02085b7c
-    .word data_02118114 ; 02085b80
+    .word layerCollisionMaps ; 02085b80
     .word 0xfffffff0 ; 02085b84
     .word gameState ; 02085b88
-    .word data_02118530 ; 02085b8c
-    .word data_02118500 ; 02085b90
-    .word data_0211853c ; 02085b94
-    .word data_02118224 ; 02085b98
+    .word gfxSetRowOffsets ; 02085b8c
+    .word gfxSetTable ; 02085b90
+    .word gfxFrameTables ; 02085b94
+    .word animTables ; 02085b98
     .word 0x06400000 ; 02085b9c
     .word zeldaData ; 02085ba0
     .word 0x0000ee00 ; 02085ba4
@@ -1145,7 +1295,7 @@ GetCellKindAhead:
     .word 0x0000c000 ; 02085bac
     .word data_0212c660 ; 02085bb0
     .word 0x00001fff ; 02085bb4
-    .word data_021180f4 ; 02085bb8
+    .word layerCellMaps ; 02085bb8
     .word 0x00004000 ; 02085bbc
 
     .thumb
@@ -1154,8 +1304,10 @@ GetCellKindAhead:
 func_02085bc0:
     strh r4, [r3, #0x2a] ; 02085bc0 strh r4, [r3, #0x2a]
     lsl r1, r2, #0x8 ; 02085bc2 lsls r1, r2, #0x8
+gba_L_02085bc4:
     mov r1, #0xb ; 02085bc4 movs r1, #0xb
     b .L_02085bce ; 02085bc6 b .L_02085bce
+gba_L_02085bc8:
     mov r1, #0xc ; 02085bc8 movs r1, #0xc
     b .L_02085bce ; 02085bca b .L_02085bce
 gba_L_02085bcc:
@@ -1300,7 +1452,7 @@ GetTileHazardType:
 .L_02085cc4:
     .word data_021185d4 ; 02085cc4
 .L_02085cc8:
-    .word data_021185e4 ; 02085cc8
+    .word hazardTileTypes ; 02085cc8
     .size GetTileHazardType, . - GetTileHazardType
 
     .thumb
@@ -1327,7 +1479,7 @@ _Z16HandleTileHazardP9OBJ_WORK_:
     pop {r1, pc} ; 02085cec pop {r1, pc}
     lsl r0, r0, #0 ; 02085cee movs r0, r0
 .L_02085cf0:
-    .word data_02118604 ; 02085cf0
+    .word tileHazardFuncs ; 02085cf0
 .L_02085cf4:
     .word 0x2085ce7 ; 02085cf4
     .size _Z16HandleTileHazardP9OBJ_WORK_, . - _Z16HandleTileHazardP9OBJ_WORK_
@@ -1785,9 +1937,9 @@ UnregisterInteractEntity:
     .size _Z15AllocAffineSlotP9OBJ_WORK_, . - _Z15AllocAffineSlotP9OBJ_WORK_
     .word flagBits ; 02086014
     .word frameCounter ; 02086018
-    .word data_021185f4 ; 0208601c
+    .word playerEntityPtrs ; 0208601c
     .word data_0212c660 ; 02086020
-    .word data_02118114 ; 02086024
+    .word layerCollisionMaps ; 02086024
     .word data_021348dc ; 02086028
     .word data_02134944 ; 0208602c
     .word plScratchBuffer ; 02086030
@@ -2254,9 +2406,9 @@ PushOutPlayersStrict:
 .L_02086340:
     .word 0xffff8000 ; 02086340
 .L_02086344:
-    .word data_02118610 ; 02086344
+    .word directionToTable ; 02086344
     .size _Z26CalculateDirectionToEntityP9OBJ_WORK_S0_, . - _Z26CalculateDirectionToEntityP9OBJ_WORK_S0_
-    .word data_0211a0f0 ; 02086348
+    .word playerWorkPtrs ; 02086348
     .word 0x00001a51 ; 0208634c
     .word playerKeysPrev ; 02086350
     .word 0x00003fff ; 02086354
@@ -2857,3 +3009,346 @@ PlGetReviveCost:
     .size PlGetReviveCost, . - PlGetReviveCost
     .byte 0x00 ; 020867d6
     .byte 0x00 ; 020867d7
+
+    .data
+; Animation table of every spriteIndex
+    .global animTables
+    .type animTables, @object
+animTables:
+    .word plAnimTable
+    .word plAnimTable
+    .word plAnimTable
+    .word data_020d0280
+    .word data_020d09e4
+    .word data_020d18a0
+    .word data_020d1974
+    .word set00_animTable
+    .word data_020d1b44
+    .word data_021166ac
+    .word data_020d8cf8
+    .word data_0211596c
+    .word data_020d92b8
+    .word data_020d92b8
+    .word data_020d92b8
+    .word data_020d8870
+    .word gfxSetTable
+    .word set0f_animTable
+    .word data_02115498
+    .word set0f_animTable
+    .word gfxSetTable
+    .word data_02115aa4
+    .word data_020d1bc4
+    .word data_020d1ca4
+    .word data_020d9fb8
+    .word data_020da088
+    .word data_020da0f0
+    .word data_020da100
+    .word data_020da15c
+    .word data_020da298
+    .word set0f_animTable
+    .word set0f_animTable
+    .word set0f_animTable
+    .word set0f_animTable
+    .word data_020d8914
+    .word data_020dc9d8
+    .word 0
+    .word set00_animTable
+    .word set00_animTable
+    .word set0f_animTable
+    .word set00_animTable
+    .word set00_animTable
+    .word set0f_animTable
+    .word data_020d1d70
+    .word data_020d1e94
+    .word data_020cfd4c
+    .word data_020da3fc
+    .word data_020cfdcc
+    .word data_020dcb70
+    .word data_020cff14
+    .word data_020d8a10
+    .word data_020d0050
+    .word data_020dcc6c
+    .word data_020d89b0
+    .word data_020d1f98
+    .word data_020da740
+    .word data_020cfd2c
+    .word data_020dcc7c
+    .word data_020da824
+    .word data_020d2074
+    .word data_020d21f8
+    .word data_020da8cc
+    .word data_020da8cc
+    .word data_020da8cc
+    .word data_020daca8
+    .word data_020da950
+    .word data_020da9ec
+    .word data_020da9fc
+    .word data_020daa00
+    .word data_020daa08
+    .word data_020d22c0
+    .word data_020d2440
+    .word data_020d2540
+    .word data_020dcdbc
+    .word data_020dcd9c
+    .word data_020dcddc
+    .word data_020d8790
+    .word set0f_animTable
+    .word data_020d8be0
+    .word data_020d8be0
+    .word data_020d2894
+    .word data_020d2a60
+    .word data_020d02f0
+    .word set0f_animTable
+    .word set0f_animTable
+    .word data_020d0468
+    .word 0
+    .word set0f_animTable
+    .word data_020d8c5c
+    .word data_020d8c74
+    .word data_020daac0
+    .word data_020dab30
+    .word set0f_animTable
+    .word data_020d0604
+    .word data_020dceb8
+    .word data_020dab40
+    .word 0
+    .word data_020d077c
+    .word 0
+    .word data_020dace8
+    .word data_020d0860
+    .word data_020d08c0
+    .word data_020dadcc
+    .word data_021158a8
+    .word 0
+    .word data_020d8c00
+    .word data_020db008
+    .word data_020da640
+    .word data_020d2744
+    .word data_020dcf3c
+    .word data_020d2b78
+    .word data_020db0b4
+    .word set0f_animTable
+    .word set0f_animTable
+    .word data_020d8d58
+    .word data_020da838
+    .word data_020d2c98
+    .word data_020d8d68
+    .word data_020d8ed8
+    .word data_020d2d80
+    .word data_020d2dec
+    .word data_020d314c
+    .word data_020d30cc
+    .word set0f_animTable
+    .word data_020db530
+    .word data_020d8a3c
+    .word data_020d3214
+    .word data_020db7fc
+    .word data_020db8a8
+    .word data_020d0e04
+    .word data_020d33fc
+    .word data_020dbba8
+    .word data_020dbb98
+    .word data_020dbb88
+    .word data_020dbba4
+    .word data_020dbb84
+    .word data_020dbba0
+    .word data_020dbb80
+    .word data_020dbb94
+    .word data_020dbb8c
+    .word data_020dbb90
+    .word data_020dbdd0
+    .word data_020da648
+    .word data_020d904c
+    .word data_020d9074
+    .word data_020d878c
+    .word data_020da644
+    .word data_02115490
+    .word data_020d34c0
+    .word data_020d9140
+    .word data_020d9148
+    .word data_020dc9e8
+    .word data_020dcaac
+    .word data_020d1124
+    .word data_020dbde0
+    .word data_020dbde0
+    .word 0
+    .word 0
+    .word set0f_animTable
+    .word data_020d89b0
+    .word data_020d13f8
+    .word set0f_animTable
+    .word 0
+    .word data_020dcf88
+    .word data_020d35c4
+    .word data_020d1600
+    .word data_020dbf70
+    .word data_020dd020
+    .word data_020dc0c4
+    .word data_020dbfec
+    .word 0
+    .word data_020dc0b8
+    .word data_020d3664
+    .word data_020dbf70
+    .word set0f_animTable
+    .word set0f_animTable
+    .word data_020db51c
+    .word data_020db550
+    .word 0
+    .word 0
+    .word 0
+    .word data_020da648
+    .word data_020dbb9c
+    .size animTables, . - animTables
+; Graphics set of UpdateAnimationLoadGfx, rows of four; also the animTables entry of spriteIndex 0x10 and 0x14
+    .global gfxSetTable
+    .type gfxSetTable, @object
+gfxSetTable:
+    .word 0x93, 0x94, 0x95, 0xa5
+    .word 0x280, 0x281, 0x282, 0xa5
+    .word 0x288, 0x289, 0x28a, 0xa5
+    .size gfxSetTable, . - gfxSetTable
+; Offset of the row in gfxSetTable
+    .global gfxSetRowOffsets
+    .type gfxSetRowOffsets, @object
+gfxSetRowOffsets:
+    .byte 0x00, 0x10, 0x20, 0x00
+    .byte 0x10, 0x00, 0x00, 0x00
+    .byte 0x00, 0x00, 0x00, 0x00
+    .size gfxSetRowOffsets, . - gfxSetRowOffsets
+; Tiles of each frame, by column of gfxSetTable
+    .global gfxFrameTables
+    .type gfxFrameTables, @object
+gfxFrameTables:
+    .word data_02114a68
+    .word data_021147a4
+    .word data_02114e60
+    .word data_020dab44
+    .size gfxFrameTables, . - gfxFrameTables
+; DrawEntity: draw list by spriteSettings.drawList
+    .global entityDrawListTable
+    .type entityDrawListTable, @object
+entityDrawListTable:
+    .word data_0212d888
+    .word data_0212db0c
+    .word data_0212d380
+    .word data_0212d604
+    .size entityDrawListTable, . - entityDrawListTable
+    .global data_0211855c
+    .type data_0211855c, @object
+data_0211855c:
+    .byte 0x00, 0x00, 0x00, 0x00
+    .byte 0xff, 0x01, 0x01, 0x01
+    .byte 0x01, 0x01, 0x01, 0x01
+    .byte 0xff, 0x02, 0x02, 0x02
+    .byte 0x02, 0x02, 0x02, 0x02
+    .byte 0xff, 0x03, 0x03, 0x03
+    .byte 0x03, 0x03, 0x03, 0x03
+    .byte 0xff, 0x00, 0x00, 0x00
+    .size data_0211855c, . - data_0211855c
+; Solid parts (4 x 4 grid) of the special collision values, for CheckPointBlocked: arrow, beam, boomerang
+    .global projectileMoveCheckTable
+    .type projectileMoveCheckTable, @object
+projectileMoveCheckTable:
+    .short 0xfec8, 0xf731, 0x8cef, 0x137f, 0xffff, 0xffff, 0xffff, 0x0000
+    .short 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0xffff, 0x3333, 0xcccc
+    .short 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0xffff
+    .size projectileMoveCheckTable, . - projectileMoveCheckTable
+    .global pot_moveCheckTable
+    .type pot_moveCheckTable, @object
+pot_moveCheckTable:
+    .short 0xfec8, 0xf731, 0x8cef, 0x137f, 0xffff, 0xffff, 0xffff, 0x0000
+    .short 0xffff, 0x0000, 0x0000, 0x0000, 0x0000, 0xffff, 0x3333, 0xcccc
+    .short 0x0000, 0x0000, 0x0000, 0x0000, 0x0000
+    .size pot_moveCheckTable, . - pot_moveCheckTable
+; Act tile, layer mask: GetTileHazardType steps before it reads, so the first pair is the end of the table above
+    .global data_021185d4
+    .type data_021185d4, @object
+data_021185d4:
+    .short 0x0000, 0xffff
+    .short 0x0003, 0x8000
+    .short 0x0049, 0xc000
+    .short 0x0048, 0xc000
+    .size data_021185d4, . - data_021185d4
+; Act tile, hazard type; also read from the second pair
+    .global hazardTileTypes
+    .type hazardTileTypes, @object
+hazardTileTypes:
+    .short 0x0000, 0x4000
+    .short 0x0043, 0x0001
+    .short 0x0021, 0x0003
+    .short 0x0000, 0x0000
+    .size hazardTileTypes, . - hazardTileTypes
+; &playerWork[i].entity
+    .global playerEntityPtrs
+    .type playerEntityPtrs, @object
+playerEntityPtrs:
+    .word data_0212ced8
+    .word data_0212cf6c
+    .word data_0212d000
+    .word data_0212d094
+    .size playerEntityPtrs, . - playerEntityPtrs
+; HandleTileHazard, by hazard type - 1
+    .global tileHazardFuncs
+    .type tileHazardFuncs, @object
+tileHazardFuncs:
+    .word gba_L_02085bcc
+    .word gba_L_02085bc4
+    .word gba_L_02085bc8
+    .size tileHazardFuncs, . - tileHazardFuncs
+; CalculateDirectionTo: direction by octant and ratio
+    .global directionToTable
+    .type directionToTable, @object
+directionToTable:
+    .byte 0x00, 0x01, 0x02, 0x03, 0x04, 0x00, 0x00, 0x00
+    .byte 0x08, 0x07, 0x06, 0x05, 0x04, 0x00, 0x00, 0x00
+    .byte 0x10, 0x0f, 0x0e, 0x0d, 0x0c, 0x00, 0x00, 0x00
+    .byte 0x08, 0x09, 0x0a, 0x0b, 0x0c, 0x00, 0x00, 0x00
+    .byte 0x00, 0x1f, 0x1e, 0x1d, 0x1c, 0x00, 0x00, 0x00
+    .byte 0x18, 0x19, 0x1a, 0x1b, 0x1c, 0x00, 0x00, 0x00
+    .byte 0x10, 0x11, 0x12, 0x13, 0x14, 0x00, 0x00, 0x00
+    .byte 0x18, 0x17, 0x16, 0x15, 0x14, 0x00, 0x00, 0x00
+    .size directionToTable, . - directionToTable
+; Player actions, by Entity.action
+    .global plActionTable
+    .type plActionTable, @object
+plActionTable:
+    .word PlInit
+    .word PlNormal
+    .word PlCarried
+    .word PlHole
+    .word PlLedgeJump
+    .word PlPushBlock
+    .word PlBonk
+    .word PlSlopeDash
+    .word PlGetItem
+    .word PlKobito
+    .word PlDead
+    .word PlSlopeExit
+    .word PlLiftBlock
+    .word PlFrozen
+    .word PlMotion
+    .word PlAutoWalk
+    .word PlPullBlock
+    .word PlDrown
+    .word PlSink
+    .word PlRideBoat
+    .word PlWarpOut
+    .size plActionTable, . - plActionTable
+; x, y toward the facing side (PlNormal)
+    .global data_021186a4
+    .type data_021186a4, @object
+data_021186a4:
+    .byte 0, -24
+    .byte 24, 0
+    .byte 0, 24
+    .byte -24, 0
+    .size data_021186a4, . - data_021186a4
+; Hitbox half sizes by facing (PlNormal)
+    .global data_021186ac
+    .type data_021186ac, @object
+data_021186ac:
+    .byte 0x20, 0xff
+    .byte 0xff, 0x20
+    .byte 0x20, 0xff
+    .byte 0xff, 0x20
+    .size data_021186ac, . - data_021186ac

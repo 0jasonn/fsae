@@ -34,9 +34,9 @@ void beam_move(Entity *e) {
         flags = bg->screen[cell];
         index = (u16)(flags & 0x7ff);
         value = bg->cellMap[index];
-        if (LookupPairValue(value, data_021180a8) == 0) {
+        if (LookupPairValue(value, projectilePassCells) == 0) {
             if (GetActTileAtEntity(e) != 0x47) {
-                if (CheckPointBlocked(e, data_0211857c, e->x.HALF.HI, e->y.HALF.HI) != 0) {
+                if (CheckPointBlocked(e, projectileMoveCheckTable, e->x.HALF.HI, e->y.HALF.HI) != 0) {
                     RemoveCheckSlot(e);
                     EffectSet(e, 0x19, 0);
                     PutObjWork(e);

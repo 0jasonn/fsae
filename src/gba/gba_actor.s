@@ -10,6 +10,51 @@
     .global gba_L_0208950c
     .global gba_L_020897c0
     .global gba_L_02089978
+    .extern PlFloorClearType
+    .extern PlFloorColorPanel
+    .extern PlFloorCrumble
+    .extern PlFloorCurrentDown
+    .extern PlFloorCurrentLeft
+    .extern PlFloorCurrentRight
+    .extern PlFloorCurrentUp
+    .extern PlFloorDamage
+    .extern PlFloorDamageHitCell
+    .extern PlFloorDeepWater
+    .extern PlFloorDropHeld
+    .extern PlFloorDropToLower
+    .extern PlFloorEndSwim
+    .extern PlFloorFallInWater
+    .extern PlFloorFastCurrentDown
+    .extern PlFloorFastCurrentLeft
+    .extern PlFloorFastCurrentRight
+    .extern PlFloorFastCurrentUp
+    .extern PlFloorIroyuka
+    .extern PlFloorJumpDown
+    .extern PlFloorJumpLeft
+    .extern PlFloorJumpRandom
+    .extern PlFloorJumpRight
+    .extern PlFloorJumpUp
+    .extern PlFloorLowerLayer
+    .extern PlFloorPassageBottom
+    .extern PlFloorPassageLeft
+    .extern PlFloorPassageRight
+    .extern PlFloorPassageTop
+    .extern PlFloorRaiseSprite
+    .extern PlFloorShallowWater
+    .extern PlFloorSink
+    .extern PlFloorSlopeDown
+    .extern PlFloorSlopeLeft
+    .extern PlFloorSlopeRight
+    .extern PlFloorSlopeUp
+    .extern PlFloorStairsHorizontal
+    .extern PlFloorStairsVertical
+    .extern PlFloorStopSlide
+    .extern PlFloorSunkenItem
+    .extern PlFloorUpperLayer
+    .extern PlFloorWaterfall
+    .extern data_0212cf44
+    .extern data_0212cfd8
+    .extern data_0212d06c
     .extern AddHeart
     .extern AddKakeraFull
     .extern AddRupee
@@ -98,39 +143,39 @@
     .extern sinTable256
     .extern data_020dc920
     .extern data_021166a4
-    .extern data_02117fc0
-    .extern data_02117fd0
-    .extern data_02117fd4
-    .extern data_02118068
-    .extern data_02118078
-    .extern data_02118088
+    .extern bgScreenCopyTable
+    .extern oamLongSides
+    .extern oamShortSides
+    .extern grassFxTable
+    .extern rippleFxTable
+    .extern drawListTable
     .extern data_02118098
-    .extern data_021180a8
-    .extern data_021180c0
-    .extern data_021180d0
-    .extern data_021180d4
-    .extern data_021180e4
-    .extern data_021180f4
-    .extern data_02118114
+    .extern projectilePassCells
+    .extern boomerangProbeOffsets
+    .extern boomerangHitSfx
+    .extern boomerangStepTable
+    .extern boomerangStartOffsets
+    .extern layerCellMaps
+    .extern layerCollisionMaps
     .extern data_02118154
-    .extern data_0211816c
+    .extern enemyHazardFuncs
     .extern data_021181a4
     .extern data_021181a8
-    .extern data_021181ac
-    .extern data_021181b0
-    .extern data_021181c4
-    .extern data_02118220
-    .extern data_02118224
-    .extern data_02118500
-    .extern data_02118530
-    .extern data_0211853c
-    .extern data_0211854c
-    .extern data_0211857c
+    .extern confusedShakeX
+    .extern initObjEntryFuncs
+    .extern wallMasksByDirection
+    .extern signSteps
+    .extern animTables
+    .extern gfxSetTable
+    .extern gfxSetRowOffsets
+    .extern gfxFrameTables
+    .extern entityDrawListTable
+    .extern projectileMoveCheckTable
     .extern data_021185d4
-    .extern data_021185e4
-    .extern data_021185f4
-    .extern data_02118604
-    .extern data_02118610
+    .extern hazardTileTypes
+    .extern playerEntityPtrs
+    .extern tileHazardFuncs
+    .extern directionToTable
     .extern plActionTable
     .extern data_021186a4
     .extern data_021186ac
@@ -153,55 +198,42 @@
     .extern plCarriedStepTable
     .extern plLiftBlockStepTable
     .extern plPullBlockStepTable
-    .extern data_021187bc
-    .extern data_02118930
+    .extern hitCellKinds
+    .extern hitCellTable
     .extern data_02118aa4
     .extern data_02118ab8
-    .extern data_02118ad0
-    .extern data_02118af0
-    .extern data_02118b04
-    .extern data_02118b10
+    .extern plPushProbeOffsets
+    .extern plMagnetGloveStepTable
+    .extern plMagnetGloveMainTable
+    .extern plMagnetPlayerReach
     .extern data_02118b28
-    .extern data_02118b30
-    .extern data_02118b40
-    .extern data_02118b84
-    .extern data_02118bc8
-    .extern data_02118bd0
-    .extern data_02118bd8
-    .extern data_02118be0
-    .extern data_02118bf0
-    .extern data_0211a0f0
-    .extern data_0211a108
-    .extern plFloorTypeTable
-    .extern plFloorHandlerTable
-    .extern data_0211a2c4
-    .extern data_0211a2d4
-    .extern data_0211a2dc
-    .extern data_0211a33c
-    .extern data_0211a344
-    .extern data_0211a34c
-    .extern data_0211a370
-    .extern data_0211a3a0
-    .extern data_0211a3ce
+    .extern playerItemSlots
+    .extern plItemSlotFuncs
+    .extern plFrontOffsets
+    .extern plBootsProbeOffsets
+    .extern plSlopeTiles
+    .extern plMoveCheckTable
+    .extern plKobitoMoveCheckTable
+    .extern hitCellState
     .extern data_0211a410
     .extern data_0211a418
-    .extern data_0211a420
-    .extern data_0211a458
-    .extern data_0211a45c
-    .extern data_0211a49c
+    .extern plUnsafeFloorTypes
+    .extern scrollMaxStep
+    .extern screenShakeOffsets
+    .extern bg3ScrollFuncs
     .extern set00_itemInfoTable
-    .extern data_0211a4fc
-    .extern data_0211a500
+    .extern set00_speeds
+    .extern set00_sfx
     .extern data_0211a51c
-    .extern data_0211a528
-    .extern data_0211a544
-    .extern data_0211a5f8
-    .extern data_0211a664
-    .extern data_0211a69c
-    .extern data_0211aa70
+    .extern set00_stepTable
+    .extern set00_typeFuncs
+    .extern set0f_typeFuncs
+    .extern set0f_sfx
+    .extern set0f_initFuncs
+    .extern plJumpStepTable
     .extern plLedgeJumpStepTable
     .extern plBonkStepTable
-    .extern data_0211aac0
+    .extern plBonkHitTable
     .extern objActionsFrozen
     .extern drawBufferIndex
     .extern data_0212c4e8
@@ -817,9 +849,9 @@ PlCancelItemsCore:
     mov r10, r3 ; 02089450 mov r10, r3
     pop {pc} ; 02089452 pop {pc}
 .L_02089454:
-    .word data_0211a0f0 ; 02089454
+    .word playerWorkPtrs ; 02089454
 .L_02089458:
-    .word data_02118b30 ; 02089458
+    .word playerItemSlots ; 02089458
 .L_0208945c:
     .word 0x40 ; 0208945c
 .L_02089460:
@@ -885,7 +917,7 @@ PlItemSetMotion:
     ldrb r3, [r2, r4] ; 020894ae ldrb r3, [r2, r4]
     strb r3, [r0, #0xe] ; 020894b0 strb r3, [r0, #0xe]
     pop {pc} ; 020894b2 pop {pc}
-; EQ when both wallFlags bits of the facing side are set (table data_02118be0), returning in r1/r2 the point just
+; EQ when both wallFlags bits of the facing side are set (table plFacingWallTable), returning in r1/r2 the point just
 ; beyond that side.
     .global PlCheckFacingWall
     .type PlCheckFacingWall, @function
@@ -949,7 +981,7 @@ gba_L_0208950c:
     push {lr} ; 02089512 push {lr}
     pop {pc} ; 02089514 pop {pc}
     lsl r0, r0, #0 ; 02089516 movs r0, r0
-; r2 = data_02118bf0[r9], the bit 1/2/4/8 of the current item slot.
+; r2 = plSlotBits[r9], the bit 1/2/4/8 of the current item slot.
     .global PlGetSlotBit
     .type PlGetSlotBit, @function
 PlGetSlotBit:
@@ -1060,7 +1092,7 @@ _Z19RegisterCarryEntityP9OBJ_WORK_:
     pop {r0} ; 020895da pop {r0}
     pop {pc} ; 020895dc pop {pc}
     lsl r0, r0, #0 ; 020895de movs r0, r0
-; Another player just ahead (ranges data_02118bd8), rejected if it is the single mode partner; only used by the boots
+; Another player just ahead (ranges plPushPlayerReach), rejected if it is the single mode partner; only used by the boots
 ; dash.
     .global PlFindPlayerToPush
     .type PlFindPlayerToPush, @function
@@ -1126,7 +1158,7 @@ PlCheckPushedPlayer:
     pop {pc} ; 02089648 pop {pc}
     lsl r0, r0, #0 ; 0208964a movs r0, r0
 ; First step of an item: move and facing lock, copies animationState/direction, step 1, motion and flags from the
-; per-item table 0x02118b84.
+; plItemMotionTable.
     .global PlItemInit
     .type PlItemInit, @function
 PlItemInit:
@@ -1349,17 +1381,17 @@ gba_L_020897c0:
 .L_020897e0:
     .word 0xa8 ; 020897e0
     .size PlItemSetMotion, . - PlItemSetMotion
-    .word data_02118be0 ; 020897e4
+    .word plFacingWallTable ; 020897e4
     .word 0x00000800 ; 020897e8
     .word keysPressed ; 020897ec
     .word keysHeld ; 020897f0
-    .word data_02118bf0 ; 020897f4
+    .word plSlotBits ; 020897f4
     .word data_0212c4e8 ; 020897f8
     .word data_0212d100 ; 020897fc
-    .word data_02118bc8 ; 02089800
-    .word data_02118bd0 ; 02089804
-    .word data_02118bd8 ; 02089808
-    .word data_02118b84 ; 0208980c
+    .word plCarryReach ; 02089800
+    .word plCarryPlayerReach ; 02089804
+    .word plPushPlayerReach ; 02089808
+    .word plItemMotionTable ; 0208980c
     .word 0x00001291 ; 02089810
     .word 0x00001201 ; 02089814
     .word 0x00000070 ; 02089818
@@ -1681,7 +1713,7 @@ PlSetRideAction:
 
     .thumb
 ; C entry: returns the value paired with a key in a zero terminated list of u16 pairs, 0 if absent; arrow_move and
-; beam look up cell kinds in data_021180a8.
+; beam look up cell kinds in projectilePassCells.
     .global LookupPairValue
     .type LookupPairValue, @function
 LookupPairValue:
@@ -1873,7 +1905,7 @@ PlUpdateKnockback:
 .L_02089ae8:
     pop {pc} ; 02089ae8 pop {pc}
     lsl r0, r0, #0 ; 02089aea movs r0, r0
-; Facing side fully blocked (PlCheckFacingWall) and that direction held (data_0211a108): returns facing index + 1 in
+; Facing side fully blocked (PlCheckFacingWall) and that direction held (plFacingKeys): returns facing index + 1 in
 ; r3, else 0.
     .global PlCheckPushingWallCore
     .type PlCheckPushingWallCore, @function
@@ -2097,7 +2129,7 @@ PlGetFloorTypeCore:
     pop {r2} ; 02089c6a pop {r2}
     pop {r0} ; 02089c6c pop {r0}
     pop {pc} ; 02089c6e pop {pc}
-; inputDirection = data_0211a2c4[keysHeld >> 4] (d-pad to direction, 0xff none).
+; inputDirection = plKeyDirections[keysHeld >> 4] (d-pad to direction, 0xff none).
     .global PlReadInputDirection
     .type PlReadInputDirection, @function
 PlReadInputDirection:
@@ -2110,7 +2142,7 @@ PlReadInputDirection:
     bl PlGetWork ; 02089c7c bl PlGetWork
     strb r3, [r1, #0xd] ; 02089c80 strb r3, [r1, #0xd]
     pop {pc} ; 02089c82 pop {pc}
-; Walking into a ledge tile of the facing side (lists data_0211a2dc) for 4 frames, or at once when dashing: jumpStatus
+; Walking into a ledge tile of the facing side (lists plLedgeTileLists) for 4 frames, or at once when dashing: jumpStatus
 ; 0x81 (jumping off), state 4.
     .global PlCheckLedgeJump
     .type PlCheckLedgeJump, @function
@@ -2294,20 +2326,20 @@ PlCheckLedgeJump:
     .word 0xffffffff ; 02089dd4
     .word 0x00000014 ; 02089dd8
     .word 0x00000280 ; 02089ddc
-    .word data_0211a108 ; 02089de0
+    .word plFacingKeys ; 02089de0
     .word keysHeld ; 02089de4
-    .word data_02118b30 ; 02089de8
+    .word playerItemSlots ; 02089de8
     .word 0x000001b0 ; 02089dec
     .word 0x00000230 ; 02089df0
     .word plFloorHandlerTable ; 02089df4
     .word 0x000003f0 ; 02089df8
     .word 0x00004000 ; 02089dfc
     .word plFloorTypeTable ; 02089e00
-    .word data_0211a2c4 ; 02089e04
+    .word plKeyDirections ; 02089e04
     .word 0x00000400 ; 02089e08
     .word 0x00000004 ; 02089e0c
-    .word data_0211a2d4 ; 02089e10
-    .word data_0211a2dc ; 02089e14
+    .word plLedgeProbeOffsets ; 02089e10
+    .word plLedgeTileLists ; 02089e14
     .word 0x00000200 ; 02089e18
     .word 0x0000fff0 ; 02089e1c
     .word 0x00012800 ; 02089e20
@@ -2375,7 +2407,7 @@ PlMoveStep:
 
     .thumb
 ; Only with hitFlags 0x40 (boots dashing): steering, catching and dragging another player, listed tiles ahead
-; (data_0211a34c, action 7), wall bounce (action 6).
+; (plSlopeTiles, action 7), wall bounce (action 6).
     .global PlUpdateBootsDash
     .type PlUpdateBootsDash, @function
 PlUpdateBootsDash:
@@ -2614,13 +2646,2532 @@ PlUpdateBootsDash:
     pop {pc} ; 0208a03c pop {pc}
     lsl r0, r0, #0 ; 0208a03e movs r0, r0
 .L_0208a040:
-    .word data_021181c4 ; 0208a040
+    .word wallMasksByDirection ; 0208a040
 .L_0208a044:
     .word 0x100 ; 0208a044
 .L_0208a048:
-    .word data_0211a344 ; 0208a048
+    .word plBootsProbeOffsets ; 0208a048
 .L_0208a04c:
-    .word data_0211a34c ; 0208a04c
+    .word plSlopeTiles ; 0208a04c
 .L_0208a050:
     .word 0x2089979 ; 0208a050
     .size PlUpdateBootsDash, . - PlUpdateBootsDash
+
+    .data
+; Motion and two settings by item id (PlItemInit)
+    .global plItemMotionTable
+    .type plItemMotionTable, @object
+plItemMotionTable:
+    .short 0x0000
+    .byte 0x00, 0x00
+    .short 0x0008
+    .byte 0x86, 0x00
+    .short 0x0018
+    .byte 0x83, 0x00
+    .short 0x011c
+    .byte 0x83, 0x00
+    .short 0x0000
+    .byte 0x03, 0x00
+    .short 0x0234
+    .byte 0x04, 0x00
+    .short 0x000c
+    .byte 0x00, 0x00
+    .short 0x0248
+    .byte 0x82, 0x00
+    .short 0x0004
+    .byte 0x06, 0x00
+    .short 0x0054
+    .byte 0x02, 0x00
+    .short 0x01aa
+    .byte 0x06, 0x00
+    .short 0x0000
+    .byte 0x00, 0x00
+    .short 0x0000
+    .byte 0x00, 0x00
+    .short 0x0000
+    .byte 0x00, 0x00
+    .short 0x0000
+    .byte 0x00, 0x00
+    .short 0x0000
+    .byte 0x00, 0x00
+    .short 0x0000
+    .byte 0x00, 0x00
+    .size plItemMotionTable, . - plItemMotionTable
+; Hitbox half sizes in front of the player, by facing (RegisterCarryEntity)
+    .global plCarryReach
+    .type plCarryReach, @object
+plCarryReach:
+    .byte 0x05, 0x0f
+    .byte 0x0f, 0x05
+    .byte 0x05, 0x0f
+    .byte 0x0f, 0x05
+    .size plCarryReach, . - plCarryReach
+    .global plCarryPlayerReach
+    .type plCarryPlayerReach, @object
+plCarryPlayerReach:
+    .byte 0x05, 0x0f
+    .byte 0x0f, 0x05
+    .byte 0x05, 0x0f
+    .byte 0x0f, 0x05
+    .size plCarryPlayerReach, . - plCarryPlayerReach
+    .global plPushPlayerReach
+    .type plPushPlayerReach, @object
+plPushPlayerReach:
+    .byte 0x08, 0x0f
+    .byte 0x0f, 0x08
+    .byte 0x08, 0x0f
+    .byte 0x0f, 0x08
+    .size plPushPlayerReach, . - plPushPlayerReach
+; wallFlags bits of the facing side and the point just beyond it
+    .global plFacingWallTable
+    .type plFacingWallTable, @object
+plFacingWallTable:
+    .short 0x0006
+    .byte -5, 0
+    .short 0x6000
+    .byte 0, 7
+    .short 0x0060
+    .byte 8, 0
+    .short 0x0600
+    .byte 0, -7
+    .size plFacingWallTable, . - plFacingWallTable
+    .global plSlotBits
+    .type plSlotBits, @object
+plSlotBits:
+    .byte 1, 2, 4, 8
+    .size plSlotBits, . - plSlotBits
+; Animations: frameIndex, frameDuration, frameFlip, frame of each step; bit 0x80 of frame ends the
+; list and is followed by the number of bytes to go back. A list without an end runs on into the next one
+; plAnimTable[0]
+    .global data_02118bf4
+    .type data_02118bf4, @object
+data_02118bf4:
+    .byte 2, 255, 0x00, 0x80
+    .short 4
+    .short 0
+    .size data_02118bf4, . - data_02118bf4
+; plAnimTable[1], plAnimTable[3]
+    .global data_02118bfc
+    .type data_02118bfc, @object
+data_02118bfc:
+    .byte 1, 255, 0x01, 0x00
+    .byte 6, 5, 0x01, 0x00
+    .byte 5, 3, 0x01, 0x00
+    .byte 1, 135, 0x01, 0x00
+    .byte 6, 5, 0x01, 0x00
+    .byte 5, 3, 0x01, 0x00
+    .byte 1, 3, 0x01, 0x00
+    .byte 6, 5, 0x01, 0x00
+    .byte 5, 3, 0x01, 0x00
+    .byte 1, 255, 0x01, 0x80
+    .short 40
+    .short 0
+    .size data_02118bfc, . - data_02118bfc
+; plAnimTable[2]
+    .global data_02118c28
+    .type data_02118c28, @object
+data_02118c28:
+    .byte 0, 255, 0x00, 0x00
+    .byte 4, 5, 0x00, 0x00
+    .byte 3, 3, 0x00, 0x00
+    .byte 0, 135, 0x00, 0x00
+    .byte 4, 5, 0x00, 0x00
+    .byte 3, 3, 0x00, 0x00
+    .byte 0, 3, 0x00, 0x00
+    .byte 4, 5, 0x00, 0x00
+    .byte 3, 3, 0x00, 0x00
+    .byte 0, 255, 0x00, 0x80
+    .short 40
+    .short 0
+    .size data_02118c28, . - data_02118c28
+; plAnimTable[6]
+    .global data_02118c54
+    .type data_02118c54, @object
+data_02118c54:
+    .byte 7, 3, 0x00, 0x00
+    .byte 8, 3, 0x00, 0x00
+    .byte 9, 3, 0x00, 0x00
+    .byte 10, 3, 0x00, 0x00
+    .byte 11, 3, 0x00, 0x00
+    .byte 12, 3, 0x00, 0x00
+    .byte 13, 3, 0x00, 0x00
+    .byte 14, 3, 0x00, 0x00
+    .byte 15, 3, 0x00, 0x00
+    .byte 16, 3, 0x00, 0x80
+    .short 36
+    .short 0
+    .size data_02118c54, . - data_02118c54
+; plAnimTable[5], plAnimTable[7]
+    .global data_02118c80
+    .type data_02118c80, @object
+data_02118c80:
+    .byte 17, 3, 0x01, 0x00
+    .byte 18, 3, 0x01, 0x00
+    .byte 19, 3, 0x01, 0x00
+    .byte 20, 3, 0x01, 0x00
+    .byte 21, 3, 0x01, 0x00
+    .byte 22, 3, 0x01, 0x00
+    .byte 23, 3, 0x01, 0x00
+    .byte 24, 3, 0x01, 0x00
+    .byte 25, 3, 0x01, 0x00
+    .byte 26, 3, 0x01, 0x80
+    .short 40
+    .short 0
+    .size data_02118c80, . - data_02118c80
+; plAnimTable[4]
+    .global data_02118cac
+    .type data_02118cac, @object
+data_02118cac:
+    .byte 27, 3, 0x00, 0x00
+    .byte 28, 3, 0x00, 0x00
+    .byte 29, 3, 0x00, 0x00
+    .byte 30, 3, 0x00, 0x00
+    .byte 31, 3, 0x00, 0x00
+    .byte 32, 3, 0x00, 0x00
+    .byte 33, 3, 0x00, 0x00
+    .byte 34, 3, 0x00, 0x00
+    .byte 35, 3, 0x00, 0x00
+    .byte 36, 3, 0x00, 0x80
+    .short 40
+    .short 0
+    .size data_02118cac, . - data_02118cac
+; plAnimTable[10]
+    .global data_02118cd8
+    .type data_02118cd8, @object
+data_02118cd8:
+    .byte 37, 2, 0x00, 0x00
+    .byte 38, 1, 0x00, 0x50
+    .byte 39, 1, 0x00, 0x10
+    .byte 39, 1, 0x00, 0x14
+    .byte 40, 2, 0x00, 0x10
+    .byte 41, 1, 0x00, 0x51
+    .byte 41, 2, 0x00, 0x10
+    .byte 42, 1, 0x00, 0x15
+    .byte 42, 1, 0x00, 0x10
+    .byte 43, 2, 0x00, 0x10
+    .byte 44, 1, 0x00, 0x50
+    .byte 45, 1, 0x00, 0x10
+    .byte 45, 255, 0x00, 0x80
+    .size data_02118cd8, . - data_02118cd8
+; plAnimTable[106]
+    .global data_02118d0c
+    .type data_02118d0c, @object
+data_02118d0c:
+    .byte 46, 2, 0x00, 0x10
+    .byte 47, 255, 0x00, 0x80
+    .short 4
+    .short 0
+    .size data_02118d0c, . - data_02118d0c
+; plAnimTable[9], plAnimTable[11]
+    .global data_02118d18
+    .type data_02118d18, @object
+data_02118d18:
+    .byte 48, 2, 0x01, 0x00
+    .byte 49, 1, 0x01, 0x50
+    .byte 50, 1, 0x01, 0x10
+    .byte 50, 1, 0x01, 0x1d
+    .byte 51, 2, 0x01, 0x10
+    .byte 52, 1, 0x01, 0x52
+    .byte 52, 2, 0x01, 0x10
+    .byte 53, 1, 0x01, 0x1c
+    .byte 53, 1, 0x01, 0x10
+    .byte 54, 2, 0x01, 0x10
+    .byte 55, 1, 0x01, 0x50
+    .byte 56, 1, 0x01, 0x10
+    .byte 56, 255, 0x01, 0x80
+    .size data_02118d18, . - data_02118d18
+; plAnimTable[105], plAnimTable[107]
+    .global data_02118d4c
+    .type data_02118d4c, @object
+data_02118d4c:
+    .byte 57, 2, 0x01, 0x10
+    .byte 58, 255, 0x01, 0x80
+    .short 4
+    .short 0
+    .size data_02118d4c, . - data_02118d4c
+; plAnimTable[8]
+    .global data_02118d58
+    .type data_02118d58, @object
+data_02118d58:
+    .byte 59, 2, 0x00, 0x00
+    .byte 60, 1, 0x00, 0x50
+    .byte 61, 1, 0x00, 0x10
+    .byte 61, 1, 0x00, 0x16
+    .byte 62, 2, 0x00, 0x10
+    .byte 63, 1, 0x00, 0x53
+    .byte 63, 2, 0x00, 0x10
+    .byte 64, 1, 0x00, 0x17
+    .byte 64, 1, 0x00, 0x10
+    .byte 65, 2, 0x00, 0x10
+    .byte 66, 1, 0x00, 0x50
+    .byte 67, 1, 0x00, 0x10
+    .byte 67, 255, 0x00, 0x80
+    .size data_02118d58, . - data_02118d58
+; plAnimTable[104]
+    .global data_02118d8c
+    .type data_02118d8c, @object
+data_02118d8c:
+    .byte 68, 1, 0x00, 0x10
+    .byte 69, 255, 0x00, 0x80
+    .short 4
+    .short 0
+    .size data_02118d8c, . - data_02118d8c
+; plAnimTable[38]
+    .global data_02118d98
+    .type data_02118d98, @object
+data_02118d98:
+    .byte 102, 2, 0x00, 0x00
+    .byte 103, 6, 0x00, 0x00
+    .byte 102, 1, 0x00, 0x09
+    .byte 102, 1, 0x00, 0x00
+    .byte 108, 1, 0x00, 0x05
+    .byte 108, 1, 0x00, 0x00
+    .byte 109, 1, 0x00, 0x01
+    .byte 109, 1, 0x00, 0x00
+    .byte 95, 1, 0x00, 0x24
+    .byte 95, 1, 0x00, 0x00
+    .byte 96, 1, 0x00, 0x0a
+    .byte 96, 1, 0x00, 0x00
+    .byte 97, 1, 0x00, 0x07
+    .byte 97, 1, 0x00, 0x00
+    .byte 98, 1, 0x00, 0x03
+    .byte 98, 1, 0x00, 0x00
+    .byte 99, 1, 0x00, 0x06
+    .byte 99, 1, 0x00, 0x00
+    .byte 100, 2, 0x00, 0x00
+    .byte 101, 1, 0x00, 0x08
+    .byte 101, 2, 0x00, 0x00
+    .byte 101, 1, 0x00, 0x80
+    .short 4
+    .short 0
+    .size data_02118d98, . - data_02118d98
+; plAnimTable[37]
+    .global data_02118df4
+    .type data_02118df4, @object
+data_02118df4:
+    .byte 114, 2, 0x00, 0x00
+    .byte 115, 6, 0x00, 0x00
+    .byte 114, 1, 0x00, 0x03
+    .byte 114, 1, 0x00, 0x00
+    .byte 116, 1, 0x00, 0x06
+    .byte 116, 1, 0x00, 0x00
+    .byte 117, 1, 0x00, 0x09
+    .byte 117, 1, 0x00, 0x00
+    .byte 100, 1, 0x00, 0x25
+    .byte 100, 1, 0x00, 0x00
+    .byte 101, 1, 0x00, 0x01
+    .byte 101, 1, 0x00, 0x00
+    .byte 94, 1, 0x00, 0x04
+    .byte 94, 1, 0x00, 0x00
+    .byte 95, 1, 0x00, 0x0a
+    .byte 95, 1, 0x00, 0x00
+    .byte 96, 1, 0x00, 0x07
+    .byte 96, 1, 0x00, 0x00
+    .byte 97, 2, 0x00, 0x00
+    .byte 98, 1, 0x00, 0x08
+    .byte 98, 2, 0x00, 0x00
+    .byte 98, 1, 0x00, 0x80
+    .short 4
+    .short 0
+    .size data_02118df4, . - data_02118df4
+; plAnimTable[36]
+    .global data_02118e50
+    .type data_02118e50, @object
+data_02118e50:
+    .byte 104, 2, 0x00, 0x00
+    .byte 105, 6, 0x00, 0x00
+    .byte 104, 1, 0x00, 0x0a
+    .byte 104, 1, 0x00, 0x00
+    .byte 112, 1, 0x00, 0x07
+    .byte 112, 1, 0x00, 0x00
+    .byte 113, 1, 0x00, 0x03
+    .byte 113, 1, 0x00, 0x00
+    .byte 99, 1, 0x00, 0x26
+    .byte 99, 1, 0x00, 0x00
+    .byte 100, 1, 0x00, 0x09
+    .byte 100, 1, 0x00, 0x00
+    .byte 101, 1, 0x00, 0x05
+    .byte 101, 1, 0x00, 0x00
+    .byte 94, 1, 0x00, 0x01
+    .byte 94, 1, 0x00, 0x00
+    .byte 95, 1, 0x00, 0x04
+    .byte 95, 1, 0x00, 0x00
+    .byte 96, 2, 0x00, 0x00
+    .byte 97, 1, 0x00, 0x08
+    .byte 97, 2, 0x00, 0x00
+    .byte 97, 1, 0x00, 0x80
+    .short 4
+    .short 0
+    .size data_02118e50, . - data_02118e50
+; plAnimTable[39]
+    .global data_02118eac
+    .type data_02118eac, @object
+data_02118eac:
+    .byte 106, 2, 0x01, 0x00
+    .byte 107, 6, 0x01, 0x00
+    .byte 106, 1, 0x01, 0x01
+    .byte 106, 1, 0x01, 0x00
+    .byte 110, 1, 0x01, 0x04
+    .byte 110, 1, 0x01, 0x00
+    .byte 111, 1, 0x01, 0x0a
+    .byte 111, 1, 0x01, 0x00
+    .byte 97, 1, 0x01, 0x27
+    .byte 97, 1, 0x01, 0x00
+    .byte 98, 1, 0x01, 0x03
+    .byte 98, 1, 0x01, 0x00
+    .byte 99, 1, 0x01, 0x06
+    .byte 99, 1, 0x01, 0x00
+    .byte 100, 1, 0x01, 0x09
+    .byte 100, 1, 0x01, 0x00
+    .byte 101, 1, 0x01, 0x05
+    .byte 101, 1, 0x01, 0x00
+    .byte 94, 2, 0x01, 0x00
+    .byte 95, 1, 0x01, 0x08
+    .byte 95, 2, 0x01, 0x00
+    .byte 95, 1, 0x01, 0x80
+    .short 4
+    .short 0
+    .size data_02118eac, . - data_02118eac
+; plAnimTable[42]
+    .global data_02118f08
+    .type data_02118f08, @object
+data_02118f08:
+    .byte 102, 2, 0x00, 0x00
+    .byte 103, 6, 0x00, 0x00
+    .byte 102, 2, 0x00, 0x00
+    .byte 108, 2, 0x00, 0x00
+    .byte 109, 2, 0x00, 0x00
+    .byte 95, 1, 0x00, 0x21
+    .byte 95, 1, 0x00, 0x08
+    .byte 96, 1, 0x00, 0x04
+    .byte 96, 1, 0x00, 0x00
+    .byte 97, 1, 0x00, 0x0a
+    .byte 97, 1, 0x00, 0x00
+    .byte 98, 1, 0x00, 0x07
+    .byte 98, 1, 0x00, 0x00
+    .byte 99, 1, 0x00, 0x03
+    .byte 99, 1, 0x00, 0x00
+    .byte 100, 1, 0x00, 0x06
+    .byte 100, 1, 0x00, 0x00
+    .byte 101, 1, 0x00, 0x09
+    .byte 101, 1, 0x00, 0x00
+    .byte 94, 1, 0x00, 0x05
+    .byte 94, 1, 0x00, 0x80
+    .short 64
+    .short 0
+    .size data_02118f08, . - data_02118f08
+; plAnimTable[41]
+    .global data_02118f60
+    .type data_02118f60, @object
+data_02118f60:
+    .byte 114, 2, 0x00, 0x00
+    .byte 115, 6, 0x00, 0x00
+    .byte 114, 2, 0x00, 0x00
+    .byte 116, 2, 0x00, 0x00
+    .byte 117, 2, 0x00, 0x00
+    .byte 100, 1, 0x00, 0x26
+    .byte 100, 1, 0x00, 0x08
+    .byte 101, 1, 0x00, 0x09
+    .byte 101, 1, 0x00, 0x00
+    .byte 94, 1, 0x00, 0x05
+    .byte 94, 1, 0x00, 0x00
+    .byte 95, 1, 0x00, 0x01
+    .byte 95, 1, 0x00, 0x00
+    .byte 96, 1, 0x00, 0x04
+    .byte 96, 1, 0x00, 0x00
+    .byte 97, 1, 0x00, 0x0a
+    .byte 97, 1, 0x00, 0x00
+    .byte 98, 1, 0x00, 0x07
+    .byte 98, 1, 0x00, 0x00
+    .byte 99, 1, 0x00, 0x03
+    .byte 99, 1, 0x00, 0x80
+    .short 64
+    .short 0
+    .size data_02118f60, . - data_02118f60
+; plAnimTable[40]
+    .global data_02118fb8
+    .type data_02118fb8, @object
+data_02118fb8:
+    .byte 104, 2, 0x00, 0x00
+    .byte 105, 6, 0x00, 0x00
+    .byte 104, 2, 0x00, 0x00
+    .byte 112, 2, 0x00, 0x00
+    .byte 113, 2, 0x00, 0x00
+    .byte 99, 1, 0x00, 0x23
+    .byte 99, 1, 0x00, 0x08
+    .byte 100, 1, 0x00, 0x06
+    .byte 100, 1, 0x00, 0x00
+    .byte 101, 1, 0x00, 0x09
+    .byte 101, 1, 0x00, 0x00
+    .byte 94, 1, 0x00, 0x05
+    .byte 94, 1, 0x00, 0x00
+    .byte 95, 1, 0x00, 0x01
+    .byte 95, 1, 0x00, 0x00
+    .byte 96, 1, 0x00, 0x04
+    .byte 96, 1, 0x00, 0x00
+    .byte 97, 1, 0x00, 0x0a
+    .byte 97, 1, 0x00, 0x00
+    .byte 98, 1, 0x00, 0x07
+    .byte 98, 1, 0x00, 0x80
+    .short 64
+    .short 0
+    .size data_02118fb8, . - data_02118fb8
+; plAnimTable[43]
+    .global data_02119010
+    .type data_02119010, @object
+data_02119010:
+    .byte 106, 2, 0x01, 0x00
+    .byte 107, 6, 0x01, 0x00
+    .byte 106, 2, 0x01, 0x00
+    .byte 110, 2, 0x01, 0x00
+    .byte 111, 2, 0x01, 0x00
+    .byte 97, 1, 0x01, 0x2a
+    .byte 97, 1, 0x01, 0x08
+    .byte 98, 1, 0x01, 0x07
+    .byte 98, 1, 0x01, 0x00
+    .byte 99, 1, 0x01, 0x03
+    .byte 99, 1, 0x01, 0x00
+    .byte 100, 1, 0x01, 0x06
+    .byte 100, 1, 0x01, 0x00
+    .byte 101, 1, 0x01, 0x09
+    .byte 101, 1, 0x01, 0x00
+    .byte 94, 1, 0x01, 0x05
+    .byte 94, 1, 0x01, 0x00
+    .byte 95, 1, 0x01, 0x01
+    .byte 95, 1, 0x01, 0x00
+    .byte 96, 1, 0x01, 0x04
+    .byte 96, 1, 0x01, 0x80
+    .short 64
+    .short 0
+    .size data_02119010, . - data_02119010
+; plAnimTable[110]
+    .global data_02119068
+    .type data_02119068, @object
+data_02119068:
+    .byte 70, 2, 0x00, 0x10
+    .byte 71, 2, 0x00, 0x10
+    .byte 72, 2, 0x00, 0x10
+    .byte 73, 2, 0x00, 0x10
+    .byte 74, 2, 0x00, 0x90
+    .short 20
+    .short 0
+    .size data_02119068, . - data_02119068
+; plAnimTable[109], plAnimTable[111]
+    .global data_02119080
+    .type data_02119080, @object
+data_02119080:
+    .byte 75, 2, 0x01, 0x10
+    .byte 76, 2, 0x01, 0x10
+    .byte 77, 2, 0x01, 0x10
+    .byte 78, 2, 0x01, 0x10
+    .byte 79, 2, 0x01, 0x90
+    .short 20
+    .short 0
+    .size data_02119080, . - data_02119080
+; plAnimTable[108]
+    .global data_02119098
+    .type data_02119098, @object
+data_02119098:
+    .byte 80, 2, 0x00, 0x10
+    .byte 81, 2, 0x00, 0x10
+    .byte 82, 2, 0x00, 0x10
+    .byte 83, 2, 0x00, 0x10
+    .byte 84, 2, 0x00, 0x90
+    .short 20
+    .short 0
+    .size data_02119098, . - data_02119098
+; plAnimTable[114]
+    .global data_021190b0
+    .type data_021190b0, @object
+data_021190b0:
+    .byte 85, 5, 0x00, 0x10
+    .byte 86, 5, 0x00, 0x10
+    .byte 87, 1, 0x00, 0x10
+    .byte 87, 1, 0x00, 0x91
+    .short 16
+    .short 0
+    .size data_021190b0, . - data_021190b0
+; plAnimTable[113], plAnimTable[115]
+    .global data_021190c4
+    .type data_021190c4, @object
+data_021190c4:
+    .byte 88, 5, 0x01, 0x10
+    .byte 89, 5, 0x01, 0x10
+    .byte 90, 1, 0x01, 0x10
+    .byte 90, 1, 0x01, 0x92
+    .short 16
+    .short 0
+    .size data_021190c4, . - data_021190c4
+; plAnimTable[112]
+    .global data_021190d8
+    .type data_021190d8, @object
+data_021190d8:
+    .byte 91, 5, 0x00, 0x10
+    .byte 92, 5, 0x00, 0x10
+    .byte 93, 1, 0x00, 0x10
+    .byte 93, 1, 0x00, 0x93
+    .short 16
+    .short 0
+    .size data_021190d8, . - data_021190d8
+; plAnimTable[118]
+    .global data_021190ec
+    .type data_021190ec, @object
+data_021190ec:
+    .byte 121, 4, 0x00, 0x00
+    .byte 120, 4, 0x00, 0x00
+    .byte 119, 4, 0x00, 0x00
+    .byte 118, 1, 0x00, 0x20
+    .byte 118, 9, 0x00, 0x00
+    .byte 119, 4, 0x00, 0x00
+    .byte 120, 4, 0x00, 0x00
+    .byte 121, 4, 0x00, 0x00
+    .byte 122, 1, 0x00, 0x01
+    .byte 123, 4, 0x00, 0x08
+    .byte 124, 4, 0x00, 0x00
+    .byte 125, 4, 0x00, 0x00
+    .byte 125, 255, 0x00, 0x80
+    .size data_021190ec, . - data_021190ec
+; plAnimTable[117], plAnimTable[119]
+    .global data_02119120
+    .type data_02119120, @object
+data_02119120:
+    .byte 129, 4, 0x01, 0x00
+    .byte 128, 4, 0x01, 0x00
+    .byte 127, 4, 0x01, 0x00
+    .byte 126, 1, 0x01, 0x20
+    .byte 126, 9, 0x01, 0x00
+    .byte 127, 4, 0x01, 0x00
+    .byte 128, 4, 0x01, 0x00
+    .byte 129, 4, 0x01, 0x00
+    .byte 130, 1, 0x01, 0x01
+    .byte 131, 4, 0x01, 0x08
+    .byte 132, 4, 0x01, 0x00
+    .byte 133, 4, 0x01, 0x00
+    .byte 133, 255, 0x01, 0x80
+    .size data_02119120, . - data_02119120
+; plAnimTable[116]
+    .global data_02119154
+    .type data_02119154, @object
+data_02119154:
+    .byte 137, 4, 0x00, 0x00
+    .byte 136, 4, 0x00, 0x00
+    .byte 135, 4, 0x00, 0x00
+    .byte 134, 1, 0x00, 0x20
+    .byte 134, 9, 0x00, 0x00
+    .byte 135, 4, 0x00, 0x00
+    .byte 136, 4, 0x00, 0x00
+    .byte 137, 4, 0x00, 0x00
+    .byte 138, 1, 0x00, 0x01
+    .byte 139, 4, 0x00, 0x08
+    .byte 140, 4, 0x00, 0x00
+    .byte 141, 4, 0x00, 0x00
+    .byte 141, 255, 0x00, 0x80
+    .size data_02119154, . - data_02119154
+; plAnimTable[14]
+    .global data_02119188
+    .type data_02119188, @object
+data_02119188:
+    .byte 208, 5, 0x00, 0x00
+    .byte 209, 3, 0x00, 0x00
+    .byte 210, 3, 0x00, 0x00
+    .byte 211, 3, 0x00, 0x00
+    .byte 212, 3, 0x00, 0x00
+    .byte 213, 3, 0x00, 0x00
+    .byte 214, 3, 0x00, 0x00
+    .byte 215, 255, 0x00, 0x00
+    .size data_02119188, . - data_02119188
+; plAnimTable[34]
+    .global data_021191a8
+    .type data_021191a8, @object
+data_021191a8:
+    .byte 216, 6, 0x00, 0x00
+    .byte 216, 255, 0x00, 0x80
+    .short 4
+    .short 0
+    .size data_021191a8, . - data_021191a8
+; plAnimTable[13], plAnimTable[15]
+    .global data_021191b4
+    .type data_021191b4, @object
+data_021191b4:
+    .byte 217, 5, 0x01, 0x00
+    .byte 218, 3, 0x01, 0x00
+    .byte 219, 3, 0x01, 0x00
+    .byte 220, 3, 0x01, 0x00
+    .byte 221, 3, 0x01, 0x00
+    .byte 222, 3, 0x01, 0x00
+    .byte 223, 3, 0x01, 0x00
+    .byte 224, 255, 0x01, 0x00
+    .size data_021191b4, . - data_021191b4
+; plAnimTable[33], plAnimTable[35]
+    .global data_021191d4
+    .type data_021191d4, @object
+data_021191d4:
+    .byte 225, 6, 0x01, 0x00
+    .byte 225, 255, 0x01, 0x80
+    .short 4
+    .short 0
+    .size data_021191d4, . - data_021191d4
+; plAnimTable[12]
+    .global data_021191e0
+    .type data_021191e0, @object
+data_021191e0:
+    .byte 226, 5, 0x00, 0x00
+    .byte 227, 3, 0x00, 0x00
+    .byte 228, 3, 0x00, 0x00
+    .byte 229, 3, 0x00, 0x00
+    .byte 230, 3, 0x00, 0x00
+    .byte 231, 3, 0x00, 0x00
+    .byte 232, 3, 0x00, 0x00
+    .byte 233, 255, 0x00, 0x00
+    .size data_021191e0, . - data_021191e0
+; plAnimTable[32]
+    .global data_02119200
+    .type data_02119200, @object
+data_02119200:
+    .byte 234, 6, 0x00, 0x00
+    .byte 234, 255, 0x00, 0x80
+    .short 4
+    .short 0
+    .size data_02119200, . - data_02119200
+; plAnimTable[18]
+    .global data_0211920c
+    .type data_0211920c, @object
+data_0211920c:
+    .byte 216, 5, 0x00, 0x01
+    .byte 209, 3, 0x00, 0x00
+    .byte 210, 3, 0x00, 0x00
+    .byte 211, 3, 0x00, 0x00
+    .byte 212, 3, 0x00, 0x00
+    .byte 213, 3, 0x00, 0x00
+    .byte 214, 3, 0x00, 0x80
+    .short 24
+    .short 0
+    .size data_0211920c, . - data_0211920c
+; plAnimTable[17], plAnimTable[19]
+    .global data_0211922c
+    .type data_0211922c, @object
+data_0211922c:
+    .byte 225, 5, 0x01, 0x01
+    .byte 218, 3, 0x01, 0x00
+    .byte 219, 3, 0x01, 0x00
+    .byte 220, 3, 0x01, 0x00
+    .byte 221, 3, 0x01, 0x00
+    .byte 222, 3, 0x01, 0x00
+    .byte 223, 3, 0x01, 0x80
+    .short 24
+    .short 0
+    .size data_0211922c, . - data_0211922c
+; plAnimTable[16]
+    .global data_0211924c
+    .type data_0211924c, @object
+data_0211924c:
+    .byte 234, 5, 0x00, 0x01
+    .byte 227, 3, 0x00, 0x00
+    .byte 228, 3, 0x00, 0x00
+    .byte 229, 3, 0x00, 0x00
+    .byte 230, 3, 0x00, 0x00
+    .byte 231, 3, 0x00, 0x00
+    .byte 232, 3, 0x00, 0x80
+    .short 24
+    .short 0
+    .size data_0211924c, . - data_0211924c
+; plAnimTable[174]
+    .global data_0211926c
+    .type data_0211926c, @object
+data_0211926c:
+    .byte 94, 4, 0x00, 0x00
+    .byte 95, 4, 0x00, 0x00
+    .byte 96, 4, 0x00, 0x00
+    .byte 97, 4, 0x00, 0x00
+    .byte 98, 4, 0x00, 0x00
+    .byte 99, 4, 0x00, 0x00
+    .byte 100, 4, 0x00, 0x00
+    .byte 101, 4, 0x00, 0x00
+    .byte 101, 1, 0x00, 0x80
+    .short 36
+    .short 0
+    .size data_0211926c, . - data_0211926c
+; plAnimTable[175]
+    .global data_02119294
+    .type data_02119294, @object
+data_02119294:
+    .byte 98, 8, 0x00, 0x00
+    .byte 99, 8, 0x00, 0x00
+    .byte 100, 8, 0x00, 0x00
+    .byte 101, 8, 0x00, 0x00
+    .byte 102, 255, 0x00, 0x80
+    .short 4
+    .short 0
+    .size data_02119294, . - data_02119294
+; plAnimTable[94]
+    .global data_021192ac
+    .type data_021192ac, @object
+data_021192ac:
+    .byte 84, 10, 0x00, 0x00
+    .byte 85, 10, 0x00, 0x00
+    .byte 86, 10, 0x00, 0x80
+    .short 12
+    .short 0
+    .size data_021192ac, . - data_021192ac
+; plAnimTable[93], plAnimTable[95]
+    .global data_021192bc
+    .type data_021192bc, @object
+data_021192bc:
+    .byte 87, 10, 0x01, 0x00
+    .byte 88, 10, 0x01, 0x00
+    .byte 89, 10, 0x01, 0x80
+    .short 12
+    .short 0
+    .size data_021192bc, . - data_021192bc
+; plAnimTable[92]
+    .global data_021192cc
+    .type data_021192cc, @object
+data_021192cc:
+    .byte 90, 10, 0x01, 0x00
+    .byte 91, 10, 0x01, 0x00
+    .byte 92, 10, 0x00, 0x80
+    .short 12
+    .short 0
+    .size data_021192cc, . - data_021192cc
+; plAnimTable[46]
+    .global data_021192dc
+    .type data_021192dc, @object
+data_021192dc:
+    .byte 51, 6, 0x00, 0x0a
+    .byte 52, 6, 0x00, 0x0a
+    .byte 53, 6, 0x00, 0x00
+    .byte 54, 6, 0x00, 0x04
+    .size data_021192dc, . - data_021192dc
+; plAnimTable[78]
+    .global data_021192ec
+    .type data_021192ec, @object
+data_021192ec:
+    .byte 55, 255, 0x00, 0x8c
+    .short 4
+    .short 0
+    .size data_021192ec, . - data_021192ec
+; plAnimTable[45], plAnimTable[47]
+    .global data_021192f4
+    .type data_021192f4, @object
+data_021192f4:
+    .byte 60, 6, 0x01, 0x06
+    .byte 61, 6, 0x01, 0x06
+    .byte 62, 6, 0x01, 0x08
+    .byte 63, 6, 0x01, 0x04
+    .size data_021192f4, . - data_021192f4
+; plAnimTable[77], plAnimTable[79]
+    .global data_02119304
+    .type data_02119304, @object
+data_02119304:
+    .byte 64, 255, 0x01, 0x8c
+    .short 4
+    .short 0
+    .size data_02119304, . - data_02119304
+; plAnimTable[44]
+    .global data_0211930c
+    .type data_0211930c, @object
+data_0211930c:
+    .byte 69, 6, 0x00, 0x00
+    .byte 70, 6, 0x00, 0x00
+    .byte 71, 6, 0x00, 0x02
+    .byte 72, 6, 0x00, 0x04
+    .size data_0211930c, . - data_0211930c
+; plAnimTable[76]
+    .global data_0211931c
+    .type data_0211931c, @object
+data_0211931c:
+    .byte 73, 255, 0x00, 0x8c
+    .short 4
+    .short 0
+    .size data_0211931c, . - data_0211931c
+; plAnimTable[58]
+    .global data_02119324
+    .type data_02119324, @object
+data_02119324:
+    .byte 56, 3, 0x00, 0x04
+    .byte 57, 1, 0x00, 0x03
+    .byte 57, 3, 0x00, 0x00
+    .byte 58, 3, 0x00, 0x00
+    .byte 59, 3, 0x00, 0x00
+    .byte 59, 3, 0x00, 0x80
+    .short 4
+    .short 0
+    .size data_02119324, . - data_02119324
+; plAnimTable[57], plAnimTable[59]
+    .global data_02119340
+    .type data_02119340, @object
+data_02119340:
+    .byte 65, 3, 0x01, 0x0c
+    .byte 66, 1, 0x01, 0x0f
+    .byte 66, 3, 0x01, 0x00
+    .byte 67, 3, 0x01, 0x00
+    .byte 68, 3, 0x01, 0x00
+    .byte 68, 3, 0x01, 0x80
+    .short 4
+    .short 0
+    .size data_02119340, . - data_02119340
+; plAnimTable[56]
+    .global data_0211935c
+    .type data_0211935c, @object
+data_0211935c:
+    .byte 74, 3, 0x00, 0x02
+    .byte 75, 1, 0x00, 0x0f
+    .byte 75, 3, 0x00, 0x00
+    .byte 76, 3, 0x00, 0x00
+    .byte 77, 3, 0x00, 0x00
+    .byte 77, 3, 0x00, 0x80
+    .short 4
+    .short 0
+    .size data_0211935c, . - data_0211935c
+; plAnimTable[62]
+    .global data_02119378
+    .type data_02119378, @object
+data_02119378:
+    .byte 78, 3, 0x00, 0x04
+    .byte 79, 3, 0x00, 0x04
+    .byte 80, 3, 0x00, 0x0e
+    .byte 81, 3, 0x00, 0x0e
+    .byte 82, 3, 0x00, 0x0c
+    .byte 83, 3, 0x00, 0x04
+    .byte 84, 3, 0x00, 0x04
+    .byte 85, 3, 0x00, 0x0e
+    .byte 86, 3, 0x00, 0x0e
+    .byte 87, 3, 0x00, 0x8c
+    .short 40
+    .short 0
+    .size data_02119378, . - data_02119378
+; plAnimTable[61], plAnimTable[63]
+    .global data_021193a4
+    .type data_021193a4, @object
+data_021193a4:
+    .byte 88, 3, 0x01, 0x04
+    .byte 89, 3, 0x01, 0x04
+    .byte 90, 3, 0x01, 0x0e
+    .byte 91, 3, 0x01, 0x0e
+    .byte 92, 3, 0x01, 0x0c
+    .byte 93, 3, 0x01, 0x04
+    .byte 94, 3, 0x01, 0x04
+    .byte 95, 3, 0x01, 0x0e
+    .byte 96, 3, 0x01, 0x0e
+    .byte 97, 3, 0x01, 0x8c
+    .short 40
+    .short 0
+    .size data_021193a4, . - data_021193a4
+; plAnimTable[60]
+    .global data_021193d0
+    .type data_021193d0, @object
+data_021193d0:
+    .byte 98, 3, 0x00, 0x04
+    .byte 99, 3, 0x00, 0x04
+    .byte 100, 3, 0x00, 0x0e
+    .byte 101, 3, 0x00, 0x0e
+    .byte 102, 3, 0x00, 0x0c
+    .byte 103, 3, 0x00, 0x04
+    .byte 104, 3, 0x00, 0x04
+    .byte 105, 3, 0x00, 0x0e
+    .byte 103, 3, 0x00, 0x0e
+    .byte 104, 3, 0x00, 0x8c
+    .short 40
+    .short 0
+    .size data_021193d0, . - data_021193d0
+; plAnimTable[50]
+    .global data_021193fc
+    .type data_021193fc, @object
+data_021193fc:
+    .byte 3, 8, 0x00, 0x00
+    .byte 4, 8, 0x00, 0x01
+    .byte 5, 16, 0x00, 0x01
+    .byte 6, 8, 0x00, 0x01
+    .byte 7, 8, 0x00, 0x01
+    .byte 8, 16, 0x00, 0x01
+    .byte 3, 8, 0x00, 0x01
+    .byte 4, 8, 0x00, 0x01
+    .byte 5, 16, 0x00, 0x01
+    .byte 6, 8, 0x00, 0x01
+    .byte 7, 8, 0x00, 0x01
+    .byte 8, 16, 0x00, 0x01
+    .byte 3, 8, 0x00, 0x01
+    .byte 4, 8, 0x00, 0x01
+    .byte 5, 16, 0x00, 0x01
+    .byte 6, 8, 0x00, 0x01
+    .byte 7, 8, 0x00, 0x01
+    .byte 8, 16, 0x00, 0x01
+    .byte 213, 8, 0x00, 0x01
+    .byte 214, 8, 0x00, 0x01
+    .byte 215, 16, 0x00, 0x01
+    .byte 216, 8, 0x00, 0x01
+    .byte 217, 8, 0x00, 0x01
+    .byte 218, 16, 0x00, 0x81
+    .short 24
+    .short 0
+    .size data_021193fc, . - data_021193fc
+; plAnimTable[49], plAnimTable[51]
+    .global data_02119460
+    .type data_02119460, @object
+data_02119460:
+    .byte 20, 8, 0x01, 0x00
+    .byte 21, 8, 0x01, 0x01
+    .byte 22, 16, 0x01, 0x01
+    .byte 23, 8, 0x01, 0x01
+    .byte 24, 8, 0x01, 0x01
+    .byte 25, 16, 0x01, 0x01
+    .byte 20, 8, 0x01, 0x01
+    .byte 21, 8, 0x01, 0x01
+    .byte 22, 16, 0x01, 0x01
+    .byte 23, 8, 0x01, 0x01
+    .byte 24, 8, 0x01, 0x01
+    .byte 25, 16, 0x01, 0x01
+    .byte 20, 8, 0x01, 0x01
+    .byte 21, 8, 0x01, 0x01
+    .byte 22, 16, 0x01, 0x01
+    .byte 23, 8, 0x01, 0x01
+    .byte 24, 8, 0x01, 0x01
+    .byte 25, 16, 0x01, 0x01
+    .byte 225, 8, 0x01, 0x01
+    .byte 226, 8, 0x01, 0x01
+    .byte 227, 16, 0x01, 0x01
+    .byte 228, 8, 0x01, 0x01
+    .byte 229, 8, 0x01, 0x01
+    .byte 230, 16, 0x01, 0x81
+    .short 24
+    .short 0
+    .size data_02119460, . - data_02119460
+; plAnimTable[48]
+    .global data_021194c4
+    .type data_021194c4, @object
+data_021194c4:
+    .byte 37, 8, 0x00, 0x00
+    .byte 38, 8, 0x00, 0x01
+    .byte 39, 16, 0x00, 0x01
+    .byte 40, 8, 0x00, 0x01
+    .byte 41, 8, 0x00, 0x01
+    .byte 42, 16, 0x00, 0x01
+    .byte 37, 8, 0x00, 0x01
+    .byte 38, 8, 0x00, 0x01
+    .byte 39, 16, 0x00, 0x01
+    .byte 40, 8, 0x00, 0x01
+    .byte 41, 8, 0x00, 0x01
+    .byte 42, 16, 0x00, 0x01
+    .byte 37, 8, 0x00, 0x01
+    .byte 38, 8, 0x00, 0x01
+    .byte 39, 16, 0x00, 0x01
+    .byte 40, 8, 0x00, 0x01
+    .byte 41, 8, 0x00, 0x01
+    .byte 42, 16, 0x00, 0x01
+    .byte 237, 8, 0x00, 0x01
+    .byte 238, 8, 0x00, 0x01
+    .byte 239, 16, 0x00, 0x01
+    .byte 240, 8, 0x00, 0x01
+    .byte 241, 8, 0x00, 0x01
+    .byte 242, 16, 0x00, 0x81
+    .short 24
+    .short 0
+    .size data_021194c4, . - data_021194c4
+; plAnimTable[66]
+    .global data_02119528
+    .type data_02119528, @object
+data_02119528:
+    .byte 54, 8, 0x00, 0x00
+    .byte 55, 8, 0x00, 0x00
+    .byte 56, 16, 0x00, 0x00
+    .byte 57, 8, 0x00, 0x00
+    .byte 58, 8, 0x00, 0x00
+    .byte 59, 16, 0x00, 0x80
+    .short 24
+    .short 0
+    .size data_02119528, . - data_02119528
+; plAnimTable[65], plAnimTable[67]
+    .global data_02119544
+    .type data_02119544, @object
+data_02119544:
+    .byte 60, 8, 0x01, 0x00
+    .byte 61, 8, 0x01, 0x00
+    .byte 62, 16, 0x01, 0x00
+    .byte 63, 8, 0x01, 0x00
+    .byte 64, 8, 0x01, 0x00
+    .byte 65, 16, 0x01, 0x80
+    .short 24
+    .short 0
+    .size data_02119544, . - data_02119544
+; plAnimTable[64]
+    .global data_02119560
+    .type data_02119560, @object
+data_02119560:
+    .byte 66, 8, 0x00, 0x00
+    .byte 67, 8, 0x00, 0x00
+    .byte 68, 16, 0x00, 0x00
+    .byte 69, 8, 0x00, 0x00
+    .byte 70, 8, 0x00, 0x00
+    .byte 71, 16, 0x00, 0x80
+    .short 24
+    .short 0
+    .size data_02119560, . - data_02119560
+; plAnimTable[122]
+    .global data_0211957c
+    .type data_0211957c, @object
+data_0211957c:
+    .byte 0, 4, 0x00, 0x00
+    .byte 1, 4, 0x00, 0x00
+    .byte 2, 255, 0x00, 0x80
+    .short 4
+    .short 0
+    .size data_0211957c, . - data_0211957c
+; plAnimTable[54]
+    .global data_0211958c
+    .type data_0211958c, @object
+data_0211958c:
+    .byte 2, 4, 0x00, 0x00
+    .byte 9, 4, 0x00, 0x00
+    .byte 10, 4, 0x00, 0x01
+    .byte 9, 4, 0x00, 0x00
+    .size data_0211958c, . - data_0211958c
+; plAnimTable[70]
+    .global data_0211959c
+    .type data_0211959c, @object
+data_0211959c:
+    .byte 11, 16, 0x00, 0x01
+    .byte 12, 8, 0x00, 0x01
+    .byte 13, 8, 0x00, 0x01
+    .byte 14, 16, 0x00, 0x01
+    .byte 15, 8, 0x00, 0x01
+    .byte 16, 8, 0x00, 0x01
+    .byte 11, 16, 0x00, 0x01
+    .byte 12, 8, 0x00, 0x01
+    .byte 13, 8, 0x00, 0x01
+    .byte 14, 16, 0x00, 0x01
+    .byte 15, 8, 0x00, 0x01
+    .byte 16, 8, 0x00, 0x01
+    .byte 11, 16, 0x00, 0x01
+    .byte 12, 8, 0x00, 0x01
+    .byte 13, 8, 0x00, 0x01
+    .byte 14, 16, 0x00, 0x01
+    .byte 15, 8, 0x00, 0x01
+    .byte 16, 8, 0x00, 0x01
+    .byte 219, 16, 0x00, 0x01
+    .byte 220, 8, 0x00, 0x01
+    .byte 221, 8, 0x00, 0x01
+    .byte 222, 16, 0x00, 0x01
+    .byte 223, 8, 0x00, 0x01
+    .byte 224, 8, 0x00, 0x81
+    .short 24
+    .short 0
+    .size data_0211959c, . - data_0211959c
+; plAnimTable[121], plAnimTable[123]
+    .global data_02119600
+    .type data_02119600, @object
+data_02119600:
+    .byte 17, 4, 0x01, 0x00
+    .byte 18, 4, 0x01, 0x00
+    .byte 19, 255, 0x01, 0x80
+    .short 4
+    .short 0
+    .size data_02119600, . - data_02119600
+; plAnimTable[53], plAnimTable[55]
+    .global data_02119610
+    .type data_02119610, @object
+data_02119610:
+    .byte 19, 4, 0x01, 0x00
+    .byte 26, 4, 0x01, 0x00
+    .byte 27, 4, 0x01, 0x01
+    .byte 26, 4, 0x01, 0x00
+    .size data_02119610, . - data_02119610
+; plAnimTable[69], plAnimTable[71]
+    .global data_02119620
+    .type data_02119620, @object
+data_02119620:
+    .byte 28, 16, 0x01, 0x01
+    .byte 29, 8, 0x01, 0x01
+    .byte 30, 8, 0x01, 0x01
+    .byte 31, 16, 0x01, 0x01
+    .byte 32, 8, 0x01, 0x01
+    .byte 33, 8, 0x01, 0x01
+    .byte 28, 16, 0x01, 0x01
+    .byte 29, 8, 0x01, 0x01
+    .byte 30, 8, 0x01, 0x01
+    .byte 31, 16, 0x01, 0x01
+    .byte 32, 8, 0x01, 0x01
+    .byte 33, 8, 0x01, 0x01
+    .byte 28, 16, 0x01, 0x01
+    .byte 29, 8, 0x01, 0x01
+    .byte 30, 8, 0x01, 0x01
+    .byte 31, 16, 0x01, 0x01
+    .byte 32, 8, 0x01, 0x01
+    .byte 33, 8, 0x01, 0x01
+    .byte 231, 16, 0x01, 0x01
+    .byte 232, 8, 0x01, 0x01
+    .byte 233, 8, 0x01, 0x01
+    .byte 234, 16, 0x01, 0x01
+    .byte 235, 8, 0x01, 0x01
+    .byte 236, 8, 0x01, 0x81
+    .short 24
+    .short 0
+    .size data_02119620, . - data_02119620
+; plAnimTable[120]
+    .global data_02119684
+    .type data_02119684, @object
+data_02119684:
+    .byte 34, 4, 0x00, 0x00
+    .byte 35, 4, 0x00, 0x00
+    .byte 36, 255, 0x00, 0x80
+    .short 4
+    .short 0
+    .size data_02119684, . - data_02119684
+; plAnimTable[52]
+    .global data_02119694
+    .type data_02119694, @object
+data_02119694:
+    .byte 36, 4, 0x00, 0x00
+    .byte 43, 4, 0x00, 0x00
+    .byte 44, 4, 0x00, 0x01
+    .byte 43, 4, 0x00, 0x00
+    .size data_02119694, . - data_02119694
+; plAnimTable[68]
+    .global data_021196a4
+    .type data_021196a4, @object
+data_021196a4:
+    .byte 45, 16, 0x00, 0x01
+    .byte 46, 8, 0x00, 0x01
+    .byte 47, 8, 0x00, 0x01
+    .byte 48, 16, 0x00, 0x01
+    .byte 49, 8, 0x00, 0x01
+    .byte 50, 8, 0x00, 0x01
+    .byte 45, 16, 0x00, 0x01
+    .byte 46, 8, 0x00, 0x01
+    .byte 47, 8, 0x00, 0x01
+    .byte 48, 16, 0x00, 0x01
+    .byte 49, 8, 0x00, 0x01
+    .byte 50, 8, 0x00, 0x01
+    .byte 45, 16, 0x00, 0x01
+    .byte 46, 8, 0x00, 0x01
+    .byte 47, 8, 0x00, 0x01
+    .byte 48, 16, 0x00, 0x01
+    .byte 49, 8, 0x00, 0x01
+    .byte 50, 8, 0x00, 0x01
+    .byte 243, 16, 0x00, 0x01
+    .byte 244, 8, 0x00, 0x01
+    .byte 245, 8, 0x00, 0x01
+    .byte 246, 16, 0x00, 0x01
+    .byte 247, 8, 0x00, 0x01
+    .byte 248, 8, 0x00, 0x81
+    .short 24
+    .short 0
+    .size data_021196a4, . - data_021196a4
+; plAnimTable[82]
+    .global data_02119708
+    .type data_02119708, @object
+data_02119708:
+    .byte 110, 4, 0x00, 0x00
+    .byte 109, 4, 0x00, 0x00
+    .byte 108, 4, 0x00, 0x00
+    .byte 109, 2, 0x00, 0x00
+    .byte 110, 4, 0x00, 0x00
+    .byte 111, 4, 0x00, 0x00
+    .byte 112, 4, 0x00, 0x00
+    .byte 111, 4, 0x00, 0x80
+    .short 32
+    .short 0
+    .size data_02119708, . - data_02119708
+; plAnimTable[81], plAnimTable[83]
+    .global data_0211972c
+    .type data_0211972c, @object
+data_0211972c:
+    .byte 115, 4, 0x01, 0x00
+    .byte 114, 4, 0x01, 0x00
+    .byte 113, 4, 0x01, 0x00
+    .byte 114, 2, 0x01, 0x00
+    .byte 115, 4, 0x01, 0x00
+    .byte 116, 4, 0x01, 0x00
+    .byte 117, 4, 0x01, 0x00
+    .byte 116, 4, 0x01, 0x80
+    .short 32
+    .short 0
+    .size data_0211972c, . - data_0211972c
+; plAnimTable[80]
+    .global data_02119750
+    .type data_02119750, @object
+data_02119750:
+    .byte 120, 4, 0x00, 0x00
+    .byte 119, 4, 0x00, 0x00
+    .byte 118, 4, 0x00, 0x00
+    .byte 119, 2, 0x00, 0x00
+    .byte 120, 4, 0x00, 0x00
+    .byte 121, 4, 0x00, 0x00
+    .byte 122, 4, 0x00, 0x00
+    .byte 121, 4, 0x00, 0x80
+    .short 32
+    .short 0
+    .size data_02119750, . - data_02119750
+; plAnimTable[74]
+    .global data_02119774
+    .type data_02119774, @object
+data_02119774:
+    .byte 123, 4, 0x00, 0x00
+    .byte 124, 4, 0x00, 0x00
+    .size data_02119774, . - data_02119774
+; plAnimTable[126]
+    .global data_0211977c
+    .type data_0211977c, @object
+data_0211977c:
+    .byte 125, 4, 0x00, 0x00
+    .byte 126, 4, 0x00, 0x01
+    .byte 127, 4, 0x00, 0x81
+    .short 12
+    .short 0
+    .size data_0211977c, . - data_0211977c
+; plAnimTable[73], plAnimTable[75]
+    .global data_0211978c
+    .type data_0211978c, @object
+data_0211978c:
+    .byte 129, 4, 0x01, 0x00
+    .byte 130, 4, 0x01, 0x00
+    .size data_0211978c, . - data_0211978c
+; plAnimTable[125], plAnimTable[127]
+    .global data_02119794
+    .type data_02119794, @object
+data_02119794:
+    .byte 131, 4, 0x01, 0x00
+    .byte 132, 4, 0x01, 0x01
+    .byte 133, 4, 0x01, 0x81
+    .short 12
+    .short 0
+    .size data_02119794, . - data_02119794
+; plAnimTable[72]
+    .global data_021197a4
+    .type data_021197a4, @object
+data_021197a4:
+    .byte 135, 4, 0x00, 0x00
+    .byte 136, 4, 0x00, 0x00
+    .size data_021197a4, . - data_021197a4
+; plAnimTable[124]
+    .global data_021197ac
+    .type data_021197ac, @object
+data_021197ac:
+    .byte 137, 4, 0x00, 0x00
+    .byte 138, 4, 0x00, 0x01
+    .byte 139, 4, 0x00, 0x81
+    .short 12
+    .size data_021197ac, . - data_021197ac
+; plAnimTable[90]
+    .global data_021197ba
+    .type data_021197ba, @object
+data_021197ba:
+    .byte 141, 4, 0x00, 0x00
+    .byte 142, 4, 0x00, 0x00
+    .byte 143, 4, 0x00, 0x00
+    .byte 144, 4, 0x00, 0x00
+    .byte 145, 4, 0x00, 0x00
+    .byte 146, 4, 0x00, 0x00
+    .byte 147, 4, 0x00, 0x00
+    .byte 148, 4, 0x00, 0x00
+    .byte 149, 4, 0x00, 0x00
+    .byte 150, 4, 0x00, 0x00
+    .byte 151, 4, 0x00, 0x00
+    .byte 152, 4, 0x00, 0x00
+    .byte 153, 4, 0x00, 0x00
+    .byte 154, 4, 0x00, 0x00
+    .byte 155, 4, 0x00, 0x00
+    .byte 156, 4, 0x00, 0x00
+    .byte 157, 4, 0x00, 0x00
+    .byte 158, 4, 0x00, 0x00
+    .byte 159, 4, 0x00, 0x00
+    .byte 160, 4, 0x00, 0x00
+    .byte 161, 4, 0x00, 0x00
+    .byte 162, 4, 0x00, 0x00
+    .byte 163, 4, 0x00, 0x00
+    .byte 164, 4, 0x00, 0x80
+    .short 96
+    .size data_021197ba, . - data_021197ba
+; plAnimTable[89], plAnimTable[91]
+    .global data_0211981c
+    .type data_0211981c, @object
+data_0211981c:
+    .byte 165, 4, 0x01, 0x00
+    .byte 166, 4, 0x01, 0x00
+    .byte 167, 4, 0x01, 0x00
+    .byte 168, 4, 0x01, 0x00
+    .byte 169, 4, 0x01, 0x00
+    .byte 170, 4, 0x01, 0x00
+    .byte 171, 4, 0x01, 0x00
+    .byte 172, 4, 0x01, 0x00
+    .byte 173, 4, 0x01, 0x00
+    .byte 174, 4, 0x01, 0x00
+    .byte 175, 4, 0x01, 0x00
+    .byte 176, 4, 0x01, 0x00
+    .byte 177, 4, 0x01, 0x00
+    .byte 178, 4, 0x01, 0x00
+    .byte 179, 4, 0x01, 0x00
+    .byte 180, 4, 0x01, 0x00
+    .byte 181, 4, 0x01, 0x00
+    .byte 182, 4, 0x01, 0x00
+    .byte 183, 4, 0x01, 0x00
+    .byte 184, 4, 0x01, 0x00
+    .byte 185, 4, 0x01, 0x00
+    .byte 186, 4, 0x01, 0x00
+    .byte 187, 4, 0x01, 0x00
+    .byte 188, 4, 0x01, 0x80
+    .short 96
+    .size data_0211981c, . - data_0211981c
+; plAnimTable[88]
+    .global data_0211987e
+    .type data_0211987e, @object
+data_0211987e:
+    .byte 189, 4, 0x00, 0x00
+    .byte 190, 4, 0x00, 0x00
+    .byte 191, 4, 0x00, 0x00
+    .byte 192, 4, 0x00, 0x00
+    .byte 193, 4, 0x00, 0x00
+    .byte 194, 4, 0x00, 0x00
+    .byte 195, 4, 0x00, 0x00
+    .byte 196, 4, 0x00, 0x00
+    .byte 197, 4, 0x00, 0x00
+    .byte 198, 4, 0x00, 0x00
+    .byte 199, 4, 0x00, 0x00
+    .byte 200, 4, 0x00, 0x00
+    .byte 201, 4, 0x00, 0x00
+    .byte 202, 4, 0x00, 0x00
+    .byte 203, 4, 0x00, 0x00
+    .byte 204, 4, 0x00, 0x00
+    .byte 205, 4, 0x00, 0x00
+    .byte 206, 4, 0x00, 0x00
+    .byte 207, 4, 0x00, 0x00
+    .byte 208, 4, 0x00, 0x00
+    .byte 209, 4, 0x00, 0x00
+    .byte 210, 4, 0x00, 0x00
+    .byte 211, 4, 0x00, 0x00
+    .byte 212, 4, 0x00, 0x80
+    .short 96
+    .size data_0211987e, . - data_0211987e
+; plAnimTable[22]
+    .global data_021198e0
+    .type data_021198e0, @object
+data_021198e0:
+    .byte 142, 3, 0x00, 0x00
+    .byte 143, 3, 0x00, 0x00
+    .byte 144, 3, 0x00, 0x80
+    .short 12
+    .short 0
+    .size data_021198e0, . - data_021198e0
+; plAnimTable[21], plAnimTable[23]
+    .global data_021198f0
+    .type data_021198f0, @object
+data_021198f0:
+    .byte 145, 3, 0x01, 0x00
+    .byte 146, 3, 0x01, 0x00
+    .byte 147, 3, 0x01, 0x80
+    .short 12
+    .short 0
+    .size data_021198f0, . - data_021198f0
+; plAnimTable[20]
+    .global data_02119900
+    .type data_02119900, @object
+data_02119900:
+    .byte 148, 3, 0x00, 0x00
+    .byte 149, 3, 0x00, 0x00
+    .byte 150, 3, 0x00, 0x80
+    .short 12
+    .short 0
+    .size data_02119900, . - data_02119900
+; plAnimTable[168]
+    .global data_02119910
+    .type data_02119910, @object
+data_02119910:
+    .byte 235, 8, 0x00, 0x00
+    .byte 236, 8, 0x00, 0x00
+    .byte 237, 8, 0x00, 0x00
+    .byte 238, 8, 0x00, 0x00
+    .size data_02119910, . - data_02119910
+; plAnimTable[171]
+    .global data_02119920
+    .type data_02119920, @object
+data_02119920:
+    .byte 239, 8, 0x00, 0x01
+    .byte 240, 8, 0x00, 0x01
+    .byte 240, 255, 0x00, 0x81
+    .short 4
+    .short 0
+    .size data_02119920, . - data_02119920
+; plAnimTable[26]
+    .global data_02119930
+    .type data_02119930, @object
+data_02119930:
+    .byte 151, 3, 0x00, 0x38
+    .byte 152, 2, 0x00, 0x3a
+    .byte 153, 2, 0x00, 0x01
+    .byte 154, 3, 0x00, 0x00
+    .byte 155, 4, 0x00, 0x00
+    .byte 156, 3, 0x00, 0x00
+    .byte 156, 3, 0x00, 0x80
+    .size data_02119930, . - data_02119930
+; plAnimTable[25], plAnimTable[27]
+    .global data_0211994c
+    .type data_0211994c, @object
+data_0211994c:
+    .byte 157, 3, 0x01, 0x3c
+    .byte 158, 2, 0x01, 0x3e
+    .byte 159, 2, 0x01, 0x01
+    .byte 160, 3, 0x01, 0x00
+    .byte 161, 4, 0x01, 0x00
+    .byte 162, 3, 0x01, 0x00
+    .byte 162, 3, 0x01, 0x80
+    .size data_0211994c, . - data_0211994c
+; plAnimTable[24]
+    .global data_02119968
+    .type data_02119968, @object
+data_02119968:
+    .byte 163, 3, 0x00, 0x40
+    .byte 164, 2, 0x00, 0x42
+    .byte 165, 2, 0x00, 0x01
+    .byte 166, 3, 0x00, 0x00
+    .byte 167, 4, 0x00, 0x00
+    .byte 168, 3, 0x00, 0x00
+    .byte 168, 3, 0x00, 0x80
+    .size data_02119968, . - data_02119968
+; plAnimTable[30]
+    .global data_02119984
+    .type data_02119984, @object
+data_02119984:
+    .byte 0, 5, 0x00, 0x00
+    .byte 1, 5, 0x00, 0x00
+    .size data_02119984, . - data_02119984
+; plAnimTable[134]
+    .global data_0211998c
+    .type data_0211998c, @object
+data_0211998c:
+    .byte 2, 255, 0x00, 0x80
+    .short 4
+    .short 0
+    .size data_0211998c, . - data_0211998c
+; plAnimTable[130]
+    .global data_02119994
+    .type data_02119994, @object
+data_02119994:
+    .byte 3, 1, 0x00, 0x01
+    .byte 3, 5, 0x00, 0x00
+    .byte 4, 6, 0x00, 0x00
+    .byte 5, 9, 0x00, 0x00
+    .byte 5, 255, 0x00, 0x80
+    .size data_02119994, . - data_02119994
+; plAnimTable[29], plAnimTable[31]
+    .global data_021199a8
+    .type data_021199a8, @object
+data_021199a8:
+    .byte 6, 5, 0x01, 0x00
+    .byte 7, 5, 0x01, 0x00
+    .size data_021199a8, . - data_021199a8
+; plAnimTable[133], plAnimTable[135]
+    .global data_021199b0
+    .type data_021199b0, @object
+data_021199b0:
+    .byte 8, 255, 0x01, 0x80
+    .short 4
+    .short 0
+    .size data_021199b0, . - data_021199b0
+; plAnimTable[129], plAnimTable[131]
+    .global data_021199b8
+    .type data_021199b8, @object
+data_021199b8:
+    .byte 9, 1, 0x01, 0x01
+    .byte 9, 5, 0x01, 0x00
+    .byte 10, 6, 0x01, 0x00
+    .byte 11, 9, 0x01, 0x00
+    .byte 11, 255, 0x01, 0x80
+    .size data_021199b8, . - data_021199b8
+; plAnimTable[28]
+    .global data_021199cc
+    .type data_021199cc, @object
+data_021199cc:
+    .byte 12, 5, 0x00, 0x00
+    .byte 13, 5, 0x00, 0x00
+    .size data_021199cc, . - data_021199cc
+; plAnimTable[132]
+    .global data_021199d4
+    .type data_021199d4, @object
+data_021199d4:
+    .byte 14, 255, 0x00, 0x80
+    .short 4
+    .short 0
+    .size data_021199d4, . - data_021199d4
+; plAnimTable[128]
+    .global data_021199dc
+    .type data_021199dc, @object
+data_021199dc:
+    .byte 15, 1, 0x00, 0x01
+    .byte 15, 5, 0x00, 0x00
+    .byte 16, 6, 0x00, 0x00
+    .byte 17, 9, 0x00, 0x00
+    .byte 17, 255, 0x00, 0x80
+    .size data_021199dc, . - data_021199dc
+; plAnimTable[138]
+    .global data_021199f0
+    .type data_021199f0, @object
+data_021199f0:
+    .byte 18, 8, 0x00, 0x00
+    .byte 19, 8, 0x00, 0x00
+    .byte 20, 8, 0x00, 0x00
+    .byte 21, 8, 0x00, 0x00
+    .byte 22, 8, 0x00, 0x00
+    .byte 23, 8, 0x00, 0x00
+    .byte 24, 8, 0x00, 0x00
+    .byte 25, 8, 0x00, 0x80
+    .short 32
+    .short 0
+    .size data_021199f0, . - data_021199f0
+; plAnimTable[137], plAnimTable[139]
+    .global data_02119a14
+    .type data_02119a14, @object
+data_02119a14:
+    .byte 26, 8, 0x01, 0x00
+    .byte 27, 8, 0x01, 0x00
+    .byte 28, 8, 0x01, 0x00
+    .byte 29, 8, 0x01, 0x00
+    .byte 30, 8, 0x01, 0x00
+    .byte 31, 8, 0x01, 0x00
+    .byte 32, 8, 0x01, 0x00
+    .byte 33, 8, 0x01, 0x80
+    .short 32
+    .short 0
+    .size data_02119a14, . - data_02119a14
+; plAnimTable[136]
+    .global data_02119a38
+    .type data_02119a38, @object
+data_02119a38:
+    .byte 34, 8, 0x00, 0x00
+    .byte 35, 8, 0x00, 0x00
+    .byte 36, 8, 0x00, 0x00
+    .byte 37, 8, 0x00, 0x00
+    .byte 38, 8, 0x00, 0x00
+    .byte 39, 8, 0x00, 0x00
+    .byte 40, 8, 0x00, 0x00
+    .byte 41, 8, 0x00, 0x80
+    .short 32
+    .short 0
+    .size data_02119a38, . - data_02119a38
+; plAnimTable[86]
+    .global data_02119a5c
+    .type data_02119a5c, @object
+data_02119a5c:
+    .byte 169, 2, 0x00, 0x00
+    .byte 171, 2, 0x00, 0x00
+    .byte 173, 2, 0x00, 0x00
+    .size data_02119a5c, . - data_02119a5c
+; plAnimTable[102]
+    .global data_02119a68
+    .type data_02119a68, @object
+data_02119a68:
+    .byte 172, 255, 0x00, 0x80
+    .short 4
+    .short 0
+    .size data_02119a68, . - data_02119a68
+; plAnimTable[85], plAnimTable[87]
+    .global data_02119a70
+    .type data_02119a70, @object
+data_02119a70:
+    .byte 174, 2, 0x01, 0x00
+    .byte 176, 2, 0x01, 0x00
+    .byte 178, 2, 0x01, 0x00
+    .size data_02119a70, . - data_02119a70
+; plAnimTable[101], plAnimTable[103]
+    .global data_02119a7c
+    .type data_02119a7c, @object
+data_02119a7c:
+    .byte 177, 255, 0x01, 0x80
+    .short 4
+    .short 0
+    .size data_02119a7c, . - data_02119a7c
+; plAnimTable[84]
+    .global data_02119a84
+    .type data_02119a84, @object
+data_02119a84:
+    .byte 179, 2, 0x00, 0x00
+    .byte 181, 2, 0x00, 0x00
+    .byte 183, 2, 0x00, 0x00
+    .size data_02119a84, . - data_02119a84
+; plAnimTable[100]
+    .global data_02119a90
+    .type data_02119a90, @object
+data_02119a90:
+    .byte 182, 255, 0x00, 0x80
+    .short 4
+    .short 0
+    .size data_02119a90, . - data_02119a90
+; plAnimTable[98]
+    .global data_02119a98
+    .type data_02119a98, @object
+data_02119a98:
+    .byte 184, 6, 0x00, 0x00
+    .byte 185, 6, 0x00, 0x00
+    .byte 186, 6, 0x00, 0x00
+    .byte 187, 6, 0x00, 0x00
+    .byte 188, 6, 0x00, 0x00
+    .byte 189, 6, 0x00, 0x00
+    .byte 190, 6, 0x00, 0x00
+    .byte 191, 6, 0x00, 0x80
+    .short 32
+    .short 0
+    .size data_02119a98, . - data_02119a98
+; plAnimTable[97], plAnimTable[99]
+    .global data_02119abc
+    .type data_02119abc, @object
+data_02119abc:
+    .byte 192, 6, 0x01, 0x00
+    .byte 193, 6, 0x01, 0x00
+    .byte 194, 6, 0x01, 0x00
+    .byte 195, 6, 0x01, 0x00
+    .byte 196, 6, 0x01, 0x00
+    .byte 197, 6, 0x01, 0x00
+    .byte 198, 6, 0x01, 0x00
+    .byte 199, 6, 0x01, 0x80
+    .short 32
+    .size data_02119abc, . - data_02119abc
+; plAnimTable[96]
+    .global data_02119ade
+    .type data_02119ade, @object
+data_02119ade:
+    .byte 200, 6, 0x00, 0x00
+    .byte 201, 6, 0x00, 0x00
+    .byte 202, 6, 0x00, 0x00
+    .byte 203, 6, 0x00, 0x00
+    .byte 204, 6, 0x00, 0x00
+    .byte 205, 6, 0x00, 0x00
+    .byte 206, 6, 0x00, 0x00
+    .byte 207, 6, 0x00, 0x80
+    .short 32
+    .size data_02119ade, . - data_02119ade
+; plAnimTable[142]
+    .global data_02119b00
+    .type data_02119b00, @object
+data_02119b00:
+    .byte 42, 4, 0x00, 0x00
+    .byte 43, 4, 0x00, 0x00
+    .byte 44, 5, 0x00, 0x00
+    .byte 45, 5, 0x00, 0x00
+    .byte 46, 5, 0x00, 0x00
+    .byte 45, 5, 0x00, 0x80
+    .short 16
+    .short 0
+    .size data_02119b00, . - data_02119b00
+; plAnimTable[141], plAnimTable[143]
+    .global data_02119b1c
+    .type data_02119b1c, @object
+data_02119b1c:
+    .byte 47, 4, 0x01, 0x00
+    .byte 48, 4, 0x01, 0x00
+    .byte 49, 5, 0x01, 0x00
+    .byte 50, 5, 0x01, 0x00
+    .byte 51, 5, 0x01, 0x00
+    .byte 50, 5, 0x01, 0x80
+    .short 16
+    .short 0
+    .size data_02119b1c, . - data_02119b1c
+; plAnimTable[140]
+    .global data_02119b38
+    .type data_02119b38, @object
+data_02119b38:
+    .byte 52, 4, 0x00, 0x00
+    .byte 53, 4, 0x00, 0x00
+    .byte 54, 5, 0x00, 0x00
+    .byte 55, 5, 0x00, 0x00
+    .byte 56, 5, 0x00, 0x00
+    .byte 55, 5, 0x00, 0x80
+    .short 16
+    .short 0
+    .size data_02119b38, . - data_02119b38
+; plAnimTable[146]
+    .global data_02119b54
+    .type data_02119b54, @object
+data_02119b54:
+    .byte 57, 8, 0x00, 0x00
+    .byte 58, 8, 0x00, 0x00
+    .byte 59, 8, 0x00, 0x00
+    .byte 60, 8, 0x00, 0x80
+    .short 16
+    .short 0
+    .size data_02119b54, . - data_02119b54
+; plAnimTable[145], plAnimTable[147]
+    .global data_02119b68
+    .type data_02119b68, @object
+data_02119b68:
+    .byte 65, 8, 0x01, 0x00
+    .byte 66, 8, 0x01, 0x00
+    .byte 67, 8, 0x01, 0x00
+    .byte 68, 8, 0x01, 0x80
+    .short 16
+    .short 0
+    .size data_02119b68, . - data_02119b68
+; plAnimTable[144]
+    .global data_02119b7c
+    .type data_02119b7c, @object
+data_02119b7c:
+    .byte 73, 8, 0x00, 0x00
+    .byte 74, 8, 0x00, 0x00
+    .byte 75, 8, 0x00, 0x00
+    .byte 76, 8, 0x00, 0x80
+    .short 16
+    .short 0
+    .size data_02119b7c, . - data_02119b7c
+; plAnimTable[150]
+    .global data_02119b90
+    .type data_02119b90, @object
+data_02119b90:
+    .byte 61, 8, 0x00, 0x00
+    .byte 62, 8, 0x00, 0x00
+    .byte 63, 8, 0x00, 0x00
+    .byte 64, 8, 0x00, 0x80
+    .short 16
+    .short 0
+    .size data_02119b90, . - data_02119b90
+; plAnimTable[149], plAnimTable[151]
+    .global data_02119ba4
+    .type data_02119ba4, @object
+data_02119ba4:
+    .byte 69, 8, 0x01, 0x00
+    .byte 70, 8, 0x01, 0x00
+    .byte 71, 8, 0x01, 0x00
+    .byte 72, 8, 0x01, 0x80
+    .short 16
+    .short 0
+    .size data_02119ba4, . - data_02119ba4
+; plAnimTable[148]
+    .global data_02119bb8
+    .type data_02119bb8, @object
+data_02119bb8:
+    .byte 77, 8, 0x00, 0x00
+    .byte 78, 8, 0x00, 0x00
+    .byte 79, 8, 0x00, 0x00
+    .byte 80, 8, 0x00, 0x80
+    .short 16
+    .size data_02119bb8, . - data_02119bb8
+; plAnimTable[162]
+    .global data_02119bca
+    .type data_02119bca, @object
+data_02119bca:
+    .byte 168, 4, 0x00, 0x00
+    .byte 169, 4, 0x00, 0x80
+    .short 8
+    .size data_02119bca, . - data_02119bca
+; plAnimTable[161], plAnimTable[163]
+    .global data_02119bd4
+    .type data_02119bd4, @object
+data_02119bd4:
+    .byte 170, 4, 0x01, 0x00
+    .byte 171, 4, 0x01, 0x80
+    .short 8
+    .size data_02119bd4, . - data_02119bd4
+; plAnimTable[160]
+    .global data_02119bde
+    .type data_02119bde, @object
+data_02119bde:
+    .byte 172, 4, 0x00, 0x00
+    .byte 173, 4, 0x00, 0x80
+    .short 8
+    .size data_02119bde, . - data_02119bde
+; plAnimTable[169]
+    .global data_02119be8
+    .type data_02119be8, @object
+data_02119be8:
+    .byte 241, 15, 0x00, 0x00
+    .byte 241, 53, 0x00, 0x00
+    .byte 241, 1, 0x00, 0x01
+    .size data_02119be8, . - data_02119be8
+; plAnimTable[173]
+    .global data_02119bf4
+    .type data_02119bf4, @object
+data_02119bf4:
+    .byte 242, 1, 0x00, 0x00
+    .byte 243, 255, 0x00, 0x80
+    .size data_02119bf4, . - data_02119bf4
+; plAnimTable[170]
+    .global data_02119bfc
+    .type data_02119bfc, @object
+data_02119bfc:
+    .byte 94, 255, 0x00, 0x80
+    .short 4
+    .short 0
+    .size data_02119bfc, . - data_02119bfc
+; plAnimTable[172]
+    .global data_02119c04
+    .type data_02119c04, @object
+data_02119c04:
+    .byte 93, 255, 0x00, 0x00
+    .size data_02119c04, . - data_02119c04
+; plAnimTable[176]
+    .global data_02119c08
+    .type data_02119c08, @object
+data_02119c08:
+    .byte 81, 4, 0x00, 0x00
+    .byte 82, 4, 0x00, 0x00
+    .byte 83, 4, 0x00, 0x80
+    .short 12
+    .short 0
+    .size data_02119c08, . - data_02119c08
+; plAnimTable[194]
+    .global data_02119c18
+    .type data_02119c18, @object
+data_02119c18:
+    .byte 174, 4, 0x00, 0x00
+    .byte 175, 4, 0x00, 0x00
+    .byte 176, 4, 0x00, 0x80
+    .short 12
+    .short 0
+    .size data_02119c18, . - data_02119c18
+; plAnimTable[154]
+    .global data_02119c28
+    .type data_02119c28, @object
+data_02119c28:
+    .byte 95, 255, 0x00, 0x80
+    .short 4
+    .short 0
+    .size data_02119c28, . - data_02119c28
+; plAnimTable[153], plAnimTable[155]
+    .global data_02119c30
+    .type data_02119c30, @object
+data_02119c30:
+    .byte 96, 255, 0x01, 0x80
+    .short 4
+    .short 0
+    .size data_02119c30, . - data_02119c30
+; plAnimTable[152]
+    .global data_02119c38
+    .type data_02119c38, @object
+data_02119c38:
+    .byte 97, 255, 0x00, 0x80
+    .short 4
+    .short 0
+    .size data_02119c38, . - data_02119c38
+; plAnimTable[177]
+    .global data_02119c40
+    .type data_02119c40, @object
+data_02119c40:
+    .byte 103, 5, 0x00, 0x00
+    .byte 104, 5, 0x00, 0x00
+    .byte 105, 6, 0x00, 0x00
+    .byte 106, 2, 0x00, 0x00
+    .byte 107, 2, 0x00, 0x00
+    .byte 108, 2, 0x00, 0x00
+    .byte 109, 4, 0x00, 0x00
+    .byte 110, 4, 0x00, 0x00
+    .byte 111, 4, 0x00, 0x00
+    .byte 112, 255, 0x00, 0x80
+    .size data_02119c40, . - data_02119c40
+; plAnimTable[158]
+    .global data_02119c68
+    .type data_02119c68, @object
+data_02119c68:
+    .byte 113, 2, 0x00, 0x00
+    .byte 114, 2, 0x00, 0x00
+    .byte 115, 2, 0x00, 0x00
+    .byte 116, 2, 0x00, 0x00
+    .byte 117, 2, 0x00, 0x00
+    .byte 118, 2, 0x00, 0x00
+    .byte 119, 2, 0x00, 0x00
+    .byte 120, 2, 0x00, 0x00
+    .byte 121, 2, 0x00, 0x00
+    .byte 122, 2, 0x00, 0x80
+    .short 40
+    .short 0
+    .size data_02119c68, . - data_02119c68
+; plAnimTable[157], plAnimTable[159]
+    .global data_02119c94
+    .type data_02119c94, @object
+data_02119c94:
+    .byte 123, 2, 0x01, 0x00
+    .byte 124, 2, 0x01, 0x00
+    .byte 125, 2, 0x01, 0x00
+    .byte 126, 2, 0x01, 0x00
+    .byte 127, 2, 0x01, 0x00
+    .byte 128, 2, 0x01, 0x00
+    .byte 129, 2, 0x01, 0x00
+    .byte 130, 2, 0x01, 0x00
+    .byte 131, 2, 0x01, 0x00
+    .byte 132, 2, 0x01, 0x80
+    .short 40
+    .short 0
+    .size data_02119c94, . - data_02119c94
+; plAnimTable[156]
+    .global data_02119cc0
+    .type data_02119cc0, @object
+data_02119cc0:
+    .byte 133, 2, 0x00, 0x00
+    .byte 134, 2, 0x00, 0x00
+    .byte 135, 2, 0x00, 0x00
+    .byte 136, 2, 0x00, 0x00
+    .byte 137, 2, 0x00, 0x00
+    .byte 138, 2, 0x00, 0x00
+    .byte 139, 2, 0x00, 0x00
+    .byte 140, 2, 0x00, 0x00
+    .byte 141, 2, 0x00, 0x00
+    .byte 142, 2, 0x00, 0x80
+    .short 40
+    .size data_02119cc0, . - data_02119cc0
+; plAnimTable[191]
+    .global data_02119cea
+    .type data_02119cea, @object
+data_02119cea:
+    .byte 143, 255, 0x00, 0x80
+    .short 4
+    .size data_02119cea, . - data_02119cea
+; plAnimTable[192]
+    .global data_02119cf0
+    .type data_02119cf0, @object
+data_02119cf0:
+    .byte 144, 4, 0x00, 0x00
+    .byte 145, 255, 0x00, 0x80
+    .short 4
+    .size data_02119cf0, . - data_02119cf0
+; plAnimTable[190]
+    .global data_02119cfa
+    .type data_02119cfa, @object
+data_02119cfa:
+    .byte 146, 4, 0x00, 0x00
+    .byte 147, 255, 0x00, 0x80
+    .short 4
+    .size data_02119cfa, . - data_02119cfa
+; plAnimTable[188]
+    .global data_02119d04
+    .type data_02119d04, @object
+data_02119d04:
+    .byte 148, 255, 0x01, 0x80
+    .short 4
+    .size data_02119d04, . - data_02119d04
+; plAnimTable[189]
+    .global data_02119d0a
+    .type data_02119d0a, @object
+data_02119d0a:
+    .byte 149, 4, 0x01, 0x00
+    .byte 150, 255, 0x01, 0x80
+    .short 4
+    .size data_02119d0a, . - data_02119d0a
+; plAnimTable[187]
+    .global data_02119d14
+    .type data_02119d14, @object
+data_02119d14:
+    .byte 151, 4, 0x01, 0x00
+    .byte 152, 255, 0x01, 0x80
+    .short 4
+    .size data_02119d14, . - data_02119d14
+; plAnimTable[185]
+    .global data_02119d1e
+    .type data_02119d1e, @object
+data_02119d1e:
+    .byte 153, 255, 0x01, 0x80
+    .short 4
+    .size data_02119d1e, . - data_02119d1e
+; plAnimTable[186]
+    .global data_02119d24
+    .type data_02119d24, @object
+data_02119d24:
+    .byte 154, 4, 0x01, 0x00
+    .byte 155, 255, 0x01, 0x80
+    .short 4
+    .size data_02119d24, . - data_02119d24
+; plAnimTable[184]
+    .global data_02119d2e
+    .type data_02119d2e, @object
+data_02119d2e:
+    .byte 156, 4, 0x01, 0x00
+    .byte 157, 255, 0x01, 0x80
+    .short 4
+    .size data_02119d2e, . - data_02119d2e
+; plAnimTable[182]
+    .global data_02119d38
+    .type data_02119d38, @object
+data_02119d38:
+    .byte 158, 255, 0x00, 0x80
+    .short 4
+    .size data_02119d38, . - data_02119d38
+; plAnimTable[183]
+    .global data_02119d3e
+    .type data_02119d3e, @object
+data_02119d3e:
+    .byte 159, 4, 0x00, 0x00
+    .byte 160, 255, 0x00, 0x80
+    .short 4
+    .size data_02119d3e, . - data_02119d3e
+; plAnimTable[181]
+    .global data_02119d48
+    .type data_02119d48, @object
+data_02119d48:
+    .byte 161, 4, 0x00, 0x00
+    .byte 162, 255, 0x00, 0x80
+    .short 4
+    .size data_02119d48, . - data_02119d48
+; plAnimTable[179]
+    .global data_02119d52
+    .type data_02119d52, @object
+data_02119d52:
+    .byte 163, 255, 0x00, 0x80
+    .short 4
+    .size data_02119d52, . - data_02119d52
+; plAnimTable[180]
+    .global data_02119d58
+    .type data_02119d58, @object
+data_02119d58:
+    .byte 164, 4, 0x00, 0x00
+    .byte 165, 255, 0x00, 0x80
+    .short 4
+    .size data_02119d58, . - data_02119d58
+; plAnimTable[178]
+    .global data_02119d62
+    .type data_02119d62, @object
+data_02119d62:
+    .byte 166, 4, 0x00, 0x00
+    .byte 167, 255, 0x00, 0x80
+    .short 4
+    .size data_02119d62, . - data_02119d62
+; plAnimTable[193]
+    .global data_02119d6c
+    .type data_02119d6c, @object
+data_02119d6c:
+    .byte 109, 4, 0x00, 0x00
+    .byte 250, 4, 0x01, 0x00
+    .byte 114, 4, 0x01, 0x00
+    .byte 249, 4, 0x01, 0x00
+    .byte 119, 4, 0x00, 0x00
+    .byte 249, 4, 0x00, 0x00
+    .byte 114, 4, 0x00, 0x00
+    .byte 250, 4, 0x00, 0x80
+    .short 32
+    .size data_02119d6c, . - data_02119d6c
+; plAnimTable[195]
+    .global data_02119d8e
+    .type data_02119d8e, @object
+data_02119d8e:
+    .byte 244, 4, 0x00, 0x00
+    .byte 245, 3, 0x00, 0x00
+    .byte 246, 2, 0x00, 0x00
+    .byte 247, 2, 0x00, 0x00
+    .byte 248, 2, 0x00, 0x00
+    .byte 249, 2, 0x00, 0x00
+    .byte 250, 3, 0x00, 0x00
+    .byte 251, 3, 0x00, 0x00
+    .byte 252, 3, 0x00, 0x00
+    .byte 253, 255, 0x00, 0x80
+    .short 4
+    .size data_02119d8e, . - data_02119d8e
+; plAnimTable[164], plAnimTable[165], plAnimTable[166]
+    .global data_02119db8
+    .type data_02119db8, @object
+data_02119db8:
+    .byte 252, 3, 0x00, 0x00
+    .byte 253, 255, 0x00, 0x80
+    .short 4
+    .size data_02119db8, . - data_02119db8
+; plAnimTable[167]
+    .global data_02119dc2
+    .type data_02119dc2, @object
+data_02119dc2:
+    .byte 252, 3, 0x01, 0x00
+    .byte 253, 255, 0x01, 0x80
+    .short 4
+    .size data_02119dc2, . - data_02119dc2
+; plAnimTable[196]
+    .global data_02119dcc
+    .type data_02119dcc, @object
+data_02119dcc:
+    .byte 251, 3, 0x00, 0x00
+    .byte 252, 3, 0x00, 0x00
+    .byte 253, 3, 0x00, 0x80
+    .short 4
+    .short 0
+    .size data_02119dcc, . - data_02119dcc
+; Player animations (spriteIndex 0 to 2), by animIndex
+    .global plAnimTable
+    .type plAnimTable, @object
+plAnimTable:
+    .word data_02118bf4
+    .word data_02118bfc
+    .word data_02118c28
+    .word data_02118bfc
+    .word data_02118cac
+    .word data_02118c80
+    .word data_02118c54
+    .word data_02118c80
+    .word data_02118d58
+    .word data_02118d18
+    .word data_02118cd8
+    .word data_02118d18
+    .word data_021191e0
+    .word data_021191b4
+    .word data_02119188
+    .word data_021191b4
+    .word data_0211924c
+    .word data_0211922c
+    .word data_0211920c
+    .word data_0211922c
+    .word data_02119900
+    .word data_021198f0
+    .word data_021198e0
+    .word data_021198f0
+    .word data_02119968
+    .word data_0211994c
+    .word data_02119930
+    .word data_0211994c
+    .word data_021199cc
+    .word data_021199a8
+    .word data_02119984
+    .word data_021199a8
+    .word data_02119200
+    .word data_021191d4
+    .word data_021191a8
+    .word data_021191d4
+    .word data_02118e50
+    .word data_02118df4
+    .word data_02118d98
+    .word data_02118eac
+    .word data_02118fb8
+    .word data_02118f60
+    .word data_02118f08
+    .word data_02119010
+    .word data_0211930c
+    .word data_021192f4
+    .word data_021192dc
+    .word data_021192f4
+    .word data_021194c4
+    .word data_02119460
+    .word data_021193fc
+    .word data_02119460
+    .word data_02119694
+    .word data_02119610
+    .word data_0211958c
+    .word data_02119610
+    .word data_0211935c
+    .word data_02119340
+    .word data_02119324
+    .word data_02119340
+    .word data_021193d0
+    .word data_021193a4
+    .word data_02119378
+    .word data_021193a4
+    .word data_02119560
+    .word data_02119544
+    .word data_02119528
+    .word data_02119544
+    .word data_021196a4
+    .word data_02119620
+    .word data_0211959c
+    .word data_02119620
+    .word data_021197a4
+    .word data_0211978c
+    .word data_02119774
+    .word data_0211978c
+    .word data_0211931c
+    .word data_02119304
+    .word data_021192ec
+    .word data_02119304
+    .word data_02119750
+    .word data_0211972c
+    .word data_02119708
+    .word data_0211972c
+    .word data_02119a84
+    .word data_02119a70
+    .word data_02119a5c
+    .word data_02119a70
+    .word data_0211987e
+    .word data_0211981c
+    .word data_021197ba
+    .word data_0211981c
+    .word data_021192cc
+    .word data_021192bc
+    .word data_021192ac
+    .word data_021192bc
+    .word data_02119ade
+    .word data_02119abc
+    .word data_02119a98
+    .word data_02119abc
+    .word data_02119a90
+    .word data_02119a7c
+    .word data_02119a68
+    .word data_02119a7c
+    .word data_02118d8c
+    .word data_02118d4c
+    .word data_02118d0c
+    .word data_02118d4c
+    .word data_02119098
+    .word data_02119080
+    .word data_02119068
+    .word data_02119080
+    .word data_021190d8
+    .word data_021190c4
+    .word data_021190b0
+    .word data_021190c4
+    .word data_02119154
+    .word data_02119120
+    .word data_021190ec
+    .word data_02119120
+    .word data_02119684
+    .word data_02119600
+    .word data_0211957c
+    .word data_02119600
+    .word data_021197ac
+    .word data_02119794
+    .word data_0211977c
+    .word data_02119794
+    .word data_021199dc
+    .word data_021199b8
+    .word data_02119994
+    .word data_021199b8
+    .word data_021199d4
+    .word data_021199b0
+    .word data_0211998c
+    .word data_021199b0
+    .word data_02119a38
+    .word data_02119a14
+    .word data_021199f0
+    .word data_02119a14
+    .word data_02119b38
+    .word data_02119b1c
+    .word data_02119b00
+    .word data_02119b1c
+    .word data_02119b7c
+    .word data_02119b68
+    .word data_02119b54
+    .word data_02119b68
+    .word data_02119bb8
+    .word data_02119ba4
+    .word data_02119b90
+    .word data_02119ba4
+    .word data_02119c38
+    .word data_02119c30
+    .word data_02119c28
+    .word data_02119c30
+    .word data_02119cc0
+    .word data_02119c94
+    .word data_02119c68
+    .word data_02119c94
+    .word data_02119bde
+    .word data_02119bd4
+    .word data_02119bca
+    .word data_02119bd4
+    .word data_02119db8
+    .word data_02119db8
+    .word data_02119db8
+    .word data_02119dc2
+    .word data_02119910
+    .word data_02119be8
+    .word data_02119bfc
+    .word data_02119920
+    .word data_02119c04
+    .word data_02119bf4
+    .word data_0211926c
+    .word data_02119294
+    .word data_02119c08
+    .word data_02119c40
+    .word data_02119d62
+    .word data_02119d52
+    .word data_02119d58
+    .word data_02119d48
+    .word data_02119d38
+    .word data_02119d3e
+    .word data_02119d2e
+    .word data_02119d1e
+    .word data_02119d24
+    .word data_02119d14
+    .word data_02119d04
+    .word data_02119d0a
+    .word data_02119cfa
+    .word data_02119cea
+    .word data_02119cf0
+    .word data_02119d6c
+    .word data_02119c18
+    .word data_02119d8e
+    .word data_02119dcc
+    .size plAnimTable, . - plAnimTable
+    .global playerWorkPtrs
+    .type playerWorkPtrs, @object
+playerWorkPtrs:
+    .word playerWork
+    .word data_0212cf44
+    .word data_0212cfd8
+    .word data_0212d06c
+    .size playerWorkPtrs, . - playerWorkPtrs
+; wallFlags bits by direction; no reader found
+    .global data_0211a100
+    .type data_0211a100, @object
+data_0211a100:
+    .short 0x000e, 0xe000, 0x00e0, 0x0e00
+    .size data_0211a100, . - data_0211a100
+; D-pad key by facing
+    .global plFacingKeys
+    .type plFacingKeys, @object
+plFacingKeys:
+    .byte 0x40, 0x10, 0x80, 0x20
+    .size plFacingKeys, . - plFacingKeys
+    .global plFloorTypeTable
+    .type plFloorTypeTable, @object
+plFloorTypeTable:
+    .short 0x0043, 0x0004
+    .short 0x0003, 0x0008
+    .short 0x0002, 0x000c
+    .short 0x0048, 0x0010
+    .short 0x0049, 0x0014
+    .short 0x0001, 0x0018
+    .short 0x0012, 0x00b4
+    .short 0x0047, 0x00b0
+    .short 0x0004, 0x001c
+    .short 0x0053, 0x0020
+    .short 0x0054, 0x0024
+    .short 0x0055, 0x0028
+    .short 0x0056, 0x002c
+    .short 0x0051, 0x0034
+    .short 0x004f, 0x0038
+    .short 0x004b, 0x003c
+    .short 0x004d, 0x0040
+    .short 0x0050, 0x0034
+    .short 0x004e, 0x0038
+    .short 0x004a, 0x003c
+    .short 0x004c, 0x0040
+    .short 0x001a, 0x0044
+    .short 0x001b, 0x0048
+    .short 0x0018, 0x004c
+    .short 0x0019, 0x0050
+    .short 0x001e, 0x0054
+    .short 0x001f, 0x0058
+    .short 0x001c, 0x005c
+    .short 0x001d, 0x0060
+    .short 0x0006, 0x0064
+    .short 0x0005, 0x0068
+    .short 0x0022, 0x006c
+    .short 0x0013, 0x0070
+    .short 0x0014, 0x0074
+    .short 0x003e, 0x0078
+    .short 0x0007, 0x007c
+    .short 0x000a, 0x0080
+    .short 0x0008, 0x0084
+    .short 0x0009, 0x0088
+    .short 0x000b, 0x008c
+    .short 0x0025, 0x0090
+    .short 0x0021, 0x0094
+    .short 0x0017, 0x00a0
+    .short 0x0020, 0x0098
+    .short 0x0015, 0x00a4
+    .short 0x0016, 0x00a4
+    .short 0x0059, 0x0018
+    .short 0x005a, 0x0018
+    .short 0x0057, 0x0018
+    .short 0x005b, 0x0018
+    .short 0x0026, 0x00a8
+    .short 0x002d, 0x00ac
+    .short 0x002f, 0x0018
+    .short 0x0030, 0x0018
+    .short 0x0031, 0x0018
+    .short 0x0032, 0x0018
+    .short 0x0033, 0x0018
+    .short 0x0034, 0x0018
+    .short 0x0036, 0x0018
+    .short 0x0037, 0x0018
+    .short 0x0038, 0x0018
+    .short 0x0039, 0x0018
+    .short 0x0035, 0x0018
+    .short 0x0000, 0x0000
+    .size plFloorTypeTable, . - plFloorTypeTable
+    .global plFloorHandlerTable
+    .type plFloorHandlerTable, @object
+plFloorHandlerTable:
+    .word PlFloorSaveCell
+    .word PlFloorColorPanel
+    .word PlFloorUpperLayer
+    .word PlFloorLowerLayer
+    .word PlFloorStairsVertical
+    .word PlFloorStairsHorizontal
+    .word PlFloorEndSwim
+    .word PlFloorCrumble
+    .word PlFloorPassageBottom
+    .word PlFloorPassageTop
+    .word PlFloorPassageRight
+    .word PlFloorPassageLeft
+    .word PlFloorClearType
+    .word PlFloorSlopeLeft
+    .word PlFloorSlopeRight
+    .word PlFloorSlopeDown
+    .word PlFloorSlopeUp
+    .word PlFloorCurrentRight
+    .word PlFloorCurrentLeft
+    .word PlFloorCurrentUp
+    .word PlFloorCurrentDown
+    .word PlFloorFastCurrentRight
+    .word PlFloorFastCurrentLeft
+    .word PlFloorFastCurrentUp
+    .word PlFloorFastCurrentDown
+    .word PlFloorIroyuka
+    .word PlFloorDamage
+    .word PlFloorStopSlide
+    .word PlFloorShallowWater
+    .word PlFloorDeepWater
+    .word PlFloorRaiseSprite
+    .word PlFloorJumpUp
+    .word PlFloorJumpRight
+    .word PlFloorJumpDown
+    .word PlFloorJumpLeft
+    .word PlFloorJumpRandom
+    .word PlFloorDropToLower
+    .word PlFloorFallInWater
+    .word PlFloorWaterfall
+    .word PlFloorClearType
+    .word PlFloorSink
+    .word PlFloorSunkenItem
+    .word PlFloorDamageHitCell
+    .word PlFloorDropHeld
+    .word PlFloorEndSwim
+    .word PlFloorEndSwim
+    .size plFloorHandlerTable, . - plFloorHandlerTable
+; Direction by keysHeld >> 4, 0xff none
+    .global plKeyDirections
+    .type plKeyDirections, @object
+plKeyDirections:
+    .byte 0xff, 0x08, 0x18, 0xff, 0x00, 0x04, 0x1c, 0xff
+    .byte 0x10, 0x0c, 0x14, 0xff, 0xff, 0xff, 0xff, 0xff
+    .size plKeyDirections, . - plKeyDirections
+; x, y by facing
+    .global plLedgeProbeOffsets
+    .type plLedgeProbeOffsets, @object
+plLedgeProbeOffsets:
+    .byte 0, -8
+    .byte 8, 0
+    .byte 0, 8
+    .byte -8, 0
+    .size plLedgeProbeOffsets, . - plLedgeProbeOffsets
+; Act tiles of the ledges that can be jumped, by facing
+    .global plLedgeTileLists
+    .type plLedgeTileLists, @object
+plLedgeTileLists:
+    .word plLedgeTilesUp
+    .word plLedgeTilesRight
+    .word plLedgeTilesDown
+    .word plLedgeTilesLeft
+    .size plLedgeTileLists, . - plLedgeTileLists
+    .global plLedgeTilesUp
+    .type plLedgeTilesUp, @object
+plLedgeTilesUp:
+    .short 89, 1
+    .short 77, 1
+    .short 101, 8
+    .short 103, 2
+    .short 0, 0
+    .size plLedgeTilesUp, . - plLedgeTilesUp
+    .global plLedgeTilesRight
+    .type plLedgeTilesRight, @object
+plLedgeTilesRight:
+    .short 90, 3
+    .short 79, 3
+    .short 103, 2
+    .short 104, 4
+    .short 0, 0
+    .size plLedgeTilesRight, . - plLedgeTilesRight
+    .global plLedgeTilesDown
+    .type plLedgeTilesDown, @object
+plLedgeTilesDown:
+    .short 87, 5
+    .short 75, 5
+    .short 102, 6
+    .short 104, 4
+    .short 0, 0
+    .size plLedgeTilesDown, . - plLedgeTilesDown
+    .global plLedgeTilesLeft
+    .type plLedgeTilesLeft, @object
+plLedgeTilesLeft:
+    .short 91, 7
+    .short 81, 7
+    .short 101, 8
+    .short 102, 6
+    .short 0, 0
+    .size plLedgeTilesLeft, . - plLedgeTilesLeft

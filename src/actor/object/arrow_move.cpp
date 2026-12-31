@@ -49,8 +49,8 @@ void arrow_move(Entity *e) {
             s32 cell = ((e->x.HALF.HI - mapState.originX) >> 4) | (((e->y.HALF.HI - mapState.originY) >> 4) << 6);
             u16 index = (u16)(bg->screen[cell] & 0x7ff);
             u16 value = bg->cellMap[index];
-            if (LookupPairValue(value, data_021180a8) == 0 && GetActTileAtEntity(e) != 0x47 &&
-                CheckPointBlocked(e, data_0211857c, e->x.HALF.HI, e->y.HALF.HI) != 0) {
+            if (LookupPairValue(value, projectilePassCells) == 0 && GetActTileAtEntity(e) != 0x47 &&
+                CheckPointBlocked(e, projectileMoveCheckTable, e->x.HALF.HI, e->y.HALF.HI) != 0) {
                 e->action++;
                 if (e->attackDamage > 3) {
                     e->animIndex -= 0xd;
