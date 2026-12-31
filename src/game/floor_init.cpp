@@ -505,6 +505,90 @@ void parts_set(FRAME_INFO_ *frame, u32 flags) {
     gameState.partCursor = cursor;
 }
 
+// Start of a player count's frames in bgmIndexTable[7]: eight entries for each count from two players on. The int result
+// is inferred from the code: with u8 the read of the phase flags moves up.
+static inline int multiFrameSlot(u8 players) {
+    u8 slot = (players >= 2 ? players - 2 : 0) * 8;
+    return slot;
+}
+
+// The frame of a special floor: flags bit 0x10 picks an entry by the number of players and the low nibble of the phase
+// flags, 0x40 one by the phase; without them the first entry. The flags are then copied to dst.
+static inline FrameEntry *selectSpecialFrame(u8 flags, u8 *dst) {
+    FrameEntry *entry;
+
+    if (flags & 0x10) {
+        u8 slot = multiFrameSlot(gameState.playerCount);
+        entry = &bgmIndexTable[7][slot + (gameState.phaseFlags & 0xf) + 1];
+        *dst = flags;
+    } else if (flags & 0x20) {
+        entry = bgmIndexTable[7];
+        *dst = flags;
+    } else if ((flags & 0x40) == 0) {
+        entry = bgmIndexTable[7];
+        *dst = flags;
+    } else {
+        entry = &bgmIndexTable[4][(gameState.phaseTimer - 1) + (gameState.playerCount - 2) * 2];
+        *dst = flags;
+    }
+    return entry;
+}
+
+// frame_select() (0x0204dcc4): the frame of the current floor. A continued game (continueFlag) takes the frame that was
+// saved, special floors (active) come from selectSpecialFrame and periodic stages have a table of their own. Otherwise
+// stages 5 and 6 go through their nine frames in order, and the other stages draw frames from the shuffled order table
+// until one fits the map level, is not one of the two broken single player frames and was not used lately.
+FrameEntry *frame_select(void) {
+    u32 mapLevel;
+    FrameEntry *entry;
+    int order;
+
+    if (gameState.continueFlag != 0) {
+        if (gameState.active != 0) {
+            return selectSpecialFrame(floorPartsFlags, &gameState.phaseFlags);
+        }
+        if (gameState.periodicFlag != 0) {
+            return data_02103d68[gameState.stageNo];
+        }
+        return &bgmIndexTable[gameState.stageNo][gameState.floorNo];
+    }
+    if (gameState.active != 0) {
+        return selectSpecialFrame(gameState.phaseFlags, &floorPartsFlags);
+    }
+    if (gameState.periodicFlag != 0) {
+        return data_02103d68[gameState.stageNo];
+    }
+    if (gameState.stageNo == 5 || gameState.stageNo == 6) {
+        if (gameState.phaseTimer != 0) {
+            gameState.floorNo += 3;
+        }
+        if (gameState.floorNo >= 9) {
+            gameState.floorNo %= 9;
+        }
+        return &bgmIndexTable[gameState.stageNo][gameState.floorNo];
+    }
+    mapLevel = get_maplevel();
+    while (TRUE) {
+        do {
+            gameState.unk_49 = (gameState.unk_49 + 1) & 0x3f;
+            order = data_02134a28[gameState.unk_49];
+        } while (order >= data_02103d78[gameState.stageNo]);
+        gameState.floorNo = order;
+        entry = &bgmIndexTable[gameState.stageNo][gameState.floorNo];
+        if (mapLevel == entry->flags >> 30) {
+            if (KnifeApp_isWirelessMode(KnifeApp_getInstance()) == 0) {
+                if (checkSingleErrorFrame(gameState.stageNo, entry->frame->frameNo) != 0) {
+                    if (historyCheck(entry) != 0) {
+                        return entry;
+                    }
+                }
+            } else if (historyCheck(entry) != 0) {
+                return entry;
+            }
+        }
+    }
+}
+
 // The state variables of this unit; mwcc orders them by size.
 u8 floorPartsFlags;
 u8 floorUnk01;
