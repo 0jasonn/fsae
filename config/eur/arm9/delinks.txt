@@ -269,9 +269,9 @@ src/engine/range_lookup_step.cpp:
     complete
     .text       start:0x0200b458 end:0x0200b714
 
-src/engine/frame_asm.cpp:
+src/engine/exception_unwind.cpp:
     complete
-    .text       start:0x0200bf40 end:0x0200bf48
+    .text       start:0x0200b714 end:0x0200bf48
 
 src/engine/record_cursor_load.cpp:
     complete
