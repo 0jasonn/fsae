@@ -1739,6 +1739,10 @@ src/sdk/wm/wm_datasharing_end.c:
     complete
     .text       start:0x02020518 end:0x02020564
 
+src/sdk/wm/wm_datasharing_step.c:
+    complete
+    .text       start:0x02020564 end:0x02020894
+
 src/sdk/wm/wm_datasharing_callback.c:
     complete
     .text       start:0x02020894 end:0x0202096c

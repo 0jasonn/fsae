@@ -20,9 +20,9 @@ The build reproduces the original ROM byte for byte. The ARM9 code has 5,455 fun
 
 | | Functions |
 | --- | --- |
-| Decompiled to C and C++ (`src/`) | 5,231 |
+| Decompiled to C and C++ (`src/`) | 5,232 |
 | Hand-written assembly, mostly taken over from the Game Boy Advance game (`src/gba`) | 206 |
-| Not decompiled yet, linked from the original binary | 18 |
+| Not decompiled yet, linked from the original binary | 17 |
 
 Names and signatures of about 3,100 functions are the original ones, recovered from the Japanese debug build (see
 [Original names](#original-names)). The other functions, the globals, the struct fields and the files have names inferred from
@@ -70,7 +70,7 @@ the SDK and the C library. Files in `src/sdk` are C99, the game is C-style C++.
   assembly in `src/gba`. Its routines have names, except 65 symbols that are only pieces of
   a routine or data; `docs/structure.md` says more.
 - Most read-only and initialised data is still linked from the original binary. `delinks.txt` gives only a few files data of their own.
-- 18 functions do not match yet. The largest are the single-player partner logic (`Knife_Single_SinglePlay_UpdateFar`) and the
+- 17 functions do not match yet. The largest are the single-player partner logic (`Knife_Single_SinglePlay_UpdateFar`) and the
   C library's formatted output.
 
 ## Original names
