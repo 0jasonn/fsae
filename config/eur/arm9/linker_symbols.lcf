@@ -65,8 +65,6 @@
     PM_ReadyToExit = 0x0218a7b8;
     /* CARD initialization entry in the same ARM9i payload (ARM). */
     CARDi_CheckRomHashArena = 0x0218aa9c;
-    /* MSL ctype class table. It is data inside the area symbols.txt labels as the thumb function func_020c8d20. */
-    __ctype_mapC = 0x020c8d7c;
     /* Members of the select-tag state and choice block (msgtextrender.cpp) that other code pools by address. */
     msgGlyphColorMapIndex = 0x0217d354;
     msgChoiceColumns = 0x0217d35c;

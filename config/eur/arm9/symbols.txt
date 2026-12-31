@@ -5696,7 +5696,8 @@ _Z18terminateInfo_movev kind:function(arm,size=0x134) addr:0x020c8b2c
 _Z19subTask_ending_initv kind:function(arm,size=0x64) addr:0x020c8c60
 _Z18subTask_ending_endv kind:function(arm,size=0x34) addr:0x020c8cc4
 subTask_ending_stub kind:function(arm,size=0x4) addr:0x020c8cf8
-func_020c8d20 kind:function(thumb,size=0xac) addr:0x020c8d20
+data_020c8cfc kind:data(any) addr:0x020c8cfc
+__ctype_mapC kind:data(any) addr:0x020c8d7c
 __wctype_mapC kind:data(any) addr:0x020c8e7c
 fsDefaultDigestKey kind:data(any) addr:0x020c8f7c
 fsDefaultCommandTable kind:data(any) addr:0x020c90c8

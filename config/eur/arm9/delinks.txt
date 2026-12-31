@@ -1,5 +1,5 @@
-    .text       start:0x02004000 end:0x020c8dcc kind:code align:32
-    .rodata     start:0x020c8dcc end:0x020df208 kind:rodata align:4
+    .text       start:0x02004000 end:0x020c8cfc kind:code align:32
+    .rodata     start:0x020c8cfc end:0x020df208 kind:rodata align:4
     .init       start:0x020df208 end:0x020df56c kind:code align:4
     .ctor       start:0x020df56c end:0x020df59c kind:rodata align:4
     .data       start:0x020df5a0 end:0x02127280 kind:data align:32
@@ -33,6 +33,30 @@ src/sdk/bios/bios_lz77uncompreadbycallbackwrite16bit.c:
     complete
     .text       start:0x0200430c end:0x02004310
 
+src/sdk/bios/bios_intrwait.c:
+    complete
+    .text       start:0x0200436e end:0x02004372
+
+src/sdk/bios/bios_bitunpack.c:
+    complete
+    .text       start:0x020043e2 end:0x020043e6
+
+src/sdk/bios/bios_softreset.c:
+    complete
+    .text       start:0x0200444a end:0x0200444e
+
+src/sdk/bios/bios_mod.c:
+    complete
+    .text       start:0x020044a8 end:0x020044ae
+
+src/sdk/bios/bios_sqrt.c:
+    complete
+    .text       start:0x02004522 end:0x02004526
+
+src/sdk/bios/bios_getcrc16.c:
+    complete
+    .text       start:0x0200457c end:0x02004580
+
 src/sdk/bios/bios_cpuset.c:
     complete
     .text       start:0x020045e8 end:0x020045ec
@@ -44,6 +68,10 @@ src/sdk/bios/bios_cpufastset.c:
 src/sdk/bios/bios_waitbyloop.c:
     complete
     .text       start:0x020046b8 end:0x020046bc
+
+src/sdk/bios/bios_vblankintrwait.c:
+    complete
+    .text       start:0x0200472a end:0x02004730
 
 src/sdk/bios/bios_rluncompreadbycallbackwrite16bit.c:
     complete

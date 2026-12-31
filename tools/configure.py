@@ -319,7 +319,7 @@ def main():
 
         n.rule(
             name="mwld",
-            command=f'{WINE} "{LD}" {LD_FLAGS} $extra_ld_flags @$objects_file $lcf_file -o $out'
+            command=f'{PYTHON} tools/link_arm9.py $lcf_file $objects_file {WINE} "{LD}" {LD_FLAGS} $extra_ld_flags @$objects_file $lcf_file -o $out'
         )
         n.newline()
 
@@ -498,7 +498,7 @@ def add_mwld_and_rom_builds(n: ninja_syntax.Writer, project: Project):
     lcf_file = project.arm9_lcf_file()
     objects_file = project.arm9_objects_file()
     if len(objects_to_link) > 0:
-        ld_implicit = [LD]
+        ld_implicit = [LD, "tools/link_arm9.py"]
         if WINE == DEFAULT_WIBO_PATH:
             ld_implicit.append(WINE)
         n.build(

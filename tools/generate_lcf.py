@@ -28,6 +28,22 @@ def select_functions(layout, selections):
     return layout
 
 
+SECURE_AREA_END = 0x02004800
+
+
+def align_secure_area(layout, delinks):
+    """Lets the units of the secure area start at 2-byte boundaries (link_arm9.py lowers their section alignment)."""
+    match = re.search(rf"(?m)^src/\S*?([\w.-]+)\.(?:c|cpp|s):\n\s+complete\n\s+\.text\s+start:0x{SECURE_AREA_END:08x} ", delinks)
+    if not match:
+        raise ValueError(f"No unit starts at the end of the secure area ({SECURE_AREA_END:#x})")
+    start = "        ARM9_TEXT_START = .;\n"
+    end = f"        {match[1]}.o(.text)\n"
+    if layout.count(start) != 1 or layout.count(end) != 1:
+        raise ValueError("Secure area boundaries not found in the linker script")
+    layout = layout.replace(start, start + "        ALIGNALL(2);\n")
+    return layout.replace(end, "        ALIGNALL(4);\n" + end)
+
+
 def main():
     dsd, config, lcf_path, symbols_path, objects_path = sys.argv[1:]
     subprocess.run([dsd, "--force-color", "lcf", "--config-path", config], check=True)
@@ -39,6 +55,7 @@ def main():
     selections = Path(config).with_name("function_sections.json")
     if selections.exists():
         layout = select_functions(layout, json.loads(selections.read_text()))
+    layout = align_secure_area(layout, Path(config).with_name("delinks.txt").read_text())
     symbols = Path(symbols_path).read_text()
     imports_path = Path(config).with_name("arm9i_thumb_imports.json")
     if imports_path.exists():

@@ -49,8 +49,7 @@ enum {
     MSL_ARG_LONG_DOUBLE = 9
 };
 
-// Character class table of the MSL ctype (16-bit entries for the 128 ASCII characters, bit 3 = digit). The symbol
-// table labels this area as part of the thumb function func_020c8d20; it is data.
+// Character class table of the MSL ctype (16-bit entries for the 128 ASCII characters, bit 3 = digit).
 extern const u16 __ctype_mapC[];
 // The wide-character class table (same layout).
 extern const u16 __wctype_mapC[];
