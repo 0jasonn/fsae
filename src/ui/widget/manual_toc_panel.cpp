@@ -30,27 +30,16 @@ void ManualTocPanel_release(void *selfv, s32 arg) {
 
 // Unless hidden, places the panel at pos plus its own offset, updates its two button panels there and sets the
 // background scroll offsets from where the panels and the chapter list are.
-void ManualTocPanel_update(ManualTocPanel *self, s32 arg, const s16 *pos) {
+void ManualTocPanel_update(ManualTocPanel *self, void *owner, Point parentPos) {
     if (self->bits.hidden) return;
-    s16 px = pos[0];
-    s16 ox = self->offsetX;
-    s16 py = pos[1];
-    s16 oy = self->offsetY;
-    self->screenX = px + ox;
-    self->screenY = py + oy;
-    Point p1;
-    p1.x = self->screenX;
-    p1.y = self->screenY;
-    ((UIElement *)&self->openPanel)->update((void *)arg, (CtrlPos16 *)&p1);
-    Point p2;
-    p2.x = self->screenX;
-    p2.y = self->screenY;
-    ((UIElement *)&self->closedPanel)->update((void *)arg, (CtrlPos16 *)&p2);
-    s16 y = self->openPanel.screenY - self->screenY;
+    self->place(parentPos);
+    ((UIElement *)&self->openPanel)->update(owner, self->screenPos);
+    ((UIElement *)&self->closedPanel)->update(owner, self->screenPos);
+    s16 y = self->openPanel.screenPos.y - self->screenPos.y;
     self->bgOffset[0].y = y;
     self->bgOffset[2].y = y;
-    s16 sy = self->chapters->screenY - self->screenY;
-    s16 sx = self->chapters->screenX - self->screenX;
+    s16 sy = self->chapters->screenPos.y - self->screenPos.y;
+    s16 sx = self->chapters->screenPos.x - self->screenPos.x;
     if (self->mode == 2) {
         self->bgOffset[1].x = 0x40;
         self->bgOffset[1].y = sy + 0x24;
@@ -80,12 +69,10 @@ void ManualTocPanel_setChapters(ManualTocPanel *self, TocChapterList *list) {
 
 // ManualTocPanel_handleInput (0x020ba9a4, provisional name): input handling of the list control. A touch on the list, the two sliders and their
 // buttons are tried in turn; the event tells what was chosen. Returns nonzero when the input was used.
-#pragma opt_dead_assignments off
-s32 ManualTocPanel_handleInput(void *obj, MenuEvent *event, MenuInput *input) {
+s32 ManualTocPanel_handleInput(void *obj, MenuEvent *event, const MenuInput *input) {
     ManualTocPanel *self = (ManualTocPanel *)obj;
     SliderEvent events[2];
     MenuEvent touch;
-    s16 pos[2];
     s32 handled;
     s32 i;
 
@@ -153,11 +140,7 @@ s32 ManualTocPanel_handleInput(void *obj, MenuEvent *event, MenuInput *input) {
             }
         } else {
             if (input->pressed || input->released) {
-                s16 x = input->x;
-                s16 y = input->y;
-                pos[0] = x;
-                pos[1] = y;
-                if (UIElement_hitTest(&self->openPanel, pos)) {
+                if (UIElement_hitTest(&self->openPanel, input->pos)) {
                     handled = 1;
                 }
             }
@@ -165,7 +148,6 @@ s32 ManualTocPanel_handleInput(void *obj, MenuEvent *event, MenuInput *input) {
     }
     return handled;
 }
-#pragma opt_dead_assignments reset
 
 // ManualTocPanel_getSelectedChapter(self) (0x020bac20, provisional name): the index of the slider at +0x5c
 extern "C" s32 ManualTocPanel_getSelectedChapter(void *selfv);
@@ -218,11 +200,6 @@ void ManualTocPanel_setListOpen(void *selfv, s32 value) {
 // towards its target, and the cursor/side pane get the selected flag when the list slider has settled. Finally the four
 // countdown lists tick.
 void ManualTocPanel_animate(ManualTocPanel *self) {
-    CtrlPos16 posOpen;
-    CtrlPos16 posClose;
-    CtrlPos16 posB;
-    CtrlPos16 posSide;
-    CtrlPos16 posList;
     UIElement *panelA = &self->openPanel;
     UIElement *panelB = &self->closedPanel;
     s16 mainCoord;
@@ -232,8 +209,8 @@ void ManualTocPanel_animate(ManualTocPanel *self) {
     s32 diff;
     s32 flag;
 
-    auxCoord = panelA->offsetX;
-    mainCoord = panelA->offsetY;
+    auxCoord = panelA->offset.x;
+    mainCoord = panelA->offset.y;
     if (self->isListOpen) {
         if (mainCoord > 0) {
             diff = mainCoord - 0x20;
@@ -241,25 +218,19 @@ void ManualTocPanel_animate(ManualTocPanel *self) {
                 diff = 0;
             }
             mainCoord = (s16)diff;
-            posOpen.x = auxCoord;
-            posOpen.y = mainCoord;
-            panelA->setOffset(&posOpen);
+            panelA->setOffset(Point(auxCoord, mainCoord));
         }
     } else if (mainCoord < 0x96) {
         mainCoord = (s16)(mainCoord + 0x20);
         if (mainCoord > 0x96) {
             mainCoord = 0x96;
         }
-        posClose.x = auxCoord;
-        posClose.y = mainCoord;
-        panelA->setOffset(&posClose);
+        panelA->setOffset(Point(auxCoord, mainCoord));
     }
-    posB.x = panelB->offsetX;
-    posB.y = 0xec - mainCoord;
-    panelB->setOffset(&posB);
+    panelB->setOffset(Point(panelB->offset.x, 0xec - mainCoord));
 
-    mainCoord = self->subPages->offsetX;
-    s16 sideY = self->subPages->offsetY;
+    mainCoord = self->subPages->offset.x;
+    s16 sideY = self->subPages->offset.y;
     if (mainCoord != self->sideTargetX) {
         dir = mainCoord > self->sideTargetX;
         diff = self->sideTargetX - mainCoord;
@@ -274,16 +245,9 @@ void ManualTocPanel_animate(ManualTocPanel *self) {
             step = -step;
         }
         mainCoord += step;
-        posSide.y = sideY;
-        posSide.x = mainCoord;
-        self->subPages->setOffset(&posSide);
+        self->subPages->setOffset(Point(mainCoord, sideY));
         diff = mainCoord - 0x89;
-        posList.y = self->chapters->offsetY;
-        if (diff > 0) {
-            diff = 0;
-        }
-        posList.x = diff;
-        self->chapters->setOffset(&posList);
+        self->chapters->setOffset(Point(diff > 0 ? 0 : diff, self->chapters->offset.y));
         if (mainCoord == self->sideTargetX) {
             ManualTocPanel_updateOffsetTarget(self);
         }
@@ -460,17 +424,13 @@ s32 ManualTocPanel_handleTouch(ManualTocPanel *self, MenuEvent *result, const Me
     s32 hit;
     s32 button;
     s32 value = 0;
-    s16 pos[2];
-    s16 pos2[2];
     ManualButton *obj;
 
     result->kind = 0;
     result->value = 0;
     if (touch->touching) {
         if (touch->pressed) {
-            pos[0] = touch->x;
-            pos[1] = touch->y;
-            hit = ManualTocPanel_findHitButton((void **)&self->guideButton, 9, pos);
+            hit = ManualTocPanel_findHitButton((void **)&self->guideButton, 9, touch->pos);
             if (hit != -1) {
                 handled = 1;
                 if (!(&self->guideButton)[hit]->bits.disabled) {
@@ -482,10 +442,8 @@ s32 ManualTocPanel_handleTouch(ManualTocPanel *self, MenuEvent *result, const Me
             }
         }
         if (self->pressedButton != -1) {
-            pos2[0] = touch->x;
-            pos2[1] = touch->y;
             handled = 1;
-            UIElement_updatePressed((&self->guideButton)[self->pressedButton], pos2);
+            UIElement_updatePressed((&self->guideButton)[self->pressedButton], touch->pos);
         }
     } else if (touch->released != 0 && self->pressedButton != -1) {
         button = self->pressedButton;
@@ -672,7 +630,7 @@ s32 ManualTocPanel_isMoving(void *selfObj) {
     s32 result = 1;
     s32 flag = 1;
     s32 inRange = 0;
-    s16 pos = self->openPanel.offsetY;
+    s16 pos = self->openPanel.offset.y;
 
     if (pos > 0) {
         if (pos < 0x96) {
@@ -680,7 +638,7 @@ s32 ManualTocPanel_isMoving(void *selfObj) {
         }
     }
     if (inRange == 0) {
-        if (self->sideTargetX == self->subPages->offsetX) {
+        if (self->sideTargetX == self->subPages->offset.x) {
             flag = 0;
         }
     }
@@ -714,7 +672,7 @@ extern "C" void ManualTocPanel_setMode(void *ptr, u16 mode) {
         self->showSubListButton->setEnabled(0);
         break;
     }
-    if (self->sideTargetX != self->subPages->offsetX)
+    if (self->sideTargetX != self->subPages->offset.x)
         Menu_AcquirePoolEntry(self->soundPool, 3, 0x80);
     else
         ManualTocPanel_updateOffsetTarget(self);
@@ -748,7 +706,6 @@ void ManualTocPanel_moveCursor(void *selfv, s32 flag) {
     ManualTocPanel *self = (ManualTocPanel *)selfv;
     ItemsPanel *slider;
     TocChapter *item;
-    s16 pos[2];
     s32 rel;
     u16 mode;
     s32 sel;
@@ -764,9 +721,7 @@ void ManualTocPanel_moveCursor(void *selfv, s32 flag) {
         if (rel >= 0 && rel < slider->rowCount) {
             item = self->itemList->items + index;
             if (item->count != 0) {
-                pos[0] = self->cursor->offsetX;
-                pos[1] = (s16)((rel + 1) * 0x17);
-                self->cursor->setOffset((CtrlPos16 *)pos);
+                self->cursor->setOffset(Point(self->cursor->offset.x, (rel + 1) * 0x17));
                 UIStatic_seek(self->cursor, self->objPool, sel);
                 self->hasSubPages = 1;
                 if (flag == 0) {

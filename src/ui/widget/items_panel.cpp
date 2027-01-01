@@ -53,10 +53,10 @@ extern "C" void ItemsPanel_setup(ItemsPanel *self, void *holder, void *owner, s3
 
     y = spec->y;
     x = spec->x;
-    self->offsetX = x;
-    self->offsetY = y;
-    self->sizeX = 0x100;
-    self->sizeY = 0xc0;
+    self->offset.x = x;
+    self->offset.y = y;
+    self->size.x = 0x100;
+    self->size.y = 0xc0;
     self->textSources = (void *)value;
     {
         u16 n = spec->count;
@@ -227,8 +227,6 @@ s32 ItemsPanel_handleInput(ItemsPanel *self, SliderEvent *event, const MenuInput
     s32 idx;
     s32 sel;
     s16 newPos;
-    s16 pos[2];
-    s16 hitPos[2];
     UIElement *child;
 
     ret = 0;
@@ -242,9 +240,7 @@ s32 ItemsPanel_handleInput(ItemsPanel *self, SliderEvent *event, const MenuInput
     }
     if (input->touching != 0) {
         if (input->pressed != 0) {
-            pos[0] = input->x;
-            pos[1] = input->y;
-            idx = ItemsPanel_findHit(self, pos);
+            idx = ItemsPanel_findHit(self, input->pos);
             if (idx != -1) {
                 child = self->children[idx];
                 ret = 1;
@@ -258,10 +254,8 @@ s32 ItemsPanel_handleInput(ItemsPanel *self, SliderEvent *event, const MenuInput
             }
         }
         if (self->heldChild != -1) {
-            hitPos[0] = input->x;
-            hitPos[1] = input->y;
             ret = 1;
-            UIElement_updatePressed(self->children[self->heldChild], hitPos);
+            UIElement_updatePressed(self->children[self->heldChild], input->pos);
         }
     } else {
         if (input->released != 0) {
@@ -451,14 +445,11 @@ void ItemsPanel_setExtraChild(ItemsPanel *self, s32 index, void *value) {
 
 // ItemsPanel_findHit(self, pos) (0x020b9d58): index of the first of the slider's children (step + 5) that UIElement_hitTest accepts at
 // pos, or -1 when none does. Same loop as ScrollButton_findHit. The const self matters for the order of the items load.
-s32 ItemsPanel_findHit(const ItemsPanel *self, s16 *pos) {
-    s16 point[2];
+s32 ItemsPanel_findHit(const ItemsPanel *self, Point pos) {
     s16 i;
 
     for (i = 0; i < (u16)((u16)(self->rowCount + 1) + 4); i++) {
-        point[0] = pos[0];
-        point[1] = pos[1];
-        if (UIElement_hitTest(self->children[i], point) != FALSE) {
+        if (UIElement_hitTest(self->children[i], pos) != FALSE) {
             return i;
         }
     }
@@ -468,6 +459,12 @@ s32 ItemsPanel_findHit(const ItemsPanel *self, s16 *pos) {
 static inline BOOL HasSelection(const ItemsPanel *pane) { return pane->selectedIndex != -1 && pane->enabled; }
 static inline BOOL IsSelected(const ItemsPanel *pane, s32 item) {
     return HasSelection(pane) && item == pane->selectedIndex;
+}
+
+// point at another height
+static inline Point WithY(Point point, s32 y) {
+    point.y = y;
+    return point;
 }
 
 // ItemsPanel_stepScroll (0x020b9df0): one step of the list scroll animation. Moves the scroll offset up to 0xc pixels towards its
@@ -492,11 +489,7 @@ s32 ItemsPanel_stepScroll(ItemsPanel *self, CtrlItemEntry (*getter)(void *, s16)
         s32 slot = item % self->getRowTotal();
         self->rows[slot]->setEnabled(visible);
         if (visible) {
-            const CtrlPos16 &rowPos = self->rows[slot]->getOffset();
-            s16 y = item * 0x17 - self->scrollY;
-            CtrlPos16 pos = {rowPos.x, rowPos.y};
-            pos.y = y;
-            self->rows[slot]->setOffset(&pos);
+            self->rows[slot]->setOffset(WithY(self->rows[slot]->offset, item * 0x17 - self->scrollY));
             self->rows[slot]->selected = IsSelected(self, item);
             if (item != self->rowItems[slot]) {
                 ItemsPanel_drawChapterRow(self, getter(itemList, item), item);

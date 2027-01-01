@@ -14,8 +14,7 @@ void ManualTocPanel_moveCursor(void *self, s32 flag);
 void ManualTocPanel_selectChapter(void *self, s32 value);
 void ManualTocPanel_selectSubPage(void *self, s32 value);
 s32 ManualTocPanel_selectNext(void *self);
-void Ctrl_updatePosition(void *self, const s16 *delta);
-void ManualTocPanel_update(ManualTocPanel *self, s32 arg, const s16 *pos);
+void ManualTocPanel_update(ManualTocPanel *self, void *owner, Point parentPos);
 s32 ManualTocPanel_selectPrev(void *self);
 s32 TocChapter_getFirstSubPage(void *self);
 }

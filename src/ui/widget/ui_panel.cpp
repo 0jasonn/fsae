@@ -19,10 +19,8 @@ void UIPanel_setChildren(void *selfv, void *holder, void **src, s32 count, Point
     for (i = 0; i < count; i++) {
         self->children[i] = (UIElement *)src[i];
     }
-    self->offsetX = pos.x;
-    self->offsetY = pos.y;
-    self->sizeX = size.x;
-    self->sizeY = size.y;
+    self->offset = pos;
+    self->size = size;
 }
 
 // UIPanel_allocChildren(holder, count) (0x020b80ec, provisional name): allocates count pointers (at least one) from
@@ -75,17 +73,14 @@ void UIPanel_deleteChild(void *holder, void *obj) {
 
 // Unless the panel is hidden, moves its bounds to the position of the parent plus its offset and updates every child there
 // (0x020b81dc).
-void UIPanel::update(void *owner, CtrlPos16 *parentPos) {
-    CtrlPos16 bounds;
+void UIPanel::update(void *owner, Point parentPos) {
     s32 i;
 
     if (bits.hidden) {
         return;
     }
-    place(*parentPos);
+    place(parentPos);
     for (i = 0; i < childCount; i++) {
-        bounds.x = screenX;
-        bounds.y = screenY;
-        children[i]->update(owner, &bounds);
+        children[i]->update(owner, screenPos);
     }
 }

@@ -60,14 +60,11 @@ void Menu_SetBlendLevel(MenuWork *menu, s32 level) {
 // Moves the view: the position is derived from the value (0xae or 0x142 when the flag is clear).
 void Menu_UpdateView(MenuWork *menu, s32 flag) {
     ScrollIndicator *view;
-    s16 pos[2];
     s32 value;
 
     view = menu->subScrollArrows;
     value = flag ? 0xae : 0x142;
-    pos[0] = view->offsetX;
-    pos[1] = value / 2 + 0x12;
-    view->setOffset((CtrlPos16 *)pos);
+    view->setOffset(Point(view->offset.x, value / 2 + 0x12));
     ScrollIndicator_setHeight(menu->subScrollArrows, value);
 }
 

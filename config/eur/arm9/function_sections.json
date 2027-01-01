@@ -240,12 +240,12 @@
     "_ZN4ntmv3m2d9UIElementC2Ev",
     "_ZN4ntmv3m2d9UIElementC1E5PointS2_",
     "_ZN4ntmv3m2d9UIElement7releaseEPv",
-    "_ZN4ntmv3m2d9UIElement6updateEPvP9CtrlPos16",
+    "_ZN4ntmv3m2d9UIElement6updateEPv5Point",
     "UIElement_isOnScreen",
     "UIElement_updateIsOnScreen",
     "UIElement_hitTest",
-    "_ZN4ntmv3m2d9UIElement9setOffsetEP9CtrlPos16",
-    "_ZN4ntmv3m2d9UIElement7setSizeEP9CtrlPos16",
+    "_ZN4ntmv3m2d9UIElement9setOffsetE5Point",
+    "_ZN4ntmv3m2d9UIElement7setSizeE5Point",
     "_ZN4ntmv3m2d9UIElement10setEnabledEl",
     "UIElement_updatePressed",
     "UIElement_calcTopLeft"
@@ -300,7 +300,7 @@
   "manual_button.o": [
     "_ZN4ntmv3m2d12ManualButtonC1Ev",
     "ManualButton_setup",
-    "_ZN4ntmv3m2d12ManualButton6updateEPvP9CtrlPos16",
+    "_ZN4ntmv3m2d12ManualButton6updateEPv5Point",
     "ManualButton_setUseAltCell"
   ],
   "page_header_panel.o": [

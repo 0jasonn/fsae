@@ -8,7 +8,6 @@
 
 extern "C" {
 s32 ManualTocPanel_handleTouch(ManualTocPanel *self, MenuEvent *result, const MenuInput *touch);
-void UIElement_updatePressed(void *self, s16 *pos);
 }
 
 #endif

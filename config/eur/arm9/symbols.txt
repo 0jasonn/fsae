@@ -5125,19 +5125,19 @@ LoadBlzFile kind:function(arm,size=0x134) addr:0x020b7b1c
 _ZN4ntmv3m2d9UIElementC2Ev kind:function(arm,size=0x30) addr:0x020b7c50
 _ZN4ntmv3m2d9UIElementC1E5PointS2_ kind:function(arm,size=0x50) addr:0x020b7c80
 _ZN4ntmv3m2d9UIElement7releaseEPv kind:function(arm,size=0x4) addr:0x020b7cd0
-_ZN4ntmv3m2d9UIElement6updateEPvP9CtrlPos16 kind:function(arm,size=0x34) addr:0x020b7cd4
+_ZN4ntmv3m2d9UIElement6updateEPv5Point kind:function(arm,size=0x34) addr:0x020b7cd4
 UIElement_isOnScreen kind:function(arm,size=0x6c) addr:0x020b7d08
 UIElement_updateIsOnScreen kind:function(arm,size=0x40) addr:0x020b7d74
 UIElement_hitTest kind:function(arm,size=0x94) addr:0x020b7db4
-_ZN4ntmv3m2d9UIElement9setOffsetEP9CtrlPos16 kind:function(arm,size=0x14) addr:0x020b7e48
-_ZN4ntmv3m2d9UIElement7setSizeEP9CtrlPos16 kind:function(arm,size=0x14) addr:0x020b7e5c
+_ZN4ntmv3m2d9UIElement9setOffsetE5Point kind:function(arm,size=0x14) addr:0x020b7e48
+_ZN4ntmv3m2d9UIElement7setSizeE5Point kind:function(arm,size=0x14) addr:0x020b7e5c
 _ZN4ntmv3m2d9UIElement10setEnabledEl kind:function(arm,size=0x24) addr:0x020b7e70
 UIElement_updatePressed kind:function(arm,size=0x64) addr:0x020b7e94
 UIElement_calcTopLeft kind:function(arm,size=0x30) addr:0x020b7ef8
 _ZN4ntmv3m2d8UIStaticC2Ev kind:function(arm,size=0x28) addr:0x020b7f28
 _ZN4ntmv3m2d8UIStaticC1Ev kind:function(arm,size=0x28) addr:0x020b7f50
 UIStatic_setup kind:function(arm,size=0x28) addr:0x020b7f78
-_ZN4ntmv3m2d8UIStatic6updateEPvP9CtrlPos16 kind:function(arm,size=0x4c) addr:0x020b7fa0
+_ZN4ntmv3m2d8UIStatic6updateEPv5Point kind:function(arm,size=0x4c) addr:0x020b7fa0
 UIStatic_seek kind:function(arm,size=0x18) addr:0x020b7fec
 UIStatic_advance kind:function(arm,size=0x1c) addr:0x020b8004
 _ZN4ntmv3m2d7UIPanelC2Ev kind:function(arm,size=0x2c) addr:0x020b8020
@@ -5147,11 +5147,11 @@ UIPanel_allocChildren kind:function(arm,size=0x4c) addr:0x020b80ec
 _ZN4ntmv3m2d7UIPanel7releaseEPv kind:function(arm,size=0x58) addr:0x020b8138
 UIPanel_freeChildren kind:function(arm,size=0x18) addr:0x020b8190
 UIPanel_deleteChild kind:function(arm,size=0x34) addr:0x020b81a8
-_ZN4ntmv3m2d7UIPanel6updateEPvP9CtrlPos16 kind:function(arm,size=0x90) addr:0x020b81dc
+_ZN4ntmv3m2d7UIPanel6updateEPv5Point kind:function(arm,size=0x90) addr:0x020b81dc
 _ZN4ntmv3m2d9ObjButtonC2Ev kind:function(arm,size=0x30) addr:0x020b826c
 _ZN4ntmv3m2d9ObjButtonC1Ev kind:function(arm,size=0x30) addr:0x020b829c
 ObjButton_setup kind:function(arm,size=0x28) addr:0x020b82cc
-_ZN4ntmv3m2d9ObjButton6updateEPvP9CtrlPos16 kind:function(arm,size=0x90) addr:0x020b82f4
+_ZN4ntmv3m2d9ObjButton6updateEPv5Point kind:function(arm,size=0x90) addr:0x020b82f4
 ObjButton_countDown kind:function(arm,size=0x14) addr:0x020b8384
 ScrollButton_findHit kind:function(arm,size=0x70) addr:0x020b8398
 _ZN4ntmv3m2d12ScrollButtonC1Ev kind:function(arm,size=0x38) addr:0x020b8408
@@ -5242,7 +5242,7 @@ ManualTocPanel_moveCursor kind:function(arm,size=0xe8) addr:0x020bb898
 ManualTocPanel_setGuideShown kind:function(arm,size=0x80) addr:0x020bb980
 _ZN4ntmv3m2d12ManualButtonC1Ev kind:function(arm,size=0x38) addr:0x020bba00
 ManualButton_setup kind:function(arm,size=0x50) addr:0x020bba38
-_ZN4ntmv3m2d12ManualButton6updateEPvP9CtrlPos16 kind:function(arm,size=0xe8) addr:0x020bba88
+_ZN4ntmv3m2d12ManualButton6updateEPv5Point kind:function(arm,size=0xe8) addr:0x020bba88
 ManualButton_setUseAltCell kind:function(arm,size=0x8) addr:0x020bbb70
 _ZN4ntmv3m2d15PageHeaderPanelC1Ev kind:function(arm,size=0x28) addr:0x020bbb78
 PageHeaderPanel_setup kind:function(arm,size=0x5c) addr:0x020bbba0
@@ -8410,9 +8410,9 @@ glyphColorMap5 kind:data(any) addr:0x020de550 local
 @2887 kind:data(any) addr:0x020de570 local
 @2870 kind:data(any) addr:0x020de58c local
 textRenderCanvas_ops kind:data(any) addr:0x020de5cc local
-@2928 kind:data(any) addr:0x020de5d8 local
-@2914 kind:data(any) addr:0x020de5f4 local
-@3145 kind:data(any) addr:0x020de634 local
+@2924 kind:data(any) addr:0x020de5d8 local
+@2910 kind:data(any) addr:0x020de5f4 local
+@3141 kind:data(any) addr:0x020de634 local
 textReader_tagParamFormatTable kind:data(any) addr:0x020de674 local
 radarStageNameIds kind:data(any) addr:0x020de6c4 local
 cardDmaInterface kind:data(any) addr:0x020de6f0
@@ -8489,7 +8489,7 @@ data_020def5c kind:data(any) addr:0x020def5c
 _ZZ11Menu_CreatePvS_lltE13subArrowCells_0 kind:data(any) addr:0x020deff8 local
 _ZZ11Menu_CreatePvS_lltE14mainArrowCells kind:data(any) addr:0x020deffc local
 _ZZ15Menu_LoadManualP8MenuWorktE9langCodes kind:data(any) addr:0x020df004 local
-@2176 kind:data(any) addr:0x020df014 local
+@2172 kind:data(any) addr:0x020df014 local
 data_020df01c kind:data(any) addr:0x020df01c
 allocatorHeapFuncs kind:data(any) addr:0x020df02c
 objHeightTable kind:data(any) addr:0x020df03c
@@ -8505,12 +8505,12 @@ charCanvasVtbl1D kind:data(any) addr:0x020df138
 recordShapeTable kind:data(any) addr:0x020df144
 obj_oamShapeTable kind:data(any) addr:0x020df164
 bgCntRegs kind:data(any) addr:0x020df1a4
-@3189 kind:data(any) addr:0x020df1c4 local
-@3230 kind:data(any) addr:0x020df1c8 local
-@3226 kind:data(any) addr:0x020df1d0 local
-@3228 kind:data(any) addr:0x020df1d8 local
-@3279 kind:data(any) addr:0x020df1e0 local
-@3229 kind:data(any) addr:0x020df1e8 local
+@3185 kind:data(any) addr:0x020df1c4 local
+@3226 kind:data(any) addr:0x020df1c8 local
+@3222 kind:data(any) addr:0x020df1d0 local
+@3224 kind:data(any) addr:0x020df1d8 local
+@3275 kind:data(any) addr:0x020df1e0 local
+@3225 kind:data(any) addr:0x020df1e8 local
 aButtonBlinkOffsetsY kind:data(any) addr:0x020df200 local
 __sinit_load_lists.cpp kind:function(arm,size=0x74) addr:0x020df208 local
 __sinit_020df27c kind:function(arm,size=0x78) addr:0x020df27c
@@ -11748,13 +11748,13 @@ rankingStepTable kind:data(any) addr:0x02115268 local
 rankingDemoYOffsets kind:data(any) addr:0x02115278 local
 rankingMsgScreenTemplate kind:data(any) addr:0x02115298 local
 lastLoadedSaveSlot kind:data(any) addr:0x021152d0 local
-@3647 kind:data(any) addr:0x021152d4 local
-@3648 kind:data(any) addr:0x021152f0 local
-@3682 kind:data(any) addr:0x02115310 local
-@3683 kind:data(any) addr:0x0211532c local
-@3684 kind:data(any) addr:0x02115340 local
-@3685 kind:data(any) addr:0x0211535c local
-@3686 kind:data(any) addr:0x02115378 local
+@3643 kind:data(any) addr:0x021152d4 local
+@3644 kind:data(any) addr:0x021152f0 local
+@3678 kind:data(any) addr:0x02115310 local
+@3679 kind:data(any) addr:0x0211532c local
+@3680 kind:data(any) addr:0x02115340 local
+@3681 kind:data(any) addr:0x0211535c local
+@3682 kind:data(any) addr:0x02115378 local
 set0b_actions kind:data(any) addr:0x02115398 local
 set0d_anim4 kind:data(any) addr:0x021153a8 local
 set0d_anim6 kind:data(any) addr:0x021153ac local
@@ -13456,7 +13456,7 @@ _ZTVN4ntmv3m2d12ManualButtonE kind:data(any) addr:0x02126f30
 _ZTIN4ntmv3m2d15PageHeaderPanelE kind:data(any) addr:0x02126f4c
 _ZTVN4ntmv3m2d15PageHeaderPanelE kind:data(any) addr:0x02126f58
 _ZTSN4ntmv3m2d15PageHeaderPanelE kind:data(any) addr:0x02126f74
-@2463 kind:data(any) addr:0x02126f94 local
+@2459 kind:data(any) addr:0x02126f94 local
 @1646 kind:data(any) addr:0x02126f9c local
 @1647 kind:data(any) addr:0x02126fc4 local
 @1648 kind:data(any) addr:0x02126fe4 local
@@ -13468,16 +13468,16 @@ _ZTSN4ntmv3m2d15PageHeaderPanelE kind:data(any) addr:0x02126f74
 @1637 kind:data(any) addr:0x021270a4 local
 @1638 kind:data(any) addr:0x021270c8 local
 @1639 kind:data(any) addr:0x021270ec local
-@3405 kind:data(any) addr:0x02127110 local
-@3406 kind:data(any) addr:0x02127114 local
-@3407 kind:data(any) addr:0x02127120 local
-@3408 kind:data(any) addr:0x0212712c local
-@3409 kind:data(any) addr:0x02127130 local
-@3410 kind:data(any) addr:0x02127150 local
-@3411 kind:data(any) addr:0x0212716c local
-@3731 kind:data(any) addr:0x02127178 local
-@3732 kind:data(any) addr:0x02127180 local
-@3761 kind:data(any) addr:0x02127188 local
+@3426 kind:data(any) addr:0x02127110 local
+@3427 kind:data(any) addr:0x02127114 local
+@3428 kind:data(any) addr:0x02127120 local
+@3429 kind:data(any) addr:0x0212712c local
+@3430 kind:data(any) addr:0x02127130 local
+@3431 kind:data(any) addr:0x02127150 local
+@3432 kind:data(any) addr:0x0212716c local
+@3758 kind:data(any) addr:0x02127178 local
+@3759 kind:data(any) addr:0x02127180 local
+@3790 kind:data(any) addr:0x02127188 local
 OamRing_copyFuncs kind:data(any) addr:0x02127194 local
 _ZZ18subTask_game_startvE18gameStartIdleLimit kind:data(any) addr:0x021271a8 local
 knifeManualResourceName kind:data(any) addr:0x021271ac local

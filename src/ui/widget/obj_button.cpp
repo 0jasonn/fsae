@@ -12,21 +12,16 @@ ObjButton::ObjButton() : cellSlot(-1), pressTimer(0) {}
 // Places the button and gives it its cell animation (0x020b82cc, provisional name).
 void ObjButton_setup(void *selfv, Point pos, Point size, s32 cellSlot) {
     ObjButton *self = (ObjButton *)selfv;
-    self->offsetX = pos.x;
-    self->offsetY = pos.y;
-    self->sizeX = size.x;
-    self->sizeY = size.y;
+    self->offset = pos;
+    self->size = size;
     self->cellSlot = cellSlot;
 }
 
 // Draws the button when it is on screen: frame 0 normal, 1 pressed or with the press timer running, 2 disabled.
-void ObjButton::update(void *owner, CtrlPos16 *parentPos) {
-    s16 checkPos[2];
+void ObjButton::update(void *owner, Point parentPos) {
     s32 kind;
 
-    checkPos[0] = parentPos->x;
-    checkPos[1] = parentPos->y;
-    if (UIElement_updateIsOnScreen(this, checkPos) == FALSE) {
+    if (UIElement_updateIsOnScreen(this, parentPos) == FALSE) {
         return;
     }
     kind = 0;
@@ -46,7 +41,7 @@ void ObjButton::update(void *owner, CtrlPos16 *parentPos) {
     }
 setupCalls:
     ResPlayerPool_seek(*(u8 **)owner, cellSlot, kind);
-    ResPlayerPool_draw(*(ResPlayerPool **)owner, cellSlot, screenX * 0x1000, screenY * 0x1000);
+    ResPlayerPool_draw(*(ResPlayerPool **)owner, cellSlot, screenPos.x * 0x1000, screenPos.y * 0x1000);
 }
 
 // ObjButton_countDown(self) (0x020b8384, provisional name): decrements the count when it is not zero

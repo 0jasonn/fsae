@@ -12,23 +12,17 @@ UIStatic::UIStatic() : cellSlot(-1) {}
 // Places the element and gives it its cell animation (0x020b7f78, provisional name).
 void UIStatic_setup(void *selfv, Point pos, Point size, s32 cellSlot) {
     UIStatic *self = (UIStatic *)selfv;
-    self->offsetX = pos.x;
-    self->offsetY = pos.y;
-    self->sizeX = size.x;
-    self->sizeY = size.y;
+    self->offset = pos;
+    self->size = size;
     self->cellSlot = cellSlot;
 }
 
 // Draws the cell animation when the element is on the screen (0x020b7fa0). The first word of owner is the ResPlayerPool.
-void UIStatic::update(void *owner, CtrlPos16 *parentPos) {
-    s16 point[2];
-
-    point[0] = parentPos->x;
-    point[1] = parentPos->y;
-    if (UIElement_updateIsOnScreen(this, point) == FALSE) {
+void UIStatic::update(void *owner, Point parentPos) {
+    if (UIElement_updateIsOnScreen(this, parentPos) == FALSE) {
         return;
     }
-    ResPlayerPool_draw(*(ResPlayerPool **)owner, cellSlot, screenX << 12, screenY << 12);
+    ResPlayerPool_draw(*(ResPlayerPool **)owner, cellSlot, screenPos.x << 12, screenPos.y << 12);
 }
 
 // Selects frame arg of the element's cell animation.

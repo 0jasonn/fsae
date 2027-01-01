@@ -45,16 +45,12 @@ void *UIStatic_create(void *holder) {
 void ScrollIndicator_setHeight(void *selfv, s32 value) {
     ScrollIndicator *self = (ScrollIndicator *)selfv;
     s16 offsets[2];
-    s16 pos[2];
     s32 i;
-    UIElement *child;
 
     offsets[0] = -value / 2 + 6;
     offsets[1] = value - value / 2 - 6;
     for (i = 0; i < 2; i++) {
-        pos[0] = self->children[i]->offsetX;
-        pos[1] = offsets[i];
-        self->children[i]->setOffset((CtrlPos16 *)pos);
+        self->children[i]->setOffset(Point(self->children[i]->offset.x, offsets[i]));
     }
 }
 

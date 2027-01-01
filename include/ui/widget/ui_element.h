@@ -15,7 +15,7 @@
 #include "ui/widget/rect_item.h"
 #include "ui/widget/tilebuf.h"
 
-// A pair of s16 passed by pointer (offset, size or position)
+// The scroll offset of a background
 typedef struct CtrlPos16 {
     s16 x;
     s16 y;
@@ -44,27 +44,22 @@ public:
     UIElement();
     UIElement(Point pos, Point size);
     virtual void release(void *holder);
-    virtual void update(void *owner, CtrlPos16 *parentPos);
-    virtual void setOffset(CtrlPos16 *offset);
-    virtual void setSize(CtrlPos16 *size);
+    virtual void update(void *owner, Point parentPos);
+    virtual void setOffset(Point newOffset);
+    virtual void setSize(Point newSize);
     virtual void setEnabled(s32 enabled);
 
-    // The offset as one value (x and y)
-    const CtrlPos16 &getOffset() const { return *(const CtrlPos16 *)&offsetX; }
     // Sets the centre on the screen from the one of the parent
-    void place(CtrlPos16 &parent) {
-        s16 x = parent.x + offsetX;
-        s16 y = parent.y + offsetY;
-        screenX = x;
-        screenY = y;
+    void place(const Point &parent) {
+        s16 x = parent.x + offset.x;
+        s16 y = parent.y + offset.y;
+        screenPos.x = x;
+        screenPos.y = y;
     }
 
-    /* 04 */ s16 offsetX; // centre, relative to the parent
-    /* 06 */ s16 offsetY;
-    /* 08 */ s16 sizeX;
-    /* 0a */ s16 sizeY;
-    /* 0c */ s16 screenX; // centre on the screen: the parent's position plus the offset, set by update
-    /* 0e */ s16 screenY;
+    /* 04 */ Point offset;    // centre, relative to the parent
+    /* 08 */ Point size;
+    /* 0c */ Point screenPos; // centre on the screen: the parent's position plus the offset, set by update
     /* 10 */ union {
         u8 flags;
         UIElementFlags bits;
@@ -75,7 +70,7 @@ public:
 class UIStatic : public UIElement {
 public:
     UIStatic();
-    virtual void update(void *owner, CtrlPos16 *parentPos);
+    virtual void update(void *owner, Point parentPos);
 
     /* 14 */ s32 cellSlot; // slot in the ResPlayerPool, -1 for none
     /* 18 */ u32 unk_18;
@@ -86,7 +81,7 @@ class UIPanel : public UIElement {
 public:
     UIPanel();
     virtual void release(void *holder);
-    virtual void update(void *owner, CtrlPos16 *parentPos);
+    virtual void update(void *owner, Point parentPos);
 
     /* 14 */ UIElement **children;
     /* 18 */ u16 childCount;
@@ -96,7 +91,7 @@ public:
 class ObjButton : public UIElement {
 public:
     ObjButton();
-    virtual void update(void *owner, CtrlPos16 *parentPos);
+    virtual void update(void *owner, Point parentPos);
 
     /* 14 */ s32 cellSlot;
     /* 18 */ u16 pressTimer; // frames that the pressed look stays after a key press, counted down each frame
@@ -137,7 +132,7 @@ public:
 class ManualButton : public ObjButton {
 public:
     ManualButton();
-    virtual void update(void *owner, CtrlPos16 *parentPos);
+    virtual void update(void *owner, Point parentPos);
 
     /* 1c */ s32 unk_1c;
     /* 20 */ s32 altCellSlot;    // drawn in place of cellSlot while useAltCell is set
@@ -181,7 +176,7 @@ class ManualTocPanel : public UIElement {
 public:
     ManualTocPanel();
     virtual void release(void *holder); // ManualTocPanel_release
-    virtual void update(void *owner, CtrlPos16 *parentPos); // ManualTocPanel_update
+    virtual void update(void *owner, Point parentPos); // ManualTocPanel_update
 
     /* 14 */ TocChapterList *itemList;
     /* 18 */ void *objPool;             // ResPlayerPool the elements are drawn from
@@ -236,9 +231,9 @@ inline void *operator new(size_t, void *storage) throw() {
 // void *: mwcc adds a null check to the conversion to the base class. The X_create functions allocate the element from
 // the heap in the first word of holder and return NULL when that fails.
 extern "C" {
-BOOL UIElement_updateIsOnScreen(UIElement *self, const s16 *pos);
-BOOL UIElement_hitTest(void *self, s16 *pos);
-void UIElement_updatePressed(void *self, s16 *pos);
+BOOL UIElement_updateIsOnScreen(UIElement *self, Point parentPos);
+BOOL UIElement_hitTest(void *self, Point pos);
+void UIElement_updatePressed(void *self, Point pos);
 void *UIElement_createWithRect(void *holder, Point pos, Point size);
 
 void UIStatic_setup(void *self, Point pos, Point size, s32 cellSlot);
@@ -257,7 +252,7 @@ void ObjButton_countDown(void *self);
 void *ObjButton_create(void *holder);
 
 void ScrollButton_setup(ScrollButton *self, void *holder, void *owner, Point pos, s16 value);
-s32 ScrollButton_findHit(void **items, s32 count, s16 *pos);
+s32 ScrollButton_findHit(void **items, s32 count, Point pos);
 void ScrollButton_setPressed(ScrollButton *self, u8 first, u8 second);
 void ScrollButton_setScroll(ScrollButton *self, s32 value);
 void ScrollButton_countDown(ScrollButton *self);
@@ -288,7 +283,7 @@ void ItemsPanel_setPage(ItemsPanel *self, s16 position);
 s32 ItemsPanel_scrollToPage(ItemsPanel *self, s16 position);
 void ItemsPanel_markSelectedRow(ItemsPanel *self, s32 selected);
 void *ManualTocPanel_create(void *holder);
-s32 ManualTocPanel_findHitButton(void **items, s32 count, s16 *pos);
+s32 ManualTocPanel_findHitButton(void **items, s32 count, Point pos);
 void ManualTocPanel_setGuideShown(ManualTocPanel *self, u8 flag);
 s32 ManualTocPanel_tryToggleGuide(ManualTocPanel *self, u8 *out);
 u8 ManualTocPanel_toggleGuide(ManualTocPanel *self);

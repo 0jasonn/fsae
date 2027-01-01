@@ -231,14 +231,11 @@ TocChapter *TocChapterList_allocItems(void *holder, u32 count) {
 
 // ManualTocPanel_findHitButton(items, count, pos) (0x020b8e88, provisional name): index of the first item that UIElement_hitTest
 // accepts at pos, or -1 when none does (the same code as ScrollButton_findHit)
-s32 ManualTocPanel_findHitButton(void **items, s32 count, s16 *pos) {
-    s16 point[2];
+s32 ManualTocPanel_findHitButton(void **items, s32 count, Point pos) {
     s16 i;
 
     for (i = 0; i < count; i++) {
-        point[0] = pos[0];
-        point[1] = pos[1];
-        if (UIElement_hitTest(items[i], point) != FALSE) {
+        if (UIElement_hitTest(items[i], pos) != FALSE) {
             return i;
         }
     }

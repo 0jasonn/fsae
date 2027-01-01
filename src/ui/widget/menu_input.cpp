@@ -95,7 +95,7 @@ u8 Touch_UpdateFilter(TouchFilter *filter, MenuInput *result) {
     raw.x = filter->lastX;
     raw.y = filter->lastY;
     TP_GetCalibratedPoint(&point, &raw);
-    result->x = point.x;
-    result->y = point.y;
+    result->pos.x = point.x;
+    result->pos.y = point.y;
     return result->pressed;
 }

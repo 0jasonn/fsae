@@ -23,8 +23,7 @@ struct MenuChecker {
 
 // Input record passed to the menu update (bytes 5 and 6 are request flags).
 typedef struct MenuInput {
-    /* 00 */ s16 x;
-    /* 02 */ s16 y;
+    /* 00 */ Point pos;    // of the pen
     /* 04 */ u8 touching; // the pen is down
     /* 05 */ u8 pressed; // it was put down in this frame
     /* 06 */ u8 released; // it was lifted in this frame
@@ -185,7 +184,7 @@ typedef struct MenuViewState {
 } MenuViewState;
 
 extern "C" {
-s32 ManualTocPanel_handleInput(void *obj, MenuEvent *event, MenuInput *input);
+s32 ManualTocPanel_handleInput(void *obj, MenuEvent *event, const MenuInput *input);
 void Menu_LoadManual(MenuWork *menu, u16 lang);
 void Menu_InitPool(MenuPool *pool, s32 value);
 void Menu_Init(MenuWork *menu);

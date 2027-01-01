@@ -11,14 +11,11 @@
 
 // ScrollButton_findHit(items, count, pos) (0x020b8398, provisional name): index of the first item that UIElement_hitTest
 // accepts at pos, or -1 when none does
-s32 ScrollButton_findHit(void **items, s32 count, s16 *pos) {
-    s16 point[2];
+s32 ScrollButton_findHit(void **items, s32 count, Point pos) {
     s16 i;
 
     for (i = 0; i < count; i++) {
-        point[0] = pos[0];
-        point[1] = pos[1];
-        if (UIElement_hitTest(items[i], point) != FALSE) {
+        if (UIElement_hitTest(items[i], pos) != FALSE) {
             return i;
         }
     }
@@ -71,10 +68,7 @@ s32 ScrollButton_handleInput(void *obj, MenuEventB *event, const MenuInput *inpu
     event->kind = 0;
     if (input->touching) {
         if (input->pressed) {
-            s16 searchPos[2];
-            searchPos[0] = input->x;
-            searchPos[1] = input->y;
-            index = ScrollButton_findHit((void **)self->children, self->childCount, searchPos);
+            index = ScrollButton_findHit((void **)self->children, self->childCount, input->pos);
             if (index != -1) {
                 ret = TRUE;
                 if (!self->children[index]->bits.disabled) {
@@ -85,10 +79,7 @@ s32 ScrollButton_handleInput(void *obj, MenuEventB *event, const MenuInput *inpu
         if (self->pressedIndex != -1) {
             ret = TRUE;
             if (!self->children[self->pressedIndex]->bits.disabled) {
-                s16 testPos[2];
-                testPos[0] = input->x;
-                testPos[1] = input->y;
-                UIElement_updatePressed(self->children[self->pressedIndex], testPos);
+                UIElement_updatePressed(self->children[self->pressedIndex], input->pos);
                 if (self->children[self->pressedIndex]->bits.pressed) {
                     event->kind = 1;
                     event->a = (self->pressedIndex == 1);

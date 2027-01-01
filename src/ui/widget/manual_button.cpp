@@ -19,14 +19,11 @@ void ManualButton_setup(void *self, Point pos, Point size, s32 cellSlot, s32 alt
 
 // Draws the button when it is on screen (0x020bba88): the cell with the number when there is one, then the button itself.
 // Frame 0 is normal, 1 pressed or with the press timer running, 2 disabled and 3 selected.
-void ManualButton::update(void *owner, CtrlPos16 *parentPos) {
-    s16 localPos[2];
+void ManualButton::update(void *owner, Point parentPos) {
     s32 kind;
     s32 value;
 
-    localPos[0] = parentPos->x;
-    localPos[1] = parentPos->y;
-    if (!UIElement_updateIsOnScreen(this, localPos)) {
+    if (!UIElement_updateIsOnScreen(this, parentPos)) {
         return;
     }
     kind = 0;
@@ -48,10 +45,10 @@ void ManualButton::update(void *owner, CtrlPos16 *parentPos) {
     }
     if (numberCellSlot != -1) {
         ResPlayerPool_seek(*(u8 **)owner, numberCellSlot, kind);
-        ResPlayerPool_draw(*(ResPlayerPool **)owner, numberCellSlot, screenX << 12, screenY << 12);
+        ResPlayerPool_draw(*(ResPlayerPool **)owner, numberCellSlot, screenPos.x << 12, screenPos.y << 12);
     }
     ResPlayerPool_seek(*(u8 **)owner, value, kind);
-    ResPlayerPool_draw(*(ResPlayerPool **)owner, value, screenX << 12, screenY << 12);
+    ResPlayerPool_draw(*(ResPlayerPool **)owner, value, screenPos.x << 12, screenPos.y << 12);
 }
 
 // ManualButton_setUseAltCell(self, flag) (0x020bbb70, provisional name): stores the flag byte at +0x28

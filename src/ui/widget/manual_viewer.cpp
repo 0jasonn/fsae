@@ -518,13 +518,6 @@ void Menu_Run(MenuWork *menu) {
     Menu_teardownHardware(menu);
 }
 
-// Object with two virtual slots; slot 1 (offset 4) is called with two output pointers
-class MenuVirtualObj {
-public:
-    virtual void slot0(void);
-    virtual void slot1(void *a, void *b);
-};
-
 // Per frame redraw of the viewer: sounds, page scrolling and its arrows, button timers, table of contents and the
 // widgets of both screens.
 extern "C" void Menu_Redraw(MenuWork *menu) {
@@ -532,8 +525,6 @@ extern "C" void Menu_Redraw(MenuWork *menu) {
     s32 i;
     s32 value340;
     s32 value344;
-    s16 outA[2];
-    s16 outB[2];
 
     Menu_UpdatePool(menu->soundPool);
     changed = 0;
@@ -554,12 +545,8 @@ extern "C" void Menu_Redraw(MenuWork *menu) {
     ScrollIndicator_updateArrows(menu->views[0], menu->subObjPool);
     ScrollIndicator_updateArrows(menu->views[1], menu->mainObjPool);
     ManualTocPanel_animate(menu->listCtrl);
-    outA[0] = 0;
-    outA[1] = 0;
-    ((MenuVirtualObj *)menu->subWidgets)->slot1(&value344, outA);
-    outB[0] = 0;
-    outB[1] = 0;
-    ((MenuVirtualObj *)menu->mainWidgets)->slot1(&value340, outB);
+    ((UIPanel *)menu->subWidgets)->update(&value344, Point(0, 0));
+    ((UIPanel *)menu->mainWidgets)->update(&value340, Point(0, 0));
 }
 
 void Menu_SetBlendLevel(MenuWork *menu, s32 level);
@@ -705,9 +692,9 @@ s32 Menu_HandleDrag(MenuWork *menu, const MenuInput *input) {
     }
 
     if (input->pressed != 0) {
-        menu->sub.isDragging = input->y < ManualTocPanel_getPageHeight(menu->listCtrl);
+        menu->sub.isDragging = input->pos.y < ManualTocPanel_getPageHeight(menu->listCtrl);
         if (menu->sub.isDragging != 0) {
-            menu->sub.dragStartY = input->y;
+            menu->sub.dragStartY = input->pos.y;
             menu->sub.dragStartScroll = menu->sub.list.viewTop;
             menu->sub.dragLastY = menu->sub.dragStartY;
             menu->sub.dragDirection = 0;
@@ -730,7 +717,7 @@ s32 Menu_HandleDrag(MenuWork *menu, const MenuInput *input) {
 
             *(s16 *)&menu->sub.dragDeltas[2] = *(s16 *)&menu->sub.dragDeltas[1];
             *(s16 *)&menu->sub.dragDeltas[1] = *(s16 *)&menu->sub.dragDeltas[0];
-            delta = input->y;
+            delta = input->pos.y;
             menu->sub.dragDeltas[0] = delta - menu->sub.dragLastY;
 
             if (menu->sub.dragDeltas[0] != 0) {
@@ -768,7 +755,7 @@ s32 Menu_HandleDrag(MenuWork *menu, const MenuInput *input) {
                 limit = next;
             }
             menu->sub.list.targetTop = (s16)limit;
-            menu->sub.dragLastY = input->y;
+            menu->sub.dragLastY = input->pos.y;
             return 1;
         }
 
@@ -1112,7 +1099,6 @@ typedef struct LangEntry {
     const u16 *codes;
 } LangEntry;
 
-#pragma opt_common_subs off
 // Picks the manual language (the console's one when lang is 0) and mounts the manual archive for it, falling back to
 // the first language the archive lists
 void Menu_LoadManual(MenuWork *menu, u16 lang) {
