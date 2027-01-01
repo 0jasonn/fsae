@@ -8,7 +8,22 @@
 
 // Magnet post (module set14), set object 0x14: players using the magnetic glove are swung around it.
 
-extern const EntityFunc set14_stateTable[]; // indexed by e->action (was set14_stateTable)
+void set14_move(Entity *e);
+
+// Animations: frame index, duration, flip and frame bits of every step; bit 0x80 ends the list and is followed by the
+// number of bytes to go back.
+static const u8 set14_anim0[] = {
+    0, 40, 0, 0, 1, 4, 0, 1, 2, 4, 0, 2, 3, 4, 0, 3, 4, 40, 0, 4, 5, 4, 0, 5,
+    6, 4, 0, 6, 7, 4, 0, 0x87, 0x20, 0,
+};
+
+// (dx, dy) pairs of the rotation path, indexed by turn state
+static const s8 set14_kaitenOffsets[] = {
+    0, -14, 5, -13, 10, -10, 13, -5, 14, 0, 13, 5, 10, 10, 5, 13, 0, 14, -5, 13, -10, 10, -13, 5, -14, 0, -13, -5,
+    -10, -10, -5, -13,
+};
+static const EntityFunc set14_stateTable[] = {set14_init, set14_move}; // indexed by e->action
+extern const u8 *const set14_anims[] = {set14_anim0};
 
 // Runs the handler of the current action.
 void Set14(Entity *e) {

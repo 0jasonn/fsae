@@ -1,8 +1,14 @@
 #include "engine/functions.h"
 #include "global.h"
-#include "actor/object/set24.h"
+#include "actor/object/setcommon.h"
 
 // Actor set24: throws another entity (contactedEntity) through the air until it lands.
+
+void set24_init(Entity *e);
+void set24_move(Entity *e);
+
+static u8 set24_hitbox[] = {0, 0, 6, 3, 3, 6, 6, 6};
+static EntityFunc set24_stateTable[] = {set24_init, set24_move}; // indexed by e->action
 
 // Dispatcher: runs the handler for the current action.
 void Set24(Entity *e) {

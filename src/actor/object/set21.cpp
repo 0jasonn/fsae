@@ -9,7 +9,8 @@
 // Actor set21: an item lying on the map that the player who touches it swaps with the one they hold. With type2 not 0
 // it is the picture of the taken item, shown above that player for a short time.
 
-extern EntityFunc set21_actions[]; // state table indexed by e->action
+static EntityFunc set21_actions[] = {set21_init, set21_move}; // indexed by e->action
+static u8 set21_hitbox[] = {0, 0, 0, 0, 0, 0, 10, 11};
 
 // Runs the handler of the current action.
 void Set21(Entity *e) {

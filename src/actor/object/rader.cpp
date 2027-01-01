@@ -8,10 +8,26 @@
 // Radar actors (module rader; set object 0x10): type 0 is the parent, which follows the screen and tells where the
 // players are, the others are the marks of single players.
 
-extern const EntityFunc rp_actions[]; // indexed by e->action (parent)
-
 void raderChild(Entity *e);
 void raderParent(Entity *e);
+
+void rp_init(Entity *e);
+void rp_main(Entity *e);
+void rc_init(Entity *e);
+void rc_move(Entity *e);
+
+static EntityFunc rp_actions[] = {rp_init, rp_main}; // indexed by e->action (parent)
+
+// Animations of the mark, one per player (type2): frame, duration, flip and bits per step, then the go-back count
+static u8 rader_anim0[] = {0, 6, 0, 0, 1, 6, 0, 0, 2, 6, 0, 0x80, 0xc, 0};
+static u8 rader_anim1[] = {3, 6, 0, 0, 4, 6, 0, 0, 5, 6, 0, 0x80, 0xc, 0};
+static u8 rader_anim2[] = {6, 6, 0, 0, 7, 6, 0, 0, 8, 6, 0, 0x80, 0xc, 0};
+static u8 rader_anim3[] = {9, 6, 0, 0, 0xa, 6, 0, 0, 0xb, 6, 0, 0x80, 0xc, 0};
+
+extern const u8 *rader_anims[] = {rader_anim0, rader_anim1, rader_anim2, rader_anim3};
+
+static const s16 rc_targetPositions[] = {250, 6, 250, 186, 6, 186, 6, 6}; // target positions of a mark, pairs of (x, y)
+static EntityFunc raderChildTable[] = {rc_init, rc_move}; // indexed by e->action
 
 // Runs the parent (type 0) or a mark. A mark records itself in gameState.radarChild while it is visible and then hides.
 void Set10(Entity *e) {
@@ -137,8 +153,6 @@ void rp_main(Entity *e) {
     }
 }
 
-extern const EntityFunc raderChildTable[]; // raderChildTable, indexed by e->action
-
 // Runs the handler of a mark's current action and puts it in front.
 void raderChild(Entity *e) {
     raderChildTable[e->action](e);
@@ -156,4 +170,64 @@ void rc_init(Entity *e) {
     e->x.HALF.HI = 6;
     e->y.HALF.HI = 6;
     InitAnimationForceUpdate(e, e->type2);
+}
+
+// Places the mark at the screen edge or corner on the side where its player (child) is, hidden while the player is on
+// screen or is the one being played.
+void rc_move(Entity *e) {
+    Entity *child;
+    u8 *parentState;
+    s32 value;
+
+    if (KnifeApp_isWirelessMode(KnifeApp_getInstance()) == 0) {
+        if (e->type2 == *Knife_Single_SinglePlay_GetInstance()) {
+            e->spriteSettings.draw = 0;
+            return;
+        }
+    }
+    child = e->child;
+    parentState = (u8 *)&e->parent->linkedEntity;
+    value = parentState[e->type2 + 8];
+    if (value != 0xff) {
+        if (value & 1) {
+            int i = value & 0xe;
+            e->x.HALF.HI = rc_targetPositions[i];
+            e->y.HALF.HI = rc_targetPositions[i + 1];
+        } else {
+            switch (value) {
+            case 0:
+                e->x.HALF.HI = child->x.HALF.HI - mapState.scrollX;
+                e->y.HALF.HI = 6;
+                break;
+            case 2:
+                e->x.HALF.HI = 0xfa;
+                e->y.HALF.HI = child->y.HALF.HI - mapState.scrollY;
+                break;
+            case 4:
+                e->x.HALF.HI = child->x.HALF.HI - mapState.scrollX;
+                e->y.HALF.HI = 0xba;
+                break;
+            case 6:
+                e->x.HALF.HI = 6;
+                e->y.HALF.HI = child->y.HALF.HI - mapState.scrollY;
+                break;
+            }
+        }
+        if (e->y.HALF.HI < 6) {
+            e->y.HALF.HI = 6;
+        }
+        if (e->y.HALF.HI > 0xba) {
+            e->y.HALF.HI = 0xba;
+        }
+        if (e->x.HALF.HI < 6) {
+            e->x.HALF.HI = 6;
+        }
+        if (e->x.HALF.HI > 0xfa) {
+            e->x.HALF.HI = 0xfa;
+        }
+        e->spriteSettings.draw = 2;
+    } else {
+        e->spriteSettings.draw = 0;
+    }
+    UpdateAnimationSingleFrame(e);
 }

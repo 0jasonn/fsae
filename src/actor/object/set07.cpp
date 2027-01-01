@@ -7,7 +7,20 @@
 // Set object 7 (module set07): a sliding block of one to four cells on a side. It is an object while it moves and map
 // cells again at the end.
 
-extern const EntityFunc set07_actions[]; // indexed by e->action
+// Animations: frame index, duration, flip and frame bits of every step; bit 0x80 ends the list and is followed by the
+// number of bytes to go back.
+static const u8 set07_anim0[] = {0, 255, 0, 0x80, 4, 0};
+static const u8 set07_anim1[] = {1, 255, 0, 0x80, 4, 0};
+
+static const u8 set07_hitbox1[] = {0, 0, 0, 0, 0, 0, 13, 12};
+static const u8 set07_hitbox0[] = {0, 0, 0, 0, 0, 0, 5, 6};
+static const u8 set07_hitbox2[] = {0, 0, 0, 0, 0, 0, 21, 20};
+static const u8 set07_hitbox3[] = {0, 0, 0, 0, 0, 0, 29, 28};
+extern const u8 *const set07_anims[] = {set07_anim0, set07_anim1};
+
+static const EntityFunc set07_actions[] = {set07_init, set07_move}; // indexed by e->action
+// Hitbox per block size (type)
+static const u8 *const set07_hitboxes[] = {set07_hitbox0, set07_hitbox1, set07_hitbox2, set07_hitbox3};
 
 // Runs the handler of the current action.
 void Set07(Entity *e) {

@@ -13,7 +13,6 @@ typedef struct Vars_Set18 {
     /* 7c */ u16 *cellPtr;    // BG cell under the entity, set in set18_init
 } Vars_Set18;
 
-extern const EntityFunc set18_stateTable[]; // indexed by e->action, was set18_stateTable
 extern const u32 flagBits[];
 
 #endif

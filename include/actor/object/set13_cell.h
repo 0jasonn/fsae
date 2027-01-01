@@ -4,8 +4,6 @@
 #include "engine/functions.h"
 #include "actor/object/frontcheck.h" // cellDeltaTable
 
-extern const u16 set13_cellValueTable[]; // expected cell value, indexed by animationState / 2
-
 extern "C" void hidari_rewritecell(Entity *e); // original rewritecell(OBJ_WORK_*)
 // cellcheck is declared in engine/functions.h
 

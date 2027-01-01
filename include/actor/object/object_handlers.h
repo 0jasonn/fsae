@@ -30,6 +30,5 @@ extern const u8 *const set25_hitboxTable[];      // hitbox per entity type (decl
 #include "engine/em12_type_masks.h"
 extern const u32 flagBits[];
 
-extern const EntityFunc set6b_actions[]; // indexed by e->action
 
 #endif

@@ -1,7 +1,6 @@
 #include "engine/functions.h"
 #include "global.h"
 #include "engine/player.h"
-#include "actor/object/rewhalf.h"
 #include "actor/object/set30_2.h"
 #include "game/frame_load.h"
 

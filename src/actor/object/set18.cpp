@@ -7,6 +7,12 @@
 
 // Cell switch (module set18), set object 0x18: sets a flag when the cell under it shows tile 0x10e.
 
+void set18_init(Entity *e);
+void set18_wait(Entity *e);
+void set18_move(Entity *e);
+
+static EntityFunc set18_stateTable[] = {set18_init, set18_wait, set18_move}; // indexed by e->action
+
 // Dispatcher: runs the handler for the current action.
 void Set18(Entity *e) {
     set18_stateTable[e->action](e);

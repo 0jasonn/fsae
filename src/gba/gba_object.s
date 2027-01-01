@@ -88,14 +88,14 @@
     .extern data_020d9074
     .extern data_020d9140
     .extern data_020d9148
-    .extern data_020d92b8
-    .extern data_020d9fb8
-    .extern data_020da088
-    .extern data_020da0f0
-    .extern data_020da100
-    .extern data_020da15c
-    .extern data_020da298
-    .extern data_020da3fc
+    .extern set07_anims
+    .extern set11_anims
+    .extern set12_anims
+    .extern set13_anims
+    .extern set14_anims
+    .extern set15_anims
+    .extern set16_anims
+    .extern set23_anims
     .extern data_020da640
     .extern data_020da644
     .extern data_020da648
@@ -159,7 +159,7 @@
     .extern data_02115498
     .extern data_021158a8
     .extern data_0211596c
-    .extern data_02115aa4
+    .extern rader_anims
     .extern data_021166ac
     .extern data_0212cf6c
     .extern data_0212d000
@@ -2995,24 +2995,24 @@ animTables:
     .word data_021166ac
     .word data_020d8cf8
     .word data_0211596c
-    .word data_020d92b8
-    .word data_020d92b8
-    .word data_020d92b8
+    .word set07_anims
+    .word set07_anims
+    .word set07_anims
     .word data_020d8870
     .word gfxSetTable
     .word set0f_animTable
     .word data_02115498
     .word set0f_animTable
     .word gfxSetTable
-    .word data_02115aa4
+    .word rader_anims
     .word em06_anims
     .word em07_anims
-    .word data_020d9fb8
-    .word data_020da088
-    .word data_020da0f0
-    .word data_020da100
-    .word data_020da15c
-    .word data_020da298
+    .word set11_anims
+    .word set12_anims
+    .word set13_anims
+    .word set14_anims
+    .word set15_anims
+    .word set16_anims
     .word set0f_animTable
     .word set0f_animTable
     .word set0f_animTable
@@ -3029,7 +3029,7 @@ animTables:
     .word em08_anims
     .word em09_anims
     .word em0a_anims
-    .word data_020da3fc
+    .word set23_anims
     .word em0b_anims
     .word data_020dcb70
     .word em0e_anims

@@ -9,9 +9,17 @@
 // Enemy wave (module set09), set object 9: once its switch flags are set, spawns the enemies of a list and reports when
 // they are gone.
 
-extern const EntityFunc set09_actions[]; // indexed by e->action
 void BgmSet(void);
 void set6b_setenemy(Entity *e, u8 index);
+
+void set09_init(Entity *e);
+void set09_wait(Entity *e);
+void set09_initset(Entity *e);
+void set09_move(Entity *e);
+void set09_wait2(Entity *e);
+
+// Indexed by e->action
+static const EntityFunc set09_actions[] = {set09_init, set09_wait, set09_initset, set09_move, set09_wait2, set09_swon};
 
 // Runs the handler of the current action.
 void Set09(Entity *e) {

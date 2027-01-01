@@ -7553,136 +7553,136 @@ data_020d9104 kind:data(any) addr:0x020d9104
 data_020d9140 kind:data(any) addr:0x020d9140
 data_020d9148 kind:data(any) addr:0x020d9148
 data_020d9150 kind:data(any) addr:0x020d9150
-mgr_randomTypes kind:data(any) addr:0x020d91d4
-set6a_actions kind:data(any) addr:0x020d91e4
-mgr_debuPositions kind:data(any) addr:0x020d91f4
-data_020d9274 kind:data(any) addr:0x020d9274
-data_020d927a kind:data(any) addr:0x020d927a
-data_020d9280 kind:data(any) addr:0x020d9280
-data_020d9288 kind:data(any) addr:0x020d9288
-data_020d9290 kind:data(any) addr:0x020d9290
-data_020d9298 kind:data(any) addr:0x020d9298
-set07_actions kind:data(any) addr:0x020d92a0
-set07_hitboxes kind:data(any) addr:0x020d92a8
-data_020d92b8 kind:data(any) addr:0x020d92b8
-set08_actions kind:data(any) addr:0x020d92c0
-rewDoorListsPickB kind:data(any) addr:0x020d92d0
-rewHalfListsPick kind:data(any) addr:0x020d92ec
-rewDoorListsPickA kind:data(any) addr:0x020d9308
-door_searchCellKinds kind:data(any) addr:0x020d9324
-rewHalfListsBgm kind:data(any) addr:0x020d9344
-rewDoorListsBgmA kind:data(any) addr:0x020d9380
-rewDoorListsBgmB kind:data(any) addr:0x020d93bc
-data_020d93f8 kind:data(any) addr:0x020d93f8
-data_020d94b8 kind:data(any) addr:0x020d94b8
-data_020d9578 kind:data(any) addr:0x020d9578
-data_020d9638 kind:data(any) addr:0x020d9638
-data_020d96f8 kind:data(any) addr:0x020d96f8
-data_020d97b8 kind:data(any) addr:0x020d97b8
-data_020d9878 kind:data(any) addr:0x020d9878
-data_020d9938 kind:data(any) addr:0x020d9938
-data_020d99f8 kind:data(any) addr:0x020d99f8
-data_020d9ab8 kind:data(any) addr:0x020d9ab8
-data_020d9b78 kind:data(any) addr:0x020d9b78
-data_020d9c38 kind:data(any) addr:0x020d9c38
-data_020d9cf8 kind:data(any) addr:0x020d9cf8
-data_020d9db8 kind:data(any) addr:0x020d9db8
-data_020d9e78 kind:data(any) addr:0x020d9e78
-set09_actions kind:data(any) addr:0x020d9f38
-rc_targetPositions kind:data(any) addr:0x020d9f50
-data_020d9f60 kind:data(any) addr:0x020d9f60
-set11_hitbox kind:data(any) addr:0x020d9f66
-set11_actions kind:data(any) addr:0x020d9f70
-data_020d9f7c kind:data(any) addr:0x020d9f7c
-set11_scaleTable kind:data(any) addr:0x020d9f98
-data_020d9fb8 kind:data(any) addr:0x020d9fb8
-data_020d9fc0 kind:data(any) addr:0x020d9fc0
-data_020d9fc4 kind:data(any) addr:0x020d9fc4
-data_020d9fc8 kind:data(any) addr:0x020d9fc8
-data_020d9fcc kind:data(any) addr:0x020d9fcc
-data_020d9fd0 kind:data(any) addr:0x020d9fd0
-data_020d9fd4 kind:data(any) addr:0x020d9fd4
-data_020d9fd8 kind:data(any) addr:0x020d9fd8
-data_020d9fdc kind:data(any) addr:0x020d9fdc
-data_020d9fe0 kind:data(any) addr:0x020d9fe0
-data_020d9fe4 kind:data(any) addr:0x020d9fe4
-data_020d9fe8 kind:data(any) addr:0x020d9fe8
-data_020d9fec kind:data(any) addr:0x020d9fec
-data_020d9ff0 kind:data(any) addr:0x020d9ff0
-data_020d9ff4 kind:data(any) addr:0x020d9ff4
-data_020d9ff8 kind:data(any) addr:0x020d9ff8
-data_020d9ffc kind:data(any) addr:0x020d9ffc
-data_020da000 kind:data(any) addr:0x020da000
-set12_hitbox kind:data(any) addr:0x020da004
-set12_directionTable kind:data(any) addr:0x020da00c
-set12_stateTable kind:data(any) addr:0x020da01c
-set12_vgroupIdsA kind:data(any) addr:0x020da030
-set12_vgroupIdsB kind:data(any) addr:0x020da04c
-data_020da088 kind:data(any) addr:0x020da088
-data_020da0cc kind:data(any) addr:0x020da0cc
-data_020da0d0 kind:data(any) addr:0x020da0d0
-data_020da0d4 kind:data(any) addr:0x020da0d4
-data_020da0d8 kind:data(any) addr:0x020da0d8
-set13_cellValueTable kind:data(any) addr:0x020da0dc
-set13_stateTable kind:data(any) addr:0x020da0e0
-data_020da0f0 kind:data(any) addr:0x020da0f0
-data_020da100 kind:data(any) addr:0x020da100
-set14_stateTable kind:data(any) addr:0x020da104
-set14_kaitenOffsets kind:data(any) addr:0x020da10c
-data_020da12c kind:data(any) addr:0x020da12c
-data_020da150 kind:data(any) addr:0x020da150
-set15_stateTable kind:data(any) addr:0x020da154
-data_020da15c kind:data(any) addr:0x020da15c
-data_020da160 kind:data(any) addr:0x020da160
-data_020da164 kind:data(any) addr:0x020da164
-data_020da168 kind:data(any) addr:0x020da168
-data_020da16c kind:data(any) addr:0x020da16c
-data_020da170 kind:data(any) addr:0x020da170
-data_020da174 kind:data(any) addr:0x020da174
-data_020da178 kind:data(any) addr:0x020da178
-data_020da17c kind:data(any) addr:0x020da17c
-data_020da180 kind:data(any) addr:0x020da180
-data_020da184 kind:data(any) addr:0x020da184
-data_020da188 kind:data(any) addr:0x020da188
-data_020da18c kind:data(any) addr:0x020da18c
-data_020da190 kind:data(any) addr:0x020da190
-data_020da198 kind:data(any) addr:0x020da198
-data_020da1a0 kind:data(any) addr:0x020da1a0
-data_020da1a8 kind:data(any) addr:0x020da1a8
-data_020da1b0 kind:data(any) addr:0x020da1b0
-data_020da1b8 kind:data(any) addr:0x020da1b8
-data_020da1c0 kind:data(any) addr:0x020da1c0
-data_020da1c8 kind:data(any) addr:0x020da1c8
-data_020da1d0 kind:data(any) addr:0x020da1d0
-data_020da1d8 kind:data(any) addr:0x020da1d8
-data_020da1e0 kind:data(any) addr:0x020da1e0
-data_020da1e8 kind:data(any) addr:0x020da1e8
-set16_stateTable kind:data(any) addr:0x020da1f0
-set16_subActionTable kind:data(any) addr:0x020da1fc
-set16VgroupIds kind:data(any) addr:0x020da210
-set16HitboxTable kind:data(any) addr:0x020da22c
-set16VgroupTable kind:data(any) addr:0x020da25c
-data_020da298 kind:data(any) addr:0x020da298
-set19_stateTable kind:data(any) addr:0x020da2c8
-set20_stateTable kind:data(any) addr:0x020da2d4
-data_020da2dc kind:data(any) addr:0x020da2dc
-data_020da2e5 kind:data(any) addr:0x020da2e5
-data_020da2ee kind:data(any) addr:0x020da2ee
-set20_hitboxTable kind:data(any) addr:0x020da2f8
-set22_stateTable kind:data(any) addr:0x020da30c
-set23_hitbox kind:data(any) addr:0x020da318
-set23_kindTable kind:data(any) addr:0x020da320
-data_020da32e kind:data(any) addr:0x020da32e
-data_020da340 kind:data(any) addr:0x020da340
-data_020da352 kind:data(any) addr:0x020da352
-data_020da364 kind:data(any) addr:0x020da364
-data_020da376 kind:data(any) addr:0x020da376
-data_020da388 kind:data(any) addr:0x020da388
-data_020da39a kind:data(any) addr:0x020da39a
-data_020da3ac kind:data(any) addr:0x020da3ac
-set23_stateTable kind:data(any) addr:0x020da3c0
-set23_valueTable kind:data(any) addr:0x020da3dc
-data_020da3fc kind:data(any) addr:0x020da3fc
+mgr_randomTypes kind:data(any) addr:0x020d91d4 local
+set6a_actions kind:data(any) addr:0x020d91e4 local
+mgr_debuPositions kind:data(any) addr:0x020d91f4 local
+set07_anim1 kind:data(any) addr:0x020d9274 local
+set07_anim0 kind:data(any) addr:0x020d927a local
+set07_hitbox2 kind:data(any) addr:0x020d9280 local
+set07_hitbox0 kind:data(any) addr:0x020d9288 local
+set07_hitbox1 kind:data(any) addr:0x020d9290 local
+set07_hitbox3 kind:data(any) addr:0x020d9298 local
+set07_actions kind:data(any) addr:0x020d92a0 local
+set07_hitboxes kind:data(any) addr:0x020d92a8 local
+set07_anims kind:data(any) addr:0x020d92b8
+set08_actions kind:data(any) addr:0x020d92c0 local
+rewDoorListsPickB kind:data(any) addr:0x020d92d0 local
+rewHalfListsPick kind:data(any) addr:0x020d92ec local
+rewDoorListsPickA kind:data(any) addr:0x020d9308 local
+door_searchCellKinds kind:data(any) addr:0x020d9324 local
+rewHalfListsBgm kind:data(any) addr:0x020d9344 local
+rewDoorListsBgmA kind:data(any) addr:0x020d9380 local
+rewDoorListsBgmB kind:data(any) addr:0x020d93bc local
+rewDoorCellsB5 kind:data(any) addr:0x020d93f8 local
+rewDoorCellsB3 kind:data(any) addr:0x020d94b8 local
+rewDoorCellsA1 kind:data(any) addr:0x020d9578 local
+rewHalfCells1 kind:data(any) addr:0x020d9638 local
+rewHalfCells3 kind:data(any) addr:0x020d96f8 local
+rewDoorCellsA3 kind:data(any) addr:0x020d97b8 local
+rewHalfCells2 kind:data(any) addr:0x020d9878 local
+rewDoorCellsB1 kind:data(any) addr:0x020d9938 local
+rewDoorCellsB2 kind:data(any) addr:0x020d99f8 local
+rewDoorCellsA0 kind:data(any) addr:0x020d9ab8 local
+rewDoorCellsA5 kind:data(any) addr:0x020d9b78 local
+rewDoorCellsA2 kind:data(any) addr:0x020d9c38 local
+rewHalfCells0 kind:data(any) addr:0x020d9cf8 local
+rewDoorCellsB0 kind:data(any) addr:0x020d9db8 local
+rewHalfCells5 kind:data(any) addr:0x020d9e78 local
+set09_actions kind:data(any) addr:0x020d9f38 local
+rc_targetPositions kind:data(any) addr:0x020d9f50 local
+set11_anim0 kind:data(any) addr:0x020d9f60 local
+set11_hitbox kind:data(any) addr:0x020d9f66 local
+set11_actions kind:data(any) addr:0x020d9f70 local
+set11_anim1 kind:data(any) addr:0x020d9f7c local
+set11_scaleTable kind:data(any) addr:0x020d9f98 local
+set11_anims kind:data(any) addr:0x020d9fb8
+set12_anim0 kind:data(any) addr:0x020d9fc0 local
+set12_anim16 kind:data(any) addr:0x020d9fc4 local
+set12_anim15 kind:data(any) addr:0x020d9fc8 local
+set12_anim14 kind:data(any) addr:0x020d9fcc local
+set12_anim13 kind:data(any) addr:0x020d9fd0 local
+set12_anim12 kind:data(any) addr:0x020d9fd4 local
+set12_anim11 kind:data(any) addr:0x020d9fd8 local
+set12_anim10 kind:data(any) addr:0x020d9fdc local
+set12_anim8 kind:data(any) addr:0x020d9fe0 local
+set12_anim9 kind:data(any) addr:0x020d9fe4 local
+set12_anim7 kind:data(any) addr:0x020d9fe8 local
+set12_anim6 kind:data(any) addr:0x020d9fec local
+set12_anim5 kind:data(any) addr:0x020d9ff0 local
+set12_anim4 kind:data(any) addr:0x020d9ff4 local
+set12_anim3 kind:data(any) addr:0x020d9ff8 local
+set12_anim2 kind:data(any) addr:0x020d9ffc local
+set12_anim1 kind:data(any) addr:0x020da000 local
+set12_hitbox kind:data(any) addr:0x020da004 local
+set12_directionTable kind:data(any) addr:0x020da00c local
+set12_stateTable kind:data(any) addr:0x020da01c local
+set12_vgroupIdsA kind:data(any) addr:0x020da030 local
+set12_vgroupIdsB kind:data(any) addr:0x020da04c local
+set12_anims kind:data(any) addr:0x020da088
+set13_anim3 kind:data(any) addr:0x020da0cc local
+set13_anim2 kind:data(any) addr:0x020da0d0 local
+set13_anim1 kind:data(any) addr:0x020da0d4 local
+set13_anim0 kind:data(any) addr:0x020da0d8 local
+set13_cellValueTable kind:data(any) addr:0x020da0dc local
+set13_stateTable kind:data(any) addr:0x020da0e0 local
+set13_anims kind:data(any) addr:0x020da0f0
+set14_anims kind:data(any) addr:0x020da100
+set14_stateTable kind:data(any) addr:0x020da104 local
+set14_kaitenOffsets kind:data(any) addr:0x020da10c local
+set14_anim0 kind:data(any) addr:0x020da12c local
+set15_anim0 kind:data(any) addr:0x020da150 local
+set15_stateTable kind:data(any) addr:0x020da154 local
+set15_anims kind:data(any) addr:0x020da15c
+set16_anim7 kind:data(any) addr:0x020da160 local
+set16_anim9 kind:data(any) addr:0x020da164 local
+set16_anim3 kind:data(any) addr:0x020da168 local
+set16_anim6 kind:data(any) addr:0x020da16c local
+set16_anim8 kind:data(any) addr:0x020da170 local
+set16_anim10 kind:data(any) addr:0x020da174 local
+set16_anim1 kind:data(any) addr:0x020da178 local
+set16_anim2 kind:data(any) addr:0x020da17c local
+set16_anim4 kind:data(any) addr:0x020da180 local
+set16_anim5 kind:data(any) addr:0x020da184 local
+set16_anim11 kind:data(any) addr:0x020da188 local
+set16_anim0 kind:data(any) addr:0x020da18c local
+set16_hitbox10 kind:data(any) addr:0x020da190 local
+set16_hitbox6 kind:data(any) addr:0x020da198 local
+set16_hitbox0 kind:data(any) addr:0x020da1a0 local
+set16_hitbox7 kind:data(any) addr:0x020da1a8 local
+set16_hitbox1 kind:data(any) addr:0x020da1b0 local
+set16_hitbox2 kind:data(any) addr:0x020da1b8 local
+set16_hitbox3 kind:data(any) addr:0x020da1c0 local
+set16_hitbox8 kind:data(any) addr:0x020da1c8 local
+set16_hitbox4 kind:data(any) addr:0x020da1d0 local
+set16_hitbox5 kind:data(any) addr:0x020da1d8 local
+set16_hitbox9 kind:data(any) addr:0x020da1e0 local
+set16_hitbox11 kind:data(any) addr:0x020da1e8 local
+set16_stateTable kind:data(any) addr:0x020da1f0 local
+set16_subActionTable kind:data(any) addr:0x020da1fc local
+set16VgroupIds kind:data(any) addr:0x020da210 local
+set16HitboxTable kind:data(any) addr:0x020da22c local
+set16VgroupTable kind:data(any) addr:0x020da25c local
+set16_anims kind:data(any) addr:0x020da298
+set19_stateTable kind:data(any) addr:0x020da2c8 local
+set20_stateTable kind:data(any) addr:0x020da2d4 local
+set20_hitbox2 kind:data(any) addr:0x020da2dc local
+set20_hitbox0 kind:data(any) addr:0x020da2e5 local
+set20_hitbox1 kind:data(any) addr:0x020da2ee local
+set20_hitboxTable kind:data(any) addr:0x020da2f8 local
+set22_stateTable kind:data(any) addr:0x020da30c local
+set23_hitbox kind:data(any) addr:0x020da318 local
+set23_vgroupByStage kind:data(any) addr:0x020da320 local
+set23_anim5 kind:data(any) addr:0x020da32e local
+set23_anim2 kind:data(any) addr:0x020da340 local
+set23_anim0 kind:data(any) addr:0x020da352 local
+set23_anim1 kind:data(any) addr:0x020da364 local
+set23_anim4 kind:data(any) addr:0x020da376 local
+set23_anim3 kind:data(any) addr:0x020da388 local
+set23_anim6 kind:data(any) addr:0x020da39a local
+set23_anim7 kind:data(any) addr:0x020da3ac local
+set23_stateTable kind:data(any) addr:0x020da3c0 local
+set23_vgroupByRoom kind:data(any) addr:0x020da3dc local
+set23_anims kind:data(any) addr:0x020da3fc
 set25_kudakeXOffsets kind:data(any) addr:0x020da41c
 set25_smokeXOffsets kind:data(any) addr:0x020da420
 data_020da424 kind:data(any) addr:0x020da424
@@ -8651,8 +8651,6 @@ data_020e55f4 kind:data(any) addr:0x020e55f4
 data_020ef022 kind:data(any) addr:0x020ef022
 data_020f0001 kind:data(any) addr:0x020f0001
 data_020f0015 kind:data(any) addr:0x020f0015
-data_020f0202 kind:data(any) addr:0x020f0202
-data_020f020e kind:data(any) addr:0x020f020e
 data_020f0c16 kind:data(any) addr:0x020f0c16
 data_020f0c5b kind:data(any) addr:0x020f0c5b
 wmNextTgid kind:data(any) addr:0x020f24c0
@@ -11289,13 +11287,11 @@ data_02110132 kind:data(any) addr:0x02110132
 data_02110154 kind:data(any) addr:0x02110154
 data_02110178 kind:data(any) addr:0x02110178
 data_02110180 kind:data(any) addr:0x02110180
-data_02110210 kind:data(any) addr:0x02110210
 data_02110224 kind:data(any) addr:0x02110224
 data_02110226 kind:data(any) addr:0x02110226
 data_0211022a kind:data(any) addr:0x0211022a
 data_0211023c kind:data(any) addr:0x0211023c
 data_0211024e kind:data(any) addr:0x0211024e
-data_02110264 kind:data(any) addr:0x02110264
 data_02110268 kind:data(any) addr:0x02110268
 data_02110282 kind:data(any) addr:0x02110282
 data_0211029c kind:data(any) addr:0x0211029c
@@ -11877,25 +11873,25 @@ set5d_bikkuri_states kind:data(any) addr:0x021159f8 local
 set5d_walk_states kind:data(any) addr:0x02115a00 local
 set5d_standup_states kind:data(any) addr:0x02115a08 local
 set5d_fall_states kind:data(any) addr:0x02115a10 local
-set06_actions kind:data(any) addr:0x02115a20
-set06_forwardSteps kind:data(any) addr:0x02115a2c
-set06_backwardSteps kind:data(any) addr:0x02115a3c
-set6b_actions kind:data(any) addr:0x02115a4c
-rp_actions kind:data(any) addr:0x02115a5c
-raderChildTable kind:data(any) addr:0x02115a64
-data_02115a6c kind:data(any) addr:0x02115a6c
-data_02115a7a kind:data(any) addr:0x02115a7a
-data_02115a88 kind:data(any) addr:0x02115a88
-data_02115a96 kind:data(any) addr:0x02115a96
-data_02115aa4 kind:data(any) addr:0x02115aa4
-set17_stateTable kind:data(any) addr:0x02115ab4
-set17_hitbox kind:data(any) addr:0x02115abc
-set18_stateTable kind:data(any) addr:0x02115ac4
-set21_actions kind:data(any) addr:0x02115ad0
-set21_hitbox kind:data(any) addr:0x02115ad8
-itemget_messageIds kind:data(any) addr:0x02115ae0
-set24_hitbox kind:data(any) addr:0x02115b04
-set24_stateTable kind:data(any) addr:0x02115b0c
+set06_actions kind:data(any) addr:0x02115a20 local
+set06_forwardSteps kind:data(any) addr:0x02115a2c local
+set06_backwardSteps kind:data(any) addr:0x02115a3c local
+set6b_actions kind:data(any) addr:0x02115a4c local
+rp_actions kind:data(any) addr:0x02115a5c local
+raderChildTable kind:data(any) addr:0x02115a64 local
+rader_anim1 kind:data(any) addr:0x02115a6c local
+rader_anim2 kind:data(any) addr:0x02115a7a local
+rader_anim3 kind:data(any) addr:0x02115a88 local
+rader_anim0 kind:data(any) addr:0x02115a96 local
+rader_anims kind:data(any) addr:0x02115aa4
+set17_stateTable kind:data(any) addr:0x02115ab4 local
+set17_hitbox kind:data(any) addr:0x02115abc local
+set18_stateTable kind:data(any) addr:0x02115ac4 local
+set21_actions kind:data(any) addr:0x02115ad0 local
+set21_hitbox kind:data(any) addr:0x02115ad8 local
+itemget_messageIds kind:data(any) addr:0x02115ae0 local
+set24_hitbox kind:data(any) addr:0x02115b04 local
+set24_stateTable kind:data(any) addr:0x02115b0c local
 race_item_itemByCount kind:data(any) addr:0x02115b14
 ss_actions kind:data(any) addr:0x02115b1c
 race_item_groupMasks kind:data(any) addr:0x02115b28
@@ -13798,7 +13794,6 @@ data_02130000 kind:bss addr:0x02130000
 data_02130001 kind:bss addr:0x02130001
 data_02130004 kind:bss addr:0x02130004
 data_02130007 kind:bss addr:0x02130007
-data_02130212 kind:bss addr:0x02130212
 objWorkSpPool kind:bss addr:0x02134290
 vblankCopyCount kind:bss addr:0x02134890
 vblankCopyQueue kind:bss addr:0x02134894
@@ -13906,16 +13901,6 @@ data_02148fa0 kind:bss addr:0x02148fa0
 data_02150000 kind:bss addr:0x02150000
 data_02150002 kind:bss addr:0x02150002
 data_02150100 kind:bss addr:0x02150100
-data_02150214 kind:bss addr:0x02150214
-data_0215021a kind:bss addr:0x0215021a
-data_02150220 kind:bss addr:0x02150220
-data_02150268 kind:bss addr:0x02150268
-data_0215026e kind:bss addr:0x0215026e
-data_02150274 kind:bss addr:0x02150274
-data_021502aa kind:bss addr:0x021502aa
-data_021502b0 kind:bss addr:0x021502b0
-data_021502e6 kind:bss addr:0x021502e6
-data_021502ec kind:bss addr:0x021502ec
 data_02150334 kind:bss addr:0x02150334
 data_0215033a kind:bss addr:0x0215033a
 data_02150343 kind:bss addr:0x02150343

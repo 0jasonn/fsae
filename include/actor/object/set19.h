@@ -12,7 +12,6 @@ typedef struct Vars_Set19 {
     /* 7c */ u16 *cellPtr;    // BG cell under the entity, set in set19_init
 } Vars_Set19;
 
-extern const EntityFunc set19_stateTable[]; // indexed by e->action, was set19_stateTable
 #include "engine/em12_type_masks.h"
 extern const u32 flagBits[];
 void MultiEventSet(u16 *list, u8 a, u8 b, u8 c); // original MultiEventSet(unsigned short*, unsigned char, unsigned char, unsigned char)

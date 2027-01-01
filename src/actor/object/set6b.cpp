@@ -6,6 +6,13 @@
 
 extern s16 scrollArgs[3];
 
+void set6b_init(Entity *e);
+void set6b_wait(Entity *e);
+void set6b_move(Entity *e);
+void set6b_tidimu(Entity *e);
+
+static EntityFunc set6b_actions[] = {set6b_init, set6b_wait, set6b_move, set6b_tidimu}; // indexed by e->action
+
 // Runs the handler of the current action. (Provisional name.)
 void Set6b(Entity *e) {
     set6b_actions[e->action](e);

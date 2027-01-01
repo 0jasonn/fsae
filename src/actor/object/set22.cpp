@@ -6,6 +6,12 @@
 // Actor set22: runs a spawn script of the area (setinfo). It reads one command whenever its frame timer ends, and can
 // pause for switch bits of the area or for a set time and a nearby target.
 
+void set22_init(Entity *e);
+void set22_move(Entity *e);
+void set22_wait(Entity *e);
+
+static const EntityFunc set22_stateTable[] = {set22_init, set22_move, set22_wait}; // indexed by e->action
+
 // Dispatcher: runs the handler for the current action.
 void Set22(Entity *e) {
     set22_stateTable[e->action](e);

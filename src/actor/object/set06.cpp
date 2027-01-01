@@ -7,21 +7,23 @@
 // Set object 6 (module set06): a row of cells that is laid down one cell every 8 frames while its switch flags are set
 // and taken back when they are cleared.
 
-extern const EntityFunc set06_actions[]; // indexed by e->action
-
 void posAdd(Entity *e, WWORK *offset);
 
 // Cell index of the entity relative to the scroll position: row in bits 6+, column in the low bits
 #define SET06_CELL(e)                                                                                   \
     ((u16)((((e)->x.HALF.HI - mapState.originX) >> 4) | ((((e)->y.HALF.HI - mapState.originY) >> 4) << 6)))
 
+void set06_move(Entity *e);
+void set06_die(Entity *e);
+
+static s16 set06_forwardSteps[] = {0, -16, 16, 0, 0, 16, -16, 0}; // forward offsets, (x, y) per i
+static s16 set06_backwardSteps[] = {0, 16, -16, 0, 0, -16, 16, 0}; // backward offsets, (x, y) per i
+static EntityFunc set06_actions[] = {set06_init, set06_move, set06_die}; // indexed by e->action
+
 // Runs the handler of the current action.
 void Set06(Entity *e) {
     set06_actions[e->action](e);
 }
-
-extern s16 set06_forwardSteps[]; // forward offsets, (x, y) per i
-extern s16 set06_backwardSteps[]; // backward offsets, (x, y) per i
 
 // set06_init, 0x02060ab8: builds the type bit mask, picks the cell id, the move offsets for the i held in
 // the low bits of type2 and the number of steps from the next four bits.

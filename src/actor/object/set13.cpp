@@ -6,6 +6,20 @@
 
 // Turning bar (module set13), set object 0x13: three map cells in a line that turn in steps of a quarter turn.
 
+void set13_wait(Entity *e);
+void set13_move0(Entity *e);
+void set13_move1(Entity *e);
+
+static const EntityFunc set13_stateTable[] = {set13_init, set13_wait, set13_move0, set13_move1}; // indexed by e->action
+static const u16 set13_cellValueTable[] = {0x4016, 0x4017}; // expected cell value, indexed by animationState / 2
+
+// Animations: frame index, duration, flip and frame bits of every step.
+static const u8 set13_anim0[] = {0, 255, 0, 0x80};
+static const u8 set13_anim1[] = {1, 255, 0, 0x80};
+static const u8 set13_anim2[] = {2, 255, 0, 0x80};
+static const u8 set13_anim3[] = {3, 255, 0, 0x80};
+extern const u8 *const set13_anims[] = {set13_anim0, set13_anim1, set13_anim2, set13_anim3};
+
 // Runs the handler of the current action.
 void Set13(Entity *e) {
     set13_stateTable[e->action](e);

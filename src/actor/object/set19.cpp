@@ -5,6 +5,12 @@
 
 // Cell watcher (module set19), set object 0x19: sets a flag when the cell under it changes.
 
+void set19_init(Entity *e);
+void set19_move(Entity *e);
+void set19_wait(Entity *e);
+
+static const EntityFunc set19_stateTable[] = {set19_init, set19_move, set19_wait}; // indexed by e->action
+
 // Dispatcher: runs the handler for the current action.
 void Set19(Entity *e) {
     set19_stateTable[e->action](e);

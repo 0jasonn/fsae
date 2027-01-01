@@ -4,15 +4,16 @@
 
 // Short flame object (module set17), set object 0x17: hits and lights torches for the length of its animation.
 
-extern const EntityFunc set17_stateTable[]; // indexed by e->action (was set17_stateTable)
-extern const u8 set17_hitbox[];             // was set17_hitbox
+void set17_init(Entity *e);
+void set17_move(Entity *e);
+
+static EntityFunc set17_stateTable[] = {set17_init, set17_move}; // indexed by e->action
+static u8 set17_hitbox[] = {0, 0, 0, 0, 0, 0, 32, 32};
 
 // Runs the handler of the current action.
 void set17_run(Entity *e) {
     set17_stateTable[e->action](e);
 }
-
-extern const u8 set17_hitbox[]; // 0x02115abc
 
 // Sets up the hitbox, starts animation 7 and plays a sound.
 void set17_init(Entity *e) {

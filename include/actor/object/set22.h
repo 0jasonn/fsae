@@ -16,7 +16,6 @@ typedef struct Vars_Set22 {
     /* 7e */ u16 cellY;      // grid cell position, from the low bits of the entity y
 } Vars_Set22;
 
-extern const EntityFunc set22_stateTable[]; // indexed by e->action, was set22_stateTable
 extern const u32 flagBits[];                  // area mask bit per type
 u16 *setinfo(Entity *e, u16 *script); // 0x02066020, original setinfo(OBJ_WORK_*, unsigned short*) (C++ linkage)
 

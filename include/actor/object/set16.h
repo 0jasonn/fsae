@@ -15,10 +15,6 @@ typedef struct Vars_Set16Init {
     /* 78 */ const u8 *infoCursor;
 } Vars_Set16Init;
 
-extern const u8 *const set16HitboxTable[]; // 0x020da22c, hitbox per e->type
-extern const u16 set16VgroupTable[];       // 0x020da25c, vgroup pairs, rooms 5 and up
-extern const u16 set16VgroupIds[];         // 0x020da210, vgroup pairs, rooms below 5
-
 void set16_init(Entity *e); // 0x02064c60
 
 #endif

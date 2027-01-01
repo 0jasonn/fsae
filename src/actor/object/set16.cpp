@@ -12,12 +12,64 @@
 // Moving floor on a script (module set16), set object 0x16: appears when its switch flags are set and follows the
 // movement script of the ido module.
 
-extern const EntityFunc set16_stateTable[]; // indexed by e->action (was set16_stateTable)
-
 typedef struct Vars_Set16 {
     /* 00 */ u8 unk_00[0x70];
     /* 70 */ s32 counter; // frames left before the actor is removed
 } Vars_Set16;
+
+void ido_up(Entity *e);
+void ido_right(Entity *e);
+void ido_down(Entity *e);
+void ido_left(Entity *e);
+void ido_wait(Entity *e);
+void set16_wait(Entity *e);
+void set16_move(Entity *e);
+
+// indexed by e->subAction
+static const EntityFunc set16_subActionTable[] = {ido_up, ido_right, ido_down, ido_left, ido_wait};
+static const u8 set16_hitbox0[] = {0, 0, 0, 0, 0, 0, 8, 8};
+static const u8 set16_hitbox11[] = {0, 0, 0, 0, 0, 0, 4, 8};
+static const u8 set16_hitbox7[] = {0, 0, 0, 0, 0, 0, 16, 24};
+
+// Animations: frame index, duration, flip and frame bits of every step.
+static const u8 set16_anim0[] = {0, 255, 0, 0x80};
+static const u8 set16_anim1[] = {1, 255, 0, 0x80};
+static const u8 set16_anim2[] = {2, 255, 0, 0x80};
+static const u8 set16_anim3[] = {3, 255, 0, 0x80};
+static const u8 set16_anim4[] = {4, 255, 0, 0x80};
+static const u8 set16_anim5[] = {5, 255, 0, 0x80};
+static const u8 set16_anim6[] = {6, 255, 0, 0x80};
+static const u8 set16_anim7[] = {7, 255, 0, 0x80};
+static const u8 set16_anim8[] = {8, 255, 0, 0x80};
+static const u8 set16_anim9[] = {9, 255, 0, 0x80};
+static const u8 set16_anim10[] = {10, 255, 0, 0x80};
+static const u8 set16_anim11[] = {11, 255, 0, 0x80};
+
+static const u8 set16_hitbox6[] = {0, 0, 0, 0, 0, 0, 24, 8};
+// (vgroup id, palette) pairs by room, stages 5 and up
+static const u16 set16VgroupTable[] = {
+    15, 5, 43, 5, 91, 5, 67, 5, 43, 5, 43, 5, 43, 5, 43, 5, 43, 5, 43, 5, 43, 5, 43, 5, 91, 5, 67, 5, 15, 5,
+};
+static const u8 set16_hitbox1[] = {0, 0, 0, 0, 0, 0, 16, 16};
+static const u8 set16_hitbox2[] = {0, 0, 0, 0, 0, 0, 24, 24};
+static const u8 set16_hitbox3[] = {0, 0, 0, 0, 0, 0, 8, 16};
+static const u8 set16_hitbox4[] = {0, 0, 0, 0, 0, 0, 16, 8};
+static const u8 set16_hitbox5[] = {0, 0, 0, 0, 0, 0, 8, 24};
+static const u8 set16_hitbox10[] = {0, 0, 0, 0, 0, 0, 8, 4};
+static const EntityFunc set16_stateTable[] = {set16_init, set16_wait, set16_move}; // indexed by e->action
+static const u8 set16_hitbox8[] = {0, 0, 0, 0, 0, 0, 24, 16};
+static const u8 set16_hitbox9[] = {0, 0, 0, 0, 0, 0, 4, 4};
+// hitbox per e->type
+static const u8 *const set16HitboxTable[] = {
+    set16_hitbox0, set16_hitbox1, set16_hitbox2, set16_hitbox3, set16_hitbox4, set16_hitbox5, set16_hitbox6,
+    set16_hitbox7, set16_hitbox8, set16_hitbox9, set16_hitbox10, set16_hitbox11,
+};
+// (vgroup id, palette) pairs, stages below 5
+static const u16 set16VgroupIds[] = {43, 5, 67, 5, 15, 5, 91, 5, 43, 5, 43, 5, 43, 5};
+extern const u8 *const set16_anims[] = {
+    set16_anim0, set16_anim1, set16_anim2, set16_anim3, set16_anim4, set16_anim5, set16_anim6, set16_anim7,
+    set16_anim8, set16_anim9, set16_anim10, set16_anim11,
+};
 
 // Counts down the life time, blinking at the end, and runs the handler of the current action.
 void Set16(Entity *e) {
@@ -105,8 +157,6 @@ void set16_wait(Entity *e) {
         KemuriSet(e);
     }
 }
-
-extern const EntityFunc set16_subActionTable[]; // indexed by e->subAction (was set16_subActionTable)
 
 // Handles the riders, then runs the movement handler of the current subaction.
 void set16_move(Entity *e) {

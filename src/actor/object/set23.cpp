@@ -8,6 +8,38 @@
 // Actor set23: a switch that reacts to contact from one side. It sets an area mask bit (type2) and clears it again
 // after a while when its timer is not 0.
 
+void set23_init(Entity *e);
+void set23_wait(Entity *e);
+void set23_wait2move(Entity *e);
+void set23_move(Entity *e);
+void set23_move2close(Entity *e);
+void set23_close(Entity *e);
+void set23_close2open(Entity *e);
+
+// Animations: frame index, duration, flip and frame bits of every step; bit 0x80 ends the list and is followed by the
+// number of bytes to go back.
+static const u8 set23_anim5[] = {15, 1, 0, 0, 14, 4, 0, 0, 13, 4, 0, 0, 12, 255, 0, 0x80, 4, 0};
+static const u8 set23_anim6[] = {3, 1, 0, 0, 2, 4, 0, 0, 1, 4, 0, 0, 0, 255, 0, 0x80, 4, 0};
+static const u8 set23_anim7[] = {7, 1, 0, 0, 6, 4, 0, 0, 5, 4, 0, 0, 4, 255, 0, 0x80, 4, 0};
+static const u8 set23_anim2[] = {0, 1, 0, 0, 1, 4, 0, 0, 2, 4, 0, 0, 3, 255, 0, 0x80, 4, 0};
+static const u8 set23_anim4[] = {11, 1, 0, 0, 10, 4, 0, 0, 9, 4, 0, 0, 8, 255, 0, 0x80, 4, 0};
+static const u8 set23_anim3[] = {4, 1, 0, 0, 5, 4, 0, 0, 6, 4, 0, 0, 7, 255, 0, 0x80, 4, 0};
+static const u8 set23_anim1[] = {12, 1, 0, 0, 13, 4, 0, 0, 14, 4, 0, 0, 15, 255, 0, 0x80, 4, 0};
+static const u8 set23_anim0[] = {8, 1, 0, 0, 9, 4, 0, 0, 10, 4, 0, 0, 11, 255, 0, 0x80, 4, 0};
+
+static const u16 set23_vgroupByStage[] = {42, 68, 25, 25, 42, 42, 42}; // vgroup id by stage (stages below 5)
+static const u8 set23_hitbox[] = {0, 0, 0, 0, 0, 0, 6, 6};
+// Vgroup id by room of the frame (stages 5 and up)
+static const u16 set23_vgroupByRoom[] = {25, 42, 25, 68, 42, 42, 42, 42, 42, 42, 42, 42, 25, 68, 25};
+extern const u8 *const set23_anims[] = {
+    set23_anim0, set23_anim1, set23_anim2, set23_anim3, set23_anim4, set23_anim5, set23_anim6, set23_anim7,
+};
+
+// Indexed by e->action
+static const EntityFunc set23_stateTable[] = {
+    set23_init, set23_wait, set23_wait2move, set23_move, set23_move2close, set23_close, set23_close2open,
+};
+
 // Dispatcher: runs the handler for the current action.
 void Set23(Entity *e) {
     set23_stateTable[e->action](e);
@@ -34,9 +66,9 @@ void set23_init(Entity *e) {
     VARS(Vars_Set23, e)->typeBits = ParseTypeBits(e->type);
     InitAnimationForceUpdate(e, e->animationState);
     if (gameState.stageNo >= 5) {
-        GetVGroup(e, set23_valueTable[bgmIndexTable[gameState.stageNo][gameState.floorNo].frame->roomNo]);
+        GetVGroup(e, set23_vgroupByRoom[bgmIndexTable[gameState.stageNo][gameState.floorNo].frame->roomNo]);
     } else {
-        GetVGroup(e, set23_kindTable[gameState.stageNo]);
+        GetVGroup(e, set23_vgroupByStage[gameState.stageNo]);
     }
 }
 

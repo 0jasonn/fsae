@@ -20,6 +20,5 @@ typedef struct Vars_Set13 {
 } Vars_Set13;
 
 void set13_init(Entity *e); // 0x020644e8
-extern const EntityFunc set13_stateTable[]; // indexed by e->action (was set13_stateTable)
 #include "engine/em12_type_masks.h"
 #endif
