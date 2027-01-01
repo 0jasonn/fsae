@@ -5,9 +5,8 @@
 #include "engine/misc.h"
 #include "engine/oam_ring.h"
 #include "game/triangle.h"
+#include "engine/sine_table.h"
 
-extern const s16 sinTable256[];   // sine table, 0x100 entries (angle 0..255)
-extern const s16 trigTable[];       // cosine table
 
 
 void MakeTriangleWindow(s16 x, s16 y, s16 radius, s16 angle);   // 0x0202b828  // C++ linkage (original_names.tsv)

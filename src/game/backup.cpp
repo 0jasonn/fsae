@@ -16,15 +16,25 @@
 // Save media (module backup): the save file headers and their checksums, the save buffer in RAM and the NAND files it
 // is loaded from and written to.
 
-extern u32 lastLoadedSaveSlot; // slot whose file was loaded last
-extern const char saveSlot1Path[]; // file path of slot 1
-extern const char saveSlot2Path[]; // file path of slot 2
+// Header of a slot that holds no save: checks that are complements and the magic
+static const u8 deletedSaveHeader[8] = {0xff, 0xff, 0xff, 0xff, 'D', 'e', 'l', 'F'};
+static const u8 initialSaveHeader[8] = {0xff, 0xff, 0xff, 0xff, 'I', 'N', 'I', 'T'};
+// Text of slot 3, by which a save file is recognised
+static const char saveSignatureText[] = "A LINK TO THE PAST & 4 SWORDS,64";
+// Data size, header offset, unk_04 and data offset in the save buffer of each slot
+static const SaveEepInfo saveEepInfoTable[8] = {
+    {0, 0x20, 0xffff, 0x70, {0xff, 0xff, 0xff, 0xff}},
+    {0, 0x20, 0xffff, 0xc0, {0xff, 0xff, 0xff, 0xff}},
+    {0, 0x20, 0xffff, 0x110, {0xff, 0xff, 0xff, 0xff}},
+    {0x20, 0xffff, 0xffff, 0, {0xff, 0xff, 0xff, 0xff}},
+    {0x50, 0x30, 0x30, 0x70, {0x70, 0, 0xff, 0xff}},
+    {0x50, 0x40, 0x40, 0xc0, {0xc0, 0, 0xff, 0xff}},
+    {0x50, 0x50, 0x50, 0x110, {0x10, 0x1, 0xff, 0xff}},
+    {0x10, 0x20, 0x20, 0x60, {0x60, 0, 0xff, 0xff}},
+};
+static u32 lastLoadedSaveSlot = 1; // slot whose file was loaded last
+
 s32 Knife_readSaveFile(void *buffer, const char *path);
-extern const char saveAllSpaceCheckPath[];
-extern const char saveDirectoryPath[];
-extern const char saveAllWritePath[];
-extern const char saveBackupSpaceCheckPath[];
-extern const char saveBackupWritePath[];
 s32 Knife_checkFileSpace(s32 fileSize, const char *path);
 s32 NAND_CreateDirectory(const char *path);
 
@@ -80,7 +90,7 @@ BOOL BackupMediaInitialize(void) {
     firstStatus = Knife_loadSaveFile(1);
     if (firstStatus == 0 && SAVE_LOAD_STATE.fileLength == 0x800) {
         info = getEepInfo(3);
-        if (Knife_mediaVerify(info->dataOffset, saveSignatureText, info->dataSize) == 0) {
+        if (Knife_mediaVerify(info->dataOffset, (const u32 *)saveSignatureText, info->dataSize) == 0) {
             SAVE_LOAD_RESULT = FSResultToKnifeFsResult(firstStatus);
             return TRUE;
         }
@@ -88,7 +98,7 @@ BOOL BackupMediaInitialize(void) {
     status = Knife_loadSaveFile(2);
     if (status == 0 && SAVE_LOAD_STATE.fileLength == 0x800) {
         info = getEepInfo(3);
-        if (Knife_mediaVerify(info->dataOffset, saveSignatureText, info->dataSize) == 0) {
+        if (Knife_mediaVerify(info->dataOffset, (const u32 *)saveSignatureText, info->dataSize) == 0) {
             SAVE_LOAD_RESULT = FSResultToKnifeFsResult(status);
             Knife_mediaWrite();
             return TRUE;
@@ -279,9 +289,9 @@ u32 Knife_loadSaveFile(u32 slot) {
     manager = (Knife::PowerManager *)Knife_GetPowerManager();
     if (bootType == 3) {
         if (slot == 1) {
-            path = saveSlot1Path;
+            path = "dataPub:/savedata/all.dat";
         } else if (slot == 2) {
-            path = saveSlot2Path;
+            path = "dataPub:/savedata/backup.dat";
         }
         if (SAVE_LOAD_STATE.loaded != 0 && lastLoadedSaveSlot == slot) {
             return 0;
@@ -321,13 +331,13 @@ s32 Knife_mediaWrite(void) {
     bootType = OS_GetBootType();
     if (bootType == 3) {
         manager->lockSleep();
-        result = Knife_checkFileSpace(0x800, saveAllSpaceCheckPath);
+        result = Knife_checkFileSpace(0x800, "dataPub:/savedata/all.dat");
         if (result != 0) {
             manager->unlockSleep();
             return result;
         }
-        NAND_CreateDirectory(saveDirectoryPath);
-        result = NAND_SaveFile(saveAllWritePath, KnifeApp_getInstance()->saveBuffer, 0x800);
+        NAND_CreateDirectory("dataPub:/savedata/");
+        result = NAND_SaveFile("dataPub:/savedata/all.dat", KnifeApp_getInstance()->saveBuffer, 0x800);
         if (result != 0) {
             switch (result) {
             case 0xa:
@@ -340,12 +350,12 @@ s32 Knife_mediaWrite(void) {
                 break;
             }
         }
-        result = Knife_checkFileSpace(0x800, saveBackupSpaceCheckPath);
+        result = Knife_checkFileSpace(0x800, "dataPub:/savedata/all.dat");
         if (result != 0) {
             manager->unlockSleep();
             return result;
         }
-        result = NAND_SaveFile(saveBackupWritePath, KnifeApp_getInstance()->saveBuffer, 0x800);
+        result = NAND_SaveFile("dataPub:/savedata/backup.dat", KnifeApp_getInstance()->saveBuffer, 0x800);
         if (result != 0) {
             switch (result) {
             case 0xa:

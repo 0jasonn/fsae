@@ -11,10 +11,12 @@
 // GetTamaWork, GetTamaWork2, GetChildWork, PutObjWork, DeletePutWork, RegistObjWork, RotateObjWork, SearchWork,
 // SearchWorkNext.
 
-// Data used by the entity pool and its lists (declared here, not in a shared header yet)
-extern const u8 defaultHitbox[];
+// Update function of each object kind. Still taken from the ROM: kinds 3 and 4 are gba functions without a symbol
 extern EntityFunc objKindMoveFuncs[];
 void RegistCheckTarget(void);
+
+// Object work list of each object kind
+const u8 objKindListNo[] = {7, 1, 7, 4, 5, 7, 6, 7, 2, 7};
 
 // Entities are 0x80 bytes apart in the pool
 #define ENTITY_POOL_STRIDE 0x80
@@ -281,11 +283,6 @@ void PutObjWork(Entity *e) {
         objWorkSpCount -= 1;
     }
 }
-
-// Data used by the entity pool and its lists (declared here, not in a shared header yet)
-
-// Entities are 0x80 bytes apart in the pool
-#define ENTITY_POOL_STRIDE 0x80
 
 // Frees every entity whose index is listed in putWorkSlots (count in putWorkCount)
 void DeletePutWork(void) {

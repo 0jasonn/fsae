@@ -1253,7 +1253,7 @@ void ssel_tobira_move(Entity *e) {
 }
 
 // Set actor 0x47: does nothing. (Provisional name.)
-void set47_nop(void) {
+void set47_nop(Entity *e) {
 }
 
 // The other animation lists of the screen and the animation table.

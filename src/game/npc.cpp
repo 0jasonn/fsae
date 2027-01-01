@@ -5,9 +5,9 @@
 #include "engine/misc.h"
 #include "game/npc.h"
 #include "engine/message_request.h"
+#include "engine/sine_table.h"
 
-// Functions in this file (original names from the debug build):
-//   PutNPC
+// NPC slots and the opcodes of their scripts.
 
 // Releases the entity of scene slot index (if any) and clears the slot record
 void PutNPC(u8 index) {
@@ -19,12 +19,6 @@ void PutNPC(u8 index) {
     }
     MIi_CpuClear16(0, &npcWorks[index], sizeof(NPC_WORK_));
 }
-
-// Functions in this file (original names from the debug build):
-//   ObjSetTargetWord -> ObjSetTargetWord, ScriptJump -> ScriptJump, script_nop -> script_nop,
-//   script_nop2 -> script_nop2, ScriptMove, script_request, script_seqset, script_message, script_sound, script_move, script_wait_moved,
-//   script_wait_timer, script_wait_flag, script_flagset, script_branch, script_chardir, script_message_wait,
-//   script_message_close
 
 // Writes the value through the entity pointer in unk_60, when there is one
 void ObjSetTargetWord(Entity *e, u16 value) {
@@ -38,9 +32,31 @@ void ScriptJump(NPC_WORK_ *npc, const void *target) {
     npc->script = (u16 *)target;
 }
 
-// Script opcode table (one handler per opcode) and the flag words the script conditions read
-extern NpcScriptFunc npcScriptFuncs[];
+// The flag words the script conditions read
 extern const u32 flagBits[];
+
+s32 script_nop(NPC_WORK_ *npc);
+s32 script_request(NPC_WORK_ *npc);
+s32 script_seqset(NPC_WORK_ *npc);
+s32 script_message(NPC_WORK_ *npc);
+s32 script_sound(NPC_WORK_ *npc);
+s32 script_move(NPC_WORK_ *npc);
+s32 script_wait_moved(NPC_WORK_ *npc);
+s32 script_wait_timer(NPC_WORK_ *npc);
+s32 script_wait_flag(NPC_WORK_ *npc);
+s32 script_flagset(NPC_WORK_ *npc);
+s32 script_branch(NPC_WORK_ *npc);
+s32 script_chardir(NPC_WORK_ *npc);
+s32 script_nop2(NPC_WORK_ *npc);
+s32 script_message_wait(NPC_WORK_ *npc);
+s32 script_message_close(NPC_WORK_ *npc);
+
+// Script opcode table, one handler per opcode
+static NpcScriptFunc npcScriptFuncs[] = {
+    script_nop,        script_request,    script_seqset,       script_message,       script_sound,
+    script_move,       script_wait_moved, script_wait_timer,   script_wait_flag,     script_flagset,
+    script_branch,     script_chardir,    script_nop2,         script_message_wait,  script_message_close,
+};
 
 // Runs script opcodes until one of them asks to wait (returns non-zero)
 s32 ScriptMove(NPC_WORK_ *npc) {
@@ -167,12 +183,6 @@ s32 script_message_close(NPC_WORK_ *npc) {
     npc->script += 1;
     return 0;
 }
-
-// Functions in this file (original names from the debug build):
-//   MoveDir
-
-// Direction step table: dy for each direction at index dir * 8, dx at index dir * 8 + 0x40
-extern const s16 trigTable[];
 
 // Moves the entity one step of its speed in its direction (the 0x80 flag of the direction byte stops it)
 void MoveDir(Entity *e) {

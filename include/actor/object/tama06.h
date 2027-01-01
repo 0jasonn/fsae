@@ -6,6 +6,7 @@
 #include "global.h"
 #include "engine/player.h"
 #include "engine/frame_counter.h"
+#include "engine/sine_table.h"
 
 // The pieces made by tama06_init: the second and third piece point at the first one.
 typedef struct Vars_Tama06Piece {
@@ -27,6 +28,5 @@ void type0AttackPosSet(Entity *e);
 void type0PosSetR(Entity *e, u8 a); // original name type0PosSetR(OBJ_WORK_*, unsigned char)
 void type0WaitPosSet(Entity *e); // original name type0WaitPosSet(OBJ_WORK_*) // original name type0AttackPosSet(OBJ_WORK_*), defined later in this family
 
-extern const s16 trigTable[]; // sine/cosine table, 0x40 entries apart (symbols.txt trigTable)
 
 #endif

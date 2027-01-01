@@ -40,9 +40,9 @@ void set4e_move(Entity *e); // 0x0205e714 (set4e.cpp)
 void MultiEventSet(u16 *a, u8 b, u8 c, u8 d); // 0x0204602c
 void set5c_event_check(Entity *e);
 void zelda_disp(Entity *e);
-extern const s16 trigTable[]; // sine table (trigTable)
 #include "engine/effect_state.h"
 #include "engine/em12_type_masks.h"
+#include "engine/sine_table.h"
 const u8 *GetInfoAdrs(u8 area, u8 kind);
 
 #endif

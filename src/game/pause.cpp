@@ -4,6 +4,7 @@
 #include "engine/frame_counter.h"
 #include "engine/player.h"
 #include "game/scene.h"
+#include "knife/comm/msgscrn.h"
 #include "engine/misc.h"
 #include "engine/functions.h"
 #include "engine/misc.h"
@@ -16,7 +17,49 @@
 #include "engine/task_state.h"
 #include "knife/app/knife_app.h"
 
-// Pause (module pause): request, delay and the pause window.
+// Pause (module pause): the handler call, the START key check, request, delay and the pause window.
+
+// Handler of each pause phase (pauseState.phase)
+static VoidFunc pauseHandlerTable[] = {
+    pause_init, pause_req_wait, pause_wait,            pause_move,
+    pause_exit, pause_return,   pause_return_to_title, pause_retry,
+};
+// Message screen of the pause dialog; pause_dialogDisp fills in the buffer, the palette and the tokenizer
+static KnifeMsgScrn pauseDialogMsgScrn = {
+    NULL, (u8 *)0x06014000, {0}, 0, 0, 5, 0x11, 0, 0, 2, 0xf, {6, 0, 0}, 0xf0,
+};
+
+// Runs the handler of the current pause step
+void Pause(void) {
+    pauseHandlerTable[pauseState.phase]();
+}
+
+// Checks the START key of every player for a pause request and passes it to pause_req. (Provisional name.)
+void pause_init(void) {
+    u8 i;
+    if (blendRequest.blendEnabled != 0 || pauseState.pauseBlocked != 0) {
+        return;
+    }
+    if (KnifeApp_isWirelessMode(KnifeApp_getInstance()) != 0) {
+        for (i = 0; i < gameState.playerCount; i++) {
+            if ((playerKeys[i] & 0x8) != 0 && (playerKeysPrev[i] & 0x1000) == 0
+                && (s8)playerWork[i].entity->iframes >= 0) {
+                pause_req(i);
+            }
+        }
+        return;
+    }
+    if ((playerKeys[0] & 0x8) == 0) {
+        return;
+    }
+    if ((playerKeysPrev[0] & 0x1000) != 0 && (playerKeysPrev[1] & 0x1000) != 0) {
+        return;
+    }
+    if ((s8)playerWork[0].entity->iframes < 0 && (s8)playerWork[1].entity->iframes < 0) {
+        return;
+    }
+    pause_req(0);
+}
 
 // Requests a pause for player kind: sets pauseRequest and a 3 frame delay and goes to the next pause phase.
 void pause_req(u8 kind) {
@@ -58,12 +101,12 @@ void pause_req_wait(void) {
 // name.)
 void pause_dialogDisp(u32 index, s32 unused, u8 value) {
     MI_CpuFill(pauseDialogBuffer, 0, 0x800);
-    *(u16 *)((u8 *)&pauseHandlerTable + 0x30) = 0x3090;
-    *(u8 **)((u8 *)&pauseHandlerTable + 0x20) = pauseDialogBuffer;
-    *(u8 **)((u8 *)&pauseHandlerTable + 0x54) = (u8 *)&KnifeApp_getInstance()->screenTokenizer;
-    *((u8 *)&pauseHandlerTable + 0x32) = 0x17;
-    *(u32 *)((u8 *)&pauseHandlerTable + 0x2c) = 0;
-    Knife_Message_selectionDialog_initWithMsgScrn(&pauseDialogWindow, pauseDialogRect);
+    pauseDialogMsgScrn.charInfo = 0x3090;
+    pauseDialogMsgScrn.screenBuffer = (u16 *)pauseDialogBuffer;
+    pauseDialogMsgScrn.appWork = &KnifeApp_getInstance()->screenTokenizer;
+    pauseDialogMsgScrn.styleFlags = 0x17;
+    pauseDialogMsgScrn.unk_0c = 0;
+    Knife_Message_selectionDialog_initWithMsgScrn(&pauseDialogWindow, &pauseDialogMsgScrn);
     Knife_Message_selectionDialog_setVisible(&pauseDialogWindow, 1);
     Knife_Message_selectionDialog_doModal(&pauseDialogWindow, (u16)index, 0, value, 0);
 }
@@ -142,19 +185,6 @@ static inline void PauseStart_Open(PauseState *state, u8 index) {
 void pause_start(u8 index) {
     PauseStart_Open(&pauseState, index);
 }
-
-extern u16 data_0212c520;
-
-extern u16 scrollArgs[];
-extern u8 objAffineSetAlt[];
-extern Entity *data_0212c534;
-extern u16 playerKeysPrev[];
-extern u8 plScratchBuffer[];
-extern const EntityFunc entityDispatchTable[];
-
-extern const s8 *const liftOffsetTables[];
-
-extern const VoidFunc rankingStepTable[];
 
 // Shows the pause window to the player who paused until the delay is over, then goes on to the next pause phase.
 void pause_wait(void) {

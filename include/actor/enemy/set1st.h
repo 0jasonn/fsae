@@ -3,8 +3,8 @@
 
 #include "engine/functions.h"
 #include "types.h"
+#include "engine/sine_table.h"
 
-extern const s16 trigTable[];
 
 // Fields of the controller entity that set1st fills in.
 typedef struct Vars_Set1stHead {

@@ -26,4 +26,6 @@ extern u8 objWorkSpCount;
 
 extern u16 playerPushCells[]; // cell of the block each player is pushing (0xffff none)
 
+extern const u8 defaultHitbox[]; // engine/default_hitbox.cpp
+
 #endif

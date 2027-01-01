@@ -6,6 +6,13 @@
 
 // Scroll and background helpers (module scr).
 
+extern "C" void ScrollFollowTarget(void); // gba code
+
+void scr_init(void);
+
+// Scroll function of each mapState.scrollMode
+static const VoidFunc scrollFuncTable[] = {scr_init, ScrollFollowTarget};
+
 // Sets scrollMode 1 and clears mapState.unk_04.
 void scr_init(void) {
     mapState.scrollMode = 1;

@@ -26,8 +26,8 @@ extern const MapLoadEntry em2f_mapData[];
 #include "engine/pltt_upload_mask.h"
 #include "engine/cockpit_state.h"
 extern const u32 flagBits[];
-extern const s16 trigTable[];
 #include "engine/frame_counter.h"
+#include "engine/sine_table.h"
 
 void em2f_stormSmash(Entity *e); // 0x020379d8
 void stormMove(Entity *e);       // 0x02038414

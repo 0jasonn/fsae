@@ -4,6 +4,7 @@
 #include "actor/object/heart_lift.h"
 #include "actor/object/stick_actions.h"
 #include "engine/player.h"
+#include "engine/sine_table.h"
 
 // Actor set40: a handle that players can pull, made of three objects: the handle (mode 0), the stick on its rotating
 // bar (mode 1) and the base, nemoto (mode 2).
@@ -253,7 +254,6 @@ void nemoto_init(Entity *e) {
     UpdateSpriteForCollisionLayer(e);
 }
 
-extern const s16 trigTable[];        // sine table, sin at [dir * 8], cos at [dir * 8 + 0x40]
 typedef struct Vars_NemotoLever {
     /* 00 */ u8 unk_00[0x72];
     /* 72 */ u16 holdTimer;    // set to 0x258 when no wireless session is active

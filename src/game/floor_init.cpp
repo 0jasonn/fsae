@@ -1,32 +1,169 @@
 #include "engine/functions.h"
 #include "game/cell_random.h"
-#include "game/native.h"
-#include "game/stopblock.h"
 #include "global.h"
-#include "engine/floor_parts_state.h"
+#include "types.h"
+#include "game/cellcommon.h"
 #include "engine/player.h"
+#include "game/frame_load.h"
+#include "game/native.h"
+#include "game/takara.h"
+#include "game/magic_takara.h"
+#include "game/stopblock.h"
+#include "engine/floor_parts_state.h"
 #include "engine/local_player_index.h"
 #include "engine/vblank_request.h"
 #include "engine/em12_type_masks.h"
 #include "actor/enemy/enemycommon.h"
 #include "actor/enemy/demo_loader.h"
 #include "actor/enemy/rewcell_one.h"
-#include "game/frame_load.h"
 #include "game/map.h"
-#include "game/magic_takara.h"
-#include "types.h"
 #include "engine/misc.h"
 #include "game/iroyuka_2.h"
 #include "ui/staffroll.h"
-#include "game/takara.h"
+#include "game/triangle.h"
+#include "game/zmem.h"
+#include "game/srchcells_api.h"
+#include "game/randomset.h"
+#include "game/jyouchuu.h"
+#include "game/area_origin.h"
+#include "game/randomblock.h"
+#include "actor/enemy/em12.h"
+#include "game/stopblock_4.h"
 
-// Set-up of a floor and the choice of its parts.
+// Set-up of a floor: the random cells, the choice of the frame and its parts, the treasure records, the random cell
+// sets, the jyouchuu data and the stop blocks (with the iroankyo cells of set object 0x5c).
+
+// Baneyuka random set: pairs of (cell kind, tile), ended by 0xffff
+static const u16 baneyukaCellTable[] = {
+    0x16, 0x1b, 0x19, 0x1e, 0x17, 0x1c, 0x18, 0x1d, 0x1a, 0x1f, 0xffff,
+};
+
+// Places the baneyuka tile at the cell of key, in layer 0 or 0x20 (picked at random)
+void random_baneyuka_set(u16 key, u16 index) {
+    s32 cell;
+
+    cell = SearchCellTbl(baneyukaCellTable, key);
+    if (cell == 0xffff) {
+        return;
+    }
+    if ((Random() & 1) == 0) {
+        cell = 0x20;
+    }
+    SetCellKind((u16)cell, index, 0x4000);
+}
+
+// Places the ochiba tile at the cell of key, chosen at random (the 0x8000 variant is used for key 0xcb)
+void random_ochiba_set(u16 key, u16 index) {
+    u8 state;
+    FRAME_INFO_ *frame;
+    u16 tile;
+
+    state = gameState.stageNo;
+    if (state != 3) {
+        if (state < 5) {
+            return;
+        }
+        frame = bgmIndexTable[state][gameState.floorNo].frame;
+        if (frame->roomNo != 2 && frame->roomNo != 0xc) {
+            return;
+        }
+    }
+    if ((u16)(key + 0x43 + 0xff00) <= 1) {
+        tile = (Random() & 0xff) < 0x7f ? 0xbb : 0xb1;
+        SetCellKind(tile, index, 0x4000);
+        return;
+    }
+    if (key != 0xcb && key != 0xbe) {
+        return;
+    }
+    tile = (Random() & 0xff) < 0x7f ? 0xc9 : 0xbf;
+    SetCellKind(tile, index, 0x8000);
+}
+
+// Places the rupeemizu tile at the cell of key 0x82, chosen at random between two tiles
+void random_rupeemizu_set(u16 key, u16 index) {
+    u8 state;
+    FRAME_INFO_ *frame;
+    u16 tile;
+
+    state = gameState.stageNo;
+    if (state == 3 || state == 0) {
+        if (key == 0x82) {
+            tile = (Random() & 0xff) < 0x7f ? 0x81 : 0x80;
+            SetCellKind(tile, index, 0x4000);
+        }
+        return;
+    }
+    if (state < 5) {
+        return;
+    }
+    frame = bgmIndexTable[state][gameState.floorNo].frame;
+    if (frame->roomNo != 2 && frame->roomNo != 1 && frame->roomNo != 8 && frame->roomNo != 9 && frame->roomNo != 0xc) {
+        if (frame->roomNo != 0xb) {
+            return;
+        }
+    }
+    if (key == 0x82) {
+        tile = (Random() & 0xff) < 0x7f ? 0x81 : 0x80;
+        SetCellKind(tile, index, 0x4000);
+    }
+}
+
+// Calls the init routine stored for the area (kind 7), if there is one
+void nativeInitialize(u8 area) {
+    void (*init)(u8);
+
+    init = (void (*)(u8))GetInfoAdrs(area, 7);
+    if (init != 0) {
+        init(area);
+    }
+}
+
+// Picks one entry of the given kind (handler index 7 in the low 5 bits) at random and marks it with the takara state:
+// the picked entry keeps its kind and gets flags 0x10, every other matching entry changes to handler index 1.
+void magic_takara(u8 kind) {
+    u8 handler;
+    TakaraEntry *entry;
+    u32 count;
+    int pick;
+    u8 key;
+    u8 i;
+
+    key = kind << 5;
+    entry = takaraEntries;
+    count = i = 0;
+    for (; i < 0x20; i++) {
+        handler = entry->handlerIndex;
+        if ((handler & 0xe0) == key && (handler & 0x1f) == 7) {
+            count++;
+        }
+        entry++;
+    }
+    pick = Random() % count;
+    entry = takaraEntries;
+    for (i = 0; i < 0x20; i++) {
+        handler = entry->handlerIndex;
+        if ((handler & 0xe0) == key && (handler & 0x1f) == 7) {
+            if (0 == pick) {
+                entry->handlerIndex = handler & 0xe0;
+                entry->flags = 0x10;
+            } else {
+                entry->handlerIndex = (handler & 0xe0) | 1;
+            }
+            pick--;
+        }
+        entry++;
+    }
+}
 
 typedef struct CellIdList {
     u16 ids[4];
 } CellIdList;
-extern const u16 rewCellKinds[4];
-extern const u8 multiEventIconNos[];
+
+// The cell kinds of the four players' rewritten cells
+static const u16 rewCellKinds[4] = {0x176, 0x177, 0x178, 0x179};
+// Icon of each multi event type in the event icon graphics
+static u8 multiEventIconNos[] = {0, 0, 4, 3, 0, 1, 2, 5, 7, 8, 6, 0, 7, 0, 0, 9, 10};
 
 // FloorInit (0x0204cdd8): sets up a floor. Clears the per-floor state, loads the frame and its rooms, copies the tiles
 // that depend on the players, draws the cell kinds of the four players and rewrites the random cells and the iroyuka
@@ -316,9 +453,9 @@ void takara_set(u8 *records, FRAME_INFO_ *frame, u8 kind) {
     }
 }
 
-// Pairs of (key, value) u16 entries used by the single error checks
-extern const u16 singleErrorFramePairs[];
-extern const u16 singleErrorPartPairs[];
+// Pairs of (stage, frame or part number) that a single player must not get
+static u16 singleErrorPartPairs[] = {2, 19};
+static u16 singleErrorFramePairs[] = {2, 29};
 
 // Adds entry to the recent list unless it is already there; returns 1 when it was added
 int historyCheck(void *entry) {
@@ -589,9 +726,505 @@ FrameEntry *frame_select(void) {
     }
 }
 
-// The state variables of this unit; mwcc orders them by size.
-u8 floorPartsFlags;
+// FrameLoad_Select() (0x0204df84): loads the frame chosen by frame_select. Sets up the map data, the player start of
+// the frame (MPlayerSet), the room and frame tables, the event lists of area 0 and the treasure list, and finally the
+// extra parts when the game mode is below 5.
+void FrameLoad_Select(void) {
+    FRAME_INFO_ *frame;
+    u32 partsFlags;
+    FrameEntry *entry;
+
+    entry = frame_select();
+    frame = entry->frame;
+    partsFlags = entry->flags;
+    GameState_SetThemeNo();
+    if (gameState.themeNo != 0) {
+        CgLoad(2);
+        DataLoad(0x10);
+        *(u16 *)0x05000000 = 0;
+        mainPaletteBuffer[0] = 0;
+    }
+    gameState.active = (frame->roomNo == 4) ? 1 : 0;
+    areaInfoTables[0] = frame->infoRows;
+    gameState.keyPartFlags = frame->keyPartFlags;
+    MPlayerSet(frame);
+    MultiRoomInit(frame->roomNo);
+    FrameSet(frame->frameNo);
+    areaOrigins[1] = 0;
+    areaOrigins[0] = areaOrigins[1];
+    areaOrigins[2] = frame->partPos[0] << 4;
+    areaOrigins[3] = frame->partPos[1] << 4;
+    if (GetInfoAdrs(0, 0) != 0) {
+        MultiEventSet((u16 *)GetInfoAdrs(0, 0), 0, 0, 0);
+    }
+    if (GetInfoAdrs(0, 1) != 0) {
+        MultiEventSet((u16 *)GetInfoAdrs(0, 1), 0, 0, 0);
+    }
+    if (GetInfoAdrs(0, 3) != 0) {
+        takara_set((u8 *)GetInfoAdrs(0, 3), frame, 0);
+    }
+    if (gameState.stageNo < 5) {
+        parts_set(frame, partsFlags);
+    }
+}
+
+// shuffledata (0x0204e0f8): shuffles a list of ids. The list is first riffled with itself (first half interleaved with
+// the second half) into triangleTable. That copy is cut into four runs (two read forwards, two backwards) which are
+// written back one entry per run in a rotation chosen by Random(), until the first run is used up.
+// dst, the riffle's write pointer, is reused as the second run's (backward) read pointer: with a separate variable the
+// table base and that pointer swap registers (sl/r8).
+void shuffledata(u16 *list, u16 count) {
+    u16 *firstPart;
+    u16 *secondPart;
+    u16 *dst;
+    u16 *runForward0;
+    u16 *runForward2;
+    u16 *runBackward3;
+    u16 firstCount;
+    u16 secondCount;
+    u16 run2;
+    u16 run3;
+    u16 run1;
+    u16 run0;
+    u16 rest;
+    u16 odd;
+
+    if (count == 0) {
+        return;
+    }
+    secondCount = count >> 1;
+    odd = count & 1;
+    firstCount = secondCount;
+    if (odd != 0) {
+        firstCount = secondCount + 1;
+    }
+    firstPart = list;
+    secondPart = list + firstCount;
+    dst = (u16 *)triangleTable;
+    do {
+        *dst++ = *firstPart++;
+        firstCount--;
+        if (secondCount != 0) {
+            secondCount--;
+            *dst++ = *secondPart++;
+        }
+    } while (firstCount != 0);
+    run0 = run1 = run2 = run3 = count >> 2;
+    rest = count & 3;
+    if (rest != 0) {
+        run0 = run0 + 1;
+        if (rest > 1) {
+            run1 = run0;
+            if (rest > 2) {
+                run2 = run0;
+            }
+        }
+    }
+    runForward0 = (u16 *)triangleTable;
+    dst = runForward0 + run0 + run1 - 1; // start of run 1 (read backwards)
+    runForward2 = dst + 1;
+    runBackward3 = runForward0 + count - 1;
+    switch (Random() & 3) {
+    case 0:
+        do {
+            *list++ = *runForward0++;
+            run0--;
+            if (run1 != 0) {
+                *list++ = *dst--;
+                run1--;
+            }
+            if (run2 != 0) {
+                *list++ = *runForward2++;
+                run2--;
+            }
+            if (run3 != 0) {
+                *list++ = *runBackward3--;
+                run3--;
+            }
+        } while (run0 != 0);
+        break;
+    case 1:
+        do {
+            if (run3 != 0) {
+                *list++ = *runBackward3--;
+                run3--;
+            }
+            if (run2 != 0) {
+                *list++ = *runForward2++;
+                run2--;
+            }
+            if (run1 != 0) {
+                *list++ = *dst--;
+                run1--;
+            }
+            *list++ = *runForward0++;
+            run0--;
+        } while (run0 != 0);
+        break;
+    case 2:
+        do {
+            if (run2 != 0) {
+                *list++ = *runForward2++;
+                run2--;
+            }
+            *list++ = *runForward0++;
+            run0--;
+            if (run3 != 0) {
+                *list++ = *runBackward3--;
+                run3--;
+            }
+            if (run1 != 0) {
+                *list++ = *dst--;
+                run1--;
+            }
+        } while (run0 != 0);
+        break;
+    case 3:
+        do {
+            if (run1 != 0) {
+                *list++ = *dst--;
+                run1--;
+            }
+            if (run3 != 0) {
+                *list++ = *runBackward3--;
+                run3--;
+            }
+            *list++ = *runForward0++;
+            run0--;
+            if (run2 != 0) {
+                *list++ = *runForward2++;
+                run2--;
+            }
+        } while (run0 != 0);
+        break;
+    }
+}
+
+// srchCells (0x0204e3e0): allocates a list of width * height cell ids (count in the first halfword). Each row holds
+// the ids from the start id on, and the row starts 64 - width ids further on. The list is then shuffled.
+u16 *srchCells(u16 start, u16 width, u16 height) {
+    u16 *list;
+    u16 count;
+    u16 value;
+    u16 i;
+    u16 *out;
+    u16 k;
+
+    count = (u16)(width * height);
+    list = (u16 *)zMalloc((u16)((count + 1) << 1));
+    if (list == NULL) {
+        return NULL;
+    }
+    list[0] = count;
+    out = list + 1;
+    value = start;
+    for (i = 0; i < height; i++) {
+        for (k = 0; k < width; k++) {
+            *out = value;
+            out++;
+            value++;
+        }
+        value = value + (u16)(64 - width);
+    }
+    shuffledata(list + 1, count);
+    return list;
+}
+
+// Random set records (eight records of 0x0c bytes, RandomSetWork in game/randomset.h): GetCellsInRandomSet searches and
+// fills them, RandomSetInit clears them.
+
+// GetCellsInRandomSet (0x0204e49c): returns the random set record for (cell, w, h). A record that matches is reused;
+// otherwise srchCells makes a block and it is stored in a free record. NULL when nothing can be made.
+void *GetCellsInRandomSet(u16 cell, u16 w, u16 h) {
+    u16 i;
+    u16 j;
+    u16 *cells;
+
+    for (i = 0; i < 8; i++) {
+        if (cell == randomSetWorks[i].cell && w == randomSetWorks[i].width && h == randomSetWorks[i].height) {
+            return &randomSetWorks[i];
+        }
+    }
+    cells = srchCells(cell, w, h);
+    if (cells == NULL) {
+        return NULL;
+    }
+    for (j = 0; j < 8; j++) {
+        if (randomSetWorks[j].cells == NULL) {
+            randomSetWorks[j].cells = cells;
+            randomSetWorks[j].cell = cell;
+            randomSetWorks[j].width = w;
+            randomSetWorks[j].height = h;
+            randomSetWorks[j].unk_08 = 0;
+            return &randomSetWorks[j];
+        }
+    }
+    zFree(cells);
+    return NULL;
+}
+
+// Clears the eight random set records
+void RandomSetInit(void) {
+    u16 i;
+
+    for (i = 0; i < 8; i++) {
+        randomSetWorks[i].cells = NULL;
+        randomSetWorks[i].cell = 0;
+        randomSetWorks[i].width = 0;
+        randomSetWorks[i].height = 0;
+    }
+}
+
+// Data set that LoadJyouchuu loads, by stage (below 5) and by the room of the current frame
+static const u16 jyouchuuLoadByStage[] = {32, 33, 31, 34, 32, 33, 32};
+static const u16 jyouchuuLoadByRoom[] = {31, 32, 34, 33, 32, 32, 32, 33, 32, 33, 32, 32, 34, 33, 31};
+
+// Loads the data of the current stage (state 5 and up use the room of the current frame)
+void LoadJyouchuu(void) {
+    u8 state;
+    FRAME_INFO_ *frame;
+
+    state = gameState.stageNo;
+    if (state >= 5) {
+        frame = bgmIndexTable[state][gameState.floorNo].frame;
+        DataLoad(jyouchuuLoadByRoom[frame->roomNo]);
+    } else {
+        DataLoad(jyouchuuLoadByStage[state]);
+    }
+}
+
+// Sets the cell of one frame block: tile offsets come from the kind table, the cell is converted to 64-cell rows
+void frame_block_set(u16 x, u16 y, u16 cell, u8 kind) {
+    u16 tileX;
+    u16 tileY;
+
+    tileX = y + areaOriginsY[kind * 2]; tileY = x + areaOrigins[kind * 2];
+    RewCellOne(0x136, (tileY >> 4) | (tileX >> 4 << 6), cell);
+}
+
+// RandomBlockSet (0x0204e690): walks a list of byte pairs (column, row | 0x80 flag), ended by a 0xff column, and sets a
+// frame block for each: the position is the cell centre ((n << 4) | 8), the cell value is 0x8000 when bit 7 of the
+// row byte is set, else 0x4000.
+void RandomBlockSet(const u8 *list, u8 param) {
+    const u8 *entry = list;
+    u8 column = *entry;
+    u8 flag;
+    u16 x;
+    u16 y;
+    u16 cell;
+    if (column == 0xff) {
+        return;
+    }
+    do {
+        flag = entry[1];
+        x = (column << 4) | 8;
+        y = ((flag << 4) | 8) & 0x3ff;
+        cell = (flag & 0x80) ? 0x8000 : 0x4000;
+        frame_block_set(x, y, cell, param);
+        column = *(entry += 2);
+    } while (column != 0xff);
+}
+
+// Stop blocks: StopBlockInit, RegistStopBlock, sbRegistSub, StopBlockPreProcess, StopBlockManager, sbKemuriSet,
+// sbGarbageCollection.
+
+// Clears both stop block work arrays (two tables of 0x30 four-byte records, stopBlocksA and stopBlocksB)
+void StopBlockInit(void) {
+    MIi_CpuClear32(0, stopBlocksA, 0xc0);
+    MIi_CpuClear32(0, stopBlocksB, 0xc0);
+}
+
+// RegistStopBlock (0x0204e744): registers a stop block whose key has kind 6 and low byte 0x5c (first table) or 8
+// (second table, which starts 0x30 records into the first one); returns 0 when registering failed, else 1.
+s32 RegistStopBlock(u16 *key, u8 kind) {
+    u16 word = *key;
+    u8 group = (word >> 9) & 0xf;
+    u8 low = word & 0x1ff;
+    if (group == 6) {
+        if (low == 0x5c) {
+            if (sbRegistSub(key, kind, stopBlocksA, stopBlocksB) != 0) {
+                return 0;
+            }
+        }
+        if (low == 8) {
+            if (sbRegistSub(key, kind, stopBlocksA + 0x30, stopBlocksB + 0x30) != 0) {
+                return 0;
+            }
+        }
+    }
+    return 1;
+}
+
+// sbRegistSub(key, kind, begin, end) (0x0204e7d4): finds the first free stop block in [begin, end) and fills it
+// from the key words of the caller (cell x and y in the low 10 bits of key[2] and key[3]), the offsets of the kind
+// and the flag bits. Returns 1 when a block was registered, 0 when none was free.
+int sbRegistSub(u16 *key, u8 kind, STOPBLOCK_WORK_ *begin, STOPBLOCK_WORK_ *end) {
+    STOPBLOCK_WORK_ *block;
+    u8 keyHi;
+    u8 keyLo;
+    int rowBits;
+    int colBits;
+
+    keyHi = key[1] >> 8;
+    keyLo = key[1] & 0xff;
+    for (block = begin; block < end; block++) {
+        if (block->key == 0) {
+            rowBits = (u16)((key[3] & 0x3ff) + areaOriginsY[kind * 2]);
+            colBits = (u16)((key[2] & 0x3ff) + areaOrigins[kind * 2]);
+            block->key = (colBits >> 4) | ((rowBits >> 4) << 6);
+            if (key[2] & 0xc00) {
+                block->key |= (key[2] & 0xc00) << 4;
+            } else {
+                block->key |= GetLayer2ScreenEntry(block->key) ? 0x8000 : 0x4000;
+            }
+            block->key |= (kind != 0) ? 0x1000 : 0;
+            block->state = keyHi;
+            block->unk_03 = keyLo;
+            return 1;
+        }
+    }
+    return 0;
+}
+
+// Registers the cell of every active stop block and marks it as done
+void StopBlockPreProcess(void) {
+    STOPBLOCK_WORK_ *block;
+
+    for (block = stopBlocksA; block < stopBlocksB; block++) {
+        if (block->state == 0xff) {
+            RewCellOne(0x136, block->key & 0xfff, block->key & 0xc000);
+            block->key |= 0x2000;
+        }
+    }
+}
+
+// StopBlockManager() (0x0204e958): per-frame pass over the two stop block tables. A block whose first condition
+// (type bits in em12_typeMasks) is met removes its cell and puffs smoke; the second condition restores the cell below
+// it. Finished blocks are cleared and each table is compacted when something changed. The second table also spawns the
+// actors of its entries when their condition is met.
+void StopBlockManager(void) {
+    STOPBLOCK_WORK_ *block;
+    u32 bits;
+    u8 changed = 0;
+    u16 kind;
+
+    for (block = stopBlocksA; block < stopBlocksA + 0x30; block++) {
+        if (block->key == 0) {
+            break;
+        }
+        if (!(block->key & 0x2000)) {
+            bits = ParseTypeBits(block->state);
+            if (block->state == 0xff || bits == (bits & em12_typeMasks[(block->key & 0x1000) >> 12])) {
+                block->state = 0xff;
+                RewCellOne(0x136, block->key & 0xfff, block->key & 0xc000);
+                sbKemuriSet(block);
+                block->key |= 0x2000;
+            }
+        }
+        if (block->unk_03 != 0xff) {
+            bits = ParseTypeBits(block->unk_03);
+            if (bits == (bits & em12_typeMasks[(block->key & 0x1000) >> 12])) {
+                block->unk_03 = 0xff;
+                RewCellBack(block->key & 0xfff, block->key & 0xc000);
+                kind = GetCellKind(block->key & 0xfff, block->key & 0xc000);
+                if (kind >= 0x176 && kind <= 0x179) {
+                    set5c_changeiroankyo(block->key & 0xfff, kind);
+                }
+                sbKemuriSet(block);
+            }
+            changed = 1;
+            if (block->state == 0xff && block->unk_03 == 0xff) {
+                block->key = 0;
+            }
+        }
+    }
+    if (changed != 0) {
+        sbGarbageCollection(stopBlocksA, stopBlocksA + 0x30);
+    }
+    changed = 0;
+    for (block = stopBlocksB; block < stopBlocksB + 0x30; block++) {
+        if (block->key == 0) {
+            break;
+        }
+        bits = ParseTypeBits(block->state);
+        if (bits == (bits & em12_typeMasks[(block->key & 0x1000) >> 12])) {
+            Entity *spawned = GetSetWork(8, block->state, (u8)(block->unk_03 | 0x80));
+            if (spawned != NULL) {
+                spawned->x.HALF.HI = ((block->key & 0x3f) << 4) | 8;
+                spawned->y.HALF.HI = ((block->key & 0xfc0) >> 2) | 8;
+                spawned->areaIndex = (block->key & 0x1000) >> 12;
+            }
+            block->key = 0;
+            changed = 1;
+        }
+    }
+    if (changed != 0) {
+        sbGarbageCollection(stopBlocksB, stopBlocksB + 0x30);
+    }
+}
+
+// Places the smoke (kemuri) object at the stop block's cell, in the layer bits of the key
+void sbKemuriSet(STOPBLOCK_WORK_ *block) {
+    Entity *e;
+
+    e = GetSetWork(0xf, 2, 0);
+    if (e == 0) {
+        return;
+    }
+    e->x.HALF.HI = ((((u32)block->key << 26) >> 22)) | 8;
+    e->y.HALF.HI = ((block->key & 0xfc0) >> 2) | 8;
+    e->layer = block->key & 0xc000;
+    UpdateSpriteForCollisionLayer(e);
+}
+
+// Stop block records are 4 bytes; a record with a zero key at offset 0 is free. Compacts the live records towards
+// the front: the first free record from the front is filled with the last live record from the back.
+void sbGarbageCollection(STOPBLOCK_WORK_ *begin, STOPBLOCK_WORK_ *end) {
+    u32 *front;
+    u32 *back;
+
+    back = (u32 *)end;
+    back--;
+    while (*(u16 *)back == 0 && back > (u32 *)begin) {
+        back--;
+    }
+    if ((u32 *)begin >= back) {
+        return;
+    }
+    for (front = (u32 *)begin; front < back; front++) {
+        if (*(u16 *)front == 0) {
+            *front = *back;
+            *back = 0;
+            while (*(u16 *)back == 0 && back > front) {
+                back--;
+            }
+        }
+    }
+}
+
+// Helpers of set actor 0x5c: rewriting the cells of a colour key.
+// The cell of floorPartCells with the same index is rewritten for each key
+static const u16 set5c_iroankyoKeys[] = {0x176, 0x177, 0x178, 0x179};
+
+// Rewrites the cell of every table entry whose key matches b
+void set5c_changeiroankyo(u16 cell, u16 key) {
+    s32 i;
+
+    for (i = 0; i < 4; i++) {
+        if (key == set5c_iroankyoKeys[i]) {
+            RewCellOne(floorPartCells[i], cell, 0x4000);
+        }
+    }
+}
+
+// Placeholder that always reports 0
+int set5c_returnZero(void) {
+    return 0;
+}
+
+// The state variables of this file; mwcc orders them by size.
 u8 floorUnk01;
+u8 floorPartsFlags;
 u16 currentPartId;
 u32 iroyukaIndex;
 u32 iroyukaCount;

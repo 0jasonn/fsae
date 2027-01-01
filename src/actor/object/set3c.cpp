@@ -15,8 +15,8 @@ typedef struct Vars_Set3c {
 } Vars_Set3c;
 
 #include "engine/em12_type_masks.h"
+#include "engine/sine_table.h"
 extern const u32 flagBits[];         // flag bit for each type2
-extern const s16 trigTable[];        // sine table, the cosine is 0x40 entries later
 
 void set3c_init(Entity *e);
 void set3c_wait(Entity *e);

@@ -2574,6 +2574,7 @@ src/knife/comm/knife_comm_disp.cpp:
 src/engine/objwork.cpp:
     complete
     .text       start:0x0204bb9c end:0x0204c2cc
+    .rodata     start:0x020d7c60 end:0x020d7c6c
 
 src/ui/msgdat.cpp:
     complete
@@ -2603,63 +2604,20 @@ src/engine/cell.cpp:
     complete
     .text       start:0x0204caf4 end:0x0204cb20
 
-src/game/cell_random.cpp:
-    complete
-    .text       start:0x0204cb20 end:0x0204cd0c
-
-src/game/native.cpp:
-    complete
-    .text       start:0x0204cd0c end:0x0204cd30
-
-src/game/magic_takara.cpp:
-    complete
-    .text       start:0x0204cd30 end:0x0204cdd8
-
 src/game/floor_init.cpp:
     complete
-    .text       start:0x0204cdd8 end:0x0204df84
-    .rodata     start:0x020d7d6c end:0x020d7d74
+    .text       start:0x0204cb20 end:0x0204ed00
+    .rodata     start:0x020d7d6c end:0x020d7dc8
+    .data       start:0x02103cd4 end:0x02103cf0
     .bss        start:0x0216f820 end:0x0216fb34
 
-src/engine/part_size_table.cpp:
+src/engine/default_hitbox.cpp:
     complete
-    .rodata     start:0x020d8168 end:0x020d851c
+    .rodata     start:0x020d7dc8 end:0x020d7dd0
 
-src/game/frame_load.cpp:
+src/engine/sine_table.cpp:
     complete
-    .text       start:0x0204df84 end:0x0204e0f8
-
-src/game/shuffledata.cpp:
-    complete
-    .text       start:0x0204e0f8 end:0x0204e3e0
-
-src/game/srchcells.cpp:
-    complete
-    .text       start:0x0204e3e0 end:0x0204e49c
-
-src/game/randomset.cpp:
-    complete
-    .text       start:0x0204e49c end:0x0204e5d4
-
-src/game/jyouchuu.cpp:
-    complete
-    .text       start:0x0204e5d4 end:0x0204e634
-
-src/game/blockset.cpp:
-    complete
-    .text       start:0x0204e634 end:0x0204e690
-
-src/game/randomblock.cpp:
-    complete
-    .text       start:0x0204e690 end:0x0204e70c
-
-src/game/stopblock.cpp:
-    complete
-    .text       start:0x0204e70c end:0x0204eca4
-
-src/actor/object/set5c.cpp:
-    complete
-    .text       start:0x0204eca4 end:0x0204ed00
+    .rodata     start:0x020d7e58 end:0x020d80d8
 
 src/knife/comm/multisio.cpp:
     complete
@@ -2677,6 +2635,7 @@ src/game/getnpc.cpp:
 src/game/npc.cpp:
     complete
     .text       start:0x0204fa20 end:0x0204fd90
+    .data       start:0x021049e4 end:0x02104a20
 
 src/game/objcell.cpp:
     complete
@@ -2734,49 +2693,101 @@ src/ui/title.cpp:
     complete
     .text       start:0x020527f0 end:0x02053428
 
-src/game/stageinit.cpp:
+src/game/part4f.cpp:
     complete
-    .text       start:0x02053428 end:0x020535fc
+    .text       start:0x02053428 end:0x02053484
+    .rodata     start:0x020d80e0 end:0x020d80ec
+
+src/game/part60.cpp:
+    complete
+    .text       start:0x02053484 end:0x020534e0
+    .rodata     start:0x020d80ec end:0x020d80f8
+
+src/game/part71.cpp:
+    complete
+    .text       start:0x020534e0 end:0x0205353c
+    .rodata     start:0x020d80f8 end:0x020d8104
+
+src/game/kazan2a1_init.cpp:
+    complete
+    .text       start:0x0205353c end:0x02053570
+    .rodata     start:0x020d8104 end:0x020d8110
 
 src/ui/k2a6_init.cpp:
     complete
-    .text       start:0x020535fc end:0x020537bc
+    .text       start:0x02053570 end:0x020537bc
 
-src/game/stageinit_pause.cpp:
+src/game/part05.cpp:
     complete
-    .text       start:0x020537bc end:0x02053ab8
+    .text       start:0x020537bc end:0x020537f8
+
+src/game/part07.cpp:
+    complete
+    .text       start:0x020537f8 end:0x02053834
+    .rodata     start:0x020d8110 end:0x020d811c
+
+src/game/part18.cpp:
+    complete
+    .text       start:0x02053834 end:0x02053870
+
+src/game/part1a.cpp:
+    complete
+    .text       start:0x02053870 end:0x020538ac
+    .rodata     start:0x020d811c end:0x020d8128
+
+src/game/part30.cpp:
+    complete
+    .text       start:0x020538ac end:0x020538e8
+
+src/game/part32.cpp:
+    complete
+    .text       start:0x020538e8 end:0x02053924
+    .rodata     start:0x020d8128 end:0x020d8134
+
+src/game/pause_reset.cpp:
+    complete
+    .text       start:0x02053924 end:0x02053980
 
 src/game/pause.cpp:
     complete
-    .text       start:0x02053ab8 end:0x02053f14
+    .text       start:0x02053980 end:0x02053f14
+    .data       start:0x0211474c end:0x021147a4
 
 src/game/pause_move.cpp:
     complete
     .text       start:0x02053f14 end:0x0205420c
+    .rodata     start:0x020d8134 end:0x020d813c
 
 src/game/pause_exit.cpp:
     complete
     .text       start:0x0205420c end:0x02054788
+    .data       start:0x02115258 end:0x0211525c
 
 src/game/player.cpp:
     complete
     .text       start:0x02054788 end:0x02055170
+    .rodata     start:0x020d813c end:0x020d8168
+    .data       start:0x0211525c end:0x02115268
+
+src/engine/part_size_table.cpp:
+    complete
+    .rodata     start:0x020d8168 end:0x020d851c
 
 src/game/ranking.cpp:
     complete
-    .text       start:0x02055170 end:0x020558c0
-
-src/game/ranking_hyosyo.cpp:
-    complete
-    .text       start:0x020558c0 end:0x02056120
+    .text       start:0x02055170 end:0x02056120
+    .data       start:0x02115268 end:0x021152d0
 
 src/game/backup.cpp:
     complete
     .text       start:0x02056120 end:0x02056ef0
+    .rodata     start:0x020d851c end:0x020d85b0
+    .data       start:0x021152d0 end:0x02115398
 
 src/engine/scr.cpp:
     complete
     .text       start:0x02056ef0 end:0x02056f4c
+    .rodata     start:0x020d85b0 end:0x020d85b8
 
 src/game/multiroom.cpp:
     complete
@@ -2805,6 +2816,7 @@ src/game/scrpos_set.cpp:
 src/actor/object/setmove.cpp:
     complete
     .text       start:0x02057568 end:0x02057614
+    .rodata     start:0x020d85b8 end:0x020d878c
 
 src/actor/object/set_init.cpp:
     complete

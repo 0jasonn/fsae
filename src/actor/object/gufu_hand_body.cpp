@@ -8,6 +8,7 @@
 #include "engine/map_state.h"
 #include "engine/player.h"
 #include "engine/message_request.h"
+#include "engine/sine_table.h"
 
 // Gufu (Vaati) hand and body actors of the opening demo (module gufu).
 
@@ -168,7 +169,6 @@ void gufu_body_move(Entity *e) {
     }
 }
 
-extern const s16 trigTable[]; // trigTable, 256 entries of sin, cos is 0x40 entries later
 
 // Circles on an ellipse around (0x80, 0xac), faster with each step of subAction and growing a little, then flies off
 // (direction 0x17, speed 0x800). (kaiten = rotation.)

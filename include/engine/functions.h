@@ -495,15 +495,6 @@ void jumpInit(Entity *e);
 void jumpefectSet(Entity *e);
 void keyDisable(void);
 u32 knife_MakeMsgScreen(u16 index, const void *src); // returns (cols << 16) | rows of a framed dialog, 0 otherwise
-void knife_native_init_053428(u8 param);
-void knife_native_init_053484(u8 param);
-void knife_native_init_0534e0(u8 param);
-void knife_native_init_0537bc(u8 param);
-void knife_native_init_0537f8(u8 param);
-void knife_native_init_053834(u8 param);
-void knife_native_init_053870(u8 param);
-void knife_native_init_0538ac(u8 param);
-void knife_native_init_0538e8(u8 param);
 void knife_title_dialogDelete(void);
 void knife_title_dialogDisp(s32 index);
 void kukiDieDemoSet(Entity *e);

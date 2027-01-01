@@ -11,8 +11,6 @@
 #define SAVE_LOAD_STATE (*(SaveLoadState *)&saveLoadState)
 #define SAVE_LOAD_RESULT (*(s32 *)&saveLoadState)
 
-extern const u32 saveSignatureText[];   // data table passed to Knife_mediaVerify (0x020d852c)
-
 extern u32 backupAsyncState; // async file state: 1 = write running, 3 = waiting, 4 = done
 
 // C++ functions defined in other units (mangled names in symbols.txt)

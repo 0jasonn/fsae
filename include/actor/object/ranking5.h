@@ -4,10 +4,6 @@
 #include "engine/functions.h"
 #include "game/rankingsave.h"
 
-// Shared with other files, declared here until functions.h gets them.
-extern u8 rankingStepTable[];    // 0x02115268, the ranking step table (rankingStepTable)
-extern const u8 rankingMsgScreenTemplate[]; // template of the 0x38-byte message screen record copied by ranking_exit
-
 // One ranking table entry (4 bytes), rankingEntries[player count]. ranking_getKey reads the rank byte.
 typedef struct RankingEntry {
     /* 00 */ u8 playerIndex;

@@ -24,6 +24,11 @@ typedef struct PauseState {
 
 extern PauseState pauseState;
 
+void pause_wait(void);
+void pause_exit(void);
+void pause_move(void);
+void pause_return(void);
+void pause_retry(void);
 void pause_return_to_title(void); // 0x020543ac, original pause_return_to_title()
 
 extern const u32 plReviveCostTable[]; // rupees for a revive by gameState.reviveCount (gba_core.s)

@@ -6,6 +6,7 @@
 #include "engine/display_state.h"
 #include "engine/entity.h"
 #include "game/rank_api.h"
+#include "engine/sine_table.h"
 
 // Actor set58: the parts of a fairy scene on water, one per type: the body, the wings (hane), ripples (hamon,
 // sazanami), the fairy orb (youseidama) with its aura and lights (hikari, tamahikari), the splash (milkcrown), the orbs
@@ -566,7 +567,6 @@ void tamahikari_move(Entity *e) {
     }
 }
 
-extern const s16 trigTable[];                     // trigTable, indexed by timer + 0x40
 
 // Fairy spot: the fairy floats around the point it was spawned at.
 typedef struct Vars_Set58Fairy {

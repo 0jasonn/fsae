@@ -2,6 +2,7 @@
 #define ACTOR_ENEMY_EM2D_H
 
 #include "engine/player.h"
+#include "engine/sine_table.h"
 
 typedef struct Vars_020347dc {
     /* 00 */ u8 unk_00[0x64];
@@ -42,7 +43,6 @@ typedef struct Vars_SegmentList {
     /* 78 */ Entity *segmentC;
 } Vars_SegmentList;
 #define VS(e) VARS(Vars_SegmentList, e)
-extern const s16 trigTable[];
 extern const u32 flagBits[];
 
 

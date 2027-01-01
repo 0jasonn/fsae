@@ -9,8 +9,8 @@
 // second picture shakes and breaks, and enemy 0xf appears. Types 1 and 2 are its other pictures.
 
 #include "engine/map_state.h"
+#include "engine/sine_table.h"
 extern s16 scrollArgs[3];
-extern const s16 trigTable[];
 
 void set5f_plset(Entity *e);
 

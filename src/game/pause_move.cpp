@@ -11,79 +11,74 @@
 #pragma opt_lifetimes off
 #pragma opt_propagation off
 void pause_move(void) {
-    PauseOptionList4 singleList;
-    PauseOptionList3 multiList;
-    u8 *lists[2];
     u8 option;
-    const s8 mode = 3;
-    const u8 zero = 0;
     u8 player;
 
     keyDisable();
-    singleList = pauseOptionsSingle;
-    multiList = pauseOptionsWireless;
-    lists[0] = singleList.ids;
-    lists[1] = multiList.ids;
+    // the menu entry of each dialog choice: single player and wireless
+    u8 singleList[] = {0, 3, 1, 2};
+    u8 multiList[] = {0, 1, 2};
+    u8 *lists[2] = {singleList, multiList};
     if ((frameCounter.pauseRequest & 3) == localPlayerIndex) {
         pause_dialogUpdate();
         if (pauseState.confirmLevel == 0) {
             if (Knife_Message_selectionDialog_getResult(&pauseDialogWindow) == 2) {
-                pauseState.selection = zero;
+                pauseState.selection = 0;
             } else if (Knife_Message_selectionDialog_getResult(&pauseDialogWindow) == 1) {
                 pauseState.selection = pauseDialogWindow.selected;
                 if (KnifeApp_isWirelessMode(KnifeApp_getInstance())) {
                     switch (pauseDialogWindow.selected) {
                     case 1:
                         pauseState.confirmTextId = 0x8fc;
-                        pauseState.confirmSelection = zero;
+                        pauseState.confirmSelection = 0;
                         pauseState.unk_0d = 4;
                         break;
                     case 2:
                         pauseState.confirmTextId = 0x8fd;
-                        pauseState.confirmSelection = zero;
-                        pauseState.unk_0d = mode;
+                        pauseState.confirmSelection = 0;
+                        pauseState.unk_0d = 3;
                         break;
                     default:
-                        pauseState.confirmTextId = zero;
+                        pauseState.confirmTextId = 0;
                         break;
                     }
                 } else {
                     switch (pauseDialogWindow.selected) {
                     case 1:
                         pauseState.confirmTextId = 0x902;
-                        pauseState.confirmSelection = zero;
-                        pauseState.unk_0d = mode;
+                        pauseState.confirmSelection = 0;
+                        pauseState.unk_0d = 3;
                         break;
                     case 2:
                         pauseState.confirmTextId = 0x8fc;
-                        pauseState.confirmSelection = zero;
+                        pauseState.confirmSelection = 0;
                         pauseState.unk_0d = 4;
                         break;
                     case 3:
                         pauseState.confirmTextId = 0x8fe;
-                        pauseState.confirmSelection = zero;
+                        pauseState.confirmSelection = 0;
                         pauseState.unk_0d = 4;
                         break;
                     default:
-                        pauseState.confirmTextId = zero;
+                        pauseState.confirmTextId = 0;
                         break;
                     }
                 }
                 if (pauseState.confirmTextId != 0) {
                     pause_dialogDisp(pauseState.confirmTextId, pauseState.unk_0d, pauseState.confirmSelection);
                     pauseState.confirmLevel++;
-                    pauseState.delayTimer = mode;
+                    pauseState.delayTimer = 3;
                 }
             }
         } else {
             if (Knife_Message_selectionDialog_getResult(&pauseDialogWindow) == 2) {
                 pauseState.confirmLevel--;
                 pause_dialogDisp(pauseState.textId, pauseState.unk_0c, pauseState.selection);
-                pauseState.delayTimer = mode;
+                pauseState.delayTimer = 3;
             } else if (Knife_Message_selectionDialog_getResult(&pauseDialogWindow) == 1 && pauseDialogWindow.selected == 0) {
                 pauseState.confirmLevel--;
                 pause_dialogDisp(pauseState.textId, pauseState.unk_0c, pauseState.selection);
-                pauseState.delayTimer = mode;
+                pauseState.delayTimer = 3;
             }
         }
     }

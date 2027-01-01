@@ -2,8 +2,8 @@
 #define ACTOR_OBJECT_TAMA10_H
 
 #include "engine/functions.h"
+#include "engine/sine_table.h"
 
-extern const s16 trigTable[];      // sine table, the cosine is 0x40 entries later
 
 void tama10_init(Entity *e); // 0x0207fb38
 void tama10_move(Entity *e); // 0x0207fc20

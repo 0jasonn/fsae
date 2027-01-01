@@ -81,11 +81,11 @@ extern const u8 encntSpawnTables[];
 typedef void (*EncntPosFunc)(EncntEntry *entry, u16 index);
 extern const EncntPosFunc encntPosFuncs[];
 
-extern const s16 trigTable[];       // direction table, 8 steps per direction, quarter-wave offset at +0x40
 #include "engine/bg_buff.h"           // occupancy grids: bgBuffLayer1.attr, bgBuffLayer2.attr
 extern const s8 encntStepOffsets[];        // step table, x and y per entry
 
 #include "engine/map_state.h"
+#include "engine/sine_table.h"
 
 extern void (*const endingTasks[])(void);
 

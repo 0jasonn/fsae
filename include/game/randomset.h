@@ -4,7 +4,7 @@
 #include "engine/functions.h"
 #include "game/srchcells_api.h"
 
-// Random set records (0x0c bytes each, eight of them at randomSetWorks). src/game/randomset.cpp clears them in
+// Random set records (0x0c bytes each, eight of them at randomSetWorks). src/game/floor_init.cpp clears them in
 // RandomSetInit; GetCellsInRandomSet searches and fills them.
 typedef struct RandomSetWork {
     /* 00 */ u16 *cells;  // block returned by srchCells; NULL marks a free record

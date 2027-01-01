@@ -8,6 +8,7 @@
 #include "game/keyclear_api.h"
 #include "game/circlewindow.h"
 #include "engine/irq.h"
+#include "engine/sine_table.h"
 
 // Actor set31, the objects of the door select screen: silver doors, cursor, keys, cloud, lever, button prompts and the
 // left/right cursor. Most of them are placed from set31_placeByType (x, y and frame per type).
@@ -213,7 +214,6 @@ void cursor_wait(Entity *e) {
     PutObjWork(e);
 }
 
-extern const s16 trigTable[];
 
 void key_pos_set(Entity *e);
 

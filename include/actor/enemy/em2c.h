@@ -2,6 +2,7 @@
 #define ACTOR_ENEMY_EM2C_H
 
 #include "engine/player.h"
+#include "engine/sine_table.h"
 
 // Event controller fields
 typedef struct Vars_Event {
@@ -51,7 +52,6 @@ typedef struct Vars_Controller {
 } Vars_Controller;
 #define VCT(e) VARS(Vars_Controller, e)
 
-extern const s16 trigTable[];
 
 extern "C" void em2c_type1_init_033744(Entity *e); // 0x02033744 (plain symbol)
 

@@ -4,6 +4,7 @@
 #include "actor/object/tama02.h"
 #include "engine/sound/sound_api.h"
 #include "engine/player.h"
+#include "engine/sine_table.h"
 
 // Actor tama02: holds a partner (a player or a kind 8 object), whirls it around its child and throws it off.
 
@@ -76,7 +77,6 @@ void tama02_init(Entity *e) {
     }
 }
 
-extern const s16 trigTable[];
 
 // Whirls the partner around the child. Either it rises until it is thrown off (a player drops rupees now and then), or
 // the player loses hearts until time, helped by pressing keys, frees them.

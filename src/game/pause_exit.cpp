@@ -66,11 +66,6 @@ extern u8 objAffineSetAlt[];
 extern Entity *data_0212c534;
 extern u16 playerKeysPrev[];
 extern u8 plScratchBuffer[];
-extern const EntityFunc entityDispatchTable[];
-
-extern const s8 *const liftOffsetTables[];
-
-extern const VoidFunc rankingStepTable[];
 
 // Once the fade is over, clears the screen and objects and goes back to the stage select.
 void pause_return(void) {
@@ -156,11 +151,6 @@ extern u8 objAffineSetAlt[];
 extern Entity *data_0212c534;
 extern u16 playerKeysPrev[];
 extern u8 plScratchBuffer[];
-extern const EntityFunc entityDispatchTable[];
-
-extern const s8 *const liftOffsetTables[];
-
-extern const VoidFunc rankingStepTable[];
 
 // Once the fade is over, clears the screen and objects and restarts the stage with continueFlag set, so the saved
 // record is restored.
@@ -198,6 +188,11 @@ void keyDisable(void) {
         }
     }
 }
+
+void LinkControl(Entity *e);
+
+// Handler of each objId of objKind 1
+static EntityFunc entityDispatchTable[] = {LinkControl};
 
 // Runs the entry of entityDispatchTable for e->objId (the handler of objKind 1).
 void Entity_DispatchByUnk09(Entity *e) {

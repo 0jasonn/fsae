@@ -32,11 +32,14 @@ extern u8 objAffineSetAlt[];
 extern Entity *data_0212c534;
 extern u16 playerKeysPrev[];
 extern u8 plScratchBuffer[];
-extern const EntityFunc entityDispatchTable[];
-
 extern u32 plReviveCostTable[]; // rupees for a revive; non-const on purpose: the ROM keeps each table load right before its store
-extern const s8 *const liftOffsetTables[];
-extern const VoidFunc rankingStepTable[];
+// (x, height) offsets of the carried player by frame of the lift
+static const s8 liftOffsets[] = {
+    0, -6,  0, -12, 0, -17, 12, 0,   10, -6,   0, 10, 0, -18, 0, -19, 0, -6,  0, -10,
+    0, -12, 12, 0,  10, -6, 0,  10,  -10, -14, 0, -8, -2, -12, 0, -14, 0, -10,
+};
+// The offsets of each pose of the carried player (carryFlags >> 4)
+static const s8 *liftOffsetTables[] = {liftOffsets, liftOffsets, liftOffsets};
 
 // Binds every player and sets playersBound.
 void BindPlayers(void) {
@@ -349,16 +352,11 @@ void PlStartPosSet(Entity *e) {
     e->y.HALF.HI = (gameState.startCells[e->type * 2 + 1] << 4) | 8;
 }
 
-// Four-byte mask table (rodata at mochiageMasks), indexed by the mask index of PlCheckMochiage.
-typedef struct MochiageMask {
-    u8 bits[4];
-} MochiageMask;
-extern const MochiageMask mochiageMasks;
-
 // Returns 0 when the map is in the way of one player lifting the other (mochiage): tests the collision under a and b,
 // widened toward the side a faces (for b the opposite one). Else 1.
 int PlCheckMochiage(Entity *a, Entity *b) {
-    MochiageMask masks = mochiageMasks;
+    // collision quadrants that block the lift, by direction
+    u8 masks[] = {12, 5, 3, 10};
     Entity *pair[2];
     u8 index;
     s32 i;
@@ -405,7 +403,7 @@ int PlCheckMochiage(Entity *a, Entity *b) {
                     default:
                         break;
                 }
-                if ((masks.bits[index] & (value & bits)) != 0) {
+                if ((masks[index] & (value & bits)) != 0) {
                 return 0;
             }
         } while (0);
