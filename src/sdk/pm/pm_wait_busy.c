@@ -4,6 +4,8 @@
 #include "sdk/pm/pm.h"
 #include "sdk/pxi/pxi_fifo.h"
 
+volatile u32 PMi_WaitBusyMethod = 2;
+
 // PMi_WaitBusy() (0x0201c7c4): waits for the outstanding PM request to finish. When interrupts cannot deliver the
 // reply (IRQ mode, IRQs masked, or the interrupt master off, as selected by the PXI wait flags) it polls the PXI FIFO
 // by hand.

@@ -3,10 +3,10 @@
 #include "engine/bg_load.h"
 #include "engine/bg_char.h"
 #include "sdk/mi/mi_dma.h"
+#include "sdk/gx/gx.h"
 
 extern "C" void BgRect_ClipCopy(u8 *dstVram, NNSG2dScreenData *src, s32 srcX, s32 srcY, s32 dstX, s32 dstY, s32 dstWidth,
                                 s32 dstHeight, s32 width, s32 height);
-extern "C" s32 GXi_DmaId;
 
 // BgChar_Load (provisional name): copies the character data to the character base of the BG of the screen (screen 0..3 main
 // engine, 4..7 sub engine), starting after rect->widthTiles * rect->heightTiles tiles of 0x40 bytes (colour mode 4) or

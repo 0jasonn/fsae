@@ -7,9 +7,11 @@
 // Callback of the converters for a character that has no conversion: (output, output length, input, remaining input).
 typedef s32 (*StdConvertCallback)(void *output, s32 *outputLength, const void *input, s32 *remaining);
 
-// Conversion tables the converters read through (set up by the SDK start-up code).
-extern u32 stdUnicodeToSjisTable;               // address of the UTF-16 to Shift-JIS table
-extern u32 stdSjisToUnicodeTable;               // address of the Shift-JIS (two byte characters) to UTF-16 table
+// Conversion tables the converters read through. The tables themselves are library data and stay in the ROM image.
+extern const u8 *stdUnicodeToSjisTable;  // UTF-16 to Shift-JIS, two bytes per character
+extern const u16 *stdSjisToUnicodeTable; // Shift-JIS (two byte characters) to UTF-16
+extern const u8 stdUnicodeToSjisData[];
+extern const u16 stdSjisToUnicodeData[];
 
 #ifdef __cplusplus
 extern "C" {

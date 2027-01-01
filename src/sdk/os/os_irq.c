@@ -7,13 +7,20 @@
 // Interrupt dispatch of the DMA, NDMA and timer sources: the shared callback body (OSi_IrqCallback), the stubs that
 // vector to it (OSi_IrqDma0..OSi_IrqNDma3), the IRQ table set-up and the DMA callback registration.
 
+// Interrupt number of each entry of OSi_IrqCallbackInfo: DMA 0-3, NDMA 0-3, timers 0-3
+static u16 sIrqBits[] = {
+    8, 9, 10, 11,
+    28, 29, 30, 31,
+    3, 4, 5, 6,
+};
+
 // Common interrupt handler body for the DMA / NDMA / timer stubs (OSi_IrqDma0..OSi_IrqTimer3): takes the registered callback
 // out of its table entry (one-shot), runs it, marks the interrupt in the IRQ-check word and, unless the entry asked to stay
 // enabled, masks the source again. Follows OS_WaitIrq in the ROM (0x02016c80).
 void OSi_IrqCallback(u32 channel) {
     void (*callback)(void *);
     u32 irqBit;
-    irqBit = 1 << OSi_IrqCallbackBitTable[channel];
+    irqBit = 1 << sIrqBits[channel];
     callback = OSi_IrqCallbackInfo[channel].callback;
     OSi_IrqCallbackInfo[channel].callback = NULL;
     if (callback != NULL) {

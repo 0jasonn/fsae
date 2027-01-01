@@ -19,23 +19,16 @@ typedef struct FsOverlayState {
     u32 ovt9Size;                         // 0x0c
     s32 ovt7Offset;                         // 0x10: -1 for boot type 2, else 0
     u32 ovt7Size;                         // 0x14
-    const void *digestKey;                  // 0x18: fsDefaultDigestKey
+    const void *digestKey;                  // 0x18: default key of FSi_InitOverlay
     u32 digestKeyLength;                      // 0x1c: 0x40
 } FsOverlayState;
 
 extern FsOverlayState fsOverlayState;
-extern const u8 fsDefaultDigestKey[0x40];
 extern FsInitState fsInitState;
 extern u32 fsUnicodePoolInitialized;               // set once the Unicode buffer pool is initialised
 extern void *fsUnicodeQueueMessages[4];          // message storage of the queue below
 extern OsMessageQueue fsUnicodeBufferQueue;    // message queue of the Unicode conversion buffers
 extern u16 fsUnicodeBuffers[4][0x116];     // the four Unicode conversion buffers
-
-extern char fsStrSlash[]; // "/": appended between path components by FSi_ResolvePath
-extern char fsStrDot[]; // "."
-extern char fsStrDotDot[]; // ".."
-extern char fsStrColon[]; // ":": the archive name separator searched by FSi_GetSpaceToCreateDirectoryEntries
-extern char fsStrOverlayRomName[]; // "rom": the ROM archive name looked up by FSi_InitOverlay
 
 #ifdef __cplusplus
 extern "C" {

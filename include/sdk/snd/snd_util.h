@@ -4,9 +4,6 @@
 // TwlSDK SND utilities (snd_util.c).
 #include "types.h"
 
-// Volume table: one byte per attenuation step, indexed by (attenuation + 723).
-extern const u8 SNDi_ChannelVolumeTable[];
-
 #ifdef __cplusplus
 extern "C" {
 #endif

@@ -48,7 +48,7 @@ s32 FS_DeleteDirectoryAuto(const char *path) {
                             failed = 1;
                             break;
                         }
-                    } else if (STD_CompareString(entry.longName, fsStrDot) != 0 && STD_CompareString(entry.longName, fsStrDotDot) != 0
+                    } else if (STD_CompareString(entry.longName, ".") != 0 && STD_CompareString(entry.longName, "..") != 0
                                && FS_DeleteDirectory(buffer) == 0) {
                         position += STD_GetStringLength(entry.longName) + 1;
                         tryDelete = 0;

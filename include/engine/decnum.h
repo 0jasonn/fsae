@@ -17,33 +17,10 @@ typedef struct DecNumFormat {
     s16 precision;
 } DecNumFormat;
 
-// Decimal digit strings for powers of two.
-extern const u8 decnumPow2Neg64[];
-extern const u8 decnumPow2Neg53[];
-extern const u8 decnumPow2Neg32[];
-extern const u8 decnumPow2Neg16[];
-extern const u8 decnumPow2Neg8[];
-extern const u8 decnumPow2Neg7[];
-extern const u8 decnumPow2Neg6[];
-extern const u8 decnumPow2Neg5[];
-extern const u8 decnumPow2Neg4[];
-extern const u8 decnumPow2Neg3[];
-extern const u8 decnumPow2Neg2[];
-extern const u8 decnumPow2Neg1[];
-extern const u8 decnumPow2Exp0[];
-extern const u8 decnumPow2Exp1[];
-extern const u8 decnumPow2Exp2[];
-extern const u8 decnumPow2Exp3[];
-extern const u8 decnumPow2Exp4[];
-extern const u8 decnumPow2Exp5[];
-extern const u8 decnumPow2Exp6[];
-extern const u8 decnumPow2Exp7[];
-extern const u8 decnumPow2Exp8[];
-
 #ifdef __cplusplus
 extern "C" {
 #endif
-void DecNum_FromString(DecNum *self, const u8 *text, s32 exponent);
+void DecNum_FromString(DecNum *self, const char *text, s32 exponent);
 void DecNum_FromU64(DecNum *self, u64 value);
 void DecNum_FromDouble(DecNum *out, f64 value);
 void DecNum_Multiply(DecNum *result, const DecNum *x, const DecNum *y);

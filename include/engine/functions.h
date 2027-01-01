@@ -599,7 +599,6 @@ int CalcRupeeDiff(u8 index);
 #include "sdk/os/os_thread.h"
 #include "sdk/fatfs/fatfs_guarded_calls.h"
 #include "sdk/fatfs/engine_word_api.h"
-#include "sdk/fatfs/engine_romword_api.h"
 #include "sdk/fatfs/fatfs.h"
 #include "sdk/card/card.h"
 #include "sdk/fs/fs_rom.h"

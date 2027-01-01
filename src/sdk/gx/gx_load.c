@@ -1,7 +1,7 @@
 #include "sdk/gx/gx_load.h"
 #include "sdk/mi/mi_dma.h"
 #include "sdk/mi/mi_memory.h"
-#include "engine/oam_ring.h"
+#include "sdk/gx/gx.h"
 
 // GX_Load*: copy palette/OAM/OBJ data into the engine A (GX_) or B (GXS_) VRAM, by DMA when GXi_DmaId holds a channel.
 

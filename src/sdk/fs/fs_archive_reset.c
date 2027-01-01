@@ -1,8 +1,7 @@
 #include "global.h"
 #include "types.h"
 #include "sdk/fs/fs_archive.h"
-
-void FSi_ROMFAT_Unmount(FSArchive *arc);
+#include "sdk/fs/fs_rom.h"
 
 // FSi_ROMFAT_Unmount(arc) (0x02011ffc): checks the archive table (the result is unused; r0 still holds arc at the
 // call), then clears the first seven words of the archive's context.

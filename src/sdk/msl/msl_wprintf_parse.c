@@ -1,7 +1,7 @@
 #include "sdk/msl/msl_printf.h"
 
 static inline s32 isWideDigit(u32 c) {
-    return c >= 0x80 ? 0 : __wctype_mapC[c] & 8;
+    return c >= 0x80 ? 0 : __wctype_mapC[c] & CT_DIGIT;
 }
 
 // Parses one wide-character printf conversion at fmt (flags, width, precision, length modifier, conversion) into

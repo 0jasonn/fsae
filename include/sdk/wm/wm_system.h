@@ -71,7 +71,6 @@ extern WmState wmState;
 extern struct OsMessageQueue wmBufMsgQueue; // queue of free command blocks (sdk/os/os_message.h)
 extern void *wmBufMsg[10];             // storage of that queue
 extern WmCommandBuffer wmFifoBuf[10];   // the command blocks
-extern u32 wmNextTgid; // next TGID: seeded from the RTC on first use (0x10000 means not seeded), then counts up
 
 #ifdef __cplusplus
 extern "C" {

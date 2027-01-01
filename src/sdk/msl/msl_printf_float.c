@@ -6,7 +6,7 @@ void *__memcpy(void *dst, const void *src, u32 n);
 
 // MSL ctype isupper: the int parameter keeps its own zero for the out-of-range result.
 static inline int msl_isupper(int c) {
-    return (c < 0 || c >= 128) ? 0 : (int)(__ctype_mapC[c] & 0x200);
+    return (c < 0 || c >= 128) ? 0 : (int)(__ctype_mapC[c] & CT_UPPER);
 }
 
 // Floating point conversion (%e %E %f %F %g %G) of a double: writes backwards from end and returns the start of the

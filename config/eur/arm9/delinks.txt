@@ -262,6 +262,7 @@ src/engine/decnum_parse.cpp:
 src/sdk/msl/msl_two_exp.c:
     complete
     .text       start:0x0200a7f8 end:0x0200ab78
+    .data       start:0x020df9cc end:0x020dfaa0
 
 src/engine/decnum_format.cpp:
     complete
@@ -455,6 +456,7 @@ src/sdk/fatfs/stdconv_table_wrap.c:
 src/sdk/fatfs/fatfs_init_request.c:
     complete
     .text       start:0x0200df7c end:0x0200e000
+    .data       start:0x020dfb3c end:0x020dfb40
 
 src/sdk/fatfs/fatfs_pxi.c:
     complete
@@ -502,11 +504,8 @@ src/sdk/fatfs/engine_word.c:
 
 src/sdk/fatfs/fatfs_init.c:
     complete
-    .text       start:0x0200e578 end:0x0200e5f8
-
-src/sdk/fatfs/engine_romword.c:
-    complete
-    .text       start:0x0200e5f8 end:0x0200e608
+    .text       start:0x0200e578 end:0x0200e608
+    .data       start:0x020dfb40 end:0x020dfb44
 
 src/sdk/fatfs/fatfs_command.c:
     complete
@@ -539,6 +538,7 @@ src/sdk/fs/fs_current_dir.c:
 src/sdk/fs/fs_resolve_path.c:
     complete
     .text       start:0x0200f9fc end:0x0200fce4
+    .data       start:0x020dfb44 end:0x020dfb48
 
 src/sdk/fs/fs_archive_init.c:
     complete
@@ -595,6 +595,7 @@ src/sdk/fs/fs_create_directory_auto.c:
 src/sdk/fs/fs_delete_directory_auto.c:
     complete
     .text       start:0x02010728 end:0x02010910
+    .data       start:0x020dfb48 end:0x020dfb50
 
 src/sdk/fs/fs_archive_resource.c:
     complete
@@ -603,6 +604,7 @@ src/sdk/fs/fs_archive_resource.c:
 src/sdk/fs/fs_space.c:
     complete
     .text       start:0x02010970 end:0x02010aac
+    .data       start:0x020dfb50 end:0x020dfb54
 
 src/sdk/fs/fs_file_length.c:
     complete
@@ -655,6 +657,8 @@ src/sdk/fs/stdconv_wrap.c:
 src/sdk/fs/fs_init_overlay.c:
     complete
     .text       start:0x02011024 end:0x02011094
+    .rodata     start:0x020c8f7c end:0x020c8fbc
+    .data       start:0x020dfb54 end:0x020dfb58
 
 src/sdk/fs/fs_srl_read.c:
     complete
@@ -675,6 +679,7 @@ src/sdk/fs/fs_seek_dir_default.c:
 src/sdk/fs/fs_dir_path_default.c:
     complete
     .text       start:0x020111f4 end:0x020118b0
+    .data       start:0x020dfb6c end:0x020dfb70
 
 src/sdk/fs/fs_open_fast_default.c:
     complete
@@ -695,6 +700,7 @@ src/sdk/fs/fs_stub_ret0.c:
 src/sdk/fs/fs_translate_command.c:
     complete
     .text       start:0x020119c4 end:0x02011a94
+    .rodata     start:0x020c90c8 end:0x020c90fc
 
 src/sdk/fs/fs_romfat_rw.c:
     complete
@@ -775,6 +781,7 @@ src/sdk/fs/fs_mem_callback.c:
 src/sdk/fs/fs_load_archive.c:
     complete
     .text       start:0x02012410 end:0x0201247c
+    .rodata     start:0x020c90fc end:0x020c91fc
 
 src/sdk/fs/fs_unmount_archive_wrap.c:
     complete
@@ -804,25 +811,10 @@ src/sdk/fs/obj_get24.c:
     complete
     .text       start:0x02012780 end:0x02012788
 
-src/sdk/fs/fs_rom_offset.c:
+src/sdk/fs/fs_rom_archive.c:
     complete
-    .text       start:0x02012788 end:0x020127a4
-
-src/sdk/fs/fs_rom_callback.c:
-    complete
-    .text       start:0x020127a4 end:0x02012810
-
-src/sdk/fs/fs_rom_cmd.c:
-    complete
-    .text       start:0x02012810 end:0x020128c0
-
-src/sdk/fs/ret_const.c:
-    complete
-    .text       start:0x020128c0 end:0x020128e4
-
-src/sdk/fs/fs_rom_init.c:
-    complete
-    .text       start:0x020128e4 end:0x02012a38
+    .text       start:0x02012788 end:0x02012a38
+    .data       start:0x020dfb70 end:0x020dfb7c
 
 src/sdk/fs/fs_init.c:
     complete
@@ -856,41 +848,11 @@ src/sdk/fx/fx_stub_empty.c:
     complete
     .text       start:0x02012c3c end:0x02012c40
 
-src/sdk/gx/gx_init.c:
+src/sdk/gx/gx.c:
     complete
-    .text       start:0x02012c40 end:0x02012dc0
-
-src/sdk/gx/gx_display_intr.c:
-    complete
-    .text       start:0x02012dc0 end:0x02012e58
-
-src/sdk/gx/engine_romhalf.c:
-    complete
-    .text       start:0x02012e58 end:0x02012e68
-
-src/sdk/gx/gx_disp_off.c:
-    complete
-    .text       start:0x02012e68 end:0x02012ea8
-
-src/sdk/gx/gx_disp_on.c:
-    complete
-    .text       start:0x02012ea8 end:0x02012eec
-
-src/sdk/gx/gx_set_graphics_mode.c:
-    complete
-    .text       start:0x02012eec end:0x02012f54
-
-src/sdk/gx/gx_graphics_mode.c:
-    complete
-    .text       start:0x02012f54 end:0x02012f98
-
-src/sdk/gx/field_kind.c:
-    complete
-    .text       start:0x02012f98 end:0x02012fd8
-
-src/sdk/gx/gx_set_default_dma.c:
-    complete
-    .text       start:0x02012fd8 end:0x02013030
+    .text       start:0x02012c40 end:0x02013030
+    .data       start:0x020dfb7c end:0x020dfb84
+    .bss        start:0x02129824 end:0x02129828
 
 src/sdk/gx/g2_bg_affine.c:
     complete
@@ -936,13 +898,10 @@ src/sdk/gx/gx_ext_load.c:
     complete
     .text       start:0x02014034 end:0x020144cc
 
-src/sdk/gx/gx_begin_load_tex.c:
-    complete
-    .text       start:0x020144cc end:0x02014528
-
 src/sdk/gx/gx_tex_load.c:
     complete
-    .text       start:0x02014528 end:0x02014858
+    .text       start:0x020144cc end:0x02014858
+    .rodata     start:0x020cd1fc end:0x020cd26c
 
 src/sdk/gx/gx_vramcnt_lcdc.c:
     complete
@@ -1087,6 +1046,7 @@ src/sdk/os/stub_empty.c:
 src/sdk/os/os_irq.c:
     complete
     .text       start:0x02016c80 end:0x02016ecc
+    .data       start:0x020dfb84 end:0x020dfb9c
 
 src/sdk/os/os_external_query.c:
     complete
@@ -1208,10 +1168,16 @@ src/sdk/os/os_context.c:
 src/sdk/os/device_flags.c:
     complete
     .text       start:0x02017f64 end:0x02017f9c
+    .data       start:0x020dfb9c end:0x020dfba4
 
 src/sdk/os/os_device_type.c:
     complete
     .text       start:0x02017f9c end:0x02017fcc
+    .rodata     start:0x020cd26c end:0x020cd280
+
+src/engine/sound/decibel_square_table.cpp:
+    complete
+    .rodata     start:0x020cd280 end:0x020cd380
 
 src/sdk/os/ret_one.c:
     complete
@@ -1249,6 +1215,7 @@ src/sdk/os/os_arena.c:
 src/sdk/os/os_protection_unit.c:
     complete
     .text       start:0x02018c10 end:0x02018c70
+    .data       start:0x020dfba4 end:0x020dfbe4
 
 src/sdk/os/mpu.c:
     complete
@@ -1469,6 +1436,7 @@ src/sdk/snd/snd_finished_tag.c:
 src/sdk/snd/snd_channel_volume.c:
     complete
     .text       start:0x0201ba08 end:0x0201ba78
+    .rodata     start:0x020cd380 end:0x020cd654
 
 src/sdk/snd/snd_wave_arc.c:
     complete
@@ -1513,6 +1481,11 @@ src/sdk/tp/tp_wait.c:
 src/sdk/pm/pm_wait_busy.c:
     complete
     .text       start:0x0201c7c4 end:0x0201c848
+    .data       start:0x020dfbe4 end:0x020dfbe8
+
+src/sdk/std/std_unicode_data.c:
+    complete
+    .data       start:0x020dfbec end:0x020dfbf4
 
 src/sdk/pm/pm_dummy_callback.c:
     complete
@@ -1637,6 +1610,7 @@ src/sdk/std/std_sjis_to_unicode.c:
 src/sdk/std/std_unicode_to_sjis.c:
     complete
     .text       start:0x0201e6f8 end:0x0201e94c
+    .rodata     start:0x020cd658 end:0x020cd680
 
 src/sdk/wm/wm_init.c:
     complete
@@ -1705,6 +1679,7 @@ src/sdk/wm/wm_dispersion.c:
 src/sdk/wm/wm_next_tgid.c:
     complete
     .text       start:0x0201f7c8 end:0x0201f838
+    .data       start:0x020f24c0 end:0x020f24c4
 
 src/sdk/wm/wm_enable.c:
     complete
@@ -4811,6 +4786,6 @@ src/knife/message/init_staffroll.cpp:
     complete
     .init       start:0x020df470 end:0x020df510
 
-src/engine/sound/decibel_square_table.cpp:
+src/sdk/msl/msl_ctype.c:
     complete
-    .rodata     start:0x020cd280 end:0x020cd380
+    .rodata     start:0x020c8d7c end:0x020c8f7c

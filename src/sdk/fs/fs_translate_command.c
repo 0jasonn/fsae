@@ -4,6 +4,17 @@
 #include "sdk/fs/fs_file.h"
 #include "sdk/fs/fs_command.h"
 
+// Default command handlers, by command; they run when the archive has no hook for it
+static const FSCommandFunc sDefaultCommands[] = {
+    FSi_ReadFileDefault, FSi_WriteFileDefault,
+    FSi_SeekDirDefault, FSi_ReadDirDefault,
+    FSi_FindPathDefault, FSi_GetPathDefault,
+    FSi_OpenFileFastDefault, FSi_OpenFileDirectDefault,
+    Stub_ReturnZeroB, Stub_ReturnZeroB,
+    Stub_ReturnZeroB, Stub_ReturnZeroB,
+    Stub_ReturnZeroB,
+};
+
 // FSi_TranslateCommand: runs command on file through the archive hook when the archive handles it, else through the
 // default handler table; 0x101 from the hook means "not handled".
 s32 FSi_TranslateCommand(FSFile *file, u32 command, s32 blocking) {
@@ -32,7 +43,7 @@ s32 FSi_TranslateCommand(FSFile *file, u32 command, s32 blocking) {
         if (command >= 0xd) {
             result = 4;
         } else {
-            result = fsDefaultCommandTable[command](file);
+            result = sDefaultCommands[command](file);
         }
     }
     ret = result;

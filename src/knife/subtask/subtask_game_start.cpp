@@ -4,7 +4,7 @@
 #include "ui/widget/uiobject.h"
 #include "ui/oam_entry.h"
 #include "sdk/gx/gx.h"
-#include "sdk/gx/field_kind_api.h"
+#include "sdk/gx/gx.h"
 #include "knife/app/knife_manual.h"
 #include "game/keyread.h"
 #include "engine/blend_request.h"

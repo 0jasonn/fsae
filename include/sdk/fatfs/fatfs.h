@@ -92,7 +92,8 @@ typedef struct FatfsState {
 } FatfsState;
 
 extern FatfsState FATFSi_Work;
-extern FatfsRequest *const fatfsCommandMemory;     // command buffer memory: two request buffers back to back
+extern u8 fatfsCommandMemory[2][0x800];   // the command buffer and the emergency buffer
+extern u32 fatfsArcnameListMemory[0x30]; // archive name list, filled in by the driver
 
 #ifdef __cplusplus
 extern "C" {
@@ -105,6 +106,7 @@ void FATFSi_CopyString(char *dst, const char *src, s32 size);
 void FATFSi_CopyUnicodeString(u16 *dst, const u16 *src, s32 size);
 void FATFSi_ConvertArcnameToSjis(char *dst, const u16 *src);
 void FATFSi_SyncInitialization(u32 arg);
+u32 FATFS_GetArcnameList(void); // address of the archive name list
 s32 FATFS_FlushAll(void);
 s32 FATFS_UnmountAll(void);
 s32 FATFS_CloseFile(u32 handle);

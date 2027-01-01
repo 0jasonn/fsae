@@ -1,7 +1,7 @@
 #include "sdk/gx/g2.h"
 #include "sdk/mi/mi_dma.h"
 #include "sdk/mi/mi_memory.h"
-#include "engine/oam_ring.h"
+#include "sdk/gx/gx.h"
 
 // Copies screen data to offset in the screen block of sub engine BG0, by DMA when one is set and size is over 0x1c.
 void GXS_LoadBG0Scr(void *src, s32 offset, s32 size) {

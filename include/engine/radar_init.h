@@ -5,7 +5,7 @@
 #include "knife/subtask/subtask_init.h"
 #include "engine/screen_globals.h"
 #include "knife/subtask/subtask_data.h"
-extern s32 GXi_DmaId; // DMA channel of the OAM fill (engine/oam_ring.h)
+#include "sdk/gx/gx.h"
 #include "game/radar_api.h"
 #include "knife/subtask/subtask_work.h"
 

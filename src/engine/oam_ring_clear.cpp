@@ -1,6 +1,7 @@
 #pragma opt_propagation off
 #include "global.h"
 #include "types.h"
+#include "sdk/gx/gx.h"
 #include "sdk/os/dc_cache.h"
 #include "sdk/mi/mi_dma.h"
 #include "sdk/mi/mi_memory.h"

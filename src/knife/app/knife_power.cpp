@@ -5,7 +5,7 @@
 #include "knife/app/knife_power.h"
 #include "engine/chain.h"
 #include "sdk/gx/gx.h"
-#include "sdk/gx/engine_romhalf.h"
+#include "sdk/gx/gx.h"
 #include "sdk/pm/pm.h"
 #include "engine/sound/m4a.h"
 #include "knife/comm/wireless_manager.h"

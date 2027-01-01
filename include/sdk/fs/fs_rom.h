@@ -79,9 +79,6 @@ typedef struct FsDirEntry {
     char name[0x80];                    // 0x14
 } FsDirEntry; // 0x94 bytes
 
-extern char fsStrRomArchiveName[]; // "rom": the ROM archive name
-extern char fsStrRomRootPath[]; // "rom:": its root directory
-extern char fsStrColonSlash[]; // ":/": appended to the archive name by FSi_GetPathDefault
 extern const FSArchiveVtbl fsRomArchiveInterface; // interface table of the ROM FAT archive (FSArchive.vtbl)
 
 #ifdef __cplusplus
@@ -90,6 +87,11 @@ extern "C" {
 s32 FsRom_Command(FSFile *file, s32 cmd);
 void FSi_OnRomReadDone(FSArchive *arc);
 s32 FSi_ReadRomCallback(FSArchive *arc, void *dst, u32 src, u32 length);
+// Hook and access functions of the archive that stands in when there is no card ROM
+u32 FSi_EmptyArchiveProc(u32 unused, u32 arg);
+u32 FSi_EmptyReadCallback(void);
+u32 FSi_EmptyWriteCallback(void);
+void FSi_ROMFAT_Unmount(FSArchive *arc);
 s32 FSi_ROMFAT_GetArchiveCaps(FSArchive *arc, u32 *caps);
 s32 FSi_ROMFAT_CloseDirectory(FSArchive *arc, FSFile *file);
 s32 FSi_ROMFAT_GetFileLength(FSArchive *arc, FSFile *file, u32 *length);

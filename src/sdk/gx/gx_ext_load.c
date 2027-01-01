@@ -4,7 +4,7 @@
 #include "sdk/gx/vram_bank_bits_api.h"
 #include "sdk/mi/mi_dma.h"
 #include "sdk/mi/mi_memory.h"
-#include "engine/oam_ring.h"
+#include "sdk/gx/gx.h"
 
 // Extended palette and texture upload helpers of the GX library: the Begin call maps the VRAM banks to the LCDC and
 // records their address, the Load calls copy into them (by DMA when GXi_DmaId holds a channel), the End call waits

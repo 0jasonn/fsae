@@ -50,7 +50,7 @@ FSArchive *FSi_ResolvePath(const char *path, u32 *resolved, u8 *buffer) {
                 }
                 if (buffer != NULL && fsArchiveState.currentDirectory == 0 && fsCurrentDirectoryPath[0] != 0) {
                     length += FSi_CopySafeString((char *)buffer, 0x104, fsCurrentDirectoryPath, 0x104, &overflow);
-                    length += FSi_CopySafeString((char *)buffer + length, 0x104 - length, fsStrSlash, 1, &overflow);
+                    length += FSi_CopySafeString((char *)buffer + length, 0x104 - length, "/", 1, &overflow);
                 }
                 break;
             }
@@ -93,7 +93,7 @@ FSArchive *FSi_ResolvePath(const char *path, u32 *resolved, u8 *buffer) {
                     } else {
                         length += FSi_CopySafeString((char *)buffer + length, 0x104 - length, path, segmentLength, &overflow);
                         if (c != 0) {
-                            length += FSi_CopySafeString((char *)buffer + length, 0x104 - length, fsStrSlash, 1, &overflow);
+                            length += FSi_CopySafeString((char *)buffer + length, 0x104 - length, "/", 1, &overflow);
                         }
                     }
                     if (c == 0) {

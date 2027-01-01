@@ -147,7 +147,9 @@ s32 FS_SetFileLength(FSFile *file, u32 length);
 s32 FSi_SeekDirDirect(FSFile *file, u32 entryId); // the ROM callers pass 32-bit values untruncated
 s32 FSi_SeekDirDefault(FSFile *file);
 s32 FSi_SeekAndReadSRL(FSFile *file, void *buffer, s32 offset, s32 length);
+s32 FSi_OpenFileFastDefault(FSFile *file);
 s32 FSi_OpenFileDirectDefault(FSFile *file);
+s32 Stub_ReturnZeroB(FSFile *file); // default of the commands that do nothing
 s32 FSi_ReadDirDefault(FSFile *file);
 s32 FSi_FindPathDefault(FSFile *file);
 s32 FSi_GetPathDefault(FSFile *file);

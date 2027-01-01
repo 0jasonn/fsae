@@ -5,9 +5,9 @@
 // Stores the addresses of the Unicode/Shift-JIS conversion tables into the pointers that are not NULL.
 void STDi_GetUnicodeConversionTable(u32 *unicodeToSjis, u32 *sjisToUnicode) {
     if (unicodeToSjis != NULL) {
-        *unicodeToSjis = stdUnicodeToSjisTable;
+        *unicodeToSjis = (u32)stdUnicodeToSjisTable;
     }
     if (sjisToUnicode != NULL) {
-        *sjisToUnicode = stdSjisToUnicodeTable;
+        *sjisToUnicode = (u32)stdSjisToUnicodeTable;
     }
 }

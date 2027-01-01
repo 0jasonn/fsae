@@ -4,11 +4,19 @@
 #include "types.h"
 #include "sdk/std/std_unicode.h"
 
-extern u8 stdUnicodeRangeTable[]; // the ranges of UTF-16 codes the table covers
 typedef struct StdRange {
     u32 start;
     s32 count;
 } StdRange;
+
+// The ranges of UTF-16 codes that the table covers: start and count
+static const u32 sUnicodeRanges[] = {
+    0x0000, 0x0480,
+    0x2000, 0x0680,
+    0x3000, 0x0400,
+    0x4e00, 0x51a8,
+    0xf928, 0x06be,
+};
 
 // MI_LoadLE16
 static inline u16 LoadLE16(const void *p) { return (u16)(((const u8 *)p)[0] | (((const u8 *)p)[1] << 8)); }
@@ -51,21 +59,21 @@ s32 STD_ConvertStringUnicodeToSjis(char *dst, s32 *dstLength, const u16 *src, s3
                 s32 i;
                 s32 index = 0;
                 for (i = 0; i < 5; i++) {
-                    s32 diff = ch - ((const StdRange *)stdUnicodeRangeTable)[i].start;
+                    s32 diff = ch - ((const StdRange *)sUnicodeRanges)[i].start;
                     if (diff < 0) {
                         break;
                     }
-                    if (diff < ((const StdRange *)stdUnicodeRangeTable)[i].count) {
+                    if (diff < ((const StdRange *)sUnicodeRanges)[i].count) {
                         s32 n = index + diff;
-                        const u8 *p = (const u8 *)stdUnicodeToSjisTable + n * 2;
-                        out[0] = ((const u8 *)stdUnicodeToSjisTable)[n * 2];
+                        const u8 *p = stdUnicodeToSjisTable + n * 2;
+                        out[0] = stdUnicodeToSjisTable[n * 2];
                         if (out[0]) {
                             out[1] = p[1];
                             outCount = out[1] ? 2 : 1;
                         }
                         break;
                     }
-                    index += ((const StdRange *)stdUnicodeRangeTable)[i].count;
+                    index += ((const StdRange *)sUnicodeRanges)[i].count;
                 }
             }
             if (outCount == 0) {

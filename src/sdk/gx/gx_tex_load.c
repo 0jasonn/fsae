@@ -1,11 +1,51 @@
 #include "sdk/gx/gx_load.h"
-#include "sdk/gx/gx_vramcnt.h"
 #include "sdk/gx/vrambank_api.h"
+#include "sdk/gx/gx_vramcnt.h"
 #include "sdk/mi/mi_dma.h"
 #include "sdk/mi/mi_memory.h"
-#include "engine/oam_ring.h"
+#include "sdk/gx/gx.h"
 
 // Texture and texture palette upload helpers of the GX library (same scheme as the extended palette helpers).
+
+// LCDC addresses of the texture banks, by bank mask. All addresses and sizes are in units of 0x1000 bytes.
+static const struct {
+    u16 addr;
+    u16 addr2;     // second run when the banks are not contiguous, else 0
+    u16 splitSize; // size of the first run then
+} sTexStartAddrTable[16] = {
+    {0, 0, 0},
+    {0x6800, 0, 0},
+    {0x6820, 0, 0},
+    {0x6800, 0, 0},
+    {0x6840, 0, 0},
+    {0x6800, 0x6840, 0x20},
+    {0x6820, 0, 0},
+    {0x6800, 0, 0},
+    {0x6860, 0, 0},
+    {0x6800, 0x6860, 0x20},
+    {0x6820, 0x6860, 0x20},
+    {0x6800, 0x6860, 0x40},
+    {0x6840, 0, 0},
+    {0x6800, 0x6840, 0x20},
+    {0x6820, 0, 0},
+    {0x6800, 0, 0},
+};
+
+// The same for the texture palette banks, by bank mask >> 4
+static const u16 sTexPlttStartAddrTable[8] = {
+    0, 0x6880, 0x6890, 0x6880, 0x6894, 0, 0x6890, 0x6880,
+};
+
+// Matching note: The three texture bank tables are const: mwcc hoists their loads above the texBanks store.
+
+// Takes the texture banks away from the 3D engine and records their addresses for GX_LoadTex.
+void GX_BeginLoadTex(void) {
+    s32 banks = GX_ResetBankForTex();
+    GXi_TexState.texBanks = banks;
+    GXi_TexState.texAddr = sTexStartAddrTable[banks].addr << 12;
+    GXi_TexState.texAddr2 = sTexStartAddrTable[banks].addr2 << 12;
+    GXi_TexState.texSplitSize = sTexStartAddrTable[banks].splitSize << 12;
+}
 
 // Copies size bytes of texture data to offset in texture memory, splitting the copy when it crosses into the second
 // bank range. The last part is asynchronous when a DMA is set.

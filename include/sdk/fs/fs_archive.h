@@ -46,7 +46,7 @@ typedef struct FSArchiveContext {
 
 // Archive interface: one handler per command number (see FSi_InvokeArchiveCommand for the argument shapes).
 typedef struct FSArchiveVtbl {
-    void *command[0x23];
+    void *command[0x40];
 } FSArchiveVtbl;
 
 typedef struct FSArchive {

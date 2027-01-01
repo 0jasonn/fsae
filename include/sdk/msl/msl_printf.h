@@ -3,6 +3,7 @@
 
 // Metrowerks Standard Library printf support: the conversion specification and the integer/float to string helpers.
 #include "types.h"
+#include "sdk/msl/msl_ctype.h"
 
 // Justification options.
 enum { MSL_LEFT_JUSTIFY = 0, MSL_RIGHT_JUSTIFY = 1, MSL_ZERO_FILL = 2 };
@@ -48,14 +49,6 @@ enum {
     MSL_ARG_PTRDIFF = 8,
     MSL_ARG_LONG_DOUBLE = 9
 };
-
-// Character class table of the MSL ctype (16-bit entries for the 128 ASCII characters, bit 3 = digit).
-extern const u16 __ctype_mapC[];
-// The wide-character class table (same layout).
-extern const u16 __wctype_mapC[];
-#define MSL_ISUPPER(c) ((c) < 0x80 ? (__ctype_mapC[c] & 0x200) : 0)
-#define MSL_ISWUPPER(c) ((c) >= 0x80 ? 0 : (__wctype_mapC[c] & 0x200))
-#define MSL_ISDIGIT(c) ((u32)(c) < 0x80 ? (__ctype_mapC[c] & 8) : 0)
 
 // Decimal record filled in by the double to decimal conversion (DecNum_Format): sign, exponent and a digit string whose
 // first character is '0' (zero), 'I' (infinity), 'N' (not a number) or the first digit.

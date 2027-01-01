@@ -3,11 +3,12 @@
 #include "sdk/os/device_flags_api.h"
 #include "sdk/os/os_boot.h"
 
-extern u32 OSi_DeviceTypeTable[5]; // device type per boot type
+// Device type per boot type
+static const u32 sDeviceTypes[] = {0, 0x20000, 0x4000, 0x40000, 0x8000};
 
 // Returns the device type for the boot type.
 u32 OSi_DetectDeviceType(void) {
-    return OSi_DeviceTypeTable[OS_GetBootType()];
+    return sDeviceTypes[OS_GetBootType()];
 }
 
 // Returns TRUE if the console type marks an emulator.

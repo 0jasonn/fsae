@@ -1,7 +1,8 @@
 #include "engine/decnum.h"
 
 // Read at most 32 decimal digits, preserving the original overflow-rounding tests.
-extern "C" void DecNum_FromString(DecNum *self, const u8 *text, s32 exponent) {
+extern "C" void DecNum_FromString(DecNum *self, const char *string, s32 exponent) {
+    const u8 *text = (const u8 *)string;
     s32 count = 0;
     u8 next;
 

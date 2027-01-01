@@ -28,10 +28,16 @@ VIEWER_FILES = {
     "src/ui/widget/window.cpp",
 }
 
+# The SDK and its C library share equal string literals of a file as well: "rom" of two functions of the ROM archive, "/" in
+# FSi_ResolvePath, "2" and "5" in DecNum_TwoExp are one object each.
+SDK_FLAGS = ["-str reuse"]
+
 
 def file_flags(source: str | Path) -> list[str]:
     """Flags added after the common ones (a later flag wins) for a source file, given relative to the root or absolute."""
     path = Path(source)
     if path.is_absolute() and path.is_relative_to(ROOT):
         path = path.relative_to(ROOT)
-    return VIEWER_FLAGS if path.as_posix() in VIEWER_FILES else []
+    if path.as_posix() in VIEWER_FILES:
+        return VIEWER_FLAGS
+    return SDK_FLAGS if path.as_posix().startswith("src/sdk/") else []

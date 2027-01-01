@@ -32,10 +32,6 @@ typedef struct GxTexState {
 
 extern GxExtPlttState GXi_ExtPlttState;
 extern GxTexState GXi_TexState;
-extern u16 sTexPlttStartAddrTable[];      // LCDC address >> 12 of the texture palette banks, by bank mask >> 4
-extern const u16 sTexStartAddrTable[][3];      // texture bank address tables (GX_BeginLoadTex)
-extern const u16 sTexStartAddr2Table[][3];
-extern const u16 sTexSplitSizeTable[][3];
 
 #ifdef __cplusplus
 extern "C" {

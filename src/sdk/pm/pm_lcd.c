@@ -1,6 +1,6 @@
 #include "global.h"
 #include "types.h"
-#include "sdk/gx/engine_romhalf.h"
+#include "sdk/gx/gx.h"
 #include "sdk/gx/gx.h"
 #include "sdk/pm/pm.h"
 

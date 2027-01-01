@@ -94,8 +94,6 @@ void *MenuFile_get(const char *path) {
     return Fs_GetDirFileOffset(path);
 }
 
-extern s32 GXi_DmaId;
-
 // Ctrl_isDefaultDmaSet() (0x020bc528, provisional name): reads the word GXi_DmaId. Returns 1 when it is 0..3, or 4..7
 // (after subtracting 4), otherwise 0. The goto labels keep the branch shape of the original.
 s32 Ctrl_isDefaultDmaSet(void) {
