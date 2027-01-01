@@ -44,6 +44,4 @@ public:
 }
 }
 
-extern Knife::Message::PictogramRenderer mainPictogramRenderer; // the first of the two pictogram renderers (main, sub)
-
 #endif

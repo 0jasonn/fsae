@@ -2,19 +2,11 @@
 #include "engine/local_player_index.h"
 #include "global.h"
 #include "engine/sound/sound_api.h"
+#include "engine/sound/sound_volume_state.h"
 
 // Sound module: the volume state, its set-up, volumeSet and the song request with the player's id (SoundReq is in
 // sound_req.cpp).
 
-// Volume state at soundVolumeState: volume, the default 0x7f set by SoundInit, and an enable byte
-typedef struct SoundVolumeState {
-    u16 volume;   // 00
-    u16 unk_02;   // 02
-    u8 enabled;   // 04, volumeSet does nothing while this is 0
-    u8 unk_05[3]; // 05
-} SoundVolumeState;
-
-extern SoundVolumeState soundVolumeState;
 extern "C" void m4aSongNumSetParam(u16 value, u16 mask, s32 current);
 
 // Sets the volume of song songId to soundVolumeState.volume while sound is enabled.
@@ -29,7 +21,7 @@ void volumeSet(u32 songId) {
 extern "C" void SoundInit(void);
 void SoundInit(void) {
     MemClearFast(&soundVolumeState, 8);
-    soundVolumeState.unk_02 = 0;
+    soundVolumeState.currentSong = 0;
     soundVolumeState.volume = 0x7f;
 }
 

@@ -6,32 +6,17 @@
 // Knife::Sound::Handle, the base class of the sound handles: construction and reset, small slot functions, volume fade,
 // stop, pause and the per-frame update of the volume and pan fades.
 
-// Constructor: sets the vtable and resets the handle. Returns self.
-void *Knife_Sound_Handle_Handle(void *self) {
-    *(void **)self = &_ZTVN5Knife5Sound6HandleE[2];
-    Knife_Sound_Handle_reset(self);
-    return self;
-}
-
 namespace Knife {
 namespace Sound {
 
-// Destructor: nothing to release.
-void *Handle::dtor(void) {
-    return this;
+Handle::Handle() {
+    Knife_Sound_Handle_reset(this);
 }
 
-// Deleting destructor: frees the handle.
-void *Handle::deletingDtor(void) {
-    operator delete(this);
-    return this;
+Handle::~Handle() {
 }
 
 }
-}
-
-// Empty: the destructor of Handle that the derived destructors call.
-void Knife_Sound_Handle_dtorBase(void *self) {
 }
 
 // Returns 0: no sound plays through a plain handle.

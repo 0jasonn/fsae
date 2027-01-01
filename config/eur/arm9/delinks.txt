@@ -3734,18 +3734,30 @@ src/knife/sound/knifesound_handle.cpp:
 src/knife/sound/knife_sound.cpp:
     complete
     .text       start:0x0208c188 end:0x0208c6b4
+    .init       start:0x020df27c end:0x020df2f4
+    .ctor       start:0x020df570 end:0x020df574
     .data       start:0x0211ab80 end:0x0211abb4
+    .bss        start:0x02171e5c end:0x02172138
 
 src/knife/app/knife_file.cpp:
     complete
-    .text       start:0x0208c6b4 end:0x0208cda4
+    .text       start:0x0208c6b4 end:0x0208c894
     .data       start:0x0211abb4 end:0x0211abd4
+
+src/knife/app/knife_file_system.cpp:
+    complete
+    .text       start:0x0208c894 end:0x0208caf4
+    .init       start:0x020df2f4 end:0x020df334
+    .ctor       start:0x020df574 end:0x020df578
+    .bss        start:0x02172138 end:0x02176238
 
 src/engine/sound/m4a.cpp:
     complete
-    .text       start:0x0208cda4 end:0x0208da4c
+    .text       start:0x0208caf4 end:0x0208da4c
+    .init       start:0x020df334 end:0x020df398
+    .ctor       start:0x020df578 end:0x020df57c
     .data       start:0x0211abd4 end:0x0211abfc
-    .bss        start:0x02176238 end:0x02176258
+    .bss        start:0x02176238 end:0x021763dc
 
 src/knife/app/knife_app.cpp:
     complete
@@ -3778,8 +3790,11 @@ src/knife/message/text.cpp:
 src/knife/message/ces.cpp:
     complete
     .text       start:0x0208fb94 end:0x020904b0
+    .init       start:0x020df398 end:0x020df3e0
     .rodata     start:0x020dd9d4 end:0x020dda98
+    .ctor       start:0x020df57c end:0x020df580
     .data       start:0x0211afe0 end:0x0211b078
+    .bss        start:0x021770a8 end:0x021770bc
 
 src/knife/sound/wavehandle.cpp:
     complete
@@ -3971,7 +3986,10 @@ src/knife/message/textreader.cpp:
 src/knife/message/textrender_scene.cpp:
     complete
     .text       start:0x020a2b14 end:0x020a31ac
+    .init       start:0x020df3e0 end:0x020df458
+    .ctor       start:0x020df580 end:0x020df584
     .data       start:0x02124970 end:0x0212498c
+    .bss        start:0x0217d56c end:0x0217da60
 
 src/knife/subtask/subtask_status.cpp:
     complete
@@ -4168,8 +4186,11 @@ src/ui/fileselui_view.cpp:
 src/ui/fileselui.cpp:
     complete
     .text       start:0x020ac038 end:0x020adb04
+    .init       start:0x020df458 end:0x020df470
     .rodata     start:0x020de834 end:0x020deab8
+    .ctor       start:0x020df584 end:0x020df588
     .data       start:0x021250a4 end:0x021250c8
+    .bss        start:0x0217e6f0 end:0x02180da8
 
 src/game/gameover.cpp:
     complete
@@ -4178,8 +4199,10 @@ src/game/gameover.cpp:
 src/ui/staffroll.cpp:
     complete
     .text       start:0x020adcfc end:0x020ae318
+    .init       start:0x020df470 end:0x020df510
+    .ctor       start:0x020df588 end:0x020df58c
     .data       start:0x021250c8 end:0x021250d8
-    .bss        start:0x02180da8 end:0x02180dc4
+    .bss        start:0x02180da8 end:0x02181660
 
 src/knife/comm/knifecomm.cpp:
     complete
@@ -4757,34 +4780,6 @@ src/game/load_lists.cpp:
 src/engine/map_lists.cpp:
     complete
     .rodata     start:0x020d4e6c end:0x020d7c18
-
-src/knife/sound/init_handle_factory.cpp:
-    complete
-    .init       start:0x020df27c end:0x020df2f4
-
-src/knife/app/init_file_queue.cpp:
-    complete
-    .init       start:0x020df2f4 end:0x020df334
-
-src/knife/sound/init_sound_objects.cpp:
-    complete
-    .init       start:0x020df334 end:0x020df398
-
-src/knife/message/init_render_tables.cpp:
-    complete
-    .init       start:0x020df398 end:0x020df3e0
-
-src/knife/message/init_text_renderers.cpp:
-    complete
-    .init       start:0x020df3e0 end:0x020df458
-
-src/ui/file_ctrl_static_init.cpp:
-    complete
-    .init       start:0x020df458 end:0x020df470
-
-src/knife/message/init_staffroll.cpp:
-    complete
-    .init       start:0x020df470 end:0x020df510
 
 src/sdk/msl/msl_ctype.c:
     complete

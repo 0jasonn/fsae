@@ -8,7 +8,31 @@
 #include "ui/widget/baseduiview.h"
 #include "knife/subtask/subtask.h"
 #include "ui/oam_entry.h"
+#include "ui/file_selection_buffers.h"
 #include "sdk/gx/vram_bank_bits_api.h"
+
+// Fixed entries of fileSelUIViewCtrl::uiObjects
+typedef enum FileSelObject {
+    FILESEL_OBJ_CURSOR = 3, // the cursor beside the file rows
+    FILESEL_OBJ_TOP_PANEL = 4, // top panel of the file select screen
+    FILESEL_OBJ_MODE_BUTTON = 11, // first of the mode buttons
+    FILESEL_OBJ_PLAY_STYLE_ROW0_A = 19, // rows of the play style screen, highlighted and normal
+    FILESEL_OBJ_PLAY_STYLE_ROW0_B = 20,
+    FILESEL_OBJ_PLAY_STYLE_ROW1_A = 21,
+    FILESEL_OBJ_PLAY_STYLE_ROW1_B = 22,
+    FILESEL_OBJ_LIST_PANEL = 23, // list panel, shared by the screens
+    FILESEL_OBJ_NAME_LIST_PANEL = 24, // list panel of the name entry screen
+    FILESEL_OBJ_GROUP_CREATE_ROW0_A = 26, // rows of the group create screen, highlighted and normal
+    FILESEL_OBJ_GROUP_CREATE_ROW0_B = 27,
+    FILESEL_OBJ_GROUP_CREATE_ROW1_A = 28,
+    FILESEL_OBJ_GROUP_CREATE_ROW1_B = 29,
+    FILESEL_OBJ_COPY_PANEL = 30, // top panel of the copy screen
+    FILESEL_OBJ_REMOVE_PANEL = 31, // top panel of the remove screen
+    FILESEL_OBJ_GROUP_TOP_PANEL = 34, // top panel of the group select screen
+    FILESEL_OBJ_WAIT_DIALOG = 53, // the wait dialog
+    FILESEL_OBJ_TITLE_A = 55, // the two title objects
+    FILESEL_OBJ_TITLE_B = 56
+} FileSelObject;
 
 class fileSelUIViewCtrl : public basedUIView {
 public:
@@ -19,6 +43,10 @@ public:
     virtual void leave(void);
     virtual void serialize(u8 **buf);
     virtual void deserialize(u8 **buf);
+
+    UIObject *getObject(u8 index) {
+        return &uiObjects[index];
+    }
 
     /* 030 */ u8 unk_030[0x3c - 0x30];
     /* 03c */ u8 unk_03c[0x3f4];
@@ -37,9 +65,9 @@ public:
     /* 25aa */ u8 unk_25aa[2];
     /* 25ac */ ScreenBgSlot slotsA[4];
     /* 262c */ ScreenBgSlot slotsB[4];
-    /* 26ac */ void *bg1ScreenBuffer;
-    /* 26b0 */ void *bg2ScreenBuffer;
-    /* 26b4 */ void *bgCharBuffer;
+    /* 26ac */ FileSelectionTilemap *bg1ScreenBuffer;
+    /* 26b0 */ FileSelectionTilemap *bg2ScreenBuffer;
+    /* 26b4 */ u8 *bgCharBuffer;
 };
 
 extern "C" {
@@ -52,7 +80,6 @@ void UIObject_update(UIObject *self);
 void Knife_Message_setPendingPtr(u32 a);
 #include "engine/screen_globals.h"
 extern fileSelUIViewCtrl fileSelCtrl; // the file select controller
-extern UIObject fileSelUIObjects[]; // = fileSelCtrl.uiObjects
 
 }
 

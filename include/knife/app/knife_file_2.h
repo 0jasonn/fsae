@@ -15,22 +15,44 @@ namespace File {
 
 class Entity;
 
-// Knife::File::List: the links of the circular list of Entities (Entity derives from it). The destructors of both
-// classes are named slots (dtor, and deletingDtor, which also frees the object) and the constructor of Entity is a
-// plain function: real ones would make the compiler emit further copies that the ROM does not have.
+// Knife::File::List: the links of the circular list of Entities (Entity derives from it). A node that is in no list
+// links to itself.
 class List {
 public:
-    virtual void *dtor(void);         // takes the node out of its list
-    virtual void *deletingDtor(void);
-    List *next;                     // 0x04
-    List *prev;                     // 0x08
+    List() {
+        next = this;
+        prev = this;
+    }
+    virtual ~List() {
+        remove();
+    }
+    bool isEmpty(void) const {
+        return this == next;
+    }
+    // Takes the node out of its list
+    void remove(void) {
+        next->prev = prev;
+        prev->next = next;
+        prev = this;
+        next = this;
+    }
+    // Puts node in front of this one: at the end of the list when this is the sentinel
+    void insert(List *node) {
+        node->next = prev->next;
+        node->prev = prev;
+        prev->next = node;
+        prev = node;
+    }
+
+    List *next; // 0x04
+    List *prev; // 0x08
 };
 
 // Knife::File::Entity (0xa0 bytes): a list node that reads one file from the archive
 class Entity : public List {
 public:
-    virtual void *dtor(void);
-    virtual void *deletingDtor(void);
+    Entity(const char *name);
+    virtual ~Entity();
     BOOL read(void);
 
     FSFile fsFile;      // 0x0c: FS file handle
@@ -40,8 +62,7 @@ public:
     u8 readDone;        // 0x9c
 };
 
-// Knife::File::System (knifeFileSystem): the loader state. queue is the sentinel of the list of entities waiting to be
-// read. The thread stack (0x4000 bytes) follows the thread object and ends at m4aSoundWork.
+// Knife::File::System: the loader thread and its queue (knife_file_system.cpp)
 class System {
 public:
     static void threadFunction(void *arg);
@@ -49,14 +70,6 @@ public:
     static void yieldThread(void);
     static Entity *alloc(const char *name);
     static void release(Entity *entity);
-    static void allocGroup(u16 group);
-
-    s32 quitRequested;  // 0x00
-    u8 unk_04[0x0c];
-    List queue;         // 0x10
-    OsEvent event;      // 0x1c
-    OsMutex mutex;      // 0x28
-    OsThread thread;    // 0x40
 };
 
 // One record of the file table, 0x30 bytes each: how the wave of the file is played (m4aSongNumLoadAndStart), valid
@@ -74,24 +87,7 @@ public:
     char name[0x1b];
 };
 
-// m4aSoundWork: the sound globals of the m4a code (src/engine/sound/m4a.cpp) with the file records at 0x1c
-class FileTable {
-public:
-    u8 flags;           // 0x00: bit 0: a pause is pending
-    u8 archivePlayer[1];// 0x01: Knife::Sound::ArchivePlayer
-    u8 delay;           // 0x02: frames until the pending wave id is handled
-    u8 unk_03;
-    u16 waveId;         // 0x04: number of the song being started
-    u8 unk_06[2];
-    u8 heap[4];         // 0x08: Knife::Sound::Heap (a static object with a destructor)
-    u8 dataManager[4];  // 0x0c: Knife::Sound::DataManager
-    void *heapMemory;   // 0x10
-    u8 *bitmap;         // 0x14: one bit per song number, set while the number is loaded
-    u8 *sequenceBitmap; // 0x18: one bit per sequence from song 0x190 on
-    FileRecord *records;
-};
-
-// knifeFileSlotInfos: one 8-byte entry per wave slot. waveData is the registered wave data (NULL when free). The word
+// One 8-byte entry per wave slot. waveData is the registered wave data (NULL when free). The word
 // at 0x04 has the registered flag in bits 0-7 and the lock flag in bits 8-15 (both signed bytes).
 class SlotInfo {
 public:
@@ -108,21 +104,11 @@ extern "C" {
 // TwlSDK and engine functions the Knife file loader calls
 // OS_CreateThread, OS_WakeupThreadDirect, OS_ExitThread, OS_YieldThread: sdk/os/os_thread.h.
 void Stub_EmptyC(void);
-Knife::File::Entity *Knife_File_Entity_ctor(Knife::File::Entity *self, const char *name);
 void Knife_File_Entity_fwd_08c75c(Knife::File::Entity *self, const char *name);
 u32 Knife_File_Entity_getField58(Knife::File::Entity *self);
 void Knife_File_Entity_sync(Knife::File::Entity *self);
-// The vtables: the first slot is entry 2.
-extern void *_ZTVN5Knife4File6EntityE[];
-extern void *_ZTVN5Knife4File4ListE[];
-// The destructor of List as a function, for the queue (a static object)
-void *_ZN5Knife4File4List4dtorEv(void *self);
 u32 Knife_File_Entity_getField54(Knife::File::Entity *self);
 u8 Knife_File_Entity_isReadDone(Knife::File::Entity *self);
-extern Knife::File::System knifeFileSystem;
-extern Knife::File::FileTable m4aSoundWork;
-extern Knife::File::Entity *knifeFileSlotEntities[16];
-extern Knife::File::SlotInfo knifeFileSlotInfos[16];
 }
 
 #endif

@@ -15,8 +15,6 @@ s32 SetupTextRenderer(const TextRenderSceneInfo *info, Language language, IExTex
 }
 }
 
-extern Knife::Message::PictogramRenderer subPictogramRenderer;
-
 void Knife_Message_CleanupTextRenderer(void); // C++ linkage
 
 #endif

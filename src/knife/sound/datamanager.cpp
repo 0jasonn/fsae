@@ -2,15 +2,15 @@
 #include "global.h"
 #include "types.h"
 #include "knife/sound/knifesound_stub_api.h"
+#include "knife/sound/knife_sound.h"
 #include "knife/sound/knifesound_player.h"
 #include "engine/sound/sndsys_api.h"
 
 // Knife::Sound::DataManager, which loads groups and sequences of a sound archive into a sound heap. Its first word is
 // the archive; the first word of the heap is passed on to the sound system.
 
-// 0x0208bdec: clears the word at the start of the object
-void knifeSoundClearWord(void *self) {
-    *(u32 *)self = 0;
+Knife::Sound::DataManager::DataManager() {
+    archive = NULL;
 }
 
 // 0x0208bdf8: stores the word argument at the start of the object and returns 1

@@ -4,10 +4,8 @@
 #include "knife/message/textrender.h"
 #include "knife/message/rendertarget_api.h"
 #include "global.h"
-#include "sdk/runtime/cxx_exception.h"
 #include "knife/message/initrt.h"
 #include "knife/message/pictogram.h"
-#include "knife/message/textrender_lifecycle.h"
 #include "knife/placement_new.h"
 
 using namespace Knife::Message;
@@ -15,7 +13,14 @@ using namespace Knife::Message;
 // Text rendering of a scene: sets up and cleans up the message text renderer and its render targets from a
 // TextRenderSceneInfo, redraws a target and tells the extended text ids apart.
 
-const TextRenderSceneInfo *textRenderSceneInfo = NULL; // the scene set up by SetupTextRenderer
+// The scene set up by SetupTextRenderer, read by RedrawText, and the renderers
+static const TextRenderSceneInfo *textRenderSceneInfo = NULL;
+static s32 sceneTargetCount;
+TextRenderer messageTextRenderer;
+static PictogramRenderer pictogramRenderers[2]; // main and sub screen
+static Language sceneLanguage;
+static IExTextGetter *sceneExTextGetter;
+static RenderTarget *sceneRenderTargets;
 
 inline RenderTarget::~RenderTarget() {
     finalize();
@@ -33,15 +38,15 @@ s32 Knife::Message::SetupTextRenderer(const TextRenderSceneInfo *info, Language 
     if (!messageTextRenderer.initialize(info->poolSize)) {
         return 0;
     }
-    exTextState.getter = getter;
-    mainPictogramRenderer.assignOam(oam[0] + info->pictMainFirst, info->pictMainCount);
-    mainPictogramRenderer.setCharInfo(&info->pictMain);
-    mainPictogramRenderer.clearAllPictogram();
-    subPictogramRenderer.assignOam(oam[1] + info->pictSubFirst, info->pictSubCount);
-    subPictogramRenderer.setCharInfo(&info->pictSub);
-    subPictogramRenderer.clearAllPictogram();
-    messageTextRenderer.setMainPictogramRenderer(&mainPictogramRenderer);
-    messageTextRenderer.setSubPictogramRenderer(&subPictogramRenderer);
+    sceneExTextGetter = getter;
+    pictogramRenderers[0].assignOam(oam[0] + info->pictMainFirst, info->pictMainCount);
+    pictogramRenderers[0].setCharInfo(&info->pictMain);
+    pictogramRenderers[0].clearAllPictogram();
+    pictogramRenderers[1].assignOam(oam[1] + info->pictSubFirst, info->pictSubCount);
+    pictogramRenderers[1].setCharInfo(&info->pictSub);
+    pictogramRenderers[1].clearAllPictogram();
+    messageTextRenderer.setMainPictogramRenderer(&pictogramRenderers[0]);
+    messageTextRenderer.setSubPictogramRenderer(&pictogramRenderers[1]);
     for (bufferIndex = 0; bufferIndex < 4; bufferIndex++) {
         messageTextRenderer.setScreenBuffer(info->bgBuffers[bufferIndex], true, bufferIndex);
         messageTextRenderer.setScreenBuffer(info->objBuffers[bufferIndex], false, bufferIndex);
@@ -51,44 +56,44 @@ s32 Knife::Message::SetupTextRenderer(const TextRenderSceneInfo *info, Language 
     }
     messageTextRenderer.charSpacing = info->charSpacing;
     messageTextRenderer.lineSpacing = info->lineSpacing;
-    exTextState.count = info->targetCount;
-    exTextState.targets = (RenderTarget *)GlobalAlloc(info->targetCount * sizeof(RenderTarget));
-    if (exTextState.targets == NULL) {
+    sceneTargetCount = info->targetCount;
+    sceneRenderTargets = (RenderTarget *)GlobalAlloc(info->targetCount * sizeof(RenderTarget));
+    if (sceneRenderTargets == NULL) {
         OS_Terminate();
         Knife_Message_CleanupTextRenderer();
         return 0;
     }
-    for (targetIndex = 0; targetIndex < exTextState.count; targetIndex++) {
-        RenderTarget *target = &exTextState.targets[targetIndex];
+    for (targetIndex = 0; targetIndex < sceneTargetCount; targetIndex++) {
+        RenderTarget *target = &sceneRenderTargets[targetIndex];
         if (target != NULL) {
             ::new (target) RenderTarget;
         }
-        if (!i_InitRenderTarget(targetIndex, &exTextState.targets[targetIndex], info, language)) {
+        if (!i_InitRenderTarget(targetIndex, &sceneRenderTargets[targetIndex], info, language)) {
             Knife_Message_CleanupTextRenderer();
             return 0;
         }
     }
     textRenderSceneInfo = info;
-    exTextState.language = language;
+    sceneLanguage = language;
     return 1;
 }
 
 // Finalizes and destroys every render target, frees the array, finalizes the message text renderer and clears the scene
 // state.
 void Knife_Message_CleanupTextRenderer(void) {
-    if (exTextState.targets) {
-        for (s32 i = 0; i < exTextState.count; i++) {
-            exTextState.targets[i].finalize();
-            exTextState.targets[i].~RenderTarget();
+    if (sceneRenderTargets) {
+        for (s32 i = 0; i < sceneTargetCount; i++) {
+            sceneRenderTargets[i].finalize();
+            sceneRenderTargets[i].~RenderTarget();
         }
-        GlobalFree(exTextState.targets);
-        exTextState.targets = 0;
+        GlobalFree(sceneRenderTargets);
+        sceneRenderTargets = 0;
     }
-    exTextState.count = 0;
+    sceneTargetCount = 0;
     messageTextRenderer.finalize();
     textRenderSceneInfo = 0;
-    exTextState.language = (Language)-1;
-    exTextState.getter = 0;
+    sceneLanguage = (Language)-1;
+    sceneExTextGetter = 0;
 }
 
 // Knife_Message_RedrawText (0x020a2df4): stores up to four arguments in the renderer, then renders the message of
@@ -98,7 +103,7 @@ s32 Knife_Message_RedrawText(s32 index, const s32 *args) {
     u32 textId;
     s32 i;
 
-    if (exTextState.targets == 0) {
+    if (sceneRenderTargets == 0) {
         return 0;
     }
     if (args != 0) {
@@ -107,21 +112,21 @@ s32 Knife_Message_RedrawText(s32 index, const s32 *args) {
         }
     }
     textId = textRenderSceneInfo->targets[index].textId;
-    if (Knife_Message_i_IsExText(textId) && exTextState.getter != 0) {
+    if (Knife_Message_i_IsExText(textId) && sceneExTextGetter != 0) {
         text.clear();
-        if (!exTextState.getter->getText(&text, textId, exTextState.language)) {
+        if (!sceneExTextGetter->getText(&text, textId, sceneLanguage)) {
             return 0;
         }
-        return messageTextRenderer.renderText(&exTextState.targets[index], &text);
+        return messageTextRenderer.renderText(&sceneRenderTargets[index], &text);
     }
-    return messageTextRenderer.renderText(&exTextState.targets[index], textId,
-                                    exTextState.language);
+    return messageTextRenderer.renderText(&sceneRenderTargets[index], textId,
+                                    sceneLanguage);
 }
 
 // RenderTarget::GetRenderTarget(int) (0x020a2efc): the entry of the pool, or NULL while the pool is empty
 extern "C" void *Knife_Message_GetRenderTarget(s32 index);
 void *Knife_Message_GetRenderTarget(s32 index) {
-    RenderTarget *base = exTextState.targets;
+    RenderTarget *base = sceneRenderTargets;
 
     if (base == NULL) {
         return NULL;
@@ -167,9 +172,9 @@ s32 Knife::Message::i_InitRenderTarget(int index, RenderTarget *target, const Te
         target->setPictogramOffset(desc->v28, desc->v2c);
         target->setPictogramPriority(desc->v30);
     }
-    if (Knife_Message_i_IsExText(desc->textId) && exTextState.getter != NULL) {
+    if (Knife_Message_i_IsExText(desc->textId) && sceneExTextGetter != NULL) {
         text.clear();
-        if (!exTextState.getter->getText(&text, desc->textId, language)) {
+        if (!sceneExTextGetter->getText(&text, desc->textId, language)) {
             return 0;
         }
         return messageTextRenderer.renderText(target, &text);
@@ -183,10 +188,4 @@ s32 Knife_Message_i_IsExText(u32 code) {
         return 1;
     }
     return 0;
-}
-
-// Knife_Message_destroyPictogramRenderers (name invented): the static destructor of the two pictogram renderers (main
-// and sub, at mainPictogramRenderer)
-void Knife_Message_destroyPictogramRenderers(void) {
-    __cxa_vec_cleanup(&mainPictogramRenderer, 2, 0x208, (void *)_ZN5Knife7Message17PictogramRendererD1Ev);
 }

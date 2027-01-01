@@ -429,7 +429,7 @@
     "_ZN5Knife7Message18i_InitRenderTargetEiPNS0_12RenderTargetEPKNS0_19TextRenderSceneInfoENS0_8LanguageE",
     "Knife_Message_i_IsExText",
     "_ZN5Knife7Message12RenderTargetD0Ev",
-    "Knife_Message_destroyPictogramRenderers"
+    "__arraydtor$2222"
   ],
   "wireless_icon.o": [
     "_ZN5Knife4Comm12WirelessIconC1Ev",
@@ -438,5 +438,104 @@
     "_ZN5Knife4Comm12WirelessIcon26initialize_16x16_ColorModeENS1_9ColorTypeEi",
     "_ZN5Knife4Comm12WirelessIcon8finalizeEv",
     "_ZNK5Knife4Comm12WirelessIcon9updateObjEP9GXOamAttrPti"
+  ],
+  "knifesound_archive.o": [
+    "_ZN5Knife5Sound7ArchiveC2Ev",
+    "_ZN5Knife5Sound7ArchiveD1Ev",
+    "_ZN5Knife5Sound7ArchiveD0Ev",
+    "_ZN5Knife5Sound7ArchiveD2Ev",
+    "Knife_Sound_Archive_apply",
+    "knifeSoundSetupPlayers",
+    "Knife_Sound_ArchivePlayer_startSequenceArchive",
+    "Knife_Sound_ArchivePlayer_startSequence"
+  ],
+  "datamanager.o": [
+    "_ZN5Knife5Sound11DataManagerC1Ev",
+    "knifeSoundSetWordReturnOne",
+    "Knife_Sound_DataManager_loadGroup",
+    "Knife_Sound_DataManager_loadSequence"
+  ],
+  "knifesound_handle.o": [
+    "_ZN5Knife5Sound6HandleC2Ev",
+    "_ZN5Knife5Sound6HandleD1Ev",
+    "_ZN5Knife5Sound6HandleD0Ev",
+    "_ZN5Knife5Sound6HandleD2Ev",
+    "_ZNK5Knife5Sound6Handle7isValidEv",
+    "knifeSoundGetFlag0e",
+    "Knife_Sound_Handle_reset",
+    "Knife_Sound_Handle_volume",
+    "Knife_Sound_Handle_stop",
+    "Knife_Sound_Handle_pause",
+    "Knife_Sound_Handle_update"
+  ],
+  "knife_sound.o": [
+    "_ZN5Knife5Sound13HandleFactoryC1Ev",
+    "_ZN5Knife5Sound13HandleFactoryD1Ev",
+    "Knife_Sound_HandleFactory_update",
+    "Knife_Sound_HandleFactory_create",
+    "Knife_Sound_HandleFactory_release",
+    "Knife_Sound_HandleFactory_find",
+    "Knife_Sound_HandleFactory_pause",
+    "_ZN5Knife5Sound4HeapC1Ev",
+    "_ZN5Knife5Sound4HeapD1Ev",
+    "Knife_Sound_Heap_initialize",
+    "_ZN5Knife5Sound13MemoryArchiveC1Ev",
+    "_ZN5Knife5Sound13MemoryArchiveD1Ev",
+    "_ZN5Knife5Sound13MemoryArchiveD0Ev",
+    "Knife_Sound_MemoryArchive_initialize",
+    "_ZN5Knife5Sound14SequenceHandleC1Ev",
+    "_ZN5Knife5Sound14SequenceHandleD1Ev",
+    "_ZN5Knife5Sound14SequenceHandleD0Ev",
+    "_ZNK5Knife5Sound14SequenceHandle7isValidEv",
+    "Knife_Sound_SequenceHandle_fwdPlayer_08c4a0",
+    "Knife_Sound_SequenceHandle_getPlayerNumber",
+    "Knife_Sound_SequenceHandle_fwdPlayer_08c4c4",
+    "Knife_Sound_SequenceHandle_getPlayerField",
+    "_ZN5Knife5Sound14SequenceHandle9setVolumeEl",
+    "_ZN5Knife5Sound14SequenceHandle6setPanEl",
+    "_ZN5Knife5Sound14SequenceHandle7setStopEv",
+    "_ZN5Knife5Sound14SequenceHandle8setPauseEl",
+    "Knife_Sound_System_initialize",
+    "Knife_Sound_System_update",
+    "Knife_Sound_System_pause",
+    "Knife_Sound_System_fwd_08c630",
+    "Knife_Sound_System_createHandle",
+    "Knife_Sound_System_releaseHandle",
+    "Knife_Sound_System_findHandle",
+    "Knife_Sound_System_getWaveHandle",
+    "__arraydtor$1899"
+  ],
+  "wavehandle.o": [
+    "_ZN5Knife5Sound10WaveHandleC1Ev",
+    "_ZN5Knife5Sound10WaveHandleD1Ev",
+    "_ZN5Knife5Sound10WaveHandleD0Ev",
+    "Knife_Sound_WaveHandle_setFlagByte",
+    "_ZN5Knife5Sound10WaveHandle8finalizeEv",
+    "_ZNK5Knife5Sound10WaveHandle7isValidEv",
+    "_ZN5Knife5Sound10WaveHandle4playE16NNSSndWaveFormatPKviiiiiii",
+    "_ZN5Knife5Sound10WaveHandle9setVolumeEl",
+    "_ZN5Knife5Sound10WaveHandle6setPanEl",
+    "_ZN5Knife5Sound10WaveHandle7setStopEv",
+    "_ZN5Knife5Sound10WaveHandle8setPauseEl"
+  ],
+  "knife_file.o": [
+    "_ZN5Knife4File6EntityC1EPKc",
+    "_ZN5Knife4File6EntityD1Ev",
+    "_ZN5Knife4File6EntityD0Ev",
+    "Knife_File_Entity_fwd_08c75c",
+    "Knife_File_Entity_getField54",
+    "Knife_File_Entity_getField58",
+    "Knife_File_Entity_isReadDone",
+    "Knife_File_Entity_sync",
+    "_ZN5Knife4File6Entity4readEv",
+    "_ZN5Knife4File4ListD0Ev",
+    "_ZN5Knife4File4ListD1Ev"
+  ],
+  "knife_file_system.o": [
+    "_ZN5Knife4File6System14threadFunctionEPv",
+    "_ZN5Knife4File6System10initializeEm",
+    "_ZN5Knife4File6System11yieldThreadEv",
+    "_ZN5Knife4File6System5allocEPKc",
+    "_ZN5Knife4File6System7releaseEPNS0_6EntityE"
   ]
 }

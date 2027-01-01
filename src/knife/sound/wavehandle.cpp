@@ -6,34 +6,16 @@
 // Knife::Sound::WaveHandle, a sound handle that plays wave data on a PCM player: constructor, destructors, player kind,
 // play, volume, pan, stop and pause.
 
-// Constructor: runs the Handle constructor, sets the vtable and clears the player pointer, its kind and the paused
-// flag. Returns self.
-void *Knife_Sound_WaveHandle_WaveHandle(void *self) {
-    Knife::Sound::WaveHandle *wave;
-
-    wave = (Knife::Sound::WaveHandle *)self;
-    Knife_Sound_Handle_Handle(self);
-    *(void **)wave = &_ZTVN5Knife5Sound10WaveHandleE[2];
-    wave->player = NULL;
-    wave->playerType = 0;
-    wave->paused = 0;
-    return self;
-}
-
 namespace Knife {
 namespace Sound {
 
-// Destructor: runs the destructor of Handle.
-void *WaveHandle::dtor(void) {
-    Knife_Sound_Handle_dtorBase(this);
-    return this;
+WaveHandle::WaveHandle() {
+    player = NULL;
+    playerType = 0;
+    paused = 0;
 }
 
-// Deleting destructor: as the destructor, then frees the object.
-void *WaveHandle::deletingDtor(void) {
-    Knife_Sound_Handle_dtorBase(this);
-    operator delete(this);
-    return this;
+WaveHandle::~WaveHandle() {
 }
 
 }

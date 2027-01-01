@@ -6,7 +6,6 @@
 #include "engine/entity.h"
 
 extern "C" {
-void Knife_Message_destroyPictogramRenderers(void);
 s32 CharCanvas_CalcObjCount(s32 width, s32 height);
 }
 

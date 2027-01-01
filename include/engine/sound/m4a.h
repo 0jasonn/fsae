@@ -8,8 +8,6 @@
 #include "engine/gz_memory.h"
 #include "engine/chain.h"
 
-// The sound globals are m4aSoundWork (Knife::File::FileTable, knife_file_2.h), defined in src/engine/sound/m4a.cpp.
-
 extern "C" {
 // Functions of other units that the m4a code calls
 void Knife_File_Entity_sync(Knife::File::Entity *self);

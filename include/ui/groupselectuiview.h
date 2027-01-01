@@ -2,7 +2,7 @@
 #define UI_GROUPSELECTUIVIEW_H
 
 // groupSelectUIView: the room list of the multiplayer group select screen. The list has four room slots inside the
-// view (0x20 bytes each, from 0x34). Each room has a UIObject in fileSelUIObjects (indexed by RoomInfo::uiIndex) that
+// view (0x20 bytes each, from 0x34). Each room has a UIObject of the controller (indexed by RoomInfo::uiIndex) that
 // slides in and out of the screen with the list.
 
 #include "ui/fileselui.h"
@@ -21,7 +21,7 @@ public:
     // One room slot (0x20 bytes). The first six bytes are the id of the room.
     struct RoomInfo {
         u8 id[6];       // 0x00: id of the room, compared with the arguments of addRoomPane
-        u8 uiIndex;     // 0x06: index of the room's UIObject in fileSelUIObjects
+        u8 uiIndex;     // 0x06: index of the room's UIObject of the controller
         u8 paneNo;      // 0x07: text pane of the room (two per room), see getRoomInfoFromTextID
         u8 active;      // 0x08: set when the slot holds a room, cleared by clearRoom
         u8 sortKey;     // 0x09: sort key of the room, largest first in roomSort
@@ -72,10 +72,6 @@ public:
     u8 unk_108[0x110 - 0x108];
 };
 
-// Group select data (bss). groupSelListPanel is the slide object of the room list (a UIObject, its fields from 0x14 on
-// overlap groupSelListPanelFromX, which the move_in stores address directly). fileSelListPanel is the list panel object.
-extern u8 groupSelListPanel[];
-extern u8 groupSelListPanelFromX[0x7d4];
 #include "engine/screen_globals.h"
 #include "ui/link_palette.h"
 

@@ -12,30 +12,16 @@
 // Knife::Sound::Archive, the base class of the sound archives, and the ArchivePlayer functions that set up the players
 // and start sequences.
 
-// Constructor of the Archive base class: sets its vtable.
-void Knife_Sound_Archive_ctor(void *self) {
-    *(void **)self = &_ZTVN5Knife5Sound7ArchiveE[2];
-}
-
 namespace Knife {
 namespace Sound {
 
-// Destructor: nothing to release.
-void *Archive::dtor(void) {
-    return this;
+Archive::Archive() {
 }
 
-// Deleting destructor: frees the object.
-void *Archive::deletingDtor(void) {
-    operator delete(this);
-    return this;
+Archive::~Archive() {
 }
 
 }
-}
-
-// Empty: the destructor of Archive that the MemoryArchive destructors call.
-void Knife_Sound_Archive_dtorBase(void *self) {
 }
 
 // 0x0208bd00: makes the archive at +4 the current one unless it already is

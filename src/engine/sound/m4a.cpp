@@ -5,11 +5,144 @@
 #include "knife/sound/knifesound_player.h"
 #include "sdk/os/os_thread.h"
 #include "engine/sound/m4a_vsync_api.h"
+#include "engine/sound/sound_volume_state.h"
 
-Knife::File::FileTable m4aSoundWork;
+// The m4a sound driver front end (0x0208caf4 to 0x0208da4c): set-up, the per-frame update, starting and stopping songs
+// by number, and the volume, pause and manual helpers.
 
-// The m4a sound driver front end (0x0208cda4 to 0x0208da4c): set-up, the per-frame update, starting and stopping songs
-// by number, and the volume, pause and manual helpers. The unit owns the sound globals at 0x02176238.
+static Knife::Sound::ArchivePlayer archivePlayer;
+static Knife::Sound::Heap soundHeap;
+static Knife::Sound::MemoryArchive soundArchive;
+static Knife::File::FileRecord *fileRecords; // the wave files: two records a wave number, from 0x1ea on
+static Knife::Sound::DataManager dataManager;
+static void *soundHeapMemory;
+static u8 *songBitmap;     // one bit per song number, set while the number is loaded
+static u8 *sequenceBitmap; // one bit per sequence from song 0x190 on
+static Knife::File::SlotInfo waveSlots[16]; // the wave data of the file records
+static Knife::File::Entity *waveFiles[16];  // the files that are being loaded
+static u8 soundFlags;      // bit 0: a pause is pending
+static u8 waveDelay;       // frames until the pending wave id is handled
+static u16 waveId;         // number of the song being started
+SoundReqState soundVolumeState;
+
+// m4aAllocWaveGroup (0x0208caf4, provisional name): for the two slots of a wave group, allocates an entity for each valid
+// record whose slot is empty
+void m4aAllocWaveGroup(u16 group) {
+    u16 i;
+    u16 index;
+    Knife::File::FileRecord *record;
+
+    for (i = 0; i < 2; i++) {
+        index = (u16)(i + group * 2);
+        record = &fileRecords[index];
+        if (record->valid != 0) {
+            if (waveSlots[index].waveData == NULL && waveFiles[index] == NULL) {
+                waveFiles[index] = Knife::File::System::alloc(record->name);
+            }
+        }
+    }
+}
+
+// m4aLoadWaveData (0x0208cb74): the group ID starts at 0x1ea; declared in functions.h
+// The name m4aLoadWaveData is provisional.
+void m4aLoadWaveData(u16 id) {
+    m4aAllocWaveGroup(id - 0x1ea);
+}
+
+// m4aLockWaveData (0x0208cb94): sets the lock flag of the second slot of the pair and copies it to the first
+void m4aLockWaveData(u16 id) {
+    int first;
+    Knife::File::SlotInfo *a;
+    Knife::File::SlotInfo *b;
+
+    first = (id - 0x1ea) * 2;
+    a = &waveSlots[first];
+    b = &waveSlots[first + 1];
+    b->lockFlag = 1;
+    a->lockFlag = b->lockFlag;
+}
+
+// m4aUnlockWaveData (0x0208cbe8): clears the lock flag of the pair, as m4aLockWaveData sets it
+void m4aUnlockWaveData(u16 id) {
+    int first;
+    Knife::File::SlotInfo *a;
+    Knife::File::SlotInfo *b;
+
+    first = (id - 0x1ea) * 2;
+    a = &waveSlots[first];
+    b = &waveSlots[first + 1];
+    b->lockFlag = 0;
+    a->lockFlag = b->lockFlag;
+}
+
+// m4aRegistWaveData (0x0208cc38): stores the wave data in slot 2 * index + which and marks it registered
+void m4aRegistWaveData(s32 index, s32 which, const void *waveData) {
+    Knife::File::SlotInfo *slot;
+
+    slot = &waveSlots[which + index * 2];
+    slot->waveData = (void *)waveData;
+    slot->registered = 1;
+}
+
+// m4aReleaseWaveData (0x0208cc60): frees the wave data of slot 2 * index + which, unless the slot is locked or still
+// registered, and only when its file record is valid
+extern "C" void m4aReleaseWaveData(s32 index, s32 which);
+void m4aReleaseWaveData(s32 index, s32 which) {
+    s32 slot;
+
+    slot = which + index * 2;
+    if (fileRecords[slot].valid == 0) {
+        return;
+    }
+    if (waveSlots[slot].waveData == NULL) {
+        return;
+    }
+    if (waveSlots[slot].lockFlag != 0) {
+        return;
+    }
+    if (waveSlots[slot].registered != 0) {
+        return;
+    }
+    GlobalFree(waveSlots[slot].waveData);
+    waveSlots[slot].waveData = NULL;
+}
+
+// m4aLoadingCheck (0x0208ccc8): polls the two wave files of a sound group. TRUE when the group has nothing to load or
+// both files have been read; then their data is registered as the group's wave data and the loaders are released.
+#pragma opt_propagation off
+BOOL m4aLoadingCheck(s32 group) {
+    s32 first;
+    Knife::File::Entity *none = NULL;
+    Knife::File::Entity **table = waveFiles;
+    s32 index;
+    s32 i;
+    s32 second;
+    index = group - 0x1ea;
+    first = index * 2;
+    if (table[first] == NULL && table[second = first + 1] == NULL) {
+        return TRUE;
+    }
+    if (table[first] != NULL && !Knife_File_Entity_isReadDone(table[first])) {
+        return FALSE;
+    }
+    second = first + 1;
+    if (table[second] != NULL && !Knife_File_Entity_isReadDone(table[second])) {
+        return FALSE;
+    }
+    if (table[first] != NULL) {
+        m4aRegistWaveData(index, 0, (const void *)Knife_File_Entity_getField54(table[first]));
+    }
+    if (table[second] != NULL) {
+        m4aRegistWaveData(index, 1, (const void *)Knife_File_Entity_getField54(table[second]));
+    }
+    i = 0;
+    do {
+        Knife::File::System::release(table[first + i]);
+        table[first + i] = none;
+    } while (++i < 2);
+    return TRUE;
+}
+#pragma opt_propagation reset
 
 // m4aSoundInit (0x0208cda4): clears the sound globals and the wave tables, opens the two data files, sets up the
 // sound heap and the archive, loads the first sound group and starts the wave table.
@@ -23,11 +156,11 @@ void m4aSoundInit(void) {
     u32 count;
     u32 i;
 
-    m4aSoundWork.waveId = 0;
-    m4aSoundWork.delay = 0;
-    m4aSoundWork.flags = 0;
-    MIi_CpuClearFast(0, knifeFileSlotInfos, 0x80);
-    MIi_CpuClearFast(0, knifeFileSlotEntities, 0x40);
+    waveId = 0;
+    waveDelay = 0;
+    soundFlags = 0;
+    MIi_CpuClearFast(0, waveSlots, 0x80);
+    MIi_CpuClearFast(0, waveFiles, 0x40);
 
     entity = Knife::File::System::alloc("\\knife_sound.bin");
     Knife_File_Entity_sync(entity);
@@ -36,9 +169,9 @@ void m4aSoundInit(void) {
         field54 = Knife_File_Entity_getField54(entity);
         field58 = Knife_File_Entity_getField58(entity);
         if (reader.initialize((void *)field54, field58)) {
-            m4aSoundWork.bitmap = (u8 *)reader.getDataBuffer(1);
-            m4aSoundWork.sequenceBitmap = (u8 *)reader.getDataBuffer(2);
-            m4aSoundWork.records = (Knife::File::FileRecord *)reader.getDataBuffer(3);
+            songBitmap = (u8 *)reader.getDataBuffer(1);
+            sequenceBitmap = (u8 *)reader.getDataBuffer(2);
+            fileRecords = (Knife::File::FileRecord *)reader.getDataBuffer(3);
             list = (u16 *)reader.getDataBuffer(0);
             count = (u32)reader.getDataSize(0) >> 1;
             for (i = 0; i < count; i++) {
@@ -46,9 +179,9 @@ void m4aSoundInit(void) {
             }
             reader.finalize();
         } else {
-            m4aSoundWork.bitmap = NULL;
-            m4aSoundWork.sequenceBitmap = NULL;
-            m4aSoundWork.records = NULL;
+            songBitmap = NULL;
+            sequenceBitmap = NULL;
+            fileRecords = NULL;
         }
         Knife::File::System::release(entity);
     }
@@ -57,15 +190,15 @@ void m4aSoundInit(void) {
     Knife_File_Entity_sync(entity2);
     Knife_Sound_System_initialize();
     heapMemory = GlobalAlloc(0x8000);
-    m4aSoundWork.heapMemory = heapMemory;
-    Knife_Sound_Heap_initialize(m4aSoundWork.heap, heapMemory, 0x8000);
+    soundHeapMemory = heapMemory;
+    Knife_Sound_Heap_initialize(&soundHeap, heapMemory, 0x8000);
     field54 = Knife_File_Entity_getField54(entity2);
-    Knife_Sound_MemoryArchive_initialize(knifeSoundMemoryArchive, (void *)field54);
-    knifeSoundSetWordReturnOne(m4aSoundWork.dataManager, knifeSoundMemoryArchive, 0, 0);
-    Knife_Sound_DataManager_loadGroup(m4aSoundWork.dataManager, 0, m4aSoundWork.heap);
-    knifeSoundSetupPlayers(m4aSoundWork.archivePlayer, (void **)m4aSoundWork.heap);
+    Knife_Sound_MemoryArchive_initialize(&soundArchive, (void *)field54);
+    knifeSoundSetWordReturnOne(&dataManager, &soundArchive, 0, 0);
+    Knife_Sound_DataManager_loadGroup(&dataManager, 0, &soundHeap);
+    knifeSoundSetupPlayers(&archivePlayer, &soundHeap.base);
     Knife::File::System::release(entity2);
-    Knife::File::System::allocGroup(0);
+    m4aAllocWaveGroup(0);
 }
 
 // pauseWavePlayer (0x0208cf88): pauses or resumes each playing wave handle and records the flag in the slot table
@@ -76,7 +209,7 @@ void pauseWavePlayer(s32 pause) {
         Knife::Sound::WaveHandle *handle = Knife_Sound_System_getWaveHandle(i);
         if (handle->isValid()) {
             Knife_Sound_Handle_pause(handle, pause);
-            knifeFileSlotInfos[i + (handle->id - 0x1ea) * 2].registered = pause;
+            waveSlots[i + (handle->id - 0x1ea) * 2].registered = pause;
         }
     }
 }
@@ -103,28 +236,28 @@ void m4aSoundMain(void) {
             }
         }
     }
-    if (m4aSoundWork.flags & 1) {
+    if (soundFlags & 1) {
         if (NNS_SndPlayerCountPlayingSeqByPlayerNo(0xb) == 0) {
             pause = 0;
             SndVoicePool_SetPaused(pause, pause);
             pauseWavePlayer(pause);
-            m4aSoundWork.flags &= 0xfe;
+            soundFlags &= 0xfe;
         }
     }
-    delay = m4aSoundWork.delay;
+    delay = waveDelay;
     if (delay == 0) {
         return;
     }
     delay = delay - 1;
-    m4aSoundWork.delay = delay;
+    waveDelay = delay;
     if ((delay & 0xff) != 0) {
         return;
     }
-    if (m4aSoundWork.waveId >= 0x1ea && m4aSoundWork.waveId < 0x1f4) {
+    if (waveId >= 0x1ea && waveId < 0x1f4) {
         pauseWavePlayer(0);
         return;
     }
-    handle = Knife_Sound_System_findHandle(m4aSoundWork.waveId);
+    handle = Knife_Sound_System_findHandle(waveId);
     if (handle == NULL) {
         return;
     }
@@ -152,11 +285,11 @@ void m4aSongNumStart(u16 songNum) {
         } else {
             index = songNum - 1;
             if (songNum == 0xf) {
-                m4aSoundWork.delay = 0x6c;
-                if (m4aSoundWork.waveId >= 0x1ea && m4aSoundWork.waveId < 0x1f4) {
+                waveDelay = 0x6c;
+                if (waveId >= 0x1ea && waveId < 0x1f4) {
                     pauseWavePlayer(1);
                 } else {
-                    handle = Knife_Sound_System_findHandle(m4aSoundWork.waveId);
+                    handle = Knife_Sound_System_findHandle(waveId);
                     if (handle != NULL) {
                         Knife_Sound_Handle_pause(handle, 1);
                     }
@@ -164,8 +297,8 @@ void m4aSongNumStart(u16 songNum) {
             }
         }
     }
-    if (m4aSoundWork.bitmap != NULL) {
-        u8 mapByte = m4aSoundWork.bitmap[index / 8];
+    if (songBitmap != NULL) {
+        u8 mapByte = songBitmap[index / 8];
         if (mapByte & (u8)(1 << (index % 8))) {
             handle = Knife_Sound_System_findHandle(songNum);
             if (handle != NULL) {
@@ -173,7 +306,7 @@ void m4aSongNumStart(u16 songNum) {
             }
         }
     }
-    handle = Knife_Sound_ArchivePlayer_startSequenceArchive(m4aSoundWork.archivePlayer, -1, -1, flag, 0, index);
+    handle = Knife_Sound_ArchivePlayer_startSequenceArchive(&archivePlayer, -1, -1, flag, 0, index);
     if (handle == NULL) {
         return;
     }
@@ -191,15 +324,15 @@ void m4aSongNumLoadAndStart(u32 songNum) {
         s32 index = songNum - 0x190;
         u8 loaded = 0;
 
-        if (m4aSoundWork.sequenceBitmap != NULL && m4aSoundWork.waveId < 0x1ea) {
-            u8 byte = m4aSoundWork.sequenceBitmap[index / 8];
+        if (sequenceBitmap != NULL && waveId < 0x1ea) {
+            u8 byte = sequenceBitmap[index / 8];
             u8 mask = 1 << (index % 8);
             if (byte & mask) {
                 loaded = 1;
             }
         }
-        Knife_Sound_DataManager_loadSequence(m4aSoundWork.dataManager, index, m4aSoundWork.heap);
-        handle = Knife_Sound_ArchivePlayer_startSequence(m4aSoundWork.archivePlayer, 0, index);
+        Knife_Sound_DataManager_loadSequence(&dataManager, index, &soundHeap);
+        handle = Knife_Sound_ArchivePlayer_startSequence(&archivePlayer, 0, index);
         if (handle == NULL) {
             return;
         }
@@ -209,34 +342,34 @@ void m4aSongNumLoadAndStart(u32 songNum) {
         ((KnifeSoundSequenceHandle *)handle)->id = songNum;
         if (loaded) {
             SndVoicePool_SetPaused(0, 1);
-            m4aSoundWork.flags |= 1;
+            soundFlags |= 1;
         }
         if (Knife_Sound_SequenceHandle_getPlayerNumber(handle) == 0) {
-            m4aSoundWork.waveId = songNum;
+            waveId = songNum;
         }
     } else {
         u16 group = songNum - 0x1ea;
 
-        Knife::File::System::allocGroup(group);
+        m4aAllocWaveGroup(group);
         while (!m4aLoadingCheck(songNum)) {
             OS_YieldThread();
         }
-        if (m4aSoundWork.records[group * 2].stereo == 0) {
+        if (fileRecords[group * 2].stereo == 0) {
             Knife::Sound::WaveHandle *handle = Knife_Sound_System_getWaveHandle(0);
             handle->finalize();
             Knife_Sound_Handle_reset(handle);
             u16 index = group * 2;
 
-            BOOL started = handle->play((NNSSndWaveFormat)m4aSoundWork.records[index].format,
-                                        knifeFileSlotInfos[index].waveData, 1, m4aSoundWork.records[index].loopStart,
-                                        m4aSoundWork.records[index].loopEnd, m4aSoundWork.records[index].loopCount,
-                                        m4aSoundWork.records[index].volume, m4aSoundWork.records[index].pitch, 0x40);
+            BOOL started = handle->play((NNSSndWaveFormat)fileRecords[index].format,
+                                        waveSlots[index].waveData, 1, fileRecords[index].loopStart,
+                                        fileRecords[index].loopEnd, fileRecords[index].loopCount,
+                                        fileRecords[index].volume, fileRecords[index].pitch, 0x40);
             if (!started) {
                 return;
             }
             handle->id = songNum;
-            m4aSoundWork.waveId = songNum;
-            knifeFileSlotInfos[index].registered = 0;
+            waveId = songNum;
+            waveSlots[index].registered = 0;
         } else {
             BOOL started[2];
 
@@ -245,16 +378,16 @@ void m4aSongNumLoadAndStart(u32 songNum) {
                 handle->finalize();
                 Knife_Sound_Handle_reset(handle);
                 u16 index = i + group * 2;
-                Knife::File::FileRecord *record = &m4aSoundWork.records[index];
+                Knife::File::FileRecord *record = &fileRecords[index];
 
-                started[i] = handle->play((NNSSndWaveFormat)record->format, knifeFileSlotInfos[index].waveData, 1,
+                started[i] = handle->play((NNSSndWaveFormat)record->format, waveSlots[index].waveData, 1,
                                           record->loopStart, record->loopEnd, record->loopCount, record->volume,
                                           record->pitch, i * 127);
                 handle->id = songNum;
-                knifeFileSlotInfos[index].registered = 0;
+                waveSlots[index].registered = 0;
             }
             if (started[0] && started[1]) {
-                m4aSoundWork.waveId = songNum;
+                waveId = songNum;
             }
         }
     }
@@ -270,7 +403,7 @@ void m4aSongNumStop(u16 songNum) {
         for (i = 0; i < 2; i++) {
             Knife_Sound_Handle_stop(Knife_Sound_System_getWaveHandle(i), 0, 0);
         }
-        m4aSoundWork.waveId = 0;
+        waveId = 0;
         return;
     }
     handle = Knife_Sound_System_findHandle(songNum);
@@ -278,7 +411,7 @@ void m4aSongNumStop(u16 songNum) {
         return;
     }
     if (Knife_Sound_SequenceHandle_getPlayerNumber(handle) == 0) {
-        m4aSoundWork.waveId = 0;
+        waveId = 0;
     }
     Knife_Sound_Handle_stop(handle, 0, 0);
 }
@@ -286,7 +419,7 @@ void m4aSongNumStop(u16 songNum) {
 // m4aMPlayAllStop (0x0208d5b4): stops every sound and clears the pending wave id
 void m4aMPlayAllStop(void) {
     Knife_Sound_System_fwd_08c630();
-    m4aSoundWork.waveId = 0;
+    waveId = 0;
 }
 
 // SoundNop_0208d5d0 (0x0208d5d0): does nothing
@@ -360,7 +493,7 @@ void m4aSongNumContinue(u16 songNum, u32 arg) {
             slot = i + waveIndex * 2;
             wave = Knife_Sound_System_getWaveHandle(i);
             if (songNum == wave->id) {
-                Knife_Sound_Handle_volume(wave, m4aSoundWork.records[slot].volume, level);
+                Knife_Sound_Handle_volume(wave, fileRecords[slot].volume, level);
                 Knife_Sound_Handle_pause(wave, 0);
                 notPlaying = 0;
             }
@@ -460,13 +593,13 @@ u32 m4aSongNumIsPlaying(u16 songNum) {
 
 // m4aMusicGetVolume (0x0208d92c): the volume of the current wave song (tail call of MPlayGetVolume)
 u16 m4aMusicGetVolume(void) {
-    return MPlayGetVolume(m4aSoundWork.waveId);
+    return MPlayGetVolume(waveId);
 }
 
 // m4aMusicSetVolume (0x0208d944): sets the parameter of the current wave song (tail call of m4aSongNumSetParam)
 extern "C" void m4aMusicSetVolume(u16 a, u16 b);
 void m4aMusicSetVolume(u16 a, u16 b) {
-    m4aSongNumSetParam(m4aSoundWork.waveId, a, b);
+    m4aSongNumSetParam(waveId, a, b);
 }
 
 // m4aEnterManual (0x0208d968): stops the music, updates the sound system and sets the master volume and both wave

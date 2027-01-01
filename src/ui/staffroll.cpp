@@ -1,7 +1,6 @@
 #include "engine/functions.h"
 #include "global.h"
 #include "types.h"
-#include "knife/message/textrender_lifecycle.h"
 #include "knife/message/staffroll.h"
 #include "knife/message/rendertarget.h"
 #include "knife/message/text_tokenizer.h"
@@ -22,16 +21,19 @@
 // Palette pairs of the text row targets
 static Knife::Message::PaletteSetting staffRoll_paletteSetting = {{{8, 9}, {10, 11}, {12, 13}, {14, 15}}};
 
-// State of the screen (.bss 0x02180da8-0x02180dc4). The declaration order is the one that makes mwccarm lay .bss out as
-// the ROM has it (offsets in the comments).
-s32 sStaffRollReady;      // 0x14
-u32 sStaffRollTokenIndex; // 0x10
-s32 sStaffRollPending;    // 0x0c: a text page is waiting to be drawn
-s32 sStaffRollPool;       // 0x08: tokenizer pool to restore
-s8 sStaffRollFadeStep;    // 0x01: added to the level every frame, 0 when the fade is over
-s32 sStaffRollPoolSize;   // 0x04: tokenizer pool size to restore
-s8 sStaffRollFade;        // 0x00: fade level, -0x40..0x40
-u32 sStaffRollScroll;     // 0x18
+// State and text objects of the screen. The order of the declarations decides the order in .bss.
+s8 sStaffRollFadeStep;    // added to the level every frame, 0 when the fade is over
+s8 sStaffRollFade;        // fade level, -0x40..0x40
+s32 sStaffRollPool;       // tokenizer pool to restore
+s32 sStaffRollPending;    // a text page is waiting to be drawn
+s32 sStaffRollPoolSize;   // tokenizer pool size to restore
+static Knife::Message::RenderTarget staffRollRenderTargets[16];
+static Knife::Message::TextRenderer staffRollTextRenderer;
+static Knife::Message::TextTokenizer staffRollTextTokenizer; // not used: the tokenizer of the app reads the text
+s32 sStaffRollReady;
+u32 sStaffRollTokenIndex;
+u32 sStaffRollScroll;
+static u16 staffRollPaletteRows[16 * 8]; // 16 palette rows of 8 colors
 
 // subTask_staffroll_init (0x020adcfc): sets up the staff roll screen. Sub screen graphics mode, VRAM banks and BG
 // priorities, cleared BG0/BG1 maps, sixteen text row targets rendered empty, the tokenizer pool of the app, the
@@ -239,9 +241,4 @@ void subTask_staffroll_start_finale(void) {
 // subTask_staffroll_isReady (0x020ae2e4): returns the ready flag of the staff roll
 s32 subTask_staffroll_isReady(void) {
     return sStaffRollReady;
-}
-
-// subTask_staffroll_destroyRenderTargets (0x020ae2f4): registers the object of this screen with the task helper
-void subTask_staffroll_destroyRenderTargets(void) {
-    __cxa_vec_cleanup(staffRollRenderTargets, 0x10, sizeof(Knife::Message::RenderTarget), (void *)_ZN5Knife7Message12RenderTargetD1Ev);
 }

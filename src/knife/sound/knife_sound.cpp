@@ -5,27 +5,22 @@
 #include "knife/sound/knife_sound.h"
 #include "engine/sound/sndslot.h"
 #include "engine/sound/sndsys_api.h"
-#include "sdk/runtime/cxx_exception.h"
 #include "engine/sound/sndvoice.h"
 
 // Knife::Sound: the factory of the 16 sequence handles, the sound heap, the memory archive, the sequence handle class
 // and the System functions that update, pause and hand out handles.
 
-extern "C" KnifeSoundSequenceHandle *Knife_Sound_SequenceHandle_ctor(KnifeSoundSequenceHandle *self);
-extern "C" KnifeSoundHandleFactory *Knife_Sound_HandleFactory_HandleFactory(KnifeSoundHandleFactory *self);
-// Constructor: constructs the 16 sequence handles and marks them all free. Returns self.
-KnifeSoundHandleFactory *Knife_Sound_HandleFactory_HandleFactory(KnifeSoundHandleFactory *self) {
-    __cxa_vec_ctor(self, 16, sizeof(KnifeSoundSequenceHandle), (void *)Knife_Sound_SequenceHandle_ctor,
-                  (void *)_ZN5Knife5Sound14SequenceHandle4dtorEv);
-    self->usedFlags = 0;
-    return self;
+namespace Knife {
+namespace Sound {
+
+HandleFactory::HandleFactory() {
+    usedFlags = 0;
 }
 
-extern "C" KnifeSoundHandleFactory *Knife_Sound_HandleFactory_dtor_HandleFactory(KnifeSoundHandleFactory *self);
-// Destructor: destroys the 16 sequence handles. Returns self.
-KnifeSoundHandleFactory *Knife_Sound_HandleFactory_dtor_HandleFactory(KnifeSoundHandleFactory *self) {
-    __cxa_vec_cleanup(self, 16, sizeof(KnifeSoundSequenceHandle), (void *)_ZN5Knife5Sound14SequenceHandle4dtorEv);
-    return self;
+HandleFactory::~HandleFactory() {
+}
+
+}
 }
 
 // Per frame: frees the handles whose sequence has ended and advances the fades of the others.
@@ -94,13 +89,17 @@ void Knife_Sound_HandleFactory_pause(KnifeSoundHandleFactory *self, s32 pause) {
     }
 }
 
-// Constructor of a static object of the sound code: clears its first word. (Provisional name.)
-void Knife_Sound_StaticObject_clear(u32 *self) {
-    *self = 0;
+namespace Knife {
+namespace Sound {
+
+Heap::Heap() {
+    base = NULL;
 }
 
-// Empty destructor of that static object. (Provisional name.)
-void Knife_Sound_StaticObject_dtor(void *self) {
+Heap::~Heap() {
+}
+
+}
 }
 
 extern "C" bool Knife_Sound_Heap_initialize(KnifeSoundHeap *self, void *memory, u32 size);
@@ -110,28 +109,13 @@ bool Knife_Sound_Heap_initialize(KnifeSoundHeap *self, void *memory, u32 size) {
     return self->base != NULL;
 }
 
-extern "C" KnifeSoundMemoryArchive *Knife_Sound_MemoryArchive_ctor(KnifeSoundMemoryArchive *self);
-// Constructor of MemoryArchive: runs the Archive constructor and sets the vtable. (Provisional name.)
-KnifeSoundMemoryArchive *Knife_Sound_MemoryArchive_ctor(KnifeSoundMemoryArchive *self) {
-    Knife_Sound_Archive_ctor(self);
-    *(void **)self = &_ZTVN5Knife5Sound13MemoryArchiveE[2];
-    return self;
-}
-
 namespace Knife {
 namespace Sound {
 
-// Destructor of MemoryArchive. Returns this.
-void *MemoryArchive::dtor(void) {
-    Knife_Sound_Archive_dtorBase(this);
-    return this;
+MemoryArchive::MemoryArchive() {
 }
 
-// Deleting destructor of MemoryArchive: as the destructor, then frees the object.
-void *MemoryArchive::deletingDtor(void) {
-    Knife_Sound_Archive_dtorBase(this);
-    operator delete(this);
-    return this;
+MemoryArchive::~MemoryArchive() {
 }
 
 }
@@ -144,27 +128,13 @@ bool Knife_Sound_MemoryArchive_initialize(KnifeSoundMemoryArchive *self, void *d
     return TRUE;
 }
 
-// Constructor of SequenceHandle: runs the Handle constructor and sets the vtable. (Provisional name.)
-KnifeSoundSequenceHandle *Knife_Sound_SequenceHandle_ctor(KnifeSoundSequenceHandle *self) {
-    Knife_Sound_Handle_Handle(self);
-    *(void **)self = &_ZTVN5Knife5Sound14SequenceHandleE[2];
-    return self;
-}
-
 namespace Knife {
 namespace Sound {
 
-// Destructor of SequenceHandle. Returns this.
-void *SequenceHandle::dtor(void) {
-    Knife_Sound_Handle_dtorBase(this);
-    return this;
+SequenceHandle::SequenceHandle() {
 }
 
-// Deleting destructor of SequenceHandle: as the destructor, then frees the object.
-void *SequenceHandle::deletingDtor(void) {
-    Knife_Sound_Handle_dtorBase(this);
-    operator delete(this);
-    return this;
+SequenceHandle::~SequenceHandle() {
 }
 
 // Returns nonzero while a sequence player is attached to the handle.
@@ -227,6 +197,11 @@ void SequenceHandle::setPause(s32 pause) {
 
 }
 }
+
+// The handles of the sound system and the state of the 16 channels
+static KnifeSoundHandleFactory knifeSoundHandleFactory;
+static u8 knifeSoundChannelInfoTable[16 * 0xc];
+static KnifeSoundWaveHandle knifeSoundWaveHandleTable[2];
 
 extern "C" void Knife_Sound_System_initialize(void);
 // Initialises the sound system and gives the two wave handles their sound player kinds, 0 and 1.
@@ -300,9 +275,4 @@ extern "C" KnifeSoundWaveHandle *Knife_Sound_System_getWaveHandle(s32 index);
 // Returns wave handle index (0 or 1). (Provisional name.)
 KnifeSoundWaveHandle *Knife_Sound_System_getWaveHandle(s32 index) {
     return &knifeSoundWaveHandleTable[index];
-}
-
-// Destroys the two wave handles; registered as their static destructor. (Provisional name.)
-void Knife_Sound_System_destroyWaveHandles(void) {
-    __cxa_vec_cleanup(knifeSoundWaveHandleTable, 2, sizeof(KnifeSoundWaveHandle), (void *)_ZN5Knife5Sound10WaveHandle4dtorEv);
 }

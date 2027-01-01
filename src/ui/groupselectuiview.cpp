@@ -41,24 +41,24 @@ void groupSelectUIView::vfunc0(void) {
 
 // Slides the top panel and the list panel from their hidden positions into place.
 void groupSelectUIView::move_in(void) {
-    CTRL->uiObjects[34].durationFP = 0;
-    CTRL->uiObjects[34].pos.x = sTopPanelPos[0] << 12;
-    CTRL->uiObjects[34].pos.y = (sTopPanelPos[1] + sTopPanelHiddenY) << 12;
-    CTRL->uiObjects[23].durationFP = 0;
-    CTRL->uiObjects[23].pos.x = sListPanelPos[0] << 12;
-    CTRL->uiObjects[23].pos.y = (sListPanelPos[1] + sListPanelHiddenY) << 12;
-    UIObject_movePos((UIObject *)groupSelListPanel, sTopPanelPos[0] << 12, sTopPanelPos[1] << 12, sPanelMoveFrames,
+    CTRL->uiObjects[FILESEL_OBJ_GROUP_TOP_PANEL].durationFP = 0;
+    CTRL->uiObjects[FILESEL_OBJ_GROUP_TOP_PANEL].pos.x = sTopPanelPos[0] << 12;
+    CTRL->uiObjects[FILESEL_OBJ_GROUP_TOP_PANEL].pos.y = (sTopPanelPos[1] + sTopPanelHiddenY) << 12;
+    CTRL->uiObjects[FILESEL_OBJ_LIST_PANEL].durationFP = 0;
+    CTRL->uiObjects[FILESEL_OBJ_LIST_PANEL].pos.x = sListPanelPos[0] << 12;
+    CTRL->uiObjects[FILESEL_OBJ_LIST_PANEL].pos.y = (sListPanelPos[1] + sListPanelHiddenY) << 12;
+    UIObject_movePos(&fileSelCtrl.uiObjects[FILESEL_OBJ_GROUP_TOP_PANEL], sTopPanelPos[0] << 12, sTopPanelPos[1] << 12, sPanelMoveFrames,
                      ANIMATION_CURVE_EASE_OUT);
-    UIObject_movePos(&fileSelListPanel, sListPanelPos[0] << 12, sListPanelPos[1] << 12, sPanelMoveFrames,
+    UIObject_movePos(&fileSelCtrl.uiObjects[FILESEL_OBJ_LIST_PANEL], sListPanelPos[0] << 12, sListPanelPos[1] << 12, sPanelMoveFrames,
                      ANIMATION_CURVE_EASE_OUT);
 }
 
 // Slides both panels out and the rooms off to the left.
 void groupSelectUIView::move_out(void) {
     s32 duration = sPanelLeaveFrames;
-    UIObject_movePos((UIObject *)groupSelListPanel, sTopPanelPos[0] << 12, (sTopPanelPos[1] + sTopPanelHiddenY) << 12, duration,
+    UIObject_movePos(&fileSelCtrl.uiObjects[FILESEL_OBJ_GROUP_TOP_PANEL], sTopPanelPos[0] << 12, (sTopPanelPos[1] + sTopPanelHiddenY) << 12, duration,
                      ANIMATION_CURVE_EASE_IN);
-    UIObject_movePos(&fileSelListPanel, sListPanelPos[0] << 12, (sListPanelPos[1] + sListPanelHiddenY) << 12, duration,
+    UIObject_movePos(&fileSelCtrl.uiObjects[FILESEL_OBJ_LIST_PANEL], sListPanelPos[0] << 12, (sListPanelPos[1] + sListPanelHiddenY) << 12, duration,
                      ANIMATION_CURVE_EASE_IN);
     moveOutRoom();
     moveFrames = sViewLeaveFrames;
@@ -67,9 +67,9 @@ void groupSelectUIView::move_out(void) {
 // Slides both panels out and the rooms off to the right.
 void groupSelectUIView::move_return(void) {
     s32 duration = sPanelLeaveFrames;
-    UIObject_movePos((UIObject *)groupSelListPanel, sTopPanelPos[0] << 12, (sTopPanelPos[1] + sTopPanelHiddenY) << 12, duration,
+    UIObject_movePos(&fileSelCtrl.uiObjects[FILESEL_OBJ_GROUP_TOP_PANEL], sTopPanelPos[0] << 12, (sTopPanelPos[1] + sTopPanelHiddenY) << 12, duration,
                      ANIMATION_CURVE_EASE_IN);
-    UIObject_movePos(&fileSelListPanel, sListPanelPos[0] << 12, (sListPanelPos[1] + sListPanelHiddenY) << 12, duration,
+    UIObject_movePos(&fileSelCtrl.uiObjects[FILESEL_OBJ_LIST_PANEL], sListPanelPos[0] << 12, (sListPanelPos[1] + sListPanelHiddenY) << 12, duration,
                      ANIMATION_CURVE_EASE_IN);
     moveReturnRoom();
     moveFrames = sViewLeaveFrames;
@@ -81,7 +81,7 @@ void groupSelectUIView::moveOutRoom(void) {
     UIObject *obj;
 
     for (i = 0; i < roomCount; i++) {
-        obj = &fileSelUIObjects[rooms[i]->uiIndex];
+        obj = fileSelCtrl.getObject(rooms[i]->uiIndex);
         UIObject_movePos(obj, -0x80000, obj->pos.y & -0x1000, sViewLeaveFrames, ANIMATION_CURVE_EASE_IN);
         writeOamBuffer(rooms[i], i);
     }
@@ -93,7 +93,7 @@ void groupSelectUIView::moveReturnRoom(void) {
     UIObject *obj;
 
     for (i = 0; i < roomCount; i++) {
-        obj = &fileSelUIObjects[rooms[i]->uiIndex];
+        obj = fileSelCtrl.getObject(rooms[i]->uiIndex);
         UIObject_movePos(obj, 0x180000, obj->pos.y & -0x1000, sViewLeaveFrames, ANIMATION_CURVE_EASE_IN);
         writeOamBuffer(rooms[i], i);
     }
@@ -139,7 +139,7 @@ void groupSelectUIView::vfunc1(void) {
         state = 1;
         break;
     case 1:
-        if (UIObject_getDurationRatio((UIObject *)groupSelListPanel) == 0x1000) {
+        if (UIObject_getDurationRatio(&fileSelCtrl.uiObjects[FILESEL_OBJ_GROUP_TOP_PANEL]) == 0x1000) {
             if (groupSelect_startScanWait(this) != 0) {
                 state = 2;
             } else if (keysPressed == 2 && wirelessState == 2) {
@@ -173,9 +173,9 @@ void groupSelectUIView::vfunc1(void) {
                 if (oldSelection != selectedRoom) {
                     SoundReq(0x3d);
                 }
-                CTRL->uiObjects[3].durationFP = 0;
-                CTRL->uiObjects[3].pos.x = groupSelCursorPos[selectedRoom].x << 12;
-                CTRL->uiObjects[3].pos.y = groupSelCursorPos[selectedRoom].y << 12;
+                CTRL->uiObjects[FILESEL_OBJ_CURSOR].durationFP = 0;
+                CTRL->uiObjects[FILESEL_OBJ_CURSOR].pos.x = groupSelCursorPos[selectedRoom].x << 12;
+                CTRL->uiObjects[FILESEL_OBJ_CURSOR].pos.y = groupSelCursorPos[selectedRoom].y << 12;
                 fileSelUIViewCtrl_addOamEntry_0ad964(CTRL, 3);
             }
         } else if (wirelessState != 4) {
@@ -277,9 +277,9 @@ void groupSelectUIView::vfunc1(void) {
         if (waitFrames > 0x3c) {
             posX = uiWaitDialog_position[0] << 12;
             posY = uiWaitDialog_position[1] << 12;
-            CTRL->uiObjects[0x35].durationFP = 0;
-            CTRL->uiObjects[0x35].pos.x = posX;
-            CTRL->uiObjects[0x35].pos.y = posY;
+            CTRL->uiObjects[FILESEL_OBJ_WAIT_DIALOG].durationFP = 0;
+            CTRL->uiObjects[FILESEL_OBJ_WAIT_DIALOG].pos.x = posX;
+            CTRL->uiObjects[FILESEL_OBJ_WAIT_DIALOG].pos.y = posY;
             fileSelUIViewCtrl_addOamEntry_0ad964(CTRL, 0x35);
             if (keysPressed == 1) {
                 subtask_dialogDelete();
@@ -321,13 +321,13 @@ void groupSelectUIView::vfunc1(void) {
         if (selectedRoom == j) {
             fileSelUIViewCtrl_addOamEntry_0ad964(CTRL, rooms[j]->uiIndex);
         } else {
-            obj = &fileSelUIObjects[rooms[j]->uiIndex];
-            next = &fileSelUIObjects[(u8)(rooms[j]->uiIndex + 1)];
+            obj = fileSelCtrl.getObject(rooms[j]->uiIndex);
+            next = fileSelCtrl.getObject((u8)(rooms[j]->uiIndex + 1));
             posX = uiObjectPixelX(obj);
             posY = uiObjectPixelY(obj);
             next->durationFP = 0;
-            uiObjectSetPixelX(&fileSelUIObjects[(u8)(rooms[j]->uiIndex + 1)], posX);
-            uiObjectSetPixelY(&fileSelUIObjects[(u8)(rooms[j]->uiIndex + 1)], posY);
+            uiObjectSetPixelX(fileSelCtrl.getObject((u8)(rooms[j]->uiIndex + 1)), posX);
+            uiObjectSetPixelY(fileSelCtrl.getObject((u8)(rooms[j]->uiIndex + 1)), posY);
             fileSelUIViewCtrl_addOamEntry_0ad964(CTRL, (u8)(rooms[j]->uiIndex + 1));
         }
     }
@@ -413,7 +413,7 @@ void groupSelectUIView::addRoomPane(const u8 *id, const u16 *name, u32 nameBytes
 
 // The object that shows a room
 static inline UIObject *RoomInfo_getObject(const groupSelectUIView::RoomInfo *room) {
-    return &fileSelUIObjects[room->uiIndex];
+    return fileSelCtrl.getObject(room->uiIndex);
 }
 
 // Puts the object at a position (20.12 fixed point)
@@ -457,11 +457,11 @@ void groupSelectUIView::writeOamBuffer(RoomInfo *room, s32 index) {
     UIObject *obj;
 
     target = (Knife::Message::RenderTarget *)Knife_Message_GetRenderTarget(room->paneNo);
-    obj = &fileSelUIObjects[room->uiIndex];
+    obj = fileSelCtrl.getObject(room->uiIndex);
     NNS_G2dArrangeOBJ2DRect(target->oamBase + target->firstOamIndex, target->widthCells, target->heightCells,
                   groupSelRoomNamePos.x + (obj->pos.x >> 12), groupSelRoomNamePos.y + (obj->pos.y >> 12), 0, target->charOffset);
     target = (Knife::Message::RenderTarget *)Knife_Message_GetRenderTarget(room->paneNo + 1);
-    obj = &fileSelUIObjects[room->uiIndex];
+    obj = fileSelCtrl.getObject(room->uiIndex);
     NNS_G2dArrangeOBJ2DRect(target->oamBase + target->firstOamIndex, target->widthCells, target->heightCells,
                   groupSelRoomCountPos.x + (obj->pos.x >> 12), groupSelRoomCountPos.y + (obj->pos.y >> 12), 0, target->charOffset);
 }
@@ -488,9 +488,9 @@ void groupSelectUIView::removeRoomPane(RoomInfo *room) {
     for (i = found; i < roomCount - 1; i++) {
         moved = rooms[i + 1];
         rooms[i] = moved;
-        fileSelUIObjects[moved->uiIndex].durationFP = 0;
-        fileSelUIObjects[moved->uiIndex].pos.x = 0x80000;
-        fileSelUIObjects[moved->uiIndex].pos.y = (i * 0x28 + 0x30) << 12;
+        fileSelCtrl.getObject(moved->uiIndex)->durationFP = 0;
+        fileSelCtrl.getObject(moved->uiIndex)->pos.x = 0x80000;
+        fileSelCtrl.getObject(moved->uiIndex)->pos.y = (i * 0x28 + 0x30) << 12;
         writeOamBuffer(moved, i);
     }
     roomCount--;
@@ -527,9 +527,9 @@ void groupSelectUIView::roomSort(void) {
     }
     for (row = 0; row < getNumOfRoom(); row++) {
         room = rooms[row];
-        fileSelUIObjects[room->uiIndex].durationFP = 0;
-        fileSelUIObjects[room->uiIndex].pos.x = 0x80000;
-        fileSelUIObjects[room->uiIndex].pos.y = (row * 0x28 + 0x30) << 12;
+        fileSelCtrl.getObject(room->uiIndex)->durationFP = 0;
+        fileSelCtrl.getObject(room->uiIndex)->pos.x = 0x80000;
+        fileSelCtrl.getObject(room->uiIndex)->pos.y = (row * 0x28 + 0x30) << 12;
         writeOamBuffer(room, row);
     }
 }

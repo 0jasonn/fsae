@@ -165,7 +165,7 @@ void fileSelUIView_setupTextRender(fileSelUIView *self) {
     width = knife_GetFontStrWidth_04c2e0(0x84f, 0, &KnifeApp_getInstance()->screenTokenizer);
     half = (0x100 - width) / 2;
     column = half / 8;
-    cellBufferRef = &fileSelBuffers.cells;
+    cellBufferRef = &fileSelCtrl.bgCharBuffer;
     for (i = 0; i < 3; i++) {
         target = &viewTextTargets[i];
         if (fsFileCheck(i)) {
@@ -213,8 +213,8 @@ void fileSelUIView_resetFileTagPos(fileSelUIView *self, s32 x, s32 y) {
     u32 i;
 
     for (i = 0; i < 3; i++) {
-        SetPosNow(&fileSelUIObjects[rows.id[i][0]], (x + fileSelRowPos[i].x) << 12, (y + fileSelRowPos[i].y) << 12);
-        SetPosNow(&fileSelUIObjects[rows.id[i][1]], (x + fileSelRowPos[i].x) << 12, (y + fileSelRowPos[i].y) << 12);
+        SetPosNow(fileSelCtrl.getObject(rows.id[i][0]), (x + fileSelRowPos[i].x) << 12, (y + fileSelRowPos[i].y) << 12);
+        SetPosNow(fileSelCtrl.getObject(rows.id[i][1]), (x + fileSelRowPos[i].x) << 12, (y + fileSelRowPos[i].y) << 12);
     }
 }
 
@@ -247,21 +247,21 @@ void fileSelUIView_move(void *self, s32 mode) {
 
     switch (mode) {
     case 0:
-        CTRL->uiObjects[4].visible = 1;
-        CTRL->uiObjects[23].visible = 1;
+        CTRL->uiObjects[FILESEL_OBJ_TOP_PANEL].visible = 1;
+        CTRL->uiObjects[FILESEL_OBJ_LIST_PANEL].visible = 1;
         UIObject_setPos(&CTRL->uiObjects[54], fileSelTitlePos.x, fileSelTitlePos.y);
-        UIObject_setPos(&CTRL->uiObjects[55], fileSelTitlePos.x - 0x100, fileSelTitlePos.y);
-        UIObject_setPos(&CTRL->uiObjects[56], fileSelTitlePos.x - 0x100, fileSelTitlePos.y);
-        UIObject_setPos(&CTRL->uiObjects[4], sTopPanelPos[0], sTopPanelPos[1] + sTopPanelHiddenY);
-        UIObject_setPos(&CTRL->uiObjects[23], sListPanelPos[0], sListPanelPos[1] + sListPanelHiddenY);
-        UIObject_movePos(&fileSelTitleObjectA, fileSelTitlePos.x << 12, fileSelTitlePos.y << 12, sViewMoveFrames,
+        UIObject_setPos(&CTRL->uiObjects[FILESEL_OBJ_TITLE_A], fileSelTitlePos.x - 0x100, fileSelTitlePos.y);
+        UIObject_setPos(&CTRL->uiObjects[FILESEL_OBJ_TITLE_B], fileSelTitlePos.x - 0x100, fileSelTitlePos.y);
+        UIObject_setPos(&CTRL->uiObjects[FILESEL_OBJ_TOP_PANEL], sTopPanelPos[0], sTopPanelPos[1] + sTopPanelHiddenY);
+        UIObject_setPos(&CTRL->uiObjects[FILESEL_OBJ_LIST_PANEL], sListPanelPos[0], sListPanelPos[1] + sListPanelHiddenY);
+        UIObject_movePos(&fileSelCtrl.uiObjects[FILESEL_OBJ_TITLE_A], fileSelTitlePos.x << 12, fileSelTitlePos.y << 12, sViewMoveFrames,
                          ANIMATION_CURVE_EASE_OUT);
-        UIObject_movePos(&fileSelTitleObjectB, fileSelTitlePos.x << 12, fileSelTitlePos.y << 12, sViewMoveFrames,
+        UIObject_movePos(&fileSelCtrl.uiObjects[FILESEL_OBJ_TITLE_B], fileSelTitlePos.x << 12, fileSelTitlePos.y << 12, sViewMoveFrames,
                          ANIMATION_CURVE_EASE_OUT);
         for (u32 i = 0; i < 3; i++) {
-            UIObject *labelObj = &fileSelUIObjects[(u8)i];
-            UIObject *rowObj = &fileSelUIObjects[rows.id[i][0]];
-            UIObject *nameObj = &fileSelUIObjects[rows.id[i][1]];
+            UIObject *labelObj = fileSelCtrl.getObject(i);
+            UIObject *rowObj = fileSelCtrl.getObject(rows.id[i][0]);
+            UIObject *nameObj = fileSelCtrl.getObject(rows.id[i][1]);
             labelObj->visible = 1;
             rowObj->visible = 1;
             nameObj->visible = 1;
@@ -286,21 +286,21 @@ void fileSelUIView_move(void *self, s32 mode) {
         slotOffset = fileSelCtrl.selectedSlot * 0x30;
         x = fileSelTitlePos.x;
         UIObject_setPos(&CTRL->uiObjects[54], x, fileSelTitlePos.y);
-        UIObject_setPos(&CTRL->uiObjects[4], sTopPanelPos[0], sTopPanelPos[1] + sTopPanelHiddenY);
-        UIObject_setPos(&CTRL->uiObjects[23], sListPanelPos[0], sListPanelPos[1] + sListPanelHiddenY);
-        UIObject_setPos(&CTRL->uiObjects[55], fileSelTitlePos.x + 0x100, fileSelTitlePos.y + slotOffset);
-        UIObject_setPos(&CTRL->uiObjects[56], fileSelTitlePos.x + 0x100, fileSelTitlePos.y + slotOffset);
+        UIObject_setPos(&CTRL->uiObjects[FILESEL_OBJ_TOP_PANEL], sTopPanelPos[0], sTopPanelPos[1] + sTopPanelHiddenY);
+        UIObject_setPos(&CTRL->uiObjects[FILESEL_OBJ_LIST_PANEL], sListPanelPos[0], sListPanelPos[1] + sListPanelHiddenY);
+        UIObject_setPos(&CTRL->uiObjects[FILESEL_OBJ_TITLE_A], fileSelTitlePos.x + 0x100, fileSelTitlePos.y + slotOffset);
+        UIObject_setPos(&CTRL->uiObjects[FILESEL_OBJ_TITLE_B], fileSelTitlePos.x + 0x100, fileSelTitlePos.y + slotOffset);
         frames = sViewMoveFrames;
-        UIObject_movePos(&fileSelTitleObjectA, fileSelTitlePos.x << 12, (fileSelTitlePos.y + slotOffset) << 12, frames,
+        UIObject_movePos(&fileSelCtrl.uiObjects[FILESEL_OBJ_TITLE_A], fileSelTitlePos.x << 12, (fileSelTitlePos.y + slotOffset) << 12, frames,
                          ANIMATION_CURVE_EASE_OUT);
-        UIObject_movePos(&fileSelTitleObjectB, fileSelTitlePos.x << 12, (fileSelTitlePos.y + slotOffset) << 12, frames,
+        UIObject_movePos(&fileSelCtrl.uiObjects[FILESEL_OBJ_TITLE_B], fileSelTitlePos.x << 12, (fileSelTitlePos.y + slotOffset) << 12, frames,
                          ANIMATION_CURVE_EASE_OUT);
         for (u32 i = 0; i < 3; i++) {
-            UIObject *labelObj = &fileSelUIObjects[(u8)i];
+            UIObject *labelObj = fileSelCtrl.getObject(i);
             UIObject_setPos(labelObj, fileSelLabelPos[i].x - 0x100, fileSelLabelPos[i].y - slotOffset);
-            UIObject *rowObj = &fileSelUIObjects[rows.id[i][0]];
+            UIObject *rowObj = fileSelCtrl.getObject(rows.id[i][0]);
             UIObject_setPos(rowObj, fileSelRowPos[i].x - 0x100, fileSelRowPos[i].y - slotOffset);
-            UIObject *nameObj = &fileSelUIObjects[rows.id[i][1]];
+            UIObject *nameObj = fileSelCtrl.getObject(rows.id[i][1]);
             UIObject_setPos(nameObj, fileSelRowPos[i].x - 0x100, fileSelRowPos[i].y - slotOffset);
             UIObject_movePos(labelObj, fileSelLabelPos[i].x << 12, (fileSelLabelPos[i].y - slotOffset) << 12, frames,
                              ANIMATION_CURVE_EASE_OUT);
@@ -313,36 +313,36 @@ void fileSelUIView_move(void *self, s32 mode) {
     case 2:
         frames = sViewMoveFrames;
         x = (fileSelTitlePos.x + 0x100) << 12;
-        UIObject_movePos(&fileSelTitleObjectA, x, CTRL->uiObjects[55].pos.y, frames, ANIMATION_CURVE_EASE_IN);
-        UIObject_movePos(&fileSelTitleObjectB, x, CTRL->uiObjects[56].pos.y, frames, ANIMATION_CURVE_EASE_IN);
+        UIObject_movePos(&fileSelCtrl.uiObjects[FILESEL_OBJ_TITLE_A], x, CTRL->uiObjects[FILESEL_OBJ_TITLE_A].pos.y, frames, ANIMATION_CURVE_EASE_IN);
+        UIObject_movePos(&fileSelCtrl.uiObjects[FILESEL_OBJ_TITLE_B], x, CTRL->uiObjects[FILESEL_OBJ_TITLE_B].pos.y, frames, ANIMATION_CURVE_EASE_IN);
         for (u32 i = 0; i < 3; i++) {
-            UIObject *labelObj = &fileSelUIObjects[(u8)i];
+            UIObject *labelObj = fileSelCtrl.getObject(i);
             UIObject_movePos(labelObj, (fileSelLabelPos[i].x - 0x100) << 12, labelObj->pos.y, frames,
                              ANIMATION_CURVE_EASE_IN);
-            UIObject *rowObj = &fileSelUIObjects[rows.id[i][0]];
+            UIObject *rowObj = fileSelCtrl.getObject(rows.id[i][0]);
             x = (fileSelRowPos[i].x - 0x100) << 12;
             UIObject_movePos(rowObj, x, rowObj->pos.y, frames, ANIMATION_CURVE_EASE_IN);
-            UIObject *const nameObj = &fileSelUIObjects[rows.id[i][1]];
+            UIObject *const nameObj = fileSelCtrl.getObject(rows.id[i][1]);
             UIObject_movePos(nameObj, x, nameObj->pos.y, frames, ANIMATION_CURVE_EASE_IN);
         }
         break;
     case 3:
         frames = sViewMoveFrames;
         x = (fileSelTitlePos.x - 0x100) << 12;
-        UIObject_movePos(&fileSelTitleObjectA, x, CTRL->uiObjects[55].pos.y, frames, ANIMATION_CURVE_EASE_IN);
-        UIObject_movePos(&fileSelTitleObjectB, x, CTRL->uiObjects[56].pos.y, frames, ANIMATION_CURVE_EASE_IN);
-        UIObject_movePos(&fileSelTopPanel, sTopPanelPos[0] << 12, (sTopPanelPos[1] + sTopPanelHiddenY) << 12,
+        UIObject_movePos(&fileSelCtrl.uiObjects[FILESEL_OBJ_TITLE_A], x, CTRL->uiObjects[FILESEL_OBJ_TITLE_A].pos.y, frames, ANIMATION_CURVE_EASE_IN);
+        UIObject_movePos(&fileSelCtrl.uiObjects[FILESEL_OBJ_TITLE_B], x, CTRL->uiObjects[FILESEL_OBJ_TITLE_B].pos.y, frames, ANIMATION_CURVE_EASE_IN);
+        UIObject_movePos(&fileSelCtrl.uiObjects[FILESEL_OBJ_TOP_PANEL], sTopPanelPos[0] << 12, (sTopPanelPos[1] + sTopPanelHiddenY) << 12,
                          sPanelLeaveFrames, ANIMATION_CURVE_EASE_IN);
-        UIObject_movePos(&fileSelListPanel, sListPanelPos[0] << 12, (sListPanelPos[1] + sListPanelHiddenY) << 12,
+        UIObject_movePos(&fileSelCtrl.uiObjects[FILESEL_OBJ_LIST_PANEL], sListPanelPos[0] << 12, (sListPanelPos[1] + sListPanelHiddenY) << 12,
                          sPanelLeaveFrames, ANIMATION_CURVE_EASE_IN);
         for (u32 i = 0; i < 3; i++) {
-            UIObject *labelObj = &fileSelUIObjects[(u8)i];
+            UIObject *labelObj = fileSelCtrl.getObject(i);
             UIObject_movePos(labelObj, (fileSelLabelPos[i].x + 0x100) << 12, labelObj->pos.y, frames,
                              ANIMATION_CURVE_EASE_IN);
-            UIObject *rowObj = &fileSelUIObjects[rows.id[i][0]];
+            UIObject *rowObj = fileSelCtrl.getObject(rows.id[i][0]);
             x = (fileSelRowPos[i].x + 0x100) << 12;
             UIObject_movePos(rowObj, x, rowObj->pos.y, frames, ANIMATION_CURVE_EASE_IN);
-            UIObject *nameObj = &fileSelUIObjects[rows.id[i][1]];
+            UIObject *nameObj = fileSelCtrl.getObject(rows.id[i][1]);
             UIObject_movePos(nameObj, x, nameObj->pos.y, frames, ANIMATION_CURVE_EASE_IN);
         }
         break;
@@ -371,7 +371,7 @@ void fileSelUIView_moveOutReturn(void *self) {
 
 // fileSelUIView::moveOut_wait() (0x020a8178): true once the first UI object has finished its move (ratio 0x1000)
 BOOL fileSelUIView_moveOut_wait(void *self) {
-    return UIObject_getDurationRatio(fileSelUIObjects) == 0x1000;
+    return UIObject_getDurationRatio(fileSelCtrl.uiObjects) == 0x1000;
 }
 
 // fileSelUIView::update() (0x020a8198): the file select screen: 0 and 1 move the objects in, 5
@@ -409,14 +409,14 @@ void fileSelUIView::vfunc1(void) {
     case 5:
         dispcnt = (volatile u32 *)0x04001000;
         *dispcnt = (*dispcnt & ~0x1f00) | 0x1f00;
-        if (UIObject_getDurationRatio(&fileSelTitleObjectA) == 0x1000) {
-            UIObject_movePos(&fileSelTopPanel, sTopPanelPos[0] << 12, sTopPanelPos[1] << 12, sPanelMoveFrames, ANIMATION_CURVE_EASE_OUT);
-            UIObject_movePos(&fileSelListPanel, sListPanelPos[0] << 12, sListPanelPos[1] << 12, sPanelMoveFrames, ANIMATION_CURVE_EASE_OUT);
+        if (UIObject_getDurationRatio(&fileSelCtrl.uiObjects[FILESEL_OBJ_TITLE_A]) == 0x1000) {
+            UIObject_movePos(&fileSelCtrl.uiObjects[FILESEL_OBJ_TOP_PANEL], sTopPanelPos[0] << 12, sTopPanelPos[1] << 12, sPanelMoveFrames, ANIMATION_CURVE_EASE_OUT);
+            UIObject_movePos(&fileSelCtrl.uiObjects[FILESEL_OBJ_LIST_PANEL], sListPanelPos[0] << 12, sListPanelPos[1] << 12, sPanelMoveFrames, ANIMATION_CURVE_EASE_OUT);
             state = 6;
         }
         break;
     case 6:
-        if (UIObject_getDurationRatio(&fileSelTopPanel) == 0x1000) {
+        if (UIObject_getDurationRatio(&fileSelCtrl.uiObjects[FILESEL_OBJ_TOP_PANEL]) == 0x1000) {
             state = 10;
             if (fileSelUIView_checkSaveStatus(this) != 0) {
                 state = 0x1e;
@@ -450,32 +450,32 @@ void fileSelUIView::vfunc1(void) {
                     frames = sViewMoveFrames;
                     i = 0;
                     needsRedraw = 1;
-                    UIObject_movePos(&fileSelTitleObjectA, 0, slotOffset << 12, frames, ANIMATION_CURVE_EASE_OUT);
-                    UIObject_movePos(&fileSelTitleObjectB, 0, slotOffset << 12, frames, ANIMATION_CURVE_EASE_OUT);
-                    UIObject_movePos(&fileSelCursorObject, fileSelCursorPos[cursor].x << 12,
+                    UIObject_movePos(&fileSelCtrl.uiObjects[FILESEL_OBJ_TITLE_A], 0, slotOffset << 12, frames, ANIMATION_CURVE_EASE_OUT);
+                    UIObject_movePos(&fileSelCtrl.uiObjects[FILESEL_OBJ_TITLE_B], 0, slotOffset << 12, frames, ANIMATION_CURVE_EASE_OUT);
+                    UIObject_movePos(&fileSelCtrl.uiObjects[FILESEL_OBJ_CURSOR], fileSelCursorPos[cursor].x << 12,
                                      (fileSelCursorPos[cursor].y - slotOffset) << 12, frames, ANIMATION_CURVE_EASE_OUT);
                     for (i = 0; i < 3; i++) {
-                        UIObject_movePos(&fileSelUIObjects[(u8)i], fileSelLabelPos[i].x << 12, (fileSelLabelPos[i].y - slotOffset) << 12, frames,
+                        UIObject_movePos(fileSelCtrl.getObject(i), fileSelLabelPos[i].x << 12, (fileSelLabelPos[i].y - slotOffset) << 12, frames,
                                          ANIMATION_CURVE_EASE_OUT);
                         ty = (fileSelRowPos[i].y - slotOffset) << 12;
                         tx = fileSelRowPos[i].x << 12;
-                        UIObject_movePos(&fileSelUIObjects[rows.id[i][0]], tx, ty, frames, ANIMATION_CURVE_EASE_OUT);
-                        UIObject_movePos(&fileSelUIObjects[rows.id[i][1]], tx, ty, frames, ANIMATION_CURVE_EASE_OUT);
+                        UIObject_movePos(fileSelCtrl.getObject(rows.id[i][0]), tx, ty, frames, ANIMATION_CURVE_EASE_OUT);
+                        UIObject_movePos(fileSelCtrl.getObject(rows.id[i][1]), tx, ty, frames, ANIMATION_CURVE_EASE_OUT);
                     }
                     for (i = 0; i < 3; i++) {
                         if (i != cursor) {
-                            fileSelUIObjects[(u8)i].visible = 0;
-                            fileSelUIObjects[rows.id[i][0]].visible = 0;
-                            fileSelUIObjects[rows.id[i][1]].visible = 0;
+                            fileSelCtrl.getObject(i)->setVisible(0);
+                            fileSelCtrl.getObject(rows.id[i][0])->setVisible(0);
+                            fileSelCtrl.getObject(rows.id[i][1])->setVisible(0);
                         }
                     }
                     basedUIView_push_view(this, modeSelView);
                 } else {
                     state = 0x10;
                     fileSelUIView_moveOut(this);
-                    UIObject_movePos(&fileSelTopPanel, sTopPanelPos[0] << 12, (sTopPanelPos[1] + sTopPanelHiddenY) << 12, sPanelLeaveFrames,
+                    UIObject_movePos(&fileSelCtrl.uiObjects[FILESEL_OBJ_TOP_PANEL], sTopPanelPos[0] << 12, (sTopPanelPos[1] + sTopPanelHiddenY) << 12, sPanelLeaveFrames,
                                      ANIMATION_CURVE_EASE_IN);
-                    UIObject_movePos(&fileSelListPanel, sListPanelPos[0] << 12, (sListPanelPos[1] + sListPanelHiddenY) << 12, sPanelLeaveFrames,
+                    UIObject_movePos(&fileSelCtrl.uiObjects[FILESEL_OBJ_LIST_PANEL], sListPanelPos[0] << 12, (sListPanelPos[1] + sListPanelHiddenY) << 12, sPanelLeaveFrames,
                                      ANIMATION_CURVE_EASE_IN);
                 }
                 break;
@@ -484,9 +484,9 @@ void fileSelUIView::vfunc1(void) {
             if (oldCursor != cursor) {
                 SoundReq(0x3d);
             }
-            CTRL->uiObjects[3].durationFP = 0;
-            CTRL->uiObjects[3].pos.x = fileSelCursorPos[cursor].x << 12;
-            CTRL->uiObjects[3].pos.y = fileSelCursorPos[cursor].y << 12;
+            CTRL->uiObjects[FILESEL_OBJ_CURSOR].durationFP = 0;
+            CTRL->uiObjects[FILESEL_OBJ_CURSOR].pos.x = fileSelCursorPos[cursor].x << 12;
+            CTRL->uiObjects[FILESEL_OBJ_CURSOR].pos.y = fileSelCursorPos[cursor].y << 12;
             fileSelUIViewCtrl_addOamEntry_0ad964(CTRL, 3);
         }
         break;
@@ -505,9 +505,9 @@ void fileSelUIView::vfunc1(void) {
         }
         break;
     case 0x1e:
-        CTRL->uiObjects[53].durationFP = 0;
-        CTRL->uiObjects[53].pos.x = uiWaitDialog_position[0] << 12;
-        CTRL->uiObjects[53].pos.y = uiWaitDialog_position[1] << 12;
+        CTRL->uiObjects[FILESEL_OBJ_WAIT_DIALOG].durationFP = 0;
+        CTRL->uiObjects[FILESEL_OBJ_WAIT_DIALOG].pos.x = uiWaitDialog_position[0] << 12;
+        CTRL->uiObjects[FILESEL_OBJ_WAIT_DIALOG].pos.y = uiWaitDialog_position[1] << 12;
         if (timer == 0) {
             fileSelUIViewCtrl_addOamEntry_0ad964(CTRL, 0x35);
             if (keysPressed & 1) {
@@ -666,8 +666,8 @@ void fileSelUIView_updateFileselScreen(fileSelUIView *self) {
     DC_FlushRange(buffer, 0x600);
     subTaskSendScr(1, screenResources.work->bgBuffer, 0, 0x600);
     subTaskSendScr(2, buffer, 0, 0x600);
-    DC_FlushRange((u8 *)fileSelCtrl.bgCharBuffer + 0x6400, 0xa80);
-    subTaskSendBgChar(1, (u8 *)fileSelCtrl.bgCharBuffer + 0x6400, 0x6400, 0xa80);
+    DC_FlushRange(fileSelCtrl.bgCharBuffer + 0x6400, 0xa80);
+    subTaskSendBgChar(1, fileSelCtrl.bgCharBuffer + 0x6400, 0x6400, 0xa80);
 }
 
 // fileSelUIView::getText(Knife::Message::Text*, unsigned long, Knife::Message::Language) (0x020a8d78): fills the text
@@ -781,21 +781,21 @@ s32 modeSelUIView_updateDisapper(void *selfPtr) {
     switch (self->step) {
     case 0:
         modeSelUIView_moveOut(self);
-        UIObject_movePos(&fileSelTitleObjectA, fileSelTitlePos.x << 12, fileSelTitlePos.y << 12, sViewLeaveFrames, ANIMATION_CURVE_EASE_IN);
-        UIObject_movePos(&fileSelTitleObjectB, fileSelTitlePos.x << 12, fileSelTitlePos.y << 12, sViewLeaveFrames, ANIMATION_CURVE_EASE_IN);
+        UIObject_movePos(&fileSelCtrl.uiObjects[FILESEL_OBJ_TITLE_A], fileSelTitlePos.x << 12, fileSelTitlePos.y << 12, sViewLeaveFrames, ANIMATION_CURVE_EASE_IN);
+        UIObject_movePos(&fileSelCtrl.uiObjects[FILESEL_OBJ_TITLE_B], fileSelTitlePos.x << 12, fileSelTitlePos.y << 12, sViewLeaveFrames, ANIMATION_CURVE_EASE_IN);
         for (i = 0; i < 3; i++) {
-            UIObject_movePos(&fileSelUIObjects[(u8)i], fileSelLabelPos[i].x << 12, fileSelLabelPos[i].y << 12, sViewLeaveFrames, ANIMATION_CURVE_EASE_IN);
-            UIObject_movePos(&fileSelUIObjects[rows.id[i][0]], fileSelRowPos[i].x << 12, fileSelRowPos[i].y << 12, sViewLeaveFrames, ANIMATION_CURVE_EASE_IN);
-            UIObject_movePos(&fileSelUIObjects[rows.id[i][1]], fileSelRowPos[i].x << 12, fileSelRowPos[i].y << 12, sViewLeaveFrames, ANIMATION_CURVE_EASE_IN);
+            UIObject_movePos(fileSelCtrl.getObject(i), fileSelLabelPos[i].x << 12, fileSelLabelPos[i].y << 12, sViewLeaveFrames, ANIMATION_CURVE_EASE_IN);
+            UIObject_movePos(fileSelCtrl.getObject(rows.id[i][0]), fileSelRowPos[i].x << 12, fileSelRowPos[i].y << 12, sViewLeaveFrames, ANIMATION_CURVE_EASE_IN);
+            UIObject_movePos(fileSelCtrl.getObject(rows.id[i][1]), fileSelRowPos[i].x << 12, fileSelRowPos[i].y << 12, sViewLeaveFrames, ANIMATION_CURVE_EASE_IN);
         }
         self->step++;
         break;
     case 1:
-        if (UIObject_getDurationRatio(&modeSelButtonObject) == 0x1000) {
+        if (UIObject_getDurationRatio(&fileSelCtrl.uiObjects[FILESEL_OBJ_MODE_BUTTON]) == 0x1000) {
             for (i = 0; i < 3; i++) {
-                fileSelUIObjects[(u8)i].visible = 1;
-                fileSelUIObjects[rows.id[i][0]].visible = 1;
-                fileSelUIObjects[rows.id[i][1]].visible = 1;
+                fileSelCtrl.getObject(i)->setVisible(1);
+                fileSelCtrl.getObject(rows.id[i][0])->setVisible(1);
+                fileSelCtrl.getObject(rows.id[i][1])->setVisible(1);
             }
             ((fileSelUIView *)self->parent)->needsRedraw = 1;
             basedUIView_pop_view(self->parent);
@@ -831,8 +831,8 @@ void modeSelUIView_move(modeSelUIView *self, s32 step) {
         duration = sViewMoveFrames;
 
         for (i = 0; i < 3; i++) {
-            b = &fileSelUIObjects[buttons.id[i][1]];
-            a = &fileSelUIObjects[buttons.id[i][0]];
+            b = &fileSelCtrl.uiObjects[buttons.id[i][1]];
+            a = &fileSelCtrl.uiObjects[buttons.id[i][0]];
             a->visible = 1;
             b->visible = 1;
             a->durationFP = zero;
@@ -852,8 +852,8 @@ void modeSelUIView_move(modeSelUIView *self, s32 step) {
         duration = sViewLeaveFrames;
         for (k = 0; k < 3; k++) {
             y = (modeSelButtonPos[k].y + 0x90) << 12;
-            b = &fileSelUIObjects[buttons.id[k][1]];
-            a = &fileSelUIObjects[buttons.id[k][0]];
+            b = fileSelCtrl.getObject(buttons.id[k][1]);
+            a = fileSelCtrl.getObject(buttons.id[k][0]);
             x = modeSelButtonPos[k].x << 12;
             UIObject_movePos(a, x, y, duration, ANIMATION_CURVE_EASE_IN);
             UIObject_movePos(b, x, y, duration, ANIMATION_CURVE_EASE_IN);
@@ -906,7 +906,7 @@ s32 modeSelUIView_updateMain(void *arg) {
                 setObjectVisible(getCtrlObject(CTRL, (u8)j), 0);
             }
         }
-        if (UIObject_getDurationRatio(&modeSelButtonObject) != 0x1000) {
+        if (UIObject_getDurationRatio(&fileSelCtrl.uiObjects[FILESEL_OBJ_MODE_BUTTON]) != 0x1000) {
             fileSelUIViewCtrl_addOamEntry_0ad964(CTRL, buttons.id[0][1]);
             fileSelUIViewCtrl_addOamEntry_0ad964(CTRL, buttons.id[1][1]);
             fileSelUIViewCtrl_addOamEntry_0ad964(CTRL, buttons.id[2][1]);
@@ -950,8 +950,8 @@ s32 modeSelUIView_updateMain(void *arg) {
             if (self->cursor == 0) {
                 modeSelUIView_moveOut(self);
                 dur = sPanelLeaveFrames;
-                UIObject_movePos(&fileSelTopPanel, sTopPanelPos[0] << 12, (sTopPanelPos[1] + sTopPanelHiddenY) << 12, dur, ANIMATION_CURVE_EASE_IN);
-                UIObject_movePos(&fileSelListPanel, sListPanelPos[0] << 12, (sListPanelPos[1] + sListPanelHiddenY) << 12, dur, ANIMATION_CURVE_EASE_IN);
+                UIObject_movePos(&fileSelCtrl.uiObjects[FILESEL_OBJ_TOP_PANEL], sTopPanelPos[0] << 12, (sTopPanelPos[1] + sTopPanelHiddenY) << 12, dur, ANIMATION_CURVE_EASE_IN);
+                UIObject_movePos(&fileSelCtrl.uiObjects[FILESEL_OBJ_LIST_PANEL], sListPanelPos[0] << 12, (sListPanelPos[1] + sListPanelHiddenY) << 12, dur, ANIMATION_CURVE_EASE_IN);
                 fileSelUIView_moveOut(self->parent);
                 {
                     fileSelUIView *parent = (fileSelUIView *)self->parent;
@@ -975,8 +975,8 @@ s32 modeSelUIView_updateMain(void *arg) {
                 default:
                     modeSelUIView_moveOut(self);
                     dur = sPanelLeaveFrames;
-                    UIObject_movePos(&fileSelTopPanel, sTopPanelPos[0] << 12, (sTopPanelPos[1] + sTopPanelHiddenY) << 12, dur, ANIMATION_CURVE_EASE_IN);
-                    UIObject_movePos(&fileSelListPanel, sListPanelPos[0] << 12, (sListPanelPos[1] + sListPanelHiddenY) << 12, dur, ANIMATION_CURVE_EASE_IN);
+                    UIObject_movePos(&fileSelCtrl.uiObjects[FILESEL_OBJ_TOP_PANEL], sTopPanelPos[0] << 12, (sTopPanelPos[1] + sTopPanelHiddenY) << 12, dur, ANIMATION_CURVE_EASE_IN);
+                    UIObject_movePos(&fileSelCtrl.uiObjects[FILESEL_OBJ_LIST_PANEL], sListPanelPos[0] << 12, (sListPanelPos[1] + sListPanelHiddenY) << 12, dur, ANIMATION_CURVE_EASE_IN);
                     self->step = 0x14;
                     break;
                 }
@@ -984,8 +984,8 @@ s32 modeSelUIView_updateMain(void *arg) {
                 if (fsFileCount() != 0) {
                     modeSelUIView_moveOut(self);
                     dur = sPanelLeaveFrames;
-                    UIObject_movePos(&fileSelTopPanel, sTopPanelPos[0] << 12, (sTopPanelPos[1] + sTopPanelHiddenY) << 12, dur, ANIMATION_CURVE_EASE_IN);
-                    UIObject_movePos(&fileSelListPanel, sListPanelPos[0] << 12, (sListPanelPos[1] + sListPanelHiddenY) << 12, dur, ANIMATION_CURVE_EASE_IN);
+                    UIObject_movePos(&fileSelCtrl.uiObjects[FILESEL_OBJ_TOP_PANEL], sTopPanelPos[0] << 12, (sTopPanelPos[1] + sTopPanelHiddenY) << 12, dur, ANIMATION_CURVE_EASE_IN);
+                    UIObject_movePos(&fileSelCtrl.uiObjects[FILESEL_OBJ_LIST_PANEL], sListPanelPos[0] << 12, (sListPanelPos[1] + sListPanelHiddenY) << 12, dur, ANIMATION_CURVE_EASE_IN);
                     self->step = 0xa;
                 } else {
                     subtask_dialogCreate(2, 0, 0, 0);
@@ -994,26 +994,26 @@ s32 modeSelUIView_updateMain(void *arg) {
             break;
         }
         clamp_s8(self->cursor, 0, 2);
-        CTRL->uiObjects[3].durationFP = 0;
-        CTRL->uiObjects[3].pos.x = modeSel_cursorPosTable[self->cursor].x << 12;
-        CTRL->uiObjects[3].pos.y = modeSel_cursorPosTable[self->cursor].y << 12;
+        CTRL->uiObjects[FILESEL_OBJ_CURSOR].durationFP = 0;
+        CTRL->uiObjects[FILESEL_OBJ_CURSOR].pos.x = modeSel_cursorPosTable[self->cursor].x << 12;
+        CTRL->uiObjects[FILESEL_OBJ_CURSOR].pos.y = modeSel_cursorPosTable[self->cursor].y << 12;
         fileSelUIViewCtrl_addOamEntry_0ad964(CTRL, 3);
         break;
     case 5:
-        CTRL->uiObjects[23].visible = 0;
+        CTRL->uiObjects[FILESEL_OBJ_LIST_PANEL].visible = 0;
         if (keysPressed == 1) {
-            CTRL->uiObjects[23].visible = 1;
+            CTRL->uiObjects[FILESEL_OBJ_LIST_PANEL].visible = 1;
             subtask_dialogDelete();
             self->step = 0;
         }
         break;
     case 10:
-        if (UIObject_getDurationRatio(&modeSelButtonObject) == 0x1000) {
+        if (UIObject_getDurationRatio(&fileSelCtrl.uiObjects[FILESEL_OBJ_MODE_BUTTON]) == 0x1000) {
             result = 5;
         }
         break;
     case 0x14:
-        if (UIObject_getDurationRatio(&modeSelButtonObject) == 0x1000) {
+        if (UIObject_getDurationRatio(&fileSelCtrl.uiObjects[FILESEL_OBJ_MODE_BUTTON]) == 0x1000) {
             result = 4;
         }
         break;
@@ -1044,20 +1044,16 @@ void modeSelUIView_updateCopyFileselScreen(modeSelUIView *self) {
     s32 drawn;
     ModeSelWork **work = (ModeSelWork **)&subTaskWork;
     ScreenResources *resources;
-    u8 **bg1Ref;
-    u8 **bg2Ref;
 
     if (self->needsRedraw == 0) {
         return;
     }
     self->needsRedraw = 0;
     resources = &screenResources;
-    bg1Ref = (u8 **)&fileSelBuffers.bg1;
-    bg2Ref = &fileSelBg2Buffer;
-    MIi_CpuCopyFast(resources->bg[1].info.scrChunk->rawData, *bg1Ref, 0x600);
-    MIi_CpuCopyFast(resources->bg[2].info.scrChunk->rawData, *bg2Ref, 0x600);
-    (*work)->bgBuffer = *bg1Ref;
-    buffer = *bg2Ref;
+    MIi_CpuCopyFast(resources->bg[1].info.scrChunk->rawData, (u8 *)fileSelCtrl.bg1ScreenBuffer, 0x600);
+    MIi_CpuCopyFast(resources->bg[2].info.scrChunk->rawData, (u8 *)fileSelCtrl.bg2ScreenBuffer, 0x600);
+    (*work)->bgBuffer = (u8 *)fileSelCtrl.bg1ScreenBuffer;
+    buffer = (u8 *)fileSelCtrl.bg2ScreenBuffer;
     drawn = 0;
     for (slot = 0; slot < self->fileCount; slot++, drawn++) {
         for (column = 0; column < 10; column++) {
@@ -1096,7 +1092,7 @@ void modeSelUIView_setupTextRender(modeSelUIView *self) {
     Knife_Message_CleanupTextRenderer();
     width = knife_GetFontStrWidth_04c2e0(0x84f, 0, &KnifeApp_getInstance()->screenTokenizer);
     half = (0x100 - width) / 2;
-    cellBufferRef = &fileSelBuffers.cells;
+    cellBufferRef = &fileSelCtrl.bgCharBuffer;
     for (i = 0; i < 2; i++) {
         target = &viewTextTargets[i];
         target->textId = 0x84f;
@@ -1128,7 +1124,7 @@ static inline void setPosPoint(UIObject *obj, const UIPos2 *point) {
 }
 
 static inline void setRowVisible(u8 index, u8 visible) {
-    fileSelUIObjects[index].visible = visible;
+    fileSelCtrl.getObject(index)->setVisible(visible);
 }
 
 static inline void pushPosY(modeSelUIView *self, s32 y) {
@@ -1148,25 +1144,25 @@ s32 modeSelUIView_updateCopy(void *selfPtr) {
     switch (self->step) {
     case 0:
         ((fileSelUIView *)self->parent)->isListHidden = 1;
-        pushPosY(self, CTRL->uiObjects[55].pos.y);
-        pushPosY(self, CTRL->uiObjects[56].pos.y);
-        CTRL->uiObjects[30].visible = 1;
-        setPosPoint(&CTRL->uiObjects[55], &fileSelTitlePos);
-        setPosPoint(&CTRL->uiObjects[56], &fileSelTitlePos);
-        setPosNow(&CTRL->uiObjects[30], sTopPanelPos[0] << 12, (sTopPanelPos[1] + sTopPanelHiddenY) << 12);
-        UIObject_movePos(&modeSelCopyPanel, sTopPanelPos[0] << 12, sTopPanelPos[1] << 12,
+        pushPosY(self, CTRL->uiObjects[FILESEL_OBJ_TITLE_A].pos.y);
+        pushPosY(self, CTRL->uiObjects[FILESEL_OBJ_TITLE_B].pos.y);
+        CTRL->uiObjects[FILESEL_OBJ_COPY_PANEL].visible = 1;
+        setPosPoint(&CTRL->uiObjects[FILESEL_OBJ_TITLE_A], &fileSelTitlePos);
+        setPosPoint(&CTRL->uiObjects[FILESEL_OBJ_TITLE_B], &fileSelTitlePos);
+        setPosNow(&CTRL->uiObjects[FILESEL_OBJ_COPY_PANEL], sTopPanelPos[0] << 12, (sTopPanelPos[1] + sTopPanelHiddenY) << 12);
+        UIObject_movePos(&fileSelCtrl.uiObjects[FILESEL_OBJ_COPY_PANEL], sTopPanelPos[0] << 12, sTopPanelPos[1] << 12,
                          sPanelMoveFrames, ANIMATION_CURVE_EASE_OUT);
-        UIObject_movePos(&fileSelListPanel, sListPanelPos[0] << 12, sListPanelPos[1] << 12,
+        UIObject_movePos(&fileSelCtrl.uiObjects[FILESEL_OBJ_LIST_PANEL], sListPanelPos[0] << 12, sListPanelPos[1] << 12,
                          sPanelMoveFrames, ANIMATION_CURVE_EASE_OUT);
         self->cursor = 0;
         self->fileCount = 3 - fsFileCount();
         for (i = 0, count = 0; i < 3; i++) {
             if (fsFileCheck((u8)i) == 0) {
                 self->fileSlots[count] = i;
-                setPosNow(&fileSelUIObjects[rows.id[i][0]], fileSelRowPos[count].x << 12, fileSelRowPos[count].y << 12);
-                setPosNow(&fileSelUIObjects[rows.id[i][1]], fileSelRowPos[count].x << 12, fileSelRowPos[count].y << 12);
-                fileSelUIObjects[rows.id[i][0]].visible = 1;
-                fileSelUIObjects[rows.id[i][1]].visible = 1;
+                setPosNow(fileSelCtrl.getObject(rows.id[i][0]), fileSelRowPos[count].x << 12, fileSelRowPos[count].y << 12);
+                setPosNow(fileSelCtrl.getObject(rows.id[i][1]), fileSelRowPos[count].x << 12, fileSelRowPos[count].y << 12);
+                fileSelCtrl.getObject(rows.id[i][0])->setVisible(1);
+                fileSelCtrl.getObject(rows.id[i][1])->setVisible(1);
                 count++;
             }
         }
@@ -1176,7 +1172,7 @@ s32 modeSelUIView_updateCopy(void *selfPtr) {
         self->needsRedraw = 1;
         break;
     case 5:
-        if (UIObject_getDurationRatio(&modeSelCopyPanel) == 0x1000) {
+        if (UIObject_getDurationRatio(&fileSelCtrl.uiObjects[FILESEL_OBJ_COPY_PANEL]) == 0x1000) {
             switch (keysPressed) {
             case 0x40:
                 self->cursor--;
@@ -1186,9 +1182,9 @@ s32 modeSelUIView_updateCopy(void *selfPtr) {
                 break;
             case 2:
                 SoundReq(0x44);
-                UIObject_movePos(&modeSelCopyPanel, sTopPanelPos[0] << 12, (sTopPanelPos[1] + sTopPanelHiddenY) << 12,
+                UIObject_movePos(&fileSelCtrl.uiObjects[FILESEL_OBJ_COPY_PANEL], sTopPanelPos[0] << 12, (sTopPanelPos[1] + sTopPanelHiddenY) << 12,
                                  sPanelLeaveFrames, ANIMATION_CURVE_EASE_IN);
-                UIObject_movePos(&fileSelListPanel, sListPanelPos[0] << 12, (sListPanelPos[1] + sListPanelHiddenY) << 12,
+                UIObject_movePos(&fileSelCtrl.uiObjects[FILESEL_OBJ_LIST_PANEL], sListPanelPos[0] << 12, (sListPanelPos[1] + sListPanelHiddenY) << 12,
                                  sPanelLeaveFrames, ANIMATION_CURVE_EASE_IN);
                 for (s32 k = 0; k < 3; k++) {
                     setRowVisible(rows.id[k][0], 0);
@@ -1201,7 +1197,7 @@ s32 modeSelUIView_updateCopy(void *selfPtr) {
                 self->timer = 0x3c;
                 subtask_dialogCreate(3, 0, 0, 0);
                 *(u32 *)0x04001000 = (*(u32 *)0x04001000 & ~0x1f00) | 0x1900;
-                CTRL->uiObjects[30].visible = 0;
+                CTRL->uiObjects[FILESEL_OBJ_COPY_PANEL].visible = 0;
                 for (s32 k = 0; k < 3; k++) {
                     setRowVisible(rows.id[k][0], 0);
                     setRowVisible(rows.id[k][1], 0);
@@ -1213,14 +1209,14 @@ s32 modeSelUIView_updateCopy(void *selfPtr) {
                 self->needsRedraw = 1;
                 SoundReq(0x3d);
             }
-            CTRL->uiObjects[3].durationFP = 0;
-            CTRL->uiObjects[3].pos.x = fileSelCursorPos[self->cursor].x << 12;
-            CTRL->uiObjects[3].pos.y = fileSelCursorPos[self->cursor].y << 12;
+            CTRL->uiObjects[FILESEL_OBJ_CURSOR].durationFP = 0;
+            CTRL->uiObjects[FILESEL_OBJ_CURSOR].pos.x = fileSelCursorPos[self->cursor].x << 12;
+            CTRL->uiObjects[FILESEL_OBJ_CURSOR].pos.y = fileSelCursorPos[self->cursor].y << 12;
             fileSelUIViewCtrl_addOamEntry_0ad964(CTRL, 3);
         }
         break;
     case 10:
-        CTRL->uiObjects[23].visible = 0;
+        CTRL->uiObjects[FILESEL_OBJ_LIST_PANEL].visible = 0;
         if (self->timer == 0x1e) {
             fsCopyFile(fileSelCtrl.selectedSlot, self->fileSlots[oldChoice]);
         }
@@ -1228,13 +1224,13 @@ s32 modeSelUIView_updateCopy(void *selfPtr) {
             // drop the two saved positions
             self->savedPosYCount--;
             self->savedPosYCount--;
-            CTRL->uiObjects[23].visible = 1;
-            CTRL->uiObjects[55].durationFP = 0;
-            CTRL->uiObjects[55].pos.x = fileSelTitlePos.x << 12;
-            CTRL->uiObjects[55].pos.y = fileSelTitlePos.y << 12;
-            CTRL->uiObjects[56].durationFP = 0;
-            CTRL->uiObjects[56].pos.x = fileSelTitlePos.x << 12;
-            CTRL->uiObjects[56].pos.y = fileSelTitlePos.y << 12;
+            CTRL->uiObjects[FILESEL_OBJ_LIST_PANEL].visible = 1;
+            CTRL->uiObjects[FILESEL_OBJ_TITLE_A].durationFP = 0;
+            CTRL->uiObjects[FILESEL_OBJ_TITLE_A].pos.x = fileSelTitlePos.x << 12;
+            CTRL->uiObjects[FILESEL_OBJ_TITLE_A].pos.y = fileSelTitlePos.y << 12;
+            CTRL->uiObjects[FILESEL_OBJ_TITLE_B].durationFP = 0;
+            CTRL->uiObjects[FILESEL_OBJ_TITLE_B].pos.x = fileSelTitlePos.x << 12;
+            CTRL->uiObjects[FILESEL_OBJ_TITLE_B].pos.y = fileSelTitlePos.y << 12;
             fileSelUIView *parent = (fileSelUIView *)self->parent;
             basedUIView_pop_view(parent);
             parent->isListHidden = 0;
@@ -1247,12 +1243,12 @@ s32 modeSelUIView_updateCopy(void *selfPtr) {
         }
         break;
     case 0xf:
-        if (UIObject_getDurationRatio(&modeSelCopyPanel) == 0x1000) {
-            UIObject_movePos(&fileSelListPanel, sListPanelPos[0] << 12, sListPanelPos[1] << 12,
+        if (UIObject_getDurationRatio(&fileSelCtrl.uiObjects[FILESEL_OBJ_COPY_PANEL]) == 0x1000) {
+            UIObject_movePos(&fileSelCtrl.uiObjects[FILESEL_OBJ_LIST_PANEL], sListPanelPos[0] << 12, sListPanelPos[1] << 12,
                              sPanelMoveFrames, ANIMATION_CURVE_EASE_OUT);
-            CTRL->uiObjects[56].pos.y = self->savedPosY[--self->savedPosYCount];
-            CTRL->uiObjects[55].pos.y = self->savedPosY[--self->savedPosYCount];
-            s32 y = -CTRL->uiObjects[56].pos.y >> 12;
+            CTRL->uiObjects[FILESEL_OBJ_TITLE_B].pos.y = self->savedPosY[--self->savedPosYCount];
+            CTRL->uiObjects[FILESEL_OBJ_TITLE_A].pos.y = self->savedPosY[--self->savedPosYCount];
+            s32 y = -CTRL->uiObjects[FILESEL_OBJ_TITLE_B].pos.y >> 12;
             ((fileSelUIView *)self->parent)->isListHidden = 0;
             fileSelUIView_resetFileTagPos((fileSelUIView *)self->parent, 0, y);
             fileSelUIView_resetLinkPos((fileSelUIView *)self->parent, 0, y);
@@ -1289,7 +1285,7 @@ static inline void showObject(UIObject *obj, s32 x, s32 y) {
 
 static inline void finishRemove(modeSelUIView *self, s32 x, s32 y, s32 duration) {
     self->pendingMessageId = 0x835;
-    UIObject_movePos(&fileSelListPanel, x, y, duration, ANIMATION_CURVE_EASE_OUT);
+    UIObject_movePos(&fileSelCtrl.uiObjects[FILESEL_OBJ_LIST_PANEL], x, y, duration, ANIMATION_CURVE_EASE_OUT);
 }
 
 // modeSelUIView::updateRemove() (0x020aa4ac): the confirmation screen for removing a file (step is the state,
@@ -1305,28 +1301,28 @@ s32 modeSelUIView_updateRemove(void *selfPtr) {
     switch (self->step) {
     case 0:
         for (i = 0; i < 2; i++) {
-            UIObject *obj = &fileSelUIObjects[choices.id[i][0]];
+            UIObject *obj = fileSelCtrl.getObject(choices.id[i][0]);
             obj->visible = 1;
             obj->durationFP = 0;
             obj->pos.x = modeSelRemoveYesNoPos[i].x << 12;
             obj->pos.y = (modeSelRemoveYesNoPos[i].y + 0x40) << 12;
             UIObject_movePos(obj, modeSelRemoveYesNoPos[i].x << 12, modeSelRemoveYesNoPos[i].y << 12, sPanelMoveFrames, ANIMATION_CURVE_EASE_OUT);
-            obj = &fileSelUIObjects[choices.id[i][1]];
+            obj = fileSelCtrl.getObject(choices.id[i][1]);
             obj->visible = 1;
             obj->durationFP = 0;
             obj->pos.x = modeSelRemoveYesNoPos[i].x << 12;
             obj->pos.y = (modeSelRemoveYesNoPos[i].y + 0x40) << 12;
             UIObject_movePos(obj, modeSelRemoveYesNoPos[i].x << 12, modeSelRemoveYesNoPos[i].y << 12, sPanelMoveFrames, ANIMATION_CURVE_EASE_OUT);
         }
-        showObject(&CTRL->uiObjects[31], sTopPanelPos[0], sTopPanelPos[1] + sTopPanelHiddenY);
-        UIObject_movePos(&modeSelRemovePanel, sTopPanelPos[0] << 12, sTopPanelPos[1] << 12, sPanelMoveFrames, ANIMATION_CURVE_EASE_OUT);
-        UIObject_movePos(&fileSelListPanel, sListPanelPos[0] << 12, sListPanelPos[1] << 12, sPanelMoveFrames, ANIMATION_CURVE_EASE_OUT);
+        showObject(&CTRL->uiObjects[FILESEL_OBJ_REMOVE_PANEL], sTopPanelPos[0], sTopPanelPos[1] + sTopPanelHiddenY);
+        UIObject_movePos(&fileSelCtrl.uiObjects[FILESEL_OBJ_REMOVE_PANEL], sTopPanelPos[0] << 12, sTopPanelPos[1] << 12, sPanelMoveFrames, ANIMATION_CURVE_EASE_OUT);
+        UIObject_movePos(&fileSelCtrl.uiObjects[FILESEL_OBJ_LIST_PANEL], sListPanelPos[0] << 12, sListPanelPos[1] << 12, sPanelMoveFrames, ANIMATION_CURVE_EASE_OUT);
         knife_title_dialogDisp(0x838);
         self->step = 5;
         self->cursor = 0;
         break;
     case 5:
-        if (UIObject_getDurationRatio(&fileSelUIObjects[choices.id[0][0]]) != 0x1000) {
+        if (UIObject_getDurationRatio(fileSelCtrl.getObject(choices.id[0][0])) != 0x1000) {
             break;
         }
         switch (keysPressed) {
@@ -1356,8 +1352,8 @@ s32 modeSelUIView_updateRemove(void *selfPtr) {
                     setRowVisible(rows.id[k][1], 0);
                     setRowVisible(k, 0);
                 }
-                CTRL->uiObjects[31].visible = 0;
-                CTRL->uiObjects[23].visible = 0;
+                CTRL->uiObjects[FILESEL_OBJ_REMOVE_PANEL].visible = 0;
+                CTRL->uiObjects[FILESEL_OBJ_LIST_PANEL].visible = 0;
             }
             break;
         }
@@ -1365,9 +1361,9 @@ s32 modeSelUIView_updateRemove(void *selfPtr) {
         if (oldCursor != self->cursor) {
             SoundReq(0x3d);
         }
-        CTRL->uiObjects[3].durationFP = 0;
-        CTRL->uiObjects[3].pos.x = modeSelRemoveCursorPos[self->cursor].x << 12;
-        CTRL->uiObjects[3].pos.y = modeSelRemoveCursorPos[self->cursor].y << 12;
+        CTRL->uiObjects[FILESEL_OBJ_CURSOR].durationFP = 0;
+        CTRL->uiObjects[FILESEL_OBJ_CURSOR].pos.x = modeSelRemoveCursorPos[self->cursor].x << 12;
+        CTRL->uiObjects[FILESEL_OBJ_CURSOR].pos.y = modeSelRemoveCursorPos[self->cursor].y << 12;
         fileSelUIViewCtrl_addOamEntry_0ad964(CTRL, 3);
         break;
     case 0xf:
@@ -1394,20 +1390,20 @@ s32 modeSelUIView_updateRemove(void *selfPtr) {
         break;
     case 0x14:
         for (u32 m = 0; m < 2; m++) {
-            UIObject_movePos(&fileSelUIObjects[choices.id[m][0]], modeSelRemoveYesNoPos[m].x << 12, (modeSelRemoveYesNoPos[m].y + 0x40) << 12,
+            UIObject_movePos(fileSelCtrl.getObject(choices.id[m][0]), modeSelRemoveYesNoPos[m].x << 12, (modeSelRemoveYesNoPos[m].y + 0x40) << 12,
                              sPanelLeaveFrames, ANIMATION_CURVE_EASE_IN);
-            UIObject_movePos(&fileSelUIObjects[choices.id[m][1]], modeSelRemoveYesNoPos[m].x << 12, (modeSelRemoveYesNoPos[m].y + 0x40) << 12,
+            UIObject_movePos(fileSelCtrl.getObject(choices.id[m][1]), modeSelRemoveYesNoPos[m].x << 12, (modeSelRemoveYesNoPos[m].y + 0x40) << 12,
                              sPanelLeaveFrames, ANIMATION_CURVE_EASE_IN);
         }
-        UIObject_movePos(&modeSelRemovePanel, sTopPanelPos[0] << 12, (sTopPanelPos[1] + sTopPanelHiddenY) << 12, sPanelLeaveFrames,
+        UIObject_movePos(&fileSelCtrl.uiObjects[FILESEL_OBJ_REMOVE_PANEL], sTopPanelPos[0] << 12, (sTopPanelPos[1] + sTopPanelHiddenY) << 12, sPanelLeaveFrames,
                          ANIMATION_CURVE_EASE_IN);
-        UIObject_movePos(&fileSelListPanel, sListPanelPos[0] << 12, (sListPanelPos[1] + sListPanelHiddenY) << 12, sPanelLeaveFrames,
+        UIObject_movePos(&fileSelCtrl.uiObjects[FILESEL_OBJ_LIST_PANEL], sListPanelPos[0] << 12, (sListPanelPos[1] + sListPanelHiddenY) << 12, sPanelLeaveFrames,
                          ANIMATION_CURVE_EASE_IN);
         SoundReq(0x44);
         self->step = 0x19;
         break;
     case 0x19:
-        if (UIObject_getDurationRatio(&fileSelUIObjects[choices.id[0][0]]) == 0x1000) {
+        if (UIObject_getDurationRatio(fileSelCtrl.getObject(choices.id[0][0])) == 0x1000) {
             next = 1;
             finishRemove(self, sListPanelPos[0] << 12, sListPanelPos[1] << 12, sPanelMoveFrames);
         }
@@ -1524,70 +1520,70 @@ void playStyleSelUIView::leave(void) {
 
 // playStyleSelUIView::move(0): places the list objects right of the screen and slides them in (0x020aad08)
 void playStyleSelUIView_move_in(playStyleSelUIView *self) {
-    fileSelCtrl.uiObjects[19].durationFP = 0;
-    fileSelCtrl.uiObjects[19].pos.x = (playStyleSel_slidePositionTable[0].x + 0x100) << 12;
-    fileSelCtrl.uiObjects[19].pos.y = playStyleSel_slidePositionTable[0].y << 12;
-    fileSelCtrl.uiObjects[20].durationFP = 0;
-    fileSelCtrl.uiObjects[20].pos.x = (playStyleSel_slidePositionTable[0].x + 0x100) << 12;
-    fileSelCtrl.uiObjects[20].pos.y = playStyleSel_slidePositionTable[0].y << 12;
-    fileSelCtrl.uiObjects[21].durationFP = 0;
-    fileSelCtrl.uiObjects[21].pos.x = (playStyleSel_slidePositionTable[1].x + 0x100) << 12;
-    fileSelCtrl.uiObjects[21].pos.y = playStyleSel_slidePositionTable[1].y << 12;
-    fileSelCtrl.uiObjects[22].durationFP = 0;
-    fileSelCtrl.uiObjects[22].pos.x = (playStyleSel_slidePositionTable[1].x + 0x100) << 12;
-    fileSelCtrl.uiObjects[22].pos.y = playStyleSel_slidePositionTable[1].y << 12;
-    fileSelCtrl.uiObjects[23].durationFP = 0;
-    fileSelCtrl.uiObjects[23].pos.x = sListPanelPos[0] << 12;
-    fileSelCtrl.uiObjects[23].pos.y = (sListPanelPos[1] + sListPanelHiddenY) << 12;
-    UIObject_movePos(&playStyleSel_row0Object0, playStyleSel_slidePositionTable[0].x << 12, playStyleSel_slidePositionTable[0].y << 12, sViewMoveFrames, ANIMATION_CURVE_EASE_OUT);
-    UIObject_movePos(&playStyleSel_row0Object1, playStyleSel_slidePositionTable[0].x << 12, playStyleSel_slidePositionTable[0].y << 12, sViewMoveFrames, ANIMATION_CURVE_EASE_OUT);
-    UIObject_movePos(&playStyleSel_row1Object0, playStyleSel_slidePositionTable[1].x << 12, playStyleSel_slidePositionTable[1].y << 12, sViewMoveFrames, ANIMATION_CURVE_EASE_OUT);
-    UIObject_movePos(&playStyleSel_row1Object1, playStyleSel_slidePositionTable[1].x << 12, playStyleSel_slidePositionTable[1].y << 12, sViewMoveFrames, ANIMATION_CURVE_EASE_OUT);
-    UIObject_movePos(&fileSelListPanel, sListPanelPos[0] << 12, sListPanelPos[1] << 12, sViewMoveFrames, ANIMATION_CURVE_EASE_OUT);
+    fileSelCtrl.uiObjects[FILESEL_OBJ_PLAY_STYLE_ROW0_A].durationFP = 0;
+    fileSelCtrl.uiObjects[FILESEL_OBJ_PLAY_STYLE_ROW0_A].pos.x = (playStyleSel_slidePositionTable[0].x + 0x100) << 12;
+    fileSelCtrl.uiObjects[FILESEL_OBJ_PLAY_STYLE_ROW0_A].pos.y = playStyleSel_slidePositionTable[0].y << 12;
+    fileSelCtrl.uiObjects[FILESEL_OBJ_PLAY_STYLE_ROW0_B].durationFP = 0;
+    fileSelCtrl.uiObjects[FILESEL_OBJ_PLAY_STYLE_ROW0_B].pos.x = (playStyleSel_slidePositionTable[0].x + 0x100) << 12;
+    fileSelCtrl.uiObjects[FILESEL_OBJ_PLAY_STYLE_ROW0_B].pos.y = playStyleSel_slidePositionTable[0].y << 12;
+    fileSelCtrl.uiObjects[FILESEL_OBJ_PLAY_STYLE_ROW1_A].durationFP = 0;
+    fileSelCtrl.uiObjects[FILESEL_OBJ_PLAY_STYLE_ROW1_A].pos.x = (playStyleSel_slidePositionTable[1].x + 0x100) << 12;
+    fileSelCtrl.uiObjects[FILESEL_OBJ_PLAY_STYLE_ROW1_A].pos.y = playStyleSel_slidePositionTable[1].y << 12;
+    fileSelCtrl.uiObjects[FILESEL_OBJ_PLAY_STYLE_ROW1_B].durationFP = 0;
+    fileSelCtrl.uiObjects[FILESEL_OBJ_PLAY_STYLE_ROW1_B].pos.x = (playStyleSel_slidePositionTable[1].x + 0x100) << 12;
+    fileSelCtrl.uiObjects[FILESEL_OBJ_PLAY_STYLE_ROW1_B].pos.y = playStyleSel_slidePositionTable[1].y << 12;
+    fileSelCtrl.uiObjects[FILESEL_OBJ_LIST_PANEL].durationFP = 0;
+    fileSelCtrl.uiObjects[FILESEL_OBJ_LIST_PANEL].pos.x = sListPanelPos[0] << 12;
+    fileSelCtrl.uiObjects[FILESEL_OBJ_LIST_PANEL].pos.y = (sListPanelPos[1] + sListPanelHiddenY) << 12;
+    UIObject_movePos(&fileSelCtrl.uiObjects[FILESEL_OBJ_PLAY_STYLE_ROW0_A], playStyleSel_slidePositionTable[0].x << 12, playStyleSel_slidePositionTable[0].y << 12, sViewMoveFrames, ANIMATION_CURVE_EASE_OUT);
+    UIObject_movePos(&fileSelCtrl.uiObjects[FILESEL_OBJ_PLAY_STYLE_ROW0_B], playStyleSel_slidePositionTable[0].x << 12, playStyleSel_slidePositionTable[0].y << 12, sViewMoveFrames, ANIMATION_CURVE_EASE_OUT);
+    UIObject_movePos(&fileSelCtrl.uiObjects[FILESEL_OBJ_PLAY_STYLE_ROW1_A], playStyleSel_slidePositionTable[1].x << 12, playStyleSel_slidePositionTable[1].y << 12, sViewMoveFrames, ANIMATION_CURVE_EASE_OUT);
+    UIObject_movePos(&fileSelCtrl.uiObjects[FILESEL_OBJ_PLAY_STYLE_ROW1_B], playStyleSel_slidePositionTable[1].x << 12, playStyleSel_slidePositionTable[1].y << 12, sViewMoveFrames, ANIMATION_CURVE_EASE_OUT);
+    UIObject_movePos(&fileSelCtrl.uiObjects[FILESEL_OBJ_LIST_PANEL], sListPanelPos[0] << 12, sListPanelPos[1] << 12, sViewMoveFrames, ANIMATION_CURVE_EASE_OUT);
 }
 
 // playStyleSelUIView::move(1) (0x020aae54): slides the list objects out to the left
 void playStyleSelUIView_move_out(playStyleSelUIView *self) {
     s32 duration = sViewMoveFrames;
-    UIObject_movePos(&playStyleSel_row0Object0, (playStyleSel_slidePositionTable[0].x - 0x100) << 12, playStyleSel_slidePositionTable[0].y << 12, duration, ANIMATION_CURVE_EASE_IN);
-    UIObject_movePos(&playStyleSel_row0Object1, (playStyleSel_slidePositionTable[0].x - 0x100) << 12, playStyleSel_slidePositionTable[0].y << 12, duration, ANIMATION_CURVE_EASE_IN);
-    UIObject_movePos(&playStyleSel_row1Object0, (playStyleSel_slidePositionTable[1].x - 0x100) << 12, playStyleSel_slidePositionTable[1].y << 12, duration, ANIMATION_CURVE_EASE_IN);
-    UIObject_movePos(&playStyleSel_row1Object1, (playStyleSel_slidePositionTable[1].x - 0x100) << 12, playStyleSel_slidePositionTable[1].y << 12, duration, ANIMATION_CURVE_EASE_IN);
-    UIObject_movePos(&fileSelListPanel, sListPanelPos[0] << 12, (sListPanelPos[1] + sListPanelHiddenY) << 12, duration, ANIMATION_CURVE_EASE_IN);
+    UIObject_movePos(&fileSelCtrl.uiObjects[FILESEL_OBJ_PLAY_STYLE_ROW0_A], (playStyleSel_slidePositionTable[0].x - 0x100) << 12, playStyleSel_slidePositionTable[0].y << 12, duration, ANIMATION_CURVE_EASE_IN);
+    UIObject_movePos(&fileSelCtrl.uiObjects[FILESEL_OBJ_PLAY_STYLE_ROW0_B], (playStyleSel_slidePositionTable[0].x - 0x100) << 12, playStyleSel_slidePositionTable[0].y << 12, duration, ANIMATION_CURVE_EASE_IN);
+    UIObject_movePos(&fileSelCtrl.uiObjects[FILESEL_OBJ_PLAY_STYLE_ROW1_A], (playStyleSel_slidePositionTable[1].x - 0x100) << 12, playStyleSel_slidePositionTable[1].y << 12, duration, ANIMATION_CURVE_EASE_IN);
+    UIObject_movePos(&fileSelCtrl.uiObjects[FILESEL_OBJ_PLAY_STYLE_ROW1_B], (playStyleSel_slidePositionTable[1].x - 0x100) << 12, playStyleSel_slidePositionTable[1].y << 12, duration, ANIMATION_CURVE_EASE_IN);
+    UIObject_movePos(&fileSelCtrl.uiObjects[FILESEL_OBJ_LIST_PANEL], sListPanelPos[0] << 12, (sListPanelPos[1] + sListPanelHiddenY) << 12, duration, ANIMATION_CURVE_EASE_IN);
 }
 
 // playStyleSelUIView::move(2): places the list objects left of the screen and slides them in (0x020aaf4c)
 void playStyleSelUIView_move_in_return(playStyleSelUIView *self) {
-    fileSelCtrl.uiObjects[19].durationFP = 0;
-    fileSelCtrl.uiObjects[19].pos.x = (playStyleSel_slidePositionTable[0].x - 0x100) << 12;
-    fileSelCtrl.uiObjects[19].pos.y = playStyleSel_slidePositionTable[0].y << 12;
-    fileSelCtrl.uiObjects[20].durationFP = 0;
-    fileSelCtrl.uiObjects[20].pos.x = (playStyleSel_slidePositionTable[0].x - 0x100) << 12;
-    fileSelCtrl.uiObjects[20].pos.y = playStyleSel_slidePositionTable[0].y << 12;
-    fileSelCtrl.uiObjects[21].durationFP = 0;
-    fileSelCtrl.uiObjects[21].pos.x = (playStyleSel_slidePositionTable[1].x - 0x100) << 12;
-    fileSelCtrl.uiObjects[21].pos.y = playStyleSel_slidePositionTable[1].y << 12;
-    fileSelCtrl.uiObjects[22].durationFP = 0;
-    fileSelCtrl.uiObjects[22].pos.x = (playStyleSel_slidePositionTable[1].x - 0x100) << 12;
-    fileSelCtrl.uiObjects[22].pos.y = playStyleSel_slidePositionTable[1].y << 12;
-    fileSelCtrl.uiObjects[23].durationFP = 0;
-    fileSelCtrl.uiObjects[23].pos.x = sListPanelPos[0] << 12;
-    fileSelCtrl.uiObjects[23].pos.y = (sListPanelPos[1] + sListPanelHiddenY) << 12;
-    UIObject_movePos(&playStyleSel_row0Object0, playStyleSel_slidePositionTable[0].x << 12, playStyleSel_slidePositionTable[0].y << 12, sViewMoveFrames, ANIMATION_CURVE_EASE_OUT);
-    UIObject_movePos(&playStyleSel_row0Object1, playStyleSel_slidePositionTable[0].x << 12, playStyleSel_slidePositionTable[0].y << 12, sViewMoveFrames, ANIMATION_CURVE_EASE_OUT);
-    UIObject_movePos(&playStyleSel_row1Object0, playStyleSel_slidePositionTable[1].x << 12, playStyleSel_slidePositionTable[1].y << 12, sViewMoveFrames, ANIMATION_CURVE_EASE_OUT);
-    UIObject_movePos(&playStyleSel_row1Object1, playStyleSel_slidePositionTable[1].x << 12, playStyleSel_slidePositionTable[1].y << 12, sViewMoveFrames, ANIMATION_CURVE_EASE_OUT);
-    UIObject_movePos(&fileSelListPanel, sListPanelPos[0] << 12, sListPanelPos[1] << 12, sViewMoveFrames, ANIMATION_CURVE_EASE_OUT);
+    fileSelCtrl.uiObjects[FILESEL_OBJ_PLAY_STYLE_ROW0_A].durationFP = 0;
+    fileSelCtrl.uiObjects[FILESEL_OBJ_PLAY_STYLE_ROW0_A].pos.x = (playStyleSel_slidePositionTable[0].x - 0x100) << 12;
+    fileSelCtrl.uiObjects[FILESEL_OBJ_PLAY_STYLE_ROW0_A].pos.y = playStyleSel_slidePositionTable[0].y << 12;
+    fileSelCtrl.uiObjects[FILESEL_OBJ_PLAY_STYLE_ROW0_B].durationFP = 0;
+    fileSelCtrl.uiObjects[FILESEL_OBJ_PLAY_STYLE_ROW0_B].pos.x = (playStyleSel_slidePositionTable[0].x - 0x100) << 12;
+    fileSelCtrl.uiObjects[FILESEL_OBJ_PLAY_STYLE_ROW0_B].pos.y = playStyleSel_slidePositionTable[0].y << 12;
+    fileSelCtrl.uiObjects[FILESEL_OBJ_PLAY_STYLE_ROW1_A].durationFP = 0;
+    fileSelCtrl.uiObjects[FILESEL_OBJ_PLAY_STYLE_ROW1_A].pos.x = (playStyleSel_slidePositionTable[1].x - 0x100) << 12;
+    fileSelCtrl.uiObjects[FILESEL_OBJ_PLAY_STYLE_ROW1_A].pos.y = playStyleSel_slidePositionTable[1].y << 12;
+    fileSelCtrl.uiObjects[FILESEL_OBJ_PLAY_STYLE_ROW1_B].durationFP = 0;
+    fileSelCtrl.uiObjects[FILESEL_OBJ_PLAY_STYLE_ROW1_B].pos.x = (playStyleSel_slidePositionTable[1].x - 0x100) << 12;
+    fileSelCtrl.uiObjects[FILESEL_OBJ_PLAY_STYLE_ROW1_B].pos.y = playStyleSel_slidePositionTable[1].y << 12;
+    fileSelCtrl.uiObjects[FILESEL_OBJ_LIST_PANEL].durationFP = 0;
+    fileSelCtrl.uiObjects[FILESEL_OBJ_LIST_PANEL].pos.x = sListPanelPos[0] << 12;
+    fileSelCtrl.uiObjects[FILESEL_OBJ_LIST_PANEL].pos.y = (sListPanelPos[1] + sListPanelHiddenY) << 12;
+    UIObject_movePos(&fileSelCtrl.uiObjects[FILESEL_OBJ_PLAY_STYLE_ROW0_A], playStyleSel_slidePositionTable[0].x << 12, playStyleSel_slidePositionTable[0].y << 12, sViewMoveFrames, ANIMATION_CURVE_EASE_OUT);
+    UIObject_movePos(&fileSelCtrl.uiObjects[FILESEL_OBJ_PLAY_STYLE_ROW0_B], playStyleSel_slidePositionTable[0].x << 12, playStyleSel_slidePositionTable[0].y << 12, sViewMoveFrames, ANIMATION_CURVE_EASE_OUT);
+    UIObject_movePos(&fileSelCtrl.uiObjects[FILESEL_OBJ_PLAY_STYLE_ROW1_A], playStyleSel_slidePositionTable[1].x << 12, playStyleSel_slidePositionTable[1].y << 12, sViewMoveFrames, ANIMATION_CURVE_EASE_OUT);
+    UIObject_movePos(&fileSelCtrl.uiObjects[FILESEL_OBJ_PLAY_STYLE_ROW1_B], playStyleSel_slidePositionTable[1].x << 12, playStyleSel_slidePositionTable[1].y << 12, sViewMoveFrames, ANIMATION_CURVE_EASE_OUT);
+    UIObject_movePos(&fileSelCtrl.uiObjects[FILESEL_OBJ_LIST_PANEL], sListPanelPos[0] << 12, sListPanelPos[1] << 12, sViewMoveFrames, ANIMATION_CURVE_EASE_OUT);
 }
 
 // playStyleSelUIView::move(3) (0x020ab098): slides the list objects out to the right
 void playStyleSelUIView_move_out_return(playStyleSelUIView *self) {
     s32 duration = sViewMoveFrames;
-    UIObject_movePos(&playStyleSel_row0Object0, (playStyleSel_slidePositionTable[0].x + 0x100) << 12, playStyleSel_slidePositionTable[0].y << 12, duration, ANIMATION_CURVE_EASE_IN);
-    UIObject_movePos(&playStyleSel_row0Object1, (playStyleSel_slidePositionTable[0].x + 0x100) << 12, playStyleSel_slidePositionTable[0].y << 12, duration, ANIMATION_CURVE_EASE_IN);
-    UIObject_movePos(&playStyleSel_row1Object0, (playStyleSel_slidePositionTable[1].x + 0x100) << 12, playStyleSel_slidePositionTable[1].y << 12, duration, ANIMATION_CURVE_EASE_IN);
-    UIObject_movePos(&playStyleSel_row1Object1, (playStyleSel_slidePositionTable[1].x + 0x100) << 12, playStyleSel_slidePositionTable[1].y << 12, duration, ANIMATION_CURVE_EASE_IN);
-    UIObject_movePos(&fileSelListPanel, sListPanelPos[0] << 12, (sListPanelPos[1] + sListPanelHiddenY) << 12, duration, ANIMATION_CURVE_EASE_IN);
+    UIObject_movePos(&fileSelCtrl.uiObjects[FILESEL_OBJ_PLAY_STYLE_ROW0_A], (playStyleSel_slidePositionTable[0].x + 0x100) << 12, playStyleSel_slidePositionTable[0].y << 12, duration, ANIMATION_CURVE_EASE_IN);
+    UIObject_movePos(&fileSelCtrl.uiObjects[FILESEL_OBJ_PLAY_STYLE_ROW0_B], (playStyleSel_slidePositionTable[0].x + 0x100) << 12, playStyleSel_slidePositionTable[0].y << 12, duration, ANIMATION_CURVE_EASE_IN);
+    UIObject_movePos(&fileSelCtrl.uiObjects[FILESEL_OBJ_PLAY_STYLE_ROW1_A], (playStyleSel_slidePositionTable[1].x + 0x100) << 12, playStyleSel_slidePositionTable[1].y << 12, duration, ANIMATION_CURVE_EASE_IN);
+    UIObject_movePos(&fileSelCtrl.uiObjects[FILESEL_OBJ_PLAY_STYLE_ROW1_B], (playStyleSel_slidePositionTable[1].x + 0x100) << 12, playStyleSel_slidePositionTable[1].y << 12, duration, ANIMATION_CURVE_EASE_IN);
+    UIObject_movePos(&fileSelCtrl.uiObjects[FILESEL_OBJ_LIST_PANEL], sListPanelPos[0] << 12, (sListPanelPos[1] + sListPanelHiddenY) << 12, duration, ANIMATION_CURVE_EASE_IN);
 }
 
 // playStyleSelUIView::update() (0x020ab190): state machine of the play style select screen:
@@ -1616,7 +1612,7 @@ void playStyleSelUIView::vfunc1(void) {
     case 2:
         dispcnt = (volatile u32 *)0x04001000;
         *dispcnt = (*dispcnt & ~0x1f00) | 0x1900;
-        if (UIObject_getDurationRatio(&playStyleSel_row0Object0) == 0x1000) {
+        if (UIObject_getDurationRatio(&fileSelCtrl.uiObjects[FILESEL_OBJ_PLAY_STYLE_ROW0_A]) == 0x1000) {
             oldChoice = cursor;
             switch (keysPressed) {
             case 0x80:
@@ -1663,19 +1659,19 @@ void playStyleSelUIView::vfunc1(void) {
             if (oldChoice != cursor) {
                 SoundReq(0x3d);
             }
-            CTRL->uiObjects[3].durationFP = 0;
-            CTRL->uiObjects[3].pos.x = playStyleSel_cursorPosTable[cursor].x << 12;
-            CTRL->uiObjects[3].pos.y = playStyleSel_cursorPosTable[cursor].y << 12;
+            CTRL->uiObjects[FILESEL_OBJ_CURSOR].durationFP = 0;
+            CTRL->uiObjects[FILESEL_OBJ_CURSOR].pos.x = playStyleSel_cursorPosTable[cursor].x << 12;
+            CTRL->uiObjects[FILESEL_OBJ_CURSOR].pos.y = playStyleSel_cursorPosTable[cursor].y << 12;
             fileSelUIViewCtrl_addOamEntry_0ad964(CTRL, 3);
         }
         break;
     case 3:
-        if (UIObject_getDurationRatio(&playStyleSel_row0Object0) == 0x1000) {
+        if (UIObject_getDurationRatio(&fileSelCtrl.uiObjects[FILESEL_OBJ_PLAY_STYLE_ROW0_A]) == 0x1000) {
             basedUIView_pop_view(&fileSelCtrl);
         }
         break;
     case 4:
-        if (UIObject_getDurationRatio(&playStyleSel_row0Object0) == 0x1000 && wirelessState == 2) {
+        if (UIObject_getDurationRatio(&fileSelCtrl.uiObjects[FILESEL_OBJ_PLAY_STYLE_ROW0_A]) == 0x1000 && wirelessState == 2) {
             basedUIView_push_view(&fileSelCtrl, secondView);
         }
         break;
@@ -1711,7 +1707,7 @@ void playStyleSelUIView::vfunc1(void) {
 
 // Clears the text screen of the view and sends it to both screen layers.
 void playStyleSelUIView_clearScreen(playStyleSelUIView *self) {
-    FileSelectionTilemap *&bg1 = fileSelBuffers.bg1;
+    FileSelectionTilemap *&bg1 = fileSelCtrl.bg1ScreenBuffer;
     MIi_CpuClear32(0, bg1, sizeof(FileSelectionTilemap));
     DC_FlushRange(bg1, sizeof(FileSelectionTilemap));
     subTaskSendScr(1, bg1, 0, sizeof(FileSelectionTilemap));
@@ -1785,70 +1781,70 @@ void groupCreateUIView::leave(void) {
 
 // groupCreateUIView::move(0): places the list objects right of the screen and slides them in (0x020ab6d0)
 void groupCreateUIView_move_in(groupCreateUIView *self) {
-    fileSelCtrl.uiObjects[26].durationFP = 0;
-    fileSelCtrl.uiObjects[26].pos.x = (groupCreate_slidePositionTable[0].x + 0x100) << 12;
-    fileSelCtrl.uiObjects[26].pos.y = groupCreate_slidePositionTable[0].y << 12;
-    fileSelCtrl.uiObjects[27].durationFP = 0;
-    fileSelCtrl.uiObjects[27].pos.x = (groupCreate_slidePositionTable[0].x + 0x100) << 12;
-    fileSelCtrl.uiObjects[27].pos.y = groupCreate_slidePositionTable[0].y << 12;
-    fileSelCtrl.uiObjects[28].durationFP = 0;
-    fileSelCtrl.uiObjects[28].pos.x = (groupCreate_slidePositionTable[1].x + 0x100) << 12;
-    fileSelCtrl.uiObjects[28].pos.y = groupCreate_slidePositionTable[1].y << 12;
-    fileSelCtrl.uiObjects[29].durationFP = 0;
-    fileSelCtrl.uiObjects[29].pos.x = (groupCreate_slidePositionTable[1].x + 0x100) << 12;
-    fileSelCtrl.uiObjects[29].pos.y = groupCreate_slidePositionTable[1].y << 12;
-    fileSelCtrl.uiObjects[23].durationFP = 0;
-    fileSelCtrl.uiObjects[23].pos.x = sListPanelPos[0] << 12;
-    fileSelCtrl.uiObjects[23].pos.y = (sListPanelPos[1] + sListPanelHiddenY) << 12;
-    UIObject_movePos(&groupCreate_row0Object0, groupCreate_slidePositionTable[0].x << 12, groupCreate_slidePositionTable[0].y << 12, sViewMoveFrames, ANIMATION_CURVE_EASE_OUT);
-    UIObject_movePos(&groupCreate_row0Object1, groupCreate_slidePositionTable[0].x << 12, groupCreate_slidePositionTable[0].y << 12, sViewMoveFrames, ANIMATION_CURVE_EASE_OUT);
-    UIObject_movePos(&groupCreate_row1Object0, groupCreate_slidePositionTable[1].x << 12, groupCreate_slidePositionTable[1].y << 12, sViewMoveFrames, ANIMATION_CURVE_EASE_OUT);
-    UIObject_movePos(&groupCreate_row1Object1, groupCreate_slidePositionTable[1].x << 12, groupCreate_slidePositionTable[1].y << 12, sViewMoveFrames, ANIMATION_CURVE_EASE_OUT);
-    UIObject_movePos(&fileSelListPanel, sListPanelPos[0] << 12, sListPanelPos[1] << 12, sViewMoveFrames, ANIMATION_CURVE_EASE_OUT);
+    fileSelCtrl.uiObjects[FILESEL_OBJ_GROUP_CREATE_ROW0_A].durationFP = 0;
+    fileSelCtrl.uiObjects[FILESEL_OBJ_GROUP_CREATE_ROW0_A].pos.x = (groupCreate_slidePositionTable[0].x + 0x100) << 12;
+    fileSelCtrl.uiObjects[FILESEL_OBJ_GROUP_CREATE_ROW0_A].pos.y = groupCreate_slidePositionTable[0].y << 12;
+    fileSelCtrl.uiObjects[FILESEL_OBJ_GROUP_CREATE_ROW0_B].durationFP = 0;
+    fileSelCtrl.uiObjects[FILESEL_OBJ_GROUP_CREATE_ROW0_B].pos.x = (groupCreate_slidePositionTable[0].x + 0x100) << 12;
+    fileSelCtrl.uiObjects[FILESEL_OBJ_GROUP_CREATE_ROW0_B].pos.y = groupCreate_slidePositionTable[0].y << 12;
+    fileSelCtrl.uiObjects[FILESEL_OBJ_GROUP_CREATE_ROW1_A].durationFP = 0;
+    fileSelCtrl.uiObjects[FILESEL_OBJ_GROUP_CREATE_ROW1_A].pos.x = (groupCreate_slidePositionTable[1].x + 0x100) << 12;
+    fileSelCtrl.uiObjects[FILESEL_OBJ_GROUP_CREATE_ROW1_A].pos.y = groupCreate_slidePositionTable[1].y << 12;
+    fileSelCtrl.uiObjects[FILESEL_OBJ_GROUP_CREATE_ROW1_B].durationFP = 0;
+    fileSelCtrl.uiObjects[FILESEL_OBJ_GROUP_CREATE_ROW1_B].pos.x = (groupCreate_slidePositionTable[1].x + 0x100) << 12;
+    fileSelCtrl.uiObjects[FILESEL_OBJ_GROUP_CREATE_ROW1_B].pos.y = groupCreate_slidePositionTable[1].y << 12;
+    fileSelCtrl.uiObjects[FILESEL_OBJ_LIST_PANEL].durationFP = 0;
+    fileSelCtrl.uiObjects[FILESEL_OBJ_LIST_PANEL].pos.x = sListPanelPos[0] << 12;
+    fileSelCtrl.uiObjects[FILESEL_OBJ_LIST_PANEL].pos.y = (sListPanelPos[1] + sListPanelHiddenY) << 12;
+    UIObject_movePos(&fileSelCtrl.uiObjects[FILESEL_OBJ_GROUP_CREATE_ROW0_A], groupCreate_slidePositionTable[0].x << 12, groupCreate_slidePositionTable[0].y << 12, sViewMoveFrames, ANIMATION_CURVE_EASE_OUT);
+    UIObject_movePos(&fileSelCtrl.uiObjects[FILESEL_OBJ_GROUP_CREATE_ROW0_B], groupCreate_slidePositionTable[0].x << 12, groupCreate_slidePositionTable[0].y << 12, sViewMoveFrames, ANIMATION_CURVE_EASE_OUT);
+    UIObject_movePos(&fileSelCtrl.uiObjects[FILESEL_OBJ_GROUP_CREATE_ROW1_A], groupCreate_slidePositionTable[1].x << 12, groupCreate_slidePositionTable[1].y << 12, sViewMoveFrames, ANIMATION_CURVE_EASE_OUT);
+    UIObject_movePos(&fileSelCtrl.uiObjects[FILESEL_OBJ_GROUP_CREATE_ROW1_B], groupCreate_slidePositionTable[1].x << 12, groupCreate_slidePositionTable[1].y << 12, sViewMoveFrames, ANIMATION_CURVE_EASE_OUT);
+    UIObject_movePos(&fileSelCtrl.uiObjects[FILESEL_OBJ_LIST_PANEL], sListPanelPos[0] << 12, sListPanelPos[1] << 12, sViewMoveFrames, ANIMATION_CURVE_EASE_OUT);
 }
 
 // groupCreateUIView::move(2): places the list objects left of the screen and slides them in (0x020ab81c)
 void groupCreateUIView_move_in_return(groupCreateUIView *self) {
-    fileSelCtrl.uiObjects[26].durationFP = 0;
-    fileSelCtrl.uiObjects[26].pos.x = (groupCreate_slidePositionTable[0].x - 0x100) << 12;
-    fileSelCtrl.uiObjects[26].pos.y = groupCreate_slidePositionTable[0].y << 12;
-    fileSelCtrl.uiObjects[27].durationFP = 0;
-    fileSelCtrl.uiObjects[27].pos.x = (groupCreate_slidePositionTable[0].x - 0x100) << 12;
-    fileSelCtrl.uiObjects[27].pos.y = groupCreate_slidePositionTable[0].y << 12;
-    fileSelCtrl.uiObjects[28].durationFP = 0;
-    fileSelCtrl.uiObjects[28].pos.x = (groupCreate_slidePositionTable[1].x - 0x100) << 12;
-    fileSelCtrl.uiObjects[28].pos.y = groupCreate_slidePositionTable[1].y << 12;
-    fileSelCtrl.uiObjects[29].durationFP = 0;
-    fileSelCtrl.uiObjects[29].pos.x = (groupCreate_slidePositionTable[1].x - 0x100) << 12;
-    fileSelCtrl.uiObjects[29].pos.y = groupCreate_slidePositionTable[1].y << 12;
-    fileSelCtrl.uiObjects[23].durationFP = 0;
-    fileSelCtrl.uiObjects[23].pos.x = sListPanelPos[0] << 12;
-    fileSelCtrl.uiObjects[23].pos.y = (sListPanelPos[1] + sListPanelHiddenY) << 12;
-    UIObject_movePos(&groupCreate_row0Object0, groupCreate_slidePositionTable[0].x << 12, groupCreate_slidePositionTable[0].y << 12, sViewMoveFrames, ANIMATION_CURVE_EASE_OUT);
-    UIObject_movePos(&groupCreate_row0Object1, groupCreate_slidePositionTable[0].x << 12, groupCreate_slidePositionTable[0].y << 12, sViewMoveFrames, ANIMATION_CURVE_EASE_OUT);
-    UIObject_movePos(&groupCreate_row1Object0, groupCreate_slidePositionTable[1].x << 12, groupCreate_slidePositionTable[1].y << 12, sViewMoveFrames, ANIMATION_CURVE_EASE_OUT);
-    UIObject_movePos(&groupCreate_row1Object1, groupCreate_slidePositionTable[1].x << 12, groupCreate_slidePositionTable[1].y << 12, sViewMoveFrames, ANIMATION_CURVE_EASE_OUT);
-    UIObject_movePos(&fileSelListPanel, sListPanelPos[0] << 12, sListPanelPos[1] << 12, sViewMoveFrames, ANIMATION_CURVE_EASE_OUT);
+    fileSelCtrl.uiObjects[FILESEL_OBJ_GROUP_CREATE_ROW0_A].durationFP = 0;
+    fileSelCtrl.uiObjects[FILESEL_OBJ_GROUP_CREATE_ROW0_A].pos.x = (groupCreate_slidePositionTable[0].x - 0x100) << 12;
+    fileSelCtrl.uiObjects[FILESEL_OBJ_GROUP_CREATE_ROW0_A].pos.y = groupCreate_slidePositionTable[0].y << 12;
+    fileSelCtrl.uiObjects[FILESEL_OBJ_GROUP_CREATE_ROW0_B].durationFP = 0;
+    fileSelCtrl.uiObjects[FILESEL_OBJ_GROUP_CREATE_ROW0_B].pos.x = (groupCreate_slidePositionTable[0].x - 0x100) << 12;
+    fileSelCtrl.uiObjects[FILESEL_OBJ_GROUP_CREATE_ROW0_B].pos.y = groupCreate_slidePositionTable[0].y << 12;
+    fileSelCtrl.uiObjects[FILESEL_OBJ_GROUP_CREATE_ROW1_A].durationFP = 0;
+    fileSelCtrl.uiObjects[FILESEL_OBJ_GROUP_CREATE_ROW1_A].pos.x = (groupCreate_slidePositionTable[1].x - 0x100) << 12;
+    fileSelCtrl.uiObjects[FILESEL_OBJ_GROUP_CREATE_ROW1_A].pos.y = groupCreate_slidePositionTable[1].y << 12;
+    fileSelCtrl.uiObjects[FILESEL_OBJ_GROUP_CREATE_ROW1_B].durationFP = 0;
+    fileSelCtrl.uiObjects[FILESEL_OBJ_GROUP_CREATE_ROW1_B].pos.x = (groupCreate_slidePositionTable[1].x - 0x100) << 12;
+    fileSelCtrl.uiObjects[FILESEL_OBJ_GROUP_CREATE_ROW1_B].pos.y = groupCreate_slidePositionTable[1].y << 12;
+    fileSelCtrl.uiObjects[FILESEL_OBJ_LIST_PANEL].durationFP = 0;
+    fileSelCtrl.uiObjects[FILESEL_OBJ_LIST_PANEL].pos.x = sListPanelPos[0] << 12;
+    fileSelCtrl.uiObjects[FILESEL_OBJ_LIST_PANEL].pos.y = (sListPanelPos[1] + sListPanelHiddenY) << 12;
+    UIObject_movePos(&fileSelCtrl.uiObjects[FILESEL_OBJ_GROUP_CREATE_ROW0_A], groupCreate_slidePositionTable[0].x << 12, groupCreate_slidePositionTable[0].y << 12, sViewMoveFrames, ANIMATION_CURVE_EASE_OUT);
+    UIObject_movePos(&fileSelCtrl.uiObjects[FILESEL_OBJ_GROUP_CREATE_ROW0_B], groupCreate_slidePositionTable[0].x << 12, groupCreate_slidePositionTable[0].y << 12, sViewMoveFrames, ANIMATION_CURVE_EASE_OUT);
+    UIObject_movePos(&fileSelCtrl.uiObjects[FILESEL_OBJ_GROUP_CREATE_ROW1_A], groupCreate_slidePositionTable[1].x << 12, groupCreate_slidePositionTable[1].y << 12, sViewMoveFrames, ANIMATION_CURVE_EASE_OUT);
+    UIObject_movePos(&fileSelCtrl.uiObjects[FILESEL_OBJ_GROUP_CREATE_ROW1_B], groupCreate_slidePositionTable[1].x << 12, groupCreate_slidePositionTable[1].y << 12, sViewMoveFrames, ANIMATION_CURVE_EASE_OUT);
+    UIObject_movePos(&fileSelCtrl.uiObjects[FILESEL_OBJ_LIST_PANEL], sListPanelPos[0] << 12, sListPanelPos[1] << 12, sViewMoveFrames, ANIMATION_CURVE_EASE_OUT);
 }
 
 // groupCreateUIView::move(3) (0x020ab968): slides the list objects out to the right
 void groupCreateUIView_move_out_return(groupCreateUIView *self) {
     s32 duration = sViewMoveFrames;
-    UIObject_movePos(&groupCreate_row0Object0, (groupCreate_slidePositionTable[0].x + 0x100) << 12, groupCreate_slidePositionTable[0].y << 12, duration, ANIMATION_CURVE_EASE_IN);
-    UIObject_movePos(&groupCreate_row0Object1, (groupCreate_slidePositionTable[0].x + 0x100) << 12, groupCreate_slidePositionTable[0].y << 12, duration, ANIMATION_CURVE_EASE_IN);
-    UIObject_movePos(&groupCreate_row1Object0, (groupCreate_slidePositionTable[1].x + 0x100) << 12, groupCreate_slidePositionTable[1].y << 12, duration, ANIMATION_CURVE_EASE_IN);
-    UIObject_movePos(&groupCreate_row1Object1, (groupCreate_slidePositionTable[1].x + 0x100) << 12, groupCreate_slidePositionTable[1].y << 12, duration, ANIMATION_CURVE_EASE_IN);
-    UIObject_movePos(&fileSelListPanel, sListPanelPos[0] << 12, (sListPanelPos[1] + sListPanelHiddenY) << 12, duration, ANIMATION_CURVE_EASE_IN);
+    UIObject_movePos(&fileSelCtrl.uiObjects[FILESEL_OBJ_GROUP_CREATE_ROW0_A], (groupCreate_slidePositionTable[0].x + 0x100) << 12, groupCreate_slidePositionTable[0].y << 12, duration, ANIMATION_CURVE_EASE_IN);
+    UIObject_movePos(&fileSelCtrl.uiObjects[FILESEL_OBJ_GROUP_CREATE_ROW0_B], (groupCreate_slidePositionTable[0].x + 0x100) << 12, groupCreate_slidePositionTable[0].y << 12, duration, ANIMATION_CURVE_EASE_IN);
+    UIObject_movePos(&fileSelCtrl.uiObjects[FILESEL_OBJ_GROUP_CREATE_ROW1_A], (groupCreate_slidePositionTable[1].x + 0x100) << 12, groupCreate_slidePositionTable[1].y << 12, duration, ANIMATION_CURVE_EASE_IN);
+    UIObject_movePos(&fileSelCtrl.uiObjects[FILESEL_OBJ_GROUP_CREATE_ROW1_B], (groupCreate_slidePositionTable[1].x + 0x100) << 12, groupCreate_slidePositionTable[1].y << 12, duration, ANIMATION_CURVE_EASE_IN);
+    UIObject_movePos(&fileSelCtrl.uiObjects[FILESEL_OBJ_LIST_PANEL], sListPanelPos[0] << 12, (sListPanelPos[1] + sListPanelHiddenY) << 12, duration, ANIMATION_CURVE_EASE_IN);
 }
 
 // groupCreateUIView::move(1) (0x020aba60): slides the list objects out to the left
 void groupCreateUIView_move_out(groupCreateUIView *self) {
     s32 duration = sViewMoveFrames;
-    UIObject_movePos(&groupCreate_row0Object0, (groupCreate_slidePositionTable[0].x - 0x100) << 12, groupCreate_slidePositionTable[0].y << 12, duration, ANIMATION_CURVE_EASE_IN);
-    UIObject_movePos(&groupCreate_row0Object1, (groupCreate_slidePositionTable[0].x - 0x100) << 12, groupCreate_slidePositionTable[0].y << 12, duration, ANIMATION_CURVE_EASE_IN);
-    UIObject_movePos(&groupCreate_row1Object0, (groupCreate_slidePositionTable[1].x - 0x100) << 12, groupCreate_slidePositionTable[1].y << 12, duration, ANIMATION_CURVE_EASE_IN);
-    UIObject_movePos(&groupCreate_row1Object1, (groupCreate_slidePositionTable[1].x - 0x100) << 12, groupCreate_slidePositionTable[1].y << 12, duration, ANIMATION_CURVE_EASE_IN);
-    UIObject_movePos(&fileSelListPanel, sListPanelPos[0] << 12, (sListPanelPos[1] + sListPanelHiddenY) << 12, duration, ANIMATION_CURVE_EASE_IN);
+    UIObject_movePos(&fileSelCtrl.uiObjects[FILESEL_OBJ_GROUP_CREATE_ROW0_A], (groupCreate_slidePositionTable[0].x - 0x100) << 12, groupCreate_slidePositionTable[0].y << 12, duration, ANIMATION_CURVE_EASE_IN);
+    UIObject_movePos(&fileSelCtrl.uiObjects[FILESEL_OBJ_GROUP_CREATE_ROW0_B], (groupCreate_slidePositionTable[0].x - 0x100) << 12, groupCreate_slidePositionTable[0].y << 12, duration, ANIMATION_CURVE_EASE_IN);
+    UIObject_movePos(&fileSelCtrl.uiObjects[FILESEL_OBJ_GROUP_CREATE_ROW1_A], (groupCreate_slidePositionTable[1].x - 0x100) << 12, groupCreate_slidePositionTable[1].y << 12, duration, ANIMATION_CURVE_EASE_IN);
+    UIObject_movePos(&fileSelCtrl.uiObjects[FILESEL_OBJ_GROUP_CREATE_ROW1_B], (groupCreate_slidePositionTable[1].x - 0x100) << 12, groupCreate_slidePositionTable[1].y << 12, duration, ANIMATION_CURVE_EASE_IN);
+    UIObject_movePos(&fileSelCtrl.uiObjects[FILESEL_OBJ_LIST_PANEL], sListPanelPos[0] << 12, (sListPanelPos[1] + sListPanelHiddenY) << 12, duration, ANIMATION_CURVE_EASE_IN);
 }
 
 // groupCreateUIView::update (0x020abb58): the per-frame state machine of the group creation view
@@ -1876,7 +1872,7 @@ void groupCreateUIView::vfunc1(void) {
         break;
     case 2:
         *(u32 *)0x04001000 = (*(u32 *)0x04001000 & ~0x1f00) | 0x1900;
-        if (UIObject_getDurationRatio(&groupCreate_row0Object0) == 0x1000) {
+        if (UIObject_getDurationRatio(&fileSelCtrl.uiObjects[FILESEL_OBJ_GROUP_CREATE_ROW0_A]) == 0x1000) {
             s8 oldCursor = cursor;
 
             switch (keysPressed) {
@@ -1915,14 +1911,14 @@ void groupCreateUIView::vfunc1(void) {
             if (oldCursor != cursor) {
                 SoundReq(0x3d);
             }
-            CTRL->uiObjects[3].durationFP = 0;
-            CTRL->uiObjects[3].pos.x = groupCreate_cursorPosTable[cursor].x << 12;
-            CTRL->uiObjects[3].pos.y = groupCreate_cursorPosTable[cursor].y << 12;
+            CTRL->uiObjects[FILESEL_OBJ_CURSOR].durationFP = 0;
+            CTRL->uiObjects[FILESEL_OBJ_CURSOR].pos.x = groupCreate_cursorPosTable[cursor].x << 12;
+            CTRL->uiObjects[FILESEL_OBJ_CURSOR].pos.y = groupCreate_cursorPosTable[cursor].y << 12;
             fileSelUIViewCtrl_addOamEntry_0ad964(CTRL, 3);
         }
         break;
     case 3:
-        if (UIObject_getDurationRatio(&groupCreate_row0Object0) == 0x1000) {
+        if (UIObject_getDurationRatio(&fileSelCtrl.uiObjects[FILESEL_OBJ_GROUP_CREATE_ROW0_A]) == 0x1000) {
             if (wirelessState == 0) {
                 basedUIView_pop_view(&fileSelCtrl);
             } else if (wirelessState != 3) {
@@ -1939,12 +1935,12 @@ void groupCreateUIView::vfunc1(void) {
         }
         break;
     case 5:
-        if (UIObject_getDurationRatio(&groupCreate_row0Object0) == 0x1000) {
+        if (UIObject_getDurationRatio(&fileSelCtrl.uiObjects[FILESEL_OBJ_GROUP_CREATE_ROW0_A]) == 0x1000) {
             fileSelCtrl.pendingFlag = 0x84;
         }
         break;
     case 6:
-        if (UIObject_getDurationRatio(&groupCreate_row0Object0) == 0x1000) {
+        if (UIObject_getDurationRatio(&fileSelCtrl.uiObjects[FILESEL_OBJ_GROUP_CREATE_ROW0_A]) == 0x1000) {
             entries[entryCount++] = 1;
             basedUIView_push_view(&fileSelCtrl, secondView);
         }
@@ -1966,9 +1962,9 @@ void groupCreateUIView::vfunc1(void) {
             return;
         }
         if (timer > 0x3c) {
-            CTRL->uiObjects[0x35].durationFP = 0;
-            CTRL->uiObjects[0x35].pos.x = uiWaitDialog_position[0] << 12;
-            CTRL->uiObjects[0x35].pos.y = uiWaitDialog_position[1] << 12;
+            CTRL->uiObjects[FILESEL_OBJ_WAIT_DIALOG].durationFP = 0;
+            CTRL->uiObjects[FILESEL_OBJ_WAIT_DIALOG].pos.x = uiWaitDialog_position[0] << 12;
+            CTRL->uiObjects[FILESEL_OBJ_WAIT_DIALOG].pos.y = uiWaitDialog_position[1] << 12;
             fileSelUIViewCtrl_addOamEntry_0ad964(CTRL, 0x35);
             if (keysPressed == 1) {
                 subtask_dialogDelete();

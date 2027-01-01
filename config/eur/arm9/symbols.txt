@@ -3900,22 +3900,22 @@ PlLedgeJump_Land kind:label(thumb) addr:0x0208bb58
 PlBonk kind:label(thumb) addr:0x0208bb8c
 PlBonk_Init kind:label(thumb) addr:0x0208bb9c
 PlBonk_Fly kind:label(thumb) addr:0x0208bc24
-Knife_Sound_Archive_ctor kind:function(arm,size=0x10) addr:0x0208bcd4
-_ZN5Knife5Sound7Archive4dtorEv kind:function(arm,size=0x4) addr:0x0208bce4
-_ZN5Knife5Sound7Archive12deletingDtorEv kind:function(arm,size=0x14) addr:0x0208bce8
-Knife_Sound_Archive_dtorBase kind:function(arm,size=0x4) addr:0x0208bcfc
+_ZN5Knife5Sound7ArchiveC2Ev kind:function(arm,size=0x10) addr:0x0208bcd4
+_ZN5Knife5Sound7ArchiveD1Ev kind:function(arm,size=0x4) addr:0x0208bce4
+_ZN5Knife5Sound7ArchiveD0Ev kind:function(arm,size=0x14) addr:0x0208bce8
+_ZN5Knife5Sound7ArchiveD2Ev kind:function(arm,size=0x4) addr:0x0208bcfc
 Knife_Sound_Archive_apply kind:function(arm,size=0x24) addr:0x0208bd00
 knifeSoundSetupPlayers kind:function(arm,size=0x10) addr:0x0208bd24
 Knife_Sound_ArchivePlayer_startSequenceArchive kind:function(arm,size=0x74) addr:0x0208bd34
 Knife_Sound_ArchivePlayer_startSequence kind:function(arm,size=0x44) addr:0x0208bda8
-knifeSoundClearWord kind:function(arm,size=0xc) addr:0x0208bdec
+_ZN5Knife5Sound11DataManagerC1Ev kind:function(arm,size=0xc) addr:0x0208bdec
 knifeSoundSetWordReturnOne kind:function(arm,size=0xc) addr:0x0208bdf8
 Knife_Sound_DataManager_loadGroup kind:function(arm,size=0x54) addr:0x0208be04
 Knife_Sound_DataManager_loadSequence kind:function(arm,size=0x54) addr:0x0208be58
-Knife_Sound_Handle_Handle kind:function(arm,size=0x20) addr:0x0208beac
-_ZN5Knife5Sound6Handle4dtorEv kind:function(arm,size=0x4) addr:0x0208becc
-_ZN5Knife5Sound6Handle12deletingDtorEv kind:function(arm,size=0x14) addr:0x0208bed0
-Knife_Sound_Handle_dtorBase kind:function(arm,size=0x4) addr:0x0208bee4
+_ZN5Knife5Sound6HandleC2Ev kind:function(arm,size=0x20) addr:0x0208beac
+_ZN5Knife5Sound6HandleD1Ev kind:function(arm,size=0x4) addr:0x0208becc
+_ZN5Knife5Sound6HandleD0Ev kind:function(arm,size=0x14) addr:0x0208bed0
+_ZN5Knife5Sound6HandleD2Ev kind:function(arm,size=0x4) addr:0x0208bee4
 _ZNK5Knife5Sound6Handle7isValidEv kind:function(arm,size=0x8) addr:0x0208bee8
 knifeSoundGetFlag0e kind:function(arm,size=0x8) addr:0x0208bef0
 Knife_Sound_Handle_reset kind:function(arm,size=0x68) addr:0x0208bef8
@@ -3923,23 +3923,23 @@ Knife_Sound_Handle_volume kind:function(arm,size=0x84) addr:0x0208bf60
 Knife_Sound_Handle_stop kind:function(arm,size=0x70) addr:0x0208bfe4
 Knife_Sound_Handle_pause kind:function(arm,size=0x14) addr:0x0208c054
 Knife_Sound_Handle_update kind:function(arm,size=0x120) addr:0x0208c068
-Knife_Sound_HandleFactory_HandleFactory kind:function(arm,size=0x40) addr:0x0208c188
-Knife_Sound_HandleFactory_dtor_HandleFactory kind:function(arm,size=0x24) addr:0x0208c1c8
+_ZN5Knife5Sound13HandleFactoryC1Ev kind:function(arm,size=0x40) addr:0x0208c188
+_ZN5Knife5Sound13HandleFactoryD1Ev kind:function(arm,size=0x24) addr:0x0208c1c8
 Knife_Sound_HandleFactory_update kind:function(arm,size=0x64) addr:0x0208c1ec
 Knife_Sound_HandleFactory_create kind:function(arm,size=0x54) addr:0x0208c250
 Knife_Sound_HandleFactory_release kind:function(arm,size=0x3c) addr:0x0208c2a4
 Knife_Sound_HandleFactory_find kind:function(arm,size=0x64) addr:0x0208c2e0
 Knife_Sound_HandleFactory_pause kind:function(arm,size=0x5c) addr:0x0208c344
-Knife_Sound_StaticObject_clear kind:function(arm,size=0xc) addr:0x0208c3a0
-Knife_Sound_StaticObject_dtor kind:function(arm,size=0x4) addr:0x0208c3ac
+_ZN5Knife5Sound4HeapC1Ev kind:function(arm,size=0xc) addr:0x0208c3a0
+_ZN5Knife5Sound4HeapD1Ev kind:function(arm,size=0x4) addr:0x0208c3ac
 Knife_Sound_Heap_initialize kind:function(arm,size=0x28) addr:0x0208c3b0
-Knife_Sound_MemoryArchive_ctor kind:function(arm,size=0x20) addr:0x0208c3d8
-_ZN5Knife5Sound13MemoryArchive4dtorEv kind:function(arm,size=0x14) addr:0x0208c3f8
-_ZN5Knife5Sound13MemoryArchive12deletingDtorEv kind:function(arm,size=0x1c) addr:0x0208c40c
+_ZN5Knife5Sound13MemoryArchiveC1Ev kind:function(arm,size=0x20) addr:0x0208c3d8
+_ZN5Knife5Sound13MemoryArchiveD1Ev kind:function(arm,size=0x14) addr:0x0208c3f8
+_ZN5Knife5Sound13MemoryArchiveD0Ev kind:function(arm,size=0x1c) addr:0x0208c40c
 Knife_Sound_MemoryArchive_initialize kind:function(arm,size=0x14) addr:0x0208c428
-Knife_Sound_SequenceHandle_ctor kind:function(arm,size=0x20) addr:0x0208c43c
-_ZN5Knife5Sound14SequenceHandle4dtorEv kind:function(arm,size=0x14) addr:0x0208c45c
-_ZN5Knife5Sound14SequenceHandle12deletingDtorEv kind:function(arm,size=0x1c) addr:0x0208c470
+_ZN5Knife5Sound14SequenceHandleC1Ev kind:function(arm,size=0x20) addr:0x0208c43c
+_ZN5Knife5Sound14SequenceHandleD1Ev kind:function(arm,size=0x14) addr:0x0208c45c
+_ZN5Knife5Sound14SequenceHandleD0Ev kind:function(arm,size=0x1c) addr:0x0208c470
 _ZNK5Knife5Sound14SequenceHandle7isValidEv kind:function(arm,size=0x14) addr:0x0208c48c
 Knife_Sound_SequenceHandle_fwdPlayer_08c4a0 kind:function(arm,size=0x10) addr:0x0208c4a0
 Knife_Sound_SequenceHandle_getPlayerNumber kind:function(arm,size=0x14) addr:0x0208c4b0
@@ -3957,24 +3957,24 @@ Knife_Sound_System_createHandle kind:function(arm,size=0x14) addr:0x0208c63c
 Knife_Sound_System_releaseHandle kind:function(arm,size=0x18) addr:0x0208c650
 Knife_Sound_System_findHandle kind:function(arm,size=0x18) addr:0x0208c668
 Knife_Sound_System_getWaveHandle kind:function(arm,size=0x10) addr:0x0208c680
-Knife_Sound_System_destroyWaveHandles kind:function(arm,size=0x24) addr:0x0208c690
-Knife_File_Entity_ctor kind:function(arm,size=0x40) addr:0x0208c6b4
-_ZN5Knife4File6Entity4dtorEv kind:function(arm,size=0x2c) addr:0x0208c6f4
-_ZN5Knife4File6Entity12deletingDtorEv kind:function(arm,size=0x3c) addr:0x0208c720
+__arraydtor$1899 kind:function(arm,size=0x24) addr:0x0208c690 local
+_ZN5Knife4File6EntityC1EPKc kind:function(arm,size=0x40) addr:0x0208c6b4
+_ZN5Knife4File6EntityD1Ev kind:function(arm,size=0x2c) addr:0x0208c6f4
+_ZN5Knife4File6EntityD0Ev kind:function(arm,size=0x3c) addr:0x0208c720
 Knife_File_Entity_fwd_08c75c kind:function(arm,size=0x10) addr:0x0208c75c
 Knife_File_Entity_getField54 kind:function(arm,size=0x8) addr:0x0208c76c
 Knife_File_Entity_getField58 kind:function(arm,size=0x8) addr:0x0208c774
 Knife_File_Entity_isReadDone kind:function(arm,size=0x8) addr:0x0208c77c
 Knife_File_Entity_sync kind:function(arm,size=0x28) addr:0x0208c784
 _ZN5Knife4File6Entity4readEv kind:function(arm,size=0x80) addr:0x0208c7ac
-_ZN5Knife4File4List12deletingDtorEv kind:function(arm,size=0x3c) addr:0x0208c82c
-_ZN5Knife4File4List4dtorEv kind:function(arm,size=0x2c) addr:0x0208c868
+_ZN5Knife4File4ListD0Ev kind:function(arm,size=0x3c) addr:0x0208c82c
+_ZN5Knife4File4ListD1Ev kind:function(arm,size=0x2c) addr:0x0208c868
 _ZN5Knife4File6System14threadFunctionEPv kind:function(arm,size=0xd4) addr:0x0208c894
 _ZN5Knife4File6System10initializeEm kind:function(arm,size=0xc0) addr:0x0208c968
 _ZN5Knife4File6System11yieldThreadEv kind:function(arm,size=0xc) addr:0x0208ca28
 _ZN5Knife4File6System5allocEPKc kind:function(arm,size=0x9c) addr:0x0208ca34
 _ZN5Knife4File6System7releaseEPNS0_6EntityE kind:function(arm,size=0x24) addr:0x0208cad0
-_ZN5Knife4File6System10allocGroupEt kind:function(arm,size=0x80) addr:0x0208caf4
+_Z17m4aAllocWaveGroupt kind:function(arm,size=0x80) addr:0x0208caf4
 _Z15m4aLoadWaveDatat kind:function(arm,size=0x20) addr:0x0208cb74
 _Z15m4aLockWaveDatat kind:function(arm,size=0x54) addr:0x0208cb94
 _Z17m4aUnlockWaveDatat kind:function(arm,size=0x50) addr:0x0208cbe8
@@ -4211,9 +4211,9 @@ _ZNK5Knife7Message13CES_ISO8859_118readFirstCharacterEPKvmPm kind:function(arm,s
 _ZNK5Knife7Message9CES_ASCII7convertEPvml kind:function(arm,size=0x2c) addr:0x02090424
 _ZNK5Knife7Message9CES_ASCII12getCharCountEPKvm kind:function(arm,size=0x10) addr:0x02090450
 _ZNK5Knife7Message9CES_ASCII18readFirstCharacterEPKvmPm kind:function(arm,size=0x50) addr:0x02090460
-Knife_Sound_WaveHandle_WaveHandle kind:function(arm,size=0x30) addr:0x020904b0
-_ZN5Knife5Sound10WaveHandle4dtorEv kind:function(arm,size=0x14) addr:0x020904e0
-_ZN5Knife5Sound10WaveHandle12deletingDtorEv kind:function(arm,size=0x1c) addr:0x020904f4
+_ZN5Knife5Sound10WaveHandleC1Ev kind:function(arm,size=0x30) addr:0x020904b0
+_ZN5Knife5Sound10WaveHandleD1Ev kind:function(arm,size=0x14) addr:0x020904e0
+_ZN5Knife5Sound10WaveHandleD0Ev kind:function(arm,size=0x1c) addr:0x020904f4
 Knife_Sound_WaveHandle_setFlagByte kind:function(arm,size=0x8) addr:0x02090510
 _ZN5Knife5Sound10WaveHandle8finalizeEv kind:function(arm,size=0x38) addr:0x02090518
 _ZNK5Knife5Sound10WaveHandle7isValidEv kind:function(arm,size=0x28) addr:0x02090550
@@ -4640,7 +4640,7 @@ Knife_Message_GetRenderTarget kind:function(arm,size=0x20) addr:0x020a2efc
 _ZN5Knife7Message18i_InitRenderTargetEiPNS0_12RenderTargetEPKNS0_19TextRenderSceneInfoENS0_8LanguageE kind:function(arm,size=0x218) addr:0x020a2f1c
 Knife_Message_i_IsExText kind:function(arm,size=0x2c) addr:0x020a3134
 _ZN5Knife7Message12RenderTargetD0Ev kind:function(arm,size=0x28) addr:0x020a3160
-Knife_Message_destroyPictogramRenderers kind:function(arm,size=0x24) addr:0x020a3188
+__arraydtor$2222 kind:function(arm,size=0x24) addr:0x020a3188 local
 GetSubtaskPlayerStatus kind:function(arm,size=0x3c4) addr:0x020a31ac
 GetSubtaskRadarStatus kind:function(arm,size=0x208) addr:0x020a3570
 Knife_Message_setPendingPtr kind:function(arm,size=0x10) addr:0x020a3778
@@ -4921,7 +4921,7 @@ _Z28subTask_staffroll_setFlagOffv kind:function(arm,size=0x14) addr:0x020ae280
 _Z24subTask_staffroll_cutoutv kind:function(arm,size=0x24) addr:0x020ae294
 _Z30subTask_staffroll_start_finalev kind:function(arm,size=0x2c) addr:0x020ae2b8
 subTask_staffroll_isReady kind:function(arm,size=0x10) addr:0x020ae2e4
-_Z38subTask_staffroll_destroyRenderTargetsv kind:function(arm,size=0x24) addr:0x020ae2f4
+__arraydtor$2358 kind:function(arm,size=0x24) addr:0x020ae2f4 local
 Knife_Comm_GetPlayerNoByAID kind:function(arm,size=0x20) addr:0x020ae318
 Knife_Comm_GetAIDByPlayerNo kind:function(arm,size=0x20) addr:0x020ae338
 Knife_Comm_setPlayerBit kind:function(arm,size=0x58) addr:0x020ae358
@@ -8373,8 +8373,8 @@ singlePlayTurnFacings kind:data(any) addr:0x020ddb30
 singlePlayFacingKeyMasks kind:data(any) addr:0x020ddb38
 singlePlayDirWallMasks kind:data(any) addr:0x020ddb40
 wirelessIconPalettes kind:data(any) addr:0x020ddb80 local
-@3279 kind:data(any) addr:0x020ddba0 local
-@3277 kind:data(any) addr:0x020ddba4 local
+@3294 kind:data(any) addr:0x020ddba0 local
+@3292 kind:data(any) addr:0x020ddba4 local
 lobbyTextTargets kind:data(any) addr:0x020ddbac local
 set6cBobOffsets kind:data(any) addr:0x020ddc7c local
 knifeHudArrowBobOffsets kind:data(any) addr:0x020ddc84 local
@@ -8455,20 +8455,20 @@ fileSelLabelPos kind:data(any) addr:0x020de8fc
 fileSelCursorPos kind:data(any) addr:0x020de914
 fileSelRowPos kind:data(any) addr:0x020de92c
 groupSelCursorPos kind:data(any) addr:0x020de944
-@3036 kind:data(any) addr:0x020de964 local
-@3176 kind:data(any) addr:0x020de998 local
+@3043 kind:data(any) addr:0x020de964 local
+@3183 kind:data(any) addr:0x020de998 local
 dialogSpecTable kind:data(any) addr:0x020de9f8
-@2839 kind:data(any) addr:0x020dea58 local
+@2851 kind:data(any) addr:0x020dea58 local
 aidConvMapTwoPlayers kind:data(any) addr:0x020deab8 local
 playerNoByAidTable kind:data(any) addr:0x020deac8 local
 aidByPlayerNoTable kind:data(any) addr:0x020deb28 local
-@3043 kind:data(any) addr:0x020deb88 local
+@3055 kind:data(any) addr:0x020deb88 local
 nameEntryHanDakuonChars kind:data(any) addr:0x020deb90 local
 nameEntryTabPos kind:data(any) addr:0x020deba8 local
 nameEntryDakuonChars kind:data(any) addr:0x020debc8 local
 nameEntryUpperCharTable kind:data(any) addr:0x020dec1c local
 nameEntryLowerCharTable kind:data(any) addr:0x020deca0 local
-@2731 kind:data(any) addr:0x020ded24 local
+@2743 kind:data(any) addr:0x020ded24 local
 linkPalTable kind:data(any) addr:0x020ded44
 lobbyColorPanelPos kind:data(any) addr:0x020ded4c
 lobbyStatusPanelPos kind:data(any) addr:0x020ded54
@@ -8478,7 +8478,7 @@ lobbySendNibbleShift kind:data(any) addr:0x020ded94
 lobbyRecvNibbleShift kind:data(any) addr:0x020deda4
 lobbyColorOwnerShift kind:data(any) addr:0x020dedb4
 lobbyConfirmShift kind:data(any) addr:0x020dedc4
-@3035 kind:data(any) addr:0x020dedd4 local
+@3047 kind:data(any) addr:0x020dedd4 local
 bmpCanvasOps kind:data(any) addr:0x020deed4
 scrollButtonParams kind:data(any) addr:0x020deee0 local
 data_020deee8 kind:data(any) addr:0x020deee8
@@ -8505,33 +8505,33 @@ charCanvasVtbl1D kind:data(any) addr:0x020df138
 recordShapeTable kind:data(any) addr:0x020df144
 obj_oamShapeTable kind:data(any) addr:0x020df164
 bgCntRegs kind:data(any) addr:0x020df1a4
-@3203 kind:data(any) addr:0x020df1c4 local
-@3244 kind:data(any) addr:0x020df1c8 local
-@3240 kind:data(any) addr:0x020df1d0 local
-@3242 kind:data(any) addr:0x020df1d8 local
-@3293 kind:data(any) addr:0x020df1e0 local
-@3243 kind:data(any) addr:0x020df1e8 local
+@3215 kind:data(any) addr:0x020df1c4 local
+@3256 kind:data(any) addr:0x020df1c8 local
+@3252 kind:data(any) addr:0x020df1d0 local
+@3254 kind:data(any) addr:0x020df1d8 local
+@3305 kind:data(any) addr:0x020df1e0 local
+@3252 kind:data(any) addr:0x020df1e8 local
 aButtonBlinkOffsetsY kind:data(any) addr:0x020df200 local
 __sinit_load_lists.cpp kind:function(arm,size=0x74) addr:0x020df208 local
-__sinit_020df27c kind:function(arm,size=0x78) addr:0x020df27c
-__sinit_020df2f4 kind:function(arm,size=0x40) addr:0x020df2f4
-__sinit_020df334 kind:function(arm,size=0x64) addr:0x020df334
-__sinit_020df398 kind:function(arm,size=0x48) addr:0x020df398
-__sinit_020df3e0 kind:function(arm,size=0x78) addr:0x020df3e0
-__sinit_020df458 kind:function(arm,size=0x18) addr:0x020df458
-__sinit_020df470 kind:function(arm,size=0xa0) addr:0x020df470
+__sinit_knife_sound.cpp kind:function(arm,size=0x78) addr:0x020df27c local
+__sinit_knife_file_system.cpp kind:function(arm,size=0x40) addr:0x020df2f4 local
+__sinit_m4a.cpp kind:function(arm,size=0x64) addr:0x020df334 local
+__sinit_ces.cpp kind:function(arm,size=0x48) addr:0x020df398 local
+__sinit_textrender_scene.cpp kind:function(arm,size=0x78) addr:0x020df3e0 local
+__sinit_fileselui.cpp kind:function(arm,size=0x18) addr:0x020df458 local
+__sinit_staffroll.cpp kind:function(arm,size=0xa0) addr:0x020df470 local
 __sinit_pane.cpp kind:function(arm,size=0x14) addr:0x020df510 local
 __sinit_picture.cpp kind:function(arm,size=0x18) addr:0x020df524 local
 __sinit_window.cpp kind:function(arm,size=0x18) addr:0x020df53c local
 __sinit_text_box.cpp kind:function(arm,size=0x18) addr:0x020df554 local
 .p__sinit_load_lists.cpp kind:data(word) addr:0x020df56c local
-.p__sinit_020df27c kind:data(word) addr:0x020df570
-.p__sinit_020df2f4 kind:data(word) addr:0x020df574
-.p__sinit_020df334 kind:data(word) addr:0x020df578
-.p__sinit_020df398 kind:data(word) addr:0x020df57c
-.p__sinit_020df3e0 kind:data(word) addr:0x020df580
-.p__sinit_020df458 kind:data(word) addr:0x020df584
-.p__sinit_020df470 kind:data(word) addr:0x020df588
+.p__sinit_knife_sound.cpp kind:data(word) addr:0x020df570 local
+.p__sinit_knife_file_system.cpp kind:data(word) addr:0x020df574 local
+.p__sinit_m4a.cpp kind:data(word) addr:0x020df578 local
+.p__sinit_ces.cpp kind:data(word) addr:0x020df57c local
+.p__sinit_textrender_scene.cpp kind:data(word) addr:0x020df580 local
+.p__sinit_fileselui.cpp kind:data(word) addr:0x020df584 local
+.p__sinit_staffroll.cpp kind:data(word) addr:0x020df588 local
 .p__sinit_pane.cpp kind:data(any) addr:0x020df58c local
 .p__sinit_picture.cpp kind:data(any) addr:0x020df590 local
 .p__sinit_window.cpp kind:data(any) addr:0x020df594 local
@@ -12580,17 +12580,17 @@ _ZTVN5Knife5Sound7ArchiveE kind:data(any) addr:0x0211aad0
 dataManager_loadBankFuncNames kind:data(any) addr:0x0211aae0
 dataManager_loadGroupFuncName kind:data(any) addr:0x0211aaf2
 dataManager_loadSequenceFuncName kind:data(any) addr:0x0211aafc
-@1579 kind:data(any) addr:0x0211ab2c local
-@1580 kind:data(any) addr:0x0211ab34 local
-@1586 kind:data(any) addr:0x0211ab44 local
-@1587 kind:data(any) addr:0x0211ab4c local
+@1734 kind:data(any) addr:0x0211ab2c local
+@1735 kind:data(any) addr:0x0211ab34 local
+@1741 kind:data(any) addr:0x0211ab44 local
+@1742 kind:data(any) addr:0x0211ab4c local
 _ZTVN5Knife5Sound6HandleE kind:data(any) addr:0x0211ab5c
 _ZTVN5Knife5Sound13MemoryArchiveE kind:data(any) addr:0x0211ab80
 _ZTVN5Knife5Sound14SequenceHandleE kind:data(any) addr:0x0211ab90
 _ZTVN5Knife4File6EntityE kind:data(any) addr:0x0211abb4
 _ZTVN5Knife4File4ListE kind:data(any) addr:0x0211abc4
-@2307 kind:data(any) addr:0x0211abd4 local
-@2308 kind:data(any) addr:0x0211abe8 local
+@2459 kind:data(any) addr:0x0211abd4 local
+@2460 kind:data(any) addr:0x0211abe8 local
 knifeApp_fontFilePath kind:data(any) addr:0x0211abfc
 data_0211ac00 kind:data(any) addr:0x0211ac00
 data_0211ac08 kind:data(any) addr:0x0211ac08
@@ -12608,7 +12608,7 @@ data_0211acbc kind:data(any) addr:0x0211acbc
 data_0211acd0 kind:data(any) addr:0x0211acd0
 data_0211ace4 kind:data(any) addr:0x0211ace4
 knifeApp_langDataFilePaths kind:data(any) addr:0x0211acf8
-@2876 kind:data(any) addr:0x0211ad1c local
+@2885 kind:data(any) addr:0x0211ad1c local
 _ZTVN5Knife7Message14KMsgFileReaderE kind:data(any) addr:0x0211ad24
 _ZTVN5Knife7Message14SelectTagTokenE kind:data(any) addr:0x0211ad34
 _ZTVN5Knife7Message14TerminateTokenE kind:data(any) addr:0x0211ad54
@@ -12745,22 +12745,22 @@ data_0211bed4 kind:data(any) addr:0x0211bed4
 data_0211bf38 kind:data(any) addr:0x0211bf38
 data_0211bfa4 kind:data(any) addr:0x0211bfa4
 _ZTVN5Knife4Comm12WirelessIconE kind:data(any) addr:0x0211c138
-@3223 kind:data(any) addr:0x0211c148 local
-@3225 kind:data(any) addr:0x0211c158 local
+@3238 kind:data(any) addr:0x0211c148 local
+@3240 kind:data(any) addr:0x0211c158 local
 lobbyTextSceneInfo kind:data(any) addr:0x0211c168
-@4646 kind:data(any) addr:0x0211c5bc local
-@4647 kind:data(any) addr:0x0211c5c0 local
-@4923 kind:data(any) addr:0x0211c5c4 local
-@4924 kind:data(any) addr:0x0211c5d8 local
-@4925 kind:data(any) addr:0x0211c5ec local
-@4926 kind:data(any) addr:0x0211c600 local
-@4927 kind:data(any) addr:0x0211c614 local
-@4928 kind:data(any) addr:0x0211c628 local
-@4929 kind:data(any) addr:0x0211c63c local
-@4930 kind:data(any) addr:0x0211c650 local
-@4931 kind:data(any) addr:0x0211c664 local
-@4932 kind:data(any) addr:0x0211c678 local
-@4953 kind:data(any) addr:0x0211c68c local
+@4661 kind:data(any) addr:0x0211c5bc local
+@4662 kind:data(any) addr:0x0211c5c0 local
+@4938 kind:data(any) addr:0x0211c5c4 local
+@4939 kind:data(any) addr:0x0211c5d8 local
+@4940 kind:data(any) addr:0x0211c5ec local
+@4941 kind:data(any) addr:0x0211c600 local
+@4942 kind:data(any) addr:0x0211c614 local
+@4943 kind:data(any) addr:0x0211c628 local
+@4944 kind:data(any) addr:0x0211c63c local
+@4945 kind:data(any) addr:0x0211c650 local
+@4946 kind:data(any) addr:0x0211c664 local
+@4947 kind:data(any) addr:0x0211c678 local
+@4968 kind:data(any) addr:0x0211c68c local
 set6cFuncs kind:data(any) addr:0x0211c69c local
 knifeHudGfxItem4 kind:data(any) addr:0x0211c6a4 local
 knifeHudGfxItem9 kind:data(any) addr:0x0211c6a8 local
@@ -13345,8 +13345,8 @@ data_02124620 kind:data(any) addr:0x02124620
 data_021246a4 kind:data(any) addr:0x021246a4
 data_02124760 kind:data(any) addr:0x02124760
 data_02124824 kind:data(any) addr:0x02124824
-textRenderSceneInfo kind:data(any) addr:0x02124970
-@2243 kind:data(any) addr:0x02124974 local
+textRenderSceneInfo kind:data(any) addr:0x02124970 local
+@2238 kind:data(any) addr:0x02124974 local
 _ZTVN5Knife7Message12RenderTargetE kind:data(any) addr:0x0212497c
 cardRomCacheState kind:data(any) addr:0x0212498c
 _ZTVN5Knife7Message17PictogramRendererE kind:data(any) addr:0x02124994
@@ -13370,18 +13370,18 @@ viewTextTargets kind:data(any) addr:0x02124bb4 local
 viewTextSceneInfo kind:data(any) addr:0x02124c50 local
 _ZTV17fileSelUIViewCtrl kind:data(any) addr:0x021250a4
 staffRoll_paletteSetting kind:data(any) addr:0x021250c8 local
-@2514 kind:data(any) addr:0x021250d0 local
-@2536 kind:data(any) addr:0x021250d4 local
+@2508 kind:data(any) addr:0x021250d0 local
+@2530 kind:data(any) addr:0x021250d4 local
 _ZTV15nameEntryUIView kind:data(any) addr:0x021250d8
 nameEntryTextSceneInfo kind:data(any) addr:0x0212510c local
 nameEntryTextTargets kind:data(any) addr:0x02125560 local
 groupSelRoomNamePos kind:data(any) addr:0x021263cc local
 groupSelRoomCountPos kind:data(any) addr:0x021263d4 local
 _ZZN17groupSelectUIView7getTextEPN5Knife7Message4TextEmNS1_8LanguageEE12playerCounts kind:data(any) addr:0x021263dc local
-@2924 kind:data(any) addr:0x021263ec local
-@2925 kind:data(any) addr:0x021263f4 local
-@2926 kind:data(any) addr:0x021263fc local
-@2923 kind:data(any) addr:0x02126404 local
+@2936 kind:data(any) addr:0x021263ec local
+@2937 kind:data(any) addr:0x021263f4 local
+@2938 kind:data(any) addr:0x021263fc local
+@2935 kind:data(any) addr:0x02126404 local
 _ZTV17groupSelectUIView kind:data(any) addr:0x0212640c
 groupSelTextTargets kind:data(any) addr:0x02126440 local
 groupSelTextSceneInfo kind:data(any) addr:0x021265e0 local
@@ -13987,25 +13987,34 @@ backupAsyncState kind:bss addr:0x02171e24
 data_02171e2c kind:bss addr:0x02171e2c
 multiSioRegs kind:bss addr:0x02171e3c
 multiSioCtrl kind:bss addr:0x02171e44
-knifeSoundHandleFactory_dtorNode kind:bss addr:0x02171e5c
-knifeSoundWaveHandles_dtorNode kind:bss addr:0x02171e68
-knifeSoundWaveHandleTable kind:bss addr:0x02171e74
-data_02171e94 kind:bss addr:0x02171e94
-knifeSoundChannelInfoTable kind:bss addr:0x02171eb4
-knifeSoundHandleFactory kind:bss addr:0x02171f74
-knifeFileSystem kind:bss addr:0x02172138
-knifeFileSystemDtorNode kind:bss addr:0x0217213c
-data_02172148 kind:bss addr:0x02172148
-data_02172154 kind:bss addr:0x02172154
-data_02172160 kind:bss addr:0x02172160
-data_02172178 kind:bss addr:0x02172178
-m4aSoundWork kind:bss addr:0x02176238
-knifeSoundHeap_dtorNode kind:bss addr:0x02176258
-knifeSoundMemoryArchive_dtorNode kind:bss addr:0x02176264
+@1898 kind:bss addr:0x02171e5c local
+@1900 kind:bss addr:0x02171e68 local
+knifeSoundWaveHandleTable kind:bss addr:0x02171e74 local
+knifeSoundChannelInfoTable kind:bss addr:0x02171eb4 local
+knifeSoundHandleFactory kind:bss addr:0x02171f74 local
+_ZN5Knife4File13quitRequestedE kind:bss addr:0x02172138 local
+@1680 kind:bss addr:0x0217213c local
+_ZN5Knife4File5queueE kind:bss addr:0x02172148 local
+_ZN5Knife4File10queueEventE kind:bss addr:0x02172154 local
+_ZN5Knife4File10queueMutexE kind:bss addr:0x02172160 local
+_ZN5Knife4File6threadE kind:bss addr:0x02172178 local
+_ZN5Knife4File11threadStackE kind:bss addr:0x02172238 local
+soundFlags kind:bss addr:0x02176238 local
+archivePlayer kind:bss addr:0x02176239 local
+waveDelay kind:bss addr:0x0217623a local
+waveId kind:bss addr:0x0217623c local
+soundHeap kind:bss addr:0x02176240 local
+dataManager kind:bss addr:0x02176244 local
+soundHeapMemory kind:bss addr:0x02176248 local
+songBitmap kind:bss addr:0x0217624c local
+sequenceBitmap kind:bss addr:0x02176250 local
+fileRecords kind:bss addr:0x02176254 local
+@1851 kind:bss addr:0x02176258 local
+@1852 kind:bss addr:0x02176264 local
 soundVolumeState kind:bss addr:0x02176270
-knifeFileSlotEntities kind:bss addr:0x02176278
-knifeFileSlotInfos kind:bss addr:0x021762b8
-knifeSoundMemoryArchive kind:bss addr:0x02176338
+waveFiles kind:bss addr:0x02176278 local
+waveSlots kind:bss addr:0x021762b8 local
+soundArchive kind:bss addr:0x02176338 local
 knifeApp_instanceInitFlags kind:bss addr:0x021763dc
 knifeApp_instanceDtorNode kind:bss addr:0x021763e0
 knifeApp_instance kind:bss addr:0x021763ec
@@ -14013,10 +14022,11 @@ knifeApp_instanceWirelessIcon kind:bss addr:0x021763f0
 knifeApp_instanceTextTokenizer kind:bss addr:0x02176430
 gzFileSystemReady kind:bss addr:0x021770a0
 gzGlobalAllocator kind:bss addr:0x021770a4
-cesSchemeObjects kind:bss addr:0x021770a8
-cesObjectUtf8 kind:bss addr:0x021770ac
+cesObjectIso8859_1 kind:bss addr:0x021770a8 local
+cesObjectUtf8 kind:bss addr:0x021770ac local
+cesObjectAscii kind:bss addr:0x021770b0 local
 cesObjectUtf16Le kind:bss addr:0x021770b4
-cesObjectUtf32Le kind:bss addr:0x021770b8
+cesObjectUtf32Le kind:bss addr:0x021770b8 local
 data_021770bc kind:bss addr:0x021770bc
 wirelessManagerDtorNode kind:bss addr:0x021770c4
 wirelessManagerInstance kind:bss addr:0x021770e0
@@ -14089,12 +14099,14 @@ data_0217d490 kind:bss addr:0x0217d490
 data_0217d494 kind:bss addr:0x0217d494
 data_0217d4a8 kind:bss addr:0x0217d4a8
 telopLineCharCodes kind:bss addr:0x0217d530
-exTextState kind:bss addr:0x0217d56c
-pictogramRenderers_dtorNode kind:bss addr:0x0217d57c
-messageTextRenderer_dtorNode kind:bss addr:0x0217d588
+sceneTargetCount kind:bss addr:0x0217d56c local
+sceneExTextGetter kind:bss addr:0x0217d570 local
+sceneLanguage kind:bss addr:0x0217d574 local
+sceneRenderTargets kind:bss addr:0x0217d578 local
+@2223 kind:bss addr:0x0217d57c local
+@2221 kind:bss addr:0x0217d588 local
 messageTextRenderer kind:bss addr:0x0217d594
-mainPictogramRenderer kind:bss addr:0x0217d650
-subPictogramRenderer kind:bss addr:0x0217d858
+pictogramRenderers kind:bss addr:0x0217d650 local
 wirelessIconCharNo kind:bss addr:0x0217da60
 CARDi_EnableFlag kind:bss addr:0x0217da64
 CARDi_CommandArea kind:bss addr:0x0217da80
@@ -14124,85 +14136,6 @@ data_0217e61c kind:bss addr:0x0217e61c
 data_0217e64c kind:bss addr:0x0217e64c
 fileSelViewStorage kind:bss addr:0x0217e684
 fileSelCtrl kind:bss addr:0x0217e6f0
-fileSelUIObjects kind:bss addr:0x0217eb2c
-fileSelCursorObject kind:bss addr:0x0217ec34
-fileSelTopPanel kind:bss addr:0x0217ec8c
-modeSelButtonObject kind:bss addr:0x0217eef4
-playStyleSel_row0Object0 kind:bss addr:0x0217f1b4
-playStyleSel_row0Object1 kind:bss addr:0x0217f20c
-playStyleSel_row1Object0 kind:bss addr:0x0217f264
-playStyleSel_row1Object1 kind:bss addr:0x0217f2bc
-fileSelListPanel kind:bss addr:0x0217f314
-nameEntryListPanel kind:bss addr:0x0217f36c
-data_0217f3c4 kind:bss addr:0x0217f3c4
-groupCreate_row0Object0 kind:bss addr:0x0217f41c
-groupCreate_row0Object1 kind:bss addr:0x0217f474
-groupCreate_row1Object0 kind:bss addr:0x0217f4cc
-groupCreate_row1Object1 kind:bss addr:0x0217f524
-modeSelCopyPanel kind:bss addr:0x0217f57c
-modeSelRemovePanel kind:bss addr:0x0217f5d4
-groupSelListPanel kind:bss addr:0x0217f6dc
-groupSelListPanelFromX kind:bss addr:0x0217f6f0
-data_0217f83c kind:bss addr:0x0217f83c
-fileSelTitleObjectA kind:bss addr:0x0217fe14
-fileSelTitleObjectAPosY kind:bss addr:0x0217fe48
-fileSelTitleObjectB kind:bss addr:0x0217fe6c
-fileSelTitleObjectBPosY kind:bss addr:0x0217fea0
-data_02180000 kind:bss addr:0x02180000
-data_0218000d kind:bss addr:0x0218000d
-data_02180018 kind:bss addr:0x02180018
-data_02180048 kind:bss addr:0x02180048
-data_02180058 kind:bss addr:0x02180058
-data_02180078 kind:bss addr:0x02180078
-data_02180088 kind:bss addr:0x02180088
-data_02180098 kind:bss addr:0x02180098
-data_021800a8 kind:bss addr:0x021800a8
-data_021800b8 kind:bss addr:0x021800b8
-data_021800d8 kind:bss addr:0x021800d8
-data_021800e8 kind:bss addr:0x021800e8
-data_02180100 kind:bss addr:0x02180100
-data_02180118 kind:bss addr:0x02180118
-data_02180168 kind:bss addr:0x02180168
-data_02180188 kind:bss addr:0x02180188
-data_02180198 kind:bss addr:0x02180198
-data_021801b8 kind:bss addr:0x021801b8
-data_021801f8 kind:bss addr:0x021801f8
-data_02180210 kind:bss addr:0x02180210
-data_02180214 kind:bss addr:0x02180214
-data_02180228 kind:bss addr:0x02180228
-data_02180238 kind:bss addr:0x02180238
-data_02180258 kind:bss addr:0x02180258
-data_02180278 kind:bss addr:0x02180278
-data_02180298 kind:bss addr:0x02180298
-data_021802d8 kind:bss addr:0x021802d8
-data_021802f8 kind:bss addr:0x021802f8
-data_02180300 kind:bss addr:0x02180300
-data_02180318 kind:bss addr:0x02180318
-data_02180328 kind:bss addr:0x02180328
-data_02180338 kind:bss addr:0x02180338
-data_02180348 kind:bss addr:0x02180348
-data_02180358 kind:bss addr:0x02180358
-data_02180368 kind:bss addr:0x02180368
-data_02180378 kind:bss addr:0x02180378
-data_02180388 kind:bss addr:0x02180388
-data_02180398 kind:bss addr:0x02180398
-data_021803a8 kind:bss addr:0x021803a8
-data_021803b8 kind:bss addr:0x021803b8
-data_021803c8 kind:bss addr:0x021803c8
-data_02180548 kind:bss addr:0x02180548
-data_021805c8 kind:bss addr:0x021805c8
-data_02180628 kind:bss addr:0x02180628
-data_021806c8 kind:bss addr:0x021806c8
-data_021806e8 kind:bss addr:0x021806e8
-data_021806f0 kind:bss addr:0x021806f0
-data_02180758 kind:bss addr:0x02180758
-data_02180778 kind:bss addr:0x02180778
-data_02180798 kind:bss addr:0x02180798
-data_02180c2d kind:bss addr:0x02180c2d
-nameEntryBgInfo kind:bss addr:0x02180cbc
-fileSelBuffers kind:bss addr:0x02180d9c
-fileSelBg2Buffer kind:bss addr:0x02180da0
-data_02180da4 kind:bss addr:0x02180da4
 sStaffRollFade kind:bss addr:0x02180da8
 sStaffRollFadeStep kind:bss addr:0x02180da9
 sStaffRollPoolSize kind:bss addr:0x02180dac
@@ -14211,16 +14144,13 @@ sStaffRollPending kind:bss addr:0x02180db4
 sStaffRollTokenIndex kind:bss addr:0x02180db8
 sStaffRollReady kind:bss addr:0x02180dbc
 sStaffRollScroll kind:bss addr:0x02180dc0
-staffRollTextTokenizer_dtorNode kind:bss addr:0x02180dc4
-staffRollRenderTargets_dtorNode kind:bss addr:0x02180dd0
-staffRollTextRenderer_dtorNode kind:bss addr:0x02180ddc
-staffRollTextTokenizer kind:bss addr:0x02180de8
-staffRollTextRenderer kind:bss addr:0x02180e24
-staffRollPaletteRows kind:bss addr:0x02180ee0
-staffRollRenderTargets kind:bss addr:0x02180fe0
-data_02181048 kind:bss addr:0x02181048
-data_02181068 kind:bss addr:0x02181068
-data_02181158 kind:bss addr:0x02181158
+@2361 kind:bss addr:0x02180dc4 local
+@2359 kind:bss addr:0x02180dd0 local
+@2360 kind:bss addr:0x02180ddc local
+staffRollTextTokenizer kind:bss addr:0x02180de8 local
+staffRollTextRenderer kind:bss addr:0x02180e24 local
+staffRollPaletteRows kind:bss addr:0x02180ee0 local
+staffRollRenderTargets kind:bss addr:0x02180fe0 local
 groupSelTextOam kind:bss addr:0x02181660 local
 lobbySavedVramSlot kind:bss addr:0x02181860
 lobbyState kind:bss addr:0x02181864

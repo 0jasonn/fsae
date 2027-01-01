@@ -2,15 +2,7 @@
 #define ENGINE_SOUND_SOUND_REQ_H
 
 #include "engine/entity.h"
-
-// Sound request state (soundVolumeState, 0x02176270), same bytes as SoundVolumeState in src/engine/sound/sound.cpp
-typedef struct SoundReqState {
-    /* 00 */ u16 volume;
-    /* 02 */ u16 currentSong; // song of the last request, target of the 0x8002xxxx.. commands
-    /* 04 */ u8 enabled;
-    /* 05 */ u8 unk_05[3];
-} SoundReqState;
-extern SoundReqState soundVolumeState;
+#include "engine/sound/sound_volume_state.h"
 
 extern u8 soundReqBlocked; // nonzero blocks all sound requests
 

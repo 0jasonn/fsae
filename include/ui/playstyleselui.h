@@ -25,12 +25,6 @@ public:
     /* 5e */ u8 state;
 };
 
-// The two rows of the screen in the objects of the controller (uiObjects[19] to [22]), highlighted and normal
-extern UIObject playStyleSel_row0Object0;
-extern UIObject playStyleSel_row0Object1;
-extern UIObject playStyleSel_row1Object0;
-extern UIObject playStyleSel_row1Object1;
-
 extern "C" {
 void playStyleSelUIView_move_in(playStyleSelUIView *self);
 void playStyleSelUIView_move_out(playStyleSelUIView *self);

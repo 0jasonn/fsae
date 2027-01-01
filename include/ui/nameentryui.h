@@ -6,8 +6,6 @@
 #include "knife/message/rtinfo.h"
 #include "engine/screen_globals.h"
 
-extern BGInfo nameEntryBgInfo; // = fileSelCtrl.slotsA[1].info
-
 extern "C" {
 void nameEntryUIView_updateScreen(void *self, s32 mode);
 void nameEntryUIView_loadScreen(void *self);

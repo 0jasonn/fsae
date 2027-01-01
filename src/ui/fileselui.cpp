@@ -30,10 +30,12 @@
 // The common part of the file select screens: the dialogs, the loading of the subtask resources, UIObject, basedUIView
 // and fileSelUIViewCtrl, the controller of the screens. The layout constants of all the screens stand here too.
 
+fileSelUIViewCtrl fileSelCtrl;
+
 // Panels: shown position and offset while hidden, duration of the moves
 extern const s32 sTopPanelPos[2] = {255, 0};
 extern const s32 sListPanelPos[2] = {24, 180};
-extern const s32 sViewLeaveFrames = 20;
+extern const s32 sPanelLeaveFrames = 12;
 
 extern const s32 uiWaitDialog_position[2] = {224, 192};
 extern const UIPos2 playStyleSel_slidePositionTable[2] = {{128, 64}, {128, 120}};
@@ -56,8 +58,8 @@ extern const UIPos2 groupCreate_cursorPosTable[2] = {{32, 65}, {32, 121}};
 extern const UIPos2 modeSelRemoveYesNoPos[2] = {{84, 112}, {172, 112}};
 extern const UIPos2 modeSelRemoveCursorPos[2] = {{48, 113}, {136, 113}};
 
+extern const s32 sViewLeaveFrames = 20;
 extern const s32 sPanelMoveFrames = 12;
-extern const s32 sPanelLeaveFrames = 12;
 
 extern const RoomRowPos groupSelCursorPos[4] = {{40, 48}, {40, 88}, {40, 128}, {40, 168}};
 extern const UIPos2 fileSelLabelPos[3] = {{44, 48}, {44, 96}, {44, 144}};
@@ -657,9 +659,6 @@ inline void *operator new(size_t, void *storage) throw() {
 
 extern u8 fileSelViewStorage[]; // storage of the file select view (a local static fileSelUIView in the original)
 
-static inline UIObject *getObject(UIObject *objects, u8 n) {
-    return &objects[n];
-}
 // Sets a file select UI object to its cell animation resource and starts it
 static inline void setupCellObject(UIObject *object, u16 cellId, OBJInfo *info) {
     object->cellResourceId = cellId;
@@ -700,7 +699,7 @@ void fileSelUIViewCtrl::vfunc0(void) {
     objIndex = 0;
     pendingFlag = zero;
     oamBuffer = EL_GetGlobalAdr(0x200, 4);
-    bgCharBuffer = EL_GetGlobalAdr(0x8000, 0x20);
+    bgCharBuffer = (u8 *)EL_GetGlobalAdr(0x8000, 0x20);
     fileSelUIViewCtrl_initUIObject(this);
     MI_CpuFill8(::screenResources.bg, zero, 0x80);
     MI_CpuFill8(slotsA, zero, 0x80);
@@ -713,8 +712,8 @@ void fileSelUIViewCtrl::vfunc0(void) {
     initBgWithLoadVram(&screenResources->bg[2].info, 2, -1, -1, -1, zero);
     initScrWithLoad(&screenResources->bg[1].info, 1, 0x21);
     initScrWithLoad(&screenResources->bg[2].info, 2, 0x22);
-    bg1ScreenBuffer = EL_GetGlobalAdr(((ScreenResources *)res)->bg[1].info.scrChunk->szByte, 4);
-    bg2ScreenBuffer = EL_GetGlobalAdr(((ScreenResources *)res)->bg[2].info.scrChunk->szByte, 4);
+    bg1ScreenBuffer = (FileSelectionTilemap *)EL_GetGlobalAdr(((ScreenResources *)res)->bg[1].info.scrChunk->szByte, 4);
+    bg2ScreenBuffer = (FileSelectionTilemap *)EL_GetGlobalAdr(((ScreenResources *)res)->bg[2].info.scrChunk->szByte, 4);
     initScrWithLoad(&slotsA[1].info, 1, 0x80000005);
     initScrWithLoad(&slotsA[2].info, 2, 0x29);
     dispcnt = (u32 *)0x04001000;
@@ -730,12 +729,12 @@ void fileSelUIViewCtrl::vfunc0(void) {
     NNS_G2dInitImagePaletteProxy((NNSG2dImagePaletteProxy *)((u32)sharedCells + 0x4c));
     ClearCellDrawn();
     for (i = zero; i < 3; i++) {
-        setupCellObject(getObject(uiObjects, objIndex), zero, &objInfo);
+        setupCellObject(getObject(objIndex), zero, &objInfo);
         objIndex++;
         uiObjectCount++;
     }
     for (j = zero; j < 0x33; j++) {
-        setupCellObject(getObject(uiObjects, objIndex), cellIds[j], sharedCells);
+        setupCellObject(getObject(objIndex), cellIds[j], sharedCells);
         objIndex++;
         uiObjectCount++;
     }
@@ -743,7 +742,7 @@ void fileSelUIViewCtrl::vfunc0(void) {
         uiObjects[(u8)(k + 0x36)].unk_02 = (u8)k + 1;
         uiObjectCount++;
     }
-    *(u32 *)(groupSelListPanelFromX + 0x808) = 0x40000;
+    fileSelCtrl.uiObjects[57].pos.y = 0x40000;
     Knife_Message_setPendingPtr(0xde);
     app = (u32 *)KnifeApp_getInstance();
     app[4] = 0;

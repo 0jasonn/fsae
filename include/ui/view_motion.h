@@ -30,9 +30,5 @@ extern const UIPos2 playStyleSel_cursorPosTable[];
 extern const UIPos2 groupCreate_slidePositionTable[]; // the two rows of the group create screen
 extern const UIPos2 groupCreate_cursorPosTable[];
 
-// Shared list panel in fileSelUIViewCtrl's UIObject storage.
-extern UIObject fileSelListPanel;
-// List object of the name entry screen (uiObjects[24]).
-extern UIObject nameEntryListPanel;
 
 #endif

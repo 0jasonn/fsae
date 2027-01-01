@@ -6,7 +6,7 @@
 
 #include "types.h"
 
-// Objects of the rows of a screen (indices into fileSelUIObjects): the highlighted and the normal one of each row
+// Objects of the rows of a screen (indices into fileSelCtrl.uiObjects): the highlighted and the normal one of each row
 typedef struct RowObjects3 {
     u8 id[3][2];
 } RowObjects3;

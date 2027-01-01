@@ -7,7 +7,6 @@
 
 extern "C" {
 void Knife_Sound_Archive_apply(void *self);
-void knifeSoundClearWord(void *self);
 }
 
 #endif

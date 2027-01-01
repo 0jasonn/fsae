@@ -24,7 +24,11 @@ typedef struct UIPos2 {
 // Interpolates from[0..1] to to[0..1] at ratio (0x1000 = the end).
 typedef UIPos2 (*UIObjectCalcFunc)(const s32 *from, const s32 *to, s32 ratio);
 
-typedef struct UIObject {
+struct UIObject {
+    void setVisible(u8 on) {
+        visible = on;
+    }
+
     /* 00 */ u8 kind; // set from the argument of UIObject_init
     /* 01 */ u8 priority; // priority against the BG layers (OAM attribute 2), 1 from UIObject_init
     /* 02 */ u8 unk_02; // 1-based id of an object without a cell animation, written only
@@ -47,7 +51,7 @@ typedef struct UIObject {
     /* 4c */ s32 cellIndex; // slot index returned through subTask_GetNewCellAnimation
     /* 50 */ s32 scale; // 0x1000 = 1.0
     /* 54 */ NNSG2dCellAnimation *cellPlayer; // cell animation player
-} UIObject;
+};
 
 extern "C" {
 void UIObject_movePos(UIObject *self, s32 x, s32 y, s32 duration, AnimationCurve curve);

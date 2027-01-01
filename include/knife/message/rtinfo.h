@@ -62,14 +62,4 @@ public:
 }
 }
 
-typedef struct ExTextState {
-    s32 count;                             // 0x00: number of render targets
-    Knife::Message::IExTextGetter *getter; // 0x04
-    Knife::Message::Language language;     // 0x08
-    Knife::Message::RenderTarget *targets; // 0x0c
-} ExTextState;
-extern ExTextState exTextState; // set by SetupTextRenderer, read by RedrawText
-
-extern const Knife::Message::TextRenderSceneInfo *textRenderSceneInfo; // the scene set up by SetupTextRenderer
-
 #endif

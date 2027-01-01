@@ -25,12 +25,6 @@ public:
     /* 60 */ u8 hasConnectError;
 };
 
-// The two rows of the screen in the objects of the controller (uiObjects[26] to [29]), highlighted and normal
-extern UIObject groupCreate_row0Object0;
-extern UIObject groupCreate_row0Object1;
-extern UIObject groupCreate_row1Object0;
-extern UIObject groupCreate_row1Object1;
-
 extern "C" {
 void groupCreateUIView_move_in(groupCreateUIView *self);
 void groupCreateUIView_move_in_return(groupCreateUIView *self);
