@@ -10,11 +10,20 @@ struct Point {
     s16 y;
 
     Point() {}
-    Point(int px, int py) {
+    Point &operator+=(Point other) {
+        x += other.x;
+        y += other.y;
+        return *this;
+    }
+    Point(s16 px, s16 py) {
         x = px;
         y = py;
     }
     Point(const Point &other) : x(other.x), y(other.y) {}
+
+    // The coordinate of an axis: 0 is x, 1 is y
+    s16 &operator[](int axis) { return (&x)[axis]; }
+    const s16 &operator[](int axis) const { return (&x)[axis]; }
 };
 
 struct Rect {
@@ -47,8 +56,8 @@ struct TileBuffer {
 };
 
 extern "C" {
-void TileBuffer_fillRect(void *self, s16 *pos, s16 *size, u16 value);
-void ClipRectToBounds(Rect *clip, const Point *pos, const Point *size, const Rect *bounds);
+void TileBuffer_fillRect(void *self, Point pos, Point size, u16 value);
+void ClipRectToBounds(Rect *clip, Point pos, Point size, const Rect *bounds);
 }
 
 #endif

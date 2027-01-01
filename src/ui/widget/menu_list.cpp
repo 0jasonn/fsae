@@ -337,7 +337,6 @@ void MenuList_fillBelowContent(MenuList *list, const MenuViewState *view) {
     s16 bounds[4];
     s16 tileWidth;
     s16 tileHeight;
-    s16 pos[2];
     s16 y;
 
     Page_getBounds(bounds, list->layout);
@@ -357,9 +356,7 @@ void MenuList_fillBelowContent(MenuList *list, const MenuViewState *view) {
     }
     for (; y < view->fill[3]; y += tileHeight) {
         for (x = 0; x < list->viewWidth; x += tileWidth) {
-            pos[0] = x;
-            pos[1] = y;
-            TileBuffer_blitMap((void *)view, pos, (void **)&map);
+            TileBuffer_blitMap((void *)view, Point(x, y), (void **)&map);
         }
     }
 }

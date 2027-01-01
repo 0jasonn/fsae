@@ -21,34 +21,24 @@ const PaneClassInfo Pane::classInfo(NULL);
 // Constructor for the derived classes (0x020b5578): takes position and size from spec
 Pane *Pane_init(Pane *self, const PaneSpec *spec, const PaneCtx *ctx) {
     *(void **)self = &_ZTVN4ntmv3m2d4PaneE[2];
-    self->posX = 0;
-    self->posY = 0;
-    self->ofsX = 0;
-    self->ofsY = 0;
-    self->sizeX = 0;
-    self->sizeY = 0;
+    self->pos = Point(0, 0);
+    self->pagePos = Point(0, 0);
+    self->size = Point(0, 0);
     Pane_clearLinks(self);
-    self->posX = spec->x;
-    self->posY = spec->y;
-    self->sizeX = spec->w;
-    self->sizeY = spec->h;
+    self->pos = spec->pos;
+    self->size = spec->size;
     return self;
 }
 
 // Constructor of a plain Pane (0x020b55d8): the same code
 Pane *Pane_initFromSpec(Pane *self, const PaneSpec *spec, void *ctx) {
     *(void **)self = &_ZTVN4ntmv3m2d4PaneE[2];
-    self->posX = 0;
-    self->posY = 0;
-    self->ofsX = 0;
-    self->ofsY = 0;
-    self->sizeX = 0;
-    self->sizeY = 0;
+    self->pos = Point(0, 0);
+    self->pagePos = Point(0, 0);
+    self->size = Point(0, 0);
     Pane_clearLinks(self);
-    self->posX = spec->x;
-    self->posY = spec->y;
-    self->sizeX = spec->w;
-    self->sizeY = spec->h;
+    self->pos = spec->pos;
+    self->size = spec->size;
     return self;
 }
 
@@ -115,33 +105,18 @@ void Pane_appendChild(Pane *self, Pane *child) {
     child->parent = self;
 }
 
-// Places a pane at pos, then its children relative to it (0x020b5744).
-void Pane_setOffsetTree(Pane *self, void *ctx, s16 *pos) {
-    s16 delta[2];
-    s16 childPos[2];
-    s32 i;
-
-    delta[0] = pos[0];
-    delta[1] = pos[1];
-    self->setOffset(ctx, delta);
-    for (i = 0; i < self->childCount; i++) {
-        childPos[0] = self->ofsX;
-        childPos[1] = self->ofsY;
-        Pane_setOffsetTree(self->children[i], ctx, childPos);
+// Places a pane at parentPos, then its children relative to it (0x020b5744).
+void Pane_setOffsetTree(Pane *self, void *ctx, Point parentPos) {
+    self->setOffset(ctx, parentPos);
+    for (s32 i = 0; i < self->childCount; i++) {
+        Pane_setOffsetTree(self->children[i], ctx, self->pagePos);
     }
 }
 
-// The offset becomes the position plus pos (0x020b57c8).
-void Pane::setOffset(void *ctx, s16 *pos) {
-    s16 dx;
-    s16 dy;
-
-    ofsX = posX;
-    ofsY = posY;
-    dx = pos[0];
-    dy = pos[1];
-    ofsX = posX + dx;
-    ofsY = posY + dy;
+// The position on the page is the one of the parent plus the own position (0x020b57c8).
+void Pane::setOffset(void *ctx, Point parentPos) {
+    pagePos = pos;
+    pagePos += parentPos;
 }
 
 // Draws a pane, then its children (0x020b57f4).

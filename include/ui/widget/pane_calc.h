@@ -14,17 +14,23 @@ typedef struct PaneScaleParam {
 } PaneScaleParam;
 
 extern "C" {
-void Pane_calcRectOffset(s16 *outA, s16 *outB, const s16 *origin, const s16 *size, const s16 *inset);
-void Pane_calcRectSum(s16 *outA, s16 *outB, const s16 *origin, const s16 *size, const s16 *inset);
-void Pane_calcRightRect(s16 *outA, s16 *outB, const s16 *origin, const s16 *size, const s16 *inset);
-void Pane_calcScaledBaseWithContext(s16 *out, void *unused, const s16 *scale, const PaneScaleParam *param);
+void Pane_calcRectOffset(Point *outA, Point *outB, const Point &origin, const Point &size, const s16 *inset);
+void Pane_calcRectSum(Point *outA, Point *outB, const Point &origin, const Point &size, const s16 *inset);
+void Pane_calcRightRect(Point *outA, Point *outB, const Point &origin, const Point &size, const s16 *inset);
+void Pane_calcScaledBaseWithContext(Point *base, const Point &partSize, const Point &picture, const PaneScaleParam *param);
 PaneScaleParam *PaneScale_get(u32 index);
-void Pane_calcScaledBase(s16 *out, const s16 *scale, const PaneScaleParam *param);
-void Pane_calcScaledX(s16 *out, const s16 *a, const s16 *scale, const PaneScaleParam *param);
-void Pane_calcScaledY(s16 *out, const s16 *a, const s16 *scale, const PaneScaleParam *param);
+void Pane_calcScaledBase(Point *base, const Point &picture, const PaneScaleParam *param);
+void Pane_calcScaledX(Point *base, const Point &partSize, const Point &picture, const PaneScaleParam *param);
+void Pane_calcScaledY(Point *base, const Point &partSize, const Point &picture, const PaneScaleParam *param);
 // Draws the tile map source of items into the tile buffer, repeated or clamped as the scale record says
-void TileBuffer_blitMapRect(void *buffer, const Point &ofs, const Point &size, u32 *const *items, const Point &base,
+void TileBuffer_blitMapRect(void *buffer, const Point ofs, const Point size, u32 *const *items, const Point base,
                    const PaneScaleParam *scale);
+}
+
+// Size of the picture at source: the first two halfwords of its data
+static inline Point Picture_getSize(u32 *const source) {
+    const u16 *picture = *(const u16 **)source;
+    return Point(picture[0], picture[1]);
 }
 
 #endif

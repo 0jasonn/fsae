@@ -199,16 +199,12 @@ void **Page_allocPtrArray(void *owner, s32 count) {
 }
 
 // Page_setPaneOffsets(self, arg) (0x020b5214, provisional name): when the pane tree of self exists, calls
-// Pane_setOffsetTree with it, arg and a zero position (two halfwords)
+// Pane_setOffsetTree with it, arg and a zero position
 void Page_setPaneOffsets(Page *self, void *arg) {
-    s16 pos[2];
-
     if (self->root == NULL) {
         return;
     }
-    pos[0] = 0;
-    pos[1] = 0;
-    Pane_setOffsetTree(self->root, arg, pos);
+    Pane_setOffsetTree(self->root, arg, Point(0, 0));
 }
 
 // Page_draw(self, arg) (0x020b523c, provisional name): draws the page into the tile buffer: its background, then its

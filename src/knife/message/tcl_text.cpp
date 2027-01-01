@@ -47,7 +47,7 @@ void TclText_DispatchTag(void *ctx, s32 code, TclText *self) {
         s32 x = self->penX;
         pos.x = x;
         pos.y = y;
-        TileBuffer_blitMap(ctx, &pos.x, (void **)&icon);
+        TileBuffer_blitMap(ctx, pos, (void **)&icon);
         self->penX = self->penX + (s16)(*icon)->width;
         self->pendingAdvance = 1;
         break;

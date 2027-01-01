@@ -65,27 +65,24 @@ TextBox *TextBox_init(TextBox *self, const void *specv, const PaneCtx *ctx) {
 
 // Places the pane, then works out the size of the text: the widest line, and the sum of the line heights and gaps
 // (0x020b6cc4).
-void TextBox::setOffset(void *ctx, s16 *pos) {
-    s16 copy[2];
+void TextBox::setOffset(void *ctx, Point parentPos) {
     s32 i;
 
     if (text == 0) {
         return;
     }
-    copy[0] = pos[0];
-    copy[1] = pos[1];
-    Pane::setOffset(ctx, copy);
+    Pane::setOffset(ctx, parentPos);
     contentWidth = 0;
     contentHeight = 0;
     for (i = 0; i < lineCount; i++) {
-        s16 candidate = lines[i].width;
+        s16 candidate = lines[i].size.x;
         s16 current = contentWidth;
 
         contentWidth = (current < candidate) ? candidate : current;
         if (i > 0) {
             contentHeight = contentHeight + lineGap;
         }
-        contentHeight = contentHeight + lines[i].height;
+        contentHeight = contentHeight + lines[i].size.y;
     }
 }
 
@@ -93,15 +90,12 @@ void TextBox::setOffset(void *ctx, s16 *pos) {
 // alignment, then runs every line that is not clipped away (0x020b6d74).
 #pragma opt_loop_invariants off
 void TextBox::visit(void *ctx) {
-    s16 clip[4];
-    s16 pos[2];
-    s16 size[2];
+    Rect clip;
     NNSG2dCharCanvas canvas;
     TclText run;
     s16 innerHeight;
     const u16 *end;
     s16 innerWidth;
-    TextBoxLine *line;
     s16 y;
     s32 align;
     s16 x;
@@ -110,29 +104,24 @@ void TextBox::visit(void *ctx) {
         return;
     }
     TextBox_initCanvas(this, &run, &canvas, (const TileBuffer *)ctx);
-    innerHeight = sizeY - (marginTop + marginBottom);
-    innerWidth = sizeX - (marginLeft + marginRight);
-    y = ofsY + marginTop + ((innerHeight - contentHeight) * TextBox_getVerticalAlignment(this)) / 2;
-    x = ofsX + marginLeft + ((innerWidth - contentWidth) * TextBox_getHorizontalAlignment(this)) / 2;
+    innerHeight = size.y - (marginTop + marginBottom);
+    innerWidth = size.x - (marginLeft + marginRight);
+    y = pagePos.y + marginTop + ((innerHeight - contentHeight) * TextBox_getVerticalAlignment(this)) / 2;
+    x = pagePos.x + marginLeft + ((innerWidth - contentWidth) * TextBox_getHorizontalAlignment(this)) / 2;
     align = TextBox_getAlignment(this);
     run.cursor = text;
     run.color = color;
     for (s32 i = 0; i < lineCount; i++) {
-        line = &lines[i];
         end = (const u16 *)((u8 *)run.cursor + lines[i].length);
-        size[0] = line->width;
-        size[1] = lines[i].height;
-        pos[0] = x;
-        pos[1] = y;
-        ClipRectToBounds((Rect *)clip, (const Point *)pos, (const Point *)size, &((const TileBuffer *)ctx)->bounds);
-        if ((s16)(clip[3] - clip[1]) > 0) {
-            run.penX = x + ((align * (contentWidth - lines[i].width)) >> 1);
+        ClipRectToBounds(&clip, Point(x, y), lines[i].size, &((const TileBuffer *)ctx)->bounds);
+        if ((s16)(clip.bottom - clip.top) > 0) {
+            run.penX = x + ((align * (contentWidth - lines[i].size.x)) >> 1);
             run.penY = y + lines[i].offsetY;
             run.pendingAdvance = 0;
             TclText_RunLine(&run, end, ctx);
         }
         run.cursor = end;
-        y = y + (s16)(lineGap + lines[i].height);
+        y = y + (s16)(lineGap + lines[i].size.y);
     }
 }
 

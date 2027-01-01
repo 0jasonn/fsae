@@ -7,6 +7,7 @@
 
 #include "types.h"
 #include "engine/heap_vcall.h"
+#include "ui/widget/tilebuf.h"
 
 // One frame part of a 'wnd1' block
 typedef struct PaneRecord {
@@ -18,10 +19,8 @@ typedef struct PaneRecord {
 // A pane block of the 'NTPG' file ('pan1', 'pic1' and 'wnd1'), read by the constructors
 typedef struct PaneSpec {
     u8 unk_00[8];
-    s16 x;           // 0x08
-    s16 y;           // 0x0a
-    s16 w;           // 0x0c
-    s16 h;           // 0x0e
+    Point pos;       // 0x08
+    Point size;      // 0x0c
     u16 id;          // 0x10: index of the picture in the context table
     u8 count;        // 0x12: number of records
     u8 unk_13;
@@ -51,8 +50,7 @@ typedef struct PaneItem {
 
 // One line of a text: its size, the offset of its first glyph and its length
 typedef struct TextBoxLine {
-    s16 width;
-    s16 height;
+    Point size;
     s16 offsetY;
     u16 length;
 } TextBoxLine;
@@ -73,17 +71,14 @@ public:
 
     virtual const PaneClassInfo *getClassInfo() const;
     virtual void release(void *heap);                 // releases the children
-    virtual void setOffset(void *ctx, s16 *pos); // moves the pane to its position plus pos
+    virtual void setOffset(void *ctx, Point parentPos); // moves the pane to its position plus parentPos
     virtual void visit(void *buffer);                 // draws the pane into the tile buffer
 
     /* 04 */ Pane *parent;
     /* 08 */ Pane **children;
-    /* 0c */ s16 posX;
-    /* 0e */ s16 posY;
-    /* 10 */ s16 ofsX; // on the page, set by setOffset
-    /* 12 */ s16 ofsY;
-    /* 14 */ s16 sizeX;
-    /* 16 */ s16 sizeY;
+    /* 0c */ Point pos;    // relative to the parent
+    /* 10 */ Point pagePos; // on the page, set by setOffset
+    /* 14 */ Point size;
     /* 18 */ u16 childCount;
     /* 1a */ u16 childCapacity;
     /* 1c */ u8 flag1c;
@@ -108,9 +103,9 @@ public:
     virtual const PaneClassInfo *getClassInfo() const;
     virtual void release(void *heap);
     virtual void visit(void *buffer);
-    virtual void drawContent(void *buffer, const s16 *ofs, const s16 *extents);
-    virtual void drawSingleFrame(void *buffer, const s16 *ofs, const PaneItem *parts, const s16 *extents);
-    virtual void drawQuadFrame(void *buffer, const s16 *ofs, const PaneItem *parts, const s16 *extents);
+    virtual void drawContent(void *buffer, const Point ofs, const s16 *extents);
+    virtual void drawSingleFrame(void *buffer, const Point ofs, const PaneItem *parts, const s16 *extents);
+    virtual void drawQuadFrame(void *buffer, const Point ofs, const PaneItem *parts, const s16 *extents);
 
     /* 1e */ u16 fillColor;
     /* 20 */ PaneItem *items; // the frame parts
@@ -122,7 +117,7 @@ public:
     static const PaneClassInfo classInfo;
 
     virtual const PaneClassInfo *getClassInfo() const;
-    virtual void setOffset(void *ctx, s16 *pos);
+    virtual void setOffset(void *ctx, Point parentPos);
     virtual void visit(void *buffer);
 
     /* 20 */ const u16 *text;
@@ -168,7 +163,7 @@ extern "C" {
 Pane *Pane_init(Pane *self, const PaneSpec *spec, const PaneCtx *ctx); // for the derived classes
 void Pane_allocChildren(Pane *self, void *owner, s32 capacity);
 void Pane_appendChild(Pane *self, Pane *child);
-void Pane_setOffsetTree(Pane *self, void *ctx, s16 *pos);
+void Pane_setOffsetTree(Pane *self, void *ctx, Point parentPos);
 void Pane_visitTree(Pane *self, void *buffer);
 
 Picture *Picture_init(Picture *self, const PaneSpec *spec, const PaneCtx *ctx);

@@ -7,6 +7,7 @@
 #include "global.h"
 #include "types.h"
 #include "ui/widget/tile_record.h"
+#include "ui/widget/tilebuf.h"
 
 typedef struct TextureResource {
     const TileRecord *file;
@@ -24,7 +25,7 @@ class TexelPicker {
 public:
     TexelPicker()
         : texels(NULL), palette(NULL), width(0), height(0), stride(0), color0Transparent(false) {}
-    virtual u16 pick(const s16 *pos) const;
+    virtual u16 pick(Point pos) const;
 
 protected:
     void setSize(u16 newWidth, u16 newHeight) {
@@ -43,13 +44,13 @@ protected:
 class DirectTexelPicker : public TexelPicker {
 public:
     DirectTexelPicker(const TextureHandle &texture);
-    virtual u16 pick(const s16 *pos) const;
+    virtual u16 pick(Point pos) const;
 };
 
 class Palette256TexelPicker : public TexelPicker {
 public:
     Palette256TexelPicker(const TextureHandle &texture);
-    virtual u16 pick(const s16 *pos) const;
+    virtual u16 pick(Point pos) const;
 };
 
 } // namespace detail

@@ -55,7 +55,7 @@ namespace m2d {
 namespace detail {
 
 // The base class has no texels: 0, transparent (0x020b7570).
-u16 TexelPicker::pick(const s16 *pos) const {
+u16 TexelPicker::pick(Point pos) const {
     return 0;
 }
 
@@ -68,9 +68,9 @@ DirectTexelPicker::DirectTexelPicker(const TextureHandle &texture) {
     stride = width * 2;
 }
 
-// The halfword at column pos[0] of row pos[1] (0x020b75d0)
-u16 DirectTexelPicker::pick(const s16 *pos) const {
-    return *(const u16 *)(texels + pos[1] * stride + pos[0] * 2);
+// The halfword at column pos.x of row pos.y (0x020b75d0)
+u16 DirectTexelPicker::pick(Point pos) const {
+    return *(const u16 *)(texels + pos.y * stride + pos.x * 2);
 }
 
 // Takes size, palette, texels (after the palette) and row stride from a 256 colour texture (0x020b75f0).
@@ -86,14 +86,14 @@ Palette256TexelPicker::Palette256TexelPicker(const TextureHandle &texture) {
 }
 
 // The palette colour of the texel at pos (0x020b766c). Bit 15 is set unless the texel is 0 and colour 0 is transparent.
-u16 Palette256TexelPicker::pick(const s16 *pos) const {
+u16 Palette256TexelPicker::pick(Point pos) const {
     const u8 *row;
     u32 cell;
     u32 bits;
     const u16 *table;
 
-    row = texels + pos[1] * stride;
-    cell = row[pos[0]];
+    row = texels + pos.y * stride;
+    cell = row[pos.x];
     bits = 0x8000;
     if (cell == 0) {
         if (color0Transparent != 0) {
@@ -119,9 +119,9 @@ PaneScaleParam *PaneScale_get(u32 index) {
     return &paneScaleParams[index];
 }
 
-// (0x020b76d0) out[index] = base[index] * (scale[index] - 1)
-// for the entry index of param, and the same for the other entry
-void Pane_calcScaledBase(s16 *out, const s16 *scale, const PaneScaleParam *param) {
+// Base position in the picture (0x020b76d0): 0, or the last texel of an axis whose base in param is 1. The axis index of
+// param is written first
+void Pane_calcScaledBase(Point *base, const Point &picture, const PaneScaleParam *param) {
     u8 flag;
     int index;
     int other;
@@ -129,6 +129,6 @@ void Pane_calcScaledBase(s16 *out, const s16 *scale, const PaneScaleParam *param
     flag = param->index;
     index = flag ? 1 : 0;
     other = index ^ 1;
-    out[index] = param->base[index] * (scale[index] - 1);
-    out[other] = param->base[other] * (scale[other] - 1);
+    (*base)[index] = param->base[index] * (picture[index] - 1);
+    (*base)[other] = param->base[other] * (picture[other] - 1);
 }

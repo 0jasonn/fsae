@@ -84,11 +84,11 @@
   "texel_picker.o": [
     "TileBuffer_getRow",
     "TexelPicker_create",
-    "_ZNK4ntmv3m2d6detail11TexelPicker4pickEPKs",
+    "_ZNK4ntmv3m2d6detail11TexelPicker4pickE5Point",
     "_ZN4ntmv3m2d6detail17DirectTexelPickerC1ERK13TextureHandle",
-    "_ZNK4ntmv3m2d6detail17DirectTexelPicker4pickEPKs",
+    "_ZNK4ntmv3m2d6detail17DirectTexelPicker4pickE5Point",
     "_ZN4ntmv3m2d6detail21Palette256TexelPickerC1ERK13TextureHandle",
-    "_ZNK4ntmv3m2d6detail21Palette256TexelPicker4pickEPKs",
+    "_ZNK4ntmv3m2d6detail21Palette256TexelPicker4pickE5Point",
     "PaneScale_get",
     "Pane_calcScaledBase"
   ],

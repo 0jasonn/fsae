@@ -374,7 +374,7 @@ void Menu_Create(void *self, void *bufA, s32 bufB, s32 arg5, u16 arg6) {
         pictures[i] = ((Picture *)children[i])->source;
     }
     menu->listCtrl = (ManualTocPanel *)ManualTocPanel_create(layoutPtr);
-    ManualTocPanel_setup(menu->listCtrl, layoutPtr, menu->mainObjPool, menu->textSources, children[1]->sizeX, pictures,
+    ManualTocPanel_setup(menu->listCtrl, layoutPtr, menu->mainObjPool, menu->textSources, children[1]->size.x, pictures,
                   menu->soundPool);
     menu->scrollButtons = menu->listCtrl->scrollButtons;
     menu->views[1] = (ScrollIndicator *)ScrollIndicator_create(&holder);
@@ -715,8 +715,8 @@ s32 Menu_HandleDrag(MenuWork *menu, const MenuInput *input) {
             s32 limit;
             s32 next;
 
-            *(s16 *)&menu->sub.dragDeltas[2] = *(s16 *)&menu->sub.dragDeltas[1];
-            *(s16 *)&menu->sub.dragDeltas[1] = *(s16 *)&menu->sub.dragDeltas[0];
+            menu->sub.dragDeltas[2] = menu->sub.dragDeltas[1];
+            menu->sub.dragDeltas[1] = menu->sub.dragDeltas[0];
             delta = input->pos.y;
             menu->sub.dragDeltas[0] = delta - menu->sub.dragLastY;
 

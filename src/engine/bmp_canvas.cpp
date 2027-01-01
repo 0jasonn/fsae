@@ -36,18 +36,14 @@ static inline Rgb scaleRgb(Rgb color, int num, int den) {
     return Rgb(color.r * num / den, color.g * num / den, color.b * num / den);
 }
 
-static inline void clipRect(Rect *clip, const Point &pos, const Point &size, const Rect *bounds) {
-    ClipRectToBounds(clip, &pos, &size, bounds);
-}
-
 // BmpCanvas_DrawGlyph (0x020b64fc): draws one glyph into a 16-bit bitmap. The highest pixel value is the plain colour, 0 is
 // transparent and the levels between (font smoothing) mix the colour with the pixel below. The bitmap height is a power of
 // two: rows wrap around.
 void BmpCanvas_DrawGlyph(const NNSG2dCharCanvas *canvas, const NNSG2dFont *font, int x, int y, int color,
                    const NNSG2dGlyph *glyph) {
     Rect clip;
-    clipRect(&clip, Point(x, y), Point(glyph->width->width, FONT_BITMAP(font)->cellHeight),
-             (const Rect *)canvas->clip);
+    ClipRectToBounds(&clip, Point(x, y), Point(glyph->width->width, FONT_BITMAP(font)->cellHeight),
+                     (const Rect *)canvas->clip);
     if (clip.width() == 0) {
         return;
     }

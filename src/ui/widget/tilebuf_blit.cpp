@@ -8,11 +8,8 @@ using ntmv::m2d::detail::TexelPicker;
 
 // TileBuffer_blitMap (0x020b771c): copies the present tiles of a tile map source into the tile buffer at pos. The
 // source size gives the rectangle, which is clipped to the buffer bounds (self+8); tiles without bit 15 are skipped.
-void TileBuffer_blitMap(void *self, s16 *pos, void **src) {
+void TileBuffer_blitMap(void *self, Point pos, void **src) {
     Rect clip;
-    Point posCopy;
-    Point sizeCopy;
-    s16 cell[2];
     u16 tile;
     TexelPicker *mapPtr;
     s16 row;
@@ -23,24 +20,18 @@ void TileBuffer_blitMap(void *self, s16 *pos, void **src) {
     rec = *(TileRecord **)*src;
     u16 width = rec->width;
     u16 height = rec->height;
-    sizeCopy.x = width;
-    sizeCopy.y = height;
-    posCopy.x = pos[0];
-    posCopy.y = pos[1];
-    ClipRectToBounds(&clip, &posCopy, &sizeCopy, &((TileBuffer *)self)->bounds);
+    ClipRectToBounds(&clip, pos, Point(width, height), &((TileBuffer *)self)->bounds);
     if ((s16)(clip.right - clip.left) == 0) {
         return;
     }
     TexelPicker map;
     mapPtr = TexelPicker_create(&map, src);
     for (row = clip.top; row < clip.bottom; row++) {
-        rowData = TileBuffer_getRow(self, (s16)(pos[1] + row));
+        rowData = TileBuffer_getRow(self, (s16)(pos.y + row));
         for (col = clip.left; col < clip.right; col++) {
-            cell[0] = col;
-            cell[1] = row;
-            tile = mapPtr->pick(cell);
+            tile = mapPtr->pick(Point(col, row));
             if (tile & 0x8000) {
-                rowData[pos[0] + col] = tile;
+                rowData[pos.x + col] = tile;
             }
         }
     }
@@ -54,67 +45,34 @@ static inline s16 Tile_min(s16 a, s16 b) {
     return a > b ? b : a;
 }
 
-static inline void Point_copy(Point *dst, const Point &src) {
-    dst->x = src.x;
-    dst->y = src.y;
-}
-
-// The x (0) or y (1) component
-static inline s16 Point_get(const Point &point, int axis) {
-    return ((const s16 *)&point)[axis];
-}
-
-// Width and height of a tile map source
-typedef struct TileSize {
-    u16 w;
-    u16 h;
-} TileSize;
-
-static inline void TileSize_set(TileSize *size, u16 w, u16 h) {
-    size->w = w;
-    size->h = h;
-}
-
-static inline u16 TexelPicker_pickAt(TexelPicker *picker, Point pos) {
-    return picker->pick((const s16 *)&pos);
-}
-
 // TileBuffer_blitMapRect (0x020b786c): draws a tile map source into the rectangle ofs, size of the tile buffer. The scale record gives the
 // source axis that follows the columns and the step along each source axis; base is the source position of the first tile and
 // positions outside the source are clamped to its edge. Tiles without bit 15 are skipped.
-void TileBuffer_blitMapRect(void *buffer, const Point &ofs, const Point &size, u32 *const *items, const Point &base,
+void TileBuffer_blitMapRect(void *buffer, const Point ofs, const Point size, u32 *const *items, const Point base,
                    const PaneScaleParam *scale) {
     Rect clip;
-    TileSize tileSize;
     s16 stepA;
     u16 *rowData;
-    s16 cell[2];
     s16 stepB;
     TexelPicker *mapPtr;
     s16 x;
-    Point posCopy;
-    Point sizeCopy;
     int col;
 
-    Point_copy(&sizeCopy, size);
-    Point_copy(&posCopy, ofs);
-    ClipRectToBounds(&clip, &posCopy, &sizeCopy, &((TileBuffer *)buffer)->bounds);
+    ClipRectToBounds(&clip, ofs, size, &((TileBuffer *)buffer)->bounds);
     if ((s16)(clip.right - clip.left) == 0) {
         return;
     }
 
     const int a = scale->index != 0;
     const int b = a ^ 1;
-    const TileRecord *rec = (TileRecord *)**items;
-    TileSize_set(&tileSize, rec->width, rec->height);
-    const s16 maxA = ((s16 *)&tileSize)[a] - 1;
-    const s16 maxB = ((s16 *)&tileSize)[b] - 1;
+    const Point tileSize = Picture_getSize(*items);
+    const s16 maxA = tileSize[a] - 1;
+    const s16 maxB = tileSize[b] - 1;
     stepA = scale->span[a];
     stepB = scale->span[b];
-    const s16 posA = Point_get(base, a) + clip.left * stepA;
-    s16 posB = Point_get(base, b) + clip.top * stepB;
-    cell[0] = 0;
-    cell[1] = 0;
+    const s16 posA = base[a] + clip.left * stepA;
+    s16 posB = base[b] + clip.top * stepB;
+    Point cell(0, 0);
 
     TexelPicker map;
     mapPtr = TexelPicker_create(&map, (void **)items);
@@ -124,7 +82,7 @@ void TileBuffer_blitMapRect(void *buffer, const Point &ofs, const Point &size, u
         x = posA;
         for (col = clip.left; col < clip.right; col++) {
             cell[a] = Tile_min(Tile_max(x, 0), maxA);
-            u16 tile = TexelPicker_pickAt(mapPtr, *(const Point *)cell);
+            u16 tile = mapPtr->pick(cell);
             if (tile & 0x8000) {
                 rowData[ofs.x + col] = tile;
             }
