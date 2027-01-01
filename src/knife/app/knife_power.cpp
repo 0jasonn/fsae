@@ -21,7 +21,7 @@ extern "C" void *Knife_GetPowerManager(void);
 void *Knife_GetPowerManager(void) {
     if ((powerManagerInstanceGuard & 1) == 0) {
         _ZN5Knife12PowerManagerC1Ev((Knife::PowerManager *)powerManagerInstance);
-        __register_global_object(powerManagerInstance, (void *)Knife_PowerManager_dtorComplete_PowerManager, powerManagerDtorNode);
+        __register_global_object(powerManagerInstance, (void *)_ZN5Knife12PowerManager4dtorEv, powerManagerDtorNode);
         powerManagerInstanceGuard |= 1;
     }
     return powerManagerInstance;
@@ -125,11 +125,9 @@ void PowerManager::unlockSleep(void) {
 
 }
 
-extern u8 Knife_PowerManager_vtable[];
-
 // Define the complete-object constructor entry explicitly to avoid an extra C2 variant.
 void _ZN5Knife12PowerManagerC1Ev(Knife::PowerManager *self) {
-    *(void **)self = Knife_PowerManager_vtable;
+    *(void **)self = &_ZTVN5Knife12PowerManagerE[2];
     self->active = 0;
     self->sleepLockCount = 0;
     self->lcdOnRequested = 1;
@@ -139,12 +137,17 @@ void _ZN5Knife12PowerManagerC1Ev(Knife::PowerManager *self) {
     self->lidJustOpened = 0;
 }
 
+namespace Knife {
+
 // Complete object destructor of PowerManager: empty.
-void Knife_PowerManager_dtorComplete_PowerManager(void *self) {
+void *PowerManager::dtor() {
+    return this;
 }
 
 // Deleting destructor of PowerManager: frees the block and returns it.
-void *Knife_PowerManager_dtor_PowerManager(void *self) {
-    operator delete(self);
-    return self;
+void *PowerManager::deletingDtor() {
+    operator delete(this);
+    return this;
+}
+
 }

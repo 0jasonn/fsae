@@ -1,18 +1,66 @@
+// The boot error screen of a damaged save file (0x020c83b8-0x020c8998): its task step, the blinking A button, the
+// setup and the per-frame move.
+
 #include "engine/functions.h"
+#include "global.h"
+#include "knife/subtask/game_start.h"
+#include "engine/vblank_request.h"
 #include "engine/bg_cnt_table.h"
 #include "sdk/gx/gx.h"
 #include "game/backup.h"
 #include "engine/palette_buff.h"
 #include "engine/display_state.h"
 #include "engine/disp_reset.h"
-#include "global.h"
 #include "engine/backup_media.h"
 #include "engine/blend_request.h"
 #include "engine/obj_move_func.h"
 #include "engine/effect_state.h"
 #include "game/keyread.h"
-#include "knife/subtask/game_start.h"
 #include "sdk/mi/mi_memory.h"
+#include "knife/app/knife_app.h"
+#include "knife/comm/msgscrn.h"
+
+// y offsets of the blinking part of the A button
+static const s32 aButtonBlinkOffsetsY[2] = {19, 21};
+
+// Steps of the boot error screen (taskStep)
+static VoidFunc bootErrorInfoFuncs[] = {savefile_error_init, savefile_error_move};
+
+// Message screen of the save file error
+static KnifeMsgScrn saveErrorMsgScreen = {
+    (u16 *)0x06001000, (u8 *)0x06008000, {0}, 0, 0x3000, 0x07, 0x11, 0, 1, 1, 15, {1}, 240,
+};
+
+// BootErrorInfoTask() (0x020c83b8): calls the boot error handler for the state byte at taskStep
+void BootErrorInfoTask(void) {
+    bootErrorInfoFuncs[taskStep]();
+}
+
+// One OAM slot of the buffer: attributes 0 and 1 as one word, then attribute 2.
+typedef struct OamE {
+    u32 a01;
+    u16 a2;
+    u16 pad;
+} OamE;
+
+static inline void SetOam(OamE *o, s32 x, s32 y, u32 flags, u16 a2) {
+    o->a01 = (y & 0xff) | flags | ((u32)(x & 0x1ff) << 16);
+    o->a2 = a2;
+}
+
+// disp_A_button(long, long) (0x020c83dc): writes the three OAM entries of the "A" button sprite (slots 16 to 18 of
+// the OAM buffer selected by drawBufferIndex) and advances the 30-step blink counter
+void disp_A_button(s32 x, s32 y) {
+    u32 counter;
+    OamE *oam;
+
+    oam = (OamE *)(objAffineSet + drawBufferIndex * 0x400 + 0x80);
+    counter = aButtonBlinkCount;
+    SetOam(&oam[0], x, y, 0x40000000, 0x5600);
+    SetOam(&oam[1], x - 1, y + aButtonBlinkOffsetsY[counter / 15], 0x4000 | 0x80000000, 0x5604);
+    SetOam(&oam[2], x - 1, y + 0x1f, 0x40004000, 0x560c);
+    aButtonBlinkCount = (counter + 1) % 30;
+}
 
 // savefile_error_init() (0x020c84ac): sets up the screen of the save file error: VRAM, the object and sound
 // setup, the message screen for the state in taskSubStep and the fade, then advances the step byte
@@ -54,32 +102,31 @@ void savefile_error_init(void) {
     CockpitRequestRedraw();
     GX_DispOn();
     *(u32 *)0x04001000 |= 0x10000;
-    app = (u8 *)KnifeApp_getInstance();
-    *(u8 **)((u8 *)bootErrorInfoFuncs + 0x3c) = app + 0x1bc;
+    saveErrorMsgScreen.appWork = &KnifeApp_getInstance()->screenTokenizer;
     state = (s32)Knife_getSaveLoadState();
     switch (state) {
     case 0:
-        MIi_CpuClear16(5, (void *)bootErrorInfoFuncs[2], 0x600);
+        MIi_CpuClear16(5, saveErrorMsgScreen.screenBuffer, 0x600);
         taskSubStep = 0x14;
         effectState.timer = 8;
         break;
     case 3:
-        MIi_CpuClear16(5, (void *)bootErrorInfoFuncs[2], 0x600);
-        knife_MakeMsgScreen(0x7f3, saveErrorMsgScreen);
+        MIi_CpuClear16(5, saveErrorMsgScreen.screenBuffer, 0x600);
+        knife_MakeMsgScreen(0x7f3, &saveErrorMsgScreen);
         effectState.timer = 0xb4;
         taskSubStep = 0xa;
         break;
     case 4:
-        MIi_CpuClear16(5, (void *)bootErrorInfoFuncs[2], 0x600);
-        knife_MakeMsgScreen(0x7f1, saveErrorMsgScreen);
+        MIi_CpuClear16(5, saveErrorMsgScreen.screenBuffer, 0x600);
+        knife_MakeMsgScreen(0x7f1, &saveErrorMsgScreen);
         *(u32 *)0x04001000 = *(u32 *)0x04001000 & ~0x10000;
         ChangeSubTask(0);
         requestedSubTaskId = 0;
         taskSubStep = 0xff;
         break;
     case 1:
-        MIi_CpuClear16(5, (void *)bootErrorInfoFuncs[2], 0x600);
-        knife_MakeMsgScreen(0x7f3, saveErrorMsgScreen);
+        MIi_CpuClear16(5, saveErrorMsgScreen.screenBuffer, 0x600);
+        knife_MakeMsgScreen(0x7f3, &saveErrorMsgScreen);
         effectState.timer = 0xb4;
         taskSubStep = 0;
         break;
@@ -104,8 +151,8 @@ void savefile_error_move(void) {
             if ((keysPressed & 1) != 0) {
                 SoundReq(0x3e);
                 disp_A_button(0x140, 0x94);
-                MIi_CpuClear16(5, (void *)bootErrorInfoFuncs[2], 0x600);
-                knife_MakeMsgScreen(0x7f7, saveErrorMsgScreen);
+                MIi_CpuClear16(5, saveErrorMsgScreen.screenBuffer, 0x600);
+                knife_MakeMsgScreen(0x7f7, &saveErrorMsgScreen);
                 effectState.timer = 0x78;
                 taskSubStep++;
             }
@@ -141,8 +188,8 @@ void savefile_error_move(void) {
             if ((keysPressed & 1) != 0) {
                 SoundReq(0x3e);
                 disp_A_button(0x140, 0x94);
-                MIi_CpuClear16(5, (void *)bootErrorInfoFuncs[2], 0x600);
-                knife_MakeMsgScreen(0x7f7, saveErrorMsgScreen);
+                MIi_CpuClear16(5, saveErrorMsgScreen.screenBuffer, 0x600);
+                knife_MakeMsgScreen(0x7f7, &saveErrorMsgScreen);
                 effectState.timer = 0x78;
                 taskSubStep++;
             }

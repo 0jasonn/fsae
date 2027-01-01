@@ -5,7 +5,6 @@
 // Datalink block verification (Datalink) and reading of its entries (DatalinkReader).
 
 extern "C" s32 memcmp(const void *a, const void *b, u32 size); // compares size bytes, zero when equal
-extern const u8 datalinkMagic[]; // magic of a datalink block
 
 // Datalink::verify(void const*, unsigned long) (0x020a6278): checks the magic, the version, the size, the item count and the CRC
 BOOL Datalink::verify(const void *data, u32 size) {
@@ -14,7 +13,7 @@ BOOL Datalink::verify(const void *data, u32 size) {
     if (block == NULL) {
         return FALSE;
     }
-    if (memcmp(block, datalinkMagic, 4) != 0) {
+    if (memcmp(block, "DtLk", 4) != 0) {
         return FALSE;
     }
     if (block->version[0] != 1) {
@@ -50,12 +49,10 @@ u16 Datalink::crc(const void *data, u32 size) {
 }
 
 extern "C" void Engine_AssertFail(const char *file, const char *expr, const char *msg, s32 line); // assertion failure
-extern const char data_02124a88[];
-extern const char data_02124a94[];
-extern const char data_02124a71[];
-extern const char data_02124aa8[];
-extern const char data_02124ab4[];
+// __FUNCTION__ of getDataSize and getDataBuffer. They stay extracted: they are pooled with the names of two functions
+// that the ROM does not have ("getSize", "getCount" at 0x02124a54).
 extern const char data_02124a65[];
+extern const char data_02124a71[];
 
 // Emit the ROM's complete-object constructor and destructor entry points with their exact ABI symbols.
 extern "C" {
@@ -99,7 +96,7 @@ void DatalinkReader::finalize(void) {
 // DatalinkReader::getDataBuffer(long) const (0x020a63f0): the entry's data, at table + its offset
 const void *DatalinkReader::getDataBuffer(s32 index) const {
     if (initialized == 0) {
-        Engine_AssertFail(data_02124a88, data_02124a94, data_02124a71, 0x67);
+        Engine_AssertFail("validate", "DatalinkReader.cpp", data_02124a71, 0x67);
     }
     return (u8 *)table + table[index].offset;
 }
@@ -107,7 +104,7 @@ const void *DatalinkReader::getDataBuffer(s32 index) const {
 // DatalinkReader::getDataSize(long) const (0x020a6438): the size of the entry
 s32 DatalinkReader::getDataSize(s32 index) const {
     if (initialized == 0) {
-        Engine_AssertFail(data_02124aa8, data_02124ab4, data_02124a65, 0x6f);
+        Engine_AssertFail("validate", "DatalinkReader.cpp", data_02124a65, 0x6f);
     }
     return table[index].size;
 }

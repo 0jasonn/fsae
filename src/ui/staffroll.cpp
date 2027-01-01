@@ -18,15 +18,18 @@
 // The staff roll screen (0x020adcfc-0x020ae318): setup, release, the text page callback, the per frame update and the
 // finale.
 
+// Palette pairs of the text row targets
+static Knife::Message::PaletteSetting staffRoll_paletteSetting = {{{8, 9}, {10, 11}, {12, 13}, {14, 15}}};
+
 // State of the screen (.bss 0x02180da8-0x02180dc4). The declaration order is the one that makes mwccarm lay .bss out as
 // the ROM has it (offsets in the comments).
 s32 sStaffRollReady;      // 0x14
 u32 sStaffRollTokenIndex; // 0x10
 s32 sStaffRollPending;    // 0x0c: a text page is waiting to be drawn
 s32 sStaffRollPool;       // 0x08: tokenizer pool to restore
-s8 sStaffRollFade;        // 0x00: fade level, -0x40..0x40
-s32 sStaffRollPoolSize;   // 0x04: tokenizer pool size to restore
 s8 sStaffRollFadeStep;    // 0x01: added to the level every frame, 0 when the fade is over
+s32 sStaffRollPoolSize;   // 0x04: tokenizer pool size to restore
+s8 sStaffRollFade;        // 0x00: fade level, -0x40..0x40
 u32 sStaffRollScroll;     // 0x18
 
 // subTask_staffroll_init (0x020adcfc): sets up the staff roll screen. Sub screen graphics mode, VRAM banks and BG
@@ -66,8 +69,8 @@ void subTask_staffroll_init(void) {
     staffRollTextRenderer.lineSpacing = 0;
     for (i = 0; i < 0x10; i++) {
         staffRollRenderTargets[i].initialize_forBG(
-            0, 0, 1, i << 6, 0, i * 2, 0x20, 2, i, (const Knife::Message::PaletteSetting *)staffRoll_paletteSetting);
-        staffRollTextRenderer.renderText(&staffRollRenderTargets[i], staffRoll_initialText);
+            0, 0, 1, i << 6, 0, i * 2, 0x20, 2, i, &staffRoll_paletteSetting);
+        staffRollTextRenderer.renderText(&staffRollRenderTargets[i], (const u16 *)L" ");
     }
     app = KnifeApp_getInstance();
     sStaffRollPoolSize = app->messageTokenizer.poolSize;
@@ -155,7 +158,7 @@ extern "C" void subtask_resourceCtrlCallback(void) {
                                                           (void **)tokens, i);
     } else {
         staffRollTextRenderer.renderText(
-            &staffRollRenderTargets[target], staffRoll_endText);
+            &staffRollRenderTargets[target], (const u16 *)L" ");
         sStaffRollReady = i;
     }
     sStaffRollPending = 0;

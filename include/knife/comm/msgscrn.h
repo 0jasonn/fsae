@@ -29,7 +29,6 @@ typedef struct KnifeMsgScrn {
     void *appWork;       // 0x34: tokenizer / app work of the message
 } KnifeMsgScrn;
 
-extern const u32 msgFramePalette[];   // per palette selection: low nibble is the palette, low byte the fill byte of the frame
 extern const char *dialogText;   // text of the current dialog
 
 extern "C" {

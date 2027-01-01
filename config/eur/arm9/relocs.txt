@@ -21512,7 +21512,7 @@ from:0x020c82c8 kind:arm_call to:0x02012ea8 module:main
 from:0x020c82e0 kind:arm_call to:0x0201d550 module:main
 from:0x020c82ec kind:arm_call to:0x02012e58 module:main
 from:0x020c8304 kind:arm_call to:0x0201d514 module:main
-from:0x020c839c kind:load to:0x021271c4 module:main
+from:0x020c839c kind:load to:0x021271bc add:0x8 module:main
 from:0x020c83ac kind:arm_call to:0x0200c748 module:main
 from:0x020c83d4 kind:load to:0x0212c500 module:main
 from:0x020c83d8 kind:load to:0x021271cc module:main

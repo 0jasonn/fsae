@@ -6,11 +6,13 @@
 namespace Knife {
 
 // Knife::PowerManager (0x0c bytes plus the vtable pointer): keeps the screen power and sleep-lock state of the
-// game. The vtable (Knife_PowerManager_vtable) has two slots, the complete and the deleting destructor.
+// game. Its two virtual functions are the complete and the deleting destructor, as named functions (a real destructor
+// makes the compiler emit copies that the ROM does not have); the constructor is a plain function for the same reason.
 class PowerManager {
 public:
     PowerManager(void);
-    virtual ~PowerManager(void);
+    virtual void *dtor();
+    virtual void *deletingDtor();
     void initialize(void);
     void finalize(void);
     s32 isActive(void);
@@ -29,10 +31,10 @@ public:
 
 }
 
-extern "C" void _ZN5Knife12PowerManagerC1Ev(Knife::PowerManager *self);
 extern "C" {
-void Knife_PowerManager_dtorComplete_PowerManager(void *self);
-void *Knife_PowerManager_dtor_PowerManager(void *self);
+void _ZN5Knife12PowerManagerC1Ev(Knife::PowerManager *self);
+void _ZN5Knife12PowerManager4dtorEv(void *self); // PowerManager::dtor, registered as the destructor
+extern void *_ZTVN5Knife12PowerManagerE[];
 }
 
 #endif

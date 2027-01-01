@@ -25,7 +25,34 @@
 
 // Door select screen: DoorSelTask and the steps it runs (init, appear, shutter, selection, door opening, exit).
 
-extern void (*const doorSelSteps[])(void);
+// Steps of the door select (taskStep).
+static VoidFunc doorSelSteps[] = {
+    doorsel_init, doorsel_sync, doorsel_appear, doorsel_shutter, doorsel_select, doorsel_dooropen, doorsel_exit,
+};
+
+// Set works of the screen, 5 bytes each (kind, two parameters, x, y), ended by kind 0.
+static const u8 doorSelSetWorkTable[] = {
+    0x31, 0,  0, 0,   0,
+    0x31, 1,  2, 0,   0,
+    0x31, 2,  1, 0,   0,
+    0x31, 8,  0, 0,   0,
+    0x31, 9,  0, 32,  32,
+    0x31, 9,  0, 120, 80,
+    0x31, 9,  0, 200, 140,
+    0x31, 10, 0, 48,  48,
+    0x31, 10, 0, 120, 158,
+    0,
+};
+
+// Difficulty of each door.
+static u8 doorsel_difficultyBySelection[] = {0, 2, 1};
+
+// Start positions of the players, (x, y) pairs for 2, then 3, then 4 players.
+static s16 doorSelPlayerPos[] = {
+    96, 200, 144, 200,
+    88, 192, 120, 208, 152, 192,
+    80, 192, 104, 208, 136, 208, 160, 192,
+};
 
 // DoorSelTask (0x0202a968): runs the current door select step, then the frame's shared update.
 void DoorSelTask(void) {
@@ -118,8 +145,6 @@ s16 *GetTablePlNum(s16 *table, u8 index) {
         return table + 10 + index * 2;
     }
 }
-
-extern s16 doorSelPlayerPos[];   // pairs of s16 positions for the door select sprites
 
 // doorsel_appear (0x0202abfc): steps 0, 1 and 2 of the door select appear sequence. Step 0 sets up the sprite of
 // every player (position from doorSelPlayerPos), then sets the timer in effectState and advances the step; step 1 walks

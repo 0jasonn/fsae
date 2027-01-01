@@ -13,8 +13,9 @@
 
 // Radar screen (module radar): the stage, area and time readouts, the gauges and the player and goal markers.
 
-extern "C" u16 radarStageChars[];
-extern "C" u16 radarAreaChars[];
+// Character numbers of the stage and area readouts, indexed by the mode
+static u16 radarStageChars[] = {0x90, 0xd0, 0xc0, 0x110, 0x100, 0x150, 0x140};
+static u16 radarAreaChars[] = {0x40, 0x44, 0x48, 0x4c, 0x50, 0x54, 0x58, 0x5c, 0x80, 0x84, 0x88, 0x8c};
 
 // Draws the stage readout for mode into buf (radarStageChars, 0x10 by 2 cells).
 void draw_radar_stage(s32 mode, void *buf) {

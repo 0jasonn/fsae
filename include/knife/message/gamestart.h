@@ -19,7 +19,6 @@ typedef struct StartCellIds {
 extern s8 gameStartMode;     // start screen mode (0 none, 1 title, 2 first run)
 extern s32 data_0217d188;
 #include "engine/screen_globals.h"
-extern const StartCellIds gameStart_cellIdTable;
 
 extern "C" {
 void subtask_init_hblank_raster(s32 mode);

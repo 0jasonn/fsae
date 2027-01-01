@@ -88,29 +88,22 @@ s32 i_preprocManual(void) {
 }
 }
 
-extern u8 knifeManualResourceName[];
-
-// 21-byte configuration block copied from rodata (knifeManualM2dConfig) into a local of i_initM2dLibrary
-typedef struct KnifeM2dConfig {
-    u8 bytes[21];
-} KnifeM2dConfig;
-
-extern const KnifeM2dConfig knifeManualM2dConfig;
+// Archive of the viewer resources
+static char knifeManualResourceName[] = "m2dres_narc.blz";
 
 namespace Knife {
 
-// Knife::i_initM2dLibrary() (0x020c7da0): copies the configuration block, builds three slot pointers into
-// data_02187070 (8 bytes apart) and passes them with the manual object to the library setup
+// Knife::i_initM2dLibrary() (0x020c7da0): builds three slot pointers (8 bytes apart) and passes them with the manual
+// object, the name of the manual pages and that of the viewer resources to the library setup
 void i_initM2dLibrary(void) {
     void *slots[3];
-    KnifeM2dConfig config;
+    char pagesName[] = "manpages_narc_eu.blz";
     s32 i;
 
-    config = knifeManualM2dConfig;
     for (i = 0; i < 3; i++) {
         slots[i] = knifeManual.unk_24 + i * 8;
     }
-    Menu_CreateEntryDefault(&knifeManual, &knifeManual.heap, &config, knifeManualResourceName, slots);
+    Menu_CreateEntryDefault(&knifeManual, &knifeManual.heap, pagesName, knifeManualResourceName, slots);
 }
 
 }

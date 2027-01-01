@@ -1,9 +1,11 @@
+// Player group word and AID helpers (0x020ae318-0x020ae540, module knifecomm): player numbers and AIDs of a group,
+// the player mask of the group word and the AID conversion map.
+
 #include "engine/functions.h"
 #include "global.h"
 #include "types.h"
 #include "ui/widget/knifecomm.h"
-
-// Player group word and AID helpers (module knifecomm).
+#include "sdk/os/os_terminate.h"
 
 extern "C" {
 s32 Knife_Comm_GetPlayerNoByAID(s32 aid, const void *groupInfo);
@@ -19,9 +21,23 @@ typedef struct KnifeGroupWord {
     u32 unk : 25;
 } KnifeGroupWord;
 
-// Lookup tables in rodata: one row of four values per group type (the type is bits 4-6 of the group word)
-extern const s32 playerNoByAidTable[][4];
-extern const s32 aidByPlayerNoTable[][4];
+// Player number of each AID and AID of each player number, one row per group type (bits 4-6 of the group word)
+static const s32 playerNoByAidTable[][4] = {
+    {0, 1, 2, 3},
+    {0, 1, 3, 2},
+    {0, 2, 1, 3},
+    {0, 2, 3, 1},
+    {0, 3, 1, 2},
+    {0, 3, 2, 1},
+};
+static const s32 aidByPlayerNoTable[][4] = {
+    {0, 1, 2, 3},
+    {0, 1, 3, 2},
+    {0, 2, 1, 3},
+    {0, 3, 1, 2},
+    {0, 2, 3, 1},
+    {0, 3, 2, 1},
+};
 
 // Knife::Comm::GetPlayerNoByAID (0x020ae318): player number of an AID in the group
 s32 Knife_Comm_GetPlayerNoByAID(s32 aid, const void *groupInfo) {
@@ -99,4 +115,32 @@ void Knife_Comm_removePlayerFromGroup(s32 playerNo, u32 *groupWord) {
         slot++;
     }
     g->groupType = Knife::Comm::GetAIDConvMap(count - 1, (const int *)arr);
+}
+
+// AID conversion map of two players, indexed by the AID of the second one
+static const s32 aidConvMapTwoPlayers[] = {0, 0, 2, 3};
+
+namespace Knife {
+namespace Comm {
+
+// Returns which AID conversion map fits the count players whose AIDs are aids[1..]: 0 for up to one, a table value for
+// two, else picked by the order of aids[1] and aids[2].
+int GetAIDConvMap(int count, const int *aids) {
+    if (count <= 0) return 0;
+    if (count == 1) return 0;
+    if (count == 2) return aidConvMapTwoPlayers[aids[1]];
+
+    switch (aids[1]) {
+    case 1:
+        switch (aids[2]) {
+        case 2: return 0;
+        default: return 1;
+        }
+    case 2: return aids[2] == 1 ? 2 : 4;
+    case 3: return aids[2] == 1 ? 3 : 5;
+    default: OS_Terminate(); return 0;
+    }
+}
+
+}
 }

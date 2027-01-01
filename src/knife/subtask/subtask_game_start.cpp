@@ -68,7 +68,6 @@ void subTask_game_start_init(void) {
     u32 i;
     s32 j;
     KnifeApp *app;
-    StartCellIds cellIds;
     GameStartWork *work;
     UIObject *cell;
     u8 *requestFlag;
@@ -124,7 +123,7 @@ void subTask_game_start_init(void) {
     app = KnifeApp_getInstance();
     app->wirelessIcon.x = 0;
     app->wirelessIcon.charNo = 0;
-    cellIds = gameStart_cellIdTable;
+    StartCellIds cellIds = {{9, 8, 11, 10}}; // cell animation of every object
     initCellAnimation(&gameStartWorkPtr->info, 0x18, 0x19);
     for (j = 0; j < 4; j++) {
         cell = &gameStartWorkPtr->cells[j];
@@ -188,9 +187,10 @@ static inline void restartCell(s32 i, s32 sequence) {
 // Per frame of the game start screen: fades the text in, handles up, down and A, slides the text out and goes on
 // (subtask 7, or the manual for the second choice); leaves by itself after gameStartIdleLimit frames without input.
 void subTask_game_start(void) {
-    UIPos2 posA = gameStartLine1Pos;
-    UIPos2 posB = gameStartLine2Pos;
-    UIPos2 posC = gameStartCursorPos;
+    UIPos2 posA = {128, 64};  // first line (object 0)
+    UIPos2 posB = {128, 128}; // second line (object 1)
+    UIPos2 posC = {232, 192}; // cursor frame (object 3)
+    static u32 gameStartIdleLimit = 1800; // frames without input before the opening starts again
     u32 i;
     UIPos2 slidePos;
 
@@ -262,7 +262,7 @@ void subTask_game_start(void) {
         }
     }
     UIPos2 slideFrom = {};
-    UIPos2 slideTo = gameStartSlideEndPos;
+    UIPos2 slideTo = {-256 << 12, 0}; // end of the slide that takes the two lines off the screen
     if (screenResources.slots[0].frameCount != 0) {
         screenResources.sprites[0].animStep += 0xcc;
         if (screenResources.sprites[0].animStep >= 0x1000) {

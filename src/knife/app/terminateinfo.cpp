@@ -12,11 +12,20 @@
 #include "global.h"
 #include "knife/subtask/game_start.h"
 #include "knife/app/knife_app.h"
+#include "knife/comm/msgscrn.h"
 #include "engine/obj_move_func.h"
 #include "engine/blend_request.h"
 #include "types.h"
 #include "engine/vblank_request.h"
 #include "game/keyread.h"
+
+// Steps of the terminate information screen (taskStep)
+static VoidFunc terminateInfoFuncs[] = {terminateInfo_init, terminateInfo_move};
+
+// Message screen of the terminate information
+static KnifeMsgScrn terminateMsgScreen = {
+    (u16 *)0x06001000, (u8 *)0x06008000, {0}, 0, 0x3000, 0x17, 0x11, 0, 1, 1, 15, {1}, 240,
+};
 
 // TerminateInfoInfoTask() (0x020c8998): calls the terminate handler for the state byte at taskStep
 void TerminateInfoInfoTask(void) {
@@ -55,9 +64,9 @@ void terminateInfo_init(void) {
     GX_DispOn();
     *dispcnt = *dispcnt | 0x10000;
     app = KnifeApp_getInstance();
-    *(u8 **)((u8 *)terminateInfoFuncs + 0x3c) = (u8 *)&app->screenTokenizer;
-    MIi_CpuClear16(5, (void *)terminateInfoFuncs[2], 0x600);
-    knife_MakeMsgScreen(0x7f4, terminateMsgScreen);
+    terminateMsgScreen.appWork = &app->screenTokenizer;
+    MIi_CpuClear16(5, terminateMsgScreen.screenBuffer, 0x600);
+    knife_MakeMsgScreen(0x7f4, &terminateMsgScreen);
     app = KnifeApp_getInstance();
     app->hud.setStateOne();
     effectState.timer = 0xb4;

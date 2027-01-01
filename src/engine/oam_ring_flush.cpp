@@ -4,8 +4,13 @@
 #include "engine/oam_ring.h"
 #include "sdk/os/dc_cache.h"
 #include "sdk/gx/gx_load.h"
+#include "engine/res_cursor_api.h"
 
 typedef void (*CopyFunc)(const void *src, u32 dst, u32 size);
+
+// Copy function of each bank; only the first two entries are filled
+static CopyFunc OamRing_copyFuncs[5] = {VramObj_Copy16, VramObj_Copy16Offset};
+
 // Whether the cursor and the range of the affine groups are consistent
 static inline BOOL AffineValid(const OamRing *ring) {
     return ring->affineCur <= ring->affineEnd + 1 && ring->affineStart <= ring->affineEnd;

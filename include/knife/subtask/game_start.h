@@ -29,13 +29,6 @@ typedef struct GameStartWork {
 extern GameStartWork gameStartWork;
 extern GameStartWork *gameStartWorkPtr;
 
-// Positions of the game start screen (pixels) and its idle time
-extern const UIPos2 gameStartCursorPos; // cursor frame (object 3)
-extern const UIPos2 gameStartLine1Pos; // first line (object 0)
-extern const UIPos2 gameStartLine2Pos; // second line (object 1)
-extern const UIPos2 gameStartSlideEndPos; // end of the slide that takes the two lines off the screen
-extern const u32 gameStartIdleLimit;    // frames without input before the opening starts again
-
 // Object at the pointer subTaskWork (the OAM work block of the game over screen): the frame counter at +0x52c
 // and a second counter at +0x530 are cleared on entry to the start subtask.
 
@@ -47,11 +40,6 @@ extern "C" {
 
 // Calls made by the ending and error subtasks (original signatures in original_names.tsv)
 
-// Function tables of the boot and terminate error screens (indexed by the byte at taskStep)
-extern VoidFunc bootErrorInfoFuncs[];
-extern u8 saveErrorMsgScreen[]; // message screen block of the save data error screen (its first word is the screen buffer)
-extern VoidFunc terminateInfoFuncs[];
-extern u8 terminateMsgScreen[]; // the same block of the terminate information screen
 extern u32 aButtonBlinkCount;   // blink counter of disp_A_button
 
 extern "C" {
@@ -65,9 +53,10 @@ void disp_A_button(s32 x, s32 y);
 // Save data error screen handler (C++ signature in original_names.tsv)
 void savefile_error_move(void);
 
-// Setup of the two error screens (C++ signatures in original_names.tsv)
+// Setup of the two error screens (C++ signatures in original_names.tsv) and the move of the second
 void savefile_error_init(void);
 void terminateInfo_init(void);
+void terminateInfo_move(void);
 
 // Sets the control value of a BG and scrolls it to the origin
 static inline void DispBg_set(DispBg *bg, u16 cnt) {

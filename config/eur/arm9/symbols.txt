@@ -5668,8 +5668,8 @@ _ZN5Knife12PowerManager6updateEv kind:function(arm,size=0x174) addr:0x020c81a0
 _ZN5Knife12PowerManager9lockSleepEv kind:function(arm,size=0x2c) addr:0x020c8314
 _ZN5Knife12PowerManager11unlockSleepEv kind:function(arm,size=0x2c) addr:0x020c8340
 _ZN5Knife12PowerManagerC1Ev kind:function(arm,size=0x34) addr:0x020c836c
-Knife_PowerManager_dtorComplete_PowerManager kind:function(arm,size=0x4) addr:0x020c83a0
-Knife_PowerManager_dtor_PowerManager kind:function(arm,size=0x14) addr:0x020c83a4
+_ZN5Knife12PowerManager4dtorEv kind:function(arm,size=0x4) addr:0x020c83a0
+_ZN5Knife12PowerManager12deletingDtorEv kind:function(arm,size=0x14) addr:0x020c83a4
 _Z17BootErrorInfoTaskv kind:function(arm,size=0x24) addr:0x020c83b8
 _Z13disp_A_buttonll kind:function(arm,size=0xd0) addr:0x020c83dc
 _Z19savefile_error_initv kind:function(arm,size=0x278) addr:0x020c84ac
@@ -5913,7 +5913,7 @@ flagBits kind:data(any) addr:0x020cf9b8
 cgThemeIdTable kind:data(any) addr:0x020cfa38 local
 colorAdjustTable0 kind:data(any) addr:0x020cfabc local
 colorAdjustTable2 kind:data(any) addr:0x020cfb7c local
-doorSelSetWorkTable kind:data(any) addr:0x020cfc3c
+doorSelSetWorkTable kind:data(any) addr:0x020cfc3c local
 em00_waitTimes kind:data(any) addr:0x020cfc6c local
 em00_moveTimes kind:data(any) addr:0x020cfc70 local
 em00_hitbox kind:data(any) addr:0x020cfc74 local
@@ -7362,20 +7362,20 @@ multiRoom_map4 kind:data(any) addr:0x020d75a8 local
 multiRoom_map14 kind:data(any) addr:0x020d7614 local
 frameMapTable kind:data(any) addr:0x020d7680
 partMapTable kind:data(any) addr:0x020d78b4
-textSpeedStepTable kind:data(any) addr:0x020d7c18
-data_020d7c1b kind:data(any) addr:0x020d7c1b
-data_020d7c1f kind:data(any) addr:0x020d7c1f
-data_020d7c28 kind:data(any) addr:0x020d7c28
-messageInitData kind:data(any) addr:0x020d7c38
-telopIdList kind:data(any) addr:0x020d7c50
+textSpeedStepTable kind:data(any) addr:0x020d7c18 local
+knifeChoiceRows2 kind:data(any) addr:0x020d7c1b local
+knifeChoiceRows3 kind:data(any) addr:0x020d7c1f local
+knifeChoiceRows4 kind:data(any) addr:0x020d7c28 local
+messageInitData kind:data(any) addr:0x020d7c38 local
+@2303 kind:data(any) addr:0x020d7c50 local
 objKindListNo kind:data(any) addr:0x020d7c60
-data_020d7c6c kind:data(any) addr:0x020d7c6c
-data_020d7c8c kind:data(any) addr:0x020d7c8c
-data_020d7cac kind:data(any) addr:0x020d7cac
-data_020d7ccc kind:data(any) addr:0x020d7ccc
-data_020d7cec kind:data(any) addr:0x020d7cec
-data_020d7d0c kind:data(any) addr:0x020d7d0c
-msgFramePalette kind:data(any) addr:0x020d7d2c
+textColorMap0 kind:data(any) addr:0x020d7c6c local
+textColorMap1 kind:data(any) addr:0x020d7c8c local
+textColorMap4 kind:data(any) addr:0x020d7cac local
+textColorMap2 kind:data(any) addr:0x020d7ccc local
+textColorMap3 kind:data(any) addr:0x020d7cec local
+textColorMap5 kind:data(any) addr:0x020d7d0c local
+msgFramePalette kind:data(any) addr:0x020d7d2c local
 @1789 kind:data(any) addr:0x020d7d6c local
 rewCellKinds kind:data(any) addr:0x020d7d74 local
 set5c_iroankyoKeys kind:data(any) addr:0x020d7d7c local
@@ -7387,7 +7387,7 @@ data_020d7dd0 kind:data(any) addr:0x020d7dd0
 data_020d7dd8 kind:data(any) addr:0x020d7dd8
 trigTable kind:data(any) addr:0x020d7e58
 sinTable256 kind:data(any) addr:0x020d7ed8
-titleSetTable kind:data(any) addr:0x020d80d8
+titleSetTable kind:data(any) addr:0x020d80d8 local
 blocks_high kind:data(any) addr:0x020d80e0 local
 blocks_set kind:data(any) addr:0x020d80e3 local
 blocks_mid kind:data(any) addr:0x020d80e6 local
@@ -8469,9 +8469,9 @@ dialogSpecTable kind:data(any) addr:0x020de9f8
 data_020de9fa kind:data(any) addr:0x020de9fa
 data_020de9fc kind:data(any) addr:0x020de9fc
 uiObject_oamSizeTable kind:data(any) addr:0x020dea58
-aidConvMapTwoPlayers kind:data(any) addr:0x020deab8
-playerNoByAidTable kind:data(any) addr:0x020deac8
-aidByPlayerNoTable kind:data(any) addr:0x020deb28
+aidConvMapTwoPlayers kind:data(any) addr:0x020deab8 local
+playerNoByAidTable kind:data(any) addr:0x020deac8 local
+aidByPlayerNoTable kind:data(any) addr:0x020deb28 local
 nameEntrySlotCharTable kind:data(any) addr:0x020deb88
 nameEntryHanDakuonChars kind:data(any) addr:0x020deb90
 nameEntryTabPos kind:data(any) addr:0x020deba8
@@ -8514,13 +8514,13 @@ charCanvasVtbl1D kind:data(any) addr:0x020df138
 recordShapeTable kind:data(any) addr:0x020df144
 obj_oamShapeTable kind:data(any) addr:0x020df164
 bgCntRegs kind:data(any) addr:0x020df1a4
-gameStart_cellIdTable kind:data(any) addr:0x020df1c4
-gameStartCursorPos kind:data(any) addr:0x020df1c8
-gameStartLine1Pos kind:data(any) addr:0x020df1d0
-gameStartLine2Pos kind:data(any) addr:0x020df1d8
-gameStartSlideEndPos kind:data(any) addr:0x020df1e0
-knifeManualM2dConfig kind:data(any) addr:0x020df1e8
-aButtonBlinkOffsetsY kind:data(any) addr:0x020df200
+@2854 kind:data(any) addr:0x020df1c4 local
+@2895 kind:data(any) addr:0x020df1c8 local
+@2891 kind:data(any) addr:0x020df1d0 local
+@2893 kind:data(any) addr:0x020df1d8 local
+@2944 kind:data(any) addr:0x020df1e0 local
+@2829 kind:data(any) addr:0x020df1e8 local
+aButtonBlinkOffsetsY kind:data(any) addr:0x020df200 local
 __sinit_load_lists.cpp kind:function(arm,size=0x74) addr:0x020df208 local
 __sinit_020df27c kind:function(arm,size=0x78) addr:0x020df27c
 __sinit_020df2f4 kind:function(arm,size=0x40) addr:0x020df2f4
@@ -8672,13 +8672,13 @@ itemGfxOffset2 kind:data(any) addr:0x020f2520 local
 kattiGfxOffsets kind:data(any) addr:0x020f2524 local
 kattiGfxResIds kind:data(any) addr:0x020f2530 local
 itemGfxOffsets kind:data(any) addr:0x020f253c
-comRandomSyncFuncs kind:data(any) addr:0x020f2584
-comRequestFuncs kind:data(any) addr:0x020f258c
+comKeySyncFuncs kind:data(any) addr:0x020f2584 local
+comRequestFuncs kind:data(any) addr:0x020f258c local
 infoTaskTable kind:data(any) addr:0x020f25a8 local
 comErrorMsgScreen kind:data(any) addr:0x020f25b4 local
-doorsel_difficultyBySelection kind:data(any) addr:0x020f25ec
-doorSelSteps kind:data(any) addr:0x020f25f0
-doorSelPlayerPos kind:data(any) addr:0x020f260c
+doorsel_difficultyBySelection kind:data(any) addr:0x020f25ec local
+doorSelSteps kind:data(any) addr:0x020f25f0 local
+doorSelPlayerPos kind:data(any) addr:0x020f260c local
 em0e_type3_moveOffsets kind:data(any) addr:0x020f2630 local
 em2a_landTimerTables kind:data(any) addr:0x020f263c local
 em2a_corePartHitboxes kind:data(any) addr:0x020f2648 local
@@ -9989,12 +9989,15 @@ dataLoadLists kind:data(any) addr:0x0210392c
 cgLoadLists kind:data(any) addr:0x021039d8
 resourceBufferTable kind:data(any) addr:0x02103abc
 magneActions kind:data(any) addr:0x02103be8 local
-knifeChoiceRows kind:data(any) addr:0x02103bf0
-messageStates kind:data(any) addr:0x02103c00
-telopStates kind:data(any) addr:0x02103c18
-msgMoveTable kind:data(any) addr:0x02103c34
+knifeChoiceRows kind:data(any) addr:0x02103bf0 local
+messageStates kind:data(any) addr:0x02103c00 local
+telopStates kind:data(any) addr:0x02103c18 local
+msgMoveTable kind:data(any) addr:0x02103c34 local
 objKindMoveFuncs kind:data(any) addr:0x02103c50
 dialogText kind:data(any) addr:0x02103c74
+dialogResIds kind:data(any) addr:0x02103c78
+dialogResFlags kind:data(any) addr:0x02103c8c
+textColorMaps kind:data(any) addr:0x02103ca0
 singleErrorFramePairs kind:data(any) addr:0x02103cd4 local
 singleErrorPartPairs kind:data(any) addr:0x02103cd8 local
 multiEventIconNos kind:data(any) addr:0x02103cdc local
@@ -10023,15 +10026,15 @@ data_021044b4 kind:data(any) addr:0x021044b4
 data_0210464c kind:data(any) addr:0x0210464c
 data_021047e4 kind:data(any) addr:0x021047e4
 npcScriptFuncs kind:data(any) addr:0x021049e4 local
-titleDialogBlock kind:data(any) addr:0x02104a20
-openingTaskTable kind:data(any) addr:0x02104a24
-opdemoPlayerTargets kind:data(any) addr:0x02104a30
-openingSceneTable kind:data(any) addr:0x02104a40
-mistStepTable kind:data(any) addr:0x02104a58
-opdemoScript kind:data(any) addr:0x02104a74
-opTitleTable kind:data(any) addr:0x02104a90
-fairyMoveTable kind:data(any) addr:0x02104ab0
-titleDialogData kind:data(any) addr:0x02104ad4
+titleSavedDispMode kind:data(any) addr:0x02104a20 local
+openingTaskTable kind:data(any) addr:0x02104a24 local
+opdemoPlayerTargets kind:data(any) addr:0x02104a30 local
+openingSceneTable kind:data(any) addr:0x02104a40 local
+mistStepTable kind:data(any) addr:0x02104a58 local
+opdemoScript kind:data(any) addr:0x02104a74 local
+opTitleTable kind:data(any) addr:0x02104a90 local
+fairyMoveTable kind:data(any) addr:0x02104ab0 local
+titleDialogData kind:data(any) addr:0x02104ad4 local
 data_02104b0c kind:data(any) addr:0x02104b0c
 data_02104b0e kind:data(any) addr:0x02104b0e
 data_02104b10 kind:data(any) addr:0x02104b10
@@ -10516,18 +10519,18 @@ data_02109432 kind:data(any) addr:0x02109432
 data_02109444 kind:data(any) addr:0x02109444
 data_0210945c kind:data(any) addr:0x0210945c
 data_0210947c kind:data(any) addr:0x0210947c
-data_02109484 kind:data(any) addr:0x02109484
-data_0210948c kind:data(any) addr:0x0210948c
-data_02109494 kind:data(any) addr:0x02109494
-data_0210949c kind:data(any) addr:0x0210949c
-data_021094a4 kind:data(any) addr:0x021094a4
-data_021094ac kind:data(any) addr:0x021094ac
-data_021094b4 kind:data(any) addr:0x021094b4
-data_021094bc kind:data(any) addr:0x021094bc
-data_021094c4 kind:data(any) addr:0x021094c4
-data_021094cc kind:data(any) addr:0x021094cc
-data_021094d4 kind:data(any) addr:0x021094d4
-data_021094dc kind:data(any) addr:0x021094dc
+k2a6_pointsA_0 kind:data(any) addr:0x02109484 local
+k2a6_pointsA_1 kind:data(any) addr:0x0210948c local
+k2a6_pointsA_2 kind:data(any) addr:0x02109494 local
+k2a6_pointsB_0 kind:data(any) addr:0x0210949c local
+k2a6_pointsB_1 kind:data(any) addr:0x021094a4 local
+k2a6_pointsB_2 kind:data(any) addr:0x021094ac local
+k2a6_pointsC_0 kind:data(any) addr:0x021094b4 local
+k2a6_pointsC_1 kind:data(any) addr:0x021094bc local
+k2a6_pointsC_2 kind:data(any) addr:0x021094c4 local
+k2a6_pointsD_0 kind:data(any) addr:0x021094cc local
+k2a6_pointsD_1 kind:data(any) addr:0x021094d4 local
+k2a6_pointsD_2 kind:data(any) addr:0x021094dc local
 data_021094e4 kind:data(any) addr:0x021094e4
 data_021094e6 kind:data(any) addr:0x021094e6
 data_021094f0 kind:data(any) addr:0x021094f0
@@ -13356,13 +13359,13 @@ Knife_Message_TextRenderer_vtable kind:data(any) addr:0x021249ac
 Knife_Message_TextRenderer_analyzerVtable kind:data(any) addr:0x02124a0c
 data_02124a65 kind:data(any) addr:0x02124a65
 data_02124a71 kind:data(any) addr:0x02124a71
-datalinkMagic kind:data(any) addr:0x02124a80
-data_02124a88 kind:data(any) addr:0x02124a88
-data_02124a94 kind:data(any) addr:0x02124a94
-data_02124aa8 kind:data(any) addr:0x02124aa8
-data_02124ab4 kind:data(any) addr:0x02124ab4
-radarStageChars kind:data(any) addr:0x02124ac8
-radarAreaChars kind:data(any) addr:0x02124ad6
+@1647 kind:data(any) addr:0x02124a80 local
+@1676 kind:data(any) addr:0x02124a88 local
+@1677 kind:data(any) addr:0x02124a94 local
+@1681 kind:data(any) addr:0x02124aa8 local
+@1682 kind:data(any) addr:0x02124ab4 local
+radarStageChars kind:data(any) addr:0x02124ac8 local
+radarAreaChars kind:data(any) addr:0x02124ad6 local
 _ZTV18playStyleSelUIView kind:data(any) addr:0x02124af0
 data_02124af8 kind:data(any) addr:0x02124af8
 _ZTV17groupCreateUIView kind:data(any) addr:0x02124b14
@@ -13378,9 +13381,9 @@ viewTextTargets kind:data(any) addr:0x02124bb4
 viewTextSceneInfo kind:data(any) addr:0x02124c50
 _ZTV17fileSelUIViewCtrl kind:data(any) addr:0x021250a4
 data_021250ac kind:data(any) addr:0x021250ac
-staffRoll_paletteSetting kind:data(any) addr:0x021250c8
-staffRoll_initialText kind:data(any) addr:0x021250d0
-staffRoll_endText kind:data(any) addr:0x021250d4
+staffRoll_paletteSetting kind:data(any) addr:0x021250c8 local
+@2399 kind:data(any) addr:0x021250d0 local
+@2421 kind:data(any) addr:0x021250d4 local
 _ZTV15nameEntryUIView kind:data(any) addr:0x021250d8
 data_021250e0 kind:data(any) addr:0x021250e0
 data_02125108 kind:data(any) addr:0x02125108
@@ -13494,14 +13497,15 @@ menuUiTextLayoutName kind:data(any) addr:0x0212716c
 menuManualListName kind:data(any) addr:0x02127178
 menuLangListName kind:data(any) addr:0x02127180
 menuGuidePageName kind:data(any) addr:0x02127188
-OamRing_copyFuncs kind:data(any) addr:0x02127194
-gameStartIdleLimit kind:data(any) addr:0x021271a8
-knifeManualResourceName kind:data(any) addr:0x021271ac
-Knife_PowerManager_vtable kind:data(any) addr:0x021271c4
-bootErrorInfoFuncs kind:data(any) addr:0x021271cc
-saveErrorMsgScreen kind:data(any) addr:0x021271d4
-terminateInfoFuncs kind:data(any) addr:0x0212720c
-terminateMsgScreen kind:data(any) addr:0x02127214
+OamRing_copyFuncs kind:data(any) addr:0x02127194 local
+_ZZ18subTask_game_startvE18gameStartIdleLimit kind:data(any) addr:0x021271a8 local
+knifeManualResourceName kind:data(any) addr:0x021271ac local
+_ZTVN5Knife12PowerManagerE kind:data(any) addr:0x021271bc
+bootErrorInfoFuncs kind:data(any) addr:0x021271cc local
+saveErrorMsgScreen kind:data(any) addr:0x021271d4 local
+terminateInfoFuncs kind:data(any) addr:0x0212720c local
+terminateMsgScreen kind:data(any) addr:0x02127214 local
+data_0212724c kind:data(any) addr:0x0212724c
 mslExitState kind:bss addr:0x02127280
 __atexit_funcs kind:bss addr:0x02127290
 Task_LockOwnerTag kind:bss addr:0x02127390

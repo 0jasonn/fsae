@@ -15,10 +15,7 @@
 extern Knife::Message::TextRenderer staffRollTextRenderer;
 extern Knife::Message::RenderTarget staffRollRenderTargets[];
 extern u16 staffRollPaletteRows[]; // 16 palette rows of 8 colors
-extern const u16 staffRoll_endText[];
 #include "engine/screen_globals.h"
-extern const u16 staffRoll_paletteSetting[];
-extern const u16 staffRoll_initialText[];
 extern s32 GXi_DmaId;
 
 extern "C" {

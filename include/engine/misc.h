@@ -32,16 +32,12 @@ extern PaletteFade paletteFade;
 #include "engine/effect_state.h"
 
 #include "engine/scene_slot.h"
-extern const u8 opdemoScript[];
 
 #include "engine/palette_buff.h"
 extern u16 fadedBgScreen[];
-extern const VoidFunc openingSceneTable[];
-extern const u16 mistStepTable[];
 #include "engine/frame_counter.h"
 #include "engine/cockpit_state.h"
 #include "engine/pltt_upload_mask.h"
-extern const VoidFunc openingTaskTable[];
 
 
 

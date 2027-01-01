@@ -3,6 +3,20 @@
 #include "game/scene.h"
 #include "global.h"
 
+// Tile pairs to change for the three layouts of each of the four map positions: x0, y0, x1, y1 inside the area.
+static u16 k2a6_pointsD_1[] = {232, 440, 232, 392};
+static u16 k2a6_pointsD_0[] = {136, 440, 136, 392};
+static u16 k2a6_pointsC_2[] = {328, 8, 328, 56};
+static u16 k2a6_pointsC_1[] = {232, 8, 232, 56};
+static u16 k2a6_pointsC_0[] = {136, 8, 136, 56};
+static u16 k2a6_pointsB_2[] = {440, 344, 392, 344};
+static u16 k2a6_pointsB_1[] = {440, 232, 392, 232};
+static u16 k2a6_pointsB_0[] = {440, 120, 392, 120};
+static u16 k2a6_pointsA_2[] = {24, 344, 72, 344};
+static u16 k2a6_pointsA_1[] = {24, 232, 72, 232};
+static u16 k2a6_pointsA_0[] = {24, 120, 72, 120};
+static u16 k2a6_pointsD_2[] = {328, 440, 328, 392};
+
 // Converts the two points in pos (x0, y0, x1, y1) to tile indices, offset by areaOrigins, and writes them
 // to the two layers with SetCellKind.
 void Scene_StoreTileIndices(const u16 *pos, u32 layer0, u32 layer1) {
@@ -15,46 +29,46 @@ void Scene_StoreTileIndices(const u16 *pos, u32 layer0, u32 layer1) {
 void k2a6_init(u8 unused) {
     switch (Random() % 3) {
     case 0:
-        Scene_StoreTileIndices(data_02109484, 0x490, 0x485);
+        Scene_StoreTileIndices(k2a6_pointsA_0, 0x490, 0x485);
         break;
     case 1:
-        Scene_StoreTileIndices(data_0210948c, 0x490, 0x485);
+        Scene_StoreTileIndices(k2a6_pointsA_1, 0x490, 0x485);
         break;
     case 2:
-        Scene_StoreTileIndices(data_02109494, 0x490, 0x485);
+        Scene_StoreTileIndices(k2a6_pointsA_2, 0x490, 0x485);
         break;
     }
     switch (Random() % 3) {
     case 0:
-        Scene_StoreTileIndices(data_0210949c, 0x485, 0x490);
+        Scene_StoreTileIndices(k2a6_pointsB_0, 0x485, 0x490);
         break;
     case 1:
-        Scene_StoreTileIndices(data_021094a4, 0x485, 0x490);
+        Scene_StoreTileIndices(k2a6_pointsB_1, 0x485, 0x490);
         break;
     case 2:
-        Scene_StoreTileIndices(data_021094ac, 0x485, 0x490);
+        Scene_StoreTileIndices(k2a6_pointsB_2, 0x485, 0x490);
         break;
     }
     switch (Random() % 3) {
     case 0:
-        Scene_StoreTileIndices(data_021094b4, 0x477, 0x46e);
+        Scene_StoreTileIndices(k2a6_pointsC_0, 0x477, 0x46e);
         break;
     case 1:
-        Scene_StoreTileIndices(data_021094bc, 0x477, 0x46e);
+        Scene_StoreTileIndices(k2a6_pointsC_1, 0x477, 0x46e);
         break;
     case 2:
-        Scene_StoreTileIndices(data_021094c4, 0x477, 0x46e);
+        Scene_StoreTileIndices(k2a6_pointsC_2, 0x477, 0x46e);
         break;
     }
     switch (Random() % 3) {
     case 0:
-        Scene_StoreTileIndices(data_021094cc, 0x46e, 0x477);
+        Scene_StoreTileIndices(k2a6_pointsD_0, 0x46e, 0x477);
         break;
     case 1:
-        Scene_StoreTileIndices(data_021094d4, 0x46e, 0x477);
+        Scene_StoreTileIndices(k2a6_pointsD_1, 0x46e, 0x477);
         break;
     case 2:
-        Scene_StoreTileIndices(data_021094dc, 0x46e, 0x477);
+        Scene_StoreTileIndices(k2a6_pointsD_2, 0x46e, 0x477);
         break;
     }
 }

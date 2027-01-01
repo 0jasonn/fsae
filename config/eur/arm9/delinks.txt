@@ -1926,27 +1926,8 @@ src/knife/comm/wxc.cpp:
 
 src/knife/comm/com_main.cpp:
     complete
-    .text       start:0x020280e0 end:0x02028240
-
-src/engine/entry_check.cpp:
-    complete
-    .text       start:0x02028240 end:0x02028280
-
-src/knife/comm/com_machiuke.cpp:
-    complete
-    .text       start:0x02028280 end:0x020284d4
-
-src/knife/app/knifesave.cpp:
-    complete
-    .text       start:0x020284d4 end:0x020284fc
-
-src/game/com_savedata.cpp:
-    complete
-    .text       start:0x020284fc end:0x020286d4
-
-src/knife/comm/com_randomsync.cpp:
-    complete
-    .text       start:0x020286d4 end:0x0202877c
+    .text       start:0x020280e0 end:0x0202877c
+    .data       start:0x020f2584 end:0x020f25a8
 
 src/game/keysync.cpp:
     complete
@@ -2049,6 +2030,8 @@ src/game/demo.cpp:
 src/ui/doorsel.cpp:
     complete
     .text       start:0x0202a968 end:0x0202b54c
+    .rodata     start:0x020cfc3c end:0x020cfc6c
+    .data       start:0x020f25ec end:0x020f2630
 
 src/game/keyclear.cpp:
     complete
@@ -2536,40 +2519,9 @@ src/game/magne_move.cpp:
 
 src/ui/message.cpp:
     complete
-    .text       start:0x02049ea8 end:0x0204a69c
-    .rodata     start:0x020d7c50 end:0x020d7c60
-
-src/ui/pallet_change.cpp:
-    complete
-    .text       start:0x0204a69c end:0x0204a778
-
-src/ui/msgwin.cpp:
-    complete
-    .text       start:0x0204a778 end:0x0204ae7c
-
-src/ui/msgwin_frame.cpp:
-    complete
-    .text       start:0x0204ae7c end:0x0204b084
-
-src/ui/disp_cursor.cpp:
-    complete
-    .text       start:0x0204b084 end:0x0204b1b0
-
-src/ui/stub_ignore_arg.cpp:
-    complete
-    .text       start:0x0204b1b0 end:0x0204b1b4
-
-src/ui/msg_frame_dma.cpp:
-    complete
-    .text       start:0x0204b1b4 end:0x0204b250
-
-src/ui/message_line_change.cpp:
-    complete
-    .text       start:0x0204b250 end:0x0204b2f0
-
-src/knife/comm/knife_comm_disp.cpp:
-    complete
-    .text       start:0x0204b2f0 end:0x0204bb9c
+    .text       start:0x02049ea8 end:0x0204bb9c
+    .rodata     start:0x020d7c18 end:0x020d7c60
+    .data       start:0x02103bf0 end:0x02103c50
 
 src/engine/objwork.cpp:
     complete
@@ -2591,6 +2543,8 @@ src/knife/message/msgscreen_rect.cpp:
 src/knife/message/msgscreen.cpp:
     complete
     .text       start:0x0204c4bc end:0x0204c87c
+    .rodata     start:0x020d7c6c end:0x020d7d6c
+    .data       start:0x02103c74 end:0x02103cd4
 
 src/game/mplayer_init.cpp:
     complete
@@ -2683,15 +2637,9 @@ src/engine/obj_hippari_check.cpp:
 
 src/ui/opening.cpp:
     complete
-    .text       start:0x02050880 end:0x0205114c
-
-src/ui/opdemo.cpp:
-    complete
-    .text       start:0x0205114c end:0x020527f0
-
-src/ui/title.cpp:
-    complete
-    .text       start:0x020527f0 end:0x02053428
+    .text       start:0x02050880 end:0x02053428
+    .rodata     start:0x020d80d8 end:0x020d80e0
+    .data       start:0x02104a20 end:0x02104b0c
 
 src/game/part4f.cpp:
     complete
@@ -2716,6 +2664,7 @@ src/game/kazan2a1_init.cpp:
 src/ui/k2a6_init.cpp:
     complete
     .text       start:0x02053570 end:0x020537bc
+    .data       start:0x02109484 end:0x021094e4
 
 src/game/part05.cpp:
     complete
@@ -4314,10 +4263,12 @@ src/knife/message/textrenderer.cpp:
 src/knife/comm/datalink.cpp:
     complete
     .text       start:0x020a6278 end:0x020a6480
+    .data       start:0x02124a80 end:0x02124ac8
 
 src/game/radar.cpp:
     complete
     .text       start:0x020a6480 end:0x020a6d68
+    .data       start:0x02124ac8 end:0x02124af0
 
 src/knife/subtask/subtask_radar_init.cpp:
     complete
@@ -4394,15 +4345,13 @@ src/game/gameover.cpp:
 src/ui/staffroll.cpp:
     complete
     .text       start:0x020adcfc end:0x020ae318
+    .data       start:0x021250c8 end:0x021250d8
     .bss        start:0x02180da8 end:0x02180dc4
 
 src/knife/comm/knifecomm.cpp:
     complete
-    .text       start:0x020ae318 end:0x020ae4a4
-
-src/knife/comm/aid_conversion.cpp:
-    complete
-    .text       start:0x020ae4a4 end:0x020ae540
+    .text       start:0x020ae318 end:0x020ae540
+    .rodata     start:0x020deab8 end:0x020deb88
 
 src/ui/nameentry.cpp:
     complete
@@ -4847,6 +4796,7 @@ src/engine/oam_ring_push.cpp:
 src/engine/oam_ring_flush.cpp:
     complete
     .text       start:0x020c37c8 end:0x020c39c4
+    .data       start:0x02127194 end:0x021271a8
 
 src/engine/oam_ring_clear.cpp:
     complete
@@ -4974,30 +4924,30 @@ src/engine/bg_dimensions.cpp:
 src/knife/subtask/subtask_game_start.cpp:
     complete
     .text       start:0x020c70ac end:0x020c7c10
+    .rodata     start:0x020df1c4 end:0x020df1e8
+    .data       start:0x021271a8 end:0x021271ac
 
 src/knife/app/knife_manual.cpp:
     complete
     .text       start:0x020c7c10 end:0x020c8104
+    .rodata     start:0x020df1e8 end:0x020df200
+    .data       start:0x021271ac end:0x021271bc
 
 src/knife/app/knife_power.cpp:
     complete
     .text       start:0x020c8104 end:0x020c83b8
-
-src/knife/app/bootinfo.cpp:
-    complete
-    .text       start:0x020c83b8 end:0x020c83dc
-
-src/knife/app/disp_a_button.cpp:
-    complete
-    .text       start:0x020c83dc end:0x020c84ac
+    .data       start:0x021271bc end:0x021271cc
 
 src/knife/app/savefile_error.cpp:
     complete
-    .text       start:0x020c84ac end:0x020c8998
+    .text       start:0x020c83b8 end:0x020c8998
+    .rodata     start:0x020df200 end:0x020df208
+    .data       start:0x021271cc end:0x0212720c
 
 src/knife/app/terminateinfo.cpp:
     complete
     .text       start:0x020c8998 end:0x020c8c60
+    .data       start:0x0212720c end:0x0212724c
 
 src/knife/subtask/subtask_ending.cpp:
     complete

@@ -11,5 +11,7 @@ extern "C" {
 void DoorSelTask(void);
 void doorsel_sync(void);
 }
+void doorsel_shutter(void);
+void doorsel_dooropen(void);
 
 #endif
