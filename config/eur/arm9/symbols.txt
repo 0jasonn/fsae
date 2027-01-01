@@ -12631,11 +12631,11 @@ Knife_Message_ColorTagToken_vtable kind:data(any) addr:0x0211af1c
 Knife_Message_RubyBeginTagToken_vtable kind:data(any) addr:0x0211af3c
 Knife_Message_RubyEndTagToken_vtable kind:data(any) addr:0x0211af5c
 Knife_Message_TextTokenizer_vtable kind:data(any) addr:0x0211af7c
-Knife_Message_CES_UTF16LE_vtable kind:data(any) addr:0x0211afe8
-Knife_Message_CES_UTF8_vtable kind:data(any) addr:0x0211affc
-Knife_Message_CES_UTF32LE_vtable kind:data(any) addr:0x0211b010
-Knife_Message_CES_ISO8859_1_vtable kind:data(any) addr:0x0211b028
-Knife_Message_CES_ASCII_vtable kind:data(any) addr:0x0211b040
+_ZTVN5Knife7Message11CES_UTF16LEE kind:data(any) addr:0x0211afe0
+_ZTVN5Knife7Message8CES_UTF8E kind:data(any) addr:0x0211aff4
+_ZTVN5Knife7Message11CES_UTF32LEE kind:data(any) addr:0x0211b008
+_ZTVN5Knife7Message13CES_ISO8859_1E kind:data(any) addr:0x0211b020
+_ZTVN5Knife7Message9CES_ASCIIE kind:data(any) addr:0x0211b038
 cesDefaultByLanguageTable kind:data(any) addr:0x0211b050
 Knife_Sound_WaveHandle_vtable kind:data(any) addr:0x0211b080
 Knife_Comm_ParentInfo_vtable kind:data(any) addr:0x0211b0a4

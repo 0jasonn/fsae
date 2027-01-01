@@ -2,7 +2,7 @@
 #include "global.h"
 #include "types.h"
 #include "knife/message/text_tokenizer.h"
-#include "knife/message/ces_utf8.h"
+#include "knife/message/ces_encodings.h"
 
 // The character encoding schemes of the message text (UTF-32LE, UTF-16LE, UTF-8, ISO 8859-1 and ASCII): writing one
 // character, reading the first one and counting characters.

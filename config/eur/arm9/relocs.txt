@@ -25587,12 +25587,12 @@ from:0x020df388 kind:load to:0x02176338 module:main
 from:0x020df38c kind:load to:0x0208c3f8 module:main
 from:0x020df390 kind:load to:0x02176264 module:main
 from:0x020df394 kind:load to:0x02176238 add:0xc module:main
-from:0x020df3c8 kind:load to:0x0211b040 module:main
+from:0x020df3c8 kind:load to:0x0211b038 add:0x8 module:main
 from:0x020df3cc kind:load to:0x021770a8 module:main
-from:0x020df3d0 kind:load to:0x0211b028 module:main
-from:0x020df3d4 kind:load to:0x0211affc module:main
-from:0x020df3d8 kind:load to:0x0211afe8 module:main
-from:0x020df3dc kind:load to:0x0211b010 module:main
+from:0x020df3d0 kind:load to:0x0211b020 add:0x8 module:main
+from:0x020df3d4 kind:load to:0x0211aff4 add:0x8 module:main
+from:0x020df3d8 kind:load to:0x0211afe0 add:0x8 module:main
+from:0x020df3dc kind:load to:0x0211b008 add:0x8 module:main
 from:0x020df3f0 kind:arm_call to:0x020a4f44 module:main
 from:0x020df400 kind:arm_call to:0x0200c574 module:main
 from:0x020df41c kind:arm_call to:0x0200c7b8 module:main

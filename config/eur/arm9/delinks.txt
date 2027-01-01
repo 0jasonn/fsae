@@ -3858,6 +3858,7 @@ src/knife/message/message_localize.cpp:
 src/knife/message/ces_encodings.cpp:
     complete
     .text       start:0x0208ffbc end:0x020904b0
+    .data       start:0x0211afe0 end:0x0211b050
 
 src/knife/sound/wavehandle.cpp:
     complete

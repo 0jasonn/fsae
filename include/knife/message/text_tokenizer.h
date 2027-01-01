@@ -109,36 +109,6 @@ public:
     virtual u32 convert(void *out, u32 outSize, s32 character) const;
 };
 
-// Single-byte schemes: ISO-8859-1 (characters up to 0xff) and ASCII (up to 0x7f). Both read one byte per character.
-class CES_ISO8859_1 : public ICharacterEncodingScheme {
-public:
-    u32 readFirstCharacter(const void *data, u32 size, u32 *out) const;
-    u32 getCharCount(const void *data, u32 size) const;
-    u32 convert(void *out, u32 outSize, s32 character) const;
-};
-
-class CES_ASCII : public ICharacterEncodingScheme {
-public:
-    u32 readFirstCharacter(const void *data, u32 size, u32 *out) const;
-    u32 getCharCount(const void *data, u32 size) const;
-    u32 convert(void *out, u32 outSize, s32 character) const;
-};
-
-// Four-byte little-endian scheme (one character per 32-bit word)
-class CES_UTF32LE : public ICharacterEncodingScheme {
-public:
-    u32 readFirstCharacter(const void *data, u32 size, u32 *out) const;
-    u32 convert(void *out, u32 outSize, s32 character) const;
-    u32 getCharCount(const void *data, u32 size) const;
-};
-
-// Two-byte little-endian scheme (UTF-16LE: surrogate pairs for the characters from 0x10000)
-class CES_UTF16LE : public ICharacterEncodingScheme {
-public:
-    u32 readFirstCharacter(const void *data, u32 size, u32 *out) const;
-    u32 convert(void *out, u32 outSize, s32 character) const;
-};
-
 // Table of the default schemes by language (10 entries, rodata at cesDefaultByLanguageTable)
 typedef struct CESTable {
     ICharacterEncodingScheme *entries[10];
