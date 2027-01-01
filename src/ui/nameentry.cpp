@@ -84,7 +84,7 @@ void nameEntryUIView_initialize(nameEntryUIView *self) {
     u32 value;
     UIViewTextTarget *item;
 
-    basedUIView_initialize((basedUIView *)self);
+    self->basedUIView::vfunc0();
     self->viewId = 5;
     self->exitState = 0;
     self->selIndex = 0;
@@ -739,7 +739,7 @@ void nameEntryUIView_update(void *selfv) {
         break;
     case 3:
         if (UIObject_getDurationRatio(&nameEntryListPanel) == 0x1000) {
-            basedUIView_pop_view(&fileSelCtrl.base);
+            basedUIView_pop_view(&fileSelCtrl);
             return;
         }
         break;
@@ -762,7 +762,7 @@ void nameEntryUIView_update(void *selfv) {
     case 7:
         if (UIObject_getDurationRatio(&nameEntryListPanel) == 0x1000) {
             fileSelCtrl.selectedSlot = 0;
-            basedUIView_pop_view(&fileSelCtrl.base);
+            basedUIView_pop_view(&fileSelCtrl);
         }
         break;
     }

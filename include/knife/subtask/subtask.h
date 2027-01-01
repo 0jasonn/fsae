@@ -31,6 +31,8 @@ void subtask_draw_kazenosinden(s32 a, s32 b, u32 mode, u8 *buf);
 void subtask_draw_tokinoshinden(s32 a, s32 b, u32 mode, u8 *buf);
 void subtask_draw_shuurenjo(s32 a, s32 b, u32 mode, u8 *buf);
 void subtask_draw_mori_key(s32 a, s32 b, u32 mode, u8 *buf);
+void subtask_draw_ice_key(s32 a, s32 b, u32 mode, u8 *buf);
+void subtask_draw_fire_key(s32 a, s32 b, u32 mode, u8 *buf);
 void subtask_redraw_text(s32 index); // 0x0209cf68: Knife_Message_RedrawText with no argument list
 s32 subtask_draw_status_wallpaper(s32 layoutMode, s32 drawMode);
 extern "C" void subtask_draw_player_status(u8 *bgBuffer, u8 *paletteBuffer, SUBTASK_PLAYER_WORK *status, s32 offset, u16 mode);

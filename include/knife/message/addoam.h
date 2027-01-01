@@ -6,17 +6,13 @@
 #include "ui/widget/uiobject.h"
 #include "ui/oam_entry.h"
 
-// Size in pixels of an OAM object for each shape and size (12 entries, the rodata table fileSelOamSizeTable)
+// Size in pixels of an OAM object
 typedef struct UiOamSize {
     u32 w;
     u32 h;
 } UiOamSize;
 
-typedef struct UiOamSizeTable {
-    UiOamSize entry[12];
-} UiOamSizeTable;
-
-// attr0 and attr1 of an OAM entry read as one word
+// One OAM entry read as words
 typedef struct UiOamWord {
     u32 y : 8;
     u32 attr0Mid : 6;
@@ -24,9 +20,9 @@ typedef struct UiOamWord {
     u32 x : 9;
     u32 attr1Mid : 5;
     u32 size : 2;
+    u32 attr2;
 } UiOamWord;
 
-extern const UiOamSizeTable uiObject_oamSizeTable; // the copy of the table that addOamUiObj reads
 #include "engine/screen_globals.h"
 
 #endif

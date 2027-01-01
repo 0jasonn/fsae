@@ -3973,6 +3973,10 @@ src/knife/subtask/subtask_hex.cpp:
     .rodata     start:0x020ddba0 end:0x020ddbac
     .data       start:0x0211c5bc end:0x0211c5c4
 
+src/ui/fileselui_tables.cpp:
+    complete
+    .rodata     start:0x020de77c end:0x020de834
+
 src/knife/subtask/subtask_work_hex.cpp:
     complete
     .text       start:0x0209ae98 end:0x0209aeb8
@@ -4288,55 +4292,14 @@ src/game/fs.cpp:
 
 src/ui/fileselui_view.cpp:
     complete
-    .text       start:0x020a74fc end:0x020a8f80
-
-src/ui/modeselui.cpp:
-    complete
-    .text       start:0x020a8f80 end:0x020aab80
-
-src/ui/playstyleselui.cpp:
-    complete
-    .text       start:0x020aab80 end:0x020ab524
-
-src/ui/groupcreateui.cpp:
-    complete
-    .text       start:0x020ab524 end:0x020abf5c
-
-src/knife/subtask/subtask_dialog_wait.cpp:
-    complete
-    .text       start:0x020abf5c end:0x020ac014
-
-src/ui/widget/baseduiview_slots.cpp:
-    complete
-    .text       start:0x020ac014 end:0x020ac028
-
-src/ui/fileselui_thunk.cpp:
-    complete
-    .text       start:0x020ac028 end:0x020ac038
-
-src/knife/subtask/subtask_dialog.cpp:
-    complete
-    .text       start:0x020ac038 end:0x020ac3d0
-
-src/game/initload.cpp:
-    complete
-    .text       start:0x020ac3d0 end:0x020ac898
-
-src/game/clamp.cpp:
-    complete
-    .text       start:0x020ac898 end:0x020ac8b4
-
-src/ui/widget/uiobject.cpp:
-    complete
-    .text       start:0x020ac8b4 end:0x020acd98
-
-src/ui/widget/baseduiview.cpp:
-    complete
-    .text       start:0x020acd98 end:0x020ad020
+    .text       start:0x020a74fc end:0x020ac038
+    .data       start:0x02124af0 end:0x021250a4
 
 src/ui/fileselui.cpp:
     complete
-    .text       start:0x020ad020 end:0x020adb04
+    .text       start:0x020ac038 end:0x020adb04
+    .rodata     start:0x020de834 end:0x020deab8
+    .data       start:0x021250a4 end:0x021250c8
 
 src/game/gameover.cpp:
     complete

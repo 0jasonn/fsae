@@ -2,7 +2,7 @@
 #define UI_WIDGET_UIOBJECT_H
 
 // UIObject: one animated value (a position that moves from one point to another over a duration).
-// Original class UIObject (0x58 bytes). Fields not yet used by the functions in uiobject.cpp are left as unk_.
+// Original class UIObject (0x58 bytes). Fields not yet used by the functions in ui/fileselui.cpp are left as unk_.
 
 #include "types.h"
 #include "engine/res_anim.h"
@@ -42,7 +42,7 @@ typedef struct UIObject {
     /* 2c */ s32 elapsed; // time since the move started, same unit as durationFP >> 12
     /* 30 */ UIPos2 pos; // current position
     /* 38 */ u8 unk_38[0x48 - 0x38];
-    /* 48 */ u16 cellResourceId; // id of the cell animation resource (fileSelUIViewCtrl_initialize)
+    /* 48 */ u16 cellResourceId; // id of the cell animation resource (set by fileSelUIViewCtrl::vfunc0)
     /* 4a */ u8 unk_4a[2];
     /* 4c */ s32 cellIndex; // slot index returned through subTask_GetNewCellAnimation
     /* 50 */ s32 scale; // 0x1000 = 1.0

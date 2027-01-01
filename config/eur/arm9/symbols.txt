@@ -4808,11 +4808,11 @@ fsCreateFile kind:function(arm,size=0x4c) addr:0x020a7480
 fsSaveBegin kind:function(arm,size=0x4) addr:0x020a74cc
 fsSaveEnd kind:function(arm,size=0x4) addr:0x020a74d0
 fsLoadFiles kind:function(arm,size=0x28) addr:0x020a74d4
-fileSelUIView_initialize kind:function(arm,size=0x120) addr:0x020a74fc
-fileSelUIView_viewWillApper kind:function(arm,size=0xb4) addr:0x020a761c
+_ZN13fileSelUIView6vfunc0Ev kind:function(arm,size=0x120) addr:0x020a74fc
+_ZN13fileSelUIView5enterEv kind:function(arm,size=0xb4) addr:0x020a761c
 fileSelUIView_checkSaveStatus kind:function(arm,size=0xac) addr:0x020a76d0
 fileSelUIView_setupTextRender kind:function(arm,size=0x178) addr:0x020a777c
-fileSelUIView_viewDidDisapper kind:function(arm,size=0x24) addr:0x020a78f4
+_ZN13fileSelUIView5leaveEv kind:function(arm,size=0x24) addr:0x020a78f4
 fileSelUIView_resetFileTagPos kind:function(arm,size=0xc0) addr:0x020a7918
 fileSelUIView_resetLinkPos kind:function(arm,size=0x88) addr:0x020a79d8
 fileSelUIView_move kind:function(arm,size=0x6d8) addr:0x020a7a60
@@ -4821,16 +4821,16 @@ fileSelUIView_moveInReturn kind:function(arm,size=0x10) addr:0x020a8148
 fileSelUIView_moveOut kind:function(arm,size=0x10) addr:0x020a8158
 fileSelUIView_moveOutReturn kind:function(arm,size=0x10) addr:0x020a8168
 fileSelUIView_moveOut_wait kind:function(arm,size=0x20) addr:0x020a8178
-fileSelUIView_update kind:function(arm,size=0x710) addr:0x020a8198
+_ZN13fileSelUIView6vfunc1Ev kind:function(arm,size=0x710) addr:0x020a8198
 fileSelUIView_errorFileInit kind:function(arm,size=0x5c) addr:0x020a88a8
 fileSelUIView_updateFileselScreen kind:function(arm,size=0x474) addr:0x020a8904
-fileSelUIView_getText kind:function(arm,size=0x44) addr:0x020a8d78
-fileSelUIView_serialize kind:function(arm,size=0xe0) addr:0x020a8dbc
-fileSelUIView_deserialize kind:function(arm,size=0xe0) addr:0x020a8e9c
-fileSelUIView_vfunc2 kind:function(arm,size=0x4) addr:0x020a8f7c
-modeSelUIView_initialize kind:function(arm,size=0x70) addr:0x020a8f80
-modeSelUIView_viewWillApper kind:function(arm,size=0x58) addr:0x020a8ff0
-modeSelUIView_leave kind:function(arm,size=0xc) addr:0x020a9048
+_ZN13fileSelUIView7getTextEPN5Knife7Message4TextEmNS1_8LanguageE kind:function(arm,size=0x44) addr:0x020a8d78
+_ZN13fileSelUIView9serializeEPPh kind:function(arm,size=0xe0) addr:0x020a8dbc
+_ZN13fileSelUIView11deserializeEPPh kind:function(arm,size=0xe0) addr:0x020a8e9c
+_ZN13fileSelUIView6vfunc2Ev kind:function(arm,size=0x4) addr:0x020a8f7c
+_ZN13modeSelUIView6vfunc0Ev kind:function(arm,size=0x70) addr:0x020a8f80
+_ZN13modeSelUIView5enterEv kind:function(arm,size=0x58) addr:0x020a8ff0
+_ZN13modeSelUIView5leaveEv kind:function(arm,size=0xc) addr:0x020a9048
 modeSelUIView_updateApper kind:function(arm,size=0x10) addr:0x020a9054
 modeSelUIView_updateDisapper kind:function(arm,size=0x27c) addr:0x020a9064
 modeSelUIView_move kind:function(arm,size=0x1b4) addr:0x020a92e0
@@ -4841,33 +4841,33 @@ modeSelUIView_updateCopyFileselScreen kind:function(arm,size=0x240) addr:0x020a9
 modeSelUIView_setupTextRender kind:function(arm,size=0x12c) addr:0x020a9ce0
 modeSelUIView_updateCopy kind:function(arm,size=0x6a0) addr:0x020a9e0c
 modeSelUIView_updateRemove kind:function(arm,size=0x64c) addr:0x020aa4ac
-modeSelUIView_update kind:function(arm,size=0x84) addr:0x020aaaf8
-modeSelUIView_vfunc2 kind:function(arm,size=0x4) addr:0x020aab7c
-playStyleSelUIView_initialize kind:function(arm,size=0xb0) addr:0x020aab80
-playStyleSelUIView_viewWillApper kind:function(arm,size=0xcc) addr:0x020aac30
-playStyleSelUIView_leave kind:function(arm,size=0xc) addr:0x020aacfc
+_ZN13modeSelUIView6vfunc1Ev kind:function(arm,size=0x84) addr:0x020aaaf8
+_ZN13modeSelUIView6vfunc2Ev kind:function(arm,size=0x4) addr:0x020aab7c
+_ZN18playStyleSelUIView6vfunc0Ev kind:function(arm,size=0xb0) addr:0x020aab80
+_ZN18playStyleSelUIView5enterEv kind:function(arm,size=0xcc) addr:0x020aac30
+_ZN18playStyleSelUIView5leaveEv kind:function(arm,size=0xc) addr:0x020aacfc
 playStyleSelUIView_move_in kind:function(arm,size=0x14c) addr:0x020aad08
 playStyleSelUIView_move_out kind:function(arm,size=0xf8) addr:0x020aae54
 playStyleSelUIView_move_in_return kind:function(arm,size=0x14c) addr:0x020aaf4c
 playStyleSelUIView_move_out_return kind:function(arm,size=0xf8) addr:0x020ab098
-playStyleSelUIView_update kind:function(arm,size=0x334) addr:0x020ab190
+_ZN18playStyleSelUIView6vfunc1Ev kind:function(arm,size=0x334) addr:0x020ab190
 playStyleSelUIView_clearScreen kind:function(arm,size=0x5c) addr:0x020ab4c4
-playStyleSelUIView_vfunc2 kind:function(arm,size=0x4) addr:0x020ab520
-groupCreateUIView_initialize kind:function(arm,size=0xd4) addr:0x020ab524
-groupCreateUIView_viewWillApper kind:function(arm,size=0xd4) addr:0x020ab5f8
-groupCreateUIView_leave kind:function(arm,size=0x4) addr:0x020ab6cc
+_ZN18playStyleSelUIView6vfunc2Ev kind:function(arm,size=0x4) addr:0x020ab520
+_ZN17groupCreateUIView6vfunc0Ev kind:function(arm,size=0xd4) addr:0x020ab524
+_ZN17groupCreateUIView5enterEv kind:function(arm,size=0xd4) addr:0x020ab5f8
+_ZN17groupCreateUIView5leaveEv kind:function(arm,size=0x4) addr:0x020ab6cc
 groupCreateUIView_move_in kind:function(arm,size=0x14c) addr:0x020ab6d0
 groupCreateUIView_move_in_return kind:function(arm,size=0x14c) addr:0x020ab81c
 groupCreateUIView_move_out_return kind:function(arm,size=0xf8) addr:0x020ab968
 groupCreateUIView_move_out kind:function(arm,size=0xf8) addr:0x020aba60
-groupCreateUIView_update kind:function(arm,size=0x404) addr:0x020abb58
+_ZN17groupCreateUIView6vfunc1Ev kind:function(arm,size=0x404) addr:0x020abb58
 subtask_dialogWaitSend kind:function(arm,size=0xb8) addr:0x020abf5c
-groupCreateUIView_vfunc2 kind:function(arm,size=0x4) addr:0x020ac014
-basedUIView_leave kind:function(arm,size=0x4) addr:0x020ac018
-basedUIView_enter kind:function(arm,size=0x4) addr:0x020ac01c
-basedUIView_vfunc2 kind:function(arm,size=0x4) addr:0x020ac020
-basedUIView_vfunc1 kind:function(arm,size=0x4) addr:0x020ac024
-fileSelUIView_getText_adjust kind:function(arm,size=0x10) addr:0x020ac028
+_ZN17groupCreateUIView6vfunc2Ev kind:function(arm,size=0x4) addr:0x020ac014
+_ZN11emptyUIView5leaveEv kind:function(arm,size=0x4) addr:0x020ac018
+_ZN11emptyUIView5enterEv kind:function(arm,size=0x4) addr:0x020ac01c
+_ZN11emptyUIView6vfunc2Ev kind:function(arm,size=0x4) addr:0x020ac020
+_ZN11emptyUIView6vfunc1Ev kind:function(arm,size=0x4) addr:0x020ac024
+_ZThn48_N13fileSelUIView7getTextEPN5Knife7Message4TextEmNS1_8LanguageE kind:function(arm,size=0x10) addr:0x020ac028
 subtask_dialogCreate kind:function(arm,size=0x2d0) addr:0x020ac038
 subtask_dialogDelete kind:function(arm,size=0xc8) addr:0x020ac308
 getResourceData kind:function(arm,size=0x3c) addr:0x020ac3d0
@@ -4888,27 +4888,27 @@ UIObject_updateTime kind:function(arm,size=0x24) addr:0x020acc7c
 UIObject_movePos kind:function(arm,size=0x7c) addr:0x020acca0
 UIObject_updateMovePos kind:function(arm,size=0x58) addr:0x020acd1c
 UIObject_getDurationRatio kind:function(arm,size=0x24) addr:0x020acd74
-basedUIView_initialize kind:function(arm,size=0x18) addr:0x020acd98
+_ZN11basedUIView6vfunc0Ev kind:function(arm,size=0x18) addr:0x020acd98
 basedUIView_setRootView kind:function(arm,size=0x28) addr:0x020acdb0
 basedUIView_push_view kind:function(arm,size=0x68) addr:0x020acdd8
 basedUIView_pop_view kind:function(arm,size=0x5c) addr:0x020ace40
-basedUIView_serialize kind:function(arm,size=0xc0) addr:0x020ace9c
-basedUIView_deserialize kind:function(arm,size=0xc4) addr:0x020acf5c
+_ZN11basedUIView9serializeEPPh kind:function(arm,size=0xc0) addr:0x020ace9c
+_ZN11basedUIView11deserializeEPPh kind:function(arm,size=0xc4) addr:0x020acf5c
 fileSelUIViewCtrl_initUIObject kind:function(arm,size=0x50) addr:0x020ad020
-fileSelUIViewCtrl_initialize kind:function(arm,size=0x4b8) addr:0x020ad070
+_ZN17fileSelUIViewCtrl6vfunc0Ev kind:function(arm,size=0x4b8) addr:0x020ad070
 fileSelUIViewCtrl_initVram kind:function(arm,size=0x140) addr:0x020ad528
-fileSelUIViewCtrl_serialize kind:function(arm,size=0x54) addr:0x020ad668
-fileSelUIViewCtrl_deserialize kind:function(arm,size=0x54) addr:0x020ad6bc
-fileSelUIViewCtrl_finalize kind:function(arm,size=0x16c) addr:0x020ad710
-fileSelUIViewCtrl_update kind:function(arm,size=0xd8) addr:0x020ad87c
+_ZN17fileSelUIViewCtrl9serializeEPPh kind:function(arm,size=0x54) addr:0x020ad668
+_ZN17fileSelUIViewCtrl11deserializeEPPh kind:function(arm,size=0x54) addr:0x020ad6bc
+_ZN17fileSelUIViewCtrl6vfunc2Ev kind:function(arm,size=0x16c) addr:0x020ad710
+_ZN17fileSelUIViewCtrl6vfunc1Ev kind:function(arm,size=0xd8) addr:0x020ad87c
 fileSelUIViewCtrl_clearOamCount kind:function(arm,size=0x10) addr:0x020ad954
 fileSelUIViewCtrl_addOamEntry_0ad964 kind:function(arm,size=0x40) addr:0x020ad964
 fileSelUIViewCtrl_addOamEntry_0ad9a4 kind:function(arm,size=0x11c) addr:0x020ad9a4
 _Z20subTask_fileSel_initv kind:function(arm,size=0x14) addr:0x020adac0
 _Z19subTask_fileSel_endv kind:function(arm,size=0x14) addr:0x020adad4
 _Z15subTask_fileSelv kind:function(arm,size=0x14) addr:0x020adae8
-_Z21subTask_fileSel_noopAv kind:function(arm,size=0x4) addr:0x020adafc
-_Z21subTask_fileSel_noopBv kind:function(arm,size=0x4) addr:0x020adb00
+_ZN17fileSelUIViewCtrl5leaveEv kind:function(arm,size=0x4) addr:0x020adafc
+_ZN17fileSelUIViewCtrl5enterEv kind:function(arm,size=0x4) addr:0x020adb00
 _Z21subTask_gameover_initv kind:function(arm,size=0x64) addr:0x020adb04
 _Z20subTask_gameover_endv kind:function(arm,size=0x50) addr:0x020adb68
 _Z16subTask_gameoverv kind:function(arm,size=0x144) addr:0x020adbb8
@@ -8420,13 +8420,13 @@ radarStageNameIds kind:data(any) addr:0x020de6c4
 cardDmaInterface kind:data(any) addr:0x020de6f0
 textRenderer_emptyText kind:data(any) addr:0x020de6f8
 textRenderer_bgKindTable kind:data(any) addr:0x020de6fc
-groupCreate_oamRowTable kind:data(any) addr:0x020de77c
-playStyleSel_oamRowTable kind:data(any) addr:0x020de780
+groupCreateRowIds kind:data(any) addr:0x020de77c
+playStyleSelRowIds kind:data(any) addr:0x020de780
 modeSelRemoveYesNoIds kind:data(any) addr:0x020de784
 modeSelLeaveButtonIds kind:data(any) addr:0x020de788
 modeSelMoveButtonIds kind:data(any) addr:0x020de790
-modeSel_oamPairTable kind:data(any) addr:0x020de798
-modeSel_objectPairTable kind:data(any) addr:0x020de7a0
+modeSelMainButtonIds kind:data(any) addr:0x020de798
+modeSelMainRowIds kind:data(any) addr:0x020de7a0
 modeSelCopyRowIds kind:data(any) addr:0x020de7a8
 modeSelRemoveRowIds kind:data(any) addr:0x020de7b0
 fileSelMoveRowIds kind:data(any) addr:0x020de7b8
@@ -8446,29 +8446,21 @@ uiWaitDialog_position kind:data(any) addr:0x020de854
 fileSelTitlePos kind:data(any) addr:0x020de85c
 sTopPanelPos kind:data(any) addr:0x020de864
 modeSelRemoveCursorPos kind:data(any) addr:0x020de86c
-data_020de870 kind:data(any) addr:0x020de870
 playStyleSel_slidePositionTable kind:data(any) addr:0x020de87c
 playStyleSel_cursorPosTable kind:data(any) addr:0x020de88c
-data_020de890 kind:data(any) addr:0x020de890
 groupCreate_slidePositionTable kind:data(any) addr:0x020de89c
 groupCreate_cursorPosTable kind:data(any) addr:0x020de8ac
-data_020de8b0 kind:data(any) addr:0x020de8b0
 modeSelRemoveYesNoPos kind:data(any) addr:0x020de8bc
 modeSelButtonPos kind:data(any) addr:0x020de8cc
 modeSel_cursorPosTable kind:data(any) addr:0x020de8e4
-data_020de8e8 kind:data(any) addr:0x020de8e8
 fileSelLabelPos kind:data(any) addr:0x020de8fc
-fileSelCursorPosX kind:data(any) addr:0x020de914
-fileSelCursorPosY kind:data(any) addr:0x020de918
+fileSelCursorPos kind:data(any) addr:0x020de914
 fileSelRowPos kind:data(any) addr:0x020de92c
 groupSelCursorPos kind:data(any) addr:0x020de944
-data_020de948 kind:data(any) addr:0x020de948
-fileSelCellIds kind:data(any) addr:0x020de964
-fileSelOamSizeTable kind:data(any) addr:0x020de998
+@2937 kind:data(any) addr:0x020de964 local
+@3077 kind:data(any) addr:0x020de998 local
 dialogSpecTable kind:data(any) addr:0x020de9f8
-data_020de9fa kind:data(any) addr:0x020de9fa
-data_020de9fc kind:data(any) addr:0x020de9fc
-uiObject_oamSizeTable kind:data(any) addr:0x020dea58
+@2740 kind:data(any) addr:0x020dea58 local
 aidConvMapTwoPlayers kind:data(any) addr:0x020deab8 local
 playerNoByAidTable kind:data(any) addr:0x020deac8 local
 aidByPlayerNoTable kind:data(any) addr:0x020deb28 local
@@ -13367,20 +13359,13 @@ data_02124a71 kind:data(any) addr:0x02124a71
 radarStageChars kind:data(any) addr:0x02124ac8 local
 radarAreaChars kind:data(any) addr:0x02124ad6 local
 _ZTV18playStyleSelUIView kind:data(any) addr:0x02124af0
-data_02124af8 kind:data(any) addr:0x02124af8
 _ZTV17groupCreateUIView kind:data(any) addr:0x02124b14
-data_02124b1c kind:data(any) addr:0x02124b1c
-_ZTV11basedUIView kind:data(any) addr:0x02124b38
-data_02124b40 kind:data(any) addr:0x02124b40
+_ZTV11emptyUIView kind:data(any) addr:0x02124b38
 _ZTV13modeSelUIView kind:data(any) addr:0x02124b5c
-data_02124b64 kind:data(any) addr:0x02124b64
 _ZTV13fileSelUIView kind:data(any) addr:0x02124b80
-data_02124b88 kind:data(any) addr:0x02124b88
-data_02124bb0 kind:data(any) addr:0x02124bb0
-viewTextTargets kind:data(any) addr:0x02124bb4
-viewTextSceneInfo kind:data(any) addr:0x02124c50
+viewTextTargets kind:data(any) addr:0x02124bb4 local
+viewTextSceneInfo kind:data(any) addr:0x02124c50 local
 _ZTV17fileSelUIViewCtrl kind:data(any) addr:0x021250a4
-data_021250ac kind:data(any) addr:0x021250ac
 staffRoll_paletteSetting kind:data(any) addr:0x021250c8 local
 @2399 kind:data(any) addr:0x021250d0 local
 @2421 kind:data(any) addr:0x021250d4 local

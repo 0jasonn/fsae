@@ -10,12 +10,8 @@
 
 extern "C" {
 u32 knife_GetFontStrWidth_04c2e0(s32 msgId, u8 flag, void *work);
-void modeSelUIView_setupTextRender(ModeSelUIView *self);
 }
 void Knife_Message_CleanupTextRenderer(void);
-
-extern UIViewTextTarget viewTextTargets[];
-extern Knife::Message::TextRenderSceneInfo viewTextSceneInfo;
 
 namespace Knife {
 namespace Message {

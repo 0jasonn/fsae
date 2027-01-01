@@ -10,13 +10,13 @@
 #include "types.h"
 #include "ui/view_motion.h"
 #include "ui/session_flags.h"
-#include "ui/widget/baseduiview.h"
+#include "ui/widget/emptyuiview.h"
 #include "ui/widget/uiobject.h"
 #include "knife/comm/wirelessmanager.h"
 #include "knife/message/rtinfo.h"
 #include "knife/message/rendertarget.h"
 
-class groupSelectUIView : public UIView, public Knife::Message::IExTextGetter {
+class groupSelectUIView : public basedUIView, public Knife::Message::IExTextGetter {
 public:
     // One room slot (0x20 bytes). The first six bytes are the id of the room.
     struct RoomInfo {
@@ -66,7 +66,7 @@ public:
     const void *connectTarget; // 0xc4: scan result of the room wirelessStartAsChild picked, compared by update
     u32 roomCount;        // 0xc8
     s32 dialogId;         // 0xcc: title dialog shown for the list (0x83d empty, 0x83e otherwise), set to -1 by viewWillApper
-    basedUIView dialogView; // 0xd0: child view of the dialogs
+    emptyUIView dialogView; // 0xd0: child view of the dialogs
     s16 waitFrames;       // 0x100: frames waited in the dialog states 8 and 9, cleared by viewWillApper
     s16 moveFrames;       // 0x102: frames of the room move, set by move_out and move_return
     s8 selectedRoom;      // 0x104: index of the room the wireless start works on (wirelessStartAsChild)
@@ -94,7 +94,7 @@ extern u8 groupSelMessageData[];       // OAM buffer of the texts, used by group
 
 // Layout constants (rodata)
 
-// Position in pixels of the cursor of each room row (groupSelCursorPos; the pool word of the y values is data_020de948)
+// Position in pixels of the cursor of each room row (groupSelCursorPos, defined in ui/fileselui.cpp)
 typedef struct RoomRowPos {
     s32 x;
     s32 y;
@@ -107,7 +107,6 @@ typedef struct RoomUiIndexTable {
 } RoomUiIndexTable;
 extern const RoomUiIndexTable groupSelRoomUiIndexTable;
 
-extern "C" u32 Knife_Message_getCESObject_021770b4(const void *a);
 extern "C" BOOL Knife_Comm_WirelessManager_requestEndScan(void *manager);
 
 extern "C" void *Knife_Message_GetRenderTarget(s32 pane);

@@ -1,36 +1,42 @@
 #ifndef UI_PLAYSTYLESELUI_H
 #define UI_PLAYSTYLESELUI_H
 
-// playStyleSelUIView: the play style select screen (derives from basedUIView, 0x00..0x30). rootView and secondView are
-// the two static view objects set up by initialize; entries[] (0x3c..0x5c) holds the saved values popped by
-// viewWillApper into cursor.
+// playStyleSelUIView: the play style select screen (single player or wireless).
 
 #include "types.h"
 #include "ui/widget/baseduiview.h"
+#include "ui/widget/uiobject.h"
 #include "sdk/os/os_boot.h"
 
-typedef struct PlayStyleSelUIView {
-    /* 00 */ basedUIView base;
-    /* 30 */ basedUIView *rootView; // data_0217e354 object, the root view
-    /* 34 */ basedUIView *secondView; // playStyleGroupCreateView object
-    /* 38 */ s32 entryCount;
+class playStyleSelUIView : public basedUIView {
+public:
+    virtual void vfunc0(void); // initialize
+    virtual void vfunc1(void); // update
+    virtual void vfunc2(void);
+    virtual void enter(void); // viewWillApper
+    virtual void leave(void);
+
+    /* 30 */ basedUIView *rootView;
+    /* 34 */ basedUIView *secondView; // the groupCreateUIView object (playStyleGroupCreateView)
+    /* 38 */ s32 entryCount; // number of saved cursors in entries
     /* 3c */ u32 entries[8];
     /* 5c */ u8 timer;
-    /* 5d */ u8 cursor;
+    /* 5d */ s8 cursor;
     /* 5e */ u8 state;
-} PlayStyleSelUIView;
+};
+
+// The two rows of the screen in the objects of the controller (uiObjects[19] to [22]), highlighted and normal
+extern UIObject playStyleSel_row0Object0;
+extern UIObject playStyleSel_row0Object1;
+extern UIObject playStyleSel_row1Object0;
+extern UIObject playStyleSel_row1Object1;
 
 extern "C" {
-void playStyleSelUIView_leave(void *self);
-void playStyleSelUIView_vfunc2(void *self);
-void playStyleSelUIView_move_in(PlayStyleSelUIView *self);
-void playStyleSelUIView_move_out(PlayStyleSelUIView *self);
-void playStyleSelUIView_move_in_return(PlayStyleSelUIView *self);
-void playStyleSelUIView_move_out_return(PlayStyleSelUIView *self);
-void playStyleSelUIView_update(PlayStyleSelUIView *self);
-void playStyleSelUIView_clearScreen(PlayStyleSelUIView *self);
-void playStyleSelUIView_initialize(PlayStyleSelUIView *self);
-void playStyleSelUIView_viewWillApper(PlayStyleSelUIView *self);
+void playStyleSelUIView_move_in(playStyleSelUIView *self);
+void playStyleSelUIView_move_out(playStyleSelUIView *self);
+void playStyleSelUIView_move_in_return(playStyleSelUIView *self);
+void playStyleSelUIView_move_out_return(playStyleSelUIView *self);
+void playStyleSelUIView_clearScreen(playStyleSelUIView *self);
 }
 
 #endif

@@ -9,6 +9,7 @@
 #include "ui/fileselui.h"
 #include "ui/view_motion.h"
 #include "game/keyread.h"
+#include "game/bg_info.h"
 #include "knife/message/groupcreate.h"
 #include "knife/message/message_classes.h"
 #include "ui/groupselect_scan_api.h"
@@ -21,6 +22,8 @@
 #include "knife/app/knife_app.h"
 #include "knife/message/setuprt.h"
 #include "engine/screen_globals.h"
+
+extern "C" u32 Knife_Message_getCESObject_021770b4(const void *a);
 
 // groupSelectUIView_clearWork (0x020afc70): resets the group select view (groupSelectUIView): view id 4, no rooms, no
 // dialog and the first state
@@ -106,7 +109,7 @@ static inline s32 uiObjectPixelY(const UIObject *o) { return o->pos.y >> 12; }
 static inline void uiObjectSetPixelX(UIObject *o, s32 x) { o->pos.x = x << 12; }
 static inline void uiObjectSetPixelY(UIObject *o, s32 y) { o->pos.y = y << 12; }
 // Adds the OAM cells of one text pane of the room list
-static inline void addTextPaneOam(FileSelUIViewCtrl *ctrl, s32 pane) {
+static inline void addTextPaneOam(fileSelUIViewCtrl *ctrl, s32 pane) {
     u8 *cellBase;
     u32 cellIndex;
     Knife::Message::RenderTarget *target = (Knife::Message::RenderTarget *)Knife_Message_GetRenderTarget(pane);
@@ -250,7 +253,7 @@ void groupSelectUIView::update(void) {
         moveFrames--;
         if (moveFrames == 0) {
             clearRoom();
-            basedUIView_pop_view(&fileSelCtrl.base);
+            basedUIView_pop_view(&fileSelCtrl);
             return;
         }
         for (i = 0; i < roomCount; i++) {

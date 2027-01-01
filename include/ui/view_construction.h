@@ -1,8 +1,14 @@
 #ifndef UI_VIEW_CONSTRUCTION_H
 #define UI_VIEW_CONSTRUCTION_H
 
-#include "ui/widget/baseduiview.h"
+// The views of the file select screens and their storage. All of them are local static objects in the original: they
+// are constructed in place on the first call of the vfunc0 (initialize) of the view that owns them.
+
+#include "ui/groupcreateui.h"
+#include "ui/widget/emptyuiview.h"
+#include "ui/playstyleselui.h"
 #include "ui/fileselui_view.h"
+#include "ui/modeselui_view.h"
 
 // Guard words shared by the original UI translation unit's local static views.
 struct UIViewConstructionGuards {
@@ -14,35 +20,15 @@ struct UIViewConstructionGuards {
     u32 fileSelectRoot;
     u32 fileSelectChild;
     u32 groupCreateChild;
-    basedUIView groupCreateBase;  // 0x20: root child view of the group create screen (data_0217e2f4)
-    basedUIView fileSelectBase;   // 0x50: root child view of the file select screen (data_0217e324)
-    basedUIView playStyleBase;    // 0x80: root child view of the play style screen (data_0217e354)
+    emptyUIView groupCreateBase;  // 0x20: root child view of the group create screen
+    emptyUIView fileSelectBase;   // 0x50: root child view of the file select screen
+    emptyUIView playStyleBase;    // 0x80: root child view of the play style screen
 };
 
-// Native construction type for the procedural PlayStyleSelUIView layout.
-class playStyleSelUIView : public basedUIView {
+// Second base of nameEntryUIView (vptr at +0x30)
+class KnifeTextProvider {
 public:
-    void vfunc0();
-    void vfunc1();
-    void vfunc2();
-    void enter();
-    void leave();
-
-    basedUIView *rootView;
-    basedUIView *secondView;
-    s32 entryCount;
-    u8 unk_3c[0x5d - 0x3c];
-    u8 cursor;
-};
-
-// Native construction types of the file select child views (local static objects of fileSelUIView_initialize)
-class modeSelUIView : public basedUIView {
-public:
-    virtual void vfunc0(void);
-    virtual void vfunc1(void);
-    virtual void vfunc2(void);
-    virtual void enter(void);
-    virtual void leave(void);
+    virtual s32 getText(void *text, u32 textId, s32 language);
 };
 
 class nameEntryUIView : public basedUIView, public KnifeTextProvider {
@@ -69,19 +55,8 @@ public:
     s8 messageTimer;   // 0x4e: frames before A closes the message shown after a new file was made
 };
 
-class groupCreateUIView : public basedUIView {
-public:
-    virtual void vfunc0(void);
-    virtual void vfunc1(void);
-    virtual void vfunc2(void);
-    virtual void enter(void);
-    virtual void leave(void);
-};
-
 extern "C" {
 extern groupCreateUIView playStyleGroupCreateView;
-
-
 extern nameEntryUIView fileSelNameEntryView;
 extern modeSelUIView fileSelModeSelView;
 extern UIViewConstructionGuards uiViewGuards;

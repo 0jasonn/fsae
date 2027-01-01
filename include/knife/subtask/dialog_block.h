@@ -5,7 +5,7 @@
 // root view of the file select screen and the guard words of its two local static views.
 
 #include "types.h"
-#include "ui/widget/baseduiview.h"
+#include "ui/widget/emptyuiview.h"
 #include "knife/comm/msgscrn.h"
 
 // Palette set, message and sound of a dialog
@@ -25,7 +25,7 @@ typedef struct DialogBlock {
     s8 tileHeight;              // 0x0f
     volatile u32 charsExternal; // 0x10: nonzero when the character buffer must be sent
     u32 rootViewGuard;          // 0x14: bit 0 set once rootView is constructed
-    basedUIView rootView;       // 0x18: root child view of the file select screen
+    emptyUIView rootView;       // 0x18: root child view of the file select screen
     KnifeMsgScrn scrn;          // 0x48: scrn.screenBuffer is the screen buffer of the dialog
 } DialogBlock;
 
