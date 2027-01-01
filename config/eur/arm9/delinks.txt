@@ -3810,78 +3810,12 @@ src/knife/comm/wirelessmanager.cpp:
     .text       start:0x020909c8 end:0x02093b5c
     .data       start:0x0211b09c end:0x0211b298
 
-src/knife/comm/singleplay_instance.cpp:
+src/knife/comm/singleplay.cpp:
     complete
-    .text       start:0x02093b5c end:0x02093bbc
-
-src/knife/comm/singleplay_init.cpp:
-    complete
-    .text       start:0x02093bbc end:0x02093c48
-
-src/knife/comm/singleplay_updatemain.cpp:
-    complete
-    .text       start:0x02093c48 end:0x02093ef4
-
-src/knife/comm/singleplay_update.cpp:
-    complete
-    .text       start:0x02093ef4 end:0x02094044
-
-src/knife/comm/singleplay_movepartner.cpp:
-    complete
-    .text       start:0x02094044 end:0x02094a88
-
-src/knife/comm/singleplay_ankyo.cpp:
-    complete
-    .text       start:0x02094a88 end:0x02094b64
-
-src/knife/comm/singleplay_check.cpp:
-    complete
-    .text       start:0x02094b64 end:0x02094d08
-
-src/knife/comm/singleplay_warp.cpp:
-    complete
-    .text       start:0x02094d08 end:0x0209554c
-
-src/knife/comm/singleplay_warpzone.cpp:
-    complete
-    .text       start:0x0209554c end:0x020956ec
-
-src/knife/comm/stub_zero_a.cpp:
-    complete
-    .text       start:0x020956ec end:0x020956f4
-
-src/knife/comm/singleplay_truck.cpp:
-    complete
-    .text       start:0x020956f4 end:0x02095878
-
-src/knife/comm/singleplay_enemycheck.cpp:
-    complete
-    .text       start:0x02095878 end:0x02095ca4
-
-src/knife/comm/singleplay_wallcheck.cpp:
-    complete
-    .text       start:0x02095ca4 end:0x02096110
-    .rodata     start:0x020dda98 end:0x020ddaa0
-
-src/knife/comm/singleplay_formation.cpp:
-    complete
-    .text       start:0x02096110 end:0x0209625c
-
-src/knife/comm/singleplay_formationmode.cpp:
-    complete
-    .text       start:0x0209625c end:0x02096cd4
-
-src/knife/comm/singleplay_stopwarp.cpp:
-    complete
-    .text       start:0x02096cd4 end:0x02096e40
-
-src/knife/comm/stub_zero_b.cpp:
-    complete
-    .text       start:0x02096e40 end:0x02096e48
-
-src/knife/comm/singleplay_near.cpp:
-    complete
-    .text       start:0x02096e48 end:0x02098134
+    .text       start:0x02093b5c end:0x02099428
+    .rodata     start:0x020dda98 end:0x020ddb80
+    .data       start:0x0211b298 end:0x0211b304
+    .bss        start:0x02178de0 end:0x02179a38
 
 src/knife/comm/singleplay_waitpartner.cpp:
     complete

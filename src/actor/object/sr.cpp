@@ -322,8 +322,7 @@ void sr_makemap(void) {
     setupTreasureBox();
     initRupeeRush();
     FadeSet(0, 8);
-    Knife_Single_SinglePlay_GetInstance();
-    Knife_Single_SinglePlay_Initialize();
+    Knife_Single_SinglePlay_Initialize(Knife_Single_SinglePlay_GetInstance());
 }
 
 // sr_start, 0x02077b54: counts down the start delay of the scene (frameCounter.timer) while the key words stay cleared;

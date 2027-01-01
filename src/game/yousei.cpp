@@ -175,8 +175,7 @@ void yousei_init(void) {
     em12_typeMasks[0] = 0;
     effectState.timer = 0x1e;
     SoundReq(0x800b0193);
-    Knife_Single_SinglePlay_GetInstance();
-    Knife_Single_SinglePlay_Initialize();
+    Knife_Single_SinglePlay_Initialize(Knife_Single_SinglePlay_GetInstance());
 }
 
 // Fairy demo: after effectState.timer runs out, runs a ZeldaFade, then sets the state of the players to 3 and goes to

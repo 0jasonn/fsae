@@ -1,7 +1,7 @@
 #ifndef KNIFE_COMM_SINGLEPLAY_CHECK_API_H
 #define KNIFE_COMM_SINGLEPLAY_CHECK_API_H
 
-// Functions defined in src/engine/singleplay_check*.cpp.
+// Functions defined in src/knife/comm/singleplay.cpp.
 
 #include "engine/entity.h"
 

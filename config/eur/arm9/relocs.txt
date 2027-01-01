@@ -16418,7 +16418,7 @@ from:0x02093b74 kind:arm_call to:0x0209a02c module:main
 from:0x02093b80 kind:arm_call to:0x02093bbc module:main
 from:0x02093b90 kind:arm_call to:0x0200c574 module:main
 from:0x02093ba8 kind:load to:0x02178de0 module:main
-from:0x02093bac kind:load to:0x02178e28 module:main
+from:0x02093bac kind:load to:0x02178df4 add:0x34 module:main
 from:0x02093bb0 kind:load to:0x02178df4 module:main
 from:0x02093bb4 kind:load to:0x02070dbc module:main
 from:0x02093bb8 kind:load to:0x02178de8 module:main

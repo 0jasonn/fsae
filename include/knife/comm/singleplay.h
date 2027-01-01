@@ -1,11 +1,23 @@
 #ifndef KNIFE_COMM_SINGLEPLAY_H
 #define KNIFE_COMM_SINGLEPLAY_H
 
-// The member SinglePlayLogList::Initialize (0x0209a060) under its mangled name. Declared extern "C" with the mangled name so
-// that an asm body can refer to it; the symbol is the same as the C++ one.
-extern "C" void _ZN5Knife6Single10SinglePlay17SinglePlayLogList10InitializeEv(void *self);
+#include "knife/comm/single_play.h"
+#include "knife/comm/singleplay_init.h"
+
 extern "C" {
-void *Knife_Single_SinglePlay_dtor_SinglePlay(void *self);
+void Knife_Single_SinglePlay_SinglePlayLogList_SinglePlayLogList(void *self);
 }
+
+// The single play object with its constructor and destructor (original class Knife::Single::SinglePlay, functions in
+// knife/comm/singleplay.cpp). The constructor sets up the log list and runs Initialize, the destructor runs Initialize again.
+struct SinglePlayObject : SinglePlayWork {
+    SinglePlayObject() {
+        Knife_Single_SinglePlay_SinglePlayLogList_SinglePlayLogList(&logList);
+        Knife_Single_SinglePlay_Initialize(this);
+    }
+    ~SinglePlayObject() {
+        Knife_Single_SinglePlay_Initialize(this);
+    }
+};
 
 #endif

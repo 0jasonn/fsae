@@ -1,7 +1,7 @@
 #ifndef KNIFE_COMM_SINGLEPLAY_WARP_API_H
 #define KNIFE_COMM_SINGLEPLAY_WARP_API_H
 
-// Functions defined in src/engine/singleplay_warp*.cpp.
+// Functions defined in src/knife/comm/singleplay.cpp.
 
 #include "engine/entity.h"
 

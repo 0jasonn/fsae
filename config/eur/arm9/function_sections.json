@@ -537,5 +537,33 @@
     "_ZN5Knife4File6System11yieldThreadEv",
     "_ZN5Knife4File6System5allocEPKc",
     "_ZN5Knife4File6System7releaseEPNS0_6EntityE"
+  ],
+  "singleplay.o": [
+    "Knife_Single_SinglePlay_GetInstance",
+    "Knife_Single_SinglePlay_Initialize",
+    "Knife_Single_SinglePlay_Update",
+    "Knife_Single_SinglePlay_UpdatePause",
+    "Knife_Single_SinglePlay_UpdateMovePartner",
+    "Knife_Single_SinglePlay_CheckAnkyo_094a88",
+    "Knife_Single_SinglePlay_CheckAnkyo_094b08",
+    "Knife_Single_SinglePlay_CheckBane_094b64",
+    "Knife_Single_SinglePlay_CheckBane_094b94",
+    "Knife_Single_SinglePlay_CheckTsubuAtari_094bc4",
+    "Knife_Single_SinglePlay_CheckTsubuAtari_094c0c",
+    "Knife_Single_SinglePlay_CheckShell",
+    "Knife_Single_SinglePlay_WarpPartner",
+    "Knife_Single_SinglePlay_WarpPartnerToTarget",
+    "Knife_Single_SinglePlay_WarpAtariCheck",
+    "Knife_Single_SinglePlay_UpdateWarpZoneCheck",
+    "Knife_Single_SinglePlay_returnZero_020956ec",
+    "Knife_Single_SinglePlay_UpdateTruck",
+    "Knife_Single_SinglePlay_UpdateEnemyCheck",
+    "Knife_Single_SinglePlay_UpdateWallCheck",
+    "Knife_Single_SinglePlay_UpdateFormationMode2p",
+    "Knife_Single_SinglePlay_UpdateFormationMode",
+    "Knife_Single_SinglePlay_UpdateStopWarp",
+    "Knife_Single_SinglePlay_returnZero_02096e40",
+    "Knife_Single_SinglePlay_UpdateNear",
+    "Knife_Single_SinglePlay_UpdateFar"
   ]
 }

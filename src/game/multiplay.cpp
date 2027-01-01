@@ -200,8 +200,7 @@ void makemap_00(void) {
     SetCgColor(0xe, 0xffff);
     displayState.displayFlags = 0;
     *(u32 *)0x04000000 = ConvertDispCntToTWL(0, *(u32 *)0x04000000);
-    Knife_Single_SinglePlay_GetInstance();
-    Knife_Single_SinglePlay_Initialize();
+    Knife_Single_SinglePlay_Initialize(Knife_Single_SinglePlay_GetInstance());
 }
 
 // Waits until the players are in step (ComRequest 4, WXC state 1), then goes on to the last step, skipping the empty

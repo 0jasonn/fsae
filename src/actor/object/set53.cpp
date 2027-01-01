@@ -245,35 +245,11 @@ void set53_move2(Entity *e) {
                     rider->direction = playerWork[rider->type].inputDirection;
                     playerWork[rider->type].statusFlags &= 0xefff;
                     if (!KnifeApp_isWirelessMode(KnifeApp_getInstance())) {
-                        // The inline constructor of SinglePlay sets up the log list and runs Initialize, the inline destructor
-                        // runs Initialize again
-                        SinglePlayWork temp;
-                        u8 *singlePlay;
-                        BOOL constructed;
-                        BOOL reset;
-
-                        Knife_Single_SinglePlay_SinglePlayLogList_SinglePlayLogList(&temp.logList);
-                        _Z34Knife_Single_SinglePlay_Initializev(&temp);
-                        singlePlay = Knife_Single_SinglePlay_GetInstance();
-                        _Z34Knife_Single_SinglePlay_Initializev(&temp);
-                        {
-                            SinglePlayWork other;
-                            constructed = FALSE;
-                            reset = FALSE;
-                            if (singlePlay[1] != 0) {
-                                Knife_Single_SinglePlay_SinglePlayLogList_SinglePlayLogList(&other.logList);
-                                _Z34Knife_Single_SinglePlay_Initializev(&other);
-                                constructed = TRUE;
-                                if (rider->type != other.contNo) {
-                                    reset = TRUE;
-                                }
-                            }
-                            if (constructed) {
-                                _Z34Knife_Single_SinglePlay_Initializev(&other);
-                            }
-                        }
-                        if (reset) {
-                            _ZN5Knife6Single10SinglePlay17SinglePlayLogList10InitializeEv(singlePlay + 0x34);
+                        // The original uses temporary SinglePlay objects here and for contNo below
+                        SinglePlayObject *singlePlay =
+                            (SinglePlayObject(), (SinglePlayObject *)Knife_Single_SinglePlay_GetInstance());
+                        if (singlePlay->formationNo != 0 && rider->type != SinglePlayObject().contNo) {
+                            singlePlay->logList.Initialize();
                         }
                     }
                     set53_releaseHold(e, rider);
@@ -288,14 +264,6 @@ void set53_move2(Entity *e) {
         rowFlag = &e->parent->subtimer;
     }
     e->frameIndex = set53_rowFrames[e->animationState][1];
-}
-
-// Knife::Single::SinglePlay destructor (0x02070dbc), emitted here because set53_move2 builds a SinglePlay; it is also
-// registered by singleplay_instance.cpp. It resets the single play state through Knife_Single_SinglePlay_Initialize and
-// returns the object. Written as a plain function taking self.
-void *Knife_Single_SinglePlay_dtor_SinglePlay(void *self) {
-    Knife_Single_SinglePlay_Initialize();
-    return self;
 }
 
 // Puts a rider off the boat onto the cell grid of the hull

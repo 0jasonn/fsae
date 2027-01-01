@@ -346,8 +346,7 @@ void stagesel_init(void) {
     SoundInit();
     SoundReq(0x80010000);
     SoundReq(0x58);
-    Knife_Single_SinglePlay_GetInstance();
-    Knife_Single_SinglePlay_Initialize();
+    Knife_Single_SinglePlay_Initialize(Knife_Single_SinglePlay_GetInstance());
     palette = (u16 *)0x05000000;
     palette[0x11] = 0x4863;
     palette[0x12] = 0x6524;

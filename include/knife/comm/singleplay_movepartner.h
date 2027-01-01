@@ -7,7 +7,6 @@
 #include "knife/comm/singleplay_work_api.h"
 #include "knife/comm/singleplay_2.h"
 #include "engine/misc.h"
-#include "knife/comm/singleplay_tuning.h"
 
 // SinglePlay functions the partner update defines or calls (plain names, `this` as void *).
 extern "C" {
@@ -20,8 +19,5 @@ int Knife_Single_SinglePlay_SinglePlayLogList_SetLog_09a2e0(Knife::Single::Singl
 int GetFloorTypeForActTile(int cell);
 int GetActTileAtWorldCoords(s16 x, s16 y, u16 layer);
 }
-
-
-extern const s16 data_02178de0;   // step threshold of the partner logic (s16 in bss)
 
 #endif

@@ -3021,7 +3021,7 @@ _Z5Set53P9OBJ_WORK_ kind:function(arm,size=0x1c) addr:0x0207073c
 _Z10set53_initP9OBJ_WORK_ kind:function(arm,size=0xf8) addr:0x02070758
 set53_move kind:function(arm,size=0x1ac) addr:0x02070850
 _Z11set53_move2P9OBJ_WORK_ kind:function(arm,size=0x3c0) addr:0x020709fc
-Knife_Single_SinglePlay_dtor_SinglePlay kind:function(arm,size=0x14) addr:0x02070dbc
+_ZN16SinglePlayObjectD1Ev kind:function(arm,size=0x14) addr:0x02070dbc
 _Z9set53_rowP9OBJ_WORK_ kind:function(arm,size=0x5d0) addr:0x02070dd0
 _Z11set53_move3P9OBJ_WORK_ kind:function(arm,size=0x650) addr:0x020713a0
 _Z10set53_fallP9OBJ_WORK_ kind:function(arm,size=0x80) addr:0x020719f0
@@ -4311,7 +4311,7 @@ _ZN5Knife4Comm24InterruptDisabledSectionD0Ev kind:function(arm,size=0x34) addr:0
 _ZN5Knife4Comm9ChildInfo12deletingDtorEv kind:function(arm,size=0x14) addr:0x02093b34
 _ZN5Knife4Comm10ParentInfo12deletingDtorEv kind:function(arm,size=0x14) addr:0x02093b48
 Knife_Single_SinglePlay_GetInstance kind:function(arm,size=0x60) addr:0x02093b5c
-_Z34Knife_Single_SinglePlay_Initializev kind:function(arm,size=0x8c) addr:0x02093bbc
+Knife_Single_SinglePlay_Initialize kind:function(arm,size=0x8c) addr:0x02093bbc
 Knife_Single_SinglePlay_Update kind:function(arm,size=0x2ac) addr:0x02093c48
 Knife_Single_SinglePlay_UpdatePause kind:function(arm,size=0x150) addr:0x02093ef4
 Knife_Single_SinglePlay_UpdateMovePartner kind:function(arm,size=0xa44) addr:0x02094044
@@ -8354,24 +8354,25 @@ songTable kind:data(any) addr:0x020dd998
 mplayTable kind:data(any) addr:0x020dd9a0
 languageIdTable kind:data(any) addr:0x020dd9ac local
 fullWidthFormTable kind:data(any) addr:0x020dd9d4 local
-@1597 kind:data(any) addr:0x020dda98 local
-@1602 kind:data(any) addr:0x020dda9c local
-data_020ddaa0 kind:data(any) addr:0x020ddaa0
-data_020ddaa4 kind:data(any) addr:0x020ddaa4
-data_020ddaac kind:data(any) addr:0x020ddaac
-data_020ddab4 kind:data(any) addr:0x020ddab4
-data_020ddac4 kind:data(any) addr:0x020ddac4
-data_020ddad4 kind:data(any) addr:0x020ddad4
-data_020ddae4 kind:data(any) addr:0x020ddae4
-data_020ddaf4 kind:data(any) addr:0x020ddaf4
-data_020ddb04 kind:data(any) addr:0x020ddb04
-data_020ddb14 kind:data(any) addr:0x020ddb14
-data_020ddb24 kind:data(any) addr:0x020ddb24
-singlePlayOppositeFacings kind:data(any) addr:0x020ddb28
-data_020ddb2c kind:data(any) addr:0x020ddb2c
-singlePlayTurnFacings kind:data(any) addr:0x020ddb30
-singlePlayFacingKeyMasks kind:data(any) addr:0x020ddb38
-singlePlayDirWallMasks kind:data(any) addr:0x020ddb40
+@2444 kind:data(any) addr:0x020dda98 local
+@2442 kind:data(any) addr:0x020dda9c local
+wallSideX kind:data(any) addr:0x020ddaa0 local
+nearPushKeys kind:data(any) addr:0x020ddaa4 local
+nearFacingKeys kind:data(any) addr:0x020ddaac local
+formationFacingKeys kind:data(any) addr:0x020ddab4 local
+_ZZ38Knife_Single_SinglePlay_UpdateStopWarpPvP10SpWorkPairE16unreadFacingKeys_1 kind:data(any) addr:0x020ddabc local
+wallFrontOffsets kind:data(any) addr:0x020ddac4 local
+wallSideOffsets kind:data(any) addr:0x020ddad4 local
+wallCellSteps kind:data(any) addr:0x020ddae4 local
+formationOffsets kind:data(any) addr:0x020ddaf4 local
+formationHitOffsets kind:data(any) addr:0x020ddb04 local
+formationProbeOffsets kind:data(any) addr:0x020ddb14 local
+@3434 kind:data(any) addr:0x020ddb24 local
+@3032 kind:data(any) addr:0x020ddb28 local
+@3488 kind:data(any) addr:0x020ddb2c local
+@2757 kind:data(any) addr:0x020ddb30 local
+@2333 kind:data(any) addr:0x020ddb38 local
+@2905 kind:data(any) addr:0x020ddb40 local
 wirelessIconPalettes kind:data(any) addr:0x020ddb80 local
 @3294 kind:data(any) addr:0x020ddba0 local
 @3292 kind:data(any) addr:0x020ddba4 local
@@ -12669,10 +12670,42 @@ _ZTVN5Knife4Comm24InterruptDisabledSectionE kind:data(any) addr:0x0211b0cc
 @4532 kind:data(any) addr:0x0211b260 local
 @4541 kind:data(any) addr:0x0211b274 local
 @4702 kind:data(any) addr:0x0211b284 local
-singlePlayTuning kind:data(any) addr:0x0211b298
-singlePlayFacingOffsetsX kind:data(any) addr:0x0211b2dc
-singlePlayTruckOffsets kind:data(any) addr:0x0211b2e4
-singlePlayFacingOffsets kind:data(any) addr:0x0211b2f4
+_ZZ43Knife_Single_SinglePlay_UpdateWarpZoneCheckPvP10SpWorkPairE14warpZoneFrames kind:data(any) addr:0x0211b298 local
+moveMode2StateArg kind:data(any) addr:0x0211b299 local
+behindStateArg kind:data(any) addr:0x0211b29a local
+_ZZ38Knife_Single_SinglePlay_UpdateStopWarpPvP10SpWorkPairE14stopWarpFrames_0 kind:data(any) addr:0x0211b29b local
+_ZZ43Knife_Single_SinglePlay_UpdateFormationModePvP10SpWorkPairE17formationStateArg kind:data(any) addr:0x0211b29c local
+_ZZ40Knife_Single_SinglePlay_UpdateEnemyCheckPvP10SpWorkPairE9unread_06_0 kind:data(any) addr:0x0211b29e local
+_ZZ33Knife_Single_SinglePlay_UpdateFarPvP10SpWorkPairE9unread_08_1 kind:data(any) addr:0x0211b2a0 local
+moveObjStateArg kind:data(any) addr:0x0211b2a2 local
+fastDistance kind:data(any) addr:0x0211b2a4 local
+fasterDistance kind:data(any) addr:0x0211b2a6 local
+_ZZ33Knife_Single_SinglePlay_UpdateFarPvP10SpWorkPairE9unread_10_0 kind:data(any) addr:0x0211b2a8 local
+swimRange kind:data(any) addr:0x0211b2aa local
+hitRange kind:data(any) addr:0x0211b2ac local
+_ZZ33Knife_Single_SinglePlay_UpdateFarPvP10SpWorkPairE10stepLength_2 kind:data(any) addr:0x0211b2ae local
+_ZZ41Knife_Single_SinglePlay_UpdateMovePartnerPvP10SpWorkPairE9nearRange kind:data(any) addr:0x0211b2b0 local
+speedDistance kind:data(any) addr:0x0211b2b2 local
+stopSpeedMax kind:data(any) addr:0x0211b2b4 local
+arriveDistance kind:data(any) addr:0x0211b2b6 local
+stepOffset kind:data(any) addr:0x0211b2b8 local
+cellAlignMax kind:data(any) addr:0x0211b2ba local
+em30RangeY kind:data(any) addr:0x0211b2bc local
+em30RangeX kind:data(any) addr:0x0211b2be local
+probeDistance kind:data(any) addr:0x0211b2c0 local
+knockbackStateArg kind:data(any) addr:0x0211b2c2 local
+_ZZ38Knife_Single_SinglePlay_UpdateStopWarpPvP10SpWorkPairE9unread_2c kind:data(any) addr:0x0211b2c4 local
+followLogMin kind:data(any) addr:0x0211b2c6 local
+hitSnapDistance kind:data(any) addr:0x0211b2c8 local
+formation2pStateArg kind:data(any) addr:0x0211b2ca local
+nearKnockbackStateArg kind:data(any) addr:0x0211b2cc local
+_ZZ33Knife_Single_SinglePlay_UpdateFarPvP10SpWorkPairE9unread_36 kind:data(any) addr:0x0211b2ce local
+axisTolerance kind:data(any) addr:0x0211b2d0 local
+truckAxisTolerance kind:data(any) addr:0x0211b2d4 local
+_ZZ33Knife_Single_SinglePlay_UpdateFarPvP10SpWorkPairE9unread_40_3 kind:data(any) addr:0x0211b2d8 local
+singlePlayFacingOffsetsX kind:data(any) addr:0x0211b2dc local
+singlePlayTruckOffsets kind:data(any) addr:0x0211b2e4 local
+_ZZ40Knife_Single_SinglePlay_UpdateEnemyCheckPvP10SpWorkPairE23singlePlayFacingOffsets kind:data(any) addr:0x0211b2f4 local
 data_0211b304 kind:data(any) addr:0x0211b304
 data_0211b306 kind:data(any) addr:0x0211b306
 data_0211b310 kind:data(any) addr:0x0211b310
@@ -14030,10 +14063,10 @@ cesObjectUtf32Le kind:bss addr:0x021770b8 local
 data_021770bc kind:bss addr:0x021770bc
 wirelessManagerDtorNode kind:bss addr:0x021770c4
 wirelessManagerInstance kind:bss addr:0x021770e0
-data_02178de0 kind:bss addr:0x02178de0
-singlePlayDtorNode kind:bss addr:0x02178de8
-singlePlayInstance kind:bss addr:0x02178df4
-data_02178e28 kind:bss addr:0x02178e28
+logStepMin kind:bss addr:0x02178de0 local
+_ZGVZ35Knife_Single_SinglePlay_GetInstancevE8instance kind:bss addr:0x02178de4 local
+@1735 kind:bss addr:0x02178de8 local
+_ZZ35Knife_Single_SinglePlay_GetInstancevE8instance kind:bss addr:0x02178df4 local
 subtaskClearScreenReady kind:bss addr:0x02179a38
 subtaskClearScreen kind:bss addr:0x02179a3c
 screenResources kind:bss addr:0x0217a23c

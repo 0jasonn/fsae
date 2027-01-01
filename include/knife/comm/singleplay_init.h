@@ -3,6 +3,8 @@
 
 #include "engine/entity.h"
 
-void Knife_Single_SinglePlay_Initialize(void);
+extern "C" {
+void Knife_Single_SinglePlay_Initialize(void *self);
+}
 
 #endif
