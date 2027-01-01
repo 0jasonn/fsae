@@ -69,16 +69,7 @@ s32 FindFirstClearBit(u16 a);
 int CanHitCell(u16 cell, u16 layer, s32 flags);
 int PlCanRidePlatform(Entity *e);
 s32 PlSetWallFlags(Entity *e);
-void Page_fillBackground(void *self, const void *buffer);
-void Pane_setOffsetTree(void *obj, void *arg, s16 *pos);
-void Pane_setOffset(void *self, s32 arg, s16 *pos);
-void Pane_visitTree(void *obj, void *arg);
-s32 TextBox_getHorizontalAlignment(void *self);
-s32 TextBox_getVerticalAlignment(void *self);
-s32 TextBox_getAlignment(void *self);
 void *LoadBlzFile(const char *path, void *heap, s32 align, u32 *outSize); // LoadBlzFile: returns the raw heap block
-void UIPanel_deleteChild(void *holder, void *obj);
-void *ScrollButton_init(void *self);
 void ManualTocPanel_drawChapters(void *self);
 void ManualTocPanel_updatePrevNext(void *self);
 void ManualTocPanel_moveCursor(void *self, s32 flag);
@@ -161,7 +152,6 @@ u8 ObjGetDir2(Entity *e, Entity *target, s32 a, s32 b); // 0x0204fdfc, unmangled
 void HitCellRelative(Entity *e, u32 a, s32 x, s32 y); // thumb, 0x0208a224
 void ManualTocPanel_drawSubPages(void *self);
 void ManualTocPanel_setupSubPages(void *self);
-s32 Menu_FindLangTable(void *out, void *name, void *source); // menu_lang_table.cpp
 void EnemyVanish(Entity *e);           // state handler of the enemies: 5 in their condition tables
 void KnockbackMoveFlying(Entity *e);   // KnockbackMove for enemies in the air
 #ifdef __cplusplus

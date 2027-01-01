@@ -1,17 +1,15 @@
 #include "engine/functions.h"
-#include "global.h"
 #include "types.h"
 #include "ui/widget/pane.h"
-#include "ui/widget/tile_row_api.h"
+#include "ui/widget/pane_calc.h"
 #include "ui/widget/texel_picker.h"
-#include "ui/widget/tilebuf.h"
-#include "ui/widget/tile_map.h"
-#include "ui/widget/tile_attr_api.h"
 #include "ui/widget/tile_record.h"
+#include "ui/widget/tile_row_api.h"
+#include "ui/widget/tilebuf.h"
 
 // The texel pickers of the layout library (ui/widget/texel_picker.h): the factory that picks the class for a texture
-// format, their constructors and pick functions, and the row lookup of a tile buffer. TileMap is the plain struct
-// form of the picker classes (base at +4, cell flags table at +8, row stride at +0x10, a flag byte at +0x14).
+// format, their constructors and pick functions; also the row lookup of a tile buffer and the scale records
+// of the panes.
 
 // Recognize standard non-allocating placement construction in the caller's buffer.
 #pragma use_simple_stdpnew on
@@ -36,7 +34,7 @@ u16 *TileBuffer_getRow(void *self, u32 index) {
 
 // TexelPicker_create(self, src) (0x020b7528, provisional name): constructs the texel picker for the format of the
 // texture src in the buffer self (format 4: 256 colour palette, format 7: direct colour). Returns self.
-void *TexelPicker_create(void *self, void **src) {
+ntmv::m2d::detail::TexelPicker *TexelPicker_create(void *self, void **src) {
     const TextureHandle *texture = (const TextureHandle *)src;
     u8 format = texture->resource->file->kind;
 
@@ -49,21 +47,19 @@ void *TexelPicker_create(void *self, void **src) {
             ::new (self) ntmv::m2d::detail::Palette256TexelPicker(*texture);
         }
     }
-    return self;
+    return (ntmv::m2d::detail::TexelPicker *)self;
 }
-
-// TexelPicker_pick(self) (0x020b7570, provisional name): returns 0
-s32 TexelPicker_pick(void *self) {
-    return 0;
-}
-
-// DirectTexelPicker constructor (0x020b7578): size, texels and row stride of a direct colour texture.
 
 namespace ntmv {
 namespace m2d {
 namespace detail {
 
-// Takes size, texels and row stride from a direct colour texture.
+// The base class has no texels: 0, transparent (0x020b7570).
+u16 TexelPicker::pick(const s16 *pos) const {
+    return 0;
+}
+
+// Takes size, texels and row stride from a direct colour texture (0x020b7578).
 DirectTexelPicker::DirectTexelPicker(const TextureHandle &texture) {
     const TextureResource *resource = texture.resource;
 
@@ -72,24 +68,12 @@ DirectTexelPicker::DirectTexelPicker(const TextureHandle &texture) {
     stride = width * 2;
 }
 
-} // namespace detail
-} // namespace m2d
-} // namespace ntmv
-
-// DirectTexelPicker_pick(self, pos) (0x020b75d0, provisional name): the halfword at column pos[0] of row pos[1]
-extern "C" u16 DirectTexelPicker_pick(TileMap *self, const s16 *pos);
-u16 DirectTexelPicker_pick(TileMap *self, const s16 *pos) {
-    return *(u16 *)(self->base + pos[1] * self->stride + pos[0] * 2);
+// The halfword at column pos[0] of row pos[1] (0x020b75d0)
+u16 DirectTexelPicker::pick(const s16 *pos) const {
+    return *(const u16 *)(texels + pos[1] * stride + pos[0] * 2);
 }
 
-// Palette256TexelPicker constructor (0x020b75f0): size, palette, texels and row stride of a 256 colour texture. The
-// texels follow the palette.
-
-namespace ntmv {
-namespace m2d {
-namespace detail {
-
-// Takes size, palette, texels (after the palette) and row stride from a 256 colour texture.
+// Takes size, palette, texels (after the palette) and row stride from a 256 colour texture (0x020b75f0).
 Palette256TexelPicker::Palette256TexelPicker(const TextureHandle &texture) {
     const TextureResource *resource = texture.resource;
 
@@ -101,27 +85,50 @@ Palette256TexelPicker::Palette256TexelPicker(const TextureHandle &texture) {
     color0Transparent = file->flag != 0;
 }
 
+// The palette colour of the texel at pos (0x020b766c). Bit 15 is set unless the texel is 0 and colour 0 is transparent.
+u16 Palette256TexelPicker::pick(const s16 *pos) const {
+    const u8 *row;
+    u32 cell;
+    u32 bits;
+    const u16 *table;
+
+    row = texels + pos[1] * stride;
+    cell = row[pos[0]];
+    bits = 0x8000;
+    if (cell == 0) {
+        if (color0Transparent != 0) {
+            bits = 0;
+        }
+    }
+    table = palette;
+    return (u16)(bits | table[cell]);
+}
+
 } // namespace detail
 } // namespace m2d
 } // namespace ntmv
 
-// Palette256TexelPicker_pick(self, pos) (0x020b766c, provisional name): the cell at pos (one byte) indexes the flags table; the
-// result has bit 0x8000 set unless the cell is 0 and the flag byte is set (then it is cleared)
-u16 Palette256TexelPicker_pick(void *selfv, const s16 *pos) {
-    TileMap *self = (TileMap *)selfv;
-    u8 *row;
-    u32 cell;
-    u32 bits;
-    u16 *table;
+// The six ways to lay a picture out: as it is, and turned or mirrored for the sides and corners of a frame
+static PaneScaleParam paneScaleParams[] = {
+    {{0, 0}, {1, 1}, 0},  {{1, 0}, {-1, 1}, 0},  {{0, 1}, {1, -1}, 0},
+    {{0, 1}, {1, -1}, 1}, {{1, 1}, {-1, -1}, 0}, {{1, 0}, {-1, 1}, 1},
+};
 
-    row = self->base + pos[1] * self->stride;
-    cell = row[pos[0]];
-    bits = 0x8000;
-    if (cell == 0) {
-        if (self->color0Transparent != 0) {
-            bits = 0;
-        }
-    }
-    table = (u16 *)self->palette;
-    return (u16)(bits | table[cell]);
+// The scale record index (0x020b76bc)
+PaneScaleParam *PaneScale_get(u32 index) {
+    return &paneScaleParams[index];
+}
+
+// (0x020b76d0) out[index] = base[index] * (scale[index] - 1)
+// for the entry index of param, and the same for the other entry
+void Pane_calcScaledBase(s16 *out, const s16 *scale, const PaneScaleParam *param) {
+    u8 flag;
+    int index;
+    int other;
+
+    flag = param->index;
+    index = flag ? 1 : 0;
+    other = index ^ 1;
+    out[index] = param->base[index] * (scale[index] - 1);
+    out[other] = param->base[other] * (scale[other] - 1);
 }

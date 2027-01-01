@@ -1,13 +1,11 @@
 #include "engine/functions.h"
 #include "global.h"
 #include "knife/message/text_stream_api.h"
-#include "knife/message/text_stream_utf8.h"
 
 // Character readers of the NITRO-System 2D fonts (0x020c6f2c to 0x020c7018): one character from a UTF-16, UTF-8,
 // Shift-JIS or single-byte stream; each advances the cursor.
 
 // TextStream_ReadU16 (provisional name): the halfword at the cursor; the cursor moves two bytes on.
-extern "C" u16 TextStream_ReadU16(u8 *self);
 u16 TextStream_ReadU16(u8 *self) {
     u8 *cursor;
     u16 value;
@@ -19,7 +17,7 @@ u16 TextStream_ReadU16(u8 *self) {
 }
 
 // Reads one 1-, 2-, or 3-byte UTF-8 code point and advances the stream cursor.
-extern "C" u16 TextStream_ReadUtf8(u8 *self) {
+u16 TextStream_ReadUtf8(u8 *self) {
     u8 *cursor = *(u8 **)self;
     u8 first = cursor[0];
     u16 value = first;

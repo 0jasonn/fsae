@@ -1,6 +1,7 @@
 #include "engine/functions.h"
-#include "ui/widget/uiobj_create.h"
-#include "ui/widget/rect_obj.h"
+#include "types.h"
+#include "engine/heap_vcall.h"
+#include "ui/widget/ui_element.h"
 
 // Create helpers of the UI objects of the manual viewer (scroll button, panel, element with a rectangle, items
 // panel). Each one allocates its record from the allocator in the first word of holder, returns NULL when the
@@ -8,66 +9,36 @@
 
 // Creates a ScrollButton.
 void *ScrollButton_create(void *holder) {
-    void *obj = NNS_FndAllocFromAllocator(*(void **)holder, 0x24);
-    if (obj == NULL) {
-        goto null;
+    void *obj = NNS_FndAllocFromAllocator(*(void **)holder, sizeof(ScrollButton));
+    if (obj != NULL) {
+        return new (obj) ScrollButton();
     }
-    if (obj == NULL) {
-        return obj;
-    }
-    return ScrollButton_init(obj);
-null:
     return NULL;
 }
 
 // Creates a UIPanel.
 void *UIPanel_create(void *holder) {
-    void *obj = NNS_FndAllocFromAllocator(*(void **)holder, 0x1c);
-    if (obj == NULL) {
-        goto null;
+    void *obj = NNS_FndAllocFromAllocator(*(void **)holder, sizeof(UIPanel));
+    if (obj != NULL) {
+        return new (obj) UIPanel();
     }
-    if (obj == NULL) {
-        return obj;
-    }
-    return UIPanel_initCopy(obj);
-null:
     return NULL;
 }
 
-// Provisional name. Allocate a rectangle and initialize it from local copies of its position and size.
-void *UIElement_createWithRect(void *holder, const s16 *position, const s16 *size) {
-    void *obj = NNS_FndAllocFromAllocator(*(void **)holder, 0x14);
-
-    if (obj == NULL) {
-        goto null;
+// Creates a UIElement with the given position and size.
+void *UIElement_createWithRect(void *holder, Point *position, Point *size) {
+    void *obj = NNS_FndAllocFromAllocator(*(void **)holder, sizeof(UIElement));
+    if (obj != NULL) {
+        return new (obj) UIElement(*position, *size);
     }
-    if (obj == NULL) {
-        return obj;
-    }
-    {
-        volatile s16 sizeCopy[2];
-        volatile s16 positionCopy[2];
-
-        sizeCopy[0] = ((volatile const s16 *)size)[0];
-        sizeCopy[1] = ((volatile const s16 *)size)[1];
-        positionCopy[0] = ((volatile const s16 *)position)[0];
-        positionCopy[1] = ((volatile const s16 *)position)[1];
-        return UIElement_initWithRect((UIElement *)obj, (const s16 *)positionCopy, (const s16 *)sizeCopy);
-    }
-null:
     return NULL;
 }
 
 // Creates an ItemsPanel.
 void *ItemsPanel_create(void *holder) {
-    void *obj = NNS_FndAllocFromAllocator(*(void **)holder, 0x40);
-    if (obj == NULL) {
-        goto null;
+    void *obj = NNS_FndAllocFromAllocator(*(void **)holder, sizeof(ItemsPanel));
+    if (obj != NULL) {
+        return new (obj) ItemsPanel();
     }
-    if (obj == NULL) {
-        return obj;
-    }
-    return ItemsPanel_init(obj);
-null:
     return NULL;
 }

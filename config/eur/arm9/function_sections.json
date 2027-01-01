@@ -84,11 +84,13 @@
   "texel_picker.o": [
     "TileBuffer_getRow",
     "TexelPicker_create",
-    "TexelPicker_pick",
+    "_ZNK4ntmv3m2d6detail11TexelPicker4pickEPKs",
     "_ZN4ntmv3m2d6detail17DirectTexelPickerC1ERK13TextureHandle",
-    "DirectTexelPicker_pick",
+    "_ZNK4ntmv3m2d6detail17DirectTexelPicker4pickEPKs",
     "_ZN4ntmv3m2d6detail21Palette256TexelPickerC1ERK13TextureHandle",
-    "Palette256TexelPicker_pick"
+    "_ZNK4ntmv3m2d6detail21Palette256TexelPicker4pickEPKs",
+    "PaneScale_get",
+    "Pane_calcScaledBase"
   ],
   "texttokenizer.o": [
     "Knife_Message_TextTokenizer_TextTokenizer",
@@ -233,5 +235,77 @@
     "_ZNK5Knife7Message14TerminateToken5isEOLEv",
     "_ZNK5Knife7Message14TerminateToken9getLengthEv",
     "_ZN5Knife7Message14TerminateTokenD1Ev"
+  ],
+  "ui_element.o": [
+    "_ZN4ntmv3m2d9UIElementC2Ev",
+    "_ZN4ntmv3m2d9UIElementC1E5PointS2_",
+    "_ZN4ntmv3m2d9UIElement7releaseEPv",
+    "_ZN4ntmv3m2d9UIElement6updateEPvP9CtrlPos16",
+    "UIElement_isOnScreen",
+    "UIElement_updateIsOnScreen",
+    "UIElement_hitTest",
+    "_ZN4ntmv3m2d9UIElement9setOffsetEP9CtrlPos16",
+    "_ZN4ntmv3m2d9UIElement7setSizeEP9CtrlPos16",
+    "_ZN4ntmv3m2d9UIElement10setEnabledEl",
+    "UIElement_updatePressed",
+    "UIElement_calcTopLeft"
+  ],
+  "scroll_button.o": [
+    "ScrollButton_findHit",
+    "_ZN4ntmv3m2d12ScrollButtonC1Ev",
+    "ScrollButton_setup",
+    "ObjButton_create",
+    "ScrollButton_handleInput",
+    "ScrollButton_setPressed",
+    "ScrollButton_setScroll",
+    "ScrollButton_countDown"
+  ],
+  "scroll_indicator.o": [
+    "_ZN4ntmv3m2d15ScrollIndicatorC1Ev",
+    "ScrollIndicator_setup",
+    "UIStatic_create",
+    "ScrollIndicator_setHeight",
+    "ScrollIndicator_setScroll",
+    "ScrollIndicator_updateArrows"
+  ],
+  "items_panel.o": [
+    "_ZN4ntmv3m2d6detail10ItemsPanelC1Ev",
+    "ItemsPanel_setup",
+    "ManualButton_create",
+    "ItemsPanel_allocRowItems",
+    "ItemsPanel_allocRows",
+    "ItemsPanel_release",
+    "ItemsPanel_freeRows",
+    "ItemsPanel_freeRowItems",
+    "ItemsPanel_setItemCount",
+    "ItemsPanel_select",
+    "ItemsPanel_showSelected",
+    "ItemsPanel_handleInput",
+    "ItemsPanel_showArrows",
+    "ItemsPanel_setPage",
+    "ItemsPanel_scrollToPage",
+    "ItemsPanel_markSelectedRow",
+    "ItemsPanel_updateArrows",
+    "ItemsPanel_drawChapterRows",
+    "ItemsPanel_drawChapterRow",
+    "ItemsPanel_drawSubPageRows",
+    "ItemsPanel_setExtraChild",
+    "ItemsPanel_findHit",
+    "ItemsPanel_stepScroll"
+  ],
+  "manual_toc_panel_init.o": [
+    "ManualTocPanel_getChapterRow",
+    "_ZN4ntmv3m2d14ManualTocPanelC1Ev"
+  ],
+  "manual_button.o": [
+    "_ZN4ntmv3m2d12ManualButtonC1Ev",
+    "ManualButton_setup",
+    "_ZN4ntmv3m2d12ManualButton6updateEPvP9CtrlPos16",
+    "ManualButton_setUseAltCell"
+  ],
+  "page_header_panel.o": [
+    "_ZN4ntmv3m2d15PageHeaderPanelC1Ev",
+    "PageHeaderPanel_setup",
+    "PageHeaderPanel_setText"
   ]
 }

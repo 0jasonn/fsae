@@ -1,10 +1,9 @@
 #include "engine/functions.h"
 #include "global.h"
 #include "types.h"
-#include "ui/widget/pane.h"
 #include "engine/level_table_api.h"
 
-// DrawInfo and ResourceAccessor helpers of the layout code. (Provisional names.)
+// The font selection of the layout code. (Provisional name.)
 
 // DrawInfo_getFont(self, fontSize) (0x020b70c0, provisional name): the font for a text box: entry 2 of the font table
 // at +0x18 for sizes below 0x10, entry 1 for 0x10 and entry 0 above it
@@ -22,14 +21,4 @@ void *DrawInfo_getFont(void *self, u32 fontSize) {
     }
     table = *(void ***)((u8 *)self + 0x18);
     return table[index];
-}
-
-// ResourceAccessor_dtor(self) (0x020b70e4, provisional name): does nothing
-void ResourceAccessor_dtor(void *self) {
-}
-
-// ResourceAccessor_deletingDtor(self) (0x020b70e8, provisional name): deleting destructor of ResourceAccessor, returns self
-void *ResourceAccessor_deletingDtor(void *self) {
-    operator delete(self);
-    return self;
 }

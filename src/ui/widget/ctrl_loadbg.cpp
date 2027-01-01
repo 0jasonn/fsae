@@ -7,12 +7,6 @@
 
 // Loading of the background resources of the manual viewer.
 
-extern u8 ctrlColorPalettePathFormat[];
-extern u8 ctrlBgCharPath[];
-extern u8 ctrlBg03ScreenPath[];
-extern u8 ctrlBg02ScreenPath[];
-extern u8 ctrlBg00ScreenPath[];
-
 // Ctrl_loadBgResources() (0x020bbfd0, provisional name): formats a name with the owner flag, looks up the entries it needs
 // and loads the three background resources from them.
 void Ctrl_loadBgResources(void) {
@@ -25,16 +19,16 @@ void Ctrl_loadBgResources(void) {
     s32 entry08;
 
     handle = 0;
-    STD_TSNPrintf(name, 0x40, ctrlColorPalettePathFormat, OS_getOwnerFlag());
+    STD_TSNPrintf(name, 0x40, "M2U:/data/obj/change_color_%02u.NCLR", OS_getOwnerFlag());
     MenuFile_getPaletteData(&handle, name);
     NNS_G2dInitImagePaletteProxy(&block);
     NNS_G2dLoadPalette(handle, 0, 1, &block);
     NNS_G2dLoadPalette(handle, 0, 2, &block);
-    MenuFile_getCharacterData(&entry14, ctrlBgCharPath);
-    MenuFile_getScreenData(&entry10, ctrlBg03ScreenPath);
+    MenuFile_getCharacterData(&entry14, "M2U:/data/obj/nlv_skin_bg.NCGR");
+    MenuFile_getScreenData(&entry10, "M2U:/data/obj/nlv_skin_bg_03.NSCR");
     BgLoad_Resources(0, entry10, entry14, (s32)handle, 0, 0);
-    MenuFile_getScreenData(&entry0c, ctrlBg02ScreenPath);
+    MenuFile_getScreenData(&entry0c, "M2U:/data/obj/nlv_skin_bg_02.NSCR");
     BgLoad_Resources(1, entry0c, 0, 0, 0, 0);
-    MenuFile_getScreenData(&entry08, ctrlBg00ScreenPath);
+    MenuFile_getScreenData(&entry08, "M2U:/data/obj/nlv_skin_bg_00.NSCR");
     BgLoad_Resources(2, entry08, 0, 0, 0, 0);
 }

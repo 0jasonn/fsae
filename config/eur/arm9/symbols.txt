@@ -5021,7 +5021,7 @@ lobby_selection_dialogDisp kind:function(arm,size=0x178) addr:0x020b4bf0
 lobby_selection_dialogUpdate kind:function(arm,size=0x48) addr:0x020b4d68
 _Z8displinkl kind:function(arm,size=0xb0) addr:0x020b4db0
 Page_init kind:function(arm,size=0x2c) addr:0x020b4e60
-Page_release kind:function(arm,size=0x28) addr:0x020b4e8c
+_ZN4ntmv3m2d4Page7releaseEPv kind:function(arm,size=0x28) addr:0x020b4e8c
 Page_freeBlock kind:function(arm,size=0x18) addr:0x020b4eb4
 Page_releasePane kind:function(arm,size=0x34) addr:0x020b4ecc
 Layout_build kind:function(arm,size=0x2c8) addr:0x020b4f00
@@ -5029,28 +5029,28 @@ Page_allocPtrArray kind:function(arm,size=0x4c) addr:0x020b51c8
 Page_setPaneOffsets kind:function(arm,size=0x28) addr:0x020b5214
 Page_draw kind:function(arm,size=0x28) addr:0x020b523c
 Page_fillBackground kind:function(arm,size=0x94) addr:0x020b5264
-Page_getBounds kind:function(arm,size=0x20) addr:0x020b52f8
+_Z14Page_getBoundsPsPKN4ntmv3m2d4PageE kind:function(arm,size=0x20) addr:0x020b52f8
 Layout_createByTag kind:function(arm,size=0x10c) addr:0x020b5318
 Window_createByTag kind:function(arm,size=0x58) addr:0x020b5424
 TextBox_createByTag kind:function(arm,size=0x54) addr:0x020b547c
 Picture_createByTag kind:function(arm,size=0x54) addr:0x020b54d0
 Pane_createByTag kind:function(arm,size=0x54) addr:0x020b5524
 Pane_init kind:function(arm,size=0x60) addr:0x020b5578
-_Z17Pane_initFromSpecP4PanePK8PaneSpecPv kind:function(arm,size=0x60) addr:0x020b55d8
+_Z17Pane_initFromSpecPN4ntmv3m2d4PaneEPK8PaneSpecPv kind:function(arm,size=0x60) addr:0x020b55d8
 Pane_clearLinks kind:function(arm,size=0x1c) addr:0x020b5638
-Pane_releaseChildren kind:function(arm,size=0x4c) addr:0x020b5654
+_ZN4ntmv3m2d4Pane7releaseEPv kind:function(arm,size=0x4c) addr:0x020b5654
 Pane_freeBlock kind:function(arm,size=0x18) addr:0x020b56a0
 Pane_allocChildren kind:function(arm,size=0x24) addr:0x020b56b8
 Pane_allocPtrArray kind:function(arm,size=0x4c) addr:0x020b56dc
 Pane_appendChild kind:function(arm,size=0x1c) addr:0x020b5728
 Pane_setOffsetTree kind:function(arm,size=0x84) addr:0x020b5744
-Pane_setOffset kind:function(arm,size=0x2c) addr:0x020b57c8
+_ZN4ntmv3m2d4Pane9setOffsetEPvPs kind:function(arm,size=0x2c) addr:0x020b57c8
 Pane_visitTree kind:function(arm,size=0x4c) addr:0x020b57f4
-Pane_visitNoop kind:function(arm,size=0x4) addr:0x020b5840
-Pane_getClassInfo kind:function(arm,size=0xc) addr:0x020b5844
+_ZN4ntmv3m2d4Pane5visitEPv kind:function(arm,size=0x4) addr:0x020b5840
+_ZNK4ntmv3m2d4Pane12getClassInfoEv kind:function(arm,size=0xc) addr:0x020b5844
 Picture_init kind:function(arm,size=0x4c) addr:0x020b5850
-Picture_visit kind:function(arm,size=0xa8) addr:0x020b589c
-Picture_getClassInfo kind:function(arm,size=0xc) addr:0x020b5944
+_ZN4ntmv3m2d7Picture5visitEPv kind:function(arm,size=0xa8) addr:0x020b589c
+_ZNK4ntmv3m2d7Picture12getClassInfoEv kind:function(arm,size=0xc) addr:0x020b5944
 Pane_calcRectPair kind:function(arm,size=0x34) addr:0x020b5950
 Pane_tailCallCalc kind:function(arm,size=0x14) addr:0x020b5984
 Pane_calcRightRect kind:function(arm,size=0x44) addr:0x020b5998
@@ -5063,14 +5063,14 @@ Pane_releaseItemNoop kind:function(arm,size=0x4) addr:0x020b5ba4
 Window_init kind:function(arm,size=0xb0) addr:0x020b5ba8
 Window_allocItems kind:function(arm,size=0x2c) addr:0x020b5c58
 PaneItem_allocArray kind:function(arm,size=0x50) addr:0x020b5c84
-Window_release kind:function(arm,size=0x2c) addr:0x020b5cd4
+_ZN4ntmv3m2d6Window7releaseEPv kind:function(arm,size=0x2c) addr:0x020b5cd4
 Window_releaseItems kind:function(arm,size=0x48) addr:0x020b5d00
-Window_visit kind:function(arm,size=0x100) addr:0x020b5d48
-Window_fillContent kind:function(arm,size=0x7c) addr:0x020b5e48
-Window_drawSingleFrame kind:function(arm,size=0x294) addr:0x020b5ec4
-Window_drawQuadFrame kind:function(arm,size=0x2d8) addr:0x020b6158
+_ZN4ntmv3m2d6Window5visitEPv kind:function(arm,size=0x100) addr:0x020b5d48
+_ZN4ntmv3m2d6Window11drawContentEPvPKsS4_ kind:function(arm,size=0x7c) addr:0x020b5e48
+_ZN4ntmv3m2d6Window15drawSingleFrameEPvPKsPK8PaneItemS4_ kind:function(arm,size=0x294) addr:0x020b5ec4
+_ZN4ntmv3m2d6Window13drawQuadFrameEPvPKsPK8PaneItemS4_ kind:function(arm,size=0x2d8) addr:0x020b6158
 Window_calcFrameExtents kind:function(arm,size=0xc0) addr:0x020b6430
-Window_getClassInfo kind:function(arm,size=0xc) addr:0x020b64f0
+_ZNK4ntmv3m2d6Window12getClassInfoEv kind:function(arm,size=0xc) addr:0x020b64f0
 BmpCanvas_DrawGlyph kind:function(arm,size=0x36c) addr:0x020b64fc
 BmpCanvas_Clear kind:function(arm,size=0x4) addr:0x020b6868
 BmpCanvas_ClearArea kind:function(arm,size=0x4) addr:0x020b686c
@@ -5081,17 +5081,17 @@ NNS_G2dTextCanvasInit kind:function(arm,size=0x10) addr:0x020b69e4
 TclText_DispatchTag kind:function(arm,size=0x148) addr:0x020b69f4
 TclText_RunLine kind:function(arm,size=0xbc) addr:0x020b6b3c
 TextBox_init kind:function(arm,size=0xcc) addr:0x020b6bf8
-TextBox_setOffset kind:function(arm,size=0xb0) addr:0x020b6cc4
-TextBox_visit kind:function(arm,size=0x1d8) addr:0x020b6d74
+_ZN4ntmv3m2d7TextBox9setOffsetEPvPs kind:function(arm,size=0xb0) addr:0x020b6cc4
+_ZN4ntmv3m2d7TextBox5visitEPv kind:function(arm,size=0x1d8) addr:0x020b6d74
 TextBox_initCanvas kind:function(arm,size=0x6c) addr:0x020b6f4c
 TextBox_getHorizontalAlignment kind:function(arm,size=0x38) addr:0x020b6fb8
 TextBox_getVerticalAlignment kind:function(arm,size=0x38) addr:0x020b6ff0
 TextBox_getAlignment kind:function(arm,size=0x4c) addr:0x020b7028
-TextBox_getClassInfo kind:function(arm,size=0xc) addr:0x020b7074
+_ZNK4ntmv3m2d7TextBox12getClassInfoEv kind:function(arm,size=0xc) addr:0x020b7074
 Work21_clear kind:function(arm,size=0x40) addr:0x020b7080
 DrawInfo_getFont kind:function(arm,size=0x24) addr:0x020b70c0
-ResourceAccessor_dtor kind:function(arm,size=0x4) addr:0x020b70e4
-ResourceAccessor_deletingDtor kind:function(arm,size=0x14) addr:0x020b70e8
+_ZN4ntmv3m2d16ResourceAccessor4dtorEv kind:function(arm,size=0x4) addr:0x020b70e4
+_ZN4ntmv3m2d16ResourceAccessor12deletingDtorEv kind:function(arm,size=0x14) addr:0x020b70e8
 ResourceAccessor_baseDtor kind:function(arm,size=0x4) addr:0x020b70fc
 ResourceAccessor_ctor kind:function(arm,size=0x10) addr:0x020b7100
 ResourceType_toString kind:function(arm,size=0x2c) addr:0x020b7110
@@ -5100,68 +5100,68 @@ ResourcePath_find kind:function(arm,size=0x58) addr:0x020b7154
 ResourcePath_findVariant kind:function(arm,size=0x6c) addr:0x020b71ac
 ArcResourceAccessor_ctor kind:function(arm,size=0x30) addr:0x020b7218
 ArcResourceAccessor_attach kind:function(arm,size=0x20) addr:0x020b7248
-ArcResourceAccessor_findCommon kind:function(arm,size=0x24) addr:0x020b7268
-ArcResourceAccessor_find kind:function(arm,size=0x54) addr:0x020b728c
-ArcResourceAccessor_setVariant kind:function(arm,size=0xc) addr:0x020b72e0
-ArcResourceAccessor_exists kind:function(arm,size=0x5c) addr:0x020b72ec
-ArcResourceAccessor_dtor kind:function(arm,size=0x14) addr:0x020b7348
-ArcResourceAccessor_deletingDtor kind:function(arm,size=0x1c) addr:0x020b735c
+_ZN4ntmv3m2d19ArcResourceAccessor10findCommonEmPKc kind:function(arm,size=0x24) addr:0x020b7268
+_ZN4ntmv3m2d19ArcResourceAccessor4findEmPKc kind:function(arm,size=0x54) addr:0x020b728c
+_ZN4ntmv3m2d19ArcResourceAccessor10setVariantEt kind:function(arm,size=0xc) addr:0x020b72e0
+_ZN4ntmv3m2d19ArcResourceAccessor6existsEmtPKc kind:function(arm,size=0x5c) addr:0x020b72ec
+_ZN4ntmv3m2d19ArcResourceAccessor4dtorEv kind:function(arm,size=0x14) addr:0x020b7348
+_ZN4ntmv3m2d19ArcResourceAccessor12deletingDtorEv kind:function(arm,size=0x1c) addr:0x020b735c
 NTFileHeader_check kind:function(arm,size=0x40) addr:0x020b7378
 TileBuffer_fillRect kind:function(arm,size=0xd0) addr:0x020b73b8
 ClipRectToBounds kind:function(arm,size=0x80) addr:0x020b7488
 TileBuffer_getRow kind:function(arm,size=0x20) addr:0x020b7508
 TexelPicker_create kind:function(arm,size=0x48) addr:0x020b7528
-TexelPicker_pick kind:function(arm,size=0x8) addr:0x020b7570
+_ZNK4ntmv3m2d6detail11TexelPicker4pickEPKs kind:function(arm,size=0x8) addr:0x020b7570
 _ZN4ntmv3m2d6detail17DirectTexelPickerC1ERK13TextureHandle kind:function(arm,size=0x58) addr:0x020b7578
-DirectTexelPicker_pick kind:function(arm,size=0x20) addr:0x020b75d0
+_ZNK4ntmv3m2d6detail17DirectTexelPicker4pickEPKs kind:function(arm,size=0x20) addr:0x020b75d0
 _ZN4ntmv3m2d6detail21Palette256TexelPickerC1ERK13TextureHandle kind:function(arm,size=0x7c) addr:0x020b75f0
-Palette256TexelPicker_pick kind:function(arm,size=0x50) addr:0x020b766c
+_ZNK4ntmv3m2d6detail21Palette256TexelPicker4pickEPKs kind:function(arm,size=0x50) addr:0x020b766c
 PaneScale_get kind:function(arm,size=0x14) addr:0x020b76bc
 Pane_calcScaledBase kind:function(arm,size=0x4c) addr:0x020b76d0
 TileBuffer_blitMap kind:function(arm,size=0x150) addr:0x020b771c
 TileBuffer_blitMapRect kind:function(arm,size=0x294) addr:0x020b786c
 OS_getOwnerFlag kind:function(arm,size=0x1c) addr:0x020b7b00
 LoadBlzFile kind:function(arm,size=0x134) addr:0x020b7b1c
-UIElement_init kind:function(arm,size=0x30) addr:0x020b7c50
-UIElement_initWithRect kind:function(arm,size=0x50) addr:0x020b7c80
-UIElement_release kind:function(arm,size=0x4) addr:0x020b7cd0
-UIElement_update kind:function(arm,size=0x34) addr:0x020b7cd4
+_ZN4ntmv3m2d9UIElementC2Ev kind:function(arm,size=0x30) addr:0x020b7c50
+_ZN4ntmv3m2d9UIElementC1E5PointS2_ kind:function(arm,size=0x50) addr:0x020b7c80
+_ZN4ntmv3m2d9UIElement7releaseEPv kind:function(arm,size=0x4) addr:0x020b7cd0
+_ZN4ntmv3m2d9UIElement6updateEPvP9CtrlPos16 kind:function(arm,size=0x34) addr:0x020b7cd4
 UIElement_isOnScreen kind:function(arm,size=0x6c) addr:0x020b7d08
 UIElement_updateIsOnScreen kind:function(arm,size=0x40) addr:0x020b7d74
 UIElement_hitTest kind:function(arm,size=0x94) addr:0x020b7db4
-UIElement_setOffset kind:function(arm,size=0x14) addr:0x020b7e48
-UIElement_setSize kind:function(arm,size=0x14) addr:0x020b7e5c
-UIElement_setEnabled kind:function(arm,size=0x24) addr:0x020b7e70
+_ZN4ntmv3m2d9UIElement9setOffsetEP9CtrlPos16 kind:function(arm,size=0x14) addr:0x020b7e48
+_ZN4ntmv3m2d9UIElement7setSizeEP9CtrlPos16 kind:function(arm,size=0x14) addr:0x020b7e5c
+_ZN4ntmv3m2d9UIElement10setEnabledEl kind:function(arm,size=0x24) addr:0x020b7e70
 UIElement_updatePressed kind:function(arm,size=0x64) addr:0x020b7e94
 UIElement_calcTopLeft kind:function(arm,size=0x30) addr:0x020b7ef8
-UIStatic_init kind:function(arm,size=0x28) addr:0x020b7f28
-UIStatic_initCopy kind:function(arm,size=0x28) addr:0x020b7f50
+_ZN4ntmv3m2d8UIStaticC2Ev kind:function(arm,size=0x28) addr:0x020b7f28
+_ZN4ntmv3m2d8UIStaticC1Ev kind:function(arm,size=0x28) addr:0x020b7f50
 UIStatic_setup kind:function(arm,size=0x28) addr:0x020b7f78
-UIStatic_update kind:function(arm,size=0x4c) addr:0x020b7fa0
+_ZN4ntmv3m2d8UIStatic6updateEPvP9CtrlPos16 kind:function(arm,size=0x4c) addr:0x020b7fa0
 UIStatic_seek kind:function(arm,size=0x18) addr:0x020b7fec
 UIStatic_advance kind:function(arm,size=0x1c) addr:0x020b8004
-UIPanel_init kind:function(arm,size=0x2c) addr:0x020b8020
-UIPanel_initCopy kind:function(arm,size=0x2c) addr:0x020b804c
+_ZN4ntmv3m2d7UIPanelC2Ev kind:function(arm,size=0x2c) addr:0x020b8020
+_ZN4ntmv3m2d7UIPanelC1Ev kind:function(arm,size=0x2c) addr:0x020b804c
 UIPanel_setChildren kind:function(arm,size=0x74) addr:0x020b8078
 UIPanel_allocChildren kind:function(arm,size=0x4c) addr:0x020b80ec
-UIPanel_release kind:function(arm,size=0x58) addr:0x020b8138
+_ZN4ntmv3m2d7UIPanel7releaseEPv kind:function(arm,size=0x58) addr:0x020b8138
 UIPanel_freeChildren kind:function(arm,size=0x18) addr:0x020b8190
 UIPanel_deleteChild kind:function(arm,size=0x34) addr:0x020b81a8
-UIPanel_update kind:function(arm,size=0x90) addr:0x020b81dc
-ObjButton_init kind:function(arm,size=0x30) addr:0x020b826c
-ObjButton_initCopy kind:function(arm,size=0x30) addr:0x020b829c
+_ZN4ntmv3m2d7UIPanel6updateEPvP9CtrlPos16 kind:function(arm,size=0x90) addr:0x020b81dc
+_ZN4ntmv3m2d9ObjButtonC2Ev kind:function(arm,size=0x30) addr:0x020b826c
+_ZN4ntmv3m2d9ObjButtonC1Ev kind:function(arm,size=0x30) addr:0x020b829c
 ObjButton_setup kind:function(arm,size=0x28) addr:0x020b82cc
-ObjButton_update kind:function(arm,size=0x90) addr:0x020b82f4
+_ZN4ntmv3m2d9ObjButton6updateEPvP9CtrlPos16 kind:function(arm,size=0x90) addr:0x020b82f4
 ObjButton_countDown kind:function(arm,size=0x14) addr:0x020b8384
 ScrollButton_findHit kind:function(arm,size=0x70) addr:0x020b8398
-ScrollButton_init kind:function(arm,size=0x38) addr:0x020b8408
+_ZN4ntmv3m2d12ScrollButtonC1Ev kind:function(arm,size=0x38) addr:0x020b8408
 ScrollButton_setup kind:function(arm,size=0xe8) addr:0x020b8440
 ObjButton_create kind:function(arm,size=0x2c) addr:0x020b8528
 ScrollButton_handleInput kind:function(arm,size=0x164) addr:0x020b8554
 ScrollButton_setPressed kind:function(arm,size=0x3c) addr:0x020b86b8
 ScrollButton_setScroll kind:function(arm,size=0x6c) addr:0x020b86f4
 ScrollButton_countDown kind:function(arm,size=0x24) addr:0x020b8760
-ScrollIndicator_init kind:function(arm,size=0x30) addr:0x020b8784
+_ZN4ntmv3m2d15ScrollIndicatorC1Ev kind:function(arm,size=0x30) addr:0x020b8784
 ScrollIndicator_setup kind:function(arm,size=0xfc) addr:0x020b87b4
 UIStatic_create kind:function(arm,size=0x2c) addr:0x020b88b0
 ScrollIndicator_setHeight kind:function(arm,size=0x80) addr:0x020b88dc
@@ -5182,7 +5182,7 @@ TocChapterList_parse kind:function(arm,size=0x16c) addr:0x020b8cbc
 TocChapterList_allocItems kind:function(arm,size=0x60) addr:0x020b8e28
 ManualTocPanel_findHitButton kind:function(arm,size=0x70) addr:0x020b8e88
 TocChapter_getFirstSubPage kind:function(arm,size=0x14) addr:0x020b8ef8
-ItemsPanel_init kind:function(arm,size=0x5c) addr:0x020b8f0c
+_ZN4ntmv3m2d6detail10ItemsPanelC1Ev kind:function(arm,size=0x5c) addr:0x020b8f0c
 ItemsPanel_setup kind:function(arm,size=0x2f0) addr:0x020b8f68
 ManualButton_create kind:function(arm,size=0x2c) addr:0x020b9258
 ItemsPanel_allocRowItems kind:function(arm,size=0x4c) addr:0x020b9284
@@ -5206,7 +5206,7 @@ ItemsPanel_setExtraChild kind:function(arm,size=0x28) addr:0x020b9d30
 ItemsPanel_findHit kind:function(arm,size=0x98) addr:0x020b9d58
 ItemsPanel_stepScroll kind:function(arm,size=0x1bc) addr:0x020b9df0
 ManualTocPanel_getChapterRow kind:function(arm,size=0x58) addr:0x020b9fac
-ManualTocPanel_init kind:function(arm,size=0xcc) addr:0x020ba004
+_ZN4ntmv3m2d14ManualTocPanelC1Ev kind:function(arm,size=0xcc) addr:0x020ba004
 ManualTocPanel_setup kind:function(arm,size=0x64c) addr:0x020ba0d0
 ScrollButton_create kind:function(arm,size=0x2c) addr:0x020ba71c
 UIPanel_create kind:function(arm,size=0x2c) addr:0x020ba748
@@ -5240,11 +5240,11 @@ ManualTocPanel_setMode kind:function(arm,size=0xd4) addr:0x020bb788
 ManualTocPanel_updateOffsetTarget kind:function(arm,size=0x3c) addr:0x020bb85c
 ManualTocPanel_moveCursor kind:function(arm,size=0xe8) addr:0x020bb898
 ManualTocPanel_setGuideShown kind:function(arm,size=0x80) addr:0x020bb980
-ManualButton_init kind:function(arm,size=0x38) addr:0x020bba00
+_ZN4ntmv3m2d12ManualButtonC1Ev kind:function(arm,size=0x38) addr:0x020bba00
 ManualButton_setup kind:function(arm,size=0x50) addr:0x020bba38
-ManualButton_update kind:function(arm,size=0xe8) addr:0x020bba88
+_ZN4ntmv3m2d12ManualButton6updateEPvP9CtrlPos16 kind:function(arm,size=0xe8) addr:0x020bba88
 ManualButton_setUseAltCell kind:function(arm,size=0x8) addr:0x020bbb70
-PageHeaderPanel_init kind:function(arm,size=0x28) addr:0x020bbb78
+_ZN4ntmv3m2d15PageHeaderPanelC1Ev kind:function(arm,size=0x28) addr:0x020bbb78
 PageHeaderPanel_setup kind:function(arm,size=0x5c) addr:0x020bbba0
 PageHeaderPanel_setText kind:function(arm,size=0x1dc) addr:0x020bbbfc
 TclCanvas_initObj kind:function(arm,size=0x78) addr:0x020bbdd8
@@ -5314,11 +5314,11 @@ _Z15Menu_ClearSlotsP8MenuWork kind:function(arm,size=0x34) addr:0x020be2f8
 _Z18Menu_SetBrightnessP8MenuWorkl kind:function(arm,size=0x44) addr:0x020be32c
 _Z18Menu_SetBlendLevelP8MenuWorkl kind:function(arm,size=0x70) addr:0x020be370
 Menu_UpdateView kind:function(arm,size=0x54) addr:0x020be3e0
-_Z12Menu_GetRectPsPK10NTPGLayout kind:function(arm,size=0x3c) addr:0x020be434
+_Z12Menu_GetRectPsPKN4ntmv3m2d4PageE kind:function(arm,size=0x3c) addr:0x020be434
 _Z14Menu_ClearListP8MenuList kind:function(arm,size=0x48) addr:0x020be470
 _Z9Menu_NoOpv kind:function(arm,size=0x4) addr:0x020be4b8
 _Z12Menu_SetWordPll kind:function(arm,size=0x8) addr:0x020be4bc
-_Z14Menu_SetActiveP8MenuListP10NTPGLayout kind:function(arm,size=0x24) addr:0x020be4c4
+_Z14Menu_SetActiveP8MenuListPN4ntmv3m2d4PageE kind:function(arm,size=0x24) addr:0x020be4c4
 _Z16Menu_ResetScrollP8MenuList kind:function(arm,size=0x30) addr:0x020be4e8
 MenuList_scrollByKeys kind:function(arm,size=0x8c) addr:0x020be518
 MenuList_scrollBy kind:function(arm,size=0xc8) addr:0x020be5a4
@@ -8483,15 +8483,16 @@ lobbyColorOwnerShift kind:data(any) addr:0x020dedb4
 lobbyConfirmShift kind:data(any) addr:0x020dedc4
 lobbyCellTable kind:data(any) addr:0x020dedd4
 bmpCanvasOps kind:data(any) addr:0x020deed4
-scrollButtonParams kind:data(any) addr:0x020deee0
+scrollButtonParams kind:data(any) addr:0x020deee0 local
+data_020deee8 kind:data(any) addr:0x020deee8
 sliderArrowParams kind:data(any) addr:0x020def10
 data_020def18 kind:data(any) addr:0x020def18
 data_020def36 kind:data(any) addr:0x020def36
 data_020def5c kind:data(any) addr:0x020def5c
-menuSubScrollArrowCells kind:data(any) addr:0x020deff8
-menuMainScrollArrowCells kind:data(any) addr:0x020deffc
-menuLangCodes kind:data(any) addr:0x020df004
-@1838 kind:data(any) addr:0x020df014 local
+_ZZ11Menu_CreatePvS_lltE13subArrowCells_0 kind:data(any) addr:0x020deff8 local
+_ZZ11Menu_CreatePvS_lltE14mainArrowCells kind:data(any) addr:0x020deffc local
+_ZZ15Menu_LoadManualP8MenuWorktE9langCodes kind:data(any) addr:0x020df004 local
+@2173 kind:data(any) addr:0x020df014 local
 data_020df01c kind:data(any) addr:0x020df01c
 allocatorHeapFuncs kind:data(any) addr:0x020df02c
 objHeightTable kind:data(any) addr:0x020df03c
@@ -8499,7 +8500,8 @@ objWidthTable kind:data(any) addr:0x020df054
 data_020df06c kind:data(any) addr:0x020df06c
 bgExtPlttCntOffsets kind:data(any) addr:0x020df07c local
 data_020df08c kind:data(any) addr:0x020df08c
-textBox_charReaderTable kind:data(any) addr:0x020df104
+charReaderTable kind:data(any) addr:0x020df104 local
+data_020df114 kind:data(any) addr:0x020df114
 charCanvasVtblLine kind:data(any) addr:0x020df120
 charCanvasVtblContinuous kind:data(any) addr:0x020df12c
 charCanvasVtbl1D kind:data(any) addr:0x020df138
@@ -8521,10 +8523,10 @@ __sinit_020df398 kind:function(arm,size=0x48) addr:0x020df398
 __sinit_020df3e0 kind:function(arm,size=0x78) addr:0x020df3e0
 __sinit_020df458 kind:function(arm,size=0x18) addr:0x020df458
 __sinit_020df470 kind:function(arm,size=0xa0) addr:0x020df470
-__sinit_020df510 kind:function(arm,size=0x14) addr:0x020df510
-__sinit_020df524 kind:function(arm,size=0x18) addr:0x020df524
-__sinit_020df53c kind:function(arm,size=0x18) addr:0x020df53c
-__sinit_020df554 kind:function(arm,size=0x18) addr:0x020df554
+__sinit_pane.cpp kind:function(arm,size=0x14) addr:0x020df510 local
+__sinit_picture.cpp kind:function(arm,size=0x18) addr:0x020df524 local
+__sinit_window.cpp kind:function(arm,size=0x18) addr:0x020df53c local
+__sinit_text_box.cpp kind:function(arm,size=0x18) addr:0x020df554 local
 .p__sinit_load_lists.cpp kind:data(word) addr:0x020df56c local
 .p__sinit_020df27c kind:data(word) addr:0x020df570
 .p__sinit_020df2f4 kind:data(word) addr:0x020df574
@@ -8533,10 +8535,10 @@ __sinit_020df554 kind:function(arm,size=0x18) addr:0x020df554
 .p__sinit_020df3e0 kind:data(word) addr:0x020df580
 .p__sinit_020df458 kind:data(word) addr:0x020df584
 .p__sinit_020df470 kind:data(word) addr:0x020df588
-.p__sinit_020df510 kind:data(word) addr:0x020df58c
-.p__sinit_020df524 kind:data(word) addr:0x020df590
-.p__sinit_020df53c kind:data(word) addr:0x020df594
-.p__sinit_020df554 kind:data(word) addr:0x020df598
+.p__sinit_pane.cpp kind:data(any) addr:0x020df58c local
+.p__sinit_picture.cpp kind:data(any) addr:0x020df590 local
+.p__sinit_window.cpp kind:data(any) addr:0x020df594 local
+.p__sinit_text_box.cpp kind:data(any) addr:0x020df598 local
 __files kind:data(any) addr:0x020df5dc
 @1549 kind:data(any) addr:0x020df6c0 local
 @29 kind:data(any) addr:0x020df6f8 local
@@ -8603,8 +8605,8 @@ data_020dfaa8 kind:data(any) addr:0x020dfaa8
 data_020dfab0 kind:data(any) addr:0x020dfab0
 data_020dfabc kind:data(any) addr:0x020dfabc
 data_020dfac8 kind:data(any) addr:0x020dfac8
-data_020dfae0 kind:data(any) addr:0x020dfae0
-data_020dfaf0 kind:data(any) addr:0x020dfaf0
+_ZTVN10__cxxabiv120__si_class_type_infoE kind:data(any) addr:0x020dfad8
+_ZTVN10__cxxabiv117__class_type_infoE kind:data(any) addr:0x020dfae8
 data_020dfaf8 kind:data(any) addr:0x020dfaf8
 data_020dfb18 kind:data(any) addr:0x020dfb18
 fatfsCommandMemory kind:data(any) addr:0x020dfb3c
@@ -13389,100 +13391,98 @@ data_0212643c kind:data(any) addr:0x0212643c
 data_02126440 kind:data(any) addr:0x02126440
 groupSelTextSceneInfo kind:data(any) addr:0x021265e0
 subtaskPanelRowSpacing kind:data(any) addr:0x02126a34
-pageTypeInfo kind:data(any) addr:0x02126a38
-pageVtable kind:data(any) addr:0x02126a48
-pageTypeName kind:data(any) addr:0x02126a4c
-paneClassInfo kind:data(any) addr:0x02126a60
-paneTypeInfo kind:data(any) addr:0x02126a64
-paneTypeName kind:data(any) addr:0x02126a6c
-paneVtable kind:data(any) addr:0x02126a88
-pictureClassInfo kind:data(any) addr:0x02126a98
-pictureTypeInfo kind:data(any) addr:0x02126a9c
-pictureTypeName kind:data(any) addr:0x02126aa8
-pictureVtable kind:data(any) addr:0x02126ac4
-windowClassInfo kind:data(any) addr:0x02126ad4
-windowTypeInfo kind:data(any) addr:0x02126ad8
-windowTypeName kind:data(any) addr:0x02126ae4
-windowVtable kind:data(any) addr:0x02126b00
-textBoxClassInfo kind:data(any) addr:0x02126b1c
-textBoxTypeInfo kind:data(any) addr:0x02126b20
-textBoxTypeName kind:data(any) addr:0x02126b2c
-textBoxVtable kind:data(any) addr:0x02126b48
-resourceAccessorTypeInfo kind:data(any) addr:0x02126b58
-resourceAccessorTypeName kind:data(any) addr:0x02126b60
-resourceAccessorVtable kind:data(any) addr:0x02126b88
-arcResourceAccessorTypeInfo kind:data(any) addr:0x02126ba0
-arcResourceAccessorVtable kind:data(any) addr:0x02126bb4
-arcResourceAccessorTypeName kind:data(any) addr:0x02126bcc
-resourcePathFormat kind:data(any) addr:0x02126bf0
-variantResourcePathFormat kind:data(any) addr:0x02126bfc
-texelPickerTypeInfo kind:data(any) addr:0x02126c08
-texelPickerVtable kind:data(any) addr:0x02126c18
-directTexelPickerTypeInfo kind:data(any) addr:0x02126c1c
+_ZTIN4ntmv3m2d4PageE kind:data(any) addr:0x02126a38
+_ZTVN4ntmv3m2d4PageE kind:data(any) addr:0x02126a40
+_ZTSN4ntmv3m2d4PageE kind:data(any) addr:0x02126a4c
+_ZN4ntmv3m2d4Pane9classInfoE kind:data(any) addr:0x02126a60
+_ZTIN4ntmv3m2d4PaneE kind:data(any) addr:0x02126a64
+_ZTSN4ntmv3m2d4PaneE kind:data(any) addr:0x02126a6c
+_ZTVN4ntmv3m2d4PaneE kind:data(any) addr:0x02126a80
+_ZN4ntmv3m2d7Picture9classInfoE kind:data(any) addr:0x02126a98
+_ZTIN4ntmv3m2d7PictureE kind:data(any) addr:0x02126a9c
+_ZTSN4ntmv3m2d7PictureE kind:data(any) addr:0x02126aa8
+_ZTVN4ntmv3m2d7PictureE kind:data(any) addr:0x02126abc
+_ZN4ntmv3m2d6Window9classInfoE kind:data(any) addr:0x02126ad4
+_ZTIN4ntmv3m2d6WindowE kind:data(any) addr:0x02126ad8
+_ZTSN4ntmv3m2d6WindowE kind:data(any) addr:0x02126ae4
+_ZTVN4ntmv3m2d6WindowE kind:data(any) addr:0x02126af8
+_ZN4ntmv3m2d7TextBox9classInfoE kind:data(any) addr:0x02126b1c
+_ZTIN4ntmv3m2d7TextBoxE kind:data(any) addr:0x02126b20
+_ZTSN4ntmv3m2d7TextBoxE kind:data(any) addr:0x02126b2c
+_ZTVN4ntmv3m2d7TextBoxE kind:data(any) addr:0x02126b40
+_ZTIN4ntmv3m2d16ResourceAccessorE kind:data(any) addr:0x02126b58
+_ZTSN4ntmv3m2d16ResourceAccessorE kind:data(any) addr:0x02126b60
+_ZTVN4ntmv3m2d16ResourceAccessorE kind:data(any) addr:0x02126b80
+_ZTIN4ntmv3m2d19ArcResourceAccessorE kind:data(any) addr:0x02126ba0
+_ZTVN4ntmv3m2d19ArcResourceAccessorE kind:data(any) addr:0x02126bac
+_ZTSN4ntmv3m2d19ArcResourceAccessorE kind:data(any) addr:0x02126bcc
+@1650 kind:data(any) addr:0x02126bf0 local
+@1655 kind:data(any) addr:0x02126bfc local
+_ZTIN4ntmv3m2d6detail11TexelPickerE kind:data(any) addr:0x02126c08
+_ZTVN4ntmv3m2d6detail11TexelPickerE kind:data(any) addr:0x02126c10
+_ZTIN4ntmv3m2d6detail17DirectTexelPickerE kind:data(any) addr:0x02126c1c
 _ZTVN4ntmv3m2d6detail21Palette256TexelPickerE kind:data(any) addr:0x02126c28
-data_02126c30 kind:data(any) addr:0x02126c30
 _ZTVN4ntmv3m2d6detail17DirectTexelPickerE kind:data(any) addr:0x02126c34
-directTexelPickerVtable kind:data(any) addr:0x02126c3c
-palette256TexelPickerTypeInfo kind:data(any) addr:0x02126c40
-paneScaleParams kind:data(any) addr:0x02126c4c
-texelPickerTypeName kind:data(any) addr:0x02126c6c
-directTexelPickerTypeName kind:data(any) addr:0x02126c8c
-palette256TexelPickerTypeName kind:data(any) addr:0x02126cb4
-uiElementTypeInfo kind:data(any) addr:0x02126ce0
-uiElementTypeName kind:data(any) addr:0x02126ce8
-uiElementVtable kind:data(any) addr:0x02126d08
-uiStaticTypeInfo kind:data(any) addr:0x02126d1c
-uiStaticTypeName kind:data(any) addr:0x02126d28
-uiStaticVtable kind:data(any) addr:0x02126d48
-uiPanelTypeInfo kind:data(any) addr:0x02126d5c
-uiPanelTypeName kind:data(any) addr:0x02126d68
-uiPanelVtable kind:data(any) addr:0x02126d84
-objButtonTypeInfo kind:data(any) addr:0x02126d98
-objButtonTypeName kind:data(any) addr:0x02126da4
-objButtonVtable kind:data(any) addr:0x02126dc4
-scrollButtonTypeInfo kind:data(any) addr:0x02126dd8
-scrollButtonTypeName kind:data(any) addr:0x02126de4
-scrollButtonVtable kind:data(any) addr:0x02126e08
-scrollIndicatorTypeInfo kind:data(any) addr:0x02126e1c
-scrollIndicatorVtable kind:data(any) addr:0x02126e30
-scrollIndicatorTypeName kind:data(any) addr:0x02126e44
+_ZTIN4ntmv3m2d6detail21Palette256TexelPickerE kind:data(any) addr:0x02126c40
+paneScaleParams kind:data(any) addr:0x02126c4c local
+_ZTSN4ntmv3m2d6detail11TexelPickerE kind:data(any) addr:0x02126c6c
+_ZTSN4ntmv3m2d6detail17DirectTexelPickerE kind:data(any) addr:0x02126c8c
+_ZTSN4ntmv3m2d6detail21Palette256TexelPickerE kind:data(any) addr:0x02126cb4
+_ZTIN4ntmv3m2d9UIElementE kind:data(any) addr:0x02126ce0
+_ZTSN4ntmv3m2d9UIElementE kind:data(any) addr:0x02126ce8
+_ZTVN4ntmv3m2d9UIElementE kind:data(any) addr:0x02126d00
+_ZTIN4ntmv3m2d8UIStaticE kind:data(any) addr:0x02126d1c
+_ZTSN4ntmv3m2d8UIStaticE kind:data(any) addr:0x02126d28
+_ZTVN4ntmv3m2d8UIStaticE kind:data(any) addr:0x02126d40
+_ZTIN4ntmv3m2d7UIPanelE kind:data(any) addr:0x02126d5c
+_ZTSN4ntmv3m2d7UIPanelE kind:data(any) addr:0x02126d68
+_ZTVN4ntmv3m2d7UIPanelE kind:data(any) addr:0x02126d7c
+_ZTIN4ntmv3m2d9ObjButtonE kind:data(any) addr:0x02126d98
+_ZTSN4ntmv3m2d9ObjButtonE kind:data(any) addr:0x02126da4
+_ZTVN4ntmv3m2d9ObjButtonE kind:data(any) addr:0x02126dbc
+_ZTIN4ntmv3m2d12ScrollButtonE kind:data(any) addr:0x02126dd8
+_ZTSN4ntmv3m2d12ScrollButtonE kind:data(any) addr:0x02126de4
+_ZTVN4ntmv3m2d12ScrollButtonE kind:data(any) addr:0x02126e00
+_ZTIN4ntmv3m2d15ScrollIndicatorE kind:data(any) addr:0x02126e1c
+_ZTVN4ntmv3m2d15ScrollIndicatorE kind:data(any) addr:0x02126e28
+_ZTSN4ntmv3m2d15ScrollIndicatorE kind:data(any) addr:0x02126e44
 sliderPageButtonY kind:data(any) addr:0x02126e64
-manualTocPanelTypeInfo kind:data(any) addr:0x02126e68
-itemsPanelTypeInfo kind:data(any) addr:0x02126e74
-manualTocPanelVtable kind:data(any) addr:0x02126e88
-manualTocPanelTypeName kind:data(any) addr:0x02126e9c
-itemsPanelVtable kind:data(any) addr:0x02126ec0
-itemsPanelTypeName kind:data(any) addr:0x02126ed4
+_ZTIN4ntmv3m2d14ManualTocPanelE kind:data(any) addr:0x02126e68
+_ZTIN4ntmv3m2d6detail10ItemsPanelE kind:data(any) addr:0x02126e74
+_ZTVN4ntmv3m2d14ManualTocPanelE kind:data(any) addr:0x02126e80
+_ZTSN4ntmv3m2d14ManualTocPanelE kind:data(any) addr:0x02126e9c
+_ZTVN4ntmv3m2d6detail10ItemsPanelE kind:data(any) addr:0x02126eb8
+_ZTSN4ntmv3m2d6detail10ItemsPanelE kind:data(any) addr:0x02126ed4
 ctrlListNumberFormat kind:data(any) addr:0x02126ef4
 ctrlEmptyItemText kind:data(any) addr:0x02126efc
-manualButtonTypeInfo kind:data(any) addr:0x02126f08
-manualButtonTypeName kind:data(any) addr:0x02126f14
-manualButtonVtable kind:data(any) addr:0x02126f38
-pageHeaderPanelTypeInfo kind:data(any) addr:0x02126f4c
-pageHeaderPanelVtable kind:data(any) addr:0x02126f60
-pageHeaderPanelTypeName kind:data(any) addr:0x02126f74
-ctrlRowNumberFormat kind:data(any) addr:0x02126f94
-ctrlColorPalettePathFormat kind:data(any) addr:0x02126f9c
-ctrlBgCharPath kind:data(any) addr:0x02126fc4
-ctrlBg03ScreenPath kind:data(any) addr:0x02126fe4
-ctrlBg02ScreenPath kind:data(any) addr:0x02127008
-ctrlBg00ScreenPath kind:data(any) addr:0x0212702c
-ctrlMainCellPath kind:data(any) addr:0x02127050
-ctrlMainAnimPath kind:data(any) addr:0x0212706c
-ctrlMainCharPath kind:data(any) addr:0x02127088
-ctrlSubCellPath kind:data(any) addr:0x021270a4
-ctrlSubAnimPath kind:data(any) addr:0x021270c8
-ctrlSubCharPath kind:data(any) addr:0x021270ec
-menuScriptArchiveName kind:data(any) addr:0x02127110
-menuScriptArcPath kind:data(any) addr:0x02127114
-menuGpArcPath kind:data(any) addr:0x02127120
-menuImageArchiveName kind:data(any) addr:0x0212712c
-menuSoundDataPath kind:data(any) addr:0x02127130
-menuWallpaperPath kind:data(any) addr:0x02127150
-menuUiTextLayoutName kind:data(any) addr:0x0212716c
-menuManualListName kind:data(any) addr:0x02127178
-menuLangListName kind:data(any) addr:0x02127180
-menuGuidePageName kind:data(any) addr:0x02127188
+_ZTIN4ntmv3m2d12ManualButtonE kind:data(any) addr:0x02126f08
+_ZTSN4ntmv3m2d12ManualButtonE kind:data(any) addr:0x02126f14
+_ZTVN4ntmv3m2d12ManualButtonE kind:data(any) addr:0x02126f30
+_ZTIN4ntmv3m2d15PageHeaderPanelE kind:data(any) addr:0x02126f4c
+_ZTVN4ntmv3m2d15PageHeaderPanelE kind:data(any) addr:0x02126f58
+_ZTSN4ntmv3m2d15PageHeaderPanelE kind:data(any) addr:0x02126f74
+@2429 kind:data(any) addr:0x02126f94 local
+@1643 kind:data(any) addr:0x02126f9c local
+@1644 kind:data(any) addr:0x02126fc4 local
+@1645 kind:data(any) addr:0x02126fe4 local
+@1646 kind:data(any) addr:0x02127008 local
+@1647 kind:data(any) addr:0x0212702c local
+@1629 kind:data(any) addr:0x02127050 local
+@1630 kind:data(any) addr:0x0212706c local
+@1631 kind:data(any) addr:0x02127088 local
+@1637 kind:data(any) addr:0x021270a4 local
+@1638 kind:data(any) addr:0x021270c8 local
+@1639 kind:data(any) addr:0x021270ec local
+@3352 kind:data(any) addr:0x02127110 local
+@3353 kind:data(any) addr:0x02127114 local
+@3354 kind:data(any) addr:0x02127120 local
+@3355 kind:data(any) addr:0x0212712c local
+@3356 kind:data(any) addr:0x02127130 local
+@3357 kind:data(any) addr:0x02127150 local
+@3358 kind:data(any) addr:0x0212716c local
+@3678 kind:data(any) addr:0x02127178 local
+@3679 kind:data(any) addr:0x02127180 local
+@3708 kind:data(any) addr:0x02127188 local
 OamRing_copyFuncs kind:data(any) addr:0x02127194 local
 _ZZ18subTask_game_startvE18gameStartIdleLimit kind:data(any) addr:0x021271a8 local
 knifeManualResourceName kind:data(any) addr:0x021271ac local

@@ -9,6 +9,7 @@ import subprocess
 from typing import Any
 
 import ninja_syntax
+from file_flags import file_flags
 from get_platform import Platform, get_platform
 from thumb_imports import load_imports
 
@@ -572,6 +573,7 @@ def add_mwcc_builds(n: ninja_syntax.Writer, project: Project, mwcc_implicit: lis
             cc_flags.append("-lang=c++")
         elif is_c(source_file):
             cc_flags.append("-lang=c99 -requireprotos")  # C sources (the SDK) need a prototype for every call
+        cc_flags += file_flags(source_file)
         n.build(
             inputs=str(source_file),
             implicit=mwcc_implicit,

@@ -3,7 +3,7 @@
 #include "engine/oam_ring.h"
 #include "global.h"
 #include "types.h"
-#include "ui/widget/rect_links.h"
+#include "ui/widget/ui_element.h"
 #include "engine/table_entry.h"
 #include "ui/widget/rectobj_link.h"
 #include "ui/widget/res_player_pool.h"

@@ -21,7 +21,7 @@ typedef struct NarcArchive {
 } NarcArchive;
 
 extern "C" {
-s32 NarcArchive_Mount(NarcArchive *archive, const u8 *name, u8 *narc);
+s32 NarcArchive_Mount(NarcArchive *archive, const char *name, u8 *narc);
 }
 
 #endif

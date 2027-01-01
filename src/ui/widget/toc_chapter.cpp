@@ -6,13 +6,43 @@
 #include "engine/heap_vcall.h"
 #include "ui/widget/ui_element.h"
 #include "ui/widget/uiobj_create.h"
-#include "ui/widget/rect_list.h"
-#include "ui/widget/rect_slot_api.h"
 
 // The data of the manual's table of contents: TocChapter and TocChapterList (ui/widget/rect_item.h), built from the
-// blocks of the 'NTMC' file. The hit search of ManualTocPanel and the constructor of ItemsPanel lie in the same ROM range.
+// blocks of the 'NTMC' file. The hit search of ManualTocPanel lies in the same ROM range.
 
 extern "C" void TocChapter_release(TocChapter *self, void *holder);
+
+// TocChapter_clear(self) (0x020b89e4, provisional name): all pointers and the count to zero
+void TocChapter_clear(TocChapter *self) {
+    self->pageName = NULL;
+    self->title = NULL;
+    self->heading = NULL;
+    self->subPageNames = NULL;
+    self->subTitles = NULL;
+    self->count = 0;
+}
+
+// TocChapter_release(self, holder) (0x020b8a04, provisional name): frees both pointer arrays of the item
+void TocChapter_release(TocChapter *self, void *holder) {
+    TocChapter_freeSubPageNames(holder, self->subPageNames);
+    TocChapter_freeSubTitles(holder, self->subTitles);
+}
+
+// TocChapter_freeSubTitles(holder, block) (0x020b8a2c, provisional name): frees block when it is not NULL
+void TocChapter_freeSubTitles(void *holder, void *block) {
+    if (block == NULL) {
+        return;
+    }
+    NNS_FndFreeToAllocator(*(void **)holder, block);
+}
+
+// TocChapter_freeSubPageNames(holder, block) (0x020b8a44, provisional name): the same code as TocChapter_freeSubTitles
+void TocChapter_freeSubPageNames(void *holder, void *block) {
+    if (block == NULL) {
+        return;
+    }
+    NNS_FndFreeToAllocator(*(void **)holder, block);
+}
 
 static inline void *ChunkString(const TextChunk *chunk, s32 index) {
     return (u8 *)chunk->offsets + chunk->offsets[index];
@@ -117,11 +147,11 @@ void TocChapterList_freeItems(void *holder, TocChapter *items, s32 count) {
 }
 
 extern "C" s32 TocChapterList_parse(TocChapterList *self, void *result, s32 value);
-// Looks up the 'ntmc' resource arg in obj and parses it into the list. Returns 0 when it is missing or not valid.
-s32 TocChapterList_load(TocChapterList *self, void *arg, void *obj, void *holder) {
+// Looks up the 'ntmc' file name of source and parses it into the list. Returns 0 when it is missing or not valid.
+s32 TocChapterList_load(TocChapterList *self, const char *name, ResourceAccessor *source, void *holder) {
     s32 result;
 
-    result = ((s32 (*)(void *, s32, void *))(((void **)(*(void **)obj))[3]))(obj, 0x6e746d63, arg);
+    result = (s32)source->find(0x6e746d63, name);
     if (result == 0) {
         return 0;
     }
@@ -178,8 +208,6 @@ s32 TocChapterList_parse(TocChapterList *self, void *result, s32 holder) {
     return 1;
 }
 
-extern u8 itemsPanelVtable[];
-
 // TocChapterList_allocItems(holder, count) (0x020b8e28, provisional name): allocates count items (at least one) from the heap
 // of holder, clears each one and returns the array, or NULL when the allocation fails
 TocChapter *TocChapterList_allocItems(void *holder, u32 count) {
@@ -226,26 +254,4 @@ s32 TocChapter_getFirstSubPage(TocChapter *self) {
         status = -1;
     }
     return status;
-}
-
-// ItemsPanel_init(self) (0x020b8f0c, provisional name): UIPanel_init, then the vtable itemsPanelVtable, the offsets
-// and flags of the slot (the two -1 halfwords at +0x2a and +0x2c, the byte at +0x3c set to 1). Returns self.
-extern "C" void *ItemsPanel_init(void *selfv);
-void *ItemsPanel_init(void *selfv) {
-    ItemsPanel *self = (ItemsPanel *)selfv;
-    UIPanel_init(self);
-    *(void **)self = itemsPanelVtable;
-    self->textSources = NULL;
-    self->itemCount = 0;
-    self->firstItem = 0;
-    self->rowCount = 0;
-    self->page = 0;
-    self->pageCount = 0;
-    self->selectedIndex = -1;
-    self->heldChild = -1;
-    self->rows = 0;
-    self->scrollY = 0;
-    self->scrollTargetY = 0;
-    self->enabled = 1;
-    return self;
 }

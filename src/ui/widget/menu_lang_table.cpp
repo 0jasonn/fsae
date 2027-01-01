@@ -2,14 +2,8 @@
 #include "engine/functions.h"
 #include "global.h"
 #include "types.h"
+#include "ui/widget/menu.h"
 #include "ui/widget/tile_file_header.h"
-
-// Object at menu + 0x40500: slot 2 finds a resource of a mounted archive by tag and name
-struct LangSource {
-    virtual void *Slot0(void);
-    virtual void *Slot1(void);
-    virtual void *FindChunk(u32 tag, void *name);
-};
 
 typedef struct LangBlock {
     s8 tag[4];
@@ -31,12 +25,12 @@ static inline u32 LangBlock_getTag(const s8 *tag) {
 
 // Menu_FindLangTable(out, name, source) (0x020bf09c): finds the 'mtl1' block of the 'NTLI' file of that name (version 2.0)
 // and returns its table; 0 when the file or the block is missing
-s32 Menu_FindLangTable(void *out, void *name, void *source) {
+s32 Menu_FindLangTable(void *out, const char *name, ResourceAccessor *source) {
     NTFileHeader *header;
     LangBlock *block;
     s32 i;
 
-    header = (NTFileHeader *)((LangSource *)source)->FindChunk(0x6e746c69, name);
+    header = (NTFileHeader *)source->findCommon(0x6e746c69, name);
     if (header == NULL) {
         return 0;
     }

@@ -4322,73 +4322,31 @@ src/ui/lobby.cpp:
     .text       start:0x020b11dc end:0x020b4e60
     .bss        start:0x02181860 end:0x02181964
 
-src/ui/widget/ntpg_layout.cpp:
+src/ui/widget/page.cpp:
     complete
     .text       start:0x020b4e60 end:0x020b5578
+    .data       start:0x02126a38 end:0x02126a60
 
-src/ui/widget/pane_a.cpp:
+src/ui/widget/pane.cpp:
     complete
-    .text       start:0x020b5578 end:0x020b5744
+    .text       start:0x020b5578 end:0x020b5850
+    .init       start:0x020df510 end:0x020df524
+    .ctor       start:0x020df58c end:0x020df590
+    .data       start:0x02126a60 end:0x02126a98
 
-src/ui/widget/pane_setoffset_tree.cpp:
+src/ui/widget/picture.cpp:
     complete
-    .text       start:0x020b5744 end:0x020b57c8
+    .text       start:0x020b5850 end:0x020b5950
+    .init       start:0x020df524 end:0x020df53c
+    .ctor       start:0x020df590 end:0x020df594
+    .data       start:0x02126a98 end:0x02126ad4
 
-src/ui/widget/pane_setoffset.cpp:
+src/ui/widget/window.cpp:
     complete
-    .text       start:0x020b57c8 end:0x020b57f4
-
-src/ui/widget/pane_visit.cpp:
-    complete
-    .text       start:0x020b57f4 end:0x020b5840
-
-src/ui/widget/pane_b.cpp:
-    complete
-    .text       start:0x020b5840 end:0x020b589c
-
-src/ui/widget/picture_visit.cpp:
-    complete
-    .text       start:0x020b589c end:0x020b5944
-
-src/ui/widget/pane_c.cpp:
-    complete
-    .text       start:0x020b5944 end:0x020b5950
-
-src/ui/widget/pane_e.cpp:
-    complete
-    .text       start:0x020b5950 end:0x020b5a34
-
-src/ui/widget/pane_calc.cpp:
-    complete
-    .text       start:0x020b5a34 end:0x020b5ba4
-
-src/ui/widget/pane_d.cpp:
-    complete
-    .text       start:0x020b5ba4 end:0x020b5ba8
-
-src/ui/widget/window_init.cpp:
-    complete
-    .text       start:0x020b5ba8 end:0x020b5c58
-
-src/ui/widget/pane_f.cpp:
-    complete
-    .text       start:0x020b5c58 end:0x020b5d48
-
-src/ui/widget/window_visit.cpp:
-    complete
-    .text       start:0x020b5d48 end:0x020b5ec4
-
-src/ui/widget/window_frames.cpp:
-    complete
-    .text       start:0x020b5ec4 end:0x020b6430
-
-src/ui/widget/rectangle_query.cpp:
-    complete
-    .text       start:0x020b6430 end:0x020b64f0
-
-src/ui/widget/window_info.cpp:
-    complete
-    .text       start:0x020b64f0 end:0x020b64fc
+    .text       start:0x020b5950 end:0x020b64fc
+    .init       start:0x020df53c end:0x020df554
+    .ctor       start:0x020df594 end:0x020df598
+    .data       start:0x02126ad4 end:0x02126b1c
 
 src/engine/bmp_canvas.cpp:
     complete
@@ -4407,29 +4365,12 @@ src/knife/message/tcl_text.cpp:
     complete
     .text       start:0x020b69f4 end:0x020b6bf8
 
-src/ui/widget/text_box_pane.cpp:
+src/ui/widget/text_box.cpp:
     complete
-    .text       start:0x020b6bf8 end:0x020b6cc4
-
-src/game/item_row.cpp:
-    complete
-    .text       start:0x020b6cc4 end:0x020b6d74
-
-src/knife/message/tcl_block_draw.cpp:
-    complete
-    .text       start:0x020b6d74 end:0x020b6f4c
-
-src/engine/bmp_canvas_setup.cpp:
-    complete
-    .text       start:0x020b6f4c end:0x020b6fb8
-
-src/ui/widget/text_box_align.cpp:
-    complete
-    .text       start:0x020b6fb8 end:0x020b7074
-
-src/ui/widget/window_subinfo.cpp:
-    complete
-    .text       start:0x020b7074 end:0x020b7080
+    .text       start:0x020b6bf8 end:0x020b7080
+    .init       start:0x020df554 end:0x020df56c
+    .ctor       start:0x020df598 end:0x020df59c
+    .data       start:0x02126b1c end:0x02126b58
 
 src/engine/work21_clear.cpp:
     complete
@@ -4437,15 +4378,17 @@ src/engine/work21_clear.cpp:
 
 src/engine/level_table.cpp:
     complete
-    .text       start:0x020b70c0 end:0x020b70fc
+    .text       start:0x020b70c0 end:0x020b70e4
 
-src/engine/packed_set.cpp:
+src/engine/resource_accessor.cpp:
     complete
-    .text       start:0x020b70fc end:0x020b7154
+    .text       start:0x020b70e4 end:0x020b7154
+    .data       start:0x02126b58 end:0x02126ba0
 
 src/engine/arc_resource_accessor.cpp:
     complete
     .text       start:0x020b7154 end:0x020b7378
+    .data       start:0x02126ba0 end:0x02126c08
 
 src/ui/widget/tile_file_header.cpp:
     complete
@@ -4461,11 +4404,8 @@ src/ui/widget/tile_clip.cpp:
 
 src/ui/widget/texel_picker.cpp:
     complete
-    .text       start:0x020b7508 end:0x020b76bc
-
-src/ui/widget/pane_scale.cpp:
-    complete
-    .text       start:0x020b76bc end:0x020b771c
+    .text       start:0x020b7508 end:0x020b771c
+    .data       start:0x02126c08 end:0x02126ce0
 
 src/ui/widget/tilebuf_blit.cpp:
     complete
@@ -4481,23 +4421,42 @@ src/engine/blzload.cpp:
 
 src/ui/widget/ui_element.cpp:
     complete
-    .text       start:0x020b7c50 end:0x020b826c
+    .text       start:0x020b7c50 end:0x020b7f28
+    .data       start:0x02126ce0 end:0x02126d1c
+
+src/ui/widget/ui_static.cpp:
+    complete
+    .text       start:0x020b7f28 end:0x020b8020
+    .data       start:0x02126d1c end:0x02126d5c
+
+src/ui/widget/ui_panel.cpp:
+    complete
+    .text       start:0x020b8020 end:0x020b826c
+    .data       start:0x02126d5c end:0x02126d98
 
 src/ui/widget/obj_button.cpp:
     complete
-    .text       start:0x020b826c end:0x020b8784
+    .text       start:0x020b826c end:0x020b8398
+    .data       start:0x02126d98 end:0x02126dd8
+
+src/ui/widget/scroll_button.cpp:
+    complete
+    .text       start:0x020b8398 end:0x020b8784
+    .rodata     start:0x020deee0 end:0x020deee8
+    .data       start:0x02126dd8 end:0x02126e1c
 
 src/ui/widget/scroll_indicator.cpp:
     complete
-    .text       start:0x020b8784 end:0x020b8a5c
+    .text       start:0x020b8784 end:0x020b89e4
+    .data       start:0x02126e1c end:0x02126e64
 
 src/ui/widget/toc_chapter.cpp:
     complete
-    .text       start:0x020b8a5c end:0x020b8f68
+    .text       start:0x020b89e4 end:0x020b8f0c
 
 src/ui/widget/items_panel.cpp:
     complete
-    .text       start:0x020b8f68 end:0x020b9fac
+    .text       start:0x020b8f0c end:0x020b9fac
 
 src/ui/widget/manual_toc_panel_init.cpp:
     complete
@@ -4511,25 +4470,15 @@ src/ui/widget/manual_toc_panel.cpp:
     complete
     .text       start:0x020ba80c end:0x020bba00
 
-src/ui/widget/rect_slot2.cpp:
+src/ui/widget/manual_button.cpp:
     complete
-    .text       start:0x020bba00 end:0x020bba38
+    .text       start:0x020bba00 end:0x020bbb78
+    .data       start:0x02126f08 end:0x02126f4c
 
-src/ui/widget/rect_geom_copy.cpp:
+src/ui/widget/page_header_panel.cpp:
     complete
-    .text       start:0x020bba38 end:0x020bba88
-
-src/ui/widget/rect_table_update.cpp:
-    complete
-    .text       start:0x020bba88 end:0x020bbb70
-
-src/ui/widget/rect_slot3.cpp:
-    complete
-    .text       start:0x020bbb70 end:0x020bbbfc
-
-src/ui/widget/ctrl_row_label.cpp:
-    complete
-    .text       start:0x020bbbfc end:0x020bbdd8
+    .text       start:0x020bbb78 end:0x020bbdd8
+    .data       start:0x02126f4c end:0x02126f9c
 
 src/ui/widget/tcl_canvas_init.cpp:
     complete
@@ -4546,10 +4495,12 @@ src/ui/widget/res_player_pool_init.cpp:
 src/ui/widget/ctrl_loadbg.cpp:
     complete
     .text       start:0x020bbfd0 end:0x020bc0e4
+    .data       start:0x02126f9c end:0x02127050
 
 src/ui/widget/ctrl_init.cpp:
     complete
     .text       start:0x020bc0e4 end:0x020bc1fc
+    .data       start:0x02127050 end:0x02127110
 
 src/ui/widget/ctrl_leaf.cpp:
     complete
@@ -4582,6 +4533,8 @@ src/engine/gx_misc.cpp:
 src/ui/widget/manual_viewer.cpp:
     complete
     .text       start:0x020bc43c end:0x020be2f8
+    .rodata     start:0x020deff8 end:0x020df014
+    .data       start:0x02127110 end:0x02127194
 
 src/ui/widget/menu_list.cpp:
     complete
@@ -4792,10 +4745,6 @@ src/engine/bg_palette.cpp:
     .text       start:0x020c4574 end:0x020c4774
     .rodata     start:0x020df07c end:0x020df08c
 
-src/engine/char_canvas_tables.cpp:
-    complete
-    .rodata     start:0x020df120 end:0x020df1a4
-
 src/engine/bg_char.cpp:
     complete
     .text       start:0x020c4774 end:0x020c491c
@@ -4811,6 +4760,11 @@ src/engine/bg_clip.cpp:
 src/knife/message/g2d_font.cpp:
     complete
     .text       start:0x020c4dc8 end:0x020c5180
+    .rodata     start:0x020df104 end:0x020df114
+
+src/engine/char_canvas_tables.cpp:
+    complete
+    .rodata     start:0x020df120 end:0x020df1a4
 
 src/knife/message/char_canvas.cpp:
     complete
@@ -4947,10 +4901,6 @@ src/ui/file_ctrl_static_init.cpp:
 src/knife/message/init_staffroll.cpp:
     complete
     .init       start:0x020df470 end:0x020df510
-
-src/ui/widget/init_pane_classes.cpp:
-    complete
-    .init       start:0x020df510 end:0x020df56c
 
 src/engine/sound/decibel_square_table.cpp:
     complete

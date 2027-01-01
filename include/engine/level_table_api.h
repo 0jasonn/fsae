@@ -6,9 +6,7 @@
 #include "engine/entity.h"
 
 extern "C" {
-void *ResourceAccessor_deletingDtor(void *self);
 void *DrawInfo_getFont(void *self, u32 fontSize);
-void ResourceAccessor_dtor(void *self);
 }
 
 #endif

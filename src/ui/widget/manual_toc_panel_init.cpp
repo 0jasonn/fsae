@@ -21,8 +21,6 @@ CtrlItemEntry ManualTocPanel_getChapterRow(void *list, s16 index) {
     return entry;
 }
 
-extern u8 manualTocPanelVtable[];   // vtable of the object
-
 static inline void ResetItemSlots(CtrlPos16 *slot, CtrlPos16 *end, u8 *flags, s32 value) {
     do {
         slot->y = value;
@@ -33,38 +31,17 @@ static inline void ResetItemSlots(CtrlPos16 *slot, CtrlPos16 *end, u8 *flags, s3
     flags[2] = value;
 }
 
-// ManualTocPanel_init(self) (0x020ba004): constructor. Sets the vtable, initialises the base and the two sub-objects, and
-// clears the work fields. Returns self
-#pragma opt_dead_assignments off
-void *ManualTocPanel_init(void *selfv) {
-    ManualTocPanel *self = (ManualTocPanel *)selfv;
+// The constructor (0x020ba004)
+ManualTocPanel::ManualTocPanel()
+    : itemList(NULL), objPool(NULL), soundPool(NULL), sliderList(NULL), cursor(NULL), showListButton(NULL),
+      showSubListButton(NULL), scrollButtons(NULL), pressedButton(-1), sideTargetX(0x89), mode(2), offsetTarget(-0x30) {
     s32 i;
-    s32 none;
 
-    UIElement_init(self);
-    *(void **)self = manualTocPanelVtable;
-    self->itemList = 0;
-    self->objPool = 0;
-    self->soundPool = 0;
-    UIPanel_initCopy(&self->openPanel);
-    UIPanel_initCopy(&self->closedPanel);
-    none = -1;
-    self->sideTargetX = 0x89;
-    self->mode = 2;
-    self->offsetTarget = -0x30;
-    self->sliderList = 0;
-    self->cursor = 0;
-    self->showListButton = 0;
-    self->showSubListButton = 0;
-    self->scrollButtons = 0;
-    self->pressedButton = none;
-    ResetItemSlots(self->bgOffset, self->bgOffset + 3, &self->isGuideShown, 0);
+    ResetItemSlots(bgOffset, bgOffset + 3, &isGuideShown, 0);
     for (i = 0; i < 2; i++) {
-        (&self->chapters)[i] = 0;
+        (&chapters)[i] = NULL;
     }
     for (i = 0; i < 9; i++) {
-        (&self->guideButton)[i] = 0;
+        (&guideButton)[i] = NULL;
     }
-    return self;
 }
-#pragma opt_dead_assignments reset

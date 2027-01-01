@@ -4,7 +4,7 @@
 
 // NarcArchive_Mount (0x020c29c8): registers a NARC file in memory as a file system archive under name. The three
 // sections are found by their magic ('BTAF', 'BTNF', 'GMIF'); the archive tables are loaded from them.
-s32 NarcArchive_Mount(NarcArchive *archive, const u8 *name, u8 *narc) {
+s32 NarcArchive_Mount(NarcArchive *archive, const char *name, u8 *narc) {
     NarcSection *fat = NULL;
     NarcSection *fnt = NULL;
     NarcSection *image = NULL;
@@ -37,7 +37,7 @@ s32 NarcArchive_Mount(NarcArchive *archive, const u8 *name, u8 *narc) {
     archive->narc = narc;
     archive->fat = (u8 *)fat;
     archive->image = (u8 *)image;
-    if (FS_RegisterArchiveName(&archive->arc, (const char *)name, Str_Length(name)) == 0) {
+    if (FS_RegisterArchiveName(&archive->arc, name, Str_Length((const u8 *)name)) == 0) {
         return 0;
     }
     zero = 0;

@@ -67,12 +67,12 @@ void Menu_UpdateView(MenuWork *menu, s32 flag) {
     value = flag ? 0xae : 0x142;
     pos[0] = view->offsetX;
     pos[1] = value / 2 + 0x12;
-    view->setOffset((const CtrlPos16 *)pos);
+    view->setOffset((CtrlPos16 *)pos);
     ScrollIndicator_setHeight(menu->subScrollArrows, value);
 }
 
 // Reads the rectangle (x, y, width, height) of the screen area into rect.
-void Menu_GetRect(s16 *rect, const NTPGLayout *layout) {
+void Menu_GetRect(s16 *rect, const Page *layout) {
     s16 tmp[4];
 
     Page_getBounds(tmp, layout);
@@ -112,7 +112,7 @@ void Menu_SetWord(s32 *dst, s32 value) {
 }
 
 // Sets the active flag and, when it is set, resets the scroll state of the list.
-void Menu_SetActive(MenuList *list, NTPGLayout *layout) {
+void Menu_SetActive(MenuList *list, Page *layout) {
     list->layout = layout;
     if (layout != NULL) {
         Menu_ResetScroll(list);

@@ -3,12 +3,17 @@
 
 // The element classes of the manual viewer's widget library. The class names, the namespaces and the inheritance are the
 // ones in the ROM's type information (0x02126ce0 to 0x02126f90, for example N4ntmv3m2d9UIElementE); the member names are
-// ours. The virtual functions are declared only, never defined under these names, so no vtable is emitted: the
-// implementations are the extern "C" functions named in the comments, and the constructors store the vtables by hand.
+// ours. Only the constructors and the virtual functions are members, the other functions are plain ones with the name
+// of the class in front.
+//
+// The release functions of ManualTocPanel and ItemsPanel are still the extern "C" functions ManualTocPanel_release and
+// ItemsPanel_release: their vtables lie between tables of ManualTocPanel_setup, which is not decompiled yet.
 
 #include "global.h"
 #include "types.h"
+#include "engine/heap_vcall.h"
 #include "ui/widget/rect_item.h"
+#include "ui/widget/tilebuf.h"
 
 // A pair of s16 passed by pointer (offset, size or position)
 typedef struct CtrlPos16 {
@@ -33,17 +38,26 @@ typedef struct TocChapterList {
 namespace ntmv {
 namespace m2d {
 
-// Base class: a rectangle around a centre point. Vtable 0x02126d08.
+// Base class: a rectangle around a centre point
 class UIElement {
 public:
+    UIElement();
+    UIElement(Point pos, Point size);
     virtual void release(void *holder);
-    virtual void update(void *owner, const CtrlPos16 *parentPos);
-    virtual void setOffset(const CtrlPos16 *offset);
-    virtual void setSize(const CtrlPos16 *size);
+    virtual void update(void *owner, CtrlPos16 *parentPos);
+    virtual void setOffset(CtrlPos16 *offset);
+    virtual void setSize(CtrlPos16 *size);
     virtual void setEnabled(s32 enabled);
 
     // The offset as one value (x and y)
     const CtrlPos16 &getOffset() const { return *(const CtrlPos16 *)&offsetX; }
+    // Sets the centre on the screen from the one of the parent
+    void place(CtrlPos16 &parent) {
+        s16 x = parent.x + offsetX;
+        s16 y = parent.y + offsetY;
+        screenX = x;
+        screenY = y;
+    }
 
     /* 04 */ s16 offsetX; // centre, relative to the parent
     /* 06 */ s16 offsetY;
@@ -57,55 +71,74 @@ public:
     };
 }; // 0x14 bytes
 
-// An element drawn with one cell animation. Vtable 0x02126d48.
+// An element drawn with one cell animation.
 class UIStatic : public UIElement {
 public:
-    /* 14 */ s32 cellSlot; // slot in the ResPlayerPool, -1 for none
-}; // 0x18 bytes
+    UIStatic();
+    virtual void update(void *owner, CtrlPos16 *parentPos);
 
-// An element with children. Vtable 0x02126d84.
+    /* 14 */ s32 cellSlot; // slot in the ResPlayerPool, -1 for none
+    /* 18 */ u32 unk_18;
+}; // 0x1c bytes
+
+// An element with children.
 class UIPanel : public UIElement {
 public:
+    UIPanel();
+    virtual void release(void *holder);
+    virtual void update(void *owner, CtrlPos16 *parentPos);
+
     /* 14 */ UIElement **children;
     /* 18 */ u16 childCount;
 }; // 0x1c bytes
 
-// A button: the cell animation shows its state (0 normal, 1 pressed, 2 disabled, 3 selected). Vtable 0x02126dc4.
+// A button: the cell animation shows its state (0 normal, 1 pressed, 2 disabled, 3 selected).
 class ObjButton : public UIElement {
 public:
+    ObjButton();
+    virtual void update(void *owner, CtrlPos16 *parentPos);
+
     /* 14 */ s32 cellSlot;
     /* 18 */ u16 pressTimer; // frames that the pressed look stays after a key press, counted down each frame
 }; // 0x1c bytes
 
-// The two buttons that scroll the page (child 0 down, child 1 up). Vtable 0x02126e08.
+// The two buttons that scroll the page (child 0 down, child 1 up).
 class ScrollButton : public UIPanel {
 public:
+    ScrollButton();
+
     /* 1a */ s16 pressedIndex; // -1 for none
     /* 1c */ s16 contentHeight;
     /* 1e */ s16 viewHeight;
     /* 20 */ s16 scrollY;
 }; // 0x24 bytes
 
-// The two arrows beside a scrolled page. Vtable 0x02126e30.
+// The two arrows beside a scrolled page.
 class ScrollIndicator : public UIPanel {
 public:
+    ScrollIndicator();
+
     /* 1a */ s16 contentHeight;
     /* 1c */ s16 viewHeight;
     /* 1e */ s16 scrollY;
     /* 20 */ s16 unk_20[2];
 }; // 0x24 bytes
 
-// The heading of the manual. Vtable 0x02126f60.
+// The heading of the manual.
 class PageHeaderPanel : public UIStatic {
 public:
-    /* 18 */ u8 unk_18[4];
+    PageHeaderPanel();
+
     /* 1c */ void *textSources;
     /* 20 */ const u16 *text;
 }; // 0x24 bytes
 
-// A button of the table of contents: a row of a list, or a button beside it. Vtable 0x02126f38.
+// A button of the table of contents: a row of a list, or a button beside it.
 class ManualButton : public ObjButton {
 public:
+    ManualButton();
+    virtual void update(void *owner, CtrlPos16 *parentPos);
+
     /* 1c */ s32 unk_1c;
     /* 20 */ s32 altCellSlot;    // drawn in place of cellSlot while useAltCell is set
     /* 24 */ s32 numberCellSlot; // second cell drawn at the same place, -1 for none
@@ -117,9 +150,12 @@ namespace detail {
 
 // A list of rows that scrolls by whole pages. Children 0 and 1 are the page arrows, 2 and 3 the strips behind them (always
 // disabled: they only catch the pen) and the rows follow from 4. There is one row more than visible, the rows are used as a
-// ring. Vtable 0x02126ec0.
+// ring.
 class ItemsPanel : public UIPanel {
 public:
+    ItemsPanel();
+    virtual void release(void *holder); // ItemsPanel_release
+
     // Number of row buttons (the visible rows and one more for scrolling)
     u16 getRowTotal() const { return rowCount + 1; }
 
@@ -141,9 +177,12 @@ public:
 } // namespace detail
 
 // The table of contents of the manual: the list of chapters, the list of the pages of the selected chapter, and the buttons.
-// Vtable 0x02126e88.
 class ManualTocPanel : public UIElement {
 public:
+    ManualTocPanel();
+    virtual void release(void *holder); // ManualTocPanel_release
+    virtual void update(void *owner, CtrlPos16 *parentPos); // ManualTocPanel_update
+
     /* 14 */ TocChapterList *itemList;
     /* 18 */ void *objPool;             // ResPlayerPool the elements are drawn from
     /* 1c */ void *soundPool;
@@ -188,23 +227,68 @@ using ntmv::m2d::UIPanel;
 using ntmv::m2d::UIStatic;
 using ntmv::m2d::detail::ItemsPanel;
 
-// Functions of the elements that are called from other files (the member functions of the ROM's classes). Those that are
-// also called for derived elements take void *: mwcc adds a null check to the conversion to the base class.
+// Placement new: constructs in the given storage.
+inline void *operator new(size_t, void *storage) throw() {
+    return storage;
+}
+
+// Functions of the elements that are called from other files. Those that are also called for derived elements take
+// void *: mwcc adds a null check to the conversion to the base class. The X_create functions allocate the element from
+// the heap in the first word of holder and return NULL when that fails.
 extern "C" {
-void *ObjButton_init(void *self);
-void ObjButton_setup(void *self, s16 *pos, s16 *size, s32 value);
-void *UIStatic_init(void *self);
+BOOL UIElement_updateIsOnScreen(UIElement *self, const s16 *pos);
+BOOL UIElement_hitTest(void *self, s16 *pos);
+void UIElement_updatePressed(void *self, s16 *pos);
+void *UIElement_createWithRect(void *holder, Point *position, Point *size);
+
 void UIStatic_setup(void *self, s16 *pos, s16 *size, s32 value);
-void *UIPanel_init(void *self);
+void UIStatic_seek(void *self, void *ctx, s32 arg);
+void UIStatic_advance(UIStatic *self, void *arg);
+void *UIStatic_create(void *holder);
+
 void UIPanel_setChildren(void *self, void *holder, void **src, s32 count, s16 *pos, s16 *size);
+void **UIPanel_allocChildren(void *holder, s32 count);
+void UIPanel_freeChildren(void *holder, void *block);
+void UIPanel_deleteChild(void *holder, void *obj);
+void *UIPanel_create(void *holder);
+
+void ObjButton_setup(void *self, s16 *pos, s16 *size, s32 value);
+void ObjButton_countDown(void *self);
+void *ObjButton_create(void *holder);
+
+void ScrollButton_setup(ScrollButton *self, void *holder, void *owner, s16 *pos, s16 value);
+s32 ScrollButton_findHit(void **items, s32 count, s16 *pos);
+void ScrollButton_setPressed(ScrollButton *self, u8 first, u8 second);
 void ScrollButton_setScroll(ScrollButton *self, s32 value);
 void ScrollButton_countDown(ScrollButton *self);
+void *ScrollButton_create(void *holder);
+
+void ScrollIndicator_setup(ScrollIndicator *self, void *holder, void *owner, s16 *pos, s16 value, s16 offset,
+                           const u16 *widths);
+void ScrollIndicator_setHeight(void *self, s32 value);
 void ScrollIndicator_setScroll(ScrollIndicator *self, s16 value);
 void ScrollIndicator_updateArrows(ScrollIndicator *self, void *arg);
+void *ScrollIndicator_create(void *holder);
+void ScrollIndicator_delete(void *holder, void *block);
+
+void ManualButton_setup(void *self, s16 *pos, s16 *size, s32 value, s32 a20, s32 a24);
+void ManualButton_setUseAltCell(void *self, s32 flag);
+void *ManualButton_create(void *holder);
+
+void PageHeaderPanel_setup(PageHeaderPanel *self, void *owner, s32 value);
+void *PageHeaderPanel_create(void *holder);
+
+void *ItemsPanel_create(void *holder);
+u16 *ItemsPanel_allocRowItems(void *holder, s32 count);
+u32 *ItemsPanel_allocRows(void *holder, s32 count);
+void ItemsPanel_freeRows(void *holder, void *block);
+void ItemsPanel_freeRowItems(void *holder, void *block);
 void ItemsPanel_showArrows(ItemsPanel *self);
 void ItemsPanel_setPage(ItemsPanel *self, s16 position);
 s32 ItemsPanel_scrollToPage(ItemsPanel *self, s16 position);
 void ItemsPanel_markSelectedRow(ItemsPanel *self, s32 selected);
+void *ManualTocPanel_create(void *holder);
+s32 ManualTocPanel_findHitButton(void **items, s32 count, s16 *pos);
 void ManualTocPanel_setGuideShown(ManualTocPanel *self, u8 flag);
 s32 ManualTocPanel_tryToggleGuide(ManualTocPanel *self, u8 *out);
 u8 ManualTocPanel_toggleGuide(ManualTocPanel *self);

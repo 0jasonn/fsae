@@ -9,7 +9,6 @@
 #include "ui/oam_entry.h"
 #include "knife/message/rtinfo.h"
 #include "knife/message/selectiondialog.h"
-#include "ui/widget/ntpg_layout.h"
 
 // Four 32-bit entries in rodata (also copied to the stack by the functions that index them)
 typedef struct U32Table4 {
@@ -87,7 +86,6 @@ extern u8 pauseDialogBuffer[];   // pauseDialogBuffer, screen block of the selec
 #include "engine/blend_request.h" // update_change_stage sets blendRequest.resetValue to -1
 #include "game/keyread.h"
 #include "knife/subtask/subtask_work.h"
-extern u8 pageVtable[];   // vtable of the lobby message object (Page_init)
 
 extern const UIPos2 lobbyStatusMarkerPos; // start position of the status marker (subtask_draw_status)
 extern const UIPos2 lobbyLinkIconPos; // start position of the link object (x, y in pixels)
@@ -106,15 +104,10 @@ void OpeningTaskPrepareFinalize(void);
 // Received parameter of a player (nibble of the 0x474 word of the wireless block)
 extern "C" s32 getReciveParam(s32 index);
 extern "C" {
-void Page_freeBlock(void *heap, void *block);
 // Latches the received lobby bits (playerIndex is not used)
 void lobby_latchRecvBits(s32 playerIndex, u8 *out);
-void Page_release(void *obj, void *heap);
-void Page_releasePane(void *holder, void *obj);
 s32 lobby_selection_dialogUpdate(void);
 void lobby_setRecvParam(s32 index, s32 flag, s32 value);
-void Page_setPaneOffsets(NTPGLayout *self, void *arg);
-void Page_draw(NTPGLayout *self, void *arg);
 s32 lobby_updateNone(void);
 void subTask_lobby_init(void); // 0x020b1378
 void subTask_lobby_end(void);

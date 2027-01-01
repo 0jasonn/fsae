@@ -2,6 +2,7 @@
 #include "global.h"
 #include "knife/message/text_box_api.h"
 #include "knife/message/tcl_layout.h"
+#include "knife/message/text_stream_api.h"
 
 // NITRO-System 2D font (0x020c4dc8 to 0x020c5180): character code to glyph index and width lookups, choice of the
 // character reader, and the measuring of lines and text blocks. Most names are provisional.
@@ -54,19 +55,27 @@ u32 Font_GetGlyphIndex(NNSG2dFontCodeMap *entry, u32 value) {
     return result;
 }
 
-extern "C" void TextStream_ReadU16(void);
-extern "C" u32 textBox_charReaderTable[];
+// Reads the next character of a text and advances the cursor
+typedef u16 (*ReadCharFunc)(const u16 **cursor);
 
-// NNS_G2dFontInitAuto (provisional name): TextBox_Init-style call on the record, then the handler at textBox_charReaderTable indexed by the kind byte at +7 of the info record at +0.
+// The character readers by encoding (NNSG2dFontResource.encoding)
+static const ReadCharFunc charReaderTable[4] = {
+    (ReadCharFunc)TextStream_ReadUtf8,
+    (ReadCharFunc)TextStream_ReadU16,
+    (ReadCharFunc)TextStream_ReadSjis,
+    (ReadCharFunc)TextStream_ReadU8,
+};
+
+// Sets up the font from its file, with the character reader for the encoding of the font.
 void NNS_G2dFontInitAuto(NNSG2dFont *self, void *file) {
     NftrFont_Init(file, self);
-    self->readChar = (u16 (*)(const u16 **))textBox_charReaderTable[self->data->encoding];
+    self->readChar = charReaderTable[self->data->encoding];
 }
 
-// NNS_G2dFontInitUTF16 (provisional name): the same record call, then the default handler TextStream_ReadU16 at +4.
+// Sets up the font from its file for UTF-16 texts.
 void NNS_G2dFontInitUTF16(NNSG2dFont *self, void *file) {
     NftrFont_Init(file, self);
-    self->readChar = (u16 (*)(const u16 **))TextStream_ReadU16;
+    self->readChar = (ReadCharFunc)TextStream_ReadU16;
 }
 
 // NNS_G2dFontFindGlyphIndex (provisional name): walks the list at +0x10 of the head record for the entry whose inclusive halfword range

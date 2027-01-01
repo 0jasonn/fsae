@@ -5,34 +5,27 @@
 #include "ui/widget/ui_element.h"
 #include "ui/widget/ctrl_select.h"
 #include "ui/widget/tilebuf.h"
-#include "ui/widget/rect_list.h"
 #include "ui/widget/menu.h"
 #include "ui/widget/ctrl_touch.h"
 #include "ui/widget/ctrl_flags.h"
 #include "ui/widget/slider.h"
-#include "ui/widget/rect_slot3_api.h"
 #include "ui/widget/slider_ctrl_api.h"
 #include "ui/widget/slider_index_api.h"
 #include "ui/widget/ctrl_scroll.h"
 #include "ui/widget/menu_scroll.h"
 #include "ui/widget/ctrl_items.h"
 #include "ui/widget/ctrl_draw.h"
-#include "ui/widget/rect_slot_api.h"
 #include "ui/widget/menu_pool.h"
-#include "ui/widget/rect_links.h"
 
 // ManualTocPanel of the manual viewer's widget library (ui/widget/ui_element.h): the table of contents, with the list
 // of chapters, the list of the pages of the selected chapter and the buttons beside them.
 
-extern "C" void UIElement_release(void *self, s32 arg);
-
-// ManualTocPanel_release(self, arg) (0x020ba80c, provisional name): calls the first virtual of subobject A (+0x3c) and
-// of subobject B (+0x20) with arg, then UIElement_release(self, arg)
+// Releases the two button panels and the element itself (0x020ba80c): slot 0 of the vtable of ManualTocPanel
 void ManualTocPanel_release(void *selfv, s32 arg) {
     ManualTocPanel *self = (ManualTocPanel *)selfv;
     ((UIElement *)&self->closedPanel)->release((void *)arg);
     ((UIElement *)&self->openPanel)->release((void *)arg);
-    UIElement_release(self, arg);
+    self->UIElement::release((void *)arg);
 }
 
 // Unless hidden, places the panel at pos plus its own offset, updates its two button panels there and sets the
@@ -48,11 +41,11 @@ void ManualTocPanel_update(ManualTocPanel *self, s32 arg, const s16 *pos) {
     Point p1;
     p1.x = self->screenX;
     p1.y = self->screenY;
-    ((UIElement *)&self->openPanel)->update((void *)arg, (const CtrlPos16 *)&p1);
+    ((UIElement *)&self->openPanel)->update((void *)arg, (CtrlPos16 *)&p1);
     Point p2;
     p2.x = self->screenX;
     p2.y = self->screenY;
-    ((UIElement *)&self->closedPanel)->update((void *)arg, (const CtrlPos16 *)&p2);
+    ((UIElement *)&self->closedPanel)->update((void *)arg, (CtrlPos16 *)&p2);
     s16 y = self->openPanel.screenY - self->screenY;
     self->bgOffset[0].y = y;
     self->bgOffset[2].y = y;
@@ -773,7 +766,7 @@ void ManualTocPanel_moveCursor(void *selfv, s32 flag) {
             if (item->count != 0) {
                 pos[0] = self->cursor->offsetX;
                 pos[1] = (s16)((rel + 1) * 0x17);
-                self->cursor->setOffset((const CtrlPos16 *)pos);
+                self->cursor->setOffset((CtrlPos16 *)pos);
                 UIStatic_seek(self->cursor, self->objPool, sel);
                 self->hasSubPages = 1;
                 if (flag == 0) {

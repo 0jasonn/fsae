@@ -1,65 +1,63 @@
-// Page: a screen layout built from an 'NTPG' file (construction and release, building the pane tree, the resource
-// pointer array, drawing, bounds) and the pane factories that the build step calls by block tag.
+// ntmv::m2d::Page: a screen layout built from an 'NTPG' file (construction and release, building the pane tree, the
+// resource pointer array, drawing, bounds) and the pane factories that the build step calls by block tag.
 
 #include "engine/functions.h"
 #include "global.h"
 #include "types.h"
-#include "ui/lobby.h"
 #include "engine/heap_vcall.h"
-#include "ui/widget/ntpg_layout.h"
+#include "ui/widget/page.h"
 #include "ui/widget/pane.h"
-#include "ui/widget/layout_tag.h"
 #include "ui/widget/tile_file_header.h"
-#include "ui/lobby_ptrarray_api.h"
 #include "ui/widget/tile_row_api.h"
 #include "ui/widget/tilebuf.h"
 #include "ui/widget/menu.h"
 
-// Page_init(self) (0x020b4e60, provisional name): sets the vtable of the page and clears its fields
-extern "C" void Page_init(void *self);
-void Page_init(void *self) {
-    NTPGLayout *page;
+// The context of the pane constructors (PaneCtx), passed by value to the factories
+typedef struct LayoutQuad {
+    u32 word[4];
+} LayoutQuad;
 
-    page = (NTPGLayout *)self;
-    page->vtable = pageVtable;
-    page->root = NULL;
-    page->width = 0;
-    page->height = 0;
-    page->resourceCount = 0;
-    page->resources = NULL;
-    page->minHeight = 0;
+extern "C" {
+Pane *Pane_createByTag(void *holder, void *spec, LayoutQuad q);
+Pane *Picture_createByTag(void *holder, void *spec, LayoutQuad q);
+Pane *TextBox_createByTag(void *holder, void *spec, LayoutQuad q);
+Pane *Window_createByTag(void *holder, u32 heap, void *spec, LayoutQuad q);
+Pane *Layout_createByTag(void *unused, void *holder, s32 tag, void *spec, const LayoutQuad *q);
 }
 
-// Page_release(obj, heap) (0x020b4e8c, provisional name): releases the pane tree and the resources of a page
-void Page_release(void *obj, void *heap) {
-    NTPGLayout *page = (NTPGLayout *)obj;
-    Page_releasePane(heap, page->root);
-    Page_freeBlock(heap, page->resources);
+// Constructor (0x020b4e60)
+Page *Page_init(Page *self) {
+    *(void **)self = &_ZTVN4ntmv3m2d4PageE[2];
+    self->root = NULL;
+    self->width = 0;
+    self->height = 0;
+    self->resourceCount = 0;
+    self->resources = NULL;
+    self->minHeight = 0;
+    return self;
 }
 
-// Page_freeBlock(heap, block) (0x020b4eb4, provisional name): frees the block when it is not NULL
-void Page_freeBlock(void *heap, void *block) {
+// Releases the pane tree and the resources (0x020b4e8c).
+void Page::release(void *holder) {
+    Page_releasePane(holder, root);
+    Page_freeBlock(holder, resources);
+}
+
+// Frees the block when it is not NULL (0x020b4eb4).
+void Page_freeBlock(void *holder, void *block) {
     if (block == NULL) {
         return;
     }
-    NNS_FndFreeToAllocator(*(void **)heap, block);
+    NNS_FndFreeToAllocator(*(void **)holder, block);
 }
 
-namespace {
-class LobbyReleasable {
-public:
-    virtual void slot0(void) = 0;
-    virtual void release(void *holder) = 0;
-};
-}
-
-// Release the object through its second vtable slot, then free its storage.
-void Page_releasePane(void *holder, void *obj) {
-    if (obj == NULL) {
+// Releases the children of the pane, then frees it.
+void Page_releasePane(void *holder, Pane *pane) {
+    if (pane == NULL) {
         return;
     }
-    ((LobbyReleasable *)obj)->release(holder);
-    NNS_FndFreeToAllocator(*(void **)holder, obj);
+    pane->release(holder);
+    NNS_FndFreeToAllocator(*(void **)holder, pane);
 }
 
 // The chunk of the list of resources of a layout ('txl1'); the names are indices into the name block
@@ -105,7 +103,7 @@ static inline int NTPG_checkVersion(u8 major, u8 minor) {
 }
 
 // Layout_build (0x020b4f00, provisional name): builds the pane tree of a layout from the blocks of its 'NTPG' file
-BOOL Layout_build(NTPGLayout *self, void *holder, NTFileHeader *resource, ResourceAccessor *source) {
+BOOL Layout_build(Page *self, void *holder, NTFileHeader *resource, ResourceAccessor *source) {
     s32 i;
     Pane *parent;
     const NTPGChunk *chunk;
@@ -158,7 +156,7 @@ BOOL Layout_build(NTPGLayout *self, void *holder, NTFileHeader *resource, Resour
         case 0x70696331: // pic1
         case 0x74787431: // txt1
         case 0x776e6431: // wnd1
-            pane = (Pane *)Layout_createByTag(self, holder, tag, (void *)chunk, (const LayoutQuad *)&ctx);
+            pane = Layout_createByTag(self, holder, tag, (void *)chunk, (const LayoutQuad *)&ctx);
             if (self->root == NULL) {
                 self->root = pane;
             }
@@ -202,7 +200,7 @@ void **Page_allocPtrArray(void *owner, s32 count) {
 
 // Page_setPaneOffsets(self, arg) (0x020b5214, provisional name): when the pane tree of self exists, calls
 // Pane_setOffsetTree with it, arg and a zero position (two halfwords)
-void Page_setPaneOffsets(NTPGLayout *self, void *arg) {
+void Page_setPaneOffsets(Page *self, void *arg) {
     s16 pos[2];
 
     if (self->root == NULL) {
@@ -215,7 +213,7 @@ void Page_setPaneOffsets(NTPGLayout *self, void *arg) {
 
 // Page_draw(self, arg) (0x020b523c, provisional name): draws the page into the tile buffer: its background, then its
 // panes
-void Page_draw(NTPGLayout *self, void *arg) {
+void Page_draw(Page *self, void *arg) {
     Page_fillBackground(self, arg);
     if (self->root == NULL) {
         return;
@@ -225,21 +223,19 @@ void Page_draw(NTPGLayout *self, void *arg) {
 
 // Page_fillBackground(self, buffer) (0x020b5264, provisional name): fills the rows of the buffer above the lower edge of
 // self with its tile
-void Page_fillBackground(void *self, const void *arg) {
+void Page_fillBackground(Page *self, const void *arg) {
     const TileBuffer *buffer;
     s16 y;
     u16 *row;
     u16 tile;
     s16 end;
-    const NTPGLayout *source;
     s16 x;
-    source = (const NTPGLayout *)self;
     buffer = (const TileBuffer *)arg;
 
-    tile = source->backgroundColor | 0x8000;
-    end = source->minHeight;
-    if (source->height >= end) {
-        end = source->height;
+    tile = self->backgroundColor | 0x8000;
+    end = self->minHeight;
+    if (self->height >= end) {
+        end = self->height;
     }
     if (buffer->bounds.bottom <= end) {
         end = buffer->bounds.bottom;
@@ -253,7 +249,7 @@ void Page_fillBackground(void *self, const void *arg) {
 }
 
 // Page_getBounds(dst, src) (0x020b52f8, provisional name): sets dst to (0, 0, width, height) of the page src
-void Page_getBounds(s16 *dst, const NTPGLayout *src) {
+void Page_getBounds(s16 *dst, const Page *src) {
     s16 w;
     s16 h;
 
@@ -266,7 +262,7 @@ void Page_getBounds(s16 *dst, const NTPGLayout *src) {
 }
 
 // Dispatches on the four-character block tag. Windows also receive the heap stored in the holder's first word.
-s32 Layout_createByTag(void *, void *holder, s32 tag, void *spec, const LayoutQuad *q) {
+Pane *Layout_createByTag(void *, void *holder, s32 tag, void *spec, const LayoutQuad *q) {
     switch (tag) {
     case 0x70616e31: // 'pan1'
         return Pane_createByTag(holder, spec, *q);
@@ -277,61 +273,61 @@ s32 Layout_createByTag(void *, void *holder, s32 tag, void *spec, const LayoutQu
     case 0x776e6431: // 'wnd1'
         return Window_createByTag(holder, *(u32 *)holder, spec, *q);
     }
-    return 0;
+    return NULL;
 }
 
 // The duplicate null checks preserve the original conditional constructor guard after the allocation-success branch.
 
-// Creates a Window from a 'wnd1' block. Returns 0 when the allocation fails.
-s32 Window_createByTag(void *holder, u32 heap, void *spec, LayoutQuad q) {
-    Pane *window;
+// Creates a Window from a 'wnd1' block. Returns NULL when the allocation fails.
+Pane *Window_createByTag(void *holder, u32 heap, void *spec, LayoutQuad q) {
+    Window *window;
 
-    window = (Pane *)NNS_FndAllocFromAllocator(*(void **)holder, 0x28);
+    window = (Window *)NNS_FndAllocFromAllocator(*(void **)holder, 0x28);
     if (window == NULL) {
         goto null;
     }
     if (window == NULL) {
-        return (s32)window;
+        return window;
     }
-    return (s32)Window_init(window, &heap, (const PaneSpec *)spec, &q);
+    return Window_init(window, &heap, (const PaneSpec *)spec, (const PaneCtx *)&q);
 null:
-    return 0;
+    return NULL;
 }
 
-// Creates a TextBox from a 'txt1' block. Returns 0 when the allocation fails.
-s32 TextBox_createByTag(void *holder, void *spec, LayoutQuad q) {
-    void *textBox;
+// Creates a TextBox from a 'txt1' block. Returns NULL when the allocation fails.
+Pane *TextBox_createByTag(void *holder, void *spec, LayoutQuad q) {
+    TextBox *textBox;
 
-    textBox = NNS_FndAllocFromAllocator(*(void **)holder, 0x48);
+    textBox = (TextBox *)NNS_FndAllocFromAllocator(*(void **)holder, 0x48);
     if (textBox == NULL) {
         goto null;
     }
     if (textBox == NULL) {
-        return (s32)textBox;
+        return textBox;
     }
-    return (s32)TextBox_init(textBox, spec, &q);
+    return TextBox_init(textBox, spec, (const PaneCtx *)&q);
 null:
-    return 0;
+    return NULL;
 }
 
-// Creates a Picture from a 'pic1' block. Returns 0 when the allocation fails.
-s32 Picture_createByTag(void *holder, void *spec, LayoutQuad q) {
-    Pane *picture;
+// Creates a Picture from a 'pic1' block. Returns NULL when the allocation fails.
+Pane *Picture_createByTag(void *holder, void *spec, LayoutQuad q) {
+    Picture *picture;
 
-    picture = (Pane *)NNS_FndAllocFromAllocator(*(void **)holder, 0x28);
+    picture = (Picture *)NNS_FndAllocFromAllocator(*(void **)holder, 0x28);
     if (picture == NULL) {
         goto null;
     }
     if (picture == NULL) {
-        return (s32)picture;
+        return picture;
     }
-    return (s32)Picture_init(picture, (const PaneSpec *)spec, &q);
+    return Picture_init(picture, (const PaneSpec *)spec, (const PaneCtx *)&q);
 null:
-    return 0;
+    return NULL;
 }
 
-// Creates a plain Pane from a 'pan1' block. Returns 0 when the allocation fails.
-s32 Pane_createByTag(void *holder, void *spec, LayoutQuad q) {
+// Creates a plain Pane from a 'pan1' block. Returns NULL when the allocation fails.
+Pane *Pane_createByTag(void *holder, void *spec, LayoutQuad q) {
     Pane *pane;
 
     pane = (Pane *)NNS_FndAllocFromAllocator(*(void **)holder, 0x20);
@@ -339,9 +335,9 @@ s32 Pane_createByTag(void *holder, void *spec, LayoutQuad q) {
         goto null;
     }
     if (pane == NULL) {
-        return (s32)pane;
+        return pane;
     }
-    return (s32)Pane_initFromSpec(pane, (const PaneSpec *)spec, &q);
+    return Pane_initFromSpec(pane, (const PaneSpec *)spec, &q);
 null:
-    return 0;
+    return NULL;
 }

@@ -8,26 +8,22 @@
 #include "ui/widget/default_dma_api.h"
 #include "engine/menu_init.h"
 #include "ui/widget/ctrl_free_api.h"
-#include "ui/widget/ctrl_free_virtual_api.h"
-#include "engine/packed_set_api.h"
+#include "engine/resource_accessor.h"
 #include "ui/widget/menu_release.h"
 #include "engine/heap_vcall.h"
-#include "ui/widget/rect_links.h"
+#include "ui/widget/ui_element.h"
 #include "knife/app/twl.h"
 #include "sdk/fx/stub_empty.h"
 #include "sdk/gx/gx.h"
 #include "ui/widget/ctrl_init_api.h"
 #include "ui/widget/ctrl_loadbg.h"
 #include "ui/widget/ctrl_wrap_api.h"
-#include "ui/widget/ntpg_layout.h"
+#include "ui/widget/page.h"
 #include "ui/widget/pane.h"
 #include "engine/narc_mount.h"
 #include "ui/widget/uiobj_create.h"
-#include "ui/widget/rect_slot3_api.h"
-#include "engine/rec_init_api.h"
 #include "engine/gx_misc_api.h"
 #include "ui/widget/res_player_pool.h"
-#include "ui/widget/rect_create_2.h"
 #include "ui/widget/menu_direction_input.h"
 #include "ui/widget/menu_redraw.h"
 #include "ui/widget/menu_teardown_hardware.h"
@@ -93,9 +89,9 @@ void MenuList_writeRows(void *owner, const s16 *pos, MenuSpanCallback writeSpan)
     } while (width > 0);
 }
 
-// MenuFile_get(id) (0x020bc51c, provisional name): the entry of id from Fs_GetDirFileOffset
-void *MenuFile_get(s32 id) {
-    return Fs_GetDirFileOffset((const void *)id);
+// MenuFile_get(path) (0x020bc51c, provisional name): the file at path, NULL if there is none
+void *MenuFile_get(const char *path) {
+    return Fs_GetDirFileOffset(path);
 }
 
 extern s32 GXi_DmaId;
@@ -235,21 +231,13 @@ void ResPlayerPool_delete(void *holder, void *block) {
     NNS_FndFreeToAllocator(*(void **)holder, block);
 }
 
-// Block with one virtual slot: slot 0 is called with (block, holder). Declared only, never constructed, so no vtable
-// is emitted here.
-class CtrlVirtualBlock {
-public:
-    virtual void destroy(void *holder);
-};
-
-// Page_delete(holder, block) (0x020bc7b8, provisional name): does nothing for a NULL block; otherwise calls
-// the first virtual of block with holder and frees the block from the heap at the first word of holder
-void Page_delete(void *holder, void *block) {
-    if (block == NULL) {
+// Releases the page and frees it from the heap at the first word of holder (0x020bc7b8). A NULL page is allowed.
+void Page_delete(void *holder, Page *page) {
+    if (page == NULL) {
         return;
     }
-    ((CtrlVirtualBlock *)block)->destroy(holder);
-    NNS_FndFreeToAllocator(*(void **)holder, block);
+    page->release(holder);
+    NNS_FndFreeToAllocator(*(void **)holder, page);
 }
 
 extern "C" void TocChapterList_release(void *self, void *holder);
@@ -329,19 +317,12 @@ extern "C" void Menu_setupHardware(void *self, const void *param) {
     Menu_ClearVram(menu);
 }
 
-extern u8 menuScriptArchiveName[];
-extern u8 menuScriptArcPath[];
-extern u8 menuGpArcPath[];
-extern u8 menuImageArchiveName[];
-extern u8 menuSoundDataPath[];
-extern u8 menuWallpaperPath[];
-extern u8 menuUiTextLayoutName[];
-extern const u16 menuSubScrollArrowCells[];
-extern const u16 menuMainScrollArrowCells[];
-
 // Menu_Create (0x020bc99c, provisional name): creates the menu: mounts the script and image archives, builds the two views and their item lists and loads the
 // layout named by menuUiTextLayoutName.
 void Menu_Create(void *self, void *bufA, s32 bufB, s32 arg5, u16 arg6) {
+    // The cells of the up and the down arrow beside each screen (the set-up reads two entries)
+    static const u16 mainArrowCells[] = {40, 40, 255, 0};
+    static const u16 subArrowCells[] = {1, 2};
     MenuWork *menu = (MenuWork *)self;
     void *pictures[3];
     MenuWrapper holder;
@@ -357,16 +338,16 @@ void Menu_Create(void *self, void *bufA, s32 bufB, s32 arg5, u16 arg6) {
     s16 size2[2];
 
     Menu_SetupDisplay();
-    menu->scriptMounted = NarcArchive_Mount(&menu->scriptArchive, menuScriptArchiveName, (u8 *)bufA) != 0;
-    ArcResourceAccessor_attach(&menu->sub.manualResources, menuScriptArcPath);
-    ArcResourceAccessor_attach(&menu->sub.commonResources, menuGpArcPath);
-    menu->imageMounted = NarcArchive_Mount(&menu->imageArchive, menuImageArchiveName, (u8 *)bufB) != 0;
+    menu->scriptMounted = NarcArchive_Mount(&menu->scriptArchive, "M2M", (u8 *)bufA) != 0;
+    ArcResourceAccessor_attach(&menu->sub.manualResources, "M2M:/arc");
+    ArcResourceAccessor_attach(&menu->sub.commonResources, "M2M:/gpArc");
+    menu->imageMounted = NarcArchive_Mount(&menu->imageArchive, "M2U", (u8 *)bufB) != 0;
     Menu_SetTable(menu, (void *const *)arg5);
-    Menu_InitPool((MenuPool *)menu->soundPool, (s32)MenuFile_get((s32)menuSoundDataPath));
+    Menu_InitPool((MenuPool *)menu->soundPool, (s32)MenuFile_get("M2U:/data/snd/sound_data.sdat"));
 
     holder.ptr = menu;
     Menu_SetWord((s32 *)&menu->sub.list, (s32)menu);
-    Menu_SetWord18(&menu->sub.list, (s32)MenuFile_get((s32)menuWallpaperPath));
+    Menu_SetWord18(&menu->sub.list, (s32)MenuFile_get("M2U:/data/nttf/wallpaper"));
     menu->sub.list.buffer = (u8 *)menu + 0x370;
     menu->sub.list.bufferWidth = 0x100;
     menu->sub.list.bufferHeight = 0x200;
@@ -384,7 +365,7 @@ void Menu_Create(void *self, void *bufA, s32 bufB, s32 arg5, u16 arg6) {
     menu->views[0] = (ScrollIndicator *)ScrollIndicator_create(&holder);
     pos1[0] = 0xf9;
     pos1[1] = 0x69;
-    ScrollIndicator_setup(menu->views[0], &holder, menu->subObjPool, pos1, 0xae, 0xae, menuSubScrollArrowCells);
+    ScrollIndicator_setup(menu->views[0], &holder, menu->subObjPool, pos1, 0xae, 0xae, subArrowCells);
     items[0] = menu->titleBar;
     items[1] = menu->views[0];
     menu->subWidgets = UIPanel_create(&holder);
@@ -395,16 +376,16 @@ void Menu_Create(void *self, void *bufA, s32 bufB, s32 arg5, u16 arg6) {
     UIPanel_setChildren(menu->subWidgets, &holder, items, 2, pos2, size1);
     Menu_LoadManual(menu, arg6);
 
-    NTFileHeader *file = (NTFileHeader *)((ResourceAccessor *)&menu->sub.commonResources)->find(0x6e747067, (const char *)menuUiTextLayoutName);
+    NTFileHeader *file = (NTFileHeader *)((ResourceAccessor &)menu->sub.commonResources).find(0x6e747067, "000uitext");
     layoutHolder.ptr = menu;
     layoutPtr = &layoutHolder;
-    menu->listLayout = (NTPGLayout *)Page_create(layoutPtr);
-    Layout_build(menu->listLayout, layoutPtr, file, (ResourceAccessor *)&menu->sub.commonResources);
+    menu->listLayout = Page_create(layoutPtr);
+    Layout_build(menu->listLayout, layoutPtr, file, &menu->sub.commonResources);
 
     Pane **children = menu->listLayout->root->children;
     s32 i;
     for (i = 0; i < 3; i++) {
-        pictures[i] = children[i]->items;
+        pictures[i] = ((Picture *)children[i])->source;
     }
     menu->listCtrl = (ManualTocPanel *)ManualTocPanel_create(layoutPtr);
     ManualTocPanel_setup(menu->listCtrl, layoutPtr, menu->mainObjPool, menu->textSources, children[1]->sizeX, pictures,
@@ -413,7 +394,7 @@ void Menu_Create(void *self, void *bufA, s32 bufB, s32 arg5, u16 arg6) {
     menu->views[1] = (ScrollIndicator *)ScrollIndicator_create(&holder);
     pos3[0] = 0xf9;
     pos3[1] = -13;
-    ScrollIndicator_setup(menu->views[1], &holder, menu->mainObjPool, pos3, 0x142, 0xae, menuMainScrollArrowCells);
+    ScrollIndicator_setup(menu->views[1], &holder, menu->mainObjPool, pos3, 0x142, 0xae, mainArrowCells);
     items2[0] = menu->listCtrl;
     items2[1] = menu->views[1];
     menu->mainWidgets = UIPanel_create(&holder);
@@ -432,21 +413,16 @@ void Menu_Create(void *self, void *bufA, s32 bufB, s32 arg5, u16 arg6) {
 
 // Creates a ManualTocPanel.
 void *ManualTocPanel_create(void *holder) {
-    void *obj = NNS_FndAllocFromAllocator(*(void **)holder, 0xb0);
-    if (obj == NULL) {
-        goto null;
+    void *obj = NNS_FndAllocFromAllocator(*(void **)holder, sizeof(ManualTocPanel));
+    if (obj != NULL) {
+        return new (obj) ManualTocPanel();
     }
-    if (obj == NULL) {
-        return obj;
-    }
-    return ManualTocPanel_init(obj);
-null:
     return NULL;
 }
 
 // Creates a Page.
-void *Page_create(void *holder) {
-    void *obj = NNS_FndAllocFromAllocator(*(void **)holder, 0x20);
+Page *Page_create(void *holder) {
+    Page *obj = (Page *)NNS_FndAllocFromAllocator(*(void **)holder, 0x20);
     if (obj == NULL) {
         goto null;
     }
@@ -460,29 +436,19 @@ null:
 
 // Creates a ScrollIndicator.
 void *ScrollIndicator_create(void *holder) {
-    void *obj = NNS_FndAllocFromAllocator(*(void **)holder, 0x24);
-    if (obj == NULL) {
-        goto null;
+    void *obj = NNS_FndAllocFromAllocator(*(void **)holder, sizeof(ScrollIndicator));
+    if (obj != NULL) {
+        return new (obj) ScrollIndicator();
     }
-    if (obj == NULL) {
-        return obj;
-    }
-    return ScrollIndicator_init((ScrollIndicator *)obj);
-null:
     return NULL;
 }
 
 // Creates a PageHeaderPanel.
 void *PageHeaderPanel_create(void *holder) {
-    void *obj = NNS_FndAllocFromAllocator(*(void **)holder, 0x24);
-    if (obj == NULL) {
-        goto null;
+    void *obj = NNS_FndAllocFromAllocator(*(void **)holder, sizeof(PageHeaderPanel));
+    if (obj != NULL) {
+        return new (obj) PageHeaderPanel();
     }
-    if (obj == NULL) {
-        return obj;
-    }
-    return PageHeaderPanel_init(obj);
-null:
     return NULL;
 }
 
@@ -888,10 +854,6 @@ s32 Menu_HandleDrag(MenuWork *menu, const MenuInput *input) {
     return 1;
 }
 
-extern "C" {
-void ScrollButton_setPressed(void *obj, u8 first, u8 second);
-}
-
 // Handle pressed or held vertical-scroll input; state names follow the provisional menu model.
 extern "C" s32 Menu_HandleScrollKeys(MenuWork *menu) {
     u8 up;
@@ -1078,7 +1040,7 @@ void Menu_SetBrightness(MenuWork *menu, s32 level);
 
 // Changes the page: slides and fades the old one out, builds the 'ntpg' layout named key from source and slides and
 // fades it in; reverse flips the direction.
-extern "C" void Menu_SwitchPage(MenuWork *menu, const void *key, void *source, s32 reverse) {
+extern "C" void Menu_SwitchPage(MenuWork *menu, const char *key, ResourceAccessor *source, s32 reverse) {
     s32 i;
     s32 level;
     s32 offset;
@@ -1109,11 +1071,11 @@ extern "C" void Menu_SwitchPage(MenuWork *menu, const void *key, void *source, s
         ScrollIndicator_setScroll(menu->views[j], 0);
     }
     Menu_Reset(menu);
-    resource = ((ResourceAccessor *)source)->find(0x6e747067, (const char *)key);
+    resource = source->find(0x6e747067, key);
     if (resource != NULL) {
         holder = menu;
-        menu->sub.pageLayout = (NTPGLayout *)Page_create(&holder);
-        Layout_build(menu->sub.pageLayout, &holder, (NTFileHeader *)resource, (ResourceAccessor *)source);
+        menu->sub.pageLayout = Page_create(&holder);
+        Layout_build(menu->sub.pageLayout, &holder, (NTFileHeader *)resource, source);
         menu->sub.pageLayout->minHeight = 0xae;
         Menu_SetActive(&menu->sub.list, menu->sub.pageLayout);
         menu->scrollButtons->contentHeight =
@@ -1152,7 +1114,7 @@ extern "C" void Menu_SwitchPage(MenuWork *menu, const void *key, void *source, s
 // Ends the pending reset: when sub+0x39c is set, the object at 0x370 is reset and the flag is cleared.
 void Menu_Reset(MenuWork *menu) {
     void *self;
-    NTPGLayout *pending;
+    Page *pending;
 
     pending = menu->sub.pageLayout;
     if (pending == NULL) {
@@ -1164,23 +1126,6 @@ void Menu_Reset(MenuWork *menu) {
     Menu_SetActive(&menu->sub.list, 0);
 }
 
-// Two-letter language codes ("ja", "en", ...) indexed by OsOwnerInfo.language
-extern const u16 menuLangCodes[];
-// The resource path "langs"
-extern const char menuLangListName[];
-
-// The archive resource objects embedded in the menu (vtable of arcResourceAccessorVtable). Only declared
-// (never defined) so no vtable is emitted.
-class ArcResource {
-public:
-    virtual void slot0() = 0;
-    virtual void slot1() = 0;
-    virtual void slot2() = 0;
-    virtual void slot3() = 0;
-    virtual void setLanguage(s32 lang) = 0;
-    virtual void *mount(u32 tag, s32 lang, const char *path) = 0;
-};
-
 // The table Menu_FindLangTable finds in the "langs" resource
 typedef struct LangEntry {
     u32 unk_00;
@@ -1190,20 +1135,22 @@ typedef struct LangEntry {
 #pragma opt_common_subs off
 // Picks the manual language (the console's one when lang is 0) and mounts the manual archive for it, falling back to
 // the first language the archive lists
-void Menu_LoadManual(MenuWork *menu, s32 lang) {
+void Menu_LoadManual(MenuWork *menu, u16 lang) {
+    // By OsOwnerInfo.language
+    static const u16 langCodes[] = {'ja', 'en', 'fr', 'de', 'it', 'es', 'zh', 'ko'};
     OsOwnerInfo ownerInfo;
     LangEntry entry;
 
     if (lang == 0) {
         OS_GetOwnerInfoEx(&ownerInfo);
-        lang = menuLangCodes[ownerInfo.language];
+        lang = langCodes[ownerInfo.language];
     }
-    if (((ArcResource *)&menu->sub.manualResources)->mount(0x6e746d63, lang, (const char *)menuManualListName) == NULL) {
-        Menu_FindLangTable(&entry, (void *)menuLangListName, &menu->sub.manualResources);
+    if (!((ResourceAccessor &)menu->sub.manualResources).exists(0x6e746d63, lang, "manual")) {
+        Menu_FindLangTable(&entry, "langs", &menu->sub.manualResources);
         lang = entry.codes[0];
     }
-    ((ArcResource *)&menu->sub.manualResources)->setLanguage(lang);
-    ((ArcResource *)&menu->sub.commonResources)->setLanguage(lang);
+    ((ResourceAccessor &)menu->sub.manualResources).setVariant(lang);
+    ((ResourceAccessor &)menu->sub.commonResources).setVariant(lang);
 }
 
 // Menu_Init (0x020be0c4): stores the result of TocChapterList_create in the menu and runs the setup calls; begins the menu
@@ -1215,7 +1162,7 @@ void Menu_Init(MenuWork *menu) {
     ref = menu;
     list = (TocChapterList *)TocChapterList_create(&ref);
     menu->itemList = list;
-    TocChapterList_load(list, menuManualListName, &menu->sub.manualResources, &ref);
+    TocChapterList_load(list, "manual", &menu->sub.manualResources, &ref);
     ManualTocPanel_setChapters(menu->listCtrl, menu->itemList);
     if (ManualTocPanel_getSelectedChapter(menu->listCtrl) != -1) {
         Menu_SetCursorPos(menu);
@@ -1246,17 +1193,17 @@ void Menu_SetCursorPos(MenuWork *menu) {
     u32 packed;
     TocChapter *entry;
     void **table;
-    const void *data;
+    const char *data;
     s32 moved;
 
     row = ManualTocPanel_getSelectedChapter(menu->listCtrl);
     column = ManualTocPanel_getSelectedSubPage(menu->listCtrl);
     entry = &menu->itemList->items[(s16)row];
     if (column == -1) {
-        data = entry->pageName;
+        data = (const char *)entry->pageName;
     } else {
         table = entry->subPageNames;
-        data = table[ManualTocPanel_getSelectedSubPage(menu->listCtrl)];
+        data = (const char *)table[ManualTocPanel_getSelectedSubPage(menu->listCtrl)];
     }
     packed = (u32)(row + 1) << 16 | (u32)(column + 1);
     moved = (s32)menu->sub.pageId > (s32)packed;
@@ -1269,7 +1216,7 @@ void Menu_SetCursorPos(MenuWork *menu) {
 void Menu_Begin(MenuWork *menu) {
     s32 position;
 
-    Menu_SwitchPage(menu, menuGuidePageName, &menu->sub.commonResources, 1);
+    Menu_SwitchPage(menu, "000guide", &menu->sub.commonResources, 1);
     position = MenuList_getPageName(&menu->sub.list);
     PageHeaderPanel_setText(menu->titleBar, position, 0xffff);
     menu->sub.pageId = 0;

@@ -1,7 +1,10 @@
 #include "engine/functions.h"
 #include "ui/widget/pane_calc.h"
 #include "knife/message/tilebuf.h"
+#include "ui/widget/texel_picker.h"
 #include "ui/widget/tile_record.h"
+
+using ntmv::m2d::detail::TexelPicker;
 
 // TileBuffer_blitMap (0x020b771c): copies the present tiles of a tile map source into the tile buffer at pos. The
 // source size gives the rectangle, which is clipped to the buffer bounds (self+8); tiles without bit 15 are skipped.
@@ -10,9 +13,8 @@ void TileBuffer_blitMap(void *self, s16 *pos, void **src) {
     Point posCopy;
     Point sizeCopy;
     s16 cell[2];
-    TileMapWork map;
     u16 tile;
-    TileMapWork *mapPtr;
+    TexelPicker *mapPtr;
     s16 row;
     TileRecord *rec;
     u16 *rowData;
@@ -29,20 +31,14 @@ void TileBuffer_blitMap(void *self, s16 *pos, void **src) {
     if ((s16)(clip.right - clip.left) == 0) {
         return;
     }
-    map.vtbl = &texelPickerVtable;
-    map.unk_04 = 0;
-    map.unk_08 = 0;
-    map.unk_0c = 0;
-    map.unk_0e = 0;
-    map.unk_10 = 0;
-    map.unk_14 = 0;
-    mapPtr = (TileMapWork *)TexelPicker_create(&map, src);
+    TexelPicker map;
+    mapPtr = TexelPicker_create(&map, src);
     for (row = clip.top; row < clip.bottom; row++) {
         rowData = TileBuffer_getRow(self, (s16)(pos[1] + row));
         for (col = clip.left; col < clip.right; col++) {
             cell[0] = col;
             cell[1] = row;
-            tile = ((TileMapObj *)mapPtr)->getCell(cell);
+            tile = mapPtr->pick(cell);
             if (tile & 0x8000) {
                 rowData[pos[0] + col] = tile;
             }
@@ -68,13 +64,19 @@ static inline s16 Point_get(const Point &point, int axis) {
     return ((const s16 *)&point)[axis];
 }
 
+// Width and height of a tile map source
+typedef struct TileSize {
+    u16 w;
+    u16 h;
+} TileSize;
+
 static inline void TileSize_set(TileSize *size, u16 w, u16 h) {
     size->w = w;
     size->h = h;
 }
 
-static inline u16 DirectTexelPicker_pick(TileMapWork *map, Point pos) {
-    return ((TileMapObj *)map)->getCell((s16 *)&pos);
+static inline u16 TexelPicker_pickAt(TexelPicker *picker, Point pos) {
+    return picker->pick((const s16 *)&pos);
 }
 
 // TileBuffer_blitMapRect (0x020b786c): draws a tile map source into the rectangle ofs, size of the tile buffer. The scale record gives the
@@ -88,11 +90,10 @@ void TileBuffer_blitMapRect(void *buffer, const Point &ofs, const Point &size, u
     u16 *rowData;
     s16 cell[2];
     s16 stepB;
-    TileMapWork *mapPtr;
+    TexelPicker *mapPtr;
     s16 x;
     Point posCopy;
     Point sizeCopy;
-    TileMapWork map;
     int col;
 
     Point_copy(&sizeCopy, size);
@@ -115,21 +116,15 @@ void TileBuffer_blitMapRect(void *buffer, const Point &ofs, const Point &size, u
     cell[0] = 0;
     cell[1] = 0;
 
-    map.vtbl = &texelPickerVtable;
-    map.unk_04 = 0;
-    map.unk_08 = 0;
-    map.unk_0c = 0;
-    map.unk_0e = 0;
-    map.unk_10 = 0;
-    map.unk_14 = 0;
-    mapPtr = (TileMapWork *)TexelPicker_create(&map, (void **)items);
+    TexelPicker map;
+    mapPtr = TexelPicker_create(&map, (void **)items);
     for (s16 row = clip.top; row < clip.bottom; row++, posB += stepB) {
         rowData = TileBuffer_getRow(buffer, (s16)(ofs.y + row));
         cell[b] = Tile_min(Tile_max(posB, 0), maxB);
         x = posA;
         for (col = clip.left; col < clip.right; col++) {
             cell[a] = Tile_min(Tile_max(x, 0), maxA);
-            u16 tile = DirectTexelPicker_pick(mapPtr, *(const Point *)cell);
+            u16 tile = TexelPicker_pickAt(mapPtr, *(const Point *)cell);
             if (tile & 0x8000) {
                 rowData[ofs.x + col] = tile;
             }

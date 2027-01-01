@@ -2,9 +2,7 @@
 #define UI_WIDGET_TEXEL_PICKER_H
 
 // Texel pickers of the layout library: they read single texels of a texture as direct colours. The class names are the
-// ones in the ROM's type information (N4ntmv3m2d6detail...: ntmv::m2d::detail). The base class has its vtable at 0x02126c18
-// (TexelPicker_pick), DirectTexelPicker at 0x02126c3c (DirectTexelPicker_pick) and Palette256TexelPicker at 0x02126c30
-// (Palette256TexelPicker_pick); TileMap in tile_record.h is the same object as a plain struct.
+// ones in the ROM's type information (N4ntmv3m2d6detail...: ntmv::m2d::detail).
 
 #include "global.h"
 #include "types.h"
@@ -57,5 +55,8 @@ public:
 } // namespace detail
 } // namespace m2d
 } // namespace ntmv
+
+// Constructs the picker for the format of the texture src in the buffer self, which holds a TexelPicker. Returns self.
+extern "C" ntmv::m2d::detail::TexelPicker *TexelPicker_create(void *self, void **src);
 
 #endif

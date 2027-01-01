@@ -47,7 +47,7 @@ struct NNSG2dFontResource {
     s8 lineHeight;       // 0x01: added to the line spacing
     u16 defaultGlyph;    // 0x02: glyph of the characters that the font does not have
     NNSG2dGlyphWidth defaultEntry; // 0x04
-    u8 encoding;         // 0x07: index into textBox_charReaderTable
+    u8 encoding;         // 0x07: index into charReaderTable
     NNSG2dFontBitmap *bitmap; // 0x08
     NNSG2dFontWidth *widths;  // 0x0c
     NNSG2dFontCodeMap *codeMaps; // 0x10

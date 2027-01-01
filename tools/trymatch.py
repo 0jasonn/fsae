@@ -6,6 +6,7 @@ expected address is known. Relocated bits are ignored.
 """
 
 import argparse
+import json
 import re
 import subprocess
 import sys
@@ -13,6 +14,7 @@ import tempfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
+from file_flags import file_flags  # noqa: E402
 from sdk_sigmatch import extract_functions, matches_at  # noqa: E402
 
 ROOT = Path(__file__).parent.parent
@@ -135,6 +137,8 @@ def main():
 
     data = args.base_bin.read_bytes()
     lang = "-lang=c++" if args.source.suffix == ".cpp" else "-lang=c99 -requireprotos"
+    lang = " ".join([lang, *file_flags(args.source.resolve())])
+    linked = json.loads((ROOT / "config/eur/arm9/function_sections.json").read_text()).get(args.source.stem + ".o")
     for version in args.versions:
         cc = ROOT / "tools/mwccarm" / version / "mwccarm.exe"
         with tempfile.TemporaryDirectory() as tmp:
@@ -149,7 +153,7 @@ def main():
             calls = call_mismatches(out.read_bytes(), data, args.base)
             for name, thumb, code, mask in extract_functions(out.read_bytes()):
                 addr = name_to_addr(name)
-                if addr is None:
+                if addr is None or linked and name not in linked:  # unknown, or a copy that is not linked
                     continue
                 good = matches_at(data, addr - args.base, code, mask) and name not in calls
                 ok += good

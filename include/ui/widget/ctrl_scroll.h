@@ -13,7 +13,6 @@ typedef struct CtrlItemEntry {
 extern "C" {
 void ManualTocPanel_animate(ManualTocPanel *self);
 void ManualTocPanel_updateOffsetTarget(void *self);
-void ObjButton_countDown(void *list);
 CtrlItemEntry ManualTocPanel_getChapterRow(void *list, s16 index);
 s32 ItemsPanel_stepScroll(ItemsPanel *slider, CtrlItemEntry (*getter)(void *, s16), void *itemList);
 void ItemsPanel_drawChapterRow(ItemsPanel *slider, const CtrlItemEntry &entry, s32 index);

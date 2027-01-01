@@ -3,8 +3,8 @@
 #include "sdk/std/std_snprintf_api.h"
 
 // Formats into dst (at most size bytes) with variable arguments through STD_TVSNPrintf; returns the full length.
-s32 STD_TSNPrintf(void *dst, s32 size, const u8 *format, ...) {
-    return STD_TVSNPrintf((char *)dst, size, (const char *)format, (u8 *)(((u32)&format) & ~3) + 4);
+s32 STD_TSNPrintf(void *dst, s32 size, const char *format, ...) {
+    return STD_TVSNPrintf((char *)dst, size, format, (u8 *)(((u32)&format) & ~3) + 4);
 }
 
 #define ARG_NEXT(type) (*(type *)((args += sizeof(type)) - sizeof(type)))

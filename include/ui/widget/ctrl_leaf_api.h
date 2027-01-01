@@ -6,7 +6,7 @@
 #include "engine/entity.h"
 
 extern "C" {
-void *MenuFile_get(s32 id);
+void *MenuFile_get(const char *path);
 }
 
 #endif

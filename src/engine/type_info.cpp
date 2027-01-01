@@ -4,8 +4,9 @@
 #include "engine/obj_delete_api.h"
 
 // Destructors of the runtime type information classes: std::type_info (0x0200c8c4), __cxxabiv1::__class_type_info
-// (0x0200c8c8 to 0x0200c8f8) and __cxxabiv1::__si_class_type_info (0x0200c90c and 0x0200c920). The vtables at
-// 0x020dfae0 and 0x020dfaf0 point here.
+// (0x0200c8c8 to 0x0200c8f8) and __cxxabiv1::__si_class_type_info (0x0200c90c and 0x0200c920). Their vtables
+// (_ZTVN10__cxxabiv120__si_class_type_infoE at 0x020dfad8 and _ZTVN10__cxxabiv117__class_type_infoE at 0x020dfae8)
+// point here.
 
 // Empty: destructor of std::type_info.
 void TypeInfo_dtorBase(void) {

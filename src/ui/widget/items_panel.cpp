@@ -3,11 +3,6 @@
 #include "global.h"
 #include "types.h"
 #include "ui/widget/slider.h"
-#include "ui/widget/rect_create.h"
-#include "ui/widget/rect_create_2.h"
-#include "ui/widget/rect_list.h"
-#include "ui/widget/rect_geom_copy_api.h"
-#include "ui/widget/rect_links.h"
 #include "engine/heap_vcall.h"
 #include "ui/widget/ui_element.h"
 #include "ui/widget/slider_index_api.h"
@@ -15,11 +10,15 @@
 #include "ui/widget/ctrl_items.h"
 #include "knife/message/wstr_format.h"
 #include "ui/widget/ctrl_draw.h"
-#include "ui/widget/rect_slot3_api.h"
 #include "ui/widget/ctrl_scroll.h"
 
 // ItemsPanel of the manual viewer's widget library (ui/widget/ui_element.h): a list of rows that scrolls by whole pages,
 // with the create helper of ManualButton, the row element.
+
+// The constructor (0x020b8f0c). The selected item and the held child are -1: none.
+ItemsPanel::ItemsPanel()
+    : textSources(NULL), itemCount(0), firstItem(0), rowCount(0), page(0), pageCount(0), selectedIndex(-1),
+      heldChild(-1), rows(NULL), scrollY(0), scrollTargetY(0), enabled(1) {}
 
 // Spec record read by ItemsPanel_setup (the layout of a slider in the UI tables)
 typedef struct SliderSpec {
@@ -120,23 +119,14 @@ extern "C" void ItemsPanel_setup(ItemsPanel *self, void *holder, void *owner, s3
     }
 }
 
-// ManualButton_create(holder) (0x020b9258): allocates the 0x2c bytes from the heap in the first word of holder, returns
-// NULL when the allocation fails and otherwise returns the object initialised in place. The explicit null-return block
-// after the call is what keeps the compiler from folding the check into a conditional move.
+// Creates a ManualButton.
 void *ManualButton_create(void *holder) {
-    void *obj = NNS_FndAllocFromAllocator(*(void **)holder, 0x2c);
-    if (obj == NULL) {
-        goto null;
+    void *obj = NNS_FndAllocFromAllocator(*(void **)holder, sizeof(ManualButton));
+    if (obj != NULL) {
+        return new (obj) ManualButton();
     }
-    if (obj == NULL) {
-        return obj;
-    }
-    return ManualButton_init(obj);
-null:
     return NULL;
 }
-
-extern "C" void UIPanel_release(void *self, void *holder);
 
 // ItemsPanel_allocRowItems(holder, count) (0x020b9284, provisional name): allocates count halfwords (at least one) from the
 // heap of holder and clears them. Returns NULL when the allocation fails.
@@ -183,7 +173,7 @@ extern "C" void ItemsPanel_release(ItemsPanel *self, void *holder);
 void ItemsPanel_release(ItemsPanel *self, void *holder) {
     ItemsPanel_freeRowItems(holder, self->rowItems);
     ItemsPanel_freeRows(holder, self->rows);
-    UIPanel_release(self, holder);
+    self->UIPanel::release(holder);
 }
 
 // ItemsPanel_freeRows(holder, block) (0x020b9350, provisional name): frees block when it is not NULL

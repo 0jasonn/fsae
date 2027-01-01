@@ -6,28 +6,17 @@
 
 #include "types.h"
 #include "engine/heap_vcall.h"
+#include "engine/resource_accessor.h"
 
 extern "C" {
 
-void UIElement_init(void *self);
-void *UIPanel_initCopy(void *self);
-void *ItemsPanel_init(void *self);
-void *ManualTocPanel_init(void *self);
-void *Page_init(void *self);
-void *PageHeaderPanel_init(void *self);
 void *TocChapterList_clear(void *self);
 
-void *ScrollButton_create(void *holder);
-void *UIPanel_create(void *holder);
-void *UIElement_createWithRect(void *holder, const s16 *position, const s16 *size);
-void *ItemsPanel_create(void *holder);
-void *ManualTocPanel_create(void *holder);
-void *Page_create(void *holder);
-void *ScrollIndicator_create(void *holder);
-void *PageHeaderPanel_create(void *holder);
 void *ResPlayerPool_create(void *holder);
 void *TocChapterList_create(void *holder);
-s32 TocChapterList_load(struct TocChapterList *self, void *arg, void *obj, void *holder); // toc_chapter.cpp
+// toc_chapter.cpp
+s32 TocChapterList_load(struct TocChapterList *self, const char *name, ntmv::m2d::ResourceAccessor *source,
+                        void *holder);
 }
 
 #endif

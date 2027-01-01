@@ -10,13 +10,6 @@
 // Set-up of the resource player pools of the main and the sub screen. The two differ in the clear flag, the final mode
 // and the files they load.
 
-extern u8 ctrlMainCellPath[];
-extern u8 ctrlMainAnimPath[];
-extern u8 ctrlMainCharPath[];
-extern u8 ctrlSubCellPath[];
-extern u8 ctrlSubAnimPath[];
-extern u8 ctrlSubCharPath[];
-
 // ResPlayerPool_setupMain(self, arg) (0x020bc0e4, provisional name): stores arg, clears 0x80 bytes of the block at +0x2c18 (flag 0),
 // finds the entries A (+0xc) and B (+0x10) and the record C, resets an image proxy and calls ObjChar_Load with mode 1
 void ResPlayerPool_setupMain(void *selfv, void *arg) {
@@ -26,9 +19,9 @@ void ResPlayerPool_setupMain(void *selfv, void *arg) {
 
     self->menu = (u32)arg;
     OamRing_Alloc((OamRing *)self->oamRing, 0, 0x80, 0);
-    self->cellFile = (u32)MenuFile_getCellBank(&self->cellBank, ctrlMainCellPath);
-    self->animFile = (u32)MenuFile_getAnimBank(&self->animBank, ctrlMainAnimPath);
-    MenuFile_getCharacterData(&record, ctrlMainCharPath);
+    self->cellFile = (u32)MenuFile_getCellBank(&self->cellBank, "M2U:/data/obj/nlv_skin.NCER");
+    self->animFile = (u32)MenuFile_getAnimBank(&self->animBank, "M2U:/data/obj/nlv_skin.NANR");
+    MenuFile_getCharacterData(&record, "M2U:/data/obj/nlv_skin.NCGR");
     NNS_G2dInitImageProxy(&image);
     ObjChar_Load(record, 0, 1, &image);
 }
@@ -41,9 +34,9 @@ void ResPlayerPool_setupSub(void *selfv, void *arg) {
 
     self->menu = (u32)arg;
     OamRing_Alloc((OamRing *)self->oamRing, 0, 0x80, 1);
-    self->cellFile = (u32)MenuFile_getCellBank(&self->cellBank, ctrlSubCellPath);
-    self->animFile = (u32)MenuFile_getAnimBank(&self->animBank, ctrlSubAnimPath);
-    MenuFile_getCharacterData(&record, ctrlSubCharPath);
+    self->cellFile = (u32)MenuFile_getCellBank(&self->cellBank, "M2U:/data/obj/nlv_skin_up_obj.NCER");
+    self->animFile = (u32)MenuFile_getAnimBank(&self->animBank, "M2U:/data/obj/nlv_skin_up_obj.NANR");
+    MenuFile_getCharacterData(&record, "M2U:/data/obj/nlv_skin_up_obj.NCGR");
     NNS_G2dInitImageProxy(&image);
     ObjChar_Load(record, 0, 2, &image);
 }

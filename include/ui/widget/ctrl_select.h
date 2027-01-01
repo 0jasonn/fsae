@@ -9,7 +9,6 @@
 #include "ui/widget/ui_element.h"
 
 extern "C" {
-void UIStatic_seek(void *obj, void *arg, s32 value);
 void ManualTocPanel_setMode(void *self, u16 mode);
 void ManualTocPanel_moveCursor(void *self, s32 flag);
 void ManualTocPanel_selectChapter(void *self, s32 value);

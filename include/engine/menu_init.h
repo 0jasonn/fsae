@@ -3,7 +3,6 @@
 
 #include "engine/functions.h"
 #include "ui/widget/menu.h"
-#include "ui/widget/uiobj_init.h"
 
 void Menu_ClearPair(u32 *pair);
 void Menu_ClearList(MenuList *list);
