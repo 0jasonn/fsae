@@ -50,6 +50,7 @@ what they do.
 | [docs/open_functions.md](docs/open_functions.md) | The 7 open functions and why they are open, assembly, data that stays in the ROM |
 | [docs/naming.md](docs/naming.md) | Where names come from, rules for names, files, headers and comments |
 | [docs/matching_tips.md](docs/matching_tips.md) | Compiler patterns that help to match a function |
+| [docs/portable.md](docs/portable.md) | C++ versions of the assembly for a PC port: second build, test, how to convert a file |
 | [docs/shared_proposals.md](docs/shared_proposals.md) | Open points: types, names and declarations that are not settled |
 | [AGENTS.md](AGENTS.md) | Rules for working on the code together |
 
@@ -67,7 +68,8 @@ Steps:
    `24f67bdea115a2c847c8813a262502ee1607b7df`.
 3. Run `python tools/configure.py eur`, then `ninja`.
 
-`ninja` builds `fsae_eur.nds`, runs `dsd check` and verifies the SHA1. `ninja objdiff` writes `objdiff.json`.
+`ninja` builds `fsae_eur.nds`, runs `dsd check` and verifies the SHA1. `ninja portable` builds a second ROM with C++ in place of some of the
+assembly (see [docs/portable.md](docs/portable.md)). `ninja objdiff` writes `objdiff.json`.
 
 The compiler is CodeWarrior for DSi 1.2 (`MWCC_VERSION = "dsi/1.2"` in `tools/configure.py`), with the same flags for the game,
 the SDK and the C library, except that the SDK and the C library share equal string literals (`-str reuse`) and the manual

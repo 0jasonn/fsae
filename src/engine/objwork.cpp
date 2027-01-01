@@ -6,6 +6,7 @@
 #include "types.h"
 #include "actor/object/putobj.h"
 #include "game/autoset.h"
+#include "game/check.h"
 
 // Module objwork: ObjWorkPoolClear, ObjMoveInit, ObjMove, GetObjWork, GetObjWork2, GetObjWorkSp, GetEnemyWork,
 // GetTamaWork, GetTamaWork2, GetChildWork, PutObjWork, DeletePutWork, RegistObjWork, RotateObjWork, SearchWork,
@@ -17,7 +18,6 @@ static EntityFunc objKindMoveFuncs[] = {
     EnemyMain, TamaMain, PutObjWork,
     SetMove, PlMain, objDispatchClearContact,
 };
-void RegistCheckTarget(void);
 
 // Object work list of each object kind
 const u8 objKindListNo[] = {7, 1, 7, 4, 5, 7, 6, 7, 2, 7};
@@ -66,7 +66,7 @@ void ObjMove(void) {
             do {
                 objKindMoveFuncs[((Entity *)node)->objKind]((Entity *)node);
                 if (node == objMoveNode) {
-                    RegistCheckTarget();
+                    RegistCheckTarget((Entity *)objMoveNode);
                 }
                 node = objMoveNode->next;
                 objMoveNode = node;

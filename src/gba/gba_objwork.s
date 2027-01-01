@@ -4,7 +4,6 @@
 ; mwasmarm encodes differently from the ROM are kept as .short/.word with the instruction in the comment.
 
     .text
-    .global gba_L_02084570
     .extern AddHeart
     .extern AddKakeraFull
     .extern AddRupee
@@ -254,6 +253,7 @@
     .extern GetActTileAtWorldCoords
     .extern GetCollisionDataAtWorldCoords
     .extern GetCellKindRelativeR1
+    .extern HitTestPairCore
     .extern GetCellKindAtEntityR1
     .extern GetActTileRelativeR1
     .extern GetActTileAtEntityR1
@@ -452,15 +452,15 @@ CheckHitPairs:
 .L_02084458:
     .word checkListHead ; 02084458
 .L_0208445c:
-    .word 0x2083fcd ; 0208445c
+    .word HitTestPairCore ; 0208445c
     .size CheckHitPairs, . - CheckHitPairs
 
     .arm
 ; ARM, ObjMove after each entity (r0): adds it to the candidate list of every check slot whose collision group is in
 ; its collisionMask and that is within 0x38 pixels, same layer; objKind 3 keeps the count in e+0x6b.
-    .global _Z17RegistCheckTargetv
-    .type _Z17RegistCheckTargetv, @function
-_Z17RegistCheckTargetv:
+    .global _Z17RegistCheckTargetP9OBJ_WORK_
+    .type _Z17RegistCheckTargetP9OBJ_WORK_, @function
+_Z17RegistCheckTargetP9OBJ_WORK_:
     mov r2, #0x0 ; 02084460 mov r2, #0x0
     ldrb r1, [r0, #0x3c] ; 02084464 ldrb r1, [r0, #0x3c]
     cmp r1, #0x80 ; 02084468 cmp r1, #0x80
@@ -531,7 +531,7 @@ _Z17RegistCheckTargetv:
     .word flagBits ; 02084554
 .L_02084558:
     .word checkListHead ; 02084558
-    .size _Z17RegistCheckTargetv, . - _Z17RegistCheckTargetv
+    .size _Z17RegistCheckTargetP9OBJ_WORK_, . - _Z17RegistCheckTargetP9OBJ_WORK_
 
     .thumb
     .global _Z6Randomv
@@ -547,7 +547,10 @@ _Z6Randomv:
     str r0, [r2, #0x0] ; 0208456a str r0, [r2, #0x0]
     pop {pc} ; 0208456c pop {pc}
     lsl r0, r0, #0 ; 0208456e movs r0, r0
-gba_L_02084570:
+; Unsigned division r0 / r1, remainder in r2; a division by 0 gives 0xffffffff.
+    .global GbaUDiv
+    .type GbaUDiv, @function
+GbaUDiv:
     push {r4, r5} ; 02084570 push {r4, r5}
     mov r3, #0x0 ; 02084572 movs r3, #0x0
     mov r5, #0x1 ; 02084574 movs r5, #0x1

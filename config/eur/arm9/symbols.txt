@@ -3506,6 +3506,7 @@ GetCellKindForTileIndex kind:label(thumb) addr:0x02083e68
 _Z16CheckEntityTouchP9OBJ_WORK_S0_ kind:function(thumb,size=0x86) addr:0x02083ed8
 yukaSetPlayerSide kind:function(thumb,size=0x56) addr:0x02083f60
 CheckHits kind:function(thumb,size=0xf8) addr:0x02083fb8
+HitTestPairCore kind:label(thumb) addr:0x02083fcc
 func_020840c4 kind:function(thumb,size=0x4) addr:0x020840c4
 GetHitDeltaPosToCenter kind:function(thumb,size=0x1c) addr:0x020840c8
 GetHitDeltaCenterToPos kind:function(thumb,size=0x1c) addr:0x020840e4
@@ -3518,8 +3519,9 @@ CheckPlayersOnFloor kind:label(thumb) addr:0x02084228
 func_0208427c kind:function(thumb,size=0xec) addr:0x0208427c
 AddCheckSlotFirst kind:label(thumb) addr:0x02084320
 CheckHitPairs kind:function(arm,size=0xec) addr:0x02084374
-_Z17RegistCheckTargetv kind:function(arm,size=0xfc) addr:0x02084460
+_Z17RegistCheckTargetP9OBJ_WORK_ kind:function(arm,size=0xfc) addr:0x02084460
 _Z6Randomv kind:function(thumb,size=0x12c) addr:0x0208455c
+GbaUDiv kind:label(thumb) addr:0x02084570
 _Z8QueueDmamPvt kind:label(thumb) addr:0x020845b0
 _Z9CountBitsm kind:label(thumb) addr:0x02084600
 FindFirstClearBit kind:label(thumb) addr:0x02084634

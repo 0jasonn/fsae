@@ -169,7 +169,7 @@
     .extern set0f_animTable
     .global func_02085bc4
     .global gba_L_02085bc8
-    .extern gba_L_02084570
+    .extern GbaUDiv
     .global gba_L_02085a98
     .global gba_L_02085bcc
     .global gba_L_020861ac
@@ -2236,7 +2236,7 @@ _Z14CalculateAngless:
     lsl r2, r1, #0x8 ; 0208623c lsls r2, r1, #0x8
     add r1, r0, #0x0 ; 0208623e adds r1, r0, #0x0
     add r0, r2, #0x0 ; 02086240 adds r0, r2, #0x0
-    bl gba_L_02084570 ; 02086242 bl #0x2084570
+    bl GbaUDiv ; 02086242 bl #0x2084570
     ldr r1, [pc, #0x124] ; 02086246 ldr r1, [pc, #0x124]
     cmp r0, r1 ; 02086248 cmp r0, r1
     bhs .L_02086260 ; 0208624a bhs #0x2086260

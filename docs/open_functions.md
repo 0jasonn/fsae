@@ -56,7 +56,9 @@ from the code, not a known fact. More work on the source will not help until suc
 
 Two groups of functions are written in assembly in this repository:
 
-- **201 functions in `src/gba`.** They come from the Game Boy Advance game, where they were assembly too.
+- **201 functions in `src/gba`.** They come from the Game Boy Advance game, where they were assembly too. 201 is
+  the number of functions in `symbols.txt`; with the routines inside them that have only a label there are about 430. C++ versions for a PC port
+  are in `src/gba/portable` (see [portable.md](portable.md)).
 - **About 125 functions inside `.c` and `.cpp` files** (`asm` functions, about 12 KB). The progress numbers count them as decompiled, because
   they stand in the source and match. 108 of them are in `src/sdk`: start-up code, BIOS calls, cache and interrupt control, memory copies and the
   arithmetic of the runtime. The other 17 are:

@@ -15,7 +15,8 @@ for u in units:
 staged = subprocess.run(["git", "diff", "--cached", "--name-only", "--diff-filter=A"], cwd=ROOT, capture_output=True, text=True).stdout.split()
 drop = []
 for f in staged:
-    if f.startswith("src/") and f.endswith((".c", ".cpp")) and f not in units:
+    # src/gba/portable is the source of the portable build (docs/portable.md), not of a delinks unit
+    if f.startswith("src/") and not f.startswith("src/gba/portable/") and f.endswith((".c", ".cpp")) and f not in units:
         drop.append(f)
     m = re.match(r"include/(wip/[A-Z0-9]+/.+)", f)
     if m and m.group(1) not in included:

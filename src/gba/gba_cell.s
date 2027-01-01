@@ -1082,6 +1082,10 @@ CheckHits:
     blx CheckInit ; 02083fc4 blx CheckInit
     pop {pc} ; 02083fc8 pop {pc}
     lsl r0, r0, #0 ; 02083fca movs r0, r0
+; The hit test of one pair, called with the two entities in r4 and r5.
+    .global HitTestPairCore
+    .type HitTestPairCore, @function
+HitTestPairCore:
     mov r3, lr ; 02083fcc mov r3, lr
     push {r3, r4, r5, r6, r7} ; 02083fce push {r3, r4, r5, r6, r7}
     add r4, #0x30 ; 02083fd0 adds r4, r4, #0x30
