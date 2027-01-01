@@ -47,15 +47,7 @@ extern s16 sliderPageButtonY[2]; // y positions of the two page buttons
 extern "C" void ItemsPanel_setup(ItemsPanel *self, void *holder, void *owner, s32 value, const SliderSpec *spec) {
     u16 i;
     u16 j;
-    void *child;
-    s32 cell;
     s32 cell2;
-    s16 pos[2];
-    s16 size[2];
-    s16 posB[2];
-    s16 sizeB[2];
-    s16 posC[2];
-    s16 sizeC[2];
     s16 x;
     s16 y;
 
@@ -87,33 +79,20 @@ extern "C" void ItemsPanel_setup(ItemsPanel *self, void *holder, void *owner, s3
         } else {
             cell2 = ResPlayerPool_add(owner, spec->valueIndex);
         }
-        size[0] = spec->itemW;
-        size[1] = 0x14;
-        pos[0] = spec->itemX;
-        pos[1] = i * 0x17;
-        ManualButton_setup(self->rows[i], pos, size, ResPlayerPool_add(owner, spec->ownerIndex), cell2,
-                                    ResPlayerPool_add(owner, index));
+        ManualButton_setup(self->rows[i], Point(spec->itemX, i * 0x17), Point(spec->itemW, 0x14),
+                           ResPlayerPool_add(owner, spec->ownerIndex), cell2, ResPlayerPool_add(owner, index));
         self->children[4 + i] = self->rows[i];
         self->rowItems[i] = -1;
     }
     for (j = 0; j < 2; j++) {
-        child = ObjButton_create(holder);
-        sizeB[0] = 0x33;
-        sizeB[1] = 0x14;
-        posB[0] = spec->itemX;
-        posB[1] = sliderArrowParams[j].y;
-        cell = ResPlayerPool_add(owner, sliderArrowParams[j].cell);
-        ObjButton_setup(child, posB, sizeB, cell);
+        void *child = ObjButton_create(holder);
+        ObjButton_setup(child, Point(spec->itemX, sliderArrowParams[j].y), Point(0x33, 0x14),
+                        ResPlayerPool_add(owner, sliderArrowParams[j].cell));
         self->children[j] = (UIElement *)child;
     }
     for (j = 0; j < 2; j++) {
-        child = UIStatic_create(holder);
-        sizeC[0] = 0xc0;
-        sizeC[1] = 0x20;
-        posC[0] = -27;
-        posC[1] = sliderPageButtonY[j];
-        cell = ResPlayerPool_add(owner, 0x27);
-        UIStatic_setup(child, posC, sizeC, cell);
+        void *child = UIStatic_create(holder);
+        UIStatic_setup(child, Point(-27, sliderPageButtonY[j]), Point(0xc0, 0x20), ResPlayerPool_add(owner, 0x27));
         ((UIElement *)child)->setEnabled(0);
         self->children[2 + j] = (UIElement *)child;
     }
@@ -412,38 +391,26 @@ void ItemsPanel_drawChapterRows(void *slider, const CtrlItemEntry *entries, u16 
 
 #define SOURCE(slider) (((CtrlSourcePool *)(slider)->textSources)->source)
 
+// Draws one line of text whose middle is at y, starting at x
+static inline void DrawRowText(TclCanvas *canvas, s32 x, s32 y, const u16 *text) {
+    TextCanvas_DrawText(&canvas->drawer, x, y, 1, 0x20a, text, StepOf(canvas));
+}
+
 extern const u16 ctrlListNumberFormat[]; // L"%u" format string in .data
 
 // ItemsPanel_drawChapterRow (0x020b98f8): shows one entry in a row of a list pane: draws the entry number and the entry text into two
 // canvases laid out by the row, sets the flag of the row, selects it and records which item the row holds
 void ItemsPanel_drawChapterRow(ItemsPanel *slider, const CtrlItemEntry &entry, s32 index) {
-    s32 slot;
-    s16 y;
-    const u16 *text;
-    s16 numberPos[2];
-    s16 numberSize[2];
-    s16 textPos[2];
+    s32 slot = index % slider->getRowTotal();
+    s16 y = slot * 3;
     TclCanvas numberCanvas;
-    s16 textSize[2];
+    TclCanvas_initObj(&numberCanvas, 0, Point(0, y), Point(4, 4), SOURCE(slider), 0);
     u16 number[10];
-    TclCanvas textCanvas;
-
-    slot = index % (u16)(slider->rowCount + 1);
-    y = slot * 3;
-    numberSize[0] = 4;
-    numberSize[1] = 4;
-    numberPos[0] = 0;
-    numberPos[1] = y;
-    TclCanvas_initObj(&numberCanvas, 0, numberPos, numberSize, SOURCE(slider), 0);
     Wstr_Snprintf(number, 10, ctrlListNumberFormat, index + 1);
     TextCanvas_DrawTextRect(&numberCanvas.drawer, 0, 0, 0x20, 0x20, 1, 0x480, number, StepOf(&numberCanvas));
-    textSize[0] = 0x14;
-    textSize[1] = 4;
-    textPos[0] = 0x10;
-    textPos[1] = y;
-    TclCanvas_initObj(&textCanvas, 0, textPos, textSize, SOURCE(slider), 0);
-    text = (const u16 *)entry.obj;
-    TextCanvas_DrawText(&textCanvas.drawer, 0, 0x10, 1, 0x20a, text, StepOf(&textCanvas));
+    TclCanvas textCanvas;
+    TclCanvas_initObj(&textCanvas, 0, Point(0x10, y), Point(0x14, 4), SOURCE(slider), 0);
+    DrawRowText(&textCanvas, 0, 0x10, (const u16 *)entry.obj);
     ManualButton_setUseAltCell(slider->rows[slot], entry.flag);
     slider->rows[slot]->setEnabled(1);
     slider->rowItems[slot] = index;
@@ -452,29 +419,16 @@ void ItemsPanel_drawChapterRow(ItemsPanel *slider, const CtrlItemEntry &entry, s
 // ItemsPanel_drawSubPageRows (0x020b9b58): shows count entries, starting at item number start, in the rows of a list pane: every row
 // that has an entry is drawn like ItemsPanel_drawChapterRow (without the number), the rows behind the last entry are deselected
 void ItemsPanel_drawSubPageRows(ItemsPanel *slider, const CtrlItemEntry *entries, s32 count, s16 start) {
-    TclCanvas canvas;
-    s16 textPos[2];
-    s16 textSize[2];
-    s32 i;
-    s32 slot;
-    s16 index;
-    const u16 *text;
-
-    // the ROM reads the row count again at each use: the casts keep mwcc from sharing the loads
-    if (*(u16 *)&slider->rowCount <= (u32)count) {
-        count = *(u16 *)&slider->rowCount;
+    if (slider->rowCount <= (u32)count) {
+        count = slider->rowCount;
     }
-    for (i = 0; i < (u16)(slider->rowCount + 1); i++) {
-        index = start + i;
-        slot = index % (u16)(*(u16 *)&slider->rowCount + 1);
+    for (s32 i = 0; i < slider->getRowTotal(); i++) {
+        s16 index = start + i;
+        s32 slot = index % slider->getRowTotal();
         if (i < count) {
-            textSize[0] = 0x18;
-            textSize[1] = 4;
-            textPos[0] = 0;
-            textPos[1] = slot * 3 + 0x12;
-            TclCanvas_initObj(&canvas, 0, textPos, textSize, SOURCE(slider), 0);
-            text = (const u16 *)entries[i].obj;
-            TextCanvas_DrawText(&canvas.drawer, 0, 0x10, 1, 0x20a, text, StepOf(&canvas));
+            TclCanvas canvas;
+            TclCanvas_initObj(&canvas, 0, Point(0, slot * 3 + 0x12), Point(0x18, 4), SOURCE(slider), 0);
+            DrawRowText(&canvas, 0, 0x10, (const u16 *)entries[i].obj);
             ManualButton_setUseAltCell(slider->rows[slot], entries[i].flag);
             slider->rows[slot]->setEnabled(1);
             slider->rowItems[slot] = index;

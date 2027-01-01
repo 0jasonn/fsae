@@ -9,15 +9,14 @@
 
 ObjButton::ObjButton() : cellSlot(-1), pressTimer(0) {}
 
-// ObjButton_setup(self, pos, size, value) (0x020b82cc, provisional name): the same code as
-// UIStatic_setup
-void ObjButton_setup(void *selfv, s16 *pos, s16 *size, s32 value) {
+// Places the button and gives it its cell animation (0x020b82cc, provisional name).
+void ObjButton_setup(void *selfv, Point pos, Point size, s32 cellSlot) {
     ObjButton *self = (ObjButton *)selfv;
-    self->offsetX = pos[0];
-    self->offsetY = pos[1];
-    self->sizeX = size[0];
-    self->sizeY = size[1];
-    self->cellSlot = value;
+    self->offsetX = pos.x;
+    self->offsetY = pos.y;
+    self->sizeX = size.x;
+    self->sizeY = size.y;
+    self->cellSlot = cellSlot;
 }
 
 // Draws the button when it is on screen: frame 0 normal, 1 pressed or with the press timer running, 2 disabled.

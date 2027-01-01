@@ -9,15 +9,14 @@
 
 UIStatic::UIStatic() : cellSlot(-1) {}
 
-// UIStatic_setup(self, pos, size, value) (0x020b7f78, provisional name): offset from pos, size from size and
-// the field at +0x14 from value
-void UIStatic_setup(void *selfv, s16 *pos, s16 *size, s32 value) {
+// Places the element and gives it its cell animation (0x020b7f78, provisional name).
+void UIStatic_setup(void *selfv, Point pos, Point size, s32 cellSlot) {
     UIStatic *self = (UIStatic *)selfv;
-    self->offsetX = pos[0];
-    self->offsetY = pos[1];
-    self->sizeX = size[0];
-    self->sizeY = size[1];
-    self->cellSlot = value;
+    self->offsetX = pos.x;
+    self->offsetY = pos.y;
+    self->sizeX = size.x;
+    self->sizeY = size.y;
+    self->cellSlot = cellSlot;
 }
 
 // Draws the cell animation when the element is on the screen (0x020b7fa0). The first word of owner is the ResPlayerPool.

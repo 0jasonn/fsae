@@ -239,31 +239,31 @@ extern "C" {
 BOOL UIElement_updateIsOnScreen(UIElement *self, const s16 *pos);
 BOOL UIElement_hitTest(void *self, s16 *pos);
 void UIElement_updatePressed(void *self, s16 *pos);
-void *UIElement_createWithRect(void *holder, Point *position, Point *size);
+void *UIElement_createWithRect(void *holder, Point pos, Point size);
 
-void UIStatic_setup(void *self, s16 *pos, s16 *size, s32 value);
+void UIStatic_setup(void *self, Point pos, Point size, s32 cellSlot);
 void UIStatic_seek(void *self, void *ctx, s32 arg);
 void UIStatic_advance(UIStatic *self, void *arg);
 void *UIStatic_create(void *holder);
 
-void UIPanel_setChildren(void *self, void *holder, void **src, s32 count, s16 *pos, s16 *size);
+void UIPanel_setChildren(void *self, void *holder, void **src, s32 count, Point pos, Point size);
 void **UIPanel_allocChildren(void *holder, s32 count);
 void UIPanel_freeChildren(void *holder, void *block);
 void UIPanel_deleteChild(void *holder, void *obj);
 void *UIPanel_create(void *holder);
 
-void ObjButton_setup(void *self, s16 *pos, s16 *size, s32 value);
+void ObjButton_setup(void *self, Point pos, Point size, s32 cellSlot);
 void ObjButton_countDown(void *self);
 void *ObjButton_create(void *holder);
 
-void ScrollButton_setup(ScrollButton *self, void *holder, void *owner, s16 *pos, s16 value);
+void ScrollButton_setup(ScrollButton *self, void *holder, void *owner, Point pos, s16 value);
 s32 ScrollButton_findHit(void **items, s32 count, s16 *pos);
 void ScrollButton_setPressed(ScrollButton *self, u8 first, u8 second);
 void ScrollButton_setScroll(ScrollButton *self, s32 value);
 void ScrollButton_countDown(ScrollButton *self);
 void *ScrollButton_create(void *holder);
 
-void ScrollIndicator_setup(ScrollIndicator *self, void *holder, void *owner, s16 *pos, s16 value, s16 offset,
+void ScrollIndicator_setup(ScrollIndicator *self, void *holder, void *owner, Point pos, s16 value, s16 offset,
                            const u16 *widths);
 void ScrollIndicator_setHeight(void *self, s32 value);
 void ScrollIndicator_setScroll(ScrollIndicator *self, s16 value);
@@ -271,7 +271,7 @@ void ScrollIndicator_updateArrows(ScrollIndicator *self, void *arg);
 void *ScrollIndicator_create(void *holder);
 void ScrollIndicator_delete(void *holder, void *block);
 
-void ManualButton_setup(void *self, s16 *pos, s16 *size, s32 value, s32 a20, s32 a24);
+void ManualButton_setup(void *self, Point pos, Point size, s32 cellSlot, s32 altCellSlot, s32 numberCellSlot);
 void ManualButton_setUseAltCell(void *self, s32 flag);
 void *ManualButton_create(void *holder);
 

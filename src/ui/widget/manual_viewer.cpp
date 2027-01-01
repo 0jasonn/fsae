@@ -328,12 +328,6 @@ void Menu_Create(void *self, void *bufA, s32 bufB, s32 arg5, u16 arg6) {
     MenuWrapper layoutHolder;
     MenuWrapper *layoutPtr;
     void *items2[2];
-    s16 pos1[2];
-    s16 pos2[2];
-    s16 size1[2];
-    s16 pos3[2];
-    s16 pos4[2];
-    s16 size2[2];
 
     Menu_SetupDisplay();
     menu->scriptMounted = NarcArchive_Mount(&menu->scriptArchive, "M2M", (u8 *)bufA) != 0;
@@ -361,17 +355,11 @@ void Menu_Create(void *self, void *bufA, s32 bufB, s32 arg5, u16 arg6) {
     menu->titleBar = PageHeaderPanel_create(&holder);
     PageHeaderPanel_setup((PageHeaderPanel *)menu->titleBar, menu->subObjPool, (s32)menu->textSources);
     menu->views[0] = (ScrollIndicator *)ScrollIndicator_create(&holder);
-    pos1[0] = 0xf9;
-    pos1[1] = 0x69;
-    ScrollIndicator_setup(menu->views[0], &holder, menu->subObjPool, pos1, 0xae, 0xae, subArrowCells);
+    ScrollIndicator_setup(menu->views[0], &holder, menu->subObjPool, Point(0xf9, 0x69), 0xae, 0xae, subArrowCells);
     items[0] = menu->titleBar;
     items[1] = menu->views[0];
     menu->subWidgets = UIPanel_create(&holder);
-    size1[0] = 0x100;
-    size1[1] = 0xc0;
-    pos2[0] = 0;
-    pos2[1] = 0;
-    UIPanel_setChildren(menu->subWidgets, &holder, items, 2, pos2, size1);
+    UIPanel_setChildren(menu->subWidgets, &holder, items, 2, Point(0, 0), Point(0x100, 0xc0));
     Menu_LoadManual(menu, arg6);
 
     NTFileHeader *file = (NTFileHeader *)((ResourceAccessor &)menu->sub.commonResources).find(0x6e747067, "000uitext");
@@ -390,17 +378,11 @@ void Menu_Create(void *self, void *bufA, s32 bufB, s32 arg5, u16 arg6) {
                   menu->soundPool);
     menu->scrollButtons = menu->listCtrl->scrollButtons;
     menu->views[1] = (ScrollIndicator *)ScrollIndicator_create(&holder);
-    pos3[0] = 0xf9;
-    pos3[1] = -13;
-    ScrollIndicator_setup(menu->views[1], &holder, menu->mainObjPool, pos3, 0x142, 0xae, mainArrowCells);
+    ScrollIndicator_setup(menu->views[1], &holder, menu->mainObjPool, Point(0xf9, -13), 0x142, 0xae, mainArrowCells);
     items2[0] = menu->listCtrl;
     items2[1] = menu->views[1];
     menu->mainWidgets = UIPanel_create(&holder);
-    size2[0] = 0x100;
-    size2[1] = 0xc0;
-    pos4[0] = 0;
-    pos4[1] = 0;
-    UIPanel_setChildren(menu->mainWidgets, &holder, items2, 2, pos4, size2);
+    UIPanel_setChildren(menu->mainWidgets, &holder, items2, 2, Point(0, 0), Point(0x100, 0xc0));
     Gx_loadPalette(0x7fff);
     Menu_Init(menu);
     Ctrl_waitVBlank();

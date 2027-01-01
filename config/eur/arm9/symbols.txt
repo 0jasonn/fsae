@@ -13456,7 +13456,7 @@ _ZTVN4ntmv3m2d12ManualButtonE kind:data(any) addr:0x02126f30
 _ZTIN4ntmv3m2d15PageHeaderPanelE kind:data(any) addr:0x02126f4c
 _ZTVN4ntmv3m2d15PageHeaderPanelE kind:data(any) addr:0x02126f58
 _ZTSN4ntmv3m2d15PageHeaderPanelE kind:data(any) addr:0x02126f74
-@2429 kind:data(any) addr:0x02126f94 local
+@2463 kind:data(any) addr:0x02126f94 local
 @1646 kind:data(any) addr:0x02126f9c local
 @1647 kind:data(any) addr:0x02126fc4 local
 @1648 kind:data(any) addr:0x02126fe4 local
@@ -13468,16 +13468,16 @@ _ZTSN4ntmv3m2d15PageHeaderPanelE kind:data(any) addr:0x02126f74
 @1637 kind:data(any) addr:0x021270a4 local
 @1638 kind:data(any) addr:0x021270c8 local
 @1639 kind:data(any) addr:0x021270ec local
-@3355 kind:data(any) addr:0x02127110 local
-@3356 kind:data(any) addr:0x02127114 local
-@3357 kind:data(any) addr:0x02127120 local
-@3358 kind:data(any) addr:0x0212712c local
-@3359 kind:data(any) addr:0x02127130 local
-@3360 kind:data(any) addr:0x02127150 local
-@3361 kind:data(any) addr:0x0212716c local
-@3681 kind:data(any) addr:0x02127178 local
-@3682 kind:data(any) addr:0x02127180 local
-@3711 kind:data(any) addr:0x02127188 local
+@3405 kind:data(any) addr:0x02127110 local
+@3406 kind:data(any) addr:0x02127114 local
+@3407 kind:data(any) addr:0x02127120 local
+@3408 kind:data(any) addr:0x0212712c local
+@3409 kind:data(any) addr:0x02127130 local
+@3410 kind:data(any) addr:0x02127150 local
+@3411 kind:data(any) addr:0x0212716c local
+@3731 kind:data(any) addr:0x02127178 local
+@3732 kind:data(any) addr:0x02127180 local
+@3761 kind:data(any) addr:0x02127188 local
 OamRing_copyFuncs kind:data(any) addr:0x02127194 local
 _ZZ18subTask_game_startvE18gameStartIdleLimit kind:data(any) addr:0x021271a8 local
 knifeManualResourceName kind:data(any) addr:0x021271ac local

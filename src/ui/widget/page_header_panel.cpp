@@ -11,20 +11,10 @@
 
 PageHeaderPanel::PageHeaderPanel() : text(NULL) {}
 
-// PageHeaderPanel_setup(self, owner, value) (0x020bbba0, provisional name): sets the geometry of self through
-// UIStatic_setup with the position (0x80, 9), the size (0x100, 0x12) and the value of ResPlayerPool_add (owner, 0);
-// stores value at +0x1c
+// Places the heading at the top of the screen with cell animation 0 of owner (0x020bbba0, provisional name). value is the pool
+// of text sources.
 void PageHeaderPanel_setup(PageHeaderPanel *self, void *owner, s32 value) {
-    s16 pos[2];
-    s16 size[2];
-    s32 geomValue;
-
-    size[0] = 0x100;
-    size[1] = 0x12;
-    pos[0] = 0x80;
-    pos[1] = 9;
-    geomValue = ResPlayerPool_add(owner, 0);
-    UIStatic_setup(self, pos, size, geomValue);
+    UIStatic_setup(self, Point(0x80, 9), Point(0x100, 0x12), ResPlayerPool_add(owner, 0));
     self->textSources = (void *)value;
 }
 
@@ -32,25 +22,16 @@ void PageHeaderPanel_setup(PageHeaderPanel *self, void *owner, s32 value) {
 // 0x12 wide cell and the text of the row behind it
 void PageHeaderPanel_setText(void *obj, s32 textPtr, s32 number) {
     PageHeaderPanel *self = (PageHeaderPanel *)obj;
-    TclCanvas canvas;
-    s16 tilePos[2];
-    s16 tileSize[2];
-    u16 digits[10];
-    s32 x;
-    const u16 *text;
-
     self->text = (const u16 *)textPtr;
-    x = 0;
-    tileSize[0] = 0x20;
-    tileSize[1] = 2;
-    tilePos[0] = x;
-    tilePos[1] = x;
-    TclCanvas_initObj(&canvas, 1, tilePos, tileSize, ((CtrlSourcePool *)self->textSources)->source, 0);
+    s32 x = 0;
+    TclCanvas canvas;
+    TclCanvas_initObj(&canvas, 1, Point(0, 0), Point(0x20, 2), ((CtrlSourcePool *)self->textSources)->source, 0);
     if (number != 0xffff) {
+        u16 digits[10];
         Wstr_Snprintf(digits, 10, (const u16 *)L"%u", number + 1);
         TextCanvas_DrawTextRect(&canvas.drawer, 0, 0, 0x12, 0x10, 1, 0x480, digits, StepOf(&canvas));
         x = 0x16;
     }
-    text = self->text;
+    const u16 *text = self->text;
     TextCanvas_DrawText(&canvas.drawer, x, 8, 1, 0x20a, text, StepOf(&canvas));
 }

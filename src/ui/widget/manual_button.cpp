@@ -9,20 +9,12 @@
 
 ManualButton::ManualButton() : altCellSlot(-1), numberCellSlot(-1), useAltCell(0), selected(0) {}
 
-// ManualButton_setup(self, pos, size, value, a20, a24) (0x020bba38, provisional name): copies the size and the
-// position (two halfwords each) into locals, calls ObjButton_setup with them and value, then stores a20 at +0x20
-// and a24 at +0x24. The last two arguments are on the stack.
-void ManualButton_setup(void *self, s16 *pos, s16 *size, s32 value, s32 a20, s32 a24) {
-    s16 posCopy[2];
-    s16 sizeCopy[2];
-
-    sizeCopy[0] = size[0];
-    sizeCopy[1] = size[1];
-    posCopy[0] = pos[0];
-    posCopy[1] = pos[1];
-    ObjButton_setup(self, posCopy, sizeCopy, value);
-    ((ManualButton *)self)->altCellSlot = a20;
-    ((ManualButton *)self)->numberCellSlot = a24;
+// Places the button and gives it its cell animations: its own, the one for useAltCell and the one of its number, -1 for none
+// (0x020bba38, provisional name).
+void ManualButton_setup(void *self, Point pos, Point size, s32 cellSlot, s32 altCellSlot, s32 numberCellSlot) {
+    ObjButton_setup(self, pos, size, cellSlot);
+    ((ManualButton *)self)->altCellSlot = altCellSlot;
+    ((ManualButton *)self)->numberCellSlot = numberCellSlot;
 }
 
 // Draws the button when it is on screen (0x020bba88): the cell with the number when there is one, then the button itself.

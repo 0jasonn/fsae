@@ -26,10 +26,10 @@ void *UIPanel_create(void *holder) {
 }
 
 // Creates a UIElement with the given position and size.
-void *UIElement_createWithRect(void *holder, Point *position, Point *size) {
+void *UIElement_createWithRect(void *holder, Point pos, Point size) {
     void *obj = NNS_FndAllocFromAllocator(*(void **)holder, sizeof(UIElement));
     if (obj != NULL) {
-        return new (obj) UIElement(*position, *size);
+        return new (obj) UIElement(pos, size);
     }
     return NULL;
 }

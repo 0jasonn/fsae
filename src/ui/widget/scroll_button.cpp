@@ -37,31 +37,15 @@ static const ScrollButtonParam scrollButtonParams[2] = {{0x19, 6}, {-25, 5}};
 // ScrollButton_setup(self, holder, owner, pos, value) (0x020b8440, provisional name): creates the two children
 // (ObjButton_create), gives each its geometry from scrollButtonParams and the value of ResPlayerPool_add, sets the group items
 // from pos and the fixed size 0x65 x 0x14, then stores value at +0x1e
-void ScrollButton_setup(ScrollButton *self, void *holder, void *owner, s16 *pos, s16 value) {
+void ScrollButton_setup(ScrollButton *self, void *holder, void *owner, Point pos, s16 value) {
     void *items[2];
-    s16 childPos[2];
-    s16 childSize[2];
-    s16 groupPos[2];
-    s16 groupSize[2];
-    void *child;
-    s32 geomValue;
-    s32 i;
 
-    for (i = 0; i < 2; i++) {
-        child = ObjButton_create(holder);
-        childSize[0] = 0x33;
-        childSize[1] = 0x14;
-        childPos[1] = 0;
-        childPos[0] = scrollButtonParams[i].x;
-        geomValue = ResPlayerPool_add(owner, scrollButtonParams[i].cell);
-        ObjButton_setup(child, childPos, childSize, geomValue);
+    for (s32 i = 0; i < 2; i++) {
+        void *child = ObjButton_create(holder);
+        ObjButton_setup(child, Point(scrollButtonParams[i].x, 0), Point(0x33, 0x14), ResPlayerPool_add(owner, scrollButtonParams[i].cell));
         items[i] = child;
     }
-    groupSize[0] = 0x65;
-    groupSize[1] = 0x14;
-    groupPos[0] = pos[0];
-    groupPos[1] = pos[1];
-    UIPanel_setChildren(self, holder, items, 2, groupPos, groupSize);
+    UIPanel_setChildren(self, holder, items, 2, pos, Point(0x65, 0x14));
     self->viewHeight = value;
 }
 

@@ -10,7 +10,7 @@ UIPanel::UIPanel() : children(NULL), childCount(0) {}
 
 // UIPanel_setChildren(self, holder, src, count, pos, size) (0x020b8078, provisional name): allocates the item array
 // of count pointers, copies src into it, and sets the offset from pos and the size from size
-void UIPanel_setChildren(void *selfv, void *holder, void **src, s32 count, s16 *pos, s16 *size) {
+void UIPanel_setChildren(void *selfv, void *holder, void **src, s32 count, Point pos, Point size) {
     UIPanel *self = (UIPanel *)selfv;
     s32 i;
 
@@ -19,10 +19,10 @@ void UIPanel_setChildren(void *selfv, void *holder, void **src, s32 count, s16 *
     for (i = 0; i < count; i++) {
         self->children[i] = (UIElement *)src[i];
     }
-    self->offsetX = pos[0];
-    self->offsetY = pos[1];
-    self->sizeX = size[0];
-    self->sizeY = size[1];
+    self->offsetX = pos.x;
+    self->offsetY = pos.y;
+    self->sizeX = size.x;
+    self->sizeY = size.y;
 }
 
 // UIPanel_allocChildren(holder, count) (0x020b80ec, provisional name): allocates count pointers (at least one) from
