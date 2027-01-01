@@ -4,12 +4,9 @@
 #include "global.h"
 #include "actor/object/tama04_2.h"
 #include "actor/object/tama05.h"
+#include "actor/object/tama_main.h"
 
 // Actor tama05: a shot that stays on its parent until it is fired (hasshaSet; hassha = launch).
-
-extern "C" {
-void Tama05(Entity *e);
-}
 
 void tama05_init(Entity *e);
 void tama05_wait(Entity *e);

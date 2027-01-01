@@ -95,13 +95,13 @@
     .extern _Z6Randomv
     .extern _Z7fix_divll
     .extern _Z7fix_mulss
-    .extern data_020d41d0
-    .extern data_020d4296
-    .extern data_020d42a2
-    .extern data_020d7dd0
-    .extern data_020d7dd8
+    .extern enemyMainTable
+    .extern absPosObjIds
+    .extern absPosEnemyIds
+    .extern plHitbox
+    .extern tangentTable
     .extern sinTable256
-    .extern data_020dc920
+    .extern tamaMainTable
     .extern data_021166a4
     .extern bgScreenCopyTable
     .extern oamLongSides
@@ -561,7 +561,7 @@ PlDead_Init:
     .word 0x0000fffe ; 02086964
     .word 0x000001aa ; 02086968
     .word 0xfffffffc ; 0208696c
-    .word data_020d7dd0 ; 02086970
+    .word plHitbox ; 02086970
     .word plDeadStepTable ; 02086974
     .word 0x00000080 ; 02086978
     .word 0x000000ae ; 0208697c
@@ -1527,7 +1527,7 @@ PlSink_Submerge:
     .word plMotionStepTable ; 02087084
     .word plAutoWalkStepTable ; 02087088
     .word 0x00000128 ; 0208708c
-    .word data_020d7dd0 ; 02087090
+    .word plHitbox ; 02087090
     .word plDrownStepTable ; 02087094
     .word 0x00000401 ; 02087098
     .word 0x00000014 ; 0208709c
@@ -1591,7 +1591,7 @@ PlInit:
 .L_02087124:
     .word plCollisionMasks ; 02087124
 .L_02087128:
-    .word data_020d7dd0 ; 02087128
+    .word plHitbox ; 02087128
     .size PlInit, . - PlInit
 
     .thumb
@@ -2088,7 +2088,7 @@ PlKobito_Move:
     .word 0x000000c0 ; 020874b0
     .word 0x00000075 ; 020874b4
     .word 0xfffffcff ; 020874b8
-    .word data_020d7dd0 ; 020874bc
+    .word plHitbox ; 020874bc
     .word 0x00000400 ; 020874c0
     .word 0x00000500 ; 020874c4
     .word 0x000001aa ; 020874c8

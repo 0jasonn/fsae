@@ -15035,8 +15035,8 @@ from:0x02085018 kind:load to:0x0212c5bc module:main
 from:0x0208501c kind:load to:0x021185f4 module:main
 from:0x02085020 kind:load to:0x0212c584 module:main
 from:0x020850b4 kind:load to:0x0213492c module:main
-from:0x020850bc kind:load to:0x020d42a2 module:main
-from:0x020850c0 kind:load to:0x020d4296 module:main
+from:0x020850bc kind:load to:0x020d42a4 add:-0x2 module:main
+from:0x020850c0 kind:load to:0x020d4298 add:-0x2 module:main
 from:0x020850c4 kind:load to:0x021181b0 module:main
 from:0x020850cc kind:load to:0x020d7c60 module:main
 from:0x02085278 kind:load to:0x0212c648 module:main
@@ -29152,10 +29152,6 @@ from:0x0211475c kind:load to:0x0205420c module:main
 from:0x02114760 kind:load to:0x02054340 module:main
 from:0x02114764 kind:load to:0x020543ac module:main
 from:0x02114768 kind:load to:0x02054510 module:main
-from:0x0211480c kind:load to:0x020f0015 module:main
-from:0x02114b3c kind:load to:0x0218000d module:main
-from:0x02114b80 kind:load to:0x02fe000d module:dtcm
-from:0x02114f38 kind:load to:0x02140007 module:main
 from:0x02115258 kind:load to:0x02054618 module:main
 from:0x0211525c kind:load to:0x020d8140 module:main
 from:0x02115260 kind:load to:0x020d8140 module:main

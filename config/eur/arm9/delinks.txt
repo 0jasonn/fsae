@@ -1875,7 +1875,7 @@ src/game/check.cpp:
 src/game/hit.cpp:
     complete
     .text       start:0x020248f0 end:0x02025d2c
-    .rodata     start:0x020ce53c end:0x020ce540
+    .rodata     start:0x020ce53c end:0x020cf810
 
 src/game/item.cpp:
     complete
@@ -2360,12 +2360,12 @@ src/game/ending.cpp:
 src/actor/enemy/enemycommon.cpp:
     complete
     .text       start:0x020458f8 end:0x020460e8
-    .rodata     start:0x020d41b0 end:0x020d41d0
+    .rodata     start:0x020d41b0 end:0x020d4298
 
 src/actor/enemy/parse_type_bits.cpp:
     complete
     .text       start:0x020460e8 end:0x02046130
-    .rodata     start:0x020d42b4 end:0x020d42d4
+    .rodata     start:0x020d4298 end:0x020d42d4
 
 src/game/itemregist.cpp:
     complete
@@ -2527,6 +2527,7 @@ src/engine/objwork.cpp:
     complete
     .text       start:0x0204bb9c end:0x0204c2cc
     .rodata     start:0x020d7c60 end:0x020d7c6c
+    .data       start:0x02103c50 end:0x02103c74
 
 src/ui/msgdat.cpp:
     complete
@@ -2567,11 +2568,11 @@ src/game/floor_init.cpp:
 
 src/engine/default_hitbox.cpp:
     complete
-    .rodata     start:0x020d7dc8 end:0x020d7dd0
+    .rodata     start:0x020d7dc8 end:0x020d7dd8
 
 src/engine/sine_table.cpp:
     complete
-    .rodata     start:0x020d7e58 end:0x020d80d8
+    .rodata     start:0x020d7dd8 end:0x020d80d8
 
 src/knife/comm/multisio.cpp:
     complete
@@ -2701,6 +2702,10 @@ src/game/pause.cpp:
     complete
     .text       start:0x02053980 end:0x02053f14
     .data       start:0x0211474c end:0x021147a4
+
+src/game/pl_gfx_frames.cpp:
+    complete
+    .data       start:0x021147a4 end:0x02115258
 
 src/game/pause_move.cpp:
     complete
@@ -3492,6 +3497,7 @@ src/actor/object/hane.cpp:
 src/actor/object/obj_setup.cpp:
     complete
     .text       start:0x0207c648 end:0x0207c7c8
+    .rodata     start:0x020dc920 end:0x020dc968
 
 src/actor/object/tama00.cpp:
     complete
@@ -3708,11 +3714,11 @@ src/gba/gba_cell.s:
 
 src/gba/gba_objwork.s:
     complete
-    .text       start:0x02084374 end:0x020846c4
+    .text       start:0x02084374 end:0x020846b0
 
 src/gba/gba_enemy.s:
     complete
-    .text       start:0x020846c4 end:0x020856cc
+    .text       start:0x020846b0 end:0x020856cc
     .data       start:0x02118158 end:0x02118224
 
 src/gba/gba_object.s:

@@ -11,8 +11,12 @@
 // GetTamaWork, GetTamaWork2, GetChildWork, PutObjWork, DeletePutWork, RegistObjWork, RotateObjWork, SearchWork,
 // SearchWorkNext.
 
-// Update function of each object kind. Still taken from the ROM: kinds 3 and 4 are gba functions without a symbol
-extern EntityFunc objKindMoveFuncs[];
+// Update function of each object kind
+static EntityFunc objKindMoveFuncs[] = {
+    PutObjWork, Entity_DispatchByUnk09, PutObjWork,
+    EnemyMain, TamaMain, PutObjWork,
+    SetMove, PlMain, objDispatchClearContact,
+};
 void RegistCheckTarget(void);
 
 // Object work list of each object kind

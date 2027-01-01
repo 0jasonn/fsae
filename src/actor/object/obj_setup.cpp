@@ -1,9 +1,17 @@
 #include "engine/functions.h"
 #include "engine/player.h"
 #include "actor/object/putobj.h"
+#include "actor/object/tama_main.h"
 #include "global.h"
 
 typedef int (*GetVGroupResultFunc)(Entity *, u16);
+
+// Main function of each tama object
+extern const EntityFunc tamaMainTable[] = {
+    Tama00, Tama01, Tama02, Tama03, Tama04, Tama05,
+    Tama06, Tama07, Tama08, Tama09, Tama0a, Tama0b,
+    Tama0c, Tama0d, Tama0e, tama0f_contact, tama10_dispatch, Tama11,
+};
 
 // TamaInit (0x0207c648): object setup from the tamaInitTable record table; returns 1 when the graphics group
 // could not be taken

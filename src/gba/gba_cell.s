@@ -87,13 +87,13 @@
     .extern _Z6Randomv
     .extern _Z7fix_divll
     .extern _Z7fix_mulss
-    .extern data_020d41d0
-    .extern data_020d4296
-    .extern data_020d42a2
-    .extern data_020d7dd0
-    .extern data_020d7dd8
+    .extern enemyMainTable
+    .extern absPosObjIds
+    .extern absPosEnemyIds
+    .extern plHitbox
+    .extern tangentTable
     .extern sinTable256
-    .extern data_020dc920
+    .extern tamaMainTable
     .extern data_021166a4
     .extern bgScreenCopyTable
     .extern oamLongSides

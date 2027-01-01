@@ -9,4 +9,8 @@
 extern const s16 trigTable[];
 extern const s16 sinTable256[];
 
+// Tangent (0x100 = 1.0) of the middle of each of the 64 steps of a quarter turn. CalculateAngle (gba/gba_object.s) looks up
+// the quotient of two distances in it to get the angle.
+extern const u16 tangentTable[];
+
 #endif

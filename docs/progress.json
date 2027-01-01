@@ -5,7 +5,7 @@
  },
  "assembly": {
   "functions": 201,
-  "bytes": 32674
+  "bytes": 31934
  },
  "library": {
   "functions": 1,
@@ -17,10 +17,10 @@
  },
  "game": {
   "functions": 5448,
-  "bytes": 801382
+  "bytes": 800642
  },
  "total": {
   "functions": 5449,
-  "bytes": 801666
+  "bytes": 800926
  }
 }

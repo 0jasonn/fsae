@@ -152,9 +152,9 @@
     .extern tama07_anims
     .extern tama10_anims
     .extern tama11_anims
-    .extern data_021147a4
-    .extern data_02114a68
-    .extern data_02114e60
+    .extern plGfxFrames1
+    .extern plGfxFrames0
+    .extern plGfxFrames2
     .extern set0d_coinAnims
     .extern set0d_anims
     .extern set4e_anims
@@ -237,13 +237,13 @@
     .extern _Z6Randomv
     .extern _Z7fix_divll
     .extern _Z7fix_mulss
-    .extern data_020d41d0
-    .extern data_020d4296
-    .extern data_020d42a2
-    .extern data_020d7dd0
-    .extern data_020d7dd8
+    .extern enemyMainTable
+    .extern absPosObjIds
+    .extern absPosEnemyIds
+    .extern plHitbox
+    .extern tangentTable
     .extern sinTable256
-    .extern data_020dc920
+    .extern tamaMainTable
     .extern data_021166a4
     .extern bgScreenCopyTable
     .extern oamLongSides
@@ -2213,7 +2213,7 @@ _Z19TurnDirectionTowardP9OBJ_WORK_i:
     push {lr} ; 0208621a push {lr}
     pop {pc} ; 0208621c pop {pc}
     lsl r0, r0, #0 ; 0208621e movs r0, r0
-; (dx, dy) to an angle of 256 steps, 0 up, 0x40 right (arctan table data_020d7dd8); em28, em2c_chain, wanwan.
+; (dx, dy) to an angle of 256 steps, 0 up, 0x40 right (arctan table tangentTable); em28, em2c_chain, wanwan.
     .global _Z14CalculateAngless
     .type _Z14CalculateAngless, @function
 _Z14CalculateAngless:
@@ -2388,7 +2388,7 @@ PushOutPlayersStrict:
     .word 0x00008000 ; 02086358
     .word 0x00004000 ; 0208635c
     .word 0x0000c000 ; 02086360
-    .word data_020d7dd8 ; 02086364
+    .word tangentTable ; 02086364
     .word 0x80000000 ; 02086368
     .word 0x00000106 ; 0208636c
     .word 0x00000280 ; 02086370
@@ -3187,9 +3187,9 @@ gfxSetRowOffsets:
     .global gfxFrameTables
     .type gfxFrameTables, @object
 gfxFrameTables:
-    .word data_02114a68
-    .word data_021147a4
-    .word data_02114e60
+    .word plGfxFrames0
+    .word plGfxFrames1
+    .word plGfxFrames2
     .word set42_gfxFrames
     .size gfxFrameTables, . - gfxFrameTables
 ; DrawEntity: draw list by spriteSettings.drawList

@@ -2,6 +2,7 @@
 #include "ui/stagesel_common.h"
 #include "global.h"
 #include "actor/object/tama02.h"
+#include "actor/object/tama_main.h"
 #include "engine/sound/sound_api.h"
 #include "engine/player.h"
 #include "engine/sine_table.h"
@@ -12,10 +13,6 @@
 
 // Word at offset 4 of the partner: nonzero while the partner is attached (guess).
 #define PARTNER_LINK(partner) (((u32 *)(partner))[1])
-
-extern "C" {
-void Tama02(Entity *e);
-}
 
 void tama02_init(Entity *e);
 void tama02_move(Entity *e);

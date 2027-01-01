@@ -3524,7 +3524,7 @@ _Z8QueueDmamPvt kind:label(thumb) addr:0x020845b0
 _Z9CountBitsm kind:label(thumb) addr:0x02084600
 FindFirstClearBit kind:label(thumb) addr:0x02084634
 _Z7ReadBitPKhi kind:label(thumb) addr:0x02084670
-func_020846c4 kind:function(thumb,size=0x234) addr:0x020846c4
+EnemyMain kind:function(thumb,size=0x50,unknown) addr:0x020846b0
 _Z20ApplyEnemyEventFlagsP9OBJ_WORK_ kind:label(thumb) addr:0x02084700
 _Z13KnockbackMoveP9OBJ_WORK_ kind:label(thumb) addr:0x02084788
 KnockbackMoveFlying kind:label(thumb) addr:0x02084794
@@ -3872,7 +3872,7 @@ GetLayer2ScreenEntry kind:function(thumb,size=0x10) addr:0x0208af18
 Set00 kind:function(thumb,size=0x90) addr:0x0208af28
 set00_init kind:function(thumb,size=0x3f0) addr:0x0208afb8
 Set0f kind:function(thumb,size=0x1cc) addr:0x0208b3d0
-func_0208b5bc kind:function(thumb,size=0x150) addr:0x0208b5bc
+TamaMain kind:function(thumb,size=0x50,unknown) addr:0x0208b5a8
 _Z16tamaMove2ReflectP9OBJ_WORK_ kind:label(thumb) addr:0x0208b628
 tamaMove2 kind:label(thumb) addr:0x0208b644
 tamaMoveFree kind:label(thumb) addr:0x0208b658
@@ -6780,10 +6780,10 @@ encntStateFuncs kind:data(any) addr:0x020d413c local
 encntPosFuncs kind:data(any) addr:0x020d4150 local
 encntStepOffsets kind:data(any) addr:0x020d4170 local
 emBossDropTable kind:data(any) addr:0x020d41b0 local
-data_020d41d0 kind:data(any) addr:0x020d41d0
-data_020d4296 kind:data(any) addr:0x020d4296
-data_020d42a2 kind:data(any) addr:0x020d42a2
-@1510 kind:data(any) addr:0x020d42b4 local
+enemyMainTable kind:data(any) addr:0x020d41d0
+absPosObjIds kind:data(any) addr:0x020d4298
+absPosEnemyIds kind:data(any) addr:0x020d42a4
+@1556 kind:data(any) addr:0x020d42b4 local
 blocks3 kind:data(any) addr:0x020d42d4 local
 blocks2 kind:data(any) addr:0x020d42d7 local
 blocks1 kind:data(any) addr:0x020d42da local
@@ -7383,8 +7383,8 @@ jyouchuuLoadByStage kind:data(any) addr:0x020d7d84 local
 baneyukaCellTable kind:data(any) addr:0x020d7d92 local
 jyouchuuLoadByRoom kind:data(any) addr:0x020d7da8 local
 defaultHitbox kind:data(any) addr:0x020d7dc8
-data_020d7dd0 kind:data(any) addr:0x020d7dd0
-data_020d7dd8 kind:data(any) addr:0x020d7dd8
+plHitbox kind:data(any) addr:0x020d7dd0
+tangentTable kind:data(any) addr:0x020d7dd8
 trigTable kind:data(any) addr:0x020d7e58
 sinTable256 kind:data(any) addr:0x020d7ed8
 titleSetTable kind:data(any) addr:0x020d80d8 local
@@ -7407,7 +7407,7 @@ blocks_clear kind:data(any) addr:0x020d8128 local
 blocks_set kind:data(any) addr:0x020d812d local
 @2353 kind:data(any) addr:0x020d8134 local
 @2351 kind:data(any) addr:0x020d8138 local
-@1856 kind:data(any) addr:0x020d813c local
+@1861 kind:data(any) addr:0x020d813c local
 liftOffsets kind:data(any) addr:0x020d8140 local
 partSizeTable kind:data(any) addr:0x020d8168
 deletedSaveHeader kind:data(any) addr:0x020d851c local
@@ -8086,7 +8086,7 @@ sword_actions kind:data(any) addr:0x020dc71c local
 sword_eventOffsets kind:data(any) addr:0x020dc728 local
 swordSpawnOffsets kind:data(any) addr:0x020dc73c local
 sword_hitboxRects kind:data(any) addr:0x020dc77c local
-data_020dc920 kind:data(any) addr:0x020dc920
+tamaMainTable kind:data(any) addr:0x020dc920
 tama00_hitbox kind:data(any) addr:0x020dc968 local
 tama00_normalActions kind:data(any) addr:0x020dc970 local
 tama00_anim2 kind:data(any) addr:0x020dc97c local
@@ -9984,7 +9984,7 @@ knifeChoiceRows kind:data(any) addr:0x02103bf0 local
 messageStates kind:data(any) addr:0x02103c00 local
 telopStates kind:data(any) addr:0x02103c18 local
 msgMoveTable kind:data(any) addr:0x02103c34 local
-objKindMoveFuncs kind:data(any) addr:0x02103c50
+objKindMoveFuncs kind:data(any) addr:0x02103c50 local
 dialogText kind:data(any) addr:0x02103c74
 dialogResIds kind:data(any) addr:0x02103c78
 dialogResFlags kind:data(any) addr:0x02103c8c
@@ -11736,9 +11736,9 @@ data_021146a0 kind:data(any) addr:0x021146a0
 data_021146a8 kind:data(any) addr:0x021146a8
 pauseHandlerTable kind:data(any) addr:0x0211474c local
 pauseDialogMsgScrn kind:data(any) addr:0x0211476c local
-data_021147a4 kind:data(any) addr:0x021147a4
-data_02114a68 kind:data(any) addr:0x02114a68
-data_02114e60 kind:data(any) addr:0x02114e60
+plGfxFrames1 kind:data(any) addr:0x021147a4
+plGfxFrames0 kind:data(any) addr:0x02114a68
+plGfxFrames2 kind:data(any) addr:0x02114e60
 entityDispatchTable kind:data(any) addr:0x02115258 local
 liftOffsetTables kind:data(any) addr:0x0211525c local
 rankingStepTable kind:data(any) addr:0x02115268 local

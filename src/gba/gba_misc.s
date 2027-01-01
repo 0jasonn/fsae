@@ -84,13 +84,13 @@
     .extern _Z6Randomv
     .extern _Z7fix_divll
     .extern _Z7fix_mulss
-    .extern data_020d41d0
-    .extern data_020d4296
-    .extern data_020d42a2
-    .extern data_020d7dd0
-    .extern data_020d7dd8
+    .extern enemyMainTable
+    .extern absPosObjIds
+    .extern absPosEnemyIds
+    .extern plHitbox
+    .extern tangentTable
     .extern sinTable256
-    .extern data_020dc920
+    .extern tamaMainTable
     .extern data_021166a4
     .extern bgScreenCopyTable
     .extern oamLongSides
@@ -3024,7 +3024,7 @@ set00_init:
 
     .thumb
 ; setMoveTable[15]: effect object, init by type then set0f_typeFuncs[type] (animate and remove, move to a cell, timed
-; AddKakeraFull). Also 0x0208b5a8: main of the tama actors (objKindMoveFuncs[4], data_020dc920[objId]).
+; AddKakeraFull).
     .global Set0f
     .type Set0f, @function
 Set0f:
@@ -3273,16 +3273,22 @@ Set0f:
     .word 0x00004000 ; 0208b59c
     .word 0x000003f0 ; 0208b5a0
     .word flagBits ; 0208b5a4
-    .word 0xb4184673 ; 0208b5a8
-    .word 0x7d021c04 ; 0208b5ac
-    .word 0xd00d2a00 ; 0208b5b0
-    .word 0x88094952 ; 0208b5b4
-    .word 0xd1192900 ; 0208b5b8
 
     .thumb
-    .global func_0208b5bc
-    .type func_0208b5bc, @function
-func_0208b5bc:
+; objKindMoveFuncs[4]: as EnemyMain for the tama objects, with TamaInit and tamaMainTable. (Provisional name.)
+    .global TamaMain
+    .type TamaMain, @function
+TamaMain:
+    mov r3, lr ; 0208b5a8 mov r3, lr
+    push {r3, r4} ; 0208b5aa push {r3, r4}
+    add r4, r0, #0x0 ; 0208b5ac adds r4, r0, #0x0
+    ldrb r2, [r0, #0x14] ; 0208b5ae ldrb r2, [r0, #0x14]
+    cmp r2, #0x0 ; 0208b5b0 cmp r2, #0x0
+    beq .L_0208b5d0 ; 0208b5b2 beq .L_0208b5d0
+    ldr r1, .L_0208b700 ; 0208b5b4 ldr r1, .L_0208b700
+    ldrh r1, [r1, #0x0] ; 0208b5b6 ldrh r1, [r1, #0x0]
+    cmp r1, #0x0 ; 0208b5b8 cmp r1, #0x0
+    bne .L_0208b5f0 ; 0208b5ba bne .L_0208b5f0
     bl UpdateIframes ; 0208b5bc bl UpdateIframes
 .L_0208b5c0:
     add r0, r4, #0x0 ; 0208b5c0 adds r0, r4, #0x0
@@ -3293,6 +3299,7 @@ func_0208b5bc:
     ldr r2, .L_0208b708 ; 0208b5ca ldr r2, .L_0208b708
     mov lr, r2 ; 0208b5cc mov lr, r2
     bx r1 ; 0208b5ce bx r1
+.L_0208b5d0:
     blx TamaInit ; 0208b5d0 blx TamaInit
     cmp r0, #0x0 ; 0208b5d4 cmp r0, #0x0
     beq .L_0208b5c0 ; 0208b5d6 beq #0x208b5c0
@@ -3307,6 +3314,7 @@ func_0208b5bc:
     mov r3, #0x7f ; 0208b5ea movs r3, #0x7f
     and r2, r3 ; 0208b5ec ands r2, r2, r3
     strb r2, [r0, r1] ; 0208b5ee strb r2, [r0, r1]
+.L_0208b5f0:
     bl _Z10DrawEntityP9OBJ_WORK_ ; 0208b5f0 bl _Z10DrawEntityP9OBJ_WORK_
     pop {r3, r4} ; 0208b5f4 pop {r3, r4}
     bx r3 ; 0208b5f6 bx r3
@@ -3456,12 +3464,13 @@ tamaMove3:
     ldr r5, .L_0208b720 ; 0208b6fa ldr r5, .L_0208b720
     ldr r4, [r5, r4] ; 0208b6fc ldr r4, [r5, r4]
     bx r4 ; 0208b6fe bx r4
+.L_0208b700:
     .word data_0212c520 ; 0208b700
 .L_0208b704:
-    .word data_020dc920 ; 0208b704
+    .word tamaMainTable ; 0208b704
 .L_0208b708:
     .word 0x208b5e5 ; 0208b708
-    .size func_0208b5bc, . - func_0208b5bc
+    .size TamaMain, . - TamaMain
     .word 0x000003f1 ; 0208b70c
     .word 0x0000ffff ; 0208b710
     .word layerCollisionMaps ; 0208b714

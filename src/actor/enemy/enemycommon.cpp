@@ -1,5 +1,6 @@
 #include "engine/functions.h"
 #include "actor/enemy/enemycommon.h"
+#include "actor/enemy/enemy_main.h"
 #include "game/ending.h"
 #include "global.h"
 #include "engine/player.h"
@@ -18,6 +19,17 @@ static const u8 emBossDropTable[][4] = {
     {3, 3, 3, 6},
     {3, 3, 6, 6},
     {3, 3, 6, 8},
+};
+
+// Main function of each enemy
+extern const EntityFunc enemyMainTable[] = {
+    em00_main, Em01, em02_main, Em03, em04_main, em05_main, Em06, em07_main,
+    em08_main, Em09, Em0a, Em0b, Em0c, Em0d, Em0e, em0f_main,
+    Em10, Em11, Em12, Em13, Em14, Em15, Em16, Em17,
+    Em18, Em19, Em1a, Em1b, Em1c, Em1d, em1e_main, Em1f,
+    Em20, Em21, Em22, Em23, Em24, Em25, Em26, Em27,
+    Em28, Em29, Em2a, Em2b, Em2c, Em2d, em2e_main, em2f_main,
+    Em30, Enemy_RunHandlerTable,
 };
 
 // Sets up a new enemy from its row of enemyInitTable (graphics, palette, health, attack values, speed); does nothing if
