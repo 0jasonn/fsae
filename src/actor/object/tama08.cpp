@@ -2,9 +2,21 @@
 #include "actor/object/tama08.h"
 #include "engine/player.h"
 #include "global.h"
-#include "actor/object/tama08_2.h"
 
-// Actor tama08: a shot that sticks in walls or bounces off what it hits; also tama09 and the dispatcher of tama10.
+// Actor tama08: a shot that sticks in walls or bounces off what it hits; also tama09.
+
+void tama08_move(Entity *e);
+void tama08_sasari(Entity *e);
+void tama08_kokin(Entity *e);
+void tama08_normal(Entity *e);
+void tama08_damage(Entity *e);
+
+// Indexed by e->action
+static const EntityFunc tama08_normalActions[] = {tama08_init, tama08_wait, tama08_move, tama08_sasari, tama08_kokin};
+static const u8 tama08_hitboxVertical[] = {0, 0, 0, 0, 0, 4, 4, 2}; // Hit box with direction bit 3 clear
+// Indexed by GetObjNextFunction()
+static const EntityFunc tama08_actions[] = {tama08_normal, tama08_damage, PutObjWork, PutObjWork, PutObjWork};
+static const u8 tama08_hitboxHorizontal[] = {0, 0, 4, 0, 0, 0, 2, 4}; // Hit box with direction bit 3 set
 
 // Tama08, 0x0207f84c. Runs the state table entry that GetObjNextFunction picks.
 void Tama08(Entity *e) {
@@ -139,14 +151,4 @@ void Tama09(Entity *e) {
     if (parent->iframes == 0) {
         parent->iframes = 0xf4;
     }
-}
-
-// Runs the state table entry of the actor and removes it when its parent is gone (health 0)
-void tama10_dispatch(Entity *e) {
-    tama10_actions[e->action](e);
-    if (e->parent->health != 0) {
-        return;
-    }
-    HajikeSet(e);
-    PutObjWork(e);
 }

@@ -3343,8 +3343,8 @@ _Z11tama02_moveP9OBJ_WORK_ kind:function(arm,size=0x2fc) addr:0x0207e220
 _Z14tama02_tobashiP9OBJ_WORK_ kind:function(arm,size=0x44) addr:0x0207e51c
 _Z11tobashiInitP9OBJ_WORK_ kind:function(arm,size=0x60) addr:0x0207e560
 _Z6Tama03P9OBJ_WORK_ kind:function(arm,size=0x1c) addr:0x0207e5c0
-_Z10tama03_nopv kind:function(arm,size=0x4) addr:0x0207e5dc
-_Z11tama03_nop2v kind:function(arm,size=0x4) addr:0x0207e5e0
+_Z10tama03_nopP9OBJ_WORK_ kind:function(arm,size=0x4) addr:0x0207e5dc
+_Z11tama03_nop2P9OBJ_WORK_ kind:function(arm,size=0x4) addr:0x0207e5e0
 _Z6Tama04P9OBJ_WORK_ kind:function(arm,size=0x28) addr:0x0207e5e4
 _Z13tama04_normalP9OBJ_WORK_ kind:function(arm,size=0x1c) addr:0x0207e60c
 _Z13tama04_damageP9OBJ_WORK_ kind:function(arm,size=0x28) addr:0x0207e628
@@ -8092,127 +8092,127 @@ sword_eventOffsets kind:data(any) addr:0x020dc728
 swordSpawnOffsets kind:data(any) addr:0x020dc73c
 sword_hitboxRects kind:data(any) addr:0x020dc77c
 data_020dc920 kind:data(any) addr:0x020dc920
-tama00_hitbox kind:data(any) addr:0x020dc968
-tama00_normalActions kind:data(any) addr:0x020dc970
-data_020dc97c kind:data(any) addr:0x020dc97c
-data_020dc98e kind:data(any) addr:0x020dc98e
-data_020dc9a0 kind:data(any) addr:0x020dc9a0
-data_020dc9b2 kind:data(any) addr:0x020dc9b2
-tama00_actions kind:data(any) addr:0x020dc9c4
-data_020dc9d8 kind:data(any) addr:0x020dc9d8
-data_020dc9e8 kind:data(any) addr:0x020dc9e8
-tama0a_actions kind:data(any) addr:0x020dc9ec
-data_020dc9f4 kind:data(any) addr:0x020dc9f4
-tama0a_type0Actions kind:data(any) addr:0x020dca60
-tama0a_type0Hitbox kind:data(any) addr:0x020dca68
-tama0a_type1Hitbox kind:data(any) addr:0x020dca70
-tama0a_type1Actions kind:data(any) addr:0x020dca78
-data_020dca80 kind:data(any) addr:0x020dca80
-data_020dca96 kind:data(any) addr:0x020dca96
-data_020dcaac kind:data(any) addr:0x020dcaac
-tama0c_hitbox kind:data(any) addr:0x020dcab4
-tama0c_actions kind:data(any) addr:0x020dcabc
-tama0d_speeds kind:data(any) addr:0x020dcac8
-tama0d_hitbox kind:data(any) addr:0x020dcad0
-tama0d_dropItems kind:data(any) addr:0x020dcad9
-tama0d_actions kind:data(any) addr:0x020dcaec
-tama0e_dropItems kind:data(any) addr:0x020dcb00
-tama0e_hitbox kind:data(any) addr:0x020dcb08
-tama0f_wallDropWeights kind:data(any) addr:0x020dcb10
-tama0f_pinchDropWeights kind:data(any) addr:0x020dcb13
-tama0f_dropItems kind:data(any) addr:0x020dcb17
-tama0f_animByType kind:data(any) addr:0x020dcb1b
-data_020dcb20 kind:data(any) addr:0x020dcb20
-tama0f_wallMasks kind:data(any) addr:0x020dcb28
-data_020dcb30 kind:data(any) addr:0x020dcb30
-data_020dcb38 kind:data(any) addr:0x020dcb38
-data_020dcb40 kind:data(any) addr:0x020dcb40
-tama0f_actions kind:data(any) addr:0x020dcb48
-tama0f_telopIdsWireless kind:data(any) addr:0x020dcb60
-tama0f_telopIds kind:data(any) addr:0x020dcb68
-data_020dcb70 kind:data(any) addr:0x020dcb70
-tama01_hitbox kind:data(any) addr:0x020dcb74
-data_020dcb7c kind:data(any) addr:0x020dcb7c
-tama01_actions kind:data(any) addr:0x020dcb88
-tama02_tobashiHeights kind:data(any) addr:0x020dcb94
-tama02_actions kind:data(any) addr:0x020dcb98
-tama02_swingRadii kind:data(any) addr:0x020dcba4
-tama03_actions kind:data(any) addr:0x020dcc1c
-data_020dcc24 kind:data(any) addr:0x020dcc24
-data_020dcc36 kind:data(any) addr:0x020dcc36
-data_020dcc48 kind:data(any) addr:0x020dcc48
-data_020dcc5a kind:data(any) addr:0x020dcc5a
-data_020dcc6c kind:data(any) addr:0x020dcc6c
-data_020dcc7c kind:data(any) addr:0x020dcc7c
-tama04_hitbox kind:data(any) addr:0x020dcc80
-tama04_normalActions kind:data(any) addr:0x020dcc88
-data_020dcc94 kind:data(any) addr:0x020dcc94
-tama04_actions kind:data(any) addr:0x020dcca4
-tama05_yOffsets kind:data(any) addr:0x020dccb8
-tama05_hasshaOffsets kind:data(any) addr:0x020dccbc
-tama05_hitbox kind:data(any) addr:0x020dccc4
-tama05_hasshaSounds kind:data(any) addr:0x020dcccc
-data_020dccd4 kind:data(any) addr:0x020dccd4
-data_020dccde kind:data(any) addr:0x020dccde
-data_020dcce8 kind:data(any) addr:0x020dcce8
-data_020dccf2 kind:data(any) addr:0x020dccf2
-tama05_actions kind:data(any) addr:0x020dccfc
-data_020dcd08 kind:data(any) addr:0x020dcd08
-data_020dcd16 kind:data(any) addr:0x020dcd16
-data_020dcd24 kind:data(any) addr:0x020dcd24
-data_020dcd32 kind:data(any) addr:0x020dcd32
-data_020dcd40 kind:data(any) addr:0x020dcd40
-data_020dcd52 kind:data(any) addr:0x020dcd52
-data_020dcd64 kind:data(any) addr:0x020dcd64
-data_020dcd76 kind:data(any) addr:0x020dcd76
-data_020dcd88 kind:data(any) addr:0x020dcd88
-data_020dcd9c kind:data(any) addr:0x020dcd9c
-data_020dcdbc kind:data(any) addr:0x020dcdbc
-data_020dcddc kind:data(any) addr:0x020dcddc
-data_020dcdfc kind:data(any) addr:0x020dcdfc
-data_020dce00 kind:data(any) addr:0x020dce00
-tama06_type1Actions kind:data(any) addr:0x020dce04
-tama06_waitOffsets kind:data(any) addr:0x020dce0c
-tama06_type2Actions kind:data(any) addr:0x020dce14
-tama06_hitbox kind:data(any) addr:0x020dce1c
-tama06_attackTargetOffsets kind:data(any) addr:0x020dce24
-tama06_typeActions kind:data(any) addr:0x020dce2c
-tama06_type1ActionOffsets kind:data(any) addr:0x020dce3c
-tama06_radiusByDirection kind:data(any) addr:0x020dce54
-tama06_type1Offsets kind:data(any) addr:0x020dce74
-tama06_type0Actions kind:data(any) addr:0x020dce94
-data_020dceb8 kind:data(any) addr:0x020dceb8
-tama07_releaseDirJitter kind:data(any) addr:0x020dcec0
-tama07_hitbox kind:data(any) addr:0x020dcec2
-data_020dceca kind:data(any) addr:0x020dceca
-tama07_normalActions kind:data(any) addr:0x020dced4
-data_020dcee0 kind:data(any) addr:0x020dcee0
-data_020dceee kind:data(any) addr:0x020dceee
-data_020dcefc kind:data(any) addr:0x020dcefc
-data_020dcf0a kind:data(any) addr:0x020dcf0a
-tama07_startOffsets kind:data(any) addr:0x020dcf18
-tama07_actions kind:data(any) addr:0x020dcf28
-data_020dcf3c kind:data(any) addr:0x020dcf3c
-tama08_hitboxHorizontal kind:data(any) addr:0x020dcf50
-tama08_hitboxVertical kind:data(any) addr:0x020dcf58
-tama08_normalActions kind:data(any) addr:0x020dcf60
-tama08_actions kind:data(any) addr:0x020dcf74
-data_020dcf88 kind:data(any) addr:0x020dcf88
-tama10_actions kind:data(any) addr:0x020dcf90
-data_020dcf98 kind:data(any) addr:0x020dcf98
-data_020dcfb2 kind:data(any) addr:0x020dcfb2
-tama11_spriteTable kind:data(any) addr:0x020dcfcb
-tama11_hitbox kind:data(any) addr:0x020dcfcc
-tama11_actions kind:data(any) addr:0x020dcfd4
-data_020dcfec kind:data(any) addr:0x020dcfec
-data_020dd004 kind:data(any) addr:0x020dd004
-data_020dd020 kind:data(any) addr:0x020dd020
-tama11_throwHitbox kind:data(any) addr:0x020dd028
-tama11_throwParams kind:data(any) addr:0x020dd030
-throw_probeOffsets kind:data(any) addr:0x020dd038
-tama11_speedTable kind:data(any) addr:0x020dd040
-tama11_zVelTable kind:data(any) addr:0x020dd04c
-Throw_stateTable kind:data(any) addr:0x020dd058
+tama00_hitbox kind:data(any) addr:0x020dc968 local
+tama00_normalActions kind:data(any) addr:0x020dc970 local
+tama00_anim2 kind:data(any) addr:0x020dc97c local
+tama00_anim1 kind:data(any) addr:0x020dc98e local
+tama00_anim0 kind:data(any) addr:0x020dc9a0 local
+tama00_anim3 kind:data(any) addr:0x020dc9b2 local
+tama00_actions kind:data(any) addr:0x020dc9c4 local
+tama00_anims kind:data(any) addr:0x020dc9d8
+tama0a_anims kind:data(any) addr:0x020dc9e8
+tama0a_actions kind:data(any) addr:0x020dc9ec local
+tama0a_anim0 kind:data(any) addr:0x020dc9f4 local
+tama0a_type0Actions kind:data(any) addr:0x020dca60 local
+tama0a_type0Hitbox kind:data(any) addr:0x020dca68 local
+tama0a_type1Hitbox kind:data(any) addr:0x020dca70 local
+tama0a_type1Actions kind:data(any) addr:0x020dca78 local
+tama0b_anim0 kind:data(any) addr:0x020dca80 local
+tama0b_anim1 kind:data(any) addr:0x020dca96 local
+tama0b_anims kind:data(any) addr:0x020dcaac
+tama0c_hitbox kind:data(any) addr:0x020dcab4 local
+tama0c_actions kind:data(any) addr:0x020dcabc local
+tama0d_speeds kind:data(any) addr:0x020dcac8 local
+tama0d_hitbox kind:data(any) addr:0x020dcad0 local
+tama0d_dropItems kind:data(any) addr:0x020dcad9 local
+tama0d_actions kind:data(any) addr:0x020dcaec local
+tama0e_dropItems kind:data(any) addr:0x020dcb00 local
+tama0e_hitbox kind:data(any) addr:0x020dcb08 local
+tama0f_wallDropWeights kind:data(any) addr:0x020dcb10 local
+tama0f_pinchDropWeights kind:data(any) addr:0x020dcb13 local
+tama0f_dropItems kind:data(any) addr:0x020dcb17 local
+tama0f_animByType kind:data(any) addr:0x020dcb1b local
+tama0f_hitbox2 kind:data(any) addr:0x020dcb20 local
+tama0f_wallMasks kind:data(any) addr:0x020dcb28 local
+tama0f_hitbox0 kind:data(any) addr:0x020dcb30 local
+tama0f_hitbox1 kind:data(any) addr:0x020dcb38 local
+tama0f_hitbox3 kind:data(any) addr:0x020dcb40 local
+tama0f_actions kind:data(any) addr:0x020dcb48 local
+@1610 kind:data(any) addr:0x020dcb60 local
+@1612 kind:data(any) addr:0x020dcb68 local
+tama01_anims kind:data(any) addr:0x020dcb70
+tama01_hitbox kind:data(any) addr:0x020dcb74 local
+tama01_anim0 kind:data(any) addr:0x020dcb7c local
+tama01_actions kind:data(any) addr:0x020dcb88 local
+tama02_tobashiHeights kind:data(any) addr:0x020dcb94 local
+tama02_actions kind:data(any) addr:0x020dcb98 local
+tama02_swingRadii kind:data(any) addr:0x020dcba4 local
+tama03_actions kind:data(any) addr:0x020dcc1c local
+tama03_anim2 kind:data(any) addr:0x020dcc24 local
+tama03_anim0 kind:data(any) addr:0x020dcc36 local
+tama03_anim1 kind:data(any) addr:0x020dcc48 local
+tama03_anim3 kind:data(any) addr:0x020dcc5a local
+tama03_anims kind:data(any) addr:0x020dcc6c
+tama04_anims kind:data(any) addr:0x020dcc7c
+tama04_hitbox kind:data(any) addr:0x020dcc80 local
+tama04_normalActions kind:data(any) addr:0x020dcc88 local
+tama04_anim0 kind:data(any) addr:0x020dcc94 local
+tama04_actions kind:data(any) addr:0x020dcca4 local
+tama05_yOffsets kind:data(any) addr:0x020dccb8 local
+tama05_hasshaOffsets kind:data(any) addr:0x020dccbc local
+tama05_hitbox kind:data(any) addr:0x020dccc4 local
+tama05_hasshaSounds kind:data(any) addr:0x020dcccc local
+tama05_anim4 kind:data(any) addr:0x020dccd4 local
+tama05_anim5 kind:data(any) addr:0x020dccde local
+tama05_anim7 kind:data(any) addr:0x020dcce8 local
+tama05_anim6 kind:data(any) addr:0x020dccf2 local
+tama05_actions kind:data(any) addr:0x020dccfc local
+tama05_anim10 kind:data(any) addr:0x020dcd08 local
+tama05_anim11 kind:data(any) addr:0x020dcd16 local
+tama05_anim8 kind:data(any) addr:0x020dcd24 local
+tama05_anim9 kind:data(any) addr:0x020dcd32 local
+tama05_anim1 kind:data(any) addr:0x020dcd40 local
+tama05_anim2 kind:data(any) addr:0x020dcd52 local
+tama05_anim12 kind:data(any) addr:0x020dcd64 local
+tama05_anim0 kind:data(any) addr:0x020dcd76 local
+tama05_anim3 kind:data(any) addr:0x020dcd88 local
+tama05_anims0 kind:data(any) addr:0x020dcd9c
+tama05_anims1 kind:data(any) addr:0x020dcdbc
+tama05_anims2 kind:data(any) addr:0x020dcddc
+tama06_anim1 kind:data(any) addr:0x020dcdfc local
+tama06_anim0 kind:data(any) addr:0x020dce00 local
+tama06_type1Actions kind:data(any) addr:0x020dce04 local
+tama06_waitOffsets kind:data(any) addr:0x020dce0c local
+tama06_type2Actions kind:data(any) addr:0x020dce14 local
+tama06_hitbox kind:data(any) addr:0x020dce1c local
+tama06_attackTargetOffsets kind:data(any) addr:0x020dce24 local
+tama06_typeActions kind:data(any) addr:0x020dce2c local
+tama06_type1ActionOffsets kind:data(any) addr:0x020dce3c local
+tama06_radiusByDirection kind:data(any) addr:0x020dce54 local
+tama06_type1Offsets kind:data(any) addr:0x020dce74 local
+tama06_type0Actions kind:data(any) addr:0x020dce94 local
+tama06_anims kind:data(any) addr:0x020dceb8
+tama07_releaseDirJitter kind:data(any) addr:0x020dcec0 local
+tama07_hitbox kind:data(any) addr:0x020dcec2 local
+tama07_anim4 kind:data(any) addr:0x020dceca local
+tama07_normalActions kind:data(any) addr:0x020dced4 local
+tama07_anim1 kind:data(any) addr:0x020dcee0 local
+tama07_anim0 kind:data(any) addr:0x020dceee local
+tama07_anim2 kind:data(any) addr:0x020dcefc local
+tama07_anim3 kind:data(any) addr:0x020dcf0a local
+tama07_startOffsets kind:data(any) addr:0x020dcf18 local
+tama07_actions kind:data(any) addr:0x020dcf28 local
+tama07_anims kind:data(any) addr:0x020dcf3c
+tama08_hitboxHorizontal kind:data(any) addr:0x020dcf50 local
+tama08_hitboxVertical kind:data(any) addr:0x020dcf58 local
+tama08_normalActions kind:data(any) addr:0x020dcf60 local
+tama08_actions kind:data(any) addr:0x020dcf74 local
+tama10_anims kind:data(any) addr:0x020dcf88
+tama10_actions kind:data(any) addr:0x020dcf90 local
+tama10_anim0 kind:data(any) addr:0x020dcf98 local
+tama10_anim1 kind:data(any) addr:0x020dcfb2 local
+tama11_hitbox kind:data(any) addr:0x020dcfcc local
+tama11_actions kind:data(any) addr:0x020dcfd4 local
+tama11_spriteTable kind:data(any) addr:0x020dcfe0 local
+tama11_anim1 kind:data(any) addr:0x020dcfec local
+tama11_anim0 kind:data(any) addr:0x020dd004 local
+tama11_anims kind:data(any) addr:0x020dd020
+tama11_throwHitbox kind:data(any) addr:0x020dd028 local
+tama11_throwParams kind:data(any) addr:0x020dd030 local
+throw_probeOffsets kind:data(any) addr:0x020dd038 local
+tama11_speedTable kind:data(any) addr:0x020dd040 local
+tama11_zVelTable kind:data(any) addr:0x020dd04c local
+Throw_stateTable kind:data(any) addr:0x020dd058 local
 tamaInitSubTables kind:data(any) addr:0x020dd068
 data_020dd070 kind:data(any) addr:0x020dd070
 data_020dd090 kind:data(any) addr:0x020dd090
@@ -8352,8 +8352,8 @@ data_020dd8c4 kind:data(any) addr:0x020dd8c4
 data_020dd8cc kind:data(any) addr:0x020dd8cc
 data_020dd8d4 kind:data(any) addr:0x020dd8d4
 objColorInfoTable kind:data(any) addr:0x020dd8ec
-actorStateTable kind:data(any) addr:0x020dd980
-wanwan_hitbox kind:data(any) addr:0x020dd988
+wanwan_actions kind:data(any) addr:0x020dd980 local
+wanwan_hitbox kind:data(any) addr:0x020dd988 local
 acceptedSaveNames kind:data(any) addr:0x020dd990
 songGroupRefs kind:data(any) addr:0x020dd99c
 soundGroups kind:data(any) addr:0x020dd9a0
@@ -12229,16 +12229,16 @@ Set_Record12Miss kind:data(any) addr:0x02117af0
 Set_Record12Hit kind:data(any) addr:0x02117af4
 Set_Record11Hit kind:data(any) addr:0x02117b08
 itemLevelThresholds kind:data(any) addr:0x02117b20
-tama0f_hitboxes kind:data(any) addr:0x02117b90
-tama02_dropRupees kind:data(any) addr:0x02117ba0
-tama05_wallMasks kind:data(any) addr:0x02117ba8
-tama10_bobHeights kind:data(any) addr:0x02117bb0
+tama0f_hitboxes kind:data(any) addr:0x02117b90 local
+tama02_dropRupees kind:data(any) addr:0x02117ba0 local
+tama05_wallMasks kind:data(any) addr:0x02117ba8 local
+_ZZ11tama10_moveP9OBJ_WORK_E10bobHeights kind:data(any) addr:0x02117bb0 local
 queueHandlerTable kind:data(any) addr:0x02117bb8
 vgroupRequestTable kind:data(any) addr:0x02117bc4
-yousei_dataIdByStage kind:data(any) addr:0x02117e0c
-fairyDemoMessageByStage kind:data(any) addr:0x02117e10
-yousei_demoTable kind:data(any) addr:0x02117e18
-demolinkPosTable kind:data(any) addr:0x02117e2c
+yousei_dataIdByStage kind:data(any) addr:0x02117e0c local
+fairyDemoMessageByStage kind:data(any) addr:0x02117e10 local
+yousei_demoTable kind:data(any) addr:0x02117e18 local
+demolinkPosTable kind:data(any) addr:0x02117e2c local
 defaultSaveSystemBlock kind:data(any) addr:0x02117e50
 data_02117e60 kind:data(any) addr:0x02117e60
 bgScreenSizeTable kind:data(any) addr:0x02117e64

@@ -9,7 +9,27 @@
 
 // Actor tama0f: the shots of a boss-like parent, one per type, including storm, fire shot and breakable ones.
 
-extern const EntityFunc tama0f_actions[];
+extern "C" void tama0f_init(Entity *e);
+void tama0f_fireshot(Entity *e);
+void tama0f_post(Entity *e);
+void tama0f_demo(Entity *e);
+
+static const u8 tama0f_hitbox0[] = {0, 0, 4, 2, 2, 4, 6, 6};
+static const u16 tama0f_wallMasks[] = {0xe, 0xe000, 0xe0, 0xe00}; // Wall flag per push direction
+static const u8 tama0f_hitbox1[] = {0, 0, 4, 2, 2, 4, 6, 6};
+static const u8 tama0f_hitbox3[] = {0, 0, 4, 2, 2, 4, 1, 1};
+static const u8 tama0f_animByType[] = {8, 7, 11, 4, 4}; // Start animation, indexed by e->type2
+static const u8 tama0f_wallDropWeights[] = {86, 85, 85}; // Weights of tama0f_dropItems when pushed against a wall
+static const u8 tama0f_hitbox2[] = {0, 0xf8, 4, 2, 2, 4, 4, 8};
+// Weights of tama0f_dropItems when pushed from two opposite sides
+static const u8 tama0f_pinchDropWeights[] = {0, 0, 0x80, 0x80};
+// Indexed by e->action
+static const EntityFunc tama0f_actions[] = {
+    tama0f_init, tama0f_storm, tama0f_fireshot, tama0f_post, tama0f_break, tama0f_demo,
+};
+static const u8 tama0f_dropItems[] = {1, 2, 3, 6}; // Items of a broken shot
+// Indexed by e->type2
+static const u8 *tama0f_hitboxes[] = {tama0f_hitbox0, tama0f_hitbox1, tama0f_hitbox2, tama0f_hitbox3};
 
 // tama0f_contact (0x0207d1f4): runs the action, then handles a contact (bit 7 of contactFlags) for a non-zero type2.
 // Contact kind 0 attaches a work object to the touching player (status bit 0x400); kind 1 spawns rupees by type2;
@@ -79,13 +99,6 @@ void tama0f_contact(Entity *e) {
     }
 }
 
-typedef struct TamaTelopIds { u16 ids[3]; } TamaTelopIds;
-extern const TamaTelopIds tama0f_telopIdsWireless;
-extern const TamaTelopIds tama0f_telopIds;
-extern const u8 tama0f_animByType[];
-extern const void *tama0f_hitboxes[]; // writable .data table; a const array makes mwcc drop a store tama0f_init keeps
-
-extern "C" void tama0f_init(Entity *e);
 
 // tama0f_init, 0x0207d3cc. Initialises a tama0f projectile for its type2 variant (0 fireball, 1 homing shot, 2 wait,
 // 3 scatter, 4 hidden storm) and sets the common state.
@@ -116,13 +129,13 @@ void tama0f_init(Entity *e) {
         e->drawFlags.shadowMode = 1;
         e->spriteSettings.shadowType = 0;
         if ((Random() & 3) == 0 && e->parent != 0) {
-            TamaTelopIds listA = tama0f_telopIdsWireless;
-            TamaTelopIds listB = tama0f_telopIds;
+            u16 wirelessTelopIds[] = {0x3ef, 0x3f0, 0x3f1};
+            u16 telopIds[] = {0x3ef, 0x3f0, 0x3f1};
             u16 telopId;
             if (KnifeApp_isWirelessMode(KnifeApp_getInstance()) != 0) {
-                telopId = listA.ids[VARS(Vars_TamaParent, e->parent)->itemIndex];
+                telopId = wirelessTelopIds[VARS(Vars_TamaParent, e->parent)->itemIndex];
             } else {
-                telopId = listB.ids[VARS(Vars_TamaParent, e->parent)->itemIndex];
+                telopId = telopIds[VARS(Vars_TamaParent, e->parent)->itemIndex];
             }
             TelopRequest(telopId);
             VARS(Vars_TamaParent, e->parent)->itemIndex = (VARS(Vars_TamaParent, e->parent)->itemIndex + 1) % 3;
@@ -362,11 +375,6 @@ void tama0f_post(Entity *e) {
     e->statusFlags = e->statusFlags & 0x7f;
     InitAnimationForceUpdate(e, 6);
 }
-
-extern const u8 tama0f_wallDropWeights[];
-extern const u8 tama0f_pinchDropWeights[];
-extern const u8 tama0f_dropItems[];
-extern const u16 tama0f_wallMasks[];
 
 // Falls, then can be pushed by raised shields; pushed against a wall or from two opposite sides it breaks and drops
 // items. Also breaks when the parent's action is below 4. opt_loop_invariants is off: it fixes the register roles of

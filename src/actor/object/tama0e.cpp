@@ -2,6 +2,9 @@
 #include "ui/stagesel_common.h"
 #include "global.h"
 
+static const u8 tama0e_dropItems[] = {0, 0, 2, 3, 7, 0, 1, 2};
+static const u8 tama0e_hitbox[] = {0, 0, 0, 0, 0, 0, 2, 2};
+
 // Tama0e (0x0207d10c): starts on its first action; a hard contact (damage above 6) bursts it (HajikeSet), spawns a
 // child until the game frame counter reaches 0x8ca0 and removes it. Otherwise it is removed when it touches a wall.
 void Tama0e(Entity *e) {

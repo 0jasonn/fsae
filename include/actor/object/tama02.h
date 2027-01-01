@@ -10,9 +10,6 @@ extern "C" {
 void tamaMove2(Entity *e); // label, thumb, no C++ name
 }
 
-extern const EntityFunc tama02_actions[]; // tama02 dispatcher action table, indexed by e->action
-extern const s8 tama02_tobashiHeights[]; // signed byte table, indexed by the parent's kind (parent+0x7c)
-extern const u8 tama02_dropRupees[];
 void tobashiInit(Entity *e); // tobashiInit(OBJ_WORK_*), starts the falling state
 
 // Actor-specific fields of a tama02 actor (its own Entity) and of its parent.

@@ -25,7 +25,6 @@ void breakSmokeSet(Entity *e);       // 0x02067770
 
 // Data
 extern const u8 set2f_hitbox[];                 // hitbox of the lever
-extern const u8 tama0a_type1Hitbox[];                 // hitbox of the tama0a type 1 ball
 extern const u8 *const set25_hitboxTable[];      // hitbox per entity type (declared const: the load is hoisted)
 #include "engine/em12_type_masks.h"
 extern const u32 flagBits[];

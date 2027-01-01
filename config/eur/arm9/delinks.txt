@@ -3787,98 +3787,96 @@ src/actor/object/obj_setup.cpp:
 src/actor/object/tama00.cpp:
     complete
     .text       start:0x0207c7c8 end:0x0207c974
+    .rodata     start:0x020dc968 end:0x020dc9e8
 
 src/actor/object/tama0a.cpp:
     complete
-    .text       start:0x0207c974 end:0x0207cdb4
+    .text       start:0x0207c974 end:0x0207cb1c
+    .rodata     start:0x020dc9e8 end:0x020dca60
 
-src/actor/object/tama0c_init.cpp:
+src/actor/object/tama0b.cpp:
     complete
-    .text       start:0x0207cdb4 end:0x0207ce40
+    .text       start:0x0207cb1c end:0x0207cd98
+    .rodata     start:0x020dca60 end:0x020dcab4
 
 src/actor/object/tama0c.cpp:
     complete
-    .text       start:0x0207ce40 end:0x0207cea8
+    .text       start:0x0207cd98 end:0x0207cea8
+    .rodata     start:0x020dcab4 end:0x020dcac8
 
 src/actor/object/tama0d.cpp:
     complete
     .text       start:0x0207cea8 end:0x0207d10c
+    .rodata     start:0x020dcac8 end:0x020dcb00
 
 src/actor/object/tama0e.cpp:
     complete
     .text       start:0x0207d10c end:0x0207d1f4
+    .rodata     start:0x020dcb00 end:0x020dcb10
 
 src/actor/object/tama0f.cpp:
     complete
     .text       start:0x0207d1f4 end:0x0207df5c
+    .rodata     start:0x020dcb10 end:0x020dcb70
+    .data       start:0x02117b90 end:0x02117ba0
 
 src/actor/object/tama01.cpp:
     complete
     .text       start:0x0207df5c end:0x0207e0b4
+    .rodata     start:0x020dcb70 end:0x020dcb94
 
 src/actor/object/tama02.cpp:
     complete
     .text       start:0x0207e0b4 end:0x0207e5c0
+    .rodata     start:0x020dcb94 end:0x020dcc1c
+    .data       start:0x02117ba0 end:0x02117ba8
+
+src/actor/object/tama03.cpp:
+    complete
+    .text       start:0x0207e5c0 end:0x0207e5e4
+    .rodata     start:0x020dcc1c end:0x020dcc7c
 
 src/actor/object/tama04.cpp:
     complete
-    .text       start:0x0207e5c0 end:0x0207e76c
-
-src/actor/object/tama05_main.cpp:
-    complete
-    .text       start:0x0207e76c end:0x0207e834
+    .text       start:0x0207e5e4 end:0x0207e76c
+    .rodata     start:0x020dcc7c end:0x020dccb8
 
 src/actor/object/tama05.cpp:
     complete
-    .text       start:0x0207e834 end:0x0207ea14
-
-src/actor/object/tama05_prtinfodel.cpp:
-    complete
-    .text       start:0x0207ea14 end:0x0207ea54
-
-src/actor/object/hassha.cpp:
-    complete
-    .text       start:0x0207ea54 end:0x0207ead4
+    .text       start:0x0207e76c end:0x0207ead4
+    .rodata     start:0x020dccb8 end:0x020dcdfc
+    .data       start:0x02117ba8 end:0x02117bb0
 
 src/actor/object/tama06.cpp:
     complete
     .text       start:0x0207ead4 end:0x0207f488
+    .rodata     start:0x020dcdfc end:0x020dcec0
 
 src/actor/object/tama07.cpp:
     complete
     .text       start:0x0207f488 end:0x0207f84c
+    .rodata     start:0x020dcec0 end:0x020dcf50
 
 src/actor/object/tama08.cpp:
     complete
-    .text       start:0x0207f84c end:0x0207fb38
+    .text       start:0x0207f84c end:0x0207faf8
+    .rodata     start:0x020dcf50 end:0x020dcf88
 
-src/actor/object/tama10_init.cpp:
+src/actor/object/tama10.cpp:
     complete
-    .text       start:0x0207fb38 end:0x0207fc20
-
-src/actor/object/tama10_move.cpp:
-    complete
-    .text       start:0x0207fc20 end:0x0207fe14
+    .text       start:0x0207faf8 end:0x0207fe14
+    .rodata     start:0x020dcf88 end:0x020dcfcc
+    .data       start:0x02117bb0 end:0x02117bb8
 
 src/actor/object/tama11.cpp:
     complete
-    .text       start:0x0207fe14 end:0x02080320
+    .text       start:0x0207fe14 end:0x020802e4
+    .rodata     start:0x020dcfcc end:0x020dd028
 
-src/actor/object/tama11_throw_init.cpp:
+src/actor/object/throw.cpp:
     complete
-    .text       start:0x02080320 end:0x02080494
-
-src/actor/object/throw_move.cpp:
-    complete
-    .text       start:0x02080494 end:0x02080560
-
-src/actor/object/throw_throw.cpp:
-    complete
-    .text       start:0x02080560 end:0x02080b54
-
-src/actor/object/throwinit.cpp:
-    complete
-    .text       start:0x02080b54 end:0x02080ca4
+    .text       start:0x020802e4 end:0x02080ca4
+    .rodata     start:0x020dd028 end:0x020dd068
 
 src/engine/cmdqueue.cpp:
     complete
@@ -3890,23 +3888,17 @@ src/engine/mdma.cpp:
 
 src/engine/vgroup.cpp:
     complete
-    .text       start:0x02080e58 end:0x0208139c
+    .text       start:0x02080e58 end:0x02081360
 
 src/actor/object/wanwan.cpp:
     complete
-    .text       start:0x0208139c end:0x02081b64
+    .text       start:0x02081360 end:0x02081b64
+    .rodata     start:0x020dd980 end:0x020dd990
 
 src/game/yousei.cpp:
     complete
-    .text       start:0x02081b64 end:0x02081d3c
-
-src/actor/object/yousei_init.cpp:
-    complete
-    .text       start:0x02081d3c end:0x02081f14
-
-src/game/yousei_demo.cpp:
-    complete
-    .text       start:0x02081f14 end:0x020826b0
+    .text       start:0x02081b64 end:0x020826b0
+    .data       start:0x02117e0c end:0x02117e50
 
 src/game/zelda_ram_initialize.cpp:
     complete

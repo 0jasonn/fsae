@@ -3,6 +3,19 @@
 
 // Actor tama0d: a thrown object that bounces on the ground and drops an item when hit.
 
+void tama0d_init(Entity *e);
+void tama0d_move(Entity *e);
+void tama0d_move2(Entity *e);
+void tama0d_move3(Entity *e);
+void tama0d_move4(Entity *e);
+
+// Indexed by e->action
+static const EntityFunc tama0d_actions[] = {tama0d_init, tama0d_move, tama0d_move2, tama0d_move3, tama0d_move4};
+static const u16 tama0d_speeds[] = {256, 192, 320, 288}; // Random start speed
+// Item released by a hit, 0xff = none
+static const u8 tama0d_dropItems[] = {0, 0xff, 0, 2, 1, 0xff, 0, 1, 2, 0xff, 1, 0, 3, 0xff, 0, 0};
+static const u8 tama0d_hitbox[] = {0, 0, 0, 0, 0, 0, 4, 4, 10};
+
 // Tama0d, 0x0207cea8. A contact flagged with bit 7 (and at least 0x84) releases a random child and removes the
 // actor; otherwise runs the action of the table.
 void Tama0d(Entity *e) {

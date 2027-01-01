@@ -10,11 +10,6 @@ extern "C" {
 int GetObjNextFunction(void); // label, thumb: state index of the Tama07 dispatcher
 }
 
-extern const EntityFunc tama07_normalActions[]; // Tama07 normal action table, indexed by e->action
-extern const EntityFunc tama07_actions[]; // Tama07 dispatcher table, indexed by GetObjNextFunction()
-extern const s16 tama07_startOffsets[]; // (x, y) offsets for tama07_init, indexed by 2 * (direction >> 3)
-extern const u8 tama07_hitbox[]; // hitbox of the Tama07 family
-
 // The parent of a Tama07 actor: the word at 0x64 holds the actor it carries.
 typedef struct Vars_Tama07Parent {
     /* 00 */ u8 unk_00[0x64];

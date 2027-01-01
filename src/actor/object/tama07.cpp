@@ -6,6 +6,29 @@
 
 // Actor tama07: a shot that catches what it hits; a caught player is held and spun (guruguru) until they break free.
 
+void tama07_normal(Entity *e);
+void tama07_damage(Entity *e);
+void tama07_init(Entity *e);
+void tama07_move(Entity *e);
+void tama07_guruguru(Entity *e);
+
+// Indexed by GetObjNextFunction()
+static const EntityFunc tama07_actions[] = {tama07_normal, tama07_damage, tama07_remove, tama07_remove, tama07_remove};
+static const u8 tama07_releaseDirJitter[] = {4, 0xfc}; // Steps added to the released child's direction
+static const u8 tama07_hitbox[] = {0, 0, 4, 2, 2, 4, 4, 4}; // hitbox of the Tama07 family
+static const EntityFunc tama07_normalActions[] = {tama07_init, tama07_move, tama07_guruguru}; // Indexed by e->action
+
+// Animations: frame index, duration, flip and frame bits of every step; bit 0x80 ends the list and is followed by the
+// number of bytes to go back.
+static const u8 tama07_anim0[] = {2, 6, 2, 0, 3, 6, 2, 0, 4, 6, 2, 0x80, 0xc, 0};
+static const u8 tama07_anim1[] = {5, 6, 1, 0, 6, 6, 1, 0, 7, 6, 1, 0x80, 0xc, 0};
+static const u8 tama07_anim2[] = {2, 6, 0, 0, 3, 6, 0, 0, 4, 6, 0, 0x80, 0xc, 0};
+static const u8 tama07_anim3[] = {5, 6, 0, 0, 6, 6, 0, 0, 7, 6, 0, 0x80, 0xc, 0};
+static const u8 tama07_anim4[] = {0, 15, 0, 0, 1, 15, 0, 0x80, 8, 0};
+
+static const s16 tama07_startOffsets[] = {0, -6, 6, 0, 0, 6, -6, 0}; // (x, y) start offset, per direction quarter
+extern const u8 *const tama07_anims[] = {tama07_anim0, tama07_anim1, tama07_anim2, tama07_anim3, tama07_anim4};
+
 // Tama07, 0x0207f488. Runs the state table entry that GetObjNextFunction picks.
 void Tama07(Entity *e) {
     tama07_actions[GetObjNextFunction()](e);

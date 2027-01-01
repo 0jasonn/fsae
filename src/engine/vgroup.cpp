@@ -7,7 +7,7 @@
 #include "engine/obj_list.h"
 
 // Module vgroup: VGroupInit, VGroupManager, GetVGroup, PutVGroup, VGroupLoadWait, GetVgRemain, setVGroup,
-// createVGroup, countVGroupLine, actorDispatch.
+// createVGroup, countVGroupLine.
 
 BOOL MdmaCheck(void);
 
@@ -118,8 +118,6 @@ u8 GetVGroup(Entity *e, u16 id) {
     return 0xff;
 }
 
-extern const EntityFunc actorStateTable[];
-
 // Releases e's VRAM group: takes one use off each of its slots.
 void PutVGroup(Entity *e) {
     VGROUP_ *slot;
@@ -217,12 +215,4 @@ u8 countVGroupLine(u16 id) {
         total += (record[1] + 0x1ff) >> 9;
     } while (record[0] & 0x80000000);
     return total;
-}
-
-// actorDispatch (0x02081360): an action handler from actorStateTable, then DrawEntity. Same shape as Throw.
-void actorDispatch(Entity *e) {
-    if (objActionsFrozen == 0) {
-        actorStateTable[e->action](e);
-    }
-    DrawEntity(e);
 }

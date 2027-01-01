@@ -14471,7 +14471,7 @@ from:0x02080178 kind:arm_call_thumb to:0x02086078 module:main
 from:0x02080184 kind:arm_call_thumb to:0x02085f80 module:main
 from:0x0208018c kind:arm_call to:0x02080238 module:main
 from:0x02080194 kind:load to:0x0212c7c8 module:main
-from:0x02080198 kind:load to:0x020dcfcb module:main
+from:0x02080198 kind:load to:0x020dcfe0 add:-0x15 module:main
 from:0x0208019c kind:load to:0x0212cacc module:main
 from:0x02080224 kind:arm_call to:0x02045f8c module:main
 from:0x02080230 kind:arm_call_thumb to:0x02085f98 module:main

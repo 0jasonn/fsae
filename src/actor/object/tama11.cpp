@@ -2,13 +2,25 @@
 #include "engine/player.h"
 #include "global.h"
 #include "actor/object/tama11.h"
-#include "actor/object/tama11_2.h"
 #include "engine/frame_counter.h"
 
 // Actor tama11: a flying shot with several types that can be thrown back at its parent.
 
 // Entity sprite settings word (0x1c)
 #define SPRITE_WORD(e) (*(u32 *)&(e)->spriteSettings)
+
+void tama11_move1(Entity *e);
+
+// Animations: frame index, duration, flip and frame bits of every step; bit 0x80 ends the list and is followed by the
+// number of bytes to go back.
+static const u8 tama11_anim0[] = {5, 4, 0, 0, 6, 4, 0, 0, 7, 4, 0, 0, 8, 4, 0, 0, 9, 4, 0, 0, 10, 4, 0, 0x80, 0x18, 0};
+static const u8 tama11_anim1[] = {0, 4, 0, 0, 1, 4, 0, 0, 2, 4, 0, 0, 3, 4, 0, 0, 4, 4, 0, 0, 4, 255, 0, 0x80};
+extern const u8 *const tama11_anims[] = {tama11_anim0, tama11_anim1};
+
+// Palettes of the other three players, indexed by palette - 7
+static const u8 tama11_spriteTable[][3] = {{8, 9, 10}, {7, 9, 10}, {7, 8, 10}, {7, 8, 9}};
+static const u8 tama11_hitbox[] = {0, 0, 4, 2, 2, 4, 8, 8};
+static const EntityFunc tama11_actions[] = {tama11_init, tama11_move0, tama11_move1}; // Indexed by e->action
 
 // Runs the state table entry of the actor; once the parent is gone (health 0) the actor is removed
 void Tama11(Entity *e) {
@@ -93,7 +105,7 @@ void tama11_move1(Entity *e) {
             if (VARS(Tama11Vars, e)->phaseLength > e->subtimer) {
                 e->iframes = 0xf0;
                 u32 roll = Random() % (gameState.playerCount - 1);
-                e->spriteSettings.palette = tama11_spriteTable[e->spriteSettings.palette][roll];
+                e->spriteSettings.palette = tama11_spriteTable[e->spriteSettings.palette - 7][roll];
                 e->spriteSettings.basePalette = e->spriteSettings.palette;
                 if (KnifeApp_isWirelessMode(KnifeApp_getInstance()) || Knife_Single_SinglePlay_GetInstance()[1] != 0) {
                     e->direction = e->knockbackDirection;
@@ -165,12 +177,4 @@ void fiveMove(Entity *e) {
     if (e->wallFlags != 0) {
         PutObjWork(e);
     }
-}
-
-// Throw: dispatches on subAction through Throw_stateTable unless the game is paused, then runs DrawEntity.
-void Throw(Entity *e) {
-    if (objActionsFrozen == 0) {
-        Throw_stateTable[e->subAction](e);
-    }
-    DrawEntity(e);
 }

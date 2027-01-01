@@ -16,6 +16,22 @@ extern "C" {
 void Tama02(Entity *e);
 }
 
+void tama02_init(Entity *e);
+void tama02_move(Entity *e);
+void tama02_tobashi(Entity *e);
+
+static u8 tama02_dropRupees[] = {5, 5, 20, 50, 20, 5, 1, 5}; // Rupee values the carried player drops
+// Height at which the partner is thrown off, per parent kind
+static const s8 tama02_tobashiHeights[] = {0, -28, -44, -60};
+// Horizontal and vertical swing radius for every 4 pixels of height
+static const u16 tama02_swingRadii[] = {
+    6, 2, 6, 2, 6, 2, 6, 2, 7, 3, 7, 3, 7, 3, 7, 3,
+    8, 4, 8, 4, 8, 4, 8, 4, 9, 5, 9, 5, 9, 5, 9, 5,
+    10, 6, 10, 6, 10, 6, 10, 6, 11, 7, 11, 7, 11, 7, 11, 7,
+    12, 8, 12, 8, 12, 8, 12, 9, 13, 9, 13, 9,
+};
+static const EntityFunc tama02_actions[] = {tama02_init, tama02_move, tama02_tobashi}; // Indexed by e->action
+
 // Runs the handler of the current action and keeps the partner with it. When its health or the partner is gone, lets
 // the partner go and removes itself.
 void Tama02(Entity *e) {
@@ -61,7 +77,6 @@ void tama02_init(Entity *e) {
 }
 
 extern const s16 trigTable[];
-extern const u16 tama02_swingRadii[];
 
 // Whirls the partner around the child. Either it rises until it is thrown off (a player drops rupees now and then), or
 // the player loses hearts until time, helped by pressing keys, frees them.

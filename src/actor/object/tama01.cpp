@@ -2,8 +2,17 @@
 
 // Actor tama01: a shot that flashes between two palettes and flies until it hits a wall.
 
-extern const EntityFunc tama01_hitbox[];
-extern const EntityFunc tama01_actions[];
+void tama01_init(Entity *e);
+void tama01_move0(Entity *e);
+void tama01_move1(Entity *e);
+
+// Animations: frame index, duration, flip and frame bits of every step; bit 0x80 ends the list and is followed by the
+// number of bytes to go back.
+static const u8 tama01_anim0[] = {0, 8, 0, 1, 1, 8, 0, 0x80, 8, 0};
+
+static const EntityFunc tama01_actions[] = {tama01_init, tama01_move0, tama01_move1};
+static const u8 tama01_hitbox[] = {0, 0, 2, 1, 1, 2, 2, 2};
+extern const u8 *const tama01_anims[] = {tama01_anim0};
 
 // Tama01, 0x0207df5c. A contact with bit 7 set and a kind up to 7 removes the actor; otherwise runs the action.
 void Tama01(Entity *e) {

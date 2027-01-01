@@ -2,24 +2,24 @@
 #include "ui/stagesel_common.h"
 #include "actor/object/tama04_2.h"
 
-// Actor tama04, a shot that is flicked back (hajiki) off walls and hits, and the small actor tama03.
+// Actor tama04: a shot that is flicked back (hajiki) off walls and hits.
 
-extern const EntityFunc tama03_actions[]; // Tama03 action table, indexed by e->action
-extern const EntityFunc tama04_normalActions[]; // tama04_normal action table, indexed by e->action
-extern const EntityFunc tama04_actions[]; // Tama04 action table, indexed by GetObjNextFunction
+void tama04_init(Entity *e);
+void tama04_move(Entity *e);
+void tama04_hajiki(Entity *e);
+void tama04_normal(Entity *e);
+void tama04_damage(Entity *e);
 
-// Tama03, 0x0207e5c0. Runs the action of the current state.
-void Tama03(Entity *e) {
-    tama03_actions[e->action](e);
-}
+// Animations: frame index, duration, flip and frame bits of every step; bit 0x80 ends the list and is followed by the
+// number of bytes to go back.
+static const u8 tama04_anim0[] = {0, 6, 0, 0, 1, 6, 0, 0, 2, 6, 0, 0x80, 0xc, 0};
 
-// tama03_nop, 0x0207e5dc. Does nothing.
-void tama03_nop(void) {
-}
+static const EntityFunc tama04_normalActions[] = {tama04_init, tama04_move, tama04_hajiki}; // Indexed by e->action
+extern const u8 *const tama04_anims[] = {tama04_anim0};
 
-// tama03_nop2, 0x0207e5e0. Does nothing.
-void tama03_nop2(void) {
-}
+static const u8 tama04_hitbox[] = {0, 0, 2, 0, 0, 2, 2, 2}; // hitbox of the tama04 family
+// Indexed by GetObjNextFunction()
+static const EntityFunc tama04_actions[] = {tama04_normal, tama04_damage, PutObjWork, PutObjWork, PutObjWork};
 
 // Tama04, 0x0207e5e4. Runs the state of the kind returned by GetObjNextFunction.
 void Tama04(Entity *e) {

@@ -11,7 +11,4 @@ int tamaMove2(Entity *e);   // thumb label: nonzero while the actor should keep 
 
 void tama07_remove(Entity *e);  // _Z13tama07_removeP9OBJ_WORK_, src/actor/object/tama07.cpp
 
-// Per-type tables (records of 0x94 bytes, indexed by child->type * 0x94)
-extern u8 tama07_releaseDirJitter[];    // +-1 steps for the child's base direction, indexed by Random() & 1
-
 #endif

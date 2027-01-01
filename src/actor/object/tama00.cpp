@@ -3,8 +3,24 @@
 
 // Actor tama00: a shot that flies straight and is flicked away (hajiki) when a wall or a hit turns it back.
 
-extern const EntityFunc tama00_actions[]; // Tama00 action table (indexed by the value of GetObjNextFunction)
-extern const EntityFunc tama00_normalActions[]; // tama00_normal action table, indexed by e->action
+void tama00_normal(Entity *e);
+void tama00_damage(Entity *e);
+void tama00_init(Entity *e);
+void tama00_move(Entity *e);
+void tama00_hajiki(Entity *e);
+
+// Animations: frame index, duration, flip and frame bits of every step; bit 0x80 ends the list and is followed by the
+// number of bytes to go back.
+static const u8 tama00_anim3[] = {0, 3, 0, 0, 1, 3, 0, 0, 2, 3, 0, 0, 3, 3, 0, 0x80, 0x10, 0};
+static const u8 tama00_anim0[] = {0, 2, 0, 0, 3, 2, 0, 0, 2, 2, 0, 0, 1, 2, 0, 0x80, 0x10, 0};
+static const u8 tama00_anim2[] = {0, 3, 0, 0, 3, 3, 0, 0, 2, 3, 0, 0, 1, 3, 0, 0x80, 0x10, 0};
+static const u8 tama00_anim1[] = {0, 2, 0, 0, 1, 2, 0, 0, 2, 2, 0, 0, 3, 2, 0, 0x80, 0x10, 0};
+
+// Indexed by GetObjNextFunction()
+static const EntityFunc tama00_actions[] = {tama00_normal, tama00_damage, PutObjWork, PutObjWork, PutObjWork};
+static const u8 tama00_hitbox[] = {0, 0, 2, 0, 0, 2, 2, 2}; // hitbox of the tama00 actor
+static const EntityFunc tama00_normalActions[] = {tama00_init, tama00_move, tama00_hajiki}; // Indexed by e->action
+extern const u8 *const tama00_anims[] = {tama00_anim0, tama00_anim1, tama00_anim2, tama00_anim3};
 
 // Tama00, 0x0207c7c8. Runs the state of the kind returned by GetObjNextFunction.
 void Tama00(Entity *e) {
@@ -26,8 +42,6 @@ void tama00_damage(Entity *e) {
     e->direction = e->knockbackDirection;
     tama00_hajikiInit(e);
 }
-
-extern const u8 tama00_hitbox[]; // hitbox of the tama00 actor
 
 // Starts the actor: next action, one step up, animation from the direction.
 void tama00_init(Entity *e) {

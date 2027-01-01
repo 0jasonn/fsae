@@ -5,10 +5,22 @@
 #include "engine/misc.h"
 #include "engine/droprupees.h"
 #include "engine/objutil.h"
+#include "engine/obj_list.h"
 
 // The chain dog (wanwan) that follows a player: its links, the biting head and the chain length.
 
-extern const u8 wanwan_hitbox[];
+void wanwan_move(Entity *e);
+
+static const EntityFunc wanwan_actions[] = {wanwan_init, wanwan_move}; // Indexed by e->action
+static const u8 wanwan_hitbox[] = {0, 0, 4, 0, 0, 0, 6, 6}; // Hit box of the head
+
+// Entry of the chain dog: runs the handler of the current action unless the game is paused, then draws it.
+void actorDispatch(Entity *e) {
+    if (objActionsFrozen == 0) {
+        wanwan_actions[e->action](e);
+    }
+    DrawEntity(e);
+}
 
 // Sets up one link of a player's chain dog and creates the next one; the sixth, with type2 bit 7, is the head.
 void wanwan_init(Entity *e) {

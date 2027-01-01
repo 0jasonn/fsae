@@ -10,12 +10,6 @@ extern "C" {
 void tamaMove2(Entity *e); // label, thumb
 }
 
-extern const u8 tama05_hitbox[]; // hitbox of tama05
-extern const s8 tama05_yOffsets[]; // signed offset table indexed by animationState
-extern const u16 tama05_wallMasks[]; // wall mask table indexed by direction >> 3
-extern const s8 tama05_hasshaOffsets[]; // (dx, dy) pairs indexed by 2 * animationState
-extern const u16 tama05_hasshaSounds[]; // sound id indexed by type
-
 void hasshaSet(Entity *e); // original name hasshaSet(OBJ_WORK_*)
 void prtInfoDel(Entity *e); // original name prtInfoDel(OBJ_WORK_*)
 

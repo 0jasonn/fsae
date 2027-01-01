@@ -1,12 +1,11 @@
 #ifndef ACTOR_OBJECT_TAMA11_H
 #define ACTOR_OBJECT_TAMA11_H
 
-// Tama11 / Throw module (src/actor/object/tama11.cpp, throwinit.cpp): the tama11 flying object, the Throw actor and the
+// Tama11 / Throw module (src/actor/object/tama11.cpp, throw.cpp): the tama11 flying object, the Throw actor and the
 // helpers they share.
 #include "engine/functions.h"
 #include "engine/player.h"
 #include "engine/obj_list.h"
-
 
 // Actor-specific fields of tama11 and Throw objects, from 0x64 on (offsets are Entity offsets).
 typedef struct Tama11Vars {
@@ -20,6 +19,7 @@ typedef struct Tama11Vars {
     u8 phaseLength;    // 0x75: subtimer limit that switches tama11_move1 to its second phase
 } Tama11Vars;
 
+void tama11_init(Entity *e); // 0x0207fe64
 void fiveMove(Entity *e);
 void tama11_move0(Entity *e);
 void prtDamage(Entity *e);
@@ -30,14 +30,5 @@ void throwinit(Entity *e);
 void tama11_putObjWorkThunk(Entity *e);
 
 extern "C" void tamaMoveFree(Entity *e);
-
-
-// Rodata tables used by the tama11 / Throw code.
-extern const u8 tama11_spriteTable[][3];
-extern const u8 tama11_throwHitbox[];
-extern const u8 tama11_throwParams[][4];
-extern const EntityFunc Throw_stateTable[];
-extern const s32 tama11_speedTable[];
-extern const s32 tama11_zVelTable[];
 
 #endif

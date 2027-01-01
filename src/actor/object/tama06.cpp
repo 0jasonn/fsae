@@ -5,6 +5,55 @@
 
 // Actor tama06: the thrown piece that circles and lashes out from its parent, and the three pieces that link the two.
 
+void tama06_init(Entity *e);
+void tama06_move(Entity *e);
+void tama06_attackInit(Entity *e);
+void tama06_attack(Entity *e);
+void tama06_attackWait(Entity *e);
+void tama06_attackEnd(Entity *e);
+void tama06_rlittle(Entity *e);
+void tama06_wait(Entity *e);
+void tama06_type0(Entity *e);
+void tama06_type1(Entity *e);
+void tama06_type2(Entity *e);
+void tama06_type2_init(Entity *e);
+void tama06_type1_init(Entity *e);
+
+// Scale per direction for the type0 position helpers
+static const s8 tama06_radiusByDirection[] = {
+    17, 18, 20, 22, 24, 27, 30, 33, 37, 35, 33, 31, 29, 28, 27, 26, 26, 26, 27, 28, 29, 31, 33, 35, 37, 33, 30, 27,
+    24, 22, 20, 18,
+};
+// Indexed by e->action
+static const EntityFunc tama06_type0Actions[] = {
+    tama06_init, tama06_move, tama06_attackInit, tama06_attack, tama06_attackWait, tama06_attackEnd, tama06_rlittle,
+    tama06_wait, tama06_rlarge,
+};
+// (x, y) offsets of the type 1 pieces while the parent is in action 4
+static const s8 tama06_type1ActionOffsets[] = {
+    10, -2, 6, -14, 5, -15, -6, -14, 5, -5, 18, 4, -4, -17, -7, -6, -3, 14, 6, -14, -5, -5, -18, 4,
+};
+// Indexed by e->type
+static const EntityFunc tama06_typeActions[] = {tama06_type0, tama06_type1, tama06_type2, tama06_type2};
+
+// Animations: frame index, duration, flip and frame bits of every step.
+static const u8 tama06_anim0[] = {0, 255, 0, 0x80};
+static const u8 tama06_anim1[] = {1, 255, 0, 0x80};
+
+static const EntityFunc tama06_type2Actions[] = {tama06_type2_init, tama06_type2_move}; // Indexed by e->action
+static const EntityFunc tama06_type1Actions[] = {tama06_type1_init, tama06_type1_move}; // Indexed by e->action
+// (x, y) offsets of type0WaitPosSet, per animationState of the parent
+static const s8 tama06_waitOffsets[] = {8, -9, 2, -10, -4, -8, 2, -5};
+// (x, y) offsets of the type 1 pieces by frame and animation
+static const s8 tama06_type1Offsets[] = {
+    6, -10, 8, -7, 11, -10, 8, -11, 2, -10, -10, -8, -2, -5, 7, -7, -2, -11, -6, -14, -9, -11, -7, -4, 2, -5, 10, -8,
+    -2, -10, -7, -7,
+};
+// (x, y) attack target, per animationState of the parent
+static const s8 tama06_attackTargetOffsets[] = {0, 48, -48, 0, 0, -48, 48, 0};
+static const u8 tama06_hitbox[] = {0, 0, 0, 0, 0, 0, 5, 5}; // hitbox of the Tama06 pieces
+extern const u8 *const tama06_anims[] = {tama06_anim0, tama06_anim1};
+
 // Tama06, 0x0207ead4. Removes the actor when its parent is dead; otherwise runs the state of its type, copies the
 // parent's layer and sprite priority bits, and sets the sprite flag depending on the child and the frame counter.
 void Tama06(Entity *e) {

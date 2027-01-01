@@ -50,16 +50,6 @@ typedef struct SselScrollPair {
 extern const SselScrollPair sselShakeOffsets[5];
 
 extern const u8 sword_swingSoundIds[];
-extern const EntityFunc tama0a_type1Actions[];
-extern const EntityFunc tama0a_type0Actions[];
-extern const u8 tama0a_type0Hitbox[];
-extern const u8 tama0d_dropItems[];
-extern const u8 tama0d_hitbox[];
-extern const u16 tama0d_speeds[];
-extern const u8 tama0e_hitbox[];
-extern const u8 tama0e_dropItems[];
-extern const u8 tama0c_hitbox[];
-extern const EntityFunc tama0d_actions[];
 void tamaMove2Reflect(Entity *e);
 void SKemuriSet(Entity *e);
 extern u8 data_0212ceb4[];
