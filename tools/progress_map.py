@@ -142,7 +142,7 @@ input{background:#161b22;color:#e6edf3;border:1px solid #30363d;border-radius:6p
 p{color:#8b949e}a{color:#58a6ff}
 </style></head><body><main>
 <p>Every ARM9 function of the EUR ROM, in address order, sized by code size. Hover a block for details.
-Source: <a href="https://github.com/0jasonn/fsae">0jasonn/fsae</a>.</p>
+Source: <a href="https://github.com/fsae-research/fsae">fsae-research/fsae</a>.</p>
 <p><input id="q" placeholder="Search function or file name"> <span id="hits"></span></p>
 __SVG__
 <div id="tip"></div>
