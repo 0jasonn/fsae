@@ -16,18 +16,22 @@ struct PaletteSetting {
     u8 pairs[4][2];
 };
 
-// Knife::Message::RenderTarget (0x68 bytes): a rectangle of BG or OBJ text. The vtable pointer is at 0x00 and the
-// character canvas of the target is embedded at 0x04.
+// Knife::Message::RenderTarget (0x68 bytes): a rectangle of BG or OBJ text. The character canvas of the target is
+// embedded at 0x04.
 class RenderTarget {
 public:
+    RenderTarget();
+    virtual ~RenderTarget(); // inline in textrender_scene.cpp
     s32 initialize_forBG(void *area, bool main, int bgIndex, int charOffset, int cellX, int cellY, int widthCells, int heightCells,
                          int extra, const PaletteSetting *palette);                                 // 0x020a4af0
     s32 initialize_forOBJ(void *area, GXOamAttr *oam, bool main, int charOffset, int cellX, int cellY, int widthCells,
                           int heightCells, int attrA, int attrB, bool color256, int extra,
                           const PaletteSetting *palette);                                           // 0x020a4cc4
+    void finalize(void);                                                                            // 0x020a4e8c
     s32 getNumberOfUsingOBJ(void) const;                                                            // 0x020a4ee0
+    void setPictogramOffset(s32 x, s32 y);                                                          // 0x020a4f30
+    void setPictogramPriority(s32 priority);                                                        // 0x020a4f3c
 
-    void *vtbl;                   // 0x00
     NNSG2dCharCanvas canvas;      // 0x04
     u8 initialized;               // 0x1c: set by initialize, cleared by finalize
     u8 unk_1d[3];

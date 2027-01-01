@@ -26,6 +26,8 @@ typedef struct PictCharInfo {
 // Pictogram renderer (Knife::Message::PictogramRenderer). Only the fields the functions use are named.
 class PictogramRenderer {
 public:
+    PictogramRenderer();
+    virtual ~PictogramRenderer();
     void assignOam(GXOamAttr *oam, s32 count);
     void setCharInfo(const PictCharInfo *info);
     void clearAllPictogram(void);
@@ -33,7 +35,6 @@ public:
     s32 renderPictogram(PictogramID id, int x, int y, int priority);
     s32 findEmptyIndex(void) const;
 
-    void *vtbl;            // 0x00
     GXOamAttr *oam;        // 0x04: OAM buffer, one entry per pictogram
     s32 count;             // 0x08: number of pictograms (at most 0x80)
     PictCharInfo charInfo; // 0x0c

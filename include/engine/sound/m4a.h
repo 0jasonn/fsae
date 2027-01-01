@@ -55,15 +55,11 @@ u8 *KnifeApp_getZeldaResource_08ddcc(void *a, s32 id);
 
 // Calls and data of the KnifeApp singleton code
 extern "C" {
-void Knife_Comm_WirelessIcon_WirelessIcon(void *self);
-void Knife_Hud_HudManager_ctor(void *self);
 extern u32 knifeApp_instanceInitFlags;
 extern u8 knifeApp_instance[];
 extern u8 knifeApp_instanceWirelessIcon[];
 extern u8 knifeApp_instanceDtorNode[];
 extern u8 knifeApp_instanceTextTokenizer[];
-extern char Knife_Message_MessageTextRender_vtable[];
-extern char Knife_Message_TextRender_vtable[];
 void m4aSoundResume(void);
 void m4aSongNumSetPlayerValue(u16 songNum, s32 value);
 void m4aSongNumSetVolume(u16 songNum, u16 volume);

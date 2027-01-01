@@ -5,59 +5,43 @@
 #include "global.h"
 #include "knife/comm/knife_comm_icon.h"
 
-// Knife::Comm::WirelessIcon constructor (0x0209a63c): sets the vtable and clears the state through finalize.
+// Knife::Comm::WirelessIcon: the icon of the wireless link.
 
-extern u8 Knife_Comm_WirelessIcon_vtable[];
-extern "C" void Knife_Comm_WirelessIcon_finalize(WirelessIcon *self);
+using namespace Knife::Comm;
 
-// WirelessIcon::WirelessIcon() (0x0209a63c)
-extern "C" WirelessIcon *Knife_Comm_WirelessIcon_WirelessIcon(WirelessIcon *self);
-WirelessIcon *Knife_Comm_WirelessIcon_WirelessIcon(WirelessIcon *self) {
-    *(u8 **)self = Knife_Comm_WirelessIcon_vtable;
-    Knife_Comm_WirelessIcon_finalize(self);
-    return self;
+WirelessIcon::WirelessIcon() {
+    finalize();
 }
 
-// Knife::Comm::WirelessIcon, 0x0209a65c. Empty function (a virtual slot of the icon).
-
-// Knife_Comm_WirelessIcon_nop (0x0209a65c): does nothing
-extern "C" void Knife_Comm_WirelessIcon_nop(void);
-void Knife_Comm_WirelessIcon_nop(void) {
-}
-
-// Knife::Comm::WirelessIcon, 0x0209a660 to 0x0209a6cc: deleting dtor, initialize_16x16_ColorMode and finalize.
-// The functions stay plain extern "C" because twl.cpp refers to initialize by plain name.
-
-// WirelessIcon::~WirelessIcon, deleting dtor (0x0209a660): frees the block and returns it.
-extern "C" WirelessIcon *Knife_Comm_WirelessIcon_dtor_WirelessIcon(WirelessIcon *self);
-WirelessIcon *Knife_Comm_WirelessIcon_dtor_WirelessIcon(WirelessIcon *self) {
-    operator delete(self);
-    return self;
+WirelessIcon::~WirelessIcon() {
 }
 
 // Releases the icon and sets it up again as an enabled 16x16 icon with the colour type and palette given.
-void Knife_Comm_WirelessIcon_initialize_16x16_ColorMode(WirelessIcon *self, u32 colorType, s32 paletteNo) {
-    Knife_Comm_WirelessIcon_finalize(self);
-    self->colorMode = 0;
-    self->unk_06 = 0;
-    self->paletteNo = paletteNo;
-    self->colorType = colorType;
-    self->enabled = 1;
+void WirelessIcon::initialize_16x16_ColorMode(ColorType colorType, int paletteNo) {
+    finalize();
+    colorMode = 0;
+    unk_06 = 0;
+    this->paletteNo = paletteNo;
+    this->colorType = colorType;
+    enabled = 1;
 }
 
 // WirelessIcon::finalize() (0x0209a6a8): clears the state fields.
-void Knife_Comm_WirelessIcon_finalize(WirelessIcon *self) {
-    self->enabled = 0;
-    self->colorMode = 0;
-    self->unk_06 = 0;
-    self->paletteNo = 0;
-    self->charNo = 0;
-    self->x = 0;
-    self->visible = 0;
+void WirelessIcon::finalize(void) {
+    enabled = 0;
+    colorMode = 0;
+    unk_06 = 0;
+    paletteNo = 0;
+    y = 0;
+    x = 0;
+    visible = 0;
 }
 
-extern const u16 wirelessIconPalettes[][8]; // per color type: 8 palette colors (label, then the four bar colors)
-extern const u16 data_020ddb82[][8]; // the same table from its second color
+// Colours of each colour type: two fixed ones, one by link level (-1 to 3: entries 2 to 5), an empty and a full bar
+static const u16 wirelessIconPalettes[][8] = {
+    {0x0000, 0x56b5, 0x145a, 0x1a5e, 0x0246, 0x0246, 0x14a5, 0x7fff},
+    {0x7fff, 0x0000, 0x355e, 0x02de, 0x22a6, 0x22a6, 0x6f7b, 0x0000},
+};
 
 // G2_SetOBJAttr of the NitroSDK, a macro here: the ROM evaluates the effect argument once per use
 #define G2_SetOBJAttr01(effect, x, y, mode, mosaic, shape, color)                                                      \
@@ -73,9 +57,9 @@ extern const u16 data_020ddb82[][8]; // the same table from its second color
         (oam)->attr2 = (u32)(charName) | ((u32)(priority) << 10) | ((u32)(colorParam) << 12);                          \
     } while (0)
 
-// Knife::Comm::WirelessIcon::updateObj(GXOamAttr *, unsigned short *, int) const (0x0209a6cc): writes the OAM entry and
+// WirelessIcon::updateObj(GXOamAttr *, unsigned short *, int) const (0x0209a6cc): writes the OAM entry and
 // the palette of the link level icon; returns whether the icon is active
-BOOL Knife_Comm_WirelessIcon_updateObj(const WirelessIcon *self, GXOamAttr *attr, u16 *pal, s32 prio) {
+BOOL WirelessIcon::updateObj(GXOamAttr *attr, u16 *pal, int charName) const {
     void *manager;
     BOOL active;
     s32 linkLevel;
@@ -83,32 +67,32 @@ BOOL Knife_Comm_WirelessIcon_updateObj(const WirelessIcon *self, GXOamAttr *attr
     s32 state;
 
     manager = Knife_Comm_WirelessManager_getInstance();
-    state = ((const Knife::Comm::WirelessManager *)manager)->getState();
+    state = ((const WirelessManager *)manager)->getState();
     active = 0;
-    if (self->visible != 0 && state != 0) {
+    if (visible != 0 && state != 0) {
         active = 1;
     }
-    if (self->enabled == 0) {
+    if (enabled == 0) {
         return 0;
     }
     linkLevel = Knife_Comm_WirelessManager_sdkGetLinkLevel(manager);
     if (linkLevel < 0) {
         linkLevel = 0;
     }
-    u32 color = self->colorMode != 0;
+    u32 color = colorMode != 0;
     s32 x;
     s32 y;
     s32 palette;
-    palette = self->paletteNo;
-    y = self->charNo;
-    x = self->x;
-    G2_SetOBJAttr(attr, x, y, 0, 0, 0, active ? 0 : 0x200, 0x40000000, color, prio, palette, 0);
+    palette = paletteNo;
+    y = this->y;
+    x = this->x;
+    G2_SetOBJAttr(attr, x, y, 0, 0, 0, active ? 0 : 0x200, 0x40000000, color, charName, palette, 0);
     s32 barIndex = linkLevel + 2;
-    pal[0] = wirelessIconPalettes[self->colorType][0];
-    pal[1] = data_020ddb82[self->colorType][0];
-    pal[2] = wirelessIconPalettes[self->colorType][barIndex];
+    pal[0] = wirelessIconPalettes[colorType][0];
+    pal[1] = wirelessIconPalettes[colorType][1];
+    pal[2] = wirelessIconPalettes[colorType][barIndex];
     for (i = 0; i < 3; i++) {
-        pal[3 + i] = wirelessIconPalettes[self->colorType][(linkLevel > i) ? 7 : 6];
+        pal[3 + i] = wirelessIconPalettes[colorType][(linkLevel > i) ? 7 : 6];
     }
     return active;
 }

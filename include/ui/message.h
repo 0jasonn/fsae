@@ -107,17 +107,16 @@ typedef struct MessageStatics {
     /* 00 */ u8 windowSerial[2];         // message box, telop box: counts the windows, bit 7 set
     /* 04 */ u32 msgAppInfoGetterGuard;  // bit 0: msgAppInfoGetter is constructed
     /* 08 */ u32 telopAppInfoGetterGuard;
-    /* 0c */ KnifeInfoGetter msgAppInfoGetter;
-    /* 18 */ KnifeInfoGetter telopAppInfoGetter;
+    /* 0c */ Knife::Message::KnifeInfoGetter msgAppInfoGetter;
+    /* 18 */ Knife::Message::KnifeInfoGetter telopAppInfoGetter;
     /* 24 */ WindowSlot msgWindowSlots[2];
 } MessageStatics;
 extern MessageStatics messageStatics;
 extern u8 msgChoiceBlock[];
 extern u8 msgChoiceColumns[]; // msgChoiceBlock + 4: column of each choice, through its own symbol
 extern u8 msgChoiceRows[]; // msgChoiceBlock + 8: row of each choice, through its own symbol
-extern KnifeInfoGetter msgAppInfoGetter;
-extern KnifeInfoGetter telopAppInfoGetter;
-extern u8 appInfoGetterVtable[];
+extern Knife::Message::KnifeInfoGetter msgAppInfoGetter;
+extern Knife::Message::KnifeInfoGetter telopAppInfoGetter;
 extern u8 msgCharBuffer[];
 extern WindowSlot telopWindowSlots[];
 extern WindowSlot telopDrawnWindowSlots[];

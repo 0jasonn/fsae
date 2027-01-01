@@ -98,7 +98,7 @@ void Set68(Entity *e);
 void Set69(Entity *e);
 void Set6a(Entity *e);
 void Set6b(Entity *e);
-void subTask_dispatch(Entity *e);
+void Set6c(Entity *e);
 
 extern "C" { // gba code
 void Set00(Entity *e);

@@ -6,32 +6,12 @@
 // Knife::Message::KMsgFileReader, the reader of the message file (KMSG): opening and closing, the binary search of a
 // text header and its conversion to the texts of the ten languages.
 
-// Constructor: sets the vtable and clears the fields. Returns self.
-Knife::Message::KMsgFileReader *Knife_Message_KMsgFileReader_KMsgFileReader(Knife::Message::KMsgFileReader *self) {
-    *(void **)self = &_ZTVN5Knife7Message14KMsgFileReaderE[2];
-    self->finalize();
-    return self;
-}
-
-namespace Knife {
-namespace Message {
-
-// Destructor: closes the file.
-void *KMsgFileReader::dtor(void) {
-    *(void **)this = &_ZTVN5Knife7Message14KMsgFileReaderE[2];
+Knife::Message::KMsgFileReader::KMsgFileReader() {
     finalize();
-    return this;
 }
 
-// Deleting destructor: closes the file and frees the object.
-void *KMsgFileReader::deletingDtor(void) {
-    *(void **)this = &_ZTVN5Knife7Message14KMsgFileReaderE[2];
+Knife::Message::KMsgFileReader::~KMsgFileReader() {
     finalize();
-    operator delete(this);
-    return this;
-}
-
-}
 }
 
 // Knife::Message::KMsgFileReader::initialize (0x0208e20c): accepts a KMSG header with version 1.

@@ -18,13 +18,9 @@ typedef struct LocalizedText {
 }
 }
 
-// Functions the tokenizer calls. readData, the constructor and the destructor are TextReader members with plain names in
-// symbols.txt, so they are called as extern "C" with the reader as the first argument.
+// Functions the tokenizer calls
 extern "C" {
 BOOL Knife_Message_KMsgFileReader_findLocalizedTextByTextID(Knife::Message::KMsgFileReader *self, u32 textId, void *out);
-void Knife_Message_TextReader_TextReader(void *self);
-BOOL Knife_Message_TextReader_readData(void *self, const Knife::Message::Text *text, void *listener);
-void Knife_Message_TextReader_dtor_TextReader_0a23e8(void *self);
 }
 
 #endif

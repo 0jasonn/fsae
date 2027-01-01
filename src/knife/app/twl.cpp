@@ -45,8 +45,8 @@ void twlInitSubDisplay(void) {
     GX_SetBankForSubBG(4);
     GX_SetBankForSubOBJ(8);
     app = KnifeApp_getInstance();
-    Knife_Comm_WirelessIcon_initialize_16x16_ColorMode(&app->wirelessIcon, 1, 0xf);
+    app->wirelessIcon.initialize_16x16_ColorMode(Knife::Comm::WirelessIcon::ColorType_1, 0xf);
     app->wirelessIcon.visible = 1;
     app->wirelessIcon.x = 0;
-    app->wirelessIcon.charNo = 0;
+    app->wirelessIcon.y = 0;
 }

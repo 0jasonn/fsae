@@ -35,22 +35,22 @@ class ITokenAnalyzer {
 public:
     virtual void onReadPlainText(const Text *text);
     virtual void onReadNewLine(void);
-    virtual void onReadWaitTag(s32 value);
-    virtual void onReadAutoTag(s32 value);
+    virtual void onReadWaitTag(int value);
+    virtual void onReadAutoTag(int value);
     virtual void onReadSyncTag(void);
     virtual void onReadNextTag(u32 value);
     virtual void onReadSelectTag(void);
     virtual void onReadTextSETag(Voice voice);
     virtual void onReadPictTag(Pictogram pictogram);
     virtual void onReadButtonTag(Button button);
-    virtual void onReadBlankTag(s32 value);
+    virtual void onReadBlankTag(int value);
     virtual void onReadCenterTag(void);
     virtual void onReadRightTag(void);
-    virtual void onReadSizeTag(s32 value);
+    virtual void onReadSizeTag(int value);
     virtual void onReadColorTag(ColorType color);
     virtual void onReadRubyBeginTag(const Text *text);
     virtual void onReadRubyEndTag(void);
-    virtual void onReadTerminate(void);
+    virtual void onTerminate(void);
 };
 
 // Knife::Message::Token: the base class of the tokens (texttoken.h). Only the destructor has a body, so no vtable is
@@ -62,12 +62,6 @@ public:
     virtual BOOL isEOL(void) const;
     virtual BOOL getText(Text *out) const;
     virtual s32 analyze(ITokenAnalyzer *analyzer, int index) const;
-};
-
-// Knife::Message::TextReader (only the cancel method is used here; readData and the rest live in other units)
-class TextReader {
-public:
-    void cancel(void);
 };
 
 // Knife::Message::ICharacterEncodingScheme: slot 0 reads the first character, slot 1 gives the length of a string
@@ -107,8 +101,8 @@ public:
 // emitted (the implementation is KnifeInfoGetter).
 class IAppInfoGetter {
 public:
-    virtual s32 getVariable(s32 id) const;           // number for a value tag
-    virtual void getText(s32 id, Text *text) const;  // name invented: text for the player name tag
+    virtual s32 getVariable(int index) const;               // number for a value tag
+    virtual void getPlayerName(int index, Text *text) const; // text for the player name tag
 };
 
 // Full-width conversion: one character (0x0208fc84, ces.cpp) and a whole text (0x0208fca8)
@@ -126,6 +120,7 @@ namespace Message {
 // the token pointer array grows up from the bottom (tokens).
 class TextTokenizer {
 public:
+    TextTokenizer();
     BOOL tokenize(u32 textId, Language language, const IAppInfoGetter *appInfo);
     BOOL tokenize(const u16 *str);
     BOOL tokenize(const Text *text);
@@ -156,8 +151,7 @@ public:
     virtual void onReadRubyBeginTag(const Text *text);
     virtual void onReadRubyEndTag(void);
     virtual void onReadError(void);
-    virtual void *dtor(void);         // the destructor
-    virtual void *deletingDtor(void); // the destructor that also frees the object
+    virtual ~TextTokenizer();
 
     KMsgFileReader msgFile;        // 0x04: the message file (16 bytes)
     void *poolBase;                // 0x14
@@ -177,10 +171,8 @@ public:
 }
 
 extern "C" {
-void *Knife_Message_TextTokenizer_TextTokenizer(void *self);
 BOOL Knife_Message_TextTokenizer_initialize(void *self, const void *data, u32 size, void *pool, u32 poolSize);
 void Knife_Message_TextTokenizer_finalize(void *self);
-extern void *_ZTVN5Knife7Message13TextTokenizerE[]; // vtable: the first slot is entry 2
 }
 
 #endif

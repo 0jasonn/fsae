@@ -51,7 +51,7 @@ typedef struct TextRenderSceneInfo {
     s32 charSpacing;               // 0x444
     s32 lineSpacing;               // 0x448
     s32 targetCount;              // 0x44c
-    RenderTargetDesc *targets;    // 0x450
+    const RenderTargetDesc *targets;    // 0x450
 } TextRenderSceneInfo;
 
 class IExTextGetter {

@@ -18,7 +18,7 @@ public:
     void init(void);
 
     /* 000 */ void *heap;
-    /* 004 */ WirelessIcon wirelessIcon;
+    /* 004 */ Knife::Comm::WirelessIcon wirelessIcon;
     /* 020 */ NNSG2dFont font;
     /* 028 */ u8 unk_028[8];
     /* 030 */ void *messageData;              // the message file (KnifeApp_TextTokenizer_initWithData)
@@ -27,7 +27,7 @@ public:
     /* 03c */ void *telopTokenPool;           // 0x400 bytes for telopTokenizer
     /* 040 */ u32 messageDataSize;
     /* 044 */ Knife::Message::TextTokenizer messageTokenizer; // message box, manual and staff roll
-    /* 080 */ KnifeTextRender textRender;
+    /* 080 */ Knife::Message::TextRender textRender;
     /* 108 */ Knife::Message::MessageTextRender messageRender;
     /* 144 */ Knife::Message::MessageTextRender telopRender;
     /* 180 */ Knife::Message::TextTokenizer telopTokenizer;
@@ -39,8 +39,6 @@ public:
 
 extern "C" {
 // Sub-object calls used by the KnifeApp destructor
-Knife::Hud::HudManager *Knife_Hud_HudManager_dtor_HudManager_09e004(Knife::Hud::HudManager *self);
-void Knife_Comm_WirelessIcon_nop(void *member);
 void KnifeApp_loadFont(void *app); // reads the font file
 NNSG2dFont *KnifeApp_getFont(void *app); // the font of the texts (KnifeApp::font)
 // KnifeApp::getZelmapResource(unsigned long) (plain name in symbols.txt). The first argument is the KnifeApp instance.

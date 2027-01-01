@@ -122,7 +122,7 @@ void subTask_game_start_init(void) {
     Knife_Message_setPendingPtr(0);
     app = KnifeApp_getInstance();
     app->wirelessIcon.x = 0;
-    app->wirelessIcon.charNo = 0;
+    app->wirelessIcon.y = 0;
     StartCellIds cellIds = {{9, 8, 11, 10}}; // cell animation of every object
     initCellAnimation(&gameStartWorkPtr->info, 0x18, 0x19);
     for (j = 0; j < 4; j++) {

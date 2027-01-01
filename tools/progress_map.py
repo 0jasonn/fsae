@@ -37,8 +37,10 @@ def load():
             f[1] = min(funcs[i + 1][0] - f[0], 0x1000)
     units = []
     delinks = (ROOT / "config/eur/arm9/delinks.txt").read_text()
-    for m in re.finditer(r"^(src/\S+\.(?:c|cpp)):\n\s+complete\n\s+\.(?:text|init)\s+start:0x([0-9a-f]+) end:0x([0-9a-f]+)", delinks, re.M):
-        units.append((int(m.group(2), 16), int(m.group(3), 16), m.group(1)))
+    for m in re.finditer(r"^(src/\S+\.(?:c|cpp)):\n\s+complete\n((?:[ \t]+\..*\n?)+)", delinks, re.M):
+        # a file with static initialisers has a .text and an .init range
+        for r in re.finditer(r"\.(?:text|init)\s+start:0x([0-9a-f]+) end:0x([0-9a-f]+)", m.group(2)):
+            units.append((int(r.group(1), 16), int(r.group(2), 16), m.group(1)))
     asm = [(int(m.group(2), 16), int(m.group(3), 16), m.group(1)) for m in re.finditer(
         r"^(src/\S+\.s):\n\s+complete\n\s+\.text\s+start:0x([0-9a-f]+) end:0x([0-9a-f]+)", delinks, re.M)]
     sdk = {json.loads(l)["address"] for l in (ROOT / "config/eur/sdk_matches.jsonl").read_text().splitlines() if l.strip()}

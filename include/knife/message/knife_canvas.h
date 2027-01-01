@@ -16,9 +16,9 @@ typedef struct NNSG2dCharCanvasBlockShifts {
 
 struct NNSG2dCharCanvasOps {
     void (*draw)(const NNSG2dCharCanvas *canvas, const NNSG2dFont *font,
-                 s32 x, s32 y, s32 color, const NNSG2dGlyph *glyph);
-    void (*clear)(const NNSG2dCharCanvas *canvas, u32 color);
-    void (*clearArea)(const NNSG2dCharCanvas *canvas, u32 color, s32 x, s32 y, s32 width, s32 height);
+                 int x, int y, int color, const NNSG2dGlyph *glyph);
+    void (*clear)(const NNSG2dCharCanvas *canvas, int color);
+    void (*clearArea)(const NNSG2dCharCanvas *canvas, int color, int x, int y, int width, int height);
 };
 
 // NitroSDK character canvas (NNSG2dCharCanvas): a buffer of 8x8 character cells.
@@ -49,7 +49,7 @@ typedef struct NNSiG2dBitReader {
 
 s32 Knife_CharBytes(const NNSG2dCharCanvas *canvas);
 u32 SpreadColor32(const NNSG2dCharCanvas *canvas, int color);
-void Knife_ClearContinuous(const NNSG2dCharCanvas *canvas, s32 color);
+void Knife_ClearContinuous(const NNSG2dCharCanvas *canvas, int color);
 #ifdef __cplusplus
 extern "C" {
 #endif

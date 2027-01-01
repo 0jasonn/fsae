@@ -1,15 +1,11 @@
-// Knife::Hud::HudManager: the on-screen display of the players (equipment icons, status-up markers, call and game-over
+// HudManager: the on-screen display of the players (equipment icons, status-up markers, call and game-over
 // animations).
 
 #include "engine/functions.h"
 #include "global.h"
 #include "knife/app/knife_hud.h"
-#include "knife/app/knife_hud_layout.h"
-#include "knife/app/knife_hud_setactiveplayer.h"
-#include "engine/hud.h"
 #include "actor/object/set_item_add.h"
 #include "engine/local_player_index.h"
-#include "knife/message/knife_hud.h"
 #include "knife/app/knife_app.h"
 #include "engine/player.h"
 #include "engine/bg_buff.h"
@@ -19,71 +15,184 @@
 #include "engine/misc.h"
 #include "sdk/gx/gx_oam.h"
 #include "knife/app/knife_interp.h"
-#include "engine/knife_interp_decel.h"
+#include "knife/placement_new.h"
+#include "engine/cockpit_state.h"
 
-extern "C" void Knife_Interp_VecFx32__Interp(KnifeHudInterp *self);
-extern "C" void Knife_Hud_HudManager_StatusUpMarker_StatusUpMarker(KnifeHudStatusUpMarker *self);
-extern "C" Knife::Hud::HudManager *Knife_Hud_HudManager_ctor(Knife::Hud::HudManager *self);
-extern "C" Knife::Hud::HudManager *Knife_Hud_HudManager_dtor_HudManager_09e054(Knife::Hud::HudManager *self);
+using namespace Knife;
+using namespace Knife::Hud;
 
-// HudManager::HudManager() (0x0209df50, name invented): vtable, the two arrays of interpolations and markers, then finalize
-Knife::Hud::HudManager *Knife_Hud_HudManager_ctor(Knife::Hud::HudManager *self) {
-    Knife::Hud::HudManager *v = self;
+// One OAM entry as the HUD writes it: attr0 and attr1 together as one word, then attr2
+typedef struct KnifeHudOamEntry {
+    u32 attr01;
+    u16 attr2;
+    u16 unk_06;
+} KnifeHudOamEntry;
 
-    v->vtbl = Knife_HudManager_vtable;
-    __cxa_vec_ctor(&v->interp, 2, sizeof(KnifeHudInterp), (void *)Knife_Interp_VecFx32__Interp, (void *)Knife_Interp_VecFx32_emptyDtor);
-    __cxa_vec_ctor(&v->statusUp, 4, sizeof(KnifeHudStatusUpMarker), (void *)Knife_Hud_HudManager_StatusUpMarker_StatusUpMarker, (void *)Knife_Hud_HudManager_StatusUpMarker_emptyDtor);
-    self->finalize();
-    return self;
+// Offset of the equipment icon from its usual place
+typedef struct KnifeHudEquipOffset {
+    s8 x;
+    s8 y;
+} KnifeHudEquipOffset;
+
+// Positions of the two equipment icons
+typedef struct EquipIconPositions {
+    VecFx32 pos[2];
+} EquipIconPositions;
+
+// Game-over banner of a language: the characters of the banner (0 terminated) and the x position of each
+typedef struct KnifeHudBannerChars {
+    u16 ch[16];
+} KnifeHudBannerChars;
+
+typedef struct KnifeHudBannerX {
+    s32 x[16];
+} KnifeHudBannerX;
+
+// One entry of a glyph lookup table: the character code (0 ends the table), the character number and the OAM shape
+typedef struct KnifeHudGlyphEntry {
+    u32 code;
+    s32 charName;
+    s32 shape;
+} KnifeHudGlyphEntry;
+
+typedef struct KnifeHudGlyphTable {
+    KnifeHudGlyphEntry entry[16];
+} KnifeHudGlyphTable;
+
+// OAM parts of the call arrow of one direction (0x64 bytes): the first entry and then two pairs, one pair is shown at a
+// time (blinking). Each part: offset from the arrow position and the arguments of G2_SetOBJAttr.
+typedef struct KnifeHudCallPart {
+    s32 dx;             // 0x00
+    s32 dy;             // 0x04
+    s32 charName;       // 0x08
+    u32 shape;          // 0x0c
+    u32 effect;         // 0x10
+} KnifeHudCallPart;
+
+typedef struct KnifeHudCallArrow {
+    KnifeHudCallPart part[5];
+} KnifeHudCallArrow;
+
+// Offset of the arrow tip from the clamped player position, per direction
+typedef struct KnifeHudArrowOffset {
+    s32 x;
+    s32 y;
+} KnifeHudArrowOffset;
+
+extern "C" {
+void Knife_Hud_HudManager_updateEquipIcon(HudManager *self, s32 mode);
+s32 Knife_Hud_HudManager_getIconSlot(const HudManager *self, int player);
+void Knife_Hud_HudManager_updateEquipIcon_single(HudManager *self, s32 mode);
+void Knife_Hud_HudManager_updateEquipIcon_wireless(HudManager *self, s32 mode);
+void Knife_Hud_HudManager_updateStatusUp(HudManager *self, s32 mode);
+void Knife_Hud_HudManager_updateCall(HudManager *self, s32 mode);
+void Knife_Hud_HudManager_updateGameOver(HudManager *self, s32 mode);
+void Knife_Hud_HudManager_getPlayerPos(const HudManager *self, int player, VecFx32 *pos);
+void Knife_Hud_HudManager_transferUnactiveEquipIconBasePalette(HudManager *self, int player);
 }
 
-// Knife::Interp<VecFx32>::Interp() (0x0209dfc4): vtable, no time and no function
-void Knife_Interp_VecFx32__Interp(KnifeHudInterp *self) {
-    self->vtbl = Knife_InterpVecFx32_vtable;
-    self->t = 0;
-    self->fn = NULL;
-}
+static const s8 knifeHudArrowBobOffsets[] = {0, -1, -2, 2, 1}; // vertical bob of the arrow, five steps
 
-// Empty destructor of an Interp array element (0x0209dfe0)
-void Knife_Interp_VecFx32_emptyDtor(void *self) {
-}
+// Per item: offset of its icon
+static const KnifeHudEquipOffset knifeHudEquipOffsets[] = {
+    {0, 0}, {0, 0}, {0, 1}, {0, 1}, {0, 0}, {0, 0}, {0, 0}, {1, 1}, {0, 0}, {0, 1}, {0, 0}, {0, 0}, {0, 0},
+    {0, 0}, {0, 0}, {0, 0}, {0, 1}, {0, 0},
+};
 
-// StatusUpMarker::StatusUpMarker() (0x0209dfe4): its interpolation (vtable, no time, no function)
-void Knife_Hud_HudManager_StatusUpMarker_StatusUpMarker(KnifeHudStatusUpMarker *self) {
-    self->interp.vtbl = Knife_InterpVecFx32_vtable;
-    self->interp.t = 0;
-    self->interp.fn = NULL;
-}
+// Characters of the banner in the character data of each type: code, character number, OAM shape
+static const KnifeHudGlyphTable knifeHud_bannerGlyphTable[] = {
+    {{
+        {'G', 0, 0x80000000},
+        {'A', 0x10, 0x80000000},
+        {'M', 0x20, 0x80000000},
+        {'E', 0x30, 0x80000000},
+        {'O', 0x40, 0x80000000},
+        {'V', 0x50, 0x80000000},
+        {'R', 0x60, 0x80000000},
+    }},
+    {{
+        {'F', 0, 0x80008000},
+        {'I', 8, 0x40008000},
+        {'N', 0xc, 0x80008000},
+        {'D', 0x14, 0x80000000},
+        {'E', 0x24, 0x80008000},
+        {'L', 0x64, 0x80008000},
+        {'A', 0x34, 0x80000000},
+        {'P', 0x2c, 0x80008000},
+        {'R', 0x44, 0x80000000},
+        {'T', 0x54, 0x80000000},
+    }},
+};
 
-// Empty destructor of a status-up marker array element (0x0209e000)
-void Knife_Hud_HudManager_StatusUpMarker_emptyDtor(void *self) {
-}
+// Call arrow of each direction
+static const KnifeHudCallArrow knifeHud_callArrowTable[4] = {
+    {{
+        {0, 0, 0x3f4, 0, 0x20000000},
+        {-16, -3, 0x35d, 0x4000, 0x20000000},
+        {-16, -11, 0x35f, 0, 0x20000000},
+        {8, -13, 0x3fe, 0x8000, 0x10000000},
+        {256, 240, 0x300, 0, 0x200},
+    }},
+    {{
+        {0, 0, 0x319, 0, 0},
+        {4, -14, 0x35d, 0x4000, 0},
+        {4, -6, 0x35f, 0, 0},
+        {10, 3, 0x37e, 0x4000, 0x20000000},
+        {256, 240, 0x300, 0, 0x200},
+    }},
+    {{
+        {0, 0, 0x3f4, 0, 0},
+        {8, 4, 0x35d, 0x4000, 0x10000000},
+        {16, 12, 0x35f, 0, 0x10000000},
+        {-10, 4, 0x3fe, 0x8000, 0x20000000},
+        {256, 240, 0x300, 0, 0x200},
+    }},
+    {{
+        {0, 0, 0x319, 0, 0x10000000},
+        {-12, -14, 0x35d, 0x4000, 0x10000000},
+        {-4, -6, 0x35f, 0, 0x10000000},
+        {-18, 3, 0x37e, 0x4000, 0x30000000},
+        {256, 240, 0x300, 0, 0x200},
+    }},
+};
 
-// HudManager::~HudManager() (0x0209e004): finalize, then the two arrays are destroyed
-Knife::Hud::HudManager *Knife_Hud_HudManager_dtor_HudManager_09e004(Knife::Hud::HudManager *self) {
-    Knife::Hud::HudManager *v = self;
+// Offsets of the item icons in the HUD graphics (one variable per item)
+static u32 knifeHudGfxItem9[] = {0x180};
+static u32 knifeHudGfxItem10[] = {0x380};
+static u32 knifeHudGfxItem11[] = {0x780};
+static u32 knifeHudGfxItem12[] = {0x680};
+static u32 knifeHudGfxItem13[] = {0x500};
+static u32 knifeHudGfxNone[] = {0};
+static u32 knifeHudGfxItem6[] = {0x400};
+static u32 knifeHudGfxItem2[] = {0x80};
+static u32 knifeHudGfxItem7[] = {0x100};
+static u32 knifeHudGfxItem14[] = {0x580};
+static u32 knifeHudGfxItem15[] = {0x600};
+static u32 knifeHudGfxItem8[] = {0x480};
+static u32 knifeHudGfxItem3[] = {0x200};
+static u32 knifeHudGfxItem5[] = {0x780};
 
-    v->vtbl = Knife_HudManager_vtable;
-    self->finalize();
-    __cxa_vec_cleanup(&v->statusUp, 4, sizeof(KnifeHudStatusUpMarker), (void *)Knife_Hud_HudManager_StatusUpMarker_emptyDtor);
-    __cxa_vec_cleanup(&v->interp, 2, sizeof(KnifeHudInterp), (void *)Knife_Interp_VecFx32_emptyDtor);
-    return self;
-}
-
-// HudManager::~HudManager() (0x0209e054): the deleting destructor, the same as 0x0209e004 and then operator delete
-Knife::Hud::HudManager *Knife_Hud_HudManager_dtor_HudManager_09e054(Knife::Hud::HudManager *self) {
-    Knife::Hud::HudManager *v = self;
-
-    v->vtbl = Knife_HudManager_vtable;
-    self->finalize();
-    __cxa_vec_cleanup(&v->statusUp, 4, sizeof(KnifeHudStatusUpMarker), (void *)Knife_Hud_HudManager_StatusUpMarker_emptyDtor);
-    __cxa_vec_cleanup(&v->interp, 2, sizeof(KnifeHudInterp), (void *)Knife_Interp_VecFx32_emptyDtor);
-    operator delete(self);
+// HudManager::HudManager() (0x0209df50, name invented): the two arrays of interpolations and markers, then finalize
+HudManager *Knife_Hud_HudManager_ctor(HudManager *self) {
+    ::new (self) HudManager;
     return self;
 }
 
 namespace Knife {
 namespace Hud {
+
+// HudManager::~HudManager() (0x0209e004): finalize, then the two arrays are destroyed
+void *HudManager::dtor() {
+    this->~HudManager();
+    return this;
+}
+
+// HudManager::~HudManager() (0x0209e054): the deleting destructor, the same as 0x0209e004 and then operator delete
+void *HudManager::deletingDtor() {
+    this->~HudManager();
+    operator delete(this);
+    return this;
+}
 
 // HudManager::initialize() (0x0209e0ac): resets the manager and marks it initialized
 void HudManager::initialize(void) {
@@ -94,13 +203,13 @@ void HudManager::initialize(void) {
 // HudManager::finalize (0x0209e0c4): resets the interpolations, the per-player values, the status-up markers, the
 // call animations, the game-over state and the record table
 void HudManager::finalize(void) {
-    Knife::Hud::HudManager *v = this;
-    KnifeHudInterpInit init = knifeHudInterpInit;
+    HudManager *v = this;
+    EquipIconPositions init = {{{0xd1000, 0x12000, 0}, {0xeb000, 0x12000, 0x1000}}};
     s32 i;
 
     v->activePlayer = 0xff;
-    KnifeHudInterp_set(&v->interp[0], init.pos[0], init.pos[0], 0x1000);
-    KnifeHudInterp_set(&v->interp[1], init.pos[1], init.pos[1], 0x1000);
+    v->interp[0].set(init.pos[0], init.pos[0], 0x1000);
+    v->interp[1].set(init.pos[1], init.pos[1], 0x1000);
     v->interpStep = 0x199;
     for (i = 0; i < 4; i++) {
         v->equipItems[i] = 0xff;
@@ -121,7 +230,7 @@ void HudManager::finalize(void) {
 
 // HudManager::update(int) (0x0209e26c): clears the 24 OAM entries of mode, then updates the HUD for the state
 void HudManager::update(int mode) {
-    Knife::Hud::HudManager *v = this;
+    HudManager *v = this;
     s32 i;
     u8 *base;
 
@@ -151,10 +260,8 @@ void HudManager::update(int mode) {
 // HudManager::setActivePlayer(int) (0x0209e31c): a negative player means none. Moves the two equip icons between
 // their idle and active positions, or swings them for the new player, and sends the palette of the unactive icon.
 void HudManager::setActivePlayer(int player) {
-    Knife::Hud::HudManager *v = this;
+    HudManager *v = this;
     s32 previous;
-    EquipIconPositions idle;
-    EquipIconPositions active;
 
     if (player < 0) {
         player = -1;
@@ -163,37 +270,37 @@ void HudManager::setActivePlayer(int player) {
     if (previous == player) {
         return;
     }
-    idle = knifeHudIconIdlePositions;
-    active = knifeHudIconActivePositions;
+    EquipIconPositions idle = {{{0xd1000, 0x12000, 0}, {0xeb000, 0x12000, 0}}};
+    EquipIconPositions active = {{{0xd4000, 0x12000, 0}, {0xe8000, 0x12000, 0}}};
     v->activePlayer = player;
     if (KnifeApp_isWirelessMode(KnifeApp_getInstance())) {
         Knife_Hud_HudManager_transferUnactiveEquipIconBasePalette(this, 0);
         return;
     }
     if (v->activePlayer < 0) {
-        KnifeHudInterp_start(&v->interp[0], Knife::Interp_VecFx32_Linear, idle.pos[0], active.pos[0]);
-        KnifeHudInterp_start(&v->interp[1], Knife::Interp_VecFx32_Linear, idle.pos[1], active.pos[1]);
+        v->interp[0].start(Interp_VecFx32_Linear, idle.pos[0], active.pos[0]);
+        v->interp[1].start(Interp_VecFx32_Linear, idle.pos[1], active.pos[1]);
         v->interpStep = 0x400;
         Knife_Hud_HudManager_transferUnactiveEquipIconBasePalette(this, 1);
     } else if (previous < 0 && v->activePlayer >= 0) {
-        KnifeHudInterp_start(&v->interp[0], Knife::Interp_VecFx32_Linear, active.pos[0], idle.pos[0]);
-        KnifeHudInterp_start(&v->interp[1], Knife::Interp_VecFx32_Linear, active.pos[1], idle.pos[1]);
+        v->interp[0].start(Interp_VecFx32_Linear, active.pos[0], idle.pos[0]);
+        v->interp[1].start(Interp_VecFx32_Linear, active.pos[1], idle.pos[1]);
         v->interpStep = 0x400;
         if (v->activePlayer < 2) {
             Knife_Hud_HudManager_transferUnactiveEquipIconBasePalette(this, 1 - v->activePlayer);
         }
     } else {
-        KnifeInterpRefFn first;
-        KnifeInterpRefFn second;
+        Interp<VecFx32>::Function first;
+        Interp<VecFx32>::Function second;
         if (v->activePlayer == 0) {
-            first = (KnifeInterpRefFn)Knife_Hud_HudManager_interp_EquipIcon;
-            second = Knife::Interp_VecFx32_None;
+            first = interp_EquipIcon;
+            second = Interp_VecFx32_None;
         } else {
-            first = Knife::Interp_VecFx32_None;
-            second = (KnifeInterpRefFn)Knife_Hud_HudManager_interp_EquipIcon;
+            first = Interp_VecFx32_None;
+            second = interp_EquipIcon;
         }
-        KnifeHudInterp_start(&v->interp[0], first, idle.pos[0], idle.pos[0]);
-        KnifeHudInterp_start(&v->interp[1], second, idle.pos[1], idle.pos[1]);
+        v->interp[0].start(first, idle.pos[0], idle.pos[0]);
+        v->interp[1].start(second, idle.pos[1], idle.pos[1]);
         v->interpStep = 0x199;
         if (v->activePlayer < 2) {
             Knife_Hud_HudManager_transferUnactiveEquipIconBasePalette(this, 1 - v->activePlayer);
@@ -212,36 +319,36 @@ void HudManager::setEquipItem(int player, int item) {
 // HudManager::startPowerUpAnim (0x0209e794): starts the status-up marker of a player, sliding between the two
 // power-up positions.
 void Knife_Hud_HudManager_startPowerUpAnim(void *hud, s32 player) {
-    Knife::Hud::HudManager *v = (Knife::Hud::HudManager *)hud;
+    HudManager *v = (HudManager *)hud;
 
     v->statusUp[player].kind = 1;
     v->statusUp[player].timer = 0;
-    VecFx32 from = hudPowerUpAnimFrom;
-    VecFx32 to = hudPowerUpAnimTo;
-    KnifeHudInterp_start(&v->statusUp[player].interp, Knife::Interp_VecFx32_Decel, from, to);
+    VecFx32 from = {-0x8000, 0, 0};
+    VecFx32 to = {-0x8000, -0x20000, 0};
+    v->statusUp[player].interp.start(Interp_VecFx32_Decel, from, to);
 }
 
 // HudManager::startDefenceUpAnim (0x0209e8cc): the same between the two defence-up positions.
 void Knife_Hud_HudManager_startDefenceUpAnim(void *hud, s32 player) {
-    Knife::Hud::HudManager *v = (Knife::Hud::HudManager *)hud;
+    HudManager *v = (HudManager *)hud;
 
     v->statusUp[player].kind = 2;
     v->statusUp[player].timer = 0;
-    VecFx32 from = hudDefenseUpAnimFrom;
-    VecFx32 to = hudDefenseUpAnimTo;
-    KnifeHudInterp_start(&v->statusUp[player].interp, Knife::Interp_VecFx32_Decel, from, to);
+    VecFx32 from = {-0x8000, 0, 0};
+    VecFx32 to = {-0x8000, -0x20000, 0};
+    v->statusUp[player].interp.start(Interp_VecFx32_Decel, from, to);
 }
 
 // HudManager::startSpeedUpAnim (0x0209ea04): starts the status-up marker of a player, sliding between the two
 // speed-up positions.
 void Knife_Hud_HudManager_startSpeedUpAnim(void *hud, s32 player) {
-    Knife::Hud::HudManager *v = (Knife::Hud::HudManager *)hud;
+    HudManager *v = (HudManager *)hud;
 
     v->statusUp[player].kind = 3;
     v->statusUp[player].timer = 0;
-    VecFx32 from = hudSpeedUpAnimFrom;
-    VecFx32 to = hudSpeedUpAnimTo;
-    KnifeHudInterp_start(&v->statusUp[player].interp, Knife::Interp_VecFx32_Decel, from, to);
+    VecFx32 from = {-0x8000, 0, 0};
+    VecFx32 to = {-0x8000, -0x20000, 0};
+    v->statusUp[player].interp.start(Interp_VecFx32_Decel, from, to);
 }
 
 namespace Knife {
@@ -269,11 +376,55 @@ void HudManager::setStateOne(void) {
 }
 }
 
+// X position of every character of the banner
+static const KnifeHudBannerX knifeHud_gameOverCharXTable[] = {
+    {{20, 47, 73, 103, 135, 161, 187, 211}},
+    {{20, 47, 73, 103, 135, 161, 187, 211}},
+    {{20, 47, 73, 103, 135, 161, 187, 211}},
+    {{20, 47, 73, 103, 135, 161, 187, 211}},
+    {{20, 47, 73, 103, 135, 161, 187, 211}},
+    {{13, 29, 38, 61, 78, 101, 116, 144, 158, 178, 197, 217, 226}},
+    {{3, 19, 28, 51, 68, 91, 106, 134, 148, 168, 187, 207, 216, 233}},
+    {{3, 19, 28, 51, 68, 91, 106, 134, 148, 168, 187, 207, 216, 233}},
+    {{20, 47, 73, 103, 135, 161, 187, 211}},
+    {{20, 47, 73, 103, 135, 161, 187, 211}},
+};
+
+static const u32 knifeHudBannerBlinkOffsets[] = {19, 21}; // vertical offset of the blinking banner part, two phases
+
+static u32 knifeHudGfxItem4[] = {0x300};
+static u32 knifeHudGfxItem16[] = {0x280};
+
+// Per item: offset of its graphic in the HUD graphics
+static u32 *knifeHudEquipGfxOffsets[] = {
+    knifeHudGfxNone, knifeHudGfxNone, knifeHudGfxItem2, knifeHudGfxItem3, knifeHudGfxItem4, knifeHudGfxItem5,
+    knifeHudGfxItem6, knifeHudGfxItem7, knifeHudGfxItem8, knifeHudGfxItem9, knifeHudGfxItem10,
+    knifeHudGfxItem11, knifeHudGfxItem12, knifeHudGfxItem13, knifeHudGfxItem14, knifeHudGfxItem15,
+    knifeHudGfxItem16, knifeHudGfxItem10,
+};
+
+static const KnifeHudBannerChars knifeHud_gameOverCharsTable[] = {
+    {{'G', 'A', 'M', 'E', 'O', 'V', 'E', 'R'}},
+    {{'G', 'A', 'M', 'E', 'O', 'V', 'E', 'R'}},
+    {{'G', 'A', 'M', 'E', 'O', 'V', 'E', 'R'}},
+    {{'G', 'A', 'M', 'E', 'O', 'V', 'E', 'R'}},
+    {{'G', 'A', 'M', 'E', 'O', 'V', 'E', 'R'}},
+    {{'F', 'I', 'N', 'D', 'E', 'L', 'A', 'P', 'A', 'R', 'T', 'I', 'E'}},
+    {{'F', 'I', 'N', 'D', 'E', 'L', 'A', 'P', 'A', 'R', 'T', 'I', 'D', 'A'}},
+    {{'F', 'I', 'N', 'D', 'E', 'L', 'A', 'P', 'A', 'R', 'T', 'I', 'D', 'A'}},
+    {{'G', 'A', 'M', 'E', 'O', 'V', 'E', 'R'}},
+    {{'G', 'A', 'M', 'E', 'O', 'V', 'E', 'R'}},
+};
+
+static const u8 knifeHudEquipPalettes[] = {15, 3, 0, 0, 1, 15, 1, 0, 2, 1, 0, 15, 3, 0, 1, 3, 1, 0}; // palette of each item icon
+static const u32 knifeHudStatusIconPalettes[] = {7, 7, 7, 7}; // palette of the status-up icon, per kind
+static const KnifeHudArrowOffset knifeHud_arrowOffsetTable[4] = {{-4, -24}, {6, -8}, {-4, 4}, {-14, -8}};
+
 // HudManager::startGameOverAnim() (0x0209eb7c): sets up the record table of the GAMEOVER banner. Each character of the
 // banner (per language) is looked up in the glyph table of the char data type (index -1 when missing), gets its x
 // position and a start delay spread over 0x78 frames, then the game-over state becomes 2.
-void Knife_Hud_HudManager_startGameOverAnim(Knife::Hud::HudManager *self) {
-    Knife::Hud::HudManager *hud = (Knife::Hud::HudManager *)self;
+void Knife_Hud_HudManager_startGameOverAnim(HudManager *self) {
+    HudManager *hud = (HudManager *)self;
     s32 language = KnifeApp_getCurrentLanguage(KnifeApp_getInstance());
     s32 type = self->getGameOverCharDataType((Knife::Message::Language)language);
     const KnifeHudBannerChars *chars = &knifeHud_gameOverCharsTable[language];
@@ -326,7 +477,7 @@ BOOL HudManager::isGameoverMode(void) const {
 
 // HudManager::getPlayerPos(int, VecFx32 *) const (0x0209ece8): position of the player's entity in pixels of the
 // scroll, 20.12 fixed point
-void Knife_Hud_HudManager_getPlayerPos(const Knife::Hud::HudManager *self, int player, VecFx32 *pos) {
+void Knife_Hud_HudManager_getPlayerPos(const HudManager *self, int player, VecFx32 *pos) {
     PlayerData *pl = &playerWork[player];
     s16 scrollX = bgBuffLayer1.disp->scrollX;
     s16 scrollY = bgBuffLayer1.disp->scrollY;
@@ -350,7 +501,7 @@ int HudManager::getPlayerDir(int player) const {
 }
 
 // Knife_Hud_HudManager_getIconSlot (name invented): index of the player's icon slot, 7 + player
-s32 Knife_Hud_HudManager_getIconSlot(const Knife::Hud::HudManager *self, int player) {
+s32 Knife_Hud_HudManager_getIconSlot(const HudManager *self, int player) {
     return player + 7;
 }
 
@@ -374,7 +525,7 @@ BOOL HudManager::getGameOverCharDataType(Knife::Message::Language language) cons
 
 // HudManager::transferUnactiveEquipIconBasePalette(int) (0x0209ed8c): sends the palette of the unactive equip icon
 // for the player's subtask flag, the language selects the row (0x78, 0x7c or 0x80 added to the flag)
-void Knife_Hud_HudManager_transferUnactiveEquipIconBasePalette(Knife::Hud::HudManager *self, int player) {
+void Knife_Hud_HudManager_transferUnactiveEquipIconBasePalette(HudManager *self, int player) {
     int flag;
     int row;
     void *app;
@@ -394,8 +545,8 @@ void Knife_Hud_HudManager_transferUnactiveEquipIconBasePalette(Knife::Hud::HudMa
 
 // Knife_Hud_HudManager_updateEquipIcon (0x0209ede0): writes the equipment icons of the wireless or single play HUD,
 // then advances the two interpolations
-void Knife_Hud_HudManager_updateEquipIcon(Knife::Hud::HudManager *self, s32 mode) {
-    Knife::Hud::HudManager *v = self;
+void Knife_Hud_HudManager_updateEquipIcon(HudManager *self, s32 mode) {
+    HudManager *v = self;
     s32 i;
 
     if (KnifeApp_isWirelessMode(KnifeApp_getInstance())) {
@@ -404,7 +555,7 @@ void Knife_Hud_HudManager_updateEquipIcon(Knife::Hud::HudManager *self, s32 mode
         Knife_Hud_HudManager_updateEquipIcon_single(self, mode);
     }
     for (i = 0; i < 2; i++) {
-        KnifeHudInterp_step(&v->interp[i], v->interpStep);
+        v->interp[i].step(v->interpStep);
     }
 }
 
@@ -424,8 +575,8 @@ static inline int KnifeHud_isWideLanguage(void) {
 
 // Knife_Hud_HudManager_updateEquipIcon_single (0x0209eef4): writes the two equipment icons of the single play HUD
 // (icon, frame and shadow), and the button marker of the active one.
-extern "C" void Knife_Hud_HudManager_updateEquipIcon_single(Knife::Hud::HudManager *self, s32 mode) {
-    const Knife::Hud::HudManager *v = self;
+extern "C" void Knife_Hud_HudManager_updateEquipIcon_single(HudManager *self, s32 mode) {
+    const HudManager *v = self;
     if (v->activePlayer >= 2) {
         return;
     }
@@ -487,8 +638,8 @@ static inline u16 KnifeHud_attr2(int name, int palette) {
 
 // Knife_Hud_HudManager_updateEquipIcon_wireless (0x0209f174): the icon of the equipment item of the local player in the
 // wireless HUD (icon, its two frames and the button marker).
-extern "C" void Knife_Hud_HudManager_updateEquipIcon_wireless(Knife::Hud::HudManager *self, s32 mode) {
-    Knife::Hud::HudManager *v;
+extern "C" void Knife_Hud_HudManager_updateEquipIcon_wireless(HudManager *self, s32 mode) {
+    HudManager *v;
     KnifeHudOamEntry *oam;
     s32 slot;
     u8 *resource;
@@ -543,26 +694,14 @@ static inline s32 KnifeHud_clamp(s32 v, s32 lo, s32 hi) {
     return v;
 }
 
-// Knife::Interp<VecFx32>::setTime (inline in the original): clamps the time and computes the value.
-static inline void KnifeHudInterp_setTime(KnifeHudInterp *interp, s32 t) {
-    interp->t = clampValue(t, 0, 0x1000);
-    if (interp->fn != NULL) {
-        interp->value = ((KnifeInterpRefFn)interp->fn)(interp->a, interp->b, interp->t);
-    } else if (interp->t >= 0x1000) {
-        interp->value = interp->b;
-    } else {
-        interp->value = interp->a;
-    }
-}
-
 // HudManager::updateStatusUp(int) (0x0209f2e8): every active status-up marker draws its icon and a bobbing arrow at
 // the player, hidden off screen, while the player is in motion 0xa9 and while the HUD is blanked. The marker lives
 // 0xb4 frames and rises through its interpolation.
-void Knife_Hud_HudManager_updateStatusUp(Knife::Hud::HudManager *self, s32 mode) {
-    Knife::Hud::HudManager *v = self;
+void Knife_Hud_HudManager_updateStatusUp(HudManager *self, s32 mode) {
+    HudManager *v = self;
     KnifeHudOamEntry *oam = (KnifeHudOamEntry *)objAffineSet + mode * 128;
     s32 i;
-    KnifeHudStatusUpMarker *marker;
+    HudManager::StatusUpMarker *marker;
     KnifeHudOamEntry *icon;
     KnifeHudOamEntry *arrow;
     u32 hide;
@@ -607,7 +746,7 @@ void Knife_Hud_HudManager_updateStatusUp(Knife::Hud::HudManager *self, s32 mode)
             marker->kind = 0;
             marker->timer = 0;
         }
-        KnifeHudInterp_setTime(&marker->interp, (marker->timer * 0x1000) / 10);
+        marker->interp.setTime((marker->timer * 0x1000) / 10);
         if (localPlayerIndex == i) {
             gameState.radarFlags |= 4;
         }
@@ -616,7 +755,7 @@ void Knife_Hud_HudManager_updateStatusUp(Knife::Hud::HudManager *self, s32 mode)
 
 // Updates the call arrows of the players: each points at its player, or sits at the screen edge when the player is off
 // screen, and blinks for 0x18 frames.
-void Knife_Hud_HudManager_updateCall(Knife::Hud::HudManager *self, s32 mode) {
+void Knife_Hud_HudManager_updateCall(HudManager *self, s32 mode) {
     GXOamEffect effect;
     VecFx32 pos;
     GXOamAttr *entry0;
@@ -624,7 +763,7 @@ void Knife_Hud_HudManager_updateCall(Knife::Hud::HudManager *self, s32 mode) {
     GXOamAttr *entry2;
     const KnifeHudCallArrow *arrow;
     s32 clamped;
-    Knife::Hud::HudManager *hud;
+    HudManager *hud;
     s32 x;
     s32 y;
     s32 blink;
@@ -632,7 +771,7 @@ void Knife_Hud_HudManager_updateCall(Knife::Hud::HudManager *self, s32 mode) {
     s32 player;
     s32 dir;
 
-    hud = (Knife::Hud::HudManager *)self;
+    hud = (HudManager *)self;
     oam = (GXOamAttr *)(objAffineSet + mode * 0x400);
     for (player = 0; player < 4; player++) {
         if (hud->callAnim[player] < 0) {
@@ -678,7 +817,7 @@ void Knife_Hud_HudManager_updateCall(Knife::Hud::HudManager *self, s32 mode) {
             effect = (GXOamEffect)0x200;
             y -= 4;
         } else {
-            effect = knifeHud_callArrowTable[dir].part[0].effect;
+            effect = (GXOamEffect)knifeHud_callArrowTable[dir].part[0].effect;
             x += knifeHud_arrowOffsetTable[dir].x;
             y += knifeHud_arrowOffsetTable[dir].y;
         }
@@ -686,13 +825,13 @@ void Knife_Hud_HudManager_updateCall(Knife::Hud::HudManager *self, s32 mode) {
             s32 frame = blink * 2;
             arrow = &knifeHud_callArrowTable[dir];
             G2_SetOBJAttr(entry0, x + arrow->part[0].dx, y + arrow->part[0].dy, 1, GX_OAM_MODE_NORMAL, 0,
-                          effect, arrow->part[0].shape, GX_OAM_COLORMODE_16,
+                          effect, (GXOamShape)arrow->part[0].shape, GX_OAM_COLORMODE_16,
                           arrow->part[0].charName, 7, 0);
             G2_SetOBJAttr(entry1, x + arrow->part[frame + 1].dx, y + arrow->part[frame + 1].dy, 1,
-                          GX_OAM_MODE_NORMAL, 0, arrow->part[frame + 1].effect, arrow->part[frame + 1].shape,
+                          GX_OAM_MODE_NORMAL, 0, (GXOamEffect)arrow->part[frame + 1].effect, (GXOamShape)arrow->part[frame + 1].shape,
                           GX_OAM_COLORMODE_16, arrow->part[frame + 1].charName, 7, 0);
             G2_SetOBJAttr(entry2, x + arrow->part[frame + 2].dx, y + arrow->part[frame + 2].dy, 1,
-                          GX_OAM_MODE_NORMAL, 0, arrow->part[frame + 2].effect, arrow->part[frame + 2].shape,
+                          GX_OAM_MODE_NORMAL, 0, (GXOamEffect)arrow->part[frame + 2].effect, (GXOamShape)arrow->part[frame + 2].shape,
                           GX_OAM_COLORMODE_16, arrow->part[frame + 2].charName, 7, 0);
         }
         hud->callAnim[player]++;
@@ -705,8 +844,8 @@ void Knife_Hud_HudManager_updateCall(Knife::Hud::HudManager *self, s32 mode) {
 // HudManager::updateGameOver(int) (0x0209f834), written with the object as first argument (knife_hud_layout.h declares
 // it that way). State 2: draws the banner characters (records at 0x178, ended by a negative glyph) and lets each one
 // drop in and bounce. State 3: the animated banner of the other mode. Then sends the two HUD palettes.
-void Knife_Hud_HudManager_updateGameOver(Knife::Hud::HudManager *self, s32 mode) {
-    Knife::Hud::HudManager *v = self;
+void Knife_Hud_HudManager_updateGameOver(HudManager *self, s32 mode) {
+    HudManager *v = self;
     s32 i;
     s32 type;
     GXOamAttr *oam;
@@ -754,12 +893,12 @@ void Knife_Hud_HudManager_updateGameOver(Knife::Hud::HudManager *self, s32 mode)
 
 // Knife::Hud::HudManager::interp_EquipIcon(VecFx32 const&, VecFx32 const&, long) (0x0209fa70): x moves linearly from
 // the start to the end, y follows the decelerating curve with a target 0x4000 below the start, z is 0
-VecFx32 Knife_Hud_HudManager_interp_EquipIcon(const VecFx32 *from, const VecFx32 *to, s32 t) {
+VecFx32 HudManager::interp_EquipIcon(const VecFx32 &from, const VecFx32 &to, s32 t) {
     VecFx32 result;
-    s32 target = from->y - 0x4000;
+    s32 target = from.y - 0x4000;
 
-    result.y = Knife::Interp_Fx32_Decel(from->y, target, t * 2);
-    result.x = from->x + FX_Mul(to->x - from->x, t);
+    result.y = Interp_Fx32_Decel(from.y, target, t * 2);
+    result.x = from.x + FX_Mul(to.x - from.x, t);
     result.z = 0;
     return result;
 }

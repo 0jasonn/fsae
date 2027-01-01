@@ -12,6 +12,7 @@
 #include "ui/message.h"
 #include "engine/chain.h"
 #include "knife/message/text_box_api.h"
+#include "knife/placement_new.h"
 
 // KnifeApp, the application object (module knife_app): creation, init, loading of resources and fonts, messages and
 // mode checks. The destructor stays a plain extern "C" function: its D0/D1 mangled names cannot be resolved to
@@ -32,13 +33,13 @@ KnifeApp *KnifeApp_getInstance(void) {
 
     if ((knifeApp_instanceInitFlags & 1) == 0) {
         app = (KnifeApp *)knifeApp_instance;
-        Knife_Comm_WirelessIcon_WirelessIcon(knifeApp_instanceWirelessIcon);
-        Knife_Message_TextTokenizer_TextTokenizer(knifeApp_instanceTextTokenizer);
-        *(void **)((u8 *)app + 0x80) = Knife_Message_TextRender_vtable;
-        *(void **)((u8 *)app + 0x108) = Knife_Message_MessageTextRender_vtable;
-        *(void **)((u8 *)app + 0x144) = Knife_Message_MessageTextRender_vtable;
-        Knife_Message_TextTokenizer_TextTokenizer(&app->telopTokenizer);
-        Knife_Message_TextTokenizer_TextTokenizer(&app->screenTokenizer);
+        ::new (knifeApp_instanceWirelessIcon) Knife::Comm::WirelessIcon;
+        ::new (knifeApp_instanceTextTokenizer) TextTokenizer;
+        ::new (&app->textRender) TextRender;
+        ::new (&app->messageRender) MessageTextRender;
+        ::new (&app->telopRender) MessageTextRender;
+        ::new (&app->telopTokenizer) TextTokenizer;
+        ::new (&app->screenTokenizer) TextTokenizer;
         Knife_Hud_HudManager_ctor(&app->hud);
         app->messageData = 0;
         __register_global_object(app, (void *)KnifeApp_dtor_KnifeApp, knifeApp_instanceDtorNode);
@@ -50,11 +51,11 @@ KnifeApp *KnifeApp_getInstance(void) {
 // KnifeApp::~KnifeApp (0x0208daec): destroys the sub-objects (at +0x1f8, +0x1bc, +0x180, +0x44 and +0x04)
 extern "C" KnifeApp *KnifeApp_dtor_KnifeApp(KnifeApp *self);
 KnifeApp *KnifeApp_dtor_KnifeApp(KnifeApp *self) {
-    Knife_Hud_HudManager_dtor_HudManager_09e004(&self->hud);
-    self->screenTokenizer.TextTokenizer::dtor();
-    self->telopTokenizer.TextTokenizer::dtor();
-    self->messageTokenizer.TextTokenizer::dtor();
-    Knife_Comm_WirelessIcon_nop(&self->wirelessIcon);
+    self->hud.HudManager::dtor();
+    self->screenTokenizer.TextTokenizer::~TextTokenizer();
+    self->telopTokenizer.TextTokenizer::~TextTokenizer();
+    self->messageTokenizer.TextTokenizer::~TextTokenizer();
+    self->wirelessIcon.Knife::Comm::WirelessIcon::~WirelessIcon();
     return self;
 }
 
@@ -222,22 +223,16 @@ void KnifeApp_MessageRequest(void *self, s32 textId, void *tokenizer, void *anal
 // KnifeApp::MessageRequest (0x0208dea0): tokenizes the message, then lets each token analyze itself. Tokens with no
 // parts analyze once with index 0; the others analyze each part from the first index up to their count.
 void KnifeApp_MessageRequest(void *self, s32 textId, void *tokenizer, void *analyzer, s32 value) {
-    struct {
-        void *vtbl;
-        s32 zero;
-        s32 value;
-    } info;
+    KnifeInfoGetter info;
     TextTokenizer *text = (TextTokenizer *)tokenizer;
     s32 language;
     s32 i;
     s32 j;
     Token *token;
 
-    info.vtbl = appInfoGetterVtable;
-    info.zero = 0;
-    info.value = value;
+    info.fallback = value;
     language = KnifeApp_getCurrentLanguage(KnifeApp_getInstance());
-    text->tokenize(textId, (Language)language, (const IAppInfoGetter *)&info);
+    text->tokenize(textId, (Language)language, &info);
     for (i = 0; i < text->tokenCount; i++) {
         token = text->tokens[i];
         if (token->getLength() != 0) {

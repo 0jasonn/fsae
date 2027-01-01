@@ -32,7 +32,7 @@ typedef struct KnifeMsgScrn {
 extern const char *dialogText;   // text of the current dialog
 
 extern "C" {
-void Knife_Message_TextRender_drawText(KnifeTextRender *self, const char *text, u32 flag);
+void Knife_Message_TextRender_drawText(Knife::Message::TextRender *self, const char *text, u32 flag);
 }
 
 #endif

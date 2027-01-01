@@ -228,7 +228,7 @@ void CharCanvas_LetterChar(LC_INFO *info) {
 }
 
 // CharCanvas_DrawGlyphLine (0x020c55e8): draws one glyph on a canvas with linear layout, clipped to the canvas, cell by cell.
-void CharCanvas_DrawGlyphLine(const NNSG2dCharCanvas *canvas, const NNSG2dFont *font, s32 x, s32 y, s32 color,
+void CharCanvas_DrawGlyphLine(const NNSG2dCharCanvas *canvas, const NNSG2dFont *font, int x, int y, int color,
                    const NNSG2dGlyph *glyph) {
     s32 pixelX;
     s32 minX;
@@ -307,7 +307,7 @@ void CharCanvas_DrawGlyphLine(const NNSG2dCharCanvas *canvas, const NNSG2dFont *
 
 // CharCanvas_DrawGlyph1D (0x020c577c): draws one glyph on a canvas with block layout, clipped to the canvas, cell by cell.
 #pragma opt_lifetimes off
-void CharCanvas_DrawGlyph1D(const NNSG2dCharCanvas *canvas, const NNSG2dFont *font, s32 x, s32 y, s32 color,
+void CharCanvas_DrawGlyph1D(const NNSG2dCharCanvas *canvas, const NNSG2dFont *font, int x, int y, int color,
                    const NNSG2dGlyph *glyph) {
     s32 pixelX;
     s32 charBytes;
@@ -400,7 +400,7 @@ static inline s32 GetCharBytes(const NNSG2dCharCanvas *canvas) {
 }
 
 // Plane_ClearFill (provisional name): fills all width * height cells of the canvas with the colour.
-void Plane_ClearFill(const NNSG2dCharCanvas *canvas, u32 color) {
+void Plane_ClearFill(const NNSG2dCharCanvas *canvas, int color) {
     SpreadColorInPlace(color, canvas->colorDepth);
     MIi_CpuClearFast(color, canvas->pBits, canvas->width * canvas->height * GetCharBytes(canvas));
 }
@@ -418,13 +418,13 @@ static inline void ClearLinearRows(const NNSG2dCharCanvas *canvas, u32 data) {
 }
 
 // CharCanvas_ClearLine (0x020c59d4): clear operation of the linear layout canvases.
-void CharCanvas_ClearLine(const NNSG2dCharCanvas *canvas, u32 color) {
+void CharCanvas_ClearLine(const NNSG2dCharCanvas *canvas, int color) {
     SpreadColorInPlace(color, canvas->colorDepth);
     ClearLinearRows(canvas, color);
 }
 
 // CharCanvas_ClearAreaLine (provisional name): clearArea of the linear layout canvases: fills the rectangle cell by cell.
-void CharCanvas_ClearAreaLine(const NNSG2dCharCanvas *canvas, u32 color, s32 x, s32 y, s32 width, s32 height) {
+void CharCanvas_ClearAreaLine(const NNSG2dCharCanvas *canvas, int color, int x, int y, int width, int height) {
     s32 cy;
     s32 xEnd;
     s32 cx;
@@ -464,7 +464,7 @@ void CharCanvas_ClearAreaLine(const NNSG2dCharCanvas *canvas, u32 color, s32 x, 
 }
 
 // CharCanvas_ClearArea1D (provisional name): clearArea of the block layout canvases: fills the rectangle cell by cell.
-void CharCanvas_ClearArea1D(const NNSG2dCharCanvas *canvas, u32 color, s32 x, s32 y, s32 width, s32 height) {
+void CharCanvas_ClearArea1D(const NNSG2dCharCanvas *canvas, int color, int x, int y, int width, int height) {
     s32 charBytes;
     s32 cx;
     s32 countY;

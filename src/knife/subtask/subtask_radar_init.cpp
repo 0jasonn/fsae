@@ -60,7 +60,7 @@ void subTask_radar_init(void) {
     {
         KnifeApp *app = KnifeApp_getInstance();
         app->wirelessIcon.x = 0x18;
-        app->wirelessIcon.charNo = 0xa8;
+        app->wirelessIcon.y = 0xa8;
     }
     subTask_setupBuffer(0);
     *(volatile u32 *)0x04001000 = (*(volatile u32 *)0x04001000 & ~0x1f00) | 0x1c00;

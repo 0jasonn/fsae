@@ -7,9 +7,4 @@
 #include "knife/app/knife_hud.h"
 #include "engine/radar_init.h"
 
-extern const s32 radarStageNameIds[];   // stage name per mode
-
-extern "C" {
-}
-
 #endif

@@ -1,6 +1,7 @@
 #include "engine/functions.h"
 #include "global.h"
 #include "types.h"
+#include "knife/message/textrender_lifecycle.h"
 #include "knife/message/staffroll.h"
 #include "knife/message/rendertarget.h"
 #include "knife/message/text_tokenizer.h"
@@ -83,7 +84,7 @@ void subTask_staffroll_init(void) {
     Knife_Message_setPendingPtr(4);
     app = KnifeApp_getInstance();
     app->wirelessIcon.x = 0;
-    app->wirelessIcon.charNo = 0;
+    app->wirelessIcon.y = 0;
     *(u32 *)0x04001000 = (*(u32 *)0x04001000 & ~0x1f00) | 0x1200;
     sStaffRollPending = 1;
     sStaffRollReady = 1;
@@ -153,9 +154,7 @@ extern "C" void subtask_resourceCtrlCallback(void) {
             }
             i++;
         } while (i < 0x20);
-        Knife_Message_TextRenderer_setTokenListAndAnalyze(&staffRollTextRenderer,
-                                                          &staffRollRenderTargets[target],
-                                                          (void **)tokens, i);
+        staffRollTextRenderer.renderTokens(&staffRollRenderTargets[target], (void **)tokens, i);
     } else {
         staffRollTextRenderer.renderText(
             &staffRollRenderTargets[target], (const u16 *)L" ");
@@ -244,5 +243,5 @@ s32 subTask_staffroll_isReady(void) {
 
 // subTask_staffroll_destroyRenderTargets (0x020ae2f4): registers the object of this screen with the task helper
 void subTask_staffroll_destroyRenderTargets(void) {
-    __cxa_vec_cleanup(staffRollRenderTargets, 0x10, sizeof(Knife::Message::RenderTarget), (void *)Knife_Message_RenderTarget_dtor_RenderTarget_0a2dd4);
+    __cxa_vec_cleanup(staffRollRenderTargets, 0x10, sizeof(Knife::Message::RenderTarget), (void *)_ZN5Knife7Message12RenderTargetD1Ev);
 }

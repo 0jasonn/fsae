@@ -1,20 +1,7 @@
-// Knife::Interp: the interpolation curves (none, linear, decelerating) and the deleting destructor of
-// Interp<VecFx32>.
+// Knife::Interp: the interpolation curves (none, linear, decelerating).
 
-#include "engine/functions.h"
-#include "global.h"
-#include "knife/app/knife_hud_layout.h"
 #include "engine/fxmul.h"
-#include "engine/knife_interp_decel.h"
 #include "knife/app/knife_interp.h"
-
-extern "C" KnifeHudInterp *Knife_Interp_VecFx32__dtor_Interp(KnifeHudInterp *self);
-
-// Knife::Interp<VecFx32>::~Interp() (0x0209faec): deleting destructor, frees the interpolation and returns it
-KnifeHudInterp *Knife_Interp_VecFx32__dtor_Interp(KnifeHudInterp *self) {
-    operator delete(self);
-    return self;
-}
 
 namespace Knife {
 

@@ -38,8 +38,7 @@ typedef struct SubtaskPushStartWork {
     s32 blinkCount;    // 0x530
 } SubtaskPushStartWork;
 
-// Hex text helpers of the subtask screens (0x0209ae98 integrated in src/knife/subtask/subtask_work_hex.cpp; the tile mapping in
-// src/knife/subtask/subtask_char_tile.cpp). subtask_hex_ascii_work returns the digit count written by hex_ascii_chg0.
+// Writes a number as text into the work block and returns its length (subtask.cpp)
 extern "C" s32 subtask_hex_ascii_work(s32 a, s32 b, u32 c);
 
 #endif

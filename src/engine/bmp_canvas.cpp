@@ -43,7 +43,7 @@ static inline void clipRect(Rect *clip, const Point &pos, const Point &size, con
 // BmpCanvas_DrawGlyph (0x020b64fc): draws one glyph into a 16-bit bitmap. The highest pixel value is the plain colour, 0 is
 // transparent and the levels between (font smoothing) mix the colour with the pixel below. The bitmap height is a power of
 // two: rows wrap around.
-void BmpCanvas_DrawGlyph(const NNSG2dCharCanvas *canvas, const NNSG2dFont *font, s32 x, s32 y, s32 color,
+void BmpCanvas_DrawGlyph(const NNSG2dCharCanvas *canvas, const NNSG2dFont *font, int x, int y, int color,
                    const NNSG2dGlyph *glyph) {
     Rect clip;
     clipRect(&clip, Point(x, y), Point(glyph->width->width, FONT_BITMAP(font)->cellHeight),
@@ -82,11 +82,11 @@ void BmpCanvas_DrawGlyph(const NNSG2dCharCanvas *canvas, const NNSG2dFont *font,
 }
 
 // BmpCanvas_Clear: does nothing
-void BmpCanvas_Clear(const NNSG2dCharCanvas *canvas, u32 color) {
+void BmpCanvas_Clear(const NNSG2dCharCanvas *canvas, int color) {
 }
 
 // BmpCanvas_ClearArea: does nothing
-void BmpCanvas_ClearArea(const NNSG2dCharCanvas *canvas, u32 color, s32 x, s32 y, s32 width, s32 height) {
+void BmpCanvas_ClearArea(const NNSG2dCharCanvas *canvas, int color, int x, int y, int width, int height) {
 }
 
 // CharCanvas_Init: stores the fields of the canvas

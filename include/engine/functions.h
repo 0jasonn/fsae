@@ -114,9 +114,7 @@ int cellcheck(Entity *e);           // original cellcheck(OBJ_WORK_*)
 int CheckOverlapFacing(Entity *a, Entity *b, s32 c, s32 d); // 0x02085764, thumb, returns a flag
 int LookupPairValue(u16 key, const u8 *table);
 int CheckHitCellAtEntity(Entity *e, int kind);
-s32 Knife_Message_TextRenderer_getBgMode(s32 isMain);                  // 0x020a58d0
 void TileMap_FillSequentialLinear(u16 *dst, s32 width, s32 height, s32 pitch, s32 tile, s32 palette);
-void Knife_Message_TextRenderer_finalize(void *self);  // 0x020a507c
 void Menu_ReadKeys(void *obj);
 void Menu_UpdatePool(void *obj);
 s32 MenuList_updateScroll(void *obj, u8 *flag);

@@ -11,7 +11,6 @@
 #include "engine/misc.h"
 #include "game/bganm_api.h"
 #include "knife/app/knife_hud.h"
-#include "knife/message/knife_hud.h"
 #include "global.h"
 #include "knife/app/knife_app.h"
 

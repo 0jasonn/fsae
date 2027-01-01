@@ -3,6 +3,9 @@
 #include "engine/radar_status.h"
 #include "knife/app/knife_app.h"
 
+// Stage name for each game mode
+static const s32 radarStageNameIds[] = {2, 3, 4, 1, 0, 5, 6, 0, 5, 5, 5};
+
 // GetSubtaskRadarStatus(SUBTASK_RADAR_WORK*) (0x020a3570, original name from the debug build): collects the values the
 // radar screen shows: stage, area, time, the three power levels of the local player, the position of every player
 // and the goal marker, scaled to the radar

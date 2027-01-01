@@ -17,7 +17,7 @@ void subTask_ending_init(void) {
     Knife_Message_setPendingPtr(4);
     app = KnifeApp_getInstance();
     app->wirelessIcon.x = zero;
-    app->wirelessIcon.charNo = zero;
+    app->wirelessIcon.y = zero;
     *(u32 *)0x04001000 = (*(u32 *)0x04001000 & ~0x1f00) | 0x1000;
     eff_fade_in_init(0x1000);
 }

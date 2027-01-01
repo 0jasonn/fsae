@@ -3,10 +3,17 @@
 #include "engine/player.h"
 #include "global.h"
 
-// Functions in this file (original names from the debug build):
-//   set6c_init (0x0209de18); set6c_move (0x0209dec0)
+// Object 0x6c: a mark that follows the player and bobs above it, until its timer runs out.
 
+void set6c_init(Entity *e);
 void set6c_move(Entity *e);
+
+static EntityFunc set6cFuncs[] = {set6c_init, set6c_move};
+
+// Object 0x6c: calls the handler selected by e->action.
+void Set6c(Entity *e) {
+    set6cFuncs[e->action](e);
+}
 
 // set6c_init(OBJ_WORK_*) (0x0209de18): attaches the object to the current player's entity
 void set6c_init(Entity *e) {
@@ -25,7 +32,7 @@ void set6c_init(Entity *e) {
     set6c_move(e);
 }
 
-extern const s8 set6cBobOffsets[]; // z offsets of the bobbing cycle (8 frames)
+static const s8 set6cBobOffsets[] = {-28, -27, -26, -25, -24, -25, -26, -27}; // z offsets of the bobbing cycle
 
 // set6c_move(OBJ_WORK_*) (0x0209dec0): follows the x and y of the owner, bobs z, and removes the object when its timer
 // runs out

@@ -122,7 +122,7 @@ u32 knife_MakeMsgScreen(u16 msgId, const void *src) {
         Knife_Message_TextRender_setupCanvas(&KnifeApp_getInstance()->textRender, (const TextRenderMsgScrn *)&scrn, msgId);
         {
             u32 pal = msgFramePalette[scrn.paletteSel] & 0xf;
-            KnifeTextRender *render = &KnifeApp_getInstance()->textRender;
+            Knife::Message::TextRender *render = &KnifeApp_getInstance()->textRender;
             render->canvas.operations->clear(&render->canvas, pal);
         }
         app = KnifeApp_getInstance();

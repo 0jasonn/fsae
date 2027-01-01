@@ -1,23 +1,23 @@
-#include "engine/functions.h"
 #include "global.h"
 #include "knife/message/pictogram.h"
+#include "engine/clz.h"
 
-// Functions in this file (original names from the debug build):
-//   PictogramRenderer::~PictogramRenderer() (0x020a48d0, deleting), assignOam (0x020a48e4), setCharInfo (0x020a4904),
-//   clearAllPictogram (0x020a4928), clearPictogram (0x020a4968)
+// PictogramRenderer: draws the pictograms of the texts as OBJs, one OAM entry for each.
 
+using namespace Knife::Message;
 
-namespace Knife {
-namespace Message {
-
-// PictogramRenderer::~PictogramRenderer() (0x020a48d0): the deleting destructor, the empty base destructor is inlined
-extern "C" void *Knife_Message_PictogramRenderer_dtor_PictogramRenderer(void *self);
-void *Knife_Message_PictogramRenderer_dtor_PictogramRenderer(void *self) {
-    operator delete(self);
-    return self;
+PictogramRenderer::PictogramRenderer() {
+    oam = NULL;
+    count = 0;
+    MI_CpuFill8(&charInfo, 0, sizeof(charInfo));
+    MI_CpuFill8(usedBits, 0, sizeof(usedBits));
 }
 
-// PictogramRenderer::assignOam(GXOamAttr*, int) (0x020a48e4): stores the OAM buffer and the count (0 to 0x80), then clears
+PictogramRenderer::~PictogramRenderer() {
+}
+
+// PictogramRenderer::assignOam(GXOamAttr*, int) (0x020a48e4): stores the OAM buffer and the count (0 to 0x80), then
+// clears
 void PictogramRenderer::assignOam(GXOamAttr *oamBuf, s32 pictCount) {
     if (pictCount < 0) {
         pictCount = 0;
@@ -60,5 +60,37 @@ void PictogramRenderer::clearPictogram(s32 index) {
     usedBits[index / 32] &= ~(1u << (index % 32));
 }
 
+// Sets up a 16x16 OBJ for pictogram id at (x, y) with the given priority in the first free OAM entry. Returns the entry
+// index, or -1 without an OAM buffer or a free entry.
+s32 PictogramRenderer::renderPictogram(PictogramID id, int x, int y, int priority) {
+    if (!oam) {
+        return -1;
+    }
+    int index = findEmptyIndex();
+    if (index < 0) {
+        return -1;
+    }
+    GXOamColorMode color = GX_OAM_COLORMODE_16;
+    if (charInfo.entries[id].colorMode) {
+        color = GX_OAM_COLORMODE_256;
+    }
+    G2_SetOBJAttr(&oam[index], x, y, priority, GX_OAM_MODE_NORMAL, 0, (GXOamEffect)0, (GXOamShape)0x40000000,
+                  color, charInfo.entries[id].charNo, charInfo.entries[id].palette, 0);
+    usedBits[index / 32] |= 1u << (index % 32);
+    return index;
 }
+
+// PictogramRenderer::findEmptyIndex() const (0x020a4a80): index of the first pictogram whose used bit is clear
+// (the lowest clear bit of the first word that is not full), or -1 when all are used
+s32 PictogramRenderer::findEmptyIndex(void) const {
+    s32 i;
+
+    for (i = 0; i < 4; i++) {
+        if (usedBits[i] != 0xffffffff) {
+            u32 inv = ~usedBits[i];
+
+            return 32 - CountLeadingZeros(~inv & (inv - 1)) + i * 32;
+        }
+    }
+    return -1;
 }

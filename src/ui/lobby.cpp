@@ -208,7 +208,7 @@ void subTask_lobby_init(void) {
     {
         KnifeApp *app = KnifeApp_getInstance();
         app->wirelessIcon.x = 0;
-        app->wirelessIcon.charNo = 0;
+        app->wirelessIcon.y = 0;
     }
     *(u32 *)0x04001000 = (*(u32 *)0x04001000 & ~0x1f00) | 0x1f00;
     comWork.send.stageFlag = 0;

@@ -4,8 +4,7 @@
 #include "types.h"
 
 // Knife::Message::KMsgFileReader (kmsgfilereader.cpp): reads a KMSG text file. The three pointer words after the vtable
-// are cleared by finalize. The constructor and the two destructors are plain functions or named slots: real ones would
-// make the compiler emit further copies that the ROM does not have.
+// are cleared by finalize.
 namespace Knife {
 namespace Message {
 
@@ -28,8 +27,8 @@ struct KMsgFileHeader {
 
 class KMsgFileReader {
 public:
-    virtual void *dtor(void);         // the destructor
-    virtual void *deletingDtor(void); // the destructor that also frees the object
+    KMsgFileReader();
+    virtual ~KMsgFileReader();
     void finalize(void);
     const TextHeader *findTextHeaderByTextID(u32 id) const;
 
@@ -42,9 +41,7 @@ public:
 }
 
 extern "C" {
-Knife::Message::KMsgFileReader *Knife_Message_KMsgFileReader_KMsgFileReader(Knife::Message::KMsgFileReader *self);
 void *Knife_Message_KMsgFileReader_offsetToAddress(Knife::Message::KMsgFileReader *self, u32 offset);
-extern void *_ZTVN5Knife7Message14KMsgFileReaderE[]; // vtable: the first slot is entry 2
 }
 
 #endif

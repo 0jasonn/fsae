@@ -3,7 +3,6 @@
 
 #include "knife/message/rtinfo.h"
 #include "knife/message/message_classes.h"
-#include "knife/message/textrender_setters_api.h"
 
 namespace Knife {
 namespace Message {

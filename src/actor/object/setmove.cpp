@@ -33,7 +33,7 @@ static const EntityFunc setMoveTable[] = {
     Set42, Set43, Set44, Set45, Set46, set47_nop, Set48, Set49, Set4a, Set4b, Set4c, Set4d, Set4e, Set4f, Set50,
     Set51, tame_dispatch, Set53, Set54, Set55, Set56, Set57, Set58, Set59, Set5a, Set5b, Set5c, Set5d, Set5e, Set5f,
     Set60, Set61, gufu_typeDispatch, offsw_main, rr_main, Set65, Set66, Set67, Set68, Set69, Set6a, Set6b,
-    subTask_dispatch, NULL, NULL, Set09, Set09, Set09, Set6a, Set16, Set16,
+    Set6c, NULL, NULL, Set09, Set09, Set09, Set6a, Set16, Set16,
 };
 
 // Updates a set actor: set-up in action 0, the handler of its id from setMoveTable, then drawing. Effect type 0x18 with

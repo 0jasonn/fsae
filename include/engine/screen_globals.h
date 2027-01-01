@@ -83,7 +83,7 @@ typedef struct ScreenResources {
     u8 oamRing[0x1c];
     OBJInfo objInfo;              // 0x001c: also screenObjInfo
     ScreenBgSlot bg[4];           // 0x007c: the backgrounds, one BGInfo each
-    s32 titleTimer;               // 0x00fc: frames since the title screen came up (subtask_title.cpp)
+    s32 titleTimer;               // 0x00fc: frames since the title screen came up (subtask.cpp)
     u8 unk_0100[0x1e0 - 0x100];
     SubtaskStatusSprite sprites[4]; // 0x01e0: sprite resources of the player colours
     u8 unk_0220[0x10];

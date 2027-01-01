@@ -3938,155 +3938,59 @@ src/knife/comm/singleplay_logdistance.cpp:
 src/knife/comm/wireless_icon.cpp:
     complete
     .text       start:0x0209a63c end:0x0209a818
+    .rodata     start:0x020ddb80 end:0x020ddba0
+    .data       start:0x0211c138 end:0x0211c148
 
 src/knife/comm/knife_comm_a2.cpp:
     complete
     .text       start:0x0209a818 end:0x0209a890
 
-src/knife/subtask/subtask_hblank.cpp:
-    complete
-    .text       start:0x0209a890 end:0x0209a8b8
-
-src/knife/subtask/subtask_raster.cpp:
-    complete
-    .text       start:0x0209a8b8 end:0x0209aa2c
-
-src/knife/subtask/subtask_dispreset.cpp:
-    complete
-    .text       start:0x0209aa2c end:0x0209ad08
-    .data       start:0x0211c148 end:0x0211c168
-
-src/knife/subtask/subtask_misc.cpp:
-    complete
-    .text       start:0x0209ad08 end:0x0209ad3c
-
-src/knife/subtask/subtask_hex.cpp:
-    complete
-    .text       start:0x0209ad3c end:0x0209ae98
-    .rodata     start:0x020ddba0 end:0x020ddbac
-    .data       start:0x0211c5bc end:0x0211c5c4
-
-src/ui/fileselui_tables.cpp:
-    complete
-    .rodata     start:0x020de77c end:0x020de834
-
-src/knife/subtask/subtask_work_hex.cpp:
-    complete
-    .text       start:0x0209ae98 end:0x0209aeb8
-
-src/knife/subtask/subtask_char_tile.cpp:
-    complete
-    .text       start:0x0209aeb8 end:0x0209b2f4
-
-src/game/set_bg.cpp:
-    complete
-    .text       start:0x0209b2f4 end:0x0209b700
-
-src/knife/subtask/subtask_data.cpp:
-    complete
-    .text       start:0x0209b700 end:0x0209b78c
-
-src/game/eff.cpp:
-    complete
-    .text       start:0x0209b78c end:0x0209bbb4
-
-src/knife/subtask/subtask_init.cpp:
-    complete
-    .text       start:0x0209bbb4 end:0x0209be84
-    .data       start:0x0211c5c4 end:0x0211c69c
-
-src/knife/subtask/subtask_cell.cpp:
-    complete
-    .text       start:0x0209be84 end:0x0209bf00
-
-src/knife/subtask/subtask_init_vram.cpp:
-    complete
-    .text       start:0x0209bf00 end:0x0209c02c
-
-src/knife/subtask/subtask_init_bg.cpp:
-    complete
-    .text       start:0x0209c02c end:0x0209c384
-
-src/knife/subtask/subtask_init_bg2_lang.cpp:
-    complete
-    .text       start:0x0209c384 end:0x0209c41c
-
-src/knife/subtask/subtask_init_obj.cpp:
-    complete
-    .text       start:0x0209c41c end:0x0209c62c
-
-src/knife/subtask/subtask_init_obj_lang.cpp:
-    complete
-    .text       start:0x0209c62c end:0x0209c6c0
-
-src/knife/subtask/subtask_title.cpp:
-    complete
-    .text       start:0x0209c6c0 end:0x0209c88c
-
-src/knife/subtask/subtask_push_start.cpp:
-    complete
-    .text       start:0x0209c88c end:0x0209ca38
-
-src/knife/subtask/subtask_draw.cpp:
-    complete
-    .text       start:0x0209ca38 end:0x0209d690
-
 src/knife/subtask/subtask.cpp:
     complete
-    .text       start:0x0209d690 end:0x0209de18
+    .text       start:0x0209a890 end:0x0209ddfc
+    .rodata     start:0x020ddba0 end:0x020ddc7c
+    .data       start:0x0211c148 end:0x0211c69c
 
 src/game/set6c.cpp:
     complete
-    .text       start:0x0209de18 end:0x0209df50
+    .text       start:0x0209ddfc end:0x0209df50
+    .rodata     start:0x020ddc7c end:0x020ddc84
+    .data       start:0x0211c69c end:0x0211c6a4
 
 src/knife/app/knife_hud.cpp:
     complete
-    .text       start:0x0209df50 end:0x0209faec
+    .text       start:0x0209df50 end:0x0209fb00
+    .rodata     start:0x020ddc84 end:0x020de45c
+    .data       start:0x0211c6a4 end:0x0211c748
+    .bss        start:0x0217d34c end:0x0217d350
 
 src/knife/app/knife_interp.cpp:
     complete
-    .text       start:0x0209faec end:0x0209fcc4
-
-src/knife/message/knife_canvas.cpp:
-    complete
-    .text       start:0x0209fcc4 end:0x020a0508
+    .text       start:0x0209fb00 end:0x0209fcc4
 
 src/knife/message/msgtextrender.cpp:
     complete
-    .text       start:0x020a0508 end:0x020a0f24
+    .text       start:0x0209fcc4 end:0x020a0f24
+    .rodata     start:0x020de45c end:0x020de5cc
+    .data       start:0x0211ed0c end:0x0211ed78
     .bss        start:0x0217d350 end:0x0217d36c
 
 src/knife/message/textrender.cpp:
     complete
-    .text       start:0x020a0f24 end:0x020a1668
-
-src/knife/message/knifeinfo.cpp:
-    complete
-    .text       start:0x020a1668 end:0x020a16c4
-
-src/knife/message/textlength.cpp:
-    complete
-    .text       start:0x020a16c4 end:0x020a1838
-
-src/knife/message/messageselect.cpp:
-    complete
-    .text       start:0x020a1838 end:0x020a1a1c
-
-src/knife/message/selectiondialog.cpp:
-    complete
-    .text       start:0x020a1a1c end:0x020a237c
-
-src/knife/message/message_empty_handlers.cpp:
-    complete
-    .text       start:0x020a237c end:0x020a23bc
+    .text       start:0x020a0f24 end:0x020a23bc
+    .rodata     start:0x020de5cc end:0x020de674
+    .data       start:0x0211ed78 end:0x0211ee28
 
 src/knife/message/textreader.cpp:
     complete
     .text       start:0x020a23bc end:0x020a2b14
+    .rodata     start:0x020de674 end:0x020de6c4
+    .data       start:0x0211ee28 end:0x0211ee38
 
 src/knife/message/textrender_scene.cpp:
     complete
     .text       start:0x020a2b14 end:0x020a31ac
+    .data       start:0x02124970 end:0x0212498c
 
 src/knife/subtask/subtask_status.cpp:
     complete
@@ -4095,6 +3999,7 @@ src/knife/subtask/subtask_status.cpp:
 src/knife/subtask/subtask_radar_status.cpp:
     complete
     .text       start:0x020a3570 end:0x020a3778
+    .rodata     start:0x020de6c4 end:0x020de6f0
 
 src/game/pending_ptr.cpp:
     complete
@@ -4229,25 +4134,10 @@ src/sdk/card/card_pxi_send.c:
     complete
     .text       start:0x020a4838 end:0x020a4888
 
-src/knife/message/pictogram_init.cpp:
-    complete
-    .text       start:0x020a4888 end:0x020a48cc
-
-src/knife/message/pictogram_noop.cpp:
-    complete
-    .text       start:0x020a48cc end:0x020a48d0
-
 src/knife/message/pictogram.cpp:
     complete
-    .text       start:0x020a48d0 end:0x020a49c4
-
-src/knife/message/pictogram_render.cpp:
-    complete
-    .text       start:0x020a49c4 end:0x020a4a80
-
-src/knife/message/pictogram_find.cpp:
-    complete
-    .text       start:0x020a4a80 end:0x020a4ad8
+    .text       start:0x020a4888 end:0x020a4ad8
+    .data       start:0x02124994 end:0x021249a4
 
 src/knife/message/rendertarget.cpp:
     complete
@@ -4256,6 +4146,12 @@ src/knife/message/rendertarget.cpp:
 src/knife/message/textrenderer.cpp:
     complete
     .text       start:0x020a4f44 end:0x020a6278
+    .rodata     start:0x020de6f8 end:0x020de77c
+    .data       start:0x021249a4 end:0x02124a54
+
+src/ui/fileselui_tables.cpp:
+    complete
+    .rodata     start:0x020de77c end:0x020de834
 
 src/knife/comm/datalink.cpp:
     complete

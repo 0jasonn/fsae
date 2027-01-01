@@ -105,7 +105,7 @@ extern "C" void MultiSioSendDataSet(void *a);
 extern "C" int Knife_Comm_WirelessManager_getFrameFlag(void *manager);
 extern "C" u32 Knife_Comm_GetPlayerNoByAID(int index, const void *info);
 int set5c_returnZero(void); // C++ symbol, always returns 0
-s8 subtask_getFlag(u32 index); // C++ symbol _Z15subtask_getFlagm, src/knife/subtask/subtask_draw.cpp
+s8 subtask_getFlag(u32 index); // C++ symbol _Z15subtask_getFlagm, src/knife/subtask/subtask.cpp
 
 // Timer control value snapshot taken by MultiSioMain
 typedef struct MultiSioRegSnapshot {

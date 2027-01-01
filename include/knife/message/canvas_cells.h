@@ -7,7 +7,7 @@
 #include "knife/message/tcl_text.h"
 
 // Replicates a colour number to all pixels of a word (nibbles for 4 bits per pixel, bytes otherwise).
-static inline void SpreadColorInPlace(u32 &color, s32 bpp) {
+static inline void SpreadColorInPlace(int &color, s32 bpp) {
     u32 spread;
 
     if (bpp == 4) {
@@ -30,17 +30,17 @@ void CanvasCell_FillRect(u8 *dst, s32 startX, s32 startY, s32 countX, s32 countY
 // Blits one glyph clipped to the cell that starts at info->dst (the twin of LetterChar).
 void CharCanvas_LetterChar(LC_INFO *info);
 // Fills the whole canvas with a colour (char_canvas.cpp).
-void Plane_ClearFill(const NNSG2dCharCanvas *canvas, u32 color);
+void Plane_ClearFill(const NNSG2dCharCanvas *canvas, int color);
 // The same for a linear layout canvas, row by row.
-void CharCanvas_ClearLine(const NNSG2dCharCanvas *canvas, u32 color);
+void CharCanvas_ClearLine(const NNSG2dCharCanvas *canvas, int color);
 // Linear layout: stride in cells is stored at canvas +0x10.
-void CharCanvas_DrawGlyphLine(const NNSG2dCharCanvas *canvas, const NNSG2dFont *font, s32 x, s32 y, s32 color,
+void CharCanvas_DrawGlyphLine(const NNSG2dCharCanvas *canvas, const NNSG2dFont *font, int x, int y, int color,
                    const NNSG2dGlyph *glyph);
-void CharCanvas_ClearAreaLine(const NNSG2dCharCanvas *canvas, u32 color, s32 x, s32 y, s32 width, s32 height);
+void CharCanvas_ClearAreaLine(const NNSG2dCharCanvas *canvas, int color, int x, int y, int width, int height);
 // Block layout: the first two bytes at +0x10 give the horizontal and vertical block shifts.
-void CharCanvas_DrawGlyph1D(const NNSG2dCharCanvas *canvas, const NNSG2dFont *font, s32 x, s32 y, s32 color,
+void CharCanvas_DrawGlyph1D(const NNSG2dCharCanvas *canvas, const NNSG2dFont *font, int x, int y, int color,
                    const NNSG2dGlyph *glyph);
-void CharCanvas_ClearArea1D(const NNSG2dCharCanvas *canvas, u32 color, s32 x, s32 y, s32 width, s32 height);
+void CharCanvas_ClearArea1D(const NNSG2dCharCanvas *canvas, int color, int x, int y, int width, int height);
 }
 
 #endif

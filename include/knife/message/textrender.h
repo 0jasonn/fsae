@@ -2,15 +2,36 @@
 #define KNIFE_MESSAGE_TEXTRENDER_H
 
 #include "engine/functions.h"
-#include "knife/message/textrender_screen.h"
-#include "knife/message/textrender_lifecycle.h"
 #include "knife/message/message_classes.h"
 #include "knife/message/knife_canvas.h"
 #include "knife/message/tcl_layout.h"
 
-// Text render state (Knife::Message::TextRender). Only the fields the functions use are named.
-typedef struct KnifeTextRender {
-    u8 unk_00[4];
+namespace Knife {
+namespace Message {
+
+// Renderer of the texts of windows and dialogs (Knife::Message::TextRender). Only the fields the functions use are named.
+class TextRender : public ITokenAnalyzer {
+public:
+    virtual void onReadPlainText(const Text *text);
+    virtual void onReadNewLine(void);
+    virtual void onReadWaitTag(int value);
+    virtual void onReadAutoTag(int value);
+    virtual void onReadSyncTag(void);
+    virtual void onReadNextTag(u32 value);
+    virtual void onReadSelectTag(void);
+    virtual void onReadTextSETag(Voice voice);
+    virtual void onReadPictTag(Pictogram pictogram);
+    virtual void onReadButtonTag(Button button);
+    virtual void onReadBlankTag(int value);
+    virtual void onReadCenterTag(void);
+    virtual void onReadRightTag(void);
+    virtual void onReadSizeTag(int value);
+    virtual void onReadColorTag(ColorType color);
+    virtual void onReadRubyBeginTag(const Text *text);
+    virtual void onReadRubyEndTag(void);
+    virtual void onTerminate(void) {
+    }
+
     NNSG2dCharCanvas canvas; // 0x04: the text canvas
     TclLayoutDrawer drawer;  // 0x1c: draws strings into the canvas
     u8 *screenBuffer;    // 0x2c: map the window is drawn into
@@ -27,19 +48,18 @@ typedef struct KnifeTextRender {
     u8 palette;
     u8 centered;           // 0x83: set by setCentered
     u8 textDrawn;           // 0x84
-} KnifeTextRender;
+};
+
+}
+}
 
 extern "C" {
+void Knife_Message_TextRender_setOffsetY(Knife::Message::TextRender *self, u8 value);
+void Knife_Message_TextRender_setLineHeight(Knife::Message::TextRender *self, u8 value);
 void Knife_Message_TextRender_clearCanvas(void *a, s32 mode);
-void Knife_Message_TextRender_onReadBlankTag(void *a, s32 value);
-void Knife_Message_TextRender_onReadNewLine(void *a);
-void Knife_Message_TextRender_onReadTextSETag(void *a);
-void Knife_Message_TextRender_onReadSelectTag(void *a);
 void Knife_Message_TextRender_setCenteringParam(void *a, s32 count, const u16 *values);
 void Knife_Message_TextRender_setCentered(void *a, u8 value);
-void Knife_Message_TextRender_onReadCenterTag(void *a);
 void Knife_Message_TextRender_setup(void *a);
-u32 Knife_Message_TextRenderer_getSceneArg(void *a, s32 index);
 }
 
 #endif

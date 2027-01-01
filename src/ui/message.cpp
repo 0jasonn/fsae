@@ -18,6 +18,7 @@
 #include "actor/enemy/knife_msgsys.h"
 #include "knife/comm/knife_comm_skip.h"
 #include "engine/frame_counter.h"
+#include "knife/placement_new.h"
 
 // The move functions of the message text, in msgMoveTable
 void knife_commDispInit(KNIFE_MSGSYS *msg);
@@ -249,9 +250,7 @@ int msgInit(void) {
     Knife_palletChange(msg, 0x71);
     guardFlags = messageStatics.msgAppInfoGetterGuard;
     if ((guardFlags & 1) == 0) {
-        messageStatics.msgAppInfoGetter.vtbl = appInfoGetterVtable;
-        messageStatics.msgAppInfoGetter.msg = NULL;
-        messageStatics.msgAppInfoGetter.fallback = 0;
+        ::new (&messageStatics.msgAppInfoGetter) Knife::Message::KnifeInfoGetter;
         messageStatics.msgAppInfoGetterGuard = guardFlags | 1;
     }
     msg->appInfo = &msgAppInfoGetter;
@@ -285,9 +284,7 @@ int tlpInit(void) {
     Knife_palletChange(telop, 0x71);
     flags = messageStatics.telopAppInfoGetterGuard;
     if ((flags & 1) == 0) {
-        messageStatics.telopAppInfoGetter.vtbl = appInfoGetterVtable;
-        messageStatics.telopAppInfoGetter.msg = NULL;
-        messageStatics.telopAppInfoGetter.fallback = 0;
+        ::new (&messageStatics.telopAppInfoGetter) Knife::Message::KnifeInfoGetter;
         messageStatics.telopAppInfoGetterGuard = flags | 1;
     }
     telop->appInfo = &telopAppInfoGetter;

@@ -4,6 +4,7 @@
 #include "knife/message/kmsgreader.h"
 #include "knife/message/text_tokenizer.h"
 #include "knife/message/texttokenize.h"
+#include "knife/message/textreader.h"
 #include "knife/message/texttoken.h"
 #include "knife/message/texttags.h"
 
@@ -19,44 +20,18 @@ inline void *operator new(size_t, void *storage) throw() {
     return storage;
 }
 
-// Constructor: sets the vtable, constructs the embedded reader, clears the token pool and finalizes the tokenizer.
-// Returns self.
-void *Knife_Message_TextTokenizer_TextTokenizer(void *self) {
-    Knife::Message::TextTokenizer *tokenizer;
-
-    tokenizer = (Knife::Message::TextTokenizer *)self;
-    *(void **)tokenizer = &_ZTVN5Knife7Message13TextTokenizerE[2];
-    Knife_Message_KMsgFileReader_KMsgFileReader(&tokenizer->msgFile);
-    tokenizer->poolBase = NULL;
-    tokenizer->poolSize = 0;
-    tokenizer->poolUsed = 0;
-    tokenizer->tokens = NULL;
-    tokenizer->tokenCount = 0;
-    Knife_Message_TextTokenizer_finalize(self);
-    return self;
-}
-
-namespace Knife {
-namespace Message {
-
-// Destructor: finalizes the tokenizer and destroys the embedded reader.
-void *TextTokenizer::dtor(void) {
-    *(void **)this = &_ZTVN5Knife7Message13TextTokenizerE[2];
+// Clears the token pool.
+Knife::Message::TextTokenizer::TextTokenizer() {
+    poolBase = NULL;
+    poolSize = 0;
+    poolUsed = 0;
+    tokens = NULL;
+    tokenCount = 0;
     Knife_Message_TextTokenizer_finalize(this);
-    msgFile.KMsgFileReader::dtor();
-    return this;
 }
 
-// Deleting destructor: as the destructor, then frees the object.
-void *TextTokenizer::deletingDtor(void) {
-    *(void **)this = &_ZTVN5Knife7Message13TextTokenizerE[2];
+Knife::Message::TextTokenizer::~TextTokenizer() {
     Knife_Message_TextTokenizer_finalize(this);
-    msgFile.KMsgFileReader::dtor();
-    operator delete(this);
-    return this;
-}
-
-}
 }
 
 // TextTokenizer::initialize(void const*, unsigned long, void*, unsigned long) (0x0208e450): finalizes the tokenizer,
@@ -97,7 +72,6 @@ namespace Message {
 // Finds the text of the id and reads its data for the language into tokens with a TextReader. FALSE when the id or the
 // language has no text, when the reader fails or when the pool overflowed.
 BOOL TextTokenizer::tokenize(u32 textId, Language language, const IAppInfoGetter *appInfo) {
-    u32 reader[6]; // the TextReader (0x18 bytes, plain functions below)
     LocalizedText localized;
     Text *end;
     Text *cur;
@@ -122,15 +96,13 @@ BOOL TextTokenizer::tokenize(u32 textId, Language language, const IAppInfoGetter
     this->textId = textId;
     this->language = language;
     this->appInfo = appInfo;
-    Knife_Message_TextReader_TextReader(reader);
-    readOk = Knife_Message_TextReader_readData(reader, langText, this);
+    TextReader reader;
+    readOk = reader.readData(langText, this);
     this->appInfo = NULL;
     if (readOk == 0) {
-        Knife_Message_TextReader_dtor_TextReader_0a23e8(reader);
-        return 0;
+            return 0;
     }
     result = (overflow == 0);
-    Knife_Message_TextReader_dtor_TextReader_0a23e8(reader);
     return result;
 }
 
@@ -218,12 +190,12 @@ void TextTokenizer::onReadPlainText(const Text *text) {
     copy.clear();
     token = NULL;
     if (!allocToken(this, &token)) {
-        Knife_Message_TextReader_cancel(textReader);
+        textReader->cancel();
         overflow = 1;
         return;
     }
     if (!Knife_Message_TextTokenizer_duplicateText(this, &copy, text)) {
-        Knife_Message_TextReader_cancel(textReader);
+        textReader->cancel();
         overflow = 1;
         return;
     }
@@ -240,7 +212,7 @@ void TextTokenizer::onReadNewLine(void) {
     if (allocToken(this, &token)) {
         return;
     }
-    Knife_Message_TextReader_cancel(textReader);
+    textReader->cancel();
     overflow = 1;
 }
 
@@ -252,7 +224,7 @@ void TextTokenizer::onReadWaitTag(s32 value) {
         token->value = value;
         return;
     }
-    Knife_Message_TextReader_cancel(textReader);
+    textReader->cancel();
     overflow = 1;
 }
 
@@ -264,7 +236,7 @@ void TextTokenizer::onReadAutoTag(s32 value) {
         token->value = value;
         return;
     }
-    Knife_Message_TextReader_cancel(textReader);
+    textReader->cancel();
     overflow = 1;
 }
 
@@ -275,7 +247,7 @@ void TextTokenizer::onReadSyncTag(void) {
     if (allocToken(this, &token)) {
         return;
     }
-    Knife_Message_TextReader_cancel(textReader);
+    textReader->cancel();
     overflow = 1;
 }
 
@@ -287,7 +259,7 @@ void TextTokenizer::onReadNextTag(u32 value) {
         token->value = value;
         return;
     }
-    Knife_Message_TextReader_cancel(textReader);
+    textReader->cancel();
     overflow = 1;
 }
 
@@ -298,7 +270,7 @@ void TextTokenizer::onReadSelectTag(void) {
     if (allocToken(this, &token)) {
         return;
     }
-    Knife_Message_TextReader_cancel(textReader);
+    textReader->cancel();
     overflow = 1;
 }
 
@@ -310,7 +282,7 @@ void TextTokenizer::onReadTextSETag(Voice voice) {
         token->voice = voice;
         return;
     }
-    Knife_Message_TextReader_cancel(textReader);
+    textReader->cancel();
     overflow = 1;
 }
 
@@ -322,7 +294,7 @@ void TextTokenizer::onReadPictTag(Pictogram pictogram) {
         token->pictogram = pictogram;
         return;
     }
-    Knife_Message_TextReader_cancel(textReader);
+    textReader->cancel();
     overflow = 1;
 }
 
@@ -352,7 +324,7 @@ void TextTokenizer::onReadButtonTag(Button button) {
         token->button = button;
         return;
     }
-    Knife_Message_TextReader_cancel(textReader);
+    textReader->cancel();
     overflow = 1;
 }
 
@@ -364,7 +336,7 @@ void TextTokenizer::onReadBlankTag(s32 value) {
         token->value = value;
         return;
     }
-    Knife_Message_TextReader_cancel(textReader);
+    textReader->cancel();
     overflow = 1;
 }
 
@@ -373,7 +345,7 @@ void TextTokenizer::onReadPlayerNameTag(s32 value) {
     Text text;
 
     text.clear();
-    appInfo->getText(value, &text);
+    appInfo->getPlayerName(value, &text);
     onReadPlainText(&text);
 }
 
@@ -400,7 +372,7 @@ void TextTokenizer::onReadCenterTag(void) {
     if (allocToken(this, &token)) {
         return;
     }
-    Knife_Message_TextReader_cancel(textReader);
+    textReader->cancel();
     overflow = 1;
 }
 
@@ -411,7 +383,7 @@ void TextTokenizer::onReadRightTag(void) {
     if (allocToken(this, &token)) {
         return;
     }
-    Knife_Message_TextReader_cancel(textReader);
+    textReader->cancel();
     overflow = 1;
 }
 
@@ -423,7 +395,7 @@ void TextTokenizer::onReadSizeTag(s32 value) {
         token->size = value;
         return;
     }
-    Knife_Message_TextReader_cancel(textReader);
+    textReader->cancel();
     overflow = 1;
 }
 
@@ -435,7 +407,7 @@ void TextTokenizer::onReadColorTag(ColorType color) {
         token->color = color;
         return;
     }
-    Knife_Message_TextReader_cancel(textReader);
+    textReader->cancel();
     overflow = 1;
 }
 
@@ -448,12 +420,12 @@ void TextTokenizer::onReadRubyBeginTag(const Text *text) {
     copy.clear();
     token = NULL;
     if (!allocToken(this, &token)) {
-        Knife_Message_TextReader_cancel(textReader);
+        textReader->cancel();
         overflow = 1;
         return;
     }
     if (Knife_Message_TextTokenizer_duplicateText(this, &copy, text) == 0) {
-        Knife_Message_TextReader_cancel(textReader);
+        textReader->cancel();
         overflow = 1;
         return;
     }
@@ -467,7 +439,7 @@ void TextTokenizer::onReadRubyEndTag(void) {
     if (allocToken(this, &token)) {
         return;
     }
-    Knife_Message_TextReader_cancel(textReader);
+    textReader->cancel();
     overflow = 1;
 }
 

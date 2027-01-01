@@ -101,9 +101,8 @@ int main(void) {
                 savedLocalPlayerColor = comWork.recv[localPlayerIndex].bits.playerColor;
             }
         }
-        Knife_Comm_WirelessIcon_updateObj(&KnifeApp_getInstance()->wirelessIcon,
-                                          (GXOamAttr *)0x07000400, (u16 *)0x050007f4,
-                                          (s32)Knife_Message_getPendingPtr());
+        KnifeApp_getInstance()->wirelessIcon.updateObj((GXOamAttr *)0x07000400, (u16 *)0x050007f4,
+                                                          (s32)Knife_Message_getPendingPtr());
         if (state > 0 && GetTwlState().shutdownState == 1) {
             GetTwlState().shutdownState = 2;
             wirelessShutdownPending[0] = 1;

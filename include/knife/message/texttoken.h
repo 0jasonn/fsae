@@ -35,7 +35,7 @@ public:
     virtual BOOL isEOL(void) const { return TRUE; }
     virtual BOOL getText(Text *out) const { return FALSE; }
     virtual s32 analyze(ITokenAnalyzer *analyzer, int index) const {
-        analyzer->onReadTerminate();
+        analyzer->onTerminate();
         return 1;
     }
 };

@@ -1,39 +1,48 @@
 #ifndef KNIFE_MESSAGE_TEXTREADER_H
 #define KNIFE_MESSAGE_TEXTREADER_H
 
-#include "engine/entity.h"
 #include "knife/message/text_tokenizer.h"
 
-// Text reader state (Knife::Message::TextReader). Only the fields the functions use are named.
-typedef struct KnifeTextReader {
-    void *vtbl;         // 0x00
-    u8 terminated;
-    u8 error;
-    u8 reading;          // 0x06: set while a read is in progress, cancel asks for an end
-    u8 cancelled;          // 0x07: set by cancel
-    u8 insideRuby;
-    u8 unk_09[3];
-    u32 remaining;
-    u8 *paramPtr;       // 0x10: next parameter bytes
-    s32 paramPos;       // 0x14: bytes of the parameters read so far
-} KnifeTextReader;
+namespace Knife {
+namespace Message {
 
-// A tag parameter occupies one word followed by the 12-byte text value.
-typedef struct KnifeTextReaderTagParam {
-    s32 value;
-    Knife::Message::Text text;
-} KnifeTextReaderTagParam;
+// Parameters that follow a tag
+enum TagFormat {
+    TagFormat_Error = -1,
+    TagFormat_None,        // none
+    TagFormat_Number,      // a 16 bit number
+    TagFormat_Text,        // a text
+    TagFormat_NumberTexts, // a 16 bit number and two texts
+};
 
-extern const s32 textReader_tagParamFormatTable[]; // parameter format by tag number
+// Reads a text and passes its plain runs and tags to a listener (Knife::Message::TextReader)
+class TextReader {
+public:
+    // One parameter of a tag: a number or a text
+    struct Param {
+        s32 value;
+        Text text;
+    };
 
-extern "C" {
-void *Knife_Message_TextReader_dtor_TextReader_0a2408(void *self);
-void Knife_Message_TextReader_readParams(void *self, s32 format, KnifeTextReaderTagParam *params);
-void Knife_Message_TextReader_readParam_Str(void *self, void *out);
-void Knife_Message_TextReader_readTag(KnifeTextReader *self, Knife::Message::TextTokenizer *listener);
-void Knife_Message_TextReader_cleanup(void *self); // 0x020a260c
+    TextReader();
+    virtual ~TextReader();
+    BOOL readData(const Text *text, TextTokenizer *tokenizer);
+    void cancel(void);
+    void cleanup(void);
+    void readTag(TextTokenizer *listener);
+    void readParams(TagFormat format, Param *params);
+    u16 readParam_U16(void);
+    void readParam_Str(Text *out);
+
+    u8 terminated;  // 0x04: the end tag was read
+    u8 error;       // 0x05
+    u8 reading;     // 0x06: set while a read is in progress, cancel asks for an end
+    u8 cancelled;   // 0x07: set by cancel
+    u8 insideRuby;  // 0x08: between the ruby tags
+    Text remaining; // 0x0c: the text that is still to be read
+};
+
 }
-
-extern u8 Knife_Message_TextReader_vtable[]; // vtable of TextReader
+}
 
 #endif

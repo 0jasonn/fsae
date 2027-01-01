@@ -2,69 +2,49 @@
 #include "global.h"
 #include "knife/message/textrender.h"
 #include "knife/app/knife_app.h"
-#include "knife/message/textrender_setters_api.h"
 #include "knife/message/message_classes.h"
 #include "knife/message/text_tokenizer.h"
-#include "knife/message/textrender_width.h"
 #include "knife/message/text_box_api.h"
 #include "knife/message/pictogram.h"
-#include "knife/message/textrender_screen.h"
-#include "knife/message/textrender_screenaddr.h"
 #include "engine/tilemap_fill.h"
 #include "sdk/os/os_terminate.h"
 #include "sdk/gx/g2.h"
-#include "knife/message/textrender_2.h"
 #include "knife/comm/multisio.h"
 #include "engine/com_work.h"
 #include "knife/comm/wireless_manager.h"
+#include "knife/message/texttags.h"
+#include "knife/message/wstr.h"
 
 // TextRenderer: lays the tokens of a message out on a render target. Initialize and finalize, renderText and the token
-// analysis, line and width measuring, BG and OBJ output, screen and name lookups, the tag handlers and the thunks of
-// its ITokenAnalyzer base.
+// analysis, line and width measuring, BG and OBJ output, screen and name lookups, the tag handlers.
 
-namespace Knife {
-namespace Message {
+using namespace Knife::Message;
 
-extern "C" u8 Knife_Message_TextRenderer_vtable[]; // vtable of TextRenderer
-extern "C" u8 Knife_Message_TextRenderer_analyzerVtable[]; // vtable of the second base
+static const u16 textRenderer_emptyText[] = {0};
 
-// TextRenderer::TextRenderer() (0x020a4f44): sets the vtables, constructs the tokenizer and clears the pool
-void *Knife_Message_TextRenderer_TextRenderer(void *self) {
-    TextRenderer *renderer = (TextRenderer *)self;
+// Kind of each background by BG mode: 0 text, 1 affine, 2 extended affine, 3 large bitmap, -1 none
+static const s32 textRenderer_bgKindTable[8][4] = {
+    {0, 0, 0, 0},
+    {0, 0, 0, 1},
+    {0, 0, 1, 1},
+    {0, 0, 0, 2},
+    {0, 0, 1, 2},
+    {0, 0, 2, 2},
+    {-1, -1, 3, -1},
+    {-1, -1, -1, -1},
+};
 
-    *(void **)renderer = Knife_Message_TextRenderer_vtable;
-    *(void **)&(ITokenAnalyzer &)*renderer = Knife_Message_TextRenderer_analyzerVtable;
-    Knife_Message_TextTokenizer_TextTokenizer(&renderer->tokenizer);
-    renderer->pool = NULL;
-    renderer->initialized = 0;
-    return self;
+TextRenderer::TextRenderer() {
+    pool = NULL;
+    initialized = 0;
 }
 
-// TextRenderer::~TextRenderer() (0x020a4f80): the base destructor, finalizes and destroys the tokenizer
-void *Knife_Message_TextRenderer_dtor_TextRenderer_0a4f80(void *self) {
-    TextRenderer *renderer = (TextRenderer *)self;
-
-    *(void **)renderer = Knife_Message_TextRenderer_vtable;
-    *(void **)&(ITokenAnalyzer &)*renderer = Knife_Message_TextRenderer_analyzerVtable;
-    renderer->finalize();
-    renderer->tokenizer.TextTokenizer::dtor();
-    return self;
+TextRenderer::~TextRenderer() {
+    finalize();
 }
 
-// TextRenderer::~TextRenderer() (0x020a4fb4): the deleting destructor, the same as 0x020a4f80 and then operator delete
-extern "C" void *Knife_Message_TextRenderer_dtor_TextRenderer_0a4fb4(void *self);
-void *Knife_Message_TextRenderer_dtor_TextRenderer_0a4fb4(void *self) {
-    TextRenderer *renderer = (TextRenderer *)self;
-
-    *(void **)renderer = Knife_Message_TextRenderer_vtable;
-    *(void **)&(ITokenAnalyzer &)*renderer = Knife_Message_TextRenderer_analyzerVtable;
-    renderer->finalize();
-    renderer->tokenizer.TextTokenizer::dtor();
-    operator delete(self);
-    return self;
-}
-
-// TextRenderer::initialize(unsigned long) (0x020a4ff0): allocates the pool (a multiple of 0x20 bytes) and sets up the tokenizer
+// TextRenderer::initialize(unsigned long) (0x020a4ff0): allocates the pool (a multiple of 0x20 bytes) and sets up the
+// tokenizer
 BOOL TextRenderer::initialize(u32 size) {
     KnifeApp *app;
 
@@ -114,21 +94,15 @@ void TextRenderer::finalize(void) {
     initialized = 0;
 }
 
-}
-}
-
 // Pictogram renderer of the main screen (0x020a510c)
-void Knife_Message_TextRenderer_setMainPictogramRenderer(Knife::Message::TextRenderer *self, Knife::Message::PictogramRenderer *renderer) {
-    self->pictogramRenderers[0] = renderer;
+void TextRenderer::setMainPictogramRenderer(PictogramRenderer *renderer) {
+    pictogramRenderers[0] = renderer;
 }
 
 // Pictogram renderer of the sub screen (0x020a5114)
-void Knife_Message_TextRenderer_setSubPictogramRenderer(Knife::Message::TextRenderer *self, Knife::Message::PictogramRenderer *renderer) {
-    self->pictogramRenderers[1] = renderer;
+void TextRenderer::setSubPictogramRenderer(PictogramRenderer *renderer) {
+    pictogramRenderers[1] = renderer;
 }
-
-namespace Knife {
-namespace Message {
 
 // Stores the screen buffer of BG index on the main screen (flag true) or on the sub screen (flag false).
 void TextRenderer::setScreenBuffer(void *buffer, bool isObj, s32 index) {
@@ -172,20 +146,13 @@ s32 TextRenderer::renderText(const RenderTarget *target, const Text *text) {
     return result;
 }
 
+// TextRenderer::renderTokens (0x020a520c, name invented): stores an explicit token list and count, then analyzes (tail
+// call)
+s32 TextRenderer::renderTokens(const RenderTarget *target, void **list, s32 count) {
+    tokenList = list;
+    tokenListCount = count;
+    return analyzeAllTokens(target);
 }
-}
-
-// Knife_Message_TextRenderer_setTokenListAndAnalyze (0x020a520c): stores an explicit token list and count, then analyzes (tail call)
-s32 Knife_Message_TextRenderer_setTokenListAndAnalyze(Knife::Message::TextRenderer *self,
-                                                           const Knife::Message::RenderTarget *target, void **list,
-                                                           s32 count) {
-    self->tokenList = list;
-    self->tokenListCount = count;
-    return self->analyzeAllTokens(target);
-}
-
-namespace Knife {
-namespace Message {
 
 // TextRenderer::analyzeAllTokens(RenderTarget const*) (0x020a5220): resets the layout, analyzes every token and draws
 // the text as the target mode asks
@@ -219,7 +186,7 @@ s32 TextRenderer::analyzeAllTokens(const RenderTarget *newTarget) {
         return renderOBJText(newTarget);
     case 5:
     case 15:
-        return Knife_Message_TextRenderer_returnZero(this, newTarget);
+        return renderNothing(newTarget);
     default:
         return renderBGText(newTarget);
     }
@@ -297,15 +264,11 @@ s32 TextRenderer::calcCurrentLineWidth(s32 lineStart) {
     return 0;
 }
 
-}
-}
-
 // TextRenderer::calcTextWidth(Text const*) const (0x020a54bc): the width of the text in pixels, the advance of every
 // character plus the spacing of the renderer (charSpacing)
-extern "C" s32 Knife_Message_TextRenderer_calcTextWidth(const Knife::Message::TextRenderer *self,
-                                                        const Knife::Message::Text *text) {
+s32 TextRenderer::calcTextWidth(const Text *text) const {
     NNSG2dFont *font;
-    Knife::Message::Text copy;
+    Text copy;
     u32 ch;
     s32 width;
     u32 index;
@@ -322,7 +285,7 @@ extern "C" s32 Knife_Message_TextRenderer_calcTextWidth(const Knife::Message::Te
         }
         glyph = NNS_G2dFontGetCharWidthsFromIndex(font, index);
         s32 step = width + glyph->advance;
-        width = step + self->charSpacing;
+        width = step + charSpacing;
         ch = copy.readFirstCharacterAndStep(0);
     }
     return width;
@@ -330,16 +293,13 @@ extern "C" s32 Knife_Message_TextRenderer_calcTextWidth(const Knife::Message::Te
 
 // Draws pictogram id at the current position, plus the pictogram offset of the target, with the pictogram renderer
 // chosen by the target mode. Returns the OAM index, or -1.
-extern "C" s32 Knife_Message_TextRenderer_renderPictogram(Knife::Message::TextRenderer *self, s32 id) {
-    const Knife::Message::RenderTarget *target = self->target;
-    Knife::Message::PictogramRenderer *renderer = self->pictogramRenderers[target->mode / 5];
+s32 TextRenderer::renderPictogram(PictogramID id) {
+    const RenderTarget *target = this->target;
+    PictogramRenderer *renderer = pictogramRenderers[target->mode / 5];
     if (!renderer) return -1;
-    return renderer->renderPictogram((Knife::Message::PictogramID)id, target->pictogramOffsetX + self->posX,
-                                    target->pictogramOffsetY + self->posY, target->pictogramPriority);
+    return renderer->renderPictogram(id, target->pictogramOffsetX + posX,
+                                    target->pictogramOffsetY + posY, target->pictogramPriority);
 }
-
-namespace Knife {
-namespace Message {
 
 // Shows the text canvas of the target on its background: fills the screen with consecutive tile numbers in the format
 // of the BG kind (text, affine or extended affine). Returns 1.
@@ -357,11 +317,11 @@ s32 TextRenderer::renderBGText(const RenderTarget *target) {
     index = target->mode % 10;
     x = target->cellX;
     y = target->cellY;
-    bgMode = Knife_Message_TextRenderer_getBgMode(isMain);
-    kind = Knife_Message_TextRenderer_getTableValue(index, bgMode);
-    width = Knife_Message_TextRenderer_getScreenWidth(isMain, index);
-    buffer = Knife_Message_TextRenderer_getScreenBuffer(this, isMain, index);
-    screen = Knife_Message_TextRenderer_getScreenAddress(this, isMain, index, bgMode, x, y);
+    bgMode = getBgMode(isMain);
+    kind = getBgKind(index, bgMode);
+    width = getScreenWidth(isMain, index);
+    buffer = getScreenBuffer(isMain, index);
+    screen = getScreenAddress(isMain, index, bgMode, x, y);
 
     if (kind == 0) {
         TileMap_FillSequential(buffer, target->widthCells, target->heightCells, target->cellX, target->cellY, width / 8, target->charOffset,
@@ -425,16 +385,10 @@ s32 TextRenderer::renderOBJText(const RenderTarget *target) {
     return 1;
 }
 
-}
-}
-
 // TextRenderer::returnZero() (0x020a58ac): a default that returns 0
-s32 Knife_Message_TextRenderer_returnZero(void *self, const void *target) {
+s32 TextRenderer::renderNothing(const RenderTarget *target) {
     return 0;
 }
-
-namespace Knife {
-namespace Message {
 
 // TextRenderer::clearCanvas(unsigned char) (0x020a58b4): fills the canvas of the target with the color value
 void TextRenderer::clearCanvas(u8 value) {
@@ -443,12 +397,9 @@ void TextRenderer::clearCanvas(u8 value) {
     canvas->operations->clear(canvas, value);
 }
 
-}
-}
-
 // TextRenderer::getBgMode(bool) (0x020a58d0): the BG mode (bits 0 to 2) of DISPCNT of the main screen (nonzero flag)
 // or the sub screen (zero flag). The two register reads go through volatile locals.
-s32 Knife_Message_TextRenderer_getBgMode(s32 isMain) {
+s32 TextRenderer::getBgMode(s32 isMain) {
     volatile u32 mainCnt;
     volatile u32 subCnt;
     if (isMain) {
@@ -461,15 +412,14 @@ s32 Knife_Message_TextRenderer_getBgMode(s32 isMain) {
 
 // TextRenderer::getScreenAddress(bool, int, int, int, int) const (0x020a590c): the address of the cell (x, y) of the
 // screen buffer of the layer, a 16-bit cell for the table values 0 and 2 and a byte for 1; NULL for other values
-extern "C" void *Knife_Message_TextRenderer_getScreenAddress(const Knife::Message::TextRenderer *self, s32 isMain,
-                                                             s32 index, s32 bgMode, s32 x, s32 y) {
+void *TextRenderer::getScreenAddress(s32 isMain, s32 index, s32 bgMode, s32 x, s32 y) const {
     s32 table;
     u8 *screen;
     s32 width;
 
-    table = Knife_Message_TextRenderer_getTableValue(index, bgMode);
-    screen = (u8 *)Knife_Message_TextRenderer_getScreenBuffer((Knife::Message::TextRenderer *)self, isMain, index);
-    width = Knife_Message_TextRenderer_getScreenWidth(isMain, index);
+    table = getBgKind(index, bgMode);
+    screen = (u8 *)getScreenBuffer(isMain, index);
+    width = getScreenWidth(isMain, index);
     switch (table) {
     case 0:
         return screen + (width * y + x) * 2;
@@ -481,11 +431,11 @@ extern "C" void *Knife_Message_TextRenderer_getScreenAddress(const Knife::Messag
     return NULL;
 }
 
-// Returns the screen buffer stored for BG index (main screen when isMain is nonzero, sub screen otherwise), or the screen
-// base of that hardware BG when none is stored.
-extern "C" void *Knife_Message_TextRenderer_getScreenBuffer(Knife::Message::TextRenderer *self, s32 isMain, s32 index) {
+// Returns the screen buffer stored for BG index (main screen when isMain is nonzero, sub screen otherwise), or the
+// screen base of that hardware BG when none is stored.
+void *TextRenderer::getScreenBuffer(s32 isMain, s32 index) const {
     s32 layer = (isMain ? 0 : 4) + index;
-    void *buffer = self->screenBuffer[layer];
+    void *buffer = screenBuffer[layer];
 
     if (buffer != NULL) {
         return buffer;
@@ -511,11 +461,9 @@ extern "C" void *Knife_Message_TextRenderer_getScreenBuffer(Knife::Message::Text
     return NULL;
 }
 
-extern u8 textRenderer_bgKindTable[]; // table of 16-byte rows
-
 // TextRenderer::getTableValue(int, int) (0x020a5a44): word number index of row
-u32 Knife_Message_TextRenderer_getTableValue(s32 index, s32 row) {
-    return ((u32 *)(textRenderer_bgKindTable + (row << 4)))[index];
+u32 TextRenderer::getBgKind(s32 index, s32 bgMode) {
+    return textRenderer_bgKindTable[bgMode][index];
 }
 
 #define BG_CNT(addr) (*(volatile u16 *)(addr))
@@ -524,8 +472,8 @@ u32 Knife_Message_TextRenderer_getTableValue(s32 index, s32 row) {
 
 // Returns the width in pixels of the screen of BG index (main screen when isMain is nonzero, sub otherwise), from its
 // control register; for BG 2 and 3 it depends on the BG mode. Unknown layers terminate.
-s32 Knife_Message_TextRenderer_getScreenWidth(s32 isMain, s32 index) {
-    s32 bgMode = Knife_Message_TextRenderer_getBgMode(isMain);
+s32 TextRenderer::getScreenWidth(s32 isMain, s32 index) {
+    s32 bgMode = getBgMode(isMain);
     s32 layer = 0;
 
     if (isMain == 0) {
@@ -566,14 +514,14 @@ s32 Knife_Message_TextRenderer_getScreenWidth(s32 isMain, s32 index) {
 }
 
 // TextRenderer::getSceneArg(int) (0x020a5d38, name invented): argument index of the text on screen
-u32 Knife_Message_TextRenderer_getSceneArg(void *a, s32 index) {
-    return ((Knife::Message::TextRenderer *)a)->sceneArgs[index];
+s32 TextRenderer::getVariable(int index) const {
+    return sceneArgs[index];
 }
 
-// Knife::Message::TextRenderer::getPlayerName(int, Knife::Message::Text *) const (0x020a5d44), plain name: sets out to the
+// TextRenderer::getPlayerName(int, Text *) const (0x020a5d44), plain name: sets out to the
 // name of player index (the local save name outside a wireless session, the group member name inside one), or to an
 // empty string
-void Knife_Message_TextRenderer_getPlayerName(Knife::Message::TextRenderer *self, s32 index, Knife::Message::Text *out) {
+void TextRenderer::getPlayerName(int index, Text *out) const {
     s32 count;
     const u16 *name;
     void *manager;
@@ -588,36 +536,36 @@ void Knife_Message_TextRenderer_getPlayerName(Knife::Message::TextRenderer *self
         if (index < count) {
             ComPacket *member = &comWork.recv[index];
             name = member->name;
-            out->ces = (Knife::Message::ICharacterEncodingScheme *)Knife_Message_getCESObject_021770b4();
+            out->ces = (ICharacterEncodingScheme *)Knife_Message_getCESObject_021770b4();
             out->data = name;
             out->size = Wstr_Length(name) << 1;
             return;
         }
     } else if (index == 0) {
         name = saveSlots[multiSioSelect.index].str08;
-        out->ces = (Knife::Message::ICharacterEncodingScheme *)Knife_Message_getCESObject_021770b4();
+        out->ces = (ICharacterEncodingScheme *)Knife_Message_getCESObject_021770b4();
         out->data = name;
         out->size = Wstr_Length(name) << 1;
         return;
     }
-    out->ces = (Knife::Message::ICharacterEncodingScheme *)Knife_Message_getCESObject_021770b4();
+    out->ces = (ICharacterEncodingScheme *)Knife_Message_getCESObject_021770b4();
     out->data = textRenderer_emptyText;
     out->size = 0;
 }
 
-// TextRenderer::onReadPlainText(Text const*) (0x020a5e28): when the text is only measured (measuringWidth) the width is added to
-// lineWidth, otherwise every character is drawn at posX and the position advances by its width plus the spacing
-extern "C" void Knife_Message_TextRenderer_onReadPlainText(Knife::Message::TextRenderer *self,
-                                                           const Knife::Message::Text *text) {
-    Knife::Message::Text copy;
+// TextRenderer::onReadPlainText(Text const*) (0x020a5e28): when the text is only measured (measuringWidth) the width is
+// added to lineWidth, otherwise every character is drawn at posX and the position advances by its width plus the
+// spacing
+void TextRenderer::onReadPlainText(const Text *text) {
+    Text copy;
     NNSG2dFont *font;
     u32 ch;
 
-    if (self->countingLines != 0) {
+    if (countingLines != 0) {
         return;
     }
-    if (self->measuringWidth != 0) {
-        self->lineWidth += Knife_Message_TextRenderer_calcTextWidth(self, text);
+    if (measuringWidth != 0) {
+        lineWidth += calcTextWidth(text);
         return;
     }
     font = KnifeApp_getFont(KnifeApp_getInstance());
@@ -627,309 +575,170 @@ extern "C" void Knife_Message_TextRenderer_onReadPlainText(Knife::Message::TextR
         return;
     }
     do {
-        const u8 *slot = (const u8 *)self->target + self->colorIndex;
-        s32 width = NNS_G2dCharCanvasDrawChar((void *)&self->target->canvas, font, self->posX, self->posY, slot[0x60], (u16)ch);
-        self->posX += width + self->charSpacing;
+        const u8 *slot = (const u8 *)target + colorIndex;
+        s32 width = NNS_G2dCharCanvasDrawChar((void *)&target->canvas, font, posX, posY, slot[0x60], (u16)ch);
+        posX += width + charSpacing;
         ch = copy.readFirstCharacterAndStep(0);
     } while (ch != 0);
 }
 
-extern "C" s32 Knife_Message_TextRenderer_renderPictogram(Knife::Message::TextRenderer *self, s32 pictogramId);
-extern "C" void Knife_Message_TextRenderer_onReadPictTag(Knife::Message::TextRenderer *self, s32 pictogram);
-extern "C" void Knife_Message_TextRenderer_onReadButtonTag(Knife::Message::TextRenderer *self, s32 button);
-extern "C" void Knife_Message_TextRenderer_onReadBlankTag(Knife::Message::TextRenderer *self, s32 width);
-extern "C" void Knife_Message_TextRenderer_onReadCenterTag(Knife::Message::TextRenderer *self);
-extern "C" void Knife_Message_TextRenderer_onReadRightTag(Knife::Message::TextRenderer *self);
-extern "C" void Knife_Message_TextRenderer_onReadColorTag(Knife::Message::TextRenderer *self, s32 color);
-extern "C" void Knife_Message_TextRenderer_onReadNewLine(Knife::Message::TextRenderer *self);
-
-// TextRenderer::onReadNewLine() (0x020a5f14): counts a line break while measuring; otherwise it ends the line, takes the
-// target's line position and adds the line cell height of the font
-void Knife_Message_TextRenderer_onReadNewLine(Knife::Message::TextRenderer *self) {
-    if (self->countingLines != 0) {
-        self->lineCount++;
+// TextRenderer::onReadNewLine() (0x020a5f14): counts a line break while measuring; otherwise it ends the line, takes
+// the target's line position and adds the line cell height of the font
+void TextRenderer::onReadNewLine(void) {
+    if (countingLines != 0) {
+        lineCount++;
         return;
     }
-    if (self->measuringWidth != 0) {
-        self->measuringWidth = 0;
+    if (measuringWidth != 0) {
+        measuringWidth = 0;
         return;
     }
     {
         NNSG2dFont *font = KnifeApp_getFont(KnifeApp_getInstance());
 
-        self->posX = self->target->textStartX;
-        self->posY = self->posY + (self->lineSpacing + font->data->bitmap->cellHeight);
-        self->currentLine = self->currentLine + 1;
+        posX = target->textStartX;
+        posY = posY + (lineSpacing + font->data->bitmap->cellHeight);
+        currentLine = currentLine + 1;
     }
 }
 
 // Ignores the wait tag, like the other handlers written this way: the load and compare of countingLines are what is
 // left of a debug-only action that is compiled out. C++ drops such dead code at -O4, so they are written as
 // instructions.
-asm void Knife_Message_TextRenderer_onReadWaitTag(Knife::Message::TextRenderer *self) {
+asm void TextRenderer::onReadWaitTag(int value) {
     ldrb r1, [r0, #0x94]
     cmp r1, #0
     bx lr
 }
 
 // Ignores the auto advance tag (see onReadWaitTag).
-asm void Knife_Message_TextRenderer_onReadAutoTag(Knife::Message::TextRenderer *self) {
+asm void TextRenderer::onReadAutoTag(int value) {
     ldrb r1, [r0, #0x94]
     cmp r1, #0
     bx lr
 }
 
 // Ignores the sync tag (see onReadWaitTag).
-asm void Knife_Message_TextRenderer_onReadSyncTag(Knife::Message::TextRenderer *self) {
+asm void TextRenderer::onReadSyncTag(void) {
     ldrb r1, [r0, #0x94]
     cmp r1, #0
     bx lr
 }
 
 // Ignores the next page tag (see onReadWaitTag).
-asm void Knife_Message_TextRenderer_onReadNextTag(Knife::Message::TextRenderer *self) {
+asm void TextRenderer::onReadNextTag(u32 value) {
     ldrb r1, [r0, #0x94]
     cmp r1, #0
     bx lr
 }
 
 // Ignores the select tag (see onReadWaitTag).
-asm void Knife_Message_TextRenderer_onReadSelectTag(Knife::Message::TextRenderer *self) {
+asm void TextRenderer::onReadSelectTag(void) {
     ldrb r1, [r0, #0x94]
     cmp r1, #0
     bx lr
 }
 
 // Ignores the sound tag (see onReadWaitTag).
-asm void Knife_Message_TextRenderer_onReadTextSETag(Knife::Message::TextRenderer *self) {
+asm void TextRenderer::onReadTextSETag(Voice voice) {
     ldrb r1, [r0, #0x94]
     cmp r1, #0
     bx lr
 }
 
-// TextRenderer::onReadPictTag(Pictogram) (0x020a5fd4): a picture while the text is measured adds its width, otherwise it
-// is drawn and its width is added to the line
-void Knife_Message_TextRenderer_onReadPictTag(Knife::Message::TextRenderer *self, s32 pictogram) {
-    if (self->countingLines != 0) {
+// TextRenderer::onReadPictTag(Pictogram) (0x020a5fd4): a picture while the text is measured adds its width, otherwise
+// it is drawn and its width is added to the line
+void TextRenderer::onReadPictTag(Pictogram pictogram) {
+    if (countingLines != 0) {
         return;
     }
-    if (self->measuringWidth != 0) {
-        s32 advance = self->charSpacing + 0x10;
-        self->lineWidth = self->lineWidth + advance;
+    if (measuringWidth != 0) {
+        s32 advance = charSpacing + 0x10;
+        lineWidth = lineWidth + advance;
         return;
     }
-    Knife_Message_TextRenderer_renderPictogram(self, pictogram - 1);
+    renderPictogram((PictogramID)(pictogram - 1));
     {
-        s32 advance = self->charSpacing + 0x10;
-        self->posX = self->posX + advance;
+        s32 advance = charSpacing + 0x10;
+        posX = posX + advance;
     }
 }
 
 // TextRenderer::onReadButtonTag(Button) (0x020a602c): as onReadPictTag, with the button's picture index
-void Knife_Message_TextRenderer_onReadButtonTag(Knife::Message::TextRenderer *self, s32 button) {
-    if (self->countingLines != 0) {
+void TextRenderer::onReadButtonTag(Button button) {
+    if (countingLines != 0) {
         return;
     }
-    if (self->measuringWidth != 0) {
-        s32 advance = self->charSpacing + 0x10;
-        self->lineWidth = self->lineWidth + advance;
+    if (measuringWidth != 0) {
+        s32 advance = charSpacing + 0x10;
+        lineWidth = lineWidth + advance;
         return;
     }
-    Knife_Message_TextRenderer_renderPictogram(self, button + 0x1b);
+    renderPictogram((PictogramID)(button + 0x1b));
     {
-        s32 advance = self->charSpacing + 0x10;
-        self->posX = self->posX + advance;
+        s32 advance = charSpacing + 0x10;
+        posX = posX + advance;
     }
 }
 
 // TextRenderer::onReadBlankTag(int) (0x020a6084): adds a blank of the given width to the measured or line position
-void Knife_Message_TextRenderer_onReadBlankTag(Knife::Message::TextRenderer *self, s32 width) {
-    if (self->countingLines != 0) {
+void TextRenderer::onReadBlankTag(int width) {
+    if (countingLines != 0) {
         return;
     }
-    if (self->measuringWidth != 0) {
-        self->lineWidth = self->lineWidth + width;
+    if (measuringWidth != 0) {
+        lineWidth = lineWidth + width;
     } else {
-        self->posX = self->posX + width;
+        posX = posX + width;
     }
 }
 
 // TextRenderer::onReadCenterTag() (0x020a60b4): centres the current line: half of the target width minus the line width
-void Knife_Message_TextRenderer_onReadCenterTag(Knife::Message::TextRenderer *self) {
-    if (self->countingLines != 0 || self->measuringWidth != 0) {
+void TextRenderer::onReadCenterTag(void) {
+    if (countingLines != 0 || measuringWidth != 0) {
         return;
     }
-    self->posX = (self->target->widthCells * 8 - self->lineWidth) / 2;
+    posX = (target->widthCells * 8 - lineWidth) / 2;
 }
 
 // TextRenderer::onReadRightTag() (0x020a60e8): aligns the current line to the right edge of the target
-void Knife_Message_TextRenderer_onReadRightTag(Knife::Message::TextRenderer *self) {
-    if (self->countingLines == 0 && self->measuringWidth == 0) {
-        self->posX = self->target->widthCells * 8 - self->lineWidth;
+void TextRenderer::onReadRightTag(void) {
+    if (countingLines == 0 && measuringWidth == 0) {
+        posX = target->widthCells * 8 - lineWidth;
     }
 }
 
 // Ignores the size tag (see onReadWaitTag).
-asm void Knife_Message_TextRenderer_onReadSizeTag(Knife::Message::TextRenderer *self) {
+asm void TextRenderer::onReadSizeTag(int value) {
     ldrb r1, [r0, #0x94]
     cmp r1, #0
     bx lr
 }
 
 // TextRenderer::onReadColorTag(ColorType) (0x020a611c): stores the colour only when the text is drawn
-void Knife_Message_TextRenderer_onReadColorTag(Knife::Message::TextRenderer *self, s32 color) {
-    if (self->countingLines == 0 && self->measuringWidth == 0) {
-        self->colorIndex = color;
+void TextRenderer::onReadColorTag(ColorType color) {
+    if (countingLines == 0 && measuringWidth == 0) {
+        colorIndex = color;
     }
 }
 
 // Ignores the ruby begin tag (see onReadWaitTag).
-asm void Knife_Message_TextRenderer_onReadRubyBeginTag(Knife::Message::TextRenderer *self) {
+asm void TextRenderer::onReadRubyBeginTag(const Text *text) {
     ldrb r1, [r0, #0x94]
     cmp r1, #0
     bx lr
 }
 
 // Ignores the ruby end tag (see onReadWaitTag).
-asm void Knife_Message_TextRenderer_onReadRubyEndTag(Knife::Message::TextRenderer *self) {
+asm void TextRenderer::onReadRubyEndTag(void) {
     ldrb r1, [r0, #0x94]
     cmp r1, #0
     bx lr
 }
 
 // Does nothing at the end of the message (see onReadWaitTag).
-asm void Knife_Message_TextRenderer_onReadTerminate(Knife::Message::TextRenderer *self) {
+asm void TextRenderer::onTerminate(void) {
     ldrb r1, [r0, #0x94]
     cmp r1, #0
     bx lr
-}
-
-// This-adjusting thunks of TextRenderer for its secondary base (ITokenAnalyzer, at this+4): each one subtracts 4 from this
-// and jumps to the real tag handler. The compiler generates them for the virtual overrides; they are written as
-// instructions because the vtable that would own them cannot be reproduced.
-
-// ITokenAnalyzer entry of onReadTerminate: moves this back to the TextRenderer and jumps there.
-extern "C" asm void ITokenAnalyzer_thunk_020a614c(void) {
-    ldr ip, =-0x4
-    add r0, r0, ip
-    b Knife_Message_TextRenderer_onReadTerminate
-}
-
-// ITokenAnalyzer entry of onReadRubyEndTag: moves this back to the TextRenderer and jumps there.
-extern "C" asm void ITokenAnalyzer_thunk_020a6140(void) {
-    ldr ip, =-0x4
-    add r0, r0, ip
-    b Knife_Message_TextRenderer_onReadRubyEndTag
-}
-
-// ITokenAnalyzer entry of onReadRubyBeginTag: moves this back to the TextRenderer and jumps there.
-extern "C" asm void ITokenAnalyzer_thunk_020a6134(void) {
-    ldr ip, =-0x4
-    add r0, r0, ip
-    b Knife_Message_TextRenderer_onReadRubyBeginTag
-}
-
-// ITokenAnalyzer entry of onReadColorTag: moves this back to the TextRenderer and jumps there.
-extern "C" asm void ITokenAnalyzer_thunk_onReadColorTag(void) {
-    ldr ip, =-0x4
-    add r0, r0, ip
-    b Knife_Message_TextRenderer_onReadColorTag
-}
-
-// ITokenAnalyzer entry of onReadSizeTag: moves this back to the TextRenderer and jumps there.
-extern "C" asm void ITokenAnalyzer_thunk_020a6110(void) {
-    ldr ip, =-0x4
-    add r0, r0, ip
-    b Knife_Message_TextRenderer_onReadSizeTag
-}
-
-// ITokenAnalyzer entry of onReadRightTag: moves this back to the TextRenderer and jumps there.
-extern "C" asm void ITokenAnalyzer_thunk_onReadRightTag(void) {
-    ldr ip, =-0x4
-    add r0, r0, ip
-    b Knife_Message_TextRenderer_onReadRightTag
-}
-
-// ITokenAnalyzer entry of onReadCenterTag: moves this back to the TextRenderer and jumps there.
-extern "C" asm void ITokenAnalyzer_thunk_onReadCenterTag(void) {
-    ldr ip, =-0x4
-    add r0, r0, ip
-    b Knife_Message_TextRenderer_onReadCenterTag
-}
-
-// ITokenAnalyzer entry of onReadBlankTag: moves this back to the TextRenderer and jumps there.
-extern "C" asm void ITokenAnalyzer_thunk_onReadBlankTag(void) {
-    ldr ip, =-0x4
-    add r0, r0, ip
-    b Knife_Message_TextRenderer_onReadBlankTag
-}
-
-// ITokenAnalyzer entry of onReadButtonTag: moves this back to the TextRenderer and jumps there.
-extern "C" asm void ITokenAnalyzer_thunk_onReadButtonTag(void) {
-    ldr ip, =-0x4
-    add r0, r0, ip
-    b Knife_Message_TextRenderer_onReadButtonTag
-}
-
-// ITokenAnalyzer entry of onReadPictTag: moves this back to the TextRenderer and jumps there.
-extern "C" asm void ITokenAnalyzer_thunk_onReadPictTag(void) {
-    ldr ip, =-0x4
-    add r0, r0, ip
-    b Knife_Message_TextRenderer_onReadPictTag
-}
-
-// ITokenAnalyzer entry of onReadTextSETag: moves this back to the TextRenderer and jumps there.
-extern "C" asm void ITokenAnalyzer_thunk_020a5fc8(void) {
-    ldr ip, =-0x4
-    add r0, r0, ip
-    b Knife_Message_TextRenderer_onReadTextSETag
-}
-
-// ITokenAnalyzer entry of onReadSelectTag: moves this back to the TextRenderer and jumps there.
-extern "C" asm void ITokenAnalyzer_thunk_020a5fbc(void) {
-    ldr ip, =-0x4
-    add r0, r0, ip
-    b Knife_Message_TextRenderer_onReadSelectTag
-}
-
-// ITokenAnalyzer entry of onReadNextTag: moves this back to the TextRenderer and jumps there.
-extern "C" asm void ITokenAnalyzer_thunk_020a5fb0(void) {
-    ldr ip, =-0x4
-    add r0, r0, ip
-    b Knife_Message_TextRenderer_onReadNextTag
-}
-
-// ITokenAnalyzer entry of onReadSyncTag: moves this back to the TextRenderer and jumps there.
-extern "C" asm void ITokenAnalyzer_thunk_020a5fa4(void) {
-    ldr ip, =-0x4
-    add r0, r0, ip
-    b Knife_Message_TextRenderer_onReadSyncTag
-}
-
-// ITokenAnalyzer entry of onReadAutoTag: moves this back to the TextRenderer and jumps there.
-extern "C" asm void ITokenAnalyzer_thunk_020a5f98(void) {
-    ldr ip, =-0x4
-    add r0, r0, ip
-    b Knife_Message_TextRenderer_onReadAutoTag
-}
-
-// ITokenAnalyzer entry of onReadWaitTag: moves this back to the TextRenderer and jumps there.
-extern "C" asm void ITokenAnalyzer_thunk_020a5f8c(void) {
-    ldr ip, =-0x4
-    add r0, r0, ip
-    b Knife_Message_TextRenderer_onReadWaitTag
-}
-
-// ITokenAnalyzer entry of onReadNewLine: moves this back to the TextRenderer and jumps there.
-extern "C" asm void ITokenAnalyzer_thunk_onReadNewLine(void) {
-    ldr ip, =-0x4
-    add r0, r0, ip
-    b Knife_Message_TextRenderer_onReadNewLine
-}
-
-// ITokenAnalyzer entry of onReadPlainText: moves this back to the TextRenderer and jumps there.
-extern "C" asm void ITokenAnalyzer_thunk_onReadPlainText(void) {
-    ldr ip, =-0x4
-    add r0, r0, ip
-    b Knife_Message_TextRenderer_onReadPlainText
 }
