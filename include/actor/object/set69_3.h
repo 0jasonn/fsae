@@ -22,8 +22,6 @@ typedef struct Vars_Set69Type1 {
     /* 7e */ u16 scaleY;         // ObjAffineSet2 source [1], starts at 0x100
 } Vars_Set69Type1;
 
-extern const EntityFunc set69_type1Actions[]; // set69_type1Actions, indexed by e->action
-extern const s8 set69_suikomareShake[];              // two y offsets used by type1_suikomare
 extern u32 set69_bgResetMap[];                   // map load block passed to MapLoad by type0_bgreset
 #include "engine/blend_request.h"
 #include "engine/pltt_upload_mask.h"

@@ -8,8 +8,8 @@ typedef struct Vars_Set65 {
 } Vars_Set65;
 
 // Message of the parent's state 1 to 4, in wireless mode and otherwise
-extern const u16 set65_telopIdsWireless[4];
-extern const u16 set65_telopIds[4];
+static const u16 set65_telopIdsWireless[4] = {1003, 1004, 1005, 1006};
+static const u16 set65_telopIds[4] = {1003, 1004, 1005, 1006};
 
 static inline u16 Set65_getTelopId(const Entity *e) {
     if (KnifeApp_isWirelessMode(KnifeApp_getInstance()) != 0) {

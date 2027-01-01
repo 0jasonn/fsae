@@ -26,73 +26,23 @@ void SoundInit(void);
 int ZeldaFadeFlagGet(void); // 0x0205b6f0, C++ symbol _Z16ZeldaFadeFlagGetv
 void ssel_char_scr(u8 index);
 
-// Stage select object table (sselObjTable). Fields used so far are named.
-typedef struct SselObjTable {
-    /* 00 */ u8 unk_00;
-    /* 01 */ u8 tutorialActive; // nonzero while the tutorial save dialog runs
-    /* 02 */ u8 tutorialTimer; // frames left before the tutorial save dialog closes
-    /* 03 */ u8 unk_03[5];
-    /* 08 */ Entity *cursor;
-    /* 0c */ Entity *unk_0c;
-    /* 10 */ s32 charScrDelay;
-    /* 14 */ Entity *pleaseWait;
-    /* 18 */ u32 shakeTimer;
-    /* 1c */ Entity *unk_1c;
-    /* 20 */ u32 loadFlags; // bit 0: the character graphics pointers are set up
-} SselObjTable;
-extern SselObjTable sselObjTable;
 
-// Scroll table entries (sselShakeOffsets): two u16 per step, copied to the stack by stagesel_scroll
-typedef struct SselScrollPair {
-    u16 first;
-    u16 second;
-} SselScrollPair;
-extern const SselScrollPair sselShakeOffsets[5];
-
-extern const u8 sword_swingSoundIds[];
 void tamaMove2Reflect(Entity *e);
 void SKemuriSet(Entity *e);
 extern u8 data_0212ceb4[];
-extern const u8 sword_swingSoundWeights[];
 void tama00_hajikiInit(Entity *e);
 void tama04_hajikiInit(Entity *e);
 extern "C" void kabutowari(Entity *e); // 0x0207b400, src/actor/object/sword.cpp (plain symbol)
 u8 GetRandomTakara(u8 **list, u8 type);
 void set_takara2(u8 kind, u16 value, Entity *e);
-extern const EntityFunc sword_actions[]; // sword action table, indexed by e->action
 #include "engine/palette_buff.h"
 #include "engine/effect_state.h"
 #include "engine/com_work.h"
 #include "knife/comm/comm.h"
-// Frame counts of the stage select messages (11 words, copied to the stack by stagesel_message)
-typedef struct SselMessageTimes {
-    u32 frames[11];
-} SselMessageTimes;
-extern const SselMessageTimes sselMessageTimes;
-// Frame counts of the training messages (4 words, copied to the stack by stagesel_syuren)
-typedef struct SselSyurenTimes {
-    u32 frames[4];
-} SselSyurenTimes;
-extern const SselSyurenTimes sselSyurenPageTimes;
-extern const u32 sselCharDmaList[]; // pairs of (source, size) for the character graphics
-
 #include "game/takara.h" // TakaraEntry
-typedef void (*TakaraHandler)(TakaraEntry *entry, Entity *e, u16 id);
-extern const TakaraHandler takara_openHandlers[];
 extern const u32 flagBits[];
 extern u32 takara_openedBits;
-extern u8 *takara_kindLists[];
-extern u8 *takara_kindListsFlag[];
-extern u8 *takara_kindLists2[];
-extern u8 data_02117a0c[];
 
-extern const VoidFunc sselStateHandlers[]; // stage select handlers, indexed by the scene state
 extern u8 *sselCellBlock;              // loaded cell block of the stage select screen
-
-typedef struct SselColorTable {
-    u8 c[4];
-} SselColorTable;
-
-extern const SselColorTable sselPlayerColors;
 
 #endif

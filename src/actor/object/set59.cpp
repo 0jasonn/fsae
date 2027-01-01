@@ -7,8 +7,17 @@
 
 // Actor set59: a picture per stage, in a palette picked by the player's rank.
 
-extern const EntityFunc set59_actions[]; // set59_actions, indexed by e->action
-extern const u16 set59_colorTable[];     // set59_colorTable, indexed by rank
+void set59_init(Entity *e);
+void set59_move(Entity *e);
+
+static const EntityFunc set59_actions[] = {set59_init, set59_move}; // indexed by e->action
+static const u16 set59_colorTable[] = {14, 14, 15, 13, 11, 14, 12}; // indexed by rank
+
+// Animations: frame index, duration, flip and frame bits of every step.
+static const u8 set59_anim0[] = {0, 255, 0, 0x80};
+static const u8 set59_anim1[] = {2, 255, 0, 0x80};
+static const u8 set59_anim2[] = {1, 255, 0, 0x80};
+extern const u8 *const set59_anims[] = {set59_anim0, set59_anim1, NULL, set59_anim2};
 
 // Runs the handler of the current action.
 void Set59(Entity *e) {

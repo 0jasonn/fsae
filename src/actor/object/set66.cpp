@@ -7,6 +7,26 @@
 // Actor set66: floor markers, one per player (type 1), made by the type 0 actor. Once all are stood on, the players are
 // held in place and the scene goes on until enemy 0x2f is there.
 
+void rr_type0_init_075064(Entity *e);
+void rr_type0_wait(Entity *e);
+void rr_type0_move(Entity *e);
+void type0_setgufu(Entity *e);
+void rr_type1_init_07525c(Entity *e);
+void type1_charload(Entity *e);
+void rr_type1_move(Entity *e);
+void rr_type1_wait_07543c(Entity *e);
+void rr_type1_vanish(Entity *e);
+void set66_type0(Entity *e);
+void set66_type1(Entity *e);
+
+// Indexed by e->action
+static const EntityFunc set66_type0Actions[] = {rr_type0_init_075064, rr_type0_wait, rr_type0_move, type0_setgufu};
+// Indexed by e->action
+static const EntityFunc set66_type1Actions[] = {
+    rr_type1_init_07525c, type1_charload, rr_type1_move, rr_type1_wait_07543c, rr_type1_vanish,
+};
+static const EntityFunc set66_typeActions[] = {set66_type0, set66_type1}; // indexed by e->type
+
 // Runs the handler of the actor's type.
 void Set66(Entity *e) {
     set66_typeActions[e->type](e);

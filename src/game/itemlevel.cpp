@@ -1,5 +1,6 @@
 #include "engine/functions.h"
-#include "game/itemlevel.h"
+#include "engine/player.h"
+#include "game/droptable.h"
 #include "global.h"
 
 // CalcItemLevel (0x0207c26c): picks the item level of the players. In a single-player game one random byte below 8

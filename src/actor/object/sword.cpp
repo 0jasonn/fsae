@@ -10,6 +10,53 @@
 
 // Actor sword: a player's sword and its hit box, its swing and jump attack, and what the blade does to the cells.
 
+// swordEvent: (dx, dy) of the sword tip per frame of the swing
+static const s8 sword_eventOffsets[] = {0, 16, 16, 0, 0, -16, -16, 16, 16, 16, 16, -16, -16, -16, 0, 0, 16, 0, -16, 0};
+// (dx, dy) pair per sword animation frame (Entity::frameIndex)
+static const s8 swordSpawnOffsets[] = {
+    0, 2, -8, 10, -8, 10, 0, 14, 6, 14, 10, 13, 10, 10, 12, 6, 0, 2, 2, 11, 2, 11, -2, 0, -14, -12, -18, -12, -22, 0,
+    -20, 4, -18, 8, -14, 6, -10, 10, -2, 0, -16, 0, -16, 0, 0, -2, 16, -18, 16, -18, 0, -22, 0, -22, -12, -20, -12,
+    -16, -12, -12, 0, -2, 0, 0,
+};
+// Hit box (offset x, offset y, half width, half height) of the blade per frame of the owner, from frame 0x25 on
+static const s8 sword_hitboxRects[] = {
+    0, 0, 0, 0, -8, 8, 8, 8, -8, 8, 8, 8, 0, 12, 11, 11,
+    6, 12, 8, 8, 10, 11, 6, 6, 10, 8, 6, 6, 12, 4, 6, 6,
+    0, 0, 0, 0, 2, 11, 4, 8, 2, 11, 4, 8, 0, 0, 0, 0,
+    -12, -12, 8, 8, -16, -12, 8, 8, -20, 0, 10, 10, -18, 4, 8, 8,
+    -16, 8, 6, 6, -12, 6, 6, 6, -8, 6, 6, 6, 0, 0, 0, 0,
+    -16, 0, 8, 4, -16, 0, 8, 4, 0, 0, 0, 0, 16, -16, 8, 8,
+    16, -16, 8, 8, 0, -20, 10, 10, 0, -20, 8, 8, -12, -18, 6, 6,
+    -12, -14, 6, 6, -12, -10, 6, 6, 0, 0, 0, 0, 0, -18, 4, 8,
+    0, -18, 4, 8, 2, 11, 4, 8, 2, 11, 4, 8, 2, 11, 4, 8,
+    2, 11, 4, 8, 2, 11, 4, 8, -16, 0, 8, 4, -16, 0, 8, 4,
+    -16, 0, 8, 4, -16, 0, 8, 4, -16, 0, 8, 4, 0, -18, 4, 8,
+    0, -18, 4, 8, 0, -18, 4, 8, 0, -18, 4, 8, 0, -18, 4, 8,
+    2, 11, 4, 8, 2, 11, 4, 8, 2, 11, 4, 8, -16, 0, 8, 4,
+    -16, 0, 8, 4, -16, 0, 8, 4, 0, -18, 4, 8, 0, -18, 4, 8,
+    0, -18, 4, 8, 14, 10, 12, 12, 4, 10, 12, 12, -4, 10, 12, 12,
+    -14, 4, 12, 12, -14, -6, 12, 12, -4, -21, 12, 12, 6, -20, 12, 12,
+    12, -8, 12, 12, 5, -18, 8, 8, -6, -18, 6, 8, -4, 8, 8, 8,
+    8, 8, 8, 8, 8, 0, 8, 8, 10, -8, 8, 8, 12, -4, 12, 12,
+    14, 4, 12, 12, 0, 8, 12, 12, -4, 8, 12, 12, -14, 2, 12, 12,
+    -14, -8, 12, 12, -12, -8, 8, 8, -10, 6, 8, 8, -2, -18, 12, 12,
+    4, -18, 12, 12, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 8, 24, 24, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 8, 24, 24, 0, 8, 24, 24,
+    0, 8, 24, 24, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 8, 24, 24, 0, 0, 0, 0,
+    0, 0, 0, 0,
+};
+// Sword action table, indexed by e->action
+static const EntityFunc sword_actions[] = {sword_init, sword_move, kabutowari};
+// swordEvent: (dx, dy) of the spark, indexed by the animation state of the sword
+static const s8 sword_hitEffectOffsets[] = {-2, -12, 11, 0, 2, 11, -11, 0};
+static const u8 sword_swingSoundIds[] = {0xbe, 0xc1, 0xc2};
+static s8 sword_sweepStep = 4; // swordEvent: distance between the two cells compared along the swing
+static const u8 sword_swingSoundWeights[] = {86, 85, 85};
+static const s8 sword_clashOffsets[] = {-2, -20, 19, 0, 3, 19, -19, 0};
+
 // Sword, 0x0207af58. Sword actor: runs the action of the current state while objActionsFrozen is zero, then the
 // common update.
 void Sword(Entity *e) {
@@ -183,9 +230,6 @@ clear_c3:
     zFree((void *)e->hitbox);
     PutObjWork(e);
 }
-
-extern const s8 sword_clashOffsets[];
-extern const s8 sword_hitboxRects[];
 
 // Matches the sword to the owner's frame and facing: passes damage on to the player, handles what the blade hit and
 // moves the hit box.

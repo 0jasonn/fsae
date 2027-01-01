@@ -3,7 +3,6 @@
 
 // Offsw actor (module offsw; off switch), set object 0x63: clears an area flag once all its type bits are set.
 
-extern const EntityFunc offsw_actions[]; // offsw_actions, indexed by e->action
 #include "engine/em12_type_masks.h"
 extern const u32 flagBits[];             // indexed by e->type2
 
@@ -12,6 +11,11 @@ typedef struct Vars_Offsw {
     /* 00 */ u8 unk_00[0x60];
     /* 60 */ u32 typeBits; // ParseTypeBits(e->type), tested against em12_typeMasks[e->areaIndex]
 } Vars_Offsw;
+
+void offsw_init(Entity *e);
+void offsw_move(Entity *e);
+
+static EntityFunc offsw_actions[] = {offsw_init, offsw_move}; // indexed by e->action
 
 // Runs the handler of the current action. (Provisional name.)
 void offsw_main(Entity *e) {

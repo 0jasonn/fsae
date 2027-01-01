@@ -13397,8 +13397,8 @@ from:0x0207834c kind:arm_call to:0x02076fe0 module:main
 from:0x0207835c kind:load to:0x02116720 module:main
 from:0x02078360 kind:load to:0x02116754 module:main
 from:0x02078364 kind:load to:0x020dc6bc module:main
-from:0x02078384 kind:load to:0x020dc6be module:main
-from:0x02078390 kind:load to:0x020dc6c0 module:main
+from:0x02078384 kind:load to:0x020dc6bc add:0x2 module:main
+from:0x02078390 kind:load to:0x020dc6bc add:0x4 module:main
 from:0x020783b4 kind:arm_call to:0x02076fe0 module:main
 from:0x020783c8 kind:arm_call to:0x02078638 module:main
 from:0x020783d0 kind:load to:0x021349c0 module:main
@@ -13974,8 +13974,8 @@ from:0x0207bfd8 kind:load to:0x02117a88 module:main
 from:0x0207bfdc kind:load to:0x0212c54c module:main
 from:0x0207bfe0 kind:load to:0x0212c7c8 module:main
 from:0x0207bfe4 kind:load to:0x0211682c module:main
-from:0x0207bfe8 kind:load to:0x02117abc module:main
-from:0x0207bfec kind:load to:0x02117aa0 module:main
+from:0x0207bfe8 kind:load to:0x02117a88 add:0x34 module:main
+from:0x0207bfec kind:load to:0x02117a88 add:0x18 module:main
 from:0x0207bff0 kind:load to:0x0212cebc module:main
 from:0x0207bff4 kind:load to:0x0212cee8 module:main
 from:0x0207c010 kind:load to:0x0207bde0 module:main
@@ -14032,11 +14032,11 @@ from:0x0207c5b4 kind:load to:0x0212c7c8 module:main
 from:0x0207c5b8 kind:load to:0x021179f8 module:main
 from:0x0207c5bc kind:load to:0x02117ad4 module:main
 from:0x0207c5c0 kind:load to:0x0211682c module:main
-from:0x0207c5c4 kind:load to:0x02117b08 module:main
-from:0x0207c5c8 kind:load to:0x02117aec module:main
+from:0x0207c5c4 kind:load to:0x02117ad4 add:0x34 module:main
+from:0x0207c5c8 kind:load to:0x02117ad4 add:0x18 module:main
 from:0x0207c5cc kind:load to:0x02116834 module:main
-from:0x0207c5d0 kind:load to:0x02117af4 module:main
-from:0x0207c5d4 kind:load to:0x02117af0 module:main
+from:0x0207c5d0 kind:load to:0x02117ad4 add:0x20 module:main
+from:0x0207c5d4 kind:load to:0x02117ad4 add:0x1c module:main
 from:0x0207c5ec kind:arm_call to:0x02076858 module:main
 from:0x0207c60c kind:arm_call_thumb to:0x0208ae30 module:main
 from:0x0207c6d8 kind:arm_call to:0x02081088 module:main

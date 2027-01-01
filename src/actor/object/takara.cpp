@@ -2,11 +2,29 @@
 #include "ui/stagesel_common.h"
 #include "engine/player.h"
 #include "global.h"
-#include "actor/object/setspawn.h"
 #include "actor/object/setwork.h"
 #include "game/marker.h"
+#include "game/droptable.h"
 
 // Treasure chests (takara): opening a chest and choosing and creating what comes out of it.
+
+void takara_setFromWork(Entity *work, Entity *target, u16 value);
+void takara_spawnRandom(int unused, Entity *e, u16 value);
+void takara_setWithFlag(TakaraEntry *entry, Entity *e, u16 value);
+void takara_nop(void);
+void takara_spawnRandom2(int unused, Entity *e, u16 value);
+void takara_setWithFlagB(TakaraEntry *entry, Entity *e, u16 value);
+void takara_spawnChance(int unused, Entity *e, u16 value);
+void takara_setKind15(int unused, Entity *e, u16 value);
+
+typedef void (*TakaraHandler)(TakaraEntry *entry, Entity *e, u16 id);
+
+// What opening a chest does, by the handler index of its table entry
+static TakaraHandler takara_openHandlers[] = {
+    (TakaraHandler)takara_setFromWork, (TakaraHandler)takara_spawnRandom,  takara_setWithFlag,
+    (TakaraHandler)takara_nop,         (TakaraHandler)takara_spawnRandom2, takara_setWithFlagB,
+    (TakaraHandler)takara_spawnChance, NULL,                               (TakaraHandler)takara_setKind15,
+};
 
 // takara_resetFlags, 0x0207bcd4. Clears the opened-chest flags and the 0x80-byte chest table.
 void takara_resetFlags(void) {
@@ -42,9 +60,6 @@ void TakaraOpen(Entity *e, u16 id, u16 key) {
     RewCell(0x108, id, key);
 }
 
-extern const u8 takara_kindRecords[][4]; // chest record table: set kind, set id, set type, value written to +0x7e
-extern const u8 takara_kind11Record[4];   // record of kind 0x11 (first choice)
-extern const u8 takara_kind11AltRecord[4];   // record of kind 0x11 (second choice)
 void haneSet(Entity *e);
 
 // Makes the treasure of the given kind come out at the cell encoded in value (column in bits 0-5, row in bits 6-11).
@@ -93,9 +108,9 @@ void set_takara2(u8 kind, u16 value, Entity *e) {
         return;
     case 0x11:
         roll = Random();
-        record = takara_kind11Record;
+        record = takara_kindRecords[13];
         if (Set_Kind11Threshold[gameState.stageNo] < (roll & 0x1f)) {
-            record = takara_kind11AltRecord;
+            record = takara_kindRecords[6];
         }
         break;
     }

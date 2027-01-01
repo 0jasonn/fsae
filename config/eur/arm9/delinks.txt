@@ -3365,10 +3365,12 @@ src/actor/object/set58.cpp:
 src/actor/object/set59.cpp:
     complete
     .text       start:0x0207432c end:0x02074418
+    .rodata     start:0x020dbdac end:0x020dbde0
 
 src/actor/object/set60.cpp:
     complete
     .text       start:0x02074418 end:0x02074508
+    .data       start:0x02116540 end:0x02116548
 
 src/actor/object/set61.cpp:
     complete
@@ -3377,22 +3379,28 @@ src/actor/object/set61.cpp:
 src/actor/object/gufu_hand_body.cpp:
     complete
     .text       start:0x02074680 end:0x02074c6c
+    .rodata     start:0x020dbde0 end:0x020dbf24
+    .data       start:0x02116548 end:0x0211656c
 
 src/actor/object/offsw.cpp:
     complete
     .text       start:0x02074c6c end:0x02074cf8
+    .data       start:0x0211656c end:0x02116574
 
 src/actor/object/rr.cpp:
     complete
     .text       start:0x02074cf8 end:0x02074ee0
+    .data       start:0x02116574 end:0x02116588
 
 src/actor/object/set65.cpp:
     complete
     .text       start:0x02074ee0 end:0x0207502c
+    .rodata     start:0x020dbf24 end:0x020dbf34
 
 src/actor/object/set66.cpp:
     complete
     .text       start:0x0207502c end:0x0207553c
+    .rodata     start:0x020dbf34 end:0x020dbf60
 
 src/actor/object/plstcheck.cpp:
     complete
@@ -3401,22 +3409,21 @@ src/actor/object/plstcheck.cpp:
 src/actor/object/set67.cpp:
     complete
     .text       start:0x020755a4 end:0x02075610
+    .rodata     start:0x020dbf60 end:0x020dbf78
 
 src/actor/object/set68.cpp:
     complete
-    .text       start:0x02075610 end:0x0207583c
-
-src/actor/object/set68_type2.cpp:
-    complete
-    .text       start:0x0207583c end:0x02075984
-
-src/actor/object/set68_type3.cpp:
-    complete
-    .text       start:0x02075984 end:0x02075a60
+    .text       start:0x02075610 end:0x02075a60
+    .rodata     start:0x020dbf78 end:0x020dc044
 
 src/actor/object/set69.cpp:
     complete
     .text       start:0x02075a60 end:0x02076804
+    .rodata     start:0x020dc044 end:0x020dc11c
+
+src/actor/object/set_init_table.cpp:
+    complete
+    .rodata     start:0x020dc11c end:0x020dc600
 
 src/actor/object/setwork.cpp:
     complete
@@ -3428,15 +3435,18 @@ src/actor/object/setdisp.cpp:
 
 src/actor/object/objdispatch.cpp:
     complete
-    .text       start:0x02076b24 end:0x02076bf0
+    .text       start:0x02076b24 end:0x02076b5c
+    .data       start:0x02116588 end:0x021165d0
 
-src/actor/object/shield_init.cpp:
+src/actor/object/obj09_anim.cpp:
     complete
-    .text       start:0x02076bf0 end:0x02076cd4
+    .data       start:0x021165d0 end:0x021166f0
 
 src/actor/object/shield.cpp:
     complete
-    .text       start:0x02076cd4 end:0x02076f0c
+    .text       start:0x02076b5c end:0x02076f0c
+    .rodata     start:0x020dc600 end:0x020dc620
+    .data       start:0x021166f0 end:0x02116708
 
 src/engine/sound/sound.cpp:
     complete
@@ -3450,85 +3460,25 @@ src/actor/object/takara_entry.cpp:
     complete
     .text       start:0x020772f0 end:0x02077368
 
-src/actor/object/treasurebox.cpp:
-    complete
-    .text       start:0x02077368 end:0x020774cc
-
-src/actor/object/objfind.cpp:
-    complete
-    .text       start:0x020774cc end:0x0207758c
-
-src/actor/object/rupeerush.cpp:
-    complete
-    .text       start:0x0207758c end:0x02077650
-
-src/actor/object/rupeerush_dice.cpp:
-    complete
-    .text       start:0x02077650 end:0x02077684
-
 src/actor/object/sr.cpp:
     complete
-    .text       start:0x02077684 end:0x020779b8
-
-src/actor/object/sr_main.cpp:
-    complete
-    .text       start:0x020779b8 end:0x020781e8
+    .text       start:0x02077368 end:0x0207822c
+    .rodata     start:0x020dc620 end:0x020dc668
+    .data       start:0x02116708 end:0x02116720
+    .bss        start:0x02171d44 end:0x02171d58
 
 src/ui/stagesel.cpp:
     complete
-    .text       start:0x020781e8 end:0x020784d8
-
-src/ui/ssel_pause_dialog.cpp:
-    complete
-    .text       start:0x020784d8 end:0x0207852c
-
-src/ui/stagesel_task.cpp:
-    complete
-    .text       start:0x0207852c end:0x02078638
-
-src/ui/stagesel_init.cpp:
-    complete
-    .text       start:0x02078638 end:0x02079194
-
-src/ui/stagesel_tenku.cpp:
-    complete
-    .text       start:0x02079194 end:0x02079370
-
-src/ui/stagesel_move.cpp:
-    complete
-    .text       start:0x02079370 end:0x02079b74
-
-src/ui/stagesel_tutorial.cpp:
-    complete
-    .text       start:0x02079b74 end:0x02079c24
-
-src/ui/stagesel_exit.cpp:
-    complete
-    .text       start:0x02079c24 end:0x02079dcc
-
-src/ui/stagesel_omoide.cpp:
-    complete
-    .text       start:0x02079dcc end:0x0207a3e4
-
-src/ui/stagesel_syuren.cpp:
-    complete
-    .text       start:0x0207a3e4 end:0x0207a790
-
-src/ui/stagesel_pause.cpp:
-    complete
-    .text       start:0x0207a790 end:0x0207ad60
-
-src/ui/stagesel_scroll.cpp:
-    complete
-    .text       start:0x0207ad60 end:0x0207aeec
-
-src/ui/stagesel_save.cpp:
-    complete
-    .text       start:0x0207aeec end:0x0207af58
+    .text       start:0x0207822c end:0x0207af58
+    .rodata     start:0x020dc668 end:0x020dc704
+    .data       start:0x02116720 end:0x021167fc
+    .bss        start:0x02171d58 end:0x02171df8
 
 src/actor/object/sword.cpp:
     complete
     .text       start:0x0207af58 end:0x0207bc48
+    .rodata     start:0x020dc704 end:0x020dc920
+    .data       start:0x021167fc end:0x02116800
 
 src/actor/object/kabuto.cpp:
     complete
@@ -3537,6 +3487,11 @@ src/actor/object/kabuto.cpp:
 src/actor/object/takara.cpp:
     complete
     .text       start:0x0207bcd4 end:0x0207c228
+    .data       start:0x02116800 end:0x02116824
+
+src/game/droptable.cpp:
+    complete
+    .data       start:0x02116824 end:0x02117b90
 
 src/actor/object/calc_rupee_diff.cpp:
     complete

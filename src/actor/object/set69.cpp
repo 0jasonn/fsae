@@ -8,6 +8,57 @@
 // Actor set69: a scene in the middle of the area. Type 0 runs it step by step (camera, players, sparks, messages,
 // sucking in), types 1 to 4 are its pictures. The file also holds rr_plset.
 
+void set69_type0(Entity *e);
+void set69_type1(Entity *e);
+void set69_type2(Entity *e);
+void set69_type3(Entity *e);
+void set69_type4(Entity *e);
+void rr_type0_init_075a9c(Entity *e);
+void set69_type0_follow(Entity *e);
+void type0_scrWait(Entity *e);
+void type0_kameradown(Entity *e);
+void type0_wait0(Entity *e);
+void type0_wait1(Entity *e);
+void type0_waitkamae(Entity *e);
+void type0_wait2(Entity *e);
+void type0_wait3(Entity *e);
+void type0_up(Entity *e);
+void type0_wait4(Entity *e);
+void type0_wait5(Entity *e);
+void type0_suikomi(Entity *e);
+void type0_bgreset(Entity *e);
+void type0_wait6(Entity *e);
+void type0_down(Entity *e);
+void type0_sasaru(Entity *e);
+void type0_wait7(Entity *e);
+void rr_type1_init_07623c(Entity *e);
+void rr_type1_wait_0762f4(Entity *e);
+void type1_suikomare(Entity *e);
+
+// Indexed by e->type
+static const EntityFunc set69_typeActions[] = {set69_type0, set69_type1, set69_type2, set69_type3, set69_type4};
+// Indexed by e->action
+static const EntityFunc set69_type0Actions[] = {
+    rr_type0_init_075a9c, set69_type0_follow, type0_scrWait, type0_kameradown, type0_wait0, type0_wait1,
+    type0_waitkamae, type0_wait2, type0_wait3, type0_up, type0_wait4, type0_wait5, type0_suikomi, type0_bgreset,
+    type0_wait6, type0_down, type0_sasaru, type0_wait7,
+};
+static const s8 set69_suikomareShake[] = {2, -2}; // two y offsets used by type1_suikomare
+// Indexed by e->action
+static const EntityFunc set69_type1Actions[] = {rr_type1_init_07623c, rr_type1_wait_0762f4, type1_suikomare};
+
+// Animations: frame index, duration, flip and frame bits of every step; bit 0x80 ends the list and is followed by the
+// number of bytes to go back.
+static const u8 set69_anim0[] = {0, 2, 0, 0, 1, 2, 0, 0, 2, 2, 0, 0x80, 0xc, 0};
+static const u8 set69_anim1[] = {3, 2, 0, 0, 4, 2, 0, 0, 5, 2, 0, 0x80, 0xc, 0};
+static const u8 set69_anim2[] = {6, 2, 0, 0, 7, 2, 0, 0, 8, 2, 0, 0x80, 0xc, 0};
+static const u8 set69_anim3[] = {6, 255, 0, 0x80, 4, 0};
+static const u8 set69_anim4[] = {0, 0, 0, 0x80};
+static const u8 set69_anim5[] = {1, 0, 0, 0x80};
+static const u8 set69_anim6[] = {2, 4, 0, 0, 3, 4, 0, 0, 4, 4, 0, 0, 5, 4, 0, 0, 6, 4, 0, 0x80, 0x14, 0};
+extern const u8 *const set69_anims0[] = {set69_anim4, set69_anim5, set69_anim6};
+extern const u8 *const set69_anims1[] = {set69_anim0, set69_anim1, set69_anim2, set69_anim3};
+
 // Runs the handler of the actor's type.
 void Set69(Entity *e) {
     set69_typeActions[e->type](e);

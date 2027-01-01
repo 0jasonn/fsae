@@ -5,6 +5,15 @@
 
 // Actor set67: a still object that shows the animation of its type.
 
+void set67_animSingleFrame(Entity *e);
+
+// Animations: frame index, duration, flip and frame bits of every step; bit 0x80 ends the list and is followed by the
+// number of bytes to go back.
+static const u8 set67_anim0[] = {0, 0, 0, 0x80, 4, 0};
+extern const u8 *const set67_anims[] = {set67_anim0, set67_anim0};
+
+static const EntityFunc set67_actions[] = {set67_init, set67_animSingleFrame}; // indexed by e->action
+
 // Runs the handler of the current action. (Provisional name.)
 void Set67(Entity *e) {
     set67_actions[e->action](e);

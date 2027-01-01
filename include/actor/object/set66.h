@@ -6,14 +6,6 @@
 #include "engine/functions.h"
 #include "engine/player.h"
 
-extern const EntityFunc set66_typeActions[];  // set66_typeActions, indexed by e->type
-extern const EntityFunc set66_type0Actions[]; // set66_type0Actions, indexed by e->action
-extern const EntityFunc set66_type1Actions[]; // set66_type1Actions, indexed by e->action
-extern const EntityFunc set67_actions[];     // set67_actions, indexed by e->action
-extern const EntityFunc set68_typeActions[]; // set68_typeActions, indexed by e->type
-extern const EntityFunc set68_type1Actions[]; // set68_type1Actions, indexed by e->action
-extern const EntityFunc set69_typeActions[];  // set69_typeActions, indexed by e->type
-extern const EntityFunc set69_type0Actions[]; // set69_type0Actions, indexed by e->action
 #include "engine/em12_type_masks.h"
 extern const s16 *rr_type0_posTable[]; // by player count - 1, (x, y) offsets of the places; also used by rupee rush
 #include "engine/cockpit_state.h"

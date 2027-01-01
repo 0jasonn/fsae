@@ -4,7 +4,10 @@
 
 // Actor set60: a general effect picture that can blink, time out and follow another entity.
 
-extern const EntityFunc set60_actions[]; // set60_actions, indexed by e->action
+void set60_init(Entity *e);
+void set60_move(Entity *e);
+
+static EntityFunc set60_actions[] = {set60_init, set60_move}; // indexed by e->action
 
 // Runs the handler of the current action. (Provisional name.)
 void Set60(Entity *e) {

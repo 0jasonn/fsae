@@ -18,7 +18,6 @@ typedef struct SpriteFlipView {
 } SpriteFlipView;
 #define SPRITE_FLIP(e) ((SpriteFlipView *)&(e)->spriteSettings)
 
-extern const void *const shieldHitboxTable[]; // 0x021166f8, hitbox per half animation state of the owner
 
 extern "C" {
 void AddCheckSlotFirst(Entity *e); // thumb

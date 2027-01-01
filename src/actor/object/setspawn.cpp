@@ -1,6 +1,7 @@
 #include "engine/functions.h"
 #include "engine/player.h"
 #include "actor/object/setspawn.h"
+#include "game/droptable.h"
 
 // Rolls a child from the spawn tables of the parent. 0x0207c408.
 void Set_TrySpawnChild(Entity *parent, u8 tableIndex, Entity *target) {
@@ -29,7 +30,7 @@ void Set_TrySpawnChild(Entity *parent, u8 tableIndex, Entity *target) {
     }
     roll = Random() & 0x1f;
     kind = Set_KindTables[tableIndex][gameState.stageNo][typeIndex][roll];
-    record = &Set_KindRecords[kind * 4];
+    record = Set_KindRecords[kind];
 
     switch (kind) {
     case 0x0e:
@@ -48,16 +49,16 @@ void Set_TrySpawnChild(Entity *parent, u8 tableIndex, Entity *target) {
         return;
     case 0x11:
         if (Set_Kind11Threshold[gameState.stageNo] >= (Random() & 0x1f)) {
-            record = Set_Record11Hit;
+            record = Set_KindRecords[13];
         } else {
-            record = Set_Record11Miss;
+            record = Set_KindRecords[6];
         }
         break;
     case 0x12:
         if (Set_Kind12Threshold[gameState.heartLevel] >= (Random() & 0x1f)) {
-            record = Set_Record12Hit;
+            record = Set_KindRecords[8];
         } else {
-            record = Set_Record12Miss;
+            record = Set_KindRecords[7];
         }
         break;
     }

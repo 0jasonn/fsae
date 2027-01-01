@@ -11,9 +11,49 @@
 
 // Gufu (Vaati) hand and body actors of the opening demo (module gufu).
 
-extern const EntityFunc gufu_typeActions[]; // gufu_typeActions, indexed by e->type
-extern const EntityFunc gufu_handActions[]; // gufu_handActions, indexed by e->action
-extern const EntityFunc gufu_bodyActions[]; // gufu_bodyActions, indexed by e->action
+void gufu_body_init(Entity *e);
+void gufu_body_move(Entity *e);
+void gufu_body_kaiten(Entity *e);
+void gufu_body_left(Entity *e);
+void gufu_body_right(Entity *e);
+void gufu_hand_init(Entity *e);
+void gufu_hand_move(Entity *e);
+void gufu_hand(Entity *e);
+void gufu_body(Entity *e);
+
+// Animations: frame index, duration, flip and frame bits of every step; bit 0x80 ends the list and is followed by the
+// number of bytes to go back.
+static const u8 gufu_anim0[] = {
+    20, 4, 0, 0, 0, 4, 0, 0, 1, 4, 0, 0, 2, 4, 0, 0, 3, 4, 0, 0, 0, 4, 0, 0,
+    1, 4, 0, 0, 2, 4, 0, 0, 3, 4, 0, 0, 4, 6, 0, 1, 5, 6, 0, 0, 6, 4, 0, 0,
+    7, 4, 0, 0, 8, 4, 0, 0, 9, 8, 0, 0, 10, 4, 0, 0, 11, 4, 0, 0, 12, 4, 0, 0,
+    13, 4, 0, 2, 14, 4, 0, 0, 15, 5, 0, 0, 16, 5, 0, 0, 17, 5, 0, 0, 18, 5, 0, 0,
+    19, 5, 0, 0x80,
+};
+static const u8 gufu_anim1[] = {
+    0, 7, 0, 0, 1, 7, 0, 0, 2, 7, 0, 0, 3, 7, 0, 0, 4, 7, 0, 0, 5, 7, 0, 0,
+    6, 7, 0, 0, 7, 7, 0, 0, 0, 7, 0, 0, 1, 7, 0, 0, 2, 7, 0, 0, 3, 7, 0, 0,
+    4, 7, 0, 0, 5, 7, 0, 0, 6, 7, 0, 0, 7, 7, 0, 0, 0, 7, 0, 0, 1, 7, 0, 0,
+    2, 7, 0, 0, 3, 7, 0, 0, 4, 7, 0, 0, 5, 7, 0, 0, 6, 7, 0, 0, 7, 7, 0, 0,
+    8, 7, 0, 0, 9, 7, 0, 0, 10, 7, 0, 1, 3, 7, 0, 0, 4, 7, 0, 0, 5, 7, 0, 0,
+    6, 7, 0, 0, 7, 7, 0, 0x80, 0x80, 0,
+};
+static const u8 gufu_anim2[] = {
+    14, 7, 0, 0, 15, 7, 0, 0, 16, 7, 0, 0, 17, 7, 0, 0, 18, 7, 0, 0, 11, 7, 0, 0,
+    12, 7, 0, 0, 13, 7, 0, 0, 14, 7, 0, 1, 15, 7, 0, 0x80, 0x20, 0,
+};
+static const u8 gufu_anim3[] = {
+    15, 7, 0, 0, 16, 7, 0, 0, 17, 7, 0, 0, 18, 7, 0, 0, 19, 7, 0, 0, 20, 7, 0, 0,
+    21, 6, 0, 0, 21, 1, 0, 0x80,
+};
+
+// Indexed by e->action
+static EntityFunc gufu_bodyActions[] = {
+    gufu_body_init, gufu_body_move, gufu_body_kaiten, gufu_body_left, gufu_body_right,
+};
+static EntityFunc gufu_handActions[] = {gufu_hand_init, gufu_hand_move}; // indexed by e->action
+static EntityFunc gufu_typeActions[] = {gufu_hand, gufu_body}; // indexed by e->type
+extern const u8 *const gufu_anims[] = {gufu_anim0, gufu_anim1, gufu_anim2, gufu_anim3};
 
 // Runs the handler of e->type (hand or body). (Provisional name.)
 void gufu_typeDispatch(Entity *e) {

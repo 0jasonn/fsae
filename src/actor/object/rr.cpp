@@ -5,8 +5,6 @@
 // Rupee rush actor (module rr), set object 0x64: once its switch flags are set, makes rupees appear one after the other
 // at a list of places.
 
-extern const EntityFunc rr_actions[];         // rr_actions, indexed by e->action
-extern const u8 setRupee_kindTable[];         // setRupee_kindTable, indexed by the kind index
 #include "engine/em12_type_masks.h"
 extern const u32 flagBits[];                  // indexed by e->type2
 
@@ -23,6 +21,13 @@ typedef struct Vars_Rr {
     /* 69 */ u8 unk_69;
     /* 6a */ u16 layer;          // 0x4000 or 0x8000, copied to the spawned object's layer
 } Vars_Rr;
+
+void rr_init(Entity *e);
+void rr_wait(Entity *e);
+void rr_move(Entity *e);
+
+static EntityFunc rr_actions[] = {rr_init, rr_wait, rr_move}; // indexed by e->action
+static u8 setRupee_kindTable[] = {1, 2, 3, 6, 8, 9, 13, 0}; // indexed by the kind index
 
 // Runs the handler of the current action. (Provisional name.)
 void rr_main(Entity *e) {
