@@ -1,7 +1,8 @@
 # Matching tips
 
 Patterns that came up repeatedly while matching game code with mwccarm (DSi 1.2, flags in `tools/configure.py`).
-Every DSi compiler version (1.1–1.6sp2) has produced identical code so far; 2.0 does not match.
+dsi/1.2, 1.2p1 to 1.3p1 give the same code as far as tested. The older builds (1.1, 1.1p1) and the later ones (1.6sp1, 1.6sp2) differ in
+some functions; 2.0 does not match. Two functions of the C library match only with dsi/1.6sp1 (see [open_functions.md](open_functions.md)).
 
 ## Workflow
 
@@ -59,7 +60,7 @@ Every DSi compiler version (1.1–1.6sp2) has produced identical code so far; 2.
 - For short bodies an exhaustive search over statement orders (`tools/permuter.py`, `tools/pperm.py`) beats random permutation.
 - Separate return blocks: when the ROM has one FALSE block and one TRUE block, write `if (a || b) return FALSE; return TRUE;`. Early returns or `&&` fold into predicated moves.
 - `BOOL result = TRUE; ... if (!second) result = FALSE;` matches where a direct return does not.
-- Reading rodata through a `const` declaration lets the scheduler hoist its load above stores; a non-const view keeps the load in place. The same table can need either in different units, so such a table is declared per unit (`singlePlayTuning`). Conversely, a const table in .data can make mwcc drop a store the ROM keeps (`tama0f_hitboxes`).
+- Reading rodata through a `const` declaration lets the scheduler hoist its load above stores; a non-const view keeps the load in place. A value can also need to be a `static` inside its function to get this effect (`nearRange` in `singleplay.cpp`), while the same value at file level is read later. Conversely, a const table in .data can make mwcc drop a store the ROM keeps (`tama0f_hitboxes`).
 - A single local's type can flip register allocation across a whole function: `int diffX = (s16)(a - b)` gives signed behaviour without the side effects of an s16 local.
 - Declaring a struct local mid-block (`VecFx32 v = {0,0,0};`) controls where its zero stores land.
 - mwcc merges a case's trailing call into an identical call at the end of a following block only when that block is the last before the join.

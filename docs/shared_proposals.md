@@ -10,7 +10,6 @@ applied. Change one point per commit, with all users, and check the ROM.
 - `NNS_SndPlayerSetSeqNo`: `s32` in `engine/menusound.h` (its callers need it to match), `u16` in `ui/widget/menu.h`.
 - `SndVoice_Release`: different parameters in `ui/widget/menu.h` and `engine/sound/snd_seq.h`.
 - `MakeMapScreen`: `(const void *, void *)` in `frame_set.cpp`, typed in `game/make_map_screen.h`.
-- `GXi_DmaId`: declared in several headers and files, should stand once in `include/sdk/gx/gx.h`.
 - `ab_check`, `ObjLiftPrioCheck`: the same declaration in two headers.
 
 ## Types that are not understood
@@ -23,11 +22,8 @@ applied. Change one point per commit, with all users, and check the ROM.
 
 ## Names that do not fit
 
-Names that look wrong but stay, because they are original:
+A name that looks wrong but stays, because it is original:
 
-- `fade_native_init_*` (`fade_native.cpp`) sets up areas with random blocks and has nothing to do with fades. The original name of these
-  functions is `native_init`; it occurs many times, so the project added the prefix (the module that stands before them in the ROM) and the
-  address.
 - `FATFSi_ConvertArcnameToSjis` only cuts each character to a byte and appends `:`. The name comes from the SDK library
   (`config/eur/sdk_matches.jsonl`).
 
@@ -46,7 +42,7 @@ The code matches the ROM, so these are not mistakes of the decompilation. Do not
 - `effect_beam3_move` compares an 8-bit timer with 600, so the object is never removed.
 - `Knife_Sound_Handle_stop` notes a stop or pause after a fade in `panFlags`, but the update looks for it in `flags`.
 - `selectEndingLink` picks a player and then always stores player 0.
-- `fade_native_init_046dd0` switches on a number from 0 to 7, so its case 8 never runs.
+- `frame42_native_init` switches on a number from 0 to 7, so its case 8 never runs.
 - `type0AttackPosSet` adds the y difference to x; `move3search` (em2a) negates a distance instead of taking its absolute value.
 - `stagesel_tenku`: the loop over the players tests the flags of the local player each time.
 - The fall into a hole (`PlHole_Init`) sets bit 0 of `statusFlags` in one register and stores another one without it.
@@ -56,6 +52,6 @@ The code matches the ROM, so these are not mistakes of the decompilation. Do not
 ## Files
 
 - `set0b.cpp` ends with the dispatcher of `set0c`, and `tama08.cpp` holds `tama09` and the dispatcher of `tama10`.
-- `manual_toc_panel_init.cpp` and `manual_toc_panel.cpp` are one class. They can be joined when `ManualTocPanel_setup`, which lies
-  between them, matches.
+- `items_panel.cpp`, `manual_toc_panel_init.cpp`, `ui_factory.cpp` and `manual_toc_panel.cpp` were probably one file. They can be joined when
+  `ManualTocPanel_setup`, which lies between them, matches.
 - Still split into single functions although they belong together: `record_init*`, `sndstate_start*`, `sndrange*`, `card_*`, `subtask_init*`.
