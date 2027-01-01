@@ -9,10 +9,25 @@
 
 // WmScanExParam (the WM_StartScanEx parameter block) is in sdk/wm/wm_standard.h.
 
-// Knife::Comm::WirelessManager (the singleton returned by Knife_Comm_WirelessManager_getInstance), the one layout every unit uses. Offsets from
-// the start of the manager.
-typedef struct WirelessManagerWork {
-    const void *vtbl;                      // 0x00
+namespace Knife {
+namespace Comm {
+
+// Knife::Comm::WirelessManager (the singleton returned by Knife_Comm_WirelessManager_getInstance). Most of its
+// functions are plain functions that take the manager as their first argument. So is its constructor; its destructors
+// are named slots (dtor, and deletingDtor, which also frees the object).
+class WirelessManager {
+public:
+    virtual void *dtor(void);
+    virtual void *deletingDtor(void);
+
+    s32 getState() const;
+    BOOL connect(const ParentInfo *parent, unsigned long size, const void *data);
+    BOOL startParent(int maxPlayers, unsigned long childDataSize, const void *userInfo, unsigned long userInfoSize);
+    const ParentInfo *getScanResult(int index) const;
+    u32 getSharedDataSize() const;
+    const void *getSharedData(int index) const;
+    u32 getReceivedAIDs() const;
+
     u8 unk_0004[0x20 - 0x04];
     KnifeGameInfo gameInfo;                // 0x20: the game info handed to WM_SetGameInfo, with the caller's data behind it
     u8 userInfo[0xa0 - 0x28];              // 0x28
@@ -24,7 +39,7 @@ typedef struct WirelessManagerWork {
     WMBssDesc bssDesc;                     // 0xa00: beacon of the parent to connect to
     WmDataSet recvData;                    // 0xac0: data set received by WM_StepDataSharing
     WmScanExParam scanParam;               // 0xcc0: parameter block of WM_StartScanEx
-    Knife::Comm::ParentInfo parents[16];   // 0xd04: the 16 parent entries found by scanning (0xd0 bytes each)
+    ParentInfo parents[16];   // 0xd04: the 16 parent entries found by scanning (0xd0 bytes each)
     ChildInfo children[15];                // 0x1a04
     u32 sharedData[16];                         // 0x1c5c: shared data address of each AID, 0 when nothing arrived
     void *allocator;                       // 0x1c9c: the allocator given to init (WmAllocatorIface, non-NULL once initialized)
@@ -55,25 +70,12 @@ typedef struct WirelessManagerWork {
     u8 unk_1ce2[2];
     s32 connectPhase;                      // 0x1ce4: connect phase (StartConnect and StartMP callbacks)
     s32 unk_1ce8;                          // 0x1ce8: cleared by init
-} WirelessManagerWork;
-
-namespace Knife {
-namespace Comm {
-
-// Native methods share the field layout used by the procedural manager API.
-class WirelessManager : private WirelessManagerWork {
-public:
-    s32 getState() const;
-    BOOL connect(const ParentInfo *parent, unsigned long size, const void *data);
-    BOOL startParent(int maxPlayers, unsigned long childDataSize, const void *userInfo, unsigned long userInfoSize);
-    const ParentInfo *getScanResult(int index) const;
-    u32 getSharedDataSize() const;
-    const void *getSharedData(int index) const;
-    u32 getReceivedAIDs() const;
 };
 
 }
 }
+
+typedef Knife::Comm::WirelessManager WirelessManagerWork;
 
 extern "C" {
 BOOL Knife_Comm_WirelessManager_init(void *self, void *allocatorPtr, u32 dmaNo);

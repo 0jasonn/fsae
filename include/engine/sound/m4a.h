@@ -20,8 +20,6 @@ void Knife_Sound_DataManager_loadGroup(void *manager, s32 group, void *heap);
 void Knife_Sound_System_update(void);
 void Knife_Sound_System_initialize(void);
 void Knife_Sound_System_fwd_08c630(void);
-void Knife_Sound_Handle_stop(void *handle, s32 a, s32 b);
-void Knife_Sound_Handle_volume(void *handle, s32 a, s32 b);
 void Knife_Sound_SequenceHandle_fwdPlayer_08c4a0(void *handle, s32 value);
 s32 Knife_Sound_SequenceHandle_getPlayerNumber(void *handle);
 KnifeSoundWaveHandle *Knife_Sound_System_getWaveHandle(s32 index);
@@ -49,13 +47,8 @@ u32 GzFile_getLength(void *file);
 u32 GzFile_read(void *file, void *dst, u32 size);
 void GzFile_close(void *file);
 void m4aReleaseWaveData(s32 index, s32 which);
-extern char m4aSoundTableFilePath[]; // name of the file the sound init opens first
-extern char m4aSoundArchiveFilePath[]; // name of the file the sound init opens second
-extern char knifeApp_messageFilePath[];
 void KnifeApp_TextTokenizer_initWithData(void *self, void *data, u32 size);
 void m4aSoundInit(void);
-void Knife_Message_TextTokenizer_finalize(void *self);
-void Knife_Message_TextTokenizer_initialize(void *self, const void *data, u32 size, void *pool, u32 poolSize);
 void *loadFile(u32 *size, const char *path, s32 align);
 u8 *KnifeApp_getZeldaResource_08ddcc(void *a, s32 id);
 }
@@ -64,7 +57,6 @@ u8 *KnifeApp_getZeldaResource_08ddcc(void *a, s32 id);
 extern "C" {
 void Knife_Comm_WirelessIcon_WirelessIcon(void *self);
 void Knife_Hud_HudManager_ctor(void *self);
-void Knife_Message_TextTokenizer_ctor_08e3b4(void *self);
 extern u32 knifeApp_instanceInitFlags;
 extern u8 knifeApp_instance[];
 extern u8 knifeApp_instanceWirelessIcon[];

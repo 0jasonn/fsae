@@ -7,8 +7,6 @@
 #include "sdk/wm/wm_standard.h"
 #include "sdk/wm/wm_system.h"
 #include "sdk/os/os_boot.h"
-#include "knife/comm/wireless_names.h"
-#include "knife/comm/wm_irq.h"
 
 // Functions of the WirelessManager that are not declared in functions.h (plain names, extern "C").
 extern "C" BOOL Knife_Comm_WirelessManager_internalReset(void *self);

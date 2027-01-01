@@ -5027,6 +5027,4 @@ plBonkHitTable:
     .word plBonkHitsRight
     .word plBonkHitsDown
     .word plBonkHitsLeft
-    .word 0
-    .word 0
     .size plBonkHitTable, . - plBonkHitTable

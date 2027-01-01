@@ -5,18 +5,9 @@
 #include "knife/message/kmsgreader.h"
 #include "engine/engine_bytes_api.h"
 
-// Knife::Message::TextTokenizer, Knife::Message::Text and the enums used by the tag handlers (0x0208e4e0 to 0x02094000).
-// The virtual slots follow the vtable at Knife_Message_TextTokenizer_vtable in declaration order: slot 0 is onBegin, slot 1 onEnd, and so on up
-// to slot 22 (onReadError). Slots 23 and 24 are the dtors, which are not declared here (the ctor and dtors stay extern "C").
-
-extern "C" {
-extern char Knife_Message_TerminateToken_vtable[]; // TerminateToken vtable (4-byte token: just the vtable pointer)
-extern char cesObjectUtf16Le[]; // default character encoding scheme object (UTF-16LE), bss
-extern char cesObjectUtf32Le[]; // second static character encoding scheme object, bss
-extern const u16 fullWidthFormTable[]; // full-width forms of the characters 0x20 to 0x7e
-extern char Knife_Message_PlainTextToken_vtable[]; // PlainTextToken vtable
-extern char Knife_Message_NewLineToken_vtable[]; // NewLineToken vtable (4 bytes)
-}
+// Knife::Message::TextTokenizer, Knife::Message::Text and the enums used by the tag handlers (0x0208e4e0 to
+// 0x02094000). The constructor of TextTokenizer is a plain function and its destructors are named slots (the last two):
+// real ones would make the compiler emit further copies that the ROM does not have.
 
 namespace Knife {
 namespace Message {
@@ -38,61 +29,39 @@ class TextReader;
 class ITokenAnalyzer;
 class Text;
 
-// Knife::Message::ITokenAnalyzer: the interface the tokens analyze with. The slots the token analyze functions call are
-// named by their use (15: text argument, 16 and 17: no arguments); the others are not used yet.
+// Knife::Message::ITokenAnalyzer: the interface the tokens analyze with. Each token passes its value to the handler of
+// its tag. Declared without definitions, so no vtable is emitted.
 class ITokenAnalyzer {
 public:
-    virtual void slot0(void);
-    virtual void slot1(void);
-    virtual void slot2(void);
-    virtual void slot3(void);
-    virtual void slot4(void);
-    virtual void slot5(void);
-    virtual void slot6(void);
-    virtual void slot7(void);
-    virtual void slot8(void);
-    virtual void slot9(void);
-    virtual void slot10(void);
-    virtual void slot11(void);
-    virtual void slot12(void);
-    virtual void slot13(void);
-    virtual void slot14(void);
-    virtual void slot15(const void *text);
-    virtual void slot16(void);
-    virtual void slot17(void);
+    virtual void onReadPlainText(const Text *text);
+    virtual void onReadNewLine(void);
+    virtual void onReadWaitTag(s32 value);
+    virtual void onReadAutoTag(s32 value);
+    virtual void onReadSyncTag(void);
+    virtual void onReadNextTag(u32 value);
+    virtual void onReadSelectTag(void);
+    virtual void onReadTextSETag(Voice voice);
+    virtual void onReadPictTag(Pictogram pictogram);
+    virtual void onReadButtonTag(Button button);
+    virtual void onReadBlankTag(s32 value);
+    virtual void onReadCenterTag(void);
+    virtual void onReadRightTag(void);
+    virtual void onReadSizeTag(s32 value);
+    virtual void onReadColorTag(ColorType color);
+    virtual void onReadRubyBeginTag(const Text *text);
+    virtual void onReadRubyEndTag(void);
+    virtual void onReadTerminate(void);
 };
 
-// Knife::Message::Token: the token base. Slot 0 is dtorSlot (empty for the pool tokens), slot 1 the deleting dtor,
-// slot 2 getLength, slot 3 isEOL, slot 4 getText, slot 5 analyze.
+// Knife::Message::Token: the base class of the tokens (texttoken.h). Only the destructor has a body, so no vtable is
+// emitted.
 class Token {
 public:
-    virtual void dtorSlot(void);
-    virtual void deletingDtorSlot(void);
+    virtual ~Token() {}
     virtual s32 getLength(void) const;
     virtual BOOL isEOL(void) const;
     virtual BOOL getText(Text *out) const;
     virtual s32 analyze(ITokenAnalyzer *analyzer, int index) const;
-};
-
-// Tokens of the tag group (one class per tag): only the members the functions so far use are declared. They derive
-// from Token in the original; written here without the base and without virtual so no vtable is emitted (the vtables
-// are ROM data).
-class RubyEndTagToken {
-public:
-    void dtorSlot(void);
-    s32 getLength(void) const;
-    BOOL isEOL(void) const;
-    BOOL getText(Text *out) const;
-    s32 analyze(ITokenAnalyzer *analyzer, int index) const;
-};
-
-class TerminateToken {
-public:
-    void dtorSlot(void);
-    s32 getLength(void) const;
-    BOOL isEOL(void) const;
-    BOOL getText(Text *out) const;
-    s32 analyze(ITokenAnalyzer *analyzer, int index) const;
 };
 
 // Knife::Message::TextReader (only the cancel method is used here; readData and the rest live in other units)
@@ -108,11 +77,6 @@ public:
     virtual u32 getLength(const void *data, u32 size) const;
     virtual u32 convert(void *out, u32 outSize, s32 character) const;
 };
-
-// Table of the default schemes by language (10 entries, rodata at cesDefaultByLanguageTable)
-typedef struct CESTable {
-    ICharacterEncodingScheme *entries[10];
-} CESTable;
 
 const ICharacterEncodingScheme *getDefaultCES(Language language); // 0x0208fc14
 
@@ -139,19 +103,6 @@ public:
     u32 size;                      // 0x08: bytes
 };
 
-// RubyBeginTagToken: the analyze function passes the ruby text to the analyzer
-class RubyBeginTagToken {
-public:
-    void dtorSlot(void);
-    s32 getLength(void) const;
-    BOOL isEOL(void) const;
-    BOOL getText(Text *out) const;
-    s32 analyze(ITokenAnalyzer *analyzer, int index) const;
-
-    void *vtbl; // 0x00
-    Text text;  // 0x04
-};
-
 // Knife::Message::IAppInfoGetter: the application's info for the tags. Declared without definitions, so no vtable is
 // emitted (the implementation is KnifeInfoGetter).
 class IAppInfoGetter {
@@ -160,7 +111,7 @@ public:
     virtual void getText(s32 id, Text *text) const;  // name invented: text for the player name tag
 };
 
-// Full-width conversion: one character (0x0208fc84, fullwidth.cpp) and a whole text (0x0208fca8)
+// Full-width conversion: one character (0x0208fc84, ces.cpp) and a whole text (0x0208fca8)
 s32 convertToFullWidth(s32 character);
 u32 convertToFullWidth(void *out, u32 outSize, const ICharacterEncodingScheme *dstCes, const Text *text);
 
@@ -171,8 +122,8 @@ namespace Knife {
 namespace Message {
 
 
-// Knife::Message::TextTokenizer. The tokens are allocated from the pool at poolBase: objects grow down from the top, the
-// token pointer array grows up from the bottom (tokens).
+// Knife::Message::TextTokenizer. The tokens are allocated from the pool at poolBase: objects grow down from the top,
+// the token pointer array grows up from the bottom (tokens).
 class TextTokenizer {
 public:
     BOOL tokenize(u32 textId, Language language, const IAppInfoGetter *appInfo);
@@ -205,6 +156,8 @@ public:
     virtual void onReadRubyBeginTag(const Text *text);
     virtual void onReadRubyEndTag(void);
     virtual void onReadError(void);
+    virtual void *dtor(void);         // the destructor
+    virtual void *deletingDtor(void); // the destructor that also frees the object
 
     KMsgFileReader msgFile;        // 0x04: the message file (16 bytes)
     void *poolBase;                // 0x14
@@ -224,7 +177,10 @@ public:
 }
 
 extern "C" {
-extern const Knife::Message::CESTable cesDefaultByLanguageTable; // default schemes by language (rodata)
+void *Knife_Message_TextTokenizer_TextTokenizer(void *self);
+BOOL Knife_Message_TextTokenizer_initialize(void *self, const void *data, u32 size, void *pool, u32 poolSize);
+void Knife_Message_TextTokenizer_finalize(void *self);
+extern void *_ZTVN5Knife7Message13TextTokenizerE[]; // vtable: the first slot is entry 2
 }
 
 #endif

@@ -33,7 +33,6 @@ void BgPalette_LoadAuto(s32 screen, u8 *palette, u8 *flagTable, u8 *loadTable);
 void *GetCellsInRandomSet(u16 cell, u16 w, u16 h); // returns the matched or new table entry, NULL on failure
 void *Knife_Comm_WirelessManager_WirelessManager(void *self);
 BOOL Knife_Comm_WirelessManager_disconnect(void *manager);
-void *Knife_Comm_WirelessManager_dtor_WirelessManager_0923b4(void *self);
 BOOL Knife_Comm_WirelessManager_endParent(void *manager);
 int Knife_Comm_WirelessManager_getAID(void *manager);
 void Knife_Comm_WirelessManager_setSendPacket(void *manager, const void *packet);

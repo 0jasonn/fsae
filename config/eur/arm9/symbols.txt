@@ -3901,9 +3901,9 @@ PlBonk kind:label(thumb) addr:0x0208bb8c
 PlBonk_Init kind:label(thumb) addr:0x0208bb9c
 PlBonk_Fly kind:label(thumb) addr:0x0208bc24
 Knife_Sound_Archive_ctor kind:function(arm,size=0x10) addr:0x0208bcd4
-knifeSoundNop0 kind:function(arm,size=0x4) addr:0x0208bce4
-Knife_Sound_Archive_dtor_Archive kind:function(arm,size=0x14) addr:0x0208bce8
-knifeSoundNop1 kind:function(arm,size=0x4) addr:0x0208bcfc
+_ZN5Knife5Sound7Archive4dtorEv kind:function(arm,size=0x4) addr:0x0208bce4
+_ZN5Knife5Sound7Archive12deletingDtorEv kind:function(arm,size=0x14) addr:0x0208bce8
+Knife_Sound_Archive_dtorBase kind:function(arm,size=0x4) addr:0x0208bcfc
 Knife_Sound_Archive_apply kind:function(arm,size=0x24) addr:0x0208bd00
 knifeSoundSetupPlayers kind:function(arm,size=0x10) addr:0x0208bd24
 Knife_Sound_ArchivePlayer_startSequenceArchive kind:function(arm,size=0x74) addr:0x0208bd34
@@ -3913,10 +3913,10 @@ knifeSoundSetWordReturnOne kind:function(arm,size=0xc) addr:0x0208bdf8
 Knife_Sound_DataManager_loadGroup kind:function(arm,size=0x54) addr:0x0208be04
 Knife_Sound_DataManager_loadSequence kind:function(arm,size=0x54) addr:0x0208be58
 Knife_Sound_Handle_Handle kind:function(arm,size=0x20) addr:0x0208beac
-knifeSoundNop2 kind:function(arm,size=0x4) addr:0x0208becc
-Knife_Sound_Handle_dtor_Handle kind:function(arm,size=0x14) addr:0x0208bed0
-knifeSoundNop3 kind:function(arm,size=0x4) addr:0x0208bee4
-knifeSoundReturnZero kind:function(arm,size=0x8) addr:0x0208bee8
+_ZN5Knife5Sound6Handle4dtorEv kind:function(arm,size=0x4) addr:0x0208becc
+_ZN5Knife5Sound6Handle12deletingDtorEv kind:function(arm,size=0x14) addr:0x0208bed0
+Knife_Sound_Handle_dtorBase kind:function(arm,size=0x4) addr:0x0208bee4
+_ZNK5Knife5Sound6Handle7isValidEv kind:function(arm,size=0x8) addr:0x0208bee8
 knifeSoundGetFlag0e kind:function(arm,size=0x8) addr:0x0208bef0
 Knife_Sound_Handle_reset kind:function(arm,size=0x68) addr:0x0208bef8
 Knife_Sound_Handle_volume kind:function(arm,size=0x84) addr:0x0208bf60
@@ -3934,21 +3934,21 @@ Knife_Sound_StaticObject_clear kind:function(arm,size=0xc) addr:0x0208c3a0
 Knife_Sound_StaticObject_dtor kind:function(arm,size=0x4) addr:0x0208c3ac
 Knife_Sound_Heap_initialize kind:function(arm,size=0x28) addr:0x0208c3b0
 Knife_Sound_MemoryArchive_ctor kind:function(arm,size=0x20) addr:0x0208c3d8
-Knife_Sound_MemoryArchive_dtor_MemoryArchive_08c3f8 kind:function(arm,size=0x14) addr:0x0208c3f8
-Knife_Sound_MemoryArchive_dtor_MemoryArchive_08c40c kind:function(arm,size=0x1c) addr:0x0208c40c
+_ZN5Knife5Sound13MemoryArchive4dtorEv kind:function(arm,size=0x14) addr:0x0208c3f8
+_ZN5Knife5Sound13MemoryArchive12deletingDtorEv kind:function(arm,size=0x1c) addr:0x0208c40c
 Knife_Sound_MemoryArchive_initialize kind:function(arm,size=0x14) addr:0x0208c428
 Knife_Sound_SequenceHandle_ctor kind:function(arm,size=0x20) addr:0x0208c43c
-Knife_Sound_SequenceHandle_dtor_SequenceHandle_08c45c kind:function(arm,size=0x14) addr:0x0208c45c
-Knife_Sound_SequenceHandle_dtor_SequenceHandle_08c470 kind:function(arm,size=0x1c) addr:0x0208c470
-Knife_Sound_SequenceHandle_isValid kind:function(arm,size=0x14) addr:0x0208c48c
+_ZN5Knife5Sound14SequenceHandle4dtorEv kind:function(arm,size=0x14) addr:0x0208c45c
+_ZN5Knife5Sound14SequenceHandle12deletingDtorEv kind:function(arm,size=0x1c) addr:0x0208c470
+_ZNK5Knife5Sound14SequenceHandle7isValidEv kind:function(arm,size=0x14) addr:0x0208c48c
 Knife_Sound_SequenceHandle_fwdPlayer_08c4a0 kind:function(arm,size=0x10) addr:0x0208c4a0
 Knife_Sound_SequenceHandle_getPlayerNumber kind:function(arm,size=0x14) addr:0x0208c4b0
 Knife_Sound_SequenceHandle_fwdPlayer_08c4c4 kind:function(arm,size=0x10) addr:0x0208c4c4
 Knife_Sound_SequenceHandle_getPlayerField kind:function(arm,size=0x8) addr:0x0208c4d4
-Knife_Sound_SequenceHandle_fwdPlayer_08c4dc kind:function(arm,size=0x10) addr:0x0208c4dc
-Knife_Sound_SequenceHandle_fwdPlayer_08c4ec kind:function(arm,size=0x18) addr:0x0208c4ec
-Knife_Sound_SequenceHandle_fwdPlayer_08c504 kind:function(arm,size=0x14) addr:0x0208c504
-Knife_Sound_SequenceHandle_fwdPlayer_08c518 kind:function(arm,size=0x10) addr:0x0208c518
+_ZN5Knife5Sound14SequenceHandle9setVolumeEl kind:function(arm,size=0x10) addr:0x0208c4dc
+_ZN5Knife5Sound14SequenceHandle6setPanEl kind:function(arm,size=0x18) addr:0x0208c4ec
+_ZN5Knife5Sound14SequenceHandle7setStopEv kind:function(arm,size=0x14) addr:0x0208c504
+_ZN5Knife5Sound14SequenceHandle8setPauseEl kind:function(arm,size=0x10) addr:0x0208c518
 Knife_Sound_System_initialize kind:function(arm,size=0x2c) addr:0x0208c528
 Knife_Sound_System_update kind:function(arm,size=0x9c) addr:0x0208c554
 Knife_Sound_System_pause kind:function(arm,size=0x40) addr:0x0208c5f0
@@ -3959,16 +3959,16 @@ Knife_Sound_System_findHandle kind:function(arm,size=0x18) addr:0x0208c668
 Knife_Sound_System_getWaveHandle kind:function(arm,size=0x10) addr:0x0208c680
 Knife_Sound_System_destroyWaveHandles kind:function(arm,size=0x24) addr:0x0208c690
 Knife_File_Entity_ctor kind:function(arm,size=0x40) addr:0x0208c6b4
-Knife_File_Entity_dtor_Entity_08c6f4 kind:function(arm,size=0x2c) addr:0x0208c6f4
-Knife_File_Entity_dtor_Entity_08c720 kind:function(arm,size=0x3c) addr:0x0208c720
+_ZN5Knife4File6Entity4dtorEv kind:function(arm,size=0x2c) addr:0x0208c6f4
+_ZN5Knife4File6Entity12deletingDtorEv kind:function(arm,size=0x3c) addr:0x0208c720
 Knife_File_Entity_fwd_08c75c kind:function(arm,size=0x10) addr:0x0208c75c
 Knife_File_Entity_getField54 kind:function(arm,size=0x8) addr:0x0208c76c
 Knife_File_Entity_getField58 kind:function(arm,size=0x8) addr:0x0208c774
 Knife_File_Entity_isReadDone kind:function(arm,size=0x8) addr:0x0208c77c
 Knife_File_Entity_sync kind:function(arm,size=0x28) addr:0x0208c784
 _ZN5Knife4File6Entity4readEv kind:function(arm,size=0x80) addr:0x0208c7ac
-Knife_File_List_dtor_List_08c82c kind:function(arm,size=0x3c) addr:0x0208c82c
-Knife_File_List_dtor_List_08c868 kind:function(arm,size=0x2c) addr:0x0208c868
+_ZN5Knife4File4List12deletingDtorEv kind:function(arm,size=0x3c) addr:0x0208c82c
+_ZN5Knife4File4List4dtorEv kind:function(arm,size=0x2c) addr:0x0208c868
 _ZN5Knife4File6System14threadFunctionEPv kind:function(arm,size=0xd4) addr:0x0208c894
 _ZN5Knife4File6System10initializeEm kind:function(arm,size=0xc0) addr:0x0208c968
 _ZN5Knife4File6System11yieldThreadEv kind:function(arm,size=0xc) addr:0x0208ca28
@@ -4030,18 +4030,18 @@ SetGlobalAllocator kind:function(arm,size=0x10) addr:0x0208e138
 GlobalAlloc kind:function(arm,size=0x1c) addr:0x0208e148
 EL_GetGlobalAdr kind:function(arm,size=0x24) addr:0x0208e164
 _Z10GlobalFreePv kind:function(arm,size=0x1c) addr:0x0208e188
-Knife_Message_KMsgFileReader_dtor_KMsgFileReader_08e1a4 kind:function(arm,size=0x20) addr:0x0208e1a4
-gz_Knife_Message_KMsgFileReader_dtor_KMsgFileReader_08e1c4 kind:function(arm,size=0x20) addr:0x0208e1c4
-gz_Knife_Message_KMsgFileReader_dtor_KMsgFileReader_08e1e4 kind:function(arm,size=0x28) addr:0x0208e1e4
+Knife_Message_KMsgFileReader_KMsgFileReader kind:function(arm,size=0x20) addr:0x0208e1a4
+_ZN5Knife7Message14KMsgFileReader4dtorEv kind:function(arm,size=0x20) addr:0x0208e1c4
+_ZN5Knife7Message14KMsgFileReader12deletingDtorEv kind:function(arm,size=0x28) addr:0x0208e1e4
 Knife_Message_KMsgFileReader_initialize kind:function(arm,size=0x88) addr:0x0208e20c
 _ZN5Knife7Message14KMsgFileReader8finalizeEv kind:function(arm,size=0x14) addr:0x0208e294
 Knife_Message_KMsgFileReader_findLocalizedTextByTextID kind:function(arm,size=0x34) addr:0x0208e2a8
 Knife_Message_KMsgFileReader_convertTextHeaderToLocalizedText kind:function(arm,size=0x60) addr:0x0208e2dc
 _ZNK5Knife7Message14KMsgFileReader22findTextHeaderByTextIDEm kind:function(arm,size=0x64) addr:0x0208e33c
 Knife_Message_KMsgFileReader_offsetToAddress kind:function(arm,size=0x14) addr:0x0208e3a0
-Knife_Message_TextTokenizer_ctor_08e3b4 kind:function(arm,size=0x44) addr:0x0208e3b4
-Knife_Message_TextTokenizer_dtor_TextTokenizer_08e3f8 kind:function(arm,size=0x28) addr:0x0208e3f8
-Knife_Message_TextTokenizer_dtor_TextTokenizer_08e420 kind:function(arm,size=0x30) addr:0x0208e420
+Knife_Message_TextTokenizer_TextTokenizer kind:function(arm,size=0x44) addr:0x0208e3b4
+_ZN5Knife7Message13TextTokenizer4dtorEv kind:function(arm,size=0x28) addr:0x0208e3f8
+_ZN5Knife7Message13TextTokenizer12deletingDtorEv kind:function(arm,size=0x30) addr:0x0208e420
 Knife_Message_TextTokenizer_initialize kind:function(arm,size=0x4c) addr:0x0208e450
 Knife_Message_TextTokenizer_finalize kind:function(arm,size=0x44) addr:0x0208e49c
 _ZN5Knife7Message13TextTokenizer8tokenizeEmNS0_8LanguageEPKNS0_14IAppInfoGetterE kind:function(arm,size=0xe4) addr:0x0208e4e0
@@ -4073,114 +4073,114 @@ _ZN5Knife7Message13TextTokenizer16onReadRubyEndTagEv kind:function(arm,size=0x80
 _ZN5Knife7Message13TextTokenizer11onReadErrorEv kind:function(arm,size=0xc) addr:0x0208f29c
 Knife_Message_TextTokenizer_duplicateText kind:function(arm,size=0x84) addr:0x0208f2a8
 _ZN5Knife7Message13TextTokenizer13cleanupTokensEv kind:function(arm,size=0x68) addr:0x0208f32c
-Knife_Message_RubyEndTagToken_dtor_RubyEndTagToken kind:function(arm,size=0x14) addr:0x0208f394
+_ZN5Knife7Message15RubyEndTagTokenD0Ev kind:function(arm,size=0x14) addr:0x0208f394
 _ZNK5Knife7Message15RubyEndTagToken7analyzeEPNS0_14ITokenAnalyzerEi kind:function(arm,size=0x1c) addr:0x0208f3a8
 _ZNK5Knife7Message15RubyEndTagToken7getTextEPNS0_4TextE kind:function(arm,size=0x8) addr:0x0208f3c4
 _ZNK5Knife7Message15RubyEndTagToken5isEOLEv kind:function(arm,size=0x8) addr:0x0208f3cc
 _ZNK5Knife7Message15RubyEndTagToken9getLengthEv kind:function(arm,size=0x8) addr:0x0208f3d4
-_ZN5Knife7Message15RubyEndTagToken8dtorSlotEv kind:function(arm,size=0x4) addr:0x0208f3dc
-Knife_Message_RubyBeginTagToken_dtor_RubyBeginTagToken kind:function(arm,size=0x14) addr:0x0208f3e0
+_ZN5Knife7Message15RubyEndTagTokenD1Ev kind:function(arm,size=0x4) addr:0x0208f3dc
+_ZN5Knife7Message17RubyBeginTagTokenD0Ev kind:function(arm,size=0x14) addr:0x0208f3e0
 _ZNK5Knife7Message17RubyBeginTagToken7analyzeEPNS0_14ITokenAnalyzerEi kind:function(arm,size=0x24) addr:0x0208f3f4
 _ZNK5Knife7Message17RubyBeginTagToken7getTextEPNS0_4TextE kind:function(arm,size=0x8) addr:0x0208f418
 _ZNK5Knife7Message17RubyBeginTagToken5isEOLEv kind:function(arm,size=0x8) addr:0x0208f420
 _ZNK5Knife7Message17RubyBeginTagToken9getLengthEv kind:function(arm,size=0x8) addr:0x0208f428
-_ZN5Knife7Message17RubyBeginTagToken8dtorSlotEv kind:function(arm,size=0x4) addr:0x0208f430
-Knife_Message_ColorTagToken_dtor_ColorTagToken kind:function(arm,size=0x14) addr:0x0208f434
+_ZN5Knife7Message17RubyBeginTagTokenD1Ev kind:function(arm,size=0x4) addr:0x0208f430
+_ZN5Knife7Message13ColorTagTokenD0Ev kind:function(arm,size=0x14) addr:0x0208f434
 _ZNK5Knife7Message13ColorTagToken7analyzeEPNS0_14ITokenAnalyzerEi kind:function(arm,size=0x24) addr:0x0208f448
 _ZNK5Knife7Message13ColorTagToken7getTextEPNS0_4TextE kind:function(arm,size=0x8) addr:0x0208f46c
 _ZNK5Knife7Message13ColorTagToken5isEOLEv kind:function(arm,size=0x8) addr:0x0208f474
 _ZNK5Knife7Message13ColorTagToken9getLengthEv kind:function(arm,size=0x8) addr:0x0208f47c
-Knife_Message_ColorTagToken_dtorSlot kind:function(arm,size=0x4) addr:0x0208f484
-Knife_Message_SizeTagToken_dtor_SizeTagToken kind:function(arm,size=0x14) addr:0x0208f488
+_ZN5Knife7Message13ColorTagTokenD1Ev kind:function(arm,size=0x4) addr:0x0208f484
+_ZN5Knife7Message12SizeTagTokenD0Ev kind:function(arm,size=0x14) addr:0x0208f488
 _ZNK5Knife7Message12SizeTagToken7analyzeEPNS0_14ITokenAnalyzerEi kind:function(arm,size=0x24) addr:0x0208f49c
 _ZNK5Knife7Message12SizeTagToken7getTextEPNS0_4TextE kind:function(arm,size=0x8) addr:0x0208f4c0
 _ZNK5Knife7Message12SizeTagToken5isEOLEv kind:function(arm,size=0x8) addr:0x0208f4c8
 _ZNK5Knife7Message12SizeTagToken9getLengthEv kind:function(arm,size=0x8) addr:0x0208f4d0
-Knife_Message_SizeTagToken_dtorSlot kind:function(arm,size=0x4) addr:0x0208f4d8
-Knife_Message_RightTagToken_dtor_RightTagToken kind:function(arm,size=0x14) addr:0x0208f4dc
+_ZN5Knife7Message12SizeTagTokenD1Ev kind:function(arm,size=0x4) addr:0x0208f4d8
+_ZN5Knife7Message13RightTagTokenD0Ev kind:function(arm,size=0x14) addr:0x0208f4dc
 _ZNK5Knife7Message13RightTagToken7analyzeEPNS0_14ITokenAnalyzerEi kind:function(arm,size=0x1c) addr:0x0208f4f0
 _ZNK5Knife7Message13RightTagToken7getTextEPNS0_4TextE kind:function(arm,size=0x8) addr:0x0208f50c
 _ZNK5Knife7Message13RightTagToken5isEOLEv kind:function(arm,size=0x8) addr:0x0208f514
 _ZNK5Knife7Message13RightTagToken9getLengthEv kind:function(arm,size=0x8) addr:0x0208f51c
-Knife_Message_RightTagToken_dtorSlot kind:function(arm,size=0x4) addr:0x0208f524
-Knife_Message_CenterTagToken_dtor_CenterTagToken kind:function(arm,size=0x14) addr:0x0208f528
+_ZN5Knife7Message13RightTagTokenD1Ev kind:function(arm,size=0x4) addr:0x0208f524
+_ZN5Knife7Message14CenterTagTokenD0Ev kind:function(arm,size=0x14) addr:0x0208f528
 _ZNK5Knife7Message14CenterTagToken7analyzeEPNS0_14ITokenAnalyzerEi kind:function(arm,size=0x1c) addr:0x0208f53c
 _ZNK5Knife7Message14CenterTagToken7getTextEPNS0_4TextE kind:function(arm,size=0x8) addr:0x0208f558
 _ZNK5Knife7Message14CenterTagToken5isEOLEv kind:function(arm,size=0x8) addr:0x0208f560
 _ZNK5Knife7Message14CenterTagToken9getLengthEv kind:function(arm,size=0x8) addr:0x0208f568
-Knife_Message_CenterTagToken_dtorSlot kind:function(arm,size=0x4) addr:0x0208f570
-Knife_Message_BlankTagToken_dtor_BlankTagToken kind:function(arm,size=0x14) addr:0x0208f574
+_ZN5Knife7Message14CenterTagTokenD1Ev kind:function(arm,size=0x4) addr:0x0208f570
+_ZN5Knife7Message13BlankTagTokenD0Ev kind:function(arm,size=0x14) addr:0x0208f574
 _ZNK5Knife7Message13BlankTagToken7analyzeEPNS0_14ITokenAnalyzerEi kind:function(arm,size=0x24) addr:0x0208f588
 _ZNK5Knife7Message13BlankTagToken7getTextEPNS0_4TextE kind:function(arm,size=0x8) addr:0x0208f5ac
 _ZNK5Knife7Message13BlankTagToken5isEOLEv kind:function(arm,size=0x8) addr:0x0208f5b4
 _ZNK5Knife7Message13BlankTagToken9getLengthEv kind:function(arm,size=0x8) addr:0x0208f5bc
-Knife_Message_BlankTagToken_dtorSlot kind:function(arm,size=0x4) addr:0x0208f5c4
-Knife_Message_ButtonTagToken_dtor_ButtonTagToken kind:function(arm,size=0x14) addr:0x0208f5c8
+_ZN5Knife7Message13BlankTagTokenD1Ev kind:function(arm,size=0x4) addr:0x0208f5c4
+_ZN5Knife7Message14ButtonTagTokenD0Ev kind:function(arm,size=0x14) addr:0x0208f5c8
 _ZNK5Knife7Message14ButtonTagToken7analyzeEPNS0_14ITokenAnalyzerEi kind:function(arm,size=0x24) addr:0x0208f5dc
 _ZNK5Knife7Message14ButtonTagToken7getTextEPNS0_4TextE kind:function(arm,size=0x8) addr:0x0208f600
 _ZNK5Knife7Message14ButtonTagToken5isEOLEv kind:function(arm,size=0x8) addr:0x0208f608
 _ZNK5Knife7Message14ButtonTagToken9getLengthEv kind:function(arm,size=0x8) addr:0x0208f610
-Knife_Message_ButtonTagToken_dtorSlot kind:function(arm,size=0x4) addr:0x0208f618
-Knife_Message_PictTagToken_dtor_PictTagToken kind:function(arm,size=0x14) addr:0x0208f61c
+_ZN5Knife7Message14ButtonTagTokenD1Ev kind:function(arm,size=0x4) addr:0x0208f618
+_ZN5Knife7Message12PictTagTokenD0Ev kind:function(arm,size=0x14) addr:0x0208f61c
 _ZNK5Knife7Message12PictTagToken7analyzeEPNS0_14ITokenAnalyzerEi kind:function(arm,size=0x24) addr:0x0208f630
 _ZNK5Knife7Message12PictTagToken7getTextEPNS0_4TextE kind:function(arm,size=0x8) addr:0x0208f654
 _ZNK5Knife7Message12PictTagToken5isEOLEv kind:function(arm,size=0x8) addr:0x0208f65c
 _ZNK5Knife7Message12PictTagToken9getLengthEv kind:function(arm,size=0x8) addr:0x0208f664
-Knife_Message_PictTagToken_dtorSlot kind:function(arm,size=0x4) addr:0x0208f66c
-Knife_Message_TextSETagToken_dtor_TextSETagToken kind:function(arm,size=0x14) addr:0x0208f670
+_ZN5Knife7Message12PictTagTokenD1Ev kind:function(arm,size=0x4) addr:0x0208f66c
+_ZN5Knife7Message14TextSETagTokenD0Ev kind:function(arm,size=0x14) addr:0x0208f670
 _ZNK5Knife7Message14TextSETagToken7analyzeEPNS0_14ITokenAnalyzerEi kind:function(arm,size=0x24) addr:0x0208f684
 _ZNK5Knife7Message14TextSETagToken7getTextEPNS0_4TextE kind:function(arm,size=0x8) addr:0x0208f6a8
 _ZNK5Knife7Message14TextSETagToken5isEOLEv kind:function(arm,size=0x8) addr:0x0208f6b0
 _ZNK5Knife7Message14TextSETagToken9getLengthEv kind:function(arm,size=0x8) addr:0x0208f6b8
-Knife_Message_TextSETagToken_dtorSlot kind:function(arm,size=0x4) addr:0x0208f6c0
-Knife_Message_SelectTagToken_dtor_SelectTagToken kind:function(arm,size=0x14) addr:0x0208f6c4
+_ZN5Knife7Message14TextSETagTokenD1Ev kind:function(arm,size=0x4) addr:0x0208f6c0
+_ZN5Knife7Message14SelectTagTokenD0Ev kind:function(arm,size=0x14) addr:0x0208f6c4
 _ZNK5Knife7Message14SelectTagToken7analyzeEPNS0_14ITokenAnalyzerEi kind:function(arm,size=0x1c) addr:0x0208f6d8
 _ZNK5Knife7Message14SelectTagToken7getTextEPNS0_4TextE kind:function(arm,size=0x8) addr:0x0208f6f4
 _ZNK5Knife7Message14SelectTagToken5isEOLEv kind:function(arm,size=0x8) addr:0x0208f6fc
 _ZNK5Knife7Message14SelectTagToken9getLengthEv kind:function(arm,size=0x8) addr:0x0208f704
-Knife_Message_SelectTagToken_dtorSlot kind:function(arm,size=0x4) addr:0x0208f70c
-Knife_Message_NextTagToken_dtor_NextTagToken kind:function(arm,size=0x14) addr:0x0208f710
+_ZN5Knife7Message14SelectTagTokenD1Ev kind:function(arm,size=0x4) addr:0x0208f70c
+_ZN5Knife7Message12NextTagTokenD0Ev kind:function(arm,size=0x14) addr:0x0208f710
 _ZNK5Knife7Message12NextTagToken7analyzeEPNS0_14ITokenAnalyzerEi kind:function(arm,size=0x24) addr:0x0208f724
 _ZNK5Knife7Message12NextTagToken7getTextEPNS0_4TextE kind:function(arm,size=0x8) addr:0x0208f748
 _ZNK5Knife7Message12NextTagToken5isEOLEv kind:function(arm,size=0x8) addr:0x0208f750
 _ZNK5Knife7Message12NextTagToken9getLengthEv kind:function(arm,size=0x8) addr:0x0208f758
-Knife_Message_NextTagToken_dtorSlot kind:function(arm,size=0x4) addr:0x0208f760
-Knife_Message_SyncTagToken_dtor_SyncTagToken kind:function(arm,size=0x14) addr:0x0208f764
+_ZN5Knife7Message12NextTagTokenD1Ev kind:function(arm,size=0x4) addr:0x0208f760
+_ZN5Knife7Message12SyncTagTokenD0Ev kind:function(arm,size=0x14) addr:0x0208f764
 _ZNK5Knife7Message12SyncTagToken7analyzeEPNS0_14ITokenAnalyzerEi kind:function(arm,size=0x1c) addr:0x0208f778
 _ZNK5Knife7Message12SyncTagToken7getTextEPNS0_4TextE kind:function(arm,size=0x8) addr:0x0208f794
 _ZNK5Knife7Message12SyncTagToken5isEOLEv kind:function(arm,size=0x8) addr:0x0208f79c
 _ZNK5Knife7Message12SyncTagToken9getLengthEv kind:function(arm,size=0x8) addr:0x0208f7a4
-Knife_Message_SyncTagToken_dtorSlot kind:function(arm,size=0x4) addr:0x0208f7ac
-Knife_Message_AutoTagToken_dtor_AutoTagToken kind:function(arm,size=0x14) addr:0x0208f7b0
+_ZN5Knife7Message12SyncTagTokenD1Ev kind:function(arm,size=0x4) addr:0x0208f7ac
+_ZN5Knife7Message12AutoTagTokenD0Ev kind:function(arm,size=0x14) addr:0x0208f7b0
 _ZNK5Knife7Message12AutoTagToken7analyzeEPNS0_14ITokenAnalyzerEi kind:function(arm,size=0x24) addr:0x0208f7c4
 _ZNK5Knife7Message12AutoTagToken7getTextEPNS0_4TextE kind:function(arm,size=0x8) addr:0x0208f7e8
 _ZNK5Knife7Message12AutoTagToken5isEOLEv kind:function(arm,size=0x8) addr:0x0208f7f0
 _ZNK5Knife7Message12AutoTagToken9getLengthEv kind:function(arm,size=0x8) addr:0x0208f7f8
-Knife_Message_AutoTagToken_dtorSlot kind:function(arm,size=0x4) addr:0x0208f800
-Knife_Message_WaitTagToken_dtor_WaitTagToken kind:function(arm,size=0x14) addr:0x0208f804
+_ZN5Knife7Message12AutoTagTokenD1Ev kind:function(arm,size=0x4) addr:0x0208f800
+_ZN5Knife7Message12WaitTagTokenD0Ev kind:function(arm,size=0x14) addr:0x0208f804
 _ZNK5Knife7Message12WaitTagToken7analyzeEPNS0_14ITokenAnalyzerEi kind:function(arm,size=0x24) addr:0x0208f818
 _ZNK5Knife7Message12WaitTagToken7getTextEPNS0_4TextE kind:function(arm,size=0x8) addr:0x0208f83c
 _ZNK5Knife7Message12WaitTagToken5isEOLEv kind:function(arm,size=0x8) addr:0x0208f844
 _ZNK5Knife7Message12WaitTagToken9getLengthEv kind:function(arm,size=0x8) addr:0x0208f84c
-Knife_Message_WaitTagToken_dtorSlot kind:function(arm,size=0x4) addr:0x0208f854
-Knife_Message_NewLineToken_dtor_NewLineToken kind:function(arm,size=0x14) addr:0x0208f858
+_ZN5Knife7Message12WaitTagTokenD1Ev kind:function(arm,size=0x4) addr:0x0208f854
+_ZN5Knife7Message12NewLineTokenD0Ev kind:function(arm,size=0x14) addr:0x0208f858
 _ZNK5Knife7Message12NewLineToken7analyzeEPNS0_14ITokenAnalyzerEi kind:function(arm,size=0x1c) addr:0x0208f86c
 _ZNK5Knife7Message12NewLineToken7getTextEPNS0_4TextE kind:function(arm,size=0x8) addr:0x0208f888
 _ZNK5Knife7Message12NewLineToken5isEOLEv kind:function(arm,size=0x8) addr:0x0208f890
 _ZNK5Knife7Message12NewLineToken9getLengthEv kind:function(arm,size=0x8) addr:0x0208f898
-Knife_Message_NewLineToken_dtorSlot kind:function(arm,size=0x4) addr:0x0208f8a0
-Knife_Message_PlainTextToken_dtor_PlainTextToken kind:function(arm,size=0x14) addr:0x0208f8a4
+_ZN5Knife7Message12NewLineTokenD1Ev kind:function(arm,size=0x4) addr:0x0208f8a0
+_ZN5Knife7Message14PlainTextTokenD0Ev kind:function(arm,size=0x14) addr:0x0208f8a4
 _ZNK5Knife7Message14PlainTextToken7analyzeEPNS0_14ITokenAnalyzerEi kind:function(arm,size=0x90) addr:0x0208f8b8
 _ZNK5Knife7Message14PlainTextToken7getTextEPNS0_4TextE kind:function(arm,size=0x20) addr:0x0208f948
 _ZNK5Knife7Message14PlainTextToken9getLengthEv kind:function(arm,size=0x8) addr:0x0208f968
 _ZNK5Knife7Message14PlainTextToken5isEOLEv kind:function(arm,size=0x8) addr:0x0208f970
-Knife_Message_PlainTextToken_dtorSlot kind:function(arm,size=0x4) addr:0x0208f978
-Knife_Message_TerminateToken_dtor_TerminateToken kind:function(arm,size=0x14) addr:0x0208f97c
+_ZN5Knife7Message14PlainTextTokenD1Ev kind:function(arm,size=0x4) addr:0x0208f978
+_ZN5Knife7Message14TerminateTokenD0Ev kind:function(arm,size=0x14) addr:0x0208f97c
 _ZNK5Knife7Message14TerminateToken7analyzeEPNS0_14ITokenAnalyzerEi kind:function(arm,size=0x1c) addr:0x0208f990
 _ZNK5Knife7Message14TerminateToken7getTextEPNS0_4TextE kind:function(arm,size=0x8) addr:0x0208f9ac
 _ZNK5Knife7Message14TerminateToken5isEOLEv kind:function(arm,size=0x8) addr:0x0208f9b4
 _ZNK5Knife7Message14TerminateToken9getLengthEv kind:function(arm,size=0x8) addr:0x0208f9bc
-Knife_Message_TerminateToken_dtorSlot kind:function(arm,size=0x4) addr:0x0208f9c4
+_ZN5Knife7Message14TerminateTokenD1Ev kind:function(arm,size=0x4) addr:0x0208f9c4
 _ZN5Knife7Message4Text5clearEv kind:function(arm,size=0x14) addr:0x0208f9c8
 Knife_Message_Text_Text kind:function(arm,size=0x30) addr:0x0208f9dc
 _ZN5Knife7Message4Text3setEPNS0_24ICharacterEncodingSchemeEPKvm kind:function(arm,size=0x8) addr:0x0208fa0c
@@ -4212,8 +4212,8 @@ _ZNK5Knife7Message9CES_ASCII7convertEPvml kind:function(arm,size=0x2c) addr:0x02
 _ZNK5Knife7Message9CES_ASCII12getCharCountEPKvm kind:function(arm,size=0x10) addr:0x02090450
 _ZNK5Knife7Message9CES_ASCII18readFirstCharacterEPKvmPm kind:function(arm,size=0x50) addr:0x02090460
 Knife_Sound_WaveHandle_WaveHandle kind:function(arm,size=0x30) addr:0x020904b0
-Knife_Sound_WaveHandle_dtor_WaveHandle_0904e0 kind:function(arm,size=0x14) addr:0x020904e0
-Knife_Sound_WaveHandle_dtor_WaveHandle_0904f4 kind:function(arm,size=0x1c) addr:0x020904f4
+_ZN5Knife5Sound10WaveHandle4dtorEv kind:function(arm,size=0x14) addr:0x020904e0
+_ZN5Knife5Sound10WaveHandle12deletingDtorEv kind:function(arm,size=0x1c) addr:0x020904f4
 Knife_Sound_WaveHandle_setFlagByte kind:function(arm,size=0x8) addr:0x02090510
 _ZN5Knife5Sound10WaveHandle8finalizeEv kind:function(arm,size=0x38) addr:0x02090518
 _ZNK5Knife5Sound10WaveHandle7isValidEv kind:function(arm,size=0x28) addr:0x02090550
@@ -4233,7 +4233,7 @@ _ZN5Knife4Comm10ParentInfo12decrementTTLEv kind:function(arm,size=0x2c) addr:0x0
 _Z38Knife_Comm_WirelessManager_getInstancev kind:function(arm,size=0x54) addr:0x020909c8
 Knife_Comm_WirelessManager_init kind:function(arm,size=0x26c) addr:0x02090a1c
 Knife_Comm_WirelessManager_update kind:function(arm,size=0x1f8) addr:0x02090c88
-_ZN18WmInterruptSectionD1Ev kind:function(arm,size=0x24) addr:0x02090e80
+_ZN5Knife4Comm24InterruptDisabledSectionD1Ev kind:function(arm,size=0x24) addr:0x02090e80
 _ZNK5Knife4Comm15WirelessManager8getStateEv kind:function(arm,size=0x28) addr:0x02090ea4
 _Z40Knife_Comm_WirelessManager_isCallPendingPv kind:function(arm,size=0xc) addr:0x02090ecc
 Knife_Comm_WirelessManager_turnOn kind:function(arm,size=0x11c) addr:0x02090ed8
@@ -4260,13 +4260,13 @@ Knife_Comm_WirelessManager_getAID kind:function(arm,size=0x78) addr:0x020921bc
 Knife_Comm_WirelessManager_getConnectedAIDs kind:function(arm,size=0x9c) addr:0x02092234
 Knife_Comm_WirelessManager_getLinkLevel kind:function(arm,size=0x10) addr:0x020922d0
 Knife_Comm_WirelessManager_sdkGetLinkLevel kind:function(arm,size=0xc) addr:0x020922e0
-Knife_Comm_WirelessManager_noop_020922ec kind:function(arm,size=0x4) addr:0x020922ec
+_ZN5Knife4Comm10ParentInfo4dtorEv kind:function(arm,size=0x4) addr:0x020922ec
 Knife_Comm_ParentInfo_ParentInfo kind:function(arm,size=0x20) addr:0x020922f0
 Knife_Comm_ChildInfo_ChildInfo kind:function(arm,size=0x20) addr:0x02092310
-Knife_Comm_WirelessManager_noop_02092330 kind:function(arm,size=0x4) addr:0x02092330
+_ZN5Knife4Comm9ChildInfo4dtorEv kind:function(arm,size=0x4) addr:0x02092330
 Knife_Comm_WirelessManager_WirelessManager kind:function(arm,size=0x80) addr:0x02092334
-Knife_Comm_WirelessManager_dtor_WirelessManager_0923b4 kind:function(arm,size=0x48) addr:0x020923b4
-Knife_Comm_WirelessManager_dtor_WirelessManager_0923fc kind:function(arm,size=0x50) addr:0x020923fc
+_ZN5Knife4Comm15WirelessManager4dtorEv kind:function(arm,size=0x48) addr:0x020923b4
+_ZN5Knife4Comm15WirelessManager12deletingDtorEv kind:function(arm,size=0x50) addr:0x020923fc
 Knife_Comm_WirelessManager_allocMPBuffer kind:function(arm,size=0xdc) addr:0x0209244c
 Knife_Comm_WirelessManager_deleteMPBuffer kind:function(arm,size=0x68) addr:0x02092528
 Knife_Comm_WirelessManager_stepNextChannel kind:function(arm,size=0x58) addr:0x02092590
@@ -4307,9 +4307,9 @@ Knife_Comm_WirelessManager_callback_WM_StartMP kind:function(arm,size=0xec) addr
 Knife_Comm_WirelessManager_callback_WM_StepTimer5 kind:function(arm,size=0x4c) addr:0x02093a1c
 Knife_Comm_WirelessManager_callback_WM_SetEntry kind:function(arm,size=0x74) addr:0x02093a68
 Knife_Comm_WirelessManager_callback_WM_ClearFlag kind:function(arm,size=0x24) addr:0x02093adc
-Knife_Comm_InterruptDisabledSection_dtor_InterruptDisabledSection_093b00 kind:function(arm,size=0x34) addr:0x02093b00
-Knife_Comm_ChildInfo_dtor_ChildInfo kind:function(arm,size=0x14) addr:0x02093b34
-Knife_Comm_ParentInfo_dtor_ParentInfo kind:function(arm,size=0x14) addr:0x02093b48
+_ZN5Knife4Comm24InterruptDisabledSectionD0Ev kind:function(arm,size=0x34) addr:0x02093b00
+_ZN5Knife4Comm9ChildInfo12deletingDtorEv kind:function(arm,size=0x14) addr:0x02093b34
+_ZN5Knife4Comm10ParentInfo12deletingDtorEv kind:function(arm,size=0x14) addr:0x02093b48
 Knife_Single_SinglePlay_GetInstance kind:function(arm,size=0x60) addr:0x02093b5c
 _Z34Knife_Single_SinglePlay_Initializev kind:function(arm,size=0x8c) addr:0x02093bbc
 Knife_Single_SinglePlay_Update kind:function(arm,size=0x2ac) addr:0x02093c48
@@ -8352,8 +8352,8 @@ wanwan_hitbox kind:data(any) addr:0x020dd988 local
 acceptedSaveNames kind:data(any) addr:0x020dd990 local
 songTable kind:data(any) addr:0x020dd998
 mplayTable kind:data(any) addr:0x020dd9a0
-languageIdTable kind:data(any) addr:0x020dd9ac
-fullWidthFormTable kind:data(any) addr:0x020dd9d4
+languageIdTable kind:data(any) addr:0x020dd9ac local
+fullWidthFormTable kind:data(any) addr:0x020dd9d4 local
 @1631 kind:data(any) addr:0x020dda98 local
 @1636 kind:data(any) addr:0x020dda9c local
 data_020ddaa0 kind:data(any) addr:0x020ddaa0
@@ -12574,20 +12574,21 @@ plBonkHitsRight kind:data(any) addr:0x0211aaa8
 plBonkHitsDown kind:data(any) addr:0x0211aab0
 plBonkHitsLeft kind:data(any) addr:0x0211aab8
 plBonkHitTable kind:data(any) addr:0x0211aac0
-Knife_Sound_Archive_vtable kind:data(any) addr:0x0211aad8
+_ZTVN5Knife5Sound7ArchiveE kind:data(any) addr:0x0211aad0
+dataManager_loadBankFuncNames kind:data(any) addr:0x0211aae0
 dataManager_loadGroupFuncName kind:data(any) addr:0x0211aaf2
 dataManager_loadSequenceFuncName kind:data(any) addr:0x0211aafc
-dataManager_loadGroupExprText kind:data(any) addr:0x0211ab2c
-dataManager_loadGroupFileName kind:data(any) addr:0x0211ab34
-dataManager_loadSequenceExprText kind:data(any) addr:0x0211ab44
-dataManager_loadSequenceFileName kind:data(any) addr:0x0211ab4c
-Knife_Sound_Handle_vtable kind:data(any) addr:0x0211ab64
-Knife_Sound_MemoryArchive_vtable kind:data(any) addr:0x0211ab88
-Knife_Sound_SequenceHandle_vtable kind:data(any) addr:0x0211ab98
-Knife_File_Entity_vtable kind:data(any) addr:0x0211abbc
-Knife_File_List_vtable kind:data(any) addr:0x0211abcc
-m4aSoundTableFilePath kind:data(any) addr:0x0211abd4
-m4aSoundArchiveFilePath kind:data(any) addr:0x0211abe8
+@1594 kind:data(any) addr:0x0211ab2c local
+@1595 kind:data(any) addr:0x0211ab34 local
+@1601 kind:data(any) addr:0x0211ab44 local
+@1602 kind:data(any) addr:0x0211ab4c local
+_ZTVN5Knife5Sound6HandleE kind:data(any) addr:0x0211ab5c
+_ZTVN5Knife5Sound13MemoryArchiveE kind:data(any) addr:0x0211ab80
+_ZTVN5Knife5Sound14SequenceHandleE kind:data(any) addr:0x0211ab90
+_ZTVN5Knife4File6EntityE kind:data(any) addr:0x0211abb4
+_ZTVN5Knife4File4ListE kind:data(any) addr:0x0211abc4
+@2324 kind:data(any) addr:0x0211abd4 local
+@2325 kind:data(any) addr:0x0211abe8 local
 knifeApp_fontFilePath kind:data(any) addr:0x0211abfc
 data_0211ac00 kind:data(any) addr:0x0211ac00
 data_0211ac08 kind:data(any) addr:0x0211ac08
@@ -12605,67 +12606,67 @@ data_0211acbc kind:data(any) addr:0x0211acbc
 data_0211acd0 kind:data(any) addr:0x0211acd0
 data_0211ace4 kind:data(any) addr:0x0211ace4
 knifeApp_langDataFilePaths kind:data(any) addr:0x0211acf8
-knifeApp_messageFilePath kind:data(any) addr:0x0211ad1c
-Knife_Message_KMsgFileReader_vtable kind:data(any) addr:0x0211ad2c
-Knife_Message_SelectTagToken_vtable kind:data(any) addr:0x0211ad3c
-Knife_Message_TerminateToken_vtable kind:data(any) addr:0x0211ad5c
-Knife_Message_PlainTextToken_vtable kind:data(any) addr:0x0211ad7c
-Knife_Message_WaitTagToken_vtable kind:data(any) addr:0x0211ad9c
-Knife_Message_AutoTagToken_vtable kind:data(any) addr:0x0211adbc
-Knife_Message_SyncTagToken_vtable kind:data(any) addr:0x0211addc
-Knife_Message_NextTagToken_vtable kind:data(any) addr:0x0211adfc
-Knife_Message_NewLineToken_vtable kind:data(any) addr:0x0211ae1c
-Knife_Message_TextSETagToken_vtable kind:data(any) addr:0x0211ae3c
-Knife_Message_PictTagToken_vtable kind:data(any) addr:0x0211ae5c
-Knife_Message_ButtonTagToken_vtable kind:data(any) addr:0x0211ae7c
-Knife_Message_BlankTagToken_vtable kind:data(any) addr:0x0211ae9c
-Knife_Message_CenterTagToken_vtable kind:data(any) addr:0x0211aebc
-Knife_Message_RightTagToken_vtable kind:data(any) addr:0x0211aedc
-Knife_Message_SizeTagToken_vtable kind:data(any) addr:0x0211aefc
-Knife_Message_ColorTagToken_vtable kind:data(any) addr:0x0211af1c
-Knife_Message_RubyBeginTagToken_vtable kind:data(any) addr:0x0211af3c
-Knife_Message_RubyEndTagToken_vtable kind:data(any) addr:0x0211af5c
-Knife_Message_TextTokenizer_vtable kind:data(any) addr:0x0211af7c
+@2719 kind:data(any) addr:0x0211ad1c local
+_ZTVN5Knife7Message14KMsgFileReaderE kind:data(any) addr:0x0211ad24
+_ZTVN5Knife7Message14SelectTagTokenE kind:data(any) addr:0x0211ad34
+_ZTVN5Knife7Message14TerminateTokenE kind:data(any) addr:0x0211ad54
+_ZTVN5Knife7Message14PlainTextTokenE kind:data(any) addr:0x0211ad74
+_ZTVN5Knife7Message12WaitTagTokenE kind:data(any) addr:0x0211ad94
+_ZTVN5Knife7Message12AutoTagTokenE kind:data(any) addr:0x0211adb4
+_ZTVN5Knife7Message12SyncTagTokenE kind:data(any) addr:0x0211add4
+_ZTVN5Knife7Message12NextTagTokenE kind:data(any) addr:0x0211adf4
+_ZTVN5Knife7Message12NewLineTokenE kind:data(any) addr:0x0211ae14
+_ZTVN5Knife7Message14TextSETagTokenE kind:data(any) addr:0x0211ae34
+_ZTVN5Knife7Message12PictTagTokenE kind:data(any) addr:0x0211ae54
+_ZTVN5Knife7Message14ButtonTagTokenE kind:data(any) addr:0x0211ae74
+_ZTVN5Knife7Message13BlankTagTokenE kind:data(any) addr:0x0211ae94
+_ZTVN5Knife7Message14CenterTagTokenE kind:data(any) addr:0x0211aeb4
+_ZTVN5Knife7Message13RightTagTokenE kind:data(any) addr:0x0211aed4
+_ZTVN5Knife7Message12SizeTagTokenE kind:data(any) addr:0x0211aef4
+_ZTVN5Knife7Message13ColorTagTokenE kind:data(any) addr:0x0211af14
+_ZTVN5Knife7Message17RubyBeginTagTokenE kind:data(any) addr:0x0211af34
+_ZTVN5Knife7Message15RubyEndTagTokenE kind:data(any) addr:0x0211af54
+_ZTVN5Knife7Message13TextTokenizerE kind:data(any) addr:0x0211af74
 _ZTVN5Knife7Message11CES_UTF16LEE kind:data(any) addr:0x0211afe0
 _ZTVN5Knife7Message8CES_UTF8E kind:data(any) addr:0x0211aff4
 _ZTVN5Knife7Message11CES_UTF32LEE kind:data(any) addr:0x0211b008
 _ZTVN5Knife7Message13CES_ISO8859_1E kind:data(any) addr:0x0211b020
 _ZTVN5Knife7Message9CES_ASCIIE kind:data(any) addr:0x0211b038
-cesDefaultByLanguageTable kind:data(any) addr:0x0211b050
-Knife_Sound_WaveHandle_vtable kind:data(any) addr:0x0211b080
-Knife_Comm_ParentInfo_vtable kind:data(any) addr:0x0211b0a4
-Knife_Comm_ChildInfo_vtable kind:data(any) addr:0x0211b0b4
-Knife_Comm_WirelessManager_vtable kind:data(any) addr:0x0211b0c4
-Knife_InterruptDisabledSection_vtable kind:data(any) addr:0x0211b0d4
-wmEnableName kind:data(any) addr:0x0211b0dc
-wmPowerOffName kind:data(any) addr:0x0211b0e8
-wmPowerResetName kind:data(any) addr:0x0211b0f4
-wmDisableResetName kind:data(any) addr:0x0211b100
-wmStartScanExName kind:data(any) addr:0x0211b10c
-wmStartParentMeasureName kind:data(any) addr:0x0211b11c
-wmEndParentDataSharingName kind:data(any) addr:0x0211b130
-wmEndParentMpName kind:data(any) addr:0x0211b144
-wmStartConnectName kind:data(any) addr:0x0211b150
-wmDisconnectDataSharingName kind:data(any) addr:0x0211b160
-wmDisconnectMpName kind:data(any) addr:0x0211b174
-wmSetEntryName kind:data(any) addr:0x0211b180
-wmSetGameInfoName kind:data(any) addr:0x0211b18c
-wmInternalResetName kind:data(any) addr:0x0211b19c
-wmPowerOnName kind:data(any) addr:0x0211b1a8
-wmStatePowerOffName kind:data(any) addr:0x0211b1b4
-wmDisableName kind:data(any) addr:0x0211b1c0
-wmEndScanName kind:data(any) addr:0x0211b1cc
-wmRestartScanExName kind:data(any) addr:0x0211b1d8
-wmMeasureChannelName kind:data(any) addr:0x0211b1e8
-wmSetParentParameterName kind:data(any) addr:0x0211b1fc
-wmStartParentName kind:data(any) addr:0x0211b214
-wmParentStartMpName kind:data(any) addr:0x0211b224
-wmParentDataSharingName kind:data(any) addr:0x0211b230
-wmEndParentName kind:data(any) addr:0x0211b244
-wmChildStartMpName kind:data(any) addr:0x0211b254
-wmChildDataSharingName kind:data(any) addr:0x0211b260
-wmDisconnectName kind:data(any) addr:0x0211b274
-wmStartDataSharingName kind:data(any) addr:0x0211b284
+@1713 kind:data(any) addr:0x0211b050 local
+_ZTVN5Knife5Sound10WaveHandleE kind:data(any) addr:0x0211b078
+_ZTVN5Knife4Comm10ParentInfoE kind:data(any) addr:0x0211b09c
+_ZTVN5Knife4Comm9ChildInfoE kind:data(any) addr:0x0211b0ac
+_ZTVN5Knife4Comm15WirelessManagerE kind:data(any) addr:0x0211b0bc
+_ZTVN5Knife4Comm24InterruptDisabledSectionE kind:data(any) addr:0x0211b0cc
+@3886 kind:data(any) addr:0x0211b0dc local
+@3918 kind:data(any) addr:0x0211b0e8 local
+@3919 kind:data(any) addr:0x0211b0f4 local
+@3944 kind:data(any) addr:0x0211b100 local
+@3973 kind:data(any) addr:0x0211b10c local
+@4006 kind:data(any) addr:0x0211b11c local
+@4033 kind:data(any) addr:0x0211b130 local
+@4034 kind:data(any) addr:0x0211b144 local
+@4080 kind:data(any) addr:0x0211b150 local
+@4108 kind:data(any) addr:0x0211b160 local
+@4109 kind:data(any) addr:0x0211b174 local
+@4151 kind:data(any) addr:0x0211b180 local
+@4179 kind:data(any) addr:0x0211b18c local
+@4389 kind:data(any) addr:0x0211b19c local
+@4399 kind:data(any) addr:0x0211b1a8 local
+@4415 kind:data(any) addr:0x0211b1b4 local
+@4416 kind:data(any) addr:0x0211b1c0 local
+@4447 kind:data(any) addr:0x0211b1cc local
+@4448 kind:data(any) addr:0x0211b1d8 local
+@4485 kind:data(any) addr:0x0211b1e8 local
+@4486 kind:data(any) addr:0x0211b1fc local
+@4487 kind:data(any) addr:0x0211b214 local
+@4488 kind:data(any) addr:0x0211b224 local
+@4504 kind:data(any) addr:0x0211b230 local
+@4517 kind:data(any) addr:0x0211b244 local
+@4530 kind:data(any) addr:0x0211b254 local
+@4549 kind:data(any) addr:0x0211b260 local
+@4558 kind:data(any) addr:0x0211b274 local
+@4719 kind:data(any) addr:0x0211b284 local
 singlePlayTuning kind:data(any) addr:0x0211b298
 singlePlayFacingOffsetsX kind:data(any) addr:0x0211b2dc
 singlePlayTruckOffsets kind:data(any) addr:0x0211b2e4

@@ -2,51 +2,41 @@
 #include "global.h"
 #include "types.h"
 #include "knife/sound/knife_sound.h"
-#include "knife/sound/knife_sound_4.h"
 
 // Knife::Sound::WaveHandle, a sound handle that plays wave data on a PCM player: constructor, destructors, player kind,
 // play, volume, pan, stop and pause.
 
-// The WaveHandle fields the constructor sets (0x20 bytes, the Handle part comes first)
-typedef struct WaveHandleFields {
-    void *vtbl;             // 0x00
-    u8 unk_04[0x14];       // 0x04: the Handle part
-    void *sound;            // 0x18: sound playing through the handle, NULL while idle
-    u8 unk_1c;              // 0x1c
-    u8 unk_1d;              // 0x1d
-    u8 unk_1e;              // 0x1e
-    u8 flag_1f;             // 0x1f: cleared by finalize too
-} WaveHandleFields;
-
-extern char Knife_Sound_WaveHandle_vtable[]; // WaveHandle vtable (rodata)
-
-// Constructor: runs the Handle constructor, sets the vtable and clears the player pointer and two flag bytes. Returns
-// self.
+// Constructor: runs the Handle constructor, sets the vtable and clears the player pointer, its kind and the paused
+// flag. Returns self.
 void *Knife_Sound_WaveHandle_WaveHandle(void *self) {
-    WaveHandleFields *wave;
+    Knife::Sound::WaveHandle *wave;
 
-    wave = (WaveHandleFields *)self;
+    wave = (Knife::Sound::WaveHandle *)self;
     Knife_Sound_Handle_Handle(self);
-    wave->vtbl = (void *)Knife_Sound_WaveHandle_vtable;
-    wave->sound = NULL;
-    wave->unk_1e = 0;
-    wave->flag_1f = 0;
+    *(void **)wave = &_ZTVN5Knife5Sound10WaveHandleE[2];
+    wave->player = NULL;
+    wave->playerType = 0;
+    wave->paused = 0;
     return self;
 }
 
-// WaveHandle::~WaveHandle, non-deleting dtor (0x020904e0): runs the Handle base dtor
-extern "C" void *Knife_Sound_WaveHandle_dtor_WaveHandle_0904e0(void *self);
-void *Knife_Sound_WaveHandle_dtor_WaveHandle_0904e0(void *self) {
-    knifeSoundNop3(self);
-    return self;
+namespace Knife {
+namespace Sound {
+
+// Destructor: runs the destructor of Handle.
+void *WaveHandle::dtor(void) {
+    Knife_Sound_Handle_dtorBase(this);
+    return this;
 }
 
-// WaveHandle::~WaveHandle, deleting dtor (0x020904f4): runs the Handle base dtor and frees the block
-extern "C" void *Knife_Sound_WaveHandle_dtor_WaveHandle_0904f4(void *self);
-void *Knife_Sound_WaveHandle_dtor_WaveHandle_0904f4(void *self) {
-    knifeSoundNop3(self);
-    operator delete(self);
-    return self;
+// Deleting destructor: as the destructor, then frees the object.
+void *WaveHandle::deletingDtor(void) {
+    Knife_Sound_Handle_dtorBase(this);
+    operator delete(this);
+    return this;
+}
+
+}
 }
 
 // Knife::Sound::WaveHandle::setFlagByte (0x02090510): sets the kind of sound player that play reserves
@@ -83,13 +73,7 @@ s32 WaveHandle::isValid(void) const {
     return result;
 }
 
-}
-}
-
-namespace Knife {
-namespace Sound {
-
-// WaveHandle::play (0x02090578, symbols.txt still has Knife_Sound_WaveHandle_play): starts a wave on a sound player. On success the slot
+// WaveHandle::play (0x02090578): starts a wave on a sound player. On success the slot
 // keeps the volume and pan; the byte fields are read back for the 8.8 mix values, which is what makes mwcc store the
 // unmasked value to the byte field and mask separately for the shift.
 BOOL WaveHandle::play(NNSSndWaveFormat format, const void *data, int channel, int loopStart, int loopEnd, int loopCount,
@@ -101,21 +85,15 @@ BOOL WaveHandle::play(NNSSndWaveFormat format, const void *data, int channel, in
         started = SndPcmPlayer_Start(player, format, data, channel, loopStart, loopEnd, loopCount, volume, pitch, pan);
         if (started != 0) {
             u16 vol = volume;
-            this->volume = vol;
-            volumeByte = vol;
-            mixVolume = volumeByte << 8;
-            panByte = pan;
-            mixPan = panByte << 8;
+            playerVolume = vol;
+            curVolume = vol;
+            this->volume = curVolume << 8;
+            panTarget = pan;
+            this->pan = panTarget << 8;
         }
     }
     return started;
 }
-
-}
-}
-
-namespace Knife {
-namespace Sound {
 
 // WaveHandle::setVolume (0x02090634): sets the volume on the player unless paused, and keeps it in the slot
 void WaveHandle::setVolume(s32 volume) {
@@ -125,7 +103,7 @@ void WaveHandle::setVolume(s32 volume) {
     if (paused == 0) {
         SndPcmPlayer_SetVolume(player, volume);
     }
-    this->volume = (u16)volume;
+    playerVolume = (u16)volume;
 }
 
 // WaveHandle::setPan (0x02090674): sets the pan on the player
@@ -144,7 +122,8 @@ void WaveHandle::setStop(void) {
     SndPcmPlayer_Stop(player);
 }
 
-// WaveHandle::setPause (0x020906cc): pauses the player (volume 0) or resumes it at the slot volume, and records the flag
+// WaveHandle::setPause (0x020906cc): pauses the player (volume 0) or resumes it at the slot volume, and records the
+// flag
 void WaveHandle::setPause(s32 pause) {
     s32 level;
 
@@ -153,7 +132,7 @@ void WaveHandle::setPause(s32 pause) {
     }
     level = 0;
     if (pause == 0) {
-        level = volume;
+        level = playerVolume;
     }
     SndPcmPlayer_SetVolume(player, level);
     paused = (u8)pause;

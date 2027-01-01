@@ -12,7 +12,7 @@ extern "C" void __sinit_020df334(void) {
     Knife_Sound_StaticObject_clear((u32 *)m4aSoundWork.heap);
     __register_global_object((void *)m4aSoundWork.heap, (void *)Knife_Sound_StaticObject_dtor, &knifeSoundHeap_dtorNode);
     Knife_Sound_MemoryArchive_ctor((KnifeSoundMemoryArchive *)knifeSoundMemoryArchive);
-    __register_global_object((void *)knifeSoundMemoryArchive, (void *)Knife_Sound_MemoryArchive_dtor_MemoryArchive_08c3f8, &knifeSoundMemoryArchive_dtorNode);
+    __register_global_object((void *)knifeSoundMemoryArchive, (void *)_ZN5Knife5Sound13MemoryArchive4dtorEv, &knifeSoundMemoryArchive_dtorNode);
     knifeSoundClearWord(m4aSoundWork.dataManager);
 }
 #pragma section init end

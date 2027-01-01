@@ -2,6 +2,7 @@
 #include "global.h"
 #include "types.h"
 #include "knife/message/text_tokenizer.h"
+#include "knife/message/ces_encodings.h"
 
 // Knife::Message::Text, a string with its character encoding scheme (scheme, data, size in bytes): setting it up,
 // reading characters, counting them and converting to another encoding.
@@ -23,7 +24,7 @@ void Text::clear(void) {
 
 // Constructs a UTF-16LE Text from a zero-terminated string; the size is its length in bytes. Returns self.
 Knife::Message::Text *Knife_Message_Text_Text(Knife::Message::Text *self, const u16 *str) {
-    self->ces = (Knife::Message::ICharacterEncodingScheme *)cesObjectUtf16Le;
+    self->ces = &cesObjectUtf16Le;
     self->data = str;
     self->size = Wstr_Length(str) << 1;
     return self;

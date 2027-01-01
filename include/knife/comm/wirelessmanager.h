@@ -5,21 +5,17 @@
 #include "sdk/wm/wm_datasharing.h"
 #include "sdk/runtime/cxx_exception.h"
 #include "knife/comm/wm_work.h"
-#include "knife/comm/wm_irq.h"
 #include "sdk/os/os_boot.h"
 #include "engine/functions.h"
-#include "knife/comm/wireless_names.h"
 
 // Knife::Comm::WirelessManager prototypes of the wip units; functions.h is not included by the units that define functions
 // whose return types differ there (turnOn, turnOff, reset return BOOL).
 
-// Knife::Comm::WirelessManager vtable pointer (rodata), stored at +0 of the manager by the constructor.
-extern char Knife_Comm_WirelessManager_vtable[];
-
 #ifdef __cplusplus
 extern "C" {
 #endif
-void *Knife_Comm_WirelessManager_dtor_WirelessManager_0923fc(void *self);
+extern void *_ZTVN5Knife4Comm15WirelessManagerE[]; // the first slot is entry 2
+void *_ZN5Knife4Comm15WirelessManager4dtorEv(void *self); // the destructor as a function, for the static object
 void Knife_Comm_WirelessManager_stepNextChannel(void *self);
 BOOL Knife_Comm_WirelessManager_setEntry(void *self, BOOL flag);
 BOOL Knife_Comm_WirelessManager_reset(void *self);

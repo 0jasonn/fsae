@@ -8,8 +8,6 @@
 extern "C" {
 void Knife_Sound_Archive_apply(void *self);
 void knifeSoundClearWord(void *self);
-void knifeSoundNop2(void *self);
-int knifeSoundReturnZero(void *self);
 }
 
 #endif

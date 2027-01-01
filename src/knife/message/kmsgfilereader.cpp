@@ -2,33 +2,36 @@
 #include "global.h"
 #include "types.h"
 #include "knife/message/kmsgreader.h"
-#include "knife/message/kmsgfilereader_api.h"
 
-// KMsgFileReader base dtor (0x0208e1a4): restores the KMsgFileReader vtable, finalizes the reader and returns it.
-// Kept as a plain extern "C" function (see the note in matching_tips on dtors).
-extern "C" Knife::Message::KMsgFileReader *Knife_Message_KMsgFileReader_dtor_KMsgFileReader_08e1a4(Knife::Message::KMsgFileReader *self);
-Knife::Message::KMsgFileReader *Knife_Message_KMsgFileReader_dtor_KMsgFileReader_08e1a4(Knife::Message::KMsgFileReader *self) {
-    self->vtbl = Knife_Message_KMsgFileReader_vtable;
+// Knife::Message::KMsgFileReader, the reader of the message file (KMSG): opening and closing, the binary search of a
+// text header and its conversion to the texts of the ten languages.
+
+// Constructor: sets the vtable and clears the fields. Returns self.
+Knife::Message::KMsgFileReader *Knife_Message_KMsgFileReader_KMsgFileReader(Knife::Message::KMsgFileReader *self) {
+    *(void **)self = &_ZTVN5Knife7Message14KMsgFileReaderE[2];
     self->finalize();
     return self;
 }
 
-// KMsgFileReader::~KMsgFileReader, non-deleting dtor (0x0208e1c4): sets the vtable and finalizes
-extern "C" void *gz_Knife_Message_KMsgFileReader_dtor_KMsgFileReader_08e1c4(void *self);
-void *gz_Knife_Message_KMsgFileReader_dtor_KMsgFileReader_08e1c4(void *selfv) {
-    Knife::Message::KMsgFileReader *self = (Knife::Message::KMsgFileReader *)selfv;
-    self->vtbl = Knife_Message_KMsgFileReader_vtable;
-    self->finalize();
-    return self;
+namespace Knife {
+namespace Message {
+
+// Destructor: closes the file.
+void *KMsgFileReader::dtor(void) {
+    *(void **)this = &_ZTVN5Knife7Message14KMsgFileReaderE[2];
+    finalize();
+    return this;
 }
 
-// KMsgFileReader::~KMsgFileReader, deleting dtor (0x0208e1e4): as above, then frees the block
-void *gz_Knife_Message_KMsgFileReader_dtor_KMsgFileReader_08e1e4(void *selfv) {
-    Knife::Message::KMsgFileReader *self = (Knife::Message::KMsgFileReader *)selfv;
-    self->vtbl = Knife_Message_KMsgFileReader_vtable;
-    self->finalize();
-    operator delete(self);
-    return self;
+// Deleting destructor: closes the file and frees the object.
+void *KMsgFileReader::deletingDtor(void) {
+    *(void **)this = &_ZTVN5Knife7Message14KMsgFileReaderE[2];
+    finalize();
+    operator delete(this);
+    return this;
+}
+
+}
 }
 
 // Knife::Message::KMsgFileReader::initialize (0x0208e20c): accepts a KMSG header with version 1.
@@ -93,7 +96,6 @@ class ICharacterEncodingScheme;
 const ICharacterEncodingScheme *getDefaultCES(Language language);
 }
 }
-extern "C" void *Knife_Message_KMsgFileReader_offsetToAddress(Knife::Message::KMsgFileReader *self, u32 offset);
 extern "C" void Knife_Message_KMsgFileReader_convertTextHeaderToLocalizedText(Knife::Message::KMsgFileReader *self, void *dst, const void *header);
 // Converts a text header of the file to a localized text: copies the id and, for each of the ten languages, sets the
 // character encoding, the data address and the size.
@@ -112,4 +114,33 @@ void Knife_Message_KMsgFileReader_convertTextHeaderToLocalizedText(Knife::Messag
         *(void **)(entry + 0x8) = Knife_Message_KMsgFileReader_offsetToAddress(self, in->languages[i].offset);
         *(u32 *)(entry + 0xc) = in->languages[i].size;
     }
+}
+
+namespace Knife {
+namespace Message {
+
+// Binary search of the text headers, which are sorted by id; returns the header of the id, or 0.
+const TextHeader *KMsgFileReader::findTextHeaderByTextID(u32 id) const {
+    int lo = 0;
+    int hi = data->textCount - 1;
+    int mid = (lo + hi) / 2;
+
+    while (lo <= hi) {
+        if (id == body[mid].id) return &body[mid];
+        if (id < body[mid].id) hi = mid - 1;
+        else lo = mid + 1;
+        mid = (lo + hi) / 2;
+    }
+    return 0;
+}
+
+}
+}
+
+// Returns the address of an offset in the file data; offset 0 gives NULL.
+void *Knife_Message_KMsgFileReader_offsetToAddress(Knife::Message::KMsgFileReader *self, u32 offset) {
+    if (offset == 0) {
+        return NULL;
+    }
+    return (u8 *)self->data + offset;
 }

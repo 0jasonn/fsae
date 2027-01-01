@@ -9,8 +9,7 @@
 using Knife::Message::Knife_Message_TextRenderer_TextRenderer;
 using Knife::Message::Knife_Message_TextRenderer_dtor_TextRenderer_0a4f80;
 void subTask_staffroll_destroyRenderTargets(void);
-extern "C" void *Knife_Message_TextTokenizer_ctor_08e3b4(void *);
-extern "C" void *Knife_Message_TextTokenizer_dtor_TextTokenizer_08e3f8(void *);
+extern "C" void *_ZN5Knife7Message13TextTokenizer4dtorEv(void *);
 extern u8 staffRollTextTokenizer[];
 extern "C" ChainNode staffRollRenderTargets_dtorNode;
 extern "C" ChainNode staffRollTextRenderer_dtorNode;
@@ -22,7 +21,7 @@ extern "C" void __sinit_020df470(void) {
     __register_global_object(0, (void *)subTask_staffroll_destroyRenderTargets, &staffRollRenderTargets_dtorNode);
     Knife_Message_TextRenderer_TextRenderer(&staffRollTextRenderer);
     __register_global_object((void *)&staffRollTextRenderer, (void *)Knife_Message_TextRenderer_dtor_TextRenderer_0a4f80, &staffRollTextRenderer_dtorNode);
-    Knife_Message_TextTokenizer_ctor_08e3b4(staffRollTextTokenizer);
-    __register_global_object((void *)staffRollTextTokenizer, (void *)Knife_Message_TextTokenizer_dtor_TextTokenizer_08e3f8, &staffRollTextTokenizer_dtorNode);
+    Knife_Message_TextTokenizer_TextTokenizer(staffRollTextTokenizer);
+    __register_global_object((void *)staffRollTextTokenizer, (void *)_ZN5Knife7Message13TextTokenizer4dtorEv, &staffRollTextTokenizer_dtorNode);
 }
 #pragma section init end

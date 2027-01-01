@@ -1,49 +1,48 @@
 #include "engine/functions.h"
 #include "global.h"
-#include "knife/sound/knifesound_stub_api.h"
 #include "types.h"
-#include "knife/sound/knifesound_dtor_api.h"
-#include "engine/knife_sound_handle.h"
+#include "knife/sound/knife_sound.h"
 
 // Knife::Sound::Handle, the base class of the sound handles: construction and reset, small slot functions, volume fade,
 // stop, pause and the per-frame update of the volume and pan fades.
 
-extern u8 Knife_Sound_Handle_vtable[]; // Knife::Sound::Handle vtable
-
-extern "C" void Knife_Sound_Handle_reset(void *self);
-
-extern "C" void *Knife_Sound_Handle_Handle(void *self);
 // Constructor: sets the vtable and resets the handle. Returns self.
 void *Knife_Sound_Handle_Handle(void *self) {
-    *(void **)self = Knife_Sound_Handle_vtable;
+    *(void **)self = &_ZTVN5Knife5Sound6HandleE[2];
     Knife_Sound_Handle_reset(self);
     return self;
 }
 
-// Empty slot of the Handle class.
-void knifeSoundNop2(void *self) {
+namespace Knife {
+namespace Sound {
+
+// Destructor: nothing to release.
+void *Handle::dtor(void) {
+    return this;
 }
 
-// Knife::Sound::Handle destructor (0x0208bed0): frees the handle record and returns it
-void *Knife_Sound_Handle_dtor_Handle(void *self) {
-    operator delete(self);
-    return self;
+// Deleting destructor: frees the handle.
+void *Handle::deletingDtor(void) {
+    operator delete(this);
+    return this;
 }
 
-extern "C" void knifeSoundNop3(void *self);
-// Empty: the base destructor of Handle, which the derived destructors call.
-void knifeSoundNop3(void *self) {
+}
 }
 
-// 0x0208bee8: slot that reports 0
-int knifeSoundReturnZero(void *self) {
+// Empty: the destructor of Handle that the derived destructors call.
+void Knife_Sound_Handle_dtorBase(void *self) {
+}
+
+// Returns 0: no sound plays through a plain handle.
+s32 Knife::Sound::Handle::isValid(void) const {
     return 0;
 }
 
 // 0x0208bef0: returns the volume the last fade was set to
 extern "C" u8 knifeSoundGetFlag0e(void *self);
 u8 knifeSoundGetFlag0e(void *self) {
-    return ((KnifeSoundHandle *)self)->curVolume;
+    return ((Knife::Sound::Handle *)self)->curVolume;
 }
 
 // Clears the sound number and the fade fields and sets the defaults: volume 0x7f (0x7f00 in 8.8 fixed point) and pan
@@ -56,7 +55,7 @@ void Knife_Sound_Handle_reset(void *self) {
     h[0x0b] = 0;
     h[0x12] = 0;
     h[0x13] = 0;
-    ((KnifeSoundHandle *)self)->id = 0;
+    ((Knife::Sound::Handle *)self)->id = 0;
     h[0x08] = 0;
     h[0x09] = 0;
     h[0x0c] = 0;
@@ -73,12 +72,12 @@ void Knife_Sound_Handle_reset(void *self) {
     h[0x16] = 0x40;
 }
 
-// volume(handle, volume, frames) (0x0208bf60): starts a volume fade of frames frames to volume. With no frames the level is
-// set at once.
+// volume(handle, volume, frames) (0x0208bf60): starts a volume fade of frames frames to volume. With no frames the
+// level is set at once.
 void Knife_Sound_Handle_volume(void *self, s32 volume, s32 frames) {
-    KnifeSoundHandle *h = (KnifeSoundHandle *)self;
+    Knife::Sound::Handle *h = (Knife::Sound::Handle *)self;
     if (h->flags & 0x4) {
-        h->pauseSlot(0);
+        h->setPause(0);
     }
     if (frames <= 0) {
         h->setVolume(volume);
@@ -94,7 +93,7 @@ void Knife_Sound_Handle_volume(void *self, s32 volume, s32 frames) {
 // Fades the volume to 0 over frames, or pauses (pause nonzero) or stops at once when frames is 0 or less. With frames
 // the pause or stop request goes into panFlags, while update looks for it in flags.
 void Knife_Sound_Handle_stop(void *self, s32 frames, s32 pause) {
-    KnifeSoundHandle *h = (KnifeSoundHandle *)self;
+    Knife::Sound::Handle *h = (Knife::Sound::Handle *)self;
     Knife_Sound_Handle_volume(self, 0, frames);
     if (frames > 0) {
         if (pause != 0) {
@@ -104,25 +103,21 @@ void Knife_Sound_Handle_stop(void *self, s32 frames, s32 pause) {
         }
     } else {
         if (pause != 0) {
-            h->pauseSlot(1);
+            h->setPause(1);
         } else {
-            h->stopSlot();
+            h->setStop();
         }
     }
 }
 
-// Knife_Sound_Handle_pause (0x0208c054): calls the vtable slot 6 of the handle with the pause flag
-extern "C" void Knife_Sound_Handle_pause(void *self, s32 pause);
+// Pauses (pause nonzero) or resumes the sound at once.
 void Knife_Sound_Handle_pause(void *self, s32 pause) {
-    void **vtbl;
-
-    vtbl = *(void ***)self;
-    ((void (*)(void *, s32))vtbl[6])(self, pause);
+    ((Knife::Sound::Handle *)self)->setPause(pause);
 }
 
 // update(handle) (0x0208c068): advances the volume and pan fades by one frame and forwards the clamped levels
 void Knife_Sound_Handle_update(void *self) {
-    KnifeSoundHandle *h = (KnifeSoundHandle *)self;
+    Knife::Sound::Handle *h = (Knife::Sound::Handle *)self;
     s32 level;
 
     if (h->flags & 0x1) {
@@ -131,10 +126,10 @@ void Knife_Sound_Handle_update(void *self) {
             h->flags &= ~0x1;
             h->volume = h->curVolume << 8;
             if (h->flags & 0x4) {
-                h->pauseSlot(1);
+                h->setPause(1);
             }
             if (h->flags & 0x2) {
-                h->stopSlot();
+                h->setStop();
             }
         } else {
             h->volume = h->volume + h->volumeStep;

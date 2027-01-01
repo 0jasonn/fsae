@@ -27,8 +27,6 @@ namespace Message {
 
 extern "C" u8 Knife_Message_TextRenderer_vtable[]; // vtable of TextRenderer
 extern "C" u8 Knife_Message_TextRenderer_analyzerVtable[]; // vtable of the second base
-extern "C" void *Knife_Message_TextTokenizer_ctor_08e3b4(void *self);
-extern "C" BOOL Knife_Message_TextTokenizer_initialize(void *self, void *a, u32 b, void *pool, u32 size);
 
 // TextRenderer::TextRenderer() (0x020a4f44): sets the vtables, constructs the tokenizer and clears the pool
 void *Knife_Message_TextRenderer_TextRenderer(void *self) {
@@ -36,7 +34,7 @@ void *Knife_Message_TextRenderer_TextRenderer(void *self) {
 
     *(void **)renderer = Knife_Message_TextRenderer_vtable;
     *(void **)&(ITokenAnalyzer &)*renderer = Knife_Message_TextRenderer_analyzerVtable;
-    Knife_Message_TextTokenizer_ctor_08e3b4(&renderer->tokenizer);
+    Knife_Message_TextTokenizer_TextTokenizer(&renderer->tokenizer);
     renderer->pool = NULL;
     renderer->initialized = 0;
     return self;
@@ -49,7 +47,7 @@ void *Knife_Message_TextRenderer_dtor_TextRenderer_0a4f80(void *self) {
     *(void **)renderer = Knife_Message_TextRenderer_vtable;
     *(void **)&(ITokenAnalyzer &)*renderer = Knife_Message_TextRenderer_analyzerVtable;
     renderer->finalize();
-    Knife_Message_TextTokenizer_dtor_TextTokenizer_08e3f8(&renderer->tokenizer);
+    renderer->tokenizer.TextTokenizer::dtor();
     return self;
 }
 
@@ -61,7 +59,7 @@ void *Knife_Message_TextRenderer_dtor_TextRenderer_0a4fb4(void *self) {
     *(void **)renderer = Knife_Message_TextRenderer_vtable;
     *(void **)&(ITokenAnalyzer &)*renderer = Knife_Message_TextRenderer_analyzerVtable;
     renderer->finalize();
-    Knife_Message_TextTokenizer_dtor_TextTokenizer_08e3f8(&renderer->tokenizer);
+    renderer->tokenizer.TextTokenizer::dtor();
     operator delete(self);
     return self;
 }

@@ -2,7 +2,6 @@
 #include "global.h"
 #include "types.h"
 #include "knife/sound/knife_sound.h"
-#include "knife/sound/knifesound_archive.h"
 #include "knife/sound/knifesound_stub_api.h"
 #include "engine/sound/sndstate_start_api.h"
 #include "engine/sound/sndstate_start_ex_api.h"
@@ -10,29 +9,33 @@
 #include "engine/sound/sndsys_api.h"
 #include "engine/sound/sndarchive_api.h"
 
-// Knife::Sound: the Archive base class, the ArchivePlayer sequence starters, the DataManager loaders and small slot
-// functions of the sound classes.
-
-extern u8 Knife_Sound_Archive_vtable[];
+// Knife::Sound::Archive, the base class of the sound archives, and the ArchivePlayer functions that set up the players
+// and start sequences.
 
 // Constructor of the Archive base class: sets its vtable.
 void Knife_Sound_Archive_ctor(void *self) {
-    *(void **)self = Knife_Sound_Archive_vtable;
+    *(void **)self = &_ZTVN5Knife5Sound7ArchiveE[2];
 }
 
-// Empty slot: a bare return
-void knifeSoundNop0(void *self) {
+namespace Knife {
+namespace Sound {
+
+// Destructor: nothing to release.
+void *Archive::dtor(void) {
+    return this;
 }
 
-// Archive destructor (deleting form): frees the block and returns it
-void *Knife_Sound_Archive_dtor_Archive(void *self) {
-    operator delete(self);
-    return self;
+// Deleting destructor: frees the object.
+void *Archive::deletingDtor(void) {
+    operator delete(this);
+    return this;
 }
 
-extern "C" void knifeSoundNop1(void *self);
-// Empty: the base destructor of Archive, which the MemoryArchive destructors call.
-void knifeSoundNop1(void *self) {
+}
+}
+
+// Empty: the destructor of Archive that the MemoryArchive destructors call.
+void Knife_Sound_Archive_dtorBase(void *self) {
 }
 
 // 0x0208bd00: makes the archive at +4 the current one unless it already is
@@ -79,43 +82,4 @@ void *Knife_Sound_ArchivePlayer_startSequence(void *self, s32 a, s32 b) {
         ((KnifeSoundSequenceHandle *)handle)->id = b;
     }
     return handle;
-}
-
-// 0x0208bdec: clears the word at the start of the object
-void knifeSoundClearWord(void *self) {
-    *(u32 *)self = 0;
-}
-
-// 0x0208bdf8: stores the word argument at the start of the object and returns 1
-extern "C" int knifeSoundSetWordReturnOne(void *self, u32 value);
-int knifeSoundSetWordReturnOne(void *self, u32 value) {
-    *(u32 *)self = value;
-    return 1;
-}
-
-// Knife::Sound::DataManager loaders (0x0208be04, 0x0208be58). The manager's first word is the archive; the heap's
-// first word is passed on to the sound system.
-extern const char dataManager_loadGroupExprText[];
-extern const char dataManager_loadGroupFileName[];
-extern const char dataManager_loadGroupFuncName[];
-extern const char dataManager_loadSequenceExprText[];
-extern const char dataManager_loadSequenceFileName[];
-extern const char dataManager_loadSequenceFuncName[];
-
-// Loads group into the archive, after checking that the manager has one
-void Knife_Sound_DataManager_loadGroup(void *manager, s32 group, void *heap) {
-    if (*(void **)manager == NULL) {
-        Engine_AssertFail(dataManager_loadGroupExprText, dataManager_loadGroupFileName, dataManager_loadGroupFuncName, 0x2b);
-    }
-    Knife_Sound_Archive_apply(*(void **)manager);
-    NNS_SndArcLoadGroup(group, *(s32 *)heap);
-}
-
-// Loads the sequence into the archive, after checking that the manager has one; returns the sound system's result
-s32 Knife_Sound_DataManager_loadSequence(void *manager, s32 seq, void *heap) {
-    if (*(void **)manager == NULL) {
-        Engine_AssertFail(dataManager_loadSequenceExprText, dataManager_loadSequenceFileName, dataManager_loadSequenceFuncName, 0x32);
-    }
-    Knife_Sound_Archive_apply(*(void **)manager);
-    return NNS_SndArcLoadSeq((void *)seq, *(s32 *)heap);
 }

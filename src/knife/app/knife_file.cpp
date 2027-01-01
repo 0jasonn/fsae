@@ -4,13 +4,12 @@
 #include "types.h"
 #include "knife/app/knife_file_2.h"
 
-// Knife file loader (module knife_file): file entities read by a loader thread and the m4a wave data registry. The List
-// destructors stay plain extern "C" functions: their D0/D1 mangled names cannot be resolved to symbols.txt.
+// Knife file loader (module knife_file): file entities read by a loader thread and the m4a wave data registry.
 
 // Constructs a file entity: unlinked, not read, with name as its path.
 Knife::File::Entity *Knife_File_Entity_ctor(Knife::File::Entity *self, const char *name) {
     self->prev = self;
-    *(void **)self = Knife_File_Entity_vtable;
+    *(void **)self = &_ZTVN5Knife4File6EntityE[2];
     self->next = self;
     self->readDone = 0;
     FS_InitFile(&self->fsFile);
@@ -18,24 +17,31 @@ Knife::File::Entity *Knife_File_Entity_ctor(Knife::File::Entity *self, const cha
     return self;
 }
 
-// Destructor of Entity: unlinks it from its list.
-void Knife_File_Entity_dtor_Entity_08c6f4(Knife::File::Entity *self) {
-    *(void **)self = Knife_File_List_vtable;
-    self->next->prev = self->prev;
-    self->prev->next = self->next;
-    self->prev = self;
-    self->next = self;
+namespace Knife {
+namespace File {
+
+// Destructor of Entity: takes it out of its list.
+void *Entity::dtor(void) {
+    *(void **)this = &_ZTVN5Knife4File4ListE[2];
+    next->prev = prev;
+    prev->next = next;
+    prev = this;
+    next = this;
+    return this;
 }
 
-// Deleting destructor: unlinks and frees the entity.
-Knife::File::Entity *Knife_File_Entity_dtor_Entity_08c720(Knife::File::Entity *self) {
-    *(void **)self = Knife_File_List_vtable;
-    self->next->prev = self->prev;
-    self->prev->next = self->next;
-    self->prev = self;
-    self->next = self;
-    operator delete(self);
-    return self;
+// Deleting destructor of Entity: as the destructor, then frees the object.
+void *Entity::deletingDtor(void) {
+    *(void **)this = &_ZTVN5Knife4File4ListE[2];
+    next->prev = prev;
+    prev->next = next;
+    prev = this;
+    next = this;
+    operator delete(this);
+    return this;
+}
+
+}
 }
 
 // Sets the path to name.
@@ -91,33 +97,26 @@ BOOL Entity::read(void) {
     return ok;
 }
 
-}
-}
-
-// List::~List, deleting dtor (0x0208c82c): unlinks the node, leaves the List vtable and frees it
-extern "C" Knife::File::List *Knife_File_List_dtor_List_08c82c(Knife::File::List *self);
-Knife::File::List *Knife_File_List_dtor_List_08c82c(Knife::File::List *self) {
-    *(void **)self = Knife_File_List_vtable;
-    self->next->prev = self->prev;
-    self->prev->next = self->next;
-    self->prev = self;
-    self->next = self;
-    operator delete(self);
-    return self;
+// Deleting destructor of List: as the destructor, then frees the object.
+void *List::deletingDtor(void) {
+    *(void **)this = &_ZTVN5Knife4File4ListE[2];
+    next->prev = prev;
+    prev->next = next;
+    prev = this;
+    next = this;
+    operator delete(this);
+    return this;
 }
 
-// List::~List, base dtor (0x0208c868): unlinks the node and leaves the List vtable
-extern "C" void Knife_File_List_dtor_List_08c868(Knife::File::List *self);
-void Knife_File_List_dtor_List_08c868(Knife::File::List *self) {
-    *(void **)self = Knife_File_List_vtable;
-    self->next->prev = self->prev;
-    self->prev->next = self->next;
-    self->prev = self;
-    self->next = self;
+// Destructor of List: takes the node out of its list.
+void *List::dtor(void) {
+    *(void **)this = &_ZTVN5Knife4File4ListE[2];
+    next->prev = prev;
+    prev->next = next;
+    prev = this;
+    next = this;
+    return this;
 }
-
-namespace Knife {
-namespace File {
 
 // System::threadFunction (0x0208c894): the loader thread. Waits until an entity is queued, takes the first one off the
 // queue, reads it and yields, until quitRequested is set. Then the thread exits.
@@ -202,7 +201,7 @@ Entity *System::alloc(const char *name) {
 // System::release (0x0208cad0): destroys an entity through its vtable (slot 0) and frees it
 void System::release(Entity *entity) {
     if (entity != NULL) {
-        entity->virtualDtor();
+        entity->dtor();
         GlobalFree(entity);
     }
 }

@@ -8,12 +8,6 @@
 #include "sdk/wm/wm_standard.h"
 #include "sdk/wm/wm_system.h"
 
-// REG_IME, the interrupt master enable. The WirelessManager functions save it, clear it and restore it by hand.
-#define WM_REG_IME (*(volatile u16 *)0x04000208)
-
-// Field of the WirelessManager at a byte offset from its start (self is the manager pointer).
-
-
 // Header of the SDK callback result (WMCallback): the API id, then the error code at offset 2.
 typedef struct WmCallbackHead {
     u16 apiId;

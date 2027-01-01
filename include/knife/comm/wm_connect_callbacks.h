@@ -3,7 +3,6 @@
 
 #include "types.h"
 #include "knife/comm/wm_work.h"
-#include "knife/comm/wireless_names.h"
 
 // Layouts of the SDK callback results the connect callbacks read (WMStartConnectCallback and WMStartMPCallback): the API
 // id and error code come first (WmCallbackHead), the event kind follows.

@@ -21,15 +21,28 @@ typedef struct WirelessIcon {
 
 extern "C" BOOL Knife_Comm_WirelessIcon_updateObj(const WirelessIcon *self, GXOamAttr *oam, u16 *palette, s32 mode);
 
-// Knife::Comm::ChildInfo (0x0209a818 to 0x0209a890). Field names are provisional.
-typedef struct ChildInfo {
-    const void *vtbl;
+namespace Knife {
+namespace Comm {
+
+// Knife::Comm::ChildInfo (0x28 bytes, 0x0209a818 to 0x0209a890): a wireless child. Field names are provisional. Its
+// constructor is a plain function and its destructors are named slots (dtor, and deletingDtor, which also frees the
+// object).
+class ChildInfo {
+public:
+    virtual void *dtor(void);
+    virtual void *deletingDtor(void);
+
     u8 flag04;       // 0x04: cleared by setup, set by cleanup
     u8 bytes05[6];   // 0x05: copied from the first source
     u8 unk_0b;
     u16 id;          // 0x0c
     u8 bytes0e[0x18]; // 0x0e: copied from the second source
-} ChildInfo;
+};
+
+}
+}
+
+typedef Knife::Comm::ChildInfo ChildInfo;
 
 
 extern "C" void Knife_Comm_WirelessIcon_initialize_16x16_ColorMode(WirelessIcon *self, u32 colorType, s32 paletteNo);

@@ -2,14 +2,12 @@
 #define KNIFE_COMM_WIRELESS_MANAGER_METHODS_H
 
 // Declarations for the Knife::Comm::WirelessManager methods turnOn, turnOff, reset, endParent, disconnect,
-// updateUserGameInfo and internalReset (all return BOOL, as the original does), and the inline WmInterruptSection.
+// updateUserGameInfo and internalReset (all return BOOL, as the original does).
 
 #include "types.h"
 #include "knife/comm/wireless_manager.h"
 #include "knife/comm/wirelessmanager.h"
 #include "engine/functions.h"
-#include "knife/comm/wireless_names.h"
-#include "knife/comm/wm_irq.h"
 
 // SDK and ROM functions the WirelessManager methods call.
 extern "C" {

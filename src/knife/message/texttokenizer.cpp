@@ -3,40 +3,30 @@
 #include "types.h"
 #include "knife/message/kmsgreader.h"
 #include "knife/message/text_tokenizer.h"
-#include "knife/message/texttokenizer_api.h"
 #include "knife/message/texttokenize.h"
 #include "knife/message/texttoken.h"
 #include "knife/message/texttags.h"
-#include "knife/message/value_token.h"
 
 // TextTokenizer: constructor, destructors, initialize and finalize, the tokenize overloads, the tag handlers,
-// duplicateText and cleanupTokens; KMsgFileReader::offsetToAddress comes first.
+// duplicateText and cleanupTokens. The inline members of the tokens (texttoken.h) follow them in the ROM.
 //
-// Each tag handler pushes one token onto the pool (vtable, then the tag value when it has one) and records it in the
-// token list. Pool objects grow down from the top while the token pointer array grows up from the bottom. When the pool
-// has no room the handler cancels the reader and sets the overflow flag. 8-byte tokens need 12 bytes free (with the
-// list entry), 4-byte tokens need 8, the ruby begin token needs 20 and holds a copy of its text.
+// Each tag handler constructs one token in the pool and records it in the token list. The tokens grow down from the top
+// of the pool while the list grows up from the bottom. When the pool has no room the handler cancels the reader and
+// sets the overflow flag.
 
-extern "C" Knife::Message::KMsgFileReader *Knife_Message_KMsgFileReader_dtor_KMsgFileReader_08e1a4(Knife::Message::KMsgFileReader *self);
-
-// Knife::Message::KMsgFileReader::offsetToAddress (0x0208e3a0): the address of an offset in the file data (0 gives NULL)
-extern "C" void *Knife_Message_KMsgFileReader_offsetToAddress(Knife::Message::KMsgFileReader *self, u32 offset);
-void *Knife_Message_KMsgFileReader_offsetToAddress(Knife::Message::KMsgFileReader *self, u32 offset) {
-    if (offset == 0) {
-        return NULL;
-    }
-    return (u8 *)self->data + offset;
+// Placement form of operator new: returns the given address, to construct a token in the pool.
+inline void *operator new(size_t, void *storage) throw() {
+    return storage;
 }
 
-// TextTokenizer ctor (0x0208e3b4): sets the vtable, constructs the embedded reader, clears the token pool
-// and finalizes the tokenizer. Kept as a plain extern "C" function.
-extern "C" void *Knife_Message_TextTokenizer_ctor_08e3b4(void *self);
-void *Knife_Message_TextTokenizer_ctor_08e3b4(void *self) {
+// Constructor: sets the vtable, constructs the embedded reader, clears the token pool and finalizes the tokenizer.
+// Returns self.
+void *Knife_Message_TextTokenizer_TextTokenizer(void *self) {
     Knife::Message::TextTokenizer *tokenizer;
 
     tokenizer = (Knife::Message::TextTokenizer *)self;
-    *(void **)tokenizer = Knife_Message_TextTokenizer_vtable;
-    Knife_Message_KMsgFileReader_dtor_KMsgFileReader_08e1a4(&tokenizer->msgFile);
+    *(void **)tokenizer = &_ZTVN5Knife7Message13TextTokenizerE[2];
+    Knife_Message_KMsgFileReader_KMsgFileReader(&tokenizer->msgFile);
     tokenizer->poolBase = NULL;
     tokenizer->poolSize = 0;
     tokenizer->poolUsed = 0;
@@ -46,28 +36,31 @@ void *Knife_Message_TextTokenizer_ctor_08e3b4(void *self) {
     return self;
 }
 
-// TextTokenizer::~TextTokenizer, non-deleting dtor (0x0208e3f8)
-void *Knife_Message_TextTokenizer_dtor_TextTokenizer_08e3f8(void *selfv) {
-    Knife::Message::TextTokenizer *self = (Knife::Message::TextTokenizer *)selfv;
-    *(void **)self = Knife_Message_TextTokenizer_vtable;
-    Knife_Message_TextTokenizer_finalize(self);
-    gz_Knife_Message_KMsgFileReader_dtor_KMsgFileReader_08e1c4(&self->msgFile);
-    return self;
+namespace Knife {
+namespace Message {
+
+// Destructor: finalizes the tokenizer and destroys the embedded reader.
+void *TextTokenizer::dtor(void) {
+    *(void **)this = &_ZTVN5Knife7Message13TextTokenizerE[2];
+    Knife_Message_TextTokenizer_finalize(this);
+    msgFile.KMsgFileReader::dtor();
+    return this;
 }
 
-// TextTokenizer::~TextTokenizer, deleting dtor (0x0208e420): as above, then frees the block
-void *Knife_Message_TextTokenizer_dtor_TextTokenizer_08e420(void *selfv) {
-    Knife::Message::TextTokenizer *self = (Knife::Message::TextTokenizer *)selfv;
-    *(void **)self = Knife_Message_TextTokenizer_vtable;
-    Knife_Message_TextTokenizer_finalize(self);
-    gz_Knife_Message_KMsgFileReader_dtor_KMsgFileReader_08e1c4(&self->msgFile);
-    operator delete(self);
-    return self;
+// Deleting destructor: as the destructor, then frees the object.
+void *TextTokenizer::deletingDtor(void) {
+    *(void **)this = &_ZTVN5Knife7Message13TextTokenizerE[2];
+    Knife_Message_TextTokenizer_finalize(this);
+    msgFile.KMsgFileReader::dtor();
+    operator delete(this);
+    return this;
+}
+
+}
 }
 
 // TextTokenizer::initialize(void const*, unsigned long, void*, unsigned long) (0x0208e450): finalizes the tokenizer,
 // reads the message file from data, and sets the pool when the file was accepted. FALSE when the file is not valid.
-extern "C" BOOL Knife_Message_TextTokenizer_initialize(void *self, const void *data, u32 size, void *pool, u32 poolSize);
 BOOL Knife_Message_TextTokenizer_initialize(void *self, const void *data, u32 size, void *pool, u32 poolSize) {
     Knife::Message::TextTokenizer *tokenizer;
 
@@ -170,7 +163,8 @@ BOOL TextTokenizer::tokenize(const Text *text) {
     return 0;
 }
 
-// TextTokenizer::changeMemoryPool(void*, unsigned long) (0x0208e670): sets the pool, clears it and empties the token list
+// TextTokenizer::changeMemoryPool(void*, unsigned long) (0x0208e670): sets the pool, clears it and empties the token
+// list
 void TextTokenizer::changeMemoryPool(void *pool, u32 size) {
     cleanupTokens();
     poolBase = pool;
@@ -181,6 +175,25 @@ void TextTokenizer::changeMemoryPool(void *pool, u32 size) {
     tokens = (Token **)poolBase;
 }
 
+// Takes a token from the top of the pool, constructs it and adds it to the token list. Returns FALSE when the pool has
+// no room for the token and its list entry.
+template <class T>
+inline BOOL allocToken(TextTokenizer *self, T **out) {
+    u32 freeBytes = self->poolSize - self->poolUsed;
+    u8 *top = (u8 *)self->poolBase + freeBytes;
+    T *token;
+
+    if (freeBytes - self->tokenCount * 4 < sizeof(T) + sizeof(Token *)) {
+        return FALSE;
+    }
+    self->poolUsed += sizeof(T);
+    token = new (top - sizeof(T)) T;
+    *out = token;
+    self->tokens[self->tokenCount] = token;
+    self->tokenCount += 1;
+    return TRUE;
+}
+
 // Slot 0 of the vtable (0x0208e6b4): stores the reader. The text argument is not used.
 void TextTokenizer::onBegin(TextReader *newReader, const Text *text) {
     textReader = newReader;
@@ -188,60 +201,12 @@ void TextTokenizer::onBegin(TextReader *newReader, const Text *text) {
 
 // Appends the terminating token when the pool has room, then clears the reader.
 void TextTokenizer::onEnd(bool, bool) {
-    BOOL ok;
-    u32 freeBytes;
-    u8 *token;
-    u8 *top;
+    TerminateToken *token;
 
-    if (overflow != 0) {
-        goto setOverflow;
+    if (overflow != 0 || !allocToken(this, &token)) {
+        overflow = 1;
     }
-    freeBytes = poolSize - poolUsed;
-    top = (u8 *)poolBase + freeBytes;
-    if (freeBytes - tokenCount * 4 < 8) {
-        ok = 0;
-    } else {
-        poolUsed += 4;
-        token = top - 4;
-        if (token != NULL) {
-            *(void **)token = Knife_Message_TerminateToken_vtable;
-        }
-        ok = 1;
-        tokens[tokenCount] = (Token *)token;
-        tokenCount += 1;
-    }
-    if (ok != 0) {
-        goto clearState;
-    }
-setOverflow:
-    overflow = 1;
-clearState:
     textReader = NULL;
-}
-
-// Takes a PlainTextToken from the top of the pool and adds it to the token list; returns 0 when the pool has no room
-static inline BOOL allocPlainTextToken(TextTokenizer *self, PlainTextToken **out) {
-    u32 freeBytes = self->poolSize - self->poolUsed;
-    u8 *top = (u8 *)self->poolBase + freeBytes;
-    PlainTextToken *token;
-
-    if (freeBytes - self->tokenCount * 4 < 0x18) {
-        return 0;
-    }
-    self->poolUsed += 0x14;
-    token = (PlainTextToken *)(top - 0x14);
-    if (token != NULL) {
-        token->vtbl = Knife_Message_PlainTextToken_vtable;
-        token->text.clear();
-        token->text.ces = 0;
-        token->text.data = 0;
-        token->text.size = 0;
-        token->count = 0;
-    }
-    *out = token;
-    self->tokens[self->tokenCount] = (Token *)token;
-    self->tokenCount += 1;
-    return 1;
 }
 
 // Copies the run into a PlainTextToken at the top of the pool; cancels the reader and sets the overflow flag when the
@@ -252,7 +217,7 @@ void TextTokenizer::onReadPlainText(const Text *text) {
 
     copy.clear();
     token = NULL;
-    if (!allocPlainTextToken(this, &token)) {
+    if (!allocToken(this, &token)) {
         Knife_Message_TextReader_cancel(textReader);
         overflow = 1;
         return;
@@ -270,26 +235,9 @@ void TextTokenizer::onReadPlainText(const Text *text) {
 
 // Records a newline token or cancels the reader when the pool overflows.
 void TextTokenizer::onReadNewLine(void) {
-    BOOL ok;
-    u32 freeBytes;
-    u8 *token;
-    u8 *top;
+    NewLineToken *token;
 
-    freeBytes = poolSize - poolUsed;
-    top = (u8 *)poolBase + freeBytes;
-    if (freeBytes - tokenCount * 4 < 8) {
-        ok = 0;
-    } else {
-        poolUsed += 4;
-        token = top - 4;
-        if (token != NULL) {
-            *(void **)token = Knife_Message_NewLineToken_vtable;
-        }
-        ok = 1;
-        tokens[tokenCount] = (Token *)token;
-        tokenCount += 1;
-    }
-    if (ok != 0) {
+    if (allocToken(this, &token)) {
         return;
     }
     Knife_Message_TextReader_cancel(textReader);
@@ -298,9 +246,9 @@ void TextTokenizer::onReadNewLine(void) {
 
 // Adds a wait token with the number of frames to the list; cancels the read when the pool is full.
 void TextTokenizer::onReadWaitTag(s32 value) {
-    ValueToken *token = NULL;
+    WaitTagToken *token = NULL;
 
-    if (allocValueToken(this, Knife_Message_WaitTagToken_vtable, &token)) {
+    if (allocToken(this, &token)) {
         token->value = value;
         return;
     }
@@ -310,9 +258,9 @@ void TextTokenizer::onReadWaitTag(s32 value) {
 
 // Adds a auto advance token with its value to the list; cancels the read when the pool is full.
 void TextTokenizer::onReadAutoTag(s32 value) {
-    ValueToken *token = NULL;
+    AutoTagToken *token = NULL;
 
-    if (allocValueToken(this, Knife_Message_AutoTagToken_vtable, &token)) {
+    if (allocToken(this, &token)) {
         token->value = value;
         return;
     }
@@ -322,26 +270,9 @@ void TextTokenizer::onReadAutoTag(s32 value) {
 
 // Adds a sync tag token to the list; cancels the read when the pool is full.
 void TextTokenizer::onReadSyncTag(void) {
-    BOOL ok;
-    u32 freeBytes;
-    u8 *token;
-    u8 *top;
+    SyncTagToken *token;
 
-    freeBytes = poolSize - poolUsed;
-    top = (u8 *)poolBase + freeBytes;
-    if (freeBytes - tokenCount * 4 < 8) {
-        ok = 0;
-    } else {
-        poolUsed += 4;
-        token = top - 4;
-        if (token != NULL) {
-            *(void **)token = Knife_Message_SyncTagToken_vtable;
-        }
-        ok = 1;
-        tokens[tokenCount] = (Token *)token;
-        tokenCount += 1;
-    }
-    if (ok != 0) {
+    if (allocToken(this, &token)) {
         return;
     }
     Knife_Message_TextReader_cancel(textReader);
@@ -350,9 +281,9 @@ void TextTokenizer::onReadSyncTag(void) {
 
 // Adds a next page token with its value to the list; cancels the read when the pool is full.
 void TextTokenizer::onReadNextTag(u32 value) {
-    ValueToken *token = NULL;
+    NextTagToken *token = NULL;
 
-    if (allocValueToken(this, Knife_Message_NextTagToken_vtable, &token)) {
+    if (allocToken(this, &token)) {
         token->value = value;
         return;
     }
@@ -362,26 +293,9 @@ void TextTokenizer::onReadNextTag(u32 value) {
 
 // Adds a select tag token to the list; cancels the read when the pool is full.
 void TextTokenizer::onReadSelectTag(void) {
-    BOOL ok;
-    u32 freeBytes;
-    u8 *token;
-    u8 *top;
+    SelectTagToken *token;
 
-    freeBytes = poolSize - poolUsed;
-    top = (u8 *)poolBase + freeBytes;
-    if (freeBytes - tokenCount * 4 < 8) {
-        ok = 0;
-    } else {
-        poolUsed += 4;
-        token = top - 4;
-        if (token != NULL) {
-            *(void **)token = Knife_Message_SelectTagToken_vtable;
-        }
-        ok = 1;
-        tokens[tokenCount] = (Token *)token;
-        tokenCount += 1;
-    }
-    if (ok != 0) {
+    if (allocToken(this, &token)) {
         return;
     }
     Knife_Message_TextReader_cancel(textReader);
@@ -390,10 +304,10 @@ void TextTokenizer::onReadSelectTag(void) {
 
 // Adds a sound token with the voice to the list; cancels the read when the pool is full.
 void TextTokenizer::onReadTextSETag(Voice voice) {
-    ValueToken *token = NULL;
+    TextSETagToken *token = NULL;
 
-    if (allocValueToken(this, Knife_Message_TextSETagToken_vtable, &token)) {
-        token->value = voice;
+    if (allocToken(this, &token)) {
+        token->voice = voice;
         return;
     }
     Knife_Message_TextReader_cancel(textReader);
@@ -402,10 +316,10 @@ void TextTokenizer::onReadTextSETag(Voice voice) {
 
 // Adds a picture token with the pictogram to the list; cancels the read when the pool is full.
 void TextTokenizer::onReadPictTag(Pictogram pictogram) {
-    ValueToken *token = NULL;
+    PictTagToken *token = NULL;
 
-    if (allocValueToken(this, Knife_Message_PictTagToken_vtable, &token)) {
-        token->value = pictogram;
+    if (allocToken(this, &token)) {
+        token->pictogram = pictogram;
         return;
     }
     Knife_Message_TextReader_cancel(textReader);
@@ -432,10 +346,10 @@ void TextTokenizer::onReadValueTag(s32 value) {
 
 // Adds a button token with the button to the list; cancels the read when the pool is full.
 void TextTokenizer::onReadButtonTag(Button button) {
-    ValueToken *token = NULL;
+    ButtonTagToken *token = NULL;
 
-    if (allocValueToken(this, Knife_Message_ButtonTagToken_vtable, &token)) {
-        token->value = button;
+    if (allocToken(this, &token)) {
+        token->button = button;
         return;
     }
     Knife_Message_TextReader_cancel(textReader);
@@ -444,9 +358,9 @@ void TextTokenizer::onReadButtonTag(Button button) {
 
 // Adds a blank token with the width to the list; cancels the read when the pool is full.
 void TextTokenizer::onReadBlankTag(s32 value) {
-    ValueToken *token = NULL;
+    BlankTagToken *token = NULL;
 
-    if (allocValueToken(this, Knife_Message_BlankTagToken_vtable, &token)) {
+    if (allocToken(this, &token)) {
         token->value = value;
         return;
     }
@@ -481,26 +395,9 @@ void TextTokenizer::onReadSPSwitchTag(s32 value, const Text *first, const Text *
 
 // Adds a centring tag token to the list; cancels the read when the pool is full.
 void TextTokenizer::onReadCenterTag(void) {
-    BOOL ok;
-    u32 freeBytes;
-    u8 *token;
-    u8 *top;
+    CenterTagToken *token;
 
-    freeBytes = poolSize - poolUsed;
-    top = (u8 *)poolBase + freeBytes;
-    if (freeBytes - tokenCount * 4 < 8) {
-        ok = 0;
-    } else {
-        poolUsed += 4;
-        token = top - 4;
-        if (token != NULL) {
-            *(void **)token = Knife_Message_CenterTagToken_vtable;
-        }
-        ok = 1;
-        tokens[tokenCount] = (Token *)token;
-        tokenCount += 1;
-    }
-    if (ok != 0) {
+    if (allocToken(this, &token)) {
         return;
     }
     Knife_Message_TextReader_cancel(textReader);
@@ -509,26 +406,9 @@ void TextTokenizer::onReadCenterTag(void) {
 
 // Adds a right alignment tag token to the list; cancels the read when the pool is full.
 void TextTokenizer::onReadRightTag(void) {
-    BOOL ok;
-    u32 freeBytes;
-    u8 *token;
-    u8 *top;
+    RightTagToken *token;
 
-    freeBytes = poolSize - poolUsed;
-    top = (u8 *)poolBase + freeBytes;
-    if (freeBytes - tokenCount * 4 < 8) {
-        ok = 0;
-    } else {
-        poolUsed += 4;
-        token = top - 4;
-        if (token != NULL) {
-            *(void **)token = Knife_Message_RightTagToken_vtable;
-        }
-        ok = 1;
-        tokens[tokenCount] = (Token *)token;
-        tokenCount += 1;
-    }
-    if (ok != 0) {
+    if (allocToken(this, &token)) {
         return;
     }
     Knife_Message_TextReader_cancel(textReader);
@@ -537,10 +417,10 @@ void TextTokenizer::onReadRightTag(void) {
 
 // Adds a size token with the size to the list; cancels the read when the pool is full.
 void TextTokenizer::onReadSizeTag(s32 value) {
-    ValueToken *token = NULL;
+    SizeTagToken *token = NULL;
 
-    if (allocValueToken(this, Knife_Message_SizeTagToken_vtable, &token)) {
-        token->value = value;
+    if (allocToken(this, &token)) {
+        token->size = value;
         return;
     }
     Knife_Message_TextReader_cancel(textReader);
@@ -549,41 +429,14 @@ void TextTokenizer::onReadSizeTag(s32 value) {
 
 // Adds a colour token with the colour to the list; cancels the read when the pool is full.
 void TextTokenizer::onReadColorTag(ColorType color) {
-    ValueToken *token = NULL;
+    ColorTagToken *token = NULL;
 
-    if (allocValueToken(this, Knife_Message_ColorTagToken_vtable, &token)) {
-        token->value = color;
+    if (allocToken(this, &token)) {
+        token->color = color;
         return;
     }
     Knife_Message_TextReader_cancel(textReader);
     overflow = 1;
-}
-
-// Knife::Message::TextTokenizer::onReadRubyBeginTag: the ruby begin token (vtable word and a Text, 16 bytes) is allocated
-// from the token pool (20 free bytes needed with its list entry) and receives a copy of the ruby text. When the pool has
-// no room, or the copy fails, the reader is cancelled and the overflow flag is set.
-
-static inline BOOL allocRubyToken(TextTokenizer *self, RubyBeginTagToken **out) {
-    u32 freeBytes = self->poolSize - self->poolUsed;
-    u8 *top = (u8 *)self->poolBase + freeBytes;
-    RubyBeginTagToken *token;
-
-    if (freeBytes - self->tokenCount * 4 < 0x14) {
-        return 0;
-    }
-    self->poolUsed += sizeof(RubyBeginTagToken);
-    token = (RubyBeginTagToken *)(top - sizeof(RubyBeginTagToken));
-    if (token != NULL) {
-        token->vtbl = Knife_Message_RubyBeginTagToken_vtable;
-        token->text.clear();
-        token->text.ces = NULL;
-        token->text.data = NULL;
-        token->text.size = 0;
-    }
-    *out = token;
-    self->tokens[self->tokenCount] = (Token *)token;
-    self->tokenCount += 1;
-    return 1;
 }
 
 // Adds a ruby begin token with a copy of the ruby text to the list; cancels the read when the pool is full or the copy
@@ -594,7 +447,7 @@ void TextTokenizer::onReadRubyBeginTag(const Text *text) {
 
     copy.clear();
     token = NULL;
-    if (!allocRubyToken(this, &token)) {
+    if (!allocToken(this, &token)) {
         Knife_Message_TextReader_cancel(textReader);
         overflow = 1;
         return;
@@ -609,26 +462,9 @@ void TextTokenizer::onReadRubyBeginTag(const Text *text) {
 
 // Adds a ruby end token to the list; cancels the read when the pool is full.
 void TextTokenizer::onReadRubyEndTag(void) {
-    BOOL ok;
-    u32 freeBytes;
-    u8 *token;
-    u8 *top;
+    RubyEndTagToken *token;
 
-    freeBytes = poolSize - poolUsed;
-    top = (u8 *)poolBase + freeBytes;
-    if (freeBytes - tokenCount * 4 < 8) {
-        ok = 0;
-    } else {
-        poolUsed += 4;
-        token = top - 4;
-        if (token != NULL) {
-            *(void **)token = Knife_Message_RubyEndTagToken_vtable;
-        }
-        ok = 1;
-        tokens[tokenCount] = (Token *)token;
-        tokenCount += 1;
-    }
-    if (ok != 0) {
+    if (allocToken(this, &token)) {
         return;
     }
     Knife_Message_TextReader_cancel(textReader);
@@ -685,7 +521,7 @@ void TextTokenizer::cleanupTokens(void) {
         return;
     }
     for (i = 0; i < tokenCount; i++) {
-        tokens[i]->dtorSlot();
+        tokens[i]->~Token();
     }
     memset(poolBase, 0, poolSize);
     poolUsed = 0;

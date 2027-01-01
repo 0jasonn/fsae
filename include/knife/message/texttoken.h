@@ -2,215 +2,314 @@
 #define KNIFE_MESSAGE_TEXTTOKEN_H
 
 #include "types.h"
+#include "engine/functions.h"
 #include "knife/message/text_tokenizer.h"
 
-// Tag tokens of the message text (Knife::Message::*TagToken and PlainTextToken), 0x0208f434 to 0x0208f9c8.
-// Each token is its vtable pointer followed by the tag value. The vtables (Knife_Message_TerminateToken_vtable, Knife_Message_PlainTextToken_vtable, ...)
-// give the slots: 0 dtorSlot, 1 the deleting dtor, 2 getLength, 3 isEOL, 4 getText, 5 analyze.
-// The ruby tokens and TerminateToken are declared in knife/message/text_tokenizer.h.
+// The tokens of the message text (Knife::Message::...Token), which TextTokenizer builds in its pool: one class per tag,
+// with the value of the tag behind the vtable pointer. analyze passes the value to the handler of the analyzer and
+// returns 1; the default members say that a tag holds no text, does not end a line and has no characters.
 //
-// ITokenAnalyzer (text_tokenizer.h) declares its slots without the arguments the tag handlers pass, so the
-// analyze functions call the analyzer through TokenAnalyzerSlots: the same slot order, with the arguments.
+// Everything is inline, so the functions stand behind the code of texttokenizer.cpp, the one file that builds tokens.
 
 namespace Knife {
 namespace Message {
 
-class TokenAnalyzerSlots {
+// Select tag
+class SelectTagToken : public Token {
 public:
-    virtual void onReadPlainText(const Text *text); // slot 0
-    virtual void onReadNewLine(void); // slot 1
-    virtual void onReadWaitTag(s32 value); // slot 2
-    virtual void onReadAutoTag(s32 value); // slot 3
-    virtual void onReadSyncTag(void); // slot 4
-    virtual void onReadNextTag(u32 value); // slot 5
-    virtual void onReadSelectTag(void); // slot 6
-    virtual void onReadTextSETag(Voice voice); // slot 7
-    virtual void onReadPictTag(Pictogram pictogram); // slot 8
-    virtual void onReadButtonTag(Button button); // slot 9
-    virtual void onReadBlankTag(s32 value); // slot 10
-    virtual void onReadCenterTag(void); // slot 11
-    virtual void onReadRightTag(void); // slot 12
-    virtual void onReadSizeTag(s32 value); // slot 13
-    virtual void onReadColorTag(ColorType color); // slot 14
-    virtual void onReadRubyBeginTag(const Text *text); // slot 15
-    virtual void onReadRubyEndTag(void); // slot 16
-    virtual void onReadTerminate(void); // slot 17
+    virtual ~SelectTagToken() {}
+    virtual s32 getLength(void) const { return 0; }
+    virtual BOOL isEOL(void) const { return FALSE; }
+    virtual BOOL getText(Text *out) const { return FALSE; }
+    virtual s32 analyze(ITokenAnalyzer *analyzer, int index) const {
+        analyzer->onReadSelectTag();
+        return 1;
+    }
 };
 
-// PlainTextToken: a run of characters (the text at 0x04, the character count at 0x10)
-class PlainTextToken {
+// End of the text. It ends the last line.
+class TerminateToken : public Token {
 public:
-    s32 getLength(void) const;
-    BOOL isEOL(void) const;
-    BOOL getText(Text *out) const;
-    s32 analyze(ITokenAnalyzer *analyzer, int index) const;
-
-    const void *vtbl; // 0x00
-    Text text;        // 0x04: the run (scheme, data, size in bytes)
-    s32 count;        // 0x10: number of characters in the run
+    virtual ~TerminateToken() {}
+    virtual s32 getLength(void) const { return 0; }
+    virtual BOOL isEOL(void) const { return TRUE; }
+    virtual BOOL getText(Text *out) const { return FALSE; }
+    virtual s32 analyze(ITokenAnalyzer *analyzer, int index) const {
+        analyzer->onReadTerminate();
+        return 1;
+    }
 };
 
-// ColorTagToken: the analyze function passes its color to the analyzer
-class ColorTagToken {
+// A run of characters
+class PlainTextToken : public Token {
 public:
-    s32 getLength(void) const;
-    BOOL isEOL(void) const;
-    BOOL getText(Text *out) const;
-    s32 analyze(ITokenAnalyzer *analyzer, int index) const;
+    PlainTextToken() {
+        text.clear();
+        text.ces = NULL;
+        text.data = NULL;
+        text.size = 0;
+        count = 0;
+    }
+    virtual ~PlainTextToken() {}
+    virtual BOOL isEOL(void) const { return FALSE; }
+    virtual s32 getLength(void) const { return count; }
+    // Copies the run out.
+    virtual BOOL getText(Text *out) const {
+        out->ces = text.ces;
+        out->data = text.data;
+        out->size = text.size;
+        return TRUE;
+    }
+    // Passes the run from character index on to the analyzer. An index outside the run gives 0.
+    virtual s32 analyze(ITokenAnalyzer *analyzer, int index) const {
+        Text run;
+        s32 i;
 
-    const void *vtbl; // 0x00: the token's vtable
-    ColorType color; // 0x04
+        run.ces = text.ces;
+        run.data = text.data;
+        run.size = text.size;
+        if (index < 0 || index >= count) {
+            return 0;
+        }
+        for (i = 0; i < index; i++) {
+            run.readFirstCharacterAndStep(NULL);
+        }
+        analyzer->onReadPlainText(&run);
+        return 1;
+    }
+
+    Text text; // 0x04: the run (scheme, data, size in bytes)
+    s32 count; // 0x10: number of characters in the run
 };
 
-// SizeTagToken: the analyze function passes its size to the analyzer
-class SizeTagToken {
+// Wait tag: the number of frames to wait
+class WaitTagToken : public Token {
 public:
-    s32 getLength(void) const;
-    BOOL isEOL(void) const;
-    BOOL getText(Text *out) const;
-    s32 analyze(ITokenAnalyzer *analyzer, int index) const;
+    WaitTagToken() : value(0) {}
+    virtual ~WaitTagToken() {}
+    virtual s32 getLength(void) const { return 0; }
+    virtual BOOL isEOL(void) const { return FALSE; }
+    virtual BOOL getText(Text *out) const { return FALSE; }
+    virtual s32 analyze(ITokenAnalyzer *analyzer, int index) const {
+        analyzer->onReadWaitTag(value);
+        return 1;
+    }
 
-    const void *vtbl; // 0x00: the token's vtable
-    s32 size; // 0x04
-};
-
-// RightTagToken: the analyze function passes no value
-class RightTagToken {
-public:
-    s32 getLength(void) const;
-    BOOL isEOL(void) const;
-    BOOL getText(Text *out) const;
-    s32 analyze(ITokenAnalyzer *analyzer, int index) const;
-
-    const void *vtbl; // 0x00: the token's vtable
-};
-
-// CenterTagToken: the analyze function passes no value
-class CenterTagToken {
-public:
-    s32 getLength(void) const;
-    BOOL isEOL(void) const;
-    BOOL getText(Text *out) const;
-    s32 analyze(ITokenAnalyzer *analyzer, int index) const;
-
-    const void *vtbl; // 0x00: the token's vtable
-};
-
-// BlankTagToken: the analyze function passes its value to the analyzer
-class BlankTagToken {
-public:
-    s32 getLength(void) const;
-    BOOL isEOL(void) const;
-    BOOL getText(Text *out) const;
-    s32 analyze(ITokenAnalyzer *analyzer, int index) const;
-
-    const void *vtbl; // 0x00: the token's vtable
     s32 value; // 0x04
 };
 
-// ButtonTagToken: the analyze function passes its button to the analyzer
-class ButtonTagToken {
+// Auto advance tag
+class AutoTagToken : public Token {
 public:
-    s32 getLength(void) const;
-    BOOL isEOL(void) const;
-    BOOL getText(Text *out) const;
-    s32 analyze(ITokenAnalyzer *analyzer, int index) const;
+    AutoTagToken() : value(0) {}
+    virtual ~AutoTagToken() {}
+    virtual s32 getLength(void) const { return 0; }
+    virtual BOOL isEOL(void) const { return FALSE; }
+    virtual BOOL getText(Text *out) const { return FALSE; }
+    virtual s32 analyze(ITokenAnalyzer *analyzer, int index) const {
+        analyzer->onReadAutoTag(value);
+        return 1;
+    }
 
-    const void *vtbl; // 0x00: the token's vtable
-    Button button; // 0x04
+    s32 value; // 0x04
 };
 
-// PictTagToken: the analyze function passes its pictogram to the analyzer
-class PictTagToken {
+// Sync tag
+class SyncTagToken : public Token {
 public:
-    s32 getLength(void) const;
-    BOOL isEOL(void) const;
-    BOOL getText(Text *out) const;
-    s32 analyze(ITokenAnalyzer *analyzer, int index) const;
-
-    const void *vtbl; // 0x00: the token's vtable
-    Pictogram pictogram; // 0x04
+    virtual ~SyncTagToken() {}
+    virtual s32 getLength(void) const { return 0; }
+    virtual BOOL isEOL(void) const { return FALSE; }
+    virtual BOOL getText(Text *out) const { return FALSE; }
+    virtual s32 analyze(ITokenAnalyzer *analyzer, int index) const {
+        analyzer->onReadSyncTag();
+        return 1;
+    }
 };
 
-// TextSETagToken: the analyze function passes its voice to the analyzer
-class TextSETagToken {
+// Next page tag
+class NextTagToken : public Token {
 public:
-    s32 getLength(void) const;
-    BOOL isEOL(void) const;
-    BOOL getText(Text *out) const;
-    s32 analyze(ITokenAnalyzer *analyzer, int index) const;
+    NextTagToken() : value(0) {}
+    virtual ~NextTagToken() {}
+    virtual s32 getLength(void) const { return 0; }
+    virtual BOOL isEOL(void) const { return FALSE; }
+    virtual BOOL getText(Text *out) const { return FALSE; }
+    virtual s32 analyze(ITokenAnalyzer *analyzer, int index) const {
+        analyzer->onReadNextTag(value);
+        return 1;
+    }
 
-    const void *vtbl; // 0x00: the token's vtable
-    Voice voice; // 0x04
-};
-
-// SelectTagToken: the analyze function passes no value
-class SelectTagToken {
-public:
-    s32 getLength(void) const;
-    BOOL isEOL(void) const;
-    BOOL getText(Text *out) const;
-    s32 analyze(ITokenAnalyzer *analyzer, int index) const;
-
-    const void *vtbl; // 0x00: the token's vtable
-};
-
-// NextTagToken: the analyze function passes its value to the analyzer
-class NextTagToken {
-public:
-    s32 getLength(void) const;
-    BOOL isEOL(void) const;
-    BOOL getText(Text *out) const;
-    s32 analyze(ITokenAnalyzer *analyzer, int index) const;
-
-    const void *vtbl; // 0x00: the token's vtable
     u32 value; // 0x04
 };
 
-// SyncTagToken: the analyze function passes no value
-class SyncTagToken {
+// New line
+class NewLineToken : public Token {
 public:
-    s32 getLength(void) const;
-    BOOL isEOL(void) const;
-    BOOL getText(Text *out) const;
-    s32 analyze(ITokenAnalyzer *analyzer, int index) const;
-
-    const void *vtbl; // 0x00: the token's vtable
+    virtual ~NewLineToken() {}
+    virtual s32 getLength(void) const { return 0; }
+    virtual BOOL isEOL(void) const { return TRUE; }
+    virtual BOOL getText(Text *out) const { return FALSE; }
+    virtual s32 analyze(ITokenAnalyzer *analyzer, int index) const {
+        analyzer->onReadNewLine();
+        return 1;
+    }
 };
 
-// AutoTagToken: the analyze function passes its value to the analyzer
-class AutoTagToken {
+// Sound tag
+class TextSETagToken : public Token {
 public:
-    s32 getLength(void) const;
-    BOOL isEOL(void) const;
-    BOOL getText(Text *out) const;
-    s32 analyze(ITokenAnalyzer *analyzer, int index) const;
+    TextSETagToken() : voice((Voice)0) {}
+    virtual ~TextSETagToken() {}
+    virtual s32 getLength(void) const { return 0; }
+    virtual BOOL isEOL(void) const { return FALSE; }
+    virtual BOOL getText(Text *out) const { return FALSE; }
+    virtual s32 analyze(ITokenAnalyzer *analyzer, int index) const {
+        analyzer->onReadTextSETag(voice);
+        return 1;
+    }
 
-    const void *vtbl; // 0x00: the token's vtable
+    Voice voice; // 0x04
+};
+
+// Picture tag. It counts as one character.
+class PictTagToken : public Token {
+public:
+    PictTagToken() : pictogram((Pictogram)0) {}
+    virtual ~PictTagToken() {}
+    virtual s32 getLength(void) const { return 1; }
+    virtual BOOL isEOL(void) const { return FALSE; }
+    virtual BOOL getText(Text *out) const { return FALSE; }
+    virtual s32 analyze(ITokenAnalyzer *analyzer, int index) const {
+        analyzer->onReadPictTag(pictogram);
+        return 1;
+    }
+
+    Pictogram pictogram; // 0x04
+};
+
+// Button tag. It counts as one character.
+class ButtonTagToken : public Token {
+public:
+    ButtonTagToken() : button((Button)0) {}
+    virtual ~ButtonTagToken() {}
+    virtual s32 getLength(void) const { return 1; }
+    virtual BOOL isEOL(void) const { return FALSE; }
+    virtual BOOL getText(Text *out) const { return FALSE; }
+    virtual s32 analyze(ITokenAnalyzer *analyzer, int index) const {
+        analyzer->onReadButtonTag(button);
+        return 1;
+    }
+
+    Button button; // 0x04
+};
+
+// Blank tag: the width of the gap
+class BlankTagToken : public Token {
+public:
+    BlankTagToken() : value(0) {}
+    virtual ~BlankTagToken() {}
+    virtual s32 getLength(void) const { return 0; }
+    virtual BOOL isEOL(void) const { return FALSE; }
+    virtual BOOL getText(Text *out) const { return FALSE; }
+    virtual s32 analyze(ITokenAnalyzer *analyzer, int index) const {
+        analyzer->onReadBlankTag(value);
+        return 1;
+    }
+
     s32 value; // 0x04
 };
 
-// WaitTagToken: the analyze function passes its value to the analyzer
-class WaitTagToken {
+// Centring tag
+class CenterTagToken : public Token {
 public:
-    s32 getLength(void) const;
-    BOOL isEOL(void) const;
-    BOOL getText(Text *out) const;
-    s32 analyze(ITokenAnalyzer *analyzer, int index) const;
-
-    const void *vtbl; // 0x00: the token's vtable
-    s32 value; // 0x04
+    virtual ~CenterTagToken() {}
+    virtual s32 getLength(void) const { return 0; }
+    virtual BOOL isEOL(void) const { return FALSE; }
+    virtual BOOL getText(Text *out) const { return FALSE; }
+    virtual s32 analyze(ITokenAnalyzer *analyzer, int index) const {
+        analyzer->onReadCenterTag();
+        return 1;
+    }
 };
 
-// NewLineToken: the analyze function passes no value
-class NewLineToken {
+// Right alignment tag
+class RightTagToken : public Token {
 public:
-    s32 getLength(void) const;
-    BOOL isEOL(void) const;
-    BOOL getText(Text *out) const;
-    s32 analyze(ITokenAnalyzer *analyzer, int index) const;
+    virtual ~RightTagToken() {}
+    virtual s32 getLength(void) const { return 0; }
+    virtual BOOL isEOL(void) const { return FALSE; }
+    virtual BOOL getText(Text *out) const { return FALSE; }
+    virtual s32 analyze(ITokenAnalyzer *analyzer, int index) const {
+        analyzer->onReadRightTag();
+        return 1;
+    }
+};
 
-    const void *vtbl; // 0x00: the token's vtable
+// Size tag
+class SizeTagToken : public Token {
+public:
+    SizeTagToken() : size(0) {}
+    virtual ~SizeTagToken() {}
+    virtual s32 getLength(void) const { return 0; }
+    virtual BOOL isEOL(void) const { return FALSE; }
+    virtual BOOL getText(Text *out) const { return FALSE; }
+    virtual s32 analyze(ITokenAnalyzer *analyzer, int index) const {
+        analyzer->onReadSizeTag(size);
+        return 1;
+    }
+
+    s32 size; // 0x04
+};
+
+// Colour tag
+class ColorTagToken : public Token {
+public:
+    ColorTagToken() : color((ColorType)0) {}
+    virtual ~ColorTagToken() {}
+    virtual s32 getLength(void) const { return 0; }
+    virtual BOOL isEOL(void) const { return FALSE; }
+    virtual BOOL getText(Text *out) const { return FALSE; }
+    virtual s32 analyze(ITokenAnalyzer *analyzer, int index) const {
+        analyzer->onReadColorTag(color);
+        return 1;
+    }
+
+    ColorType color; // 0x04
+};
+
+// Ruby begin tag: holds a copy of the ruby text
+class RubyBeginTagToken : public Token {
+public:
+    RubyBeginTagToken() {
+        text.clear();
+        text.ces = NULL;
+        text.data = NULL;
+        text.size = 0;
+    }
+    virtual ~RubyBeginTagToken() {}
+    virtual s32 getLength(void) const { return 0; }
+    virtual BOOL isEOL(void) const { return FALSE; }
+    virtual BOOL getText(Text *out) const { return FALSE; }
+    virtual s32 analyze(ITokenAnalyzer *analyzer, int index) const {
+        analyzer->onReadRubyBeginTag(&text);
+        return 1;
+    }
+
+    Text text; // 0x04
+};
+
+// Ruby end tag
+class RubyEndTagToken : public Token {
+public:
+    virtual ~RubyEndTagToken() {}
+    virtual s32 getLength(void) const { return 0; }
+    virtual BOOL isEOL(void) const { return FALSE; }
+    virtual BOOL getText(Text *out) const { return FALSE; }
+    virtual s32 analyze(ITokenAnalyzer *analyzer, int index) const {
+        analyzer->onReadRubyEndTag();
+        return 1;
+    }
 };
 
 }

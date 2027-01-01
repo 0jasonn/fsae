@@ -33,12 +33,12 @@ KnifeApp *KnifeApp_getInstance(void) {
     if ((knifeApp_instanceInitFlags & 1) == 0) {
         app = (KnifeApp *)knifeApp_instance;
         Knife_Comm_WirelessIcon_WirelessIcon(knifeApp_instanceWirelessIcon);
-        Knife_Message_TextTokenizer_ctor_08e3b4(knifeApp_instanceTextTokenizer);
+        Knife_Message_TextTokenizer_TextTokenizer(knifeApp_instanceTextTokenizer);
         *(void **)((u8 *)app + 0x80) = Knife_Message_TextRender_vtable;
         *(void **)((u8 *)app + 0x108) = Knife_Message_MessageTextRender_vtable;
         *(void **)((u8 *)app + 0x144) = Knife_Message_MessageTextRender_vtable;
-        Knife_Message_TextTokenizer_ctor_08e3b4(&app->telopTokenizer);
-        Knife_Message_TextTokenizer_ctor_08e3b4(&app->screenTokenizer);
+        Knife_Message_TextTokenizer_TextTokenizer(&app->telopTokenizer);
+        Knife_Message_TextTokenizer_TextTokenizer(&app->screenTokenizer);
         Knife_Hud_HudManager_ctor(&app->hud);
         app->messageData = 0;
         __register_global_object(app, (void *)KnifeApp_dtor_KnifeApp, knifeApp_instanceDtorNode);
@@ -51,9 +51,9 @@ KnifeApp *KnifeApp_getInstance(void) {
 extern "C" KnifeApp *KnifeApp_dtor_KnifeApp(KnifeApp *self);
 KnifeApp *KnifeApp_dtor_KnifeApp(KnifeApp *self) {
     Knife_Hud_HudManager_dtor_HudManager_09e004(&self->hud);
-    Knife_Message_TextTokenizer_dtor_TextTokenizer_08e3f8(&self->screenTokenizer);
-    Knife_Message_TextTokenizer_dtor_TextTokenizer_08e3f8(&self->telopTokenizer);
-    Knife_Message_TextTokenizer_dtor_TextTokenizer_08e3f8(&self->messageTokenizer);
+    self->screenTokenizer.TextTokenizer::dtor();
+    self->telopTokenizer.TextTokenizer::dtor();
+    self->messageTokenizer.TextTokenizer::dtor();
     Knife_Comm_WirelessIcon_nop(&self->wirelessIcon);
     return self;
 }
@@ -107,7 +107,7 @@ void KnifeApp_loadAllResource(void *self) {
     cellAttrTable = KnifeApp_getZeldaResource_08ddcc(self, id + 1);
     KnifeApp_loadFont(self);
     {
-        void *buffer = loadFile(&size, (const char *)knifeApp_messageFilePath, 0x20);
+        void *buffer = loadFile(&size, "eu.kmsg", 0x20);
         KnifeApp_TextTokenizer_initWithData(self, buffer, size);
     }
     m4aSoundInit();
@@ -250,7 +250,9 @@ void KnifeApp_MessageRequest(void *self, s32 textId, void *tokenizer, void *anal
     }
 }
 
-extern s32 languageIdTable[];
+// Language of the message texts for each languageIndex
+static const s32 languageIdTable[] = {0, 1, 5, 7, 2, 4, 3, 6, 8, -1};
+
 // Returns the language id for languageIndex (languageIdTable).
 s32 KnifeApp_getCurrentLanguage(void *self) {
     return languageIdTable[languageIndex];

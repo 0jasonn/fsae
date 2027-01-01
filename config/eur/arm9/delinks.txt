@@ -3733,32 +3733,44 @@ src/gba/gba_actor.s:
 src/gba/gba_misc.s:
     complete
     .text       start:0x0208a054 end:0x0208bcd4
-    .data       start:0x0211a33c end:0x0211aad8
+    .data       start:0x0211a33c end:0x0211aad0
 
 src/knife/sound/knifesound_archive.cpp:
     complete
-    .text       start:0x0208bcd4 end:0x0208beac
+    .text       start:0x0208bcd4 end:0x0208bdec
+    .data       start:0x0211aad0 end:0x0211aae0
+
+src/knife/sound/datamanager.cpp:
+    complete
+    .text       start:0x0208bdec end:0x0208beac
+    .data       start:0x0211ab2c end:0x0211ab5c
 
 src/knife/sound/knifesound_handle.cpp:
     complete
     .text       start:0x0208beac end:0x0208c188
+    .data       start:0x0211ab5c end:0x0211ab80
 
 src/knife/sound/knife_sound.cpp:
     complete
     .text       start:0x0208c188 end:0x0208c6b4
+    .data       start:0x0211ab80 end:0x0211abb4
 
 src/knife/app/knife_file.cpp:
     complete
     .text       start:0x0208c6b4 end:0x0208cda4
+    .data       start:0x0211abb4 end:0x0211abd4
 
 src/engine/sound/m4a.cpp:
     complete
     .text       start:0x0208cda4 end:0x0208da4c
+    .data       start:0x0211abd4 end:0x0211abfc
     .bss        start:0x02176238 end:0x02176258
 
 src/knife/app/knife_app.cpp:
     complete
     .text       start:0x0208da4c end:0x0208dfc8
+    .rodata     start:0x020dd9ac end:0x020dd9d4
+    .data       start:0x0211ad1c end:0x0211ad24
 
 src/engine/gzfile.cpp:
     complete
@@ -3770,23 +3782,13 @@ src/engine/gz_memory.cpp:
 
 src/knife/message/kmsgfilereader.cpp:
     complete
-    .text       start:0x0208e1a4 end:0x0208e33c
-
-src/knife/message/kmsg_find_header.cpp:
-    complete
-    .text       start:0x0208e33c end:0x0208e3a0
+    .text       start:0x0208e1a4 end:0x0208e3b4
+    .data       start:0x0211ad24 end:0x0211ad34
 
 src/knife/message/texttokenizer.cpp:
     complete
-    .text       start:0x0208e3a0 end:0x0208f394
-
-src/knife/message/ruby_tag_tokens.cpp:
-    complete
-    .text       start:0x0208f394 end:0x0208f434
-
-src/knife/message/texttoken.cpp:
-    complete
-    .text       start:0x0208f434 end:0x0208f9c8
+    .text       start:0x0208e3b4 end:0x0208f9c8
+    .data       start:0x0211ad34 end:0x0211afe0
 
 src/knife/message/text.cpp:
     complete
@@ -3794,24 +3796,14 @@ src/knife/message/text.cpp:
 
 src/knife/message/ces.cpp:
     complete
-    .text       start:0x0208fb94 end:0x0208fc84
-
-src/knife/message/fullwidth.cpp:
-    complete
-    .text       start:0x0208fc84 end:0x0208fd50
-
-src/knife/message/message_localize.cpp:
-    complete
-    .text       start:0x0208fd50 end:0x0208ffbc
-
-src/knife/message/ces_encodings.cpp:
-    complete
-    .text       start:0x0208ffbc end:0x020904b0
-    .data       start:0x0211afe0 end:0x0211b050
+    .text       start:0x0208fb94 end:0x020904b0
+    .rodata     start:0x020dd9d4 end:0x020dda98
+    .data       start:0x0211afe0 end:0x0211b078
 
 src/knife/sound/wavehandle.cpp:
     complete
     .text       start:0x020904b0 end:0x02090708
+    .data       start:0x0211b078 end:0x0211b09c
 
 src/knife/comm/comm_parentinfo.cpp:
     complete
@@ -3820,6 +3812,7 @@ src/knife/comm/comm_parentinfo.cpp:
 src/knife/comm/wirelessmanager.cpp:
     complete
     .text       start:0x020909c8 end:0x02093b5c
+    .data       start:0x0211b09c end:0x0211b298
 
 src/knife/comm/singleplay_instance.cpp:
     complete

@@ -1,7 +1,7 @@
 #ifndef KNIFE_MESSAGE_CES_ENCODINGS_H
 #define KNIFE_MESSAGE_CES_ENCODINGS_H
 
-// The character encoding schemes (Knife::Message::CES_...), ces_encodings.cpp. The generic getLength
+// The character encoding schemes (Knife::Message::CES_...), ces.cpp. The generic getLength
 // (ICharacterEncodingScheme) counts the characters through readFirstCharacter.
 
 #include "types.h"
@@ -10,14 +10,15 @@
 namespace Knife {
 namespace Message {
 
-// Single-byte schemes: ASCII (up to 0x7f) and ISO-8859-1 (characters up to 0xff). Both read one byte per character.
-class CES_ASCII : public ICharacterEncodingScheme {
+// Four-byte little-endian scheme (one character per 32-bit word)
+class CES_UTF32LE : public ICharacterEncodingScheme {
 public:
     virtual u32 readFirstCharacter(const void *data, u32 size, u32 *out) const;
     virtual u32 convert(void *out, u32 outSize, s32 character) const;
     virtual u32 getCharCount(const void *data, u32 size) const;
 };
 
+// Single-byte schemes: ASCII (up to 0x7f) and ISO-8859-1 (characters up to 0xff). Both read one byte per character.
 class CES_ISO8859_1 : public ICharacterEncodingScheme {
 public:
     virtual u32 readFirstCharacter(const void *data, u32 size, u32 *out) const;
@@ -25,8 +26,7 @@ public:
     virtual u32 getCharCount(const void *data, u32 size) const;
 };
 
-// Four-byte little-endian scheme (one character per 32-bit word)
-class CES_UTF32LE : public ICharacterEncodingScheme {
+class CES_ASCII : public ICharacterEncodingScheme {
 public:
     virtual u32 readFirstCharacter(const void *data, u32 size, u32 *out) const;
     virtual u32 convert(void *out, u32 outSize, s32 character) const;
@@ -48,6 +48,13 @@ public:
 };
 
 }
+}
+
+// The scheme objects
+extern "C" {
+extern Knife::Message::CES_UTF8 cesObjectUtf8;
+extern Knife::Message::CES_UTF16LE cesObjectUtf16Le; // the scheme of texts made from u16 strings
+extern Knife::Message::CES_UTF32LE cesObjectUtf32Le;
 }
 
 #endif

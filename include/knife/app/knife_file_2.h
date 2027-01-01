@@ -15,10 +15,13 @@ namespace File {
 
 class Entity;
 
-// Knife::File::List: the vtable and the links of the circular list of Entities (Entity derives from it)
+// Knife::File::List: the links of the circular list of Entities (Entity derives from it). The destructors of both
+// classes are named slots (dtor, and deletingDtor, which also frees the object) and the constructor of Entity is a
+// plain function: real ones would make the compiler emit further copies that the ROM does not have.
 class List {
 public:
-    virtual void virtualDtor(void); // vtable slot 0; the body is not written here
+    virtual void *dtor(void);         // takes the node out of its list
+    virtual void *deletingDtor(void);
     List *next;                     // 0x04
     List *prev;                     // 0x08
 };
@@ -26,6 +29,8 @@ public:
 // Knife::File::Entity (0xa0 bytes): a list node that reads one file from the archive
 class Entity : public List {
 public:
+    virtual void *dtor(void);
+    virtual void *deletingDtor(void);
     BOOL read(void);
 
     FSFile fsFile;      // 0x0c: FS file handle
@@ -54,8 +59,8 @@ public:
     OsThread thread;    // 0x40
 };
 
-// One record of the file table, 0x30 bytes each: how the wave of the file is played (m4aSongNumLoadAndStart), valid flag at 0x14,
-// file name at 0x15
+// One record of the file table, 0x30 bytes each: how the wave of the file is played (m4aSongNumLoadAndStart), valid
+// flag at 0x14, file name at 0x15
 class FileRecord {
 public:
     s32 loopStart;      // 0x00
@@ -86,8 +91,8 @@ public:
     FileRecord *records;
 };
 
-// knifeFileSlotInfos: one 8-byte entry per wave slot. waveData is the registered wave data (NULL when free). The word at
-// 0x04 has the registered flag in bits 0-7 and the lock flag in bits 8-15 (both signed bytes).
+// knifeFileSlotInfos: one 8-byte entry per wave slot. waveData is the registered wave data (NULL when free). The word
+// at 0x04 has the registered flag in bits 0-7 and the lock flag in bits 8-15 (both signed bytes).
 class SlotInfo {
 public:
     void *waveData;     // 0x00
@@ -100,20 +105,20 @@ public:
 }
 
 extern "C" {
-void Knife_File_List_dtor_List_08c868(Knife::File::List *self);
 // TwlSDK and engine functions the Knife file loader calls
 // OS_CreateThread, OS_WakeupThreadDirect, OS_ExitThread, OS_YieldThread: sdk/os/os_thread.h.
 void Stub_EmptyC(void);
 Knife::File::Entity *Knife_File_Entity_ctor(Knife::File::Entity *self, const char *name);
-Knife::File::Entity *Knife_File_Entity_dtor_Entity_08c720(Knife::File::Entity *self);
-void Knife_File_Entity_dtor_Entity_08c6f4(Knife::File::Entity *self);
 void Knife_File_Entity_fwd_08c75c(Knife::File::Entity *self, const char *name);
 u32 Knife_File_Entity_getField58(Knife::File::Entity *self);
 void Knife_File_Entity_sync(Knife::File::Entity *self);
-extern char Knife_File_Entity_vtable[]; // Knife::File::Entity vtable
+// The vtables: the first slot is entry 2.
+extern void *_ZTVN5Knife4File6EntityE[];
+extern void *_ZTVN5Knife4File4ListE[];
+// The destructor of List as a function, for the queue (a static object)
+void *_ZN5Knife4File4List4dtorEv(void *self);
 u32 Knife_File_Entity_getField54(Knife::File::Entity *self);
 u8 Knife_File_Entity_isReadDone(Knife::File::Entity *self);
-extern char Knife_File_List_vtable[]; // vtable the List dtors leave behind
 extern Knife::File::System knifeFileSystem;
 extern Knife::File::FileTable m4aSoundWork;
 extern Knife::File::Entity *knifeFileSlotEntities[16];

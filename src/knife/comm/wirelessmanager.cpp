@@ -5,16 +5,15 @@
 #include "engine/functions.h"
 #include "global.h"
 #include "types.h"
+#include "knife/comm/interrupt_section.h"
 #include "knife/comm/comm_parentinfo.h"
 #include "knife/comm/wireless_manager.h"
 #include "sdk/wm/wm_system.h"
 #include "engine/chain.h"
 #include "knife/comm/wirelessmgr.h"
 #include "knife/comm/wirelessmanager.h"
-#include "knife/comm/interrupt_section.h"
 #include "knife/comm/wireless_manager_methods.h"
 #include "sdk/wm/wm_enable.h"
-#include "knife/comm/wireless_scan.h"
 #include "engine/clz.h"
 #include "knife/comm/wm_work.h"
 #include "knife/comm/knife_comm_icon.h"
@@ -28,16 +27,10 @@
 #include "sdk/wm/wm_standard.h"
 #include "sdk/card/card.h"
 #include "knife/comm/wirelessmanager_connected_api.h"
-#include "knife/comm/wm_irq.h"
-#include "knife/comm/stub_noop_a_api.h"
-#include "knife/comm/stub_noop_b_api.h"
 #include "knife/comm/wm_mp_api.h"
 #include "knife/comm/wm_callbacks_api.h"
-#include "knife/comm/wireless_names.h"
 #include "knife/comm/wm_child_api.h"
 #include "sdk/wm/wm_start_parent.h"
-#include "knife/comm/comm_interrupt_api.h"
-#include "knife/comm/comm_dtors_api.h"
 
 // WirelessManager singleton (0x020909c8) and its initializer with the allocator (0x02090a1c, 0x26c bytes). The object
 // lives in bss at wirelessManagerInstance, its guard word is at data_021770bc + 4 (bit 0 set once constructed), and its
@@ -60,7 +53,7 @@ public:
 void *Knife_Comm_WirelessManager_getInstance(void) {
     if ((data_021770bc[1] & 1) == 0) {
         Knife_Comm_WirelessManager_WirelessManager(wirelessManagerInstance);
-        __register_global_object(wirelessManagerInstance, (void *)Knife_Comm_WirelessManager_dtor_WirelessManager_0923b4, wirelessManagerDtorNode);
+        __register_global_object(wirelessManagerInstance, (void *)_ZN5Knife4Comm15WirelessManager4dtorEv, wirelessManagerDtorNode);
         data_021770bc[1] = data_021770bc[1] | 1;
     }
     return wirelessManagerInstance;
@@ -143,7 +136,7 @@ BOOL Knife_Comm_WirelessManager_init(void *self, void *allocatorPtr, u32 dmaNo) 
 // Once per frame, with interrupts off: resets the manager when stateStep is -999 (goes to state 15 on -1000), runs the
 // update function of state and, from state 2 up, counts down the parent entries' time to live.
 void Knife_Comm_WirelessManager_update(void *self) {
-    WmInterruptSection section;
+    Knife::Comm::InterruptDisabledSection section;
     WirelessManagerWork *wm;
     s32 i;
 
@@ -205,12 +198,12 @@ s32 Knife_Comm_WirelessManager_isCallPending(void *manager) {
 }
 
 // Knife::Comm::WirelessManager::turnOn / turnOff / reset (0x02090ed8..0x020912a4). Each runs with
-// interrupts disabled (WmInterruptSection), rejects an unexpected state, performs the SDK call through
+// interrupts disabled (InterruptDisabledSection), rejects an unexpected state, performs the SDK call through
 // handleResult, and moves to the next state.
 
 // Starts enabling the wireless hardware from state 0. Returns TRUE when the call was issued.
 BOOL Knife_Comm_WirelessManager_turnOn(void *self, BOOL on) {
-    WmInterruptSection section;
+    Knife::Comm::InterruptDisabledSection section;
     WirelessManagerWork *wm = (WirelessManagerWork *)self;
 
     if (wm->state != 0) {
@@ -222,7 +215,7 @@ BOOL Knife_Comm_WirelessManager_turnOn(void *self, BOOL on) {
     if (OS_IsAvailableWireless() == 0) {
         return FALSE;
     }
-    if (!Knife_Comm_WirelessManager_handleResult(self, WM_Enable(Knife_Comm_WirelessManager_callback_WM_EnableStep), 0, wmEnableName)) {
+    if (!Knife_Comm_WirelessManager_handleResult(self, WM_Enable(Knife_Comm_WirelessManager_callback_WM_EnableStep), 0, "WM_Enable")) {
         return FALSE;
     }
     wm->state = 1;
@@ -235,7 +228,7 @@ BOOL Knife_Comm_WirelessManager_turnOn(void *self, BOOL on) {
 // Starts switching the wireless hardware off: a power off from state 2, else a WM reset first. Returns TRUE when the
 // call was issued.
 BOOL Knife_Comm_WirelessManager_turnOff(void *self) {
-    WmInterruptSection section;
+    Knife::Comm::InterruptDisabledSection section;
     WirelessManagerWork *wm = (WirelessManagerWork *)self;
 
     if (wm->state < 2) {
@@ -245,7 +238,7 @@ BOOL Knife_Comm_WirelessManager_turnOff(void *self) {
         return FALSE;
     }
     if (wm->state == 2) {
-        if (!Knife_Comm_WirelessManager_handleResult(self, WM_PowerOff(Knife_Comm_WirelessManager_callback_WM_PowerOffStep), 0, wmPowerOffName)) {
+        if (!Knife_Comm_WirelessManager_handleResult(self, WM_PowerOff(Knife_Comm_WirelessManager_callback_WM_PowerOffStep), 0, "WM_PowerOff")) {
             return FALSE;
         }
         wm->stateStep = 2;
@@ -253,7 +246,7 @@ BOOL Knife_Comm_WirelessManager_turnOff(void *self) {
         if (wm->state == 8 || wm->state == 0xb) {
             WM_EndDataSharing(&((WirelessManagerWork *)self)->dataSharing);
         }
-        if (!Knife_Comm_WirelessManager_handleResult(self, WM_Reset(Knife_Comm_WirelessManager_callback_WM_Reset), 0, wmPowerResetName)) {
+        if (!Knife_Comm_WirelessManager_handleResult(self, WM_Reset(Knife_Comm_WirelessManager_callback_WM_Reset), 0, "WM_Reset")) {
             return FALSE;
         }
         wm->stateStep = 0;
@@ -266,7 +259,7 @@ BOOL Knife_Comm_WirelessManager_turnOff(void *self) {
 
 // Ends data sharing and resets the wireless library (state 13). Returns TRUE when the call was issued.
 BOOL Knife_Comm_WirelessManager_reset(void *self) {
-    WmInterruptSection section;
+    Knife::Comm::InterruptDisabledSection section;
     WirelessManagerWork *wm = (WirelessManagerWork *)self;
 
     if (wm->state < 2) {
@@ -278,7 +271,7 @@ BOOL Knife_Comm_WirelessManager_reset(void *self) {
     if (wm->state == 8 || wm->state == 0xb) {
         WM_EndDataSharing(&((WirelessManagerWork *)self)->dataSharing);
     }
-    if (!Knife_Comm_WirelessManager_handleResult(self, WM_Reset(Knife_Comm_WirelessManager_callback_WM_Reset), 0, wmDisableResetName)) {
+    if (!Knife_Comm_WirelessManager_handleResult(self, WM_Reset(Knife_Comm_WirelessManager_callback_WM_Reset), 0, "WM_Reset")) {
         return FALSE;
     }
     wm->state = 0xd;
@@ -290,7 +283,7 @@ BOOL Knife_Comm_WirelessManager_reset(void *self) {
 // From state 2 (idle) or 5 (scanning), with channels allowed: fills the scan parameters (the given BSSID or broadcast)
 // and starts WM_StartScanEx; on success goes to state 4 with stateStep cleared. Runs with interrupts disabled.
 BOOL Knife_Comm_WirelessManager_startScan(void *self, BOOL scanMode, const u8 *bssid) {
-    WmInterruptSection section;
+    Knife::Comm::InterruptDisabledSection section;
     WirelessManagerWork *wm = (WirelessManagerWork *)self;
 
     if (wm->state != 2 && wm->state != 5) {
@@ -315,7 +308,7 @@ BOOL Knife_Comm_WirelessManager_startScan(void *self, BOOL scanMode, const u8 *b
     wm->scanParam.scanType = 1;
     wm->scanParam.ssidLength = 0;
     wm->scanMode = scanMode;
-    if (!Knife_Comm_WirelessManager_handleResult(self, WM_StartScanEx((void *)Knife_Comm_WirelessManager_callback_WM_StartScanEx, &wm->scanParam), 0, wmStartScanExName)) {
+    if (!Knife_Comm_WirelessManager_handleResult(self, WM_StartScanEx((void *)Knife_Comm_WirelessManager_callback_WM_StartScanEx, &wm->scanParam), 0, "WM_StartScanEx")) {
         return FALSE;
     }
     wm->state = 4;
@@ -345,14 +338,6 @@ BOOL Knife_Comm_WirelessManager_requestEndScan(void *self) {
     return TRUE;
 }
 
-class StartSection {
-public:
-    inline StartSection(void) { vtbl = Knife_InterruptDisabledSection_vtable; saved = WM_REG_IME; }
-    inline void disable(void) { saved = WM_REG_IME; WM_REG_IME = 0; }
-    inline ~StartSection(void) { vtbl = Knife_InterruptDisabledSection_vtable; u16 s = saved; (void)WM_REG_IME; WM_REG_IME = s; }
-    void *vtbl;
-    u32 saved;
-};
 // From idle (state 2): takes the lowest allowed channel, starts the channel measurement, fills the game info and parent
 // parameters and goes to state 7.
 BOOL Knife::Comm::WirelessManager::startParent(int maxPlayers, unsigned long childDataSize, const void *userInfo, unsigned long userInfoSize) {
@@ -362,7 +347,7 @@ BOOL Knife::Comm::WirelessManager::startParent(int maxPlayers, unsigned long chi
     s32 i;
     s32 mask;
 
-    StartSection section;
+    InterruptDisabledSection section(FALSE);
     tgid = WM_GetNextTgid();
     section.disable();
     childDataSize += 4;
@@ -382,7 +367,7 @@ BOOL Knife::Comm::WirelessManager::startParent(int maxPlayers, unsigned long chi
     mask = 32 - CountLeadingZeros(~mask & (mask - 1));
     wm->channel = mask + 1;
     wm->lowestBusyLevel = 100;
-    if (!Knife_Comm_WirelessManager_handleResult(self, WM_MeasureChannel((void *)Knife_Comm_WirelessManager_callback_WM_MeasureChannel, 0, 0, (u16)wm->channel, 0x14), 0, wmStartParentMeasureName)) {
+    if (!Knife_Comm_WirelessManager_handleResult(self, WM_MeasureChannel((void *)Knife_Comm_WirelessManager_callback_WM_MeasureChannel, 0, 0, (u16)wm->channel, 0x14), 0, "WM_MeasureChannel")) {
         return FALSE;
     }
     wm->gameInfo.magic = 0x464e4b;
@@ -416,7 +401,7 @@ BOOL Knife::Comm::WirelessManager::startParent(int maxPlayers, unsigned long chi
 
 // Ends the parent session (state 8): stops data sharing and MP and goes to state 9.
 BOOL Knife_Comm_WirelessManager_endParent(void *self) {
-    WmInterruptSection section;
+    Knife::Comm::InterruptDisabledSection section;
     WirelessManagerWork *wm = (WirelessManagerWork *)self;
 
     if (wm->state != 8) {
@@ -425,10 +410,10 @@ BOOL Knife_Comm_WirelessManager_endParent(void *self) {
     if (Knife_Comm_WirelessManager_isCallPending(self) != 0) {
         return FALSE;
     }
-    if (!Knife_Comm_WirelessManager_handleResult(self, WM_EndDataSharing(&((WirelessManagerWork *)self)->dataSharing), 0, wmEndParentDataSharingName)) {
+    if (!Knife_Comm_WirelessManager_handleResult(self, WM_EndDataSharing(&((WirelessManagerWork *)self)->dataSharing), 0, "WM_EndDataSharing")) {
         return FALSE;
     }
-    if (!Knife_Comm_WirelessManager_handleResult(self, WM_EndMP(Knife_Comm_WirelessManager_callback_WM_StepTimer5), 0, wmEndParentMpName)) {
+    if (!Knife_Comm_WirelessManager_handleResult(self, WM_EndMP(Knife_Comm_WirelessManager_callback_WM_StepTimer5), 0, "WM_EndMP")) {
         return FALSE;
     }
     wm->state = 9;
@@ -437,15 +422,13 @@ BOOL Knife_Comm_WirelessManager_endParent(void *self) {
     return TRUE;
 }
 
-extern char wmStartConnectName[]; // the name passed to handleResult after WM_StartConnectEx (connect)
-
 // Knife::Comm::WirelessManager::connect(ParentInfo const*, unsigned long, void const*) (0x02091870): from state 2 (idle)
 // with channels allowed, copies the parent's beacon description (WMBssDesc at +0xa00 of the manager), starts
 // WM_StartConnectEx, fills the game info from the parent's and enters state 10 (idle to child).
 BOOL Knife::Comm::WirelessManager::connect(const ParentInfo *parent, unsigned long size, const void *data) {
     void *self = this;
     WirelessManagerWork *wm = (WirelessManagerWork *)self;
-    WmInterruptSection section;
+    Knife::Comm::InterruptDisabledSection section;
 
     if (wm->state != 2) {
         return FALSE;
@@ -458,7 +441,7 @@ BOOL Knife::Comm::WirelessManager::connect(const ParentInfo *parent, unsigned lo
     }
     wm->bssDesc = parent->bssDesc;
     wm->connectPhase = 0xff;
-    if (!Knife_Comm_WirelessManager_handleResult(self, WM_StartConnectEx((void *)Knife_Comm_WirelessManager_callback_WM_StartConnect, (u16 *)(&wm->bssDesc), (const u8 *)data, 1, 0), 0, wmStartConnectName)) {
+    if (!Knife_Comm_WirelessManager_handleResult(self, WM_StartConnectEx((void *)Knife_Comm_WirelessManager_callback_WM_StartConnect, (u16 *)(&wm->bssDesc), (const u8 *)data, 1, 0), 0, "WM_StartConnect")) {
         return FALSE;
     }
     MI_CpuFill8(&wm->parentParam, 0, 0x40);
@@ -488,7 +471,7 @@ BOOL Knife::Comm::WirelessManager::connect(const ParentInfo *parent, unsigned lo
 
 // Ends the child session (state 0xb): stops data sharing and MP and goes to state 0xc.
 BOOL Knife_Comm_WirelessManager_disconnect(void *self) {
-    WmInterruptSection section;
+    Knife::Comm::InterruptDisabledSection section;
     WirelessManagerWork *wm = (WirelessManagerWork *)self;
 
     if (wm->state != 0xb) {
@@ -497,10 +480,10 @@ BOOL Knife_Comm_WirelessManager_disconnect(void *self) {
     if (Knife_Comm_WirelessManager_isCallPending(self) != 0) {
         return FALSE;
     }
-    if (!Knife_Comm_WirelessManager_handleResult(self, WM_EndDataSharing(&((WirelessManagerWork *)self)->dataSharing), 0, wmDisconnectDataSharingName)) {
+    if (!Knife_Comm_WirelessManager_handleResult(self, WM_EndDataSharing(&((WirelessManagerWork *)self)->dataSharing), 0, "WM_EndDataSharing")) {
         return FALSE;
     }
-    if (!Knife_Comm_WirelessManager_handleResult(self, WM_EndMP(Knife_Comm_WirelessManager_callback_WM_StepTimer5), 0, wmDisconnectMpName)) {
+    if (!Knife_Comm_WirelessManager_handleResult(self, WM_EndMP(Knife_Comm_WirelessManager_callback_WM_StepTimer5), 0, "WM_EndMP")) {
         return FALSE;
     }
     wm->state = 0xc;
@@ -570,7 +553,7 @@ BOOL Knife_Comm_WirelessManager_setEntry(void *self, BOOL flag);
 // As a parent (state 8) with no call pending: stores flag in entryFlag and starts WM_SetEntry. Runs with interrupts
 // disabled.
 BOOL Knife_Comm_WirelessManager_setEntry(void *self, BOOL flag) {
-    WmInterruptSection section;
+    Knife::Comm::InterruptDisabledSection section;
     WirelessManagerWork *wm = (WirelessManagerWork *)self;
 
     if (wm->state != 8) {
@@ -580,7 +563,7 @@ BOOL Knife_Comm_WirelessManager_setEntry(void *self, BOOL flag) {
         return FALSE;
     }
     wm->entryFlag = flag;
-    if (!Knife_Comm_WirelessManager_handleResult(self, WM_SetEntry((void *)Knife_Comm_WirelessManager_callback_WM_SetEntry, flag), 0, wmSetEntryName)) {
+    if (!Knife_Comm_WirelessManager_handleResult(self, WM_SetEntry((void *)Knife_Comm_WirelessManager_callback_WM_SetEntry, flag), 0, "WM_SetEntry")) {
         return FALSE;
     }
     wm->callPending = 1;
@@ -612,9 +595,9 @@ u8 Knife_Comm_WirelessManager_getParentFlag(void *self) {
 }
 
 // As parent: refills the "KNF" game info with the user value and link level and sends it with WM_SetGameInfo. This file
-// also gets an out-of-line copy of the WmInterruptSection destructor.
+// also gets an out-of-line copy of the InterruptDisabledSection destructor.
 BOOL Knife_Comm_WirelessManager_updateUserGameInfo(void *self) {
-    WmInterruptSection section;
+    Knife::Comm::InterruptDisabledSection section;
     WirelessManagerWork *wm = (WirelessManagerWork *)self;
     s32 linkLevel;
     u16 isFlag;
@@ -636,7 +619,7 @@ BOOL Knife_Comm_WirelessManager_updateUserGameInfo(void *self) {
     paramD = wm->tgid;
     flag = isFlag != 0;
     paramA = wm->parentParam.userGameInfoLength;
-    if (!Knife_Comm_WirelessManager_handleResult(self, WM_SetGameInfo(Knife_Comm_WirelessManager_callback_WM_ClearFlag, &wm->gameInfo, paramA, 0x800602, paramD, flag), 0, wmSetGameInfoName)) {
+    if (!Knife_Comm_WirelessManager_handleResult(self, WM_SetGameInfo(Knife_Comm_WirelessManager_callback_WM_ClearFlag, &wm->gameInfo, paramA, 0x800602, paramD, flag), 0, "WM_SetGameInfo")) {
         return FALSE;
     }
     wm->callPending = 1;
@@ -663,7 +646,7 @@ u32 WirelessManager::getSharedDataSize() const {
 
 // Updates the recipient mask and packet data while interrupts are disabled.
 void Knife_Comm_WirelessManager_setSendPacket(void *self, const void *packet) {
-    WmInterruptSection section;
+    Knife::Comm::InterruptDisabledSection section;
     WirelessManagerWork *manager;
     u16 aids;
 
@@ -725,7 +708,7 @@ int Knife_Comm_WirelessManager_getAID(void *self) {
 
     manager = (WirelessManagerWork *)self;
     state = manager->state;
-    WmInterruptSection section;
+    Knife::Comm::InterruptDisabledSection section;
     if (state != 8 && state != 11) {
         return -1;
     }
@@ -736,7 +719,7 @@ int Knife_Comm_WirelessManager_getAID(void *self) {
 // while it is the parent (state 8), the stored mask as a child (state 11), else 0
 u16 Knife_Comm_WirelessManager_getConnectedAIDs(const void *self) {
     const WirelessManagerWork *manager = (const WirelessManagerWork *)self;
-    WmInterruptSection section;
+    Knife::Comm::InterruptDisabledSection section;
     s32 state = manager->state;
 
     if (state == 8) {
@@ -760,8 +743,9 @@ s32 Knife_Comm_WirelessManager_sdkGetLinkLevel(void *self) {
     return WM_GetLinkLevel();
 }
 
-// Empty WirelessManager function (0x020922ec, invented name).
-void Knife_Comm_WirelessManager_noop_020922ec(void) {
+// Destructor of ParentInfo: nothing to release.
+void *Knife::Comm::ParentInfo::dtor(void) {
+    return this;
 }
 
 // Constructor of ParentInfo: sets the vtable and cleans the entry. Plain function taking self.
@@ -769,22 +753,21 @@ void *Knife_Comm_ParentInfo_ParentInfo(void *self) {
     Knife::Comm::ParentInfo *info;
 
     info = (Knife::Comm::ParentInfo *)self;
-    info->vtbl = (void *)Knife_Comm_ParentInfo_vtable;
+    *(void **)info = &_ZTVN5Knife4Comm10ParentInfoE[2];
     info->cleanup();
     return self;
 }
 
-extern char Knife_Comm_ChildInfo_vtable[]; // ChildInfo vtable (rodata)
-
 // Constructor of ChildInfo: sets the vtable and cleans the entry. Plain function taking self.
 void *Knife_Comm_ChildInfo_ChildInfo(void *self) {
-    *(void **)self = Knife_Comm_ChildInfo_vtable;
+    *(void **)self = &_ZTVN5Knife4Comm9ChildInfoE[2];
     Knife_Comm_ChildInfo_cleanup(self);
     return self;
 }
 
-// Empty WirelessManager function (0x02092330, invented name).
-void Knife_Comm_WirelessManager_noop_02092330(void) {
+// Destructor of ChildInfo: nothing to release.
+void *Knife::Comm::ChildInfo::dtor(void) {
+    return this;
 }
 
 // Constructor: stores the vtable, constructs the 16 ParentInfo and 15 ChildInfo entries and clears the allocator.
@@ -792,26 +775,32 @@ void *Knife_Comm_WirelessManager_WirelessManager(void *self) {
     WirelessManagerWork *wm;
 
     wm = (WirelessManagerWork *)self;
-    *(void **)self = Knife_Comm_WirelessManager_vtable;
-    __cxa_vec_ctor(((WirelessManagerWork *)self)->parents, 16, 0xd0, (void *)Knife_Comm_ParentInfo_ParentInfo, (void *)Knife_Comm_WirelessManager_noop_020922ec);
-    __cxa_vec_ctor(((WirelessManagerWork *)self)->children, 15, 0x28, (void *)Knife_Comm_ChildInfo_ChildInfo, (void *)Knife_Comm_WirelessManager_noop_02092330);
+    *(void **)self = &_ZTVN5Knife4Comm15WirelessManagerE[2];
+    __cxa_vec_ctor(((WirelessManagerWork *)self)->parents, 16, 0xd0, (void *)Knife_Comm_ParentInfo_ParentInfo, (void *)_ZN5Knife4Comm10ParentInfo4dtorEv);
+    __cxa_vec_ctor(((WirelessManagerWork *)self)->children, 15, 0x28, (void *)Knife_Comm_ChildInfo_ChildInfo, (void *)_ZN5Knife4Comm9ChildInfo4dtorEv);
     wm->allocator = NULL;
     return self;
 }
 
-// ~WirelessManager (0x020923b4): destroys the ChildInfo array and then the ParentInfo array. The dtors are empty.
-void *Knife_Comm_WirelessManager_dtor_WirelessManager_0923b4(void *self) {
-    __cxa_vec_cleanup(((WirelessManagerWork *)self)->children, 15, 0x28, (void *)Knife_Comm_WirelessManager_noop_02092330);
-    __cxa_vec_cleanup(((WirelessManagerWork *)self)->parents, 16, 0xd0, (void *)Knife_Comm_WirelessManager_noop_020922ec);
-    return self;
+namespace Knife {
+namespace Comm {
+
+// Destructor of WirelessManager: destroys the children and then the parents.
+void *WirelessManager::dtor(void) {
+    __cxa_vec_cleanup(children, 15, 0x28, (void *)_ZN5Knife4Comm9ChildInfo4dtorEv);
+    __cxa_vec_cleanup(parents, 16, 0xd0, (void *)_ZN5Knife4Comm10ParentInfo4dtorEv);
+    return this;
 }
 
-// Deleting destructor (0x020923fc): the same arrays, then the block is freed.
-void *Knife_Comm_WirelessManager_dtor_WirelessManager_0923fc(void *self) {
-    __cxa_vec_cleanup(((WirelessManagerWork *)self)->children, 15, 0x28, (void *)Knife_Comm_WirelessManager_noop_02092330);
-    __cxa_vec_cleanup(((WirelessManagerWork *)self)->parents, 16, 0xd0, (void *)Knife_Comm_WirelessManager_noop_020922ec);
-    operator delete(self);
-    return self;
+// Deleting destructor of WirelessManager: as the destructor, then frees the object.
+void *WirelessManager::deletingDtor(void) {
+    __cxa_vec_cleanup(children, 15, 0x28, (void *)_ZN5Knife4Comm9ChildInfo4dtorEv);
+    __cxa_vec_cleanup(parents, 16, 0xd0, (void *)_ZN5Knife4Comm10ParentInfo4dtorEv);
+    operator delete(this);
+    return this;
+}
+
+}
 }
 
 // WirelessManager::allocMPBuffer (0x0209244c, invented name): frees the buffers, then allocates the send buffer (size from
@@ -917,7 +906,6 @@ void Knife_Comm_WirelessManager_appendScanResult(void *self, void *bssDesc, s32 
     u8 bssid0, bssid1, bssid2, bssid3, bssid4, bssid5;
     BOOL same;
 
-    info.vtbl = Knife_Comm_ParentInfo_vtable;
     info.cleanup();
     Knife_Comm_ParentInfo_setBssDesc(&info, (const WMBssDesc *)bssDesc, linkLevel);
     emptySlot = -1;
@@ -1007,7 +995,7 @@ BOOL Knife_Comm_WirelessManager_checkCallbackResult(void *self, void *result) {
 
 // Resets the WM library after a failure and goes to state 0xd (terminates when the state is below 2).
 BOOL Knife_Comm_WirelessManager_internalReset(void *self) {
-    WmInterruptSection section;
+    Knife::Comm::InterruptDisabledSection section;
     WirelessManagerWork *wm = (WirelessManagerWork *)self;
 
     wm->callPending = 0;
@@ -1020,7 +1008,7 @@ BOOL Knife_Comm_WirelessManager_internalReset(void *self) {
     if (wm->state == 8 || wm->state == 0xb) {
         WM_EndDataSharing(&((WirelessManagerWork *)self)->dataSharing);
     }
-    if (!Knife_Comm_WirelessManager_handleResult(self, WM_Reset(Knife_Comm_WirelessManager_callback_WM_Reset), 0, wmInternalResetName)) {
+    if (!Knife_Comm_WirelessManager_handleResult(self, WM_Reset(Knife_Comm_WirelessManager_callback_WM_Reset), 0, "WM_Reset")) {
         wm->state = 0xe;
         wm->stateStep = 0;
         return FALSE;
@@ -1048,7 +1036,7 @@ void Knife_Comm_WirelessManager_update_off2idle(void *self) {
         break;
     case 1:
         code = WM_PowerOn((void *)Knife_Comm_WirelessManager_callback_WM_Enable);
-        if (Knife_Comm_WirelessManager_handleResult(self, code, 0, wmPowerOnName) != 0) {
+        if (Knife_Comm_WirelessManager_handleResult(self, code, 0, "WM_PowerOn") != 0) {
             w->stateStep = 2;
         }
         break;
@@ -1082,13 +1070,13 @@ void Knife_Comm_WirelessManager_update_idle2off(void *self) {
         break;
     case 1:
         code = WM_PowerOff((void *)Knife_Comm_WirelessManager_callback_WM_PowerOffStep);
-        if (Knife_Comm_WirelessManager_handleResult(self, code, 0, wmStatePowerOffName) != 0) {
+        if (Knife_Comm_WirelessManager_handleResult(self, code, 0, "WM_PowerOff") != 0) {
             w->stateStep = 2;
         }
         break;
     case 3:
         code = WM_Disable((void *)Knife_Comm_WirelessManager_callback_WM_ResetStep);
-        if (Knife_Comm_WirelessManager_handleResult(self, code, 0, wmDisableName) != 0) {
+        if (Knife_Comm_WirelessManager_handleResult(self, code, 0, "WM_Disable") != 0) {
             w->stateStep = 4;
         }
         break;
@@ -1135,7 +1123,7 @@ void Knife_Comm_WirelessManager_update_scan(void *self) {
     if (wm->endScanRequest != 0) {
         wm->endScanRequest = i;
         code = WM_EndScan((void *)Knife_Comm_WirelessManager_callback_WM_StepTimer);
-        if (!Knife_Comm_WirelessManager_handleResult(self, code, i, wmEndScanName)) {
+        if (!Knife_Comm_WirelessManager_handleResult(self, code, i, "WM_EndScan")) {
             Knife_Comm_WirelessManager_internalReset(self);
             return;
         }
@@ -1144,7 +1132,7 @@ void Knife_Comm_WirelessManager_update_scan(void *self) {
         wm->stateStep = i;
     } else {
         code = WM_StartScanEx((void *)Knife_Comm_WirelessManager_callback_WM_StartScanEx, &wm->scanParam);
-        if (!Knife_Comm_WirelessManager_handleResult(self, code, i, wmRestartScanExName)) {
+        if (!Knife_Comm_WirelessManager_handleResult(self, code, i, "WM_StartScanEx")) {
             Knife_Comm_WirelessManager_internalReset(self);
             return;
         }
@@ -1179,7 +1167,7 @@ void Knife_Comm_WirelessManager_update_idle2parent(void *self) {
         if (wm->channel > 0) {
             ret = Knife_Comm_WirelessManager_handleResult(
                 self, WM_MeasureChannel((void *)Knife_Comm_WirelessManager_callback_WM_MeasureChannel, 0, 0, (u16)wm->channel, 0x14), 0,
-                wmMeasureChannelName);
+                "WM_MeasureChannel");
             if (ret != 0) {
                 wm->stateStep = 0;
                 return;
@@ -1189,7 +1177,7 @@ void Knife_Comm_WirelessManager_update_idle2parent(void *self) {
         } else {
             ret = Knife_Comm_WirelessManager_handleResult(
                 self, WM_SetParentParameter((void *)Knife_Comm_WirelessManager_callback_WM_StepTimer2, &wm->parentParam), 0,
-                wmSetParentParameterName);
+                "WM_SetParentParameter");
             if (ret != 0) {
                 wm->stateStep = 2;
                 return;
@@ -1199,7 +1187,7 @@ void Knife_Comm_WirelessManager_update_idle2parent(void *self) {
         }
     case 3:
         ret = Knife_Comm_WirelessManager_handleResult(
-            self, WM_StartParent((void *)Knife_Comm_WirelessManager_callback_WM_ChildEntry), 0, wmStartParentName);
+            self, WM_StartParent((void *)Knife_Comm_WirelessManager_callback_WM_ChildEntry), 0, "WM_StartParent");
         if (ret != 0) {
             wm->stateStep = 4;
             return;
@@ -1210,7 +1198,7 @@ void Knife_Comm_WirelessManager_update_idle2parent(void *self) {
         if (Knife_Comm_WirelessManager_allocMPBuffer(self) != 0) {
             ret = Knife_Comm_WirelessManager_handleResult(
                 self, WM_StartMP((void *)Knife_Comm_WirelessManager_callback_WM_StartMP, wm->recvBuf, (u16)wm->recvSize, wm->sendBuf, (u16)wm->sendSize, 1),
-                0, wmParentStartMpName);
+                0, "WM_StartMP");
             if (ret != 0) {
                 wm->stateStep = 6;
                 return;
@@ -1243,7 +1231,7 @@ void Knife_Comm_WirelessManager_update_parent(void *self) {
         MI_CpuFill8(wm->sharedData, 0, 0x40);
         wm->receivedAidMask = 0;
         result = WM_StepDataSharing(&wm->dataSharing, &wm->sendAids, &wm->recvData);
-        ret = Knife_Comm_WirelessManager_handleResult(self, result, 0, wmParentDataSharingName);
+        ret = Knife_Comm_WirelessManager_handleResult(self, result, 0, "WM_StepDataSharing");
         if (ret == 0) {
             wm->stateStep = 1;
             return;
@@ -1280,7 +1268,7 @@ void Knife_Comm_WirelessManager_update_parent2idle(void *self) {
     case 1:
         Knife_Comm_WirelessManager_deleteMPBuffer(self);
         code = WM_EndParent((void *)Knife_Comm_WirelessManager_callback_WM_StepTimer3);
-        if (Knife_Comm_WirelessManager_handleResult(self, code, 0, wmEndParentName) != 0) {
+        if (Knife_Comm_WirelessManager_handleResult(self, code, 0, "WM_EndParent") != 0) {
             w->stateStep = 2;
         } else {
             Knife_Comm_WirelessManager_internalReset(self);
@@ -1312,7 +1300,7 @@ void Knife_Comm_WirelessManager_update_idle2child(void *self) {
         break;
     case 1:
         if (Knife_Comm_WirelessManager_allocMPBuffer(self) != 0) {
-            ret = Knife_Comm_WirelessManager_handleResult(self, WM_StartMP((void *)Knife_Comm_WirelessManager_callback_WM_StartMP, wm->recvBuf, (u16)wm->recvSize, wm->sendBuf, (u16)wm->sendSize, 1), 0, wmChildStartMpName);
+            ret = Knife_Comm_WirelessManager_handleResult(self, WM_StartMP((void *)Knife_Comm_WirelessManager_callback_WM_StartMP, wm->recvBuf, (u16)wm->recvSize, wm->sendBuf, (u16)wm->sendSize, 1), 0, "WM_StartMP");
             if (ret != 0) {
                 wm->stateStep = 2;
                 return;
@@ -1346,7 +1334,7 @@ void Knife_Comm_WirelessManager_update_child(void *self) {
         MI_CpuFill8(wm->sharedData, 0, 0x40);
         wm->receivedAidMask = 0;
         result = WM_StepDataSharing(&wm->dataSharing, &wm->sendAids, &wm->recvData);
-        ret = Knife_Comm_WirelessManager_handleResult(self, result, 0, wmChildDataSharingName);
+        ret = Knife_Comm_WirelessManager_handleResult(self, result, 0, "WM_StepDataSharing");
         if (ret == 0) {
             wm->stateStep = 1;
             return;
@@ -1383,7 +1371,7 @@ void Knife_Comm_WirelessManager_update_child2idle(void *self) {
     case 1:
         Knife_Comm_WirelessManager_deleteMPBuffer(self);
         code = WM_Disconnect((void *)Knife_Comm_WirelessManager_callback_WM_StepTimer4, 0);
-        if (Knife_Comm_WirelessManager_handleResult(self, code, 0, wmDisconnectName) != 0) {
+        if (Knife_Comm_WirelessManager_handleResult(self, code, 0, "WM_Disconnect") != 0) {
             w->stateStep = 2;
         } else {
             Knife_Comm_WirelessManager_internalReset(self);
@@ -1763,7 +1751,7 @@ void Knife_Comm_WirelessManager_callback_WM_StartMP(void *result) {
     }
     if (cb->kind == 10 && cb->errCode == 0) {
         code = WM_StartDataSharing(&wm->dataSharing, 0xc, (1 << (wm->parentParam.maxEntry + 1)) - 1, wm->childDataSize, 1);
-        if (Knife_Comm_WirelessManager_handleResult(wm, code, 0, wmStartDataSharingName)) {
+        if (Knife_Comm_WirelessManager_handleResult(wm, code, 0, "WM_StartDataSharing")) {
             wm->connectPhase = 1;
             wm->stateStep = wm->stateStep + 1;
         } else {
@@ -1817,30 +1805,20 @@ void Knife_Comm_WirelessManager_callback_WM_ClearFlag(void *result) {
     (void)Knife_Comm_WirelessManager_checkCallbackResult(wm, result);
 }
 
-#define REG_IME (*(volatile u16 *)0x04000208)
+namespace Knife {
+namespace Comm {
 
-typedef struct InterruptDisabledSectionFields {
-    void *vtbl;
-    u32 savedIme; // 0x04
-} InterruptDisabledSectionFields;
-
-// Deleting destructor: restores the saved REG_IME and frees the block (the read of REG_IME is kept, volatile).
-void *Knife_Comm_InterruptDisabledSection_dtor_InterruptDisabledSection_093b00(void *self) {
-    ((InterruptDisabledSectionFields *)self)->vtbl = Knife_InterruptDisabledSection_vtable;
-    (void)REG_IME;
-    REG_IME = ((InterruptDisabledSectionFields *)self)->savedIme;
-    operator delete(self);
-    return self;
+// Deleting destructor of ChildInfo: frees the object.
+void *ChildInfo::deletingDtor(void) {
+    operator delete(this);
+    return this;
 }
 
-// Deleting destructor of ChildInfo: frees the block.
-void *Knife_Comm_ChildInfo_dtor_ChildInfo(void *self) {
-    operator delete(self);
-    return self;
+// Deleting destructor of ParentInfo: frees the object.
+void *ParentInfo::deletingDtor(void) {
+    operator delete(this);
+    return this;
 }
 
-// Deleting destructor of ParentInfo: frees the block.
-void *Knife_Comm_ParentInfo_dtor_ParentInfo(void *self) {
-    operator delete(self);
-    return self;
+}
 }
