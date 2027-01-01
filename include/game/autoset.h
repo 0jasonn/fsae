@@ -12,8 +12,6 @@ typedef struct AutoSetEntry {
     /* 06 */ u16 typeWord;  // low byte: type, high byte: type2
 } AutoSetEntry;
 
-extern const AutoSetEntry autoSetCellsLayer1[]; // cells of the first layer (GetCellKind key 0x8000)
-extern const AutoSetEntry autoSetCellsLayer2[]; // cells of the second layer (key 0x4000)
 extern const u8 objKindListNo[];           // object work list of each object kind (also used by objwork.cpp)
 
 #endif

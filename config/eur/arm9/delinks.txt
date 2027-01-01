@@ -1804,27 +1804,13 @@ src/sdk/wm/wm_cmd.c:
 
 src/actor/object/arrow.cpp:
     complete
-    .text       start:0x02020fc8 end:0x02021004
-
-src/actor/object/arrow_init.cpp:
-    complete
-    .text       start:0x02021004 end:0x020212b8
-
-src/actor/object/arrow_move.cpp:
-    complete
-    .text       start:0x020212b8 end:0x020216d0
-
-src/actor/object/arrow_wait.cpp:
-    complete
-    .text       start:0x020216d0 end:0x02021784
-
-src/actor/object/beam_init.cpp:
-    complete
-    .text       start:0x02021784 end:0x020218a0
+    .text       start:0x02020fc8 end:0x02021748
+    .rodata     start:0x020cd680 end:0x020cd6a8
 
 src/actor/object/beam.cpp:
     complete
-    .text       start:0x020218a0 end:0x02021a10
+    .text       start:0x02021748 end:0x02021a10
+    .data       start:0x020f24c4 end:0x020f24d4
 
 src/game/bginit.cpp:
     complete
@@ -1852,23 +1838,22 @@ src/game/shikake.cpp:
 
 src/game/frontcheck.cpp:
     complete
-    .text       start:0x02022e1c end:0x0202382c
+    .text       start:0x02022e1c end:0x02023d78
+    .rodata     start:0x020cd6b0 end:0x020cd7fc
 
-src/game/make_map_screen.cpp:
+src/game/bganm_data.cpp:
     complete
-    .text       start:0x0202382c end:0x02023940
+    .rodata     start:0x020cd7fc end:0x020ce4d0
 
-src/game/autoset.cpp:
+src/engine/bg_cnt_table.cpp:
     complete
-    .text       start:0x02023940 end:0x02023b50
-
-src/game/bganm.cpp:
-    complete
-    .text       start:0x02023b50 end:0x02023d78
+    .rodata     start:0x020ce4d0 end:0x020ce4fc
 
 src/actor/object/bomb.cpp:
     complete
     .text       start:0x02023d78 end:0x02024234
+    .rodata     start:0x020ce4fc end:0x020ce51c
+    .data       start:0x020f24d4 end:0x020f24e8
 
 src/actor/object/bomb_fire.cpp:
     complete
@@ -1881,6 +1866,7 @@ src/actor/object/bomb_flash.cpp:
 src/actor/object/boots.cpp:
     complete
     .text       start:0x02024498 end:0x020247b8
+    .rodata     start:0x020ce51c end:0x020ce53c
 
 src/game/check.cpp:
     complete
@@ -1889,6 +1875,7 @@ src/game/check.cpp:
 src/game/hit.cpp:
     complete
     .text       start:0x020248f0 end:0x02025d2c
+    .rodata     start:0x020ce53c end:0x020ce540
 
 src/game/item.cpp:
     complete
@@ -1912,31 +1899,9 @@ src/game/cockpit.cpp:
 
 src/game/cockpit_move.cpp:
     complete
-    .text       start:0x02026cac end:0x0202765c
-
-src/game/heart_disp.cpp:
-    complete
-    .text       start:0x0202765c end:0x02027778
-
-src/game/cockpit_empty.cpp:
-    complete
-    .text       start:0x02027778 end:0x0202777c
-
-src/game/kakera.cpp:
-    complete
-    .text       start:0x0202777c end:0x02027800
-
-src/game/kakera_disp.cpp:
-    complete
-    .text       start:0x02027800 end:0x02027894
-
-src/game/kinomi.cpp:
-    complete
-    .text       start:0x02027894 end:0x02027a10
-
-src/game/make_item.cpp:
-    complete
-    .text       start:0x02027a10 end:0x02027bd0
+    .text       start:0x02026cac end:0x02027bd0
+    .rodata     start:0x020cf810 end:0x020cf8d4
+    .data       start:0x020f24e8 end:0x020f2584
 
 src/game/cockpit_call_check.cpp:
     complete
@@ -1945,6 +1910,7 @@ src/game/cockpit_call_check.cpp:
 src/game/objcolor.cpp:
     complete
     .text       start:0x02027dc4 end:0x02028024
+    .rodata     start:0x020cf8d4 end:0x020cf91c
 
 src/knife/comm/comfinit.cpp:
     complete
@@ -1998,17 +1964,10 @@ src/knife/comm/com_waitsync.cpp:
     complete
     .text       start:0x02028a64 end:0x02028b34
 
-src/knife/comm/com_info_task.cpp:
-    complete
-    .text       start:0x02028b34 end:0x02028b58
-
-src/game/comerror_wait.cpp:
-    complete
-    .text       start:0x02028b58 end:0x02028c44
-
 src/game/comerror.cpp:
     complete
-    .text       start:0x02028c44 end:0x02028fe8
+    .text       start:0x02028b34 end:0x02028fe8
+    .data       start:0x020f25a8 end:0x020f25ec
 
 src/knife/comm/commframe_sync.cpp:
     complete
@@ -2049,6 +2008,7 @@ src/game/mathutil.cpp:
 src/game/coloradjust.cpp:
     complete
     .text       start:0x02029a50 end:0x02029ab8
+    .rodata     start:0x020cfabc end:0x020cfc3c
 
 src/game/resid.cpp:
     complete

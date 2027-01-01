@@ -12,8 +12,6 @@ typedef struct BeamVars {
     s32 lifetime; // 0x64: counts down each frame; the beam is removed at 0
 } BeamVars;
 
-extern const u8 beam_hitbox[8]; // 0x020f24cc
-
 void beam_init(Entity *e); // beam_init(OBJ_WORK_ *), 0x02021784
 void beam_move(Entity *e); // beam_move(OBJ_WORK_ *), 0x020218a0
 

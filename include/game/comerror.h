@@ -8,8 +8,6 @@
 #include "engine/vblank_request.h"
 extern u8 savedLocalPlayerIndex;
 extern u8 savedLocalPlayerColor;
-extern u8 infoTaskTable[];
-extern u8 comErrorMsgScreen[];
 #include "engine/effect_state.h"
 #include "engine/palette_buff.h"
 

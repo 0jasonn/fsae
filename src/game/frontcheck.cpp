@@ -9,8 +9,52 @@
 #include "game/bganm_api.h"
 #include "engine/bg_buff.h"
 #include "engine/objwork.h"
+#include "game/make_map_screen.h"
+#include "game/multiplay.h"
+#include "game/autoset.h"
+#include "engine/blend_request.h"
+#include "game/iroyuka.h"
+#include "game/bganm_data.h"
+#include "game/map.h"
 
-// Front check, moving blocks and doors: FrontCheck, FrontCheckAF, SetMoveBlockByKind, setmoveblock, openDoor.
+// Front check, moving blocks, doors, the room's auto-placed objects and the background animations: FrontCheck,
+// FrontCheckAF, SetMoveBlockByKind, setmoveblock, openDoor, MakeMapScreen, AutoSet, BgAnm, BgAnmInit,
+// Set1BlockOshiYoyaku.
+
+// X / y offset of the cell in front of an actor, indexed by animationState & 6
+static const s16 frontCheckOffsets[] = {0, -12, 12, 0, 0, 12, -12, 0};
+// Random frame times of the background animations (bgAnmRandomTimes[0])
+static const u16 bgAnmRandomTimes0[] = {1, 3, 5, 7, 10, 20, 150, 180};
+// Cell kind PuyoAnkyo (map.cpp) writes, by the bits of the four neighbours that are blockers
+extern const u16 puyoAnkyoCellTable[] = {
+    0x159, 0x168, 0x16b, 0x16e, 0x169, 0x171, 0x16f, 0x172,
+    0x16a, 0x16c, 0x174, 0x173, 0x16d, 0x170, 0x175, 0x158,
+};
+// The auto-placed objects of the two layers: cell kind, object kind, object id and type word (AutoSetEntry)
+static const u16 autoSetCellsLayer1[] = {
+    0x25, 0x6, 0x29, 0x0,  0x26, 0x6, 0x29, 0x1,  0x27, 0x6, 0x29, 0x2,
+    0x2b, 0x6, 0x35, 0x1,  0xa5e, 0x6, 0x35, 0x1,  0x2c, 0x6, 0x35, 0x0,
+    0xa5f, 0x6, 0x35, 0x0,  0x17b, 0x6, 0x57, 0x0,  0x17c, 0x6, 0x57, 0x1,
+    0x17d, 0x6, 0x57, 0x2,
+    0xffff,
+};
+static const u16 autoSetCellsLayer2[] = {
+    0x21, 0x6, 0x29, 0x0,  0x22, 0x6, 0x29, 0x1,  0x23, 0x6, 0x29, 0x2,
+    0x29, 0x6, 0x35, 0x1,  0x4e1, 0x6, 0x35, 0x1,  0x4e3, 0x6, 0x35, 0x1,
+    0x2a, 0x6, 0x35, 0x0,  0x4e2, 0x6, 0x35, 0x0,  0x4e4, 0x6, 0x35, 0x0,
+    0x17b, 0x6, 0x57, 0x0,  0x17c, 0x6, 0x57, 0x1,  0x17d, 0x6, 0x57, 0x2,
+    0xffff,
+};
+// X / y offset of a door from the actor that opens it, indexed by (type2 & 3)
+static const s16 doorSpawnOffsets[] = {0, -16, 16, 0, 0, 16, -16, 0};
+static const u16 bgAnmRandomTimes1[] = {16, 48, 96, 192, 16, 48, 96, 192};
+static const u16 bgAnmRandomTimes2[] = {16, 48, 16, 96, 16, 192, 16, 16};
+// Tables of random frame times, selected by the low byte of a script's time word
+static const u16 *const bgAnmRandomTimes[] = {bgAnmRandomTimes0, bgAnmRandomTimes1, bgAnmRandomTimes2};
+// Map words written when a pushed block starts to slide, per direction
+static const u16 frontCheck_blockMapWords[] = {0x400c, 0x400d, 0x400a, 0x400b};
+// Pixel offset in front of an actor per direction
+static const DirDelta frontCheck_offsets[] = {{0, -12}, {12, 0}, {0, 12}, {-12, 0}};
 
 // What is in front of an actor that pushes/uses (FrontCheck, 0x02022e1c): looks at the map cell the actor faces and
 // reacts to keys, doors, chests and pushable blocks. Returns 0 for nothing, 1 for a door/chest, 2 for a push.
@@ -319,8 +363,6 @@ void setmoveblock(Entity *e, u16 cell, u8 mode) {
     playerPushCells[e->type] = cell;
 }
 
-extern s16 doorSpawnOffsets[];                      // x / y offset pairs indexed by (type2 & 3)
-
 // Fields of the door object that openDoor sets.
 typedef struct Vars_OpenDoor {
     /* 00 */ u8 unk_00[0x7e];
@@ -347,4 +389,227 @@ void openDoor(Entity *e, PlayerData *pl, BG_BUFF_ *bg) {
     cell = ((door->x.HALF.HI - mapState.originX) >> 4) | (((door->y.HALF.HI - mapState.originY) >> 4) << 6);
     ((u16 *)bg)[cell + 2] = 0;
     RegistObjWork(6, door);
+}
+
+// MakeMapScreen (0x0202382c): expands a layer's screen block (64x64 cell entries) into the map screen. Every cell
+// entry selects four 16-bit tile values (2x2) from the buffer's tile data, written to two consecutive rows of the
+// 128 wide map (the second row is 0x80 entries further).
+void MakeMapScreen(u16 *map, BG_BUFF_ *buffer) {
+    u16 *screen = buffer->screen;
+    u16 row;
+    u16 group;
+    u16 *tile;
+
+    for (row = 0; row < 0x40; row++) {
+        for (group = 0; group < 0x10; group++) {
+            tile = (u16 *)buffer->unk_7004 + (screen[0] << 2);
+            map[0] = tile[0];
+            map[1] = tile[1];
+            map[0x80] = tile[2];
+            map[0x81] = tile[3];
+            tile = (u16 *)buffer->unk_7004 + (screen[1] << 2);
+            map[2] = tile[0];
+            map[3] = tile[1];
+            map[0x82] = tile[2];
+            map[0x83] = tile[3];
+            tile = (u16 *)buffer->unk_7004 + (screen[2] << 2);
+            map[4] = tile[0];
+            map[5] = tile[1];
+            map[0x84] = tile[2];
+            map[0x85] = tile[3];
+            tile = (u16 *)buffer->unk_7004 + (screen[3] << 2);
+            map[6] = tile[0];
+            map[7] = tile[1];
+            map[0x86] = tile[2];
+            map[0x87] = tile[3];
+            screen += 4;
+            map += 8;
+        }
+        map += 0x80;
+    }
+}
+
+// AutoSet(), 0x02023940: walks every cell of the room (rows of 0x40 cells). For each cell it looks the first-layer
+// kind up in autoSetCellsLayer1 and, if nothing matched there, the second-layer kind in autoSetCellsLayer2; a match spawns the
+// listed object at the cell centre on the current layer (mapState.spawnLayer) and registers it in its work list.
+void AutoSet(void) {
+    const AutoSetEntry *entry;
+    u16 cell;
+    u16 rows;
+    BOOL found;
+    Entity *obj;
+    u16 y;
+    u16 x;
+    u16 cols;
+
+    cell = 0;
+    cols = mapState.limitX >> 4;
+    rows = mapState.limitY >> 4;
+
+    for (y = 0; y < rows; y++) {
+        for (x = 0; x < cols; x++, cell++) {
+            found = FALSE;
+            entry = (const AutoSetEntry *)autoSetCellsLayer1;
+            do {
+                if (entry->cellKind == GetCellKind(cell, 0x8000)) {
+                    obj = GetObjWork();
+                    if (obj != NULL) {
+                        obj->objKind = entry->objKind;
+                        obj->objId = entry->objId;
+                        obj->type = entry->typeWord;
+                        obj->type2 = entry->typeWord >> 8;
+                        obj->x.HALF.HI = ((cell & 0x3f) << 4) + 8;
+                        obj->y.HALF.HI = ((cell & 0xfc0) >> 2) + 8;
+                        obj->layer = mapState.spawnLayer | 0x8000;
+                        RegistObjWork(objKindListNo[entry->objKind & 0xff], obj);
+                    }
+                    found = TRUE;
+                    break;
+                }
+                entry++;
+            } while (entry->cellKind != 0xffff);
+            if (!found) {
+                entry = (const AutoSetEntry *)autoSetCellsLayer2;
+                do {
+                    if (entry->cellKind == GetCellKind(cell, 0x4000)) {
+                        obj = GetObjWork();
+                        if (obj != NULL) {
+                            obj->objKind = entry->objKind;
+                            obj->objId = entry->objId;
+                            obj->type = entry->typeWord;
+                            obj->type2 = entry->typeWord >> 8;
+                            obj->x.HALF.HI = ((cell & 0x3f) << 4) + 8;
+                            obj->y.HALF.HI = ((cell & 0xfc0) >> 2) + 8;
+                            obj->layer = mapState.spawnLayer | 0x4000;
+                            RegistObjWork(objKindListNo[entry->objKind & 0xff], obj);
+                        }
+                        break;
+                    }
+                    entry++;
+                } while (entry->cellKind != 0xffff);
+            }
+        }
+        cell += 0x40 - cols;
+    }
+}
+
+// Background animation of tiles and palettes, driven by scripts (game/bganm_data.cpp) in eight slots.
+
+// One background animation slot (8 bytes, bgAnmSlots holds 8 of them).
+typedef struct BgAnmSlot {
+    const BgAnmEntry *cur; // 0x00: entry being played, NULL when the slot is idle
+    u16 unk_04;
+    u16 timer; // 0x06: frames left before the next entry
+} BgAnmSlot;
+
+extern BgAnmSlot bgAnmSlots[];
+
+u16 getanmcnt(u32 *time);
+void SendBgAnmData(u32 *records);
+
+// Advances every active slot by one frame and loads the next entry when the timer runs out.
+void BgAnm(void) {
+    u8 advanced;
+    BgAnmSlot *slot;
+    u16 count;
+
+    advanced = 0;
+    slot = bgAnmSlots;
+    count = 9;
+    count--;
+    do {
+        if (slot->cur == NULL) {
+            break;
+        }
+        slot->timer--;
+        if (slot->timer == 0) {
+            if (advanced == 0) {
+                if (blendRequest.blendEnabled == 0) {
+                    SendBgAnmData((u32 *)slot->cur->records);
+                }
+                slot->timer = getanmcnt((u32 *)&slot->cur->time);
+                slot->cur = slot->cur + 1;
+                if (slot->cur->records == NULL) {
+                    slot->cur = (const BgAnmEntry *)((const u8 *)slot->cur - (slot->cur->time << 3));
+                }
+                advanced = 1;
+            } else {
+                slot->timer++;
+            }
+        }
+        slot++;
+        count--;
+    } while (count != 0);
+    UpdateIroyuka();
+}
+
+// Frame time of a script entry: the low half-word, or for a random time (bit 31) one of the table values.
+u16 getanmcnt(u32 *time) {
+    if ((*time & 0x80000000) == 0) {
+        return (u16)*time;
+    }
+    return bgAnmRandomTimes[*time & 0xff][Random() & 7];
+}
+
+// Sends the transfer records at a script entry (until the record with bit 31 clear): a character block to VRAM or a
+// palette, depending on bit 28 of the first word.
+void SendBgAnmData(u32 *records) {
+    u32 *rec;
+    u8 *resource;
+    s32 count;
+    u32 low;
+
+    rec = records;
+    while (1) {
+        resource = KnifeApp_getZeldaResource_08ddcc(KnifeApp_getInstance(), rec[1]);
+        low = *(u16 *)rec;
+        count = ((u8 *)rec)[2] + 1;
+        if (((rec[0] >> 28) & 1) != 0) {
+            CgPalletSet((u16 *)resource, low >> 5, count);
+        } else {
+            MIi_CpuCopyFast(resource, (void *)(low + 0x8000 + 0x6000000), count << 5);
+        }
+        if ((rec[0] >> 31) == 0) {
+            break;
+        }
+        rec += 2;
+    }
+}
+
+// Starts the animation slots from a list of script ids, ended by 0xffff.
+void BgAnmInit(u16 *ids) {
+    BgAnmSlot *slot;
+    const BgAnmEntry *entry;
+    u16 index;
+
+    index = *ids;
+    slot = bgAnmSlots;
+    if (index == 0xffff) {
+        return;
+    }
+    do {
+        entry = bgAnmScripts[index];
+        slot->cur = entry;
+        slot->timer = getanmcnt((u32 *)&entry->time);
+        ids++;
+        index = *ids;
+        slot++;
+    } while (index != 0xffff);
+}
+
+// Reserves the cell at (a, b) for a pushed block (oshi: push, yoyaku: reservation): sets tile 0x401e when its act tile
+// is 1, 2, 3 or 0x23.
+void Set1BlockOshiYoyaku(u16 a, u16 b) {
+    int kind;
+
+    kind = GetActTileForCellKind(GetCellKind(a, b));
+    if (kind != 2 && kind != 3 && kind != 1 && kind != 0x23) {
+        return;
+    }
+    SetTileIndex(0x401e, a, b);
+}
+
+// Whether the cell at (a, b) is of block kind 0x401e.
+BOOL Check1BlockOshiYoyaku(u16 a, u16 b) {
+    return GetActTileForCellKind(GetCellKind(a, b)) == 0x401e;
 }

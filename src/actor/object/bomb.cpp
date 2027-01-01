@@ -15,10 +15,20 @@ typedef struct Vars_Bomb {
     u16 fireTimer; // 0x64: 1 marks the flame object of a bomb (runs bombFire instead of the state handler)
 } Vars_Bomb;
 
-extern const EntityFunc bomb_actions[]; // state handlers, indexed by e->action
-extern const u8 bomb_explodeHitbox[]; // hitbox of the bomb after it was set off
-extern KnifeObjAffineSrcData scrollArgs;
-extern const u8 bomb_hitbox[]; // hitbox of a bomb (bomb_hitbox) // affine source for the flash: scale 0x100, 0x100, angle 0
+extern KnifeObjAffineSrcData scrollArgs; // affine source of the flash: scale 0x100, 0x100, angle 0
+
+void bomb_move(Entity *e);
+void bomb_lift(Entity *e);
+void bomb_end(Entity *e);
+void bomb_throw_init(Entity *e);
+void bomb_clearThrowFlag(Entity *e);
+void bomb_setThrowFlag4(Entity *e);
+void bomb_throw_end(Entity *e);
+void bomb_delete(Entity *e);
+
+static const u8 bomb_hitbox[] = {0, 0, 6, 0, 0, 6, 4, 4}; // hitbox of a lying or carried bomb
+static const EntityFunc bomb_actions[] = {bomb_init, bomb_move, bomb_lift, bomb_end}; // state handlers, by e->action
+static const u8 bomb_explodeHitbox[] = {0, 0, 4, 0, 0, 4, 22, 22}; // hitbox of the bomb after it was set off
 
 // Bomb main: runs the flame (bombFire) or the state handler unless objects are frozen (a bomb not yet set up still
 // runs), counts the fuse down (timer, then 0x50 frames of flashing in subtimer), explodes it at the end, then draws.
@@ -134,6 +144,10 @@ void bomb_move(Entity *e) {
 
 // Lifted or thrown bomb: clears carrierLink and runs the handler of the current subaction (bomb_liftTable).
 void bomb_lift(Entity *e) {
+    static EntityFunc bomb_liftTable[] = {
+        bomb_throw_init, bomb_clearThrowFlag, bomb_setThrowFlag4, bomb_throw_end, bomb_delete,
+    };
+
     VARS(BombVars, e)->carrierLink = 0;
     bomb_liftTable[e->subAction](e);
 }

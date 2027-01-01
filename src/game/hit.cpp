@@ -625,6 +625,9 @@ BOOL hit_wisp(Entity *e, Entity *t, u8 unused) {
     return 1;
 }
 
+// The side a Darknut guards, by its animation state (compared with the side the hit comes from)
+static const u8 tartnutGuardSides[] = {3, 2, 1, 2};
+
 // Hit on a Darknut (tartnuck): from the side it guards (by its animation state) both bounce, from any other it takes
 // damage.
 BOOL hit_tartnuck(Entity *e, Entity *t, u8 mode) {

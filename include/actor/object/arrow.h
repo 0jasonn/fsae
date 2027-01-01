@@ -16,10 +16,6 @@ typedef struct ArrowVars {
     u8 lifetime;    // 0x6c: frames left; the arrow blinks for the last 0x18
 } ArrowVars;
 
-extern const u8 arrow_hitboxUpDown[8];   // 0x020cd680: hitbox of an arrow flying up or down
-extern const s8 arrow_spawnOffsets[8];   // 0x020cd688: x offset from the owner at [animationState], y offset at [+1]
-extern const u8 arrow_hitboxSideways[8]; // 0x020cd690: hitbox of an arrow flying left or right
-
 void arrow_init(Entity *e); // arrow_init(OBJ_WORK_ *), 0x02021004
 
 #endif

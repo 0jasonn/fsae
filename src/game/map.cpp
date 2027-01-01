@@ -5,8 +5,6 @@
 
 // Map / collision cell helpers (module map).
 
-extern const u16 puyoAnkyoCellTable[];
-
 // Non-zero when the cell at (x, y) is not the 0x43 cell that PuyoAnkyo treats as a blocker.
 BOOL isAnkyo(u16 x, u16 y) {
     return GetActTile(x, y) != 0x43;

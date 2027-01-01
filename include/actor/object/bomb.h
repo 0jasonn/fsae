@@ -11,10 +11,6 @@ typedef struct BombVars {
     s32 carrierLink; // 0x68: non-zero makes a lying bomb explode at once (bomb_move); cleared by bomb_lift
 } BombVars;
 
-// Table of per-subaction handlers used by bomb_lift (bomb_liftTable).
-extern const EntityFunc bomb_liftTable[];
-// Hitbox of the bomb (bomb_hitbox).
-extern const u8 bomb_hitbox[];
 void BombWallCk(Entity *e); // original BombWallCk(OBJ_WORK_*)
 
 #endif

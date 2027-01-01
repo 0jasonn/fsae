@@ -16,7 +16,16 @@ extern u8 set58_bodyState[];
 extern u8 randomSetWorks[];
 extern u8 data_02134ad4[];
 extern u8 data_02134ae4[];
-extern const ResIDTranslate2 objColorThemeIdTable[];
+
+// Resource ids that the theme (gameState.themeNo 1 to 5) replaces, for the palettes GetObjColor loads
+static const ResIDTranslate2 objColorThemeIdTable[] = {
+    {0x8, {0x50, 0x5b, 0x8, 0x50, 0x8}},
+    {0x9, {0x51, 0x5c, 0x9, 0x51, 0x9}},
+    {0xa, {0x52, 0x5d, 0xa, 0x52, 0xa}},
+    {0x61, {0x74, 0x75, 0x73, 0x74, 0x73}},
+    {0xd, {0x49, 0x54, 0xd, 0x49, 0x54}},
+    {0xb, {0x4a, 0x55, 0xb, 0x4a, 0x55}},
+};
 
 // InitObjColor (0x02027dc4): empties the records (refCount 0xff, id 0xff, count 0), then clears refCount and id of the
 // records from data_02134ad4 to data_02134ae4.

@@ -3191,7 +3191,7 @@ from:0x020277f8 kind:load to:0x021361a0 module:main
 from:0x020277fc kind:load to:0x020cf842 module:main
 from:0x02027870 kind:arm_call to:0x0202777c module:main
 from:0x02027884 kind:load to:0x0212c618 module:main
-from:0x02027888 kind:load to:0x020cf85a module:main
+from:0x02027888 kind:load to:0x020cf842 add:0x18 module:main
 from:0x0202788c kind:load to:0x021361a0 module:main
 from:0x02027890 kind:load to:0x020cf82d module:main
 from:0x02027924 kind:load to:0x0212c618 module:main

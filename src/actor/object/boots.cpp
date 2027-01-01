@@ -10,9 +10,13 @@
 
 // Boots actor (module boots): the object that carries the hitbox and hit checks of the boots a player wears.
 
-extern const EntityFunc boots_actions[]; // state handlers, indexed by e->action
-
 void boots_move(Entity *e);
+
+static const EntityFunc boots_actions[] = {boots_init, boots_move}; // state handlers, indexed by e->action
+// Hitbox (x offset, y offset, half width, half height) of the boots, four bytes per direction (animationState >> 1)
+static const s8 boots_hitboxRects[] = {0, -18, 6, 8, 16, 0, 8, 6, 2, 11, 6, 8, -16, 0, 8, 6};
+// (x, y) offset of the map cell that is checked, per direction
+static const s8 boots_cellCheckOffsets[] = {0, -12, 12, 0, 0, 12, -12, 0};
 
 // Boots main: runs the state handler while the game is not frozen, then the common object update.
 void Boots(Entity *e) {
@@ -81,9 +85,6 @@ void boots_move(Entity *e) {
     }
     e->spriteSettings.draw = e->statusFlags = 0;
 }
-
-extern const s8 boots_hitboxRects[];           // hitbox offsets, four bytes per pair of animation states
-extern const s8 boots_cellCheckOffsets[];           // (x, y) offsets per animation state, pairs of signed bytes
 
 // Matches the boots to the owner: direction, flip, frame (only during owner animations 0x9c to 0x9f) and hitbox, and
 // checks the map cell at the offset for that direction.

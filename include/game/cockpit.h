@@ -12,7 +12,7 @@ void bg_trans_body(void);                // original bg_trans_body()
 extern "C" void func_02027778(void);     // empty function, purpose unknown
 void heart_disp(void);
 void kakera_disp(void);                  // original kakera_disp()
-void kinomi_write(void);                 // original kinomi_write()                   // original heart_disp()
+void kinomi_write(void);                 // original kinomi_write()
 void rupee_disp(void);                   // original rupee_disp()
 void addrupee_disp(void);                // original addrupee_disp()
 
@@ -39,6 +39,6 @@ void CockpitRecovery(u8 kind, u8 amount);
 
 void cockpit_call_check(void); // 0x02027bd0, src/game/cockpit_call_check.cpp
 
-void kakera_write(const u8 *kakera); // 0x0202777c, src/game/kakera.cpp
+void kakera_write(const u8 *kakera); // 0x0202777c, src/game/cockpit_move.cpp
 
 #endif

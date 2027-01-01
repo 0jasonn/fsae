@@ -18,9 +18,38 @@
 #include "game/cockpit_9.h"
 #include "knife/message/selectiondialog.h"
 
-// Cockpit (HUD) per-frame logic, rupee and heart displays: heartAlart, PinchCheck, pinch_bgm_check, kattiUpdate,
-// cockpit_move, rupeeUpdate, heartUpdate, bg_trans_body, cockpit_bg_trans, cockpit_write_rupee, rupee_disp,
-// addrupee_disp.
+// The cockpit (HUD), debug build modules cockpit, heart_disp, kakera, kinomi and make_item: per-frame logic (alarm,
+// pinch music, katti, rupees, items), drawing of the rupee count, hearts, kakera and kinomi meters and item icons into
+// the HUD, and their tables.
+
+// Offset of the graphic of each item inside the item cell block, by item number. Items 0 and 1 have no graphic of
+// their own; their entries point at the start of cockpitObj.
+static u32 itemGfxOffset9 = 0x180;
+static u32 itemGfxOffset10 = 0x380; // also item 17
+static u32 itemGfxOffset4 = 0x300;
+static u32 itemGfxOffset6 = 0x400;
+static u32 itemGfxOffset7 = 0x100;
+static u32 itemGfxOffset8 = 0x480;
+static u32 itemGfxOffset3 = 0x200;
+static u32 itemGfxOffset2 = 0x80;
+// Offset and resource id of the katti graphic of each defense level
+static u32 kattiGfxOffsets[] = {0x200, 0, 0};
+static u32 kattiGfxResIds[] = {0x9c, 0x9f, 0xa0};
+static u32 itemGfxOffset11 = 0x780;
+static u32 itemGfxOffset12 = 0x680;
+static u32 itemGfxOffset13 = 0x500;
+static u32 itemGfxOffset15 = 0x600;
+static u32 itemGfxOffset16 = 0x280;
+static u32 itemGfxOffset14 = 0x580;
+// Tile attributes of the blinking rupee icon while a rupee bonus runs, by cockpitObj.frame / 8
+static const u16 rupeeBonusBlinkAttrs[] = {0x53, 0x3053, 0x1053, 0x3053, 0x2053, 0x3053};
+static u32 itemGfxOffset5 = 0x780;
+u32 *itemGfxOffsets[] = {
+    (u32 *)&cockpitObj, (u32 *)&cockpitObj, &itemGfxOffset2, &itemGfxOffset3, &itemGfxOffset4, &itemGfxOffset5,
+    &itemGfxOffset6, &itemGfxOffset7, &itemGfxOffset8, &itemGfxOffset9, &itemGfxOffset10, &itemGfxOffset11,
+    &itemGfxOffset12, &itemGfxOffset13, &itemGfxOffset14, &itemGfxOffset15, &itemGfxOffset16, &itemGfxOffset10,
+};
+extern const u8 itemPaletteNos[] = {15, 3, 0, 0, 1, 15, 1, 0, 2, 1, 0, 15, 3, 0, 1, 3, 1}; // by item number
 
 // Plays the heart alarm (sound 0x25) when the alarm timer is clear and the heart block is at most 0x10.
 void heartAlart(void) {
@@ -374,4 +403,237 @@ void addrupee_disp(void) {
         page[0] = 0x31;
         page[0x20] = 0x51;
     }
+}
+
+// heart_disp() (0x0202765c): draws the heart meter into the HUD tile map. cockpitState.heartKind is the number of
+// heart containers and cockpitState.hearts the displayed health in eighths of a heart. Every container is one tile
+// on the upper row and one on the lower row, ten per line; the first line is at map + 0x21 tiles and the second
+// one starts after container 9.
+#pragma opt_strength_reduction off
+#pragma opt_lifetimes off
+void heart_disp(void) {
+    u16 i;
+    u16 *row;
+    s16 health;
+    u16 *map;
+
+    map = (u16 *)hudTileMap[cockpitState.bufferIndex];
+    health = cockpitState.hearts;
+    row = map + 0x21;
+    for (i = 0; i < cockpitState.heartKind; i++) {
+        u16 col = i % 10;
+        if (health > 8) {
+            row[col] = 0x10;
+            row[col + 0x20] = 0x16;
+        } else if (health > 0) {
+            row[col] = (health == 1) ? 0x13 : 0x14 - health / 2;
+            row[col + 0x20] = 0x16;
+        } else {
+            row[col] = 0x14;
+            row[col + 0x20] = 0x16;
+        }
+        health -= 8;
+        if (health < 0) {
+            health = 0;
+        }
+        if (i == 9) {
+            row = map + 0x41;
+        }
+    }
+    row = (u16 *)hudTileMap[cockpitState.bufferIndex];
+    row[0x20] = 0x15;
+    if (cockpitState.heartKind > 10) {
+        row[0x40] = 0x15;
+    }
+}
+#pragma opt_strength_reduction reset
+#pragma opt_lifetimes reset
+
+// Empty: cockpit_load and CockpitOn call it where the cockpit graphics are set up.
+void func_02027778(void) {
+}
+
+// Tile patterns of the kakera meter, 3 by 2 each: an empty piece, a filled piece and the top and bottom of the frame
+static const u16 kakeraPieceTiles[] = {
+    0x33,  0x32,  0x34,  0x33,  0x52,  0x34,  // empty piece
+    0x2b,  0x2f,  0x34,  0x4b,  0x4f,  0x34,  // filled piece
+    0x35,  0x36,  0x37,  0x835, 0x836, 0x837, // top and bottom of the frame
+};
+// Sources of kakera_write for the fill levels 0 to 4, four pieces each
+static const u8 kakeraFillPieces[] = {0, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 0, 1, 1, 1, 0, 1, 1, 1, 1};
+
+// Original name from the debug build: kakera_write(unsigned char const*).
+// Writes four kakera tiles: each source byte selects a 6-halfword tile pattern, written as a 3 by 2 block into the
+// screen block of the current cockpit page (block at 0x1a8, rows 0x40 halfwords apart).
+void kakera_write(const u8 *kakera) {
+    u16 *dst;
+    u8 count;
+    u8 index;
+    const u16 *pattern;
+
+    dst = (u16 *)(hudTileMap[cockpitState.bufferIndex] + 0x1a8);
+    count = 4;
+    do {
+        index = *kakera++;
+        pattern = kakeraPieceTiles + index * 6;
+        dst[0] = pattern[0];
+        dst[1] = pattern[1];
+        dst[2] = pattern[2];
+        dst[0x20] = pattern[3];
+        dst[0x21] = pattern[4];
+        dst[0x22] = pattern[5];
+        dst += 0x40;
+        count--;
+    } while (count != 0);
+}
+
+// Draws the kakera frame (two rows of three tiles) and then the filled pieces for the current fill level.
+#pragma opt_propagation off
+void kakera_disp(void) {
+    u16 *block = (u16 *)(hudTileMap[cockpitState.bufferIndex]);
+    const u16 *src = kakeraPieceTiles + 12;
+    u16 *row = block + 0xb4;
+    u32 level;
+
+    row[0] = src[0];
+    row[1] = src[1];
+    row[2] = src[2];
+    row = block + 0x1d4;
+    row[0] = src[3];
+    row[1] = src[4];
+    row[2] = src[5];
+    level = cockpitState.kakeraCount;
+    if (level <= 4) {
+        level = level << 2;
+    } else {
+        level = 0x10;
+    }
+    kakera_write(kakeraFillPieces + level);
+    cockpitState.redraw = 1;
+}
+#pragma opt_propagation reset
+
+// Original name from the debug build: kinomi_disp().
+// The nine rows of the kinomi frame, six tile words each
+static const u16 kinomiFrameTiles[][6] = {
+    {0x35, 0x36, 0x36, 0x36, 0x36, 0x37}, {0x33, 0x38, 0x4a, 0xc, 0xc, 0x34},
+    {0x835, 0x836, 0x836, 0x836, 0x836, 0x837}, {0x35, 0x36, 0x36, 0x36, 0x36, 0x37},
+    {0x33, 0x39, 0x4a, 0xc, 0xc, 0x34}, {0x835, 0x836, 0x836, 0x836, 0x836, 0x837},
+    {0x35, 0x36, 0x36, 0x36, 0x36, 0x37}, {0x33, 0x3a, 0x4a, 0xc, 0xc, 0x34},
+    {0x835, 0x836, 0x836, 0x836, 0x836, 0x837},
+};
+
+// Writes nine six-halfword rows (rows 5 to 13 of the screen block, 0x40 bytes apart, starting at block + 8) from the
+// table kinomiFrameTiles, then sets cockpitState.redraw.
+void kinomi_disp(void) {
+    u8 *block;
+    u16 *row;
+    const u16 *table;
+    s32 index;
+    u8 i;
+
+    block = hudTileMap[cockpitState.bufferIndex];
+    table = kinomiFrameTiles[0];
+    i = 0;
+    do {
+        index = ((i + 5) << 8) / 8;
+        row = (u16 *)(block + 8) + index;
+        row[0] = table[0];
+        row[1] = table[1];
+        row[2] = table[2];
+        row[3] = table[3];
+        row[4] = table[4];
+        row[5] = table[5];
+        table += 6;
+        i++;
+    } while (i < 9);
+    cockpitState.redraw = 1;
+}
+
+void kinomi_write_sub(u16 *dst, u8 mode, u16 value);
+
+// kinomi_write (0x02027930): three kinomi tile pairs in the block selected by cockpitState.bufferIndex (0x800 bytes each). Each
+// pair takes its mode from one of the 2-bit nutBits fields of the current player (localPlayerWork).
+void kinomi_write(void) {
+    kinomi_write_sub((u16 *)(hudTileMap[cockpitState.bufferIndex] + 0x8e + 0x100), localPlayerWork->nutBits.power, 0x2e);
+    kinomi_write_sub((u16 *)(hudTileMap[cockpitState.bufferIndex] + 0x4e + 0x200), localPlayerWork->nutBits.defense, 0x102d);
+    kinomi_write_sub((u16 *)(hudTileMap[cockpitState.bufferIndex] + 0xe + 0x300), localPlayerWork->nutBits.speed, 0x202c);
+}
+
+// Writes two tile words at dst: mode 0 blanks both with tile 0xc, mode 1 writes value then 0xc, any other mode writes
+// value twice.
+void kinomi_write_sub(u16 *dst, u8 mode, u16 value) {
+    switch (mode) {
+    case 0:
+        dst[0] = 0xc;
+        dst[1] = 0xc;
+        return;
+    case 1:
+        dst[0] = value;
+        dst[1] = 0xc;
+        return;
+    default:
+        dst[0] = value;
+        dst[1] = value;
+        return;
+    }
+}
+
+// make_item_color (0x02027a10): sets the palette bank (bits 12..15) of the first HUD tile word from the
+// item's colour table entry. Item 7 becomes 4 when the byte at +0xe is 2, otherwise it stays 7.
+void make_item_color(void) {
+    u8 colorIndex;
+
+    colorIndex = cockpitState.item;
+    if (colorIndex == 7) {
+        colorIndex = (cockpitState.itemState == 2) ? 4 : 7;
+    }
+    cockpitObj.entries[0].tileWord = (cockpitObj.entries[0].tileWord & ~0xf000) | (((u32)itemPaletteNos[colorIndex] << 28) >> 16);
+}
+
+// make_item_color_2p (0x02027a64): the same for the second player's item, bytes +0x2c and +0x2d, word at +0x14.
+void make_item_color_2p(void) {
+    u8 colorIndex;
+
+    colorIndex = cockpitState.item2p;
+    if (colorIndex == 7) {
+        colorIndex = (cockpitState.itemState2p == 2) ? 4 : 7;
+    }
+    cockpitObj.entries[1].tileWord = (cockpitObj.entries[1].tileWord & ~0xf000) | (((u32)itemPaletteNos[colorIndex] << 28) >> 16);
+}
+
+// make_item_char (0x02027ab8): when the item index at +0xc is not 0, copies 0x80 bytes of item graphics to 0x06405d00.
+// The graphics come from Zelda resource 0x287 when the state byte at 0x8e is 1 or 4, otherwise from 0xa1, offset by the
+// table entry of the item index.
+void make_item_char(void) {
+    u8 *graphics;
+    s32 useAltResource;
+
+    if (cockpitState.item == 0) {
+        return;
+    }
+    useAltResource = gameState.themeNo == 1 || gameState.themeNo == 4;
+    if (useAltResource) {
+        graphics = KnifeApp_getZeldaResource_08ddcc(KnifeApp_getInstance(), 0x287);
+    } else {
+        graphics = KnifeApp_getZeldaResource_08ddcc(KnifeApp_getInstance(), 0xa1);
+    }
+    QueueDma(0x6405d00, graphics + *itemGfxOffsets[cockpitState.item], 0x80);
+}
+
+// make_item_char_2p (0x02027b44): the same for the second player, index at +0x2c, destination 0x06405d80.
+void make_item_char_2p(void) {
+    u8 *graphics;
+    s32 useAltResource;
+
+    if (cockpitState.item2p == 0) {
+        return;
+    }
+    useAltResource = gameState.themeNo == 1 || gameState.themeNo == 4;
+    if (useAltResource) {
+        graphics = KnifeApp_getZeldaResource_08ddcc(KnifeApp_getInstance(), 0x287);
+    } else {
+        graphics = KnifeApp_getZeldaResource_08ddcc(KnifeApp_getInstance(), 0xa1);
+    }
+    QueueDma(0x6405d80, graphics + *itemGfxOffsets[cockpitState.item2p], 0x80);
 }
