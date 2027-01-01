@@ -5,8 +5,7 @@
 #include "actor/object/setcommon.h"
 #include "game/area_origin.h"
 
-// Matsuri (festival) actor. The table names are provisional.
-extern const EntityFunc matsuri_actions[]; // matsuri_actions, indexed by e->action
+// Matsuri (festival) actor.
 
 // Entity overlay: u32 at 0x60 holds the flags this actor waits for (set in matsuri_init from ParseTypeBits).
 typedef struct Vars_Matsuri {

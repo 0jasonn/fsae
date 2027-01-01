@@ -2802,18 +2802,22 @@ src/actor/object/set_item_add.cpp:
 src/actor/object/set0a.cpp:
     complete
     .text       start:0x02057c64 end:0x02057e4c
+    .rodata     start:0x020d878c end:0x020d8850
 
 src/actor/object/set0b.cpp:
     complete
-    .text       start:0x02057e4c end:0x02058008
+    .text       start:0x02057e4c end:0x02057fec
+    .data       start:0x02115398 end:0x021153a8
 
 src/actor/object/set0c.cpp:
     complete
-    .text       start:0x02058008 end:0x0205819c
+    .text       start:0x02057fec end:0x0205819c
+    .rodata     start:0x020d8850 end:0x020d8870
 
 src/actor/object/set0d.cpp:
     complete
     .text       start:0x0205819c end:0x02058c54
+    .data       start:0x021153a8 end:0x021154f0
 
 src/actor/object/set0e.cpp:
     complete
@@ -2821,59 +2825,47 @@ src/actor/object/set0e.cpp:
 
 src/actor/object/set01.cpp:
     complete
-    .text       start:0x02058d50 end:0x02058fc0
-
-src/actor/object/set01_boss2.cpp:
-    complete
-    .text       start:0x02058fc0 end:0x020591a4
+    .text       start:0x02058d50 end:0x020591a4
+    .rodata     start:0x020d8870 end:0x020d8904
+    .data       start:0x021154f0 end:0x02115504
 
 src/actor/object/set1a.cpp:
     complete
     .text       start:0x020591a4 end:0x02059258
+    .rodata     start:0x020d8904 end:0x020d8918
+    .data       start:0x02115504 end:0x02115510
 
 src/actor/object/parasw.cpp:
     complete
-    .text       start:0x02059258 end:0x02059678
+    .text       start:0x02059258 end:0x0205965c
+    .data       start:0x02115510 end:0x02115580
 
 src/actor/object/taimatsu.cpp:
     complete
-    .text       start:0x02059678 end:0x02059b24
+    .text       start:0x0205965c end:0x02059b24
+    .rodata     start:0x020d8918 end:0x020d8948
+    .data       start:0x02115580 end:0x021155a4
 
 src/actor/object/matsuri.cpp:
     complete
     .text       start:0x02059b24 end:0x02059d74
+    .data       start:0x021155a4 end:0x021155b8
 
 src/actor/object/block_neta.cpp:
     complete
-    .text       start:0x02059d74 end:0x02059d90
-
-src/actor/object/block_neta00.cpp:
-    complete
-    .text       start:0x02059d90 end:0x02059e7c
-
-src/actor/object/space_key.cpp:
-    complete
-    .text       start:0x02059e7c end:0x02059ee8
-
-src/actor/object/idoyukaSp.cpp:
-    complete
-    .text       start:0x02059ee8 end:0x02059fbc
+    .text       start:0x02059d74 end:0x02059fbc
+    .data       start:0x021155b8 end:0x02115628
 
 src/actor/object/set1f.cpp:
     complete
-    .text       start:0x02059fbc end:0x02059fd8
-
-src/actor/object/set1f_init.cpp:
-    complete
-    .text       start:0x02059fd8 end:0x0205a050
-
-src/actor/object/set1f_move.cpp:
-    complete
-    .text       start:0x0205a050 end:0x0205a090
+    .text       start:0x02059fbc end:0x0205a090
+    .data       start:0x02115628 end:0x0211564c
 
 src/actor/object/set02.cpp:
     complete
     .text       start:0x0205a090 end:0x0205a42c
+    .rodata     start:0x020d8948 end:0x020d8a10
+    .data       start:0x0211564c end:0x0211572c
 
 src/actor/object/connect.cpp:
     complete
@@ -2886,6 +2878,7 @@ src/actor/object/connect_btn.cpp:
 src/actor/object/set2a.cpp:
     complete
     .text       start:0x0205a4ec end:0x0205a594
+    .rodata     start:0x020d8a10 end:0x020d8a34
 
 src/actor/object/set2b.cpp:
     complete
@@ -2894,6 +2887,7 @@ src/actor/object/set2b.cpp:
 src/actor/object/set2c.cpp:
     complete
     .text       start:0x0205a73c end:0x0205a80c
+    .data       start:0x0211572c end:0x02115734
 
 src/actor/object/set2d.cpp:
     complete
@@ -2905,131 +2899,102 @@ src/actor/object/ashimoto.cpp:
 
 src/actor/object/set2e.cpp:
     complete
-    .text       start:0x0205a9f8 end:0x0205ad24
-
-src/actor/object/set51.cpp:
-    complete
-    .text       start:0x0205ad24 end:0x0205aed8
+    .text       start:0x0205a9f8 end:0x0205aed8
+    .rodata     start:0x020d8a34 end:0x020d8a4c
+    .data       start:0x02115734 end:0x02115764
 
 src/actor/object/set2f.cpp:
     complete
     .text       start:0x0205aed8 end:0x0205b0bc
+    .rodata     start:0x020d8a4c end:0x020d8a5c
 
 src/actor/object/set03.cpp:
     complete
     .text       start:0x0205b0bc end:0x0205b5bc
+    .rodata     start:0x020d8a5c end:0x020d8a74
 
 src/actor/object/fumi.cpp:
     complete
     .text       start:0x0205b5bc end:0x0205b67c
 
-src/actor/object/zeldafade.cpp:
-    complete
-    .text       start:0x0205b67c end:0x0205b730
-
 src/actor/object/set3a.cpp:
     complete
-    .text       start:0x0205b730 end:0x0205b768
-
-src/actor/object/zfade_init.cpp:
-    complete
-    .text       start:0x0205b768 end:0x0205b800
-
-src/actor/object/zfade_move.cpp:
-    complete
-    .text       start:0x0205b800 end:0x0205b988
+    .text       start:0x0205b67c end:0x0205b988
+    .data       start:0x02115764 end:0x021157a8
 
 src/actor/object/zfade.cpp:
     complete
-    .text       start:0x0205b988 end:0x0205b9a4
-
-src/actor/object/nameplate.cpp:
-    complete
-    .text       start:0x0205b9a4 end:0x0205bd60
-
-src/actor/object/barmaster.cpp:
-    complete
-    .text       start:0x0205bd60 end:0x0205c03c
-
-src/actor/object/option.cpp:
-    complete
-    .text       start:0x0205c03c end:0x0205caf0
+    .text       start:0x0205b988 end:0x0205caf0
+    .rodata     start:0x020d8a74 end:0x020d8c00
+    .data       start:0x021157a8 end:0x02115864
 
 src/actor/object/set3c.cpp:
     complete
     .text       start:0x0205caf0 end:0x0205ceec
+    .rodata     start:0x020d8c00 end:0x020d8c24
 
 src/actor/object/set3d.cpp:
     complete
     .text       start:0x0205ceec end:0x0205d9d4
+    .rodata     start:0x020d8c24 end:0x020d8c3c
+    .data       start:0x02115864 end:0x02115870
 
 src/actor/object/set3e.cpp:
     complete
     .text       start:0x0205d9d4 end:0x0205dc90
+    .rodata     start:0x020d8c3c end:0x020d8c60
 
 src/actor/object/set3f.cpp:
     complete
-    .text       start:0x0205dc90 end:0x0205dd0c
+    .text       start:0x0205dc90 end:0x0205dcf0
+    .rodata     start:0x020d8c60 end:0x020d8c80
 
 src/actor/object/warpcenter.cpp:
     complete
-    .text       start:0x0205dd0c end:0x0205de34
-
-src/actor/object/warphole.cpp:
-    complete
-    .text       start:0x0205de34 end:0x0205e18c
+    .text       start:0x0205dcf0 end:0x0205e18c
+    .rodata     start:0x020d8c80 end:0x020d8d00
+    .data       start:0x02115870 end:0x02115880
 
 src/actor/object/set4a.cpp:
     complete
     .text       start:0x0205e18c end:0x0205e280
+    .rodata     start:0x020d8d00 end:0x020d8d68
 
 src/actor/object/set4b.cpp:
     complete
     .text       start:0x0205e280 end:0x0205e3b8
+    .rodata     start:0x020d8d68 end:0x020d8d78
+    .data       start:0x02115880 end:0x021158a0
 
 src/actor/object/set4c.cpp:
     complete
     .text       start:0x0205e3b8 end:0x0205e53c
+    .rodata     start:0x020d8d78 end:0x020d8ef0
 
 src/actor/object/set4d.cpp:
     complete
     .text       start:0x0205e53c end:0x0205e620
+    .data       start:0x021158a0 end:0x021158a8
 
 src/actor/object/set4e.cpp:
     complete
     .text       start:0x0205e620 end:0x0205e87c
+    .data       start:0x021158a8 end:0x021158f0
 
 src/actor/object/set4f.cpp:
     complete
-    .text       start:0x0205e87c end:0x0205e914
-
-src/actor/object/set4f_move.cpp:
-    complete
-    .text       start:0x0205e914 end:0x0205e9c0
+    .text       start:0x0205e87c end:0x0205e9c0
+    .rodata     start:0x020d8ef0 end:0x020d8f08
 
 src/actor/object/pot.cpp:
     complete
-    .text       start:0x0205e9c0 end:0x0205ed90
-
-src/actor/object/grass.cpp:
-    complete
-    .text       start:0x0205ed90 end:0x0205ee78
-
-src/actor/object/pot_states.cpp:
-    complete
-    .text       start:0x0205ee78 end:0x0205f448
+    .text       start:0x0205e9c0 end:0x0205f448
+    .data       start:0x021158f0 end:0x0211598c
 
 src/actor/object/op_fairy.cpp:
     complete
-    .text       start:0x0205f448 end:0x0205f78c
-
-src/actor/object/ed_fairy.cpp:
-    complete
-    .text       start:0x0205f78c end:0x0205f84c
-
-src/actor/object/ed_fin.cpp:
-    complete
-    .text       start:0x0205f84c end:0x0205f928
+    .text       start:0x0205f448 end:0x0205f928
+    .data       start:0x0211598c end:0x021159ec
 
 src/actor/object/set5b.cpp:
     complete
@@ -3038,20 +3003,23 @@ src/actor/object/set5b.cpp:
 src/actor/object/set5c_block.cpp:
     complete
     .text       start:0x0205f9b8 end:0x0205fb38
+    .data       start:0x021159ec end:0x021159f8
 
 src/actor/object/set5d.cpp:
     complete
     .text       start:0x0205fb38 end:0x0205ffd4
-    .rodata     start:0x020d9028 end:0x020d904c
+    .rodata     start:0x020d8f08 end:0x020d90a0
     .data       start:0x021159f8 end:0x02115a20
 
 src/actor/object/set5e.cpp:
     complete
     .text       start:0x0205ffd4 end:0x02060104
+    .rodata     start:0x020d90a0 end:0x020d90a8
 
 src/actor/object/set5f.cpp:
     complete
     .text       start:0x02060104 end:0x02060a70
+    .rodata     start:0x020d90a8 end:0x020d91d4
 
 src/actor/object/gufu.cpp:
     complete

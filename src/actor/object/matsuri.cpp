@@ -5,6 +5,15 @@
 // Matsuri actor (module matsuri; matsuri = festival), set object 0x1d: once its switch flags are set, creates objects
 // at random cells of a rectangle for a while, then sets a flag.
 
+void matsuri_init(Entity *e);
+void matsuri_wait(Entity *e);
+void matsuri_ma(Entity *e);
+void matsuri_ma2(Entity *e);
+void matsuri_move(Entity *e);
+
+// Handler of every action
+static EntityFunc matsuri_actions[] = {matsuri_init, matsuri_wait, matsuri_ma, matsuri_ma2, matsuri_move};
+
 // Runs the handler of the current action. (Provisional name.)
 void matsuri(Entity *e) {
     matsuri_actions[e->action](e);

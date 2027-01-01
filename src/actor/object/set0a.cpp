@@ -6,8 +6,33 @@
 
 // Enemy appearing effect (module set0a), set object 0x0a: after a delay plays the effect and creates the enemy.
 
-extern const EntityFunc set0a_actions[];
 extern u8 encntSharedState;
+
+void set0a_init(Entity *e);
+void set0a_wait(Entity *e);
+void set0a_move(Entity *e);
+
+// Animations: frame index, duration, flip and frame bits of every step.
+static const u8 set0a_anim[] = {
+    0, 3, 0, 0x40, 1, 3, 0, 0, 2, 3, 0, 0, 3, 3, 0, 0x40, 4, 3, 0, 0, 5, 3, 0, 0,
+    6, 3, 0, 0x40, 7, 3, 0, 0, 8, 3, 0, 0, 9, 3, 0, 0x40, 10, 3, 0, 0, 11, 3, 0, 0,
+    12, 3, 0, 0x40, 13, 3, 0, 0, 14, 3, 0, 0, 15, 3, 0, 0x40, 16, 3, 0, 0, 17, 3, 0, 0,
+    18, 3, 0, 0x40, 19, 3, 0, 1, 20, 3, 0, 0, 21, 3, 0, 0x80,
+};
+static const u8 set0a_altAnim[] = {
+    0, 3, 0, 0x40, 1, 3, 0, 0, 2, 3, 0, 0, 3, 3, 0, 0, 4, 3, 0, 0, 5, 3, 0, 0,
+    2, 3, 0, 0, 3, 3, 0, 0, 4, 3, 0, 0, 5, 3, 0, 0, 2, 3, 0, 0, 3, 3, 0, 0,
+    4, 3, 0, 0, 5, 3, 0, 0, 6, 3, 0, 0, 7, 3, 0, 1, 7, 255, 0, 0x80,
+};
+extern const u8 *const set0a_anims[] = {set0a_anim};
+
+static const EntityFunc set0a_actions[] = {set0a_init, set0a_wait, set0a_move}; // handler of every action
+// One bit per setKind: these kinds use set0a_altAnims
+static const u8 set0a_kindBits[] = {
+    0x00, 0x00, 0x00, 0x10, 0x00, 0x01, 0x00, 0x00, 0x00, 0x00,
+    0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+};
+extern const u8 *const set0a_altAnims[] = {set0a_altAnim};
 
 // Runs the handler of the current action; with retainFlag set removes itself when encntSharedState is 0.
 void Set0a(Entity *e) {
@@ -35,8 +60,6 @@ void set0a_wait(Entity *e) {
     }
     set0a_moveset(e);
 }
-
-extern const u8 set0a_kindBits[];
 
 // Animates: frame 1 creates the enemy, frame bit 6 plays a sound, frame bit 7 ends the effect.
 void set0a_move(Entity *e) {

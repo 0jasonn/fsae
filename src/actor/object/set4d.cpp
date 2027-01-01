@@ -5,12 +5,15 @@
 
 // Actor set4d: sets and clears area mask bits according to the values that the set40 handles put in set40Slots.
 
-extern const EntityFunc set4d_states[]; // state table indexed by e->action
-
 typedef struct Vars_Set4d {
     /* 00 */ u8 unk_00[0x60];
     /* 60 */ const u16 *info; // GetInfoAdrs(areaIndex, type): records of key, low, high ended by 0xffff
 } Vars_Set4d;
+
+void set4d_init(Entity *e);
+void set4d_move(Entity *e);
+
+static EntityFunc set4d_states[] = {set4d_init, set4d_move}; // indexed by e->action
 
 // Runs the handler of the current action.
 void Set4d(Entity *e) {

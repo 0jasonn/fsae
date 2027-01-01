@@ -4,7 +4,10 @@
 
 // Actor set5e: something hidden in a map cell that comes out when the cell changes.
 
-extern const EntityFunc set5e_states[]; // state table indexed by e->action
+void set5e_init(Entity *e);
+void set5e_move(Entity *e);
+
+static const EntityFunc set5e_states[] = {set5e_init, set5e_move}; // indexed by e->action
 
 // Runs the handler of the current action.
 void Set5e(Entity *e) {

@@ -5,6 +5,29 @@
 // Actor taimatsu, a torch (taimatsu) puzzle: one actor holds the torch cells, the other lights six torches in turn and
 // checks that the player lights their six in the same order.
 
+void tp01_wait(Entity *e);
+void tp01_init(Entity *e);
+void tp01_move(Entity *e);
+void tp01_check(Entity *e);
+void tp00_move(Entity *e);
+void taimatsu_puzzle_00(Entity *e);
+void taimatsu_puzzle_01(Entity *e);
+
+static EntityFunc taimatsu01_actions[] = {tp01_wait, tp01_init, tp01_move, tp01_check}; // indexed by e->action
+// (x, y) offset of each of the 12 torches
+static const u16 taimatsu_pairTable[] = {
+    88,  104, 88,  152, 136, 104, 136, 152,
+    184, 104, 184, 152, 248, 104, 248, 152,
+    296, 104, 296, 152, 344, 104, 344, 152,
+};
+static EntityFunc taimatsu00_actions[] = {tp00_init, tp00_wait, tp00_move}; // indexed by e->action
+static EntityFunc set1c_typeActions[] = {taimatsu_puzzle_00, taimatsu_puzzle_01}; // indexed by e->type
+
+// Set object 0x1c: runs the torch puzzle of e->type (taimatsu_puzzle_00 or _01).
+void Set1c(Entity *e) {
+    set1c_typeActions[e->type](e);
+}
+
 // Runs the handler of the current action of the actor that holds the torch cells.
 void taimatsu_puzzle_00(Entity *e) {
     taimatsu00_actions[e->action](e);

@@ -2,10 +2,18 @@
 #include "global.h"
 #include "engine/map_state.h"
 
-// Actor set3f: a still picture (animation = type) drawn on its layer. The file also holds set04_typeDispatch.
+// Actor set3f: a still picture (animation = type) drawn on its layer.
 
-extern const EntityFunc set3f_actions[]; // state table indexed by e->action
-extern const EntityFunc set04_typeActions[]; // state table indexed by e->type
+void set3f_init(Entity *e);
+void set3f_nop(Entity *e);
+
+static const EntityFunc set3f_actions[] = {set3f_init, set3f_nop}; // indexed by e->action
+
+// Animations: frame index, duration, flip and frame bits of every step.
+static const u8 set3f_anim0[] = {0, 255, 0, 0x80};
+static const u8 set3f_anim1[] = {1, 255, 0, 0x80};
+static const u8 set3f_anim2[] = {2, 255, 0, 0x80};
+extern const u8 *const set3f_anims[] = {set3f_anim0, set3f_anim1, set3f_anim2};
 
 // Runs the handler of the current action.
 void Set3f(Entity *e) {
@@ -23,9 +31,4 @@ void set3f_init(Entity *e) {
 
 // Empty: there is nothing to do after the init.
 void set3f_nop(Entity *e) {
-}
-
-// Runs the set04 handler for the type of the actor.
-void set04_typeDispatch(Entity *e) {
-    set04_typeActions[e->type](e);
 }

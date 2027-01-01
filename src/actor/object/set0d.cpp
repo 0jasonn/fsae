@@ -14,6 +14,78 @@
 // Set0d actor (module set0d): the objects of the ranking screen, selected by type through set0d_typeActions: the two
 // crystals, the plate, the rupee digits, the coin, the rank plate, the sparkle and the center piece.
 
+extern "C" void coin_init(Entity *e);
+void coin_move(Entity *e);
+void coin_wait(Entity *e);
+void cry1_init(Entity *e);
+void cry1_move(Entity *e);
+void crystal0(Entity *e);
+void crystal1(Entity *e);
+void cry1_plate(Entity *e);
+void rupee1(Entity *e);
+void rupee10(Entity *e);
+void rupee100(Entity *e);
+void rupee1000(Entity *e);
+void rupee10000(Entity *e);
+void coin(Entity *e);
+void rank_plate(Entity *e);
+void center(Entity *e);
+void plate_move(Entity *e);
+void cry0_init(Entity *e);
+void cry0_move(Entity *e);
+
+// Animations: frame index, duration, flip and frame bits of every step; bit 0x80 ends the list and is followed by the
+// number of bytes to go back.
+static u8 set0d_anim0[] = {0, 255, 0, 0x80};
+static u8 set0d_anim1[] = {1, 255, 0, 0x80};
+static u8 set0d_anim2[] = {2, 255, 0, 0x80};
+static u8 set0d_anim3[] = {3, 255, 0, 0x80};
+static u8 set0d_anim4[] = {4, 255, 0, 0x80};
+static u8 set0d_anim5[] = {5, 255, 0, 0x80};
+static u8 set0d_anim6[] = {6, 255, 0, 0x80};
+static u8 set0d_anim7[] = {7, 255, 0, 0x80};
+static u8 set0d_anim8[] = {8, 255, 0, 0x80};
+static u8 set0d_anim9[] = {9, 255, 0, 0x80};
+static u8 set0d_anim10[] = {10, 255, 0, 0x80};
+static u8 set0d_anim11[] = {11, 255, 0, 0x80};
+static u8 set0d_anim12[] = {12, 255, 0, 0x80};
+static u8 set0d_anim13[] = {13, 255, 0, 0x80};
+static u8 set0d_anim14[] = {14, 255, 0, 0x80};
+static u8 set0d_anim15[] = {15, 255, 0, 0x80};
+static u8 set0d_anim16[] = {16, 255, 0, 0x80};
+static u8 set0d_anim17[] = {17, 255, 0, 0x80};
+static u8 set0d_anim18[] = {18, 255, 0, 0x80};
+static u8 set0d_anim19[] = {19, 255, 0, 0x80};
+static u8 set0d_anim20[] = {20, 255, 0, 0x80};
+static u8 set0d_anim21[] = {21, 255, 0, 0x80};
+static u8 set0d_coinAnim[] = {
+    0, 4, 0, 0, 1, 4, 0, 0, 2, 4, 0, 0, 3, 4, 0, 0, 4, 4, 0, 0, 5, 4, 0, 0,
+    6, 4, 0, 0, 7, 4, 0, 0, 8, 4, 0, 0, 9, 4, 0, 0, 10, 4, 0, 0, 11, 3, 0, 0,
+    11, 1, 0, 0x80, 0x34, 0,
+};
+
+static EntityFunc coin_actions[] = {coin_init, coin_move, coin_wait}; // indexed by e->action
+
+static u8 set0d_coinStillAnim[] = {0, 255, 0, 0x80};
+
+static EntityFunc crystal1_actions[] = {cry1_init, cry1_move}; // indexed by e->action
+
+// Indexed by e->type
+static EntityFunc set0d_typeActions[] = {
+    crystal0, crystal1, cry1_plate, rupee1, rupee10, rupee100, rupee1000, rupee10000, coin, rank_plate, kirakira,
+    center,
+};
+u8 *set0d_coinAnims[] = {set0d_coinAnim, set0d_coinStillAnim};
+
+u8 *set0d_anims[] = {
+    set0d_anim0, set0d_anim1, set0d_anim2, set0d_anim3, set0d_anim4, set0d_anim5, set0d_anim6, set0d_anim7,
+    set0d_anim8, set0d_anim9, set0d_anim10, set0d_anim11, set0d_anim12, set0d_anim13, set0d_anim14, set0d_anim15,
+    set0d_anim16, set0d_anim17, set0d_anim18, set0d_anim19, set0d_anim20, set0d_anim21,
+};
+
+static EntityFunc cry1_plate_actions[] = {plate_init_058460, plate_move}; // indexed by e->action
+static EntityFunc crystal0_actions[] = {cry0_init, cry0_move}; // indexed by e->action
+
 // Set0d, the dispatcher of the types.
 void set0d_typeDispatch(Entity *e) {
     set0d_typeActions[e->type](e);

@@ -29,9 +29,7 @@ typedef struct ZeldaFadeEntry {
     /* 10 */ u16 windowA;    // first argument of InitCircleWindow, high byte taken from displayState
     /* 12 */ u16 windowB;
 } ZeldaFadeEntry;
-extern ZeldaFadeEntry zeldaFadeTable[];
 extern u8 zeldaFadeFlag;                      // 1 while no fade partner is active
-extern const EntityFunc zfade_typeHandlers[]; // indexed by e->type
 
 void zfade_init(Entity *e);     // 0x0205b768
 void zfade_move(Entity *e);     // 0x0205b800

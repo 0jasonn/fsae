@@ -12,8 +12,4 @@ typedef struct Vars_Crystal {
 } Vars_Crystal;
 #define VCRY(e) VARS(Vars_Crystal, e)
 
-extern const EntityFunc crystal0_actions[]; // crystal0_actions, indexed by e->action
-extern const EntityFunc crystal1_actions[]; // crystal1_actions, indexed by e->action
-extern const EntityFunc cry1_plate_actions[]; // cry1_plate_actions, indexed by e->action
-
 #endif

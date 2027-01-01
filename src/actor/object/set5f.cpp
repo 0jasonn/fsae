@@ -8,15 +8,57 @@
 // Actor set5f: the Gufu scene. Type 0 runs it step by step: the players walk in, two messages, a flickering orbit, the
 // second picture shakes and breaks, and enemy 0xf appears. Types 1 and 2 are its other pictures.
 
-extern const EntityFunc set5f_typeHandlers[]; // set5f_typeHandlers, indexed by e->type
-extern const EntityFunc set5f_type0Actions[]; // set5f_type0Actions, indexed by e->action
 #include "engine/map_state.h"
 extern s16 scrollArgs[3];
 extern const s16 trigTable[];
-extern const s8 set5f_kudakeShake[];
-extern const s8 set5f_kudakeEffectOffsets[];
 
 void set5f_plset(Entity *e);
+
+void set5f_type0(Entity *e);
+void set5f_type1(Entity *e);
+void set5f_type2(Entity *e);
+void set5f_type0_init(Entity *e);
+void type0_initWait(Entity *e);
+void type0_plEntrance(Entity *e);
+void type0_meswait(Entity *e);
+void type0_fall(Entity *e);
+void type0_tenmetsu(Entity *e);
+void type0_kudake(Entity *e);
+void type0_plBackJump(Entity *e);
+
+static const EntityFunc set5f_typeHandlers[] = {set5f_type0, set5f_type1, set5f_type2}; // indexed by e->type
+static const s8 set5f_kudakeShake[] = {-1, 1, 1, -1}; // x shake of the breaking picture
+
+// Animations: frame index, duration, flip and frame bits of every step; bit 0x80 ends the list and is followed by the
+// number of bytes to go back.
+static const u8 set5f_anim0[] = {0, 0, 0, 0x80};
+static const u8 set5f_anim1[] = {1, 0, 0, 0x80};
+static const u8 set5f_anim2[] = {
+    0, 7, 0, 0, 1, 7, 0, 0, 2, 7, 0, 0, 3, 7, 0, 0, 4, 7, 0, 0, 5, 7, 0, 0,
+    6, 7, 0, 0, 7, 7, 0, 0, 0, 7, 0, 0, 1, 7, 0, 0, 2, 7, 0, 0, 3, 7, 0, 0,
+    4, 7, 0, 0, 5, 7, 0, 0, 6, 7, 0, 0, 7, 7, 0, 0, 0, 7, 0, 0, 1, 7, 0, 0,
+    2, 7, 0, 0, 3, 7, 0, 0, 4, 7, 0, 0, 5, 7, 0, 0, 6, 7, 0, 0, 7, 7, 0, 0,
+    8, 7, 0, 0, 9, 7, 0, 0, 10, 7, 0, 0, 3, 7, 0, 0, 4, 7, 0, 0, 5, 7, 0, 0,
+    6, 7, 0, 0, 7, 7, 0, 0x80, 0x80, 0,
+};
+static const u8 set5f_anim3[] = {
+    0, 4, 0, 0, 13, 4, 0, 0, 12, 4, 0, 0, 11, 4, 0, 0, 14, 4, 0, 0, 18, 4, 0, 0,
+    19, 4, 0, 0, 20, 4, 0, 0, 21, 4, 0, 0, 22, 4, 0, 0, 23, 4, 0, 0, 24, 4, 0, 0,
+    25, 24, 0, 0, 25, 255, 0, 0x80, 4, 0,
+};
+
+// Indexed by e->action
+static const EntityFunc set5f_type0Actions[] = {
+    set5f_type0_init, type0_initWait, type0_plEntrance, type0_meswait, type0_fall, type0_meswait, type0_tenmetsu,
+    type0_kudake, type0_plBackJump,
+};
+// (x, y) of the break effects
+static const s8 set5f_kudakeEffectOffsets[] = {
+    0, 0, 0, 0, -8, -8, -16, 4, 4, -2, 8, 8, -12, 4, 16, -4, 0, -8, 0, 0, -8, -8, -16, 4, 4, -2, 8, 8, -12, 4, 16, -4,
+};
+extern const u8 *const set5f_anims1[] = {set5f_anim2, set5f_anim3};
+
+extern const u8 *const set5f_anims0[] = {set5f_anim0, set5f_anim1};
 
 // Runs the handler of the actor's type.
 void Set5f(Entity *e) {
@@ -200,7 +242,8 @@ void type0_kudake(Entity *e) {
     if (target == NULL) {
         return;
     }
-    ObjPosCopyOfs32(e, target, set5f_kudakeEffectOffsets[e->timer >> 2] << 16, set5f_kudakeEffectOffsets[(e->timer >> 2) + 1] << 16);
+    ObjPosCopyOfs32(e, target, set5f_kudakeEffectOffsets[e->timer >> 2] << 16,
+                    set5f_kudakeEffectOffsets[(e->timer >> 2) + 1] << 16);
 }
 
 // After the timer, shoots 8 tama around, makes the players jump back, puts enemy 0xf in place and removes the scene

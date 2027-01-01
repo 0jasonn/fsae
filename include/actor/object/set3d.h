@@ -20,8 +20,6 @@ typedef struct Vars_Set3d {
     /* 75 */ u8 shortDropCount;
 } Vars_Set3d;
 
-extern const u8 set3d_hitbox[]; // hitbox of the hunting body
-
 void set3d_init(Entity *e); // 0x0205cfac
 
 void set3d_setWaitOne(Entity *e); // 0x0205d9c8, src/actor/object/set3d.cpp

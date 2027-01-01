@@ -6,8 +6,12 @@
 // Actor set2c: invisible switch logic. It drives the area mask bit of type as the inverse of "all bits of type2 are
 // set".
 
-extern const EntityFunc set2c_actions[]; // set2c_actions, indexed by e->action
 extern const u32 flagBits[]; // flagBits, indexed by e->type
+
+void set2c_init(Entity *e);
+void set2c_wait(Entity *e);
+
+static EntityFunc set2c_actions[] = {set2c_init, set2c_wait}; // indexed by e->action
 
 // Runs the handler of the current action. (Provisional name.)
 void Set2c(Entity *e) {

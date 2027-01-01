@@ -1,9 +1,22 @@
 #include "engine/functions.h"
-#include "actor/object/set1a.h"
 #include "global.h"
 
 // Set object 0x1a (empty states), the dispatcher of the switch sequences (set object 0x1b) and their flag tests (module
 // set1a).
+
+void set1a_noop0(Entity *e);
+void set1a_noop1(Entity *e);
+void set1a_noop2(Entity *e);
+void parasw_00(Entity *e);
+void parasw_01(Entity *e);
+void parasw_02(Entity *e);
+
+// Animations: frame index, duration, flip and frame bits of every step.
+static const u8 set1a_anim[] = {0, 255, 0, 0x80};
+extern const u8 *const set1a_anims[] = {set1a_anim};
+
+static const EntityFunc set1a_actions[] = {set1a_noop0, set1a_noop1, set1a_noop2}; // handler of every action
+static EntityFunc set1b_typeActions[] = {parasw_00, parasw_01, parasw_02}; // switch sequences, indexed by e->type
 
 // Runs the handler of the current action.
 void Set1a(Entity *e) {

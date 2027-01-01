@@ -4,7 +4,14 @@
 
 // Actor set2a: an animation that starts with a sound; type 1 removes itself after a short time.
 
-extern const EntityFunc set2a_actions[]; // set2a_actions, indexed by e->action
+void set2a_move(Entity *e);
+
+// Animations: frame index, duration, flip and frame bits of every step; bit 0x80 ends the list and is followed by the
+// number of bytes to go back.
+static const u8 set2a_anim[] = {0, 4, 0, 0, 1, 4, 0, 0, 2, 4, 0, 0, 3, 4, 0, 0, 4, 4, 0, 0x80, 0x14, 0};
+extern const u8 *const set2a_anims[] = {set2a_anim};
+
+static const EntityFunc set2a_actions[] = {set2a_init, set2a_move}; // indexed by e->action
 
 // Runs the handler of the current action.
 void Set2a(Entity *e) {

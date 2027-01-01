@@ -17,8 +17,18 @@ typedef struct Vars_Set3c {
 #include "engine/em12_type_masks.h"
 extern const u32 flagBits[];         // flag bit for each type2
 extern const s16 trigTable[];        // sine table, the cosine is 0x40 entries later
-extern const EntityFunc set3c_actions[]; // state table indexed by e->action
-extern const u8 set3c_hitbox[];     // hitbox of the set3c actor
+
+void set3c_init(Entity *e);
+void set3c_wait(Entity *e);
+void set3c_move(Entity *e);
+
+// Animations: frame index, duration, flip and frame bits of every step; bit 0x80 ends the list and is followed by the
+// number of bytes to go back.
+static const u8 set3c_anim[] = {0, 8, 0, 0, 1, 8, 0, 0x80, 8, 0};
+
+static const EntityFunc set3c_actions[] = {set3c_init, set3c_wait, set3c_move}; // indexed by e->action
+static const u8 set3c_hitbox[] = {0, 0, 6, 2, 2, 6, 3, 3};
+extern const u8 *const set3c_anims[] = {set3c_anim};
 
 // Runs the handler of the current action; on a hazard tile sets the area mask bit of type2 instead (0xff: none).
 void Set3c(Entity *e) {

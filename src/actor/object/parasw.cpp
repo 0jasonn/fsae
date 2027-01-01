@@ -1,11 +1,33 @@
 #include "engine/functions.h"
-#include "actor/object/set1a.h"
 #include "actor/object/parasw_2.h"
 #include "global.h"
 
 // Switch sequence actor (module parasw), types of set object 0x1b: groups of area flag bits have to be set group after
 // group, each within 0x14 frames, else it starts over. parasw_00 uses 5 groups of 3 bits, parasw_01 4 groups of 3 and
 // parasw_02 5 groups of 2.
+
+void ps00_init(Entity *e);
+void ps00_start(Entity *e);
+void ps00_wait(Entity *e);
+void ps00_check(Entity *e);
+void ps00_end(Entity *e);
+void ps02_init(Entity *e);
+void ps02_start(Entity *e);
+void ps02_wait(Entity *e);
+void ps02_check(Entity *e);
+void ps02_end(Entity *e);
+void ps01_end(Entity *e);
+
+// Indexed by e->action
+static EntityFunc parasw00_actions[] = {
+    ps00_init, ps00_start, ps00_wait, ps00_check, ps00_wait, ps00_check, ps00_wait, ps00_check, ps00_wait, ps00_end,
+};
+static EntityFunc parasw02_actions[] = {
+    ps02_init, ps02_start, ps02_wait, ps02_check, ps02_wait, ps02_check, ps02_wait, ps02_check, ps02_wait, ps02_end,
+};
+static EntityFunc parasw01_actions[] = {
+    ps00_init, ps00_start, ps00_wait, ps00_check, ps00_wait, ps00_check, ps00_wait, ps01_end,
+};
 
 // Runs the handler of the current action (5 groups of 3 bits).
 void parasw_00(Entity *e) {
@@ -152,9 +174,4 @@ void ps02_end(Entity *e) {
     em12_typeMasks[e->areaIndex] |= 0x400;
     SoundReq(0x10);
     PutObjWork(e);
-}
-
-// Set object 0x1c: runs the torch puzzle of e->type (taimatsu_puzzle_00 or _01).
-void Set1c(Entity *e) {
-    set1c_typeActions[e->type](e);
 }

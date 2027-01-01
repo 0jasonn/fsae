@@ -17,8 +17,6 @@ typedef struct Vars_Set03 {
     /* 7f */ u8 countdown;   // turns down while the switch is off
 } Vars_Set03;
 
-extern const EntityFunc set03_actions[]; // set03_actions, indexed by e->action
-extern const u8 set03_hitbox[];          // hitbox of the switch
 extern const u32 flagBits[];             // flagBits, indexed by e->type
 
 // Cell of player k (its entity, 3 pixels below the feet).
@@ -31,6 +29,14 @@ extern const u32 flagBits[];             // flagBits, indexed by e->type
             flags &= (keep); \
         } \
     }
+
+void set03_init(Entity *e);
+void set03_wait(Entity *e);
+void set03_move(Entity *e);
+void set03_swoff(Entity *e);
+
+static const EntityFunc set03_actions[] = {set03_init, set03_wait, set03_move, set03_swoff}; // indexed by e->action
+static const u8 set03_hitbox[] = {0, 0xfe, 0, 0, 0, 0, 2, 2}; // hitbox of the switch
 
 // Runs the handler of the current action.
 void Set03(Entity *e) {

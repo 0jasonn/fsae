@@ -5,11 +5,6 @@
 #include "actor/object/setcommon.h"
 #include "game/frame_load.h" // areaOrigins: (x, y) u16 pair per area
 
-// Taimatsu (torch puzzle) actor tables. (Provisional names.)
-extern const EntityFunc taimatsu00_actions[]; // taimatsu00_actions, indexed by e->action
-extern const EntityFunc taimatsu01_actions[]; // taimatsu01_actions, indexed by e->action
-extern const u16 taimatsu_pairTable[];        // taimatsu_pairTable, (x, y) u16 pairs: offset of each of the 12 torches
-
 // Taimatsu actor overlay: u16 words starting at 0x60 hold the packed torch positions.
 typedef struct Vars_Taimatsu {
     /* 00 */ u8 unk_00[0x60];

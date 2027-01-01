@@ -16,9 +16,12 @@ typedef struct Vars_Set5c {
     /* 68 */ s32 cell; // cell index of the actor's position, written back by set5c_vanish
 } Vars_Set5c;
 
-extern const EntityFunc set5c_states[]; // state table indexed by e->action
-
 void set5c_block_set(Entity *e);
+
+void set5c_init(Entity *e);
+void set5c_appear(Entity *e);
+
+static EntityFunc set5c_states[] = {set5c_init, set5c_appear, set5c_vanish}; // indexed by e->action
 
 // Runs the handler of the current action.
 void Set5c(Entity *e) {

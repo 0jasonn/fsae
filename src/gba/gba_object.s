@@ -69,25 +69,25 @@
     .extern em29_anims
     .extern em30_anims
     .extern em31_anims
-    .extern data_020d878c
-    .extern data_020d8790
-    .extern data_020d8870
-    .extern data_020d8914
-    .extern data_020d89b0
-    .extern data_020d8a10
-    .extern data_020d8a3c
-    .extern data_020d8be0
-    .extern data_020d8c00
-    .extern data_020d8c5c
-    .extern data_020d8c74
-    .extern data_020d8cf8
-    .extern data_020d8d58
-    .extern data_020d8d68
-    .extern data_020d8ed8
-    .extern data_020d904c
-    .extern data_020d9074
-    .extern data_020d9140
-    .extern data_020d9148
+    .extern set0a_altAnims
+    .extern set0a_anims
+    .extern set01_anims
+    .extern set1a_anims
+    .extern set02_anims
+    .extern set2a_anims
+    .extern set2e_anims
+    .extern option_anims
+    .extern set3c_anims
+    .extern set3e_anims
+    .extern set3f_anims
+    .extern warphole_anims
+    .extern set4a_anims
+    .extern set4b_anims
+    .extern set4c_anims
+    .extern set5d_anims0
+    .extern set5d_anims1
+    .extern set5f_anims0
+    .extern set5f_anims1
     .extern set07_anims
     .extern set11_anims
     .extern set12_anims
@@ -155,10 +155,10 @@
     .extern data_021147a4
     .extern data_02114a68
     .extern data_02114e60
-    .extern data_02115490
-    .extern data_02115498
-    .extern data_021158a8
-    .extern data_0211596c
+    .extern set0d_coinAnims
+    .extern set0d_anims
+    .extern set4e_anims
+    .extern pot_anims
     .extern rader_anims
     .extern data_021166ac
     .extern data_0212cf6c
@@ -2993,15 +2993,15 @@ animTables:
     .word set00_animTable
     .word em05_anims
     .word data_021166ac
-    .word data_020d8cf8
-    .word data_0211596c
+    .word warphole_anims
+    .word pot_anims
     .word set07_anims
     .word set07_anims
     .word set07_anims
-    .word data_020d8870
+    .word set01_anims
     .word gfxSetTable
     .word set0f_animTable
-    .word data_02115498
+    .word set0d_anims
     .word set0f_animTable
     .word gfxSetTable
     .word rader_anims
@@ -3017,7 +3017,7 @@ animTables:
     .word set0f_animTable
     .word set0f_animTable
     .word set0f_animTable
-    .word data_020d8914
+    .word set1a_anims
     .word tama00_anims
     .word 0
     .word set00_animTable
@@ -3033,10 +3033,10 @@ animTables:
     .word em0b_anims
     .word tama01_anims
     .word em0e_anims
-    .word data_020d8a10
+    .word set2a_anims
     .word em0f_anims
     .word tama03_anims
-    .word data_020d89b0
+    .word set02_anims
     .word em10_anims
     .word set30_anims
     .word em00_anims
@@ -3059,10 +3059,10 @@ animTables:
     .word tama05_anims1
     .word tama05_anims0
     .word tama05_anims2
-    .word data_020d8790
+    .word set0a_anims
     .word set0f_animTable
-    .word data_020d8be0
-    .word data_020d8be0
+    .word option_anims
+    .word option_anims
     .word em17_anims
     .word em19_anims
     .word em1a_anims
@@ -3071,8 +3071,8 @@ animTables:
     .word em1b_anims
     .word 0
     .word set0f_animTable
-    .word data_020d8c5c
-    .word data_020d8c74
+    .word set3e_anims
+    .word set3f_anims
     .word set40_anims
     .word set41_anims
     .word set0f_animTable
@@ -3086,9 +3086,9 @@ animTables:
     .word em1e_anims
     .word em1f_anims
     .word set45_anims
-    .word data_021158a8
+    .word set4e_anims
     .word 0
-    .word data_020d8c00
+    .word set3c_anims
     .word data_020db008
     .word set28_anims0
     .word em16_anims
@@ -3097,18 +3097,18 @@ animTables:
     .word data_020db0b4
     .word set0f_animTable
     .word set0f_animTable
-    .word data_020d8d58
+    .word set4a_anims
     .word set32_anims
     .word em21_anims
-    .word data_020d8d68
-    .word data_020d8ed8
+    .word set4b_anims
+    .word set4c_anims
     .word em22_anims
     .word em23_anims
     .word em24_anims
     .word em25_anims
     .word set0f_animTable
     .word data_020db530
-    .word data_020d8a3c
+    .word set2e_anims
     .word em26_anims
     .word data_020db7fc
     .word data_020db8a8
@@ -3126,14 +3126,14 @@ animTables:
     .word data_020dbb90
     .word data_020dbdd0
     .word set28_anims2
-    .word data_020d904c
-    .word data_020d9074
-    .word data_020d878c
+    .word set5d_anims0
+    .word set5d_anims1
+    .word set0a_altAnims
     .word set28_anims1
-    .word data_02115490
+    .word set0d_coinAnims
     .word em29_anims
-    .word data_020d9140
-    .word data_020d9148
+    .word set5f_anims0
+    .word set5f_anims1
     .word tama0a_anims
     .word tama0b_anims
     .word em2c_anims
@@ -3142,7 +3142,7 @@ animTables:
     .word 0
     .word 0
     .word set0f_animTable
-    .word data_020d89b0
+    .word set02_anims
     .word em2e_anims
     .word set0f_animTable
     .word 0

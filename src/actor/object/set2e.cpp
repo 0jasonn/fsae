@@ -6,8 +6,30 @@
 #include "engine/map_state.h"
 #include "game/mathutil.h"
 #include "actor/object/set2e.h"
+#include "game/ranking.h"
 
-// Actor set2e: a marker that floats above a player.
+// Markers that float above the players: set2e marks a player, set51 shows over each player the result of the ranking
+// (set51 type 0 creates the markers, type 1 is one marker).
+
+void set51_init(Entity *e);
+void set51_move(Entity *e);
+void set51_parent(Entity *e);
+void set51_child(Entity *e);
+void set2e_init(Entity *e);
+
+// Vertical bob, indexed by subtimer & 7
+static const s8 set2e_floatOffsets[] = {-28, -27, -26, -25, -24, -25, -26, -27};
+static EntityFunc set51_childActions[] = {set51_init, set51_move}; // indexed by e->action
+static EntityFunc set51_typeHandlers[] = {set51_parent, set51_child}; // indexed by e->type
+static EntityFunc set2e_actions[] = {set2e_init, set2e_move}; // indexed by e->action
+
+// Animations: frame index, duration, flip and frame bits of every step; bit 0x80 ends the list and is followed by the
+// number of bytes to go back.
+static u8 set2e_anim0[] = {0, 255, 0, 0x80, 4, 0};
+static u8 set2e_anim1[] = {1, 255, 0, 0x80, 4, 0};
+static u8 set2e_anim2[] = {2, 255, 0, 0x80, 4, 0};
+static u8 set2e_anim3[] = {3, 255, 0, 0x80, 4, 0};
+extern const u8 *const set2e_anims[] = {set2e_anim0, set2e_anim1, set2e_anim2, set2e_anim3};
 
 // Runs the handler of the current action.
 void Set2e(Entity *e) {
@@ -93,5 +115,61 @@ void set2e_move(Entity *e) {
         }
     } else if (gameState.radarFlags & 1) {
         PutObjWork(e);
+    }
+}
+
+// Runs the handler of the actor's type.
+void Set51(Entity *e) {
+    set51_typeHandlers[e->type](e);
+}
+
+// Calculates the ranking, creates a marker for every player with its ranking key, and removes itself.
+void set51_parent(Entity *e) {
+    u8 i;
+    Entity *child;
+
+    e->action++;
+    CalcRanking();
+    for (i = 0; i < gameState.playerCount; i++) {
+        child = GetSetWork(0x51, 1, ranking_getKey(i));
+        if (child != NULL) {
+            child->contactedEntity = playerWork[i].entity;
+        }
+    }
+    PutObjWork(e);
+}
+
+// Runs the handler of the current action.
+void set51_child(Entity *e) {
+    set51_childActions[e->action](e);
+}
+
+// Takes the palette of the player and waits before appearing, longer for a lower key, then runs set51_move.
+void set51_init(Entity *e) {
+    e->action++;
+    e->spriteSettings.drawList = 0;
+    e->drawFlags.sortPriority = 3;
+    e->spriteSettings.oamPriority = 0;
+    e->spriteSettings.palette = (e->contactedEntity->type + 7) & 0xf;
+    e->timer = (4 - e->type2) * 0x14;
+    InitAnimationForceUpdate(e, e->type2);
+    set51_move(e);
+}
+
+// After the delay, floats above its player.
+void set51_move(Entity *e) {
+    Entity *contact;
+
+    if (e->timer == 0) {
+        e->spriteSettings.draw = 1;
+        contact = e->contactedEntity;
+        e->x.HALF.HI = contact->x.HALF.HI;
+        e->y.HALF.HI = contact->y.HALF.HI;
+        e->z.HALF.HI = contact->z.HALF.HI + set2e_floatOffsets[e->subtimer & 7];
+        if ((frameState.frameCount & 1) != 0) {
+            e->subtimer++;
+        }
+    } else {
+        e->timer--;
     }
 }

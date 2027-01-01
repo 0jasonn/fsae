@@ -4,7 +4,18 @@
 
 // Actor set4b: the number of keys a player holds, shown above that player.
 
-extern const EntityFunc set4b_actions[]; // state table indexed by e->action
+void set4b_init(Entity *e);
+void set4b_move(Entity *e);
+
+// Animations: frame index, duration, flip and frame bits of every step; bit 0x80 ends the list and is followed by the
+// number of bytes to go back.
+static u8 set4b_anim0[] = {0, 255, 0, 0x80, 4, 0};
+static u8 set4b_anim1[] = {1, 255, 0, 0x80, 4, 0};
+static u8 set4b_anim2[] = {2, 255, 0, 0x80, 4, 0};
+static u8 set4b_anim3[] = {3, 255, 0, 0x80, 4, 0};
+extern const u8 *const set4b_anims[] = {set4b_anim0, set4b_anim1, set4b_anim2, set4b_anim3};
+
+static EntityFunc set4b_actions[] = {set4b_init, set4b_move}; // indexed by e->action
 
 // Runs the handler of the current action. (Provisional name.)
 void Set4b(Entity *e) {

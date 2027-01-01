@@ -12,8 +12,19 @@ typedef struct Vars_Set3e {
     /* 64 */ u16 rewId;
 } Vars_Set3e;
 
-extern const EntityFunc set3e_actions[]; // state table indexed by e->action
-extern const u8 set3e_hitbox[];         // hitbox of the set3e actor
+void set3e_init(Entity *e);
+void set3e_wait(Entity *e);
+void set3e_move(Entity *e);
+
+// Animations: frame index, duration, flip and frame bits of every step.
+static const u8 set3e_anim[] = {0, 255, 0, 0x80};
+
+// (dx, dy) of the four directions, indexed by direction >> 2
+static const s8 set3e_dirOffsets[] = {0, -16, 16, 0, 0, 16, -16, 0};
+extern const u8 *const set3e_anims[] = {set3e_anim};
+
+static const EntityFunc set3e_actions[] = {set3e_init, set3e_wait, set3e_move}; // indexed by e->action
+static const u8 set3e_hitbox[] = {0, 0, 6, 3, 3, 6, 6, 6}; // hitbox of the set3e actor
 
 // Runs the handler of the current action.
 void Set3e(Entity *e) {
@@ -54,7 +65,6 @@ typedef struct Vars_Set3eWait {
     /* 64 */ u16 rewId; // first argument of RewCell
 } Vars_Set3eWait;
 
-extern const s8 set3e_dirOffsets[]; // (dx, dy) pairs for the four directions, indexed by direction >> 2
 extern const u8 pot_moveCheckTable[];
 
 // Waits for its cell to become 0x400f to 0x4012 (a direction). If the way there is free it restores the cell and starts

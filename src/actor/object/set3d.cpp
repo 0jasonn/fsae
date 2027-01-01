@@ -8,7 +8,17 @@
 
 // Set3d actor (module set3d): the ghost that rises, follows a player and possesses them.
 
-extern const EntityFunc set3d_actions[]; // state table indexed by e->action
+void set3d_initwait(Entity *e);
+void set3d_stalk(Entity *e);
+void set3d_possess(Entity *e);
+void set3d_wait(Entity *e);
+void set3d_back(Entity *e);
+
+static u8 set3d_hitbox[] = {0, 0, 0, 0, 0, 0, 6, 6, 48}; // hitbox of the hunting body
+// Indexed by e->action
+static const EntityFunc set3d_actions[] = {
+    set3d_init, set3d_initwait, set3d_stalk, set3d_possess, set3d_wait, set3d_back,
+};
 
 // Runs the handler of the current action. Type 0, the ghost itself, also keeps its layer up to date, bobs, and after
 // its total time starts to leave (set3d_back).

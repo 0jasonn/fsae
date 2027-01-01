@@ -6,10 +6,13 @@
 
 // Actor set2f: a lever that flips the area mask bit of its type when something touches it.
 
-extern const EntityFunc set2f_actions[]; // set2f_actions, indexed by e->action
-extern const u32 flagBits[];             // flagBits, indexed by e->type
+extern const u32 flagBits[]; // flagBits, indexed by e->type
 
 void rewlever(Entity *e);
+void set2f_move(Entity *e);
+
+static const EntityFunc set2f_actions[] = {set2f_init, set2f_move}; // indexed by e->action
+static const u8 set2f_hitbox[] = {0, 0, 0, 0, 0, 0, 4, 4}; // hitbox of the lever
 
 // Allows a new flip once the iframes are over, then runs the handler of the current action.
 void Set2f(Entity *e) {

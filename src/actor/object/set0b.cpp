@@ -4,7 +4,14 @@
 #include "game/savemedia.h"
 #include "engine/frame_counter.h"
 
-// Set0b actor (module set0b): the item that the other set actors show and give. The Set0c dispatcher is at the end.
+// Set0b actor (module set0b): the item that the other set actors show and give.
+
+void set00itemSetEntry(Entity *e);
+void set0b_wait(Entity *e);
+void set0b_move(Entity *e);
+void set0b_lift(Entity *e);
+
+static EntityFunc set0b_actions[] = {set00itemSetEntry, set0b_wait, set0b_move, set0b_lift}; // handler of every action
 
 // Set object 0x0b: runs the handler of the current action.
 void set0b_dispatch(Entity *e) {
@@ -79,9 +86,4 @@ void set0b_lift(Entity *e) {
         return;
     }
     PutObjWork(e);
-}
-
-// Set object 0x0c (set0c.cpp): runs the handler of the current action.
-void Set0c(Entity *e) {
-    set0c_actions[e->action](e);
 }

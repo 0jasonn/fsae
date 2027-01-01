@@ -25,11 +25,7 @@ typedef struct Vars_Pot {
     /* 6e */ u16 objSize; // m4aMusicGetVolume() taken when the pot is lifted
 } Vars_Pot;
 
-extern const u8 pot_hitbox[];         // hitbox of a pot (pot_hitbox)
 extern const u8 pot_moveCheckTable[]; // table passed to CheckPointBlocked with the target position (pot_moveCheckTable)
-extern s8 pot_dirOffsets[];           // (dx, dy) pairs for the four directions (pot_dirOffsets)
-extern const u8 grass_hitbox[];       // hitbox of a grass throw (grass_hitbox)
-
 
 void pot_init(Entity *e);   // 0x0205e9dc
 void pot_move(Entity *e);   // 0x0205eb34

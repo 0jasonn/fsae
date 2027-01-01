@@ -24,7 +24,6 @@ void recell1(Entity *e);             // 0x02067040
 void breakSmokeSet(Entity *e);       // 0x02067770
 
 // Data
-extern const u8 set2f_hitbox[];                 // hitbox of the lever
 #include "engine/em12_type_masks.h"
 extern const u32 flagBits[];
 

@@ -34,8 +34,6 @@ extern const u8 deletedSaveHeader[];
 extern const u8 initialSaveHeader[];
 extern u8 rankingEntryKeys[];
 extern const VoidFunc scrollFuncTable[];
-extern const EntityFunc set0b_actions[];
-extern const EntityFunc set0c_actions[];
 #include "engine/palette_buff.h"
 #include "engine/blend_request.h"
 #include "sdk/fs/fs_api.h"

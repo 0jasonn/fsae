@@ -5,7 +5,17 @@
 
 // Actor set4e: plays the animation of a 2 by 2 block of wire net cells (kanaami), writing other cells while it runs.
 
-extern const EntityFunc set4e_states[]; // state table indexed by e->action
+void set4e_init(Entity *e);
+
+// Animations: frame index, duration, flip and frame bits of every step.
+static u8 set4e_anim[] = {
+    0, 1, 0, 0, 1, 3, 0, 0, 2, 3, 0, 0, 3, 3, 0, 0, 2, 3, 0, 0, 1, 3, 0, 0,
+    0, 1, 0, 0, 0, 1, 0, 1, 1, 3, 0, 0, 2, 3, 0, 0, 3, 3, 0, 0, 2, 3, 0, 0,
+    1, 3, 0, 0, 0, 1, 0, 1, 0, 255, 0, 0x80,
+};
+u8 *set4e_anims[] = {set4e_anim};
+
+static EntityFunc set4e_states[] = {set4e_init, set4e_move}; // indexed by e->action
 
 // Runs the handler of the current action.
 void Set4e(Entity *e) {

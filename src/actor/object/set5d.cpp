@@ -36,14 +36,63 @@ void set5d_standup_move(Entity *e);
 void bikkuri_init(Entity *e);
 void bikkuri_move(Entity *e);
 
-// The order of these tables gives the layout of .data; other orders give the same one.
+static EntityFunc set5d_bikkuri_states[] = {bikkuri_init, bikkuri_move}; // indexed by e->subAction
+static EntityFunc set5d_fall_states[] = {fall_init, fall_fade, fall_move, fall_anim}; // indexed by e->subAction
 static EntityFunc set5d_walk_states[] = {set5d_walk_init, set5d_walk_move}; // indexed by e->subAction
-static const EntityFunc set5d_actions[] = { // indexed by e->action
-    set5d_init, set5d_wait, set5d_walk, set5d_walk, set5d_NoOp1, set5d_NoOp2, set5d_fall, set5d_standup, set5d_bikkuri,
+static EntityFunc set5d_standup_states[] = {set5d_standup_init, set5d_standup_move}; // indexed by e->subAction
+// Indexed by e->action
+static const EntityFunc set5d_actions[] = {
+    set5d_init, set5d_wait, set5d_walk, set5d_walk, set5d_NoOp1, set5d_NoOp2, set5d_fall, set5d_standup,
+    set5d_bikkuri,
 };
-static EntityFunc set5d_fall_states[] = {fall_init, fall_fade, fall_move, fall_anim};
-static EntityFunc set5d_standup_states[] = {set5d_standup_init, set5d_standup_move};
-static EntityFunc set5d_bikkuri_states[] = {bikkuri_init, bikkuri_move};
+
+// Animations: frame index, duration, flip and frame bits of every step; bit 0x80 ends the list and is followed by the
+// number of bytes to go back.
+static const u8 set5d_anim0[] = {4, 255, 0, 0, 4, 255, 0, 0x80, 8, 0};
+static const u8 set5d_anim1[] = {
+    2, 1, 1, 0, 3, 10, 1, 0, 2, 50, 1, 0, 3, 6, 1, 0, 2, 4, 1, 0, 3, 7, 1, 0,
+    3, 255, 1, 0x80, 0x1c, 0,
+};
+static const u8 set5d_anim2[] = {
+    0, 1, 0, 0, 1, 10, 0, 0, 0, 50, 0, 0, 1, 6, 0, 0, 0, 4, 0, 0, 1, 7, 0, 0,
+    1, 255, 0, 0x80, 0x1c, 0,
+};
+static const u8 set5d_anim3[] = {
+    2, 1, 0, 0, 3, 10, 0, 0, 2, 50, 0, 0, 3, 6, 0, 0, 2, 4, 0, 0, 3, 7, 0, 0,
+    3, 255, 0, 0x80, 0x1c, 0,
+};
+static const u8 set5d_anim4[] = {
+    15, 12, 0, 0, 16, 13, 0, 0, 17, 15, 0, 0, 18, 12, 0, 0, 19, 13, 0, 0, 20, 15, 0, 0x80,
+    0x18, 0,
+};
+static const u8 set5d_anim5[] = {
+    10, 12, 1, 0, 11, 13, 1, 0, 12, 15, 1, 0, 13, 12, 1, 0, 14, 13, 1, 0, 12, 15, 1, 0x80,
+    0x18, 0,
+};
+static const u8 set5d_anim6[] = {
+    5, 12, 0, 0, 6, 13, 0, 0, 7, 15, 0, 0, 8, 12, 0, 0, 9, 13, 0, 0, 7, 15, 0, 0x80,
+    0x18, 0,
+};
+static const u8 set5d_anim7[] = {
+    10, 12, 0, 0, 11, 13, 0, 0, 12, 15, 0, 0, 13, 12, 0, 0, 14, 13, 0, 0, 12, 15, 0, 0x80,
+    0x18, 0,
+};
+static const u8 set5d_anim8[] = {21, 12, 0, 0, 22, 9, 0, 0, 23, 12, 0, 0, 24, 9, 0, 0x80, 0x10, 0};
+static const u8 set5d_anim9[] = {25, 10, 0, 0, 26, 10, 0, 0, 27, 10, 0, 0x80, 0xc, 0};
+static const u8 set5d_anim10[] = {21, 12, 0, 0, 22, 12, 0, 0, 23, 12, 0, 0x80, 0xc, 0};
+static const u8 set5d_anim11[] = {
+    27, 10, 0, 0, 26, 10, 0, 0, 27, 60, 0, 0, 28, 12, 0, 0, 29, 10, 0, 0, 29, 255, 0, 0x80,
+};
+static const u8 set5d_anim12[] = {24, 12, 0, 0, 25, 12, 0, 0, 26, 120, 0, 0x80, 4, 0};
+extern const u8 *const set5d_anims0[] = {
+    set5d_anim0, set5d_anim1, set5d_anim2, set5d_anim3, set5d_anim4, set5d_anim5, set5d_anim6, set5d_anim7,
+    set5d_anim8, set5d_anim9,
+};
+
+extern const u8 *const set5d_anims1[] = {
+    set5d_anim0, set5d_anim1, set5d_anim2, set5d_anim3, set5d_anim4, set5d_anim5, set5d_anim6, set5d_anim7,
+    set5d_anim10, set5d_anim11, set5d_anim12,
+};
 
 // Runs set actor 0x5d for a frame: takes a new action from its NPC slot, runs it and draws the character (zelda_disp).
 void Set5d(Entity *e) {

@@ -10,7 +10,6 @@ typedef struct Vars_Coin {
 } Vars_Coin;
 #define VCOIN(e) VARS(Vars_Coin, e)
 
-extern const EntityFunc coin_actions[];   // coin_actions, indexed by e->action
 void kirakira_set(Entity *e);
 void kirakira(Entity *e);
 

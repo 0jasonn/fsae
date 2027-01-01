@@ -10177,12 +10177,12 @@ from:0x0205c9a0 kind:arm_call to:0x020506d8 module:main
 from:0x0205c9b0 kind:arm_call to:0x0204be88 module:main
 from:0x0205c9b8 kind:load to:0x021349c0 module:main
 from:0x0205c9bc kind:load to:0x020d8a98 module:main
-from:0x0205c9c0 kind:load to:0x020d8a9a module:main
+from:0x0205c9c0 kind:load to:0x020d8a98 add:0x2 module:main
 from:0x0205c9c4 kind:load to:0x020d8a8c module:main
 from:0x0205ca30 kind:arm_call_thumb to:0x020859e0 module:main
 from:0x0205ca38 kind:arm_call_thumb to:0x02085980 module:main
 from:0x0205cae0 kind:load to:0x021349c0 module:main
-from:0x0205cae4 kind:load to:0x020d8a8e module:main
+from:0x0205cae4 kind:load to:0x020d8a8c add:0x2 module:main
 from:0x0205cae8 kind:load to:0x021350f7 module:main
 from:0x0205caec kind:load to:0x020d8a74 module:main
 from:0x0205caf8 kind:arm_call_thumb to:0x02085ccc module:main
