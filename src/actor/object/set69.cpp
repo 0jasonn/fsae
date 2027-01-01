@@ -297,7 +297,7 @@ void type0_suikomi(Entity *e) {
 void type0_bgreset(Entity *e) {
     e->timer--;
     if (e->timer == 5) {
-        MapLoad(set69_bgResetMap, 1);
+        MapLoad((u32 *)set69_bgResetMap, 1);
         plttUploadMainPendingMask = 0;
         return;
     }

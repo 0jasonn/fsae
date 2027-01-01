@@ -47,11 +47,11 @@ void MultiRoomInit(u16 room) {
     layerCells[0] = 0;
     MIi_CpuClear16(0xffff, layerCells2, 0x1000);
     layerCells2[0] = 0;
-    MapLoad(multiRoom_maps[room], 1);
+    MapLoad((u32 *)multiRoom_maps[room], 1);
     DataLoad(0x1e);
     bg2StSet();
     if (multiRoom_bgAnms[room] != 0) {
-        BgAnmInit(multiRoom_bgAnms[room]);
+        BgAnmInit((u16 *)multiRoom_bgAnms[room]);
     }
 
     for (i = 0; i < 0x800; i++) {

@@ -55,7 +55,7 @@ namespace Knife {
 s32 i_preprocManual(void) {
     MI_CpuFill8(&knifeManual, 0, 0x40);
     knifeManual.flag3c = 1;
-    NNS_FndInitAllocatorForSDKHeap(knifeManual.heap, (u32)KnifeApp_getInstance()->heap, 0x20);
+    NNS_FndInitAllocatorForExpHeap(knifeManual.heap, (u32)KnifeApp_getInstance()->heap, 0x20);
     ((PowerManager *)Knife_GetPowerManager())->lockSleep();
     GX_DispOff();
     *(volatile u32 *)0x04001000 &= ~0x10000;

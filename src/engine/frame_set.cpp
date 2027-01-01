@@ -5,21 +5,20 @@
 #include "game/savemedia.h"
 #include "engine/bg_buff.h"
 #include "engine/bg_map_screen.h"
+#include "engine/map_lists.h"   // frameMapTable, partMapTable
 
 #include "game/triangle.h"     // triangleTable: start of the map work buffer
 
 // Map loading (module scr): frame maps, parts and the screens of rooms.
 
-extern u32 *frameMapTable[];     // map table indexed by frame
-extern u32 *partMapTable[];     // parts map table
-extern u16 partSizeTable[];      // (x, y) in pixels of each part
+extern u16 partSizeTable[];      // (x, y) in pixels of each part (part_size_table.cpp, const there)
 
 // Loads the map of frame into the work buffer, copies it to both BG layers and rebuilds the collision (AtariMake).
 void FrameSet(u16 frame) {
     u16 *work = (u16 *)triangleTable;
 
     MemClearFast(work, 0x4000);
-    MapLoad(frameMapTable[frame], 0);
+    MapLoad((u32 *)frameMapTable[frame], 0);
     BlockCopy(bgBuffLayer1.screen, work, (u16)(mapState.limitX >> 4), (u16)((mapState.limitY >> 4) | 0x8000));
     BlockCopy(bgBuffLayer2.screen, work + 0x1000, (u16)(mapState.limitX >> 4), (u16)((mapState.limitY >> 4) | 0x8000));
     AtariMake();
@@ -29,7 +28,7 @@ void FrameSet(u16 frame) {
 // collision.
 void PartsSet(u16 part, u16 cellX, u16 cellY) {
     u16 *work = (u16 *)triangleTable;
-    u32 *map;
+    const MapLoadEntry *map;
     u16 x;
     u16 y;
     int offset;
@@ -38,7 +37,7 @@ void PartsSet(u16 part, u16 cellX, u16 cellY) {
     map = partMapTable[part];
     x = partSizeTable[part * 2] >> 4;
     y = partSizeTable[part * 2 + 1] >> 4;
-    MapLoad(map, 1);
+    MapLoad((u32 *)map, 1);
     offset = cellX + cellY * 0x40;
     BlockCopy(bgBuffLayer1.screen + offset, work, x, (u16)(y | 0x8000));
     BlockCopy(bgBuffLayer2.screen + offset, work + 0x400, x, (u16)(y | 0x8000));

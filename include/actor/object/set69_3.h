@@ -6,6 +6,7 @@
 #include "engine/functions.h"
 #include "engine/player.h"
 #include "actor/object/set66.h"
+#include "engine/map_lists.h"   // MapLoadEntry
 
 // File-local overlay of the set69 type1 fields (the rupee rush object that is sucked into the pot).
 typedef struct Vars_Set69Type1 {
@@ -22,7 +23,7 @@ typedef struct Vars_Set69Type1 {
     /* 7e */ u16 scaleY;         // ObjAffineSet2 source [1], starts at 0x100
 } Vars_Set69Type1;
 
-extern u32 set69_bgResetMap[];                   // map load block passed to MapLoad by type0_bgreset
+extern const MapLoadEntry set69_bgResetMap[];    // resource list passed to MapLoad by type0_bgreset
 #include "engine/blend_request.h"
 #include "engine/pltt_upload_mask.h"
 extern KnifeObjAffineSrcData scrollArgs;     // scale x, scale y, angle for ObjAffineSet2 (scrollArgs, bss)

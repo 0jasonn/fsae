@@ -2,6 +2,7 @@
 #define ACTOR_ENEMY_EM2F_H
 
 #include "engine/player.h"
+#include "engine/map_lists.h"   // MapLoadEntry
 
 typedef struct Vars_02036ca4 {
     /* 00 */ u8 unk_00[0x6e];
@@ -21,7 +22,7 @@ typedef struct Vars_02036ca4 {
 
 #include "engine/blend_request.h"
 #include "engine/map_state.h"
-extern const u8 em2f_mapData[];
+extern const MapLoadEntry em2f_mapData[];
 #include "engine/pltt_upload_mask.h"
 #include "engine/cockpit_state.h"
 extern const u32 flagBits[];

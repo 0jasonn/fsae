@@ -6,7 +6,7 @@
 #include "engine/entity.h"
 
 extern "C" {
-void NNS_FndInitAllocatorForSDKHeap(u8 *self, u32 a, u32 b);
+void NNS_FndInitAllocatorForExpHeap(u8 *self, u32 heap, u32 alignment);
 }
 
 #endif

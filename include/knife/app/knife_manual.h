@@ -13,7 +13,7 @@
 // pointers at +0x18 and a flag byte at +0x3c. Size 0x40 (cleared by Knife::i_postprocManual).
 typedef struct KnifeManual {
     /* 00 */ u32 unk_00;
-    /* 04 */ u8 heap[0x10]; // memory for the manual viewer (NNS_FndInitAllocatorForSDKHeap), used by i_allocate and i_deallocate
+    /* 04 */ u8 heap[0x10]; // memory for the manual viewer (NNS_FndInitAllocatorForExpHeap), used by i_allocate and i_deallocate
     /* 14 */ void *block14;
     /* 18 */ void *blocks[3];
     /* 24 */ u8 unk_24[0x3c - 0x24];

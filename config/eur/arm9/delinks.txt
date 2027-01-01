@@ -2422,6 +2422,10 @@ src/actor/enemy/em31.cpp:
     .text       start:0x020431b8 end:0x02043428
     .rodata     start:0x020d35e0 end:0x020d3668
 
+src/engine/map_lists.cpp:
+    complete
+    .rodata     start:0x020d4e6c end:0x020d7c18
+
 src/actor/enemy/honya_move.cpp:
     complete
     .text       start:0x02043428 end:0x0204361c
@@ -2616,6 +2620,10 @@ src/game/floor_init.cpp:
     .text       start:0x0204cdd8 end:0x0204df84
     .rodata     start:0x020d7d6c end:0x020d7d74
     .bss        start:0x0216f820 end:0x0216fb34
+
+src/engine/part_size_table.cpp:
+    complete
+    .rodata     start:0x020d8168 end:0x020d851c
 
 src/game/frame_load.cpp:
     complete
