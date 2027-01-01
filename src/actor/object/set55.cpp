@@ -3,6 +3,7 @@
 #include "engine/player.h"
 #include "global.h"
 #include "engine/entity.h"
+#include "engine/map_state.h"
 
 // Actor set55: a lasting effect on the player entity in child, passed on to players it touches. Type 0 belongs to
 // player status bit 0x800, other types to bit 0x400. The file also holds Set56_Create.
@@ -13,13 +14,16 @@ typedef struct Vars_Set55 {
 } Vars_Set55;
 #define V55(e) VARS(Vars_Set55, e)
 
-extern const u8 set55_hitbox[];
-extern const EntityFunc set55_actionsTypeN[]; // indexed by e->action, e->type != 0
-extern const EntityFunc set55_actionsType0[]; // indexed by e->action, e->type == 0
-#include "engine/map_state.h"
-extern const s8 set55_xOffsets[]; // indexed by animationState >> 1
 
 void set55_movef(Entity *e);
+
+void set55_init(Entity *e);
+void set55_movei(Entity *e);
+
+static EntityFunc set55_actionsType0[] = {set55_init, set55_movei}; // indexed by e->action, e->type == 0
+static const s8 set55_xOffsets[] = {0, -4, 0, 4}; // indexed by animationState >> 1
+static EntityFunc set55_actionsTypeN[] = {set55_init, set55_movef}; // indexed by e->action, e->type != 0
+static const u8 set55_hitbox[] = {0, 0, 0, 0, 0, 0, 6, 6};
 
 // Runs the handler of the current action; type 0 and the other types have their own tables. (Provisional name.)
 void Set55(Entity *e) {

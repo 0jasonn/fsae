@@ -9,8 +9,14 @@
 
 // Actor set48: a switch that is hit to change bits of the area mask and shows their state by its palette.
 
-// Action table of Set48, set48Table
-extern const EntityFunc set48Table[];
+void set48_move(Entity *e);
+
+// Animations: frame index, duration, flip and frame bits of every step.
+static const u8 set48_anim0[] = {0, 255, 0, 0x80};
+
+static const u8 set48_hitbox[] = {0, 0, 0, 0, 0, 0, 4, 4, 16}; // hitbox of the switch
+static const EntityFunc set48Table[] = {set48_init, set48_move, set48_move2};
+extern const u8 *const set48_anims[] = {set48_anim0};
 
 // Runs the handler of the current action.
 void Set48(Entity *e) {

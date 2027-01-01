@@ -10,10 +10,6 @@ typedef struct Vars_Set49 {
     /* 7e */ u16 foundCell; // cell found by searchCell, 0xffff when there is none
 } Vars_Set49;
 
-extern const u16 searchTargetTable[]; // cell kinds searched for, indexed by type
-extern const u16 *const set49CellListsA[]; // tile lists, indexed by the stage group (0-6) and 7 + group (second lists)
-extern const u16 *const set49CellListsB[]; // tile lists, indexed by the frame's roomNo and 15 + roomNo
-
 // searchCell, 0x0206ffbc (original name, C++ linkage): steps along the direction of e->type from its cell until the
 // cell kind matches the one it is looking for (at most 8 steps) and stores the cell in foundCell.
 void searchCell(Entity *e);

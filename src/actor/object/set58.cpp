@@ -11,6 +11,134 @@
 // sazanami), the fairy orb (youseidama) with its aura and lights (hikari, tamahikari), the splash (milkcrown), the orbs
 // given to the players (kougyoku) and small fairies. The bits of area mask 0 move the scene from step to step.
 
+void sazanami_init(Entity *e);
+void sazanami_move(Entity *e);
+void kougyoku2_fairy_init(Entity *e);
+void kougyoku2_fairy_fuwafuwa(Entity *e);
+void hane_init(Entity *e);
+void hane_open(Entity *e);
+void set58_nop(Entity *e);
+void youseidama_init(Entity *e);
+void youseidama_up(Entity *e);
+void youseidama_move(Entity *e);
+void hamon_init(Entity *e);
+void set58_hamonUpdate(Entity *e);
+void set58_body(Entity *e);
+void set58_hane(Entity *e);
+void set58_hamon(Entity *e);
+void set58_youseidama(Entity *e);
+void set58_aura(Entity *e);
+void set58_milkcrown(Entity *e);
+void set58_sazanami(Entity *e);
+void set58_hikari(Entity *e);
+void set58_tamahikari(Entity *e);
+void set58_kougyoku(Entity *e);
+void set58_fairy(Entity *e);
+void body_init(Entity *e);
+void body_sazanami(Entity *e);
+void body_hikari(Entity *e);
+void body_wait(Entity *e);
+void body_appearwait(Entity *e);
+void body_move(Entity *e);
+void aura_init(Entity *e);
+void aura_up(Entity *e);
+void aura_move(Entity *e);
+void kougyoku_init(Entity *e);
+void kougyoku_move(Entity *e);
+void kougyoku_wait(Entity *e);
+void kougyoku_down(Entity *e);
+void tamahikari_init(Entity *e);
+void tamahikari_move(Entity *e);
+void kougyoku2_move(Entity *e);
+void kougyoku2_wait(Entity *e);
+void kougyoku2_down(Entity *e);
+void kougyoku2_key(Entity *e);
+void hikari_init(Entity *e);
+void hikari_move(Entity *e);
+void milkcrown_init(Entity *e);
+void milkcrown_move(Entity *e);
+
+static const u16 set58_cgIdsB[] = {32, 33, 0, 34, 0, 0, 0}; // indexed by gameState.stageNo
+static const EntityFunc set58_sazanamiActions[] = {sazanami_init, sazanami_move}; // indexed by e->action
+
+// Animations: frame index, duration, flip and frame bits of every step; bit 0x80 ends the list and is followed by the
+// number of bytes to go back.
+static const u8 set58_anim0[] = {0, 15, 0, 0, 1, 15, 0, 0, 2, 15, 0, 0, 3, 15, 0, 0x80, 0x10, 0};
+static const u8 set58_anim1[] = {0, 15, 0, 0, 1, 15, 0, 0, 2, 15, 0, 0, 3, 15, 0, 0x80, 0x10, 0};
+static const u8 set58_anim2[] = {0, 255, 0, 0x80, 4, 0};
+static const u8 set58_anim3[] = {
+    0, 4, 0, 0, 1, 4, 0, 0, 2, 4, 0, 0, 3, 4, 0, 0, 4, 4, 0, 0, 5, 4, 0, 0,
+    4, 4, 0, 0x80, 0x1c, 0,
+};
+static const u8 set58_anim4[] = {
+    0, 3, 0, 0, 1, 5, 0, 0, 2, 4, 0, 0, 3, 4, 0, 0, 4, 4, 0, 0, 5, 5, 0, 0,
+    6, 5, 0, 0, 7, 5, 0, 0, 7, 255, 0, 0x80, 0x24, 0,
+};
+static const u8 set58_anim5[] = {0, 10, 0, 0, 1, 10, 0, 0, 2, 10, 0, 0x80, 0xc, 0};
+static const u8 set58_anim6[] = {0, 2, 0, 0, 1, 2, 0, 0x80, 8, 0};
+static const u8 set58_anim7[] = {
+    0, 2, 0, 0, 1, 2, 0, 0, 2, 2, 0, 0, 3, 2, 0, 0, 4, 2, 0, 0, 5, 2, 0, 0,
+    2, 2, 0, 0, 3, 2, 0, 0x80, 0x20, 0,
+};
+static const u8 set58_anim8[] = {0, 255, 0, 0x80, 4, 0};
+static const u8 set58_anim9[] = {
+    0, 4, 0, 0, 1, 4, 0, 0, 2, 4, 0, 0, 3, 4, 0, 0, 4, 4, 0, 0, 5, 4, 0, 0,
+    6, 4, 0, 0, 7, 4, 0, 0x80, 0x20, 0,
+};
+static const u8 set58_anim10[] = {
+    0, 9, 0, 0, 1, 9, 0, 0, 2, 9, 0, 0, 3, 9, 0, 0, 4, 5, 0, 0, 5, 4, 0, 0,
+    6, 9, 0, 0, 7, 5, 0, 0, 8, 4, 0, 0x80, 0x24, 0,
+};
+extern const u8 *const set58_anims5[] = {set58_anim7};
+
+static const u16 set58_kougyokuTable[] = {3, 3, 6, 1, 0, 3, 2}; // indexed by rank
+extern const u8 *const set58_anims3[] = {set58_anim8};
+
+static EntityFunc set58_fairyActions[] = {kougyoku2_fairy_init, kougyoku2_fairy_fuwafuwa}; // indexed by e->action
+static const EntityFunc set58_haneActions[] = {hane_init, hane_open, set58_nop}; // indexed by e->action
+// Indexed by e->action
+static const EntityFunc set58_youseidamaActions[] = {youseidama_init, youseidama_up, youseidama_move};
+extern const u8 *const set58_anims7[] = {set58_anim10};
+
+static const EntityFunc set58_hamonActions[] = {hamon_init, set58_hamonUpdate}; // indexed by e->action
+// Indexed by e->type
+static const EntityFunc set58_typeActions[] = {
+    set58_body, set58_hane, set58_hamon, set58_youseidama, set58_aura, set58_milkcrown, set58_sazanami, set58_hikari,
+    set58_tamahikari, set58_kougyoku, set58_fairy, set58_body,
+};
+static const s16 set58_sazanamiOffsets[] = {0, 0, -32, -8, 16, 20, 24, -12, -16, 24}; // indexed by timer (x, y pairs)
+// Indexed by e->action
+static const EntityFunc set58_bodyActions[] = {
+    body_init, body_sazanami, body_hikari, body_wait, body_appearwait, body_move,
+};
+static const EntityFunc set58_auraActions[] = {aura_init, aura_up, aura_move, PutObjWork}; // indexed by e->action
+// Indexed by e->action
+static const EntityFunc set58_kougyokuActions[] = {kougyoku_init, kougyoku_move, kougyoku_wait, kougyoku_down};
+extern const u8 *const set58_anims9[] = {set58_anim3};
+
+extern const u8 *const set58_anims6[] = {set58_anim1};
+
+static const u16 set58_cgIdsA[] = {54, 55, 0, 56, 0, 0, 0, 0, 0, 0, 0, 0}; // indexed by gameState.stageNo
+static const EntityFunc set58_tamahikariActions[] = {tamahikari_init, tamahikari_move}; // indexed by e->action
+static u8 set58_fairyDirOffsets[] = {0xfe, 0xff, 1, 2}; // -2, -1, 1, 2 added to the direction, indexed by Random() & 3
+// Indexed by e->action
+static const EntityFunc set58_kougyoku2Actions[] = {
+    kougyoku_init, kougyoku2_move, kougyoku2_wait, kougyoku2_down, kougyoku2_key,
+};
+static const EntityFunc set58_hikariActions[] = {hikari_init, hikari_move}; // indexed by e->action
+extern const u8 *const set58_anims0[] = {set58_anim6};
+
+extern const u8 *const set58_anims8[] = {set58_anim5};
+
+static const EntityFunc set58_milkcrownActions[] = {milkcrown_init, milkcrown_move}; // indexed by e->action
+extern const u8 *const set58_anims10[] = {set58_anim0};
+
+extern const u8 *const set58_anims1[] = {set58_anim4};
+
+extern const u8 *const set58_anims4[] = {set58_anim9};
+
+extern const u8 *const set58_anims2[] = {set58_anim2};
+
 // Runs the handler of the actor's type. (Provisional name.)
 void Set58(Entity *e) {
     set58_typeActions[e->type](e);
@@ -165,8 +293,6 @@ void body_move(Entity *e) {
     UpdateAnimationSingleFrame(e);
 }
 
-extern const EntityFunc set58_haneActions[]; // set58_haneActions, indexed by e->action
-
 // Runs the handler of the wing's current action.
 void set58_hane(Entity *e) {
     set58_haneActions[e->action](e);
@@ -190,8 +316,6 @@ void hane_init(Entity *e) {
 }
 
 extern KnifeObjAffineSrcData scrollArgs;     // scrollArgs
-extern const EntityFunc set58_hamonActions[]; // set58_hamonActions, indexed by e->action
-extern const EntityFunc set58_youseidamaActions[]; // set58_youseidamaActions, indexed by e->action
 
 // Opens the wing by changing its x scale from 0x400 to 0x100, then sets bit 5 of area mask 0.
 void hane_open(Entity *e) {
@@ -285,8 +409,6 @@ void youseidama_move(Entity *e) {
     }
 }
 
-extern const EntityFunc set58_auraActions[]; // set58_auraActions, indexed by e->action
-
 // Runs the handler of the aura's current action.
 void set58_aura(Entity *e) {
     set58_auraActions[e->action](e);
@@ -345,11 +467,6 @@ void aura_move(Entity *e) {
     scrollArgs.data[2] = 0;
     ObjAffineSet2(&scrollArgs, e);
 }
-
-extern const EntityFunc set58_milkcrownActions[];  // set58_milkcrownActions, indexed by e->action
-extern const EntityFunc set58_sazanamiActions[];   // set58_sazanamiActions, indexed by e->action
-extern const EntityFunc set58_hikariActions[];     // set58_hikariActions, indexed by e->action
-extern const EntityFunc set58_tamahikariActions[]; // set58_tamahikariActions, indexed by e->action
 
 // Runs the handler of the splash's current action.
 void set58_milkcrown(Entity *e) {
@@ -449,11 +566,6 @@ void tamahikari_move(Entity *e) {
     }
 }
 
-extern const EntityFunc set58_kougyokuActions[];  // set58_kougyokuActions, indexed by e->action
-extern const EntityFunc set58_kougyoku2Actions[]; // set58_kougyoku2Actions, indexed by e->action
-extern const u16 set58_kougyokuTable[];           // set58_kougyokuTable, indexed by rank
-extern const EntityFunc set58_fairyActions[];     // set58_fairyActions, indexed by e->action
-extern const u8 set58_fairyDirOffsets[];          // set58_fairyDirOffsets, indexed by Random() & 3
 extern const s16 trigTable[];                     // trigTable, indexed by timer + 0x40
 
 // Fairy spot: the fairy floats around the point it was spawned at.

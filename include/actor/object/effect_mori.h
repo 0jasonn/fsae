@@ -13,9 +13,6 @@ typedef struct BirdRecord {
     /* 06 */ u16 speed;
 } BirdRecord;
 
-extern const EntityFunc effectMoriTable[]; // effectMoriTable, indexed by action
-extern const BirdRecord birdRecords[];     // birdRecords, effect_mori_birdRecords
-
 void effect_mori(Entity *e);
 void effect_mori_init(Entity *e);
 void effect_mori_wait(Entity *e);

@@ -3296,159 +3296,41 @@ src/actor/object/set45.cpp:
 
 src/actor/object/set46.cpp:
     complete
-    .text       start:0x0206d5c4 end:0x0206d610
-
-src/actor/object/kumo_big.cpp:
-    complete
-    .text       start:0x0206d610 end:0x0206d704
-
-src/actor/object/tenku_kumo.cpp:
-    complete
-    .text       start:0x0206d704 end:0x0206d7dc
-
-src/actor/object/pleasewait.cpp:
-    complete
-    .text       start:0x0206d7dc end:0x0206d898
-
-src/actor/object/ss.cpp:
-    complete
-    .text       start:0x0206d898 end:0x0206da58
-
-src/actor/object/effect_tuto0.cpp:
-    complete
-    .text       start:0x0206da58 end:0x0206db30
-
-src/actor/object/effect_tori.cpp:
-    complete
-    .text       start:0x0206db30 end:0x0206dbe0
-
-src/actor/object/effect_mori.cpp:
-    complete
-    .text       start:0x0206dbe0 end:0x0206ddc8
-
-src/actor/object/effect_cave2.cpp:
-    complete
-    .text       start:0x0206ddc8 end:0x0206de60
-
-src/actor/object/effect_tenku.cpp:
-    complete
-    .text       start:0x0206de60 end:0x0206df1c
-
-src/actor/object/effect_kazan.cpp:
-    complete
-    .text       start:0x0206df1c end:0x0206dfe4
-
-src/actor/object/effect_mori2.cpp:
-    complete
-    .text       start:0x0206dfe4 end:0x0206e054
-
-src/actor/object/key_frame.cpp:
-    complete
-    .text       start:0x0206e054 end:0x0206e2c8
-
-src/actor/object/effect_tokishin.cpp:
-    complete
-    .text       start:0x0206e2c8 end:0x0206e3d0
-
-src/actor/object/effect_syurenjyo.cpp:
-    complete
-    .text       start:0x0206e3d0 end:0x0206e4d8
-
-src/actor/object/effect_thunder.cpp:
-    complete
-    .text       start:0x0206e4d8 end:0x0206e5fc
-
-src/actor/object/effect_rock.cpp:
-    complete
-    .text       start:0x0206e5fc end:0x0206e87c
-
-src/actor/object/effect_omoideon.cpp:
-    complete
-    .text       start:0x0206e87c end:0x0206e93c
-
-src/actor/object/effect_particle.cpp:
-    complete
-    .text       start:0x0206e93c end:0x0206eba0
-
-src/actor/object/effect_beam1.cpp:
-    complete
-    .text       start:0x0206eba0 end:0x0206ecdc
-
-src/actor/object/effect_beam2.cpp:
-    complete
-    .text       start:0x0206ecdc end:0x0206ee40
-
-src/actor/object/effect_beam3.cpp:
-    complete
-    .text       start:0x0206ee40 end:0x0206ef6c
-
-src/actor/object/effect_pika.cpp:
-    complete
-    .text       start:0x0206ef6c end:0x0206f0a8
-
-src/actor/object/effect_omoide_end.cpp:
-    complete
-    .text       start:0x0206f0a8 end:0x0206f174
-
-src/actor/object/ssel_tobira.cpp:
-    complete
-    .text       start:0x0206f174 end:0x0206f190
-
-src/actor/object/ssel_tobira_init.cpp:
-    complete
-    .text       start:0x0206f190 end:0x0206f354
-
-src/actor/object/ssel_tobira_move.cpp:
-    complete
-    .text       start:0x0206f354 end:0x0206f3e4
+    .text       start:0x0206d5c4 end:0x0206f3e4
+    .rodata     start:0x020dade0 end:0x020db0b4
+    .data       start:0x02115e3c end:0x02116458
 
 src/actor/object/set48.cpp:
     complete
     .text       start:0x0206f3e4 end:0x0206f680
+    .rodata     start:0x020db0b4 end:0x020db0d4
 
 src/actor/object/set49.cpp:
     complete
     .text       start:0x0206f680 end:0x0207005c
+    .rodata     start:0x020db0d4 end:0x020db480
 
 src/actor/object/set50.cpp:
     complete
     .text       start:0x0207005c end:0x020701b8
-
-src/actor/object/tame.cpp:
-    complete
-    .text       start:0x020701b8 end:0x02070598
+    .rodata     start:0x020db480 end:0x020db580
 
 src/actor/object/set52.cpp:
     complete
-    .text       start:0x02070598 end:0x02070758
+    .text       start:0x020701b8 end:0x0207073c
+    .rodata     start:0x020db580 end:0x020db83c
+    .data       start:0x02116458 end:0x0211646c
 
-src/actor/object/set53_init.cpp:
+src/actor/object/set53.cpp:
     complete
-    .text       start:0x02070758 end:0x02070850
-
-src/actor/object/set53_move.cpp:
-    complete
-    .text       start:0x02070850 end:0x020709fc
-
-src/actor/object/set53_move2.cpp:
-    complete
-    .text       start:0x020709fc end:0x02070dbc
-
-src/knife/comm/singleplay.cpp:
-    complete
-    .text       start:0x02070dbc end:0x02070dd0
-
-src/actor/object/set53_row.cpp:
-    complete
-    .text       start:0x02070dd0 end:0x020713a0
-
-src/actor/object/set53_move3.cpp:
-    complete
-    .text       start:0x020713a0 end:0x02071a70
+    .text       start:0x0207073c end:0x02071ae4
+    .rodata     start:0x020db83c end:0x020db914
+    .data       start:0x0211646c end:0x02116484
 
 src/actor/object/set54.cpp:
     complete
-    .text       start:0x02071a70 end:0x02071c8c
+    .text       start:0x02071ae4 end:0x02071c8c
+    .rodata     start:0x020db914 end:0x020dbb60
 
 src/actor/object/rewdoor_knife.cpp:
     complete
@@ -3457,6 +3339,8 @@ src/actor/object/rewdoor_knife.cpp:
 src/actor/object/set55.cpp:
     complete
     .text       start:0x02071f4c end:0x020725d0
+    .rodata     start:0x020dbb60 end:0x020dbb6c
+    .data       start:0x02116484 end:0x02116494
 
 src/actor/object/link_demo.cpp:
     complete
@@ -3464,35 +3348,19 @@ src/actor/object/link_demo.cpp:
 
 src/actor/object/set56.cpp:
     complete
-    .text       start:0x02072608 end:0x02072684
-
-src/actor/object/link_disp.cpp:
-    complete
-    .text       start:0x02072684 end:0x02072704
-
-src/actor/object/link.cpp:
-    complete
-    .text       start:0x02072704 end:0x02072fc8
-
-src/actor/object/kenfuri_wait2.cpp:
-    complete
-    .text       start:0x02072fc8 end:0x0207303c
-
-src/actor/object/kenfuri.cpp:
-    complete
-    .text       start:0x0207303c end:0x020731f0
-
-src/actor/object/set57_init.cpp:
-    complete
-    .text       start:0x020731f0 end:0x020732f4
+    .text       start:0x02072608 end:0x020731d4
+    .data       start:0x02116494 end:0x02116534
 
 src/actor/object/set57.cpp:
     complete
-    .text       start:0x020732f4 end:0x02073390
+    .text       start:0x020731d4 end:0x02073390
+    .rodata     start:0x020dbb6c end:0x020dbb80
 
 src/actor/object/set58.cpp:
     complete
     .text       start:0x02073390 end:0x0207432c
+    .rodata     start:0x020dbb80 end:0x020dbdac
+    .data       start:0x02116534 end:0x02116540
 
 src/actor/object/set59.cpp:
     complete

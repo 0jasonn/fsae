@@ -12506,7 +12506,7 @@ from:0x02070da4 kind:load to:0x0212cebc module:main
 from:0x02070da8 kind:load to:0x0212ceb0 module:main
 from:0x02070dac kind:load to:0x020db878 module:main
 from:0x02070db0 kind:load to:0x020db888 module:main
-from:0x02070db8 kind:load to:0x020db8cd module:main
+from:0x02070db8 kind:load to:0x020db8cc add:0x1 module:main
 from:0x02070dc4 kind:arm_call to:0x02093bbc module:main
 from:0x02070e80 kind:arm_call_thumb to:0x0208a954 module:main
 from:0x02070f2c kind:arm_call_thumb to:0x0208a954 module:main

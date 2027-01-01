@@ -3,7 +3,6 @@
 
 #include "engine/functions.h"
 #include "engine/player.h"
-#include "actor/object/set53_2.h"
 
 // set53 (the rowing boat): fields of the hull. Its child (0x58) is the seat, whose riders sit at 0x64 and 0x68.
 typedef struct Vars_Set53Hull {
@@ -27,7 +26,6 @@ typedef struct Vars_Set53Seat {
     /* 68 */ Entity *rider1;
 } Vars_Set53Seat;
 
-extern const s8 set53_probeOffsets[];  // (dx, dy) of the cell in front, per animation state
 
 extern "C" {
 void FormationBreak(void);

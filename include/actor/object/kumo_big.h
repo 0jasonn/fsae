@@ -5,9 +5,6 @@
 #include "global.h"
 #include "actor/object/set46.h"
 
-extern const EntityFunc kumoBig0Table[]; // kumoBig0Table, indexed by action
-extern const EntityFunc kumoBig1Table[]; // kumoBig1Table, indexed by action
-
 void kumo_big0(Entity *e);
 void kumo_big0_init(Entity *e);
 void kumo_big0_move(Entity *e);

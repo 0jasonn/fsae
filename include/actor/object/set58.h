@@ -4,6 +4,7 @@
 // Set58 actor (body, hane, hamon, youseidama, aura, milkcrown, sazanami, hikari, tamahikari, kougyoku, fairy) fields and data
 
 #include "engine/entity.h"
+#include "engine/em12_type_masks.h"
 
 typedef struct Vars_Set58 {
     /* 00 */ u8 unk_00[0x7c];
@@ -11,13 +12,7 @@ typedef struct Vars_Set58 {
 } Vars_Set58;
 #define V58(e) VARS(Vars_Set58, e)
 
-extern const EntityFunc set58_typeActions[]; // set58_typeActions, indexed by e->type
-extern const EntityFunc set58_bodyActions[]; // set58_bodyActions, indexed by e->action
 extern u8 set58_bodyState[];                 // set58_bodyState
-extern const s16 set58_sazanamiOffsets[];    // set58_sazanamiOffsets, indexed by timer (x, y pairs)
-extern const u16 set58_cgIdsA[];             // set58_cgIdsA, indexed by gameState.unk_01
-extern const u16 set58_cgIdsB[];             // set58_cgIdsB, indexed by gameState.unk_01
-#include "engine/em12_type_masks.h"
 extern KnifeObjAffineSrcData scrollArgs;     // scrollArgs
 
 void set58_actionInit(Entity *e); // 0x020742cc, defined in set58.cpp

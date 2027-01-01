@@ -17,11 +17,6 @@ typedef struct Vars_Set53 {
 
 // The boat hull (parent of the seat): Vars_Set53Hull, declared in set53_move3.h
 
-extern const s8 set53_riderXOffsets[][2]; // rider x offsets, two per animation state
-extern const s8 set53_riderYOffsets[][2]; // rider y offsets, two per animation state
-extern const u16 set53_riderMotionIds[]; // rowing motion per facing
-extern const s8 set53_rowFrames[][9]; // seat animation per animation state, indexed by the two row flags
-
 extern "C" {
 void PlReturnToSafeCell(Entity *e); // thumb
 }

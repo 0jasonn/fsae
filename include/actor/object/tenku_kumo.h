@@ -5,7 +5,6 @@
 #include "global.h"
 #include "actor/object/set46.h"
 
-extern const EntityFunc tenkuKumoTable[]; // tenkuKumoTable, indexed by action
 #include "engine/effect_state.h"
 int ZeldaFadeFlagGet(void);
 
