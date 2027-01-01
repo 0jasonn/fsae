@@ -1912,6 +1912,14 @@ src/game/objcolor.cpp:
     .text       start:0x02027dc4 end:0x02028024
     .rodata     start:0x020cf8d4 end:0x020cf91c
 
+src/game/cell_theme_tables.cpp:
+    complete
+    .rodata     start:0x020cf91c end:0x020cf948
+
+src/game/common_tables.cpp:
+    complete
+    .rodata     start:0x020cf9b8 end:0x020cfabc
+
 src/knife/comm/comfinit.cpp:
     complete
     .text       start:0x02028024 end:0x02028068
@@ -2382,9 +2390,14 @@ src/actor/enemy/em31.cpp:
     .text       start:0x020431b8 end:0x02043428
     .rodata     start:0x020d35e0 end:0x020d3668
 
-src/engine/map_lists.cpp:
+src/actor/enemy/enemy_init_table.cpp:
     complete
-    .rodata     start:0x020d4e6c end:0x020d7c18
+    .rodata     start:0x020d3668 end:0x020d3b4c
+
+src/actor/object/set01_drop_tables.cpp:
+    complete
+    .rodata     start:0x020d3b4c end:0x020d413c
+    .data       start:0x020f26dc end:0x020f270c
 
 src/actor/enemy/honya_move.cpp:
     complete
@@ -2393,14 +2406,23 @@ src/actor/enemy/honya_move.cpp:
 src/game/encnt.cpp:
     complete
     .text       start:0x0204361c end:0x02044324
+    .rodata     start:0x020d413c end:0x020d41b0
+    .data       start:0x020f270c end:0x020f29dc
 
 src/game/ending.cpp:
     complete
     .text       start:0x02044324 end:0x020458f8
+    .data       start:0x020f29dc end:0x020f2a18
 
 src/actor/enemy/enemycommon.cpp:
     complete
-    .text       start:0x020458f8 end:0x02046130
+    .text       start:0x020458f8 end:0x020460e8
+    .rodata     start:0x020d41b0 end:0x020d41d0
+
+src/actor/enemy/parse_type_bits.cpp:
+    complete
+    .text       start:0x020460e8 end:0x02046130
+    .rodata     start:0x020d42b4 end:0x020d42d4
 
 src/game/itemregist.cpp:
     complete
@@ -2409,38 +2431,114 @@ src/game/itemregist.cpp:
 src/game/fade.cpp:
     complete
     .text       start:0x020461e0 end:0x020464c0
+    .data       start:0x020f2b1c end:0x020f2b5c
 
-src/game/fade_native.cpp:
+src/game/frame2c.cpp:
     complete
-    .text       start:0x020464c0 end:0x020470e8
+    .text       start:0x020464c0 end:0x02046538
+    .rodata     start:0x020d42d4 end:0x020d42e4
+
+src/game/frame1f.cpp:
+    complete
+    .text       start:0x02046538 end:0x020465ec
+
+src/game/frame20.cpp:
+    complete
+    .text       start:0x020465ec end:0x020466cc
+    .rodata     start:0x020d42e4 end:0x020d431c
+
+src/game/frame21.cpp:
+    complete
+    .text       start:0x020466cc end:0x02046758
+    .rodata     start:0x020d431c end:0x020d4338
+
+src/game/frame29.cpp:
+    complete
+    .text       start:0x02046758 end:0x020467d0
+    .rodata     start:0x020d4338 end:0x020d4348
+
+src/game/frame5b.cpp:
+    complete
+    .text       start:0x020467d0 end:0x020468d4
+    .rodata     start:0x020d4348 end:0x020d4354
+
+src/game/frame49.cpp:
+    complete
+    .text       start:0x020468d4 end:0x02046974
+
+src/game/frame4a.cpp:
+    complete
+    .text       start:0x02046974 end:0x02046a70
+    .rodata     start:0x020d4354 end:0x020d43b0
+
+src/game/frame4b.cpp:
+    complete
+    .text       start:0x02046a70 end:0x02046b48
+    .rodata     start:0x020d43b0 end:0x020d43e4
+
+src/game/frame54.cpp:
+    complete
+    .text       start:0x02046b48 end:0x02046cec
+    .rodata     start:0x020d43e4 end:0x020d4418
+
+src/game/frame55.cpp:
+    complete
+    .text       start:0x02046cec end:0x02046dd0
+    .rodata     start:0x020d4418 end:0x020d4440
+
+src/game/frame42.cpp:
+    complete
+    .text       start:0x02046dd0 end:0x02046f8c
+
+src/game/frame35.cpp:
+    complete
+    .text       start:0x02046f8c end:0x0204700c
+    .rodata     start:0x020d4440 end:0x020d4458
+
+src/game/frame39.cpp:
+    complete
+    .text       start:0x0204700c end:0x020470e8
+
+src/game/frame18.cpp:
+    complete
+    .text       start:0x020470e8 end:0x020471f8
+
+src/game/frame10.cpp:
+    complete
+    .text       start:0x020471f8 end:0x0204725c
+    .rodata     start:0x020d4458 end:0x020d446c
+
+src/game/frame0d.cpp:
+    complete
+    .text       start:0x0204725c end:0x02047334
+
+src/game/frame14.cpp:
+    complete
+    .text       start:0x02047334 end:0x02047398
+
+src/game/frame16.cpp:
+    complete
+    .text       start:0x02047398 end:0x02047414
+
+src/game/frame17.cpp:
+    complete
+    .text       start:0x02047414 end:0x02047450
+    .rodata     start:0x020d446c end:0x020d4470
 
 src/game/write.cpp:
     complete
-    .text       start:0x020470e8 end:0x02047454
-
-src/game/game00.cpp:
-    complete
-    .text       start:0x02047454 end:0x02047478
+    .text       start:0x02047450 end:0x02047454
 
 src/game/multiplay.cpp:
     complete
-    .text       start:0x02047478 end:0x02047838
+    .text       start:0x02047454 end:0x02048948
+    .rodata     start:0x020d4470 end:0x020d4480
+    .data       start:0x02103664 end:0x021036a8
 
-src/game/makemap.cpp:
+src/game/spawn_scripts.cpp:
     complete
-    .text       start:0x02047838 end:0x02047b14
-
-src/game/multiplay_startdemo.cpp:
-    complete
-    .text       start:0x02047b14 end:0x02047c9c
-
-src/game/zelda_fade.cpp:
-    complete
-    .text       start:0x02047c9c end:0x02047e34
-
-src/game/multiplay_main.cpp:
-    complete
-    .text       start:0x02047e34 end:0x02048948
+    .rodata     start:0x020d4480 end:0x020d4860
+    .data       start:0x02103800 end:0x0210389c
 
 src/game/multiplay_gameover.cpp:
     complete
@@ -2454,37 +2552,19 @@ src/game/clearkey_level.cpp:
     complete
     .text       start:0x02048de8 end:0x02048ea8
 
-src/game/clearkey.cpp:
-    complete
-    .text       start:0x02048ea8 end:0x02049020
-
-src/game/rank.cpp:
-    complete
-    .text       start:0x02049020 end:0x020490d8
-
-src/game/save4swords.cpp:
-    complete
-    .text       start:0x020490d8 end:0x020493e0
-
 src/game/stage.cpp:
     complete
-    .text       start:0x020493e0 end:0x02049454
+    .text       start:0x02048ea8 end:0x02049a28
+    .data       start:0x021036a8 end:0x02103758
 
-src/game/stage_phase.cpp:
+src/game/time_bonus_tables.cpp:
     complete
-    .text       start:0x02049454 end:0x02049654
-
-src/game/multiwork_init.cpp:
-    complete
-    .text       start:0x02049654 end:0x020497e4
-
-src/game/bgm.cpp:
-    complete
-    .text       start:0x020497e4 end:0x020499c8
+    .data       start:0x02103758 end:0x02103800
 
 src/engine/irq.cpp:
     complete
-    .text       start:0x020499c8 end:0x02049cdc
+    .text       start:0x02049a28 end:0x02049cdc
+    .data       start:0x02103be8 end:0x02103bf0
 
 src/game/magne_init.cpp:
     complete
@@ -4962,11 +5042,16 @@ src/knife/subtask/subtask_ending.cpp:
     complete
     .text       start:0x020c8c60 end:0x020c8cfc
 
-src/game/bg_table.cpp:
+src/game/load_lists.cpp:
     complete
     .init       start:0x020df208 end:0x020df27c
+    .rodata     start:0x020d4860 end:0x020d4e6c
     .ctor       start:0x020df56c end:0x020df570
-    .data       start:0x02103abc end:0x02103be8
+    .data       start:0x0210389c end:0x02103be8
+
+src/engine/map_lists.cpp:
+    complete
+    .rodata     start:0x020d4e6c end:0x020d7c18
 
 src/knife/sound/init_handle_factory.cpp:
     complete

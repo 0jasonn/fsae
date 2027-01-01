@@ -17,25 +17,15 @@ extern const u16 *const enemyInitIndirect[];
 // EmMagneMove (magnet-style move towards the players in range) is declared in engine/functions.h.
 
 // Data and helpers used by the enemy registration code
-extern const u8 emBossDropTable[];                 // boss drop table, 4 bytes per row
 extern u8 itemRegistCount;                         // registered item count, see ItemRegist
 extern u8 itemRegistIds[8];                      // registered item ids
 extern u8 multiEventTypes[4];                      // 4-entry table written by MultiEventSet
 
-typedef struct ParseTypeTable {
-    u32 bits[8];
-} ParseTypeTable;
-extern const ParseTypeTable parseTypeBitsTable;       // copied to the stack by ParseTypeBits
 
 s32 RegistStopBlock(u16 *list, u8 a);
 u8 *Cockpit_GetGfxAddr(s32 index);  // src/game/item.cpp
 
 // Native init lists (rodata) used by the fade_native_init functions
-extern const u8 nativeInitListE[];   // nativeInitListE
-extern const u8 nativeInitListB[];   // nativeInitListB
-extern const u8 nativeInitListD[];   // nativeInitListD
-extern const u8 nativeInitListA[];   // nativeInitListA
-extern const u8 nativeInitListC[];   // nativeInitListC
 extern const u8 nativeInitListF[];
 extern const u8 nativeInitListG[];
 extern const u8 nativeInitListH[];

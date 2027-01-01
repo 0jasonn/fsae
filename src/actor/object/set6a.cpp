@@ -5,6 +5,8 @@
 #include "engine/em12_type_masks.h"
 #include "engine/frame_counter.h"
 #include "engine/map_state.h"
+#include "game/spawn_scripts.h"
+#include "game/common_tables.h"
 
 // Actor set6a: spawns debris (enemies 0x31) and runs spawn scripts. With objId 0x72 it first waits for switch bits and
 // ends after a set time.
@@ -27,10 +29,6 @@ typedef struct Vars_Mgr {
     /* 78 */ u8 unk_78[2];
     /* 7a */ u16 counter7a; // counts the scripts started for objId != 0x72
 } Vars_Mgr;
-
-extern u32 flagBits[]; // one mask per type2
-extern const u16 *mgr_scripts[]; // script entry points, one of which getMgrInfo picks
-extern const u16 *mgr_spawnLists[]; // per-command entry lists, 4 u16 each, terminated by 0xffff
 
 void getDebu(Entity *e);
 void getMgrInfo(Entity *e);

@@ -6,7 +6,7 @@
 // at a list of places.
 
 #include "engine/em12_type_masks.h"
-extern const u32 flagBits[];                  // indexed by e->type2
+#include "game/common_tables.h"
 
 void setRupee(Entity *e, u16 x, u16 y);
 

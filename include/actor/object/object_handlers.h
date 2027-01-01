@@ -25,7 +25,6 @@ void breakSmokeSet(Entity *e);       // 0x02067770
 
 // Data
 #include "engine/em12_type_masks.h"
-extern const u32 flagBits[];
-
+#include "game/common_tables.h"
 
 #endif

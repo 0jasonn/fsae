@@ -2,11 +2,10 @@
 #include "global.h"
 #include "actor/object/set2c.h"
 #include "engine/em12_type_masks.h"
+#include "game/common_tables.h"
 
 // Actor set2c: invisible switch logic. It drives the area mask bit of type as the inverse of "all bits of type2 are
 // set".
-
-extern const u32 flagBits[]; // flagBits, indexed by e->type
 
 void set2c_init(Entity *e);
 void set2c_wait(Entity *e);

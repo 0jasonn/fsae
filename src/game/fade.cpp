@@ -8,6 +8,19 @@
 // Screen fades, by the palette buffer or by the brightness register.
 
 void FadeClear(void);
+void fade_in(FADE_WORK_ *w);
+void fade_out(FADE_WORK_ *w);
+
+typedef void (*FadeFunc)(BlendRequest *);
+
+// Handler of each fade mode (blendRequest.blendMode)
+static FadeFunc fadeModeTable[] = {fade_in, fade_out, fade_in, fade_out, fade_in, fade_in};
+
+// Nothing reads this table: two records of ten halfwords
+u16 fadeUnusedTable[2][10] = {
+    {1, 4, 0x118, -6, 0, 0, -8, 0, 0x1f, 0x3f},
+    {2, 4, 0, 6, 0, 0, 8, 0, 0x1f, 0x3f},
+};
 
 // Resets the fade state: all palette rows selected, fading by the palette buffer.
 void FadeInit(void) {

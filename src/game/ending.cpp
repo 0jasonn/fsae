@@ -21,6 +21,29 @@
 // ending_msgFinishWait, ending_scene_00, ending_scene_01, ending_scene_02, bikkuri, ending_finale, finale_init,
 // finale_wait, finale_demo, demo_00, demo_01, yousei_move, finale_end, selectEndingLink.
 
+void demo_00(void);
+void demo_01(void);
+void ending_init(void);
+void ending_rescue(void);
+void ending_finale(void);
+void finale_wait(void);
+void finale_demo(void);
+void finale_end(void);
+void ending_scene_00(void);
+void ending_scene_01(void);
+void ending_scene_02(void);
+
+// Demos shown by finale_demo, by effectState.phase
+static VoidFunc finaleDemoTable[] = {demo_00, demo_01};
+// Scenes of ending_rescue, by taskSubStep
+static VoidFunc endingRescueTable[] = {ending_scene_00, ending_scene_01, ending_scene_02};
+// (x, y) targets of the three fairies of yousei_move
+static u16 youseiTargets[][2] = {{100, 100}, {0xffec, 0x124}, {0x100, 0x14c}};
+// Steps of the ending, by taskStep
+static VoidFunc endingTasks[] = {ending_init, ending_rescue, ending_finale};
+// Steps of the finale, by taskSubStep
+static VoidFunc endingFinaleTable[] = {finale_init, finale_wait, finale_demo, finale_end};
+
 // Restarts the encounter: state 0 and a new timer at random around timerBase, spread by timerRange.
 void nextset(void) {
     u8 range = encntState.timerRange;
@@ -709,11 +732,11 @@ void demo_01(void) {
 
 // yousei_move (0x020457a8): starts the fairy movement on the three scene slots and plays sound 0x201.
 void yousei_move(void) {
-    ObjAnimMoveSet(npcWorks[1].entity, youseiBounds1, 0x78);
+    ObjAnimMoveSet(npcWorks[1].entity, youseiTargets[0], 0x78);
     npcWorks[1].entity->action = 1;
-    ObjAnimMoveSet(npcWorks[2].entity, youseiBounds2, 0x78);
+    ObjAnimMoveSet(npcWorks[2].entity, youseiTargets[1], 0x78);
     npcWorks[2].entity->action = 1;
-    ObjAnimMoveSet(npcWorks[3].entity, youseiBounds3, 0x78);
+    ObjAnimMoveSet(npcWorks[3].entity, youseiTargets[2], 0x78);
     npcWorks[3].entity->action = 1;
     SoundReq(0x201);
 }

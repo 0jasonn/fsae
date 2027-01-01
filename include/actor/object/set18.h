@@ -2,6 +2,7 @@
 #define ACTOR_OBJECT_SET18_H
 
 #include "engine/functions.h"
+#include "game/common_tables.h"
 
 // Actor fields of the Set18 family (file-local overlay, offsets from the original code).
 typedef struct Vars_Set18 {
@@ -12,7 +13,5 @@ typedef struct Vars_Set18 {
     /* 7a */ u8 unk_7a[2];
     /* 7c */ u16 *cellPtr;    // BG cell under the entity, set in set18_init
 } Vars_Set18;
-
-extern const u32 flagBits[];
 
 #endif

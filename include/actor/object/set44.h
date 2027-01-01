@@ -6,9 +6,9 @@
 #include "actor/object/nemoto_3.h"
 #include "engine/player.h"
 #include "actor/object/frontcheck.h" // cellDeltaTable
+#include "game/common_tables.h"
 
 // Defined elsewhere, used by the Set44 family.
-extern const u32 flagBits[];              // flagBits, indexed by playerCount - 1
 
 void Set44(Entity *e);
 void set44_init(Entity *e);

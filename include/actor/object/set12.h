@@ -18,7 +18,7 @@ typedef struct Vars_Set12 {
 } Vars_Set12;
 
 #include "engine/em12_type_masks.h"
-extern const u32 flagBits[];
+#include "game/common_tables.h"
 
 void set12_init(Entity *e); // 0x02063870
 

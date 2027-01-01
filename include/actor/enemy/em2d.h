@@ -3,6 +3,7 @@
 
 #include "engine/player.h"
 #include "engine/sine_table.h"
+#include "game/common_tables.h"
 
 typedef struct Vars_020347dc {
     /* 00 */ u8 unk_00[0x64];
@@ -35,7 +36,6 @@ typedef struct UnkStruct_021348c0 {
     s32 lastPlayer;
 } UnkStruct_021348c0;
 
-
 typedef struct Vars_SegmentList {
     /* 00 */ u8 unk_00[0x70];
     /* 70 */ Entity *segmentA;
@@ -43,8 +43,5 @@ typedef struct Vars_SegmentList {
     /* 78 */ Entity *segmentC;
 } Vars_SegmentList;
 #define VS(e) VARS(Vars_SegmentList, e)
-extern const u32 flagBits[];
-
-
 
 #endif

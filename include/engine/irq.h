@@ -3,11 +3,6 @@
 
 #include "engine/entity.h"
 
-typedef struct GlobalBuffer {
-    u32 unk_00;
-    u8 *block; // 0x04, returned by EL_GetGlobalAdr
-} GlobalBuffer;
-
 typedef struct FrameState {
     u16 frameCount;   // 0x00: incremented once per frame by main; blink and pacing code tests its low bits
     u16 transferLock; // 0x02: VBlankIntr skips the screen, display and character transfers while nonzero

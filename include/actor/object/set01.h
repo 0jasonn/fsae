@@ -12,7 +12,7 @@ typedef struct Vars_Set01 {
 
 extern const u8 set01_dropTableByType[];          // indexed by e->type
 // indexed by set01_dropTableByType[type], then gameState.itemLevel[timer], then random
-extern const u8 *const *const set01_dropTables[];
+extern const u8 *const *set01_dropTables[];
 
 extern "C" {
 void set01_spawnRandom(Entity *e);

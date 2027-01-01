@@ -4,6 +4,7 @@
 #include "engine/functions.h"
 #include "actor/object/setcommon.h"
 #include "game/area_origin.h"
+#include "game/common_tables.h"
 
 // Actor fields of the Set22 family (file-local overlay, offsets from the original code).
 typedef struct Vars_Set22 {
@@ -16,7 +17,6 @@ typedef struct Vars_Set22 {
     /* 7e */ u16 cellY;      // grid cell position, from the low bits of the entity y
 } Vars_Set22;
 
-extern const u32 flagBits[];                  // area mask bit per type
 u16 *setinfo(Entity *e, u16 *script); // 0x02066020, original setinfo(OBJ_WORK_*, unsigned short*) (C++ linkage)
 
 #endif

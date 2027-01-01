@@ -3,6 +3,7 @@
 
 #include "engine/player.h"
 #include "engine/sine_table.h"
+#include "game/common_tables.h"
 
 // Event controller fields
 typedef struct Vars_Event {
@@ -33,9 +34,6 @@ typedef struct Vars_02033708 {
     /* 7c */ Entity *lockEntity;
 } Vars_02033708;
 #define V(e) VARS(Vars_02033708, e)
-
-extern const u32 flagBits[];
-
 
 typedef struct Vars_Chain {
     /* 00 */ u8 unk_00[0x70];

@@ -26,7 +26,6 @@ void SoundInit(void);
 int ZeldaFadeFlagGet(void); // 0x0205b6f0, C++ symbol _Z16ZeldaFadeFlagGetv
 void ssel_char_scr(u8 index);
 
-
 void tamaMove2Reflect(Entity *e);
 void SKemuriSet(Entity *e);
 extern u8 data_0212ceb4[];
@@ -40,7 +39,7 @@ void set_takara2(u8 kind, u16 value, Entity *e);
 #include "engine/com_work.h"
 #include "knife/comm/comm.h"
 #include "game/takara.h" // TakaraEntry
-extern const u32 flagBits[];
+#include "game/common_tables.h"
 extern u32 takara_openedBits;
 
 extern u8 *sselCellBlock;              // loaded cell block of the stage select screen

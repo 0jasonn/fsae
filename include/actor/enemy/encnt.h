@@ -18,7 +18,7 @@ typedef struct ENCNT_ { // original name ENCNT_
 // encntState is one object whose slot records start at +0x18 (the symbol encntEntries at 0x02134b60 is that sub-object).
 // With the records inside the struct the compiler re-reads limit/kind after each store, as the original does
 // (encnt_setinit, encnt_poscheck, encnt_setem).
-// One encounter record (encntRecordTable, 12 bytes); nextset copies the current one to encntState+0x5c.
+// One encounter record (encnt.cpp: encntRecordTable, 12 bytes); nextset copies the current one to encntState+0x5c.
 typedef struct RecordEntry {
     u16 a;
     u16 b;
@@ -28,7 +28,6 @@ typedef struct RecordEntry {
     u8 f;
     u8 g;
 } RecordEntry;
-extern const RecordEntry encntRecordTable[8];
 
 // Encounter state (encntState, 0x68 bytes), used by the encnt_* functions at 0x02043760 and their helpers.
 typedef struct EncntState {
@@ -54,7 +53,6 @@ typedef struct EncntState {
     /* 67 */ u8 recG;
 } EncntState;
 extern EncntState encntState;
-extern void (*const encntStateFuncs[])(void);
 extern EncntEntry encntEntries[];   // the same object as encntState.entries (0x02134b60)
 
 
@@ -76,18 +74,12 @@ extern u8 encntSpawnCount;
 #include "engine/data_0212c540.h"
 extern u16 playerKeysPrev[4];
 
-extern const u8 encntSpawnTables[];
-
 typedef void (*EncntPosFunc)(EncntEntry *entry, u16 index);
-extern const EncntPosFunc encntPosFuncs[];
 
 #include "engine/bg_buff.h"           // occupancy grids: bgBuffLayer1.attr, bgBuffLayer2.attr
-extern const s8 encntStepOffsets[];        // step table, x and y per entry
 
 #include "engine/map_state.h"
 #include "engine/sine_table.h"
-
-extern void (*const endingTasks[])(void);
 
 
 void housha0(EncntEntry *e, u16 index);

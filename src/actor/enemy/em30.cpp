@@ -3,6 +3,7 @@
 #include "actor/enemy/delprt.h"
 #include "actor/enemy/em29.h"
 #include "engine/sine_table.h"
+#include "game/common_tables.h"
 
 // Actor em30, Vaati's arms: type 0 is the end of an arm, which moves round the body (em2f) and opens a flower, types 1
 // and 2 are the two halves of that flower and type 3 a piece of the arm (ude).
@@ -158,8 +159,6 @@ void em30_type0_wait(Entity *e) {
         e->action = 5;
     }
 }
-
-extern const u32 flagBits[];
 
 // type0_open (0x02042424): on an odd frame, finishes when setFlower succeeds.
 void type0_open(Entity *e) {

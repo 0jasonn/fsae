@@ -10,6 +10,7 @@
 #include "engine/vblank_request.h"
 #include "sdk/gx/gx.h"
 #include "engine/obj_list.h"
+#include "game/load_lists.h"
 
 // Interrupts and related (module irq): wave data of the floor, VBlank and VCount handlers, the virtual screen buffer
 // and Entity_RunAction.
@@ -22,24 +23,12 @@ typedef volatile u16 vu16;
 
 extern IrqState irqState;
 
-extern GlobalBuffer globalBuffer;
+void magneInit(Entity *e);
 
-extern const u16 tokiWaveUnlockIds[];
-extern const u16 tokiWaveLockIds[];
-extern const EntityFunc entityActionTable[];
+// Handlers of the magnet shadow (Magnetic Glove) by action
+static EntityFunc magneActions[] = {magneInit, magneMove};
 
 extern void OS_SetIrqFunction(u32 mask, void (*func)(void));
-
-// Track id from the game state
-void LoadTokiWave(void) {
-    m4aLoadWaveData(tokiWaveLockIds[gameState.floorNo]);
-    m4aLockWaveData(tokiWaveLockIds[gameState.floorNo]);
-}
-
-// Unlocks the wave data of the current floor.
-void UnlockTokiWave(void) {
-    m4aUnlockWaveData(tokiWaveUnlockIds[gameState.floorNo]);
-}
 
 // Installs the VBlank, VCount and bit 7 interrupt handlers and turns interrupts on.
 void Irq_InitVBlank(void) {
@@ -116,29 +105,29 @@ void Irq_Bit7Handler(void) {
     MultiSioIntr();
 }
 
-// Allocates the 0x20000 byte buffer globalBuffer.block.
+// Allocates the 0x20000 byte buffer of the virtual screen and makes it the destination of its load list.
 void initializeVirtualScreenData(void) {
-    globalBuffer.block = (u8 *)EL_GetGlobalAdr(0x20000, 0x20);
+    virtualScreenLoadList[0].dest = (u32)EL_GetGlobalAdr(0x20000, 0x20);
 }
 
 // Frees the virtual screen buffer.
 void finalizeVirtualScreenData(void) {
-    if (globalBuffer.block == NULL) {
+    if (virtualScreenLoadList[0].dest == 0) {
         return;
     }
-    GlobalFree(globalBuffer.block);
-    globalBuffer.block = NULL;
+    GlobalFree((void *)virtualScreenLoadList[0].dest);
+    virtualScreenLoadList[0].dest = 0;
 }
 
 // Copies size bytes at srcOffset of the buffer to dstOffset of VRAM at 0x06004000.
 void refreshVirtualScreenData(u32 dstOffset, u32 srcOffset, u32 size) {
-    MIi_CpuCopyFast(globalBuffer.block + srcOffset, (void *)(0x06004000 + dstOffset), size);
+    MIi_CpuCopyFast((u8 *)virtualScreenLoadList[0].dest + srcOffset, (void *)(0x06004000 + dstOffset), size);
 }
 
 // Runs the handler of the current action unless object actions are frozen, then draws the entity.
 void Entity_RunAction(Entity *e) {
     if (objActionsFrozen == 0) {
-        entityActionTable[e->action](e);
+        magneActions[e->action](e);
     }
     DrawEntity(e);
 }

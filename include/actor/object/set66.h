@@ -9,7 +9,6 @@
 #include "engine/em12_type_masks.h"
 extern const s16 *rr_type0_posTable[]; // by player count - 1, (x, y) offsets of the places; also used by rupee rush
 #include "engine/cockpit_state.h"
-extern const u32 flagBits[];                  // indexed by e->type2
 
 int plStCheck(PlayerData *player);            // 0x0207553c, defined in plstcheck.cpp
 void rr_poscopy(Entity *e, Entity *target);   // 0x02075528, defined in set66.cpp
@@ -27,5 +26,6 @@ typedef struct Vars_Set66 {
 
 void rr_plset(Entity *e);                     // 0x02076620, defined later in the set69 range
 #include "engine/map_state.h"
+#include "game/common_tables.h"
 
 #endif

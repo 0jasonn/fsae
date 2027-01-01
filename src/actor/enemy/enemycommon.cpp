@@ -8,6 +8,18 @@
 
 typedef int (*GetVGroupResultFunc)(Entity *, u16);
 
+// Object ids dropped by a boss (EmBossDropRupee), one row of four per kind of drop
+static const u8 emBossDropTable[][4] = {
+    {1, 1, 1, 1},
+    {1, 1, 2, 2},
+    {2, 2, 2, 2},
+    {2, 2, 3, 3},
+    {3, 3, 3, 3},
+    {3, 3, 3, 6},
+    {3, 3, 6, 6},
+    {3, 3, 6, 8},
+};
+
 // Sets up a new enemy from its row of enemyInitTable (graphics, palette, health, attack values, speed); does nothing if
 // that is done already. Returns TRUE when no graphics slot was free, so it has to be tried again.
 BOOL EnemyInit(Entity *e) {
@@ -257,7 +269,7 @@ void EmBossDropRupee(Entity *e, u8 kind, s16 offsetX, s16 offsetY) {
     if (kind > 7) {
         kind = 7;
     }
-    row = &emBossDropTable[kind * 4];
+    row = emBossDropTable[kind];
     column = Random() & 3;
     dropDirection = ((e->knockbackDirection ^ 0x10) - 3) & 0x1f;
     for (i = 0; i < 4; i++) {
@@ -299,10 +311,4 @@ void MultiEventSet(u16 *list, u8 a, u8 b, u8 c) {
         }
         list += 4;
     } while (list[0] != 0xffff);
-}
-
-// ParseTypeBits (0x020460e8): the bit for a type code, taken from the table in parseTypeBitsTable.
-u32 ParseTypeBits(u8 type) {
-    ParseTypeTable table = parseTypeBitsTable;
-    return table.bits[(type & 0xe0) >> 5] << (type & 0x1f);
 }

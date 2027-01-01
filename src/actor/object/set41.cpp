@@ -6,6 +6,7 @@
 #include "engine/player.h"
 #include "engine/task_state.h"
 #include "engine/em12_type_masks.h"
+#include "game/common_tables.h"
 
 // Actor set41: something that shows a message when a player touches it. It is there from the start, or appears with
 // smoke once a player holds a key or its switch bits are set.
@@ -105,8 +106,6 @@ void set41_appear(Entity *e) {
     e->spriteSettings.draw = 1;
     RegisterInteractEntity(e);
 }
-
-extern const u32 flagBits[];        // flag per entity type (0x020cf9b8)
 
 #define SPRITE_WORD(e) (*(u32 *)&(e)->spriteSettings)
 

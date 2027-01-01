@@ -4,6 +4,8 @@
 #include "engine/player.h"
 #include "engine/language.h"
 #include "sdk/mi/mi_uncompress.h"
+#include "game/load_lists.h"
+#include "game/common_tables.h"
 
 // Functions in this file (module dataload, original names from the debug build): DataLoad (DataLoad(unsigned short))
 //
@@ -11,20 +13,10 @@
 // its low 24 bits and the kind in bits 24..27; bit 31 of flags marks LZ compressed data, and bit 7 of the key's high
 // byte continues the list. Kinds 10..15 are tested against the flag byte languageIndex.
 
-typedef struct DataLoadEntry {
-    u32 key;
-    u32 dest;
-    u32 flags;
-} DataLoadEntry;
-
-extern const u32 dataLoadLists[];
-extern const u16 dataLoadThemeIdTable[];
-extern const u16 dataLoadThemeIdTableHigh[];
-
 // Loads the entries of data load list index to their destinations. Each entry is for all languages or some (bits 24 to
 // 27 of its key), its resource id follows the theme, and it is LZ16 decompressed (flags bit 31) or copied.
 void DataLoad(u16 index) {
-    DataLoadEntry *entry = (DataLoadEntry *)dataLoadLists[index];
+    const DataLoadEntry *entry = dataLoadLists[index];
     u32 kind;
     u32 send;
     u32 id;
@@ -79,7 +71,7 @@ void DataLoad(u16 index) {
             app = KnifeApp_getInstance();
             src = KnifeApp_getZeldaResource_08dde0(app, (s32 *)&size, id);
             dest = entry->dest;
-            flags = entry->flags;
+            flags = entry->size;
             if (flags & 0x80000000) {
                 ((void (*)(const void *, void *, u32))MI_UncompressLZ16)(src, (void *)dest, flags);
             } else {

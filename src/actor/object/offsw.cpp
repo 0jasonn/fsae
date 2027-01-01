@@ -4,7 +4,7 @@
 // Offsw actor (module offsw; off switch), set object 0x63: clears an area flag once all its type bits are set.
 
 #include "engine/em12_type_masks.h"
-extern const u32 flagBits[];             // indexed by e->type2
+#include "game/common_tables.h"
 
 // File-local overlay. The word at 0x60 is a type bitmask, not a pointer.
 typedef struct Vars_Offsw {

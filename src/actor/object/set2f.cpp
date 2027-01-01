@@ -3,10 +3,9 @@
 #include "actor/object/set2f.h"
 #include "actor/object/object_handlers.h"
 #include "engine/em12_type_masks.h"
+#include "game/common_tables.h"
 
 // Actor set2f: a lever that flips the area mask bit of its type when something touches it.
-
-extern const u32 flagBits[]; // flagBits, indexed by e->type
 
 void rewlever(Entity *e);
 void set2f_move(Entity *e);

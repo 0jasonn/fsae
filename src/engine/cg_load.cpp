@@ -2,15 +2,13 @@
 #include "global.h"
 #include "types.h"
 #include "engine/player.h"
-
-extern const u8 *const cgLoadLists[];
-extern const u16 cgThemeIdTableHigh[];
-extern const u16 cgThemeIdTable[];
+#include "game/load_lists.h"
+#include "game/common_tables.h"
 
 // CgLoad (0x02029b38): loads the palette rows of the entry list a; the entry of colour set 0 with four rows gives one
 // row to each player, in the player's colour
 void CgLoad(u32 a) {
-    const u8 *entry = cgLoadLists[a];
+    const u8 *entry = (const u8 *)cgLoadLists[a];
     s32 count;
     u32 k;
     u8 *cgBase;

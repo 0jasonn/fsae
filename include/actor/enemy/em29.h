@@ -73,12 +73,9 @@ typedef struct SpriteBit2View {
 #include "engine/obj_list.h"   // object list heads (objListHeads)
 
 #include "engine/frame_counter.h"
+#include "game/common_tables.h"
 extern u16 scrollArgs[3];        // scroll arguments for ObjAffineSet2
 
-extern const u32 flagBits[];
-extern const u16 *encntScripts[];
 extern u8 encntSharedState[];
-extern const u8 encntRecordChoices[];
-
 
 #endif

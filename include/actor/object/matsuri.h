@@ -4,6 +4,7 @@
 #include "engine/objwork.h"
 #include "actor/object/setcommon.h"
 #include "game/area_origin.h"
+#include "game/common_tables.h"
 
 // Matsuri (festival) actor.
 
@@ -19,7 +20,5 @@ typedef struct Vars_Matsuri {
     /* 70 */ u16 spawnCount; // children left to spawn; at zero the actor files its flags and is removed
 } Vars_Matsuri;
 #define VMATSURI(e) VARS(Vars_Matsuri, e)
-
-extern const u32 flagBits[];  // 4-byte flag table indexed by e->type
 
 #endif

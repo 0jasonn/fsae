@@ -2,6 +2,7 @@
 #include "global.h"
 #include "actor/object/setcommon.h"
 #include "actor/object/set09.h"
+#include "game/common_tables.h"
 
 // Enemy spawning of the set09 spawner.
 
@@ -13,8 +14,6 @@ typedef struct Vars_Setenemy_Child {
     /* 71 */ u8 typeCopy;
     /* 72 */ u8 type2Copy;
 } Vars_Setenemy_Child;
-
-extern const u32 flagBits[];
 
 // Makes an enemy from a free slot of the spawner's list. The object starts as set actor 0x0a, which brings the enemy
 // out after `index` frames.

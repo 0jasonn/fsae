@@ -4,6 +4,7 @@
 #include "actor/object/fumi_api.h"
 #include "engine/map_state.h"
 #include "engine/em12_type_masks.h"
+#include "game/common_tables.h"
 
 // Floor switch (module set03), set object 3: sets an area flag while a player or an object holds it down.
 
@@ -16,8 +17,6 @@ typedef struct Vars_Set03 {
     /* 7e */ u8 event;       // argument of SetCollisionData
     /* 7f */ u8 countdown;   // turns down while the switch is off
 } Vars_Set03;
-
-extern const u32 flagBits[];             // flagBits, indexed by e->type
 
 // Cell of player k (its entity, 3 pixels below the feet).
 #define SET03_PLAYER_CELL(k) ((playerWork[k].entity->x.HALF.HI >> 4) | (((playerWork[k].entity->y.HALF.HI + 3) >> 4) << 6))

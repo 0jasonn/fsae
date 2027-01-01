@@ -3,6 +3,7 @@
 
 #include "engine/functions.h"
 #include "actor/object/setcommon.h"
+#include "game/common_tables.h"
 
 // Actor fields of the Set23 family (file-local overlay, offsets from the original code).
 typedef struct Vars_Set23 {
@@ -11,7 +12,5 @@ typedef struct Vars_Set23 {
     /* 64 */ u8 unk_64[0x18];
     /* 7c */ u16 closeTimer; // frames of the closing animation
 } Vars_Set23;
-
-extern const u32 flagBits[];               // area mask bit per type
 
 #endif

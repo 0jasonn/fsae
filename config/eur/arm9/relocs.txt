@@ -6952,8 +6952,8 @@ from:0x020457f4 kind:arm_call to:0x0205069c module:main
 from:0x02045804 kind:arm_call to:0x02076fe0 module:main
 from:0x0204580c kind:load to:0x02134d30 module:main
 from:0x02045810 kind:load to:0x020f29e4 module:main
-from:0x02045814 kind:load to:0x020f29e8 module:main
-from:0x02045818 kind:load to:0x020f29ec module:main
+from:0x02045814 kind:load to:0x020f29e4 add:0x4 module:main
+from:0x02045818 kind:load to:0x020f29e4 add:0x8 module:main
 from:0x02045830 kind:arm_call to:0x0202a60c module:main
 from:0x02045848 kind:arm_call to:0x02082c54 module:main
 from:0x0204584c kind:arm_call to:0x02049c54 module:main

@@ -17,8 +17,8 @@ typedef struct Vars_Carrier {
 } Vars_Carrier;
 
 extern Entity *set38_child;             // Set38 child currently linked to the player (shared global)
-extern const u32 flagBits[];              // flagBits, one mask per type & 0x1f
 #include "engine/em12_type_masks.h"
+#include "game/common_tables.h"
 
 int AssignObj(void *obj);                 // AssignObj(void*): C++ linkage in the original
 extern "C" void RegisterInteractEntity(Entity *e);

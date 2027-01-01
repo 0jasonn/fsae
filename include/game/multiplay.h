@@ -52,10 +52,6 @@ extern u8 makemapState;                    // makemap state byte
 #include "engine/key_ring.h"
 #include "game/keyread.h"
 
-// Task tables indexed by a state byte (rodata)
-extern void (*const multiplayMakemapTable[])(void);   // multiplayMakemapTable
-extern void (*const game00TaskTable[])(void);         // game00TaskTable
-
 void FloorInit(void);  // C++ linkage (original_names.tsv)
 
 void AutoSet(void); // C++ linkage, original AutoSet(); 0x02023940 (game/autoset.h has its tables)

@@ -6,6 +6,7 @@
 #include "game/npc.h"
 #include "engine/message_request.h"
 #include "engine/sine_table.h"
+#include "game/common_tables.h"
 
 // NPC slots and the opcodes of their scripts.
 
@@ -32,8 +33,6 @@ void ScriptJump(NPC_WORK_ *npc, const void *target) {
     npc->script = (u16 *)target;
 }
 
-// The flag words the script conditions read
-extern const u32 flagBits[];
 
 s32 script_nop(NPC_WORK_ *npc);
 s32 script_request(NPC_WORK_ *npc);

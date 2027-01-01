@@ -13,7 +13,7 @@ typedef struct Vars_Set19 {
 } Vars_Set19;
 
 #include "engine/em12_type_masks.h"
-extern const u32 flagBits[];
+#include "game/common_tables.h"
 void MultiEventSet(u16 *list, u8 a, u8 b, u8 c); // original MultiEventSet(unsigned short*, unsigned char, unsigned char, unsigned char)
 
 #endif

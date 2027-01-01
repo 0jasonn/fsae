@@ -7,6 +7,7 @@
 #include "engine/objwork.h"
 
 #include "engine/obj_list.h"   // EntityNode: the links of the object lists (next is NULL when the pool slot is free)
+#include "game/common_tables.h"
 
 // Fields of a parent object that PutObjWork updates when a child goes away.
 typedef struct PutObjOwner {
@@ -15,9 +16,7 @@ typedef struct PutObjOwner {
     u16 childFlags;  // 0x64
 } PutObjOwner;
 
-extern const u32 flagBits[];
 extern const u16 tamaInitTable[];
 extern const u16 *const tamaInitSubTables[];
-
 
 #endif
