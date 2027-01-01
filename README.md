@@ -62,15 +62,15 @@ Steps:
 `ninja` builds `fsae_eur.nds`, runs `dsd check` and verifies the SHA1. `ninja objdiff` writes `objdiff.json`.
 
 The compiler is CodeWarrior for DSi 1.2 (`MWCC_VERSION = "dsi/1.2"` in `tools/configure.py`), with the same flags for the game,
-the SDK and the C library. Only the manual viewer's widget library has two more flags (`tools/file_flags.py`). Files in
-`src/sdk` are C99, the game is C-style C++.
+the SDK and the C library, except that the SDK and the C library share equal string literals (`-str reuse`) and the manual
+viewer's widget library has two more flags (`tools/file_flags.py`). Files in `src/sdk` are C99, the game is C-style C++.
 
 ## Known rough spots
 
 - The Thumb code at `0x0208309c..0x0208bcd4` comes from the Game Boy Advance game and was written in assembly. It is kept as
   assembly in `src/gba`. Its routines have names, except 65 symbols that are only pieces of
   a routine or data; `docs/structure.md` says more.
-- Much read-only and initialised data is still linked from the original binary. In `delinks.txt`, the GBA-era assembly files, the enemy files (`em*.cpp`), the object files (`src/actor/object/`) and the files of `src/engine/`, `src/game/`, `src/knife/` and `src/ui/` have data of their own, apart from a few tables. Vtables and type information come from the classes, not from tables in the source. Of the rest, the stage layouts, the character conversion tables and the sine and arctangent tables are meant to stay extracted from the ROM. The compiler sorts the tables of a file by size, and the order of equal sizes depends on the order of the declarations, so tables must not be reordered.
+- Much read-only and initialised data is still linked from the original binary. In `delinks.txt`, the GBA-era assembly files, the enemy files (`em*.cpp`), the object files (`src/actor/object/`) and the files of `src/engine/`, `src/game/`, `src/knife/`, `src/ui/` and `src/sdk/` have data of their own, apart from a few tables. Vtables and type information come from the classes, not from tables in the source. Of the rest, the stage layouts, the character conversion tables and the sine and arctangent tables are meant to stay extracted from the ROM. The compiler sorts the tables of a file by size, and the order of equal sizes depends on the order of the declarations, so tables must not be reordered.
 - 8 functions do not match yet. The largest are the single-player partner logic (`Knife_Single_SinglePlay_UpdateFar`) and the
   C library's formatted output.
 
