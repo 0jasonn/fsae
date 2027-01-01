@@ -19,6 +19,4 @@ typedef struct UIViewTextTarget {
     u8 unk_28[0x0c];
 } UIViewTextTarget;
 
-extern UIViewTextTarget nameEntryTextTargets[]; // 0x47 text targets of the name entry screen
-
 #endif

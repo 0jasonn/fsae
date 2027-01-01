@@ -33,12 +33,11 @@ public:
         u32 state;      // 0x1c: getNumOfRoom counts the leading rooms whose state is above 8
     };
 
-    virtual void vfunc0(void);
-    virtual void vfunc1(void);
-    virtual void vfunc2(void);
-    virtual void enter(void);
-    virtual void leave(void);
-    void viewWillApper(void);
+    virtual void vfunc0(void); // initialize
+    virtual void vfunc1(void); // update: the state machine of the room list
+    virtual void vfunc2(void); // finalize: empty
+    virtual void enter(void);  // viewWillApper
+    virtual void leave(void);  // viewDidDisapper
     void addRoomPane(const u8 *id, const u16 *name, u32 nameBytes, u8 nameIndex, u32 sortKey);
     void move_in(void);
     void move_out(void);
@@ -50,15 +49,12 @@ public:
     void redrawText(RoomInfo *room, s32 index);
     void removeRoomPane(RoomInfo *room);
     void roomSort(void);
-    void update(void);
     void updateScan(void);
     BOOL wirelessStartAsChild(void);
     void clearRoom(void);
     BOOL stopScan(void);
     virtual bool getText(Knife::Message::Text *text, u32 textId, Knife::Message::Language language);
     RoomInfo *getRoomInfoFromTextID(u32 textId);
-    void noop(void);
-    void viewDidDisapper(void);
 
     // 0x30: vptr of the IExTextGetter base (the text renderer asks the view for its strings)
     RoomInfo slots[4];    // 0x34: the room slots, see RoomInfo
@@ -80,15 +76,6 @@ public:
 // overlap groupSelListPanelFromX, which the move_in stores address directly). fileSelListPanel is the list panel object.
 extern u8 groupSelListPanel[];
 extern u8 groupSelListPanelFromX[0x7d4];
-// Places of the two texts of a room, and the text shown when a room is not found
-typedef struct GroupSelRoomTextLayout {
-    UIPos2 pos[2];
-    const u16 *notFoundText;
-} GroupSelRoomTextLayout;
-extern const GroupSelRoomTextLayout groupSelRoomTextLayout;
-extern const u16 *const groupSelRoomNames[]; // the room names
-extern Knife::Message::TextRenderSceneInfo groupSelTextSceneInfo;       // the group select text
-extern u8 groupSelMessageData[];       // OAM buffer of the texts, used by groupSelTextSceneInfo
 #include "engine/screen_globals.h"
 #include "ui/link_palette.h"
 
@@ -100,12 +87,6 @@ typedef struct RoomRowPos {
     s32 y;
 } RoomRowPos;
 extern const RoomRowPos groupSelCursorPos[4];
-
-// Eight u32 entries, the first four are the UIObject index of each room slot (addRoomPane copies the table to the stack)
-typedef struct RoomUiIndexTable {
-    u32 uiIndex[8];
-} RoomUiIndexTable;
-extern const RoomUiIndexTable groupSelRoomUiIndexTable;
 
 extern "C" BOOL Knife_Comm_WirelessManager_requestEndScan(void *manager);
 

@@ -66,11 +66,6 @@ typedef struct LobbyCellEntry {
     s32 scale;
 } LobbyCellEntry;
 
-typedef struct LobbyCellTable {
-    LobbyCellEntry entry[0x20];
-} LobbyCellTable;
-
-extern const LobbyCellTable lobbyCellTable; // the 0x20 lobby objects
 // The lobby variables (defined in ui/lobby.cpp)
 extern u32 lobbySavedVramSlot;                  // word saved from data_02117e60 by lobby_selection_dialogDisp
 extern LobbyState *lobbyState;             // 0x02181864: the lobby state, set by subTask_lobby_init

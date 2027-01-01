@@ -9,7 +9,6 @@
 #include "ui/fileselui.h"
 #include "ui/view_motion.h"
 #include "game/keyread.h"
-#include "game/bg_info.h"
 #include "knife/message/groupcreate.h"
 #include "knife/message/message_classes.h"
 #include "ui/groupselect_scan_api.h"
@@ -21,23 +20,21 @@
 #include "knife/message/text_tokenizer.h"
 #include "knife/app/knife_app.h"
 #include "knife/message/setuprt.h"
+#include "game/bg_info.h"
 #include "engine/screen_globals.h"
 
 extern "C" u32 Knife_Message_getCESObject_021770b4(const void *a);
 
-// groupSelectUIView_clearWork (0x020afc70): resets the group select view (groupSelectUIView): view id 4, no rooms, no
-// dialog and the first state
-void groupSelectUIView_clearWork(void *self) {
-    groupSelectUIView *view = (groupSelectUIView *)self;
-
-    view->viewId = 4;
-    view->waitFrames = 0;
-    view->selectedRoom = 0;
-    view->state = 0;
-    view->scanFlag = 0;
-    MI_CpuFill(view->slots, 0, 0x80);
-    view->roomCount = 0;
-    view->dialogId = -1;
+// groupSelectUIView::vfunc0 (initialize, 0x020afc70): view id 4, no rooms, no dialog and the first state
+void groupSelectUIView::vfunc0(void) {
+    viewId = 4;
+    waitFrames = 0;
+    selectedRoom = 0;
+    state = 0;
+    scanFlag = 0;
+    MI_CpuFill(slots, 0, 0x80);
+    roomCount = 0;
+    dialogId = -1;
 }
 
 #define CTRL (&fileSelCtrl)
@@ -118,9 +115,10 @@ static inline void addTextPaneOam(fileSelUIViewCtrl *ctrl, s32 pane) {
     s32 objCount = target->getNumberOfUsingOBJ();
     fileSelUIViewCtrl_addOamEntry_0ad9a4(ctrl, cellBase + (cellIndex << 3), objCount);
 }
-// groupSelectUIView::update() (0x020b0014): state machine of the room list (see groupSelectUIView::state): slide in,
-// scan and list the rooms, join the chosen room, slide out; at the end the room panes and the title dialog are redrawn
-void groupSelectUIView::update(void) {
+// groupSelectUIView::vfunc1 (update, 0x020b0014): state machine of the room list (see groupSelectUIView::state): slide
+// in, scan and list the rooms, join the chosen room, slide out; at the end the room panes and the title dialog are
+// redrawn
+void groupSelectUIView::vfunc1(void) {
     void *manager = Knife_Comm_WirelessManager_getInstance();
     s32 wirelessState = ((Knife::Comm::WirelessManager *)manager)->getState();
     const u8 *scanResult;
@@ -361,14 +359,13 @@ s32 groupSelectUIView::getNumOfRoom(void) const {
 // groupSelectUIView::addRoomPane (0x020b0800): updates the room with the same id, or takes the first free slot for a
 // new room (copies its name, draws it and appends it to the list), then sorts the list
 void groupSelectUIView::addRoomPane(const u8 *id, const u16 *name, u32 nameBytes, u8 nameIndex, u32 sortKey) {
-    RoomUiIndexTable uiIndex;
+    u32 uiIndex[8] = {0x23, 0x27, 0x29, 0x2b, 0x2d, 0x2f, 0x31, 0x33}; // the first four are used
     RoomInfo *room;
     RoomInfo *slot;
     u32 i;
     u32 index;
     BOOL same;
 
-    uiIndex = groupSelRoomUiIndexTable;
     for (i = 0; i < roomCount; i++) {
         room = rooms[i];
         same = room->id[0] == id[0] && room->id[1] == id[1] && room->id[2] == id[2] && room->id[3] == id[3] &&
@@ -398,7 +395,7 @@ void groupSelectUIView::addRoomPane(const u8 *id, const u16 *name, u32 nameBytes
             MI_CpuCopy8(name, slot->name, nameBytes);
             slot->nameIndex = nameIndex;
             slot->sortKey = sortKey;
-            slot->uiIndex = uiIndex.uiIndex[i];
+            slot->uiIndex = uiIndex[i];
             slot->unk_0b = 0;
             slot->paneNo = i * 2;
             slot->isSeen = 1;
@@ -435,6 +432,25 @@ void groupSelectUIView::redrawText(groupSelectUIView::RoomInfo *room, s32 index)
     writeOamBuffer(room, index);
 }
 
+// Places of the two texts of a room relative to its object
+static UIPos2 groupSelRoomCountPos = {40, -8};
+static UIPos2 groupSelRoomNamePos = {-72, -8};
+
+// OAM buffer of the texts (the sub screen)
+static GXOamAttr groupSelTextOam[64];
+
+// The texts of the room list: name and number of players of each of the four rooms
+static Knife::Message::RenderTargetDesc groupSelTextTargets[8] = {
+    {0x2328, 14, NULL, 0, 56, 40, 12, 2, 6, 2, 2, 1, 0, 0},
+    {0x2329, 14, NULL, 16, 168, 40, 10, 2, 6, 2, 2, 1, 12, 0},
+    {0x232a, 14, NULL, 64, 56, 80, 12, 2, 6, 2, 2, 1, 3, 0},
+    {0x232b, 14, NULL, 80, 168, 80, 10, 2, 6, 2, 2, 1, 15, 0},
+    {0x232c, 14, NULL, 128, 56, 120, 12, 2, 6, 2, 2, 1, 6, 0},
+    {0x232d, 14, NULL, 144, 168, 120, 10, 2, 6, 2, 2, 1, 18, 0},
+    {0x232e, 14, NULL, 192, 56, 160, 12, 2, 6, 2, 2, 1, 9, 0},
+    {0x232f, 14, NULL, 208, 168, 160, 10, 2, 6, 2, 2, 1, 21, 0},
+};
+
 // groupSelectUIView::writeOamBuffer (0x020b0a6c): writes the OAM cells of the two panes of a room at its position
 void groupSelectUIView::writeOamBuffer(RoomInfo *room, s32 index) {
     Knife::Message::RenderTarget *target;
@@ -443,11 +459,11 @@ void groupSelectUIView::writeOamBuffer(RoomInfo *room, s32 index) {
     target = (Knife::Message::RenderTarget *)Knife_Message_GetRenderTarget(room->paneNo);
     obj = &fileSelUIObjects[room->uiIndex];
     NNS_G2dArrangeOBJ2DRect(target->oamBase + target->firstOamIndex, target->widthCells, target->heightCells,
-                  groupSelRoomTextLayout.pos[0].x + (obj->pos.x >> 12), groupSelRoomTextLayout.pos[0].y + (obj->pos.y >> 12), 0, target->charOffset);
+                  groupSelRoomNamePos.x + (obj->pos.x >> 12), groupSelRoomNamePos.y + (obj->pos.y >> 12), 0, target->charOffset);
     target = (Knife::Message::RenderTarget *)Knife_Message_GetRenderTarget(room->paneNo + 1);
     obj = &fileSelUIObjects[room->uiIndex];
     NNS_G2dArrangeOBJ2DRect(target->oamBase + target->firstOamIndex, target->widthCells, target->heightCells,
-                  groupSelRoomTextLayout.pos[1].x + (obj->pos.x >> 12), groupSelRoomTextLayout.pos[1].y + (obj->pos.y >> 12), 0, target->charOffset);
+                  groupSelRoomCountPos.x + (obj->pos.x >> 12), groupSelRoomCountPos.y + (obj->pos.y >> 12), 0, target->charOffset);
 }
 
 // groupSelectUIView::removeRoomPane (0x020b0b40): removes a room from the list and moves the rooms behind it up one row
@@ -620,6 +636,9 @@ BOOL groupSelectUIView::stopScan(void) {
 
 // groupSelectUIView::getText (0x020b0ff8): fills the text handle of a room (or of the not-found message)
 bool groupSelectUIView::getText(Knife::Message::Text *text, u32 textId, Knife::Message::Language language) {
+    // the numbers of players of a room (full width: 1/4 to 4/4)
+    static const wchar_t *playerCounts[4] = {L"\xff11\xff0f\xff14", L"\xff12\xff0f\xff14", L"\xff13\xff0f\xff14",
+                                            L"\xff14\xff0f\xff14"};
     RoomInfo *room;
     const void *arg;
     const u16 *str;
@@ -627,7 +646,7 @@ bool groupSelectUIView::getText(Knife::Message::Text *text, u32 textId, Knife::M
 
     room = getRoomInfoFromTextID(textId);
     if (room == NULL) {
-        arg = groupSelRoomTextLayout.notFoundText;
+        arg = playerCounts[0];
         text->data = (const u16 *)arg;
         text->size = 6;
     } else if ((textId - 0x2328) & 1) {
@@ -638,7 +657,7 @@ bool groupSelectUIView::getText(Knife::Message::Text *text, u32 textId, Knife::M
         if (index > 3) {
             index = 3;
         }
-        str = groupSelRoomNames[index];
+        str = (const u16 *)playerCounts[index];
         arg = (const void *)6;
         text->size = 6;
         text->data = str;
@@ -665,51 +684,55 @@ groupSelectUIView::RoomInfo *groupSelectUIView::getRoomInfoFromTextID(u32 textId
     return NULL;
 }
 
-// groupSelectUIView::noop (0x020b10d0): empty
-void groupSelectUIView::noop(void) {
+// groupSelectUIView::vfunc2 (finalize, 0x020b10d0): empty
+void groupSelectUIView::vfunc2(void) {
 }
 
-// groupSelectUIView::viewWillApper (0x020b10d4): sets the text renderer up with the view as text getter, clears the
-// room slots, picks the start state from the lobby scan flag and sets the sub screen layers
-extern "C" void groupSelectUIView_viewWillApper(groupSelectUIView *self) {
-    groupSelTextSceneInfo.oamSub = (GXOamAttr *)groupSelMessageData;
+// The text render scene of the group select screen
+static Knife::Message::TextRenderSceneInfo groupSelTextSceneInfo = {
+    0x400,
+    {1, 1, 1, 1, 1, 1, 1, 1}, // BG palettes, main screen
+    {1, 1, 1, 1, 1, 1, 1, 1}, // OBJ palettes, main screen
+    {1, 1, 1, 1, 1, 1, 1, 1}, // BG palettes, sub screen
+    {15, 1, 1, 1, 1, 1, 1, 1}, // OBJ palettes, sub screen
+    {NULL}, {NULL},    // BG and OBJ screen buffers
+    NULL, NULL,        // OAM buffers
+    {{{0}}}, 0, 0,     // pictograms, main screen
+    {{{0}}}, 0, 0,     // pictograms, sub screen
+    {0}, 0, 0,         // renderer arguments, character and line spacing
+    8, groupSelTextTargets,
+};
+
+// groupSelectUIView::enter (viewWillApper, 0x020b10d4): sets the text renderer up with the view as text getter, clears
+// the room slots, picks the start state from the lobby scan flag and sets the sub screen layers
+void groupSelectUIView::enter(void) {
+    groupSelTextSceneInfo.oamSub = groupSelTextOam;
     Knife::Message::SetupTextRenderer(&groupSelTextSceneInfo,
                                       (Knife::Message::Language)KnifeApp_getCurrentLanguage(KnifeApp_getInstance()),
-                                      self);
+                                      this);
 
-    MI_CpuFill(self->slots, 0, sizeof(self->slots));
+    MI_CpuFill(slots, 0, sizeof(slots));
     u8 *pending = &menuReturnFlag;
     if (*pending == 2 && screenFlags.lobbyError == -1)
-        self->scanFlag = 1;
+        scanFlag = 1;
     *pending = 0;
 
-    self->waitFrames = 0;
-    self->selectedRoom = 0;
-    self->roomCount = 0;
-    self->dialogId = -1;
-    if (self->scanFlag != 0)
-        self->state = 8;
+    waitFrames = 0;
+    selectedRoom = 0;
+    roomCount = 0;
+    dialogId = -1;
+    if (scanFlag != 0)
+        state = 8;
     else
-        self->state = 0;
+        state = 0;
 
     *(volatile u32 *)0x04001000 = (*(volatile u32 *)0x04001000 & ~0x1f00) | 0x1900;
 }
 
-// groupSelectUIView::viewDidDisapper (0x020b11a0): leaves the text renderer and the title dialog, and clears the
-// text buffer of the view
-void groupSelectUIView::viewDidDisapper(void) {
+// groupSelectUIView::leave (viewDidDisapper, 0x020b11a0): leaves the text renderer and the title dialog, and clears
+// the text buffer of the view
+void groupSelectUIView::leave(void) {
     Knife_Message_CleanupTextRenderer();
     knife_title_dialogDelete();
     subTaskSendObjChar(fileSelCtrl.objInfo.charChunk->pRawData, 0, 0x2000);
-}
-
-extern "C" s32 _ZN17groupSelectUIView7getTextEPN5Knife7Message4TextEmNS1_8LanguageE(void *self, void *text, u32 textId, s32 language);
-
-// groupSelectUIView_getText_adjust (0x020b11cc): this-adjusting thunk (this - 0x30) of groupSelectUIView::getText for
-// the secondary base. The compiler generates it for the virtual override; it is written as instructions because the
-// vtable that would own it cannot be reproduced.
-extern "C" asm s32 groupSelectUIView_getText_adjust(void *self, void *text, u32 textId, s32 language) {
-    ldr ip, =-0x30
-    add r0, r0, ip
-    b _ZN17groupSelectUIView7getTextEPN5Knife7Message4TextEmNS1_8LanguageE
 }

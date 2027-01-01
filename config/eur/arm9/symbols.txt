@@ -4928,12 +4928,12 @@ Knife_Comm_setPlayerBit kind:function(arm,size=0x58) addr:0x020ae358
 Knife_Comm_removePlayerFromGroup kind:function(arm,size=0xf4) addr:0x020ae3b0
 _ZN5Knife4Comm13GetAIDConvMapEiPKi kind:function(arm,size=0x9c) addr:0x020ae4a4
 nameEntryUIView_getCharTable kind:function(arm,size=0x18) addr:0x020ae540
-nameEntryUIView_getText kind:function(arm,size=0x64) addr:0x020ae558
-nameEntryUIView_initialize kind:function(arm,size=0x78) addr:0x020ae5bc
-nameEntryUIView_viewWillApper kind:function(arm,size=0xf8) addr:0x020ae634
+_ZN15nameEntryUIView7getTextEPvml kind:function(arm,size=0x64) addr:0x020ae558
+_ZN15nameEntryUIView6vfunc0Ev kind:function(arm,size=0x78) addr:0x020ae5bc
+_ZN15nameEntryUIView5enterEv kind:function(arm,size=0xf8) addr:0x020ae634
 nameEntryUIView_keybord_disp kind:function(arm,size=0x7c) addr:0x020ae72c
 nameEntryUIView_alignCenter kind:function(arm,size=0x7c) addr:0x020ae7a8
-_Z27nameEntryUIView_cleanupTextv kind:function(arm,size=0xc) addr:0x020ae824
+_ZN15nameEntryUIView5leaveEv kind:function(arm,size=0xc) addr:0x020ae824
 nameEntryUIView_getPosFromSelIndex kind:function(arm,size=0x90) addr:0x020ae830
 nameEntryUIView_getPosFromNameIndex kind:function(arm,size=0x48) addr:0x020ae8c0
 nameEntryUIView_getTextFromIndex kind:function(arm,size=0x4c) addr:0x020ae908
@@ -4949,7 +4949,7 @@ nameEntryUIView_checkSpace kind:function(arm,size=0x3c) addr:0x020af344
 _Z26nameEntryUIView_clampGroupPvPa kind:function(arm,size=0xa4) addr:0x020af380
 nameEntryUIView_entryCheck kind:function(arm,size=0x7c) addr:0x020af424
 _Z28nameEntryUIView_entry_registPv kind:function(arm,size=0xa8) addr:0x020af4a0
-nameEntryUIView_update kind:function(arm,size=0x2a4) addr:0x020af548
+_ZN15nameEntryUIView6vfunc1Ev kind:function(arm,size=0x2a4) addr:0x020af548
 nameEntryUIView_updateScreen kind:function(arm,size=0xdc) addr:0x020af7ec
 nameEntryUIView_loadScreen kind:function(arm,size=0xb0) addr:0x020af8c8
 _Z27nameEntryUIView_jpMojiCheckPvt kind:function(arm,size=0xa4) addr:0x020af978
@@ -4959,15 +4959,15 @@ nameEntryUIView_IsDakuonConvertable kind:function(arm,size=0xd0) addr:0x020afa7c
 nameEntryUIView_IsHandakuonConvertable kind:function(arm,size=0x48) addr:0x020afb4c
 nameEntryUIView_DakuonConvert kind:function(arm,size=0x78) addr:0x020afb94
 nameEntryUIView_HandakuonConvert kind:function(arm,size=0x50) addr:0x020afc0c
-_Z20nameEntryUIView_noopPv kind:function(arm,size=0x4) addr:0x020afc5c
-nameEntryUIView_getText_adjust kind:function(arm,size=0x10) addr:0x020afc60
-_Z27groupSelectUIView_clearWorkPv kind:function(arm,size=0x4c) addr:0x020afc70
+_ZN15nameEntryUIView6vfunc2Ev kind:function(arm,size=0x4) addr:0x020afc5c
+_ZThn48_N15nameEntryUIView7getTextEPvml kind:function(arm,size=0x10) addr:0x020afc60
+_ZN17groupSelectUIView6vfunc0Ev kind:function(arm,size=0x4c) addr:0x020afc70
 _ZN17groupSelectUIView7move_inEv kind:function(arm,size=0xc8) addr:0x020afcbc
 _ZN17groupSelectUIView8move_outEv kind:function(arm,size=0xb8) addr:0x020afd84
 _ZN17groupSelectUIView11move_returnEv kind:function(arm,size=0xb8) addr:0x020afe3c
 _ZN17groupSelectUIView11moveOutRoomEv kind:function(arm,size=0x90) addr:0x020afef4
 _ZN17groupSelectUIView14moveReturnRoomEv kind:function(arm,size=0x90) addr:0x020aff84
-_ZN17groupSelectUIView6updateEv kind:function(arm,size=0x790) addr:0x020b0014
+_ZN17groupSelectUIView6vfunc1Ev kind:function(arm,size=0x790) addr:0x020b0014
 groupSelectUIView_hasRooms kind:function(arm,size=0x18) addr:0x020b07a4
 _ZNK17groupSelectUIView12getNumOfRoomEv kind:function(arm,size=0x44) addr:0x020b07bc
 _ZN17groupSelectUIView11addRoomPaneEPKhPKtmhm kind:function(arm,size=0x1f4) addr:0x020b0800
@@ -4982,10 +4982,10 @@ groupSelect_startScanWait kind:function(arm,size=0x5c) addr:0x020b0f8c
 _ZN17groupSelectUIView8stopScanEv kind:function(arm,size=0x10) addr:0x020b0fe8
 _ZN17groupSelectUIView7getTextEPN5Knife7Message4TextEmNS1_8LanguageE kind:function(arm,size=0x94) addr:0x020b0ff8
 _ZN17groupSelectUIView21getRoomInfoFromTextIDEm kind:function(arm,size=0x44) addr:0x020b108c
-_ZN17groupSelectUIView4noopEv kind:function(arm,size=0x4) addr:0x020b10d0
-groupSelectUIView_viewWillApper kind:function(arm,size=0xcc) addr:0x020b10d4
-_ZN17groupSelectUIView15viewDidDisapperEv kind:function(arm,size=0x2c) addr:0x020b11a0
-groupSelectUIView_getText_adjust kind:function(arm,size=0x10) addr:0x020b11cc
+_ZN17groupSelectUIView6vfunc2Ev kind:function(arm,size=0x4) addr:0x020b10d0
+_ZN17groupSelectUIView5enterEv kind:function(arm,size=0xcc) addr:0x020b10d4
+_ZN17groupSelectUIView5leaveEv kind:function(arm,size=0x2c) addr:0x020b11a0
+_ZThn48_N17groupSelectUIView7getTextEPN5Knife7Message4TextEmNS1_8LanguageE kind:function(arm,size=0x10) addr:0x020b11cc
 linkPalToPanePal kind:function(arm,size=0x48) addr:0x020b11dc
 _Z23subTask_lobby_init_vramv kind:function(arm,size=0x154) addr:0x020b1224
 subTask_lobby_init kind:function(arm,size=0x5a8) addr:0x020b1378
@@ -8462,14 +8462,13 @@ dialogSpecTable kind:data(any) addr:0x020de9f8
 aidConvMapTwoPlayers kind:data(any) addr:0x020deab8 local
 playerNoByAidTable kind:data(any) addr:0x020deac8 local
 aidByPlayerNoTable kind:data(any) addr:0x020deb28 local
-nameEntrySlotCharTable kind:data(any) addr:0x020deb88
-nameEntryHanDakuonChars kind:data(any) addr:0x020deb90
-nameEntryTabPos kind:data(any) addr:0x020deba8
-nameEntryTabPosY kind:data(any) addr:0x020debac
-nameEntryDakuonChars kind:data(any) addr:0x020debc8
-nameEntryUpperCharTable kind:data(any) addr:0x020dec1c
-nameEntryLowerCharTable kind:data(any) addr:0x020deca0
-groupSelRoomUiIndexTable kind:data(any) addr:0x020ded24
+@3037 kind:data(any) addr:0x020deb88 local
+nameEntryHanDakuonChars kind:data(any) addr:0x020deb90 local
+nameEntryTabPos kind:data(any) addr:0x020deba8 local
+nameEntryDakuonChars kind:data(any) addr:0x020debc8 local
+nameEntryUpperCharTable kind:data(any) addr:0x020dec1c local
+nameEntryLowerCharTable kind:data(any) addr:0x020deca0 local
+@2725 kind:data(any) addr:0x020ded24 local
 linkPalTable kind:data(any) addr:0x020ded44
 lobbyColorPanelPos kind:data(any) addr:0x020ded4c
 lobbyStatusPanelPos kind:data(any) addr:0x020ded54
@@ -8479,7 +8478,7 @@ lobbySendNibbleShift kind:data(any) addr:0x020ded94
 lobbyRecvNibbleShift kind:data(any) addr:0x020deda4
 lobbyColorOwnerShift kind:data(any) addr:0x020dedb4
 lobbyConfirmShift kind:data(any) addr:0x020dedc4
-lobbyCellTable kind:data(any) addr:0x020dedd4
+@2959 kind:data(any) addr:0x020dedd4 local
 bmpCanvasOps kind:data(any) addr:0x020deed4
 scrollButtonParams kind:data(any) addr:0x020deee0 local
 data_020deee8 kind:data(any) addr:0x020deee8
@@ -13371,24 +13370,19 @@ staffRoll_paletteSetting kind:data(any) addr:0x021250c8 local
 @2508 kind:data(any) addr:0x021250d0 local
 @2530 kind:data(any) addr:0x021250d4 local
 _ZTV15nameEntryUIView kind:data(any) addr:0x021250d8
-data_021250e0 kind:data(any) addr:0x021250e0
-data_02125108 kind:data(any) addr:0x02125108
-nameEntryTextSceneInfo kind:data(any) addr:0x0212510c
-nameEntryTextTargets kind:data(any) addr:0x02125560
-data_02125570 kind:data(any) addr:0x02125570
-data_02125574 kind:data(any) addr:0x02125574
-groupSelRoomTextLayout kind:data(any) addr:0x021263cc
-groupSelRoomNames kind:data(any) addr:0x021263dc
-data_021263ec kind:data(any) addr:0x021263ec
-data_021263f4 kind:data(any) addr:0x021263f4
-data_021263fc kind:data(any) addr:0x021263fc
-data_02126404 kind:data(any) addr:0x02126404
+nameEntryTextSceneInfo kind:data(any) addr:0x0212510c local
+nameEntryTextTargets kind:data(any) addr:0x02125560 local
+groupSelRoomNamePos kind:data(any) addr:0x021263cc local
+groupSelRoomCountPos kind:data(any) addr:0x021263d4 local
+_ZZN17groupSelectUIView7getTextEPN5Knife7Message4TextEmNS1_8LanguageEE12playerCounts kind:data(any) addr:0x021263dc local
+@2918 kind:data(any) addr:0x021263ec local
+@2919 kind:data(any) addr:0x021263f4 local
+@2920 kind:data(any) addr:0x021263fc local
+@2917 kind:data(any) addr:0x02126404 local
 _ZTV17groupSelectUIView kind:data(any) addr:0x0212640c
-data_02126414 kind:data(any) addr:0x02126414
-data_0212643c kind:data(any) addr:0x0212643c
-data_02126440 kind:data(any) addr:0x02126440
-groupSelTextSceneInfo kind:data(any) addr:0x021265e0
-subtaskPanelRowSpacing kind:data(any) addr:0x02126a34
+groupSelTextTargets kind:data(any) addr:0x02126440 local
+groupSelTextSceneInfo kind:data(any) addr:0x021265e0 local
+subtaskPanelRowSpacing kind:data(any) addr:0x02126a34 local
 _ZTIN4ntmv3m2d4PageE kind:data(any) addr:0x02126a38
 _ZTVN4ntmv3m2d4PageE kind:data(any) addr:0x02126a40
 _ZTSN4ntmv3m2d4PageE kind:data(any) addr:0x02126a4c
@@ -14224,7 +14218,7 @@ staffRollRenderTargets kind:bss addr:0x02180fe0
 data_02181048 kind:bss addr:0x02181048
 data_02181068 kind:bss addr:0x02181068
 data_02181158 kind:bss addr:0x02181158
-groupSelMessageData kind:bss addr:0x02181660
+groupSelTextOam kind:bss addr:0x02181660 local
 lobbySavedVramSlot kind:bss addr:0x02181860
 lobbyState kind:bss addr:0x02181864
 lobbyPlayerNames kind:bss addr:0x02181868

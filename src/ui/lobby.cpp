@@ -57,6 +57,8 @@ s8 linkPalToPanePal(s8 index) {
     return table.entry[index];
 }
 
+static s32 subtaskPanelRowSpacing = 4; // vertical spacing of the player panels in cells
+
 static inline u32 PackOfs(s32 x, s32 y) {
     return (u32)(((x << 0) & 0x01ff) | ((y << 16) & 0x01ff0000));
 }
@@ -164,21 +166,32 @@ void subTask_lobby_init(void) {
     subTask_init_obj(0x17, 0x1a, 0x1b, 0x1c);
     subTask_init_obj_lang(1, 0x2000);
     {
-        LobbyCellTable cells = lobbyCellTable;
+        // resource id and scale of the 0x20 objects: a negative id is a text object, bit 7 takes the cells of
+        // screenObjInfo
+        LobbyCellEntry cells[0x20] = {
+            {0, 0}, {1, 0}, {2, 0}, {3, 0},
+            {5, 0}, {6, 0}, {4, 0}, {4, 0},
+            {4, 0}, {4, 0}, {7, 0}, {7, 0},
+            {7, 0}, {7, 0}, {13, 0}, {14, 0},
+            {15, 0}, {16, 0}, {0x80, 0x1000}, {0x81, 0x1000},
+            {0x82, 0x1000}, {0x83, 0x1000}, {0x84, 0x1000}, {17, 0},
+            {18, 0}, {19, 0}, {20, 0}, {21, 0x1000},
+            {-1, -2}, {-3, -4}, {0, 0}, {0, 0},
+        };
         initCellAnimation(&lobbyState->objInfo, 0x18, 0x19);
         for (slotCount = 0; slotCount < 0x20; slotCount++) {
             object = &lobbyState->objects[slotCount];
-            if (cells.entry[slotCount].id < 0) {
-                object->unk_02 = (u8)(-1 - cells.entry[slotCount].id) + 1;
+            if (cells[slotCount].id < 0) {
+                object->unk_02 = (u8)(-1 - cells[slotCount].id) + 1;
             } else {
-                if (cells.entry[slotCount].id & 0x80) {
-                    object->cellResourceId = cells.entry[slotCount].id & 0x7f;
+                if (cells[slotCount].id & 0x80) {
+                    object->cellResourceId = cells[slotCount].id & 0x7f;
                     source = &screenObjInfo;
                 } else {
-                    object->cellResourceId = cells.entry[slotCount].id;
+                    object->cellResourceId = cells[slotCount].id;
                     source = &lobbyState->objInfo;
                 }
-                object->scale = cells.entry[slotCount].scale;
+                object->scale = cells[slotCount].scale;
                 object->cellPlayer = subTask_GetNewCellAnimation(&object->cellIndex);
                 NNS_G2dInitCellAnimation(object->cellPlayer, NNS_G2dGetAnimSequenceByIdx(source->animBank, object->cellResourceId),
                                 source->cellBank);
@@ -1607,7 +1620,7 @@ void displink(s32 value) {
 #undef OBJECTS
 
 // The lobby variables; mwcc orders them by size.
-u32 lobbySavedVramSlot;
 LobbyState *lobbyState;
+u32 lobbySavedVramSlot;
 u16 lobbyPlayerNames[4][8];
 LobbyState lobbyStateStorage;

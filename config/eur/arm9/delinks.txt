@@ -4208,14 +4208,21 @@ src/knife/comm/knifecomm.cpp:
 src/ui/nameentry.cpp:
     complete
     .text       start:0x020ae540 end:0x020afc70
+    .rodata     start:0x020deb88 end:0x020ded24
+    .data       start:0x021250d8 end:0x021263cc
 
 src/ui/groupselectuiview.cpp:
     complete
     .text       start:0x020afc70 end:0x020b11dc
+    .rodata     start:0x020ded24 end:0x020ded44
+    .data       start:0x021263cc end:0x02126a34
+    .bss        start:0x02181660 end:0x02181860
 
 src/ui/lobby.cpp:
     complete
     .text       start:0x020b11dc end:0x020b4e60
+    .rodata     start:0x020dedd4 end:0x020deed4
+    .data       start:0x02126a34 end:0x02126a38
     .bss        start:0x02181860 end:0x02181964
 
 src/ui/widget/page.cpp:

@@ -31,8 +31,147 @@
 #include "sdk/mi/mi_memory.h"
 
 extern "C" const void *nameEntryUIView_getCharTable(s32 unused, s32 flag);
-extern const u8 nameEntryUpperCharTable[];
-extern const u8 nameEntryLowerCharTable[];
+
+// The characters of the two keyboards, one column of the grid per line (the index of a key is column * 5 + row):
+// capitals first, small letters second
+static const u16 nameEntryUpperCharTable[66] = {
+    'A', 'N', 0x00c0, 0x00cf, '0',
+    'B', 'O', 0x00c1, 0x00d0, '1',
+    'C', 'P', 0x00c2, 0x00d1, '2',
+    'D', 'Q', 0x00c4, 0x00d2, '3',
+    'E', 'R', 0x00c6, 0x00d3, '4',
+    'F', 'S', 0x00c7, 0x00d4, '5',
+    'G', 'T', 0x00c8, 0x00d6, '6',
+    'H', 'U', 0x00c9, 0x0152, '7',
+    'I', 'V', 0x00ca, 0x00d9, '8',
+    'J', 'W', 0x00cb, 0x00da, '9',
+    'K', 'X', 0x00cc, 0x00db, ',',
+    'L', 'Y', 0x00cd, 0x00dc, '.',
+    'M', 'Z', 0x00ce, '-', ' ',
+    0,
+};
+static const u16 nameEntryLowerCharTable[66] = {
+    'a', 'n', 0x00e0, 0x00ef, '0',
+    'b', 'o', 0x00e1, 0x00f0, '1',
+    'c', 'p', 0x00e2, 0x00f1, '2',
+    'd', 'q', 0x00e4, 0x00f2, '3',
+    'e', 'r', 0x00e6, 0x00f3, '4',
+    'f', 's', 0x00e7, 0x00f4, '5',
+    'g', 't', 0x00e8, 0x00f6, '6',
+    'h', 'u', 0x00e9, 0x0153, '7',
+    'i', 'v', 0x00ea, 0x00f9, '8',
+    'j', 'w', 0x00eb, 0x00fa, '9',
+    'k', 'x', 0x00ec, 0x00fb, ',',
+    'l', 'y', 0x00ed, 0x00fc, '.',
+    'm', 'z', 0x00ee, '-', ' ',
+    0,
+};
+
+// The voiced kana (hiragana, then katakana), 0 at the end
+static const u16 nameEntryDakuonChars[42] = {
+    0x304c, 0x304e, 0x3050, 0x3052, 0x3054, 0x3056, 0x3058, 0x305a, 0x305c, 0x305e,
+    0x3060, 0x3062, 0x3065, 0x3067, 0x3069, 0x3070, 0x3073, 0x3076, 0x3079, 0x307c,
+    0x30ac, 0x30ae, 0x30b0, 0x30b2, 0x30b4, 0x30b6, 0x30b8, 0x30ba, 0x30bc, 0x30be,
+    0x30c0, 0x30c2, 0x30c5, 0x30c7, 0x30c9, 0x30d0, 0x30d3, 0x30d6, 0x30d9, 0x30dc,
+    0x30f4, 0,
+};
+// The semi-voiced kana, 0 at the end
+static const u16 nameEntryHanDakuonChars[11] = {
+    0x3071, 0x3074, 0x3077, 0x307a, 0x307d, 0x30d1, 0x30d4, 0x30d7, 0x30da, 0x30dd,
+    0,
+};
+
+// Positions of the four buttons of the bottom row (the keyboard tabs)
+static const UIPos2 nameEntryTabPos[4] = {{32, 144}, {80, 144}, {136, 144}, {184, 144}};
+
+// The texts of the screen: the six characters of the name, then the 65 keys (13 columns of 5 rows)
+static Knife::Message::RenderTargetDesc nameEntryTextTargets[0x47] = {
+    {0x2328, 11, NULL, 0, 10, 4, 12, 2, 15, 2, 2, 0, 0, 0},
+    {0x2329, 11, NULL, 0, 12, 4, 12, 2, 15, 2, 2, 0, 0, 0},
+    {0x232a, 11, NULL, 0, 14, 4, 12, 2, 15, 2, 2, 0, 0, 0},
+    {0x232b, 11, NULL, 0, 16, 4, 12, 2, 15, 2, 2, 0, 0, 0},
+    {0x232c, 11, NULL, 0, 18, 4, 12, 2, 15, 2, 2, 0, 0, 0},
+    {0x232d, 11, NULL, 0, 20, 4, 12, 2, 15, 2, 2, 0, 0, 0},
+    {0x232e, 11, NULL, 0, 3, 8, 2, 2, 15, 0, 0, 0, 0, 0},
+    {0x232f, 11, NULL, 0, 3, 10, 2, 2, 15, 0, 0, 0, 0, 0},
+    {0x2330, 11, NULL, 0, 3, 12, 2, 2, 15, 0, 0, 0, 0, 0},
+    {0x2331, 11, NULL, 0, 3, 14, 2, 2, 15, 0, 0, 0, 0, 0},
+    {0x2332, 11, NULL, 0, 3, 16, 2, 2, 15, 0, 0, 0, 0, 0},
+    {0x2333, 11, NULL, 0, 5, 8, 2, 2, 15, 0, 0, 0, 0, 0},
+    {0x2334, 11, NULL, 0, 5, 10, 2, 2, 15, 0, 0, 0, 0, 0},
+    {0x2335, 11, NULL, 0, 5, 12, 2, 2, 15, 0, 0, 0, 0, 0},
+    {0x2336, 11, NULL, 0, 5, 14, 2, 2, 15, 0, 0, 0, 0, 0},
+    {0x2337, 11, NULL, 0, 5, 16, 2, 2, 15, 0, 0, 0, 0, 0},
+    {0x2338, 11, NULL, 0, 7, 8, 2, 2, 15, 0, 0, 0, 0, 0},
+    {0x2339, 11, NULL, 0, 7, 10, 2, 2, 15, 0, 0, 0, 0, 0},
+    {0x233a, 11, NULL, 0, 7, 12, 2, 2, 15, 0, 0, 0, 0, 0},
+    {0x233b, 11, NULL, 0, 7, 14, 2, 2, 15, 0, 0, 0, 0, 0},
+    {0x233c, 11, NULL, 0, 7, 16, 2, 2, 15, 0, 0, 0, 0, 0},
+    {0x233d, 11, NULL, 0, 9, 8, 2, 2, 15, 0, 0, 0, 0, 0},
+    {0x233e, 11, NULL, 0, 9, 10, 2, 2, 15, 0, 0, 0, 0, 0},
+    {0x233f, 11, NULL, 0, 9, 12, 2, 2, 15, 0, 0, 0, 0, 0},
+    {0x2340, 11, NULL, 0, 9, 14, 2, 2, 15, 0, 0, 0, 0, 0},
+    {0x2341, 11, NULL, 0, 9, 16, 2, 2, 15, 0, 0, 0, 0, 0},
+    {0x2342, 11, NULL, 0, 11, 8, 2, 2, 15, 0, 0, 0, 0, 0},
+    {0x2343, 11, NULL, 0, 11, 10, 2, 2, 15, 0, 0, 0, 0, 0},
+    {0x2344, 11, NULL, 0, 11, 12, 2, 2, 15, 0, 0, 0, 0, 0},
+    {0x2345, 11, NULL, 0, 11, 14, 2, 2, 15, 0, 0, 0, 0, 0},
+    {0x2346, 11, NULL, 0, 11, 16, 2, 2, 15, 0, 0, 0, 0, 0},
+    {0x2347, 11, NULL, 0, 13, 8, 2, 2, 15, 0, 0, 0, 0, 0},
+    {0x2348, 11, NULL, 0, 13, 10, 2, 2, 15, 0, 0, 0, 0, 0},
+    {0x2349, 11, NULL, 0, 13, 12, 2, 2, 15, 0, 0, 0, 0, 0},
+    {0x234a, 11, NULL, 0, 13, 14, 2, 2, 15, 0, 0, 0, 0, 0},
+    {0x234b, 11, NULL, 0, 13, 16, 2, 2, 15, 0, 0, 0, 0, 0},
+    {0x234c, 11, NULL, 0, 15, 8, 2, 2, 15, 0, 0, 0, 0, 0},
+    {0x234d, 11, NULL, 0, 15, 10, 2, 2, 15, 0, 0, 0, 0, 0},
+    {0x234e, 11, NULL, 0, 15, 12, 2, 2, 15, 0, 0, 0, 0, 0},
+    {0x234f, 11, NULL, 0, 15, 14, 2, 2, 15, 0, 0, 0, 0, 0},
+    {0x2350, 11, NULL, 0, 15, 16, 2, 2, 15, 0, 0, 0, 0, 0},
+    {0x2351, 11, NULL, 0, 17, 8, 2, 2, 15, 0, 0, 0, 0, 0},
+    {0x2352, 11, NULL, 0, 17, 10, 2, 2, 15, 0, 0, 0, 0, 0},
+    {0x2353, 11, NULL, 0, 17, 12, 2, 2, 15, 0, 0, 0, 0, 0},
+    {0x2354, 11, NULL, 0, 17, 14, 2, 2, 15, 0, 0, 0, 0, 0},
+    {0x2355, 11, NULL, 0, 17, 16, 2, 2, 15, 0, 0, 0, 0, 0},
+    {0x2356, 11, NULL, 0, 19, 8, 2, 2, 15, 0, 0, 0, 0, 0},
+    {0x2357, 11, NULL, 0, 19, 10, 2, 2, 15, 0, 0, 0, 0, 0},
+    {0x2358, 11, NULL, 0, 19, 12, 2, 2, 15, 0, 0, 0, 0, 0},
+    {0x2359, 11, NULL, 0, 19, 14, 2, 2, 15, 0, 0, 0, 0, 0},
+    {0x235a, 11, NULL, 0, 19, 16, 2, 2, 15, 0, 0, 0, 0, 0},
+    {0x235b, 11, NULL, 0, 21, 8, 2, 2, 15, 0, 0, 0, 0, 0},
+    {0x235c, 11, NULL, 0, 21, 10, 2, 2, 15, 0, 0, 0, 0, 0},
+    {0x235d, 11, NULL, 0, 21, 12, 2, 2, 15, 0, 0, 0, 0, 0},
+    {0x235e, 11, NULL, 0, 21, 14, 2, 2, 15, 0, 0, 0, 0, 0},
+    {0x235f, 11, NULL, 0, 21, 16, 2, 2, 15, 0, 0, 0, 0, 0},
+    {0x2360, 11, NULL, 0, 23, 8, 2, 2, 15, 0, 0, 0, 0, 0},
+    {0x2361, 11, NULL, 0, 23, 10, 2, 2, 15, 0, 0, 0, 0, 0},
+    {0x2362, 11, NULL, 0, 23, 12, 2, 2, 15, 0, 0, 0, 0, 0},
+    {0x2363, 11, NULL, 0, 23, 14, 2, 2, 15, 0, 0, 0, 0, 0},
+    {0x2364, 11, NULL, 0, 23, 16, 2, 2, 15, 0, 0, 0, 0, 0},
+    {0x2365, 11, NULL, 0, 25, 8, 2, 2, 15, 0, 0, 0, 0, 0},
+    {0x2366, 11, NULL, 0, 25, 10, 2, 2, 15, 0, 0, 0, 0, 0},
+    {0x2367, 11, NULL, 0, 25, 12, 2, 2, 15, 0, 0, 0, 0, 0},
+    {0x2368, 11, NULL, 0, 25, 14, 2, 2, 15, 0, 0, 0, 0, 0},
+    {0x2369, 11, NULL, 0, 25, 16, 2, 2, 15, 0, 0, 0, 0, 0},
+    {0x236a, 11, NULL, 0, 27, 8, 2, 2, 15, 0, 0, 0, 0, 0},
+    {0x236b, 11, NULL, 0, 27, 10, 2, 2, 15, 0, 0, 0, 0, 0},
+    {0x236c, 11, NULL, 0, 27, 12, 2, 2, 15, 0, 0, 0, 0, 0},
+    {0x236d, 11, NULL, 0, 27, 14, 2, 2, 15, 0, 0, 0, 0, 0},
+    {0x236e, 11, NULL, 0, 27, 16, 2, 2, 15, 0, 0, 0, 0, 0},
+};
+
+static Knife::Message::TextRenderSceneInfo nameEntryTextSceneInfo = {
+    0x400,
+    {1, 1, 1, 1, 1, 1, 1, 1}, // BG palettes, main screen
+    {1, 1, 1, 1, 1, 1, 1, 1}, // OBJ palettes, main screen
+    {1, 1, 1, 1, 1, 1, 1, 1}, // BG palettes, sub screen
+    {1, 1, 1, 1, 1, 1, 1, 1}, // OBJ palettes, sub screen
+    {NULL}, {NULL},    // BG and OBJ screen buffers
+    NULL, NULL,        // OAM buffers
+    {{{0}}}, 0, 0,     // pictograms, main screen
+    {{{0}}}, 0, 0,     // pictograms, sub screen
+    {0}, 0, 0,         // renderer arguments, character and line spacing
+    71, nameEntryTextTargets,
+};
 
 // nameEntryUIView_getCharTable (0x020ae540): returns nameEntryLowerCharTable when flag is set, nameEntryUpperCharTable otherwise
 const void *nameEntryUIView_getCharTable(s32 unused, s32 flag) {
@@ -49,24 +188,21 @@ extern "C" {
 u32 Knife_Message_getCESObject_021770b4(const void *a);
 }
 
-extern "C" s32 nameEntryUIView_getText(void *self, Knife::Message::Text *out, u32 index, s32 language);
-extern "C" void nameEntryUIView_initialize(nameEntryUIView *self);
-
 // nameEntryUIView::getText (0x020ae558): ids 0x2328 to 0x232d are the name characters of the view, other ids come from the
 // table of the character set
-s32 nameEntryUIView_getText(void *selfv, Knife::Message::Text *out, u32 index, s32 language) {
-    nameEntryUIView *self = (nameEntryUIView *)selfv;
+s32 nameEntryUIView::getText(void *text, u32 textId, s32 language) {
     s32 slot;
     u32 handle;
     const u16 *str;
     const u16 *table;
+    Knife::Message::Text *out = (Knife::Message::Text *)text;
 
-    slot = (s32)index - 0x2328;
+    slot = (s32)textId - 0x2328;
     if (slot >= 0 && slot < 6) {
-        handle = Knife_Message_getCESObject_021770b4(self);
-        str = &self->name[slot];
+        handle = Knife_Message_getCESObject_021770b4(this);
+        str = &name[slot];
     } else {
-        table = (const u16 *)nameEntryUIView_getCharTable((s32)self, self->charSet);
+        table = (const u16 *)nameEntryUIView_getCharTable((s32)this, charSet);
         handle = Knife_Message_getCESObject_021770b4(table);
         str = table + (slot - 6);
     }
@@ -76,29 +212,29 @@ s32 nameEntryUIView_getText(void *selfv, Knife::Message::Text *out, u32 index, s
     return 1;
 }
 
-// nameEntryUIView::initialize (0x020ae5bc): initialises the base view, the flags and the 0x47 name entries
-void nameEntryUIView_initialize(nameEntryUIView *self) {
+// nameEntryUIView::vfunc0 (initialize, 0x020ae5bc): initialises the base view, the flags and the 0x47 name entries
+void nameEntryUIView::vfunc0(void) {
     u32 off;
     u32 i;
     u8 *el;
     u32 value;
-    UIViewTextTarget *item;
+    Knife::Message::RenderTargetDesc *item;
 
-    self->basedUIView::vfunc0();
-    self->viewId = 5;
-    self->exitState = 0;
-    self->selIndex = 0;
-    self->charSet = 0;
-    self->group = 0;
+    basedUIView::vfunc0();
+    viewId = 5;
+    exitState = 0;
+    selIndex = 0;
+    charSet = 0;
+    group = 0;
     el = (u8 *)fileSelCtrl.bgCharBuffer;
     off = 0;
     for (i = 0; i < 0x47; i++) {
         value = off + 0x240;
         item = &nameEntryTextTargets[i];
-        item->cellIndex = value;
-        item->height = 2;
-        item->unk_1c = 2;
-        item->cellBase = el + (value << 5);
+        item->charOffset = value;
+        item->widthCells = 2;
+        item->heightCells = 2;
+        item->area = el + (value << 5);
         off += 4;
     }
 }
@@ -112,24 +248,24 @@ static inline void SetPos(UIObject *o, const UIPos2 &p) {
     o->pos.y = p.y << 12;
 }
 
-// nameEntryUIView::viewWillApper (0x020ae634): clears the input state, sets up the text renderer and puts the
+// nameEntryUIView::enter (viewWillApper, 0x020ae634): clears the input state, sets up the text renderer and puts the
 // selection cursor on the selected entry
-void nameEntryUIView_viewWillApper(nameEntryUIView *self) {
+void nameEntryUIView::enter(void) {
     s32 language;
 
-    self->exitState = 0;
-    self->nameLength = 0;
-    self->selIndex = 0;
-    self->group = 0;
-    self->cursorMove = 0;
-    self->blinkTimer = 0;
-    self->redrawTimer = 0;
-    MI_CpuFill8(self->name, 0, sizeof(self->name));
+    exitState = 0;
+    nameLength = 0;
+    selIndex = 0;
+    group = 0;
+    cursorMove = 0;
+    blinkTimer = 0;
+    redrawTimer = 0;
+    MI_CpuFill8(name, 0, sizeof(name));
     language = KnifeApp_getCurrentLanguage(KnifeApp_getInstance());
     MIi_CpuClearFast(0, fileSelCtrl.bgCharBuffer, 0x8000);
     nameEntryTextSceneInfo.objBuffers[1] = fileSelCtrl.bg1ScreenBuffer;
-    Knife::Message::SetupTextRenderer(&nameEntryTextSceneInfo, (Knife::Message::Language)language, (Knife::Message::IExTextGetter *)(KnifeTextProvider *)self);
-    UIPos2 p = nameEntryUIView_getPosFromSelIndex(self);
+    Knife::Message::SetupTextRenderer(&nameEntryTextSceneInfo, (Knife::Message::Language)language, (Knife::Message::IExTextGetter *)(KnifeTextProvider *)this);
+    UIPos2 p = nameEntryUIView_getPosFromSelIndex(this);
     SetPos(&CTRL->uiObjects[25], p);
     CTRL->uiObjects[25].priority = 2;
     CTRL->uiObjects[37].priority = 2;
@@ -176,12 +312,10 @@ void nameEntryUIView_alignCenter(void *self, s32 index, s32 width) {
     target->textStartY = savedY;
 }
 
-// nameEntryUIView_cleanupText (0x020ae824): jumps to the cleanup of the text renderer
-void nameEntryUIView_cleanupText(void) {
+// nameEntryUIView::leave (viewDidDisapper, 0x020ae824): cleans up the text renderer
+void nameEntryUIView::leave(void) {
     Knife_Message_CleanupTextRenderer();
 }
-
-extern u8 nameEntryTabPosY[];
 
 extern "C" {
 u16 nameEntryUIView_getTextFromIndex(void *self, s32 index);
@@ -199,11 +333,11 @@ UIPos2 nameEntryUIView_getPosFromSelIndex(void *selfv) {
     if (sel != 0) {
         idx = sel - 1;
         pos.x = nameEntryTabPos[idx].x + 0x14;
-        pos.y = *(s32 *)(nameEntryTabPosY + idx * 8) + 8;
+        pos.y = nameEntryTabPos[idx].y + 8;
     } else {
         idx = self->selIndex + 6;
-        pos.x = nameEntryTextTargets[idx].column * 8 + 6;
-        pos.y = nameEntryTextTargets[idx].row * 8 + 6;
+        pos.x = nameEntryTextTargets[idx].cellX * 8 + 6;
+        pos.y = nameEntryTextTargets[idx].cellY * 8 + 6;
     }
     return pos;
 }
@@ -211,12 +345,12 @@ UIPos2 nameEntryUIView_getPosFromSelIndex(void *selfv) {
 // nameEntryUIView::getPosFromNameIndex (0x020ae8c0): screen position of the name entry after the last character
 UIPos2 nameEntryUIView_getPosFromNameIndex(void *selfv) {
     nameEntryUIView *self = (nameEntryUIView *)selfv;
-    UIViewTextTarget *item;
+    Knife::Message::RenderTargetDesc *item;
     UIPos2 pos;
 
     item = &nameEntryTextTargets[self->nameLength];
-    pos.x = item->column * 8 + 8;
-    pos.y = item->row * 8 + 8;
+    pos.x = item->cellX * 8 + 8;
+    pos.y = item->cellY * 8 + 8;
     return pos;
 }
 
@@ -227,7 +361,7 @@ u16 nameEntryUIView_getTextFromIndex(void *selfv, s32 index) {
     s32 id;
     const void *table;
 
-    id = nameEntryTextTargets[index].msgId - 0x2328;
+    id = nameEntryTextTargets[index].textId - 0x2328;
     if (index < 6) {
         return self->name[index];
     }
@@ -694,23 +828,18 @@ void nameEntryUIView_entry_regist(void *selfv) {
     }
 }
 
-extern "C" {
-void nameEntryUIView_update(void *self);
-}
-
-// nameEntryUIView::update (0x020af548): runs the state of the name entry screen: 0 load, 1 slide in,
+// nameEntryUIView::vfunc1 (update, 0x020af548): runs the state of the name entry screen: 0 load, 1 slide in,
 // 2 keyboard, 3 slide out, 4 check, 5 register, 6 wait, 7 slide out and pop; then draws the list objects and sends the
 // text cells
-void nameEntryUIView_update(void *selfv) {
-    nameEntryUIView *self = (nameEntryUIView *)selfv;
+void nameEntryUIView::vfunc1(void) {
     u8 **cellBufferRef;
 
-    switch (self->exitState) {
+    switch (exitState) {
     case 0:
-        nameEntryUIView_loadScreen(self);
-        nameEntryUIView_keybord_disp(self);
+        nameEntryUIView_loadScreen(this);
+        nameEntryUIView_keybord_disp(this);
         knife_title_dialogDisp(0x839);
-        self->exitState = 1;
+        exitState = 1;
         break;
     case 1:
         ((UIObject *)(groupSelListPanelFromX + 0x6cc))[1].durationFP = 0;
@@ -729,12 +858,12 @@ void nameEntryUIView_update(void *selfv) {
         fileSelCtrl.uiObjects[23].pos.x = sListPanelPos[0] << 12;
         fileSelCtrl.uiObjects[23].pos.y = (sListPanelPos[1] + sListPanelHiddenY) << 12;
         UIObject_movePos(&fileSelListPanel, sListPanelPos[0] << 12, sListPanelPos[1] << 12, sPanelMoveFrames, ANIMATION_CURVE_EASE_OUT);
-        self->exitState = 2;
+        exitState = 2;
         break;
     case 2:
         *(volatile u32 *)0x04001000 = (*(volatile u32 *)0x04001000 & ~0x1f00) | 0x1f00;
         if (UIObject_getDurationRatio(&fileSelTitleObjectB) == 0x1000) {
-            nameEntryUIView_updateCursor(self);
+            nameEntryUIView_updateCursor(this);
         }
         break;
     case 3:
@@ -744,19 +873,19 @@ void nameEntryUIView_update(void *selfv) {
         }
         break;
     case 4:
-        nameEntryUIView_entryCheck(self);
+        nameEntryUIView_entryCheck(this);
         break;
     case 5:
-        nameEntryUIView_entry_regist(self);
+        nameEntryUIView_entry_regist(this);
         break;
     case 6:
-        if (self->messageTimer == 0) {
+        if (messageTimer == 0) {
             if (keysPressed & 1) {
                 subtask_dialogDelete();
-                self->exitState = 2;
+                exitState = 2;
             }
         } else {
-            self->messageTimer--;
+            messageTimer--;
         }
         break;
     case 7:
@@ -806,10 +935,10 @@ void nameEntryUIView_updateScreen(void *selfv, s32 mode) {
 // nameEntryUIView::loadScreen (0x020af8c8): draws the title character of the selected keyboard, redraws the screen and
 // sends the background and the character screen
 void nameEntryUIView_loadScreen(void *self) {
-    NameEntryLoadTable table = nameEntrySlotCharTable;
+    u16 titleChars[3] = {9, 11, 13}; // one per save slot
     BGInfo *info = &nameEntryBgInfo;
 
-    set_bg_char_16_16((u8 *)info->scrChunk->rawData, 2, 2, 4, table.entry[fileSelCtrl.selectedSlot]);
+    set_bg_char_16_16((u8 *)info->scrChunk->rawData, 2, 2, 4, titleChars[fileSelCtrl.selectedSlot]);
     nameEntryUIView_updateScreen(self, 0);
     NNSG2dScreenData *scr = info->scrChunk;
     MIi_CpuCopyFast(scr->rawData, fileSelCtrl.bg1ScreenBuffer, scr->szByte);
@@ -859,43 +988,28 @@ s32 nameEntryUIView_IsDakuon(void *self, u16 ch);
 s32 nameEntryUIView_IsHanDakuon(void *self, u16 ch);
 }
 
-extern const u16 nameEntryDakuonChars[];
-extern const u16 nameEntryHanDakuonChars[];
-
-// nameEntryUIView::IsDakuon (0x020afa1c): TRUE for the voiced kana 0x304c and for the characters in nameEntryDakuonChars
+// nameEntryUIView::IsDakuon (0x020afa1c): TRUE for the voiced kana (nameEntryDakuonChars)
 s32 nameEntryUIView_IsDakuon(void *self, u16 ch) {
     const u16 *p;
-    u16 cur;
 
-    p = nameEntryDakuonChars;
-    cur = 0x304c;
-    while (1) {
-        if (cur == ch) {
+    for (p = nameEntryDakuonChars; *p != 0; p++) {
+        if (*p == ch) {
             return 1;
         }
-        cur = *(++p);
-        if (cur == 0) {
-            return 0;
-        }
     }
+    return 0;
 }
 
-// nameEntryUIView::IsHanDakuon (0x020afa4c): TRUE for the semi-voiced kana 0x3071 and for the characters in nameEntryHanDakuonChars
+// nameEntryUIView::IsHanDakuon (0x020afa4c): TRUE for the semi-voiced kana (nameEntryHanDakuonChars)
 s32 nameEntryUIView_IsHanDakuon(void *self, u16 ch) {
     const u16 *p;
-    u16 cur;
 
-    p = nameEntryHanDakuonChars;
-    cur = 0x3071;
-    while (1) {
-        if (cur == ch) {
+    for (p = nameEntryHanDakuonChars; *p != 0; p++) {
+        if (*p == ch) {
             return 1;
         }
-        cur = *(++p);
-        if (cur == 0) {
-            return 0;
-        }
     }
+    return 0;
 }
 
 extern "C" {
@@ -948,15 +1062,6 @@ u16 nameEntryUIView_HandakuonConvert(void *self, u16 ch) {
     return ch + 2;
 }
 
-// nameEntryUIView_noop (0x020afc5c): an empty function (the entry of a virtual slot)
-void nameEntryUIView_noop(void *self) {
-}
-
-// nameEntryUIView_getText_adjust (0x020afc60): this-adjusting thunk (this - 0x30) of getText for the secondary base.
-// The compiler generates it for the virtual override; it is written as instructions because the vtable that would
-// own it cannot be reproduced.
-extern "C" asm s32 nameEntryUIView_getText_adjust(void *self, void *text, u32 textId, s32 language) {
-    ldr ip, =-0x30
-    add r0, r0, ip
-    b nameEntryUIView_getText
+// nameEntryUIView::vfunc2 (finalize, 0x020afc5c): empty
+void nameEntryUIView::vfunc2(void) {
 }
