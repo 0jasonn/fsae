@@ -1,11 +1,17 @@
 #include "engine/functions.h"
 #include "global.h"
 #include "types.h"
+#include "engine/task_alias_api.h"
 
-extern void (*exitProcessHook)(void);
 void CallHook_0200c55c(void);
+void Forward_0200c550(void);
 
-// Initial value of exitProcessHook: calls CallHook_0200c55c.
+// The two handlers of the C++ runtime: the one run when exception handling cannot go on and the one for an unexpected
+// exception, which no code here calls through.
+void (*exitProcessHook)(void) = Task_StartAlias;
+void (*unexpectedHook)(void) = Forward_0200c550;
+
+// Initial value of unexpectedHook: calls CallHook_0200c55c.
 void Forward_0200c550(void) {
     CallHook_0200c55c();
 }

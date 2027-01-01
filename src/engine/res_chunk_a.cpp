@@ -2,8 +2,13 @@
 #include "global.h"
 #include "engine/res_chunk_a_api.h"
 #include "engine/res_chunk_d_api.h"
+#include "engine/sound/sndheap_owner_api.h"
 
-extern "C" u8 Allocator_sdkHeapFuncs[];
+// The functions of the expanded heap allocator and of the OS heap allocator.
+const NNSFndAllocatorFunc allocatorHeapFuncs[2] = {
+    {Allocator_AllocForExpHeap, Allocator_FreeForExpHeap},
+    {Allocator_AllocForSDKHeap, Allocator_FreeForSDKHeap},
+};
 
 // Memory interface of the NNS libraries (NNSFndAllocator): function table, heap and two parameters
 typedef struct NNSFndAllocator {
@@ -16,7 +21,7 @@ typedef struct NNSFndAllocator {
 // NNS_FndInitAllocatorForSDKHeap (0x020c2c5c): makes an allocator over a heap of the operating system: its alloc and
 // free functions, the heap id a and the arena b.
 void NNS_FndInitAllocatorForSDKHeap(u8 *self, u32 a, u32 b) {
-    ((NNSFndAllocator *)self)->vtbl = Allocator_sdkHeapFuncs;
+    ((NNSFndAllocator *)self)->vtbl = allocatorHeapFuncs;
     ((NNSFndAllocator *)self)->heap = a;
     ((NNSFndAllocator *)self)->param1 = b;
     ((NNSFndAllocator *)self)->param2 = 0;

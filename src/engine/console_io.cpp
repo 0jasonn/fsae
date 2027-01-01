@@ -32,7 +32,6 @@ void Stub_0200b128(void) {
 }
 
 // Read at most the requested capacity, including a terminating CR or LF in the count.
-extern "C" s32 Console_Read(void *self, u8 *buffer, u32 *count);
 s32 Console_Read(void *self, u8 *buffer, u32 *count) {
     u32 index = 0;
     u32 capacity = *count;
@@ -52,7 +51,7 @@ s32 Console_Read(void *self, u8 *buffer, u32 *count) {
 
 // Write procedure of the standard streams: hands the text to the string hook and its last byte to the character hook
 // (the byte is replaced by NUL in buffer).
-extern "C" int Console_Write(void *self, u8 *buffer, u32 *count) {
+int Console_Write(void *self, u8 *buffer, u32 *count) {
     if (*count > 1) {
         u8 last = buffer[*count - 1];
         buffer[*count - 1] = 0;

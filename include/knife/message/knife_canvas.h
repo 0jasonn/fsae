@@ -17,7 +17,7 @@ typedef struct NNSG2dCharCanvasBlockShifts {
 struct NNSG2dCharCanvasOps {
     void (*draw)(const NNSG2dCharCanvas *canvas, const NNSG2dFont *font,
                  s32 x, s32 y, s32 color, const NNSG2dGlyph *glyph);
-    void (*clear)(NNSG2dCharCanvas *canvas, u32 color);
+    void (*clear)(const NNSG2dCharCanvas *canvas, u32 color);
     void (*clearArea)(const NNSG2dCharCanvas *canvas, u32 color, s32 x, s32 y, s32 width, s32 height);
 };
 

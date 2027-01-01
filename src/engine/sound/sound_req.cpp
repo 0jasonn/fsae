@@ -67,7 +67,7 @@ void SoundReq(u32 request) {
             if (state->enabled != 0) {
                 volumeSet(request);
             } else {
-                SoundNop_0208d5d0(soundGroups[songGroupRefs[state->currentSong].groupIndex].entry);
+                SoundNop_0208d5d0(mplayTable[songTable[state->currentSong].mplayIndex].info);
                 m4aSongNumSetParam(state->currentSong, 0xffff, 0);
                 m4aSongNumContinue(state->currentSong, 4);
             }
@@ -78,7 +78,7 @@ void SoundReq(u32 request) {
             if (state->enabled != 0) {
                 volumeSet(request);
             } else {
-                SoundNop_0208d5d0(soundGroups[songGroupRefs[state->currentSong].groupIndex].entry);
+                SoundNop_0208d5d0(mplayTable[songTable[state->currentSong].mplayIndex].info);
                 m4aSongNumSetParam(state->currentSong, 0xffff, 0);
                 m4aSongNumContinue(state->currentSong, 4);
             }

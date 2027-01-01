@@ -3,6 +3,10 @@
 #include "global.h"
 #include "types.h"
 
+// Width and height of an OBJ in pixels, by shape (square, horizontal, vertical) and size.
+const u16 objHeightTable[][4] = {{8, 16, 32, 64}, {8, 8, 16, 32}, {16, 32, 32, 64}};
+const u16 objWidthTable[][4] = {{8, 16, 32, 64}, {16, 32, 32, 64}, {8, 8, 16, 32}};
+
 static inline s32 G2_GetOBJEffect(const GXOamAttr *oam) {
     s32 effect = oam->attr01 & 0x300;
     if (effect != 0x100 && effect != 0x300) {

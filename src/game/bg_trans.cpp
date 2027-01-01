@@ -9,11 +9,11 @@
 
 // Vertical blank hand-over: the background character transfer and the double buffer flip.
 
-extern const u16 bgScreenSizeTable[4]; // transfer sizes by BG size index (rodata)
 
 // bgTrans (0x02082d68): copies the pending character data of one BG entry to its VRAM block. The order of the
 // local declarations matters for the match.
 void bgTrans(void *bg) {
+    static u16 bgScreenSizeTable[4] = {0x800, 0x1000, 0x1000, 0x2000}; // transfer sizes by BG size index
     DispBg *entry = (DispBg *)bg;
     u16 control = entry->cnt;
     u32 size = bgScreenSizeTable[(control >> 14) & 3];

@@ -1,6 +1,7 @@
 #include "engine/functions.h"
 #include "sdk/mi/mi_uncompress.h"
 #include "global.h"
+#include "engine/allocator_hooks.h"
 
 // Small wrappers that pass their arguments on, most of them as tail calls. WirelessAllocator::deallocate is kept under
 // its plain symbol name.
@@ -21,3 +22,6 @@ void *ElGlobalAdrThunk(void *unused, u32 size, u32 align) {
 void CallbackForJpeg(void *a, void *b) {
     ((void (*)(const void *, void *))MI_UncompressLZ16)(b, a);
 }
+
+// Allocator callbacks handed to the wireless manager by main().
+WirelessAllocatorHooks wirelessAllocatorHooks = {ElGlobalAdrThunk, WirelessAllocator_deallocate};

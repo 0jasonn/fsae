@@ -16,7 +16,6 @@ extern u8 set58_bodyState[];
 extern u8 randomSetWorks[];
 extern u8 data_02134ad4[];
 extern u8 data_02134ae4[];
-extern const u32 objColorInfoTable[];
 extern const ResIDTranslate2 objColorThemeIdTable[];
 
 // InitObjColor (0x02027dc4): empties the records (refCount 0xff, id 0xff, count 0), then clears refCount and id of the

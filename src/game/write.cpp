@@ -113,5 +113,5 @@ void write_native_init_047414(u8 param) {
 }
 
 // Empty: does nothing (also used as an entry of taskTable).
-void write_native_init_047450(u8 param) {
+void write_native_init_047450(void) {
 }

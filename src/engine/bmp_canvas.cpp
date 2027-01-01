@@ -82,11 +82,11 @@ void BmpCanvas_DrawGlyph(const NNSG2dCharCanvas *canvas, const NNSG2dFont *font,
 }
 
 // BmpCanvas_Clear: does nothing
-void BmpCanvas_Clear(void) {
+void BmpCanvas_Clear(const NNSG2dCharCanvas *canvas, u32 color) {
 }
 
 // BmpCanvas_ClearArea: does nothing
-void BmpCanvas_ClearArea(void) {
+void BmpCanvas_ClearArea(const NNSG2dCharCanvas *canvas, u32 color, s32 x, s32 y, s32 width, s32 height) {
 }
 
 // CharCanvas_Init: stores the fields of the canvas
@@ -99,6 +99,9 @@ extern "C" void CharCanvas_Init(NNSG2dCharCanvas *canvas, void *pixels, u32 widt
     canvas->operations = operations;
     canvas->clip = clip;
 }
+
+// The operations of a bitmap canvas.
+const NNSG2dCharCanvasOps bmpCanvasOps = {BmpCanvas_DrawGlyph, BmpCanvas_Clear, BmpCanvas_ClearArea};
 
 // BmpCanvas_Init: CharCanvas_Init with the operations of a bitmap canvas
 void BmpCanvas_Init(NNSG2dCharCanvas *canvas, void *pixels, u32 width, u32 height, u32 depth, const void *clip) {

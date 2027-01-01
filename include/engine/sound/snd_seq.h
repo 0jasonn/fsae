@@ -20,7 +20,7 @@ void NNS_SndHandleReleaseSeq(void * volatile *ref);
 void SndVoice_Stop(SndVoice *voice);
 SndVoice *SndVoice_Allocate(s32 priority);
 extern SndList sndVoiceFreeList;
-extern s16 sndDecibelSquareTable[];
+extern const s16 sndDecibelSquareTable[]; // src/engine/sound/decibel_square_table.cpp
 void NNS_FndInsertListObject(SndList *list, u8 *before, void *node);
 void SndVoice_SetPriority(SndVoice *voice, u8 priority);
 #ifdef __cplusplus

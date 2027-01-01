@@ -8,7 +8,9 @@
 #include "global.h"
 #include "engine/bg_palette_api.h"
 
-extern "C" const u16 bgExtPlttCntOffsets[];
+// Offset of the BGxCNT register of every BG whose extended palette slot depends on it, by BG (main 0..3, sub 0..3);
+// 0 for the others.
+static const u16 bgExtPlttCntOffsets[] = {0x8, 0xa, 0, 0, 0x1008, 0x100a, 0, 0};
 
 // Copies palette data with the DMA channel of the OAM ring, or with the CPU when it has none.
 static inline void CopyPalette(const void *src, void *dst, u32 size) {

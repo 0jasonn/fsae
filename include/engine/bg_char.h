@@ -11,6 +11,6 @@ typedef struct BgCharRect {
     u16 heightTiles;
 } BgCharRect;
 
-extern "C" u16 *bgCntRegs[]; // BGxCNT register of each screen
+extern "C" u16 *const bgCntRegs[]; // BGxCNT register of each screen (bg_dimensions.cpp)
 
 #endif

@@ -108,6 +108,7 @@ src/engine/free_wrap.cpp:
 src/engine/entries_processall.cpp:
     complete
     .text       start:0x0200563c end:0x020056a0
+    .data       start:0x020df5dc end:0x020df6c0
 
 src/engine/engine_abs.cpp:
     complete
@@ -116,6 +117,11 @@ src/engine/engine_abs.cpp:
 src/engine/engine_assert.cpp:
     complete
     .text       start:0x020056ac end:0x020056e8
+    .data       start:0x020df6c0 end:0x020df6f8
+
+src/engine/locale_data.cpp:
+    complete
+    .data       start:0x020df6f8 end:0x020df914
 
 src/engine/buffer_io.cpp:
     complete
@@ -340,6 +346,7 @@ src/engine/task_alias.cpp:
 src/engine/hook.cpp:
     complete
     .text       start:0x0200c550 end:0x0200c574
+    .data       start:0x020dfaa0 end:0x020dfaa8
 
 src/engine/chain_push.cpp:
     complete
@@ -3611,9 +3618,18 @@ src/actor/object/throw.cpp:
     .text       start:0x020802e4 end:0x02080ca4
     .rodata     start:0x020dd028 end:0x020dd068
 
+src/actor/object/tama_init_tables.cpp:
+    complete
+    .rodata     start:0x020dd068 end:0x020dd1f0
+
+src/engine/vgroup_id_table.cpp:
+    complete
+    .rodata     start:0x020dd1f0 end:0x020dd4b4
+
 src/engine/cmdqueue.cpp:
     complete
     .text       start:0x02080ca4 end:0x02080d18
+    .data       start:0x02117bb8 end:0x02117bc4
 
 src/engine/mdma.cpp:
     complete
@@ -3622,6 +3638,12 @@ src/engine/mdma.cpp:
 src/engine/vgroup.cpp:
     complete
     .text       start:0x02080e58 end:0x02081360
+    .rodata     start:0x020dd4b4 end:0x020dd8ec
+    .data       start:0x02117bc4 end:0x02117e0c
+
+src/game/objcolor_table.cpp:
+    complete
+    .rodata     start:0x020dd8ec end:0x020dd980
 
 src/actor/object/wanwan.cpp:
     complete
@@ -3636,6 +3658,12 @@ src/game/yousei.cpp:
 src/game/zelda_ram_initialize.cpp:
     complete
     .text       start:0x020826b0 end:0x020827a8
+    .rodata     start:0x020dd990 end:0x020dd998
+    .data       start:0x02117e50 end:0x02117e60
+
+src/engine/sound/sound_tables.cpp:
+    complete
+    .rodata     start:0x020dd998 end:0x020dd9ac
 
 src/game/change_mode.cpp:
     complete
@@ -3668,6 +3696,11 @@ src/game/resource.cpp:
 src/game/bg_trans.cpp:
     complete
     .text       start:0x02082d68 end:0x02082ee0
+    .data       start:0x02117e64 end:0x02117e6c
+
+src/game/task_tables.cpp:
+    complete
+    .data       start:0x02117e6c end:0x02117f2c
 
 src/game/task.cpp:
     complete
@@ -3684,6 +3717,11 @@ src/knife/app/twl_exit.cpp:
 src/engine/callback.cpp:
     complete
     .text       start:0x02082fbc end:0x02083000
+    .data       start:0x02117f2c end:0x02117f34
+
+src/game/part6c.cpp:
+    complete
+    .data       start:0x02117f34 end:0x02117fc0
 
 src/engine/objaffine_scale.cpp:
     complete
@@ -4429,6 +4467,7 @@ src/ui/widget/window_info.cpp:
 src/engine/bmp_canvas.cpp:
     complete
     .text       start:0x020b64fc end:0x020b68c8
+    .rodata     start:0x020deed4 end:0x020deee0
 
 src/knife/message/tcl_draw_char.cpp:
     complete
@@ -4746,6 +4785,7 @@ src/engine/allocator.cpp:
 src/engine/res_chunk_a.cpp:
     complete
     .text       start:0x020c2c5c end:0x020c2cb4
+    .rodata     start:0x020df02c end:0x020df03c
 
 src/engine/res_knba.cpp:
     complete
@@ -4810,6 +4850,7 @@ src/engine/res_player.cpp:
 src/engine/cell_to_oams.cpp:
     complete
     .text       start:0x020c40a4 end:0x020c4408
+    .rodata     start:0x020df03c end:0x020df06c
 
 src/engine/obj_entry.cpp:
     complete
@@ -4822,6 +4863,11 @@ src/engine/bg_ext_palette.cpp:
 src/engine/bg_palette.cpp:
     complete
     .text       start:0x020c4574 end:0x020c4774
+    .rodata     start:0x020df07c end:0x020df08c
+
+src/engine/char_canvas_tables.cpp:
+    complete
+    .rodata     start:0x020df120 end:0x020df1a4
 
 src/engine/bg_char.cpp:
     complete
@@ -4902,6 +4948,7 @@ src/knife/message/text_stream.cpp:
 src/engine/bg_dimensions.cpp:
     complete
     .text       start:0x020c7018 end:0x020c70ac
+    .rodata     start:0x020df1a4 end:0x020df1c4
 
 src/knife/subtask/subtask_game_start.cpp:
     complete
@@ -4972,3 +5019,7 @@ src/knife/message/init_staffroll.cpp:
 src/ui/widget/init_pane_classes.cpp:
     complete
     .init       start:0x020df510 end:0x020df56c
+
+src/engine/sound/decibel_square_table.cpp:
+    complete
+    .rodata     start:0x020cd280 end:0x020cd380

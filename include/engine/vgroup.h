@@ -16,8 +16,14 @@ extern VGROUP_ vgroupSlots[];
 extern u8 vgroupSlotsEnd[];   // end of the slot table (vgroupSlotsEnd)
 extern VGROUP_ vgroupLines[]; // line slots, from index 8 (vgroupLines)
 extern u32 vgroupQueue[];     // pending requests per slot (vgroupQueue)
-extern u32 vgroupRequestTable[]; // request record per group id (vgroupRequestTable)
-extern u8 vgroupIdTable[];    // id translation table (vgroupIdTable)
+
+// One entry of a group's request list: the resource id (low 24 bits; bit 31: one more entry follows) and its size.
+typedef struct VGroupRequest {
+    u32 key;
+    u32 size; // filled in from the resource when it is 0
+} VGroupRequest;
+extern const VGroupRequest *vgroupRequestTable[]; // request list per group id (0x92 ids)
+extern const u16 vgroupIdTable[][6];              // src/engine/vgroup_id_table.cpp
 u32 VGroupLoadWait(Entity *e); // 0x020811a8, nonzero while the VRAM group load is pending
 
 #endif

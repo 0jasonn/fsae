@@ -14,6 +14,6 @@ s8 ReadCartInfo(u32 *data);                 // ReadCartInfo(unsigned long*), 0x0
 s32 Knife_writeSystemBlock(const u32 *data); // 0x02056174 (src/game/backup.cpp)
 void *Knife_getSaveLoadState(void);
 
-extern const u32 defaultSaveSystemBlock[4]; // default save header ("S4FT")
+extern u32 defaultSaveSystemBlock[4]; // default save header ("S4FT"), in zelda_ram_initialize.cpp
 
 #endif

@@ -1,6 +1,7 @@
 #include "engine/functions.h"
 #include "global.h"
 #include "types.h"
+#include "engine/vgroup.h"
 
 // One entry of the data load tables: the key holds the resource id in its low 24 bits and a continuation flag in bit 31
 typedef struct KnifeDataLoadEntry {
@@ -34,23 +35,15 @@ void Knife_DataLoad_Tbl_Init(void) {
     }
 }
 
-// One entry of the objvram table: the key (resource id in the low 24 bits, continuation flag in bit 31) and the size
-typedef struct KnifeObjVramEntry {
-    u32 key;
-    s32 size; // filled in from the resource when it is 0
-} KnifeObjVramEntry;
-
-extern KnifeObjVramEntry *vgroupRequestTable[]; // 0x92 table heads
-
 // Knife_objvram_init (0x02029f7c): the same as Knife_DataLoad_Tbl_Init for the 0x92 objvram tables of 8-byte entries.
 void Knife_objvram_init(void) {
     u32 i;
-    KnifeObjVramEntry *entry;
+    VGroupRequest *entry;
     u32 key;
     s32 size;
 
     for (i = 0; i < 0x92; i++) {
-        entry = vgroupRequestTable[i];
+        entry = (VGroupRequest *)vgroupRequestTable[i]; // the sizes are filled in place
         if (entry != NULL) {
             do {
                 key = entry->key;

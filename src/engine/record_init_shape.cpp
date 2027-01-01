@@ -26,5 +26,5 @@ void NNS_G2dCharCanvasInitForOBJ1D(u8 *self, u32 a, u32 width, u32 height, u32 d
     const RecordShapeEntry *entry = &recordShapeTable.entry[heightLog][widthLog];
     bits.shape = entry->shape;
     bits.size = entry->size;
-    CharCanvas_InitCommon(self, a, width, height, d, (u32)charCanvasVtbl1D, *(u32 *)&bits);
+    CharCanvas_InitCommon(self, a, width, height, d, (u32)&charCanvasVtbl1D, *(u32 *)&bits);
 }

@@ -1,0 +1,12 @@
+#include "game/objcolor.h"
+
+// The object colours of GetObjColor, by colour id: bits 0..23 the resource id of the palette, bits 24..27 the number of
+// palette slots the colour takes and bits 28..31 the first palette row.
+
+const u32 objColorInfoTable[] = {
+    0x01000002, 0x01000008, 0x01000009, 0x0100000a, 0x01000012, 0x0100000b, 0x0100000d, 0x01000020,
+    0x01000021, 0x01000036, 0x01000011, 0x0100002e, 0x1100002e, 0x2100002e, 0x3100002e, 0xb100002e,
+    0x01000029, 0x01000013, 0x01000014, 0x02000017, 0x0100001b, 0x02000018, 0x02000019, 0x0200001a,
+    0x0100001d, 0x0100000e, 0x0100000f, 0x01000010, 0x01000015, 0x01000016, 0x01000046, 0x01000045,
+    0x0100002b, 0x0100001c, 0x01000022, 0x0100002a, 0x01000061,
+};

@@ -12,4 +12,6 @@ typedef struct OC_CTRL_ {
     u8 unk_3;
 } OC_CTRL_;
 
+extern const u32 objColorInfoTable[]; // src/game/objcolor_table.cpp
+
 #endif

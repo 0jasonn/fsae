@@ -12,7 +12,7 @@
 
 extern "C" {
 void *NNS_FndAllocFromExpHeapEx(u32 *heap, u32 size, s32 flag);
-void NNS_FndFreeToExpHeap(u32 *heap, u8 *block);
+void NNS_FndFreeToExpHeap(u32 *heap, void *block);
 void *NNS_FndAllocFromFrmHeapEx(u32 heap, u32 size, u32 flag);
 void *NNS_FndAllocFromUnitHeap(u32 heap, u32 size);
 void *NNS_FndFreeToUnitHeap(u32 heap);
@@ -24,7 +24,7 @@ void *Allocator_AllocForExpHeap(u32 *owner, u32 size) {
 }
 
 // Frees a block of the owner's heap.
-void Allocator_FreeForExpHeap(u32 *owner, u8 *block) {
+void Allocator_FreeForExpHeap(u32 *owner, void *block) {
     NNS_FndFreeToExpHeap((u32 *)owner[1], block);
 }
 
@@ -59,8 +59,8 @@ void *Allocator_AllocForSDKHeap(u32 *owner, u32 size) {
 }
 
 // Returns a block to the operating system heap of the owner (OS_FreeToHeap).
-void Allocator_FreeForSDKHeap(u32 *owner, u32 block) {
-    OS_FreeToHeap(owner[2], owner[1], (void *)block);
+void Allocator_FreeForSDKHeap(u32 *owner, void *block) {
+    OS_FreeToHeap(owner[2], owner[1], block);
 }
 
 // NNS_FndAllocFromAllocator: allocates size bytes through the alloc function of an allocator.

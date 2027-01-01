@@ -1,6 +1,11 @@
 #include "engine/functions.h"
 #include "engine/bg_char.h"
 
+// BG0CNT to BG3CNT of the main engine, then of the sub engine.
+u16 *const bgCntRegs[] = {
+    (u16 *)0x04000008, (u16 *)0x0400000a, (u16 *)0x0400000c, (u16 *)0x0400000e,
+    (u16 *)0x04001008, (u16 *)0x0400100a, (u16 *)0x0400100c, (u16 *)0x0400100e,
+};
 
 // Provisional name. Read tile dimensions from the background control bits and display mode.
 void BgScreen_GetTileDimensions(u32 *widthTiles, u32 *heightTiles, s32 screen) {

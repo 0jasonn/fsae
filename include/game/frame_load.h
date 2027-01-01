@@ -29,6 +29,8 @@ typedef struct PartRecord {
     const u32 *infoRows;  // 0x04
 } PartRecord;
 
+extern PartRecord part6cRecord; // src/game/part6c.cpp
+
 // Entry of the part tables (partTables[unk_01]): the part record and a flag word (bits 30..31: map level,
 // bits 0..4 style mask).
 typedef struct PartEntry {

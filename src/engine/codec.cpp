@@ -4,11 +4,11 @@
 #include "engine/codec.h"
 #include "engine/str_api.h"
 
-// Conversion between byte and wide characters and strings through the codec record (codecList[2]).
+// Conversion between byte and wide characters and strings through the codec record (currentLocale.ctype).
 
-// Dispatches one character conversion through the codec record (codecList[2]).
+// Dispatches one character conversion through the codec record (currentLocale.ctype).
 s32 Codec_ConvertChar(u16 *wide, const u8 *src, u32 count) {
-    return codecList[2]->convert(wide, src, count);
+    return currentLocale.ctype->convert(wide, src, count);
 }
 
 // Single-byte codec: NULL source returns 0, zero count returns -1, otherwise the byte is widened into *wide
@@ -30,7 +30,7 @@ s32 Codec_ByteToWide(u16 *wide, const u8 *src, u32 count) {
 }
 
 // Stores value through target and returns 1; returns 0 for NULL.
-int Codec_StoreByte(u8 *target, u8 value) {
+s32 Codec_StoreByte(u8 *target, s32 value) {
     if (target == NULL) {
         return 0;
     }
@@ -38,9 +38,9 @@ int Codec_StoreByte(u8 *target, u8 value) {
     return 1;
 }
 
-// Dispatches one byte store through the codec record (codecList[2]).
+// Dispatches one byte store through the codec record (currentLocale.ctype).
 s32 Codec_StoreChar(u8 *target, s32 value) {
-    return codecList[2]->store(target, value);
+    return currentLocale.ctype->store(target, value);
 }
 
 // Converts the NUL-terminated string input to at most max wide characters in output and returns the count, -1 on a bad
