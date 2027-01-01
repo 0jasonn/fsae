@@ -5906,11 +5906,11 @@ kakeraPieceTiles kind:data(any) addr:0x020cf842 local
 kinomiFrameTiles kind:data(any) addr:0x020cf868 local
 objColorThemeIdTable kind:data(any) addr:0x020cf8d4 local
 cellDeltaTable kind:data(any) addr:0x020cf91c
-dataLoadThemeIdTable kind:data(any) addr:0x020cf924
-dataLoadThemeIdTableHigh kind:data(any) addr:0x020cf948
-cgThemeIdTableHigh kind:data(any) addr:0x020cf97a
+dataLoadThemeIdTable kind:data(any) addr:0x020cf924 local
+dataLoadThemeIdTableHigh kind:data(any) addr:0x020cf948 local
+cgThemeIdTableHigh kind:data(any) addr:0x020cf97a local
 flagBits kind:data(any) addr:0x020cf9b8
-cgThemeIdTable kind:data(any) addr:0x020cfa38
+cgThemeIdTable kind:data(any) addr:0x020cfa38 local
 colorAdjustTable0 kind:data(any) addr:0x020cfabc local
 colorAdjustTable2 kind:data(any) addr:0x020cfb7c local
 doorSelSetWorkTable kind:data(any) addr:0x020cfc3c

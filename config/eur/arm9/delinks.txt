@@ -1912,14 +1912,6 @@ src/game/objcolor.cpp:
     .text       start:0x02027dc4 end:0x02028024
     .rodata     start:0x020cf8d4 end:0x020cf91c
 
-src/game/cell_theme_tables.cpp:
-    complete
-    .rodata     start:0x020cf91c end:0x020cf948
-
-src/game/common_tables.cpp:
-    complete
-    .rodata     start:0x020cf9b8 end:0x020cfabc
-
 src/knife/comm/comfinit.cpp:
     complete
     .text       start:0x02028024 end:0x02028068
@@ -2013,42 +2005,10 @@ src/game/mathutil.cpp:
     complete
     .text       start:0x02029a44 end:0x02029a50
 
-src/game/coloradjust.cpp:
+src/game/load.cpp:
     complete
-    .text       start:0x02029a50 end:0x02029ab8
-    .rodata     start:0x020cfabc end:0x020cfc3c
-
-src/game/resid.cpp:
-    complete
-    .text       start:0x02029ab8 end:0x02029b38
-
-src/engine/cg_load.cpp:
-    complete
-    .text       start:0x02029b38 end:0x02029c60
-
-src/game/cg_palette.cpp:
-    complete
-    .text       start:0x02029c60 end:0x02029d0c
-
-src/game/cgcolor.cpp:
-    complete
-    .text       start:0x02029d0c end:0x02029dd8
-
-src/game/cg_trans.cpp:
-    complete
-    .text       start:0x02029dd8 end:0x02029eac
-
-src/game/cgsubtrans.cpp:
-    complete
-    .text       start:0x02029eac end:0x02029f10
-
-src/knife/app/knifetbl.cpp:
-    complete
-    .text       start:0x02029f10 end:0x02029fe8
-
-src/game/dataload.cpp:
-    complete
-    .text       start:0x02029fe8 end:0x0202a128
+    .text       start:0x02029a50 end:0x0202a128
+    .rodata     start:0x020cf91c end:0x020cfc3c
 
 src/game/blockcopy.cpp:
     complete
