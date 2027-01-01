@@ -5,9 +5,6 @@
 #include "global.h"
 #include "actor/object/nemoto_3.h"
 
-extern const EntityFunc set45Table[];        // set45Table, indexed by action
-extern const u16 set45JigoshoriIds[];        // set45JigoshoriIds, indexed by type (after clamping to 4)
-
 void Set45(Entity *e);
 void set45_init(Entity *e);
 void set45_move(Entity *e);

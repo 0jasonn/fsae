@@ -96,25 +96,25 @@
     .extern set15_anims
     .extern set16_anims
     .extern set23_anims
-    .extern data_020da640
-    .extern data_020da644
-    .extern data_020da648
-    .extern data_020da740
-    .extern data_020da824
-    .extern data_020da838
-    .extern data_020da8cc
-    .extern data_020da950
-    .extern data_020da9ec
-    .extern data_020da9fc
-    .extern data_020daa00
-    .extern data_020daa08
-    .extern data_020daac0
-    .extern data_020dab30
-    .extern data_020dab40
-    .extern data_020dab44
-    .extern data_020daca8
-    .extern data_020dace8
-    .extern data_020dadcc
+    .extern set28_anims0
+    .extern set28_anims1
+    .extern set28_anims2
+    .extern set30_anims
+    .extern set31_anims
+    .extern set32_anims
+    .extern set33_anims
+    .extern set34_anims
+    .extern set36_anims
+    .extern set37_anims
+    .extern set38_anims
+    .extern set39_anims
+    .extern set40_anims
+    .extern set41_anims
+    .extern set42_anims
+    .extern set42_gfxFrames
+    .extern set43_anims
+    .extern set44_anims
+    .extern set45_anims
     .extern data_020db008
     .extern data_020db0b4
     .extern data_020db51c
@@ -3038,21 +3038,21 @@ animTables:
     .word tama03_anims
     .word data_020d89b0
     .word em10_anims
-    .word data_020da740
+    .word set30_anims
     .word em00_anims
     .word tama04_anims
-    .word data_020da824
+    .word set31_anims
     .word em11_anims
     .word em12_anims
-    .word data_020da8cc
-    .word data_020da8cc
-    .word data_020da8cc
-    .word data_020daca8
-    .word data_020da950
-    .word data_020da9ec
-    .word data_020da9fc
-    .word data_020daa00
-    .word data_020daa08
+    .word set33_anims
+    .word set33_anims
+    .word set33_anims
+    .word set43_anims
+    .word set34_anims
+    .word set36_anims
+    .word set37_anims
+    .word set38_anims
+    .word set39_anims
     .word em13_anims
     .word em14_anims
     .word em15_anims
@@ -3073,24 +3073,24 @@ animTables:
     .word set0f_animTable
     .word data_020d8c5c
     .word data_020d8c74
-    .word data_020daac0
-    .word data_020dab30
+    .word set40_anims
+    .word set41_anims
     .word set0f_animTable
     .word em1c_anims
     .word tama06_anims
-    .word data_020dab40
+    .word set42_anims
     .word 0
     .word em1d_anims
     .word 0
-    .word data_020dace8
+    .word set44_anims
     .word em1e_anims
     .word em1f_anims
-    .word data_020dadcc
+    .word set45_anims
     .word data_021158a8
     .word 0
     .word data_020d8c00
     .word data_020db008
-    .word data_020da640
+    .word set28_anims0
     .word em16_anims
     .word tama07_anims
     .word em20_anims
@@ -3098,7 +3098,7 @@ animTables:
     .word set0f_animTable
     .word set0f_animTable
     .word data_020d8d58
-    .word data_020da838
+    .word set32_anims
     .word em21_anims
     .word data_020d8d68
     .word data_020d8ed8
@@ -3125,11 +3125,11 @@ animTables:
     .word data_020dbb8c
     .word data_020dbb90
     .word data_020dbdd0
-    .word data_020da648
+    .word set28_anims2
     .word data_020d904c
     .word data_020d9074
     .word data_020d878c
-    .word data_020da644
+    .word set28_anims1
     .word data_02115490
     .word em29_anims
     .word data_020d9140
@@ -3164,7 +3164,7 @@ animTables:
     .word 0
     .word 0
     .word 0
-    .word data_020da648
+    .word set28_anims2
     .word data_020dbb9c
     .size animTables, . - animTables
 ; Graphics set of UpdateAnimationLoadGfx, rows of four; also the animTables entry of spriteIndex 0x10 and 0x14
@@ -3190,7 +3190,7 @@ gfxFrameTables:
     .word data_02114a68
     .word data_021147a4
     .word data_02114e60
-    .word data_020dab44
+    .word set42_gfxFrames
     .size gfxFrameTables, . - gfxFrameTables
 ; DrawEntity: draw list by spriteSettings.drawList
     .global entityDrawListTable

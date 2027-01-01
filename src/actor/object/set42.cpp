@@ -5,9 +5,21 @@
 
 // Actor set42: a large picture that comes in with a scaling effect and then sets gameState.clearState to 4.
 
+void set42_wait(Entity *e);
+void set42_move(Entity *e);
+
+// Animations: frame index, duration, flip and frame bits of every step; bit 0x80 ends the list and is followed by the
+// number of bytes to go back.
+static u8 set42_anim0[] = {0, 2, 0, 0, 1, 2, 0, 0, 2, 2, 0, 0, 3, 2, 0, 0x80, 0x10, 0};
+
+static EntityFunc set42_actions[] = {set42_init, set42_wait, set42_move}; // indexed by action
+// Frame table of the picture (entry 3 of gfxFrameTables)
+extern const u16 set42_gfxFrames[] = {64, 0, 64, 64, 64, 128, 64, 192};
+extern const u8 *const set42_anims[] = {set42_anim0};
+
 // Runs the handler of the current action.
 void Set42(Entity *e) {
-    set42Table[e->action](e);
+    set42_actions[e->action](e);
 }
 
 extern s16 scrollArgs[3]; // scale x, scale y, angle for ObjAffineSet2

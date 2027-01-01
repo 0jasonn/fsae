@@ -1,7 +1,7 @@
 #include "engine/functions.h"
 #include "global.h"
 #include "actor/object/set66.h"
-#include "actor/object/door_silver.h"
+#include "engine/display_state.h"
 #include "engine/irq.h"
 
 

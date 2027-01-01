@@ -1,12 +1,44 @@
 #include "engine/functions.h"
 #include "global.h"
 #include "actor/object/pot.h"
+#include "actor/object/setcommon.h"
+#include "actor/object/race_item_actions.h"
 
-// Actor shutter_set: watches the collision of one cell and runs an event list when it changes.
+// Actor set27: race_item (type 0) hands out an item once its race flag is set; shutter_set (type 3) watches the
+// collision of one cell and runs an event list when it changes.
 
-extern EntityFunc ss_actions[]; // state table indexed by e->action
+void shutter_set(Entity *e);
+void ss_init(Entity *e);
+void ss_check(Entity *e);
+void ss_wait(Entity *e);
 
-// Runs the handler of the current action.
+static u32 race_item_groupMasks[] = {0xf, 0xf0, 0xf00, 0xf000}; // mask of the type bits of each group of four
+static u8 race_item_itemByCount[] = {8, 6, 3, 2, 1}; // item id by number of bits collected in the group
+static EntityFunc race_item_typeActions[] = {race_item, PutObjWork, PutObjWork, shutter_set}; // handler per item type
+static EntityFunc ss_actions[] = {ss_init, ss_check, ss_wait}; // indexed by action
+
+// Runs the handler of the item's type (race_item_typeActions).
+void race_item_dispatch(Entity *e) {
+    race_item_typeActions[e->type](e);
+}
+
+// Once the race flag of its type is set, records the item as taken, shows the smoke and gives the item whose id
+// depends on how many items of its group were taken so far.
+void race_item(Entity *e) {
+    u8 group;
+
+    e->action = 1;
+    if ((em12_typeMasks[0] & (1 << e->type2)) == 0) {
+        return;
+    }
+    em12_typeMasks[4] |= 1 << e->type2;
+    KemuriSet(e);
+    group = (u32)e->type2 >> 2;
+    ItemSet(e, race_item_itemByCount[CountBits(em12_typeMasks[4] & race_item_groupMasks[group])]);
+    PutObjWork(e);
+}
+
+// shutter_set: runs the handler of the current action.
 void shutter_set(Entity *e) {
     ss_actions[e->action](e);
 }

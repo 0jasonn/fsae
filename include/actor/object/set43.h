@@ -21,8 +21,6 @@ typedef struct Vars_Set43 {
     /* 7e */ u16 areaHeight;    // used when it faces left or right (type 1 or 3)
 } Vars_Set43;
 
-extern const EntityFunc set43Table[]; // set43Table, indexed by action
-extern const u16 set43_speeds[];     // speed per direction, indexed by (type >> 4) & 3
 #include "engine/frame_counter.h"
 #include "engine/em12_type_masks.h"
 int switchcheck(Entity *e);

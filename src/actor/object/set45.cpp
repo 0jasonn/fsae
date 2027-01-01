@@ -6,9 +6,21 @@
 // Actor set45: a temporary object on a map cell. It rewrites the cell and, after 60 frames, either blinks away or ends
 // with the cell of its type.
 
+static const EntityFunc set45_actions[] = {set45_init, set45_move, set45_jigoshori, set45_die}; // indexed by action
+static const u16 set45_cellByType[] = {27, 30, 28, 29, 31}; // cell written at the end, per type
+
+// Animations: frame index, duration, flip and frame bits of every step; bit 0x80 ends the list and is followed by the
+// number of bytes to go back.
+static const u8 set45_anim0[] = {11, 3, 0, 0, 0, 3, 0, 0, 1, 3, 0, 0, 3, 4, 0, 0, 4, 4, 0, 0x80, 8, 0};
+static const u8 set45_anim1[] = {11, 3, 0, 0, 0, 3, 0, 0, 1, 3, 0, 0, 9, 4, 0, 0, 10, 4, 0, 0x80, 8, 0};
+static const u8 set45_anim2[] = {11, 3, 0, 0, 0, 3, 0, 0, 1, 3, 0, 0, 5, 4, 0, 0, 6, 4, 0, 0x80, 8, 0};
+static const u8 set45_anim3[] = {11, 3, 0, 0, 0, 3, 0, 0, 1, 3, 0, 0, 7, 4, 0, 0, 8, 4, 0, 0x80, 8, 0};
+static const u8 set45_anim4[] = {1, 3, 0, 0, 0, 3, 0, 0, 11, 3, 0, 0, 11, 3, 0, 0x80};
+extern const u8 *const set45_anims[] = {set45_anim0, set45_anim1, set45_anim2, set45_anim3, set45_anim4};
+
 // Runs the handler of the current action.
 void Set45(Entity *e) {
-    set45Table[e->action](e);
+    set45_actions[e->action](e);
 }
 
 // set45_init, 0x0206d418: starts the actor, rewrites the map cell under it (the id depends on the map layer) and starts
@@ -62,7 +74,7 @@ void set45_jigoshori(Entity *e) {
     if (e->type > 4) {
         e->type = 4;
     }
-    RewCell(set45JigoshoriIds[e->type], v->cell, e->layer);
+    RewCell(set45_cellByType[e->type], v->cell, e->layer);
     PutObjWork(e);
 }
 

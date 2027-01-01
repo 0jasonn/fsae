@@ -2,20 +2,26 @@
 #include "engine/player.h"
 #include "global.h"
 
-// Actor set37: a heart container that a player picks up.
-
-extern EntityFunc set37Table[];        // set37Table, indexed by action
-extern const u8 set37Hitbox[];         // set37Hitbox
-extern const s8 set37BobTable[];       // set37BobTable, indexed by timer & 7
 #include "engine/frame_counter.h"
 #include "actor/object/set37_actions.h"
 
+// Actor set37: a heart container that a player picks up.
+
+void set37_init(Entity *e);
+void set37_demo(Entity *e);
+
+// Animations: frame index, duration, flip and frame bits of every step.
+static u8 set37_anim0[] = {0, 255, 0, 0x80};
+
+static u8 set37_hitbox[] = {0, 0, 6, 3, 3, 6, 3, 3, 32};
+extern const u8 *const set37_anims[] = {set37_anim0};
+
+static EntityFunc set37_actions[] = {set37_init, set37_move, set37_demo}; // indexed by action
+
 // Set37, 0x0206b5b8: runs the state function for the current action.
 void set37(Entity *e) {
-    set37Table[e->action](e);
+    set37_actions[e->action](e);
 }
-
-extern const u8 set37Hitbox[]; // set37Hitbox
 
 // Starts the object: next state, sprite flags, hitbox and status, and moves it 4 up (y - 4, z = 0x55 - 0x59).
 void set37_init(Entity *e) {
@@ -23,7 +29,7 @@ void set37_init(Entity *e) {
     e->groundFxOffsetY = 1;
     e->spriteSettings.draw = 1;
     e->spriteSettings.shadowType = 1;
-    e->hitbox = set37Hitbox;
+    e->hitbox = set37_hitbox;
     e->hurtType = 0x38;
     e->hitType = 0x1f;
     e->statusFlags = 0xd9;
@@ -32,15 +38,16 @@ void set37_init(Entity *e) {
     e->z.HALF.HI = 0x55 - 0x59;
 }
 
-extern const s8 set37BobTable[]; // set37Table bob offsets, indexed by timer & 7
-void adjust(Entity *e);          // 0x0206b768, defined below
+void adjust(Entity *e);
 
 // Bobs up and down every 8 frames. When a player touches it, the player enters state 8 and the actor goes to the
 // pick-up demo and adds a heart container to that player.
 void set37_move(Entity *e) {
+    static s8 set37_bobOffsets[] = {0, 1, 2, 3, 3, 2, 1, 0}; // z offset, indexed by timer & 7
+
     if ((frameCounter.frame & 7) == 0) {
         e->timer++;
-        e->z.HALF.HI = set37BobTable[e->timer & 7] - 8;
+        e->z.HALF.HI = set37_bobOffsets[e->timer & 7] - 8;
     }
     if (!(e->contactFlags & 0x80)) {
         return;
@@ -55,8 +62,6 @@ void set37_move(Entity *e) {
     e->statusFlags &= 0x7f;
     AddHeartUtsuwa(e->contactedEntity->type, 1);
 }
-
-void adjust(Entity *e);
 
 // set37_demo, 0x0206b730: stays over the player for 60 frames, then heals them (0xa0) and removes itself.
 void set37_demo(Entity *e) {

@@ -1,7 +1,7 @@
 #ifndef ACTOR_OBJECT_GETAREA_API_H
 #define ACTOR_OBJECT_GETAREA_API_H
 
-// Functions defined in src/object/getarea*.cpp.
+// Functions defined in src/actor/object/set43.cpp.
 
 #include "engine/entity.h"
 

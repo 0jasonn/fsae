@@ -3203,74 +3203,39 @@ src/actor/object/set24.cpp:
 src/actor/object/set25.cpp:
     complete
     .text       start:0x020665c0 end:0x02067890
+    .rodata     start:0x020da41c end:0x020da5ac
 
 src/actor/object/set26.cpp:
     complete
-    .text       start:0x02067890 end:0x02067924
+    .text       start:0x02067890 end:0x02067b44
+    .rodata     start:0x020da5ac end:0x020da5cc
 
-src/actor/object/itemget_type0_move.cpp:
+src/actor/object/set27.cpp:
     complete
-    .text       start:0x02067924 end:0x02067a3c
-
-src/actor/object/itemget.cpp:
-    complete
-    .text       start:0x02067a3c end:0x02067a60
-
-src/actor/object/itemget_type1_move.cpp:
-    complete
-    .text       start:0x02067a60 end:0x02067b44
-
-src/actor/object/race_item.cpp:
-    complete
-    .text       start:0x02067b44 end:0x02067bdc
-
-src/actor/object/ss_shutter.cpp:
-    complete
-    .text       start:0x02067bdc end:0x02067d68
+    .text       start:0x02067b44 end:0x02067d68
+    .data       start:0x02115b14 end:0x02115b48
 
 src/ui/oplogo.cpp:
     complete
-    .text       start:0x02067d68 end:0x02068428
-
-src/actor/object/you_init.cpp:
-    complete
-    .text       start:0x02068428 end:0x02068494
-
-src/ui/oplogo_pwait.cpp:
-    complete
-    .text       start:0x02068494 end:0x02068bd8
+    .text       start:0x02067d68 end:0x02068bd8
+    .rodata     start:0x020da5cc end:0x020da6d8
+    .data       start:0x02115b48 end:0x02115bdc
 
 src/actor/object/set29.cpp:
     complete
     .text       start:0x02068bd8 end:0x02068dd0
+    .rodata     start:0x020da6d8 end:0x020da6e4
 
 src/actor/object/set30.cpp:
     complete
-    .text       start:0x02068dd0 end:0x020690a0
+    .text       start:0x02068dd0 end:0x02069270
+    .rodata     start:0x020da6e4 end:0x020da7b0
 
-src/actor/object/motiagecheck.cpp:
+src/actor/object/set31.cpp:
     complete
-    .text       start:0x020690a0 end:0x02069270
-
-src/actor/object/door_silver.cpp:
-    complete
-    .text       start:0x02069270 end:0x0206942c
-
-src/actor/object/cursor.cpp:
-    complete
-    .text       start:0x0206942c end:0x020695c8
-
-src/actor/object/key.cpp:
-    complete
-    .text       start:0x020695c8 end:0x020699a4
-
-src/actor/object/lever.cpp:
-    complete
-    .text       start:0x020699a4 end:0x02069c20
-
-src/actor/object/lr_cursor.cpp:
-    complete
-    .text       start:0x02069c20 end:0x02069d64
+    .text       start:0x02069270 end:0x02069d64
+    .rodata     start:0x020da7b0 end:0x020da838
+    .data       start:0x02115bdc end:0x02115ce0
 
 src/actor/object/mapmarker.cpp:
     complete
@@ -3278,23 +3243,20 @@ src/actor/object/mapmarker.cpp:
 
 src/actor/object/set32.cpp:
     complete
-    .text       start:0x02069e0c end:0x02069f5c
-
-src/actor/object/marker.cpp:
-    complete
-    .text       start:0x02069f5c end:0x0206a0c8
+    .text       start:0x02069e0c end:0x0206a0c8
+    .rodata     start:0x020da838 end:0x020da848
+    .data       start:0x02115ce0 end:0x02115d1c
 
 src/actor/object/set33.cpp:
     complete
-    .text       start:0x0206a0c8 end:0x0206a7b8
-
-src/actor/object/set33_lift.cpp:
-    complete
-    .text       start:0x0206a7b8 end:0x0206ab6c
+    .text       start:0x0206a0c8 end:0x0206ab6c
+    .rodata     start:0x020da848 end:0x020da914
 
 src/actor/object/set34.cpp:
     complete
     .text       start:0x0206ab6c end:0x0206b000
+    .rodata     start:0x020da914 end:0x020da958
+    .data       start:0x02115d1c end:0x02115d28
 
 src/actor/object/areacheck.cpp:
     complete
@@ -3303,22 +3265,24 @@ src/actor/object/areacheck.cpp:
 src/actor/object/set35.cpp:
     complete
     .text       start:0x0206b068 end:0x0206b34c
+    .data       start:0x02115d28 end:0x02115d40
 
 src/actor/object/set36.cpp:
     complete
-    .text       start:0x0206b34c end:0x0206b4dc
-
-src/actor/object/setrupee.cpp:
-    complete
-    .text       start:0x0206b4dc end:0x0206b5b8
+    .text       start:0x0206b34c end:0x0206b5b8
+    .rodata     start:0x020da958 end:0x020da9fc
 
 src/actor/object/set37.cpp:
     complete
     .text       start:0x0206b5b8 end:0x0206b7d4
+    .rodata     start:0x020da9fc end:0x020daa00
+    .data       start:0x02115d40 end:0x02115d64
 
 src/actor/object/set38.cpp:
     complete
     .text       start:0x0206b7d4 end:0x0206bbf4
+    .rodata     start:0x020daa00 end:0x020daa08
+    .data       start:0x02115d64 end:0x02115db0
 
 src/actor/object/iroyuka_effect.cpp:
     complete
@@ -3327,62 +3291,40 @@ src/actor/object/iroyuka_effect.cpp:
 src/actor/object/set39.cpp:
     complete
     .text       start:0x0206bc60 end:0x0206bce4
+    .rodata     start:0x020daa08 end:0x020daa0c
+    .data       start:0x02115db0 end:0x02115dc4
 
 src/actor/object/set40.cpp:
     complete
-    .text       start:0x0206bce4 end:0x0206bf28
-
-src/actor/object/heart_lift.cpp:
-    complete
-    .text       start:0x0206bf28 end:0x0206c068
-
-src/actor/object/stick.cpp:
-    complete
-    .text       start:0x0206c068 end:0x0206c0b0
-
-src/actor/object/stick_move.cpp:
-    complete
-    .text       start:0x0206c0b0 end:0x0206c18c
-
-src/actor/object/nemoto.cpp:
-    complete
-    .text       start:0x0206c18c end:0x0206c398
+    .text       start:0x0206bce4 end:0x0206c398
+    .rodata     start:0x020daa0c end:0x020dab30
 
 src/actor/object/set41.cpp:
     complete
     .text       start:0x0206c398 end:0x0206c704
+    .rodata     start:0x020dab30 end:0x020dab40
+    .data       start:0x02115dc4 end:0x02115e1c
 
 src/actor/object/set42.cpp:
     complete
     .text       start:0x0206c704 end:0x0206c894
+    .rodata     start:0x020dab40 end:0x020dab54
+    .data       start:0x02115e1c end:0x02115e3c
 
 src/actor/object/set43.cpp:
     complete
-    .text       start:0x0206c894 end:0x0206cb84
-
-src/actor/object/getarea.cpp:
-    complete
-    .text       start:0x0206cb84 end:0x0206cc9c
-
-src/actor/object/plmove.cpp:
-    complete
-    .text       start:0x0206cc9c end:0x0206cea0
-
-src/actor/object/switchcheck.cpp:
-    complete
-    .text       start:0x0206cea0 end:0x0206cef8
-
-src/actor/object/setwind.cpp:
-    complete
-    .text       start:0x0206cef8 end:0x0206cf74
+    .text       start:0x0206c894 end:0x0206cf74
+    .rodata     start:0x020dab54 end:0x020dace8
 
 src/actor/object/set44.cpp:
     complete
     .text       start:0x0206cf74 end:0x0206d3fc
+    .rodata     start:0x020dace8 end:0x020dad48
 
 src/actor/object/set45.cpp:
     complete
     .text       start:0x0206d3fc end:0x0206d5c4
+    .rodata     start:0x020dad48 end:0x020dade0
 
 src/actor/object/set46.cpp:
     complete

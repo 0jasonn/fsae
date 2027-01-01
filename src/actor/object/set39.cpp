@@ -4,11 +4,19 @@
 
 // Actor set39: a short animation that removes itself after 7 frames.
 
-extern const EntityFunc set39Table[]; // set39Table, indexed by action
+void set39_init(Entity *e);
+void set39_move(Entity *e);
+
+// Animations: frame index, duration, flip and frame bits of every step; bit 0x80 ends the list and is followed by the
+// number of bytes to go back.
+static u8 set39_anim0[] = {0, 2, 0, 0, 1, 2, 0, 0x80, 8, 0};
+extern const u8 *const set39_anims[] = {set39_anim0};
+
+static EntityFunc set39_actions[] = {set39_init, set39_move}; // indexed by action
 
 // Runs the handler of the current action.
 void Set39(Entity *e) {
-    set39Table[e->action](e);
+    set39_actions[e->action](e);
 }
 
 // Starts animation 0 in draw list 3 with a 7-frame timer.

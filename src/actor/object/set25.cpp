@@ -1,5 +1,6 @@
 #include "engine/functions.h"
 #include "global.h"
+#include "actor/object/object_handlers.h"
 #include "actor/object/setcommon.h"
 #include "actor/object/set25.h"
 #include "engine/player.h"
@@ -8,6 +9,46 @@
 
 // Actor set25: a breakable object made of map cells, in four sizes (type). Contacts damage it, it is redrawn below half
 // health and breaks apart with smoke at 0.
+
+void set25_move(Entity *e);
+
+static const u16 set25_damagedCells0[] = {454, 436, 451, 457, 455, 441, 452, 458, 456, 446, 453, 459};
+static const u8 set25_hitbox3[] = {0, 0, 0, 0, 0, 0, 40, 22};
+static const u16 set25_damagedCells3[] = {
+    454, 436, 437, 438, 439, 440, 457, 455, 441, 442, 443, 444, 445, 458, 456, 446, 447, 448, 449, 450, 459,
+};
+static const u16 set25_brokenCells3[] = {
+    478, 460, 461, 462, 463, 464, 481, 479, 465, 466, 467, 468, 469, 482, 480, 470, 471, 472, 473, 474, 483,
+};
+static const u8 set25_smokeXOffsets[] = {8, 24, 40, 56}; // x offset of the smoke, indexed by timer >> 1
+// Damage, indexed by the hurtType of the other entity
+static const u8 set25_damageByHurtType[] = {
+    0, 1, 0, 0, 1, 1, 1, 1, 4, 4, 4, 4, 0, 0, 0, 0, 8, 8, 8, 8, 1, 1, 6, 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+};
+static const s8 set25_kudakeXOffsets[] = {-8, -16, -24, -32}; // x offset of the debris per type
+static const u16 set25_damagedCells2[] = {
+    454, 436, 437, 438, 451, 457, 455, 441, 442, 443, 452, 458, 456, 446, 447, 448, 453, 459,
+};
+static const EntityFunc set25_stateTable[] = {set25_init, set25_move, set25_end}; // indexed by action
+static const u16 set25_brokenCells0[] = {478, 460, 475, 481, 479, 465, 476, 482, 480, 470, 477, 483};
+static const u16 set25_damagedCells1[] = {454, 436, 437, 440, 457, 455, 441, 442, 445, 458, 456, 446, 447, 450, 459};
+static const u16 set25_brokenCells2[] = {
+    478, 460, 461, 462, 475, 481, 479, 465, 466, 467, 476, 482, 480, 470, 471, 472, 477, 483,
+};
+static const u16 set25_brokenCells1[] = {478, 460, 461, 464, 481, 479, 465, 466, 469, 482, 480, 470, 471, 474, 483};
+static const u8 set25_hitbox0[] = {0, 0, 0, 0, 0, 0, 16, 22};
+static const u8 set25_hitbox1[] = {0, 0, 0, 0, 0, 0, 24, 22};
+static const u8 set25_hitbox2[] = {0, 0, 0, 0, 0, 0, 32, 22};
+// Hitbox per type
+static const u8 *const set25_hitboxTable[] = {set25_hitbox0, set25_hitbox1, set25_hitbox2, set25_hitbox3};
+// Replacement cell ids per type once broken
+static const u16 *const recell1Cells[] = {
+    set25_brokenCells0, set25_brokenCells1, set25_brokenCells2, set25_brokenCells3,
+};
+// Replacement cell ids per type, below half health
+static const u16 *const recell0Cells[] = {
+    set25_damagedCells0, set25_damagedCells1, set25_damagedCells2, set25_damagedCells3,
+};
 
 // Dispatcher: runs the handler for the current action.
 void Set25(Entity *e) {

@@ -9,7 +9,6 @@ typedef struct Vars_You {
     /* 64 */ u16 moveCounter; // 16-bit movement counter, indexes the sine table
 } Vars_You;
 
-extern const u8 oplogo_youPosTable[]; // (x, y) start position per type2
 
 void you_init(Entity *e); // 0x02068428
 

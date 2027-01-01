@@ -12,7 +12,6 @@ typedef struct Vars_HeartLift {
     /* 75 */ u8 phase;      // 0 = placing, 1 = placed, 2 = lever moving
 } Vars_HeartLift;
 
-extern const s8 heartLiftOffsetTable[]; // heartLiftOffsetTable, dx/dy pairs indexed by animationState
 void nemoto_leverMove(Entity *e);
 
 #endif

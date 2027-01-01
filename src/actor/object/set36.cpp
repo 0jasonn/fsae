@@ -6,12 +6,29 @@
 // Actor set36: a target cell of the map. When the cell turns into kind 0x4008 (a set3c object was rolled onto it), it
 // drops rupees for a while.
 
-extern EntityFunc set36Table[];        // set36Table, indexed by action
-extern void setrupee(Entity *e);       // setrupee, 0x0206b4dc (setrupee.cpp)
+void set36_move(Entity *e);
+void setrupee(Entity *e);
+
+// Rupee type per random roll (0xff: none)
+static const u8 set36_rupeeKinds[] = {
+    1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 0xff, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 6, 6,
+};
+static const s8 set36_rupeeOffsets[] = {0, 8, -8, 0, 0, -8, 8, 0}; // (x, y) in pixels of the rupee per type
+static const EntityFunc set36_actions[] = {set36_init, set36_move, set36_fever}; // indexed by action
+// Added to the direction, picked by Random() & 7
+static const s8 set36_rupeeDirections[] = {-4, -3, -2, -1, 1, 2, 3, 4};
+
+// Animations: frame index, duration, flip and frame bits of every step; bit 0x80 ends the list and is followed by the
+// number of bytes to go back.
+static const u8 set36_anim0[] = {0, 8, 0, 0, 1, 8, 0, 0, 2, 8, 0, 0, 3, 8, 0, 0, 4, 8, 0, 0x80, 0x14, 0};
+static const u8 set36_anim1[] = {5, 8, 1, 0, 6, 8, 1, 0, 7, 8, 1, 0, 8, 8, 1, 0, 9, 8, 1, 0x80, 0x14, 0};
+static const u8 set36_anim2[] = {0, 8, 2, 0, 1, 8, 2, 0, 2, 8, 2, 0, 3, 8, 2, 0, 4, 8, 2, 0x80, 0x14, 0};
+static const u8 set36_anim3[] = {5, 8, 0, 0, 6, 8, 0, 0, 7, 8, 0, 0, 8, 8, 0, 0, 9, 8, 0, 0x80, 0x14, 0};
+extern const u8 *const set36_anims[] = {set36_anim0, set36_anim1, set36_anim2, set36_anim3};
 
 // Set36, 0x0206b34c: runs the state function for the current action.
 void Set36(Entity *e) {
-    set36Table[e->action](e);
+    set36_actions[e->action](e);
 }
 
 // set36_init (0x0206b368): snaps the actor to the middle of its map cell, remembers the cell index and starts the
@@ -42,8 +59,6 @@ void set36_move(Entity *e) {
     EnqueueSFX(0x98);
 }
 
-extern void setrupee(Entity *e); // 0x0206b4dc (setrupee.cpp)
-
 // set36_fever (0x0206b460): drops a rupee every 8 frames while the timer runs, then repeats the blink count.
 void set36_fever(Entity *e) {
     Vars_Set36 *v = VARS(Vars_Set36, e);
@@ -69,4 +84,40 @@ void set36_fever(Entity *e) {
     }
     e->action = 1;
     InitAnimationForceUpdate(e, e->type);
+}
+
+// Actor fields of the rupee-spawning actor.
+typedef struct Vars_Rupee {
+    /* 00 */ u8 unk_00[0x78];
+    /* 78 */ u8 spawnBits;   // grows by one bit per spawn attempt
+    /* 79 */ u8 unk_79;
+    /* 7a */ u8 spawnCount;  // number of spawn attempts, at most 3
+} Vars_Rupee;
+
+// Rolls a random entry of set36_rupeeKinds and creates that item beside e (offset and direction by e->type). An empty
+// roll (0xff) creates nothing and makes later rolls use only the first 16 entries.
+void setrupee(Entity *e) {
+    Vars_Rupee *v = VARS(Vars_Rupee, e);
+    u8 rupeeKind;
+    Entity *found;
+    if (v->spawnBits != 0) {
+        rupeeKind = set36_rupeeKinds[Random() & 0xf];
+    } else {
+        rupeeKind = set36_rupeeKinds[Random() & 0x1f];
+    }
+    if (rupeeKind == 0xff) {
+        if (v->spawnCount >= 3) {
+            return;
+        }
+        v->spawnCount++;
+        v->spawnBits = (v->spawnBits << 1) | 1;
+        return;
+    }
+    found = GetSetWork(0, rupeeKind, 1);
+    if (found == 0) {
+        return;
+    }
+    ObjPosCopyOfs32(e, found, (s32)set36_rupeeOffsets[e->type * 2] << 16,
+                    (s32)set36_rupeeOffsets[e->type * 2 + 1] << 16);
+    found->direction = (((s8)set36_rupeeDirections[Random() & 7] + ((e->type ^ 2) << 3)) & 0x1f) | 0x80;
 }

@@ -2,14 +2,17 @@
 #define ACTOR_OBJECT_SET30_H
 
 #include "engine/functions.h"
+#include "engine/em12_type_masks.h"
 
-// Helpers used by motiagecheck: GetTouchingPlayerMask returns the player mask, CountBits (functions.h) counts its bits.
+// Counts the players and linked children that agree with the actor's animation state.
+u8 motiagecheck(Entity *e);
 
-// The definition returns int; its callers use the u8 form in actor/object/set30_2.h (both are needed to match)
-int motiagecheck(Entity *e);
+// Actor fields of the Set30 family
+typedef struct Vars_Set30 {
+    /* 00 */ u8 unk_00[0x7c];
+    /* 7c */ u16 typeFlag; // set by set30_init from bit 7 of type2; enables set30_move
+} Vars_Set30;
 
 extern const u32 flagBits[];
-extern const s8 motiaAnimTable[];
-#include "engine/em12_type_masks.h"
 
 #endif

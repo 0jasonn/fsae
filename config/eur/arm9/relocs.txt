@@ -11689,7 +11689,7 @@ from:0x020696a4 kind:load to:0x02115c78 module:main
 from:0x0206971c kind:arm_call to:0x0204be88 module:main
 from:0x0206973c kind:load to:0x02115be8 module:main
 from:0x0206977c kind:arm_call_thumb to:0x0208455c module:main
-from:0x020697a8 kind:load to:0x02115c7c module:main
+from:0x020697a8 kind:load to:0x02115c78 add:0x4 module:main
 from:0x020697b4 kind:arm_call to:0x0204fd40 module:main
 from:0x020697e4 kind:load to:0x02115bf0 module:main
 from:0x02069834 kind:load to:0x021349c0 module:main

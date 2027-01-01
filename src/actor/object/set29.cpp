@@ -7,19 +7,20 @@
 // Actor set29: an animated object on one map cell that goes away when the cell changes. While the map is set up, it can
 // be replaced by enemy 9.
 
-extern EntityFunc set29StateTable[];
-extern const u8 set29TypeTable[];
+void set29_init(Entity *e);
+void set29_move(Entity *e);
+
+static const EntityFunc set29StateTable[] = {set29_init, set29_move}; // indexed by action
+static const u8 set29_paletteByType[] = {2, 1}; // palette index per type
 
 // Set29 (0x02068bd8): runs the state function for the current action.
 void Set29(Entity *e) {
     set29StateTable[e->action](e);
 }
 
-extern const u8 set29TypeTable[]; // palette index per type
-
 // set29_init (0x02068bf4): finds the BG cell under the object. While the game phase is not running yet
 // (gameState.active 0) and the stage is not 5 or 6, the object is removed at once when test succeeds. Otherwise it
-// remembers the cell and its value, picks its palette from set29TypeTable and becomes visible.
+// remembers the cell and its value, picks its palette from set29_paletteByType and becomes visible.
 void set29_init(Entity *e) {
     u16 *cells = (u16 *)GetBgBuffAdrs(e->layer);
     u16 *p;
@@ -33,7 +34,7 @@ void set29_init(Entity *e) {
     p = cells + 2;
     VARS(Vars_Set29, e)->cellPtr = p + index;
     VARS(Vars_Set29, e)->cellValue = p[index];
-    e->spriteSettings.palette = set29TypeTable[e->type];
+    e->spriteSettings.palette = set29_paletteByType[e->type];
     e->action++;
     e->spriteSettings.draw = 1;
     e->groundFxOffsetY = 0;

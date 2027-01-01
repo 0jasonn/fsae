@@ -7,10 +7,7 @@
 // Actor set35: a bumper fixed in place that knocks away what touches it and shakes; type 1 also gives out objects for a
 // limited time.
 
-extern EntityFunc set35Table[];        // set35Table, indexed by action
-extern const u8 set35Hitbox[];         // set35Hitbox
 extern u16 playerKeysPrev[];       // per-player flag halfwords, bit 12 tested
-extern const s8 set35_knockbackJitter[];  // direction jitter table, indexed by Random() & 7
 
 // Actor fields of the Set35 family, file-local.
 typedef struct Vars_Set35 {
@@ -21,9 +18,17 @@ typedef struct Vars_Set35 {
     /* 6c */ u32 frameTicks;   // incremented while the actor is active
 } Vars_Set35;
 
+void set35_init(Entity *e);
+void set35_move(Entity *e);
+
+static EntityFunc set35_actions[] = {set35_init, set35_move}; // indexed by action
+static u8 set35_hitbox[] = {0, 0, 6, 3, 3, 6, 6, 6};
+// Added to the knockback direction, picked by Random() & 7
+static s8 set35_knockbackJitter[] = {0, 0, 1, -1, 2, -2, 3, -3};
+
 // set35 (dispatcher), 0x0206b068: runs the state function for the current action.
 void set35(Entity *e) {
-    set35Table[e->action](e);
+    set35_actions[e->action](e);
 }
 
 // set35_init, 0x0206b084: sets the hitbox and hit settings, remembers the rest position and sets the type 1 time limit
@@ -34,7 +39,7 @@ void set35_init(Entity *e) {
     e->action = nextAction;
     e->spriteSettings.draw = 1;
     e->groundFxOffsetY = 0;
-    e->hitbox = set35Hitbox;
+    e->hitbox = set35_hitbox;
     e->hurtType = 0x38;
     e->hitType = 0x1f;
     e->statusFlags = 0xc9;

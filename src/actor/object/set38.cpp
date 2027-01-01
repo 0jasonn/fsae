@@ -7,9 +7,31 @@
 // Actor set38: a pedestal (type 0) and the object that stands on it and can be carried (type 1). The area mask bit of
 // the type is set while the object is on the pedestal.
 
+void heart_throw_init(Entity *e);
+void heart_throw_nop(Entity *e);
+void heart_throw_throw(Entity *e);
+void heart_throw_finish(Entity *e);
+void set38_init(Entity *e);
+void set38_move(Entity *e);
+void set38_lift(Entity *e);
+void set38_put(Entity *e);
+
+// Animations: frame index, duration, flip and frame bits of every step; bit 0x80 ends the list and is followed by the
+// number of bytes to go back.
+static u8 set38_anim0[] = {0, 255, 0, 0x80, 4, 0};
+static u8 set38_anim1[] = {1, 1, 0, 0, 1, 8, 0, 0, 2, 8, 0, 0, 3, 8, 0, 0, 3, 255, 0, 0x80, 0xc, 0};
+
+static u8 set38_hitbox[] = {0, 0, 0, 0, 0, 0, 10, 11};
+// Indexed by subAction
+static EntityFunc set38_liftSteps[] = {
+    heart_throw_init, heart_throw_nop, heart_throw_throw, heart_throw_end, heart_throw_finish,
+};
+static EntityFunc set38_actions[] = {set38_init, set38_move, set38_lift, set38_put}; // indexed by action
+extern const u8 *const set38_anims[] = {set38_anim0, set38_anim1};
+
 // Runs the handler of the current action.
 void Set38(Entity *e) {
-    set38Table[e->action](e);
+    set38_actions[e->action](e);
 }
 
 // Sets up a pedestal or, with type2 not 0, the carried object. With type bit 7 the pedestal starts occupied: it spawns
@@ -38,7 +60,7 @@ void set38_init(Entity *e) {
     VARS(Vars_Set38, e)->typeMask = flagBits[e->type & 0x1f];
     e->type = (e->type2 != 0);
     if (e->type == 0) {
-        e->hitbox = set38Hitbox;
+        e->hitbox = set38_hitbox;
     } else {
         e->spriteSettings.draw = 1;
         e->timer = 0xf;
@@ -91,7 +113,7 @@ void set38_move(Entity *e) {
 
 // Runs the handler of the current carry step (subAction).
 void set38_lift(Entity *e) {
-    set38LiftTable[e->subAction](e);
+    set38_liftSteps[e->subAction](e);
 }
 
 // Takes the object off its pedestal and starts the carried animation.

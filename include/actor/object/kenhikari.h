@@ -13,7 +13,6 @@ typedef struct Vars_Kenhikari {
     /* 6c */ u8 phase;        // 0 while approaching, 1 after the first stage
 } Vars_Kenhikari;
 
-extern const u8 kenhikari_timerTable[]; // start delay per type2
 extern const s16 data_020cc7fc[];       // sine/cosine-style offset pairs read at +0x64/+0x66 by kenhikari_move (types 2)
 extern const s16 data_020ca7fc[];       // same, types 0 and 3
 

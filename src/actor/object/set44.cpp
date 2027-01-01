@@ -7,9 +7,23 @@
 // Actor set44: a block on one map cell that slides one step when its cell is set to a direction kind. It goes back if
 // the new place is taken. The file also holds the cell helpers nemoto_writecell and nemoto_rewritecell.
 
+// Animations: frame index, duration, flip and frame bits of every step; bit 0x80 ends the list and is followed by the
+// number of bytes to go back.
+static const u8 set44_anim0[] = {0, 255, 0, 0x80, 4, 0};
+
+// Vgroup ids per roomNo of the frame, from stage 5 on
+static const u16 set44_vgroupsByRoom[] = {88, 48, 89, 81, 48, 48, 48, 48, 48, 48, 48, 48, 89, 81, 88};
+extern const u8 *const set44_anims[] = {set44_anim0};
+
+static const EntityFunc set44_actions[] = {set44_init, set44_wait, set44_move, set44_reset}; // indexed by action
+static const u8 set44_hitbox[] = {0, 0xff, 0, 0, 0, 0, 5, 5}; // copied into e->hitbox
+// (x, y) that moves the block back, indexed by direction >> 2
+static const s16 set44_backOffsets[] = {0, 16, -16, 0, 0, -16, 16, 0};
+static const u16 set44_vgroupsByStage[] = {48, 81, 88, 89, 48, 48, 48}; // vgroup ids per stage
+
 // Runs the handler of the current action.
 void Set44(Entity *e) {
-    set44Table[e->action](e);
+    set44_actions[e->action](e);
 }
 
 // Removes itself for the player counts that type2 excludes, else puts the block on its cell and loads its graphics.
@@ -21,13 +35,13 @@ void set44_init(Entity *e) {
     e->action = 1;
     e->speed = 0x80;
     e->spriteSettings.draw = 1;
-    e->hitbox = set44Hitbox;
+    e->hitbox = set44_hitbox;
     nemoto_writecell(e);
     InitAnimationForceUpdate(e, 0);
     if (gameState.stageNo >= 5) {
-        GetVGroup(e, set44VgroupTable[bgmIndexTable[gameState.stageNo][gameState.floorNo].frame->roomNo]);
+        GetVGroup(e, set44_vgroupsByRoom[bgmIndexTable[gameState.stageNo][gameState.floorNo].frame->roomNo]);
     } else {
-        GetVGroup(e, set44VgroupIds[gameState.stageNo]);
+        GetVGroup(e, set44_vgroupsByStage[gameState.stageNo]);
     }
 }
 
@@ -108,8 +122,8 @@ void set44_move(Entity *e) {
             ObjPosCopy(e, found);
         }
         e->spriteSettings.draw = 0;
-        e->x.HALF.HI += set44MoveOffsets[e->direction >> 2];
-        e->y.HALF.HI += set44MoveOffsets[(e->direction >> 2) + 1];
+        e->x.HALF.HI += set44_backOffsets[e->direction >> 2];
+        e->y.HALF.HI += set44_backOffsets[(e->direction >> 2) + 1];
         nemoto_writecell(e);
         SetTileIndex(0, v->cell, e->layer);
         e->action = 3;

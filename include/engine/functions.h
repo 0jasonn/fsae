@@ -594,7 +594,7 @@ void type2Move(Entity *e);
 void yukaRewCell(Entity *e);
 
 u8 ItemRegist(u8 type);
-u32 CountBits(u32 bits); // number of set bits (thumb, 0x02084600)
+u8 CountBits(u32 bits); // number of set bits (thumb, 0x02084600)
 s32 InitObjFromEntry(Entity *e, const u16 *entry, u8 area); // thumb
 int ObjAnimMoveLine(Entity *e); // nonzero when the move animation has ended
 void AddCheckSlot(Entity *e); // thumb

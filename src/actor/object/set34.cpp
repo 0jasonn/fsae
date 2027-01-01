@@ -10,11 +10,24 @@
 // Actor set34: takes the collision out of a square of 1 to 4 cells (type) while a player is in the area, and puts it
 // back afterwards.
 
-extern EntityFunc set34Table[];        // set34Table, indexed by action
+// Animations: frame index, duration, flip and frame bits of every step; bit 0x80 ends the list and is followed by the
+// number of bytes to go back.
+static u8 set34_anim0[] = {1, 255, 0, 0x80, 4, 0};
+static u8 set34_anim1[] = {0, 255, 0, 0x80, 4, 0};
+
+static const u8 set34_hitbox1[] = {0, 0, 0, 0, 0, 0, 14, 14, 64};
+static const EntityFunc set34_actions[] = {set34_init, set34_move}; // indexed by action
+extern const u8 *const set34_anims[] = {set34_anim0, set34_anim1};
+
+static const u8 set34_hitbox0[] = {0, 0, 0, 0, 0, 0, 6, 6, 64};
+static const u8 set34_hitbox2[] = {0, 0, 0, 0, 0, 0, 22, 22, 64};
+static const u8 set34_hitbox3[] = {0, 0, 0, 0, 0, 0, 30, 30, 64};
+// Hitbox per type
+static const u8 *const set34_hitboxes[] = {set34_hitbox0, set34_hitbox1, set34_hitbox2, set34_hitbox3};
 
 // Set34, 0x0206ab6c: runs the state function for the current action.
 void Set34(Entity *e) {
-    set34Table[e->action](e);
+    set34_actions[e->action](e);
 }
 
 // set34_init, 0x0206ab88: takes the hitbox of its size (type 0-3), finds the cell of its top left corner, remembers the

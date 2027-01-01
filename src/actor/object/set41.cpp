@@ -10,16 +10,33 @@
 // Actor set41: something that shows a message when a player touches it. It is there from the start, or appears with
 // smoke once a player holds a key or its switch bits are set.
 
+void set41_init(Entity *e);
+void set41_wait(Entity *e);
+void set41_appear(Entity *e);
+void set41_move(Entity *e);
+
+// Animations: frame index, duration, flip and frame bits of every step; bit 0x80 ends the list and is followed by the
+// number of bytes to go back.
+static u8 set41_anim0[] = {
+    0, 4, 0, 0, 1, 2, 0, 0, 2, 4, 0, 0, 3, 2, 0, 0, 4, 4, 0, 0, 5, 2, 0, 0,
+    6, 4, 0, 0, 7, 2, 0, 0, 8, 4, 0, 0, 9, 2, 0, 0, 10, 4, 0, 0, 11, 2, 0, 0,
+    12, 4, 0, 0, 13, 5, 0, 0, 14, 6, 0, 0x80, 0x3c, 0,
+};
+extern const u8 *const set41_anims[] = {set41_anim0};
+
+static u8 set41_hitbox[] = {0, 0, 0, 0, 0, 0, 10, 11};
+static EntityFunc set41_actions[] = {set41_init, set41_wait, set41_appear, set41_move}; // indexed by action
+
 // Runs the handler of the current action.
 void Set41(Entity *e) {
-    set41Table[e->action](e);
+    set41_actions[e->action](e);
 }
 
 // set41_init (0x0206c3b4): type holds the kind (bits 0..2, 0 = visible from the start) and unk_16 (bits 3..7).
-// counter starts at the timer and gets +0x1f4 when the timer is in set41Timers (offline play only).
+// counter starts at the timer and gets +0x1f4 when the timer is one of bonusTimers (offline play
+// only).
 void set41_init(Entity *e) {
     Vars_Set41 *v = VARS(Vars_Set41, e);
-    Set41TimerList list;
     u32 i;
 
     e->unk_16 = (e->type >> 3) & 0x1f;
@@ -34,13 +51,14 @@ void set41_init(Entity *e) {
     e->spriteSettings.shadowType = 1;
     e->groundFxOffsetY = 4;
     e->z.HALF.HI -= 1;
-    e->hitbox = set41Hitbox;
+    e->hitbox = set41_hitbox;
     v->typeBits = ParseTypeBits(e->type2);
     v->counter = e->timer;
     if (KnifeApp_isWirelessMode(KnifeApp_getInstance()) == 0) {
-        list = set41Timers;
+        u8 bonusTimers[] = {100, 101, 103, 104, 106, 120, 121, 122, 126, 140, 155, 158};
+
         for (i = 0; i < 12; i++) {
-            if (list.values[i] == e->timer) {
+            if (bonusTimers[i] == e->timer) {
                 v->counter += 0x1f4;
                 break;
             }
