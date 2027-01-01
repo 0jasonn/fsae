@@ -62,7 +62,8 @@ Steps:
 `ninja` builds `fsae_eur.nds`, runs `dsd check` and verifies the SHA1. `ninja objdiff` writes `objdiff.json`.
 
 The compiler is CodeWarrior for DSi 1.2 (`MWCC_VERSION = "dsi/1.2"` in `tools/configure.py`), with the same flags for the game,
-the SDK and the C library. Files in `src/sdk` are C99, the game is C-style C++.
+the SDK and the C library. Only the manual viewer's widget library has two more flags (`tools/file_flags.py`). Files in
+`src/sdk` are C99, the game is C-style C++.
 
 ## Known rough spots
 
