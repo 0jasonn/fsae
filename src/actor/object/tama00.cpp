@@ -24,7 +24,7 @@ extern const u8 *const tama00_anims[] = {tama00_anim0, tama00_anim1, tama00_anim
 
 // Tama00, 0x0207c7c8. Runs the state of the kind returned by GetObjNextFunction.
 void Tama00(Entity *e) {
-    tama00_actions[GetObjNextFunction()](e);
+    tama00_actions[GetObjNextFunction(e)](e);
 }
 
 // tama00_normal, 0x0207c7f0. Runs the current action.

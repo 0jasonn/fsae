@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """What the callers of the assembly in src/gba expect from its routines: asm_contract.py UNIT [NAME [REGISTER]]
-(UNIT: cell, object, ...)
+(UNIT: gba_cell, gba_object, ...; the gba_ may be left out)
 
 For each routine of src/gba/gba_UNIT.s:
   in    registers whose value it reads (arguments)
@@ -308,7 +308,7 @@ class Analysis:
 
 def main():
     lines = Path("config/eur/arm9/delinks.txt").read_text()
-    m = re.search(rf"(?m)^src/gba/gba_{sys.argv[1]}\.s:\n(?:    .*\n)*?    \.text\s+start:(0x\w+) end:(0x\w+)", lines)
+    m = re.search(rf"(?m)^src/gba/gba_{sys.argv[1].removeprefix("gba_").removesuffix(".s")}\.s:\n(?:    .*\n)*?    \.text\s+start:(0x\w+) end:(0x\w+)", lines)
     low, high = int(m[1], 16), int(m[2], 16)
     analysis = Analysis()
     key = lambda r: REGS.index(r)

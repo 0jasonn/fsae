@@ -7,7 +7,6 @@
 // (objAffineSet) to VRAM 0x07000000 when its flag in oamTransferPending is set.
 
 #include "engine/vblank_request.h"
-extern u8 oamTransferPending[];
 #include "engine/display_state.h"
 
 // Display transfers: runs the resource callback, moves the BG buffers that ask for it and, when a transfer is pending,

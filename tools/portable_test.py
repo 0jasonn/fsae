@@ -159,6 +159,7 @@ def main():
         for line in stale.result():
             print(f"FAIL stale {line}")
             good = False
+    print(f"{len(names)} routines: {'all the same' if good else 'NOT all the same'}")  # without this line the run did not finish
     return not good
 
 

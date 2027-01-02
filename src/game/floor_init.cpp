@@ -955,7 +955,7 @@ void *GetCellsInRandomSet(u16 cell, u16 w, u16 h) {
             randomSetWorks[j].cell = cell;
             randomSetWorks[j].width = w;
             randomSetWorks[j].height = h;
-            randomSetWorks[j].unk_08 = 0;
+            randomSetWorks[j].current = 0;
             return &randomSetWorks[j];
         }
     }

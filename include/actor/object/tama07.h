@@ -6,10 +6,6 @@
 #include "global.h"
 #include "engine/player.h"
 
-extern "C" {
-int GetObjNextFunction(void); // label, thumb: state index of the Tama07 dispatcher
-}
-
 // The parent of a Tama07 actor: the word at 0x64 holds the actor it carries.
 typedef struct Vars_Tama07Parent {
     /* 00 */ u8 unk_00[0x64];

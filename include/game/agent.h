@@ -19,7 +19,6 @@ void em21_buttobi(Entity *e);
 void WM_DataSharingReceiveSlot(void *base, u32 index, void *src);
 
 // Engine and SDK helpers
-void ProcessMovement4(Entity *e);
 u32 MATH_CountPopulation(u32 value);
 #ifdef __cplusplus
 }

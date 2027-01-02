@@ -112,7 +112,7 @@ void setupTreasureBox(void);
 void hidari_writecell(Entity *e);   // original writecell(OBJ_WORK_*)
 int cellcheck(Entity *e);           // original cellcheck(OBJ_WORK_*)
 int CheckOverlapFacing(Entity *a, Entity *b, s32 c, s32 d); // 0x02085764, thumb, returns a flag
-int LookupPairValue(u16 key, const u8 *table);
+int LookupPairValue(u16 key, const u16 *table);
 int CheckHitCellAtEntity(Entity *e, int kind);
 void TileMap_FillSequentialLinear(u16 *dst, s32 width, s32 height, s32 pitch, s32 tile, s32 palette);
 void Menu_ReadKeys(void *obj);
@@ -153,6 +153,17 @@ void ManualTocPanel_drawSubPages(void *self);
 void ManualTocPanel_setupSubPages(void *self);
 void EnemyVanish(Entity *e);           // state handler of the enemies: 5 in their condition tables
 void KnockbackMoveFlying(Entity *e);   // KnockbackMove for enemies in the air
+void ProcessMovement4(Entity *e);      // for swimming enemies, only cells 0x20 are free
+int LinearMoveStep(Entity *e);         // thumb, result in r1: bit 0 moved in x, bit 1 moved in y
+void LinearMoveSlide(Entity *e, s32 speed, u8 direction); // thumb, slides around the corner of a wall (players)
+void UpdateWallFlagsFlying(Entity *e, u8 direction);      // thumb, changes r4 to r7: from C++ only in the portable build
+extern const u16 wallMasksByDirection[32]; // wallFlags that stop a move, by direction
+int GetObjNextFunction(Entity *e);     // 0 normal, 1 contact, 2 knockback, 3 dead, 4 confused
+void SetSortPriority(Entity *e, u32 priority); // thumb
+// Effect of an object that falls into something, removes the object (labels of gba/gba_object.s)
+void func_02085bc4(Entity *e);  // water
+void gba_L_02085bc8(Entity *e); // lava
+void gba_L_02085bcc(Entity *e); // pit
 #ifdef __cplusplus
 }
 #endif
@@ -398,6 +409,7 @@ void ChangeSubTask(s32 a);
 void SetResourceCallback(void *fn);
 void ObjAffineSet(const void *src, void *dst);
 void DrawEntities(void);
+s32 fix_mul(s16 lhs, s16 rhs); // engine/objutil.cpp
 void SetCellKind(u32 kind, u16 cell, u32 layer);
 int GetCellKindRelativeToEntity(Entity *e, int dx, int dy);
 u16 GetCellKindAtEntity(Entity *e);
@@ -409,7 +421,8 @@ BOOL ReadBit(const u8 *bits, int index);
 void ApplyEnemyEventFlags(Entity *e);
 void KnockbackMove(Entity *e);
 // ProcessMovement<N>: tile collisions of type N into wallFlags, then one step with the speed and direction of the entity.
-// Return: bit 0 moved in x, bit 1 moved in y. The Reflect versions also turn the direction away from the wall.
+// Return: bit 0 moved in x, bit 1 moved in y. The Reflect versions also turn the direction away from the wall and return
+// wallFlags.
 int ProcessMovement0(Entity *e);
 int ProcessMovement0Reflect(Entity *e);
 int ProcessMovement2(Entity *e);
@@ -419,19 +432,19 @@ int EnemyCheckHazard(Entity *e); // tile hazard under e: 0 none, 1 pit, 2 water,
 int GetCollisionDataAtEntity(Entity *e);
 u8 GetNextFunction(Entity *e); // index into the action table of an enemy: 0 action, 1 contact, 2 knockback, 3 dead, ...
 void RunEnemyHazard(Entity *e, int hazard);
-int CheckTargetInShotLine(Entity *e, int a, Entity *target);
+int CheckTargetInShotLine(Entity *e, int width, Entity *target);
 // 0x80 | direction when the target is aligned within width and no wall is between, else 0. The player version checks one
 // player per frame.
 u8 CheckPlayerInLine(Entity *e, int width);
 u8 CheckTargetInLine(Entity *e, int width, Entity *target);
 Entity *GetFramePlayerEntity(void);
 void GenericConfused(Entity *e);
-Entity *FindTargetInRange(Entity *e, int size, int align);
+Entity *FindTargetInRange(Entity *e, int width, int height);
 u8 GetDirectionToEntity(Entity *e, Entity *target);
 void LinearMoveUpdate(Entity *e);
 void LinearMoveDirection(Entity *e, s32 speed, u8 direction);
 int GetRandomPlayerIndex(void);
-u8 GetWeightedRandomIndex(u32 a);
+u8 GetWeightedRandomIndex(u32 weights); // address of a byte list
 void DrawEntity(Entity *e);
 void ReflectDirection(Entity *e, u16 wallFlags);
 void AllocAffineSlot(Entity *e);
@@ -639,7 +652,7 @@ extern u32 objOamWritePtr;
 extern u16 playerKeys[4];
 extern u8 mdmaQueue[];
 void shuffledata(u16 *list, u16 count);  // C++ linkage (original_names.tsv)
-extern u8 projectilePassCells[];
+extern const u16 projectilePassCells[];
 extern u8 projectileMoveCheckTable[];
 int GetActTileAtEntity(Entity *e);
 int CheckPointBlocked(Entity *e, const u8 *table, u16 x, u16 y);

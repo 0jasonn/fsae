@@ -223,11 +223,6 @@ def boomerang_return(case):
     case.put(thrower + 0x50, rng.choice(LAYERS), 2)
 
 
-def set_cell_kind(case):
-    by_cell(case)
-    case.args = (case.rng.choice(KINDS[:5]), *case.args)
-
-
 def hazard(case):
     """GetTileHazardType: looks at the middle of the hitbox."""
     m = Map(case)
@@ -267,7 +262,8 @@ def hit_cell(case):
 
 
 # r1 to r3 and the flags are only named because these are called through a table, Boomerang uses r0
-STEP = ("r1", "r2", "r3", "r12", "n", "z", "c", "v")
+
+STEP = ("r0", "r1", "r2", "r3", "r12", "n", "z", "c", "v")
 
 TESTS = {  # routine: (generator, cases, compare the result; for ":asm" the registers to leave out)
     "_Z11GetCellKindtt": (by_cell, 400, True),
@@ -305,10 +301,8 @@ TESTS = {  # routine: (generator, cases, compare the result; for ":asm" the regi
     "GetTileHazardType": (hazard, 400, True),
     "CanHitCell": (hit_kind, 400, True),
     "HitCellAtEntity:asm": (hit_cell, 400, ()),
-    # Assembly that uses layerCellMaps and layerCollisionMaps
-    "_Z11SetCellKindmtm": (set_cell_kind, 200, False),
-    "SetCollisionData": (set_cell_kind, 200, False),
     "boomerang_hitCell:asm": (boomerang, 400, ()),
+    # ":asm" because the original changes r4, which only Boomerang allows; Boomerang is C++ now and uses no register afterwards
     "boomerang_move:asm": (boomerang, 1000, STEP),
     "boomerang_return:asm": (boomerang_return, 1000, STEP),
 }

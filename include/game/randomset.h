@@ -11,7 +11,7 @@ typedef struct RandomSetWork {
     /* 04 */ u16 cell;    // start cell the block was searched from
     /* 06 */ u8 width;
     /* 07 */ u8 height;
-    /* 08 */ u16 unk_08;  // set to 0 when the record is filled
+    /* 08 */ u16 current; // number of the cell used last, 0 when the record is filled; cells[0] is their number
 } RandomSetWork;
 
 extern RandomSetWork randomSetWorks[8];

@@ -31,7 +31,7 @@ extern const u8 *const tama07_anims[] = {tama07_anim0, tama07_anim1, tama07_anim
 
 // Tama07, 0x0207f488. Runs the state table entry that GetObjNextFunction picks.
 void Tama07(Entity *e) {
-    tama07_actions[GetObjNextFunction()](e);
+    tama07_actions[GetObjNextFunction(e)](e);
 }
 
 // tama07_normal, 0x0207f4b0. Drops the link to the parent once the parent is dead, then runs the action.

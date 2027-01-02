@@ -1,3 +1,4 @@
+#include "actor/object/boomerang.h"
 #include "engine/functions.h"
 #include "global.h"
 #include "actor/object/objdispatch.h"
@@ -6,7 +7,6 @@
 #include "actor/object/boots.h"
 #include "actor/object/tama11.h"
 
-extern "C" void Boomerang(Entity *e); // thumb
 void Sword(Entity *e);
 void Arrow(Entity *e);
 void Bomb(Entity *e);

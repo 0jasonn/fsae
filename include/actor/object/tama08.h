@@ -5,10 +5,6 @@
 #include "engine/functions.h"
 #include "global.h"
 
-extern "C" {
-int GetObjNextFunction(void); // label, thumb: state index of the Tama08 dispatcher
-}
-
 void tama08_init(Entity *e);
 void tama08_wait(Entity *e);
 

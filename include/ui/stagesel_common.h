@@ -20,7 +20,6 @@ extern "C" s32 WXC_GetStateCode(void);
 extern "C" {
 s32 Knife_Message_selectionDialog_getResult(void *a);
 void tamaMove2(Entity *e);
-int GetObjNextFunction(void);
 void SoundInit(void);
 }
 int ZeldaFadeFlagGet(void); // 0x0205b6f0, C++ symbol _Z16ZeldaFadeFlagGetv

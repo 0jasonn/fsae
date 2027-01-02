@@ -5,7 +5,6 @@
 
 #include "engine/frame_counter.h"
 
-extern "C" void ProcessMovement4(Entity *e); // one move step, only cell 0x20 is free
 void MizupochaSet(Entity *e);              // original MizupochaSet(OBJ_WORK_*)
 u8 em21_crossCheck(Entity *e);            // original crossCheck(OBJ_WORK_*)
 

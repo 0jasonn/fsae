@@ -23,7 +23,7 @@ static const EntityFunc tama04_actions[] = {tama04_normal, tama04_damage, PutObj
 
 // Tama04, 0x0207e5e4. Runs the state of the kind returned by GetObjNextFunction.
 void Tama04(Entity *e) {
-    tama04_actions[GetObjNextFunction()](e);
+    tama04_actions[GetObjNextFunction(e)](e);
 }
 
 // tama04_normal, 0x0207e60c. Runs the current action.

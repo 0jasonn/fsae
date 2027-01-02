@@ -17,7 +17,9 @@ builds the original ROM from the assembly.
 |---|---:|---|
 | `gba_objwork` | 8 | C++, all cases of the test agree |
 | `gba_cell` | 42 | C++, all cases of the test agree: map lookups, flight of the boomerang, hit tests, check slots, yuka |
-| `gba_screen`, `gba_enemy`, `gba_object`, `gba_core`, `gba_actor`, `gba_misc` | about 420 | assembly |
+| `gba_screen` | 15 | C++, all cases of the test agree: background copy, sorting and drawing of the sprites, throw of the boomerang |
+| `gba_enemy` | 61 | C++, all cases of the test agree: enemy main function, movement, knockback, hazards, line of sight, placement |
+| `gba_object`, `gba_core`, `gba_actor`, `gba_misc` | about 340 | assembly |
 
 The portable ROM has not been run in an emulator or on a console yet.
 
@@ -26,8 +28,8 @@ The portable ROM has not been run in an emulator or on a console yet.
 `tools/portable.py build` compiles the C++ (as Thumb code, to keep it small), assembles what is left and links everything with the linker
 script of the normal build. Nothing else in the ROM moves:
 
-- The C++ of a file takes the space of its assembly. Neighbouring files that are both C++ share their space (`gba_cell` and `gba_objwork`
-  have 2,964 bytes together). The same holds for the tables. The link fails when the code does not fit ("move current location backward").
+- The C++ of a file takes the space of its assembly. Neighbouring files that are C++ share their space (the four finished ones
+  have 9,776 bytes together, 1,300 of them free). The same holds for the tables. The link fails when the code does not fit ("move current location backward").
 - A C++ file may have code and tables (`.rodata`, `.data`), but no variables of its own (`.bss`).
 - A name that the assembly still needs and no C++ defines gets a trap instead. The build lists those and makes no ROM until the list is empty.
 
@@ -60,6 +62,12 @@ Some oddities of the original are kept on purpose, with a comment in the code. T
 
 - `GetCellKind` with a position left of or above the map reads memory in front of the map. `PlFloorStairsHorizontal` passes such a cell index
   without cutting it to 16 bits. On the ARM the C++ reads the same address as the assembly, on a PC it will not.
+- `DrawEntities`, when the OAM is full: the original goes on with a pointer that is one byte too low and the sprite of the object before, makes a
+  shadow from that and can change `drawFlags` of the object. The C++ does the same on the ARM. A PC build should draw no shadow then (see
+  `drawSprite`).
+- `UpdateBgScreens` swaps entries of the map when `mapState.offsetX` is an odd number of entries; it seems to be always 0.
+- `InitObjFromEntry` with the list format (`PLACE_LIST`) passes the object as the number of the list, which cannot work. Formats 5 to 7 do not exist.
+- `wallMasksByDirection` has 32 entries, a direction from 0x20 on reads behind it. The memory there is not the same in both builds.
 - The boomerang reads behind `boomerangProbeOffsets` if its direction were above 31. Not seen to happen.
 
 ## The test
@@ -67,4 +75,5 @@ Some oddities of the original are kept on purpose, with a comment in the code. T
 `tools/portable_test.py` runs each routine of both builds in a small ARM interpreter (`tools/arm_cpu.py`) with the same random memory and
 arguments. The result, all bytes written and the calls to replaced routines have to agree. For `NAME:asm` the registers and flags that the assembly
 callers use have to agree too. It lists instructions of the original that no case
-reached. It does not test speed, interrupts or hardware.
+reached. A run with all cases takes about two minutes, `-n 0.3` half a minute. The last line says
+how many routines were compared; without it the run did not finish. It does not test speed, interrupts or hardware.

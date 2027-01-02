@@ -98,7 +98,7 @@ EnemyMain:
     bl _Z10DrawEntityP9OBJ_WORK_ ; 020846f8 bl _Z10DrawEntityP9OBJ_WORK_
     pop {r3, r4} ; 020846fc pop {r3, r4}
     bx r3 ; 020846fe bx r3
-; data_0212c540.unk_2 on an enemy: bit 0 clears health, bit 1 ends its lifetime (halfword 0x6c = 1, 0x6b = 0), bit 2
+; data_0212c540.unk_2 on an enemy: bit 0 clears health, bit 1 ends its lifetime (low byte of 0x6c = 1 if it is not 0, 0x6b = 0), bit 2
 ; counts it in encntSpawnCount; called by em00/em01/em03/em05 and others when nonzero.
     .global _Z20ApplyEnemyEventFlagsP9OBJ_WORK_
     .type _Z20ApplyEnemyEventFlagsP9OBJ_WORK_, @function

@@ -185,7 +185,7 @@ func_02083184:
     .byte 0x00 ; 02083187
 
     .thumb
-; One of the 4 draw lists (r1 list, r2 number): shell sort by sortPriority and y, then each entity to OAM with ground
+; One of the 4 draw lists (r0 number of OAM entries so far, also the result; r1 list, r9 its number): shell sort by sortPriority and y, then each entity to OAM with ground
 ; overlay and shadow; DrawEntities calls it four times. A second shadow pass goes through list 2 (shadowSlot,
 ; data_0212ee90).
     .global DrawEntityList
@@ -685,7 +685,7 @@ DrawEntitySprite:
     .word 0x00000fff ; 02083528
 
     .thumb
-; If z != 0 or drawFlags.shadowMode bit 0: one OAM entry, 4 shapes by spriteSettings.shadowType, at y +
+; If the low byte of the whole part of z is not 0, or drawFlags.shadowMode bit 0: one OAM entry, 4 shapes by spriteSettings.shadowType, at y +
 ; groundFxOffsetY.
     .global DrawEntityShadow
     .type DrawEntityShadow, @function
@@ -1346,7 +1346,7 @@ boomerang_wait:
     .word 0x000000c1 ; 02083b18
 
     .data
-; Source and destination of UpdateBgScreens, two pairs chosen by its flag
+; The two screen pages (destinations) of UpdateBgScreens, by drawBufferIndex
     .global bgScreenCopyTable
     .type bgScreenCopyTable, @object
 bgScreenCopyTable:

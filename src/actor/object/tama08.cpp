@@ -20,7 +20,7 @@ static const u8 tama08_hitboxHorizontal[] = {0, 0, 4, 0, 0, 0, 2, 4}; // Hit box
 
 // Tama08, 0x0207f84c. Runs the state table entry that GetObjNextFunction picks.
 void Tama08(Entity *e) {
-    tama08_actions[GetObjNextFunction()](e);
+    tama08_actions[GetObjNextFunction(e)](e);
 }
 
 // tama08_normal, 0x0207f874. Runs the action of the current state.

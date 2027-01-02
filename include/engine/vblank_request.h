@@ -10,5 +10,6 @@
 // frameReady is nonzero when a finished frame waits for VBlankIntr's transfers; VBlankIntr clears it afterwards.
 extern u8 drawBufferIndex; // 0x0212c4c8
 extern u8 frameReady; // 0x0212c4e0
+extern u8 oamTransferPending[]; // by drawBufferIndex: ResourceCtrl copies this OAM buffer to OAM (game/resource.cpp)
 
 #endif
