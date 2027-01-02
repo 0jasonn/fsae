@@ -75,6 +75,7 @@
     .extern UpdateProjectileLayer
     .extern PlCanCreateItemObj
     .extern PlEndItem
+    .extern PlFloorHole
     .extern PlEndItemAndReturn
     .extern PlCreateItemObjOnce
     .extern PlSetSlotAttackBits
@@ -734,7 +735,7 @@ PlSlopeDash_Move:
     .word plSlopeExitStepTable ; 02086c5c
     .word 0x00000200 ; 02086c60
     .word keysPressed ; 02086c64
-    .word 0x02089979 ; 02086c68
+    .word gba_L_02089978 ; 02086c68
     .word frameCounter ; 02086c6c
     .word plSlopeDashStepTable ; 02086c70
     .word 0x0000019c ; 02086c74
@@ -2877,7 +2878,7 @@ PlFloorColorPanel:
 .L_02087ba0:
     .word 0x176 ; 02087ba0
 .L_02087ba4:
-    .word 0x2089d31 ; 02087ba4
+    .word PlFloorHole ; 02087ba4
     .size PlFloorColorPanel, . - PlFloorColorPanel
 
     .thumb
@@ -3474,7 +3475,7 @@ PlFloorShallowWater:
     .word 0x00000066 ; 02087f84
     .word 0x0000ffbf ; 02087f88
     .word 0x000000f0 ; 02087f8c
-    .word 0x02089979 ; 02087f90
+    .word gba_L_02089978 ; 02087f90
     .word 0x00000180 ; 02087f94
 .L_02087f98:
     .word frameCounter ; 02087f98

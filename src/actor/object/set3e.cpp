@@ -65,8 +65,6 @@ typedef struct Vars_Set3eWait {
     /* 64 */ u16 rewId; // first argument of RewCell
 } Vars_Set3eWait;
 
-extern const u8 pot_moveCheckTable[];
-
 // Waits for its cell to become 0x400f to 0x4012 (a direction). If the way there is free it restores the cell and starts
 // to slide, else it marks the cell 0x400e again.
 void set3e_wait(Entity *e) {

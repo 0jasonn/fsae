@@ -96,8 +96,8 @@ static u32 testEnds(const Entity *e, int x, int y, int dx, int dy, CellTest test
     return (testPoint(e, x + dx, y + dy, test) ? WALL_PLUS : 0) | (testPoint(e, x - dx, y - dy, test) ? WALL_MINUS : 0);
 }
 
-static u32 testSide(const Entity *e, int x, int y, int dx, int dy) {
-    return (testPoint(e, x, y, isSolid) ? WALL_MIDDLE : 0) | testEnds(e, x, y, dx, dy, isSolid);
+static u32 testSide(const Entity *e, int x, int y, int dx, int dy, CellTest test) {
+    return (testPoint(e, x, y, test) ? WALL_MIDDLE : 0) | testEnds(e, x, y, dx, dy, test);
 }
 
 // Steps
@@ -200,7 +200,7 @@ void ProcessMovement4(Entity *e) {
 
 // Sets wallFlags for a move in this direction. Straight up and down leave out the sides, straight left and right leave out above and
 // below.
-static void updateWallFlags(Entity *e, u8 direction) {
+static void updateWallFlags(Entity *e, u8 direction, CellTest test) {
     const Hitbox *box = hitboxOf(e);
     int x = getMapX(e);
     int y = getMapY(e);
@@ -209,13 +209,13 @@ static void updateWallFlags(Entity *e, u8 direction) {
     if ((direction & 0xf) != 0) {
         BOOL left = (direction & 0x10) != 0;
 
-        walls = testSide(e, left ? x - box->sideHalfWidth : x + box->sideHalfWidth, y, 0, box->sideHalfHeight)
+        walls = testSide(e, left ? x - box->sideHalfWidth : x + box->sideHalfWidth, y, 0, box->sideHalfHeight, test)
                 << (left ? WALL_LEFT : WALL_RIGHT);
     }
     if ((direction & 0xf) != 8) {
         BOOL down = ((direction + 8) & 0x10) != 0;
 
-        walls |= testSide(e, x, down ? y + box->frontHalfHeight : y - box->frontHalfHeight, box->frontHalfWidth, 0)
+        walls |= testSide(e, x, down ? y + box->frontHalfHeight : y - box->frontHalfHeight, box->frontHalfWidth, 0, test)
                  << (down ? WALL_DOWN : WALL_UP);
     }
     e->wallFlags = walls;
@@ -224,14 +224,14 @@ static void updateWallFlags(Entity *e, u8 direction) {
 // Moves by the speed and direction of the object.
 void LinearMoveUpdate(Entity *e) {
     if (!(e->direction & DIRECTION_NONE)) {
-        updateWallFlags(e, e->direction);
+        updateWallFlags(e, e->direction, isSolid);
     }
     LinearMoveStep(e);
 }
 
 // Moves by this speed and direction (0 to 31). Used to pull and push objects.
 void LinearMoveDirection(Entity *e, s32 speed, u8 direction) {
-    updateWallFlags(e, direction);
+    updateWallFlags(e, direction, isSolid);
     moveStep(e, speed, direction, e->wallFlags);
 }
 
@@ -301,7 +301,20 @@ void KnockbackMove(Entity *e) {
     }
 }
 
-// The same for enemies in the air, only all solid cells stop them.
+// Sets wallFlags for a move of an enemy in the air, which only all solid cells stop. From gba_object.s.
+// The original has a mistake here: in a diagonal direction the walls to the left or right come out one bit too low, UpdateWallFlagsDir
+// has one more shift. Then a wall at the lower end of the side counts as one at the upper end, and the real upper end does not count.
+void UpdateWallFlagsFlying(Entity *e, u8 direction) {
+    if (direction & DIRECTION_NONE) {
+        return;
+    }
+    updateWallFlags(e, direction, isSolidForFlying);
+    if (direction & 7) {
+        e->wallFlags = (e->wallFlags & 0xff) | (e->wallFlags >> 1 & 0xff00);
+    }
+}
+
+// The same as KnockbackMove for enemies in the air.
 void KnockbackMoveFlying(Entity *e) {
     if (countKnockback(e)) {
         u8 direction = e->knockbackDirection;

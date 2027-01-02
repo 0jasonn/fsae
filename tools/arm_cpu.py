@@ -6,6 +6,7 @@ import struct
 
 MASK = 0xffffffff
 RETURN = 0xfffffff0  # return address that ends a call
+CALLER = 0xffffffe0  # return address of the caller, for assembly routines that return from there
 MAIN, MAIN_SIZE = 0x02000000, 0x400000
 DTCM, DTCM_SIZE = 0x02fe0000, 0x4000
 ITCM, ITCM_SIZE = 0x01ff8000, 0x8000
@@ -93,7 +94,8 @@ class Cpu:
 
     def call(self, address, *args, limit=200000, registers=None, strict=True):
         """Calls a function (bit 0 set: Thumb) and returns r0. The other registers hold junk. registers: more values by number,
-        for assembly routines. strict: r4 to r11 have to survive."""
+        for assembly routines. strict: r4 to r11 have to survive. Without strict the routine may also return from its caller, which has
+        pushed nothing but lr; self.left tells."""
         keep = [0xdead0000 + i for i in range(4, 12)]
         self.r = [0x0bad0000 + i for i in range(4)] + keep + [0x0bad000c, STACK, RETURN, 0]
         for i, arg in enumerate(args):
@@ -102,20 +104,22 @@ class Cpu:
             self.r[i] = value & MASK
         keep = self.r[4:12]
         self.steps = 0
+        self.write(STACK, 4, CALLER)
         self.jump(address)
-        while self.r[15] != RETURN:
+        while self.r[15] != RETURN and (strict or self.r[15] != CALLER):
             self.step()
             self.steps += 1
             if self.steps > limit:
                 raise Fault("does not return")
-        if self.r[13] != STACK or strict and self.r[4:12] != keep:
+        self.left = self.r[15] == CALLER
+        if self.r[13] != STACK + 4 * self.left or strict and self.r[4:12] != keep:
             raise Fault("r4 to r11 or the stack pointer are not restored")
         return self.r[0]
 
     def jump(self, address):
         """bx: bit 0 selects Thumb."""
-        if address == RETURN:
-            self.r[15] = RETURN
+        if address in (RETURN, CALLER):
+            self.r[15] = address
             return
         self.thumb = bool(address & 1)
         self.r[15] = address & ~1 if self.thumb else address & ~3

@@ -25,8 +25,6 @@ typedef struct Vars_Pot {
     /* 6e */ u16 objSize; // m4aMusicGetVolume() taken when the pot is lifted
 } Vars_Pot;
 
-extern const u8 pot_moveCheckTable[]; // table passed to CheckPointBlocked with the target position (pot_moveCheckTable)
-
 void pot_init(Entity *e);   // 0x0205e9dc
 void pot_move(Entity *e);   // 0x0205eb34
 void pot_ware(Entity *e);   // 0x0205ee7c

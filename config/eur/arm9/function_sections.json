@@ -429,7 +429,7 @@
     "_ZN5Knife7Message18i_InitRenderTargetEiPNS0_12RenderTargetEPKNS0_19TextRenderSceneInfoENS0_8LanguageE",
     "Knife_Message_i_IsExText",
     "_ZN5Knife7Message12RenderTargetD0Ev",
-    "__arraydtor$2241"
+    "__arraydtor$2252"
   ],
   "wireless_icon.o": [
     "_ZN5Knife4Comm12WirelessIconC1Ev",
@@ -503,7 +503,7 @@
     "Knife_Sound_System_releaseHandle",
     "Knife_Sound_System_findHandle",
     "Knife_Sound_System_getWaveHandle",
-    "__arraydtor$1918"
+    "__arraydtor$1929"
   ],
   "wavehandle.o": [
     "_ZN5Knife5Sound10WaveHandleC1Ev",

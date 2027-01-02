@@ -3590,7 +3590,7 @@ TestFacingDirection kind:function(thumb,size=0x12) addr:0x020857b4
 _Z10DrawEntityP9OBJ_WORK_ kind:function(thumb,size=0x3a8) addr:0x020857c8
 CheckPosOnScreen kind:label(thumb) addr:0x0208583c
 CheckOnScreen kind:label(thumb) addr:0x02085848
-_Z17CheckPointBlockedP9OBJ_WORK_PKhtt kind:label(thumb) addr:0x02085890
+_Z17CheckPointBlockedP9OBJ_WORK_PKttt kind:label(thumb) addr:0x02085890
 CheckEntityBlocked kind:label(thumb) addr:0x0208589c
 SnapToCellCenter kind:label(thumb) addr:0x02085914
 _Z22UpdateAnimationLoadGfxP9OBJ_WORK_h kind:label(thumb) addr:0x02085934
@@ -3959,7 +3959,7 @@ Knife_Sound_System_createHandle kind:function(arm,size=0x14) addr:0x0208c63c
 Knife_Sound_System_releaseHandle kind:function(arm,size=0x18) addr:0x0208c650
 Knife_Sound_System_findHandle kind:function(arm,size=0x18) addr:0x0208c668
 Knife_Sound_System_getWaveHandle kind:function(arm,size=0x10) addr:0x0208c680
-__arraydtor$1918 kind:function(arm,size=0x24) addr:0x0208c690 local
+__arraydtor$1929 kind:function(arm,size=0x24) addr:0x0208c690 local
 _ZN5Knife4File6EntityC1EPKc kind:function(arm,size=0x40) addr:0x0208c6b4
 _ZN5Knife4File6EntityD1Ev kind:function(arm,size=0x2c) addr:0x0208c6f4
 _ZN5Knife4File6EntityD0Ev kind:function(arm,size=0x3c) addr:0x0208c720
@@ -4642,7 +4642,7 @@ Knife_Message_GetRenderTarget kind:function(arm,size=0x20) addr:0x020a2efc
 _ZN5Knife7Message18i_InitRenderTargetEiPNS0_12RenderTargetEPKNS0_19TextRenderSceneInfoENS0_8LanguageE kind:function(arm,size=0x218) addr:0x020a2f1c
 Knife_Message_i_IsExText kind:function(arm,size=0x2c) addr:0x020a3134
 _ZN5Knife7Message12RenderTargetD0Ev kind:function(arm,size=0x28) addr:0x020a3160
-__arraydtor$2241 kind:function(arm,size=0x24) addr:0x020a3188 local
+__arraydtor$2252 kind:function(arm,size=0x24) addr:0x020a3188 local
 GetSubtaskPlayerStatus kind:function(arm,size=0x3c4) addr:0x020a31ac
 GetSubtaskRadarStatus kind:function(arm,size=0x208) addr:0x020a3570
 Knife_Message_setPendingPtr kind:function(arm,size=0x10) addr:0x020a3778
@@ -4923,7 +4923,7 @@ _Z28subTask_staffroll_setFlagOffv kind:function(arm,size=0x14) addr:0x020ae280
 _Z24subTask_staffroll_cutoutv kind:function(arm,size=0x24) addr:0x020ae294
 _Z30subTask_staffroll_start_finalev kind:function(arm,size=0x2c) addr:0x020ae2b8
 subTask_staffroll_isReady kind:function(arm,size=0x10) addr:0x020ae2e4
-__arraydtor$2377 kind:function(arm,size=0x24) addr:0x020ae2f4 local
+__arraydtor$2388 kind:function(arm,size=0x24) addr:0x020ae2f4 local
 Knife_Comm_GetPlayerNoByAID kind:function(arm,size=0x20) addr:0x020ae318
 Knife_Comm_GetAIDByPlayerNo kind:function(arm,size=0x20) addr:0x020ae338
 Knife_Comm_setPlayerBit kind:function(arm,size=0x58) addr:0x020ae358

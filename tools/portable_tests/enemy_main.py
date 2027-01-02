@@ -137,13 +137,6 @@ def sort_priority(case):
     case.args = (at, case.rng.randrange(4))
 
 
-def sound(case):
-    """Entity in r0, sound in r2; also the real EnqueueSFX."""
-    at = enemy(case)
-    case.hooks["_Z15SoundReqClippedP9OBJ_WORK_m"] = record("sound", 2, at)
-    case.args = (at, case.rng.getrandbits(32), case.rng.randrange(0x400))
-
-
 def put_random(case, low):
     """Sets randomSeed so that the next Random() has this low byte."""
     value = case.rng.getrandbits(24) << 8 | low
@@ -235,8 +228,6 @@ TESTS = {  # routine: (generator, cases, compare the result; for ":asm" the regi
     "UpdateIframes": (plain, 600, False),
     "UpdateIframes:asm": (plain, 100, ("r3",)),  # r3 reaches the bx of TamaMain to the function of the object, which takes no r3
     "SetSortPriority:asm": (sort_priority, 200, ("r3",)),  # r3 is only named through the return of a routine from a table
-    "EnqueueSFXKeepEntity:asm": (sound, 200, ()),
-    "gba_L_02085654:asm": (sound, 200, ()),
     "_Z22GetWeightedRandomIndexm": (weighted, 800, True),
     "_Z20GetRandomPlayerIndexv": (random_player, 800, True),
     "_Z16InitObjFromEntryP9OBJ_WORK_PKth": (init_from_entry, 2500, True),

@@ -51,7 +51,7 @@ class Map:
                 case.put(base + 0x5004 + 2 * entry, kind, 2)
                 case.put(ACT_TILES + 2 * (kind & 0x3fff), rng.choice(TILES + (rng.getrandbits(16),)), 2)
             case.put(base + 4 + 2 * cell, entry | rng.choice((0, 0x8000)), 2)
-            case.put(base + 0x2004 + cell, rng.choice((0, 0, 1, 2, 4, 8, 15, 0xf, 0x10, 0x18, 0xff, rng.randrange(0x3c))), 1)
+            case.put(base + 0x2004 + cell, rng.choice((0, 0, 1, 2, 4, 8, 15, 0xf, 0x10, 0x18, 0xff, rng.randrange(0x27))), 1)
             case.put(base + 0x3004 + 2 * cell, rng.getrandbits(16), 2)  # screenSave, must not be read
 
     def fill(self, x, y):

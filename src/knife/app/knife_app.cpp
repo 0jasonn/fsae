@@ -1,4 +1,5 @@
 #include "game/map.h"
+#include "engine/zelda_data.h"
 #include "engine/functions.h"
 #include "global.h"
 #include "types.h"
@@ -22,7 +23,6 @@
 using namespace Knife::Message;
 
 extern const char *knifeApp_fontFilePath;
-extern u8 *zeldaData; // first Zelda resource archive
 extern u8 *zeldaLangData; // second Zelda resource archive
 extern u8 *zelmapData; // map table
 

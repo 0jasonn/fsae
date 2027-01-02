@@ -107,7 +107,7 @@ void SoundReq(u32 a);
 void YureSet(int a, int b);
 void CheckLayerTransition(Entity *e); // changes e->layer on a layer transition tile (thumb, unmangled)
 int GetTileHazardType(Entity *e); // 0 none, 1 to 3 the kind of hazard under the hitbox center; updates the layer (thumb, unmangled)
-int CheckPosOnScreen(void); // takes the entity in r0, which one caller passes without declaring it
+int CheckPosOnScreen(Entity *e); // 1 in the view or near it
 void setupTreasureBox(void);
 void hidari_writecell(Entity *e);   // original writecell(OBJ_WORK_*)
 int cellcheck(Entity *e);           // original cellcheck(OBJ_WORK_*)
@@ -138,6 +138,12 @@ s32 NNS_G2dCharCanvasDrawChar(const void *canvas, void *font, s32 x, s32 y, s32 
 void func_0218a860(s32 arg);
 void LinearMoveWithWalls(Entity *e, s32 speed, u8 direction, u16 wallFlags);
 int CheckEntityOverlap(Entity *a, Entity *b, s32 w, s32 h); // thumb, overlap test of two entities
+// Cells and layer of an object, from C++ only in the portable build
+u16 GetCellKindAhead(Entity *e, u32 facing, u32 *cell); // moves cell by one to the side facing
+u32 GetEntityCell(Entity *e);
+void SnapToCellCenter(Entity *e);
+void gba_L_020861ac(Entity *e); // to the layer 0x4000
+BOOL CheckHitboxOverlapFacing(Entity *a, Entity *b, int reachX, int reachY); // a in the hitbox of b and looks at it, portable build only
 BOOL CheckEntityOverlapXY(Entity *a, Entity *b, s32 w, s32 h); // the same on any layer, portable build only
 void sword_plsync(Entity *e, Entity *other);
 void ClearNewStageUpdate(void);
@@ -156,7 +162,7 @@ void KnockbackMoveFlying(Entity *e);   // KnockbackMove for enemies in the air
 void ProcessMovement4(Entity *e);      // for swimming enemies, only cells 0x20 are free
 int LinearMoveStep(Entity *e);         // thumb, result in r1: bit 0 moved in x, bit 1 moved in y
 void LinearMoveSlide(Entity *e, s32 speed, u8 direction); // thumb, slides around the corner of a wall (players)
-void UpdateWallFlagsFlying(Entity *e, u8 direction);      // thumb, changes r4 to r7: from C++ only in the portable build
+void UpdateWallFlagsFlying(Entity *e, u8 direction);      // for enemies in the air, portable build only (thumb, changes r4 to r7)
 extern const u16 wallMasksByDirection[32]; // wallFlags that stop a move, by direction
 int GetObjNextFunction(Entity *e);     // 0 normal, 1 contact, 2 knockback, 3 dead, 4 confused
 void SetSortPriority(Entity *e, u32 priority); // thumb
@@ -455,7 +461,7 @@ int GravityUpdate(Entity *e, int gravity); // 2 in the air, 1 bounced, 0 at rest
 u8 CalculateDirectionToEntity(Entity *from, Entity *to);
 int PlCanBeMoved(Entity *e);
 void TurnDirectionToward(Entity *e, int direction); // one step of 32
-u8 CalculateAngle(s16 dx, s16 dy);
+u8 CalculateAngle(s16 dx, s16 dy); // 256 steps, 0 up (the assembly gives 0x100 for nearly straight up, a bit to the left)
 void PlMain(Entity *e);
 void PlCancelItems(Entity *e);
 void RegisterCarryEntity(Entity *e);
@@ -653,9 +659,10 @@ extern u16 playerKeys[4];
 extern u8 mdmaQueue[];
 void shuffledata(u16 *list, u16 count);  // C++ linkage (original_names.tsv)
 extern const u16 projectilePassCells[];
-extern u8 projectileMoveCheckTable[];
+extern const u16 projectileMoveCheckTable[]; // for CheckPointBlocked: arrow, beam, boomerang
+extern const u16 pot_moveCheckTable[];       // pot and set3e
 int GetActTileAtEntity(Entity *e);
-int CheckPointBlocked(Entity *e, const u8 *table, u16 x, u16 y);
+int CheckPointBlocked(Entity *e, const u16 *table, u16 x, u16 y); // table: solid 4 x 4 parts of the cells from 0x10 on
 extern u8 *cellAttrTable;     // pointer to a byte table indexed by a tile value
 extern u8 bgScreenPageDirty[];
 void MultiSioInit(void);                 // original MultiSioInit()

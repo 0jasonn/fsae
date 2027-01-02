@@ -2,6 +2,7 @@
 #define ACTOR_OBJECT_SET41_H
 
 #include "engine/functions.h"
+#include "engine/interact_list.h"
 #include "engine/player.h"
 
 // Actor fields of the Set41 family (file-local overlay).
@@ -11,7 +12,6 @@ typedef struct Vars_Set41 {
     /* 64 */ u16 counter;   // starts at the timer, +0x1f4 when the timer is in the list below
 } Vars_Set41;
 
-extern "C" void RegisterInteractEntity(Entity *e);
 #include "engine/em12_type_masks.h"
 
 #endif

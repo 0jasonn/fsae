@@ -1,6 +1,7 @@
 #include "engine/functions.h"
 #include "engine/player.h"
 #include "global.h"
+#include "engine/interact_list.h"
 #include "engine/misc.h"
 #include "engine/palette_buff.h"
 #include "game/keyread.h"
@@ -31,7 +32,6 @@ extern u16 scrollArgs[];
 extern u8 objAffineSetAlt[];
 extern Entity *data_0212c534;
 extern u16 playerKeysPrev[];
-extern u8 plScratchBuffer[];
 extern u32 plReviveCostTable[]; // rupees for a revive; non-const on purpose: the ROM keeps each table load right before its store
 // (x, height) offsets of the carried player by frame of the lift
 static const s8 liftOffsets[] = {

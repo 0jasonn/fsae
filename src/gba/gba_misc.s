@@ -742,7 +742,7 @@ PlSetWalkMotion:
 .L_0208a4e4:
     .word 0x194 ; 0208a4e4
 .L_0208a4e8:
-    .word 0x02085935 ; 0208a4e8
+    .word _Z22UpdateAnimationLoadGfxP9OBJ_WORK_h ; 0208a4e8
     .size PlSetWalkMotion, . - PlSetWalkMotion
 
     .thumb

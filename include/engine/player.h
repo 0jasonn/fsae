@@ -6,7 +6,7 @@
 // Per-player state, one per connected Link
 typedef struct PL_WORK_ { // original name PL_WORK_
     /* 00 */ u8 prevMotion; // low byte of the last motionId; the animation restarts when it changes
-    /* 01 */ u8 unk_01;
+    /* 01 */ u8 unk_01; // 0x80 | animationState while the player grips something
     /* 02 */ u8 jumpStatus; // 0 on the ground, 0x41 falling, 0x81 jumping off, bit 0x20 jump attack (kabutowari)
     /* 03 */ u8 shieldStatus; // nonzero while the shield is up, bit 7 in its first frame (shieldMove)
     /* 04 */ u8 attackStatus; // item use: one bit per item slot, the same bit << 4 in the first frame (PlSetSlotAttackBits, PlUpdateItems)
@@ -48,7 +48,7 @@ typedef struct PL_WORK_ { // original name PL_WORK_
     /* 2c */ Entity *weapon;
     /* 30 */ u8 interactDelay; // the same, counted down by AfterPlayer (0x2d after an item was taken and on a bind)
     /* 31 */ u8 unk_31;
-    /* 32 */ u8 unk_32;
+    /* 32 */ u8 unk_32; // set by throw: the player was thrown onto the color panel of another player, floorTimer then starts at 10
     /* 33 */ u8 unk_33;
     /* 34 */ u8 speedFlags; // cleared every frame; bit 0 halves the speed, bit 1 doubles it
     /* 35 */ u8 pushDirection; // animationState when the push started; 0xff (bit 7) = not pushing
@@ -71,7 +71,8 @@ typedef struct PL_WORK_ { // original name PL_WORK_
     /* 3f */ s8 yOffset;
     /* 40 */ u32 cellHistory[16]; // last 16 cells the player stood on, layer in bits 30-31; -1 = empty. Used to put the player
                                   // back after a fall
-    /* 80 */ u8 unk_80[0xa];
+    /* 80 */ u8 unk_80[9];
+    /* 89 */ u8 diveTimer; // frames until a diving player comes up
     /* 8a */ u8 unk_8a; // countdown timer (AfterPlayer decrements it)
     /* 8b */ struct {
         u8 pairRole : 2; // set to 1 / 3 for the two players of the single-player pair (and swapped with it); pot_puton tests 0

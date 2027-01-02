@@ -79,6 +79,8 @@ def build(build_dir, out, extra=None):
     # The assembly that is left, with the names that the bridges ask for
     renamed = {m for n in bridges for m in re.findall(r"\b(\w+)_asm\b", re.sub(r"(?m);.*$", "", sources[n].read_text()))}
     jobs = []
+    for old in objects_dir.glob("gba_*.*"):  # of earlier builds; the tests see from the .s files which units are still assembly
+        old.unlink()
     for unit in units:
         if not files[unit]:
             text = (ASSEMBLY / f"{unit}.s").read_text()

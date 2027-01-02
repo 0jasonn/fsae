@@ -7,6 +7,7 @@
 #include "engine/palette_buff.h"
 #include "game/keyread.h"
 #include "engine/blend_request.h"
+#include "engine/interact_list.h"
 #include "engine/player.h"
 #include "game/pause_req.h"
 #include "knife/comm/comerror_work.h"
@@ -65,7 +66,6 @@ extern u16 scrollArgs[];
 extern u8 objAffineSetAlt[];
 extern Entity *data_0212c534;
 extern u16 playerKeysPrev[];
-extern u8 plScratchBuffer[];
 
 // Once the fade is over, clears the screen and objects and goes back to the stage select.
 void pause_return(void) {
@@ -150,7 +150,6 @@ extern u16 scrollArgs[];
 extern u8 objAffineSetAlt[];
 extern Entity *data_0212c534;
 extern u16 playerKeysPrev[];
-extern u8 plScratchBuffer[];
 
 // Once the fade is over, clears the screen and objects and restarts the stage with continueFlag set, so the saved
 // record is restored.

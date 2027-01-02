@@ -47,7 +47,7 @@ void set5c_init(Entity *e) {
 void set5c_block_set(Entity *e) {
     Vars_Set5c *v = VARS(Vars_Set5c, e);
 
-    if (CheckPosOnScreen()) {
+    if (CheckPosOnScreen(e)) {
         KemuriSet(e);
     }
     RewCellOne(0x136, (u16)v->cell, e->layer);
@@ -78,7 +78,7 @@ void set5c_vanish(Entity *e) {
     if (value != (value & mask)) {
         return;
     }
-    if (((int (*)(Entity *))CheckPosOnScreen)(e) != 0) {
+    if (CheckPosOnScreen(e) != 0) {
         KemuriSet(e);
     }
     RewCellBack((u16)VARS(Vars_Set5c, e)->cell, e->layer);

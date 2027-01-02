@@ -19,7 +19,9 @@ builds the original ROM from the assembly.
 | `gba_cell` | 42 | C++, all cases of the test agree: map lookups, flight of the boomerang, hit tests, check slots, yuka |
 | `gba_screen` | 15 | C++, all cases of the test agree: background copy, sorting and drawing of the sprites, throw of the boomerang |
 | `gba_enemy` | 61 | C++, all cases of the test agree: enemy main function, movement, knockback, hazards, line of sight, placement |
-| `gba_object`, `gba_core`, `gba_actor`, `gba_misc` | about 340 | assembly |
+| `gba_object` | 56 | C++, all cases of the test agree: overlap tests, animation, gravity, sounds, pushing, main function and normal action of the players |
+| `gba_actor` | 67 | C++, all cases of the test agree: items, lifting, floor, knockback, animations and boots of the players |
+| `gba_core`, `gba_misc` | about 220 | assembly |
 
 The portable ROM has not been run in an emulator or on a console yet.
 
@@ -28,17 +30,23 @@ The portable ROM has not been run in an emulator or on a console yet.
 `tools/portable.py build` compiles the C++ (as Thumb code, to keep it small), assembles what is left and links everything with the linker
 script of the normal build. Nothing else in the ROM moves:
 
-- The C++ of a file takes the space of its assembly. Neighbouring files that are C++ share their space (the four finished ones
-  have 9,776 bytes together, 1,300 of them free). The same holds for the tables. The link fails when the code does not fit ("move current location backward").
+- The C++ of a file takes the space of its assembly. Neighbouring files that are C++ share their space (the first five). `gba_actor` stands
+  alone between two assembly files and has only 4 bytes left, so its bridge lies with the first five. The same holds for the tables. The link fails when the code does not fit ("move current location backward").
 - A C++ file may have code and tables (`.rodata`, `.data`), but no variables of its own (`.bss`).
 - A name that the assembly still needs and no C++ defines gets a trap instead. The build lists those and makes no ROM until the list is empty.
 
-`src/gba/portable/gba_bridge.s` is for the time in between, because some assembly routines pass values in registers that C does not use for
+The files `src/gba/portable/gba_bridge*.s` are for the time in between, because some assembly routines pass values in registers that C does not use for
 that. When the bridge defines `NAME_asm`, all the assembly that is left calls `NAME_asm` instead of `NAME`. So `NAME` is the C++ function (or
 the C entry of an assembly routine) and `NAME_asm` is what the assembly sees. An entry goes away when both sides are C++.
 
+Some routines of the players do not return to their caller but to the caller of that one: they have started a new action, which has already
+run, so the old one must not go on. In C++ they return `TRUE` and the caller returns at once (`PlCheckNewState`, `PlRunFloorHandler`,
+`PlCheckLedgeJump`, `PlUpdateBootsDash`). The bridge turns this into the jump that the assembly expects, and `callPlayerRoutine` and
+`callFloorHandler` do the opposite for C++ that calls assembly. All of this goes away with the last assembly file.
+
 Calls and pointers in the assembly have to be written with names. One that is written as a number (`.word`, `.byte`) still goes to the old
-address when the code behind it moves. The test looks for those ("FAIL stale").
+address when the code behind it moves. The test looks for those ("FAIL stale"). A routine
+that starts with `.short` or `.word` lines is data for the linker, so its address comes out without the Thumb bit: write its first instruction out.
 
 ## Converting a file
 
@@ -68,12 +76,20 @@ Some oddities of the original are kept on purpose, with a comment in the code. T
 - `UpdateBgScreens` swaps entries of the map when `mapState.offsetX` is an odd number of entries; it seems to be always 0.
 - `InitObjFromEntry` with the list format (`PLACE_LIST`) passes the object as the number of the list, which cannot work. Formats 5 to 7 do not exist.
 - `wallMasksByDirection` has 32 entries, a direction from 0x20 on reads behind it. The memory there is not the same in both builds.
+- `PlNormal`, when the player makes a stroke in the water: the original looks for the flags of the player at the address of the sound queue.
+  Some strokes do not move the player in their first frame because of that. A PC build should use the player (see `walk`).
+- `PlNormal`, when the time under water is over: the original tests the button A in a register that holds the speed (see `swim`).
+- `UpdateWallFlagsFlying` sets the bits of the side walls one too low on diagonals.
 - The boomerang reads behind `boomerangProbeOffsets` if its direction were above 31. Not seen to happen.
+
+One thing is different on purpose: `CalculateAngle` of a vector nearly straight up and a bit to the left gives 0, the original 0x100. The
+callers then read behind the end of the sine table there.
 
 ## The test
 
 `tools/portable_test.py` runs each routine of both builds in a small ARM interpreter (`tools/arm_cpu.py`) with the same random memory and
 arguments. The result, all bytes written and the calls to replaced routines have to agree. For `NAME:asm` the registers and flags that the assembly
-callers use have to agree too. It lists instructions of the original that no case
-reached. A run with all cases takes about two minutes, `-n 0.3` half a minute. The last line says
-how many routines were compared; without it the run did not finish. It does not test speed, interrupts or hardware.
+callers use have to agree too, and whether the routine returned to its caller or to the caller of that one. It lists instructions of the original that no case
+reached. The tables of the finished files have to have the same contents
+("FAIL table"). A run with all cases takes about three minutes on four processors, `-n 0.3` one minute. The last line says
+how many routines and tables were compared; without it the run did not finish. It does not test speed, interrupts or hardware.

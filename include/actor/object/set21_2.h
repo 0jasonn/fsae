@@ -2,10 +2,10 @@
 #define ACTOR_OBJECT_SET21_2_H
 
 #include "engine/functions.h"
+#include "engine/interact_list.h"
 #include "actor/object/set1f.h" // Cockpit_GetTableByte
 
 // Functions and tables the set21 init uses.
-extern "C" void RegisterInteractEntity(Entity *e); // for the A button check of the players
 // Actor fields of the Set21 item-carrier (file-local overlay).
 typedef struct Vars_Set21 {
     /* 00 */ u8 unk_00[0x7c];

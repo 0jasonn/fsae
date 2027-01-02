@@ -2,7 +2,6 @@
 ; callers or its routine are C++.
 
     .text
-    .extern gba_L_02085a98
     .extern _Z27GetCellKindRelativeToEntityP9OBJ_WORK_ii
     .extern _Z26GetActTileRelativeToEntityP9OBJ_WORK_ss
     .extern _Z32GetCollisionDataRelativeToEntityP9OBJ_WORK_ii
@@ -10,7 +9,6 @@
     .extern RemoveCheckSlot
     .extern LinearMoveStep
     .extern SetSortPriority
-    .extern UpdateWallFlagsFlying_asm
     .extern _Z10EnqueueSFXi
     .extern _Z15SoundReqClippedP9OBJ_WORK_m
 
@@ -64,20 +62,6 @@ GetCollisionDataR1:
     b returnInR1
     .size GetCollisionDataR1, . - GetCollisionDataR1
 
-; BOOL CheckEntityOverlapXY(Entity *a, Entity *b, s32 w, s32 h): the routine answers with the zero flag.
-    .global CheckEntityOverlapXY
-    .type CheckEntityOverlapXY, @function
-CheckEntityOverlapXY:
-    push {r4, lr}
-    bl gba_L_02085a98
-    beq noOverlap
-    mov r0, #1
-    pop {r4, pc}
-noOverlap:
-    mov r0, #0
-    pop {r4, pc}
-    .size CheckEntityOverlapXY, . - CheckEntityOverlapXY
-
 ; Keeps the entity in r0, which a caller in gba_core.s (0x02088198) passes on to PutObjWork.
     .global RemoveCheckSlot_asm
     .type RemoveCheckSlot_asm, @function
@@ -125,12 +109,3 @@ LinearMoveStep_asm:
     add r1, r0, #0
     pop {pc}
     .size LinearMoveStep_asm, . - LinearMoveStep_asm
-
-; void UpdateWallFlagsFlying(Entity *e, u8 direction): the routine changes r4 to r7.
-    .global UpdateWallFlagsFlying
-    .type UpdateWallFlagsFlying, @function
-UpdateWallFlagsFlying:
-    push {r4, r5, r6, r7, lr}
-    bl UpdateWallFlagsFlying_asm
-    pop {r4, r5, r6, r7, pc}
-    .size UpdateWallFlagsFlying, . - UpdateWallFlagsFlying

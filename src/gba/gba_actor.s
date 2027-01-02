@@ -369,8 +369,11 @@ PlEnsureSwordObj:
 .L_0208930e:
     b .L_02089364 ; 0208930e b .L_02089364
     .size PlEnsureSwordObj, . - PlEnsureSwordObj
+    .thumb
+    .type gba_L_02089310, @function
 gba_L_02089310:
-    .word 0xe009b500 ; 02089310
+    push {lr} ; 02089310 push {lr}
+    .short 0xe009 ; 02089312 b #0x2089328
 
     .thumb
 ; Turns the existing weapon object into the slot's item (objId = slot[1], kind 8), else creates it when
@@ -731,6 +734,7 @@ gba_L_02089540:
     bl TestHitboxOverlapFacing ; 02089556 bl TestHitboxOverlapFacing
     pop {r0, r1, r2, r4, pc} ; 0208955a pop {r0, r1, r2, r4, pc}
 .L_0208955c:
+; Takes the first object in front of the player r1 out of the list of RegisterCarryEntity; r1: that object or 0.
     .global gba_L_0208955c
     .type gba_L_0208955c, @function
 gba_L_0208955c:
@@ -1368,8 +1372,10 @@ func_02089974:
     push {lr} ; 02089974 push {lr}
     pop {pc} ; 02089976 pop {pc}
     .size func_02089974, . - func_02089974
+    .thumb
+    .type gba_L_02089978, @function
 gba_L_02089978:
-    .short 0x405b ; 02089978 eors r3, r3
+    eor r3, r3 ; 02089978 eors r3, r3
     .short 0x730b ; 0208997a strb r3, [r1, #0xc]
     .short 0x7502 ; 0208997c strb r2, [r0, #0x14]
     .short 0x7543 ; 0208997e strb r3, [r0, #0x15]
@@ -1510,7 +1516,7 @@ PlResetToNormalCore:
     strb r2, [r1, #0xc] ; 02089a10 strb r2, [r1, #0xc]
     bl PlSetStandMotion ; 02089a12 bl PlSetStandMotion
     pop {pc} ; 02089a16 pop {pc}
-; Counts knockbackDuration (entity 0x42) toward 0, cancels items with motion 0x14, moves at speed 0x280 along
+; Counts knockbackDuration (entity 0x42, signed: a negative one counts up) toward 0, cancels items with motion 0x14, moves at speed 0x280 along
 ; knockbackDirection (LinearMoveSlide).
     .global PlUpdateKnockback
     .type PlUpdateKnockback, @function
@@ -1960,6 +1966,10 @@ PlCheckLedgeJump:
 .L_02089d2c:
     pop {pc} ; 02089d2c pop {pc}
     lsl r0, r0, #0 ; 02089d2e movs r0, r0
+; Handler of a hole: pulls the player in and starts the fall. PlFloorColorPanel jumps here for the panel of another player.
+    .global PlFloorHole
+    .type PlFloorHole, @function
+PlFloorHole:
     ldrh r2, [r1, #0x36] ; 02089d30 ldrh r2, [r1, #0x36]
     ldr r3, [pc, #0xe4] ; 02089d32 ldr r3, [pc, #0xe4]
     orr r2, r3 ; 02089d34 orrs r2, r2, r3
@@ -2068,7 +2078,7 @@ PlCheckLedgeJump:
     .word 0x00000200 ; 02089e18
     .word 0x0000fff0 ; 02089e1c
     .word 0x00012800 ; 02089e20
-    .word 0x02089979 ; 02089e24
+    .word gba_L_02089978 ; 02089e24
 
     .thumb
 ; C entry of HitCellAtEntity: returns 1 if a cell was hit; beam.
@@ -2378,7 +2388,7 @@ PlUpdateBootsDash:
 .L_0208a04c:
     .word plSlopeTiles ; 0208a04c
 .L_0208a050:
-    .word 0x2089979 ; 0208a050
+    .word gba_L_02089978 ; 0208a050
     .size PlUpdateBootsDash, . - PlUpdateBootsDash
 
     .data
@@ -2421,7 +2431,7 @@ plItemMotionTable:
     .short 0x0000
     .byte 0x00, 0x00
     .size plItemMotionTable, . - plItemMotionTable
-; Hitbox half sizes in front of the player, by facing (RegisterCarryEntity)
+; Hitbox half sizes in front of the player, by facing (gba_L_02089540, gba_L_0208955c)
     .global plCarryReach
     .type plCarryReach, @object
 plCarryReach:

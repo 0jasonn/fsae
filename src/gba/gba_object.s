@@ -548,9 +548,9 @@ gba_L_02085858:
     lsl r0, r0, #0 ; 0208588e movs r0, r0
 ; Collision bit at (x, y) of e's layer: quadrant bits below 0x10, special cells by a 16-bit 4x4 mask table; arrow,
 ; beam, pot, set3e.
-    .global _Z17CheckPointBlockedP9OBJ_WORK_PKhtt
-    .type _Z17CheckPointBlockedP9OBJ_WORK_PKhtt, @function
-_Z17CheckPointBlockedP9OBJ_WORK_PKhtt:
+    .global _Z17CheckPointBlockedP9OBJ_WORK_PKttt
+    .type _Z17CheckPointBlockedP9OBJ_WORK_PKttt, @function
+_Z17CheckPointBlockedP9OBJ_WORK_PKttt:
     push {lr} ; 02085890 push {lr}
     bl .L_020858a4 ; 02085892 bl #0x20858a4
     add r0, r2, #0x0 ; 02085896 adds r0, r2, #0x0
@@ -906,7 +906,8 @@ TestEntityOverlap:
     pop {r5, r6} ; 02085ad6 pop {r5, r6}
     push {lr} ; 02085ad8 push {lr}
     pop {pc} ; 02085ada pop {pc}
-; Returns r1 = animationState and r2 = byte offset of the map cell under e (r0 kept); setup for GetCellKindAhead.
+; Goes on into GetCellKindAhead with the facing of e and the cell under it: returns r2 = byte offset of the map cell in front of e and
+; r1 = its kind (r0 kept).
     .global GetEntityCellAndFacing
     .type GetEntityCellAndFacing, @function
 GetEntityCellAndFacing:

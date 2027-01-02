@@ -11,6 +11,7 @@ class Image(Cpu):
 
     def __init__(self, folder):
         super().__init__(folder / "build")
+        self.portable = False  # the build with the C++
         data = (folder / "arm9.o").read_bytes()
         headers, = struct.unpack_from("<I", data, 32)
         count = struct.unpack_from("<H", data, 48)[0]
