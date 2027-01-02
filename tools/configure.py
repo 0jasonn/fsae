@@ -326,7 +326,7 @@ def main():
 
         n.rule(
             name="portable",
-            command=f'{PYTHON} tools/portable.py $step "$build_dir" "$portable_dir" $delinks'
+            command=f'{PYTHON} tools/portable.py $step "$build_dir" "$portable_dir"'
         )
         n.newline()
 
@@ -407,7 +407,7 @@ def main():
             add_disassemble_builds(n, project)
             add_mwcc_builds(n, project, mwcc_implicit)
             add_mwld_and_rom_builds(n, project)
-            add_portable_builds(n, project, mwcc_implicit)
+            add_portable_builds(n, project)
             add_check_builds(n, project)
             add_objdiff_builds(n, project)
             add_apply_build(n, project)
@@ -568,43 +568,22 @@ def add_mwld_and_rom_builds(n: ninja_syntax.Writer, project: Project):
     n.newline()
 
 
-def add_portable_builds(n: ninja_syntax.Writer, project: Project, mwcc_implicit: list[str]):
+def add_portable_builds(n: ninja_syntax.Writer, project: Project):
     """`ninja portable`: the same ROM with assembly files replaced by their C++ version (src/gba/portable). Not a default target."""
-    sources = sorted((src_path / "gba" / "portable").glob("*.*"))
-    lcf_file = project.arm9_lcf_file()
-    if not sources or not lcf_file:
+    sources = sorted((src_path / "gba").rglob("*.*"))
+    if not (src_path / "gba" / "portable").is_dir() or not project.arm9_lcf_file():
         return
     n.comment("Portable build")
     portable = project.game_build / "portable"
-    objects: list[str] = []
-    for source in sources:
-        out = portable / "src" / (source.stem + ".o")
-        objects.append(str(out))
-        if is_asm(source):
-            n.build(inputs=str(source), implicit=[AS], rule="mwasm", outputs=str(out))
-        else:
-            # Thumb, like the assembly it replaces, so that it fits into the same space
-            n.build(inputs=str(source), implicit=mwcc_implicit, rule="mwcc", outputs=str(out), variables={
-                "game_version": project.game_version.upper(),
-                "cc_flags": "-lang=c++ -thumb",
-                "basedir": str(out.parent),
-                "basefile": str(out.with_suffix("")),
-            })
-        n.newline()
-    delinks = next(f for f in project.delinks_files if Path(f).parent.name == "arm9")
-    links = [str(portable / "arm9.lcf"), str(portable / "objects.txt")]
-    n.build(inputs=[lcf_file, project.arm9_objects_file(), delinks], implicit=["tools/portable.py", *map(str, sources)],
-            rule="portable", outputs=links,
-            variables={"step": "link", "build_dir": str(project.game_build), "portable_dir": str(portable), "delinks": delinks})
-    n.newline()
+    variables = {"build_dir": str(project.game_build), "portable_dir": str(portable)}
     # The object files of everything else are shared with the normal build, which has to be linked first
     elf = str(portable / "arm9.o")
-    n.build(inputs=[*objects, *links], implicit=[str(project.arm9_o()), LD, "tools/link_arm9.py"], rule="mwld", outputs=elf,
-            variables={"extra_ld_flags": ARM9_LD_FLAGS, "lcf_file": links[0], "objects_file": links[1]})
+    n.build(inputs=str(project.arm9_o()), rule="portable", outputs=elf, variables={"step": "build", **variables},
+            implicit=["tools/portable.py", "tools/link_arm9.py", *map(str, sources), *map(str, sorted(Path("include").rglob("*.h")))])
     n.newline()
     rom_config = str(portable / "build" / "rom_config.yaml")
     n.build(inputs=[elf, str(project.build_rom_config())], implicit="tools/portable.py", rule="portable", outputs=rom_config,
-            variables={"step": "rom", "build_dir": str(project.game_build), "portable_dir": str(portable)})
+            variables={"step": "rom", **variables})
     rom = f"{GAME}_{project.game_version}_portable.nds"
     n.build(inputs=rom_config, implicit=DSD, rule="rom_build", outputs=rom)
     n.build(inputs=rom, rule="phony", outputs="portable")

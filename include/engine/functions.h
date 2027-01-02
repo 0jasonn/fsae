@@ -138,6 +138,7 @@ s32 NNS_G2dCharCanvasDrawChar(const void *canvas, void *font, s32 x, s32 y, s32 
 void func_0218a860(s32 arg);
 void LinearMoveWithWalls(Entity *e, s32 speed, u8 direction, u16 wallFlags);
 int CheckEntityOverlap(Entity *a, Entity *b, s32 w, s32 h); // thumb, overlap test of two entities
+BOOL CheckEntityOverlapXY(Entity *a, Entity *b, s32 w, s32 h); // the same on any layer, portable build only
 void sword_plsync(Entity *e, Entity *other);
 void ClearNewStageUpdate(void);
 void CheckPlayersOnFloor(Entity *e); // player bits into e + 0x60
@@ -401,7 +402,7 @@ void SetCellKind(u32 kind, u16 cell, u32 layer);
 int GetCellKindRelativeToEntity(Entity *e, int dx, int dy);
 u16 GetCellKindAtEntity(Entity *e);
 int GetCellKindAtWorldCoords(int x, int y, u16 layer);
-u16 GetCellKind(u16 cell, u16 key);
+u16 GetCellKind(u16 cell, u16 layer);
 int GetCollisionData(u16 cell, u16 layer); // byte of the collision map, 0 is free (thumb)
 void QueueDma(u32 dest, void *src, u16 size);
 BOOL ReadBit(const u8 *bits, int index);

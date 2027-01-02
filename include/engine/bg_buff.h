@@ -22,6 +22,16 @@ typedef struct BG_BUFF_ {
 extern BG_BUFF_ bgBuffLayer1; // 0x02158fa0
 extern BG_BUFF_ bgBuffLayer2; // 0x02163fa4
 
-extern "C" void Change_Buffer(void);
+// The maps of each layer (Entity.layer >> 14), gba/gba_cell.s
+typedef struct LayerCellMap {
+    const u16 *screen;
+    const u16 *cellMap;
+} LayerCellMap;
+
+extern "C" {
+extern const LayerCellMap layerCellMaps[4];
+extern const u8 *const layerCollisionMaps[4];
+void Change_Buffer(void);
+}
 
 #endif

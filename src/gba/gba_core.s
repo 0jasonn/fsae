@@ -4,6 +4,12 @@
 ; mwasmarm encodes differently from the ROM are kept as .short/.word with the instruction in the comment.
 
     .text
+    .extern gba_L_0208a210
+    .extern gba_L_020897ac
+    .extern gba_L_0208975c
+    .extern gba_L_020895b4
+    .extern gba_L_0208955c
+    .extern gba_L_02089540
     .extern data_0212caf0
     .extern data_0212cb60
     .extern data_0212cbd0
@@ -16,266 +22,62 @@
     .extern gba_L_020897c0
     .extern gba_L_02089978
     .extern AddHeart
-    .extern AddKakeraFull
     .extern AddRupee
-    .extern BeforePlayer
-    .extern CheckInit
     .extern ClearNut
     .extern EffectSet
-    .extern EnemyInit
     .extern FormationBreak
-    .extern FrontCheck
-    .extern FrontCheckAF
-    .extern GetBgBuffAdrs
-    .extern GetCellsInRandomSet
     .extern GetObjWork
     .extern GetSetWork
     .extern IroyukaEffectSet
     .extern JoyCdirSet
-    .extern KemuriSet
     .extern MoveDir
-    .extern ObjGetDir2
     .extern ObjJumpPrioCheck
-    .extern ObjPosCopy
-    .extern PlCheckMochiage
-    .extern PlSoundReq
-    .extern PlStartPosSet
     .extern PutObjWork
     .extern RegistObjWork
     .extern RewCell
-    .extern RewCellBack
-    .extern SearchWork
-    .extern SearchWorkNext
-    .extern Set_TrySpawnChild
     .extern SoundReq
-    .extern YureSet
     .extern _Z10EnqueueSFXi
     .extern _Z10KobitoDemoP9OBJ_WORK_
     .extern _Z10SetItemAddP9OBJ_WORK_S0_
     .extern _Z11GetCellKindtt
-    .extern _Z11ObjPosCopy2P9OBJ_WORK_S0_
     .extern _Z12CheckKenBeamP9OBJ_WORK_
     .extern _Z13UpdateGravityP9OBJ_WORK_i
-    .extern _Z24GetCellKindAtWorldCoordsiit
     .extern _Z26GetActTileRelativeToEntityP9OBJ_WORK_ss
     .extern _Z32GetCollisionDataRelativeToEntityP9OBJ_WORK_ii
     .extern _Z21GetActTileForCellKindi
-    .extern _Z16CheckEntityTouchP9OBJ_WORK_S0_
-    .extern _Z12AddCheckSlotP9OBJ_WORK_
-    .extern _Z8QueueDmamPvt
-    .extern _Z20ApplyEnemyEventFlagsP9OBJ_WORK_
-    .extern _Z16ProcessMovement2P9OBJ_WORK_
-    .extern _Z23ProcessMovement1ReflectP9OBJ_WORK_
-    .extern _Z16EnemyCheckHazardP9OBJ_WORK_
-    .extern _Z15GetNextFunctionP9OBJ_WORK_
-    .extern _Z19LinearMoveDirectionP9OBJ_WORK_lh
-    .extern _Z22GetWeightedRandomIndexm
-    .extern _Z10DrawEntityP9OBJ_WORK_
     .extern _Z22UpdateAnimationLoadGfxP9OBJ_WORK_h
-    .extern _Z25UpdateAnimationFourFramesP9OBJ_WORK_
     .extern _Z20InitAnimationLoadGfxP9OBJ_WORK_hh
-    .extern _Z16ReflectDirectionP9OBJ_WORK_t
-    .extern _Z16HandleTileHazardP9OBJ_WORK_
     .extern _Z14FreeAffineSlotP9OBJ_WORK_
-    .extern _Z13PushOutEntityP9OBJ_WORK_S0_
-    .extern _Z15SoundReqClippedP9OBJ_WORK_m
-    .extern _Z13GravityUpdateP9OBJ_WORK_i
-    .extern _Z12PlCanBeMovedP9OBJ_WORK_
-    .extern _Z12CopyPositionP9OBJ_WORK_S0_
     .extern _Z21ResolveCollisionLayerP9OBJ_WORK_
     .extern _Z29UpdateSpriteForCollisionLayerP9OBJ_WORK_
     .extern _Z14PlTelopRequesttt
-    .extern _Z17PlWeaponFireCheckP9OBJ_WORK_
-    .extern _Z18GetFacingDirectionP9OBJ_WORK_S0_
     .extern _Z19CheckCubeKaitengiriP9OBJ_WORK_
-    .extern _Z20CalculateDirectionTossss
     .extern _Z23Entity_InitAffineDoubleP9OBJ_WORK_
-    .extern _Z24InitAnimationForceUpdateP9OBJ_WORK_h
-    .extern _Z26UpdateAnimationSingleFrameP9OBJ_WORK_
     .extern _Z6Randomv
-    .extern _Z7fix_divll
-    .extern _Z7fix_mulss
-    .extern enemyMainTable
-    .extern absPosObjIds
-    .extern absPosEnemyIds
     .extern plHitbox
-    .extern tangentTable
-    .extern sinTable256
-    .extern tamaMainTable
-    .extern data_021166a4
-    .extern bgScreenCopyTable
-    .extern oamLongSides
-    .extern oamShortSides
-    .extern grassFxTable
-    .extern rippleFxTable
-    .extern drawListTable
-    .extern data_02118098
-    .extern projectilePassCells
-    .extern boomerangProbeOffsets
-    .extern boomerangHitSfx
-    .extern boomerangStepTable
-    .extern boomerangStartOffsets
-    .extern layerCellMaps
     .extern layerCollisionMaps
-    .extern data_02118154
-    .extern enemyHazardFuncs
-    .extern data_021181a4
-    .extern data_021181a8
-    .extern confusedShakeX
-    .extern initObjEntryFuncs
     .extern wallMasksByDirection
-    .extern signSteps
-    .extern animTables
-    .extern gfxSetTable
-    .extern gfxSetRowOffsets
-    .extern gfxFrameTables
-    .extern entityDrawListTable
-    .extern projectileMoveCheckTable
-    .extern data_021185d4
-    .extern hazardTileTypes
-    .extern playerEntityPtrs
-    .extern tileHazardFuncs
-    .extern directionToTable
-    .extern plActionTable
-    .extern data_021186a4
-    .extern data_021186ac
-    .extern plItemMotionTable
-    .extern plCarryReach
-    .extern plCarryPlayerReach
-    .extern plPushPlayerReach
-    .extern plFacingWallTable
-    .extern plSlotBits
     .extern playerWorkPtrs
-    .extern plFacingKeys
-    .extern plFloorTypeTable
-    .extern plFloorHandlerTable
-    .extern plKeyDirections
-    .extern plLedgeProbeOffsets
-    .extern plLedgeTileLists
-    .extern plFrontOffsets
-    .extern plBootsProbeOffsets
     .extern plSlopeTiles
-    .extern plMoveCheckTable
-    .extern plKobitoMoveCheckTable
-    .extern hitCellState
-    .extern data_0211a410
-    .extern data_0211a418
-    .extern plUnsafeFloorTypes
-    .extern scrollMaxStep
-    .extern screenShakeOffsets
-    .extern bg3ScrollFuncs
-    .extern set00_itemInfoTable
-    .extern set00_speeds
-    .extern set00_sfx
-    .extern data_0211a51c
-    .extern set00_stepTable
-    .extern set00_typeFuncs
-    .extern set0f_typeFuncs
-    .extern set0f_sfx
-    .extern set0f_initFuncs
-    .extern plJumpStepTable
-    .extern plLedgeJumpStepTable
-    .extern plBonkStepTable
-    .extern plBonkHitTable
-    .extern objActionsFrozen
-    .extern drawBufferIndex
-    .extern data_0212c4e8
-    .extern data_0212c4ec
-    .extern oamTransferPending
     .extern keysPressed
     .extern keysHeld
-    .extern objOamWritePtr
-    .extern data_0212c540
-    .extern randomSeed
-    .extern affineSlotUsedMask
-    .extern displayStatePtr
-    .extern mdmaQueueWritePtr
-    .extern data_0212c650
-    .extern data_0212c65a
     .extern data_0212c660
     .extern data_0212c662
-    .extern data_0212c668
-    .extern data_0212c968
-    .extern data_0212cdb0
-    .extern data_0212ced8
-    .extern data_0212d100
-    .extern data_0212d380
-    .extern data_0212d604
-    .extern data_0212d888
-    .extern data_0212db0c
-    .extern data_0212ee90
-    .extern data_021348dc
-    .extern bgScreenPageDirty
-    .extern checkListHead
-    .extern areaOrigins
-    .extern data_02134944
-    .extern data_02140fa0
-    .extern data_02148fa0
-    .extern bgBuffLayer1
-    .extern data_0215afa4
-    .extern bgBuffLayer2
-    .extern data_02163fa8
-    .extern data_02165fa8
-    .extern zeldaData
-    .extern data_02171e10
-    .extern sselCellBlock
-    .extern encntSpawnCount
-    .extern flagBits
     .extern frameCounter
-    .extern frameState
-    .extern TamaInit
-    .extern func_02083184
-    .extern DrawEntityList
-    .extern DrawEntitySprite
-    .extern DrawEntityShadow
-    .extern DrawEntityGroundFx
-    .extern CopyBgScreenWindow
-    .extern boomerang_wait
-    .extern boomerang_hitCell
-    .extern func_02083c64
-    .extern GetActTileAtWorldCoords
-    .extern GetCollisionDataAtWorldCoords
-    .extern GetCellKindRelativeR1
-    .extern GetCellKindAtEntityR1
     .extern GetActTileRelativeR1
-    .extern GetActTileAtEntityR1
-    .extern GetCollisionDataRelativeR1
-    .extern GetCollisionDataR1
     .extern RemoveCheckSlot
-    .extern CheckHitPairs
-    .extern CheckEnemyLifeTime
-    .extern MarkCellBlocked
-    .extern GetObjNextFunction
     .extern SetSortPriority
-    .extern KnockbackStepFlying
-    .extern KnockbackStep
-    .extern UpdateWallFlagsDir
-    .extern UpdateWallFlags
     .extern LinearMoveSlide
-    .extern LinearMoveStep
-    .extern UpdateIframes
     .extern EnqueueSFXKeepEntity
-    .extern TestHitboxOverlapFacing
-    .extern TestHitboxOverlap
-    .extern TestOverlapFacing
-    .extern TestFacingPoint
-    .extern TestFacingEntity
-    .extern CheckOnScreen
-    .extern CheckEntityBlocked
     .extern SnapToCellCenter
-    .extern TestEntityOverlap
     .extern GetEntityCellAndFacing
     .extern GetCellKindAhead
-    .extern GetTileHazardType
-    .extern UpdateWallFlagsFlying
     .extern UpdateProjectileLayer
-    .extern PlWalkWithMotion
     .extern PlCanCreateItemObj
     .extern PlEndItem
     .extern PlEndItemAndReturn
     .extern PlCreateItemObjOnce
     .extern PlSetSlotAttackBits
-    .extern PlClearSlotAttackBits
     .extern PlSetSlotMoveLock
     .extern PlClearSlotMoveLock
     .extern PlSetSlotFacingLock
@@ -287,65 +89,34 @@
     .extern PlItemSetMotion
     .extern PlCheckFacingWall
     .extern PlIsItemButtonHeld
-    .extern PlGetSlotBit
-    .extern PlFindPlayerToPush
-    .extern PlCheckPushedPlayer
     .extern PlItemInit
     .extern PlFindPlayerInFront
     .extern PlFindNextPlayerInFront
     .extern PlCheckJumpToUpperFloor
-    .extern PlUpdateAnimation
-    .extern PlStopMoveThisFrame
     .extern PlNextSubAction
     .extern PlCheckNewState
     .extern PlClearHeldObjectCore
     .extern PlSetNormalAction
     .extern PlSetRideAction
     .extern SearchPairList
-    .extern func_020899cc
     .extern PlResetToNormalCore
     .extern PlUpdateKnockback
-    .extern PlCheckPushingWallCore
-    .extern PlSelectMotion
     .extern PlRunFloorHandler
-    .extern PlGetFloorTypeCore
-    .extern PlReadInputDirection
     .extern PlCheckLedgeJump
-    .extern PlMoveStep
     .extern PlUpdateBootsDash
     .extern PlGetFrontColl
     .extern PlSetWallFlagsCore
     .extern HitCellRelative
-    .extern HitCellAtEntity
-    .extern HitCell
-    .extern PlSetDirFromInput
-    .extern PlCheckLandingCell
     .extern PlGetWork
     .extern PlGetWorkByNo
-    .extern PlSetWalkMotion
-    .extern PlCheckInteract
     .extern PlCheckDeath
     .extern PlStopSlide
-    .extern PlIceMove
-    .extern PlSlowSlide
-    .extern PlAddSlide
-    .extern PlSetSlideFromInput
-    .extern PlSetStandMotion
     .extern PlCheckStuckInWall
-    .extern PlCheckBoxedIn
     .extern PlReturnToSafeCellCore
     .extern PlWalkMove
     .extern PlCheckUnsafeFloor
-    .extern PlCheckOtherColorPanel
-    .extern CheckLayerTransition
     .extern PlJumpMain
     .extern gameState
-    .extern localPlayerIndex
-    .extern mapState
-    .extern plScratchBuffer
-    .extern playerKeysPrev
-    .extern playerWork
-    .extern trigTable
     .extern CellPosGet
     .extern _Z11SetCellKindmtm
 
@@ -1760,6 +1531,9 @@ PlKobito_End:
 .L_0208722a:
     pop {pc} ; 0208722a pop {pc}
 .L_0208722c:
+    .global gba_L_0208722c
+    .type gba_L_0208722c, @function
+gba_L_0208722c:
     push {lr} ; 0208722c push {lr}
     lsl r0, r0, #0 ; 0208722e movs r0, r0
 ; Status bit 1, motion 0x1ac, affine scale 0x100, sound 0x75.
@@ -3416,6 +3190,9 @@ PlFloorPassageLeft:
     strb r2, [r0, r3] ; 02087dac strb r2, [r0, r3]
     pop {pc} ; 02087dae pop {pc}
 .L_02087db0:
+    .global gba_L_02087db0
+    .type gba_L_02087db0, @function
+gba_L_02087db0:
     push {lr} ; 02087db0 push {lr}
     lsl r0, r0, #0 ; 02087db2 movs r0, r0
 .L_02087db4:
@@ -3508,6 +3285,9 @@ PlFloorSlopeUp:
 .L_02087e3e:
     pop {pc} ; 02087e3e pop {pc}
 .L_02087e40:
+    .global gba_L_02087e40
+    .type gba_L_02087e40, @function
+gba_L_02087e40:
     push {lr} ; 02087e40 push {lr}
     bl LinearMoveSlide ; 02087e42 bl LinearMoveSlide
     pop {r2} ; 02087e46 pop {r2}
@@ -4509,19 +4289,28 @@ func_0208857c:
     pop {pc} ; 0208857e pop {pc}
     .size func_0208857c, . - func_0208857c
 .L_02088580:
+    .global gba_L_02088580
+    .type gba_L_02088580, @function
+gba_L_02088580:
     .byte 0x00 ; 02088580
     .byte 0xb5 ; 02088581
 .L_02088582:
     .byte 0xe3 ; 02088582
     .byte 0xe0 ; 02088583
 .L_02088584:
-    .word 0x4651b500 ; 02088584
-    .word 0x4312788a ; 02088588
-    .word 0x684ad10e ; 0208858c
-    .word 0xd10b4312 ; 02088590
-    .word 0x2aac7c8a ; 02088594
-    .word 0xf001d008 ; 02088598
-    .word 0xd000f8df ; 0208859c
+    .short 0xb500 ; 02088584 push {lr}
+    .short 0x4651 ; 02088586 mov r1, sl
+    .short 0x788a ; 02088588 ldrb r2, [r1, #2]
+    .short 0x4312 ; 0208858a orrs r2, r2
+    .short 0xd10e ; 0208858c bne #0x20885ac
+    .short 0x684a ; 0208858e ldr r2, [r1, #4]
+    .short 0x4312 ; 02088590 orrs r2, r2
+    .short 0xd10b ; 02088592 bne #0x20885ac
+    .short 0x7c8a ; 02088594 ldrb r2, [r1, #0x12]
+    .short 0x2aac ; 02088596 cmp r2, #0xac
+    .short 0xd008 ; 02088598 beq #0x20885ac
+    bl gba_L_0208975c ; 0208859a
+    .short 0xd000 ; 0208859e beq #0x20885a2
 
     .thumb
     .global func_020885a0
@@ -4529,9 +4318,8 @@ func_0208857c:
 func_020885a0:
     b .L_02088846 ; 020885a0 b .L_02088846
     .size func_020885a0, . - func_020885a0
-    .byte 0x00 ; 020885a2
-    .byte 0xf0 ; 020885a3
-    .word 0xd104febd ; 020885a4
+    bl gba_L_02089320 ; 020885a2
+    .short 0xd104 ; 020885a6 bne #0x20885b2
 
     .thumb
     .global func_020885a8
@@ -4542,10 +4330,10 @@ func_020885a8:
     bl PlEndItem ; 020885ac bl PlEndItem
     pop {pc} ; 020885b0 pop {pc}
     .size func_020885a8, . - func_020885a8
-    .byte 0x02 ; 020885b2
-    .byte 0xb4 ; 020885b3
-    .word 0xf84af001 ; 020885b4
-    .word 0xe144bc02 ; 020885b8
+    .short 0xb402 ; 020885b2 push {r1}
+    bl PlItemInit ; 020885b4
+    .short 0xbc02 ; 020885b8 pop {r1}
+    .short 0xe144 ; 020885ba b #0x2088846
 
     .thumb
     .global func_020885bc
@@ -4556,63 +4344,69 @@ func_020885bc:
     .byte 0x00 ; 020885be
     .byte 0x00 ; 020885bf
 .L_020885c0:
-    .word 0x4651b500 ; 020885c0
-    .word 0x4312790a ; 020885c4
-    .word 0x7c8ad105 ; 020885c8
-    .byte 0xac ; 020885cc
-    .byte 0x2a ; 020885cd
-    .byte 0x02 ; 020885ce
-    .byte 0xd0 ; 020885cf
-    .word 0xf8ecf001 ; 020885d0
-    .word 0xe0b9d000 ; 020885d4
-    .word 0x431279c2 ; 020885d8
-    .byte 0x03 ; 020885dc
-    .byte 0xd0 ; 020885dd
-    .byte 0x01 ; 020885de
-    .byte 0x3a ; 020885df
-    .word 0xd11571c2 ; 020885e0
-    .word 0xf000e014 ; 020885e4
-    .word 0xf000fe67 ; 020885e8
-    .byte 0x7b ; 020885ec
-    .byte 0xfe ; 020885ed
-    .byte 0x7f ; 020885ee
-    .byte 0x22 ; 020885ef
-    .word 0x431a7a43 ; 020885f0
-    .word 0x405b7242 ; 020885f4
-    .word 0x465173c3 ; 020885f8
-    .byte 0x89 ; 020885fc
-    .byte 0x6a ; 020885fd
-    .byte 0x71 ; 020885fe
-    .byte 0x22 ; 020885ff
-    .word 0x431b5c8b ; 02088600
-    .word 0x4a54d104 ; 02088604
-    .word 0x4b548812 ; 02088608
-    .byte 0x1a ; 0208860c
-    .byte 0x40 ; 0208860d
-    .byte 0xd5 ; 0208860e
-    .byte 0xd0 ; 0208860f
-    .word 0x7f8a4651 ; 02088610
-    .word 0xd1d14312 ; 02088614
-    .word 0x223d6a89 ; 02088618
-    .byte 0x8a ; 0208861c
-    .byte 0x5c ; 0208861d
-    .byte 0xfe ; 0208861e
-    .byte 0x2a ; 0208861f
-    .word 0x4651d105 ; 02088620
-    .word 0x5ccb238b ; 02088624
-    .word 0x42192180 ; 02088628
-    .byte 0x01 ; 0208862c
-    .byte 0xd1 ; 0208862d
-    .byte 0x12 ; 0208862e
-    .byte 0x43 ; 0208862f
-    .word 0x4651d145 ; 02088630
-    .word 0x22716a89 ; 02088634
-    .word 0x431b5c8b ; 02088638
-    .byte 0x03 ; 0208863c
-    .byte 0xd0 ; 0208863d
-    .byte 0x5b ; 0208863e
-    .byte 0x40 ; 0208863f
-    .word 0x6ec9548b ; 02088640
+    .short 0xb500 ; 020885c0 push {lr}
+    .short 0x4651 ; 020885c2 mov r1, sl
+    .short 0x790a ; 020885c4 ldrb r2, [r1, #4]
+    .short 0x4312 ; 020885c6 orrs r2, r2
+    .short 0xd105 ; 020885c8 bne #0x20885d6
+    .short 0x7c8a ; 020885ca ldrb r2, [r1, #0x12]
+    .short 0x2aac ; 020885cc cmp r2, #0xac
+    .short 0xd002 ; 020885ce beq #0x20885d6
+    bl gba_L_020897ac ; 020885d0
+    .short 0xd000 ; 020885d4 beq #0x20885d8
+    .short 0xe0b9 ; 020885d6 b #0x208874c
+    .short 0x79c2 ; 020885d8 ldrb r2, [r0, #7]
+    .short 0x4312 ; 020885da orrs r2, r2
+    .short 0xd003 ; 020885dc beq #0x20885e6
+    .short 0x3a01 ; 020885de subs r2, #1
+    .short 0x71c2 ; 020885e0 strb r2, [r0, #7]
+    .short 0xd115 ; 020885e2 bne #0x2088610
+    .short 0xe014 ; 020885e4 b #0x2088610
+    bl PlClearSlotMoveLock ; 020885e6
+    bl PlClearSlotFacingLock ; 020885ea
+    .short 0x227f ; 020885ee movs r2, #0x7f
+    .short 0x7a43 ; 020885f0 ldrb r3, [r0, #9]
+    .short 0x431a ; 020885f2 orrs r2, r3
+    .short 0x7242 ; 020885f4 strb r2, [r0, #9]
+    .short 0x405b ; 020885f6 eors r3, r3
+    .short 0x73c3 ; 020885f8 strb r3, [r0, #0xf]
+    .short 0x4651 ; 020885fa mov r1, sl
+    .short 0x6a89 ; 020885fc ldr r1, [r1, #0x28]
+    .short 0x2271 ; 020885fe movs r2, #0x71
+    .short 0x5c8b ; 02088600 ldrb r3, [r1, r2]
+    .short 0x431b ; 02088602 orrs r3, r3
+    .short 0xd104 ; 02088604 bne #0x2088610
+    .short 0x4a54 ; 02088606 ldr r2, [pc, #0x150]
+    .short 0x8812 ; 02088608 ldrh r2, [r2]
+    .short 0x4b54 ; 0208860a ldr r3, [pc, #0x150]
+    .short 0x401a ; 0208860c ands r2, r3
+    .short 0xd0d5 ; 0208860e beq #0x20885bc
+    .short 0x4651 ; 02088610 mov r1, sl
+    .short 0x7f8a ; 02088612 ldrb r2, [r1, #0x1e]
+    .short 0x4312 ; 02088614 orrs r2, r2
+    .short 0xd1d1 ; 02088616 bne #0x20885bc
+    .short 0x6a89 ; 02088618 ldr r1, [r1, #0x28]
+    .short 0x223d ; 0208861a movs r2, #0x3d
+    .short 0x5c8a ; 0208861c ldrb r2, [r1, r2]
+    .short 0x2afe ; 0208861e cmp r2, #0xfe
+    .short 0xd105 ; 02088620 bne #0x208862e
+    .short 0x4651 ; 02088622 mov r1, sl
+    .short 0x238b ; 02088624 movs r3, #0x8b
+    .short 0x5ccb ; 02088626 ldrb r3, [r1, r3]
+    .short 0x2180 ; 02088628 movs r1, #0x80
+    .short 0x4219 ; 0208862a tst r1, r3
+    .short 0xd101 ; 0208862c bne #0x2088632
+    .short 0x4312 ; 0208862e orrs r2, r2
+    .short 0xd145 ; 02088630 bne #0x20886be
+    .short 0x4651 ; 02088632 mov r1, sl
+    .short 0x6a89 ; 02088634 ldr r1, [r1, #0x28]
+    .short 0x2271 ; 02088636 movs r2, #0x71
+    .short 0x5c8b ; 02088638 ldrb r3, [r1, r2]
+    .short 0x431b ; 0208863a orrs r3, r3
+    .short 0xd003 ; 0208863c beq #0x2088646
+    .short 0x405b ; 0208863e eors r3, r3
+    .short 0x548b ; 02088640 strb r3, [r1, r2]
+    .short 0x6ec9 ; 02088642 ldr r1, [r1, #0x6c]
 
     .thumb
     .global func_02088644
@@ -4620,17 +4414,17 @@ func_020885bc:
 func_02088644:
     b .L_02088846 ; 02088644 b .L_02088846
     .size func_02088644, . - func_02088644
-    .byte 0x00 ; 02088646
-    .byte 0xf0 ; 02088647
-    .word 0xd104ff89 ; 02088648
-    .word 0x6a894651 ; 0208864c
-    .word 0xffb0f000 ; 02088650
-    .byte 0x10 ; 02088654
-    .byte 0xd0 ; 02088655
-    .byte 0x52 ; 02088656
-    .byte 0x40 ; 02088657
-    .word 0x7e8a71c2 ; 02088658
-    .word 0xd2000852 ; 0208865c
+    bl gba_L_0208955c ; 02088646
+    .short 0xd104 ; 0208864a bne #0x2088656
+    .short 0x4651 ; 0208864c mov r1, sl
+    .short 0x6a89 ; 0208864e ldr r1, [r1, #0x28]
+    bl gba_L_020895b4 ; 02088650
+    .short 0xd010 ; 02088654 beq #0x2088678
+    .short 0x4052 ; 02088656 eors r2, r2
+    .short 0x71c2 ; 02088658 strb r2, [r0, #7]
+    .short 0x7e8a ; 0208865a ldrb r2, [r1, #0x1a]
+    .short 0x0852 ; 0208865c lsrs r2, r2, #1
+    .short 0xd200 ; 0208865e bhs #0x2088662
 
     .thumb
     .global func_02088660
@@ -4638,19 +4432,19 @@ func_02088644:
 func_02088660:
     b PlStartLift ; 02088660 b PlStartLift
     .size func_02088660, . - func_02088660
-    .byte 0x81 ; 02088662
-    .byte 0x61 ; 02088663
-    .word 0x750a2202 ; 02088664
-    .word 0x754a2205 ; 02088668
-    .word 0x6a924652 ; 0208866c
-    .byte 0x92 ; 02088670
-    .byte 0x7a ; 02088671
-    .byte 0xca ; 02088672
-    .byte 0x72 ; 02088673
-    .word 0xe0192202 ; 02088674
-    .word 0xf870f001 ; 02088678
-    .byte 0x02 ; 0208867c
-    .byte 0xd0 ; 0208867d
+    .short 0x6181 ; 02088662 str r1, [r0, #0x18]
+    .short 0x2202 ; 02088664 movs r2, #2
+    .short 0x750a ; 02088666 strb r2, [r1, #0x14]
+    .short 0x2205 ; 02088668 movs r2, #5
+    .short 0x754a ; 0208866a strb r2, [r1, #0x15]
+    .short 0x4652 ; 0208866c mov r2, sl
+    .short 0x6a92 ; 0208866e ldr r2, [r2, #0x28]
+    .short 0x7a92 ; 02088670 ldrb r2, [r2, #0xa]
+    .short 0x72ca ; 02088672 strb r2, [r1, #0xb]
+    .short 0x2202 ; 02088674 movs r2, #2
+    .short 0xe019 ; 02088676 b #0x20886ac
+    bl gba_L_0208975c ; 02088678
+    .short 0xd002 ; 0208867c beq #0x2088684
 
     .thumb
     .global func_0208867e
@@ -4774,24 +4568,40 @@ PlIsPushingBlock:
     .word plPushProbeOffsets ; 02088768
     .word 0x00004009 ; 0208876c
 .L_02088770:
-    .word 0xf7ffb500 ; 02088770
-    .word 0x4651feff ; 02088774
-    .word 0x223d6a89 ; 02088778
-    .word 0x2afe5c8a ; 0208877c
-    .word 0x4651d105 ; 02088780
-    .word 0x5ccb238b ; 02088784
-    .word 0x42192101 ; 02088788
-    .word 0x4312d101 ; 0208878c
-    .word 0x4651d112 ; 02088790
-    .word 0x69826a89 ; 02088794
-    .word 0xd0084312 ; 02088798
-    .word 0x2b027d13 ; 0208879c
-    .word 0x7d53d10a ; 020887a0
-    .word 0xd1072b05 ; 020887a4
-    .word 0xfecaf000 ; 020887a8
-    .word 0x4ab6d004 ; 020887ac
-    .word 0x4bb68812 ; 020887b0
-    .word 0xd105401a ; 020887b4
+    .short 0xb500 ; 02088770 push {lr}
+    bl func_02088574 ; 02088772
+    .short 0x4651 ; 02088776 mov r1, sl
+    .short 0x6a89 ; 02088778 ldr r1, [r1, #0x28]
+    .short 0x223d ; 0208877a movs r2, #0x3d
+    .short 0x5c8a ; 0208877c ldrb r2, [r1, r2]
+    .short 0x2afe ; 0208877e cmp r2, #0xfe
+    .short 0xd105 ; 02088780 bne #0x208878e
+    .short 0x4651 ; 02088782 mov r1, sl
+    .short 0x238b ; 02088784 movs r3, #0x8b
+    .short 0x5ccb ; 02088786 ldrb r3, [r1, r3]
+    .short 0x2101 ; 02088788 movs r1, #1
+    .short 0x4219 ; 0208878a tst r1, r3
+    .short 0xd101 ; 0208878c bne #0x2088792
+    .short 0x4312 ; 0208878e orrs r2, r2
+    .short 0xd112 ; 02088790 bne #0x20887b8
+    .short 0x4651 ; 02088792 mov r1, sl
+    .short 0x6a89 ; 02088794 ldr r1, [r1, #0x28]
+    .short 0x6982 ; 02088796 ldr r2, [r0, #0x18]
+    .short 0x4312 ; 02088798 orrs r2, r2
+    .short 0xd008 ; 0208879a beq #0x20887ae
+    .short 0x7d13 ; 0208879c ldrb r3, [r2, #0x14]
+    .short 0x2b02 ; 0208879e cmp r3, #2
+    .short 0xd10a ; 020887a0 bne #0x20887b8
+    .short 0x7d53 ; 020887a2 ldrb r3, [r2, #0x15]
+    .short 0x2b05 ; 020887a4 cmp r3, #5
+    .short 0xd107 ; 020887a6 bne #0x20887b8
+    bl gba_L_02089540 ; 020887a8
+    .short 0xd004 ; 020887ac beq #0x20887b8
+    .short 0x4ab6 ; 020887ae ldr r2, [pc, #0x2d8]
+    .short 0x8812 ; 020887b0 ldrh r2, [r2]
+    .short 0x4bb6 ; 020887b2 ldr r3, [pc, #0x2d8]
+    .short 0x401a ; 020887b4 ands r2, r3
+    .short 0xd105 ; 020887b6 bne #0x20887c4
 
     .thumb
     .global func_020887b8
@@ -4804,36 +4614,60 @@ func_020887b8:
     strb r2, [r1, #0x15] ; 020887c0 strb r2, [r1, #0x15]
     b .L_0208874c ; 020887c2 b .L_0208874c
     .size func_020887b8, . - func_020887b8
-    .word 0x788a4651 ; 020887c4
-    .word 0xd1bf4312 ; 020887c8
-    .word 0x43126982 ; 020887cc
-    .word 0xb403d106 ; 020887d0
-    .word 0xf7ff4650 ; 020887d4
-    .word 0x2801ff91 ; 020887d8
-    .word 0xd0b5bc03 ; 020887dc
-    .word 0x2a01794a ; 020887e0
-    .word 0xf000d102 ; 020887e4
-    .word 0xd1affe65 ; 020887e8
-    .word 0x6a8a4651 ; 020887ec
-    .word 0x5cd3232a ; 020887f0
-    .word 0x4aa6085b ; 020887f4
-    .word 0xf0005cd2 ; 020887f8
-    .word 0xd103fe87 ; 020887fc
-    .word 0xf0004ba4 ; 02088800
-    .word 0xe006fe39 ; 02088804
-    .word 0xfe2cf000 ; 02088808
-    .word 0x794b4651 ; 0208880c
-    .word 0x42932201 ; 02088810
-    .word 0x4651d110 ; 02088814
-    .word 0x2201794b ; 02088818
-    .word 0xd1584293 ; 0208881c
-    .word 0x6a88b401 ; 02088820
-    .word 0xf0012106 ; 02088824
-    .word 0xbc01fcf3 ; 02088828
-    .word 0x70c1d051 ; 0208882c
-    .word 0x720371c2 ; 02088830
-    .word 0xe0014049 ; 02088834
-    .word 0x00006981 ; 02088838
+    .short 0x4651 ; 020887c4 mov r1, sl
+    .short 0x788a ; 020887c6 ldrb r2, [r1, #2]
+    .short 0x4312 ; 020887c8 orrs r2, r2
+    .short 0xd1bf ; 020887ca bne #0x208874c
+    .short 0x6982 ; 020887cc ldr r2, [r0, #0x18]
+    .short 0x4312 ; 020887ce orrs r2, r2
+    .short 0xd106 ; 020887d0 bne #0x20887e0
+    .short 0xb403 ; 020887d2 push {r0, r1}
+    .short 0x4650 ; 020887d4 mov r0, sl
+    bl PlIsPushingBlock ; 020887d6
+    .short 0x2801 ; 020887da cmp r0, #1
+    .short 0xbc03 ; 020887dc pop {r0, r1}
+    .short 0xd0b5 ; 020887de beq #0x208874c
+    .short 0x794a ; 020887e0 ldrb r2, [r1, #5]
+    .short 0x2a01 ; 020887e2 cmp r2, #1
+    .short 0xd102 ; 020887e4 bne #0x20887ec
+    bl PlCheckFacingWall ; 020887e6
+    .short 0xd1af ; 020887ea bne #0x208874c
+    .short 0x4651 ; 020887ec mov r1, sl
+    .short 0x6a8a ; 020887ee ldr r2, [r1, #0x28]
+    .short 0x232a ; 020887f0 movs r3, #0x2a
+    .short 0x5cd3 ; 020887f2 ldrb r3, [r2, r3]
+    .short 0x085b ; 020887f4 lsrs r3, r3, #1
+    .short 0x4aa6 ; 020887f6 ldr r2, [pc, #0x298]
+    .short 0x5cd2 ; 020887f8 ldrb r2, [r2, r3]
+    bl gba_L_0208950c ; 020887fa
+    .short 0xd103 ; 020887fe bne #0x2088808
+    .short 0x4ba4 ; 02088800 ldr r3, [pc, #0x290]
+    bl PlItemSetMotion ; 02088802
+    .short 0xe006 ; 02088806 b #0x2088816
+    bl PlItemAnimate ; 02088808
+    .short 0x4651 ; 0208880c mov r1, sl
+    .short 0x794b ; 0208880e ldrb r3, [r1, #5]
+    .short 0x2201 ; 02088810 movs r2, #1
+    .short 0x4293 ; 02088812 cmp r3, r2
+    .short 0xd110 ; 02088814 bne #0x2088838
+    .short 0x4651 ; 02088816 mov r1, sl
+    .short 0x794b ; 02088818 ldrb r3, [r1, #5]
+    .short 0x2201 ; 0208881a movs r2, #1
+    .short 0x4293 ; 0208881c cmp r3, r2
+    .short 0xd158 ; 0208881e bne #0x20888d2
+    .short 0xb401 ; 02088820 push {r0}
+    .short 0x6a88 ; 02088822 ldr r0, [r1, #0x28]
+    .short 0x2106 ; 02088824 movs r1, #6
+    bl gba_L_0208a210 ; 02088826
+    .short 0xbc01 ; 0208882a pop {r0}
+    .short 0xd051 ; 0208882c beq #0x20888d2
+    .short 0x70c1 ; 0208882e strb r1, [r0, #3]
+    .short 0x71c2 ; 02088830 strb r2, [r0, #7]
+    .short 0x7203 ; 02088832 strb r3, [r0, #8]
+    .short 0x4049 ; 02088834 eors r1, r1
+    .short 0xe001 ; 02088836 b #0x208883c
+    .short 0x6981 ; 02088838 ldr r1, [r0, #0x18]
+    .short 0x0000 ; 0208883a movs r0, r0
 
     .thumb
 ; Begins lifting r1 (0 = something taken from the map): object action 2, motion 0x22c, heldObject = 3, SFX 0xb,
@@ -5709,6 +5543,9 @@ func_02088ea8:
     .word data_02118b28 ; 02088ef8
     .size func_02088ea8, . - func_02088ea8
 .L_02088efc:
+    .global gba_L_02088efc
+    .type gba_L_02088efc, @function
+gba_L_02088efc:
     .word 0x4014240f ; 02088efc
     .word 0xd0032c01 ; 02088f00
     .word 0x7f894651 ; 02088f04

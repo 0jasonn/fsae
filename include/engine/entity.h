@@ -15,6 +15,12 @@ typedef struct Hitbox {
     u8 halfHeight;      // 0x07
 } Hitbox;
 
+// Hitbox of an object with statusFlags 0x10: it also has a size in z. The others count as 5.
+typedef struct ZHitbox {
+    Hitbox box;
+    u8 halfZ;           // 0x08
+} ZHitbox;
+
 // 16.16 fixed point value whose integer half is also accessed on its own
 typedef union FixedPoint {
     s32 WORD;

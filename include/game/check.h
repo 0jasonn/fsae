@@ -22,7 +22,7 @@ extern "C" {
 void CheckInit(void);
 void CheckPlsSet(void);
 void CheckHitPairs(void);                  // gba/gba_objwork.s
-BOOL HitTestPair(Entity *a, Entity *b);    // C entry of HitTestPairCore (gba/gba_cell.s), portable build only
+BOOL HitTestPair(Entity *a, Entity *b);    // C++ version of HitTestPairCore (gba/gba_cell.s), portable build only
 }
 void RegistCheckTarget(Entity *e); // gba/gba_objwork.s
 

@@ -4,7 +4,6 @@
 ; mwasmarm encodes differently from the ROM are kept as .short/.word with the instruction in the comment.
 
     .text
-    .extern randomWeightLists
     .extern PlAutoWalk
     .extern PlBonk
     .extern PlCarried
@@ -173,337 +172,70 @@
     .global gba_L_02085a98
     .global gba_L_02085bcc
     .global gba_L_020861ac
-    .extern AddHeart
-    .extern AddKakeraFull
-    .extern AddRupee
     .extern BeforePlayer
-    .extern CheckInit
-    .extern ClearNut
-    .extern EffectSet
-    .extern EnemyInit
-    .extern FormationBreak
     .extern FrontCheck
     .extern FrontCheckAF
-    .extern GetBgBuffAdrs
-    .extern GetCellsInRandomSet
-    .extern GetObjWork
     .extern GetSetWork
-    .extern IroyukaEffectSet
     .extern JoyCdirSet
-    .extern KemuriSet
-    .extern MoveDir
     .extern ObjGetDir2
-    .extern ObjJumpPrioCheck
-    .extern ObjPosCopy
-    .extern PlCheckMochiage
     .extern PlSoundReq
-    .extern PlStartPosSet
     .extern PutObjWork
-    .extern RegistObjWork
-    .extern RewCell
-    .extern RewCellBack
-    .extern SearchWork
-    .extern SearchWorkNext
-    .extern Set_TrySpawnChild
-    .extern SoundReq
-    .extern YureSet
-    .extern _Z10KobitoDemoP9OBJ_WORK_
-    .extern _Z10SetItemAddP9OBJ_WORK_S0_
-    .extern _Z11GetCellKindtt
-    .extern _Z11ObjPosCopy2P9OBJ_WORK_S0_
-    .extern _Z12CheckKenBeamP9OBJ_WORK_
-    .extern _Z24GetCellKindAtWorldCoordsiit
-    .extern _Z26GetActTileRelativeToEntityP9OBJ_WORK_ss
-    .extern _Z32GetCollisionDataRelativeToEntityP9OBJ_WORK_ii
-    .extern _Z21GetActTileForCellKindi
-    .extern _Z16CheckEntityTouchP9OBJ_WORK_S0_
-    .extern _Z12AddCheckSlotP9OBJ_WORK_
     .extern _Z8QueueDmamPvt
-    .extern _Z20ApplyEnemyEventFlagsP9OBJ_WORK_
-    .extern _Z16ProcessMovement2P9OBJ_WORK_
-    .extern _Z23ProcessMovement1ReflectP9OBJ_WORK_
-    .extern _Z16EnemyCheckHazardP9OBJ_WORK_
-    .extern _Z15GetNextFunctionP9OBJ_WORK_
     .extern _Z19LinearMoveDirectionP9OBJ_WORK_lh
-    .extern _Z22GetWeightedRandomIndexm
-    .extern _Z12CopyPositionP9OBJ_WORK_S0_
-    .extern _Z21ResolveCollisionLayerP9OBJ_WORK_
-    .extern _Z29UpdateSpriteForCollisionLayerP9OBJ_WORK_
-    .extern _Z14PlTelopRequesttt
-    .extern _Z17PlWeaponFireCheckP9OBJ_WORK_
-    .extern _Z18GetFacingDirectionP9OBJ_WORK_S0_
-    .extern _Z19CheckCubeKaitengiriP9OBJ_WORK_
-    .extern _Z23Entity_InitAffineDoubleP9OBJ_WORK_
-    .extern _Z6Randomv
-    .extern _Z7fix_divll
-    .extern _Z7fix_mulss
-    .extern enemyMainTable
-    .extern absPosObjIds
-    .extern absPosEnemyIds
-    .extern plHitbox
     .extern tangentTable
-    .extern sinTable256
-    .extern tamaMainTable
-    .extern data_021166a4
-    .extern bgScreenCopyTable
-    .extern oamLongSides
-    .extern oamShortSides
-    .extern grassFxTable
-    .extern rippleFxTable
-    .extern drawListTable
-    .extern data_02118098
-    .extern projectilePassCells
-    .extern boomerangProbeOffsets
-    .extern boomerangHitSfx
-    .extern boomerangStepTable
-    .extern boomerangStartOffsets
     .extern layerCellMaps
     .extern layerCollisionMaps
-    .extern data_02118154
-    .extern enemyHazardFuncs
-    .extern data_021181a4
-    .extern data_021181a8
-    .extern confusedShakeX
-    .extern initObjEntryFuncs
-    .extern wallMasksByDirection
-    .extern signSteps
-    .extern plHoleStepTable
-    .extern plDeadStepTable
-    .extern plSlopeExitStepTable
-    .extern plSlopeDashStepTable
-    .extern plReviveCostTable
-    .extern plSlopeDashBehindOffsets
-    .extern plFrozenStepTable
-    .extern plMotionStepTable
-    .extern plAutoWalkStepTable
-    .extern plDrownStepTable
-    .extern plSinkStepTable
-    .extern plWarpOutStepTable
-    .extern plCollisionMasks
-    .extern plGetItemStepTable
-    .extern plKobitoSpeeds
-    .extern plKobitoStepTable
-    .extern plCarriedStepTable
-    .extern plLiftBlockStepTable
-    .extern plPullBlockStepTable
-    .extern hitCellKinds
-    .extern hitCellTable
-    .extern data_02118aa4
-    .extern data_02118ab8
-    .extern plPushProbeOffsets
-    .extern plMagnetGloveStepTable
-    .extern plMagnetGloveMainTable
-    .extern plMagnetPlayerReach
-    .extern data_02118b28
-    .extern playerItemSlots
-    .extern plItemSlotFuncs
-    .extern plItemMotionTable
-    .extern plCarryReach
-    .extern plCarryPlayerReach
-    .extern plPushPlayerReach
-    .extern plFacingWallTable
-    .extern plSlotBits
     .extern playerWorkPtrs
-    .extern plFacingKeys
-    .extern plFloorTypeTable
-    .extern plFloorHandlerTable
-    .extern plKeyDirections
-    .extern plLedgeProbeOffsets
-    .extern plLedgeTileLists
-    .extern plFrontOffsets
-    .extern plBootsProbeOffsets
-    .extern plSlopeTiles
-    .extern plMoveCheckTable
-    .extern plKobitoMoveCheckTable
-    .extern hitCellState
-    .extern data_0211a410
-    .extern data_0211a418
-    .extern plUnsafeFloorTypes
-    .extern scrollMaxStep
-    .extern screenShakeOffsets
-    .extern bg3ScrollFuncs
-    .extern set00_itemInfoTable
-    .extern set00_speeds
-    .extern set00_sfx
-    .extern data_0211a51c
-    .extern set00_stepTable
-    .extern set00_typeFuncs
-    .extern set0f_typeFuncs
-    .extern set0f_sfx
-    .extern set0f_initFuncs
-    .extern plJumpStepTable
-    .extern plLedgeJumpStepTable
-    .extern plBonkStepTable
-    .extern plBonkHitTable
     .extern objActionsFrozen
-    .extern drawBufferIndex
-    .extern data_0212c4e8
-    .extern data_0212c4ec
-    .extern oamTransferPending
     .extern keysPressed
-    .extern keysHeld
-    .extern objOamWritePtr
-    .extern data_0212c540
-    .extern randomSeed
     .extern affineSlotUsedMask
-    .extern displayStatePtr
-    .extern mdmaQueueWritePtr
-    .extern data_0212c650
     .extern data_0212c65a
     .extern data_0212c660
-    .extern data_0212c662
-    .extern data_0212c668
     .extern data_0212c968
-    .extern data_0212cdb0
     .extern data_0212ced8
-    .extern data_0212d100
     .extern data_0212d380
     .extern data_0212d604
     .extern data_0212d888
     .extern data_0212db0c
-    .extern data_0212ee90
     .extern data_021348dc
-    .extern bgScreenPageDirty
-    .extern checkListHead
-    .extern areaOrigins
     .extern data_02134944
-    .extern data_02140fa0
-    .extern data_02148fa0
-    .extern bgBuffLayer1
-    .extern data_0215afa4
-    .extern bgBuffLayer2
-    .extern data_02163fa8
-    .extern data_02165fa8
     .extern zeldaData
     .extern data_02171e10
-    .extern sselCellBlock
-    .extern encntSpawnCount
     .extern flagBits
     .extern frameCounter
     .extern frameState
-    .extern TamaInit
-    .extern func_02083184
-    .extern DrawEntityList
-    .extern DrawEntitySprite
-    .extern DrawEntityShadow
-    .extern DrawEntityGroundFx
-    .extern CopyBgScreenWindow
-    .extern boomerang_wait
-    .extern boomerang_hitCell
-    .extern func_02083c64
-    .extern GetActTileAtWorldCoords
-    .extern GetCollisionDataAtWorldCoords
     .extern GetCellKindRelativeR1
-    .extern GetCellKindAtEntityR1
-    .extern GetActTileRelativeR1
     .extern GetActTileAtEntityR1
-    .extern GetCollisionDataRelativeR1
-    .extern GetCollisionDataR1
-    .extern RemoveCheckSlot
-    .extern CheckHitPairs
-    .extern CheckEnemyLifeTime
-    .extern MarkCellBlocked
-    .extern GetObjNextFunction
     .extern SetSortPriority
-    .extern KnockbackStepFlying
-    .extern KnockbackStep
-    .extern UpdateWallFlagsDir
-    .extern UpdateWallFlags
-    .extern LinearMoveSlide
-    .extern LinearMoveStep
-    .extern UpdateIframes
     .extern EnqueueSFXKeepEntity
     .extern PlGetReviveCostCore
     .extern PlStartDead
-    .extern PlRideBoat_SetMotion
-    .extern PlFloorSkipIfPulled
-    .extern PlFloorSkipIfSwimming
-    .extern PlFloorSaveCell
-    .extern PlDriftToCellCenter
-    .extern PlFloorSkipIfAirborne
-    .extern PlItemDispatch
-    .extern PlIsPushingBlock
-    .extern PlStartLift
-    .extern PlTryStartLiftItem
-    .extern PlTryStartItem
-    .extern PlTryStartHeldItem
     .extern PlUpdateItems
-    .extern PlCanCreateItemObj
-    .extern PlEndItem
-    .extern PlEndItemAndReturn
-    .extern PlCreateItemObjOnce
-    .extern PlSetSlotAttackBits
-    .extern PlClearSlotAttackBits
-    .extern PlSetSlotMoveLock
-    .extern PlClearSlotMoveLock
-    .extern PlSetSlotFacingLock
-    .extern PlClearSlotFacingLock
-    .extern PlEnsureSwordObj
-    .extern PlSetWeaponObj
-    .extern PlCancelItemsCore
-    .extern PlItemAnimate
-    .extern PlItemSetMotion
-    .extern PlCheckFacingWall
-    .extern PlIsItemButtonHeld
-    .extern PlGetSlotBit
-    .extern PlFindPlayerToPush
-    .extern PlCheckPushedPlayer
-    .extern PlItemInit
-    .extern PlFindPlayerInFront
-    .extern PlFindNextPlayerInFront
-    .extern PlCheckJumpToUpperFloor
     .extern PlUpdateAnimation
-    .extern PlStopMoveThisFrame
-    .extern PlNextSubAction
     .extern PlCheckNewState
-    .extern PlClearHeldObjectCore
-    .extern PlSetNormalAction
-    .extern PlSetRideAction
-    .extern SearchPairList
-    .extern func_020899cc
-    .extern PlResetToNormalCore
     .extern PlUpdateKnockback
-    .extern PlCheckPushingWallCore
-    .extern PlSelectMotion
     .extern PlRunFloorHandler
-    .extern PlGetFloorTypeCore
     .extern PlReadInputDirection
     .extern PlCheckLedgeJump
-    .extern PlMoveStep
     .extern PlUpdateBootsDash
-    .extern PlGetFrontColl
     .extern PlSetWallFlagsCore
-    .extern HitCellRelative
     .extern HitCellAtEntity
-    .extern HitCell
     .extern PlSetDirFromInput
-    .extern PlCheckLandingCell
     .extern PlGetWork
     .extern PlGetWorkByNo
     .extern PlSetWalkMotion
     .extern PlCheckInteract
     .extern PlCheckDeath
-    .extern PlStopSlide
     .extern PlIceMove
-    .extern PlSlowSlide
-    .extern PlAddSlide
     .extern PlSetSlideFromInput
     .extern PlSetStandMotion
     .extern PlCheckStuckInWall
-    .extern PlCheckBoxedIn
-    .extern PlReturnToSafeCellCore
     .extern PlWalkMove
-    .extern PlCheckUnsafeFloor
-    .extern PlCheckOtherColorPanel
-    .extern CheckLayerTransition
     .extern PlJumpMain
     .extern gameState
     .extern localPlayerIndex
-    .extern mapState
     .extern plScratchBuffer
     .extern playerKeysPrev
-    .extern playerWork
-    .extern trigTable
 
     .thumb
     .global _Z13UpdateGravityP9OBJ_WORK_i
@@ -646,15 +378,16 @@ TestOverlapFacing:
     .type TestFacingPoint, @function
 TestFacingPoint:
     lsl r0, r0, #0 ; 02085786 movs r0, r0
-    .word 0xb403b500 ; 02085788
-    .word 0x8e408ec1 ; 0208578c
-    .word 0xfc76f000 ; 02085790
-    .byte 0x01 ; 02085794
-    .byte 0x1c ; 02085795
-    .byte 0x00 ; 02085796
-    .byte 0xf0 ; 02085797
-    .word 0x1c0af9dd ; 02085798
-    .word 0xe009bc03 ; 0208579c
+    .short 0xb500 ; 02085788 push {lr}
+    .short 0xb403 ; 0208578a push {r0, r1}
+    .short 0x8ec1 ; 0208578c ldrh r1, [r0, #0x36]
+    .short 0x8e40 ; 0208578e ldrh r0, [r0, #0x32]
+    bl _Z20CalculateDirectionTossss ; 02085790
+    .short 0x1c01 ; 02085794 adds r1, r0, #0
+    bl gba_L_02085b54 ; 02085796
+    .short 0x1c0a ; 0208579a adds r2, r1, #0
+    .short 0xbc03 ; 0208579c pop {r0, r1}
+    .short 0xe009 ; 0208579e b #0x20857b4
 
     .thumb
 ; The same with CalculateDirectionToEntity(e, other). Also 0x02085b54: the 32-step direction to quarter lookup both
@@ -663,12 +396,13 @@ TestFacingPoint:
     .type TestFacingEntity, @function
 TestFacingEntity:
     push {lr} ; 020857a0 push {lr}
-    .byte 0x03 ; 020857a2
-    .byte 0xb4 ; 020857a3
-    .word 0xfc68f000 ; 020857a4
-    .word 0xf0001c01 ; 020857a8
-    .word 0x1c0af9d3 ; 020857ac
-    .word 0x0000bc03 ; 020857b0
+    .short 0xb403 ; 020857a2 push {r0, r1}
+    bl _Z26CalculateDirectionToEntityP9OBJ_WORK_S0_ ; 020857a4
+    .short 0x1c01 ; 020857a8 adds r1, r0, #0
+    bl gba_L_02085b54 ; 020857aa
+    .short 0x1c0a ; 020857ae adds r2, r1, #0
+    .short 0xbc03 ; 020857b0 pop {r0, r1}
+    .short 0x0000 ; 020857b2 movs r0, r0
 
     .thumb
 ; Flag result: (e->animationState >> 1) == quarter r2 (tail shared by the two tests above).
@@ -779,6 +513,9 @@ CheckOnScreen:
     bhs .L_02085882 ; 02085854 bhs #0x2085882
     lsl r0, r0, #0 ; 02085856 movs r0, r0
 .L_02085858:
+    .global gba_L_02085858
+    .type gba_L_02085858, @function
+gba_L_02085858:
     ldrh r2, [r0, #0x32] ; 02085858 ldrh r2, [r0, #0x32]
     ldr r1, [pc, #0x314] ; 0208585a ldr r1, [pc, #0x314]
     ldrh r3, [r1, #0xe] ; 0208585c ldrh r3, [r1, #0xe]
@@ -828,6 +565,9 @@ CheckEntityBlocked:
     ldrh r3, [r0, #0x36] ; 020858a0 ldrh r3, [r0, #0x36]
     b .L_020858a8 ; 020858a2 b #0x20858a8
 .L_020858a4:
+    .global gba_L_020858a4
+    .type gba_L_020858a4, @function
+gba_L_020858a4:
     push {r4, lr} ; 020858a4 push {r4, lr}
     lsl r0, r0, #0 ; 020858a6 movs r0, r0
 .L_020858a8:
@@ -1052,6 +792,9 @@ _Z24InitAnimationForceUpdateP9OBJ_WORK_h:
     pop {pc} ; 02085a24 pop {pc}
     lsl r0, r0, #0 ; 02085a26 movs r0, r0
 .L_02085a28:
+    .global gba_L_02085a28
+    .type gba_L_02085a28, @function
+gba_L_02085a28:
     push {lr} ; 02085a28 push {lr}
     push {r0, r4} ; 02085a2a push {r0, r4}
     ldrb r3, [r0, #0x1c] ; 02085a2c ldrb r3, [r0, #0x1c]
@@ -1237,6 +980,9 @@ GetCellKindAhead:
     push {lr} ; 02085b4e push {lr}
     pop {pc} ; 02085b50 pop {pc}
     lsl r0, r0, #0 ; 02085b52 movs r0, r0
+    .global gba_L_02085b54
+    .type gba_L_02085b54, @function
+gba_L_02085b54:
     ldr r2, .L_02085bc0 ; 02085b54 ldr r2, .L_02085bc0
     ldrb r1, [r1, r2] ; 02085b56 ldrb r1, [r1, r2]
     push {lr} ; 02085b58 push {lr}
@@ -1574,6 +1320,9 @@ _Z14PushOutPlayersP9OBJ_WORK_:
     add r0, r5, #0x0 ; 02085dc0 adds r0, r5, #0x0
     pop {r4, r5, r6, pc} ; 02085dc2 pop {r4, r5, r6, pc}
 .L_02085dc4:
+    .global gba_L_02085dc4
+    .type gba_L_02085dc4, @function
+gba_L_02085dc4:
     push {r4, r5, lr} ; 02085dc4 push {r4, r5, lr}
     add r4, r0, #0x0 ; 02085dc6 adds r4, r0, #0x0
     add r5, r1, #0x0 ; 02085dc8 adds r5, r1, #0x0
@@ -1788,6 +1537,9 @@ UpdateWallFlagsFlying:
 .L_02085f52:
     pop {pc} ; 02085f52 pop {pc}
 .L_02085f54:
+    .global gba_L_02085f54
+    .type gba_L_02085f54, @function
+gba_L_02085f54:
     mov r4, #0x3f ; 02085f54 movs r4, #0x3f
     lsr r2, r0, #0x4 ; 02085f56 lsrs r2, r0, #0x4
     and r2, r4 ; 02085f58 ands r2, r2, r4
@@ -2336,6 +2088,9 @@ PushOutPlayersStrict:
     add r0, r5, #0x0 ; 020862f0 adds r0, r5, #0x0
     pop {r4, r5, r6, pc} ; 020862f2 pop {r4, r5, r6, pc}
 .L_020862f4:
+    .global gba_L_020862f4
+    .type gba_L_020862f4, @function
+gba_L_020862f4:
     push {r4, r5, lr} ; 020862f4 push {r4, r5, lr}
     add r4, r0, #0x0 ; 020862f6 adds r4, r0, #0x0
     add r5, r1, #0x0 ; 020862f8 adds r5, r1, #0x0

@@ -1,3 +1,4 @@
+#include "game/map.h"
 #include "engine/functions.h"
 #include "global.h"
 #include "types.h"
@@ -84,7 +85,6 @@ typedef struct KnifeAppNameTable {
 extern KnifeAppPathTable knifeApp_dataFilePaths;
 extern KnifeAppDestTable knifeApp_dataFileBuffers;
 extern KnifeAppNameTable knifeApp_langDataFilePaths;
-extern void *data_02171e10;
 
 // Loads the three data files, the language's Zelda data, two resources, the font and the message file, then starts the
 // sound system.
@@ -104,7 +104,7 @@ void KnifeApp_loadAllResource(void *self) {
     names = knifeApp_langDataFilePaths;
     zeldaLangData = (u8 *)loadFile(&size, names.names[languageIndex], 0x20);
     id = 0x27e;
-    data_02171e10 = KnifeApp_getZeldaResource_08ddcc(self, id);
+    data_02171e10 = (const u16 *)KnifeApp_getZeldaResource_08ddcc(self, id);
     cellAttrTable = KnifeApp_getZeldaResource_08ddcc(self, id + 1);
     KnifeApp_loadFont(self);
     {

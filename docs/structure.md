@@ -70,7 +70,8 @@ The number in a name is the hexadecimal id of the actor.
 | `tools/apply_renames.py FILE [--dry-run]` | Rename functions and globals everywhere (lines `old new  # reason`) |
 | `tools/rename_field.py HEADER [STRUCT.]OLD NEW` | Rename a struct field; the compiler decides which accesses belong to it |
 | `tools/dup_decls.py`, `tools/check_header_declarations.py` | Find names declared in more than one place |
-| `tools/portable_test.py` | Compare the C++ of `src/gba/portable` with the assembly |
+| `tools/portable_test.py` | Compare the C++ of `src/gba/portable` with the assembly, cases in `tools/portable_tests` |
+| `tools/asm_contract.py` | What the callers of an assembly routine expect from it: registers, second results, flags |
 | `tools/build_commit.sh "message"` | Full build, ROM check, commit and push |
 
 Several other scripts in `tools/` did one-off moves of the tree (`reorganise.py`, `restructure.py`, `drop_letters.py`,

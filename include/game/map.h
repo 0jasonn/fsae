@@ -4,8 +4,10 @@
 // Map and collision cells (src/game/map.cpp).
 #include "engine/functions.h"
 
-// Thumb helper at 0x02083d00: returns non-0x43 when the cell at (x, y) is not the one checked by isAnkyo.
-int GetActTile(u16 x, u16 y);
+// Kind of ground of each cell kind, from the first Zelda resource archive (loaded by src/knife/app/knife_app.cpp)
+extern const u16 *data_02171e10;
+
+int GetActTile(u16 cell, u16 layer); // kind of ground of a cell (gba/gba_cell.s)
 extern const u16 puyoAnkyoCellTable[]; // defined in game/frontcheck.cpp, used by PuyoAnkyo
 void PuyoAnkyo(u16 x, u16 y);
 

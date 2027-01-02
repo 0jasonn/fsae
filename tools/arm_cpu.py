@@ -91,12 +91,16 @@ class Cpu:
 
     # Calls
 
-    def call(self, address, *args, limit=200000):
-        """Calls a function (bit 0 set: Thumb) and returns r0. The other registers hold junk, r4 to r11 have to survive."""
+    def call(self, address, *args, limit=200000, registers=None, strict=True):
+        """Calls a function (bit 0 set: Thumb) and returns r0. The other registers hold junk. registers: more values by number,
+        for assembly routines. strict: r4 to r11 have to survive."""
         keep = [0xdead0000 + i for i in range(4, 12)]
         self.r = [0x0bad0000 + i for i in range(4)] + keep + [0x0bad000c, STACK, RETURN, 0]
         for i, arg in enumerate(args):
             self.r[i] = arg & MASK
+        for i, value in (registers or {}).items():
+            self.r[i] = value & MASK
+        keep = self.r[4:12]
         self.steps = 0
         self.jump(address)
         while self.r[15] != RETURN:
@@ -104,7 +108,7 @@ class Cpu:
             self.steps += 1
             if self.steps > limit:
                 raise Fault("does not return")
-        if self.r[4:12] != keep or self.r[13] != STACK:
+        if self.r[13] != STACK or strict and self.r[4:12] != keep:
             raise Fault("r4 to r11 or the stack pointer are not restored")
         return self.r[0]
 

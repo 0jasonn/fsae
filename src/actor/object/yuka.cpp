@@ -1,14 +1,10 @@
 #include "engine/functions.h"
 #include "global.h"
 #include "actor/object/setcommon.h"
+#include "actor/object/yuka.h"
 #include "actor/object/yuka_api.h"
 
 // The moving floor (yuka): which players ride it and the wall probes of its four sides.
-
-typedef struct Vars_Yuka {
-    /* 00 */ u8 unk_00[0x60];
-    /* 60 */ u32 yukaFlags; // bit n: player n was checked and is still pending
-} Vars_Yuka;
 
 // Wall probe: cell kind at (dx, dy) from the entity; kinds 0x43 and 0x21 are not walls.
 #define BG_PROBE(dx, dy, bit)                                                \
